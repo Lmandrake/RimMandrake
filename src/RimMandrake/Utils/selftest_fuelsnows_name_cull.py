@@ -16,6 +16,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / "src/RimMandrake/rimflow"))
 from settings_source import settings_path  # noqa: E402
 from rule_prose import is_rule_prose, warning  # noqa: E402

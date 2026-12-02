@@ -37,7 +37,8 @@ import re
 import subprocess
 import sys
 
-from rule_prose import is_rule_prose, warning
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rule_prose import is_rule_prose, warning  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SPEC = "design/specs/2026-11-21-crystallize-rule-files"
@@ -291,8 +292,16 @@ def check(st, *, live=False):
     old, new, rows, gone = st["old"], st["new"], st["rows"], st["gone"]
     after = dict(new)
     after.update(st["extra"])
-    hay = squash("\n".join(after.values()))
-    quote_hay = re.sub(r"\s+", " ", "\n".join(after.values()))
+    all_text = "\n".join(after.values())
+    strict_text = all_text
+    if live:
+        # Preserve the historical evidence that the base rule prose held. A live edit to that
+        # prose must never change whether another document passed this old comparison.
+        strict = {path: text for path, text in after.items() if not is_rule_prose(path)}
+        strict.update((path, text) for path, text in old.items() if is_rule_prose(path))
+        strict_text = "\n".join(strict.values())
+    all_hay = squash(all_text), re.sub(r"\s+", " ", all_text)
+    strict_hay = squash(strict_text), re.sub(r"\s+", " ", strict_text)
     lost = []
 
     def finding(kind, path, detail, *, target=None):
@@ -303,6 +312,7 @@ def check(st, *, live=False):
 
     for f, text in old.items():
         protected = live and is_rule_prose(f)
+        hay, quote_hay = all_hay if protected else strict_hay
         seen = {}
         for title, body, _ in (() if protected else sections(text)):
             n = seen[title] = seen.get(title, 0) + 1
@@ -446,6 +456,13 @@ def selftest():
     print("  %s  an excused span and a moved, re-wrapped quote -> %s" % ("ok  " if not green else "MISS",
                                                                       "PASS" if not green else green))
     bad += bool(green)
+    s = fixture()
+    s["old"]["infrastructure/agents/CHARTER.md"] += "\n- The pool holds 16 clones.\n"
+    s["new"]["CLAUDE.md"] = "# Shorter rules\n"
+    remaining = check(s, live=True)
+    if remaining:
+        print("  MISS changes to root prose affected another file:", remaining)
+        bad += 1
     print("selftest_rule_files_lose_nothing: %s" % ("PASS" if not bad else "FAIL"))
     return 1 if bad else 0
 

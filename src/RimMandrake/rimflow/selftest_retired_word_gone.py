@@ -240,6 +240,12 @@ def t_unit_and_list_line_red():
 def t_instruction_line_red():
     h, _ = check({"src/RimMandrake/rimflow/roles/x.md": "Hand the item to Relentless.\n"}, NONE)
     want(len(h) == 1, "an instruction line that sends work to Relentless is red")
+    notices = []
+    line = "Hand the item to Relentless.\n"
+    hits, _ = check({"CLAUDE.md": line, "src/RimMandrake/rimflow/roles/x.md": line}, NONE, notices=notices)
+    want(len(hits) == 1 and "roles/x.md" in hits[0]
+         and len(notices) == 1 and notices[0].startswith("WARNING: rule prose CLAUDE.md:"),
+         "a root rule mention warns while the same mention in a role still fails")
 
 
 def t_history_and_comments_green():

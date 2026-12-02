@@ -12,7 +12,7 @@ Item RIMMANDRAKE_LAUNCH_REMAINING_PLAIN_ENGLISH_BATCHES_ELEVEN_LEFT. Plan: batch
   - the result file has a heading that contains "meaning read" (step 6 of the plan, the fresh reader);
   - the result file has a heading that contains each --need-heading WORD (for example "calibration");
   - each PATH differs from its text at the base commit (the batch rewrote it);
-  - for each PATH, `rule_doc_lint.py keep git:<base>:<PATH> <PATH>` loses nothing. The result file may name the home
+  - for each PATH, `rule_doc_lint.py keep git:<base>:<PATH> <PATH>` reports any lost spans. For rule prose the comparison gives warnings. The result file may name the home
     files of moved rules on one line `Also: <path>, <path>`; those go to `keep` as --also.
 Exit 1: a condition is false; each false condition is one line. Exit 2: the check could not look (git or the lint tool
 did not run). Exit 2 is never a pass and never a fail.
@@ -44,7 +44,7 @@ def git(root, *args):
 
 def check(root, item, paths, need=(), lint=LINT):
     """-> (code, lines). code 0 holds, 1 fails, 2 could not look."""
-    bad = []
+    bad, notices = [], []
     res = os.path.join(root, "design/specs/2026-11-19-plain-english-rule-docs/results", item + ".md")
     if not os.path.isfile(res):
         return 1, ["no result file %s" % os.path.relpath(res, root)]
@@ -88,6 +88,7 @@ def check(root, item, paths, need=(), lint=LINT):
                 k = subprocess.run(argv, cwd=root, capture_output=True, text=True, timeout=300)
             except (OSError, subprocess.TimeoutExpired) as e:
                 raise Blind("rule_doc_lint.py keep did not run on %s: %s" % (p, e))
+            notices.extend(line for line in k.stdout.splitlines() if line.startswith("WARNING: rule prose "))
             if k.returncode == 1:
                 tail = (k.stdout + k.stderr).strip().splitlines()[-5:]
                 bad.append("%s lost spans against %s: %s" % (p, base, " | ".join(tail)))
@@ -95,7 +96,7 @@ def check(root, item, paths, need=(), lint=LINT):
                 raise Blind("rule_doc_lint.py keep exit %d on %s: %s" % (k.returncode, p, (k.stdout + k.stderr)[-300:]))
     except Blind as e:
         return 2, bad + ["could not look: %s" % e]
-    return (1 if bad else 0), bad
+    return (1 if bad else 0), bad + notices
 
 
 def selftest():

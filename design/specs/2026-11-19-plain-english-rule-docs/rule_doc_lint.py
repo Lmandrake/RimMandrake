@@ -33,6 +33,10 @@ import subprocess
 import sys
 from collections import Counter
 
+TOP = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+sys.path.insert(0, os.path.join(TOP, "src", "RimMandrake", "Utils"))
+from rule_prose import is_rule_prose, warning  # noqa: E402
+
 CLARIFY_DIR = os.environ.get("CLEAR_FINDINGS_TOOLS") or os.path.expanduser("~/.claude/skills/clear-findings/tools")
 
 
@@ -346,11 +350,20 @@ def main(argv):
             sys.stderr.write("keep needs OLD and NEW\n")
             return 2
         n, lost = keep(read_any(pos[0]), [read_any(pos[1])] + [read_any(a) for a in also])
+        paths = []
+        for arg in pos:
+            if arg.startswith("git:"):
+                paths.append(arg.split(":", 2)[2])
+            else:
+                paths.extend((os.path.relpath(arg, TOP), os.path.relpath(arg)))
+        protected = next((path for path in paths if is_rule_prose(path)), None)
         for kind, span in lost:
-            print("LOST %s: %s" % (kind, span[:200]))
+            detail = "LOST %s: %s" % (kind, span[:200])
+            print(warning(protected, detail) if protected else detail)
+        verdict = ("WARN" if protected else "FAILED") if lost else "OK"
         print("KEEP %s: %d spans in %s, %d not found in %s%s" % (
-            "FAILED" if lost else "OK", n, pos[0], len(lost), pos[1], (" or %d other file(s)" % len(also)) if also else ""))
-        return 1 if lost else 0
+            verdict, n, pos[0], len(lost), pos[1], (" or %d other file(s)" % len(also)) if also else ""))
+        return int(bool(lost) and protected is None)
     C = load_clarify()
     if argv[1] == "selftest":
         return selftest(C)

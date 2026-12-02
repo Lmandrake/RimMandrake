@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Selftest for skills/validate_skills.py (SKILL_VALIDATOR_FIX_CRIES_WOLF_AT_PHANTOMS).
 
-1. A bare run over the real skills/ tree names no phantom jawa/ tool (it used to cry
-   wolf on six mentions that said "this tool does not exist"; the docs were reworded).
+1. A bare run over the real skills/ tree has no strict phantom-tool findings.
+   Findings from a SKILL.md are printed as warnings.
 2. A planted phantom jawa/ name warns from a SKILL.md and fails from a reference.
    A real tool name is accepted.
 """

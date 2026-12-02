@@ -22,8 +22,6 @@ import tempfile
 import time
 from pathlib import Path
 
-from rule_prose import warning
-
 HERE = Path(__file__).resolve().parent
 TMP = Path(tempfile.mkdtemp(prefix="selftest_account_plan_"))
 os.environ["RM_ACCOUNT_PLAN_DIR"] = str(TMP / "plan")
@@ -39,6 +37,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
 import account_actuator as ACT  # noqa: E402
 import account_plan as AP  # noqa: E402
+from rule_prose import warning  # noqa: E402
 
 FAILS = []
 NOW = AP.stamp("2026-11-24T14:00:00-08:00")

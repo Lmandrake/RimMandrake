@@ -38,6 +38,8 @@ sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "
 import effort as EF  # noqa: E402  the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
 from concurrent.futures import ThreadPoolExecutor
 
+from rule_prose import is_rule_prose
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 RIMFLOW = os.path.join(TOP, "src", "RimMandrake", "rimflow")
@@ -881,7 +883,9 @@ def main(argv=None):
         return 3
     text = render(res)
     print(text or "GUIDING PROSE: no fault in %d new sentence(s); reader %s" % (res["sentences"], res["reader"]["status"]))
-    return 1 if res["faults"] else 3 if res["reader"]["status"].startswith("UNMEASURED") else 0
+    if any(not is_rule_prose(f["file"]) for f in res["faults"]):
+        return 1
+    return 3 if res["reader"]["status"].startswith("UNMEASURED") else 0
 
 
 if __name__ == "__main__":

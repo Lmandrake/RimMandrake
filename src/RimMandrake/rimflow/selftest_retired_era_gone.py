@@ -347,7 +347,7 @@ def role_problems(paths):
                     continue
                 if is_rule_prose(p):
                     for hit in check_roles([], {}, [(p, text)]):
-                        print(warning(p, hit))
+                        print(warning(p, hit.replace(" " + p + ":", " ", 1)))
                 else:
                     live.append((p, text))
         return check_roles(paths, files, live), ""
@@ -460,7 +460,7 @@ def things_problems(paths, units):
                 continue
             if is_rule_prose(p):
                 for hit in check_things([], [], [(p, text)]):
-                    print(warning(p, hit))
+                    print(warning(p, hit.replace(" " + p + ":", " ", 1)))
             else:
                 live.append((p, text))
     return bad + check_things(paths, units, live)

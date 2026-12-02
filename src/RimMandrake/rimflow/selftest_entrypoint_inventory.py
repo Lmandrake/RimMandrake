@@ -74,6 +74,7 @@ REACH = {
     "settings hook": {".claude/settings.json": '{"hooks": "python3 a/deadmod.py"}\n'},
     "schedule json": {"src/x/dispatcher_schedule.json": '["python3", "a/deadmod.py"]\n'},
     "role instructions": {"src/RimMandrake/rimflow/roles/r.md": "Run `python3 a/deadmod.py`.\n"},
+    "skill reference": {"skills/s/references/ref.md": "Run `python3 a/deadmod.py`.\n"},
     "agent definition": {".claude/agents/a.md": "python3 a/deadmod.py\n"},
     "unparsable python": {PY: "def (:\n  'a/deadmod.py'\n"},
 }

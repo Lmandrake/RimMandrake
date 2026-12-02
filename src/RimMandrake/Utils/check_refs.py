@@ -43,7 +43,8 @@ import re
 import subprocess
 import sys
 
-from rule_prose import is_rule_prose, warning
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rule_prose import is_rule_prose, warning  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.dirname(os.path.abspath(__file__)))))
@@ -283,6 +284,7 @@ class Audit:
             if not posix:
                 return
             inside = posix.lower().startswith(ROOT.lower() + "/")
+            target = posix[len(ROOT) + 1:] if inside else None
             self.tally("path")
             if os.path.exists(posix):
                 # Same standard the relative branch applies: a citation past the
@@ -295,10 +297,10 @@ class Audit:
                         return
                     if cite_line > n:
                         self.add(owner, ln, "path", tok, "BROKEN",
-                                 "line %d but the file has %d" % (cite_line, n))
+                                 "line %d but the file has %d" % (cite_line, n), target=target)
                 return
             if inside and not soft:
-                self.add(owner, ln, "path", tok, "BROKEN", "no such file in repo")
+                self.add(owner, ln, "path", tok, "BROKEN", "no such file in repo", target=target)
             else:
                 self.add(owner, ln, "path", tok, "UNVERIFIED",
                          "outside the repo; machine-specific"
@@ -335,7 +337,7 @@ class Audit:
                 self.add(owner, ln, "path", tok, "UNVERIFIED",
                          "may be illustrative")
                 return
-            self.add(owner, ln, "path", tok, "BROKEN", "no such file")
+            self.add(owner, ln, "path", tok, "BROKEN", "no such file", target=tok)
             return
 
         # bare basename
@@ -345,12 +347,12 @@ class Audit:
         if len(ci) == 1:
             self.add(owner, ln, "path", tok,
                      "UNVERIFIED" if soft else "BROKEN",
-                     "case mismatch; file is %s" % ci[0])
+                     "case mismatch; file is %s" % ci[0], target=ci[0])
             return
         if cmdline or soft:
             self.add(owner, ln, "path", tok, "UNVERIFIED", "may be illustrative")
         elif ext == "md":
-            self.add(owner, ln, "path", tok, "BROKEN", "no file of this name in repo")
+            self.add(owner, ln, "path", tok, "BROKEN", "no file of this name in repo", target=tok)
         else:
             # A bare script or asset name is as often a tool that lives outside
             # this tree as a citation of one inside it.
@@ -573,9 +575,10 @@ def main():
                "--markdown > infrastructure/output/REF_AUDIT.md`. "
                "Do not hand-edit; fix the citation and "
                "rerun.", "",
-               "**%d BROKEN, %d UNVERIFIED** across %d tracked `*.md`."
-               % (nb, nu, ndocs), "",
+               "**%d BROKEN, %d ADVISORY, %d UNVERIFIED** across %d tracked `*.md`."
+               % (nb, na, nu, ndocs), "",
                "BROKEN — resolved, target absent. Fix these.  ",
+               "ADVISORY — a finding in or about rule prose.  ",
                "UNVERIFIED — not resolvable with confidence (outside the repo, "
                "a command line, a game-side name). Not defects by default.", "",
                "Claims resolved: %s." % checked, ""]
@@ -596,8 +599,8 @@ def main():
         print("\n".join(out))
         return 1 if nb else 0
 
-    lines = ["check_refs: %d BROKEN, %d UNVERIFIED across %d docs (%s)"
-             % (nb, nu, ndocs, checked)]
+    lines = ["check_refs: %d BROKEN, %d ADVISORY, %d UNVERIFIED across %d docs (%s)"
+             % (nb, na, nu, ndocs, checked)]
     order = [("BROKEN", broken)] + ([("UNVERIFIED", unver)] if args.all else [])
     total = nb + (nu if args.all else 0)
     shown = 0
@@ -617,7 +620,7 @@ def main():
             break
     if stop:
         lines.append("  ... +%d more (--all)" % (total - shown))
-    if not nb:
+    if not nb and not na:
         lines.append("No broken references.")
     for owner, findings in sorted(advisory.items()):
         for _, ln, _, text, _, why in findings:

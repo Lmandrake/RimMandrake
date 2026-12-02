@@ -3,8 +3,6 @@
   "seconds": 0.3,
   "inputs": [
     "src/RimMandrake/rimflow/roles/designer.md",
-    "design/RimMandrake/biome_rulings.md",
-    "design/RimMandrake/standing_rulings.md",
     "design/specs/2026-11-19-rule-homes-in-briefs/boundary.md"
   ]
 }

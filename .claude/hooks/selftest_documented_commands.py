@@ -157,7 +157,8 @@ def main():
     strict = 0
     for label, why in fails:
         if label.startswith("CLAUDE.md  "):
-            print(f"WARNING: rule prose CLAUDE.md: {label.split(None, 1)[1]}: {why}")
+            detail = " ".join(why.split())
+            print(f"WARNING: rule prose CLAUDE.md: {label.split(None, 1)[1]}: {detail}")
         else:
             print("FAIL  %s\n        %s" % (label, why))
             strict += 1
