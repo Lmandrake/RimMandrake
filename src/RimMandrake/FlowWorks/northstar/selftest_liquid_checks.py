@@ -27,6 +27,8 @@ case(LC.theft_verdict(0, 0, 0, 0, 0, W)[0], "UNMEASURED", "nothing drawn: no the
 case(LC.theft_verdict(40, 0, 1, 0, 0, W)[0], "FAIL", "caught rose but no letter")
 case(LC.theft_verdict(40, 0, 1, 0, 1, W, "site")[0], "UNMEASURED", "precondition failed")
 case(LC.theft_verdict(40, None, 1, 0, 1, W)[0], "UNMEASURED", "caught unreadable")
+case(LC.theft_verdict(40, "9", "10", 0, 1, W)[0], "PASS", "string caught counters from mod_settings_field compare numerically (9 -> 10)")
+case(LC.theft_verdict(40, "0", "", 0, 1, W)[0], "UNMEASURED", "blank/non-numeric caught string is unreadable, not a TypeError")
 case(LC.goodwill_verdict(10, 8, 0, -2, 2, True)[0], "PASS", "goodwill fell by perDay")
 case(LC.goodwill_verdict(10, 10, 0, 0, 2, True)[0], "FAIL", "caught but no charge")
 case(LC.goodwill_verdict(10, 8, 0, -2, 2, False)[0], "UNMEASURED", "never caught")

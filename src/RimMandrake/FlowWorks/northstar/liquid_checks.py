@@ -103,6 +103,18 @@ def witness_alive(w):
     return bool(w) and not w.get("dead") and not w.get("downed")
 
 
+def _int_or_none(v):
+    """Parse an int or stringified int (jawa/mod_settings_field returns text); None when absent or unreadable."""
+    if isinstance(v, bool) or v is None:
+        return None
+    if isinstance(v, int):
+        return v
+    try:
+        return int(str(v).strip())
+    except (TypeError, ValueError):
+        return None
+
+
 def theft_verdict(drawn, caught0, caught1, letters0, letters1, witness_at_check, precondition=None):
     """(status, class, detail) for L6_theft_spotted_letter.
 
@@ -112,11 +124,12 @@ def theft_verdict(drawn, caught0, caught1, letters0, letters1, witness_at_check,
     det = {"caught": [caught0, caught1], "letters": [letters0, letters1], "witnessAtCheck": witness_at_check, "drawn": drawn}
     if precondition:
         return "UNMEASURED", "SITE", dict(det, why=precondition)
-    if caught0 is None or caught1 is None:
+    c0, c1 = _int_or_none(caught0), _int_or_none(caught1)
+    if c0 is None or c1 is None:
         return "UNMEASURED", "HARNESS", dict(det, why="RM_LiquidTheft.caught not readable")
     if not drawn or drawn <= 0:
         return "UNMEASURED", "SITE", dict(det, why="nothing was taken from their tank, so there was no theft to spot")
-    if (caught1 or 0) > (caught0 or 0) and letters1 > letters0:
+    if c1 > c0 and letters1 > letters0:
         return "PASS", "MOD", det
     if not any(witness_alive(w) for w in (witness_at_check or [])):
         return "UNMEASURED", "HARNESS", dict(det, why="no live witness present at the theft check: the harness lost him, not the mod")
@@ -131,7 +144,10 @@ def goodwill_verdict(gw0, gw1, gc0, gc1, per, caught):
     det = {"goodwill": [gw0, gw1], "goodwillCharged": [gc0, gc1], "perDay": per}
     if None in (gc0, gc1, per):     # an unread charge or rate is no evidence, and the rate is never guessed
         return "UNMEASURED", "HARNESS", dict(det, why="goodwillCharged or the per-day setting not readable")
-    ok = float(gc1) - float(gc0) <= -float(per) and gw1 < gw0   # settings read back as text: "1.5" is legal
+    try:
+        ok = float(gc1) - float(gc0) <= -float(per) and gw1 < gw0   # settings read back as text: "1.5" is legal
+    except (TypeError, ValueError):
+        return "UNMEASURED", "HARNESS", dict(det, why="goodwillCharged or the per-day setting not readable")
     return ("PASS" if ok else "FAIL"), "MOD", det
 
 
@@ -685,7 +701,7 @@ def main(argv=None):
         fe = PH._hose(B, s.reel).get("freeEnd") or {}
         job = set_job(s.north_tank, "Fill")
         draft_all()
-        cc0, l0 = sget(THEFT, "caught"), len(letters("Liquid theft"))
+        cc0, l0 = _int_or_none(sget(THEFT, "caught")), len(letters("Liquid theft"))
         u_start = units(s.tank)
         wx, wz = s.P(20, 13)                     # 5 cells NE of the foreign tank
         att, cc1, l1, at_check = [], cc0, l0, []
@@ -696,10 +712,10 @@ def main(argv=None):
             t_chk = step_to(CHECK_PHASE + 2)     # passes the check at % 250 == 7
             plist = B.call("jawa/list_pawns", faction=nf, limit=40).get("pawns") or []
             at_check = [{k: q.get(k) for k in ("id", "x", "z", "downed", "dead")} for q in plist if q.get("id") in ids]
-            cc1, l1 = sget(THEFT, "caught"), len(letters("Liquid theft"))
+            cc1, l1 = _int_or_none(sget(THEFT, "caught")), len(letters("Liquid theft"))
             att.append({"cycle": i, "spawnTick": t_sp, "checkTick": t_chk, "spawned": w.get("success"), "witnesses": at_check,
                         "caught": cc1})
-            if (cc1 or 0) > (cc0 or 0):
+            if cc0 is not None and cc1 is not None and cc1 > cc0:
                 break
         u_end = units(s.tank)
         unread = u_start is None or u_end is None
@@ -727,7 +743,7 @@ def main(argv=None):
             B.ticks(REFILL_EVERY)
         gw1, gc1 = goodwill(nf), sget(THEFT, "goodwillCharged")
         per = res["settings_before"].get("liquidTheftGoodwillPerDay")
-        st, cls, det = goodwill_verdict(gw0, gw1, gc0, gc1, per, (cc1 or 0) > (cc0 or 0))
+        st, cls, det = goodwill_verdict(gw0, gw1, gc0, gc1, per, cc0 is not None and cc1 is not None and cc1 > cc0)
         row("L6_goodwill_after_a_day", st, cls, det)
 
     # ---------------------------------------------------------------- L4
