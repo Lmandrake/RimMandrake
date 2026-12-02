@@ -199,8 +199,10 @@ def cmd_live(a):
     if not path:
         return fail("no screenshot: %s" % (swhy or json.dumps(shot)))
     try:
-        wpath = subprocess.run(["wslpath", "-u", path], capture_output=True, text=True, timeout=20).stdout.strip()
-        w, h = png_size(wpath or path)
+        wpath = path
+        if not os.path.isfile(wpath):
+            wpath = subprocess.run(["wslpath", "-u", path], capture_output=True, text=True, timeout=20).stdout.strip() or path
+        w, h = png_size(wpath)
     except (OSError, ValueError) as e:
         return fail("cannot read the frame %s: %s" % (path, e))
     px = px_per_cell(h, root)

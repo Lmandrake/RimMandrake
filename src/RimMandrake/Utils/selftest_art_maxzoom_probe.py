@@ -99,6 +99,15 @@ def live_exits():
         out = json.load(open(os.path.join(tmp, "o.json")))
         ok(out.get("px_per_cell") == 10.0, "px/cell = 40 / (2*2) from the frame height: %r" % out.get("px_per_cell"))
         ok(out.get("result") == "MEASURED" and "verdict" in out, "the JSON records the measurement and verdict")
+        real_run = P.subprocess.run
+        def no_wslpath(*a, **kw):
+            raise FileNotFoundError("wslpath")
+        P.subprocess.run = no_wslpath
+        try:
+            code, root = run({P.CAMERAPLUS}, lambda r: max(r, 2.0))
+        finally:
+            P.subprocess.run = real_run
+        ok(code == 0 and root == 24.0, "existing local frame reads without wslpath (Windows python.exe / macOS)")
     finally:
         live_def_check.call_running_mods, P._bridge = real_rm, real_br
 
