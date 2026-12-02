@@ -735,6 +735,34 @@ def t_no_source_still_claims_the_old_sha_is_unreproducible():
     assert "CORRECTED 2026-08-21" in src, (
         "the correction is not recorded where the false claim was")
 
+
+def t_arm_command_targets_dump_root_not_capture_dir():
+    """DefDumper.cs reads <SaveDataFolder>/DefDump/dump_request.txt (D_DUMP_ROOT),
+    never <D_DUMP_ROOT>/captures/<id>/dump_request.txt (D_DUMP). Printing D_DUMP
+    under dated captures wastes a ~23-minute full game load with RimDefDump inert."""
+    import io
+    from contextlib import redirect_stdout
+    root, cap = _target_root("2026-08-29T13-30-02Z", "2026-08-29T13-30-02Z")
+    reg = with_registry([])
+    old_dump, old_root = refresh.D_DUMP, refresh.D_DUMP_ROOT
+    try:
+        refresh.D_DUMP = cap
+        refresh.D_DUMP_ROOT = root
+        fp = {"version": "1.6", "modCount": 1, "listedCount": 1, "missing": [],
+              "hash": "0000000000000000", "mods": ["other.mod"]}
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            refresh.status(fp)
+        out = buf.getvalue()
+        want = os.path.join(root, "dump_request.txt")
+        wrong = os.path.join(cap, "dump_request.txt")
+        assert want in out and wrong not in out, (
+            "status() printed arm command targeting capture dir instead of DUMP_ROOT:\n%s" % out)
+    finally:
+        refresh.D_DUMP, refresh.D_DUMP_ROOT = old_dump, old_root
+        shutil.rmtree(reg, ignore_errors=True)
+        shutil.rmtree(root, ignore_errors=True)
+
 if __name__ == "__main__":
     real = refresh._registry_path
     for k, v in sorted(globals().items()):
