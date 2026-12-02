@@ -314,7 +314,7 @@ def t_same_item_built_twice_yet_offered():
     assert "action:   RECONCILE WRECK_FIELD_BUILD_PROBE_FIXTURE" in top, top[:1500]
     out = ok("next")
     assert "RECONCILE WRECK_FIELD_BUILD_PROBE_FIXTURE: commits %s %s" % (short(1), short(2)) in out, out
-    assert "rimflow claim WRECK_FIELD_BUILD_PROBE_FIXTURE --token" not in out, \
+    assert "-> rimflow claim WRECK_FIELD_BUILD_PROBE_FIXTURE" not in out, \
         "a built item was offered as build work:\n" + out
     assert "rimflow reconcile WRECK_FIELD_BUILD_PROBE_FIXTURE --verdict" in out
     assert state_of("WRECK_FIELD_BUILD_PROBE_FIXTURE") == "ready", "next changed the state"
@@ -410,9 +410,16 @@ def t_bookkeeping_and_preexisting_commits_do_not_trigger():
 
 def t_redirected_ledger_never_reads_real_history():
     """No fixture + a redirected ledger: the real repo's git must not be consulted, so a
-    synthetic id that happens to exist in history cannot trigger."""
+    synthetic id or a note citing a real commit on origin/main cannot trigger."""
     fresh("no_fixture")
-    file_ready("SALVAGE_WRECKAGE_EVERYWHERE_PROBE_FIXTURE")             # a REAL id with real commits
+    real_sha = subprocess.check_output(
+        ("git", "log", "-n1", "--format=%h", "origin/main", "--", "src/RimMandrake/rimflow/reconcile.py"),
+        cwd=REPO).decode().strip()
+    assert gitindex.for_ledger(os.path.join(_TMP["dir"], "events.jsonl"), write_cache=False) is None, \
+        "for_ledger() must return None for a redirected ledger"
+    file_ready("SALVAGE_WRECKAGE_EVERYWHERE_PROBE_FIXTURE")
+    ok("note", "SALVAGE_WRECKAGE_EVERYWHERE_PROBE_FIXTURE", "--text",
+       "%s: real origin/main commit" % real_sha)
     out = ok("next", fixture=False)
     assert "RECONCILE" not in out and "-> rimflow claim SALVAGE_WRECKAGE_EVERYWHERE_PROBE_FIXTURE" in out, out
 
