@@ -1,0 +1,102 @@
+{
+  "subject": "RM_Karrobel__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "589dff7b3a7cdb8f44b73caf2ee7466806d82d2caef66632aca2808555ad1ccf",
+    "east.png": "85a8a2f201d15e6ea535a9db78a6f3e6024e01c2c687be27a1d4bf1e3dbf2cb9",
+    "north.png": "c2cd2eb2318a7b14cb6cc6140ab005fad5360944ca012345a8abebd62c857406",
+    "scale.png": "13e7ca7cba7fc7ac71cc277d1860a0dbbf32a40f21864a83d7b86c44eed81243",
+    "siblings.png": "15f92fbf072c836a8179078b99b23a8425bfa7961dadb577fcf77a4f96d8fd29",
+    "facings.png": "ff73ca99e8dc9b289e7897a7d082bfe8d9b61993b2f701f82235266ca764151d"
+  },
+  "source_sha256": {
+    "south": "589dff7b3a7cdb8f44b73caf2ee7466806d82d2caef66632aca2808555ad1ccf",
+    "east": "de12d66833c312e86fc19f510c0097bc919d901a42a7e51a9ccb228ab50b38d1",
+    "north": "c2cd2eb2318a7b14cb6cc6140ab005fad5360944ca012345a8abebd62c857406",
+    "scale": "25b62694889f22f3076cb8cc21f27a9b643bc2369b0686e31a32f8a69304a4ca",
+    "siblings_south": "90d0386648a8e20a4bfd9bafcfbb60f1a154fdd6256a06e575231088ceca0160",
+    "siblings_east": "ab81c619d455fe612465810fd88800f03f6b60bab34c9b8750c0ab269e857b5d",
+    "siblings_north": "0ef870d2ebd2c446ecd18e311f4409275199bfca02c23f55671296b32a72a3aa"
+  },
+  "independent_judge": {
+    "subject": "RM_Karrobel__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A broad pointed head shield faces forward between paired short claws.",
+      "east": "The banded body wedges down into a long, rigid head blade.",
+      "north": "Rounded rear segments sit between paired claws beneath the banded plates.",
+      "sibling_canon": "The adult shares the mud-brown bands, blade head and curved claws. The juvenile has shorter claws and simpler plates. No library canon.",
+      "play_zoom": "The dark wedge and lighter shell bands remain distinct on the tan tile at 32 px/cell.",
+      "departures": {
+        "thick_wedge_body": "The thick segmented trunk tapers forward in east.",
+        "hardened_blade_head": "The pointed shield is broad from south and blade-shaped from east, with its tip hidden from north.",
+        "pair_of_banded_mud_caked_plates": "Two broad, dirt-mottled bands dominate the armor in south and north and continue across the profile."
+      }
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}
