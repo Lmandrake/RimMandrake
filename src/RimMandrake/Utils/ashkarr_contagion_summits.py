@@ -21,12 +21,19 @@ TILES = os.path.join(ROOT, 'world', 'ASHKARR_WORLDMAP_tiles.csv')
 CANDIDATES = os.path.join(ROOT, 'design', 'Jawa', 'worldbuilding', 'contagion_tile_candidates.csv')
 
 TO = 'AB_OcularForest'
+OWNED_BIOME = 'RUT_Contagion'
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--apply', action='store_true')
     a = ap.parse_args()
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    from verify_frozen import warn_if_stale
+    warn_if_stale(TILES)
 
     with open(CANDIDATES, encoding='utf-8') as fh:
         cand_ids = {row['tile'] for row in csv.DictReader(fh)}
@@ -36,6 +43,28 @@ def main() -> int:
         rd = csv.DictReader(fh)
         rows = list(rd)
         cols = rd.fieldnames
+
+    biome_counts = collections.Counter(r['biome'] for r in rows)
+    # 🔴 SUPERSEDED SINCE THIS SCRIPT WAS WRITTEN (2026-09-06) — refuse rather than
+    # downgrade owned RUT_Contagion tiles back onto the retired donor biome
+    # AB_OcularForest. BIOME_WORLD_SWITCH_WAVE_1 (e53701e5d4) switched Ash'karr's
+    # worldmap to owned RUT_ biomes, so AB_OcularForest holds 0 tiles today.
+    # Sibling precedent: ashkarr_layer_nightside.py (3dad8a3061).
+    if biome_counts.get(TO, 0) == 0 and biome_counts.get(OWNED_BIOME, 0) > 0:
+        if a.apply:
+            print(
+                f"🔴 REFUSED: {TO} holds 0 tiles today while {OWNED_BIOME} holds "
+                f"{biome_counts[OWNED_BIOME]} tiles - this script is superseded by "
+                f"BIOME_WORLD_SWITCH_WAVE_1 (owned RUT_ biomes replaced donor biomes). "
+                f"Cannot --apply without downgrading {OWNED_BIOME} back to donor {TO}.",
+                file=sys.stderr,
+            )
+            return 1
+        print(
+            f"⚠️  {TO} holds 0 tiles while {OWNED_BIOME} holds {biome_counts[OWNED_BIOME]} "
+            f"tiles - this script's donor target is superseded by BIOME_WORLD_SWITCH_WAVE_1. "
+            f"Report below is informational only; --apply is refused.\n"
+        )
 
     by_id = {r['tile']: r for r in rows}
     missing = cand_ids - set(by_id)
@@ -58,6 +87,10 @@ def main() -> int:
 
     if not a.apply:
         print("\n(dry run — pass --apply to write)")
+        return 0
+
+    if not to_move:
+        print("\nnothing to write — every candidate tile is already %s." % TO)
         return 0
 
     with open(TILES, 'w', newline='', encoding='utf-8') as fh:
