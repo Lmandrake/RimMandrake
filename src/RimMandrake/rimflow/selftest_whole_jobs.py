@@ -89,6 +89,49 @@ def t_whole_send_uses_measured_room_and_ticket_order():
         assert (host, command, packet["brief"], packet["provider"]) == (WR.ARCH, "send", "Whole brief.\n", "gemini")
 
 
+def t_whole_job_disk_floor_reads_each_hosts_pool():
+    import machine_line
+    import scratch_clone as SC
+    import whole_jobs as WJ
+
+    with tempfile.TemporaryDirectory() as directory:
+        arch_root = Path(directory, "arch", "clones")
+        steve_root = Path(directory, "steve", "clones")
+        for root in (arch_root, steve_root):
+            root.mkdir(parents=True)
+        disks = {arch_root: 457 * 10**9, steve_root: 11_800_000_000}
+
+        def disk_usage(path):
+            return type("Usage", (), {"free": disks[Path(path)]})()
+
+        def measure(host, provider):
+            root = arch_root if host == WR.ARCH else steve_root
+            floor = "" if host == WR.ARCH else "12"
+            with patch.dict(os.environ, RM_POOL_ROOT=str(root), RM_POOL_FLOOR_GB=floor):
+                return WJ.local_room(provider)
+
+        def remote(host, command, packet):
+            assert host == WR.STEVE and command == "room", (host, command, packet)
+            return measure(host, packet["provider"])
+
+        rules = Path(__file__).parent / "fixtures/settings/Utils/slot_rules.json"
+        with patch.object(SC, "SLOT_RULES", rules), patch.object(SC.shutil, "disk_usage", side_effect=disk_usage), \
+                patch.object(machine_line, "read_local", return_value={"load1": 2, "load5": 1, "cores": 14}), \
+                patch.object(WR, "gemini_account", return_value=WJ.PR.value("signed in")), \
+                patch.object(WJ, "local_host", return_value=WR.ARCH), patch.object(WJ, "request", side_effect=remote), \
+                patch.object(LD, "switch_refuses", return_value=None):
+            room = lambda host, provider: measure(host, provider) if host == WR.ARCH else WJ.read_room(host, provider)
+            cfg = {"machine_load_per_core": 1}
+            host, why = WJ.place(cfg, {}, "gemini", WR.STEVE, room)
+            assert host is None and "11.8 GB" in why and "12 GB" in why, (host, why)
+            assert str(steve_root) in why and "RM_POOL_FLOOR_GB" in why, why
+            assert WJ.place(cfg, {}, "gemini", WR.ARCH, room)[0] == WR.ARCH
+            disks.update({arch_root: 209 * 10**9, steve_root: 13 * 10**9})
+            assert WJ.place(cfg, {}, "gemini", WR.STEVE, room)[0] == WR.STEVE
+            host, why = WJ.place(cfg, {}, "gemini", WR.ARCH, room)
+            assert host is None and str(arch_root) in why and "210 GB" in why and "slot_rules.json" in why, (host, why)
+
+
 def t_an_uncertain_send_keeps_one_claim():
     import control
     import whole_jobs as WJ
@@ -541,7 +584,8 @@ def t_work_desktop_transport_keeps_its_cause():
 
 
 def main():
-    for test in (t_whole_send_uses_measured_room_and_ticket_order, t_an_uncertain_send_keeps_one_claim,
+    for test in (t_whole_send_uses_measured_room_and_ticket_order, t_whole_job_disk_floor_reads_each_hosts_pool,
+                 t_an_uncertain_send_keeps_one_claim,
                  t_whole_jobs_appear_in_work_in_hand, t_owner_hold_requires_mod_home_or_path,
                  t_routed_load_wait_survives_until_another_host_has_room, t_routed_load_rise_at_pickup_stays_queued,
                  t_routed_ends_wake_the_conductor_once, t_routed_showings_name_the_source_and_return_home,

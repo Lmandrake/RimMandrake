@@ -474,7 +474,7 @@ def pool_cap() -> int:
 
 
 def pool_floor_bytes() -> int:
-    """The free space / must keep: RM_POOL_FLOOR_GB, else slot_rules.json ops.disk_brake_free_gb. Raises FloorUnreadable."""
+    """The pool filesystem's reserve: RM_POOL_FLOOR_GB, else ops.disk_brake_free_gb. Raises FloorUnreadable."""
     if os.environ.get("RM_POOL_FLOOR_GB"):
         return int(float(os.environ["RM_POOL_FLOOR_GB"]) * 10**9)
     try:
@@ -1152,8 +1152,9 @@ def pool_admit(dest: Path, reading: dict | None = None) -> str | None:
     if r.get("floor_error"):
         return r["floor_error"]
     if r.get("margin_bytes", r["margin_gb"]) < 0:
-        return (f"disk floor: {r['root_free_gb']} GB free on /, less the largest clone ({r['largest_clone_gb']} GB), is under "
-                f"the {r['floor_gb']:.0f} GB floor (ops.`{FLOOR_KEY}` in slot_rules.json, the DISK_LOW line); free disk or "
+        source = "RM_POOL_FLOOR_GB" if os.environ.get("RM_POOL_FLOOR_GB") else f"ops.`{FLOOR_KEY}` in slot_rules.json"
+        return (f"disk floor: {r['root_free_gb']} GB free on the filesystem for {dest.parent}, less the largest clone "
+                f"({r['largest_clone_gb']} GB), is under the {r['floor_gb']:.0f} GB floor ({source}); free disk or "
                 f"remove a finished clone, then retry")
     return None
 

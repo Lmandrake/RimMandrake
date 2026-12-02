@@ -28,6 +28,8 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
 - **whole_send_uses_measured_room_and_ticket_order.** An open Codex-ordered item with a non-selftest
   check reaches the whole runner. An over-line host, missing tools, a conflicting order, a stop or
   an existing claim keeps it from starting there.
+- **whole_job_disk_floor_reads_each_hosts_pool.** A host's disk-floor decision uses its own pool filesystem
+  and configured floor. The refusal names that pool path and the source of the floor.
 - **an_uncertain_send_keeps_one_claim.** Losing the launch reply leaves the attempt claimed. A definite
   refusal permits a later attempt. Another start cannot replace a possibly live attempt.
 - **whole_jobs_appear_in_work_in_hand.** A provider job appears on the Maturation page and in the
