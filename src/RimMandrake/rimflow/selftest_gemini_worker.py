@@ -1077,6 +1077,21 @@ def t_control_replica_reads_holds_and_advancing_and_fails_closed():
     HR.t_control_replica_reads_holds_and_advancing_and_fails_closed()
 
 
+def t_door_snapshot_arbitrates_with_git_replay_and_fails_closed():
+    import selftest_gemini_worker_door as DR
+    DR.t_door_snapshot_arbitrates_with_git_replay_and_fails_closed()
+
+
+def t_door_hear_tracks_cursor_and_passes_messages_as_data_only():
+    import selftest_gemini_worker_door as DR
+    DR.t_door_hear_tracks_cursor_and_passes_messages_as_data_only()
+
+
+def t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage():
+    import selftest_gemini_worker_door as DR
+    DR.t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage()
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -1107,6 +1122,9 @@ def main():
         t_hang_guard_ends_the_session_process_group,
         t_work_router_starters_refuse_gemini_marked_tickets,
         t_control_replica_reads_holds_and_advancing_and_fails_closed,
+        t_door_snapshot_arbitrates_with_git_replay_and_fails_closed,
+        t_door_hear_tracks_cursor_and_passes_messages_as_data_only,
+        t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage,
     )
     bad = 0
     for fn in tests:
