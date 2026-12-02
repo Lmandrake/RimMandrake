@@ -170,7 +170,8 @@ def selftest():
         bad += not ok
         print(("ok  " if ok else "FAIL") + " %-62s exit %d (want %d)  %s" % (name, got, want, line[:110]))
     # the C# must give the judge something to read: Info() emits matAlpha= from a decal material's colour
-    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Source", "RM_WorldDecals.cs"), encoding="utf-8").read()
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Source", "RM_WorldDecals.cs"), encoding="utf-8") as fh:
+        src = fh.read()
     body = re.search(r"public static string Info\(\)\s*\{(.*?)\n        \}", src, re.S)
     emits = bool(body) and '" matAlpha="' in body.group(1) and ".color.a" in body.group(1)
     bad += not emits
@@ -208,19 +209,58 @@ def selftest():
         bad += got != want
         print(("ok  " if got == want else "FAIL") + " %-62s %s" % (name, got))
     import tempfile
-    d = tempfile.mkdtemp()
-    for name, rec, blob, want in (("verdict: PASS on these bytes", {"verdict": "PASS", "src_blob": "abc"}, "abc", 0),
-                                  ("verdict: PASS on older bytes", {"verdict": "PASS", "src_blob": "old"}, "abc", 1),
-                                  ("verdict: last run FAIL", {"verdict": "FAIL", "src_blob": "abc"}, "abc", 1),
-                                  ("verdict: last run UNMEASURED", {"verdict": "UNMEASURED", "src_blob": "abc"}, "abc", 1),
-                                  ("verdict: no record", None, "abc", 1),
-                                  ("verdict: hash unreadable", {"verdict": "PASS", "src_blob": None}, "", 1)):
-        f = os.path.join(d, name.replace(" ", "_").replace(":", "") + ".json")
-        if rec is not None:
-            json.dump(rec, open(f, "w"))
-        got = verdict(f, blob)
-        bad += got != want
-        print(("ok  " if got == want else "FAIL") + " %-62s exit %d (want %d)" % (name, got, want))
+    with tempfile.TemporaryDirectory() as d:
+        for name, rec, blob, want in (("verdict: PASS on these bytes", {"verdict": "PASS", "src_blob": "abc"}, "abc", 0),
+                                      ("verdict: PASS on older bytes", {"verdict": "PASS", "src_blob": "old"}, "abc", 1),
+                                      ("verdict: last run FAIL", {"verdict": "FAIL", "src_blob": "abc"}, "abc", 1),
+                                      ("verdict: last run UNMEASURED", {"verdict": "UNMEASURED", "src_blob": "abc"}, "abc", 1),
+                                      ("verdict: no record", None, "abc", 1),
+                                      ("verdict: hash unreadable", {"verdict": "PASS", "src_blob": None}, "", 1)):
+            f = os.path.join(d, name.replace(" ", "_").replace(":", "") + ".json")
+            if rec is not None:
+                with open(f, "w", encoding="utf-8") as fh:
+                    json.dump(rec, fh)
+            got = verdict(f, blob)
+            bad += got != want
+            print(("ok  " if got == want else "FAIL") + " %-62s exit %d (want %d)" % (name, got, want))
+        # stage() refusal / commit-failure contracts: neither writes RESULT, and a refused write never runs restore/commit
+        refuse_calls = []
+
+        def fake_refuse(tool, **p):
+            refuse_calls.append(tool)
+            if tool == "jawa/static_call" and p.get("method") == "Probe":
+                return {"result": P}
+            if tool == "jawa/world_tile_get":
+                return {"tiles": [rows[2]]}
+            if tool == "jawa/world_tile_set":
+                return {"success": False, "error": "canonical save refused"}
+            return {"success": True}
+
+        res_ref = os.path.join(d, "stage_refused.json")
+        rc_ref = stage(call=fake_refuse, result_path=res_ref, sleep=lambda _: None)
+        ok_ref = rc_ref == 2 and refuse_calls == ["jawa/static_call", "jawa/world_tile_get", "jawa/world_tile_set"] and not os.path.exists(res_ref)
+        bad += not ok_ref
+        print(("ok  " if ok_ref else "FAIL") + " %-62s exit %d calls=%s" % ("stage: refused write skips restore and RESULT", rc_ref, refuse_calls))
+
+        commit_calls = []
+
+        def fake_commit_fail(tool, **p):
+            commit_calls.append(tool)
+            if tool == "jawa/static_call" and p.get("method") == "Probe":
+                return {"result": P}
+            if tool == "jawa/world_tile_get":
+                return {"tiles": [rows[2]]}
+            if tool == "jawa/world_tile_set":
+                return {"success": True}
+            if tool == "jawa/world_commit":
+                return {"success": False, "error": "commit failed"}
+            return {"success": True}
+
+        res_cf = os.path.join(d, "stage_commit_fail.json")
+        rc_cf = stage(call=fake_commit_fail, result_path=res_cf, sleep=lambda _: None)
+        ok_cf = rc_cf == 2 and "jawa/world_tile_set" in commit_calls[3:] and not os.path.exists(res_cf)
+        bad += not ok_cf
+        print(("ok  " if ok_cf else "FAIL") + " %-62s exit %d calls=%s" % ("stage: failed commit restores, exits 2, skips RESULT", rc_cf, commit_calls))
     print("RESULT %s: %d judge cases + Info source + staging and verdict cases, %d wrong" % ("PASS" if not bad else "FAIL", len(CASES), bad))
     return 1 if bad else 0
 
@@ -300,8 +340,8 @@ def _static(call, method, args):
     return json.dumps(call("jawa/static_call", type=T, method=method, args=args))
 
 
-def stage():
-    call = _connect()
+def stage(call=None, result_path=RESULT, sleep=time.sleep):
+    call = _connect() if call is None else call
     probe = _static(call, "Probe", STAGE_BIOME)
     if '"success": false' in probe and "atlas" not in probe:
         print("UNMEASURED: no bridge: %s" % probe[:300]); return 2
@@ -313,18 +353,22 @@ def stage():
     if not ids:
         print("UNMEASURED: no flat dry land tile in tiles 0-%d" % (SCAN - 1)); return 2
     before = [r for r in rows if r["tile"] in ids]
+    w = call("jawa/world_tile_set", tiles=",".join(map(str, ids)), biome=STAGE_BIOME, hilliness="Flat")
+    if not w.get("success"):
+        print("UNMEASURED: the world refused the staging write (a canonical save refuses it): %s" % json.dumps(w)[:300])
+        return 2
     readings, code, line = [], 2, "UNMEASURED: not run"
     try:
-        w = call("jawa/world_tile_set", tiles=",".join(map(str, ids)), biome=STAGE_BIOME, hilliness="Flat")
-        if not w.get("success"):
-            print("UNMEASURED: the world refused the staging write (a canonical save refuses it): %s" % json.dumps(w)[:300])
-            return 2
         c = call("jawa/world_commit")
-        print("staged %s on tiles %s; commit: %s" % (STAGE_BIOME, ids, [s.get("step") + ":" + s.get("status") for s in c.get("steps", [])][:3]))
+        if not c.get("success"):
+            print("UNMEASURED: world_commit failed: %s" % json.dumps(c)[:300])
+            return 2
+        print("staged %s on tiles %s; commit: %s" % (
+            STAGE_BIOME, ids, ["%s:%s" % (s.get("step"), s.get("status")) for s in c.get("steps", [])][:3]))
         codes, alts, limits = [], [], (None, None)
         for alt in STAGE_ALTS:
             call("jawa/world_view", show=True, centerTile=ids[0], altitude=alt, northUp=True)
-            time.sleep(2.0)   # the fade runs in the terrain layer's Alpha getter, once per drawn frame
+            sleep(2.0)   # the fade runs in the terrain layer's Alpha getter, once per drawn frame
             info = _static(call, "Info", "")
             k, ln = judge(probe, info, staged=True)
             readings.append({"altitude": alt, "read_altitude": num(info, "altitude"), "info": info[:600], "verdict": ln})
@@ -350,11 +394,11 @@ def stage():
            "src": "src/RimMandrake/BiomesShell/Source/RM_WorldDecals.cs", "src_blob": src_hash(),
            "game": game_name(), "probe": probe[:200], "tiles": ids, "restored": restored, "readings": readings,
            "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
-    with open(RESULT, "w", encoding="utf-8") as f:
+    with open(result_path, "w", encoding="utf-8") as f:
         json.dump(rec, f, indent=1)
         f.write("\n")
     print(line)
-    print("recorded: %s" % RESULT)
+    print("recorded: %s" % result_path)
     return code
 
 
@@ -362,7 +406,8 @@ def verdict(path=RESULT, blob=None):
     """-> exit 0 when the recorded staged run PASSED on the current bytes of RM_WorldDecals.cs, else 1."""
     blob = src_hash() if blob is None else blob
     try:
-        rec = json.load(open(path, encoding="utf-8"))
+        with open(path, encoding="utf-8") as fh:
+            rec = json.load(fh)
     except (OSError, ValueError) as e:
         print("FAIL: no staged live run recorded (%s)" % e); return 1
     if rec.get("verdict") != "PASS":
