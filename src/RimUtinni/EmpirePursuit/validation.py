@@ -196,6 +196,8 @@ def normal_raid_pool_gate_flips_both_ways(t):
     could pass by coincidence)."""
     with t.component("mechanoid_excluded_when_canDoNormalRaid_false", beyond_toggle=True):
         r = t.bridge_call("jawa/raid_preview", points=2000)
+        if t._guard() and not (r or {}).get("success"):
+            raise ExpectationFailed("UNMEASURED: jawa/raid_preview did not succeed: %r" % (r,))
         factions = (r or {}).get("factions") or (r or {}).get("hostileFactions") or []
         # RaidPreview (JawaBenchEventTools.cs) returns each hostile faction as
         # {def, name, canStageAttacks} -- the key is "def", never "defName".
@@ -248,10 +250,17 @@ def raid_and_warning_timers_fire(t):
 
     with t.component("pursuit_alert_active", beyond_toggle=True):
         r = t.bridge_call("jawa/alerts_list")
+        if t._guard() and not (r or {}).get("success"):
+            raise ExpectationFailed("UNMEASURED: jawa/alerts_list did not succeed: %r" % (r,))
         alerts = (r or {}).get("alerts") or []
-        names = [a.get("defName", a.get("label", a)) if isinstance(a, dict) else a
-                for a in alerts]
-        ok = any("pursuit" in str(n).lower() for n in names)
+        # AlertsList (JawaBenchStoryTools.cs) returns {type, active, label, ...}
+        # with no defName; Alert_PursuitFactionThreat's label is "{0} threat".
+        names = [
+            "%s %s" % (a.get("type") or a.get("defName") or "", a.get("label") or "")
+            if isinstance(a, dict) else str(a)
+            for a in alerts
+        ]
+        ok = any("pursuit" in n.lower() for n in names)
         t._record("alerts_list -> %r" % names, ok)
         if not ok:
             raise ExpectationFailed(
@@ -283,8 +292,8 @@ def ladder_rungs_resolve(t):
             defs=";".join("RUT_EmpireRungDef/%s" % d
                           for d, _ in LADDER_RUNGS.values()),
             fields="rungIndex,kind")
-        if not (r or {}).get("success"):
-            raise ExpectationFailed("jawa/get_defs did not succeed (UNMEASURED): %r" % r)
+        if t._guard() and not (r or {}).get("success"):
+            raise ExpectationFailed("UNMEASURED: jawa/get_defs did not succeed: %r" % r)
         rows = (r or {}).get("defs", (r or {}).get("results", [])) or []
         by_name = {d.get("defName"): (d.get("fields") or {}) for d in rows}
         for idx, (name, kind) in LADDER_RUNGS.items():
