@@ -93,8 +93,8 @@ class ValueType:
                     or tuple(k for k, _ in self.fields) != self.keys):
                 raise ValueError(f"{self.kind} has invalid fields")
         elif self.kind == "list":
-            if not isinstance(self.item, ValueType) or self.item.kind == "list":
-                raise ValueError("list needs a scalar or map item type")
+            if not isinstance(self.item, ValueType):
+                raise ValueError("list needs an item type")
         elif self.kind == "map":
             if not isinstance(self.item, ValueType) or (self.key_type is None and self.item.kind in ("list", "map")):
                 raise ValueError("map needs a scalar item type or fields")
@@ -402,7 +402,7 @@ DECLARATIONS = registry((
                 "caps-and-limits", _LANE, ("bundle_full_n",)),
     Declaration("ticket_lane.max_runs_per_item", ValueType("int", bounds=(1, 10)), 2,
                 "Unbounded reruns on one ticket create an automatic churn loop spending the account.",
-                "Owner condition 2026-11-14: no automatic loops; retired Relentless churned items on 2026-11-05.",
+                "Owner condition 2026-11-14: no automatic loops after the 2026-11-05 automatic rerun churn.",
                 "caps-and-limits", _LANE, ("max_runs_per_item",)),
     Declaration("ticket_lane.max_chain_depth", ValueType("int", bounds=(0, 10)), 2,
                 "Lane runs filing follow-up items that the lane then launches create an unbounded self-feeding chain.",
@@ -578,6 +578,234 @@ DECLARATIONS = registry((
                 "Runaway spend by one quiet-scan helper drains the account.",
                 "Matches list_dispatch and red_dispatch Sonnet watchdog cap ($50 list USD).",
                 "caps-and-limits", "src/RimMandrake/rimflow/quiet_scan.json", ("sonnet_cap_usd",)),
+    # Step 6 (slot-allocator, group 3): rules of src/RimMandrake/Utils/slot_rules.json.
+    Declaration("slot_allocator.conductor_window.open_min", ValueType("int", bounds=(0, 240)), 3,
+                "Too long leaves the Conductor window uncapped after the owner steps away; too short caps live work.",
+                "Owner ruling 2026-10-29: open policy applies within 20 min of the owner's last typed message.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("conductor_window", "open_min")),
+    Declaration("slot_allocator.conductor_window.cap_n", ValueType("int", bounds=(0, 20)), 3,
+                "Uncapped background Conductor helpers drain the account after the owner stops typing.",
+                "Owner ruling 2026-10-29: relax to 2 subagents after the 20-minute open window.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("conductor_window", "cap_n")),
+    Declaration("slot_allocator.advisory.enabled", ValueType("bool"), 3,
+                "Token pacing unexpectedly cuts placed seats or fails to restore pacing when toggled.",
+                "Owner ruling 2026-11-02: token limits stay advisory so pacing advises without cutting seats.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("advisory", "enabled")),
+    Declaration("slot_allocator.advisory.n_total", ValueType("int", bounds=(0, 30)), 3,
+                "Advisory mode places too few seats to keep work moving or too many for the machine.",
+                "Owner ruling 2026-11-04 raised advisory placed total to 10 (matching total_max).",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("advisory", "n_total")),
+    Declaration("slot_allocator.role_runs",
+                ValueType("map", bounds=(0, 32), key_type=ValueType("str", bounds=(1, 128)),
+                          item=ValueType("int", bounds=(0, 20))), 3,
+                "Role runs either get starved by CONDUCTOR N=0 or fan out unbounded subagents on the shared account.",
+                "Measured 2026-11-15 to 20: Designer/retake exams need 5, detached runs 5, rewrite batches 1 reader.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("role_runs",)),
+    Declaration("slot_allocator.split.rule", ValueType("enum", choices=("v3", "share")), 3,
+                "Wrong split rule starves the Maturation Pipeline or breaks rollback to v2 share.",
+                "v3 gives Maturation the machine total while Conductor gets conductor_session_n when active.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("split", "rule")),
+    Declaration("slot_allocator.split.conductor_session_n", ValueType("int", bounds=(0, 20)), 3,
+                "Too small blocks interactive Conductor work; too large crowds out Maturation.",
+                "Baseline 3 helpers for the active BENCH/Conductor session.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("split", "conductor_session_n")),
+    Declaration("slot_allocator.total_max", ValueType("int", bounds=(1, 30)), 3,
+                "Unbounded concurrent helpers overload Archmagi with diminishing returns.",
+                "Operating modes §3.1: more than about 10 helpers at once never paid.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("total_max",)),
+    Declaration("slot_allocator.fallback_n",
+                ValueType("map", bounds=(1, 16), key_type=ValueType("str", bounds=(1, 64)),
+                          item=ValueType("int", bounds=(0, 20))), 3,
+                "When usage readings are UNMEASURED, spawning without a declared seat bound risks runaway fanout.",
+                "Conductor call 2026-11-30: declared UNMEASURED-usage fallback (BENCH 3, MATURATION 1), never a missing-row default.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("fallback_n",)),
+    Declaration("slot_allocator.burn_account", ValueType("str", bounds=(1, 64)), 3,
+                "Allocator paces against the wrong account when pinned stale or misconfigured.",
+                "auto follows the account whose latest MEASURED reading came from this machine's live login.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("burn_account",)),
+    Declaration("slot_allocator.token.dark.n", ValueType("int", bounds=(0, 10)), 3,
+                "Launching helpers in DARK mode exhausts the remaining 2% weekly quota.",
+                "Operating modes §1.1: DARK places 0 helpers.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "DARK", "n")),
+    Declaration("slot_allocator.token.dark.enter_pct_used_ge", ValueType("int", bounds=(50, 100)), 3,
+                "Entering DARK too late hits 100% exhaustion; too early leaves quota stranded.",
+                "Operating modes §1.1: enter DARK at >= 98% weekly quota used.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "DARK", "enter_pct_used_ge")),
+    Declaration("slot_allocator.token.almost_out.n", ValueType("int", bounds=(0, 10)), 3,
+                "Placing too many helpers at low runway burns out the week early.",
+                "Operating modes §1.1: ALMOST_OUT limits pacing to 1 helper.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "ALMOST_OUT", "n")),
+    Declaration("slot_allocator.token.almost_out.enter_p_lt", ValueType("float", bounds=(0.0, 5.0)), 3,
+                "Missing low pace ratio lets heavy burn continue into quota exhaustion.",
+                "Operating modes §1.1: enter ALMOST_OUT when pace ratio P < 0.5.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "ALMOST_OUT", "enter_p_lt")),
+    Declaration("slot_allocator.token.almost_out.leave_p_gt", ValueType("float", bounds=(0.0, 5.0)), 3,
+                "Without hysteresis the allocator flaps rapidly between ALMOST_OUT and CRUISE.",
+                "Operating modes §1.1: leave ALMOST_OUT only once P > 0.8.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "ALMOST_OUT", "leave_p_gt")),
+    Declaration("slot_allocator.token.almost_out.leave_hold_h", ValueType("int", bounds=(0, 48)), 3,
+                "Leaving ALMOST_OUT on a brief meter spike resumes burn prematurely.",
+                "Operating modes §1.1: require P > 0.8 held for 2 h before leaving ALMOST_OUT.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "ALMOST_OUT", "leave_hold_h")),
+    Declaration("slot_allocator.token.cruise.n", ValueType("int", bounds=(1, 20)), 3,
+                "Too high burns the week ahead of pace; too low idles healthy quota.",
+                "Operating modes §1.1: nominal CRUISE ceiling is 6 helpers.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "CRUISE", "n")),
+    Declaration("slot_allocator.token.cruise.steps",
+                ValueType("list", bounds=(0, 20),
+                          item=ValueType("list", bounds=(2, 2), item=ValueType("scalar"))), 3,
+                "Without unmeasured-rate steps, CRUISE either overshoots or stalls before burn slope is known.",
+                "Operating modes §1.1: P < 0.8 -> 2, < 1.0 -> 3, < 1.2 -> 4, else cruise.n.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "CRUISE", "steps")),
+    Declaration("slot_allocator.token.burn.n", ValueType("int", bounds=(1, 30)), 3,
+                "Too low strands expiring weekly quota before reset; too high overloads the machine.",
+                "Operating modes §1.1: BURN allows up to 10 helpers when surplus approaches reset.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "BURN", "n")),
+    Declaration("slot_allocator.token.burn.enter_p_gt", ValueType("float", bounds=(0.5, 10.0)), 3,
+                "Entering BURN without real surplus exhausts the week early.",
+                "Operating modes §1.1: enter BURN when P > 1.5.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "BURN", "enter_p_gt")),
+    Declaration("slot_allocator.token.burn.enter_reset_h_lt", ValueType("int", bounds=(1, 168)), 3,
+                "Entering BURN too early in the week burns quota needed later.",
+                "Operating modes §1.1: enter BURN only within 48 h of weekly reset.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "BURN", "enter_reset_h_lt")),
+    Declaration("slot_allocator.token.burn.leave_p_lt", ValueType("float", bounds=(0.5, 10.0)), 3,
+                "Staying in BURN after surplus shrinks drains the final hours.",
+                "Operating modes §1.1: leave BURN when P < 1.2.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "BURN", "leave_p_lt")),
+    Declaration("slot_allocator.token.burn.leave_reset_h_lt", ValueType("int", bounds=(0, 168)), 3,
+                "Staying at max burn right up to reset risks hitting 100% before reset lands.",
+                "Operating modes §1.1: leave BURN within 6 h of reset.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "BURN", "leave_reset_h_lt")),
+    Declaration("slot_allocator.token.sweep.n", ValueType("int", bounds=(0, 20)), 3,
+                "Post-reset SWEEP too high burns a fresh week before slope calibrates.",
+                "Operating modes §1.1: SWEEP places 3 helpers right after reset.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "SWEEP", "n")),
+    Declaration("slot_allocator.token.sweep.hold_h", ValueType("int", bounds=(0, 72)), 3,
+                "Too short leaves SWEEP before fresh-week burn rate stabilizes.",
+                "Operating modes §1.1: hold SWEEP for 12 h after reset.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "SWEEP", "hold_h")),
+    Declaration("slot_allocator.token.cross_hold_h", ValueType("int", bounds=(0, 48)), 3,
+                "Stepping up immediately on a noisy reading causes mode oscillation.",
+                "Operating modes §1.1: require 2 h hold before stepping up a token mode.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "cross_hold_h")),
+    Declaration("slot_allocator.token.min_mode_min", ValueType("int", bounds=(0, 1440)), 3,
+                "Rapid upward mode changes destabilize pacing.",
+                "Operating modes §1.1: minimum 60 min in a mode before stepping up.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "min_mode_min")),
+    Declaration("slot_allocator.token.session_brake_pct_used_gt", ValueType("int", bounds=(50, 100)), 3,
+                "Launching helpers into a nearly exhausted 5-hour window causes immediate API refusals.",
+                "Operating modes §1.5 rule 2: stop new helpers when 5-hour session window exceeds 90% used.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "session_brake_pct_used_gt")),
+    Declaration("slot_allocator.fit.window_h", ValueType("int", bounds=(1, 48)), 3,
+                "Too short amplifies noise in burn-rate fit; too long lags real load shifts.",
+                "Operating modes §9: 3 h window for measured burn-rate fit.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("fit", "window_h")),
+    Declaration("slot_allocator.fit.slope_min_points", ValueType("int", bounds=(2, 100)), 3,
+                "Fitting a burn slope from too few meter points produces wild helper estimates.",
+                "Operating modes §9: require at least 4 usage series points before using slope.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("fit", "slope_min_points")),
+    Declaration("slot_allocator.fit.slope_min_span_h", ValueType("float", bounds=(0.1, 48.0)), 3,
+                "Computing slope over a tiny span exaggerates quantization jitter.",
+                "Operating modes §9: require at least 1.5 h span across series points.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("fit", "slope_min_span_h")),
+    Declaration("slot_allocator.fit.msgs_per_pct", ValueType("int", bounds=(10, 100000)), 3,
+                "Bad message-to-percent calibration misprices helpers before meter slope is available.",
+                "Calibrated 2026-10-26 from 6 days of usage ledger message counts against weekly % (1460 msgs/%).",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("fit", "msgs_per_pct")),
+    Declaration("slot_allocator.fit.min_mean_helpers", ValueType("float", bounds=(0.01, 20.0)), 3,
+                "Dividing by near-zero mean helpers blows up the pace fit.",
+                "Operating modes §9: require mean helpers >= 0.5 over window.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("fit", "min_mean_helpers")),
+    Declaration("slot_allocator.fit.raise_step", ValueType("int", bounds=(1, 10)), 3,
+                "Jumping N up by many slots in one check overshoots sustainable burn.",
+                "Operating modes §9: raise fitted total by at most 1 per 15-min check; lower at once.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("fit", "raise_step")),
+    Declaration("slot_allocator.spare.min_pct_left", ValueType("int", bounds=(0, 100)), 3,
+                "Recommending nearly empty spare accounts wastes operator switches.",
+                "Only recommend unburned spare accounts with at least 10% weekly quota left.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("spare", "min_pct_left")),
+    Declaration("slot_allocator.lent_accounts",
+                ValueType("map", bounds=(0, 16), key_type=ValueType("str", bounds=(1, 64)),
+                          item=ValueType(
+                              "map",
+                              keys=("max_used_by_us_pct", "prefer_start_of_week_h", "floor_pct_left",
+                                    "off_limits_through"),
+                              fields=(
+                                  ("max_used_by_us_pct", ValueType("int", bounds=(0, 100))),
+                                  ("prefer_start_of_week_h", ValueType("int", bounds=(0, 168))),
+                                  ("floor_pct_left", ValueType("int", bounds=(0, 100))),
+                                  ("off_limits_through", ValueType("str", bounds=(0, 64))),
+                              ),
+                              required=("max_used_by_us_pct", "prefer_start_of_week_h", "floor_pct_left"),
+                          )), 3,
+                "Crowding out a lent account violates the owner's explicit cap and window for Steve's account.",
+                "Owner rulings 2026-10-27/28: Steve max 48% used, within 48 h of fresh reset, 10% safety floor.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("lent_accounts",)),
+    Declaration("slot_allocator.queue.paydown_enter",
+                ValueType("map", keys=("A1_gt", "D1_ge"), item=ValueType("int", bounds=(0, 10000)),
+                          required=("A1_gt", "D1_ge")), 3,
+                "Queue backlog grows unchecked without entering paydown mode.",
+                "Operating modes §1.2: enter paydown when A1 > 100 or D1 >= 10.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("queue", "paydown_enter")),
+    Declaration("slot_allocator.queue.paydown_leave",
+                ValueType("map", keys=("A1_lt", "D1_lt"), item=ValueType("int", bounds=(0, 10000)),
+                          required=("A1_lt", "D1_lt")), 3,
+                "Leaving paydown too early causes oscillation on queue backlog.",
+                "Operating modes §1.2: leave paydown when A1 < 60 and D1 < 5.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("queue", "paydown_leave")),
+    Declaration("slot_allocator.presence.bench_min", ValueType("int", bounds=(1, 240)), 3,
+                "Treating the owner as absent too soon starts payback during active work; too late delays payback.",
+                "Active BENCH presence lasts 30 min from last typed message.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("presence", "bench_min")),
+    Declaration("slot_allocator.presence.afk_min", ValueType("int", bounds=(1, 480)), 3,
+                "Misclassifying AFK status delays or misreports presence state.",
+                "60 min idle marks owner AFK.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("presence", "afk_min")),
+    Declaration("slot_allocator.overage.finish_margin_h", ValueType("int", bounds=(0, 48)), 3,
+                "Spreading overage payback right up to reset leaves no margin before exhaustion.",
+                "Pay back owed helper-hours with 6 h margin before weekly reset.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("overage", "finish_margin_h")),
+    Declaration("slot_allocator.overage.min_window_h", ValueType("int", bounds=(1, 48)), 3,
+                "Dividing owed hours by a near-zero window causes extreme payback cuts.",
+                "Minimum 1 h payback divisor window.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("overage", "min_window_h")),
+    Declaration("slot_allocator.overage.default_window_h", ValueType("int", bounds=(1, 168)), 3,
+                "When reset time is unknown, payback needs a bounded horizon.",
+                "24 h default payback horizon when weekly reset time is unavailable.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("overage", "default_window_h")),
+    Declaration("slot_allocator.overage.bench_floor", ValueType("int", bounds=(0, 10)), 3,
+                "Payback cutting BENCH to 0 locks the Conductor out completely.",
+                "BENCH never drops below 1 helper during payback.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("overage", "bench_floor")),
+    Declaration("slot_allocator.overage.max_accrual_dt_h", ValueType("int", bounds=(1, 24)), 3,
+                "A long gap between checks invents phantom overage hours.",
+                "Cap single-interval overage accrual at 1 h.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("overage", "max_accrual_dt_h")),
+    Declaration("slot_allocator.helpers.live_window_s", ValueType("int", bounds=(60, 7200)), 3,
+                "Too short drops active silent helpers from slot count; too long holds dead slots.",
+                "900 s (above 600 s silence kill) treats ambiguous active transcripts as running.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("helpers", "live_window_s")),
+    Declaration("slot_allocator.ops.stale_min", ValueType("int", bounds=(1, 240)), 3,
+                "A dead ops_watch reading silently steers allocator brakes with stale numbers.",
+                "Ignore ops_watch status older than 45 min and report it stale.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("ops", "stale_min")),
+    Declaration("slot_allocator.ops.disk_brake_free_gb", ValueType("int", bounds=(10, 2000)), 3,
+                "Clones and helpers fill the root filesystem without a shared disk floor.",
+                "210 GB matches DISK_LOW (one worst day of scratch growth: 207 GB on 2026-10-26).",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("ops", "disk_brake_free_gb")),
+    Declaration("slot_allocator.ops.disk_brake_total", ValueType("int", bounds=(0, 10)), 3,
+                "Too high under disk brake keeps filling the disk; 0 blocks cleanup helpers.",
+                "1 helper under disk brake: enough to clear scratch without filling disk.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("ops", "disk_brake_total")),
+    Declaration("slot_allocator.ops.steve_stall_min", ValueType("int", bounds=(1, 240)), 3,
+                "A stalled SteveDesktop test lane goes unseen.",
+                "Flag SteveDesktop lane as stalled after 30 min without progress.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("ops", "steve_stall_min")),
+    Declaration("slot_allocator.ops.steve_invalid_streak", ValueType("int", bounds=(1, 20)), 3,
+                "Repeated invalid SteveDesktop test results go unnoticed.",
+                "Flag SteveDesktop lane after 3 consecutive invalid results.",
+                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("ops", "steve_invalid_streak")),
 ), RULES)
 _PRODUCTION_DECLARATIONS = dict(DECLARATIONS)
 
@@ -783,12 +1011,21 @@ def undo_in_transaction(conn, act, why, *, owner_said=None, by_card=None, per_ru
                   per_ruling=per_ruling, undoes=act["id"], now=now)
 
 
+def _strip_doc_keys(value):
+    """Strip inline `_`-prefixed JSON documentation keys when importing settings maps from files."""
+    if isinstance(value, dict):
+        return {k: _strip_doc_keys(v) for k, v in value.items() if not str(k).startswith("_")}
+    if isinstance(value, list):
+        return [_strip_doc_keys(v) for v in value]
+    return value
+
+
 def _source_value(raw, key):
     for part in key:
         if not isinstance(raw, dict) or part not in raw:
             raise KeyError(".".join(key))
         raw = raw[part]
-    return raw
+    return _strip_doc_keys(raw)
 
 
 def _source_json(path):
@@ -836,6 +1073,46 @@ def migrate(step, *, root=None, p=None):
     import control_snapshot as SNAP
     SNAP.notify_act(p)
     return act, False
+
+
+def unmigrate(step, *, root=None, p=None):
+    """Write the store's current values for `step` back into its old source file form (Group 3 undo path)."""
+    _lookup(step, STEPS, "migration step")
+    decls = [d for d in DECLARATIONS.values() if d.step == step]
+    if not decls:
+        raise C.Refused(f"{step} declares no setting")
+    root = Path(REPO if root is None else root)
+    vals = read_snapshot([d.name for d in decls], p=p)
+    by_source = {}
+    for d in decls:
+        by_source.setdefault(d.source, []).append(d)
+    restored = {}
+    for src, src_decls in sorted(by_source.items()):
+        target = root / src
+        pre_store = target.with_name(target.name + ".pre-store")
+        if pre_store.is_file():
+            doc = _source_json(pre_store)
+        elif target.is_file():
+            doc = _source_json(target)
+        else:
+            doc = {}
+        for d in src_decls:
+            _set_nested(doc, d.key, vals[d.name])
+        target.parent.mkdir(parents=True, exist_ok=True)
+        raw = (json.dumps(doc, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        fd, tmp_name = tempfile.mkstemp(prefix=f".{target.name}.", dir=str(target.parent))
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(raw)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp_name, str(target))
+        except BaseException:
+            if os.path.exists(tmp_name):
+                os.unlink(tmp_name)
+            raise
+        restored[src] = sorted(d.name for d in src_decls)
+    return restored
 
 
 def _import_owner_in_txn(conn, holds_list, act):
@@ -1533,6 +1810,9 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("census").add_argument("--step")
     commands.add_parser("migrate").add_argument("step")
+    unmig = commands.add_parser("unmigrate", help="write current store values of a step back into its old file form")
+    unmig.add_argument("step")
+    unmig.add_argument("--root")
     back = commands.add_parser("restore", help="build a new store from an acts export")
     back.add_argument("--from", dest="source", required=True)
     back.add_argument("--to", dest="destination", required=True)
@@ -1542,6 +1822,11 @@ def main(argv=None):
             code, lines = C.OK, [f"restored revision {restore(args.source, args.destination)} to {args.destination}"]
         elif args.command == "census":
             code, lines = census(args.step)
+        elif args.command == "unmigrate":
+            res = unmigrate(args.step, root=args.root)
+            code = C.OK
+            lines = [f"unmigrated {args.step}: wrote {len(names)} setting(s) to {src}"
+                     for src, names in sorted(res.items())]
         else:
             act, already = migrate(args.step)
             code, lines = C.OK, [f"{args.step} already imported by {act['id']}"] if already else write_lines(act)

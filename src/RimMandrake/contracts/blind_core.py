@@ -46,6 +46,7 @@ MASK = "[…]"
 
 # ---- account and model names (the same sources blind_view always read; never hard-coded beyond the built-in set)
 ACCOUNT_NAMES = frozenset({"lukas", "steven", "system", "codex", "sonnet", "opus", "haiku"})
+_DEFAULT_SLOT_RULES = os.path.realpath(os.path.join(SRC, "Utils", "slot_rules.json"))
 RULE_FILES = (os.path.join(SRC, "Utils", "slot_rules.json"), os.path.join(SRC, "Utils", "ops_watch_rules.json"))
 _names_cache = {}
 
@@ -54,9 +55,24 @@ class RegistryUnavailable(RuntimeError):
     """An account rule file could not be read: no blind page may be built (the name set would be incomplete)."""
 
 
+def _store_lent_accounts():
+    import control as C
+    import control_settings as S
+    try:
+        v = S.setting("slot_allocator.lent_accounts")
+    except (S.SettingUnreadable, S.SettingMissing, C.Refused) as e:
+        raise RegistryUnavailable("account rules unreadable: control store slot_allocator.lent_accounts: %s" % e) from e
+    if not isinstance(v, dict):
+        raise RegistryUnavailable("account rules malformed: slot_allocator.lent_accounts")
+    return v
+
+
 def _stamp():
     out = []
     for rule in RULE_FILES:
+        if os.path.realpath(rule) == _DEFAULT_SLOT_RULES:
+            out.append(("store:slot_allocator.lent_accounts", tuple(sorted(_store_lent_accounts().keys())), 0))
+            continue
         fn = settings_path(rule)
         try:
             st = os.stat(fn)
@@ -74,11 +90,14 @@ def _registry():
     if stamp not in _names_cache:
         names, keys = set(ACCOUNT_NAMES), set()
         for fn, _mtime, _size in stamp:
-            try:
-                with open(fn, encoding="utf-8") as f:
-                    d = json.load(f)
-            except (OSError, ValueError) as e:
-                raise RegistryUnavailable("account rules unreadable: %s" % os.path.basename(fn)) from e
+            if fn == "store:slot_allocator.lent_accounts":
+                d = {"lent_accounts": _store_lent_accounts()}
+            else:
+                try:
+                    with open(fn, encoding="utf-8") as f:
+                        d = json.load(f)
+                except (OSError, ValueError) as e:
+                    raise RegistryUnavailable("account rules unreadable: %s" % os.path.basename(fn)) from e
             if not isinstance(d, dict):
                 raise RegistryUnavailable("account rules malformed: %s" % os.path.basename(fn))
             for k in ("lent_accounts", "accounts"):

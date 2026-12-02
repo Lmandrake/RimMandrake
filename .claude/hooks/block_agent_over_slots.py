@@ -186,7 +186,7 @@ def decide(payload, now=None):
     if str(UTILS) not in sys.path:
         sys.path.insert(0, str(UTILS))
     import slot_allocator as SA
-    rules = SA.load_rules(os.environ.get("RM_SLOT_RULES") or UTILS / "slot_rules.json")
+    rules = SA.load_rules(os.environ.get("RM_SLOT_RULES") or None)
     if seat not in (rules.get("enforce_seats") or []) or seat not in SA.SEAT_PROJECT:
         return None
     drain = draining(seat, payload, now)

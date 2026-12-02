@@ -325,7 +325,7 @@ def read_lane_settings(ctx):
                     "lift": './pipe set ticket_lane.enabled true --why "..."'})
     if _dig(raw, "codex_lane.enabled") is False:
         lift = ("set `codex_lane.enabled` true in %s, then ./publish it" % f if explicit
-                else './pipe set codex_lane.enabled true --why "..."')
+                else './pipe set ticket_lane.codex_lane.enabled true --why "..."')
         out.append({"reach": STAGE, "what": "The Codex lane is switched off: no ticket goes to Codex", "until": UNTIL_LIFT,
                     "why": None, "lift": lift})
     for n in raw.get("narrowed") or []:

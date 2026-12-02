@@ -18,5 +18,5 @@
   "no_home_shape_from": "2026-11-29T09:10:18Z",
   "_no_home_shape_from_doc": "From this moment the tick names for Shape the old tickets with no test that no rule gives a home (list_home.rule_home; list_dispatch.no_home_names), oldest first, and an old ticket with no home whose block has no end ages past it (block_age). The Conductor's decision of 2026-11-26 (design/specs/2026-11-26-testless-tickets/conductor_decisions.md, question 1): 2026-12-02 12:00 AM PST, when the accounts reset. The owner used his full reset of the system account on 2026-11-29 (100% left read at 12:13 AM PST), so the Conductor moved the moment to 1:10 AM PST 2026-11-29; the pace stays no_home_shape_per_day. Before it nothing is named. Empty: never.",
   "codex_lane": {"whole_first": true, "gemini": true},
-  "_codex_lane_doc": "Codex lane router flags (`enabled`, `max_live`, `max_live_reviews`, `max_voids_per_item` live in control.db as `codex_lane.*`)."
+  "_codex_lane_doc": "Codex lane router flags (`enabled`, `max_live`, `max_live_reviews`, `max_voids_per_item` live in control.db as `ticket_lane.codex_lane.*`)."
 }

@@ -565,12 +565,14 @@ def digest(tmp, date, cut, db):
     import delegated_digest as D
     if D.SRC not in sys.path:
         sys.path.insert(0, D.SRC)
-    from contracts import blind as BL
+    from contracts import blind as BL, blind_core as BC
     reads = {source: D._read() for source in D.SOURCES if source != "store_act"}
     if db is not None:
         reads["store_act"] = D.store_act_read(p=db)
     out, owner = tmp / "out", tmp / "owner"
-    with patch.object(D, "OWNER_DIR", str(owner)):
+    fx_rules = (str(ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json"),
+                str(ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/ops_watch_rules.json"))
+    with patch.object(D, "OWNER_DIR", str(owner)), patch.object(BC, "RULE_FILES", fx_rules):
         code = D.main(["--date", date, "--cut", cut, "--state", str(tmp / "state.json"), "--out-dir", str(out),
                        "--errors", str(tmp / "errors.log")], sources=(reads, BL.Identity(frozenset(), frozenset())))
     assert code == 0
@@ -849,7 +851,8 @@ def t_a_migrated_key_leaves_its_file_in_the_same_commit(tmp):
     """Census reports no legacy readers on the real repo's Python sources for all migrated steps, and catches planted
     unmoved keys and legacy readers on a fixture repo while ignoring unrelated dicts and unmigrated sibling keys."""
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
-        for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits"):
+        for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
+                          "caps-and-limits", "slot-allocator"):
             step_decls = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == step_name]
             legacy = list(S._legacy_readers(ROOT, S._tracked(ROOT), step_decls))
             assert not legacy, (step_name, legacy)
@@ -900,11 +903,15 @@ def t_archmagi_sends_one_whole_copy(tmp):
         C.init(db, seed_settings=False)
         stage = tmp / "stage"
         (stage / "src/RimMandrake/rimflow").mkdir(parents=True)
+        (stage / "src/RimMandrake/Utils").mkdir(parents=True)
         for rel in ("list_dispatch.json", "maturation_dispatch.json", "mod_owner_hold.json",
                     "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json"):
             src = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel
             (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
-        for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits"):
+        slot_fx = ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json"
+        (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(slot_fx.read_text(encoding="utf-8"), encoding="utf-8")
+        for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
+                     "caps-and-limits", "slot-allocator"):
             S.migrate(step, root=stage, p=db)
         t0 = 1800000000.0
         payload = SNAP.build(p=db, now=t0)
@@ -960,11 +967,15 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
         C.init(db, seed_settings=False)
         stage = tmp / "stage"
         (stage / "src/RimMandrake/rimflow").mkdir(parents=True)
+        (stage / "src/RimMandrake/Utils").mkdir(parents=True)
         for rel in ("list_dispatch.json", "maturation_dispatch.json", "mod_owner_hold.json",
                     "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json"):
             src = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel
             (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
-        for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits"):
+        slot_fx = ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json"
+        (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(slot_fx.read_text(encoding="utf-8"), encoding="utf-8")
+        for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
+                     "caps-and-limits", "slot-allocator"):
             S.migrate(step, root=stage, p=db)
         snap_file = tmp / "snapshot.json"
         now = time.time()
@@ -1015,6 +1026,166 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
         assert sr.returncode == 0, sr.stdout + sr.stderr
 
 
+def _slot_replay_series(t0):
+    """Recorded-style allocator input series across healthy CRUISE, owner BENCH/AFK, BURN, ALMOST_OUT, DARK,
+    5-hour session brake, disk brake, and lent account steven, on a fake clock."""
+    def ops_at(ts, free_gb, stall_min=0.0, inv=0):
+        return {
+            "at": ts,
+            "points": {
+                "disk.root_free_gb": {"m": "MEASURED", "v": free_gb},
+                "steve_lane.stalled_min": {"m": "MEASURED", "v": stall_min},
+                "steve_lane.invalid_streak": {"m": "MEASURED", "v": inv},
+            },
+        }
+    return [
+        # 1. Healthy CRUISE with owner active at BENCH
+        (t0, {"account": "system", "week_pct_left": 70.0, "week_pct_used": 30.0, "hours_to_week_reset": 100.0,
+              "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 20.0, "source": "MEASURED",
+              "bench_last_t": t0 - 180, "A1": 20, "D1": 2, "ops_status": ops_at(t0 - 60, 450.0)}),
+        # 2. Owner AFK, approaching reset with high surplus -> BURN + PAYDOWN
+        (t0 + 900, {"account": "system", "week_pct_left": 60.0, "week_pct_used": 40.0, "hours_to_week_reset": 30.0,
+                    "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 35.0, "source": "MEASURED",
+                    "bench_last_t": t0 - 5400, "A1": 120, "D1": 12, "ops_status": ops_at(t0 + 840, 440.0)}),
+        # 3. Low runway -> ALMOST_OUT
+        (t0 + 1800, {"account": "system", "week_pct_left": 10.0, "week_pct_used": 90.0, "hours_to_week_reset": 100.0,
+                     "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 50.0, "source": "MEASURED",
+                     "bench_last_t": t0 - 5400, "A1": 40, "D1": 1, "ops_status": ops_at(t0 + 1740, 430.0)}),
+        # 4. Near exhaustion -> DARK + 5-hour session brake (> 90%)
+        (t0 + 2700, {"account": "system", "week_pct_left": 1.0, "week_pct_used": 99.0, "hours_to_week_reset": 80.0,
+                     "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 95.0, "source": "MEASURED",
+                     "bench_last_t": t0 + 2640, "A1": 10, "D1": 0, "ops_status": ops_at(t0 + 2640, 420.0)}),
+        # 5. Disk brake (< disk_brake_free_gb 210 GB)
+        (t0 + 3600, {"account": "system", "week_pct_left": 70.0, "week_pct_used": 30.0, "hours_to_week_reset": 100.0,
+                     "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 10.0, "source": "MEASURED",
+                     "bench_last_t": t0 + 3540, "A1": 10, "D1": 0, "ops_status": ops_at(t0 + 3540, 180.0, 45.0, 4)}),
+    ]
+
+
+def _run_slot_replay(rules, t0):
+    import slot_allocator as SA
+    state = {}
+    out = []
+    for ts, inp in _slot_replay_series(t0):
+        dec = SA.decide(dict(inp), state, rules, ts)
+        state = dec["state"]
+        out.append({k: dec[k] for k in ("mode", "token_mode", "queue_mode", "presence",
+                                        "n_total", "seats", "n", "why", "ops")})
+    # Also exercise lent_allowance on steven inside and outside his 48 h fresh-reset window.
+    lent_in = SA.lent_allowance({"account": "steven", "pct_left": 80.0, "pct_used": 20.0,
+                                 "hours_to_reset": 150.0, "resets_at": None}, rules, t0)
+    lent_out = SA.lent_allowance({"account": "steven", "pct_left": 80.0, "pct_used": 20.0,
+                                  "hours_to_reset": 50.0, "resets_at": None}, rules, t0)
+    return out, lent_in, lent_out
+
+
+def t_the_slot_allocator_reads_the_store(tmp):
+    """Promise the-slot-allocator-reads-the-store: slot_allocator.py, scratch_clone.py, account_pick.py and
+    blind_core.py read slot_rules.json settings from control.db through setting() and stop cleanly when rows are
+    missing; fallback_n is a declared setting, not a missing-row default."""
+    import account_pick as AP
+    import scratch_clone as SC
+    import slot_allocator as SA
+    import settings_source as SS
+    slot_fx = SS.PIPELINE_FIXTURE / "Utils/slot_rules.json"
+    old_rules = json.loads(slot_fx.read_text(encoding="utf-8"))
+    stage = tmp / "stage"
+    (stage / "src/RimMandrake/Utils").mkdir(parents=True)
+    (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(slot_fx.read_text(encoding="utf-8"), encoding="utf-8")
+    db = tmp / "slot.db"
+    C.init(db, seed_settings=False)
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
+            patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
+        os.environ.pop("RM_SLOT_RULES", None)
+        # Missing rows -> stop cleanly (never fall back to fallback_n or defaults).
+        refused(S.SettingMissing, lambda: SA.load_rules(), "slot_allocator.")
+        refused(SC.FloorUnreadable, lambda: SC.pool_floor_bytes(), "slot_allocator.ops.disk_brake_free_gb")
+        S.migrate("slot-allocator", root=stage, p=db)
+        store_rules = SA.load_rules()
+        for d in PRODUCTION_DECLARATIONS.values():
+            if d.step == "slot-allocator":
+                assert S._source_value(store_rules, d.key) == S._source_value(old_rules, d.key), d.name
+        # Verify scratch_clone.pool_floor_bytes() and account_pick.load_lent() track live store writes.
+        assert SC.pool_floor_bytes() == int(old_rules["ops"]["disk_brake_free_gb"] * 10**9)
+        S.set_values({"slot_allocator.ops.disk_brake_free_gb": 250, "slot_allocator.total_max": 8},
+                     "test live bind", p=db)
+        assert SC.pool_floor_bytes() == 250 * 10**9
+        assert SA.load_rules()["total_max"] == 8
+        lent_rules, fn = AP.load_lent({"lent_rules": "src/RimMandrake/Utils/slot_rules.json"})
+        assert fn is SA.lent_allowance and "steven" in (lent_rules or {}).get("lent_accounts", {})
+        # Verify blind_core reads slot_allocator.lent_accounts from the store.
+        sys.path.insert(0, str(ROOT / "src/RimMandrake/contracts"))
+        import blind_core as BC
+        assert "steven" in BC.account_keys()
+        # Verify pre-store file exists in repo per Group 3 life cycle.
+        assert (ROOT / "src/RimMandrake/Utils/slot_rules.json.pre-store").is_file()
+
+
+def t_each_group_3_step_shows_equal_decisions_before_it_lands(tmp):
+    """Promise each-group-3-step-shows-equal-decisions-before-it-lands: offline replay of real slot_allocator
+    decisions over recorded readings on a fake clock is identical with the old file and with the store."""
+    import slot_allocator as SA
+    import settings_source as SS
+    slot_fx = SS.PIPELINE_FIXTURE / "Utils/slot_rules.json"
+    old_rules = json.loads(slot_fx.read_text(encoding="utf-8"))
+    stage = tmp / "stage"
+    (stage / "src/RimMandrake/Utils").mkdir(parents=True)
+    (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(slot_fx.read_text(encoding="utf-8"), encoding="utf-8")
+    db = tmp / "slot_replay.db"
+    C.init(db, seed_settings=False)
+    t0 = 1800000000.0
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
+            patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
+        os.environ.pop("RM_SLOT_RULES", None)
+        S.migrate("slot-allocator", root=stage, p=db)
+        file_replay = _run_slot_replay(old_rules, t0)
+        store_replay = _run_slot_replay(SA.load_rules(), t0)
+        assert file_replay == store_replay, (file_replay, store_replay)
+        # Also test with advisory disabled (so token pacing modes actively steer seats).
+        old_paced = json.loads(json.dumps(old_rules))
+        old_paced["advisory"]["enabled"] = False
+        S.set_values({"slot_allocator.advisory.enabled": False}, "replay paced mode", p=db)
+        assert _run_slot_replay(old_paced, t0) == _run_slot_replay(SA.load_rules(), t0)
+
+
+def t_each_group_3_step_has_a_tested_undo(tmp):
+    """Promise each-group-3-step-has-a-tested-undo: run migration step, set values in store, run
+    `control_settings.py unmigrate <step>`, and show decisions from the unmigrated file equal the store decisions
+    with those values set."""
+    import slot_allocator as SA
+    import settings_source as SS
+    slot_fx = SS.PIPELINE_FIXTURE / "Utils/slot_rules.json"
+    stage = tmp / "stage"
+    (stage / "src/RimMandrake/Utils").mkdir(parents=True)
+    fx_text = slot_fx.read_text(encoding="utf-8")
+    (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(fx_text, encoding="utf-8")
+    (stage / "src/RimMandrake/Utils/slot_rules.json.pre-store").write_text(fx_text, encoding="utf-8")
+    db = tmp / "slot_undo.db"
+    C.init(db, seed_settings=False)
+    t0 = 1800000000.0
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
+            patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
+        os.environ.pop("RM_SLOT_RULES", None)
+        S.migrate("slot-allocator", root=stage, p=db)
+        S.set_values({
+            "slot_allocator.advisory.enabled": False,
+            "slot_allocator.total_max": 7,
+            "slot_allocator.ops.disk_brake_free_gb": 250,
+        }, "change before unmigrate", p=db)
+        store_decisions = _run_slot_replay(SA.load_rules(), t0)
+        # Write post-move minimal file at stage, then run CLI unmigrate to restore full old file form with new values.
+        (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(
+            json.dumps({"schema": 1, "seats": ["BENCH", "MATURATION"], "enforce_seats": ["BENCH"]}), encoding="utf-8")
+        rc, out = command(S.main, "unmigrate", "slot-allocator", "--root", str(stage))
+        assert rc == 0 and "unmigrated slot-allocator" in out, (rc, out)
+        restored_file = json.loads((stage / "src/RimMandrake/Utils/slot_rules.json").read_text(encoding="utf-8"))
+        assert restored_file["advisory"]["enabled"] is False
+        assert restored_file["total_max"] == 7
+        assert restored_file["ops"]["disk_brake_free_gb"] == 250
+        file_decisions = _run_slot_replay(restored_file, t0)
+        assert file_decisions == store_decisions, (file_decisions, store_decisions)
+
+
 def main():
     tests = (
         t_every_act_is_a_program,
@@ -1040,6 +1211,9 @@ def main():
         t_a_stale_copy_stops_new_work_on_stevedesktop,
         t_each_migration_step_keeps_every_launch_decision,
         t_a_migrated_key_leaves_its_file_in_the_same_commit,
+        t_the_slot_allocator_reads_the_store,
+        t_each_group_3_step_shows_equal_decisions_before_it_lands,
+        t_each_group_3_step_has_a_tested_undo,
     )
     rule = S.Rule("steve-fits-total", (STEVE, TOTAL), steve_fits_total)
     for test in tests:

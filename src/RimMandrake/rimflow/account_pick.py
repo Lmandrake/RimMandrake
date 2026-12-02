@@ -82,13 +82,6 @@ def load_lent(rule):
     path = RL.wsl_path(path)
     if path and not os.path.isabs(path):
         path = os.path.join(REPO, path)
-    try:
-        with open(path, encoding="utf-8") as f:
-            rules = json.load(f)
-        if not isinstance(rules, dict) or not isinstance(rules.get("lent_accounts", {}), dict):
-            rules = None
-    except (OSError, ValueError, TypeError):
-        rules = None
     utils = os.path.join(REPO, "src", "RimMandrake", "Utils")
     if utils not in sys.path:
         sys.path.append(utils)
@@ -96,7 +89,19 @@ def load_lent(rule):
         import slot_allocator
         fn = slot_allocator.lent_allowance
     except Exception:  # noqa: BLE001 - any import failure means the rule cannot be applied: fail closed
+        slot_allocator = None
         fn = None
+    default_rules = os.path.realpath(os.path.join(utils, "slot_rules.json"))
+    try:
+        if path and os.path.realpath(path) == default_rules and slot_allocator is not None:
+            rules = slot_allocator.load_rules()
+        else:
+            with open(path, encoding="utf-8") as f:
+                rules = json.load(f)
+        if not isinstance(rules, dict) or not isinstance(rules.get("lent_accounts", {}), dict):
+            rules = None
+    except Exception:  # noqa: BLE001 - unreadable rules or store fails closed
+        rules = None
     return rules, fn
 
 

@@ -75,6 +75,8 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 RULES = Path(os.environ.get("RM_SLOT_RULES", HERE / "slot_rules.json"))
+_DEFAULT_RULES = (HERE / "slot_rules.json").resolve()
+_SLOT_SOURCE = "src/RimMandrake/Utils/slot_rules.json"
 TZ = ZoneInfo("America/Los_Angeles")
 HOUR = 3600.0
 # The Maturation Pipeline's machine-wide share. Its helpers run in their own sessions under role_runs.
@@ -97,7 +99,13 @@ def owner_ledger() -> Path:
 
 
 def load_rules(path=None) -> dict:
-    return json.loads(Path(settings_path(path or RULES)).read_text(encoding="utf-8"))
+    env_rules = os.environ.get("RM_SLOT_RULES")
+    p = Path(path) if path is not None else (Path(env_rules) if env_rules else Path(RULES))
+    raw = json.loads(Path(settings_path(p)).read_text(encoding="utf-8"))
+    if not env_rules and p.resolve() == _DEFAULT_RULES:
+        import control_settings as S
+        raw = S.overlay_step("slot-allocator", raw, source=_SLOT_SOURCE)
+    return raw
 
 
 def iso_z(t: float) -> str:

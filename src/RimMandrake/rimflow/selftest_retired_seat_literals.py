@@ -85,18 +85,21 @@ def main():
         if os.path.isfile(p):
             hits = live_literals(open(p, encoding="utf-8").read())
             check(not hits, "%s: no live FOUNDRY literal %s" % (rel, hits[:5]))
+    sys.path.insert(0, os.path.join(ROOT, "src/RimMandrake/Utils"))
+    import slot_allocator as SA
     for rel, sections in JSON.items():
-        d = json.load(open(os.path.join(ROOT, rel), encoding="utf-8"))
+        if rel == "src/RimMandrake/Utils/slot_rules.json" and not os.environ.get("FOUNDRY_LITERALS_ROOT"):
+            d = SA.load_rules()
+        else:
+            d = json.load(open(os.path.join(ROOT, rel), encoding="utf-8"))
         for sec in sections:
             check(isinstance(d.get(sec), (dict, list)), "%s has section %s" % (rel, sec))
             hits = json_hits(d.get(sec), sec)
             check(not hits, "%s: no FOUNDRY value in %s %s" % (rel, sec, hits))
     # the allocator places its builder key, a seat it publishes
-    sys.path.insert(0, os.path.join(ROOT, "src/RimMandrake/Utils"))
     import mirror
     import scratch_clone
     import scratch_reap
-    import slot_allocator as SA
     check("foundry" not in scratch_clone.SEATS, "Foundry is no longer an identity source")
     check(not any(p.endswith("/foundry") for p in mirror.SEAT_CLONES), "Foundry is no longer a mirror seat clone")
     check(not any(p.name == "foundry" for p in scratch_reap.PROTECTED), "Foundry is no longer a protected seat clone")

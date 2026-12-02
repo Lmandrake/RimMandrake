@@ -181,7 +181,7 @@ The migration (each step in §MIGRATION):
 
 Group 3 (his answer to decision 2: all three groups):
 
-- **the-slot-allocator-reads-the-store.** (PLANNED: RIMMANDRAKE_MOVE_SLOT_ALLOCATOR_RULES_INTO_STORE_REPLAY_EQUAL) `src/RimMandrake/Utils/slot_allocator.py` reads its settings of
+- **the-slot-allocator-reads-the-store.** `src/RimMandrake/Utils/slot_allocator.py` reads its settings of
   `src/RimMandrake/Utils/slot_rules.json` through `setting()`.
 - **the-role-schedule-reads-the-store.** (PLANNED: RIMMANDRAKE_MOVE_ROLE_SCHEDULE_INTO_STORE_REPLAY_EQUAL) `src/RimMandrake/rimflow/dispatcher.py` and the other readers of
   `src/RimMandrake/rimflow/dispatcher_schedule.json` read its settings through `setting()`. The role rows (what a role is)
@@ -191,10 +191,10 @@ Group 3 (his answer to decision 2: all three groups):
   `~/.local/state/rimmandrake/account_plan/plan.json`. Each `./acct` write is one act.
 - **acct-stays-a-command-on-the-store.** (PLANNED: RIMMANDRAKE_MOVE_ACCOUNT_PLAN_INTO_STORE_ACCT_STAYS_UNDO_TESTED) Every command of `./acct` that exists today does the same thing after the step,
   with the same output form. `./pipe settings` also shows the plan.
-- **each-group-3-step-shows-equal-decisions-before-it-lands.** (PLANNED: RIMMANDRAKE_MOVE_SLOT_ALLOCATOR_RULES_INTO_STORE_REPLAY_EQUAL) For the slot allocator, the role schedule and the account
+- **each-group-3-step-shows-equal-decisions-before-it-lands.** For the slot allocator, the role schedule and the account
   plan, the offline replay of the step gives the same decisions with the store as with the old file (§OFFLINE
   SIMULATION), before the step lands.
-- **each-group-3-step-has-a-tested-undo.** (PLANNED: RIMMANDRAKE_MOVE_SLOT_ALLOCATOR_RULES_INTO_STORE_REPLAY_EQUAL) Each group 3 step has an undo command, `control_settings.py unmigrate <step>`.
+- **each-group-3-step-has-a-tested-undo.** Each group 3 step has an undo command, `control_settings.py unmigrate <step>`.
   It writes the current values of the step back into the old file form, and the revert of the step's commit then puts
   back the old readers. The test runs the step, sets a value, runs the undo, and shows decisions equal to the
   decisions before the step, with the value set.

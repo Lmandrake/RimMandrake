@@ -303,7 +303,7 @@ def gate(now: float | None = None) -> dict:
     spec = importlib.util.spec_from_file_location("block_agent_over_slots", ROOT / ".claude/hooks/block_agent_over_slots.py")
     hook = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(hook)
-    rules = SA.load_rules(os.environ.get("RM_SLOT_RULES") or UTILS / "slot_rules.json")
+    rules = SA.load_rules(os.environ.get("RM_SLOT_RULES") or None)
     n, mode, why, src = hook.allowed_n(SA, rules, SEAT, now)
     return {"n": n, "mode": mode, "source": src, "why": why, "held": pipeline_hold(now)}
 

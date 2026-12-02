@@ -455,7 +455,8 @@ POOL_MAX_CLONES = 16
 # new clone grows as large as the largest one now in the pool. The number lives in slot_rules.json `disk_brake_free_gb`
 # (210 GB, one worst day of scratch growth, 207 GB on 2026-10-26), read by the slot allocator's disk brake too. It replaced a
 # fixed 80 GB pool size that refused a launch at 83.55 GB with 433 GB free (2026-11-22).
-SLOT_RULES = Path(__file__).resolve().with_name("slot_rules.json")
+_DEFAULT_SLOT_RULES = Path(__file__).resolve().with_name("slot_rules.json")
+SLOT_RULES = _DEFAULT_SLOT_RULES
 FLOOR_KEY = "disk_brake_free_gb"
 POOL_IDLE_S = 3600
 POOL_WARM = "warm-"     # relentless_disk.WARM
@@ -474,17 +475,25 @@ def pool_cap() -> int:
 
 
 def pool_floor_bytes() -> int:
-    """The pool filesystem's reserve: RM_POOL_FLOOR_GB, else ops.disk_brake_free_gb. Raises FloorUnreadable."""
+    """The pool filesystem's reserve: RM_POOL_FLOOR_GB, else slot_allocator.ops.disk_brake_free_gb (control store). Raises FloorUnreadable."""
     override = os.environ.get("RM_POOL_FLOOR_GB")
-    source = "RM_POOL_FLOOR_GB" if override else f"ops.`{FLOOR_KEY}` in {SLOT_RULES}"
+    custom_file = Path(SLOT_RULES).resolve() != _DEFAULT_SLOT_RULES.resolve()
+    source = ("RM_POOL_FLOOR_GB" if override else
+              (f"ops.`{FLOOR_KEY}` in {SLOT_RULES}" if custom_file
+               else "slot_allocator.ops.disk_brake_free_gb in control store"))
     try:
         if override:
             return int(float(override) * 10**9)
-        v = json.loads(settings_path(SLOT_RULES).read_text())["ops"][FLOOR_KEY]
+        if custom_file:
+            import slot_allocator as SA
+            v = SA.load_rules(SLOT_RULES)["ops"][FLOOR_KEY]
+        else:
+            import control_settings as S
+            v = S.setting("slot_allocator.ops.disk_brake_free_gb")
         if isinstance(v, bool) or not isinstance(v, (int, float)):
             raise ValueError(f"{FLOOR_KEY} is {v!r}, not a number")
         return int(v * 10**9)
-    except (OSError, ValueError, KeyError, TypeError, OverflowError) as e:
+    except Exception as e:
         raise FloorUnreadable(f"the pool's disk floor {source} cannot be read: "
                               f"{type(e).__name__}: {e}") from e
 
@@ -1162,7 +1171,10 @@ def pool_admit(dest: Path, reading: dict | None = None) -> str | None:
     if r.get("floor_error"):
         return r["floor_error"]
     if r.get("margin_bytes", r["margin_gb"]) < 0:
-        source = "RM_POOL_FLOOR_GB" if os.environ.get("RM_POOL_FLOOR_GB") else f"ops.`{FLOOR_KEY}` in slot_rules.json"
+        custom_file = Path(SLOT_RULES).resolve() != _DEFAULT_SLOT_RULES.resolve()
+        source = ("RM_POOL_FLOOR_GB" if os.environ.get("RM_POOL_FLOOR_GB") else
+                  (f"ops.`{FLOOR_KEY}` in slot_rules.json" if custom_file
+                   else "slot_allocator.ops.disk_brake_free_gb in control store"))
         return (f"disk floor: {r['root_free_gb']} GB free on the filesystem for {dest.parent}, less the largest clone "
                 f"({r['largest_clone_gb']} GB), is under the {r['floor_gb']:.0f} GB floor ({source}); free disk or "
                 f"remove a finished clone, then retry")
