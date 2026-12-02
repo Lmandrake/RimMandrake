@@ -644,7 +644,7 @@ def build_terrain_xml(defname, label, description, leaf_fields,
         for t in tags:
             lines.append(f"      <li>{t}</li>")
         lines.append("    </tags>")
-    if extension:
+    if extension or drink_liquid:
         lines.append("    <modExtensions>")
         if drink_liquid:
             # LIQUID_TERRAINS_FIX_DRUNK_AS_FRESHWATER: a Water-tagged terrain no LiquidDef lists is read as FreshWater
@@ -655,17 +655,18 @@ def build_terrain_xml(defname, label, description, leaf_fields,
                 # NATIVES_DRINK_OWN_WATER_AUDIT_EVERY_BIOME: a biome's own environmental water (owner 2026-11-01)
                 lines.append("        <nativeWater>true</nativeWater>")
             lines.append("      </li>")
-        lines.append('      <li Class="RimMandrake.FlowWorks.LiquidTypes.RM_LiquidProperties">')
-        for fk, fv in extension.items():
-            if isinstance(fv, dict):
-                lines.append(f"        <{fk}>")
-                for ik, iv in fv.items():
-                    lines.append(f"          <{ik}>{iv}</{ik}>")
-                lines.append(f"        </{fk}>")
-            else:
-                xv = _enum_xv(fk, fv)
-                lines.append(f"        <{fk}>{xv}</{fk}>")
-        lines.append("      </li>")
+        if extension:
+            lines.append('      <li Class="RimMandrake.FlowWorks.LiquidTypes.RM_LiquidProperties">')
+            for fk, fv in extension.items():
+                if isinstance(fv, dict):
+                    lines.append(f"        <{fk}>")
+                    for ik, iv in fv.items():
+                        lines.append(f"          <{ik}>{iv}</{ik}>")
+                    lines.append(f"        </{fk}>")
+                else:
+                    xv = _enum_xv(fk, fv)
+                    lines.append(f"        <{fk}>{xv}</{fk}>")
+            lines.append("      </li>")
         lines.append("    </modExtensions>")
     lines.append("  </TerrainDef>")
     return "\n".join(lines)
@@ -1672,6 +1673,9 @@ def build_liquiddef_registry(out_dir: Path):
     """Emits the v1 LiquidDef registry rows (LIQUID_REGISTRY_CORE_1, design
     §3) into one file. See LIQUID_DEF_ROWS' own module comment for exactly
     which rows this pass covers and why the rest are deferred."""
+    missing = sorted(set(LIQUID_DEF_ROWS) ^ set(USE_CLASS))
+    if missing:
+        raise SystemExit(f"USE_CLASS and LIQUID_DEF_ROWS disagree on {missing}: classify every row (04-merged.md §1)")
     for unknown in set(LIQUID_CONVERSIONS) - set(LIQUID_DEF_ROWS):
         raise SystemExit(f"LIQUID_CONVERSIONS names unknown row {unknown!r}")
     blocks = [build_liquiddef_xml(dict(row, _key=key)) for key, row in LIQUID_DEF_ROWS.items()]
