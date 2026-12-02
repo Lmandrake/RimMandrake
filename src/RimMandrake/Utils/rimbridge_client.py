@@ -389,12 +389,14 @@ def _inflight_clear(cid):
     # Windows refuses to delete a file another process holds open, and every concurrent client's
     # outstanding_indeterminate() opens every marker: one failed remove strands a marker that turns UNKNOWN once this
     # process exits and refuses every later mutating call (pass 8, 2026-10-13). Retry briefly.
+    if not EVIDENCE_LOG:
+        return
     p = os.path.join(_inflight_dir(), "%s.json" % cid)
     for i in range(20):
         try:
             os.remove(p)
             return
-        except FileNotFoundError:
+        except (FileNotFoundError, NotADirectoryError):
             return
         except OSError:
             time.sleep(0.05 * (i + 1))
@@ -1603,7 +1605,7 @@ class RimBridge:
                                  or tool == "jawa/session" and action in ("open", "close", "abort"))
                 if can_read_back and EVIDENCE_LOG:
                     ex.indeterminate_cid = cid
-            else:
+            elif mutating:
                 _inflight_clear(cid)
             _ACTIVE.discard(cid)
             raise
@@ -1630,7 +1632,8 @@ class RimBridge:
         _evidence(dict({"ev": "end", "cid": cid, "status": "ok", "ms": int((time.time() - t0) * 1000), "t": _ev_now(),
                         "success": ok_success, "outcome": "reply_fail" if ok_success is False else "ok",
                         "timeout": False, "transport": "ok"}, **_stall_fields(t0)))
-        _inflight_clear(cid)
+        if mutating:
+            _inflight_clear(cid)
         _ACTIVE.discard(cid)
         _settings_debt(tool, params, out, self.sock)
         _note_call(tool, params, int((time.time() - t0) * 1000), not mutating)

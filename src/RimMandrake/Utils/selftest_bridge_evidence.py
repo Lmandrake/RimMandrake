@@ -231,12 +231,18 @@ def main():
     except C.RimBridgeError as e:
         refused = "evidence" in str(e)
     good.append(case("unrecordable intent refuses a mutation", refused))
+    t0 = _t.monotonic()
     try:
         bridge({"success": True}).call("rimworld/get_game_info", check=False)
         ran = True
     except C.RimBridgeError:
         ran = False
-    good.append(case("unrecordable evidence does not block a read", ran))
+    read_s = _t.monotonic() - t0
+    good.append(case("unrecordable evidence does not block or stall a read", ran and read_s < 2.0, "%.2fs" % read_s))
+    t0 = _t.monotonic()
+    C._inflight_clear("no_such_cid")
+    clear_s = _t.monotonic() - t0
+    good.append(case("_inflight_clear does not retry-stall on NotADirectoryError", clear_s < 2.0, "%.2fs" % clear_s))
 
     print("%d/%d" % (sum(good), len(good)))
     return 0 if all(good) else 1
