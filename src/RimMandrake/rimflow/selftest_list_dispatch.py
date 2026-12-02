@@ -5,11 +5,13 @@ Item RIMMANDRAKE_BUILD_LIST_LANE_ON_RED_DISPATCH_GOALS_FIRST; page design/specs/
 (each t_ function is one promise of it, by name). Offline: fake facts, fake launch, close and need functions, a
 throwaway state dir. Written before the code; seen failing on the base (list_dispatch.py absent).
 """
+import atexit
 import json
 import os
 # The door refuses a read of the live load (rimflow/test_process.DOOR_MARK; selftest_live_read_guard.py): this test
 # brings a quiet machine, so no verdict here moves with the load.
 os.getloadavg = lambda: (0.5, 0.5, 0.5)
+import shutil
 import sys
 import tempfile
 from unittest.mock import patch
@@ -24,6 +26,9 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
         sys.path.insert(0, _p)
 sys.dont_write_bytecode = True
 os.environ["RM_UNDER_SELFTEST"] = "1"
+_TMP_ROOT = tempfile.mkdtemp(prefix="selftest_list_dispatch_")
+atexit.register(shutil.rmtree, _TMP_ROOT, True)
+tempfile.tempdir = _TMP_ROOT
 os.environ["RM_LIST_DISPATCH_DIR"] = tempfile.mkdtemp(prefix="ld_selftest_")
 os.environ["RM_WORK_BUNDLE_DIR"] = tempfile.mkdtemp(prefix="ld_bundles_")     # gather reads the work-bundle store
 os.environ["RM_DISPATCHER_STATE"] = tempfile.mkdtemp(prefix="ld_state_")   # the tick's dead-run chore reads every run record
@@ -926,14 +931,18 @@ def t_idle_room_beside_startable_work_is_told():
           "bundle_launch": lambda *a, **k: acts.append("bundle") or {"ok": True, "unit": "u9", "id": "WB-x"}}
     keep = LD().yield_to_room
     LD().yield_to_room = lambda *a, **k: {}       # the planted fault: the hold ignores the free room
+    rds, told_n = [], []
     try:
-        rds = [LD().tick(dict(cfg), apply=True, fx=dict(fx, facts=lambda st: json.loads(json.dumps(facts))),
-                         now=NOW + 600 * k) for k in range(6)]
+        for k in range(6):
+            rds.append(LD().tick(dict(cfg), apply=True, fx=dict(fx, facts=lambda st: json.loads(json.dumps(facts))),
+                                 now=NOW + 600 * k))
+            told_n.append(len(told))
     finally:
         LD().yield_to_room = keep
     ir = rds[-1].get("idle_room") or {}
-    chk(lambda: rds[0]["items"]["A1"]["decision"] == "bundle_hold" and not told[:0],
-        "the planted fault holds the home on idle room (%s)" % rds[0]["items"]["A1"])
+    chk(lambda: rds[0]["items"]["A1"]["decision"] == "bundle_hold" and told_n[0] == 0 and told_n[2] == 0,
+        "the planted fault holds the home on idle room without alarming before 30 min (%s, told=%s)"
+        % (rds[0]["items"]["A1"], told_n))
     chk(lambda: len(told) == 1 and "Archmagi" in told[0] and "A1" in told[0] and "bundle_hold" in told[0]
         and "smallest act" in told[0], "past 30 min one Needs Conductor line names the room, the tickets and the gate, "
         "and later ticks of the same cause write none: %s" % told)
@@ -961,6 +970,28 @@ def t_idle_room_beside_startable_work_is_told():
                      now=NOW + 600 * k) for k in range(5)]
     chk(lambda: not told and (rds[-1].get("idle_room") or {}).get("n") == 0,
         "Archmagi at its machine line and no host: no free room, no line (%s)" % rds[-1].get("idle_room"))
+    # Archmagi busy at its machine line, but SteveDesktop has free room: offline held tickets count (host_no[host] is
+    # None), while Archmagi-only tickets (host_no[host] names a refusal) do not.
+    told.clear()
+    os.environ["RM_LIST_DISPATCH_DIR"] = tempfile.mkdtemp(prefix="ld_idle4_")
+    hcfg = dict(cfg, hosts={"SteveDesktop": {"max_live": 2, "min_left_pct": 5}})
+    hfacts = {"items": {"A1": it(mod_work={"mod": None}), "B1": it(mod_work={"mod": None}, needs="bridge")},
+              "runs": {}, "other_live": 0, "systems": {"A1": "pipeline:a", "B1": "pipeline:a"},
+              "bundles_live": {}, "join": {}, "load": 28.0, "cores": 14,
+              "hosts": {"SteveDesktop": {"live": 0, "left": 50.0}}}
+    LD().yield_to_room = lambda *a, **k: {}
+    try:
+        with patch.object(LD(), "switch_refuses", return_value=None):
+            hrds = [LD().tick(dict(hcfg), apply=True, fx=dict(fx, facts=lambda st: json.loads(json.dumps(hfacts))),
+                              now=NOW + 600 * k) for k in range(6)]
+    finally:
+        LD().yield_to_room = keep
+    hir = hrds[-1].get("idle_room") or {}
+    htickets = [t["item"] for t in (hir.get("tickets") or [])]
+    chk(lambda: hir.get("n") == 1 and hir.get("free") == ["SteveDesktop"] and htickets == ["A1"]
+        and len(told) == 1 and "SteveDesktop" in told[0] and "A1" in told[0] and "B1" not in told[0],
+        "Archmagi busy, SteveDesktop free: idle_room counts the offline held ticket and excludes the bridge-only one "
+        "(%s, told=%s)" % (hir, told))
     os.environ["RM_LIST_DISPATCH_DIR"] = d
 
 
@@ -2152,7 +2183,6 @@ def t_the_code_review_pause_holds_every_review_ticket():
         "pause on: a ready ticket of another kind (a fix) is launched as before (%s)" % rd["items"][fix])
     ids2, tick2 = _pause_world(dict(on, on=False))
     chk(lambda: tick2()["items"][ids2[0]]["decision"] == "would_launch", "pause off: the same reader ticket reads ready")
-    ids3, tick3 = _pause_world({"on": True, "reason": PAUSE_WHY, "id_patterns": PAUSE_RX})
     ids4, tick4 = _pause_world("{}")
     chk(lambda: tick4()["items"][ids4[0]]["decision"] == "would_launch" and tick4()["pause"]["on"] is False,
         "no code_review_pause key in a readable file: the pause is off, measured")

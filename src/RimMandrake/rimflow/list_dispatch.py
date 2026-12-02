@@ -3441,7 +3441,9 @@ def idle_room(prev, rows, launches, cfg, facts, ready_at, now, line_s=IDLE_ALARM
         if r.get("decision") not in IDLE_GATES or str(r["item"]).startswith("-"):
             continue
         w = now - float(ready_at.get(r["item"], now))
-        fits = [h for h in sorted(free) if h == "Archmagi" or not r.get("host_no")]
+        host_no = r.get("host_no")
+        fits = [h for h in sorted(free)
+                if h == "Archmagi" or not (host_no.get(h) if isinstance(host_no, dict) else host_no)]
         if w >= line_s and fits:
             old.append((w, r, fits))
     if not old:
