@@ -367,6 +367,8 @@ def cmd_author(a):
             la, lo = geo[t]
             rows.append({"id": r["id"], "tile": t, "biome_at_authoring": planet["biome"][t],
                          "lat": "%.2f" % la, "long": "%.2f" % lo, "arc": "%.1f" % arc(la, lo)})
+    if not rows:
+        raise SystemExit("REFUSED: every landmark tile fell in an excluded biome")
     with open(out, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), lineterminator="\n")
         w.writeheader()
