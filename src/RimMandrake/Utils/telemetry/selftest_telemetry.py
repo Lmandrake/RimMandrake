@@ -1213,6 +1213,19 @@ def main(argv) -> int:
             except FileNotFoundError as e:
                 rc = f"crashed: {e}"
         check("[kick] stale heartbeat + schtasks.exe off PATH still kicks (rc 0)", rc == 0 and calls, (rc, calls))
+        # heartbeat.json missing `at`, null/bool `at`, or non-dict JSON must kick as missing, not crash with KeyError/TypeError
+        for label, payload in (("missing at", {"vm_error": "down"}), ("null at", {"at": None}),
+                               ("bool at", {"at": True}), ("non-dict", ["bad"])):
+            with open(os.path.join(st, "heartbeat.json"), "w") as f:
+                json.dump(payload, f)
+            calls.clear()
+            with patch.object(health, "cfg", lambda: c), patch.object(health.subprocess, "run", fake_run), \
+                    patch("shutil.which", lambda n, *a, **k: None):
+                try:
+                    rc = health.main(["--kick"])
+                except Exception as e:  # noqa: BLE001
+                    rc = f"crashed: {type(e).__name__}: {e}"
+            check(f"[kick] malformed heartbeat ({label}) kicks instead of crashing", rc == 0 and calls, (rc, calls))
 
         # dashboards are generated, not hand-edited
         sys.path.insert(0, os.path.join(HERE, "grafana"))
