@@ -1,0 +1,101 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "subject": "RM_Oddu__faces",
+  "candidate": "r2",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "decision": "HOLD",
+  "verdicts": [
+    {
+      "verdict": "REDO",
+      "seen": "While south now agrees with north on placing a clear blue jelly droplet on top and avoids reading as an Earth scallop, r1 findings 2, 3, and 4 remain unfixed and worsened anatomically: the original east picture is a cleanly sculpted, vertically split two-lobed ribbed fan shell (119-142 px shell body), whereas r2 south completely discards that ribbed bivalve shell anatomy and depicts an amorphous pile of lumpy frosted snow-boulders with a blue bubble perched on top. At shared scale in facings.png and scale.png, the white mound body itself is visibly shorter and smaller than east's shell (~85 px mound + ~32 px top bubble reaching 117 px total), so it does not read as the same creature seen from the front. Criteria limitation: matching original east's heavy dark keyline (part of r1 finding 2) is inapplicable because brief B1a establishes that unoutlined sprites are correct and prohibits drawn black keylines; the refusal is strictly for anatomical and shell-size inconsistency against the original east.",
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO.",
+      "would_pass": "Redraw south in unoutlined painterly style as a front view of the same frost-white, vertically split, radially ribbed two-valve shell shown in east, matching east's shell body height and volume (not relying on a bubble to pad a smaller lump), with the clear jelly sac cleanly integrated and consistent with north.",
+      "facing": "south"
+    },
+    {
+      "verdict": "REDO",
+      "seen": "North now matches south in placing the clear blue jelly bubble on top and has clean real alpha, but it fails r1 findings 2 and 3 on anatomy and shell proportions against the original east: instead of the rear of east's cleanly sculpted, vertically split, radially ribbed two-lobed frost-white shell, north depicts a lumpy, cracked snow/ice rock mound with two small ice flakes stuck on its sides and a blue jelly dome on top, visually indistinguishable in orientation from south and reading as a completely different object from east in scale.png and facings.png. The white shell mass is also visibly smaller than east's shell body (~85 px tall under the ~32 px jelly bubble). Criteria limitation: adding east's heavy black outline is barred by brief B1a (no outlines), so outline matching is inapplicable; refusal is on anatomical and body-size mismatch.",
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO.",
+      "would_pass": "Redraw north in unoutlined painterly style as the closed rear/hinge view of the same frost-white ribbed two-valve shell seen in east, matching east's shell height and volume with consistent jelly sac placement matching south.",
+      "facing": "north"
+    }
+  ],
+  "source_sha256": {
+    "north": "e7161bb6b6c709408de4cae08d0164715d47328192f17b722bc5f7586c8c7361",
+    "east": "8c80b89d35ca4f1a4be36eaf27f98b89911fdbb04ca7970ff5421386f2a6ac9c",
+    "south": "6c4bb109a0ee35ab52a16bb558a4a4786490cb4341fceba782805a4acf6e937a"
+  },
+  "image_sha256": {
+    "south.png": "6c4bb109a0ee35ab52a16bb558a4a4786490cb4341fceba782805a4acf6e937a",
+    "east.png": "71ba123e245c32deb25203ea78fd1ef95b6dc7234ea65722ced12d4e01869a52",
+    "north.png": "e7161bb6b6c709408de4cae08d0164715d47328192f17b722bc5f7586c8c7361",
+    "scale.png": "1ae41242a71ad8a3b1009cb4ef842daf085a25688a28835d33f8139fd1e19ac5",
+    "siblings.png": "1c748dc8a9c3c6d419d55ca698e3ed639204e618574bf6d7faac00a8fe80dad0",
+    "facings.png": "bc4ef7196f1b7d0fa355aeb377e62793451ad9b815f6bcf766bff8a5c7b13f7b"
+  },
+  "canon": "No entry in project canon library",
+  "facing_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.896,
+      "e_south": 0.975,
+      "d_south": 0.975,
+      "w_north": 0.979,
+      "e_north": 0.975,
+      "d_north": 0.975,
+      "ns": 1.0,
+      "nsw": 1.093
+    },
+    "plan": "serpent",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/RM_Oddu/RM_Oddu",
+    "texpath_from": "target_texpath"
+  },
+  "provenance": {
+    "north": "owedface_RM_Oddu_v2_north",
+    "east": "current repository art",
+    "south": "owedface_RM_Oddu_v2_south"
+  },
+  "contract": {
+    "item": "CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO",
+    "family": "art_judge_brief",
+    "sha": "2f41aceb05bcb748",
+    "refusals": [
+      {
+        "clause": "C2",
+        "criterion_hash": "b2c2481af00a07b1",
+        "evidence": [
+          "RM_Oddu/south.png",
+          "RM_Oddu/north.png"
+        ],
+        "observed": "While south now agrees with north on placing a clear blue jelly droplet on top and avoids reading as an Earth scallop, r1 findings 2, 3, and 4 remain unfixed and worsened anatomically: the original east picture is a cleanly sculpted, vertically split two-lobed ribbed fan shell (119-142 px shell body), whereas r2 south completely discards that ribbed bivalve shell anatomy and depicts an amorphous pile of lumpy frosted snow-boulders with a blue bubble perched on top. At shared scale in facings.png and scale.png, the white mound body itself is visibly shorter and smaller than east's shell (~85 px mound + ~32 px top bubble reaching 117 px total), so it does not read as the same creature seen from the front. Criteria limitation: matching original east's heavy dark keyline (part of r1 finding 2) is inapplicable because brief B1a establishes that unoutlined sprites are correct and prohibits drawn black keylines; the refusal is strictly for anatomical and shell-size inconsistency against the original east. North now matches south in placing the clear blue jelly bubble on top and has clean real alpha, but it fails r1 findings 2 and 3 on anatomy and shell proportions against the original east: instead of the rear of east's cleanly sculpted, vertically split, radially ribbed two-lobed frost-white shell, north depicts a lumpy, cracked snow/ice rock mound with two small ice flakes stuck on its sides and a blue jelly dome on top, visually indistinguishable in orientation from south and reading as a completely different object from east in scale.png and facings.png. The white shell mass is also visibly smaller than east's shell body (~85 px tall under the ~32 px jelly bubble). Criteria limitation: adding east's heavy black outline is barred by brief B1a (no outlines), so outline matching is inapplicable; refusal is on anatomical and body-size mismatch.",
+        "would_pass": "Redraw south in unoutlined painterly style as a front view of the same frost-white, vertically split, radially ribbed two-valve shell shown in east, matching east's shell body height and volume (not relying on a bubble to pad a smaller lump), with the clear jelly sac cleanly integrated and consistent with north. Redraw north in unoutlined painterly style as the closed rear/hinge view of the same frost-white ribbed two-valve shell seen in east, matching east's shell height and volume with consistent jelly sac placement matching south.",
+        "smallest_fix": {
+          "what": "Redraw south in unoutlined painterly style as a front view of the same frost-white, vertically split, radially ribbed two-valve shell shown in east, matching east's shell body height and volume (not relying on a bubble to pad a smaller lump), with the clear jelly sac cleanly integrated and consistent with north. Redraw north in unoutlined painterly style as the closed rear/hinge view of the same frost-white ribbed two-valve shell seen in east, matching east's shell height and volume with consistent jelly sac placement matching south.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The image can be redrawn to match the same creature in this view.",
+        "new_since": "changed:RM_Oddu/south.png"
+      }
+    ],
+    "passed": [],
+    "given": {
+      "criteria": {
+        "C2": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. — `rimworld-sprite-facings`; Owner 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")"
+      },
+      "inputs": {
+        "RM_Oddu/south.png": null,
+        "RM_Oddu/north.png": null
+      },
+      "root": "/tmp/rm-zoo-534315"
+    }
+  }
+}

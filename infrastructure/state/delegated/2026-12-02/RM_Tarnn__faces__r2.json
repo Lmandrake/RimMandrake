@@ -1,0 +1,96 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "subject": "RM_Tarnn__faces",
+  "candidate": "r2",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "decision": "PARTIAL",
+  "verdicts": [
+    {
+      "verdict": "KEEP",
+      "seen": "Matches original east closely in anatomy, materials, palette, and scale: 8 radial branching clusters of fleshy-pink living veins radiating from a central veined hub into clear faceted ice-crystal prisms topped with white frozen-hydrocarbon frost lumps, 234 px tall vs east's 231 px (~1% difference), clean real alpha with intact margins, and matching diameter and visual mass in scale.png at 160 px/cell and 32 px/cell. Criteria limitations: r1 finding 1 requested matching original east's thick black keyline, which is inapplicable under brief B1a ('No outlines. ... A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF', with only Pyrelands ullai excepted); canon A1-A5 is inapplicable.",
+      "facing": "south"
+    },
+    {
+      "verdict": "REDO",
+      "seen": "Fixes r1 finding 2's hollow 4-arm X by adding a solid pink vein hub with ~8 radial crystal branches, and clean real alpha and unoutlined painterly rendering pass (matching east's thick black outline from r1 finding 1 is inapplicable under brief B1a). However, the redrawn r2 north introduces a severe blocking size and proportion fault (F_SIZE_JUMP / F_INCONSISTENT): north is only 183 px tall against east's 231 px and south's 234 px (a 28% height drop, flagged >15%) while stretching 253 px wide, squashing the colony into a low, flat, oblique horizontal cushion in both facings.png and scale.png (160 and 32 px/cell) instead of matching the upright circular starburst height and silhouette of east and south. This is not a pose since the creature does not move as a whole. Canon A1-A5 is inapplicable.",
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO.",
+      "would_pass": "Redraw north in unoutlined painterly style at the same upright, roughly circular radial silhouette and height (~225-235 px tall, within 15% of east's 231 px and south's 234 px) as a rear view of the same branching pink-vein and clear-crystal colony, not flattened horizontally.",
+      "facing": "north"
+    }
+  ],
+  "source_sha256": {
+    "north": "9b3ee6efe94f7d9a05acdf1c2cdff1806aaa5109a94bf5c10eab1125fb14691d",
+    "east": "4e2ae6d94bcf41ed1258af08fae0a4e0133dc93eeb7758bc595b4fcd11c62cd2",
+    "south": "09b6c9d45f7ea6ecf7ca228e22f430000aef164f9a3f63ac06cfc1e4d04a1f35"
+  },
+  "image_sha256": {
+    "south.png": "09b6c9d45f7ea6ecf7ca228e22f430000aef164f9a3f63ac06cfc1e4d04a1f35",
+    "east.png": "27672d560106e56d79940a2c059f550671dbf8a408bbdc1da9964d55b281df80",
+    "north.png": "9b3ee6efe94f7d9a05acdf1c2cdff1806aaa5109a94bf5c10eab1125fb14691d",
+    "scale.png": "948593b2200c11dd5903acd12ed2e79664e3ad4c071033d70b02b8211378f41c",
+    "siblings.png": "75d66c2086e36f5c665caa70ddccb054de88e57fb1040d70fca82dbabe59766d",
+    "facings.png": "346bfcdb5da93f9fbdb53c75db71e390eb795714eefb82ec925b407015f1bfb8"
+  },
+  "canon": "No entry in project canon library",
+  "facing_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 1.036,
+      "e_south": 1.009,
+      "d_south": 1.009,
+      "w_north": 1.14,
+      "e_north": 0.791,
+      "d_north": 0.791,
+      "ns": 0.784,
+      "nsw": 1.1
+    },
+    "plan": "serpent",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/RM_Tarnn/RM_Tarnn",
+    "texpath_from": "target_texpath"
+  },
+  "provenance": {
+    "north": "owedface_RM_Tarnn_v2_north",
+    "east": "current repository art",
+    "south": "owedface_RM_Tarnn_v2_south"
+  },
+  "contract": {
+    "item": "CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO",
+    "family": "art_judge_brief",
+    "sha": "658f52491dd66272",
+    "refusals": [
+      {
+        "clause": "C2",
+        "criterion_hash": "b2c2481af00a07b1",
+        "evidence": [
+          "RM_Tarnn/north.png"
+        ],
+        "observed": "Fixes r1 finding 2's hollow 4-arm X by adding a solid pink vein hub with ~8 radial crystal branches, and clean real alpha and unoutlined painterly rendering pass (matching east's thick black outline from r1 finding 1 is inapplicable under brief B1a). However, the redrawn r2 north introduces a severe blocking size and proportion fault (F_SIZE_JUMP / F_INCONSISTENT): north is only 183 px tall against east's 231 px and south's 234 px (a 28% height drop, flagged >15%) while stretching 253 px wide, squashing the colony into a low, flat, oblique horizontal cushion in both facings.png and scale.png (160 and 32 px/cell) instead of matching the upright circular starburst height and silhouette of east and south. This is not a pose since the creature does not move as a whole. Canon A1-A5 is inapplicable.",
+        "would_pass": "Redraw north in unoutlined painterly style at the same upright, roughly circular radial silhouette and height (~225-235 px tall, within 15% of east's 231 px and south's 234 px) as a rear view of the same branching pink-vein and clear-crystal colony, not flattened horizontally.",
+        "smallest_fix": {
+          "what": "Redraw north in unoutlined painterly style at the same upright, roughly circular radial silhouette and height (~225-235 px tall, within 15% of east's 231 px and south's 234 px) as a rear view of the same branching pink-vein and clear-crystal colony, not flattened horizontally.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The image can be redrawn to match the same creature in this view.",
+        "new_since": "changed:RM_Tarnn/north.png"
+      }
+    ],
+    "passed": [],
+    "given": {
+      "criteria": {
+        "C2": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. — `rimworld-sprite-facings`; Owner 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")"
+      },
+      "inputs": {
+        "RM_Tarnn/north.png": null
+      },
+      "root": "/tmp/rm-zoo-534315"
+    }
+  }
+}

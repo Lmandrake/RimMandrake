@@ -73,11 +73,8 @@
   Ban 6 (no transportable natives, R-H10): trainability None throughout,
         same as every other Chill resident.
 
-  PLACEHOLDER ART: flat silhouette PNGs at Things/Pawn/Animal/<defName>/,
-  256x256 RGBA, Graphic_Single — same posture the Propane's existing three
-  residents already use. Checked infrastructure/artpipe/done/ and _artsrc/
-  first (MEASURED 2026-09-26): no existing render for fessu/krellik/oddu/
-  oovu/iliss/tarnn under any spelling. Real art queued to artpipe this pass.
+  Body textures live under Things/Pawn/Animal/<defName>/.
+  Creatures with complete directional sets use Graphic_Multi.
   ============================================================================
 -->
 <Defs>
@@ -155,21 +152,21 @@
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/RM_Fessu/RM_Fessu</texPath>
-          <graphicClass>Graphic_Single</graphicClass>
+          <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.25</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/RM_Fessu/RM_Fessu</texPath>
-          <graphicClass>Graphic_Single</graphicClass>
+          <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.35</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/RM_Fessu/RM_Fessu</texPath>
-          <graphicClass>Graphic_Single</graphicClass>
+          <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.45</drawSize>
         </bodyGraphicData>
       </li>
@@ -432,21 +429,21 @@
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/RM_Oovu/RM_Oovu</texPath>
-          <graphicClass>Graphic_Single</graphicClass>
+          <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.25</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/RM_Oovu/RM_Oovu</texPath>
-          <graphicClass>Graphic_Single</graphicClass>
+          <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.35</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/RM_Oovu/RM_Oovu</texPath>
-          <graphicClass>Graphic_Single</graphicClass>
+          <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.45</drawSize>
         </bodyGraphicData>
       </li>

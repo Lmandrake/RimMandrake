@@ -1,0 +1,59 @@
+{
+  "judge_model": "Gemini 4 Neon",
+  "subject": "RM_Sekkulaath_Juvenile__faces",
+  "candidate": "r1",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "decision": "PARTIAL",
+  "verdicts": [
+    {
+      "verdict": "KEEP",
+      "seen": "Genuine side/3/4 profile facing east with the wet, glistening dark plum-purple ovoid mantle tilted back on the left and ~8 curling, tapering tentacles extending forward/right and wrapping around the base and upper-back edge. Matches the original south.png (siblings.png) in painterly no-outline rendering, deep purple-charcoal wet skin with pale specular mottling, and subtle muted olive-ochre highlights along the tentacle ridges, with clean alpha and no halo or ground shadow. Although card.md flags a 100% raw-pixel height spread (188 px on a 256x256 canvas vs 94 px on the original 128x128 canvas), normalized canvas fill is identical (73.4% height, y=0.133..0.867, center-of-mass y=0.490 vs 0.497), and scale.png at exact XML drawSize [1.1, 1.1] confirms matching in-game scale, registration, and 32 px/cell legibility beside the original front view and vanilla human.",
+      "facing": "east"
+    },
+    {
+      "verdict": "KEEP",
+      "seen": "Consistent rear view of the eyeless, mouthless radial tentacled juvenile shown in the original front view (south.png / siblings.png): displays the smoothly rounded dark glossy plum-purple rear dome without the front-center spotted blotch pattern, with fleshy lateral folds tucked behind the dome, two heavier tentacles sweeping back/downward, and the remaining tentacles fanning radially outward with the same wet purple-charcoal palette, subtle olive-ochre ridge highlights, and painterly no-outline style. Clean alpha with no backdrop or halo. Normalized vertical extent and rigid-body centering match the original exactly (188/256 = 73.4% vs 94/128 = 73.4%, y=0.133..0.867, center-of-mass 0.502, 0.509 vs 0.501, 0.497), and scale.png at exact XML drawSize [1.1, 1.1] shows cohesive scale and crisp legibility at both 160 px/cell and 32 px/cell.",
+      "facing": "north"
+    }
+  ],
+  "source_sha256": {
+    "north": "c88a6d9c725c939e3f2aa369c94094602bb06b962c27000657bcc0942d403e15",
+    "east": "9a43dddcdf2f87cfff14bd64cfe146b452a0dbde14b02289d54f93cbae62f25d",
+    "south": "55e029445a271a5be8073595cf10b90258d48849326af69d570d9602e286ec42"
+  },
+  "image_sha256": {
+    "south.png": "27dd173c3e751ffbc339485c22acdbac60d0490dcfa352ec917931ded18465cc",
+    "east.png": "9a43dddcdf2f87cfff14bd64cfe146b452a0dbde14b02289d54f93cbae62f25d",
+    "north.png": "c88a6d9c725c939e3f2aa369c94094602bb06b962c27000657bcc0942d403e15",
+    "scale.png": "0b4b56f199694a46632a10b20da5d6e9e81e8442476b93cc7d71807fe543a9bc",
+    "siblings.png": "4b29874f668c205ad6e254ebe254bba00d95788fa0ce93275c790096345a89c2",
+    "facings.png": "cf554d42fad44ec253c7e3ace22c6b892397b9828033e10c070e51496020514b"
+  },
+  "canon": "No entry in project canon library",
+  "facing_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.905,
+      "e_south": 0.995,
+      "d_south": 0.995,
+      "w_north": 0.967,
+      "e_north": 1.0,
+      "d_north": 1.0,
+      "ns": 1.005,
+      "nsw": 1.068
+    },
+    "plan": "serpent",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/RM_Sekkulaath_Juvenile/RM_Sekkulaath_Juvenile",
+    "texpath_from": "target_texpath"
+  },
+  "provenance": {
+    "north": "owedface_RM_Sekkulaath_Juvenile_v1_north",
+    "east": "owedface_RM_Sekkulaath_Juvenile_v1_east",
+    "south": "current repository art"
+  }
+}

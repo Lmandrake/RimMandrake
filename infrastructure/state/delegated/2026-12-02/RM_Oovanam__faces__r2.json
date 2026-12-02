@@ -1,0 +1,96 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "subject": "RM_Oovanam__faces",
+  "candidate": "r2",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "decision": "PARTIAL",
+  "verdicts": [
+    {
+      "verdict": "REDO",
+      "seen": "Both r1 findings are resolved on south: the sea-turtle beaked head is gone (replaced by alien fringed sifter paddles and tucked oral lobes under the front carapace plate) and height matches north (125 px vs 125 px, within 14% of east's 142 px). However, the changed r2 south picture introduces a gross blocking cropping defect (X_CROP): the left and right outer lateral limbs and outer shell margins hit the exact canvas boundaries (x=0 and x=255, full 256 px width, with 35 opaque pixels sliced off along the left edge and 38 along the right edge), visibly cutting off both sides of the creature in south.png and facings.png. Also note south's carapace leans slightly warmer brown-black than east's and north's cool charcoal-black with pale ash. Canon A1-A5 is inapplicable.",
+      "violated": "D3",
+      "quote": "The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO.",
+      "would_pass": "Keep the alien sifter-mouth front anatomy and low ~125 px dome height, but fit the entire carapace and all lateral limbs cleanly inside the 256x256 canvas with transparent margin on both left and right edges (no clipped limbs or shell edges), matching east's cool soot-dark palette.",
+      "facing": "south"
+    },
+    {
+      "verdict": "KEEP",
+      "seen": "Fixes r1 finding 1 (F_SIZE_JUMP): north now stands 125 px tall (matching south's 125 px and within 14% of east's 142 px 3/4 view) at a properly flattened game-camera elevation rather than a tall overhead dome. Clearly reads as a rear view with no face or eyes, soot-dark overlapping carapace plates dusted with pale pinkish-tan tholin ash closely matching original east, two broad flat rear paddle limbs matching east's glossy ash-dusted paddles, clean real alpha, intact margins on all four sides (bbox x=4..252), and matching visual body scale in scale.png at 160 px/cell and 32 px/cell. Canon A1-A5 is inapplicable.",
+      "facing": "north"
+    }
+  ],
+  "source_sha256": {
+    "north": "e29748a1a8449897dcdf1566dff96a8c29b87f19409ee7304d40ca35720f6e30",
+    "east": "c0bdbb3cf6eff1e64b5a71f0cb10e1a24ffd812050db23a4dc00bc52c47ba161",
+    "south": "9ed3f5e8be52cb136ed93c2f6dd9e9871f3bb9e55ee441899def4bf164dc3f17"
+  },
+  "image_sha256": {
+    "south.png": "9ed3f5e8be52cb136ed93c2f6dd9e9871f3bb9e55ee441899def4bf164dc3f17",
+    "east.png": "ba486bcc98ccbe662ffe569c19d1419a97db7870e5b4a3211a761736155cb3cb",
+    "north.png": "e29748a1a8449897dcdf1566dff96a8c29b87f19409ee7304d40ca35720f6e30",
+    "scale.png": "87354bd7988012e4259271ff0dd1984feae8700fc1dc4f3846c31655e899fbf9",
+    "siblings.png": "30bd76e4edc35971dd035a298dd6c7caad8625bd27125f7c162a72fe53d9c007",
+    "facings.png": "927071c9985946b41bcb4c818ae780b90f83620dd217d51763a0e1361201410c"
+  },
+  "canon": "No entry in project canon library",
+  "facing_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 1.045,
+      "e_south": 0.879,
+      "d_south": 0.879,
+      "w_north": 1.008,
+      "e_north": 0.893,
+      "d_north": 0.893,
+      "ns": 1.016,
+      "nsw": 0.965
+    },
+    "plan": "serpent",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/RM_Oovanam/RM_Oovanam",
+    "texpath_from": "target_texpath"
+  },
+  "provenance": {
+    "north": "owedface_RM_Oovanam_v2_north",
+    "east": "current repository art",
+    "south": "owedface_RM_Oovanam_v2_south"
+  },
+  "contract": {
+    "item": "CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO",
+    "family": "art_judge_brief",
+    "sha": "778b76e77308cccc",
+    "refusals": [
+      {
+        "clause": "D3",
+        "criterion_hash": "474a5f905f113544",
+        "evidence": [
+          "RM_Oovanam/south.png"
+        ],
+        "observed": "Both r1 findings are resolved on south: the sea-turtle beaked head is gone (replaced by alien fringed sifter paddles and tucked oral lobes under the front carapace plate) and height matches north (125 px vs 125 px, within 14% of east's 142 px). However, the changed r2 south picture introduces a gross blocking cropping defect (X_CROP): the left and right outer lateral limbs and outer shell margins hit the exact canvas boundaries (x=0 and x=255, full 256 px width, with 35 opaque pixels sliced off along the left edge and 38 along the right edge), visibly cutting off both sides of the creature in south.png and facings.png. Also note south's carapace leans slightly warmer brown-black than east's and north's cool charcoal-black with pale ash. Canon A1-A5 is inapplicable.",
+        "would_pass": "Keep the alien sifter-mouth front anatomy and low ~125 px dome height, but fit the entire carapace and all lateral limbs cleanly inside the 256x256 canvas with transparent margin on both left and right edges (no clipped limbs or shell edges), matching east's cool soot-dark palette.",
+        "smallest_fix": {
+          "what": "Keep the alien sifter-mouth front anatomy and low ~125 px dome height, but fit the entire carapace and all lateral limbs cleanly inside the 256x256 canvas with transparent margin on both left and right edges (no clipped limbs or shell edges), matching east's cool soot-dark palette.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The image can be redrawn to match the same creature in this view.",
+        "new_since": "changed:RM_Oovanam/south.png"
+      }
+    ],
+    "passed": [],
+    "given": {
+      "criteria": {
+        "D3": "The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is\n  REDO. — `generating-rimworld-sprites`"
+      },
+      "inputs": {
+        "RM_Oovanam/south.png": null
+      },
+      "root": "/tmp/rm-zoo-534315"
+    }
+  }
+}

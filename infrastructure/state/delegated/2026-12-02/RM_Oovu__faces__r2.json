@@ -1,0 +1,59 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "subject": "RM_Oovu__faces",
+  "candidate": "r2",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "decision": "ACCEPT",
+  "verdicts": [
+    {
+      "verdict": "KEEP",
+      "seen": "Fixes the r1 facing_scale_lint flag: south now stands 224 px tall vs east's 243 px and north's 247 px (10% spread, within 15%), centered and aligned vertically with east and north (bottom y=250 matching east y=250) in facings.png and scale.png. Depicts the pale translucent seafoam-green frozen hydrocarbon jelly hanging cup tipped slightly toward the camera with its faceted crystal rim across the upper lip, the exact 4-lobed clover core and central 4-dot motif visible inside, snow flecks, and all 8 radial faceted crystalline tabs matching original east, with clean real alpha. Criteria limitations: original east carries a dark keyline, whereas brief B1a states a sprite without an outline is correct and forbids drawn black keylines, so unoutlined rendering is right; canon A1-A5 is inapplicable; body plan flyer flight-frame checks (C5/C5a) are inapplicable because this is a static grounded/drifting 3-facing sprite with no flip-book.",
+      "facing": "south"
+    },
+    {
+      "verdict": "KEEP",
+      "seen": "Not flagged in r1 previous-findings.txt and shows no blocking defect. Stands 247 px tall (within 2% of east's 243 px) with bottom alignment matching east (y=251 vs y=250) and cohesive visual scale in scale.png at 160 px/cell and 32 px/cell. Depicts the pale-green translucent hydrocarbon jelly bell tipped/righted (consistent with the def text 'a hanging cup with a crystal rim, tipping and righting'), with faceted crystal rim, snow flecks, internal translucent folds, and all 8 radial crystalline perimeter lobes matching east, no face or eyes, and clean real alpha. Criteria limitations: unoutlined painterly rendering follows brief B1a over legacy east's keyline; flyer flip-book checks C5/C5a and canon A1-A5 are inapplicable.",
+      "facing": "north"
+    }
+  ],
+  "source_sha256": {
+    "north": "ff30c863a87d5122162bbebfbea1ab14c43cc15291d79a3273b03602afa7004b",
+    "east": "9dd1b5a83aaf105b13ccb04d7733949b0a10d0ad2fc5d47c17963ede925ce876",
+    "south": "bbc24e0770fc48568a4de8b08b6ea619487118422b1280e7b033a547dd2ddb16"
+  },
+  "image_sha256": {
+    "south.png": "bbc24e0770fc48568a4de8b08b6ea619487118422b1280e7b033a547dd2ddb16",
+    "east.png": "5c72e4eb646f1f67066c491e565e994a8d5cc611c308ce8dc94ce8b5e29c43a8",
+    "north.png": "ff30c863a87d5122162bbebfbea1ab14c43cc15291d79a3273b03602afa7004b",
+    "scale.png": "0c035befc64227ef13c220e46d35b1a71e202a973fdbfc20cd1ffac5f8fdb01f",
+    "siblings.png": "a5b0a684f5b80044fe186cb977116b15b00ad862c4374e4b20937d3618fe53cc",
+    "facings.png": "c0bc2961947f296ed2d630dfbdbc5a1f9ea91f5e237321df78edb402c1c71210"
+  },
+  "canon": "No entry in project canon library",
+  "facing_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 1.029,
+      "e_south": 0.914,
+      "d_south": 0.914,
+      "w_north": 0.938,
+      "e_north": 1.012,
+      "d_north": 1.012,
+      "ns": 1.108,
+      "nsw": 0.911
+    },
+    "plan": "serpent",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/RM_Oovu/RM_Oovu",
+    "texpath_from": "target_texpath"
+  },
+  "provenance": {
+    "north": "owedface_RM_Oovu_v2_north",
+    "east": "current repository art",
+    "south": "owedface_RM_Oovu_v2_south"
+  }
+}

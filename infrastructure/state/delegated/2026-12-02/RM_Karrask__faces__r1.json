@@ -1,0 +1,96 @@
+{
+  "judge_model": "Gemini 4 Neon",
+  "subject": "RM_Karrask__faces",
+  "candidate": "r1",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "decision": "PARTIAL",
+  "verdicts": [
+    {
+      "verdict": "KEEP",
+      "seen": "True front view looking straight at the camera with species-specific anatomy matching the original side profile (siblings.png / east.png): narrow tapered pangolin-like snout with dark nose tip, two small dark eyes tucked beneath brow scales, four sturdy scaled legs with dark claws planted firmly on the ground plane, and a jagged scaled tail tip peeking out to the right. Carapace matches the original's overlapping pointed leaf-shaped plates, matte muted desert-brown palette, painterly no-outline rendering, and clean alpha cutout. Exact vertical height and rigid-body registration match east (both 90 px tall across y=154..243, center-of-mass y=0.787 vs 0.792), and in scale.png at both 160 px/cell and 32 px/cell it reads cleanly at the same low, broad grazer scale beside the original side view and vanilla human.",
+      "facing": "south"
+    },
+    {
+      "verdict": "REDO",
+      "seen": "Although north correctly shows a rear view with no face or eyes and clean alpha, it fails cross-facing size, proportions, registration, and design match against the original side profile (east.png / siblings.png) and south.png. On the same 256x256 canvas, north measures 110 px tall by 78 px wide vs 90 px tall on east/south (+22% height, flagged >15%) and 99 px wide on south (-21% width), turning the low squat grazer into a noticeably taller, narrower upright dome in facings.png and at both 160 px/cell and 32 px/cell in scale.png. Because the long downward-pointing tail tip is bottom-aligned to y=243 instead of registering the rigid body, the arched back apex rises 20 px higher (y=134 vs y=154) and the hind feet float ~21 px above the ground line of east and south (center-of-mass y=0.721 vs 0.792/0.787). Visually, north also departs from the original's matte dusty desert-brown jagged pointed leaf-scales and bristled serrated tail, replacing them with smooth, glossy, warmer golden-brown flush chevron bands on a sleek smooth-edged conical tail with stubby forepaws sticking out mid-flank.",
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO.",
+      "would_pass": "Redraw north.png as a low, broad rear view matching east and south's ~90 px body height and squat carapace width (around y=154..243), registering the rigid torso and hind feet on the same ground baseline with a naturally foreshortened rear tail that does not hoist the body upward, and rendering the carapace and tail with the original's matte muted desert-brown palette, pointed jagged overlapping leaf-scales, and serrated tail edges (no face/eyes, no outlines, clean alpha).",
+      "facing": "north"
+    }
+  ],
+  "source_sha256": {
+    "north": "420655570282a2831ec288002c2d89c234a1904eed5a57be75f6a5c9db9a12c0",
+    "east": "b1883f4471998dbe171dad8ec73bfed0af2a8eeb84f4adad22a474b108998df8",
+    "south": "3668defddc663a19264894d7f7c82fc00f68580b3ef667be52327df8b239af2e"
+  },
+  "image_sha256": {
+    "south.png": "3668defddc663a19264894d7f7c82fc00f68580b3ef667be52327df8b239af2e",
+    "east.png": "b1883f4471998dbe171dad8ec73bfed0af2a8eeb84f4adad22a474b108998df8",
+    "north.png": "420655570282a2831ec288002c2d89c234a1904eed5a57be75f6a5c9db9a12c0",
+    "scale.png": "6f97aa3ff334b8965116c468167f03a0e0a3c5a9c40aa3d186fc5814ca634d7a",
+    "siblings.png": "8d1953668ebd2ab6421b6ea7caf4ef1ea1a7f462fb6479d5e64c42f97c40f029",
+    "facings.png": "8551b78ea3a420b572a230acac0e0cba44ddf92ce375a0e57913ed1d06d6d80b"
+  },
+  "canon": "No entry in project canon library",
+  "facing_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.433,
+      "e_south": 1.0,
+      "d_south": 1.0,
+      "w_north": 0.339,
+      "e_north": 1.222,
+      "d_north": 0.657,
+      "ns": 1.222,
+      "nsw": 0.783
+    },
+    "plan": "quadruped",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/RM_Karrask/RM_Karrask",
+    "texpath_from": "target_texpath"
+  },
+  "provenance": {
+    "north": "owedface_RM_Karrask_v1_north",
+    "east": "current repository art",
+    "south": "owedface_RM_Karrask_v1_south"
+  },
+  "contract": {
+    "item": "CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO",
+    "family": "art_judge_brief",
+    "sha": "3895a455c74628eb",
+    "refusals": [
+      {
+        "clause": "C2",
+        "criterion_hash": "b2c2481af00a07b1",
+        "evidence": [
+          "RM_Karrask/north.png"
+        ],
+        "observed": "Although north correctly shows a rear view with no face or eyes and clean alpha, it fails cross-facing size, proportions, registration, and design match against the original side profile (east.png / siblings.png) and south.png. On the same 256x256 canvas, north measures 110 px tall by 78 px wide vs 90 px tall on east/south (+22% height, flagged >15%) and 99 px wide on south (-21% width), turning the low squat grazer into a noticeably taller, narrower upright dome in facings.png and at both 160 px/cell and 32 px/cell in scale.png. Because the long downward-pointing tail tip is bottom-aligned to y=243 instead of registering the rigid body, the arched back apex rises 20 px higher (y=134 vs y=154) and the hind feet float ~21 px above the ground line of east and south (center-of-mass y=0.721 vs 0.792/0.787). Visually, north also departs from the original's matte dusty desert-brown jagged pointed leaf-scales and bristled serrated tail, replacing them with smooth, glossy, warmer golden-brown flush chevron bands on a sleek smooth-edged conical tail with stubby forepaws sticking out mid-flank.",
+        "would_pass": "Redraw north.png as a low, broad rear view matching east and south's ~90 px body height and squat carapace width (around y=154..243), registering the rigid torso and hind feet on the same ground baseline with a naturally foreshortened rear tail that does not hoist the body upward, and rendering the carapace and tail with the original's matte muted desert-brown palette, pointed jagged overlapping leaf-scales, and serrated tail edges (no face/eyes, no outlines, clean alpha).",
+        "smallest_fix": {
+          "what": "Redraw north.png as a low, broad rear view matching east and south's ~90 px body height and squat carapace width (around y=154..243), registering the rigid torso and hind feet on the same ground baseline with a naturally foreshortened rear tail that does not hoist the body upward, and rendering the carapace and tail with the original's matte muted desert-brown palette, pointed jagged overlapping leaf-scales, and serrated tail edges (no face/eyes, no outlines, clean alpha).",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The image can be redrawn to match the same creature in this view.",
+        "new_since": "changed:RM_Karrask/north.png"
+      }
+    ],
+    "passed": [],
+    "given": {
+      "criteria": {
+        "C2": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. — `rimworld-sprite-facings`; Owner 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")"
+      },
+      "inputs": {
+        "RM_Karrask/north.png": null
+      },
+      "root": "/tmp/rm-zoo-534315"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "subject": "RM_Fessu__faces",
+  "candidate": "r2",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "decision": "ACCEPT",
+  "verdicts": [
+    {
+      "verdict": "KEEP",
+      "seen": "Razor-thin vertical edge-on front view (39 px wide, 221 px tall) matching the original east's dorsal-to-ventral height (221 px, 0% spread) at both 160 px/cell and 32 px/cell in scale.png. Fixes all blocking r1 findings: no longer wide-bodied or top-down; shows a sharp crystalline front prow with a central translucent lattice window revealing the dark living thread inside, tapering cleanly to tall dorsal and ventral fin points, with real alpha and matching icy blue-white crystal rendering without outlines. Criteria limitations: smooth growth rims mentioned in r1 finding 5 are inapplicable because the kept original east itself has spiky crystal-lattice fin edges, which sets the anatomical target; 32 px/cell faintness (LEGIB_32) is advisory polish under B2 and not a refusal reason (and the pale sliver still reads against the dark ground). Canon check A1-A5 is inapplicable (no external canon entry).",
+      "facing": "south"
+    },
+    {
+      "verdict": "KEEP",
+      "seen": "Razor-thin vertical edge-on rear view (29 px wide, 220 px tall) matching east (221 px) and south (221 px) with 0% height spread in scale.png and facings.png. Fixes all blocking r1 findings: clearly reads as a snowflake-flat plate seen from its narrow tail edge, closed with no face or eyes, not top-down, and distinct from south (sleeker central vertical spine and back-swept fin spines rather than south's wider central prow aperture). Clean real alpha, matching icy-white translucent crystal lattice style and no outline. Criteria limitations: growth-rim absence follows the original east anatomy; LEGIB_32 at 32 px/cell is polish/advisory under B2; canon A1-A5 is inapplicable.",
+      "facing": "north"
+    }
+  ],
+  "source_sha256": {
+    "north": "8549857976ceafb13d906b2f5d5d811aecf9566333e528ec5b559a842ca2e1d4",
+    "east": "234ce9d91841bc4c78caff7179979eefe44ddf2e1d7888bfd3dbd7d3ba94387f",
+    "south": "0c8c6b8eef5e2aa3707ea705a0c57b448123de9a417327710d3992910839295d"
+  },
+  "image_sha256": {
+    "south.png": "0c8c6b8eef5e2aa3707ea705a0c57b448123de9a417327710d3992910839295d",
+    "east.png": "fbb3df0f0b134e3fe883e479bca43a12a7964fdf8dceaf874295be8ae01076f0",
+    "north.png": "8549857976ceafb13d906b2f5d5d811aecf9566333e528ec5b559a842ca2e1d4",
+    "scale.png": "55209692a3663ba88bf0311919393fc2f9e4e9c3b3100e77c9866ed52fb93e9f",
+    "siblings.png": "4876548a344b4a52f724e6a20104798ed3d37b6958f90fd44c0c046af1bed8a7",
+    "facings.png": "61fde1cb9314074e2e6aab53c8e78fe3d42a4e3b92c88c0e94802e0de305d6e3"
+  },
+  "canon": "No entry in project canon library",
+  "facing_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.152,
+      "e_south": 0.973,
+      "d_south": 0.973,
+      "w_north": 0.119,
+      "e_north": 0.945,
+      "d_north": 0.945,
+      "ns": 0.972,
+      "nsw": 0.784
+    },
+    "plan": "serpent",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/RM_Fessu/RM_Fessu",
+    "texpath_from": "target_texpath"
+  },
+  "provenance": {
+    "north": "owedface_RM_Fessu_v2_north",
+    "east": "current repository art",
+    "south": "owedface_RM_Fessu_v2_south"
+  }
+}

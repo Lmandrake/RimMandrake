@@ -1,0 +1,101 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "subject": "RSW_SandStalker__faces",
+  "candidate": "r2",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "decision": "HOLD",
+  "verdicts": [
+    {
+      "verdict": "REDO",
+      "seen": "Height has been conformed to 122 px vs east's 128 px (5% spread), resolving r1 finding 2 (F_SIZE_JUMP). However, r1 findings 1 and 3 (F_INCONSISTENT / OWNER_NOTE_IGNORED) remain unfixed: south appears merely downscaled (also slightly softer/blurrier) and still retains enormous, bulging, gorilla-like rounded shoulder and upper-arm muscle masses flaring far wide past the torso (110 px wide for a 122 px tall sprite) with thick bowed-out forelegs, contradicting the original east profile's slim, gaunt, deep-chested greyhound forequarter and thin straight forelegs. Note on criteria: while the def mentions 'broad-shouldered', the original east sets the anatomical target for this facing-only job, and south's hulking ape-like forequarters read as a much bulkier creature than east in scale.png and facings.png. Clean real alpha and true front facing pass; canon A1-A5 is inapplicable.",
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO.",
+      "would_pass": "Redraw south at ~125-128 px height with a lean, deep-chested greyhound torso, modest athletic shoulders matching east's profile ridge rather than bulging gorilla upper arms, and thin, straighter, narrower-set forelegs matching the original east's slender build and crisp dark-purple painterly finish.",
+      "facing": "south"
+    },
+    {
+      "verdict": "REDO",
+      "seen": "Height is conformed to 128 px (exact match to east's 128 px) and it reads as a true rear view with tail centered and no face or eyes, with clean real alpha. However, r1 finding 1 (F_INCONSISTENT on south and north) remains unfixed on north: two massive, bulging rounded shoulder deltoid masses still protrude far out to left and right beyond the ribcage and hindquarters (112 px total width, wider than south) with bowed-out forelegs visible outside the muscular hind legs, contradicting the slim, gaunt, thin-legged greyhound build established by original east in scale.png and facings.png. Canon A1-A5 is inapplicable.",
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO.",
+      "would_pass": "Redraw north at ~128 px height with leaner hindquarters, thinner straighter legs, and narrower shoulders that do not bulge out past the flanks like gorilla deltoids, matching the slender dark-purple greyhound anatomy of original east.",
+      "facing": "north"
+    }
+  ],
+  "source_sha256": {
+    "north": "6a34f4672218f0f454543809bc701a04340abb15c69a6bb4e99185f68db8a200",
+    "east": "2b31b4026b35f5bfe2ae4f3ed0e9ece963d28fe8ed9796a457281717ed133dfb",
+    "south": "b2b1f631b39d110bcb468e84ff6eb421ab29b46efa83dfe8b09a7cc24595ee11"
+  },
+  "image_sha256": {
+    "south.png": "b2b1f631b39d110bcb468e84ff6eb421ab29b46efa83dfe8b09a7cc24595ee11",
+    "east.png": "2b31b4026b35f5bfe2ae4f3ed0e9ece963d28fe8ed9796a457281717ed133dfb",
+    "north.png": "6a34f4672218f0f454543809bc701a04340abb15c69a6bb4e99185f68db8a200",
+    "scale.png": "40e4b8a901469ffe0f94c5ba2b69f4f688edd95c2cac41efbe9958c77256d628",
+    "siblings.png": "be54ce1d3108d0c64d85d0c3d987aaa7cf4b5d7d2d053ea6fdfd6a04be04a9ed",
+    "facings.png": "3c9e67cbf2c070ae4c4a4ead03bd6c31b443f360b99bfc8e1efee372dba22970"
+  },
+  "canon": "No entry in project canon library",
+  "facing_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.489,
+      "e_south": 0.938,
+      "d_south": 0.938,
+      "w_north": 0.493,
+      "e_north": 0.984,
+      "d_north": 0.984,
+      "ns": 1.05,
+      "nsw": 1.009
+    },
+    "plan": "quadruped",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/Skarnix/Skarnix",
+    "texpath_from": "target_texpath"
+  },
+  "provenance": {
+    "north": "owedface_RSW_SandStalker_v2_north",
+    "east": "current repository art",
+    "south": "owedface_RSW_SandStalker_v2_south"
+  },
+  "contract": {
+    "item": "CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO",
+    "family": "art_judge_brief",
+    "sha": "a433818759e9dfaf",
+    "refusals": [
+      {
+        "clause": "C2",
+        "criterion_hash": "b2c2481af00a07b1",
+        "evidence": [
+          "RSW_SandStalker/south.png",
+          "RSW_SandStalker/north.png"
+        ],
+        "observed": "Height has been conformed to 122 px vs east's 128 px (5% spread), resolving r1 finding 2 (F_SIZE_JUMP). However, r1 findings 1 and 3 (F_INCONSISTENT / OWNER_NOTE_IGNORED) remain unfixed: south appears merely downscaled (also slightly softer/blurrier) and still retains enormous, bulging, gorilla-like rounded shoulder and upper-arm muscle masses flaring far wide past the torso (110 px wide for a 122 px tall sprite) with thick bowed-out forelegs, contradicting the original east profile's slim, gaunt, deep-chested greyhound forequarter and thin straight forelegs. Note on criteria: while the def mentions 'broad-shouldered', the original east sets the anatomical target for this facing-only job, and south's hulking ape-like forequarters read as a much bulkier creature than east in scale.png and facings.png. Clean real alpha and true front facing pass; canon A1-A5 is inapplicable. Height is conformed to 128 px (exact match to east's 128 px) and it reads as a true rear view with tail centered and no face or eyes, with clean real alpha. However, r1 finding 1 (F_INCONSISTENT on south and north) remains unfixed on north: two massive, bulging rounded shoulder deltoid masses still protrude far out to left and right beyond the ribcage and hindquarters (112 px total width, wider than south) with bowed-out forelegs visible outside the muscular hind legs, contradicting the slim, gaunt, thin-legged greyhound build established by original east in scale.png and facings.png. Canon A1-A5 is inapplicable.",
+        "would_pass": "Redraw south at ~125-128 px height with a lean, deep-chested greyhound torso, modest athletic shoulders matching east's profile ridge rather than bulging gorilla upper arms, and thin, straighter, narrower-set forelegs matching the original east's slender build and crisp dark-purple painterly finish. Redraw north at ~128 px height with leaner hindquarters, thinner straighter legs, and narrower shoulders that do not bulge out past the flanks like gorilla deltoids, matching the slender dark-purple greyhound anatomy of original east.",
+        "smallest_fix": {
+          "what": "Redraw south at ~125-128 px height with a lean, deep-chested greyhound torso, modest athletic shoulders matching east's profile ridge rather than bulging gorilla upper arms, and thin, straighter, narrower-set forelegs matching the original east's slender build and crisp dark-purple painterly finish. Redraw north at ~128 px height with leaner hindquarters, thinner straighter legs, and narrower shoulders that do not bulge out past the flanks like gorilla deltoids, matching the slender dark-purple greyhound anatomy of original east.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The image can be redrawn to match the same creature in this view.",
+        "new_since": "changed:RSW_SandStalker/south.png"
+      }
+    ],
+    "passed": [],
+    "given": {
+      "criteria": {
+        "C2": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. — `rimworld-sprite-facings`; Owner 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")"
+      },
+      "inputs": {
+        "RSW_SandStalker/south.png": null,
+        "RSW_SandStalker/north.png": null
+      },
+      "root": "/tmp/rm-zoo-534315"
+    }
+  }
+}

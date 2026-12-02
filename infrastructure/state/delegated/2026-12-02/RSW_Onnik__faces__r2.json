@@ -1,0 +1,59 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "subject": "RSW_Onnik__faces",
+  "candidate": "r2",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "decision": "ACCEPT",
+  "verdicts": [
+    {
+      "verdict": "KEEP",
+      "seen": "Not flagged in r1 previous-findings.txt and shows no blocking defect. Front view clearly faces the camera with the beaked horned head, reddish cheek/chin frills, and lidded orange eyes; thick-walled domed carapace of large polygonal terracotta plates with broad pale-tan blotches and glowing molten-orange seams matching original east; top kiln chimney vent with identical rising smoke curl; four sturdy wrinkled grey-brown legs with rust-red scaly patches and tan toes. Height is 163 px vs east's 156 px (5% spread), grounded on the same baseline (y=243 vs y=244), clean real alpha, unoutlined painterly style, and strong visual scale match in scale.png at 160 px/cell and 32 px/cell. Canon A1-A5 is inapplicable (no external canon entry).",
+      "facing": "south"
+    },
+    {
+      "verdict": "KEEP",
+      "seen": "Completely fixes r1 finding 1 (F_INCONSISTENT): the rear carapace now has large polygonal terracotta-red plates with broad pale-tan blotches and glowing molten-orange seams matching original east and south (no longer overlapping shingle scales). True rear view with no face or eyes, centered short red-scaled tail, top kiln chimney vent with rising smoke curl, four sturdy legs with matching red leg patches, exact height match (155-156 px vs east 156 px, baseline y=244), clean real alpha, and cohesive visual scale in scale.png at 160 px/cell and 32 px/cell. Canon A1-A5 is inapplicable.",
+      "facing": "north"
+    }
+  ],
+  "source_sha256": {
+    "north": "b0bae2dc1cc54cda7dbb825455e8f516d268108c7021eee2a5a87e6aab2864e1",
+    "east": "93c40018cd2cb1cec3bb0c0f61b972f85307d3d22aac7de7dce8ffafcd18144a",
+    "south": "8f865ce15ce7618af8e5c7b8710fb1c2811ace1fa503a1a1d3a30091cc4be072"
+  },
+  "image_sha256": {
+    "south.png": "8f865ce15ce7618af8e5c7b8710fb1c2811ace1fa503a1a1d3a30091cc4be072",
+    "east.png": "93c40018cd2cb1cec3bb0c0f61b972f85307d3d22aac7de7dce8ffafcd18144a",
+    "north.png": "b0bae2dc1cc54cda7dbb825455e8f516d268108c7021eee2a5a87e6aab2864e1",
+    "scale.png": "88fe2b6ead2d916bc13f19e861031db5b3a09f09d279fc8bf8fa4c6f34e57216",
+    "siblings.png": "102f8c675e17bfbe3dd77375023a07770d101de6cc1c642dddf3bf27a722eced",
+    "facings.png": "a106c408c016a431fb3073d4b79d309eb2a0ec91a6335a0da4d2b42b93ce2ede"
+  },
+  "canon": "No entry in project canon library",
+  "facing_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.537,
+      "e_south": 1.046,
+      "d_south": 1.046,
+      "w_north": 0.442,
+      "e_north": 0.994,
+      "d_north": 0.994,
+      "ns": 0.95,
+      "nsw": 0.822
+    },
+    "plan": "quadruped",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/Onnik/Onnik",
+    "texpath_from": "target_texpath"
+  },
+  "provenance": {
+    "north": "owedface_RSW_Onnik_v2_north",
+    "east": "current repository art",
+    "south": "owedface_RSW_Onnik_v2_south"
+  }
+}

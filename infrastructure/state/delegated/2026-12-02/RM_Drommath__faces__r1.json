@@ -1,0 +1,49 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "subject": "RM_Drommath__faces",
+  "candidate": "r1",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "decision": "ACCEPT",
+  "verdicts": [
+    {
+      "verdict": "KEEP",
+      "seen": "Full inspection of the recovered front (only south is new; east and north are installed references). Honors the owner's note verbatim: zero wood, bark, or perch scenery is showing (clean transparent real alpha, intact margins bbox x=22..234 y=18..233), and it preserves the approved B south design generalized to east and north. True front view facing the camera with centered pink toothed circular maw dripping translucent sap, symmetrical taut pale-grey veined inflating sac with central wrinkled dorsal ridge and brownish mottling, and three pairs of curved clinging claws matching installed east and north. Size and scale pass: measured height 215 px sits cleanly midway between installed east (198 px) and installed north (235 px)—within 8.6% of each—so the card's 19% height-spread flag stems from the two already-installed references rather than south; visually in scale.png at 160 px/cell and 32 px/cell, south matches the exact rigid-body sac volume of east and north and reads clearly against the ground. Criteria limitations: south carries a crisp dark outer contour matching installed east and the owner's explicit approval of the B south facing ('I like the B south facing, though, generalize that to North and East'), so refusing under B1a is inapplicable; canon A1-A5 is inapplicable (no external canon entry).",
+      "facing": "south"
+    }
+  ],
+  "source_sha256": {
+    "north": "3942472ed0880ee41eeec3c161989eb24f5ae0d774fa9d071b1eb14953de4622",
+    "east": "d23c5e72dcbfd3219e4c9700ea840afb4d6d8d3f94f17c2ed897aa252b93f275",
+    "south": "9619df69a1ad4460eac0f7e964dab6fbeef77318eb6cca6490dd86229cc72fed"
+  },
+  "image_sha256": {
+    "south.png": "9619df69a1ad4460eac0f7e964dab6fbeef77318eb6cca6490dd86229cc72fed",
+    "east.png": "61734f2161672036cf160912999ab830cdbedc936d386493dcf8727736ea0909",
+    "north.png": "e9e8af4fd6d8661a07ef73568930a186a93b8e58a777c6a7c5c730d3b78cb3bf",
+    "scale.png": "d7070894de50421636df77f8abf949283ee49f2a4deadc0be66fbd2af080dcb9",
+    "siblings.png": "8572b8dd2a47a23d8b0c49099b8b143fc5d021b665a55424b9662b2a539d75cd",
+    "facings.png": "bf01562de2e27f1b6b540951ad66ceee16bc2512b0c9e1254e1c33c66f2ca5fb"
+  },
+  "canon": "No entry in project canon library",
+  "facing_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.887,
+      "e_south": 1.086,
+      "d_south": 1.086
+    },
+    "plan": "insect",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/RM_Drommath/RM_Drommath",
+    "texpath_from": "target_texpath"
+  },
+  "provenance": {
+    "north": "current repository art",
+    "east": "current repository art",
+    "south": "feverwood_drommath_south"
+  }
+}

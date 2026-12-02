@@ -1,0 +1,101 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "subject": "RM_Hesuun__faces",
+  "candidate": "r2",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "decision": "HOLD",
+  "verdicts": [
+    {
+      "verdict": "REDO",
+      "seen": "Height now matches the original east (164 px vs 164 px, 1% spread in scale.png and facings.png), resolving r1 finding 1 (F_SIZE_JUMP), and the upper dorsal segments carry clearer dark bands than before. However, this changed r2 picture introduces/retains a major blocking anatomical mismatch (F_INCONSISTENT) against original east: south stands on four prominent, stout, 4-segmented cylindrical waxy pillar legs with flat flared hoof-like feet flanking the honeycomb and extending below it, whereas the original east profile is completely legless underneath, showing only large hanging honeycomb filter sheets along the entire belly. Additionally, the front-most cap plate still carries a branching dark vein mark rather than east's clean, thick, glossy-black inter-segment seams. Real alpha and painterly unoutlined style pass; canon A1-A5 is inapplicable.",
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO.",
+      "would_pass": "Remove the segmented cylindrical pillar legs and flat flared feet so the underside shows only the layered hanging honeycomb comb sheets matching the legless original east profile, and keep thick continuous dark-charcoal seam bands between the white faceted wax segments at the same 164 px height.",
+      "facing": "south"
+    },
+    {
+      "verdict": "REDO",
+      "seen": "Height matches east (163 px vs 164 px, 1% spread) and real alpha is clean, with no face or eyes. However, two blocking F_INCONSISTENT defects fail against original east: (1) north draws four prominent stout segmented waxy pillar legs with flat flared pedestal feet on both flanks, whereas the original east profile has no legs at all—only hanging honeycomb sheets beneath the carapace; and (2) r1 finding 2 remains unfixed on the broad foreground rear wax plates, which still show thin, jagged, branching black vein marks across warmer cream plates rather than east's thick, continuous, glossy-black seam bands between bright off-white faceted segments. North's dome is also noticeably wider than south's (177 px vs 142 px). Canon A1-A5 is inapplicable.",
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO.",
+      "would_pass": "Redraw north without the segmented pillar legs/hooves so the underside shows only hanging honeycomb sheets matching east, and replace the thin branching black cracks on the rear wax plates with thick, continuous dark-charcoal inter-segment bands matching east's white-wax-and-thick-black banding at ~164 px height.",
+      "facing": "north"
+    }
+  ],
+  "source_sha256": {
+    "north": "a30311f964620b8da3d962ad3cc31e9b99ca285f4d318a47aa396428ff0269c0",
+    "east": "1702b1e88c5ae971b7e4805b703a0bb2178d9fa1110b5d7ae9c02ed4e46d1f80",
+    "south": "b57332db2a179456d1ba6f8ac2a23c711bd08178713074de7b3f1aa82015ac9f"
+  },
+  "image_sha256": {
+    "south.png": "b57332db2a179456d1ba6f8ac2a23c711bd08178713074de7b3f1aa82015ac9f",
+    "east.png": "e7beb837cc382fd06a39ad344dd4b463dbfa306d528990ef371375b9b42d2a01",
+    "north.png": "a30311f964620b8da3d962ad3cc31e9b99ca285f4d318a47aa396428ff0269c0",
+    "scale.png": "c7c0a13ff488ffeb09c84a46eb3518d9921f2f050a3563406eafdc439c00bab2",
+    "siblings.png": "926b6f2f5c4d2950f2297504b42d31aa1ba4d95211590bc7e9b52f91d663dde0",
+    "facings.png": "90bd0858e1f2ce1777e4470bab4204d776ea3dc21b3b2691c4a14fcc86f5efc3"
+  },
+  "canon": "No entry in project canon library",
+  "facing_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.564,
+      "e_south": 1.006,
+      "d_south": 1.006,
+      "w_north": 0.702,
+      "e_north": 1.0,
+      "d_north": 1.0,
+      "ns": 0.994,
+      "nsw": 1.246
+    },
+    "plan": "quadruped",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/RM_Hesuun/RM_Hesuun",
+    "texpath_from": "target_texpath"
+  },
+  "provenance": {
+    "north": "owedface_RM_Hesuun_v2_north",
+    "east": "current repository art",
+    "south": "owedface_RM_Hesuun_v2_south"
+  },
+  "contract": {
+    "item": "CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO",
+    "family": "art_judge_brief",
+    "sha": "2f1147d00c8f1e4e",
+    "refusals": [
+      {
+        "clause": "C2",
+        "criterion_hash": "b2c2481af00a07b1",
+        "evidence": [
+          "RM_Hesuun/south.png",
+          "RM_Hesuun/north.png"
+        ],
+        "observed": "Height now matches the original east (164 px vs 164 px, 1% spread in scale.png and facings.png), resolving r1 finding 1 (F_SIZE_JUMP), and the upper dorsal segments carry clearer dark bands than before. However, this changed r2 picture introduces/retains a major blocking anatomical mismatch (F_INCONSISTENT) against original east: south stands on four prominent, stout, 4-segmented cylindrical waxy pillar legs with flat flared hoof-like feet flanking the honeycomb and extending below it, whereas the original east profile is completely legless underneath, showing only large hanging honeycomb filter sheets along the entire belly. Additionally, the front-most cap plate still carries a branching dark vein mark rather than east's clean, thick, glossy-black inter-segment seams. Real alpha and painterly unoutlined style pass; canon A1-A5 is inapplicable. Height matches east (163 px vs 164 px, 1% spread) and real alpha is clean, with no face or eyes. However, two blocking F_INCONSISTENT defects fail against original east: (1) north draws four prominent stout segmented waxy pillar legs with flat flared pedestal feet on both flanks, whereas the original east profile has no legs at all—only hanging honeycomb sheets beneath the carapace; and (2) r1 finding 2 remains unfixed on the broad foreground rear wax plates, which still show thin, jagged, branching black vein marks across warmer cream plates rather than east's thick, continuous, glossy-black seam bands between bright off-white faceted segments. North's dome is also noticeably wider than south's (177 px vs 142 px). Canon A1-A5 is inapplicable.",
+        "would_pass": "Remove the segmented cylindrical pillar legs and flat flared feet so the underside shows only the layered hanging honeycomb comb sheets matching the legless original east profile, and keep thick continuous dark-charcoal seam bands between the white faceted wax segments at the same 164 px height. Redraw north without the segmented pillar legs/hooves so the underside shows only hanging honeycomb sheets matching east, and replace the thin branching black cracks on the rear wax plates with thick, continuous dark-charcoal inter-segment bands matching east's white-wax-and-thick-black banding at ~164 px height.",
+        "smallest_fix": {
+          "what": "Remove the segmented cylindrical pillar legs and flat flared feet so the underside shows only the layered hanging honeycomb comb sheets matching the legless original east profile, and keep thick continuous dark-charcoal seam bands between the white faceted wax segments at the same 164 px height. Redraw north without the segmented pillar legs/hooves so the underside shows only hanging honeycomb sheets matching east, and replace the thin branching black cracks on the rear wax plates with thick, continuous dark-charcoal inter-segment bands matching east's white-wax-and-thick-black banding at ~164 px height.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The image can be redrawn to match the same creature in this view.",
+        "new_since": "changed:RM_Hesuun/south.png"
+      }
+    ],
+    "passed": [],
+    "given": {
+      "criteria": {
+        "C2": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. — `rimworld-sprite-facings`; Owner 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")"
+      },
+      "inputs": {
+        "RM_Hesuun/south.png": null,
+        "RM_Hesuun/north.png": null
+      },
+      "root": "/tmp/rm-zoo-534315"
+    }
+  }
+}
