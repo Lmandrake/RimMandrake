@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """selftest_gemini_worker.py - offline tests for the Work Desktop Gemini worker.
 
-Page: design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md (12 promises, one test each).
+Page: design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md (one test per promise).
 Pure offline simulation: ledger event fixtures, fake clock, fake `agy` script, throwaway temp dirs.
 No real model call, no network, no live settings, no live ledger write.
 """
 import atexit
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -13,6 +15,8 @@ import stat
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+from unittest.mock import patch
 
 TMP = tempfile.mkdtemp(prefix="st_gemini_worker_")
 atexit.register(shutil.rmtree, TMP, True)
@@ -206,6 +210,7 @@ def t_claim_lands_before_work_and_push_race_takes_next_ticket():
         now_fn=lambda: NOW,
         publisher=fake_publish,
         syncer=fake_sync,
+        resetter=lambda: None,
     )
     assert taken["status"] == "claimed", taken
     assert taken["item"].id == "RM_RACE_2", "did not move to next ticket after push race: %r" % (taken,)
@@ -267,38 +272,6 @@ def t_claim_lands_before_work_and_push_race_takes_next_ticket():
     sel_again = GW.select_marked_tickets(events, recs_winner_left, hands_off_globs=[], held_mods=[], now=NOW)
     assert any(it.id == "RM_RACE_1" for it in sel_again["eligible"]), sel_again
 
-    # Publish failure on a fix commit must revert changed files AND call resetter before recording left
-    repo3 = _make_fake_repo("claim_pub_fail")
-    rev_called = []
-    rst_called = []
-    pub_idx = [0]
-
-    def pub_fail_fix(msg, paths):
-        pub_idx[0] += 1
-        if pub_idx[0] == 2:
-            return False, "DOOR CHECK RED", None
-        return True, "PUBLISHED sha_ok", "sha_ok"
-
-    out_pf = GW.run_one_pass(
-        repo=repo3,
-        state_dir=os.path.join(TMP, "state_pf"),
-        machine="WorkDesktop",
-        now_fn=lambda: NOW,
-        signin_check=lambda: (True, "ok"),
-        syncer=lambda: (True, "SYNCED"),
-        events_reader=lambda: [_ev_file("RM_PF_1", title="Fix publish failure handling")],
-        publisher=pub_fail_fix,
-        session_runner=lambda p, m, c, s: {"rc": 0, "answer": "fixed"},
-        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
-        effect_runner=_fails_then_holds("ok"),
-        changed_files_reader=lambda: ["src/RimMandrake/rimflow/foo.py"],
-        reverter=lambda ps: rev_called.extend(ps),
-        resetter=lambda: rst_called.append(1),
-    )
-    assert out_pf["action"] == "left", out_pf
-    assert rev_called == ["src/RimMandrake/rimflow/foo.py"], rev_called
-    assert rst_called == [1], rst_called
-
 
 def t_refusals_hand_back_unworkable_tickets_in_code():
     GW = _gw()
@@ -330,7 +303,7 @@ def t_refusals_hand_back_unworkable_tickets_in_code():
     bad_it = GW.replay_events([cases[0][1]]).items["RM_R1"]
     GW.record_hand_back(repo, bad_it.id, "WorkDesktop", NOW, "no outcome check on marked ticket")
     recs = GW.read_claims(os.path.join(repo, GW.CLAIMS_REL))
-    assert any(r.get("ticket") == "RM_R1" and r.get("outcome") == "handed_back" for r in recs)
+    assert len(recs) == 1 and recs[0]["ticket"] == "RM_R1" and recs[0]["outcome"] == "handed_back", recs
     log_text = open(os.path.join(repo, GW.LOG_REL), encoding="utf-8").read()
     assert "RM_R1" in log_text and "HANDED BACK" in log_text
 
@@ -346,6 +319,25 @@ def t_hands_off_blocks_landing_and_reads_fresh_after_sync_and_before_land():
     ]
     assert GW.matching_hands_off(["src/RimMandrake/rimflow/gemini_worker.py"], globs) == []
     assert GW.matching_hands_off([".claude/hooks/check.py"], [".claude/hooks/*"]) == [".claude/hooks/check.py"]
+
+    # A hand-back must also undo changes a session staged.
+    staged_repo = Path(_make_fake_repo("staged_hands_off"))
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=staged_repo, check=True, capture_output=True).stdout
+
+    git("init", "-b", "main")
+    git("config", "user.name", "Fixture")
+    git("config", "user.email", "fixture@example.invalid")
+    for name in ("held.py", "deleted.py"):
+        (staged_repo / name).write_text("original\n")
+    git("add", "--", "held.py", "deleted.py")
+    git("commit", "-m", "fixture", "--", "held.py", "deleted.py")
+    (staged_repo / "held.py").write_text("staged edit\n")
+    (staged_repo / "added.py").write_text("staged addition\n")
+    git("add", "--", "held.py", "added.py")
+    git("rm", "--", "deleted.py")
+    GW.default_revert_files(staged_repo, ["held.py", "added.py", "deleted.py"])
+    assert not git("status", "--porcelain", "--", "held.py", "added.py", "deleted.py"), "held edits survived cleanup"
 
     # Block owned by the Work Desktop Gemini worker for a specific ticket is exempt for that ticket only
     block_ho = os.path.join(TMP, "hands_off_block.txt")
@@ -492,6 +484,12 @@ def t_signed_out_agy_writes_one_line_and_stops():
     assert out["action"] == "signed_out", out
     assert not synced, "signed-out worker synced the repo"
     assert len(lines) == 1 and "signed out" in lines[0].lower(), lines
+    stdout = io.StringIO()
+    with patch.object(GW, "check_agy_signin", return_value=(False, line)), \
+            patch.object(GW, "agent_storage_root", return_value=os.path.join(TMP, "state_so")), \
+            contextlib.redirect_stdout(stdout):
+        assert GW.main(["once", "--repo", repo]) == 0
+    assert stdout.getvalue().splitlines() == [line], stdout.getvalue()
 
 
 def t_stop_file_ends_cleanly_and_waits_until_removed():
@@ -627,6 +625,7 @@ def t_loop_runs_fresh_agy_session_with_storage_outside_repo_and_default_model():
 
 def t_fresh_read_runs_once_beside_code_fix_without_diff_or_ticket():
     GW = _gw()
+    assert all(GW._is_code_file(path) for path in ("publish", "sync"))
     repo = _make_fake_repo("fresh_read")
     fixed_file = "src/RimMandrake/rimflow/sample_mod.py"
     boundary_file = "design/specs/2026-12-01-sample/boundary.md"
@@ -672,14 +671,18 @@ def t_fresh_read_runs_once_beside_code_fix_without_diff_or_ticket():
     # Fault case: records flag and still never runs a third read (reads == 1)
     seen_prompts.clear()
     review_calls.clear()
+    untouched = "src/RimMandrake/rimflow/second_mod.py"
+    Path(repo, untouched).write_text("def second():\n    return 2\n")
 
     def fake_agy_fault(prompt, model, cwd, session_dir):
         seen_prompts.append(prompt)
+        fixed = Path(cwd, fixed_file)
+        fixed.write_text(fixed.read_text() + "# repair\n")
         return {"rc": 0, "answer": "VERDICT: FAULT\nFixed edge case and flagged."}
 
     out2 = GW.run_fresh_read(
         repo=repo,
-        changed_files=[fixed_file],
+        changed_files=[fixed_file, untouched],
         boundary_pages=[boundary_file],
         test_files=[test_file],
         model=GL.DEFAULT_MODEL,
@@ -688,7 +691,7 @@ def t_fresh_read_runs_once_beside_code_fix_without_diff_or_ticket():
         review_status_runner=fake_review_status,
     )
     assert len(seen_prompts) == 1 and out2["verdict"] == "FAULT" and out2["reads"] == 1
-    assert ("flag", fixed_file) in review_calls
+    assert review_calls == [("flag", fixed_file)], review_calls
     # Selftest files must not be flagged when a non-test code file was also changed
     review_calls.clear()
     out_nt = GW.run_fresh_read(
@@ -827,6 +830,165 @@ def t_status_file_reports_pass_and_lands_only_on_results():
     assert published and any(GW.STATUS_REL in paths for _m, paths in published), published
 
 
+def t_publish_failure_keeps_finished_fix_and_retries_without_another_session():
+    GW = _gw()
+    repo = Path(_make_fake_repo("publish_failure"))
+    upstream = Path(TMP) / "publish_failure_origin.git"
+    state = Path(TMP) / "publish_failure_state"
+    ticket = "RM_KEEP_FINISHED_FIX"
+    fix = "finished.py"
+    binary = "new.bin"
+    obsolete = "obsolete.txt"
+    context = "\n".join("# context %d" % n for n in range(12)) + "\n"
+    output = "pipeline checks: selected tests\nPASS early check\nFAIL actual publish check\n"
+    retry_output = "pipeline checks: selected tests\nFAIL still red on retry\n"
+
+    def git(*args, cwd=repo):
+        return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True).stdout
+
+    git("init", "-b", "main")
+    git("init", "--bare", "-b", "main", str(upstream))
+    git("config", "user.name", "Fixture")
+    git("config", "user.email", "fixture@example.invalid")
+    git("remote", "add", "origin", str(upstream))
+    (repo / fix).write_text("# old\n" + context)
+    (repo / obsolete).write_text("obsolete\n")
+
+    def publish_commit(message, paths):
+        if (upstream / "refs/heads/main").is_file():
+            git("reset", "-q", "HEAD", "--", *paths)
+        git("add", "--all", "--", *paths)
+        git("commit", "-m", message, "--", *paths)
+        git("push", "origin", "HEAD:main")
+        return True, "PUBLISHED", git("rev-parse", "HEAD").decode().strip()
+
+    publish_commit("fixture base", ["infrastructure", "src", fix, obsolete])
+    attempts = []
+    sessions = []
+    reviews = []
+    review_marks = []
+    record_failures = []
+    holds = []
+    hold_during_check = False
+    break_outcome = False
+    events = [_ev_file(ticket, effect="path-has:finished.py:fixed")]
+
+    def publisher(message, paths):
+        if fix not in paths:
+            if "publish_failed" in message and "still red on retry" in (repo / GW.CLAIMS_REL).read_text():
+                if not record_failures:
+                    record_failures.append(message)
+                    git("add", "--all", "--", *paths)
+                    git("commit", "-m", message, "--", *paths)
+                    return False, "record push lost its connection", None
+            return publish_commit(message, paths)
+        attempts.append(message)
+        if len(attempts) == 1:
+            # A refusal of form leaves the attempted commit on HEAD.
+            git("add", "--all", "--", *paths)
+            git("commit", "-m", message, "--", *paths)
+            return False, output, None
+        if len(attempts) == 2:
+            return False, retry_output, None
+        return publish_commit(message, paths)
+
+    def session(*args):
+        sessions.append(args)
+        (repo / fix).write_text("# fixed\n" + context)
+        (repo / binary).write_bytes(b"\x00\xff")
+        (repo / obsolete).unlink()
+        return {"rc": 0}
+
+    def effect(_check, _repo):
+        applied = ((repo / fix).read_text().startswith("# fixed\n") and (repo / binary).is_file()
+                   and not (repo / obsolete).exists())
+        if applied and hold_during_check:
+            holds.append(fix)
+        return ("holds" if applied and not break_outcome else "fails"), "fixture outcome"
+
+    def fresh_read(*args):
+        reviews.append(args)
+        return {"verdict": "CLEAN"}
+
+    def mark_review(action, path):
+        review_marks.append((action, path))
+        return True, "fixture review record"
+
+    def sync():
+        git("fetch", "origin", "main")
+        git("reset", "--keep", "origin/main")
+        return True, "SYNCED"
+
+    def one_pass():
+        return GW.run_one_pass(repo=str(repo), state_dir=str(state), machine="Fixture", now_fn=lambda: NOW,
+                               signin_check=lambda: (True, "ok"), syncer=sync, events_reader=lambda: events,
+                               publisher=publisher, session_runner=session, effect_runner=effect,
+                               fresh_reader=fresh_read, review_status_runner=mark_review,
+                               preland_hands_off_reader=lambda: list(holds))
+
+    result = one_pass()
+    claims_path = repo / GW.CLAIMS_REL
+    waiting = GW.read_claims(claims_path)[-1]
+    assert waiting["outcome"] == "publish_failed", (
+        "finished fix vanished without a publish_failed record: %s; new file exists=%s"
+        % (result, (repo / binary).exists())
+    )
+    patch = Path(waiting["patch_path"])
+    assert patch.is_relative_to(state) and patch.is_file(), waiting
+    assert Path(waiting["log_path"]).read_text() == output, waiting
+    assert "FAIL actual publish check" in waiting["reason"], waiting
+    branch = "gemini-worker/" + ticket
+    assert waiting["branch"] == branch, waiting
+    assert git("show", "refs/heads/" + branch + ":" + binary, cwd=upstream) == b"\x00\xff"
+    assert git("status", "--porcelain") == b"", git("status", "--porcelain")
+    status = (repo / GW.STATUS_REL).read_text()
+    assert ticket in status.split("## Waiting for Conductor", 1)[1], status
+    assert not GW.select_marked_tickets(events, GW.read_claims(claims_path))["eligible"]
+
+    (repo / fix).write_text("# conflicting upstream edit\n" + context)
+    publish_commit("change the patch context", [fix])
+    one_pass()
+    waiting = GW.read_claims(claims_path)[-1]
+    assert waiting["outcome"] == "publish_failed" and "no longer applies" in waiting["reason"], waiting
+    assert len(attempts) == len(sessions) == 1
+    assert patch.is_file() and git("status", "--porcelain") == b""
+
+    (repo / fix).write_text("# old\n" + context + "# unrelated upstream edit\n")
+    publish_commit("edit a separate part of the reviewed file", [fix])
+    one_pass()
+    assert len(attempts) == 1, "an edit of the reviewed bytes reached publish"
+    assert "reviewed" in GW.read_claims(claims_path)[-1]["reason"]
+
+    (repo / fix).write_text("# old\n" + context)
+    publish_commit("restore the patch context", [fix])
+    break_outcome = True
+    one_pass()
+    assert len(attempts) == 1, "a kept patch that no longer holds reached publish"
+    assert "outcome check fails" in GW.read_claims(claims_path)[-1]["reason"]
+    break_outcome = False
+    hold_during_check = True
+    one_pass()
+    assert len(attempts) == 1, "a hold that appeared during the retry check did not prevent publish"
+    assert "hands_off.txt" in GW.read_claims(claims_path)[-1]["reason"]
+    assert git("status", "--porcelain") == b""
+    hold_during_check = False
+    holds.clear()
+
+    assert one_pass()["action"] == "publish_failed"
+    assert len(record_failures) == 1 and len(attempts) == 2 and len(sessions) == 1
+    assert any(p.read_text() == retry_output for p in patch.parent.glob("retry-*.log"))
+    assert git("status", "--porcelain") == b""
+    assert one_pass()["action"] == "landed"
+    assert (repo / fix).read_text() == "# fixed\n" + context
+    assert (repo / binary).read_bytes() == b"\x00\xff" and not (repo / obsolete).exists()
+    assert len(attempts) == 3 and len(sessions) == 1
+    assert len(reviews) == 1 and review_marks == [("mark-clean", fix)], (reviews, review_marks)
+    claims = GW.read_claims(claims_path)
+    assert sum(rec["event"] == "take" for rec in claims) == 1, claims
+    assert claims[-1]["outcome"] == "landed", claims
+    assert ticket not in (repo / GW.STATUS_REL).read_text().split("## Waiting for Conductor", 1)[1]
+
+
 def t_work_router_starters_refuse_gemini_marked_tickets():
     GW = _gw()
     events = [_ev_file("RM_GEM_ONLY", provider="gemini")]
@@ -853,6 +1015,7 @@ def main():
         t_loop_runs_fresh_agy_session_with_storage_outside_repo_and_default_model,
         t_fresh_read_runs_once_beside_code_fix_without_diff_or_ticket,
         t_status_file_reports_pass_and_lands_only_on_results,
+        t_publish_failure_keeps_finished_fix_and_retries_without_another_session,
         t_work_router_starters_refuse_gemini_marked_tickets,
     )
     bad = 0

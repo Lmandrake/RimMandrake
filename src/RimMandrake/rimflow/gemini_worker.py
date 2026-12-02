@@ -29,6 +29,7 @@ import sys
 import tempfile
 import time
 import uuid
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -284,6 +285,7 @@ def replay_claims(records):
       stalled_streak: {ticket: trailing count of consecutive `left` ends with sha=None and log_lines_delta==0}
       landed: [end records with outcome == "landed"]
       handed_back: [end records with outcome == "handed_back"]
+      publish_failed: {ticket: latest unresolved publish failure}
     """
     open_takes = {}  # ticket -> list of active take records in file order
     ended_by_ticket = {}
@@ -292,6 +294,7 @@ def replay_claims(records):
     stalled = {}
     landed = []
     handed_back = []
+    publish_failed = {}
 
     for rec in records:
         ev = rec.get("event")
@@ -305,13 +308,14 @@ def replay_claims(records):
             takes = open_takes.get(tid, [])
             if cid:
                 open_takes[tid] = [t for t in takes if t.get("claim_id") != cid]
-            elif takes:
+            elif takes and rec.get("outcome") != "handed_back":
                 open_takes[tid] = takes[1:]
             if not open_takes.get(tid):
                 open_takes.pop(tid, None)
             ended_by_ticket.setdefault(tid, []).append(rec)
             outcome = rec.get("outcome")
             if outcome == "landed":
+                publish_failed.pop(tid, None)
                 stalled[tid] = 0
                 landed.append(rec)
                 ts = parse_iso(rec.get("time"))
@@ -323,6 +327,9 @@ def replay_claims(records):
                 ts = parse_iso(rec.get("time"))
                 if ts is not None:
                     last_hb[tid] = ts
+            elif outcome == "publish_failed":
+                stalled[tid] = 0
+                publish_failed[tid] = rec
             elif outcome == "left":
                 no_commit = not rec.get("sha")
                 no_log = int(rec.get("log_lines_delta") or 0) <= 0
@@ -341,6 +348,7 @@ def replay_claims(records):
         "stalled_streak": stalled,
         "landed": landed,
         "handed_back": handed_back,
+        "publish_failed": publish_failed,
     }
 
 
@@ -372,7 +380,7 @@ def append_claim_take(path, ticket, machine, now, claim_id=None, session=None):
     return rec
 
 
-def append_claim_end(path, ticket, machine, claim_id, now, outcome, reason, sha=None, log_lines_delta=None):
+def claim_end(ticket, machine, claim_id, now, outcome, reason, sha=None, log_lines_delta=None):
     rec = {
         "event": "end",
         "ticket": ticket,
@@ -385,6 +393,11 @@ def append_claim_end(path, ticket, machine, claim_id, now, outcome, reason, sha=
     }
     if log_lines_delta is not None:
         rec["log_lines_delta"] = int(log_lines_delta)
+    return rec
+
+
+def append_claim_end(path, *args, **kwargs):
+    rec = claim_end(*args, **kwargs)
     _append_jsonl(path, rec)
     return rec
 
@@ -458,6 +471,9 @@ def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=
         if it.state not in rim_model.OPEN_STATES:
             continue
         if (getattr(it, "provider", None) or "").strip().lower() != "gemini":
+            continue
+        if it.id in cstate["publish_failed"]:
+            skipped.append((it, "finished fix is waiting for the Conductor after a publish failure"))
             continue
         park = SC.check(world.items, it, now, starter="gemini")
         if park is not None:
@@ -551,11 +567,7 @@ def count_log_lines(repo):
 def record_hand_back(repo, ticket_id, machine, now, reason, claim_id=None):
     """Write hand-back line to claims.jsonl and entry to outside_reviewer_log.md."""
     claims_path = os.path.join(repo, CLAIMS_REL)
-    cid = claim_id
-    if not cid:
-        take = append_claim_take(claims_path, ticket=ticket_id, machine=machine, now=now)
-        cid = take["claim_id"]
-    append_claim_end(claims_path, ticket=ticket_id, machine=machine, claim_id=cid, now=now,
+    append_claim_end(claims_path, ticket=ticket_id, machine=machine, claim_id=claim_id, now=now,
                      outcome="handed_back", reason=reason, sha=None)
     stamp = fmt_pacific(now)
     append_log_entry(repo, "%s   %s" % (ticket_id, stamp), [
@@ -607,8 +619,14 @@ def render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_c
         lines.append("- none")
 
     lines.extend(["", "## Waiting for Conductor"])
-    if waiting_for_conductor:
-        for item_line in waiting_for_conductor:
+    waiting = list(waiting_for_conductor)
+    for ticket, failure in cstate["publish_failed"].items():
+        waiting.append("`%s` — %s (patch: `%s`, log: `%s`, branch: `%s`%s)" % (
+            ticket, failure["reason"], failure["patch_path"], failure["log_path"], failure["branch"],
+            ", push failed: " + failure["branch_error"] if failure.get("branch_error") else "",
+        ))
+    if waiting:
+        for item_line in waiting:
             lines.append("- %s" % item_line)
     else:
         lines.append("- none")
@@ -748,9 +766,15 @@ def default_publish(repo, message, paths):
             raise ValueError("gemini_worker never publishes ledger paths: %s" % norm)
     env = dict(os.environ, PUBLISH_INLINE="1", RIMFLOW_SEAT="OUTSIDE_REVIEWER", RM_UNDER_SELFTEST="1")
     argv = ["./publish", "-m", message] + list(paths)
-    r = subprocess.run(argv, cwd=repo, capture_output=True, text=True,
-                       stdin=subprocess.DEVNULL, timeout=time_budget.PUBLISH_S, env=env)
-    out = ((r.stdout or "") + (r.stderr or "")).strip()
+    try:
+        r = subprocess.run(argv, cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           stdin=subprocess.DEVNULL, timeout=time_budget.PUBLISH_S, env=env)
+    except subprocess.TimeoutExpired as exc:
+        out = (exc.output or b"").decode("utf-8", errors="replace")
+        return False, out + "\npublish timed out: %s\n" % exc, None
+    except OSError as exc:
+        return False, "could not start publish: %s\n" % exc, None
+    out = r.stdout.decode("utf-8", errors="replace")
     sha = None
     m = re.search(r"PUBLISHED\s+([0-9a-f]{7,40})", out)
     if m:
@@ -759,37 +783,24 @@ def default_publish(repo, message, paths):
 
 
 def default_changed_files(repo):
-    r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=repo,
-                       capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
-    if r.returncode != 0:
-        raise RuntimeError("git status failed: %s" % r.stderr.strip())
-    files = []
-    for ln in r.stdout.splitlines():
-        if len(ln) < 4:
-            continue
-        path = ln[3:].strip()
-        if " -> " in path:
-            path = path.split(" -> ", 1)[1]
-        if path.startswith("infrastructure/dashboards/"):
-            continue
-        files.append(path)
-    return files
+    status = worker_git(repo, "status", "--porcelain", "-z", "--no-renames", "--untracked-files=all")
+    return [entry[3:] for entry in os.fsdecode(status).split("\0")
+            if entry and not entry[3:].startswith("infrastructure/dashboards/")]
 
 
 def default_revert_files(repo, paths):
-    tracked = []
-    for rel in paths:
-        r = subprocess.run(["git", "ls-files", "--error-unmatch", "--", rel], cwd=repo,
-                           capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
-        if r.returncode == 0:
-            tracked.append(rel)
-        else:
-            full = os.path.join(repo, rel)
-            if os.path.isfile(full) or os.path.islink(full):
-                os.remove(full)
-    if tracked:
-        subprocess.run(["git", "checkout", "--"] + tracked, cwd=repo,
-                       capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+    if not paths:
+        return
+    env = dict(os.environ, GIT_LITERAL_PATHSPECS="1")
+    entries = worker_git(repo, "ls-files", "-z", "--with-tree=HEAD", "--", *paths, env=env)
+    tracked = set(os.fsdecode(entries).split("\0"))
+    restore = [p for p in paths if p in tracked]
+    if restore:
+        worker_git(repo, "restore", "--source=HEAD", "--staged", "--worktree", "--", *restore, env=env)
+    for path in paths:
+        file = Path(repo, path)
+        if path not in tracked and (file.is_symlink() or file.is_file()):
+            file.unlink()
 
 
 def default_reset_unpushed_claim(repo):
@@ -854,7 +865,7 @@ def _is_code_file(rel):
     norm = _strip_dot_slash(rel)
     if norm.startswith("infrastructure/"):
         return False
-    return norm.endswith(CODE_SUFFIXES)
+    return norm in ("publish", "sync") or norm.endswith(CODE_SUFFIXES)
 
 
 def _is_selftest_file(rel):
@@ -976,9 +987,16 @@ def record_fresh_read_status(repo, verdict, code_files, why=None, review_status_
             ok, out = status_fn("flag", rel)
             if not ok:
                 errors.append("%s: %s" % (rel, out))
-        if not errors:
+        if targets and not errors:
             records.append(REVIEW_FLAGS_REL)
     return records, errors
+
+
+def review_input_bytes(repo, path):
+    file = Path(repo, path)
+    if file.is_symlink():
+        return os.fsencode(os.readlink(file))
+    return file.read_bytes() if file.is_file() else None
 
 
 def run_fresh_read(repo, changed_files, boundary_pages, test_files, model, state_dir,
@@ -988,23 +1006,31 @@ def run_fresh_read(repo, changed_files, boundary_pages, test_files, model, state
     if not code_files:
         return {"verdict": "SKIPPED", "reads": 0, "records": [], "code_files": [], "why": None, "errors": []}
     prompt = build_fresh_read_prompt(code_files, boundary_pages, test_files)
+    before = {path: review_input_bytes(repo, path) for path in code_files}
     session_dir = os.path.join(state_dir, "fresh_reads", str(int(time.time())))
     runner = agy_runner or (lambda p, m, c, s: invoke_agy_session(p, m, c, s, agy_bin=agy_bin, timeout=time_budget.JUDGE_S))
     res = runner(prompt, model, repo, session_dir)
     answer = res.get("answer") or ""
     verdict, fault_why = _parse_fresh_verdict(res.get("rc"), answer)
+    fixed_code = []
+    if verdict == "FAULT":
+        candidates = default_changed_files(repo) if Path(repo, ".git").exists() else code_files
+        fixed_code = [path for path in candidates if _is_code_file(path)
+                      and review_input_bytes(repo, path) != before.get(path)]
 
     records = []
     errors = []
     if record_status and verdict in ("CLEAN", "FAULT"):
         records, errors = record_fresh_read_status(
-            repo, verdict, code_files, why=fault_why, review_status_runner=review_status_runner
+            repo, verdict, fixed_code if verdict == "FAULT" else code_files,
+            why=fault_why, review_status_runner=review_status_runner
         )
     return {
         "verdict": verdict,
         "reads": 1,
         "records": records,
         "code_files": code_files,
+        "fixed_code_files": fixed_code,
         "why": fault_why,
         "errors": errors,
         "answer": answer,
@@ -1030,6 +1056,241 @@ def _default_events_reader(repo):
     return rim_model.read()
 
 
+def worker_git(repo, *args, env=None):
+    try:
+        result = subprocess.run(["git", *args], cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S, env=env)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise RuntimeError("git %s: %s" % (args[0], exc)) from exc
+    if result.returncode:
+        raise RuntimeError("git %s: %s" % (args[0], result.stdout.decode("utf-8", errors="replace").strip()))
+    return result.stdout
+
+
+def save_fix_patch(repo, folder, paths):
+    """Snapshot only the checked fix, including untracked files, without changing the real index."""
+    folder.mkdir(parents=True, exist_ok=True)
+    base = worker_git(repo, "rev-parse", "HEAD").decode().strip()
+    with tempfile.TemporaryDirectory(dir=folder) as temp:
+        env = dict(os.environ, GIT_INDEX_FILE=os.path.join(temp, "index"), GIT_LITERAL_PATHSPECS="1")
+        worker_git(repo, "read-tree", base, env=env)
+        worker_git(repo, "add", "--all", "--", *paths, env=env)
+        tree = worker_git(repo, "write-tree", env=env).decode().strip()
+        patch = worker_git(repo, "diff", "--cached", "--binary", "--no-renames", "--no-ext-diff",
+                           "--no-textconv", "--no-color", base, "--", env=env)
+    if not patch:
+        raise RuntimeError("finished fix has no diff against %s" % base)
+    (folder / "fix.patch").write_bytes(patch)
+    return base, tree
+
+
+def save_pending(folder, pending):
+    temp = folder / "pending.tmp"
+    temp.write_text(json.dumps(pending, sort_keys=True) + "\n", encoding="utf-8")
+    temp.replace(folder / "pending.json")
+
+
+def clean_publish_attempt(repo, folder, pending):
+    """Drop checkout copies of a saved attempt. A refused cleanup leaves the journal in place."""
+    cleanup = pending.get("cleanup")
+    if cleanup is None:
+        return
+    base, paths = cleanup
+    default_revert_files(repo, paths)
+    worker_git(repo, "reset", "--keep", base)
+    pending.pop("cleanup")
+    save_pending(folder, pending)
+
+
+def publish_tail(output):
+    lines = [line.strip() for line in output.splitlines() if line.strip()]
+    return " | ".join(lines[-5:]) or "(publisher gave no output)"
+
+
+def keep_failed_fix(repo, folder, snapshot, paths, record, output, fresh_read):
+    base, tree = snapshot
+    patch_path = folder / "fix.patch"
+    log_path = folder / "publish.log"
+    log_path.write_text(output, encoding="utf-8")
+    branch = "gemini-worker/" + record["ticket"]
+    record.update(patch_path=str(patch_path), log_path=str(log_path), branch=branch)
+    pending = {"paths": paths, "tree": tree, "record": record, "cleanup": [base, paths], "fresh_read": fresh_read}
+    save_pending(folder, pending)
+    try:
+        sha = worker_git(repo, "commit-tree", tree, "-p", base, "-m",
+                         "%s: kept Gemini worker fix" % record["ticket"]).decode().strip()
+        pending["branch_sha"] = sha
+        push_kept_branch(repo, pending)
+    except RuntimeError as exc:
+        record["branch_error"] = publish_tail(str(exc))
+    save_pending(folder, pending)
+    return pending
+
+
+def push_kept_branch(repo, pending):
+    record = pending["record"]
+    worker_git(repo, "push", "origin", pending["branch_sha"] + ":refs/heads/" + record["branch"])
+
+
+def review_landed_fix(repo, changed, fresh_read, review_status_runner):
+    if fresh_read is None or fresh_read["verdict"] not in ("CLEAN", "FAULT"):
+        return [], []
+    if fresh_read.get("records"):
+        return [p for p in fresh_read["records"] if os.path.exists(os.path.join(repo, p))], []
+    targets = [p for p in changed if _is_code_file(p)] or fresh_read.get("code_files", [])
+    if fresh_read["verdict"] == "FAULT":
+        targets = fresh_read.get("fixed_code_files", targets)
+    paths, errors = record_fresh_read_status(repo, fresh_read["verdict"], targets, why=fresh_read.get("why"),
+                                            review_status_runner=review_status_runner)
+    return [p for p in paths if os.path.exists(os.path.join(repo, p))], errors
+
+
+def show_kept_record(repo, record, saved_status=None):
+    claims_path = os.path.join(repo, CLAIMS_REL)
+    claims = read_claims(claims_path)
+    if record not in claims:
+        claims.append(record)
+        if saved_status is None:
+            _append_jsonl(claims_path, record)
+    now = parse_iso(record["time"])
+    if saved_status is None:
+        write_status(repo, now, ticket_in_hand=None, claims_records=claims)
+    else:
+        saved_status.write_text(render_status(now, None, claims), encoding="utf-8")
+
+
+def reviewed_bytes_changed(repo, pending, *revision):
+    code = [path for path in pending["paths"] if _is_code_file(path)]
+    return bool(code and worker_git(repo, "diff", "--name-only", pending["tree"], *revision, "--", *code,
+                                    env=dict(os.environ, GIT_LITERAL_PATHSPECS="1")))
+
+
+def publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer):
+    record = pending["record"]
+    base = worker_git(repo, "rev-parse", "HEAD").decode().strip()
+    committed = worker_git(repo, "show", base + ":" + CLAIMS_REL).decode("utf-8")
+    if any(json.loads(line) == record for line in committed.splitlines() if line.strip()):
+        return True
+    show_kept_record(repo, record)
+    paths = [CLAIMS_REL, STATUS_REL]
+    if record["outcome"] == "landed":
+        if reviewed_bytes_changed(repo, pending, "HEAD"):
+            review, errors = [], ["synced main changed the bytes the fresh reader saw"]
+        else:
+            review, errors = review_landed_fix(repo, pending["paths"], pending["fresh_read"], review_status_runner)
+        lines = ["result: LANDED (kept patch)", "sha: %s" % (record["sha"] or "already holds on main"),
+                 "machine: %s" % record["machine"]]
+        if errors:
+            lines.append("review record note: %s" % "; ".join(errors))
+        append_log_entry(repo, "%s   %s" % (record["ticket"], fmt_pacific(parse_iso(record["time"]))), lines)
+        paths.extend([LOG_REL, *review])
+    pending["cleanup"] = [base, paths]
+    save_pending(folder, pending)
+    ok, output, _ = publisher("gemini-worker: record %s for %s" % (record["outcome"], record["ticket"]),
+                              sorted(set(paths)))
+    if ok:
+        pending.pop("cleanup")
+        save_pending(folder, pending)
+    else:
+        printer("gemini-worker: could not publish the kept fix record: %s" % publish_tail(output))
+        clean_publish_attempt(repo, folder, pending)
+    return ok
+
+
+def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
+                   hands_off_reader, review_status_runner, printer):
+    record = pending["record"]
+    ticket = record["ticket"]
+    if not publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer):
+        return {"action": "publish_failed", "ticket": ticket}
+    if record["outcome"] == "landed":
+        (folder / "pending.json").unlink()
+        return {"action": "landed", "ticket": ticket, "sha": record["sha"]}
+    if item is None or item.state not in rim_model.OPEN_STATES or item.provider != "gemini":
+        return None
+
+    if record.get("branch_error") and pending.get("branch_sha"):
+        try:
+            push_kept_branch(repo, pending)
+        except RuntimeError:
+            pass  # The first failure and the branch name are already on record.
+        else:
+            record.pop("branch_error")
+            record["time"] = iso_utc(now)
+            save_pending(folder, pending)
+            if not publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer):
+                return {"action": "publish_failed", "ticket": ticket}
+
+    def waiting(reason):
+        if record["reason"] != reason:
+            record.update(reason=reason, time=iso_utc(now))
+            pending["record"] = record
+            save_pending(folder, pending)
+            publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer)
+
+    def landed(sha, reason):
+        pending["record"] = claim_end(ticket, record["machine"], record["claim_id"], now,
+                                      "landed", reason, sha=sha)
+        pending.pop("cleanup", None)
+        save_pending(folder, pending)
+        if publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer):
+            (folder / "pending.json").unlink()
+        return {"action": "landed", "ticket": ticket, "sha": sha}
+
+    def held_reason():
+        try:
+            held = matching_hands_off(pending["paths"], hands_off_reader())
+        except RuntimeError as exc:
+            return "could not refresh hands_off.txt for kept patch: " + publish_tail(str(exc))
+        if held:
+            return "kept patch touches hands_off.txt path(s): " + ", ".join(held)
+        return None
+
+    if effect_runner(item.effect, repo)[0] == "holds":
+        return landed(None, "outcome check already holds on synced main")
+    reason = held_reason()
+    if reason:
+        waiting(reason)
+        return None
+    base = worker_git(repo, "rev-parse", "HEAD").decode().strip()
+    pending["cleanup"] = [base, pending["paths"]]
+    save_pending(folder, pending)
+    try:
+        worker_git(repo, "apply", "--index", "--whitespace=nowarn", "--", record["patch_path"])
+    except RuntimeError as exc:
+        # git apply is atomic without --reject or --3way.
+        pending.pop("cleanup")
+        save_pending(folder, pending)
+        waiting("kept patch no longer applies: " + publish_tail(str(exc)))
+        return None
+    verdict, output = effect_runner(item.effect, repo)
+    if verdict != "holds":
+        reason = "kept patch outcome check %s: %s" % (verdict, publish_tail(output))
+    elif reviewed_bytes_changed(repo, pending):
+        reason = "kept patch applies, but the reviewed code differs on synced main"
+    else:
+        reason = held_reason()
+    if reason:
+        clean_publish_attempt(repo, folder, pending)
+        waiting(reason)
+        return None
+    ok, output, sha = publisher("%s: retry kept Gemini worker fix" % ticket, pending["paths"])
+    if ok:
+        return landed(sha, "outcome check holds after retrying the kept patch")
+
+    log_path = folder / ("retry-%s.log" % uuid.uuid4().hex)
+    log_path.write_text(output, encoding="utf-8")
+    record = dict(record, log_path=str(log_path), reason="publish failed on retry: " + publish_tail(output),
+                  time=iso_utc(now))
+    pending["record"] = record
+    save_pending(folder, pending)
+    show_kept_record(repo, record, saved_status=folder / "STATUS.md")
+    clean_publish_attempt(repo, folder, pending)
+    if not publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer):
+        return {"action": "publish_failed", "ticket": ticket, "reason": record["reason"]}
+    return None
+
+
 def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, signin_check=None,
                  syncer=None, events_reader=None, publisher=None, session_runner=None,
                  fresh_reader=None, review_status_runner=None, effect_runner=None, reverter=None,
@@ -1046,6 +1307,12 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     if not signed_in:
         printer(sign_msg)
         return {"action": "signed_out", "message": sign_msg}
+
+    kept = []
+    for journal in sorted(Path(state_dir, "kept").glob("*/pending.json")):
+        pending = json.loads(journal.read_text(encoding="utf-8"))
+        clean_publish_attempt(repo, journal.parent, pending)
+        kept.append((journal.parent, pending))
 
     # 2. Sync checkout
     syn = syncer or (lambda: default_sync(repo))
@@ -1072,9 +1339,23 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     ev_reader = events_reader or (lambda: _default_events_reader(repo))
     prose_fn = lambda tid: read_item_prose(repo, tid)
     claims_path = os.path.join(repo, CLAIMS_REL)
+    eff_fn = effect_runner or run_effect_check
 
     # 5. Select marked tickets
     events = ev_reader()
+    if kept:
+        world = replay_events(events)
+        for folder, pending in kept:
+            ticket = pending["record"]["ticket"]
+            item = world.items.get(ticket)
+            if item is not None and (SC.check(world.items, item, now, starter="gemini") is not None
+                                     or refusal_reason(item, prose_fn(ticket) or "", held_mods)):
+                item = None
+            read_holds = preland_hands_off_reader or (lambda: read_preland_hands_off(repo, ticket_id=ticket))
+            result = retry_kept_fix(repo, folder, pending, item, now, pub, eff_fn, read_holds,
+                                    review_status_runner, printer)
+            if result is not None:
+                return result
     claims = read_claims(claims_path)
     sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs,
                                 held_mods=held_mods, now=now, prose_reader=prose_fn)
@@ -1108,7 +1389,6 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
 
     it = claimed["item"]
     claim_id = claimed["claim_id"]
-    eff_fn = effect_runner or run_effect_check
 
     # 5c-pre. If the outcome check already holds before any session runs, do not burn a session.
     pre_verdict, _pre_out = eff_fn(it.effect, repo)
@@ -1225,31 +1505,26 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     if verdict == "holds":
         fix_sha = None
         if changed:
-            ok_fix, fix_out, fix_sha = pub("%s: work desktop gemini worker fix" % it.id, sorted(set(changed)))
+            changed = sorted(set(changed))
+            folder = Path(state_dir, "kept", claim_id)
+            # The injected publisher can also be used by non-Git offline fixtures.
+            snapshot = save_fix_patch(repo, folder, changed) if Path(repo, ".git").exists() else None
+            ok_fix, fix_out, fix_sha = pub("%s: work desktop gemini worker fix" % it.id, changed)
             if not ok_fix:
-                revert_fn(changed)
-                rst()
-                append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
-                                 now=now_fn(), outcome="left",
-                                 reason="publish failed: %s" % (fix_out.splitlines()[0] if fix_out else ""),
-                                 sha=None, log_lines_delta=log_delta)
-                write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path))
-                book = [CLAIMS_REL, STATUS_REL] + ([LOG_REL] if log_delta > 0 else [])
-                pub("gemini-worker: record publish failure for %s" % it.id, book)
-                return {"action": "left", "ticket": it.id, "reason": "publish failed"}
+                if snapshot is None:
+                    raise RuntimeError("cannot keep a failed Git publish without a Git checkout")
+                record = claim_end(it.id, machine, claim_id, now_fn(), "publish_failed",
+                                   "publish failed: " + publish_tail(fix_out), log_lines_delta=log_delta)
+                pending = keep_failed_fix(repo, folder, snapshot, changed, record, fix_out, fr_out)
+                show_kept_record(repo, record, saved_status=folder / "STATUS.md")
+                clean_publish_attempt(repo, folder, pending)
+                publish_kept_record(repo, folder, pending, pub, review_status_runner, printer)
+                return {"action": "publish_failed", "ticket": it.id, "reason": record["reason"]}
+            if snapshot is not None:
+                (folder / "fix.patch").unlink()
+                folder.rmdir()
         # Record fresh-read status AFTER the fix commit landed (code_review_status.py requires clean committed bytes)
-        review_paths = []
-        review_errors = []
-        if fr_out is not None and fr_out.get("verdict") in ("CLEAN", "FAULT"):
-            if fr_out.get("records"):
-                review_paths = [p for p in fr_out["records"] if os.path.exists(os.path.join(repo, p))]
-            else:
-                code_targets = [f for f in changed if _is_code_file(f)] or fr_out.get("code_files", [])
-                recs, review_errors = record_fresh_read_status(
-                    repo, fr_out["verdict"], code_targets, why=fr_out.get("why"),
-                    review_status_runner=review_status_runner,
-                )
-                review_paths = [p for p in recs if os.path.exists(os.path.join(repo, p))]
+        review_paths, review_errors = review_landed_fix(repo, changed, fr_out, review_status_runner)
         end_now = now_fn()
         append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
                          now=end_now, outcome="landed", reason="outcome check holds",
@@ -1292,7 +1567,7 @@ def run_loop(repo=REPO, poll_minutes=5.0, max_passes=None, sleeper=time.sleep, *
             return 0
         if max_passes is not None and passes >= max_passes:
             return 0
-        if action in ("idle", "stopped", "sync_failed"):
+        if action in ("idle", "stopped", "sync_failed", "publish_failed"):
             sleeper(sleep_s)
     return 0
 
@@ -1311,8 +1586,6 @@ def main(argv=None):
     repo = os.path.abspath(a.sub_repo or a.repo or REPO)
     poll_minutes = (a.sub_poll_minutes if a.sub_poll_minutes is not None
                     else (a.poll_minutes if a.poll_minutes is not None else IDLE_POLL_S / 60.0))
-    print("gemini-worker: PATH=%s repo=%s model=%s" % (os.environ.get("PATH", ""), repo, resolve_model()), flush=True)
-
     if a.cmd == "select":
         events = _default_events_reader(repo)
         claims = read_claims(os.path.join(repo, CLAIMS_REL))
@@ -1333,7 +1606,8 @@ def main(argv=None):
         return 0
     if a.cmd == "once":
         out = run_one_pass(repo=repo)
-        print("PASS RESULT:", json.dumps(out, default=str), flush=True)
+        if out["action"] != "signed_out":
+            print("PASS RESULT:", json.dumps(out, default=str), flush=True)
         return 0
     return run_loop(repo=repo, poll_minutes=poll_minutes)
 
