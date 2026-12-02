@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Selftest for per-arm metering (ARENA_METER_BUILD_SPEND_BY_CLONE_PATH): forced failures, all offline."""
-import json, os, sys, tempfile, subprocess, time, shutil, multiprocessing
+import atexit, json, os, sys, tempfile, subprocess, time, shutil, multiprocessing
 from datetime import datetime
 from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,7 +13,8 @@ def check(ok, name):
     global fails
     print(("PASS " if ok else "FAIL ") + name); fails += (not ok)
 
-T = tempfile.mkdtemp()
+T = tempfile.mkdtemp(prefix="selftest_arena_meter_")
+atexit.register(shutil.rmtree, T, True)
 ROOT = os.path.join(T, "arena")   # hermetic: never the live arena dir (a real probe clone there changed classification)
 proj = os.path.join(T, "projects")
 def transcript(slug, name, mid, out_tok, sub=False, model="claude-opus-FAKE-test-only", ts="2026-10-29T10:00:00Z"):
@@ -36,7 +37,8 @@ check(abs(cl["ralph_a"]["ite"] - 1300) < 1e-6, "sanity probe: known transcript +
 check(cl["ralph_a"]["files"] == 2, "helper transcript attributed to the arm's clone path")
 check(abs(cl["trio"]["ite"] - 300) < 1e-6, "second arm separate")
 check(abs(cl.get(S.HARNESS, {}).get("ite", 0) - 400) < 1e-6 and "judge" not in cl, "judge path bills to harness, not an arm")
-check(S.UNATTRIBUTED in cl and "ralph_a" not in S.UNATTRIBUTED, "non-arena cwd is UNATTRIBUTED, not an arm")
+check(S.UNATTRIBUTED in cl and abs(cl[S.UNATTRIBUTED]["ite"] - 150) < 1e-6 and "foundry" not in cl,
+      "non-arena cwd is UNATTRIBUTED (150 ITE), not an arm")
 check(S.arm_of_slug(S.path_slug(ROOT + "/judge/sub"), arms, ROOT) == S.HARNESS, "judge subdir is harness")
 check(S.arm_of_slug(S.path_slug(ROOT + "/ralph_a/src/x"), arms, ROOT) == "ralph_a", "deeper cwd still the arm")
 
@@ -85,6 +87,7 @@ def parallel(n, env):
         pool.map(_par_call, range(n), chunksize=1)
 # (1) 60 parallel calls => exactly 60 readable records: single-file mode on ext4 tmp, and per-file mode
 ext_tmp = tempfile.mkdtemp(dir=os.path.expanduser("~"))   # ext4 home
+atexit.register(shutil.rmtree, ext_tmp, True)
 os.environ["RM_GPT_CALL_LOG"] = os.path.join(ext_tmp, "one.jsonl")
 parallel(60, {}); recs, bad = L.read_records(os.environ["RM_GPT_CALL_LOG"])
 check(len(recs) == 60 and bad == 0, "60 parallel calls -> 60 readable records (single file, ext4): %d/%d bad" % (len(recs), bad))
@@ -95,17 +98,21 @@ check(len(recs) == 60 and bad == 0 and nfiles == 60, "60 parallel calls -> 60 re
 d_on_drvfs = os.path.join("/mnt/d/ClaudeWork/rimmandrake/arena", "selftest_meter_%d" % os.getpid())
 if os.path.isdir("/mnt/d/ClaudeWork"):
     os.environ["RM_GPT_CALL_LOG"] = d_on_drvfs + "/"
-    parallel(60, {}); recs, bad = L.read_records(d_on_drvfs)
-    check(len(recs) == 60 and bad == 0, "60 parallel calls on drvfs per-file mode -> 60 readable: %d/%d bad" % (len(recs), bad))
-    shutil.rmtree(d_on_drvfs, ignore_errors=True)
+    try:
+        parallel(60, {}); recs, bad = L.read_records(d_on_drvfs)
+        check(len(recs) == 60 and bad == 0, "60 parallel calls on drvfs per-file mode -> 60 readable: %d/%d bad" % (len(recs), bad))
+    finally:
+        shutil.rmtree(d_on_drvfs, ignore_errors=True)
 os.environ.pop("RM_GPT_CALL_LOG", None)
 # default target: ext4 root -> file; non-ext4 root -> directory (simulated), override still honoured
 real_fs = L.fs_type
-L.fs_type = lambda p: "drvfs"
-check(L.default_target(ext_tmp)[1] == "dir", "default log on a non-ext4 storage root is a per-call directory")
-L.fs_type = lambda p: "ext4"
-check(L.default_target(ext_tmp)[1] == "file", "default log on an ext4 storage root is one file")
-L.fs_type = real_fs
+try:
+    L.fs_type = lambda p: "drvfs"
+    check(L.default_target(ext_tmp)[1] == "dir", "default log on a non-ext4 storage root is a per-call directory")
+    L.fs_type = lambda p: "ext4"
+    check(L.default_target(ext_tmp)[1] == "file", "default log on an ext4 storage root is one file")
+finally:
+    L.fs_type = real_fs
 os.environ["RM_GPT_CALL_LOG"] = os.path.join(ext_tmp, "ovr.jsonl")
 check(L.resolve_target() == (os.path.join(ext_tmp, "ovr.jsonl"), "file"), "RM_GPT_CALL_LOG override honoured")
 os.environ.pop("RM_GPT_CALL_LOG", None)
