@@ -12,15 +12,21 @@
 #   Pass and walk: finding 4 and section 2 line 1 (maturation_autonomy.py holds the bounce from his walk and the cold
 #     stewards; that file is yours for those functions when the Cards job has ended).
 #
-# Gemini job report_cards (the tick's run handling), since 2:37 PM PST 2026-12-01
-src/RimMandrake/rimflow/maturation.py
+# Codex job cards_wiring on Archmagi (the report-cards code into the live launch path), since 8:32 PM PST 2026-12-01
 src/RimMandrake/rimflow/maturation_dispatch.py
-src/RimMandrake/rimflow/maturation_autonomy.py
-src/RimMandrake/rimflow/maturation_hands.py
 src/RimMandrake/rimflow/control.py
 src/RimMandrake/rimflow/report_cards.py
 src/RimMandrake/rimflow/judge_beside.py
-design/specs/2026-12-01-stages-are-report-cards/*
+src/RimMandrake/rimflow/detached_helper.py
+src/RimMandrake/rimflow/left_open_continue.py
+src/RimMandrake/rimflow/roles/builder.md
+src/RimMandrake/Utils/publish.py
+design/specs/2026-12-01-cards-wiring/*
+# Codex job pass_and_walk on Archmagi (his pass from any stage, the walk brief, the in-game card exit), since 8:32 PM PST 2026-12-01
+src/RimMandrake/rimflow/maturation.py
+src/RimMandrake/rimflow/maturation_autonomy.py
+src/RimMandrake/rimflow/maturation_hands.py
+src/RimMandrake/Utils/walk_stage.py
 # Codex job router_roomy_machine on SteveDesktop (the Conductor's job runners, the router, the page and graph), since 5:12 PM PST 2026-12-01
 src/RimMandrake/rimflow/run_codex_job.py
 src/RimMandrake/rimflow/run_gemini_job.py
