@@ -22,7 +22,7 @@ def chk(cond, what):
 class X(object):
     def __init__(self, iid, kind="task", **kw):
         self.id, self.kind, self.wait_until, self.blocked_kind, self.blocked_lift_at = iid, kind, None, None, None
-        self.blocked_reason = None
+        self.blocked_reason, self.blocked_on = None, []
         self.__dict__.update(kw)
 
 
@@ -74,6 +74,49 @@ def lane_routes():
         == LD.block_end(X("A_B_C", blocked_kind="owner")), "an owner block's end is the lane's block_end")
 
 
+def gather_park():
+    """gather()'s park closure reads blocks through start_check.block_facts (not the removed list_dispatch.block_facts)."""
+    from unittest import mock
+    import conductor_stops as CS
+    import control as C
+    import list_dispatch as LD
+    import list_effect as LE
+    import list_shape as LS
+    import mod_owner_hold as MOH
+    import mod_work as MW
+    import model as LM
+    import modledger
+    import work_bundle as WB
+
+    now = 1795700000.0
+    evs = [
+        {"event": "file", "id": "BLOCKER_A", "seat": "BENCH", "ts": "2026-11-20T00:00:00Z",
+         "title": "blocker", "kind": "task", "target": "v1", "needs": "offline", "for": "BENCH"},
+        {"event": "file", "id": "WAIT_B", "seat": "BENCH", "ts": "2026-11-20T00:00:01Z",
+         "title": "blocked ticket", "kind": "task", "target": "v1", "needs": "offline", "for": "BENCH"},
+        {"event": "block", "id": "WAIT_B", "seat": "BENCH", "ts": "2026-11-20T00:00:02Z",
+         "on": "BLOCKER_A", "kind": "item", "reason": "waits on blocker"},
+    ]
+    w = LM.replay(evs)
+    cfg = {"no_home_shape_from": "2026-12-02T08:00:00Z", "no_home_shape_per_day": 5, "block_idle_days": 3,
+           "onboard_classes": {"pipeline": "on"}}
+    with mock.patch.object(LE, "_world", lambda: w), \
+            mock.patch.object(LD, "load_cfg", lambda: cfg), \
+            mock.patch.object(LD, "_mods", lambda: []), \
+            mock.patch.object(MW, "mods", lambda: set()), \
+            mock.patch.object(modledger, "config", lambda: {"pilot_mods": []}), \
+            mock.patch.object(LM, "read", lambda: evs), \
+            mock.patch.object(WB, "refusals", lambda e: {}), \
+            mock.patch.object(CS, "rests", lambda: []), \
+            mock.patch.object(MOH, "held", lambda m: None), \
+            mock.patch.object(C, "blocked", lambda s: False), \
+            mock.patch.object(LS, "needs_shape_run", lambda f: True):
+        no, e = T.gather(now=now)
+    chk(e["park"](no["WAIT_B"]) == ("block on an open item", "the blocker BLOCKER_A closes"),
+        "gather park: reads an item block through start_check.block_facts")
+    chk(e["park"](no["BLOCKER_A"]) is None, "gather park: unblocked item is not parked")
+
+
 def main():
     chk(st(X("A_B_C", "owed")) == ("NOT WORK", False), "a ticket of kind owed is not work, not a hole")
     chk(st(X("A_B_C")) == ("ON A ROUTE", False), "a pipeline ticket of an on class is on the onboarding route")
@@ -111,6 +154,7 @@ def main():
     chk(T.park_of(X("A"), [], True, now, ep) == ("block: other", None), "park_of: a block of no kind has no end")
     chk(T.park_of(X("A"), [], False, now, ep) is None, "park_of: no block, no wait: no park")
     lane_routes()
+    gather_park()
     print("%d FAIL" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 
