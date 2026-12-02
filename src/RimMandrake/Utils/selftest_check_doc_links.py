@@ -107,7 +107,19 @@ def main():
     if not ok:
         fails += 1
 
-    total = len(CASES) + 2
+    # External http(s) URLs ending in .md are not local design/ files and must not be
+    # reported as missing targets.
+    code, out = run(
+        "design/ext.md",
+        "<!-- status: live -->\n# X\nSee [upstream](https://github.com/org/repo/blob/main/README.md).\n",
+    )
+    ok = code == 0 and "0 link(s) to a missing file" in out
+    print("%-5s %s" % ("ok" if ok else "FAIL", "external https .md URL is not counted as a missing local design file"))
+    if not ok:
+        fails += 1
+        print("        exit=%s\n        %s" % (code, out[:400]))
+
+    total = len(CASES) + 3
     print("\n%d/%d passed" % (total - fails, total))
     return 1 if fails else 0
 
