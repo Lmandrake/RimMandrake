@@ -565,6 +565,9 @@ def _as_bool(v):
 def _same(got, want):
     """Settings read-back compare: bools by value, numbers numerically (the tool returns text)."""
     if isinstance(want, bool):
+        # only a real "true"/"false" read-back counts: a missing value (None, "") is not False
+        if str(got).strip().lower() not in ("true", "false"):
+            return False
         return _as_bool(got) == want
     try:
         return abs(float(str(got).replace(",", ".")) - float(want)) < 1e-6
@@ -667,9 +670,13 @@ def _wait(t, n):
     if why:
         t._record("_wait(%d): fast run stopped (%s); stepping the rest" % (n, why), now)
     now = s._ticks()
+    if now is None:
+        _unmeasured(t, "clock unreadable after a %d-tick wait" % n)
     if now < target:
         t.wait_ticks(target - now)
         now = s._ticks()
+        if now is None:
+            _unmeasured(t, "clock unreadable after stepping a %d-tick wait" % n)
     t._record("_wait(%d) at Ultrafast -> %d real ticks" % (n, now - start), now - start)
 
 
@@ -719,6 +726,8 @@ def _next_interval_jump(t, interval=BLOOM_INTERVAL, lead=5):
     """Set the game clock to `lead` ticks before the next multiple of `interval` (the vent bloom's
     exposure tick fires only on those ticks), so one short wait crosses exactly one of them."""
     now = t.session._ticks()
+    if now is None:
+        _unmeasured(t, "clock unreadable before an interval jump")
     nxt = (now // interval + 1) * interval
     # timeException=True: bloom exposure tick only fires on interval multiples; a short clock set avoids a long run (safe-advance gate)
     t.bridge_call("jawa/time_set_ticks", ticks=int(nxt - lead), timeException=True)
