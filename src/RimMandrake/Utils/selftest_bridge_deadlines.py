@@ -45,24 +45,34 @@ def check(cond, msg):
 
 
 class Clock:
+    """A fake monotonic clock. `step` > 0 makes each read advance it: time that passes between two reads (a GC pause,
+    a large json.dumps) with no socket call in between."""
+
     def __init__(self):
         self.t = 1000.0
+        self.step = 0.0
 
     def __call__(self):
-        return self.t
+        t = self.t
+        self.t += self.step
+        return t
 
 
 class FakeSock:
     """recv follows a script of (delay_s, bytes); a delay longer than the socket's timeout raises socket.timeout after
     advancing the clock by that timeout (the rest of the delay stays owed). An empty script is EOF."""
 
-    def __init__(self, clock, script):
+    def __init__(self, clock, script, send_s=0.0):
         self.clock, self.script, self.to, self.sent, self.closed = clock, list(script), None, [], False
+        self.send_s = send_s                   # each sendall takes this long on the fake clock
 
     def settimeout(self, t):
+        if t is not None and t < 0:            # as a real socket does (MEASURED live on ArchSmall, 2026-12-02)
+            raise ValueError("Timeout value out of range")
         self.to = t
 
     def sendall(self, data):
+        self.clock.t += self.send_s
         self.sent.append(data)
 
     def recv(self, n):
@@ -168,6 +178,50 @@ def t_pipeline_flood():
           "pipelined batch of 2 x 10 s under an event flood: stopped at %.1f s of 20, 2 sends (%r)"
           % (clock.t - t0, str(replies)[:120]))
     check(b._deadline is None and len(b.abandoned) == 2, "the batch deadline is cleared, its ids abandoned")
+
+
+def t_expired_before_send():
+    """A deadline that runs out before the request is on the wire is a 'timed out' RimBridgeError, never a raw
+    ValueError from socket.settimeout(<negative>). MEASURED live on ArchSmall 2026-12-02 (slender proof step 7): a
+    1 us call deadline raised `ValueError: Timeout value out of range` from _send; it escaped every RimBridgeError
+    handler (call_many's included, which then left a sent request's reply unread and unabandoned)."""
+    b, clock = client([(0.0, frame(reply("RID2", 5)))], timeout=1.0)
+    clock.step = 2.0                           # 2 s pass between the deadline's creation and the send
+    try:
+        e = err_of(lambda: b._request("tools/call"))
+        raw = None
+    except ValueError as ex:
+        e, raw = None, ex
+    clock.step = 0.0
+    check(raw is None and e is not None and e.startswith("timed out") and "deadline exceeded" in e,
+          "a deadline expired before the send: 'timed out' with the deadline sentence, not %r" % (raw or e))
+    check(b.sock is not None and len(b.sock.sent) == 0, "nothing was sent: %d frame(s)"
+          % (len(b.sock.sent) if b.sock else -1))
+    check(b._deadline is None, "the deadline is cleared")
+
+    sys.path.insert(0, os.path.join(HERE, "northstar_driver"))
+    import transport as TR
+    b, clock = client([(0.0, frame(reply("RID1", 1))), (0.0, frame(reply("RID2", 2)))], timeout=10.0)
+    b.sock.send_s = 25.0                       # the first send outlasts the batch's 20 s deadline
+    b.check_params = lambda tool, params: None
+    real = LP.Deadline
+    LP.Deadline = lambda s: real(s, clock=clock)
+    try:
+        try:
+            replies = TR.TimedTransport(b, pipeline=True).call_many([("get_a", {}), ("get_b", {})])
+            raw = None
+        except ValueError as ex:
+            replies, raw = [], ex
+    finally:
+        LP.Deadline = real
+    timed = len(replies) == 2 and all(isinstance(r, rb.RimBridgeError) and str(r).startswith("timed out")
+                                      for r in replies)
+    check(raw is None and timed, "pipelined batch whose deadline runs out between sends: each call reads 'timed out' "
+          "(%r)" % (raw or str(replies)[:120]))
+    sent_ids = [json.loads(f.split(b"\r\n\r\n", 1)[1]).get("id") for f in b.sock.sent]
+    check(len(sent_ids) == 1 and sent_ids[0] in getattr(b, "abandoned", set()) and b._deadline is None,
+          "one request went out, its id is abandoned, the deadline is cleared (sent %r, abandoned %r)"
+          % (sent_ids, sorted(getattr(b, "abandoned", set()))))
 
 
 # ---------------------------------------------------------------- 2. every split
@@ -328,7 +382,7 @@ def t_no_clock_kill():
 
 
 def main():
-    for t in (t_flood, t_pipeline_flood, t_splits, t_partial_timeout, t_malformed, t_alive_messages, t_policy, t_no_clock_kill):
+    for t in (t_flood, t_pipeline_flood, t_expired_before_send, t_splits, t_partial_timeout, t_malformed, t_alive_messages, t_policy, t_no_clock_kill):
         print("-- %s" % t.__name__)
         t()
     print("selftest_bridge_deadlines: %s (%d checks, %d failed)" % ("FAIL" if FAILS else "PASS", N[0], len(FAILS)))

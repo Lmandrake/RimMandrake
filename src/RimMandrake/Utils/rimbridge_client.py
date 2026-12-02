@@ -1210,9 +1210,15 @@ class RimBridge:
         body = json.dumps(envelope, separators=(",", ":")).encode("utf-8")
         head = ("Content-Length: %d\r\nContent-Type: application/json\r\n\r\n"
                 % len(body)).encode("ascii")
+        deadline = getattr(self, "_deadline", None)
+        left = deadline.remaining() if deadline is not None else self.timeout
+        if deadline is not None and left <= 0:
+            # Nothing of this request is on the wire: its deadline ran out before the send. A negative socket timeout
+            # is a raw ValueError that escaped every RimBridgeError handler (MEASURED live on ArchSmall 2026-12-02,
+            # slender proof step 7; in a pipelined call_many it left a sent request's reply unread and unabandoned).
+            self._timed_out(deadline)
         try:
-            deadline = getattr(self, "_deadline", None)
-            self.sock.settimeout(deadline.remaining() if deadline is not None else self.timeout)
+            self.sock.settimeout(left)
             self.sock.sendall(head + body)
         except OSError as ex:
             self.close()
