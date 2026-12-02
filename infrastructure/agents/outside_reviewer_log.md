@@ -1536,3 +1536,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: no outcome check on marked ticket
 - machine: MT-515497
+
+## RIMMANDRAKE_PROVE_WHOLE_GEMINI_ROUTE_ARCHMAGI   2026-12-01 18:47 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
