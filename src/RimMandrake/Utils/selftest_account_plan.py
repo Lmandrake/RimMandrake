@@ -278,7 +278,7 @@ def t_a_hand_switch_is_respected():
           and "by command" in d["why"], d)
     log += [{"op": "use", "changed": True, "from": "lukas", "to": "steven", "ts": AP.iso(at + 500)},
             {"op": "use", "changed": True, "from": "steven", "to": "lukas", "ts": AP.iso(at + 900)}]
-    d = AP.decide(p, rescue_frame((), now=at + 1000, switches=log))
+    d = AP.decide(p, rescue_frame((), now=at + 4600, switches=log))
     check(n + ": a later switch to the same account is the plan's own, and a rescue may leave it", d["do"] == "switch", d)
 
 

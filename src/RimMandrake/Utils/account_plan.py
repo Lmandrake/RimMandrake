@@ -1412,6 +1412,29 @@ def commanded(plan, f) -> bool:
         s.get("to") == q["to"] and stamp_or(s.get("ts"), 0) >= stamp(q["at"]) for s in log[:-1]) for q in plan["requests"])
 
 
+# Post-switch rescue cooldown (F3, RIMMANDRAKE_STOP_ACCOUNT_PLAN_DOUBLE_SWITCH_FIVE_SEQUENCES_SIM_FOUND):
+# hold non-urgent rescue switches for 1 h after a switch so fleet caches are not wiped twice inside an hour.
+RESCUE_COOLDOWN_S = 3600
+RESCUE_URGENT_H = 2.0
+
+
+def _rescue_cooldown_left(plan, f, env, target):
+    """Seconds left in the post-switch rescue cooldown, or None when no cooldown blocks a rescue to `target`."""
+    log = f.get("switches") or []
+    if not log or log[-1].get("to") != f.get("live"):
+        return None
+    age = f["now"] - stamp_or(log[-1].get("ts"), -float("inf"))
+    if not (0 <= age <= RESCUE_COOLDOWN_S):
+        return None
+    h = env.to_reset_h(target)
+    if h is not None and h <= RESCUE_URGENT_H:
+        return None
+    later = Env(f["now"] + RESCUE_URGENT_H * 3600, env.left, env.reset, entry=env.entry_left)
+    if rule_of(plan, target, later) is None:
+        return None
+    return RESCUE_COOLDOWN_S - age
+
+
 def decide(plan, f, polled=True) -> dict:
     """-> the decision, in the words of the actuator (do: passive|skip|poll|normal|soft|switch|hold|stop|stopped|
     start; to, account, line, pct_left, warn_line, under, key, why) plus next, pending, week (the counts)."""
@@ -1674,6 +1697,10 @@ def decide(plan, f, polled=True) -> dict:
             "pinned until %s" % pacific(stamp(pin[0]["ends"])) if pin else
             "the last switch was made %s, so %s is kept until it is finished (./acct switch %s goes)" % (
                 "by hand" if f.get("hand") else "by command", live, best))}
+    cool = _rescue_cooldown_left(plan, f, env, best)
+    if cool is not None and not f.get("draining"):
+        return {**d, "why": d["why"] + ". No rescue switch: switched to %s %s min ago (1 h rescue cooldown; %s is not "
+                                       "urgent; ./acct switch %s goes)" % (live, g((RESCUE_COOLDOWN_S - cool) / 60), best, best)}
     drain_h = dig(N, "rescue.drain_h")
     idle = runs is not None and not runs
     delayed = 0.0 if drain_h is None else rate * drain_h   # the work that a drain of that length delays, in points

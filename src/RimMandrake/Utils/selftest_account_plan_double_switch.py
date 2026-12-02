@@ -466,6 +466,63 @@ def run_default():
     check("F1_unrelated_switch_after_req_ends: switch started after req.ends is not commanded",
           not AP.commanded(p, {"live": "lukas", "switches": late_log, "markers": late_mk}), (late_log, late_mk))
 
+    # F3: 1-hour post-switch cooldown for non-urgent rescue switches
+    # F3a: lukas ends at 11:40 -> system; steven resets at 12:00 (48h window) -> must wait past 1h cooldown
+    r = simulate({
+        "name": "F3a_account_end_then_steven_noon_reset_rescue_cooldown", "plan": make_plan("BASE"), "live": "lukas",
+        "levels": {"steven": 98.0, "system": 95.0, "lukas": 2.0},
+        "resets": {"steven": NOON, "system": NOON + 150 * 3600, "lukas": NOON + 160 * 3600},
+        "burn_h": 1.5, "t_start": NOON - 3600, "t_end": NOON + 5400,
+    })
+    check("F3a_account_end_then_steven_noon_reset: no double-switch within 1h (waits past cooldown then rescues)",
+          not r["double_any"] and len(r["switches"]) == 2 and r["switches"][1]["to"] == "steven"
+          and r["switches"][1]["at"] - r["switches"][0]["at"] > 3600, r["switches"])
+
+    # F3b: rescue -> rescue across steven noon reset (moderate burn 2.0%/h)
+    p = make_plan("BASE")
+    p["pins"] = [{"account": "lukas", "at": AP.iso(NOON - 3600), "ends": AP.iso(NOON - 2400), "why": "pin"}]
+    r = simulate({
+        "name": "F3b_double_rescue_across_steven_noon_reset", "plan": p, "live": "lukas",
+        "levels": {"steven": 95.0, "system": 60.0, "lukas": 95.0},
+        "resets": {"steven": NOON, "system": NOON + 4 * 3600, "lukas": NOON + 150 * 3600},
+        "burn_h": 2.0, "t_start": NOON - 3600, "t_end": NOON + 5400,
+    })
+    check("F3b_double_rescue_across_steven_noon_reset: second rescue waits past 1h cooldown",
+          not r["double_any"] and len(r["switches"]) == 2 and r["switches"][1]["at"] - r["switches"][0]["at"] > 3600,
+          r["switches"])
+
+    # F3c: account_end lands on pinned system, pin expires 30 min later -> rescue still waits past 1h cooldown
+    p = make_plan("BASE")
+    p["pins"] = [{"account": "system", "at": AP.iso(NOON - 3600), "ends": AP.iso(NOON + 600), "why": "pin system"}]
+    r = simulate({
+        "name": "F3c_account_end_to_pinned_system_then_pin_expires", "plan": p, "live": "lukas",
+        "levels": {"steven": 98.0, "system": 95.0, "lukas": 2.0},
+        "resets": {"steven": NOON, "system": NOON + 150 * 3600, "lukas": NOON + 160 * 3600},
+        "burn_h": 1.5, "t_start": NOON - 3600, "t_end": NOON + 5400,
+    })
+    check("F3c_account_end_to_pinned_system_then_pin_expires: no double-switch within 1h",
+          not r["double_any"], r["switches"])
+
+    # F3d: urgent rescue (target resets in 1.5 h <= 2 h) is NOT blocked by cooldown
+    p = make_plan("OPEN")
+    urgent_rows = {
+        "steven": {"source": "MEASURED", "week_pct_left": 90.0, "week_pct_used": 10.0,
+                   "week_resets_at": AP.iso(NOON + 5400), "stale": False, "age_min": 1.0},
+        "system": {"source": "MEASURED", "week_pct_left": 3.0, "week_pct_used": 97.0,
+                   "week_resets_at": AP.iso(NOON + 100 * 3600), "stale": False, "age_min": 1.0},
+        "lukas": {"source": "MEASURED", "week_pct_left": 60.0, "week_pct_used": 40.0,
+                  "week_resets_at": AP.iso(NOON + 150 * 3600), "stale": False, "age_min": 1.0},
+    }
+    urgent_d = AP.decide(p, {
+        "now": NOON, "live": "lukas", "runs": [], "rows": urgent_rows, "burn_h": 10.0,
+        "burn_live": {"rate": 10.0 / 60.0, "stale": False, "age_s": 0},
+        "switches": [{"op": "use", "changed": True, "from": "system", "to": "lukas", "ts": AP.iso(NOON - 600)}],
+        "hand": False, "markers": {}, "state": {}, "notice": {}, "draining": False,
+        "codex": {**AP.reading(None, NOON), "burn_h": None}, "genai": ["absent", None], "load": 2.0, "ncpu": 14,
+    })
+    check("F3d_urgent_rescue_under_2h_not_blocked_by_cooldown: urgent rescue still goes",
+          urgent_d["do"] == "switch" and urgent_d["to"] == "steven", urgent_d)
+
     elapsed = time.monotonic() - t0
     print("\nselftest_account_plan_double_switch: %d FAIL (%.2f s)" % (len(FAILS), elapsed))
     for f in FAILS:
