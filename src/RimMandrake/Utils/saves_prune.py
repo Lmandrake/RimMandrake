@@ -118,16 +118,16 @@ def cited_by(stems: list[str]) -> dict[str, str]:
 
 def classify(name: str, mtime: float, now: float, aw: set[str], cites: dict[str, str], a) -> tuple[str, str]:
     s = stem(name)
+    base = re.sub(r"(\.bak.*|bak-pre.*|[._-]before[_-].*|_backup.*)$", "", s, flags=re.I)
     is_backup = bool(BACKUP.search(name[len(s):] if name.lower().endswith(".rws") else name)) \
         or not name.lower().endswith(".rws") or bool(BACKUP.search(s))
-    guarded = GUARD is not None and (s in GUARD[0] or any(s.startswith(x) for x in GUARD[1]))
+    guarded = GUARD is not None and any(k in GUARD[0] or any(k.startswith(x) for x in GUARD[1]) for k in (s, base))
     if name == CANONICAL or ((s.startswith("CANONICAL_") or guarded) and not is_backup):
         return "KEEP", "canonical"
     if s.startswith("CANONICAL_") or guarded:
         return "HOLD", "backup of a canonical save — delete only by hand, after checking the live file"
     if AUTOSAVE.match(name):
         return "KEEP", "autosave (the game rotates these)"
-    base = re.sub(r"(\.bak.*|bak-pre.*|[._-]before[_-].*|_backup.*)$", "", s, flags=re.I)
     for k in (s, base):
         if k in aw:
             return "KEEP", "awaiting review (saves_awaiting_review.txt)"
@@ -171,6 +171,7 @@ def main(argv=None) -> int:
     if not sd.is_dir():
         print("UNMEASURED: Saves folder not reachable: %s" % sd)
         return 2
+    CITE_ERRORS.clear()
     now = time.time()
     entries = []
     for e in os.scandir(sd):
@@ -191,8 +192,9 @@ def main(argv=None) -> int:
         CITE_ERRORS.append("the canonical guard could not be read: %s" % GUARD_ERROR)
     for err in CITE_ERRORS:
         print("UNMEASURED: citation search failed — %s" % err)
-    if a.apply and CITE_ERRORS:
-        print("REFUSED: --apply deletes nothing while a citation search is blind (a cited save would read as PRUNE)")
+    if CITE_ERRORS:
+        if a.apply:
+            print("REFUSED: --apply deletes nothing while a citation search is blind (a cited save would read as PRUNE)")
         return 2
     freed = 0
     if a.apply:
