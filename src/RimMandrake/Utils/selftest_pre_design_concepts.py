@@ -186,9 +186,17 @@ def t_a_moved_record_is_not_a_concept():
         shutil.rmtree(t)
 
 
+def t_charter_routes_concepts_to_store():
+    """CHARTER.md routes nonbinding ideas to design/pre_design_concepts/, never straight to design/V2_DREAMS.md."""
+    charter = open(os.path.join(REPO, "infrastructure", "agents", "CHARTER.md"), encoding="utf-8").read()
+    assert "design/pre_design_concepts/" in charter, "CHARTER.md does not name design/pre_design_concepts/"
+    assert not re.search(r"go\s+straight\s+to\s+`?design/V2_DREAMS\.md`?", charter), (
+        "CHARTER.md still routes nonbinding ideas straight to design/V2_DREAMS.md")
+
+
 def main():
     tests = [t_check_passes_on_the_real_store, t_page_count_equals_store_count, t_unreadable_store_reads_unmeasured,
-             t_due_puts_never_offered_first, t_a_moved_record_is_not_a_concept]
+             t_due_puts_never_offered_first, t_a_moved_record_is_not_a_concept, t_charter_routes_concepts_to_store]
     failed = 0
     for t in tests:
         try:
