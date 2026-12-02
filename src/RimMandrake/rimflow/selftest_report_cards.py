@@ -1091,17 +1091,20 @@ def t_a_verdict_names_what_it_judged():
 
 
 def t_a_picture_look_counts_on_the_build_that_it_saw():
-    v = {"sealed": True, "void": False, "verdict": "PASS", "commit": "a" * 40, "scope": ["B1"],
-         "loaded_build": "buildA", "mod_list_hash": "ml1"}
+    v = {"sealed": True, "void": False, "kind": "live_game", "verdict": "PASS", "commit": "a" * 40,
+         "scope": ["B1"], "loaded_build": "buildA", "mod_list_hash": "ml1"}
     same = JB.picture_look_valid(v, "buildA", "ml1")
     diff_build = JB.picture_look_valid(v, "buildB", "ml1")       # shared GUI style def changed deployed build
     diff_list = JB.picture_look_valid(v, "buildA", "ml2")        # another mod on the list changed
-    card_on_b = JB.card_looks_complete(["B1"], [v], "a" * 40, touched=lambda i, x: False,
-                                       current_build="buildB", kind="live_game")
-    return ok(same is True and diff_build is False and diff_list is False and card_on_b == (False, ["B1"]),
+    card_on_a = JB.card_looks_complete(["B1"], [v], v["commit"], current_build="buildA", kind="live_game",
+                                       mod_list_hash="ml1")
+    card_on_b = JB.card_looks_complete(["B1"], [v], "b" * 40, touched=lambda i, x: False,
+                                       current_build="buildB", kind="live_game", mod_list_hash="ml1")
+    return ok(same is True and diff_build is False and diff_list is False
+              and card_on_a == (True, []) and card_on_b == (False, ["B1"]),
               "a-picture-look-counts-on-the-build-that-it-saw: build or mod-list change invalidates in-scope "
-              "picture look even when check reads untouched (same=%s; diff_build=%s; diff_list=%s; card=%s)"
-              % (same, diff_build, diff_list, card_on_b))
+              "picture look even when check reads untouched (same=%s; diff_build=%s; diff_list=%s; A=%s; B=%s)"
+              % (same, diff_build, diff_list, card_on_a, card_on_b))
 
 
 def t_a_fix_that_a_look_has_read_gets_no_fresh_reader_ticket():
@@ -1294,8 +1297,13 @@ def t_a_readable_exit_does_not_wait_for_settle():
         state = {"mods": {MOD: {"watch": {"unit": "rm-ended", "refused": 1, "ids": ["B1"]}}}}
         rows, launches = MD.decide(cfg(), state, {MOD: facts}, NOW)
         results[stage] = (rows[0]["decision"], launches)
+    facts = offline_facts(last_end=NOW - 1, exit={"state": "open", "why": ["B1 still needs its recorded row"]})
+    state = {"mods": {MOD: {"watch": {"unit": "rm-ended", "refused": 2, "ids": ["B1", "B2"]}}}}
+    rows, launches = MD.decide(cfg(), state, {MOD: facts}, NOW)
+    pending = (rows[0]["decision"], launches)
     return ok(results == {"offline_build": ("ready", []), "blind_challenge": ("exit_met", []),
-                          "in_game": ("exit_met", [])}, "each readable card exit bypasses settling: %s" % results)
+                          "in_game": ("exit_met", [])} and pending == ("settling", []),
+              "readable exits bypass settling and an incomplete exit waits (%s; pending=%s)" % (results, pending))
 
 
 def t_live_judge_launch_seals_its_look():
