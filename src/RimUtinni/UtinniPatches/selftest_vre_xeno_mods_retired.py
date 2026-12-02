@@ -149,7 +149,8 @@ def src_def_ref_findings(paths, theirs, ours):
     """def_ref_findings over files; a file is read only if one of its word tokens is a def of theirs."""
     refs = []
     for x in paths:
-        if "/About/" in x or "/Textures/" in x:
+        norm = x.replace("\\", "/")
+        if "/About/" in norm or "/Textures/" in norm:
             continue
         t = Path(x).read_text(encoding="utf-8", errors="replace")
         if not set(re.findall(r"[\w.]+", t)) & theirs.keys():
@@ -266,7 +267,7 @@ def main():
     # 4. every src patch naming the mods is guarded
     hits = []
     for x in glob.glob(str(ROOT / "src" / "**" / "*.xml"), recursive=True):
-        if "/About/" in x:
+        if "/About/" in x.replace("\\", "/"):
             continue
         t = Path(x).read_text(encoding="utf-8", errors="replace")
         if not any(p in t.lower() for p in PIDS) and not any(n in t for n in NAMES):
@@ -284,6 +285,9 @@ def main():
     theirs = mod_defs()
     if len(theirs) < 100 or "VRE_Archon" not in theirs or "VRE_ShortPregnancy" not in theirs:
         print("UNMEASURED  the three mods' defs are not readable under %s (%d)" % (WORKSHOP, len(theirs)))
+        if FAILS:
+            print("FAIL %d: %s" % (len(FAILS), FAILS))
+            return 1
         return 2
     ours = our_defs()
     check("absorbed: VRE_ShortPregnancy defined in our src", "VRE_ShortPregnancy" in ours)
@@ -328,6 +332,9 @@ def main():
     sp = start_save()
     if sp is None or not sp.exists():
         print("UNMEASURED  start save not readable: %s" % sp)
+        if FAILS:
+            print("FAIL %d: %s" % (len(FAILS), FAILS))
+            return 1
         return 2
     spaces = mod_namespaces()
     check("sanity: their assembly namespaces read", "VREArchon" in spaces and len(spaces) >= 3, spaces)
