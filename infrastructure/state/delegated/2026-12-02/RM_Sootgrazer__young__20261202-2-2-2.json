@@ -1,0 +1,97 @@
+{
+  "subject": "RM_Sootgrazer__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "71e4f30beebc78f3e0a9bca0fa280a74d6d79f39ee2ecf2a6d48d46e9dc74356",
+    "east.png": "4e895bcd52738af3e1c3209dfaec454716334b0ec2a146ef519901597c1d0470",
+    "north.png": "0d8742bc0e8309e4674c52550821f9122dd792be82b011233a09be1f09c7efe3",
+    "scale.png": "22f1a60b7a7da447702a01da3eb99daf5aa4e13c6bba2019153cf3b9fb8e51d3",
+    "siblings.png": "8d8ae707cacdd81d50646c8c917d8bb94b25d0ea5c650fab5f0bb0803fd9dc42",
+    "facings.png": "4f9e7618d82f2bb2e0af07b58fcc3f75b9b4f615aacb8bcc90c16028fdd4a5b1"
+  },
+  "source_sha256": {
+    "south": "71e4f30beebc78f3e0a9bca0fa280a74d6d79f39ee2ecf2a6d48d46e9dc74356",
+    "east": "4e895bcd52738af3e1c3209dfaec454716334b0ec2a146ef519901597c1d0470",
+    "north": "1c549f88eacc6194b9283cd2cf83cf838b540722b79241c608992c4666188e73",
+    "scale": "9b50a33a304761c36ff49f0d71b5eef803155a7971988324052e002cd502c0ec",
+    "siblings_south": "1d667a95330cb90cba703b5bdd09826587045f4bc4c5e199634c781df9c896fc",
+    "siblings_east": "5965334b78625879dd093f9afc4e402c41d61b2dea403911466f8cc084502fd3",
+    "siblings_north": "8a458b7648dc090624dcd9cc5e4dacd65350d4bf34df1a56c91a823a7c685a28"
+  },
+  "independent_judge": {
+    "subject": "RM_Sootgrazer__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Forward-facing nostrils and a dark filter comb sit beneath rounded ears.",
+      "east": "A lowered, bristle-fringed muzzle and short legs profile against ash-grey hide with dark grease streaks.",
+      "north": "The tail and narrow hindquarters show a clean rear, with streaks wrapping over the back.",
+      "sibling_canon": "No library entry. The shoulder ridge, filter comb and streaked hide carry over from the adult with softer juvenile contours.",
+      "play_zoom": "The compact hump, lowered muzzle and legs read against the ground at 32 px/cell on the 0.8-cell quad."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

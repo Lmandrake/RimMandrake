@@ -1,0 +1,97 @@
+{
+  "subject": "RM_Excretor__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "206b1f5c4a058990814575d2374b36c5a2f329b344ac5928569455a73a8ed955",
+    "east.png": "7324c904060c091301e8b378c7985540dcc6c34a24805727ae8731d40078c809",
+    "north.png": "431ef3af5c4f1732e9abe61ee064fa6a362ddeaedf4458aaad5e2873661bbce9",
+    "scale.png": "ff3faaf8383164eb16628b1b7f39806d8265472395049a93177edf37a78355f7",
+    "siblings.png": "ddb7a4589e4700a72d3949c3df6046b0c161d0b9ce13fd0648d0518b1ab0be2c",
+    "facings.png": "8612280fbb1071234b2cd1dc863f8d0e611df4004bd632bf688ba5767d123cca"
+  },
+  "source_sha256": {
+    "south": "206b1f5c4a058990814575d2374b36c5a2f329b344ac5928569455a73a8ed955",
+    "east": "7324c904060c091301e8b378c7985540dcc6c34a24805727ae8731d40078c809",
+    "north": "431ef3af5c4f1732e9abe61ee064fa6a362ddeaedf4458aaad5e2873661bbce9",
+    "scale": "9d963bf6da905acc66abd0c4578609f57237cbd8e1bbff64dfd86e9342bdc514",
+    "siblings_south": "a255f80a9b30b25961284e63807932267156a69824d768d2bb7bc0570d370757",
+    "siblings_east": "5981c23205cd8ea36283527c273976e023f4d3a8ae212dd924f5fad1d8caedd9",
+    "siblings_north": "4954855ba40fcfb284a9c694592fd1b179e3849fc0b7fe97558c6aba902acd24"
+  },
+  "independent_judge": {
+    "subject": "RM_Excretor__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A rounded face looks forward beneath two budding brow horns and a short central horn.",
+      "east": "The right-facing profile shows a blunt muzzle, three short horns, amber flank nodules and a heavy belly.",
+      "north": "The rear shows the tail, hindquarters and amber nodules below sparse plates.",
+      "sibling_canon": "The adult's gray hide, amber nodules, rock plates and three-horn arrangement carry through with shorter legs and horns. No library entry.",
+      "play_zoom": "The juvenile stands below the pawn's head, with its pale plates and bulky profile readable at 32 px/cell."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

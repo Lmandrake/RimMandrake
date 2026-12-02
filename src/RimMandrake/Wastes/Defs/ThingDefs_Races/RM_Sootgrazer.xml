@@ -95,14 +95,14 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Sootgrazer/RM_Sootgrazer</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sootgrazer/RM_SootgrazerYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.65</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Sootgrazer/RM_Sootgrazer</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sootgrazer/RM_SootgrazerYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.8</drawSize>
         </bodyGraphicData>
