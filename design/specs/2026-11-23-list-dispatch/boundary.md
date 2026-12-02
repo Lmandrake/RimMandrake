@@ -312,15 +312,19 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   4 and landed on origin minutes later.
 - **a-refused-close-a-run-can-repair-gets-one-run.** An item whose check holds and whose close the lane's `rimflow
   close` refused (unchanged since) for a cause whose repair a run can do (`list_effect.run_can_repair`: an owed criterion
-  or a guard, a card's work, a live line, a guard's own line) reads `launch`, kind `close_fix`, through every launch gate
-  but the hold, as its own run (never a bundle member); its brief says the check holds and carries the refusal and its
-  repair. While a run or a bundle works an item with a refused close, the row reads `live` or `in_bundle` (the run owns
-  the close) and no close is sent. When a close-fix run ended and the close still refuses, the item reads `stopped` and
-  rings the Conductor once, quoting the refusal; a Shape or Work run before is no close-fix run. A refusal of a cause that
-  no run is known to repair stays `close_refused`. `list_dispatch.py clear` grants one more close-fix run. Why: three
-  rings of the list_effect beat on 2026-11-27 started nothing (OPS_RESTART_UNSTICK_BENCH_YCVY_ZEXY and
+  or a guard, a card's work, a live line, an unbuilt remainder, a commit `--sha` fault, a guard's own line) returns the
+  refusal and its path to pass (`list_effect.same_run_refusal`) to any active closing run (`live`, `in_bundle`,
+  `run_hold`, or `claimed`) so the same run repairs and closes again; when liveness cannot be read (`blind`) or the
+  closing run is not seen ended (`unseen`), no cold run starts. Only when the closing run has already ended does it read
+  `launch`, kind `close_fix`, through every launch gate but the hold, as its own fallback run (never a bundle member);
+  its brief says the check holds and carries the refusal and its repair. When a close-fix run ended and the close still
+  refuses, the item reads `stopped` and rings the Conductor once, quoting the refusal; a Shape or Work run before is no
+  close-fix run. A refusal of a cause that no run is known to repair stays `close_refused`. `list_dispatch.py clear`
+  grants one more close-fix run. See also `design/specs/2026-12-01-close-repaired-in-run/boundary.md`. Why: three rings
+  of the list_effect beat on 2026-11-27 started nothing (OPS_RESTART_UNSTICK_BENCH_YCVY_ZEXY and
   OPS_SCRATCH_OUTSIDE_READING_RESTORE_WLTC owed a guard; LIVE_RESTORE_RM_SCRATCH_REAP owed its live line and rang at 11:01
-  PM and 11:16 PM PST while its own run was alive). Item RIMMANDRAKE_ROUTE_GUARD_REFUSED_CLOSE_TO_A_RUN_TWO_RANG_TONIGHT.
+  PM and 11:16 PM PST while its own run was alive). Item RIMMANDRAKE_ROUTE_GUARD_REFUSED_CLOSE_TO_A_RUN_TWO_RANG_TONIGHT
+  and RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX.
   Test: `t_a_refused_close_a_run_can_repair_gets_one_run`.
 - **the-tick-files-nothing.** A tick writes no `file` or `spawn` event. It writes `close` for a check that holds,
   `effect` for an adopted acceptance script, the one shared note when a required live line is missing or fails, and the

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-close-repaired-in-run/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_close_repaired_in_run.py"
+}

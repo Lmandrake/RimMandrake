@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_close_repaired_in_run.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/list_effect.py",
+    "src/RimMandrake/rimflow/form_fault.py",
+    "src/RimMandrake/rimflow/selftest_close_repaired_in_run.py",
+    "design/specs/2026-12-01-close-repaired-in-run/boundary.md"
+  ],
+  "_why": "Same-run repair of a refused close (RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX)"
+}

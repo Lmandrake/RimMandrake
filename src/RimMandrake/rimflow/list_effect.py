@@ -416,31 +416,84 @@ def close_item(iid, text, why, publish):
 WRITTEN_NOT_LANDED = 4      # a rimflow write's --publish exit: the event stands, its landing failed (ledger_landing.py)
 # The publish wrapper's line after a verb that wrote nothing: a consequence of the refusal, never its cause.
 NOTHING_TO_PUBLISH = "nothing to publish: this command wrote no ledger or prose path"
-# Each cause of a refused close, its words in the close's own refusal, and its repair. A fault of form is returned with
-# its repair: the Conductor's owed view lists the row (conductor_stops.KINDS close_refused).
+# Match specific gates first. The close gate uses "has not earned its close" for guards and commit faults too.
+# Each row holds the cause, the gate's words, the brief repair for the tick, and the action for the closing run.
 CLOSE_CAUSES = (
-    ("an owed criterion", re.compile(r"has not earned its close|still owes|owed criterion|An owed criterion"),
-     "verify the criterion at its level (rimflow verify --criterion), or a Work run does the owed work"),
     ("a card's picked option names work the close does not account for", re.compile(r"decided by card"),
-     "a run names each piece of work in the close's words (done in <sha> | filed <ID>), then closes"),
-    ("an operational item needs its live line", re.compile(r"needs a live line|--live"),
-     "close with --live naming what must stay alive (CLAUDE.md §An operational item is done only when it is running)"),
-    ("a guard", re.compile(r"\bguard\b", re.I), "read the guard's own line: it names its path to pass"),
+     "name each piece of work in the close's words (done in <sha> | filed <ID>)",
+     "account for each piece of work named on the card (`done in <sha>` or `filed <ID>`) in the close words, "
+     "then run `python3 src/RimMandrake/rimflow/cli.py close {item} ...` again in this same run"),
+    ("an operational item needs its live line",
+     re.compile(r"needs a live line|live line does not hold|Live promise needed|--live"),
+     "close with --live naming what must stay alive (CLAUDE.md §An operational item is done only when it is running)",
+     "verify what must stay alive holds now, then run `python3 src/RimMandrake/rimflow/cli.py close {item} --sha "
+     '<published sha> --live "<unit=...|hook=...|once: ...>" --publish` again in this same run'),
+    ("unbuilt parts named without a remainder ticket",
+     re.compile(r"--remainder|--no-remainder|parts named as not built|\bunbuilt\b", re.I),
+     'file the remainder ticket or pass --remainder <ID> / --no-remainder "<why>"',
+     "file the remainder ticket (or confirm none is owed) and pass `--remainder <ID>` or "
+     '`--no-remainder "<why>"` on `python3 src/RimMandrake/rimflow/cli.py close {item} ...` again in this same run'),
+    ("the close commit (--sha) is missing, unpublished or wrong",
+     re.compile(r"needs --sha|is a local commit|touches nothing but the ledger|changes only the ledger|"
+                r"touches none of the \d+ paths|does not resolve to a commit|--no-code needs the words|"
+                r"--sha names the commit"),
+     "land with ./publish and pass the published --sha <sha> (or --why / --no-code)",
+     "land your changes with `./publish` and pass the published sha on `python3 src/RimMandrake/rimflow/cli.py "
+     "close {item} --sha <published sha> --publish` (or `--why` / `--no-code` if applicable) again in this same run"),
+    ("a guard", re.compile(r"\bguard\b", re.I), "read the guard's own line: it names its path to pass",
+     "show the class guard test failing with `python3 src/RimMandrake/rimflow/cli.py guard {item} --test "
+     "<selftest*.py>`, commit and publish the fix and test, then run `python3 src/RimMandrake/rimflow/cli.py "
+     "close {item} --sha <published sha> --publish` again in this same run"),
+    ("an owed criterion", re.compile(r"has not earned its close|still owes|owed criterion|An owed criterion"),
+     "verify the criterion at its level (rimflow verify --criterion), or a Work run does the owed work",
+     "verify each owed criterion at its level (`python3 src/RimMandrake/rimflow/cli.py verify {item} --criterion <C> "
+     '--result pass --config <cfg> --evidence <path>`) or pass `--evidence "<what ran and its result>"`, then '
+     "run `python3 src/RimMandrake/rimflow/cli.py close {item} ...` again in this same run"),
 )
 
-
-# A refused close whose cause CLOSE_CAUSES knows names a repair that a run can do: the lane starts one run on the item,
-# whose brief carries the refusal (list_dispatch, close_fix), and rings the Conductor only when that run ends without it.
-# The beat rings no one for such a refusal. Why: item RIMMANDRAKE_ROUTE_GUARD_REFUSED_CLOSE_TO_A_RUN_TWO_RANG_TONIGHT, three
-# rings on 2026-11-27 (two reopened alarm items that owed a guard, one alarm item that owed its live line while its own run
-# worked it, at 11:01 PM and 11:16 PM PST) that each started nothing.
 RUN_REPAIRS = tuple(c[0] for c in CLOSE_CAUSES)
+
+
+def _refusal_text(said):
+    return " ".join(" ".join(ln.split()) for ln in str(said or "").splitlines()
+                    if ln.strip() and ln.strip() != NOTHING_TO_PUBLISH)
+
+
+def _close_cause(text):
+    # The wrap and the close gate's boilerplate both mention repairs that might have nothing to do with this refusal.
+    body = re.sub(r"^close refused \(.+?\):\s*", "", text)
+    body = re.split(r"\bA criterion passes with\b|;\s*repair:", body, maxsplit=1)[0]
+    return next(((cause, brief, repair) for cause, rx, brief, repair in CLOSE_CAUSES if rx.search(body)), None)
+
+
+def _refusal_head(why):
+    """-> the <cause> inside 'close refused (<cause>): ...' (allowing nested parens such as '(--sha)'), else None."""
+    s = str(why or "")
+    m = re.match(r"close refused \((.+?)\):", s)
+    if m:
+        return m.group(1)
+    m = re.match(r"close refused \(([^)]*)\)", s)
+    return m.group(1) if m else None
 
 
 def run_can_repair(why):
     """-> the cause of a refused close's line (refusal_line) when a run can do its repair (RUN_REPAIRS), else None."""
-    m = re.match(r"close refused \(([^)]*)\)", str(why or ""))
-    return m.group(1) if m and m.group(1) in RUN_REPAIRS else None
+    head = _refusal_head(why)
+    return head if head in RUN_REPAIRS else None
+
+
+def same_run_refusal(iid, said):
+    """-> form_fault.refusal(...) ('REFUSED (form): ...\\nREPAIR: ...') returning a repairable close refusal with its
+    concrete path to pass directly to the closing run so the same run repairs and runs `cli.py close` again (CLAUDE.md
+    §A fault of form is repaired where it is found). -> None for an unknown cause or empty input. Never raises."""
+    text = _refusal_text(said)
+    match = _close_cause(text)
+    if not match:
+        return None
+    cause, _, repair = match
+    item = str(iid or "").strip() or "<ID>"
+    import form_fault as FF
+    return FF.refusal("%s: %s: %s" % (item, cause, text), repair.format(item=item))
 
 
 def lane_takes(it):
@@ -457,18 +510,18 @@ def lane_takes(it):
 
 def refusal_line(said):
     """-> 'close refused (<cause>): <the close's own words>; repair: <repair>'. The publish wrapper's line is dropped."""
-    text = " ".join(" ".join(ln.split()) for ln in str(said or "").splitlines()
-                    if ln.strip() and ln.strip() != NOTHING_TO_PUBLISH)
-    for cause, rx, repair in CLOSE_CAUSES:
-        if rx.search(text):
-            return "close refused (%s): %s; repair: %s" % (cause, text, repair)
+    text = _refusal_text(said)
+    match = _close_cause(text)
+    if match:
+        cause, repair, _ = match
+        return "close refused (%s): %s; repair: %s" % (cause, text, repair)
     return "close refused (a cause this tool does not know): %s" % (text or "(the close printed nothing)")
 
 
 def refusal_cause(why):
     """-> the cause a refused close's line names (refusal_line), else the whole line: the ring's key."""
-    m = re.match(r"close refused \(([^)]*)\)", str(why or ""))
-    return m.group(1) if m else " ".join(str(why or "").split())
+    head = _refusal_head(why)
+    return head if head is not None else " ".join(str(why or "").split())
 
 
 def live_runs_on(iid):
@@ -491,8 +544,9 @@ def live_bundle_of(iid):
 def run_hold(it, now, ended, units=(), bundle=None):
     """-> why a run holds the item, else None. Pure over its inputs. A run holds it when its unit is live (units), a live
     work bundle holds it (bundle), or its lease holds it (work_bundle.lease_hold: a live lease, or a launched run's lapsed
-    lease while no end note names its unit, `ended`). Item RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES: on
-    2026-12-01 a tick closed two items whose checks held while their runs still worked them."""
+    lease while no end note names its unit, `ended`; also a live lease on any open state such as built/validated). Item
+    RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES and RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX."""
+    import model as LM
     import work_bundle as WB
     if units:
         return "run %s is live on it" % ", ".join(units)
@@ -502,7 +556,12 @@ def run_hold(it, now, ended, units=(), bundle=None):
     if lh is True:
         ls = getattr(it, "lease", None) or {}
         return "its lease is live to %s (%s)" % (ls.get("expires"), ls.get("role_unit") or ls.get("seat") or "a window")
-    return lh or None
+    if lh:
+        return lh
+    if getattr(it, "state", None) not in CLOSED and LM.lease_status(it, now) == "live":
+        ls = getattr(it, "lease", None) or {}
+        return "its lease is live to %s (%s)" % (ls.get("expires"), ls.get("role_unit") or ls.get("seat") or "a window")
+    return None
 
 
 HOLD_TAIL = "; the tick closes it after that run ends (or that run closes it)"
@@ -671,8 +730,9 @@ def _tick(apply, publish, root, fx, now, d):
         rc, said = do_close(iid, text, "pipeline act (list_effect tick, %s): the item's outcome check holds" % UNIT,
                             publish)
         row["evidence"] = epath
-        if rc == 0:
-            put("closed_by_check", "closed: %s" % _one(out, 200))
+        if rc in (0, WRITTEN_NOT_LANDED):
+            put("closed_by_check", ("closed: %s" % _one(out, 200)) if rc == 0 else
+                ("closed; the event is written, not landed yet: %s" % _one(said, 200)))
             for k in ("refused", "ring", "rung"):
                 s.pop(k, None)
             continue
@@ -689,10 +749,16 @@ def _tick(apply, publish, root, fx, now, d):
             except Exception as e:  # noqa: BLE001 - could not look whether the lane works it: it rings, as before
                 row["lane_could_not_look"] = "%s: %s" % (type(e).__name__, _one(e, 200))
         if takes:
+            import form_fault as FF
             s.pop("ring", None)
-            row["why"] = ("%s | no ring: a run can do this repair, so the lane (list_dispatch) starts one close-fix run "
-                          "whose brief carries this refusal, and rings the Conductor only if that run ends without it"
-                          % why)
+            repair_msg = same_run_refusal(iid, why)
+            if repair_msg:
+                row["close_repair"] = repair_msg
+            repair_tail = _one(FF.repair_of(repair_msg), 200) if repair_msg else ""
+            row["why"] = ("%s | no ring: the closing run repairs this in the same run%s; list_dispatch starts one cold "
+                          "close-fix fallback only if the closing run has already ended without closing, and rings the "
+                          "Conductor only if that run ends without it"
+                          % (why, " (%s)" % repair_tail if repair_tail else ""))
             continue
         s["ring"] = {"key": [eff, it.state, refusal_cause(why)],
                      "text": "%s: its outcome check holds (%s) but `rimflow close` refused: %s. The list_effect tick sends "
