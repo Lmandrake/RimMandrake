@@ -208,8 +208,9 @@ exec "{real_cat}" "$@"
     out = r.stdout.decode("utf-8", "replace")
     last_line = out.strip().splitlines()[-1] if out.strip() else ""
     saw_2 = "=== MESSAGE 2 FROM THE CONDUCTOR" in out
-    check(r.returncode == 0 and (last_line == "LAST 1" or saw_2),
-          "hear never emits LAST 2 without printing message 2", (last_line, saw_2, out))
+    expected_last = "LAST 2" if saw_2 else "LAST 1"
+    check(r.returncode == 0 and last_line == expected_last,
+          "hear reports the last message it printed during concurrent arrival", (last_line, saw_2, out))
 
 
 def test_follow_never_repeats_a_concurrent_message(tmp):
