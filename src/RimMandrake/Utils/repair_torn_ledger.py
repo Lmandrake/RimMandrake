@@ -85,6 +85,7 @@ a SEAT NAME, not a path, which keeps the rule above intact.
 
     python3 src/RimMandrake/Utils/repair_torn_ledger.py --seat FOUNDRY
 """
+import bridge_holder
 import conductor_authority
 import argparse
 import fcntl
@@ -96,16 +97,26 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 LEDGER = REPO_ROOT / "infrastructure" / "state" / "ledger" / "events.jsonl"
-# The per-seat shards, sharded 2026-09-23. Seat names duplicated from
-# `rimflow.model.SEATS` on purpose: this script is stdlib-only and must still run when
-# the ledger it repairs is too broken for `rimflow` to import cleanly.
+# The per-seat shards, sharded 2026-09-23. Seat names stay stdlib-only (no `rimflow` import)
+# so this script still runs when the ledger it repairs is too broken for `rimflow` to import.
 SHARDS = LEDGER.parent / "events"
-SEATS = ("BENCH", "FOUNDRY", "OWNER", "DECIDE", "BUILD", "CHECK", "REP", "RUNNER", "DISPATCHER")
+SEATS = ("BENCH", "FOUNDRY", "OWNER", "DECIDE", "BUILD", "CHECK", "REP", "RUNNER", "DISPATCHER") + bridge_holder.CODEX_SEATS
 TRANSIENT_DIR = REPO_ROOT / "Transient"
 _CLAUDEWORK = Path("/mnt/d/ClaudeWork/rimmandrake")
 BACKUP_DIR = Path(os.environ.get("RM_LEDGER_REPAIR_BACKUP_DIR")
                   or (_CLAUDEWORK / "ledger_repair" if _CLAUDEWORK.is_dir() else TRANSIENT_DIR))
 MAX_BAD_LINES = 25
+
+
+def seat_choices(shards_dir: Path = SHARDS) -> tuple[str, ...]:
+    """Every valid `--seat` name: known SEATS plus any existing `<SEAT>.jsonl` shard in `shards_dir`.
+    Strictly seat names (alphanumeric, underscore, hyphen), never paths."""
+    found = set(SEATS)
+    if shards_dir.is_dir():
+        for p in shards_dir.glob("*.jsonl"):
+            if p.is_file() and p.stem and all(c.isalnum() or c in "_-" for c in p.stem):
+                found.add(p.stem)
+    return tuple(sorted(found))
 
 
 def salvage(line):
@@ -277,7 +288,7 @@ def _repair_locked(fd, path, apply, owner_said, backup_dir, per_ruling, why):
     return 0
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
                                   formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apply", action="store_true",
@@ -287,10 +298,10 @@ def main():
     ap.add_argument("--per-ruling", default=None,
                      help="With --why: a Conductor instruction under conductor_authority.RULING, in place of --owner-said.")
     ap.add_argument("--why", default=None, help="The Conductor's instruction, with --per-ruling.")
-    ap.add_argument("--seat", default=None, choices=SEATS,
+    ap.add_argument("--seat", default=None, choices=seat_choices(),
                      help="Repair that SEAT'S shard (ledger/events/<SEAT>.jsonl) instead "
                           "of the frozen events.jsonl. A seat name, never a path.")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     target = (SHARDS / ("%s.jsonl" % args.seat)) if args.seat else LEDGER
     return repair(target, apply=args.apply, owner_said=args.owner_said, per_ruling=args.per_ruling, why=args.why)
 
