@@ -233,8 +233,21 @@ def t_no_fresh_window_is_an_incident():
           "request is no fresh window of it, however it writes")
 
 
+def t_a_held_goodbye_the_dispatcher_took_waits():
+    """The instance of 2026-12-01 (a deferred goodbye held 9 min) and its planted cases live in
+    selftest_restart_reconcile_goodbye_held.py; it runs here on the same alarm (`--code <sha>` is passed on)."""
+    argv = [sys.executable, str(HERE / "selftest_restart_reconcile_goodbye_held.py")]
+    if "--code" in sys.argv:
+        argv += ["--code", sys.argv[sys.argv.index("--code") + 1]]
+    r = subprocess.run(argv, capture_output=True, text=True, timeout=300, stdin=subprocess.DEVNULL)
+    print("\n".join("  | " + x for x in r.stdout.splitlines() if "FAIL" in x or "PASS" in x))
+    check(r.returncode == 0, "a-held-goodbye-the-dispatcher-took-waits: the 2026-12-01 deferred goodbye opens no incident, "
+          "the planted goodbyes still do (rc %d)" % r.returncode)
+
+
 def main():
-    for t in (t_alive_and_writing_is_no_incident, t_alive_and_silent_is_an_incident, t_no_fresh_window_is_an_incident):
+    for t in (t_alive_and_writing_is_no_incident, t_alive_and_silent_is_an_incident, t_no_fresh_window_is_an_incident,
+              t_a_held_goodbye_the_dispatcher_took_waits):
         t()
     print("selftest_restart_reconcile_progress: %s" % ("PASS" if not FAILS else "FAIL (%d): %s" % (len(FAILS), FAILS)))
     return 1 if FAILS else 0

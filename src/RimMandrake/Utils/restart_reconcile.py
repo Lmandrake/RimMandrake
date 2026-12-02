@@ -18,7 +18,9 @@ fault. The one exception is a cancel of a request the Dispatcher started itself,
 An unmatched request alarms restart_reconcile_pass_s + restart_reconcile_slack_s before restart_reconcile_s, so the told
 incident lands INSIDE restart_reconcile_s (a verified restart takes ~250 s, journal 2026-10-30..11-01). A request held
 for its helpers (deferred, Dispatcher-started, or the Dispatcher still journalling restart_hold or a fresh kill) really takes up to 64
-min, so it gets restart_reconcile_held_s from the same file until a cancel takes that away; a goodbye never does. A hold
+min, so it gets restart_reconcile_held_s from the same file until a cancel takes that away; a goodbye gets it too once
+the Dispatcher took it (a request file or a journal row: 2026-12-01, a goodbye deferred for a helper and an unpublished
+shard ran 9 min, false alarm at 473 s, OPS_RESTART_UNSTICK_BENCH_YCVY_ZEXY), but one only in a transcript never. A hold
 line only lengthens a bound that still ends: a dropped request stops producing them. "Still journalling" means a hold
 within restart_reconcile_hold_fresh_s: a tick stamps its lines at its start and writes them as it acts, so a slow tick
 leaves none on disk for its whole length (3 m 56 s on 2026-11-01: a false alarm at 615 s, OPS_RESTART_UNSTICK_FOUNDRY_HDDT).
@@ -268,7 +270,9 @@ def join(rows, journal, now, lim, armed_at, told=(), progress=None):
             continue                     # the Dispatcher withdrew its own: nobody asked, nothing is owed
         holding = now - holds.get(m["seat"], 0) <= lim["restart_reconcile_hold_fresh_s"] \
             or now - kills.get(m["seat"], 0) <= fire      # killed: the relaunch has the ordinary time to verify
-        patient = (m["held"] or holding) and not m["goodbye"] and not cancelled
+        # a goodbye only in the transcript was never taken by the Dispatcher: a hold of the seat is another request's
+        taken = any(src != "transcript" for src in m["sources"])
+        patient = (m["held"] or holding) and (taken or not m["goodbye"]) and not cancelled
         limit = held if patient else fire
         key = row_key(m["seat"], ts)
         if now - ts >= limit or key in told:

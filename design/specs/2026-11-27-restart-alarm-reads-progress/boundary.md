@@ -1,7 +1,8 @@
 # BOUNDARY: the restart alarm counts a restart lost only when the restart shows no progress
 
 Code: `src/RimMandrake/Utils/restart_reconcile.py` (`join`, `window_progress`).
-Test: `src/RimMandrake/Utils/selftest_restart_reconcile_progress.py`.
+Tests: `src/RimMandrake/Utils/selftest_restart_reconcile_progress.py` and
+`src/RimMandrake/Utils/selftest_restart_reconcile_goodbye_held.py`.
 
 Item: `OPS_RESTART_UNSTICK_BENCH_YCVY_ZEXY`. On 2026-11-28 the alarm opened an incident at 05:04:29Z on a BENCH
 goodbye. The fresh window `82515ae6` was alive and wrote its transcript the whole time. Its first turn ended at
@@ -25,6 +26,11 @@ first turn, so the alarm read work as an outage.
   before. The incident is told inside `restart_reconcile_s` of the last record.
 - **no-fresh-window-is-an-incident.** A request with no `restart_relaunched` line after it, or whose fresh window is
   gone, is due at the fire time, as before.
+- **a-held-goodbye-the-dispatcher-took-waits.** A goodbye that the Dispatcher took (a request file or a journal
+  row) and that is deferred, or has a fresh `restart_hold` or a recent kill, is due at `restart_reconcile_held_s`
+  like any other held request, and when its window cancels it, at the next pass. Instance: 2026-12-01, a BENCH goodbye
+  deferred for a helper and an unpublished ledger shard held 9 min and verified at 23:49:28Z; the alarm fired at
+  473 s (OPS_RESTART_UNSTICK_BENCH_YCVY_ZEXY). A goodbye only in a transcript, with no request anywhere, never waits.
 
 ## DOES NOT SURVIVE
 
@@ -34,3 +40,6 @@ first turn, so the alarm read work as an outage.
 - A session file that cannot be read for its process birth counts as alive (`window_alive` fails toward alive). The
   transcript must still grow.
 - An incident that was told stays open until `restart_verified`, even if the window then writes again.
+- A held goodbye that its window cancels is told at the pass after the cancel, not inside `restart_reconcile_s` of the
+  goodbye (2026-11-01: cancel at +562 s, told at +601 s). The Dispatcher's own `restart:BENCH:held_first` alarm tells
+  the Conductor log when the hold starts.

@@ -1,0 +1,2 @@
+An alarm that carves out one kind of request from the patient bound (a goodbye never waits) fires on that kind whenever the Dispatcher legitimately holds it: BENCH's goodbye was deferred 9 min for a helper and an unpublished shard, verified itself at 23:49:28Z, and still alarmed at 473 s. A carve-out must name a danger that the ordinary bound (cancel ends patience, held_s ends it) does not already guard.
+item: OPS_RESTART_UNSTICK_BENCH_YCVY_ZEXY

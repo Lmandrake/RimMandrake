@@ -105,7 +105,11 @@ while t < last:
 goodbye = next(r for r in RECORD if r["seat"] == "BENCH" and r["do"] == "restart_request")
 check(set(opened) == {"BENCH"}, "replay: the cancelled goodbyes are the only incident; every FOUNDRY restart silent: %s" % sorted(opened))
 late = opened.get("BENCH", 1e12) - goodbye["req_ts"]
-check(0 < late <= 600, "replay: the 05:38Z goodbye is told %d s after it was asked" % late)
+# the goodbye was deferred and held (fresh holds), so it waits; the window's own cancel (+562 s) ends the wait and the
+# next pass tells it (2026-12-01: a held goodbye that finishes by itself must not alarm; see selftest_restart_reconcile_goodbye_held)
+cancel_at = OW.epoch(next(r for r in RECORD if r["seat"] == "BENCH" and r["do"] == "restart_cancel")["at"])
+told_after_cancel = opened.get("BENCH", 1e12) - cancel_at
+check(0 < told_after_cancel <= PASS + 1, "replay: the 05:38Z goodbye is told %d s after it was asked, %d s after its cancel" % (late, told_after_cancel))
 check(len([a for a in filer.todo if not a.get("note_only")]) == 1, "replay: one outage, one alarm")
 check(OW.iso(closed.get("BENCH", 0)) > "2026-11-01T12:31:00Z", "replay: the 12:31Z verified closes the incident")
 check(any(a.get("note_only") for a in filer.todo), "replay: the item is told it closed")
@@ -182,7 +186,7 @@ check(not rep["open"] and len(st["goodbyes"]) == 1, "goodbye in the transcript: 
 rep = RR.run_pass(T0 + 420, root, sch, st, f, TMP / "o4")
 check("BENCH" in rep["open"], "goodbye in the transcript: remembered past the cursor, alarms with no request anywhere")
 
-# ---- held: bounded, and a cancel ends the patience; a goodbye gets none
+# ---- held: bounded, and a cancel ends the patience
 root, sch, log = fresh("held")
 T0 = time.time() - 4000
 hold = {"at": OW.iso(T0 + 3000), "do": "restart_hold", "seat": "FOUNDRY"}
@@ -194,7 +198,7 @@ check(RR.join([], J(rq), T0 + L["restart_reconcile_held_s"], L, T0 - 1), "held: 
 cx = {"at": OW.iso(T0 + 500), "do": "restart_cancel", "seat": "FOUNDRY"}
 check(RR.join([], J(rq, cx), T0 + 500, L, T0 - 1), "held: a cancel ends the patience")
 rg = dict(rq, why="DEFERRED (only the kill waits) by BENCH: goodbye", seat="BENCH")
-check(RR.join([], J(rg, dict(hold, seat="BENCH")), T0 + 420, L, T0 - 1), "held: a goodbye never waits")
+check(not RR.join([], J(rg, dict(hold, seat="BENCH")), T0 + 420, L, T0 - 1), "held: a goodbye the Dispatcher took and holds waits (2026-12-01)")
 sy = {"at": OW.iso(T0), "do": "restart_request", "seat": "FOUNDRY", "result": "started by the Dispatcher", "why": "hard context limit"}
 check(not RR.join([], J(sy, cx), T0 + 500, L, T0 - 1), "held: the Dispatcher withdrawing its own is no fault")
 check(not RR.join([], [dict(rq, result="would take the request")], T0 + 5000, L, T0 - 1), "dry: a would-be request asked nothing")
