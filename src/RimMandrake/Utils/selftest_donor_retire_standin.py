@@ -9,8 +9,10 @@ repoint never outruns its renders -- the RM_TarSealing.xml incident).
 
     python3 src/RimMandrake/Utils/selftest_donor_retire_standin.py
 """
+import atexit
 import json
 import os
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -18,7 +20,9 @@ from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
 # hermetic: every queue this test reads is a fixture; a throwaway data root keeps the art modules importable where the
 # real one is unreachable (a blind checker) and keeps them off it where it is not
-os.environ["RM_DATA_ROOT"] = tempfile.mkdtemp(prefix="selftest_drs_")
+_TMP_DATA_ROOT = tempfile.mkdtemp(prefix="selftest_drs_")
+atexit.register(shutil.rmtree, _TMP_DATA_ROOT, True)
+os.environ["RM_DATA_ROOT"] = _TMP_DATA_ROOT
 os.environ.pop("ARTPIPE_STATE", None)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "art"))
@@ -150,17 +154,18 @@ def census():
             check(run(t, art)["StandIn/Plants/AB_Tree"]["state"] == "RENDERED", "every picture rendered -> RENDERED")
             # artpiped prunes _artsrc/<job>/ 14 days after the job ends; the bytes stay in the art store under the
             # ledger's sha. 32 finished Alpha Biomes replacements read FAILED this way and were never installed.
-            import shutil
             shutil.rmtree(art / "_artsrc" / "dregen_RM_Tree_B_v2")
             keep_stored = getattr(DRC, "stored_jobs", None)
-            DRC.stored_jobs = lambda: {"dregen_RM_Tree_B_v2"}
-            check(run(t, art)["StandIn/Plants/AB_Tree"]["state"] == "RENDERED",
-                  "a finished render pruned from _artsrc but held by the art store is still RENDERED")
-            DRC.stored_jobs = lambda: set()
-            check(run(t, art)["StandIn/Plants/AB_Tree"]["state"] == "FAILED",
-                  "a finished render in neither _artsrc nor the store is no render")
-            if keep_stored is not None:
-                DRC.stored_jobs = keep_stored
+            try:
+                DRC.stored_jobs = lambda: {"dregen_RM_Tree_B_v2"}
+                check(run(t, art)["StandIn/Plants/AB_Tree"]["state"] == "RENDERED",
+                      "a finished render pruned from _artsrc but held by the art store is still RENDERED")
+                DRC.stored_jobs = lambda: set()
+                check(run(t, art)["StandIn/Plants/AB_Tree"]["state"] == "FAILED",
+                      "a finished render in neither _artsrc nor the store is no render")
+            finally:
+                if keep_stored is not None:
+                    DRC.stored_jobs = keep_stored
             png(art / "_artsrc" / "dregen_RM_Tree_B_v2" / "dregen_RM_Tree_B_v2.png")
             # GPT review 2026-11-01: a single-file job covers no facing; one landed facing hides no other
             (art / "pending" / "dregen_RM_Beast_v1.json").unlink()
