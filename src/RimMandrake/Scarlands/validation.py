@@ -621,7 +621,11 @@ def bileworm_gas_problems():
 def _build_suite():
     from modcheck import Suite, ExpectationFailed, RowDone
     suite = Suite("Warscar")
-    suite.toggles = ["poolsEnabled", "catalystEnabled", "oldTongueEnabled", "turretTrackingEnabled", "turretRefitEnabled", "totchakEnabled", "totchakEatsPlayerWalls", "chotrixEnabled", "lacquerCloakEnabled", "settlingEnabled", "liftFrontEnabled", "warDustEnabled", "warDustBlightCureEnabled", "markEnabled", "markFloorEnabled", "markTradeBonusesEnabled", "snapEnabled", "loosenedPanelsEnabled"]
+    suite.toggles = ["poolsEnabled", "catalystEnabled", "oldTongueEnabled", "turretTrackingEnabled", "turretRefitEnabled",
+                     "totchakEnabled", "totchakEatsPlayerWalls", "hospiceEnabled", "chotrixEnabled", "lacquerCloakEnabled",
+                     "enableWreckLichenSeeder", "settlingEnabled", "liftFrontEnabled", "warDustEnabled",
+                     "warDustBlightCureEnabled", "choirEnabled", "choirWindEnabled", "markEnabled", "markFloorEnabled",
+                     "markTradeBonusesEnabled", "snapEnabled", "loosenedPanelsEnabled"]
 
     def _unmeasured(t, why):
         """Record the component UNMEASURED (never FAIL): the harness's own route is upstream_failed, which
@@ -632,6 +636,8 @@ def _build_suite():
     originals = {}
 
     def _set(t, field, value):
+        if not t._guard():
+            return
         # WARSCAR_VALIDATION_FIDELITY_1: remember the value the sitting had BEFORE the test touched it, so the
         # restore puts that back (not the shipped default, which may not be what the owner had set).
         if t.session is not None and field not in originals:
@@ -686,7 +692,7 @@ def _build_suite():
             return rows[0]["id"]
 
         with t.component("barrel_follows_mover_and_never_fires", toggle="turretTrackingEnabled"):
-            wid = wreck_id()
+            wid = wreck_id() if (t.session is not None and t._guard()) else None
             pawn = t.spawn_pawn("Colonist") if hasattr(t, "spawn_pawn") else None
             pid = (pawn or {}).get("id") if isinstance(pawn, dict) else pawn
             if t.session is not None and pid is not None:
@@ -1065,20 +1071,25 @@ def _build_suite():
             return False
 
         for step in RELOAD_STEPS:
+            was_failed = t.upstream_failed
+            skipped = False
             with t.component(step["key"] + "_survives_save_load", beyond_toggle=True):
                 if t.session is None:
                     raise RowDone
                 before, missing = _reads(step)
                 if missing or not before:
                     _unmeasured(t, "%s: could not read the state before the save (%s); arrange %s" % (step["key"], missing, step["arrange"]))
-                    continue
+                    skipped = True
+                    raise RowDone
                 key, want = step["mid"]
                 if step["members"] and key not in before:
                     _unmeasured(t, "%s: the read returned no %s, so mid-flight cannot be judged (%s)" % (step["key"], key, sorted(before)))
-                    continue
+                    skipped = True
+                    raise RowDone
                 if key in before and want is not None and str(before[key]) != want:
                     _unmeasured(t, "%s is not mid-flight (%s = %s, want %s); arrange %s" % (step["key"], key, before[key], want, step["arrange"]))
-                    continue
+                    skipped = True
+                    raise RowDone
                 parts_before = _components(step)
                 if not _reload("rmReload_" + step["key"]):
                     raise ExpectationFailed("%s: the game did not come back after load_game_ready" % step["key"])
@@ -1092,6 +1103,8 @@ def _build_suite():
                 parts_after = _components(step)
                 if parts_before is not None and parts_before != parts_after:
                     raise ExpectationFailed("%s: ComponentIndustrial total %s -> %s across the reload" % (step["key"], parts_before, parts_after))
+            if skipped and not was_failed:
+                t.upstream_failed = False  # unarranged step touched nothing; let other mid-flight steps run
 
     # NORTHSTAR_PARTIAL_GAPS_FILL_1 (audit row: "RM_Warscar BiomeDef itself ... biome+flora have no script"):
     # every one of the ~100 shipped defs is loaded live (only 19 were named anywhere above), and the biome's own
