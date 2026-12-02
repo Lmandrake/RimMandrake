@@ -2,7 +2,6 @@
   "test": "src/RimMandrake/rimflow/selftest_rule_homes_in_briefs.py",
   "seconds": 0.3,
   "inputs": [
-    "CLAUDE.md",
     "src/RimMandrake/rimflow/roles/designer.md",
     "design/RimMandrake/biome_rulings.md",
     "design/RimMandrake/standing_rulings.md",

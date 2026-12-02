@@ -8,7 +8,6 @@
     "src/RimMandrake/rimflow/fixer_rule.py",
     "src/RimMandrake/rimflow/brief_new.py",
     "src/RimMandrake/rimflow/roles/code_review.md",
-    "CLAUDE.md",
     "design/RimMandrake/standing_rulings.md",
     "design/specs/2026-11-28-new-machinery-review/boundary.md"
   ],

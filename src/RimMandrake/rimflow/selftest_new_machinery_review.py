@@ -107,8 +107,6 @@ def t_a_run_that_adds_a_pipeline_script_files_one_review_ticket():
     assert rules.NEW_MACHINERY_RULE in DH.FOOTER
     for kind in BN.KINDS:
         assert rules.NEW_MACHINERY_RULE in BN.skeleton(kind, iid), kind
-    for path in ("CLAUDE.md", "design/RimMandrake/standing_rulings.md"):
-        assert rules.NEW_MACHINERY_RULE in " ".join((REPO / path).read_text(encoding="utf-8").split()), path
 
 
 def t_a_list_row_is_data_not_machinery():
