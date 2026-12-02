@@ -59,6 +59,7 @@ def t_whole_send_uses_measured_room_and_ticket_order():
         assert not calls
         reply = CL.send(ITEM, cfg=cfg, fx=fx, now=NOW, routed=True)
         assert reply["decision"] == "codex_sent" and reply["host"] == WR.STEVE, reply
+        assert "SteveDesktop has room" in reply["why"], reply
         [(host, packet)] = calls
         assert host == WR.STEVE and packet["direct"] and packet["effect"] == item["effect"]
 
@@ -66,7 +67,7 @@ def t_whole_send_uses_measured_room_and_ticket_order():
     import control
 
     with tempfile.TemporaryDirectory() as directory, patch.object(control, "launch_unit") as launch, \
-            patch.dict(os.environ, PATH=os.defpath):
+            patch.dict(os.environ, PATH=os.defpath, RM_POOL_FLOOR_GB="12", RM_TREECHECK_SLOTS="1"):
         Path(directory, "job.json").write_text(json.dumps(packet))
         launch.return_value = subprocess.CompletedProcess([], 0, "", "")
         assert CL.launch_work(ITEM, directory)[0] == 0
@@ -74,6 +75,8 @@ def t_whole_send_uses_measured_room_and_ticket_order():
         assert spec["unit"] == WJ.unit_of(packet)
         path = next((arg.removeprefix("--setenv=PATH=") for arg in args if arg.startswith("--setenv=PATH=")), "")
         assert str(Path.home() / ".local/bin") in path.split(os.pathsep), "the systemd service cannot find Codex"
+        carried = {args[i + 1] for i, arg in enumerate(args) if arg == "--setenv"}
+        assert {"RM_POOL_FLOOR_GB=12", "RM_TREECHECK_SLOTS=1"} <= carried, "the service lost the host settings"
 
     with tempfile.TemporaryDirectory() as directory, patch.object(WJ, "request") as request:
         brief = Path(directory, "brief.md")

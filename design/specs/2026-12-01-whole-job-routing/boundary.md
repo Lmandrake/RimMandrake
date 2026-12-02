@@ -37,4 +37,6 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
 
 Use the existing load line and clone pool admission. Load above the line caused false reds and memory
 failures on Archmagi at 37 to 50 on 14 cores on November 29. Four large clones filled SteveDesktop's
-disk on November 30. The provider guard is in the Conductor jobs boundary.
+disk on November 30. The service carries the host's configured pool and check settings. SteveDesktop's
+80 GiB work disk needs the local settings named in `infrastructure/stevedesktop/testcentre_env.sh`.
+The provider guard is in the Conductor jobs boundary.

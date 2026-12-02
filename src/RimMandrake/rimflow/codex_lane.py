@@ -545,8 +545,11 @@ def launch_work(iid, job, unit=None):
     model = request.get("model") if request.get("provider") == "gemini" else "codex"
     spec = {"family": FAMILY, "unit": unit, "item": iid, "model": model}
     if request.get("direct"):
+        from detached_helper import machine_setenv
+
         path = os.pathsep.join((os.path.expanduser("~/.local/bin"), os.environ.get("PATH", os.defpath)))
         args.append("--setenv=PATH=" + path)
+        args.extend(machine_setenv())
         spec["mod"] = request.get("mod")
     args += ["--", sys.executable, os.path.abspath(__file__), "work", "--job", job]
     r = C.launch_unit(args, spec,
@@ -970,9 +973,11 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
             if over:
                 return refuse(why)
         if provider == "codex":
-            allowed, why = share((fx.get("codex_advice") or read_advice)())
+            allowed, share_why = share((fx.get("codex_advice") or read_advice)())
             if not allowed:
-                return refuse(why)
+                return refuse(share_why)
+            if routed:
+                why = f"{why}. {share_why}"
         out = {"send": [iid], "land": [], "rows": [{"item": iid, "why": why if routed else "whole item sent by hand"}],
                "hand": {"whole": True, "brief": brief, "sandbox": sandbox, "provider": provider, "model": model}}
         if routed:
