@@ -44,12 +44,16 @@ def t_ignition_walk_stage_config_loads():
 
 
 def t_round_scope_unmeasured_from_version_is_first():
-    rs = M.round_scope(REPO, "Ignition")
+    # The record shape that Ignition's maturation record held (seeded.from_version UNMEASURED), given explicitly so
+    # that the case does not move when Ignition's own bars or version move.
+    tt = {"bars": [{"id": "B1"}, {"id": "B2"}], "tests": {}}
+    rec = {"version": "0.1.0", "seeded": {"from_version": M.UNM}}
+    rs = M.round_scope(REPO, "Ignition", tt=tt, rec=rec)
     assert rs["first"] is True, rs
     assert rs["previous"] is None, rs
     assert rs["tag"] is None, rs
     assert rs["could_not_look"] is None, rs
-    assert len(rs["in"]) == 18 and rs["out"] == [], rs
+    assert rs["in"] == ["B1", "B2"] and rs["out"] == [], rs
     print("PASS  t_round_scope_unmeasured_from_version_is_first")
 
 
