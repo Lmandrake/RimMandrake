@@ -129,7 +129,11 @@ def run(seat, seat_clone, clone, apply=False, lint=LINT, out=print, temp=False):
     prepare_clone(clone, origin_url, reference=seat_clone, dissociate=not temp)
     shard = os.path.join(clone, rel)
     origin_exists = os.path.exists(shard)
-    origin_text = open(shard, encoding="utf-8").read() if origin_exists else ""
+    if origin_exists:
+        with open(shard, encoding="utf-8") as fh:
+            origin_text = fh.read()
+    else:
+        origin_text = ""
     missing, conflicts, malformed = missing_lines(local_text, origin_text)
     verbs = collections.Counter(json.loads(l).get("event") for l in missing)
     out("ledger_sync %s: %d line(s) missing from origin/main%s"
