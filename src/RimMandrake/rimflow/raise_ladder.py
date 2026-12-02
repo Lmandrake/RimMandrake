@@ -256,10 +256,10 @@ def progress_of(seat, cfg, now=None):
     return None
 
 
-def mem_ok(r=None):
+def mem_ok(r=None, path="/proc/meminfo"):
     r = r or RULE
     try:
-        with open("/proc/meminfo", encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             kv = {ln.split(":")[0]: ln.split(":")[1] for ln in f if ":" in ln}
         gb = int(kv["MemAvailable"].split()[0]) / 1048576
     except (OSError, KeyError, ValueError, IndexError) as e:
@@ -297,6 +297,8 @@ def read_resets(root):
     out = {}
     d = resets_dir(root)
     for n in (os.listdir(d) if os.path.isdir(d) else []):
+        if not n.endswith(".json"):
+            continue
         try:
             with open(os.path.join(d, n), encoding="utf-8") as f:
                 out[n[:-5]] = json.load(f)
