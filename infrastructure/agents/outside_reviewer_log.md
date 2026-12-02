@@ -1531,3 +1531,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: asks for a systemd unit
 - machine: MT-515497
+
+## RIMMANDRAKE_BUILD_GEMINI_WORKER_ON_WORK_DESKTOP_MARKED_TICKETS   2026-12-01 18:47 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
