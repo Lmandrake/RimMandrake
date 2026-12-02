@@ -1173,7 +1173,8 @@ def _build_suite():
         base_line = ""
         with t.component("toggles_baseline_shows_every_effect", beyond_toggle=True):
             base_line = _wb(t, "ProofToggle", args="none")
-            _judged(t, _live(t) and any(x != "1" for x in wb_kv(base_line).values()) and "baseline: " + base_line)
+            kv = wb_kv(base_line)
+            _judged(t, _live(t) and (not kv or any(x != "1" for x in kv.values())) and "baseline: " + base_line)
         for toggle in WORNBIT_TOGGLES:
             with t.component("toggle_off_removes_exactly_its_effect_" + toggle, toggle=toggle):
                 line = _wb(t, "ProofToggle", args=toggle)
@@ -1205,9 +1206,12 @@ def _build_suite():
             ("hum_commentary_and_goodwill_drain", "goodwillDrainEnabled",
              "the timed drain (-1 standing per 4 hours at the worst band) needs hours of game time; one drain step is proved in calm_bands_reachable"),
         ):
+            was_failed = t.upstream_failed
             with t.component(name, toggle=toggle):
                 if _live(t):
                     _unmeasured(t, why)
+            if not was_failed:
+                t.upstream_failed = False  # independent unmeasured placeholder; must not blank later rows or real proofs
         with t.component("watched_pricing_and_kill_irritation", toggle="boltWatchedPricingEnabled"):
             text = _hum(t, "ProofWatched", "true")
             if _live(t):
