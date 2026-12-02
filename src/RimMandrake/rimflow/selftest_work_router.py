@@ -478,6 +478,12 @@ def t_agy_pools_stay_separate_in_router_room_and_runs():
         check.assertIn("agy claude+gpt", page)
         check.assertIn("96% LEFT", page)
 
+        # Weekly room alone cannot admit work before an exhausted five-hour window resets.
+        agy[GL.POOL].update(week_pct_left=95.0, session_pct_left=0.0)
+        s["accounts"].update(R.account_rows(None, None, {}, meter(56), False, NOW, {}, agy=agy))
+        gem, _ = R.plan(s)
+        check.assertIsNone(gem["provider"], gem)
+
         # codex_runs books an agy claude- run to agy claude+gpt, not agy.
         import os
 
