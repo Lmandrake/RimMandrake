@@ -575,14 +575,20 @@ def t_loop_runs_fresh_agy_session_with_storage_outside_repo_and_default_model():
     e2e_repo = _make_fake_repo("e2e_happy")
     e2e_events = [_ev_file("RM_E2E_1", title="Fix pure helper")]
     e2e_pub = []
+    e2e_claim_order = []
     e2e_fr = []
 
     def e2e_publish(msg, paths):
         e2e_pub.append((msg, list(paths)))
         sha = "1234567890" if "work desktop gemini worker fix" in msg else "abcdef1234"
+        if GW.CLAIMS_REL in paths:
+            claims = GW.read_claims(os.path.join(e2e_repo, GW.CLAIMS_REL))
+            if "RM_E2E_1" in GW.replay_claims(claims)["active"]:
+                e2e_claim_order.append("take published")
         return True, "PUBLISHED " + sha, sha
 
     def e2e_session(prompt, model, cwd, sdir):
+        e2e_claim_order.append("session started")
         target = os.path.join(cwd, "src", "RimMandrake", "rimflow", "helper_fix.py")
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "w", encoding="utf-8") as f:
@@ -608,6 +614,7 @@ def t_loop_runs_fresh_agy_session_with_storage_outside_repo_and_default_model():
         changed_files_reader=lambda: ["src/RimMandrake/rimflow/helper_fix.py"],
     )
     assert e2e_out["action"] == "landed" and e2e_out["sha"] == "1234567890", e2e_out
+    assert e2e_claim_order == ["take published", "session started"], e2e_claim_order
     assert e2e_fr == [["src/RimMandrake/rimflow/helper_fix.py"]], e2e_fr
     assert len(e2e_pub) == 3, "expected claim + fix + end/status publishes, got %r" % (e2e_pub,)
     status_md = open(os.path.join(e2e_repo, GW.STATUS_REL), encoding="utf-8").read()
