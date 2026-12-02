@@ -244,8 +244,13 @@ def main():
     bar("B4 both skylines", len(ships) >= 60 and len(kinds) >= 6 and mega >= 400 and walls >= 10,
         "ship wrecks=%d kinds=%d megastructure cells=%d wall stubs=%d" % (len(ships), len(kinds), mega, walls))
 
-    miss = missing_defs(p)
-    bar("B5 defs are base game / DLC", miss == [], "UNMEASURED (game Data unreadable)" if miss is None else "missing=%s" % miss)
+    has_game_data = os.path.isdir(GAME_DATA)
+    if has_game_data:
+        miss = missing_defs(p)
+        bar("B5 defs are base game / DLC", miss == [],
+            "UNMEASURED (game Data unreadable)" if miss is None else "missing=%s" % miss)
+    else:
+        print("UNMEASURED, not a pass or a fail — B5 defs are base game / DLC (game Data dir absent: %s)" % GAME_DATA)
 
     root = ET.parse(DEFS).getroot()
     gs = [g for g in root.findall("GenStepDef") if g.findtext("defName") == "RUT_GenStep_ZeddosYard"]
@@ -275,18 +280,26 @@ def main():
     short = dict(p, clears=[c for c in p["clears"] if c[4] != "all" or (c[2], c[3]) == tuple(p["foot"][2:4])]
                  + [((gen.W - 95) // 2, (gen.H - 90) // 2, 95, 90, "all")])
     short_rect, _ = clearing_violations(short)
-    planted2 = dict(p, things=p["things"] + [("RSW_WreckedSkiff", 3, 3, 0)])
-    miss8 = missing_defs(planted2)
-    planted3 = dict(p, terrain=p["terrain"] + [(3, 3, "Steel")])        # a ThingDef named as terrain
-    miss8b = missing_defs(planted3)
     import tempfile
     with tempfile.NamedTemporaryFile("w", suffix=".yml", delete=False) as tf:
         tf.write("planet:\n  start_tile: 1\n  start_tile: 17007\n  start_tile_mutator: RUT_ZeddosYard\n")
-    _, dup_err = load_planet(tf.name)
-    os.unlink(tf.name)
-    bar("B8 planted defects caught", bool(bad8) and short_rect is None and miss8 is not None and "THING RSW_WreckedSkiff" in miss8
-        and miss8b is not None and "TERRAIN Steel" in miss8b and dup_err is not None,
-        "clearing=%s short95x90=%s defs=%s terrain-type=%s dup-key=%r" % (bad8[:1], short_rect, miss8, miss8b, dup_err))
+        tf_path = tf.name
+    try:
+        _, dup_err = load_planet(tf_path)
+    finally:
+        os.unlink(tf_path)
+    if has_game_data:
+        planted2 = dict(p, things=p["things"] + [("RSW_WreckedSkiff", 3, 3, 0)])
+        miss8 = missing_defs(planted2)
+        planted3 = dict(p, terrain=p["terrain"] + [(3, 3, "Steel")])        # a ThingDef named as terrain
+        miss8b = missing_defs(planted3)
+        bar("B8 planted defects caught", bool(bad8) and short_rect is None and miss8 is not None and "THING RSW_WreckedSkiff" in miss8
+            and miss8b is not None and "TERRAIN Steel" in miss8b and dup_err is not None,
+            "clearing=%s short95x90=%s defs=%s terrain-type=%s dup-key=%r" % (bad8[:1], short_rect, miss8, miss8b, dup_err))
+    else:
+        bar("B8 planted defects caught (offline)", bool(bad8) and short_rect is None and dup_err is not None,
+            "clearing=%s short95x90=%s dup-key=%r (defs/terrain-type UNMEASURED: game Data absent)"
+            % (bad8[:1], short_rect, dup_err))
 
     # B9 the live line is one the live tier will run (a gate refusal sent this item back twice, gen 6 and 7)
     sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
@@ -312,7 +325,12 @@ def main():
         and added[0] == 1 and "new inside clearing (75, 78, 100, 94) = 1" in added[1],
         "held=%r added=%r" % (held, added))
 
-    print("RESULT: %s" % ("GREEN" if not fails else "RED " + ", ".join(fails)))
+    if fails:
+        print("RESULT: RED " + ", ".join(fails))
+    elif not has_game_data:
+        print("RESULT: UNMEASURED, not a pass or a fail (game Data dir absent)")
+    else:
+        print("RESULT: GREEN")
     return 1 if fails else 0
 
 
