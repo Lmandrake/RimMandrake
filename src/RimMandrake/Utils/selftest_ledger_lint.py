@@ -72,9 +72,17 @@ def _scratch_repo():
     shard = L.SHARD_DIR + "/X.jsonl"
     with open(os.path.join(root, shard), "w") as fh:
         fh.write(A + "\n")
-    g("add", shard)
+    with open(os.path.join(root, L.FROZEN), "w") as fh:
+        fh.write(A + "\n")
+    g("add", shard, L.FROZEN)
     g("commit", "-q", "-m", "base")
     g("tag", "base")
+    with open(os.path.join(root, L.FROZEN), "a") as fh:
+        fh.write(B + "\n")
+    g("add", L.FROZEN)
+    g("commit", "-q", "-m", "edit frozen")
+    g("tag", "frozen_edit")
+    g("checkout", "-q", "base", "--", L.FROZEN)
     g("rm", "-q", shard)
     g("commit", "-q", "-m", "delete the shard")
     return root
@@ -86,6 +94,13 @@ try:
     check("a shard DELETED at rev is NOT_APPEND (it was never listed, so it passed)", got, ["NOT_APPEND"])
     check("the worktree with the shard deleted is NOT_APPEND too",
           sorted({f[0] for f in L.lint(_root, None, "base")[0]}), ["NOT_APPEND"])
+    check("modifying the frozen pre-shard events.jsonl is FROZEN",
+          sorted({f[0] for f in L.lint(_root, "frozen_edit", "base")[0]}), ["FROZEN"])
+    check("CLI: FROZEN finding exits 1", L.main(["--root", _root, "--rev", "frozen_edit", "--base", "base"]), 1)
+    check("CLI: unchanged base vs base exits 0", L.main(["--root", _root, "--rev", "base", "--base", "base"]), 0)
+    _, missing_base_notes = L.lint(_root, "base", "no_such_base")
+    check("missing base ref notes UNMEASURED rather than silently passing append/frozen checks",
+          any("UNMEASURED" in n for n in missing_base_notes), True)
     try:
         L.lint(_root, "no_such_rev", "base")
         check("an unknown --rev cannot run (it listed no shards and read clean)", "ran", "raised")
