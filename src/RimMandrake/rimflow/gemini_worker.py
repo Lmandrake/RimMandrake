@@ -913,7 +913,7 @@ def replay_claims(records):
     Returns:
       active: {ticket: first active take record}
       ended_by_ticket: {ticket: [end records in order]}
-      last_hand_back_ts: {ticket: epoch of latest handed_back end}
+      last_hand_back_ts: {ticket: latest handed-back ledger revision, or the end time for legacy records}
       stalled_streak: {ticket: trailing count of consecutive `left` ends with sha=None and log_lines_delta==0}
       landed: [end records with outcome == "landed"]
       handed_back: [end records with outcome == "handed_back"]
@@ -922,6 +922,7 @@ def replay_claims(records):
     open_takes = {}  # ticket -> list of active take records in file order
     ended_by_ticket = {}
     last_hb = {}
+    last_hb_revision = {}
     last_landed = {}
     stalled = {}
     landed = []
@@ -958,10 +959,10 @@ def replay_claims(records):
                 handed_back.append(rec)
                 ts = parse_iso(rec.get("time"))
                 ev_ts = parse_iso(rec.get("ticket_event_ts"))
-                eff_ts = max(t for t in (ts, ev_ts) if t is not None) if (ts is not None or ev_ts is not None) else None
-                if eff_ts is not None:
-                    prev_hb = last_hb.get(tid)
-                    last_hb[tid] = eff_ts if prev_hb is None else max(prev_hb, eff_ts)
+                if ev_ts is not None:
+                    last_hb_revision[tid] = max(last_hb_revision.get(tid, ev_ts), ev_ts)
+                elif ts is not None:
+                    last_hb[tid] = max(last_hb.get(tid, ts), ts)
             elif outcome == "publish_failed":
                 stalled[tid] = 0
                 publish_failed[tid] = rec
@@ -974,6 +975,8 @@ def replay_claims(records):
                     stalled[tid] = 0
 
     active = {tid: takes[0] for tid, takes in open_takes.items() if takes}
+    # Ledger revisions share a clock with the selector's input. Worker end times can be ahead of both.
+    last_hb.update(last_hb_revision)
     return {
         "active": active,
         "open_takes": open_takes,

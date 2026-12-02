@@ -1169,6 +1169,24 @@ def t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage():
     DR.t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage()
 
 
+def t_new_ticket_revision_reopens_hand_back_despite_worker_clock_ahead():
+    GW = _gw()
+    ticket = "RM_NEW_CHECK"
+    old_revision = NOW - 90
+    events = [_ev_file(ticket, effect=None, ts=GW.iso_utc(old_revision))]
+    claims = [
+        GW.claim_end(ticket, "WorkDesktop", None, NOW + 120, "handed_back", "legacy hand-back"),
+        GW.claim_end(ticket, "WorkDesktop", None, NOW + 120, "handed_back", "check missing",
+                     ticket_event_ts=old_revision),
+    ]
+    unchanged = GW.select_marked_tickets(events, claims, now=NOW)
+    assert not unchanged["hand_backs"], unchanged
+    events.append({"event": "effect", "id": ticket, "seat": "OWNER", "check": "cmd:true",
+                   "ts": GW.iso_utc(NOW - 30)})
+    updated = GW.select_marked_tickets(events, claims, now=NOW)
+    assert [it.id for it in updated["eligible"]] == [ticket], "new check blocked by worker clock: %r" % (updated,)
+
+
 def t_handed_back_marked_ticket_not_reclaimed_and_pass_continues_to_workable_marked():
     import selftest_gemini_worker_whole_jobs as W
 
@@ -1526,6 +1544,7 @@ def main():
         t_door_hear_tracks_cursor_and_passes_messages_as_data_only,
         t_idle_pass_keeps_message_for_next_session,
         t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage,
+        t_new_ticket_revision_reopens_hand_back_despite_worker_clock_ahead,
         t_handed_back_marked_ticket_not_reclaimed_and_pass_continues_to_workable_marked,
         t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer,
         t_hand_back_publish_refusal_clears_unpushed_commit,
