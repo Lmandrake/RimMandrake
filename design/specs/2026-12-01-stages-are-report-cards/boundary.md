@@ -2,19 +2,21 @@
 
 > **The owner (about 2:25 PM PST 2026-12-01):** "report cards is a dumb description... It really should be stated more like 'A single session, work bundle, or rejuvenating session can pass as many stages as there is evidence without requiring handoff, ticketing, re-instantiation, and the loss of context that implies.'"
 
-**A page of promises for machinery that is partly built.** Tickets 1 to 3 of `design.md` §14 are built; the promises
+**A page of promises for machinery that is partly built.** Tickets 1 to 4 of `design.md` §14 are built; the promises
 of the other tickets carry their PLANNED marks. The design is `design.md` in this folder. Item
 `RIMMANDRAKE_MAKE_STAGES_REPORT_CARDS_ONE_RUN_COMPLETES_NO_REBIRTH`. His rulings: the OWNER notes of 12:16 AM and
 about 12:19 AM PST 2026-12-01 on that item, and of about 12:12 AM on
 `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE` (`design.md` §1 holds each one word for word).
 Merged once with the blind review (`blind_review.md`) on 2026-12-01.
 
-Code that this page names (built by tickets 1 to 3):
+Code that this page names (built by tickets 1 to 4):
 
 - `src/RimMandrake/rimflow/report_cards.py` (new): the cards, the delta, a card completed by a program, the stop
-  causes, the cut, the kill split, the hour and segment readings (`observe`), the builder brief's `CARDS_RULE`.
+  causes, the cut, the kill split, the hour and segment readings (`observe`), in-unit context reload & 50-min warm wait,
+  the builder brief's `CARDS_RULE`.
 - `src/RimMandrake/rimflow/judge_beside.py` (new): the room, prepare, look, live evidence & game lock, blindness check,
   sealed verdicts, the judge loop (mod fixer, fair check repair, file hold, circle stops, standing counts, dead forks).
+- `src/RimMandrake/rimflow/modledger.py`: game state on `session.checkpoint`, stale causes marked `found on an older build`.
 - `src/RimMandrake/rimflow/fresh_reader.py`, `fast_add.py`: no second read of a fix that a look has read.
 - `src/RimMandrake/rimflow/maturation_dispatch.py`: `decide` reads a met exit beside a live builder run and starts a
   card's judge beside it; the tick splits each kill before `decide` and calls `report_cards.observe` after it.
@@ -293,25 +295,25 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ### The builder run and its reload
 
-- **a-reload-keeps-the-unit.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+- **a-reload-keeps-the-unit.**
   A session that ends with "state saved, restart me" is followed by a fresh session in the same unit, the same clone
   and under the same game lock.
-- **a-reload-spends-no-trial.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+- **a-reload-spends-no-trial.**
   A reload counts as no trial, no turn, no look and no cycle.
-- **a-reload-measures-nothing-again.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+- **a-reload-measures-nothing-again.**
   The rows that the last segment recorded stand for the next segment.
-- **the-checkpoint-names-the-game-state.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+- **the-checkpoint-names-the-game-state.**
   Before a reload at a game, the checkpoint holds the game's name, the deployed build and the staged scene's save.
-- **a-new-segment-reconciles-first.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+- **a-new-segment-reconciles-first.**
   The brief of a new segment opens with the reconcile step; with a checkpoint that differs from the live game (a
   staged item that is gone), the segment's packet says "stage again from the save" before any other act.
-- **a-cause-record-of-an-older-build-is-marked.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+- **a-cause-record-of-an-older-build-is-marked.**
   In the packet of a new segment, a cause record whose files changed since the build that it names carries the words
   "found on an older build".
-- **a-full-context-is-not-a-stop.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+- **a-full-context-is-not-a-stop.**
   A run whose context passed the holder ceiling is never ended by the tick for that; the run reloads at its next
   natural boundary.
-- **a-waiting-run-wakes-within-fifty-minutes.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+- **a-waiting-run-wakes-within-fifty-minutes.**
   The wait command that a run is given for a look or a game returns at the latest 50 minutes after its start, with
   the words "still waiting" when the wait is not over.
 

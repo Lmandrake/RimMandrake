@@ -77,6 +77,10 @@ ACTS_BEFORE_CUT = 2     # two acts after a stop order, then the cut
 STOP_MODE = "at_easy_spot"      # finish the act in hand, write where you are, end (control.STOP_TEXT)
 # ledger events that are bookkeeping, not an act of the run (a claim, a lease)
 BOOKKEEPING = {"claim", "renew", "release", "lease", "start", "reserve", "unclaim", "lease.renew"}
+RELOAD_PHRASE = "state saved, restart me"
+# budget: danger=a wait for a look or a free game outlives the 1-hour prompt cache; ends no work: returns 'still waiting'
+# budget: so the run wakes warm and waits again
+WAIT_WAKE_MAX_S = 3000  # 50 minutes, under the 1-hour prompt cache (warm up to 57 min measured)
 
 
 def iso(t):
@@ -671,6 +675,287 @@ def cut_run(unit):
     return "; ".join(str(x.get("said")) for x in out) or "nothing was running"
 
 
+# ------------------------------------------------------------------ in-unit context reload & warm wait (Ticket 4)
+def wants_reload(text):
+    """True when a segment ended asking for an in-unit context reload ('state saved, restart me')."""
+    return RELOAD_PHRASE in str(text or "").lower()
+
+
+def context_reload_due(context_tokens, ceiling=None):
+    """True when the segment's context reached or passed holder_context_ceiling_tokens (400k).
+    Never a tick stop: the run finishes the natural boundary in hand and reloads inside its unit."""
+    if ceiling is None:
+        import modledger as ML
+        ceiling = ML.config()["holder_context_ceiling_tokens"]
+    return isinstance(context_tokens, int) and not isinstance(context_tokens, bool) and context_tokens >= int(ceiling)
+
+
+def validate_game_checkpoint(checkpoint, holding_game=True):
+    """Before a reload while holding a game lock, the checkpoint must record the game's name, the deployed build,
+    and the staged scene's save. -> (ok, why)."""
+    if not holding_game:
+        return True, ""
+    if not isinstance(checkpoint, dict):
+        return False, "checkpoint is missing before reload at a game"
+    missing = []
+    if not str(checkpoint.get("game") or "").strip():
+        missing.append("game")
+    if not str(checkpoint.get("deployed_build") or "").strip():
+        missing.append("deployed_build")
+    if not str(checkpoint.get("scene_save") or checkpoint.get("save") or "").strip():
+        missing.append("scene_save")
+    if missing:
+        return False, "game checkpoint missing required field(s): %s" % ", ".join(missing)
+    return True, ""
+
+
+def reconcile_checkpoint(checkpoint, live_game=None):
+    """Compare a checkpoint's recorded game state against the live game.
+    -> {"matches": bool, "diffs": [str], "action": str}.
+    When the live game differs (a staged item is gone, scene missing, or build moved), action opens with
+    'stage again from the save'."""
+    cp = checkpoint if isinstance(checkpoint, dict) else {}
+    if live_game is None:
+        return {"matches": True, "diffs": [], "action": "reconcile clone and live game before acting"}
+    lg = live_game if isinstance(live_game, dict) else {}
+    diffs = []
+    cp_game = cp.get("game")
+    if cp_game and lg.get("game") and str(lg["game"]) != str(cp_game):
+        diffs.append("game mismatch: checkpoint %s vs live %s" % (cp_game, lg["game"]))
+    cp_build = cp.get("deployed_build")
+    lg_build = lg.get("loaded_build") or lg.get("deployed_build")
+    if cp_build and lg_build and str(lg_build) != str(cp_build):
+        diffs.append("loaded build mismatch: checkpoint %s vs live %s" % (cp_build, lg_build))
+    cp_scene = cp.get("staged_scene")
+    if cp_scene and lg.get("staged_scene") is not None and str(lg["staged_scene"]) != str(cp_scene):
+        diffs.append("staged scene mismatch: checkpoint %s vs live %s" % (cp_scene, lg["staged_scene"]))
+    if lg.get("scene_present") is False:
+        diffs.append("staged scene is not present in the live game")
+    missing_items = list(lg.get("missing_items") or ())
+    cp_items = set(cp.get("staged_items") or ())
+    if cp_items and isinstance(lg.get("staged_items"), (list, tuple, set)):
+        live_items = set(lg["staged_items"])
+        for it in sorted(cp_items - live_items):
+            if it not in missing_items:
+                missing_items.append(it)
+    if missing_items:
+        diffs.append("staged item(s) gone from live game: %s" % ", ".join(str(x) for x in missing_items))
+    if not diffs:
+        return {"matches": True, "diffs": [], "action": "checkpoint matches live game"}
+    save = cp.get("scene_save") or cp.get("save") or "(checkpoint save)"
+    return {
+        "matches": False,
+        "diffs": diffs,
+        "action": "stage again from the save (%s) before any other act" % save,
+    }
+
+
+def annotate_cause_records(causes, changed_files_since=None):
+    """Mark each cause record whose files changed since the build it names with 'found on an older build'.
+    causes: [{subject, status, text, code_sha/build, depends_on/files}].
+    changed_files_since(build, files) -> True | False | None."""
+    out = []
+    for c in causes or ():
+        if not isinstance(c, dict):
+            continue
+        item = dict(c)
+        build = item.get("code_sha") or item.get("build")
+        files = list(item.get("depends_on") or item.get("files") or ())
+        changed = False
+        if build and changed_files_since is not None:
+            res = changed_files_since(build, files)
+            changed = bool(res is True)
+        item["older_build"] = changed
+        item["note"] = "found on an older build: check before you trust it" if changed else ""
+        out.append(item)
+    return out
+
+
+def rows_standing_after_reload(prev_rows, applicable, touched=None):
+    """Rows recorded by the previous segment stand for the next segment without re-measuring.
+    -> checks_owed result: with nothing changed across the reload, run is [] and carried holds every row."""
+    earlier = {}
+    for r in prev_rows or ():
+        if not isinstance(r, dict):
+            continue
+        cid = r.get("test") or r.get("id")
+        if not cid or not r.get("build"):
+            continue
+        verdict = str(r.get("verdict") or r.get("result") or "").lower()
+        if verdict == "pass":
+            earlier[cid] = {"result": "pass", "build": r["build"], "row": r}
+    return checks_owed(False, list(applicable or ()), earlier=earlier, touched=touched or (lambda _c, _e: False))
+
+
+def build_segment_brief(base_brief, checkpoint=None, *, state_file=None, live_game=None,
+                        cause_records=None, changed_files_since=None, standing_rows=None):
+    """Build the brief/packet for a reloaded segment inside the same unit.
+    Always opens with the reconcile step; when checkpoint differs from the live game, says
+    'stage again from the save' before any other act; marks stale cause records 'found on an older build';
+    lists standing rows so nothing is re-measured."""
+    cp = checkpoint if isinstance(checkpoint, dict) else {}
+    rec = reconcile_checkpoint(cp, live_game=live_game)
+    lines = ["## Reconcile first"]
+    if not rec["matches"]:
+        lines.append("- ACTION REQUIRED BEFORE ANY OTHER ACT: %s." % rec["action"])
+        for d in rec["diffs"]:
+            lines.append("- mismatch: %s" % d)
+    else:
+        lines.append("- Read the clone (committed vs uncommitted files) and confirm the live game matches the "
+                     "checkpoint before acting.")
+    if cp:
+        gparts = [("%s=%s" % (k, cp[k])) for k in ("game", "deployed_build", "staged_scene", "scene_save")
+                  if cp.get(k)]
+        if gparts:
+            lines.append("- checkpoint game state: " + ", ".join(gparts))
+        if cp.get("next"):
+            lines.append("- checkpoint next: %s" % cp["next"])
+    if state_file:
+        lines.append("- read state file: %s" % state_file)
+    if standing_rows:
+        ids = sorted({str(r.get("test") or r.get("id")) for r in standing_rows if isinstance(r, dict)
+                      and (r.get("test") or r.get("id"))})
+        if ids:
+            lines.append("")
+            lines.append("## Standing rows from the previous segment (do not re-measure)")
+            lines.append("- " + ", ".join(ids))
+    annotated = annotate_cause_records(cause_records, changed_files_since=changed_files_since)
+    if annotated:
+        lines.append("")
+        lines.append("## Cause records")
+        for c in annotated:
+            subj = c.get("subject") or c.get("id") or "cause"
+            txt = c.get("text") or ""
+            build = c.get("code_sha") or c.get("build") or ""
+            tag = (" — %s" % c["note"]) if c.get("older_build") else ""
+            lines.append("- %s (%s%s): %s%s" % (subj, c.get("status") or "tried",
+                                                (", build " + str(build)) if build else "", txt, tag))
+    lines.append("")
+    lines.append(str(base_brief or ""))
+    return "\n".join(lines)
+
+
+def run_unit_segments(unit, clone, base_brief, run_session_fn, *, game_lock=None, game=None,
+                      checkpoint_fn=None, live_game_fn=None, cause_records_fn=None,
+                      changed_files_since=None, stop_check_fn=None, state_file=None, max_segments=50):
+    """Run one or more fresh builder sessions inside ONE unit, ONE clone, and ONE game lock.
+    When a session ends with 'state saved, restart me', the unit stays alive, keeps its clone and game lock,
+    builds the next segment's reconcile-first packet, and starts a fresh session (never --resume).
+    Reloads spend 0 trials, 0 turns, 0 looks, 0 cycles, and carry recorded rows forward."""
+    lock_acquires = 0
+    lock_releases = 0
+    holding_game = bool(game_lock is not None and game)
+    if holding_game:
+        game_lock.acquire(game, unit)
+        lock_acquires += 1
+    segments = []
+    standing_rows = []
+    reloads = 0
+    checkpoint_errors = []
+    stop_reason = None
+    try:
+        seg_brief = str(base_brief or "")
+        for seg_idx in range(1, max_segments + 1):
+            res = run_session_fn(
+                unit=unit,
+                clone=clone,
+                brief=seg_brief,
+                segment=seg_idx,
+                resume=False,
+                game=game if holding_game else None,
+                standing_rows=list(standing_rows),
+            )
+            if not isinstance(res, dict):
+                res = {"output": str(res or "")}
+            sid = res.get("session_id") or ("%s-seg-%d" % (unit, seg_idx))
+            new_rows = [r for r in (res.get("rows") or ()) if isinstance(r, dict) and r.get("build")]
+            standing_rows.extend(new_rows)
+            segments.append({
+                "segment": seg_idx,
+                "unit": unit,
+                "clone": clone,
+                "game": game if holding_game else None,
+                "session_id": sid,
+                "resume": False,
+                "brief": seg_brief,
+                "rows_added": len(new_rows),
+                "reloaded": False,
+            })
+            if stop_check_fn:
+                st_why = stop_check_fn(seg_idx, res)
+                if st_why:
+                    stop_reason = str(st_why)
+                    break
+            out_text = "\n".join(str(x) for x in (res.get("output") or "", res.get("note") or "") if x)
+            if not wants_reload(out_text):
+                break
+            cp = checkpoint_fn(seg_idx, res) if checkpoint_fn else res.get("checkpoint")
+            ok_cp, why_cp = validate_game_checkpoint(cp, holding_game=holding_game)
+            if not ok_cp:
+                checkpoint_errors.append(why_cp)
+                stop_reason = why_cp
+                break
+            segments[-1]["reloaded"] = True
+            reloads += 1
+            live_now = live_game_fn(seg_idx, cp) if live_game_fn else None
+            causes = cause_records_fn(seg_idx, cp) if cause_records_fn else ()
+            seg_brief = build_segment_brief(
+                base_brief,
+                cp,
+                state_file=state_file,
+                live_game=live_now,
+                cause_records=causes,
+                changed_files_since=changed_files_since,
+                standing_rows=standing_rows,
+            )
+    finally:
+        if holding_game:
+            game_lock.release(game, unit)
+            lock_releases += 1
+    return {
+        "unit": unit,
+        "clone": clone,
+        "game": game if holding_game else None,
+        "segments": segments,
+        "reloads": reloads,
+        "reload_cost": {"trials": 0, "turns": 0, "looks": 0, "cycles": 0},
+        "lock_acquires": lock_acquires,
+        "lock_releases": lock_releases,
+        "lock_releases_between_segments": 0,
+        "standing_rows": standing_rows,
+        "checkpoint_errors": checkpoint_errors,
+        "stop_reason": stop_reason,
+    }
+
+
+def wait_for(ready_fn, *, what="look", max_s=WAIT_WAKE_MAX_S, poll_s=5.0,
+             clock=time.monotonic, sleeper=time.sleep, stop_check=None):
+    """Foreground wait for a look or a free game. Always returns at latest WAIT_WAKE_MAX_S (50 min)
+    after start so the run's prompt cache stays warm, with 'still waiting' when not over."""
+    limit = min(float(max_s), float(WAIT_WAKE_MAX_S))
+    if limit < 0:
+        limit = 0.0
+    step = max(0.01, float(poll_s))
+    start = float(clock())
+    while True:
+        if stop_check:
+            st = stop_check()
+            if st:
+                elapsed = max(0.0, float(clock()) - start)
+                return {"status": "stop_ordered", "what": what, "elapsed_s": elapsed,
+                        "message": "stop order received while waiting for %s: %s" % (what, st)}
+        res = ready_fn()
+        elapsed = max(0.0, float(clock()) - start)
+        if res:
+            return {"status": "ready", "what": what, "elapsed_s": elapsed, "result": res,
+                    "message": "%s ready after %ds" % (what, int(elapsed))}
+        if elapsed >= limit:
+            return {"status": "still_waiting", "what": what, "elapsed_s": elapsed,
+                    "message": "still waiting for %s (%ds elapsed)" % (what, int(elapsed))}
+        dt = min(step, max(0.0, limit - elapsed))
+        sleeper(dt)
+
+
 # ------------------------------------------------------------------ the builder's brief
 CARDS_RULE = "\n".join([
     "## A stage is a report card: your run goes on across the cards",
@@ -682,6 +967,12 @@ CARDS_RULE = "\n".join([
     "blind judge beside you; meanwhile take a free game by name and run the in-game checks of the bars you built, each "
     "recorded with `maturation.py live-row`. End when every card before his walk reads complete, when nothing is left "
     "but his acts, or at a real stop.",
+    "- A full context is not a stop. At the first natural boundary after 400,000 tokens, record your game state in "
+    "`session.checkpoint` (game, deployed build, staged scene save), write your state file, note `state saved, "
+    "restart me`, and end the session. Your unit starts a fresh segment in the same clone and under the same game lock. "
+    "The new segment reconciles first and re-measures nothing that already stands.",
+    "- While waiting for a look or a free game, use a foreground wait (`report_cards.py wait`) that returns within "
+    "50 minutes with `still waiting` so your prompt cache stays warm.",
     "- A real stop reaches you as a STOP ORDER at your next turn (his hold, a `pipe off`, or another real stop). "
     "Finish the act in hand, write your state, release the game, and end. A run that records two more acts after its "
     "order is cut from outside, and only the act in flight is lost.",
@@ -697,7 +988,17 @@ def main(argv=None):
     sh = sub.add_parser("show", help="each card before his walk: complete, open or COULD NOT LOOK, with why")
     sh.add_argument("mod")
     sh.add_argument("--json", action="store_true")
+    wt = sub.add_parser("wait", help="wait up to 50 minutes for a look or a free game, keeping the cache warm")
+    wt.add_argument("--for", dest="what", choices=("look", "game"), default="look")
+    wt.add_argument("--until-file", help="return ready once this path exists")
+    wt.add_argument("--max-s", type=float, default=WAIT_WAKE_MAX_S)
+    wt.add_argument("--poll-s", type=float, default=5.0)
     a = ap.parse_args(argv)
+    if a.cmd == "wait":
+        ready = (lambda: os.path.exists(a.until_file)) if a.until_file else (lambda: False)
+        out = wait_for(ready, what=a.what, max_s=a.max_s, poll_s=a.poll_s)
+        print(out["message"])
+        return 0 if out["status"] == "ready" else (7 if out["status"] == "stop_ordered" else 4)
     states = read_states(REPO, a.mod)
     if a.json:
         print(json.dumps({c: {"state": s, "why": w} for c, (s, w) in states.items()}, indent=1))

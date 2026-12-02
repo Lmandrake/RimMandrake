@@ -359,6 +359,7 @@ A `hold` blocks every advance until a later `release`.
 | Program-checked exits of the blind challenge and in-game acceptance: `advance` refuses a forward move whose exit reading is not met; a steward's word alone moves nothing; his newer OWNER event is the only override (clause `exit_met`) | `maturation.py` (`exit_met_clause`) | `selftest_maturation.py` |
 | Report cards, one builder run across cards, program card completion (`autocard`), stops reaching a live run (hold, `pipe off`, stage ceiling, cut after 2 acts), system-kill split (credits only act in flight), hourly and segment progress readings | `report_cards.py`, `maturation_dispatch.py`, `maturation_autonomy.py`, `control.py` | `selftest_report_cards.py` |
 | Judge beside the run & judge loop: listed room (no history, no links), Read-only prepared sessions & blindness check, fork spend from `usage`, program-taken live evidence & game lock, refusal-contract + fault keys, calibration gate, sealed verdicts, no second fresh-reader ticket, mod fixer & fair check repair, file hold, circle stops & standing 3rd-refusal neutral-fixer alarm | `judge_beside.py`, `fresh_reader.py`, `fast_add.py` | `selftest_report_cards.py` |
+| In-unit context reload & warm wait: fresh segment inside the same unit, clone and game lock on `state saved, restart me`, zero trial cost, standing rows kept, game state in `session.checkpoint`, reconcile-first segment packet (`stage again from the save`), stale causes marked `found on an older build`, full context not a stop, 50-minute foreground wait wake (`still waiting`) | `report_cards.py`, `modledger.py`, `roles/builder.md` | `selftest_report_cards.py` |
 
 ### Designed but not built
 
@@ -373,9 +374,9 @@ A `hold` blocks every advance until a later `release`.
 - **Routing a stage-6 check to SteveDesktop** when it is the free game: the admission rule exists, no check carries a
   `testq` block, nothing routes.
 
-- **Reload inside the unit, spend on the card, over-measure for looks/reloads**
-  (`design/specs/2026-12-01-stages-are-report-cards/design.md` §14, tickets 4 to 6). Tickets 1 to 3 (`report_cards.py`,
-  `judge_beside.py`) are built.
+- **Spend on the card, over-measure for looks/reloads**
+  (`design/specs/2026-12-01-stages-are-report-cards/design.md` §14, tickets 5 and 6). Tickets 1 to 4 (`report_cards.py`,
+  `judge_beside.py`, `modledger.py`) are built.
 
 ### Where the spec and the code disagree
 

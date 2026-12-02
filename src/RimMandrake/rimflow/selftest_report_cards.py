@@ -1506,6 +1506,218 @@ def t_the_loop_never_writes_a_pass_of_its_own():
               "can (refused=%s; loop_refused=%s)" % (refused, loop_refused))
 
 
+# ---- Ticket 4: The builder run and its reload -----------------------------------------------------------------------
+class _FakeUnitGameLock:
+    def __init__(self):
+        self.events = []
+        self.holder = {}
+
+    def acquire(self, game, unit):
+        assert game not in self.holder, "game %s already held by %s" % (game, self.holder[game])
+        self.holder[game] = unit
+        self.events.append(("acquire", game, unit))
+
+    def release(self, game, unit):
+        assert self.holder.get(game) == unit, "unit %s does not hold %s" % (unit, game)
+        del self.holder[game]
+        self.events.append(("release", game, unit))
+
+
+def t_a_reload_keeps_the_unit():
+    lock = _FakeUnitGameLock()
+    seen = []
+
+    def run_seg(unit, clone, brief, segment, resume, game, standing_rows):
+        seen.append({"unit": unit, "clone": clone, "segment": segment, "resume": resume,
+                     "game": game, "lock_held": lock.holder.get(game) == unit})
+        if segment == 1:
+            return {"session_id": "sess-seg-1", "output": "PROGRESS: state saved, restart me",
+                    "checkpoint": {"game": "ArchBig", "deployed_build": "b111", "staged_scene": "S1",
+                                   "scene_save": "saves/S1.rws"}}
+        return {"session_id": "sess-seg-2", "output": "all cards complete"}
+
+    out = RC.run_unit_segments("rm-b1", "/fake/clone/TestMod", "build the mod", run_seg,
+                               game_lock=lock, game="ArchBig")
+    same_unit = [s["unit"] for s in seen] == ["rm-b1", "rm-b1"]
+    same_clone = [s["clone"] for s in seen] == ["/fake/clone/TestMod", "/fake/clone/TestMod"]
+    fresh_sessions = [s["resume"] for s in seen] == [False, False] and len({s["session_id"] for s in out["segments"]}) == 2
+    lock_kept = all(s["lock_held"] for s in seen) and lock.events == [("acquire", "ArchBig", "rm-b1"), ("release", "ArchBig", "rm-b1")]
+    return ok(same_unit and same_clone and fresh_sessions and lock_kept and out["reloads"] == 1
+              and out["lock_releases_between_segments"] == 0,
+              "a-reload-keeps-the-unit: 'state saved, restart me' starts fresh segment in same unit, same clone, "
+              "under the same game lock (events=%s; reloads=%s)" % (lock.events, out["reloads"]))
+
+
+def t_a_reload_spends_no_trial():
+    lock = _FakeUnitGameLock()
+    trials = {"trials": 0, "turns": 0, "looks": 0, "cycles": 0}
+
+    def run_seg(unit, clone, brief, segment, resume, game, standing_rows):
+        if segment < 3:
+            return {"session_id": "s-%d" % segment, "output": "state saved, restart me",
+                    "checkpoint": {"game": "ArchBig", "deployed_build": "b1", "scene_save": "saves/s1.rws"}}
+        return {"session_id": "s-3", "output": "done"}
+
+    out = RC.run_unit_segments("rm-b2", "/fake/clone", "base", run_seg, game_lock=lock, game="ArchBig")
+    cost = out["reload_cost"]
+    zero = all(cost.get(k) == 0 for k in ("trials", "turns", "looks", "cycles"))
+    for k in trials:
+        trials[k] += cost[k]
+    return ok(out["reloads"] == 2 and zero and all(v == 0 for v in trials.values()),
+              "a-reload-spends-no-trial: 2 reloads spend 0 trials, 0 turns, 0 looks, 0 cycles (cost=%s)" % (cost,))
+
+
+def t_a_reload_measures_nothing_again():
+    prev_rows = [
+        {"test": "IG_BAR_1", "verdict": "PASS", "build": "sha111", "site_checked": True},
+        {"test": "IG_BAR_2", "verdict": "PASS", "build": "sha111", "site_checked": True},
+    ]
+    seen_standing = []
+
+    def run_seg(unit, clone, brief, segment, resume, game, standing_rows):
+        seen_standing.append(list(standing_rows))
+        if segment == 1:
+            return {"session_id": "s1", "output": "state saved, restart me", "rows": prev_rows}
+        return {"session_id": "s2", "output": "done"}
+
+    out = RC.run_unit_segments("rm-b3", "/fake/clone", "base", run_seg)
+    owed = RC.rows_standing_after_reload(out["standing_rows"], ["IG_BAR_1", "IG_BAR_2"],
+                                         touched=lambda _c, _e: False)
+    return ok(len(seen_standing) == 2 and len(seen_standing[1]) == 2
+              and owed["run"] == [] and owed["carried"] == ["IG_BAR_1", "IG_BAR_2"]
+              and "IG_BAR_1" in out["segments"][1]["brief"],
+              "a-reload-measures-nothing-again: rows recorded by last segment stand for next segment "
+              "(owed=%s)" % (owed,))
+
+
+def t_the_checkpoint_names_the_game_state():
+    import modledger as ML
+    # 1. Missing game fields refused before reload at a game
+    bad_ok, bad_why = RC.validate_game_checkpoint({"done": "staged", "next": "run", "ruled_out": "none"},
+                                                  holding_game=True)
+    # 2. Complete game checkpoint accepted
+    good_cp = {"done": "staged S1", "next": "take look", "ruled_out": "none",
+               "game": "ArchBig", "deployed_build": "abcdef123456", "staged_scene": "S1",
+               "scene_save": "saves/S1_staged.rws"}
+    good_ok, _ = RC.validate_game_checkpoint(good_cp, holding_game=True)
+    # 3. modledger reduces & prints the game state fields in the packet
+    events = [
+        {"id": "D:1", "key": "g1", "ts": "2026-12-01T09:59:00Z", "tsn": 1, "mod": MOD, "version": "0.3.0",
+         "writer": "DISPATCH", "kind": "lease.grant", "subject": "lease", "body": {"lease": "L1", "token": 1}},
+        {"id": "H:1", "key": "k1", "ts": "2026-12-01T10:00:00Z", "tsn": 2, "mod": MOD, "version": "0.3.0",
+         "writer": "HOLDER.L1", "token": 1, "kind": "session.checkpoint", "subject": "session", "body": good_cp},
+    ]
+    st = ML.reduce(events)
+    pk, _info = ML.packet_from(MOD, events)
+    cp_st = st.get("checkpoint") or {}
+    has_fields = (cp_st.get("game") == "ArchBig" and cp_st.get("deployed_build") == "abcdef123456"
+                  and cp_st.get("scene_save") == "saves/S1_staged.rws")
+    in_packet = ("ArchBig" in pk and "abcdef123456" in pk and "saves/S1_staged.rws" in pk)
+    return ok((not bad_ok) and "game" in bad_why and "deployed_build" in bad_why and "scene_save" in bad_why
+              and good_ok and has_fields and in_packet,
+              "the-checkpoint-names-the-game-state: game, deployed_build and scene_save required at a game and "
+              "preserved in modledger packet (bad=%s; has_fields=%s; in_packet=%s)" % (bad_why, has_fields, in_packet))
+
+
+def t_a_new_segment_reconciles_first():
+    cp = {"game": "ArchBig", "deployed_build": "sha111", "staged_scene": "NightOverlay",
+          "scene_save": "saves/night_overlay.rws", "staged_items": ["PawnA", "TorchB"]}
+    live_diff = {"game": "ArchBig", "loaded_build": "sha111", "staged_scene": "NightOverlay",
+                 "staged_items": ["PawnA"]}   # TorchB is gone!
+    brief = RC.build_segment_brief("## Work\nRun checks.", cp, live_game=live_diff)
+    starts_reconcile = brief.lstrip().startswith("## Reconcile first")
+    stage_pos = brief.find("stage again from the save")
+    work_pos = brief.find("## Work")
+    # Also verify matching live game does not ask to stage again
+    live_same = {"game": "ArchBig", "loaded_build": "sha111", "staged_scene": "NightOverlay",
+                 "staged_items": ["PawnA", "TorchB"]}
+    brief_same = RC.build_segment_brief("## Work\nRun checks.", cp, live_game=live_same)
+    return ok(starts_reconcile and 0 <= stage_pos < work_pos and "saves/night_overlay.rws" in brief
+              and "stage again from the save" not in brief_same,
+              "a-new-segment-reconciles-first: opens with reconcile; missing staged item says 'stage again from "
+              "the save' before any other act (starts=%s; pos=%s<%s)" % (starts_reconcile, stage_pos, work_pos))
+
+
+def t_a_cause_record_of_an_older_build_is_marked():
+    import modledger as ML
+    causes = [
+        {"subject": "cause:stale-order", "status": "refuted", "text": "event order not the bug",
+         "code_sha": "old111", "depends_on": ["src/Mod/Kernel.cs"]},
+        {"subject": "cause:fresh-cache", "status": "refuted", "text": "cache key already unique",
+         "code_sha": "cur222", "depends_on": ["src/Mod/Cache.cs"]},
+    ]
+    brief = RC.build_segment_brief("base", cause_records=causes,
+                                   changed_files_since=lambda sha, _f: sha == "old111")
+    stale_line = [ln for ln in brief.splitlines() if "cause:stale-order" in ln][0]
+    fresh_line = [ln for ln in brief.splitlines() if "cause:fresh-cache" in ln][0]
+    # Also check modledger.packet_from marks stale cause with 'found on an older build'
+    events = [
+        {"id": "D:1", "key": "g1", "ts": "2026-12-01T09:59:00Z", "tsn": 1, "mod": MOD, "version": "0.3.0",
+         "writer": "DISPATCH", "kind": "lease.grant", "subject": "lease", "body": {"lease": "L1", "token": 1}},
+        {"id": "H:1", "key": "c1", "ts": "2026-12-01T10:00:00Z", "tsn": 2, "mod": MOD, "version": "0.3.0",
+         "writer": "HOLDER.L1", "token": 1, "kind": "cause.refuted", "subject": "cause:stale-order",
+         "code_sha": "old111", "body": {"text": "event order not the bug", "depends_on": ["src/Mod/Kernel.cs"]}},
+    ]
+    pk, _ = ML.packet_from(MOD, events, stale=lambda c: c.get("code_sha") == "old111")
+    return ok("found on an older build" in stale_line and "found on an older build" not in fresh_line
+              and "found on an older build" in pk,
+              "a-cause-record-of-an-older-build-is-marked: stale cause carries 'found on an older build', fresh "
+              "cause does not (stale_line=%r)" % (stale_line,))
+
+
+def t_a_full_context_is_not_a_stop():
+    import modledger as ML
+    ceiling = ML.config()["holder_context_ceiling_tokens"]
+    # Context at 450k > 400k triggers reload_due, NEVER a tick stop order or cut
+    due_over = RC.context_reload_due(ceiling + 50_000)
+    due_under = RC.context_reload_due(ceiling - 50_000)
+    st, rd, orders, kills = {"mods": {MOD: {}}}, {}, [], []
+    facts = {MOD: {"stage": "offline_build", "live_units": ["rm-b1"], "lane_units": [],
+                   "context_tokens": ceiling + 50_000}}
+    rows = [{"mod": MOD, "stage": "offline_build", "decision": "live", "refused_ids": ["B1"]}]
+    fx = {
+        "order": lambda units, why: orders.append((units, why)) or "act-1",
+        "kill": lambda u: kills.append(u) or "killed",
+        "acts": lambda u: [1000],
+        "session": lambda u: "sess-1",
+        "pipe_off": lambda m, stg: None,
+        "ceiling": lambda m: None,
+        "usage": lambda u: [(1000, 10_000)],
+        "progressed": MD.progressed,
+    }
+    RC.observe({}, st, facts, rows, holds={}, now=1100, rd=rd, fx=fx)
+    return ok(due_over and not due_under and not orders and not kills,
+              "a-full-context-is-not-a-stop: 450k context triggers reload_due (%s), tick writes 0 stop orders and "
+              "0 kills (orders=%s; kills=%s)" % (due_over, orders, kills))
+
+
+def t_a_waiting_run_wakes_within_fifty_minutes():
+    t = [0.0]
+
+    def fake_clock():
+        return t[0]
+
+    def fake_sleep(dt):
+        t[0] += dt
+
+    # Caller asks for 2 hours (7200s), wait_for caps at 50 min (3000s) and returns 'still waiting'
+    out = RC.wait_for(lambda: False, what="look", max_s=7200, poll_s=600,
+                      clock=fake_clock, sleeper=fake_sleep)
+    # Also test early ready return
+    t2 = [0.0]
+    calls = [0]
+
+    def ready_at_two():
+        calls[0] += 1
+        return calls[0] >= 3
+
+    out_ready = RC.wait_for(ready_at_two, what="game", max_s=3000, poll_s=60,
+                            clock=lambda: t2[0], sleeper=lambda dt: t2.__setitem__(0, t2[0] + dt))
+    return ok(out["status"] == "still_waiting" and out["elapsed_s"] <= 3000
+              and "still waiting" in out["message"]
+              and out_ready["status"] == "ready" and out_ready["elapsed_s"] == 120.0,
+              "a-waiting-run-wakes-within-fifty-minutes: wait capped at %ds with 'still waiting'; early ready "
+              "returns at %ds (out=%s)" % (int(out["elapsed_s"]), int(out_ready["elapsed_s"]), out["message"]))
 
 
 def main(argv=None):
@@ -1568,7 +1780,15 @@ def main(argv=None):
              t_the_third_refusal_of_a_bar_brings_the_neutral_fixer_and_the_alarm,
              t_a_repaired_check_owes_a_look,
              t_a_dead_fork_spends_no_trial,
-             t_the_loop_never_writes_a_pass_of_its_own]   # named here: boundary_check reads which tests main() runs
+             t_the_loop_never_writes_a_pass_of_its_own,
+             t_a_reload_keeps_the_unit,
+             t_a_reload_spends_no_trial,
+             t_a_reload_measures_nothing_again,
+             t_the_checkpoint_names_the_game_state,
+             t_a_new_segment_reconciles_first,
+             t_a_cause_record_of_an_older_build_is_marked,
+             t_a_full_context_is_not_a_stop,
+             t_a_waiting_run_wakes_within_fifty_minutes]   # named here: boundary_check reads which tests main() runs
     argv = sys.argv[1:] if argv is None else argv
     only = None
     if "--only" in argv:

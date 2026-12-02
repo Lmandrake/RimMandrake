@@ -359,14 +359,22 @@ gradient. That's too easy. This is a creative project."*
 - Keep each tool result under 8,000 characters. `grep -n` for the symbol, then read at most 80 lines around it. Send
   long output to a file and grep the file. Keep commands short. Write a script that you run twice to a file, once.
 - After each experiment or step that changes what you know, write your progress record on the item:
-  `rimflow note <ID> --text "PROGRESS: theory: ... | experiment: ... | reading: ... | next: ..."`. A stopped run with a
-  large context is carried on by a fresh session that has only its brief and these notes.
+  `rimflow note <ID> --text "PROGRESS: theory: ... | experiment: ... | reading: ... | next: ..."`. A fresh segment
+  carries on from your brief, state file and notes.
+- **Reload inside the unit.** A full context is not a stop. At the first natural boundary past 400,000 tokens
+  (`holder_context_ceiling_tokens`), save your state and reload. Record your game state in `session.checkpoint`
+  (game name, deployed build, staged scene save) when holding a game. Publish your state file, note
+  `PROGRESS: state saved, restart me`, and end the session. Your unit stays alive and starts a fresh segment in the
+  same clone and under the same game lock. A reload spends no trial and re-measures no standing row.
+- **Reconcile first.** Every new segment checks the clone and live game before acting. When the live game differs from
+  the checkpoint, stage again from the save before any other act. Re-check any cause record marked `found on an older
+  build` before trusting it.
+- **Waiting warm.** Wait for a look or a free game with `report_cards.py wait` in the foreground. The command returns
+  within 50 minutes with `still waiting` so your prompt cache stays warm.
 - Work Bundle: after each ticket or group, run `python3 src/RimMandrake/rimflow/work_bundle.py context`. The command prints
-  `GO ON`, `SAVE AND RESTART` or `UNMEASURED` with its cause. On `SAVE AND RESTART`, finish the group in hand, then write
-  the state file: what is done (ticket, outcome, commit), what the next context needs to know, what is next in order,
-  and your context size after each group. Publish it, note `PROGRESS: state saved, restart me`, and end the run. The
-  pipeline restarts you from the state file as many times as the work needs. On `UNMEASURED`, go on: the state file
-  that you write after each group is your checkpoint.
+  `GO ON`, `SAVE AND RESTART` or `UNMEASURED` with its cause. On `SAVE AND RESTART`, finish the group in hand, write
+  the state file, publish it, note `PROGRESS: state saved, restart me`, and end the session. On `UNMEASURED`, go on:
+  the state file after each group is your checkpoint.
 - Rescue and Sitting: your showings folder or PROGRESS file is your memory. Write it as a skeleton first, then after
   every experiment.
 

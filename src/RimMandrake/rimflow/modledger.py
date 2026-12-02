@@ -1234,7 +1234,12 @@ def reduce(events):
             st["traps"][s] = {"status": k.split(".", 1)[1], "text": _text(ev), "where": b.get("where"), "ts": when,
                               "by": w, "version": ev.get("version")}
         elif k == "cause.tried":
-            st["causes"][s] = {"status": "tried", "text": _text(ev), "ts": when}
+            c = {"status": "tried", "text": _text(ev), "ts": when}
+            if ev.get("code_sha"):
+                c["code_sha"] = ev.get("code_sha")
+            if b.get("depends_on"):
+                c["depends_on"] = b.get("depends_on")
+            st["causes"][s] = c
         elif k == "cause.refuted":
             st["causes"][s] = {"status": "refuted", "text": _text(ev), "ts": when, "code_sha": ev.get("code_sha"),
                                "depends_on": b.get("depends_on") or []}
@@ -1261,8 +1266,12 @@ def reduce(events):
             st["session"] = {"session_id": b.get("session_id"), "context_tokens": ctx, "ceiling": ceiling,
                              "rotate_due": isinstance(ctx, int) and ctx >= ceiling, "ts": when}
         elif k == "session.checkpoint":
-            st["checkpoint"] = {"ts": when, "by": w, "done": b.get("done") or _text(ev), "next": b.get("next"),
-                                "ruled_out": b.get("ruled_out")}
+            cp = {"ts": when, "by": w, "done": b.get("done") or _text(ev), "next": b.get("next"),
+                  "ruled_out": b.get("ruled_out")}
+            for gf in ("game", "deployed_build", "staged_scene", "scene_save"):
+                if b.get(gf):
+                    cp[gf] = b[gf]
+            st["checkpoint"] = cp
         elif k == "spend":
             usd = b.get("usd")
             if isinstance(usd, (int, float)) and not isinstance(usd, bool):
@@ -1339,6 +1348,10 @@ def packet_from(mod, events, budget=None, stale=None):
         C = st["checkpoint"]
         keep += ["", "## Last checkpoint (%s, %s)" % (C["by"], C["ts"]), "- done: " + cl(C["done"], "session"),
                  "- next: " + cl(C["next"], "session"), "- ruled out: " + cl(C["ruled_out"], "session")]
+        gparts = [("%s=%s" % (gf, C[gf])) for gf in ("game", "deployed_build", "staged_scene", "scene_save")
+                  if C.get(gf)]
+        if gparts:
+            keep.append("- game state: " + ", ".join(gparts))
     opened = sorted(((k, f) for k, f in st["findings"].items() if f["status"] not in CLOSED["finding"]),
                     key=lambda t: t[1]["ts"])
     n_open = sum(1 for _, f in opened if f["status"] != "claimed_fixed")
@@ -1388,10 +1401,11 @@ def packet_from(mod, events, budget=None, stale=None):
     refuted = sorted(((k, c) for k, c in st["causes"].items() if c["status"] == "refuted"), key=lambda t: t[1]["ts"])
     is_stale = {k for k, c in refuted if stale and stale(c)}
 
-    def cause_line(k, c, lv=0):
+    def cause_line(k, c, lv=0, older=False):
         on = ", ".join(x for x in [("on %s" % c["code_sha"]) if c.get("code_sha") else "",
                                     ("depends on %s" % ", ".join(c["depends_on"])) if c.get("depends_on") and lv < 7
-                                    else ""] if x)
+                                    else "",
+                                    "found on an older build" if older else ""] if x)
         return "- %s: %s%s" % (k, cut(c["text"], 160 if lv == 7 else 80) if lv >= 7 else cl(c["text"], k),
                                (" (%s)" % on) if on else "")
 
@@ -1426,9 +1440,9 @@ def packet_from(mod, events, budget=None, stale=None):
         out += ["", "## Causes refuted (%d) — do not chase these again" % (len(refuted) - len(is_stale))]
         out += [cause_line(k, c, lv) for k, c in refuted if k not in is_stale]
         if is_stale:
-            out += ["", "## Causes stale (%d) — refuted on an older commit; their files changed since: re-check"
+            out += ["", "## Causes stale (%d) — found on an older build; their files changed since: check before you trust it"
                     % len(is_stale)]
-            out += [cause_line(k, c, lv) for k, c in refuted if k in is_stale]
+            out += [cause_line(k, c, lv, older=True) for k, c in refuted if k in is_stale]
         return out
     def answers_block(lv):
         """His answers, every one; at lv >= 4 each cut to 160 chars (100 at lv 6), a decision named without its
@@ -1486,7 +1500,9 @@ def packet_from(mod, events, budget=None, stale=None):
             drop.append((d["ts"], "decisions", "- %s (%s, %s): %s" % (k, d["by"], d["ts"], cl(d["text"], k))))
     for k, c in st["causes"].items():
         if c["status"] == "tried":
-            drop.append((c["ts"], "causes tried", "- %s: %s" % (k, cl(c["text"], k))))
+            older = bool(stale and stale(c))
+            drop.append((c["ts"], "causes tried", "- %s: %s%s" % (
+                k, cl(c["text"], k), " (found on an older build)" if older else "")))
     for t in st["tests"]:
         drop.append((t["ts"], "tests", "- %s %s %s: %s%s %s" % (t["ts"], t["kind"], t["subject"], t["result"],
                                                                 (" on " + t["sha"]) if t.get("sha") else "",
