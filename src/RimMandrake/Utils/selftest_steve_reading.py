@@ -32,7 +32,8 @@ def good():
             "locks_json": json.dumps({"out": json.dumps({"games": [lockrow("a", "HELD", "RUNNER", "testq J-run0.a1"), lockrow("b", "FREE")]})}),
             "status_json": json.dumps({"out": "Steve1 running pid 29576 port 5174\nSteve2 stopped port 5175\n"}),
             "services_json": json.dumps({"out": "testq-J-run0_a1.service loaded active running lane\ndbus.service loaded active running dbus\n"
-                                                "list-item-FlowWorks.service loaded active running item\n"})}
+                                                "list-item-FlowWorks.service loaded active running item\n"}),
+            "unit_jobs_json": json.dumps({"out": json.dumps({"observed_at": NOW, "rows": []})})}
 
 
 def job(i, **kw):
@@ -159,9 +160,57 @@ def t_steve_claude_runs_by_unit_and_item():
     assert set(c) == {"unknown"} and "no bus" in c["unknown"], c
 
 
+def t_steve_unit_jobs_with_detail():
+    # Red before fix: view must carry unit_jobs with item, model, started_at, and newest progress line.
+    e = Fake()
+    e.reading["unit_jobs_json"] = json.dumps({"out": json.dumps({
+        "observed_at": NOW - 2,
+        "rows": [{
+            "unit": "rm-codex-job-remote_launch_attempt.service",
+            "engine": "codex",
+            "name": "remote_launch_attempt",
+            "started_at": NOW - 1800,
+            "started_why": None,
+            "item": "RIMMANDRAKE_FIX_REFUSED_REMOTE_LAUNCH_LEAVES_LIVE_ATTEMPT_BLOCKS_ITEM",
+            "item_why": None,
+            "model": "gpt-5.4",
+            "progress": "2026-12-01 17:45:40 PST Close refused remote launch repair",
+            "progress_why": None,
+        }],
+    })})
+    u = view_of(e)["unit_jobs"]
+    assert u["observed_at"] == NOW and len(u["rows"]) == 1, u
+    row = u["rows"][0]
+    assert row["name"] == "remote_launch_attempt"
+    assert row["item"] == "RIMMANDRAKE_FIX_REFUSED_REMOTE_LAUNCH_LEAVES_LIVE_ATTEMPT_BLOCKS_ITEM"
+    assert row["model"] == "gpt-5.4"
+    assert row["started_at"] == NOW - 1800
+    assert "Close refused remote launch repair" in row["progress"]
+    # Empty list when probe ran cleanly with zero live unit jobs
+    e = Fake()
+    e.reading["unit_jobs_json"] = json.dumps({"out": json.dumps({"observed_at": NOW, "rows": []})})
+    assert view_of(e)["unit_jobs"] == {"observed_at": NOW, "rows": []}
+    # Unread / failed / missing / broken unit_jobs_json must report unknown ('could not look'), never []
+    for bad_val, want in (
+        (None, "could not look"),
+        (json.dumps({"why": "python3 exited 1: no module"}), "no module"),
+        (json.dumps({"out": "{broken"}), "could not look"),
+        (json.dumps({"out": json.dumps({"observed_at": NOW, "unknown": "could not look: systemctl no bus"})}), "no bus"),
+    ):
+        e = Fake()
+        if bad_val is None:
+            e.reading.pop("unit_jobs_json", None)
+        else:
+            e.reading["unit_jobs_json"] = bad_val
+        u = view_of(e)["unit_jobs"]
+        assert set(u) == {"unknown"} and "could not look" in u["unknown"].lower() and want in u["unknown"], (bad_val, u)
+
+
+
 def t_steve_every_reading_has_its_time():
     v = view_of(Fake())
-    assert v["written_at"] == NOW and v["machine"]["observed_at"] == NOW and v["games"]["observed_at"] == NOW and v["jobs"]["observed_at"] == NOW
+    assert (v["written_at"] == NOW and v["machine"]["observed_at"] == NOW and v["games"]["observed_at"] == NOW
+            and v["jobs"]["observed_at"] == NOW and v["unit_jobs"]["observed_at"] == NOW)
 
 
 def t_steve_unread_is_unknown_with_cause():
@@ -223,23 +272,28 @@ def t_steve_one_ssh_per_probe():
     R.probe_steve(e)
     assert e.calls == ["ssh", "ssh"], e.calls
     assert not re.search(r"^\s*ssh\b", R.STEVE_SCRIPT, re.M), "the probe opens no further ssh"
-    assert all(w in R.STEVE_SCRIPT for w in ("game_lock.py", "game_instance.py", "services_json", "RM_HOST", "~/rm/runner"))
+    assert all(w in R.STEVE_SCRIPT for w in ("game_lock.py", "game_instance.py", "services_json", "unit_jobs_json", "RM_HOST", "~/rm/runner"))
     # the Python body of the probe, run here with fixture programs on PATH
     with tempfile.TemporaryDirectory() as d:
         os.makedirs(d + "/rm/runner")
-        for name, body in (("python3", "import json, sys\nprint(json.dumps({'games': []}) if 'game_lock.py' in sys.argv[1] else 'Steve1 stopped port 5174')\n"),
+        os.makedirs(d + "/dev/MandrakeWorkflows/augur")
+        for name, body in (("python3", "import json, sys\nprint(json.dumps({'observed_at': 1, 'rows': []}) if '-m' in sys.argv else json.dumps({'games': []}) if 'game_lock.py' in sys.argv[1] else 'Steve1 stopped port 5174')\n"),
                            ("systemctl", "print('dbus.service loaded active running bus')\n")):
             with open(d + "/" + name, "w") as f:
                 f.write("#!" + sys.executable + "\n" + body)
             os.chmod(d + "/" + name, 0o755)
         body = R.STEVE_SCRIPT.split("python3 - <<'PY'\n", 1)[1].rsplit("\nPY", 1)[0]
         body = body.replace("os.path.expanduser('~/rm/runner')", repr(d + "/rm/runner"))
+        body = body.replace("os.path.expanduser('~/dev/MandrakeWorkflows/augur')", repr(d + "/dev/MandrakeWorkflows/augur"))
         run = lambda: R.parse_probe(subprocess.run([sys.executable, "-c", body], env=dict(os.environ, PATH=d), capture_output=True, text=True).stdout)  # noqa: E731
         got = run()
-        assert all("out" in json.loads(got.get(k, "{}")) for k in ("locks_json", "status_json", "services_json")), got
+        assert all("out" in json.loads(got.get(k, "{}")) for k in ("locks_json", "status_json", "services_json", "unit_jobs_json")), got
         os.rmdir(d + "/rm/runner")
         got = run()
-        assert all("why" in json.loads(got[k]) for k in ("locks_json", "status_json")) and "out" in json.loads(got["services_json"]), got
+        assert all("why" in json.loads(got[k]) for k in ("locks_json", "status_json")) and all("out" in json.loads(got[k]) for k in ("services_json", "unit_jobs_json")), got
+        os.rmdir(d + "/dev/MandrakeWorkflows/augur")
+        got = run()
+        assert "why" in json.loads(got["unit_jobs_json"]), got
 
 
 def t_steve_view_for_augur():
@@ -287,7 +341,8 @@ def t_steve_check_tells_old_unread_and_decoded_apart():
 
 def main():
     bad = 0
-    tests = [t_steve_games_up_and_driver, t_steve_jobs_by_name, t_steve_services_in_view, t_steve_claude_runs_by_unit_and_item, t_steve_every_reading_has_its_time,
+    tests = [t_steve_games_up_and_driver, t_steve_jobs_by_name, t_steve_services_in_view, t_steve_claude_runs_by_unit_and_item,
+             t_steve_unit_jobs_with_detail, t_steve_every_reading_has_its_time,
              t_steve_unread_is_unknown_with_cause, t_steve_one_ssh_per_probe, t_steve_view_for_augur,
              t_steve_check_tells_old_unread_and_decoded_apart]
     for t in tests:

@@ -47,13 +47,16 @@ python3 - <<'PY'
 import json, os, subprocess
 os.environ['RM_HOST'] = 'stevedesktop'
 runner = os.path.expanduser('~/rm/runner')
+augur = os.path.expanduser('~/dev/MandrakeWorkflows/augur')
+jobs_root = os.path.expanduser('~/rm/runs/conductor_jobs')
 # The enclosing ssh's existing 20 s budget bounds these reads: danger is a hung Windows process-list call blocking the next probe.
-for key, argv in (
-    ('locks_json', ['python3', 'src/RimMandrake/rimflow/game_lock.py', 'query', 'all', '--json']),
-    ('status_json', ['python3', 'src/RimMandrake/Utils/game_instance.py', 'status']),
-    ('services_json', ['systemctl', '--user', 'list-units', '--type=service', '--state=running', '--no-pager', '--plain', '--no-legend'])):
+for key, argv, cwd in (
+    ('locks_json', ['python3', 'src/RimMandrake/rimflow/game_lock.py', 'query', 'all', '--json'], runner),
+    ('status_json', ['python3', 'src/RimMandrake/Utils/game_instance.py', 'status'], runner),
+    ('services_json', ['systemctl', '--user', 'list-units', '--type=service', '--state=running', '--no-pager', '--plain', '--no-legend'], None),
+    ('unit_jobs_json', ['python3', '-m', 'augur.dashboard.unit_jobs', '--jobs-root', jobs_root], augur)):
     try:
-        r = subprocess.run(argv, cwd=None if key == 'services_json' else runner, capture_output=True, text=True)
+        r = subprocess.run(argv, cwd=cwd, capture_output=True, text=True)
         d = {'out': r.stdout} if r.returncode == 0 else {'why': '%s exited %s: %s' % (argv[0], r.returncode, (r.stderr or r.stdout).strip())}
     except Exception as e:
         d = {'why': '%s: %s' % (type(e).__name__, e)}
@@ -228,6 +231,7 @@ def steve_view_block(env, cache, now):
             "claude_runs": ({"unknown": g["machine_why"]} if g["machine_why"] else
                             {"unknown": g["services_why"] or "no service list"} if g["claude_runs"] is None else
                             {"observed_at": cache["good_t"], "rows": g["claude_runs"]}),
+            "unit_jobs": g["unit_jobs"],
             "jobs": {"observed_at": now, "running": mine(jobs["running_jobs"], "running"), "running_why": jobs["running_why"],
                      "queued": mine(jobs["pending_jobs"], "pending"), "queued_why": jobs["pending_why"]}}
 
@@ -364,6 +368,24 @@ def collect_steve_games(cache, now, jobs):
             out["claude_runs"] = sorted((claude_run(line) for line in services.splitlines()
                                          if line.split() and line.split()[0].startswith("rm-detached-")), key=lambda r: r["unit"])
     out.setdefault("claude_runs", None)
+
+    def unit_jobs_block():
+        d = json.loads(read("unit_jobs_json"))
+        if not isinstance(d, dict):
+            raise Unmeasured("broken unit_jobs_json: expected an object")
+        if d.get("unknown"):
+            msg = str(d["unknown"])
+            return {"unknown": msg if "could not look" in msg.lower() else "could not look: %s" % msg}
+        rows = d.get("rows")
+        if not isinstance(rows, list):
+            raise Unmeasured("broken unit_jobs_json: missing rows")
+        return {"observed_at": cache["good_t"], "rows": rows}
+
+    uj, uj_why = guarded(unit_jobs_block)
+    if uj is not None:
+        out["unit_jobs"] = uj
+    else:
+        out["unit_jobs"] = {"unknown": uj_why if "could not look" in uj_why.lower() else "could not look: %s" % uj_why}
     return out
 
 
