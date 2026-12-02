@@ -1,0 +1,29 @@
+{
+  "judge_model": "gpt-6.2-sol (Codex independent art judge)",
+  "brief": "design/RimMandrake/art_judge_brief.md@8315aa26db4",
+  "subject": "RM_Aveluthia__north_pack_refit",
+  "verdicts": [
+    {
+      "picture_sha256": "e99f6e76c07d2753b118a23bc384ea8b32aeea3566bcd97481f3e159a1601857",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": [
+        "Compared with the shipped gear, the refit lowers the crate and brings its top closer to the bedroll’s height. Both bags sit against the flanks, leaving the back ridge, tail, and hind feet readable in the owner-kept rear silhouette.",
+        "At 171 px/cell beside the vanilla human, the leather flaps, rolled bedding, and rope-lashed crate read as distinct materials. At 32 px/cell, the two warm-brown packs remain distinct against the dark body, and the body remains distinct against the ground.",
+        "The isolated north overlay shows no visible backdrop, ground shadow, or halo in the supplied comparison. The panel supports a visual check of the cutout."
+      ]
+    }
+  ],
+  "constraints": [
+    "B1",
+    "B1a",
+    "B2",
+    "C1",
+    "C2",
+    "D1",
+    "D4",
+    "E1",
+    "E3"
+  ],
+  "input_recheck": "The first inspection asked for the def drawSize, footprint and kind. The sole recheck received them."
+}
