@@ -5,14 +5,3 @@
 #
 # The owner's crystallize run from the Work Desktop holds CLAUDE.md, the lessons and the skills tonight.
 
-# Control store migration Step 8 (account-plan, RIMMANDRAKE_MOVE_ACCOUNT_PLAN_INTO_STORE_ACCT_STAYS_UNDO_TESTED, job b51da2b6):
-src/RimMandrake/rimflow/control_settings.py
-src/RimMandrake/rimflow/selftest_control_settings.py
-src/RimMandrake/Utils/account_plan.py
-src/RimMandrake/Utils/selftest_account_plan.py
-src/RimMandrake/Utils/account_plan_mutants.py
-src/RimMandrake/Utils/account_plan_sweep.py
-src/RimMandrake/Utils/selftest_codex_advice.py
-design/specs/2026-11-29-one-control-store/boundary.md
-acct
-
