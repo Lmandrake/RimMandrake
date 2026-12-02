@@ -1367,3 +1367,10 @@ Outcome: CLEAN
 - what: Read `JawaBenchWait.cs`, `selftest_calm_profile.py`, `selftest_review_tools.py`, and faction relation tools in `JawaBenchWorldTools.cs`. Verified `WaitForGameTicks` tracks wall elapsed time against `deadlineClock` and `SetFactionKind` writes goodwill pairs with notifications. Ran `selftest_order_wait.py` (4/4), `selftest_calm_profile.py` (11/11, all plants red), and `selftest_review_tools.py` (8/8 OK). Marked all four clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_205732FCB3_169CF3_WITH_FRESH_EYES   Tue Dec  1 17:59:34 PST 2026
+- files: src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRunLockCore.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSafetyCore.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSessionHealth.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSituationalTools.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStallDump.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStaticCallArgsCore.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsLifecycle.cs
+- result: CLEAN
+- what: Read all eight bridge files and relevant sections of `JawaBenchTerrainTools.cs`. Verified run-lock read lists, safety policy and partial assembly loads, log lock sharing, epoch-scoped event rings, Toolhelp32 native threads, weak lifecycle identity, and faction-relation read-back. Ran `selftest_run_life_cycle.py` (10/10, plants red), `selftest_canonical_save_guard.py` (8/8), `selftest_static_game_state.py` (168/168), and `selftest_static_call_args_core.py` (48/48). Marked all eight clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
