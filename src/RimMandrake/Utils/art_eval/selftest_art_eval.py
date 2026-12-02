@@ -929,6 +929,27 @@ def run_checks():
     except Exception as e:  # noqa: BLE001 -- the check is that nothing raises
         rf2 = repr(e)
     check("regen_findings skips a non-dict concern", rf2 == {"STYLE_CARTOON", "ALPHA_HALO"}, rf2)
+    # Bare refutation (< min_evidence): gpt_outcome leaves K1 unsettled -> REGEN, so regen_findings must keep it
+    band_b, d_b = P.opus_band(opus_reply(items, findings=[{"code": "F_NORTH_FACE", "confidence": 0.5, "fix": "rear view"}]), items, inv, pol)
+    ks_b = P.concerns_from(d_b)
+    bare_g = {"schema": "rm-art-eval/gpt@v1", "verdict": "strong_accept", "findings": [],
+              "concerns": [{"id": ks_b[0]["id"], "answer": "refuted", "evidence": "fine"}]}
+    out_b, gd_b = P.gpt_outcome(bare_g, ks_b, inv, pol)
+    rf_b = [f["code"] for f in P.regen_findings(d_b, gd_b, bare_g)]
+    check("regen_findings keeps a finding whose GPT refutation failed the evidence bar",
+          out_b == "REGEN" and rf_b == ["F_NORTH_FACE"], (out_b, gd_b, rf_b))
+    # Two findings with the same code: refuting K1 must not drop confirmed K2
+    _, d_dup = P.opus_band(opus_reply(items, findings=[
+        {"code": "F_TOPDOWN", "where": "south", "confidence": 0.5, "fix": "eye-level south"},
+        {"code": "F_TOPDOWN", "where": "north", "confidence": 0.5, "fix": "eye-level north"}]), items, inv, pol)
+    ks_dup = P.concerns_from(d_dup)
+    g_dup = {"schema": "rm-art-eval/gpt@v1", "verdict": "regen", "findings": [],
+             "concerns": [{"id": ks_dup[0]["id"], "answer": "refuted", "evidence": "south view is eye-level from the front"},
+                          {"id": ks_dup[1]["id"], "answer": "confirmed", "evidence": "north view looks straight down from above"}]}
+    _, gd_dup = P.gpt_outcome(g_dup, ks_dup, inv, pol)
+    rf_dup = [f.get("where") for f in P.regen_findings(d_dup, gd_dup, g_dup)]
+    check("regen_findings refutes per concern id so a refuted sibling does not drop a confirmed same-code finding",
+          rf_dup == ["north"], rf_dup)
     fail_code = next(i["code"] for i in items if i["id"] == "NORTH_REAR")
     pol_hi = json.loads(json.dumps(pol)); pol_hi["codes"][fail_code]["polish_below_confidence"] = 0.95
     band, d2 = P.opus_band(opus_reply(items, fail=("NORTH_REAR",)), items, inv, pol_hi)
