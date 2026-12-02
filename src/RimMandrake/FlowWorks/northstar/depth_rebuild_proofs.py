@@ -51,6 +51,32 @@ def kv(txt):
     return out
 
 
+def _fnum(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return None if f != f else f
+
+
+def fall_ratio_verdict(f2, f7, m2, m7, dead7):
+    """P7_fall_7m_takes_3_5x -> (status, ratio). Distinguishes unread (None -> UNMEASURED) from measured zero fall damage
+    (0.0 -> FAIL)."""
+    if f2 is None or f7 is None or m2 is None or m7 is None or m2 <= 0 or m7 <= 0:
+        return "UNMEASURED", None
+    if f2 <= 0 or f7 <= 0:
+        return "FAIL", (0.0 if f2 > 0 else None)
+    ratio = (f7 / m7) / (f2 / m2)
+    return ("PASS" if abs(ratio - 3.5) < 0.05 and not dead7 else "FAIL"), ratio
+
+
+def one_surface_verdict(nb, worst):
+    """P5_4774_square_one_surface -> status. nb == 0 is a measured zero (FAIL), never UNMEASURED."""
+    if nb is None or worst is None:
+        return "UNMEASURED"
+    return "PASS" if nb == 1 and worst <= 0.01 else "FAIL"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out", nargs="?", default=None)
@@ -92,13 +118,13 @@ def main():
 
     def fset(t, f, v):
         r = B.call("jawa/mod_settings_field", typeName=t, action="set", field=f, value=str(v)) or {"success": False}
-        if r.get("success") is False:
+        if r.get("success") is not True:
             could_not.append("set %s refused" % f)
         return r
 
     def dig(c, n, fill=-1):
         r = B.call("jawa/flowworks_excavation_drive", x=c[0], z=c[1], deepenLevels=n, setBodyWaterM=(fill) * 0.5) or {}
-        if r.get("success") is False:
+        if r.get("success") is not True:
             could_not.append("dig %s refused" % (c,))
         return r
 
@@ -123,7 +149,12 @@ def main():
     def where(pid):
         r = B.call("jawa/pawn_get", pawn=pid) or {}
         if not r.get("pawns"):
-            return (None, None), {"dead": True, "why": str(r.get("message"))[:120]}   # pawn_get finds no spawned pawn: dead/gone
+            # pawn_get returns success=False with a message ("No pawn matching ...") when the pawn is dead/gone; an empty
+            # or error reply without a message is a bridge/transport refusal, never a death verdict.
+            if r.get("success") is False and r.get("message") and not r.get("error"):
+                return (None, None), {"dead": True, "why": str(r.get("message"))[:120]}
+            could_not.append("pawn_get %s unread" % pid)
+            return (None, None), {"dead": None, "unread": True, "why": str(r.get("error") or r.get("message") or r)[:120]}
         p = r["pawns"][0]
         q = p.get("position") or {}
         return (q.get("x"), q.get("z")), p
@@ -156,6 +187,8 @@ def main():
     before = {("fw", f): fget(S_FW, f) for f in FW_FIELDS}
     before.update({("sw", f): fget(S_SW, f) for f in SW_FIELDS})
     res["settings_before"] = {"%s.%s" % k: v for k, v in before.items()}
+    storyteller_prior = None
+    storyteller_changed = False
     save()
     try:
         if not ok:
@@ -163,7 +196,13 @@ def main():
             return 2
         B.call("jawa/kill_hostiles")
         B.call("jawa/quiet_site", action="apply", clearThreats=True, proximityLetters=True)   # hives, dormant spawners, monolith
+        ds_list = B.call("jawa/debug_settings", action="list") or {}
+        for fld in ds_list.get("fields") or []:
+            if fld.get("name") == "enableStoryteller" and isinstance(fld.get("value"), bool):
+                storyteller_prior = fld["value"]
+                break
         B.call("jawa/debug_settings", action="set", field="enableStoryteller", value=False)   # restored in finally
+        storyteller_changed = True
         # ------------------------------------------------------------------ swim
         if "swim" in only:
             ox, oz = 120, 120
@@ -184,8 +223,9 @@ def main():
                 o1 = order(c1, mid, 900)
                 s1 = sc(SWIM, "ProofSwim", "%d,%d" % mid)
                 k1 = kv(s1)
+                w1 = _fnum(k1.get("water"))
                 st = "PASS" if pos(o1) == mid and k1.get("deepCell") == "True" and k1.get("headUp") == "True" \
-                    and float(k1.get("water", 0)) >= 2.9 else "FAIL"
+                    and w1 is not None and w1 >= 2.9 else "FAIL"
                 row("SWIM_dug_reservoir_3m_reached", st, {"order": {k: o1.get(k) for k in ("end", "ticksElapsed", "canReach", "note")}, "swim": s1})
                 far = (lake[0] + 11, mid[1])
                 o2 = order(c1, far, 1200)
@@ -367,9 +407,8 @@ def main():
                                  "depth": r1.get("depth"), "readout": sc(NSP, "ProofReadout", "%d,%d" % c)}
                 f2, f7 = (falls["2m"]["fall"] or [None])[0], (falls["7m"]["fall"] or [None])[0]
                 m2, m7 = falls["2m"]["mass"], falls["7m"]["mass"]
-                ratio = ((f7 / m7) / (f2 / m2)) if f2 and f7 and m2 and m7 else None
-                row("P7_fall_7m_takes_3_5x", "PASS" if ratio and abs(ratio - 3.5) < 0.05 and not falls["7m"]["dead"] else
-                    ("UNMEASURED" if ratio is None else "FAIL"), {"ratio": ratio, "falls": falls})
+                st_fall, ratio = fall_ratio_verdict(f2, f7, m2, m7, falls["7m"]["dead"])
+                row("P7_fall_7m_takes_3_5x", st_fall, {"ratio": ratio, "falls": falls})
                 # sheer 1.5 m pocket holds a prisoner
                 po = (ox + 14, oz + 2)
                 for i in range(3):
@@ -412,8 +451,8 @@ def main():
                 at2 = B.call("jawa/attack_target_probe", pawn=sa, maxDist=30) or {}
                 t1 = json.dumps(at1, default=str)
                 t2 = json.dumps(at2, default=str)
-                allowed = bool(en) and picked(at1) == en.replace("Thing_", "")
-                row("P7_shoot_across_2m_trench_allowed", "PASS" if allowed else ("UNMEASURED" if not (sh and en and at1) else "FAIL"),
+                allowed = bool(en) and at1.get("success") is True and picked(at1) == en.replace("Thing_", "")
+                row("P7_shoot_across_2m_trench_allowed", "PASS" if allowed else ("UNMEASURED" if not (sh and en and at1.get("success") is True) else "FAIL"),
                     {"shooter": sh, "target": en, "probe": t1[:700]})
                 # the control first: the same probe must pick across the 2 m trench, and this one must have answered
                 row("P7_shoot_between_7m_pits_refused", "UNMEASURED" if not (allowed and sa and eb and at2.get("success") is True)
@@ -454,7 +493,7 @@ def main():
                     nb, worst = (int(head[1]), float(head[3])) if head[0] == "OK" and head[2] == "worst" else (None, None)
                 except (IndexError, ValueError):
                     nb, worst = None, None
-                row("P5_4774_square_one_surface", "UNMEASURED" if not nb else ("PASS" if nb == 1 and worst <= 0.01 else "FAIL"),
+                row("P5_4774_square_one_surface", one_surface_verdict(nb, worst),
                     {"bodies": nb, "worstGapM": worst, "levelSurface": ls})
         # ------------------------------------------------------------------ p13 (reeds through a drain/refill cycle)
         if "p13" in only:
@@ -477,7 +516,10 @@ def main():
                 def alive(cells):
                     x0 = min(c[0] for c in cells); z0 = cells[0][1]
                     r = B.call("jawa/list_things", defName="Plant_Reeds", rect="%d,%d,%d,1" % (x0, z0, len(cells))) or {}
-                    return len(r.get("things") or [])
+                    if r.get("success") is not True or not isinstance(r.get("things"), list):
+                        could_not.append("list_things Plant_Reeds refused")
+                        return None
+                    return len(r["things"])
 
                 n0 = {k: alive(v) for k, v in runs.items()}
                 for nm, cells in runs.items():
@@ -500,10 +542,13 @@ def main():
                     B.ticks(min(left, 2500))
                     left -= 2500
                 n3 = {k: alive(v) for k, v in runs.items()}
-                row("P13_reeds_survive_drain_refill", "PASS" if n0["cycle"] == 6 and n3["cycle"] == 6 else "FAIL",
+                st_p13 = "UNMEASURED" if n0["cycle"] != 6 or n3["cycle"] is None else ("PASS" if n3["cycle"] == 6 else "FAIL")
+                row("P13_reeds_survive_drain_refill", st_p13,
                     {"graceHours": grace, "start": n0, "after600dry": n1, "dryReadout": terr_dry, "afterRefill": n2,
                      "afterGracePlus1h": n3, "ticksAfterRefill": 70 + g_ticks})
-                row("P13_reeds_control_left_dry_die", "PASS" if n3["control"] < n0["control"] else "INFO",
+                st_ctrl = "UNMEASURED" if n0["control"] is None or n3["control"] is None else (
+                    "PASS" if n3["control"] < n0["control"] else "INFO")
+                row("P13_reeds_control_left_dry_die", st_ctrl,
                     {"start": n0["control"], "afterGracePlus1h": n3["control"]})
                 row("P13_fish_rows", "UNMEASURED", {"why": "not read here: the fish roll and catch rows are live_session.py B4 "
                                                              "(B4_reservoir_fish_rolled, jawa/fishing + map_zones)"})
@@ -511,19 +556,30 @@ def main():
             row("SWEEP_colonists_return_as_colonists", "UNMEASURED", {"why": "needs a map with river current: the proof is "
                                                                          "river_scenes_walk.py go R3, not this script"})
     finally:
-        for (t, f), v in before.items():
-            if v is not None:
-                fset(S_FW if t == "fw" else S_SW, f, v)
-        B.call("jawa/debug_settings", action="set", field="enableStoryteller", value=True)
+        try:
+            for (t, f), v in before.items():
+                if v is not None:
+                    fset(S_FW if t == "fw" else S_SW, f, v)
+        except Exception as ex:  # noqa: BLE001
+            res["settings_restore_error"] = "RAISED %r" % ex
+        if storyteller_changed:
+            try:
+                B.call("jawa/debug_settings", action="set", field="enableStoryteller",
+                       value=True if storyteller_prior is None else storyteller_prior)
+            except Exception as ex:  # noqa: BLE001
+                res["storyteller_restore_error"] = "RAISED %r" % ex
         try:
             sc(SWIMW, "Reapply")
         except Exception:  # noqa: BLE001
             pass
-        res["settings_restored"] = {"fw." + f: fget(S_FW, f) for f in FW_FIELDS}
-        res["settings_restored"].update({"sw." + f: fget(S_SW, f) for f in SW_FIELDS})
+        try:
+            res["settings_restored"] = {"fw." + f: fget(S_FW, f) for f in FW_FIELDS}
+            res["settings_restored"].update({"sw." + f: fget(S_SW, f) for f in SW_FIELDS})
+        except Exception as ex:  # noqa: BLE001
+            res["settings_readback_error"] = "RAISED %r" % ex
         save()
         print("result ->", out)
-    return 0
+    return V.rows_exit(rows)
 
 
 if __name__ == "__main__":
