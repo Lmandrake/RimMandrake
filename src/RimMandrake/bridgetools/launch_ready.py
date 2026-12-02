@@ -152,6 +152,7 @@ def _run(env, pol, kill_existing, log, r):
 
     # 3. launch once, find exactly one new process
     t0 = env.now()
+    cutoff = t0 + pol["launch_to_process_s"]
     r["launched_at"] = t0
     env.launch()
     step("launched")
@@ -159,12 +160,14 @@ def _run(env, pol, kill_existing, log, r):
     while proc is None:
         observed = _observe_processes(env)
         new = _new_processes(observed or [], t0)
+        if new and all(p["start"] > cutoff for p in new):
+            return _no_process(env, pol, t0, r, done, step)
         if len(new) > 1:
             return done("DUPLICATE_PROCESS", "pids %s" % [p["pid"] for p in new])
         if new:
             proc = new[0]
             break
-        if env.now() - t0 > pol["launch_to_process_s"]:
+        if env.now() > cutoff:
             if observed is None or any(p["start"] is None for p in observed):
                 return done("LAUNCHER_ERROR", "could not identify the newly launched process")
             return _no_process(env, pol, t0, r, done, step)

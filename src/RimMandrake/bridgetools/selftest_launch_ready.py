@@ -120,6 +120,17 @@ def main():
     good.append(case("no game ever -> no late kill, receipt says how long it watched",
                      run(spawn_at=None, token_at=None)[1].get("late_pids_killed") == []
                      and run(spawn_at=None, token_at=None)[1].get("late_watch_s") == 40))
+    cutoff_policy = dict(POL, launch_to_process_s=30)
+    f = Fake(spawn_at=31.0, token_at=33.0)
+    r = L.run(f, cutoff_policy, log=lambda *a: None)
+    good.append(case("game first seen after the cutoff started late and is killed by pid",
+                     r["verdict"] == "LAUNCH_NO_PROCESS" and f.killed == [4242]
+                     and r.get("late_pids_killed") == [4242], (r["verdict"], f.killed)))
+    f = Fake(spawn_at=30.0, token_at=33.0)
+    r = L.run(f, cutoff_policy, log=lambda *a: None)
+    good.append(case("game starting at the cutoff is eligible for READY",
+                     r["verdict"] == "READY" and not f.killed, (r["verdict"], f.killed)))
+
     f, r = run(spawn_at=70.0, token_at=None)
     good.append(case("game arriving after the window -> killed by pid, verdict stays LAUNCH_NO_PROCESS",
                      r["verdict"] == "LAUNCH_NO_PROCESS" and f.killed == [4242] and r["late_pids_killed"] == [4242]
