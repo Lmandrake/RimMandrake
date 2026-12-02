@@ -48,3 +48,4 @@
 {"claim_id": "gw-0591e42e0432", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_REDRAW_NEEBRAY_NORTH_TOO_SMALL_TO_STRETCH", "time": "2026-12-02T23:47:18Z"}
 {"claim_id": "gw-5b5db5d765b5", "event": "take", "machine": "MT-515497", "ticket": "OPS_VV_MATRIX_REPAIR_VAHX", "time": "2026-12-02T23:48:44Z"}
 {"claim_id": "gw-6595269e2b87", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_824A12E448_BLIND", "time": "2026-12-02T23:50:12Z"}
+{"claim_id": "gw-0591e42e0432", "event": "end", "machine": "MT-515497", "outcome": "left", "reason": "slot could not finish: slot sync failed: git reset: error: You do not have a valid HEAD.\nfatal: Could not reset index file to revision 'origin/main'.", "sha": null, "ticket": "RIMMANDRAKE_REDRAW_NEEBRAY_NORTH_TOO_SMALL_TO_STRETCH", "time": "2026-12-02T23:52:18Z"}
