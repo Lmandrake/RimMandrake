@@ -120,14 +120,17 @@ def main():
         # and a record written before outside probes were kept (it cannot vouch for them)
         store = suite_evidence.Store(root, root / ".state")
         rec = store.load("src/selftest_reads_data.py")
-        gone = str(root.parent / f"gone-{os.getpid()}")
-        store.save(dict(rec, test="src/x_vanish.py", outside={gone: True}))
-        ok, why = store.unchanged("src/x_vanish.py")
-        eq((ok, "vanished outside the repo" in why), (False, True), f"run 2c: an outside path that existed vanishing -> re-run ({why})")
-        old = {k: v for k, v in rec.items() if k != "outside"}
-        store.save(dict(old, test="src/x_predates.py"))
-        ok, why = store.unchanged("src/x_predates.py")
-        eq((ok, "predates" in why), (False, True), f"run 2c: a record without outside probes cannot vouch -> re-run ({why})")
+        if rec is None:
+            eq(False, True, "run 2c: expected a recorded PASS for src/selftest_reads_data.py")
+        else:
+            gone = str(root.parent / f"gone-{os.getpid()}")
+            store.save(dict(rec, test="src/x_vanish.py", outside={gone: True}))
+            ok, why = store.unchanged("src/x_vanish.py")
+            eq((ok, "vanished outside the repo" in why), (False, True), f"run 2c: an outside path that existed vanishing -> re-run ({why})")
+            old = {k: v for k, v in rec.items() if k != "outside"}
+            store.save(dict(old, test="src/x_predates.py"))
+            ok, why = store.unchanged("src/x_predates.py")
+            eq((ok, "predates" in why), (False, True), f"run 2c: a record without outside probes cannot vouch -> re-run ({why})")
 
         # symlinked allowed outside roots (e.g. macOS Homebrew sys.prefix -> Cellar, /tmp -> /private/tmp, or a symlinked venv)
         sym_real = root / ".sym_real"
@@ -174,11 +177,16 @@ def main():
                                    "import sys, time; sys.path.insert(0, %r)\nimport run_selftests as r\n"
                                    "with r.suite_lock():\n    print('held', flush=True); time.sleep(4)" % str(HERE)],
                                   env=env, stdout=subprocess.PIPE, text=True)
-        holder.stdout.readline()
-        t0 = time.monotonic()
-        p, st = run(root, "--tier", "deployed")
-        waited = time.monotonic() - t0
-        holder.wait(timeout=30)
+        try:
+            holder.stdout.readline()
+            t0 = time.monotonic()
+            p, st = run(root, "--tier", "deployed")
+            waited = time.monotonic() - t0
+            holder.wait(timeout=30)
+        finally:
+            if holder.poll() is None:
+                holder.kill()
+                holder.wait(timeout=10)
         eq("WAITING for the selftest suite lock" in p.stderr and f"pid {holder.pid}" in p.stderr, True,
            "a second suite prints that it is waiting, and on whom")
         eq(waited >= 2.5 and p.returncode == 0, True, "...and runs once the holder lets go")
@@ -191,6 +199,11 @@ def main():
         except OSError:
             pass
         shutil.rmtree(root.parent / f"game-{os.getpid()}", ignore_errors=True)
+        if SCRATCH == HERE.parents[2] / ".scratch":
+            try:
+                SCRATCH.rmdir()
+            except OSError:
+                pass
     if FAILS:
         print(f"FAIL selftest_run_selftests_evidence.py: {len(FAILS)} check(s)")
         return 1
