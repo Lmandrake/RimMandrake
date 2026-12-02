@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Wrapper for the C# selftest of the RM_Property fabric
-(PROPERTY_FABRIC_BUILD_1: src/RimMandrake/Property/Source/).
+(PROPERTY_FABRIC_BUILD_1: src/RimMandrake/RimProperty/Source/).
 
 `selftest_*.py` is the established convention for fast, offline, pre-commit
 tests (see selftest_validate_patch.py for the canonical example and why the
@@ -8,7 +8,7 @@ convention exists). The pieces this covers - ClaimDecay's pure decay math,
 ClaimantRef's equality contract, and ClaimEngine's own private
 strength/specificity/recency claim-resolution order - are C#, not Python.
 The actual test lives in a small standalone net472 console app -
-Property/Source/SelfTest/ (see that project's own .csproj/Program.cs
+RimProperty/Source/SelfTest/ (see that project's own .csproj/Program.cs
 headers for exactly what compiles the REAL production source in directly
 vs. what had to be extracted, and why PropertyEngine/ClaimEngine.
 ResolveClaim's own PUBLIC surface has nothing left to test offline - every
@@ -25,11 +25,15 @@ D-drive-style path before invoking it.
 from __future__ import annotations
 
 import os
-from selftest_winstage import windows_project_path
-from winbuild import run_interop_captured  # noqa: E402  (WSL lost-launch retry)
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from selftest_winstage import windows_project_path  # noqa: E402
+import winbuild  # noqa: E402
+from winbuild import run_interop_captured  # noqa: E402  (WSL lost-launch retry)
+
 # Utils -> RimMandrake -> src -> repo root.
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 CSPROJ = os.path.join(
@@ -37,27 +41,14 @@ CSPROJ = os.path.join(
     "RimMandrakeProperty.SelfTest.csproj",
 )
 
-DOTNET_CANDIDATES = [
-    "/mnt/c/Users/Mandrake/.dotnet/dotnet.exe",
-    "/mnt/c/Program Files/dotnet/dotnet.exe",
-]
-
 
 def _find_dotnet():
-    for c in DOTNET_CANDIDATES:
-        if os.path.isfile(c):
-            return c
-    return None
-
-
-def _to_windows_path(posix_path):
-    """/mnt/d/Luke/... -> D:\\Luke\\... . dotnet.exe cannot resolve /mnt/*."""
-    p = os.path.abspath(posix_path)
-    if p.startswith("/mnt/") and len(p) > 6 and p[6] == "/":
-        drive = p[5].upper()
-        rest = p[7:].replace("/", "\\")
-        return "%s:\\%s" % (drive, rest)
-    return p.replace("/", "\\")
+    try:
+        return winbuild.dotnet_exe()
+    except SystemExit:
+        if os.environ.get("WINBUILD_DOTNET", "").strip():
+            raise
+        return None
 
 
 def main():
@@ -68,11 +59,11 @@ def main():
     dotnet = _find_dotnet()
     if dotnet is None:
         sys.exit(
-            "dotnet.exe not found at any of %r — this selftest needs the "
-            "user-local Windows-side .NET SDK (see CLAUDE.md's C# build "
-            "toolchain note); UNMEASURED, not a pass or a fail" % DOTNET_CANDIDATES)
+            "dotnet.exe not found (set WINBUILD_DOTNET=/mnt/c/.../dotnet.exe) — this selftest needs the "
+            "Windows-side .NET SDK (see CLAUDE.md's C# build "
+            "toolchain note); UNMEASURED, not a pass or a fail")
 
-    win_csproj = windows_project_path(CSPROJ)
+    win_csproj = windows_project_path(CSPROJ, whole_src=False)
     cmd = [dotnet, "run", "--project", win_csproj, "-c", "Release"]
     result = run_interop_captured(cmd, capture_output=True, text=True)
     print(result.stdout, end="")
