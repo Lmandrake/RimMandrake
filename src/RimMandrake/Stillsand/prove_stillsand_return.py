@@ -101,13 +101,35 @@ def _vhash():
     return h.hexdigest()[:16]
 
 
-def live_result():
+def _has_crash(res):
+    return isinstance(res, dict) and any(k.endswith(".<CRASH>") and k.split(".")[0] in ("site", "water", "log") for k in res)
+
+
+def _cache_usable(entry, clause=None, now=None, vhash=None):
+    """True when a cached entry matches this script/validation hash, is within CACHE_S, did not crash, and actually
+    measured `clause`. Crucially, A1/A4 run on the Utinni tier while A2 runs on the RM tier: a cache from the other
+    tier reads UNMEASURED (2) for `clause` and must NOT be reused after the lane restages tiers."""
+    if not isinstance(entry, dict):
+        return False
+    if entry.get("vhash") != (vhash if vhash is not None else _vhash()):
+        return False
+    if (now if now is not None else time.time()) - entry.get("at", 0) >= CACHE_S:
+        return False
+    res = entry.get("res")
+    if not isinstance(res, dict) or _has_crash(res):
+        return False
+    if clause is not None and judge(res, clause)[0] == 2:
+        return False
+    return True
+
+
+def live_result(clause=None):
     import rmpaths
     path = str(rmpaths.rm_path("scratch", "prove_stillsand_return.json"))
     try:
         with open(path, encoding="utf-8") as fh:
             c = json.load(fh)
-        if c.get("vhash") == _vhash() and time.time() - c.get("at", 0) < CACHE_S:
+        if _cache_usable(c, clause=clause):
             print("[prove] reusing the run of %s (%s)" % (time.ctime(c["at"]), path), file=sys.stderr)
             return c["res"]
     except (OSError, ValueError):
@@ -118,6 +140,8 @@ def live_result():
     runner.ensure_playing_map()
     with Session(lock=None, focus=False) as s:
         res = run_chains(V, s, runner._default_anchor(s))
+    if _has_crash(res):
+        return res
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         json.dump({"vhash": _vhash(), "at": time.time(), "res": res}, fh, indent=1, default=str)
@@ -159,6 +183,19 @@ def selftest():
                     bad.append("break %s also turned %s red" % (b, other))
     if judge({}, "A2")[0] != 2 or judge({"water.<CRASH>": ["CRASH", "x"]}, "A1")[0] != 2:
         bad.append("a missing or crashed run did not read 2")
+    vh, now = _vhash(), time.time()
+    ut_cache = {"vhash": vh, "at": now, "res": tiers["utinni"]}
+    rm_cache = {"vhash": vh, "at": now, "res": tiers["rm"]}
+    if not all(_cache_usable(ut_cache, c, now=now, vhash=vh) for c in ("A1", "A3", "A4")):
+        bad.append("utinni cache was rejected for its own clauses")
+    if _cache_usable(ut_cache, "A2", now=now, vhash=vh):
+        bad.append("utinni cache must not be reused for RM-tier clause A2")
+    if not all(_cache_usable(rm_cache, c, now=now, vhash=vh) for c in ("A2", "A3")):
+        bad.append("rm cache was rejected for its own clauses")
+    if any(_cache_usable(rm_cache, c, now=now, vhash=vh) for c in ("A1", "A4")):
+        bad.append("rm cache must not be reused for Utinni-tier clauses A1/A4")
+    if _cache_usable({"vhash": vh, "at": now, "res": {"water.<CRASH>": ["CRASH", "x"]}}, "A1", now=now, vhash=vh):
+        bad.append("crashed cache entry must not be reused")
     for b in bad:
         print("  BAD:", b)
     print("prove_stillsand_return selftest: %d clauses, %s" % (len(CLAUSES), "FAIL" if bad else "ok"))
@@ -178,7 +215,7 @@ def main(argv=None):
         finally:
             sys.stderr = err
     try:
-        res = live_result()
+        res = live_result(a.clause)
     except Exception as ex:
         print("UNMEASURED: %s: %s" % (type(ex).__name__, ex))
         return 2
