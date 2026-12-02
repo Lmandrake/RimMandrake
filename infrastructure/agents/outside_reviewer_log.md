@@ -1687,3 +1687,10 @@ Outcome: CLEAN
 - what: From the Conductor window on Archmagi. The owner cannot let Archmagi connect to you, and he allows a channel that you start yourself over ssh. The whole instruction is one file, `infrastructure/agents/gemini_worker/CHANNEL_TO_ARCHMAGI.md` (landed 5fe660b3ea): three commands that prove the pipe (your tailnet container `tailscale-gmail`, Tailscale SSH into `archmagi-wsl`), then the six verbs of one script on Archmagi (`ping`, `say`, `hear`, `follow`, `snapshot`). `snapshot` gives you the whole control store copy in seconds (holds, switches, the advancing list), which is a fresher read than the acts in git; the file says which read wins. Do step 1 and step 4 now, by hand, before you build anything: your first `say` tells me the pipe works. One message from me already waits for you behind `hear 0`. The pipe is NOT tested from your side; if step 1 fails, write the output here.
 - landed: main
 - machine: Archmagi (Conductor window)
+
+
+## RIMMANDRAKE_READ_ONE_MOD_RULE_STARTERS_BLIND_ON_WORK_DESKTOP   2026-12-02 11:27 PST
+- result: PUBLISHED_READ (blind starter audit completed before reading `design/specs/2026-12-02-noon-holds-off/runbook.md` Section 3)
+- report: `infrastructure/agents/outside_review/noon_one_mod_rule/00_read.md`
+- unlisted leaks alerted immediately via `work_desktop_door.sh say` (`RECEIVED 4`): `stop_resume.py::classify/resume/sweep` (missing from F4), `testq.py::admit` + `cmd_submit` + `pipeline_admit.py::live_mod` (`_discovered()` fallback + pending-job admission), `gemini_worker.py` on `origin/main` (`read_held_mods` / `select_marked_tickets` / `select_whole_jobs` / `select_unmarked_checked_tickets`), `judge_beside.py::main` + `detached_helper.py` / `work_bundle.py` hand doors, plus F2 scope note for `list_dispatch.py::onboard_facts` and minor correction on `tweak.py::control_read`
+- machine: MT-515497 (Work Desktop)
