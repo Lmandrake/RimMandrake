@@ -4,7 +4,7 @@
 A compaction summary keeps his words verbatim but almost never their date (10 of 316 quotes,
 design/RimMandrake/compaction_retention_test_2026-10-26.md), so a resumed seat stamps an old
 ruling with today's date. The ledger already holds the date: every `--owner-said` / `--by-card`
-event lands in infrastructure/state/ledger/events/OWNER.jsonl with its `ts`. This prints them.
+event lands in infrastructure/state/ledger/events/OWNER.jsonl (pre-shard history in events.jsonl) with its `ts`. This prints them.
 
     python3 src/RimMandrake/rimflow/owner_rulings.py                  # last 40, oldest first
     python3 src/RimMandrake/rimflow/owner_rulings.py --grep kelp      # regex over words + item
@@ -37,10 +37,20 @@ def norm(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _ledger_paths(events_dir):
+    paths = sorted(glob.glob(os.path.join(events_dir, "*.jsonl")))
+    abs_dir = os.path.abspath(events_dir)
+    if os.path.basename(abs_dir) == "events":
+        frozen = os.path.join(os.path.dirname(abs_dir), "events.jsonl")
+        if os.path.isfile(frozen):
+            paths = [frozen] + paths
+    return paths
+
+
 def rulings(events_dir=EVENTS):
-    """Every dated owner ruling across all shards, first date per distinct words, oldest first."""
+    """Every dated owner ruling across the frozen events.jsonl and all shards, first date per distinct words, oldest first."""
     seen = {}
-    for path in sorted(glob.glob(os.path.join(events_dir, "*.jsonl"))):
+    for path in _ledger_paths(events_dir):
         with open(path, encoding="utf-8", errors="replace") as f:
             for line in f:
                 line = line.strip()

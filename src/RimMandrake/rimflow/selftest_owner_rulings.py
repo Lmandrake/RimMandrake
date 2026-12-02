@@ -63,10 +63,28 @@ with tempfile.TemporaryDirectory() as d:
     rc, out = run(["--events", d, "--grep", "KELP", "--last", "0"])
     check(len(out) == 1, f"synthetic: --grep over id: {out}")
 
+    # frozen pre-shard events.jsonl beside events/ is read too, keeping the earliest date
+    ev_dir = os.path.join(d, "events")
+    os.makedirs(ev_dir)
+    with open(os.path.join(d, "events.jsonl"), "w") as f:
+        f.write(json.dumps({"id": "FROZEN_1", "ownerSaid": "Jungle wasps boil out of hives.", "ts": "2026-09-23T06:02:21Z"}) + "\n")
+        f.write(json.dumps({"id": "SHARED_OLD", "ownerSaid": "Same words across both.", "ts": "2026-09-20T01:00:00Z"}) + "\n")
+    with open(os.path.join(ev_dir, "OWNER.jsonl"), "w") as f:
+        f.write(json.dumps({"id": "SHARED_NEW", "ownerSaid": "Same words across both.", "ts": "2026-10-20T01:00:00Z"}) + "\n")
+    frows = orl.rulings(ev_dir)
+    by_id = {r["id"]: r for r in frows}
+    check("FROZEN_1" in by_id and by_id["FROZEN_1"]["ts"].startswith("2026-09-23"),
+          f"synthetic: frozen events.jsonl ruling missing: {frows}")
+    check("SHARED_OLD" in by_id and "SHARED_NEW" not in by_id,
+          f"synthetic: earliest date across events.jsonl and shards must win: {frows}")
+
 # 2. the real ledger: sanity probe that the instrument sees a ruling we know exists
 rc, out = run(["--grep", "What should happen to FOUNDRY.*Retire it", "--kind", "card", "--since", "2026-11-02", "--last", "0"])
 check(rc == 0 and any(o.startswith("2026-11-0") for o in out),
       "real ledger: the FOUNDRY 'Retire it' card ruling (2026-11-02) was not found dated")
+rc, out = run(["--item", "GREENTIDE_WASP_SWARM_1", "--last", "0"])
+check(rc == 0 and any(o.startswith("2026-09-23") for o in out),
+      "real ledger: frozen events.jsonl ruling GREENTIDE_WASP_SWARM_1 (2026-09-23) was not found dated")
 allrows = orl.rulings()
 check(len(allrows) > 100, f"real ledger: only {len(allrows)} dated rulings seen; instrument blind?")
 
