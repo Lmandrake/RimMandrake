@@ -39,6 +39,8 @@ and the reclaim swapped the tick's own pages (up to 165 MB). A launch's `cli.py 
   scope with it, as the service's own cgroup did.
 - **outside-a-service-runs-plain.** A caller that is in no user service, or a machine with no systemd-run, runs the
   command as given.
+- **darwin-without-cgroups-runs-plain.** macOS has no Linux service cgroup. Linux still reports a missing or
+  unreadable cgroup file as an error.
 - **scope-refused-runs-plain.** When systemd-run cannot start the scope, the command still runs once, in place; a
   command that ran and failed is never run twice.
 - **clone-and-landing-children-use-it.** `take_clone` (a sync and a new clone), `land_spend` and the tick's clone sync

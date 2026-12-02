@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "acceptance"))
@@ -404,10 +405,24 @@ def t_tick_peak_reading_rewrites_its_holds_file_only_while_it_holds():
         else:
             os.environ["RM_OPS_WATCH_DIR"] = keep
 
+def t_darwin_without_cgroups_runs_plain():
+    with patch.object(sys, "platform", "darwin"), patch("builtins.open", side_effect=FileNotFoundError):
+        ok("darwin-without-cgroups-runs-plain", OC.my_service() is None)
+    with patch.object(sys, "platform", "linux"), patch("builtins.open", side_effect=FileNotFoundError):
+        try:
+            OC.my_service()
+        except FileNotFoundError:
+            refused = True
+        else:
+            refused = False
+        ok("darwin-without-cgroups-runs-plain: missing Linux proc still raises", refused)
+
+
 def main():
     t_child_leaves_the_service_cgroup()
     t_child_dies_with_its_service()
     t_outside_a_service_runs_plain()
+    t_darwin_without_cgroups_runs_plain()
     t_scope_refused_runs_plain()
     t_clone_and_landing_children_use_it()
     t_history_reads_and_the_filing_use_it()

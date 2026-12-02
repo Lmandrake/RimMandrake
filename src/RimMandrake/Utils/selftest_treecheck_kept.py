@@ -22,6 +22,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -461,6 +462,30 @@ def t_a_killed_publish_leaves_no_random_tree():
           "tree or its lock")
 
 
+def t_darwin_ends_only_its_own_check_groups():
+    rows = "101 100 101\n102 100 101\n103 99 103\n"
+    with patch.object(P.sys, "platform", "darwin"), patch.object(P.os.path, "isdir", return_value=False), \
+            patch.object(P.os, "getpid", return_value=100), patch.object(P.os, "killpg") as kill, \
+            patch.object(P.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, rows, "")) as ps:
+        P._kill_own_sessions()
+        check(ps.call_count == 1 and kill.call_count == 1 and kill.call_args.args == (101, 9),
+              "darwin-ends-only-its-own-check-groups: only the direct child that leads a group is killed")
+    with patch.object(P.sys, "platform", "linux"), patch.object(P.os.path, "isdir", return_value=False), \
+            patch.object(P.os, "listdir", side_effect=FileNotFoundError), patch.object(P.subprocess, "run") as ps:
+        try:
+            P._kill_own_sessions()
+        except FileNotFoundError:
+            pass
+        check(not ps.called, "darwin-ends-only-its-own-check-groups: Linux never uses the ps fallback")
+    with patch.object(P.sys, "platform", "darwin"), \
+            patch.object(P.subprocess, "run", side_effect=OSError("ps is unavailable")):
+        try:
+            P._on_term(signal.SIGTERM, None)
+        except SystemExit as exc:
+            check(exc.code == 128 + signal.SIGTERM,
+                  "darwin-ends-only-its-own-check-groups: SIGTERM unwinds when ps is unavailable")
+
+
 def t_one_kept_tree_serves_every_clone_of_the_machine():
     x, a, b = repo("share-x")
     root = machine("share", n=1)
@@ -641,7 +666,7 @@ def main():
              t_a_tree_that_cannot_be_made_exact_is_made_fresh, t_a_second_user_makes_its_own_tree,
              t_a_rev_other_than_head_is_checked_out, t_a_clone_back_from_the_pool_gets_no_wrong_tree,
              t_a_check_tree_keeps_no_tree_of_its_own, t_a_red_re_run_of_the_commit_takes_the_checks_own_tree,
-             t_a_killed_publish_leaves_no_random_tree,
+             t_a_killed_publish_leaves_no_random_tree, t_darwin_ends_only_its_own_check_groups,
              t_one_kept_tree_serves_every_clone_of_the_machine, t_a_clone_keeps_no_kept_tree_of_its_own,
              t_a_repo_outside_rm_root_keeps_its_tree_in_its_own_git_dir]
     for t in tests:

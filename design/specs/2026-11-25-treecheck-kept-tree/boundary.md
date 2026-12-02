@@ -114,6 +114,8 @@ refused a fifth run at its disk floor.
 - **a-killed-publish-leaves-no-random-tree.** A publish ended by SIGTERM (`timeout N ./publish`, a unit stop) runs its
   clean-up: the random-named tree it made is removed. The random-named trees left by older code are still removed by
   the stale sweep after `CHECKTREE_STALE_S`, and the sweep never removes the kept tree or its lock.
+- **darwin-ends-only-its-own-check-groups.** On macOS, SIGTERM uses `ps` to find and kill direct children that lead
+  process groups. Linux continues to read `/proc`. An unreadable process table on macOS still allows tree cleanup.
 - **one-kept-tree-serves-every-clone-of-the-machine.** A kept tree that served clone X is reused for clone Y: it is
   exactly Y's commit with the refs of a fresh clone of Y, it rewrites only the files that differ, it borrows Y's
   objects and names Y as its origin. After X is removed, and with the tree's HEAD on a commit only X held, Y still

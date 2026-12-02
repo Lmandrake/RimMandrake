@@ -2095,6 +2095,24 @@ def _kill_own_sessions():
     """SIGKILL every process group this process started as its own session (progress_guard runs each check so), so a
     check does not live on, writing into the kept tree, after its publish ended."""
     me = os.getpid()
+    if sys.platform == "darwin":
+        try:
+            r = subprocess.run(["ps", "-axo", "pid=,ppid=,pgid="], capture_output=True, text=True,
+                               stdin=subprocess.DEVNULL, timeout=GIT_TIMEOUT_S)
+        except (OSError, subprocess.TimeoutExpired):
+            return  # Let the caller unwind the checkout even if the process table is unreadable.
+        if r.returncode:
+            return
+        for ln in r.stdout.splitlines():
+            parts = ln.split()
+            if len(parts) == 3 and parts[0].isdigit() and parts[1].isdigit() and parts[2].isdigit():
+                pid, ppid, pgid = int(parts[0]), int(parts[1]), int(parts[2])
+                if ppid == me and pgid == pid:
+                    try:
+                        os.killpg(pid, 9)
+                    except OSError:
+                        pass
+        return
     for d in os.listdir("/proc"):
         if not d.isdigit():
             continue

@@ -187,6 +187,7 @@ def fake_ctx(now, users=()):
     ctx.now = now
     ctx.live = type("L", (), {"blind": [], "taken": time.time(), "users": lambda self, p: [p] if p in users else []})()
     ctx.borrows = type("B", (), {"hold": [], "taken": time.time(), "of": lambda self, p: []})()
+    ctx.mounted = lambda p: []
     return ctx
 
 
