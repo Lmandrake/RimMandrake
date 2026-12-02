@@ -13215,3 +13215,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_MATURATION_MOD_PAUSED_FYEB_TQUY","text":"ops_watch: cleared at 2026-12-02T11:04:35Z (maturation.paused now 0)","ts":"2026-12-02T11:04:51Z","tsn":1796209491205699844}
 {"seat":"RUNNER","event":"live","id":"OPS_VV_MATRIX_REPAIR_VAHX","result":"broken","detail":"Ops alarm VV_MATRIX_RED: AUTHORED suite through the probe is not clean: ['PipePole_P3_span_length_cap_follows_the_slider', 'PipePole_P3_span_is_not_walkable_and","ts":"2026-12-02T11:28:03Z","tsn":1796210883298891674}
 {"seat":"RUNNER","event":"raise","id":"OPS_VV_MATRIX_REPAIR_VAHX","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-02T11:28:12Z","tsn":1796210892794348840}
+{"seat":"RUNNER","event":"live","id":"LIVE_RESTORE_RM_POOL_ROOM","result":"kept","detail":"sweep: running again","ts":"2026-12-02T11:33:24Z","tsn":1796211204570284896}
