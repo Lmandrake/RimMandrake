@@ -1705,6 +1705,65 @@ def t_fault_stop_and_undo_crossed():
     check(n + ": no act follows the withdrawn request", d["do"] == "normal" and not d.get("pending"), d)
 
 
+def t_fault_met_request_never_refires():
+    """RIMMANDRAKE_CLOSE_SWITCH_REQUEST_ONCE_MET_OLD_ONE_REFIRED (2026-12-02 12:11:08 PM PST): a switch request to A
+    while A is already live (no switch logged) must be closed and superseded by a newer request to B, so moving to B
+    never refires the old request to A."""
+    n = "fault_met_request_never_refires"
+    t0, t1 = NOW, NOW + 600
+    rows = {"steven": R(90, 150, now=t0), "system": R(80, 160, now=t0), "lukas": R(60, 150, now=t0)}
+    # 1. Raw plan with old request to A (already live, no switch logged) + newer request to B (including 1h --now expiry)
+    p = copy.deepcopy(OPEN)
+    p["requests"] = [
+        {"to": "steven", "at": AP.iso(t0), "ends": AP.iso(t0 + 24 * 3600), "now": False, "why": "old"},
+        {"to": "system", "at": AP.iso(t1), "ends": AP.iso(t1 + 3600), "now": True, "why": "new"},
+    ]
+    d1 = AP.decide(p, F("steven", rows, now=t1 + 60, switches=[]))
+    check(n + ": pass 1 switches to B (system)", d1["do"] == "switch" and d1["to"] == "system", d1)
+    log_ab = [{"op": "use", "changed": True, "from": "steven", "to": "system", "ts": AP.iso(t1 + 60)}]
+    d2 = AP.decide(p, F("system", rows, now=t1 + 360, switches=log_ab))
+    check(n + ": pass 2 on B does not switch back to A", d2["do"] == "normal" and not d2.get("pending"), d2)
+    d3 = AP.decide(p, F("system", rows, now=t1 + 2 * 3600, switches=[]))
+    check(n + ": after B's 1h request expires, A's older 24h request still never refires",
+          d3["do"] == "normal" and not d3.get("pending"), d3)
+    # 2. CLI `./acct switch B` ends any older standing request in the plan
+    fresh(OPEN, F("steven", rows, now=t0))
+    os.environ["RM_ACCOUNT_PLAN_NOW"] = repr(t0)
+    try:
+        acct("switch", "steven", "--why", "old")
+        os.environ["RM_ACCOUNT_PLAN_NOW"] = repr(t1)
+        acct("switch", "system", "--why", "new")
+    finally:
+        os.environ["RM_ACCOUNT_PLAN_NOW"] = repr(NOW)
+    p2 = on_disk()
+    check(n + ": a newer CLI switch request ends each older active request",
+          p2["requests"][0]["ends"] == AP.iso(t1) and [q["to"] for q in AP.active(p2["requests"], t1)] == ["system"],
+          p2["requests"])
+    d4 = AP.decide(p2, F("system", rows, now=t1 + 360, switches=[]))
+    check(n + ": after CLI superseding switch, pass 2 on B stays normal", d4["do"] == "normal" and not d4.get("pending"), d4)
+    # 3. Single request met because A is already live (no second request): closed on pass AND by switch-from log
+    p_one = copy.deepcopy(OPEN)
+    p_one["requests"] = [{"to": "steven", "at": AP.iso(t0), "ends": AP.iso(t0 + 24 * 3600), "now": False, "why": "already live"}]
+    d5 = AP.decide(p_one, F("system", rows, now=t1 + 360, switches=log_ab, hand=True))
+    check(n + ": single met request does not refire after switching away from A in the log",
+          d5["do"] == "normal" and not d5.get("pending"), d5)
+    fresh(p_one, F("steven", rows, now=t0))
+    m = fake("steven", runs=[])
+    try:
+        m.t = t0 + 60
+        m.go(rows)
+        st = ACT.load_state()
+        check(n + ": pass seeing A already live records the met request closed",
+              m.acts() == [] and bool(st.get("closed_requests")), (m.acts(), st))
+        (TMP / "live.txt").write_text("system")
+        m.t = t0 + 360
+        m.go(rows)
+        check(n + ": after moving away with no switch log entry, the closed met request never refires",
+              m.acts() == [], m.acts())
+    finally:
+        m.close()
+
+
 # ------------------------------------------------------------------ the gate, the machines, the readers' door
 def NT(state="soft", age_s=60, **kw):
     n = {"state": state, "since": AP.iso(NOW - 600), "at": AP.iso(NOW - age_s), "account": "lukas", "why": "planted",
@@ -2719,6 +2778,7 @@ def main():
               t_fault_stale_marker_kept_a_refilled_account_out, t_fault_forecast_disagreed_with_the_pick,
               t_fault_preference_switch_drained_at_eighteen_percent, t_fault_plan_change_needed_edit_publish_pull,
               t_fault_hand_hold_six_seconds_before_a_pass, t_fault_stop_and_undo_crossed,
+              t_fault_met_request_never_refires,
               t_can_use_is_the_one_answer_for_a_new_run, t_a_carried_run_goes_until_the_line,
               t_each_machine_on_the_account_gets_its_decision, t_a_machine_at_its_end_is_switched_when_its_runs_end,
               t_a_machine_at_its_end_orders_its_runs_to_save, t_a_machine_at_its_end_stops_a_run_that_does_not_end,
