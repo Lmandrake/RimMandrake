@@ -13,6 +13,7 @@ import os
 import shutil
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -115,7 +116,8 @@ def t_a_road_back_only_refusal_launches_the_holder():
           "exit refused only by road_back_items, one open item that needs deploy, ledger ready, nothing live: one "
           "holder launch on the open road-back items", row)
     root = make("whole", BASE)      # the same from the stage record and the ledger, through build_facts
-    f = M.build_facts(root, MOD)
+    with patch.object(M.time, "time", return_value=NOW):
+        f = M.build_facts(root, MOD)
     rb = f.get("road_back_hold") or {}
     check([x["id"] for x in rb.get("open") or []] == [RENAME] and sorted(x["id"] for x in rb.get("stage6") or [])
           == sorted([LIVE, HUNT]) and not rb.get("unread"),
