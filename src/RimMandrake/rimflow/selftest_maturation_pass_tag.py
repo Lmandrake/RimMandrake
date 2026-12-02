@@ -224,9 +224,67 @@ def t_no_commit_outside_its_own_root(tmp):
           "a plain folder (no git) is untagged, step land", r2.get("untagged"))
 
 
+def t_owner_pass_from_every_stage(tmp):
+    words = "The fixture version passes."
+    for stage in M.WORDS[:-1]:
+        work, _ = fixture(tmp, "owner_" + stage)
+        rec = M.load(work, MOD)
+        rec["stage"] = stage
+        M.write_text(work, MOD, M.RECORD, M.dump(rec))
+        M.write_text(work, MOD, "version/locked_bars.json", json.dumps({"ids": ["fixture_bar"]}))
+        M.write_text(work, MOD, "version/test_table.json", json.dumps({
+            "version": VER, "bars": [{"id": "fixture_bar", "decides": ["check_live"]}],
+            "tests": {"check_live": {"kind": "live", "stage": 6}}}))
+        args = ["python3", os.path.join(HERE, "maturation.py"), "--root", work, "owner-pass", MOD]
+        if stage == "offline_build":
+            ledger = os.path.join(work, "infrastructure/state/ledger/events")
+            os.makedirs(ledger)
+            with open(os.path.join(ledger, "OWNER.jsonl"), "w") as f:
+                f.write(json.dumps({"seat": "OWNER", "event": "note", "tsn": 1, "ownerSaid": words}) + "\n")
+            args += ["--owner-event", "OWNER:1"]
+        else:
+            args += ["--owner-said", words]
+        result = subprocess.run(args, capture_output=True, text=True)
+        check(result.returncode == 0 and M.load(work, MOD)["stage"] == "passed"
+              and remote_tag(work) == git(work, "rev-parse", "origin/main"),
+              "owner_pass_from_every_stage: " + stage, (result.stdout + result.stderr).strip()[-500:])
+        if result.returncode == 0:
+            with open(pass_file(work)) as f:
+                data = json.load(f)
+            check(data["owner_said"]["words"] == words and "check_live" in data["unchecked"]["checks"]
+                  and "fixture_bar" in data["unchecked"]["bars_without_certificate"],
+                  "pass note names the check and bar with missing evidence: " + stage, data["unchecked"])
+
+
+def t_owner_pass_week_replay(tmp):
+    # The 3 walk_build, 3 order, 2 owner_said and 1 exit_met rows in the Fable audit's advance family.
+    cases = [
+        ("11-25T03:03:18Z", "Pyrelands", "0.1.0", "his_walk", "owner_said"),
+        ("11-25T03:04:57Z", "Pyrelands", "0.1.0", "his_walk", "walk_build"),
+        ("11-25T03:05:41Z", "Pyrelands", "0.1.0", "his_walk", "walk_build"),
+        ("11-25T19:07:34Z", "FlowWorks", "0.1.0", "in_game", "exit_met"),
+        ("11-26T04:20:35Z", "FlowWorks", "0.1.0", "offline_build", "order"),
+        ("11-26T17:34:41Z", "ExplosiveKnockback", "0.2.0", "his_walk", "owner_said"),
+        ("11-30T02:02:00Z", "Pyrelands", "0.2.0", "pre_human", "order"),
+        ("11-30T02:03:14Z", "Pyrelands", "0.2.0", "his_walk", "walk_build"),
+        ("12-02T00:08:35Z", "GimmeSomeSlack", "0.3.0", "offline_build", "order"),
+    ]
+    for number, (when, mod, version, stage, clause) in enumerate(cases):
+        work, _ = fixture(tmp, "replay_%s" % number)
+        os.rename(M.mod_dir(work, MOD), M.mod_dir(work, mod))
+        rec = M.load(work, mod)
+        rec.update(mod=mod, stage=stage, version=version)
+        M.write_text(work, mod, M.RECORD, M.dump(rec))
+        # Keep the refusal's version and stage. The authority is a fixture quote, not a new historical event.
+        r = M.record_owner_pass(work, mod, words="Fixture owner: this version passes.")
+        check(r.get("ok") and (r.get("tag") or {}).get("pushed") and M.load(work, mod)["stage"] == "passed",
+              "owner_pass_week_replay: %s %s %s %s" % (when, mod, version, clause), r.get("untagged"))
+
+
 def main():
     tests = [t_pass_lands_and_tags, t_untagged_pass_is_loud, t_tag_taken_refuses_before_write,
-             t_retry_tags_the_recorded_commit, t_no_commit_outside_its_own_root]
+             t_retry_tags_the_recorded_commit, t_no_commit_outside_its_own_root, t_owner_pass_from_every_stage,
+             t_owner_pass_week_replay]
     saved_env = {k: os.environ.get(k) for k in GIT_ENV}
     os.environ.update(GIT_ENV)
     tmp = tempfile.mkdtemp(prefix="pass_tag_selftest_")

@@ -82,6 +82,8 @@ with tempfile.TemporaryDirectory() as tmp:
 # takes his words (--owner-said, --said, a HIS_WORDS metavar) must offer --per-ruling beside it, and a refusal that
 # demands his words must name the route. EXEMPT is the only way out, each with the reason it is not a gate.
 EXEMPT = {
+    "src/RimMandrake/rimflow/maturation.py": "owner-pass records his pass at his walk, one of his five acts. "
+                                            "The Conductor can cite or transcribe it.",
     "src/RimMandrake/Utils/look_notes.py": "`pin --said` records his pass at his walk, one of his five acts "
                                            "(CLAUDE.md §Only five acts stay his); the Conductor cannot give that pass",
     "src/RimMandrake/rimflow/red_dispatch.py": "builder_start only excludes OWNER start events from a builder count; it grants nothing",

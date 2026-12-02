@@ -1453,8 +1453,15 @@ def advance(root, mod, to, by, why, steward=None, conductor=None, owner=None, wa
         return res
     if not res["ok"]:
         return res
+    return _write_advance(root, mod, to, by, why, res, steward, conductor, owner, waits_on, game_only,
+                          first_files, confirmed_extra)
+
+
+def _write_advance(root, mod, to, by, why, res, steward=None, conductor=None, owner=None, waits_on=None,
+                   game_only=None, first_files=None, confirmed_extra=None, owner_pass=None):
     rec = load(root, mod)
-    cur, t = rec["stage"], now_ts()
+    cur, t = (rec or {}).get("stage"), now_ts()
+    rec = rec or {}
     if (cur, rec.get("version"), len(rec.get("moves") or [])) != res["revision"]:
         # another move landed between the evaluation and this write: what was checked is not what would be moved
         res["ok"], res["moved_meanwhile"] = False, "the record is %s now, not the %s evaluated" % (
@@ -1523,7 +1530,12 @@ def advance(root, mod, to, by, why, steward=None, conductor=None, owner=None, wa
         entry.append("- Record: `%s`." % RECORD)
         jtext = jtext.rstrip("\n") + "\n\n" + "\n".join(entry) + "\n"
     first = None
-    if cur == "his_walk" and to == "passed":
+    if owner_pass:
+        prp, pr = pass_record(root, mod, rec, owner, owner_pass["commit"], t, owner_pass["build"])
+        pr.update(owner_said=owner_pass["authority"], unchecked=owner_pass["unchecked"])
+        first = {prp: dump(pr)}
+        res["pass_record"] = rel(mod, prp)
+    elif cur == "his_walk" and to == "passed":
         # RIMMANDRAKE_BIND_STAGE_EVIDENCE_TO_ONE_BUILD: the pass record goes in the same lock, written BEFORE the stage
         # record (a stage that reads passed always has its record) and only where no file stands yet
         wid = res.get("walk_identity")
@@ -1544,14 +1556,15 @@ def advance(root, mod, to, by, why, steward=None, conductor=None, owner=None, wa
             if part:
                 new_files.update(part)
         commit_move(root, mod, rec, jtext, first=new_files if new_files else None, expect=res["revision"])
-    except MovedMeanwhile as e:
+    except (MovedMeanwhile, FileExistsError) as e:
         res["ok"], res["moved_meanwhile"] = False, str(e)
         return res
     ledger_stage_move(root, mod, cur, to, by, move=len(rec["moves"]), at=move["at"])
     if first:
         # the pass is made and stays made; landing and tagging it can only add res["tag"] or res["untagged"]
         res.update(tag_pass(root, mod, rec.get("version"), paths=pass_paths(root, mod, list(first),
-                                                                             jtext is not None)))
+                                                                             jtext is not None),
+                            slender=bool(owner_pass)))
     return res
 
 
@@ -5170,6 +5183,98 @@ def pass_record(root, mod, rec, owner, sha, t, wid):
         "build": {k: v for k, v in wid.items() if k not in ("why",)}}
 
 
+def pass_evidence(root, mod, rec, wid):
+    """Read missing evidence on the walked build without launching checks."""
+    tt, err = read_json(root, mod, "version/test_table.json")
+    tests = (tt or {}).get("tests") or {}
+    bars, bars_err = locked_bars(root, mod)
+    bars = set(bars or ()) | {b["id"] for b in (tt or {}).get("bars") or [] if b.get("id")}
+    notes = list(wid.get("why") or [])
+    if err or bars_err:
+        notes.extend(w for w in (err, bars_err) if w)
+    checks = {k for k, t in tests.items() if t.get("kind") != "look"}
+    checks.update(k for b in (tt or {}).get("bars") or [] for k in b.get("decides") or []
+                  if (tests.get(k) or {}).get("kind") != "look")
+    ran, certified = set(), set()
+    old = wid.get("mod_sha")
+    if old and SHA_RE.fullmatch(old):
+        try:
+            live = {k: t for k, t in tests.items() if str(t.get("kind", "")).startswith("live")}
+            rows = BM.carried_rows(root, mod)
+            related = BM.RR.relate(root, mod, live, rows, new=old, compare_mod_lists=True)
+            ran.update(k for k, row in rows.items() if k in live and k in related["untouched"]
+                       and not LK.spoiled(row) and str(row.get("verdict", "")).upper() in ("PASS", "FAIL")
+                       and (row.get("mod_sha") != old or all(not wid.get(f) or wid[f] == row.get(f)
+                                                              for f in WALK_FIELDS[1:])))
+            # Offline stamps hash their inputs in the current tree. Credit them only on matching mod files.
+            if _g(root, "diff", "--quiet", old, "--", BM.RR.mod_root(mod)).returncode == 0:
+                for k, t in tests.items():
+                    if t.get("kind") != "offline":
+                        continue
+                    build = JC.test_build(root, t)
+                    stamp = JC.effective_stamp(root, mod, k, t, build)
+                    if build and stamp.get("ran") and stamp.get("build") == build and (
+                            stamp.get("command") in (None, t.get("command"))):
+                        ran.add(k)
+                cv = certificate(root, mod)
+                refused = {r["bar"] for r in cv["rows"] if r["status"] == "REFUSED"}
+                if "*" not in refused:
+                    certified = {r["bar"] for r in cv["rows"]
+                                 if r["clause"] == "ran_on_this_build" and r["status"] == "PASS"} - refused
+                notes.extend(cv.get("did_not_run") or [])
+        except (OSError, ValueError, subprocess.SubprocessError) as e:
+            notes.append("check evidence could not be read: %s" % e)
+    return {"checks": sorted(checks - ran), "bars_without_certificate": sorted(bars - certified), "notes": notes}
+
+
+def record_owner_pass(root, mod, *, words=None, event=None, by="BENCH"):
+    """Record his pass without consulting stage order or requesting machine evidence."""
+    rec = load(root, mod)
+    if not rec or not _semver(rec.get("version")):
+        return {"ok": False, "why": "%s has no versioned stage record" % mod}
+    ev = None
+    if event:
+        ev, reason = owner_event(root, event)
+        if ev is None:
+            return {"ok": False, "why": reason}
+        words = ev.get("ownerSaid") or ev.get("byCard")
+    if not words or not words.strip() or PASS_REFUSED.search(words):
+        return {"ok": False, "why": "supply his words passing this version or their OWNER event"}
+    prp = "%s/%s.json" % (PASS_RECORD_DIR, rec["version"])
+    if rec["stage"] == "passed":
+        # A retry uses the existing record and completes any interrupted publish or tag.
+        saved, _ = read_json(root, mod, prp)
+        if not saved:
+            return {"ok": False, "why": "%s is already passed but its pass record could not be read" % mod}
+        paths = None
+        if not _not_own_repo(root) and _g(root, "status", "--porcelain", "--", rel(mod, prp)).stdout:
+            paths = pass_paths(root, mod, [prp], read_text(root, mod, "journal.md") is not None)
+        return dict(tag_pass(root, mod, rec["version"], paths=paths, slender=True), ok=True)
+    n = max(1, len(ingame_openings(rec)))
+    wid = {"visit": n, "visit_record": rel(mod, "%s/visit_%d" % (INGAME_DIR, n)), "why": []}
+    reading = WALK_READING % (rec.get("pre_human_arrivals") or 0)
+    if read_text(root, mod, reading) is not None:
+        wid = walk_reading_identity(root, mod, rec, {}, wid)
+    elif rec["stage"] == "his_walk":
+        wid = walk_identity(root, mod, rec)
+        if wid["why"]:
+            # Without a saved walk reading the last visit's source cannot identify the build he actually walked.
+            wid.pop("mod_sha", None)
+    if not wid.get("mod_sha"):
+        wid["why"].append("the recorded walk does not identify its source build")
+    try:
+        gaps = pass_evidence(root, mod, rec, wid)
+    except Exception as e:  # an unreadable evidence record is a pass note
+        gaps = {"checks": [], "bars_without_certificate": [], "notes": ["evidence could not be read: %s" % e]}
+    rev = _g(root, "rev-parse", "HEAD")
+    res = {"ok": True, "from": rec["stage"], "to": "passed", "verdict": {"passed": []},
+           "revision": (rec["stage"], rec["version"], len(rec.get("moves") or []))}
+    return _write_advance(root, mod, "passed", by, "His pass of this version", res, owner=event or words,
+                          waits_on="his next scope decision", confirmed_extra={"pass_note": rel(mod, prp)},
+                          owner_pass={"commit": rev.stdout.strip(), "build": wid, "unchecked": gaps,
+                                      "authority": {"event": event, "tsn": str(ev["tsn"]) if ev else "", "words": words}})
+
+
 # ---- the pass tag (owner, 2026-11-20: "Make sure we TAG each finished version of a mod so we can easily come precisely
 # back to it, please. This should become policy."; item RIMMANDRAKE_TAG_EACH_PASSED_MOD_VERSION_PIPELINE_DOES_IT).
 # Boundary: design/specs/2026-11-20-maturation-pass-tag/boundary.md. The pass is written once and never replaced, so a
@@ -5227,7 +5332,7 @@ def _remote_tag(root, name):
     return (r.stdout.split()[0] if r.stdout.strip() else None), None
 
 
-def tag_pass(root, mod, version, paths=None):
+def tag_pass(root, mod, version, paths=None, *, slender=False):
     """Land (when paths are given) and tag one passed version: the annotated tag mod/<Mod>/v<version> on the commit
     that records the pass, pushed to origin and read back with ls-remote. -> {"tag": {name, commit, pushed}} (with
     "already": True when origin had it), or {"untagged": {name, step, why, retry}}, step land/tag/push/verify."""
@@ -5244,12 +5349,15 @@ def tag_pass(root, mod, version, paths=None):
         pub = os.path.join(root, "publish")
         if not os.access(pub, os.X_OK):
             return fail("land", "no executable publish at %s" % pub)
-        add = _g(root, "add", "--", *paths)       # a new pass record must be known to git before publish
-        if add.returncode:
-            return fail("land", "git add: %s" % (add.stderr or "").strip())
         try:
-            r = subprocess.run([pub, "-m", "%s %s PASSED: pass record, stage record and journal (maturation.py)"
-                                % (mod, version)] + list(paths), cwd=root, capture_output=True, text=True, timeout=21600)  # budget: class=publish
+            fetched = _g(root, "fetch", "-q", "origin", "main")
+            if fetched.returncode:
+                return fail("land", "git fetch: %s" % fetched.stderr.strip())
+            subject = "%s %s PASSED: pass record, stage record and journal (maturation.py)" % (mod, version)
+            if slender:
+                subject = "slender: record " + subject
+            r = subprocess.run([pub, "-m", subject] + list(paths), cwd=root, capture_output=True, text=True,
+                               timeout=21600)  # budget: class=publish
         except (OSError, subprocess.TimeoutExpired) as e:
             return fail("land", "publish: %r" % (e,))
         m = re.search(r"^PUBLISHED ([0-9a-f]{7,40})", r.stdout or "", re.M)
@@ -7292,6 +7400,12 @@ def build_parser():
         if c == "next":     # tuning tripwire T1; inside a detached run both default to the run's own diff and item
             p.add_argument("--diff-file", help="a unified diff to read for the tuning tripwire")
             p.add_argument("--item", help="the item whose number-only diffs are counted")
+    op = sub.add_parser("owner-pass", help="record his pass of the current version from any stage")
+    op.add_argument("mod")
+    op.add_argument("--by", default="BENCH")
+    authority = op.add_mutually_exclusive_group(required=True)
+    authority.add_argument("--owner-said", help="his pass in his own words")
+    authority.add_argument("--owner-event", help="OWNER:<tsn> on the OWNER ledger")
     tp = sub.add_parser("tag-pass", help="tag a passed version again: mod/<Mod>/v<version> on the commit that "
                                          "records its pass, pushed (the retry of a PASSED BUT NOT TAGGED)")
     tp.add_argument("mod")
@@ -7513,6 +7627,15 @@ def main(argv=None):
         print("  " + nx["tick"]["line"])
         print(nx["next"])
         return 0
+    if o.cmd == "owner-pass":
+        result = record_owner_pass(root, o.mod, words=o.owner_said, event=o.owner_event, by=o.by)
+        if not result["ok"]:
+            print("PASS COULD NOT BE RECORDED: %s" % (result.get("why") or result.get("moved_meanwhile")))
+            return 1
+        if result.get("pass_record"):
+            print("PASSED %s: %s" % (o.mod, result["pass_record"]))
+        print(tag_line(result))
+        return 5 if result.get("untagged") else 0
     if o.cmd == "tag-pass":
         ver = o.version
         if not ver:
