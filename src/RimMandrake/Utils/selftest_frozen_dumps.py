@@ -43,8 +43,8 @@ def case(name, fn):
 
 
 def with_registry(lines):
-    """Point refresh.registry() at a throwaway file under the repo."""
-    d = tempfile.mkdtemp(prefix=".frozen_", dir=os.path.dirname(os.path.dirname(HERE)))
+    """Point refresh.registry() at a throwaway file inside the test tempdir."""
+    d = tempfile.mkdtemp(prefix=".frozen_")
     path = os.path.join(d, "REGISTRY.jsonl")
     open(path, "w", encoding="utf-8").write("".join(lines))
     refresh._registry_path = lambda: path
@@ -306,8 +306,10 @@ def t_the_derived_db_is_outside_the_freeze():
 # ---------------------------------------------------------------------------
 
 def _capture(captured="2026-09-01T00:00:00Z", mods=("a.one", "b.two")):
-    """A throwaway DefDump holding only what freeze() reads."""
+    """A throwaway DefDump holding manifest.json + defs/ so dump_fingerprint() computes a real hash."""
     d = tempfile.mkdtemp(prefix=".capture_")
+    os.makedirs(os.path.join(d, "defs"))
+    open(os.path.join(d, "defs", "ThingDef.json"), "w", encoding="utf-8").write("{}")
     json.dump({"capturedUtc": captured, "gameVersion": "1.6.9999 rev1",
                "modCount": len(mods),
                "mods": [{"loadOrder": i + 1, "name": m, "packageId": m,
@@ -391,13 +393,19 @@ def t_the_sha_it_writes_is_reproducible():
     claim about an artifact, and a claim nobody can recompute can only be
     believed."""
     reg = with_registry([entry(capturedUtc="2026-08-21T08:20:20Z")])
-    cap = _capture()
-    e, _ = refresh.freeze(cap, by="")
-    again = (refresh.dump_fingerprint(cap) or {}).get("hash") or "see manifest.json"
-    assert e["modlist_sha"] == again, (
-        "the sha in the entry (%s) is not what dump_fingerprint recomputes (%s)"
-        % (e["modlist_sha"], again))
-    shutil.rmtree(reg, ignore_errors=True)
+    try:
+        cap = _capture()
+        e, _ = refresh.freeze(cap, by="")
+        fp = refresh.dump_fingerprint(cap)
+        assert fp and fp.get("hash"), "fixture capture did not fingerprint: %r" % (fp,)
+        again = fp["hash"]
+        assert e["modlist_sha"] != "see manifest.json", (
+            "freeze fell back to placeholder instead of computing a sha")
+        assert e["modlist_sha"] == again, (
+            "the sha in the entry (%s) is not what dump_fingerprint recomputes (%s)"
+            % (e["modlist_sha"], again))
+    finally:
+        shutil.rmtree(reg, ignore_errors=True)
 
 
 def t_refreezing_the_same_capture_is_refused():
@@ -483,11 +491,19 @@ def t_no_registry_entry_carries_an_unreproducible_sha():
     if not os.path.exists(real):
         return
     rows = [json.loads(l) for l in open(real, encoding="utf-8") if l.strip()]
+    # Every entry must still carry SOMETHING checkable rather than a blank.
+    for i, e in enumerate(rows, 1):
+        assert e.get("modlist_sha"), (
+            "REGISTRY.jsonl line %d has no modlist_sha at all" % i)
     official = [e for e in rows if e.get("kind") == "official"]
     if not official:
         return
     active = official[-1]
     import game_paths as gp
+    if not os.path.isdir(gp.DUMP_ROOT):
+        print("      UNMEASURED on this host: no DefDump tree at %s (recompute check skipped)"
+              % gp.DUMP_ROOT)
+        return
     cap_id = active.get("capture")
     cap_path = os.path.join(gp.DUMP_ROOT, "captures", cap_id) if cap_id else gp.DUMP_ROOT
     known = {(refresh.dump_fingerprint(cap_path) or {}).get("hash"), "see manifest.json"}
@@ -498,10 +514,6 @@ def t_no_registry_entry_carries_an_unreproducible_sha():
         "machine produces (recomputable: %s). This is the design target — a claim "
         "about it that cannot be recomputed can only be believed."
         % (active.get("id"), sha, sorted(known)))
-    # Every entry must still carry SOMETHING checkable rather than a blank.
-    for i, e in enumerate(rows, 1):
-        assert e.get("modlist_sha"), (
-            "REGISTRY.jsonl line %d has no modlist_sha at all" % i)
 
 
 # ---------------------------------------------------------------------------
@@ -727,8 +739,10 @@ if __name__ == "__main__":
     real = refresh._registry_path
     for k, v in sorted(globals().items()):
         if k.startswith("t_"):
-            if k == "t_the_shipped_registry_freezes_the_live_dump":
+            refresh._registry_path = real
+            try:
+                case(k[2:], v)
+            finally:
                 refresh._registry_path = real
-            case(k[2:], v)
     print("\n%d/%d passed" % (len(PASS), len(PASS) + len(FAIL)))
     sys.exit(1 if FAIL else 0)
