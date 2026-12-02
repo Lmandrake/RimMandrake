@@ -900,7 +900,7 @@ def status(fp, steps_failed=False):
     elif needs_load:
         print("  A GAME LOAD IS REQUIRED to refresh the live dump (~23 min).")
         print("  Arm it first:")
-        print("     echo all > \"%s\"" % os.path.join(D_DUMP, "dump_request.txt"))
+        print("     echo all > \"%s\"" % os.path.join(D_DUMP_ROOT, "dump_request.txt"))
         print("  Then load to the main menu; it writes at startup, no world needed.")
         print("  Everything else can be rebuilt now with --offline.")
     elif any(r[2] in ("STALE", "MISSING", "REBUILD") for r in rows):
