@@ -37,6 +37,3 @@ src/RimMandrake/rimflow/whole_jobs.py
 src/RimMandrake/rimflow/work_router.py
 src/RimMandrake/rimflow/selftest_whole_jobs.py
 src/RimMandrake/rimflow/selftest_work_router.py
-# Work Router job RIMMANDRAKE_FIX_CARD_CAPTURE_FIXTURE_ON_STEVEDESKTOP
-src/RimMandrake/rimflow/selftest_report_cards.py
-# End Work Router job RIMMANDRAKE_FIX_CARD_CAPTURE_FIXTURE_ON_STEVEDESKTOP
