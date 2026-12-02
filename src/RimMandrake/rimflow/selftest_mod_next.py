@@ -115,6 +115,16 @@ def t_unreadable_store_is_unmeasured():
               "an unreadable %s is UNMEASURED" % what, r["may_run"])
         check(r["next"].startswith("NEXT (UNMEASURED"), "its NEXT line says UNMEASURED (%s)" % what, r["next"][:100])
 
+    for s, cause in (
+        (src(holds=HOLD, blocked=bad_store, reading=LAUNCHING), "database is locked"),
+        (src(holds=OFF, pause={"error": "pause store unreadable"}, reading=LAUNCHING), "pause store unreadable"),
+        (src(blocked="OFF (all, act ct_000099 at x): repairs first",
+             pause={"error": "pause store unreadable"}, reading=LAUNCHING), "pause store unreadable"),
+    ):
+        r = nf(s)
+        check(r["may_run"]["result"] == "UNMEASURED" and cause in r["may_run"]["why"],
+              "a live hold or off switch does not mask %s" % cause, r["may_run"])
+
 
 def t_stale_or_missing_tick_is_unmeasured():
     for reading, what in ((None, "no reading"), ({"mods": {}}, "a reading with no time"),

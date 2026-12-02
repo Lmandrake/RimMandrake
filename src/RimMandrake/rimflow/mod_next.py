@@ -199,10 +199,8 @@ def _block(mod, stage, src, now):
     except Exception as e:      # noqa: BLE001  could not look is never "not held"
         return UNM, "the owner holds cannot be read (%s: %s): nothing launches on it until they can" % (
             type(e).__name__, e), "UNMEASURED whether it may run"
-    if h:
-        if h.get("unreadable"):
-            return UNM, OH.status(h), "UNMEASURED whether it may run"
-        return ("off", OH.status(h), "OFF") if h.get("control") else ("held", OH.status(h), "HELD BY OWNER")
+    if h and h.get("unreadable"):
+        return UNM, OH.status(h), "UNMEASURED whether it may run"
     spec = {"family": "detached", "unit": "-", "mod": key(mod)}
     if stage and stage != UNM:
         spec["stage"] = stage
@@ -210,14 +208,16 @@ def _block(mod, stage, src, now):
         b = src["blocked"](spec)
     except Exception as e:      # noqa: BLE001
         return UNM, "the control store cannot be read (%s: %s)" % (type(e).__name__, e), "UNMEASURED whether it may run"
-    if b:
-        return ("held", b, "HELD BY OWNER") if b.startswith("HELD BY OWNER") else ("off", b, "OFF")
     try:
         pz = src["pause"](now)
     except Exception as e:      # noqa: BLE001
         pz = {"error": "%s: %s" % (type(e).__name__, e)}
     if pz.get("error"):
         return UNM, "the pause state cannot be read (%s)" % pz["error"], "UNMEASURED whether it may run"
+    if h:
+        return ("off", OH.status(h), "OFF") if h.get("control") else ("held", OH.status(h), "HELD BY OWNER")
+    if b:
+        return ("held", b, "HELD BY OWNER") if b.startswith("HELD BY OWNER") else ("off", b, "OFF")
     import pipeline_pause as PP
     w = PP.reason(pz, key(mod))
     if w:
