@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Selftest for src/RimMandrake/Utils/show.sh.
+
+Uses a stubbed `explorer.exe` (and optional stubbed `wslpath`) in a temp dir
+on PATH so the script's path resolution, percent-decoding, /select handling,
+and non-existent-path refusal can be verified deterministically without
+launching Windows File Explorer.
+"""
+from __future__ import annotations
+
+import os
+import stat
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+SHOW_SH = HERE / "show.sh"
+
+
+def _make_exec(path: Path, body: str) -> None:
+    path.write_text(body, encoding="utf-8")
+    path.chmod(path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+
+
+def _run_show(args: list[str], stub_dir: Path, include_wslpath: bool = True) -> tuple[int, str, str, list[str]]:
+    log = stub_dir / "explorer.log"
+    if log.exists():
+        log.unlink()
+    # Explorer.exe returns 1 on success on Windows; mirror that exact quirk.
+    _make_exec(
+        stub_dir / "explorer.exe",
+        f'#!/usr/bin/env bash\nprintf "%s\\n" "$*" >> "{log}"\nexit 1\n',
+    )
+    wslpath_bin = stub_dir / "wslpath"
+    if include_wslpath:
+        _make_exec(
+            wslpath_bin,
+            '#!/usr/bin/env bash\n'
+            'if [ "$1" = "-w" ]; then\n'
+            '  printf "Z:%s\\n" "$(printf "%s" "$2" | tr "/" "\\\\")"\n'
+            'elif [ "$1" = "-u" ]; then\n'
+            '  p="$2"\n'
+            '  d=$(printf "%s" "${p:0:1}" | tr "[:upper:]" "[:lower:]")\n'
+            '  printf "/mnt/%s/%s\\n" "$d" "$(printf "%s" "${p:3}" | tr "\\\\" "/")"\n'
+            'fi\n',
+        )
+    elif wslpath_bin.exists():
+        wslpath_bin.unlink()
+
+    env = os.environ.copy()
+    env["PATH"] = f"{stub_dir}:{env.get('PATH', '')}"
+    proc = subprocess.run(
+        ["bash", str(SHOW_SH), *args],
+        cwd=str(REPO),
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    invocations = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
+    return proc.returncode, proc.stdout, proc.stderr, invocations
+
+
+def main() -> int:
+    ok = fail = 0
+
+    def check(name: str, cond: bool, detail: str = "") -> None:
+        nonlocal ok, fail
+        if cond:
+            ok += 1
+            print(f"  PASS  {name}")
+        else:
+            fail += 1
+            print(f"  FAIL  {name}  ({detail})")
+
+    with tempfile.TemporaryDirectory() as td:
+        stub = Path(td)
+
+        # 1. Repo-relative file resolves from the real REPO_ROOT and passes /select,<win>
+        rc, out, err, calls = _run_show(["CLAUDE.md"], stub)
+        want_win = "Z:" + str(REPO / "CLAUDE.md").replace("/", "\\")
+        check(
+            "repo-relative file resolves against real REPO_ROOT with /select",
+            rc == 0 and calls == [f"/select,{want_win}"] and f"opened: {want_win}" in out,
+            f"rc={rc} out={out!r} err={err!r} calls={calls!r}",
+        )
+
+        # 2. Repo-relative directory opens directly (no /select,)
+        rc, out, err, calls = _run_show(["design/Jawa"], stub)
+        want_dir = "Z:" + str(REPO / "design/Jawa").replace("/", "\\")
+        check(
+            "repo-relative directory opens without /select",
+            rc == 0 and calls == [want_dir],
+            f"rc={rc} out={out!r} err={err!r} calls={calls!r}",
+        )
+
+        # 3. Missing path is refused by name with exit 2 and never launches explorer.exe
+        rc, out, err, calls = _run_show(["does_not_exist_xyz_999.md"], stub)
+        check(
+            "missing path exits 2 and does not invoke explorer.exe",
+            rc == 2 and "no such path" in err and calls == [],
+            f"rc={rc} err={err!r} calls={calls!r}",
+        )
+
+        # 4. file:/// URL with %20 decodes spaces and resolves
+        spaced = stub / "two words.txt"
+        spaced.write_text("hi\n", encoding="utf-8")
+        url = "file://" + str(spaced).replace(" ", "%20")
+        rc, out, err, calls = _run_show([url], stub)
+        want_sp = "Z:" + str(spaced).replace("/", "\\")
+        check(
+            "file:/// URL with %20 decodes and selects the file",
+            rc == 0 and calls == [f"/select,{want_sp}"],
+            f"rc={rc} err={err!r} calls={calls!r}",
+        )
+
+        # 5. --help exits 0; empty args exits 2
+        rc_h, _, _, calls_h = _run_show(["--help"], stub)
+        rc_e, _, _, calls_e = _run_show([], stub)
+        check(
+            "--help exits 0 and empty args exits 2 without invoking explorer.exe",
+            rc_h == 0 and rc_e == 2 and calls_h == [] and calls_e == [],
+            f"rc_h={rc_h} rc_e={rc_e}",
+        )
+
+        # 6. Manual to_win/to_wsl fallback works without wslpath even on bash 3.2
+        lib_lines = []
+        for line in SHOW_SH.read_text(encoding="utf-8").splitlines():
+            if line.startswith('case "${1:-}"'):
+                break
+            lib_lines.append(line)
+        lib_sh = stub / "show_lib.sh"
+        lib_sh.write_text("\n".join(lib_lines) + "\n", encoding="utf-8")
+        helper = (
+            f'source "{lib_sh}"; '
+            'w1=$(to_wsl "D:\\Luke\\dev\\foo.md"); '
+            'w2=$(to_win "/mnt/d/Luke/dev/foo.md"); '
+            'printf "%s|%s" "$w1" "$w2"'
+        )
+        p_fb = subprocess.run(
+            ["bash", "-c", helper],
+            env={"PATH": "/usr/bin:/bin"},
+            capture_output=True,
+            text=True,
+        )
+        check(
+            "manual to_wsl/to_win fallback works without wslpath or bash 4+",
+            p_fb.returncode == 0 and p_fb.stdout == "/mnt/d/Luke/dev/foo.md|D:\\Luke\\dev\\foo.md",
+            f"rc={p_fb.returncode} out={p_fb.stdout!r} err={p_fb.stderr!r}",
+        )
+
+    print(f"\n  {ok}/{ok + fail} passed")
+    return 1 if fail else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
