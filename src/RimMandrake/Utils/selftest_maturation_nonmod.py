@@ -339,6 +339,13 @@ def t_four_answers_differ():
     assert "Doing now (UNMEASURED)" in t and "Could not look: the run records" in t, t[:600]
     failed = "\n".join(N.markdown(N.safe_section({"items": 5, "causes": {}}, NOW)))
     assert failed.count("FAILED") == 1 and "Doing now" not in failed, failed
+    noevents = stores()
+    noevents["evs"] = None
+    closed = sec(noevents)
+    assert closed["closed"]["count"] == N.UNM, closed["closed"]
+    heading, lines = next((h, lines) for h, lines in N.blocks(closed) if h.startswith("Closed in the last 24 h"))
+    assert heading == "Closed in the last 24 h (UNMEASURED)", heading
+    assert lines == ["UNMEASURED: the ledger's events could not be read."], lines
     nolane = stores()
     nolane["lane"] = None
     nolane["causes"] = {"the Workshop Pipeline tick's reading.json": "FileNotFoundError: gone"}

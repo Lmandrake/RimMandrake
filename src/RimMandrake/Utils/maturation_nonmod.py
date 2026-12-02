@@ -1132,11 +1132,16 @@ def blocks(sec):
                  or ["none (looked: the run records; no run is live on a non-mod item)"])))
     out.append(("Next", sec["next"]))
     c = sec["closed"]
+    if c["count"] == UNM:
+        closed_lines = [UNM + ": the ledger's events could not be read."]
+    else:
+        closed_lines = _capped(c["rows"], lambda x: "%s, %s %s%s" % (
+            x["what"], x["verb"], x["when"], ("; its promise is %s" % x["promise"]) if x.get("promise") else ""))
+        if not closed_lines:
+            closed_lines = ["none (looked: the ledger's close, drop and supersede events)"]
     out.append(("Closed in the last 24 h (%s%s)" % (_n(c["count"]), (": " + ", ".join(
         "%d %s" % (v, {"close": "closed", "drop": "dropped", "supersede": "superseded"}[k]) for k, v in sorted(c["by"].items())))
-        if c["by"] else ""), (_capped(c["rows"], lambda x: "%s, %s %s%s" % (
-            x["what"], x["verb"], x["when"], ("; its promise is %s" % x["promise"]) if x.get("promise") else ""))
-                              or ["none (looked: the ledger's close, drop and supersede events)"])))
+        if c["by"] else ""), closed_lines))
     o = sec["open"]
     out.append(("Open and why (%d reasons, %d items)" % (len(o), sum(x["count"] for x in o)),
                 _capped(o, lambda x: "**%s** (%d, %s): oldest %s" % (x["reason"], x["count"], x["who"], x["oldest"]))
