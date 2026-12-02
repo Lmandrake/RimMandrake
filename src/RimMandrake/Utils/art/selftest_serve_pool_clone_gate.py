@@ -113,13 +113,19 @@ def t_roots_unreadable_is_could_not_look():
 
 
 def main():
-    t_sheet_in_a_pool_clone_is_refused()
-    t_sheet_in_a_scratch_clone_is_refused()
-    t_sheet_in_a_seat_clone_passes()
-    t_pool_root_read_at_call_time()
-    t_refusal_names_the_seat_clone_route()
-    t_both_routes_refuse_before_any_other_gate()
-    t_roots_unreadable_is_could_not_look()
+    saved = {k: os.environ.pop(k, None) for k in ("RM_POOL_ROOT", "RM_SCRATCH_ROOT")}
+    try:
+        t_sheet_in_a_pool_clone_is_refused()
+        t_sheet_in_a_scratch_clone_is_refused()
+        t_sheet_in_a_seat_clone_passes()
+        t_pool_root_read_at_call_time()
+        t_refusal_names_the_seat_clone_route()
+        t_both_routes_refuse_before_any_other_gate()
+        t_roots_unreadable_is_could_not_look()
+    finally:
+        for k, v in saved.items():
+            if v is not None:
+                os.environ[k] = v
     print("ALL PASS" if not FAILS else f"{len(FAILS)} FAIL")
     return 1 if FAILS else 0
 
