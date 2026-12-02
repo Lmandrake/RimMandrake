@@ -3,7 +3,8 @@
 purges the free ✕ and lists the protected ones as CONFLICTS, cuts a row from ITS biome only (def + egg + texture
 deleted when nothing else names them; a def another biome still uses is kept), holds --hold rows, leaves a note
 as a TODO until --mark-done; the dry run changes nothing; a second --apply is a no-op; ingest is idempotent by
-content whatever path spells the decisions file. Fixture lives under /home/mandrake/rm/scratch/BENCH (never /tmp).
+content whatever path spells the decisions file. Fixture lives under /home/mandrake/rm/scratch/BENCH on WSL or
+rmpaths scratch/BENCH elsewhere (never /tmp).
 """
 from __future__ import annotations
 
@@ -18,7 +19,17 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRATCH = Path(os.environ.get("ENACT_SELFTEST_ROOT") or "/home/mandrake/rm/scratch/BENCH")
+
+
+def _default_scratch() -> Path:
+    if Path("/home/mandrake/rm").is_dir():
+        return Path("/home/mandrake/rm/scratch/BENCH")
+    sys.path.insert(0, str(HERE.parent))
+    from rmpaths import rm_path
+    return rm_path("scratch", "BENCH")
+
+
+SCRATCH = Path(os.environ.get("ENACT_SELFTEST_ROOT") or _default_scratch())
 FAILS = []
 
 
@@ -188,7 +199,6 @@ def main():
     F = build(SCRATCH / f"enact_selftest_{os.getpid()}")
     import artledger as L  # noqa: E402
     L.MARK_ROOT = F["root"]          # the sheet's decisions file lies inside the clone, so his ✕ stamp can be verified
-    import artledger as L
     import enact as E
     src, shas = F["src"], F["shas"]
     races = src / "RimMandrake/TestMod/Defs/ThingDefs_Races/Races.xml"
