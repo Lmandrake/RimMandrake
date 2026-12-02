@@ -100,7 +100,7 @@ def restore_player_settings(snap):
     bad = []
     for f, v in (snap or {}).items():
         r = c("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=f, value=str(v))
-        if r.get("success") is False:
+        if not r.get("success"):
             bad.append(f)
     return bad
 
@@ -300,7 +300,7 @@ finally:
         row("SETTINGS_RESTORED", not unset, "player values back on %d fields%s" % (len(PLAYER), (", failed: " + ",".join(unset)) if unset else ""))
 out = a.out or os.path.join(os.environ.get("RM_SCRATCH", r"D:\ClaudeWork\rimmandrake"), "ek_proof",
                             "storeroom_pit_%s.json" % time.strftime("%Y%m%dT%H%M%S"))
-os.makedirs(os.path.dirname(out), exist_ok=True)
+os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
 with open(out, "w", encoding="utf-8") as f:
     json.dump({"rows": rows, **ev}, f, indent=1, default=str)
 print("%-28s %-10s %s" % ("ROW", "STATUS", "DETAIL"))
