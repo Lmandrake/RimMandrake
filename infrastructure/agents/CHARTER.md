@@ -155,8 +155,9 @@ Naming: CLAUDE.md's "Queue items are NAMED" section. Helpers, lanes and grouping
 or "Lane A2". Such codes collide with legacy ledger ids (hook `block_agent_coded_name.py`).
 
 An idea for a mod's next version is a Divergent change: a ticket with its acceptance test, for that version (`CLAUDE.md`
-§Each mod has its own Design Version). A nonbinding idea that belongs to no mod's next version may go
-straight to `design/V2_DREAMS.md`, from any window, with no permission. Owed work never goes there.
+§Each mod has its own Design Version). A nonbinding idea that belongs to no mod's next version is a Pre-Design Concept:
+write that idea as one file in `design/pre_design_concepts/`, not in `design/V2_DREAMS.md`, from any window, with no
+permission (`design/pre_design_concepts/README.md`). Owed work never goes in `design/pre_design_concepts/`.
 
 ## Done means running — owner, 2026-10-31
 
