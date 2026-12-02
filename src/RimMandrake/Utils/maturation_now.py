@@ -121,6 +121,111 @@ STATUS = {   # key: (fill, text colour, word on the chip, legend line)
 }
 FONT = "'Segoe UI',Helvetica,Arial,sans-serif"
 
+# Level badges: one pip per passed Design Version; LEVEL_LAP_SIZE pips fill a lap; the next lap starts over with a
+# grander emoji (RIMMANDRAKE_BADGE_MOD_LEVELS_ON_MATURATION_NOW_EMOJI_LAPS; boundary 2026-12-01-mod-level-badges).
+# Change LEVEL_LADDER or LEVEL_LAP_SIZE here and nowhere else; badges, hover text and the legend read only these two.
+LEVEL_LAP_SIZE = 3
+LEVEL_UNREAD = "level: could not look"
+LEVEL_LADDER = (
+    ("🥚", "unhatched"),   # level 0 (no version has passed yet)
+    ("🌱", "seedling"),    # lap 1
+    ("🔥", "flame"),       # lap 2
+    ("⭐", "star"),        # lap 3
+    ("🌙", "moon"),        # lap 4
+    ("☀️", "sun"),         # lap 5
+    ("🔮", "orb"),         # lap 6
+    ("💎", "gem"),         # lap 7
+    ("👑", "crown"),       # lap 8
+    ("🐉", "dragon"),      # lap 9
+    ("🌌", "galaxy"),      # lap 10
+)
+PASS_FILE_RX = re.compile(r"^\d+\.\d+\.\d+\.json$")
+_NUM_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+_EMOJI_RX_CACHE = (None, None)
+
+
+def _lap_rule_text():
+    n = LEVEL_LAP_SIZE
+    word = _NUM_WORDS.get(n, str(n))
+    return "one pip for each passed version; %s pip%s fill%s a lap; the next lap starts over with a grander emoji" % (
+        word, "" if n == 1 else "s", "s" if n == 1 else "")
+
+
+def _emoji_rx():
+    """Regex matching one or more contiguous emojis from LEVEL_LADDER, rebuilt if LEVEL_LADDER changes."""
+    global _EMOJI_RX_CACHE
+    key = tuple(LEVEL_LADDER)
+    if _EMOJI_RX_CACHE[0] != key:
+        pat = "(" + "|".join(re.escape(e) for e, _ in key if e) + "+)"
+        _EMOJI_RX_CACHE = (key, re.compile(pat))
+    return _EMOJI_RX_CACHE[1]
+
+
+def level_badge(level):
+    """A mod's passed-version count -> its emoji bar, or LEVEL_UNREAD when the level could not be read (never 🥚)."""
+    if not isinstance(level, int) or isinstance(level, bool) or level < 0:
+        return LEVEL_UNREAD
+    if level == 0:
+        return LEVEL_LADDER[0][0]
+    max_lap = len(LEVEL_LADDER) - 1
+    lap = (level - 1) // LEVEL_LAP_SIZE + 1
+    if lap > max_lap:
+        return "%s +%d" % (LEVEL_LADDER[-1][0] * LEVEL_LAP_SIZE, lap - max_lap)
+    pips = (level - 1) % LEVEL_LAP_SIZE + 1
+    return LEVEL_LADDER[lap][0] * pips
+
+
+def level_hover(level):
+    """Hover text for a mod's level badge (token-blind)."""
+    if not isinstance(level, int) or isinstance(level, bool) or level < 0:
+        return "Level could not be read from version/passes/. " + _lap_rule_text()
+    if level == 0:
+        return "Level 0 (%s: no version has passed yet) — %s" % (LEVEL_LADDER[0][1], _lap_rule_text())
+    max_lap = len(LEVEL_LADDER) - 1
+    lap = (level - 1) // LEVEL_LAP_SIZE + 1
+    name = LEVEL_LADDER[min(lap, max_lap)][1]
+    extra = " (+%d beyond %s)" % (lap - max_lap, name) if lap > max_lap else ""
+    return "Level %d (%d passed version%s; lap %d: %s%s) — %s" % (
+        level, level, "" if level == 1 else "s", lap, name, extra, _lap_rule_text())
+
+
+def level_legend():
+    """Legend line under the overview table: rule + ladder in order, driven solely by LEVEL_LADDER and LEVEL_LAP_SIZE."""
+    items = ["%s %s (0)" % LEVEL_LADDER[0]] + ["%s %s" % pair for pair in LEVEL_LADDER[1:]]
+    return "Level badge: %s: %s." % (_lap_rule_text(), ", ".join(items))
+
+
+def read_level(root, folder):
+    """-> (count, None) or (UNM, reason): passed Design Versions in design/concepts/<folder>/version/passes/<ver>.json."""
+    c = os.path.join(root, "design", "concepts", folder)
+    try:
+        c_entries = os.listdir(c)
+    except OSError as e:
+        return UNM, "concept folder: %s" % e.__class__.__name__
+    if "version" not in c_entries:
+        return 0, None
+    vdir = os.path.join(c, "version")
+    try:
+        v_entries = os.listdir(vdir)
+    except OSError as e:
+        return UNM, "version: %s" % e.__class__.__name__
+    if "passes" not in v_entries:
+        return 0, None
+    pdir = os.path.join(vdir, "passes")
+    try:
+        p_entries = sorted(os.listdir(pdir))
+    except OSError as e:
+        return UNM, "version/passes: %s" % e.__class__.__name__
+    count = 0
+    for fname in p_entries:
+        if not PASS_FILE_RX.match(fname):
+            continue
+        data, err = read_json(os.path.join(pdir, fname))
+        if err is not None or not isinstance(data, dict):
+            return UNM, "version/passes/%s: %s" % (fname, err or "not a JSON object")
+        count += 1
+    return count, None
+
 
 # ---- small readers ----------------------------------------------------------------------------------------------
 
@@ -278,6 +383,10 @@ def read_mod(root, folder, names, live=True):
         jtext = None
     j = parse_journal(jtext) if jtext is not None else {"history": []}
     m = {"name": folder, "label": display_name(root, folder), "unread": []}
+    m["level"], lerr = read_level(root, folder)
+    m["level_badge"] = level_badge(m["level"])
+    if lerr:
+        m["unread"].append("level: %s" % lerr)
     m["version"] = str(v["version"]) if known(v.get("version")) else UNM
     m["state"] = str(v["state"]) if known(v.get("state")) else UNM
     m["scope"] = str(v.get("scope") or "")
@@ -1416,7 +1525,7 @@ def convergence_html(d):
 # ---- the picture -------------------------------------------------------------------------------------------------
 
 W = 1040
-LBL_X, COL_X0, COL_X1 = 14, 214, 1028
+LBL_X, COL_X0, COL_X1 = 14, 268, 1028
 COLW = (COL_X1 - COL_X0) / len(COLUMNS)
 
 
@@ -1537,9 +1646,13 @@ def mod_row(m, y, row_h):
     his = m["his"]
     if isinstance(his, list) and his:
         flag += " ⚑%d" % len(his)
-    p.append(t_(LBL_X + 4, y + 20, m["label"], 14, TEXT, 700))
+    badge = level_badge(m.get("level"))
+    title_text = "%s %s" % (badge, m["label"])
+    p.append('<text x="%.1f" y="%.1f" font-size="%s" fill="%s" font-weight="700"><title>%s</title>%s</text>'
+             % (LBL_X + 4, y + 20, 12 if badge == LEVEL_UNREAD else 13.5, TEXT,
+                esc(level_hover(m.get("level"))), esc(title_text)))
     if flag:
-        p.append(t_(LBL_X + 10 + len(m["label"]) * 8.6, y + 20, flag.strip(), 12, ALERT, 700))
+        p.append(t_(COL_X0 - 8, y + 35 if row_h < 60 else y + 36, flag.strip(), 11.5, ALERT, 700, "end"))
     st = m["state"]
     st = "locked" if st.startswith("locked") else ("not started" if st.lower().startswith("not started") else st)
     short = row_h < 60
@@ -1633,7 +1746,8 @@ def strip_html(m):
 def card(m):
     fill, ink, _w, _ = STATUS[m["status"]]
     word = status_word(m)
-    head = ['<span style="font-size:18px;font-weight:800">%s</span>' % esc(m["label"]),
+    head = ['<span style="font-size:18px;font-weight:800"><span title="%s" style="font-weight:400;margin-right:6px">%s</span> %s</span>'
+            % (esc(level_hover(m.get("level"))), esc(level_badge(m.get("level"))), esc(m["label"])),
             chip("no Design Version named yet" if m["versionless"] else
                  (m["version"] if m["version"] != UNM else "version UNMEASURED"), "#e6dcc8"),
             chip(where_word(m), "#e0803a"),
@@ -2122,14 +2236,12 @@ def summary_rows(d):
     for m in d["mods"]:
         his = m["his"]
         needs = UNM if his == UNM else (", ".join(x["item"] for x in his) if his else "nothing")
+        badge = level_badge(m.get("level"))
         if m.get("versionless"):
-            rows.append((m["label"], "no Design Version named yet" + (" (the lock is the owner's)" if m["owner_lock"] else ""),
-                         where_word(m), clip(waits_text(m), 110),
-                         UNM if m["his"] == UNM else (", ".join(x["item"] for x in m["his"]) if m["his"] else "nothing"),
-                         m["last_move"]))
-            continue
-        rows.append((m["label"], "%s, %s" % (m["version"], "locked" if m["state"].startswith("locked") else clip(m["state"], 30)),
-                     where_word(m), clip(waits_text(m), 110), needs, m["last_move"]))
+            ver = "no Design Version named yet" + (" (the lock is the owner's)" if m["owner_lock"] else "")
+        else:
+            ver = "%s, %s" % (m["version"], "locked" if m["state"].startswith("locked") else clip(m["state"], 30))
+        rows.append((badge, m["label"], ver, where_word(m), clip(waits_text(m), 110), needs, m["last_move"]))
     return rows
 
 
@@ -2178,24 +2290,25 @@ def one_line_md(d):
     out, rows = [], summary_rows(d)
     off = []
     for m, r in zip(d["mods"], rows):
-        label, _ver, where, _w, needs, last = r
+        badge, label, _ver, where, _w, needs, last = r
         ver = ("no Design Version named yet" if m.get("versionless") else
                m["version"] + (", locked" if m["state"].startswith("locked") else ", " + m["state"].split(":")[0].strip()))
         adds = ["  - " + x for x in (m.get("fast_adds") or []) + (m.get("tweaks") or [])]
         if folded(m):
             kind = re.match(r"[A-Za-z ]+?(?=:|$)", str(m["waits_on"]))
-            off.append("- %s: %s, %s (%s)" % (label, where, ver, (kind.group(0) if kind else "held").lower()))
+            off.append("- %s %s: %s, %s (%s)" % (badge, label, where, ver, (kind.group(0) if kind else "held").lower()))
             off += adds
             continue
-        out += ["- **%s** \u00b7 %s \u00b7 %s \u00b7 last movement %s" % (label, ver, where, last),
+        out += ["- %s **%s** \u00b7 %s \u00b7 %s \u00b7 last movement %s" % (badge, label, ver, where, last),
                 "  - Waits on: " + waits_text(m),
                 "  - Needs you: " + needs] + adds
     if off:
         out += ["", "**Held or off (%d):**" % len([x for x in off if x.startswith("- ")]), ""] + off
+    out += ["", "_%s_" % level_legend()]
     return out + [""]
 
 
-HEADS = ("mod", "Design Version", "stands at", "waits on", "needs you", "last movement")
+HEADS = ("level", "mod", "Design Version", "stands at", "waits on", "needs you", "last movement")
 
 
 def unread_lines(d):
@@ -2303,14 +2416,22 @@ def build(d, now):
     body.append(monitor_html(d))
     body += ["<h2>The mod pipeline</h2><p class='m'>%s</p>" % esc(pipeline_line(d)),
              "<p class='m'>%s</p>" % esc(concepts_line(d).replace("`", "")), picture(d)]
-    rows = [r for m, r in zip(d["mods"], summary_rows(d)) if not folded(m)]
-    off = ["%s (%s, %s)" % (m["label"], where_word(m), "held" if m["held"] or str(m["waits_on"]).startswith("held") else "off")
+    adv_pairs = [(m, r) for m, r in zip(d["mods"], summary_rows(d)) if not folded(m)]
+    off = ['<span title="%s">%s</span> %s (%s, %s)' % (
+           esc(level_hover(m.get("level"))), esc(level_badge(m.get("level"))), esc(m["label"]),
+           esc(where_word(m)), "held" if m["held"] or str(m["waits_on"]).startswith("held") else "off")
            for m in d["mods"] if folded(m)]
+    table_rows = []
+    for m, r in adv_pairs:
+        badge_cell = '<td style="white-space:nowrap;width:1%%"><span title="%s">%s</span></td>' % (
+            esc(level_hover(m.get("level"))), esc(r[0]))
+        rest_cells = "".join("<td>%s</td>" % (val(c) if c == UNM else esc(c)) for c in r[1:])
+        table_rows.append("<tr>%s%s</tr>" % (badge_cell, rest_cells))
     body += ["<h2>Every mod, one line</h2>", '<div style="overflow-x:auto"><table><tr>%s</tr>%s</table></div>' % (
-        "".join("<th>%s</th>" % esc(h) for h in HEADS),
-        "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % (val(c) if c == UNM else esc(c)) for c in r) for r in rows))]
+        "".join("<th>%s</th>" % esc(h) for h in HEADS), "".join(table_rows))]
     if off:
-        body += ["<p class='m' style='font-size:12.5px'>Held or off (%d): %s.</p>" % (len(off), esc(", ".join(off)))]
+        body += ["<p class='m' style='font-size:12.5px'>Held or off (%d): %s.</p>" % (len(off), ", ".join(off))]
+    body += ["<p class='m' style='font-size:12px'>%s</p>" % esc(level_legend())]
     adds = ["%s: %s" % (m["label"], x) for m in d["mods"]
             for x in (m.get("fast_adds") or []) + (m.get("tweaks") or [])]
     if adds:    # each open fast add in one line (fast_add.py)
@@ -2363,6 +2484,10 @@ def build_detail(d, now):
 
 PH_W, PH_M = 1080, 44
 PH_FONTS = {"r": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "b": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"}
+PH_EMOJI_CANDIDATES = (
+    "/mnt/c/Windows/Fonts/seguiemj.ttf",
+    "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
+)
 PH_SIZES = {"h1": 66, "h2": 50, "h3": 42, "body": 38, "small": 32}
 
 
@@ -2370,10 +2495,22 @@ class Phone:
     """A portrait page laid out top to bottom, drawn at the end at its measured height."""
 
     @staticmethod
+    def emoji_font_path():
+        return next((p for p in PH_EMOJI_CANDIDATES if os.path.isfile(p)), None)
+
+    @staticmethod
     def fonts():
         from PIL import ImageFont
-        return {k + style: ImageFont.truetype(path, size)
-                for k, size in PH_SIZES.items() for style, path in PH_FONTS.items()}
+        out = {k + style: ImageFont.truetype(path, size)
+               for k, size in PH_SIZES.items() for style, path in PH_FONTS.items()}
+        ep = Phone.emoji_font_path()
+        if ep:
+            for k, size in PH_SIZES.items():
+                try:
+                    out[k + "e"] = ImageFont.truetype(ep, size)
+                except OSError:
+                    break
+        return out
 
     def __init__(self, fonts=None):
         self.F = fonts if fonts is not None else self.fonts()
@@ -2382,12 +2519,24 @@ class Phone:
     def font(self, size, bold):
         return self.F[size + ("b" if bold else "r")]
 
-    def wrap(self, text, font, width):
+    def emoji_font(self, size):
+        return self.F.get(size + "e")
+
+    def _width(self, text, font, efont=None):
+        if not efont:
+            return font.getlength(text)
+        rx = _emoji_rx()
+        if not rx.search(text):
+            return font.getlength(text)
+        parts = rx.split(text)
+        return sum((efont if i % 2 else font).getlength(seg) for i, seg in enumerate(parts) if seg)
+
+    def wrap(self, text, font, width, efont=None):
         words, lines, cur = [], [], ""
         for w in str(text).split():         # a word wider than the line (an item id) breaks after "_" or anywhere
-            while font.getlength(w) > width:
+            while self._width(w, font, efont) > width:
                 k = len(w)
-                while k > 1 and font.getlength(w[:k]) > width:
+                while k > 1 and self._width(w[:k], font, efont) > width:
                     k -= 1
                 cut = w.rfind("_", 0, k) + 1 or k
                 words.append(w[:cut])
@@ -2395,7 +2544,7 @@ class Phone:
             words.append(w)
         for w in words:
             t = (cur + " " + w).strip()
-            if font.getlength(t) <= width or not cur:
+            if self._width(t, font, efont) <= width or not cur:
                 cur = t
             else:
                 lines.append(cur)
@@ -2404,13 +2553,24 @@ class Phone:
 
     def text(self, s, size="body", bold=False, fill=TEXT, indent=0, gap=10, bullet=None):
         f = self.font(size, bold)
+        ef = self.emoji_font(size)
         x0 = PH_M + indent + (f.getlength(bullet + " ") if bullet else 0)
-        lines = self.wrap(s, f, PH_W - PH_M - x0)
+        lines = self.wrap(s, f, PH_W - PH_M - x0, efont=ef)
         lh = int(PH_SIZES[size] * 1.28)
         if bullet:
             self.ops.append(("t", PH_M + indent, self.y, bullet, f, fill))
+        rx = _emoji_rx() if ef else None
         for ln in lines:
-            self.ops.append(("t", x0, self.y, ln, f, fill))
+            if rx and rx.search(ln):
+                cx = x0
+                for i, seg in enumerate(rx.split(ln)):
+                    if not seg:
+                        continue
+                    sf = ef if i % 2 else f
+                    self.ops.append(("te" if i % 2 else "t", cx, self.y, seg, sf, fill))
+                    cx += sf.getlength(seg)
+            else:
+                self.ops.append(("t", x0, self.y, ln, f, fill))
             self.y += lh
         self.y += gap
 
@@ -2476,6 +2636,8 @@ class Phone:
         for op in self.ops:
             if op[0] == "t":
                 g.text((op[1], op[2]), op[3], font=op[4], fill=op[5])
+            elif op[0] == "te":
+                g.text((op[1], op[2]), op[3], font=op[4], fill=op[5], embedded_color=True)
             elif op[0] == "c":
                 g.text((op[1], op[2]), op[3], font=op[4], fill=op[5], anchor="mm")
             elif op[0] == "r":
@@ -2636,9 +2798,10 @@ def phone_overview(d, now, fonts=None):
     phone_list(P, d.get("nonmod"))
     P.rule()
     P.text("The mod pipeline", "h2", True, fill="#e6be7e", gap=4)
-    P.text(pipeline_line(d), "small", fill=DIM, gap=16)
+    P.text(pipeline_line(d), "small", fill=DIM, gap=8)
+    P.text(level_legend(), "small", fill=DIM, gap=16)
     for m in d["mods"]:
-        P.text(m["label"], "h2", True, gap=2)
+        P.text("%s %s" % (level_badge(m.get("level")), m["label"]), "h2", True, gap=2)
         P.text("%s · %s · %s" % (m["version"], where_word(m), status_word(m)), "small", fill=DIM, gap=14)
         P.strip(m)
         for c, x in (m.get("boxes") or {}).items():
@@ -2666,7 +2829,7 @@ def phone_overview(d, now, fonts=None):
 
 def phone_mod(m, fonts=None):
     P = Phone(fonts)
-    P.text(m["label"], "h1", True, gap=4)
+    P.text("%s %s" % (level_badge(m.get("level")), m["label"]), "h1", True, gap=4)
     # The overview carries the page's measurement time. A mod image changes with its own contents.
     P.text("%s · %s · %s" % (m["version"], where_word(m), status_word(m)), "body", fill=DIM, gap=20)
     P.strip(m)
@@ -2710,7 +2873,9 @@ def write_phone(d, outdir, now):
     folder = os.path.abspath(outdir)
     cache = store.get(folder) if isinstance(store.get(folder), dict) else {}
     before = dict(cache)
-    renderer = [PIL.__version__, image_stamp(__file__), [image_stamp(path) for path in PH_FONTS.values()]]
+    ep = Phone.emoji_font_path()
+    renderer = [PIL.__version__, image_stamp(__file__), [image_stamp(path) for path in PH_FONTS.values()],
+                image_stamp(ep) if ep else None]
     fonts = Phone.fonts()
     overview = os.path.join(outdir, "00_overview.png")
     out = [(overview, phone_overview(d, now, fonts).save(overview, cache, renderer))]
