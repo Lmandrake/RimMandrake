@@ -78,15 +78,6 @@ import game_paths as _GP  # per-platform game path resolution
 import rimworld_loadset as _RL  # packageId -> folder, so "listed" can be checked
 
 
-def _first_existing(paths):
-    """First path that exists, else the first candidate so the caller's own
-    error message still names something concrete."""
-    for p in paths:
-        if os.path.exists(p):
-            return p
-    return paths[0]
-
-
 def _measure_scripts():
     """Find the measuring-large-artifacts skill, which lives OUTSIDE this repo.
 
@@ -591,8 +582,6 @@ def freeze(dump=None, by="", id_="", note="", known_damage="", why="", per_rulin
 
     if by not in ("owner", "conductor"):
         return entry, False
-    if by == "conductor":
-        _conductor_freeze(why, per_ruling, entry["id"], note_writer)
 
     tampered = registry_tamper()
     if tampered:
@@ -604,6 +593,8 @@ def freeze(dump=None, by="", id_="", note="", known_damage="", why="", per_rulin
               "re-sealing it; re-sealing an edited line launders the edit, which is "
               "the failure this guard exists for. If the change was deliberate, append "
               "a NEW entry instead.")
+    if by == "conductor":
+        _conductor_freeze(why, per_ruling, entry["id"], note_writer)
     with open(_registry_path(), "a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry) + "\n")
 
