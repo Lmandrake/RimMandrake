@@ -100,8 +100,11 @@ def mod_dirs_for(mod):
 
 def mock_config(ids):
     """Hermetic ModsConfig for mock runs -- the real one is never read or written."""
+    import atexit
+    import shutil
     import tempfile
     d = tempfile.mkdtemp(prefix="ns_mock_")
+    atexit.register(shutil.rmtree, d, True)
     p = os.path.join(d, "ModsConfig.xml")
     with open(p, "w") as f:
         f.write("<ModsConfigData><activeMods>%s</activeMods></ModsConfigData>" %
@@ -126,7 +129,12 @@ def open_session(args, plan=None):
 
 def cmd_preflight(args):
     s, _ = open_session(args)
-    with s:
+    unreachable = open_or_refuse(s)
+    if unreachable:
+        print("UNMEASURED  %-24s %s" % ("bridge", unreachable))
+        print("PREFLIGHT REFUSED: cannot reach the bridge")
+        return 2
+    with _Opened(s):
         cs = pf.run_preflight(s, mod_dirs=[] if args.mock and not args.mod else mod_dirs_for(args.mod),
                               expect_ids=args.expect_id or (), need_god=args.god, rect=args.rect,
                               fix=args.fix, extra_tools=(),
@@ -148,7 +156,11 @@ def cmd_running_list(args):
     """READ-ONLY FINAL VERIFICATION: the RUNNING list (jawa/running_mods) against --list (default FULL.LATEST).
     Exit 0 iff identical, 1 differs, 2 unmeasured (no reply, or another tier is up)."""
     s, _ = open_session(args)
-    with s:
+    unreachable = open_or_refuse(s)
+    if unreachable:
+        print("UNMEASURED  %-24s %s" % ("running_list", unreachable))
+        return 2
+    with _Opened(s):
         c = pf.check_running_list(s, getattr(args, "list", None) or pf.FULL_LATEST)
     print("%-11s %-24s %s" % (c.status, c.name, c.evidence))
     return exit_code(c.status)
@@ -175,7 +187,11 @@ def cmd_needs_mods(args):
         print("UNMEASURED  needed_mods              %s" % ex)
         return 2
     s, _ = open_session(args)
-    with s:
+    unreachable = open_or_refuse(s)
+    if unreachable:
+        print("UNMEASURED  %-24s %s" % ("needed_mods", unreachable))
+        return 2
+    with _Opened(s):
         c = pf.check_needed_mods(s, need)
     print("%-11s %-24s %s" % (c.status, c.name, c.evidence))
     return exit_code(c.status)
@@ -194,17 +210,21 @@ class _Opened(object):
         return self.s.__exit__(*a)
 
 
+_OPEN_REFUSAL_CLASSES = ("RimBridgeError", "SessionError", "FocusLost")
+
+
 def open_or_refuse(s):
-    """Open session `s` -> None, or the reason the bridge could not be reached (no token, refused, timed out).
-    A run that cannot reach the game is REFUSED (exit 2), never NOT GREEN (1): it measured nothing about the mod.
-    An uncaught RimBridgeError escaped main as exit 1 with a traceback (measured 2026-11-21, game down), so
-    judge_certificate.red_seen and every Stage 6 reader saw "no game" as a failed bar. Errors after the open still
-    raise: those are a run that started and broke, not a game that was never reached."""
+    """Open session `s` -> None, or the reason the bridge could not be reached (no token, refused, timed out,
+    focus/runInBackground preflight refused). A run that cannot open a live session is REFUSED (exit 2), never
+    NOT GREEN (1): it measured nothing about the mod. An uncaught RimBridgeError escaped main as exit 1 with a
+    traceback (measured 2026-11-21, game down), so judge_certificate.red_seen and every Stage 6 reader saw "no
+    game" as a failed bar. Errors after the open still raise: those are a run that started and broke, not a game
+    that was never reached."""
     try:
         s.__enter__()
         return None
-    except Exception as ex:   # noqa: BLE001 - only the bridge's own connect errors are a refusal; the rest re-raise
-        if type(ex).__name__ in ("RimBridgeError", "SessionError") or isinstance(ex, OSError):
+    except Exception as ex:   # noqa: BLE001 - only session-open/bridge-connect refusals become exit 2; the rest re-raise
+        if any(c.__name__ in _OPEN_REFUSAL_CLASSES for c in type(ex).__mro__) or isinstance(ex, OSError):
             return "%s: %s" % (type(ex).__name__, str(ex).strip().splitlines()[0][:300] if str(ex).strip() else "")
         raise
 
