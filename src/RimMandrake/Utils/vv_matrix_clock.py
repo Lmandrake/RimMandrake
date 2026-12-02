@@ -124,9 +124,9 @@ def main(argv=None):
            "matrix_verdict": verdict or "UNMEASURED (no VERDICT line; exit %d)" % mrc,
            "matrix_why": why(mout),
            "results": last(r"^results: (.+)$", mout), "matrix_tail": mout.splitlines()[-15:], "prove_rc": None, "prove_line": "not run (no --prove)"}
-    # an answer that is missing fails the unit: a zero exit with no VERDICT (or no proof line) is an exit of its own (3).
-    # An answer that is red does not: it is in the reading, and ops_watch's testing.vv_matrix_red alarms on it
-    rc = 0 if verdict else (mrc or 3)
+    # an answer that is missing (or not PASS/FAIL) fails the unit: a zero exit with no PASS/FAIL VERDICT (or no proof line)
+    # is an exit of its own (3). An answer that is red does not: it is in the reading, and ops_watch's testing.vv_matrix_red alarms on it
+    rc = 0 if verdict in ("PASS", "FAIL") else (mrc or 3)
     if a.prove:
         prc, pout = run(pcmd, 3 * 3600)
         line = last(r"^laws proven: .+$", pout)
