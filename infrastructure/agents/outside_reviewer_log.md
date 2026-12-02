@@ -1493,3 +1493,10 @@ Outcome: CLEAN
 - what: Read all eight files whole. Verified game-matched `PolicySnapshot`, deviation transfer and rollback, `FireRaid` awareness scope, native thread probe, batch settings and mailbox guards, `RandTrace` policy docs, and weak label references. Ran `selftest_deviation_record.py` (21/21 PASS); prior runs of `selftest_run_life_cycle.py`, `selftest_review_policy.py`, and `selftest_review_tools.py` cover these bytes. Marked all eight clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_205732FCB3_WITH_FRESH_EYES   Tue Dec  1 18:24:24 PST 2026
+- files: src/RimMandrake/Utils/selftest_settings_fields_batch.py, src/RimMandrake/Utils/selftest_static_game_state.py, src/RimMandrake/Utils/wrapup_debt.py, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchAwarenessCore.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalm.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfile.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfileCore.cs
+- result: PROBLEM
+- what: Promise reassert-keeps-the-lease broke in JawaBenchCalm.cs. Calling calm(60) then reassert(30) left AW.Wild unrenewed because AW.Wild.By differed from the reassert caller tag. Restore also checked Lease.By and leaked a spawner block restored by reassert. Tracked _wildBy, added a release check in UnitsCalmLifecycle.cs, and flagged JawaBenchCalm.cs. All six other files were clean; selftest_calm_core 10/10, calm_profile 11/11, awareness 197/197, wrapup, batch, and static_game_state 168/168 PASS.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_205732FCB3_WITH_FRESH_EYES
+- machine: nothing

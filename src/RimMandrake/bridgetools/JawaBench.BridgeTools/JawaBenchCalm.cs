@@ -49,6 +49,7 @@ namespace JawaBench.BridgeTools
         private static Map _letterMap;
         private static GameCondition _ours;
         private static bool _wildOurs;
+        private static string _wildBy;
         private static double _calmMinutes = JawaBenchSafetyCore.QuietBlock.DefaultMinutes;
         private static bool _probing;
         private static long _probeHeld, _probeQueueHeld;
@@ -338,10 +339,13 @@ namespace JawaBench.BridgeTools
                 var err = AW.EnsureWildPatch();
                 if (err != null) throw new InvalidOperationException(err);
                 bool wildActive = AW.Wild.Active(Current.Game, now);
-                if (wildActive && (!_wildOurs || AW.Wild.By != by)) return;
+                if (wildActive && (!_wildOurs || AW.Wild.By != _wildBy)) return;
                 if (!wildActive) _wildOurs = true;
                 if (!wildActive || renewal.HasValue)
+                {
                     AW.Wild.Block(Current.Game, now, renewal ?? (Lease.UntilS - now) / 60.0, by);
+                    _wildBy = by;
+                }
             });
             Do(C.Weather, () => SetWeather(map));
             Do(C.Letters, () =>
@@ -452,8 +456,9 @@ namespace JawaBench.BridgeTools
             catch (Exception e) { o.Add("the forced weather could not be read: " + e.Message); }
             if (_wildOurs)
             {
-                if (AW.Wild.By == Lease.By) { AW.Wild.Release("calm released"); o.Add("wild spawner released"); }
+                if (AW.Wild.By == _wildBy) { AW.Wild.Release("calm released"); o.Add("wild spawner released"); }
                 _wildOurs = false;
+                _wildBy = null;
             }
             try
             {
