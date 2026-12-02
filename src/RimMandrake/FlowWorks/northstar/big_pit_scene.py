@@ -752,6 +752,15 @@ def save(plan, name):
     row("paused_after_save", "PASS" if paused is True else "UNMEASURED" if paused is None else "FAIL", paused)
 
 
+def exit_code(rows, ok=True):
+    """0 = all PASS, 1 = any FAIL (beats UNMEASURED), 2 = not ok or any UNMEASURED."""
+    if any(r.get("verdict") == "FAIL" for r in rows):
+        return 1
+    if not ok or any(r.get("verdict") == "UNMEASURED" for r in rows):
+        return 2
+    return 1 if any(r.get("verdict") != "PASS" for r in rows) else 0
+
+
 def main(argv):
     global OUT, STEP
     OUT, STEP = argv[1], argv[2]
@@ -782,9 +791,7 @@ def main(argv):
     log("elapsed_s", round(time.time() - t0, 1))
     dump()
     print("TOTALS", collections.Counter(r["verdict"] for r in ROWS))
-    if not ok or any(r["verdict"] == "UNMEASURED" for r in ROWS):
-        return 2
-    return 1 if any(r["verdict"] != "PASS" for r in ROWS) else 0
+    return exit_code(ROWS, ok)
 
 
 if __name__ == "__main__":

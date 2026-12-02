@@ -3,8 +3,11 @@
 (the 2026-11-12 BP0-BP6 builder: boxes on a 4-cell pitch, singles on the east column x=15, 2x2 things centred on row z=14),
 which it must flag; then against pack_layout."""
 import itertools
+import json
 import os
+import shutil
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import big_pit_scene as S  # noqa: E402
@@ -73,18 +76,19 @@ def fake_things(plan, origin, hp=100):
 
 
 def live_half(fails_check):
-    import json
-    import tempfile
-    out = tempfile.mkdtemp()
+    out = tempfile.mkdtemp(prefix="selftest_big_pit_")
     S.OUT, S.STEP = out, "plan"
     S.B = FakeBridge([(50, 100)])
     S.B.origin = S.DEFAULT_ORIGIN
     S.ROWS[:] = []
     ok = S.do_plan(None)
-    plan = json.load(open(os.path.join(out, "scene_plan.json")))
+    with open(os.path.join(out, "scene_plan.json"), encoding="utf-8") as fh:
+        plan = json.load(fh)
     fails_check(ok and plan["origin"] != list(S.DEFAULT_ORIGIN), "plan moves off the geyser at (50,100): origin %s" % plan["origin"])
     fails_check(plan["stuff"] == {"Bed": "WoodLog", "Armchair": "WoodLog"}, "plan reads stuff only for stuffable defs: %s" % plan["stuff"])
-    fails_check(len(json.load(open(os.path.join(out, "capture_list.json")))) == 9, "capture_list.json: deepest + 7 copies + overview")
+    with open(os.path.join(out, "capture_list.json"), encoding="utf-8") as fh:
+        caps = json.load(fh)
+    fails_check(len(caps) == 9, "capture_list.json: deepest + 7 copies + overview")
     return plan, out
 
 
@@ -176,8 +180,9 @@ def main():
     check(S.choose_origin(250, [(ox - S.GEYSER_CLEAR - 1, oz + 5)]) == S.DEFAULT_ORIGIN, "a geyser beyond the clearance does not")
     check(S.choose_origin(100, [(x, z) for x in range(0, 100, 6) for z in range(0, 100, 6)]) is None, "geysers everywhere: None, not a bad site")
     for o in (S.DEFAULT_ORIGIN, (60, 30)):
+        sr = S.site_rect(o)
         for k, x, z, f, fl in S.copies_for(o):
-            check(S.site_rect(o)[0] <= x and x + S.PW <= S.site_rect(o)[0] + S.SITE_W and z + S.PW <= S.site_rect(o)[1] + S.SITE_H,
+            check(sr[0] <= x and x + S.PW <= sr[0] + S.SITE_W and sr[1] <= z and z + S.PW <= sr[1] + S.SITE_H,
                   "copy %s lies inside the site rect for origin %s" % (k, o))
 
     # --- copies don't overlap, fills as in the first series
@@ -211,55 +216,76 @@ def main():
     check(md.count("| item |") == len(S.ITEMS) and md.count("| corpse |") == 2 and "Muffalo" in md, "the key lists items and corpses")
 
     # --- the live half against a fake bridge: plan, then verify (catches wiring errors; nothing here touches a game)
-    plan, out = live_half(check)
-    origin = tuple(plan["origin"])
-    S.sky_gate = lambda *a, **k: None
+    saved = (S.OUT, S.STEP, S.B, S.sky_gate)
+    out = None
+    try:
+        plan, out = live_half(check)
+        origin = tuple(plan["origin"])
+        S.sky_gate = lambda *a, **k: None
 
-    def run_verify(things, wild=(), baseline_hp=100):
-        import json
-        S.B = FakeBridge([], things, wild=wild)
+        def run_verify(things, wild=(), baseline_hp=100):
+            S.B = FakeBridge([], things, wild=wild)
+            S.B.origin = origin
+            S.ROWS[:] = []
+            base = {}
+            for k, x0, z0, f, fl in S.copies_for(origin):
+                base[k] = {"%s@%d,%d" % (t["def"], t["x"] - x0, t["z"] - z0): baseline_hp for t in things
+                           if x0 <= t["x"] < x0 + S.PW and z0 <= t["z"] < z0 + S.PW}
+            with open(os.path.join(out, "spawn_baseline.json"), "w", encoding="utf-8") as fh:
+                json.dump(base, fh)
+            S.verify(plan)
+            return {r["row"]: r["verdict"] for r in S.ROWS}
+
+        v = run_verify(fake_things(plan, origin))
+        bad = {k: x for k, x in v.items() if x != "PASS"}
+        check(set(bad) == {"label_onscreen_text"}, "a clean fake scene PASSes every row but the on-screen label read (UNMEASURED): %s" % list(bad.items())[:6])
+        check(any(k.endswith("_furn_Bed") for k in v) and any("_corpse_Villager" in k for k in v), "one row per building kind and per corpse")
+        check(sum(1 for k in v if "_furn_" in k) == 7 * len(S.FURN), "a furniture row per kind per copy")
+        t = fake_things(plan, origin)
+        t[5]["hitPoints"] = 50       # a spawned HP of 50/100 is fine when the baseline was 50; here the baseline says 100
+        v = run_verify(t)
+        check(any(x == "FAIL" for k, x in v.items() if "_furn_" in k or "_item_" in k), "HP changed since spawn reads FAIL")
+        t = fake_things(plan, origin)
+        for x in t:
+            x["hitPoints"] = 36
+        v = run_verify(t, baseline_hp=36)
+        check(all(x == "PASS" for k, x in v.items() if "_furn_" in k or "_item_" in k), "every thing born at 36 HP and still 36 PASSes (the knife lesson)")
+        t = fake_things(plan, origin)
+        k0 = next(i for i, x in enumerate(t) if x["def"] == "Bed")
+        t[k0]["x"] = origin[0] + 2 + 0      # onto the wall column of copy BP0
+        t[k0]["z"] = origin[1] + 22
+        v = run_verify(t)
+        check(v.get("BP0_dry_furn_Bed") == "FAIL" and v.get("BP0_dry_inside_margin") == "FAIL", "a bed on the wall ring reads FAIL")
+        t = fake_things(plan, origin)
+        for x in t:
+            if x["def"] in plan["stuff"]:
+                x["stuff"] = None
+        v = run_verify(t)
+        check(v.get("BP0_dry_furn_Bed") == "FAIL", "a stuffable thing made with no stuff reads FAIL")
+        v = run_verify(fake_things(plan, origin), wild=("Segnosaurus",))
+        check(v.get("wildlife_none_on_map") == "FAIL", "a wild animal on the map reads FAIL")
+        t = fake_things(plan, origin)
+        t.append({"def": "SteamGeyser", "x": origin[0] + 21, "z": origin[1] + 2, "stackCount": 1})
+        v = run_verify(t)
+        check(v.get("BP5_brim_nothing_unplanned") == "FAIL", "an unplanned thing in a copy reads FAIL")
+
+        # exit status: FAIL beats UNMEASURED (verify always emits label_onscreen_text UNMEASURED, so main must still exit 1 on FAIL)
+        S.B = FakeBridge([], fake_things(plan, origin), wild=("Segnosaurus",))
         S.B.origin = origin
         S.ROWS[:] = []
-        base = {}
-        for k, x0, z0, f, fl in S.copies_for(origin):
-            base[k] = {"%s@%d,%d" % (t["def"], t["x"] - x0, t["z"] - z0): baseline_hp for t in things
-                       if x0 <= t["x"] < x0 + S.PW and z0 <= t["z"] < z0 + S.PW}
-        json.dump(base, open(os.path.join(out, "spawn_baseline.json"), "w"))
-        S.verify(plan)
-        return {r["row"]: r["verdict"] for r in S.ROWS}
-
-    v = run_verify(fake_things(plan, origin))
-    bad = {k: x for k, x in v.items() if x != "PASS"}
-    check(set(bad) == {"label_onscreen_text"}, "a clean fake scene PASSes every row but the on-screen label read (UNMEASURED): %s" % list(bad.items())[:6])
-    check(any(k.endswith("_furn_Bed") for k in v) and any("_corpse_Villager" in k for k in v), "one row per building kind and per corpse")
-    check(sum(1 for k in v if "_furn_" in k) == 7 * len(S.FURN), "a furniture row per kind per copy")
-    t = fake_things(plan, origin)
-    t[5]["hitPoints"] = 50       # a spawned HP of 50/100 is fine when the baseline was 50; here the baseline says 100
-    v = run_verify(t)
-    check(any(x == "FAIL" for k, x in v.items() if "_furn_" in k or "_item_" in k), "HP changed since spawn reads FAIL")
-    t = fake_things(plan, origin)
-    for x in t:
-        x["hitPoints"] = 36
-    v = run_verify(t, baseline_hp=36)
-    check(all(x == "PASS" for k, x in v.items() if "_furn_" in k or "_item_" in k), "every thing born at 36 HP and still 36 PASSes (the knife lesson)")
-    t = fake_things(plan, origin)
-    k0 = next(i for i, x in enumerate(t) if x["def"] == "Bed")
-    t[k0]["x"] = origin[0] + 2 + 0      # onto the wall column of copy BP0
-    t[k0]["z"] = origin[1] + 22
-    v = run_verify(t)
-    check(v.get("BP0_dry_furn_Bed") == "FAIL" and v.get("BP0_dry_inside_margin") == "FAIL", "a bed on the wall ring reads FAIL")
-    t = fake_things(plan, origin)
-    for x in t:
-        if x["def"] in plan["stuff"]:
-            x["stuff"] = None
-    v = run_verify(t)
-    check(v.get("BP0_dry_furn_Bed") == "FAIL", "a stuffable thing made with no stuff reads FAIL")
-    v = run_verify(fake_things(plan, origin), wild=("Segnosaurus",))
-    check(v.get("wildlife_none_on_map") == "FAIL", "a wild animal on the map reads FAIL")
-    t = fake_things(plan, origin)
-    t.append({"def": "SteamGeyser", "x": origin[0] + 21, "z": origin[1] + 2, "stackCount": 1})
-    v = run_verify(t)
-    check(v.get("BP5_brim_nothing_unplanned") == "FAIL", "an unplanned thing in a copy reads FAIL")
+        rc_fail = S.main(["big_pit_scene.py", out, "verify"])
+        check(rc_fail == 1, "verify with a FAIL alongside label_onscreen_text UNMEASURED exits 1, not 2 (got %s)" % rc_fail)
+        S.B = FakeBridge([], fake_things(plan, origin))
+        S.B.origin = origin
+        S.ROWS[:] = []
+        rc_unm = S.main(["big_pit_scene.py", out, "verify"])
+        check(rc_unm == 2, "clean verify (only label_onscreen_text UNMEASURED) exits 2 (got %s)" % rc_unm)
+        check(S.exit_code([{"verdict": "PASS"}]) == 0 and S.exit_code([{"verdict": "FAIL"}], ok=False) == 1
+              and S.exit_code([{"verdict": "UNMEASURED"}], ok=False) == 2, "exit_code: PASS->0, FAIL->1 (even ok=False), UNMEASURED->2")
+    finally:
+        S.OUT, S.STEP, S.B, S.sky_gate = saved
+        if out:
+            shutil.rmtree(out, ignore_errors=True)
 
     n = count[0]
     for f in fails:
