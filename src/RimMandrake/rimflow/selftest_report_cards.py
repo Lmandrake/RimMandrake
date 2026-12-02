@@ -1720,6 +1720,194 @@ def t_a_waiting_run_wakes_within_fifty_minutes():
               "returns at %ds (out=%s)" % (int(out["elapsed_s"]), int(out_ready["elapsed_s"]), out["message"]))
 
 
+# ---- Ticket 5: Spend on the card, slots & game release --------------------------------------------------------------
+def t_a_look_rides_on_its_runs_slot():
+    load_cfg = {"machine_load_per_core": 1.0}
+    under = {"load1": 6.0, "load5": 5.0, "load15": 4.0, "cores": 14}
+    over = {"load1": 18.0, "load5": 15.0, "load15": 12.0, "cores": 14}
+    # All 4 of 4 run slots are held by builder runs waiting for looks
+    admitted = [RC.admit_look_slot("Mod%d" % i, ["rm-b%d" % i], max_live=4, live_total=4,
+                                   load_reading=under, load_cfg=load_cfg) for i in range(4)]
+    waited = RC.admit_look_slot("Mod0", ["rm-b0"], max_live=4, live_total=4,
+                                load_reading=over, load_cfg=load_cfg)
+    return ok(all(a["admit"] and not a["takes_slot"] and a["slot"] == "builder_run" for a in admitted)
+              and (not waited["admit"]) and waited["wait"] and "load" in waited["why"].lower(),
+              "a-look-rides-on-its-run's-slot: all 4 looks start with 4/4 slots held when load<line; over line "
+              "waits and says so (waited=%s)" % (waited["why"],))
+
+
+def t_a_look_with_no_live_run_takes_the_mods_slot():
+    load_cfg = {"machine_load_per_core": 1.0}
+    under = {"load1": 4.0, "load5": 4.0, "load15": 4.0, "cores": 14}
+    # Mod has NO live builder run: takes a run slot (3 -> 4), and at 4/4 is refused slots_full
+    ok_res = RC.admit_look_slot(MOD, [], max_live=4, live_total=3, load_reading=under, load_cfg=load_cfg)
+    full_res = RC.admit_look_slot(MOD, [], max_live=4, live_total=4, load_reading=under, load_cfg=load_cfg)
+    return ok(ok_res["admit"] and ok_res["takes_slot"] and ok_res["slot"] == "mod_slot"
+              and ok_res["live_after"] == 4 and (not full_res["admit"]) and "slots_full" in full_res["why"],
+              "a-look-with-no-live-run-takes-the-mod's-slot: tick look without live run takes mod slot and "
+              "respects max_live (ok=%s; full=%s)" % (ok_res["live_after"], full_res["why"]))
+
+
+def t_a_card_mark_with_no_game_work_releases_the_game():
+    marks = []
+    # Marking offline_build (no game work) while holding ArchBig -> 'save the scene and release the game'
+    off = RC.record_card_mark(marks, "offline_build", 1000, holding_game="ArchBig")
+    # Marking in_game (has game work) while holding ArchBig -> no release message
+    ig = RC.record_card_mark(marks, "in_game", 1100, holding_game="ArchBig")
+    # Marking offline_build with no game held -> no release message
+    no_g = RC.record_card_mark(marks, "offline_build", 1200, holding_game=None)
+    return ok(off["release_game"] and "save the scene and release the game" in off["message"]
+              and (not ig["release_game"]) and ig["message"] == ""
+              and (not no_g["release_game"]) and no_g["message"] == "",
+              "a-card-mark-with-no-game-work-releases-the-game: non-game card while holding game says "
+              "'save the scene and release the game'; game card says nothing (off=%r)" % (off["message"],))
+
+
+def t_the_ceiling_is_read_on_the_card():
+    marks = [{"card": "offline_build", "at": 100}, {"card": "in_game", "at": 200}]
+    usage = [(110, 400_000), (150, 300_000), (210, 800_000), (250, 700_000)]
+    split = RC.split_spend_by_cards(usage, marks, first_open_card="offline_build")
+    orders = []
+    res = RC.check_card_ceilings(MOD, split, ceiling_tokens=1_000_000, live_units=["rm-b1"],
+                                 order_fn=lambda units, why: orders.append((units, why)) or "act-1")
+    # offline_build=700k (under 1M), in_game=1.5M (over 1M -> 1 stop order + 1 NEEDS CONDUCTOR naming in_game)
+    under_res = RC.check_card_ceilings(MOD, split, ceiling_tokens=2_000_000, live_units=["rm-b1"],
+                                       order_fn=lambda units, why: "unexpected")
+    return ok(split == {"offline_build": 700_000, "in_game": 1_500_000}
+              and list(res["over"].keys()) == ["in_game"] and res["stop_ordered"] and len(orders) == 1
+              and len(res["needs_conductor"]) == 1 and "in_game" in res["needs_conductor"][0]
+              and not under_res["over"] and not under_res["stop_ordered"],
+              "the-ceiling-is-read-on-the-card: run split at card marks; in_game over ceiling triggers stop + "
+              "NEEDS CONDUCTOR naming in_game; under ceiling stops nothing (split=%s; nc=%s)"
+              % (split, res["needs_conductor"]))
+
+
+def t_a_mark_is_checked_against_the_acts():
+    # Run marked completed card 'offline_build' at t=100 while actually recording in_game acts at t=120, t=150
+    marks = [{"card": "offline_build", "at": 100}, {"card": "pre_human", "at": 200}]
+    acts = [{"at": 120, "card": "in_game", "kind": "live.run"},
+            {"at": 150, "card": "in_game", "kind": "look"}]
+    usage = [(110, 500_000), (140, 600_000), (220, 50_000)]
+    split = RC.split_spend_by_cards(usage, marks, acts=acts, first_open_card="offline_build")
+    return ok(split.get("in_game") == 1_100_000 and split.get("offline_build", 0) == 0
+              and split.get("pre_human") == 50_000,
+              "a-mark-is-checked-against-the-acts: tokens in interval marked offline_build but holding in_game "
+              "acts count on in_game (split=%s)" % (split,))
+
+
+def t_every_launch_has_a_card():
+    ledger = []
+    for kind, tok in (("look", 600_000), ("judge_fix", 500_000), ("neutral_fixer", 400_000),
+                      ("preparation", 300_000), ("reload", 200_000)):
+        RC.book_launch_spend(ledger, kind, "in_game", tok, run_id="r-" + kind)
+    # Missing/invalid card is refused
+    missing_refused = False
+    try:
+        RC.book_launch_spend(ledger, "look", None, 100_000)
+    except ValueError:
+        missing_refused = True
+    # Case from boundary.md: builder spends 20k + judges/launches spend 2M -> passes 2M ceiling on in_game
+    totals = RC.sum_card_spend({"in_game": 20_000}, ledger)
+    chk = RC.check_card_ceilings(MOD, totals, ceiling_tokens=2_000_000, live_units=["rm-b1"],
+                                 order_fn=lambda u, w: "act-2")
+    return ok(missing_refused and totals["in_game"] == 2_020_000 and "in_game" in chk["over"]
+              and chk["stop_ordered"] and len(chk["needs_conductor"]) == 1,
+              "every-launch-has-a-card: look/judge_fix/neutral_fixer/preparation/reload all booked on card; "
+              "builder 20k + launches 2M passes 2M ceiling (totals=%s; missing_refused=%s)"
+              % (totals, missing_refused))
+
+
+def t_a_segments_first_tokens_count_on_the_last_card():
+    # Segment 2: tokens before first mark at t=200 count on prev_last_card ('in_game')
+    seg2_usage = [(110, 120_000), (150, 80_000), (220, 300_000)]
+    seg2 = RC.split_spend_by_cards(seg2_usage, [{"card": "pre_human", "at": 200}],
+                                   prev_last_card="in_game", first_open_card="offline_build")
+    # Run with NO marks at all: all tokens count on first_open_card ('blind_challenge')
+    nomark = RC.split_spend_by_cards([(10, 50_000), (20, 75_000)], [],
+                                     prev_last_card=None, first_open_card="blind_challenge")
+    no_orphan = all(k in RC.CARDS for k in seg2) and all(k in RC.CARDS for k in nomark)
+    return ok(seg2 == {"in_game": 200_000, "pre_human": 300_000}
+              and nomark == {"blind_challenge": 125_000} and no_orphan
+              and sum(seg2.values()) == 500_000 and sum(nomark.values()) == 125_000,
+              "a-segment's-first-tokens-count-on-the-last-card: pre-mark tokens count on prev segment's last "
+              "card; unmarked run counts on first open card; zero orphan tokens (seg2=%s; nomark=%s)"
+              % (seg2, nomark))
+
+
+def t_a_look_taken_again_for_our_fault_counts_and_stops_at_two():
+    repo, sha, _tt = _make_mod_repo()
+    # Case A: refused blindness check twice in a row -> counts BOTH looks' tokens on card, stops at 2 with
+    # NEEDS CONDUCTOR, never sends a 3rd look
+    ledger_a = []
+    calls_a = [0]
+
+    def blind_fault_runner(**kw):
+        calls_a[0] += 1
+        return {
+            "session_id": "s-bl-%d" % calls_a[0],
+            "blindness_refused": "work marker found in prep",
+            "usage": {"input_tokens": 2000, "output_tokens": 500, "cache_read_input_tokens": 0,
+                      "cache_creation_input_tokens": 0},
+            "modelUsage": {"claude-opus-5-5": {"inputTokens": 2000, "outputTokens": 500}},
+        }
+
+    out_a = JB.run_look(
+        repo, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["BAR1"],
+        "roles/code_review.md", {"BAR1": "works"},
+        blind_fault_runner, card="offline_build", spend_ledger=ledger_a,
+    )
+    # Case B: live tick moved twice in a row -> counts BOTH looks' tokens on in_game, stops at 2 with NEEDS CONDUCTOR
+    ledger_b = []
+    calls_b = [0]
+
+    class _MovingBridge:
+        def __init__(self):
+            self.t = 100
+        def pause(self): pass
+        def loaded_build(self): return "b1"
+        def read_tick(self):
+            self.t += 5
+            return self.t
+        def scene_fingerprint(self): return "fp1"
+        def capture(self, name): return os.path.join(_TMP, name + ".png")
+        def state_read(self, name): return {"ok": True}
+
+    class _Lock:
+        def __init__(self): self.h = "rm-b1"
+        def holder(self, g): return self.h
+        def acquire_for_look(self, g, lid): self.h = lid
+        def restore_builder(self, g, prev, lid): self.h = prev
+
+    def live_runner(**kw):
+        calls_b[0] += 1
+        return {
+            "session_id": "s-mv-%d" % calls_b[0],
+            "verdict_obj": {"verdict": "PASS", "passed": [{"clause": "BAR1", "evidence": "ok"}]},
+            "usage": {"input_tokens": 3000, "output_tokens": 500, "cache_read_input_tokens": 0,
+                      "cache_creation_input_tokens": 0},
+            "modelUsage": {"claude-opus-5-5": {"inputTokens": 3000, "outputTokens": 500}},
+        }
+
+    out_b = JB.run_look(
+        repo, {"mod": MOD, "kind": "live_game", "sha": sha, "game": "ArchBig"}, tempfile.mkdtemp(dir=_TMP), ["BAR1"],
+        "roles/code_review.md", {"BAR1": "works"},
+        live_runner, bridge=_MovingBridge(), game_lock=_Lock(),
+        scene_contract={"captures": [], "state_reads": []}, deployed_build="b1",
+        card="in_game", spend_ledger=ledger_b,
+    )
+    a_ok = (calls_a[0] == 2 and out_a.get("void") and out_a.get("attempts") == 2
+            and len(ledger_a) == 2 and all(e["card"] == "offline_build" and e["tokens"] > 0 for e in ledger_a)
+            and "NEEDS CONDUCTOR" in str(out_a.get("needs_conductor") or ""))
+    b_ok = (calls_b[0] == 2 and out_b.get("void") and out_b.get("attempts") == 2
+            and len(ledger_b) == 2 and all(e["card"] == "in_game" and e["tokens"] > 0 for e in ledger_b)
+            and "NEEDS CONDUCTOR" in str(out_b.get("needs_conductor") or ""))
+    return ok(a_ok and b_ok,
+              "a-look-taken-again-for-our-fault-counts-and-stops-at-two: blindness fault and moved tick each "
+              "count both looks' tokens on card, stop at 2 with NEEDS CONDUCTOR, never send 3rd "
+              "(a_calls=%d ledger_a=%d; b_calls=%d ledger_b=%d)"
+              % (calls_a[0], len(ledger_a), calls_b[0], len(ledger_b)))
+
+
 def main(argv=None):
     tests = [t_report_cards_use_the_delta_across_versions,
              t_a_complete_card_ends_no_run,
@@ -1788,7 +1976,15 @@ def main(argv=None):
              t_a_new_segment_reconciles_first,
              t_a_cause_record_of_an_older_build_is_marked,
              t_a_full_context_is_not_a_stop,
-             t_a_waiting_run_wakes_within_fifty_minutes]   # named here: boundary_check reads which tests main() runs
+             t_a_waiting_run_wakes_within_fifty_minutes,
+             t_a_look_rides_on_its_runs_slot,
+             t_a_look_with_no_live_run_takes_the_mods_slot,
+             t_a_card_mark_with_no_game_work_releases_the_game,
+             t_the_ceiling_is_read_on_the_card,
+             t_a_mark_is_checked_against_the_acts,
+             t_every_launch_has_a_card,
+             t_a_segments_first_tokens_count_on_the_last_card,
+             t_a_look_taken_again_for_our_fault_counts_and_stops_at_two]   # named here: boundary_check reads which tests main() runs
     argv = sys.argv[1:] if argv is None else argv
     only = None
     if "--only" in argv:

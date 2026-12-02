@@ -929,21 +929,28 @@ def run_look(
     on_sealed=None,
     on_exchange=None,
     now=None,
+    card=None,
+    spend_ledger=None,
 ):
     """Execute one look end-to-end:
     1. Validate request (no builder words, exact computed scope).
     2. For live_game: verify loaded build == deployed build; acquire game lock for the look; take program evidence.
     3. Build allowed-list room (no history, no links, no forbidden files).
     4. Decide fork (verified prepared session) vs cold start; build clean env + launch spec.
-    5. Run judge_runner; check transcript stayed inside room; for live_game check tick & scene fp unchanged.
-       If moved or read outside room: void and retake ONCE.
+    5. Run judge_runner; check blindness, transcript inside room, and (for live_game) tick & scene fp unchanged.
+       If void for our fault: book spend on its card and retake ONCE; on the 2nd such look in a row on one scope,
+       stop with a NEEDS CONDUCTOR line and never send a 3rd time.
     6. Validate verdict against refusal_contract + fault keys; if malformed, re-ask judge ONCE.
-    7. Compute spend from result["usage"] (never modelUsage).
+    7. Compute spend from result["usage"] (never modelUsage) and book it on the card named at launch.
     8. Seal verdict under JUDGE.<look_id> BEFORE calling on_exchange or releasing the game lock back to the builder.
     9. Apply calibration gate: an UNTESTED/FAILED brief's REFUSE is stored and shown, starts_fix=False, holds_card=False.
     -> sealed verdict dict (or void/could-not-look dict)."""
+    import report_cards as RC
     validate_request(req, computed_scope)
     mod, kind, commit = req["mod"], req["kind"], req["sha"]
+    kind_cards = {"code_fix": "offline_build", "repaired_check": "offline_build",
+                  "blind_round": "blind_challenge", "live_game": "in_game", "art": "in_game"}
+    card_name = card or kind_cards.get(kind, "offline_build")
     is_live = (kind == "live_game")
     if is_live and (bridge is None or game_lock is None):
         raise CouldNotLook("live_game look requires bridge and game_lock")
@@ -961,6 +968,28 @@ def run_look(
     void_reasons = []
     fault_readings = []
     last_spend = 0
+
+    def _book(tok, lid, is_void):
+        if spend_ledger is not None:
+            RC.book_launch_spend(spend_ledger, "look", card_name, tok, run_id=lid, at=now, void=is_void)
+
+    def _our_fault_stop(lid, why_fault, tok):
+        _book(tok, lid, True)
+        void_reasons.append(why_fault)
+        fault_readings.append(FC.read(FC.LK.APPARATUS, why_fault))
+        _counted, skipped = FC.count(fault_readings)
+        if skipped.get(FC.LK.APPARATUS, 0) <= MAX_FAULT_RETAKES:
+            return None
+        nc = ("NEEDS CONDUCTOR %s: %d looks in a row on %s (%s) voided for our fault (%s); "
+              "spend counted on %s and not sent a 3rd time"
+              % (mod, attempt, kind, ",".join(computed_scope), "; ".join(void_reasons), card_name))
+        return {
+            "look_id": lid, "mod": mod, "kind": kind, "card": card_name, "commit": commit,
+            "verdict": "VOID", "void": True, "void_reasons": list(void_reasons),
+            "attempts": attempt, "spend_tokens": last_spend, "sealed": False,
+            "needs_conductor": nc,
+        }
+
     while True:
         attempt += 1
         look_id = "LOOK-%s-%s-%d-%s" % (mod, kind, attempt, uuid.uuid4().hex[:6])
@@ -1002,6 +1031,14 @@ def run_look(
                 "forked_from": fork_sid,
             }
 
+            # Check 0: refused blindness check on the look -> our fault, counts spend on card, retake once then stop
+            if res.get("blindness_refused"):
+                why_bl = "refused blindness check: %s" % str(res.get("blindness_refused"))
+                stopped_rec = _our_fault_stop(look_id, why_bl, spend_tokens)
+                if stopped_rec is None:
+                    continue
+                return stopped_rec
+
             # Check 1: transcript did not read outside the room (second detector)
             tp = res.get("transcript")
             if tp and os.path.isfile(tp):
@@ -1011,16 +1048,10 @@ def run_look(
                 )
                 if outside:
                     why_out = "read outside room: %s" % ", ".join(outside[:4])
-                    void_reasons.append(why_out)
-                    fault_readings.append(FC.read(FC.LK.APPARATUS, why_out))
-                    _counted, skipped = FC.count(fault_readings)
-                    if skipped.get(FC.LK.APPARATUS, 0) <= MAX_FAULT_RETAKES:
+                    stopped_rec = _our_fault_stop(look_id, why_out, spend_tokens)
+                    if stopped_rec is None:
                         continue
-                    return {
-                        "look_id": look_id, "mod": mod, "kind": kind, "commit": commit,
-                        "verdict": "VOID", "void": True, "void_reasons": list(void_reasons),
-                        "attempts": attempt, "spend_tokens": last_spend, "sealed": False,
-                    }
+                    return stopped_rec
 
             # Check 2: for live_game, tick and scene fingerprint did not move during look
             tick_end = None
@@ -1030,16 +1061,10 @@ def run_look(
                 if tick_end != live_ev["tick_start"] or fp_end != live_ev["scene_fp_start"]:
                     why_mv = "live state moved during look (tick %s->%s, fp %s->%s)" % (
                         live_ev["tick_start"], tick_end, live_ev["scene_fp_start"], fp_end)
-                    void_reasons.append(why_mv)
-                    fault_readings.append(FC.read(FC.LK.APPARATUS, why_mv))
-                    _counted, skipped = FC.count(fault_readings)
-                    if skipped.get(FC.LK.APPARATUS, 0) <= MAX_FAULT_RETAKES:
+                    stopped_rec = _our_fault_stop(look_id, why_mv, spend_tokens)
+                    if stopped_rec is None:
                         continue
-                    return {
-                        "look_id": look_id, "mod": mod, "kind": kind, "commit": commit,
-                        "verdict": "VOID", "void": True, "void_reasons": list(void_reasons),
-                        "attempts": attempt, "spend_tokens": last_spend, "sealed": False,
-                    }
+                    return stopped_rec
 
             # Check 3: validate refusal contract + fault keys; ask judge ONCE more if malformed
             given = given_builder(packet) if given_builder else {
@@ -1051,17 +1076,21 @@ def run_look(
             verdict_obj = res.get("verdict_obj")
             errs = validate_verdict(verdict_obj, given)
             reasked = False
+            reask_spend = 0
             if errs:
                 reasked = True
                 res2 = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=errs)
                 sp2 = fork_spend(res2, model=(prep_rec or {}).get("model", "opus"))
                 if not _is_blind(sp2):
+                    reask_spend = sp2
                     last_spend += sp2
                 verdict_obj = res2.get("verdict_obj")
                 errs = validate_verdict(verdict_obj, given)
                 if errs:
+                    _book(spend_tokens + reask_spend, look_id, True)
                     raise Refused("malformed judge verdict after re-ask: %s" % "; ".join(errs[:4]))
 
+            _book(spend_tokens + reask_spend, look_id, False)
             verdict_word = str(verdict_obj["verdict"]).upper()
             calibrated = (calibration_status == "CALIBRATED")
             starts_fix = (verdict_word == "REFUSE" and calibrated)
@@ -1071,6 +1100,7 @@ def run_look(
                 "look_id": look_id,
                 "mod": mod,
                 "kind": kind,
+                "card": card_name,
                 "commit": commit,
                 "scope": list(computed_scope),
                 "files": list(manifest["files"]),

@@ -1,11 +1,20 @@
 # BOUNDARY: the stage ceiling's spend count, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/maturation_dispatch.py`, `arrivals`, `_off_ceiling`, `stage_spent` and `offline_tokens`
-(what the tick compares with `stage_ceiling_tokens` before a launch). Item:
-`RIMMANDRAKE_TRACE_SLACK_STAGE_SIX_SPEND_BEFORE_FIRST_VISIT`. Written 2026-11-19. Each promise has a test of its name in
-`src/RimMandrake/rimflow/selftest_stage_ceiling_arrival.py`, whose fixture is GimmeSomeSlack's real Stage 6 box of that
-day (13 runs, nine started before the mod arrived at Stage 6, so the ceiling stopped it falsely). The count keeps no
-state between calls, so the page has no LIFE CYCLES.
+(what the tick compares with `stage_ceiling_tokens` before a launch), plus `src/RimMandrake/rimflow/report_cards.py`
+(`split_spend_by_cards`, `book_launch_spend`, `sum_card_spend`, `check_card_ceilings`) for runs that cross report cards.
+Item: `RIMMANDRAKE_TRACE_SLACK_STAGE_SIX_SPEND_BEFORE_FIRST_VISIT`; card-level spend booking added by
+`RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE` (`design/specs/2026-12-01-stages-are-report-cards/boundary.md`).
+Written 2026-11-19. Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_stage_ceiling_arrival.py`,
+whose fixture is GimmeSomeSlack's real Stage 6 box of that day (13 runs, nine started before the mod arrived at Stage 6,
+so the ceiling stopped it falsely). The count keeps no state between calls, so the page has no LIFE CYCLES.
+
+Under report cards (`report_cards.py`), a run crossing cards splits its tokens at its card marks (checked against its
+recorded acts); every launch (look, judge fix, neutral fixer repair, preparation, reload) books spend on its named card;
+a segment's tokens before its first mark count on the previous segment's last card (or the first open card, with zero
+orphan tokens); a look voided for our fault counts its tokens on its card and stops at two in a row with a NEEDS
+CONDUCTOR line; and a passed card ceiling reaches the live run as a stop order and one NEEDS CONDUCTOR line naming that
+card.
 
 ## ACCEPTS (the only inputs the count is built for)
 

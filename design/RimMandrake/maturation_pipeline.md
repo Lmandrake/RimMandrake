@@ -360,6 +360,7 @@ A `hold` blocks every advance until a later `release`.
 | Report cards, one builder run across cards, program card completion (`autocard`), stops reaching a live run (hold, `pipe off`, stage ceiling, cut after 2 acts), system-kill split (credits only act in flight), hourly and segment progress readings | `report_cards.py`, `maturation_dispatch.py`, `maturation_autonomy.py`, `control.py` | `selftest_report_cards.py` |
 | Judge beside the run & judge loop: listed room (no history, no links), Read-only prepared sessions & blindness check, fork spend from `usage`, program-taken live evidence & game lock, refusal-contract + fault keys, calibration gate, sealed verdicts, no second fresh-reader ticket, mod fixer & fair check repair, file hold, circle stops & standing 3rd-refusal neutral-fixer alarm | `judge_beside.py`, `fresh_reader.py`, `fast_add.py` | `selftest_report_cards.py` |
 | In-unit context reload & warm wait: fresh segment inside the same unit, clone and game lock on `state saved, restart me`, zero trial cost, standing rows kept, game state in `session.checkpoint`, reconcile-first segment packet (`stage again from the save`), stale causes marked `found on an older build`, full context not a stop, 50-minute foreground wait wake (`still waiting`) | `report_cards.py`, `modledger.py`, `roles/builder.md` | `selftest_report_cards.py` |
+| Spend booked on the card, slots & game release: card marks checked against recorded acts, every launch booked on its card, pre-mark segment tokens on last/first-open card, card-level ceiling stop + NEEDS CONDUCTOR naming the card, our-fault voided looks counted and stopped at two, looks ride on live builder slot under machine load line (tick looks without live run take mod slot), non-game card mark releases held game | `report_cards.py`, `judge_beside.py`, `machine_line.py` | `selftest_report_cards.py` |
 
 ### Designed but not built
 
@@ -374,8 +375,8 @@ A `hold` blocks every advance until a later `release`.
 - **Routing a stage-6 check to SteveDesktop** when it is the free game: the admission rule exists, no check carries a
   `testq` block, nothing routes.
 
-- **Spend on the card, over-measure for looks/reloads**
-  (`design/specs/2026-12-01-stages-are-report-cards/design.md` §14, tickets 5 and 6). Tickets 1 to 4 (`report_cards.py`,
+- **Over-measure for looks/reloads**
+  (`design/specs/2026-12-01-stages-are-report-cards/design.md` §14, ticket 6). Tickets 1 to 5 (`report_cards.py`,
   `judge_beside.py`, `modledger.py`) are built.
 
 ### Where the spec and the code disagree

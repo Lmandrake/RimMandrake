@@ -81,6 +81,8 @@ RELOAD_PHRASE = "state saved, restart me"
 # budget: danger=a wait for a look or a free game outlives the 1-hour prompt cache; ends no work: returns 'still waiting'
 # budget: so the run wakes warm and waits again
 WAIT_WAKE_MAX_S = 3000  # 50 minutes, under the 1-hour prompt cache (warm up to 57 min measured)
+GAME_WORK_CARDS = ("in_game",)   # cards whose work needs a live game; marking another card while holding a game releases it
+LAUNCH_KINDS = ("builder", "look", "judge_fix", "neutral_fixer", "preparation", "reload")
 
 
 def iso(t):
@@ -954,6 +956,163 @@ def wait_for(ready_fn, *, what="look", max_s=WAIT_WAKE_MAX_S, poll_s=5.0,
                     "message": "still waiting for %s (%ds elapsed)" % (what, int(elapsed))}
         dt = min(step, max(0.0, limit - elapsed))
         sleeper(dt)
+
+
+# ------------------------------------------------------------------ card spend, slots & game release (Ticket 5)
+def admit_look_slot(mod, live_builder_units, max_live, live_total, load_reading, load_cfg=None):
+    """Slot and machine-load gate for a look.
+    - Beside a live builder run on `mod`: the look rides on its builder run's slot (even when every run slot
+      is held by builder runs waiting for looks), starting while machine load is under machine_load_per_core
+      and waiting with a message when over the line.
+    - With no live builder run on `mod`: the look takes that mod's own run slot (respecting max_live and load)."""
+    import machine_line as MLN
+    over, load_why = MLN.over_line(load_reading, load_cfg)
+    has_builder = bool(live_builder_units)
+    if has_builder:
+        if over:
+            return {"admit": False, "wait": True, "slot": "builder_run", "takes_slot": False,
+                    "why": "waiting for machine load line before starting look on %s (%s)" % (mod, load_why)}
+        return {"admit": True, "wait": False, "slot": "builder_run", "takes_slot": False,
+                "live_after": live_total,
+                "why": "look on %s rides on its live builder run's slot under the machine load line" % mod}
+    if live_total is None or int(live_total) >= int(max_live):
+        return {"admit": False, "wait": True, "slot": "mod_slot", "takes_slot": True,
+                "why": "slots_full: %s live runs on advancing mods, max_live is %s" % (live_total, max_live)}
+    if over:
+        return {"admit": False, "wait": True, "slot": "mod_slot", "takes_slot": True,
+                "why": "waiting for machine load line before starting look on %s (%s)" % (mod, load_why)}
+    return {"admit": True, "wait": False, "slot": "mod_slot", "takes_slot": True,
+            "live_after": int(live_total) + 1,
+            "why": "look on %s with no live run takes the mod's own run slot" % mod}
+
+
+def record_card_mark(marks, card, at, *, holding_game=None):
+    """Record a builder run's card mark. Marking a card with no game work while holding a game lock returns
+    the line 'save the scene and release the game'; marking a card with game work returns none."""
+    if card not in CARDS:
+        raise ValueError("unknown card %r (want one of %s)" % (card, ", ".join(CARDS)))
+    m = {"card": card, "at": float(at)}
+    if isinstance(marks, list):
+        marks.append(m)
+    if holding_game and card not in GAME_WORK_CARDS:
+        return {
+            "mark": m,
+            "release_game": True,
+            "message": "save the scene and release the game (%s has no game work while holding %s)" % (
+                CARD_NAME[card], holding_game),
+        }
+    return {"mark": m, "release_game": False, "message": ""}
+
+
+def book_launch_spend(ledger, kind, card, tokens, *, run_id=None, at=None, void=False):
+    """Book spend for any launch (builder, look, judge_fix, neutral_fixer, preparation, reload) onto its card.
+    Refuses any launch with no valid card so no token is ever booked on no card."""
+    if kind not in LAUNCH_KINDS:
+        raise ValueError("unknown launch kind %r (want one of %s)" % (kind, ", ".join(LAUNCH_KINDS)))
+    if card not in CARDS:
+        raise ValueError("every launch must name a valid card (got %r)" % (card,))
+    if not isinstance(tokens, (int, float)) or isinstance(tokens, bool) or tokens < 0:
+        raise ValueError("tokens must be a non-negative number (got %r)" % (tokens,))
+    entry = {"kind": kind, "card": card, "tokens": int(round(tokens)), "run_id": run_id, "at": at, "void": bool(void)}
+    if isinstance(ledger, list):
+        ledger.append(entry)
+    return entry
+
+
+def split_spend_by_cards(usage, marks, *, acts=None, prev_last_card=None, first_open_card="offline_build"):
+    """Split a run's per-request usage [(epoch, tokens)] across report cards using its card marks, checked
+    against its recorded acts [{'at': epoch, 'card': card}].
+    - Tokens before the first mark count on prev_last_card (last mark of the previous segment), else first_open_card.
+    - A run with no marks counts on prev_last_card or first_open_card. No token is ever on no card.
+    - Where recorded acts between two marks belong to another card than the mark, those tokens count on the card
+      of the acts."""
+    fallback = prev_last_card if prev_last_card in CARDS else (
+        first_open_card if first_open_card in CARDS else CARDS[0])
+    ordered_marks = sorted(
+        (m for m in (marks or ()) if isinstance(m, dict) and m.get("card") in CARDS
+         and isinstance(m.get("at"), (int, float))),
+        key=lambda m: float(m["at"]),
+    )
+    ordered_acts = sorted(
+        (a for a in (acts or ()) if isinstance(a, dict) and a.get("card") in CARDS
+         and isinstance(a.get("at"), (int, float))),
+        key=lambda a: float(a["at"]),
+    )
+    # Build contiguous half-open intervals [lo, hi) with nominal card
+    intervals = []
+    if not ordered_marks:
+        intervals.append((float("-inf"), float("inf"), fallback))
+    else:
+        intervals.append((float("-inf"), float(ordered_marks[0]["at"]), fallback))
+        for i, m in enumerate(ordered_marks):
+            lo = float(m["at"])
+            hi = float(ordered_marks[i + 1]["at"]) if i + 1 < len(ordered_marks) else float("inf")
+            intervals.append((lo, hi, m["card"]))
+
+    totals = {}
+    for item in usage or ():
+        if not isinstance(item, (list, tuple)) or len(item) != 2:
+            continue
+        t, tok = item
+        if not isinstance(t, (int, float)) or not isinstance(tok, (int, float)) or isinstance(tok, bool) or tok < 0:
+            continue
+        tf = float(t)
+        chosen_card = fallback
+        for lo, hi, nom in intervals:
+            if lo <= tf < hi:
+                iv_acts = [a for a in ordered_acts if lo <= float(a["at"]) < hi]
+                if not iv_acts:
+                    chosen_card = nom
+                else:
+                    act_cards = {a["card"] for a in iv_acts}
+                    if nom not in act_cards:
+                        if len(act_cards) == 1:
+                            chosen_card = next(iter(act_cards))
+                        else:
+                            before = [a for a in iv_acts if float(a["at"]) <= tf]
+                            chosen_card = (before[-1] if before else iv_acts[0])["card"]
+                    elif len(act_cards) > 1:
+                        before = [a for a in iv_acts if float(a["at"]) <= tf]
+                        chosen_card = (before[-1] if before else iv_acts[0])["card"]
+                    else:
+                        chosen_card = nom
+                break
+        totals[chosen_card] = totals.get(chosen_card, 0.0) + float(tok)
+    return {c: int(round(v)) for c, v in totals.items() if v > 0}
+
+
+def sum_card_spend(card_totals, launch_ledger=None):
+    """Combine builder card totals with every booked launch (look, judge_fix, neutral_fixer, preparation, reload).
+    Refuses any entry missing a valid card."""
+    out = {}
+    for c, v in (card_totals or {}).items():
+        if c not in CARDS:
+            raise ValueError("invalid card %r in card_totals" % (c,))
+        out[c] = out.get(c, 0) + int(round(v))
+    for e in launch_ledger or ():
+        if not isinstance(e, dict) or e.get("card") not in CARDS:
+            raise ValueError("launch entry missing valid card: %r" % (e,))
+        out[e["card"]] = out.get(e["card"], 0) + int(round(e.get("tokens") or 0))
+    return out
+
+
+def check_card_ceilings(mod, card_totals, ceiling_tokens, *, live_units=(), order_fn=None):
+    """Read the stage ceiling on each card. Any card over ceiling_tokens gets one NEEDS CONDUCTOR line naming
+    that card, and live_units receive one stop order. Cards at or under ceiling_tokens stop nothing."""
+    over = {}
+    nc = []
+    for c in CARDS:
+        spent = int((card_totals or {}).get(c) or 0)
+        if spent > int(ceiling_tokens):
+            over[c] = spent
+            nc.append("NEEDS CONDUCTOR %s: card %s (%s) spent %d weighted tokens, past the %d ceiling" % (
+                mod, c, CARD_NAME[c], spent, int(ceiling_tokens)))
+    stop_act = None
+    if over and live_units and order_fn:
+        why = "; ".join("card %s (%s) spent %d past %d ceiling" % (c, CARD_NAME[c], v, int(ceiling_tokens))
+                        for c, v in over.items())
+        stop_act = order_fn(list(live_units), "report card stop: the spend line is passed: %s" % why)
+    return {"over": over, "stop_ordered": bool(stop_act), "stop_act": stop_act, "needs_conductor": nc}
 
 
 # ------------------------------------------------------------------ the builder's brief

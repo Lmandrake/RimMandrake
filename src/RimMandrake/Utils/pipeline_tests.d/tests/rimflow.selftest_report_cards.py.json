@@ -5,6 +5,7 @@
     "src/RimMandrake/rimflow/report_cards.py",
     "src/RimMandrake/rimflow/judge_beside.py",
     "src/RimMandrake/rimflow/modledger.py",
+    "src/RimMandrake/rimflow/machine_line.py",
     "src/RimMandrake/rimflow/fresh_reader.py",
     "src/RimMandrake/rimflow/fast_add.py",
     "src/RimMandrake/rimflow/refusal_contract.py",

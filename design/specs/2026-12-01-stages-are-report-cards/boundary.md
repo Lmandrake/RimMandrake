@@ -2,18 +2,19 @@
 
 > **The owner (about 2:25 PM PST 2026-12-01):** "report cards is a dumb description... It really should be stated more like 'A single session, work bundle, or rejuvenating session can pass as many stages as there is evidence without requiring handoff, ticketing, re-instantiation, and the loss of context that implies.'"
 
-**A page of promises for machinery that is partly built.** Tickets 1 to 4 of `design.md` §14 are built; the promises
+**A page of promises for machinery that is partly built.** Tickets 1 to 5 of `design.md` §14 are built; the promises
 of the other tickets carry their PLANNED marks. The design is `design.md` in this folder. Item
 `RIMMANDRAKE_MAKE_STAGES_REPORT_CARDS_ONE_RUN_COMPLETES_NO_REBIRTH`. His rulings: the OWNER notes of 12:16 AM and
 about 12:19 AM PST 2026-12-01 on that item, and of about 12:12 AM on
 `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE` (`design.md` §1 holds each one word for word).
 Merged once with the blind review (`blind_review.md`) on 2026-12-01.
 
-Code that this page names (built by tickets 1 to 4):
+Code that this page names (built by tickets 1 to 5):
 
 - `src/RimMandrake/rimflow/report_cards.py` (new): the cards, the delta, a card completed by a program, the stop
   causes, the cut, the kill split, the hour and segment readings (`observe`), in-unit context reload & 50-min warm wait,
-  the builder brief's `CARDS_RULE`.
+  card-level spend booking (marks checked against acts, every launch booked on its card, look slot riding, game release
+  at non-game card marks), the builder brief's `CARDS_RULE`.
 - `src/RimMandrake/rimflow/judge_beside.py` (new): the room, prepare, look, live evidence & game lock, blindness check,
   sealed verdicts, the judge loop (mod fixer, fair check repair, file hold, circle stops, standing counts, dead forks).
 - `src/RimMandrake/rimflow/modledger.py`: game state on `session.checkpoint`, stale causes marked `found on an older build`.
@@ -139,12 +140,12 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   A segment of a live run that ends (a reload, or the end and restart of the run) with the same open set of line
   items as it started gets the stop order and one NEEDS CONDUCTOR line, by the test that judges an ended run today
   (`progressed`); a segment that closed a line item gets neither.
-- **a-look-rides-on-its-run's-slot.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+- **a-look-rides-on-its-run's-slot.**
   With every run slot held by a builder run that waits for a look, each look still starts while the machine's load
   is under its line; over the line the look waits and says so.
-- **a-look-with-no-live-run-takes-the-mod's-slot.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+- **a-look-with-no-live-run-takes-the-mod's-slot.**
   A look that the tick starts for a mod with no live run counts on that mod's own run slot.
-- **a-card-mark-with-no-game-work-releases-the-game.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+- **a-card-mark-with-no-game-work-releases-the-game.**
   A run that marks a card with no game work while it holds a game's lock gets the line "save the scene and release
   the game"; a mark for a card with game work gets none.
 
@@ -319,21 +320,21 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ### Spend on the card
 
-- **the-ceiling-is-read-on-the-card.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+- **the-ceiling-is-read-on-the-card.**
   The tokens of a run that crossed cards are split at its card marks; when the sum of one card passes the stage
   ceiling, the run gets the stop order and one NEEDS CONDUCTOR line names that card; a card under its line stops
   nothing.
-- **a-mark-is-checked-against-the-acts.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+- **a-mark-is-checked-against-the-acts.**
   Where the acts that a run recorded between two marks (rows, looks, fixes) belong to another card than the mark,
   those tokens count on the card of the acts. (The case: a run that marks a complete card while it works on in-game
   repairs.)
-- **every-launch-has-a-card.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+- **every-launch-has-a-card.**
   A look, a judge's fix, a neutral fixer's repair, a preparation and a reload are each booked on the card that the
   program named at the launch. (The case: a builder that spends 20k and judges that spend 2M pass the card's line.)
-- **a-segment's-first-tokens-count-on-the-last-card.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+- **a-segment's-first-tokens-count-on-the-last-card.**
   The tokens of a segment before its first mark count on the card of the last mark of the segment before; a run with
   no mark counts on the first open card. No token is on no card.
-- **a-look-taken-again-for-our-fault-counts-and-stops-at-two.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+- **a-look-taken-again-for-our-fault-counts-and-stops-at-two.**
   A look that is void for a moved game tick or scene, a read outside its room or a refused blindness check counts
   its tokens on its card; the second such look in a row on one scope stops with a NEEDS CONDUCTOR line and is not
   sent a third time.
