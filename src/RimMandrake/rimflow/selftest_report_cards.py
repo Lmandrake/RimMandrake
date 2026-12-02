@@ -1151,6 +1151,512 @@ def t_live_wait_uses_only_actionable_orders():
               "CLI wait keeps waiting through a warning and returns the write-now order")
 
 
+def t_a_withdrawn_scope_does_not_cut_a_live_run():
+    db = os.path.join(tempfile.mkdtemp(dir=_TMP), "control.sqlite")
+    _CONTROL.init(db)
+    st = {"mods": {MOD: {}}}
+    facts = live_facts()
+    fx = MD.cards_fx(cfg(), st, facts, [], _TMP)
+    cuts = []
+    fx.update(ceiling=lambda _m: None, session=lambda _u: None, usage=lambda _u: [],
+              acts=lambda _u: [], kill=lambda unit: cuts.append(unit))
+    with patch.dict(os.environ, {"RM_CONTROL_DB": db}):
+        _CONTROL.switch("all", True, "pause all fixture runs", p=db)
+        RC.observe(cfg(), st, facts, [], {}, NOW, {}, fx)
+        order = st["cards"]["orders"]["rm-b1"]
+        _CONTROL.order_runs(["rm-other"], "at_easy_spot", "his hold", kind="stop", scope="hold:Other", p=db)
+        withdrawn = _CONTROL.switch("all", False, "carry on", p=db)
+        fx["acts"] = lambda _u: [NOW + 1, NOW + 2]
+        RC.observe(cfg(), st, facts, [], {}, NOW + 60, {}, fx)
+        other = RC.unit_stop_check("rm-other", db)()
+    return ok(order["scope"] == "all" and len(withdrawn.get("withdrawn", [])) == 1 and not cuts
+              and other == "at_easy_spot: his hold", "lifting the fixture's all scope lifts its stop only")
+
+
+def t_the_stop_follows_the_switch_that_issued_it():
+    root = tempfile.mkdtemp(dir=_TMP)
+    db = os.path.join(root, "control.sqlite")
+    hold_file = os.path.join(root, "holds.json")
+    with open(hold_file, "w", encoding="utf-8") as fh:
+        json.dump({"holds": []}, fh)
+    _CONTROL.init(db)
+    readings = []
+    with patch.dict(os.environ, {"RM_CONTROL_DB": db, "RM_OWNER_HOLD_FILE": hold_file}):
+        for layer in ("control", "owner"):
+            for scope in ("mod:" + MOD, "all"):
+                st, facts, cuts = {"mods": {MOD: {}}}, live_facts(), []
+                fx = MD.cards_fx(cfg(), st, facts, [], _TMP)
+                fx.update(ceiling=lambda _m: None, session=lambda _u: None, usage=lambda _u: [],
+                          acts=lambda _u: [], kill=lambda unit: cuts.append(unit))
+                _CONTROL.switch(scope, True, "pause", layer=layer, owner_said="fixture pause", p=db)
+                RC.observe(cfg(), st, facts, [], MD.OH.load(), NOW, {}, fx)
+                withdrawn = _CONTROL.switch(scope, False, "carry on", layer=layer, owner_said="fixture lift", p=db)
+                fx["acts"] = lambda _u: [NOW + 1, NOW + 2]
+                RC.observe(cfg(), st, facts, [], MD.OH.load(), NOW + 60, {}, fx)
+                readings.append((layer, scope, len(withdrawn.get("withdrawn", [])), cuts))
+    return ok(all(count == 1 and not cuts for _, _, count, cuts in readings),
+              "each real switch lifts its own pending stop: %s" % readings)
+
+
+def t_ticketless_judge_backstop_books_its_failed_launch():
+    root, _, _ = _make_mod_repo()
+    st = {"mods": {MOD: {}}}
+    facts = {MOD: offline_facts(owed="build", refused_bars=["B1"], live_units=[])}
+    with patch.object(MD, "launch_stage", return_value=(0, "STARTED rm-builder", "rm-builder")):
+        rows, _ = MD.decide(cfg(), st, facts, NOW)
+        MD.execute(root, cfg(), st, rows, [MOD], NOW, fx={"file": lambda *_: (True, "filed")})
+    book = st["mods"][MOD].get("launches") or []
+    facts = {MOD: offline_facts(stage="blind_challenge", owed="cycle", cycle=1, visit_first=1, live_units=[],
+                               certificate={"ok": True})}
+    rows, launches = MD.decide(cfg(), st, facts, NOW + 60)
+    with patch.object(MD, "launch_card_look", return_value=(1, "fixture refused", None)) as launch:
+        MD.execute(root, cfg(), st, rows, launches, NOW + 60)
+    after, again = MD.decide(cfg(), st, facts, NOW + 120)
+    return ok(book and book[-1]["version"] == "0.3.0" and launch.call_count == 1 and rows[0].get("need")
+              and after[0]["decision"] == "stopped" and not again,
+              "the finished builder's version starts a ticketless backstop with a bounded failure")
+
+
+def t_prepared_role_resolves_its_room_and_concrete_model():
+    import role_launch as RL
+    root = tempfile.mkdtemp(dir=_TMP)
+    room = tempfile.mkdtemp(dir=_TMP)
+    role, tp = os.path.join(room, "judge.md"), os.path.join(room, "transcript.jsonl")
+    with open(tp, "w", encoding="utf-8") as fh:
+        json.dump({"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "name": "Read", "input": {"file_path": "judge.md"}}]}}, fh)
+    seen = []
+    def read(argv, **_):
+        seen.append(argv[argv.index("--model") + 1])
+        return {"transcript": tp}
+    with patch.dict(os.environ, {RL.MODEL_VARS["fable"]: "claude-fable-5-2"}):
+        try:
+            record = JB.prepare_session(MOD, "blind_round", room, [role], read, model="fable", repo_root=root)
+            valid = JB.verify_fork_target(record, repo_root=root)[0]
+        except JB.Refused:
+            valid = False
+    return ok(valid and seen == ["claude-fable-5-2"],
+              "a relative Read is checked in the actual room on the configured model")
+
+
+def t_a_fork_watchdog_measures_the_forks_session():
+    import spend_watchdog as SW
+    argv = JB.judge_launch_spec(_TMP, "blind_round", fork_session_id="prepared")["argv"]
+    pinned, sid, resumed = SW.pin_session([*argv, "--session-id", "fork"])
+    return ok(sid == "fork" and resumed and pinned.count("--session-id") == 1,
+              "the watchdog measures the new fork transcript")
+
+
+def t_a_readable_exit_does_not_wait_for_settle():
+    results = {}
+    for stage, number in (("offline_build", {}), ("blind_challenge", {"cycle": 1}), ("in_game", {"visit": 1})):
+        facts = offline_facts(stage=stage, owed="ready to advance" if not number else "exit met", last_end=NOW - 1,
+                              refused_bars=[], exit={"state": "met", "why": ["the recorded rows pass"]}, **number)
+        state = {"mods": {MOD: {"watch": {"unit": "rm-ended", "refused": 1, "ids": ["B1"]}}}}
+        rows, launches = MD.decide(cfg(), state, {MOD: facts}, NOW)
+        results[stage] = (rows[0]["decision"], launches)
+    return ok(results == {"offline_build": ("ready", []), "blind_challenge": ("exit_met", []),
+                          "in_game": ("exit_met", [])}, "each readable card exit bypasses settling: %s" % results)
+
+
+def t_live_judge_launch_seals_its_look():
+    root, _, table = _make_mod_repo()
+    table["bars"] = [{"id": "B1", "proves_at": "4-5", "decides": ["B1"]}]
+    sha = commit_file(root, "design/concepts/%s/version/test_table.json" % MOD, json.dumps(table))
+    git(root, "update-ref", "refs/remotes/origin/main", sha)
+    seen = []
+
+    def model(argv, *, cwd, env, input, **_):
+        seen.append((argv, cwd, json.loads(input.split("\n", 1)[1]) if input.startswith("Judge packet\n") else None))
+        sid = argv[argv.index("--session-id") + 1]
+        path = os.path.join(_TMP, sid + ".jsonl")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("{}\n")
+        reply = {"session_id": sid, "result": json.dumps({"verdict": "PASS"}),
+                 "usage": {"input_tokens": 100, "output_tokens": 10}}
+        return subprocess.CompletedProcess(argv, 0, json.dumps(reply), "")
+
+    import detached_helper as DH
+    with patch.object(DH, "find_transcript", side_effect=lambda sid: os.path.join(_TMP, sid + ".jsonl")), \
+         patch.object(DH, "carry_session", return_value="prepared transcript"), \
+         patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": tempfile.mkdtemp(dir=_TMP)}):
+        prep_rc = JB.main(["prepare", MOD, "blind_round", "--sha", sha], root=root, runner=model)
+        look_rc = JB.main(["look", MOD, "blind_round", "--sha", sha], root=root, runner=model)
+    verdict = JB.has_sealed_look(sha, root=root, mod=MOD)
+    return ok(prep_rc == look_rc == 0 and len(seen) == 2 and "--fork-session" in seen[-1][0]
+              and seen[-1][2]["mod"] == MOD and verdict and verdict.get("kind") == "blind_round",
+              "production prepare and look fork once and seal a covering verdict")
+
+
+def t_repaired_check_look_reads_the_two_published_runs():
+    import detached_helper as DH
+    import maturation as M
+
+    root, _, table = _make_mod_repo()
+    commit = commit_file(root, "design/concepts/%s/version/test_table.json" % MOD, json.dumps(table))
+    path = "design/concepts/%s/%s" % (MOD, M.EARLY_FILE)
+    row = {"test": "B1", "builder_repaired": True, "repair_commit": commit,
+           "repair": {"red": {"rc": 1, "command": "read the plant"}, "green": {"rc": 0, "command": "read the build"}}}
+    head = commit_file(root, path, json.dumps(row) + "\n")
+    git(root, "update-ref", "refs/remotes/origin/main", head)
+    packets = []
+
+    def model(argv, *, input, **_):
+        answer = "READY"
+        if input.startswith("Judge packet\n"):
+            packets.append(json.loads(input.split("\n", 1)[1]))
+            answer = json.dumps({"verdict": "PASS"})
+        sid = argv[argv.index("--session-id") + 1]
+        with open(os.path.join(_TMP, sid + ".jsonl"), "w", encoding="utf-8") as fh:
+            fh.write("{}\n")
+        return subprocess.CompletedProcess(argv, 0, json.dumps({"session_id": sid, "result": answer}), "")
+
+    with patch.object(DH, "find_transcript", side_effect=lambda sid: os.path.join(_TMP, sid + ".jsonl")), \
+         patch.object(DH, "carry_session", return_value="prepared transcript"), \
+         patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": tempfile.mkdtemp(dir=_TMP)}):
+        rc = JB.main(["look", MOD, "repaired_check", "--sha", commit], root=root, runner=model)
+    verdict = JB.read_sealed_verdicts(root, MOD)
+    return ok(rc == 0 and len(packets) == 1 and packets[0]["evidence"]["repair_readings"] == {"B1": row["repair"]}
+              and JB.repaired_check_row_counts(row, verdict)[0], "the repaired check look seals both recorded readings")
+
+
+def t_program_live_look_takes_the_picture_in_the_held_game():
+    import detached_helper as DH
+    import game_lock as GL
+    import scene_world
+
+    root, _, table = _make_mod_repo()
+    base = "design/concepts/%s/version/" % MOD
+    table["bars"] = [{"id": "B1", "proves_at": "6", "decides": ["B1"]}]
+    commit_file(root, base + "test_table.json", json.dumps(table))
+    sha = commit_file(root, base + "judge_look_scenes.json", json.dumps({"scenes": {"fixture": {
+        "bars": ["B1"], "captures": {"station": [1, 2, 3, 4]}, "state_reads": ["station"]}}}))
+    git(root, "update-ref", "refs/remotes/origin/main", sha)
+    calls, pictures, closed = [], [], []
+
+    class Bridge:
+        def call(self, tool, args):
+            calls.append(tool)
+            if tool == "jawa/artboard_capture":
+                with open(args["path"], "wb") as fh:
+                    fh.write(b"fixture image")
+                return {"fileSizeBytes": 13, "cameraRestored": True}
+            if tool == "rimworld/get_game_info":
+                return {"ticksGame": 42}
+            return {"success": True, "isCompleteList": True}
+
+        def close(self):
+            closed.append(True)
+
+    def model(argv, *, cwd, input, **_):
+        answer = "READY"
+        if input.startswith("Judge packet\n"):
+            cap, = json.loads(input.split("\n", 1)[1])["evidence"]["captures"]
+            with open(os.path.join(cwd, cap["path"]), "rb") as fh:
+                pictures.append((cap["build"], cap["tick"], fh.read()))
+            answer = json.dumps({"verdict": "PASS"})
+        sid = argv[argv.index("--session-id") + 1]
+        with open(os.path.join(_TMP, sid + ".jsonl"), "w", encoding="utf-8") as fh:
+            fh.write("{}\n")
+        return subprocess.CompletedProcess(argv, 0, json.dumps({"session_id": sid, "result": answer}), "")
+
+    with patch.object(DH, "find_transcript", side_effect=lambda sid: os.path.join(_TMP, sid + ".jsonl")), \
+         patch.object(DH, "carry_session", return_value="prepared transcript"), \
+         patch.object(GL, "query", return_value={"mine": True, "generation": 23}), \
+         patch.object(JB.LiveEvidence, "identity", return_value=("fixture-build", "fixture-list")), \
+         patch.object(scene_world, "RealBridge", return_value=Bridge()) as connector, \
+         patch.object(scene_world.RealWorld, "picture_path", side_effect=lambda root, name: os.path.join(root, name + ".png")), \
+         patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": tempfile.mkdtemp(dir=_TMP)}):
+        rc = JB.main(["look", MOD, "live_game", "--sha", sha, "--game", "ArchSmall", "--scene", "fixture"],
+                     root=root, runner=model)
+    return ok(rc == 0 and connector.call_args.args == ("b",) and closed == [True]
+              and pictures == [("fixture-build", 42, b"fixture image")]
+              and calls.count("jawa/artboard_capture") == 1 and calls[0] == "rimworld/pause_game",
+              "the program takes, stamps, fences and sends the named game's fresh capture")
+
+
+def t_live_look_refuses_stale_xml_and_accepts_the_loaded_commit():
+    import build_match as BM
+    import game_instance as GI
+    import loaded_build as LB
+    import time
+
+    root = temp_repo()
+    item = "src/RimMandrake/%s/Defs/Item.xml" % MOD
+    commit_file(root, item, "old def")
+    commit = commit_file(root, item, "new def")
+    folder = tempfile.mkdtemp(dir=_TMP)
+    os.makedirs(os.path.join(folder, "Defs"))
+    deployed = os.path.join(folder, "Defs", "Item.xml")
+    with open(deployed, "w", encoding="utf-8") as fh:
+        fh.write("old def")
+
+    class Bridge:
+        def call(self, tool, args):
+            return {"success": True, "loaded": {"pid": 21}}
+
+    calls = []
+    def read(start):
+        with patch.object(GI, "game_dir", return_value=_TMP), patch.object(GI, "data_dir", return_value=_TMP), \
+             patch.object(GI, "procs", return_value=[{"pid": 21, "start": start}]), \
+             patch.object(BM, "_mod_folder", return_value=("fixture.mod", folder)), \
+             patch.object(LB, "loaded", return_value={"verdict": LB.NO_ASM, "fingerprint": "fixture", "why": []}):
+            live = JB.LiveEvidence(root, MOD, "b", {}, folder, Bridge(), commit)
+            try:
+                calls.append(bool(live.identity()[0]))
+            except JB.Refused:
+                calls.append("refused")
+            except JB.CouldNotLook:
+                calls.append("unreadable")
+
+    read(time.time() + 1)
+    start = time.time() - 1
+    with open(deployed, "w", encoding="utf-8") as fh:
+        fh.write("new def")
+    read(start)
+    read(time.time() + 1)
+    return ok(calls == ["refused", "refused", True],
+              "a live XML-only look requires committed deployed bytes from before the named process: %s" % calls)
+
+
+def t_live_builder_reloads_under_one_unit():
+    import detached_helper as DH
+    import game_lock as GL
+    import maturation as M
+
+    root = temp_repo()
+    base = "design/concepts/%s/version/" % MOD
+    commit_file(root, "src/RimMandrake/%s/Kernel.cs" % MOD, "class Kernel { int Ok() => 1; }")
+    commit_file(root, base + "VERSION.json", json.dumps({"version": "0.3.0"}))
+    commit_file(root, base + "stage_record.json", json.dumps({"version": "0.3.0", "stage": "blind_challenge",
+                                                              "cycles": {"total": 1, "visit": 1}, "moves": []}))
+    table = {"version": "0.3.0", "bars": [{"id": "B1", "proves_at": "4-5", "decides": ["T1"]}],
+             "tests": {"T1": {"id": "T1", "kind": "offline", "command": "true"},
+                       "T_GAME": {"id": "T_GAME", "kind": "live_minimal", "stage": "6", "tier": "fixture",
+                                  "reads": ["src/RimMandrake/%s/Kernel.cs" % MOD]}}}
+    sha = commit_file(root, base + "test_table.json", json.dumps(table))
+    git(root, "update-ref", "refs/remotes/origin/main", sha)
+    st = {"mods": {MOD: {"launches": [{"unit": "rm-builder", "stage": "offline_build", "cards": True}]}}}
+    f = {MOD: offline_facts(stage="blind_challenge", owed="cycle", cycle=1, visit_first=1,
+                           live_units=["rm-builder"], certificate={"ok": True})}
+    rows, launches = MD.decide(cfg(), st, f, NOW)
+    starts, models, published, readings, segments, done = [], [], [], [], [], []
+    in_game = []
+
+    def model(argv, *, cwd, env, input, **_):
+        models.append(input)
+        answer = "READY"
+        if input.startswith("Run the independent lane-1"):
+            answer = json.dumps({"lane1_rows": [{"id": "lane1", "bars": ["B1"], "verdict": "PASS",
+                                                 "kind": "check", "cases": 1, "detail": "fixture response"}]})
+        elif input.startswith("Judge packet\n"):
+            answer = json.dumps({"verdict": "PASS", "blind_receipt": {
+                "reruns": [{"test": "T1", "command": "true", "rc": 0, "result": "PASS"}],
+                "faults": [], "tests_edited": [], "planted_results": [{"id": "fixture-plant", "caught": True,
+                                                                        "tree_clean_after": True}]}})
+        sid = argv[argv.index("--session-id") + 1]
+        with open(os.path.join(_TMP, sid + ".jsonl"), "w", encoding="utf-8") as fh:
+            fh.write("{}\n")
+        return subprocess.CompletedProcess(argv, 0, json.dumps({"session_id": sid, "result": answer,
+            "modelUsage": {"claude-opus-4-7": {}}, "usage": {"input_tokens": 100, "output_tokens": 10,
+            "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}}), "")
+
+    def start(argv, **_):
+        starts.append(argv)
+        script = next(i for i, word in enumerate(argv) if word.endswith("/judge_beside.py"))
+        readings.append(JB.main(argv[script + 1:], root=root, runner=model, take=lambda _: (root, "fixture"),
+                                publish=lambda clone, paths: published.extend(paths)))
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    def old_launch(*_args, **_kwargs):
+        raise AssertionError("the stage path filed a cold judge ticket")
+
+    unit = "rm-builder"
+    brief = os.path.join(root, "fixture-brief.md")
+    with open(brief, "w", encoding="utf-8") as fh:
+        fh.write("Build TestMod 0.3.0 through its report cards")
+    rec = {"unit": unit, "clone": root, "seat": "BENCH", "item": "FIXTURE", "state": root, "brief_file": brief,
+           "out": brief + ".out", "err": brief + ".err", "budget_usd": 0, "model": "opus",
+           "env": {"RM_REPORT_CARDS": "1", "RM_CONTROL_MOD": MOD}}
+
+    def builder(argv, *, cwd, env, input, **_):
+        segments.append((cwd, env["RM_DRIVER_PID"], input))
+        if len(segments) == 1:
+            RC.write_card(root, MOD, "offline_build", {"met": True}, sha, NOW)
+            done.extend(MD.execute(root, cfg(), st, rows, launches, NOW, fx={"known": lambda: set(), "file": old_launch,
+                                                                            "judge_unit_runner": start}))
+            reply = "state saved, restart me"
+        else:
+            exit_read = M.read_exit(root, MOD, 1)
+            if exit_read["state"] == "met":
+                AUT.card_and_land(root, MOD, "blind_challenge", "in_game", exit_read["why"][0], NOW + 60,
+                                  land=lambda *_: "PUBLISHED fixture", stage="blind_challenge")
+            M.record_early_row(root, MOD, rec["item"], {
+                "test": "T_GAME", "verdict": "PASS", "outcome": "SUCCESS", "site_checked": True,
+                "site": {"fixture": True}, "mod_sha": sha, "game": "ArchSmall", "command": "fixture scene",
+                "evidence": "fixture", "mod_hash": "fixture-build", "game_build": "fixture game",
+                "held": [], "active_mods": ["fixture.mod"], "tier": "fixture"})
+            reading = M.read_ingame_exit(root, MOD, 1)
+            in_game.append(reading)
+            if reading["state"] == "met":
+                AUT.card_and_land(root, MOD, "in_game", "pre_human", reading["why"][0], NOW + 61,
+                                  land=lambda *_: "PUBLISHED fixture", stage="in_game")
+            reply = "build cards complete"
+        sid = argv[argv.index("--session-id") + 1]
+        return subprocess.CompletedProcess(argv, 0, json.dumps({"result": reply, "session_id": sid}), "")
+
+    checkpoint = {"game": "ArchSmall", "deployed_build": "fixture-build", "scene_save": "fixture-save"}
+    rows_written = [{"test": "T1", "build": "fixture-build", "verdict": "PASS"}]
+    launch = DH.launch_argv(rec, "", "fixture transport")
+    with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": tempfile.mkdtemp(dir=_TMP)}), \
+         patch.object(DH, "find_transcript", side_effect=lambda sid: os.path.join(_TMP, sid + ".jsonl")), \
+         patch.object(DH, "carry_session", return_value="prepared transcript"), \
+         patch.object(DH, "read_item", return_value=None), \
+         patch.object(DH, "card_segment_evidence", return_value=(checkpoint, rows_written, [])), \
+         patch.object(M, "certificate", return_value={"ok": True, "rows": []}), \
+         patch.object(GL, "query_all", return_value=[{"game": "b", "holder": {"pid": os.getpid()}, "generation": 23}]), \
+         patch.object(GL, "aim_env", side_effect=lambda _, env: env), patch.object(GL, "release") as release:
+        builder_rc = DH.run_card_unit(rec, launch[launch.index("segments") + 4:], runner=builder)
+    seal = JB.has_sealed_look(sha, root=root, mod=MOD)
+    exit_state = M.read_exit(root, MOD, 1)["state"]
+    unrelated = commit_file(root, "unrelated.txt", "an unrelated change")
+    stale = commit_file(root, "src/RimMandrake/%s/Kernel.cs" % MOD, "class Kernel { int Ok() => 0; }")
+    still_current = JB.cycle_inputs_current(root, MOD, 1, unrelated)
+    new_commit_needs_look = JB.cycle_inputs_current(root, MOD, 1, stale)
+    return ok(len(starts) == 1 and sha in starts[0] and readings == [0] and len(models) == 3
+              and len(done) == 1 and done[0].get("beside") == ["rm-builder"]
+              and len(published) == 2 and seal and seal.get("cycle") == 1 and exit_state == "met"
+              and still_current is True and new_commit_needs_look is False and builder_rc == 0
+              and len(segments) == 2 and segments[0][:2] == segments[1][:2]
+              and "Standing rows" in segments[1][2] and release.call_count == 1
+              and in_game and in_game[0]["state"] == "met" and M.load(root, MOD)["stage"] == "pre_human"
+              and all(RC.completion_of(M.load(root, MOD), c) for c in ("offline_build", "blind_challenge", "in_game")),
+              "one fixture builder completes its build cards with a reload and a sealed program look: %s"
+              % ([reading["state"] for reading in in_game],))
+
+
+def t_publish_reads_the_judges_room_and_file_hold():
+    import publish as P
+
+    root = temp_repo()
+    room = tempfile.mkdtemp(dir=_TMP)
+    store = tempfile.mkdtemp(dir=_TMP)
+    path = "src/RimMandrake/TestMod/Kernel.cs"
+    calls = []
+    readings = []
+    with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": store, "RM_JUDGE_ROOM": room}), \
+         patch.object(P, "_publish", side_effect=lambda *a, **k: calls.append(a[1])):
+        try:
+            P.publish(root, [path], "fixture", cwd=room)
+        except P.Refuse as exc:
+            readings.append(str(exc))
+        hold = JB.FileHold(os.path.join(store, "file_holds"))
+        hold.hold("B1", "fixture-fixer", [path])
+        try:
+            try:
+                P.publish(root, [path], "fixture", cwd=root)
+            except P.Refuse as exc:
+                readings.append(str(exc))
+            P.publish(root, ["README.md"], "fixture", cwd=root)
+        finally:
+            hold.release("B1")
+        P.publish(root, [path], "fixture", cwd=root)
+    return ok(len(readings) == 2 and "judge room" in readings[0] and "fixture-fixer" in readings[1]
+              and calls == [["README.md"], [path]], "publish refuses the room and a held path, and other files can land")
+
+
+def t_live_stops_and_entry_holds():
+    import detached_helper as DH
+    import game_lock as GL
+
+    exits = {}
+    for mode in ("at_easy_spot", "write_now", "kill"):
+        root = tempfile.mkdtemp(dir=_TMP)
+        db = os.path.join(root, "control.sqlite")
+        _CONTROL.init(db)
+        brief = os.path.join(root, "fixture.md")
+        with open(brief, "w", encoding="utf-8") as fh:
+            fh.write("Fixture build")
+        unit = "rm-detached-fixture-" + mode.replace("_", "-")
+        rec = {"unit": unit, "clone": root, "seat": "BENCH", "item": "RIMMANDRAKE_AUTOBUILD_TESTMOD_1_BARS_LEFT",
+               "state": root, "at": NOW, "brief_file": brief, "out": brief + ".out", "err": brief + ".err",
+               "budget_usd": 0, "model": "opus", "env": {"RM_REPORT_CARDS": "1", "RM_CONTROL_MOD": MOD}}
+        wanted = {"family": "detached", "unit": unit, "mod": MOD, "stage": "offline_build"}
+        live = _CONTROL.admit(wanted, p=db)["run"]
+        _CONTROL.condition(live, p=db)
+        calls, killed, waits = [], [], []
+
+        def kill(units):
+            killed.extend(units)
+            return [{"unit": u, "dead": True, "survivors": [], "ms": 0, "said": "fixture process ended"} for u in units]
+
+        def session(argv, **_):
+            calls.append(argv)
+            _CONTROL.stop(unit, mode, "fixture stop", p=db, then="end", killer=kill,
+                          escalator=lambda *_: "no fixture timer", reaper=lambda *_: "fixture reaped")
+            if killed:
+                return subprocess.CompletedProcess(argv, -9, "")
+            waits.append(RC.main(["wait", "--max-s", "0"]))
+            return subprocess.CompletedProcess(argv, 0, json.dumps({"result": "state saved, restart me"}))
+
+        with patch.dict(os.environ, {"RM_CONTROL_DB": db, "RM_DETACHED_UNIT": unit}), \
+             patch.object(GL, "query_all", return_value=[]), patch.object(DH, "read_item", return_value=None):
+            rc = DH.run_card_unit(rec, ["fixture-transport", "-p"], runner=session)
+            if mode != "kill":
+                _CONTROL.ended(live, result="success/exited/0", p=db)
+                exits[mode] = (rc, len(calls), waits, _CONTROL.run_state(live, p=db)["state"])
+                continue
+            dead = dict(rec, status="finished", result="killed: fixture", returned=True)
+            run = {"unit": unit, "item": rec["item"], "live": False}
+            runs = MD.killed_runs([run], read=lambda _: dead)
+            state = {"mods": {MOD: {}}}
+            RC.read_kill_splits(state, {MOD: {"killed": runs}}, {"killed": lambda _, f, s: MD.system_killed(f, s),
+                                "acts": lambda _: [NOW + 1], "usage": lambda _: [(NOW, 10), (NOW + 2, 20)]})
+            exits[mode] = (rc, len(calls), killed, (state["mods"][MOD].get("kill_split") or {}).get(unit, {}).get("kept"))
+
+    entries = {}
+    for layer in ("control", "owner"):
+        root = tempfile.mkdtemp(dir=_TMP)
+        db = os.path.join(root, "control.sqlite")
+        _CONTROL.init(db)
+        with patch.dict(os.environ, {"RM_CONTROL_DB": db, "RM_MATURATION_DISPATCH_DIR": root}):
+            _CONTROL.switch("mod:" + MOD, True, "fixture is held", layer=layer, said="fixture owner said hold", p=db)
+            result = MD.tick(root, cfg(), False, now=NOW, fx={
+                "autonomy": False, "facts": lambda: {MOD: offline_facts()}, "account": lambda: (True, "ok"),
+                "releases": lambda: ([], 0), "pins": lambda: {}, "pause": lambda _: {}, "record": lambda _: None,
+                "convergence": lambda *_: None})
+            starts = []
+            refused = _CONTROL.launch_unit(["--", "fixture-transport"],
+                {"family": "detached", "unit": "rm-detached-fixture-held", "mod": MOD}, p=db,
+                runner=lambda *a, **kw: starts.append(a))
+            entries[layer] = (result["mods"][MOD]["decision"], result["launched"], refused.refused, starts)
+    return ok(entries == {"control": ("owner_hold", [], True, []), "owner": ("owner_hold", [], True, [])}
+              and exits == {"at_easy_spot": (0, 1, [7], "ended"), "write_now": (0, 1, [7], "ended"),
+                        "kill": (-9, 1, ["rm-detached-fixture-kill"], 10)},
+              "stop orders reach the unit, kill keeps finished spend, and entry holds start nothing: %s %s" % (exits, entries))
+
+
+def t_legacy_stage_path_still_advances():
+    root = temp_repo()
+    state = {"mods": {MOD: {}}}
+    facts = {MOD: blind_facts(live_units=[])}
+    rows, launches = MD.decide(cfg(), state, facts, NOW)
+    calls = []
+
+    def launch(mod, cap, item, **kw):
+        calls.append((mod, item))
+        return 0, "fixture legacy judge", "rm-legacy-judge"
+
+    result = MD.execute(root, cfg(), state, rows, launches, NOW, fx={"known": lambda: set(),
+                        "file": lambda *_: (True, "fixture item"), "publish": lambda *_: (True, "fixture publish"),
+                        "launch": launch})
+    facts[MOD].update(owed="exit met", exit={"state": "met", "why": ["legacy cycle rows agree"]})
+    next_rows, next_launches = MD.decide(cfg(), state, facts, NOW + 200)
+    return ok(len(calls) == 1 and result and result[0]["unit"] == "rm-legacy-judge"
+              and next_rows[0]["decision"] == "exit_met" and not next_launches,
+              "a stage-path mod keeps its original launch and advance decision")
+
+
 def t_a_look_that_read_outside_its_room_is_void():
     root, sha, tt = _make_mod_repo()
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
@@ -2279,6 +2785,20 @@ def t_a_check_run_again_only_for_a_new_session_is_over():
 def main(argv=None):
     tests = [t_a_bad_seal_does_not_hide_an_earlier_pass,
              t_live_wait_uses_only_actionable_orders,
+             t_a_withdrawn_scope_does_not_cut_a_live_run,
+             t_the_stop_follows_the_switch_that_issued_it,
+             t_ticketless_judge_backstop_books_its_failed_launch,
+             t_prepared_role_resolves_its_room_and_concrete_model,
+             t_a_fork_watchdog_measures_the_forks_session,
+             t_a_readable_exit_does_not_wait_for_settle,
+             t_live_judge_launch_seals_its_look,
+             t_repaired_check_look_reads_the_two_published_runs,
+             t_program_live_look_takes_the_picture_in_the_held_game,
+             t_live_look_refuses_stale_xml_and_accepts_the_loaded_commit,
+             t_live_builder_reloads_under_one_unit,
+             t_publish_reads_the_judges_room_and_file_hold,
+             t_live_stops_and_entry_holds,
+             t_legacy_stage_path_still_advances,
              t_report_cards_use_the_delta_across_versions,
              t_a_complete_card_ends_no_run,
              t_a_program_completes_a_card,

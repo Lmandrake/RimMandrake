@@ -153,9 +153,9 @@ consort with the builder until after his decision. This seems like a way faster 
 - When you hold a game with a scene staged, and your work has a thing in it to judge (a look, a behaviour, the
   experience of a bar), start a fresh judge now: a run that did not make the work. Do not reload the game. Do not stage
   the scene again.
-- Give the fresh judge the captures, the state reads and the bar, with the scene's contract (built and taken by
-  `judge_beside.py` so no builder words enter the packet). Give it not your
-  reasoning, your theory or your verdict. Send it nothing more, and answer nothing, before it writes its decision.
+- `judge_beside.py` gives the fresh judge the captures, the state reads and the bar. The program reads the committed
+  scene contract. Give it not your reasoning, your theory or your verdict. Send it nothing more, and answer nothing,
+  before it writes its decision.
 - The judge decides PASS or REFUSED for each thing, and quotes the bar for each refusal. A judge refuses flaws, not
   polish: polish is one line in its record and blocks nothing (`standing_rulings.md` §The judge refuses flaws, not
   polish).
@@ -173,21 +173,17 @@ consort with the builder until after his decision. This seems like a way faster 
   one blind round of a version (Stages 4 and 5), the fresh reader of a code fix, the examiner, the challenger and the
   coverage judge. A resume never crosses them.
 - How to start the judge without leaving the game:
-  - Use the Agent tool of your own run, in the foreground, with `subagent_type: "rm-judge"` and `model: "opus"`. The
-    subagent starts with only the prompt that you write, so that prompt is the whole boundary: put in it the paths of
-    the captures and the state reads, the bar's words and where to write its record, and nothing of your own view. Its
-    commands run in your process tree, so your game lock covers its read-only bridge calls: it may take its own
-    captures and state reads, and it changes nothing in the game before its decision. After a refusal, continue the
-    same judge with SendMessage for its questions and its fix. A detached run counts its subagents on its own
-    allowance (`slot_rules.json` `role_runs`, `rm-detached-`), not on the Conductor's.
-  - The cost of this route: one fresh Opus context for each judge (rm-judge loads no `CLAUDE.md`), plus the images
-    that the judge reads. This route costs no game time, no clone and no launch.
-  - A detached run (`detached_helper.py launch`) that reads the captures is the other route. A detached judge costs a
-    launch, a clone and a full session start. A detached judge cannot read the game, and your run has no foreground
-    wait for the end of that run. Use this route only when your run has no Agent tool and the game can be released
-    first.
-  - The subagent definitions rm-bridge and rm-fixer have no Agent tool. When one of them drives the game, the run that
-    started it starts the judge after it returns, while that run still holds the game.
+  - Run `python3 src/RimMandrake/rimflow/judge_beside.py look <Mod> live_game --sha <published commit> --scene <name>`
+    in the foreground after staging. Use the name in `version/judge_look_scenes.json`. The program reads the game you
+    hold, takes the evidence, and returns the sealed verdict. Publish `version/judge_looks/verdicts.jsonl` with the
+    row that cites it. A scene with no readable contract has no program verdict.
+  - The tick starts the Stages 4 and 5 look when the offline certificate passes. Keep working on the other open
+    cards. If nothing else is ready, use `report_cards.py wait` in the foreground. An exit of 7 means a stop order
+    reached you. Read it, record your state, and release the game after the act in hand.
+  - A builder-repaired check's row names `builder_repaired`, `repair_commit`, and the `repair` red and green
+    readings with their commands and exit codes. Once the row is published, request a `repaired_check` look on that
+    repair commit and publish its verdict. The in-game card reads that look with the row.
+  - An in-flight stage-path brief that already uses `rm-judge` keeps its Agent tool route with the same blind boundary.
 <!-- fresh-judge: end -->
 
 **The game is the instrument.**

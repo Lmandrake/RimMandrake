@@ -520,17 +520,20 @@ def live_drivers(facts):
 
 
 def killed_runs(runs, read=None, runner=subprocess.run):
-    """-> {unit: {why, state, returned, return_going, kept}} for the ended blind and in-game runs that were KILLED before
-    they wrote a result (detached_helper.killed), read from their run records."""
+    """Read killed judges, drivers and cards builders from their detached records."""
     import role_launch as RL
     read = read or DH.read_record
     out = {}
     void = RV.active()      # a VOID run is no kill to retry: it counts nothing (run_void.py)
     for r in runs or []:
         u = r.get("unit")
-        if not u or r.get("live") or u in void or not (_is_blind_item(r.get("item")) or _is_ingame_item(r.get("item"))):
+        item = r.get("item") or ""
+        builder = item.startswith("RIMMANDRAKE_AUTOBUILD_")
+        if not u or r.get("live") or (not builder and (u in void or not (_is_blind_item(item) or _is_ingame_item(item)))):
             continue
         rec = read(u)
+        if builder and ((rec or {}).get("env") or {}).get("RM_REPORT_CARDS") != "1":
+            continue
         why = DH.killed(rec, runner) if rec else ""
         if why:
             out[u] = {"why": why, "state": rec.get("status"), "returned": bool(rec.get("returned")),
@@ -659,6 +662,11 @@ def add_blind(root, mod, f, runs):
     if f.get("stage") != "blind_challenge":
         return f
     f.update(M.blind_facts(root, mod))
+    if f.get("owed") == "exit met" and f.get("cycle") and not f.get("round_not_opened"):
+        import judge_beside as JB
+        if not JB.cycle_inputs_current(root, mod, f["cycle"], "HEAD"):
+            f.update(owed="exit not met", exit=dict(f["exit"], state="not_met",
+                     why=["the blind cycle's sealed reading is absent or its judged inputs changed"]))
     f["certificate"] = M.certificate(root, mod, "blind_challenge")
     f["known_red"] = known_red(root, mod)          # cert_wait's red-decider route reads which items owe them
     f["cert_rerun_result"] = rerun_result(mod)     # cert_wait's zero-token rerun reads its last result
@@ -793,6 +801,16 @@ def own_live(st, facts, record, status=None):
         live, unread, own = list(f["live_units"]), [], []
         s = (st.get("mods") or {}).get(mod) or {}
         voided = [m["entry"] for m in s.get("voided") or [] if m.get("book") == "ledger_runs"]
+        for entry in s.get("blind_auto") or []:
+            if entry.get("program_look") and entry.get("unit") and entry["unit"] not in live:
+                import control as C
+                try:
+                    reading = C.run_state("run_" + entry["unit"])
+                except C.Unreadable:
+                    unread.append(entry["unit"])
+                    reading = {"state": "admitted"}
+                if reading and reading["state"] in C.LIVE_STATES:
+                    live.append(entry["unit"])
         for r in (s.get("ledger_runs") or []) + voided:
             u = r.get("unit")
             if not u or r.get("ended") or u in own:
@@ -824,6 +842,7 @@ def cards_fx(cfg, st, facts, releases, root, fx=None):
         return fx["cards"]
     return {"order": RC.order_run, "kill": RC.cut_run, "acts": lambda u: RC.run_acts(u, root),
             "session": RC.run_session, "usage": RC.run_usage, "progressed": progressed,
+            "order_active": RC.order_active,
             "pipe_off": lambda mod, stage: _pipe_off(mod, stage),
             "ceiling": lambda mod: live_ceiling(cfg, st, facts, mod, releases),
             "killed": lambda mod, f, s: sorted(system_killed(f, s))}
@@ -832,11 +851,20 @@ def cards_fx(cfg, st, facts, releases, root, fx=None):
 def _pipe_off(mod, stage):
     """-> why a `pipe off` names the mod (all, the mod, its stage), None when on, or probe_result.could_not_look when
     the store cannot be read (writes no stop order)."""
+    import control as C
     try:
-        return PC.off(mod=mod, stage=stage)
-    except PC.Unreadable as e:
+        switches = {(r["scope"], r["layer"]): r for r in C.switches()}
+    except C.Unreadable as e:
         import probe_result as PR
         return PR.could_not_look("control store unreadable: %s" % e)
+    for layer in ("owner", "control"):
+        for scope in ("all", "mod:" + mod, "stage:" + str(stage)):
+            row = switches.get((scope, layer))
+            if row:
+                owner = layer == "owner"
+                return {"why": C.describe(row), "scope": "hold:" + scope.removeprefix("mod:") if owner else scope,
+                        "owner": owner}
+    return None
 
 
 def live_ceiling(cfg, st, facts, mod, releases=None, live_usage=None):
@@ -1512,6 +1540,8 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
         row = {"mod": mod, "stage": f.get("stage", UNM), "owed": f.get("owed"), "refused": n,
                "refused_ids": ids, "live": f.get("live_units"), "hand_steps": f.get("hand_steps"),
                "bar_fp": f.get("bar_fp")}
+        if f.get("version"):
+            row["version"] = f["version"]
         rows.append(row)
 
         def put(decision, why, need=None):
@@ -1581,7 +1611,8 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
             continue
         le = f.get("last_end")
         settle = float(cfg.get("settle_s", 180))
-        if s.get("watch") and isinstance(le, (int, float)) and 0 <= now - le < settle:
+        if (f.get("owed") != "ready to advance" and s.get("watch") and isinstance(le, (int, float))
+                and 0 <= now - le < settle):
             # a 60 s tick can land seconds after the unit ends, before its published files reach this clone: the refused
             # count read now may still be the old one. Keep the watch, judge it on a later tick.
             put("settling", "run %s ended %d s ago; its result is judged %d s after the end, not before" % (
@@ -2129,6 +2160,36 @@ def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time
     res["end"] = now()
     _write(os.path.join(rerun_dir(), "%s.json" % mod), res)
     return res
+
+
+def launch_card_look(root, mod, model, cycle, cap, now, runner=None):
+    import control as C
+    import judge_beside as JB
+
+    sha = RC.git_head(root)
+    if not isinstance(sha, str):
+        return 2, "The commit for the blind look could not be read", None
+    unit = "rm-card-look-%s-%d-%s" % (mod.lower(), cycle, sha[:12])
+    store = JB.look_store()
+    os.makedirs(store, exist_ok=True)
+    log = os.path.join(store, unit + ".log")
+    script = os.path.join(HERE, "judge_beside.py")
+    argv = ["--user", "--quiet", "--collect", "-p", "RuntimeMaxSec=%d" % RERUN_MAX_S,
+            "-p", "StandardOutput=append:" + log, "-p", "StandardError=inherit",
+            "--working-directory", root, "--setenv", "PATH=" + os.environ.get("PATH", "/usr/bin:/bin"),
+            "--setenv", "RM_CARDS_LOOK_STORE=" + store, "--setenv", "RM_ROLE_UNIT=" + unit,
+            "--setenv", "RM_CONTROL_DB=" + C.db_path(), *DH.machine_setenv(),
+            "--", sys.executable, script, "look", mod, "blind_round", "--sha", sha, "--model", model,
+            "--cycle", str(cycle), "--cap-tokens", str(cap)]
+    try:
+        out = C.launch_unit(argv, {"family": "card_look", "mod": mod, "stage": "blind_challenge", "unit": unit},
+                            runner=runner, text=True, capture_output=True, timeout=60,  # budget: class=call
+                            stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return 1, "Judge launch: %s" % exc, None
+    if out.returncode:
+        return out.returncode, getattr(out, "why", None) or ((out.stdout or "") + (out.stderr or "")).strip(), None
+    return 0, "STARTED %s beside %s (log %s)" % (unit, mod, log), unit
 
 
 # ---- the deploy of a mod's game copy, in its own unit (RIMMANDRAKE_RUN_VISIT_DEPLOY_OUTSIDE_TICK_HELD_IT_FOURTEEN_MIN;
@@ -2681,7 +2742,7 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
         # judge beside it from today's launcher (RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
         row["beside"] = builders
     le, settle = f.get("last_end"), float(cfg.get("settle_s", 180))
-    if isinstance(le, (int, float)) and 0 <= now - le < settle:
+    if f.get("owed") != "exit met" and isinstance(le, (int, float)) and 0 <= now - le < settle:
         put("settling", "a run ended %d s ago; blind cycle %s is read %d s after the end, not before" % (now - le, n, settle))
         return False
     owed = f.get("owed")
@@ -2983,7 +3044,7 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         game_deploy_live(put, gd, "in-game visit %s" % n)
         return False
     le, settle = f.get("last_end"), float(cfg.get("settle_s", 180))
-    if isinstance(le, (int, float)) and 0 <= now - le < settle:
+    if f.get("owed") != "exit met" and isinstance(le, (int, float)) and 0 <= now - le < settle:
         put("settling", "a run ended %d s ago; in-game visit %s is read %d s after the end, not before" % (
             now - le, n, settle))
         return False
@@ -3810,7 +3871,7 @@ def ledger_after(root, st, mod, led, unit, item, now, fx=None):
     return "ledger run %s (packet %d tokens)" % (led["run"], modledger.tokens(led["packet"]))
 
 
-def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, **kw):
+def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, *, cards=False, **kw):
     """The Dispatch step's stage launch. A pilot mod's run starts from its ledger (plan step 5): modledger.launch grants
     the holder lease and records run.start at the stage the mod stands at, the brief opens with the packet, then the
     stage's own brief, and the unit carries RM_MODLEDGER_WRITER=HOLDER.<lease>; a launch that never started records
@@ -3818,6 +3879,11 @@ def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, 
     launch = launch or M.launch_mod
     stage = (M.load(root, mod) or {}).get("stage")
     cfg = MM.for_mod(cfg, mod)      # its builders' pin; the judge and the live driver keep theirs
+    env = kw.pop("env", None)
+    if env is None:
+        env = {}
+    if cards and stage == "offline_build":
+        env = dict(env, RM_REPORT_CARDS="1")
     model = (cfg.get("ingame_model", "opus") if stage == "in_game" else MM.judge_model(cfg)
              if stage == "blind_challenge" else cfg.get("model", "opus"))
     jr = kw.pop("judge_resume", None)       # a voided judge's own session (decide_void_resume)
@@ -3825,7 +3891,8 @@ def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, 
         kw["session"] = jr["session"]
     if kw.get("share") or not pilot_ledger(root, mod):
         # a share run is never the mod's holder: the visit's driver holds the ledger lease (decide_share)
-        return launch(root, mod, RL.weighted_to_list_usd(cap), item, seat=cfg.get("seat", "BENCH"), model=model, **kw)
+        return launch(root, mod, RL.weighted_to_list_usd(cap), item, seat=cfg.get("seat", "BENCH"), model=model,
+                      **(dict(kw, env=env) if env else kw))
     now = now or time.time()
     try:
         if stage == "blind_challenge" and jr and jr.get("run"):     # the same judge writes its own reopened shard
@@ -3842,7 +3909,7 @@ def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, 
     game = kw.pop("game", None)
     rc, text, unit = launch(root, mod, RL.weighted_to_list_usd(cap), item, seat=cfg.get("seat", "BENCH"), model=model,
                             preface=led["brief"],
-                            env=dict(led["env"], **({"RM_GAME_INSTANCE": game} if game else {})), **kw)
+                            env=dict({**env, **led["env"]}, **({"RM_GAME_INSTANCE": game} if game else {})), **kw)
     unit = unit if rc == 0 else None
     return rc, "%s; %s" % (text, ledger_after(root, st, mod, led, unit, item, now, fx)), unit
 
@@ -4320,6 +4387,32 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
         mod, s = row["mod"], st["mods"][row["mod"]]
         cfg = MM.for_mod(base, mod)     # decide priced this pin already; the closures above read this binding
         blind = row.get("stage") == "blind_challenge"
+        cards = any(entry.get("cards") and (entry.get("unit") in (row.get("beside") or [])
+                    or entry.get("version") and entry["version"] == row.get("version"))
+                    for entry in s.get("launches") or [])
+        if blind and cards and not resume_kw(row):
+            rc, text, unit = launch_card_look(root, mod, MM.judge_model(cfg), row["cycle"], row["cap"], now,
+                                              runner=fx.get("judge_unit_runner"))
+            book = s.setdefault("blind_auto", [])
+            prior = row.get("retry_of") or {}
+            if prior and prior in book:
+                book.remove(prior)
+            entry = {"cycle": row["cycle"], "visit_id": row.get("visit_id"), "at": now, "program_look": True}
+            if unit:
+                book.append(dict(entry, unit=unit, cap_tokens=row["cap"]))
+                row.update(decision="launched", unit=unit, why=text)
+                done.append(row)
+            else:
+                wait = AUT.wait_refusal(text)
+                if not wait:
+                    book.append(dict(entry, failed=text or "judge service exited %s" % rc, never_started=True,
+                                     tries=int(prior.get("tries") or 0) + 1, code=cfg.get("_code")))
+                elif prior:
+                    book.append(prior)
+                row.update(decision="launch_wait" if wait else "launch_failed", why=text)
+                if not wait:
+                    row["need"] = "%s: judge for blind cycle %s did not start (%s)" % (mod, row["cycle"], text)
+            continue
         if row.get("holder_items"):     # pilot_holders: one holder run on the open road-back items
             rc, text, unit, item = road_back_holder(root, cfg, st, mod, row.get("stage"), row["holder_items"], None,
                                                     row.get("cap") or cfg["cap_tokens"], now, fx,
@@ -4441,6 +4534,8 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             hcap, hkw = holder_launch(root, cfg, s, row, cfg["cap_tokens"], fx)
             kw = placed_kw(cfg, mod, dict(hkw, **({"bars": row["batch"]} if row.get("batch") else {})), row, fx,
                            do_launch)
+            if "launch" not in fx:
+                kw["cards"] = True
             rc, text2, unit = booked_host(kw, do_launch(mod, hcap, item, **kw))
             text = "%s; %s" % (text, text2.splitlines()[0] if text2 else rc)
             ok = rc == 0 and bool(unit)
@@ -4449,7 +4544,8 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
         if ok:
             s.setdefault("launches", []).append({"unit": unit, "item": item, "at": now, "refused": row["refused"],
                                                  "ids": row["refused_ids"], "cap_tokens": hcap,
-                                                 "stage": "offline_build"})
+                                                 "stage": "offline_build", "cards": True,
+                                                 "version": row.get("version")})
             s["watch"] = {"unit": unit, "refused": row["refused"], "ids": row["refused_ids"], "at": now, "ours": True,
                           "fp": row.get("bar_fp")}
             s.pop("owed_since", None)

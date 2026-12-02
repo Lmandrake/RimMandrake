@@ -454,7 +454,11 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
         reloaded = {"ts": "its result text", "text": reload_said}
     item_open = bool(state) and state not in TERMINAL
     kind = None
-    if item_open and reloaded and (not noted or DH._epoch(reloaded.get("ts")) >= DH._epoch(noted.get("ts"))):
+    newer_reload = reloaded and (not noted or (noted.get("ts") != "its result text" and
+                                              DH._epoch(reloaded.get("ts")) >= DH._epoch(noted.get("ts"))))
+    if item_open and newer_reload:
+        if (rec.get("env") or {}).get("RM_REPORT_CARDS") == "1" and not cap:
+            return dict(base, act="none", why="the builder's unit handled its own context reload")
         target, kind, noted = item, "reload", reloaded
     elif item_open and (noted or open_lane or cap):
         target = item

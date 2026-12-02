@@ -29,15 +29,6 @@ Code that this page names (built by tickets 1 to 6):
 
 The live wiring is tracked on the [Cards wiring page](../2026-12-01-cards-wiring/one_page.md).
 
-- **live-builder-reloads-under-one-unit.** The production builder unit takes the reload path with standing rows,
-  retains the clone and game lock and spends no trial. (PLANNED: RIMMANDRAKE_WIRE_CARDS_CODE_INTO_LIVE_LAUNCH_PATH_NO_PRODUCTION_CALLER)
-- **live-judge-launch-seals-its-look.** The production launch runs judge preparation and the look beside the
-  builder. (PLANNED: RIMMANDRAKE_WIRE_CARDS_CODE_INTO_LIVE_LAUNCH_PATH_NO_PRODUCTION_CALLER)
-- **live-stops-and-entry-holds.** The production path delivers easy spot, write now and kill, and starts no work
-  on an OFF or owner-held mod. (PLANNED: RIMMANDRAKE_WIRE_CARDS_CODE_INTO_LIVE_LAUNCH_PATH_NO_PRODUCTION_CALLER)
-- **legacy-stage-path-still-advances.** Stage clients and an idle tick retain their decisions.
-  (PLANNED: RIMMANDRAKE_WIRE_CARDS_CODE_INTO_LIVE_LAUNCH_PATH_NO_PRODUCTION_CALLER)
-
 Each promise is owed a test of the same name in one tests file, `src/RimMandrake/rimflow/selftest_report_cards.py`.
 Each promise that is not built yet names the item that builds it as `(PLANNED: <ITEM>)`.
 `src/RimMandrake/Utils/boundary_check.py` counts such a promise as planned until its test runs. The run that builds
@@ -96,6 +87,36 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   deploy time; if neither can be read, the look reads COULD NOT LOOK and is not taken.
 
 ## PROMISES
+
+### Production entry points
+
+- **live-builder-reloads-under-one-unit.** The production builder unit takes the reload path with standing rows,
+  retains the clone and game lock and spends no trial. The fixture completes offline build, blind challenge and
+  in-game acceptance and reaches the walk brief using the recorded in-game row.
+- **live-judge-launch-seals-its-look.** The production launch prepares, takes and seals the independent look.
+- **repaired-check-look-reads-the-two-published-runs.** A judge of a repaired check sees the committed red and green
+  readings. The seal names the repaired check and the commit it read.
+- **program-live-look-takes-the-picture-in-the-held-game.** The program reads the named scene contract, keeps the
+  builder's lock, and puts the fresh capture with its build and tick in the judge's room.
+- **live-stops-and-entry-holds.** The production path delivers easy spot, write now and kill, and starts no work
+  on an OFF or owner-held mod.
+- **a-withdrawn-scope-does-not-cut-a-live-run.** A control switch lifted on the scope of its stop order withdraws
+  that order. Later acts do not trigger a cut from the withdrawn order. An owner hold keeps its own order.
+- **the-stop-follows-the-switch-that-issued-it.** Both the global and mod switches retire their own orders when
+  lifted, on the owner's and control's layers. A mod switch mirrored in the hold reader retains its control scope.
+- **ticketless-judge-backstop-books-its-failed-launch.** The builder's booked version still selects the program
+  judge after the builder ends. A failed judge start is booked and stops or retries by the existing rule.
+- **prepared-role-resolves-its-room-and-concrete-model.** A relative Read of the role in the prepared room counts
+  as allowed. Preparation uses the configured concrete model.
+- **a-fork-watchdog-measures-the-fork's-session.** The watchdog applies the spend bound to the new fork, starting
+  at the fork's first turn.
+- **live-look-refuses-stale-xml-and-accepts-the-loaded-commit.** The live look reads the committed deployed bytes,
+  the game process and the running mods receipt before taking evidence. XML shipped before game start can count.
+- **legacy-stage-path-still-advances.** Running old stage clients retain their launch and advance decisions.
+- **a-readable-exit-does-not-wait-for-settle.** A card whose recorded evidence is complete goes straight to the
+  existing program decision. A check that still needs a just-ended run's files waits for settle.
+- **publish-reads-the-judges-room-and-file-hold.** The publish door refuses the judge room and paths held by the
+  fixer's `FileHold`. An unheld path goes through the usual publish door.
 
 ### The cards and the tick
 

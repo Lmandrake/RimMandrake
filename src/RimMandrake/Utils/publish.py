@@ -971,7 +971,8 @@ def land_ledger(top, named, msg):
                     os.unlink(f)
         if before_push:
             before_push(attempt)
-        r = run(top, "push", "-q", REMOTE, "%s:%s" % (tip, dest), check=False)
+        with judge_file_publication(named):
+            r = run(top, "push", "-q", REMOTE, "%s:%s" % (tip, dest), check=False)
         run(top, "fetch", "-q", REMOTE, check=False)
         if not r.returncode or (ref_exists(top, track) and is_ancestor(top, tip, track)):
             return "landed", tip
@@ -1018,10 +1019,38 @@ def _level_if_free(top):
         os.close(fd)
 
 
+def judge_room(cwd):
+    room = os.environ.get("RM_JUDGE_ROOM")
+    if room:
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "rimflow"))
+        import judge_beside as JB
+        try:
+            JB.refuse_room_publish(cwd, room)
+        except JB.Refused as exc:
+            raise Refuse(str(exc)) from exc
+
+
+@contextlib.contextmanager
+def judge_file_publication(paths):
+    rf = os.path.join(os.path.dirname(__file__), "..", "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import judge_beside as JB
+    store = os.path.join(JB.look_store(), "file_holds")
+    try:
+        with JB.FileHold(store).publication(paths, fixer=os.environ.get("RM_JUDGE_FIXER")):
+            yield
+    except JB.Refused as exc:
+        raise Refuse(str(exc)) from exc
+
+
 def publish(top, paths, msg, cwd=None, ledger=False, *, push_fence=None):
     """Paths are relative to `cwd` (the caller's directory; defaults to the repo top). `ledger`: when every path is a
     ledger shard, land only their new lines, past the clone lock (land_ledger); anything else goes the ordinary way."""
+    judge_room(cwd or top)
     guard_mnt(top)
+    with judge_file_publication(rel_paths(top, paths, cwd or top)):
+        pass
     if ledger and paths and msg and msg.strip() and not door_skips():
         named = rel_paths(top, paths, cwd or top)
         if all(p.startswith(LEDGER_SHARDS) and p.endswith(".jsonl") for p in named) and not carried_prose_moves(top, named):
@@ -1031,7 +1060,15 @@ def publish(top, paths, msg, cwd=None, ledger=False, *, push_fence=None):
                 print("PUBLISHED %s" % sha)
                 return sha
     with clone_lock(top):
-        return _publish(top, paths, msg, cwd, push_fence=push_fence)
+        @contextlib.contextmanager
+        def fence(head, up):
+            cmd = ("diff", "--name-only", "--no-renames", "-z", up, head) if up else (
+                "ls-tree", "-r", "--name-only", "-z", head)
+            changed = run(top, *cmd).stdout.split("\0")
+            with judge_file_publication([p for p in changed if p]), \
+                 push_fence(head, up) if push_fence else contextlib.nullcontext():
+                yield
+        return _publish(top, paths, msg, cwd, push_fence=fence)
 
 
 def warn_owner_shard(top, named):
@@ -2538,8 +2575,9 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
         if carried:
             print("carried with the ledger shard (rimflow close moved the prose): %s" % ", ".join(carried))
             named = sorted(set(named) | set(carried))
-        made = commit(top, named, with_maker_trailers(top, with_skip_trailers(
-            top, msg if msg.endswith("\n") else msg + "\n", skips)))
+        with judge_file_publication(named):
+            made = commit(top, named, with_maker_trailers(top, with_skip_trailers(
+                top, msg if msg.endswith("\n") else msg + "\n", skips)))
         if not made:
             print("no change in the named paths; pushing any local commits")
         warn_owner_shard(top, named)
@@ -2631,6 +2669,7 @@ def main(argv=None):
     if a.file:
         msg = sys.stdin.read() if a.file == "-" else open(a.file).read()
     try:
+        judge_room(os.getcwd())
         sha = publish(toplevel(), a.paths, msg, os.getcwd(), ledger=a.ledger)
         if sha:
             print("close with: rimflow close <ID> --sha %s" % sha[:12])

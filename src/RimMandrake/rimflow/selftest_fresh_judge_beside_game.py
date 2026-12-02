@@ -65,7 +65,8 @@ for words in ("Do not reload the game", "Do not stage the scene again", "a run t
               "You keep the game", "when the last judge has decided", "the judge loop repeats via forks",
               "stopping only on a circle", "refuses flaws, not polish",
               "the one blind round of a version (Stages 4 and 5)", "the fresh reader of a code fix", "the examiner",
-              "the challenger", "the coverage judge", "A resume never crosses", "rm-judge", "Agent tool"):
+              "the challenger", "the coverage judge", "A resume never crosses", "judge_beside.py look",
+              "report_cards.py wait"):
     check(words in fb, "the block says %r" % words)
 spend = re.findall(r"(?i)\$\d|\busd\b|budget|\bcap\b|\bcaps\b", block)
 check(not spend, "the block states no spend, cap or budget (found %d: %s)" % (len(spend), spend))

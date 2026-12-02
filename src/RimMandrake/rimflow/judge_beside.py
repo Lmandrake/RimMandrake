@@ -31,6 +31,8 @@ What this module holds (real code; offline tests drive it with a fake judge, fak
     python3 src/RimMandrake/rimflow/judge_beside.py show <Mod> [--json]
 """
 import argparse
+import contextlib
+import fcntl
 import hashlib
 import json
 import os
@@ -38,6 +40,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 
@@ -51,6 +54,7 @@ for _p in (HERE, UTILS):
 import effort as EF           # noqa: E402
 import failure_class as FC    # noqa: E402
 import probe_result as PR     # noqa: E402
+import role_launch as RL      # noqa: E402
 import time_budget            # noqa: E402
 
 LOOK_KINDS = ("blind_round", "code_fix", "live_game", "repaired_check", "art", "walk_brief")
@@ -574,7 +578,7 @@ def prepare_argv(session_id, reading_list, model="opus"):
     """-> argv for launching a prepared judge session: Read tool ONLY, no session-search tools."""
     return [
         "claude", "-p",
-        "--model", model,
+        "--model", RL.launch_model(model),
         "--session-id", session_id,
         "--allowedTools", "Read",
         "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
@@ -587,7 +591,7 @@ def judge_launch_spec(room, kind, model="opus", fork_session_id=None, base_env=N
     """-> {"argv", "env", "cwd", "mode"} for launching a judge (fork or cold) with clean env and no session-search."""
     argv = [
         "claude", "-p",
-        "--model", model,
+        "--model", RL.launch_model(model, base_env),
         "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
         "--dangerously-skip-permissions",
         "--output-format", "json",
@@ -691,14 +695,14 @@ def check_look_transcript_in_room(transcript_path, room, reading_list=(), repo_r
 
 def prepare_session(mod, kind, room, reading_list, runner, model="opus", now=None, work_markers=(), repo_root=REPO):
     """Run a prepared judge session with Read-only tools on `reading_list`, verify blindness, and return its record."""
-    sid = "prep-%s-%s-%s" % (mod, kind, uuid.uuid4().hex[:10])
+    sid = str(uuid.uuid4())
     argv = prepare_argv(sid, reading_list, model=model)
     env = clean_env(room=room, kind=kind)
     res = runner(argv=argv, cwd=room, env=env, reading_list=list(reading_list), session_id=sid)
     tp = res.get("transcript")
     if not tp or not os.path.isfile(tp):
         raise CouldNotLook("prepared session %s wrote no transcript" % sid)
-    chk = check_prepared_blindness(tp, reading_list, work_markers, repo_root=repo_root)
+    chk = check_prepared_blindness(tp, reading_list, work_markers, repo_root=room)
     if not chk["ok"]:
         raise Refused("prepared session failed blindness check: off_list=%s markers=%s"
                       % (chk["off_list"][:3], chk["marker_hits"][:3]))
@@ -735,7 +739,8 @@ def verify_fork_target(prep_rec, requested_session_id=None, work_markers=(), rep
     if cur_sha != prep_rec.get("transcript_sha256"):
         return False, "prepared session transcript sha256 changed (%s != %s)" % (
             cur_sha[:12], str(prep_rec.get("transcript_sha256"))[:12])
-    chk = check_prepared_blindness(tp, prep_rec.get("reading_list") or (), work_markers, repo_root=repo_root)
+    chk = check_prepared_blindness(tp, prep_rec.get("reading_list") or (), work_markers,
+                                   repo_root=prep_rec.get("room") or repo_root)
     if not chk["ok"]:
         return False, "prepared session failed blindness check (off_list=%d, markers=%d)" % (
             len(chk["off_list"]), len(chk["marker_hits"]))
@@ -881,6 +886,14 @@ def _seal_digest(record):
     return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
+def valid_seal(record):
+    try:
+        digest = _seal_digest(record)
+    except UnicodeError:
+        digest = None
+    return digest is not None and record.get("sealed") is True and record.get("seal_sha256") == digest
+
+
 def read_sealed_verdicts(root, mod=None):
     """-> list of sealed verdict records under `design/concepts/<Mod>/version/judge_looks/verdicts.jsonl`."""
     concepts = os.path.join(root, "design", "concepts")
@@ -929,11 +942,8 @@ def has_sealed_look(sha, paths=None, root=REPO, mod=None):
         else:
             if not want_paths <= covered:
                 continue
-            try:
-                if rec.get("seal_sha256") == _seal_digest(rec):
-                    return rec
-            except UnicodeError:
-                continue
+            if valid_seal(rec):
+                return rec
     return None
 
 
@@ -962,6 +972,7 @@ def run_look(
     evidence_roots=(),
     on_sealed=None,
     on_exchange=None,
+    pass_evidence=None,
     now=None,
     card=None,
     spend_ledger=None,
@@ -1044,6 +1055,12 @@ def run_look(
                 evidence_files=evidence_files, evidence_roots=evidence_roots,
                 extra_allowed=extra_allowed,
             )
+            if is_live and evidence_roots:
+                for capture in live_ev["captures"]:
+                    if capture.get("path"):
+                        copied, = copy_evidence_no_links([capture["path"]], evidence_roots, room)
+                        capture["path"] = copied
+                        manifest["files"].append(copied)
             evidence_payload = live_ev if is_live else {"files": manifest["files"], "commit": commit}
             packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id)
 
@@ -1169,6 +1186,8 @@ def run_look(
             elif deployed_build:
                 record["loaded_build"] = deployed_build
                 record["mod_list_hash"] = mod_list_hash
+            if verdict_word == "PASS" and pass_evidence:
+                record.update(pass_evidence(verdict_obj))
 
             # SEAL BEFORE ANY EXCHANGE AND BEFORE RELEASING LOCK BACK TO BUILDER
             sealed = seal_verdict(root, mod, record, mod_ledger_seal=on_sealed)
@@ -1243,29 +1262,80 @@ class FileHold(object):
     """One writer of a file at a time: while a fixer holds a line item, the builder run cannot publish files read by
     that line item; other files publish freely."""
 
-    def __init__(self):
+    def __init__(self, store=None):
         self._held = {}     # line_item -> {"fixer": id, "files": set(norm_paths)}
+        self.store = store
+        self._locks = {}
+
+    @contextlib.contextmanager
+    def publication(self, paths, fixer=None):
+        """Fence a commit or push against a fixer taking its files in the same interval."""
+        if not self.store or not os.path.isdir(self.store):
+            self.check_builder_publish(paths, fixer=fixer)
+            yield
+            return
+        with open(os.path.join(self.store, ".lock"), "a", encoding="utf-8") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            self.check_builder_publish(paths, fixer=fixer)
+            yield
 
     def hold(self, line_item, fixer_id, files):
         norm = {str(p).replace("\\", "/").lstrip("./") for p in (files or ()) if p}
+        if self.store:
+            os.makedirs(self.store, exist_ok=True)
+            with self.publication(norm):
+                path = os.path.join(self.store, uuid.uuid4().hex + ".held")
+                fh = open(path, "x+", encoding="utf-8")
+                try:
+                    fcntl.flock(fh, fcntl.LOCK_EX)
+                    json.dump({"item": line_item, "fixer": fixer_id, "files": sorted(norm)}, fh)
+                    fh.flush()
+                except BaseException:
+                    fh.close()
+                    os.unlink(path)
+                    raise
+                self._locks[line_item] = (path, fh)
         self._held[line_item] = {"fixer": fixer_id, "files": norm}
 
     def release(self, line_item):
         self._held.pop(line_item, None)
+        if line_item in self._locks:
+            path, fh = self._locks.pop(line_item)
+            fh.close()
+            os.unlink(path)
+
+    def active(self):
+        for item, rec in self._held.items():
+            yield item, rec
+        if not self.store or not os.path.isdir(self.store):
+            return
+        own = {path for path, _ in self._locks.values()}
+        for entry in os.scandir(self.store):
+            if not entry.name.endswith(".held") or entry.path in own:
+                continue
+            try:
+                with open(entry.path, encoding="utf-8") as fh:
+                    try:
+                        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        rec = json.load(fh)
+                        yield rec["item"], rec
+            except FileNotFoundError:
+                continue
 
     def held_by(self, path):
         norm = str(path).replace("\\", "/").lstrip("./")
-        for li, rec in self._held.items():
-            if norm in rec["files"]:
+        for li, rec in self.active():
+            if any(norm in ("", ".", file) or file.startswith(norm.rstrip("/") + "/") for file in rec["files"]):
                 return li, rec["fixer"]
         return None, None
 
-    def check_builder_publish(self, paths):
+    def check_builder_publish(self, paths, fixer=None):
         """-> True when builder may publish `paths`, else raises Refused with path to pass naming held files."""
         blocked = []
         for p in paths or ():
             li, fx = self.held_by(p)
-            if li:
+            if li and fx != fixer:
                 blocked.append((p, li, fx))
         if blocked:
             detail = ", ".join("%s (held by fixer %s on %s)" % (p, fx, li) for p, li, fx in blocked)
@@ -1636,14 +1706,609 @@ def run_judge_loop(
     }
 
 
-def main(argv=None):
+JUDGE_INSTRUCTIONS = """You are the independent judge. Read only the listed room and use only the scope in the program's packet.
+Judge the work against the bar and its evidence. A Problem requires a concrete input and wrong observable result.
+Return only a JSON object with verdict PASS or REFUSE and a refusals array. For each refusal give clause,
+criterion_hash (SHA-256 of the exact criterion in the packet), evidence paths, observed, would_pass, criterion_verdict,
+criterion_why, smallest_fix (what, attainable, cost), and key (line_item, target_id, fault_class).
+Class polish separately and keep it out of the refusals. Give no verdict when the evidence cannot be read.
+"""
+
+
+def look_store():
+    import detached_helper as DH
+    return os.environ.get("RM_CARDS_LOOK_STORE") or os.path.join(DH.state_dir(), "judge_looks")
+
+
+def published_commit(root, sha):
+    if not re.fullmatch(r"[0-9a-f]{7,40}", sha or ""):
+        raise Refused("a look requires a git commit sha")
+    commit = _git(root, "rev-parse", "--verify", sha + "^{commit}")
+    if _is_blind(commit) or _is_blind(_git(root, "merge-base", "--is-ancestor", sha, "origin/main")):
+        raise Refused("look commit %s must be on origin/main in this clone" % sha)
+    return commit.decode().strip()
+
+
+def _commit_json(root, commit, path):
+    data = git_show_bytes(root, commit, path)
+    if _is_blind(data):
+        raise CouldNotLook(data.cause)
+    try:
+        return json.loads(data)
+    except ValueError as exc:
+        raise CouldNotLook("%s at %s: %s" % (path, commit[:12], exc)) from exc
+
+
+def look_inputs(root, mod, kind, commit):
+    import maturation as M
+    import report_cards as RC
+    import overmeasure as OM
+
+    prefix = "design/concepts/%s/" % mod
+    base = prefix + "version/"
+    tt = _commit_json(root, commit, base + "test_table.json")
+    table_bars = {bar["id"]: bar for bar in tt.get("bars", [])}
+    items = list(table_bars)
+    if kind == "live_game":
+        items = [b for b in items if str(table_bars[b].get("proves_at")) not in M.OFFLINE_PROVES]
+    scope = M.round_scope(root, mod, tt)
+    vd = os.path.join(root, base)
+    previous = os.path.join(vd, "previous")
+    earlier = OM._walk_passes_from_prev(vd, os.listdir(previous) if os.path.isdir(previous) else [], tt.get("version"))
+    def reads(item, prev):
+        if not prev.get("commit"):
+            return None
+        paths = _scope_read_paths(tt, [item]) + [prefix + source for source in M._sources(table_bars[item])]
+        return RC.git_touched(root, paths)(prev["commit"], commit)
+    owed = compute_scope(items, round_scope=scope["in"], walk_passes=earlier, touched=reads, kind=kind)["owed"]
+    bars = {}
+    for item in owed:
+        words = table_bars[item].get("text")
+        for source in M._sources(table_bars[item]):
+            doc = _commit_json(root, commit, prefix + _check_safe_rel(source))
+            words = M._node_words(doc, item) or words
+        bars[item] = words or item
+    return tt, owed, bars
+
+
+def repaired_look_rows(root, mod, commit):
+    """Read the two recorded readings for a repaired builder check from the published early rows."""
+    import maturation as M
+
+    path = "design/concepts/%s/%s" % (mod, M.EARLY_FILE)
+    raw = git_show_bytes(root, "origin/main", path)
+    if _is_blind(raw):
+        raise CouldNotLook(raw.cause)
+    last = {}
+    for line in raw.splitlines():
+        row = json.loads(line)
+        if isinstance(row, dict) and isinstance(row.get("test"), str):
+            last[row["test"]] = row
+    selected = {}
+    for check, row in last.items():
+        if not (row.get("builder_repaired") or row.get("repaired_by") == "builder"):
+            continue
+        build = row.get("repair_commit") or row.get("mod_sha")
+        if not isinstance(build, str) or not re.fullmatch(r"[0-9a-f]{7,40}", build) or not commit.startswith(build):
+            continue
+        repair = row.get("repair")
+        if not isinstance(repair, dict):
+            raise CouldNotLook("%s has no repair reading" % check)
+        red, green = M._rcs(repair.get("red")), M._rcs(repair.get("green"))
+        if not (any(type(rc) is int and rc != 0 for rc in red) and green
+                and all(type(rc) is int and rc == 0 for rc in green) and M._side_cmds(repair, "red")
+                and M._side_cmds(repair, "green")):
+            raise CouldNotLook("%s has no runnable red and green repair readings" % check)
+        selected[check] = {"red": repair["red"], "green": repair["green"]}
+    if not selected:
+        raise Refused("no builder-repaired check has readings on the named commit")
+    return selected
+
+
+def _judge_process(argv, cwd, env, prompt, runner, *, limit=None):
+    import detached_helper as DH
+
+    # The judged room stays outside the repo. Project settings, MCPs and memory may name earlier work.
+    argv = [*argv, "--setting-sources", "", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
+    if "--session-id" not in argv:
+        argv += ["--session-id", str(uuid.uuid4())]
+    if "--fork-session" in argv and not DH.carry_session(argv[argv.index("--resume") + 1], cwd):
+        raise CouldNotLook("the prepared session transcript could not be copied into the judge room")
+    argv[0] = DH.claude_bin()
+    env = dict(env, CLAUDE_CODE_DISABLE_AUTO_MEMORY="1", CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS="1")
+    reply = runner(argv, cwd=cwd, env=env, input=prompt, capture_output=True, text=True,
+                   timeout=limit or time_budget.CALL_S)  # budget: class=call
+    if reply.returncode:
+        raise CouldNotLook("judge process exited %d" % reply.returncode)
+    try:
+        res = json.loads(reply.stdout)
+        res["transcript"] = DH.find_transcript(res["session_id"])
+    except (ValueError, KeyError, TypeError) as exc:
+        raise CouldNotLook("judge process gave no readable result") from exc
+    if not res["transcript"] or not os.path.isfile(res["transcript"]):
+        raise CouldNotLook("judge process gave no transcript")
+    return res
+
+
+def _json_answer(result):
+    text = str(result.get("result") or "").strip()
+    if text.startswith("```") and text.endswith("```"):
+        text = text.partition("\n")[2][:-3].strip()
+    try:
+        return json.loads(text)
+    except ValueError as exc:
+        return {"malformed": str(exc)}
+
+
+def prepare(root, mod, kind, commit, model, runner):
+    store = os.path.join(look_store(), mod, kind)
+    os.makedirs(store, mode=0o700, exist_ok=True)
+    path = os.path.join(store, "prepared.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            prior = json.load(fh)
+    except (OSError, ValueError):
+        prior = {}
+    markers = ["design/concepts/" + mod, commit]
+    if prior.get("model") == model and verify_fork_target(prior, work_markers=markers, repo_root=root)[0]:
+        return prior
+    room = tempfile.mkdtemp(prefix="prepare-", dir=store)
+    role = _write_room_file(room, "judge.md", JUDGE_INSTRUCTIONS)
+
+    def read_role(argv, cwd, env, **_):
+        return _judge_process([*argv, "--tools", "Read"], cwd, env,
+                              "Read judge.md in this folder. Reply READY, then wait for the work packet.", runner)
+
+    prep = prepare_session(mod, kind, room, [role], read_role, model=model, work_markers=markers, repo_root=root)
+    with tempfile.NamedTemporaryFile(mode="w", dir=store, encoding="utf-8", delete=False) as fh:
+        json.dump(prep, fh)
+        tmp = fh.name
+    os.replace(tmp, path)
+    return prep
+
+
+def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=None, cycle=None,
+         look_options=None):
+    import refusal_contract as RCON
+
+    table, scope, bars = look_inputs(root, mod, kind, commit)
+    request = {"mod": mod, "kind": kind, "sha": commit}
+    if game:
+        request["game"] = game
+    if scene:
+        request["scene"] = scene
+    options = dict(look_options or {})
+    repaired = None
+    if kind == "repaired_check":
+        repaired = repaired_look_rows(root, mod, commit)
+        scope = sorted(repaired)
+        bars = {check: "The repaired check detects the planted fault and preserves the real result" for check in scope}
+        options["pass_evidence"] = lambda _result: {"both_readings_shown": True}
+    applicable = options.pop("applicable", None)
+    if applicable is not None:
+        scope = [item for item in scope if item in applicable]
+        bars = {item: bars[item] for item in scope}
+    if not scope:
+        raise Refused("no line item owes this look on the selected evidence")
+    store = os.path.join(look_store(), mod, kind)
+    os.makedirs(store, mode=0o700, exist_ok=True)
+    lane_one = []
+    if cycle:
+        lane_one = read_lane_one(root, mod, commit, table, scope, bars, model, runner, store)
+        options["pass_evidence"] = lambda result: verify_cycle_evidence(root, mod, cycle, commit, table, lane_one,
+                                                                       result.get("blind_receipt"))
+
+    def judge(packet, launch, retry_errors, **_):
+        if repaired:
+            packet["evidence"]["repair_readings"] = repaired
+        prompt = "Judge packet\n" + json.dumps(packet, ensure_ascii=False)
+        if launch["mode"] == "cold":
+            prompt = JUDGE_INSTRUCTIONS + "\n" + prompt
+        if retry_errors:
+            prompt += "\nCorrect these contract errors in your answer: " + json.dumps(retry_errors)
+        argv = [*launch["argv"], "--tools", "Read,Glob,Grep,Bash,Write,Edit" if cycle else "Read,Glob,Grep"]
+        if cycle:
+            prompt += ("\nLane 1 is sealed. Use these independent rows in lane 2: " + json.dumps(lane_one) +
+                       "\nRerun the scoped offline deciders and plant faults to show the checks find them. Restore "
+                       "every planted change after reading it. A PASS also returns blind_receipt with "
+                       "reruns (list of test, command, rc, result), faults (list), tests_edited (list), and "
+                       "planted_results (list of id, command, observed, caught, tree_clean_after). Report a refusal "
+                       "instead of editing the judged code. Work inside this room.")
+        if "--resume" not in argv:
+            argv[argv.index("--model") + 1] = RL.launch_model(model)
+        result = _judge_process(argv, launch["cwd"], launch["env"], prompt, runner,
+                                limit=time_budget.LAUNCH_S if cycle else None)
+        result["verdict_obj"] = _json_answer(result)
+        return result
+
+    with tempfile.TemporaryDirectory(prefix="look-", dir=store) as room:
+        return run_look(root, request, room, scope, "judge.md", bars, judge, test_table=table, prep_rec=prep,
+                        calibration_status=RCON.status(kind), work_markers=["design/concepts/" + mod, commit],
+                        **options)
+
+
+def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store):
+    import maturation as M
+
+    src = M._src_dir(root, mod)
+    entries = git_ls_tree(root, commit, src)
+    if _is_blind(entries):
+        raise CouldNotLook(entries.cause)
+    kernels = {p for _, p in entries if p.endswith(("Math.cs", "Kernel.cs")) and "/SelfTest" not in p}
+    for _, tests in M.scoped_offline_bars(table, {"in": scope}):
+        kernels.update(M._kernel_files(table, tests, src))
+    settings = [p for _, p in entries if p.endswith("Settings.cs")]
+    with tempfile.TemporaryDirectory(prefix="lane-one-", dir=store) as room:
+        manifest = build_room(root, commit, mod, "blind_round", room, scope, bars=bars, lane="lane1",
+                              kernels=kernels, settings=settings)
+        prompt = ("Run the independent lane-1 tests against the locked bars using only the listed room. Write and "
+                  "run small black-box probes of the kernels. Return a JSON object with lane1_rows, each with "
+                  "id, bars, kind, verdict, cases, and detail (include the probe and its observed output). "
+                  "Report uncovered game-only bars as kind not_kernel, verdict UNSETTLED.\n" +
+                  json.dumps(manifest["files"]))
+        launch = judge_launch_spec(room, "blind_round", model=model)
+        argv = [*launch["argv"], "--tools", "Read,Glob,Grep,Write,Edit,Bash"]
+        reply = _judge_process(argv, room, launch["env"], prompt, runner, limit=time_budget.LAUNCH_S)
+        if check_look_transcript_in_room(reply["transcript"], room):
+            raise Refused("lane 1 read outside the allowed room")
+        answer = _json_answer(reply)
+        rows = answer.get("lane1_rows") if isinstance(answer, dict) else None
+        if not isinstance(rows, list) or not rows or any(not isinstance(row, dict) for row in rows):
+            raise CouldNotLook("lane 1 returned no readable rows")
+        return rows
+
+
+def verify_cycle_evidence(root, mod, cycle, commit, table, lane_one, receipt):
+    """Read the established blind-stage exit against the judge's evidence before a cycle PASS can seal."""
+    import maturation as M
+
+    if not isinstance(receipt, dict) or any(not isinstance(receipt.get(key), list) for key in
+                                            ("reruns", "faults", "tests_edited", "planted_results")):
+        raise CouldNotLook("a blind stage PASS needs its recorded reruns, faults, edits and planted results")
+    if any(not isinstance(row, dict) for key in ("reruns", "faults", "planted_results") for row in receipt[key]):
+        raise CouldNotLook("the blind stage receipt has malformed rows")
+    scope = M.round_scope(root, mod, table)
+    rel = "design/concepts/%s/%s/cycle_%d" % (mod, M.BLIND_DIR, cycle)
+    dest = os.path.join(root, rel)
+    if os.path.exists(dest):
+        raise Refused("cycle %d already has a record" % cycle)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    def jsonl(rows):
+        return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+    green = ", ".join("%s: green" % bar for bar, _ in M.scoped_offline_bars(table, scope))
+    summary = ("Judged commit: %s\n\n## Exit\n\n- offline_bars: %s\n- problems_open: 0\n- exit_met: true\n" %
+               (commit, "{" + green + "}"))
+    files = {"SUMMARY.md": summary, "lane1/lane1_rows.jsonl": jsonl(lane_one),
+             "lane2/reruns.jsonl": jsonl(receipt["reruns"]), "lane2/faults.json": json.dumps(receipt["faults"]),
+             "lane2/planted_results.jsonl": jsonl(receipt["planted_results"]),
+             "tests_edited.json": json.dumps(receipt["tests_edited"])}
+    with tempfile.TemporaryDirectory(prefix="card-cycle-", dir=os.path.dirname(dest)) as tmp:
+        for path, value in files.items():
+            _write_room_file(tmp, rel + "/" + path, value)
+        exit_read = M.read_exit(tmp, mod, cycle, tt=table, scope=scope)
+        if exit_read["state"] != "met":
+            raise Refused("blind stage exit is open: %s" % "; ".join(exit_read["why"]))
+        os.rename(os.path.join(tmp, rel), dest)
+    return {"cycle": cycle, "version": table.get("version"), "cycle_evidence": rel, "judged_commit": commit}
+
+
+def cycle_inputs_current(root, mod, cycle, head):
+    """A program cycle still speaks for the tree when the sealed look's inputs are unchanged."""
+    import maturation as M
+    import report_cards as RC
+
+    base = "%s/cycle_%d/SUMMARY.md" % (M.BLIND_DIR, cycle)
+    summary = M.read_text(root, mod, base)
+    if not isinstance(summary, str):
+        return False
+    first = summary.splitlines()[:1]
+    marker = re.fullmatch(r"Judged commit: ([0-9a-f]{40})", first[0]) if first else None
+    if marker is None:
+        return True  # the existing stage client reads its own format
+    commit = marker.group(1)
+    for rec in reversed(read_sealed_verdicts(root, mod)):
+        if rec.get("commit") == commit and rec.get("cycle") == cycle and rec.get("kind") == "blind_round" \
+                and rec.get("verdict") == "PASS" and not rec.get("void") and valid_seal(rec):
+            paths = [path for path in rec.get("files", []) if path != "scope_bars.json"]
+            paths += [M._src_dir(root, mod)]
+            return RC.git_touched(root, paths)(commit, head) is False
+    return False
+
+
+def run_cycle(root, mod, commit, model, cycle, cap, runner, *, take=None, publish=None):
+    import detached_helper as DH
+    import maturation as M
+    import spend_watchdog as SW
+
+    name = "RIMMANDRAKE_CARD_LOOK_%s_%s" % (mod.upper(), commit[:12].upper())
+    clone, _ = (take or DH.take_clone)(name)
+    left = cap
+
+    def bounded(argv, **kw):
+        nonlocal left
+        if left <= 0:
+            raise Refused("the blind look reached its spend line")
+        result = runner(SW.wrap(argv, left * SW.rate(model) / 1e6, python=sys.executable), **kw)
+        if result.returncode == 0:
+            tokens = fork_spend(json.loads(result.stdout), model=model)
+            if _is_blind(tokens):
+                raise CouldNotLook(tokens.cause)
+            left -= tokens
+        return result
+
+    try:
+        rec = M.blind_facts(clone, mod)
+        if rec.get("owed") != "cycle" or rec.get("cycle") != cycle:
+            raise Refused("blind cycle %d is no longer owed" % cycle)
+        prep = prepare(clone, mod, "blind_round", commit, model, bounded)
+        verdict = look(clone, mod, "blind_round", commit, model, bounded, prep=prep, cycle=cycle)
+        paths = ["design/concepts/%s/%s" % (mod, SEALED_REL)]
+        if verdict.get("cycle_evidence"):
+            paths.append(verdict["cycle_evidence"])
+        if verdict.get("sealed"):
+            if publish:
+                publish(clone, paths)
+            else:
+                res = runner(["./publish", "-m", "maturation: %s blind look on %s" % (mod, commit[:12]), *paths],
+                             cwd=clone, text=True, capture_output=True, timeout=time_budget.PUBLISH_S)  # budget: class=publish
+                if res.returncode or not re.search(r"(?m)^PUBLISHED [0-9a-f]+$", res.stdout):
+                    raise Refused((res.stderr or res.stdout or "the verdict could not be published").strip())
+        return verdict
+    finally:
+        if take is None:
+            _, why = DH.evict_clone(name, clone)
+            if why:
+                print(why, file=sys.stderr)
+
+
+def deployed_commit(root, mod, commit, folder, started):
+    """Read the deploy payload against Git's blob IDs and show it was in place before the game started."""
+    import build_match as BM
+    import deploy_custom_mods as D
+
+    if not folder:
+        raise CouldNotLook("the deployed folder could not be found")
+    prefix = "src/RimMandrake/%s/" % mod
+    tree = _git(root, "ls-tree", "-r", "-z", commit, "--", prefix)
+    if _is_blind(tree):
+        raise CouldNotLook(tree.cause)
+    expected = {}
+    for entry in tree.split(b"\0"):
+        if not entry:
+            continue
+        metadata, path = entry.split(b"\t", 1)
+        mode, _, blob = metadata.split()
+        rel = os.fsdecode(path)[len(prefix):]
+        if D.shippable(rel):
+            if mode not in (b"100644", b"100755"):
+                raise CouldNotLook("the commit has no plain payload file for %s" % rel)
+            expected[rel] = blob
+    if not expected:
+        raise CouldNotLook("the commit has no deployed payload for %s" % mod)
+    try:
+        files = [(rel, path) for rel, path in BM._files(folder) if D.shippable(rel)]
+        if set(expected) != {rel for rel, _ in files}:
+            raise Refused("the deployed payload has a different file list from %s; deploy and load that commit" % commit)
+        digest = hashlib.sha256()
+        dirs = {folder}
+        for rel, path in files:
+            parent = os.path.dirname(path)
+            while parent not in dirs:
+                dirs.add(parent)
+                parent = os.path.dirname(parent)
+            with open(path, "rb") as fh:
+                before = os.fstat(fh.fileno())
+                header = b"%d\0" % before.st_size
+                blob = hashlib.sha256() if len(expected[rel]) == 64 else hashlib.sha1()
+                blob.update(b"blob %d\0" % before.st_size)
+                digest.update(os.fsencode(rel) + b"\0" + header)
+                for chunk in iter(lambda: fh.read(65536), b""):
+                    blob.update(chunk)
+                    digest.update(chunk)
+                after = os.stat(path)
+            if (before.st_ino, before.st_size, before.st_ctime_ns, before.st_mtime_ns) != (
+                    after.st_ino, after.st_size, after.st_ctime_ns, after.st_mtime_ns):
+                raise CouldNotLook("the deployed file changed during the reading: %s" % rel)
+            if blob.hexdigest().encode("ascii") != expected[rel]:
+                raise Refused("the deployed %s differs from %s; deploy and load that commit" % (rel, commit))
+            if max(after.st_mtime, after.st_ctime) >= started:
+                raise Refused("the deployed %s changed at or after the game start; reload that build" % rel)
+        for path in dirs:
+            st = os.stat(path)
+            if max(st.st_mtime, st.st_ctime) >= started:
+                raise Refused("a deployed directory changed at or after the game start; reload that build")
+    except OSError as exc:
+        raise CouldNotLook("the deployed payload could not be read: %s" % exc) from exc
+    return "sha256:" + digest.hexdigest()
+
+
+class LiveEvidence:
+    """The builder's foreground reader keeps the unit's lock and takes evidence from the committed scene contract."""
+
+    def __init__(self, root, mod, game, contract, folder, bridge, commit):
+        self.root, self.mod, self.game = root, mod, game
+        self.contract, self.folder, self.bridge = contract, folder, bridge
+        self.commit = commit
+
+    def call(self, tool, **args):
+        from scene_core import CallFailed, Fault, ReplyLost
+        try:
+            answer = self.bridge.call(tool, args)
+        except (CallFailed, Fault, ReplyLost) as exc:
+            raise CouldNotLook("%s: %s" % (tool, exc)) from exc
+        if not isinstance(answer, dict) or answer.get("success") is False:
+            raise CouldNotLook("%s gave no usable evidence" % tool)
+        return answer
+
+    def identity(self):
+        import build_match as BM
+        import game_instance as GI
+        import game_names as GN
+        import game_paths as GP
+        import loaded_build as LB
+
+        mods = os.path.join(GI.game_dir(self.game), "Mods")
+        config = GP.MODS_CONFIG if self.game == GI.DEFAULT else os.path.join(GI.data_dir(self.game), "Config", "ModsConfig.xml")
+        _, folder = BM._mod_folder(self.root, self.mod, mods)
+        receipt = self.call("jawa/running_mods", **LB.CALL)
+        try:
+            procs = GI.procs(self.game)
+        except GI.Blind as exc:
+            raise CouldNotLook(str(exc)) from exc
+        if len(procs) != 1 or not procs[0]["start"] or procs[0]["pid"] != (receipt.get("loaded") or {}).get("pid"):
+            raise CouldNotLook("the game process and the running mod receipt could not be matched")
+        if BM.composed_into(self.root, self.mod):
+            raise CouldNotLook("the live judge has no committed payload comparison for a composed mod")
+        deployed = deployed_commit(self.root, self.mod, self.commit, folder, procs[0]["start"])
+        reading = LB.loaded(self.root, self.mod, receipt, mods_dir=mods, config=config,
+                            expected_game=GN.key(GN.show(self.game)))
+        if reading["verdict"] in LB.FAULTS:
+            raise Refused("%s. Path to pass: load the judged build on the named game." % "; ".join(reading["why"]))
+        if reading["verdict"] not in (LB.MATCH, LB.NO_ASM) or not reading.get("fingerprint"):
+            raise CouldNotLook("the game could not identify its loaded build: %s" % "; ".join(reading["why"]))
+        return deployed, reading["fingerprint"]
+
+    def holder(self, _game):
+        import game_lock as GL
+        reading = GL.query(self.game)
+        if not reading.get("mine") or reading.get("pipe_hold") or reading.get("owner_hold"):
+            raise Refused("the game's driver lock is unavailable to this run: %s" % reading["line"])
+        return reading.get("generation")
+
+    def acquire_for_look(self, game, _look_id):
+        self.generation = self.holder(game)
+
+    def restore_builder(self, _game, _previous, _look_id):
+        # The foreground command uses the existing driver lock. It leaves that lock with the builder.
+        pass
+
+    def loaded_build(self):
+        return self.identity()[0]
+
+    def pause(self):
+        self.call("rimworld/pause_game", pause=True)
+
+    def read_tick(self):
+        if self.holder(self.game) != self.generation:
+            raise CouldNotLook("the driver lock changed during the look")
+        return self.call("rimworld/get_game_info").get("ticksGame")
+
+    def read_state(self, name):
+        if name == "map":
+            return self.call("jawa/map_info")
+        if name not in self.contract["captures"]:
+            raise CouldNotLook("no capture rect named %s in this scene" % name)
+        row = self.call("jawa/list_things", rect=",".join(map(str, self.contract["captures"][name])),
+                        includePawns=True)
+        if row.get("isCompleteList") is not True:
+            raise CouldNotLook("the things in the capture rect were incompletely read")
+        return row
+
+    def scene_fingerprint(self):
+        return _seal_digest({"map": self.read_state("map"), "build": self.identity(),
+                             "captures": {name: self.read_state(name) for name in self.contract["captures"]}})
+
+    def take_capture(self, name):
+        import scene_names
+        import scene_world
+
+        x, z, w, h = self.contract["captures"][name]
+        stem = name + "-" + uuid.uuid4().hex[:8]
+        path = scene_world.RealWorld().picture_path(self.folder, stem)
+        shot = self.call(scene_names.CAPTURE, x=x, z=z, w=w, h=h, ppc=64, path=path, frames=4)
+        local = os.path.join(self.folder, stem + ".png")
+        if not shot.get("fileSizeBytes") or shot.get("cameraRestored") is False or not os.path.isfile(local):
+            raise CouldNotLook("the program could not take a fresh capture of %s" % name)
+        return {"path": local}
+
+
+def live_look(root, mod, commit, model, runner, prep, game, scene):
+    import game_lock as GL
+    import scene_world
+    from scene_core import Fault
+
+    if not game:
+        games = [g["game"] for g in GL.query_all() if g.get("mine")]
+        if len(games) != 1:
+            raise Refused("a live look needs one game already held by this builder")
+        game = games[0]
+    g = GL.check_game(game)
+    data = _commit_json(root, commit, "design/concepts/%s/version/judge_look_scenes.json" % mod)
+    contract = (data.get("scenes") or {}).get(scene)
+    if not isinstance(contract, dict) or not contract.get("bars") or not contract.get("captures"):
+        raise Refused("name a committed scene with bars and capture rects in version/judge_look_scenes.json")
+    for name, rect in contract["captures"].items():
+        if (not re.fullmatch(r"[A-Za-z0-9_-]+", name) or not isinstance(rect, list) or len(rect) != 4 or
+                not all(type(n) is int for n in rect) or min(rect[:2]) < 0 or min(rect[2:]) < 1):
+            raise Refused("the committed scene has a malformed capture rectangle")
+    try:
+        bridge = scene_world.RealBridge(g)
+    except Fault as exc:
+        raise CouldNotLook(str(exc)) from exc
+    try:
+        with tempfile.TemporaryDirectory(prefix="evidence-", dir=look_store()) as folder:
+            live = LiveEvidence(root, mod, g, contract, folder, bridge, commit)
+            live.holder(g)
+            build, mod_list = live.identity()
+            options = {"bridge": live, "game_lock": live, "scene_contract": contract, "deployed_build": build,
+                       "mod_list_hash": mod_list, "evidence_roots": [folder], "applicable": contract["bars"]}
+            return look(root, mod, "live_game", commit, model, runner, prep=prep, game=game, scene=scene,
+                        look_options=options)
+    finally:
+        bridge.close()
+
+
+def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sh = sub.add_parser("show", help="show sealed judge verdicts for a mod")
     sh.add_argument("mod")
     sh.add_argument("--json", action="store_true")
+    for cmd in ("prepare", "look"):
+        subp = sub.add_parser(cmd)
+        subp.add_argument("mod")
+        subp.add_argument("kind", choices=LOOK_KINDS)
+        subp.add_argument("--sha", required=cmd == "look")
+        subp.add_argument("--model", default="opus", choices=("opus", "fable"))
+    subp.add_argument("--game")
+    subp.add_argument("--scene")
+    subp.add_argument("--cycle", type=int, help=argparse.SUPPRESS)
+    subp.add_argument("--cap-tokens", type=int, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
-    recs = read_sealed_verdicts(REPO, a.mod)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", a.mod):
+        ap.error("expected a mod name")
+    if a.cmd in ("prepare", "look"):
+        try:
+            import control as C
+            try:
+                denied = C.blocked({"family": "card_look", "mod": a.mod, "game": getattr(a, "game", None),
+                                    "stage": "blind_challenge" if a.kind == "blind_round" else None})
+            except C.Unreadable as exc:
+                raise CouldNotLook(str(exc)) from exc
+            if denied:
+                raise Refused(denied)
+            head = _git(root, "rev-parse", "HEAD") if not a.sha else a.sha.encode()
+            if _is_blind(head):
+                raise CouldNotLook(head.cause)
+            commit = published_commit(root, head.decode().strip())
+            if a.cmd == "look" and a.cycle:
+                if a.kind != "blind_round" or not a.cap_tokens or a.cap_tokens < 1:
+                    raise Refused("a blind stage look needs its cycle and spend line")
+                verdict = run_cycle(root, a.mod, commit, a.model, a.cycle, a.cap_tokens, runner, take=take, publish=publish)
+                print(json.dumps(verdict, sort_keys=True))
+                return 0 if verdict.get("verdict") == "PASS" else 1
+            prep = prepare(root, a.mod, a.kind, commit, a.model, runner)
+            if a.cmd == "prepare":
+                print("PREPARED %s %s" % (a.mod, a.kind))
+                return 0
+            verdict = (live_look(root, a.mod, commit, a.model, runner, prep, a.game, a.scene) if a.kind == "live_game"
+                       else look(root, a.mod, a.kind, commit, a.model, runner, prep=prep))
+            print(json.dumps(verdict, sort_keys=True))
+            return 0 if verdict.get("verdict") == "PASS" else 1
+        except (Refused, CouldNotLook, OSError, ValueError, RL.UnknownModel, subprocess.SubprocessError) as exc:
+            print("Look could not finish: %s" % exc, file=sys.stderr)
+            return 2
+    recs = read_sealed_verdicts(root, a.mod)
     if a.json:
         print(json.dumps(recs, indent=1, sort_keys=True))
     else:

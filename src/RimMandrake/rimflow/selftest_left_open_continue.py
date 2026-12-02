@@ -1102,6 +1102,15 @@ def t_a_context_reload_continues_fresh_without_owed_or_daily_limit():
     pr, _ = go(rec_res, {"state": "claimed", "notes": []}, now=T0 + 69700)
     check("a-context-reload-continues-fresh: result text reload phrase is kind reload",
           pr.get("act") == "continue" and pr.get("kind") == "reload", str(pr))
+    result_left = make_run(item=item, at=T0 + 61000,
+                           out={"result": "LEFT OPEN: finish the remaining checks", "usage": {}})
+    result_plan, _ = go(result_left, {"state": "claimed", "notes": [rnote]}, now=T0 + 61700)
+    check("the final LEFT OPEN result supersedes an older reload note",
+          result_plan.get("act") == "continue" and result_plan.get("kind") != "reload", str(result_plan))
+    wrapped = dict(rec, env={"RM_REPORT_CARDS": "1"})
+    p_wrapped, _ = go(wrapped, {"state": "claimed", "notes": [rnote]}, now=T0 + 61700)
+    check("an in-unit builder's consumed reload never starts an outside continuation",
+          p_wrapped.get("act") == "none", str(p_wrapped))
 
 
 def main():

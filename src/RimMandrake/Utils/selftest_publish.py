@@ -1699,6 +1699,32 @@ def t_a_ledger_landing_levels_a_free_clone(a, b):
     assert show(a, LSHARD) == "seed\npeer\nmine\n" and not sh(a, "status", "--porcelain")
 
 
+def t_ledger_and_ordinary_publication_take_the_locks_in_the_same_order(a, b):
+    seed_ledger(a, b)
+    append(a, LSHARD, "mine\n")
+    calls = []
+    push_lock, file_lock = P.push_lock, P.judge_file_publication
+
+    @contextlib.contextmanager
+    def machine():
+        calls.append("machine")
+        with push_lock() as lock:
+            yield lock
+
+    @contextlib.contextmanager
+    def files(paths):
+        calls.append("files")
+        with file_lock(paths):
+            yield
+
+    P.push_lock, P.judge_file_publication = machine, files
+    try:
+        sha, _ = ledger(a, [LSHARD])
+    finally:
+        P.push_lock, P.judge_file_publication = push_lock, file_lock
+    assert sha and calls[:3] == ["files", "machine", "files"], calls
+
+
 def t_a_ledger_landing_that_loses_a_push_race_keeps_both_lines(a, b):
     seed_ledger(a, b)
     append(a, LSHARD, "mine\n")

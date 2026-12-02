@@ -107,6 +107,7 @@ FAMILIES = {                        # the launch families of the re-measure (02m
     "role": "role_launch.launch (rm-role-*): the Dispatcher's scheduled roles and the Designer chain",
     "designer_cleanse": "designer_cleanse.py fleet unit",
     "cert_rerun": "maturation_dispatch.cert_rerun_unit",
+    "card_look": "maturation_dispatch.launch_card_look (rm-card-look-*): judge beside a mod version",
     "game_deploy": "maturation_dispatch.game_deploy_unit (rm-game-deploy-*): a mod's game copy deployed, zero tokens",
     "stop_resume": "stop_resume.py sweep unit",
     "left_open_continue": "left_open_continue.py run unit (<run>-continue): a run that ended with work left",
@@ -674,11 +675,12 @@ def _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p
             row = c.execute("SELECT * FROM switches WHERE scope=? AND layer=?", (scope, layer)).fetchone()
             cancelled = _cancel_in_scope(c, scope, why, now, keep=lambda sp: design_passes(row, sp))
         else:
-            if layer == "control":      # `on` also withdraws the stop orders on the scope not yet obeyed
-                pend = [r for r in _stop_rows_in(c, scope) if r["state"] in ("pending", "seen")]
+            if layer == "control" or old:
+                stop_scope = ("hold:" + scope.removeprefix("mod:")) if layer == "owner" else scope
+                pend = [r for r in _stop_rows_in(c, stop_scope) if r["state"] in ("pending", "seen")]
                 if pend:
-                    a = _act(c, "on", scope, dict(old) if old else None, {"withdrawn": [r["id"] for r in pend]}, why,
-                             owner_said, per_ruling, idem, now=now)
+                    a = _act(c, "on" if layer == "control" else "lift", scope, dict(old) if old else None,
+                             {"withdrawn": [r["id"] for r in pend]}, why, owner_said, per_ruling, idem, now=now)
                     wd, _ = _withdraw_stops(c, pend, now)
                     if old:
                         c.execute("DELETE FROM switches WHERE scope=? AND layer=?", (scope, layer))
@@ -2334,6 +2336,12 @@ def _extra_units(run):
 
 
 ORDER_KINDS = ("account_end", "stop")   # the account's end; a real stop of the report cards (report_cards.py)
+
+
+def stop_order_active(act, unit, p=None):
+    """Whether a stop is still actionable. A withdrawn order can no longer cut the run."""
+    return bool(_q("SELECT id FROM stops WHERE act=? AND unit=? AND state IN ('pending','seen')",
+                   (act, unit), p, one=True))
 
 
 def order_runs(units, mode, why, deadline=None, p=None, now=None, kind="account_end", scope="all"):

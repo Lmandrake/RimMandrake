@@ -1417,7 +1417,10 @@ def session_of(unit, root=None, projects=None):
     """-> (session id, context tokens) of a finished run, from claude's result JSON and its transcript; (None, None)
     when unreadable."""
     rec = read_record(unit, root) or {}
-    sid = rec.get("session_id") or rec.get("session")      # session: named at launch for a shared start
+    segments = card_segment_records(rec)
+    if not isinstance(segments, list):
+        return None, None
+    sid = (segments and segments[-1].get("session")) or rec.get("session_id") or rec.get("session")
     if not sid and rec.get("out"):
         try:
             with open(rec["out"], encoding="utf-8", errors="replace") as fh:
@@ -1578,7 +1581,10 @@ def launch_argv(rec, msg, claude):
             cmd += ["--strict-mcp-config", "--mcp-config", mcp]
     # the spend cap is enforced from outside: the agent is never told its spend (owner 2026-11-16, spend_watchdog.py);
     # --budget-usd 0 launches with no cap at all
-    if rec["budget_usd"] > 0:
+    if (rec.get("env") or {}).get("RM_REPORT_CARDS") == "1":
+        cmd = [sys.executable, os.path.join(clone, "src", "RimMandrake", "rimflow", "detached_helper.py"),
+               "segments", "--unit", unit, "--", *cmd]
+    elif rec["budget_usd"] > 0:
         import spend_watchdog
         cmd = spend_watchdog.wrap(cmd, rec["budget_usd"], python="python3")
         mine = os.path.join(clone, "src", "RimMandrake", "rimflow", "spend_watchdog.py")
@@ -1613,6 +1619,195 @@ def launch_argv(rec, msg, claude):
             *(["--setenv", "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1", "--setenv", "CLAUDE_CODE_DISABLE_AUTO_MEMORY=1",
                "--setenv", "RM_BRIEF=" + rec["brief_file"]] if shared else []),
             "--setenv", "PATH=" + path, "--"] + cmd
+
+
+def card_segment_evidence(clone, mod, writer, since):
+    """Read the builder's recorded checkpoint and evidence in the clone that stays with the unit."""
+    import modledger
+
+    events = modledger.read(clone, mod)
+    current = [e for e in events if e.get("kind") != "session.checkpoint" or
+               ((not writer or e.get("writer") == writer)
+                and (when := _epoch(e.get("ts"))) is not None and when >= since)]
+    checkpoint = modledger.reduce(current).get("checkpoint") if writer else None
+    causes = [dict(cause, subject=subject) for subject, cause in modledger.reduce(events)["causes"].items()]
+    path = os.path.join(clone, "design", "concepts", mod, "version", "in_game", "early_rows.jsonl")
+    rows = []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            rows = [json.loads(line) for line in fh if line.strip()]
+    except FileNotFoundError:
+        pass
+    return checkpoint, rows, causes
+
+
+def card_segment_path(rec):
+    return rec["out"] + ".segments.json"
+
+
+def card_segment_records(rec):
+    if (rec.get("env") or {}).get("RM_REPORT_CARDS") != "1" or not rec.get("out"):
+        return []
+    import probe_result as PR
+    try:
+        with open(card_segment_path(rec), encoding="utf-8") as fh:
+            rows = json.load(fh)
+    except FileNotFoundError:
+        rows = []
+    except (OSError, ValueError) as exc:
+        return PR.could_not_look("builder segment receipts: %s" % exc)
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        return PR.could_not_look("builder segment receipts are malformed")
+    return rows
+
+
+def run_card_unit(rec, argv, *, runner=subprocess.run):
+    """The body of one builder service. Its process owns any game a session claims."""
+    import game_lock as GL
+    import left_open_continue as LOC
+    import report_cards as RC
+    import role_launch as RL
+    import spend_watchdog as SW
+
+    unit, clone = rec["unit"], rec["clone"]
+    state_file = rec["brief_file"] + ".state.md"
+    env = dict(os.environ, RM_DRIVER_PID=str(os.getpid()), RM_CARDS_STATE=state_file)
+    mod = rec["env"]["RM_CONTROL_MOD"]
+    writer = rec["env"].get("RM_MODLEDGER_WRITER")
+    with open(rec["brief_file"], encoding="utf-8") as fh:
+        base = fh.read()
+    base += ("\nSave your segment state in the file named by $RM_CARDS_STATE before requesting a reload. "
+             "If this run has no mod-ledger writer and holds a game, write the same checkpoint fields "
+             "as JSON in the file named by $RM_CARDS_STATE with .json appended.\n")
+    stop = RC.unit_stop_check(unit)
+    receipts, last_out, last_rc = [], "", 0
+    remaining = rec["budget_usd"]
+    seen_rows, seen_reload_notes = set(), set()
+    began = time.time()
+
+    def locks():
+        return {g["game"]: g.get("generation") for g in GL.query_all(pipe=False)
+                if (g.get("holder") or {}).get("pid") == os.getpid()}
+
+    def session(*, segment, brief, game, **_):
+        nonlocal last_out, last_rc, remaining
+        begin = time.time()
+        order = stop()
+        if order and not RC._is_blind(order):
+            return {}
+        child_env = GL.aim_env(game, dict(env)) if game else dict(env)
+        if game:
+            generation = locks().get(game)
+            if generation is not None:
+                child_env.update({GL.GEN_ENV: str(generation), GL.GAME_ENV: game})
+                names = child_env.get("WSLENV", "").split(":")
+                names += [name for name in (GL.GEN_ENV, GL.GAME_ENV) if name not in names]
+                child_env["WSLENV"] = ":".join(name for name in names if name)
+        cmd = list(argv)
+        if segment > 1:
+            for option in ("--resume", "--session-id"):
+                if option in cmd:
+                    idx = cmd.index(option)
+                    del cmd[idx:idx + 2]
+        cmd, sid, resumed = SW.pin_session(cmd)
+        receipt = {"session": sid, "at": begin, "resume": resumed}
+        receipts.append(receipt)
+
+        def save_receipts():
+            path = card_segment_path(rec)
+            with open(path + ".tmp", "w", encoding="utf-8") as fh:
+                json.dump(receipts, fh)
+            os.replace(path + ".tmp", path)
+
+        save_receipts()
+        if rec.get("shared_start"):
+            # Preserve the shared prompt's bytes and point only this child at its segment brief.
+            child_env["RM_BRIEF"] = rec["brief_file"] + ".segment-%d" % segment
+            with open(child_env["RM_BRIEF"], "w", encoding="utf-8") as fh:
+                fh.write(brief)
+            brief = SHARED_PROMPT
+        if remaining > 0:
+            cmd = SW.wrap(cmd, remaining, python=sys.executable)
+        # The service's RuntimeMaxSec and the scope's bound cover the subprocess.
+        reply = runner(cmd, cwd=clone, env=child_env, input=brief, stdout=subprocess.PIPE, text=True)
+        last_out, last_rc = reply.stdout or "", reply.returncode
+        try:
+            result = json.loads(last_out)
+        except ValueError:
+            result = None
+        if not isinstance(result, dict):
+            if not last_rc:
+                print("Builder session returned no readable result", file=sys.stderr)
+                last_rc = 1
+            return {}
+        receipt["session"] = result.get("session_id") or sid
+        try:
+            tokens = RL.run_tokens(result, rec["model"])
+        except RL.UnknownModel:
+            tokens = None
+        tokens, dollars, _ = own_part({"resume_session": rec.get("resume_session"), "at": rec.get("at"), "unit": unit}
+                                      if resumed else {}, result, tokens, result_cost(result)[0])
+        receipt.update(tokens=tokens, dollars=dollars)
+        save_receipts()
+        if last_rc or result.get("is_error"):
+            return {}
+        got = read_item(clone, rec["item"])
+        notes = got.get("notes") if isinstance(got, dict) else None
+        # Notes have second resolution and reloading an older note would loop after an ordinary end.
+        note = LOC.last_reload_note(notes, rec["item"], int(begin))
+        left = LOC.last_left_open(notes, rec["item"], int(begin))
+        if note and left and _epoch(left["ts"]) > _epoch(note["ts"]):
+            return {}
+        reload_text = str(result.get("result") or "")
+        if note and (note["ts"], note["text"]) not in seen_reload_notes:
+            seen_reload_notes.add((note["ts"], note["text"]))
+            reload_text = note["text"]
+        if not RC.wants_reload(reload_text):
+            return {}
+        if remaining > 0:
+            if tokens is None:
+                print("Cannot reload: the segment's spend could not be read", file=sys.stderr)
+                last_rc = 1
+                return {}
+            remaining -= tokens * SW.rate(rec["model"]) / 1e6
+            if remaining <= 0:
+                print("Cannot reload: the unit's spend cap is reached", file=sys.stderr)
+                last_rc = 1
+                return {}
+        checkpoint, rows, causes = card_segment_evidence(clone, mod, writer, int(began))
+        if not checkpoint:
+            try:
+                if os.path.getmtime(state_file + ".json") >= began:
+                    with open(state_file + ".json", encoding="utf-8") as fh:
+                        checkpoint = json.load(fh)
+            except FileNotFoundError:
+                pass
+        new_rows = []
+        for row in rows:
+            key = json.dumps(row, sort_keys=True)
+            if key not in seen_rows:
+                seen_rows.add(key)
+                new_rows.append(row)
+        return {"note": reload_text, "session_id": receipt["session"], "rows": new_rows,
+                "checkpoint": checkpoint, "causes": causes}
+
+    def stop_segment(_index, _result):
+        order = stop()
+        return None if RC._is_blind(order) else order
+
+    try:
+        reading = RC.run_unit_segments(unit, clone, base, session, held_game_fn=lambda: next(iter(locks()), None),
+                                       stop_check_fn=stop_segment, state_file=state_file,
+                                       changed_files_since=lambda sha, paths: RC.git_touched(clone, paths)(sha, "HEAD"))
+    finally:
+        for game in locks():
+            GL.release(game)
+    if reading["checkpoint_errors"]:
+        print("Cannot reload: " + reading["checkpoint_errors"][0], file=sys.stderr)
+        last_rc = 1
+    if last_out:
+        print(last_out, end="" if last_out.endswith("\n") else "\n")
+    return last_rc
 
 
 # A brief that names a skill's folder (skills/<name>/ or skills\<name>\, in this repo or ~/dev): most project skills are not
@@ -2651,6 +2846,15 @@ def own_part(rec, res, tokens, usd, root=None):
     watchdog stop already measured this launch's turns only. An unreadable earlier total leaves the part None
     (UNMEASURED), its cause in tokens_why."""
     sid = res.get("session_id") if isinstance(res, dict) else None
+    segments = card_segment_records(rec)
+    if not isinstance(segments, list):
+        return None, None, {"session": sid, "tokens_why": segments.cause}
+    if segments and segments[-1].get("session") == sid:
+        segment_tokens = [seg.get("tokens") for seg in segments]
+        segment_dollars = [seg.get("dollars") for seg in segments]
+        return (sum(segment_tokens) if all(_num(t) for t in segment_tokens) else None,
+                sum(segment_dollars) if all(_num(d) for d in segment_dollars) else None,
+                {"session": sid, "session_tokens": tokens, "session_cost_usd": usd})
     if not rec.get("resume_session"):
         return tokens, usd, {"session": sid, "session_tokens": tokens, "session_cost_usd": usd}
     sid = rec["resume_session"]
@@ -3266,6 +3470,9 @@ def hand_admit_of(args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
+    segments = sub.add_parser("segments", help=argparse.SUPPRESS)
+    segments.add_argument("--unit", required=True)
+    segments.add_argument("argv", nargs=argparse.REMAINDER)
     a = sub.add_parser("launch")
     a.add_argument("--seat", required=True)
     a.add_argument("--item", required=True)
@@ -3328,6 +3535,13 @@ def main(argv=None):
                                              "of each result file, UNMEASURED where nothing does")
     c.add_argument("--apply", action="store_true")
     args = ap.parse_args(argv)
+    if args.cmd == "segments":
+        rec = read_record(args.unit)
+        if not rec or (rec.get("env") or {}).get("RM_REPORT_CARDS") != "1" or args.argv[:1] != ["--"]:
+            print("Builder segment command has no matching unit record", file=sys.stderr)
+            return 2
+        code = run_card_unit(rec, args.argv[1:])
+        return 128 - code if code < 0 else code
     if args.cmd == "launch":
         brief = args.brief
         if args.brief_file:

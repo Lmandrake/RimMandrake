@@ -268,7 +268,7 @@ def stop_causes(mod, holds, pipe_off, ceiling):
     An unreadable hold, pipe_off or ceiling (COULD NOT LOOK) never writes a stop order."""
     out = []
     h = (holds or {}).get(mod)
-    if h and not (isinstance(h, dict) and h.get("unreadable")):
+    if h and not (isinstance(h, dict) and (h.get("unreadable") or h.get("control"))):
         out.append(("hold", "his hold on %s%s" % (mod, (": " + str(h.get("said") or h.get("why") or ""))
                                                    if isinstance(h, dict) and (h.get("said") or h.get("why")) else "")))
     if not _is_blind(pipe_off) and pipe_off:
@@ -402,23 +402,37 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
         s = st.setdefault("mods", {}).setdefault(mod, {})
         units = [u for u in f["live_units"] if u not in set(f.get("lane_units") or ())]
         row = by_mod.get(mod) or {"mod": mod, "stage": f.get("stage"), "refused_ids": None}
-        causes = stop_causes(mod, holds, fx["pipe_off"](mod, f.get("stage")), fx["ceiling"](mod) if units else None)
+        pipe = fx["pipe_off"](mod, f.get("stage")) if units else None
+        scope = pipe.get("scope") if isinstance(pipe, dict) else "mod:%s" % mod
+        owner = isinstance(pipe, dict) and pipe.get("owner")
+        pipe_why = pipe.get("why") if isinstance(pipe, dict) else pipe
+        causes = stop_causes(mod, {} if owner else holds, None if owner else pipe_why,
+                             fx["ceiling"](mod) if units else None)
+        if owner:
+            causes.insert(0, ("hold", pipe["why"]))
         for u in units:
             seen.add(u)
             o = orders.get(u)
+            active = fx["order_active"](o.get("act"), u) if o and "order_active" in fx else bool(o)
+            if o and active is False and not o.get("cut"):
+                orders.pop(u, None)
+                (s.get("stop_ordered") or {}).pop(u, None)
+                o = None
             if causes and not o:
                 why = "; ".join(w for _k, w in causes)
                 kinds = [k for k, _w in causes]
                 # Isolate stop-order scope: pipe_off uses mod:<Mod>, hold/ceiling use hold:<Mod>/ceiling:<Mod>
                 # so `pipe on <Mod>` lifts a mod pipe_off without `pipe on all` clearing holds or spend stops.
-                order_scope = ("hold:%s" % mod if "hold" in kinds
+                order_scope = (scope if owner
+                               else "hold:%s" % mod if "hold" in kinds
                                else "ceiling:%s" % mod if "ceiling" in kinds
-                               else "mod:%s" % mod)
+                               else scope)
                 try:
                     act = fx["order"]([u], "report card stop: %s" % why, scope=order_scope)
                 except TypeError:
                     act = fx["order"]([u], "report card stop: %s" % why)
                 orders[u] = o = {"at": now, "mod": mod, "act": act, "why": why, "kinds": kinds, "scope": order_scope}
+                active = True
                 s.setdefault("stop_ordered", {})[u] = now
                 lines.append("%s: a stop order was written for the live run %s: %s" % (mod, u, why))
                 if "ceiling" in o["kinds"]:
@@ -426,7 +440,7 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
                                  "the run has its stop order" % (mod, u, why))
             acts = fx["acts"](u)
             acts_ok = isinstance(acts, (list, tuple))
-            if o and acts_ok and cut_due(o, acts, True):
+            if o and active is True and acts_ok and cut_due(o, acts, True):
                 said = fx["kill"](u)
                 o["cut"] = now
                 sp = kill_split(fx["usage"](u), acts, now)
@@ -616,7 +630,10 @@ def run_acts(unit, root=REPO, record=None):
         t = DH._epoch(e.get("ts"))
         if t is not None and (not isinstance(start, (int, float)) or t >= start):
             out.append(t)
-    mod = rec.get("mod") or (rec.get("env") or {}).get("RM_CONTROL_MOD")
+    env = rec.get("env") or {}
+    mod = env.get("RM_CONTROL_MOD") or rec.get("mod")
+    writer = env.get("RM_MODLEDGER_WRITER")
+    ledger_run = writer.removeprefix("HOLDER.") if isinstance(writer, str) and writer.startswith("HOLDER.") else unit
     if isinstance(mod, str) and mod:
         roots_to_check = [root]
         clone_dir = rec.get("clone")
@@ -637,13 +654,14 @@ def run_acts(unit, root=REPO, record=None):
                 try:
                     with open(os.path.join(ldir, fn), encoding="utf-8", errors="replace") as fh:
                         for ln in fh:
-                            if unit not in ln:
+                            if unit not in ln and ledger_run not in ln:
                                 continue
                             try:
                                 e = json.loads(ln)
                             except ValueError:
                                 continue
-                            if not isinstance(e, dict) or e.get("run") != unit or e.get("kind") in BOOKKEEPING:
+                            if (not isinstance(e, dict) or e.get("kind") in BOOKKEEPING or
+                                    not (e.get("run") in (unit, ledger_run) or writer and e.get("writer") == writer)):
                                 continue
                             t = DH._epoch(e.get("ts") or e.get("at"))
                             if t is not None and (not isinstance(start, (int, float)) or t >= start):
@@ -661,11 +679,17 @@ def run_usage(unit, record=None, projects=None):
     import detached_helper as DH
     import role_launch as RL
     rec = (record or DH.read_record)(unit)
-    if not isinstance(rec, dict) or not rec.get("session"):
+    if not isinstance(rec, dict):
         return None
+    segments = DH.card_segment_records(rec)
+    if _is_blind(segments):
+        return segments
+    if not segments:
+        segments = [{"session": rec.get("session"), "at": rec.get("at") or 0}]
     per = {}
-    for f in RL._transcript_files({"session": rec["session"], "unit": unit, "at": rec.get("at") or 0},
-                                  projects or RL.PROJECTS):
+    paths = {f: segment["at"] for segment in segments if segment.get("session")
+             for f in RL._transcript_files(dict(segment, unit=unit), projects or RL.PROJECTS)}
+    for f, begin in paths.items():
         try:
             with open(f, encoding="utf-8", errors="replace") as fh:
                 for line in fh:
@@ -678,7 +702,8 @@ def run_usage(unit, record=None, projects=None):
                     m = e.get("message") if isinstance(e, dict) and e.get("type") == "assistant" else None
                     if isinstance(m, dict) and isinstance(m.get("usage"), dict) and m.get("id"):
                         t = RL.utc_epoch(str(e.get("timestamp") or "")[:19] + "Z")
-                        per[(f, m["id"])] = (t, m["usage"], m.get("model"))
+                        if t is not None and t >= int(begin):
+                            per[(f, m["id"])] = (t, m["usage"], m.get("model"))
         except OSError:
             continue
     if not per:
@@ -698,13 +723,26 @@ def run_usage(unit, record=None, projects=None):
 def run_session(unit, record=None):
     import detached_helper as DH
     rec = (record or DH.read_record)(unit)
-    return rec.get("session") if isinstance(rec, dict) else None
+    if not isinstance(rec, dict):
+        return None
+    segments = DH.card_segment_records(rec)
+    if _is_blind(segments):
+        return None
+    return segments[-1].get("session") if segments else rec.get("session")
 
 
 def order_run(units, why, scope=None):
     """One stop order for each unit through the control store (each run's hook delivers it at its next turn)."""
     import control as C
     return C.order_runs(units, STOP_MODE, why, kind="stop", scope=scope or "all")["id"]
+
+
+def order_active(act, unit):
+    import control as C
+    try:
+        return C.stop_order_active(act, unit)
+    except C.Unreadable as exc:
+        return PR.could_not_look("whether the stop order still stands: %s" % exc)
 
 
 def unit_stop_check(unit, db_path=None):
@@ -903,7 +941,8 @@ def build_segment_brief(base_brief, checkpoint=None, *, state_file=None, live_ga
 
 def run_unit_segments(unit, clone, base_brief, run_session_fn, *, game_lock=None, game=None,
                       checkpoint_fn=None, live_game_fn=None, cause_records_fn=None,
-                      changed_files_since=None, stop_check_fn=None, state_file=None, max_segments=50):
+                      changed_files_since=None, stop_check_fn=None, state_file=None, max_segments=50,
+                      held_game_fn=None):
     """Run one or more fresh builder sessions inside ONE unit, ONE clone, and ONE game lock.
     When a session ends with 'state saved, restart me', the unit stays alive, keeps its clone and game lock,
     builds the next segment's reconcile-first packet, and starts a fresh session (never --resume).
@@ -933,6 +972,9 @@ def run_unit_segments(unit, clone, base_brief, run_session_fn, *, game_lock=None
             )
             if not isinstance(res, dict):
                 res = {"output": str(res or "")}
+            if held_game_fn:
+                game = held_game_fn()
+                holding_game = bool(game)
             sid = res.get("session_id") or ("%s-seg-%d" % (unit, seg_idx))
             new_rows = [r for r in (res.get("rows") or ()) if isinstance(r, dict) and r.get("build")]
             standing_rows.extend(new_rows)
@@ -964,7 +1006,7 @@ def run_unit_segments(unit, clone, base_brief, run_session_fn, *, game_lock=None
             segments[-1]["reloaded"] = True
             reloads += 1
             live_now = live_game_fn(seg_idx, cp) if live_game_fn else None
-            causes = cause_records_fn(seg_idx, cp) if cause_records_fn else ()
+            causes = cause_records_fn(seg_idx, cp) if cause_records_fn else res.get("causes")
             seg_brief = build_segment_brief(
                 base_brief,
                 cp,
@@ -975,7 +1017,7 @@ def run_unit_segments(unit, clone, base_brief, run_session_fn, *, game_lock=None
                 standing_rows=standing_rows,
             )
     finally:
-        if holding_game:
+        if game_lock is not None and holding_game:
             game_lock.release(game, unit)
             lock_releases += 1
     return {

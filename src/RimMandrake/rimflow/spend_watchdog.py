@@ -72,19 +72,21 @@ def _opt(argv, name):
 
 
 def pin_session(argv):
-    """-> (argv, session id, resumed). A resume (`--resume ID`, which reuses the id) is watched as that id; otherwise
-    an existing `--session-id` is kept, or a fresh uuid4 is added."""
+    """-> (argv, session id, carries history). A resume watches the resumed id. A fork watches the new id
+    from its own start, as its transcript can include the prepared messages."""
     argv = list(argv)
-    for flag in ("--resume", "-r"):
-        sid = _opt(argv, flag)
-        if sid and not sid.startswith("-"):
-            return argv, sid, True
+    fork = "--fork-session" in argv
+    if not fork:
+        for flag in ("--resume", "-r"):
+            sid = _opt(argv, flag)
+            if sid and not sid.startswith("-"):
+                return argv, sid, True
     sid = _opt(argv, "--session-id")
     if sid:
-        return argv, sid, False
+        return argv, sid, fork
     sid = str(uuid.uuid4())
     at = argv.index("--") if "--" in argv else len(argv)
-    return argv[:at] + ["--session-id", sid] + argv[at:], sid, False
+    return argv[:at] + ["--session-id", sid] + argv[at:], sid, fork
 
 
 def measure(sid, since=None, projects=RL.PROJECTS):

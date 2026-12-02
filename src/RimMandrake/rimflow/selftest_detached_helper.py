@@ -52,12 +52,14 @@ All in a temp state dir with a faked runner: no systemd unit, no claude, no clon
              other kill failure reads FAILED and the stop is still tried
 """
 import json
+import time
 import re
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_detached_helper_")
@@ -2135,7 +2137,74 @@ def t_a_return_step_says_failed_only_for_a_failure():
           "publish: nothing to publish runs no publish and the step says so (%s)" % steps)
 
 
+def t_live_builder_reloads_under_one_unit():
+    import game_lock
+
+    with tempfile.TemporaryDirectory(dir=TMP) as root:
+        unit = "rm-cards-fixture"
+        brief = os.path.join(root, "brief.md")
+        with open(brief, "w", encoding="utf-8") as fh:
+            fh.write("Build Fixture 0.1.0")
+        rec = {"unit": unit, "clone": root, "seat": "BENCH", "item": "FIXTURE", "state": root,
+               "brief_file": brief, "out": brief + ".out", "err": brief + ".err", "budget_usd": 0,
+               "model": "opus", "env": {"RM_REPORT_CARDS": "1", "RM_CONTROL_MOD": "Fixture"}}
+        cmd = DH.launch_argv(rec, "", "claude")
+        check("segments" in cmd, "the production unit body wraps the builder command")
+        if "segments" not in cmd:
+            return
+        calls, released = [], []
+        import control
+        db = os.path.join(root, "control.sqlite")
+        control.init(db)
+        def session(argv, **kw):
+            calls.append((kw["cwd"], kw["env"]["RM_DRIVER_PID"], kw["input"], list(argv)))
+            if len(calls) == 1:
+                with open(kw["env"]["RM_CARDS_STATE"] + ".json", "w", encoding="utf-8") as fh:
+                    json.dump({"game": "ArchSmall", "deployed_build": "fixture-build", "scene_save": "fixture-save"}, fh)
+            result = "state saved, restart me" if len(calls) <= 2 else "cards complete"
+            return subprocess.CompletedProcess(argv, 0, json.dumps({"result": result, "session_id": argv[-1]}))
+
+        with patch.dict(os.environ, {"RM_CONTROL_DB": db}), \
+             patch.object(game_lock, "query_all", return_value=[{"game": "b", "holder": {"pid": os.getpid()}}]), \
+             patch.object(game_lock, "release", side_effect=lambda game: released.append(game)), \
+             patch.object(game_lock, "aim_env", side_effect=lambda _, env: env):
+            rc = DH.run_card_unit(rec, cmd[cmd.index("segments") + 4:], runner=session)
+        check(rc == 0 and len(calls) == 3 and all(row[:2] == (root, str(os.getpid())) for row in calls)
+              and len({row[3][-1] for row in calls}) == 3 and released == ["b"],
+              "one unit keeps one staged game, clone and sole lock holder across three fresh sessions")
+        check(len(calls) == 3 and all("Reconcile first" in row[2] for row in calls[1:]),
+              "each next session takes the staged checkpoint")
+        import report_cards as RC
+        check(RC.run_session(unit, record=lambda _: rec) == calls[-1][3][-1],
+              "the tick sees the second session under the original unit")
+
+
+def t_holder_checkpoint_reads_its_earlier_dispatch_grant():
+    from datetime import datetime, timezone
+
+    import modledger
+
+    now = int(time.time())
+    def epoch(seconds):
+        return datetime.fromtimestamp(seconds, timezone.utc).isoformat()
+
+    events = [
+        {"id": "grant", "writer": "DISPATCH", "ts": epoch(now - 10), "kind": "lease.grant",
+         "body": {"lease": "u1", "token": 1}},
+        {"id": "save", "writer": "HOLDER.u1", "ts": epoch(now + 1), "kind": "session.checkpoint", "token": 1,
+         "body": {"game": "ArchSmall", "deployed_build": "fixture-build", "scene_save": "fixture-save"}},
+    ]
+    with patch.object(modledger, "read", return_value=events):
+        checkpoint, _, _ = DH.card_segment_evidence(TMP, "Fixture", "HOLDER.u1", now)
+    check(checkpoint and checkpoint["scene_save"] == "fixture-save", "the holder checkpoint keeps its grant")
+
+
 def main():
+    t_holder_checkpoint_reads_its_earlier_dispatch_grant()
+    if sys.argv[1:] == ["--cards-only"]:
+        t_live_builder_reloads_under_one_unit()
+        return bool(FAILS)
+    t_live_builder_reloads_under_one_unit()
     test_clone_shape()
     test_refuse()
     t_a_launch_on_a_missing_clone_takes_a_pool_clone_instead()
