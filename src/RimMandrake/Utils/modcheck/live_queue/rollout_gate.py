@@ -89,7 +89,9 @@ def evaluate(rec, suites, registry_keys, dead, gate_sha, ancestor):
     sha = (((ev.get("run_identity") or {}).get("git")) or {}).get("sha")
     if not sha:
         probs.append("the record carries no git sha (run_identity.git): cannot tell what it proved")
-    elif gate_sha:
+    elif not gate_sha:
+        probs.append("cannot read the gate's own git sha: cannot verify the pass is at or after the gate")
+    else:
         a = ancestor(gate_sha, sha)
         if a is None:
             probs.append("git cannot relate the run's sha %s to the gate's %s" % (sha[:12], gate_sha[:12]))
@@ -112,14 +114,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--results", default=None, help="a results jsonl (default: the committed RECORD)")
     a = ap.parse_args(argv)
-    with open(REGISTRY, encoding="utf-8") as f:
-        reg = json.load(f)
-    keys = set(reg.get("mods", reg))
     rec = latest_rerun(read_results(False, a.results or RECORD))
-    probs = evaluate(rec, disk_suites(), keys, dead_keys(keys), gate_head(), is_ancestor)
     if rec is None:
         print("UNMEASURED rollout_gate: no live situational_rerun record in %s" % (a.results or RECORD))
         return 2
+    with open(REGISTRY, encoding="utf-8") as f:
+        reg = json.load(f)
+    keys = set(reg.get("mods", reg))
+    probs = evaluate(rec, disk_suites(), keys, dead_keys(keys), gate_head(), is_ancestor)
     print("%s rollout_gate: record %s" % ("PASS" if not probs else "FAIL", rec.get("finished")))
     for p in probs:
         print("  - " + p)
