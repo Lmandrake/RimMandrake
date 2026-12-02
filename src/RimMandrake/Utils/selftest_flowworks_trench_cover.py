@@ -201,9 +201,9 @@ def main():
             "toolchain note); UNMEASURED, not a pass or a fail" % DOTNET_CANDIDATES)
 
     from selftest_winstage import windows_project_path  # an ext4 clone stages through winbuild
-    win_csproj = windows_project_path(CSPROJ)
-    cmd = [dotnet, "run", "--project", win_csproj, "-c", "Release"]
-    with dotnet_lock():
+    with dotnet_lock():     # the stage rsync too: a peer wrapper's rsync must not land under this build or run
+        win_csproj = windows_project_path(CSPROJ, whole_src=False)
+        cmd = [dotnet, "run", "--project", win_csproj, "-c", "Release"]
         result = run_interop_captured(cmd, capture_output=True, text=True)
     print(result.stdout, end="")
     if result.stderr.strip():
