@@ -83,23 +83,31 @@ def run_session(boom, base):
     P.out_path = out
     stub_blocks(P, boom)
     empty = lambda ns=None: {"rows": []}  # noqa: E731
-    for mod, fns in ((PA.VA, ("run_live",)), (PA.VS, ("run_live",))):
-        for f in fns:
-            setattr(mod, f, empty)
+    saved_live = (PA.VA.run_live, PA.VS.run_live)
+    PA.VA.run_live = empty
+    PA.VS.run_live = empty
     raised = None
+    mid = None
     try:
         try:
-            P.run(None)
-        except BaseException as ex:  # noqa: BLE001
-            P.res["run_raised"] = repr(ex)
-            raised = ex
-            raise
-        finally:
-            mid = json.load(open(out)) if os.path.exists(out) else None
-            P.checkpoint(final=True)
-    except BaseException:  # noqa: BLE001
-        pass
-    return P, mid, json.load(open(out)), raised
+            try:
+                P.run(None)
+            except BaseException as ex:  # noqa: BLE001
+                P.res["run_raised"] = repr(ex)
+                raised = ex
+                raise
+            finally:
+                if os.path.exists(out):
+                    with open(out, encoding="utf-8") as fh:
+                        mid = json.load(fh)
+                P.checkpoint(final=True)
+        except BaseException:  # noqa: BLE001
+            pass
+    finally:
+        PA.VA.run_live, PA.VS.run_live = saved_live
+    with open(out, encoding="utf-8") as fh:
+        fin = json.load(fh)
+    return P, mid, fin, raised
 
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -392,18 +400,22 @@ class FakeB:
 
 
 _orig = _VA.anchors_by_pos
+_orig_sleep = _VA.time.sleep
 _VA.anchors_by_pos = lambda c: {_VA.F1: {"id": 1, "fallenLive": True, "fallen": [{"cutPartner": 2, "tip": [101.5, 135.5]}]}, _VA.F2: {"id": 2}}
 _VA.time.sleep = lambda *_: None
-for faithful in (True, False):
-    rows = []
-    _VA.flips_block(FakeB(faithful), rows, {})
-    got = {r["id"]: r["status"] for r in rows}
-    want = "PASS" if faithful else "FAIL"
-    for _id in ("M20a_fallen_wire_shock_flip", "M20b_fallen_wire_knockback_flip", "M20c_fallen_wire_ignites_flip"):
-        check("7 %s fake bridge: %s is %s" % ("faithful" if faithful else "broken", _id, want), got.get(_id) == want, str(got))
-    if faithful:
-        check("7 faithful: M20d wiring row PASS and settings restored", got.get("M20d_keep_wires_setting_roundtrip") == "PASS")
-_VA.anchors_by_pos = _orig
+try:
+    for faithful in (True, False):
+        rows = []
+        _VA.flips_block(FakeB(faithful), rows, {})
+        got = {r["id"]: r["status"] for r in rows}
+        want = "PASS" if faithful else "FAIL"
+        for _id in ("M20a_fallen_wire_shock_flip", "M20b_fallen_wire_knockback_flip", "M20c_fallen_wire_ignites_flip"):
+            check("7 %s fake bridge: %s is %s" % ("faithful" if faithful else "broken", _id, want), got.get(_id) == want, str(got))
+        if faithful:
+            check("7 faithful: M20d wiring row PASS and settings restored", got.get("M20d_keep_wires_setting_roundtrip") == "PASS")
+finally:
+    _VA.anchors_by_pos = _orig
+    _VA.time.sleep = _orig_sleep
 
 # 9. d4_save: S12d measured by a second save after SL3
 def d4_case(save_rows, after_status, aborted=False):
@@ -486,10 +498,11 @@ check("10 control: an empty fresh read FAILs D2", d2_case({}) == ["FAIL"])
 #     fw_gss_sitting run was labelled gimmesomeslack)
 def tier_case(active, running):
     ids = {"gimmesomeslack": ["core", "gss"], "fw_gss_sitting": ["core", "gss", "fw"]}
-    p = os.path.join(tempfile.mkdtemp(), "ModsConfig.xml")
-    with open(p, "w") as f:
-        f.write("<ModsConfigData><activeMods>%s</activeMods></ModsConfigData>" % "".join("<li>%s</li>" % a for a in active))
-    return PA.measured_tier(running, tiers=tuple(ids), tier_ids=ids.__getitem__, config=p)["name"]
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, "ModsConfig.xml")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write("<ModsConfigData><activeMods>%s</activeMods></ModsConfigData>" % "".join("<li>%s</li>" % a for a in active))
+        return PA.measured_tier(running, tiers=tuple(ids), tier_ids=ids.__getitem__, config=p)["name"]
 
 
 check("11 tier: the fw_gss list (any order, any case) reads fw_gss_sitting", tier_case(["FW", "core", "gss"], ["gss", "fw", "core"]) == "fw_gss_sitting")
