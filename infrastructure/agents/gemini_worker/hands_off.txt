@@ -18,8 +18,8 @@ design/specs/2026-12-01-work-router/*
 src/RimMandrake/rimflow/detached_helper.py
 src/RimMandrake/rimflow/left_open_continue.py
 src/RimMandrake/rimflow/role_launch.py
-# Codex job fresh_read_beside_run on SteveDesktop is PAUSED since 5:46 PM PST 2026-12-01 (his order: the crystallize run
-# holds CLAUDE.md tonight). Its clone holds unlanded work on these files; CLAUDE.md is free.
+# Codex job fresh_read_beside_run runs on ARCHMAGI since 6:49 PM PST 2026-12-01 (his card answer: resume now, CLAUDE.md
+# untouched). It holds these files and the role files under src/RimMandrake/rimflow/roles/; it does not change CLAUDE.md.
 src/RimMandrake/rimflow/fresh_reader.py
 src/RimMandrake/rimflow/judge_beside.py
 src/RimMandrake/rimflow/fixer_rule.py
