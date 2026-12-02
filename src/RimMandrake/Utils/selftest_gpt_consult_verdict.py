@@ -18,11 +18,14 @@ So two defences, because the first alone could not have saved that session:
   * distinct exit codes per cause (20 auth / 21 allowance / 22 transport / 23 deadline / 1 unknown), and
   * a VERDICT= line on stderr, which survives a caller that loses the exit status.
 """
+import contextlib
+import io
 import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -97,6 +100,38 @@ def main():
     ok(r.returncode in (G.EXIT_AUTH, G.EXIT_ALLOWANCE, G.EXIT_TRANSPORT, G.EXIT_DEADLINE,
                         G.EXIT_UNCLASSIFIED, 4, 5),
        "its code is one of the named ones (got %d)" % r.returncode)
+
+    # ---- leave-line refusal (exit 4) and retired Windows route (exit 22) still end with VERDICT= ---
+    def _gate_refuses(caller, req=None):
+        print("REFUSED (Codex at its leave line): stub", file=sys.stderr)
+        return 4
+
+    err_buf = io.StringIO()
+    with patch.object(G.codex_advice, "gate", side_effect=_gate_refuses), \
+            patch.object(G.door, "ask", side_effect=AssertionError("door.ask ran despite leave-line refusal")), \
+            contextlib.redirect_stderr(err_buf):
+        rc_line = G.cli(["say hi"])
+    line_stderr = [x for x in err_buf.getvalue().strip().splitlines() if x.strip()]
+    ok(rc_line == 4, "leave-line refusal exits 4 (got %d)" % rc_line)
+    ok(bool(line_stderr) and line_stderr[-1] == "[consult] VERDICT=LEAVE_LINE exit=4",
+       "leave-line refusal ends stderr with VERDICT=LEAVE_LINE exit=4 (got %r)"
+       % (line_stderr[-1] if line_stderr else None))
+
+    with tempfile.TemporaryDirectory() as log_td:
+        err_win = io.StringIO()
+        with patch.dict(os.environ, {"GPT_DOOR_LOG_DIR": log_td, "GPT_DOOR_CALLER": "selftest_verdict"}), \
+                patch.object(G.codex_advice, "gate", return_value=0), \
+                patch.object(G.door, "ask", side_effect=AssertionError("door.ask ran on retired win route")), \
+                contextlib.redirect_stderr(err_win):
+            rc_win = G.cli(["say hi", "--codex", "win"])
+        win_text = err_win.getvalue()
+        win_lines = [x for x in win_text.strip().splitlines() if x.strip()]
+        ok(rc_win == G.EXIT_TRANSPORT, "retired --codex win exits EXIT_TRANSPORT 22 (got %d)" % rc_win)
+        ok(bool(win_lines) and win_lines[-1] == "[consult] VERDICT=WINDOWS_RETIRED exit=22",
+           "retired --codex win ends stderr with VERDICT=WINDOWS_RETIRED exit=22 (got %r)"
+           % (win_lines[-1] if win_lines else None))
+        ok("Traceback (most recent call last):" not in win_text,
+           "retired --codex win prints a clean refusal, not a traceback")
 
     print("\n%s" % ("ALL PASS" if not FAILS else "%d failed" % len(FAILS)))
     return 1 if FAILS else 0

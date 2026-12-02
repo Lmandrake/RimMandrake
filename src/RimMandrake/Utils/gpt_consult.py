@@ -155,6 +155,7 @@ def main(argv=None):
         ap.error("--round %r: 1-80 chars of A-Z a-z 0-9 _ . : - (starting alphanumeric)" % a.round)
     refused = codex_advice.gate("gpt_consult", a.required)
     if refused:
+        verdict("LEAVE_LINE", refused)
         return refused
     home = None
     if a.codex_home:
@@ -233,6 +234,10 @@ def cli(argv=None):
                 print(e.code, file=sys.stderr)
             verdict("REFUSED_BEFORE_SENDING" if code == 2 else "EXIT_%s" % code, code)
         return code
+    except door.WindowsRetired as e:
+        print(e, file=sys.stderr)
+        verdict("WINDOWS_RETIRED", EXIT_TRANSPORT)
+        return EXIT_TRANSPORT
     except Exception as e:                      # noqa: BLE001  the whole point: no silent traceback
         import traceback
         traceback.print_exc()
