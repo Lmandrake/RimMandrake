@@ -84,22 +84,23 @@ def build_live():
 
 
 class StubCuts:
-    """Duck-types cherrypicker.Cuts.cut_name() with a fixed cut set - no
-    live Cherry Picker settings file is read."""
+    """Duck-types cherrypicker.Cuts with an in-memory key set - no live Cherry Picker
+    settings file is read. Keys may be typed ('ThingDef/X') or untyped ('X')."""
 
-    def __init__(self, cut_names):
-        self._cut = set(cut_names)
+    def __init__(self, cut_keys):
+        self._typed = {k for k in cut_keys if "/" in k}
+        self._untyped = {k for k in cut_keys if "/" not in k}
+        self._names = self._untyped | {k.split("/", 1)[1] for k in self._typed}
 
     def cut_name(self, name):
-        return name in self._cut
+        return name in self._names
 
     def cut(self, deftype, name):
-        # The stub's cut set is untyped; the typed query degrades to the name
-        # match, which is exactly what the tests' fixtures intend.
-        return name in self._cut
+        return name in self._untyped or ("%s/%s" % (deftype, name)) in self._typed
 
     def provenance(self):
-        return "stub cuts: %d name(s), selftest fixture (no live settings file read)" % len(self._cut)
+        return "stub cuts: %d key(s), selftest fixture (no live settings file read)" % (
+            len(self._typed) + len(self._untyped))
 
 
 CUTS = StubCuts({"DeadWidget"})   # CutTargetProject's ONLY unlock -> orphan FAIL
@@ -223,6 +224,35 @@ def main():
     fail_issues = rv.check_resolved_dump(live_raw, rr_active)
     expect("check7 co-writer: FAILs when the RR stamp is missing (raw/pre-patch dump)",
            any(i.level == rv.FAIL for i in fail_issues))
+
+    # ---- typed cuts (ThingDef/GravForge vs ResearchProjectDef/GravForge) ---
+    # Cutting ThingDef/X must not falsely treat ResearchProjectDef/X as cut in
+    # check_orphans (row or merge_target), check_prereqs, or inventory_orphans.
+    typed_cuts = StubCuts({"ThingDef/DeadWidget", "ThingDef/GoodProject",
+                           "ThingDef/UncoveredProject"})
+    typed_orphans = rv.check_orphans(rows, live, typed_cuts)
+    expect("typed cut: ThingDef/GoodProject does not FAIL ResearchProjectDef/GoodProject",
+           "GoodProject" not in names(typed_orphans, rv.FAIL))
+    merge_row = rv._normalize_row({"defName": "GoodProject", "source_mod": "TestMod",
+                                   "fate": "merge", "tab": "T", "tier": "T1",
+                                   "cost": "1000", "merge_target": "UncoveredProject"})
+    merge_orphans = rv.check_orphans([merge_row], live, typed_cuts)
+    expect("typed cut: ThingDef/UncoveredProject does not FAIL unmapped merge_target",
+           "GoodProject" not in names(merge_orphans, rv.FAIL),
+           "; ".join(i.line() for i in merge_orphans))
+    prereq_row = rv._normalize_row({"defName": "GoodProject", "source_mod": "TestMod",
+                                    "fate": "keep", "tab": "T", "tier": "T1",
+                                    "cost": "1000", "prereqs": "UncoveredProject"})
+    typed_prereqs = rv.check_prereqs([prereq_row], live, typed_cuts)
+    expect("typed cut: ThingDef/UncoveredProject WARNs (not FAILs) unmapped prereq",
+           "GoodProject" not in names(typed_prereqs, rv.FAIL)
+           and "GoodProject" in names(typed_prereqs, rv.WARN),
+           "; ".join(i.line() for i in typed_prereqs))
+    inv_live = {"UncoveredProject": {"cachedUnlockedDefs": ["DeadWidget"]}}
+    typed_inv = rv.inventory_orphans(inv_live, typed_cuts)
+    expect("typed cut: inventory_orphans checks unlocks when only ThingDef/X is cut",
+           "UncoveredProject" in names(typed_inv, rv.FAIL),
+           "; ".join(i.line() for i in typed_inv))
 
     # ---- summary --------------------------------------------------------
     print("\n%d assertion(s) checked, %d failed" % (CHECKED[0], len(FAILED)))
