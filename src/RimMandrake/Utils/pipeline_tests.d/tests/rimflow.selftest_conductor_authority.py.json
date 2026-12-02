@@ -7,7 +7,6 @@
     "src/RimMandrake/Utils/*.py",
     "src/RimMandrake/rimflow/roles/*.md",
     ".claude/agents/rm-*.md",
-    "CLAUDE.md",
     "design/RimMandrake/standing_rulings.md",
     "design/RimMandrake/delegation_policy.md",
     "infrastructure/agents/CHARTER.md",

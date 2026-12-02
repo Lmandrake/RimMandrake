@@ -30,7 +30,7 @@ def check(ok, what):
         fails.append(what)
 
 
-FILES = ["CLAUDE.md", "design/RimMandrake/standing_rulings.md", "design/RimMandrake/delegation_policy.md",
+FILES = ["design/RimMandrake/standing_rulings.md", "design/RimMandrake/delegation_policy.md",
          "infrastructure/agents/CHARTER.md", "infrastructure/agents/CONDUCTOR.md"]  # FOUNDRY.md: seat retired; BENCH.md folded into CONDUCTOR.md
 
 # A judge brief whose reader only returns a verdict and is calibrated at the brief's hash: no instruction reaches its reader,

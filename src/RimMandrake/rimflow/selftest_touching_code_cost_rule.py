@@ -26,9 +26,6 @@ AGENT_PINS = [RULE.split(";")[0], "Test 1, before you touch code", "Test 2: ",
               "A real chance to void a run is always a yes", "gets no fix and no ticket"]
 
 PRESENT = {
-    "CLAUDE.md": ["## " + RULE, "Test 1 comes before you touch code", "Test 2: You are the fixer.",
-                  "A real chance to void a run is always worth the fix", "`not worth the touch: <why>`",
-                  "the polish route, which files no ticket"],
     "design/RimMandrake/standing_rulings.md": [
         "## " + RULE + " — owner, 2026-11-19", "TOUCHING code has a COST",
         "Vital: OF COURSE you do, no debate. Any real chance of voiding a run is catastrophic.",
@@ -60,11 +57,6 @@ for a in AGENTS:
 # the extension of 2026-11-20 (RIMMANDRAKE_ENACT_WRONG_CHECK_FIXED_IN_SITTING_NOT_RETURNED): a wrong check is repaired or
 # removed in the sitting and never sends the mod back; selftest_wrong_check_fixed_in_sitting.py tests the code
 WRONG = {
-    "CLAUDE.md": ["Fix a fault in the sitting. Repair or remove a wrong check in the sitting. Neither sends the mod back",
-                  "seen to FAIL on a planted fault", "Remove a check that no bar needs from the test table",
-                  "one fresh reader, a run that did not make the fix, reads only that fix, once",
-                  "Any role that needs the live game to finish a fix does this, a judge included",
-                  "records its red run with `maturation.py red-seen` before it closes"],
     "design/RimMandrake/standing_rulings.md": [
         "**A fault is fixed in the sitting; a wrong check is repaired or removed there; neither sends the mod back**",
         "We need to stop treating all agents as corrupt.", "include your extension",
@@ -96,8 +88,7 @@ ABSENT.update({
     "src/RimMandrake/rimflow/maturation_dispatch.py": ["each failed line item down its road back"],
 })
 # the follow-up ruling of 2026-11-20 deleted "set aside" for a check no bar needs ("The next judge will hit it again")
-for path, words in {"CLAUDE.md": ["A wrong check is repaired or set aside in the sitting"],
-                    "design/RimMandrake/standing_rulings.md": ["set it aside as not counted, with one line on the polish"],
+for path, words in {"design/RimMandrake/standing_rulings.md": ["set it aside as not counted, with one line on the polish"],
                     "infrastructure/agents/CHARTER.md": ["or set aside with one polish line when no bar needs it"],
                     "design/specs/2026-11-13-maturation-pipeline.md": ["it is set aside with one polish line"]}.items():
     ABSENT.setdefault(path, []).extend(words)
@@ -145,8 +136,8 @@ def mutants(texts):
             m[path] = m.get(path, "") + "\n" + w + "\n"
             yield "plant %r in %s" % (w[:40], path), m
     m = dict(texts)
-    m.pop("CLAUDE.md", None)
-    yield "CLAUDE.md unreadable", m
+    m.pop("infrastructure/agents/CHARTER.md", None)
+    yield "CHARTER.md unreadable", m
 
 
 def main():

@@ -8,7 +8,6 @@ RO5). The Auditor role itself retired 2026-11-23.
 
   L1 no role file, the dispatcher schedule or the operating requirements still states the fold quota, the 14-day
      inbox rule, the inbox count as a reading, or a lessons fold the Arbiter's pass waits on.
-  L2 the lessons README says they are a corpus, not owed work, and that a lesson earns work when its class recurs.
   L4 the lessons stay in the tree: lessons.py still reads infrastructure/state/lessons/ (no archive-out).
 """
 import os
@@ -63,10 +62,6 @@ def main():
     # Sanity probe: the same scan does see a planted line (a blind scan would pass L1 on anything).
     planted = "  last pass, then the oldest files until 40 are folded in all; carry until no file older than 14 days"
     check(any(re.search(p, planted, re.I) for p in RETIRED), "L1 probe: the scan flags a planted quota line")
-
-    rd = re.sub(r"\s+", " ", read(os.path.join(REPO, "infrastructure", "state", "lessons", "README.md")))
-    check("a corpus, not a queue" in rd and "when its class recurs" in rd and "does it every week" not in rd,
-          "L2 the lessons README: a corpus, not a queue; a lesson earns work when its class recurs")
 
     lp = read(os.path.join(REPO, "src", "RimMandrake", "Utils", "lessons.py"))
     check("infrastructure/state/lessons" in lp or "state\" / \"lessons" in lp or "'lessons'" in lp

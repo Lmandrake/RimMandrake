@@ -253,12 +253,9 @@ def t_rule_texts_corrected():
     check(floor.get("biome_scope", {}).get("waivable") is False, "biome_scope stays a standing, unwaivable line")
     check("biomes in scope only" not in read("src/RimMandrake/rimflow/roles/designer_write.md"),
           "designer_write no longer confines a mechanic to its biome")
-    root = read("CLAUDE.md")
-    check("only inside our own biomes" not in root and "## A mechanic works by its physical conditions" in root,
-          "root CLAUDE.md: the confinement line is gone and the principle section is in")
     # His ruling of 2026-11-21 (card two): no offline test is owed; the rule is a default, not a ban; a stated load
     # exception is allowed; the Scald's hot water is physics, not a biome exception.
-    texts = {rel: read(rel) for rel in ("CLAUDE.md", "GUIDING_PRINCIPLES.md", "design/RimMandrake/standing_rulings.md",
+    texts = {rel: read(rel) for rel in ("GUIDING_PRINCIPLES.md", "design/RimMandrake/standing_rulings.md",
                                        "design/RimMandrake/biome_rulings.md",
                                        "src/RimMandrake/rimflow/roles/designer_write.md",
                                        "src/RimMandrake/rimflow/roles/designer.md",
@@ -270,7 +267,6 @@ def t_rule_texts_corrected():
               and "changes only the biome name" not in flat, "%s demands no offline name-swap test" % rel)
         check("Do not build a new biome check" not in flat and "never which biome it is in" not in flat
               and "It never reads which biome" not in flat, "%s states the rule as a default, not a ban" % rel)
-    check("except one: the Scald" not in " ".join(root.split()), "root CLAUDE.md: the Scald is not a heat exception")
     check("heavy load even where it is not active" in " ".join(texts["GUIDING_PRINCIPLES.md"].split()),
           "GUIDING_PRINCIPLES.md keeps the stated load exception")
     sr = read("design/RimMandrake/standing_rulings.md")

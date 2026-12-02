@@ -3340,6 +3340,17 @@ entries please. No more oracular oddities. No provenance either, that's for git.
   root `CLAUDE.md`. One part of it still holds: evidence moves to a home and never vanishes (the Crystallize merge gate,
   `checkable.py compare`).
 
+## Rule prose can change without stopping a landing
+
+Owner, 2026-12-01, about 7:30 PM PST, on the tests that compare rule prose with code text:
+
+> We definitely don't want the pipeline so fragile that if someone modifies claude.md the whole thing shuts down. That's
+> more ridiculous rigor and ceremony again, treating this like a legal case...
+
+A change to prose in `CLAUDE.md`, in a lesson, or in a `SKILL.md` may land. Drop checks that require wording,
+headings, sections or a file size. Checks for named harms such as retired commands still print findings in those
+files. A brief or hook that needs a rule sentence carries its own text. Tests still check the behaviour it promises.
+
 ## 🔴 There is no worldgen feature, in any version — owner, 2026-08-15
 
 - **Out, permanently:** any automated or programmatic worldgen, and worldgen that a player can use. Do not park
