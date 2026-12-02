@@ -6,6 +6,7 @@ import fcntl
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -175,6 +176,39 @@ def main():
               rtl.salvage('{"seat":"X","meta":{"a":1') is None)
         check("salvage: a fragment torn just after a nested object does not invent an event",
               rtl.salvage('{"seat":"X","meta":{"a":1}') is None)
+
+        # 13. --seat must accept every live seat in rimflow.model.SEATS and every existing shard
+        #     under ledger/events/*.jsonl (not just the original 9 seats), while still refusing paths.
+        sys.path.insert(0, str(rtl.REPO_ROOT / "src" / "RimMandrake"))
+        from rimflow import model as rf_model
+        missing_model = sorted(set(rf_model.SEATS) - set(rtl.SEATS))
+        check("SEATS covers every seat in rimflow.model.SEATS", not missing_model, repr(missing_model))
+
+        choices_fn = getattr(rtl, "seat_choices", None)
+        disk_shards = sorted(p.stem for p in rtl.SHARDS.glob("*.jsonl") if p.is_file())
+        accepted = set(choices_fn(rtl.SHARDS)) if callable(choices_fn) else set(rtl.SEATS)
+        missing_disk = sorted(set(disk_shards) - accepted)
+        check("seat choices cover every existing shard file in ledger/events/",
+              not missing_disk, repr(missing_disk))
+
+        extra_shards = tmp / "shards"
+        extra_shards.mkdir()
+        (extra_shards / "FUTURE_SEAT_1.jsonl").write_text(valid_lines(1)[0], encoding="utf-8")
+        check("seat_choices discovers a new shard file without code edits",
+              callable(choices_fn) and "FUTURE_SEAT_1" in choices_fn(extra_shards))
+
+        script = Path(__file__).resolve().parent / "repair_torn_ledger.py"
+        r_ok = subprocess.run([sys.executable, str(script), "--seat", "CODEX_ARCHMAGI_FWDRAIN"],
+                              capture_output=True, text=True, timeout=30)
+        check("CLI --seat accepts a worker shard (CODEX_ARCHMAGI_FWDRAIN) in dry-run",
+              r_ok.returncode == 0 and "CODEX_ARCHMAGI_FWDRAIN.jsonl" in r_ok.stdout,
+              repr((r_ok.returncode, r_ok.stdout[-120:], r_ok.stderr[-120:])))
+
+        r_bad = subprocess.run([sys.executable, str(script), "--seat", "../events"],
+                               capture_output=True, text=True, timeout=30)
+        check("CLI --seat still refuses a path traversal argument",
+              r_bad.returncode == 2 and "invalid choice" in r_bad.stderr,
+              repr((r_bad.returncode, r_bad.stderr[-120:])))
 
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
