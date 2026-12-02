@@ -112,8 +112,10 @@ expect(cc.crash_root(AL, {}) == ROOT_U, "crash_root of the Steam game's folder")
 expect(cc.crash_root("/mnt/d/ClaudeWork/rimmandrake/instances/b", {"RM_GAME_A_LOGDIR": AL}) == ROOT_U,
        "crash_root of a second game follows the first game's folder")
 expect(cc.crash_root("D:\\x\\instances\\b", {}).endswith("Crashes"), "crash_root with no first game named still reads as a path that check() finds absent")
-WIN_LOW = r"C:\Users\sjlewis\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios"
-WIN_ROOT = os.path.join("C:/Users/sjlewis/AppData", "Local", "Temp", "Ludeon Studios", "RimWorld by Ludeon Studios", "Crashes")
+GAME_PARTS = AL.replace("\\", "/").split("/LocalLow/", 1)[1].split("/")
+WIN_APPDATA = "C:/Users/Example/AppData"
+WIN_LOW = "/".join([WIN_APPDATA, "LocalLow", *GAME_PARTS]).replace("/", "\\")
+WIN_ROOT = os.path.join(WIN_APPDATA, "Local", "Temp", *GAME_PARTS, "Crashes")
 expect(cc.crash_root(WIN_LOW, {}) == WIN_ROOT, "crash_root preserves AppData root for backslash Windows paths")
 expect(cc.crash_root("/mnt/d/ClaudeWork/rimmandrake/instances/b", {"RM_GAME_A_LOGDIR": WIN_LOW}) == WIN_ROOT,
        "crash_root of a second game preserves AppData root when RM_GAME_A_LOGDIR uses backslashes")
