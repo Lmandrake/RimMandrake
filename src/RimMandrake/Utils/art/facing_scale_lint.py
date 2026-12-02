@@ -630,15 +630,23 @@ def dump_kinds() -> dict:
 
 
 def roster(defs=None) -> dict:
-    """defName -> {mod, packageId, graphics}. The deployed XML is authoritative (current); the DefDump capture fills
-    only defs the XML scan does not find (it can be days older, so its texPaths for a def that exists in XML are
-    stale, not patches). BLIND SPOT: a texPath changed only by a PatchOperation is seen only through the dump."""
+    """Collect deployed and captured graphics, preferring current XML metadata for shared texture paths.
+
+    The capture can be older than the deployed XML, but can also contain paths introduced by PatchOperations.
+    """
     xk, dk = deployed_kinds(), dump_kinds()
     out = {}
     for dn in set(xk) | set(dk):
         if defs and dn not in defs:
             continue
-        out[dn] = xk.get(dn) or dk[dn]
+        deployed, captured = xk.get(dn), dk.get(dn)
+        if deployed is None or captured is None:
+            out[dn] = deployed or captured
+            continue
+        graphics = {}
+        for graphic in deployed["graphics"] + captured["graphics"]:
+            graphics.setdefault(graphic["texPath"].lower(), graphic)
+        out[dn] = dict(deployed, graphics=list(graphics.values()))
     return out
 
 

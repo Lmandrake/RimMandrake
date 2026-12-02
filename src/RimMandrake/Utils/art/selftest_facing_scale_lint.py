@@ -40,6 +40,18 @@ def legged(w, h, canvas=200, legs=True):
 
 def main() -> int:
     cal = F.load_cal()
+    from unittest.mock import patch
+
+    base = {"texPath": "Beast/Base", "drawSize": [1.0, 1.0]}
+    stale_base = dict(base, drawSize=[2.0, 2.0])
+    patched = dict(base, texPath="Beast/Patched")
+    deployed = {"Beast": {"mod": "Example", "graphics": [base]}}
+    dumped = {"Beast": {"mod": "Example", "graphics": [stale_base, patched]}}
+    with patch.object(F, "deployed_kinds", return_value=deployed), patch.object(F, "dump_kinds", return_value=dumped):
+        graphics = F.roster({"Beast"})["Beast"]["graphics"]
+    check(len(graphics) == 2 and base in graphics and patched in graphics,
+          "roster keeps patch-only textures and prefers deployed data for shared paths", graphics)
+
     s = F.silhouette(legged(120, 60))
     check(abs(s["h"] - 60 / 200) < 0.01 and abs(s["w"] - 120 / 200) < 0.01, "silhouette measures bbox as canvas fraction", s)
     check(s["feet"] == 2, "two separate feet are counted", s["feet"])
