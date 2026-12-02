@@ -63,7 +63,7 @@ class World:
     items = {}
 
 
-now = int(time.time())
+now = M.local_midnight(int(time.time())) + 12 * 3600  # local noon: avoids 00:00-00:02 midnight rollover flake
 rel = {"R_OK": {"status": "done", "done_at": now - 60, "gen": 2, "attempts": 1, "spent": 5000,
                 "check": {"verdict": "PASS"}},
        "R_BAD": {"status": "done", "done_at": now - 120, "check": {"verdict": "FAIL"}},
