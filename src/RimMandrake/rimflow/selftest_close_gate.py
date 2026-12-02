@@ -39,14 +39,24 @@ def paths_of(sha):
     return git("diff-tree", "--no-commit-id", "--name-only", "-r", "--root", sha).split()
 
 
-def commits(n=2):
+def _is_ancestor(old, new):
+    return subprocess.run(["git", "merge-base", "--is-ancestor", old, new], cwd=REPO).returncode == 0
+
+
+def commits(n=2, ref="origin/main"):
     """Real code commits on origin/main that promise nothing live, newest first: `a` is an ancestor of `b`."""
     import live_line
-    good = [sha for sha in git("log", "origin/main", "--format=%H", "-n", "300", "--", "src/RimMandrake/Utils/").split()
-            if paths_of(sha) and not live_line.needs_line(paths_of(sha))]
-    if len(good) < n:
-        raise SystemExit("UNMEASURED: %d code commits with no live path in the last 300" % len(good))
-    return good[:n]
+    chain = []
+    for sha in git("log", ref, "--format=%H", "-n", "300", "--", "src/RimMandrake/Utils/").split():
+        ps = paths_of(sha)
+        if not ps or live_line.needs_line(ps):
+            continue
+        if chain and not _is_ancestor(sha, chain[-1]):
+            continue
+        chain.append(sha)
+        if len(chain) >= n:
+            return chain
+    raise SystemExit("UNMEASURED: %d ancestor-chained code commits with no live path in the last 300" % len(chain))
 
 
 def ledger_only():
