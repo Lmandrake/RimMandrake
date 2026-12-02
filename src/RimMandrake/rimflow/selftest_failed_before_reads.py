@@ -237,7 +237,7 @@ def t_pass_on_his_recorded_words_folds():
     root, saved, st = _hands_site("fbr_words_", [
         {"from": "his_walk", "to": "passed", "at": MH.iso(t + 100), "by": "CONDUCTOR", "why": "the walk is recorded",
          "confirmed": {"owner_said": "OWNER:1795714498917797906"}},
-        {"from": "his_walk", "to": "passed", "at": MH.iso(t + 200), "by": "CONDUCTOR", "why": "the walk is recorded",
+        {"from": "his_walk", "to": "passed", "at": MH.iso(t + 200), "by": "CONDUCTOR", "why": "still waiting for his words",
          "confirmed": {}}], t)
     try:
         MH.observe(root, {"advancing": ["K"]}, st, {"K": {"runs_seen": []}}, t + 3600, {"needs_conductor": []},
