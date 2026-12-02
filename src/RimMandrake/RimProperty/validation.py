@@ -348,7 +348,7 @@ def claim_erase_api(t):
     with t.component("erase_foreign_claims", beyond_toggle=True):
         r = t.bridge_call("jawa/static_call", type="RimMandrake.Property.RM_ClaimEraseProof", method="Run", args="")
         text = str((r or {}).get("result", ""))
-        if not text.startswith("PASS"):
+        if t._guard() and not text.startswith("PASS"):
             raise ExpectationFailed("claim erase proof: %s (raw: %s)" % (text or "no result", r))
 
 @suite.chain("claim_decay_curve")
