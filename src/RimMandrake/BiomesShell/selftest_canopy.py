@@ -38,8 +38,27 @@ CSPROJ = HERE / "Source" / "RM_Biomes.csproj"
 STAMP = HERE / "Assemblies" / "RimMandrake.Biomes.dll.srchash"
 ART_PY = HERE / "canopy_art.py"
 sys.path.insert(0, str(HERE.parent / "Utils"))
-# dotnet.exe needs a Windows drive (selftest_world_paths_drawn.py's convention).
-EXEC_SCRATCH = os.environ.get("RM_SELFTEST_EXEC_SCRATCH", "/mnt/d/ClaudeWork/rimmandrake/selftest_tmp")
+UNMEASURED_PHRASE = "UNMEASURED, not a pass or a fail"
+
+
+def _exec_scratch():
+    """Windows-visible scratch dir for dotnet.exe (RM_SELFTEST_EXEC_SCRATCH or rmpaths.rm_str('selftest_tmp'))."""
+    env = os.environ.get("RM_SELFTEST_EXEC_SCRATCH", "").strip()
+    if env:
+        return env
+    from rmpaths import rm_str
+    return rm_str("selftest_tmp")
+
+
+def _find_dotnet():
+    """Find dotnet.exe via winbuild. Explicit broken WINBUILD_DOTNET fails loudly; absent dotnet.exe -> None."""
+    import winbuild  # noqa: E402
+    if os.environ.get("WINBUILD_DOTNET", "").strip():
+        return winbuild.dotnet_exe()
+    try:
+        return winbuild.dotnet_exe()
+    except SystemExit:
+        return None
 HARNESS = r"""
 using System;
 using System.Globalization;
@@ -81,6 +100,7 @@ ALT = ["BelowTerrain", "TerrainEdges", "Terrain", "TerrainScatter", "Floor", "Co
 # Verse.AltitudeLayer order (decompiled 1.6), the same list src/RimMandrake/Utils/plant_draw_layers.py carries.
 
 FAILS = []
+UNMEASURED = []
 
 
 def check(cond, msg):
@@ -108,24 +128,24 @@ def canopy_math_source(text):
     raise SystemExit("FAIL CanopyMath block is not brace-balanced")
 
 
-def run_csharp(text, lines):
+def run_csharp(text, lines, dotnet):
     """Compile CanopyMath with the harness, feed it `lines`, return its output lines (None if it cannot run)."""
     import winbuild  # noqa: E402
-    os.makedirs(EXEC_SCRATCH, exist_ok=True)
-    where = tempfile.mkdtemp(prefix="canopymath_", dir=EXEC_SCRATCH)
+    scratch = _exec_scratch()
+    os.makedirs(scratch, exist_ok=True)
+    where = tempfile.mkdtemp(prefix="canopymath_", dir=scratch)
     try:
         Path(where, "CanopyMath.cs").write_text(canopy_math_source(text))
         Path(where, "Harness.cs").write_text(HARNESS)
         Path(where, "CanopyExec.csproj").write_text(EXEC_CSPROJ)
         Path(where, "in.txt").write_text("\n".join(lines) + "\n")
-        dotnet = winbuild.dotnet_exe()
         for _ in range(2):   # one retry: a cold dotnet.exe build on a fresh temp dir has failed once with no output
             built = winbuild.run_interop_captured([dotnet, "build", winbuild.win(os.path.join(where, "CanopyExec.csproj")), "-c", "Release",
                                     "--nologo", "-v", "quiet"], cwd=where, capture_output=True, text=True, timeout=300)
             if built.returncode == 0:
                 break
         if built.returncode != 0:
-            print("execution: harness build failed: " + built.stdout[-1200:])
+            print("execution: harness build failed: " + (built.stdout + built.stderr)[-1200:])
             return None
         ran = winbuild.run_interop_captured([dotnet, winbuild.win(os.path.join(where, "bin", "Release", "net8.0", "CanopyExec.dll")),
                               winbuild.win(os.path.join(where, "in.txt"))], cwd=where, capture_output=True, text=True,
@@ -147,6 +167,22 @@ def c12(text):
     thr0, fade0 = const(text, "DefaultThresholdPx"), const(text, "DefaultFadePx")
     lo, hi, fmax = const(text, "MinThresholdPx"), const(text, "MaxThresholdPx"), const(text, "MaxFadePx")
     jit = const(text, "VanillaJitter")
+    # source-level wiring checks always run even without dotnet.exe
+    for needle in ("CanopyMath.Alpha(px, RM_BiomesSettings.canopyThresholdPx, RM_BiomesSettings.canopyFadePx)",
+                   "cam.CellSizePixels"):
+        check(needle in text, "C1 the C# draws on the absolute cell size: '%s' present" % needle)
+    check("if (RM_Canopy.FrameAlpha() <= 0f)" in text, "C1 DrawLayer returns before drawing at alpha 0")
+    check("bounds = bounds.Encapsulate(CanopyRect(center, side));" in text
+          and "public override CellRect GetBoundaryRect() => bounds;" in text,
+          "C2 the canopy's true extent is encapsulated into GetBoundaryRect")
+    check("Rand.Seed = p.Position.GetHashCode();" in text and "Gen.RandomHorizontalVector(CanopyMath.VanillaJitter)" in text
+          and text.index("flip = Rand.Bool;") < text.index("index = Rand.Range(0, pool.SubGraphicsCount);"),
+          "C2 canopy replays Plant.Print's Rand order (seed, jitter, flip, variant) so trunk and canopy share a variant")
+
+    dotnet = _find_dotnet()
+    if dotnet is None:
+        UNMEASURED.append("C1/C2 C# execution (dotnet.exe not found)")
+        return
     pxs = [0.5 + 0.25 * i for i in range(318)]
     thrs = [lo + 0.5 * i for i in range(int((hi - lo) / 0.5) + 1)]
     fades = [0.5 * i for i in range(int(fmax / 0.5) + 1)]
@@ -165,7 +201,7 @@ def c12(text):
                         for jz in (-jit, 0, jit):
                             quads.append((px + 0.5 + jx, pz + 0.5 + jz, pz, visual))
     lines += ["Q %s %s %d %s" % (fmt(cx), fmt(cz), pz, fmt(v)) for cx, cz, pz, v in quads]
-    out = run_csharp(text, lines)
+    out = run_csharp(text, lines, dotnet)
     check(out is not None, "C1/C2 the real CanopyMath compiled and ran (dotnet.exe, %d cases)" % len(lines))
     if out is None:
         return
@@ -199,10 +235,6 @@ def c12(text):
         a = alpha.get((fmt(px), fmt(thr0), fmt(fade0)))
         check(a == want, "C1 %s (%.1f px/cell): canopy %s (alpha %s)" % (what, px, "solid" if want else "hidden", a))
     check(alpha.get(("NaN", fmt(thr0), fmt(fade0))) == 0, "C1 NaN cell size -> hidden")
-    for needle in ("CanopyMath.Alpha(px, RM_BiomesSettings.canopyThresholdPx, RM_BiomesSettings.canopyFadePx)",
-                   "cam.CellSizePixels"):
-        check(needle in text, "C1 the C# draws on the absolute cell size: '%s' present" % needle)
-    check("if (RM_Canopy.FrameAlpha() <= 0f)" in text, "C1 DrawLayer returns before drawing at alpha 0")
 
     bad = 0
     lifted = 0
@@ -224,12 +256,6 @@ def c12(text):
     check(len(qres) == len(quads) and lifted > 0 and bad == 0,
           "C2 C# AnchoredZ + QuadCells: foot lift as Plant.Print (%d lifted), every printed quad covered, at most one "
           "cell of slack (%d cases, %d bad)" % (lifted, len(qres), bad))
-    check("bounds = bounds.Encapsulate(CanopyRect(center, side));" in text
-          and "public override CellRect GetBoundaryRect() => bounds;" in text,
-          "C2 the canopy's true extent is encapsulated into GetBoundaryRect")
-    check("Rand.Seed = p.Position.GetHashCode();" in text and "Gen.RandomHorizontalVector(CanopyMath.VanillaJitter)" in text
-          and text.index("flip = Rand.Bool;") < text.index("index = Rand.Range(0, pool.SubGraphicsCount);"),
-          "C2 canopy replays Plant.Print's Rand order (seed, jitter, flip, variant) so trunk and canopy share a variant")
 
 
 def letters(folder, prefix):
@@ -340,8 +366,14 @@ def main():
     c3(text)
     c4()
     c5()
-    print("selftest_canopy: %s (%d failing)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
-    return 1 if FAILS else 0
+    if FAILS:
+        print("selftest_canopy: FAIL (%d failing)" % len(FAILS))
+        return 1
+    if UNMEASURED:
+        print("selftest_canopy: %s (%s)" % (UNMEASURED_PHRASE, "; ".join(UNMEASURED)))
+        return 2
+    print("selftest_canopy: PASS (0 failing)")
+    return 0
 
 
 if __name__ == "__main__":
