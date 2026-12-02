@@ -30,10 +30,12 @@ What it proves, one section per child item:
   clock    a stage move at 2026-11-26T09:35:38-08:00 lists as 17:35:38Z under its old id, and a pass move that carries
            his --owner-said event folds (the two promise tests of design/specs/2026-11-19-failed-before-reads/boundary.md)
 """
+import argparse
 import inspect
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -994,14 +996,23 @@ def clock_main():
         ok(rc == 0, "clock: %s" % t, "" if rc == 0 else out.getvalue()[-500:])
 
 
+def cli_main():
+    result = subprocess.run([sys.executable, __file__, "--only", "his-walk"], capture_output=True, text=True)
+    ok(result.returncode != 0 and "his-walk" in result.stderr and "all PASS" not in result.stdout,
+       "cli: an unknown section is rejected with its name instead of reporting a pass",
+       (result.returncode, result.stdout, result.stderr))
+
+
 SECTIONS = (("stalled", stalled_main), ("stop", stop_main), ("retry", retry_main), ("refund", refund_main), ("briefs", briefs_main),
             ("acts", acts_main), ("chores", chores_main), ("false_hands", false_hands_main),
             ("road_back", road_back_main), ("fold_later", fold_later_main), ("reclass", reclass_main),
             ("continued", continued_main), ("his_walk", his_walk_main),
-            ("clock", clock_main))
+            ("clock", clock_main), ("cli", cli_main))
 
 if __name__ == "__main__":
-    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", choices=[name for name, _ in SECTIONS])
+    only = parser.parse_args().only
     for name, fn in SECTIONS:
         if only in (None, name):
             guard(fn, "%s: the section ran to its end" % name)
