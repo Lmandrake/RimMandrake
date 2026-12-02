@@ -38,6 +38,7 @@ Usage:
   python3 facing_set_audit.py --set <dir-or-glob-prefix>   # finds *_north/_south/_east
   python3 facing_set_audit.py --no-llm <...>               # offline: skip viewpoint
 """
+import glob
 import hashlib
 import os
 import shutil
@@ -101,7 +102,10 @@ def viewpoint_south(path):
         out = subprocess.run(
             [CLAUDE, "-p", VIEWPOINT_PROMPT.format(path=path), "--dangerously-skip-permissions"] + EF.effort_args(),
             capture_output=True, text=True, timeout=VIEWPOINT_TIMEOUT_S)
-        word = (out.stdout or "").strip().split()[-1].upper() if out.stdout.strip() else ""
+        if out.returncode != 0:
+            return "UNMEASURED"
+        text = (out.stdout or "").strip()
+        word = text.split()[-1].strip(".,!?:;\"'").upper() if text else ""
         if word in ("EYELEVEL", "OVERHEAD"):
             return word
         return "UNMEASURED"
@@ -110,7 +114,8 @@ def viewpoint_south(path):
 
 
 def measure(path):
-    im = Image.open(path).convert("RGBA")
+    with Image.open(path) as raw:
+        im = raw.convert("RGBA")
     w, h = im.size
     px = im.load()
     alpha = im.split()[3]
@@ -146,11 +151,16 @@ def main(argv):
     no_llm = "--no-llm" in args
     args = [a for a in args if a != "--no-llm"]
     if args and args[0] == "--set":
+        if len(args) < 2:
+            print("missing <dir-or-glob-prefix> after --set")
+            return 2
         stem = args[1]
+        stem_path = Path(stem)
         paths = []
         for f in ("north", "south", "east", "west"):
-            hits = sorted(Path(".").glob(f"{stem}*{f}*.png")) or \
-                   sorted(Path(stem).glob(f"*{f}*.png") if Path(stem).is_dir() else [])
+            hits = sorted(stem_path.glob(f"*{f}*.png")) if stem_path.is_dir() else []
+            if not hits:
+                hits = sorted(Path(p) for p in glob.glob(f"{stem}*{f}*.png"))
             if hits:
                 paths.append(hits[-1])
     else:
