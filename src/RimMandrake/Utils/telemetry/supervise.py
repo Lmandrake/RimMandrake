@@ -72,9 +72,9 @@ def ensure(name: str, sp: dict, pids: dict, code: str | None) -> str:
         # The Store python launcher's pid is not the interpreter's, so telemetryd is judged by its own
         # heartbeat (pid + code it writes itself), never by the pid Popen returned.
         hb = read_json(os.path.join(cfg()["state"], "heartbeat.json")) or {}
-        fresh = time.time() - hb.get("at", 0) < 90
+        fresh = time.time() - (hb.get("at") or 0) < 90
         alive = fresh and host.pid_alive(hb.get("pid"))
-        if not alive and time.time() - rec.get("started", 0) < 90:
+        if not alive and time.time() - (rec.get("started") or 0) < 90:
             return "starting"
         rec = {**rec, "pid": hb.get("pid") if alive else None, "code": hb.get("code")}
     else:
@@ -89,7 +89,6 @@ def ensure(name: str, sp: dict, pids: dict, code: str | None) -> str:
         if sp.get("code"):
             pids[name] = rec
         return status
-    logf = open(os.path.join(cfg()["logs"], sp["log"]), "ab")
     # NO DETACHED_PROCESS: a detached parent has no console, so every console child it spawns
     # (Grafana's gpx_* plugin backends) gets its OWN VISIBLE window — that popped windows on the
     # owner's desktop (2026-10-11, "STOP THE GRAFANA WINDOWS"). CREATE_NO_WINDOW gives the child a
@@ -98,12 +97,13 @@ def ensure(name: str, sp: dict, pids: dict, code: str | None) -> str:
     si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
     si.wShowWindow = 0  # SW_HIDE
     flags = NEW_GROUP | NO_WINDOW
-    try:
-        p = subprocess.Popen([sp["exe"], *sp["args"]], cwd=sp["cwd"], stdout=logf, stderr=logf, startupinfo=si,
-                             stdin=subprocess.DEVNULL, creationflags=flags | BREAKAWAY, close_fds=True)
-    except OSError:  # breakaway refused by the job object: start without it
-        p = subprocess.Popen([sp["exe"], *sp["args"]], cwd=sp["cwd"], stdout=logf, stderr=logf, startupinfo=si,
-                             stdin=subprocess.DEVNULL, creationflags=flags, close_fds=True)
+    with open(os.path.join(cfg()["logs"], sp["log"]), "ab") as logf:
+        try:
+            p = subprocess.Popen([sp["exe"], *sp["args"]], cwd=sp["cwd"], stdout=logf, stderr=logf, startupinfo=si,
+                                 stdin=subprocess.DEVNULL, creationflags=flags | BREAKAWAY, close_fds=True)
+        except OSError:  # breakaway refused by the job object: start without it
+            p = subprocess.Popen([sp["exe"], *sp["args"]], cwd=sp["cwd"], stdout=logf, stderr=logf, startupinfo=si,
+                                 stdin=subprocess.DEVNULL, creationflags=flags, close_fds=True)
     pids[name] = {"pid": p.pid, "started": time.time(), "code": code if sp.get("code") else None}
     return status
 
