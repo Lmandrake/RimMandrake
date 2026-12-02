@@ -125,6 +125,40 @@ def main():
         kept = bac.existing_pairs(out)
         if rc != 0 or kept != [p for p in given if p != ("OrphanRace", "B1")]:
             bad.append("regeneration rc=%s kept %r" % (rc, kept))
+
+        # Nested PatchOperationFindMod/Conditional shapes with relative Defs/... xpaths (WildAnimals_*.xml)
+        nested = os.path.join(tmp, "WildAnimals_Test.xml")
+        with open(nested, "w", encoding="utf-8") as fh:
+            fh.write(
+                '<Patch>'
+                '<Operation Class="PatchOperationFindMod"><mods><li>M</li></mods>'
+                '<match Class="PatchOperationAdd">'
+                '<xpath>Defs/BiomeDef[defName="RM_Test"]/wildAnimals</xpath>'
+                '<value><AddedKind>0.5</AddedKind></value>'
+                '</match></Operation>'
+                '<Operation Class="PatchOperationConditional">'
+                '<xpath>Defs/BiomeDef[defName="RM_Test"]/wildAnimals</xpath>'
+                '<match Class="PatchOperationReplace">'
+                '<xpath>Defs/BiomeDef[defName="RM_Test"]/wildAnimals</xpath>'
+                '<value><wildAnimals><ReplacedKind>0.2</ReplacedKind></wildAnimals></value>'
+                '</match></Operation>'
+                '</Patch>'
+            )
+        with contextlib.redirect_stdout(io.StringIO()):
+            got_nested = bac.our_cast([nested])
+        if got_nested.get("RM_Test") != {"AddedKind", "ReplacedKind"}:
+            bad.append("our_cast() on nested FindMod/Conditional patch returned %r" % (dict(got_nested),))
+
+        # Default casts cover both WildAnimals_*.xml patches and RimMandrake BiomeDefs
+        default_fn = getattr(bac, "default_casts", None)
+        if default_fn is None:
+            bad.append("biome_animal_conflicts.default_casts() is missing")
+        else:
+            with contextlib.redirect_stdout(io.StringIO()):
+                repo_cast = bac.our_cast(default_fn(ROOT))
+            pyre = repo_cast.get("RM_Pyrelands", set())
+            if not {"RSW_Anooba", "RM_FireHawk"} <= pyre:
+                bad.append("default_casts() missed RM_Pyrelands patch/def cast (got %r)" % (sorted(pyre),))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
