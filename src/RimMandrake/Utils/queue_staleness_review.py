@@ -43,12 +43,13 @@ mistake the rest of this codebase's own lesson file warns about.
 
 ✅ Two mis-tags ARE cheaply and honestly derivable from the ledger alone, and this tool
 checks both:
-  1. **`for` names a RETIRED seat.** `model.SEATS` keeps DECIDE/BUILD/CHECK/REP listed
-     "so the ledger's history replays and legacy items keep their owners" (model.py's own
-     comment) — those four seats do not operate any more (redesign #4, 2026-08-27). An
-     open `doing`/`blocked` item still owned by one of them is orphaned: no live window
+  1. **`for` names a RETIRED seat.** `model.SEATS` keeps DECIDE/BUILD/CHECK/REP and
+     FOUNDRY (`model.RETIRED_SEATS`) listed so the ledger's history replays and legacy
+     items keep their owners — those seats do not operate any more. An open
+     `doing`/`blocked` item still owned by one of them is orphaned: no live window
      will ever see it in `rimflow next`, because ranking is keyed on `item.owner` and
-     nobody occupies that seat. This is checked unconditionally (not gated on the idle
+     nobody occupies that seat. Active worker seats (`model.CODEX_SEATS`) are live
+     seats and are not flagged. This is checked unconditionally (not gated on the idle
      threshold) because it is true the instant the seat retires, not after N days.
   2. **`needs` names a window-condition that has DEMONSTRABLY opened since the item went
      idle.** `needs: bridge` means "waiting for the bridge to be free"; `needs: game-up`
@@ -90,10 +91,12 @@ DEFAULT_BLOCKED_DAYS = 3.0
 DEFAULT_DOING_DAYS = 7.0
 DEFAULT_MISTAG_MIN = 2      # how many bridge-free / game-UP events "many times" means
 
-# model.py: "BENCH and FOUNDRY are the live windows (redesign #4, 2026-08-27). The
-# four retired seats stay listed so the ledger's history replays and legacy items
-# keep their owners." Those four are exactly the seats this tool flags as orphaned.
-RETIRED_SEATS = tuple(s for s in model.SEATS if s not in ("BENCH", "FOUNDRY", "OWNER", "RUNNER", "DISPATCHER"))
+# Live seats: BENCH (Conductor), OWNER, RUNNER, DISPATCHER, plus active worker seats
+# (model.CODEX_SEATS), minus seats retired in model.RETIRED_SEATS (FOUNDRY, retired
+# 2026-11-02). Everything else in model.SEATS (DECIDE/BUILD/CHECK/REP + FOUNDRY) is
+# orphaned in `rimflow next` (priority.rank filters strictly on `item.owner == seat`).
+LIVE_SEATS = frozenset(("BENCH", "OWNER", "RUNNER", "DISPATCHER") + model.CODEX_SEATS) - frozenset(model.RETIRED_SEATS)
+RETIRED_SEATS = tuple(s for s in model.SEATS if s not in LIVE_SEATS)
 
 
 def _parse_ts(ts):
