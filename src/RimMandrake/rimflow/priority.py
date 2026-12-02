@@ -230,21 +230,37 @@ def frontier_entry(world, it):
     🔑 CURRENT STATE, not history: a blocker that regresses (built -> doing on a
     re-implementation) withdraws the line. `validated` is the LIFECYCLE state (the first
     non-L0 criterion passed), not a named criterion. A superseded blocker is judged by its
-    successor (`follow`); a chain that cannot end (cycle, unfiled successor) is `confirm`."""
-    if not (it.open and it.blocked and it.blocked_on) or it.blocked_on == it.id:
+    successor (`follow`); a chain that cannot end (cycle, unfiled successor) is `confirm`.
+    Multi-blocker waits (`blocked_on` + `blocked_also`) satisfy only when EVERY blocker in
+    `block_ons(it)` satisfies; any dead/unresolvable blocker in `block_ons(it)` is `confirm`."""
+    if not (it.open and it.blocked and it.blocked_on):
         return None
-    b0 = world.items.get(it.blocked_on)
-    if b0 is None:
+    ons = block_ons(it)
+    if any(on == it.id for on in ons):
         return None
-    b, _why = follow(world, it.blocked_on)
-    if b is None:
-        return ("confirm", b0)
-    if ended_by_drop(b):
-        return ("satisfied", b)
-    if b.state in DEAD:
-        return ("confirm", b)
-    if b.state in SATISFIES.get(it.blocked_until or "done", ("done",)):
-        return ("satisfied", b)
+    need = SATISFIES.get(it.blocked_until or "done", ("done",))
+    satisfied, pending = [], False
+    for on in ons:
+        b0 = world.items.get(on)
+        if b0 is None:
+            pending = True
+            continue
+        b, _why = follow(world, on)
+        if b is None:
+            return ("confirm", b0)
+        if b.id == it.id:
+            pending = True
+            continue
+        if ended_by_drop(b):
+            satisfied.append(b)
+        elif b.state in DEAD:
+            return ("confirm", b)
+        elif b.state in need:
+            satisfied.append(b)
+        else:
+            pending = True
+    if not pending and satisfied:
+        return ("satisfied", satisfied[0])
     return None
 
 
@@ -320,8 +336,9 @@ def block_frontier(world, seat=None, on=None):
     never push the other out of the lines printed in full."""
     by = {"confirm": [], "satisfied": []}
     for it in world.items.values():
-        if (seat and it.owner != seat) or (on and it.blocked_on != on and not (
-                it.blocked_on and getattr(follow(world, it.blocked_on)[0], "id", None) == on)):
+        if seat and it.owner != seat:
+            continue
+        if on and not any(x == on or getattr(follow(world, x)[0], "id", None) == on for x in block_ons(it)):
             continue
         e = frontier_entry(world, it)
         if e:
@@ -363,13 +380,19 @@ def frontier_line(it, kind, b):
 
 
 def wait_edge(world, x):
-    """-> the item `x` still waits on (an open, live, not-yet-ended block), else None."""
+    """-> an item `x` still waits on (an open, live, not-yet-ended block), else None."""
     if x is None or not (x.open and x.blocked and x.blocked_on):
         return None
     if frontier_entry(world, x):
         return None
-    b, _why = follow(world, x.blocked_on)
-    return b.id if b is not None else x.blocked_on
+    need = SATISFIES.get(x.blocked_until or "done", ("done",))
+    for on in block_ons(x):
+        b, _why = follow(world, on)
+        if b is None:
+            return on
+        if not ended_by_drop(b) and b.state not in need:
+            return b.id
+    return None
 
 
 def wait_cycle(world, start, first):
@@ -389,19 +412,26 @@ def block_diagnostics(world, it):
     out = []
     if not (it.blocked and it.blocked_on):
         return out
-    if it.blocked_on not in world.items:
-        out.append("block target %s has never been filed in this ledger: nothing will ever "
-                   "report it done (pull, file it, or re-block)." % it.blocked_on)
-    elif follow(world, it.blocked_on)[0] is None:
-        out.append("block target %s cannot deliver: %s. It never releases; block it --on a filed successor, or "
-                   "unblock it." % (it.blocked_on, follow(world, it.blocked_on)[1]))
-    else:
-        edge = wait_edge(world, it)
-        if edge:
-            cyc = wait_cycle(world, it.id, edge)
+    live = wait_edge(world, it) is not None
+    seen_cycles = set()
+    for on in block_ons(it):
+        if on not in world.items:
+            out.append("block target %s has never been filed in this ledger: nothing will ever "
+                       "report it done (pull, file it, or re-block)." % on)
+            continue
+        b, why = follow(world, on)
+        if b is None:
+            out.append("block target %s cannot deliver: %s. It never releases; block it --on a filed successor, or "
+                       "unblock it." % (on, why))
+            continue
+        if live:     # the cycle runs through the blocker that `on` resolves to (a superseded one's successor)
+            cyc = wait_cycle(world, it.id, b.id)
             if cyc:
-                out.append("wait CYCLE: %s. None of these can finish first; unblock one."
-                           % " -> ".join(cyc))
+                key = tuple(cyc)
+                if key not in seen_cycles:
+                    seen_cycles.add(key)
+                    out.append("wait CYCLE: %s. None of these can finish first; unblock one."
+                               % " -> ".join(cyc))
     return out
 
 
