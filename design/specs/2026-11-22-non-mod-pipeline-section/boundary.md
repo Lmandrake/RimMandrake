@@ -64,6 +64,9 @@ block and the graph alike, so a ticket that is one mod's work is not in the bloc
   does not know is counted as non-mod work.
 - **notes-that-say-ready-in-other-words.** A staged look whose notes do not say `READY TO SHOW`, `keeper save` or
   `pick image` is not under "Ready for his review".
+- **later-evidence-of-mod-work.** A ticket that the Workshop Pipeline launched stays in the non-mod counts. If its
+  current paths or home put it under a mod, its stage can show that it waits for the mod's Maturation Pipeline.
+- **stale-red-stop-rows.** When the red dispatcher's reading is stale, its stopped rows no longer feed "Escalated".
 
 ## PROMISES
 
@@ -189,12 +192,14 @@ block and the graph alike, so a ticket that is one mod's work is not in the bloc
   (`reading.json` fields `pause` and `game_pause`) each read one line on the page and in the detail: on, with the count
   of tickets it holds and its reason, or off (`pause_lines`). A reading that cannot be read, or that lacks the field,
   reads "could not look" with its cause.
-- **open-tickets-in-groups-by-why-not-started.** `work_groups` places each open non-mod ticket in exactly one group,
-  by one rule: the lane tick's decision on it when the tick lists it, else its stage (`stage_of`). The groups, in this
+- **open-tickets-in-groups-by-why-not-started.** `work_groups` places each open non-mod ticket in exactly one group.
+  A live run comes first. Otherwise use the lane tick's decision when it lists the ticket, then its stage (`stage_of`).
+  The groups, in this
   order: ready to start now (a decision of `READY`: nothing holds it but room, a bundle to join or an account);
   taken by a run, a bundle or a holder; closing by its check; held by the owner's game work pause (with the pause's reason and the date of his
   order); switched off or held otherwise; routed to the owner; routed to the Conductor; waiting for a date, a run or
-  another ticket; no outcome check yet (Shape); stuck, needs a hand; could not look. No group calls a ticket one mod's
+  another ticket; waiting for the assigned provider (`ordered`, `codex_order_waits`); waiting for review or landing
+  (`codex_built`); needs ticket intake; stopped, needs a hand; could not look. No group calls a ticket one mod's
   work: a ticket that is one mod's work is not in the block (`mod-or-not-by-one-rule`). A tick row that reads a ticket
   of the block as one mod's work (`mod_work`, `walk_wait`) is older than the ticket's state now: the ticket is placed by
   its stage. Each group has its count, its reason in plain words and one example; the counts sum to the open total. The
@@ -203,6 +208,9 @@ block and the graph alike, so a ticket that is one mod's work is not in the bloc
   or is not current reads could not look and every count UNMEASURED. The picture, the detail and the phone show the
   groups; nothing on the page shows a total of open tickets under words that mean ready or to work. Tested by
   `t_open_tickets_in_groups_by_why_not_started`.
+- **provider-and-built-rows-have-reasons.** The non-mod groups and the graph split recognise a Gemini order, a Codex
+  order that the lane could not send, and a built Codex result waiting for its judge. None counts as ready. An unknown
+  decision still reads could not look. Tested by `t_provider_and_built_rows_have_reasons`.
 - **the-steve-line-says-ready-and-takes.** SteveDesktop's block has one line on ready work: how many Workshop tickets
   are ready to start now (the section's, and apart the mod-work ones the lane holds), and how many of those SteveDesktop
   can take (`host_no` of the lane's row: None), with the largest reason it cannot take the rest. With no ready ticket

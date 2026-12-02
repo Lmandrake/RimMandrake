@@ -808,6 +808,34 @@ def t_open_tickets_in_groups_by_why_not_started():
         assert w2["state"] == "blind" and all(g_["count"] == N.UNM for g_ in w2["groups"]), w2
 
 
+def t_provider_and_built_rows_have_reasons():
+    """Real row shapes from the 11:13 PM Workshop tick on 2026-12-01, through the graph's group input."""
+    s = group_stores()
+    cases = (
+        ("RIMMANDRAKE_PROVE_NINE_OFFERED_TICKETS_BELONG_TO_HELD_MODS_BEFORE_PARKING",
+         "Prove which of nine tickets are held", "ordered",
+         "it is ordered to gemini: a claude starter never takes it; it waits for gemini", "provider"),
+        ("RIMMANDRAKE_READ_FIX_4BE60860A3_WITH_FRESH_EYES",
+         "Fresh read of the pick-image fix", "codex_order_waits",
+         "it is ordered to Codex, and the Codex lane cannot send it: its check reads review records; "
+         "the Claude lane supplies the fresh-reader brief", "provider"),
+        ("RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_824A12E448_BLIND",
+         "Blind review of the work router", "codex_built",
+         "Codex read the files; the Sonnet judge waits for the code review pause to lift", "post_build"),
+        ("RIMMANDRAKE_TEST_UNKNOWN_LANE_DECISION",
+         "An unfamiliar tick decision", "unknown_decision", "the page cannot interpret this row", "unmeasured"),
+    )
+    for iid, title, decision, why, _ in cases:
+        s["items"][iid] = item(iid, title, effect="cmd:false")
+        s["lane"]["items"][iid] = {"decision": decision, "why": why}
+    ready = N.ready_word(sec(s))
+    by_id = {i: g["key"] for g in ready["groups"] for i in g["ids"]}
+    actual = [by_id[iid] for iid, *_ in cases]
+    expected = [case[-1] for case in cases]
+    assert actual == expected, f"ticket-lane groups: {actual}, expected {expected}"
+    assert ready["count"] == N.ready_word(sec(group_stores()))["count"], ready
+
+
 def t_the_steve_line_says_ready_and_takes():
     """promise the-steve-line-says-ready-and-takes: with ready tickets, how many and how many SteveDesktop can take;
     with none, that none is ready and the largest group that holds tickets. Red on the code before (no such line)."""
@@ -845,6 +873,7 @@ def main():
              t_each_machine_shows_its_runs_room_games_and_lane, t_an_unreadable_machine_reads_could_not_look,
              t_a_lane_run_on_a_ticket_that_names_a_mod_is_a_pipeline_repair, t_the_page_says_the_size, t_the_page_counts_every_lane_run,
              t_the_page_shows_the_lane_pauses, t_open_tickets_in_groups_by_why_not_started,
+             t_provider_and_built_rows_have_reasons,
              t_the_steve_line_says_ready_and_takes]
     failed = 0
     for t in tests:

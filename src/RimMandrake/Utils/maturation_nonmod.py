@@ -86,6 +86,8 @@ WORK_GROUPS = (
     ("owner", "routed to the owner", "a part waits for his act, his look or his answer"),
     ("conductor", "routed to the Conductor", "a part waits for the Conductor's ruling"),
     ("waiting", "waiting for a date, a run or another ticket", "a wait, a block or a live bundle that has not ended"),
+    ("provider", "waiting for the assigned provider", "the ticket lane cannot start it through another provider"),
+    ("post_build", "waiting for review or landing", "Codex returned a result and the lane has not landed it"),
     ("shape", "needs ticket intake",
      "the work run records a missing check or a route when the item is eligible"),
     ("trouble", "stopped, needs a hand", "its run stopped, its check could not look, or a launch failed"),
@@ -98,6 +100,8 @@ GROUP_OF = dict([(d, "ready") for d in READY] +
                 [(d, "off") for d in ("off", "held", "disabled", "pipeline_paused")] +
                 [(d, "waiting") for d in ("waiting", "blocked", "waits_on", "bundle_live", "waits_game",
                                           "judge_waits_game", "system_wait")] +
+                [(d, "provider") for d in ("ordered", "codex_order_waits")] +
+                [("codex_built", "post_build")] +
                 [(d, "shape") for d in ("no_effect", "reshape", "adopt_too_heavy")] +
                 [(d, "trouble") for d in ("stopped", "blind", "close_refused", "adopt_refused", "launch_failed", "no_cap",
                                           "chain_stop", "unseen", "host_left_out")])
