@@ -193,6 +193,21 @@ def t_a_landed_branch_is_skipped():
         check(by(r, "B")["class"] == "landed", "a waiting branch whose record lines are on main reads landed, its "
               "refused flag off main", by(r, "B"))
         check(len(w.pubs) == n, "and nothing is published for it", w.pubs)
+        flag_c = json.dumps({"file": "src/x.py", "flag": "flag-only"})
+        w.branch("C", {"src/x.py": "x = 3\n", FLG: flag_c + "\n"})
+        code, r = w.tick()
+        check(by(r, "C")["class"] == "waits", "a flag-only waiting branch waits while its flag line is off main",
+              by(r, "C"))
+        git(w.rev, "checkout", "-q", "main")
+        git(w.rev, "pull", "-q", "--rebase", "origin", "main")
+        put(w.rev, FLG, (w.origin_text(FLG) or "") + flag_c + "\n")
+        git(w.rev, "add", "--", FLG)
+        git(w.rev, "commit", "-q", "-m", "a reader lands C's flag line on main")
+        git(w.rev, "push", "-q", "origin", "HEAD:main")
+        code, r = w.tick()
+        check(by(r, "C")["class"] == "landed", "a waiting branch with no record line is decided by its flag lines",
+              by(r, "C"))
+        check(len(w.pubs) == n, "and nothing is published for the flag-only landed branch", w.pubs)
     finally:
         w.done()
 
