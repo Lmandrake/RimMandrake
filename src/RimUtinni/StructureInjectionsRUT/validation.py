@@ -129,7 +129,13 @@ def _map_center(t):
 def _count_near_center(t, cx, cz):
     r = t.bridge_call("jawa/list_things",
                       rect="%d,%d,%d,%d" % (cx - CENTER_RADIUS, cz - CENTER_RADIUS,
-                                            CENTER_RADIUS * 2, CENTER_RADIUS * 2))
+                                            CENTER_RADIUS * 2, CENTER_RADIUS * 2),
+                      limit=1)
+    if t._guard() and not (r or {}).get("success"):
+        raise ExpectationFailed("UNMEASURED: jawa/list_things did not succeed: %r" % (r,))
+    n = (r or {}).get("countMatched")
+    if isinstance(n, int) and not isinstance(n, bool):
+        return n
     return len((r or {}).get("things") or [])
 
 
@@ -229,19 +235,34 @@ def whisper_subsystem_rolls_correctly(t):
 
     with t.component("whisper_cavern_rolls_never_was_and_injects_nothing",
                       beyond_toggle=True):
-        t.bridge_call("jawa/drain_log", limit=200,
-                      contains="[RimMandrake.StructureInjections] whisper rolled")
+        # jawa/drain_log reads the ring buffer without clearing it; count matching
+        # lines (with repeats) before vs after so a stale entry from an earlier run
+        # cannot pass for this call.
+        def _never_was_hits(resp):
+            return sum(max(1, int(m.get("repeats") or 1))
+                       for m in ((resp or {}).get("messages") or [])
+                       if "Never Was - nothing injected" in (m.get("text") or ""))
+
+        before_log = t.bridge_call("jawa/drain_log", limit=200,
+                                   contains="[RimMandrake.StructureInjections] whisper rolled")
+        if t._guard() and not (before_log or {}).get("success"):
+            raise ExpectationFailed("UNMEASURED: jawa/drain_log did not succeed: %r" % (before_log,))
+        before_hits = _never_was_hits(before_log)
         r = t.bridge_call("jawa/run_genstep", genStepDef="RUT_GenStep_WhisperCavern")
         if not (r or {}).get("success"):
             raise ExpectationFailed(
                 "jawa/run_genstep(RUT_GenStep_WhisperCavern) failed: %r" % r)
         log = t.bridge_call("jawa/drain_log", limit=200,
                             contains="[RimMandrake.StructureInjections] whisper rolled")
-        msgs = [m.get("text", "") for m in ((log or {}).get("messages") or [])]
-        if not any("Never Was - nothing injected" in m for m in msgs):
+        if t._guard() and not (log or {}).get("success"):
+            raise ExpectationFailed("UNMEASURED: jawa/drain_log did not succeed: %r" % (log,))
+        after_hits = _never_was_hits(log)
+        if after_hits <= before_hits:
+            msgs = [m.get("text", "") for m in ((log or {}).get("messages") or [])]
             raise ExpectationFailed(
-                "no 'whisper rolled: Never Was - nothing injected.' log line "
-                "after running RUT_GenStep_WhisperCavern: %r" % msgs)
+                "no new 'whisper rolled: Never Was - nothing injected.' log line "
+                "after running RUT_GenStep_WhisperCavern (hits %d -> %d): %r"
+                % (before_hits, after_hits, msgs))
 
     for gsd in WHISPER_GENSTEPS:
         with t.component("whisper_places_something__%s" % gsd, beyond_toggle=True):
