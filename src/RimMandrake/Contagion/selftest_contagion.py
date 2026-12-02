@@ -597,7 +597,8 @@ class Fake(object):
             if p["vanished"] or (rr and not inrect(p["x"], p["z"], rr)):
                 continue
             row = {"id": p["id"], "kind": p["kind"], "kindDef": p["kind"], "x": p["x"], "z": p["z"],
-                   "dead": p["dead"]}
+                   "dead": p["dead"], "isPlayer": p["faction"] == "player",
+                   "intelligence": "Humanlike" if p["kind"] == "Colonist" else "Animal"}
             if includeHealth:
                 row["health"] = {"hediffs": [dict(h) for h in p["hed"]]}
             rows.append(row)
@@ -613,7 +614,9 @@ class Fake(object):
             return {"success": False, "message": "bridge dropped"}
         return {"success": True, "action": action, "currentState": self.pawns[pawn]["mental"] or None}
 
-    def t_set_draft(self, **k):
+    def t_set_draft(self, pawnId=None, drafted=False, **k):
+        if pawnId in self.pawns:
+            self.pawns[pawnId]["drafted"] = bool(drafted)
         return {"success": True}
 
     def t_order_pawn(self, pawnId=None, x=None, z=None, waitTicks=0, **k):
@@ -1055,6 +1058,36 @@ def main():
                        ({"kind": "hurt", "critical": True, "detail": "x from RM_TheUnfinished"}, False)):
         if bool(em(trig, frozenset([7]))) != want:
             bad.append("_unfinished_emission(%s) != %s" % (trig, want))
+    # _read_defs must recurse over all Defs/**/*.xml (including top-level Defs/RM_Contagion_DonorPorts.xml) and TerrainDef
+    for want_def in ("ThingDef/RM_AlienTree", "TerrainDef/RM_AlienSand", "TerrainDef/RM_MulchedSoil"):
+        if want_def not in V.SHIPPED:
+            bad.append("SHIPPED missing %s (_read_defs missed top-level XML or TerrainDef)" % want_def)
+    # no living fixture colonist may outlive its chain drafted (drafted pawns starve across later chains)
+    for label, brk in (("healthy", ()), ("touched_ignores_toggle", ["touched_ignores_toggle"]),
+                       ("touched_no_contact", ["touched_no_contact"]), ("touched_coal_gone", ["touched_coal_gone"]),
+                       ("harm_ignores_burn_toggle", ["harm_ignores_burn_toggle"])):
+        dg = []
+        run(brk, out=dg)
+        leaked = [(p["id"], p["kind"]) for p in dg[-1].pawns.values()
+                  if not p["vanished"] and not p["dead"] and p.get("drafted")]
+        if leaked:
+            bad.append("drafted colonist(s) leaked out of %s run: %s" % (label, leaked))
+    # _setting must restore the shipped default even if _set's read-back fails
+    _g = Fake()
+    _g.t_mod_settings_field = (
+        lambda orig=_g.t_mod_settings_field:
+        lambda typeName=None, action=None, field=None, value=None, **k:
+            {"success": True, "value": "True"} if action == "get" and field == "burnEnabled" and _g.settings[field] == "False"
+            else orig(typeName=typeName, action=action, field=field, value=value, **k)
+    )()
+    _t = TestContext(_g, anchor=(150, 150))
+    try:
+        with V._setting(_t, "burnEnabled", False):
+            pass
+    except V.ExpectationFailed:
+        pass
+    if _g.settings["burnEnabled"] != "True":
+        bad.append("_setting did not restore burnEnabled after a failed read-back: %r" % _g.settings["burnEnabled"])
     print("selftest Contagion: %d components, healthy PASS %d/%d; %d/%d breaks each turn exactly "
           "their component red" % (n_comp, n_comp - len(notpass), n_comp, ok_breaks, len(BREAKS)))
     for b in bad:

@@ -119,9 +119,9 @@ def _read_defs():
     """{defType: [defName]} for every concrete def in this mod's Defs/, parsed per top-level
     element (never a fixed line number). Comments are stripped first."""
     wanted = ("ThingDef", "PawnKindDef", "WeatherDef", "GameConditionDef", "HediffDef", "JobDef",
-              "RecipeDef", "BiomeDef", "AbilityDef", "ThoughtDef", "DamageDef")
+              "RecipeDef", "BiomeDef", "AbilityDef", "ThoughtDef", "DamageDef", "TerrainDef")
     by_type = {}
-    for path in sorted(glob.glob(os.path.join(HERE, "Defs", "*", "*.xml"))):
+    for path in sorted(glob.glob(os.path.join(HERE, "Defs", "**", "*.xml"), recursive=True)):
         with open(path, encoding="utf-8") as fh:
             txt = re.sub(r"<!--.*?-->", "", fh.read(), flags=re.S)
         for m in re.finditer(r"<(%s)\b([^>]*)>(.*?)</\1>" % "|".join(wanted), txt, re.S):
@@ -490,8 +490,8 @@ def _restore(t, field):
 @contextlib.contextmanager
 def _setting(t, field, value):
     """Flip one field for a block; ALWAYS restore the shipped default."""
-    _set(t, field, value)
     try:
+        _set(t, field, value)       # inside the try: a failed read-back still restores the shipped default
         yield
     finally:
         _restore(t, field)
@@ -1561,6 +1561,7 @@ def burn_forced(t):
                 # 0.0117, under one 0.02 pass). The toggle goes off FIRST; the visitor never sees burnEnabled on.
                 with _setting(t, "burnEnabled", False):
                     fresh = t.spawn_pawn("Colonist", hostile=False)
+                    _STATE["burn"]["fresh"] = fresh
                     t.bridge_call("jawa/set_draft", pawnId=fresh, drafted=True)
                     t.bridge_call("jawa/order_pawn", pawnId=fresh, x=x - 12, z=z - 10, waitTicks=200)
                     _wait(t, 800)
@@ -1593,7 +1594,7 @@ def burn_forced(t):
         # but a colonist the pad cleanup missed would starve through the later chains' waits)
         b = _STATE.pop("burn", None) or {}
         if t.session is not None:
-            for k in ("open", "roofed"):
+            for k in ("open", "roofed", "fresh"):
                 if b.get(k):
                     try:
                         t.session.call("jawa/set_draft", pawnId=b[k], drafted=False)
@@ -1743,14 +1744,17 @@ def touched(t):
                 x, z = t.anchor
                 with _setting(t, "touchedEnabled", False):
                     off = _spawn(t, "Colonist", x - 2, z, faction="player")
-                    t.bridge_call("jawa/set_draft", pawnId=off, drafted=True)
-                    _wait(t, 1000)
-                    row = _rows(t, _rs(_rect(t))).get(off)
-                    if not _alive(row):
-                        _unmeasured(t, "the toggle-off colonist is not readable alive")
-                    if TOUCHED in _hdefs(row):
-                        _fail("dosed by contact with touchedEnabled off")
-                    t.bridge_call("jawa/pawn_force_incapacitate", pawn=off, action="vanish")
+                    try:
+                        t.bridge_call("jawa/set_draft", pawnId=off, drafted=True)
+                        _wait(t, 1000)
+                        row = _rows(t, _rs(_rect(t))).get(off)
+                        if not _alive(row):
+                            _unmeasured(t, "the toggle-off colonist is not readable alive")
+                        if TOUCHED in _hdefs(row):
+                            _fail("dosed by contact with touchedEnabled off")
+                    finally:
+                        if t.session is not None:
+                            _scall(t, "jawa/pawn_force_incapacitate", answer=True, pawn=off, action="vanish")
 
         with _comp(t, "touched_contact_doses", toggle="touchedEnabled"):
             if _live(t):
@@ -1759,26 +1763,29 @@ def touched(t):
                 # the same ticks, must end with LESS than the colonist against it.
                 x, z = t.anchor
                 far = _spawn(t, "Colonist", x - 12, z - 12, faction="player")
-                t.bridge_call("jawa/set_draft", pawnId=far, drafted=True)
-                _wait(t, 1000)
-                rows = _rows(t, _rs(_rect(t)))
-                row, frow = rows.get(_STATE["touched"]["near"]), rows.get(far)
-                if row is None or not _alive(frow):
-                    _unmeasured(t, "the colonist beside the Coalescence / the far control is not readable")
-                # contact needs the Coalescence still standing and the colonist still beside it: a drafted pawn can be shoved off,
-                # and the Coalescence collapses under any Burn -- either leaves no contact to dose
-                if not _things(t, COALESCENCE, _rs(_rect(t))):
-                    _unmeasured(t, "the Coalescence is gone from the pad: there was no contact to dose")
-                if not _alive(row) or abs((row.get("x") or 0) - x) > 4 or abs((row.get("z") or 0) - z) > 4:
-                    _unmeasured(t, "the colonist is no longer beside the Coalescence (at %s,%s, anchor %s,%s)" % (row.get("x"), row.get("z"), x, z))
-                if TOUCHED not in _hdefs(row):
-                    _fail("1000 ticks against a Coalescence gave no %s: %s" % (TOUCHED, sorted(_hdefs(row))))
-                near_sev, far_sev = _sev(row, TOUCHED), _sev(frow, TOUCHED)
-                _note(t, "touched severity (contact, far control)", [near_sev, far_sev])
-                if not near_sev > far_sev:
-                    _fail("contact added nothing: %s %.4f against the Coalescence vs %.4f on the far control"
-                          % (TOUCHED, near_sev, far_sev))
-                t.bridge_call("jawa/pawn_force_incapacitate", pawn=far, action="vanish")
+                try:
+                    t.bridge_call("jawa/set_draft", pawnId=far, drafted=True)
+                    _wait(t, 1000)
+                    rows = _rows(t, _rs(_rect(t)))
+                    row, frow = rows.get(_STATE["touched"]["near"]), rows.get(far)
+                    if row is None or not _alive(frow):
+                        _unmeasured(t, "the colonist beside the Coalescence / the far control is not readable")
+                    # contact needs the Coalescence still standing and the colonist still beside it: a drafted pawn can be shoved off,
+                    # and the Coalescence collapses under any Burn -- either leaves no contact to dose
+                    if not _things(t, COALESCENCE, _rs(_rect(t))):
+                        _unmeasured(t, "the Coalescence is gone from the pad: there was no contact to dose")
+                    if not _alive(row) or abs((row.get("x") or 0) - x) > 4 or abs((row.get("z") or 0) - z) > 4:
+                        _unmeasured(t, "the colonist is no longer beside the Coalescence (at %s,%s, anchor %s,%s)" % (row.get("x"), row.get("z"), x, z))
+                    if TOUCHED not in _hdefs(row):
+                        _fail("1000 ticks against a Coalescence gave no %s: %s" % (TOUCHED, sorted(_hdefs(row))))
+                    near_sev, far_sev = _sev(row, TOUCHED), _sev(frow, TOUCHED)
+                    _note(t, "touched severity (contact, far control)", [near_sev, far_sev])
+                    if not near_sev > far_sev:
+                        _fail("contact added nothing: %s %.4f against the Coalescence vs %.4f on the far control"
+                              % (TOUCHED, near_sev, far_sev))
+                finally:
+                    if t.session is not None:
+                        _scall(t, "jawa/pawn_force_incapacitate", answer=True, pawn=far, action="vanish")
 
         with _comp(t, "sunbeam_hit_arrests", toggle="sunbeamArrestEnabled"):
             if _live(t):
@@ -1813,7 +1820,16 @@ def touched(t):
                                    "(%s)" % (burn0, burn1, sorted(hd)))
                 if TOUCHED in hd:
                     _fail("a Sunbeam hit did not arrest %s" % TOUCHED)
-    _stable(t, body)
+    try:
+        _stable(t, body)
+    finally:
+        # drafted colonists never eat; near must not outlive the chain drafted (pad cleanup skips humanlike player pawns)
+        td = _STATE.pop("touched", None) or {}
+        if t.session is not None and td.get("near"):
+            try:
+                t.session.call("jawa/set_draft", pawnId=td["near"], drafted=False)
+            except Exception:                                   # noqa: BLE001 - already removed
+                pass
 
 
 # --------------------------------------------------------------------------- chain: zhool_haze
@@ -2050,9 +2066,10 @@ def coalescence(t):
                                            "vanished, which absorbs nothing (report %s)" % (len(kids), eaten, mass, rep_text[:300]))
                         if g("Candidate") == 0:
                             # the survivors above are walkable, factionless and sane (the skipped ones returned already)
+                            pm = re.search(r"passes=(\d+)", rep_text)
                             _fail("MOD: %s absorb pass(es) never counted one of the %d walkable Unfinished as a candidate "
                                   "(IsAbsorbable rejects them: kindDef / faction / mental gate): report %s"
-                                  % (re.search(r"passes=(\d+)", rep_text).group(1), len(left), rep_text[:300]))
+                                  % (pm.group(1) if pm else "?", len(left), rep_text[:300]))
                         if g("OutOfRange") >= g("Candidate"):
                             _unmeasured(t, "FIXTURE: every candidate was outside absorbRadius (report %s)" % rep_text[:300])
                         if g("Ordered") == 0 and g("NoRingCell") + g("Unreachable") > 0:
