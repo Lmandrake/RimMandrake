@@ -38,32 +38,39 @@ def read(path):
         return f.read()
 
 
-def main():
-    job = os.path.abspath(sys.argv[1])
+def run(job):
+    job = os.path.abspath(job)
     iid = read(os.path.join(job, "item.txt")).strip()
     modelf = os.path.join(job, "model.txt")
     model = read(modelf).strip() if os.path.exists(modelf) else GL.DEFAULT_MODEL
     if not GL.usable_model(model):
-        sys.exit("run_gemini_job: model.txt names %r; name a gemini- model, for example %s" % (model, GL.DEFAULT_MODEL))
+        raise ValueError("run_gemini_job: model.txt names %r; name a gemini- model, for example %s" % (model, GL.DEFAULT_MODEL))
     if not os.path.exists(AGY):
-        sys.exit("run_gemini_job: no agy at %s" % AGY)
+        raise ValueError("run_gemini_job: no agy at %s" % AGY)
     clonef = os.path.join(job, "clone.txt")
     fixed = working_directory(job)
     clone = fixed or (read(clonef).strip() if os.path.exists(clonef) else "")
     if not clone or not os.path.isdir(clone):
         if fixed:
-            sys.exit("run_gemini_job: cwd.txt names a missing directory")
+            raise ValueError("run_gemini_job: cwd.txt names a missing directory")
         clone = CL.make_clone(iid, {})
     result = {"state": "runner failed", "model": model}
     try:
         with open(clonef, "w", encoding="utf-8") as f:
             f.write(clone + "\n")
         rnd, state = run_rounds(job, clone, model)
-        result = {"rounds": rnd, "state": state, "model": model}
+        result = {"rounds": rnd, "state": state, "model": model, "ok": state.startswith("done")}
     finally:
         finish_job(job, clone, result, borrowed=fixed is not None)
     print("ENDED", state, clone)
-    sys.exit(0 if state.startswith("done") else 1)
+    return result
+
+
+def main():
+    try:
+        sys.exit(0 if run(sys.argv[1])["ok"] else 1)
+    except ValueError as exc:
+        sys.exit(str(exc))
 
 
 def run_rounds(job, clone, model):

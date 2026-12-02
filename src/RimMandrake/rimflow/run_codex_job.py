@@ -39,8 +39,8 @@ CODEX orchestrate itself."). Your working folder is {clone}. Read CLAUDE.md of t
 """
 
 
-def main():
-    job = os.path.abspath(sys.argv[1])
+def run(job):
+    job = os.path.abspath(job)
     with open(os.path.join(job, "item.txt"), encoding="utf-8") as f:
         iid = f.read().strip()
     fixed = working_directory(job)
@@ -55,10 +55,15 @@ def main():
         sb = CL.job_sandbox(job)
         r = CL.run_codex(clone, prompt, os.path.join(job, "result.json"), os.path.join(job, "events.jsonl"),
                          os.path.join(job, "spend.json"), sandbox=sb, timeout=WHOLE_JOB_HANG_S)
-        result = {"run": repr(r)}
+        result = {"run": repr(r), "ok": not r.get("is_error")}
     finally:
         finish_job(job, clone, result, borrowed=fixed is not None)
     print("DONE", clone, fulltext.clip(result["run"], 600, os.path.join(job, "done.json")))
+    return result
+
+
+def main():
+    run(sys.argv[1])
 
 
 if __name__ == "__main__":

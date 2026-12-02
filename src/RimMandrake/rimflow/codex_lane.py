@@ -334,7 +334,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                 if res["state"] == "void":
                     # a refusal at his leave line is no system failure: it spends no try and is no strike
                     r["voids"] = int(r.get("voids") or 0) + (0 if res.get("refused") else 1)
-            elif (r.get("remote_alive") if r.get("host") else alive(r.get("unit"))) is False:
+            elif sent_alive(r, alive) is False:
                 r.update(state="void", why="its unit %s is gone with no result" % r.get("unit"), at=now,
                          voids=int(r.get("voids") or 0) + 1)
                 if not r.get("whole"):
@@ -490,6 +490,15 @@ def sync_host_results(cst, reader=None):
             rec["remote_finished_at"] = reply.get("finished_at")
 
 
+def sent_alive(rec, alive=unit_alive):
+    if rec.get("host"):
+        return rec.get("remote_alive")
+    if rec.get("direct") and alive is unit_alive:
+        from whole_jobs import admitted_alive
+        return admitted_alive(rec["unit"])
+    return alive(rec.get("unit"))
+
+
 def take_out(facts, ids):
     """-> facts with the Codex lane's tickets left out, so the Claude lane neither launches nor bundles them."""
     if not ids:
@@ -516,13 +525,19 @@ def lane_dir():
 def launch_work(iid, job, unit=None):
     """One Codex work unit through control's one door. -> (rc, text, unit)."""
     import control as C
+    with open(os.path.join(job, "job.json"), encoding="utf-8") as f:
+        request = json.load(f)
+    if request.get("direct"):
+        from whole_jobs import unit_of
+        unit = unit_of(request)
     unit = unit or "rm-codex-lane-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", iid.lower())[:40].strip("-"), int(time.time()))
     args = ["--user", "--quiet", "--collect", "--working-directory", REPO, "--",
             sys.executable, os.path.abspath(__file__), "work", "--job", job]
-    with open(os.path.join(job, "job.json"), encoding="utf-8") as f:
-        request = json.load(f)
     model = request.get("model") if request.get("provider") == "gemini" else "codex"
-    r = C.launch_unit(args, {"family": FAMILY, "unit": unit, "item": iid, "model": model},
+    spec = {"family": FAMILY, "unit": unit, "item": iid, "model": model}
+    if request.get("direct"):
+        spec["mod"] = request.get("mod")
+    r = C.launch_unit(args, spec,
                       capture_output=True, text=True, timeout=GIT_TIMEOUT_S, stdin=subprocess.DEVNULL)
     if getattr(r, "refused", False):
         return 75, r.why or "refused by control", None
@@ -667,10 +682,12 @@ def execute(cfg, cst, out, facts, now, fx=None):
         packet = dict(item=iid, effect=it.get("effect"), title=it.get("title"), out=_one(it.get("out"), 2000),
                       kind=kind, at=now, attempt=attempt, brief="", **{k: v for k, v in hand.items() if k != "brief"})
         packet.update(whole=whole, brief=hand.get("brief", ""))
+        if packet.get("direct"):
+            packet["route_reason"] = rows[iid]["why"]
+            rows[iid]["attempt"] = attempt
         with open(os.path.join(job, "job.json"), "w", encoding="utf-8") as f:
             json.dump(packet, f, indent=1)
-        if host:
-            from codex_host import start
+        if host and packet.get("provider") != "gemini":
             import account_plan
 
             policy, why = (fx.get("codex_policy") or account_plan.plan_in_force)()
@@ -678,24 +695,33 @@ def execute(cfg, cst, out, facts, now, fx=None):
                 rows[iid].update(decision="codex_waits", why=why)
                 continue
             packet["policy"] = policy
-            recs[iid] = dict(recs.get(iid) or {}, state="sent", job=job, unit=None, at=now, kind=kind,
-                             whole=whole, host=host, attempt=attempt)
+        if host or packet.get("direct"):
+            unit = None
+            if packet.get("direct") and not host:
+                from whole_jobs import unit_of
+                unit = unit_of(packet)
+            recs[iid] = dict(recs.get(iid) or {}, state="sent", job=job, unit=unit, at=now, kind=kind,
+                             whole=whole, host=host, attempt=attempt, direct=bool(packet.get("direct")))
             if fx.get("persist_lane"):
                 fx["persist_lane"]()
+        ambiguous = False
         try:
             if host:
+                from codex_host import start
                 rc, text, unit = (fx.get("codex_remote_launch") or start)(host, packet)
             else:
                 rc, text, unit = do_work(iid, job)
         except Exception as e:  # noqa: BLE001 - one launch that broke is said on its row
+            ambiguous = True
             rc, text, unit = 99, "%s: %s" % (type(e).__name__, e), None
         r = recs.get(iid) or {}
         if rc == 0 and unit:
             recs[iid] = dict(r, state="sent", job=job, unit=unit, at=now, kind=kind, whole=whole, attempt=attempt)
             rows[iid].update(decision="gemini_sent" if kind.startswith("gemini") else "codex_sent",
                              unit=unit, host=host)
-        elif host:
-            rows[iid].update(decision="codex_live", host=host, why="awaiting launch receipt: " + _one(text, 300))
+        elif host or (packet.get("direct") and ambiguous):
+            rows[iid].update(decision="gemini_live" if kind.startswith("gemini") else "codex_live",
+                             host=host, why="awaiting launch receipt: " + _one(text, 300))
         else:
             recs[iid] = dict(r, state="void_seen", why="never started: " + _one(text, 300), at=now, kind=kind,
                              voids=int(r.get("voids") or 0) + 1)
@@ -847,12 +873,14 @@ def hand_facts(iid, now):
     load = LD.load_now()
     return {"items": {iid: dict(SC.facts(items, it, now), title=it.title, effect=it.effect, mod=mod,
                                 off=off or LD._paused(now), off_unreadable=unreadable, held=held,
+                                needs=it.needs, home=(it.home or {}).get("home"), mod_work=mw,
                                 provider=getattr(it, "provider", None), claimed=model.lease_status(it, now) == "live")},
             "runs": {iid: dict(run, live=DH.item_held(iid) or run.get("live"))},
             "load": load.value if load.ok else None, "cores": os.cpu_count()}
 
 
-def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None, fx=None, now=None):
+def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None, fx=None, now=None,
+         routed=False, host=None):
     """Share the applied tick's lock and persist the same lane record."""
     import list_dispatch as LD
 
@@ -877,10 +905,19 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
             return refuse("Gemini work requires a named gemini- model")
     with open(os.path.join(LD.sdir(), "tick.lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        st = LD._read(path, {})
+        try:
+            st = LD.saved_status("state.json") if routed else LD._read(path, {})
+        except FileNotFoundError:
+            st = {}
         cst = st.setdefault("codex_lane", {})
         recs = cst.setdefault("items", {})
         rec = recs.get(iid) or {}
+        if routed and rec.get("direct") and rec.get("state") == "sent":
+            if rec.get("host"):
+                sync_host_results({"items": {iid: rec}}, fx.get("codex_remote_read"))
+            if sent_alive(rec, fx.get("codex_alive") or unit_alive) is False:
+                rec.update(state="whole_returned", why="the host confirmed the unit ended or never started")
+                LD._write(path, st)
         if rec.get("state") in ("sent", "built", "landing"):
             return refuse("the lane already holds this item (%s)" % rec["state"])
         facts = fx["facts"](st) if "facts" in fx else hand_facts(iid, now)
@@ -890,7 +927,10 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
         order = item.get("provider")
         if order and order != provider:
             return refuse("the ticket is ordered to %s" % order)
-        if provider == "gemini":
+        if routed:
+            from whole_jobs import refusal
+            reason = refusal(facts, iid, provider, now)
+        elif provider == "gemini":
             reason = gemini_park(item, now, manual=True)
         else:
             reason = item.get("held") or item.get("off_unreadable") or item.get("off") or parked(item, now)
@@ -899,21 +939,39 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
         runs = facts.get("runs")
         if runs is None or any((runs.get(iid) or {}).get(k) for k in ("live", "bundle")):
             return refuse("the item is in a live run or the run records could not be read")
-        over, why, _ = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
-        if over:
-            return refuse(why)
+        if routed:
+            from whole_jobs import ARCH, STEVE, fleet_runs, place, read_room
+            if host not in (None, ARCH, STEVE):
+                return refuse("choose Archmagi or SteveDesktop")
+            records, _ = (fx.get("whole_records") or fleet_runs)()
+            if any(r["item"] == iid and r["status"] == "running" for r in records):
+                return refuse("another whole job is running this ticket")
+            host, why = place(cfg, item, provider, host, fx.get("whole_room") or read_room)
+            if host is None:
+                return refuse(why)
+            if host == ARCH:
+                host = None
+        else:
+            over, why, _ = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
+            if over:
+                return refuse(why)
         if provider == "codex":
             allowed, why = share((fx.get("codex_advice") or read_advice)())
             if not allowed:
                 return refuse(why)
-        out = {"send": [iid], "land": [], "rows": [{"item": iid, "why": "whole item sent by hand"}],
+        out = {"send": [iid], "land": [], "rows": [{"item": iid, "why": why if routed else "whole item sent by hand"}],
                "hand": {"whole": True, "brief": brief, "sandbox": sandbox, "provider": provider, "model": model}}
+        if routed:
+            out["hand"].update(direct=True, mod=item.get("mod"))
+            out["send_hosts"] = {iid: host} if host else {}
         if provider == "gemini":
             from fresh_reader import is_reader
             out["kinds"] = {iid: "gemini-read" if is_reader(item) else "gemini"}
 
-        execute(cfg, cst, out, facts, now, fx)
+        execute(cfg, cst, out, facts, now, dict(fx, persist_lane=lambda: LD._write(path, st)))
         LD._write(path, st)
+        if routed and out["rows"][0].get("host") is None:
+            out["rows"][0]["host"] = ARCH
         return out["rows"][0]
 
 
@@ -1099,6 +1157,13 @@ def work(job_dir, fx=None):
     if job.get("provider") != "gemini" and (fx.get("gate") or gate)():
         return done("void", "refused before Codex ran: Codex is at its leave line (his share of the week)",
                     refused=True)
+    if job.get("direct"):
+        from whole_jobs import run
+        try:
+            record = run(job)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+            return done("void", f"whole runner: {exc}")
+        return done(record["state"], record["reason"])
     if job.get("kind") == "review":
         res["kind"] = "review"
         rels = review_paths(job.get("effect"))
@@ -1293,12 +1358,25 @@ def host_read(attempt):
     import list_dispatch as LD
 
     job = host_job(attempt)
-    receipt = LD._read(os.path.join(job, "receipt.json"), None)
+    try:
+        with open(os.path.join(job, "start.lock"), encoding="utf-8") as lock:
+            fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            receipt = LD._read(os.path.join(job, "receipt.json"), None)
+            packet = LD._read(os.path.join(job, "job.json"), {})
+    except FileNotFoundError:
+        return {"alive": None, "why": "host has no receipt yet"}
+    except BlockingIOError:
+        return {"alive": None, "why": "host is still admitting the attempt"}
     if receipt is None:
         return {"alive": None, "why": "host has no receipt yet"}
     unit = receipt.get("unit")
     result = result_of(job)
-    reply = dict(receipt, alive=unit_alive(unit) if unit else False, result=result)
+    if unit and packet.get("direct"):
+        from whole_jobs import admitted_alive
+        alive = admitted_alive(unit)
+    else:
+        alive = unit_alive(unit) if unit else False
+    reply = dict(receipt, alive=alive, result=result)
     if result:
         reply["finished_at"] = os.path.getmtime(os.path.join(job, "result.json"))
         patch = os.path.join(job, "patch.diff")
@@ -1314,6 +1392,8 @@ def host_start(attempt, packet):
     iid = packet.get("item") or ""
     if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", iid) or packet.get("attempt") != attempt:
         raise ValueError("item and attempt must match the sent job")
+    if packet.get("direct") and packet.get("provider") not in ("codex", "gemini"):
+        raise ValueError("choose codex or gemini")
     job = host_job(attempt)
     os.makedirs(job, exist_ok=True)
     path = os.path.join(job, "receipt.json")
@@ -1322,23 +1402,34 @@ def host_start(attempt, packet):
         receipt = LD._read(path, None)
         if receipt is not None:
             return receipt
-        f = hand_facts(iid, time.time())
+        now = time.time()
+        f = hand_facts(iid, now)
         it = f["items"].get(iid)
-        why = ("no open item on this host" if it is None else
-               it.get("off") or it.get("off_unreadable") or it.get("held") or parked(it, time.time()))
-        if not why and (it.get("claimed") or (f["runs"].get(iid) or {}).get("live")):
-            why = "another run holds this item"
-        if not why:
+        if packet.get("direct"):
+            from whole_jobs import local_host, local_room, place, refusal, unit_of
             cfg = LD.load_cfg()
-            over, load_why, unread = LD.machine_load(cfg, f["load"], f["cores"])
-            why = load_why if over else unread
-            why = why or LD._pool()
+            provider = packet["provider"]
+            why = refusal(f, iid, provider, now)
+            if not why:
+                host, reason = place(cfg, it, provider, local_host(), lambda h, p: local_room(p))
+                why = None if host else reason
+            unit = unit_of(packet)
+        else:
+            why = ("no open item on this host" if it is None else
+                   it.get("off") or it.get("off_unreadable") or it.get("held") or parked(it, now))
+            if not why and (it.get("claimed") or (f["runs"].get(iid) or {}).get("live")):
+                why = "another run holds this item"
+            if not why:
+                cfg = LD.load_cfg()
+                over, load_why, unread = LD.machine_load(cfg, f["load"], f["cores"])
+                why = load_why if over else unread
+                why = why or LD._pool()
+            unit = "rm-codex-host-" + attempt.rsplit("-", 1)[-1]
         if why:
             receipt = {"unit": None, "why": why}
             LD._write(path, receipt)
             return receipt
         # Same key always maps to the same systemd name, even if the sending SSH call loses its reply.
-        unit = "rm-codex-host-" + attempt.rsplit("-", 1)[-1]
         LD._write(os.path.join(job, "job.json"), packet)
         LD._write(path, {"unit": unit, "why": "prepared"})
         rc, why, ack = launch_work(iid, job, unit)

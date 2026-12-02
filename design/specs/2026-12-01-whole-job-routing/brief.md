@@ -14,3 +14,10 @@ router and the Workshop lane's provider order, claims, host transport and contro
 
 Read `skills/using-rimflow/SKILL.md`, `skills/clone-landing-commits/SKILL.md` and `skills/BY_WORK.md`.
 The owner's holds, provider orders, pauses and pipeline stops govern these jobs.
+
+```sh
+python3 src/RimMandrake/rimflow/work_router.py send ITEM_ID --provider codex
+python3 src/RimMandrake/rimflow/work_router.py send ITEM_ID --provider gemini --brief brief.md
+```
+
+Pass `--host Archmagi` or `--host SteveDesktop` for work that needs a particular host.

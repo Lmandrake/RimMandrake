@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-whole-job-routing/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_whole_jobs.py"
+}

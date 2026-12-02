@@ -729,6 +729,13 @@ def machines(s, now, ready_line=None):
             "; it takes no mod check now: %s" % s["feed_off"] if s.get("feed_off") else ""))
     if ready_line:
         sd.append(ready_line)
+    for host, lines in (("Archmagi", a), ("SteveDesktop", sd)):
+        for job in s.get("whole_live") or []:
+            if job["host"] == host:
+                lines.append(f"{job['provider']} whole job · {job['item']}")
+        why = (s.get("whole_errors") or {}).get(host)
+        if why:
+            lines.append(f"Whole jobs: could not look ({why})")
     return [{"name": "Archmagi", "lines": a}, {"name": "SteveDesktop", "lines": sd}]
 
 

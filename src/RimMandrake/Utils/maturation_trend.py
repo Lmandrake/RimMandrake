@@ -550,6 +550,14 @@ def svg(d, font="'Segoe UI',Helvetica,Arial,sans-serif"):
 TITLE = "Tickets by hour, last five days"
 
 
+def whole_job_lines(d):
+    rows = sorted(d.get("whole_live") or [], key=lambda r: (r["host"], r["provider"], r["item"]))
+    lines = [f"Work in hand · {r['provider']} on {r['host']} · {r['item']}" for r in rows]
+    lines.extend(f"Whole jobs on {host} · COULD NOT LOOK ({why})"
+                 for host, why in sorted((d.get("whole_errors") or {}).items()))
+    return lines
+
+
 def block(d):
     """The whole section as one line of HTML: the headline, the graph, and what it leaves out."""
     if d.get("state") != "ok":
@@ -557,9 +565,11 @@ def block(d):
         return ('<div style="background:%s;border-radius:10px;padding:14px 18px;color:%s;font-size:14px"><b>%s:</b> the '
                 'graph of tickets by hour was not drawn (%s). Every number in it is UNMEASURED.</div>'
                 % (BG, TEXT, word, esc(d.get("cause"))))
+    whole = whole_job_lines(d)
+    details = ('<div style="line-height:1.5;margin:4px 0">%s</div>' % "<br>".join(map(esc, whole))) if whole else ""
     return ('<div style="background:%s;border-radius:10px;padding:12px 14px;color:%s;font-size:13px">'
             '<div style="font-size:16px;font-weight:600">%s</div><div style="font-size:13.5px;line-height:1.5;margin:4px 0">%s'
             '</div><div style="color:%s;margin:2px 0 8px">In five days, %s.'
-            '</div>%s<div style="color:%s;font-size:11.5px;line-height:1.5;margin-top:4px">%s</div></div>'
-            % (BG, TEXT, esc(headline(d)), "<br>".join(esc(x) for x in split_lines(d)), DIM, esc(flow_words(d)), svg(d), DIM,
+            '</div>%s%s<div style="color:%s;font-size:11.5px;line-height:1.5;margin-top:4px">%s</div></div>'
+            % (BG, TEXT, esc(headline(d)), "<br>".join(esc(x) for x in split_lines(d)), DIM, esc(flow_words(d)), svg(d), details, DIM,
                "<br>".join(esc(x) for x in rule_lines(d))))

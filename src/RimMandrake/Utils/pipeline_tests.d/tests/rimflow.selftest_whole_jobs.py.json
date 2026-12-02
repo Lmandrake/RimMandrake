@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_whole_jobs.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/run_*_job.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/codex_host.py",
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/Utils/maturation_*.py"
+  ],
+  "_why": "Hang guard for a wedged runner fixture that holds a publish check slot. The offline check passed in under one second on SteveDesktop on 2026-12-01."
+}

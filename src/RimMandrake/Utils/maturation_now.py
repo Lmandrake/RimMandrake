@@ -1308,9 +1308,13 @@ def _gather(root, live):
     # the pipeline for work that is not mod work (design/specs/2026-11-22-non-mod-pipeline-section/boundary.md)
     nm_stores = (MNM.read_stores(lf, versioned) if live else MNM.off_stores("live reads off (--no-live)"))
     import list_pipeline as LP  # noqa: E402  the Workshop Pipeline's one stage rule, the one list_dispatch's tick calls
-    nonmod = MNM.safe_section(nm_stores, now, spend=read_spend, stage=lambda item, t: LP.stage_of(item, t))
     _lane = (nm_stores or {}).get("lane") if isinstance(nm_stores, dict) else None
     tr = trend(lf, versioned, now, live, lane_rows=(_lane.get("items") or {}) if isinstance(_lane, dict) else None)
+    nm_stores["whole_live"] = tr["whole_live"]
+    nm_stores["whole_errors"] = tr["whole_errors"]
+    if nm_stores.get("records") is not None:
+        nm_stores["records"] = nm_stores["records"] + tr["whole_live"]
+    nonmod = MNM.safe_section(nm_stores, now, spend=read_spend, stage=lambda item, t: LP.stage_of(item, t))
     if tr.get("state") == "ok":     # the trend headline leads with what is ready (headline-never-reads-as-ready)
         tr["ready"] = MNM.ready_word(nonmod)
     # every switch, hold, pause and narrowed setting now (design/specs/2026-11-29-restricted-now-section/boundary.md)
@@ -1357,12 +1361,24 @@ def trend(lf, mods, now, live, lane_rows=None):
     """maturation_trend's reading of tickets by hour (design/specs/2026-11-23-ticket-trend-graph/boundary.md). lane_rows:
     the lane tick's rows that the non-mod block reads (its `lane` store), or None when not read."""
     recs = lf.get("records")
+    whole, errors = [], {}
+    if live:
+        import whole_jobs
+        try:
+            whole, errors = whole_jobs.fleet_runs(since=now - (MT.HOURS + 1) * 3600)
+        except (OSError, ValueError) as exc:
+            errors = {"fleet": str(exc)}
+        lf["errors"].extend(f"whole jobs on {host}: COULD NOT LOOK ({why})" for host, why in errors.items())
     run_mods, lane = MNM.run_mods_of(recs), MNM.lane_items_of(recs, mods)
     cause = "live reads off (--no-live)" if not live else next(
         (e for e in lf.get("errors") or [] if e.startswith("ledger")), "the ledger was not read")
-    return MT.safe(lf.get("_evs"), now, mods, lambda i, t, m, r: MNM.classify(i, t, m, r, lane), run_mods, recs, MNM.is_live, cause=cause,
-                   classify_item=MNM.page_classifier(mods, run_mods, lane, MNM.lane_launched_of(recs)),   # the non-mod block's one rule
-                   lane_rows=lane_rows)     # the lane's own reading: paused and hand-stopped tickets are left out
+    reading = MT.safe(lf.get("_evs"), now, mods, lambda i, t, m, r: MNM.classify(i, t, m, r, lane), run_mods,
+                      None if recs is None else recs + whole, MNM.is_live, cause=cause,
+                      classify_item=MNM.page_classifier(mods, run_mods, lane, MNM.lane_launched_of(recs)),
+                      lane_rows=lane_rows)
+    reading["whole_live"] = [r for r in whole if r["status"] == "running"]
+    reading["whole_errors"] = errors
+    return reading
 
 
 def convergence(root, errors):
@@ -2587,6 +2603,8 @@ def phone_trend(P, t):
     for p in prim:
         P.ops.append(("g", P.y, p))
     P.y += h + 10
+    for x in MT.whole_job_lines(t):
+        P.text(x, "small", gap=6)
     for x in MT.rule_lines(t)[:1]:
         P.text(x, "small", fill=DIM, gap=8)
 

@@ -328,6 +328,9 @@ def p7_disagreement():
         sj, vj = os.path.join(c, "stage.json"), os.path.join(c, "version", "VERSION.json")
         s, v = json.load(open(sj)), json.load(open(vj))
         s["stage"], s["status"] = 5, "locked"
+        # The fixture itself supplies the re-pin history below. Live re-pins
+        # would turn the preceding disagreement into a valid re-exam.
+        s["history"] = []
         v["state"] = "locked"
         json.dump(s, open(sj, "w")), json.dump(v, open(vj, "w"))
         m = mod_of(data_of(t), "GimmeSomeSlack")
