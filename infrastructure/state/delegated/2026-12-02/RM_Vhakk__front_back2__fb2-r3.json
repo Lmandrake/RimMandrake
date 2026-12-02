@@ -1,0 +1,72 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 46.4,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4050118
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 35.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Vhakk__front_back2",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_SIZE_JUMP']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "8152460bf403"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v5",
+   "sha": "78b1bec5ec52"
+  },
+  "severity": {
+   "tag": "severity@v6",
+   "sha": "6f57c598324b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "652545849f95ed25fcdbdae8705ad9d4fd598cb22757325ce9eb75a203ae8d74",
+  "east.png": "01014a36e19bd2289750cefac1352a72dcad24002351ebb04c3ef6c114bcf0de",
+  "north.png": "b7aa11b8c5b197dee65e5c7b8a0a75318eaee68240fab9ea076cf394f216cfbc",
+  "scale.png": "bf610862493052b26de8d0fbd139b744ee2db5c71a8575b1223df75deeb46cff",
+  "siblings.png": "1bbaefa06358cd85c5455a1ac58afaa719a1e9dcee3c87f335c12e6be31ee61d",
+  "facings.png": "94af5ddb52818098563f148db7f485597c723b5a1c1e967ef00cb9c56d95104d"
+ },
+ "source_sha256": {
+  "south": "652545849f95ed25fcdbdae8705ad9d4fd598cb22757325ce9eb75a203ae8d74",
+  "east": "01014a36e19bd2289750cefac1352a72dcad24002351ebb04c3ef6c114bcf0de",
+  "north": "b7aa11b8c5b197dee65e5c7b8a0a75318eaee68240fab9ea076cf394f216cfbc",
+  "scale": "86a2abf1ff1134220705199f87de2828a0a6cba0c117d49f0a1a8143f3eb207c",
+  "siblings_Kept side view": "01014a36e19bd2289750cefac1352a72dcad24002351ebb04c3ef6c114bcf0de"
+ }
+}

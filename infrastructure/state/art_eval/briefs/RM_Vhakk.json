@@ -1,21 +1,39 @@
 {
- "schema": "rm-art-eval/departures@v1",
+ "schema": "rm-art-eval/departures@v2",
  "subject": "RM_Vhakk",
- "nearest_earth_animal": "anglerfish",
+ "nearest_earth_animal": "crocodile",
  "earth_body_named": false,
  "departures": [
-  "eyes on two short swivelling stalks",
-  "a wide flattened silt-mottled body",
-  "a coarse-furred back and short powerful badger-like digging forelimbs"
+  {
+   "feature": "eyes on two short stalks",
+   "quote": "two short stalks breaking the surface"
+  },
+  {
+   "feature": "wide, flattened body like a bottom-fish",
+   "quote": "Its body is wide and flattened like a bottom-fish"
+  },
+  {
+   "feature": "blunt heavy head instead of a long snout",
+   "quote": "a blunt heavy head"
+  },
+  {
+   "feature": "coarse fur on the back instead of scutes",
+   "quote": "a coarse-furred back"
+  },
+  {
+   "feature": "short, powerful digging forelimbs like a badger's",
+   "quote": "short, powerful digging forelimbs like a badger's"
+  }
  ],
  "body_plan": "walker",
+ "dropped": [],
  "by": [
   "claude-opus-5-5"
  ],
  "prompt_version": {
-  "tag": "departures_brief@v2",
-  "sha": "9cda888a5233"
+  "tag": "departures_brief@v3",
+  "sha": "50b4722465fb"
  },
- "at": "2026-10-26T08:20:00-07:00",
+ "at": "2026-12-02T13:58:32-08:00",
  "source": "description only (no image)"
 }

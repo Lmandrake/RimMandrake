@@ -1,0 +1,42 @@
+[
+ {
+  "id": "arteval_RM_Murrin__front_back2__fb2-r1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Murrin__front_back2",
+  "prompt": "A murrin, a small hand-length freshwater pool fish, drawn as a RimWorld creature sprite in a painterly vanilla RimWorld style, realistic. The body is very deep-keeled and tall: its greatest depth from back to belly is about half of its length from snout to tail. The belly drops steeply into a deep, sharp, V-shaped keel directly below the dorsal fin, then rises again toward a narrow tail stalk. The body is thin from side to side, like a blade. A single tall comb-like dorsal fin stands upright on the middle of the back, made of a row of evenly spaced stiff rays like the teeth of a comb joined by thin membrane. The tail fin and paired fins are small, so the deep keel and the tall comb dominate the silhouette. Calm, gentle, plain pool fish with a clear natural eye. Side view: the full tall profile, with the deep keeled belly and the comb clearly readable. Front view, eyes toward the viewer: a narrow, tall body, the comb rising straight above the head, the underside tapering down to a knife-edged keel. Rear view, seen from behind: the narrow tail stalk and tail fin, the comb rising above the back, the deep keel hanging below. All views show the same fish with the same body depth, comb height and colours. Soft painted edges; value and colour contrast against the ground carry the silhouette. Readable at small size. Transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DEPARTURE_MISSING",
+  "reference": "",
+  "priority": 40,
+  "source_run": "fb2_20261202_a",
+  "drawsize": 0.7,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/RM_Murrin/RM_Murrin"
+ },
+ {
+  "id": "arteval_RM_Vhakk__front_back2__fb2-r2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Vhakk__front_back2",
+  "prompt": "RimWorld creature sprite of a vhakk, a low, broad ambush animal that lies flat in the shallows, painterly vanilla RimWorld style, realistic, transparent background. Body plan: wide, flattened body like a bottom-fish, thickly built through the shoulders; blunt, heavy, broad head with a short muzzle; two short eyestalks rising from the top of the head, each swivelling on its own; coarse shaggy fur across the back; short, powerful digging forelimbs like a badger's with strong claws. Colouring: silt-mottled earthy tones matching a muddy water's edge, with the same face mask and markings as the reference. Soft painted edges; value and colour contrast against the ground carry the silhouette. Keep the palette, proportions, fur texture and features of the reference, and draw every view at the same scale as its side view. South view: a clear front three-quarter facing. The head is turned strongly toward the camera, the broad blunt muzzle points toward the viewer and slightly down and to the right, and the front of the face shows its full width, with the dark mask spread across both sides. Both eyestalks stand side by side, clearly separated, both eyes looking toward the viewer. Both digging forelimbs are planted at the front, one on each side of the face. The wide, flat, furred body extends diagonally behind the head toward the upper left, foreshortened, with the broad shoulders visible on both sides of the head. East view: side view with the head pointing right, the low flattened profile, eyestalks and forelimbs as in the reference. North view: rear view seen from behind, showing the broad furred back, haunches and rear of the body, with the backs of the eyestalks rising above the head.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SOUTH_NOT_FRONT, F_SOUTH_NOT_FRONT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "fb2_20261202_a",
+  "drawsize": 1.85,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Vhakk/RM_Vhakk"
+ }
+]
