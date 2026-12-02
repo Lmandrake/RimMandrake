@@ -1555,3 +1555,9 @@ Outcome: CLEAN
 - result: ALREADY HOLDS
 - sha: none (already satisfied on main; waiting for Archmagi timer to close)
 - machine: MT-515497
+
+## RIMMANDRAKE_SORT_OPEN_TICKETS_AGAINST_CODE_OF_NOW_BEFORE_RESET   2026-12-01 19:53 PST
+- result: LANDED
+- sha: 89b0ec8115c9fad0af99a47b27362efb304c06ca
+- outcome check: holds
+- machine: MT-515497
