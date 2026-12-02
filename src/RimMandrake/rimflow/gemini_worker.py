@@ -1261,15 +1261,15 @@ def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
         # git apply is atomic without --reject or --3way.
         pending.pop("cleanup")
         save_pending(folder, pending)
-        waiting("kept patch no longer applies: " + publish_tail(str(exc)))
-        return None
-    verdict, output = effect_runner(item.effect, repo)
-    if verdict != "holds":
-        reason = "kept patch outcome check %s: %s" % (verdict, publish_tail(output))
-    elif reviewed_bytes_changed(repo, pending):
-        reason = "kept patch applies, but the reviewed code differs on synced main"
+        reason = "kept patch no longer applies: " + publish_tail(str(exc))
     else:
-        reason = held_reason()
+        verdict, output = effect_runner(item.effect, repo)
+        if verdict != "holds":
+            reason = "kept patch outcome check %s: %s" % (verdict, publish_tail(output))
+        elif reviewed_bytes_changed(repo, pending):
+            reason = "kept patch applies, but the reviewed code differs on synced main"
+        else:
+            reason = held_reason()
     if reason:
         clean_publish_attempt(repo, folder, pending)
         waiting(reason)
@@ -1349,7 +1349,7 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
             ticket = pending["record"]["ticket"]
             item = world.items.get(ticket)
             if item is not None and (SC.check(world.items, item, now, starter="gemini") is not None
-                                     or refusal_reason(item, prose_fn(ticket) or "", held_mods)):
+                                     or refusal_reason(item, prose_fn(ticket), held_mods)):
                 item = None
             read_holds = preland_hands_off_reader or (lambda: read_preland_hands_off(repo, ticket_id=ticket))
             result = retry_kept_fix(repo, folder, pending, item, now, pub, eff_fn, read_holds,
