@@ -204,6 +204,9 @@ def setting_restored(s, type_name, field, default):
                    "mod_settings_field(get)").get("value")
     try:
         prior = get()
+        if prior is None and isinstance(default, str):
+            # the bridge returns null or drops "value" for an empty string setting
+            prior = ""
     except Exception:                                            # noqa: BLE001 - unreadable prior: fall back
         prior = None
     want = default if prior is None else prior
@@ -211,7 +214,7 @@ def setting_restored(s, type_name, field, default):
         yield get
     finally:
         s.call("jawa/mod_settings_field", typeName=type_name, action="set", field=field, value=str(want))
-        if str(get()) != str(want):
+        if not setting_equals(get(), want):
             raise AssertionError("setting %s did not restore to %r" % (field, want))
 
 
@@ -229,7 +232,8 @@ def read_settings(s, type_name, expect):
 def setting_equals(got, want):
     """A bridge-read setting equals its shipped default. The game prints a float without a trailing `.0`
     (`1f` reads "1") while a default parsed from source is 1.0: compare numbers as numbers, bools by their
-    lower-case word, the rest as text. A string compare refused every float field (WASTELAND_LIVE_SUITE_FAILS_ACC_BIOMES_1)."""
+    lower-case word, empty strings against bridge null/absent, the rest as text. A string compare refused every
+    float field (WASTELAND_LIVE_SUITE_FAILS_ACC_BIOMES_1)."""
     if isinstance(want, bool) or isinstance(got, bool):
         return str(got).strip().lower() == str(want).strip().lower()
     if isinstance(want, (int, float)):
@@ -237,6 +241,8 @@ def setting_equals(got, want):
             return abs(float(str(got).strip()) - float(want)) <= 1e-6 * max(1.0, abs(float(want)))
         except (TypeError, ValueError):
             return False
+    if got is None and want == "":
+        return True
     return str(got) == str(want)
 
 
