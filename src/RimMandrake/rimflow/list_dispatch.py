@@ -1624,6 +1624,13 @@ def game_work(iid, work, advancing):
         return False, "its home is %s" % home
     if home.startswith("game:"):
         return True, "its home is %s" % home
+    if home.startswith("fix:"):
+        fmod = home.partition(":")[2]
+        if fmod and fmod not in advancing:
+            return True, "its home is %s, not an advancing mod (advancing: %s)" % (
+                home, ", ".join(advancing) or "none")
+        if fmod:
+            return False, "its home is %s (an advancing mod)" % home
     mw = work.get("mod_work")
     if not isinstance(mw, dict) or mw.get("unreadable"):
         raise ValueError("its mod reading could not be made (%s)" % (

@@ -175,6 +175,16 @@ def t_a_single_mod_heading_is_game_work():
         ok(not game, "a title that only mentions a mod stays eligible: %r (read %s: %s)" % (title, game, why))
     (game, why), _ = _game(dict(scene, home={"home": "pipeline:list-dispatch"}))
     ok(not game, "a pipeline home is never game work (read %s: %s)" % (game, why))
+    # Real ticket RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE: home fix:GimmeSomeSlack
+    fix_item = {"id": "RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE",
+                "home": {"home": "fix:GimmeSomeSlack", "group": "passed-correction", "flag": "LOOKS CURRENT"},
+                "kind": "fix", "title": "First use of the mixed-mod rule", "effect": "cmd:true"}
+    (game, why), mw = _game(fix_item)
+    ok(game and "GimmeSomeSlack" in why and mw.get("mod") is None,
+       "fix:GimmeSomeSlack is held while GimmeSomeSlack is not advancing (read %s: %s; mod=%r)"
+       % (game, why, mw.get("mod")))
+    (game, why), _ = _game(fix_item, advancing=("Ignition", "GimmeSomeSlack"))
+    ok(not game, "fix:GimmeSomeSlack passes once GimmeSomeSlack is on the advancing list (read %s: %s)" % (game, why))
 
 
 def t_a_homeless_non_game_ticket_is_not_held_by_intake():

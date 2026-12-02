@@ -49,8 +49,10 @@ Offline simulation: yes. The tests run the real tick (`maturation_dispatch.tick`
 - **a-single-mod-heading-is-game-work.** The ticket lane's game work rule (`list_dispatch.game_work`) reads a ticket
   with no home (or `unplaced`) whose title opens with a single mod's heading (`LeaningScrub (held, locked): ...`, or its
   spaced CamelCase form `Wrecked Machines: ...`, `mod_work.heading_mod`) as that mod's game work, so the game work pause
-  holds it while the mod is not on its advancing list. The heading never makes the ticket the Maturation Pipeline's
-  (`mod_work.of` keeps `mod` None). A title that only mentions a mod stays eligible.
+  holds it while the mod is not on its advancing list. A `fix:<Mod>` home (a patch of a passed mod sorted to the lane,
+  such as `fix:GimmeSomeSlack`) is also that mod's game work while `<Mod>` is not on the advancing list. The heading and
+  `fix:` home never make the ticket the Maturation Pipeline's (`mod_work.of` keeps `mod` None). A title that only
+  mentions a mod stays eligible.
 - **a-homeless-non-game-ticket-is-not-held-by-intake.** Under the standing one-mod rule, the game work pause never
   lifts. `list_dispatch.intake_pause` and `_game_paused` hold a homeless ticket with no check only when `game_work`
   reads it as game work (or unreadable). Homeless pipeline tickets (such as
