@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 
-HOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "warn_skill_unwired.py")
+HOOK = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "warn_skill_unwired.py")
 PASS, FAIL = [], []
 
 
@@ -28,6 +28,13 @@ def run(name, wired, target, tool="Write"):
         elif wired == "dangling":
             os.symlink(os.path.join("..", "..", "skills", "gone"),
                        os.path.join(root, ".claude", "skills", name))
+        elif wired in ("listed", "listed_other"):
+            listed_name = name if wired == "listed" else "some-other-skill"
+            open(os.path.join(root, "skills", "README.md"), "w").write(
+                "# Skills\n\n## Not registered (read by path)\n\n"
+                "| skill | SKILL.md | read it when | undo |\n|---|---|---|---|\n"
+                "| `%s` | `skills/%s/SKILL.md` | by path | `ln -s` |\n" % (listed_name, listed_name)
+            )
         ev = ({"tool_name": tool, "tool_input": {"file_path": target}} if tool != "Bash"
               else {"tool_name": "Bash", "tool_input": {"command": target}})
         p = subprocess.run([sys.executable, HOOK], input=json.dumps(ev),
@@ -56,6 +63,13 @@ CASES = [
     ("ALLOW committing a wired one", 0, "ok",
      "git commit skills/brand-new-skill/SKILL.md -m x", "Bash"),
     ("ALLOW a commit touching no skill", 0, "ok", "git commit src/x.py -m x", "Bash"),
+    # skills/README.md §Not registered (read by path): unwired on purpose, hook stays quiet.
+    ("ALLOW writing a skill listed under Not registered (read by path)", 0, "listed",
+     "skills/brand-new-skill/SKILL.md", "Write"),
+    ("ALLOW committing a skill listed under Not registered (read by path)", 0, "listed",
+     "git commit skills/brand-new-skill/SKILL.md -m x", "Bash"),
+    ("WARN  an unlisted unwired skill when Not registered table exists", 1, "listed_other",
+     "skills/brand-new-skill/SKILL.md", "Write"),
 ]
 
 for label, want, wired, target, tool in CASES:
