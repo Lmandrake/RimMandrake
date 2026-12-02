@@ -56,4 +56,16 @@ check("req 16 is in CHECKS", SG.check_live_writer in SG.CHECKS)
 
 check("an art sheet in the clone serves", SV.off_tree_gate(SV.HERE / "serve_gated.py") == 0)
 check("a copy outside the clone is refused", SV.off_tree_gate(sheet) == 4)
+real_repo = Path(_T) / "real_clone"
+real_repo.mkdir()
+sym_repo = Path(_T) / "sym_clone"
+sym_repo.symlink_to(real_repo)
+in_sym = sym_repo / "a_sheet_2026.html"
+in_sym.write_text(PAGE)
+old_repo = SV.REPO
+SV.REPO = sym_repo
+try:
+    check("an art sheet inside a symlinked clone root serves", SV.off_tree_gate(in_sym) == 0)
+finally:
+    SV.REPO = old_repo
 sys.exit(1 if fails else 0)

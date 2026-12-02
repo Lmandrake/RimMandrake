@@ -219,7 +219,7 @@ def prereview_gate(p: Path) -> int:
 
 def off_tree_gate(p: Path) -> int:
     """0 = an art sheet in this clone; 4 = a copy: its picks would land beside the copy, where enact never looks."""
-    if p.resolve().is_relative_to(REPO):
+    if p.resolve().is_relative_to(Path(REPO).resolve()):
         return 0
     print(f"REFUSED serve_gated: {p} is a copy outside {REPO}. Serve the built sheet in place; a copy's picks reach no "
           f"enact.", file=sys.stderr)

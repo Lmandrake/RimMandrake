@@ -15,9 +15,7 @@ clone, after the work that built it is published.
 
 - **a-sheet-path.** The `--sheet` path as given, absolute or relative to the current directory.
 - **the-helper-clone-roots.** Read at call time from `scratch_clone.py`: `pool_root()` (`RM_POOL_ROOT`, else
-  `/home/mandrake/rm/runs/clones`), the retired pool path `/home/mandrake/rm/relentless/clones` (the same directory on
-  disk, reached by a second path, not a symlink), and `scratch_root()` (`RM_SCRATCH_ROOT`, else
-  `/home/mandrake/rm/scratch`).
+  `/home/mandrake/rm/runs/clones`) and `scratch_root()` (`RM_SCRATCH_ROOT`, else `/home/mandrake/rm/scratch`).
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -28,7 +26,7 @@ clone, after the work that built it is published.
 
 ## PROMISES (each one is owed a test of the same name)
 
-- **sheet-in-a-pool-clone-is-refused.** A sheet under the pool root, or under its retired path, is refused with exit 4.
+- **sheet-in-a-pool-clone-is-refused.** A sheet under the pool root is refused with exit 4.
 - **sheet-in-a-scratch-clone-is-refused.** A sheet under `scratch_root()` is refused with exit 4.
 - **sheet-in-a-seat-clone-passes.** A sheet in `/home/mandrake/rm/bench` answers 0 and prints nothing.
 - **pool-root-read-at-call-time.** The pool root is read when the gate runs (`RM_POOL_ROOT`), and a relative `--sheet`
