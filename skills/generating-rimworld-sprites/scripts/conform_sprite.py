@@ -156,21 +156,28 @@ def main() -> int:
 
     best = (base_x, base_y)
     if not args.no_register:
+        # Maximise mask overlap; break exact ties by staying closest to the
+        # reference bbox centre rather than favouring the (-span, -span) corner.
+        def rank(ox: int, oy: int) -> tuple[int, int]:
+            s = overlap_score(rw, rh, rmask, nw, nh, smask, ox, oy)
+            return s, -((ox - base_x) ** 2 + (oy - base_y) ** 2)
+
         span = int(max(rw, rh) * SEARCH_FRACTION)
-        best_score = -1
+        best_key = rank(base_x, base_y)
         for dy in range(-span, span + 1, COARSE_STRIDE):
             for dx in range(-span, span + 1, COARSE_STRIDE):
-                s = overlap_score(rw, rh, rmask, nw, nh, smask,
-                                  base_x + dx, base_y + dy)
-                if s > best_score:
-                    best_score, best = s, (base_x + dx, base_y + dy)
+                cand = (base_x + dx, base_y + dy)
+                k = rank(*cand)
+                if k > best_key:
+                    best_key, best = k, cand
         # refine by 1px around the coarse winner
         cx, cy = best
         for dy in range(-COARSE_STRIDE, COARSE_STRIDE + 1):
             for dx in range(-COARSE_STRIDE, COARSE_STRIDE + 1):
-                s = overlap_score(rw, rh, rmask, nw, nh, smask, cx + dx, cy + dy)
-                if s > best_score:
-                    best_score, best = s, (cx + dx, cy + dy)
+                cand = (cx + dx, cy + dy)
+                k = rank(*cand)
+                if k > best_key:
+                    best_key, best = k, cand
 
     canvas = bytearray(rw * rh * 4)
     paste_rgba(rw, rh, canvas, nw, nh, spx, best[0], best[1])
