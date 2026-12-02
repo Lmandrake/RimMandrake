@@ -223,8 +223,21 @@ def find_contradictions(extracted):
                 docs2 = {c["provenance"]["doc"] for c in cs2}
                 if not (docs1 - docs2) and not (docs2 - docs1):
                     continue  # same doc(s) only on both sides — not cross-doc drift
-                best1 = max(cs1, key=lambda c: RANK[c["certainty"]])
-                best2 = max(cs2, key=lambda c: RANK[c["certainty"]])
+                by_doc1 = {}
+                for c in cs1:
+                    d = c["provenance"]["doc"]
+                    if d not in by_doc1 or RANK[c["certainty"]] > RANK[by_doc1[d]["certainty"]]:
+                        by_doc1[d] = c
+                by_doc2 = {}
+                for c in cs2:
+                    d = c["provenance"]["doc"]
+                    if d not in by_doc2 or RANK[c["certainty"]] > RANK[by_doc2[d]["certainty"]]:
+                        by_doc2[d] = c
+                best1, best2 = max(
+                    ((c1, c2) for d1, c1 in by_doc1.items() for d2, c2 in by_doc2.items() if d1 != d2),
+                    key=lambda pair: (max(RANK[pair[0]["certainty"]], RANK[pair[1]["certainty"]]),
+                                      min(RANK[pair[0]["certainty"]], RANK[pair[1]["certainty"]])),
+                )
                 r1, r2 = RANK[best1["certainty"]], RANK[best2["certainty"]]
                 if r1 == 3 or r2 == 3:
                     severity = "BEDROCK_VIOLATION"
@@ -343,7 +356,9 @@ def save_baseline(path, extracted):
             "hash": h,
             "ruled_triples": sorted(ruled_triples(claims), key=_triple_key),
         }
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump({"docs": docs}, fh, indent=1, ensure_ascii=False)
