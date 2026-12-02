@@ -1778,3 +1778,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: no outcome check on marked ticket
 - machine: MT-515497
+
+## RIMMANDRAKE_STOP_ACCOUNT_PLAN_DOUBLE_SWITCH_FIVE_SEQUENCES_SIM_FOUND   2026-12-02 13:01 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
