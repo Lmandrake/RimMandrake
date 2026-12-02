@@ -274,6 +274,10 @@ S1 = _Sky({(41, 41): "RoofRockThick", (35, 45): "RoofRockThin"}, {})
 _v = V.assert_open_sky(S1, _site)
 ok(_v["ok"] is False and (41, 41, "RoofRockThick") in _v["roofCells"] and (35, 45, "RoofRockThin") in _v["roofCells"],
    "assert_open_sky: a planted thick roof in the site and a thin one in the 6-cell margin are refused by cell (%s)" % _v["why"])
+S1r = _Sky({}, {(44, 44): "Granite", (35, 45): "CollapsedRocks"})
+_vr = V.assert_open_sky(S1r, _site)
+ok(_vr["ok"] is False and (44, 44, "Granite") in _vr["rockCells"] and (35, 45, "CollapsedRocks") in _vr["rockCells"],
+   "assert_open_sky: mineable rock in the site and rubble in the 6-cell margin are refused by cell (%s)" % _vr["why"])
 S2 = _Sky({}, {})
 ok(V.assert_open_sky(S2, _site)["ok"] is True, "assert_open_sky: an open-sky, rock-free site is accepted")
 S3 = _Sky({(c, d): "RoofRockThick" for c in range(25, 66) for d in range(25, 66)},
