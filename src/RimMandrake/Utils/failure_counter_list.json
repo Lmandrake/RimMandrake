@@ -241,6 +241,10 @@
    "n": 1,
    "why": "length of a text"
   },
+  "src/RimMandrake/rimflow/outside_review_lander.py::tick::for attempt in range(2)": {
+   "n": 1,
+   "why": "re-plans once when origin/main moves while leveling the review plan; on a second move tick returns COULD_NOT_LOOK without charging any review branch or trial, and the next tick runs again"
+  },
   "src/RimMandrake/rimflow/refusal_contract.py::submit::n_refused >= most": {
    "n": 1,
    "why": "well-formed refusal verdicts of a judge; a dead or malformed round is not submitted (ad019a7e19)"
