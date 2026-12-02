@@ -3710,9 +3710,10 @@ def _start(q: "Queue", control: dict, *extra: str, **env_extra):
     env = dict(os.environ, ARTPIPE_LEGIBILITY_THRESHOLDS="", ARTPIPE_MOCK_CONTROL=str(q.root / "control.json"),
                ARTPIPE_HOUSEKEEPING_S="0.5", ARTPIPE_PREFLIGHT_RECHECK_S="0.5", **env_extra)
     log = q.root / "daemon.out"
-    fh = open(log, "w")
-    return subprocess.Popen(q.daemon_args("--workers", "1", *extra), stdout=fh, stderr=subprocess.STDOUT, text=True,
-                            env=env), log
+    with open(log, "w") as fh:
+        proc = subprocess.Popen(q.daemon_args("--workers", "1", *extra), stdout=fh, stderr=subprocess.STDOUT,
+                                text=True, env=env)
+    return proc, log
 
 
 def _until(cond, s=25.0) -> bool:
@@ -3740,7 +3741,10 @@ def test_could_not_start_spends_no_attempt():
             ok(f"{behavior}: the job is back in pending/", (q.pending / "held.json").is_file(), proc.stdout + proc.stderr)
             ok(f"{behavior}: nothing in failed/ or done/", not any(q.failed.iterdir()) and not any(q.done.iterdir()))
             ok(f"{behavior}: the channel is off, by name", "codex channel disabled" in proc.stdout, proc.stdout)
-            ok(f"{behavior}: one launch, no retry", len(list(q.root.rglob("held.png.invocations"))) <= 1)
+            counter = q.artsrc / "held" / ".held.invocations"
+            ok(f"{behavior}: one launch, no retry",
+               counter.is_file() and counter.read_text().strip() == "1",
+               counter.read_text() if counter.is_file() else "no counter file")
 
 
 def test_bad_input_fails_the_job_not_the_channel():
@@ -3788,9 +3792,12 @@ def test_channel_comes_back_without_a_restart():
             ok("re-enable: the waiting job renders in the same process",
                _until(lambda: (q.done / "waitcodex.json").is_file()) and proc.poll() is None
                and "codex channel re-enabled" in log.read_text(), log.read_text())
-            time.sleep(0.5)
+            def _clear_inflight():
+                cur = [json.loads(f.read_text()) for f in q.status_dir.glob("artpiped_*.json")]
+                return bool(cur) and all(not (x.get("in_flight") or []) for x in cur)
+            cleared = _until(_clear_inflight, s=5.0)
             snaps = [json.loads(f.read_text()) for f in q.status_dir.glob("artpiped_*.json")]
-            ok("re-enable: no phantom in-flight job", snaps and all(not (x.get("in_flight") or []) for x in snaps), snaps)
+            ok("re-enable: no phantom in-flight job", cleared, snaps)
         finally:
             _stop(proc)
 
@@ -4137,7 +4144,10 @@ def main() -> int:
     # not art. The legibility test opts back in around its own calls.
     os.environ.setdefault("ARTPIPE_LEGIBILITY_THRESHOLDS", "")
     # fill_queue pins every reference into the art store: fixtures go to a throwaway store, never the real one
-    os.environ["ARTSTORE"] = tempfile.mkdtemp(prefix="selftest_artstore_")
+    import atexit
+    artstore_tmp = tempfile.mkdtemp(prefix="selftest_artstore_")
+    atexit.register(shutil.rmtree, artstore_tmp, True)
+    os.environ["ARTSTORE"] = artstore_tmp
     for fn in (
         test_crash_reconciliation,
         test_orphan_wedge_housekeeping,
