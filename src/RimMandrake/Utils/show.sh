@@ -23,7 +23,7 @@
 
 set -uo pipefail
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 
 usage() {
     echo "usage: $0 <path> [path...]" >&2
@@ -63,8 +63,9 @@ to_wsl() {
             if command -v wslpath >/dev/null 2>&1; then
                 wslpath -u "$p" 2>/dev/null && return
             fi
-            local drive=${p:0:1}
-            printf '/mnt/%s/%s' "${drive,,}" "$(printf '%s' "${p:3}" | tr '\\' '/')"
+            local drive
+            drive=$(printf '%s' "${p:0:1}" | tr '[:upper:]' '[:lower:]')
+            printf '/mnt/%s/%s' "$drive" "$(printf '%s' "${p:3}" | tr '\\' '/')"
             return ;;
     esac
     printf '%s/%s' "$REPO_ROOT" "$p"             # repo-relative
@@ -78,8 +79,9 @@ to_win() {
     fi
     # /mnt/d/a/b -> D:\a\b
     if [[ $p =~ ^/mnt/([A-Za-z])(/.*)?$ ]]; then
-        local drive=${BASH_REMATCH[1]} rest=${BASH_REMATCH[2]:-/}
-        printf '%s:%s' "${drive^^}" "$(printf '%s' "$rest" | tr '/' '\\')"
+        local drive rest=${BASH_REMATCH[2]:-/}
+        drive=$(printf '%s' "${BASH_REMATCH[1]}" | tr '[:lower:]' '[:upper:]')
+        printf '%s:%s' "$drive" "$(printf '%s' "$rest" | tr '/' '\\')"
         return
     fi
     echo "$0: not reachable from Windows: $p" >&2
