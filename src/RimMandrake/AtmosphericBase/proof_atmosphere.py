@@ -272,8 +272,10 @@ def m_dark(R, mass):
     s = R["samples"]
     if _span(s) < mass - 1e-6:
         return _r(UNM, HARNESS, "series shorter than one mass period")
-    bad = []
     ids = [fx[0] for fx in s[0]["fx"]]
+    if not ids:
+        return _r(UNM, HARNESS, "no fixture sampled")
+    bad = []
     for i in ids:
         ser = [(x["t"], next(_rgb(fx) for fx in x["fx"] if fx[0] == i)) for x in s]
         t = ser[0][0]
@@ -289,12 +291,17 @@ def m_dark(R, mass):
 
 
 def m_white(results):
-    bad = []
+    bad, seen = [], 0
     for R in results:
         for s in R["samples"]:
             for fx in s["fx"]:
-                if fx[5] not in ("N", "S") and _is_white(_rgb(fx)):
+                if fx[5] in ("N", "S"):
+                    continue
+                seen += 1
+                if _is_white(_rgb(fx)):
                     bad.append((R.get("scenario"), round(s["t"], 2), fx[0], _rgb(fx)))
+    if seen == 0:
+        return _r(UNM, HARNESS, "no non-Narrator driven sample")
     if bad:
         return _r(FAIL, MOD, "%d non-Narrator samples read white, e.g. %s" % (len(bad), bad[:3]))
     return _r(PASS, MOD, "no non-Narrator sample lies within %d of the Narrator's white" % RESERVED_WHITE_DISTANCE)
@@ -304,8 +311,11 @@ def m_light_show(R):
     s = R["samples"]
     if _span(s) < 60.0 or _dt(s) > LIGHT_SHOW_MIN_GAP / 2.0 + 1e-6:
         return _r(UNM, HARNESS, "need >= 60 s at dt <= 1 s to judge a light show")
+    ids = [fx[0] for fx in s[0]["fx"]]
+    if not ids:
+        return _r(UNM, HARNESS, "no fixture sampled")
     worst_rate, worst_gap = 0.0, float("inf")
-    for i in [fx[0] for fx in s[0]["fx"]]:
+    for i in ids:
         ts, prev = [], None
         for x in s:
             c = next(_rgb(fx) for fx in x["fx"] if fx[0] == i)
@@ -952,11 +962,13 @@ def judge_nine_disk(nine_xml, about_xml):
     AtmosphericBase, the tier loads after it, and no reading sits in the reserved white."""
     if not nine_xml:
         return _r(FAIL, MOD, "RUT_NineSignatures.xml not found in UtinniPatches")
-    opens = re.findall(r"<(RimMandrake\.\w+\.)?(RM_SignatureDef|RM_AtmosphericSchemeDef)\b([^>]*)>", nine_xml)
+    clean_nine = re.sub(r"<!--.*?-->", "", nine_xml, flags=re.S)
+    clean_about = re.sub(r"<!--.*?-->", "", about_xml or "", flags=re.S)
+    opens = re.findall(r"<(RimMandrake\.\w+\.)?(RM_SignatureDef|RM_AtmosphericSchemeDef)\b([^>]*)>", clean_nine)
     sigs = sum(1 for o in opens if o[1] == "RM_SignatureDef")
     schemes = sum(1 for o in opens if o[1] == "RM_AtmosphericSchemeDef")
     bare = sum(1 for o in opens if 'MayRequire="mandrake.rm.atmosphericbase"' not in o[2])
-    la = re.search(r"<loadAfter>([\s\S]*?)</loadAfter>", about_xml or "")
+    la = re.search(r"<loadAfter>([\s\S]*?)</loadAfter>", clean_about)
     after = bool(la and re.search(r"<li>\s*mandrake\.rm\.atmosphericbase\s*</li>", la.group(1), re.I))
     wst, _c, wdet = judge_reserved_white({"RUT_NineSignatures.xml": nine_xml})
     bad = []
@@ -1440,8 +1452,14 @@ def reload_row(I, rows, pick, with_reload):
     if held is None:
         add(rows, "R1.save_reload_release", UNM, HARNESS, "fixture %s never reappeared after the reload" % fid)
         return
+    errs0 = getattr(I, "hook_errors", 0)
     I.release(fid)
     after = I.showing(fid)
+    if getattr(I, "hook_errors", 0) > errs0:
+        add(rows, "R1.save_reload_release", UNM, HARNESS,
+            "%d hook call(s) failed after reload: cannot verify release (a missing reading is not a PASS)" % (
+                I.hook_errors - errs0))
+        return
     good = held and after is None
     add(rows, "R1.save_reload_release", PASS if good else FAIL, MOD,
         "after reload the claim %s; after Release it shows %r" % ("survived" if held else "was LOST", after))
@@ -1617,6 +1635,7 @@ class Stub(object):
         self.taken, self.saved = set(), None
         self.fixture, self.settings = fixture, {}
         self.dirty = False
+        self.hook_errors = 0
         self.cnt = {"violations": 0, "skippedUnlit": 0}
 
     # the model
@@ -1781,6 +1800,9 @@ class Stub(object):
             self.ticks += int(60 * s)
 
     def showing(self, fid):
+        if self.v == "reload_hook_error" and self.saved:
+            self.hook_errors += 1
+            return None
         return ("RM_Scheme_Lamplight:%d" % self.mood_idx(fid, self.now + 1000.0)) if fid in self.taken else None
 
     def take(self, fid):
@@ -1790,6 +1812,9 @@ class Stub(object):
         return False
 
     def release(self, fid):
+        if self.v == "reload_hook_error" and self.saved:
+            self.hook_errors += 1
+            return
         self.taken.discard(fid)
 
     def is_taken(self, fid):
@@ -1799,6 +1824,7 @@ class Stub(object):
         return None if self.v == "never_back" else (fid in self.taken)
 
     def save_reload(self, name):
+        self.saved = name
         if self.v == "claim_lost":
             self.taken.clear()
         return True, None
@@ -1838,6 +1864,7 @@ EXPECT = {   # variant -> {row: (status, class)} that variant MUST produce
     "dark_lamp": {"R2.left_as_found": (FAIL, MOD), "L9.unlit_untouched": (PASS, MOD)},
     "claim_lost": {"R1.save_reload_release": (FAIL, MOD)},
     "never_back": {"R1.save_reload_release": (UNM, HARNESS)},
+    "reload_hook_error": {"R1.save_reload_release": (UNM, HARNESS)},
 }
 
 
@@ -2032,10 +2059,14 @@ def metric_controls():
     nx = open(os.path.join(ut, "Defs", "AtmosphericBase", "RUT_NineSignatures.xml"), encoding="utf-8").read()
     ab = open(os.path.join(ut, "About", "About.xml"), encoding="utf-8").read()
     out.append(("judge_nine_disk real files", judge_nine_disk(nx, ab)[0], PASS))
+    out.append(("judge_nine_disk ignores XML comments", judge_nine_disk(nx + "\n<!-- <RM_SignatureDef></RM_SignatureDef> -->", ab)[0], PASS))
     out.append(("judge_nine_disk one MayRequire lost", judge_nine_disk(nx.replace(' MayRequire="mandrake.rm.atmosphericbase"', "", 1), ab)[0], FAIL))
     out.append(("judge_nine_disk white in a palette", judge_nine_disk(nx.replace("<li>(200,148,40,0)</li>", "<li>(250,250,250,0)</li>", 1), ab)[0], FAIL))
     out.append(("judge_nine_disk no loadAfter", judge_nine_disk(nx, ab.replace("<li>mandrake.rm.atmosphericbase</li>", ""))[0], FAIL))
     out.append(("judge_nine_disk file missing", judge_nine_disk("", ab)[0], FAIL))
+    out.append(("m_white no driven sample", m_white([{"samples": [{"t": 0.0, "fx": [[1, 214, 148, 94, -1, "S", -1]]}]}])[0], UNM))
+    out.append(("m_dark no fixtures", m_dark({"samples": [{"t": 0.0, "fx": []}, {"t": 120.0, "fx": []}]}, 120.0)[0], UNM))
+    out.append(("m_light_show no fixtures", m_light_show({"samples": [{"t": float(k), "fx": []} for k in range(61)]})[0], UNM))
     out.append(("judge_defaults Full by default", judge_defaults(read_defaults(cs.replace("0.2f", "0.04f") + " public int patternIntensity = 1;", xml, 'DefaultSchemeDefName = "A"'))[0], FAIL))
     out.append(("judge_drawn_layer not built", judge_drawn_layer("public const bool DrawnLayerBuilt = false;")[0], UNM))
     out.append(("judge_drawn_layer blind", judge_drawn_layer("")[0], UNM))
@@ -2119,7 +2150,7 @@ def main():
             print("wrote %s" % write_out(a.out, "selftest", report))
         return rc
     rows = []
-    klog, kwhy = a.kernel_log, "given with --kernel-log"
+    klog, kwhy = a.kernel_log, ("given with --kernel-log" if a.kernel_log else "")
     if klog and not os.path.exists(klog):
         print("--kernel-log %s does not exist" % klog)
         return 2
