@@ -7,6 +7,9 @@ repo. S1-S4 of the item's verify section; S6 holds every way to done to the same
     python3 src/RimMandrake/rimflow/selftest_close_gate.py [--au4]
 """
 import json, os, shutil, subprocess, sys, tempfile
+from types import SimpleNamespace
+from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLI = os.path.join(HERE, "cli.py")
@@ -495,10 +498,45 @@ def s6_every_way_to_done(a, b, led):
         model.read = keep
 
 
+def t_close_infers_and_checks_the_changed_live_promise():
+    import cli as C
+    import live_line
+    timer = "src/RimMandrake/Utils/systemd/rm-probe.timer"
+    hook = ".claude/hooks/run_end_wake.py"
+    args = SimpleNamespace(id="RIMMANDRAKE_TEST_INFER_LIVE_PROMISE", live=None)
+
+    def result(path, content):
+        with patch.object(C, "_sha_paths", return_value=[path]), patch.object(C, "_sha_time", return_value=123), \
+                patch.object(C, "_live_source", return_value=content, create=True), \
+                patch.object(live_line, "check_where_run", return_value=None) as verify:
+            try:
+                got = C._live_gate("close", args, None, "abc123")
+            except SystemExit:
+                return "", None
+            return got, verify.call_args
+
+    got, called = result(timer, "[Timer]\nOnUnitActiveSec=15min\n")
+    check(got == "unit=rm-probe.timer max_age=2700s" and called and called.kwargs["not_before"] == 123,
+          "close fills the timer promise from its cadence and checks it at the fix")
+    got, called = result(hook, "")
+    check(got == "hook=run_end_wake.py" and called is not None, "close fills and checks a hook promise")
+    with tempfile.TemporaryDirectory() as baseline:
+        Path(baseline, "live_baseline.txt").write_text(
+            "  # unit=rm-probe.timer max_age=12h\nunit=rm-probe.timer max_age=2h # upper bound\n",
+            encoding="utf-8")
+        with patch.object(C, "_HERE", baseline):
+            got, _ = result(timer, "[Timer]\nOnUnitActiveSec=15min\n")
+    check(got == "unit=rm-probe.timer max_age=2h", "close reads a baseline line with comments")
+    args.live = "unit=rm-probe.timer max_age=1h"
+    got, _ = result(timer, "[Timer]\nOnUnitActiveSec=15min\n")
+    check(got == args.live, "an explicit promise keeps its own cadence")
+
+
 def main():
     if "--au4" in sys.argv:
         return subprocess.call([sys.executable, os.path.join(HERE, "close_audit.py")])
     try:
+        t_close_infers_and_checks_the_changed_live_promise()
         new_c, old_c = commits()
         led = ledger_only()
         s1(old_c, new_c, led)

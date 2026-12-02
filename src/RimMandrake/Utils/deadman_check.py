@@ -497,33 +497,75 @@ def known_ids():
     return set(read_items())
 
 
+def deployed_fix(sha, line):
+    """The dispatch checkout runs the watches. Read the explicit host when the promise names one."""
+    import live_line
+    try:
+        host = live_line.parse(line).get("host")
+        runner = live_line._via(host, subprocess.run)
+        repo = str(HERE.parents[2]) if runner is subprocess.run else "/home/mandrake/rm/dispatch"
+        return runner(["git", "-C", repo, "merge-base", "--is-ancestor", sha, "HEAD"],
+                      capture_output=True, timeout=60, stdin=subprocess.DEVNULL).returncode == 0
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
+def _confirmed_failures(rows, items, previous):
+    """Keep a failure streak only for an unchanged promise on a deployed fix."""
+    eligible, streaks, pending = [], {}, []
+    for row in rows:
+        iid = row["item"]
+        it = items.get(iid)
+        sha = None
+        if row["line"] and it is not None:
+            sha = getattr(it, "built_sha", None)
+            if it.state == "done":
+                sha = getattr(it, "closed_sha", None) or sha
+        if not row["why"] or not sha or getattr(it, "live_broken", None):
+            eligible.append(row)
+            continue
+        if deployed_fix(sha, row["line"]):
+            key = [sha, row["line"]]
+            streaks[iid] = key
+            if previous.get(iid) == key:
+                eligible.append(row)
+                continue
+        pending.append(iid)
+    return eligible, streaks, pending
+
+
 def sweep(now, filer, items, baseline, arms, checker=real_check, sees=True, pusher=None, retired=()):
     """One pass: recheck every promise, reopen what died, put back what recovered. The ledger is the state, so a pass
     that could not file simply tries again. filer(todo, conf) -> {item: None|error}; None files nothing. pusher (see
     phone): a dead arm or a broken timer also rings the owner's phone, whatever the filer did. -> the report."""
+    prior = _json(sweep_file()) or {}
     if not sees:
         report = {"t": now, "line": "promises unread: this pass could not see systemd", "blind": True, "broken": [],
-                  "unpublished": (_json(sweep_file()) or {}).get("unpublished")}
+                  "unpublished": prior.get("unpublished")}
         OW_atomic(sweep_file(), report)
         return report
     rows = [dict(p, why=checker(p["line"])) for p in promises(items, baseline, retired)]
     excused_n = sum(r["why"] == EXCUSED for r in rows)
     rows = [r for r in rows if r["why"] != EXCUSED]
     rows += [{"item": arm_id(arm, items), "line": None, "why": why} for arm, why in sorted(arms.items())]
+    observed = rows
+    rows, streaks, pending = _confirmed_failures(observed, items, prior.get("failure_streaks") or {})
     todo = []
-    shared = hosts_of(rows, items)
+    shared = hosts_of(observed, items)
     # One outage files ONE ticket, its host's (RIMMANDRAKE_KEY_AUTO_FILERS_ONE_FAULT_ONE_TICKET): a host no row already
     # reads broken is filed broken, its reading naming every member; a member files, reopens and raises nothing of its
     # own. Hosts go FIRST, since the MAX_PER_PASS cut below keeps the head of the list. A host that holds no member
     # this pass is put back (its cause cleared, or one member is left, which then files its own). The report still
     # counts the real promises only.
-    hosts = sorted(set(shared.values()) - {r["item"] for r in rows if r["why"]})
+    hosts = sorted(set(shared.values()) - {r["item"] for r in observed if r["why"]})
     host_rows = []
     for h in hosts:
-        members = [r for r in rows if shared.get(r["item"]) == h]
+        members = [r for r in observed if shared.get(r["item"]) == h]
+        if any(r["item"] in pending for r in members):
+            continue
         host_rows.append(dict(members[0], item=h, why="%s%d promises: %s (%s)" % (
             SHARED_MARK, len(members), members[0]["why"], ", ".join(r["item"] for r in members))))
-    seen = {r["item"] for r in rows} | set(hosts)
+    seen = {r["item"] for r in observed} | set(hosts)
     host_rows += [{"item": iid, "line": None, "why": None} for iid, it in sorted(items.items())
                   if iid not in seen and it.state not in RETIRED
                   and str(getattr(it, "live_broken", None) or "").startswith(SHARED_MARK)]
@@ -542,7 +584,6 @@ def sweep(now, filer, items, baseline, arms, checker=real_check, sees=True, push
     held = todo[MAX_PER_PASS:]        # a mass outage files over several passes, never a wall of commits in one
     todo = todo[:MAX_PER_PASS]
     errors = {}
-    prior = _json(sweep_file()) or {}
     if todo or prior.get("unpublished"):     # a reading that stayed local is pushed by the next pass, not forgotten
         if filer:
             import ops_watch as OW
@@ -557,13 +598,15 @@ def sweep(now, filer, items, baseline, arms, checker=real_check, sees=True, push
     repeats = {r["item"]: getattr(items.get(r["item"]), "live_repeats", 0) for r in rows}
     just = {t["item"] for t in todo if t["result"] == "broken" and not errors.get(t["item"])}
     fold = sorted(i for i, n in repeats.items() if n + (i in just) >= FOLD_AT)
-    report = {"t": now, "promises": len(rows) + excused_n, "kept": len(rows) - len(broken), "excused": excused_n,
+    report = {"t": now, "promises": len(rows) + excused_n + len(pending),
+              "failure_streaks": streaks, "pending": pending, "kept": len(rows) - len(broken), "excused": excused_n,
               "broken": [{"item": r["item"], "why": r["why"]} for r in broken], "fold": fold,
               "held": len(held), "errors": {k: v for k, v in errors.items() if v and not k.startswith("_")},
               "unpublished": unpushed(errors, prior), "raise_failed": errors.get("_raise") or {},
-              "line": "%d promises, %d kept, %d broken%s%s" % (
-                  len(rows) + excused_n, len(rows) - len(broken), len(broken),
-                  ", %d paused" % excused_n if excused_n else "", ", %d need a fold" % len(fold) if fold else "")}
+              "line": "%d promises, %d kept, %d broken%s%s%s" % (
+                  len(rows) + excused_n + len(pending), len(rows) - len(broken), len(broken),
+                  ", %d paused" % excused_n if excused_n else "", ", %d need a fold" % len(fold) if fold else "",
+                  ", %d awaiting confirmation on the fix" % len(pending) if pending else "")}
     if pusher:
         report["phone"] = phone(rows, pusher)
     OW_atomic(sweep_file(), report)

@@ -58,6 +58,7 @@ import calendar
 import datetime
 import json
 import os
+from pathlib import Path
 import re
 import shlex
 import subprocess
@@ -3004,9 +3005,62 @@ def _sha_paths(sha):
 
 
 def _sha_time(sha):
-    r = subprocess.run(["git", "show", "-s", "--format=%ct", sha], cwd=_HERE, capture_output=True, text=True,
+    r = subprocess.run(["git", "show", "-s", "--format=%ct", sha], cwd=os.environ.get("RIMFLOW_GIT_CWD") or _HERE,
+                       capture_output=True, text=True,
                        timeout=60, stdin=subprocess.DEVNULL)
     return int(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip().isdigit() else 0
+
+
+def _live_source(sha, path):
+    import list_effect
+    result = list_effect._git(os.environ.get("RIMFLOW_GIT_CWD") or model.ROOT, "show", sha + ":" + path)
+    return result.value if result.ok else None
+
+
+def _infer_live(changes):
+    """Infer one promise that covers the changed operational paths."""
+    if not changes:
+        return None
+    timers = [(path, sha) for path, sha in changes if path.endswith(".timer")]
+    paths = [path for path, _ in changes]
+    if len(timers) == 1:
+        path, sha = timers[0]
+        if any(other not in (path, path.removesuffix(".timer") + ".service") for other in paths):
+            return None
+        source = _live_source(sha, path)
+        if source is None:
+            return None
+        sources = [source]
+        for other, commit in changes:
+            if other != path:
+                sibling = _live_source(commit, other)
+                if sibling is None:
+                    return None
+                sources.append(sibling)
+        declared = {line.strip() for text in sources for line in re.findall(r"^#\s*Live:[ \t]*(.+)$", text, re.M)}
+        if declared:
+            return next(iter(declared)) if len(declared) == 1 else None
+        unit = os.path.basename(path)
+        import deadman_check
+        try:
+            baseline = deadman_check.load_baseline(Path(_HERE, "live_baseline.txt"))
+        except (OSError, ValueError):
+            baseline = []
+        known = [line for line in baseline if deadman_check.subject(line) == "unit=" + unit]
+        if known:
+            return known[0] if len(known) == 1 else None
+        periods = re.findall(r"^OnUnit(?:In)?ActiveSec\s*=\s*(.*?)\s*$", source, re.M)
+        if len(periods) == 1 and not re.search(r"^OnCalendar\s*=", source, re.M):
+            period = re.fullmatch(r"([1-9][0-9]*)\s*(s|sec|min|h|d|w)?", periods[0])
+            if period:
+                # Use the same three-period allowance as the deadman baseline.
+                seconds = {"s": 1, "sec": 1, "min": 60, "h": 3600, "d": 86400, "w": 604800}
+                return "unit=%s max_age=%ds" % (unit, 3 * int(period[1]) * seconds[period[2] or "s"])
+    elif len(changes) == 1:
+        path, sha = changes[0]
+        if path.startswith(".claude/hooks/") and path.endswith((".py", ".sh")) and _live_source(sha, path) is not None:
+            return "hook=" + os.path.basename(path)
+    return None
 
 
 def _live_gate(verb, args, it, sha):
@@ -3022,15 +3076,20 @@ def _live_gate(verb, args, it, sha):
         return None
     if not line and alarm and not touched and paths and live_line.prose_only(paths):
         line = live_line.DESIGN_ONLY_LINE       # design prose only: nothing runs, recorded as such
+    if not line and sha:
+        line = _infer_live([(path, sha) for path in touched])
+    sha_flag = "--sha %s" % shlex.quote(sha) if sha else "--no-code '<evidence>'"
     if not line:
         die("%s: %s needs a live line: %s.\n\nSay what must stay alive, and rimflow checks it now:\n"
             "    --live \"unit=rm-foo.timer reading=<path> max_age=6h\"\n    --live \"hook=block_foo.py\"\n"
-            "    --live \"once: <why this is a real one-off>\"\nNothing changed: the item is as it was."
-            % (verb, args.id, ("%s touches %s" % (sha, touched[0])) if touched else "it is an Operations alarm"))
+            "    --live \"once: <why this is a real one-off>\"\nThis run can retry with `rimflow %s %s %s --live <line>`."
+            "\nNothing changed: the item is as it was."
+            % (verb, args.id, ("%s touches %s" % (sha, touched[0])) if touched else "it is an Operations alarm",
+               verb, args.id, sha_flag))
     why = live_line.check_where_run(line, not_before=_sha_time(sha) if sha else 0)
     if why:
-        die("%s: %s: the live line does not hold: %s\nThe promise is checked, not recorded on trust. Fix what it "
-            "names, then run this again. Nothing changed." % (verb, args.id, why))
+        die("%s: %s: the live line does not hold: %s\nWhen it holds, this run retries with `rimflow %s %s %s --live %s`."
+            "\nNothing changed." % (verb, args.id, why, verb, args.id, sha_flag, shlex.quote(line)))
     if paths is not None and not line.startswith("once:") \
             and all(p.startswith("infrastructure/state/ledger/") for p in paths):
         die("%s: %s changes only the ledger, so it cannot be what keeps %r alive. Name the commit that did the "
@@ -3057,11 +3116,11 @@ def _check_close_live(args, it, evs, seat):
 
     line = line or declared
     candidates = [line] if line else []
-    seen = set()
+    latest = {}
     for path, sha, _, status in changes if not line else ():
-        if path in seen:
+        if path in latest:
             continue
-        seen.add(path)
+        latest[path] = sha, status
         if status == "D" or not path.endswith((".service", ".timer")):
             continue
         unit = LE._git(root, "show", sha + ":" + path)
@@ -3069,6 +3128,10 @@ def _check_close_live(args, it, evs, seat):
             print("close: could not look at %s's %s: %s" % (it.id, path, unit.cause))
             return None, LE.LIVE_BLIND
         candidates.extend(m.strip() for m in re.findall(r"^#\s*Live:[ \t]*(.+)$", unit.value, re.M))
+    if not candidates and latest and all(status != "D" for _, status in latest.values()):
+        inferred = _infer_live([(path, sha) for path, (sha, _) in latest.items()])
+        if inferred:
+            candidates.append(inferred)
     since = max((at for _, _, at, _ in changes), default=0)
     why = "no live line was declared"
     for line in candidates:

@@ -9,6 +9,7 @@ import re
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
@@ -525,6 +526,66 @@ def exit_names_its_cause():
           ["sweep: 1 promises, 1 kept, 0 broken"], "a clean sweep prints its one line")
 
 
+def t_reopen_needs_two_failures_on_the_same_deployed_fix():
+    DM.sweep_file().unlink(missing_ok=True)
+    it = It(live=DEAD)
+    it.closed_sha = "a" * 40
+    calls = []
+
+    def filer(todo, _conf):
+        calls.extend(todo)
+        return {}
+
+    deployed = {it.closed_sha}
+
+    def run(n, why="it died", sees=True):
+        with patch.object(DM, "deployed_fix", side_effect=lambda sha, line: sha in deployed, create=True):
+            return DM.sweep(NOW + n, filer, {"FIX": it}, [], {}, lambda line: why, sees=sees)
+
+    try:
+        run(1)
+        check(not calls, "first failure keeps the fix closed")
+        run(2, None)
+        run(3)
+        check(not calls, "recovery clears the failure streak")
+        run(4, sees=False)
+        run(5)
+        check(not calls, "a blind sweep clears the failure streak")
+        it.state = "built"
+        it.built_sha = "b" * 40
+        run(6)
+        run(7)
+        check(not calls, "the old close cannot certify the new build is deployed")
+        deployed.add(it.built_sha)
+        run(8)
+        check(not calls, "a new deployed fix starts a new streak")
+        run(9)
+        check([c["item"] for c in calls] == ["FIX"], "the second consecutive deployed failure reopens the same ticket")
+    finally:
+        DM.sweep_file().unlink(missing_ok=True)
+
+
+def t_pending_members_do_not_clear_a_shared_outage():
+    DM.sweep_file().unlink(missing_ok=True)
+    items = {"FIX_A": It(live=DEAD), "FIX_B": It(live=DEAD),
+             "LIVE_RESTORE_RM_DEAD": It(state="ready", live_broken=DM.SHARED_MARK + "it died", live_repeats=1)}
+    items["FIX_A"].closed_sha, items["FIX_B"].closed_sha = "a" * 40, "b" * 40
+    calls = []
+
+    def filer(todo, _conf):
+        calls.extend(todo)
+        return {}
+
+    with patch.object(DM, "deployed_fix", return_value=True):
+        DM.sweep(NOW, filer, items, [], {}, lambda line: "it died", sees=False)
+        DM.sweep(NOW + 1, filer, items, [], {}, lambda line: "it died")
+        check(not calls, "a shared host stays open while its members are still failing")
+        DM.sweep(NOW + 2, filer, items, [], {}, lambda line: None)
+        check([(row["item"], row["result"]) for row in calls] == [("LIVE_RESTORE_RM_DEAD", "kept")],
+              "recovery of the shared members clears the host")
+    DM.sweep_file().unlink(missing_ok=True)
+
+
 def main():
     j = DM.judge({"ops_watch": NOW - 600, "dispatcher": NOW - 60}, NOW)
     check(j == {"ops_watch": None, "dispatcher": None}, "fresh stamps: both alive")
@@ -586,7 +647,8 @@ def main():
     for t in (t_one_cause_files_one_ticket, t_a_repeat_reopens_the_same_ticket, t_two_causes_stay_two_tickets,
               t_a_lone_fault_keeps_its_own_ticket, t_members_file_no_ticket_of_their_own,
               t_the_cause_ticket_is_put_back_when_the_cause_clears, t_a_retired_cause_ticket_gets_a_successor,
-              t_cause_ids_are_item_names, t_no_filing_lands_on_a_retired_item, t_a_stale_reading_is_no_restart_wait):
+              t_cause_ids_are_item_names, t_no_filing_lands_on_a_retired_item, t_a_stale_reading_is_no_restart_wait,
+              t_reopen_needs_two_failures_on_the_same_deployed_fix, t_pending_members_do_not_clear_a_shared_outage):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that raises on the base code is a red, not a crash of the rest
