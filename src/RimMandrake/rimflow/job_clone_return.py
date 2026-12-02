@@ -17,9 +17,9 @@ GIT_OPERATIONS = ("rebase-apply", "rebase-merge", "CHERRY_PICK_HEAD", "MERGE_HEA
                   "sequencer", "index.lock")
 # Hang guard for Git and the systemd user manager during return.
 READ_TIMEOUT_S = 120  # budget: class=call
-# A wedged provider holds a clone and a slot. The bridge review ran 2 h 8 min
-# and was cut mid-publish (2026-12-01). See the Conductor jobs boundary.
-WHOLE_JOB_HANG_S = 24 * 60 * 60
+# A wedged provider holds a clone and a slot. The Gemini report_cards job ran
+# 5 h 55 min on 2026-12-01. See the Conductor jobs boundary.
+WHOLE_JOB_HANG_S = 60 * 60 * 60
 
 
 def working_directory(job):

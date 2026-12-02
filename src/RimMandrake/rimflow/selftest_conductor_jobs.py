@@ -179,7 +179,7 @@ def t_a_borrowed_directory_stays():
 
 
 def t_whole_jobs_get_the_hang_guard():
-    observed_bridge_run = (2 * 60 + 8) * 60
+    longest_observed_job = (5 * 60 + 55) * 60  # Gemini report_cards, Dec 1
     with job_fixture() as (job, clone, _):
         (job / "whole.txt").touch()
         (job / "cwd.txt").write_text(str(clone))
@@ -189,7 +189,7 @@ def t_whole_jobs_get_the_hang_guard():
                 contextlib.redirect_stdout(io.StringIO()):
             codex.main()
         timeout = provider.call_args.kwargs.get("timeout", run.__kwdefaults__["timeout"])
-        assert timeout >= 10 * observed_bridge_run, ("Codex got the short lane deadline", timeout)
+        assert timeout >= 10 * longest_observed_job, ("Codex got the short lane deadline", timeout)
 
     with job_fixture() as (job, clone, _):
         (job / "DONE.md").unlink()
@@ -201,11 +201,11 @@ def t_whole_jobs_get_the_hang_guard():
             return SimpleNamespace(returncode=0)
 
         # Time between rounds can use up the remaining job budget.
-        clock = iter((0, 0, 24 * 60 * 60))
+        clock = iter((0, 0, 60 * 60 * 60))
         with patch.object(gemini.time, "monotonic", side_effect=lambda: next(clock)), \
                 patch.object(gemini.subprocess, "run", advance):
             _, state = gemini.run_rounds(str(job), str(clone), gemini.GL.DEFAULT_MODEL)
-        assert len(limits) == 1 and limits[0] >= 10 * observed_bridge_run, limits
+        assert len(limits) == 1 and limits[0] >= 10 * longest_observed_job, limits
         assert "hang guard" in state, state
 
 
