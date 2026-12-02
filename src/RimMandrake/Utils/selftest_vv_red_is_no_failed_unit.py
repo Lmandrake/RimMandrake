@@ -8,10 +8,12 @@ TIMER_FAILED alarm reopened the timer-repair item and sent a timer fixer to a co
 0 on a red night for the same reason. Each case runs the real vv_matrix_clock.main with a planted matrix output and
 the real ops_watch reader on the reading it wrote. No build, no dotnet, no systemd.
 """
+import atexit
 import contextlib
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -21,6 +23,16 @@ FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 FAILS = []
+_TMPDIRS = []
+
+
+def _mkdtemp(prefix):
+    d = tempfile.mkdtemp(prefix=prefix)
+    _TMPDIRS.append(d)
+    return d
+
+
+atexit.register(lambda: [shutil.rmtree(d, ignore_errors=True) for d in _TMPDIRS])
 
 
 def check(name, cond, detail=""):
@@ -39,7 +51,7 @@ LAWS_BAD = "laws proven: 4 of 5 families red under their planted break (L3 staye
 def clock(matrix, prove=None, argv=()):
     """-> (exit, reading or None). matrix and prove are (rc, output) for the planted runs."""
     import vv_matrix_clock as C
-    d = tempfile.mkdtemp(prefix="selftest_vv_red_")
+    d = _mkdtemp("selftest_vv_red_")
     reading = os.path.join(d, "last.json")
     real = (C.run, C.reading_path)
     C.run = lambda cmd, timeout: (prove if cmd[-1] == "prove" else matrix)
@@ -82,6 +94,12 @@ def t_a_red_verdict_ends_the_unit_0():
 def t_no_answer_still_fails_the_unit():
     code3, rd3, _ = clock((0, "build log only\n"))
     check("no-answer-still-fails-the-unit: a matrix with no VERDICT line that exited 0 exits 3", code3 == 3, code3)
+    code_unm0, _, _ = clock((0, "== summary ==\nVERDICT: UNMEASURED\n"))
+    check("no-answer-still-fails-the-unit: a non-PASS/FAIL VERDICT (UNMEASURED) that exited 0 exits 3, never 0",
+          code_unm0 == 3, code_unm0)
+    code_unm2, _, _ = clock((2, "== summary ==\nVERDICT: UNMEASURED\n"))
+    check("no-answer-still-fails-the-unit: a non-PASS/FAIL VERDICT (UNMEASURED) keeps its non-zero exit code",
+          code_unm2 == 2, code_unm2)
     code4, rd4, _ = clock((124, "timed out after 21600s\n"))
     check("no-answer-still-fails-the-unit: a timed-out matrix exits with its own code, 124", code4 == 124, code4)
     code5, rd5, _ = clock((0, PASS_OUT), (2, "Traceback\n"), ["--prove"])
@@ -97,16 +115,24 @@ def t_the_red_reaches_its_own_alarm():
     _, _, okpath = clock((0, PASS_OUT))
     p2 = point(okpath)
     check("the-red-reaches-its-own-alarm: a PASS reading reads 0", isinstance(p2, dict) and p2.get("v") == 0, p2)
+    _, _, oklaw = clock((0, PASS_OUT), (0, LAWS_OK), ["--prove"])
+    p2_law = point(oklaw)
+    check("the-red-reaches-its-own-alarm: a PASS reading with passing law proof reads 0",
+          isinstance(p2_law, dict) and p2_law.get("m") == "MEASURED" and p2_law.get("v") == 0, p2_law)
     _, _, badlaw = clock((0, PASS_OUT), (1, LAWS_BAD), ["--prove"])
     p3 = point(badlaw)
     check("the-red-reaches-its-own-alarm: a law proof short of its families reads 1", isinstance(p3, dict) and p3.get("v") == 1, p3)
+    _, _, crashlaw = clock((0, PASS_OUT), (2, "Traceback\n"), ["--prove"])
+    p3_unm = point(crashlaw)
+    check("the-red-reaches-its-own-alarm: a law proof with no line reads UNMEASURED, never 0",
+          isinstance(p3_unm, dict) and p3_unm.get("m") == "UNMEASURED", p3_unm)
     _, _, unm = clock((0, "build log only\n"))
     p4 = point(unm)
     check("the-red-reaches-its-own-alarm: an UNMEASURED reading holds the alarm (UNMEASURED, never 0)",
           isinstance(p4, dict) and p4.get("m") == "UNMEASURED", p4)
-    p5 = point(os.path.join(tempfile.mkdtemp(prefix="selftest_vv_red_none_"), "last.json"))
+    p5 = point(os.path.join(_mkdtemp("selftest_vv_red_none_"), "last.json"))
     check("the-red-reaches-its-own-alarm: no reading at all is UNMEASURED", isinstance(p5, dict) and p5.get("m") == "UNMEASURED", p5)
-    torn = os.path.join(tempfile.mkdtemp(prefix="selftest_vv_red_torn_"), "last.json")
+    torn = os.path.join(_mkdtemp("selftest_vv_red_torn_"), "last.json")
     with open(torn, "w", encoding="utf-8") as f:
         f.write('{"matrix_verdict": "FA')
     p6 = point(torn)
