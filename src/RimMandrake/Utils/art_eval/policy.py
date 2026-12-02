@@ -367,13 +367,14 @@ def cap_regen(decision: str, prior_rounds: int, max_rounds: int) -> tuple[str, i
 
 
 def regen_findings(opus_detail: dict, gpt_detail: dict | None, gpt_reply: dict | None) -> list:
-    """The findings a regeneration must fix: Opus's blocking ones that GPT did not refute, plus GPT's own."""
+    """The findings a regeneration must fix: Opus's blocking ones that GPT did not settle, plus GPT's own."""
     refuted = set()
     if gpt_reply:
         refuted = {c.get("id") for c in gpt_reply.get("concerns") or [] if isinstance(c, dict) and c.get("answer") == "refuted"}
-    ks = concerns_from(opus_detail) if gpt_reply else []
-    refuted_codes = {k["code"] for k in ks if k["id"] in refuted}
-    out = [f for f in opus_detail["blocking"] + opus_detail["gross"] if f["code"] not in refuted_codes]
+    if gpt_detail and "unsettled" in gpt_detail:
+        refuted -= set(gpt_detail["unsettled"])
+    out = [f for i, f in enumerate(opus_detail["blocking"], 1) if f"K{i}" not in refuted]
+    out += list(opus_detail["gross"])
     if gpt_detail:
         out += gpt_detail["blocking"]
     return out
