@@ -312,11 +312,31 @@ def t_owner_pass_detects_an_occupied_remote_tag(tmp):
           "owner_pass_detects_an_occupied_remote_tag", r)
 
 
+def t_pass_notes_an_unreadable_remote_tag_check(tmp):
+    work, _ = fixture(tmp, "tag_lookup_offline")
+    saved = M._g
+
+    def git_probe(root, *args, **kwargs):
+        if args[:2] == ("ls-remote", "--tags"):
+            raise OSError("fixture could not look")
+        return saved(root, *args, **kwargs)
+
+    M._g = git_probe
+    try:
+        result = M.record_owner_pass(work, MOD, words="The fixture version passes.")
+    finally:
+        M._g = saved
+    with open(pass_file(work)) as f:
+        notes = json.load(f)["unchecked"]["notes"]
+    check(result.get("ok") and remote_tag(work) and any("fixture could not look" in n for n in notes),
+          "pass_notes_an_unreadable_remote_tag_check", notes)
+
+
 def main():
     tests = [t_pass_lands_and_tags, t_untagged_pass_is_loud, t_tag_taken_refuses_before_write,
              t_retry_tags_the_recorded_commit, t_no_commit_outside_its_own_root, t_owner_pass_from_every_stage,
              t_owner_pass_week_replay, t_pass_note_distinguishes_the_walked_build,
-             t_owner_pass_detects_an_occupied_remote_tag]
+             t_owner_pass_detects_an_occupied_remote_tag, t_pass_notes_an_unreadable_remote_tag_check]
     saved_env = {k: os.environ.get(k) for k in GIT_ENV}
     os.environ.update(GIT_ENV)
     tmp = tempfile.mkdtemp(prefix="pass_tag_selftest_")

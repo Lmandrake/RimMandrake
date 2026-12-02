@@ -18,6 +18,7 @@ Yes. Temporary mod records and a private Git remote exercise the real write, pub
 - **owner_pass_week_replay.** the nine audited stage refusals do not refuse his already-recorded pass.
 - **pass_note_distinguishes_the_walked_build.** A live check run on an earlier source stays on the list of checks without a run on the walked build.
 - **owner_pass_detects_an_occupied_remote_tag.** An existing version tag on a different commit is announced before a second pass can be written.
+- **pass_notes_an_unreadable_remote_tag_check.** A failed remote lookup is named in the pass note and the command still attempts publication.
 
 ## LIFE CYCLES
 

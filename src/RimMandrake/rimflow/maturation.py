@@ -5302,8 +5302,13 @@ def record_owner_pass(root, mod, *, words=None, event=None, by="BENCH", why="His
             if pending or unpublished:
                 paths = pass_paths(root, mod, [prp], read_text(root, mod, "journal.md") is not None)
         return dict(tag_pass(root, mod, rec["version"], paths=paths, slender=True), ok=True)
-    if taken := pass_tag_taken(root, mod, rec["version"], remote=True):
-        return {"ok": False, "tag_taken": taken, "why": "a different commit already has tag %s" % taken}
+    tag_note = None
+    try:
+        taken = pass_tag_taken(root, mod, rec["version"], remote=True)
+        if taken:
+            return {"ok": False, "tag_taken": taken, "why": "a different commit already has tag %s" % taken}
+    except (OSError, subprocess.SubprocessError) as e:
+        tag_note = "the remote tag lookup could not be read before the pass (%s)" % e
     n = max(1, len(ingame_openings(rec)))
     wid = {"visit": n, "visit_record": rel(mod, "%s/visit_%d" % (INGAME_DIR, n)), "why": []}
     reading = WALK_READING % (rec.get("pre_human_arrivals") or 0)
@@ -5319,6 +5324,8 @@ def record_owner_pass(root, mod, *, words=None, event=None, by="BENCH", why="His
         wid.pop("mod_sha", None)
     if not wid.get("mod_sha"):
         wid["why"].append("the recorded walk does not identify its source build")
+    if tag_note:
+        wid["why"].append(tag_note)
     try:
         gaps = pass_evidence(root, mod, rec, wid)
     except Exception as e:  # an unreadable evidence record is a pass note
@@ -5367,11 +5374,10 @@ def pass_tag_taken(root, mod, version, *, remote=False):
     if _g(root, "rev-parse", "-q", "--verify", ref, timeout=30).returncode == 0:
         return name
     if remote:
-        try:
-            result = _g(root, "ls-remote", "--tags", "origin", ref)
-        except (OSError, subprocess.SubprocessError):
-            return None  # transport will be reported at publish
-        if not result.returncode and result.stdout.strip():
+        result = _g(root, "ls-remote", "--tags", "origin", ref)
+        if result.returncode:
+            raise OSError(result.stderr.strip() or "git ls-remote exit %s" % result.returncode)
+        if result.stdout.strip():
             return name
     return None
 
