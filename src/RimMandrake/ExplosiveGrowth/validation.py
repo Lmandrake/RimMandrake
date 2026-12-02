@@ -102,7 +102,7 @@ HARMONY_ID = "mandrake.rm.explosivegrowth"
 # field -> shipped default (ExplosiveGrowthMod.cs). The suite restores exactly these.
 DEFAULTS = [
     ("enabled", True),
-    ("dryWetMultiplier", 10.0), ("dryDryMultiplier", 0.1), ("wetNativeMultiplier", 4.0), ("treeRatio", 0.625),
+    ("dryWetMultiplier", 10.0), ("dryDryMultiplier", 0.1), ("fireDryMultiplier", 1.0), ("wetNativeMultiplier", 4.0), ("treeRatio", 0.625),
     ("stuntedMultiplier", 0.4), ("vanillaCropsNeedWater", True), ("vanillaDryMultiplier", 0.1), ("nearbyRadius", 2),
     ("nativesSameRuleInOtherBiomes", False), ("defaultRuptureChance", 0.3333), ("wetFruitFactor", 2.0),
     ("cropSelfFruitEnabled", True), ("waterUseEnabled", True), ("cropDrawLevels", 1), ("dormancyEnabled", True),
@@ -285,11 +285,11 @@ def _rebuild(t, method="ProofRebuild", unguarded=False):
     return dict(re.findall(r"(\w+)=([\w.\-/]+)", text)), text
 
 
-def _test_scope_all(t, on):
+def _test_scope_all(t, on, unguarded=False):
     """Set the TEST-ONLY, never-Scribed every-biome override and rebuild; -> the scope read."""
     if t.session is not None:
         t.session._eg_scope_all = None      # unknown until the read below confirms it
-    v, raw = _rebuild(t, "ProofTestScopeAllOn" if on else "ProofTestScopeAllOff")
+    v, raw = _rebuild(t, "ProofTestScopeAllOn" if on else "ProofTestScopeAllOff", unguarded=unguarded)
     if t.session is not None and v.get("testScopeAll") == str(bool(on)):
         t.session._eg_scope_all = bool(on)  # only a confirmed state is cached; anything else re-arms next time
     return v, raw
@@ -1296,7 +1296,7 @@ def scope_native_only(t):
         finally:
             if t.session is not None:
                 try:
-                    _test_scope_all(t, True)    # the rest of the suite stages on this foreign-biome map
+                    _test_scope_all(t, True, unguarded=True)    # the rest of the suite stages on this foreign-biome map
                 except Exception as e:
                     print("[eg] RESTORE FAILED test scope (on): %s" % e, file=sys.stderr, flush=True)
 
@@ -1326,6 +1326,7 @@ FLIPS = [
     ("stuntedMultiplier", 0.4, 0.5),         # its effect is read by probe_stalled on an RM_Cauldron map (S0-7)
     ("wetNativeMultiplier", 4.0, 3.0),       # probe_rules reads it at the default
     ("dryDryMultiplier", 0.1, 0.2),
+    ("fireDryMultiplier", 1.0, 0.5),
     ("vanillaDryMultiplier", 0.1, 0.2),
     ("nearbyRadius", 2, 3),
     ("nativesSameRuleInOtherBiomes", False, True),  # UNSUPPORTED by ruling (OQ-10): round trip only, no behaviour row
