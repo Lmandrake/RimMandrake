@@ -1,0 +1,97 @@
+{
+  "subject": "RUT_SealedSleeper__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "3dbc2fa52de578109ad6f02275a39fd6fc01ffe83b74c1b343a3c11799847afb",
+    "east.png": "2a40352758ca5751dc7e33fca4f10a6886e80c2ea7e2f6e48112cd9165de7d77",
+    "north.png": "a90cd2bb6fae71d6264c6e49c493148f58ddd1309017d82e4acaf9438b799b07",
+    "scale.png": "df0335ef81b542e61c55b426d429235eb73b5fed4f422e45e807174547b344f2",
+    "siblings.png": "89430d504ad1944145ccaff83c823d2831a5a2ed1e28fcb8db5682e37448a903",
+    "facings.png": "2964889efa11f9989225d532455a779b21e4793a24f12216b332077340accaf6"
+  },
+  "source_sha256": {
+    "south": "3dbc2fa52de578109ad6f02275a39fd6fc01ffe83b74c1b343a3c11799847afb",
+    "east": "426e32a43bbdf229410e8db8a201860ecb6073036820db1b8fc8a99dee92b458",
+    "north": "a90cd2bb6fae71d6264c6e49c493148f58ddd1309017d82e4acaf9438b799b07",
+    "scale": "8da64722036d1c39f108693458a5a4fb77fbaea4a1e92fbf0456ced6c0a846a8",
+    "siblings_south": "3621704881f428ec606dd6dccdf21ab1a9ee7ba56c1c8330f02cac8d57ab2428",
+    "siblings_east": "838b1bc326f5f070a4dbd4dd48ee66a8337f23491889d865933f0b2bf54b8d4d",
+    "siblings_north": "bbc4dbb6fa058dd1ac0f69ba81b6542c2125e1377364dcfd134a8b8cedf23193"
+  },
+  "independent_judge": {
+    "subject": "RUT_SealedSleeper__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A low wedge-shaped face peers out beneath clay plates between tucked feet.",
+      "east": "The right-facing wedge snout projects from a squat mound of wax-seamed armor.",
+      "north": "The rear armor and small tail nub face the camera above the hind feet.",
+      "sibling_canon": "The adult shares the wedge snout, cracked clay plates and pale wax seams. The juvenile has softer contours. No library entry.",
+      "play_zoom": "The small orange mound and pale seams remain distinct from the tan tile at 32 px/cell."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "n/a",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

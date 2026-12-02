@@ -1,0 +1,97 @@
+{
+  "subject": "RUT_BrineBattery__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "60a9c401804d00f883b683f13789cec629daf52b1b58dab32f501775f4f1d1c2",
+    "east.png": "002ff5cd388dea8b299c54f12b62131b7031df29157f5c339f929475ff827fb5",
+    "north.png": "759d065c99002b00bb2092c7432601d39978c356d96dd4f13e12578f51ee206f",
+    "scale.png": "42e73876787e8f17df91041819035481656b91fc66cd422c54ac3face7d4fe1d",
+    "siblings.png": "3377d96f457e9103b355facf7f2d8aebd7e74db6035bb301be32e257605de53a",
+    "facings.png": "e4bf391c6953d184aedb29e5e2a9ced6e011a20368eee1ee0cccb60f7edc6fd2"
+  },
+  "source_sha256": {
+    "south": "31fc186615cfabb5cc96d1b7067559341e09990a4dacf8191ce50eb47b3f2aa7",
+    "east": "f84a400cdc1f4acae78cc8173ea2309e8639b6ed91991119e9736b39ab144b5e",
+    "north": "d5b5af53face73155785af8ed6798ef712cc34eedd7ae5a5be3e7d85f119a598",
+    "scale": "41937b1c29f27570836397c3d9af85d6100d78f68cd5ed0ec85271317b0ea0ef",
+    "siblings_south": "3f0287bea642821b38c6e774f9bbd3e0b17348509e67b78aaf81107109fe7413",
+    "siblings_east": "1791b798b28558cb16dd55ea569d15d0307fab600a2620cd9157a7633576f63d",
+    "siblings_north": "cf41cd482c553f495d3e41876d99564c8870e20faf96fd35a01ab2b9dc645e80"
+  },
+  "independent_judge": {
+    "subject": "RUT_BrineBattery__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A centered slit mouth and paired pits face forward beneath the low dome.",
+      "east": "The mouth sits at the right end of a long, rubbery lid with a scalloped rim.",
+      "north": "The rounded back and continuous scalloped rim turn away from the camera.",
+      "sibling_canon": "The adult shares the flexible scalloped skirt and dark olive shell. The juvenile has a rounder dome. No library entry.",
+      "play_zoom": "The dark, low lid separates from the tan ground at 32 px/cell."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

@@ -139,14 +139,14 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RUT_BrineBattery/RUT_BrineBattery</texPath>
+          <texPath>Things/Pawn/Animal/RUT_BrineBattery/RUT_BrineBatteryYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.9</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RUT_BrineBattery/RUT_BrineBattery</texPath>
+          <texPath>Things/Pawn/Animal/RUT_BrineBattery/RUT_BrineBatteryYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.2</drawSize>
         </bodyGraphicData>
