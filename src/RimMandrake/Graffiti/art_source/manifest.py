@@ -6,6 +6,8 @@ IMAGE_SKILLS = Path(os.environ.get("RM_IMAGE_SKILLS_ROOT") or os.path.expanduser
 
 GEN = "/mnt/d/ClaudeWork/rimmandrake/ralph_graffiti/gen3"
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+import art_job_name  # noqa: E402
 
 BASE = ("Fully transparent background, real alpha. Seen straight on, flat. Real paint on a wall, photographed and cut out, with no wall in the picture. "
         "It will be seen very small, about 60 pixels across, so the shape is simple and bold and every stroke is very thick, at least a tenth of the image's height. "
@@ -236,9 +238,17 @@ def gen(workers):
                 n, m = q.get_nowait()
             except queue.Empty:
                 return
+            job_name = art_job_name.art_job_name(
+                f"graffiti {art_job_name.plain_thing_name(n) or n}",
+                size_or_view=m.get("folder"),
+                job_id=n,
+            )
+            art_job_name.write_item_txt(GEN, job_name)
+            env = dict(os.environ, RM_ART_JOB_NAME=job_name)
             for attempt in range(2):
                 r = subprocess.run([sys.executable, f"{IMAGE_SKILLS}/generating-images/scripts/codex_image.py", "generate", "--out", f"{GEN}/{n}.png",
-                                    "--timeout", "900", "--prompt", m["prompt"]], capture_output=True, text=True, cwd=REPO)
+                                    "--timeout", "900", "--job-name", job_name, "--prompt", m["prompt"]],
+                                   capture_output=True, text=True, cwd=REPO, env=env)
                 if r.returncode == 0:
                     break
             print(n, "rc", r.returncode, (r.stderr or "")[-200:] if r.returncode else "", flush=True)

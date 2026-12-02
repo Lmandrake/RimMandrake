@@ -23,6 +23,7 @@ holds the look. Nothing here writes the mod's Textures tree, a def or C#: his pi
 from __future__ import annotations
 
 import json
+import os
 import secrets
 import subprocess
 import sys
@@ -171,19 +172,27 @@ def inputs(cand: str, view: str) -> list[Path]:
     return imgs
 
 
-def codex_one(out: Path, text: str, images: list[Path]) -> int:
+def codex_one(out: Path, text: str, images: list[Path], *, job_name: str | None = None) -> int:
+    import art_job_name
     import image_skills
     script = image_skills.require(image_skills.CODEX_IMAGE)
     out.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [sys.executable, str(script), "edit", "--out", str(out), "--prompt", text, "--force"]
+    name = job_name or art_job_name.from_out_path(
+        out, ticket="RIMMANDRAKE_REDRAW_SMELTER_PRISTINE_FROM_VFE_MODERN_PIPELINE"
+    )
+    art_job_name.write_item_txt(out.parent, name)
+    cmd = [sys.executable, str(script), "edit", "--out", str(out), "--prompt", text, "--job-name", name, "--force"]
     for im in images:
         cmd += ["--image", str(im)]
+    env = dict(os.environ)
+    env["RM_ART_JOB_NAME"] = name
     with open(out.with_suffix(".log"), "w") as fh:
-        return subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT)
+        return subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, env=env)
 
 
 def draw(key: str) -> int:
     """key = <A|B|C>_<view>[_tag]"""
+    import art_job_name
     cand, view, *tag = key.split("_")
     out = RAW / f"{key}.png"
     if out.exists():
@@ -195,7 +204,11 @@ def draw(key: str) -> int:
     text = prompt(cand, view)
     PROMPTS.mkdir(exist_ok=True)
     (PROMPTS / f"{key}.prompt.txt").write_text(text + "\n\nimages: " + ", ".join(str(i) for i in imgs) + "\n")
-    return codex_one(out, text, imgs)
+    job_name = art_job_name.art_job_name(
+        "smelter, pristine", size_or_view=view,
+        ticket="RIMMANDRAKE_REDRAW_SMELTER_PRISTINE_FROM_VFE_MODERN_PIPELINE",
+    )
+    return codex_one(out, text, imgs, job_name=job_name)
 
 
 def solid_box(a: np.ndarray, thr: int = 128) -> tuple[int, int, int, int]:

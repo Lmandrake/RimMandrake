@@ -536,21 +536,31 @@ def gen(wave, only, workers, timeout, budget=120):
 
 
 def _run_slot(j, timeout):
+    sys.path.insert(0, str(R / "src/RimMandrake/Utils"))
+    import art_job_name
     out = RAW / f"{j['id']}.png"
     w, h = j["gen"]
+    job_name = art_job_name.art_job_name(
+        art_job_name.plain_thing_name(j["id"]),
+        size_or_view=f"{w}x{h} px",
+        ticket=ITEM,
+        job_id=j["id"],
+    )
+    art_job_name.write_item_txt(RAW, job_name)
     prompt = j["prompt"] + f" Output size {w}x{h} pixels."
     cmd = CI + (["edit"] if j["images"] else ["generate"]) + ["--model", "gpt-6.1-sol", "--timeout", str(timeout),
-                                                             "--out", str(out),
+                                                             "--out", str(out), "--job-name", job_name,
                                                              "--prompt", prompt]
     missing = [i for i in j["images"] if not Path(i).is_file()]
     if missing:
         return j["id"], f"MISSING IMAGE {missing}"
     for i in j["images"]:
         cmd += ["--image", i]
+    env = dict(os.environ, RM_ART_JOB_NAME=job_name)
     t1 = time.time()
     try:
         with open(RAW / f"{j['id']}.log", "w") as lf:
-            rc = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, timeout=timeout + 20).returncode
+            rc = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, timeout=timeout + 20, env=env).returncode
     except subprocess.TimeoutExpired:
         return j["id"], "TIMEOUT"
     ok = out.is_file() and out.stat().st_size > 0

@@ -8,6 +8,7 @@ Pictures and pick sheets only: nothing here writes the mod's Textures tree, a de
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -18,6 +19,7 @@ REPO = HERE.parents[4]
 FW = REPO / "src/RimMandrake/FlowWorks"
 TEX = FW / "Textures"
 sys.path.insert(0, str(REPO / "src/RimMandrake/Utils"))
+import art_job_name  # noqa: E402
 import image_skills  # noqa: E402
 
 ITEM = "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW"
@@ -25,16 +27,21 @@ STYLE = ("Painterly-realistic RimWorld mod art: a few bold readable shapes, valu
          "silhouette, soft overhead light, no drawn outline or keyline. ")
 
 
-def codex_one(out: Path, prompt: str, images: list[Path] | None = None) -> tuple[str, int]:
+def codex_one(out: Path, prompt: str, images: list[Path] | None = None, *,
+              job_name: str | None = None) -> tuple[str, int]:
     script = image_skills.require(image_skills.CODEX_IMAGE)
     out.parent.mkdir(parents=True, exist_ok=True)
+    name = job_name or art_job_name.from_out_path(out, ticket=ITEM)
+    art_job_name.write_item_txt(out.parent, name)
     cmd = [sys.executable, str(script), "edit" if images else "generate", "--out", str(out), "--prompt", prompt,
-           "--force"]
+           "--job-name", name, "--force"]
     for im in images or []:
         cmd += ["--image", str(im)]
+    env = dict(os.environ)
+    env["RM_ART_JOB_NAME"] = name
     log = out.with_suffix(".log")
     with open(log, "w") as fh:
-        rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT)
+        rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, env=env)
     return out.name, rc
 
 

@@ -27,8 +27,13 @@ def main():
     open(os.path.splitext(out)[0] + ".prompt.txt", "w").write(prompt)
     tank = os.path.join(TEX, "Tank", look, "RM_LiquidTank.png")
     old = os.path.join(HERE, "..", "plan", look + ".png")
+    sys.path.insert(0, os.path.normpath(os.path.join(HERE, "../../../../Utils")))
+    import art_job_name
+    job_name = art_job_name.art_job_name(f"liquid pump, {look}", size_or_view="1024 px")
+    art_job_name.write_item_txt(os.path.dirname(os.path.abspath(out)), job_name)
+    env = dict(os.environ, RM_ART_JOB_NAME=job_name)
     r = subprocess.run([sys.executable, os.path.expanduser("~/dev/MandrakeWorkflows/skills/generating-images/scripts/codex_image.py"),
-        "edit", "--image", block, "--image", tank, "--image", old, "--prompt", prompt, "--out", out, "--force", "--timeout", "240"])
+        "edit", "--image", block, "--image", tank, "--image", old, "--prompt", prompt, "--out", out, "--job-name", job_name, "--force", "--timeout", "240"], env=env)
     sys.exit(r.returncode)
 
 

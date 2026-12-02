@@ -35,10 +35,15 @@ Run by grab_source_art.py; also standalone:
 import argparse
 import json
 import os
+import shlex
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD_ROOT = os.path.dirname(HERE)
+UTILS = os.path.normpath(os.path.join(MOD_ROOT, "..", "Utils"))
+if UTILS not in sys.path:
+    sys.path.insert(0, UTILS)
+import art_job_name  # noqa: E402
 ART_SOURCE = os.environ.get("WM_ART_ROOT") or os.path.join(MOD_ROOT, "art_source")
 CODEX_IMAGE = "~/dev/MandrakeWorkflows/skills/generating-images/scripts/codex_image.py"
 STYLE_ANCHOR = os.path.join(MOD_ROOT, "Textures", "WreckedMachines", "Factories",
@@ -243,8 +248,13 @@ def write_all(short):
             txt = os.path.join(bdir, name + ".txt")
             open(txt, "w", encoding="utf-8").write(prompt + "\n")
             imgs = " ".join("--image %s" % show(p) for p in [image1] + ([anchor] if anchor else []))
-            cmd = ("python3 %s edit --out %s --timeout 520 --prompt \"$(cat %s)\" %s"
-                   % (CODEX_IMAGE, show(out_png), show(txt), imgs))
+            job_label = art_job_name.art_job_name(
+                "%s, %s" % (art_job_name.plain_thing_name(short) or short, tier),
+                size_or_view="%s, %dx%d px" % (facing or "single", gw, gh),
+                job_id=name,
+            )
+            cmd = ("python3 %s edit --out %s --timeout 520 --job-name %s --prompt \"$(cat %s)\" %s"
+                   % (CODEX_IMAGE, show(out_png), shlex.quote(job_label), show(txt), imgs))
             L = ["# %s - %s - %s" % (short, tier, facing or "single"), "",
                  "_Written by Source/briefs.py from MANIFEST.json. Re-run it; "
                  "do not hand-edit._", "",

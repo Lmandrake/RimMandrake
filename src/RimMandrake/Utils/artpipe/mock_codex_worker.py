@@ -223,6 +223,7 @@ def main(argv=None) -> int:
         p.add_argument("--verbose", action="store_true")
         p.add_argument("--output-schema", default=None)
         p.add_argument("--output-last-message", default=None)
+        p.add_argument("--job-name", default=None)
 
     g = sub.add_parser("generate")
     common_args(g)

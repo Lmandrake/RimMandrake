@@ -34,6 +34,7 @@ import flier_guard as FG  # noqa: E402
 
 DEFAULT_ROWS = REPO / "Transient/facing_rescale_2026-10-16/after2.json"
 sys.path.insert(0, str(HERE.parent))
+import art_job_name  # noqa: E402
 import image_skills  # noqa: E402  (the image skills live in MandrakeWorkflows)
 CODEX = image_skills.CODEX_IMAGE
 MODEL = os.environ.get("CODEX_MODEL", "gpt-5.6-sol")      # what rm-artpiped runs
@@ -94,11 +95,15 @@ def gen(row, facing, out: Path, extra: str, pose: str, timeout: int) -> int:
                            img2="rear" if facing == "south" else "front")
     raw = out / "raw" / f"{slug(row)}_{facing}_raw_{int(time.time())}.png"
     raw.parent.mkdir(parents=True, exist_ok=True)
+    job_name = art_job_name.art_job_name(art_job_name.plain_thing_name(slug(row)), size_or_view=facing, job_id=slug(row))
+    art_job_name.write_item_txt(out, job_name)
+    env = dict(os.environ)
+    env["RM_ART_JOB_NAME"] = job_name
     t0 = time.time()
     p = subprocess.run([sys.executable, str(CODEX), "edit", "--out", str(raw), "--prompt", prompt,
                         "--image", f["east"], "--image", img2, "--timeout", str(timeout),
-                        "--model", MODEL],
-                       capture_output=True, text=True, timeout=float(timeout) + 60)
+                        "--model", MODEL, "--job-name", job_name],
+                       capture_output=True, text=True, timeout=float(timeout) + 60, env=env)
     dt = round(time.time() - t0, 1)
     rec = {"texPath": row["texPath"], "facing": facing, "raw": (str(raw.relative_to(REPO)) if raw.is_relative_to(REPO) else str(raw)), "seconds": dt,
            "ok": p.returncode == 0 and raw.exists(), "rc": p.returncode, "at": time.strftime("%Y-%m-%dT%H:%M:%S"),

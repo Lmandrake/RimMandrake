@@ -64,6 +64,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import art_job_name  # noqa: E402
 import common  # noqa: E402
 import console  # noqa: E402 — ARTPIPE_CONSOLE_REDESIGN_1: presentation only, no job logic
 import canon_check  # noqa: E402 — canon ADVISOR (owner 2026-10-15): grade a passed render, attach the verdict, never block
@@ -2184,6 +2186,8 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
     try:
         meter_before = codex_grumpiness.read_meters(ctx.meter_home())
         prompt = build_job_prompt(job)
+        display_name = art_job_name.from_artpipe_job(job)
+        art_job_name.write_item_txt(out_png.parent, display_name)
 
         job_started_at = time.time()
         attempts = 0
@@ -2207,7 +2211,8 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
             made = imagecall.call(
                 ctx.worker_script, subcmd, prompt, out_png, timeout,
                 ctx.manifest_schema, last_msg_path, attach_image, job.get("model"),
-                ctx.reasoning_effort, ctx.verbose, ctx.codex_home)
+                ctx.reasoning_effort, ctx.verbose, ctx.codex_home,
+                job_name=display_name)
             if made.not_run:
                 return {"id": job_id, "channel": "codex", "status": "failed", "cost_usd": 0.0,
                         "worker_status": COULD_NOT_START, "validator": "not_run",

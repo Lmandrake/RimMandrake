@@ -10,6 +10,7 @@ Output raw/<Tank>_<Look>.png; fit.py puts each on its master's canvas.
     gen_picked.py [JOB ...]     (no args: every job whose raw PNG is missing; JOB = <Tank>_<Look>)
 """
 import concurrent.futures as cf
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -17,6 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[5]
 sys.path.insert(0, str(REPO / "src/RimMandrake/Utils"))
+import art_job_name  # noqa: E402
 import image_skills  # noqa: E402
 
 MASTER = HERE.parent / "v3" / "_master"
@@ -63,11 +65,18 @@ PROMPT = (
 def job(name):
     tank, look = name.rsplit("_", 1)
     out = RAW / f"{name}.png"
+    job_name = art_job_name.art_job_name(
+        f"{art_job_name.plain_thing_name(tank) or tank}, {look}",
+        ticket="RIMMANDRAKE_DRAW_TALL_CARGO_XTALL_TANKS_IN_HIS_PICKED_DESIGNS",
+        job_id=name,
+    )
+    art_job_name.write_item_txt(RAW, job_name)
+    env = dict(os.environ, RM_ART_JOB_NAME=job_name)
     cmd = [sys.executable, str(image_skills.require(image_skills.CODEX_IMAGE)), "edit", "--out", str(out),
            "--prompt", PROMPT.format(shape=SHAPES[tank], look=LOOKS[look]),
            "--image", str(MASTER / f"{tank}.png"), "--image", str(TEX / look / "RM_LiquidTank.png"),
-           "--timeout", "1800", "--force"]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+           "--timeout", "1800", "--job-name", job_name, "--force"]
+    r = subprocess.run(cmd, capture_output=True, text=True, env=env)
     return name, r.returncode, out.exists(), (r.stdout + r.stderr)[-600:]
 
 

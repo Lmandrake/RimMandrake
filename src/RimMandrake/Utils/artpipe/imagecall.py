@@ -5,6 +5,7 @@ The daemon keeps the queue, the prompt, the gates and the retries; everything ab
 design/specs/2026-11-24-art-daemon-over-the-one-door/boundary.md."""
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -47,7 +48,8 @@ def worst_case_s(timeout: float) -> float:
 
 
 def call(worker_script: Path, subcmd: str, prompt: str, out_png: Path, timeout: int, schema_path: Path,
-         last_msg_path: Path, reference, model, reasoning_effort, verbose: bool, codex_home=None) -> Call:
+         last_msg_path: Path, reference, model, reasoning_effort, verbose: bool, codex_home=None,
+         job_name: str | None = None) -> Call:
     cmd = [sys.executable, str(worker_script), subcmd, "--prompt", prompt, "--out", str(out_png),
            "--timeout", str(timeout), "--slot-wait", str(SLOT_WAIT_S), "--force",
            "--reasoning-effort", reasoning_effort, "--output-schema", str(schema_path),
@@ -58,11 +60,17 @@ def call(worker_script: Path, subcmd: str, prompt: str, out_png: Path, timeout: 
         cmd += ["--model", model]
     if reference:
         cmd += ["--image", str(reference)]
+    if job_name:
+        cmd += ["--job-name", job_name]
     if verbose:
         cmd.append("--verbose")
+    env = None
+    if job_name:
+        env = dict(os.environ)
+        env["RM_ART_JOB_NAME"] = job_name
     t0 = time.monotonic()
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=worst_case_s(timeout))
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=worst_case_s(timeout), env=env)
         code, out, err, timed_out = p.returncode, p.stdout, p.stderr, False
     except subprocess.TimeoutExpired as exc:
         def text(x):

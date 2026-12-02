@@ -93,16 +93,21 @@ JOBS = {
 
 
 def main(argv):
+    import os
+    import art_job_name
     names = argv or [n for n in JOBS if not (RAW / f"{n}.png").exists()]
     RAW.mkdir(parents=True, exist_ok=True)
     script = image_skills.require(image_skills.CODEX_IMAGE)
     rc_all = 0
     for n in names:
         out = RAW / f"{n}.png"
+        job_name = art_job_name.from_out_path(out, size_or_view="1024 px")
+        art_job_name.write_item_txt(RAW, job_name)
+        env = dict(os.environ, RM_ART_JOB_NAME=job_name)
         cmd = [sys.executable, str(script), "edit", "--out", str(out), "--prompt", COMMON + JOBS[n],
-               "--image", str(SCRAPPER), "--timeout", "1200", "--force"]
+               "--image", str(SCRAPPER), "--timeout", "1200", "--job-name", job_name, "--force"]
         print(f"== {n}", flush=True)
-        rc = subprocess.call(cmd)
+        rc = subprocess.call(cmd, env=env)
         print(f"   rc={rc} exists={out.exists()}", flush=True)
         rc_all = rc_all or rc
     return rc_all
@@ -120,12 +125,17 @@ REDO_PROMPT = (
 
 def redo(name, brief):
     """One redo of a judged flaw: edit the candidate's own raw drawing, written as raw/<name>_r2.png."""
+    import os
+    import art_job_name
     script = image_skills.require(image_skills.CODEX_IMAGE)
     out = RAW / f"{name}_r2.png"
+    job_name = art_job_name.from_out_path(out, size_or_view="1024 px")
+    art_job_name.write_item_txt(RAW, job_name)
+    env = dict(os.environ, RM_ART_JOB_NAME=job_name)
     cmd = [sys.executable, str(script), "edit", "--out", str(out), "--prompt", REDO_PROMPT.format(brief=brief),
-           "--image", str(RAW / f"{name}.png"), "--timeout", "1200", "--force"]
+           "--image", str(RAW / f"{name}.png"), "--timeout", "1200", "--job-name", job_name, "--force"]
     print(f"== redo {name}", flush=True)
-    return subprocess.call(cmd)
+    return subprocess.call(cmd, env=env)
 
 
 if __name__ == "__main__":

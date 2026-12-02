@@ -81,13 +81,17 @@ def jobs(wave):
 
 
 def run(job, log):
+    import art_job_name
     name, mode, imgs, prompt = job
     out = R + "/raw/" + name + ".png"
-    cmd = [sys.executable, CI, mode, "--out", out, "--prompt", prompt, "--timeout", "600", "--force"]
+    job_name = art_job_name.from_out_path(out, job_id=name)
+    art_job_name.write_item_txt(os.path.dirname(out), job_name)
+    cmd = [sys.executable, CI, mode, "--out", out, "--prompt", prompt, "--timeout", "600", "--job-name", job_name, "--force"]
     for i in imgs:
         cmd += ["--image", i]
     t = time.time()
-    p = subprocess.run(cmd, capture_output=True, text=True, timeout=720)
+    env = dict(os.environ, RM_ART_JOB_NAME=job_name)
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=720, env=env)
     ok = os.path.isfile(out) and p.returncode == 0
     with lock:
         log.write("%s %s rc=%d %.0fs %s\n" % ("OK" if ok else "FAIL", name, p.returncode, time.time() - t,
