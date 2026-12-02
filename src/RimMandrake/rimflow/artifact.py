@@ -283,6 +283,7 @@ def accept(path, kind, official=False, by="owner", write=False, at=None):
     # readable, every citation would look dangling — a false alarm on 144 items, which
     # would train everyone to ignore this report forever.
     if not provided:
+        judged, unjudged = {}, len(cites)
         dangling, fresh = {}, set()
         note = ("⛔ **The artifact provided NO readable defNames**, so no citation was "
                 "judged. This is reported rather than treated as 'everything is "
@@ -351,8 +352,13 @@ def accept(path, kind, official=False, by="owner", write=False, at=None):
         w("_…and %d more._\n" % (len(fresh) - 60))
 
     w("## ✅ Still resolves\n")
-    w("%d of %d cited names are present in the artifact.\n"
-      % (len(known) - len(dangling), len(known)))
+    if not provided:
+        w("_Not judged — the artifact provided no readable defNames._\n")
+    else:
+        w("%d of %d judged cited names are present in the artifact "
+          "(%d of %d cited names overall; %d not judged).\n"
+          % (len(judged) - len(dangling), len(judged),
+             len(known & provided), len(known), unjudged))
 
     text = "\n".join(L) + "\n"
     if write:
