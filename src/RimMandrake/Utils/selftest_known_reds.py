@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """selftest_known_reds.py -- TE1's own test: plant a new red, alarm; plant a listed red, silence; an entry past its age
 alarms; an entry with no open item is refused and covers nothing; a new red on an open alarm is said, not swallowed."""
+import atexit
 import json
 import re
 import os
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -12,11 +14,15 @@ FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-TMP = Path(tempfile.mkdtemp())
+TMP = Path(tempfile.mkdtemp(prefix="selftest_known_reds_"))
+atexit.register(shutil.rmtree, TMP, ignore_errors=True)
 os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "ops")
 (TMP / "ops").mkdir()
 os.environ["RM_STREAMS_BENCH"] = str(TMP)
 os.environ["RM_KNOWN_REDS"] = str(TMP / "known.json")
+os.environ["RM_NIGHTLY_HELD"] = "0"
+os.environ.pop("METRONOME_DEADLINE", None)
+os.environ.pop("RM_OPS_WATCH_RULES", None)
 (TMP / "Transient").mkdir()
 import known_reds as K  # noqa: E402
 import ops_watch as OW  # noqa: E402
@@ -376,6 +382,7 @@ PC.read_ledger = lambda **_kw: list(_events)
 # the live phase table hands rm-ops-watch.timer to the metronome, and a pass without --metronome-gen then files nothing;
 # that fence is selftest_ops_watch_compose's. Here the filing path itself runs, so no phase owns the old clock.
 import metronome  # noqa: E402
+_saved_owner_of = metronome.owner_of
 metronome.owner_of = lambda timer, table_path=None: None
 try:
     rc, seen = wire_pass(ARGV)
@@ -437,7 +444,7 @@ try:
 finally:
     OW.COLLECTORS.clear()
     OW.COLLECTORS.update(_saved_collectors)
-    OW.steve_release_start, PC.read_ledger = _saved_release, _saved_ledger
+    OW.steve_release_start, PC.read_ledger, metronome.owner_of = _saved_release, _saved_ledger, _saved_owner_of
 
 print("known_reds: " + ("FAIL %d" % len(FAILS) if FAILS else "ok"))
 sys.exit(1 if FAILS else 0)
