@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "gemini-4-neon-high",
+    "seconds": 290.5,
+    "transport": "agy --new-project (blind first pass)",
+    "models_reported": [
+     "gemini-4-neon-high"
+    ]
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 51.8
+   }
+  ],
+  "regen": {
+   "error": "Use the pipeline's deterministic prompt edit. No separate prompt-writing model."
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Murrin",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said weak); blocking ['F_INCONSISTENT', 'F_INCONSISTENT', 'DEPARTURE_MISSING']; polish ['LEGIB_32']",
+  "gpt regen: unsettled ['K1', 'K2', 'K3'], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "8152460bf403"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v5",
+   "sha": "78b1bec5ec52"
+  },
+  "severity": {
+   "tag": "severity@v6",
+   "sha": "6f57c598324b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "b9730240fc6088483e073582bce0df80fdc5d24715d893b7e61129c52109fab4",
+  "east.png": "16aac25b4c2613e4cca6585df24b29085fb265b973cf98e3c21eb95838893117",
+  "north.png": "1a1afab20f9f9613e7651f7e92fa76d722246c3ce34d3a5b96ffc8d245085db4",
+  "scale.png": "5770b809678cb721e04a471b555a80bacada570e6cd331acc4a9058a16182cad",
+  "siblings.png": "89932668fc3cd3586894951e03820121d04334bfc22fe0704ed3e3cd0219df41",
+  "facings.png": "5e302f896ea609b2ee45f0932157622b55f4883bf0712560c72525733f358424"
+ },
+ "source_sha256": {
+  "south": "b9730240fc6088483e073582bce0df80fdc5d24715d893b7e61129c52109fab4",
+  "east": "525cb84dc809f9085efbc2a35234d3632069a90671247ec1228f0f4e152bc0a7",
+  "north": "1a1afab20f9f9613e7651f7e92fa76d722246c3ce34d3a5b96ffc8d245085db4",
+  "scale": "5770b809678cb721e04a471b555a80bacada570e6cd331acc4a9058a16182cad",
+  "siblings_Kept side view": "525cb84dc809f9085efbc2a35234d3632069a90671247ec1228f0f4e152bc0a7"
+ }
+}
