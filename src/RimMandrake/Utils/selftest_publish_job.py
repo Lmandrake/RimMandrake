@@ -21,6 +21,8 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
+import shared_lists
+
 PUBLISH_PY = os.path.join(HERE, "publish.py")
 BASE = tempfile.mkdtemp(prefix="pubjob-", dir=os.path.expanduser("~/.cache"))
 # at the door this test runs under a publish that holds a slot: a holder that inherits the mark passes the gate at once
@@ -67,14 +69,17 @@ def g(*a, cwd):
 
 
 def clone(tmp):
-    """-> a work clone of a bare origin whose door runs one probe check (it takes the tree-check slot)."""
+    """Return a work clone whose source edit selects one pipeline probe and takes the tree-check slot."""
     bare, seed, work = (os.path.join(tmp, n) for n in ("origin.git", "seed", "work"))
     g("init", "-q", "--bare", "-b", "main", bare, cwd=tmp)
     g("clone", "-q", bare, seed, cwd=tmp)
     real = json.load(open(os.path.join(HERE, "publish_tree_checks.json"), encoding="utf-8"))
     os.makedirs(os.path.join(seed, os.path.dirname(TREE_CHECKS)))
-    json.dump({"timeout_s": 120, "skip_when_only": real["skip_when_only"], "checks": [{"test": "probe.py", "fix": "f"}]},
+    json.dump({"timeout_s": 120, "skip_when_only": real["skip_when_only"], "checks": []},
               open(os.path.join(seed, TREE_CHECKS), "w"))
+    shared_lists.write_pipeline_tests(seed, {"pipeline_files": ["src/*.py"], "tests": [
+        {"test": "probe.py", "inputs": ["src/*.py"]},
+    ]})
     open(os.path.join(seed, "probe.py"), "w").write(PROBE)
     os.makedirs(os.path.join(seed, "src"), exist_ok=True)
     open(os.path.join(seed, "src", "x.py"), "w").write("x = 1\n")
