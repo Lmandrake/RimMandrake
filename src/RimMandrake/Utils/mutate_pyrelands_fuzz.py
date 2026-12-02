@@ -84,34 +84,51 @@ def _raise_on_signal(signum, _frame):
 
 
 def main(argv):
-    for sig in (signal.SIGTERM, signal.SIGHUP):
-        signal.signal(sig, _raise_on_signal)
-    only = int(argv[0]) if argv else None
+    for sig in (signal.SIGTERM, getattr(signal, "SIGHUP", None)):
+        if sig is not None:
+            signal.signal(sig, _raise_on_signal)
+    only = None
+    if argv:
+        try:
+            only = int(argv[0])
+        except ValueError:
+            print(f"ERROR: invalid mutation number {argv[0]!r} (expected 1..{len(MUTATIONS)})")
+            return 2
+        if not (1 <= only <= len(MUTATIONS)):
+            print(f"ERROR: mutation number {only} out of range (expected 1..{len(MUTATIONS)})")
+            return 2
     caught = missed = 0
     for n, (f, old, new, label) in enumerate(MUTATIONS, 1):
-        if only and n != only:
+        if only is not None and n != only:
             continue
         p = os.path.join(K, f)
-        orig = open(p, "rb").read()
+        with open(p, "rb") as fh:
+            orig = fh.read()
         text = orig.decode("utf-8")
         if text.count(old) != 1:
             print(f"{n:2d} SKIP (pattern matches {text.count(old)}x) {label}")
             missed += 1
             continue
         try:
-            open(p, "wb").write(text.replace(old, new).encode("utf-8"))
+            with open(p, "wb") as fh:
+                fh.write(text.replace(old, new).encode("utf-8"))
             time.sleep(4)
             os.utime(p, None)
             rc = subprocess.run([sys.executable, FUZZ, "--fuzz-scale", "0.5"], capture_output=True, text=True)
             out = rc.stdout + rc.stderr
-            failed = rc.returncode != 0 and "selftest build FAILED" not in out
             first = next((l for l in out.splitlines() if l.startswith("FAIL")), "")
-            print(f"{n:2d} {'CAUGHT' if failed else 'MISSED'} {label} | {first}")
+            # A real catch needs both a non-zero exit AND a FAIL line from the fuzz itself; a build failure
+            # or an unrun harness crash (traceback / missing winbuild) has no FAIL line and must not read CAUGHT.
+            failed = rc.returncode != 0 and "selftest build FAILED" not in out and bool(first)
+            detail = first or (next((l for l in out.splitlines() if l.strip()), "") if rc.returncode != 0 else "")
+            print(f"{n:2d} {'CAUGHT' if failed else 'MISSED'} {label} | {detail}")
             caught += failed
             missed += not failed
         finally:
-            open(p, "wb").write(orig)
-            assert open(p, "rb").read() == orig, "restore failed"
+            with open(p, "wb") as fh:
+                fh.write(orig)
+            with open(p, "rb") as fh:
+                assert fh.read() == orig, "restore failed"
     print(f"mutations: {caught} caught, {missed} missed/skipped")
     return 1 if missed else 0
 
