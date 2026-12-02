@@ -15,8 +15,10 @@ too fluid otherwise. Wrong phase." Cases, all on temp trees and fake systemctl (
      none runs nothing; the 13 publish tree checks still run
   7  the clean clone: made from origin, reset to origin/main each run, and the sweep runs inside it with ~/.local/bin
 """
+import atexit
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -26,8 +28,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
 TMP = tempfile.mkdtemp(prefix="nightly_scope_")
+atexit.register(shutil.rmtree, TMP, True)
 os.environ["RM_OPS_WATCH_DIR"] = os.path.join(TMP, "ops")
 os.makedirs(os.environ["RM_OPS_WATCH_DIR"])
+# isolate publish.pipeline_checks from the live host's /home/mandrake/rm/.check-slots lock
+os.environ["PUBLISH_RM_ROOT"] = os.path.join(TMP, "rm")
+os.makedirs(os.environ["PUBLISH_RM_ROOT"])
 os.environ.pop("RM_NIGHTLY_HELD", None)
 
 import nightly_scope as NS   # noqa: E402
