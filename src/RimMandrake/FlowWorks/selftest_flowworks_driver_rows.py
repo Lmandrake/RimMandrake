@@ -71,15 +71,16 @@ def main():
     check("a result without the assembly sha is not read", "T6_dehydration_readable" not in g)
     check("no repo DLL sha -> nothing read", V.driver_rows_at("H", ns=d) == {})
 
-    # the chain half, on a real TestContext with the pool and the hash pinned
-    real_at, real_hash = V.driver_rows_at, ST.mod_hash
+    # the chain half, on a real TestContext with the pool and the hash pinned (isolate reuse too: never read northstar/ on disk)
+    real_at, real_hash, real_reuse = V.driver_rows_at, ST.mod_hash, V.driver_rows_reusable
     V.driver_rows_at = lambda h, ns=None, dll_sha=None: real_at("H", ns=d, dll_sha="DLL")
+    V.driver_rows_reusable = lambda exclude=(), ns=None, dll_sha=None: (None, {})
     ST.mod_hash = lambda _dir: "H"
     try:
         t = _T()
         V._driver_live_report(t, V.THIRST_LIVE, "thirst_live.py", "ITEM")
     finally:
-        V.driver_rows_at, ST.mod_hash = real_at, real_hash
+        V.driver_rows_at, ST.mod_hash, V.driver_rows_reusable = real_at, real_hash, real_reuse
     by = {c.name: c for c in t.components}
     check("one component per THIRST_LIVE row", [c.name for c in t.components] == [r[0] for r in V.THIRST_LIVE])
     check("driver FAIL -> FAIL", by["T15_slime_effects"].verdict == "FAIL")
@@ -101,6 +102,7 @@ def main():
           emits is not None and {"sprinkler.draws_and_wets", "T21_drinking_reserve"} <= emits)
     check("a driver with no PLAN -> None (every row named on it stays its)", V.driver_emits("no_such_driver.py") is None)
     V.driver_rows_at = lambda h, ns=None, dll_sha=None: {}
+    V.driver_rows_reusable = lambda exclude=(), ns=None, dll_sha=None: (None, {})
     ST.mod_hash = lambda _dir: "H"
     try:
         t = _T()
@@ -108,7 +110,7 @@ def main():
         tt = _T()
         V._driver_live_report(tt, V.THIRST_LIVE, "thirst_live.py", "ITEM")
     finally:
-        V.driver_rows_at, ST.mod_hash = real_at, real_hash
+        V.driver_rows_at, ST.mod_hash, V.driver_rows_reusable = real_at, real_hash, real_reuse
     by = {c.name: c for c in t.components + tt.components}
 
     def cause(rid):
