@@ -40,6 +40,7 @@ def main():
     os.environ["ART_LEDGER_DIR"] = str(tmp / "ledger")
     os.environ["ART_SRC_ROOT"] = str(tmp / "src")
     os.environ["ART_SEAT"] = "BUILD"
+    os.environ["ART_CARD_LEDGERS"] = str(tmp / "ledger")
     sys.path.insert(0, str(HERE))
     import artledger as L
     import art
@@ -231,11 +232,11 @@ def main():
     L.purge(ssz, owner_said="reject+purge on sheet fx_sheet_2026-10-05",
             via="Transient/biome_ffar/fx_sheet_2026-10-05.decisions.json")
     sev = L.Index().purged[ssz]
-    check(art.main(["sheet-said"]) == 1 and any(e["id"] == sev["id"] for e in L.sheet_said_events()),
-          "sheet-said flags a purge with our tag in said (exit 1)")
     old_root = L.REPO_ROOT
     L.REPO_ROOT = root
     try:
+        check(art.main(["sheet-said"]) == 1 and any(e["id"] == sev["id"] for e in L.sheet_said_events()),
+              "sheet-said flags a purge with our tag in said (exit 1)")
         rc = art.main(["sheet-said", "--fix"])
     finally:
         L.REPO_ROOT = old_root
