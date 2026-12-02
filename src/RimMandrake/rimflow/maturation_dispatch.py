@@ -1742,9 +1742,8 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
             continue
         live_total += 1
         bars = [i for i in ids if i != "table_version"]
-        whole_versions = cfg.get("whole_version_builds") or {}
-        version = f.get("version")
-        whole = version and whole_versions.get(mod) == version
+        # The first report-card pilot holds this scoped version in one builder brief.
+        whole = mod == "Ignition" and f.get("version") == "0.1.0"
         batch = bars if whole else batch_of(bars, cfg.get("build_batch_bars"))
         if len(batch) < len(bars):
             row["batch"] = batch
@@ -4389,6 +4388,14 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             continue
         mod, s = row["mod"], st["mods"][row["mod"]]
         cfg = MM.for_mod(base, mod)     # decide priced this pin already; the closures above read this binding
+        if row.get("cert_rerun_key"):   # stale stamps only: one zero-token certificate rerun (cert_rerun_launch)
+            if cert_rerun_launch(cfg, st, row, now, fx):
+                done.append(row)
+            continue
+        if row.get("cert_reds"):        # red deciders: their items and one builder (cert_launch)
+            if cert_launch(root, cfg, st, row, now, fx, known, do_file):
+                done.append(row)
+            continue
         blind = row.get("stage") == "blind_challenge"
         cards = any(entry.get("cards") and (entry.get("unit") in (row.get("beside") or [])
                     or entry.get("version") and entry["version"] == row.get("version"))
@@ -4431,14 +4438,6 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             else:
                 row.update(decision="launch_failed", why=text, need="%s: the holder run on its road-back items did not "
                            "start (%s); never retried on its own" % (mod, text))
-            continue
-        if row.get("cert_rerun_key"):   # stale stamps only: one zero-token certificate rerun (cert_rerun_launch)
-            if cert_rerun_launch(cfg, st, row, now, fx):
-                done.append(row)
-            continue
-        if row.get("cert_reds"):        # red deciders: their items and one builder (cert_launch)
-            if cert_launch(root, cfg, st, row, now, fx, known, do_file):
-                done.append(row)
             continue
         sh = row.get("share") if isinstance(row.get("share"), dict) else None
         if row.get("game_deploy_start"):    # the visit's game copy is read and deployed in its own unit first

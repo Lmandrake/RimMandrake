@@ -37,9 +37,26 @@ collaboration transport exposes no usage, Windows install state for Ignition, or
 
 ## Publish evidence
 
+Dispatch's automatic seed and first-version lock recorded the Stage 1 exit at `52023d840ad`. This wrote the
+locked bar pins and put the stage record at Preflight. The Designer pass stopped at the gate. The build
+ticket stays blocked on the live refusal-to-fixer route.
+
 The Dispatch fix landed at `e016c9b16066`. The publish gate reproduced the missing simulator boundary-page
 registration on the upstream baseline. That is a pre-existing form fault, class **RARE** for Ignition's lock,
 which can publish without editing the simulator. The simulator unittest suite passed. The gate also reproduced
 a mismatched Gimme Some Slack Stage 6 fixture and missing Explosive Knockback fixture records on the same
 baseline. Those fixture failures are **NOT ON PATH** for Ignition's design lock. The automatic refusal-to-fixer
 transport is the separate **BLOCKS** reading above.
+
+The independent Dispatch read caught a stale certificate reaching the judge launcher after a finished builder.
+The regression reproduced the missing-cap error and passed after Dispatch gave certificate work priority.
+The same suite now checks the actual Ignition name and version in Dispatch. The pilot selection lives in the
+Dispatch decision so its test uses the normal fleet settings fixture. The review service accepted a scoped
+packet with the changed files, boundary and deciding test after refusing the full packet for its size.
+The scoped read included Dispatch before this run noticed its existing review flag. That flag governs any
+further review. The configuration's only finding was the deciding test gap. Moving the pilot selection to
+the decision closes that gap without a new fleet setting.
+
+The final Dispatch repair passed the report-card, Dispatch, autonomy and blind-round suites directly with
+the publish test guard enabled. The publish receipt records those runs in place of the broad pipeline
+queue. The lock receipt likewise records a direct pass of its one selected pre-design concept suite.

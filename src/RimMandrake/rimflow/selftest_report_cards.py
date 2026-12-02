@@ -205,13 +205,14 @@ def t_a_completion_on_an_older_commit_counts_by_the_delta_only():
 
 
 def t_whole_version_build_launch_gets_all_owed_bars():
+    mod = "Ignition"
     bars = [f"B{i}" for i in range(8)]
-    settings = cfg(build_batch_bars=6, whole_version_builds={MOD: "0.1.0"})
-    current = {MOD: offline_facts(version="0.1.0", refused_bars=bars)}
-    later = {MOD: offline_facts(version="0.2.0", refused_bars=bars)}
+    settings = cfg(advancing=[mod], build_batch_bars=6)
+    current = {mod: offline_facts(mod=mod, version="0.1.0", refused_bars=bars)}
+    later = {mod: offline_facts(mod=mod, version="0.2.0", refused_bars=bars)}
     row, launches = MD.decide(settings, {}, current, NOW)
     other, other_launches = MD.decide(settings, {}, later, NOW)
-    return ok(launches == other_launches == [MOD] and "batch" not in row[0]
+    return ok(launches == other_launches == [mod] and "batch" not in row[0]
               and other[0].get("batch") == bars[:4],
               "whole-version-build-launch-gets-all-owed-bars: the listed version takes all bars and a later version "
               "keeps the configured split (%s; %s)" % (row[0].get("batch"), other[0].get("batch")))
@@ -1228,6 +1229,31 @@ def t_ticketless_judge_backstop_books_its_failed_launch():
     return ok(book and book[-1]["version"] == "0.3.0" and launch.call_count == 1 and rows[0].get("need")
               and after[0]["decision"] == "stopped" and not again,
               "the finished builder's version starts a ticketless backstop with a bounded failure")
+
+
+def t_ticketless_judge_waits_for_certificate_rerun():
+    root, _, _ = _make_mod_repo()
+    st = {"mods": {MOD: {"launches": [{"unit": "rm-builder", "stage": "offline_build",
+                                     "version": "0.3.0", "cards": True}]}}}
+    stale = {"bar": "B1", "test": "T_OFF", "clause": "ran_on_this_build", "status": "REFUSED",
+             "observed": "the recorded run was on build-old",
+             "would_pass": "runs_today.build == build-new",
+             "smallest_fix": "maturation.py certificate TestMod --run"}
+    facts = {MOD: blind_facts(live_units=[], certificate={"ok": False, "rows": [stale]})}
+    rows, launches = MD.decide(cfg(), st, facts, NOW)
+    row = rows[0]
+    calls = []
+
+    def rerun(mod, key):
+        calls.append((mod, key))
+        return 0, "STARTED rm-cert-rerun", "rm-cert-rerun"
+
+    with patch.object(MD, "launch_card_look") as judge:
+        done = MD.execute(root, cfg(), st, rows, launches, NOW, fx={"known": set, "cert_rerun": rerun})
+    key = row.get("cert_rerun_key")
+    return ok(key and "cap" not in row and calls == [(MOD, key)] and done == [row]
+              and not judge.called and st["mods"][MOD]["cert_rerun"]["unit"] == "rm-cert-rerun",
+              "a finished report-card build with stale certificate stamps runs the zero-token rerun before any judge")
 
 
 def t_prepared_role_resolves_its_room_and_concrete_model():
@@ -2845,6 +2871,7 @@ def main(argv=None):
              t_a_withdrawn_scope_does_not_cut_a_live_run,
              t_the_stop_follows_the_switch_that_issued_it,
              t_ticketless_judge_backstop_books_its_failed_launch,
+             t_ticketless_judge_waits_for_certificate_rerun,
              t_prepared_role_resolves_its_room_and_concrete_model,
              t_a_fork_watchdog_measures_the_forks_session,
              t_a_readable_exit_does_not_wait_for_settle,

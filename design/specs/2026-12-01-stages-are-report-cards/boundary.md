@@ -90,9 +90,9 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ### Production entry points
 
-- **whole-version-build-launch-gets-all-owed-bars.** A version listed in Dispatch's `whole_version_builds`
-  receives every currently owed offline bar in the first holder brief. Other versions keep their configured batch
-  size. The usual entry holds, caps and one-live-run fence still apply.
+- **whole-version-build-launch-gets-all-owed-bars.** The first report-card pilot, Ignition 0.1.0, receives
+  every currently owed offline bar in the first holder brief. Other versions keep their configured batch size.
+  The usual entry holds, caps and one-live-run fence still apply.
 - **live-builder-reloads-under-one-unit.** The production builder unit takes the reload path with standing rows,
   retains the clone and game lock and spends no trial. The fixture completes offline build, blind challenge and
   in-game acceptance and reaches the walk brief using the recorded in-game row.
@@ -109,6 +109,8 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   lifted, on the owner's and control's layers. A mod switch mirrored in the hold reader retains its control scope.
 - **ticketless-judge-backstop-books-its-failed-launch.** The builder's booked version still selects the program
   judge after the builder ends. A failed judge start is booked and stops or retries by the existing rule.
+- **ticketless-judge-waits-for-certificate-rerun.** When the finished builder's blind round owes a certificate
+  refresh, Dispatch starts the zero-token refresh before the ticketless judge.
 - **prepared-role-resolves-its-room-and-concrete-model.** A relative Read of the role in the prepared room counts
   as allowed. Preparation uses the configured concrete model.
 - **a-fork-watchdog-measures-the-fork's-session.** The watchdog applies the spend bound to the new fork, starting
