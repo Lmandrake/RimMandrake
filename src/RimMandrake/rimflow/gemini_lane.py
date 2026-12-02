@@ -7,7 +7,12 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import time
+
+_UTILS = str(Path(__file__).resolve().parent.parent / "Utils")
+if _UTILS not in sys.path:
+    sys.path.insert(0, _UTILS)
 
 DEFAULT_MODEL = "gemini-4-neon-high"
 POOL = "agy"

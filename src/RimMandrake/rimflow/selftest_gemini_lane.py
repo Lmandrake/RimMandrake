@@ -236,6 +236,18 @@ def t_agy_claude_model_is_admitted_and_booked_to_its_own_pool():
                                   "--model", bad_model, "--dry-run"])
                 assert rc == 4 and json.loads(buf.getvalue())["decision"] == "refused", (bad_model, rc, buf.getvalue())
 
+    # Standalone import with only rimflow on sys.path (acceptance form) still resolves Utils imports.
+    import subprocess
+    code = (
+        "import sys; sys.path = [p for p in sys.path if not p.endswith('Utils')]; "
+        "sys.path.insert(0, 'src/RimMandrake/rimflow'); "
+        "import gemini_lane as GL; import time_budget; "
+        "assert GL.usable_model('claude-opus-5-5-high', listed=GL.KNOWN_MODELS)"
+    )
+    standalone = subprocess.run([sys.executable, "-c", code], cwd=Path(__file__).resolve().parents[3],
+                                capture_output=True, text=True)
+    assert standalone.returncode == 0, standalone.stderr
+
     # (4) work_router.py send --help states claude- models, agy claude+gpt pool, and bridge work on Archmagi.
     help_buf = io.StringIO()
     with contextlib.redirect_stdout(help_buf):
