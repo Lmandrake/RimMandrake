@@ -1598,10 +1598,13 @@ def decide(plan, f, polled=True) -> dict:
             return {**base, "do": "poll", "poll": True, "why": "; ".join(need)}
         if under and polled:            # an account confirmed by a fresh reading beats a stop on one that is not
             can = [a for a in can if take(a)[1]] or can
+        req_can = can
+        if len(can) > 1 and rate:       # F4: skip a <1 h thin target for automatic pick when a healthier account exists
+            can = [a for a in can if rd[a]["left"] - rules[a]["line"] > rate] or can
         ch = choices(plan, f, can, stay=False) if len(can) > 1 else {}
         nxt = best_of(ch, order) if ch else (can[0] if can else None)
         for q in open_requests(plan, f):
-            if q["to"] in can:
+            if q["to"] in req_can:
                 nxt = q["to"]
         if nxt is not None:
             how = ("no step uses %s now" % live) if rl is None else (
