@@ -7,12 +7,13 @@ and the Dispatcher half is checked from a `next --peek` text to the words FOUNDR
 """
 import os
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
-from rimflow import dispatcher, model, testpilot_route as R             # noqa: E402
+from rimflow import control, dispatcher, model, testpilot_route as R    # noqa: E402
 import selftest_built as sb                                             # noqa: E402
 
 PASS, FAIL = [], []
@@ -50,7 +51,8 @@ def kind(v):
 def t_threshold_two_stays_three_routes():
     assert Log().runs("fail", "partial").verdict() is None, "two misses are still worth a retest"
     v = Log().runs("fail", "partial", "fail").verdict()
-    assert kind(v) == "streak" and "3 non-pass" in v["why"], "three misses route, fail and partial alike: %r" % v
+    assert kind(v) == "streak" and "3 non-pass" in v["why"] and "UNMEASURED" not in v["why"], (
+        "three misses route, fail and partial alike: %r" % v)
 
 
 def t_an_unmeasured_run_is_in_no_pilot_streak():
@@ -275,10 +277,23 @@ def t_open_states_pinned_to_the_model():
 CASES = [v for k, v in sorted(globals().items()) if k.startswith("t_") and callable(v)]
 
 if __name__ == "__main__":
-    for fn in CASES:
+    with tempfile.TemporaryDirectory(prefix="selftest_testpilot_route_") as _tmp:
+        _db = os.path.join(_tmp, "control.db")
+        control.init(_db)
+        _saved = {k: os.environ.get(k) for k in ("RM_CONTROL_DB", "RM_RUN_VOIDS_FILE")}
+        os.environ["RM_CONTROL_DB"] = _db
+        os.environ["RM_RUN_VOIDS_FILE"] = os.path.join(_tmp, "voids.jsonl")
         try:
-            fn(); PASS.append(fn.__name__); print("ok    " + fn.__name__)
-        except (AssertionError, model.TransitionError) as e:
-            FAIL.append(fn.__name__); print("FAIL  %s\n        %s" % (fn.__name__, e))
+            for fn in CASES:
+                try:
+                    fn(); PASS.append(fn.__name__); print("ok    " + fn.__name__)
+                except (AssertionError, model.TransitionError) as e:
+                    FAIL.append(fn.__name__); print("FAIL  %s\n        %s" % (fn.__name__, e))
+        finally:
+            for _k, _v in _saved.items():
+                if _v is None:
+                    os.environ.pop(_k, None)
+                else:
+                    os.environ[_k] = _v
     print("\n%d/%d passed" % (len(PASS), len(PASS) + len(FAIL)))
     sys.exit(1 if FAIL else 0)
