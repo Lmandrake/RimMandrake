@@ -130,6 +130,25 @@ def main():
                      (("RM_PromotionProofs.cs",), "public static string ProofLadder(string arg)")):
         if sig not in open(os.path.join(fw, "Source", *rel), encoding="utf-8").read():
             fails.append("%s: %s missing" % ("/".join(rel), sig))
+    lp_src = open(os.path.join(HERE, "lines_proof.py"), encoding="utf-8").read()
+    if "site_calm_restore" not in lp_src:
+        fails.append("main() calls site_calm without restoring it via site_calm_restore in finally")
+    # missing net= in ProofPower/ProofCord must not vacuously pass None == None != "-1"
+    orig_fb = LP.FakeBridge
+    class _NoNet(orig_fb):
+        def lproof(self, m, a, cell):
+            txt = orig_fb.lproof(self, m, a, cell)
+            if m in ("ProofPower", "ProofCord"):
+                return " ".join(t for t in txt.split() if not t.startswith("net="))
+            return txt
+    LP.FakeBridge = _NoNet
+    try:
+        with tempfile.TemporaryDirectory() as d2:
+            _, got_nn, _ = run(d2, "no_net", "--only", "CORD_DECK_LAMP_LIT")
+            if got_nn.get("CORD_DECK_LAMP_LIT", {}).get("detail", {}).get("mock") == "PASS":
+                fails.append("CORD_DECK_LAMP_LIT passed vacuously when net= was missing (None == None != '-1')")
+    finally:
+        LP.FakeBridge = orig_fb
     for f in fails:
         print("FAIL " + f)
     print("lines proof mock: %d rows, %d can-fail faults, %s" % (len(LP.ROW_IDS), len(CAN_FAIL), "ok" if not fails else "FAIL"))
