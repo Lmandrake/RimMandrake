@@ -87,6 +87,8 @@ check("markdown prints UNMEASURED, not 0.0, for an errored estimate row",
       len(w1_cols) == 7 and w1_cols[5] == "UNMEASURED")
 
 # the live call is not refused by the client's read-only guard (A1/A2 read UNMEASURED exit 3 on 2026-11-04 without this)
+os.environ.setdefault("RIMBRIDGE_SESSION_LOG", "")
+os.environ.setdefault("RIMBRIDGE_EVIDENCE_LOG", "")
 import rimbridge_client  # noqa: E402
 check("texture_memory passes the read-only guard",
       rimbridge_client.RimBridge.looks_read_only(object.__new__(rimbridge_client.RimBridge), "jawa/texture_memory", {}))
