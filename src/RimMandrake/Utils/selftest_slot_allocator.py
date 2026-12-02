@@ -8,8 +8,10 @@ one line. No real transcript, meter or ledger is read: every path is a fixture u
 
     python3 src/RimMandrake/Utils/selftest_slot_allocator.py
 """
+import atexit
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -21,7 +23,18 @@ sys.path.insert(0, str(HERE))
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")   # no live account plan, Burn Mode or Codex brake is read
 import slot_allocator as SA  # noqa: E402
 import account_live as AL  # noqa: E402
-_CA = tempfile.mkdtemp(prefix="slotalloc_ca_")  # fake switchers: the live login, never the real claude-account
+
+_TMPDIRS: list[str] = []
+
+
+def _mkdtemp(prefix="slotalloc_"):
+    d = tempfile.mkdtemp(prefix=prefix)
+    _TMPDIRS.append(d)
+    return d
+
+
+atexit.register(lambda: [shutil.rmtree(d, ignore_errors=True) for d in _TMPDIRS])
+_CA = _mkdtemp("slotalloc_ca_")  # fake switchers: the live login, never the real claude-account
 
 FAILS = []
 H = 3600.0
@@ -74,7 +87,7 @@ R["split"] = {"rule": "share", "builder_share": 0.25}
 # this file tests the pace math itself, so it turns the advisory pass off. The advisory pass has its own cases in
 # selftest_slot_allocator_v3.py.
 R["advisory"] = {"enabled": False}
-_LEGACY_RULES = Path(tempfile.mkdtemp()) / "slot_rules_legacy.json"
+_LEGACY_RULES = Path(_mkdtemp("slotalloc_rules_")) / "slot_rules_legacy.json"
 _LEGACY_RULES.write_text(json.dumps(R))
 os.environ["RM_SLOT_RULES"] = str(_LEGACY_RULES)  # the CLI subprocesses below read the same pinned rules
 
@@ -218,7 +231,7 @@ check("one line: mode, N per seat, why", ln.startswith("CRUISE") and " N=5 BENCH
       and "\n" not in ln, ln)
 
 # ---- instruments on fixtures
-tmp = Path(tempfile.mkdtemp(prefix="slotalloc_"))
+tmp = Path(_mkdtemp("slotalloc_"))
 proj = tmp / "projects" / "-home-mandrake-rm-bench"
 sub = proj / "sess1" / "subagents"
 sub.mkdir(parents=True)
@@ -296,7 +309,7 @@ r = d(_ov, helpers_running={"BENCH": 3, "MATURATION": 0}, helper_spans=None, own
 check("overage: no spans measured -> falls back to the snapshot (2 over x 0.5 h = 1.0)", abs(r["overage"]["accrued_h"] - 1.0) < 1e-6, r["overage"])
 check("span_excess_h integrates edges", SA.span_excess_h([[0, 1800], [900, 3600]], 0, 3600, 1) == (0.25, 0.0),
       SA.span_excess_h([[0, 1800], [900, 3600]], 0, 3600, 1))
-_hs = Path(tempfile.mkdtemp()) / "p" / "s1" / "subagents"
+_hs = Path(_mkdtemp("slotalloc_hs_")) / "p" / "s1" / "subagents"
 _hs.mkdir(parents=True)
 (_hs / "agent-a.jsonl").write_text(json.dumps({"timestamp": SA.iso_z(real_now - 600)}) + "\n")
 os.utime(_hs / "agent-a.jsonl", (real_now - 300, real_now - 300))
@@ -304,7 +317,7 @@ _sps = SA.helper_spans([_hs.parent.parent], real_now, H)
 check("helper_spans reads first record .. last write", len(_sps) == 1 and abs(_sps[0][1] - _sps[0][0] - 300) < 2, _sps)
 
 # R3: resumed transcript's idle gap is not running time
-_g = Path(tempfile.mkdtemp()) / "p" / "s1" / "subagents"
+_g = Path(_mkdtemp("slotalloc_gap_")) / "p" / "s1" / "subagents"
 _g.mkdir(parents=True)
 (_g / "agent-g.jsonl").write_text("".join(json.dumps({"timestamp": SA.iso_z(real_now - t)}) + "\n" for t in (3000, 2900, 300, 200)))
 os.utime(_g / "agent-g.jsonl", (real_now - 200, real_now - 200))
@@ -582,12 +595,24 @@ check("unavailable helper counts do not credit overage debt", r["overage"]["owed
 r = d(ST, helpers_running={"BENCH": 0, "MATURATION": 0})
 check("measured zero helpers still credits (control)", r["overage"]["credited_h"] > 0, r["overage"])
 with tempfile.TemporaryDirectory() as td:
-    missing = Path(td) / "nope"
-    class _P(dict):
-        pass
-    hr = {s: (len(SA.running_helpers([p], NOW, R)) if os.path.isdir(p) and os.access(p, os.R_OK | os.X_OK) else None)
-          for s, p in {"BENCH": missing}.items()}
-    check("a missing transcript dir reads None, not 0", hr == {"BENCH": None}, hr)
+    _env_keys = ("RM_SLOT_PROJECTS", "RM_SLOT_OWNER_LEDGER", "RM_STREAMS_DIR", "RM_OPS_WATCH_DIR", "RM_CLAUDE_ACCOUNT")
+    _saved_env = {k: os.environ.get(k) for k in _env_keys}
+    _mn_save = SA.meter_now
+    os.environ.update(RM_SLOT_PROJECTS=td, RM_SLOT_OWNER_LEDGER=str(Path(td) / "OWNER.jsonl"),
+                      RM_STREAMS_DIR=td, RM_OPS_WATCH_DIR=td, RM_CLAUDE_ACCOUNT=AL.fake_switcher(_CA, "system"))
+    SA.meter_now = lambda now: {"accounts": {}}
+    try:
+        _gm = SA.gather(NOW, R)
+    finally:
+        SA.meter_now = _mn_save
+        for k, v in _saved_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    check("a missing transcript dir reads None, not 0",
+          _gm["helpers_running"] == {"BENCH": None} and _gm["helper_spans"] == {"BENCH": None},
+          (_gm["helpers_running"], _gm["helper_spans"]))
 
 r = d(override=ov(mode="BURN", n=None, seats=None))
 check("a mode-only override splits the mode total by the MATURATION share, not all to BENCH",
@@ -696,16 +721,21 @@ check("cap: MATURATION is not touched by BENCH's sitting cap", r["seats"]["MATUR
 check("cap: the shipped schedule has no session cap (owner 2026-11-04: all token limits rescinded)",
       SA.session_cap_pct() is None, SA.session_cap_pct())
 _sch = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
-json.dump({"roles": [{"name": "Conductor", "session_week_pct_cap": 6}]}, _sch)
-_sch.close()
 _was = os.environ.get("RM_DISPATCHER_SCHEDULE")
-os.environ["RM_DISPATCHER_SCHEDULE"] = _sch.name
-check("cap: a configured value is read from the schedule", SA.session_cap_pct() == 6.0, SA.session_cap_pct())
-if _was is None:
-    os.environ.pop("RM_DISPATCHER_SCHEDULE", None)
-else:
-    os.environ["RM_DISPATCHER_SCHEDULE"] = _was
-os.unlink(_sch.name)
+try:
+    json.dump({"roles": [{"name": "Conductor", "session_week_pct_cap": 6}]}, _sch)
+    _sch.close()
+    os.environ["RM_DISPATCHER_SCHEDULE"] = _sch.name
+    check("cap: a configured value is read from the schedule", SA.session_cap_pct() == 6.0, SA.session_cap_pct())
+finally:
+    if _was is None:
+        os.environ.pop("RM_DISPATCHER_SCHEDULE", None)
+    else:
+        os.environ["RM_DISPATCHER_SCHEDULE"] = _was
+    try:
+        os.unlink(_sch.name)
+    except OSError:
+        pass
 
 # ---- code-review night 2026-10-27 (slot_allocator full-file review)
 # S1: a one-minute reset_at jitter is the same reset for the token dial too, not a reset that drops ALMOST_OUT
@@ -813,11 +843,21 @@ SA.meter_now = lambda now: {"accounts": {"steven": {"week_pct_left": 80.0, "week
                                                     "hours_to_week_reset": 150.0, "source": "MEASURED", "stale": True,
                                                     "week_resets_at": SA.iso_local(NOW + 150 * H)}}}
 SA.load_rules = lambda: R2
+_s6_keys = ("RM_SLOT_PROJECTS", "RM_SLOT_OWNER_LEDGER", "RM_STREAMS_DIR", "RM_OPS_WATCH_DIR", "RM_CLAUDE_ACCOUNT")
+_s6_saved = {k: os.environ.get(k) for k in _s6_keys}
+os.environ.update(RM_SLOT_PROJECTS=str(tmp / "projects"), RM_SLOT_OWNER_LEDGER=str(owner),
+                  RM_STREAMS_DIR=str(streams), RM_OPS_WATCH_DIR=str(tmp / "ops_watch"),
+                  RM_CLAUDE_ACCOUNT=AL.fake_switcher(_CA, "system"))
 try:
     rc = SA.main(["plan", "--account", "steven", "--draw", "10"])
     g = SA.gather(NOW, R2)
 finally:
     SA.meter_now, SA.load_rules = _mn, _lr
+    for k, v in _s6_saved.items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v
 check("S6: plan refuses a MEASURED reading flagged stale (rc 2)", rc == 2, rc)
 check("S6: gather lists no spare from a stale reading", not [x for x in g["spare"] if x["account"] == "steven"],
       g["spare"])
@@ -978,7 +1018,7 @@ r = d({"overage_t": NOW + 0.25 * H, "overage_h": 1.0, "overage_base": {"BENCH": 
       helpers_running={"BENCH": 1, "MATURATION": 0}, owner_window_min=2.0)
 check("R2: overage_t never moves backward", r["state"]["overage_t"] >= NOW + 0.25 * H, r["state"]["overage_t"])
 # R3: set refuses a negative n and a non-finite or negative --hours
-_env = dict(os.environ, RM_STREAMS_DIR=tempfile.mkdtemp())
+_env = dict(os.environ, RM_STREAMS_DIR=_mkdtemp("slotalloc_r3_"))
 for args in (["--n", "-1"], ["--n", "2", "--hours", "-3"], ["--n", "2", "--hours", "nan"], ["--n", "2", "--hours", "inf"]):
     cp = subprocess.run([sys.executable, str(HERE / "slot_allocator.py"), "set", "--owner-said", "x", *args],
                         capture_output=True, text=True, env=_env)
@@ -1014,7 +1054,7 @@ os.environ["RM_CLAUDE_ACCOUNT"] = AL.fake_switcher(_CA, None)
 _pk = SA.pick_burn_account(_old, {"burn_account": "auto"}, "archmagi")
 check("burn account: claude-account unreadable still falls to the newest reading, and says it was unavailable",
       _pk[0] in ("steven", "system") and "unavailable" in _pk[1], _pk)
-_fake = tempfile.mkdtemp() + "/ca"
+_fake = _mkdtemp("slotalloc_fake_") + "/ca"
 Path(_fake).write_text("#!/bin/sh\nhead -c 5000 /dev/zero | tr '\\0' ' '\necho '{\"live\": \"system\", \"x\": \"'$(head -c 4000 /dev/zero | tr '\\0' a)'\"}'\n")
 os.chmod(_fake, 0o755)
 os.environ["RM_CLAUDE_ACCOUNT"] = _fake
@@ -1064,7 +1104,7 @@ r = d(plan_notice=_soft, override=_ovn)
 check("his word set AFTER the soft notice stands over it (BENCH 4)", r["seats"]["BENCH"] == 4, (r["seats"], r["why"]))
 r = d(plan_notice=_soft, override=dict(_ovn, set_at=SA.iso_local(NOW - 3600)))
 check("his word set BEFORE the soft notice yields to it (BENCH 0)", r["seats"]["BENCH"] == 0, (r["seats"], r["why"]))
-_pd = Path(tempfile.mkdtemp())
+_pd = Path(_mkdtemp("slotalloc_pd_"))
 os.environ["RM_SWITCH_PLAN_DIR"] = str(_pd)
 _m = {"system": {"source": "MEASURED", "week_pct_left": 50.0, "week_resets_at": SA.iso_local(NOW + 100 * H),
                  "hours_to_week_reset": 100.0, "stale": False, "age_min": 1.0},
@@ -1082,7 +1122,7 @@ check("plan inputs: no HOLD (no state.json, no gate) -> the pool (49 + 96: syste
 os.environ.pop("RM_SWITCH_PLAN_DIR")
 
 # ---- Burn Mode: the account plan's published state (./acct burn-mode) raises the pace to its target burn, never past it
-_BMD = Path(tempfile.mkdtemp(prefix="slotalloc_bm_"))
+_BMD = Path(_mkdtemp("slotalloc_bm_"))
 
 
 def _bm(target=0.9, state="on", raise_ok=True, age_s=60, account="system"):
