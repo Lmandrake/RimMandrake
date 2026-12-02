@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "c27c2f4ddb7b16b951ac8fb3a641ecc3491f0dd5e3ec4b5a0b54b04fd92d4da5",
+  "mod": "Pyrelands",
+  "version": "0.2.0",
+  "subject": "polish: guard the ordinary rain substitution list",
+  "paths": [
+    "design/concepts/Pyrelands/checks/selftest_ordinary_rain_names.py",
+    "design/concepts/Pyrelands/version/polish.md"
+  ],
+  "reads": [
+    "gemini"
+  ],
+  "offline": {
+    "design/concepts/Pyrelands/checks/selftest_ordinary_rain_names.py": {
+      "ran": true,
+      "result": "PASS",
+      "rc": 0,
+      "last": "PASS: ordinary rain substitutions cover Core and Odyssey rain",
+      "command": "python3 design/concepts/Pyrelands/checks/selftest_ordinary_rain_names.py",
+      "build": "fd6539dc59ef2ae23ac8",
+      "at": "2026-12-02T08:10:41+00:00",
+      "margins": [],
+      "seconds": 0.025
+    }
+  },
+  "visual": false,
+  "deferred": [],
+  "at": "2026-12-02T08:11:34+00:00"
+}
