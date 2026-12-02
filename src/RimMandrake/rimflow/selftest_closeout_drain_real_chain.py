@@ -26,6 +26,7 @@ import io
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -37,11 +38,13 @@ FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_closeout_chain_")
 HOME = os.path.join(TMP, "claude")
+CLONE = os.path.join(TMP, "clone")
 os.environ.update({"RM_DISPATCHER_STATE": os.path.join(TMP, "state"), "TESTQ_QUEUE": os.path.join(TMP, "testq"),
                    "RM_SEAT_LOG_DIR": os.path.join(TMP, "seat_log"), "CLAUDE_CONFIG_DIR": HOME,
                    "RM_RESTART_NOW_DIR": os.path.join(TMP, "restart-now"), "SEAT_RESTART_NO_TICK": "1",
                    "RM_SEAT_RESTART_SCHEDULE": os.path.join(TMP, "sched.json"),
                    "RM_SCRATCH_ROOT": os.path.join(TMP, "scratch"),        # seat_clones: no real scratch clone read
+                   "RIMFLOW_LEDGER": os.path.join(CLONE, "infrastructure", "state", "ledger", "events.jsonl"),
                    "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"})  # no signing or hooks of the user's
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
@@ -53,7 +56,6 @@ import seat_restart as SR  # noqa: E402
 FAILS = []
 SEAT = "BENCH"
 SID = "sid-goodbye-window"
-CLONE = os.path.join(TMP, "clone")
 ORIGIN = os.path.join(TMP, "origin.git")
 SHARD = "infrastructure/state/ledger/events/%s.jsonl" % SEAT
 HELPERS = [("agent-real%d" % i, "real job %d" % i) for i in range(4)]
@@ -222,6 +224,7 @@ def main():
     SR.bridge_reading = lambda seat: {"state": "MEASURED", "holders": []}   # the shared bridge: free (not under test)
     SR.MACHINE = os.path.join(TMP, "no-machine.json")   # no fleet relaunch argv: the fallback launcher never starts
     SR.run_fallback = lambda argv: FAILS.append("the fleet fallback was run: %s" % argv) or "refused in the test"
+    SR._live_jobs = lambda: []        # no live ssh/systemctl probes during R7 wake
     WINDOW = subprocess.Popen(["sleep", "900"])
     PROCS.append(WINDOW)
     born = SR.proc_start(WINDOW.pid)
@@ -295,15 +298,20 @@ def main():
             break
     kills = [r for d, r in res if d == "restart_kill"]
     git("fetch", "-q", "origin")
+    can_pin = hasattr(os, "pidfd_open") and hasattr(signal, "pidfd_send_signal")
     check(SR.unpublished_shard(SEAT, CLONE) is None, "R5 the restart published the shard itself (%s)"
           % SR.unpublished_shard(SEAT, CLONE))
-    check(WINDOW.poll() is not None and any(r.startswith("killed pid %d" % WINDOW.pid) for r in kills),
-          "R5 the shard on origin: the window process is SIGTERMed and dead (%s; state %s)"
-          % (kills or holds(acts, res)[:200], session_state(st).get("state")))
-    rec = SR._read_json(SR.killed_path(SEAT)) or {}
-    check(rec.get("session_id") == SID and not rec.get("aborted")
-          and sorted(rec.get("drained") or {}) == sorted(h for h, _ in HELPERS),
-          "R5 the killed record names this window and carries the 4 drained helpers (%s)" % rec.get("drained"))
+    if can_pin:
+        check(WINDOW.poll() is not None and any(r.startswith("killed pid %d" % WINDOW.pid) for r in kills),
+              "R5 the shard on origin: the window process is SIGTERMed and dead (%s; state %s)"
+              % (kills or holds(acts, res)[:200], session_state(st).get("state")))
+        rec = SR._read_json(SR.killed_path(SEAT)) or {}
+        check(rec.get("session_id") == SID and not rec.get("aborted")
+              and sorted(rec.get("drained") or {}) == sorted(h for h, _ in HELPERS),
+              "R5 the killed record names this window and carries the 4 drained helpers (%s)" % rec.get("drained"))
+    else:
+        check(WINDOW.poll() is None and any(r.startswith("refused") and "pidfd_open" in r for r in kills),
+              "R5 without os.pidfd_open: kill_pid refuses by name and leaves the window alive (%s)" % (kills,))
 
     # R6: reachability. What the helpers made is where the next window reads it ----------------------------------------
     on_origin = subprocess.run(["git", "show", "origin/main:" + SHARD], cwd=CLONE, capture_output=True, text=True,
@@ -318,6 +326,11 @@ def main():
             last = json.loads(f.read().splitlines()[-1])
         finals.append(((last.get("message") or {}).get("content") or [{}])[0].get("text") == "FINAL " + hid)
     check(all(finals), "R6 every helper transcript ends on its final message (%s)" % finals)
+
+    if not can_pin:
+        print("UNMEASURED, not a pass or a fail — R5's pinned-kill and R7's wake-after-kill need os.pidfd_open and "
+              "signal.pidfd_send_signal (%s has none)" % sys.platform)
+        return
 
     # R7 -------------------------------------------------------------------------------------------------------------
     out = io.StringIO()
