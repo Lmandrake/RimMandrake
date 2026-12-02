@@ -194,28 +194,32 @@ def crossing_joints(hoses, crossings=None):
                 for ids, cells in sorted(pairs.items(), key=lambda kv: str(kv[0]))]
     seen = {}
     for c in crossings:
-        seen[frozenset((c.get("upper"), c.get("lower")))] = c
+        seen.setdefault(frozenset((c.get("upper"), c.get("lower"))), []).append(c)
     out, done = [], set()
     for ids, cells in sorted(pairs.items(), key=lambda kv: str(kv[0])):
         key = frozenset(ids)
         done.add(key)
-        c = seen.get(key)
-        if c is None:
+        cs = seen.get(key)
+        if not cs:
             out.append(_joint("hose_crossing", cells[0], True, "%d cell(s)" % len(cells),
                               "laid hoses %s and %s share a cell but their drawn ribbons never overlap" % ids, reel=list(ids)))
         else:
-            out.append(_joint("hose_crossing", cells[0], bool(c.get("lifted")), _where(c.get("at")),
-                              ("hose %s lifts over %s (crossing shadow drawn)" if c.get("lifted")
-                               else "hose %s lies on %s with no crossing shadow (D11: flat)") % (c.get("upper"), c.get("lower")),
-                              reel=list(ids)))
-    for key, c in sorted(seen.items(), key=lambda kv: str(sorted(kv[0], key=str))):
+            for c in cs:
+                at = c.get("at")
+                cell = (int(at[0]), int(at[1])) if at and len(at) >= 2 else cells[0]
+                out.append(_joint("hose_crossing", cell, bool(c.get("lifted")), _where(at),
+                                  ("hose %s lifts over %s (crossing shadow drawn)" if c.get("lifted")
+                                   else "hose %s lies on %s with no crossing shadow (D11: flat)") % (c.get("upper"), c.get("lower")),
+                                  reel=list(ids)))
+    for key, cs in sorted(seen.items(), key=lambda kv: str(sorted(kv[0], key=str))):
         if key in done:
             continue
-        at = c.get("at") or [0, 0]
-        out.append(_joint("hose_crossing", (int(at[0]), int(at[1])), bool(c.get("lifted")), _where(at),
-                          ("hose %s lifts over %s (crossing shadow drawn)" if c.get("lifted")
-                           else "hose %s lies on %s with no crossing shadow (D11: flat)") % (c.get("upper"), c.get("lower")),
-                          reel=[c.get("upper"), c.get("lower")]))
+        for c in cs:
+            at = c.get("at") or [0, 0]
+            out.append(_joint("hose_crossing", (int(at[0]), int(at[1])), bool(c.get("lifted")), _where(at),
+                              ("hose %s lifts over %s (crossing shadow drawn)" if c.get("lifted")
+                               else "hose %s lies on %s with no crossing shadow (D11: flat)") % (c.get("upper"), c.get("lower")),
+                              reel=[c.get("upper"), c.get("lower")]))
     return out
 
 
@@ -387,7 +391,8 @@ def shoot_joint(B, x, z, name):
 def write_crop(shot, rs, x, z, ok, label, out):
     """Crop the joint from the shot, mark its point (green PASS / red FAIL / amber UNMEASURED) and caption it."""
     from PIL import Image, ImageDraw
-    im = Image.open(shot).convert("RGB")
+    with Image.open(shot) as src:
+        im = src.convert("RGB")
     W, H = im.size
     cx, cz = int(x // 1), int(z // 1)
     box, (px, pz) = crop_box(W, H, cx, cz, rs, x, z)
@@ -434,7 +439,10 @@ def crop_all(B, mid, joints, crops_dir, stamp):
             rows.append(dict(joint=j, crop=out, point=[x, z], size=list(size)))
             # the full frame landed in the game's Screenshots folder, beside the owner's own: the crop is the record
             if os.path.basename(shot).startswith("jointgate_"):
-                os.remove(shot)
+                try:
+                    os.remove(shot)
+                except OSError:
+                    pass
         except Exception as e:  # noqa: BLE001
             rows.append(dict(joint=j, crop=None, error=str(e)[:200]))
     return rows

@@ -155,6 +155,15 @@ cx = J.crossing_joints(pair, None)
 check(len(cx) == 1 and cx[0]["ok"] is False, "an older probe with no crossings list: every shared cell still FAILs")
 cx = J.crossing_joints([h(1, [[0, 0]], [0, 0]), h(2, [[9, 9]], [9, 9])], [{"upper": 2, "lower": 1, "at": [3.2, 4.7], "lifted": False}])
 check(len(cx) == 1 and cx[0]["ok"] is False and cx[0]["at"] == [3, 4], "an overlap the probe reports where no cell is shared is still judged")
+cx = J.crossing_joints(pair, [{"upper": 2, "lower": 1, "at": [5.5, 1.5], "lifted": False},
+                              {"upper": 2, "lower": 1, "at": [5.5, 2.5], "lifted": True}])
+check(len(cx) == 2 and any(x["ok"] is False for x in cx),
+      "multiple crossings of the same hose pair: a lifted crossing never overwrites a flat (FAIL) crossing")
+cx = J.crossing_joints([h(1, [[0, 0]], [0, 0]), h(2, [[9, 9]], [9, 9])],
+                       [{"upper": 2, "lower": 1, "at": [3.2, 4.7], "lifted": False},
+                        {"upper": 2, "lower": 1, "at": [6.2, 4.7], "lifted": True}])
+check(len(cx) == 2 and any(x["ok"] is False for x in cx),
+      "multiple non-shared-cell overlaps of the same pair: a lifted one never overwrites a flat one")
 wj = J.wall_joints([dict(id=1, laid=True, wallCross=0), dict(id=2, laid=True, wallCross=3, wallCrossAt=[22, 40]),
                     dict(id=3, laid=True), dict(id=4, laid=False, wallCross=9)])
 check([(x["reel"], x["ok"]) for x in wj] == [(2, False), (3, None)], "through_wall: a wall crossing FAILs, a missing read is UNMEASURED, clean and stored hoses add nothing (%s)" % wj)
