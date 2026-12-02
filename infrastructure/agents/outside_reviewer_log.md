@@ -1694,3 +1694,10 @@ Outcome: CLEAN
 - report: `infrastructure/agents/outside_review/noon_one_mod_rule/00_read.md`
 - unlisted leaks alerted immediately via `work_desktop_door.sh say` (`RECEIVED 4`): `stop_resume.py::classify/resume/sweep` (missing from F4), `testq.py::admit` + `cmd_submit` + `pipeline_admit.py::live_mod` (`_discovered()` fallback + pending-job admission), `gemini_worker.py` on `origin/main` (`read_held_mods` / `select_marked_tickets` / `select_whole_jobs` / `select_unmarked_checked_tickets`), `judge_beside.py::main` + `detached_helper.py` / `work_bundle.py` hand doors, plus F2 scope note for `list_dispatch.py::onboard_facts` and minor correction on `tweak.py::control_read`
 - machine: MT-515497 (Work Desktop)
+
+
+## RIMMANDRAKE_AUDIT_CONDUCTOR_WORDS_AGAINST_OUTCOMES_ADVERSARIAL   2026-12-02 11:45 PST
+- result: PUBLISHED_AUDIT (unfiltered adversarial audit of Conductor words vs. outcomes, owed queue, Dec 1-2 decisions, and standing adversarial review plan)
+- report: `infrastructure/agents/outside_review/conductor_audit/00_audit.md`
+- scope: `634` `OWNER.jsonl` `ownerSaid`/`byCard` events (`2026-11-25` to `2026-12-02 11:30 PST`), `71/71` Conductor owed-queue entries, `140` 48h control-store acts (`rev 519`), `411` lines
+- machine: MT-515497 (Work Desktop, Slot 3)
