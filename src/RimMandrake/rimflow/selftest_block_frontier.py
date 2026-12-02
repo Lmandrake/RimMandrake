@@ -263,6 +263,17 @@ def t_read_time_diagnostics_flag_merged_cycles_and_unfiled():
     assert "wait CYCLE: WAITER_A -> BLOCKER_B -> WAITER_A" in why, why
     why = "\n".join(priority.why_not(w, "FOUNDRY", "BLOCKER_C"))
     assert "never been filed" in why, why
+    # cycle through a superseded blocker: A waits on B, B superseded by C, C waits on A
+    w2 = world(ev(seat="FOUNDRY", event="block", id="WAITER_A", reason="r", on="BLOCKER_B"),
+               ev(seat="FOUNDRY", event="supersede", id="BLOCKER_B", by="BLOCKER_C"),
+               ev(seat="FOUNDRY", event="block", id="BLOCKER_C", reason="r", on="WAITER_A"))
+    why_a = "\n".join(priority.why_not(w2, "FOUNDRY", "WAITER_A"))
+    assert "wait CYCLE: WAITER_A -> BLOCKER_C -> WAITER_A" in why_a, why_a
+    # direct self-cycle through a superseded blocker: A waits on B, B superseded by A
+    w3 = world(ev(seat="FOUNDRY", event="block", id="WAITER_A", reason="r", on="BLOCKER_B"),
+               ev(seat="FOUNDRY", event="supersede", id="BLOCKER_B", by="WAITER_A"))
+    why_self = "\n".join(priority.why_not(w3, "FOUNDRY", "WAITER_A"))
+    assert "wait CYCLE: WAITER_A -> WAITER_A" in why_self, why_self
 
 
 # ---- CLI ------------------------------------------------------------------
