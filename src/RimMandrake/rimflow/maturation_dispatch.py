@@ -1742,7 +1742,10 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
             continue
         live_total += 1
         bars = [i for i in ids if i != "table_version"]
-        batch = batch_of(bars, cfg.get("build_batch_bars"))
+        whole_versions = cfg.get("whole_version_builds") or {}
+        version = f.get("version")
+        whole = version and whole_versions.get(mod) == version
+        batch = bars if whole else batch_of(bars, cfg.get("build_batch_bars"))
         if len(batch) < len(bars):
             row["batch"] = batch
         put("launch", "%d bars refused as build work%s, nothing live on it (%s)" % (

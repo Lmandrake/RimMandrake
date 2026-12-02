@@ -204,6 +204,19 @@ def t_a_completion_on_an_older_commit_counts_by_the_delta_only():
                   on_b, on_c, lost))
 
 
+def t_whole_version_build_launch_gets_all_owed_bars():
+    bars = [f"B{i}" for i in range(8)]
+    settings = cfg(build_batch_bars=6, whole_version_builds={MOD: "0.1.0"})
+    current = {MOD: offline_facts(version="0.1.0", refused_bars=bars)}
+    later = {MOD: offline_facts(version="0.2.0", refused_bars=bars)}
+    row, launches = MD.decide(settings, {}, current, NOW)
+    other, other_launches = MD.decide(settings, {}, later, NOW)
+    return ok(launches == other_launches == [MOD] and "batch" not in row[0]
+              and other[0].get("batch") == bars[:4],
+              "whole-version-build-launch-gets-all-owed-bars: the listed version takes all bars and a later version "
+              "keeps the configured split (%s; %s)" % (row[0].get("batch"), other[0].get("batch")))
+
+
 def t_one_builder_run_for_a_version():
     st = {"mods": {MOD: {}}}
     rows, launches = MD.decide(cfg(), st, {MOD: offline_facts()}, NOW)
@@ -2849,6 +2862,7 @@ def main(argv=None):
              t_an_unmet_reading_completes_nothing,
              t_a_completion_on_an_older_commit_counts_by_the_delta_only,
              t_one_builder_run_for_a_version,
+             t_whole_version_build_launch_gets_all_owed_bars,
              t_a_judge_owed_and_not_asked_is_started,
              t_a_failed_line_item_opens_its_cards,
              t_the_walk_brief_waits_for_the_other_cards,

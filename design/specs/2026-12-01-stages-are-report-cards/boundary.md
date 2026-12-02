@@ -90,6 +90,9 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ### Production entry points
 
+- **whole-version-build-launch-gets-all-owed-bars.** A version listed in Dispatch's `whole_version_builds`
+  receives every currently owed offline bar in the first holder brief. Other versions keep their configured batch
+  size. The usual entry holds, caps and one-live-run fence still apply.
 - **live-builder-reloads-under-one-unit.** The production builder unit takes the reload path with standing rows,
   retains the clone and game lock and spends no trial. The fixture completes offline build, blind challenge and
   in-game acceptance and reaches the walk brief using the recorded in-game row.
