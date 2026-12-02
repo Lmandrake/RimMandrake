@@ -3,16 +3,31 @@
 # A block binds every job EXCEPT the job that the block names. That job, and each blind judge or reader that it starts
 # to check its own work, may change the files of its block: a judge that finds a fault there fixes it, test first.
 #
-# Codex job cards_wiring on Archmagi (the report-cards code into the live launch path), since 8:32 PM PST 2026-12-01
-src/RimMandrake/rimflow/maturation_dispatch.py
+# Gemini job on Archmagi for the control store migration chain (RIMMANDRAKE_MOVE_TICKET_LANE_STEERING_INTO_STORE through
+# RIMMANDRAKE_MOVE_ROLE_SCHEDULE_INTO_STORE_REPLAY_EQUAL), since 10:31 PM PST 2026-12-01. Small hunks in shared readers
+# (list_dispatch.py, machine_line.py, codex_lane.py) are noted on each ticket as they land.
+src/RimMandrake/rimflow/control_settings.py
+src/RimMandrake/rimflow/selftest_control_settings.py
+src/RimMandrake/rimflow/control_snapshot.py
 src/RimMandrake/rimflow/control.py
-src/RimMandrake/rimflow/report_cards.py
-src/RimMandrake/rimflow/judge_beside.py
-src/RimMandrake/rimflow/detached_helper.py
-src/RimMandrake/rimflow/left_open_continue.py
-src/RimMandrake/rimflow/roles/builder.md
-src/RimMandrake/Utils/publish.py
-design/specs/2026-12-01-cards-wiring/*
+src/RimMandrake/rimflow/list_dispatch.json
+src/RimMandrake/rimflow/maturation_dispatch.json
+src/RimMandrake/rimflow/maturation_dispatch.py
+src/RimMandrake/rimflow/mod_owner_hold.json
+src/RimMandrake/rimflow/mod_owner_hold.py
+src/RimMandrake/rimflow/host_work_switch.json
+src/RimMandrake/rimflow/host_work_switch.py
+src/RimMandrake/rimflow/raid_pause.json
+src/RimMandrake/rimflow/raid_pause.py
+src/RimMandrake/rimflow/red_dispatch.json
+src/RimMandrake/rimflow/red_dispatch.py
+src/RimMandrake/rimflow/quiet_scan.json
+src/RimMandrake/rimflow/quiet_scan.py
+src/RimMandrake/Utils/slot_rules.json
+src/RimMandrake/Utils/slot_allocator.py
+src/RimMandrake/rimflow/dispatcher_schedule.json
+src/RimMandrake/rimflow/dispatcher.py
+design/specs/2026-11-29-one-control-store/*
 # The work router made trustworthy (RIMMANDRAKE_HARDEN_WORK_ROUTER_UNTIL_TRUSTED_FIRST_PRIORITY, his first priority,
 # about 10:05 PM PST 2026-12-01). Its job may also change the hold match and the lane facts in list_dispatch.py, in
 # small hunks, beside the Work Desktop worker's block below.
