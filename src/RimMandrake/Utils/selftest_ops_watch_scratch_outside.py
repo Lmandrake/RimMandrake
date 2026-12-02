@@ -5,8 +5,10 @@ Each case plants a sanity record where the reaper writes it (RM_SCRATCH_REAP_RUN
 `ops_watch.py run` CLI on the disk family into a temp dir, then reads what the pass wrote. Nothing is filed: alarms.json
 holds the crossing as PENDING. One case runs in-process to take the collector away. The limits come from the shipped
 rules, and the distressed line is held to scratch_reap's own start line."""
+import atexit
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,13 +22,14 @@ sys.path.insert(0, str(HERE))
 import ops_watch as OW  # noqa: E402
 
 TMP = Path(tempfile.mkdtemp(prefix="selftest_ops_scratch_outside_"))
+atexit.register(shutil.rmtree, TMP, True)
 FAILS = []
 KEY, HOT, BLIND = "disk.scratch_outside_cap", "disk.scratch_outside_distressed", "disk.scratch_outside_blind"
 RULES = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text(encoding="utf-8"))
 RANGE = RULES["ranges"][KEY]
 MAX_MIN = RANGE["max_age_min"]
 ENV = {"RM_POOL_ROOT": str(TMP / "pool"), "RM_SCRATCH_ROOT": str(TMP / "scratch"), "RM_OBJSTORE_STATE": str(TMP / "objstore"),
-       "RM_SESSION_GLOB": str(TMP / "none/*"), "RM_OPS_DISKS": "root=/"}
+       "RM_SESSION_GLOB": str(TMP / "none/*"), "RM_OPS_DISKS": "root=/", "RM_UNDER_SELFTEST": "1"}
 (TMP / "pool").mkdir()
 (TMP / "scratch").mkdir()
 
