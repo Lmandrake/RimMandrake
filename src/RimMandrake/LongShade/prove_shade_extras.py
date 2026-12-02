@@ -347,7 +347,10 @@ def offline():
     for t in TOGGLES:
         if not re.search(r"public static bool %s\s*=" % t, sett):
             bad.append("RM_LongShadeSettings.%s is not a public static bool" % t)
-    calls = set(re.findall(r'static\("(\w+)"', _read("src/RimMandrake/LongShade/prove_shade_extras.py")))
+    me = _read("src/RimMandrake/LongShade/prove_shade_extras.py")
+    if ("type=PROBE, method=method, " + 'args=arg or "x")') not in me:
+        bad.append('the driver can send args="" to jawa/static_call, which reads it as ZERO arguments (every probe method takes one)')
+    calls = set(re.findall(r'static\("(\w+)"', me))
     if not calls or not calls <= set(METHODS):
         bad.append("the driver calls probe methods outside METHODS: %s" % sorted(calls - set(METHODS)))
     check_kernel(bad)
@@ -381,8 +384,9 @@ def _scene():
     from scenes import scenelib as S  # noqa: E402
     from await_lifecycle import await_lifecycle  # noqa: E402
 
-    def static(method, arg=""):
-        r = S.call("jawa/static_call", type=PROBE, method=method, args=arg)
+    def static(method, arg="x"):
+        # never args="": jawa/static_call reads "" as ZERO arguments; every RM_ShadeExtrasProof method takes one string
+        r = S.call("jawa/static_call", type=PROBE, method=method, args=arg or "x")
         return str((r or {}).get("result", "")) if isinstance(r, dict) else str(r)
 
     lc = await_lifecycle(S.call, "map_ready", deadline_s=400, start=True)
