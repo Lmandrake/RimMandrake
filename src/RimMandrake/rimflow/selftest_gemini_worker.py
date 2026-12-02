@@ -1034,6 +1034,31 @@ def t_work_router_can_route_whole_gemini_job_to_work_desktop():
     W.t_work_router_can_route_whole_gemini_job_to_work_desktop()
 
 
+def t_one_slot_uses_the_whole_job_worker():
+    import selftest_gemini_worker_whole_jobs as W
+    W.t_one_slot_uses_the_whole_job_worker()
+
+
+def t_only_committed_job_folders_are_admitted():
+    import selftest_gemini_worker_whole_jobs as W
+    W.t_only_committed_job_folders_are_admitted()
+
+
+def t_an_unpublished_whole_job_retries_without_a_new_session():
+    import selftest_gemini_worker_whole_jobs as W
+    W.t_an_unpublished_whole_job_retries_without_a_new_session()
+
+
+def t_unreadable_owner_holds_stop_pickup():
+    import selftest_gemini_worker_whole_jobs as W
+    W.t_unreadable_owner_holds_stop_pickup()
+
+
+def t_hang_guard_ends_the_session_process_group():
+    import selftest_gemini_worker_slots as S
+    S.t_hang_guard_ends_the_session_process_group()
+
+
 def t_work_router_starters_refuse_gemini_marked_tickets():
     GW = _gw()
     events = [_ev_file("RM_GEM_ONLY", provider="gemini")]
@@ -1070,6 +1095,11 @@ def main():
         t_unmarked_checked_ticket_is_taken_when_idle_and_held_mod_is_refused,
         t_whole_job_asking_for_live_game_is_refused_with_reason,
         t_work_router_can_route_whole_gemini_job_to_work_desktop,
+        t_one_slot_uses_the_whole_job_worker,
+        t_only_committed_job_folders_are_admitted,
+        t_an_unpublished_whole_job_retries_without_a_new_session,
+        t_unreadable_owner_holds_stop_pickup,
+        t_hang_guard_ends_the_session_process_group,
         t_work_router_starters_refuse_gemini_marked_tickets,
     )
     bad = 0

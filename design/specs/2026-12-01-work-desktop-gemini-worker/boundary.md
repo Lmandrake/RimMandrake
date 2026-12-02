@@ -13,7 +13,8 @@ Offline simulation: yes.
 - Unmarked offered list tickets (`list_home.offer` rules: open, unparked, not one mod's work) that carry an outcome check and no provider mark, oldest first, ONLY when no marked `provider: gemini` ticket and no whole job waits.
 - The Gemini claims log (`infrastructure/state/gemini_worker/claims.jsonl`), written only by Gemini workers.
 - The Conductor's held-file globs (`infrastructure/agents/gemini_worker/hands_off.txt`), read after each sync and again before each landing.
-- The owner's mod holds (`src/RimMandrake/rimflow/mod_owner_hold.json`).
+- The owner's mod holds. Linux reads the control store. Work Desktop reads a current control snapshot. The checkout
+  hold file, if present, may be a pointer to the store.
 - The remote stop switch (`infrastructure/agents/gemini_worker/STOP`).
 - One model name setting defaulting to `gemini_lane.DEFAULT_MODEL`, validated by `gemini_lane.usable_model()`; uses the local `agy` sign-in (`agy models`) and names no account, key, or host.
 - Per-session state under `<agent_storage>/gemini_worker/` resolved from `python3 ~/dev/Lodestar/bin/lib/agent_storage.py` (never in the repo and never at `$HOME` top level).
@@ -23,7 +24,8 @@ Offline simulation: yes.
 
 - A broken or deleted `agy` sign-in mid-session (the next pass detects sign-out via `agy models` and stops with one line).
 - A lost network link to Git origin (sync or publish fails cleanly; nothing is force-pushed, stashed, or merged; the next pass retries after the poll wait).
-- Unmarked tickets or tickets whose real scope contradicts their text (only Conductor-marked `provider == "gemini"` tickets are considered, plus the four job kinds of `src/RimMandrake/rimflow/roles/outside_reviewer.md`).
+- Unmarked tickets with no outcome check, tickets marked for another provider, and tickets whose real scope
+  contradicts their text.
 - Live game tests, deploys, Windows `.NET` builds, Linux `systemd` units, Archmagi-only state reads, account plan changes, or art installs (all refused in code with their reason and handed back).
 - **Which refusals could be lifted and what each would need:**
   - *Running RimWorld (live game / RimBridge):* cannot be lifted on Work Desktop without installing RimWorld + a macOS-compatible RimBridge test harness (or forwarding live checks to Archmagi/SteveDesktop); stays refused locally.
@@ -63,6 +65,16 @@ Offline simulation: yes.
 - **whole_job_asking_for_live_game_is_refused_with_reason.** A whole job asking for a running RimWorld, Windows C# compiler, another machine's systemd unit, or Archmagi-only state is refused in code with its reason (`claims.jsonl`, `outside_reviewer_log.md`, and `receipt.json` with `state="void"`) without starting an `agy` session.
 - **work_router_can_route_whole_gemini_job_to_work_desktop.** Publishing `infrastructure/agents/gemini_worker/whole_job_room.json` lets `gemini_lane.desktop_room` and `whole_jobs.place` pick `Work Desktop` for a whole job of provider `gemini`, and `gemini_lane.desktop_read` reads the landed `receipt.json` and `DONE.md`.
 - **work_router_starters_refuse_gemini_marked_tickets.** `start_check` refuses a ticket whose `provider` is `gemini` for `claude` and `codex` starters (even with `--despite-park`) while admitting `gemini`.
+- **one_slot_uses_the_whole_job_worker.** With one configured slot, both the one-pass and the continuous commands
+  accept whole jobs and checked unmarked tickets through that slot.
+- **only_committed_job_folders_are_admitted.** The inbox reads the prompt and item ID from the synced commit. A
+  folder that exists only on disk is never claimed.
+- **an_unpublished_whole_job_retries_without_a_new_session.** A kept whole-job patch can land from the next synced
+  pass with the DONE file and terminal receipt, subject to current holds and the bytes the fresh reader saw.
+- **unreadable_owner_holds_stop_pickup.** If the owner hold source is absent, unreadable, or stale, no slot opens
+  and the pass reports the cause. The room command also reports no room.
+- **hang_guard_ends_the_session_process_group.** The hang guard ends the model process and its children in the
+  job's process group before the checkout can take more work.
 
 ## LIFE CYCLES
 

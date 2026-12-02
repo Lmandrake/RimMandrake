@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""gemini_worker.py - Work Desktop perpetual Gemini worker for Conductor-marked tickets.
+"""gemini_worker.py - Work Desktop perpetual Gemini worker.
 
 Page: design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md
 Plan: design/specs/2026-12-01-work-desktop-gemini-worker/plan.md
 Selftest: src/RimMandrake/rimflow/selftest_gemini_worker.py
 
-Takes only open tickets whose provider is `gemini` (plus the four outside-reviewer job kinds when invoked by the role
-file), hands back unworkable tickets in code, lands claims before work starts, runs one fresh `agy` session per ticket
+Takes marked Gemini tickets, committed whole jobs, and offered unmarked tickets with an outcome check in that order.
+It hands back unworkable work in code, lands claims before work starts, runs one fresh `agy` session per job
 with state under the machine's agent storage root, runs one fresh blind read beside each code fix before landing, and
 maintains `infrastructure/agents/gemini_worker/STATUS.md` (landed only with results, never on no-op passes).
 Writes nothing under `infrastructure/state/ledger/` and closes no tickets.
@@ -23,6 +23,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import socket
 import subprocess
 import sys
@@ -260,7 +261,16 @@ def read_held_mods(path=None):
         if isinstance(data, dict) and isinstance(data.get("holds"), list):
             return [str(row["mod"]).strip() for row in data["holds"] if isinstance(row, dict) and row.get("mod")]
     import mod_owner_hold as MOH
-    return sorted(m for m, h in MOH.load().items() if not h.get("control"))
+    if sys.platform == "darwin":
+        import control as C
+        import control_snapshot as SNAP
+        try:
+            holds = SNAP.snapshot_holds()
+        except C.Unreadable as exc:
+            raise MOH.Unreadable("the control snapshot: %s" % exc) from exc
+    else:
+        holds = MOH.load()
+    return sorted(m for m, h in holds.items() if not h.get("control"))
 
 
 # --------------------------------------------------------------------------- Part 2: claims replay & storage
@@ -418,7 +428,7 @@ def _text_paths(text):
     """Extract repo-relative path-like tokens mentioned in ticket prose/title/effect."""
     if not text:
         return []
-    raw = re.findall(r"(?:src|design|infrastructure|skills|\.claude)/[A-Za-z0-9_./*-]+", text)
+    raw = re.findall(r"(?:src|design|infrastructure|skills|world|observed|tools|\.claude)/[A-Za-z0-9_./*-]+", text)
     return [p.rstrip(".,;:)") for p in raw if p.rstrip(".,;:)")]
 
 
@@ -660,6 +670,7 @@ def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), 
     Excludes tickets that are one mod's work (mod_work.of), tickets of a held mod, tickets
     that name any hands_off.txt path, parked tickets, and tickets refused for Work Desktop.
     """
+    from maturation_nonmod import classify
     import mod_work as MW
 
     now = time.time() if now is None else float(now)
@@ -717,6 +728,10 @@ def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), 
         if mw.get("mod"):
             skipped.append((it, "one mod's work: %s" % mw["mod"]))
             continue
+        # Match the list's mod-name classification as well as explicit homes and paths.
+        if classify(it.id, it.title, mods, ()) != "nonmod":
+            skipped.append((it, "the list classifies this as mod work or cannot identify its mod"))
+            continue
         if any(m.lower() in held_lower for m in (mw.get("names") or ())):
             skipped.append((it, "names held mod"))
             continue
@@ -727,7 +742,7 @@ def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), 
             continue
 
         named = ticket_named_files(it, prose=prose)
-        if hands_off_globs and matching_hands_off(named, hands_off_globs):
+        if tickets_conflict_on_files(named, hands_off_globs):
             skipped.append((it, "names hands_off.txt path"))
             continue
 
@@ -815,6 +830,8 @@ def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=()):
     jobs_root = os.path.join(repo, JOBS_REL)
     if not os.path.isdir(jobs_root):
         return {"eligible": [], "hand_backs": [], "skipped": []}
+    committed = set(os.fsdecode(worker_git(repo, "ls-tree", "-r", "-z", "--name-only",
+                                          "HEAD", "--", JOBS_REL)).split("\0"))
     cstate = replay_claims(claims_records)
     eligible = []
     hand_backs = []
@@ -823,10 +840,11 @@ def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=()):
         job_dir = os.path.join(jobs_root, name)
         if not os.path.isdir(job_dir):
             continue
-        prompt_path = os.path.join(job_dir, "prompt.md")
-        item_path = os.path.join(job_dir, "item.txt")
+        rel_dir = "%s/%s" % (JOBS_REL, name)
+        prompt_path = rel_dir + "/prompt.md"
+        item_path = rel_dir + "/item.txt"
         done_path = os.path.join(job_dir, "DONE.md")
-        if not (os.path.isfile(prompt_path) and os.path.isfile(item_path)):
+        if prompt_path not in committed or item_path not in committed:
             continue
         ckey = whole_job_claim_key(name)
         if os.path.isfile(done_path):
@@ -853,17 +871,15 @@ def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=()):
         if ckey in cstate["last_hand_back_ts"]:
             skipped.append((name, "already handed back"))
             continue
-        with open(item_path, encoding="utf-8", errors="replace") as f:
-            item_id = f.read().strip() or name
-        with open(prompt_path, encoding="utf-8", errors="replace") as f:
-            prompt_text = f.read()
+        item_id = worker_git(repo, "show", "HEAD:" + item_path).decode("utf-8", "replace").strip() or name
+        prompt_text = worker_git(repo, "show", "HEAD:" + prompt_path).decode("utf-8", "replace")
         job_info = {
             "kind": "whole_job",
             "name": name,
             "claim_key": ckey,
             "item_id": item_id,
             "prompt_text": prompt_text,
-            "rel_dir": "%s/%s" % (JOBS_REL, name),
+            "rel_dir": rel_dir,
         }
         if cstate["stalled_streak"].get(ckey, 0) >= STALL_STREAK_COUNT:
             hand_backs.append((job_info, "two sessions in a row left with no landed commit and no new log entry"))
@@ -1111,11 +1127,17 @@ def invoke_agy_session(prompt, model, cwd, session_dir, agy_bin=None, timeout=WH
     t0 = time.monotonic()
     with open(os.path.join(session_dir, "answer.md"), "w", encoding="utf-8") as out, \
             open(os.path.join(session_dir, "err.log"), "w", encoding="utf-8") as err:
-        try:
-            proc = subprocess.run(argv, cwd=cwd, stdin=subprocess.DEVNULL, stdout=out, stderr=err, timeout=timeout)
-            rc = proc.returncode
-        except subprocess.TimeoutExpired:
-            rc = 124
+        with subprocess.Popen(argv, cwd=cwd, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
+                              start_new_session=True) as proc:
+            try:
+                rc = proc.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                proc.wait()
+                rc = 124
     elapsed = round(time.monotonic() - t0, 1)
     with open(os.path.join(session_dir, "answer.md"), encoding="utf-8", errors="replace") as f:
         answer = f.read()
@@ -1496,9 +1518,11 @@ def clean_publish_attempt(repo, folder, pending):
     if cleanup is None:
         return
     base, paths = cleanup
+    repo = pending.get("cleanup_repo", repo)
     default_revert_files(repo, paths)
     worker_git(repo, "reset", "--keep", base)
     pending.pop("cleanup")
+    pending.pop("cleanup_repo", None)
     save_pending(folder, pending)
 
 
@@ -1507,14 +1531,18 @@ def publish_tail(output):
     return " | ".join(lines[-5:]) or "(publisher gave no output)"
 
 
-def keep_failed_fix(repo, folder, snapshot, paths, record, output, fresh_read):
+def keep_failed_fix(repo, folder, snapshot, paths, record, output, fresh_read, *, in_slot=False):
     base, tree = snapshot
     patch_path = folder / "fix.patch"
     log_path = folder / "publish.log"
     log_path.write_text(output, encoding="utf-8")
-    branch = "gemini-worker/" + record["ticket"]
+    ticket = record["ticket"]
+    job = ticket.removeprefix(whole_job_claim_key(""))
+    branch = "gemini-worker/" + ("whole-jobs/" + job if job != ticket else ticket)
     record.update(patch_path=str(patch_path), log_path=str(log_path), branch=branch)
     pending = {"paths": paths, "tree": tree, "record": record, "cleanup": [base, paths], "fresh_read": fresh_read}
+    if in_slot:
+        pending.update(source_repo=repo, cleanup_repo=repo)
     save_pending(folder, pending)
     try:
         sha = worker_git(repo, "commit-tree", tree, "-p", base, "-m",
@@ -1561,8 +1589,15 @@ def show_kept_record(repo, record, saved_status=None):
 
 def reviewed_bytes_changed(repo, pending, *revision):
     code = [path for path in pending["paths"] if _is_code_file(path)]
-    return bool(code and worker_git(repo, "diff", "--name-only", pending["tree"], *revision, "--", *code,
-                                    env=dict(os.environ, GIT_LITERAL_PATHSPECS="1")))
+    if not code:
+        return False
+    env = dict(os.environ, GIT_LITERAL_PATHSPECS="1")
+    source = pending.get("source_repo")
+    if source and source != repo:
+        tree = revision[0] if revision else worker_git(repo, "write-tree").decode().strip()
+        return worker_git(source, "ls-tree", "-rz", pending["tree"], "--", *code, env=env) != worker_git(
+            repo, "ls-tree", "-rz", tree, "--", *code, env=env)
+    return bool(worker_git(repo, "diff", "--name-only", pending["tree"], *revision, "--", *code, env=env))
 
 
 def publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer):
@@ -1598,7 +1633,7 @@ def publish_kept_record(repo, folder, pending, publisher, review_status_runner, 
 
 
 def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
-                   hands_off_reader, review_status_runner, printer):
+                   hands_off_reader, review_status_runner, printer, *, whole_job=None, unmarked=False):
     record = pending["record"]
     ticket = record["ticket"]
     if not publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer):
@@ -1606,8 +1641,23 @@ def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
     if record["outcome"] == "landed":
         (folder / "pending.json").unlink()
         return {"action": "landed", "ticket": ticket, "sha": record["sha"]}
-    if item is None or item.state not in rim_model.OPEN_STATES or item.provider != "gemini":
-        return None
+    if whole_job is not None:
+        effect = "path-has:" + whole_job["rel_dir"] + "/DONE.md"
+
+        def check_result(_effect, checkout):
+            job_dir = Path(checkout, whole_job["rel_dir"])
+            try:
+                receipt = json.loads((job_dir / "receipt.json").read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                return "fails", "whole-job receipt is absent or unreadable"
+            done = (job_dir / "DONE.md").is_file()
+            complete = done and isinstance(receipt, dict) and receipt.get("state") == "done"
+            return ("holds" if complete else "fails"), "whole-job result"
+    else:
+        if item is None or item.state not in rim_model.OPEN_STATES or (item.provider != "gemini" and not unmarked):
+            return None
+        effect = item.effect
+        check_result = effect_runner
 
     if record.get("branch_error") and pending.get("branch_sha"):
         try:
@@ -1646,7 +1696,7 @@ def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
             return "kept patch touches hands_off.txt path(s): " + ", ".join(held)
         return None
 
-    if effect_runner(item.effect, repo)[0] == "holds":
+    if check_result(effect, repo)[0] == "holds":
         return landed(None, "outcome check already holds on synced main")
     reason = held_reason()
     if reason:
@@ -1663,7 +1713,7 @@ def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
         save_pending(folder, pending)
         reason = "kept patch no longer applies: " + publish_tail(str(exc))
     else:
-        verdict, output = effect_runner(item.effect, repo)
+        verdict, output = check_result(effect, repo)
         if verdict != "holds":
             reason = "kept patch outcome check %s: %s" % (verdict, publish_tail(output))
         elif reviewed_bytes_changed(repo, pending):
@@ -1959,10 +2009,10 @@ def run_loop(repo=REPO, poll_minutes=5.0, max_passes=None, sleeper=time.sleep, s
     """Perpetual loop for launchd: stops immediately on signed-out agy; sleeps on idle or STOP."""
     passes = 0
     sleep_s = max(1.0, float(poll_minutes) * 60.0)
-    slot_count = resolve_slots(slots=slots) if slots is not None else 1
+    slot_count = resolve_slots(slots=slots) if slots is not None else None
     while max_passes is None or passes < max_passes:
         passes += 1
-        if slot_count > 1:
+        if slot_count is not None:
             out = run_slots_pass(repo=repo, slots=slot_count, **pass_kwargs)
         else:
             out = run_one_pass(repo=repo, **pass_kwargs)
@@ -1971,7 +2021,8 @@ def run_loop(repo=REPO, poll_minutes=5.0, max_passes=None, sleeper=time.sleep, s
             return 0
         if max_passes is not None and passes >= max_passes:
             return 0
-        if action in ("idle", "stopped", "sync_failed", "publish_failed"):
+        if action in ("idle", "stopped", "sync_failed", "publish_failed") or (
+                action == "slots_done" and (not out["results"] or out["errors"])):
             sleeper(sleep_s)
     return 0
 
@@ -2020,11 +2071,22 @@ def _publish_moved_reason(output):
     return bool(output and _MOVE_WORDS_RX.search(output))
 
 
-def _call_session_runner(runner, prompt, model, cwd, session_dir, timeout):
-    try:
-        return runner(prompt, model, cwd, session_dir, timeout=timeout)
-    except TypeError:
-        return runner(prompt, model, cwd, session_dir)
+def whole_job_model(job_dir, default):
+    """The router stores its requested model in request.json; direct submissions may use model.txt."""
+    model_file = job_dir / "model.txt"
+    request_file = job_dir / "request.json"
+    if model_file.is_file():
+        model = model_file.read_text(encoding="utf-8").strip()
+    elif request_file.is_file():
+        request = json.loads(request_file.read_text(encoding="utf-8"))
+        model = request.get("model") if isinstance(request, dict) else None
+        if not isinstance(request, dict):
+            raise ValueError("whole-job request must be an object")
+    else:
+        model = None
+    if model and not GL.usable_model(model):
+        raise ValueError("whole-job model is unavailable: %r" % model)
+    return model or default
 
 
 def _read_raw_hands_off_lines(repo):
@@ -2080,6 +2142,10 @@ def _publish_fix_serialized(publish_lock, slot_repo, ticket_id, message, changed
                     default_revert_files(slot_repo, changed)
                     fix_out = "outcome check %s after main moved: %s" % (v_retry, publish_tail(eff_retry))
                     break
+            if fr_out and reviewed_bytes_changed(slot_repo, {"paths": changed, "tree": snapshot[1]}):
+                default_revert_files(slot_repo, changed)
+                fix_out = "moved main changed code seen by the fresh reader"
+                break
             # Re-snapshot against the updated HEAD before retrying publish
             snapshot = save_fix_patch(slot_repo, folder, changed)
 
@@ -2088,7 +2154,7 @@ def _publish_fix_serialized(publish_lock, slot_repo, ticket_id, message, changed
             raise RuntimeError("cannot keep a failed Git publish without a Git checkout")
         record = claim_end(ticket_id, machine, claim_id, now_fn(), "publish_failed",
                            "publish failed: " + publish_tail(fix_out), log_lines_delta=log_delta)
-        pending = keep_failed_fix(slot_repo, folder, snapshot, changed, record, fix_out, fr_out)
+        pending = keep_failed_fix(slot_repo, folder, snapshot, changed, record, fix_out, fr_out, in_slot=True)
         clean_publish_attempt(slot_repo, folder, pending)
         return False, fix_out, None, (folder, pending, record)
 
@@ -2102,7 +2168,6 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     """Run up to `slots` marked tickets, whole jobs, or unmarked checked tickets concurrently."""
     slot_count = resolve_slots(slots=slots)
     machine = machine or socket.gethostname()
-    model_name = model_name or resolve_model()
     state_dir = validate_state_dir(state_dir or agent_storage_root(repo=repo), repo=repo)
 
     # 1. Check sign-in first
@@ -2111,6 +2176,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     if not signed_in:
         printer(sign_msg)
         return {"action": "signed_out", "message": sign_msg}
+    model_name = model_name or resolve_model()
 
     kept = []
     for journal in sorted(Path(state_dir, "kept").glob("*/pending.json")):
@@ -2145,19 +2211,39 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     claims_path = os.path.join(repo, CLAIMS_REL)
 
     # 3. Retry kept patches before starting new sessions
+    import mod_owner_hold as MOH
+
     events = ev_reader()
-    held_mods = read_held_mods(os.path.join(repo, HELD_MODS_REL))
+    try:
+        held_mods = read_held_mods(os.path.join(repo, HELD_MODS_REL))
+    except (ImportError, OSError, ValueError, MOH.Unreadable) as exc:
+        message = "could not read owner holds: %s" % exc
+        printer("gemini-worker: " + message)
+        return {"action": "sync_failed", "message": message}
     if kept:
         world = replay_events(events)
         for folder, pending in kept:
             ticket = pending["record"]["ticket"]
             item = world.items.get(ticket)
+            job_name = ticket.removeprefix(whole_job_claim_key(""))
+            hold_item = ticket
+            job = None
+            if job_name != ticket:
+                job = next((j for j in select_whole_jobs(repo, [], held_mods=held_mods)["eligible"]
+                            if j["name"] == job_name), None)
+                if job:
+                    hold_item = job["item_id"]
             if item is not None and (SC.check(world.items, item, now, starter="gemini") is not None
                                      or refusal_reason(item, read_item_prose(repo, ticket), held_mods)):
                 item = None
-            read_holds = preland_hands_off_reader or (lambda t=ticket: read_preland_hands_off(repo, ticket_id=t))
+            unmarked = item is not None and not item.provider and any(
+                it.id == ticket for it in select_unmarked_checked_tickets(
+                    events, [], held_mods=held_mods, modset=ms_reader(), now=now,
+                    hands_off_globs=read_hands_off(os.path.join(repo, HANDS_OFF_REL)),
+                    prose_reader=lambda tid: read_item_prose(repo, tid))["eligible"])
+            read_holds = preland_hands_off_reader or (lambda t=hold_item: read_preland_hands_off(repo, ticket_id=t))
             result = retry_kept_fix(repo, folder, pending, item, now, coord_pub, eff_fn, read_holds,
-                                    review_status_runner, printer)
+                                    review_status_runner, printer, whole_job=job, unmarked=unmarked)
             if result is not None:
                 return result
 
@@ -2217,14 +2303,17 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     errors = []
 
     def slot_status_snapshot():
-        return {sid: (active_slots[sid]["ticket"] if sid in active_slots else None) for sid in slot_ids}
+        return {sid: active_slots.get(sid, {}).get("ticket") for sid in slot_ids}
 
     def publish_bookkeeping(message, mutate_fn):
         """Sync coordinator repo, apply `mutate_fn()` -> paths, and publish under publish_lock with retry."""
         with publish_lock:
             seen = set()
             while True:
-                syn()
+                ok_sync, sync_out = syn()
+                if not ok_sync:
+                    errors.append((message, sync_out))
+                    return False, sync_out, None
                 paths = mutate_fn()
                 ok, out, sha = coord_pub(message, sorted(set(paths)))
                 if ok:
@@ -2232,6 +2321,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                 rst()
                 syn()
                 if not _publish_moved_reason(out):
+                    errors.append((message, out))
                     return False, out, None
                 head = worker_git(repo, "rev-parse", "HEAD").decode("utf-8").strip() if Path(repo, ".git").exists() else ""
                 if head and head in seen:
@@ -2240,19 +2330,27 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     seen.add(head)
 
     def acquire_next_work(slot_id):
+        last_failed_head = None
         with slot_cond:
             while True:
                 if os.path.exists(stop_path):
                     return None
                 with publish_lock:
-                    syn()
+                    ok_sync, sync_out = syn()
+                    if not ok_sync:
+                        errors.append((slot_id, sync_out))
+                        return None
                     if os.path.exists(stop_path):
                         return None
                     cur_events = ev_reader()
                     cur_claims = read_claims(claims_path)
                     ho_lines = _read_raw_hands_off_lines(repo)
                     ho_globs = _parse_hands_off_lines(ho_lines)
-                    hm = read_held_mods(os.path.join(repo, HELD_MODS_REL))
+                    try:
+                        hm = read_held_mods(os.path.join(repo, HELD_MODS_REL))
+                    except (ImportError, OSError, ValueError, MOH.Unreadable) as exc:
+                        errors.append((slot_id, "could not read owner holds: %s" % exc))
+                        return None
                     cur_now = now_fn()
 
                     cur_marked = select_marked_tickets(
@@ -2307,11 +2405,17 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                         if w_kind == "whole_job":
                             rec_rel = write_whole_job_receipt(repo, w_obj["name"], "running", started_at=t_now)
                             claim_paths.append(rec_rel)
-                        ok_c, _c_out, c_sha = coord_pub("gemini-worker: claim %s (%s)" % (w_key, slot_id), claim_paths)
+                        ok_c, claim_out, c_sha = coord_pub("gemini-worker: claim %s (%s)" % (w_key, slot_id), claim_paths)
                         if not ok_c:
+                            default_revert_files(repo, claim_paths)
                             rst()
-                            syn()
-                            continue
+                            ok_sync, sync_out = syn()
+                            head = worker_git(repo, "rev-parse", "HEAD").decode().strip()
+                            if ok_sync and _publish_moved_reason(claim_out) and head != last_failed_head:
+                                last_failed_head = head
+                                continue
+                            errors.append((slot_id, sync_out if not ok_sync else claim_out))
+                            return None
                         landed_claims = read_claims(claims_path)
                         if not claim_is_winner(landed_claims, w_key, take["claim_id"]):
                             winner = replay_claims(landed_claims)["active"].get(w_key, {})
@@ -2371,20 +2475,14 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     job_name = job_info["name"]
                     rel_dir = job_info["rel_dir"]
                     job_ho = read_hands_off(os.path.join(slot_repo, HANDS_OFF_REL), ticket_id=job_info["item_id"])
-                    job_model = model_name
-                    modelf = os.path.join(slot_repo, rel_dir, "model.txt")
-                    if os.path.isfile(modelf):
-                        with open(modelf, encoding="utf-8") as mf:
-                            cand_m = mf.read().strip()
-                        if cand_m and GL.usable_model(cand_m):
-                            job_model = cand_m
+                    job_model = whole_job_model(Path(slot_repo, rel_dir), model_name)
                     brief = build_whole_job_prompt(job_info, slot_repo, hands_off_globs=job_ho)
                     session_dir = os.path.join(state_dir, "sessions", job_name, "%s-%d" % (slot_id, int(now_fn())))
                     log_before = count_log_lines(slot_repo)
 
                     timed_out = False
                     try:
-                        sess_res = _call_session_runner(run_sess, brief, job_model, slot_repo, session_dir, session_timeout)
+                        sess_res = run_sess(brief, job_model, slot_repo, session_dir, timeout=session_timeout)
                         if sess_res.get("rc") == 124:
                             timed_out = True
                     except subprocess.TimeoutExpired:
@@ -2602,7 +2700,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
                 timed_out = False
                 try:
-                    sess_res = _call_session_runner(run_sess, brief, model_name, slot_repo, session_dir, session_timeout)
+                    sess_res = run_sess(brief, model_name, slot_repo, session_dir, timeout=session_timeout)
                     if sess_res.get("rc") == 124:
                         timed_out = True
                 except subprocess.TimeoutExpired:
@@ -2771,6 +2869,28 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
                     publish_bookkeeping("gemini-worker: left %s (%s)" % (it.id, slot_id), _mark_left)
                     outcome = {"slot": slot_id, "ticket": it.id, "action": "left", "reason": why_left}
+            except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+                reason = "slot could not finish: %s" % exc
+                with coord_lock:
+                    errors.append((slot_id, reason))
+
+                def mark_error():
+                    end_now = now_fn()
+                    append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                     now=end_now, outcome="left", reason=reason)
+                    snap = slot_status_snapshot()
+                    snap[slot_id] = None
+                    write_status(repo, end_now, ticket_in_hand=None, claims_records=read_claims(claims_path),
+                                 waiting_for_conductor=[w_key + ": " + reason], slots=snap)
+                    paths = [CLAIMS_REL, STATUS_REL]
+                    if w_kind == "whole_job":
+                        paths.append(write_whole_job_receipt(repo, w_obj["name"], "error", started_at=started_at,
+                                                             ended_at=end_now, why=reason))
+                    return paths
+
+                publish_bookkeeping("gemini-worker: record slot error for %s" % w_key, mark_error)
+                outcome["reason"] = reason
+                return  # A failed slot may still hold checkout edits for diagnosis.
             finally:
                 release_slot(slot_id, w_key, outcome)
 
@@ -2803,7 +2923,16 @@ def main(argv=None):
     slot_arg = a.sub_slots if a.sub_slots is not None else a.slots
     slot_count = resolve_slots(slots=slot_arg)
     if a.cmd == "publish-room":
+        import mod_owner_hold as MOH
+
         ok_s, msg_s = check_agy_signin()
+        if ok_s and os.path.exists(os.path.join(repo, STOP_REL)):
+            ok_s, msg_s = False, "the Work Desktop STOP file is present"
+        if ok_s:
+            try:
+                read_held_mods(os.path.join(repo, HELD_MODS_REL))
+            except (ImportError, OSError, ValueError, MOH.Unreadable) as exc:
+                ok_s, msg_s = False, "could not read owner holds: %s" % exc
         write_whole_job_room(repo, now=time.time(), ready=ok_s, why=(None if ok_s else msg_s))
         ok_p, out_p, sha_p = default_publish(repo, "gemini-worker: publish Work Desktop whole_job_room.json", [ROOM_REL])
         print(out_p, flush=True)
@@ -2834,7 +2963,7 @@ def main(argv=None):
         print(render_status(time.time(), None, claims, slots=slot_map), end="")
         return 0
     if a.cmd == "once":
-        out = run_slots_pass(repo=repo, slots=slot_count) if slot_count > 1 else run_one_pass(repo=repo)
+        out = run_slots_pass(repo=repo, slots=slot_count)
         if out["action"] != "signed_out":
             print("PASS RESULT:", json.dumps(out, default=str), flush=True)
         return 0

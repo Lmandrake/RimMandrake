@@ -143,12 +143,15 @@ def t_whole_job_folder_is_claimed_once_run_and_lands_done_md():
         "Audit pipeline notes in {clone} and write result into {job}/DONE.md.\n",
         encoding="utf-8",
     )
-    publish_repo(coord, "Conductor commits whole job", [job_rel + "/item.txt", job_rel + "/prompt.md"])
+    (job_dir / "request.json").write_text(json.dumps({"model": "gemini-4-neon-low"}), encoding="utf-8")
+    publish_repo(coord, "Conductor commits whole job",
+                 [job_rel + "/item.txt", job_rel + "/prompt.md", job_rel + "/request.json"])
 
     sessions = []
 
     def fake_session(prompt, model, cwd, session_dir, timeout=None):
         sessions.append((prompt, os.path.realpath(cwd)))
+        assert model == "gemini-4-neon-low", model
         assert "{clone}" not in prompt and "{job}" not in prompt, prompt
         out_job = Path(cwd) / job_rel
         (out_job / "progress.md").write_text("- audited pipeline notes\n", encoding="utf-8")
@@ -183,6 +186,9 @@ def t_whole_job_folder_is_claimed_once_run_and_lands_done_md():
     assert (coord / job_rel / "progress.md").is_file()
     receipt = json.loads((coord / job_rel / "receipt.json").read_text(encoding="utf-8"))
     assert receipt["attempt"] == job_name and receipt["state"] == "done", receipt
+    with patch.object(WJ.LD, "REPO", str(coord)):
+        routed = GL.desktop_read(GL.WORK_DESKTOP, job_name)
+    assert routed["alive"] is False and routed["result"]["result_path"] == job_rel + "/DONE.md", routed
     assert (coord / "docs" / "audit_note.md").is_file()
     assert not (coord / "infrastructure" / "state" / "ledger").exists()
 
@@ -223,9 +229,13 @@ def t_unmarked_checked_ticket_is_taken_when_idle_and_held_mod_is_refused():
         # Single non-held mod ticket -> MUST NOT BE TAKEN (belongs to mod's maturation pipeline)
         _ev_file("RM_ONE_MOD", title="Fix src/RimMandrake/GimmeSomeSlack/wire.py",
                  provider=None, effect="path-has:docs/onemod.txt::NO", ts="2026-12-01T11:00:00Z"),
+        _ev_file("RM_MOD_TITLE_ONLY", title="Fit Gimme Some Slack to the new map edge",
+                 effect="path-has:docs/onemod_title.txt::NO", ts="2026-12-01T11:01:00Z"),
         # Names a hands_off.txt file -> MUST NOT BE TAKEN
         _ev_file("RM_HANDS_OFF", title="Refactor src/RimMandrake/rimflow/held_by_other.py",
                  provider=None, effect="path-has:docs/ho.txt::NO", ts="2026-12-01T12:00:00Z"),
+        _ev_file("RM_BARE_HOLD", title="Refactor held_by_other.py",
+                 effect="path-has:docs/another.txt::NO", ts="2026-12-01T12:01:00Z"),
         # Unmarked with NO outcome check -> MUST NOT BE TAKEN
         _ev_file("RM_NO_CHECK", title="Pipeline docs polish", provider=None, effect=None,
                  ts="2026-12-01T13:00:00Z"),
@@ -302,7 +312,7 @@ def t_whole_job_asking_for_live_game_is_refused_with_reason():
 
     def fail_if_called(*args, **kwargs):
         sessions_started.append(args)
-        raise AssertionError("refused whole job must never start an agy session")
+        return {"rc": 1}
 
     res = GW.run_slots_pass(
         repo=str(coord),
@@ -372,12 +382,88 @@ def t_work_router_can_route_whole_gemini_job_to_work_desktop():
         assert host3 is None and "pipeline" in why3.lower(), (host3, why3)
 
 
+def t_one_slot_uses_the_whole_job_worker():
+    with patch.object(GW, "run_slots_pass", return_value={"action": "idle"}) as slots, \
+            patch.object(GW, "run_one_pass", return_value={"action": "idle"}) as old:
+        assert GW.main(["once", "--slots", "1"]) == 0
+        assert GW.run_loop(slots=1, max_passes=1) == 0
+        assert slots.call_count == 2 and all(call.kwargs["slots"] == 1 for call in slots.call_args_list)
+        assert not old.called
+
+
+def t_only_committed_job_folders_are_admitted():
+    _, coord, _ = _make_git_fixture("uncommitted_job")
+    job = coord / GW.JOBS_REL / "uncommitted"
+    job.mkdir()
+    (job / "prompt.md").write_text("Make an offline change.\n", encoding="utf-8")
+    (job / "item.txt").write_text("RM_EXAMPLE\n", encoding="utf-8")
+    got = GW.select_whole_jobs(str(coord), [])
+    assert not got["eligible"] and not got["hand_backs"], got
+
+
+def t_an_unpublished_whole_job_retries_without_a_new_session():
+    _, coord, state = _make_git_fixture("whole_kept")
+    sync, publish = _sync_and_publish()
+    job_rel = GW.JOBS_REL + "/whole-kept"
+    job = coord / job_rel
+    job.mkdir()
+    (job / "prompt.md").write_text("Review the notes.\n", encoding="utf-8")
+    (job / "item.txt").write_text("RM_WHOLE_KEPT\n", encoding="utf-8")
+    publish(coord, "route whole job", [job_rel + "/prompt.md", job_rel + "/item.txt"])
+    done = job_rel + "/DONE.md"
+    seen = []
+
+    def session(_brief, _model, checkout, _session_dir, timeout=None):
+        seen.append(checkout)
+        Path(checkout, done).write_text("# Done\n", encoding="utf-8")
+        Path(checkout, "checked_patch.py").write_text("VALUE = 1\n", encoding="utf-8")
+        return {"rc": 0}
+
+    def failing_publisher(repo, message, paths):
+        if done in paths:
+            return False, "publish check temporarily unavailable", None
+        return publish(repo, message, paths)
+
+    args = dict(repo=str(coord), state_dir=str(state), machine="WorkDesktop", slots=1,
+                now_fn=lambda: NOW, signin_check=lambda: (True, "ok"), syncer=lambda: sync(coord),
+                slot_syncer=sync, events_reader=lambda: [], session_runner=session,
+                fresh_reader=lambda *args: {"verdict": "CLEAN", "reads": 1, "records": []},
+                review_status_runner=lambda *args: (True, "OK"))
+    first = GW.run_slots_pass(slot_publisher=failing_publisher, **args)
+    assert first["results"][0]["action"] == "publish_failed", first
+    assert len(seen) == 1 and not (coord / done).exists(), seen
+    second = GW.run_slots_pass(slot_publisher=publish, **args)
+    assert second["action"] == "landed" and len(seen) == 1, (second, seen)
+    sync(coord)
+    assert (coord / done).read_text(encoding="utf-8") == "# Done\n"
+    assert (coord / "checked_patch.py").read_text(encoding="utf-8") == "VALUE = 1\n"
+    assert b"refs/heads/gemini-worker/whole-jobs/whole-kept" in GW.worker_git(
+        str(coord), "ls-remote", "origin", "refs/heads/gemini-worker/whole-jobs/whole-kept")
+
+
+def t_unreadable_owner_holds_stop_pickup():
+    from mod_owner_hold import Unreadable
+
+    _, coord, state = _make_git_fixture("holds_unreadable")
+    with patch.object(GW, "read_held_mods", side_effect=Unreadable("stale control snapshot")), \
+            patch.object(GW, "ensure_slot_checkout") as checkout:
+        result = GW.run_slots_pass(repo=str(coord), state_dir=str(state), slots=1,
+                                   signin_check=lambda: (True, "signed in"), syncer=lambda: (True, ""),
+                                   events_reader=lambda: [])
+    assert result["action"] == "sync_failed" and "stale control snapshot" in result["message"], result
+    assert not checkout.called
+
+
 def main():
     tests = (
         t_whole_job_folder_is_claimed_once_run_and_lands_done_md,
         t_unmarked_checked_ticket_is_taken_when_idle_and_held_mod_is_refused,
         t_whole_job_asking_for_live_game_is_refused_with_reason,
         t_work_router_can_route_whole_gemini_job_to_work_desktop,
+        t_one_slot_uses_the_whole_job_worker,
+        t_only_committed_job_folders_are_admitted,
+        t_an_unpublished_whole_job_retries_without_a_new_session,
+        t_unreadable_owner_holds_stop_pickup,
     )
     bad = 0
     for fn in tests:

@@ -15,6 +15,7 @@ Tests with a fake session runner and a local bare git origin:
 """
 import atexit
 import os
+import signal
 import shutil
 import subprocess
 import sys
@@ -439,6 +440,41 @@ def t_status_file_shows_each_slot_and_its_ticket():
     assert GW.resolve_slots(env={"GEMINI_WORKER_SLOTS": "2"}) == 2
 
 
+def t_hang_guard_ends_the_session_process_group():
+    base = Path(TMP) / "session_group"
+    base.mkdir()
+    pid_file = base / "child.pid"
+    exe = base / "fake-agy"
+    exe.write_text(
+        "#!/usr/bin/env python3\n"
+        "import subprocess\n"
+        "from pathlib import Path\n"
+        "child = subprocess.Popen(['sleep', '60'])\n"
+        f"Path({str(pid_file)!r}).write_text(str(child.pid))\n"
+        "child.wait()\n",
+        encoding="utf-8",
+    )
+    exe.chmod(0o755)
+    result = GW.invoke_agy_session("work", "gemini-4-neon-high", str(base), str(base / "session"),
+                                   agy_bin=str(exe), timeout=2)
+    assert result["rc"] == 124 and pid_file.exists(), result
+    pid = int(pid_file.read_text())
+    try:
+        deadline = time.monotonic() + 2
+        while time.monotonic() < deadline:
+            process = subprocess.run(["ps", "-o", "stat=", "-p", str(pid)], capture_output=True, text=True,
+                                     timeout=GW.time_budget.CALL_S)
+            if process.returncode or process.stdout.strip().startswith("Z"):
+                return
+            time.sleep(0.05)
+        raise AssertionError("a child process still runs after the slot hang guard")
+    finally:
+        try:
+            os.kill(pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+
+
 def main():
     tests = (
         t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
@@ -446,6 +482,7 @@ def main():
         t_wedged_slot_ends_by_hang_guard_without_blocking_other_slots,
         t_slot_landings_serialize_and_retry_when_main_moves,
         t_status_file_shows_each_slot_and_its_ticket,
+        t_hang_guard_ends_the_session_process_group,
     )
     bad = 0
     for fn in tests:
