@@ -195,7 +195,20 @@ def t_publish(d):
     assert sh["2026-11-04"]["classes"] == {"dirty_tree": 1} and sh["2026-11-04"]["unrecovered"] == 1, sh
 
 
-TESTS = [t_intervals, t_game, t_round_spans, t_classify, t_publish]
+def t_scan_no_verdict(d):
+    """scan_transcript keeps tool_result lines whose text lacks 'publish', 'PUBLISHED' and 'REFUSED' (no_verdict / benign)."""
+    p = os.path.join(d, "nv.jsonl")
+    transcript(p, [
+        (0, "./publish a -m x", "(timed out)"),
+        (60, "./publish a", "a message is required"),
+        (120, "./publish a -m x", "PUBLISHED deadbeef"),
+    ])
+    rows = bm.scan_transcript(p)
+    assert [c for _, _, c in rows] == ["no_verdict", "benign", "published"], rows
+    assert all(dur == 5.0 for _, dur, _ in rows), rows
+
+
+TESTS = [t_intervals, t_game, t_round_spans, t_classify, t_publish, t_scan_no_verdict]
 
 
 def main():

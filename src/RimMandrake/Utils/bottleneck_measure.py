@@ -441,28 +441,31 @@ def writer_model(dirname):
 def scan_transcript(path):
     """-> [(start_epoch, dur_s, cls)] for every ./publish Bash call in one transcript, in order."""
     pend, rows = {}, []
-    for line in open(path, encoding="utf-8", errors="replace"):
-        if "publish" not in line and "PUBLISHED" not in line and "REFUSED" not in line:
-            continue
-        try:
-            r = json.loads(line)
-        except ValueError:
-            continue
-        t = r.get("timestamp")
-        c = (r.get("message") or {}).get("content")
-        if not t or not isinstance(c, list):
-            continue
-        for b in c:
-            if not isinstance(b, dict):
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if "publish" not in line and not (pend and any(uid in line for uid in pend)):
                 continue
-            if b.get("type") == "tool_use" and b.get("name") == "Bash":
-                if PUBLISH_RE.search((b.get("input") or {}).get("command", "")):
-                    pend[b.get("id")] = ts(t)
-            elif b.get("type") == "tool_result" and b.get("tool_use_id") in pend:
-                s = pend.pop(b["tool_use_id"])
-                cont = b.get("content")
-                txt = cont if isinstance(cont, str) else json.dumps(cont)
-                rows.append((s, max(0.0, ts(t) - s), classify_publish(txt)))
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            t = r.get("timestamp")
+            c = (r.get("message") or {}).get("content")
+            if not t or not isinstance(c, list):
+                continue
+            for b in c:
+                if not isinstance(b, dict):
+                    continue
+                if b.get("type") == "tool_use" and b.get("name") == "Bash":
+                    if PUBLISH_RE.search((b.get("input") or {}).get("command", "")):
+                        uid = b.get("id")
+                        if uid:
+                            pend[uid] = ts(t)
+                elif b.get("type") == "tool_result" and b.get("tool_use_id") in pend:
+                    s = pend.pop(b["tool_use_id"])
+                    cont = b.get("content")
+                    txt = cont if isinstance(cont, str) else json.dumps(cont)
+                    rows.append((s, max(0.0, ts(t) - s), classify_publish(txt)))
     return rows
 
 
