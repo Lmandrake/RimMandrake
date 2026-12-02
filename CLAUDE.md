@@ -970,9 +970,10 @@ Transient/              output to LOOK AT, then bin    UNTRACKED (pins only), ~1
   is `AGENT_BRIEF.md`. Count its entries; do not cite a number.
 - A second agent judges art and cosmetic changes against `design/RimMandrake/art_judge_brief.md` (a delegated call).
 - Art goes in through the art ledger's `art install` only.
-- Art is its own class of work and runs on its own schedule. The game work pause, the one-mod-at-a-time order and a
-  hold on a mod do not stop an art run, its judging or `art install`. An explicit `./pipe off <Mod>` still stops the
-  art of that mod. Only the owner replaces a picture that he kept. Full text:
+- Art is its own class of work and runs on its own schedule. Three things do not stop an art run, its judging or
+  `art install`: the game work pause, the one-mod-at-a-time order and a hold on a mod. The game work pause is the
+  pause of the ticket lane that holds the game work of each mod that does not advance (`list_dispatch.py status`
+  shows it). An explicit `./pipe off <Mod>` still stops the art of that mod. Only the owner replaces a picture that he kept. Full text:
   `design/RimMandrake/standing_rulings.md` §Art runs on its own schedule.
 - Check for existing regenerated art before queuing more. Search `artpipe_state.py find` and the sheets'
   `.decisions.json` files first.
