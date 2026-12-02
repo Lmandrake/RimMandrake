@@ -475,15 +475,17 @@ def pool_cap() -> int:
 
 def pool_floor_bytes() -> int:
     """The pool filesystem's reserve: RM_POOL_FLOOR_GB, else ops.disk_brake_free_gb. Raises FloorUnreadable."""
-    if os.environ.get("RM_POOL_FLOOR_GB"):
-        return int(float(os.environ["RM_POOL_FLOOR_GB"]) * 10**9)
+    override = os.environ.get("RM_POOL_FLOOR_GB")
+    source = "RM_POOL_FLOOR_GB" if override else f"ops.`{FLOOR_KEY}` in {SLOT_RULES}"
     try:
+        if override:
+            return int(float(override) * 10**9)
         v = json.loads(settings_path(SLOT_RULES).read_text())["ops"][FLOOR_KEY]
         if isinstance(v, bool) or not isinstance(v, (int, float)):
             raise ValueError(f"{FLOOR_KEY} is {v!r}, not a number")
         return int(v * 10**9)
-    except (OSError, ValueError, KeyError, TypeError) as e:
-        raise FloorUnreadable(f"the pool's disk floor ops.`{FLOOR_KEY}` in {SLOT_RULES} cannot be read: "
+    except (OSError, ValueError, KeyError, TypeError, OverflowError) as e:
+        raise FloorUnreadable(f"the pool's disk floor {source} cannot be read: "
                               f"{type(e).__name__}: {e}") from e
 
 
@@ -715,11 +717,20 @@ def pool_state_files() -> list[str]:
     return glob.glob(os.environ.get("RM_POOL_STATE_GLOB", str(RM / "runs" / "store" / "items" / "*" / "state.json")))
 
 
+def item_clone_paths(st) -> set[str]:
+    """Real paths for an item's work, check and help clones."""
+    if not isinstance(st, dict):
+        return set()
+    return {os.path.realpath(h["clone"]) for h in (st, st.get("check"), st.get("help"))
+            if isinstance(h, dict) and isinstance(h.get("clone"), str) and h["clone"]}
+
+
 def owned_by_item(c: Path) -> bool:
     """A live relentless item names this clone as its work, check or help clone and is not put down. The belt owns it then, and a
     live game phase keeps it on purpose, so the idle hour does not make it stranded (POOL_STATE_COMMITS_PIN_CLONE_FOREVER). A held,
     blocked or game-waiting item's clone is released at once with all it holds, so one still standing here idle for the hour is
     work release_parked could not carry, and that is the alarm (POOL_STRANDS_SALVAGE_BLOCKED_HOLD_THE_BAG)."""
+    real = os.path.realpath(c)
     for f in pool_state_files():
         try:
             st = json.loads(Path(f).read_text())
@@ -729,9 +740,8 @@ def owned_by_item(c: Path) -> bool:
             continue
         if st.get("status") == "game" and (st.get("game") or {}).get("phase") not in ("staging", "proving"):
             continue
-        for h in (st, st.get("check"), st.get("help")):
-            if isinstance(h, dict) and h.get("clone") and os.path.abspath(h["clone"]) == str(c):
-                return True
+        if real in item_clone_paths(st):
+            return True
     return False
 
 
@@ -1168,14 +1178,20 @@ def pool_reuse(dest: Path, fetch: bool = False) -> Path | None:
     if dest.parent != root:
         return None
     named = ""
+    named_real = set()
     for f in pool_state_files():
         try:
-            named += Path(f).read_text()
+            state = Path(f).read_text()
         except OSError:
-            pass
+            continue
+        named += state
+        try:
+            named_real.update(item_clone_paths(json.loads(state)))
+        except ValueError:
+            continue
     # a warm clone (relentless_disk.park: WIP bundled, reset level and clean) is ready now; any other waits its idle hour
     for c in sorted(root.glob("*"), key=lambda p: (not p.name.startswith(POOL_WARM), -clone_idle_s(p))):
-        if c == dest or not (c / ".git").exists() or str(c) in named:
+        if c == dest or not (c / ".git").exists() or str(c) in named or os.path.realpath(c) in named_real:
             continue
         idle_ok = c.name.startswith(POOL_WARM) or clone_idle_s(c) >= POOL_IDLE_S
         if not idle_ok or clone_in_use(c) or clone_unpushed(c, strict=True):   # reuse resets to main: no commit may be dropped

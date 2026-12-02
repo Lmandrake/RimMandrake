@@ -111,6 +111,15 @@ def t_an_unreadable_floor_refuses_by_name():
         sc.SLOT_RULES = SLOT_RULES_FIXTURE
 
 
+def t_an_invalid_floor_override_refuses_by_name():
+    root = pool_of(1, 5)
+    free_is(900)
+    with patch.dict(os.environ, {"RM_POOL_FLOOR_GB": "bad"}):
+        why = sc.pool_admit(root / "new") or ""
+    check("RM_POOL_FLOOR_GB" in why and "bad" in why,
+          f"an-unreadable-floor-refuses-by-name: invalid override -> {why!r}")
+
+
 def t_a_reading_under_the_floor_is_a_breach():
     pool_of(3, 10)
     free_is(215)
@@ -231,12 +240,37 @@ def t_pool_reuse_sheds_the_clone():
         (saved if warm.is_dir() else dest / "Transient" / "modcheck").chmod(0o755)
 
 
+def t_pool_reuse_respects_an_item_named_by_the_old_path():
+    with tempfile.TemporaryDirectory(prefix="pool_old_path_") as tmp:
+        base = Path(tmp)
+        root = base / "runs" / "clones"
+        clone = root / "ITEM.det"
+        (clone / ".git").mkdir(parents=True)
+        old = base / "old"
+        old.symlink_to(base / "runs", target_is_directory=True)
+        state = base / "state.json"
+        recorded = str(old / "clones" / clone.name)
+        dest = root / "next"
+        with patch.object(sc, "pool_root", return_value=root), patch.object(sc, "pool_state_files", return_value=[state]), \
+                patch.object(sc, "clone_idle_s", return_value=sc.POOL_IDLE_S), \
+                patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "clone_unpushed", return_value=[]), \
+                patch.object(sc, "refresh"), patch.object(sc, "git"), patch.object(sc, "shed"), \
+                patch.object(sc, "set_identity"):
+            state.write_text(json.dumps({"status": "running", "check": {"clone": recorded}}))
+            check(sc.owned_by_item(clone), "an idle clone is owned by the live item naming it through the old path")
+            state.write_text(json.dumps({"status": "held", "check": {"clone": recorded}}))
+            reused = sc.pool_reuse(dest)
+            check(reused is None and clone.is_dir() and not dest.exists(),
+                  "pool reuse leaves a clone named through the old path even when the item is held")
+
+
 def main() -> int:
     for t in (t_a_pool_of_normal_clones_with_free_disk_is_admitted, t_a_near_full_disk_refuses_a_new_clone,
               t_the_clone_count_limit_still_refuses, t_the_floor_is_the_disk_low_line,
-              t_an_unreadable_floor_refuses_by_name, t_a_reading_under_the_floor_is_a_breach,
+              t_an_unreadable_floor_refuses_by_name, t_an_invalid_floor_override_refuses_by_name,
+              t_a_reading_under_the_floor_is_a_breach,
               t_a_reused_clone_sheds_what_the_last_run_left, t_pool_reuse_sheds_the_clone,
-              t_the_sense_reading_walks_few_clones_a_pass):
+              t_the_sense_reading_walks_few_clones_a_pass, t_pool_reuse_respects_an_item_named_by_the_old_path):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that raises is a red, named
