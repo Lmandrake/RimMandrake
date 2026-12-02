@@ -1,0 +1,2 @@
+placeholder_detect.py reads flat donor icons with black outlines (the old young/female S/N of Boarwolf_j, HarvesterBeetle_j, Mastmot_f) as REAL: they hold 160-380 colours, above FLAT_MAX_COLOURS=8. A set that mixes a flat icon facing with a painted facing shows as a gap of 0.28 or more in pixel_metrics 'smooth' between east and south/north (painted sets: under 0.15), but consistent all-flat sets (ladders, droid bays, FrilledGorg_j) also score high, so the gap is a lead to look at, not a gate.
+item: BESTIARY_ART_FIX_CRATE_FOR_A_FACE
