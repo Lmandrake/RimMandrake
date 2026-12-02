@@ -51,8 +51,49 @@ half of a mod's checks at whole-file granularity. A change to a mapped member ca
 
 ## 2. What the Slack change reaches
 
-Compare the target build with the build behind each prior result. Read planted faults, scene scripts, and
-bridge calls for evidence of reach.
+MEASURED from the [previous plan](../2026-12-01-slender-pipeline/ingame-delta/gss-030-plan.tsv).
+The target is `402091b312`. Its 225 scheduled rows are 212 touched rows and 13 without a prior row.
+`sc_statics_new_game` is the one carried row. The touched rows compare against 8 source commits.
+MEASURED 188 use `1e22ca37eb`, 18 use `b77e4e3144`, and 6 use another commit, one row each.
+The carried row also uses `b77e4e3144`.
+
+[Changed shipped C# by hunk and prior commit](slack_030_csharp_hunks.tsv) maps `git diff -U0` old and new
+lines to their enclosing C# declaration with the C# syntax parser. The file inventory comes from the
+source projects and DLL input stamps used by `rerun_relation.shipped_cs`. The map includes shared compiled
+source, fields and type declarations, and marks file scope, comment-only hunks and DLL stamp changes whose
+source snapshots do not prove the DLL delta. Offline SelfTest projects are outside this live map.
+For the oldest baseline, MEASURED 22 shipped C# files have hunks or stamp differences. They include
+`CordSlacken.Unbend`, `CordBuilder.LayEdge`, `CordWorldAdapter.FullBase`, `AerialProbe.Run`,
+`AerialMath.LayFallen`, and `FloorEndShock.RebuildContacts`. Changes since `b77e4e3144` are in
+MEASURED 5 shipped C# files, including `CordBuilder.IntoArt`, `CordBuilder.EndDecor`,
+`CompAerialAnchor.TryLink`, and `RM_MapComponent_Aerial.TryAutoLink`. Two of those members are the
+pump cord-entry fix, which still reaches checks that lay floor cords through the same methods.
+
+[Evidence for every touched row](slack_030_touched.tsv) follows the row's producer, bridge calls and necessary
+scene setup. A named member is a source path that a valid scripted opportunity can reach on at least one side
+of the diff. The class counts are MEASURED under that reading. Which paths the game actually ran is UNMEASURED.
+
+| Offline class | Checks (MEASURED) | What the evidence supports |
+| --- | ---: | --- |
+| REACHES A CHANGED MEMBER | 208 | A changed method is reachable through the check's calls or setup. |
+| DOES NOT REACH ONE | 1 | The removal reading loads its save with Slack absent. The input save was made with Slack. |
+| UNKNOWN | 3 | The switch light, the idle cutscene flags and the ground settings round trip have unresolved paths from their setup or reads to a changed member. |
+
+The table gives MEASURED 94 witnesses through `AerialProbe.Run`, where many commands share one method.
+For example, the icons and draw-layer commands return before the new `fallenpts` branch. They reach the
+changed method with a different verb. The [earlier plants](../2026-11-21-rerun-only-related/evidence/gss_030_plant_reach.out.json)
+changed `Unbend`, `UnkinkFallen`, `FallenPts` and the settings tooltip on a different source snapshot.
+They measured **planner** decisions for synthetic entry types and real declarations. For instance, the
+`FallenPts` plant selected both `sc_spans` and `sc_pole_icons_loaded`. The plants give no game trace.
+In the target, `LayFallen` reaches `FallenUnkink.Polish` by reflection. A search for direct calls misses that edge.
+
+**225 is the honest plan at the available resolution.** The declarations are broad, and the change also
+reaches shared runtime methods. A method can run while its changed branch does no work for a scene.
+Conversely, a source read can miss engine callbacks, state shared across checks, XML bindings, reflected calls,
+and setup or save provenance. Carrying a check that should rerun is a missed regression. Among the
+212 touched rows, no class is safe to carry as a group. Even the removal reading needs a verified unchanged
+input save and producer to carry safely. Its previous result records the bridge-only read and no pinned input
+save identity. The evidence supports MEASURED 0 additional safe carries on this record.
 
 ## 3. Ways to narrow the plan
 

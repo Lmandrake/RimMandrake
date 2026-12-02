@@ -1,0 +1,980 @@
+prior commit	C# file	git hunk (old/new)	scope or class.member	hunk side or fallback
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Refuse	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Restore	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.String	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.AimX,AimZ	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.Partner	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.TowardX,TowardZ	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor.Aboard	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor.Id,X,Z	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor.Spans	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchSnap	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchSnap.Ground,Aboard,X,Z	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.CordClickReach	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.CordsTakenByLink(bool byHand, AnchorInfo end, IList<CordInfo> cords)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.IsOrphanCord(AnchorInfo a, CordInfo c)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.LinkClick(AnchorInfo a, AnchorInfo b, double range, bool cutBetween, out LinkVerdict verdict)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.OrphanCords(AnchorInfo a, IList<CordInfo> cords)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.SegmentDistance(float ax, float az, float bx, float bz, float px, float pz)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.ShowUnlink(AnchorInfo a, IList<CordInfo> cords)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.UnlinkClick(AnchorInfo a, AnchorInfo b)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.UnlinkCordClick(AnchorInfo a, IList<CordInfo> cords, int cx, int cz)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	444,0/544,36	AerialMath.CutSpansRejoined(IEnumerable<(int A, int B, SpanState State)> spans, int linked, bool on)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	483,0/619,35	AerialMath.LaunchSnapLine(string label, int x, int z)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	483,0/619,35	AerialMath.LaunchWarning(IList<LaunchAnchor> anchors, bool keepAboard, bool warn)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	483,0/619,35	AerialMath.SnappedAtLaunch(RemovalPlan plan, ICollection<int> aboard, bool killed)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	765,0/936	AerialMath.LayFallen(P2 top, P2 basePt, P2 toward, double length, int seed, Func<int, int, bool> walkable, int side = 0)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	807/978,9	AerialMath.RoundTouchdown(FallenLay lay)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.ClipsCell(P2 a, P2 b, int x, int z)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.FallenPolish	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.FallenPolishHooked	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.FindFallenPolish()	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.GroundCells(FallenLay l)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.Key(int x, int z)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	1251/1480	<comment or whitespace>	source only
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	1254,2/1483,2	AerialMath.LayTouches(FallenLay l, int x, int z)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs	88,0/89	AerialProbe.Run(Map map, RM_MapComponent_Aerial comp, string cmd)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs	327,0/329,16	AerialProbe.FallenPts(Map map, RM_MapComponent_Aerial comp)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	55,0/56,7	AerialSettings.rejoinClearsCut	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	55,0/56,7	AerialSettings.warnSnapAtLaunch	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	58/65,2	<comment or whitespace>	source only
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	62/70,5	AerialSettings.shockOn	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	68/80	AerialSettings.SyncDerived()	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	102,0/115,2	AerialSettings.ExposeData()	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	103,0/118,2	AerialSettings.ExposeData()	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	118,0/135	AerialSettings.ResetToDefaults()	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	131,0/149	AerialSettings.ResetToDefaults()	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	132,0/151	AerialSettings.ResetToDefaults()	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	165/184	AerialSettings.DoWindowContents(Rect inRect)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	178,0/198,4	AerialSettings.DoWindowContents(Rect inRect)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	189,0/213,3	AerialSettings.DoWindowContents(Rect inRect)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	213/239	AerialSettings.DoWindowContents(Rect inRect)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	218,2/244,3	AerialSettings.DoWindowContents(Rect inRect)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	222,2/249,6	AerialSettings.DoWindowContents(Rect inRect)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	225,2/256	AerialSettings.DoWindowContents(Rect inRect)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	228/257,0	AerialSettings.DoWindowContents(Rect inRect)	old
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	230,0/260,2	AerialSettings.DoWindowContents(Rect inRect)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	297,2/328,3	AerialSettings.Masters	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	211/211	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	213,0/214,2	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	218/220	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	250/252	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	266,0/269,4	CompAerialAnchor.LaunchSpans()	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	354/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	354/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	355,0/366	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	old
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	364/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	364/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	368,0/387,10	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	370/398,4	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	375,0/407	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	378,0/411,51	CompAerialAnchor.ClearRejoinedCuts(CompAerialAnchor a)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	378,0/411,51	CompAerialAnchor.CoilCords(List<int> idx)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	378,0/411,51	CompAerialAnchor.Cords()	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	449/532,2	CompAerialAnchor.CompGetGizmosExtra()	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	457/541	CompAerialAnchor.CompGetGizmosExtra()	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	461/545,2	CompAerialAnchor.CompGetGizmosExtra()	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	464/549,3	CompAerialAnchor.CompGetGizmosExtra()	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	469/556,4	CompAerialAnchor.CompGetGizmosExtra()	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	471/561,4	CompAerialAnchor.CompGetGizmosExtra()	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	473,4/566,12	CompAerialAnchor.CompGetGizmosExtra()	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	481/582	CompAerialAnchor.CompGetGizmosExtra()	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	483/584	CompAerialAnchor.CompGetGizmosExtra()	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	<file imports>	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	<file or namespace scope>	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink.K(int x, int z)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink.Polish(FallenLay lay, Func<int, int, bool> walkable)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs	32/32	FloorEndShock.RebuildContacts(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs	55/55	FloorEndShock.CheckPawns(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	<file imports>	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	<file or namespace scope>	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Aboard(Building_GravEngine engine, Thing t)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Boxes()	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Lines(Building_GravEngine engine)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Postfix(Building_GravEngine engine, int __state)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Prefix(out int __state)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	65/65	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	80/80,2	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	82/83	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	153/154	RM_FallenWireShock.CheckPawns(Map map, Dictionary<int, IntVec3> contacts, HashSet<int> dropped = null)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	165/166	RM_FallenWireShock.CheckPawns(Map map, Dictionary<int, IntVec3> contacts, HashSet<int> dropped = null)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_LiveWirePathCost.cs	38/38	RM_LiveWirePathCost.Sync(Map map, Dictionary<int, IntVec3> contacts)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	358/358,4	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	362/365	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Choices	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Loaded(bool savedOn, ShockReach savedReach)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Now(bool on, ShockReach reach)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	<file imports>	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	<file or namespace scope>	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryExtension	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryExtension.entry	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryRegistry	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryRegistry.CordEntryRegistry()	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryRegistry.CornerDefs()	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/CordWorldAdapter.cs	91/91	CordWorldAdapter.FullBase(Map map, CordWorld into)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/CordWorldAdapter.cs	118/118	CordWorldAdapter.PatchCell(Map map, CordWorld world, int idx)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	56,0/57,2	CordStrand.With(List<V2> pts, List<CordTie> ties)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	141,0/144,3	LaidPiece.TwinTies	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	149/154	LaidPiece.TwinOf(int ti)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	157,0/163	LaidPiece.TwinOf(int ti)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1133,2/1139,3	CordBuilder.GraphInputs(CordWorld w, BuildOptions opt, int tangleMin, int spurMax, InputBuf into)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1141,0/1149,12	CordBuilder.GraphInputs(CordWorld w, BuildOptions opt, int tangleMin, int spurMax, InputBuf into)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1379,0/1399	CordBuilder.LayEdge(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1387,0/1408	CordBuilder.LayEdge(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1678,0/1700,3	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1681,0/1706	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1693,0/1719	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1699/1725,2	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1702/1729,2	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1704/1732	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1706/1734	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2848,0/2877,3	CordBuilder.DrawTrace	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2866/2897,2	CordBuilder.StripNub(CordGraph g, CordEdge e, BuildOptions opt)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2903,0/2936,2	<comment or whitespace>	source only
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2905/2939,2	CordBuilder.BoxNub(CordWorld w, CordGraph g, CordEdge e, BuildOptions opt)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	3617,3/3652,2	CordBuilder.UnkinkPiece(CordWorld w, CordGraph g, CordEdge e, LaidPiece piece, CordNode na, CordNode nb, BuildOptions opt, Func<Cell, bool> isLive)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	3621,0/3656	CordBuilder.UnkinkPiece(CordWorld w, CordGraph g, CordEdge e, LaidPiece piece, CordNode na, CordNode nb, BuildOptions opt, Func<Cell, bool> isLive)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4856/4891,10	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4858,5/4902,17	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4864,9/4919,0	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	old
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	5079/5126,3	CordBuilder.EndDecor(CordWorld w, CordGraph g, CordEdge e, VId v, CordNode nd, LaidPiece piece, bool atStart, BuildOptions opt, Func<Cell, bool> isLive)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	<file imports>	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	<file or namespace scope>	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.AtCorners(string defName)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.Clear()	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.CornerCount	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.Declare(string defName, CordEntryMode mode)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.Default	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.PortClear	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.corners	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntryMode	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntryMode.Corners	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntryMode.Side	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	153/153,8	CordGraph.Slides(MachineInfo m)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	153/153,8	CordGraph.SlidesBy(bool slideUnder, MachineInfo m, ICollection<string> straightPlug)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	198,0/206	CordGraph.CordGraph(CordWorld world, ulong seed, int tangleMin, int spurMax, bool slideUnder, ICollection<string> straightPlug)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	211,0/220,11	CordGraph.CordGraph(CordWorld world, ulong seed, int tangleMin, int spurMax, bool slideUnder, ICollection<string> straightPlug)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	266,0/286,17	CordGraph.CornerUnder(CordWorld world)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	737,2/773,3	CordGraph.PlugPoint(MachineInfo m, Cell hookup, bool slide = false)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	778,0/816,4	CordGraph.CornerFrac	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	782/823	CordGraph.SlideAlong(double h, double lo, double hi, MachineInfo m)	old
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	782/823	CordGraph.SlideAlong(double h, double lo, double hi, MachineInfo m, double frac = SlideFrac)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	787/828	CordGraph.SlideAlong(double h, double lo, double hi, MachineInfo m)	old
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	787/828	CordGraph.SlideAlong(double h, double lo, double hi, MachineInfo m, double frac = SlideFrac)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	853,2/894,3	CordGraph.EndPos(CordEdge e, bool atA)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	857/899,2	CordGraph.EndPos(CordEdge e, bool atA)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs	52/52,3	<comment or whitespace>	source only
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs	238/240	<comment or whitespace>	source only
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs	362,0/365,2	CordSlacken.Unbend(CordWorld w, List<V2> P, double pinA, double pinB, string endA, string endB, Func<V2, bool> clear, List<CordTie> ties, int whipA, int whipB, bool tipA = false, bool tipB = false)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs	485,0/490	CordSlacken.Unbend(CordWorld w, List<V2> P, double pinA, double pinB, string endA, string endB, Func<V2, bool> clear, List<CordTie> ties, int whipA, int whipB, bool tipA = false, bool tipB = false)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs	18/18,6	SnapshotBlock.Of(bool walkable, bool hasEdifice, bool edificeRock, bool edificePowered, bool water, bool terrainImpassable)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs	18/18,6	SnapshotBlock.Of(bool walkable, bool hasEdifice, bool edificeRock, bool edificePowered, bool water, bool terrainImpassable, bool edificeCorners)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs	20,0/26,4	SnapshotBlock.Of(bool walkable, bool hasEdifice, bool edificeRock, bool edificePowered, bool water, bool terrainImpassable, bool edificeCorners)	new
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs	260/260	GimmeSomeSlackSettings.DoWindowContents(Rect inRect)	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs	576/576,2	RM_MapComponent_CordGraph.EndShock()	both
+1e22ca37eb	src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs	579/580	RM_MapComponent_CordGraph.EndShock()	both
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	<file imports>	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	<file or namespace scope>	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	StylePickMemory	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	StylePickMemory.Clear()	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	StylePickMemory.Entry	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	StylePickMemory.Entry.Game	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	StylePickMemory.Entry.Look	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	StylePickMemory.ForButton(object button, object game)	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	StylePickMemory.LastForDef(object def, object game)	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	StylePickMemory.Remember(object button, object def, string look, object game)	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	StylePickMemory.SameGame(Entry e, object game)	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	StylePickMemory.byButton	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs	0,0/1,65	StylePickMemory.byDef	new
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickMemory.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickerCore.cs	16,2/16,2	<comment or whitespace>	source only
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickerCore.cs	24/24	StylePickerCore.lastPicked	both
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickerCore.cs	105/105,2	StylePickerCore.LastPicked(ThingDef d)	both
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickerCore.cs	107/108,3	<comment or whitespace>	source only
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickerCore.cs	112/115	StylePickerCore.Resolve(Designator_Build des)	both
+1e22ca37eb	src/RimMandrake/_Shared/StylePicker/StylePickerCore.cs	121/124	StylePickerCore.Pick(Designator_Build des, string look)	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Refuse	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Restore	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.String	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.AimX,AimZ	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.Partner	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.TowardX,TowardZ	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.CordClickReach	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.CordsTakenByLink(bool byHand, AnchorInfo end, IList<CordInfo> cords)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.IsOrphanCord(AnchorInfo a, CordInfo c)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.LinkClick(AnchorInfo a, AnchorInfo b, double range, bool cutBetween, out LinkVerdict verdict)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.OrphanCords(AnchorInfo a, IList<CordInfo> cords)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.SegmentDistance(float ax, float az, float bx, float bz, float px, float pz)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.ShowUnlink(AnchorInfo a, IList<CordInfo> cords)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.UnlinkClick(AnchorInfo a, AnchorInfo b)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.UnlinkCordClick(AnchorInfo a, IList<CordInfo> cords, int cx, int cz)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	457,0/544,36	AerialMath.CutSpansRejoined(IEnumerable<(int A, int B, SpanState State)> spans, int linked, bool on)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	58,0/59,4	AerialSettings.rejoinClearsCut	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	111,0/116	AerialSettings.ExposeData()	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	129,0/135	AerialSettings.ResetToDefaults()	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	178/184	AerialSettings.DoWindowContents(Rect inRect)	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	191,0/198,4	AerialSettings.DoWindowContents(Rect inRect)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	319/329	AerialSettings.Masters	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	361,0/366	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	old
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	370/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	370/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	372/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	372/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	374,0/387,10	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	376/398,4	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	381,0/407	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	384,0/411,51	CompAerialAnchor.ClearRejoinedCuts(CompAerialAnchor a)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	384,0/411,51	CompAerialAnchor.CoilCords(List<int> idx)	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	384,0/411,51	CompAerialAnchor.Cords()	new
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	455/532,2	CompAerialAnchor.CompGetGizmosExtra()	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	463/541	CompAerialAnchor.CompGetGizmosExtra()	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	467/545,2	CompAerialAnchor.CompGetGizmosExtra()	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	470/549,3	CompAerialAnchor.CompGetGizmosExtra()	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	475/556,4	CompAerialAnchor.CompGetGizmosExtra()	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	477/561,4	CompAerialAnchor.CompGetGizmosExtra()	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	479,4/566,12	CompAerialAnchor.CompGetGizmosExtra()	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	487/582	CompAerialAnchor.CompGetGizmosExtra()	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	489/584	CompAerialAnchor.CompGetGizmosExtra()	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	358/358,4	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	362/365	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4891/4891,10	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4893,5/4902,17	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4899,9/4919,0	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	old
+b77e4e3144	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	5114/5126,3	CordBuilder.EndDecor(CordWorld w, CordGraph g, CordEdge e, VId v, CordNode nd, LaidPiece piece, bool atStart, BuildOptions opt, Func<Cell, bool> isLive)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Refuse	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Restore	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.String	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.AimX,AimZ	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.Partner	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.TowardX,TowardZ	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor.Aboard	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor.Id,X,Z	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor.Spans	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchSnap	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchSnap.Ground,Aboard,X,Z	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.CordClickReach	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.CordsTakenByLink(bool byHand, AnchorInfo end, IList<CordInfo> cords)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.IsOrphanCord(AnchorInfo a, CordInfo c)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.LinkClick(AnchorInfo a, AnchorInfo b, double range, bool cutBetween, out LinkVerdict verdict)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.OrphanCords(AnchorInfo a, IList<CordInfo> cords)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.SegmentDistance(float ax, float az, float bx, float bz, float px, float pz)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.ShowUnlink(AnchorInfo a, IList<CordInfo> cords)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.UnlinkClick(AnchorInfo a, AnchorInfo b)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.UnlinkCordClick(AnchorInfo a, IList<CordInfo> cords, int cx, int cz)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	444,0/544,36	AerialMath.CutSpansRejoined(IEnumerable<(int A, int B, SpanState State)> spans, int linked, bool on)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	483,0/619,35	AerialMath.LaunchSnapLine(string label, int x, int z)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	483,0/619,35	AerialMath.LaunchWarning(IList<LaunchAnchor> anchors, bool keepAboard, bool warn)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	483,0/619,35	AerialMath.SnappedAtLaunch(RemovalPlan plan, ICollection<int> aboard, bool killed)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	765,0/936	AerialMath.LayFallen(P2 top, P2 basePt, P2 toward, double length, int seed, Func<int, int, bool> walkable, int side = 0)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	807/978,9	AerialMath.RoundTouchdown(FallenLay lay)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.ClipsCell(P2 a, P2 b, int x, int z)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.FallenPolish	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.FallenPolishHooked	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.FindFallenPolish()	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.GroundCells(FallenLay l)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.Key(int x, int z)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	1251/1480	<comment or whitespace>	source only
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	1254,2/1483,2	AerialMath.LayTouches(FallenLay l, int x, int z)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs	88,0/89	AerialProbe.Run(Map map, RM_MapComponent_Aerial comp, string cmd)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs	327,0/329,16	AerialProbe.FallenPts(Map map, RM_MapComponent_Aerial comp)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	55,0/56,7	AerialSettings.rejoinClearsCut	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	55,0/56,7	AerialSettings.warnSnapAtLaunch	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	58/65,2	<comment or whitespace>	source only
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	62/70,5	AerialSettings.shockOn	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	68/80	AerialSettings.SyncDerived()	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	102,0/115,2	AerialSettings.ExposeData()	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	103,0/118,2	AerialSettings.ExposeData()	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	118,0/135	AerialSettings.ResetToDefaults()	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	131,0/149	AerialSettings.ResetToDefaults()	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	132,0/151	AerialSettings.ResetToDefaults()	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	165/184	AerialSettings.DoWindowContents(Rect inRect)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	178,0/198,4	AerialSettings.DoWindowContents(Rect inRect)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	189,0/213,3	AerialSettings.DoWindowContents(Rect inRect)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	213/239	AerialSettings.DoWindowContents(Rect inRect)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	218,2/244,3	AerialSettings.DoWindowContents(Rect inRect)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	222,2/249,6	AerialSettings.DoWindowContents(Rect inRect)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	225,2/256	AerialSettings.DoWindowContents(Rect inRect)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	228/257,0	AerialSettings.DoWindowContents(Rect inRect)	old
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	230,0/260,2	AerialSettings.DoWindowContents(Rect inRect)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	297,2/328,3	AerialSettings.Masters	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	211/211	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	213,0/214,2	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	218/220	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	250/252	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	266,0/269,4	CompAerialAnchor.LaunchSpans()	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	354/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	354/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	355,0/366	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	old
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	364/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	364/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	368,0/387,10	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	370/398,4	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	375,0/407	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	378,0/411,51	CompAerialAnchor.ClearRejoinedCuts(CompAerialAnchor a)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	378,0/411,51	CompAerialAnchor.CoilCords(List<int> idx)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	378,0/411,51	CompAerialAnchor.Cords()	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	449/532,2	CompAerialAnchor.CompGetGizmosExtra()	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	457/541	CompAerialAnchor.CompGetGizmosExtra()	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	461/545,2	CompAerialAnchor.CompGetGizmosExtra()	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	464/549,3	CompAerialAnchor.CompGetGizmosExtra()	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	469/556,4	CompAerialAnchor.CompGetGizmosExtra()	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	471/561,4	CompAerialAnchor.CompGetGizmosExtra()	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	473,4/566,12	CompAerialAnchor.CompGetGizmosExtra()	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	481/582	CompAerialAnchor.CompGetGizmosExtra()	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	483/584	CompAerialAnchor.CompGetGizmosExtra()	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	<file imports>	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	<file or namespace scope>	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink.K(int x, int z)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink.Polish(FallenLay lay, Func<int, int, bool> walkable)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs	32/32	FloorEndShock.RebuildContacts(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs	55/55	FloorEndShock.CheckPawns(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	<file imports>	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	<file or namespace scope>	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Aboard(Building_GravEngine engine, Thing t)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Boxes()	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Lines(Building_GravEngine engine)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Postfix(Building_GravEngine engine, int __state)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Prefix(out int __state)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	65/65	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	80/80,2	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	82/83	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	153/154	RM_FallenWireShock.CheckPawns(Map map, Dictionary<int, IntVec3> contacts, HashSet<int> dropped = null)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	165/166	RM_FallenWireShock.CheckPawns(Map map, Dictionary<int, IntVec3> contacts, HashSet<int> dropped = null)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_LiveWirePathCost.cs	38/38	RM_LiveWirePathCost.Sync(Map map, Dictionary<int, IntVec3> contacts)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	358/358,4	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	362/365	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Choices	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Loaded(bool savedOn, ShockReach savedReach)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Now(bool on, ShockReach reach)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	<file imports>	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	<file or namespace scope>	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryExtension	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryExtension.entry	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryRegistry	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryRegistry.CordEntryRegistry()	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryRegistry.CornerDefs()	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/CordWorldAdapter.cs	91/91	CordWorldAdapter.FullBase(Map map, CordWorld into)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/CordWorldAdapter.cs	118/118	CordWorldAdapter.PatchCell(Map map, CordWorld world, int idx)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	56,0/57,2	CordStrand.With(List<V2> pts, List<CordTie> ties)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	141,0/144,3	LaidPiece.TwinTies	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	149/154	LaidPiece.TwinOf(int ti)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	157,0/163	LaidPiece.TwinOf(int ti)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1133,2/1139,3	CordBuilder.GraphInputs(CordWorld w, BuildOptions opt, int tangleMin, int spurMax, InputBuf into)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1141,0/1149,12	CordBuilder.GraphInputs(CordWorld w, BuildOptions opt, int tangleMin, int spurMax, InputBuf into)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1379,0/1399	CordBuilder.LayEdge(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1387,0/1408	CordBuilder.LayEdge(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1678,0/1700,3	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1681,0/1706	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1693,0/1719	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1699/1725,2	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1702/1729,2	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1704/1732	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1706/1734	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2848,0/2877,3	CordBuilder.DrawTrace	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2866/2897,2	CordBuilder.StripNub(CordGraph g, CordEdge e, BuildOptions opt)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2903,0/2936,2	<comment or whitespace>	source only
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2905/2939,2	CordBuilder.BoxNub(CordWorld w, CordGraph g, CordEdge e, BuildOptions opt)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	3617,3/3652,2	CordBuilder.UnkinkPiece(CordWorld w, CordGraph g, CordEdge e, LaidPiece piece, CordNode na, CordNode nb, BuildOptions opt, Func<Cell, bool> isLive)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	3621,0/3656	CordBuilder.UnkinkPiece(CordWorld w, CordGraph g, CordEdge e, LaidPiece piece, CordNode na, CordNode nb, BuildOptions opt, Func<Cell, bool> isLive)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4856/4891,10	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4858,5/4902,17	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4864,9/4919,0	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	old
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	5079/5126,3	CordBuilder.EndDecor(CordWorld w, CordGraph g, CordEdge e, VId v, CordNode nd, LaidPiece piece, bool atStart, BuildOptions opt, Func<Cell, bool> isLive)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	<file imports>	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	<file or namespace scope>	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.AtCorners(string defName)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.Clear()	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.CornerCount	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.Declare(string defName, CordEntryMode mode)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.Default	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.PortClear	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.corners	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntryMode	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntryMode.Corners	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntryMode.Side	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	153/153,8	CordGraph.Slides(MachineInfo m)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	153/153,8	CordGraph.SlidesBy(bool slideUnder, MachineInfo m, ICollection<string> straightPlug)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	198,0/206	CordGraph.CordGraph(CordWorld world, ulong seed, int tangleMin, int spurMax, bool slideUnder, ICollection<string> straightPlug)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	211,0/220,11	CordGraph.CordGraph(CordWorld world, ulong seed, int tangleMin, int spurMax, bool slideUnder, ICollection<string> straightPlug)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	266,0/286,17	CordGraph.CornerUnder(CordWorld world)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	737,2/773,3	CordGraph.PlugPoint(MachineInfo m, Cell hookup, bool slide = false)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	778,0/816,4	CordGraph.CornerFrac	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	782/823	CordGraph.SlideAlong(double h, double lo, double hi, MachineInfo m)	old
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	782/823	CordGraph.SlideAlong(double h, double lo, double hi, MachineInfo m, double frac = SlideFrac)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	787/828	CordGraph.SlideAlong(double h, double lo, double hi, MachineInfo m)	old
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	787/828	CordGraph.SlideAlong(double h, double lo, double hi, MachineInfo m, double frac = SlideFrac)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	853,2/894,3	CordGraph.EndPos(CordEdge e, bool atA)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	857/899,2	CordGraph.EndPos(CordEdge e, bool atA)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs	52/52,3	<comment or whitespace>	source only
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs	238/240	<comment or whitespace>	source only
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs	362,0/365,2	CordSlacken.Unbend(CordWorld w, List<V2> P, double pinA, double pinB, string endA, string endB, Func<V2, bool> clear, List<CordTie> ties, int whipA, int whipB, bool tipA = false, bool tipB = false)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs	485,0/490	CordSlacken.Unbend(CordWorld w, List<V2> P, double pinA, double pinB, string endA, string endB, Func<V2, bool> clear, List<CordTie> ties, int whipA, int whipB, bool tipA = false, bool tipB = false)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs	18/18,6	SnapshotBlock.Of(bool walkable, bool hasEdifice, bool edificeRock, bool edificePowered, bool water, bool terrainImpassable)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs	18/18,6	SnapshotBlock.Of(bool walkable, bool hasEdifice, bool edificeRock, bool edificePowered, bool water, bool terrainImpassable, bool edificeCorners)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs	20,0/26,4	SnapshotBlock.Of(bool walkable, bool hasEdifice, bool edificeRock, bool edificePowered, bool water, bool terrainImpassable, bool edificeCorners)	new
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs	260/260	GimmeSomeSlackSettings.DoWindowContents(Rect inRect)	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs	576/576,2	RM_MapComponent_CordGraph.EndShock()	both
+d1559c46be	src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs	579/580	RM_MapComponent_CordGraph.EndShock()	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Refuse	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Restore	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.String	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.AimX,AimZ	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.Partner	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.TowardX,TowardZ	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor.Aboard	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor.Id,X,Z	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor.Spans	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchSnap	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchSnap.Ground,Aboard,X,Z	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.CordClickReach	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.CordsTakenByLink(bool byHand, AnchorInfo end, IList<CordInfo> cords)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.IsOrphanCord(AnchorInfo a, CordInfo c)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.LinkClick(AnchorInfo a, AnchorInfo b, double range, bool cutBetween, out LinkVerdict verdict)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.OrphanCords(AnchorInfo a, IList<CordInfo> cords)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.SegmentDistance(float ax, float az, float bx, float bz, float px, float pz)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.ShowUnlink(AnchorInfo a, IList<CordInfo> cords)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.UnlinkClick(AnchorInfo a, AnchorInfo b)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.UnlinkCordClick(AnchorInfo a, IList<CordInfo> cords, int cx, int cz)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	444,0/544,36	AerialMath.CutSpansRejoined(IEnumerable<(int A, int B, SpanState State)> spans, int linked, bool on)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	483,0/619,35	AerialMath.LaunchSnapLine(string label, int x, int z)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	483,0/619,35	AerialMath.LaunchWarning(IList<LaunchAnchor> anchors, bool keepAboard, bool warn)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	483,0/619,35	AerialMath.SnappedAtLaunch(RemovalPlan plan, ICollection<int> aboard, bool killed)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	765,0/936	AerialMath.LayFallen(P2 top, P2 basePt, P2 toward, double length, int seed, Func<int, int, bool> walkable, int side = 0)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	807/978,9	AerialMath.RoundTouchdown(FallenLay lay)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.ClipsCell(P2 a, P2 b, int x, int z)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.FallenPolish	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.FallenPolishHooked	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.FindFallenPolish()	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.GroundCells(FallenLay l)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.Key(int x, int z)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	1251/1480	<comment or whitespace>	source only
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	1254,2/1483,2	AerialMath.LayTouches(FallenLay l, int x, int z)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs	88,0/89	AerialProbe.Run(Map map, RM_MapComponent_Aerial comp, string cmd)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs	327,0/329,16	AerialProbe.FallenPts(Map map, RM_MapComponent_Aerial comp)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	55,0/56,7	AerialSettings.rejoinClearsCut	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	55,0/56,7	AerialSettings.warnSnapAtLaunch	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	58/65,2	<comment or whitespace>	source only
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	62/70,5	AerialSettings.shockOn	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	68/80	AerialSettings.SyncDerived()	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	102,0/115,2	AerialSettings.ExposeData()	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	103,0/118,2	AerialSettings.ExposeData()	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	118,0/135	AerialSettings.ResetToDefaults()	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	131,0/149	AerialSettings.ResetToDefaults()	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	132,0/151	AerialSettings.ResetToDefaults()	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	165/184	AerialSettings.DoWindowContents(Rect inRect)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	178,0/198,4	AerialSettings.DoWindowContents(Rect inRect)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	189,0/213,3	AerialSettings.DoWindowContents(Rect inRect)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	213/239	AerialSettings.DoWindowContents(Rect inRect)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	218,2/244,3	AerialSettings.DoWindowContents(Rect inRect)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	222,2/249,6	AerialSettings.DoWindowContents(Rect inRect)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	225,2/256	AerialSettings.DoWindowContents(Rect inRect)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	228/257,0	AerialSettings.DoWindowContents(Rect inRect)	old
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	230,0/260,2	AerialSettings.DoWindowContents(Rect inRect)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	297,2/328,3	AerialSettings.Masters	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	211/211	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	213,0/214,2	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	218/220	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	250/252	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	266,0/269,4	CompAerialAnchor.LaunchSpans()	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	354/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	354/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	355,0/366	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	old
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	364/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	364/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	368,0/387,10	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	370/398,4	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	375,0/407	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	378,0/411,51	CompAerialAnchor.ClearRejoinedCuts(CompAerialAnchor a)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	378,0/411,51	CompAerialAnchor.CoilCords(List<int> idx)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	378,0/411,51	CompAerialAnchor.Cords()	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	449/532,2	CompAerialAnchor.CompGetGizmosExtra()	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	457/541	CompAerialAnchor.CompGetGizmosExtra()	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	461/545,2	CompAerialAnchor.CompGetGizmosExtra()	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	464/549,3	CompAerialAnchor.CompGetGizmosExtra()	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	469/556,4	CompAerialAnchor.CompGetGizmosExtra()	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	471/561,4	CompAerialAnchor.CompGetGizmosExtra()	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	473,4/566,12	CompAerialAnchor.CompGetGizmosExtra()	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	481/582	CompAerialAnchor.CompGetGizmosExtra()	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	483/584	CompAerialAnchor.CompGetGizmosExtra()	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	<file imports>	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	<file or namespace scope>	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink.K(int x, int z)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink.Polish(FallenLay lay, Func<int, int, bool> walkable)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs	32/32	FloorEndShock.RebuildContacts(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs	55/55	FloorEndShock.CheckPawns(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	<file imports>	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	<file or namespace scope>	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Aboard(Building_GravEngine engine, Thing t)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Boxes()	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Lines(Building_GravEngine engine)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Postfix(Building_GravEngine engine, int __state)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Prefix(out int __state)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	65/65	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	80/80,2	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	82/83	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	153/154	RM_FallenWireShock.CheckPawns(Map map, Dictionary<int, IntVec3> contacts, HashSet<int> dropped = null)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	165/166	RM_FallenWireShock.CheckPawns(Map map, Dictionary<int, IntVec3> contacts, HashSet<int> dropped = null)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_LiveWirePathCost.cs	38/38	RM_LiveWirePathCost.Sync(Map map, Dictionary<int, IntVec3> contacts)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	358/358,4	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	362/365	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Choices	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Loaded(bool savedOn, ShockReach savedReach)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Now(bool on, ShockReach reach)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	<file imports>	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	<file or namespace scope>	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryExtension	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryExtension.entry	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryRegistry	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryRegistry.CordEntryRegistry()	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs	0,0/1,43	CordEntryRegistry.CornerDefs()	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/CordWorldAdapter.cs	91/91	CordWorldAdapter.FullBase(Map map, CordWorld into)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/CordWorldAdapter.cs	118/118	CordWorldAdapter.PatchCell(Map map, CordWorld world, int idx)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	56,0/57,2	CordStrand.With(List<V2> pts, List<CordTie> ties)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	141,0/144,3	LaidPiece.TwinTies	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	149/154	LaidPiece.TwinOf(int ti)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	157,0/163	LaidPiece.TwinOf(int ti)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1133,2/1139,3	CordBuilder.GraphInputs(CordWorld w, BuildOptions opt, int tangleMin, int spurMax, InputBuf into)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1141,0/1149,12	CordBuilder.GraphInputs(CordWorld w, BuildOptions opt, int tangleMin, int spurMax, InputBuf into)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1379,0/1399	CordBuilder.LayEdge(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1387,0/1408	CordBuilder.LayEdge(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1678,0/1700,3	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1681,0/1706	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1693,0/1719	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1699/1725,2	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1702/1729,2	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1704/1732	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	1706/1734	CordBuilder.LayEdgeDraw(CordWorld w, CordGraph g, CordEdge e, string key, bool parallel, BuildOptions opt, Func<Cell, bool> isLive)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2848,0/2877,3	CordBuilder.DrawTrace	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2866/2897,2	CordBuilder.StripNub(CordGraph g, CordEdge e, BuildOptions opt)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2903,0/2936,2	<comment or whitespace>	source only
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2905/2939,2	CordBuilder.BoxNub(CordWorld w, CordGraph g, CordEdge e, BuildOptions opt)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	3617,3/3652,2	CordBuilder.UnkinkPiece(CordWorld w, CordGraph g, CordEdge e, LaidPiece piece, CordNode na, CordNode nb, BuildOptions opt, Func<Cell, bool> isLive)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	3621,0/3656	CordBuilder.UnkinkPiece(CordWorld w, CordGraph g, CordEdge e, LaidPiece piece, CordNode na, CordNode nb, BuildOptions opt, Func<Cell, bool> isLive)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4856/4891,10	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4858,5/4902,17	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4864,9/4919,0	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	old
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	5079/5126,3	CordBuilder.EndDecor(CordWorld w, CordGraph g, CordEdge e, VId v, CordNode nd, LaidPiece piece, bool atStart, BuildOptions opt, Func<Cell, bool> isLive)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	<file imports>	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	<file or namespace scope>	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.AtCorners(string defName)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.Clear()	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.CornerCount	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.Declare(string defName, CordEntryMode mode)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.Default	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.PortClear	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntry.corners	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntryMode	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntryMode.Corners	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs	0,0/1,48	CordEntryMode.Side	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	153/153,8	CordGraph.Slides(MachineInfo m)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	153/153,8	CordGraph.SlidesBy(bool slideUnder, MachineInfo m, ICollection<string> straightPlug)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	198,0/206	CordGraph.CordGraph(CordWorld world, ulong seed, int tangleMin, int spurMax, bool slideUnder, ICollection<string> straightPlug)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	211,0/220,11	CordGraph.CordGraph(CordWorld world, ulong seed, int tangleMin, int spurMax, bool slideUnder, ICollection<string> straightPlug)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	266,0/286,17	CordGraph.CornerUnder(CordWorld world)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	737,2/773,3	CordGraph.PlugPoint(MachineInfo m, Cell hookup, bool slide = false)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	778,0/816,4	CordGraph.CornerFrac	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	782/823	CordGraph.SlideAlong(double h, double lo, double hi, MachineInfo m)	old
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	782/823	CordGraph.SlideAlong(double h, double lo, double hi, MachineInfo m, double frac = SlideFrac)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	787/828	CordGraph.SlideAlong(double h, double lo, double hi, MachineInfo m)	old
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	787/828	CordGraph.SlideAlong(double h, double lo, double hi, MachineInfo m, double frac = SlideFrac)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	853,2/894,3	CordGraph.EndPos(CordEdge e, bool atA)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs	857/899,2	CordGraph.EndPos(CordEdge e, bool atA)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs	52/52,3	<comment or whitespace>	source only
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs	238/240	<comment or whitespace>	source only
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs	362,0/365,2	CordSlacken.Unbend(CordWorld w, List<V2> P, double pinA, double pinB, string endA, string endB, Func<V2, bool> clear, List<CordTie> ties, int whipA, int whipB, bool tipA = false, bool tipB = false)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs	485,0/490	CordSlacken.Unbend(CordWorld w, List<V2> P, double pinA, double pinB, string endA, string endB, Func<V2, bool> clear, List<CordTie> ties, int whipA, int whipB, bool tipA = false, bool tipB = false)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs	18/18,6	SnapshotBlock.Of(bool walkable, bool hasEdifice, bool edificeRock, bool edificePowered, bool water, bool terrainImpassable)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs	18/18,6	SnapshotBlock.Of(bool walkable, bool hasEdifice, bool edificeRock, bool edificePowered, bool water, bool terrainImpassable, bool edificeCorners)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs	20,0/26,4	SnapshotBlock.Of(bool walkable, bool hasEdifice, bool edificeRock, bool edificePowered, bool water, bool terrainImpassable, bool edificeCorners)	new
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs	260/260	GimmeSomeSlackSettings.DoWindowContents(Rect inRect)	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs	576/576,2	RM_MapComponent_CordGraph.EndShock()	both
+54431b65f3	src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs	579/580	RM_MapComponent_CordGraph.EndShock()	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Refuse	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Restore	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.String	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.AimX,AimZ	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.Partner	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.TowardX,TowardZ	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor.Aboard	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor.Id,X,Z	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchAnchor.Spans	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchSnap	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	95,0/103,13	LaunchSnap.Ground,Aboard,X,Z	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.CordClickReach	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.CordsTakenByLink(bool byHand, AnchorInfo end, IList<CordInfo> cords)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.IsOrphanCord(AnchorInfo a, CordInfo c)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.LinkClick(AnchorInfo a, AnchorInfo b, double range, bool cutBetween, out LinkVerdict verdict)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.OrphanCords(AnchorInfo a, IList<CordInfo> cords)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.SegmentDistance(float ax, float az, float bx, float bz, float px, float pz)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.ShowUnlink(AnchorInfo a, IList<CordInfo> cords)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.UnlinkClick(AnchorInfo a, AnchorInfo b)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	304,0/325,79	AerialMath.UnlinkCordClick(AnchorInfo a, IList<CordInfo> cords, int cx, int cz)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	444,0/544,36	AerialMath.CutSpansRejoined(IEnumerable<(int A, int B, SpanState State)> spans, int linked, bool on)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	483,0/619,35	AerialMath.LaunchSnapLine(string label, int x, int z)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	483,0/619,35	AerialMath.LaunchWarning(IList<LaunchAnchor> anchors, bool keepAboard, bool warn)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	483,0/619,35	AerialMath.SnappedAtLaunch(RemovalPlan plan, ICollection<int> aboard, bool killed)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	765,0/936	AerialMath.LayFallen(P2 top, P2 basePt, P2 toward, double length, int seed, Func<int, int, bool> walkable, int side = 0)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	807/978,9	AerialMath.RoundTouchdown(FallenLay lay)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.ClipsCell(P2 a, P2 b, int x, int z)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.FallenPolish	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.FallenPolishHooked	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.FindFallenPolish()	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.GroundCells(FallenLay l)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	824,0/1004,50	AerialMath.Key(int x, int z)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	1251/1480	<comment or whitespace>	source only
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	1254,2/1483,2	AerialMath.LayTouches(FallenLay l, int x, int z)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs	88,0/89	AerialProbe.Run(Map map, RM_MapComponent_Aerial comp, string cmd)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs	327,0/329,16	AerialProbe.FallenPts(Map map, RM_MapComponent_Aerial comp)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	55,0/56,7	AerialSettings.rejoinClearsCut	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	55,0/56,7	AerialSettings.warnSnapAtLaunch	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	58/65,2	<comment or whitespace>	source only
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	62/70,5	AerialSettings.shockOn	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	68/80	AerialSettings.SyncDerived()	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	102,0/115,2	AerialSettings.ExposeData()	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	103,0/118,2	AerialSettings.ExposeData()	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	118,0/135	AerialSettings.ResetToDefaults()	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	131,0/149	AerialSettings.ResetToDefaults()	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	132,0/151	AerialSettings.ResetToDefaults()	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	165/184	AerialSettings.DoWindowContents(Rect inRect)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	178,0/198,4	AerialSettings.DoWindowContents(Rect inRect)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	189,0/213,3	AerialSettings.DoWindowContents(Rect inRect)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	213/239	AerialSettings.DoWindowContents(Rect inRect)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	218,2/244,3	AerialSettings.DoWindowContents(Rect inRect)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	222,2/249,6	AerialSettings.DoWindowContents(Rect inRect)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	225,2/256	AerialSettings.DoWindowContents(Rect inRect)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	228/257,0	AerialSettings.DoWindowContents(Rect inRect)	old
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	230,0/260,2	AerialSettings.DoWindowContents(Rect inRect)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	297,2/328,3	AerialSettings.Masters	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	211/211	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	213,0/214,2	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	218/220	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	250/252	CompAerialAnchor.PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	266,0/269,4	CompAerialAnchor.LaunchSpans()	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	354/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	354/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	355,0/366	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	old
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	364/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	364/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	368,0/387,10	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	370/398,4	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	375,0/407	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	378,0/411,51	CompAerialAnchor.ClearRejoinedCuts(CompAerialAnchor a)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	378,0/411,51	CompAerialAnchor.CoilCords(List<int> idx)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	378,0/411,51	CompAerialAnchor.Cords()	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	449/532,2	CompAerialAnchor.CompGetGizmosExtra()	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	457/541	CompAerialAnchor.CompGetGizmosExtra()	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	461/545,2	CompAerialAnchor.CompGetGizmosExtra()	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	464/549,3	CompAerialAnchor.CompGetGizmosExtra()	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	469/556,4	CompAerialAnchor.CompGetGizmosExtra()	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	471/561,4	CompAerialAnchor.CompGetGizmosExtra()	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	473,4/566,12	CompAerialAnchor.CompGetGizmosExtra()	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	481/582	CompAerialAnchor.CompGetGizmosExtra()	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	483/584	CompAerialAnchor.CompGetGizmosExtra()	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	<file imports>	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	<file or namespace scope>	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink.K(int x, int z)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink.Polish(FallenLay lay, Func<int, int, bool> walkable)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs	32/32	FloorEndShock.RebuildContacts(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs	55/55	FloorEndShock.CheckPawns(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	<file imports>	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	<file or namespace scope>	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Aboard(Building_GravEngine engine, Thing t)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Boxes()	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Lines(Building_GravEngine engine)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Postfix(Building_GravEngine engine, int __state)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs	0,0/1,66	Patch_GravshipUtility_PreLaunchConfirmation_NameSnappingWires.Prefix(out int __state)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	65/65	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	80/80,2	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	82/83	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	153/154	RM_FallenWireShock.CheckPawns(Map map, Dictionary<int, IntVec3> contacts, HashSet<int> dropped = null)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	165/166	RM_FallenWireShock.CheckPawns(Map map, Dictionary<int, IntVec3> contacts, HashSet<int> dropped = null)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_LiveWirePathCost.cs	38/38	RM_LiveWirePathCost.Sync(Map map, Dictionary<int, IntVec3> contacts)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	358/358,4	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	362/365	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Choices	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Loaded(bool savedOn, ShockReach savedReach)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Now(bool on, ShockReach reach)	new
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2897/2897,2	CordBuilder.StripNub(CordGraph g, CordEdge e, BuildOptions opt)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2934,0/2936,2	<comment or whitespace>	source only
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2936/2939,2	CordBuilder.BoxNub(CordWorld w, CordGraph g, CordEdge e, BuildOptions opt)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4887/4891,10	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4889,5/4902,17	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4895,9/4919,0	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	old
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	5110/5126,3	CordBuilder.EndDecor(CordWorld w, CordGraph g, CordEdge e, VId v, CordNode nd, LaidPiece piece, bool atStart, BuildOptions opt, Func<Cell, bool> isLive)	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs	576/576,2	RM_MapComponent_CordGraph.EndShock()	both
+31bd03bce5	src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs	579/580	RM_MapComponent_CordGraph.EndShock()	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Refuse	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Restore	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.String	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.AimX,AimZ	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.Partner	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.TowardX,TowardZ	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.CordClickReach	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.CordsTakenByLink(bool byHand, AnchorInfo end, IList<CordInfo> cords)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.IsOrphanCord(AnchorInfo a, CordInfo c)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.LinkClick(AnchorInfo a, AnchorInfo b, double range, bool cutBetween, out LinkVerdict verdict)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.OrphanCords(AnchorInfo a, IList<CordInfo> cords)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.SegmentDistance(float ax, float az, float bx, float bz, float px, float pz)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.ShowUnlink(AnchorInfo a, IList<CordInfo> cords)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.UnlinkClick(AnchorInfo a, AnchorInfo b)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.UnlinkCordClick(AnchorInfo a, IList<CordInfo> cords, int cx, int cz)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	457,0/544,36	AerialMath.CutSpansRejoined(IEnumerable<(int A, int B, SpanState State)> spans, int linked, bool on)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	58,0/59,4	AerialSettings.rejoinClearsCut	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	61/65,2	<comment or whitespace>	source only
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	65/70,5	AerialSettings.shockOn	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	71/80	AerialSettings.SyncDerived()	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	106,0/116	AerialSettings.ExposeData()	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	107,0/118,2	AerialSettings.ExposeData()	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	122,0/135	AerialSettings.ResetToDefaults()	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	137,0/151	AerialSettings.ResetToDefaults()	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	170/184	AerialSettings.DoWindowContents(Rect inRect)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	183,0/198,4	AerialSettings.DoWindowContents(Rect inRect)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	221/239	AerialSettings.DoWindowContents(Rect inRect)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	226,2/244,3	AerialSettings.DoWindowContents(Rect inRect)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	230,2/249,6	AerialSettings.DoWindowContents(Rect inRect)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	233,2/256	AerialSettings.DoWindowContents(Rect inRect)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	236/257,0	AerialSettings.DoWindowContents(Rect inRect)	old
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	238,0/260,2	AerialSettings.DoWindowContents(Rect inRect)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	305,2/328,3	AerialSettings.Masters	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	361,0/366	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	old
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	370/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	370/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	372/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	372/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	374,0/387,10	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	376/398,4	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	381,0/407	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	384,0/411,51	CompAerialAnchor.ClearRejoinedCuts(CompAerialAnchor a)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	384,0/411,51	CompAerialAnchor.CoilCords(List<int> idx)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	384,0/411,51	CompAerialAnchor.Cords()	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	455/532,2	CompAerialAnchor.CompGetGizmosExtra()	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	463/541	CompAerialAnchor.CompGetGizmosExtra()	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	467/545,2	CompAerialAnchor.CompGetGizmosExtra()	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	470/549,3	CompAerialAnchor.CompGetGizmosExtra()	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	475/556,4	CompAerialAnchor.CompGetGizmosExtra()	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	477/561,4	CompAerialAnchor.CompGetGizmosExtra()	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	479,4/566,12	CompAerialAnchor.CompGetGizmosExtra()	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	487/582	CompAerialAnchor.CompGetGizmosExtra()	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	489/584	CompAerialAnchor.CompGetGizmosExtra()	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs	32/32	FloorEndShock.RebuildContacts(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs	55/55	FloorEndShock.CheckPawns(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	65/65	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	154/154	RM_FallenWireShock.CheckPawns(Map map, Dictionary<int, IntVec3> contacts, HashSet<int> dropped = null)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	166/166	RM_FallenWireShock.CheckPawns(Map map, Dictionary<int, IntVec3> contacts, HashSet<int> dropped = null)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_LiveWirePathCost.cs	38/38	RM_LiveWirePathCost.Sync(Map map, Dictionary<int, IntVec3> contacts)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	358/358,4	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	362/365	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Choices	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Loaded(bool savedOn, ShockReach savedReach)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Now(bool on, ShockReach reach)	new
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2897/2897,2	CordBuilder.StripNub(CordGraph g, CordEdge e, BuildOptions opt)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2934,0/2936,2	<comment or whitespace>	source only
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2936/2939,2	CordBuilder.BoxNub(CordWorld w, CordGraph g, CordEdge e, BuildOptions opt)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4887/4891,10	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4889,5/4902,17	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4895,9/4919,0	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	old
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	5110/5126,3	CordBuilder.EndDecor(CordWorld w, CordGraph g, CordEdge e, VId v, CordNode nd, LaidPiece piece, bool atStart, BuildOptions opt, Func<Cell, bool> isLive)	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs	576/576,2	RM_MapComponent_CordGraph.EndShock()	both
+30dae19a23	src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs	579/580	RM_MapComponent_CordGraph.EndShock()	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	9,2/8,0	<file imports>	old
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	30,0/29,2	LinkAct	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	30,0/29,2	LinkAct.Refuse	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	30,0/29,2	LinkAct.Restore	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	30,0/29,2	LinkAct.String	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	93,0/94,5	CordInfo	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	93,0/94,5	CordInfo.AimX,AimZ	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	93,0/94,5	CordInfo.Partner	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	93,0/94,5	CordInfo.TowardX,TowardZ	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	319,0/325,79	AerialMath.CordClickReach	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	319,0/325,79	AerialMath.CordsTakenByLink(bool byHand, AnchorInfo end, IList<CordInfo> cords)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	319,0/325,79	AerialMath.IsOrphanCord(AnchorInfo a, CordInfo c)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	319,0/325,79	AerialMath.LinkClick(AnchorInfo a, AnchorInfo b, double range, bool cutBetween, out LinkVerdict verdict)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	319,0/325,79	AerialMath.OrphanCords(AnchorInfo a, IList<CordInfo> cords)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	319,0/325,79	AerialMath.SegmentDistance(float ax, float az, float bx, float bz, float px, float pz)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	319,0/325,79	AerialMath.ShowUnlink(AnchorInfo a, IList<CordInfo> cords)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	319,0/325,79	AerialMath.UnlinkClick(AnchorInfo a, AnchorInfo b)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	319,0/325,79	AerialMath.UnlinkCordClick(AnchorInfo a, IList<CordInfo> cords, int cx, int cz)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	459,0/544,36	AerialMath.CutSpansRejoined(IEnumerable<(int A, int B, SpanState State)> spans, int linked, bool on)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	816/936	AerialMath.LayFallen(P2 top, P2 basePt, P2 toward, double length, int seed, Func<int, int, bool> walkable, int side = 0)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	884,27/1004,11	AerialMath.FallenPolish	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	884,27/1004,11	AerialMath.FallenPolishHooked	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	884,27/1004,11	AerialMath.FindFallenPolish()	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	884,27/1004,11	AerialMath.UnkinkFallen(FallenLay lay, Func<int, int, bool> walkable)	old
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs	342/342	AerialProbe.FallenPts(Map map, RM_MapComponent_Aerial comp)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	58,0/59,4	AerialSettings.rejoinClearsCut	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	61/65,2	<comment or whitespace>	source only
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	65/70,5	AerialSettings.shockOn	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	71/80	AerialSettings.SyncDerived()	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	106,0/116	AerialSettings.ExposeData()	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	107,0/118,2	AerialSettings.ExposeData()	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	122,0/135	AerialSettings.ResetToDefaults()	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	137,0/151	AerialSettings.ResetToDefaults()	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	170/184	AerialSettings.DoWindowContents(Rect inRect)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	183,0/198,4	AerialSettings.DoWindowContents(Rect inRect)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	221/239	AerialSettings.DoWindowContents(Rect inRect)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	226,2/244,3	AerialSettings.DoWindowContents(Rect inRect)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	230,2/249,6	AerialSettings.DoWindowContents(Rect inRect)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	233,2/256	AerialSettings.DoWindowContents(Rect inRect)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	236/257,0	AerialSettings.DoWindowContents(Rect inRect)	old
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	238,0/260,2	AerialSettings.DoWindowContents(Rect inRect)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	305,2/328,3	AerialSettings.Masters	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	361,0/366	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	old
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	370/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	370/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	372/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	372/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	374,0/387,10	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	376/398,4	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	381,0/407	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	384,0/411,51	CompAerialAnchor.ClearRejoinedCuts(CompAerialAnchor a)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	384,0/411,51	CompAerialAnchor.CoilCords(List<int> idx)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	384,0/411,51	CompAerialAnchor.Cords()	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	455/532,2	CompAerialAnchor.CompGetGizmosExtra()	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	463/541	CompAerialAnchor.CompGetGizmosExtra()	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	467/545,2	CompAerialAnchor.CompGetGizmosExtra()	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	470/549,3	CompAerialAnchor.CompGetGizmosExtra()	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	475/556,4	CompAerialAnchor.CompGetGizmosExtra()	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	477/561,4	CompAerialAnchor.CompGetGizmosExtra()	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	479,4/566,12	CompAerialAnchor.CompGetGizmosExtra()	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	487/582	CompAerialAnchor.CompGetGizmosExtra()	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	489/584	CompAerialAnchor.CompGetGizmosExtra()	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	<file imports>	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	<file or namespace scope>	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink.K(int x, int z)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs	0,0/1,43	FallenUnkink.Polish(FallenLay lay, Func<int, int, bool> walkable)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs		<DLL input>	stamp changed; source snapshots do not prove the DLL delta
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs	32/32	FloorEndShock.RebuildContacts(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs	55/55	FloorEndShock.CheckPawns(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	65/65	RM_FallenWireShock.RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	154/154	RM_FallenWireShock.CheckPawns(Map map, Dictionary<int, IntVec3> contacts, HashSet<int> dropped = null)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs	166/166	RM_FallenWireShock.CheckPawns(Map map, Dictionary<int, IntVec3> contacts, HashSet<int> dropped = null)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_LiveWirePathCost.cs	38/38	RM_LiveWirePathCost.Sync(Map map, Dictionary<int, IntVec3> contacts)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	358/358,4	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs	362/365	RM_MapComponent_Aerial.TryAutoLink(CompAerialAnchor a, CompAerialAnchor other, bool requireOrphan)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Choices	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Loaded(bool savedOn, ShockReach savedReach)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs	41,0/42,13	ShockRule.Now(bool on, ShockReach reach)	new
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2897/2897,2	CordBuilder.StripNub(CordGraph g, CordEdge e, BuildOptions opt)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2934,0/2936,2	<comment or whitespace>	source only
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	2936/2939,2	CordBuilder.BoxNub(CordWorld w, CordGraph g, CordEdge e, BuildOptions opt)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4887/4891,10	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4889,5/4902,17	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4895,9/4919,0	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	old
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	5110/5126,3	CordBuilder.EndDecor(CordWorld w, CordGraph g, CordEdge e, VId v, CordNode nd, LaidPiece piece, bool atStart, BuildOptions opt, Func<Cell, bool> isLive)	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs	576/576,2	RM_MapComponent_CordGraph.EndShock()	both
+7538900c76	src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs	579/580	RM_MapComponent_CordGraph.EndShock()	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Refuse	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.Restore	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	28,0/29,2	LinkAct.String	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.AimX,AimZ	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.Partner	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	91,0/94,5	CordInfo.TowardX,TowardZ	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.CordClickReach	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.CordsTakenByLink(bool byHand, AnchorInfo end, IList<CordInfo> cords)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.IsOrphanCord(AnchorInfo a, CordInfo c)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.LinkClick(AnchorInfo a, AnchorInfo b, double range, bool cutBetween, out LinkVerdict verdict)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.OrphanCords(AnchorInfo a, IList<CordInfo> cords)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.SegmentDistance(float ax, float az, float bx, float bz, float px, float pz)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.ShowUnlink(AnchorInfo a, IList<CordInfo> cords)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.UnlinkClick(AnchorInfo a, AnchorInfo b)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs	317,0/325,79	AerialMath.UnlinkCordClick(AnchorInfo a, IList<CordInfo> cords, int cx, int cz)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	134,0/135	AerialSettings.ResetToDefaults()	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs	151/151,0	AerialSettings.ResetToDefaults()	old
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	360/360,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	361,0/366	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b)	old
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	366,2/371,5	CompAerialAnchor.Verdict(CompAerialAnchor a, Thing b, out LinkAct act)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	370/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	370/378,5	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	372/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target)	old
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	372/384	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	374,0/387,10	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	376/398,4	CompAerialAnchor.TryLink(CompAerialAnchor a, Thing target, bool byHand = false)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	415,0/441,21	CompAerialAnchor.CoilCords(List<int> idx)	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	415,0/441,21	CompAerialAnchor.Cords()	new
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	486/532,2	CompAerialAnchor.CompGetGizmosExtra()	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	494/541	CompAerialAnchor.CompGetGizmosExtra()	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	498/545,2	CompAerialAnchor.CompGetGizmosExtra()	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	501/549,3	CompAerialAnchor.CompGetGizmosExtra()	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	506/556,4	CompAerialAnchor.CompGetGizmosExtra()	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	508/561,10	CompAerialAnchor.CompGetGizmosExtra()	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	510,4/572,6	CompAerialAnchor.CompGetGizmosExtra()	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	518/582	CompAerialAnchor.CompGetGizmosExtra()	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs	520/584	CompAerialAnchor.CompGetGizmosExtra()	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4891/4891,10	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4893,5/4902,17	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	both
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	4899,9/4919,0	CordBuilder.IntoArt(List<V2> P, bool atStart, MachineInfo m, bool slide = false, V2? armLine = null)	old
+f221e222a3	src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs	5114/5126,3	CordBuilder.EndDecor(CordWorld w, CordGraph g, CordEdge e, VId v, CordNode nd, LaidPiece piece, bool atStart, BuildOptions opt, Func<Cell, bool> isLive)	both
