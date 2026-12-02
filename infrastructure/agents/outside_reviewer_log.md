@@ -1346,3 +1346,10 @@ Outcome: CLEAN
 - what: Read all six files whole. Verified `JawaBenchNullTextureProbe` counts null calls in TEST with 16/s stack sampling and defers `WorldLoadsSeen` via weak `_pendingLoad` until `OnPlaying` after `PolicyNow()`, `JawaBenchHands` transfers/reverts deviation overlays on take/expire/close, `JawaBenchSceneTick` guards clock ownership and replaced-game ticks, `JawaBenchTpsSampler` refreshes policy and weak lifecycle without retaining old `Game`, and `nulltex_probe.py` / `selftest_review_policy.py` check wiring and offline DLL signatures. Ran `selftest_review_policy.py` (7/7 OK), `selftest_run_until.py` (19+2+1 PASS, all plants red), `selftest_scene_tick_wiring.py` (11/11 PASS, all plants red), `selftest_game_watcher.py` (10/10 PASS), and `nulltex_probe.py --offline` (OFFLINE PASS). Marked all six clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_A68306E379_WITH_FRESH_EYES   Tue Dec  1 17:48:43 PST 2026
+- files: src/RimMandrake/Utils/selftest_publish_job.py
+- result: CLEAN
+- what: Read `selftest_publish_job.py` whole against `design/specs/2026-11-29-publish-outlives-its-caller/boundary.md`. Ran `boundary_check.py` (7 of 7 promises covered) and `selftest_publish_job.py` (`PASS: 0 red`). Fixture configures a pipeline probe so source edits take the wide slot. Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
