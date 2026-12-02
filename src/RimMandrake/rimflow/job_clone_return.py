@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -35,26 +36,41 @@ def working_directory(job):
 def active_job(clone, job):
     units = subprocess.check_output(
         ["systemctl", "--user", "list-units", "rm-codex-job-*", "rm-gemini-job-*", "--all", "--plain",
-         "--no-legend", "--no-pager"], text=True, timeout=READ_TIMEOUT_S, stdin=subprocess.DEVNULL)
+         "--no-legend", "--no-pager", "--full"], text=True, timeout=READ_TIMEOUT_S, stdin=subprocess.DEVNULL)
     own_groups = Path("/proc/self/cgroup").read_text().splitlines()
     for row in units.splitlines():
         fields = row.split(maxsplit=4)
         unit, _, active, _ = fields[:4]
         if active in ("inactive", "failed"):
             continue
-        description = fields[4].split() if len(fields) == 5 else ()
-        for record in job.parent.glob("*/clone.txt"):
-            names = {f"rm-{model}-job-{record.parent.name}.service" for model in ("codex", "gemini")}
-            if unit not in names and str(record.parent) not in description:
-                continue
-            if record.parent == job and any(group.endswith("/" + unit) for group in own_groups):
-                continue
+        if any(group.endswith("/" + unit) for group in own_groups):
+            continue
+        description = fields[4] if len(fields) == 5 else ""
+        match = re.fullmatch(r"rm-(?:codex|gemini)-job-(.+)\.service", unit)
+        if not match:
+            continue
+        key = match[1]
+        if any(script in description for script in ("run_codex_job.py", "run_gemini_job.py")):
+            args = shlex.split(description)
+            other_job = Path(args[-1]).resolve()
+            if not other_job.is_dir():
+                raise RuntimeError(f"cannot read active job {unit} directory {other_job}")
+        elif re.fullmatch(r"[a-f0-9]{32}", key) and "codex_lane.py work" in description:
+            from whole_jobs import job_root
+
+            other_job = job_root() / key
+        else:
+            other_job = job.parent / key
+        for name in ("cwd.txt", "clone.txt"):
             try:
-                other = record.read_text(encoding="utf-8").strip()
+                other = (other_job / name).read_text(encoding="utf-8").strip()
             except FileNotFoundError:
                 continue
-            if other and Path(other).resolve() == clone:
+            if not other:
+                raise RuntimeError(f"cannot read active job {unit} assignment in {other_job / name}")
+            if Path(other).resolve() == clone:
                 return unit
+            break
     return None
 
 

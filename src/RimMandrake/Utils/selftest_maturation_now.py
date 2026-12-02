@@ -174,26 +174,28 @@ def p4_unmeasured():
 def p5_planted_changes():
     t = temp_tree()
     try:
+        rp = os.path.join(t, "design", "concepts", "ExplosiveKnockback", "version", "stage_record.json")
+        rec = {"stage": "offline_build"}
+        with open(rp, "w", encoding="utf-8") as f:
+            json.dump(rec, f)
         before, pb = data_of(t), page_of(t)
         ek = mod_of(before, "ExplosiveKnockback")
         check("5 EK is on the temp page", ek is not None)
         check("5 red before: no PlantedMod on the page", mod_of(before, "PlantedMod") is None and "Planted Mod" not in pb)
-        check("5 red before: EK is not at Stage 7", ek is not None and ek["column"] != "7")
+        check("5 red before: EK is at Stage 3", ek is not None and ek["column"] == "3")
         j = os.path.join(t, "design", "concepts", "ExplosiveKnockback", "journal.md")
         txt = open(j).read() if os.path.exists(j) else "# journal\n\n## The mod as it stands\n\n- **Stage now:** x\n"
         txt2 = re.sub(r"(\*\*Stage now:\*\*).*", r"\1 Stage 7, the walk brief (planted by the selftest).", txt, count=1)
         check("5 the planted stage line took", txt2 != txt)
         open(j, "w").write(txt2)
         # RIMMANDRAKE_WRITE_STAGE_MOVES_ATOMICALLY: the stage record is the stage; a journal line alone does not move it
-        rp = os.path.join(t, "design", "concepts", "ExplosiveKnockback", "version", "stage_record.json")
-        if os.path.exists(rp):
-            mid = mod_of(data_of(t), "ExplosiveKnockback")
-            check("5 a planted journal line alone does not move a mod with a stage record",
-                  mid is not None and mid["column"] == ek["column"] and "stage record" in mid.get("stage_from", ""),
-                  "column %r from %r" % ((mid or {}).get("column"), (mid or {}).get("stage_from")))
-            rec = json.load(open(rp))
-            rec["stage"] = "pre_human"
-            json.dump(rec, open(rp, "w"))
+        mid = mod_of(data_of(t), "ExplosiveKnockback")
+        check("5 a planted journal line alone does not move a mod with a stage record",
+              mid is not None and mid["column"] == "3" and "stage record" in mid.get("stage_from", ""),
+              "column %r from %r" % ((mid or {}).get("column"), (mid or {}).get("stage_from")))
+        rec["stage"] = "pre_human"
+        with open(rp, "w", encoding="utf-8") as f:
+            json.dump(rec, f)
         os.makedirs(os.path.join(t, "design", "concepts", "PlantedMod", "version"))
         json.dump({"mod": "PlantedMod", "version": "0.3.0", "state": "locked"},
                   open(os.path.join(t, "design", "concepts", "PlantedMod", "version", "VERSION.json"), "w"))
@@ -206,6 +208,21 @@ def p5_planted_changes():
               and "Planted Mod" in pa and "0.3.0" in card_of(pa, "Planted Mod"))
     finally:
         shutil.rmtree(t, ignore_errors=True)
+
+
+def p5_source_already_at_stage_7():
+    """The planted transition must still start earlier when the source has already reached Stage 7."""
+    tree = temp_tree()
+    try:
+        record = os.path.join(tree, "design", "concepts", "ExplosiveKnockback", "version", "stage_record.json")
+        with open(record, "w", encoding="utf-8") as f:
+            json.dump({"stage": "pre_human"}, f)
+        with patch(__name__ + ".temp_tree", return_value=tree), patch(__name__ + ".check") as verdict:
+            p5_planted_changes()
+        failed = [call.args[0] for call in verdict.call_args_list if not call.args[1]]
+        check("5 the transition fixture works when the source is already at Stage 7", not failed, repr(failed))
+    finally:
+        shutil.rmtree(tree, ignore_errors=True)
 
 
 def p5_stage_words():
@@ -983,6 +1000,7 @@ def main():
     p3_intake(d)
     p4_unmeasured()
     p5_planted_changes()
+    p5_source_already_at_stage_7()
     p5_stage_words()
     p6_two_runs()
     p6_dispatch_clock()

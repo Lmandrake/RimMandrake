@@ -13,6 +13,8 @@ a session that no longer moves the work would burn the Gemini allowance in a loo
 All rounds share the whole-job hang guard. The job publishes its own work."""
 import json
 import os
+from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -73,11 +75,24 @@ def main():
         sys.exit(str(exc))
 
 
+def last_round(job):
+    numbers = []
+    for path in Path(job).iterdir():
+        match = re.fullmatch(r"round_(\d+)\.(?:answer\.md|err\.log)", path.name)
+        if match:
+            numbers.append(int(match[1]))
+    log = Path(job, "rounds.jsonl")
+    if log.exists():
+        with log.open(encoding="utf-8") as f:
+            numbers.extend(json.loads(line)["round"] for line in f if line.strip())
+    return max(numbers, default=0)
+
+
 def run_rounds(job, clone, model):
     prompt = read(os.path.join(job, "prompt.md")).replace("{clone}", clone).replace("{job}", job)
     progress = os.path.join(job, "progress.md")
     done = os.path.join(job, "DONE.md")
-    rnd, state = 0, "running"
+    rnd, state = last_round(job), "running"
     deadline = time.monotonic() + WHOLE_JOB_HANG_S
     while True:
         remaining = deadline - time.monotonic()

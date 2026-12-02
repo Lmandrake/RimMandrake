@@ -408,6 +408,14 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
         return out
     if not share_r[0]:
         cst["last"] = {"at": now, "sends": False, "why": share_r[1]}
+        rows = {entry["item"]: entry for entry in out["rows"]}
+        for iid, item in items.items():
+            if ordered_here(item) and iid not in out["take"]:
+                out["take"].append(iid)
+                if iid in rows:
+                    rows[iid].update(decision="codex_order_waits", why=share_r[1])
+                else:
+                    row(iid, "codex_order_waits", share_r[1])
         return out
     cst["last"] = {"at": now, "sends": True, "why": "%s; %s" % (room_r[1], share_r[1])}
     rx = check_rx(cfg)

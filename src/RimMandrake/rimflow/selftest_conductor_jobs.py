@@ -217,10 +217,66 @@ def t_whole_job_clones_fetch_current_source():
             assert "--slim" in clone.call_args.args[0] and "--fetch" in clone.call_args.args[0]
 
 
+def t_codex_entry_point_passes_the_named_sandbox():
+    with job_fixture() as (job, clone, _):
+        (job / "cwd.txt").write_text(str(clone))
+        (job / "sandbox.txt").write_text("danger-full-access\n")
+        with patch.object(codex.CL, "run_codex", return_value=CODEX_RESULT) as provider, \
+                patch.object(sys, "argv", [codex.__file__, str(job)]), contextlib.redirect_stdout(io.StringIO()):
+            codex.main()
+        assert provider.call_args.kwargs["sandbox"] == "danger-full-access", provider.call_args
+
+
+def t_gemini_continues_after_progress():
+    with job_fixture() as (job, clone, _):
+        (job / "cwd.txt").write_text(str(clone))
+        (job / "DONE.md").unlink()
+
+        def advance(*args, **kwargs):
+            if (job / "progress.md").exists():
+                (job / "DONE.md").touch()
+            else:
+                (job / "progress.md").write_text("First unit done.\n")
+            return SimpleNamespace(returncode=0)
+
+        with patch.object(gemini, "AGY", sys.executable), patch.object(gemini.subprocess, "run", advance):
+            result = gemini.run(str(job))
+        assert result["ok"] and result["rounds"] == 2, result
+        assert (job / "round_2.answer.md").is_file(), result
+
+
+def t_a_resumed_gemini_job_preserves_earlier_rounds():
+    with job_fixture() as (job, clone, _):
+        (job / "clone.txt").write_text(str(clone))
+        (job / "round_1.answer.md").write_text("previous answer")
+        (job / "round_1.err.log").write_text("previous stderr")
+        (job / "rounds.jsonl").write_text('{"round": 1}\n')
+        receipt = run_job(gemini, job, clone)
+        assert (job / "round_1.answer.md").read_text() == "previous answer"
+        assert (job / "round_1.err.log").read_text() == "previous stderr"
+        assert (job / "round_2.answer.md").is_file(), receipt
+        rounds = [json.loads(line)["round"] for line in (job / "rounds.jsonl").read_text().splitlines()]
+        assert rounds == [1, 2], rounds
+
+
+def t_an_active_job_in_another_root_keeps_its_assigned_clone():
+    with job_fixture() as (job, clone, _):
+        other = job.parent.parent / "other jobs" / "pending"
+        other.mkdir(parents=True)
+        (other / "cwd.txt").write_text(str(clone))
+        unit = "rm-gemini-job-pending.service"
+        units = f'{unit} loaded active running [systemd-run] python3 run_gemini_job.py "{other}"\n'
+        with patch.dict(os.environ, TEST_JOB_UNITS=units):
+            returned = run_job(codex, job, clone)["clone_return"]
+        assert returned["status"] == "kept" and unit in returned["reason"] and clone.is_dir(), returned
+
+
 def main():
     for test in (t_an_owned_clone_returns_with_its_work_saved, t_a_clone_stays_when_return_is_unsafe,
                  t_a_borrowed_directory_stays, t_whole_jobs_get_the_hang_guard,
-                 t_whole_job_clones_fetch_current_source):
+                 t_whole_job_clones_fetch_current_source, t_codex_entry_point_passes_the_named_sandbox,
+                 t_gemini_continues_after_progress, t_a_resumed_gemini_job_preserves_earlier_rounds,
+                 t_an_active_job_in_another_root_keeps_its_assigned_clone):
         test()
         print("PASS", test.__name__)
 
