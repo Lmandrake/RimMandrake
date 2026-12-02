@@ -6,7 +6,7 @@ copies no Textures folder; it asserts only the pole span width (PipePoleChecks, 
 Measured per look, on the displayed inner C x C of each atlas tile (vanilla Basic link format, see
 art_source/pipe/build_pipe_atlas.py), alpha > 128:
   - girth: every link arm of every tile (straights, elbows, tees, cross, caps) crosses the cell edge 0.12-0.15 cell wide
-    (was 0.30 before 8d5b94b0e1);
+    (was 0.30 before 8bd541e95c);
   - joints: the junction box on the cell diagonal of the tee/cross tiles is <= 0.27 cell (was 0.47-0.53);
   - end caps: the widest column of a one-arm tile is <= 0.30 cell (was 0.38-0.47);
   - Scrapper's straight-variant sheet (UniversalPipe_Straights) carries the same 0.12-0.15 girth.
@@ -16,7 +16,7 @@ art_source/pipe/build_pipe_atlas.py), alpha > 128:
     ones (the 2026-10-22 composer cropped the quarter-turned cap to the pipe's width and floated it 7-10 px clear). The
     looks in CAPS_OPEN print OPEN instead of FAIL while the fixed atlases wait on the owner's ruling (they are owner-KEPT).
 
-Can-fail: --canfail measures the pre-8d5b94b0e1 atlases (read from git) and must FAIL every look; --canfail-caps measures
+Can-fail: --canfail measures the pre-8bd541e95c atlases (read from git) and must FAIL every look; --canfail-caps measures
 the atlases at CAPS_BEFORE_SHA and must FAIL the cap check on Industrial, Modern and Futuristic.
 
     python3 src/RimMandrake/FlowWorks/selftest_pipe_girth_half.py [--canfail | --canfail-caps]
@@ -35,8 +35,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PIPE = os.path.join(HERE, "Textures", "RimMandrake", "FlowWorks", "Pipe")
 REL = "src/RimMandrake/FlowWorks/Textures/RimMandrake/FlowWorks/Pipe"
 LOOKS = ("Scrapper", "Industrial", "Modern", "Futuristic")
-BEFORE_SHA = "8d5b94b0e1^"  # the last commit with the 0.30-cell pipe
-CAPS_BEFORE_SHA = "d95104ac0c"  # the last atlases with the floating north/south caps
+BEFORE_SHA = "8bd541e95c^"  # the last commit with the 0.30-cell pipe
+CAPS_BEFORE_SHA = "a68642247b"  # the last atlases with the floating north/south caps
 CAPS_BAD_LOOKS = ("Industrial", "Modern", "Futuristic")
 # The shipped atlases are owner-KEPT, so the fix (art_source/pipe/fix_ns_end_caps.py) waits on his ruling. Until then these
 # looks report OPEN, provided the fix script's output passes the cap check; a look here whose shipped caps attach FAILs as
@@ -134,7 +134,8 @@ def straights_girth(a):
     return out
 
 
-def git_blob(rel, sha=BEFORE_SHA):
+def git_blob(rel, sha=None):
+    sha = BEFORE_SHA if sha is None else sha
     return subprocess.run(["git", "show", "%s:%s" % (sha, rel)], cwd=HERE, capture_output=True, check=True).stdout
 
 
