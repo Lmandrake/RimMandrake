@@ -3,9 +3,10 @@
 design/RimStarWars/cold_storage_line_2026-10-26.md section 7).
 
 The need: the cold-storage things that a player sees draw our own art, not a vanilla stand-in.
-A texPath counts as ours when a git-tracked file under some src/**/Textures/ serves it (texPath.png, texPath_<suffix>.png
-for Graphic_Multi, or a texPath/ folder for Graphic_Random and Graphic_StackCount). Git, not the disk, is read, so a
-slim clone without media gives the same answer.
+A texPath counts as ours when a git-tracked file under some src/**/Textures/ serves it. Defs need texPath.png for
+single textures, a facing PNG for Graphic_Multi, or a PNG in the texPath/ folder for Graphic_Random and
+Graphic_StackCount. Reskin patches can inherit the layout from external defs. A slim clone without media gives
+the same answer.
 
   python3 art_owed_check.py coldstorage   every texPath in src/RimMandrake/ColdStorage/Defs (buildings and item icons)
   python3 art_owed_check.py cooling       every texPath in src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml
@@ -41,8 +42,12 @@ def our_textures():
     return rels
 
 
-def served(tex, rels):
-    return any(r == tex or r.startswith(tex + "_") or r.startswith(tex + "/") for r in rels)
+def served(tex, rels, graphic_class):
+    if graphic_class == "Graphic_Multi":
+        return any(tex + "_" + facing in rels for facing in ("north", "east", "south", "west"))
+    if graphic_class in ("Graphic_Random", "Graphic_StackCount"):
+        return any(r.startswith(tex + "/") for r in rels)
+    return tex in rels
 
 
 def xml_files(d):
@@ -56,15 +61,30 @@ def parse(f):
         raise RuntimeError("cannot parse %s: %s" % (f, e))
 
 
+def graphic_class(d, tag, parents):
+    while d is not None:
+        gd = d.find(tag)
+        if gd is not None:
+            cls = (gd.findtext("graphicClass") or "").strip()
+            if cls:
+                return cls
+            if gd.get("Inherit", "").lower() == "false":
+                break
+        d = parents.get((d.tag, d.get("ParentName")))
+    return "Graphic_Single"
+
+
 def def_texpaths(files):
-    """-> [(file, defName or Name, texPath)] for each def that sets a texPath."""
+    """-> [(file, defName or Name, texPath, graphicClass)] for each explicit texPath."""
+    defs = [(f, d) for f in files for d in parse(f)]
+    parents = {(d.tag, d.get("Name")): d for _, d in defs if d.get("Name")}
     rows = []
-    for f in files:
-        for d in parse(f):
-            for gd in d.iter():
-                t = gd.findtext("texPath") if gd.tag.lower().endswith("graphicdata") else None
-                if t and t.strip():
-                    rows.append((f.relative_to(ROOT), d.findtext("defName") or d.get("Name") or "?", t.strip()))
+    for f, d in defs:
+        for gd in d.iter():
+            t = gd.findtext("texPath") if gd.tag.lower().endswith("graphicdata") else None
+            if t and t.strip():
+                cls = (gd.findtext("graphicClass") or "").strip() or graphic_class(d, gd.tag, parents)
+                rows.append((f.relative_to(ROOT), d.findtext("defName") or d.get("Name") or "?", t.strip(), cls))
     return rows
 
 
@@ -72,8 +92,8 @@ def check_defs(files, rels):
     rows = def_texpaths(files)
     if not rows:
         raise RuntimeError("no texPath read from %s" % [str(f) for f in files])
-    miss = [r for r in rows if not served(r[2], rels)]
-    for f, n, t in miss:
+    miss = [r for r in rows if not served(r[2], rels, r[3])]
+    for f, n, t, _ in miss:
         print("STAND-IN  %s  %s  texPath=%s" % (f, n, t))
     print("%d of %d texPaths draw our own art" % (len(rows) - len(miss), len(rows)))
     return not miss
@@ -94,7 +114,8 @@ def check_reskin(rels):
     ok = True
     for name in TINS:
         texs = got.get(name, [])
-        good = [t for t in texs if served(t, rels)]
+        # The patch can set only texPath, leaving the external def's graphic class in place.
+        good = [t for t in texs if any(r == t or r.startswith(t + "_") or r.startswith(t + "/") for r in rels)]
         print("%-20s %s" % (name, ("OURS " + good[0]) if good else ("NO PATCHED texPath OF OURS (seen: %s)" % texs)))
         ok = ok and bool(good)
     return ok
@@ -102,13 +123,14 @@ def check_reskin(rels):
 
 def check_motes(rels):
     n = 0
-    for f in xml_files(CS_DEFS) + xml_files(CUISINE / "Defs"):
-        for d in parse(f):
-            mote = d.tag == "FleckDef" or "Mote" in (d.findtext("thingClass") or "") or "Mote" in (d.get("ParentName") or "")
-            t = d.findtext("graphicData/texPath")
-            if mote and t and served(t.strip(), rels):
-                n += 1
-                print("MOTE  %s  %s" % (d.findtext("defName") or d.get("Name"), t.strip()))
+    defs = [d for f in xml_files(CS_DEFS) + xml_files(CUISINE / "Defs") for d in parse(f)]
+    parents = {(d.tag, d.get("Name")): d for d in defs if d.get("Name")}
+    for d in defs:
+        mote = d.tag == "FleckDef" or "Mote" in (d.findtext("thingClass") or "") or "Mote" in (d.get("ParentName") or "")
+        t = (d.findtext("graphicData/texPath") or "").strip()
+        if mote and t and served(t, rels, graphic_class(d, "graphicData", parents)):
+            n += 1
+            print("MOTE  %s  %s" % (d.findtext("defName") or d.get("Name"), t))
     print("%d mote or fleck defs draw our art (3 owed: stasis shimmer, frost-up, carbon steam)" % n)
     return n >= 3
 
@@ -125,9 +147,10 @@ def check_carbon(rels):
         print("PACKS  each carbonite pack owes its own icon; texPath per pack: %s" % own)
         ok = False
     fleck_art = {}
+    parents = {(d.tag, d.get("Name")): d for d in root if d.get("Name")}
     for d in root.findall("FleckDef"):
         t = (d.findtext("graphicData/texPath") or "").strip()
-        fleck_art[d.findtext("defName")] = bool(t) and served(t, rels)
+        fleck_art[d.findtext("defName")] = bool(t) and served(t, rels, graphic_class(d, "graphicData", parents))
     effecters = {}
     for d in root.findall("EffecterDef"):
         names = [e.text.strip() for e in d.iter("fleckDef") if e.text and e.text.strip()]
