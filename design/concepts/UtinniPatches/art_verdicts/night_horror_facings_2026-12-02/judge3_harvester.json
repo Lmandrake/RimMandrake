@@ -1,0 +1,12 @@
+{
+ "judge": "rm-judge opus",
+ "date": "2026-12-02",
+ "subjects": {
+  "Harvester": {
+   "verdict": "KEEP",
+   "why": "Measured: the AFTER south and north files are the BEFORE files moved up exactly 14 px, pixel for pixel (no resample, max diff 0). East is byte-identical. So the design is whole: no part is removed, no size changes, and there is no new seam, halo, clip or distortion (top rows 146/147 of 512, nothing touches an edge). The change gives one ground row. BEFORE: the south bottom was row 344 and the east bottom row 330, so the creature dropped about 0.19 cell (about 6 px at play zoom) when it turned E to S or E to N. AFTER: the south bottom is row 329, the same as east. North and south stay registered on the same rigid torso (same top, same 174 px width, arm ends on the same row), as C4 asks. Size agrees across facings (C2): the body width on N and S is 174 px against the east body height of 171 px. North is taller only by the tail, which is drawn running toward the camera (tip at row 427). That is part of the design, not a size jump. Scaling north down would shrink its torso below the south torso. C1 holds: north shows no face or eye. The owner's 2026-10-15 note offers scaling or regeneration. Here the facings did not differ in size, only in ground row, and a translation fixes that without risk.",
+   "notes": "Pre-existing and unchanged by this edit, so not a reason to refuse it. (1) A heavy black keyline and a flat cel look: the house rule B1a (no outlines) and B1 (painterly) would call this STYLE_OFF, a separate art concern for this creature. (2) South shows no tail behind the body while north shows a long tail toward the camera. This reads plausibly (from the front the body hides the tail) and is not changed here. (3) The crest tip on south now sits 13 px above the east crest tip. That cannot be avoided: south is 184 px tall and east is 171 px, so the top and the bottom cannot both match, and the bottom (the ground row) is the stated criterion. No vanilla-human panel was given. It is not needed, because the east size is unchanged and only the vertical placement of S/N moved."
+  }
+ },
+ "proposals": "Polish: the panel Harvester_before_after.png is captioned 'shared baseline', but its red/black guide line marks each facing's top pixel, not a ground baseline. A bottom-row guide would show the ground-row fix directly. Not a flaw in the art."
+}

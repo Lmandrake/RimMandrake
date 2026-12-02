@@ -8,5 +8,10 @@
   "sha256": "3850b95a0e8145851b271d93c9442a65a78fb55fea2665c1dd4d7809ccaa8f04",
   "ground_row": 239,
   "why": "Hind claw tips end at row 239. The tail extends below both feet."
+ },
+ "Harvester/Harvester_north.png": {
+  "sha256": "1b7a7296f011dda1d9dbe033e4846b8278b6ff435b4c1106037b8efd5713f972",
+  "ground_row": 326,
+  "why": "Body base row = the south's abdomen base (row 340 before the 14 px reseat of both S and N; east's bottom row is 326). North and south share one outline down to row 318; below it the tail lies back toward the camera (east shows it level behind the body). Three judges, design/concepts/UtinniPatches/art_verdicts/night_horror_facings_2026-12-02/: the tail is anatomy, not size."
  }
 }
