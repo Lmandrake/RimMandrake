@@ -28,3 +28,4 @@
 {"claim_id": null, "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "no outcome check on marked ticket", "sha": null, "ticket": "RIMMANDRAKE_STOP_ACCOUNT_PLAN_DOUBLE_SWITCH_FIVE_SEQUENCES_SIM_FOUND", "time": "2026-12-02T21:01:42Z"}
 {"claim_id": "gw-25741d3f2a86", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_RESUME_GEMINI_WORKER_AFTER_STOP_STAYED_UNLOADED", "time": "2026-12-02T21:36:09Z"}
 {"claim_id": "gw-0b59bc87434a", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_START_IGNITION_OFFLINE_HEAD_START_ON_WORK_DESKTOP", "time": "2026-12-02T21:47:55Z"}
+{"claim_id": "gw-adb5f3015c99", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_PREDICT_IGNITION_STALLS_CARD_BY_CARD_BEFORE_START", "time": "2026-12-02T22:02:01Z"}
