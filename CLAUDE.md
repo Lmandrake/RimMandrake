@@ -505,7 +505,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - Do not add a full rerun as a safety step. A full pass is a named act with its reason, never a default.
 - At `./publish`, whole-tree checks name their inputs. A check runs when its inputs, its file or an import changes,
   or when the relation cannot be read. A publish with no pipeline tests uses a separate check lane.
-- A red whole-tree check already on origin rings its alarm. It refuses a change that touches its cause or adds a
+- A red whole-tree check already on origin rings its alarm. The door refuses a change that touches the cause or adds a
   failure. Publish selection and evidence: `design/specs/2026-12-01-publish-door-delta/`.
 - Never tell the owner that all checks must run again after a small change. Name the checks that the change touches.
 - Full text: `design/RimMandrake/standing_rulings.md` §After a change, only the checks that the change touches run again.
