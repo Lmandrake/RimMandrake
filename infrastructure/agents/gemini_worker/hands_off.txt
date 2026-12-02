@@ -37,3 +37,8 @@ src/RimMandrake/rimflow/whole_jobs.py
 src/RimMandrake/rimflow/work_router.py
 src/RimMandrake/rimflow/selftest_whole_jobs.py
 src/RimMandrake/rimflow/selftest_work_router.py
+# Work Router job RIMMANDRAKE_SKIP_FLAGGED_FILES_IN_SYNCHRONOUS_FRESH_READS
+src/RimMandrake/rimflow/fresh_reader.py
+src/RimMandrake/rimflow/selftest_fresh_read_beside.py
+design/specs/2026-12-01-fresh-read-beside-run/boundary.md
+# End Work Router job RIMMANDRAKE_SKIP_FLAGGED_FILES_IN_SYNCHRONOUS_FRESH_READS
