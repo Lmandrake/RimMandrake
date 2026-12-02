@@ -16,9 +16,11 @@ Hermetic: a temp run-record dir and conductor log; a fake launch, fake gates and
   I  no spend, cap or dollar figure in any header; finish kicks the continuation unit only when one is owed;
      launch records --continue-on-cap and the chain fields from creation
 """
+import atexit
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -27,6 +29,7 @@ from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_left_open_continue_")
+atexit.register(shutil.rmtree, TMP, True)
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
@@ -381,7 +384,8 @@ def test_launch_records_opt_in():
     role_launch.unit_state = lambda unit, runner=subprocess.run: "not-found"
     try:
         rc, text = DH.launch("BENCH", ITEM, "Build it.", "opus", None, 5, now=T0 + 5000, runner=runner, known={ITEM},
-                             clone=clone, skip_launch_checks="selftest", extra={"continue_on_cap": 2})
+                             clone=clone, events_dir=os.path.join(TMP, "events"),
+                             skip_launch_checks="selftest", extra={"continue_on_cap": 2})
     finally:
         role_launch.unit_state = orig
     m = re.match(r"DETACHED (\S+)", text or "")
@@ -621,13 +625,13 @@ def t_an_alarm_whose_log_write_failed_is_retried():
 def t_the_alarm_honours_the_run_root():
     rec = make_run(item="RIMMANDRAKE_ALARM_ROOT_TEST_ITEM_ELSEWHERE", at=T0 + 50050)
     p = {"unit": rec["unit"], "item": rec["item"], "act": "alarm", "why": "test"}
-    root = tempfile.mkdtemp(prefix="loc_root_")
-    rr = dict(rec, unit="rm-detached-bench-rootonly-1")
-    DH.write_record(rr, root)
-    LOC.alarm(rr, dict(p, unit=rr["unit"]), T0 + 50900, root=root)
-    check("the-alarm-honours-the-run-root", (DH.read_record(rr["unit"], root) or {}).get("continue_alarm")
-          and DH.read_record(rr["unit"]) is None
-          and os.path.exists(os.path.join(DH.runs_dir(root), "left_open_continue.jsonl")), root)
+    with tempfile.TemporaryDirectory(prefix="loc_root_") as root:
+        rr = dict(rec, unit="rm-detached-bench-rootonly-1")
+        DH.write_record(rr, root)
+        LOC.alarm(rr, dict(p, unit=rr["unit"]), T0 + 50900, root=root)
+        check("the-alarm-honours-the-run-root", (DH.read_record(rr["unit"], root) or {}).get("continue_alarm")
+              and DH.read_record(rr["unit"]) is None
+              and os.path.exists(os.path.join(DH.runs_dir(root), "left_open_continue.jsonl")), root)
 
 
 def t_the_run_end_note_carries_no_spend_sentence():
