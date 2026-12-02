@@ -210,7 +210,7 @@ _CMDPOS = (r"(?:^|[;&|(\n]|\b(?:sudo|xargs|exec|env|nohup|time|command|then|do|e
            r"\s*(?:\w+=\S*\s+)*(?:/[\w./-]*/)?")
 ARG_WRITER_RE = re.compile(
     _CMDPOS + r"(?:(?:tee|cp|mv|rm|install|shred|truncate|ln)(?![\w./-])|"
-    r"sed(?![\w./-])[^|;&]*?\s-i)[^|;&]*$|\bof=[^|;&]*$")
+    r"sed(?![\w./-])[^|;&\n]*?\s-i)[^|;&\n]*$|\bof=[^|;&\n]*$")
 # python3 -c "open('…/events.jsonl', 'w')" — the mode sits AFTER the path.
 WRITE_AFTER_RE = re.compile(r"^\s*['\"]?\s*,\s*['\"][wax]")
 
@@ -233,7 +233,7 @@ def ledger_write_target(cmd):
     write it. Blocking on mention is what broke this hook the first time.
     """
     for m in LEDGER_PATH_RE.finditer(cmd):
-        before = cmd[:m.start()]
+        before = re.sub(r"\\\n", " ", cmd[:m.start()])
         if REDIRECT_RE.search(before) or ARG_WRITER_RE.search(before):
             return m.group(0)
         if WRITE_AFTER_RE.match(cmd[m.end():m.end() + 12]):
