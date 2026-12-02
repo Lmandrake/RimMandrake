@@ -62,7 +62,8 @@ def _allowed_outside(tmp_roots):
     # winbuild's stage holds the build OUTPUT of hashed inputs (the rsync'd trees), so reading it back is fine.
     roots.add(os.environ.get("WINBUILD_ROOT", rm_str("build")))
     roots |= set(tmp_roots)
-    return tuple(os.path.join(os.path.normpath(r), "") for r in roots if r)
+    resolved = {os.path.normpath(r) for r in roots if r} | {os.path.realpath(r) for r in roots if r}
+    return tuple(os.path.join(r, "") for r in resolved)
 
 
 def eligible(path: Path, head: str) -> str:
