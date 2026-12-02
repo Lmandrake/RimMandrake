@@ -14,8 +14,10 @@ Checks: the crop row PASSes with salt growing and fresh not; the clock is never 
 pin; each room leaves exactly the glow tank's 4 cells open (under 25%); a pin that cannot hold is UNMEASURED SITE; an
 inspect without 'N% grown' is UNMEASURED HARNESS; a salt tank that never drinks is a FAIL; the default window is a day.
 """
+import json
 import os
 import sys
+import tempfile
 import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,7 +36,8 @@ def check(name, ok, detail=""):
 class Fake:
     AMBIENT = -15.0
 
-    def __init__(self, room_ok=True, inspect_style="grown", salt_drinks=True, start_tick=50000, ambient=-15.0, leak=0.0002):
+    def __init__(self, room_ok=True, inspect_style="grown", salt_drinks=True, start_tick=50000, ambient=-15.0, leak=0.0002,
+                 empty_setting_off_inspect=False):
         self.AMBIENT, self.leak = ambient, leak
         self.calls = []
         self.tick = start_tick
@@ -43,6 +46,7 @@ class Fake:
         self.tanks = {}          # (x,z) -> [liquid, units]
         self.n = 0
         self.room_ok, self.style, self.salt_drinks = room_ok, inspect_style, salt_drinks
+        self.empty_setting_off_inspect = empty_setting_off_inspect
         self.reserve = {}        # glow id -> ticks of water
 
     # -- geometry
@@ -152,6 +156,8 @@ class Fake:
             for tid in kw["thingIds"].split(","):
                 t = self.things[tid]
                 if t["d"] == "RM_GlowTank":
+                    if self.empty_setting_off_inspect and not G_SETTING["tankNeedsWater"]:
+                        return {"success": False, "things": []}
                     ln = ["Power needed: 180 W",
                           "Growing season here now." if self.season((t["x"], t["z"])) else "Cannot grow (bad seasonal temperature)."]
                     if G_SETTING["tankNeedsWater"]:
@@ -189,18 +195,22 @@ def run(fake, args=()):
     G_SETTING["tankNeedsWater"] = True
     V = types.SimpleNamespace(_wait_playing=lambda B, leave_s=0: (True, None), site_calm=lambda B: {"ok": True},
                               prepare_site=lambda B, rect, rows, name: rows.append({"status": "PASS"}))
+    prev_ph = sys.modules.get("proof_hose")
     sys.modules["proof_hose"] = types.SimpleNamespace(V=V, PB=lambda: fake)
-    out = os.path.join(os.environ.get("TMPDIR", "/tmp"), "selftest_glow_tank_%d.json" % os.getpid())
     argv = sys.argv
-    sys.argv = ["glow_tank_live.py", out] + list(args)
-    try:
-        rc = G.main()
-    finally:
-        sys.argv = argv
-    import json
-    with open(out, encoding="utf-8") as f:
-        res = json.load(f)
-    os.remove(out)
+    with tempfile.TemporaryDirectory(prefix="selftest_glow_tank_") as td:
+        out = os.path.join(td, "out.json")
+        sys.argv = ["glow_tank_live.py", out] + list(args)
+        try:
+            rc = G.main()
+            with open(out, encoding="utf-8") as f:
+                res = json.load(f)
+        finally:
+            sys.argv = argv
+            if prev_ph is None:
+                sys.modules.pop("proof_hose", None)
+            else:
+                sys.modules["proof_hose"] = prev_ph
     return rc, {r["id"]: r for r in res["rows"]}, res
 
 
@@ -288,6 +298,25 @@ def main():
           and "UNMEASURED: the day outran --max-seconds 100" in crop["detail"]["why"] and res.get("stoppedEarly"), (rc, crop))
     n_steps = sum(1 for c in f.calls if c[0] == "rimworld/step_game_ticks")
     check("the wall stops the stepping short", n_steps < 1 + 60000 // G.CHUNK, n_steps)
+    rc, rows, _ = run(Fake(empty_setting_off_inspect=True))
+    off_row = rows.get("GLOWTANK_SETTING_OFF_NO_LINE", {})
+    check("an unreadable inspect with setting off is UNMEASURED HARNESS, never PASS",
+          rc == 2 and off_row.get("status") == "UNMEASURED" and off_row.get("class") == "HARNESS", (rc, off_row))
+
+    clock_early = [0.0]
+
+    def fake_time_early():
+        clock_early[0] += 200.0   # exceeds --max-seconds 100 before the initial 500-tick draw window runs
+        return clock_early[0]
+    G.time = types.SimpleNamespace(time=fake_time_early, strftime=real_time.strftime)
+    try:
+        rc, rows, _ = run(Fake(), ["--max-seconds", "100"])
+    finally:
+        G.time = real_time
+    drawn_row = rows.get("GLOWTANK_SALT_DRAWN_ONE_UNIT", {})
+    check("a draw window that outruns --max-seconds is UNMEASURED HARNESS (exit 2), never FAIL",
+          rc == 2 and drawn_row.get("status") == "UNMEASURED" and drawn_row.get("class") == "HARNESS", (rc, drawn_row))
+
     rc, rows, _ = run(Fake(), ["--max-seconds", "100000"])
     check("a wall the day fits inside changes nothing: exit 0, crop PASS",
           rc == 0 and rows.get("GLOWTANK_SALT_CROP_GROWS", {}).get("status") == "PASS", (rc, rows.get("GLOWTANK_SALT_CROP_GROWS")))

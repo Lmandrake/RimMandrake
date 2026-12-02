@@ -184,7 +184,10 @@ def main():
         ins = B.call("jawa/inspect_string", thingIds=ids) or {}
         vals = grown_fraction([ln for t in (ins.get("things") or []) for ln in (t.get("inspect") or [])])
         return (sum(vals) / len(vals)) if vals else None
-    step_pinned(500)
+    if not step_pinned(500):
+        row("GLOWTANK_SALT_DRAWN_ONE_UNIT", "UNMEASURED", "HARNESS",
+            {"why": "UNMEASURED: initial draw outran --max-seconds %d" % a.max_seconds, "stoppedEarly": res.get("stoppedEarly")})
+        return 2
     for name, s in sc.items():
         s["units1"] = B.hp("tank:%d,%d" % s["tank"]).get("units")
         s["inspect1"] = inspect(s)
@@ -227,13 +230,17 @@ def main():
             {"saltGrowth": [S["growth1"], S["growth2"]], "freshGrowth": [F["growth1"], F["growth2"]], "saltUnits": [S["units0"], S["units1"], S["units2"]],
              "pins": res["pins"]["count"], "pinLast": res["pins"]["last"]})
     w0 = (B.call("jawa/mod_settings_field", typeName=LPS, action="get", field="tankNeedsWater") or {}).get("value")
-    B.call("jawa/mod_settings_field", typeName=LPS, action="set", field="tankNeedsWater", value="False")
+    set_off = B.call("jawa/mod_settings_field", typeName=LPS, action="set", field="tankNeedsWater", value="False") or {}
     try:
         off = inspect(S)
     finally:      # `w0 or "True"` turned an original False into True
         B.call("jawa/mod_settings_field", typeName=LPS, action="set", field="tankNeedsWater", value="True" if w0 is None else str(w0))
-    has_line = any(("Ocean water" in ln) or ln.startswith("Dry") for ln in off)
-    row("GLOWTANK_SETTING_OFF_NO_LINE", "PASS" if not has_line else "FAIL", "MOD", {"inspectOff": off, "restoredTo": w0})
+    if set_off.get("success") is False or not off:
+        row("GLOWTANK_SETTING_OFF_NO_LINE", "UNMEASURED", "HARNESS",
+            {"why": "setting off or inspect unreadable", "setOff": set_off, "inspectOff": off, "restoredTo": w0})
+    else:
+        has_line = any(("Ocean water" in ln) or ln.startswith("Dry") for ln in off)
+        row("GLOWTANK_SETTING_OFF_NO_LINE", "PASS" if not has_line else "FAIL", "MOD", {"inspectOff": off, "restoredTo": w0})
     res["scenes"] = sc
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     save()
