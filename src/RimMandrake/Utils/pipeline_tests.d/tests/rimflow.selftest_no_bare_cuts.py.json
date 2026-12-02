@@ -1,4 +1,6 @@
 {
+  "form_diagnostic": "^FAIL\\s+no bare cut of stored text",
+  "fix": "declare a display cut or use fulltext to retain the complete record",
   "test": "src/RimMandrake/rimflow/selftest_no_bare_cuts.py",
   "seconds": 2,
   "any_change": true,

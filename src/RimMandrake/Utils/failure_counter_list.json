@@ -73,13 +73,13 @@
    "n": 1,
    "why": "failed pushes while origin did not move; on giving up the commit stays intact on HEAD and the refusal names git's words, nothing is charged"
   },
-  "src/RimMandrake/Utils/publish.py::land::for attempt in range(MAX_TRIES)": {
+  "src/RimMandrake/Utils/publish.py::land::unconfirmed >= MAX_TRIES": {
    "n": 1,
-   "why": "git push races; on giving up the commit stays intact on HEAD and the refusal names the cause, nothing is charged"
+   "why": "push rejections with no observed remote move. This bounds a persistent Git fault. The commit stays on HEAD and no work trial is charged"
   },
-  "src/RimMandrake/Utils/publish.py::land_ledger::for attempt in range(MAX_TRIES)": {
+  "src/RimMandrake/Utils/publish.py::land_ledger::unconfirmed >= MAX_TRIES": {
    "n": 1,
-   "why": "git push races of a ledger-only landing; on giving up the ordinary publish route takes over, nothing is charged"
+   "why": "ledger push rejections with no observed remote move. The ordinary publish route takes over and no work trial is charged"
   },
   "src/RimMandrake/Utils/scene_compare.py::one::attempt < 3": {
    "n": 1,

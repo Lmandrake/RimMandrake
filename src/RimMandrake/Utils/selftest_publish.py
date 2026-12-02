@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import publish as P  # noqa: E402
@@ -1478,20 +1479,21 @@ def t_stale_head_aborts_not_discards(a, b):
     assert "intruder" in sh(a, "log", "--format=%s")
 
 
-def t_lock_times_out_loudly(a, b):
+def t_publish_waits_for_the_other_writer(a, b):
     import fcntl
+    import threading
     fd = os.open(P.lock_path(a), os.O_CREAT | os.O_RDWR)
     fcntl.flock(fd, fcntl.LOCK_EX)
-    old = P.LOCK_TIMEOUT
-    P.LOCK_TIMEOUT = 0.5
+    # Hold the lock through the old timeout, then release it as a live writer would.
+    release = threading.Timer(0.8, os.close, args=(fd,))
+    release.start()
     try:
-        write(a, "x.txt", "x\n")
-        msg = refused(P.publish, a, ["x.txt"], "x")
+        with patch.object(P, "LOCK_TIMEOUT", 0.2, create=True):
+            write(a, "x.txt", "x\n")
+            sha, log = quiet(P.publish, a, ["x.txt"], "x")
+        assert sha in log and show(a, "x.txt") == "x\n", log
     finally:
-        P.LOCK_TIMEOUT = old
-        os.close(fd)
-    assert msg and "lock" in msg, msg
-    assert "x.txt" not in sh(a, "log", "--format=%s", "--name-only")
+        release.join()
 
 
 def t_lock_released_when_holder_dies(a, b):
@@ -1677,12 +1679,8 @@ def t_a_ledger_landing_waits_for_no_peer_publish_and_takes_no_peer_commit(a, b):
     sh(a, "commit", "-q", "-m", "a peer's unpublished work", "--", "f.txt")
     peers = sh(a, "rev-parse", "HEAD")
     append(a, LSHARD, "mine\n")
-    old, P.LOCK_TIMEOUT = P.LOCK_TIMEOUT, 1
-    try:
-        with P.clone_lock(a):
-            sha, log = ledger(a, [LSHARD])
-    finally:
-        P.LOCK_TIMEOUT = old
+    with P.clone_lock(a):
+        sha, log = ledger(a, [LSHARD])
     assert sha and "PUBLISHED " + sha in log, log
     assert show(a, LSHARD) == "seed\nmine\n"
     assert "PEER" not in show(a, "f.txt"), "a peer's commit rode along"
@@ -1726,13 +1724,9 @@ def t_a_ledger_landing_whose_lines_another_landing_carried_says_published(a, b):
     assert two == one and "PUBLISHED " + one in log, (one, two, log)
     # the same in a held clone, which waits for no peer
     append(a, LSHARD, "third\n")
-    old, P.LOCK_TIMEOUT = P.LOCK_TIMEOUT, 1
-    try:
-        with P.clone_lock(a):
-            three, _log = ledger(a, [LSHARD])
-            four, log = ledger(a, [LSHARD])
-    finally:
-        P.LOCK_TIMEOUT = old
+    with P.clone_lock(a):
+        three, _log = ledger(a, [LSHARD])
+        four, log = ledger(a, [LSHARD])
     assert four == three and "PUBLISHED " + three in log, log
     # a line taken out of the shard here is no append: the ordinary route commits it
     write(a, LSHARD, "seed\nsecond\n")

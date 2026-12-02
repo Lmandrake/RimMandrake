@@ -2706,10 +2706,11 @@ approve your changes to the Step 6->Step 7 transition and preparation."*
 - the walk identity (the build that he walked: mod hash, game build and mod list; `walk_identity` in `maturation.py`);
 - the offline certificate (`ran_on_this_build` hashes each test's own reads; `--run` keeps green-on-this-build tests);
 - `./publish` selects whole-tree checks and pipeline tests from the inputs the change touches. An unknown read keeps
-  its check in scope. A publish with zero pipeline tests uses a tree lane apart from the wide slots. A comparable red
-  already on origin rings the publish incident and permits an unrelated landing. Evidence:
-  `design/specs/2026-12-01-publish-door-delta/`;
-- the nightly (the nightly check; finished mods only).
+  its check in scope. A publish with zero pipeline tests uses a tree lane apart from the wide slots. A new wrong
+  result refuses. A comparable behaviour failure already on origin rings the publish incident and permits an unrelated
+  landing. A fault of form repairs or prints in the same landing.
+  See `design/specs/2026-12-01-publish-door-delta/` and `design/specs/2026-12-01-door-form/`.
+- the nightly runs the full publish door set on main. The separate mod sweep tests finished versions.
 
 **Risk, stated once.** A change can break a check that no declaration connects to it. The guards are the whole-mod
 checks, the next visit of the related checks, and his walk. No full rerun is added to cover it.
@@ -2906,7 +2907,7 @@ instead.
   - A mod has one when `design/concepts/<Mod>/version/stage_record.json` reads `passed`, or when a kept older record
     does.
   - The tests are `src/<tier>/<Mod>/**/selftest*.py` and `src/RimMandrake/Utils/selftest_<mod>_*.py`.
-  - A mod in production is never in the set. Process machinery is never in the set.
+  - The mod set holds tests of finished versions. The same nightly run has a separate sweep of the whole publish door.
   - When no mod has passed, the run says "nothing finished yet" and is green.
   - `python3 src/RimMandrake/Utils/nightly_scope.py show` prints the set.
 - **The nightly runs now.** He chose the hold until a mod passed. The first mod passed, and the hold lifted itself.
@@ -2916,15 +2917,14 @@ instead.
     behind it.
 - **How the nightly runs:**
   - The nightly runs on a clean clone of origin/main (`/home/mandrake/rm/nightly`), with `~/.local/bin` on PATH.
-  - A red test starts no fixer until the test was run again, red, on current origin/main. `RerunGate` in
-    `src/RimMandrake/Utils/ops_watch.py` files the item only then. `red_dispatch` launches a fixer only on a filed item.
-- **The pipeline's own tests run at the door**, which is `./publish`.
-  - A publish that touches a Maturation Pipeline file runs each pipeline test whose inputs the publish touches. A red
-    test refuses the publish.
-  - The list is `src/RimMandrake/Utils/pipeline_tests.d/`, one file per row (`shared_lists.py`). The code is
-    `publish.py pipeline_checks`.
-  - A test that reads live state is listed in its `_config.json` (`live_excluded`) and excluded.
-  - `"nightly": true` in that `_config.json` puts the pipeline tests back in the nightly.
+  - A red mod test starts no fixer until the test runs red again on current origin/main. `RerunGate` in
+    `src/RimMandrake/Utils/ops_watch.py` files the mod-test item only then. `red_dispatch` launches a fixer only on a filed item.
+- **The pipeline tests run at the door and at night.**
+  - A publish runs the pipeline tests whose inputs it touches. A wrong result refuses. A form finding repairs itself
+    when the door can repair it safely. Otherwise the door prints one line and continues.
+  - The lists are `src/RimMandrake/Utils/pipeline_tests.d/` and `src/RimMandrake/Utils/publish_tree_checks.json`.
+    Pipeline tests listed under `live_excluded` stay outside this door set.
+  - The nightly runs the whole door set on main. One red door sweep files one offline alarm with the checked commit.
 - **What stays:**
   - the publish tree checks (13 on the day of the ruling, 22 on 2026-11-24, in
     `src/RimMandrake/Utils/publish_tree_checks.json`);
@@ -3368,13 +3368,14 @@ files. A brief or hook that needs a rule sentence carries its own text. Tests st
   carries an old name.
   - No `relentless*` module is left.
   - No live name, setting key, unit, printed line or page says relentless (the owner, 2026-11-30: *"No more confusing
-    Relentless verbiage."*). `src/RimMandrake/rimflow/selftest_retired_word_gone.py` refuses one at `./publish`; its
-    allow rows name each reader of old records that must keep the word, with the reason. `retired_loops_check.py`
+    Relentless verbiage."*). `src/RimMandrake/rimflow/selftest_retired_word_gone.py` reports one at `./publish`
+    and checks for it in the nightly sweep. Its allow rows name each reader of old records that must keep the word,
+    with the reason. `retired_loops_check.py`
     refuses a retired unit, mask or folder on the host. Result page:
     `design/specs/2026-11-30-relentless-names-gone/one_page.md`.
   - Some live paths and names still say FOUNDRY or pulse, which are retired names. Each rename is a ticket that the
     index lists.
-- `selftest_retired_era_gone.py` refuses a remnant at `./publish`.
+- `selftest_retired_era_gone.py` reports remnants at `./publish` and checks for them in the nightly sweep.
 - `rm-findings-judge.timer` runs the daily findings judgment and the Friday memory sweep.
 - FOUNDRY is a retired name, not a seat. `rimflow` maps it to the Conductor's key (`RETIRED_SEATS` in `cli.py`). So
   does the FlowWorks lane (`infrastructure/state/flowworks_lane.json`, field `seat`).

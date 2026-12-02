@@ -6,10 +6,8 @@ polish rule): a run that changed a file in this run does the polish of that file
 A polish line stays allowed when it names a file the run did not change, or names a concrete risk (`risk:`), or the
 change would move a bar, be a new feature or need one of the owner's five acts (`risk:` names which).
 
-check() reads the local commits since origin (the run's own changes) and returns the refusal text, or None. publish.py
-raises it as a Refuse before its door checks, so the run's commit comes off HEAD with its files as written, and the run
-does the polish and publishes again (a fault of form, returned to the same run: CLAUDE.md §A fault of form). Only a
-helper run is checked (RM_ROLE_UNIT or RM_DETACHED_UNIT set); the Conductor and the owner are never refused.
+check() reads the local commits since origin (the run's own changes) and returns the advisory text, or None. publish.py prints it as one line and continues. Only a helper run is checked
+(RM_ROLE_UNIT or RM_DETACHED_UNIT set).
 """
 import os
 import re
@@ -81,7 +79,7 @@ def changed_paths(top, track):
 
 
 def check(top, track, env=None):
-    """-> the refusal text, or None (not a helper run, no new polish line, or every new line may stay)."""
+    """-> the advisory text, or None (not a helper run, no new polish line, or every new line may stay)."""
     if not helper_run(env):
         return None
     if _git(top, "rev-parse", "--verify", "-q", track).returncode:
@@ -91,5 +89,5 @@ def check(top, track, env=None):
         return None
     rows = "\n".join("      %s: %s  (names %s, which this run changed)" % h for h in hits)
     return ("POLISH OF YOUR OWN FILE: this run adds %d polish line(s) about a file it changed:\n%s\n    The rule: %s\n"
-            "    Repair: do each polish now, remove its line from the polish.md, and publish again. If a line names a "
+            "    Repair: do each polish now, and remove its line from polish.md. If a line names a "
             "concrete risk, write that risk after `risk:` on the line." % (len(hits), rows, RULE))

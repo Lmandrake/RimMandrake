@@ -778,9 +778,8 @@ def _parser():
     ap.add_argument("--nightly", action="store_true",
                     help="the nightly sweep: stored answers stand, except a fixed sampled share "
                          "(known_results.AUDIT_RATE) that runs for real; a PASS that comes back anything else is a "
-                         "false hit: an alarm and a red run. The declared cache is off, as it always was overnight. Runs only "
-                         "the tests of mods with a passed Design Version (nightly_scope.py; owner by card 2026-11-15); "
-                         "none -> 'nothing finished yet', green")
+                         "false hit: an alarm and a red run. Runs the full publish door on the clean main checkout, "
+                         "then the tests of mods with a passed Design Version (nightly_scope.py).")
     ap.add_argument("--quick", action="store_true",
                     help="leave out slow tests (last run > $RM_SELFTEST_QUICK_S s, default 20) ONLY when their "
                          "last run PASSED and their source/dependency hash is unchanged since; each is printed "
@@ -1022,9 +1021,22 @@ class run_cache:
 _OUTER = [None]   # False inside a nested runner (or a fixture): it must not overwrite the outer run's records
 
 
+def nightly_publish_door(root):
+    """The nightly wrapper already refreshed this clone to main before invoking the runner."""
+    import publish
+    if not (root / publish.TREE_CHECKS).is_file():
+        return 0, None
+    return publish.nightly_door_checks(str(root))
+
+
+def nightly_publish_alarm(root, reading, env):
+    import publish
+    if reading is not None:
+        publish.nightly_red_alarm(str(root), *reading, env)
+
+
 def main(argv=None) -> int:
     args = _parser().parse_args(argv)
-    os.environ["RM_UNDER_SELFTEST"] = "1"      # rimflow/test_process.py: every child is a test process
     nested = bool(os.environ.get("RM_SELFTEST_NESTED"))
     if not nested and not os.environ.get("RM_SELFTEST_SKIP_DISK_GUARD"):
         tmp = os.environ.get("TMPDIR", "/tmp")
@@ -1038,10 +1050,18 @@ def main(argv=None) -> int:
     import contextlib
     lock = contextlib.nullcontext() if (args.only or nested) else suite_lock()
     with lock:
+        # Run the full door before the mod RESULT line that the catch-up treats as completion.
+        door_rc, door_alarm = nightly_publish_door(REPO_ROOT) if args.nightly and not nested else (0, None)
+        nightly_env = dict(os.environ) if door_alarm is not None else None
+        os.environ["RM_UNDER_SELFTEST"] = "1"      # rimflow/test_process.py: every mod test child is a test process
         os.environ["RM_SELFTEST_NESTED"] = "1"   # a test that runs the runner must not wait on our own lock
         try:
             with run_cache():
-                return _suite(args)
+                code = _suite(args)
+            if door_rc:
+                nightly_publish_alarm(REPO_ROOT, door_alarm, nightly_env)
+                print("RESULT: RED (nightly publish door red, see the checked commit above)")
+            return door_rc or code
         finally:
             if not nested:
                 os.environ.pop("RM_SELFTEST_NESTED", None)

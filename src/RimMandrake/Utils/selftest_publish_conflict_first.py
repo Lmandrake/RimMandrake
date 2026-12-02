@@ -119,7 +119,7 @@ def t_a_clean_replay_still_runs_checks(root):
 
     def ready_to_land(top):
         assert git(top, "rev-parse", "HEAD") == local, "preflight moved HEAD"
-        assert log.read_text().splitlines() == ["tree True", "pipeline False"], output.getvalue()
+        assert log.read_text().splitlines() == ["tree True", "pipeline True"], output.getvalue()
         return local
 
     with contextlib.redirect_stdout(output), patch.object(P, "land", side_effect=ready_to_land) as land:

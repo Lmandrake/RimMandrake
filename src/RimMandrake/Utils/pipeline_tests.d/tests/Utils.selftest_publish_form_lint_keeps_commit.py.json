@@ -4,7 +4,8 @@
   "inputs": [
     "src/RimMandrake/Utils/publish.py",
     "src/RimMandrake/Utils/publish_tree_checks.json",
-    "src/RimMandrake/Utils/selftest_publish.py"
+    "src/RimMandrake/Utils/selftest_publish.py",
+    "src/RimMandrake/Utils/run_selftests.py"
   ],
-  "_why": "RIMMANDRAKE_KEEP_COMMIT_ON_FORM_LINT_REPAIR_MECHANICAL_ONES: a form red keeps the commit; a mechanical one is repaired and lands"
+  "_why": "RIMMANDRAKE_KEEP_COMMIT_ON_FORM_LINT_REPAIR_MECHANICAL_ONES: form advises, generated repairs land, behaviour refuses, and the nightly reports one commit"
 }

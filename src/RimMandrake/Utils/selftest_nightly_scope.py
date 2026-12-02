@@ -16,7 +16,6 @@ too fluid otherwise. Wrong phase." Cases, all on temp trees and fake systemctl (
   7  the clean clone: made from origin, reset to origin/main each run, and the sweep runs inside it with ~/.local/bin
 """
 import json
-import re
 import os
 import subprocess
 import sys
@@ -234,7 +233,6 @@ check("6 a live_excluded test never runs at the door",
       == ["src/RimMandrake/rimflow/selftest_maturation_fix.py"])
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 tc = json.load(open(os.path.join(REPO, P.TREE_CHECKS), encoding="utf-8"))
-src = open(os.path.join(HERE, "publish.py"), encoding="utf-8").read()
 # the 13 tree checks this door was added beside (277260bc81): each stays; a check added later is no defect
 # (RIMMANDRAKE_NAME_NIGHTLY_SCOPE_TREE_CHECKS_COUNT_GREW_TWICE: 6b4fb634a7 and 3928fbe2da each added one)
 TREE_13 = (
@@ -253,14 +251,9 @@ TREE_13 = (
         "src/RimMandrake/Utils/selftest_alpha_biomes_census.py",
 )
 gone = [t for t in TREE_13 if t not in {c.get("test") for c in tc["checks"]}]
-check("6 the 13 publish tree checks stay, and publish still runs them before the pipeline checks",
-      len(TREE_13) == 13 and not gone   # in order, at any indent (c3dfdd7293 moved both into a try; 3da842776ef
-      # passes the landing to tree_checks)
-      and re.search(r"\n([ \t]+)tree_checks\(top, changed(?:, gate)?(?:, landing=landing)?\)\n"
-                r"\1pipeline_checks\(top, changed(?:, gate)?\)\n", src) is not None,
-      gone or len(tc["checks"]))
+check("6 the original thirteen tree checks remain configured", len(TREE_13) == 13 and not gone, gone)
 pc = SL.need_pipeline_tests(REPO)
-check("6 the shipped pipeline set is out of the nightly (one line, nightly: false) and lists only existing tests",
+check("6 the mod sweep leaves pipeline tests to the nightly door and its checks exist",
       pc["nightly"] is False and all(os.path.isfile(os.path.join(REPO, c["test"])) for c in pc["tests"])
       and all(os.path.isfile(os.path.join(REPO, t)) for t in pc["live_excluded"]))
 

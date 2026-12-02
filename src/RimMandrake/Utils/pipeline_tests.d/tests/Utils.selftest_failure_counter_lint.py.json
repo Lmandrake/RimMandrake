@@ -1,4 +1,6 @@
 {
+  "form_diagnostic": "^FAIL the real tree has no counter lint findings",
+  "fix": "class the counters named in the diagnostic",
   "test": "src/RimMandrake/Utils/selftest_failure_counter_lint.py",
   "seconds": 8,
   "inputs": [

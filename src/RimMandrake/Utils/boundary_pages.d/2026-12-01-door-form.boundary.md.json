@@ -1,4 +1,4 @@
 {
-  "page": "design/specs/2026-11-30-form-fault-keeps-commit/boundary.md",
+  "page": "design/specs/2026-12-01-door-form/boundary.md",
   "tests": "src/RimMandrake/Utils/selftest_publish_form_lint_keeps_commit.py"
 }

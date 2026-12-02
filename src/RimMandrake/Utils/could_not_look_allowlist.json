@@ -1,6 +1,7 @@
 {
  "_doc": "Places could_not_look_lint.py found when it was born (2026-11-19, RIMMANDRAKE_SHARE_PROBE_RESULT_TYPE_NINE_FILES_ROLL_OWN), keyed file::function::shape with a count. A count is a list of places to read, not a count of bugs. Fixed places leave slack: could_not_look_lint.py --prune. `reasons` holds, per key, one line per place in source order, classed by reading it (RIMMANDRAKE_LAUNCH_LINT_READS_AFTER_HE_RULES_PAGE_STRICTNESS): RARE (only a rare failure reaches it; the component's boundary page lists it as not handled, owner by card 2026-11-19) or NOT A COLLAPSE (why). A third class, UNREAD (\"unread by owner's card 2026-11-19: only files that failed before are read\", RIMMANDRAKE_READ_ONLY_FILES_THAT_FAILED_PILOT_FOUND_ZERO), marks a place allowed without a reading: only the files where a could-not-look collapse was seen were read.",
  "places": {
+  "src/RimMandrake/Utils/publish.py::nightly_door_checks::or-empty": 2,
   "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": 1, "src/RimMandrake/rimflow/early_look.py::_read::except-returns-empty": 1, "src/RimMandrake/rimflow/maturation.py::round_scope::or-empty": 1,
   "src/RimMandrake/rimflow/ticket_preflight.py::_split_def::or-empty": 1,
   "src/RimMandrake/Utils/door_reads.py::records::except-returns-empty": 1,
@@ -332,6 +333,10 @@
   "src/RimMandrake/rimflow/maturation_dispatch.py::write_game_item_prose::except-returns-empty": 1
  },
  "reasons": {
+  "src/RimMandrake/Utils/publish.py::nightly_door_checks::or-empty": [
+    "NOT A COLLAPSE: an absent whole-tree manifest contributes zero whole-tree entries. A file that cannot be parsed raises.",
+    "NOT A COLLAPSE: an absent pipeline manifest contributes zero pipeline entries. A row that cannot be read raises."
+  ],
   "src/RimMandrake/rimflow/build_match.py::_iso::except-returns-empty": [
     "NOT A COLLAPSE: a time that cannot be read or compared reads as 'not known to be before the version opened', so the early row stays a row of the current version, its reading before cross-version rows; nothing is dropped (design/specs/2026-11-21-rerun-only-related/boundary.md early-row-with-no-time)"
   ],

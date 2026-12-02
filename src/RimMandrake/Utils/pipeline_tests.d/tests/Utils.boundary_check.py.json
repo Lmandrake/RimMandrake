@@ -1,4 +1,6 @@
 {
+  "form": true,
+  "fix": "match the boundary promise to its offline test",
   "test": "src/RimMandrake/Utils/boundary_check.py",
   "inputs": [
     "design/specs/*/boundary.md",

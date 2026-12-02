@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Selftest for publish.py's machine-wide push lock and its race limit (RM_ROOT/.publish-push.lock).
+"""Selftest for publish.py's machine-wide push lock and race retries (RM_ROOT/.publish-push.lock).
 
 2026-11-24: ./publish lost the push race 8 times in a row and refused ("origin kept moving") twice for the Conductor
 and once for a helper, with ~13 runs landing at once on this machine. The fix: the publishers of one machine take one
-exclusive flock across one attempt's fetch, replay and push only (never the ~5 min of checks), and the race limit is
-10x the measured need. Each check prints what it read; the lock lives under a temp PUBLISH_RM_ROOT, never the real one.
+exclusive flock across one attempt's fetch, replay and push only (never the ~5 min of checks), and a confirmed race retries while origin moves. Each check prints what it read; the lock lives under a temp PUBLISH_RM_ROOT, never the real one.
 
     python3 src/RimMandrake/Utils/selftest_publish_push_lock.py
 """
@@ -29,7 +28,6 @@ os.environ.update(ENV)
 import publish as P  # noqa: E402
 
 LOCK_NAME = ".publish-push.lock"      # the spec: one lock file directly under RM_ROOT
-MEASURED_NEED = 8                     # lost races in a row, 2026-11-24 (the Conductor twice, a helper once)
 BARRIER_S = 5.0                       # how long a publisher at the push waits for its twin (parallel start, ~1 s apart)
 FAILS = []
 
@@ -247,41 +245,26 @@ def t_the_lock_is_held_across_the_push_and_free_after():
         shutil.rmtree(d, ignore_errors=True)
 
 
-def t_the_race_limit_is_ten_times_the_need_and_its_refusal_says_could_not_land():
+def t_a_confirmed_race_outlasts_the_rejection_limit():
     d, root, (a, b) = world()
-    old = P.RM_ROOT, getattr(P, "RACE_PAUSE_MAX_S", None)
-    P.RM_ROOT = root
-    if old[1] is not None:
-        P.RACE_PAUSE_MAX_S = 0.0           # the pause between lost races is not what this reads
+    old = P.RM_ROOT, P.RACE_PAUSE_MAX_S, P.MAX_TRIES
+    P.RM_ROOT, P.RACE_PAUSE_MAX_S, P.MAX_TRIES = root, 0.0, 2
+    moves = 3
     calls = []
     try:
         def race(attempt):
             calls.append(attempt)
-            peer_push(b, "mover.txt", "move %d\n" % attempt)     # origin moves before every push: every race is lost
+            if attempt < moves:
+                peer_push(b, "mover.txt", "move %d\n" % attempt)
         P.before_push = race
-        write(a, "never.txt", "never\n")
-        buf = io.StringIO()
-
-        def go():
-            with contextlib.redirect_stdout(buf):
-                return P.publish(a, ["never.txt"], "never")
-        done, r = guarded(go, 400)
-        msg = str(r) if isinstance(r, P.Refuse) else ""
-        print("  read: %d attempts, MAX_TRIES %s, refusal %r" % (len(calls), P.MAX_TRIES, msg[:240]))
-        check(done and isinstance(r, P.Refuse), "a push that can never land is refused, not looped (%s)" % type(r).__name__)
-        check(P.MAX_TRIES >= 10 * MEASURED_NEED, "MAX_TRIES %s >= 10 x the measured need %d"
-              % (P.MAX_TRIES, MEASURED_NEED))
-        check(len(calls) == P.MAX_TRIES, "the refusal comes only after the limit: %d attempts (limit %s)"
-              % (len(calls), P.MAX_TRIES))
-        check("could not land" in msg and str(P.MAX_TRIES) in msg, "the refusal says 'could not land' and names the limit")
-        check(msg.startswith("origin kept moving"),
-              "the refusal keeps the prefix push_refusal_census.py reads ('^REFUSED: origin kept moving')")
-        check("never.txt" in sh(a, "show", "--name-only", "--format=", "HEAD").splitlines(),
-              "the commit stays on HEAD")
+        write(a, "mine.txt", "mine\n")
+        done, result = guarded(lambda: P.publish(a, ["mine.txt"], "mine"), 120)
+        check(done and isinstance(result, str) and len(calls) == moves + 1,
+              "a confirmed race retries past the rejection limit: %s, %s" % (calls, result))
+        check("mine.txt" in on_origin(a) and "mover.txt" in on_origin(a), "both writers' paths landed")
     finally:
-        P.before_push, P.RM_ROOT = None, old[0]
-        if old[1] is not None:
-            P.RACE_PAUSE_MAX_S = old[1]
+        P.before_push = None
+        P.RM_ROOT, P.RACE_PAUSE_MAX_S, P.MAX_TRIES = old
         shutil.rmtree(d, ignore_errors=True)
 
 

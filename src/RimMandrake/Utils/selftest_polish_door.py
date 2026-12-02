@@ -114,29 +114,20 @@ def t_the_door_reads_only_the_runs_own_commits():
         shutil.rmtree(d, True)
 
 
-def t_a_refused_landing_leaves_the_files_as_written():
+def t_a_polish_note_keeps_the_landing():
     os.environ["RM_ROLE_UNIT"] = "rm-detached-selftest"
     d, a = world()
     try:
         write(a, CODE, "x = 1\nz = 2\n")
         with open(os.path.join(a, POLISH), "a") as f:
             f.write("- `x_part.py` adds z twice.\n")
-        err = None
         buf = io.StringIO()
-        try:
-            with contextlib.redirect_stdout(buf):
-                P.publish(a, [CODE, POLISH], "run")
-        except P.Refuse as e:
-            err = str(e)
-        chk(err is not None and "polish" in err.lower(), "publish: refuses the planted line (%s)" % (err or "landed")[:90])
-        chk(sh(a, "rev-parse", "HEAD") == sh(a, "rev-parse", "origin/main"),
-            "publish: the refused commit is taken off HEAD, the files stay as written")
-        chk("adds z twice" in open(os.path.join(a, POLISH)).read(), "publish: the working tree keeps the run's line")
-        with open(os.path.join(a, POLISH), "w") as f:
-            f.write("# POLISH\n\n- an old line about `x_part.py` stays as it was.\n")
         with contextlib.redirect_stdout(buf):
-            sha = P.publish(a, [CODE, POLISH], "run, polish done")
-        chk(bool(sha), "publish: after the run does the polish (the line gone), the landing passes")
+            sha = P.publish(a, [CODE, POLISH], "run")
+        lines = [line for line in buf.getvalue().splitlines() if line.startswith("FORM:")]
+        chk(len(lines) == 1 and "polish_door.py" in lines[0], "publish: one advisory for the planted line")
+        chk(sha == sh(a, "rev-parse", "origin/main") and "PUBLISHED" in buf.getvalue(),
+            "publish: the advisory and both changed files landed")
     finally:
         os.environ.pop("RM_ROLE_UNIT", None)
         shutil.rmtree(d, True)
@@ -172,7 +163,7 @@ def main():
     t_a_record_line_passes()
     t_a_run_that_is_not_a_helper_is_not_checked()
     t_the_door_reads_only_the_runs_own_commits()
-    t_a_refused_landing_leaves_the_files_as_written()
+    t_a_polish_note_keeps_the_landing()
     print("%d FAIL" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 

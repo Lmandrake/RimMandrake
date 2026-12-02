@@ -2,6 +2,7 @@
 """the-lint-refuses-a-new-counter: failure_counter_lint refuses a planted counter and passes the real tree
 (design/specs/2026-11-23-one-failure-classifier/boundary.md)."""
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -19,7 +20,8 @@ def check(ok, what, got=""):
 
 
 bad, n = L.check()
-check(not bad and n >= 40, "the real tree passes (%d listed counters seen)" % n, bad[:5])
+check(n >= 40, "the real tree lists at least 40 counters", n)
+check(not bad, "the real tree has no counter lint findings", bad[:5])
 rels = L.files()
 check(all(p in rels for p in ("src/RimMandrake/Utils/testq/visit_feed.py", "src/RimMandrake/rimflow/list_dispatch.py",
                               "src/RimMandrake/rimflow/maturation_dispatch.py", "infrastructure/stevedesktop/worker.py")),
@@ -49,12 +51,16 @@ GREEN = {
 for what, text in GREEN.items():
     bad, _ = L.check(extra={NEW: text}, only=[NEW])
     check(not bad, "must stay green: " + what, bad[:2])
-lst = L.load_list()
-bad, _ = L.check(listed=dict(lst, **{"src/RimMandrake/Utils/publish.py::land::gone >= 3": 1}))
-check(len(bad) == 1 and "stale" in bad[0], "a stale list entry is refused", bad[:2])
-k = "src/RimMandrake/rimflow/dispatcher.py::one_seat::streak >= n"
-bad, _ = L.check(listed=dict(lst, **{k: lst[k] - 1}))
-check(len(bad) == 1 and "dispatcher.py" in bad[0], "one more of a listed counter in the same function is refused", bad[:2])
+with tempfile.TemporaryDirectory() as repo:
+    rules = Path(repo, "src/RimMandrake/Utils/pipeline_tests.d")
+    rules.mkdir(parents=True)
+    bad, _ = L.check(repo=repo, listed={NEW + "::gone::attempt >= 3": 1})
+    check(len(bad) == 1 and "stale" in bad[0], "a stale list entry is refused", bad)
+counter = NEW + "::stop::attempt >= 3"
+source = "def stop(attempt):\n    if attempt >= 3:\n        return False\n    return attempt >= 3\n"
+bad, _ = L.check(listed={counter: 1}, extra={NEW: source}, only=[NEW])
+check(len(bad) == 1 and counter.rsplit("::", 1)[1] in bad[0],
+      "one more of a listed counter in the same function is refused", bad)
 v = "src/RimMandrake/Utils/testq/visit_feed.py"
 text = (HERE / "testq" / "visit_feed.py").read_text(encoding="utf-8")
 cut = text.replace("FC.of_testq(rec, c)", "1").replace("FC.count(r for _, r in rs)", "(len(rs), {})").replace("FC = _failure_class()", "FC = None")

@@ -79,11 +79,18 @@ def main():
                 continue
             files = row.get("brief") or [fam]
             if os.path.isdir(path):
-                check("%s's file carries no generated field" % fam, RC.generated(row),
-                      "%s in %s; delete them: its status is generated where read" % (
-                          ", ".join(k for k in ("status", "hash", "last_run") if k in row), path), files)
-            st = RC.status(fam)
-            last = RC.free_status(fam, row, run=False)[1] if RC.generated(row) else row.get("last_run") or {}
+                recorded = sorted({"status", "hash", "last_run"} & row.keys())
+                check("%s's file carries no generated field" % fam, not recorded,
+                      "%s in %s; delete them: its status is generated where read" % (", ".join(recorded), path), files)
+                if recorded:
+                    # Judge the underlying check even when the registry still has an obsolete stamp.
+                    st, last = RC.free_status(fam, row)
+                else:
+                    st = RC.status(fam)
+                    last = RC.free_status(fam, row, run=False)[1]
+            else:
+                st = RC.status(fam)
+                last = RC.free_status(fam, row, run=False)[1] if RC.generated(row) else row.get("last_run") or {}
             check("%s reads CALIBRATED from its free check now" % fam, st == "CALIBRATED",
                   "%s (%s); check %s; %s" % (st, last.get("cases") or last.get("out") or "no reading",
                                              " ".join(row["free_check"]), FIX), files)

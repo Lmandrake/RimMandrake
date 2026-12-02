@@ -1,7 +1,6 @@
 # BOUNDARY: ./publish returns a helper's polish line about its own changed file, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/polish_door.py`, called by `src/RimMandrake/Utils/publish.py` (`polish_door_check`, in
-`_publish` before the door checks). Item: `RIMMANDRAKE_CLOSE_POLISH_AND_FOOTER_DOORS_SIXTEEN_FENCES_CONTRADICT`. Rule:
+Code: `src/RimMandrake/Utils/polish_door.py`, called by `src/RimMandrake/Utils/publish.py` (`polish_door_check`, before the other door checks). Item: `RIMMANDRAKE_CLOSE_POLISH_AND_FOOTER_DOORS_SIXTEEN_FENCES_CONTRADICT`. Rule:
 `CLAUDE.md` §Touching code has a cost (the polish rule). Each promise has a test of its name in
 `src/RimMandrake/Utils/selftest_polish_door.py`.
 
@@ -29,8 +28,7 @@ Code: `src/RimMandrake/Utils/polish_door.py`, called by `src/RimMandrake/Utils/p
   the owner), nothing is returned.
 - **the-door-reads-only-the-runs-own-commits.** The door reads the lines and files of the local commits since
   `origin/main`, never an older line.
-- **a-refused-landing-leaves-the-files-as-written.** `./publish` refuses, takes the run's commit off HEAD, and leaves the
-  files as written. After the run does the polish, the same paths land.
+- **A polish note keeps the landing.** `./publish` prints one advisory and lands the named paths.
 
 ## LIMITS
 
