@@ -1,0 +1,3236 @@
+{
+  "subject": "RM_SweetlineTree",
+  "tickets": [
+    "SWEETLINE_CANOPY_REDRAW_TRUNKS_THAT_EARN_IT",
+    "SWEETLINE_TRUNK_FIX_HARD_CROP_LINES"
+  ],
+  "judge_brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb821c1574704236d1c359ebe4d465d",
+  "generator": "Built-in ImageGen painted matched trunk and whole canopy plates. The separate layers were conformed at the root band on the shared mature 16-cell quad.",
+  "scale": {
+    "quad_mature_cells": 16,
+    "trunk": {
+      "canvas": 1280,
+      "pixels_per_cell": 80,
+      "view": "close"
+    },
+    "canopy": {
+      "canvas": 512,
+      "pixels_per_cell": 32,
+      "view": "transparent overlay fades in below 18 screen pixels per cell"
+    }
+  },
+  "owner_keep": "The original whole-tree graphic A carries two owner keep records. The trunk and canopy slots carry no owner keeps.",
+  "prior_render_search": "Archived B\u2013F whole-tree candidates recovered from the art store. They were 256 px whole-tree paintings with different trunk and root contours. There were no separately painted trunk or canopy pool renders to reuse.",
+  "crop_check": {
+    "baseline": [
+      "FAIL RM_SweetlineTrunkA.png: flat top at alpha 128, row 692, 159 px, flat bottom in PNG, row 1156, 158 px",
+      "FAIL RM_SweetlineTrunkB.png: flat top at alpha 128, row 669, 32 px, flat bottom in PNG, row 1028, 145 px",
+      "FAIL RM_SweetlineTrunkC.png: flat top at alpha 128, row 666, 150 px, flat bottom in PNG, row 1025, 145 px",
+      "FAIL RM_SweetlineTrunkD.png: flat top at alpha 128, row 642, 108 px, flat bottom in PNG, row 1031, 286 px",
+      "FAIL RM_SweetlineTrunkE.png: flat top at alpha 128, row 709, 53 px, flat bottom in PNG, row 968, 272 px",
+      "FAIL RM_SweetlineTrunkF.png: flat top at alpha 128, row 705, 158 px, flat bottom in PNG, row 968, 271 px",
+      "FAIL RM_SweetlineTrunkG.png: flat top at alpha 128, row 767, 183 px, flat bottom in PNG, row 1211, 121 px",
+      "FAIL RM_SweetlineTrunkH.png: flat top at alpha 128, row 686, 102 px, flat bottom in PNG, row 984, 166 px",
+      "FAIL RM_SweetlineTrunkI.png: flat top at alpha 128, row 684, 211 px, flat bottom in PNG, row 983, 162 px",
+      "FAIL RM_SweetlineTrunkJ.png: flat top at alpha 128, row 721, 326 px, flat bottom in PNG, row 1178, 293 px",
+      "FAIL RM_SweetlineTrunkK.png: flat top at alpha 128, row 991, 37 px, flat bottom in PNG, row 1048, 152 px",
+      "FAIL RM_SweetlineTrunkL.png: flat top at alpha 128, row 1127, 97 px, flat bottom in PNG, row 1162, 347 px",
+      "FAIL RM_SweetlineTrunkM.png: flat top at alpha 128, row 671, 45 px, flat bottom in PNG, row 993, 438 px",
+      "FAIL RM_SweetlineTrunkN.png: flat top at alpha 128, row 667, 178 px, flat bottom in PNG, row 994, 442 px"
+    ],
+    "installed": [
+      "FAIL RM_SweetlineTrunkB.png: flat top at alpha 128, row 669, 32 px, flat bottom in PNG, row 1028, 145 px",
+      "FAIL RM_SweetlineTrunkG.png: flat top at alpha 128, row 767, 183 px, flat bottom in PNG, row 1211, 121 px"
+    ],
+    "proof": "src/RimMandrake/BiomesShell/check_sweetline_trunks.py",
+    "control_cases": [
+      "natural edges passed",
+      "feathered horizontal top alone failed",
+      "flat lower PNG edge alone failed",
+      "flat lower shader edge alone failed",
+      "both rejected feather repairs failed on their measured underside lines"
+    ],
+    "version_tests": "Offline PNG evidence. Held LeaningScrub received art installs only."
+  },
+  "remaining": "B and G kept their original texture pairs pending a registration fix. Their repainted canopies passed, the trunks produced a second branch in the overlay, and the fallback root cuts remained visible.",
+  "artstore": "The B and G second-round painted trunk and canopy bytes are preserved in the art store by the repair source_sha256 keys for future use.",
+  "verdicts": [
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkA.png",
+      "sha": "fc20b81b3ae04dc35a48f8b9947ebae155f769766d4fd331a950bec7cd6bfd56",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "Thick twisting bole opens to three tapered upper forks and a broad root flare. Cream wool and amber resin follow the right-hand rub patch. The cutout and canopy nearly coincide at the foot, with only tight tip offsets."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyA.png",
+      "sha": "9c09c13ae3363dbf50c91482c9a0e8d559daa9523bf6c959d64e74901c611eaa",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "Staggered olive-to-gold leaf shelves sweep upward to the right. Bole and resin patch stay visible beneath them. The 32 px/cell composite reads as one tree from crown to roots."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkC.png",
+      "sha": "c71668ebc8f27f85411460b4234440c259c405c85978df668fee525d00d734cd",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "Two tapered arms above an inclined fork, a flared root base, and short cream tufts stuck in amber along the pale rub bands. A slim tip in a foliage opening still reads as an attached twig at 32 px/cell."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyC.png",
+      "sha": "bcb9749cc59008d7d61d13916c3b13a1e5fd5c21b0feb3546ecabb71ecb8d76d",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "Thin, layered olive-gold foliage pads alternate around the crooked, pale-fronted bole. The open spaces stay clear and the root fan remains a single shape in play."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkD.png",
+      "sha": "acff0419b1615246352e15369008ec8f47e4b6ca1172d5d849d88f3767e18667",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "Furrowed vertical ribs, a smooth pale strip on the right, and cream tufts sitting on the left resin streak read in the close panel. The two organic tips tuck inside the far tree's branching."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyD.png",
+      "sha": "ce33e1c273bcfd163baed07931a551b0bbf1e35230882e1dda90c4007eb5c462",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "The tallest left crown cluster and the long rightward foliage shelves are distinct. The main junction and buttress roots align with the close bole in the overlap."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkE.png",
+      "sha": "a7f65a2b9b178f339afbccce7c196cccd2a1f838a846bb72f670a4988e9bc2d0",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "The far-left root tips now end at different positions in the 128 px/cell cutout. The curved right fork follows the little lower branch in the 32 px/cell overlap, leaving the opening above it clear."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyE.png",
+      "sha": "df7691bc61da021b16b21054af0f80bb5f262aa0a5cf0130fd0125f2bd9950a8",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "Three rightward gold-olive shelves and the small low foliage pad stay separated by visible grid. The streaked bole joins one flared root fan."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkF.png",
+      "sha": "b7fc2232e3f11148362a65be1138190c61d0dc00e6a08e23b1ece3c49b2b3289",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "The two far-left roots have separate angled tapers in the close cutout, with pale felt attached to the bark. The short upper tips sit in the matching timber at 32 px/cell and the left shoulder stays clear."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyF.png",
+      "sha": "45d20bee89bbd5338ac94b738ed023c1e07c39041a00c7d3b057e1447b231f03",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "The broad upper shelves and small lower-right shelf have clear space between them. The bark highlights and long root tapers carry through the S-curve at play zoom."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkH.png",
+      "sha": "d53614254da95ef68d2410517f61bb152ff1770eb5b9c902928d16592737fc0e",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "The right tip follows the low far bough and the grid remains visible in the fork and under the branch at 32 px/cell. The close cutout has staggered root tapers and attached pale tufts on the resin."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyH.png",
+      "sha": "b948c263ac38bfd544d934ec64d8ea1caefec5f456bdfa3f35d7db9900113da8",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "The gold top and the deeper olive lower pads stay distinct. Open gaps separate the low right bough, and the bark sweep and rub bands carry through to the roots."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkI.png",
+      "sha": "57abd7d79ee2ae44680e02527b6221280ddfaa1574fa9827122003ce6be5f69f",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "The two tapered forks feed the left and right boughs at 32 px/cell. The narrow waist keeps a single contour below the fan, and the close cutout shows separated root points and attached felt."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyI.png",
+      "sha": "6d738993f987d72417b253acf0aafe9e19c0a21a0d9a4a70d31c89476eb7d546",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "The olive-gold leaves form a fan with a distinct right arm. Grid shows between the boughs, and the pale rub stripe narrows into the fork in the far layer."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkJ.png",
+      "sha": "ac7e3df075347c0851448ce3e961d78c06169e6d48c82176366baa929abb9bf1",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "Long bare tips taper over a heavy twisting base, with pale wool attached to amber-filled creases among the roots. On the composite the right spur still joins the same fork and the main root masses stay together."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyJ.png",
+      "sha": "79b1bb3579580143871ecc598dfa6be7f94bbc14e914115c7ab994c94c0a63b8",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "The narrow, swept gold leaf tips and lengthening rightward branches echo the owner reference. The dark branch structure and pale central rub strip hold at play zoom."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkK.png",
+      "sha": "a11a7bc6c82bb0d915d69f5a74be72e1fceab028f1d4163890f9a48144cfd547",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "The beige fringe has cleared from the close roots and from the gaps between the tips. Wool tufts sit on the bark, and the paired forks follow the far junction in the overlap with a single bole contour."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyK.png",
+      "sha": "48a66d25c53c990a9e81d86963068c191790e2890d0a80cc95d1d24e8557d895",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "Grid shows above the lower foliage and between the top and middle shelves where the beige sheet was. The root ends are individually visible in the far layer and remain clear at play zoom."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkL.png",
+      "sha": "e94cc26b833c7f6ce16ab175c9c6f2232891b551a01c2ea84e6fcd6e72b00358",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "In the 32 px/cell overlap the close forks follow the sweeping boughs. The inner arch stays open and the flares meet in one root fan. At 128 px/cell the roots retain individual tips and the pale felt and amber resin sit on the bark."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyL.png",
+      "sha": "12675461bd21562279c1993d497d224ac5c23a285edf87aab16abf9451694bc7",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "The hanging olive-gold leaflets form distinct tiers and the wide arch shows clear grid below them. The deep curved bole and broad root fan read as a giant beside the human."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkM.png",
+      "sha": "cc9f9c2ce2201f4308c7511985639399372ee77a9b2953d6061a8fb37e3901a9",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "Crossing furrows, a long pale rub stripe, and small resin-bound tufts remain legible close up. Both upper arms sit in the crown junction, and the root fan keeps one contour at play scale."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyM.png",
+      "sha": "fd4dad836421145f221e2a527d686c2c395e88cdc7f1bfd3a9fc828f3c29b0b5",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "Two broad rightward foliage tiers and a smaller left shelf frame the heavy pale-fronted bole. At play scale the layers preserve the canopy spaces and the same root base."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkN.png",
+      "sha": "db9aacab7dbdf595f2cca33c00d0e2ad93c895d31529a0dfad871f9d4e3965ad",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "Twisted flared roots, a light S-shaped rub mark and little wool tufts follow the bark. The small fork exposure in the composite reads as one attached branch and shares the main bole contour."
+    },
+    {
+      "picture": "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyN.png",
+      "sha": "00bf687f0260b6130cddfbbd278c1ae14529ae19f3874d3d4febc3dd70acea36",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "A left-high, layered olive-gold crown rolls across three distinct levels. The pale trunk trace and the exposed roots stay clear in the combined play-scale panel."
+    }
+  ],
+  "overview": "D:\\ClaudeWork\\rimmandrake\\showings\\2026-12-02-sweetline-tree\\sweetline-overview.png",
+  "letters": {
+    "A": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_A",
+        "stage": "first",
+        "band": "GOOD",
+        "decision": "ACCEPT",
+        "detail": {
+          "blocking": [],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "good",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_A",
+          "overall": "good",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [],
+          "layers": {
+            "trunk": {
+              "verdict": "KEEP",
+              "notes": "Thick twisting bole opens to three tapered upper forks and a broad root flare. Cream wool and amber resin follow the right-hand rub patch. The cutout and canopy nearly coincide at the foot, with only tight tip offsets."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "Staggered olive-to-gold leaf shelves sweep upward to the right. Bole and resin patch stay visible beneath them. The 32 px/cell composite reads as one tree from crown to roots."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "9c09c13ae3363dbf50c91482c9a0e8d559daa9523bf6c959d64e74901c611eaa",
+          "scale": "c292741c9acafa98c6314e1a19e3bab6c0274779141ed64ece151a57499f6b4c",
+          "variants_1": "fc20b81b3ae04dc35a48f8b9947ebae155f769766d4fd331a950bec7cd6bfd56",
+          "siblings_Owner keep": "1e3c294c02b736ea3ee94b0f3420f36bc633e01a85983a15053de3aec6a31558"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "painted pair",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkA.png": "fc20b81b3ae04dc35a48f8b9947ebae155f769766d4fd331a950bec7cd6bfd56",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyA.png": "9c09c13ae3363dbf50c91482c9a0e8d559daa9523bf6c959d64e74901c611eaa"
+      }
+    },
+    "B": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_B",
+        "stage": "first",
+        "band": "REALLY_BAD",
+        "decision": "REPAIR",
+        "detail": {
+          "blocking": [
+            {
+              "code": "ALPHA_HALO",
+              "where": "D4",
+              "seen": "An opaque off-white web spans the root gaps and traces the ends. It survives the cutout and is prominent under the trunk at 128 px/cell.",
+              "confidence": 0.95,
+              "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+              "fix": "Remove the off-white matte from between and beyond the tips, keeping the painted root tapers and the fibrous wool attached to the wood.",
+              "policy_severity": "blocking"
+            },
+            {
+              "code": "ALPHA_HALO",
+              "where": "D4",
+              "seen": "A pale grey sheet occupies openings behind the upper and right leaf shelves. A second pale sheet follows and bridges the root fringe in the standalone PNG.",
+              "confidence": 0.95,
+              "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+              "fix": "Isolate the canopy and wood from the pale grey matte, opening the branch gaps and tracing each painted root tip before feathering the alpha edge.",
+              "policy_severity": "blocking"
+            }
+          ],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "really_bad",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_B",
+          "overall": "really_bad",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "fail"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [
+            {
+              "code": "ALPHA_HALO",
+              "where": "D4",
+              "seen": "An opaque off-white web spans the root gaps and traces the ends. It survives the cutout and is prominent under the trunk at 128 px/cell.",
+              "confidence": 0.95,
+              "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+              "fix": "Remove the off-white matte from between and beyond the tips, keeping the painted root tapers and the fibrous wool attached to the wood."
+            },
+            {
+              "code": "ALPHA_HALO",
+              "where": "D4",
+              "seen": "A pale grey sheet occupies openings behind the upper and right leaf shelves. A second pale sheet follows and bridges the root fringe in the standalone PNG.",
+              "confidence": 0.95,
+              "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+              "fix": "Isolate the canopy and wood from the pale grey matte, opening the branch gaps and tracing each painted root tip before feathering the alpha edge."
+            }
+          ],
+          "layers": {
+            "trunk": {
+              "verdict": "REDO",
+              "notes": "An opaque off-white web spans the root gaps and traces the ends. It survives the cutout and is prominent under the trunk at 128 px/cell.",
+              "check": "NO_SCENERY",
+              "clause": "D4",
+              "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+              "fix": "Remove the off-white matte from between and beyond the tips, keeping the painted root tapers and the fibrous wool attached to the wood.",
+              "would_pass": "The ground grid is visible through every genuine root gap, with a wood-coloured contour through the tapers.",
+              "criterion_why": "A sprite can keep the painted wood and attached wool while carrying real transparency around its edges and through its gaps."
+            },
+            "canopy": {
+              "verdict": "REDO",
+              "notes": "A pale grey sheet occupies openings behind the upper and right leaf shelves. A second pale sheet follows and bridges the root fringe in the standalone PNG.",
+              "check": "NO_SCENERY",
+              "clause": "D4",
+              "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+              "fix": "Isolate the canopy and wood from the pale grey matte, opening the branch gaps and tracing each painted root tip before feathering the alpha edge.",
+              "would_pass": "Only leaves, wood and attached fibres or resin are visible over the grid. The gaps expose the ground cleanly.",
+              "criterion_why": "A sprite can keep the painted wood and attached wool while carrying real transparency around its edges and through its gaps."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "aa31b3517be78175c554c4f2644a7c9ad2a085bb9221a8df7d6fda40056f1cf9",
+          "scale": "dd4fa1a0ab6250ebc2e2dfe55be004424f86aae0f62b33f14b4ed33ac4ba8c00",
+          "variants_1": "f33ea9c5e7114246404585968a37f901104b0a3aa196be4ae62344e9e2262fb3",
+          "siblings_Owner keep": "8e2d15e1a7373c77dc07cba2d1482fbb23932fd2ca2197dd01c3ece261a43221"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "repair": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_B",
+        "stage": "repair",
+        "band": "REALLY_BAD",
+        "decision": "REPAIR",
+        "detail": {
+          "blocking": [
+            {
+              "code": "ANCHOR",
+              "where": "REGISTRATION",
+              "seen": "The off-white web is gone and the cutout shows clean root gaps and attached felt. The 32 px/cell overlap adds a conspicuous pale upright rib to the right of the S-bend. It rises through the open gap to meet the underside of the far branch where the canopy-only panel shows grid.",
+              "confidence": 0.95,
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Shorten the right bare fork or turn it along the inside of the existing far branch. Keep the clean root fan and attached resin and felt.",
+              "policy_severity": "blocking"
+            }
+          ],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "really_bad",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_B",
+          "overall": "really_bad",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "fail"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [
+            {
+              "code": "ANCHOR",
+              "where": "REGISTRATION",
+              "seen": "The off-white web is gone and the cutout shows clean root gaps and attached felt. The 32 px/cell overlap adds a conspicuous pale upright rib to the right of the S-bend. It rises through the open gap to meet the underside of the far branch where the canopy-only panel shows grid.",
+              "confidence": 0.95,
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Shorten the right bare fork or turn it along the inside of the existing far branch. Keep the clean root fan and attached resin and felt."
+            }
+          ],
+          "layers": {
+            "trunk": {
+              "verdict": "REDO",
+              "notes": "The off-white web is gone and the cutout shows clean root gaps and attached felt. The 32 px/cell overlap adds a conspicuous pale upright rib to the right of the S-bend. It rises through the open gap to meet the underside of the far branch where the canopy-only panel shows grid.",
+              "check": "ANCHOR",
+              "clause": "REGISTRATION",
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Shorten the right bare fork or turn it along the inside of the existing far branch. Keep the clean root fan and attached resin and felt.",
+              "would_pass": "The composite retains an open gap beneath the right bough and reads as one continuous bole through the fork.",
+              "criterion_why": "The two layers occupy the same quad. Fitting the close fork inside the existing far branch allows the full tree to hold one silhouette when both are drawn."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "The light sheets are gone from between the rightward gold shelves and from the roots. The grid shows through both openings around the first fork and between the tapered toes at 32 px/cell."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "eb22b80d31b37065cce0bde81ec72a82d6ff8cbb97db3c6baddfbc2fdbf1f196",
+          "scale": "e9731037503a73a6726f5f3f95556fc93a92785e7e192093416e3c264d662728",
+          "variants_1": "593334a088d71d99c1e24d0ceaadfc788b5b3dd0e83ea86b545eb445d94d28c6",
+          "siblings_Owner keep": "8e2d15e1a7373c77dc07cba2d1482fbb23932fd2ca2197dd01c3ece261a43221"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "fallback": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_B",
+        "stage": "fallback",
+        "band": "REALLY_BAD",
+        "decision": "REPAIR",
+        "detail": {
+          "blocking": [
+            {
+              "code": "ANCHOR",
+              "where": "CROP",
+              "seen": "The overlap uses one bole, but in the 128 px/cell cutout several lower-left and center roots end against horizontal segments. The lower center also alternates long angular notches with flat undersides, leaving visibly truncated roots instead of individual tips.",
+              "confidence": 0.95,
+              "quote": "No RM_SweetlineTrunk picture shows a hard flat line at close zoom.",
+              "fix": "Trace the individual root taper contours from the existing whole-tree painting into the close alpha and preserve their points. Keep the sole bole registered with the far layer.",
+              "policy_severity": "blocking"
+            },
+            {
+              "code": "DONOR",
+              "where": "checklist OURS",
+              "seen": "",
+              "confidence": 0.7,
+              "fix": "",
+              "synthetic": true,
+              "policy_severity": "blocking"
+            }
+          ],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "really_bad",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_B",
+          "overall": "really_bad",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "fail"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "fail"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [
+            {
+              "code": "ANCHOR",
+              "where": "CROP",
+              "seen": "The overlap uses one bole, but in the 128 px/cell cutout several lower-left and center roots end against horizontal segments. The lower center also alternates long angular notches with flat undersides, leaving visibly truncated roots instead of individual tips.",
+              "confidence": 0.95,
+              "quote": "No RM_SweetlineTrunk picture shows a hard flat line at close zoom.",
+              "fix": "Trace the individual root taper contours from the existing whole-tree painting into the close alpha and preserve their points. Keep the sole bole registered with the far layer."
+            }
+          ],
+          "layers": {
+            "trunk": {
+              "verdict": "REDO",
+              "notes": "The overlap uses one bole, but in the 128 px/cell cutout several lower-left and center roots end against horizontal segments. The lower center also alternates long angular notches with flat undersides, leaving visibly truncated roots instead of individual tips.",
+              "check": "ANCHOR",
+              "clause": "CROP",
+              "quote": "No RM_SweetlineTrunk picture shows a hard flat line at close zoom.",
+              "fix": "Trace the individual root taper contours from the existing whole-tree painting into the close alpha and preserve their points. Keep the sole bole registered with the far layer.",
+              "would_pass": "Each lower-left and center root terminates at its own tapered contour in the 128 px/cell cutout, with a continuous solid root fan above.",
+              "criterion_why": "The alpha contour is visible at the specified close zoom. Existing painted root detail can be retained while a contour follows the individual roots."
+            },
+            "canopy": {
+              "verdict": "REFERENCE",
+              "notes": "Existing green-and-gold whole tree provides the far overlap reference."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "40d29fec251608c77f27cc5101a9f1af3db1a56fbc48c27a006f67064a7291ea",
+          "scale": "dafbfca10c0ce59508d67508e487cc9e11d11cc45de94a66043c1a866a1f04d7",
+          "variants_1": "bb1ea61ac82d4c028a0ee6a4a32df6ca4bcba8eff5def3c44e4b2852bd94a6ae",
+          "siblings_Owner keep": "8e2d15e1a7373c77dc07cba2d1482fbb23932fd2ca2197dd01c3ece261a43221"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "none",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkB.png": "d8b02a8d6dc5ea88682b48469dcaebf3997b1358c7024d87bdcdf2873aa38c41",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyB.png": "40d29fec251608c77f27cc5101a9f1af3db1a56fbc48c27a006f67064a7291ea"
+      }
+    },
+    "C": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_C",
+        "stage": "first",
+        "band": "GOOD",
+        "decision": "ACCEPT",
+        "detail": {
+          "blocking": [],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "good",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_C",
+          "overall": "good",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [],
+          "layers": {
+            "trunk": {
+              "verdict": "KEEP",
+              "notes": "Two tapered arms above an inclined fork, a flared root base, and short cream tufts stuck in amber along the pale rub bands. A slim tip in a foliage opening still reads as an attached twig at 32 px/cell."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "Thin, layered olive-gold foliage pads alternate around the crooked, pale-fronted bole. The open spaces stay clear and the root fan remains a single shape in play."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "bcb9749cc59008d7d61d13916c3b13a1e5fd5c21b0feb3546ecabb71ecb8d76d",
+          "scale": "1d6ddefd6df87719500a397bc0d67d61acc56760e312216aa76945cbb85029fb",
+          "variants_1": "c71668ebc8f27f85411460b4234440c259c405c85978df668fee525d00d734cd",
+          "siblings_Owner keep": "a6956e4babc6f0a515ef816882e4e426df07934bac0ba17f062f0462780a8bb8"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "painted pair",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkC.png": "c71668ebc8f27f85411460b4234440c259c405c85978df668fee525d00d734cd",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyC.png": "bcb9749cc59008d7d61d13916c3b13a1e5fd5c21b0feb3546ecabb71ecb8d76d"
+      }
+    },
+    "D": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_D",
+        "stage": "first",
+        "band": "GOOD",
+        "decision": "ACCEPT",
+        "detail": {
+          "blocking": [],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "good",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_D",
+          "overall": "good",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [],
+          "layers": {
+            "trunk": {
+              "verdict": "KEEP",
+              "notes": "Furrowed vertical ribs, a smooth pale strip on the right, and cream tufts sitting on the left resin streak read in the close panel. The two organic tips tuck inside the far tree's branching."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "The tallest left crown cluster and the long rightward foliage shelves are distinct. The main junction and buttress roots align with the close bole in the overlap."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "ce33e1c273bcfd163baed07931a551b0bbf1e35230882e1dda90c4007eb5c462",
+          "scale": "fb37f788a085902de28e383d2c6ea2b515e3269b0bd14bbad77d47e5bf7cc891",
+          "variants_1": "acff0419b1615246352e15369008ec8f47e4b6ca1172d5d849d88f3767e18667",
+          "siblings_Owner keep": "9b6264ece61024ae7332bd196a38b299d06be202e4a70ce02ac7801878cafc34"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "painted pair",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkD.png": "acff0419b1615246352e15369008ec8f47e4b6ca1172d5d849d88f3767e18667",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyD.png": "ce33e1c273bcfd163baed07931a551b0bbf1e35230882e1dda90c4007eb5c462"
+      }
+    },
+    "E": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_E",
+        "stage": "first",
+        "band": "REALLY_BAD",
+        "decision": "REPAIR",
+        "detail": {
+          "blocking": [
+            {
+              "code": "ANCHOR",
+              "where": "CROP",
+              "seen": "Several tips on the lower-left trunk abruptly end along the same nearly vertical boundary. The cut is visible in the 128 px/cell panel, and the close right fork also bulks up the opening above the canopy bole.",
+              "confidence": 0.95,
+              "quote": "No RM_SweetlineTrunk picture shows a hard flat line at close zoom.",
+              "fix": "Extend the truncated left roots into individually tapered tips within the corresponding far root envelope. Bring the upper right fork back to the branch path in the canopy PNG.",
+              "policy_severity": "blocking"
+            }
+          ],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "really_bad",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_E",
+          "overall": "really_bad",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "fail"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [
+            {
+              "code": "ANCHOR",
+              "where": "CROP",
+              "seen": "Several tips on the lower-left trunk abruptly end along the same nearly vertical boundary. The cut is visible in the 128 px/cell panel, and the close right fork also bulks up the opening above the canopy bole.",
+              "confidence": 0.95,
+              "quote": "No RM_SweetlineTrunk picture shows a hard flat line at close zoom.",
+              "fix": "Extend the truncated left roots into individually tapered tips within the corresponding far root envelope. Bring the upper right fork back to the branch path in the canopy PNG."
+            }
+          ],
+          "layers": {
+            "trunk": {
+              "verdict": "REDO",
+              "notes": "Several tips on the lower-left trunk abruptly end along the same nearly vertical boundary. The cut is visible in the 128 px/cell panel, and the close right fork also bulks up the opening above the canopy bole.",
+              "check": "ANCHOR",
+              "clause": "CROP",
+              "quote": "No RM_SweetlineTrunk picture shows a hard flat line at close zoom.",
+              "fix": "Extend the truncated left roots into individually tapered tips within the corresponding far root envelope. Bring the upper right fork back to the branch path in the canopy PNG.",
+              "would_pass": "The left root tips finish at staggered points and the two layers meet as one clean bole with open branch gaps at far zoom.",
+              "criterion_why": "Exposed roots have a natural tapered outline, and the given canvas leaves room to finish each tip."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "The standalone crown shows a crooked left shoulder and three clear gold-olive shelves reaching right. Fine tapered roots and open branch spaces give the far layer a complete silhouette."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "37ef77a0d6304c1643dda939dad7cbbd2b8c30bdb5c83a90115f4277bbc5b532",
+          "scale": "8455fbb0aa65bc65256d5b6ddd8d122bb5178e3baae99c6ecd63aa466ac5fa51",
+          "variants_1": "b468d938dfafc965e201b025d7640e4f80cd70d16ebf9caad3321affb2346881",
+          "siblings_Owner keep": "a921962df9f8e62673eae9dc507cb4b6a84341a2a11880369da791303b718963"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "repair": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_E",
+        "stage": "repair",
+        "band": "GOOD",
+        "decision": "ACCEPT",
+        "detail": {
+          "blocking": [],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "good",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_E",
+          "overall": "good",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [],
+          "layers": {
+            "trunk": {
+              "verdict": "KEEP",
+              "notes": "The far-left root tips now end at different positions in the 128 px/cell cutout. The curved right fork follows the little lower branch in the 32 px/cell overlap, leaving the opening above it clear."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "Three rightward gold-olive shelves and the small low foliage pad stay separated by visible grid. The streaked bole joins one flared root fan."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "df7691bc61da021b16b21054af0f80bb5f262aa0a5cf0130fd0125f2bd9950a8",
+          "scale": "6b2c19076071c4b0370a24ee45b9dd9c720b434a021baaaddeea887b12a3e7e3",
+          "variants_1": "a7f65a2b9b178f339afbccce7c196cccd2a1f838a846bb72f670a4988e9bc2d0",
+          "siblings_Owner keep": "a921962df9f8e62673eae9dc507cb4b6a84341a2a11880369da791303b718963"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "painted pair",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkE.png": "a7f65a2b9b178f339afbccce7c196cccd2a1f838a846bb72f670a4988e9bc2d0",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyE.png": "df7691bc61da021b16b21054af0f80bb5f262aa0a5cf0130fd0125f2bd9950a8"
+      }
+    },
+    "F": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_F",
+        "stage": "first",
+        "band": "REALLY_BAD",
+        "decision": "REPAIR",
+        "detail": {
+          "blocking": [
+            {
+              "code": "ANCHOR",
+              "where": "CROP",
+              "seen": "Two far-left roots end against the same straight vertical edge in the full-resolution trunk. In the composite the tall close fork also sticks up bare beyond the left shoulder of the crown, with a second timber contour below it.",
+              "confidence": 0.95,
+              "quote": "No RM_SweetlineTrunk picture shows a hard flat line at close zoom.",
+              "fix": "Paint the cut ends out to natural tapers within the far root profile and shorten or curve the tall left close fork into the matching canopy limb.",
+              "policy_severity": "blocking"
+            }
+          ],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "really_bad",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_F",
+          "overall": "really_bad",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "fail"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [
+            {
+              "code": "ANCHOR",
+              "where": "CROP",
+              "seen": "Two far-left roots end against the same straight vertical edge in the full-resolution trunk. In the composite the tall close fork also sticks up bare beyond the left shoulder of the crown, with a second timber contour below it.",
+              "confidence": 0.95,
+              "quote": "No RM_SweetlineTrunk picture shows a hard flat line at close zoom.",
+              "fix": "Paint the cut ends out to natural tapers within the far root profile and shorten or curve the tall left close fork into the matching canopy limb."
+            }
+          ],
+          "layers": {
+            "trunk": {
+              "verdict": "REDO",
+              "notes": "Two far-left roots end against the same straight vertical edge in the full-resolution trunk. In the composite the tall close fork also sticks up bare beyond the left shoulder of the crown, with a second timber contour below it.",
+              "check": "ANCHOR",
+              "clause": "CROP",
+              "quote": "No RM_SweetlineTrunk picture shows a hard flat line at close zoom.",
+              "fix": "Paint the cut ends out to natural tapers within the far root profile and shorten or curve the tall left close fork into the matching canopy limb.",
+              "would_pass": "Both left roots end in rounded or pointed natural contours at close zoom, and the upper silhouette of the composite follows the canopy branch with no added projecting fork.",
+              "criterion_why": "Exposed roots have a natural tapered outline, and the given canvas leaves room to finish each tip."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "A wide low olive-gold crown sweeps to the right of an S-curved bole, with a smaller lower tier. The far PNG shows a clean wedge of ground between those layers and a complete root fan."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "f85c4b004df0a9321dd5535787c4fb96ed29b8b7995dd16c3b8534395a9d282f",
+          "scale": "55579f0ba271ed7b24568ff04d3578f252a7ec5b0a869eeb60d87d8fffeedc4b",
+          "variants_1": "d7e60b088ea74823d4705987e14d4f2e04d81e3a181997653b67bd1011d92005",
+          "siblings_Owner keep": "bec12ee46872327a8fef9ba8b9e97ee78a92ec5980eb50646ac295c1be71d6ea"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "repair": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_F",
+        "stage": "repair",
+        "band": "GOOD",
+        "decision": "ACCEPT",
+        "detail": {
+          "blocking": [],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "good",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_F",
+          "overall": "good",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [],
+          "layers": {
+            "trunk": {
+              "verdict": "KEEP",
+              "notes": "The two far-left roots have separate angled tapers in the close cutout, with pale felt attached to the bark. The short upper tips sit in the matching timber at 32 px/cell and the left shoulder stays clear."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "The broad upper shelves and small lower-right shelf have clear space between them. The bark highlights and long root tapers carry through the S-curve at play zoom."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "45d20bee89bbd5338ac94b738ed023c1e07c39041a00c7d3b057e1447b231f03",
+          "scale": "5963867ca4302d8c6edb5c42fe6fda191ec0c4105bdd71eac09447174a5f216a",
+          "variants_1": "b7fc2232e3f11148362a65be1138190c61d0dc00e6a08e23b1ece3c49b2b3289",
+          "siblings_Owner keep": "bec12ee46872327a8fef9ba8b9e97ee78a92ec5980eb50646ac295c1be71d6ea"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "painted pair",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkF.png": "b7fc2232e3f11148362a65be1138190c61d0dc00e6a08e23b1ece3c49b2b3289",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyF.png": "45d20bee89bbd5338ac94b738ed023c1e07c39041a00c7d3b057e1447b231f03"
+      }
+    },
+    "G": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_G",
+        "stage": "first",
+        "band": "REALLY_BAD",
+        "decision": "REPAIR",
+        "detail": {
+          "blocking": [
+            {
+              "code": "ANCHOR",
+              "where": "REGISTRATION",
+              "seen": "The composite adds a pronounced pale upright rib to the right of the canopy's S-turn. It runs alongside the main swept limb and partly fills the opening beneath that limb.",
+              "confidence": 0.95,
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Keep the flared root join and bring the tall right close fork onto the diagonal of the existing far limb, tapering it before it leaves that footprint.",
+              "policy_severity": "blocking"
+            }
+          ],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "really_bad",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_G",
+          "overall": "really_bad",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "fail"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [
+            {
+              "code": "ANCHOR",
+              "where": "REGISTRATION",
+              "seen": "The composite adds a pronounced pale upright rib to the right of the canopy's S-turn. It runs alongside the main swept limb and partly fills the opening beneath that limb.",
+              "confidence": 0.95,
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Keep the flared root join and bring the tall right close fork onto the diagonal of the existing far limb, tapering it before it leaves that footprint."
+            }
+          ],
+          "layers": {
+            "trunk": {
+              "verdict": "REDO",
+              "notes": "The composite adds a pronounced pale upright rib to the right of the canopy's S-turn. It runs alongside the main swept limb and partly fills the opening beneath that limb.",
+              "check": "ANCHOR",
+              "clause": "REGISTRATION",
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Keep the flared root join and bring the tall right close fork onto the diagonal of the existing far limb, tapering it before it leaves that footprint.",
+              "would_pass": "The right edge rises in one continuous sweep into the lower crown, preserving the opening under the far limb in the composite.",
+              "criterion_why": "Both layers remain on the same quad at far zoom, so the root flare and major forks can and should share one silhouette."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "The open diagonal stack of broad olive-gold leaf masses is distinct at 32 px/cell. The bent bole, pale rub patches and attached roots read clearly in the standalone far layer."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "36caa2de4295e740cb0f0959c0cc354512b9abbac3ee7835897151cf2dc12e22",
+          "scale": "fb95ead230f31920c19673a248b06284a6f0972decb1dc956d35f09011857969",
+          "variants_1": "5167c794b6804a59eb5af1593883f6b9882a7a42605f2cf935f25b522482bf6c",
+          "siblings_Owner keep": "ad447c533c63717c2ba6c368f65c34c244f9ca6426cc21f33584a122534d463a"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "repair": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_G",
+        "stage": "repair",
+        "band": "REALLY_BAD",
+        "decision": "REPAIR",
+        "detail": {
+          "blocking": [
+            {
+              "code": "ANCHOR",
+              "where": "REGISTRATION",
+              "seen": "The 128 px/cell cutout has complete pointed toes and wool attached to the resin. The 32 px/cell overlap still shows a distinct upturned fork projecting right of the upper S-bend into the grid beneath the swept bough. That area is open in the canopy-only panel.",
+              "confidence": 0.95,
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Bring the upper-right bare fork onto the ascending far bough and taper it before it can emerge below that bough. Keep the lower S-bend and root fan.",
+              "policy_severity": "blocking"
+            }
+          ],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "really_bad",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_G",
+          "overall": "really_bad",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "fail"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [
+            {
+              "code": "ANCHOR",
+              "where": "REGISTRATION",
+              "seen": "The 128 px/cell cutout has complete pointed toes and wool attached to the resin. The 32 px/cell overlap still shows a distinct upturned fork projecting right of the upper S-bend into the grid beneath the swept bough. That area is open in the canopy-only panel.",
+              "confidence": 0.95,
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Bring the upper-right bare fork onto the ascending far bough and taper it before it can emerge below that bough. Keep the lower S-bend and root fan."
+            }
+          ],
+          "layers": {
+            "trunk": {
+              "verdict": "REDO",
+              "notes": "The 128 px/cell cutout has complete pointed toes and wool attached to the resin. The 32 px/cell overlap still shows a distinct upturned fork projecting right of the upper S-bend into the grid beneath the swept bough. That area is open in the canopy-only panel.",
+              "check": "ANCHOR",
+              "clause": "REGISTRATION",
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Bring the upper-right bare fork onto the ascending far bough and taper it before it can emerge below that bough. Keep the lower S-bend and root fan.",
+              "would_pass": "The right edge of the bole sweeps straight into its existing bough, leaving the space underneath open in the composite.",
+              "criterion_why": "The two layers occupy the same quad. Fitting the close fork inside the existing far branch allows the full tree to hold one silhouette when both are drawn."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "The pale rub patches lead into the diagonal gold-olive crown. The exposed root tips and distinct gaps between the staggered shelves read at play zoom."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "fd67da86114f437c69ad167223c70779ab50ed2b8e20ce20539e3dfed4f87733",
+          "scale": "a549d1b40ce89919f3a5bc395a813830afdaf487469074168a9ca3d27c9a9e37",
+          "variants_1": "99783a8feedc3d667b769a61656ae63d23d82e9e71aec56215a17c1c3efc239a",
+          "siblings_Owner keep": "ad447c533c63717c2ba6c368f65c34c244f9ca6426cc21f33584a122534d463a"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "fallback": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_G",
+        "stage": "fallback",
+        "band": "REALLY_BAD",
+        "decision": "REPAIR",
+        "detail": {
+          "blocking": [
+            {
+              "code": "ANCHOR",
+              "where": "CROP",
+              "seen": "The far overlap shares one bole. At 128 px/cell an extended flat line shears across the left roots, and horizontal transparent stripes leave thin dark slivers beneath the center roots. The upper cut is also angular and the short right limb ends at a near-vertical edge.",
+              "confidence": 0.95,
+              "quote": "No RM_SweetlineTrunk picture shows a hard flat line at close zoom.",
+              "fix": "Recover the individual root tips from the source painting and trace clean gaps between them. Remove the horizontal alpha stripes and close the upper silhouette along natural tapered bark contours.",
+              "policy_severity": "blocking"
+            },
+            {
+              "code": "DONOR",
+              "where": "checklist OURS",
+              "seen": "",
+              "confidence": 0.7,
+              "fix": "",
+              "synthetic": true,
+              "policy_severity": "blocking"
+            }
+          ],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "really_bad",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_G",
+          "overall": "really_bad",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "fail"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "fail"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [
+            {
+              "code": "ANCHOR",
+              "where": "CROP",
+              "seen": "The far overlap shares one bole. At 128 px/cell an extended flat line shears across the left roots, and horizontal transparent stripes leave thin dark slivers beneath the center roots. The upper cut is also angular and the short right limb ends at a near-vertical edge.",
+              "confidence": 0.95,
+              "quote": "No RM_SweetlineTrunk picture shows a hard flat line at close zoom.",
+              "fix": "Recover the individual root tips from the source painting and trace clean gaps between them. Remove the horizontal alpha stripes and close the upper silhouette along natural tapered bark contours."
+            }
+          ],
+          "layers": {
+            "trunk": {
+              "verdict": "REDO",
+              "notes": "The far overlap shares one bole. At 128 px/cell an extended flat line shears across the left roots, and horizontal transparent stripes leave thin dark slivers beneath the center roots. The upper cut is also angular and the short right limb ends at a near-vertical edge.",
+              "check": "ANCHOR",
+              "clause": "CROP",
+              "quote": "No RM_SweetlineTrunk picture shows a hard flat line at close zoom.",
+              "fix": "Recover the individual root tips from the source painting and trace clean gaps between them. Remove the horizontal alpha stripes and close the upper silhouette along natural tapered bark contours.",
+              "would_pass": "The 128 px/cell cutout shows a solid planted base with fully attached tapered roots and a naturally shaped upper outline.",
+              "criterion_why": "The alpha contour is visible at the specified close zoom. Existing painted root detail can be retained while a contour follows the individual roots."
+            },
+            "canopy": {
+              "verdict": "REFERENCE",
+              "notes": "Existing windswept dark-barked canopy provides the far overlap reference."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "2980230c1b4d2c7dbd0173e525c7c4c438dcbd57fbd5dd275ca0b7d1954e3128",
+          "scale": "c6c71f3ab33a2c3f7cedd65049c0d6adce638d4e43f5148443c8a7fb16920e79",
+          "variants_1": "0c2e34a0fdb5136350cc4ff8eac7390f389942285585e50d9ea398dce99ff895",
+          "siblings_Owner keep": "ad447c533c63717c2ba6c368f65c34c244f9ca6426cc21f33584a122534d463a"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "none",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkG.png": "37ee299cf08743d6c467095a8eea404b5ec69fffb06b53591e2774a20ea6f1f8",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyG.png": "2980230c1b4d2c7dbd0173e525c7c4c438dcbd57fbd5dd275ca0b7d1954e3128"
+      }
+    },
+    "H": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_H",
+        "stage": "first",
+        "band": "REALLY_BAD",
+        "decision": "REPAIR",
+        "detail": {
+          "blocking": [
+            {
+              "code": "ANCHOR",
+              "where": "REGISTRATION",
+              "seen": "The right close fork builds a large solid wedge just above the bole in the composite. A separate hook rises inside the open crown fork and partly plugs the hole visible in the canopy PNG.",
+              "confidence": 0.95,
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Keep the roots and rub patches registered, and shorten or turn the tall close fork so it follows the canopy's right-hand timber and leaves both branch gaps open.",
+              "policy_severity": "blocking"
+            }
+          ],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "really_bad",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_H",
+          "overall": "really_bad",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "fail"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [
+            {
+              "code": "ANCHOR",
+              "where": "REGISTRATION",
+              "seen": "The right close fork builds a large solid wedge just above the bole in the composite. A separate hook rises inside the open crown fork and partly plugs the hole visible in the canopy PNG.",
+              "confidence": 0.95,
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Keep the roots and rub patches registered, and shorten or turn the tall close fork so it follows the canopy's right-hand timber and leaves both branch gaps open."
+            }
+          ],
+          "layers": {
+            "trunk": {
+              "verdict": "REDO",
+              "notes": "The right close fork builds a large solid wedge just above the bole in the composite. A separate hook rises inside the open crown fork and partly plugs the hole visible in the canopy PNG.",
+              "check": "ANCHOR",
+              "clause": "REGISTRATION",
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Keep the roots and rub patches registered, and shorten or turn the tall close fork so it follows the canopy's right-hand timber and leaves both branch gaps open.",
+              "would_pass": "The overlapping tree retains one trunk shoulder and the same clear negative space inside and below the branching at 32 px/cell.",
+              "criterion_why": "Both layers remain on the same quad at far zoom, so the root flare and major forks can and should share one silhouette."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "Gold upper leaf shelves sit over deeper olive pads with a long lower-right bough. The split at its base and the rub bands on the roots stay distinct on the far PNG."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "cb13cdcf4252aa6d33ff0ecf85ab48a98f96c88149a1e4b8ccb696fa6743a3ad",
+          "scale": "7a387c59c25ba03bfb9e6ab3bd81b8c40f60a360daecad4e6ccdadaa518b541e",
+          "variants_1": "c4950b7987f7f025987f6ee6984a02fa3e5e512345c2fa54a22274655c238bf7",
+          "siblings_Owner keep": "73a8de41e7fabd3e897f627b32ab02351a70d8ea2047ce97440e8e3894955b16"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "repair": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_H",
+        "stage": "repair",
+        "band": "GOOD",
+        "decision": "ACCEPT",
+        "detail": {
+          "blocking": [],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "good",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_H",
+          "overall": "good",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [],
+          "layers": {
+            "trunk": {
+              "verdict": "KEEP",
+              "notes": "The right tip follows the low far bough and the grid remains visible in the fork and under the branch at 32 px/cell. The close cutout has staggered root tapers and attached pale tufts on the resin."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "The gold top and the deeper olive lower pads stay distinct. Open gaps separate the low right bough, and the bark sweep and rub bands carry through to the roots."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "b948c263ac38bfd544d934ec64d8ea1caefec5f456bdfa3f35d7db9900113da8",
+          "scale": "42a4c705577d0d93c59e7f768164f68bffd7f70e953164a4afc492f56c7eea21",
+          "variants_1": "d53614254da95ef68d2410517f61bb152ff1770eb5b9c902928d16592737fc0e",
+          "siblings_Owner keep": "73a8de41e7fabd3e897f627b32ab02351a70d8ea2047ce97440e8e3894955b16"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "painted pair",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkH.png": "d53614254da95ef68d2410517f61bb152ff1770eb5b9c902928d16592737fc0e",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyH.png": "b948c263ac38bfd544d934ec64d8ea1caefec5f456bdfa3f35d7db9900113da8"
+      }
+    },
+    "I": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_I",
+        "stage": "first",
+        "band": "REALLY_BAD",
+        "decision": "REPAIR",
+        "detail": {
+          "blocking": [
+            {
+              "code": "ANCHOR",
+              "where": "REGISTRATION",
+              "seen": "The 32 px/cell composite adds a second upright timber edge down the left side below the branch fan and broadens the opposite side of the waist. The extra contour continues below the crown for several grid rows.",
+              "confidence": 0.95,
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Repaint the close upper bole to follow the far layer's narrower waist and left fork path. Keep the toe positions and central front rub stripe on the existing base.",
+              "policy_severity": "blocking"
+            }
+          ],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "really_bad",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_I",
+          "overall": "really_bad",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "fail"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [
+            {
+              "code": "ANCHOR",
+              "where": "REGISTRATION",
+              "seen": "The 32 px/cell composite adds a second upright timber edge down the left side below the branch fan and broadens the opposite side of the waist. The extra contour continues below the crown for several grid rows.",
+              "confidence": 0.95,
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Repaint the close upper bole to follow the far layer's narrower waist and left fork path. Keep the toe positions and central front rub stripe on the existing base."
+            }
+          ],
+          "layers": {
+            "trunk": {
+              "verdict": "REDO",
+              "notes": "The 32 px/cell composite adds a second upright timber edge down the left side below the branch fan and broadens the opposite side of the waist. The extra contour continues below the crown for several grid rows.",
+              "check": "ANCHOR",
+              "clause": "REGISTRATION",
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Repaint the close upper bole to follow the far layer's narrower waist and left fork path. Keep the toe positions and central front rub stripe on the existing base.",
+              "would_pass": "The crown fan emerges from one continuous waist, with the broad root flares attached to the same outline in the composite.",
+              "criterion_why": "Both layers remain on the same quad at far zoom, so the root flare and major forks can and should share one silhouette."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "Painterly olive-gold foliage forms a compact fan, with a large right bough and clear branch gaps. Streaked pale wood and root tips separate from the ground in the standalone far panel."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "95c8dda26163915419a8982b785784083cec5b3173c4bcecb9cae2176d3adc1a",
+          "scale": "27d1da6dcc6ae059162272152dd65439ba5b855859cd857f1b91b174bdd9782f",
+          "variants_1": "d24997d82d297c1a150f0e66474569824a0550276782ecb5321bd2eeb48687f8",
+          "siblings_Owner keep": "eb97b66289920b1b29695b644948582bf1c5e6bdf9f9f296a433ce2466454e8d"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "repair": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_I",
+        "stage": "repair",
+        "band": "GOOD",
+        "decision": "ACCEPT",
+        "detail": {
+          "blocking": [],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "good",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_I",
+          "overall": "good",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [],
+          "layers": {
+            "trunk": {
+              "verdict": "KEEP",
+              "notes": "The two tapered forks feed the left and right boughs at 32 px/cell. The narrow waist keeps a single contour below the fan, and the close cutout shows separated root points and attached felt."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "The olive-gold leaves form a fan with a distinct right arm. Grid shows between the boughs, and the pale rub stripe narrows into the fork in the far layer."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "6d738993f987d72417b253acf0aafe9e19c0a21a0d9a4a70d31c89476eb7d546",
+          "scale": "13686c6e1ff39a67f5d061edf83d71283edd5067741f936422ede6c05f47a784",
+          "variants_1": "57abd7d79ee2ae44680e02527b6221280ddfaa1574fa9827122003ce6be5f69f",
+          "siblings_Owner keep": "eb97b66289920b1b29695b644948582bf1c5e6bdf9f9f296a433ce2466454e8d"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "painted pair",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkI.png": "57abd7d79ee2ae44680e02527b6221280ddfaa1574fa9827122003ce6be5f69f",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyI.png": "6d738993f987d72417b253acf0aafe9e19c0a21a0d9a4a70d31c89476eb7d546"
+      }
+    },
+    "J": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_J",
+        "stage": "first",
+        "band": "GOOD",
+        "decision": "ACCEPT",
+        "detail": {
+          "blocking": [],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "good",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_J",
+          "overall": "good",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [],
+          "layers": {
+            "trunk": {
+              "verdict": "KEEP",
+              "notes": "Long bare tips taper over a heavy twisting base, with pale wool attached to amber-filled creases among the roots. On the composite the right spur still joins the same fork and the main root masses stay together."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "The narrow, swept gold leaf tips and lengthening rightward branches echo the owner reference. The dark branch structure and pale central rub strip hold at play zoom."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "79b1bb3579580143871ecc598dfa6be7f94bbc14e914115c7ab994c94c0a63b8",
+          "scale": "e0efa23fa25fe15e0c34cd7e1b16df82a88cb162eee4fc5d4a9062b925f78799",
+          "variants_1": "ac7e3df075347c0851448ce3e961d78c06169e6d48c82176366baa929abb9bf1",
+          "siblings_Owner keep": "6f3d0d31b01746f968061c8b46a5958529140f7d0d4f0796b084e09d2c3fcfd1"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "painted pair",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkJ.png": "ac7e3df075347c0851448ce3e961d78c06169e6d48c82176366baa929abb9bf1",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyJ.png": "79b1bb3579580143871ecc598dfa6be7f94bbc14e914115c7ab994c94c0a63b8"
+      }
+    },
+    "K": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_K",
+        "stage": "first",
+        "band": "REALLY_BAD",
+        "decision": "REPAIR",
+        "detail": {
+          "blocking": [
+            {
+              "code": "ALPHA_HALO",
+              "where": "D4",
+              "seen": "A pale beige fringe spreads beyond the wood and bridges several roots in the trunk PNG. Light edge remnants survive among the close cutout tips. The composite also has a second left upright inside the lower crown fork.",
+              "confidence": 0.95,
+              "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+              "fix": "Remove the beige matte around and between the root tapers. Repaint the remaining silhouette to match the repaired canopy, including the lower-left fork.",
+              "policy_severity": "blocking"
+            },
+            {
+              "code": "ALPHA_HALO",
+              "where": "D4",
+              "seen": "A broad semi-opaque beige sheet fills gaps between the top and middle foliage tiers. Similar matte wraps the root ends and leaves a pale fringe at play scale.",
+              "confidence": 0.95,
+              "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+              "fix": "Clear the material outside the leaf clusters and roots, especially between the upper tiers and at the base. Preserve the natural gaps and warm foliage edges.",
+              "policy_severity": "blocking"
+            }
+          ],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "really_bad",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_K",
+          "overall": "really_bad",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "fail"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [
+            {
+              "code": "ALPHA_HALO",
+              "where": "D4",
+              "seen": "A pale beige fringe spreads beyond the wood and bridges several roots in the trunk PNG. Light edge remnants survive among the close cutout tips. The composite also has a second left upright inside the lower crown fork.",
+              "confidence": 0.95,
+              "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+              "fix": "Remove the beige matte around and between the root tapers. Repaint the remaining silhouette to match the repaired canopy, including the lower-left fork."
+            },
+            {
+              "code": "ALPHA_HALO",
+              "where": "D4",
+              "seen": "A broad semi-opaque beige sheet fills gaps between the top and middle foliage tiers. Similar matte wraps the root ends and leaves a pale fringe at play scale.",
+              "confidence": 0.95,
+              "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+              "fix": "Clear the material outside the leaf clusters and roots, especially between the upper tiers and at the base. Preserve the natural gaps and warm foliage edges."
+            }
+          ],
+          "layers": {
+            "trunk": {
+              "verdict": "REDO",
+              "notes": "A pale beige fringe spreads beyond the wood and bridges several roots in the trunk PNG. Light edge remnants survive among the close cutout tips. The composite also has a second left upright inside the lower crown fork.",
+              "check": "NO_SCENERY",
+              "clause": "D4",
+              "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+              "fix": "Remove the beige matte around and between the root tapers. Repaint the remaining silhouette to match the repaired canopy, including the lower-left fork.",
+              "would_pass": "Individual wood tips end against clear grid on the close panel, and the composite shows one lower branch junction.",
+              "criterion_why": "A sprite can keep the painted wood and attached wool while carrying real transparency around its edges and through its gaps."
+            },
+            "canopy": {
+              "verdict": "REDO",
+              "notes": "A broad semi-opaque beige sheet fills gaps between the top and middle foliage tiers. Similar matte wraps the root ends and leaves a pale fringe at play scale.",
+              "check": "NO_SCENERY",
+              "clause": "D4",
+              "quote": "Real alpha: no backdrop, halo, ground shadow or scenery.",
+              "fix": "Clear the material outside the leaf clusters and roots, especially between the upper tiers and at the base. Preserve the natural gaps and warm foliage edges.",
+              "would_pass": "The play-scale grid is visible through the branch openings and along the naturally tapered roots.",
+              "criterion_why": "A sprite can keep the painted wood and attached wool while carrying real transparency around its edges and through its gaps."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "c5f48b9cc6ccaaa07153969242f01c207ec78a13ed663834588eceefebea9e18",
+          "scale": "e0d966e8556254d75728dc245577d9a0c1005e39b3628270de20f8ca5582b6f5",
+          "variants_1": "4a94baef2c9a03f5fce34dd6db3e188cd8e8adc65eabae8869cb89d8f54f74b4",
+          "siblings_Owner keep": "65f0597fca68deb38ca058a57150c38bcce8e6eeb79194618beae46b6f7beadf"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "repair": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_K",
+        "stage": "repair",
+        "band": "GOOD",
+        "decision": "ACCEPT",
+        "detail": {
+          "blocking": [],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "good",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_K",
+          "overall": "good",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [],
+          "layers": {
+            "trunk": {
+              "verdict": "KEEP",
+              "notes": "The beige fringe has cleared from the close roots and from the gaps between the tips. Wool tufts sit on the bark, and the paired forks follow the far junction in the overlap with a single bole contour."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "Grid shows above the lower foliage and between the top and middle shelves where the beige sheet was. The root ends are individually visible in the far layer and remain clear at play zoom."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "48a66d25c53c990a9e81d86963068c191790e2890d0a80cc95d1d24e8557d895",
+          "scale": "4dce59c4d066d10b9518b0f01a253714f7dfa040ef0d72a5128056832ea9b12e",
+          "variants_1": "a11a7bc6c82bb0d915d69f5a74be72e1fceab028f1d4163890f9a48144cfd547",
+          "siblings_Owner keep": "65f0597fca68deb38ca058a57150c38bcce8e6eeb79194618beae46b6f7beadf"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "painted pair",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkK.png": "a11a7bc6c82bb0d915d69f5a74be72e1fceab028f1d4163890f9a48144cfd547",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyK.png": "48a66d25c53c990a9e81d86963068c191790e2890d0a80cc95d1d24e8557d895"
+      }
+    },
+    "L": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_L",
+        "stage": "first",
+        "band": "REALLY_BAD",
+        "decision": "REPAIR",
+        "detail": {
+          "blocking": [
+            {
+              "code": "ANCHOR",
+              "where": "REGISTRATION",
+              "seen": "The close trunk fills most of the open inner curve on the right in the composite, leaving a second upright bole behind the canopy's sweeping main line. A bare stump also shows in the foliage and the right side carries a second set of heavy roots.",
+              "confidence": 0.95,
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Repaint the close silhouette around the canopy's strong inward curve and root envelope, with both upper tapers following the matching far boughs.",
+              "policy_severity": "blocking"
+            }
+          ],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "really_bad",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_L",
+          "overall": "really_bad",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "fail"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [
+            {
+              "code": "ANCHOR",
+              "where": "REGISTRATION",
+              "seen": "The close trunk fills most of the open inner curve on the right in the composite, leaving a second upright bole behind the canopy's sweeping main line. A bare stump also shows in the foliage and the right side carries a second set of heavy roots.",
+              "confidence": 0.95,
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Repaint the close silhouette around the canopy's strong inward curve and root envelope, with both upper tapers following the matching far boughs."
+            }
+          ],
+          "layers": {
+            "trunk": {
+              "verdict": "REDO",
+              "notes": "The close trunk fills most of the open inner curve on the right in the composite, leaving a second upright bole behind the canopy's sweeping main line. A bare stump also shows in the foliage and the right side carries a second set of heavy roots.",
+              "check": "ANCHOR",
+              "clause": "REGISTRATION",
+              "quote": "The letters A to N still aligned trunk to canopy.",
+              "fix": "Repaint the close silhouette around the canopy's strong inward curve and root envelope, with both upper tapers following the matching far boughs.",
+              "would_pass": "The same open curve remains under the lowest foliage in the composite, with one bole contour and one flared root fan at 32 px/cell.",
+              "criterion_why": "Both layers remain on the same quad at far zoom, so the root flare and major forks can and should share one silhouette."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "Drooping olive leaflets hang in discrete gold-lit tiers from a sweeping open arch. The full far PNG has clear gaps between the tiers and roots and reads as a giant beside the human."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "c9b1e852ab6b6d4e8b66da4c0a1794c76201bdb3d377f2034ec71a1fb8ca1283",
+          "scale": "00b902d98671e0e25892f8e6707cdb1c6dbf716868e4a16c4a08e0a76c3bb454",
+          "variants_1": "926f70e63845e03e287c35b4b82b7f2723c81fcb70c939a2f3ab7fed34b14df4",
+          "siblings_Owner keep": "b0004073e85854e6a901a647cc86ad3f4d350b4169578199ecbc1c89dfae345c"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "repair": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_L",
+        "stage": "repair",
+        "band": "GOOD",
+        "decision": "ACCEPT",
+        "detail": {
+          "blocking": [],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "good",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_L",
+          "overall": "good",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [],
+          "layers": {
+            "trunk": {
+              "verdict": "KEEP",
+              "notes": "In the 32 px/cell overlap the close forks follow the sweeping boughs. The inner arch stays open and the flares meet in one root fan. At 128 px/cell the roots retain individual tips and the pale felt and amber resin sit on the bark."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "The hanging olive-gold leaflets form distinct tiers and the wide arch shows clear grid below them. The deep curved bole and broad root fan read as a giant beside the human."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "12675461bd21562279c1993d497d224ac5c23a285edf87aab16abf9451694bc7",
+          "scale": "3e71c46c52cc7ce01f1235ec4aa7d70896cccb65660372a119aedf2c8160c1a7",
+          "variants_1": "e94cc26b833c7f6ce16ab175c9c6f2232891b551a01c2ea84e6fcd6e72b00358",
+          "siblings_Owner keep": "b0004073e85854e6a901a647cc86ad3f4d350b4169578199ecbc1c89dfae345c"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "painted pair",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkL.png": "e94cc26b833c7f6ce16ab175c9c6f2232891b551a01c2ea84e6fcd6e72b00358",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyL.png": "12675461bd21562279c1993d497d224ac5c23a285edf87aab16abf9451694bc7"
+      }
+    },
+    "M": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_M",
+        "stage": "first",
+        "band": "GOOD",
+        "decision": "ACCEPT",
+        "detail": {
+          "blocking": [],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "good",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_M",
+          "overall": "good",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [],
+          "layers": {
+            "trunk": {
+              "verdict": "KEEP",
+              "notes": "Crossing furrows, a long pale rub stripe, and small resin-bound tufts remain legible close up. Both upper arms sit in the crown junction, and the root fan keeps one contour at play scale."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "Two broad rightward foliage tiers and a smaller left shelf frame the heavy pale-fronted bole. At play scale the layers preserve the canopy spaces and the same root base."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "fd4dad836421145f221e2a527d686c2c395e88cdc7f1bfd3a9fc828f3c29b0b5",
+          "scale": "d87632b47baaaca0c7210eb1a79afe4f620c04a447f4a5600ebe3c5c5f75da86",
+          "variants_1": "cc9f9c2ce2201f4308c7511985639399372ee77a9b2953d6061a8fb37e3901a9",
+          "siblings_Owner keep": "4a9c503c15ad25d566ee3eb289a6157d790c726b6ecd311565c08e6eb2013dd0"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "painted pair",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkM.png": "cc9f9c2ce2201f4308c7511985639399372ee77a9b2953d6061a8fb37e3901a9",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyM.png": "fd4dad836421145f221e2a527d686c2c395e88cdc7f1bfd3a9fc828f3c29b0b5"
+      }
+    },
+    "N": {
+      "first": {
+        "judge_model": "Codex (GPT-6)",
+        "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb",
+        "subject": "RM_SweetlineTree__layers_N",
+        "stage": "first",
+        "band": "GOOD",
+        "decision": "ACCEPT",
+        "detail": {
+          "blocking": [],
+          "polish": [],
+          "gross": [],
+          "incomplete": [],
+          "model_overall": "good",
+          "severity_disagreements": []
+        },
+        "reply": {
+          "schema": "rm-art-eval/opus@v1",
+          "subject": "RM_SweetlineTree__layers_N",
+          "overall": "good",
+          "checklist": {
+            "SIGNATURE": {
+              "status": "ok"
+            },
+            "READS_KIND": {
+              "status": "ok"
+            },
+            "NATURAL": {
+              "status": "ok"
+            },
+            "ANCHOR": {
+              "status": "ok"
+            },
+            "NO_SCENERY": {
+              "status": "ok"
+            },
+            "STYLE": {
+              "status": "ok"
+            },
+            "OURS": {
+              "status": "ok"
+            },
+            "FILLS": {
+              "status": "ok"
+            },
+            "SIBLINGS": {
+              "status": "ok"
+            },
+            "OWNER_NOTES": {
+              "status": "ok"
+            },
+            "SCALE": {
+              "status": "ok"
+            },
+            "LEGIBLE": {
+              "status": "ok"
+            }
+          },
+          "findings": [],
+          "layers": {
+            "trunk": {
+              "verdict": "KEEP",
+              "notes": "Twisted flared roots, a light S-shaped rub mark and little wool tufts follow the bark. The small fork exposure in the composite reads as one attached branch and shares the main bole contour."
+            },
+            "canopy": {
+              "verdict": "KEEP",
+              "notes": "A left-high, layered olive-gold crown rolls across three distinct levels. The pale trunk trace and the exposed roots stay clear in the combined play-scale panel."
+            }
+          }
+        },
+        "source_sha256": {
+          "single": "00bf687f0260b6130cddfbbd278c1ae14529ae19f3874d3d4febc3dd70acea36",
+          "scale": "2e07f1a1e6909fc19473351ef7b6e0b61d274699f21a46523e4b20b91ecf536d",
+          "variants_1": "db9aacab7dbdf595f2cca33c00d0e2ad93c895d31529a0dfad871f9d4e3965ad",
+          "siblings_Owner keep": "1b7d6a763605ddee1ee6e85485b4b848aaf158173e02d33107fc4f574687a055"
+        },
+        "prompt_versions": {
+          "preamble": {
+            "tag": "preamble@v4",
+            "sha": "8152460bf403"
+          },
+          "opus_first_pass": {
+            "tag": "opus_first_pass@v3",
+            "sha": "d22c4731f175"
+          },
+          "gpt_targeted_second_look": {
+            "tag": "gpt_targeted_second_look@v2",
+            "sha": "4640d0366117"
+          },
+          "regen_prompt_edit": {
+            "tag": "regen_prompt_edit@v2",
+            "sha": "209449ec62fc"
+          },
+          "departures_brief": {
+            "tag": "departures_brief@v3",
+            "sha": "50b4722465fb"
+          },
+          "template": {
+            "tag": "plant@v3",
+            "sha": "d69b4b6246b6"
+          },
+          "severity": {
+            "tag": "severity@v6",
+            "sha": "6f57c598324b"
+          }
+        }
+      },
+      "installed": "painted pair",
+      "live_textures": {
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkN.png": "db9aacab7dbdf595f2cca33c00d0e2ad93c895d31529a0dfad871f9d4e3965ad",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyN.png": "00bf687f0260b6130cddfbbd278c1ae14529ae19f3874d3d4febc3dd70acea36"
+      }
+    }
+  }
+}
