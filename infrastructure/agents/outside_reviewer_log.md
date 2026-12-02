@@ -1525,3 +1525,9 @@ Outcome: CLEAN
 - what: Promise reassert-keeps-the-lease broke in JawaBenchCalm.cs. Calling calm(60) then reassert(30) left AW.Wild unrenewed because AW.Wild.By differed from the reassert caller tag. Restore also checked Lease.By and leaked a spawner block restored by reassert. Tracked _wildBy, added a release check in UnitsCalmLifecycle.cs, and flagged JawaBenchCalm.cs. All six other files were clean; selftest_calm_core 10/10, calm_profile 11/11, awareness 197/197, wrapup, batch, and static_game_state 168/168 PASS.
 - landed: branch outside-review/RIMMANDRAKE_READ_FIX_205732FCB3_WITH_FRESH_EYES
 - machine: Archmagi (WSL); nothing
+
+
+## RIMMANDRAKE_RUN_GEMINI_REVIEWER_ON_ARCHMAGI_BY_TIMER_NOT_BY_HAND   2026-12-01 18:46 PST
+- result: HANDED BACK
+- why: asks for a systemd unit
+- machine: MT-515497

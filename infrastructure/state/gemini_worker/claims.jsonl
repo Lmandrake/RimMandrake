@@ -1,0 +1,2 @@
+{"claim_id": "gw-44da17261505", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_RUN_GEMINI_REVIEWER_ON_ARCHMAGI_BY_TIMER_NOT_BY_HAND", "time": "2026-12-02T02:46:46Z"}
+{"claim_id": "gw-44da17261505", "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "asks for a systemd unit", "sha": null, "ticket": "RIMMANDRAKE_RUN_GEMINI_REVIEWER_ON_ARCHMAGI_BY_TIMER_NOT_BY_HAND", "time": "2026-12-02T02:46:46Z"}
