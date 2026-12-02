@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""selftest_gemini_worker_whole_jobs.py - Offline acceptance tests for whole jobs & unmarked checked tickets.
+
+Item: RIMMANDRAKE_WIDEN_GEMINI_WORKER_TO_WHOLE_JOBS_AND_UNMARKED_CHECKED_TICKETS
+Page: design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md
+Code: src/RimMandrake/rimflow/gemini_worker.py
+
+Tests with a fake session runner and a local bare git origin:
+- a committed job folder (`infrastructure/agents/gemini_worker/jobs/<name>/`) is claimed once, run in an
+  isolated checkout in one fresh print session, appends `progress.md`, writes `DONE.md` + `receipt.json`,
+  and lands them on main (with no outcome check needed and no ledger file written);
+- with no marked work and no whole job waiting, an unmarked offered ticket with an outcome check is taken
+  (oldest first), while a ticket of a held mod, a ticket of one mod, or a ticket naming a hands_off.txt
+  file is NOT taken;
+- a whole job asking for a running RimWorld (or Windows C# compiler / systemd unit / Archmagi-only state)
+  is refused with its reason and starts no session;
+- the work router (`gemini_lane.desktop_room`, `whole_jobs.place`, `gemini_lane.desktop_read`) can pick
+  Work Desktop for a whole job of provider `gemini` and read its finished receipt.
+"""
+import atexit
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+UTILS = os.path.join(REPO, "src", "RimMandrake", "Utils")
+for _p in (HERE, UTILS):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import gemini_lane as GL  # noqa: E402
+import gemini_worker as GW  # noqa: E402
+import whole_jobs as WJ  # noqa: E402
+
+TMP = tempfile.mkdtemp(prefix="st_gemini_worker_whole_")
+atexit.register(shutil.rmtree, TMP, True)
+
+NOW = 1796226000.0  # 2026-12-02 07:40 PST
+
+
+def _ev_file(tid, title="Offline pipeline cleanup", provider=None, needs="offline",
+             effect="path-has:docs/unmarked.txt::DONE", home=None, ts="2026-12-01T18:00:00Z"):
+    ev = {
+        "event": "file",
+        "id": tid,
+        "title": title,
+        "kind": "task",
+        "target": "v1",
+        "for": "BUILD",
+        "seat": "OWNER",
+        "ts": ts,
+    }
+    if provider is not None:
+        ev["provider"] = provider
+    if needs is not None:
+        ev["needs"] = needs
+    if effect is not None:
+        ev["effect"] = effect
+    if home is not None:
+        ev["home"] = home
+    return ev
+
+
+def _git(cwd, *args):
+    r = subprocess.run(["git", *args], cwd=str(cwd), capture_output=True, text=True, check=False)
+    if r.returncode != 0:
+        raise RuntimeError("git %s failed (%d): %s" % (" ".join(args), r.returncode, (r.stderr or r.stdout).strip()))
+    return r.stdout
+
+
+def _make_git_fixture(name, hands_off_text="# empty\n", held_mods=()):
+    base = Path(TMP) / name
+    upstream = base / "origin.git"
+    coord = base / "coord"
+    state = base / "state"
+    base.mkdir(parents=True, exist_ok=True)
+    _git(base, "init", "--bare", "-b", "main", str(upstream))
+    coord.mkdir(parents=True, exist_ok=True)
+    _git(coord, "init", "-b", "main")
+    _git(coord, "config", "user.name", "Fixture")
+    _git(coord, "config", "user.email", "fixture@example.invalid")
+    _git(coord, "remote", "add", "origin", str(upstream))
+
+    (coord / "infrastructure" / "agents" / "gemini_worker" / "jobs").mkdir(parents=True, exist_ok=True)
+    (coord / "infrastructure" / "state" / "gemini_worker").mkdir(parents=True, exist_ok=True)
+    (coord / "infrastructure" / "state" / "items").mkdir(parents=True, exist_ok=True)
+    (coord / "src" / "RimMandrake" / "rimflow").mkdir(parents=True, exist_ok=True)
+
+    (coord / GW.HANDS_OFF_REL).write_text(hands_off_text, encoding="utf-8")
+    (coord / GW.CLAIMS_REL).write_text("", encoding="utf-8")
+    (coord / GW.LOG_REL).write_text("# Outside Reviewer Log\n", encoding="utf-8")
+    (coord / GW.STATUS_REL).write_text("# Status\n", encoding="utf-8")
+    holds = [{"mod": m, "said": "owner hold"} for m in held_mods]
+    (coord / GW.HELD_MODS_REL).write_text(json.dumps({"holds": holds}) + "\n", encoding="utf-8")
+
+    _git(coord, "add", "--all")
+    _git(coord, "commit", "-m", "fixture base")
+    _git(coord, "push", "-u", "origin", "main")
+    return upstream, coord, state
+
+
+def _sync_and_publish():
+    def sync_repo(repo_path):
+        _git(repo_path, "fetch", "--quiet", "origin", "main")
+        _git(repo_path, "reset", "--keep", "origin/main")
+        return True, "SYNCED"
+
+    def publish_repo(repo_path, message, paths):
+        _git(repo_path, "add", "--all", "--", *paths)
+        r_diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(repo_path))
+        if r_diff.returncode == 0:
+            sha = _git(repo_path, "rev-parse", "HEAD").strip()
+            return True, "PUBLISHED " + sha, sha
+        _git(repo_path, "commit", "-m", message, "--", *paths)
+        r_push = subprocess.run(["git", "push", "origin", "HEAD:main"],
+                                cwd=str(repo_path), capture_output=True, text=True)
+        if r_push.returncode != 0:
+            _git(repo_path, "reset", "--soft", "HEAD~1")
+            _git(repo_path, "reset", "-q", "HEAD", "--", *paths)
+            return False, "non-fast-forward: " + (r_push.stderr or r_push.stdout), None
+        sha = _git(repo_path, "rev-parse", "HEAD").strip()
+        return True, "PUBLISHED " + sha, sha
+
+    return sync_repo, publish_repo
+
+
+def t_whole_job_folder_is_claimed_once_run_and_lands_done_md():
+    upstream, coord, state = _make_git_fixture("whole_job_ok")
+    sync_repo, publish_repo = _sync_and_publish()
+
+    job_name = "RIMMANDRAKE_WHOLE_SAMPLE-abc123"
+    job_rel = GW.JOBS_REL + "/" + job_name
+    job_dir = coord / job_rel
+    job_dir.mkdir(parents=True, exist_ok=True)
+    (job_dir / "item.txt").write_text("RIMMANDRAKE_WHOLE_SAMPLE\n", encoding="utf-8")
+    (job_dir / "prompt.md").write_text(
+        "Audit pipeline notes in {clone} and write result into {job}/DONE.md.\n",
+        encoding="utf-8",
+    )
+    publish_repo(coord, "Conductor commits whole job", [job_rel + "/item.txt", job_rel + "/prompt.md"])
+
+    sessions = []
+
+    def fake_session(prompt, model, cwd, session_dir, timeout=None):
+        sessions.append((prompt, os.path.realpath(cwd)))
+        assert "{clone}" not in prompt and "{job}" not in prompt, prompt
+        out_job = Path(cwd) / job_rel
+        (out_job / "progress.md").write_text("- audited pipeline notes\n", encoding="utf-8")
+        (out_job / "DONE.md").write_text("# Done\nAll notes audited.\n", encoding="utf-8")
+        (Path(cwd) / "docs").mkdir(exist_ok=True)
+        (Path(cwd) / "docs" / "audit_note.md").write_text("audited\n", encoding="utf-8")
+        return {"rc": 0, "answer": "Finished whole job"}
+
+    res = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=2,
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: [],
+        slot_publisher=publish_repo,
+        session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        modset_reader=lambda: {"FlowWorks", "GimmeSomeSlack"},
+    )
+    assert res["action"] == "slots_done", res
+    assert len(sessions) == 1, sessions
+    assert sessions[0][1] != os.path.realpath(coord), "whole job must run in isolated checkout"
+
+    # Verify DONE.md, progress.md, receipt.json, and audit_note.md landed on origin/main
+    sync_repo(coord)
+    assert (coord / job_rel / "DONE.md").is_file()
+    assert "All notes audited." in (coord / job_rel / "DONE.md").read_text(encoding="utf-8")
+    assert (coord / job_rel / "progress.md").is_file()
+    receipt = json.loads((coord / job_rel / "receipt.json").read_text(encoding="utf-8"))
+    assert receipt["attempt"] == job_name and receipt["state"] == "done", receipt
+    assert (coord / "docs" / "audit_note.md").is_file()
+    assert not (coord / "infrastructure" / "state" / "ledger").exists()
+
+    claims = GW.read_claims(str(coord / GW.CLAIMS_REL))
+    takes = [r for r in claims if r.get("event") == "take"]
+    assert len(takes) == 1 and takes[0]["ticket"] == GW.whole_job_claim_key(job_name), takes
+
+    # Second pass must NOT re-claim or re-run the completed whole job
+    res2 = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=2,
+        now_fn=lambda: NOW + 60,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: [],
+        slot_publisher=publish_repo,
+        session_runner=fake_session,
+        modset_reader=lambda: {"FlowWorks", "GimmeSomeSlack"},
+    )
+    assert res2["action"] == "idle", res2
+    assert len(sessions) == 1, "completed whole job must never run twice"
+
+
+def t_unmarked_checked_ticket_is_taken_when_idle_and_held_mod_is_refused():
+    hands_off = "src/RimMandrake/rimflow/held_by_other.py\n"
+    upstream, coord, state = _make_git_fixture(
+        "unmarked_checked", hands_off_text=hands_off, held_mods=("FlowWorks",),
+    )
+    sync_repo, publish_repo = _sync_and_publish()
+
+    events = [
+        # Held mod ticket (no provider mark, has check) -> MUST NOT BE TAKEN
+        _ev_file("RM_HELD_MOD", title="Fix FlowWorks pipe pressure in src/RimMandrake/FlowWorks/pipe.py",
+                 provider=None, effect="path-has:docs/held.txt::NO", ts="2026-12-01T10:00:00Z"),
+        # Single non-held mod ticket -> MUST NOT BE TAKEN (belongs to mod's maturation pipeline)
+        _ev_file("RM_ONE_MOD", title="Fix src/RimMandrake/GimmeSomeSlack/wire.py",
+                 provider=None, effect="path-has:docs/onemod.txt::NO", ts="2026-12-01T11:00:00Z"),
+        # Names a hands_off.txt file -> MUST NOT BE TAKEN
+        _ev_file("RM_HANDS_OFF", title="Refactor src/RimMandrake/rimflow/held_by_other.py",
+                 provider=None, effect="path-has:docs/ho.txt::NO", ts="2026-12-01T12:00:00Z"),
+        # Unmarked with NO outcome check -> MUST NOT BE TAKEN
+        _ev_file("RM_NO_CHECK", title="Pipeline docs polish", provider=None, effect=None,
+                 ts="2026-12-01T13:00:00Z"),
+        # Marked for codex -> MUST NOT BE TAKEN
+        _ev_file("RM_FOR_CODEX", title="Pipeline check for codex", provider="codex",
+                 effect="path-has:docs/codex.txt::NO", ts="2026-12-01T14:00:00Z"),
+        # Two valid unmarked checked pipeline tickets -> OLDEST FIRST taken!
+        _ev_file("RM_UNMARKED_NEW", title="Newer pipeline doc docs/new.txt",
+                 provider=None, effect="path-has:docs/new.txt::NEW_OK", ts="2026-12-01T16:00:00Z"),
+        _ev_file("RM_UNMARKED_OLD", title="Older pipeline doc docs/old.txt",
+                 provider=None, effect="path-has:docs/old.txt::OLD_OK", ts="2026-12-01T15:00:00Z"),
+    ]
+
+    # Pure selector check: oldest valid unmarked ticket comes first; invalid ones excluded
+    sel = GW.select_unmarked_checked_tickets(
+        events, claims_records=[], hands_off_globs=["src/RimMandrake/rimflow/held_by_other.py"],
+        held_mods=["FlowWorks"], modset={"FlowWorks", "GimmeSomeSlack"}, now=NOW,
+    )
+    elig_ids = [it.id for it in sel["eligible"]]
+    assert elig_ids == ["RM_UNMARKED_OLD", "RM_UNMARKED_NEW"], elig_ids
+
+    ran = []
+
+    def fake_session(prompt, model, cwd, session_dir, timeout=None):
+        tid = "RM_UNMARKED_OLD" if "RM_UNMARKED_OLD" in prompt else "RM_UNMARKED_NEW"
+        ran.append(tid)
+        rel = "docs/old.txt" if tid == "RM_UNMARKED_OLD" else "docs/new.txt"
+        val = "OLD_OK" if tid == "RM_UNMARKED_OLD" else "NEW_OK"
+        p = Path(cwd) / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(val + "\n", encoding="utf-8")
+        return {"rc": 0, "answer": "done"}
+
+    # Run with 1 slot via run_slots_pass(slots=1) to verify oldest-first ordering end-to-end
+    res = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=1,
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: events,
+        slot_publisher=publish_repo,
+        session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        modset_reader=lambda: {"FlowWorks", "GimmeSomeSlack"},
+    )
+    assert res["action"] == "slots_done", res
+    assert ran == ["RM_UNMARKED_OLD", "RM_UNMARKED_NEW"], ran
+    sync_repo(coord)
+    assert (coord / "docs" / "old.txt").is_file()
+    assert (coord / "docs" / "new.txt").is_file()
+    assert not (coord / "docs" / "held.txt").exists()
+
+
+def t_whole_job_asking_for_live_game_is_refused_with_reason():
+    upstream, coord, state = _make_git_fixture("whole_job_refused")
+    sync_repo, publish_repo = _sync_and_publish()
+
+    job_name = "RIMMANDRAKE_LIVE_PROOF-xyz999"
+    job_rel = GW.JOBS_REL + "/" + job_name
+    job_dir = coord / job_rel
+    job_dir.mkdir(parents=True, exist_ok=True)
+    (job_dir / "item.txt").write_text("RIMMANDRAKE_LIVE_PROOF\n", encoding="utf-8")
+    (job_dir / "prompt.md").write_text(
+        "Start a running RimWorld (RimWorldWin64) and run a live game RimBridge proof on ArchBig.\n",
+        encoding="utf-8",
+    )
+    publish_repo(coord, "Conductor commits live-game whole job", [job_rel + "/item.txt", job_rel + "/prompt.md"])
+
+    sessions_started = []
+
+    def fail_if_called(*args, **kwargs):
+        sessions_started.append(args)
+        raise AssertionError("refused whole job must never start an agy session")
+
+    res = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=2,
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: [],
+        slot_publisher=publish_repo,
+        session_runner=fail_if_called,
+        modset_reader=lambda: {"FlowWorks"},
+    )
+    assert res["action"] == "handed_back", res
+    assert "live game" in res["reason"].lower() or "rimworld" in res["reason"].lower(), res
+    assert not sessions_started
+
+    sync_repo(coord)
+    receipt = json.loads((coord / job_rel / "receipt.json").read_text(encoding="utf-8"))
+    assert receipt["attempt"] == job_name and receipt["state"] == "void", receipt
+    assert "live game" in (receipt.get("why") or "").lower() or "rimworld" in (receipt.get("why") or "").lower(), receipt
+    claims = GW.read_claims(str(coord / GW.CLAIMS_REL))
+    assert any(r.get("outcome") == "handed_back" and job_name in r.get("ticket", "") for r in claims), claims
+    log_text = (coord / GW.LOG_REL).read_text(encoding="utf-8")
+    assert job_name in log_text and "HANDED BACK" in log_text, log_text
+
+    # Also verify pure refusal checks for Windows C# compiler, systemd unit, and Archmagi-only state
+    for prompt_text, expected in (
+        ("Compile with dotnet.exe using the C# compiler on Windows.", "windows"),
+        ("Install and enable rm-foo.service systemd timer unit.", "systemd"),
+        ("Read /mnt/d/ClaudeWork/rimmandrake/control.db directly on Archmagi.", "archmagi"),
+    ):
+        why = GW.whole_job_refusal_reason("job-x", "RM_X", prompt_text)
+        assert why is not None and (expected in why.lower() or "control store" in why.lower()), (prompt_text, why)
+
+
+def t_work_router_can_route_whole_gemini_job_to_work_desktop():
+    upstream, coord, state = _make_git_fixture("router_desktop")
+    # Write fresh whole_job_room.json via gemini_worker helper
+    GW.write_whole_job_room(str(coord), now=NOW, ready=True, load=1.2, cores=16)
+
+    # gemini_lane.desktop_room must read it as ready with valid load & cores
+    room = GL.desktop_room(str(coord), now=NOW + 10)
+    assert room.get("why") is None and room["load"] == 1.2 and room["cores"] == 16, room
+
+    # whole_jobs.place must be able to pick Work Desktop for a gemini offline pipeline item
+    def fake_room(host, provider):
+        if host == GL.WORK_DESKTOP:
+            return room
+        return {"why": "busy"}
+
+    cfg = {"machine_load_per_core": 1.0, "archmagi_only_homes": {}}
+    item = {"home": "pipeline:rimflow", "mod_work": {"mod": None, "names": []}}
+    with patch.object(WJ.LD, "switch_refuses", return_value=None):
+        host, why = WJ.place(cfg, item, "gemini", room=fake_room)
+        assert host == GL.WORK_DESKTOP, (host, why)
+
+        # And when preferred="Work Desktop", place picks Work Desktop directly
+        host2, why2 = WJ.place(cfg, item, "gemini", preferred=GL.WORK_DESKTOP, room=fake_room)
+        assert host2 == GL.WORK_DESKTOP, (host2, why2)
+
+        # And for a mod item, Work Desktop is refused by place()
+        mod_item = {"home": "mod:FlowWorks", "mod_work": {"mod": "FlowWorks", "names": ["FlowWorks"]}}
+        host3, why3 = WJ.place(cfg, mod_item, "gemini", preferred=GL.WORK_DESKTOP, room=fake_room)
+        assert host3 is None and "pipeline" in why3.lower(), (host3, why3)
+
+
+def main():
+    tests = (
+        t_whole_job_folder_is_claimed_once_run_and_lands_done_md,
+        t_unmarked_checked_ticket_is_taken_when_idle_and_held_mod_is_refused,
+        t_whole_job_asking_for_live_game_is_refused_with_reason,
+        t_work_router_can_route_whole_gemini_job_to_work_desktop,
+    )
+    bad = 0
+    for fn in tests:
+        try:
+            fn()
+            print("PASS %s" % fn.__name__)
+        except Exception as exc:  # noqa: BLE001
+            bad += 1
+            print("FAIL %s: %s: %s" % (fn.__name__, type(exc).__name__, exc))
+    print("%d of %d pass" % (len(tests) - bad, len(tests)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

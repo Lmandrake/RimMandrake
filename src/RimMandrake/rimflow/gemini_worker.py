@@ -27,6 +27,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -53,6 +54,8 @@ CLAIMS_REL = "infrastructure/state/gemini_worker/claims.jsonl"
 HANDS_OFF_REL = "infrastructure/agents/gemini_worker/hands_off.txt"
 STOP_REL = "infrastructure/agents/gemini_worker/STOP"
 STATUS_REL = "infrastructure/agents/gemini_worker/STATUS.md"
+JOBS_REL = "infrastructure/agents/gemini_worker/jobs"
+ROOM_REL = "infrastructure/agents/gemini_worker/whole_job_room.json"
 LOG_REL = "infrastructure/agents/outside_reviewer_log.md"
 HELD_MODS_REL = "src/RimMandrake/rimflow/mod_owner_hold.json"
 ITEMS_REL = "infrastructure/state/items"
@@ -64,6 +67,9 @@ LEDGER_PREFIX = "infrastructure/state/ledger/"
 
 IDLE_POLL_S = 300  # 5 minutes between idle passes (not a failure limit; see boundary.md §LIMITS)
 STALL_STREAK_COUNT = 2
+# Concurrent worker slots (guards memory exhaustion: 128 GiB RAM on MT-515497, Archmagi worst-case 8 GiB/session,
+# Work Desktop measured 284 MiB cold / 1.25 GiB active -> 4 slots <= 32 GiB worst case; see boundary.md §LIMITS).
+DEFAULT_SLOTS = 4
 
 # Hang guard for one worker agy session (matches job_clone_return.WHOLE_JOB_HANG_S).
 # budget: danger=a wedged agy session holds the worker with no end; evidence=bridge review ran 2 h 8 min (2026-12-01); longest=7680s (2026-12-01)
@@ -74,15 +80,17 @@ CODE_SUFFIXES = (".py", ".cs", ".xml", ".sh", ".js", ".ts", ".ps1")
 # Part 3 refusal patterns over ticket title + item prose + outcome check.
 SCOPE_REFUSALS = (
     ("asks for a live game",
-     re.compile(r"\b(?:live\s+game|in[- ]game\s+(?:visit|run|test|proof)|RimWorldWin64|RimBridge|ArchBig|ArchSmall|Steve1|Steve2|bridge\s+live)\b", re.I)),
+     re.compile(r"\b(?:live\s+game|running\s+RimWorld|in[- ]game\s+(?:visit|run|test|proof)|RimWorldWin64|RimBridge|ArchBig|ArchSmall|Steve1|Steve2|bridge\s+live)\b", re.I)),
     ("asks for a deploy",
      re.compile(r"\b(?:deploy_custom_mods|deploy\s+(?:to|the|mod|companion)|deployed\s+mod|sync_test_mods)\b", re.I)),
     ("asks for a Windows build",
-     re.compile(r"\b(?:Windows\s+build|dotnet\.exe|python\.exe|winbuild|msbuild\.exe)\b|(?<![A-Za-z])C:\\", re.I)),
+     re.compile(r"\b(?:Windows\s+build|dotnet\.exe|python\.exe|winbuild|msbuild\.exe|C#\s+compiler\s+of\s+the\s+Windows)\b|(?<![A-Za-z])C:\\", re.I)),
     ("asks for a systemd unit",
      re.compile(r"\b(?:systemd|systemctl|journalctl|timer\s+unit|unit\s+that\s+a\s+timer)\b|\.(?:service|timer)\b", re.I)),
     ("asks for the control store",
      re.compile(r"\b(?:control\s+store|control\.db)\b|\./pipe\s+(?:off|on)\b", re.I)),
+    ("asks for Archmagi-only state",
+     re.compile(r"(?:/mnt/[a-z]/ClaudeWork|/home/mandrake/rm/|lives\s+only\s+on\s+Archmagi)", re.I)),
     ("asks for the account plan",
      re.compile(r"\b(?:account\s+plan|account_plan|genai-switch)\b", re.I)),
     ("asks for an art install",
@@ -414,6 +422,99 @@ def _text_paths(text):
     return [p.rstrip(".,;:)") for p in raw if p.rstrip(".,;:)")]
 
 
+_BARE_FILE_RX = re.compile(r"\b([A-Za-z0-9_.-]+\.(?:py|cs|xml|md|json|sh|ps1|js|ts|txt|tmpl))\b")
+_GENERIC_DOC_NAMES = frozenset({
+    "CLAUDE.md", "outside_reviewer.md", "outside_reviewer_log.md", "hands_off.txt",
+    "claims.jsonl", "STATUS.md", "mod_owner_hold.json", "boundary.md", "plan.md",
+    "report.md", "README.md", "DONE.md", "progress.md", "prompt.md", "item.txt",
+    "request.json", "receipt.json", "code_review.md", "SKILL.md",
+})
+
+
+def resolve_slots(slots=None, env=None):
+    """Resolve concurrent slot count from explicit arg, GEMINI_WORKER_SLOTS env, or DEFAULT_SLOTS."""
+    if slots is not None:
+        n = int(slots)
+    else:
+        e = os.environ if env is None else env
+        raw = (e.get("GEMINI_WORKER_SLOTS") or "").strip()
+        if not raw:
+            n = DEFAULT_SLOTS
+        elif raw.isdigit():
+            n = int(raw)
+        else:
+            raise ValueError("GEMINI_WORKER_SLOTS must be a positive integer, got %r" % raw)
+    if n < 1:
+        raise ValueError("slot count must be >= 1, got %d" % n)
+    return n
+
+
+def hands_off_files_for_ticket(lines, ticket_id):
+    """Extract path/glob entries from hands_off.txt blocks whose header specifically names `ticket_id`."""
+    if not lines or not ticket_id:
+        return []
+    out = []
+    header = []
+    in_paths = False
+    for raw in lines:
+        s = raw.strip()
+        if not s:
+            header = []
+            in_paths = False
+            continue
+        if s.startswith("#"):
+            if in_paths:
+                header = [s]
+                in_paths = False
+            else:
+                header.append(s)
+            continue
+        in_paths = True
+        if ticket_id in _TICKET_ID_RX.findall("\n".join(header)):
+            out.append(_strip_dot_slash(s))
+    return sorted(set(out))
+
+
+def ticket_named_files(item, prose="", hands_off_lines=()):
+    """Return sorted normalized file paths/names referenced by a ticket or its hands_off.txt block."""
+    combined = "\n".join(filter(None, [
+        getattr(item, "title", ""),
+        prose or "",
+        getattr(item, "effect", None) or "",
+    ]))
+    found = set()
+    for p in _text_paths(combined):
+        found.add(_strip_dot_slash(p))
+    for m in _BARE_FILE_RX.findall(combined):
+        if m not in _GENERIC_DOC_NAMES and not any(os.path.basename(p) == m for p in found):
+            found.add(m)
+    for p in hands_off_files_for_ticket(hands_off_lines, getattr(item, "id", None)):
+        found.add(_strip_dot_slash(p))
+    return sorted(found)
+
+
+def _file_tokens_match(a, b):
+    na, nb = _strip_dot_slash(a), _strip_dot_slash(b)
+    if na == nb:
+        return True
+    if fnmatch.fnmatch(na, nb) or fnmatch.fnmatch(nb, na):
+        return True
+    if "/" not in na or "/" not in nb:
+        return os.path.basename(na) == os.path.basename(nb)
+    return False
+
+
+def tickets_conflict_on_files(files_a, files_b):
+    """True iff two tickets name overlapping files (exact path, glob, or bare filename match)."""
+    if not files_a or not files_b:
+        return False
+    for a in files_a:
+        for b in files_b:
+            if _file_tokens_match(a, b):
+                return True
+    return False
+
+
 def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_files=()):
     """Pure refusal check for a marked ticket. Returns one-line reason string or None."""
     effect = (getattr(item, "effect", None) or "").strip()
@@ -513,6 +614,291 @@ def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=
     return {"eligible": eligible, "hand_backs": hand_backs, "skipped": skipped}
 
 
+def _ticket_filed_ts(events):
+    """Map ticket_id -> earliest filing epoch timestamp from raw ledger events."""
+    filed = {}
+    for ev in events:
+        if ev.get("event") not in ("file", "spawn"):
+            continue
+        tid = ev.get("id") or ev.get("name")
+        if not tid:
+            continue
+        ts = parse_iso(ev.get("ts"))
+        if ts is not None and (tid not in filed or ts < filed[tid]):
+            filed[tid] = ts
+    return filed
+
+
+_NON_MOD_DIRS = frozenset({"Utils", "rimflow", "RimBridge", "Common", "__pycache__"})
+
+
+def _default_modset(repo=REPO):
+    """Discover mod folder names directly from the repo tree (no live control.db/control_snapshot dependency)."""
+    found = set()
+    for tier in ("RimMandrake", "RimStarWars", "RimUtinni"):
+        tdir = os.path.join(repo, "src", tier)
+        if os.path.isdir(tdir):
+            for name in os.listdir(tdir):
+                if name.startswith((".", "_")) or name in _NON_MOD_DIRS:
+                    continue
+                if os.path.isdir(os.path.join(tdir, name)):
+                    found.add(name)
+    cdir = os.path.join(repo, "design", "concepts")
+    if os.path.isdir(cdir):
+        for name in os.listdir(cdir):
+            if name.startswith((".", "_")):
+                continue
+            if os.path.isdir(os.path.join(cdir, name)):
+                found.add(name)
+    return found
+
+
+def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), held_mods=(),
+                                    modset=None, now=None, prose_reader=None):
+    """Select offered list tickets with an outcome check and NO provider mark, oldest first.
+
+    Excludes tickets that are one mod's work (mod_work.of), tickets of a held mod, tickets
+    that name any hands_off.txt path, parked tickets, and tickets refused for Work Desktop.
+    """
+    import mod_work as MW
+
+    now = time.time() if now is None else float(now)
+    world = replay_events(events)
+    cstate = replay_claims(claims_records)
+    filed_ts = _ticket_filed_ts(events)
+    mods = set(modset) if modset is not None else _default_modset()
+    held_lower = {m.lower() for m in held_mods if m}
+
+    eligible = []
+    skipped = []
+    ordered = sorted(
+        world.items.values(),
+        key=lambda it: (filed_ts.get(it.id, float("inf")), getattr(it, "created_index", 0), it.id),
+    )
+    for it in ordered:
+        if it.state not in rim_model.OPEN_STATES:
+            continue
+        if (getattr(it, "provider", None) or "").strip():
+            continue
+        if not (getattr(it, "effect", None) or "").strip():
+            continue
+        if it.id in cstate["publish_failed"]:
+            skipped.append((it, "publish_failed waiting for Conductor"))
+            continue
+        park = SC.check(world.items, it, now, starter="gemini")
+        if park is not None:
+            skipped.append((it, "parked (%s): %s" % (park.kind, park.why)))
+            continue
+        if it.id in cstate["active"]:
+            skipped.append((it, "already claimed"))
+            continue
+        hb_ts = cstate["last_hand_back_ts"].get(it.id)
+        if hb_ts is not None:
+            ev_ts = latest_ticket_event_ts(events, it.id)
+            if ev_ts is None or ev_ts <= hb_ts:
+                skipped.append((it, "already handed back"))
+                continue
+        landed_ts = cstate["last_landed_ts"].get(it.id)
+        if landed_ts is not None:
+            ev_ts = latest_ticket_event_ts(events, it.id)
+            if ev_ts is None or ev_ts <= landed_ts:
+                skipped.append((it, "already landed"))
+                continue
+        if cstate["stalled_streak"].get(it.id, 0) >= STALL_STREAK_COUNT:
+            skipped.append((it, "stalled"))
+            continue
+
+        prose_val = prose_reader(it.id) if prose_reader else ""
+        prose = prose_val if prose_val is not None else ""
+        mw = MW.of(it, mods, prose=prose)
+        if mw.get("unreadable"):
+            skipped.append((it, "unreadable mod reading: %s" % mw["unreadable"]))
+            continue
+        if mw.get("mod"):
+            skipped.append((it, "one mod's work: %s" % mw["mod"]))
+            continue
+        if any(m.lower() in held_lower for m in (mw.get("names") or ())):
+            skipped.append((it, "names held mod"))
+            continue
+
+        why = refusal_reason(it, prose=prose, held_mods=held_mods, hands_off_globs=hands_off_globs)
+        if why is not None:
+            skipped.append((it, why))
+            continue
+
+        named = ticket_named_files(it, prose=prose)
+        if hands_off_globs and matching_hands_off(named, hands_off_globs):
+            skipped.append((it, "names hands_off.txt path"))
+            continue
+
+        eligible.append(it)
+    return {"eligible": eligible, "skipped": skipped}
+
+
+# --------------------------------------------------------------------------- Part 8: whole jobs & room beacon
+
+def whole_job_claim_key(job_name):
+    return "whole_job:" + job_name
+
+
+def write_whole_job_room(repo, now, ready=True, load=None, cores=None, why=None):
+    """Write `infrastructure/agents/gemini_worker/whole_job_room.json` for `gemini_lane.desktop_room`."""
+    if load is None or cores is None:
+        import machine_line
+        reading = machine_line.read_local()
+        if reading.get("could_not_look"):
+            ready = False
+            why = why or reading["could_not_look"]
+        else:
+            if load is None:
+                load = max(reading["load1"], reading["load5"])
+            if cores is None:
+                cores = reading["cores"]
+    payload = {
+        "protocol": 1,
+        "ready": bool(ready),
+        "at": float(now),
+        "load": round(float(load), 2) if load is not None else None,
+        "cores": int(cores) if cores is not None else None,
+        "why": why,
+    }
+    path = os.path.join(repo, ROOM_REL)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, sort_keys=True)
+        f.write("\n")
+    os.replace(tmp, path)
+    return ROOM_REL
+
+
+def write_whole_job_receipt(repo, job_name, state, started_at=None, ended_at=None, why=None):
+    """Write `infrastructure/agents/gemini_worker/jobs/<name>/receipt.json` for `gemini_lane.desktop_read`."""
+    rel = "%s/%s/receipt.json" % (JOBS_REL, job_name)
+    path = os.path.join(repo, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    payload = {"attempt": job_name, "state": state}
+    if started_at is not None:
+        payload["started_at"] = float(started_at)
+    if ended_at is not None:
+        payload["ended_at"] = float(ended_at)
+    if why:
+        payload["why"] = why
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, sort_keys=True)
+        f.write("\n")
+    return rel
+
+
+def whole_job_refusal_reason(job_name, item_id, prompt_text, held_mods=(), hands_off_globs=()):
+    """Pure refusal check for a committed whole-job folder. Returns one-line reason or None."""
+    combined = "\n".join(filter(None, [job_name, item_id, prompt_text]))
+    for label, rx in SCOPE_REFUSALS:
+        if rx.search(combined):
+            return label
+    for mod in held_mods:
+        if not mod:
+            continue
+        if re.search(r"\b" + re.escape(mod) + r"\b", combined, re.I):
+            return "work of held mod %s (mod_owner_hold.json)" % mod
+    if FACTION_RX.search(combined):
+        return "faction work is refused on Work Desktop"
+    if hands_off_globs:
+        hits = matching_hands_off(_text_paths(prompt_text), hands_off_globs)
+        if hits:
+            return "touches hands_off.txt path(s): %s" % ", ".join(hits)
+    return None
+
+
+def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=()):
+    """Scan `infrastructure/agents/gemini_worker/jobs/<name>/` for pending whole jobs."""
+    jobs_root = os.path.join(repo, JOBS_REL)
+    if not os.path.isdir(jobs_root):
+        return {"eligible": [], "hand_backs": [], "skipped": []}
+    cstate = replay_claims(claims_records)
+    eligible = []
+    hand_backs = []
+    skipped = []
+    for name in sorted(os.listdir(jobs_root)):
+        job_dir = os.path.join(jobs_root, name)
+        if not os.path.isdir(job_dir):
+            continue
+        prompt_path = os.path.join(job_dir, "prompt.md")
+        item_path = os.path.join(job_dir, "item.txt")
+        done_path = os.path.join(job_dir, "DONE.md")
+        if not (os.path.isfile(prompt_path) and os.path.isfile(item_path)):
+            continue
+        ckey = whole_job_claim_key(name)
+        if os.path.isfile(done_path):
+            skipped.append((name, "DONE.md already exists"))
+            continue
+        receipt_path = os.path.join(job_dir, "receipt.json")
+        if os.path.isfile(receipt_path):
+            with open(receipt_path, encoding="utf-8") as rf:
+                rtxt = rf.read().strip()
+            if rtxt:
+                rdata = json.loads(rtxt)
+                if isinstance(rdata, dict) and rdata.get("state") in ("done", "void"):
+                    skipped.append((name, "receipt already terminal (%s)" % rdata.get("state")))
+                    continue
+        if ckey in cstate["publish_failed"]:
+            skipped.append((name, "publish_failed waiting for Conductor"))
+            continue
+        if ckey in cstate["active"]:
+            skipped.append((name, "already claimed"))
+            continue
+        if ckey in cstate["last_landed_ts"]:
+            skipped.append((name, "already landed"))
+            continue
+        if ckey in cstate["last_hand_back_ts"]:
+            skipped.append((name, "already handed back"))
+            continue
+        with open(item_path, encoding="utf-8", errors="replace") as f:
+            item_id = f.read().strip() or name
+        with open(prompt_path, encoding="utf-8", errors="replace") as f:
+            prompt_text = f.read()
+        job_info = {
+            "kind": "whole_job",
+            "name": name,
+            "claim_key": ckey,
+            "item_id": item_id,
+            "prompt_text": prompt_text,
+            "rel_dir": "%s/%s" % (JOBS_REL, name),
+        }
+        if cstate["stalled_streak"].get(ckey, 0) >= STALL_STREAK_COUNT:
+            hand_backs.append((job_info, "two sessions in a row left with no landed commit and no new log entry"))
+            continue
+        why = whole_job_refusal_reason(name, item_id, prompt_text, held_mods=held_mods, hands_off_globs=hands_off_globs)
+        if why is not None:
+            hand_backs.append((job_info, why))
+            continue
+        eligible.append(job_info)
+    return {"eligible": eligible, "hand_backs": hand_backs, "skipped": skipped}
+
+
+def build_whole_job_prompt(job_info, slot_repo, hands_off_globs=()):
+    """Substitute {clone}/{job} in a whole job's prompt.md and append Work Desktop rules."""
+    job_abs = os.path.join(slot_repo, job_info["rel_dir"])
+    body = job_info["prompt_text"].replace("{clone}", slot_repo).replace("{job}", job_abs)
+    parts = [body.rstrip(), ""]
+    if hands_off_globs:
+        parts.append("## Held Paths (do NOT modify)")
+        for g in hands_off_globs:
+            parts.append("- `%s`" % g)
+        parts.append("")
+    parts.extend([
+        "## Work Desktop Whole-Job Rules",
+        RULES_OF_WORK.strip(),
+        "",
+        "## Whole-Job Outputs",
+        "- Append your progress lines to `%s/progress.md`." % job_info["rel_dir"],
+        "- When finished, write your final result summary to `%s/DONE.md`." % job_info["rel_dir"],
+        "- Do NOT commit, push, or run `./publish`; the outer worker lands your changes and `DONE.md`.",
+        "- Never write anything under `infrastructure/state/ledger/`.",
+    ])
+    return "\n".join(parts) + "\n"
+
+
 def build_brief(item, prose=None, rules_text=RULES_OF_WORK, hands_off_globs=()):
     """Build the session prompt brief for one marked ticket."""
     parts = [
@@ -580,7 +966,7 @@ def record_hand_back(repo, ticket_id, machine, now, reason, claim_id=None):
     return [CLAIMS_REL, LOG_REL]
 
 
-def render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor=()):
+def render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor=(), slots=None):
     """Program-generated Markdown for `infrastructure/agents/gemini_worker/STATUS.md`."""
     today = pacific_date(last_pass_epoch)
     cstate = replay_claims(claims_records)
@@ -597,16 +983,28 @@ def render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_c
         if ts is not None and pacific_date(ts) == today:
             handed_today.append(rec)
 
+    if ticket_in_hand is None and slots:
+        active_tids = [tid for _, tid in sorted(slots.items()) if tid]
+        in_hand_text = ", ".join(active_tids) if active_tids else "none"
+    else:
+        in_hand_text = ticket_in_hand or "none"
+
     lines = [
         "# Work Desktop Gemini Worker Status",
         "",
         "Generated by `src/RimMandrake/rimflow/gemini_worker.py` (do not hand-edit).",
         "",
         "- **Last pass:** %s" % fmt_pacific(last_pass_epoch),
-        "- **Ticket in hand:** %s" % (ticket_in_hand or "none"),
+        "- **Ticket in hand:** %s" % in_hand_text,
+    ]
+    if slots is not None:
+        lines.extend(["", "## Slots"])
+        for sid, tid in sorted(slots.items()):
+            lines.append("- `%s`: %s" % (sid, ("`%s`" % tid) if tid else "idle"))
+    lines.extend([
         "",
         "## Landed today (%s)" % today,
-    ]
+    ])
     if landed_today:
         for rec in landed_today:
             lines.append("- `%s` — `%s` (%s)" % (rec["ticket"], rec.get("sha") or "unrecorded", rec.get("reason") or "landed"))
@@ -636,10 +1034,10 @@ def render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_c
     return "\n".join(lines) + "\n"
 
 
-def write_status(repo, last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor=()):
+def write_status(repo, last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor=(), slots=None):
     path = os.path.join(repo, STATUS_REL)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    text = render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor)
+    text = render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor, slots=slots)
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
     return STATUS_REL
@@ -1557,13 +1955,17 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     return {"action": "left", "ticket": it.id, "reason": why_left}
 
 
-def run_loop(repo=REPO, poll_minutes=5.0, max_passes=None, sleeper=time.sleep, **pass_kwargs):
+def run_loop(repo=REPO, poll_minutes=5.0, max_passes=None, sleeper=time.sleep, slots=None, **pass_kwargs):
     """Perpetual loop for launchd: stops immediately on signed-out agy; sleeps on idle or STOP."""
     passes = 0
     sleep_s = max(1.0, float(poll_minutes) * 60.0)
+    slot_count = resolve_slots(slots=slots) if slots is not None else 1
     while max_passes is None or passes < max_passes:
         passes += 1
-        out = run_one_pass(repo=repo, **pass_kwargs)
+        if slot_count > 1:
+            out = run_slots_pass(repo=repo, slots=slot_count, **pass_kwargs)
+        else:
+            out = run_one_pass(repo=repo, **pass_kwargs)
         action = out.get("action")
         if action == "signed_out":
             return 0
@@ -1574,20 +1976,838 @@ def run_loop(repo=REPO, poll_minutes=5.0, max_passes=None, sleeper=time.sleep, *
     return 0
 
 
+# --------------------------------------------------------------------------- Part 7: multi-slot parallel execution
+
+def ensure_slot_checkout(coordinator_repo, state_dir, slot_id, origin_url=None):
+    """Create or reuse an isolated git clone for `slot_id` under `<state_dir>/slots/<slot_id>/repo`."""
+    slot_repo = os.path.join(state_dir, "slots", slot_id, "repo")
+    if os.path.isdir(os.path.join(slot_repo, ".git")):
+        return slot_repo
+    os.makedirs(os.path.dirname(slot_repo), exist_ok=True)
+    url = origin_url
+    if not url:
+        url = worker_git(coordinator_repo, "remote", "get-url", "origin").decode("utf-8").strip()
+    r = subprocess.run(["git", "clone", "--quiet", url, slot_repo],
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+    if r.returncode != 0:
+        raise RuntimeError("git clone for %s failed: %s" % (slot_id, (r.stderr or r.stdout).strip()))
+    for key in ("user.name", "user.email"):
+        rc = subprocess.run(["git", "config", "--local", "--get", key], cwd=coordinator_repo,
+                            capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+        if rc.returncode == 0 and rc.stdout.strip():
+            subprocess.run(["git", "config", "--local", key, rc.stdout.strip()], cwd=slot_repo,
+                           capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+    return slot_repo
+
+
+def default_slot_sync(slot_repo):
+    """Sync a slot checkout to origin/main (uses ./sync when present, else git fetch + reset --keep)."""
+    sync_script = os.path.join(slot_repo, "sync")
+    if os.path.isfile(sync_script) and os.access(sync_script, os.X_OK):
+        return default_sync(slot_repo)
+    try:
+        worker_git(slot_repo, "fetch", "--quiet", "origin", "main")
+        worker_git(slot_repo, "reset", "--keep", "origin/main")
+    except RuntimeError as exc:
+        return False, str(exc)
+    return True, "SYNCED"
+
+
+_MOVE_WORDS_RX = re.compile(r"non-fast-forward|origin/main moved|fetch first|rejected|rebase|push race|stale info", re.I)
+
+
+def _publish_moved_reason(output):
+    return bool(output and _MOVE_WORDS_RX.search(output))
+
+
+def _call_session_runner(runner, prompt, model, cwd, session_dir, timeout):
+    try:
+        return runner(prompt, model, cwd, session_dir, timeout=timeout)
+    except TypeError:
+        return runner(prompt, model, cwd, session_dir)
+
+
+def _read_raw_hands_off_lines(repo):
+    path = os.path.join(repo, HANDS_OFF_REL)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return f.read().splitlines()
+
+
+def _publish_fix_serialized(publish_lock, slot_repo, ticket_id, message, changed, slot_pub, slot_sync,
+                            effect_check, eff_fn, hands_off_reader, state_dir, claim_id, machine,
+                            now_fn, log_delta, fr_out):
+    """Land `changed` from `slot_repo` under `publish_lock`, retrying cleanly if origin/main moved."""
+    with publish_lock:
+        folder = Path(state_dir, "kept", claim_id)
+        is_git = Path(slot_repo, ".git").exists()
+        snapshot = save_fix_patch(slot_repo, folder, changed) if is_git else None
+        patch_path = str(folder / "fix.patch")
+        seen_heads = set()
+        while True:
+            ok_fix, fix_out, fix_sha = slot_pub(slot_repo, message, changed)
+            if ok_fix:
+                if snapshot is not None and (folder / "fix.patch").exists():
+                    (folder / "fix.patch").unlink()
+                    if folder.is_dir() and not any(folder.iterdir()):
+                        folder.rmdir()
+                return True, fix_out, fix_sha, None
+            if not (is_git and snapshot is not None and _publish_moved_reason(fix_out)):
+                break
+            default_revert_files(slot_repo, changed)
+            ok_s, sync_out = slot_sync(slot_repo)
+            if not ok_s:
+                fix_out = fix_out + "\nslot sync before retry failed: " + sync_out
+                break
+            head_sha = worker_git(slot_repo, "rev-parse", "HEAD").decode("utf-8").strip()
+            if head_sha in seen_heads:
+                break
+            seen_heads.add(head_sha)
+            try:
+                worker_git(slot_repo, "apply", "--index", "--whitespace=nowarn", "--", patch_path)
+            except RuntimeError as exc:
+                fix_out = fix_out + "\nreapply on moved main failed: " + str(exc)
+                break
+            ho_hits = matching_hands_off(changed, hands_off_reader())
+            if ho_hits:
+                default_revert_files(slot_repo, changed)
+                fix_out = "moved main added hands_off.txt hold: " + ", ".join(ho_hits)
+                break
+            if effect_check:
+                v_retry, eff_retry = eff_fn(effect_check, slot_repo)
+                if v_retry != "holds":
+                    default_revert_files(slot_repo, changed)
+                    fix_out = "outcome check %s after main moved: %s" % (v_retry, publish_tail(eff_retry))
+                    break
+            # Re-snapshot against the updated HEAD before retrying publish
+            snapshot = save_fix_patch(slot_repo, folder, changed)
+
+        # Persistent publish failure: keep the finished fix outside the clone
+        if snapshot is None:
+            raise RuntimeError("cannot keep a failed Git publish without a Git checkout")
+        record = claim_end(ticket_id, machine, claim_id, now_fn(), "publish_failed",
+                           "publish failed: " + publish_tail(fix_out), log_lines_delta=log_delta)
+        pending = keep_failed_fix(slot_repo, folder, snapshot, changed, record, fix_out, fr_out)
+        clean_publish_attempt(slot_repo, folder, pending)
+        return False, fix_out, None, (folder, pending, record)
+
+
+def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_timeout=WHOLE_SESSION_HANG_S,
+                   now_fn=time.time, signin_check=None, syncer=None, slot_syncer=None,
+                   events_reader=None, publisher=None, slot_publisher=None, session_runner=None,
+                   fresh_reader=None, review_status_runner=None, effect_runner=None, reverter=None,
+                   changed_files_reader=None, preland_hands_off_reader=None, resetter=None,
+                   modset_reader=None, printer=_flush_print, agy_bin=None, model_name=None):
+    """Run up to `slots` marked tickets, whole jobs, or unmarked checked tickets concurrently."""
+    slot_count = resolve_slots(slots=slots)
+    machine = machine or socket.gethostname()
+    model_name = model_name or resolve_model()
+    state_dir = validate_state_dir(state_dir or agent_storage_root(repo=repo), repo=repo)
+
+    # 1. Check sign-in first
+    check_fn = signin_check or (lambda: check_agy_signin(agy_bin=agy_bin))
+    signed_in, sign_msg = check_fn()
+    if not signed_in:
+        printer(sign_msg)
+        return {"action": "signed_out", "message": sign_msg}
+
+    kept = []
+    for journal in sorted(Path(state_dir, "kept").glob("*/pending.json")):
+        pending = json.loads(journal.read_text(encoding="utf-8"))
+        clean_publish_attempt(repo, journal.parent, pending)
+        kept.append((journal.parent, pending))
+
+    # 2. Sync coordinator repo
+    syn = syncer or (lambda: default_sync(repo))
+    ok_sync, sync_out = syn()
+    if not ok_sync:
+        printer("gemini-worker: sync failed: %s" % (sync_out.splitlines()[0] if sync_out else ""))
+        return {"action": "sync_failed", "message": sync_out}
+
+    now = now_fn()
+    stop_path = os.path.join(repo, STOP_REL)
+    if os.path.exists(stop_path):
+        where = {"state": "stopped", "time": fmt_pacific(now), "stop_file": STOP_REL, "ticket_in_hand": None}
+        _write_where(state_dir, where)
+        printer("gemini-worker: STOP file present at %s; waiting until removed" % fmt_pacific(now))
+        return {"action": "stopped", "where": where}
+
+    slot_pub = slot_publisher or (
+        (lambda r, m, p: publisher(m, p)) if publisher else default_publish
+    )
+    coord_pub = lambda m, p: slot_pub(repo, m, p)
+    slot_syn = slot_syncer or default_slot_sync
+    rst = resetter or (lambda: default_reset_unpushed_claim(repo))
+    ev_reader = events_reader or (lambda: _default_events_reader(repo))
+    eff_fn = effect_runner or run_effect_check
+    ms_reader = modset_reader or (lambda: _default_modset(repo))
+    claims_path = os.path.join(repo, CLAIMS_REL)
+
+    # 3. Retry kept patches before starting new sessions
+    events = ev_reader()
+    held_mods = read_held_mods(os.path.join(repo, HELD_MODS_REL))
+    if kept:
+        world = replay_events(events)
+        for folder, pending in kept:
+            ticket = pending["record"]["ticket"]
+            item = world.items.get(ticket)
+            if item is not None and (SC.check(world.items, item, now, starter="gemini") is not None
+                                     or refusal_reason(item, read_item_prose(repo, ticket), held_mods)):
+                item = None
+            read_holds = preland_hands_off_reader or (lambda t=ticket: read_preland_hands_off(repo, ticket_id=t))
+            result = retry_kept_fix(repo, folder, pending, item, now, coord_pub, eff_fn, read_holds,
+                                    review_status_runner, printer)
+            if result is not None:
+                return result
+
+    hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
+    claims = read_claims(claims_path)
+    sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
+                                now=now, prose_reader=lambda tid: read_item_prose(repo, tid))
+    if sel["hand_backs"]:
+        it, why = sel["hand_backs"][0]
+        paths = record_hand_back(repo, it.id, machine, now, why)
+        waiting = ["`%s`: %s" % (x.id, r) for x, r in sel["hand_backs"]]
+        slot_map = {"slot-%d" % i: None for i in range(1, slot_count + 1)}
+        write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
+                     waiting_for_conductor=waiting, slots=slot_map)
+        ok_hb, hb_out, _ = coord_pub("gemini-worker: hand back %s (%s)" % (it.id, why), paths + [STATUS_REL])
+        if not ok_hb:
+            return {"action": "sync_failed", "message": hb_out}
+        return {"action": "handed_back", "ticket": it.id, "reason": why}
+
+    wj_sel = select_whole_jobs(repo, claims, hands_off_globs=hands_off_globs, held_mods=held_mods)
+    if wj_sel["hand_backs"]:
+        job_info, why = wj_sel["hand_backs"][0]
+        ckey = job_info["claim_key"]
+        paths = record_hand_back(repo, ckey, machine, now, why)
+        rec_rel = write_whole_job_receipt(repo, job_info["name"], "void", ended_at=now, why=why)
+        waiting = ["`%s`: %s" % (j["claim_key"], r) for j, r in wj_sel["hand_backs"]]
+        slot_map = {"slot-%d" % i: None for i in range(1, slot_count + 1)}
+        write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
+                     waiting_for_conductor=waiting, slots=slot_map)
+        ok_hb, hb_out, _ = coord_pub("gemini-worker: hand back whole job %s (%s)" % (job_info["name"], why),
+                                     paths + [rec_rel, STATUS_REL])
+        if not ok_hb:
+            return {"action": "sync_failed", "message": hb_out}
+        return {"action": "handed_back", "ticket": ckey, "job": job_info["name"], "reason": why}
+
+    unmarked_sel = {"eligible": []}
+    if not sel["eligible"] and not wj_sel["eligible"]:
+        unmarked_sel = select_unmarked_checked_tickets(
+            events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
+            modset=ms_reader(), now=now, prose_reader=lambda tid: read_item_prose(repo, tid),
+        )
+
+    if not sel["eligible"] and not wj_sel["eligible"] and not unmarked_sel["eligible"]:
+        _write_where(state_dir, {"state": "idle", "time": fmt_pacific(now), "ticket_in_hand": None})
+        return {"action": "idle"}
+
+    # 4. Run up to `slot_count` slot worker threads side by side
+    coord_lock = threading.Lock()
+    slot_cond = threading.Condition(coord_lock)
+    publish_lock = threading.Lock()
+
+    slot_ids = ["slot-%d" % i for i in range(1, slot_count + 1)]
+    active_slots = {}       # slot_id -> {"ticket": key, "files": [...], "claim_id": cid}
+    in_flight_tickets = set()
+    done_in_pass = set()
+    results = []
+    errors = []
+
+    def slot_status_snapshot():
+        return {sid: (active_slots[sid]["ticket"] if sid in active_slots else None) for sid in slot_ids}
+
+    def publish_bookkeeping(message, mutate_fn):
+        """Sync coordinator repo, apply `mutate_fn()` -> paths, and publish under publish_lock with retry."""
+        with publish_lock:
+            seen = set()
+            while True:
+                syn()
+                paths = mutate_fn()
+                ok, out, sha = coord_pub(message, sorted(set(paths)))
+                if ok:
+                    return True, out, sha
+                rst()
+                syn()
+                if not _publish_moved_reason(out):
+                    return False, out, None
+                head = worker_git(repo, "rev-parse", "HEAD").decode("utf-8").strip() if Path(repo, ".git").exists() else ""
+                if head and head in seen:
+                    return False, out, None
+                if head:
+                    seen.add(head)
+
+    def acquire_next_work(slot_id):
+        with slot_cond:
+            while True:
+                if os.path.exists(stop_path):
+                    return None
+                with publish_lock:
+                    syn()
+                    if os.path.exists(stop_path):
+                        return None
+                    cur_events = ev_reader()
+                    cur_claims = read_claims(claims_path)
+                    ho_lines = _read_raw_hands_off_lines(repo)
+                    ho_globs = _parse_hands_off_lines(ho_lines)
+                    hm = read_held_mods(os.path.join(repo, HELD_MODS_REL))
+                    cur_now = now_fn()
+
+                    cur_marked = select_marked_tickets(
+                        cur_events, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
+                        now=cur_now, prose_reader=lambda tid: read_item_prose(repo, tid),
+                    )
+                    cur_wj = select_whole_jobs(repo, cur_claims, hands_off_globs=ho_globs, held_mods=hm)
+                    cur_unmarked = {"eligible": []}
+                    if not cur_marked["eligible"] and not cur_wj["eligible"]:
+                        cur_unmarked = select_unmarked_checked_tickets(
+                            cur_events, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
+                            modset=ms_reader(), now=cur_now, prose_reader=lambda tid: read_item_prose(repo, tid),
+                        )
+
+                    # Priority: marked gemini tickets -> committed whole jobs -> unmarked checked tickets
+                    work_queue = []
+                    for it in cur_marked["eligible"]:
+                        if it.id not in in_flight_tickets and it.id not in done_in_pass:
+                            prose_val = read_item_prose(repo, it.id)
+                            prose = prose_val if prose_val is not None else ""
+                            work_queue.append(("ticket", it.id, it, ticket_named_files(it, prose=prose, hands_off_lines=ho_lines)))
+                    for j in cur_wj["eligible"]:
+                        ckey = j["claim_key"]
+                        if ckey not in in_flight_tickets and ckey not in done_in_pass:
+                            work_queue.append(("whole_job", ckey, j, _text_paths(j["prompt_text"])))
+                    for it in cur_unmarked["eligible"]:
+                        if it.id not in in_flight_tickets and it.id not in done_in_pass:
+                            prose_val = read_item_prose(repo, it.id)
+                            prose = prose_val if prose_val is not None else ""
+                            work_queue.append(("ticket", it.id, it, ticket_named_files(it, prose=prose, hands_off_lines=ho_lines)))
+
+                    active_files = [f for info in active_slots.values() for f in info["files"]]
+                    chosen = None
+                    deferred_by_conflict = False
+                    for entry in work_queue:
+                        _kind, _key, _obj, c_files = entry
+                        if tickets_conflict_on_files(c_files, active_files):
+                            deferred_by_conflict = True
+                            continue
+                        chosen = entry
+                        break
+
+                    if chosen is not None:
+                        w_kind, w_key, w_obj, w_files = chosen
+                        t_now = now_fn()
+                        take = append_claim_take(claims_path, ticket=w_key, machine=machine, now=t_now)
+                        snap = slot_status_snapshot()
+                        snap[slot_id] = w_key
+                        write_status(repo, t_now, ticket_in_hand=None,
+                                     claims_records=read_claims(claims_path), slots=snap)
+                        claim_paths = [CLAIMS_REL, STATUS_REL]
+                        if w_kind == "whole_job":
+                            rec_rel = write_whole_job_receipt(repo, w_obj["name"], "running", started_at=t_now)
+                            claim_paths.append(rec_rel)
+                        ok_c, _c_out, c_sha = coord_pub("gemini-worker: claim %s (%s)" % (w_key, slot_id), claim_paths)
+                        if not ok_c:
+                            rst()
+                            syn()
+                            continue
+                        landed_claims = read_claims(claims_path)
+                        if not claim_is_winner(landed_claims, w_key, take["claim_id"]):
+                            winner = replay_claims(landed_claims)["active"].get(w_key, {})
+                            append_claim_end(claims_path, ticket=w_key, machine=machine,
+                                             claim_id=take["claim_id"], now=now_fn(), outcome="yielded",
+                                             reason="lost claim race to %s" % winner.get("machine", "other"))
+                            write_status(repo, now_fn(), ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path), slots=slot_status_snapshot())
+                            coord_pub("gemini-worker: yield lost claim race for %s" % w_key, [CLAIMS_REL, STATUS_REL])
+                            continue
+                        active_slots[slot_id] = {
+                            "ticket": w_key, "files": w_files, "claim_id": take["claim_id"],
+                        }
+                        in_flight_tickets.add(w_key)
+                        return w_kind, w_key, w_obj, take["claim_id"], c_sha, t_now
+                if deferred_by_conflict and active_slots:
+                    slot_cond.wait()
+                    continue
+                return None
+
+    def release_slot(slot_id, work_key, outcome_dict):
+        with slot_cond:
+            active_slots.pop(slot_id, None)
+            in_flight_tickets.discard(work_key)
+            done_in_pass.add(work_key)
+            results.append(outcome_dict)
+            slot_cond.notify_all()
+
+    def slot_worker(slot_id):
+        try:
+            slot_repo = ensure_slot_checkout(repo, state_dir, slot_id)
+        except Exception as exc:  # noqa: BLE001
+            with coord_lock:
+                errors.append((slot_id, str(exc)))
+            return
+        while True:
+            got = acquire_next_work(slot_id)
+            if got is None:
+                return
+            w_kind, w_key, w_obj, claim_id, _c_sha, started_at = got
+            outcome = {"slot": slot_id, "ticket": w_key, "action": "left"}
+            try:
+                ok_ss, ss_out = slot_syn(slot_repo)
+                if not ok_ss:
+                    raise RuntimeError("slot sync failed: %s" % ss_out)
+
+                run_sess = session_runner or (
+                    lambda p, m, c, s, timeout=session_timeout: invoke_agy_session(
+                        p, m, c, s, agy_bin=agy_bin, timeout=timeout
+                    )
+                )
+                chg_fn = changed_files_reader or (lambda: default_changed_files(slot_repo))
+                rev_fn = reverter or (lambda ps: default_revert_files(slot_repo, ps))
+
+                if w_kind == "whole_job":
+                    job_info = w_obj
+                    job_name = job_info["name"]
+                    rel_dir = job_info["rel_dir"]
+                    job_ho = read_hands_off(os.path.join(slot_repo, HANDS_OFF_REL), ticket_id=job_info["item_id"])
+                    job_model = model_name
+                    modelf = os.path.join(slot_repo, rel_dir, "model.txt")
+                    if os.path.isfile(modelf):
+                        with open(modelf, encoding="utf-8") as mf:
+                            cand_m = mf.read().strip()
+                        if cand_m and GL.usable_model(cand_m):
+                            job_model = cand_m
+                    brief = build_whole_job_prompt(job_info, slot_repo, hands_off_globs=job_ho)
+                    session_dir = os.path.join(state_dir, "sessions", job_name, "%s-%d" % (slot_id, int(now_fn())))
+                    log_before = count_log_lines(slot_repo)
+
+                    timed_out = False
+                    try:
+                        sess_res = _call_session_runner(run_sess, brief, job_model, slot_repo, session_dir, session_timeout)
+                        if sess_res.get("rc") == 124:
+                            timed_out = True
+                    except subprocess.TimeoutExpired:
+                        timed_out = True
+                        sess_res = {"rc": 124, "answer": ""}
+
+                    changed = [p for p in chg_fn() if p not in (CLAIMS_REL, STATUS_REL, LOG_REL)]
+                    if timed_out:
+                        if changed:
+                            rev_fn(changed)
+                        why_to = "whole job ended by hang guard (%s)" % slot_id
+
+                        def _mark_wj_timeout():
+                            end_now = now_fn()
+                            rec_rel = write_whole_job_receipt(repo, job_name, "hang guard",
+                                                              started_at=started_at, ended_at=end_now, why=why_to)
+                            append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                             now=end_now, outcome="left", reason=why_to, sha=None, log_lines_delta=0)
+                            snap = slot_status_snapshot()
+                            snap[slot_id] = None
+                            write_status(repo, end_now, ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path), slots=snap)
+                            return [CLAIMS_REL, STATUS_REL, rec_rel]
+
+                        publish_bookkeeping("gemini-worker: whole job %s hang guard" % job_name, _mark_wj_timeout)
+                        outcome = {"slot": slot_id, "ticket": w_key, "action": "left", "reason": why_to}
+                        continue
+
+                    ho_pre_fn = preland_hands_off_reader or (lambda: read_preland_hands_off(slot_repo, ticket_id=job_info["item_id"]))
+                    fresh_ho = ho_pre_fn()
+                    ledger_hits = [p for p in changed if _strip_dot_slash(p).startswith(LEDGER_PREFIX)]
+                    ho_hits = matching_hands_off(changed, fresh_ho)
+                    if ledger_hits or ho_hits:
+                        rev_fn(changed)
+                        why_hb = ("whole job attempted ledger edit: %s" % ", ".join(ledger_hits) if ledger_hits
+                                  else "whole job touched hands_off.txt path(s): %s" % ", ".join(ho_hits))
+
+                        def _mark_wj_hb():
+                            end_now = now_fn()
+                            rec_rel = write_whole_job_receipt(repo, job_name, "void",
+                                                              started_at=started_at, ended_at=end_now, why=why_hb)
+                            record_hand_back(repo, w_key, machine, end_now, why_hb, claim_id=claim_id)
+                            snap = slot_status_snapshot()
+                            snap[slot_id] = None
+                            write_status(repo, end_now, ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path),
+                                         waiting_for_conductor=["`%s`: %s" % (w_key, why_hb)], slots=snap)
+                            return [CLAIMS_REL, LOG_REL, STATUS_REL, rec_rel]
+
+                        publish_bookkeeping("gemini-worker: hand back whole job %s" % job_name, _mark_wj_hb)
+                        outcome = {"slot": slot_id, "ticket": w_key, "action": "handed_back", "reason": why_hb}
+                        continue
+
+                    done_abs = os.path.join(slot_repo, rel_dir, "DONE.md")
+                    if not os.path.isfile(done_abs):
+                        if changed:
+                            rev_fn(changed)
+                        why_stalled = "whole job session ended without writing DONE.md (rc %s)" % sess_res.get("rc")
+
+                        def _mark_wj_stalled():
+                            end_now = now_fn()
+                            rec_rel = write_whole_job_receipt(repo, job_name, "stalled",
+                                                              started_at=started_at, ended_at=end_now, why=why_stalled)
+                            append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                             now=end_now, outcome="left", reason=why_stalled, sha=None, log_lines_delta=0)
+                            snap = slot_status_snapshot()
+                            snap[slot_id] = None
+                            write_status(repo, end_now, ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path), slots=snap)
+                            return [CLAIMS_REL, STATUS_REL, rec_rel]
+
+                        publish_bookkeeping("gemini-worker: whole job %s stalled" % job_name, _mark_wj_stalled)
+                        outcome = {"slot": slot_id, "ticket": w_key, "action": "left", "reason": why_stalled}
+                        continue
+
+                    # Ensure progress.md exists/has an entry and write receipt.json (state="done")
+                    prog_rel = "%s/progress.md" % rel_dir
+                    prog_abs = os.path.join(slot_repo, prog_rel)
+                    if not os.path.isfile(prog_abs):
+                        with open(prog_abs, "a", encoding="utf-8") as pf:
+                            pf.write("- %s: completed whole job session (%s)\n" % (fmt_pacific(now_fn()), slot_id))
+                    rec_rel = write_whole_job_receipt(slot_repo, job_name, "done",
+                                                      started_at=started_at, ended_at=now_fn(), why="DONE.md written")
+                    changed = sorted(set(changed + [prog_rel, "%s/DONE.md" % rel_dir, rec_rel]))
+
+                    fr_out = None
+                    code_changed = [p for p in changed if _is_code_file(p)]
+                    if code_changed:
+                        b_pages, t_files = find_related_boundary_and_tests(slot_repo, code_changed)
+                        fr_fn = fresh_reader or (
+                            lambda r, ch, bp, tf, mn, sd: run_fresh_read(
+                                r, ch, bp, tf, mn, sd, agy_bin=agy_bin, record_status=False
+                            )
+                        )
+                        fr_out = fr_fn(slot_repo, code_changed, b_pages, t_files, job_model, state_dir)
+                        changed = sorted(set(
+                            [p for p in chg_fn() if p not in (CLAIMS_REL, STATUS_REL, LOG_REL)]
+                            + [prog_rel, "%s/DONE.md" % rel_dir, rec_rel]
+                        ))
+                        if fr_out.get("verdict") not in ("CLEAN", "FAULT"):
+                            if changed:
+                                rev_fn(changed)
+                            why_fr = "whole job fresh read verdict was %s; refused to land unreviewed code" % fr_out.get("verdict")
+
+                            def _mark_wj_unm():
+                                end_now = now_fn()
+                                r_rel = write_whole_job_receipt(repo, job_name, "stalled",
+                                                                started_at=started_at, ended_at=end_now, why=why_fr)
+                                append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                                 now=end_now, outcome="left", reason=why_fr, sha=None, log_lines_delta=0)
+                                snap = slot_status_snapshot()
+                                snap[slot_id] = None
+                                write_status(repo, end_now, ticket_in_hand=None,
+                                             claims_records=read_claims(claims_path), slots=snap)
+                                return [CLAIMS_REL, STATUS_REL, r_rel]
+
+                            publish_bookkeeping("gemini-worker: whole job %s fresh read unmeasured" % job_name, _mark_wj_unm)
+                            outcome = {"slot": slot_id, "ticket": w_key, "action": "left", "reason": why_fr}
+                            continue
+                        fresh_ho_after = ho_pre_fn()
+                        ledger_after = [p for p in changed if _strip_dot_slash(p).startswith(LEDGER_PREFIX)]
+                        ho_after = matching_hands_off(changed, fresh_ho_after)
+                        if ledger_after or ho_after:
+                            rev_fn(changed)
+                            why_hb2 = ("whole job fresh-read fix touched ledger path(s): %s" % ", ".join(ledger_after)
+                                       if ledger_after else "whole job fresh-read fix touched hands_off.txt path(s): %s" % ", ".join(ho_after))
+
+                            def _mark_wj_hb2():
+                                end_now = now_fn()
+                                r_rel = write_whole_job_receipt(repo, job_name, "void",
+                                                                started_at=started_at, ended_at=end_now, why=why_hb2)
+                                record_hand_back(repo, w_key, machine, end_now, why_hb2, claim_id=claim_id)
+                                snap = slot_status_snapshot()
+                                snap[slot_id] = None
+                                write_status(repo, end_now, ticket_in_hand=None,
+                                             claims_records=read_claims(claims_path),
+                                             waiting_for_conductor=["`%s`: %s" % (w_key, why_hb2)], slots=snap)
+                                return [CLAIMS_REL, LOG_REL, STATUS_REL, r_rel]
+
+                            publish_bookkeeping("gemini-worker: hand back whole job %s" % job_name, _mark_wj_hb2)
+                            outcome = {"slot": slot_id, "ticket": w_key, "action": "handed_back", "reason": why_hb2}
+                            continue
+
+                    log_delta = max(0, count_log_lines(slot_repo) - log_before)
+                    ok_fix, fix_out, fix_sha, kept_info = _publish_fix_serialized(
+                        publish_lock, slot_repo, w_key, "%s: work desktop whole job done" % job_info["item_id"],
+                        changed, slot_pub, slot_syn, None, eff_fn, ho_pre_fn, state_dir,
+                        claim_id, machine, now_fn, log_delta, fr_out,
+                    )
+                    if not ok_fix:
+                        folder, pending, record = kept_info
+                        with publish_lock:
+                            syn()
+                            show_kept_record(repo, record, saved_status=folder / "STATUS.md")
+                            publish_kept_record(repo, folder, pending, coord_pub, review_status_runner, printer)
+                        outcome = {"slot": slot_id, "ticket": w_key, "action": "publish_failed",
+                                   "reason": record["reason"]}
+                        continue
+
+                    def _mark_wj_landed():
+                        review_paths, review_errors = review_landed_fix(repo, changed, fr_out, review_status_runner)
+                        end_now = now_fn()
+                        append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                         now=end_now, outcome="landed", reason="DONE.md landed",
+                                         sha=fix_sha, log_lines_delta=log_delta + 1)
+                        log_lines = [
+                            "result: LANDED (whole job)",
+                            "item: %s" % job_info["item_id"],
+                            "done: %s/DONE.md" % rel_dir,
+                            "sha: %s" % (fix_sha or "no-file-change"),
+                            "machine: %s (%s)" % (machine, slot_id),
+                        ]
+                        if review_errors:
+                            log_lines.append("review record note: %s" % "; ".join(review_errors))
+                        append_log_entry(repo, "%s   %s" % (w_key, fmt_pacific(end_now)), log_lines)
+                        snap = slot_status_snapshot()
+                        snap[slot_id] = None
+                        write_status(repo, end_now, ticket_in_hand=None,
+                                     claims_records=read_claims(claims_path), slots=snap)
+                        return [CLAIMS_REL, LOG_REL, STATUS_REL] + review_paths
+
+                    publish_bookkeeping("gemini-worker: landed whole job %s (%s)" % (job_name, slot_id), _mark_wj_landed)
+                    outcome = {"slot": slot_id, "ticket": w_key, "job": job_name, "action": "landed", "sha": fix_sha}
+                    continue
+
+                # Standard marked or unmarked checked ticket flow
+                it = w_obj
+                pre_v, _pre_o = eff_fn(it.effect, slot_repo)
+                if pre_v == "holds":
+                    def _mark_already():
+                        end_now = now_fn()
+                        append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                                         now=end_now, outcome="landed", reason="outcome check already holds",
+                                         sha=None, log_lines_delta=1)
+                        append_log_entry(repo, "%s   %s" % (it.id, fmt_pacific(end_now)), [
+                            "result: ALREADY HOLDS",
+                            "sha: none (already satisfied on main; waiting for Archmagi timer to close)",
+                            "machine: %s (%s)" % (machine, slot_id),
+                        ])
+                        snap = slot_status_snapshot()
+                        snap[slot_id] = None
+                        write_status(repo, end_now, ticket_in_hand=None,
+                                     claims_records=read_claims(claims_path), slots=snap)
+                        return [CLAIMS_REL, LOG_REL, STATUS_REL]
+
+                    publish_bookkeeping("gemini-worker: %s outcome check already holds" % it.id, _mark_already)
+                    outcome = {"slot": slot_id, "ticket": it.id, "action": "landed", "sha": None, "already_held": True}
+                    continue
+
+                prose = read_item_prose(slot_repo, it.id)
+                ticket_ho = read_hands_off(os.path.join(slot_repo, HANDS_OFF_REL), ticket_id=it.id)
+                brief = build_brief(it, prose=prose, hands_off_globs=ticket_ho)
+                session_dir = os.path.join(state_dir, "sessions", it.id, "%s-%d" % (slot_id, int(now_fn())))
+                log_before = count_log_lines(slot_repo)
+
+                timed_out = False
+                try:
+                    sess_res = _call_session_runner(run_sess, brief, model_name, slot_repo, session_dir, session_timeout)
+                    if sess_res.get("rc") == 124:
+                        timed_out = True
+                except subprocess.TimeoutExpired:
+                    timed_out = True
+                    sess_res = {"rc": 124, "answer": ""}
+
+                changed = [p for p in chg_fn() if p not in (CLAIMS_REL, STATUS_REL, LOG_REL)]
+
+                if timed_out:
+                    if changed:
+                        rev_fn(changed)
+                    log_delta = max(0, count_log_lines(slot_repo) - log_before)
+                    why_to = "session ended by hang guard (%s)" % slot_id
+
+                    def _mark_timeout():
+                        end_now = now_fn()
+                        append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                                         now=end_now, outcome="left", reason=why_to, sha=None,
+                                         log_lines_delta=log_delta)
+                        snap = slot_status_snapshot()
+                        snap[slot_id] = None
+                        write_status(repo, end_now, ticket_in_hand=None,
+                                     claims_records=read_claims(claims_path), slots=snap)
+                        return [CLAIMS_REL, STATUS_REL]
+
+                    publish_bookkeeping("gemini-worker: left %s (hang guard)" % it.id, _mark_timeout)
+                    outcome = {"slot": slot_id, "ticket": it.id, "action": "left", "reason": why_to}
+                    continue
+
+                ho_pre_fn = preland_hands_off_reader or (lambda: read_preland_hands_off(slot_repo, ticket_id=it.id))
+                fresh_ho = ho_pre_fn()
+                ledger_hits = [p for p in changed if _strip_dot_slash(p).startswith(LEDGER_PREFIX)]
+                ho_hits = matching_hands_off(changed, fresh_ho)
+                if ledger_hits or ho_hits:
+                    rev_fn(changed)
+                    why_hb = ("attempted to edit ledger path(s): %s" % ", ".join(ledger_hits) if ledger_hits
+                              else "would change hands_off.txt path(s): %s" % ", ".join(ho_hits))
+
+                    def _mark_hb():
+                        end_now = now_fn()
+                        record_hand_back(repo, it.id, machine, end_now, why_hb, claim_id=claim_id)
+                        snap = slot_status_snapshot()
+                        snap[slot_id] = None
+                        write_status(repo, end_now, ticket_in_hand=None,
+                                     claims_records=read_claims(claims_path),
+                                     waiting_for_conductor=["`%s`: %s" % (it.id, why_hb)], slots=snap)
+                        return [CLAIMS_REL, LOG_REL, STATUS_REL]
+
+                    publish_bookkeeping("gemini-worker: hand back %s" % it.id, _mark_hb)
+                    outcome = {"slot": slot_id, "ticket": it.id, "action": "handed_back", "reason": why_hb}
+                    continue
+
+                fr_out = None
+                if any(_is_code_file(p) for p in changed):
+                    b_pages, t_files = find_related_boundary_and_tests(slot_repo, changed)
+                    fr_fn = fresh_reader or (
+                        lambda r, ch, bp, tf, mn, sd: run_fresh_read(
+                            r, ch, bp, tf, mn, sd, agy_bin=agy_bin, record_status=False
+                        )
+                    )
+                    fr_out = fr_fn(slot_repo, changed, b_pages, t_files, model_name, state_dir)
+                    changed = [p for p in chg_fn() if p not in (CLAIMS_REL, STATUS_REL, LOG_REL)]
+                    if fr_out.get("verdict") not in ("CLEAN", "FAULT"):
+                        if changed:
+                            rev_fn(changed)
+                        log_delta = max(0, count_log_lines(slot_repo) - log_before)
+                        why_fr = "fresh read verdict was %s; refused to land unreviewed code" % fr_out.get("verdict")
+
+                        def _mark_unm():
+                            end_now = now_fn()
+                            append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                                             now=end_now, outcome="left", reason=why_fr, sha=None,
+                                             log_lines_delta=log_delta)
+                            snap = slot_status_snapshot()
+                            snap[slot_id] = None
+                            write_status(repo, end_now, ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path), slots=snap)
+                            return [CLAIMS_REL, STATUS_REL]
+
+                        publish_bookkeeping("gemini-worker: left %s (fresh read unmeasured)" % it.id, _mark_unm)
+                        outcome = {"slot": slot_id, "ticket": it.id, "action": "left", "reason": why_fr}
+                        continue
+                    fresh_ho_after = ho_pre_fn()
+                    ledger_after = [p for p in changed if _strip_dot_slash(p).startswith(LEDGER_PREFIX)]
+                    ho_after = matching_hands_off(changed, fresh_ho_after)
+                    if ledger_after or ho_after:
+                        rev_fn(changed)
+                        why_hb2 = ("fresh-read fix touched ledger path(s): %s" % ", ".join(ledger_after) if ledger_after
+                                   else "fresh-read fix touched hands_off.txt path(s): %s" % ", ".join(ho_after))
+
+                        def _mark_hb2():
+                            end_now = now_fn()
+                            record_hand_back(repo, it.id, machine, end_now, why_hb2, claim_id=claim_id)
+                            snap = slot_status_snapshot()
+                            snap[slot_id] = None
+                            write_status(repo, end_now, ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path),
+                                         waiting_for_conductor=["`%s`: %s" % (it.id, why_hb2)], slots=snap)
+                            return [CLAIMS_REL, LOG_REL, STATUS_REL]
+
+                        publish_bookkeeping("gemini-worker: hand back %s" % it.id, _mark_hb2)
+                        outcome = {"slot": slot_id, "ticket": it.id, "action": "handed_back", "reason": why_hb2}
+                        continue
+
+                verdict, eff_out = eff_fn(it.effect, slot_repo)
+                log_delta = max(0, count_log_lines(slot_repo) - log_before)
+
+                if verdict == "holds":
+                    fix_sha = None
+                    if changed:
+                        changed = sorted(set(changed))
+                        ok_fix, fix_out, fix_sha, kept_info = _publish_fix_serialized(
+                            publish_lock, slot_repo, it.id, "%s: work desktop gemini worker fix" % it.id,
+                            changed, slot_pub, slot_syn, it.effect, eff_fn, ho_pre_fn, state_dir,
+                            claim_id, machine, now_fn, log_delta, fr_out,
+                        )
+                        if not ok_fix:
+                            folder, pending, record = kept_info
+                            with publish_lock:
+                                syn()
+                                show_kept_record(repo, record, saved_status=folder / "STATUS.md")
+                                publish_kept_record(repo, folder, pending, coord_pub, review_status_runner, printer)
+                            outcome = {"slot": slot_id, "ticket": it.id, "action": "publish_failed",
+                                       "reason": record["reason"]}
+                            continue
+
+                    def _mark_landed():
+                        review_paths, review_errors = review_landed_fix(repo, changed, fr_out, review_status_runner)
+                        end_now = now_fn()
+                        append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                                         now=end_now, outcome="landed", reason="outcome check holds",
+                                         sha=fix_sha, log_lines_delta=log_delta + 1)
+                        log_lines = [
+                            "result: LANDED",
+                            "sha: %s" % (fix_sha or "no-file-change"),
+                            "outcome check: holds",
+                            "machine: %s (%s)" % (machine, slot_id),
+                        ]
+                        if review_errors:
+                            log_lines.append("review record note: %s" % "; ".join(review_errors))
+                        append_log_entry(repo, "%s   %s" % (it.id, fmt_pacific(end_now)), log_lines)
+                        snap = slot_status_snapshot()
+                        snap[slot_id] = None
+                        write_status(repo, end_now, ticket_in_hand=None,
+                                     claims_records=read_claims(claims_path), slots=snap)
+                        return [CLAIMS_REL, LOG_REL, STATUS_REL] + review_paths
+
+                    publish_bookkeeping("gemini-worker: landed %s (%s)" % (it.id, slot_id), _mark_landed)
+                    outcome = {"slot": slot_id, "ticket": it.id, "action": "landed", "sha": fix_sha}
+                else:
+                    if changed:
+                        rev_fn(changed)
+                    eff_first = (eff_out or "").splitlines()[0] if (eff_out or "").strip() else ""
+                    why_left = "outcome check %s (session rc %s): %s" % (verdict, sess_res.get("rc"), eff_first)
+
+                    def _mark_left():
+                        end_now = now_fn()
+                        append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                                         now=end_now, outcome="left", reason=why_left, sha=None,
+                                         log_lines_delta=log_delta)
+                        snap = slot_status_snapshot()
+                        snap[slot_id] = None
+                        write_status(repo, end_now, ticket_in_hand=None,
+                                     claims_records=read_claims(claims_path), slots=snap)
+                        return [CLAIMS_REL, STATUS_REL]
+
+                    publish_bookkeeping("gemini-worker: left %s (%s)" % (it.id, slot_id), _mark_left)
+                    outcome = {"slot": slot_id, "ticket": it.id, "action": "left", "reason": why_left}
+            finally:
+                release_slot(slot_id, w_key, outcome)
+
+    threads = [threading.Thread(target=slot_worker, args=(sid,), name="gw-" + sid, daemon=True)
+               for sid in slot_ids]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+
+    return {"action": "slots_done", "slots": slot_count, "results": results, "errors": errors}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Work Desktop Gemini worker for marked tickets.")
     ap.add_argument("--repo", default=None)
     ap.add_argument("--poll-minutes", type=float, default=None)
+    ap.add_argument("--slots", type=int, default=None)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("select", "once", "run", "status"):
+    for name in ("select", "once", "run", "status", "publish-room"):
         sp = sub.add_parser(name)
         sp.add_argument("--repo", dest="sub_repo", default=None)
         sp.add_argument("--poll-minutes", dest="sub_poll_minutes", type=float, default=None)
+        sp.add_argument("--slots", dest="sub_slots", type=int, default=None)
     a = ap.parse_args(argv)
 
     repo = os.path.abspath(a.sub_repo or a.repo or REPO)
     poll_minutes = (a.sub_poll_minutes if a.sub_poll_minutes is not None
                     else (a.poll_minutes if a.poll_minutes is not None else IDLE_POLL_S / 60.0))
+    slot_arg = a.sub_slots if a.sub_slots is not None else a.slots
+    slot_count = resolve_slots(slots=slot_arg)
+    if a.cmd == "publish-room":
+        ok_s, msg_s = check_agy_signin()
+        write_whole_job_room(repo, now=time.time(), ready=ok_s, why=(None if ok_s else msg_s))
+        ok_p, out_p, sha_p = default_publish(repo, "gemini-worker: publish Work Desktop whole_job_room.json", [ROOM_REL])
+        print(out_p, flush=True)
+        return 0 if ok_p else 1
     if a.cmd == "select":
         events = _default_events_reader(repo)
         claims = read_claims(os.path.join(repo, CLAIMS_REL))
@@ -1595,23 +2815,30 @@ def main(argv=None):
         hm = read_held_mods(os.path.join(repo, HELD_MODS_REL))
         sel = select_marked_tickets(events, claims, hands_off_globs=ho, held_mods=hm,
                                     prose_reader=lambda tid: read_item_prose(repo, tid))
-        print("Eligible (%d):" % len(sel["eligible"]))
+        wj = select_whole_jobs(repo, claims, hands_off_globs=ho, held_mods=hm)
+        print("Marked Eligible (%d):" % len(sel["eligible"]))
         for it in sel["eligible"]:
-            print("  %s | %s" % (it.id, it.title[:80]))
-        print("Hand-backs (%d):" % len(sel["hand_backs"]))
+            print("  %s | %s" % (it.id, it.title[:80]))  # cut-ok: terminal display
+        print("Whole Jobs Eligible (%d):" % len(wj["eligible"]))
+        for j in wj["eligible"]:
+            print("  %s | %s" % (j["name"], j["item_id"]))
+        print("Hand-backs (%d):" % (len(sel["hand_backs"]) + len(wj["hand_backs"])))
         for it, why in sel["hand_backs"]:
             print("  %s | %s" % (it.id, why))
+        for j, why in wj["hand_backs"]:
+            print("  %s | %s" % (j["name"], why))
         return 0
     if a.cmd == "status":
         claims = read_claims(os.path.join(repo, CLAIMS_REL))
-        print(render_status(time.time(), None, claims), end="")
+        slot_map = {"slot-%d" % i: None for i in range(1, slot_count + 1)}
+        print(render_status(time.time(), None, claims, slots=slot_map), end="")
         return 0
     if a.cmd == "once":
-        out = run_one_pass(repo=repo)
+        out = run_slots_pass(repo=repo, slots=slot_count) if slot_count > 1 else run_one_pass(repo=repo)
         if out["action"] != "signed_out":
             print("PASS RESULT:", json.dumps(out, default=str), flush=True)
         return 0
-    return run_loop(repo=repo, poll_minutes=poll_minutes)
+    return run_loop(repo=repo, poll_minutes=poll_minutes, slots=slot_count)
 
 
 if __name__ == "__main__":

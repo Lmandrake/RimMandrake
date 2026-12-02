@@ -16,6 +16,8 @@ REFUSED = "Failed to start transient scope unit"
 
 def my_service(path="/proc/self/cgroup"):
     """The user service this process is in, or None (a seat scope, a login shell)."""
+    if path == "/proc/self/cgroup" and not os.path.isdir("/proc"):
+        return None
     with open(path, encoding="utf-8") as f:     # /proc/self/cgroup: unreadable raises, never reads as "no service"
         name = f.read().strip().rsplit("/", 1)[-1]
     return name if name.endswith(".service") and not name.startswith("user@") else None

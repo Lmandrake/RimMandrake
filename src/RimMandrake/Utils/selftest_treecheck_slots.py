@@ -43,7 +43,8 @@ os.environ.pop(CHECK_HELD, None)
 # a machine's own settings (detached_helper.MACHINE_ENV, carried into every run since f7983efec6) are no input of these
 # cases: each case that needs one sets it. On SteveDesktop the inherited PUBLISH_TEXT_IN_SLOT=1 made the cases of a
 # text publish past held slots red there, and only there (2026-11-30, RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY)
-for _k in ("PUBLISH_TEXT_IN_SLOT", "RM_TREECHECK_SLOTS", "RM_PUBLISH_CHECK_SLOTS"):
+for _k in ("PUBLISH_TEXT_IN_SLOT", "RM_TREECHECK_SLOTS", "RM_PUBLISH_CHECK_SLOTS",
+           "RM_PUBLISH_SKIP_PIPELINE_CHECKS", "RM_PUBLISH_SKIP_TREE_CHECKS", "PUBLISH_KEPT_ROOT"):
     os.environ.pop(_k, None)
 # the machine's real load is not the load under test: the door subprocesses here run with the load gate off, and the
 # check runners (RUNNER) read the fake load that TCSLOTS_FAKE_LOAD names (default: under the line)
