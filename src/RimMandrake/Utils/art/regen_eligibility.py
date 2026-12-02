@@ -231,6 +231,7 @@ class Gate:
         #                                               patches whose xpath names it (#4: per-target-def attribution)
         self.patch_defs = set()                       # defNames a patch of ours draws a texture onto (a donor's gene too)
         self.surface_defs = {}                        # TerrainDef/WeatherDef defName -> (mod dir, {defName, overlay class names})
+        multi_tex = defaultdict(set)
         for x in src.rglob("*.xml"):
             r = x.relative_to(self.repo).as_posix()
             if "/textures/" in r.lower():
@@ -259,6 +260,10 @@ class Gate:
                             self.drawn[low(t)].add(r)
                 if not dn:
                     continue
+                if d.tag == "ThingDef" and (d.findtext("graphicData/graphicClass") or "").strip() == "Graphic_Multi":
+                    texpath = (d.findtext("graphicData/texPath") or "").strip()
+                    if texpath:
+                        multi_tex[dn].add(texpath)
                 race = (d.findtext("race") or "").strip() if d.tag == "PawnKindDef" else ""
                 for el in d.iter():
                     if isinstance(el.tag, str) and el.tag in TEXTAGS and (el.text or "").strip() and not list(el):
@@ -275,7 +280,7 @@ class Gate:
 
         self._scan_contract_paths(src)
         self._scan_commission_slots()
-        self._scan_owed_facings()
+        self._scan_owed_facings(multi_tex)
 
     def _scan_commission_slots(self):
         """A commissioned NEW look (EXTRA_ART_PER_BIOME_COMMISSION_1: a female, variant or young texture no def draws
@@ -299,19 +304,19 @@ class Gate:
                 self.drawn[low(t)].add(dn)
                 self.def_tex.setdefault(dn, set()).add(t)
 
-    def _scan_owed_facings(self):
-        """texPaths the facing census owes facings (src/RimMandrake/Utils/facing_art_owed.json: a creature drawn on one
-        picture, each line carried by an item; CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO). A MISSING facing of such a path
-        is a new slot, not a redraw of the one picture: it is judged at its own facing only (_renamed, _game_side). The
-        one picture itself, and any facing that exists or had a render registered at it, are judged as before."""
-        p = self.repo / "src/RimMandrake/Utils/facing_art_owed.json"
+    def _scan_owed_facings(self, multi_tex):
+        """Judge creature census and gravship audit gaps at their own facing slots."""
+        utils = self.repo / "src/RimMandrake/Utils"
+        creatures = utils / "facing_art_owed.json"
+        buildings = utils / "gravship_rotation_owed.json"
         self.owed = set()
-        if not p.is_file():
-            return
-        try:
-            self.owed = {key(t) for t in json.loads(p.read_text()).get("texPaths", [])}
-        except (OSError, ValueError) as e:
-            raise GateError(f"facing_art_owed.json unreadable: {e}") from e
+        if creatures.is_file():
+            self.owed.update(key(t) for t in json.loads(creatures.read_text())["texPaths"])
+        if buildings.is_file():
+            for group in json.loads(buildings.read_text())["groups"]:
+                if group["group"] == "MULTI_GAP":
+                    for dn in group["defs"]:
+                        self.owed.update(key(t) for t in multi_tex.get(dn, ()))
 
     def _owed_facing(self, rel: str) -> bool:
         return strip_facing(rel) != rel and key(strip_facing(rel)) in getattr(self, "owed", ())
@@ -458,7 +463,7 @@ class Gate:
     def _renamed(self, dn: str, rel: str) -> str | None:
         """A render for this def+path exists in the ledger, or the def now draws a render of ours elsewhere."""
         r0 = key(strip_facing(rel))
-        if self._owed_facing(rel):                 # a new facing of a one-picture creature: its own facing only
+        if self._owed_facing(rel):                 # a census gap: check its own facing only
             if self.by_face_regen.get(key(rel)):
                 return f"a render was registered at {key(rel)} ({self.by_face_regen[key(rel)][0]})"
             r0 = key(rel)

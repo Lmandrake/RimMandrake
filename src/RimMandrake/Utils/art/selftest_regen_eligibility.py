@@ -140,6 +140,35 @@ def it(rel):
     return f"{M}/Textures/{rel}.png"
 
 
+def t_gravship_gap_slots_keep_separate_history():
+    # A gravship audit gap names a Multi def. The reference south must not claim its missing north or sides.
+    root = build_repo()
+    owed = root / "src/RimMandrake/Utils/gravship_rotation_owed.json"
+    owed.parent.mkdir(parents=True)
+    owed.write_text(json.dumps({
+        "groups": [{"group": "MULTI_GAP", "defs": ["RM_Vat"]},
+                   {"group": "PICTURE_SPIN", "defs": ["RM_Unlisted"]}],
+    }))
+    (root / M / "Defs" / "vat.xml").write_text(
+        "<Defs>" + "".join(f"<ThingDef><defName>{dn}</defName><graphicData><texPath>Things/{dn}</texPath>"
+                           "<graphicClass>Graphic_Multi</graphicClass></graphicData></ThingDef>"
+                           for dn in ("RM_Vat", "RM_Unlisted")) + "</Defs>")
+    (root / M / "Textures/Things/RM_Vat_south.png").write_bytes(B["regen"])
+    vat_events = events() + [
+        var(30, sha(B["regen"]), kind="install", loc=it("Things/RM_Vat_south")),
+        var(31, "a" * 64, kind="artpipe", job="vat_west", res="Things/RM_Vat"),
+        var(32, "b" * 64, kind="artpipe", job="unlisted_south", res="Things/RM_Unlisted"),
+    ]
+    vat = gate(root, idx=A.Index(vat_events),
+               game_classify=lambda res: {"cat": "OURS"} if res == "Things/RM_Vat" else game_classify(res),
+               game_file=lambda res: [("mandrake.rm.biomes", root / it("Things/RM_Vat_south"))])
+    for dn, facing, want in [("RM_Vat", "north", "NONE"), ("RM_Vat", "east", "NONE"),
+                             ("RM_Vat", "south", "REFUSED_REGEN"), ("RM_Vat", "west", "REFUSED_REGEN"),
+                             ("RM_Unlisted", "east", "REFUSED_REGEN")]:
+        v = vat.classify(row(dn, install_to=it(f"Things/{dn}_{facing}"), facing=facing))
+        check(v["verdict"] == want, f"gravship gap: {dn} {facing} is {want}", v)
+
+
 def main() -> int:
     root = build_repo()
     g = gate(root)
@@ -290,6 +319,8 @@ def main() -> int:
     for p in ("o.xml",):
         (root / M / "Defs" / p).unlink()
     owed_p.unlink()
+
+    t_gravship_gap_slots_keep_separate_history()
 
     # fail closed: the gate cannot be built -> GateError, and submit files nothing
     class Blind:
