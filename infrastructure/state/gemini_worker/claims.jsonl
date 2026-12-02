@@ -26,3 +26,4 @@
 {"claim_id": null, "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "asks for the control store", "sha": null, "ticket": "RIMMANDRAKE_AUDIT_CONDUCTOR_WORDS_AGAINST_OUTCOMES_ADVERSARIAL", "time": "2026-12-02T20:52:59Z"}
 {"claim_id": null, "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "no outcome check on marked ticket", "sha": null, "ticket": "RIMMANDRAKE_CLOSE_SWITCH_REQUEST_ONCE_MET_OLD_ONE_REFIRED", "time": "2026-12-02T20:59:58Z"}
 {"claim_id": null, "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "no outcome check on marked ticket", "sha": null, "ticket": "RIMMANDRAKE_STOP_ACCOUNT_PLAN_DOUBLE_SWITCH_FIVE_SEQUENCES_SIM_FOUND", "time": "2026-12-02T21:01:42Z"}
+{"claim_id": "gw-25741d3f2a86", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_RESUME_GEMINI_WORKER_AFTER_STOP_STAYED_UNLOADED", "time": "2026-12-02T21:36:09Z"}
