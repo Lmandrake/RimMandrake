@@ -1576,3 +1576,10 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-01-workshop-intake/boundary.md` and `src/RimMandrake/rimflow/selftest_workshop_intake.py` whole against the real intake code in `list_dispatch.py`, `list_shape.py`, `roles/list_shape.md`, and `work_bundle.py`. Verified `boundary_check.py` reads 4 of 4 promises covered, and `selftest_workshop_intake.py` passes standalone, under `RM_DOOR_NO_LIVE_READS=1`, and under `run_selftests.py --only` (`PASS 1/1`, 0.2 s) without touching live stores. Marked both clean; `new_machinery_review.py holds` exited 0.
 - landed: main
 - machine: Archmagi (WSL); nothing
+
+
+## RIMMANDRAKE_DROP_PROVABLY_DEAD_TICKETS_BY_PROGRAM_NOT_BY_REREAD_RUN   2026-12-01 20:30 PST
+- result: LANDED
+- sha: 27f954f7030b1bc03c343a4a5c1cb34043b05537
+- outcome check: holds
+- machine: MT-515497
