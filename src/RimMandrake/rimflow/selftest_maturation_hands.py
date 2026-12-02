@@ -923,9 +923,11 @@ def his_walk_main():
                 {"from": "his_walk", "to": "offline_build", "at": MH.iso(t0 + 200), "by": "OWNER", "why": "walk 2"},
                 {"from": "his_walk", "to": "in_game", "at": MH.iso(t0 + 300), "by": "DISPATCH", "why": "checks owed"},
                 {"from": "in_game", "to": "passed", "at": MH.iso(t0 + 400), "by": "OWNER", "why": "skip"},
-                # 2026-11-26 (ExplosiveKnockback 0.2.0): the Conductor records HIS words as the walk verdict
+                # 2026-11-26 (ExplosiveKnockback 0.2.0): the Conductor records HIS words as the walk verdict; the move
+                # carries his --owner-said event (a reason that only mentions his words does not fold)
                 {"from": "his_walk", "to": "passed", "at": MH.iso(t0 + 500), "by": "CONDUCTOR",
-                 "why": "his live walk on ArchBig; his words pass the version: ALL WALK ITEMS PASS"},
+                 "why": "his live walk on ArchBig; his words pass the version: ALL WALK ITEMS PASS",
+                 "confirmed": {"owner_said": "OWNER:1795714498917797906"}},
                 {"from": "his_walk", "to": "in_game", "at": MH.iso(t0 + 600), "by": "CONDUCTOR", "why": "tick stuck"},
                 # 2026-12-02 (GimmeSomeSlack 0.3.0, FlowWorks 0.2.0): next-version opens a version only on his recorded
                 # scope answer, and records it on the move; a move that carries it is his act. One without stays open.
