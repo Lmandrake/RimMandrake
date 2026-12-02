@@ -36,7 +36,7 @@ plus every src/**/Assemblies/*.dll (our own, so patches on our own classes resol
 
 USAGE
     python3 src/RimMandrake/Utils/lint_harmony_targets.py [--mod FlowWorks] [--root DIR] [-v]
-Exit 0 = no MISSING_MEMBER / ARITY / MISSING_TYPE. The last line is the census:
+Exit 0 = no MISSING_MEMBER / ARITY / MISSING_TYPE / NO_FEATURE / BAD_FEATURE. The last line is the census:
     HARMONY-LINT targets N | ok K | missing M | arity A | missing-type T | unresolved U | dynamic D | feature-findings F
 """
 import argparse
@@ -154,8 +154,9 @@ def load_index(paths, verbose=False):
         idx = None
         if os.path.exists(cp):
             try:
-                idx = json.load(open(cp, encoding="utf-8"))
-            except ValueError:
+                with open(cp, encoding="utf-8") as cf:
+                    idx = json.load(cf)
+            except (OSError, ValueError):
                 idx = None
         if idx is None:
             if verbose:
@@ -192,13 +193,14 @@ def has_member(index, type_full, kind, name, arity=None):
             if name in e["fields"]:
                 return "OK", t
         else:
-            mname = {"getter": "get_" + name, "setter": "set_" + name, "ctor": ".ctor"}.get(kind, name)
+            mname = {"getter": "get_" + name, "setter": "set_" + name, "ctor": ".ctor",
+                     "cctor": ".cctor"}.get(kind, name)
             if mname in e["methods"]:
                 cs = e["methods"][mname]
                 counts += cs
                 if arity is None or arity in cs or -1 in cs:
                     return "OK", t
-                if kind == "ctor":            # constructors are not inherited
+                if kind in ("ctor", "cctor"):  # constructors are not inherited
                     break
         t = e["base"]
         seen += 1
@@ -414,8 +416,8 @@ def judge(index, t, usings):
             return "UNRESOLVED", "type %s not in any indexed assembly; file imports %s" % (t["type"], foreign[:3])
         return "MISSING_TYPE", "type %s is in no indexed assembly" % t["type"]
     mt = (t.get("mtype") or "").lower()
-    kind = {"getter": "getter", "setter": "setter", "constructor": "ctor", "field": "field",
-            "method": "method", "normal": "method", "": "method"}.get(mt, "method")
+    kind = {"getter": "getter", "setter": "setter", "constructor": "ctor", "staticconstructor": "cctor",
+            "field": "field", "method": "method", "normal": "method", "": "method"}.get(mt, "method")
     if kind == "method" and t.get("member") is None:
         return "DYNAMIC", "type only, no member in the attribute"
     best = None
@@ -470,7 +472,7 @@ def feature_findings(texts):
     for path, text in sorted(texts.items()):
         for s, e, _ in _attr_spans(text):
             tail = text[e:e + 600]
-            m = re.match(r"((?:\s|\[[^\]]*\]|//[^\n]*\n)*)(?:public|internal|static|sealed|partial|\s)*(?:class|struct)\s+(\w+)",
+            m = re.match(r"((?:\s|\[[^\]]*\]|//[^\n]*\n)*)(?:public|internal|private|protected|static|sealed|partial|\s)*(?:class|struct)\s+(\w+)",
                          tail)
             if not m:
                 continue
@@ -510,7 +512,8 @@ def run(root, mod=None, index=None, verbose=False, out=sys.stdout):
         index = load_index(default_dlls(root), verbose)
     rows = []
     for p in sorted(source_files(root, mod)):
-        text = strip_comments(open(p, encoding="utf-8", errors="replace").read())
+        with open(p, encoding="utf-8", errors="replace") as fh:
+            text = strip_comments(fh.read())
         if "HarmonyPatch" not in text and "AccessTools." not in text and "FieldRefAccess" not in text:
             continue
         usings = set(_USING.findall(text))
@@ -522,8 +525,8 @@ def run(root, mod=None, index=None, verbose=False, out=sys.stdout):
     for p in source_files(root, mod):
         rel = os.path.relpath(p, os.path.join(root, "src")).split(os.sep)
         key = os.sep.join(rel[:rel.index("Source")]) if "Source" in rel else rel[0]
-        by_mod.setdefault(key, {})[os.path.relpath(p, root)] = strip_comments(
-            open(p, encoding="utf-8", errors="replace").read())
+        with open(p, encoding="utf-8", errors="replace") as fh:
+            by_mod.setdefault(key, {})[os.path.relpath(p, root)] = strip_comments(fh.read())
     for key, texts in sorted(by_mod.items()):
         for v, w, d in feature_findings(texts):
             rows.append((v, {"where": w, "kind": "feature", "type": key, "member": None}, d))
