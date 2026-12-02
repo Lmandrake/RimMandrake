@@ -350,11 +350,13 @@ def main():
     door("jawa/difficulty_tune", {"threatScale": 0.5})
     check(len(owed()) == 1, "R11 after restore the door owes again (the guard is released)")
 
-    # R10 CLI
+    # R10 CLI — owe to a dead pid (not this live test process: without RM_ROLE_UNIT/CLAUDE_CODE_SESSION_ID,
+    # owner_key() is pid:<self>, which R12 leaves in flight as a live owner)
     reset()
     g = Game()
     g.dbg["enableStoryteller"] = False
-    wrapup.owe("setting", "x", "x", extra={"key": "debug_settings:enableStoryteller", "orig": True})
+    wrapup.owe("setting", "x", "x", owner="pid:999999999",
+               extra={"key": "debug_settings:enableStoryteller", "orig": True})
 
     class RB(object):
         call = staticmethod(g.call)
@@ -372,7 +374,8 @@ def main():
               % buf.getvalue())
         g.dbg["enableStoryteller"] = False
         g.stuck.add("enableStoryteller")
-        wrapup.owe("setting", "x", "x", extra={"key": "debug_settings:enableStoryteller", "orig": True})
+        wrapup.owe("setting", "x", "x", owner="pid:999999999",
+                   extra={"key": "debug_settings:enableStoryteller", "orig": True})
         buf = io.StringIO()
         with redirect_stdout(buf):
             code = wrapup.main(["restore"])
