@@ -37,6 +37,16 @@ from rimbridge_client import RimBridge, resolve_endpoint
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 BASELINE = os.path.join(REPO, "infrastructure", "output", "inhabited_soak_baseline.json")
 CAT = "Inhabited"
+PROBES = (
+    ("Sibling", "the cross-reference to a free colonist"),
+    ("eye", "the missing-eye hediff"),
+    ("Abrasive", "the trait"),
+)
+
+
+def missing_probes(lines):
+    joined = "\n".join(lines)
+    return [probe for probe, _ in PROBES if re.search(probe, joined, re.I) is None]
 
 
 def find_action(rb, label):
@@ -98,9 +108,22 @@ def main():
                 print("- %-32s success=%s  %d log line(s)" % (label, r.get("success"), len(logs)))
                 for l in capture_report(logs)[:6]:
                     print("    %s" % l)
+                if not r.get("success"):
+                    print("ERROR: setup step %r failed (%s) - baseline not written"
+                          % (label, r.get("message")))
+                    return 2
+            report = capture_report(steps[-1]["logs"])
+            if not report:
+                print("ERROR: Report roster emitted 0 Inhabited lines - baseline not written")
+                return 2
+            absent = missing_probes(report)
+            if absent:
+                print("ERROR: baseline missing required probe(s) %s - test not armed; baseline not written"
+                      % (", ".join(absent),))
+                return 2
             data = {"capturedUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                     "ticksGame": gi.get("ticksGame"), "steps": steps,
-                    "report": capture_report(steps[-1]["logs"])}
+                    "report": report}
             d = os.path.dirname(a.baseline)
             if d and not os.path.isdir(d):
                 os.makedirs(d)
@@ -116,13 +139,16 @@ def main():
             return 2
         base = json.load(io.open(a.baseline, encoding="utf-8"))
         r, logs = run(rb, "Report roster")
+        if not r.get("success"):
+            print("ERROR: Report roster failed (%s)" % r.get("message"))
+            return 2
         now = capture_report(logs)
         was = base.get("report") or []
         print("baseline captured %s, %d line(s); now %d line(s)" % (base.get("capturedUtc"), len(was), len(now)))
 
-        same = (was == now)
-        print("\nIDENTICAL: %s" % ("✅ yes" if same else "❌ no"))
-        if not same:
+        same = bool(was) and (was == now)
+        print("\nIDENTICAL: %s" % ("✅ yes" if same else "❌ no" + (" (empty baseline)" if not was else "")))
+        if was != now:
             for i in range(max(len(was), len(now))):
                 b = was[i] if i < len(was) else "(absent)"
                 n = now[i] if i < len(now) else "(absent)"
@@ -132,12 +158,13 @@ def main():
         # The three fields that a shallow re-serialisation drops while leaving a
         # plausible pawn behind. Checked by name, not by counting lines.
         joined = "\n".join(now)
-        for probe, why in (("Sibling", "the cross-reference to a free colonist"),
-                           ("eye", "the missing-eye hediff"),
-                           ("Abrasive", "the trait")):
+        all_probes = True
+        for probe, why in PROBES:
             hit = re.search(probe, joined, re.I) is not None
+            if not hit:
+                all_probes = False
             print("  %s %-10s %s" % ("✅" if hit else "🔴", probe, why))
-        return 0 if same else 1
+        return 0 if (same and all_probes) else 1
 
 
 if __name__ == "__main__":
