@@ -114,6 +114,9 @@ class VanillaFire:
         """Both fire engines use the same optional long-spotting rule."""
         if not sim.spotting or wind.strength < 3:
             return
+        when = sim.tick if born is None else born
+        if sim.ember_rule and not sim.ember_rule.can_launch(sim, cell, wind, when):
+            return
         # Rate per 150 eligible source ticks. The extra range is an experiment,
         # separate from the vanilla short-ring spark.
         chance = min(.14, .00065 * wind.strength ** 2) * sim.world.dryness
@@ -129,6 +132,13 @@ class VanillaFire:
                   round(cell[1] + reach * wy + lateral * wx))
         if work:
             work.charge(6, target if inside(target) else None)
-        if (sim.available(target) and rng.random() < sim.world.flammability(target)
-                and VanillaFire.clear_shot(sim, cell, target, work) and sim.light(target, born=born)):
+        can_light = sim.available(target) and rng.random() < sim.world.flammability(target)
+        if not (can_light or (sim.ember_observer and inside(target))):
+            return
+        if not VanillaFire.clear_shot(sim, cell, target, work):
+            return
+        lit = can_light and sim.light(target, born=when)
+        if lit:
             sim.spots.add(target)
+        if sim.ember_observer:
+            sim.ember_observer(when, cell, target, lit)

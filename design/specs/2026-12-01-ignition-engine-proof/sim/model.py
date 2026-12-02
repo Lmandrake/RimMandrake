@@ -187,10 +187,12 @@ class Work:
 
 class Simulation:
     def __init__(self, world, engine, smoke=None, wind=lambda _: Wind(0, 0),
-                 seed=11, spotting=False, defence=None, measure=False, ember_reach=1.):
+                 seed=11, spotting=False, defence=None, measure=False, ember_reach=1.,
+                 ember_rule=None, ember_observer=None):
         self.world, self.engine, self.air, self.wind = world, engine, smoke, wind
         self.spotting, self.defence = spotting, defence
         self.ember_reach = ember_reach
+        self.ember_rule, self.ember_observer = ember_rule, ember_observer
         self.random = Random(seed)
         self.ember_random = Random(seed + 10000)
         self.work = Work() if measure else None
@@ -238,6 +240,8 @@ class Simulation:
             if self.defence:
                 self.defence.update(self)
             wind = self.wind(self.tick)
+            if self.ember_rule:
+                self.ember_rule.update(self, wind)
             self.engine.step(self, wind, self.work)
             if self.air:
                 self.air.step(self, wind, self.work)

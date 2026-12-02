@@ -83,29 +83,46 @@ def regime(spread):
     return "creeps"
 
 
-def defence_trial(engine, strength, dryness, seed, approach, horizon=TRIAL_END, refill=180, spotting=True, ember_reach=1.):
-    world = World(default=Fuel.BARE, dryness=dryness)
-    lower, upper = LANE_Y
-    world.fill(20, lower, 195, upper, Fuel.DRY)
-    crew = WaterCrew(refill=refill) if approach == "water" else None
-    sim = Simulation(world, engine, wind=steady(strength), seed=seed, spotting=spotting, defence=crew,
-                     ember_reach=ember_reach)
-    start(sim, [(50, y) for y in range(120, 130)])
-    prepared = approach in ("backburn", "wet_only")
-    wet = None
-    for end in range(120, horizon + 1, 120):
-        if prepared and sim.tick < LINE_READY <= end:
+class DefenceLane:
+    """The proof's fixture, with exact preparation times and any sampling schedule."""
+
+    def __init__(self, engine, strength, dryness, seed, approach, refill=180, **sim_options):
+        world = World(default=Fuel.BARE, dryness=dryness)
+        world.fill(20, LANE_Y[0], 195, LANE_Y[1], Fuel.DRY)
+        crew = WaterCrew(refill=refill) if approach == "water" else None
+        self.sim = Simulation(world, engine, wind=steady(strength), seed=seed, defence=crew, **sim_options)
+        start(self.sim, [(50, y) for y in range(120, 130)])
+        self.approach = approach
+        self.prepared = approach in ("backburn", "wet_only")
+        self.wet = None
+        if self.sim.ember_rule:
+            self.sim.ember_rule.update(self.sim, self.sim.wind(0))
+
+    def advance(self, end):
+        sim = self.sim
+        lower, upper = LANE_Y
+        if self.prepared and sim.tick < LINE_READY <= end:
             sim.advance(LINE_READY)
-            wet = WetLine(sim, LINE - 1, lower, LINE + 2, upper)
-            if approach == "backburn":
+            self.wet = WetLine(sim, LINE - 1, lower, LINE + 2, upper)
+            if self.approach == "backburn":
                 start(sim, [(LINE - 2, y) for y in range(lower, upper)])
-        if wet and sim.tick < LINE_READY + WET_TIME <= end:
+        if self.wet and sim.tick < LINE_READY + WET_TIME <= end:
             sim.advance(LINE_READY + WET_TIME)
-            wet.drain(sim)
+            self.wet.drain(sim)
         sim.advance(end)
-        if any(x >= SAFE for x, y in sim.ignited):
+
+    @property
+    def finished(self):
+        return not self.sim.fire and (not self.prepared or self.sim.tick >= LINE_READY)
+
+
+def defence_trial(engine, strength, dryness, seed, approach, horizon=TRIAL_END, refill=180, spotting=True, ember_reach=1.):
+    lane = DefenceLane(engine, strength, dryness, seed, approach, refill, spotting=spotting, ember_reach=ember_reach)
+    for end in range(120, horizon + 1, 120):
+        lane.advance(end)
+        if any(x >= SAFE for x, y in lane.sim.ignited):
             return end
-        if not sim.fire and (not prepared or end >= LINE_READY):
+        if lane.finished:
             break
     return None
 

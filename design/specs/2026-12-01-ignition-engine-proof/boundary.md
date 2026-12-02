@@ -38,3 +38,29 @@ calibration, and no timing claims about the game. The strips need a visual check
 
 `sim/metrics.py` counts the specified workloads and `sim/picks.py` creates the three decision sheets. The numeric
 results and fixed framing are checked against the reproduced output and inspected on the rendered images.
+
+## Conditional long embers
+
+`sim/ember_extreme.py` takes the proof's steady east wind and uniform grass dryness. It uses the same defence lane
+and control and breach checks in `sim/experiments.py`. A trajectory callback in `sim/model.py` and `sim/vanilla.py`
+can record where the coal went and whether it lit fuel. Legacy trials can leave the rule and callback off.
+
+- A fire in qualifying wind and fuel gives its sign before launch. The sign drops in a lull.
+  `test_warning_tracks_fire_and_wind_before_the_first_launch`.
+- Fresh fuel heats before it can throw a long ember.
+  `test_fresh_fuel_must_warm_even_while_an_old_front_can_launch`.
+- Crossing a line, lighting a spot and losing protected ground are distinct readings.
+  `test_crossing_is_distinct_from_ignition_and_from_direct_breach`.
+- The combined rule allows a reference walk before the first crossing and loss in the witness bin.
+  One step below, the back-burn holds and there is no long ember.
+  `test_extreme_crosses_after_a_walker_can_clear_and_neighbour_does_not`.
+- Short embers can light fuel without jumping the whole strip.
+  `test_short_embers_can_light_fuel_but_do_not_jump_the_strip`.
+- Recording a trial leaves the legacy breach checkpoint alone.
+  `test_passive_recording_preserves_the_proof_reading`.
+- A prebuilt wide break holds outside the extreme and against short embers. In the witness extreme the first
+  spot over the break breaches it. `test_prebuilt_wide_break_holds_until_long_spotting_crosses`.
+
+`sim/ember_picks.py` shows the grid and two matched runs with the break already in place. It uses Pillow and the
+existing plume renderer. Crossing and ignition have no flight time in this model. The walking comparison is
+geometric, and neither smoke nor pawn behaviour changes the scored results. The images need a visual check.

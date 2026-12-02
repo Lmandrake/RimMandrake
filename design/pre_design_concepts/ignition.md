@@ -172,7 +172,7 @@ What these words settle:
   and the wave of air from a large fire (`design/concepts/ExplosiveKnockback/version/next_version/scope_proposal_0.3.0.md`).
 - His earlier ruling still binds: nothing that Pyrelands ships today leaves Pyrelands until Ignition is a sound home.
 
-Not yet answered by him: the engine (ours to prove), what ash lies on, and the choices that wait (crafts and chores,
+Not yet answered by him: what ash lies on and the choices that wait (crafts and chores,
 smoke on the world map, gases of other makers, hooks for faction work).
 
 ## 1. His words
@@ -314,7 +314,8 @@ timed terrain burn for the tar blaze.
   is not safety by itself; night fires become beautiful and frightening. **Size:** vanilla already throws a `Spark`
   projectile; the work is range by wind, the look, and the landing rule. **Needs:** *One wind*; a visible projectile
   or fleck with a real landing cell. **Risk:** loss that feels random. The brake: an ember dies on stone, wet ground,
-  bare ash and green crops, and every ember that can land is drawn.
+  bare ash and green crops, and every ember that can land is drawn. Long jumps are reserved for the visible
+  extreme ruled on 2026-12-01.
 - **Ground, brush and crown fire** (large). **Sees:** a grass fire runs fast and low and passes under big
   trees. Where brush stands under the trees, the trees torch one by one. In a gale the fire runs through the crowns
   faster than a person. **Why:** the player manages the understory to keep a forest safe; a crown fire is a rare
@@ -1461,8 +1462,10 @@ Each fork has its options, and what each gains and costs. Where I have a lean, i
   side flows back along the surface toward the day side (`design/Jawa/proposals/weather_suite_deep_design.md` §4).
   A third option: the wind wanders and the planet only biases it. This fixes where smoke, ash and dunes go on every
   map, so it should be ruled once. No lean: it is his world.
-- **Which engine.** Section 5. *My lean:* Plumes and Rooms, because the look and the harm are one thing in it and it
-  is cheap on a large map; with a small field only where rooms and pits need one.
+- **Which engine. Answered 2026-12-01.** “Moving edge + plumes (Recommended)” on the card. Pairing E keeps
+  the Kernel moving edge with Plumes and Rooms.
+- **What long embers do at first. Answered 2026-12-01.** “Only in a visible extreme” on the card.
+  [The sign and its conditions](../specs/2026-12-01-ignition-ember-extreme/one_page.md) are swept in the kept simulator.
 - **What does ash lie on.** The sand grid: all of vanilla's snow and sand behaviour for free, and no ash on a dune
   map. Its own grid: ash anywhere, and much of that behaviour written twice. A ledger beside the sand grid: both on
   one cell, and a new thing to keep true. This also decides whether deep ash hides grass, which reverses the bar
@@ -1540,8 +1543,18 @@ Each fork has its options, and what each gains and costs. Where I have a lean, i
 
 ## Engine proof, 2026-12-01
 
-[Offline comparison and pick images](../specs/2026-12-01-ignition-engine-proof/one_page.md). The recommendation is
-the Kernel edge with Plumes and Rooms. Three simulator readings for that mix:
+[Offline comparison and pick images](../specs/2026-12-01-ignition-engine-proof/one_page.md). His card picks,
+about 9:34 PM PST on 2026-12-01:
+
+- Engine: “Moving edge + plumes (Recommended)”
+- Long embers: “Only in a visible extreme”
+
+His words about the simulator, about 9:33 PM PST:
+
+> That was some beautiful simulating you did. Well done. Keep that simulation.
+
+The kept simulator now has the [ember extreme sign and sweep](../specs/2026-12-01-ignition-ember-extreme/one_page.md).
+Three simulator readings for the Kernel edge with Plumes and Rooms:
 
 - Very hard wind pushes the dry-grass head to **6.0 cells per second**.
 - In strong wind the harmful plume reaches **15 cells** beyond the standard source.
