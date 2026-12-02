@@ -23,11 +23,35 @@ destination is always either the whole old file or the whole new one. It does no
 RimWorld or RimSort writing the same path a moment later.
 """
 import fcntl
+import itertools
 import os
 import shutil
 import time
 
 __all__ = ["atomic_copy"]
+
+_SEQ = itertools.count()
+
+
+def _create_temp(dst):
+    """Create a per-call unique temp file beside `dst` with O_EXCL."""
+    pid = os.getpid()
+    while True:
+        tmp = "%s.tmp.%d.%d.%d" % (dst, pid, time.time_ns(), next(_SEQ))
+        try:
+            fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+            return tmp, fd
+        except FileExistsError:
+            continue
+
+
+def _write_all(fd, data):
+    view = memoryview(data)
+    while view:
+        n = os.write(fd, view)
+        if n <= 0:
+            raise OSError("short write returned %d bytes" % n)
+        view = view[n:]
 
 
 def atomic_copy(src, dst):
@@ -36,8 +60,7 @@ def atomic_copy(src, dst):
     The temp file is created beside `dst` — same directory, therefore same
     filesystem, which is what makes `os.replace` a rename rather than a copy.
     """
-    tmp = "%s.tmp.%d.%d" % (dst, os.getpid(), time.time_ns())
-    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+    tmp, fd = _create_temp(dst)
     try:
         try:
             fcntl.flock(fd, fcntl.LOCK_EX)
@@ -49,22 +72,24 @@ def atomic_copy(src, dst):
                     chunk = f.read(1 << 20)
                     if not chunk:
                         break
-                    os.write(fd, chunk)
+                    _write_all(fd, chunk)
             os.fsync(fd)
         finally:
             try:
                 fcntl.flock(fd, fcntl.LOCK_UN)
             except OSError:
                 pass
-    except BaseException:
         os.close(fd)
+        fd = None
+        shutil.copystat(src, tmp)   # copy2's other half: mtime/mode, before it is published
+        os.replace(tmp, dst)
+    except BaseException:
+        if fd is not None:
+            os.close(fd)
         # Never leave a stray tmp behind for the next snapshot()'s md5 sweep to find.
         try:
             os.unlink(tmp)
         except OSError:
             pass
         raise
-    os.close(fd)
-    shutil.copystat(src, tmp)   # copy2's other half: mtime/mode, before it is published
-    os.replace(tmp, dst)
     return dst
