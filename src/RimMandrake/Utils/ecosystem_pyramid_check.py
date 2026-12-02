@@ -113,8 +113,12 @@ def load_threshold_pct(canon_path=CANON):
         raise RuntimeError(
             "PyYAML is not installed, so canon.yml cannot be read.\n"
             "  pip install --user PyYAML") from exc
-    with open(canon_path, encoding="utf-8") as fh:
-        canon = yaml.safe_load(fh)
+    try:
+        with open(canon_path, encoding="utf-8") as fh:
+            canon = yaml.safe_load(fh)
+    except (OSError, yaml.YAMLError) as exc:
+        raise RuntimeError(
+            "UNMEASURED: cannot read %s: %s" % (canon_path, exc)) from exc
     try:
         law = canon["ecosystem_laws"]["food_pyramid"]
         return float(law["threshold_pct"])
@@ -295,7 +299,7 @@ def report(verdicts, threshold_pct, out=sys.stdout):
                       "reweight.", file=out)
                 continue
             print("    %.1f%% small, needs %.0f%%. Existing SMALL entries "
-                  "(boost these, don't cut the rest):" % (v.small_pct, ),
+                  "(boost these, don't cut the rest):" % (v.small_pct, threshold_pct),
                   file=out)
             if v.small_entries:
                 for a, c, bs in sorted(v.small_entries, key=lambda e: -e[1]):

@@ -100,6 +100,43 @@ def t_threshold_pct_comes_from_canon_yml_not_hardcoded():
                           "this checker's assumption is stale" % pct)
 
 
+def t_report_prints_failing_and_empty_biomes_without_crashing():
+    import io
+    buf = io.StringIO()
+    verdicts = [
+        epc.BiomeVerdict(
+            biome="RUT_GoodBiome", verdict="PASS", small_pct=75.0,
+            small_c=3.0, large_c=1.0, n_defs=2, unresolved=[],
+            small_entries=[("Rat", 3.0, 0.2)], large_entries=[("Muffalo", 1.0, 2.0)],
+            shortfall_small_c=0.0),
+        epc.BiomeVerdict(
+            biome="RUT_HeavyBiome", verdict="FAIL", small_pct=40.0,
+            small_c=40.0, large_c=60.0, n_defs=3, unresolved=[("Ghost", 1.0)],
+            small_entries=[("Rat", 40.0, 0.2)], large_entries=[("Muffalo", 60.0, 2.0)],
+            shortfall_small_c=20.0),
+        epc.BiomeVerdict(
+            biome="RUT_EmptyBiome", verdict="EMPTY", small_pct=None,
+            small_c=0.0, large_c=0.0, n_defs=0, unresolved=[],
+            small_entries=[], large_entries=[], shortfall_small_c=0.0),
+    ]
+    epc.report(verdicts, 50.0, out=buf)
+    text = buf.getvalue()
+    assert "1 of 3 owned biome roster(s) PASS the 50% floor." in text, text
+    assert "40.0% small, needs 50%." in text, text
+    assert "needs >= 20.00 more small commonality" in text, text
+    assert "1 unresolved defName(s)" in text, text
+    assert "RUT_EmptyBiome — EMPTY" in text, text
+
+
+def t_unreadable_canon_raises_runtime_error_for_unmeasured_exit():
+    try:
+        epc.load_threshold_pct("/nonexistent/path/to/canon.yml")
+    except RuntimeError as exc:
+        assert "UNMEASURED" in str(exc) or "canon.yml" in str(exc), str(exc)
+    else:
+        raise AssertionError("expected RuntimeError for missing canon.yml")
+
+
 UNIT_TESTS = [
     t_all_small_passes_at_100pct,
     t_all_large_fails_at_0pct_with_correct_shortfall,
@@ -109,6 +146,8 @@ UNIT_TESTS = [
     t_empty_roster_is_its_own_verdict_not_a_silent_pass_or_skip,
     t_all_unresolved_roster_is_also_empty_not_a_silent_pass,
     t_threshold_pct_comes_from_canon_yml_not_hardcoded,
+    t_report_prints_failing_and_empty_biomes_without_crashing,
+    t_unreadable_canon_raises_runtime_error_for_unmeasured_exit,
 ]
 
 
