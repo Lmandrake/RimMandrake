@@ -263,21 +263,33 @@ def regened_pictures(recs, rs: dict | None = None) -> dict:
 
 def regen_counts(recs, rs: dict | None = None) -> dict:
     """{def: rounds filed in the CURRENT series}. Series 0: the number of REGENed PICTURES (one picture judged REGEN
-    in two runs is one round). After a reset: 1 (round 1 re-filed by the reset) + REGENed pictures dated after it."""
+    in two runs is one round). After a reset: 1 (round 1 re-filed by the reset) + REGENed pictures dated after it
+    (following renames through `subject()`)."""
     rs = resets() if rs is None else rs
+    memo = _subject_memo() if rs else None
     n, seen = {}, set()
+    reset_post, reset_seen = {}, set()
     for _, r in recs:
         d = r["subject"]
         if r.get("decision") != "REGEN" or not _in_series(r, rs):
             continue
         k = picture_key(r)
-        if k is not None:
-            if (d, k) in seen:
-                continue
-            seen.add((d, k))
-        n[d] = n.get(d, 0) + 1
-    for d in rs:
-        n[d] = n.get(d, 0) + 1
+        if rs and record(d, rs) is not None:
+            n.setdefault(d, 0)
+            sub = subject(d, memo)
+            if k is not None:
+                if (sub, k) in reset_seen:
+                    continue
+                reset_seen.add((sub, k))
+            reset_post[sub] = reset_post.get(sub, 0) + 1
+        else:
+            if k is not None:
+                if (d, k) in seen:
+                    continue
+                seen.add((d, k))
+            n[d] = n.get(d, 0) + 1
+    for d in set(rs) | {d for d in n if rs and record(d, rs) is not None}:
+        n[d] = 1 + reset_post.get(subject(d, memo), 0)
     return n
 
 
@@ -288,9 +300,11 @@ def apply_to_rounds(rounds: dict, recs, rs: dict | None = None) -> dict:
     if not rs:
         return rounds
     cnt = regen_counts(recs, rs)
+    memo = _subject_memo()
+    by_sub = {subject(d, memo): cnt[d] for d in cnt if record(d, rs) is not None}
     out = dict(rounds)
-    for d in rs:
-        out[d] = cnt.get(d, 1)
+    for d in set(rs) | {d for d in out if record(d, rs) is not None}:
+        out[d] = cnt.get(d, by_sub.get(subject(d, memo), 1))
     return out
 
 
