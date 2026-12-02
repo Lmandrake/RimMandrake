@@ -47,7 +47,7 @@ if [ "$rc" != 0 ] && [ -z "${FINDINGS_JUDGE_RETRY:-}" ] && \
   wait_s="$(echo "$verdict" | awk '{print $2}')"
   unit=rm-findings-judge-retry     # one name: systemd-run refuses a second retry while one is pending
   # a wall-clock due time, never --on-active: every daemon-reload restarts an OnActiveSec count
-  due="$(date -u -d "@$(($(date +%s) + wait_s))" '+%Y-%m-%d %H:%M:%S UTC')"
+  due="$(python3 -c 'import sys, time; print(time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(time.time() + int(sys.argv[1]))))' "$wait_s")"
   "${FINDINGS_JUDGE_SYSTEMD_RUN:-systemd-run}" --user --quiet --collect --unit "$unit" --on-calendar="$due" \
     --timer-property=AccuracySec=1s --timer-property=RemainAfterElapse=no \
     --working-directory "$ROOT" --setenv FINDINGS_JUDGE_RETRY=1 --setenv "PATH=$PATH" \

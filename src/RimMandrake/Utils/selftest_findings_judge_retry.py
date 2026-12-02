@@ -47,6 +47,9 @@ def tree(d, result, rc):
     os.makedirs(u)
     for f in ("findings_judge.sh", "findings_judge_retry.py", "findings_judge_prompt.md", "findings_judge_friday.md"):
         shutil.copy(os.path.join(HERE, f), u)
+    for name in os.listdir(HERE):            # rimflow imports Utils helpers (account_stop_notice, rmpaths, ...)
+        if name.endswith(".py") and not os.path.exists(os.path.join(u, name)):
+            os.symlink(os.path.join(HERE, name), os.path.join(u, name))
     for pkg in ("rimflow", "contracts"):     # role_launch (the classifier) and what it imports
         os.symlink(os.path.join(HERE, "..", pkg), os.path.join(d, "src", "RimMandrake", pkg))
     fake = {os.path.join(u, "claude_bounded.sh"): "#!/bin/sh\ncat <<'J'\n%s\nJ\nexit %d\n" % (json.dumps(result), rc),
@@ -60,24 +63,29 @@ def tree(d, result, rc):
 
 def run(result, rc, retry=False):
     d = tempfile.mkdtemp(prefix="fjr_")
-    tree(d, result, rc)
-    out = os.path.join(d, "out")
-    env = dict(os.environ, FINDINGS_JUDGE_OUT=out, FINDINGS_JUDGE_SYSTEMD_RUN=os.path.join(d, "systemd-run"))
-    env.pop("FINDINGS_JUDGE_RETRY", None)
-    if retry:
-        env["FINDINGS_JUDGE_RETRY"] = "1"
-    p = subprocess.run(["bash", os.path.join(d, "src", "RimMandrake", "Utils", "findings_judge.sh")], env=env,
-                       capture_output=True, text=True, timeout=120)
-    calls = open(os.path.join(d, "calls")).read().splitlines() if os.path.exists(os.path.join(d, "calls")) else []
-    retries = open(os.path.join(out, "retries.jsonl")).read().splitlines() \
-        if os.path.exists(os.path.join(out, "retries.jsonl")) else []
-    last = json.load(open(os.path.join(out, "last.json")))
-    shutil.rmtree(d)
-    return p.returncode, calls, retries, last
+    try:
+        tree(d, result, rc)
+        out = os.path.join(d, "out")
+        env = dict(os.environ, FINDINGS_JUDGE_OUT=out, FINDINGS_JUDGE_SYSTEMD_RUN=os.path.join(d, "systemd-run"))
+        env.pop("FINDINGS_JUDGE_RETRY", None)
+        if retry:
+            env["FINDINGS_JUDGE_RETRY"] = "1"
+        p = subprocess.run(["bash", os.path.join(d, "src", "RimMandrake", "Utils", "findings_judge.sh")], env=env,
+                           capture_output=True, text=True, timeout=120)
+        calls_p = os.path.join(d, "calls")
+        calls = open(calls_p, encoding="utf-8").read().splitlines() if os.path.exists(calls_p) else []
+        retries_p = os.path.join(out, "retries.jsonl")
+        retries = open(retries_p, encoding="utf-8").read().splitlines() if os.path.exists(retries_p) else []
+        with open(os.path.join(out, "last.json"), encoding="utf-8") as fh:
+            last = json.load(fh)
+        return p.returncode, calls, retries, last
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
 
 
 def due_matches_verdict(call, retries):
-    """The armed due time, read back as UTC, sits the verdict's seconds after the retries.jsonl stamp."""
+    """The armed due time, read back as UTC, sits the verdict's seconds after the retries.jsonl stamp, and the
+    verdict's wait matches decide(OUTAGE, at) (not a silent ImportError fallback to RESUME_WAIT_S)."""
     if "--on-calendar=" not in call or not retries:
         return False
     text = call.split("--on-calendar=")[1].split(" --")[0]
@@ -87,7 +95,8 @@ def due_matches_verdict(call, retries):
     rec = json.loads(retries[0])
     at = datetime.strptime(rec["at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
     wait = int(rec["verdict"].split()[1])
-    return wait >= 60 and abs(due - at - wait) <= 5
+    want = FR.decide(OUTAGE, at)[1]
+    return wait >= 60 and abs(wait - want) <= 5 and abs(due - at - wait) <= 5
 
 
 def test_script():
