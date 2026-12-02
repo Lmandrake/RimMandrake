@@ -151,12 +151,13 @@ def add_stop(defname: str, prov: dict, path: Path = RESETS, now: str | None = No
     """End the def's current series (e.g. the owner kept or picked its art meanwhile). Append-only, like a reset."""
     if not any(prov.get(k) for k in ("by_card", "owner_said", "per_ruling", "why")):
         raise ValueError("say why the series stops (--owner-said/--by-card/--per-ruling/--why)")
-    if record(defname, resets(path)) is None:
+    rs = resets(path)
+    if record(defname, rs) is None:
         raise ValueError(f"{defname} has no fresh series to stop")
     rec = {"at": now or datetime.now().astimezone().isoformat(timespec="seconds"), "def": defname, "stop": True,
-           "series": series(defname, resets(path))}
+           "series": series(defname, rs)}
     rec.update({k: v for k, v in prov.items() if v})
-    with path.open("a") as fh:
+    with path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(rec) + "\n")
     return rec
 
@@ -213,7 +214,9 @@ def adopt_run(run: str, prov: dict, path: Path | None = None, runs_dir: Path = S
         raise ValueError(f"{run}: no decisions.jsonl under {runs_dir}")
     rec = {"at": now or datetime.now().astimezone().isoformat(timespec="seconds"), "run": run}
     rec.update({k: v for k, v in prov.items() if v})
-    with (path or ADOPTIONS).open("a") as fh:
+    dest = path or ADOPTIONS
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with dest.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(rec) + "\n")
     return rec
 
@@ -325,7 +328,7 @@ def add_reset(defname: str, source_run: str, prov: dict, path: Path = RESETS, no
            "series": series(defname, resets(path)) + 1, "source_run": source_run}
     rec.update({k: v for k, v in prov.items() if v})
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a") as fh:
+    with path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(rec) + "\n")
     return rec
 
