@@ -1773,3 +1773,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: asks for the control store
 - machine: MT-515497
+
+## RIMMANDRAKE_CLOSE_SWITCH_REQUEST_ONCE_MET_OLD_ONE_REFIRED   2026-12-02 12:59 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
