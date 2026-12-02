@@ -634,8 +634,62 @@ def run_grid():
 
 
 def run_probes():
-    print("probes: none registered yet")
-    return 0
+    """Owner-choice / stop-at-test probes (RIMMANDRAKE_STOP_ACCOUNT_PLAN_DOUBLE_SWITCH_FIVE_SEQUENCES_SIM_FOUND).
+
+    Each probe reproduces a real <= 3600 s double-switch whose fix requires an owner schedule or policy choice
+    (do NOT guess — see Message 13). Returns 1 when any probe reproduces a <= 3600 s double-switch.
+    """
+    hits = []
+
+    def probe(name, choice, sc):
+        r = simulate(sc)
+        n = len(r["double_any"])
+        status = "REPRO" if n else "CLEAN"
+        print("%-5s %s: %d double-switch(es) <= 3600s" % (status, name, n))
+        for a, b, dt in r["double_any"]:
+            print("      dt=%ds: %s  ==>  %s" % (int(dt), fmt_sw(a), fmt_sw(b)))
+        print("      choice: %s" % choice)
+        if n:
+            hits.append(name)
+
+    # F2 probes: BASE plan switches into steven shortly before its `hours_since_reset <= 48` window closes at noon.
+    # Choice: refusing entry in the last hour shortens steven's 48 h window to 47 h (changing owner's schedule meaning);
+    # holding steven past 48 h violates the 48 h cutoff; fixing week_ahead's 30-min dt overshoot / erased+idle double-count
+    # fixes low-burn T10 (burn=4) but still enters at high burn (T13, burn=20) or on operator request (F2d).
+    probe("F2a_account_end_into_steven_closing_48h_window",
+          "shortening steven's 48h entry window to 47h vs keeping hours_since_reset<=48 literal (also week_ahead 30m dt/erased+idle)",
+          {"name": "F2a", "plan": make_plan("BASE"), "live": "lukas",
+           "levels": {"steven": 80.0, "system": 80.0, "lukas": 3.0},
+           "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
+           "burn_h": 4.0})
+
+    p_f2b = make_plan("BASE")
+    p_f2b["pins"] = [{"account": "lukas", "at": AP.iso(NOON - 4 * 3600), "ends": AP.iso(NOON - 1800), "why": "pin"}]
+    probe("F2b_pin_expires_rescue_into_steven_closing_48h_window",
+          "blocking high-burn rescue (20%/h -> 10 pts in 30m) into steven's final hour vs allowing in+out switch",
+          {"name": "F2b", "plan": p_f2b, "live": "lukas",
+           "levels": {"steven": 95.0, "system": 80.0, "lukas": 80.0},
+           "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
+           "burn_h": 20.0})
+
+    p_f2c = make_plan("BASE")
+    p_f2c["holds"] = [{"id": "H1", "at": AP.iso(NOON - 3600), "ends": AP.iso(NOON - 1500), "why": "hold"}]
+    probe("F2c_hold_lifted_drain_into_steven_closing_48h_window",
+          "same steven 48h window-entry cutoff choice after hold lift + account-end drain",
+          {"name": "F2c", "plan": p_f2c, "live": "lukas",
+           "levels": {"steven": 85.0, "system": 80.0, "lukas": 1.0},
+           "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
+           "burn_h": 4.0, "runs_fn": lambda t, lv: RUN if t < NOON - 900 else []})
+
+    probe("F2d_request_into_steven_closing_48h_window",
+          "honoring explicit `./acct switch steven` 30m before window close then leaving at 48h vs refusing/extending past 48h",
+          {"name": "F2d", "plan": make_plan("BASE"), "live": "system",
+           "levels": {"steven": 85.0, "system": 80.0, "lukas": 60.0},
+           "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
+           "burn_h": 2.0, "events": [{"kind": "cli_switch", "at": NOON - 1800, "to": "steven", "now": True, "why": "use steven"}]})
+
+    print("\nprobes: %d reproduced (expected owner-choice stops)" % len(hits))
+    return 1 if hits else 0
 
 
 def main(argv=None):
