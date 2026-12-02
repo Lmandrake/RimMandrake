@@ -121,78 +121,67 @@ STATUS = {   # key: (fill, text colour, word on the chip, legend line)
 }
 FONT = "'Segoe UI',Helvetica,Arial,sans-serif"
 
-# Level badges: one pip per passed Design Version; LEVEL_LAP_SIZE pips fill a lap; the next lap starts over with a
-# grander emoji (RIMMANDRAKE_BADGE_MOD_LEVELS_ON_MATURATION_NOW_EMOJI_LAPS; boundary 2026-12-01-mod-level-badges).
-# Change LEVEL_LADDER or LEVEL_LAP_SIZE here and nowhere else; badges, hover text and the legend read only these two.
-LEVEL_LAP_SIZE = 3
+# Level badges: one badge per passed Design Version (RIMMANDRAKE_SWAP_LEVEL_BADGES_TO_ONE_ICON_PER_VERSION;
+# boundary 2026-12-01-mod-level-badges). Change LEVEL_LADDER here and nowhere else; badges, hover text and
+# the legend read only this table.
 LEVEL_UNREAD = "level: could not look"
+LEVEL_RULE = "one badge for each passed version"
 LEVEL_LADDER = (
-    ("🥚", "unhatched"),   # level 0 (no version has passed yet)
-    ("🌱", "seedling"),    # lap 1
-    ("🔥", "flame"),       # lap 2
-    ("⭐", "star"),        # lap 3
-    ("🌙", "moon"),        # lap 4
-    ("☀️", "sun"),         # lap 5
-    ("🔮", "orb"),         # lap 6
-    ("💎", "gem"),         # lap 7
-    ("👑", "crown"),       # lap 8
-    ("🐉", "dragon"),      # lap 9
-    ("🌌", "galaxy"),      # lap 10
+    ("🥚", "unhatched"),          # level 0 (no version has passed yet)
+    ("🌱", "seedling"),           # level 1
+    ("🔥", "flame"),              # level 2
+    ("⭐", "star"),               # level 3
+    ("🌙", "moon"),               # level 4
+    ("☀️", "sun"),                # level 5
+    ("🔮", "orb"),                # level 6
+    ("💎", "gem"),                # level 7
+    ("👑", "crown"),              # level 8
+    ("🐉", "dragon"),             # level 9
+    ("🌌", "night sky"),          # level 10
+    ("🌌🌌", "two night skies"),  # level 11
+    ("🌌🌌🌌", "three night skies"),  # level 12
 )
 PASS_FILE_RX = re.compile(r"^\d+\.\d+\.\d+\.json$")
-_NUM_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 _EMOJI_RX_CACHE = (None, None)
 
 
-def _lap_rule_text():
-    n = LEVEL_LAP_SIZE
-    word = _NUM_WORDS.get(n, str(n))
-    return "one pip for each passed version; %s pip%s fill%s a lap; the next lap starts over with a grander emoji" % (
-        word, "" if n == 1 else "s", "s" if n == 1 else "")
-
-
 def _emoji_rx():
-    """Regex matching one or more contiguous emojis from LEVEL_LADDER, rebuilt if LEVEL_LADDER changes."""
+    """Regex matching one or more contiguous badges from LEVEL_LADDER, rebuilt if LEVEL_LADDER changes."""
     global _EMOJI_RX_CACHE
     key = tuple(LEVEL_LADDER)
     if _EMOJI_RX_CACHE[0] != key:
-        pat = "(" + "|".join(re.escape(e) for e, _ in key if e) + "+)"
+        badges = sorted({e for e, _ in key if e}, key=len, reverse=True)
+        pat = "((?:" + "|".join(re.escape(e) for e in badges) + ")+)" if badges else "(?!)"
         _EMOJI_RX_CACHE = (key, re.compile(pat))
     return _EMOJI_RX_CACHE[1]
 
 
 def level_badge(level):
-    """A mod's passed-version count -> its emoji bar, or LEVEL_UNREAD when the level could not be read (never 🥚)."""
+    """A mod's passed-version count -> its emoji badge, or LEVEL_UNREAD when the level could not be read (never 🥚)."""
     if not isinstance(level, int) or isinstance(level, bool) or level < 0:
         return LEVEL_UNREAD
-    if level == 0:
-        return LEVEL_LADDER[0][0]
-    max_lap = len(LEVEL_LADDER) - 1
-    lap = (level - 1) // LEVEL_LAP_SIZE + 1
-    if lap > max_lap:
-        return "%s +%d" % (LEVEL_LADDER[-1][0] * LEVEL_LAP_SIZE, lap - max_lap)
-    pips = (level - 1) % LEVEL_LAP_SIZE + 1
-    return LEVEL_LADDER[lap][0] * pips
+    if level < len(LEVEL_LADDER):
+        return LEVEL_LADDER[level][0]
+    return "%s %d" % (LEVEL_LADDER[-1][0], level)
 
 
 def level_hover(level):
     """Hover text for a mod's level badge (token-blind)."""
     if not isinstance(level, int) or isinstance(level, bool) or level < 0:
-        return "Level could not be read from version/passes/. " + _lap_rule_text()
+        return "Level could not be read from version/passes/. " + LEVEL_RULE
     if level == 0:
-        return "Level 0 (%s: no version has passed yet) — %s" % (LEVEL_LADDER[0][1], _lap_rule_text())
-    max_lap = len(LEVEL_LADDER) - 1
-    lap = (level - 1) // LEVEL_LAP_SIZE + 1
-    name = LEVEL_LADDER[min(lap, max_lap)][1]
-    extra = " (+%d beyond %s)" % (lap - max_lap, name) if lap > max_lap else ""
-    return "Level %d (%d passed version%s; lap %d: %s%s) — %s" % (
-        level, level, "" if level == 1 else "s", lap, name, extra, _lap_rule_text())
+        return "Level 0 (%s: no version has passed yet) — %s" % (LEVEL_LADDER[0][1], LEVEL_RULE)
+    name = LEVEL_LADDER[min(level, len(LEVEL_LADDER) - 1)][1]
+    return "Level %d (%d passed version%s: %s) — %s" % (
+        level, level, "" if level == 1 else "s", name, LEVEL_RULE)
 
 
 def level_legend():
-    """Legend line under the overview table: rule + ladder in order, driven solely by LEVEL_LADDER and LEVEL_LAP_SIZE."""
-    items = ["%s %s (0)" % LEVEL_LADDER[0]] + ["%s %s" % pair for pair in LEVEL_LADDER[1:]]
-    return "Level badge: %s: %s." % (_lap_rule_text(), ", ".join(items))
+    """Legend line under the overview table: rule + ladder in order, driven solely by LEVEL_LADDER."""
+    items = ["%s %s (0: no version has passed yet)" % LEVEL_LADDER[0]] + [
+        "%s %s" % pair for pair in LEVEL_LADDER[1:]
+    ]
+    return "Level badge: %s: %s." % (LEVEL_RULE, ", ".join(items))
 
 
 def read_level(root, folder):

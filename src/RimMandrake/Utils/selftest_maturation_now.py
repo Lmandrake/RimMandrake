@@ -991,26 +991,32 @@ def p20_a_badge_of_a_mod_with_no_live_run_names_the_next_step_and_who_takes_it()
           and r2["answer"] == "OWNER:77" and r3["err"] and r3["pages"] is None, "%r %r %r %r" % (r0, r1, r2, r3))
 
 
-def t_level_ladder_maps_passed_counts_in_laps():
-    """Promise level-ladder-maps-passed-counts-in-laps (design/specs/2026-12-01-mod-level-badges/boundary.md)."""
+def t_level_ladder_maps_passed_counts_to_badges():
+    """Promise level-ladder-maps-passed-counts-to-badges (design/specs/2026-12-01-mod-level-badges/boundary.md)."""
     M = MN()
-    has_api = all(hasattr(M, k) for k in ("LEVEL_LADDER", "LEVEL_LAP_SIZE", "level_badge", "level_legend", "level_hover"))
-    check("21 level badge API (LEVEL_LADDER, LEVEL_LAP_SIZE, level_badge, level_legend, level_hover) exists", has_api)
+    has_api = all(hasattr(M, k) for k in ("LEVEL_LADDER", "level_badge", "level_legend", "level_hover"))
+    check("21 level badge API (LEVEL_LADDER, level_badge, level_legend, level_hover) exists", has_api)
     if not has_api:
         return
-    check("21 LEVEL_LAP_SIZE is 3 and LEVEL_LADDER has 11 entries (0 + 10 laps)",
-          M.LEVEL_LAP_SIZE == 3 and len(M.LEVEL_LADDER) == 11, "%r / %d" % (M.LEVEL_LAP_SIZE, len(M.LEVEL_LADDER)))
+    check("21 LEVEL_LADDER has 13 entries (levels 0..12)",
+          len(M.LEVEL_LADDER) == 13, "%d" % len(M.LEVEL_LADDER))
     want = {
         0: "🥚",
         1: "🌱",
-        2: "🌱🌱",
-        3: "🌱🌱🌱",
-        4: "🔥",
-        6: "🔥🔥🔥",
-        16: "🔮",
-        30: "🌌🌌🌌",
-        31: "🌌🌌🌌 +1",
-        36: "🌌🌌🌌 +2",
+        2: "🔥",
+        3: "⭐",
+        4: "🌙",
+        5: "☀️",
+        6: "🔮",
+        7: "💎",
+        8: "👑",
+        9: "🐉",
+        10: "🌌",
+        11: "🌌🌌",
+        12: "🌌🌌🌌",
+        13: "🌌🌌🌌 13",
+        14: "🌌🌌🌌 14",
+        20: "🌌🌌🌌 20",
     }
     for lvl, expected in want.items():
         got = M.level_badge(lvl)
@@ -1020,32 +1026,37 @@ def t_level_ladder_maps_passed_counts_in_laps():
         check("21 level_badge(%r) says 'level: could not look', never egg" % (bad,),
               got == "level: could not look" and "🥚" not in got, "got %r" % (got,))
     leg = M.level_legend()
-    check("21 legend states the pip/lap rule and lists the ladder in order with no spend figures",
-          "one pip for each passed version" in leg
-          and "three pips fill a lap" in leg
-          and "next lap starts over with a grander emoji" in leg
-          and all(e in leg and name in leg for e, name in M.LEVEL_LADDER)
-          and [leg.index(e) for e, _ in M.LEVEL_LADDER] == sorted(leg.index(e) for e, _ in M.LEVEL_LADDER)
+    want_leg = (
+        "Level badge: one badge for each passed version: "
+        "🥚 unhatched (0: no version has passed yet), 🌱 seedling, 🔥 flame, ⭐ star, "
+        "🌙 moon, ☀️ sun, 🔮 orb, 💎 gem, 👑 crown, 🐉 dragon, 🌌 night sky, "
+        "🌌🌌 two night skies, 🌌🌌🌌 three night skies."
+    )
+    check("21 legend states one-badge rule and lists the ladder in order with no spend figures",
+          leg == want_leg
           and not re.search(r"token|spend|\$|usd", leg, re.I)
           and "\u2026" not in leg, leg)
-    hov = M.level_hover(4)
+    hov2 = M.level_hover(2)
+    hov13 = M.level_hover(13)
     check("21 hover text explains the level with no spend figures",
-          "4" in hov and "flame" in hov.lower() and not re.search(r"token|spend|\$|usd", hov, re.I), hov)
-    # Single-place configurability: changing LEVEL_LAP_SIZE or LEVEL_LADDER drives badge and legend with no other edit.
-    old_lap, old_ladder = M.LEVEL_LAP_SIZE, M.LEVEL_LADDER
+          hov2 == "Level 2 (2 passed versions: flame) — one badge for each passed version"
+          and hov13 == "Level 13 (13 passed versions: three night skies) — one badge for each passed version"
+          and not re.search(r"token|spend|\$|usd", hov2 + " " + hov13, re.I), "%r / %r" % (hov2, hov13))
+    check("21 emoji splitter keeps multi-icon badges intact",
+          M._emoji_rx().split("🌌🌌🌌 14 Mod") == ["", "🌌🌌🌌", " 14 Mod"]
+          and M._emoji_rx().split("🌌🌌 Mod") == ["", "🌌🌌", " Mod"],
+          repr(M._emoji_rx().split("🌌🌌🌌 14 Mod")))
+    # Single-place configurability: changing LEVEL_LADDER drives badge, overflow, hover and legend with no other edit.
+    old_ladder = M.LEVEL_LADDER
     try:
-        M.LEVEL_LAP_SIZE = 4
-        check("21 changing LEVEL_LAP_SIZE to 4 moves level 4 to 4 pips of lap 1 and updates legend",
-              M.level_badge(4) == "🌱🌱🌱🌱" and M.level_badge(5) == "🔥" and "four pips fill a lap" in M.level_legend(),
-              "%r / %r / %r" % (M.level_badge(4), M.level_badge(5), M.level_legend()))
-        M.LEVEL_LAP_SIZE = 3
         M.LEVEL_LADDER = (("🥚", "unhatched"), ("🌿", "fern"), ("⚡", "bolt"))
         check("21 changing LEVEL_LADDER updates badges, overflow and legend automatically",
-              M.level_badge(1) == "🌿" and M.level_badge(4) == "⚡" and M.level_badge(7) == "⚡⚡⚡ +1"
+              M.level_badge(0) == "🥚" and M.level_badge(1) == "🌿" and M.level_badge(2) == "⚡"
+              and M.level_badge(3) == "⚡ 3"
               and "🌿 fern" in M.level_legend() and "⚡ bolt" in M.level_legend(),
-              "%r / %r / %r" % (M.level_badge(1), M.level_badge(4), M.level_badge(7)))
+              "%r / %r / %r / %r" % (M.level_badge(1), M.level_badge(2), M.level_badge(3), M.level_legend()))
     finally:
-        M.LEVEL_LAP_SIZE, M.LEVEL_LADDER = old_lap, old_ladder
+        M.LEVEL_LADDER = old_ladder
 
 
 def t_level_count_from_version_passes_folder():
@@ -1071,12 +1082,14 @@ def t_level_count_from_version_passes_folder():
                         f.write("{corrupt" if corrupt else json.dumps({"mod": name, "version": ver}))
 
         mkmod("ZeroMod")
+        mkmod("OneMod", ["0.1.0"])
         mkmod("TwoMod", ["0.1.0", "0.2.0"])
         mkmod("FourMod", ["0.1.0", "0.1.1", "0.2.0", "0.3.0"])
         mkmod("CorruptMod", ["0.1.0"], corrupt=True)
         mkmod("FilePassesMod", passes_is_file=True)
 
         l0, e0 = M.read_level(t, "ZeroMod")
+        l1, e1 = M.read_level(t, "OneMod")
         l2, e2 = M.read_level(t, "TwoMod")
         l4, e4 = M.read_level(t, "FourMod")
         lc, ec = M.read_level(t, "CorruptMod")
@@ -1084,9 +1097,10 @@ def t_level_count_from_version_passes_folder():
         lm, em = M.read_level(t, "MissingMod")
 
         check("22 absent passes folder is measured 0 (egg)", l0 == 0 and e0 is None and M.level_badge(l0) == "🥚", "%r %r" % (l0, e0))
-        check("22 two pass files read as level 2", l2 == 2 and e2 is None and M.level_badge(l2) == "🌱🌱", "%r %r" % (l2, e2))
-        check("22 four pass files including patch 0.1.1 read as level 4",
-              l4 == 4 and e4 is None and M.level_badge(l4) == "🔥", "%r %r" % (l4, e4))
+        check("22 one pass file reads as level 1 (seedling)", l1 == 1 and e1 is None and M.level_badge(l1) == "🌱", "%r %r" % (l1, e1))
+        check("22 two pass files read as level 2 (flame)", l2 == 2 and e2 is None and M.level_badge(l2) == "🔥", "%r %r" % (l2, e2))
+        check("22 four pass files including patch 0.1.1 read as level 4 (moon)",
+              l4 == 4 and e4 is None and M.level_badge(l4) == "🌙", "%r %r" % (l4, e4))
         check("22 corrupt pass JSON reads UNMEASURED, never 0",
               lc == M.UNM and ec is not None and M.level_badge(lc) == "level: could not look", "%r %r" % (lc, ec))
         check("22 non-directory passes reads UNMEASURED, never 0",
@@ -1128,9 +1142,9 @@ def t_badges_appear_before_mod_names_not_in_prose():
                         f.write("{bad" if corrupt else json.dumps({"mod": name, "version": pv}))
 
         plant("ModTwo", "0.2.0", "passed", ["0.1.0", "0.2.0"], question="Should Mod Two glow more?")
-        plant("ModFour", "0.3.0", "passed", ["0.1.0", "0.1.1", "0.2.0", "0.3.0"])
+        plant("ModOne", "0.1.0", "passed", ["0.1.0"])
         plant("ModZero", "0.1.0", "offline_build", None)
-        plant("ModHeldTwo", "0.2.0", "passed", ["0.1.0", "0.2.0"], held=True)
+        plant("ModHeldOne", "0.1.0", "passed", ["0.1.0"], held=True)
         plant("ModBroken", "0.1.0", "offline_build", ["0.1.0"], corrupt=True)
 
         d = M.gather(t, live=False)
@@ -1141,37 +1155,36 @@ def t_badges_appear_before_mod_names_not_in_prose():
         # 1) Markdown overview ("Every mod, one line") + SVG picture + legend
         sec_m = re.search(r"^## Every mod, one line\n(.*?)(?=^---$)", md, re.M | re.S)
         sec = sec_m.group(1) if sec_m else ""
-        check("23 .md overview puts 🌱🌱 before Mod Two", "🌱🌱 **Mod Two**" in sec, sec[:400])
-        check("23 .md overview puts 🔥 before Mod Four", "🔥 **Mod Four**" in sec, sec[:400])
+        check("23 .md overview puts 🔥 before Mod Two", "🔥 **Mod Two**" in sec, sec[:400])
+        check("23 .md overview puts 🌱 before Mod One", "🌱 **Mod One**" in sec, sec[:400])
         check("23 .md overview puts 🥚 before Mod Zero", "🥚 **Mod Zero**" in sec, sec[:400])
-        check("23 .md overview puts 🌱🌱 before held Mod Held Two", "🌱🌱 Mod Held Two" in sec, sec[:400])
+        check("23 .md overview puts 🌱 before held Mod Held One", "🌱 Mod Held One" in sec, sec[:400])
         check("23 .md overview puts 'level: could not look' before Mod Broken, never egg",
               "level: could not look **Mod Broken**" in sec and "🥚 **Mod Broken**" not in sec, sec[:400])
         check("23 .md overview includes the legend line under the overview",
-              "one pip for each passed version; three pips fill a lap; the next lap starts over with a grander emoji" in sec,
-              sec[-300:])
+              M.level_legend() in sec, sec[-300:])
 
         # 2) SVG picture (embedded in both .md and .html)
         svg = M.picture(d)
         check("23 SVG pipeline picture puts badges before mod names",
-              "🌱🌱 Mod Two" in svg and "🔥 Mod Four" in svg and "🥚 Mod Zero" in svg
+              "🔥 Mod Two" in svg and "🌱 Mod One" in svg and "🥚 Mod Zero" in svg
               and "level: could not look Mod Broken" in svg, svg[:500])
 
         # 3) HTML overview table (narrow badge column before mod column + hover title + legend)
         check("23 .html overview table has a narrow badge column before mod with badges and hover text",
               "<th>level</th><th>mod</th>" in page_html
-              and re.search(r"<td[^>]*><span title=\"[^\"]*\"[^>]*>🌱🌱</span></td><td>Mod Two</td>", page_html) is not None
-              and re.search(r"<td[^>]*><span title=\"[^\"]*\"[^>]*>🔥</span></td><td>Mod Four</td>", page_html) is not None
+              and re.search(r"<td[^>]*><span title=\"[^\"]*\"[^>]*>🔥</span></td><td>Mod Two</td>", page_html) is not None
+              and re.search(r"<td[^>]*><span title=\"[^\"]*\"[^>]*>🌱</span></td><td>Mod One</td>", page_html) is not None
               and re.search(r"<td[^>]*><span title=\"[^\"]*\"[^>]*>🥚</span></td><td>Mod Zero</td>", page_html) is not None
               and re.search(r"<td[^>]*><span title=\"[^\"]*\"[^>]*>level: could not look</span></td><td>Mod Broken</td>", page_html) is not None,
               page_html[page_html.find("Every mod, one line"):page_html.find("Every mod, one line") + 1200])
-        check("23 .html held/off line puts 🌱🌱 before Mod Held Two",
-              re.search(r">🌱🌱</span>\s*Mod Held Two", page_html) is not None)
+        check("23 .html held/off line puts 🌱 before Mod Held One",
+              re.search(r">🌱</span>\s*Mod Held One", page_html) is not None)
         check("23 .html overview includes the legend line",
-              "one pip for each passed version; three pips fill a lap; the next lap starts over with a grander emoji" in page_html)
+              "one badge for each passed version" in page_html)
 
         # 4) Detail section headings (MATURATION_DETAIL.md and .html)
-        for name, badge in (("Mod Two", "🌱🌱"), ("Mod Four", "🔥"), ("Mod Zero", "🥚"), ("Mod Broken", "level: could not look")):
+        for name, badge in (("Mod Two", "🔥"), ("Mod One", "🌱"), ("Mod Zero", "🥚"), ("Mod Broken", "level: could not look")):
             c_md = card_of(dmd, name)
             c_html = card_of(dhtml, name)
             pat = r"%s</span>\s*%s" % (re.escape(badge), re.escape(name))
@@ -1180,21 +1193,21 @@ def t_badges_appear_before_mod_names_not_in_prose():
 
         # 5) Running prose has NO level badge
         check("23 running prose (Needs Mandrake / journal question) carries no level badge",
-              "Mod Two: question 1" in md and "🌱🌱 Mod Two: question 1" not in md and "🌱🌱 Mod Two: question 1" not in page_html)
+              "Mod Two: question 1" in md and "🔥 Mod Two: question 1" not in md and "🔥 Mod Two: question 1" not in page_html)
 
         # 6) Phone pictures carry badges before mod names and render cleanly
         po = M.phone_overview(d, now)
         po_text = "".join(op[3] for op in po.ops if op[0] in ("t", "te"))
         check("23 phone overview puts badges before mod names and includes legend",
-              "🌱🌱 Mod Two" in po_text and "🔥 Mod Four" in po_text and "🥚 Mod Zero" in po_text
+              "🔥 Mod Two" in po_text and "🌱 Mod One" in po_text and "🥚 Mod Zero" in po_text
               and "level: could not look Mod Broken" in po_text
-              and "one pip for each passed version" in po_text, po_text[-500:])
+              and "one badge for each passed version" in po_text, po_text[-500:])
         pm_two = M.phone_mod(mod_of(d, "ModTwo"))
         pm_two_text = "".join(op[3] for op in pm_two.ops if op[0] in ("t", "te"))
-        check("23 phone mod image puts 🌱🌱 before Mod Two heading", "🌱🌱 Mod Two" in pm_two_text, pm_two_text[:200])
-        pm_four = M.phone_mod(mod_of(d, "ModFour"))
-        pm_four_text = "".join(op[3] for op in pm_four.ops if op[0] in ("t", "te"))
-        check("23 phone mod image puts 🔥 before Mod Four heading", "🔥 Mod Four" in pm_four_text, pm_four_text[:200])
+        check("23 phone mod image puts 🔥 before Mod Two heading", "🔥 Mod Two" in pm_two_text, pm_two_text[:200])
+        pm_one = M.phone_mod(mod_of(d, "ModOne"))
+        pm_one_text = "".join(op[3] for op in pm_one.ops if op[0] in ("t", "te"))
+        check("23 phone mod image puts 🌱 before Mod One heading", "🌱 Mod One" in pm_one_text, pm_one_text[:200])
         imgs = M.write_phone(d, os.path.join(out, "MATURATION_NOW_phone"), now)
         check("23 phone images save cleanly with emoji badges",
               len(imgs) >= 6 and all(sz and sz[0] == 1080 and sz[1] > sz[0] for _, sz in imgs), repr(imgs))
@@ -1275,7 +1288,7 @@ def main():
     p18_dense_mod_section(d, page)
     p19_badges()
     p20_a_badge_of_a_mod_with_no_live_run_names_the_next_step_and_who_takes_it()
-    t_level_ladder_maps_passed_counts_in_laps()
+    t_level_ladder_maps_passed_counts_to_badges()
     t_level_count_from_version_passes_folder()
     t_badges_appear_before_mod_names_not_in_prose()
     t_phone_renders_fixed_strike_emoji()
