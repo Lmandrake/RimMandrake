@@ -372,6 +372,78 @@ def t_the_real_vce_sealer_patch_is_fully_descended():
     assert want >= 10 and len(ev) == want, "evaluated %d of %d xpaths" % (len(ev), want)
 
 
+def t_defnames_without_defs_still_checks_defname_existence():
+    """--defnames / --live without --defs printed 'defName existence IS checked'
+    but never ran live.has() on any operation, returning exit 0 on nonexistent defNames."""
+    import subprocess
+    import tempfile
+    import xml.etree.ElementTree as ET
+    script = os.path.join(_SCRIPTS, "validate_patch.py")
+    with tempfile.TemporaryDirectory() as d:
+        names = os.path.join(d, "names.txt")
+        with open(names, "w", encoding="utf-8") as fh:
+            fh.write("Steel\nWoodLog\n")
+        bad = os.path.join(d, "bad.xml")
+        with open(bad, "w", encoding="utf-8") as fh:
+            fh.write(
+                '<Patch><Operation Class="PatchOperationReplace">'
+                '<xpath>Defs/ThingDef[defName="NoSuchDef_Typo"]/label</xpath>'
+                '<value><label>x</label></value></Operation></Patch>'
+            )
+        good = os.path.join(d, "good.xml")
+        with open(good, "w", encoding="utf-8") as fh:
+            fh.write(
+                '<Patch><Operation Class="PatchOperationReplace">'
+                '<xpath>Defs/ThingDef[defName="Steel"]/label</xpath>'
+                '<value><label>x</label></value></Operation></Patch>'
+            )
+        abstract = os.path.join(d, "abstract.xml")
+        with open(abstract, "w", encoding="utf-8") as fh:
+            fh.write(
+                '<Patch><Operation Class="PatchOperationReplace">'
+                '<xpath>Defs/ThingDef[@Name="BaseThing"]/label</xpath>'
+                '<value><label>x</label></value></Operation></Patch>'
+            )
+
+        def run_cli(patch_path, *extra):
+            r = subprocess.run([sys.executable, script, patch_path] + list(extra),
+                               capture_output=True, text=True, timeout=120)
+            return r.returncode, r.stdout
+
+        rc, out = run_cli(bad, "--defnames", names)
+        assert rc == 1 and "NoSuchDef_Typo" in out and "does not exist in the LIVE game" in out, (
+            "missing defName with --defnames (no --defs) must exit 1 and name the def; got rc=%s:\n%s"
+            % (rc, out[-400:]))
+        rc, out = run_cli(good, "--defnames", names)
+        assert rc == 0, "present defName with --defnames must exit 0; got rc=%s:\n%s" % (rc, out[-400:])
+        rc, out = run_cli(abstract, "--defnames", names)
+        assert rc == 0, "abstract @Name with --defnames must exit 0; got rc=%s:\n%s" % (rc, out[-400:])
+        rc, out = run_cli(bad, "--defnames", os.path.join(d, "missing.txt"))
+        assert rc == 2 and "defName existence IS checked" not in out, (
+            "unloaded --defnames must exit 2 and not claim defName existence was checked; got rc=%s:\n%s"
+            % (rc, out[-400:]))
+
+    # Also check that check_live checks live defName existence even when count_matches marks an xpath unsupported
+    live = V.LiveIndex()
+    live.names = {"Steel"}
+    live.loaded = True
+    f = V.Findings()
+    patch_root = ET.fromstring(
+        '<Patch><Operation Class="PatchOperationReplace">'
+        '<xpath>Defs/XenotypeDef[defName="NoSuchDef_Unsupported"]/genes/li[text()="Foo"]</xpath>'
+        '<value><li>Bar</li></value></Operation></Patch>'
+    )
+    ev = V.check_structure(patch_root, f)
+    saved_lxml = V.HAVE_LXML
+    try:
+        V.HAVE_LXML = False
+        V.check_live(ev, docs(), f, live=live)
+    finally:
+        V.HAVE_LXML = saved_lxml
+    assert any("NoSuchDef_Unsupported" in e and "does not exist in the LIVE game" in e for e in f.errors), (
+        "check_live must still flag a nonexistent defName even when xpath matching is unsupported: %r" % (f.errors,))
+
+
 if __name__ == "__main__":
     for k, v in sorted(globals().items()):
         if k.startswith("t_"):
