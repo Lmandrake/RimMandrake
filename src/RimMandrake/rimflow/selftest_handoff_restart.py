@@ -21,6 +21,7 @@ import contextlib
 import io
 import json
 import os
+import signal
 import sys
 import tempfile
 import time
@@ -40,10 +41,15 @@ WAIT = max(CFG["grace_s"], CFG["quiet_s"])
 os.environ["SEAT_RESTART_NO_TICK"] = "1"
 
 
+_WORLDS = []
+
+
 class Hw(IB.World):
     def __init__(self, name, **kw):
         super().__init__(name, **kw)
         self.deaf = False                # True: past the doorbell's hold, a ring lands anyway; "away": none is taken
+        self.kicks = []
+        _WORLDS.append(self)
 
     def spawn(self, status="idle", arm=None):
         return super().spawn(status, self.arm_fresh if arm is None else arm)
@@ -103,13 +109,15 @@ class Hw(IB.World):
     arm_fresh = True
     shard = None
     helpers = ()
-    kicks = []
 
     def kill_at(self):
-        return [a["at"] for a in self.acts if a.get("do") == "restart_kill"]
+        return [a["at"] for a in self.acts if a.get("do") == "restart_kill" and str(a.get("result")).startswith("killed")]
+
+    def killed_count(self):
+        return sum(1 for a in self.acts if a.get("do") == "restart_kill" and str(a.get("result")).startswith("killed"))
 
     def killed(self):
-        return bool(self.count("restart_kill"))
+        return bool(self.killed_count())
 
 
 def start(name, **kw):
@@ -312,18 +320,18 @@ def test_spin():
     w.hand_off(fresh)
     w.at(WAIT + 1)
     w.at(60)
-    check(w.count("restart_kill") == 1, "the fresh window handing off at once is not killed")
+    check(w.killed_count() == 1, "the fresh window handing off at once is not killed")
     check(sum(1 for a in w.acts if a.get("kind") == "restart:%s:handoff_spin" % SEAT) >= 1, "and the Conductor is alarmed")
     w.hand_off(fresh)
     w.at(WAIT + 1)
-    check(w.count("restart_kill") == 1, "nor on a second try")
+    check(w.killed_count() == 1, "nor on a second try")
     w.take()
     w.at(30)
     w.say_ready(fresh)
     w.hand_off(fresh)
     w.at(1)
     w.at(WAIT + 1)
-    check(w.count("restart_kill") == 2, "real work since the restart: the handoff stands")
+    check(w.killed_count() == 2, "real work since the restart: the handoff stands")
     w.close()
 
     w = start("spin_cool")
@@ -336,7 +344,7 @@ def test_spin():
     w.hand_off(fresh)
     w.at(1)
     w.at(WAIT + 1)
-    check(w.count("restart_kill") == 2, "past the cooldown it fires: at most one per cooldown_s")
+    check(w.killed_count() == 2, "past the cooldown it fires: at most one per cooldown_s")
     w.close()
 
 
@@ -619,12 +627,33 @@ def test_doorbell():
     check(not hold(), "any other turn: no hold")
 
 
+def unmeasurable():
+    """-> why the real-kill tests cannot run on this platform, or "" when they can (Linux /proc + pidfd)."""
+    missing = [n for n, ok in (("/proc", os.path.isdir("/proc")),
+                               ("os.pidfd_open", hasattr(os, "pidfd_open")),
+                               ("signal.pidfd_send_signal", hasattr(signal, "pidfd_send_signal")))
+               if not ok]
+    return ("%s has no %s, so the real background_commands + pinned-kill path cannot run"
+            % (sys.platform, ", ".join(missing))) if missing else ""
+
+
 if __name__ == "__main__":
+    portable = (test_schedule, test_quoted_last_reply, test_hook, test_doorbell)
+    real_kill = (test_wait, test_rings, test_human, test_deferred, test_spin, test_fresh, test_conductor_now)
+    why = unmeasurable()
     try:
-        for t in (test_schedule, test_quoted_last_reply, test_wait, test_rings, test_human, test_deferred, test_spin, test_fresh, test_conductor_now, test_hook, test_doorbell):
+        for t in (portable if why else (test_schedule, test_quoted_last_reply) + real_kill + (test_hook, test_doorbell)):
             print("== " + t.__name__)
             t()
     finally:
+        for w in _WORLDS:
+            w.close()
         IB.shutil.rmtree(IB.TMP, ignore_errors=True)
-    print("FAILED %d: %s" % (len(FAILS), FAILS) if FAILS else "PASS")
-    sys.exit(1 if FAILS else 0)
+    if FAILS:
+        print("FAILED %d: %s" % (len(FAILS), FAILS))
+        sys.exit(1)
+    if why:
+        print("UNMEASURED, not a pass or a fail — real-kill tests skipped (%s); portable tests passed" % why)
+        sys.exit(0)
+    print("PASS")
+    sys.exit(0)
