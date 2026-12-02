@@ -515,27 +515,29 @@ def _build_suite():
     def harmony_titans(t):
         for ty, name, _f in PATCHES:
             saved = (t.upstream_failed, t.upstream_reason)
-            with t.component("%s_%s_postfix_attached" % (ty, name), beyond_toggle=True):
-                r = t.bridge_call("jawa/harmony_patches", typeName=ty, methodName=name)
-                if not _live(t):
-                    continue
-                if not isinstance(r, dict) or r.get("success") is not True or r.get("harmonyError"):
-                    _unmeasured(t, "harmony_patches could not be asked about %s.%s: %s" % (ty, name, str(r)[:160]))
-                    continue
-                methods = r.get("methods") or []
-                if not methods:
-                    _unmeasured(t, "harmony_patches returned no method for %s.%s (a property setter or overload the tool "
-                                   "does not resolve): %s" % (ty, name, str(r)[:160]))
-                    continue
-                owners = []
-                for m in methods:
-                    for kind in ("postfixes", "prefixes"):
-                        owners.extend(p.get("owner") for p in (m.get(kind) or []))
-                if TITAN_HARMONY_ID not in owners:
-                    raise ExpectationFailed("%s.%s carries no patch owned by %s (owners: %s)"
-                                            % (ty, name, TITAN_HARMONY_ID, sorted(set(o for o in owners if o))[:8]))
-            if t.components and t.components[-1].surprises is None:
-                t.upstream_failed, t.upstream_reason = saved
+            try:
+                with t.component("%s_%s_postfix_attached" % (ty, name), beyond_toggle=True):
+                    r = t.bridge_call("jawa/harmony_patches", typeName=ty, methodName=name)
+                    if not _live(t):
+                        continue
+                    if not isinstance(r, dict) or r.get("success") is not True or r.get("harmonyError"):
+                        _unmeasured(t, "harmony_patches could not be asked about %s.%s: %s" % (ty, name, str(r)[:160]))
+                        continue
+                    methods = r.get("methods") or []
+                    if not methods:
+                        _unmeasured(t, "harmony_patches returned no method for %s.%s (a property setter or overload the tool "
+                                       "does not resolve): %s" % (ty, name, str(r)[:160]))
+                        continue
+                    owners = []
+                    for m in methods:
+                        for kind in ("postfixes", "prefixes"):
+                            owners.extend(p.get("owner") for p in (m.get(kind) or []))
+                    if TITAN_HARMONY_ID not in owners:
+                        raise ExpectationFailed("%s.%s carries no patch owned by %s (owners: %s)"
+                                                % (ty, name, TITAN_HARMONY_ID, sorted(set(o for o in owners if o))[:8]))
+            finally:
+                if t.components and t.components[-1].surprises is None:
+                    t.upstream_failed, t.upstream_reason = saved
 
     def _rect(t, x0, z0, w, h):
         return "%d,%d,%d,%d" % (x0, z0, w, h)
