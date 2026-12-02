@@ -1374,3 +1374,17 @@ Outcome: CLEAN
 - what: Read all eight bridge files and relevant sections of `JawaBenchTerrainTools.cs`. Verified run-lock read lists, safety policy and partial assembly loads, log lock sharing, epoch-scoped event rings, Toolhelp32 native threads, weak lifecycle identity, and faction-relation read-back. Ran `selftest_run_life_cycle.py` (10/10, plants red), `selftest_canonical_save_guard.py` (8/8), `selftest_static_game_state.py` (168/168), and `selftest_static_call_args_core.py` (48/48). Marked all eight clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_176E6A956F_WITH_FRESH_EYES   Tue Dec  1 18:01:58 PST 2026
+- files: src/RimMandrake/Utils/selftest_seat_sync_head_moved_under_carry.py
+- result: CLEAN
+- what: Read `selftest_seat_sync_head_moved_under_carry.py` whole. Exercises both refusal paths when another writer advances HEAD during carry or reset and verifies HEAD, shard bytes, and git status match HEAD after refusal. Ran on HEAD (`ALL PASS`, rc 0) and with `--at a642abb183^` (`4 FAIL`, rc 1). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); bare `./publish` fails because `publish_job.py` `_start_ticks` reads `/proc`; landed with `PUBLISH_INLINE=1 ./publish`
+
+## RIMMANDRAKE_READ_FIX_435086DD4D_WITH_FRESH_EYES   Tue Dec  1 18:01:58 PST 2026
+- files: src/RimMandrake/rimflow/tweak.py, src/RimMandrake/rimflow/selftest_tweak.py
+- result: SKIPPED: has its records
+- what: `fresh_reader.py holds 435086dd4d4dcf347bb410953f4ce0c2bc27318f src/RimMandrake/rimflow/tweak.py src/RimMandrake/rimflow/selftest_tweak.py` exited 0 (both already marked clean at `f1f8da722fd`).
+- landed: main
+- machine: Work Desktop (macOS); nothing
