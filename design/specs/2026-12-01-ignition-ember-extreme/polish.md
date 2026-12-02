@@ -1,1 +1,1 @@
-- In `design/pre_design_concepts/ignition.md` under Fire behaviour, update the last sentence of “Embers that jump” when that section next opens for edits. The Engine proof section records the ruling that replaced it.
+- In `design/pre_design_concepts/ignition.md` under Fire behaviour, update the last sentence of “Embers that jump” to reflect the ruling in Engine proof. risk: Editing Fire behaviour in this ticket would exceed the Conductor's scope, which allows only Engine proof and the two lines in section 8.
