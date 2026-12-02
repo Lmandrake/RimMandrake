@@ -272,7 +272,7 @@ def extra_for_path(path, reference=None) -> list[tuple[str, str]]:
     result after it.
     """
     if not HAVE_VS:
-        return []
+        return [(REJECT, f"cannot import validate_sprite/pnglib: {_IMPORT_ERROR}")]
     try:
         s = VS.measure(Path(path))
         c = colour_stats(s)
@@ -440,7 +440,11 @@ def main() -> int:
         if not rp.is_file():
             print(f"ERROR no such reference: {rp}", file=sys.stderr)
             return 2
-        ref = VS.measure(rp)
+        try:
+            ref = VS.measure(rp)
+        except Exception as e:                       # noqa: BLE001
+            print(f"ERROR unreadable reference PNG {rp}: {e}", file=sys.stderr)
+            return 2
         ref_c = colour_stats(ref)
         # ⚠️ Two sources of truth for the canvas, disagreeing, is exactly the C5
         # trap. Refuse rather than silently preferring one.
@@ -490,18 +494,18 @@ def main() -> int:
             print(f"  {level:<6} {msg}")
             (rejects if level == REJECT else warns).append(f"{p.name}: {msg}")
 
-    # --- parity, across every _south/_north pair among the inputs -----------
+    # --- parity, across every _south/_north pair in the same directory ------
     if not args.describe and not args.no_parity:
-        groups: dict[str, dict[str, Path]] = {}
+        groups: dict[tuple[Path, str], dict[str, Path]] = {}
         for p in measured:
             got = facing_of(p)
             if got:
-                groups.setdefault(got[0], {})[got[1]] = p
-        for stem, facings in sorted(groups.items()):
+                groups.setdefault((p.parent, got[0]), {})[got[1]] = p
+        for (parent, stem), facings in sorted(groups.items(), key=lambda kv: (str(kv[0][0]), kv[0][1])):
             if "south" not in facings or "north" not in facings:
                 continue
             sp, np_ = facings["south"], facings["north"]
-            print(f"\nfacing parity: {stem}_south vs {stem}_north")
+            print(f"\nfacing parity: {parent.name}/{stem}_south vs {stem}_north")
             found = facing_parity(sp.name, measured[sp][0],
                                   np_.name, measured[np_][0])
             if not found:
