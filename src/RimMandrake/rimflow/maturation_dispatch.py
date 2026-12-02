@@ -717,7 +717,11 @@ def account_gate(sched_path=None, dstate=None):
     """-> (go, why): the Dispatcher's own account pick (its state.json `account_pick`), held only when its rule's `hold`
     list names role_launch and the pick is SWITCH or HOLD, the way the Dispatcher holds a role launch."""
     try:
-        sch = _read(settings_path(sched_path or os.path.join(HERE, "dispatcher_schedule.json")), {})
+        if sched_path:
+            sch = _read(settings_path(sched_path), {})
+        else:
+            import dispatcher as D
+            sch = D.load_schedule()
         rule = sch.get("account_pick") or {}
         if dstate is None:
             import doorbell
@@ -5673,8 +5677,8 @@ def forecast_roles(now, within_s, sched=None):
     out = []
     try:
         if sched is None:
-            with open(settings_path(os.path.join(HERE, "dispatcher_schedule.json")), encoding="utf-8") as f:
-                sched = json.load(f)
+            import dispatcher as D
+            sched = D.load_schedule()
         import role_launch as RL
     except Exception as e:      # noqa: BLE001
         return ["Dispatcher roles: UNMEASURED, the schedule cannot be read (%s: %s)" % (type(e).__name__, e)]

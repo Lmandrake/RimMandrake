@@ -852,7 +852,7 @@ def t_a_migrated_key_leaves_its_file_in_the_same_commit(tmp):
     unmoved keys and legacy readers on a fixture repo while ignoring unrelated dicts and unmigrated sibling keys."""
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
         for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
-                          "caps-and-limits", "slot-allocator"):
+                          "caps-and-limits", "slot-allocator", "role-schedule"):
             step_decls = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == step_name]
             legacy = list(S._legacy_readers(ROOT, S._tracked(ROOT), step_decls))
             assert not legacy, (step_name, legacy)
@@ -905,13 +905,14 @@ def t_archmagi_sends_one_whole_copy(tmp):
         (stage / "src/RimMandrake/rimflow").mkdir(parents=True)
         (stage / "src/RimMandrake/Utils").mkdir(parents=True)
         for rel in ("list_dispatch.json", "maturation_dispatch.json", "mod_owner_hold.json",
-                    "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json"):
+                    "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json",
+                    "dispatcher_schedule.json"):
             src = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel
             (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
         slot_fx = ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json"
         (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(slot_fx.read_text(encoding="utf-8"), encoding="utf-8")
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
-                     "caps-and-limits", "slot-allocator"):
+                     "caps-and-limits", "slot-allocator", "role-schedule"):
             S.migrate(step, root=stage, p=db)
         t0 = 1800000000.0
         payload = SNAP.build(p=db, now=t0)
@@ -969,13 +970,14 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
         (stage / "src/RimMandrake/rimflow").mkdir(parents=True)
         (stage / "src/RimMandrake/Utils").mkdir(parents=True)
         for rel in ("list_dispatch.json", "maturation_dispatch.json", "mod_owner_hold.json",
-                    "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json"):
+                    "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json",
+                    "dispatcher_schedule.json"):
             src = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel
             (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
         slot_fx = ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json"
         (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(slot_fx.read_text(encoding="utf-8"), encoding="utf-8")
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
-                     "caps-and-limits", "slot-allocator"):
+                     "caps-and-limits", "slot-allocator", "role-schedule"):
             S.migrate(step, root=stage, p=db)
         snap_file = tmp / "snapshot.json"
         now = time.time()
@@ -1027,38 +1029,44 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
 
 
 def _slot_replay_series(t0):
-    """Recorded-style allocator input series across healthy CRUISE, owner BENCH/AFK, BURN, ALMOST_OUT, DARK,
-    5-hour session brake, disk brake, and lent account steven, on a fake clock."""
-    def ops_at(ts, free_gb, stall_min=0.0, inv=0):
+    """Recorded-style allocator input series exercising BENCH presence, AFK, BURN, ALMOST_OUT, DARK,
+    5-hour session brake, disk brake (at 220 GB and 180 GB), and Steve lane status on a fake clock."""
+    def ops_val(free_gb, stall_min=0.0, inv=0):
         return {
-            "at": ts,
-            "points": {
-                "disk.root_free_gb": {"m": "MEASURED", "v": free_gb},
-                "steve_lane.stalled_min": {"m": "MEASURED", "v": stall_min},
-                "steve_lane.invalid_streak": {"m": "MEASURED", "v": inv},
-            },
+            "ok": True,
+            "root_free_gb": free_gb,
+            "steve_unowned_stall_min": stall_min,
+            "steve_invalid_streak": inv,
         }
     return [
-        # 1. Healthy CRUISE with owner active at BENCH
+        # 1. Healthy CRUISE with owner active at BENCH (owner_window_min=3 < bench_min=30)
         (t0, {"account": "system", "week_pct_left": 70.0, "week_pct_used": 30.0, "hours_to_week_reset": 100.0,
               "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 20.0, "source": "MEASURED",
-              "bench_last_t": t0 - 180, "A1": 20, "D1": 2, "ops_status": ops_at(t0 - 60, 450.0)}),
-        # 2. Owner AFK, approaching reset with high surplus -> BURN + PAYDOWN
-        (t0 + 900, {"account": "system", "week_pct_left": 60.0, "week_pct_used": 40.0, "hours_to_week_reset": 30.0,
-                    "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 35.0, "source": "MEASURED",
-                    "bench_last_t": t0 - 5400, "A1": 120, "D1": 12, "ops_status": ops_at(t0 + 840, 440.0)}),
-        # 3. Low runway -> ALMOST_OUT
-        (t0 + 1800, {"account": "system", "week_pct_left": 10.0, "week_pct_used": 90.0, "hours_to_week_reset": 100.0,
-                     "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 50.0, "source": "MEASURED",
-                     "bench_last_t": t0 - 5400, "A1": 40, "D1": 1, "ops_status": ops_at(t0 + 1740, 430.0)}),
-        # 4. Near exhaustion -> DARK + 5-hour session brake (> 90%)
-        (t0 + 2700, {"account": "system", "week_pct_left": 1.0, "week_pct_used": 99.0, "hours_to_week_reset": 80.0,
-                     "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 95.0, "source": "MEASURED",
-                     "bench_last_t": t0 + 2640, "A1": 10, "D1": 0, "ops_status": ops_at(t0 + 2640, 420.0)}),
-        # 5. Disk brake (< disk_brake_free_gb 210 GB)
-        (t0 + 3600, {"account": "system", "week_pct_left": 70.0, "week_pct_used": 30.0, "hours_to_week_reset": 100.0,
-                     "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 10.0, "source": "MEASURED",
-                     "bench_last_t": t0 + 3540, "A1": 10, "D1": 0, "ops_status": ops_at(t0 + 3540, 180.0, 45.0, 4)}),
+              "owner_window_min": 3.0, "owner_window_t": t0 - 180, "A1": 20, "D1": 2, "ops": ops_val(450.0)}),
+        # 2. +2 h: high surplus approaching reset (starts BURN cross_hold) + PAYDOWN
+        (t0 + 7200, {"account": "system", "week_pct_left": 60.0, "week_pct_used": 40.0, "hours_to_week_reset": 30.0,
+                     "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 35.0, "source": "MEASURED",
+                     "owner_window_min": 90.0, "owner_window_t": t0 - 180, "A1": 120, "D1": 12, "ops": ops_val(440.0)}),
+        # 3. +5 h (> cross_hold_h=2 h): enters BURN (N=10, capped by total_max!)
+        (t0 + 18000, {"account": "system", "week_pct_left": 58.0, "week_pct_used": 42.0, "hours_to_week_reset": 27.0,
+                      "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 35.0, "source": "MEASURED",
+                      "owner_window_min": 180.0, "owner_window_t": t0 - 180, "A1": 120, "D1": 12, "ops": ops_val(440.0)}),
+        # 4. +6 h: Low runway -> ALMOST_OUT
+        (t0 + 21600, {"account": "system", "week_pct_left": 10.0, "week_pct_used": 90.0, "hours_to_week_reset": 100.0,
+                      "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 50.0, "source": "MEASURED",
+                      "owner_window_min": 180.0, "owner_window_t": t0 - 180, "A1": 40, "D1": 1, "ops": ops_val(430.0)}),
+        # 5. +7 h: Near exhaustion -> DARK + 5-hour session brake (> 90%)
+        (t0 + 25200, {"account": "system", "week_pct_left": 1.0, "week_pct_used": 99.0, "hours_to_week_reset": 80.0,
+                      "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 95.0, "source": "MEASURED",
+                      "owner_window_min": 1.0, "owner_window_t": t0 + 25140, "A1": 10, "D1": 0, "ops": ops_val(420.0)}),
+        # 6. +8 h: Free disk at 220 GB (above 210 floor, below 250 floor when mutated!) + Steve stall
+        (t0 + 28800, {"account": "system", "week_pct_left": 70.0, "week_pct_used": 30.0, "hours_to_week_reset": 100.0,
+                      "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 10.0, "source": "MEASURED",
+                      "owner_window_min": 1.0, "owner_window_t": t0 + 28740, "A1": 10, "D1": 0, "ops": ops_val(220.0, 45.0, 4)}),
+        # 7. +9 h: Disk brake (< 210 GB)
+        (t0 + 32400, {"account": "system", "week_pct_left": 70.0, "week_pct_used": 30.0, "hours_to_week_reset": 100.0,
+                      "week_resets_at": "2026-12-08T20:00:00Z", "session_pct_used": 10.0, "source": "MEASURED",
+                      "owner_window_min": 1.0, "owner_window_t": t0 + 32340, "A1": 10, "D1": 0, "ops": ops_val(180.0, 45.0, 4)}),
     ]
 
 
@@ -1121,69 +1129,210 @@ def t_the_slot_allocator_reads_the_store(tmp):
         assert (ROOT / "src/RimMandrake/Utils/slot_rules.json.pre-store").is_file()
 
 
+def _run_dispatcher_replay(sch, t0, tmp):
+    """Offline replay of real dispatcher.decide() over a deterministic sequence of seat observations on a fake clock."""
+    import dispatcher as D
+    test_sch = json.loads(json.dumps(sch))
+    test_sch.setdefault("no_handoff", {})["conductor_log"] = str(tmp / "conductor_log.md")
+    # Add a synthetic wakeable seat alongside real BENCH so the replay exercises stall_after_s, caps, verify_s and handoff_s.
+    test_sch.setdefault("seats", {})["WORKER"] = {
+        "enabled": True, "wake": True, "recover_dead": False,
+        "session_name": "AGENT WORKER", "clone": str(tmp / "clone"), "model": "sonnet",
+    }
+    st = {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}
+    base_sessions = [
+        {"name": "CONDUCTOR", "status": "idle", "sessionId": "bench-1", "kind": "interactive", "pid": 10},
+        {"name": "AGENT WORKER", "status": "idle", "sessionId": "worker-1", "kind": "interactive", "pid": 11},
+    ]
+
+    def make_obs(ticket, consumed=None, events=()):
+        return {
+            "paused": None,
+            "agents": {"state": "MEASURED", "sessions": base_sessions},
+            "peek": lambda seat: ticket if seat == "WORKER" else {},
+            "events": lambda seat, since: list(events),
+            "consumed": lambda seat, rid: consumed,
+            "armed": lambda seat: {"pid": 999},
+            "alive": lambda pid: True,
+        }
+
+    ticks = []
+    # Tick 1 (t0): idle observed, under stall_after_s -> no ring yet.
+    ticks.append(D.decide(test_sch, st, make_obs({"id": "WORK_ITEM_1", "needs": "offline"}), t0, True))
+    # Tick 2 (t0 + stall_after_s): stalled with work -> rings WORKER, never rings BENCH (wake=False).
+    t1 = t0 + test_sch["stall_after_s"]
+    ticks.append(D.decide(test_sch, st, make_obs({"id": "WORK_ITEM_1", "needs": "offline"}), t1, True))
+    # Tick 3 (t1 + verify_s + 1): unanswered ring -> retry or cooldown.
+    t2 = t1 + test_sch["verify_s"] + 1
+    ticks.append(D.decide(test_sch, st, make_obs({"id": "WORK_ITEM_1", "needs": "offline"}), t2, True))
+    # Snapshot key schedule-steered decisions (enabled roles, seat_restart config, restart_reconcile limits).
+    import restart_reconcile as RR
+    import seat_restart as SR
+    summary = {
+        "ticks": ticks,
+        "roles_enabled": {r["name"]: r.get("enabled") for r in test_sch.get("roles") or []},
+        "restart_seats": sorted(SR.config(test_sch)),
+        "reconcile_limits": RR.limits(test_sch),
+    }
+    return summary
+
+
+def t_the_role_schedule_reads_the_store(tmp):
+    """Promise the-role-schedule-reads-the-store: dispatcher.py and its readers read dispatcher_schedule.json
+    settings from control.db through setting() while role rows remain in git as definitions, and stop cleanly
+    when rows are missing."""
+    import dispatcher as D
+    import install_wt_seat_profiles as WT
+    import maturation_dispatch as MD
+    import restart_reconcile as RR
+    import seat_restart as SR
+    import settings_source as SS
+    sched_fx = SS.PIPELINE_FIXTURE / "rimflow/dispatcher_schedule.json"
+    old_sch = json.loads(sched_fx.read_text(encoding="utf-8"))
+    stage = tmp / "stage"
+    (stage / "src/RimMandrake/rimflow").mkdir(parents=True)
+    (stage / "src/RimMandrake/rimflow/dispatcher_schedule.json").write_text(
+        sched_fx.read_text(encoding="utf-8"), encoding="utf-8")
+    db = tmp / "sched.db"
+    C.init(db, seed_settings=False)
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
+            patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
+        os.environ.pop("RM_SEAT_RESTART_SCHEDULE", None)
+        # Missing rows -> stop cleanly (never fall back to defaults).
+        refused(S.SettingMissing, lambda: D.load_schedule(), "role_schedule.")
+        S.migrate("role-schedule", root=stage, p=db)
+        store_sch = D.load_schedule()
+        for d in PRODUCTION_DECLARATIONS.values():
+            if d.step == "role-schedule":
+                assert S._source_value(store_sch, d.key) == S._source_value(old_sch, d.key), d.name
+        # Role definitions stay in git while on/off toggles bind live from the store.
+        assert {r["name"] for r in store_sch["roles"]} == {r["name"] for r in old_sch["roles"]}
+        assert SR.config(SR._schedule()).keys() == SR.config(old_sch).keys()
+        assert RR.limits(store_sch) == RR.limits(old_sch)
+        assert "BENCH" in WT.restart_seats()
+        go_store, _ = MD.account_gate(dstate={"account_pick": {"key": "KEEP"}})
+        assert go_store is True
+        # Live store change binds on next read.
+        S.set_values({
+            "role_schedule.tick_s": 90,
+            "role_schedule.roles_enabled": {"Conductor": False, "Operations": True,
+                                            "Designer": False, "DesignerCodex": False},
+        }, "test live role-schedule bind", p=db)
+        updated = D.load_schedule()
+        assert updated["tick_s"] == 90
+        assert {r["name"]: r["enabled"] for r in updated["roles"]}["Conductor"] is False
+        assert (ROOT / "src/RimMandrake/rimflow/dispatcher_schedule.json.pre-store").is_file()
+
+
 def t_each_group_3_step_shows_equal_decisions_before_it_lands(tmp):
     """Promise each-group-3-step-shows-equal-decisions-before-it-lands: offline replay of real slot_allocator
-    decisions over recorded readings on a fake clock is identical with the old file and with the store."""
+    decisions and real dispatcher ticks over recorded readings on a fake clock are identical with the old file
+    and with the store."""
+    import dispatcher as D
     import slot_allocator as SA
     import settings_source as SS
     slot_fx = SS.PIPELINE_FIXTURE / "Utils/slot_rules.json"
+    sched_fx = SS.PIPELINE_FIXTURE / "rimflow/dispatcher_schedule.json"
     old_rules = json.loads(slot_fx.read_text(encoding="utf-8"))
+    old_sch = json.loads(sched_fx.read_text(encoding="utf-8"))
     stage = tmp / "stage"
     (stage / "src/RimMandrake/Utils").mkdir(parents=True)
+    (stage / "src/RimMandrake/rimflow").mkdir(parents=True)
     (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(slot_fx.read_text(encoding="utf-8"), encoding="utf-8")
-    db = tmp / "slot_replay.db"
+    (stage / "src/RimMandrake/rimflow/dispatcher_schedule.json").write_text(
+        sched_fx.read_text(encoding="utf-8"), encoding="utf-8")
+    db = tmp / "group3_replay.db"
     C.init(db, seed_settings=False)
     t0 = 1800000000.0
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
             patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
         os.environ.pop("RM_SLOT_RULES", None)
         S.migrate("slot-allocator", root=stage, p=db)
+        S.migrate("role-schedule", root=stage, p=db)
         file_replay = _run_slot_replay(old_rules, t0)
         store_replay = _run_slot_replay(SA.load_rules(), t0)
         assert file_replay == store_replay, (file_replay, store_replay)
-        # Also test with advisory disabled (so token pacing modes actively steer seats).
         old_paced = json.loads(json.dumps(old_rules))
         old_paced["advisory"]["enabled"] = False
         S.set_values({"slot_allocator.advisory.enabled": False}, "replay paced mode", p=db)
         assert _run_slot_replay(old_paced, t0) == _run_slot_replay(SA.load_rules(), t0)
+        # Step 7 (role-schedule): real dispatcher.decide() replay equal with old file vs store.
+        disp_file = _run_dispatcher_replay(old_sch, t0, tmp)
+        disp_store = _run_dispatcher_replay(D.load_schedule(), t0, tmp)
+        assert disp_file == disp_store, (disp_file, disp_store)
 
 
 def t_each_group_3_step_has_a_tested_undo(tmp):
-    """Promise each-group-3-step-has-a-tested-undo: run migration step, set values in store, run
-    `control_settings.py unmigrate <step>`, and show decisions from the unmigrated file equal the store decisions
-    with those values set."""
+    """Promise each-group-3-step-has-a-tested-undo: for each Group 3 step, run migration, set values in store,
+    run `control_settings.py unmigrate <step>`, and show decisions from the unmigrated file equal the store
+    decisions with those values set."""
+    import dispatcher as D
     import slot_allocator as SA
     import settings_source as SS
     slot_fx = SS.PIPELINE_FIXTURE / "Utils/slot_rules.json"
+    sched_fx = SS.PIPELINE_FIXTURE / "rimflow/dispatcher_schedule.json"
     stage = tmp / "stage"
     (stage / "src/RimMandrake/Utils").mkdir(parents=True)
+    (stage / "src/RimMandrake/rimflow").mkdir(parents=True)
     fx_text = slot_fx.read_text(encoding="utf-8")
+    sched_text = sched_fx.read_text(encoding="utf-8")
     (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(fx_text, encoding="utf-8")
     (stage / "src/RimMandrake/Utils/slot_rules.json.pre-store").write_text(fx_text, encoding="utf-8")
-    db = tmp / "slot_undo.db"
+    (stage / "src/RimMandrake/rimflow/dispatcher_schedule.json").write_text(sched_text, encoding="utf-8")
+    (stage / "src/RimMandrake/rimflow/dispatcher_schedule.json.pre-store").write_text(sched_text, encoding="utf-8")
+    db = tmp / "group3_undo.db"
     C.init(db, seed_settings=False)
     t0 = 1800000000.0
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
             patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
         os.environ.pop("RM_SLOT_RULES", None)
+        # Step 6: slot-allocator undo (verify every mutated setting genuinely changes decisions before undo!)
         S.migrate("slot-allocator", root=stage, p=db)
+        baseline_decisions = _run_slot_replay(SA.load_rules(), t0)
+        assert baseline_decisions[0][0]["presence"] == "BENCH" and baseline_decisions[0][0]["seats"]["BENCH"] == 3
+        assert baseline_decisions[0][2]["token_mode"] == "BURN"
+        assert baseline_decisions[0][5]["seats"]["MATURATION"] > 1 and baseline_decisions[0][6]["seats"]["MATURATION"] == 1
         S.set_values({
             "slot_allocator.advisory.enabled": False,
-            "slot_allocator.total_max": 7,
+            "slot_allocator.total_max": 5,
             "slot_allocator.ops.disk_brake_free_gb": 250,
         }, "change before unmigrate", p=db)
         store_decisions = _run_slot_replay(SA.load_rules(), t0)
-        # Write post-move minimal file at stage, then run CLI unmigrate to restore full old file form with new values.
+        assert store_decisions != baseline_decisions
+        assert store_decisions[0][2]["seats"]["MATURATION"] == 5, store_decisions[0][2]  # BURN capped by total_max=5
+        assert store_decisions[0][5]["seats"]["MATURATION"] == 1, store_decisions[0][5]  # 220 GB < 250 disk brake
         (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(
             json.dumps({"schema": 1, "seats": ["BENCH", "MATURATION"], "enforce_seats": ["BENCH"]}), encoding="utf-8")
         rc, out = command(S.main, "unmigrate", "slot-allocator", "--root", str(stage))
         assert rc == 0 and "unmigrated slot-allocator" in out, (rc, out)
         restored_file = json.loads((stage / "src/RimMandrake/Utils/slot_rules.json").read_text(encoding="utf-8"))
         assert restored_file["advisory"]["enabled"] is False
-        assert restored_file["total_max"] == 7
+        assert restored_file["total_max"] == 5
         assert restored_file["ops"]["disk_brake_free_gb"] == 250
         file_decisions = _run_slot_replay(restored_file, t0)
         assert file_decisions == store_decisions, (file_decisions, store_decisions)
+        # Step 7: role-schedule undo (verify mutated settings change decisions before undo!)
+        S.migrate("role-schedule", root=stage, p=db)
+        baseline_disp = _run_dispatcher_replay(D.load_schedule(), t0, tmp)
+        S.set_values({
+            "role_schedule.stall_after_s": 90,
+            "role_schedule.caps.wakes_per_seat_hour": 6,
+            "role_schedule.roles_enabled": {"Conductor": False, "Operations": True,
+                                            "Designer": False, "DesignerCodex": False},
+        }, "change role-schedule before unmigrate", p=db)
+        store_disp = _run_dispatcher_replay(D.load_schedule(), t0, tmp)
+        assert store_disp != baseline_disp
+        assert store_disp["roles_enabled"]["Conductor"] is False
+        (stage / "src/RimMandrake/rimflow/dispatcher_schedule.json").write_text("{}", encoding="utf-8")
+        rc2, out2 = command(S.main, "unmigrate", "role-schedule", "--root", str(stage))
+        assert rc2 == 0 and "unmigrated role-schedule" in out2, (rc2, out2)
+        restored_sched = json.loads(
+            (stage / "src/RimMandrake/rimflow/dispatcher_schedule.json").read_text(encoding="utf-8"))
+        assert restored_sched["stall_after_s"] == 90
+        assert restored_sched["caps"]["wakes_per_seat_hour"] == 6
+        assert {r["name"]: r["enabled"] for r in restored_sched["roles"]}["Conductor"] is False
+        file_disp = _run_dispatcher_replay(restored_sched, t0, tmp)
+        assert file_disp == store_disp, (file_disp, store_disp)
 
 
 def main():
@@ -1212,6 +1361,7 @@ def main():
         t_each_migration_step_keeps_every_launch_decision,
         t_a_migrated_key_leaves_its_file_in_the_same_commit,
         t_the_slot_allocator_reads_the_store,
+        t_the_role_schedule_reads_the_store,
         t_each_group_3_step_shows_equal_decisions_before_it_lands,
         t_each_group_3_step_has_a_tested_undo,
     )

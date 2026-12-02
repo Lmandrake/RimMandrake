@@ -58,6 +58,7 @@ class ValueType:
     fields: tuple = ()
     required: tuple = ()
     key_type: "ValueType | None" = None
+    elements: tuple = ()
 
     def __post_init__(self):
         if self.kind not in ("bool", "int", "float", "str", "enum", "scalar", "list", "map"):
@@ -93,7 +94,11 @@ class ValueType:
                     or tuple(k for k, _ in self.fields) != self.keys):
                 raise ValueError(f"{self.kind} has invalid fields")
         elif self.kind == "list":
-            if not isinstance(self.item, ValueType):
+            if self.elements:
+                if (self.item is not None or not isinstance(self.elements, tuple)
+                        or any(not isinstance(e, ValueType) for e in self.elements)):
+                    raise ValueError("list has invalid elements")
+            elif not isinstance(self.item, ValueType):
                 raise ValueError("list needs an item type")
         elif self.kind == "map":
             if not isinstance(self.item, ValueType) or (self.key_type is None and self.item.kind in ("list", "map")):
@@ -105,6 +110,9 @@ class ValueType:
         if self.kind in ("int", "float"):
             return f"{self.kind} in [{self.bounds[0]}, {self.bounds[1]}]"
         if self.kind in ("str", "list"):
+            if self.kind == "list" and self.elements:
+                spec = ", ".join(e.allowed() for e in self.elements)
+                return f"tuple-list [{spec}]"
             kind = "str" if self.kind == "str" else f"list of {self.item.allowed()}"
             return f"{kind} of length {self.bounds[0]} to {self.bounds[1]}"
         if self.kind == "map":
@@ -139,6 +147,10 @@ class ValueType:
             if type(value) is float and math.isfinite(value):
                 return value
         if self.kind == "list" and isinstance(value, list) and self._in_range(len(value)):
+            if self.elements:
+                if len(value) != len(self.elements):
+                    raise ValueError(self.allowed())
+                return [vt.checked(item) for vt, item in zip(self.elements, value)]
             return [self.item.checked(item) for item in value]
         if self.kind == "map" and isinstance(value, dict):
             if self.key_type is not None:
@@ -601,8 +613,8 @@ DECLARATIONS = registry((
                 "Role runs either get starved by CONDUCTOR N=0 or fan out unbounded subagents on the shared account.",
                 "Measured 2026-11-15 to 20: Designer/retake exams need 5, detached runs 5, rewrite batches 1 reader.",
                 "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("role_runs",)),
-    Declaration("slot_allocator.split.rule", ValueType("enum", choices=("v3", "share")), 3,
-                "Wrong split rule starves the Maturation Pipeline or breaks rollback to v2 share.",
+    Declaration("slot_allocator.split.rule", ValueType("enum", choices=("v3",)), 3,
+                "Wrong split rule starves the Maturation Pipeline or crashes without a v2 builder_share.",
                 "v3 gives Maturation the machine total while Conductor gets conductor_session_n when active.",
                 "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("split", "rule")),
     Declaration("slot_allocator.split.conductor_session_n", ValueType("int", bounds=(0, 20)), 3,
@@ -653,7 +665,9 @@ DECLARATIONS = registry((
                 "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "CRUISE", "n")),
     Declaration("slot_allocator.token.cruise.steps",
                 ValueType("list", bounds=(0, 20),
-                          item=ValueType("list", bounds=(2, 2), item=ValueType("scalar"))), 3,
+                          item=ValueType("list", bounds=(2, 2),
+                                         elements=(ValueType("float", bounds=(0.0, 10.0)),
+                                                   ValueType("int", bounds=(0, 30))))), 3,
                 "Without unmeasured-rate steps, CRUISE either overshoots or stalls before burn slope is known.",
                 "Operating modes §1.1: P < 0.8 -> 2, < 1.0 -> 3, < 1.2 -> 4, else cruise.n.",
                 "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("token", "CRUISE", "steps")),
@@ -806,6 +820,265 @@ DECLARATIONS = registry((
                 "Repeated invalid SteveDesktop test results go unnoticed.",
                 "Flag SteveDesktop lane after 3 consecutive invalid results.",
                 "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("ops", "steve_invalid_streak")),
+    # Step 7 (role-schedule, group 3): steering settings of src/RimMandrake/rimflow/dispatcher_schedule.json
+    # (role rows remain in git as definitions; on/off of roles moves as role_schedule.roles_enabled).
+    Declaration("role_schedule.ops_stale_s", ValueType("int", bounds=(60, 86400)), 3,
+                "A dead ops_watch reading silently steers Dispatcher role launches.",
+                "2700 s (45 min) flags stale ops readings at the role gate.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("ops_stale_s",)),
+    Declaration("role_schedule.tick_budget_s", ValueType("int", bounds=(30, 3600)), 3,
+                "A hung Dispatcher tick stalls every beat until systemd kills it mid-write.",
+                "Longest measured --apply tick was 97 s (2026-11-06); 1000 s is >10x safety guard.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("tick_budget_s",)),
+    Declaration("role_schedule.tick_s", ValueType("int", bounds=(10, 3600)), 3,
+                "Wrong tick cadence either floods polls or delays role launches and recovery.",
+                "Dispatcher ticks every 120 s in production.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("tick_s",)),
+    Declaration("role_schedule.stall_after_s", ValueType("int", bounds=(10, 3600)), 3,
+                "Too short rings active windows prematurely; too long leaves idle windows with work waiting.",
+                "60 s idle before ringing an idle seat window with ready work.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("stall_after_s",)),
+    Declaration("role_schedule.verify_s", ValueType("int", bounds=(10, 3600)), 3,
+                "A ring that nobody took goes unnoticed and is never retried.",
+                "300 s window to verify that a rung seat consumed its doorbell.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("verify_s",)),
+    Declaration("role_schedule.handoff_s", ValueType("int", bounds=(10, 3600)), 3,
+                "A consumed ring that never claims work stalls the queue unseen.",
+                "600 s window to verify hand-off (claim/start/lease) after doorbell consumption.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("handoff_s",)),
+    Declaration("role_schedule.max_retries", ValueType("int", bounds=(0, 20)), 3,
+                "Unbounded wake retries ring an unresponsive window forever.",
+                "At most 2 retries before cooldown.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("max_retries",)),
+    Declaration("role_schedule.cooldown_s", ValueType("int", bounds=(60, 86400)), 3,
+                "An unresponsive window gets rung on every tick without a cooldown.",
+                "3600 s cooldown after max_retries unanswered rings.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("cooldown_s",)),
+    Declaration("role_schedule.dead_after_s", ValueType("int", bounds=(60, 7200)), 3,
+                "Too short triggers false dead-window alarms; too long leaves dead windows unrecovered.",
+                "600 s missing from agent session list marks a seat window dead.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("dead_after_s",)),
+    Declaration("role_schedule.recover_verify_s", ValueType("int", bounds=(30, 3600)), 3,
+                "A failed seat recovery goes unnoticed and unretried.",
+                "300 s to verify a recovered window came back live.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("recover_verify_s",)),
+    Declaration("role_schedule.alarm_every_s", ValueType("int", bounds=(60, 172800)), 3,
+                "Repeated identical alarms flood the ledger and Conductor log.",
+                "21600 s (6 h) repeat floor unless impact worsens past alarm_worse.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("alarm_every_s",)),
+    Declaration("role_schedule.publish_stuck_s", ValueType("int", bounds=(60, 86400)), 3,
+                "A stuck publish lock stalls landings silently without an alarm.",
+                "1800 s stuck publish threshold for signal_watch.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("publish_stuck_s",)),
+    Declaration("role_schedule.ledger_notes", ValueType("bool"), 3,
+                "Turning ledger notes off silences Dispatcher alarm records; leaving on during drills pollutes ledger.",
+                "Production Dispatcher writes alarm/recovery notes to its ledger shard.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("ledger_notes",)),
+    Declaration("role_schedule.publish", ValueType("bool"), 3,
+                "Unpublished Dispatcher notes never reach other seats; disabling holds pushes during incidents.",
+                "Production Dispatcher publishes its ledger shard after writing notes.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("publish",)),
+    Declaration("role_schedule.caps.wakes_per_seat_hour", ValueType("int", bounds=(0, 120)), 3,
+                "Too low starves triage windows; too high lets a ring loop spam a seat.",
+                "Raised from 6 to 12/h on 2026-10-29 after 6/h left a triage window idle 35 min/h.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("caps", "wakes_per_seat_hour")),
+    Declaration("role_schedule.caps.wakes_per_seat_day", ValueType("int", bounds=(0, 1000)), 3,
+                "Unbounded daily wakes per seat allow day-long wake storms.",
+                "96 wakes/seat/day matches the 2026-10-29 raised triage cadence.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("caps", "wakes_per_seat_day")),
+    Declaration("role_schedule.caps.wakes_per_day", ValueType("int", bounds=(0, 2000)), 3,
+                "Unbounded fleet-wide wakes allow cascading ring storms across seats.",
+                "120 total wakes/day bounds fleet wake budget.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("caps", "wakes_per_day")),
+    Declaration("role_schedule.no_handoff.rering_s",
+                ValueType("list", bounds=(1, 10), item=ValueType("int", bounds=(30, 86400))), 3,
+                "Too long strands full queues for an hour after a no-handoff; too short spams rings.",
+                "Measured 2026-10-29: [300, 900, 1800] s backs off rings while keeping 798-item queues moving.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("no_handoff", "rering_s")),
+    Declaration("role_schedule.no_handoff.escalate_after", ValueType("int", bounds=(1, 20)), 3,
+                "A window that repeatedly fails to hand off sits stuck without alerting the Conductor.",
+                "Escalate idle_full_queue after 3 consecutive woke_no_handoff cycles.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("no_handoff", "escalate_after")),
+    Declaration("role_schedule.long_helper.enabled", ValueType("bool"), 3,
+                "Long-running Conductor helpers go unseen past the owner's 1-hour alarm rule.",
+                "Owner ruling 2026-10-29: raise an alarm in Conductor for long-standing runs beyond 1 h.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("long_helper", "enabled")),
+    Declaration("role_schedule.long_helper.alarm_after_s", ValueType("int", bounds=(60, 86400)), 3,
+                "Too short fires noisy alarms on normal helpers; too long hides stuck runs.",
+                "Owner ruling 2026-10-29: alarm after 3600 s (1 hour).",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("long_helper", "alarm_after_s")),
+    Declaration("role_schedule.helper_budget.enabled", ValueType("bool"), 3,
+                "Disabling stops publishing helper_budget.json so spawn hooks fall back to slower computation.",
+                "Dispatcher publishes helper_budget.json every tick.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("helper_budget", "enabled")),
+    Declaration("role_schedule.helper_budget.pacing_attention", ValueType("bool"), 3,
+                "Turning on raises token-pacing alerts to Conductor after owner rescinded token limits.",
+                "Owner ruling 2026-11-04: token pacing attention off while per-item spend monitoring stays.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("helper_budget", "pacing_attention")),
+    Declaration("role_schedule.incident.enabled", ValueType("bool"), 3,
+                "Disabling silences incident signaling and opening from Dispatcher ticks.",
+                "Production incident ledger signaling is enabled.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("incident", "enabled")),
+    Declaration("role_schedule.signal_watch.enabled", ValueType("bool"), 3,
+                "Disabling stops automated failed-unit repair and unfiled ops alarm detection.",
+                "Production signal_watch runs each Dispatcher tick.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("signal_watch", "enabled")),
+    Declaration("role_schedule.login_watch.enabled", ValueType("bool"), 3,
+                "Disabling leaves dead logins undetected so runs fail silently.",
+                "login_watch probes live login every tick and alerts within 4 min on loss.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("login_watch", "enabled")),
+    Declaration("role_schedule.login_watch.auto_switch", ValueType("bool"), 3,
+                "Auto-switching without hold guard can switch accounts unexpectedly; off prevents recovery.",
+                "Enabled, gated by owner hold_file.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("login_watch", "auto_switch")),
+    Declaration("role_schedule.seats.bench.enabled", ValueType("bool"), 3,
+                "Disabling stops Dispatcher tracking of the interactive BENCH seat.",
+                "BENCH seat is enabled for tracking.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seats", "BENCH", "enabled")),
+    Declaration("role_schedule.seats.bench.wake", ValueType("bool"), 3,
+                "Enabling Dispatcher ring-ladder wakes on BENCH interrupts interactive owner sessions.",
+                "BENCH uses run-end wakes, not Dispatcher ring-ladder wakes (wake=false).",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seats", "BENCH", "wake")),
+    Declaration("role_schedule.seats.bench.recover_dead", ValueType("bool"), 3,
+                "Auto-relaunching BENCH outside golive disrupts owner terminal control.",
+                "BENCH recover_dead stays false unless explicitly added to golive.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seats", "BENCH", "recover_dead")),
+    Declaration("role_schedule.restart_reconcile_s", ValueType("int", bounds=(60, 7200)), 3,
+                "A lost seat restart goes untold without a reconciliation deadline.",
+                "600 s reconciliation bound for unmatched restart requests.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("restart_reconcile_s",)),
+    Declaration("role_schedule.restart_reconcile_held_s", ValueType("int", bounds=(60, 28800)), 3,
+                "A restart held waiting on helpers for too long goes uncancelled and unreported.",
+                "3900 s (65 min) bound matches observed up to 64 min helper wait.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("restart_reconcile_held_s",)),
+    Declaration("role_schedule.restart_reconcile_hold_fresh_s", ValueType("int", bounds=(30, 7200)), 3,
+                "A legitimately held restart is falsely alarmed as lost when a tick runs slow.",
+                "480 s covers worst measured tick (237 s) plus two 120 s passes.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("restart_reconcile_hold_fresh_s",)),
+    Declaration("role_schedule.restart_reconcile_pass_s", ValueType("int", bounds=(10, 3600)), 3,
+                "Mismatch with timer period distorts restart reconciliation alarm timing.",
+                "120 s matches the reconciliation pass timer cadence.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("restart_reconcile_pass_s",)),
+    Declaration("role_schedule.restart_reconcile_slack_s", ValueType("int", bounds=(10, 3600)), 3,
+                "Too little slack misses deadlines; too much exceeds restart_reconcile_s.",
+                "60 s slack inside the 600 s reconciliation window.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("restart_reconcile_slack_s",)),
+    Declaration("role_schedule.restart_reconcile_lookback_s", ValueType("int", bounds=(300, 604800)), 3,
+                "Too short misses older unmatched restarts; too long scans stale history.",
+                "86400 s (24 h) lookback window.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("restart_reconcile_lookback_s",)),
+    Declaration("role_schedule.seat_restart.enabled", ValueType("bool"), 3,
+                "Disabling stops context backstop and goodbye restarts so windows hit context bloat.",
+                "Enabled per owner rulings 2026-10-28 and 2026-11-01.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "enabled")),
+    Declaration("role_schedule.seat_restart.dry", ValueType("bool"), 3,
+                "Leaving dry=true prevents actual restarts while logging would-SIGTERM only.",
+                "False in production once enable steps completed.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "dry")),
+    Declaration("role_schedule.seat_restart.bench.enabled", ValueType("bool"), 3,
+                "Disabling stops BENCH goodbye and context backstop restarts.",
+                "Owner ruling 2026-10-29 and 2026-11-01: keep BENCH goodbye and backstop restarts on.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "enabled")),
+    Declaration("role_schedule.seat_restart.bench.grace_s", ValueType("int", bounds=(0, 3600)), 3,
+                "Killing immediately without grace can cut the owner's last words.",
+                "20 s grace period before non-goodbye restart.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "grace_s")),
+    Declaration("role_schedule.seat_restart.bench.quiet_s", ValueType("int", bounds=(0, 3600)), 3,
+                "Restarting while transcript is actively writing drops in-flight output.",
+                "20 s transcript quiet check before backstop restart.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "quiet_s")),
+    Declaration("role_schedule.seat_restart.bench.goodbye_quiet_s", ValueType("int", bounds=(0, 3600)), 3,
+                "Delaying goodbye restart leaves a finished window open unexpectedly.",
+                "Owner ruling 2026-11-01: goodbye restart fires instantly (0 s quiet).",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "goodbye_quiet_s")),
+    Declaration("role_schedule.seat_restart.bench.backstop", ValueType("bool"), 3,
+                "Without context backstop, long sessions silently re-read huge context on every turn.",
+                "Owner card 2026-11-01 enabled context backstop on BENCH.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "backstop")),
+    Declaration("role_schedule.seat_restart.bench.backstop_ctx_tokens", ValueType("int", bounds=(10000, 1000000)), 3,
+                "Too low restarts windows prematurely; too high wastes cache reads on soft line.",
+                "110000 tokens soft context backstop line.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "backstop_ctx_tokens")),
+    Declaration("role_schedule.seat_restart.bench.backstop_busy", ValueType("bool"), 3,
+                "Disabling prevents hard context line from firing during busy sessions.",
+                "True per owner card 2026-11-01.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "backstop_busy")),
+    Declaration("role_schedule.seat_restart.bench.backstop_hard_tokens", ValueType("int", bounds=(50000, 1000000)), 3,
+                "Too low loses valuable Conductor context; too high re-reads massive context each turn.",
+                "Owner 2026-11-20 raised Conductor hard line from 200k to 400k tokens.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "backstop_hard_tokens")),
+    Declaration("role_schedule.seat_restart.bench.backstop_hard_alarm_s", ValueType("int", bounds=(60, 86400)), 3,
+                "A hard backstop held past an hour goes unnoticed.",
+                "3600 s alarm threshold for held hard backstop.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "backstop_hard_alarm_s")),
+    Declaration("role_schedule.seat_restart.bench.backstop_idle_s", ValueType("int", bounds=(60, 86400)), 3,
+                "Soft backstop firing too soon interrupts active turns; too late misses idle resets.",
+                "1800 s (30 min) idle threshold for soft context backstop.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "backstop_idle_s")),
+    Declaration("role_schedule.seat_restart.bench.backstop_human_idle_s", ValueType("int", bounds=(60, 86400)), 3,
+                "Soft backstop interrupts an active human session if human-idle window is too short.",
+                "14400 s (4 h) human idle requirement on soft line.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "backstop_human_idle_s")),
+    Declaration("role_schedule.seat_restart.bench.helper_stale_s", ValueType("int", bounds=(60, 86400)), 3,
+                "A dead helper transcript blocks a pending seat restart forever.",
+                "1800 s (30 min) silent helper no longer holds a restart.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "helper_stale_s")),
+    Declaration("role_schedule.seat_restart.bench.hold_ceiling_tokens", ValueType("int", bounds=(100000, 2000000)), 3,
+                "A held window left on indefinitely grows toward the context window limit.",
+                "Conductor choice 2026-11-20: 600k safety ceiling (1.5x the 400k hard line).",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "hold_ceiling_tokens")),
+    Declaration("role_schedule.seat_restart.bench.hold_max_s", ValueType("int", bounds=(60, 86400)), 3,
+                "A reset hold left on permanently prevents context resets forever.",
+                "14400 s (4 h) safety ceiling on interactive reset hold.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "hold_max_s")),
+    Declaration("role_schedule.roles_enabled",
+                ValueType("map", bounds=(1, 32), key_type=ValueType("str", bounds=(1, 64)),
+                          item=ValueType("bool")), 3,
+                "Enabling an unintended role launches scheduled runs; disabling Conductor or Operations blinds fleet.",
+                "Owner switch 2026-10-28 enabled Conductor and Operations; Designer lanes stay on-demand (false).",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("roles", "*", "enabled")),
+    Declaration("role_schedule.account_pick.enabled", ValueType("bool"), 3,
+                "Disabling blinds the Dispatcher to account switch recommendations before releasing work.",
+                "Owner ruling 2026-10-27 enabled account pick checks.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("account_pick", "enabled")),
+    Declaration("role_schedule.account_pick.act", ValueType("enum", choices=("recommend", "off")), 3,
+                "Wrong act mode either silences switch advice or alters expected recommend-only behavior.",
+                "recommend advises switches without auto-running account switch.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("account_pick", "act")),
+    Declaration("role_schedule.account_pick.hold",
+                ValueType("list", bounds=(0, 3), item=ValueType("enum", choices=("role_launch", "ring", "recover"))), 3,
+                "Holding launches on advisory token switch violates owner's 2026-11-02 advisory-only ruling.",
+                "Owner ruling 2026-11-02 keeps hold [] so SWITCH alarms without blocking launches.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("account_pick", "hold")),
+    Declaration("role_schedule.account_pick.switch_when",
+                ValueType("map", keys=("week_left_pct_lt", "runway_lt"),
+                          fields=(
+                              ("week_left_pct_lt", ValueType("int", bounds=(0, 100))),
+                              ("runway_lt", ValueType("float", bounds=(0.0, 10.0))),
+                          )), 3,
+                "Switching too early leaves system quota stranded; too late runs into exhaustion.",
+                "Owner card 2026-11-01: burn system down to 10% week left before recommending switch.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("account_pick", "switch_when")),
+    Declaration("role_schedule.account_pick.target_min",
+                ValueType("map", keys=("runway_ge", "week_left_pct_ge", "m"),
+                          fields=(
+                              ("runway_ge", ValueType("float", bounds=(0.0, 10.0))),
+                              ("week_left_pct_ge", ValueType("int", bounds=(0, 100))),
+                              ("m", ValueType("list", bounds=(1, 2),
+                                              item=ValueType("enum", choices=("MEASURED", "ESTIMATE")))),
+                          ),
+                          required=("runway_ge", "week_left_pct_ge", "m")), 3,
+                "Recommending a nearly empty or unmeasured target causes immediate churn to another switch.",
+                "Require MEASURED candidate with runway >= 1.2 and >= 20% week left.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("account_pick", "target_min")),
+    Declaration("role_schedule.account_pick.rank", ValueType("enum", choices=("soonest_reset", "most_runway")), 3,
+                "Wrong ranking wastes expiring weekly quota on accounts resetting sooner.",
+                "soonest_reset prefers use-it-or-lose-it candidates after account plan priority.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("account_pick", "rank")),
+    Declaration("role_schedule.account_pick.lent_min_draw_pct", ValueType("int", bounds=(0, 100)), 3,
+                "Switching onto a lent account for tiny remaining draw disrupts sessions for negligible gain.",
+                "Require at least 10% allowed lent draw before recommending a lent account.",
+                "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("account_pick", "lent_min_draw_pct")),
 ), RULES)
 _PRODUCTION_DECLARATIONS = dict(DECLARATIONS)
 
@@ -1021,7 +1294,19 @@ def _strip_doc_keys(value):
 
 
 def _source_value(raw, key):
-    for part in key:
+    for i, part in enumerate(key):
+        if part == "*" and isinstance(raw, list):
+            rest = key[i + 1:]
+            found = {}
+            for item in raw:
+                if isinstance(item, dict) and isinstance(item.get("name"), str):
+                    try:
+                        found[item["name"]] = _source_value(item, rest)
+                    except KeyError:
+                        continue
+            if not found:
+                raise KeyError(".".join(key))
+            return found
         if not isinstance(raw, dict) or part not in raw:
             raise KeyError(".".join(key))
         raw = raw[part]
@@ -1189,9 +1474,15 @@ def settings(name=None, p=None):
 
 def _set_nested(target, key, value):
     cur = target
-    for part in key[:-1]:
+    for i, part in enumerate(key[:-1]):
+        if part == "*" and isinstance(cur, list) and isinstance(value, dict):
+            rest = key[i + 1:]
+            for item in cur:
+                if isinstance(item, dict) and item.get("name") in value:
+                    _set_nested(item, rest, value[item["name"]])
+            return
         nxt = cur.get(part)
-        if not isinstance(nxt, dict):
+        if not isinstance(nxt, dict) and not (isinstance(nxt, list) and key[i + 1] == "*"):
             nxt = {}
             cur[part] = nxt
         cur = nxt
@@ -1476,16 +1767,17 @@ def _legacy_readers(root, tracked, decls):
                     obj = eval_expr(node.func.value)
                     if cname in ("get", "setdefault", "pop") and node.args:
                         k = _str_key(node.args[0], stem, local_consts)
+                        out = set()
                         if k is not None:
-                            out = set()
                             for t in obj:
                                 if t[0] == "dict":
                                     full = t[2] + (k,)
                                     if not _key_overridden(full, t[3]):
                                         accesses.add((t[1], full))
                                     out.add(("dict", t[1], full, t[3]))
-                            return out
-                        return set()
+                        if len(arg_taints) >= 2:
+                            out |= arg_taints[1]
+                        return out
                     if cname in ("items", "values"):
                         return {("items", t[1], t[2] + ("*",), t[3]) for t in obj if t[0] == "dict"}
                     if cname == "read_text":

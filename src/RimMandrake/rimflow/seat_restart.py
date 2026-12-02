@@ -3094,10 +3094,13 @@ def append_seat_log(seat, ticket, note, now=None, cfg=None):
 
 
 def _schedule():
+    override = os.environ.get("RM_SEAT_RESTART_SCHEDULE")
     try:
-        with open(settings_path(os.environ.get("RM_SEAT_RESTART_SCHEDULE") or os.path.join(HERE, "dispatcher_schedule.json")),
-                  encoding="utf-8") as f:
-            return json.load(f)
+        if override:
+            with open(settings_path(override), encoding="utf-8") as f:
+                return json.load(f)
+        import dispatcher as D
+        return D.load_schedule()
     except (OSError, ValueError):
         return {}
 

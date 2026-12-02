@@ -171,9 +171,8 @@ def reset_badge(seat, session_id, used, env=os.environ):
     mode = RM.read(seat, session_id, doorbell.state_dir())["mode"]
     past = False
     if mode == RM.HOLD and used is not None:
-        with open(settings_path(os.path.join(REPO, "src", "RimMandrake", "rimflow", "dispatcher_schedule.json")), encoding="utf-8") as f:
-            c = json.load(f)["seat_restart"]["seats"]["BENCH"]
-        past = used >= c.get("hold_ceiling_tokens", float("inf"))
+        import control_settings as CS
+        past = used >= CS.setting("role_schedule.seat_restart.bench.hold_ceiling_tokens")
     return RM.badge(mode, past)
 
 

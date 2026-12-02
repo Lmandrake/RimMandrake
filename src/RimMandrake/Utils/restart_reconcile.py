@@ -432,7 +432,12 @@ def main(argv=None, filer=None):
         saved = OW.read_json(sp) if sp.exists() else {}
         if not isinstance(saved, dict):
             raise SystemExit("restart_reconcile: %s is unreadable: refusing to forget open incidents" % sp)
-        sch = json.loads(Path(settings_path(os.environ.get("RM_RESTART_RECONCILE_SCHEDULE") or SCHEDULE)).read_text(encoding="utf-8"))
+        sched_override = os.environ.get("RM_RESTART_RECONCILE_SCHEDULE")
+        if sched_override or Path(SCHEDULE).resolve() != (HERE.parent / "rimflow" / "dispatcher_schedule.json").resolve():
+            sch = json.loads(Path(settings_path(sched_override or SCHEDULE)).read_text(encoding="utf-8"))
+        else:
+            import dispatcher as D
+            sch = D.load_schedule()
         if a.no_file:
             lim = limits(sch)
             rows = read_requests(doorbell.state_dir())

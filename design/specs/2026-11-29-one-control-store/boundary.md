@@ -183,7 +183,7 @@ Group 3 (his answer to decision 2: all three groups):
 
 - **the-slot-allocator-reads-the-store.** `src/RimMandrake/Utils/slot_allocator.py` reads its settings of
   `src/RimMandrake/Utils/slot_rules.json` through `setting()`.
-- **the-role-schedule-reads-the-store.** (PLANNED: RIMMANDRAKE_MOVE_ROLE_SCHEDULE_INTO_STORE_REPLAY_EQUAL) `src/RimMandrake/rimflow/dispatcher.py` and the other readers of
+- **the-role-schedule-reads-the-store.** `src/RimMandrake/rimflow/dispatcher.py` and the other readers of
   `src/RimMandrake/rimflow/dispatcher_schedule.json` read its settings through `setting()`. The role rows (what a role is)
   are definitions and stay in git.
 - **the-account-plan-reads-and-writes-the-store.** (PLANNED: RIMMANDRAKE_MOVE_ACCOUNT_PLAN_INTO_STORE_ACCT_STAYS_UNDO_TESTED) `src/RimMandrake/Utils/account_plan.py` reads and writes its plan

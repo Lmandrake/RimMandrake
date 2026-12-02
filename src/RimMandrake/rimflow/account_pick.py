@@ -93,8 +93,8 @@ def load_lent(rule):
         fn = None
     default_rules = os.path.realpath(os.path.join(utils, "slot_rules.json"))
     try:
-        if path and os.path.realpath(path) == default_rules and slot_allocator is not None:
-            rules = slot_allocator.load_rules()
+        if path and os.path.realpath(path) == default_rules:
+            rules = slot_allocator.load_rules() if slot_allocator is not None else None
         else:
             with open(path, encoding="utf-8") as f:
                 rules = json.load(f)

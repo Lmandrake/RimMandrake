@@ -104,6 +104,8 @@ import helper_budget as HB  # noqa: E402
 import schema as S  # noqa: E402  (testq: dump, utcnow, parse_ts)
 
 DEFAULT_SCHEDULE = os.path.join(HERE, "dispatcher_schedule.json")
+_DEFAULT_SCHEDULE_REAL = os.path.realpath(DEFAULT_SCHEDULE)
+_SCHED_SOURCE = "src/RimMandrake/rimflow/dispatcher_schedule.json"
 SHARD_REL = os.path.join("infrastructure", "state", "ledger", "events", "DISPATCHER.jsonl")
 GAME_NEEDS = ("bridge", "game-up", "deploy")
 OPEN_STATES = ("proposed", "ready", "doing", "built", "validated")   # model.OPEN_STATES (selftest pins them equal)
@@ -244,11 +246,15 @@ class ScheduleInvalid(Exception):
 
 
 def load_schedule(path=None):
-    p = settings_path(path or DEFAULT_SCHEDULE)
+    raw_path = path or DEFAULT_SCHEDULE
+    p = settings_path(raw_path)
     with open(p, encoding="utf-8") as f:
         sch = json.load(f)
     if not isinstance(sch, dict):
         raise ScheduleInvalid("%s is not a JSON object" % p)
+    if path is None or os.path.realpath(str(raw_path)) == _DEFAULT_SCHEDULE_REAL:
+        import control_settings as CS
+        sch = CS.overlay_step("role-schedule", sch, source=_SCHED_SOURCE)
     missing = [k for k in REQUIRED_KEYS if k not in sch]
     caps = sch.get("caps")
     if isinstance(caps, dict):

@@ -37,8 +37,8 @@ CLONES = os.environ.get("RM_POOL_ROOM_CLONES", os.path.join(DISK, "runs", "clone
 KEPT = os.environ.get("RM_POOL_ROOM_KEPT", os.path.join(DISK, "treecheck-kept"))
 STORE = os.environ.get("RM_POOL_ROOM_STORE", os.path.join(DISK, "store.git"))
 STATE = os.environ.get("RM_POOL_ROOM_STATE", os.path.expanduser("~/.local/state/rm-ssd"))
-SLOT_RULES = os.environ.get("RM_POOL_ROOM_SLOT_RULES", os.path.join(DISK, "runner", "src", "RimMandrake", "Utils",
-                                                                     "slot_rules.json"))
+_DEFAULT_SLOT_RULES = os.path.join(DISK, "runner", "src", "RimMandrake", "Utils", "slot_rules.json")
+SLOT_RULES = os.environ.get("RM_POOL_ROOM_SLOT_RULES", _DEFAULT_SLOT_RULES)
 FLOOR_KEY = "disk_brake_free_gb"    # scratch_clone.FLOOR_KEY
 TARGET_RUNS = 10    # the owner's goal (2026-11-25): SteveDesktop's allocator allows 10 runs; the disk must hold them
 KEPT_TREES = int(os.environ.get("RM_TREECHECK_SLOTS") or 2)     # publish.py kept_n(): one per tree-check slot
@@ -73,23 +73,37 @@ def du_bytes(path):
 
 
 def read_floor():
-    """-> (floor GB, where it came from) or (None, why not): RM_POOL_FLOOR_GB when set, else slot_rules.json's
-    ops.disk_brake_free_gb, as scratch_clone.pool_floor_bytes reads it. No fallback number."""
+    """-> (floor GB, where it came from) or (None, why not): RM_POOL_FLOOR_GB when set, else
+    slot_allocator.ops.disk_brake_free_gb from the control store (or pushed snapshot on SteveDesktop),
+    as scratch_clone.pool_floor_bytes reads it. No fallback number."""
     env = os.environ.get("RM_POOL_FLOOR_GB", "").strip()
     if env:
         try:
             return float(env), "RM_POOL_FLOOR_GB"
         except ValueError:
             return None, "RM_POOL_FLOOR_GB is %r, not a number" % env
+    custom_file = os.path.realpath(SLOT_RULES) != os.path.realpath(_DEFAULT_SLOT_RULES)
     try:
-        with open(SLOT_RULES) as f:
-            v = json.load(f)["ops"][FLOOR_KEY]
-    except (OSError, ValueError, KeyError, TypeError) as e:
+        if custom_file:
+            utils = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src", "RimMandrake", "Utils"))
+            if utils not in sys.path:
+                sys.path.insert(0, utils)
+            import slot_allocator as SA
+            v = SA.load_rules(SLOT_RULES)["ops"][FLOOR_KEY]
+            src = "slot_rules.json ops.%s" % FLOOR_KEY
+        else:
+            rimflow = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src", "RimMandrake", "rimflow"))
+            if rimflow not in sys.path:
+                sys.path.insert(0, rimflow)
+            import control_settings as CS
+            v = CS.setting("slot_allocator.ops.disk_brake_free_gb")
+            src = "control store slot_allocator.ops.%s" % FLOOR_KEY
+    except Exception as e:
         return None, "no RM_POOL_FLOOR_GB and %s ops.%s cannot be read: %s: %s" % (SLOT_RULES, FLOOR_KEY,
                                                                                  type(e).__name__, e)
     if isinstance(v, bool) or not isinstance(v, (int, float)):
         return None, "no RM_POOL_FLOOR_GB and %s ops.%s is %r, not a number" % (SLOT_RULES, FLOOR_KEY, v)
-    return float(v), "slot_rules.json ops.%s" % FLOOR_KEY
+    return float(v), src
 
 
 def same_disk(a, b):

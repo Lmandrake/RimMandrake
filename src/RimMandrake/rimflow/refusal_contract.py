@@ -111,9 +111,13 @@ def _write(path, obj):
 def _told(why, now):
     """-> None when told (or the incident ledger is off), else why the told row could not be written."""
     try:
+        import dispatcher as D
         import incident
-        with open(settings_path(SCHEDULE), encoding="utf-8") as f:
-            sch = json.load(f)
+        if os.path.realpath(SCHEDULE) == os.path.realpath(D.DEFAULT_SCHEDULE):
+            sch = D.load_schedule()
+        else:
+            with open(settings_path(SCHEDULE), encoding="utf-8") as f:
+                sch = json.load(f)
         # A process that moved the rows (a selftest) moves their told row too, unless it named its own ops folder:
         # selftest_control set RM_REFUSAL_DIR alone and paged the Conductor from a temp dir (refusals-20261119145232).
         moved = state_dir() != REAL_DIR and not os.environ.get("RM_OPS_WATCH_DIR")

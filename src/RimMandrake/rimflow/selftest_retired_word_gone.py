@@ -45,7 +45,7 @@ ITEM_ID = re.compile(r"\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){2,}\b")      # RIMMANDRAKE
 HISTORY = ("design/", "infrastructure/state/", "conversations/", "Transient/", "infrastructure/bundles/", "tickets/",
            "skills/*/references/*")
 # Recorded data and mod content: read by nothing that names a live thing.
-RECORDED = ("*.jsonl", "*.log", "*_corpus.json", "*/testdata/*", "*/modledger_readings/*", "*/art_source/*",
+RECORDED = ("*.jsonl", "*.log", "*.pre-store", "*_corpus.json", "*/testdata/*", "*/modledger_readings/*", "*/art_source/*",
             "*/northstar/proof_*.json", "*/Defs/*", "*/Languages/*", "*/About/*", "*/fixtures/live_mods_replay.json")
 READ = ("src/", ".claude/", "skills/", "infrastructure/agents/", "infrastructure/stevedesktop/")
 ROOT_FILES = ("CLAUDE.md", "LEXICON.md", "PURPOSE.md", "GUIDING_PRINCIPLES.md")

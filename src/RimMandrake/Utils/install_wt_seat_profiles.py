@@ -306,12 +306,18 @@ def label_for(seat):
 
 
 def restart_seats(path=None):
-    """Seats whose tile relaunches itself after a seat restart: dispatcher_schedule.json seat_restart, only when
-    enabled. Unreadable -> none (the plain launch line, as before)."""
-    path = settings_path(path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow", "dispatcher_schedule.json"))
+    """Seats whose tile relaunches itself after a seat restart: dispatcher_schedule.json seat_restart (from control
+    store when default), only when enabled. Unreadable -> none (the plain launch line, as before)."""
     try:
-        with open(path, encoding="utf-8") as f:
-            sr = json.load(f).get("seat_restart") or {}
+        if path is None:
+            rimflow = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow"))
+            if rimflow not in sys.path:
+                sys.path.insert(0, rimflow)
+            import dispatcher as D
+            sr = D.load_schedule().get("seat_restart") or {}
+        else:
+            with open(settings_path(path), encoding="utf-8") as f:
+                sr = json.load(f).get("seat_restart") or {}
     except (OSError, ValueError):
         return set()
     if sr.get("enabled") is not True:
