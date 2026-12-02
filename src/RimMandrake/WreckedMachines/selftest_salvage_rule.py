@@ -26,9 +26,12 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 RM = os.path.dirname(HERE)
 SRC = os.path.dirname(RM)
-sys.path.insert(0, os.path.join(RM, "Utils"))
+for _p in (HERE, os.path.join(RM, "Utils")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import winbuild  # noqa: E402
 from game_paths import A_GAME_DIR, WORKSHOP  # noqa: E402
+from rmpaths import rm_str  # noqa: E402
 from selftest_wm_onboarding_table import VFEF_DEFAULT  # noqa: E402
 
 DONOR_DEFS = os.path.join(VFEF_DEFAULT, "1.6", "Defs")
@@ -47,7 +50,7 @@ MOD_CS = os.path.join(HERE, "Source", "WreckedMachinesMod.cs")
 RULE_CS = os.path.join(RM, "_Shared", "SalvageRule", "RM_SalvageRule.cs")
 KERNEL_CS = os.path.join(RM, "_Shared", "SalvageRule", "RM_SalvageRuleKernel.cs")
 EXEC_DIR = os.path.join(HERE, "Source", "tests", "salvage_exec")
-EXEC_SCRATCH = "/mnt/d/ClaudeWork/rimmandrake/selftest_tmp"     # dotnet.exe needs a Windows drive
+EXEC_SCRATCH = os.environ.get("RM_SELFTEST_EXEC_SCRATCH") or rm_str("selftest_tmp")     # dotnet.exe needs a Windows drive
 DLL = os.path.join(HERE, "Assemblies", "RimMandrakeWreckedMachines.dll")
 RULED = ("VFEFactory_SmeltApparel", "VFEFactory_SmeltWeapon")
 DONOR_WORKER = "VanillaFurnitureExpandedFactory.ResultWorker_Smelt"
