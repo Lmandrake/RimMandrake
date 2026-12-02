@@ -47,9 +47,27 @@ PATHS_CS = os.path.join(SRC, "RM_WorldPaths.cs")
 MOD_CS = os.path.join(SRC, "RM_BiomesMod.cs")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
 STUBS_CS = os.path.join(HERE, "selftest_world_paths_drawn_stubs.cs")
-# dotnet.exe needs a Windows drive; a sandbox where D: is not visible to Windows may point this elsewhere.
-EXEC_SCRATCH = os.environ.get("RM_SELFTEST_EXEC_SCRATCH", "/mnt/d/ClaudeWork/rimmandrake/selftest_tmp")
+UNMEASURED_PHRASE = "UNMEASURED, not a pass or a fail"
 WATER_QUEUE, ROADS_QUEUE = 3530, 3540                               # WorldMaterials.Rivers / .Roads (decompiled 1.6)
+
+
+def _exec_scratch():
+    """Windows-visible scratch dir for dotnet.exe (RM_SELFTEST_EXEC_SCRATCH or rmpaths.rm_str('selftest_tmp'))."""
+    env = os.environ.get("RM_SELFTEST_EXEC_SCRATCH", "").strip()
+    if env:
+        return env
+    from rmpaths import rm_str
+    return rm_str("selftest_tmp")
+
+
+def _find_dotnet():
+    """Find dotnet.exe via winbuild. Explicit broken WINBUILD_DOTNET fails loudly; absent dotnet.exe -> None."""
+    if os.environ.get("WINBUILD_DOTNET", "").strip():
+        return winbuild.dotnet_exe()
+    try:
+        return winbuild.dotnet_exe()
+    except SystemExit:
+        return None
 
 
 def read(p):
@@ -244,9 +262,10 @@ CSPROJ = '''<Project Sdk="Microsoft.NET.Sdk">
 '''
 
 
-def run_csharp(cases, hashes, bad):
-    os.makedirs(EXEC_SCRATCH, exist_ok=True)
-    where = tempfile.mkdtemp(prefix="rivergraph_", dir=EXEC_SCRATCH)
+def run_csharp(cases, hashes, bad, dotnet):
+    scratch = _exec_scratch()
+    os.makedirs(scratch, exist_ok=True)
+    where = tempfile.mkdtemp(prefix="rivergraph_", dir=scratch)
     try:
         shutil.copy(GRAPH_CS, os.path.join(where, "RM_RiverGraph.cs"))
         with open(os.path.join(where, "Harness.cs"), "w") as f:
@@ -263,11 +282,10 @@ def run_csharp(cases, hashes, bad):
         lines += ["H %d %d" % h for h in hashes]
         with open(os.path.join(where, "in.txt"), "w") as f:
             f.write("\n".join(lines) + "\n")
-        dotnet = winbuild.dotnet_exe()
         built = winbuild.run_interop_captured([dotnet, "build", winbuild.win(os.path.join(where, "RiverGraphExec.csproj")), "-c", "Release",
                                 "--nologo", "-v", "quiet"], cwd=where, capture_output=True, text=True, timeout=300)
         if built.returncode != 0:
-            bad.append("execution: harness build failed: " + built.stdout[-1500:])
+            bad.append("execution: harness build failed: " + (built.stdout + built.stderr)[-1500:])
             return None
         ran = winbuild.run_interop_captured([dotnet, winbuild.win(os.path.join(where, "bin", "Release", "net8.0", "RiverGraphExec.dll")),
                               winbuild.win(os.path.join(where, "in.txt"))], cwd=where, capture_output=True, text=True, timeout=200)
@@ -568,17 +586,17 @@ def drawn_cases(rng):
     return cmds, want
 
 
-def run_drawn(source, cmds, bad):
+def run_drawn(source, cmds, bad, dotnet):
     """Compile `source` (RM_WorldPathsDrawn.cs text) with the stubs and RM_RiverGraph.cs; run `cmds`; raw stdout or None."""
-    os.makedirs(EXEC_SCRATCH, exist_ok=True)
-    where = tempfile.mkdtemp(prefix="pathsdrawn_", dir=EXEC_SCRATCH)
+    scratch = _exec_scratch()
+    os.makedirs(scratch, exist_ok=True)
+    where = tempfile.mkdtemp(prefix="pathsdrawn_", dir=scratch)
     try:
         shutil.copy(STUBS_CS, os.path.join(where, "Stubs.cs"))
         shutil.copy(GRAPH_CS, os.path.join(where, "RM_RiverGraph.cs"))
         for name, text in (("RM_WorldPathsDrawn.cs", source), ("PathsDrawnExec.csproj", DRAWN_CSPROJ), ("in.txt", "\n".join(cmds) + "\n")):
             with open(os.path.join(where, name), "w") as f:
                 f.write(text)
-        dotnet = winbuild.dotnet_exe()
         for _ in range(2):   # one retry: a dotnet.exe build on a fresh temp dir has failed once with no output (2026-11-03)
             built = winbuild.run_interop_captured([dotnet, "build", winbuild.win(os.path.join(where, "PathsDrawnExec.csproj")), "-c", "Release",
                                     "--nologo", "-v", "quiet"], cwd=where, capture_output=True, text=True, timeout=300)
@@ -678,14 +696,19 @@ def check_drawing(out, want):
     return fails
 
 
-def check_drawn(bad):
+def check_drawn(bad, dotnet):
     rng = random.Random(20261103)
     cmds, want = drawn_cases(rng)
     worn = sum(1 for k, v in want.items() if k[0] == "ROAD" and v[4] == "Dirt"
                for kind in v[3] if kind.startswith("Dirt"))
     if worn < 50:
         bad.append("sanity: only %d dirt links on the Dirt layer in the sweep" % worn)
-    out = run_drawn(D, cmds, bad)
+    for name, what, old, _new in DRAWN_MUTANTS:
+        if D.count(old) != 1:
+            bad.append("sanity: mutant %s (%s): its text occurs %d times in RM_WorldPathsDrawn.cs, want 1" % (name, what, D.count(old)))
+    if dotnet is None:
+        return
+    out = run_drawn(D, cmds, bad, dotnet)
     if out is None:
         return
     fails = check_drawing(out, want)
@@ -696,10 +719,9 @@ def check_drawn(bad):
     blind = []
     for name, what, old, new in DRAWN_MUTANTS:
         if D.count(old) != 1:
-            bad.append("sanity: mutant %s (%s): its text occurs %d times in RM_WorldPathsDrawn.cs, want 1" % (name, what, D.count(old)))
             continue
         mb = []
-        mout = run_drawn(D.replace(old, new), cmds, mb)
+        mout = run_drawn(D.replace(old, new), cmds, mb, dotnet)
         if mout is None:
             bad.append("sanity: mutant %s (%s) did not build or run, so it proves nothing: %s" % (name, what, mb[:1]))
         elif not check_drawing(mout, want):
@@ -718,23 +740,34 @@ def main():
     hashes = check_hash(bad)
     check_wiring(bad)
     check_shipped(bad)
-    check_drawn(bad)
-    out = run_csharp(cases, hashes, bad)
-    if out is not None:
-        cs, py = csharp_lines(out), mirror_lines(cases, hashes)
-        if len(cs) < 2000:
-            bad.append("sanity: only %d result lines from the C# harness" % len(cs))
-        diff = disagree(cs, py)
-        if diff:
-            bad.append("execution: C# and mirror disagree on %d lines, e.g. %s" % (len(diff), diff[:6]))
-        mutant = dict(K, TaperTiles=K["TaperTiles"] + 1)
-        if not disagree(cs, mirror_lines(cases, hashes, mutant)):
-            bad.append("sanity: a mutant mirror (TaperTiles+1) still matches the C#: the comparison is blind")
-        print("executed RM_RiverGraph.cs on %d river forests: %d result lines" % (len(cases), len(cs)))
+    dotnet = _find_dotnet()
+    check_drawn(bad, dotnet)
+    unmeasured = None
+    if dotnet is None:
+        unmeasured = "dotnet.exe not found; C# execution checks (RM_WorldPathsDrawn, RM_RiverGraph) skipped"
+    else:
+        out = run_csharp(cases, hashes, bad, dotnet)
+        if out is not None:
+            cs, py = csharp_lines(out), mirror_lines(cases, hashes)
+            if len(cs) < 2000:
+                bad.append("sanity: only %d result lines from the C# harness" % len(cs))
+            diff = disagree(cs, py)
+            if diff:
+                bad.append("execution: C# and mirror disagree on %d lines, e.g. %s" % (len(diff), diff[:6]))
+            mutant = dict(K, TaperTiles=K["TaperTiles"] + 1)
+            if not disagree(cs, mirror_lines(cases, hashes, mutant)):
+                bad.append("sanity: a mutant mirror (TaperTiles+1) still matches the C#: the comparison is blind")
+            print("executed RM_RiverGraph.cs on %d river forests: %d result lines" % (len(cases), len(cs)))
     for b in bad:
         print("FAIL:", b)
-    print("RESULT:", "PASS" if not bad else "FAIL (%d)" % len(bad))
-    return 1 if bad else 0
+    if bad:
+        print("RESULT: FAIL (%d)" % len(bad))
+        return 1
+    if unmeasured:
+        print("RESULT: %s (%s)" % (UNMEASURED_PHRASE, unmeasured))
+        return 2
+    print("RESULT: PASS")
+    return 0
 
 
 if __name__ == "__main__":
