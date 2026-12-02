@@ -256,7 +256,7 @@ def run_scene_stager(path, max_ticks, timeout_s):
     except subprocess.TimeoutExpired:
         return NOT_READY, "ran past --max-seconds %d" % timeout_s
     print(((r.stderr or "") + (r.stdout or "")).strip())
-    return r.returncode, ((r.stdout or "").strip().splitlines() or [(r.stderr or "").strip()])[-1]
+    return r.returncode, ((r.stdout or "").strip().splitlines() or (r.stderr or "").strip().splitlines() or [""])[-1]
 
 
 def load_save(a):
@@ -413,6 +413,9 @@ def save_site(a):
         if rc != 0:
             print("NOT READY: the %s stager could not re-make %s (exit %s)" % (a.restage_with, a.save, rc))
             return NOT_READY
+        with connect(60) as rb:
+            was_up = on_a_map(rb)
+        offset = log_size()
         r = load_save(a)
     if isinstance(r, dict) and r.get("success") is False and not a.restage_with:
         r = load_past_retired(a, r)
