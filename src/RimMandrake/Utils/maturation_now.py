@@ -2488,6 +2488,8 @@ PH_EMOJI_CANDIDATES = (
     "/mnt/c/Windows/Fonts/seguiemj.ttf",
     "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
 )
+# The standard Noto bitmap font has a single 109 px strike.
+PH_NOTO_STRIKE = 109
 PH_SIZES = {"h1": 66, "h2": 50, "h3": 42, "body": 38, "small": 32}
 
 
@@ -2509,6 +2511,12 @@ class Phone:
                 try:
                     out[k + "e"] = ImageFont.truetype(ep, size)
                 except OSError:
+                    if os.path.basename(ep) == "NotoColorEmoji.ttf":
+                        try:
+                            strike = ImageFont.truetype(ep, PH_NOTO_STRIKE)
+                        except OSError:
+                            break
+                        out.update({key + "e": strike for key in PH_SIZES})
                     break
         return out
 
@@ -2529,7 +2537,8 @@ class Phone:
         if not rx.search(text):
             return font.getlength(text)
         parts = rx.split(text)
-        return sum((efont if i % 2 else font).getlength(seg) for i, seg in enumerate(parts) if seg)
+        return sum(efont.getlength(seg) * font.size / efont.size if i % 2 else font.getlength(seg)
+                   for i, seg in enumerate(parts) if seg)
 
     def wrap(self, text, font, width, efont=None):
         words, lines, cur = [], [], ""
@@ -2566,9 +2575,11 @@ class Phone:
                 for i, seg in enumerate(rx.split(ln)):
                     if not seg:
                         continue
-                    sf = ef if i % 2 else f
-                    self.ops.append(("te" if i % 2 else "t", cx, self.y, seg, sf, fill))
-                    cx += sf.getlength(seg)
+                    if i % 2:
+                        self.ops.append(("te", cx, self.y, seg, ef, fill, f.size))
+                    else:
+                        self.ops.append(("t", cx, self.y, seg, f, fill))
+                    cx += self._width(seg, f, ef)
             else:
                 self.ops.append(("t", x0, self.y, ln, f, fill))
             self.y += lh
@@ -2637,7 +2648,17 @@ class Phone:
             if op[0] == "t":
                 g.text((op[1], op[2]), op[3], font=op[4], fill=op[5])
             elif op[0] == "te":
-                g.text((op[1], op[2]), op[3], font=op[4], fill=op[5], embedded_color=True)
+                _, x, y, word, font, fill, size_px = op
+                if font.size == size_px:
+                    g.text((x, y), word, font=font, fill=fill, embedded_color=True)
+                else:
+                    scale = size_px / font.size
+                    left, top, right, bottom = font.getbbox(word)
+                    tile = Image.new("RGBA", (right - left, bottom - top))
+                    ImageDraw.Draw(tile).text((-left, -top), word, font=font, fill=fill, embedded_color=True)
+                    tile = tile.resize((max(1, round(tile.width * scale)), max(1, round(tile.height * scale))),
+                                       Image.Resampling.LANCZOS)
+                    im.paste(tile, (round(x + left * scale), round(y + top * scale)), tile)
             elif op[0] == "c":
                 g.text((op[1], op[2]), op[3], font=op[4], fill=op[5], anchor="mm")
             elif op[0] == "r":

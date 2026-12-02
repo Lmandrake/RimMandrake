@@ -1203,6 +1203,47 @@ def t_badges_appear_before_mod_names_not_in_prose():
         shutil.rmtree(out, ignore_errors=True)
 
 
+def t_phone_renders_fixed_strike_emoji():
+    from PIL import Image, ImageDraw, ImageFont
+
+    M = MN()
+    bitmap = "NotoColorEmoji.ttf"
+    real_font = ImageFont.truetype
+    real_text = ImageDraw.ImageDraw.text
+
+    def fixed_font(path, size, *args, **kwargs):
+        if path == bitmap:
+            if size != 109:
+                raise OSError("invalid pixel size")
+            return real_font(M.PH_FONTS["r"], size)
+        return real_font(path, size, *args, **kwargs)
+
+    def draw_text(draw, xy, text, *args, **kwargs):
+        if kwargs.get("embedded_color") and text == M.level_badge(1):
+            assert kwargs["font"].size == 109
+            x, y = xy
+            draw.rectangle((x, y, x + 72, y + 72), fill="#00ff00")
+            return
+        return real_text(draw, xy, text, *args, **kwargs)
+
+    with tempfile.TemporaryDirectory() as directory, \
+            patch.object(M.Phone, "emoji_font_path", return_value=bitmap), \
+            patch.object(ImageFont, "truetype", side_effect=fixed_font), \
+            patch.object(ImageDraw.ImageDraw, "text", draw_text):
+        phone = M.Phone()
+        phone.text(M.level_badge(1) + " Mod", "h1", True)
+        path = os.path.join(directory, "badge.png")
+        phone.save(path, cache={})
+        with Image.open(path) as image:
+            green = image.getchannel("G").point(lambda n: 255 if n == 255 else 0)
+            bounds = green.getbbox()
+        assert bounds and 35 <= bounds[2] - bounds[0] <= 50, bounds
+        label = next(op for op in phone.ops if op[0] == "t" and op[3] == " Mod")
+        strike = real_font(M.PH_FONTS["r"], 109)
+        assert abs(label[1] - M.PH_M - strike.getlength(M.level_badge(1)) * 66 / 109) < 1
+
+
+
 def main():
     if not os.path.exists(PROG):
         check("maturation_now.py exists", False, PROG)
@@ -1237,6 +1278,7 @@ def main():
     t_level_ladder_maps_passed_counts_in_laps()
     t_level_count_from_version_passes_folder()
     t_badges_appear_before_mod_names_not_in_prose()
+    t_phone_renders_fixed_strike_emoji()
     print("FAILED: %d (%s)" % (len(FAILS), ", ".join(FAILS)) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 
