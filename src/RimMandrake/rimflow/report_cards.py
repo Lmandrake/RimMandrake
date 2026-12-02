@@ -290,17 +290,21 @@ def cut_due(order, acts, live):
 def kill_split(usage, acts, killed_at=None):
     """A system kill gives back only the attempt in flight -> {"kept", "in_flight", "last_act", "why"} in weighted
     tokens, or {"unmeasured": why}. usage: [(epoch, weighted tokens)] per request of the run; acts: the epochs of its
-    recorded acts. The tokens up to its last recorded act (before the kill) were spent on completed acts and stay
-    counted; the rest was the act in flight. A run with no recorded act was one act, all in flight."""
+    recorded acts (must be a list/tuple; None or could_not_look is UNMEASURED so an unreadable shard never credits
+    completed work back). The tokens up to its last recorded act (before the kill) were spent on completed acts and
+    stay counted; the rest was the act in flight. A run with no recorded act ([]) was one act, all in flight."""
     if _is_blind(usage):
         return {"unmeasured": usage.cause}
     if not isinstance(usage, list) or not usage:
         return {"unmeasured": "no request of the run could be read"}
+    if _is_blind(acts):
+        return {"unmeasured": "acts could not be read: %s" % acts.cause}
+    if not isinstance(acts, (list, tuple)):
+        return {"unmeasured": "acts of the run could not be read"}
     ok = [(t, n) for t, n in usage if isinstance(t, (int, float)) and isinstance(n, (int, float)) and n >= 0]
     if len(ok) != len(usage):
         return {"unmeasured": "a request of the run has no time or no whole spend"}
-    done = [a for a in (acts if isinstance(acts, (list, tuple)) else ()) if isinstance(a, (int, float))
-            and (killed_at is None or a <= killed_at)]
+    done = [a for a in acts if isinstance(a, (int, float)) and (killed_at is None or a <= killed_at)]
     last = max(done) if done else None
     kept = sum(n for t, n in ok if last is not None and t <= last)
     fly = sum(n for t, n in ok if last is None or t > last)
@@ -342,8 +346,7 @@ def read_kill_splits(st, facts, fx):
             if u in (s.get("kill_split") or {}):
                 continue
             u_acts = fx["acts"](u)
-            s.setdefault("kill_split", {})[u] = kill_split(
-                fx["usage"](u), u_acts if isinstance(u_acts, (list, tuple)) else [], None)
+            s.setdefault("kill_split", {})[u] = kill_split(fx["usage"](u), u_acts, None)
             out.append(u)
     return out
 
@@ -405,8 +408,17 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
             o = orders.get(u)
             if causes and not o:
                 why = "; ".join(w for _k, w in causes)
-                act = fx["order"]([u], "report card stop: %s" % why)
-                orders[u] = o = {"at": now, "mod": mod, "act": act, "why": why, "kinds": [k for k, _w in causes]}
+                kinds = [k for k, _w in causes]
+                # Isolate stop-order scope: pipe_off uses mod:<Mod>, hold/ceiling use hold:<Mod>/ceiling:<Mod>
+                # so `pipe on <Mod>` lifts a mod pipe_off without `pipe on all` clearing holds or spend stops.
+                order_scope = ("hold:%s" % mod if "hold" in kinds
+                               else "ceiling:%s" % mod if "ceiling" in kinds
+                               else "mod:%s" % mod)
+                try:
+                    act = fx["order"]([u], "report card stop: %s" % why, scope=order_scope)
+                except TypeError:
+                    act = fx["order"]([u], "report card stop: %s" % why)
+                orders[u] = o = {"at": now, "mod": mod, "act": act, "why": why, "kinds": kinds, "scope": order_scope}
                 s.setdefault("stop_ordered", {})[u] = now
                 lines.append("%s: a stop order was written for the live run %s: %s" % (mod, u, why))
                 if "ceiling" in o["kinds"]:
@@ -495,12 +507,20 @@ def read_states(root, mod, rec=None, tt=None, red=None):
     rec = rec if rec is not None else M.load(root, mod)
     if rec is None:
         return {c: (CNL, "the stage record could not be read") for c in CARDS}
+    tt_err = None
     if tt is None:
-        tt, _e = M.read_json(root, mod, "version/test_table.json")
+        tt, tt_err = M.read_json(root, mod, "version/test_table.json")
     head = git_head(root)
     reds = cards_reading(tt, red or ())
-    return {c: card_state(rec, c, head, git_touched(root, exit_reads(tt, c, mod)), reds.get(c, ()))
-            for c in CARDS}
+    out = {}
+    for c in CARDS:
+        if tt is None and tt_err:
+            comp = completion_of(rec, c)
+            if comp and not comp.get("legacy") and comp.get("commit") and head and not _is_blind(head) and head != comp["commit"]:
+                out[c] = (CNL, "test_table.json unreadable (%s): cannot check delta since %s" % (tt_err, comp["commit"][:12]))
+                continue
+        out[c] = card_state(rec, c, head, git_touched(root, exit_reads(tt, c, mod)), reds.get(c, ()))
+    return out
 
 
 def reread_met(root, mod, card, rec=None):
@@ -590,14 +610,21 @@ def run_acts(unit, root=REPO, record=None):
         t = DH._epoch(e.get("ts"))
         if t is not None and (not isinstance(start, (int, float)) or t >= start):
             out.append(t)
-    mod = rec.get("mod")
+    mod = rec.get("mod") or (rec.get("env") or {}).get("RM_CONTROL_MOD")
     if isinstance(mod, str) and mod:
-        ldir = os.path.join(root, "design", "concepts", mod, "ledger")
-        if os.path.isdir(ldir):
+        roots_to_check = [root]
+        clone_dir = rec.get("clone")
+        if isinstance(clone_dir, str) and clone_dir and os.path.isdir(clone_dir) and os.path.abspath(clone_dir) != os.path.abspath(root):
+            roots_to_check.append(clone_dir)
+        seen_ts = set()
+        for rdir in roots_to_check:
+            ldir = os.path.join(rdir, "design", "concepts", mod, "ledger")
+            if not os.path.isdir(ldir):
+                continue
             try:
                 names = sorted(os.listdir(ldir))
             except OSError:
-                names = []
+                continue
             for fn in names:
                 if not fn.endswith(".jsonl"):
                     continue
@@ -614,7 +641,10 @@ def run_acts(unit, root=REPO, record=None):
                                 continue
                             t = DH._epoch(e.get("ts") or e.get("at"))
                             if t is not None and (not isinstance(start, (int, float)) or t >= start):
-                                out.append(t)
+                                eid = e.get("id") or (fn, t)
+                                if eid not in seen_ts:
+                                    seen_ts.add(eid)
+                                    out.append(t)
                 except OSError:
                     continue
     return sorted(out)
@@ -665,10 +695,37 @@ def run_session(unit, record=None):
     return rec.get("session") if isinstance(rec, dict) else None
 
 
-def order_run(units, why):
+def order_run(units, why, scope=None):
     """One stop order for each unit through the control store (each run's hook delivers it at its next turn)."""
     import control as C
-    return C.order_runs(units, STOP_MODE, why, kind="stop")["id"]
+    return C.order_runs(units, STOP_MODE, why, kind="stop", scope=scope or "all")["id"]
+
+
+def unit_stop_check(unit, db_path=None):
+    """-> callable returning the pending/seen stop order reason for `unit` from control.sqlite, or None.
+    Used by `report_cards.py wait` so a hold or `pipe off` wakes a waiting run immediately."""
+    if not unit:
+        return lambda: None
+    u = unit[:-len(".service")] if unit.endswith(".service") else unit
+
+    def _check():
+        import control as C
+        conn = None
+        try:
+            conn = C.connect(db_path, read_only=True)
+            row = conn.execute(
+                "SELECT mode, why FROM stops WHERE unit=? AND state IN ('pending','seen') ORDER BY id DESC LIMIT 1",
+                (u,),
+            ).fetchone()
+            if row:
+                return "%s: %s" % (row["mode"], row["why"])
+        except Exception:   # noqa: BLE001  unreadable store does not crash a wait loop
+            return PR.could_not_look("control store unreadable during wait")
+        finally:
+            if conn is not None:
+                conn.close()
+        return None
+    return _check
 
 
 def cut_run(unit):
@@ -942,7 +999,7 @@ def wait_for(ready_fn, *, what="look", max_s=WAIT_WAKE_MAX_S, poll_s=5.0,
     while True:
         if stop_check:
             st = stop_check()
-            if st:
+            if st and not _is_blind(st):
                 elapsed = max(0.0, float(clock()) - start)
                 return {"status": "stop_ordered", "what": what, "elapsed_s": elapsed,
                         "message": "stop order received while waiting for %s: %s" % (what, st)}
@@ -1155,7 +1212,9 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "wait":
         ready = (lambda: os.path.exists(a.until_file)) if a.until_file else (lambda: False)
-        out = wait_for(ready, what=a.what, max_s=a.max_s, poll_s=a.poll_s)
+        unit = os.environ.get("RM_DETACHED_UNIT") or os.environ.get("RM_ROLE_UNIT")
+        out = wait_for(ready, what=a.what, max_s=a.max_s, poll_s=a.poll_s,
+                       stop_check=unit_stop_check(unit) if unit else None)
         print(out["message"])
         return 0 if out["status"] == "ready" else (7 if out["status"] == "stop_ordered" else 4)
     states = read_states(REPO, a.mod)

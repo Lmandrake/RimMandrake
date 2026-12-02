@@ -231,11 +231,27 @@ def _cut_test_table(tt, scope):
     if isinstance(tests, list):
         tests = {t.get("id"): t for t in tests if isinstance(t, dict) and t.get("id")}
     scope_set = set(scope or ())
+    # Real mod test_table.json maps bars -> test ids via top-level tt["bars"] (decides/supports) and spec.get("for_bar")
+    bar_tests = set()
+    raw_bars = (tt or {}).get("bars") or ()
+    bar_iter = raw_bars.values() if isinstance(raw_bars, dict) else raw_bars
+    if isinstance(raw_bars, dict):
+        bar_iter = [dict(v, id=v.get("id") or k) for k, v in raw_bars.items() if isinstance(v, dict)]
+    for b in bar_iter:
+        if not isinstance(b, dict):
+            continue
+        bid = b.get("id") or b.get("bar")
+        if scope_set and bid in scope_set:
+            for k in ("decides", "supports"):
+                for tid in b.get(k) or ():
+                    if isinstance(tid, str) and tid:
+                        bar_tests.add(tid)
     kept = {}
     for tid, spec in tests.items():
         if not isinstance(spec, dict):
             continue
-        if scope_set and tid not in scope_set and spec.get("bar") not in scope_set:
+        if (scope_set and tid not in scope_set and tid not in bar_tests
+                and spec.get("bar") not in scope_set and spec.get("for_bar") not in scope_set):
             continue
         kept[tid] = {k: spec[k] for k in TEST_TABLE_ROOM_FIELDS if k in spec}
     return {"version": (tt or {}).get("version"), "tests": kept}
@@ -399,7 +415,7 @@ def expand_after_lane_one(root, commit, mod, room, scope, test_table=None, lane1
 
 # ------------------------------------------------------------------ scope & delta & packet (pure)
 def compute_scope(line_items, round_scope=None, last_passes=None, walk_passes=None, touched=None,
-                  kind="blind_round", current_build=None):
+                  kind="blind_round", current_build=None, mod_list_hash=None):
     """-> {"owed": [ids], "skipped": [ids], "why": {id: why}}.
     A line item is owed a look iff:
     - it is new or changed in the version (`round_scope` contains it, or `round_scope` is None for a first version), OR
@@ -415,25 +431,26 @@ def compute_scope(line_items, round_scope=None, last_passes=None, walk_passes=No
         in_round = (round_scope is None) or (item in round_scope)
         wpass = walk_passes.get(item)
         lpass = last_passes.get(item)
+        walk_why = None
         if not in_round and isinstance(wpass, dict) and wpass.get("verdict") == "PASS":
             t = touched(item, wpass) if touched else False
             if t is False:
                 out["skipped"].append(item)
                 out["why"][item] = "his walk of the last version passed it and nothing touched it"
                 continue
-            out["owed"].append(item)
-            out["why"][item] = "touched since his walk pass" if t is True else "relation since walk pass unreadable"
-            continue
+            walk_why = "touched since his walk pass" if t is True else "relation since walk pass unreadable"
+            # Fall through to check last_passes: a bar touched since the prior version may already have
+            # passed a look in this version and remain untouched since that look.
         if isinstance(lpass, dict) and lpass.get("verdict") == "PASS":
             if kind in PICTURE_KINDS:
-                lbuild = lpass.get("build") or lpass.get("loaded_build")
-                if current_build and lbuild and lbuild == current_build:
+                if picture_look_valid(lpass, current_build, mod_list_hash):
                     out["skipped"].append(item)
                     out["why"][item] = "earlier picture look passed on the same deployed build %s" % current_build
                 else:
+                    lbuild = lpass.get("build") or lpass.get("loaded_build")
                     out["owed"].append(item)
-                    out["why"][item] = ("deployed build changed (%s -> %s): picture look counts on the build it saw"
-                                        % (lbuild or "unknown", current_build or "unknown"))
+                    out["why"][item] = ("deployed build or mod list changed (%s -> %s): picture look counts on the "
+                                        "build it saw" % (lbuild or "unknown", current_build or "unknown"))
                 continue
             t = touched(item, lpass) if touched else None
             if t is False:
@@ -444,7 +461,7 @@ def compute_scope(line_items, round_scope=None, last_passes=None, walk_passes=No
             out["why"][item] = "touched since earlier look" if t is True else "relation unreadable"
             continue
         out["owed"].append(item)
-        out["why"][item] = "new or changed in this version with no passing look"
+        out["why"][item] = walk_why or "new or changed in this version with no passing look"
     return out
 
 
@@ -463,14 +480,16 @@ def picture_look_valid(verdict, current_build, mod_list_hash=None):
 
 def card_looks_complete(owed_items, sealed_verdicts, commit, touched=None, current_build=None,
                         kind="blind_round", mod_list_hash=None):
-    """-> (True, "") when EVERY owed line item has a valid sealed PASS look on `commit` (or untouched since it; for
-    picture looks, on `current_build`), else (False, missing_list)."""
+    """-> (True, []) when EVERY owed line item has a valid sealed PASS look of `kind` on `commit` (or untouched
+    since it; for picture looks, on `current_build`), else (False, missing_list)."""
     missing = []
     by_item = {}
     for v in sealed_verdicts or ():
         if not isinstance(v, dict) or v.get("void") or not v.get("sealed"):
             continue
         if v.get("verdict") != "PASS":
+            continue
+        if kind and v.get("kind") and v.get("kind") != kind:
             continue
         for item in v.get("scope") or ():
             by_item.setdefault(item, []).append(v)
@@ -604,7 +623,9 @@ def off_list_calls(transcript_path, reading_list, repo_root=REPO):
                     seen.add(tid)
                 inp = b.get("input") or {}
                 fp = str(inp.get("file_path") or "")
-                if b.get("name") == "Read" and fp and os.path.realpath(fp) in allowed:
+                resolved = (os.path.realpath(fp if os.path.isabs(fp) else os.path.join(repo_root, fp))
+                            if fp else "")
+                if b.get("name") == "Read" and resolved and resolved in allowed:
                     continue
                 bad.append("%s %s" % (b.get("name"), str(inp.get("command") or fp or inp)))
     return bad
@@ -949,7 +970,8 @@ def run_look(
     validate_request(req, computed_scope)
     mod, kind, commit = req["mod"], req["kind"], req["sha"]
     kind_cards = {"code_fix": "offline_build", "repaired_check": "offline_build",
-                  "blind_round": "blind_challenge", "live_game": "in_game", "art": "in_game"}
+                  "blind_round": "blind_challenge", "live_game": "in_game", "art": "in_game",
+                  "walk_brief": "pre_human"}
     card_name = card or kind_cards.get(kind, "offline_build")
     is_live = (kind == "live_game")
     if is_live and (bridge is None or game_lock is None):
@@ -1432,21 +1454,37 @@ def run_judge_loop(
         lacking = [r for r in refusals if not has_concrete_case(r)[0]]
         if lacking:
             res_retry = look_fn(packet=pkt, mode=mode, commit=commit, round_no=rounds, retry_concrete=True)
-            if isinstance(res_retry, dict) and str(res_retry.get("verdict") or "").upper() == "REFUSE":
+            retry_v = str((res_retry or {}).get("verdict") or "").upper() if isinstance(res_retry, dict) else ""
+            if retry_v == "PASS":
+                assert_only_judge_writes_pass(
+                    res_retry.get("actor", "judge"), "PASS",
+                    writer=res_retry.get("writer") or ("JUDGE.%s" % look_id),
+                )
+                for li in scope_now:
+                    passed.add(li)
+                active = [li for li in active if li not in passed and li not in stopped]
+                continue
+            if retry_v == "REFUSE":
                 refusals = list(res_retry.get("refusals") or ())
             concrete = []
+            vague_lis = set()
             for r in refusals:
+                li_r = (r.get("key") or {}).get("line_item") or r.get("clause")
                 ok_c, why_c = has_concrete_case(r)
                 if ok_c:
                     concrete.append(r)
                 else:
-                    polish.append({"line_item": (r.get("key") or {}).get("line_item") or r.get("clause"),
-                                   "observed": r.get("observed"), "why": why_c})
+                    polish.append({"line_item": li_r, "observed": r.get("observed"), "why": why_c})
+                    if li_r:
+                        vague_lis.add(li_r)
+            concrete_lis = {(r.get("key") or {}).get("line_item") or r.get("clause") for r in concrete}
+            for li_v in vague_lis - concrete_lis:
+                stopped[li_v] = "recorded as polish (no concrete case)"
             refusals = concrete
             if not refusals:
                 # Everything was polish with no concrete case -> no fix, no new look
                 for li in scope_now:
-                    stopped[li] = "recorded as polish (no concrete case)"
+                    stopped.setdefault(li, "recorded as polish (no concrete case)")
                 break
 
         # Mark passed items in a mixed verdict (clauses in res.get("passed"))

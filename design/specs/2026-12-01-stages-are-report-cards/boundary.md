@@ -27,11 +27,9 @@ Code that this page names (built by tickets 1 to 6):
 - `src/RimMandrake/rimflow/maturation_autonomy.py`: the act `autocard` (the program's completion of a card).
 - `src/RimMandrake/rimflow/control.py`: `order_runs(kind="stop")`.
 
-Code that this page will name when the other tickets of `design.md` §14 land:
+Code that this page will name when remaining wiring lands (in files held by other workstreams):
 
-- `src/RimMandrake/rimflow/maturation.py`: a card completes by a program.
-- `src/RimMandrake/rimflow/detached_helper.py`: the reload inside the unit.
-- `src/RimMandrake/rimflow/overmeasure.py`: looks and reloads.
+- `src/RimMandrake/rimflow/detached_helper.py`: in-unit reload wrapper (`warm_runs` workstream).
 
 Each promise is owed a test of the same name in one tests file, `src/RimMandrake/rimflow/selftest_report_cards.py`.
 Each promise that is not built yet names the item that builds it as `(PLANNED: <ITEM>)`.

@@ -2336,13 +2336,14 @@ def _extra_units(run):
 ORDER_KINDS = ("account_end", "stop")   # the account's end; a real stop of the report cards (report_cards.py)
 
 
-def order_runs(units, mode, why, deadline=None, p=None, now=None, kind="account_end"):
+def order_runs(units, mode, why, deadline=None, p=None, now=None, kind="account_end", scope="all"):
     """One order for each unit of `units` and nothing else: no OFF switch, no void, no reservation released, no kill
     timer (the account's end, account_end.py: the switch itself ends what is left, and a run that finishes in time keeps
     its result). Mode `warn` is the account's warning: the hook says it once and the run keeps working. `deadline` is
     only said in the order. kind "stop": a real stop that reaches a live run (his hold, a `pipe off`, a passed spend
-    line: report_cards.py), classed as a stop and never the work's own end (failure_class.of_stop). -> the act's row.
-    Raises Unreadable / Refused."""
+    line: report_cards.py), classed as a stop and never the work's own end (failure_class.of_stop). `scope` isolates
+    per-mod / hold / ceiling stop orders so `pipe on <Mod>` lifts that mod's pipe-off stop without clearing owner holds
+    or ceiling stops across other mods. -> the act's row. Raises Unreadable / Refused."""
     now = time.time() if now is None else now
     if mode not in STOP_TEXT:
         raise Refused("no stop order %r (%s)" % (mode, ", ".join(STOP_TEXT)))
@@ -2350,7 +2351,7 @@ def order_runs(units, mode, why, deadline=None, p=None, now=None, kind="account_
         raise Refused("no order kind %r (%s)" % (kind, ", ".join(ORDER_KINDS)))
     units = [u[:-len(".service")] if u.endswith(".service") else u for u in units]
     with txn(p) as c:
-        act = _act(c, kind, "all", None, {"mode": mode, "units": units, "deadline": deadline}, why, now=now)
+        act = _act(c, kind, str(scope or "all"), None, {"mode": mode, "units": units, "deadline": deadline}, why, now=now)
         for u in units:
             r = c.execute("SELECT id FROM runs WHERE unit=?", (u,)).fetchone()
             c.execute("INSERT INTO stops (unit, run, mode, act, why, at, deadline, state) VALUES (?,?,?,?,?,?,?,'pending')",

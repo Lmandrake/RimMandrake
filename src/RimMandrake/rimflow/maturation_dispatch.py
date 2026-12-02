@@ -839,10 +839,12 @@ def _pipe_off(mod, stage):
         return PR.could_not_look("control store unreadable: %s" % e)
 
 
-def live_ceiling(cfg, st, facts, mod, releases=None):
+def live_ceiling(cfg, st, facts, mod, releases=None, live_usage=None):
     """-> why the spend at the mod's stage has passed the stage ceiling while a run is live there (past the releases
     that its launches used), None when under/no ceiling, or probe_result.could_not_look when unread (no stop order on a
-    blind read). The ceiling and its number are his; a passed line reaches the live run as a stop order."""
+    blind read). The ceiling and its number are his; a passed line reaches the live run as a stop order.
+    Also reads live transcript spend via live_usage (default report_cards.run_usage) when live units are present,
+    since maturation_now.run_view marks live runs UNM and would otherwise only compare static launch caps."""
     f, s = facts.get(mod) or {}, (st.get("mods") or {}).get(mod) or {}
     stage = f.get("stage")
     if stage not in RELEASE_STAGES:
@@ -856,6 +858,23 @@ def live_ceiling(cfg, st, facts, mod, releases=None):
         return PR.could_not_look("stage spend unreadable: %s" % e)
     if not (_amount_ok(ceiling, True) and _amount_ok(used)):
         return None
+    # Fold in live transcript spend for any live unit whose transcript tokens exceed what stage_spend counted for it
+    live = f.get("live_units") if isinstance(f.get("live_units"), list) else []
+    if live:
+        usage_reader = live_usage or RC.run_usage
+        sr = f.get("stage_runs") if isinstance(f.get("stage_runs"), dict) else {}
+        extra = 0
+        for u in live:
+            try:
+                pts = usage_reader(u)
+            except Exception:   # noqa: BLE001  unreadable live transcript leaves static count intact
+                pts = None
+            if isinstance(pts, list) and pts:
+                live_tok = sum(n for _t, n in pts if isinstance(n, (int, float)) and not isinstance(n, bool) and n > 0)
+                counted_u = sr.get(u) if _amount_ok(sr.get(u)) else 0
+                if live_tok > counted_u:
+                    extra += int(round(live_tok - counted_u))
+        used = int(round(used + extra))
     recs = (releases or ([], 0))[0]
     took = s.get("releases_used") or {}
     allow = sum(r["release_tokens"] for r in recs if r.get("id") in took and r.get("mod") == mod
@@ -1507,7 +1526,8 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
             s.pop("owed_since", None)
             s.pop("watch", None)
             if decide_blind(cfg, s, f, row, put, now, account, live_total, releases):
-                live_total += 0 if row.get("cert_rerun_key") else 1     # a zero-token rerun takes no run slot
+                # a zero-token rerun or a look riding beside a live builder run takes no additional run slot
+                live_total += 0 if (row.get("cert_rerun_key") or row.get("beside")) else 1
                 launches.append(mod)
             continue
         if f.get("stage") == "in_game":
@@ -2732,7 +2752,15 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
     if not account[0]:
         put("account_hold", account[1])
         return False
-    if no_slot(cfg, live_total, put):
+    if row.get("beside"):
+        # A look beside a live builder run rides on its run's slot under the machine load line (report_cards.admit_look_slot)
+        if f.get("machine_load") is not None:
+            adm = RC.admit_look_slot(mod, row["beside"], cfg.get("max_live", 2), live_total,
+                                     f["machine_load"], cfg.get("load_cfg"))
+            if not adm["admit"]:
+                put("load_wait", adm["why"])
+                return False
+    elif no_slot(cfg, live_total, put):
         return False
     row.update(cap=cap, visit_id=vid)
     if retry:
@@ -2785,7 +2813,15 @@ def decide_void_resume(cfg, s, f, row, put, n, vid, account, live_total, release
     if not account[0]:
         put("account_hold", account[1])
         return False
-    if no_slot(cfg, live_total, put):
+    if row.get("beside"):
+        # A look beside a live builder run rides on its run's slot under the machine load line (report_cards.admit_look_slot)
+        if f.get("machine_load") is not None:
+            adm = RC.admit_look_slot(row["mod"], row["beside"], cfg.get("max_live", 2), live_total,
+                                     f["machine_load"], cfg.get("load_cfg"))
+            if not adm["admit"]:
+                put("load_wait", adm["why"])
+                return False
+    elif no_slot(cfg, live_total, put):
         return False
     row.update(cap=cap, visit_id=vid, retry_of=entry, void_run=unit)
     put("launch", "blind cycle %s: its judge %s was voided (%s), so its exit block is interim, no verdict; %s (%s)" % (
@@ -4135,9 +4171,10 @@ NO_SLOT_AUT = AUT.ACTS     # the pipeline's acts on a concept, not runs: no slot
 
 
 def takes_slot(row):
-    """True when ROW's launch takes a run slot: a zero-token certificate rerun or deploy unit and the pipeline's acts take
-    none."""
-    return not row.get("cert_rerun_key") and not row.get("game_deploy_start") and row.get("aut") not in NO_SLOT_AUT
+    """True when ROW's launch takes a run slot: a zero-token certificate rerun, a deploy unit, a look riding beside
+    a live builder run (`beside`), and the pipeline's acts take none."""
+    return (not row.get("cert_rerun_key") and not row.get("game_deploy_start")
+            and not row.get("beside") and row.get("aut") not in NO_SLOT_AUT)
 
 
 def slots_ahead(rows, launches, mod):

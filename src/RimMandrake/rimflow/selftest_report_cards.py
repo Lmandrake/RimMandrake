@@ -308,11 +308,35 @@ def t_a_hold_reaches_a_live_run():
     st_bad = {"mods": {MOD: {}}}
     fx_bad = Fx(acts_of={"rm-b3": [NOW - 100]})
     observe(st_bad, live_facts("rm-b3"), [], fx_bad, NOW, {MOD: {"mod": MOD, "said": "err", "unreadable": True}})
+    # Control store scope isolation (blind judge #2 #11): mod stop order carries scope='mod:TestMod',
+    # owner-hold order carries scope='hold:TestMod' so `pipe on all` does not clear an owner hold
+    import control as CTL
+    db = os.path.join(tempfile.mkdtemp(prefix="ctl_scope_", dir=_TMP), "control.sqlite")
+    CTL.init(db)
+    a_mod = CTL.order_runs(["rm-m1"], RC.STOP_MODE, "pipe off TestMod", p=db, now=NOW, kind="stop",
+                           scope="mod:%s" % MOD)
+    a_hold = CTL.order_runs(["rm-h1"], RC.STOP_MODE, "his hold on TestMod", p=db, now=NOW, kind="stop",
+                            scope="hold:%s" % MOD)
+    scope_ok = (a_mod.get("scope") == "mod:%s" % MOD and a_hold.get("scope") == "hold:%s" % MOD)
+    # run_acts reads mod-ledger acts via env.RM_CONTROL_MOD when rec has no top-level 'mod' (blind judge #2 #12)
+    rrepo = tempfile.mkdtemp(prefix="acts_mod_", dir=_TMP)
+    os.makedirs(os.path.join(rrepo, "infrastructure/state/ledger/events"), exist_ok=True)
+    with open(os.path.join(rrepo, "infrastructure/state/ledger/events/BENCH.jsonl"), "w", encoding="utf-8") as fh:
+        fh.write("")
+    ldir = os.path.join(rrepo, "design/concepts/%s/ledger" % MOD)
+    os.makedirs(ldir, exist_ok=True)
+    with open(os.path.join(ldir, "HOLDER.L1.jsonl"), "w", encoding="utf-8") as fh:
+        fh.write(json.dumps({"run": "rm-env1", "kind": "test.run", "ts": RC.iso(NOW + 10)}) + "\n")
+    env_rec = {"unit": "rm-env1", "item": "ITEM_X", "seat": "BENCH", "at": NOW,
+               "env": {"RM_CONTROL_MOD": MOD}}
+    env_acts = RC.run_acts("rm-env1", root=rrepo, record=lambda _u: env_rec)
     return ok(len(fx.orders) == 1 and fx.orders[0][0] == ["rm-b1"] and "his hold" in fx.orders[0][1]
               and not launches and "rm-b1" in st["mods"][MOD].get("stop_ordered", {})
-              and len(fx_off.orders) == 1 and "pipe off" in fx_off.orders[0][1] and not fx_bad.orders,
+              and len(fx_off.orders) == 1 and "pipe off" in fx_off.orders[0][1] and not fx_bad.orders
+              and scope_ok and env_acts == [float(NOW + 10)],
               "a-hold-reaches-a-live-run: his hold or a pipe off writes ONE stop order to a live run and starts "
-              "nothing; an unreadable hold writes none (%s; %s; %s)" % (fx.orders, fx_off.orders, fx_bad.orders))
+              "nothing; an unreadable hold writes none; scope isolated & RM_CONTROL_MOD acts read "
+              "(%s; scope_ok=%s; env_acts=%s)" % (fx.orders, scope_ok, env_acts))
 
 
 def t_a_passed_spend_line_reaches_a_live_run():
@@ -323,10 +347,15 @@ def t_a_passed_spend_line_reaches_a_live_run():
     facts = live_facts(stage_runs={"rm-b1": 25_000_000})
     over = MD.live_ceiling(cfg(stage_ceiling_tokens=20_000_000), {"mods": {MOD: {}}}, facts, MOD)
     under = MD.live_ceiling(cfg(stage_ceiling_tokens=30_000_000), {"mods": {MOD: {}}}, facts, MOD)
+    # Growing live transcript spend when stage_runs is still below ceiling (blind judge #2 #9):
+    facts_live = live_facts(stage_runs={"rm-b1": 5_000_000})
+    over_live = MD.live_ceiling(cfg(stage_ceiling_tokens=20_000_000), {"mods": {MOD: {}}}, facts_live, MOD,
+                                live_usage=lambda u: [(NOW, 24_000_000)] if u == "rm-b1" else None)
     needs = [x for x in rd["needs_conductor"] if "spend line" in x]
-    return ok(len(fx.orders) == 1 and len(needs) == 1 and over and under is None,
-              "a-passed-spend-line-reaches-a-live-run: the live spend past the ceiling is read; one stop order and ONE "
-              "NEEDS CONDUCTOR line (%s; %s; over %s; under %s)" % (fx.orders, needs, over, under))
+    return ok(len(fx.orders) == 1 and len(needs) == 1 and over and under is None and over_live,
+              "a-passed-spend-line-reaches-a-live-run: the live spend past the ceiling is read (incl. live "
+              "transcript growth); one stop order and ONE NEEDS CONDUCTOR line "
+              "(%s; %s; over=%s; under=%s; over_live=%s)" % (fx.orders, needs, over, under, over_live))
 
 
 def t_a_run_that_does_not_take_the_order_is_cut():
@@ -349,19 +378,23 @@ def t_a_run_that_does_not_take_the_order_is_cut():
 
 
 def t_a_kill_gives_back_only_the_attempt_in_flight():
+    import probe_result as PR
     sp = RC.kill_split([(100, 400), (200, 300), (300, 250)], [150, 210], killed_at=320)
     none = RC.kill_split([(100, 400)], [], killed_at=320)
     blind = RC.kill_split(None, [150])
+    blind_acts_none = RC.kill_split([(100, 400)], None)
+    blind_acts_cnl = RC.kill_split([(100, 400)], PR.could_not_look("shard unreadable"))
     f = offline_facts(killed={"rm-k": {"why": "killed"}}, stage_runs={"rm-k": 950, "rm-ok": 100})
     s = {"kill_split": {"rm-k": sp}}
     counted = MD.offline_tokens(f, s)
     whole = MD.offline_tokens(f, {"kill_split": {"rm-k": blind}})
     unread = MD.offline_tokens(f, {})
     return ok(sp["kept"] == 700 and sp["in_flight"] == 250 and none["kept"] == 0 and "unmeasured" in blind
+              and "unmeasured" in blind_acts_none and "unmeasured" in blind_acts_cnl
               and counted == 800 and whole == 1050 and unread == 100,
               "a-kill-gives-back-only-the-attempt-in-flight: the tokens to the last recorded act stay on the stage, "
-              "only those after it go back; a split read UNMEASURED gives back nothing (%s; counted %s, unmeasured %s, "
-              "not yet read %s)" % (sp, counted, whole, unread))
+              "only those after it go back; a split read UNMEASURED (usage or acts) gives back nothing "
+              "(%s; acts_none=%s; acts_cnl=%s)" % (sp, blind_acts_none, blind_acts_cnl))
 
 
 def t_the_rows_of_a_killed_run_stand():
@@ -546,9 +579,23 @@ def t_the_room_holds_the_shared_files_of_the_judged_commit():
     JB.build_room(root, sha, MOD, "blind_round", room, ["B1"], test_table=tt)
     p = os.path.join(room, "src/RimMandrake/Utils/shared_helper.py")
     content = open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
-    return ok("v2-after-lock" in content,
+    # Real mod test_table.json schema (blind judge #1 P2): bars mapped via top-level tt["bars"] decides/supports
+    # with NO "bar" field on the test dict itself
+    real_tt = {
+        "version": "0.3.0",
+        "bars": [{"id": "inv_dig_depth", "decides": ["T_DIG"], "supports": []}],
+        "tests": {
+            "T_DIG": {"id": "T_DIG", "kind": "offline", "stage": "4-5", "command": "pytest",
+                      "file": "src/RimMandrake/Utils/shared_helper.py"},
+        },
+    }
+    room2 = tempfile.mkdtemp(prefix="room_real_", dir=_TMP)
+    JB.build_room(root, sha, MOD, "blind_round", room2, ["inv_dig_depth"], test_table=real_tt)
+    p2 = os.path.join(room2, "src/RimMandrake/Utils/shared_helper.py")
+    content2 = open(p2, encoding="utf-8").read() if os.path.isfile(p2) else ""
+    return ok("v2-after-lock" in content and "v2-after-lock" in content2,
               "the-room-holds-the-shared-files-of-the-judged-commit: shared read file at judged commit is copied "
-              "(%r)" % content.strip())
+              "for both spec['bar'] and real tt['bars'] decides schema (%r; %r)" % (content.strip(), content2.strip()))
 
 
 def t_the_room_has_no_history():
@@ -607,31 +654,47 @@ def t_the_program_computes_the_scope():
 
 def t_a_look_is_owed_only_for_the_delta():
     walk_passes = {"B_OLD_CLEAN": {"verdict": "PASS", "commit": "1" * 40},
-                   "B_OLD_TOUCHED": {"verdict": "PASS", "commit": "1" * 40}}
-    last_passes = {"B_NEW_PASSED": {"verdict": "PASS", "commit": "2" * 40}}
-    touched_map = {"B_OLD_CLEAN": False, "B_OLD_TOUCHED": True, "B_NEW_PASSED": False}
+                   "B_OLD_TOUCHED": {"verdict": "PASS", "commit": "1" * 40},
+                   "B_OLD_REPASSED": {"verdict": "PASS", "commit": "1" * 40}}
+    last_passes = {"B_NEW_PASSED": {"verdict": "PASS", "commit": "2" * 40},
+                   "B_OLD_REPASSED": {"verdict": "PASS", "commit": "2" * 40}}
+    # B_OLD_REPASSED was touched since walk pass (1*40) but already passed Look 1 (2*40) and is untouched since (P3)
+    def touched(item, p):
+        if item == "B_OLD_CLEAN":
+            return False
+        if item == "B_OLD_REPASSED":
+            return p.get("commit") == "1" * 40
+        if item == "B_NEW_PASSED":
+            return False
+        return True
     sc = JB.compute_scope(
-        ["B_OLD_CLEAN", "B_OLD_TOUCHED", "B_NEW_PASSED", "B_NEW"],
+        ["B_OLD_CLEAN", "B_OLD_TOUCHED", "B_OLD_REPASSED", "B_NEW_PASSED", "B_NEW"],
         round_scope={"B_NEW_PASSED", "B_NEW"},
         last_passes=last_passes,
         walk_passes=walk_passes,
-        touched=lambda item, _p: touched_map.get(item, True),
+        touched=touched,
     )
     return ok(sc["owed"] == ["B_OLD_TOUCHED", "B_NEW"] and "B_OLD_CLEAN" in sc["skipped"]
-              and "B_NEW_PASSED" in sc["skipped"],
-              "a-look-is-owed-only-for-the-delta: walk-passed untouched bar is in no scope; new and touched are owed "
-              "(%s)" % sc)
+              and "B_OLD_REPASSED" in sc["skipped"] and "B_NEW_PASSED" in sc["skipped"],
+              "a-look-is-owed-only-for-the-delta: walk-passed untouched bar and repassed bar are in no scope; "
+              "new and touched are owed (%s)" % sc)
 
 
 def t_a_card_reads_a_look_for_each_owed_line_item():
     sha = "a" * 40
-    v1 = {"sealed": True, "void": False, "verdict": "PASS", "commit": sha, "scope": ["B1"]}
-    v2 = {"sealed": True, "void": False, "verdict": "PASS", "commit": sha, "scope": ["B2"]}
-    one_missing = JB.card_looks_complete(["B1", "B2"], [v1], sha)
-    all_done = JB.card_looks_complete(["B1", "B2"], [v1, v2], sha)
-    return ok(one_missing == (False, ["B2"]) and all_done == (True, []),
-              "a-card-reads-a-look-for-each-owed-line-item: missing owed item keeps card open (%s; %s)"
-              % (one_missing, all_done))
+    v1 = {"sealed": True, "void": False, "kind": "blind_round", "verdict": "PASS", "commit": sha, "scope": ["B1"]}
+    v2 = {"sealed": True, "void": False, "kind": "blind_round", "verdict": "PASS", "commit": sha, "scope": ["B2"]}
+    v_cf = {"sealed": True, "void": False, "kind": "code_fix", "verdict": "PASS", "commit": sha,
+            "scope": ["B1"], "loaded_build": "build1"}
+    one_missing = JB.card_looks_complete(["B1", "B2"], [v1], sha, kind="blind_round")
+    all_done = JB.card_looks_complete(["B1", "B2"], [v1, v2], sha, kind="blind_round")
+    # Blind judge #1 P4: a code_fix PASS must NOT satisfy blind_round or live_game
+    wrong_kind_blind = JB.card_looks_complete(["B1"], [v_cf], sha, kind="blind_round")
+    wrong_kind_live = JB.card_looks_complete(["B1"], [v_cf], sha, current_build="build1", kind="live_game")
+    return ok(one_missing == (False, ["B2"]) and all_done == (True, [])
+              and wrong_kind_blind == (False, ["B1"]) and wrong_kind_live == (False, ["B1"]),
+              "a-card-reads-a-look-for-each-owed-line-item: missing owed item or wrong look kind keeps card open "
+              "(%s; %s; blind=%s; live=%s)" % (one_missing, all_done, wrong_kind_blind, wrong_kind_live))
 
 
 def t_the_packet_holds_no_word_of_the_builder():
@@ -1109,10 +1172,32 @@ def t_a_refusal_needs_its_concrete_case():
     out = JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1"], tempfile.mkdtemp(dir=_TMP),
                             "roles/code_review.md", {"B1": "works"}, look_fn,
                             mod_fixer_fn=lambda **k: fix_called.append(k))
+    # Blind judge #1 P5: mixed round (B1 concrete, B2 vague) records B2 as polish and stops B2 so Round 2
+    # only re-looks B1 (never B2 again)
+    mix_calls = []
+    clone = tempfile.mkdtemp(prefix="mix_clone_", dir=_TMP)
+
+    def mix_look(packet, mode, commit, round_no, retry_concrete):
+        mix_calls.append((round_no, retry_concrete, list(packet["scope"])))
+        if round_no == 1:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.M1",
+                    "refusals": [_loop_ref("B1", "zero_input"), _loop_ref("B2", "", observed="meh")]}
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.M2"}
+
+    out_mix = JB.run_judge_loop(
+        _TMP, MOD, "blind_round", "a" * 40, ["B1", "B2"], tempfile.mkdtemp(dir=_TMP),
+        "roles/code_review.md", {"B1": "works", "B2": "clean"}, mix_look,
+        mod_fixer_fn=lambda **k: {"commit": "b" * 40, "published_from": clone, "changed_files": ["K.cs"],
+                                  "test_id": "T1", "red_on_judged": True, "green_on_fix": True},
+        fixer_clone=clone,
+    )
+    mix_ok = (len(mix_calls) == 3 and mix_calls[2] == (2, False, ["B1"])
+              and out_mix["passed"] == ["B1"] and "B2" in out_mix["stopped"]
+              and any(p["line_item"] == "B2" for p in out_mix["polish"]))
     return ok(calls == [(1, False), (1, True)] and not fix_called and out["rounds"] == 1
-              and len(out["polish"]) == 1 and out["polish"][0]["line_item"] == "B1",
+              and len(out["polish"]) == 1 and out["polish"][0]["line_item"] == "B1" and mix_ok,
               "a-refusal-needs-its-concrete-case: vague refusal returned once, then recorded as polish with no fix "
-              "and no second look (calls=%s; fixes=%d; polish=%s)" % (calls, len(fix_called), out["polish"]))
+              "and no second look (solo=%s; mix_calls=%s)" % (calls, mix_calls))
 
 
 def t_the_judge_fixes_a_fault_of_the_mod_test_first():
@@ -1713,11 +1798,23 @@ def t_a_waiting_run_wakes_within_fifty_minutes():
 
     out_ready = RC.wait_for(ready_at_two, what="game", max_s=3000, poll_s=60,
                             clock=lambda: t2[0], sleeper=lambda dt: t2.__setitem__(0, t2[0] + dt))
+    # Blind judge #2 #10: stop order wakes wait_for immediately via unit_stop_check
+    import control as CTL
+    db = os.path.join(tempfile.mkdtemp(prefix="wait_stop_", dir=_TMP), "control.sqlite")
+    CTL.init(db)
+    CTL.order_runs(["rm-wait-1"], RC.STOP_MODE, "his hold on TestMod", p=db, now=NOW, kind="stop",
+                   scope="hold:%s" % MOD)
+    t3 = [0.0]
+    out_stop = RC.wait_for(lambda: False, what="look", max_s=3000, poll_s=60,
+                           clock=lambda: t3[0], sleeper=lambda dt: t3.__setitem__(0, t3[0] + dt),
+                           stop_check=RC.unit_stop_check("rm-wait-1", db_path=db))
     return ok(out["status"] == "still_waiting" and out["elapsed_s"] <= 3000
               and "still waiting" in out["message"]
-              and out_ready["status"] == "ready" and out_ready["elapsed_s"] == 120.0,
+              and out_ready["status"] == "ready" and out_ready["elapsed_s"] == 120.0
+              and out_stop["status"] == "stop_ordered" and out_stop["elapsed_s"] == 0.0,
               "a-waiting-run-wakes-within-fifty-minutes: wait capped at %ds with 'still waiting'; early ready "
-              "returns at %ds (out=%s)" % (int(out["elapsed_s"]), int(out_ready["elapsed_s"]), out["message"]))
+              "returns at %ds; stop order wakes immediately (stop=%s)"
+              % (int(out["elapsed_s"]), int(out_ready["elapsed_s"]), out_stop["status"]))
 
 
 # ---- Ticket 5: Spend on the card, slots & game release --------------------------------------------------------------
@@ -1730,10 +1827,28 @@ def t_a_look_rides_on_its_runs_slot():
                                    load_reading=under, load_cfg=load_cfg) for i in range(4)]
     waited = RC.admit_look_slot("Mod0", ["rm-b0"], max_live=4, live_total=4,
                                 load_reading=over, load_cfg=load_cfg)
+    # Blind judge #1 P6 & #2 #4: verify MD.decide + MD.prioritise actually launch all 4 beside-builder blind
+    # judges on max_live=4 when load is under line, and wait when load is over line
+    mods = ["M1", "M2", "M3", "M4"]
+    st_u = {"mods": {m: {"launches": [{"unit": "rm-b-%s" % m, "stage": "offline_build"}]} for m in mods}}
+    facts_u = {m: {
+        "stage": "blind_challenge", "live_units": ["rm-b-%s" % m], "own_live": ["rm-b-%s" % m],
+        "owed": "cycle", "cycle": 1, "visit_id": "v1", "blind_runs": [], "blind_live": [],
+        "certificate": {"ok": True, "stage": "blind_challenge"},
+        "machine_load": under,
+    } for m in mods}
+    c_u = cfg(advancing=mods, max_live=4, blind_enabled=True, load_cfg=load_cfg)
+    rows_u, launches_u = MD.decide(c_u, st_u, facts_u, NOW)
+    launches_u = MD.prioritise(c_u, st_u, facts_u, rows_u, launches_u)
+    st_o = {"mods": {m: {"launches": [{"unit": "rm-b-%s" % m, "stage": "offline_build"}]} for m in mods}}
+    facts_o = {m: dict(facts_u[m], machine_load=over) for m in mods}
+    rows_o, launches_o = MD.decide(c_u, st_o, facts_o, NOW)
     return ok(all(a["admit"] and not a["takes_slot"] and a["slot"] == "builder_run" for a in admitted)
-              and (not waited["admit"]) and waited["wait"] and "load" in waited["why"].lower(),
-              "a-look-rides-on-its-run's-slot: all 4 looks start with 4/4 slots held when load<line; over line "
-              "waits and says so (waited=%s)" % (waited["why"],))
+              and (not waited["admit"]) and waited["wait"] and "load" in waited["why"].lower()
+              and launches_u == mods and launches_o == []
+              and all(r["decision"] == "load_wait" for r in rows_o),
+              "a-look-rides-on-its-run's-slot: all 4 looks start via MD.decide with 4/4 slots held when "
+              "load<line; over line waits (launches_u=%s; launches_o=%s)" % (launches_u, launches_o))
 
 
 def t_a_look_with_no_live_run_takes_the_mods_slot():
@@ -1810,11 +1925,24 @@ def t_every_launch_has_a_card():
     totals = RC.sum_card_spend({"in_game": 20_000}, ledger)
     chk = RC.check_card_ceilings(MOD, totals, ceiling_tokens=2_000_000, live_units=["rm-b1"],
                                  order_fn=lambda u, w: "act-2")
+    # Blind judge #1 P7: walk_brief look defaults to card 'pre_human', NOT 'offline_build'
+    repo, sha, _tt = _make_mod_repo()
+    wb_ledger = []
+    JB.run_look(
+        repo, {"mod": MOD, "kind": "walk_brief", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+        "roles/code_review.md", {"B1": "works"},
+        lambda **kw: {"session_id": "s-wb", "verdict_obj": {"verdict": "PASS", "passed": [{"clause": "B1", "evidence": "ok"}]},
+                      "usage": {"input_tokens": 1000, "output_tokens": 200, "cache_read_input_tokens": 0,
+                                "cache_creation_input_tokens": 0},
+                      "modelUsage": {"claude-opus-5-5": {"inputTokens": 1000, "outputTokens": 200}}},
+        spend_ledger=wb_ledger,
+    )
+    wb_card = wb_ledger[0]["card"] if wb_ledger else None
     return ok(missing_refused and totals["in_game"] == 2_020_000 and "in_game" in chk["over"]
-              and chk["stop_ordered"] and len(chk["needs_conductor"]) == 1,
+              and chk["stop_ordered"] and len(chk["needs_conductor"]) == 1 and wb_card == "pre_human",
               "every-launch-has-a-card: look/judge_fix/neutral_fixer/preparation/reload all booked on card; "
-              "builder 20k + launches 2M passes 2M ceiling (totals=%s; missing_refused=%s)"
-              % (totals, missing_refused))
+              "builder 20k + launches 2M passes 2M ceiling; walk_brief -> %r (totals=%s)"
+              % (wb_card, totals))
 
 
 def t_a_segments_first_tokens_count_on_the_last_card():
