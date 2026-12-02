@@ -1,9 +1,9 @@
 {
   "mod": "Ignition",
-  "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+  "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
   "why": "Design membership for the keeper and walk. This tier carries the bridge and its Gimme Some Slack dependency. Contract tests add the adopting caller and its actual dependencies only.",
   "also": {
-    "mandrake.rm.movingdunes": "shared buried-cache and recovery service"
+    "mandrake.rm.biomes": "shared buried-cache and recovery service (MovingDunes is composed into mandrake.rm.biomes)"
   },
   "packages": [
     "ludeon.rimworld",
@@ -16,7 +16,7 @@
     "mandrake.rm.ignition",
     "ray1203.simplecamerasetting",
     "void.charactereditor",
-    "mandrake.rm.movingdunes",
+    "mandrake.rm.biomes",
     "brrainz.rimbridgeserver",
     "mandrake.rm.gimmesomeslack"
   ],

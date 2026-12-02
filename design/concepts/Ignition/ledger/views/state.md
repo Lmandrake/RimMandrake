@@ -1,0 +1,95 @@
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164} body_sha256=dd6c43f4b3163d93c2138819ef4abcc7e490a710625a283ad9f5bfca0dfcebd4 -->
+# Ignition — mod ledger packet
+version 0.1.0 · stage preflight · 72 events in 1 shards · reducer 1
+
+## Open findings (11)
+- finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
+  proposed fix: Use the locked [Ignition plan](../../../design/concepts/Ignition/plan.md), the contracts, the test table and the walk stations. Start when the Conductor admits the version after its readiness list reads READY. One holder builds the complete version through the report cards with its usual stops and independent looks.
+  accept: Pass the shipped-kernel and census checks and make each locked bar's selected scene runnable. - Record each later card's evidence on the actual build. A new check catches its planted fault before acceptance.
+- finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: When the run on RIMMANDRAKE_EXPLORE_IGNITION_FIRE_SMOKE_GAS_MOD_DIVERGENT_WITH_HIM ends: the Conductor reads design/pre_design_concepts/ignition.md whole, brings it to him in chat text (he is on his phone), and narrows the trade space with him; then the next plans. Acceptance test: none, a reading and a talk
+  proposed fix: not written by its filer: read item:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER
+  accept: none, a reading and a talk
+- finding:RIMMANDRAKE_CALIBRATE_JUDGE_BRIEFS_THEN_BUILD_IGNITION_AT_RESET [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Owed by the Conductor: after the system account resets at 12:00 PM PST 2026-12-02, launch the calibration of the blind_round and live_game judge briefs (both read UNTESTED; it is the one BLOCKS row left on design/concepts/Ignition/version/readiness.md after the fixer runner landed at 65a38e5237).
+  proposed fix: not written by its filer: read item:RIMMANDRAKE_CALIBRATE_JUDGE_BRIEFS_THEN_BUILD_IGNITION_AT_RESET
+  accept: none, not written at filing
+- finding:RIMMANDRAKE_CENSUS_EVERY_SMOKE_WIND_GAS_MENTION_IGNITION_ABSORBS_THEM [claimed_fixed, problem] by BACKFILL, 2026-12-02T20:23:40Z · bars ash: Design evidence for Ignition, no mod work: the full census of every place in the repo (code, defs, design text, held biome designs included) that makes, moves, reads or promises smoke, wind, gas, fire or ash, each with its class by his rulings of 2026-11-30 (ABSORB, DECLARE, READS, STAYS, HIS)
+  accept: none, a census that the Conductor reads; outcome check: the page and census.tsv exist. A Gemini job on Archmagi (unit rm-gemini-job-ignition_absorb) works it, started by the Conductor directly, not the Work Desktop worker
+  holder: ignition: land full absorb census report and ignition.md pointer (b089dea55728)
+- finding:RIMMANDRAKE_ENACT_ALL_HOLDS_OFF_AT_RESET_ONLY_IGNITION_ADVANCES [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Carry out his ruling of about 9:35 AM PST 2026-12-02 when the system account has reset (12:00 PM PST; MEASURE it with accounts.py first).
+  proposed fix: not written by its filer: read item:RIMMANDRAKE_ENACT_ALL_HOLDS_OFF_AT_RESET_ONLY_IGNITION_ADVANCES
+  accept: none, not written at filing
+- finding:RIMMANDRAKE_PREDICT_IGNITION_STALLS_CARD_BY_CARD_BEFORE_START [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: For the Gemini session on the Work Desktop, by the Conductor's order (2026-12-02): Ignition 0.1.0 will be the first mod version that the slender Maturation Pipeline carries from Preflight to the owner's walk. Predict where that run stops.
+  proposed fix: not written by its filer: read item:RIMMANDRAKE_PREDICT_IGNITION_STALLS_CARD_BY_CARD_BEFORE_START
+  accept: none, not written at filing
+- finding:RIMMANDRAKE_READ_IGNITION_SCOPE_MENU_THEN_BRING_HIM_THE_PICK [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Owed by the Conductor (told him 10:25 PM PST 2026-12-01): when Codex unit rm-codex-job-a7a79be027ad4f30955664326038d8f7 on SteveDesktop ends (check the unit by hand), read design/specs/2026-12-01-ignition-first-version/scope_menu.md whole, open it for him, and take his pick of ideas for the first version and later
+  proposed fix: not written by its filer: read item:RIMMANDRAKE_READ_IGNITION_SCOPE_MENU_THEN_BRING_HIM_THE_PICK
+  accept: none, not written at filing
+- finding:RIMMANDRAKE_REHEARSE_NOON_HOLDS_OFF_ONLY_IGNITION_STARTS [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Rehearse the noon enactment of his ruling of 2026-12-02 on a COPY of the control store: apply the plan (advancing = Ignition, pauses and holds off), run every starter dry, and list what would start. A build, fix, test, scene or in-game run of any mod but Ignition is a LEAK
+  proposed fix: not written by its filer: read item:RIMMANDRAKE_REHEARSE_NOON_HOLDS_OFF_ONLY_IGNITION_STARTS
+  accept: none, not written at filing
+- finding:RIMMANDRAKE_START_IGNITION_OFFLINE_HEAD_START_ON_WORK_DESKTOP [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: For the Gemini session on the Work Desktop, by the owner's order of about 11:22 AM PST 2026-12-02 ('Get a head start on the Ignite mod'): do the builder's first OFFLINE cards of Ignition 0.1.0 as far as a macOS machine with no game can carry them, tests first.
+  proposed fix: not written by its filer: read item:RIMMANDRAKE_START_IGNITION_OFFLINE_HEAD_START_ON_WORK_DESKTOP
+  accept: none, not written at filing
+- finding:RIMMANDRAKE_WIRE_FIXER_AFTER_JUDGE_REFUSAL_ON_LIVE_PATH_IGNITION_WAITS [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: The live judge service has no fixer runner: after a sound judge refusal a mod version has no next automatic act (the one BLOCKS row of Ignition 0.1.0's readiness list, read 12:50 AM PST 2026-12-02)
+  proposed fix: not written by its filer: read item:RIMMANDRAKE_WIRE_FIXER_AFTER_JUDGE_REFUSAL_ON_LIVE_PATH_IGNITION_WAITS
+  accept: none, not written at filing
+- finding:RIMMANDRAKE_WRITE_ELEMENT_SUBTITLES_FLOWWORKS_IGNITION_HE_RULED [claimed_fixed, problem] by BACKFILL, 2026-12-02T20:23:40Z: Owed by the Conductor: write his ruling of about 9:08 PM PST 2026-11-30 into the designs. The two mods keep their names and each carries a subtitle of its elements: 'FlowWorks: Earth & Water' and 'Ignition: Fire & Air'.
+  accept: none, an owed design text
+  holder: 'FlowWorks: Earth & Water' and 'Ignition: Fire & Air' (adc34f981189)
+
+## Traps (0) — what a reader would otherwise get wrong
+
+## Causes refuted (0) — do not chase these again
+
+## His answers (11)
+- decision:finding:RIMMANDRAKE_EXPLORE_IGNITION_FIRE_SMOKE_GAS_MOD_DIVERGENT_WITH_HIM: Use GPT to critique, improve and review our plans as you go.
+- decision:finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER: I think we already did work on Ignition did we not?
+- decision:finding:RIMMANDRAKE_PROVE_IGNITION_ENGINE_OFFLINE_IN_PICTURES_BEFORE_ANY_CSHARP: Is there some design work we could do in the meantime perhaps? Like for Ignition, or is its 0.1.0 locked in already?
+- decision:finding:RIMMANDRAKE_CENSUS_EVERY_SMOKE_WIND_GAS_MENTION_IGNITION_ABSORBS_THEM: We also need to absorb ALL the many smoke, wind, and gas mentions throughout the other biomes and mods. That's a big part of this mod too... explosive knockback for example.
+- decision:finding:RIMMANDRAKE_LOOK_AT_IGNITION_ENGINE_PICK_IMAGES_THEN_BRING_HIM_THE_PICKS: Engine → Moving edge + plumes (Recommended); Long embers → Only in a visible extreme
+- decision:finding:RIMMANDRAKE_DESIGN_EMBER_EXTREME_SIGN_AND_SWEEP_ITS_WINDOW: That was some beautiful simulating you did. Well done. Keep that simulation.
+- decision:finding:RIMMANDRAKE_READ_IGNITION_ABSORB_CENSUS_THEN_BRING_HIM_ITS_FORKS: 4) Explosive Knockback keeps what it has, but anything about smoke or lingering effects in the air go to Ignition (as well as lighting things on fire after a hot explosion washes past, unlike now) 5) If fierce fire is against a wall, the wall should begin to significantly heat up.
+- decision:finding:RIMMANDRAKE_REDESIGN_EMBERS_AS_ALWAYS_ON_PHYSICS_NO_THRESHOLD: I support any graphics that "tell the story." We don't need letters for players to realize a dangerous-looking fire... is dangerous.
+- decision:q:rimmandrake-select-ignition-first-version-ideas-dependencies-first: What about the other optional, exciting brainstorm ideas to put into Ignition? We had a bunch of them. Perhaps it's time to select more of them to put in, either first version, or later? Certainly we need in the first version to put in everything OTHER mods need to function, for dependency. Explosive Knockback and Pyrelands are actually waiting for this right now.
+- decision:finding:RIMMANDRAKE_DESIGN_IGNITION_FIRST_VERSION_FULL_DESIGNER_PASS_IN_CODEX: Don't care who lit it (though we need the functionality later for animals at the terminator who stomp on people who light fires... · It was always strange the wind in Rimworld was so laminar. · HEAT SHIMMER is amazing, must have! · I don't get that one. · On our world, it should mostly be in one direction but with a temper, and big fires make their own wind and weather as well.
+- decision:finding:RIMMANDRAKE_ENACT_ALL_HOLDS_OFF_AT_RESET_ONLY_IGNITION_ADVANCES: Once the system account restores (it does this first), we can switch to it and then all holds are off. One mod at a time at first, but otherwise keep no holds. We have a very cluttered field of what's allowed and not allowed. ONLY one mod first (Ignition), no other game content (art exempted). But all pipeline work, all platforms, including game access. Pushback if needed.
+
+## Open questions (0)
+
+## Bars (18)
+- bar:ash [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:black [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:blast [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:breathing [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:cover [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:embers [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:fan [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:fire_edge [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:fire_orders [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:fire_weather [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:hot_wall [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:plumes [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:red_sun [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:settings [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:shelter [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:shimmer [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:turning_wind [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:whole_fire [locked] verdict none: walk bar from tree.json, proves at stage 8
+
+spend recorded: USD 0.00, 0 tokens
+
+## Closed findings (9)
+- finding:RIMMANDRAKE_CARRY_FIVE_IGNITION_FORK_RULINGS_INTO_EVERY_HOME verified 0398ae24dce363e7c28c76cc3ad8bc2ab986acf5
+- finding:RIMMANDRAKE_DESIGN_EMBER_EXTREME_SIGN_AND_SWEEP_ITS_WINDOW verified 6bc5c8a1277798f08382712762ac25f85d6e4923
+- finding:RIMMANDRAKE_DESIGN_IGNITION_FIRST_VERSION_FULL_DESIGNER_PASS_IN_CODEX verified 1099476c83944cf03b5f2269402b600e344de101
+- finding:RIMMANDRAKE_EXPLORE_IGNITION_FIRE_SMOKE_GAS_MOD_DIVERGENT_WITH_HIM verified f545567caf91092148b89517205b79ada8b0828c
+- finding:RIMMANDRAKE_LOOK_AT_IGNITION_ENGINE_PICK_IMAGES_THEN_BRING_HIM_THE_PICKS withdrawn (reading) 6ac0fd7e42
+- finding:RIMMANDRAKE_PROVE_IGNITION_ENGINE_OFFLINE_IN_PICTURES_BEFORE_ANY_CSHARP verified a2a3ff63c3c116e9767949a253d4c29761600e32
+- finding:RIMMANDRAKE_READ_IGNITION_ABSORB_CENSUS_THEN_BRING_HIM_ITS_FORKS withdrawn (reading) df2ce66fa6
+- finding:RIMMANDRAKE_REDESIGN_EMBERS_AS_ALWAYS_ON_PHYSICS_NO_THRESHOLD verified 8044086a32a37323ac215ebb161444db59e0c4d4
+- finding:RIMMANDRAKE_WRITE_IGNITION_SCOPE_MENU_FLOOR_THEN_EVERY_IDEA verified 4592166d8055bedde64369b965f03876b5a47489
+
+## Left out
+- the full history: 72 events (views/history.md; never read whole)
+
+cursor: t=2026-12-02T20:23:40Z.1796243020826880000 (modledger.py since --mod Ignition t=2026-12-02T20:23:40Z.1796243020826880000 prints what changed after this packet)

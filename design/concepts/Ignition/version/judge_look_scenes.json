@@ -1,0 +1,359 @@
+{
+  "mod": "Ignition",
+  "version": "0.1.0",
+  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json; capture rects from walk_stage.json).",
+  "scenes": {
+    "sc_turning_wind": {
+      "bars": [
+        "turning_wind"
+      ],
+      "captures": {
+        "turning_fire_and_wind": [
+          18,
+          18,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "turning_fire_and_wind"
+      ]
+    },
+    "sc_fire_edge": {
+      "bars": [
+        "fire_edge"
+      ],
+      "captures": {
+        "turning_fire_and_wind": [
+          18,
+          18,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "turning_fire_and_wind"
+      ]
+    },
+    "sc_embers": {
+      "bars": [
+        "embers"
+      ],
+      "captures": {
+        "turning_fire_and_wind": [
+          18,
+          18,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "turning_fire_and_wind"
+      ]
+    },
+    "sc_fire_weather": {
+      "bars": [
+        "fire_weather"
+      ],
+      "captures": {
+        "turning_fire_and_wind": [
+          18,
+          18,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "turning_fire_and_wind"
+      ]
+    },
+    "sc_fire_orders": {
+      "bars": [
+        "fire_orders"
+      ],
+      "captures": {
+        "ignition_orders_and_hot_wall": [
+          18,
+          58,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "ignition_orders_and_hot_wall"
+      ]
+    },
+    "sc_hot_wall": {
+      "bars": [
+        "hot_wall"
+      ],
+      "captures": {
+        "ignition_orders_and_hot_wall": [
+          18,
+          58,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "ignition_orders_and_hot_wall"
+      ]
+    },
+    "sc_plumes": {
+      "bars": [
+        "plumes"
+      ],
+      "captures": {
+        "hearths_and_breathing": [
+          60,
+          18,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "hearths_and_breathing"
+      ]
+    },
+    "sc_shelter": {
+      "bars": [
+        "shelter"
+      ],
+      "captures": {
+        "hearths_and_breathing": [
+          60,
+          18,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "hearths_and_breathing"
+      ]
+    },
+    "sc_breathing": {
+      "bars": [
+        "breathing"
+      ],
+      "captures": {
+        "hearths_and_breathing": [
+          60,
+          18,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "hearths_and_breathing"
+      ]
+    },
+    "sc_cover": {
+      "bars": [
+        "cover"
+      ],
+      "captures": {
+        "hearths_and_breathing": [
+          60,
+          18,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "hearths_and_breathing"
+      ]
+    },
+    "sc_fan": {
+      "bars": [
+        "fan"
+      ],
+      "captures": {
+        "gas_corridor_and_blast": [
+          102,
+          18,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "gas_corridor_and_blast"
+      ]
+    },
+    "sc_blast": {
+      "bars": [
+        "blast"
+      ],
+      "captures": {
+        "gas_corridor_and_blast": [
+          102,
+          18,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "gas_corridor_and_blast"
+      ]
+    },
+    "sc_ash": {
+      "bars": [
+        "ash"
+      ],
+      "captures": {
+        "ash_court": [
+          60,
+          58,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "ash_court"
+      ]
+    },
+    "sc_black": {
+      "bars": [
+        "black"
+      ],
+      "captures": {
+        "turning_fire_and_wind": [
+          18,
+          18,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "turning_fire_and_wind"
+      ]
+    },
+    "sc_air_and_escape": {
+      "bars": [
+        "black",
+        "whole_fire"
+      ],
+      "captures": {
+        "turning_fire_and_wind": [
+          18,
+          18,
+          36,
+          30
+        ],
+        "hearths_and_breathing": [
+          60,
+          18,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "turning_fire_and_wind",
+        "hearths_and_breathing"
+      ]
+    },
+    "sc_red_sun": {
+      "bars": [
+        "red_sun"
+      ],
+      "captures": {
+        "sun_and_shimmer_court": [
+          102,
+          58,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "sun_and_shimmer_court"
+      ]
+    },
+    "sc_shimmer": {
+      "bars": [
+        "shimmer"
+      ],
+      "captures": {
+        "sun_and_shimmer_court": [
+          102,
+          58,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "sun_and_shimmer_court"
+      ]
+    },
+    "sc_settings": {
+      "bars": [
+        "settings"
+      ],
+      "captures": {
+        "settings_and_reload": [
+          18,
+          98,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "settings_and_reload"
+      ]
+    },
+    "sc_whole_fire": {
+      "bars": [
+        "whole_fire"
+      ],
+      "captures": {
+        "turning_fire_and_wind": [
+          18,
+          18,
+          36,
+          30
+        ],
+        "hearths_and_breathing": [
+          60,
+          18,
+          36,
+          30
+        ],
+        "ash_court": [
+          60,
+          58,
+          36,
+          30
+        ],
+        "settings_and_reload": [
+          18,
+          98,
+          36,
+          30
+        ]
+      },
+      "state_reads": [
+        "map",
+        "turning_fire_and_wind",
+        "hearths_and_breathing",
+        "ash_court",
+        "settings_and_reload"
+      ]
+    }
+  }
+}

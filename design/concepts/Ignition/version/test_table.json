@@ -15,7 +15,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "The actual turbine, sock and moving plume must render in the game.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_turning_wind",
@@ -38,7 +38,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "The model gives shape and timing. Only game atmosphere and a real firefighting job show a usable defence.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fire_edge",
@@ -61,7 +61,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "Offline flights establish physics, but they cannot show what a player actually sees or load through game saves.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_embers",
@@ -84,7 +84,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "A state read proves the vector. The actual column and indicators must visibly match it.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fire_weather",
@@ -107,7 +107,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "The real order queue, path, ballistic landing and rendering depth need game objects.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fire_orders",
@@ -130,7 +130,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "The wall face, health effect and adjacent fuel use live heat and pawn integration.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_hot_wall",
@@ -153,7 +153,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "Offline transport does not show player-visible motion, height or the actual foreign emission paths.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_plumes",
@@ -176,7 +176,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "The offline room graph needs a live match to doors, roofs, chimneys and drawn layers.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_shelter",
@@ -199,7 +199,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "Actual health, apparel, jobs, eyes and letters need game pawns.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_breathing",
@@ -222,7 +222,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "A calculation cannot prove the live vanilla shot report and turret search use the same predicate.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_cover",
@@ -245,7 +245,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "The fan power, direction and native GasGrid movement must be measured in game.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fan",
@@ -268,7 +268,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "An offline path kernel cannot prove a real blast reaches the hook or that the aftermath is visible.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_blast",
@@ -291,7 +291,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "Live drawers, path costs and game item identities determine whether someone can recover supplies.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_ash",
@@ -314,7 +314,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "Only the game runs the actual escape job and pathing for pawn and animal.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_black",
@@ -337,7 +337,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "A density read cannot decide how the rendered sky and water change or clear.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_red_sun",
@@ -360,7 +360,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "Motion and readability over the game camera and renderer must be seen.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_shimmer",
@@ -383,7 +383,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "Offline settings can check defaults. The in-game menu and save prove that its switches reach live behaviour.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_settings",
@@ -406,7 +406,7 @@
         "src/RimMandrake/Ignition/Source/",
         "design/concepts/Ignition/scenes.json"
       ],
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "A walk and reload across the complete player loop are needed to confirm coherence.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_whole_fire",
@@ -468,7 +468,7 @@
       ],
       "observes": "Steer the plume into the black lane and turn its doorway to a clean side. Pass: The pawn avoids the smoke-invaded black and can reach the dry clear refuge before collapse. Control: A reachable cooled black lane is eligible again.",
       "cheaper_why": "Only live wind, pawn pathing and exposure can arbitrate this conflict on a real map.",
-      "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+      "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "The gas and pawn fixtures need the game on the small list.",
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_air_and_escape",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
