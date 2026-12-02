@@ -82,9 +82,17 @@ class Rig:
         open(p("mock.py"), "w").write(MOCK)
         open(p("down"), "w").close()                     # SteveDesktop down unless a test removes it
         open(p("ledger", "events.jsonl"), "w").close()
+        json.dump({"holds": []}, open(p("mod_owner_hold.json"), "w"))
+        rimflow_dir = os.path.join(REPO, "src", "RimMandrake", "rimflow")
+        if rimflow_dir not in sys.path:
+            sys.path.insert(0, rimflow_dir)
+        import control as _control
+        _control.init(p("control.db"))
         self.log_old()
         self.env = {k: v for k, v in os.environ.items()
-                    if k not in ("RM_HOST_GUARD_GEN", "RIMFLOW_SEAT", "TESTQ_UNIT") and not k.startswith("TESTQ_")}
+                    if k not in ("RM_HOST_GUARD_GEN", "RIMFLOW_SEAT", "TESTQ_UNIT",
+                                 "RM_CONTROL_DB", "RM_OWNER_HOLD_FILE", "RM_HOST_SWITCH_FILE")
+                    and not k.startswith("TESTQ_")}
         mock = "%s %s" % (sys.executable, p("mock.py"))
         self.env.update(
             TESTQ_QUEUE=p("queue"), TESTQ_SSH="%s %s" % (sys.executable, p("fake_ssh.py")), TESTQ_REMOTE_RUNNER=REPO,
@@ -92,8 +100,9 @@ class Rig:
             TESTQ_MODS_DIR=p("mods"), TESTQ_SKIP_PULL="1", TESTQ_NO_SYSTEMD="1",
             TESTQ_CMD_DEPLOY="true", TESTQ_CMD_LOAD="true", TESTQ_CMD_DOWN="true", TESTQ_CMD_RUN=mock,
             TESTQ_CMD_STATUS="echo 'running pid=4242'",
-            RIMFLOW_DRIVER_LOCK=p("DRIVER_LOCK.json"), 
-            RIMFLOW_LEDGER=p("ledger", "events.jsonl"), RM_HOST="archmagi", RM_GAME_USERDATA=self.tmp,
+            RIMFLOW_DRIVER_LOCK=p("DRIVER_LOCK.json"),
+            RIMFLOW_LEDGER=p("ledger", "events.jsonl"), RM_CONTROL_DB=p("control.db"),
+            RM_OWNER_HOLD_FILE=p("mod_owner_hold.json"), RM_HOST="archmagi", RM_GAME_USERDATA=self.tmp,
             TESTQ_ARCHMAGI="1", TESTQ_ARCHMAGI_RUNNER=REPO, TESTQ_ARCHMAGI_HOME=p("arch_home"),
             TESTQ_ARCHMAGI_MODS_DIR=p("mods"), TESTQ_ARCHMAGI_CMD_RUN=mock, TESTQ_ARCHMAGI_CMD_DEPLOY="true",
             TESTQ_ARCHMAGI_PID="4242", TESTQ_BRIDGE_LOG=p("bridge_calls.jsonl"),
@@ -116,15 +125,19 @@ class Rig:
         """A window's take of game a, as the lock records it: `seat` held by a live process (a sleeper), since age_s."""
         self.drop_hold()
         self._sleeper = subprocess.Popen(["sleep", "600"])
-        time.sleep(0.05)
-        with open("/proc/%d/stat" % self._sleeper.pid) as f:
-            start = round(int(f.read().rsplit(")", 1)[1].split()[19]) / os.sysconf("SC_CLK_TCK"), 2)
-        t = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - age_s))
-        with open(self.p("DRIVER_LOCK.json"), "w") as f:
-            json.dump({"seat": seat, "purpose": purpose, "acquired": t, "heartbeat": t, "generation": 1,
-                       "identity": {"pid": self._sleeper.pid, "start": start, "platform": "wsl",
-                                    "host": __import__("socket").gethostname(),
-                                    "boot_id": open("/proc/sys/kernel/random/boot_id").read().strip()}}, f)
+        try:
+            time.sleep(0.05)
+            with open("/proc/%d/stat" % self._sleeper.pid) as f:
+                start = round(int(f.read().rsplit(")", 1)[1].split()[19]) / os.sysconf("SC_CLK_TCK"), 2)
+            t = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - age_s))
+            with open(self.p("DRIVER_LOCK.json"), "w") as f:
+                json.dump({"seat": seat, "purpose": purpose, "acquired": t, "heartbeat": t, "generation": 1,
+                           "identity": {"pid": self._sleeper.pid, "start": start, "platform": "wsl",
+                                        "host": __import__("socket").gethostname(),
+                                        "boot_id": open("/proc/sys/kernel/random/boot_id").read().strip()}}, f)
+        except Exception:
+            self.drop_hold()
+            raise
 
     def drop_hold(self):
         sl = getattr(self, "_sleeper", None)
@@ -260,7 +273,7 @@ def t_gate(r):
         hold.terminate()
         hold.wait(timeout=30)
     g = r.call("testq.archmagi_gate()")
-    check(g[0] is True or "driver lock" not in g[1], "a STALE driver lock (its holder died) does not close it: %s" % g)
+    check(g[0] is True, "a STALE driver lock (its holder died) does not close it: %s" % g)
     r.log_old(age=60)
     g = r.call("testq.archmagi_gate()")
     check(g[0] is False and "silence" in g[1], "the bridge used 60 s ago -> closed: %s" % g[1])
@@ -533,6 +546,7 @@ def t_ingest_label():
 
 def main():
     tmp = tempfile.mkdtemp(prefix="rf_testq_arch_")
+    r = None
     try:
         r = Rig(tmp)
         for t in (t_gate, t_candidates, t_closed_door, t_tick, t_steve_and_any, t_keep_modlist, t_phases):
@@ -542,6 +556,8 @@ def main():
                 check(False, "%s raised %s: %s" % (t.__name__, type(ex).__name__, ex))
         t_ingest_label()
     finally:
+        if r is not None:
+            r.drop_hold()
         shutil.rmtree(tmp, ignore_errors=True)
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
