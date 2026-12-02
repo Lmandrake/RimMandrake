@@ -52,7 +52,16 @@ GRANT_FIXTURE = os.path.join(TMP_ROOT, "grant.json")
 
 PASS, FAIL = [], []
 _print_lock = threading.Lock()
+_inproc_lock = threading.Lock()
 _tls = threading.local()
+
+_SCRUB_ENV = frozenset((
+    "AGENT_SEAT", "CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID",
+    "RM_ROLE_UNIT", "RM_GAME_INSTANCE", "RM_DRIVER_PID",
+    "RM_HOST_GUARD_GEN", "RM_HOST_GUARD_GAME", "RM_FILING_PROGRAM",
+    "RM_RUNS_ROOT", "RM_INSTANCES_ROOT", "RM_CONTROL_DB",
+    "RM_CARDS_STORE", "RM_CARDS_TRANSCRIPTS", "RM_DISPATCHER_STATE",
+))
 
 
 def _tmp():
@@ -98,7 +107,7 @@ def case(name, fn):
 # ---------------------------------------------------------------------------
 def env(seat="BUILD", **over):
     e = {k: v for k, v in os.environ.items()
-         if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID") and not k.startswith("GIT_")}
+         if k not in _SCRUB_ENV and not k.startswith(("GIT_", "RIMFLOW_"))}
     e["RIMFLOW_LEDGER"] = os.path.join(_tmp(), "events.jsonl")
     e["RIMFLOW_ITEMS"] = os.path.join(_tmp(), "items")
     # The probe reads the REAL machine; without this, any case that stamps a
@@ -217,18 +226,19 @@ def t_a_proposed_bridge_item_says_how_to_take_it_too():
 def t_a_proposed_partial_item_goes_the_ranked_way():
     """The claimable branch prints no REMAINING line, so a partial must not take it."""
     import types
-    sys.path.insert(0, os.path.dirname(CLI))
-    import cli as C
-    it = types.SimpleNamespace(id="X", raised=None, needs="offline")
-    saved = (C.priority.rank, C.reconcile.guard, C._claimable, C.reconcile.assess)
-    try:
-        C.priority.rank = lambda *a: []
-        C.reconcile.guard = lambda offers, idx: (offers, [])
-        C._claimable = lambda *a: [it]
-        C.reconcile.assess = lambda c, idx: types.SimpleNamespace(kind="partial", item=c)
-        ch = C._choose(None, "BENCH", types.SimpleNamespace(target=None), {"now": 0}, {})
-    finally:
-        C.priority.rank, C.reconcile.guard, C._claimable, C.reconcile.assess = saved
+    with _inproc_lock:
+        sys.path.insert(0, os.path.dirname(CLI))
+        import cli as C
+        it = types.SimpleNamespace(id="X", raised=None, needs="offline")
+        saved = (C.priority.rank, C.reconcile.guard, C._claimable, C.reconcile.assess)
+        try:
+            C.priority.rank = lambda *a: []
+            C.reconcile.guard = lambda offers, idx: (offers, [])
+            C._claimable = lambda *a: [it]
+            C.reconcile.assess = lambda c, idx: types.SimpleNamespace(kind="partial", item=c)
+            ch = C._choose(None, "BENCH", types.SimpleNamespace(target=None), {"now": 0}, {})
+        finally:
+            C.priority.rank, C.reconcile.guard, C._claimable, C.reconcile.assess = saved
     assert ch["kind"] == "offer" and ch["offer"].kind == "partial", ch
     assert ch["also"] == [], "the item on offer is not also waiting: %s" % ch
 
@@ -1064,16 +1074,17 @@ def t_render_is_delegated_never_reimplemented():
     assert callable(getattr(mod, "main", None)) or callable(getattr(mod, "render", None)), (
         "render.py exists but exposes no entry point this CLI can call")
     import types
-    calls, saved = [], cli._render_module
-    try:        # the delegate itself, on stubs: the real renderer writes real derived views
-        cli._render_module = lambda: types.SimpleNamespace(main=lambda argv: calls.append(argv) or 3)
-        rc = cli._delegate("render")(types.SimpleNamespace(cmd="render", rest=["--x"]), "BUILD")
-        assert rc == 3 and calls == [["render", "--x"]], "main was not handed the verb: %r %r" % (rc, calls)
-        cli._render_module = lambda: types.SimpleNamespace(reindex=lambda: calls.append("reindex") or 0)
-        cli._delegate("reindex")(types.SimpleNamespace(cmd="reindex"), "BUILD")
-        assert calls[-1] == "reindex", "the named function was not called: %r" % calls
-    finally:
-        cli._render_module = saved
+    with _inproc_lock:
+        calls, saved = [], cli._render_module
+        try:        # the delegate itself, on stubs: the real renderer writes real derived views
+            cli._render_module = lambda: types.SimpleNamespace(main=lambda argv: calls.append(argv) or 3)
+            rc = cli._delegate("render")(types.SimpleNamespace(cmd="render", rest=["--x"]), "BUILD")
+            assert rc == 3 and calls == [["render", "--x"]], "main was not handed the verb: %r %r" % (rc, calls)
+            cli._render_module = lambda: types.SimpleNamespace(reindex=lambda: calls.append("reindex") or 0)
+            cli._delegate("reindex")(types.SimpleNamespace(cmd="reindex"), "BUILD")
+            assert calls[-1] == "reindex", "the named function was not called: %r" % calls
+        finally:
+            cli._render_module = saved
     # CLI data writes go through model.append or the renderer. Only these two
     # calls may create lock files for the CLI's check-and-append fences.
     src = open(CLI, encoding="utf-8").read()
@@ -1143,35 +1154,23 @@ def _cli():
 
 def t_a_write_tells_the_renderer_every_root_it_may_touch():
     """The production views live under infrastructure/state, which live windows rewrite, so a before/after snapshot of
-    them would flake. Pin the arguments instead: a root left to render.py's default is the real queue or preview."""
-    import types
-    sys.path.insert(0, os.path.dirname(HERE))
-    from rimflow import cli
-    fake = types.ModuleType("rimflow.render")
-    seen = {}
-
-    def spy(**kw):
-        seen.update(kw)
-        return {}
-    fake.render = spy
-    keep_mod, keep_ev = sys.modules.get("rimflow.render"), cli.model.EVENTS
-    sys.modules["rimflow.render"] = fake
-    pkg = sys.modules.get("rimflow")
-    had_attr, keep_attr = hasattr(pkg, "render"), getattr(pkg, "render", None)
-    pkg.render = fake
-    cli.model.EVENTS = os.path.join(_tmp(), "events.jsonl")
-    try:
-        cli._rerender_queue_views()
-    finally:
-        cli.model.EVENTS = keep_ev
-        if keep_mod is not None:
-            sys.modules["rimflow.render"] = keep_mod
-        else:
-            del sys.modules["rimflow.render"]
-        if had_attr:
-            pkg.render = keep_attr
-        else:
-            del pkg.render
+    them would flake. Pin the arguments instead: a root left to render.py's default is the real queue or preview.
+    Runs in a subprocess so mutating `cli.model.EVENTS` / `sys.modules["rimflow.render"]` never races with concurrent
+    in-process cases like `t_the_real_ledger_was_never_touched`."""
+    fresh()
+    code = (
+        "import json, sys, types; sys.path.insert(0, %r); "
+        "from rimflow import cli; cli._bind_paths(); "
+        "fake = types.ModuleType('rimflow.render'); seen = {}; "
+        "fake.render = lambda **kw: (seen.update(kw) or {}); "
+        "sys.modules['rimflow.render'] = fake; sys.modules['rimflow'].render = fake; "
+        "cli._rerender_queue_views(); print(json.dumps(seen))"
+        % os.path.dirname(HERE)
+    )
+    r = subprocess.run([sys.executable, "-c", code], env=scratch_env(env("BUILD")), cwd=REPO,
+                       capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    seen = json.loads(r.stdout)
     root = os.path.realpath(_tmp()) + os.sep
     for k in ("queue_root", "out_dir"):
         assert (os.path.realpath(seen.get(k) or "") + os.sep).startswith(root), (
