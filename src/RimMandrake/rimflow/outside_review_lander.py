@@ -45,6 +45,8 @@ FETCH_RACE_WORDS = ("incorrect old value provided", "cannot lock ref")
 PUBLISH_RERUN_WORDS = "nothing was lost; re-run"   # publish's own words for a race it lost; its fix is one more run
 RACE_PAUSE_S = 2   # a pause, not a limit: lets the other writer finish its ref update before the one retry
 
+RECEIPTS = "infrastructure/state/outside_review_receipts"
+
 
 class CouldNotLook(Exception):
     pass
@@ -239,11 +241,19 @@ def plan(root, fetch=True, main="origin/main"):
     main_text = {p: blob(root, main, p) for p in sorted(paths)}
     cur = {p: t for p, t in main_text.items() if t is not None}
     landing = []
+    receipt_paths = set(git(root, "ls-tree", "-r", "--name-only", main, "--", RECEIPTS).splitlines())
     for b in read:
         row = {"branch": PREFIX + b["name"], "tip": b["tip"][:12], "paths": [p for _, p in b["paths"]]}
         out["branches"].append(row)
         foreign = [p for s, p in b["paths"] if not allowed(p) or s == "D"]
         if foreign:
+            receipt_path = "%s/%s.txt" % (RECEIPTS, b["tip"])
+            if receipt_path in receipt_paths:
+                receipt = git(root, "show", "%s:%s" % (main, receipt_path)).rstrip("\n")
+                disposition, _, name = receipt.partition(" ")
+                if disposition in ("landed", "refused") and name == row["branch"]:
+                    row["class"], row["why"] = disposition, "reader receipt on main for this tip"
+                    continue
             # its record lines decide; its flag goes with its change, which a reader may refuse (069A4DE447)
             src = RECORDS if RECORDS in b["files"] and new_lines(*b["files"][RECORDS])[0] else FLAGS
             recs = new_lines(*b["files"][src])[0] if src in b["files"] else []

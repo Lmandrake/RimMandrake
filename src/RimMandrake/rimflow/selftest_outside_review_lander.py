@@ -430,9 +430,36 @@ def t_a_lost_race_is_run_again():
         w.done()
 
 
+def t_a_reader_receipt_disposes_of_one_tip():
+    w = World()
+    try:
+        for disposition in ("landed", "refused"):
+            name = disposition + "-code"
+            ref = "refs/heads/outside-review/" + name
+            w.branch(name, {"src/x.py": "x = 2\n"})
+            tip = git(w.origin, "rev-parse", ref).strip()
+            path = "infrastructure/state/outside_review_receipts/" + tip + ".txt"
+            put(w.rev, path, disposition + " outside-review/another-branch\n")
+            git(w.rev, "add", "--", path)
+            git(w.rev, "commit", "-qm", "receipt for another branch")
+            git(w.rev, "push", "-q", "origin", "HEAD:main")
+
+            def kind():
+                rows = L.plan(w.land)["branches"]
+                return next(r["class"] for r in rows if r["branch"] == "outside-review/" + name)
+
+            check(kind() == "waits", "a wrong branch name does not decide this tip")
+            w.main_commit({path: disposition + " outside-review/" + name + "\n"}, "reader disposition")
+            check(kind() == disposition, "the exact tip and name read as " + disposition, kind())
+            w.branch(name, {"src/x.py": "x = 3\n"}, start=tip)
+            check(kind() == "waits", "the next tip waits for its own reader")
+    finally:
+        w.done()
+
+
 def main():
     for t in (t_records_only_branch_lands, t_a_landed_branch_is_skipped, t_the_log_never_loses_a_line,
-              t_polish_merges_or_waits, t_a_bad_record_waits, t_a_waiting_branch_is_named_once,
+              t_a_reader_receipt_disposes_of_one_tip, t_polish_merges_or_waits, t_a_bad_record_waits, t_a_waiting_branch_is_named_once,
               t_pause_and_off_stop_it, t_could_not_look_is_not_zero, t_a_landing_that_publish_missed_counts,
               t_a_behind_clone_levels_first, t_a_lost_race_is_run_again):
         print(t.__name__)

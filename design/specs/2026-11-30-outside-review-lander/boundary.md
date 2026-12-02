@@ -59,6 +59,10 @@ tests run the real program on real git, a local bare origin with real branches.
   waiting branch whose new record lines are all on main is `landed` too (a reader landed it or refused its change
   by hand); its flag line does not decide, because the flag goes with the change that a reader may refuse. A waiting
   branch with no record line is decided by its flag lines. A second beat on the same origin publishes nothing.
+- **a-reader-receipt-disposes-of-one-tip.** After a manual landing or refusal, a reader can commit
+  `infrastructure/state/outside_review_receipts/<full tip>.txt` on main. Its single line is
+  `landed outside-review/<name>` or `refused outside-review/<name>`. The plan reports that disposition for that
+  exact name and tip. A later tip or a receipt naming another branch still needs its own reading.
 - **the-log-never-loses-a-line.** No beat removes a line of main's log. The newest branch's log is taken only when
   main's log lines are a subsequence of it; else each entry that a landing branch appended and main's log lacks is
   appended, once. A branch that rewrote its log gives no entry, and the reading names it. A log that differs only in
