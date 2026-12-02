@@ -124,6 +124,7 @@ def check_carbon(rels):
     if len(own) < 4 or not all(own.values()) or len(set(own.values())) != len(own):
         print("PACKS  each carbonite pack owes its own icon; texPath per pack: %s" % own)
         ok = False
+    fleck_art = {}
     for d in root.findall("FleckDef"):
         t = (d.findtext("graphicData/texPath") or "").strip()
         fleck_art[d.findtext("defName")] = bool(t) and served(t, rels)
@@ -164,6 +165,9 @@ def main(argv):
             ok = check_motes(rels)
     except (RuntimeError, OSError) as e:
         print("COULD NOT LOOK: %s" % e)
+        return 2
+    except Exception as e:  # a bug of this check is never "not met"
+        print("COULD NOT LOOK: the check itself failed: %r" % e)
         return 2
     return 0 if ok else 1
 
