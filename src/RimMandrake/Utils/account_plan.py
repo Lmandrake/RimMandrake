@@ -1445,6 +1445,16 @@ def _rescue_cooldown_left(plan, f, env, target):
     return RESCUE_COOLDOWN_S - age
 
 
+def _calendar_step_expires_under(plan, a, rl, env, left, horizon_s=3600) -> bool:
+    """True when `a`'s active step has a calendar `ends` inside `horizon_s` and its fallback puts `left` at/under line."""
+    s = next((x for x in plan["steps"] if x["name"] == rl["step"]), None)
+    end = stamp(s.get("ends")) if s else None
+    if end is None or end > env.now + horizon_s:
+        return False
+    nxt_rl = rule_of(plan, a, Env(end, env.left, env.reset, entry=env.entry_left))
+    return nxt_rl is None or left <= nxt_rl["line"]
+
+
 def decide(plan, f, polled=True) -> dict:
     """-> the decision, in the words of the actuator (do: passive|skip|poll|normal|soft|switch|hold|stop|stopped|
     start; to, account, line, pct_left, warn_line, under, key, why) plus next, pending, week (the counts)."""
@@ -1610,6 +1620,8 @@ def decide(plan, f, polled=True) -> dict:
         if under and polled:            # an account confirmed by a fresh reading beats a stop on one that is not
             can = [a for a in can if take(a)[1]] or can
         req_can = can
+        if len(can) > 1:                # F5: skip a calendar-expiring temp line when a non-expiring account exists
+            can = [a for a in can if not _calendar_step_expires_under(plan, a, rules[a], env, rd[a]["left"])] or can
         if len(can) > 1 and rate:       # F4: skip a <1 h thin target for automatic pick when a healthier account exists
             can = [a for a in can if rd[a]["left"] - rules[a]["line"] > rate] or can
         ch = choices(plan, f, can, stay=False) if len(can) > 1 else {}
