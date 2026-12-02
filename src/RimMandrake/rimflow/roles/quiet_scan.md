@@ -52,8 +52,7 @@ false answer. Do not write a page.
      `python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path>`, then
      `./publish -m "quiet scan: <path> read clean" infrastructure/state/code_review/$AGENT_SEAT.jsonl`, then
      `python3 src/RimMandrake/rimflow/quiet_scan.py end <path> --outcome clean`.
-     When the fresh reader read it last, `quiet_scan.py end` reads the sealed record directly. This also applies
-     after a test gap repair.
+     When the fresh reader read it last, `quiet_scan.py end` reads the sealed record directly. The sealed record also covers a test gap repair.
    - The fresh reader fixed a Problem and published the flag: `quiet_scan.py end <path> --outcome flagged`.
    - Anything else: `quiet_scan.py end <path> --outcome noted --reason "<why>"`.
 

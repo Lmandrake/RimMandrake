@@ -124,7 +124,7 @@ reads it first. Your read saves that run. Each ticket names new files, the run t
   ID>`.
 - The brief that the program prints is written for a Claude run. Four of its steps are not yours: do not run its
   `independent` command (you are not Claude or Codex, so you are never the writer); do not file a fresh reader, block
-  the item or write a note (you run no `cli.py`). This is the fresh read of the fix. Flag a significant repair
+  the item or write a note (you run no `cli.py`). The outside review completes the ticket's read. Flag a significant repair
   and stop. A timer closes the ticket when `holds` reads 0 on main.
 - Stop: when each file of the ticket has its record or its flag. Read each file once. Read no diff, no note of the
   writing run and no earlier finding. There is no second read.
