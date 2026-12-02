@@ -29,6 +29,11 @@ side view would have after its height is made right. The acceptable spread is no
 every vanilla Core/DLC animal's facings (ludeon.* textures from the AssetBundle extract), and the band per ratio is
 vanilla's observed envelope (min..max) for the body plan, widened by a margin (plan_stats; swimming poses excluded: not
 a standing silhouette). A hand-drawn _west is compared with east (it should match).
+South and north show the SAME body width (front and back of one body). So when both heights pass and S and N are drawn
+from the same view, the N:S width is held to vanilla's whole N:S width envelope (no vanilla animal falls outside it),
+and the narrower view is flagged: it is the one that shrinks the creature on turning (RM_Brathek north, 2026-12-02:
+N:S width 0.74 with both heights in band read ok, and the owner saw it shrink). Its fix widens that view to the nearest
+edge of vanilla's 2.5..97.5 N:S width band; the height that results must stay in its own band, else REGENERATE.
 
 THE FIX RULE. When south AND north are both too small, east is the odd one out and east is shrunk instead. Otherwise
 a flagged facing is RESCALED about its ground-contact point (bottom-centre of its silhouette), canvas
@@ -407,6 +412,15 @@ def judge(m: dict, cal: dict, view: str = "topdown", plan: str | None = None) ->
             f = "north" if r["ns"] > 1 else "south"   # the taller view is the odd drawing (both heights are in band)
             flags.append({"facing": f, "key": "ns", "value": round(r["ns"], 3), "band": q["ns"]["band"],
                           "excess": round(ex, 3)})
+    if "nsw" in r and not flags and views.get("south") == views.get("north"):
+        # front and back views of one body show the same width; a back view narrower than vanilla's narrowest shrinks
+        # the creature when it turns away though both heights sit in band (RM_Brathek north 2026-12-02: N:S width
+        # 0.74). The band is vanilla's whole envelope, so no vanilla animal flags on it.
+        env = [q["nsw"]["min"], q["nsw"]["max"]]
+        ex = _excess(r["nsw"], env)
+        if ex > 0:
+            f = "north" if r["nsw"] < 1 else "south"   # the narrower view is the one that shrinks on turning
+            flags.append({"facing": f, "key": "nsw", "value": round(r["nsw"], 3), "band": env, "excess": round(ex, 3)})
     if "h_west" in r:
         ex = _excess(r["h_west"], WEST_BAND)
         if ex > 0:
@@ -417,6 +431,10 @@ def judge(m: dict, cal: dict, view: str = "topdown", plan: str | None = None) ->
         f = fl["facing"]
         if f == "west":
             plan[f] = (1.0, 1.0 / r["h_west"])
+        elif fl["key"] == "nsw":            # widen the narrower view to the nearest edge of vanilla's 2.5..97.5 band
+            v = r["nsw"]
+            tgt = q["nsw"]["p02.5"] if v < 1 else q["nsw"]["p97.5"]
+            plan[f] = (tgt, tgt / v if f == "north" else v / tgt)
         else:
             v = r[f"d_{f}"]
             tgt = min(max(v, q[f"d_{f}"]["p25"]), q[f"d_{f}"]["p75"])
@@ -464,6 +482,11 @@ def judge(m: dict, cal: dict, view: str = "topdown", plan: str | None = None) ->
             if not (nb[0] <= ns_after <= nb[1]):
                 why.append(f"N:S height after rescale {ns_after:.2f} outside vanilla {nb[0]:.2f}-{nb[1]:.2f} "
                            "(one view is a different drawing, e.g. top-down, not a scale error)")
+        if fl["key"] == "nsw":                 # widening also raises the view's height: it must stay in its own band
+            d_after, db = r[f"d_{f}"] * s, q[f"d_{f}"]["band"]
+            if not (db[0] <= d_after <= db[1]):
+                why.append(f"height/model after widening {d_after:.2f} outside vanilla {db[0]:.2f}-{db[1]:.2f} "
+                           "(the narrow view is a different drawing, not a scale error)")
         fit = m[f]
         if s > 1 and (fit["h"] * s > 1 or fit["w"] * s > 1):
             why.append("rescaled silhouette would leave the canvas")

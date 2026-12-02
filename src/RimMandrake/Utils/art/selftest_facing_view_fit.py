@@ -84,9 +84,10 @@ def main() -> int:
         check(L.measure_file(out["north"])["h"] >= L.MIN_SHRINK * L.measure_file(n)["h"] - 0.01,
               "unclassified long low body: never shrunk past MIN_SHRINK", rep)
 
-        # 2. a uniform 1.5x oversize on a quadruped: the lint calls it pure scale -> its rescale factor
+        # 2. a uniform 1.5x oversize on a quadruped (the south's width and height both x1.5): the lint calls it pure
+        # scale -> its rescale factor. A 90-wide north was only taller, and its fit left it 29% narrower than the south.
         e = save("q_e", body(160, 60))
-        n = save("q_n", body(90, 90))
+        n = save("q_n", body(135, 90))
         s = save("q_s", body(90, 61))
         out, rep = V.fit_new_views({"east": e, "south": s, "north": n}, ["north"], t / "quad", plan="quadruped")
         j = L.judge({f: L.measure_file(p) for f, p in (("east", e), ("south", s), ("north", n))}, L.load_cal(),

@@ -297,6 +297,49 @@ def main() -> int:
                   "ground rows: an annotated north whose body is too tall stays flagged (planted fault)", t7["flags"])
         finally:
             F.GROUND = real_g
+
+    # N:S WIDTH: a back view drawn much narrower than the front shrinks the creature when it turns away, even when both
+    # heights sit in band (RM_Brathek north, 2026-12-02: N:S width 0.74, heights ok, the lint read ok; the owner saw it)
+    nsw_lo, nsw_hi = cal["quantiles"]["nsw"]["min"], cal["quantiles"]["nsw"]["max"]
+    east_b = F.silhouette(legged(170, 60))
+    wide = {"east": east_b, "south": F.silhouette(legged(100, 62)), "north": F.silhouette(legged(100, 62))}
+    check(not F.judge(wide, cal, "elevation", "quadruped")["flags"], "N:S width: equal widths pass")
+    narrow = dict(wide, north=F.silhouette(legged(round(100 * (nsw_lo - 0.08)), 62)))
+    jn = F.judge(narrow, cal, "elevation", "quadruped")
+    check([(x["facing"], x["key"]) for x in jn["flags"]] == [("north", "nsw")],
+          "N:S width: a north narrower than vanilla's narrowest is flagged on the north", jn["flags"])
+    fx = jn["fixes"].get("north", {})
+    check(fx.get("action") == "regenerate" and "height" in fx.get("why", ""),
+          "N:S width: a narrow north of full height is a different drawing (widening would make it too tall)", fx)
+    k = nsw_lo - 0.08                      # the whole north drawn smaller (the Brathek case): a pure scale problem
+    small_n = dict(wide, north=F.silhouette(legged(round(100 * k), round(62 * k))))
+    fs = F.judge(small_n, cal, "elevation", "quadruped")["fixes"].get("north", {})
+    check(fs.get("action") == "rescale" and fs.get("scale", 0) > 1, "N:S width: a uniformly small north is enlarged", fs)
+    broad = dict(wide, north=F.silhouette(legged(round(100 * (nsw_hi + 0.08)), 62)))
+    jb = F.judge(broad, cal, "elevation", "quadruped")
+    check([(x["facing"], x["key"]) for x in jb["flags"]] == [("south", "nsw")],
+          "N:S width: a north wider than vanilla's widest flags the narrower south", jb["flags"])
+    jm = F.judge(dict(narrow, south=dict(narrow["south"], feet=1)), cal, "elevation", "quadruped")   # south: top-down
+    check(jm["views"]["south"] != jm["views"]["north"] and not any(x["key"] == "nsw" for x in jm["flags"]),
+          "N:S width: not compared when S and N are drawn from different views", jm)
+    # real art: the Brathek north before the 2026-12-02 enlargement flags, the installed one passes
+    import subprocess
+    import tempfile
+    repo = HERE.parents[3]
+    rel = "src/RimMandrake/FeverWood/Textures/Things/Pawn/Animal/RM_Brathek/RM_Brathek_"
+    old = subprocess.run(["git", "-C", str(repo), "show", f"e9c3de072be:{rel}north.png"], capture_output=True, timeout=120)
+    if old.returncode == 0 and (repo / f"{rel}east.png").is_file() and (repo / f"{rel}east.png").stat().st_size > 0:
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "RM_Brathek_north.png"
+            p.write_bytes(old.stdout)
+            files = {f: str(repo / f"{rel}{f}.png") for f in ("east", "south")}
+            t_old = F.truth(dict(files, north=str(p)), "elevation", "serpent")
+            t_new = F.truth(dict(files, north=str(repo / f"{rel}north.png")), "elevation", "serpent")
+        check(any(x["key"] == "nsw" and x["facing"] == "north" for x in t_old["flags"]),
+              "SANITY: the Brathek north before its enlargement (N:S width 0.74) flags", t_old)
+        check(t_new["verdict"] == "ok", "SANITY: the enlarged Brathek north passes", t_new)
+    else:
+        print("SKIP Brathek probe: git object or media not in this clone (slim clone; not a pass)")
     print(f"\n{'FAIL' if FAILS else 'OK'}: {len(FAILS)} failure(s)")
     return 1 if FAILS else 0
 
