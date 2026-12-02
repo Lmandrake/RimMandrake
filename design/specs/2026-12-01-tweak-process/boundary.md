@@ -12,13 +12,14 @@ Offline simulation is yes. Temporary git repositories and a fake remote cover re
 - **live_delta_does_not_reopen_walk.** Related or unreadable live rows cause a refusal. Unrelated rows keep their proof.
 - **offline_delta_keeps_certificate.** Only applicable offline commands run. An exact green fingerprint is available to the certificate without replacing old rows.
 - **version_and_exam_bytes_stand.** A Tweak is rejected if it edits pins, bars, tests, rounds, scope answers or version state. A pass tag stays where it is.
+- **polish_entries_leave_with_tweak.** An eligible Tweak can remove list entries from its mod's `version/polish.md` in the same landing. Additions, other text changes and polish-list-only changes are refused.
 - **significant_repair_gets_one_fresh_read.** The first reader receives the candidate delta and applicable promises.
   After a red and green run on a repair, the independent reader receives the fixed files, applicable promises and
   tests as a snapshot. It forks the prepared Tweak reader or uses a tool-free start if the CLI cannot fork.
   The program seals the decision before using it. A second finding stops the route with a flag.
 - **one_receipt_without_a_ticket.** One receipt lands with the edit. Retries cannot duplicate it. A gathered look is a status offer with no effect on station or exit state.
 - **holds_and_parallel_writers_fence_publish.** Held and OFF mods and live holders refuse. Source or evidence drift refuses even after a clean replay.
-- **scoped_door_lands_only_tweak_and_receipt.** The scoped door uses a temporary Git index and the shared push lock, hooks and same-mod fence. It takes no whole-tree slot, builds no full kept tree and runs no pipeline checks. A red scoped check stops the push.
+- **scoped_door_lands_only_tweak_and_receipt.** The scoped door uses a temporary Git index and the shared push lock, hooks and same-mod fence. It takes no whole-tree slot, builds no full kept tree and runs no pipeline checks. A red scoped check stops the push. A subject starting with `polish:` keeps that prefix.
 - **scoped_checks_follow_inputs.** Changed XML parses, ratchet C# runs the static-state check, named settings C# runs the settings check, a changed namespace line runs the launch-gate check, and changed texture PNGs run both texture checks. Checks run sequentially on committed candidate inputs.
 - **pipeline_paths_use_ordinary_publish.** A path named by a pipeline file or an any-change input is refused with its path and the ordinary publish command. A new mod-local standalone check stays outside those patterns.
 - **deploy_reads_the_landed_change.** An optional deploy plans and then applies from the landed SHA to the named game's Mods folder. A plan that reports files to copy proceeds to apply. An

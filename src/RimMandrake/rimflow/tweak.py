@@ -164,6 +164,17 @@ def added_check(path, source):
     full(f"{path} needs a literal READS list naming the files its offline check reads")
 
 
+def removes_polish_entries(old, new):
+    remaining = iter(new.splitlines(keepends=True))
+    next_line = next(remaining, None)
+    for line in old.splitlines(keepends=True):
+        if line == next_line:
+            next_line = next(remaining, None)
+        elif not line.startswith(b"- "):
+            return False
+    return next_line is None
+
+
 def path_kind(root, mod, base, candidate, path):
     old, new = (blob(root, commit, path) for commit in (base, candidate))
     mode = git(root, "ls-tree", candidate, "--", path).split(b" ", 1)[0]
@@ -174,6 +185,10 @@ def path_kind(root, mod, base, candidate, path):
     if standalone(mod, path) and old is None:
         added_check(path, new)
         return "test"
+    if path == concept(mod) + "/version/polish.md":
+        if old is not None and removes_polish_entries(old, new):
+            return "polish"
+        raise Refused(f"{path} can only remove list entries in a Tweak. Restore the other text and rerun")
     if path.startswith(concept(mod) + "/"):
         if path.endswith("/locked_bars.json") and old:
             # Identify the neighbouring route from the actual locked bar IDs.
@@ -250,6 +265,8 @@ def plan(root, mod, base, candidate):
     if not paths:
         raise Refused("No changed bytes. Edit the mod and name the edited paths")
     kinds = {p: path_kind(root, mod, base, candidate, p) for p in paths}
+    if set(kinds.values()) == {"polish"}:
+        raise Refused(f"{paths[0]} needs an eligible Tweak alongside it. Include the change or use ./publish for list cleanup")
     if list(kinds.values()).count("test") > 1:
         full("The patch adds several independent checks")
     if ("derived" in kinds.values()) != ("csharp" in kinds.values()):
@@ -769,7 +786,8 @@ def land(root, work, draft, row, message):
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(receipt)
     paths = [*draft.paths, recpath]
-    tip = candidate_commit(work, draft.base, paths, work / ".git", f"tweak: {message}")
+    subject = message if message.startswith("polish:") else f"tweak: {message}"
+    tip = candidate_commit(work, draft.base, paths, work / ".git", subject)
     # This checkout belongs to the Tweak alone. The temporary index supplied
     # the commit, so updating the branch and index leaves the reviewed files in place.
     git(work, "reset", "-q", "--mixed", tip)

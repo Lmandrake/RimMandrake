@@ -19,6 +19,7 @@ TEST = f"{SOURCE}/selftest_rate.py"
 TABLE = f"{CONCEPT}/version/test_table.json"
 STAGE = f"{CONCEPT}/version/stage_record.json"
 VERSION = f"{CONCEPT}/version/VERSION.json"
+POLISH = f"{CONCEPT}/version/polish.md"
 EXAM = f"{CONCEPT}/exam.json"
 HOLD = "src/RimMandrake/rimflow/mod_owner_hold.json"
 
@@ -54,12 +55,13 @@ def fixture(*, live_paths=None):
             TEST: "assert True\n",
             TABLE: {"bars": [], "tests": tests},
             VERSION: {"state": "locked", "version": "0.2.0", "scope_answer": "OWNER:1"},
+            POLISH: "# Polish list\n\n- Check the rate\n- Keep this entry\n",
             STAGE: {"stage": "passed", "moves": [{"to": "passed"}]},
             EXAM: {"state": "signed"},
             HOLD: {"holds": []},
         }.items():
             put(root, path, data)
-        base = commit(root, "fixture", DEF, TEST, TABLE, VERSION, STAGE, EXAM, HOLD)
+        base = commit(root, "fixture", DEF, TEST, TABLE, VERSION, STAGE, POLISH, EXAM, HOLD)
         git(root, "tag", "mod/Example/v0.2.0", base)
         yield root, base
 
@@ -122,6 +124,22 @@ def t_version_and_exam_bytes_stand():
         T.plan(root, MOD, base, new)
         assert git(root, "diff", base, new, "--", VERSION, STAGE, EXAM, TABLE) == ""
         assert git(root, "rev-parse", "mod/Example/v0.2.0") == base
+
+
+def t_polish_entries_leave_with_tweak():
+    with fixture() as (root, base):
+        check = f"{CONCEPT}/checks/selftest_rate.py"
+        put(root, check, f"READS = ({DEF!r},)\n")
+        kept = "# Polish list\n\n- Keep this entry\n"
+        put(root, POLISH, kept)
+        removed = commit(root, "remove the completed polish line", POLISH)
+        admissible = commit(root, "add the check", check)
+        assert set(T.plan(root, MOD, base, admissible).checks) == {check}
+        refuses(lambda: T.plan(root, MOD, base, removed), POLISH)
+        for content in (kept + "- New entry\n", kept.replace("# Polish list", "# Other heading"), ""):
+            put(root, POLISH, content)
+            edited = commit(root, "change more than polish entries", POLISH)
+            refuses(lambda: T.plan(root, MOD, base, edited), POLISH)
 
 
 def t_significant_repair_gets_one_fresh_read():
@@ -260,7 +278,9 @@ def t_scoped_door_lands_only_tweak_and_receipt():
         hook = root / ".git/hooks/pre-push"
         hook.write_text('#!/bin/sh\necho called >> .git/push-proof\n')
         hook.chmod(0o755)
-        new = tune(root)
+        tune(root)
+        put(root, POLISH, "# Polish list\n\n- Keep this entry\n")
+        new = commit(root, "remove the completed polish line", POLISH)
         draft = T.plan(root, MOD, base, new)
         row = {"id": "test"}
         with patch.object(T.P, "door_checks", side_effect=AssertionError("ordinary door")), \
@@ -272,9 +292,10 @@ def t_scoped_door_lands_only_tweak_and_receipt():
                 refuses(lambda: T.land(root, root, draft, row, "Fixture"), "planted XML failure")
             assert git(root, "rev-parse", "origin/main") == base
             with patch.object(T, "scoped_checks"):
-                sha = T.land(root, root, draft, row, "Fixture")
+                sha = T.land(root, root, draft, row, "polish: tune the rate")
             assert git(remote, "rev-parse", "refs/heads/main") == sha
-            assert sorted(T.changes(root, base, sha)) == sorted([DEF, T.receipt_path(MOD, "test")])
+            assert sorted(T.changes(root, base, sha)) == sorted([DEF, POLISH, T.receipt_path(MOD, "test")])
+            assert git(root, "log", "-1", "--format=%s", sha) == "polish: tune the rate"
             assert (root / ".git/push-proof").read_text() == "called\n"
 
 
@@ -391,6 +412,7 @@ def main():
         t_live_delta_does_not_reopen_walk,
         t_offline_delta_keeps_certificate,
         t_version_and_exam_bytes_stand,
+        t_polish_entries_leave_with_tweak,
         t_significant_repair_gets_one_fresh_read,
         t_one_receipt_without_a_ticket,
         t_holds_and_parallel_writers_fence_publish,
