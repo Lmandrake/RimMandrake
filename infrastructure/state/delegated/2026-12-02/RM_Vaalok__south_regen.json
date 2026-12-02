@@ -1,0 +1,58 @@
+{
+  "judge_model": "claude-opus (rm-judge, fresh, did not make the art)",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_Vaalok__south_regen",
+  "rounds": [
+    {
+      "judge": "first judge",
+      "picture": "generated candidate (not installed)",
+      "verdict": "FAIL",
+      "judge_verdict": {
+        "verdict": "FAIL",
+        "flaws": [
+          "Wrong anatomy that disagrees with the kept facings (brief C2: 'Facings agree on size, proportions and palette'; packet question: 'same vaalok as east and north ... no wrong anatomy'). SEEN: a pale finger-like appendage (about 17x33 px of 512, x 247-265, y 363-395) hangs below the belly between the front legs. It reads as genitals. The kept east (side) view shows nothing below the belly line, and the kept north (back) view's tail ends above the belly line, so the appendage cannot be the tail. Evidence: judge_out/south_legs_crop.png, judge_out/north_tail_east_belly.png. REFUSED AND FIXED in judge_out only: RM_Vaalok_south_FIXED_no_belly_appendage.png (appendage columns x 246-266, rows 355-399 interpolated from the clean columns either side; belly edge continuous; evidence judge_out/south_fixed_legs_crop.png). A new blind judge must validate the fixed file before install. Everything else passes: the same head with the drooping lip and folds, the rust hump, the grey-violet cracked hide and the toed feet as east/north; the feet stand on the same ground line as east (y=457) and the height matches north (425 vs 426 px); real alpha, no crop, no halo; two eyes on a front-facing head (C1)."
+        ],
+        "polish": [
+          "All three facings have a thin dark contour line. It matches the kept east/north (B3 sibling match), so it is not refused.",
+          "At 64 px the hump and face still read. The front view is a little narrower than the back view's haunches; that is acceptable perspective."
+        ]
+      },
+      "repair": "the first judge removed the belly appendage in a copy (sha256 25d95e7f2eba...)"
+    },
+    {
+      "judge": "second, fresh judge (saw only the repaired candidate and the kept east/north)",
+      "verdict": "PASS",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "flaws": [],
+        "polish": [
+          "Silhouette height: south 426 px and kept north 426 px, but kept east 392 px (south's hump crest at y=32 against east's y=66). South matches the kept north exactly. About 9% is within C2 tolerance, and front and back views showing the hump crest higher is a normal camera effect. Polish only.",
+          "Ground line: south's feet end at y=457, the same as kept east (457). Kept north ends at y=468, 11 px lower. That offset is in the kept picture, not in the candidate.",
+          "Body alpha is 252-253 rather than 255 over most of the creature (median 253). The kept east and north are the same, so the candidate matches its siblings. A re-export at 255 for all three facings would be a polish pass.",
+          "A thin dark rim line runs round the silhouette. It is the same weight as the thin line on the kept east and north, so it matches the siblings (B3). It is not a heavy keyline under B1a.",
+          "South is 315 px wide against kept north's 293 px (+7.5%). The shoulders and head are wider than the rump view, so this reads as the same body."
+        ],
+        "evidence": {
+          "composites": [
+            "/mnt/d/ClaudeWork/scratch/wb_stillsand_art/judge2_out/trio_grey.png",
+            "/mnt/d/ClaudeWork/scratch/wb_stillsand_art/judge2_out/trio_128_x3.png",
+            "/mnt/d/ClaudeWork/scratch/wb_stillsand_art/judge2_out/trio_64_x3.png",
+            "/mnt/d/ClaudeWork/scratch/wb_stillsand_art/judge2_out/south_2x.png",
+            "/mnt/d/ClaudeWork/scratch/wb_stillsand_art/judge2_out/south_zoom.png",
+            "/mnt/d/ClaudeWork/scratch/wb_stillsand_art/judge2_out/south_halo3.png"
+          ],
+          "checks": "512x512 RGBA. Opaque bbox x99-413, y32-457, touching no canvas edge (no cropping). No transparent holes inside the silhouette, no lone specks, and no halo over magenta, black or white. The gap between the legs is alpha 0. Front view as a ground camera sees it (C1): face, eyes and pendulous wrinkled snout to camera; the rust-red dorsal hump rises behind the head as on east and north; front feet have three dark nails and the hind legs and feet show between them, matching east; same mauve-grey wrinkled hide, cracked texture, tan underside, palette and painterly rendering as east and north. No retouch seams, doubled parts or smears at 2-3x zoom on face, hump or feet. At 64 and 128 px it reads as the same creature as east and north, clearly apart from mid-grey (B2)."
+        }
+      }
+    }
+  ],
+  "verdicts": [
+    {
+      "picture_sha256": "25d95e7f2eba37dfa42897905885fd54358cb32beec8c597c318ea77ce8658ba",
+      "facing": "south",
+      "verdict": "KEEP"
+    }
+  ],
+  "item": "VAALOK_SOUTH_FIX_WEARS_AURROKS_FACE",
+  "bundle": "WB-art-mod-Stillsand-20261202-204652"
+}

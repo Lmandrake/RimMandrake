@@ -1,0 +1,22 @@
+{
+  "judge_model": "claude-opus (rm-judge, fresh, did not make the art)",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_RawMurrowbulb__icon",
+  "verdicts": [
+    {
+      "picture_sha256": "7617c6d6002f77856e0d30d8d7e1400641e5228e6fbaa8212f722ed1dc9603d8",
+      "facing": "single",
+      "verdict": "KEEP",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "flaws": [],
+        "polish": [
+          "The bulbs have the garlic-bulb shape that the owner-kept plant also has. A greyer, ashier violet would push them further from garlic; this is optional.",
+          "At 64 px the five bulbs merge into one violet-cream cluster. They are still legible as bulbs, and clearly not a potato."
+        ]
+      }
+    }
+  ],
+  "item": "MURROWBULB_ICON_REDRAW_STILL_A_POTATO",
+  "bundle": "WB-art-mod-Stillsand-20261202-204652"
+}
