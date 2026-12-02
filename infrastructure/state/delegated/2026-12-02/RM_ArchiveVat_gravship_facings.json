@@ -1,0 +1,69 @@
+{
+  "item": "GRAVSHIP_FACING_GAPS_REDRAW_BORROWED_SIDES",
+  "subject": "RM_ArchiveVat",
+  "judge_model": "gpt-6.1-sol",
+  "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb821c1574704236d1c359ebe4d465d",
+  "kept_south": {
+    "path": "src/RimMandrake/GelatinousSlime/Textures/Things/Building/RM_ArchiveVat/RM_ArchiveVat_south.png",
+    "sha256": "a777a33bee4bbd8600601de03412f98f2b652ec82a4a375094f37b8c97549665"
+  },
+  "vanilla_controls": [
+    "Chemfuel tank"
+  ],
+  "reviews": [
+    {
+      "round": "full",
+      "review_call": "consult-20261202-002941-2541975-c42f1e",
+      "verdicts": [
+        {
+          "facing": "east",
+          "picture": "15615b7302d6f70b4c325f25d4552f0e7f88784f494a9bb1062b99c9d6ea8363",
+          "artpipe_job": "gravship_facings_RM_ArchiveVat_r1_east",
+          "verdict": "KEEP",
+          "notes": "Preserves the kept south's riveted cylindrical shell, segmented lid, central hatch, lower supports and weathered metal. The narrow glass edge on image right establishes the required front direction. The amber fixture reads as unlit hardware. Beside the vanilla human, height remains consistent with south; the Chemfuel tank control anchors the same 2×2 footprint and oblique building camera. The cylinder remains distinguishable at 32 px/cell. Intended mirrored-west use also passes.",
+          "passed": [
+            "B1",
+            "B1a",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "C2",
+            "C3",
+            "C4",
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "E4"
+          ]
+        },
+        {
+          "facing": "north",
+          "picture": "0d9dcd719b9e741065c757b2ba7b55dd97e2da2df68bf05cae93420c8f6a42e5",
+          "artpipe_job": "gravship_facings_RM_ArchiveVat_r1_north",
+          "verdict": "KEEP",
+          "notes": "Shows a closed metal rear consistent with the kept south's glass-fronted tank. Lid, hatch, shell bands, support columns and material identity persist without displaying the front viewport or controls. The vanilla human and same-footprint Chemfuel tank establish a consistent size class and grounded 2×2 placement. The elliptical lid maintains the oblique camera, and the rear silhouette remains readable at 32 px/cell.",
+          "passed": [
+            "B1",
+            "B1a",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "E4"
+          ]
+        }
+      ]
+    }
+  ],
+  "west": "The engine mirrors east. The judge approved this view."
+}

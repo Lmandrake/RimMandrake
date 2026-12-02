@@ -29,10 +29,7 @@
   {
    "group": "MULTI_GAP",
    "item": "GRAVSHIP_FACING_GAPS_REDRAW_BORROWED_SIDES",
-   "defs": [
-    "RM_ArchiveVat",
-    "RM_SlimeCompressor"
-   ]
+   "defs": []
   },
   {
    "group": "HOSE_REEL (first case, fixed)",

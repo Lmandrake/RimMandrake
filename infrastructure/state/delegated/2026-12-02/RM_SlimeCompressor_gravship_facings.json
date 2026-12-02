@@ -1,0 +1,175 @@
+{
+  "item": "GRAVSHIP_FACING_GAPS_REDRAW_BORROWED_SIDES",
+  "subject": "RM_SlimeCompressor",
+  "judge_model": "gpt-6.1-sol",
+  "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb821c1574704236d1c359ebe4d465d",
+  "kept_south": {
+    "path": "src/RimMandrake/GelatinousSlime/Textures/Things/Building/RM_SlimeCompressor/RM_SlimeCompressor_south.png",
+    "sha256": "4f85f598c8abf58de4a5d1ccc886fbf996833c21da79b68280f9f49039af9664"
+  },
+  "vanilla_controls": [
+    "Machining table",
+    "Electric smelter"
+  ],
+  "reviews": [
+    {
+      "round": "full",
+      "review_call": "consult-20261202-002941-2541975-c42f1e",
+      "verdicts": [
+        {
+          "facing": "east",
+          "picture": "dbaefa8b2005d5a876f4321ab0a020ecd8278299e99dd5d3f5cc56525209dbe8",
+          "artpipe_job": "gravship_facings_RM_SlimeCompressor_r1_east",
+          "verdict": "REDO",
+          "notes": "Retains south's screw, press plate, iron frame, green tall vessel, amber short vessel and pink organic fittings. The green vessel occupies the expected near end, with the front directed toward image right. Height remains comparable beside the vanilla human, and the longitudinal axis turns in the direction demonstrated by the vanilla Machining table east. However, the ground feet span approximately 1.43 cells across the required one-cell width; the Machining table and Electric smelter east controls occupy a one-cell strip. This excess occurs at the base, independently of the permitted height extension.",
+          "passed": [
+            "B1",
+            "B1a",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "C3",
+            "C6",
+            "D1",
+            "D2",
+            "D4",
+            "E4"
+          ],
+          "refusals": [
+            {
+              "clause": "D3",
+              "quote": "The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO.",
+              "observed": "The near ground feet extend from approximately x=131 through x=374 in the 512-pixel candidate. At drawSize 3×3, that 244-pixel span occupies 1.43 cells across the rotated footprint's one-cell width. The true-scale panel visibly confirms the base crossing that strip.",
+              "would_pass": "The ground feet and base rails fit within the rotated 1×3 footprint, while the screw and elevated structure retain their established height and convincing longitudinal projection.",
+              "smallest_fix": {
+                "what": "Redraw the side projection with narrower transverse spacing between the base rails and near feet: reduce their current approximately 244-pixel ground span to at most 171 pixels on this 512-pixel canvas. Reconnect the frame and fittings to that narrower base, preserving the front-right orientation and longitudinal length.",
+                "attainable": "yes",
+                "cost": "rerun"
+              },
+              "criterion_verdict": "sound",
+              "criterion_why": "A one-cell ground width is measurable and drawable. The square drawing quad permits elevated structure outside the ground footprint; it does not require oversized ground feet."
+            }
+          ]
+        },
+        {
+          "facing": "north",
+          "picture": "9b990c886e572fb607293e74c2a7eedea8996b3635a998908961c89a5c783d1c",
+          "artpipe_job": "gravship_facings_RM_SlimeCompressor_r1_north",
+          "verdict": "KEEP",
+          "notes": "Reads as the true rear: a closed rear plate replaces the visible south output opening, while the screw, paired uprights and press bed remain recognizable. South's green left vessel becomes right and its amber right vessel becomes left, preserving the asymmetric machine through rotation. Beside the vanilla human, overall scale agrees with south. The vanilla Machining table and Electric smelter north controls support the broad 3×1 rear orientation; the base remains within its strip. Green contents and dark iron retain clear shapes at 32 px/cell.",
+          "passed": [
+            "B1",
+            "B1a",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C6",
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "E4"
+          ]
+        },
+        {
+          "facing": "west",
+          "picture": "4882e6b6600aaf551ce4a933384d8c8094909aa5a90bd7ec0763544c9d54e8b6",
+          "artpipe_job": "gravship_facings_RM_SlimeCompressor_r1_west",
+          "verdict": "REDO",
+          "notes": "Correctly supplies a separately drawn opposite end: south's amber vessel is near, the tall green vessel is far, and the output projects toward image left. Screw, iron frame, glass contents and organic fittings preserve the kept machine's identity and comparable height beside the vanilla human. The vanilla Machining table east control establishes the corresponding turned ground axis, but this west base spans approximately 1.38 cells across its one-cell width. The Electric smelter's turned base also demonstrates the narrower ground strip.",
+          "passed": [
+            "B1",
+            "B1a",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "C3",
+            "C6",
+            "D1",
+            "D2",
+            "D4",
+            "E4"
+          ],
+          "refusals": [
+            {
+              "clause": "D3",
+              "quote": "The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO.",
+              "observed": "The near ground feet extend from approximately x=139 through x=373 in the 512-pixel candidate. At drawSize 3×3, that 235-pixel span occupies 1.38 cells across the rotated footprint's one-cell width. This is ground-level overwidth, not height extending into the drawing quad.",
+              "would_pass": "The ground feet and rails occupy the rotated 1×3 footprint while retaining the distinct west fittings, front-left orientation and established machine height.",
+              "smallest_fix": {
+                "what": "Redraw the transverse base spacing so the near feet span at most 171 pixels on this 512-pixel canvas, instead of approximately 235. Adjust their connecting rails and upright attachments to meet the narrower base, retaining the amber near vessel, green far vessel and left-facing output.",
+                "attainable": "yes",
+                "cost": "rerun"
+              },
+              "criterion_verdict": "sound",
+              "criterion_why": "The required ground width follows directly from the rotated footprint and can be achieved without removing the asymmetric fittings or reducing the machine's height."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": "repair only",
+      "review_call": "consult-20261202-003921-2604989-92af8a",
+      "verdicts": [
+        {
+          "facing": "east",
+          "picture": "d9aa0bf4f6cd0f48bcdb9c1655360a6aa60b682c1ea7b6657852e1c6bd95d551",
+          "artpipe_job": "gravship_facings_RM_SlimeCompressor_r2_east",
+          "verdict": "KEEP",
+          "notes": "D3 repair passes: the visible ground feet now span approximately 161 pixels on the 512-pixel canvas, about 0.94 cells at drawSize 3×3, within the rotated one-cell width. The rails and uprights connect convincingly to the narrower base. Kept south's screw, press plate, iron frame, tall green vessel, short amber vessel and pink organic fittings remain recognizable, with the green vessel near and front directed image right. Height remains comparable beside the vanilla human. The longitudinal ground axis agrees with the vanilla Machining table east; the base occupies the narrow strip demonstrated by the Electric smelter east. No blocking regression from the repair is visible.",
+          "passed": [
+            "B1",
+            "B1a",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "C2",
+            "C3",
+            "C6",
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "E4"
+          ],
+          "rendered_sha256": "68d07fdc85fe7dd6bf471f600c36037ed7357242f3841868ed719ef40d688d74",
+          "finish": "Conformed the base width before the repair review. Preserved the square canvas and screw height."
+        },
+        {
+          "facing": "west",
+          "picture": "61ad6629c44d1fedcacbfbaf6c57c1ffc792841b8c3ef5cfd0dfa971d5f926d0",
+          "artpipe_job": "gravship_facings_RM_SlimeCompressor_r2_west",
+          "verdict": "KEEP",
+          "notes": "D3 repair passes: the visible ground feet now span approximately 162 pixels on the 512-pixel canvas, about 0.95 cells at drawSize 3×3, within the rotated one-cell width. The narrowed feet, rails and upright attachments form a coherent support frame. Kept south's screw, press plate, iron, glass and organic fittings retain their identity and comparable height beside the vanilla human. This separately drawn opposite end correctly places the amber vessel near, green vessel far and front toward image left. Its longitudinal projection follows the turned axis demonstrated by the vanilla Machining table east, while its ground width matches the one-cell strip demonstrated by the Electric smelter east. No blocking regression from the repair is visible.",
+          "passed": [
+            "B1",
+            "B1a",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "C2",
+            "C3",
+            "C6",
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "E4"
+          ],
+          "rendered_sha256": "5a2b2343751250a6aaafb2551bee4a4dc8e0481aa9dd41b3c5cc6251ecda25fd",
+          "finish": "Conformed the base width before the repair review. Preserved the square canvas and screw height."
+        }
+      ]
+    }
+  ]
+}
