@@ -28,14 +28,7 @@ src/RimMandrake/Utils/slot_allocator.py
 src/RimMandrake/rimflow/dispatcher_schedule.json
 src/RimMandrake/rimflow/dispatcher.py
 design/specs/2026-11-29-one-control-store/*
-# Gemini job on Archmagi for RIMMANDRAKE_BADGE_MOD_LEVELS_ON_MATURATION_NOW_EMOJI_LAPS (level badges on the page), since about 9:10 PM PST 2026-12-01
-src/RimMandrake/Utils/maturation_now.py
-src/RimMandrake/Utils/selftest_maturation_now.py
 # The owner's crystallize run from the Work Desktop holds CLAUDE.md, the lessons and the skills tonight.
-# The Gemini worker on the Work Desktop, by tickets that the Conductor marked at about 7:25 PM PST 2026-12-01
-# (RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX). This block binds every job but that worker.
-src/RimMandrake/rimflow/list_dispatch.py
-src/RimMandrake/rimflow/list_effect.py
 
 # Codex on SteveDesktop for RIMMANDRAKE_HARDEN_WORK_ROUTER_UNTIL_TRUSTED_FIRST_PRIORITY.
 src/RimMandrake/Utils/scratch_clone.py
