@@ -27,6 +27,9 @@ src/RimMandrake/rimflow/maturation.py
 src/RimMandrake/rimflow/maturation_autonomy.py
 src/RimMandrake/rimflow/maturation_hands.py
 src/RimMandrake/Utils/walk_stage.py
+# Gemini job on Archmagi for RIMMANDRAKE_BADGE_MOD_LEVELS_ON_MATURATION_NOW_EMOJI_LAPS (level badges on the page), since about 9:10 PM PST 2026-12-01
+src/RimMandrake/Utils/maturation_now.py
+src/RimMandrake/Utils/selftest_maturation_now.py
 # The slender pipeline plan (design/specs/2026-12-01-slender-pipeline/plan.md, "The workstreams") started these at 5:57 PM PST 2026-12-01:
 # Codex job gates_slim on SteveDesktop
 src/RimMandrake/rimflow/filing_gate.py
@@ -39,6 +42,3 @@ src/RimMandrake/rimflow/cli.py
 # (RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX). This block binds every job but that worker.
 src/RimMandrake/rimflow/list_dispatch.py
 src/RimMandrake/rimflow/list_effect.py
-# Codex job delta_breadth on Archmagi, since 8:19 PM PST 2026-12-01 (RIMMANDRAKE_MEASURE_INGAME_DELTA_BREADTH_SLACK_PLAN_STILL_225_OF_226):
-# it measures why the in-game delta carries almost nothing, and may narrow the relation in this one file.
-src/RimMandrake/rimflow/rerun_relation.py
