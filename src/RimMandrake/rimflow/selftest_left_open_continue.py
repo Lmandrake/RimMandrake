@@ -919,6 +919,49 @@ def t_a_brief_that_only_mentions_a_lane_names_no_lane():
           LOC.lane_tickets_of(numbered) == ids, str(LOC.lane_tickets_of(numbered)))
 
 
+def t_a_context_reload_continues_fresh_without_owed_or_daily_limit():
+    """A builder run that notes 'PROGRESS: state saved, restart me' (report_cards.CARDS_RULE / roles/builder.md) is
+    reloading its context, NOT leaving its item unsaid (owed) and NOT stuck. It starts fresh (never --resume), never
+    alarms on the 2nd reload, and spends no daily continuation slot (MAX_PER_DAY)."""
+    item = "RIMMANDRAKE_AUTOBUILD_TESTMOD_THREE_BARS_LEFT"
+    rec = make_run(item=item, at=T0 + 61000)
+    rnote = {"ts": DH.iso(T0 + 61500), "event": "note", "id": item,
+             "text": "PROGRESS: state saved, restart me — checkpoint written before in-game checks"}
+    p, _ = go(rec, {"state": "claimed", "notes": [rnote]}, now=T0 + 61700)
+    check("a-context-reload-continues-fresh: planned as reload, not owed or stuck",
+          p.get("act") == "continue" and p.get("kind") == "reload" and not p.get("ladder"), str(p))
+    check("a-context-reload-continues-fresh: launched fresh without --resume and without owed scolding",
+          LAUNCHES and not LAUNCHES[0].get("resume_session")
+          and "left the item open and said nothing" not in LAUNCHES[0]["brief"]
+          and "reconcile" in LAUNCHES[0]["brief"].lower()
+          and "$" not in LAUNCHES[0]["brief"].split("---- the previous run's brief")[0],
+          str(LAUNCHES and LAUNCHES[0]["brief"][:300]))
+    cl = LOC.continued_line(rec["unit"], rec, p, "u-next", None, None, "reloading context fresh")
+    check("a-context-reload-continues-fresh: conductor line claims no daily limit",
+          "of at most" not in cl and "reload" in cl.lower(), cl)
+    # A 2nd, 3rd, and 4th reload in 24 h still continue (never owed-alarm, never blocked by MAX_PER_DAY)
+    prev = rec
+    for i in range(1, LOC.MAX_PER_DAY + 2):
+        rec_i = make_run(item=item, at=T0 + 61000 + i * 1000,
+                         continued_from=prev["unit"], continue_root=rec["unit"],
+                         continue_root_item=item, continue_kind="reload", continue_n=i)
+        n_i = {"ts": DH.iso(T0 + 61500 + i * 1000), "event": "note", "id": item,
+               "text": "PROGRESS: state saved, restart me (segment %d)" % (i + 1)}
+        pi, _ = go(rec_i, {"state": "claimed", "notes": [rnote, n_i]}, now=T0 + 61700 + i * 1000)
+        if pi.get("act") != "continue" or pi.get("kind") != "reload":
+            check("a-context-reload-continues-fresh: reload %d past MAX_PER_DAY continues" % (i + 1), False, str(pi))
+            break
+        prev = rec_i
+    else:
+        check("a-context-reload-continues-fresh: reloads past MAX_PER_DAY all continue", True)
+    # Result-text reload phrase (without a note) is also recognized as a reload, not owed
+    rec_res = make_run(item="RIMMANDRAKE_AUTOBUILD_TESTMOD_RESULT_RELOAD", at=T0 + 69000,
+                       out={"result": "Checkpoint written. state saved, restart me", "usage": {}})
+    pr, _ = go(rec_res, {"state": "claimed", "notes": []}, now=T0 + 69700)
+    check("a-context-reload-continues-fresh: result text reload phrase is kind reload",
+          pr.get("act") == "continue" and pr.get("kind") == "reload", str(pr))
+
+
 def main():
     for t in (test_open_with_note, test_closed, test_lane, test_limit, test_capped, test_killed_voided, test_gates,
               test_finish_kicks, test_launch_records_opt_in, test_waiting,
@@ -934,7 +977,8 @@ def main():
               t_a_stop_that_ends_the_work_is_never_continued, t_a_hand_void_beside_a_stop_still_bars_the_carry_on,
               t_a_stopped_run_waits_for_the_account_gate_as_a_new_run, t_a_stopped_run_waits_for_its_stop_switch_to_lift,
               t_a_brief_that_only_mentions_a_lane_names_no_lane,
-              t_a_bundle_restart_line_claims_no_daily_limit):
+              t_a_bundle_restart_line_claims_no_daily_limit,
+              t_a_context_reload_continues_fresh_without_owed_or_daily_limit):
         try:
             t()
         except Exception as e:  # noqa: BLE001

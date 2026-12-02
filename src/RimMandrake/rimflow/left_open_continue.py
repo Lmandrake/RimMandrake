@@ -78,6 +78,7 @@ BULLET_ID_RX = re.compile(r"^\s*[-*]\s+`([A-Z][A-Z0-9_]{7,})`", re.M)
 # progress record starts fresh from it (design/specs/2026-11-21-live-sitting-context-burn/boundary.md LIMITS).
 RESUME_WHOLE_MAX_TOKENS = 150000
 PROGRESS_HEADS = ("PROGRESS:", "LEFT OPEN:")
+RELOAD_PHRASE = "state saved, restart me"
 CONDUCTOR_PROJECTS = None      # the transcripts' projects dir for conductor_resume (None: detached_helper's default)
 BLIND_STAGES = ("blind_challenge",)
 BLIND_VERBS = ("JUDGE", "CHALLENGE", "PILOT", "EXAMINE")     # maturation_dispatch.JUDGE_VERBS, and the exam's
@@ -178,6 +179,27 @@ def last_left_open(notes, item, since):
     return best[1] if best else None
 
 
+def last_reload_note(notes, item, since):
+    """-> the newest PROGRESS:/LEFT OPEN: note on `item` since `since` requesting a context reload
+    ('state saved, restart me', report_cards.RELOAD_PHRASE), or None."""
+    best = None
+    for e in notes or []:
+        t = DH._epoch(e.get("ts")) if isinstance(e, dict) else None
+        txt = str(e.get("text") or "").strip() if isinstance(e, dict) else ""
+        if (t is not None and t >= since and e.get("id") == item and e.get("event") == "note"
+                and txt.upper().startswith(PROGRESS_HEADS) and RELOAD_PHRASE in txt.lower()):
+            if best is None or t >= best[0]:
+                best = (t, e)
+    return best[1] if best else None
+
+
+def result_reload(rec):
+    """-> the stripped report text when the run ended asking for a context reload ('state saved, restart me'), else ''."""
+    import spend_talk
+    txt = spend_talk.strip(DH.run_report(rec)).strip()
+    return txt if RELOAD_PHRASE in txt.lower() else ""
+
+
 # ---------------------------------------------------------------- gates (each injectable; a read failure is a no)
 def _paused(mod):
     import pipeline_pause
@@ -253,7 +275,8 @@ def today(rec, now, root=None):
         return bool(fc and fc.classed and not fc.counts)
     key = rec.get("continue_root_item") or rec.get("item")
     return sorted((r for r in SR.recent_records(root, now)
-                   if r.get("continued_from") and not r.get("ladder_step") and (r.get("at") or 0) >= now - DAY_S
+                   if r.get("continued_from") and not r.get("ladder_step") and r.get("continue_kind") != "reload"
+                   and (r.get("at") or 0) >= now - DAY_S
                    and r.get("status") not in ("refused", "launch_failed") and not died(r)
                    and key in (r.get("continue_root_item"), r.get("item"))), key=lambda r: r.get("at") or 0)
 
@@ -418,9 +441,15 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     said = "" if noted else result_left_open(rec)
     if said:
         noted = {"ts": "its result text", "text": said}
+    reloaded = last_reload_note(got.get("notes"), item, rec.get("at") or 0)
+    reload_said = "" if (reloaded or noted) else result_reload(rec)
+    if reload_said:
+        reloaded = {"ts": "its result text", "text": reload_said}
     item_open = bool(state) and state not in TERMINAL
     kind = None
-    if item_open and (noted or open_lane or cap):
+    if item_open and reloaded and (not noted or RELOAD_PHRASE in str(noted.get("text") or "").lower()):
+        target, kind, noted = item, "reload", reloaded
+    elif item_open and (noted or open_lane or cap):
         target = item
     elif open_lane:
         free = [t for t in open_lane if not waiting(ls.get(t), now)]
@@ -444,7 +473,7 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     if no and not (stopped and gname == "blocked"):     # a stop's switch still on: the step waits for its lift
         return dict(base, act="none", why=no)
     ladder = None
-    if target == item and not cap:
+    if target == item and not cap and kind != "reload":
         stuck, swhy = refused_why(rec)
         if stuck:
             kind = None     # a refused set-down is stuck work, not an item left unsaid
@@ -456,13 +485,15 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
         return dict(base, act="raise", why=ladder["why"], ladder=ladder,
                     note={"ts": noted.get("ts"), "text": noted.get("text")} if noted else None)
     done = today(rec, now, root)
-    if len(done) >= MAX_PER_DAY:
+    if kind != "reload" and len(done) >= MAX_PER_DAY:
         return dict(base, act="alarm", why="%d continuations of %s in 24 h already (%s)" % (
             len(done), rec.get("continue_root_item") or item, ", ".join(r["unit"] for r in done[-MAX_PER_DAY:])))
     progress = progress_record(got.get("notes"), [x for x in (item, rec.get("continue_root_item")) if x],
                                chain_start(rec, root))
     if said:
         progress.append({"ts": "its result text", "text": said})
+    elif reload_said:
+        progress.append({"ts": "its result text", "text": reload_said})
     return dict(base, act="continue", target=target, open_lane=open_lane, capped=cap, kind=kind, progress=progress,
                 ladder=ladder, stopped=stopped, waits_on=(SWITCH_WAIT + no) if no else None,
                 note={"ts": noted.get("ts"), "text": noted.get("text")} if noted else None,
@@ -470,6 +501,7 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
                 why=("stopped from outside; --continue-on-cap %d" % opt) if cap else
                     ("ended by stop order %s (%s), carried on once its cause is gone" % (
                         stopped["act"], stopped["mode"])) if stopped else
+                    "context reload requested ('state saved, restart me')" if kind == "reload" else
                     "ended success with its item open and nothing said (OWED)" if kind == "owed" else
                     ("LEFT OPEN note" + (" in its result" if said else "") if noted and target == item
                      else "%d lane ticket(s) open" % len(open_lane)))
@@ -546,6 +578,8 @@ def resume_choice(rec, p, now, projects=None):
     if p.get("bundle"):
         return None, "a work bundle restarts fresh from its state file %s, never in the old session" % (
             p.get("state_file") or "-"), None
+    if p.get("kind") == "reload":
+        return None, "context reload ('state saved, restart me'): starting fresh from saved state and progress record", None
     role = blind_role(rec, p.get("target"))
     if role:
         return None, "a blind role (%s) always starts fresh, never in a session that holds earlier context" % role, None
@@ -611,6 +645,18 @@ def header(rec, p, now):
                     ("Joined at this restart, new ready tickets of the bundle's home (read each with `python3 "
                      "src/RimMandrake/rimflow/cli.py show <ID>`): %s.\n" % ", ".join("`%s`" % t for t in p["bundle_join"]))
                     if p.get("bundle_join") else "", p.get("state_file") or "-"))
+    if p.get("kind") == "reload":
+        lines = ["CONTEXT RELOAD (left_open_continue.py, %s): segment %d for %s." % (
+            local(now), p["n"] + 1, rec.get("continue_root_item") or rec["item"])]
+        lines.append("Your previous segment %s on %s saved state and requested a fresh context reload ('state saved, "
+                     "restart me'). Reconcile first: check the clone (`git log --oneline -15`, uncommitted state) and, "
+                     "if working at a live game, confirm the live game matches your `session.checkpoint` (staging again "
+                     "from the checkpoint save if it differs). Do not re-measure rows that already stand."
+                     % (rec["unit"], rec["item"]))
+        if p.get("note"):
+            lines.append("Its reload note (%s), verbatim:" % (p["note"].get("ts") or "?"))
+            lines += ["> " + ln for ln in str(p["note"].get("text") or "").splitlines() or [""]]
+        return "\n".join(lines) + "\n" + ("\n" + progress_block(p.get("progress")) if p.get("progress") else "")
     lines = ["CONTINUED BY ITSELF (left_open_continue.py, %s): continuation %d of at most %d a day for %s." % (
         local(now), p["n"], MAX_PER_DAY, rec.get("continue_root_item") or rec["item"])]
     if p.get("capped") or (p.get("stopped") and p.get("kind") != "owed"):
@@ -709,7 +755,7 @@ def recheck(rec, now, gates=None, root=None, reader=None):
     gname, no = gate_why(rec, p["target"], gates)
     if no:
         return (SWITCH_WAIT + no) if p.get("stopped") and gname == "blocked" else no
-    if not p.get("bundle") and len(today(rec, now, root)) >= MAX_PER_DAY:    # a bundle's guard is on progress
+    if not p.get("bundle") and p.get("kind") != "reload" and len(today(rec, now, root)) >= MAX_PER_DAY:    # a bundle's guard is on progress
         return "limit"
     try:
         got = (reader or read_target)(p["target"])
@@ -735,6 +781,9 @@ def continued_line(unit, rec, p, new, lad, sid, fresh_why):
         return "%s on %s ended with work left (%s); continued as %s on %s, %s (restart %d of work bundle %s; a bundle " \
                "has no daily limit, its guard is progress)" % (unit, rec["item"], p.get("why"), new, p["target"], how,
                                                                p["n"], p["bundle"])
+    if p.get("kind") == "reload":
+        return "%s on %s requested a context reload (%s); continued as %s on %s, %s (reload %d; a reload spends no " \
+               "daily continuation slot)" % (unit, rec["item"], p.get("why"), new, p["target"], how, p["n"])
     return "%s on %s ended with work left (%s); continued as %s on %s, %s (%d of at most %d today)" % (
         unit, rec["item"], p.get("why"), new, p["target"], how, p["n"], MAX_PER_DAY)
 
