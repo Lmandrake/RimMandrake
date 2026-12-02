@@ -47,6 +47,7 @@ hash):
  14. mark-clean records the reviewer apart from the recording seat (self /
      named agent / gpt_consult job checked against its receipt), sealed.
 """
+import atexit
 import contextlib
 import io
 import os
@@ -56,7 +57,10 @@ import sys
 import tempfile
 
 TMP = tempfile.mkdtemp(prefix="crs_selftest_")
+atexit.register(shutil.rmtree, TMP, True)
 os.environ["CODE_REVIEW_STATUS_ROOT"] = TMP
+os.environ["RM_CLOSE_EVIDENCE_KEY"] = os.path.join(TMP, "ce.key")
+os.environ["RM_CONSULT_RECEIPTS"] = os.path.join(TMP, "receipts.jsonl")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -322,8 +326,6 @@ del os.environ["RIMFLOW_SEAT"]
 # ---- 14. the reviewer is recorded apart from the recording seat ------------
 # (CODE_REVIEW_WIRE_REVIEWER_SEAT) recorder = whoami() of the mark-clean process, reviewer = self | agent | external
 # gpt_consult job (refused unless its receipt inlined these exact bytes); review_mac seals both to (path, sha256).
-os.environ["RM_CLOSE_EVIDENCE_KEY"] = os.path.join(TMP, "ce.key")
-os.environ["RM_CONSULT_RECEIPTS"] = os.path.join(TMP, "receipts.jsonl")
 import review_identity as RI  # noqa: E402
 _saved_who = {k: os.environ.pop(k, None) for k in ("AGENT_SEAT", "CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID",
                                                     "CLAUDE_CODE_BRIDGE_SESSION_ID", "AI_AGENT")}
