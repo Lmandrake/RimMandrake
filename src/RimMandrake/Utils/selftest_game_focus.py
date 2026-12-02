@@ -17,16 +17,22 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import game_focus as G  # noqa: E402
 import focus_heal as H  # noqa: E402
+import game_instance as GI  # noqa: E402
 
 ACTS = ("SetForegroundWindow", "ShowWindow", "AppActivate", "SendKeys")
 SCRIPTS = []
+FAKE_TITLE = ["Google Chrome"]
 
 
 def fake_ps(script):
     SCRIPTS.append(script)
     if "(Get-Fg).title" in script:
-        return "Google Chrome"
-    return "0|0|Google Chrome"
+        return FAKE_TITLE[0]
+    return "0|0|" + FAKE_TITLE[0]
+
+
+def forbid_real_ps(*_a, **_k):
+    raise AssertionError("selftest_game_focus must not shell out to real powershell.exe")
 
 
 def acted():
@@ -43,12 +49,14 @@ def prefs(value):
 
 
 def case(name, cond, detail=""):
-    print("%-4s %s %s" % ("ok" if cond else "FAIL", name, detail))
+    print("%-4s %s%s" % ("ok" if cond else "FAIL", name, (" " + detail) if detail and not cond else ""))
     return bool(cond)
 
 
 def main():
     G._ps = fake_ps
+    GI._ps = forbid_real_ps
+    GI.ps_process = lambda name=None: "Get-Process -Id 4242 -ErrorAction SilentlyContinue"
     os.environ.pop(G.OPT_IN_ENV, None)
     good = []
 
@@ -86,14 +94,23 @@ def main():
     good.append(case("heal without opt-in raises FocusLost and minimises nothing", ok and not acted()))
 
     SCRIPTS.clear()
+    FAKE_TITLE[0] = "News | Google Chrome"
     os.environ[G.OPT_IN_ENV] = "focus"
+    err_msg = ""
     try:
         G.focus_game(attempts=1, pause_s=0)
-    except Exception:
-        pass
+    except H.FocusLost as e:
+        err_msg = str(e)
     good.append(case("opt-in 'focus' does try to focus", any("SetForegroundWindow" in s for s in SCRIPTS)))
     minimised = any("ShowWindow($fgH, 6)" in s for s in SCRIPTS)
     good.append(case("opt-in 'focus' never minimises another window", not minimised))
+    app_act = [s for s in SCRIPTS if "AppActivate" in s]
+    good.append(case("AppActivate fallback targets this instance's PID, not shared window title",
+                     bool(app_act) and all("Get-Process -Id 4242" in s and "$w.AppActivate($p.Id)" in s
+                                           and "RimWorld by Ludeon Studios" not in s for s in app_act),
+                     repr(app_act)))
+    good.append(case("foreground title containing '|' is preserved whole in FocusLost",
+                     "News | Google Chrome" in err_msg, repr(err_msg)))
     os.environ.pop(G.OPT_IN_ENV, None)
 
     print("%d/%d" % (sum(good), len(good)))
