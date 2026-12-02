@@ -900,20 +900,53 @@ check(b7 and "UNMEASURED" in b7[0] and "no B4 pits" in r.stdout,
       "can-fail B7: a session that never staged B4's pits reads its reload rows UNMEASURED, never a bare-ground PASS")
 
 # a chunk killed at the window takes its script with it (GPT review: a surviving run_sub script drove the next chunk's map)
+def _pid_alive(pid):
+    """True if pid is a live non-zombie process (Linux /proc, else POSIX kill(0)+ps); None on Windows."""
+    if os.name == "nt":
+        return None
+    if os.path.isdir("/proc"):
+        try:
+            with open("/proc/%d/status" % pid, encoding="utf-8") as _sf:
+                return "zombie" not in _sf.read().lower()
+        except OSError:
+            return False
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    _ps = subprocess.run(["ps", "-o", "state=", "-p", str(pid)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                         universal_newlines=True)
+    _st = _ps.stdout.strip()
+    return bool(_st) and not _st.startswith("Z")
+
+
 pidf = os.path.join(tempfile.mkdtemp(), "grandchild.pid")
 pp = subprocess.Popen([sys.executable, "-c", "import subprocess,sys,time; c=subprocess.Popen([sys.executable,'-c','import time; "
                        "time.sleep(120)']); open(sys.argv[1],'w').write(str(c.pid)); time.sleep(120)", pidf], **L.tree_kwargs())
 import time as _t  # noqa: E402
-for _ in range(100):
-    if os.path.exists(pidf) and open(pidf).read():
-        break
-    _t.sleep(0.05)
-gpid = int(open(pidf).read())
-L.kill_tree(pp)
-_t.sleep(0.3)
-alive = os.path.exists("/proc/%d" % gpid) and "zombie" not in open("/proc/%d/status" % gpid).read().lower() \
-    if os.name != "nt" else None
-check(pp.poll() is not None and alive in (False, None), "kill_tree: the chunk AND its script (grandchild) are gone")
+gpid = None
+try:
+    for _ in range(100):
+        if os.path.exists(pidf) and open(pidf).read():
+            break
+        _t.sleep(0.05)
+    gpid = int(open(pidf).read())
+    check(_pid_alive(gpid) in (True, None), "kill_tree probe: grandchild pid %d reads alive before kill_tree" % gpid)
+    L.kill_tree(pp)
+    _t.sleep(0.3)
+    alive = _pid_alive(gpid)
+    check(pp.poll() is not None and alive in (False, None), "kill_tree: the chunk AND its script (grandchild) are gone")
+finally:
+    if pp.poll() is None:
+        L.kill_tree(pp)
+    if gpid is not None and _pid_alive(gpid) is True:
+        import signal as _sig
+        try:
+            os.kill(gpid, _sig.SIGKILL)
+        except OSError:
+            pass
 
 # 8b. LIVE_SESSION_FIX_REVIEW_LEFTOVERS_STILL_WARM: a B4 block that crashes after writing PASS rows voids its criteria
 class FakeB4Session(object):
