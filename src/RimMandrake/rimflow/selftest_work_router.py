@@ -244,6 +244,29 @@ def t_shadow_names_the_gemini_whole_job_destination():
     check.assertIn("SteveDesktop: Gemini CLI or sign-in marker is missing", row["why"])
 
 
+def t_gemini_room_does_not_reopen_steve_claude_route():
+    import gemini_lane
+    import test_process
+    import whole_jobs
+
+    offers = [dict(item=provider, provider_order=provider, needs="offline")
+              for provider in ("claude", "gemini")]
+    s = snapshot(offers=offers)
+    dispatch = dict(at=NOW, machines={R.ARCH: dict(live=2, max_live=2),
+                                      R.STEVE: dict(live=0, max_live=2, gate=True,
+                                                    codex=dict(load=20, cores=18))})
+    with patch.object(R.LD, "load_now", return_value=R.PR.value(1)), \
+            patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
+            patch.object(R, "gemini_account", return_value=R.PR.empty()), \
+            patch.object(gemini_lane, "desktop_room", return_value=dict(why="worker offline")), \
+            patch.object(test_process, "under_test", return_value=False), \
+            patch.object(whole_jobs, "read_room", return_value=dict(load=2, cores=18)):
+        s["machines"] = R.machines_of(dispatch, dict(machine_load_per_core=1), None, None, NOW, s["errors"])
+    claude, gemini = R.plan(s)
+    check.assertEqual((gemini["provider"], gemini["machine"]), ("Gemini", R.STEVE))
+    check.assertIsNone(claude["provider"], claude)
+
+
 def t_whole_job_screen_shows_queue_start_and_end_evidence():
     s = snapshot()
     s["whole_jobs"] = [
@@ -401,6 +424,7 @@ def main():
         t_structured_provider_orders_bind_shadow,
         t_shadow_routes_use_ready_work_and_reported_room,
         t_shadow_names_the_gemini_whole_job_destination,
+        t_gemini_room_does_not_reopen_steve_claude_route,
         t_whole_job_screen_shows_queue_start_and_end_evidence,
         t_dec1_morning_shows_why_codex_is_idle,
         t_routes_use_recorded_evidence_and_weighted_spend,

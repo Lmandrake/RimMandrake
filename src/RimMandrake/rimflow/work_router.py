@@ -351,9 +351,8 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
         steve = read_value(errors, f"{STEVE} Gemini room", read_room, STEVE, "gemini")
         if steve is not None:
             why = room_refusal(cfg or {}, steve)
-            machines[STEVE].update(gemini_why=why, gemini_account=None if why else "agy")
-            if not why:
-                machines[STEVE].update(load_open=True)
+            machines[STEVE].update(gemini_why=why, gemini_load_open=not why,
+                                   gemini_account=None if why else "agy")
         else:
             machines[STEVE]["gemini_why"] = errors[f"{STEVE} Gemini room"]
     return machines
@@ -484,7 +483,7 @@ def plan(snapshot):
                     if not (offline and (ordered == "gemini" or (ordered is None and offer.get("read_only")))):
                         break
                     reason = offer.get("host_no", {}).get(name) or host.get("gemini_why")
-                    if not reason and host.get("load_open") is not True:
+                    if not reason and host.get("gemini_load_open", host.get("load_open")) is not True:
                         reason = host.get("load_why") or "whole-job machine room is unreadable"
                     if not reason and host.get("gemini_account"):
                         route.update(machine=name, provider="Gemini", account=host["gemini_account"])
