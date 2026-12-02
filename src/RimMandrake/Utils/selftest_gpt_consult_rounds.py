@@ -5,8 +5,10 @@
 
 A faked codex, a temp call log, receipts, yield log and key: nothing live is read or written.
 """
+import atexit
 import json
 import os
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -14,11 +16,13 @@ from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 T = tempfile.mkdtemp(prefix="gcrounds_selftest_")
+atexit.register(shutil.rmtree, T, True)
 os.environ["RM_CLOSE_EVIDENCE_KEY"] = os.path.join(T, "close_evidence.key")
 os.environ["RM_CONSULT_RECEIPTS"] = os.path.join(T, "receipts.jsonl")
 os.environ["RM_CONSULT_ROUNDS"] = os.path.join(T, "rounds.jsonl")
 os.environ["RM_GPT_CALL_LOG"] = os.path.join(T, "calls") + "/"
 os.environ.pop("RM_CONSULT_ROUND", None)
+os.environ.pop("RM_CODEX_SIDE", None)
 
 import gpt_call_log  # noqa: E402
 import gpt_consult as GC  # noqa: E402
@@ -38,7 +42,7 @@ def ok(name, got, want):
 import os as _os  # noqa: E402
 (Path(T) / "codex_home").mkdir(exist_ok=True)
 (Path(T) / "codex_home" / "auth.json").write_text("{}")        # the door launches only against a home with a login
-_os.environ.update(CODEX_SCRATCH=str(Path(T) / "codex"), GPT_DOOR_CODEX="/bin/true",
+_os.environ.update(CODEX_SCRATCH=str(Path(T) / "codex"), GPT_DOOR_CODEX="/bin/true", GPT_DOOR_SIDE="linux",
                    GPT_DOOR_LOG_DIR=str(Path(T) / "door_log"), CODEX_HOME=str(Path(T) / "codex_home"))
 GC.codex_advice.gate = lambda *a, **k: 0                 # the live Codex HOLD/EXHAUSTED advice is not under test
 _real_run = GC.subprocess.run
