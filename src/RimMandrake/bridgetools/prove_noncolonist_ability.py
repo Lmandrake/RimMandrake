@@ -11,7 +11,7 @@ Run under python.exe (the bridge binds Windows loopback), on the beastmechanics 
     python.exe src/RimMandrake/bridgetools/prove_noncolonist_ability.py
 
 Evidence bar, from the item:
-  1. select_things on a wild RSW_Vozzik -> selectedCount == 1, the row names the voltmaw.
+  1. select_things on a wild RSW_Vozzik -> selectedCount == 1, the row names the vozzik.
   2. pawn_use_ability cast RSW_VoltmawPlasmaVolley at a colonist, waitTicks=600 ->
      readBack.lastCastTickAdvanced == true AND readBack.onCooldown == true.
      success:true is NOT evidence and is not accepted here.
@@ -100,7 +100,7 @@ def main():
     rows = sel.get("selected") or []
     names = json.dumps(rows)[:300]
     ok1 = (sel.get("selectedCount") == 1
-           and any("Voltmaw" in json.dumps(r) for r in rows))
+           and any(r.get("kind") == "RSW_Vozzik" or "Vozzik" in json.dumps(r) for r in rows))
     record("1. select_things on a wild, faction-less RSW_Vozzik",
            ok1, "selectedCount=%r selected=%s" % (sel.get("selectedCount"), names))
 
