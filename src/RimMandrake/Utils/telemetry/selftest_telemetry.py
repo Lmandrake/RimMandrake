@@ -1228,6 +1228,54 @@ def main(argv) -> int:
                     rc = f"crashed: {type(e).__name__}: {e}"
             check(f"[kick] malformed heartbeat ({label}) kicks instead of crashing", rc == 0 and calls, (rc, calls))
 
+        # [supervise] `telemetry down` (supervise.main(["stop"])) must stop the real telemetryd PID from
+        # heartbeat.json (not the dead Store python launcher stub PID in pids.json), must not kill an unrelated
+        # recycled PID for a dead non-code service, and must still stop services when state/DISABLED is set.
+        import supervise
+        sv_state = os.path.join(tmp, "sv_state")
+        sv_logs = os.path.join(tmp, "sv_logs")
+        os.makedirs(sv_state, exist_ok=True)
+        os.makedirs(sv_logs, exist_ok=True)
+        sv_cfg = {**supervise.cfg(), "state": sv_state, "logs": sv_logs, "bin": os.path.join(tmp, "sv_bin")}
+        sv_pids = os.path.join(sv_state, "pids.json")
+        sv_hb = os.path.join(sv_state, "heartbeat.json")
+        killed: list[int] = []
+        live_procs = {"victoria-metrics-windows-amd64-prod.exe": [301], "grafana.exe": []}
+        with patch.object(supervise, "cfg", lambda: sv_cfg), \
+                patch.object(supervise, "_kill", killed.append), \
+                patch.object(supervise.host, "process_pids", lambda names: {k: live_procs.get(k, []) for k in names}), \
+                patch.object(supervise.host, "pid_alive", lambda pid: pid == 402):
+            with open(sv_pids, "w") as fh:
+                json.dump({"victoriametrics": {"pid": 301}, "grafana": {"pid": 302},
+                           "telemetryd": {"pid": 401, "started": time.time() - 300, "code": "abc"}}, fh)
+            with open(sv_hb, "w") as fh:
+                json.dump({"at": time.time(), "pid": 402, "code": "abc"}, fh)
+            rc = supervise.main(["stop"])
+            check("[supervise] stop kills telemetryd's heartbeat PID (not the Store launcher stub) and only live services",
+                  rc == 0 and sorted(killed) == [301, 402] and json.load(open(sv_pids)) == {}, (rc, killed))
+
+            # state/DISABLED stops the 1-min task from starting services, never `telemetry down` (stop)
+            killed.clear()
+            with open(os.path.join(sv_state, "DISABLED"), "w") as fh:
+                fh.write("disabled\n")
+            with open(sv_pids, "w") as fh:
+                json.dump({"victoriametrics": {"pid": 301}, "telemetryd": {"pid": 401}}, fh)
+            rc_noop = supervise.main([])
+            check("[supervise] DISABLED keeps scheduled ensure from running",
+                  rc_noop == 0 and not killed and not os.path.exists(os.path.join(sv_state, "supervise.json")),
+                  (rc_noop, killed))
+            rc_stop = supervise.main(["stop"])
+            check("[supervise] stop still stops running services when state/DISABLED exists",
+                  rc_stop == 0 and sorted(killed) == [301, 402] and json.load(open(sv_pids)) == {}, (rc_stop, killed))
+            os.remove(os.path.join(sv_state, "DISABLED"))
+
+            # ensure() records the real telemetryd heartbeat PID back into pids so pids.json is accurate
+            pids_map = {"telemetryd": {"pid": 401, "started": time.time() - 300, "code": "abc"}}
+            sp_td = {"exe": sys.executable, "args": [], "cwd": tmp, "log": "td.out", "code": True}
+            st_up = supervise.ensure("telemetryd", sp_td, pids_map, "abc")
+            check("[supervise] ensure updates pids['telemetryd']['pid'] to the live heartbeat PID",
+                  st_up == "up" and pids_map["telemetryd"]["pid"] == 402, (st_up, pids_map))
+
         # dashboards are generated, not hand-edited
         sys.path.insert(0, os.path.join(HERE, "grafana"))
         import build_dashboards

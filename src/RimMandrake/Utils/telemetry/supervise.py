@@ -86,6 +86,8 @@ def ensure(name: str, sp: dict, pids: dict, code: str | None) -> str:
     else:
         status = "up" if alive else "started"
     if alive:
+        if sp.get("code"):
+            pids[name] = rec
         return status
     logf = open(os.path.join(cfg()["logs"], sp["log"]), "ab")
     # NO DETACHED_PROCESS: a detached parent has no console, so every console child it spawns
@@ -113,14 +115,22 @@ def main(argv=None) -> int:
         os.makedirs(c[d], exist_ok=True)
     pf = os.path.join(c["state"], "pids.json")
     pids = read_json(pf, {}) or {}
-    if os.path.exists(os.path.join(c["state"], "DISABLED")) and "--force" not in argv:
-        return 0
     if argv[:1] == ["stop"]:
-        for name, rec in pids.items():
-            if rec.get("pid"):
+        hb = read_json(os.path.join(c["state"], "heartbeat.json")) or {}
+        hb_fresh = time.time() - (hb.get("at") or 0) < 90
+        for name, sp in specs().items():
+            rec = pids.get(name) or {}
+            if sp.get("code"):
+                if hb_fresh and host.pid_alive(hb.get("pid")):
+                    _kill(hb["pid"])
+                elif _alive(rec.get("pid"), sp["exe"]):
+                    _kill(rec["pid"])
+            elif _alive(rec.get("pid"), sp["exe"]):
                 _kill(rec["pid"])
         write_json_atomic(pf, {})
         print("stopped")
+        return 0
+    if os.path.exists(os.path.join(c["state"], "DISABLED")) and "--force" not in argv:
         return 0
     from telemetryd import code_hash
     code = code_hash()
