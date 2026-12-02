@@ -7,6 +7,7 @@ run_mutations call restores it from the journal, and never clobbers a file someo
   2 the next run_mutations restores it byte-identical before doing anything else
   3 a file edited after the kill (neither original nor the mutant) is left alone, its stale entry dropped
   4 a clean run leaves no journal entry behind
+  5 every entry in mutate_explosivegrowth_fuzz.MUTATIONS matches RM_ExplosiveGrowthKernel.cs
 
     python3 src/RimMandrake/Utils/selftest_mutation_journal.py
 """
@@ -68,6 +69,13 @@ def main():
     left = [f for f in os.listdir(jdir) if f.endswith(".json")] if jdir and os.path.isdir(jdir) else []
     mine = [f for f in left if f == os.path.basename(engine._journal_path(kernel))] if hasattr(engine, "_journal_path") else ["no journal"]
     check("4 a clean run leaves no journal entry behind", not mine and jdir is not None, (jdir, mine))
+
+    kpath = os.path.join(engine.REPO, "src", "RimMandrake", "ExplosiveGrowth", "Source", "Kernel", "RM_ExplosiveGrowthKernel.cs")
+    with open(kpath, encoding="utf-8") as fh:
+        ktext = fh.read()
+    missing = [name for name, old, new in engine.MUTATIONS if ktext.count(old) < 1 or old == new]
+    check("5 every MUTATIONS target matches RM_ExplosiveGrowthKernel.cs (%d total)" % len(engine.MUTATIONS),
+          not missing, missing)
 
     print("RESULT: %s (%d failure(s))" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0

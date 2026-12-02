@@ -53,19 +53,24 @@ def recover_stranded():
     restored = []
     for f in glob.glob(os.path.join(JOURNAL, "*.json")):
         try:
-            e = json.load(open(f))
+            with open(f, encoding="utf-8") as fh:
+                e = json.load(fh)
         except (OSError, ValueError):
             continue
         if _alive(e.get("pid")):
             continue                      # a live run's own entry
         path = e.get("path", "")
-        if os.path.exists(path) and hashlib.sha1(open(path, "rb").read()).hexdigest() == e.get("mutant_sha"):
-            open(path, "wb").write(base64.b64decode(e["orig"]))
-            os.utime(path, None)
-            print("RESTORED a stranded mutant in %s (mutation run pid %s was killed before its restore)" % (path, e.get("pid")))
-            restored.append(path)
-        elif os.path.exists(path):
-            print("JOURNAL: %s changed since its mutation run was killed; left as it is" % path)
+        if os.path.exists(path):
+            with open(path, "rb") as fh:
+                cur_sha = hashlib.sha1(fh.read()).hexdigest()
+            if cur_sha == e.get("mutant_sha"):
+                with open(path, "wb") as fh:
+                    fh.write(base64.b64decode(e["orig"]))
+                os.utime(path, None)
+                print("RESTORED a stranded mutant in %s (mutation run pid %s was killed before its restore)" % (path, e.get("pid")))
+                restored.append(path)
+            else:
+                print("JOURNAL: %s changed since its mutation run was killed; left as it is" % path)
         try:
             os.remove(f)
         except OSError:
@@ -77,7 +82,8 @@ def run_mutations(kernel_rel, wrapper, mutations, only=None, wrapper_args=()):
     kernel = os.path.join(REPO, kernel_rel)
     if recover_stranded():
         time.sleep(5)            # the restore must reach the staged copy before this run's first mutation (rsync window)
-    orig = open(kernel, "rb").read()
+    with open(kernel, "rb") as fh:
+        orig = fh.read()
     text = orig.decode("utf-8")
     caught, missed = 0, []
     try:
@@ -90,7 +96,8 @@ def run_mutations(kernel_rel, wrapper, mutations, only=None, wrapper_args=()):
                 continue
             mutant = text.replace(old, new, 1).encode("utf-8")
             _journal(kernel, orig, mutant)
-            open(kernel, "wb").write(mutant)
+            with open(kernel, "wb") as fh:
+                fh.write(mutant)
             time.sleep(5)
             os.utime(kernel, None)
             p = subprocess.run([sys.executable, os.path.join(HERE, wrapper)] + list(wrapper_args), capture_output=True, text=True, errors="replace")
@@ -104,7 +111,8 @@ def run_mutations(kernel_rel, wrapper, mutations, only=None, wrapper_args=()):
                 print("MISSED  %-34s rc=%s built=%s" % (name, p.returncode, built))
                 missed.append(name)
     finally:
-        open(kernel, "wb").write(orig)
+        with open(kernel, "wb") as fh:
+            fh.write(orig)
         try:
             os.remove(_journal_path(kernel))
         except OSError:
@@ -126,9 +134,9 @@ MUTATIONS = [
     ("arm on dry ground", "if (IsSuppressed(c, now) || !sink.CycleWet(c)) continue;", "if (IsSuppressed(c, now)) continue;"),
     ("arm on suppressed ground", "if (IsSuppressed(c, now) || !sink.CycleWet(c)) continue;", "if (!sink.CycleWet(c)) continue;"),
     ("stagger ignored", "if (stagger && !RM_ExplosiveGrowthKernel.StaggerOpen(sink.Hash(c), now)) continue;", ""),
-    ("stale plant id kept", "id != rec.plantId)\n                    {\n                        charges.Remove(c);", "false)\n                    {\n                        charges.Remove(c);"),
-    ("fire leaves the record", "charges.Remove(c);\n                        sink.OnFire(c);", "sink.OnFire(c);"),
-    ("re-mesh every reprint", "if (dirty || (reprint && trembling)) sink.OnDirty(c);", "if (dirty || reprint) sink.OnDirty(c);"),
+    ("stale plant id kept", "id != rec.plantId)\n                {\n                    charges.Remove(c);", "false)\n                {\n                    charges.Remove(c);"),
+    ("fire leaves the record", "charges.Remove(c);\n                    sink.OnFire(c);", "sink.OnFire(c);"),
+    ("re-mesh every reprint", "if (dirty || (sweepReprint && trembling)) sink.OnDirty(c);", "if (dirty || sweepReprint) sink.OnDirty(c);"),
     ("size step never re-meshes", "if (step != rec.sizeStep) { rec.sizeStep = step; dirty = true; }", "if (step != rec.sizeStep) { rec.sizeStep = step; }"),
     ("StageFor Hue threshold >", "charge >= HueAt ? RM_TellStage.Hue", "charge > HueAt ? RM_TellStage.Hue"),
     ("Hue floors instead of ceils", "return (float)Math.Ceiling(h * 4f) / 4f;", "return (float)Math.Floor(h * 4f) / 4f;"),
