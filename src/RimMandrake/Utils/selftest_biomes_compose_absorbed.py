@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 _priv = tempfile.mkdtemp(prefix="st_biomes_compose_absorbed_")
 atexit.register(shutil.rmtree, _priv, True)
-tempfile.tempdir = os.environ["TMPDIR"] = _priv
+tempfile.tempdir = os.environ["TMPDIR"] = os.environ["RM_COMPOSE_TMP"] = _priv
 
 import biomes_compose as BC  # noqa: E402
 
@@ -72,6 +72,9 @@ check("sanity: folded_ids maps the absorbed id", BC.folded_ids(src).get("old.abs
 
 name, out, extra = BC.build(src, tree, [], log=QUIET)
 try:
+    check("sanity: compose scratch lands inside private RM_COMPOSE_TMP",
+          os.path.dirname(os.path.dirname(out)) == _priv and os.path.basename(os.path.dirname(out)) in os.listdir(_priv),
+          (out, _priv, os.listdir(_priv)))
     txt = open(os.path.join(out, "Biomes", "A", "Defs", "a.xml"), encoding="utf-8").read()
     check("member MayRequire on an absorbed id is rewritten to the composed id",
           'MayRequire="x.composed"' in txt and "old.absorbed" not in txt, txt)
