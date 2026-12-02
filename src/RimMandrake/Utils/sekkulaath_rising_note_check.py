@@ -63,7 +63,7 @@ def event_list_defects(text: str) -> list[str]:
 def in_src(sym: str) -> bool:
     """A whole-word match, or a prefix for a `NAME_*` family. The checker cites every name, so it never counts."""
     me = f":!{pathlib.Path(__file__).resolve().relative_to(ROOT)}"
-    how = ["-E", rf"\b{sym}"] if sym.endswith("_") else ["-F", "-w", sym]
+    how = ["-E", rf"(^|[^[:alnum:]_]){re.escape(sym)}"] if sym.endswith("_") else ["-F", "-w", sym]
     return subprocess.run(["git", "-C", str(ROOT), "grep", "-q", *how, "--", "src", me]).returncode == 0
 
 
