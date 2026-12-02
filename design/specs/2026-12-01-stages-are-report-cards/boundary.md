@@ -2,19 +2,19 @@
 
 > **The owner (about 2:25 PM PST 2026-12-01):** "report cards is a dumb description... It really should be stated more like 'A single session, work bundle, or rejuvenating session can pass as many stages as there is evidence without requiring handoff, ticketing, re-instantiation, and the loss of context that implies.'"
 
-**A page of promises for machinery that is partly built.** Tickets 1 and 2 of `design.md` §14 are built; the promises
+**A page of promises for machinery that is partly built.** Tickets 1 to 3 of `design.md` §14 are built; the promises
 of the other tickets carry their PLANNED marks. The design is `design.md` in this folder. Item
 `RIMMANDRAKE_MAKE_STAGES_REPORT_CARDS_ONE_RUN_COMPLETES_NO_REBIRTH`. His rulings: the OWNER notes of 12:16 AM and
 about 12:19 AM PST 2026-12-01 on that item, and of about 12:12 AM on
 `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE` (`design.md` §1 holds each one word for word).
 Merged once with the blind review (`blind_review.md`) on 2026-12-01.
 
-Code that this page names (built by tickets 1 and 2):
+Code that this page names (built by tickets 1 to 3):
 
 - `src/RimMandrake/rimflow/report_cards.py` (new): the cards, the delta, a card completed by a program, the stop
   causes, the cut, the kill split, the hour and segment readings (`observe`), the builder brief's `CARDS_RULE`.
 - `src/RimMandrake/rimflow/judge_beside.py` (new): the room, prepare, look, live evidence & game lock, blindness check,
-  sealed verdicts.
+  sealed verdicts, the judge loop (mod fixer, fair check repair, file hold, circle stops, standing counts, dead forks).
 - `src/RimMandrake/rimflow/fresh_reader.py`, `fast_add.py`: no second read of a fix that a look has read.
 - `src/RimMandrake/rimflow/maturation_dispatch.py`: `decide` reads a met exit beside a live builder run and starts a
   card's judge beside it; the tick splits each kill before `decide` and calls `report_cards.observe` after it.
@@ -240,55 +240,55 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ### The judge loop
 
-- **a-pass-ends-the-loop.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **a-pass-ends-the-loop.**
   The loop on a line item ends at the first PASS.
-- **a-refusal-needs-its-concrete-case.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **a-refusal-needs-its-concrete-case.**
   A REFUSE with a Problem that names no input and no wrong result starts no fix and no new look; it is returned to
   the judge once, and then recorded as polish.
-- **the-judge-fixes-a-fault-of-the-mod-test-first.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **the-judge-fixes-a-fault-of-the-mod-test-first.**
   After a sealed REFUSE whose `criterion_verdict` is sound, the same judge session is continued as the fixer; its
   fix counts only with a test that was red on the judged commit and is green on the fix.
-- **the-judge-repairs-the-check-it-finds-wrong.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **the-judge-repairs-the-check-it-finds-wrong.**
   The judge that finds a wrong check or scene repairs it. The presented evidence's result does not determine the
   repair. The judge shows a PASS and a FAIL at relevant thresholds.
-- **the-fixer-publishes-from-a-clone-not-from-the-room.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **the-fixer-publishes-from-a-clone-not-from-the-room.**
   The fixer step names a clone from the pool as the fixer's second working folder; a publish from the room is
   refused.
-- **the-builder-does-not-publish-a-held-file.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **the-builder-does-not-publish-a-held-file.**
   While a fixer holds a line item, a publish by the builder run of a file that the line item reads is handed back
   with its path to pass; a publish of another file lands.
-- **the-next-look-judges-the-published-commit.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **the-next-look-judges-the-published-commit.**
   The look after a mod fix is a fork (or a cold start) on the commit that `./publish` printed; its scope is every line
   item touched since the last judged commit, the builder's changes included; its packet names no Problem of the look
   before.
-- **a-fix-that-breaks-an-earlier-fix-stops-both-line-items.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **a-fix-that-breaks-an-earlier-fix-stops-both-line-items.**
   When a fix turns red the test that an earlier fix of this version left, and the fixer classes it a real return,
   the loop stops on the line items of both fixes with one NEEDS CONDUCTOR line; the other line items go on. (The
   case: bar A wants alphabetical order, bar B wants the order of entry.)
-- **a-test-classed-wrong-stops-no-line-item.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **a-test-classed-wrong-stops-no-line-item.**
   When the fixer classes the red test of an earlier fix as wrong for the new behaviour, no line item stops.
   Repair the check and show both outcomes at relevant thresholds. (The case: a test that pins the text "No target".)
-- **the-same-key-again-stops-its-line-item.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **the-same-key-again-stops-its-line-item.**
   When a look refuses with the key (line item, input or scene id, class of the observed result) that an earlier fix
   of the same line item claimed to repair, the loop stops on that line item with one NEEDS CONDUCTOR line; two
   refusals with the same words and different keys stop nothing.
-- **two-line-items-that-take-turns-stop-both.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **two-line-items-that-take-turns-stop-both.**
   When the refusals of a version go A, B, A between two line items and the fixes between them changed a file in
   common, the loop stops on both with one NEEDS CONDUCTOR line; the same record with no file in common stops
   nothing. (The case: "readable at night" against "does not hide the terrain".)
-- **three-faults-on-one-bar-do-not-stop-the-loop.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **three-faults-on-one-bar-do-not-stop-the-loop.**
   Three refusals on one bar, each with a different key and each repaired with no earlier test turned red, stop
   nothing.
-- **the-third-refusal-of-a-bar-brings-the-neutral-fixer-and-the-alarm.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **the-third-refusal-of-a-bar-brings-the-neutral-fixer-and-the-alarm.**
   At the third refusal of one bar in one version, counted across a PASS, the bar's criterion goes to the neutral
   fixer for a read and the alarm `REFUSAL_NOTHING_COULD_EVER_PASS` is raised; the loop on that bar goes on when the
   criterion is read sound.
-- **a-repaired-check-owes-a-look.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **a-repaired-check-owes-a-look.**
   The row of a check or a scene that the builder repaired does not count for its card's exit until a look on the
   repaired check, with its two readings, passed.
-- **a-dead-fork-spends-no-trial.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **a-dead-fork-spends-no-trial.**
   A look whose process died is void; it is forked again and counts as no round.
-- **the-loop-never-writes-a-pass-of-its-own.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+- **the-loop-never-writes-a-pass-of-its-own.**
   Only a judge's PASS completes a look. The program, the fixer and the builder cannot write one.
 
 ### The builder run and its reload

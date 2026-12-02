@@ -63,8 +63,8 @@ fb = flat(block)
 for words in ("Do not reload the game", "Do not stage the scene again", "a run that did not make the work",
               "the captures, the state reads and the bar", "not your reasoning, your theory or your verdict",
               "before it writes its decision", "test first", "A new fresh judge checks each repair",
-              "You keep the game", "when the last judge has decided", "one inspection",
-              "never a third look at the same picture", "refuses flaws, not polish",
+              "You keep the game", "when the last judge has decided", "the judge loop repeats via forks",
+              "stopping only on a circle", "refuses flaws, not polish",
               "the one blind round of a version (Stages 4 and 5)", "the fresh reader of a code fix", "the examiner",
               "the challenger", "the coverage judge", "A resume never crosses", "rm-judge", "Agent tool"):
     check(words in fb, "the block says %r" % words)

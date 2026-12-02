@@ -91,6 +91,8 @@ FORBIDDEN_MOD_PATHS = (
 # Maximum consecutive retakes on our own fault (moved tick/scene, read outside room): ticket 2 takes again once.
 MAX_FAULT_RETAKES = 1
 SEALED_REL = os.path.join("version", "judge_looks", "verdicts.jsonl")
+GENERIC_TARGETS = frozenset({"", "none", "n/a", "na", "any", "general", "all", "unknown", "unspecified"})
+NON_JUDGE_ACTORS = frozenset({"program", "fixer", "builder"})
 
 
 class Refused(Exception):
@@ -1111,6 +1113,441 @@ def run_look(
         finally:
             if lock_held:
                 game_lock.restore_builder(req.get("game") or "ArchBig", prev_holder, look_id)
+
+
+# ------------------------------------------------------------------ the judge loop (ticket 3)
+def has_concrete_case(refusal):
+    """-> (True, "") when a refusal names a concrete input/scene target AND a concrete wrong observed result;
+    else (False, why). A finding with no concrete case is polish, not a loop refusal."""
+    if not isinstance(refusal, dict):
+        return False, "refusal is not an object"
+    key = refusal.get("key") if isinstance(refusal.get("key"), dict) else {}
+    target = str(key.get("target_id") or "").strip()
+    if target.lower() in GENERIC_TARGETS:
+        return False, "no concrete input or scene id named (target_id=%r)" % target
+    obs = str(refusal.get("observed") or "").strip()
+    words = [w for w in re.findall(r"[A-Za-z0-9_]+", obs) if len(w) >= 3]
+    if len(words) < 3:
+        return False, "no concrete wrong result observed (%r)" % obs
+    return True, ""
+
+
+def fault_key_tuple(refusal):
+    """-> (line_item, target_id, fault_class) tuple for exact key comparison (never prose)."""
+    key = (refusal or {}).get("key") or {}
+    return (
+        str(key.get("line_item") or "").strip(),
+        str(key.get("target_id") or "").strip(),
+        str(key.get("fault_class") or "").strip(),
+    )
+
+
+def fixer_launch_spec(judge_session_id, room, fixer_clone, model="opus", base_env=None):
+    """Build the launch spec that continues the SAME judge session as the fixer, with a pool clone added as a second
+    working folder (`--add-dir`). Refuses if `fixer_clone` is absent or is inside `room`."""
+    if not judge_session_id:
+        raise Refused("fixer step requires the refusing judge's session id")
+    if not fixer_clone:
+        raise Refused("fixer step requires a pool clone path (a room has no remote and cannot publish)")
+    real_room = os.path.realpath(room)
+    real_clone = os.path.realpath(fixer_clone)
+    if real_clone == real_room or real_clone.startswith(real_room + os.sep):
+        raise Refused("fixer clone %s cannot be inside the judge room %s" % (fixer_clone, room))
+    argv = [
+        "claude", "-p",
+        "--model", model,
+        "--resume", judge_session_id,
+        "--add-dir", fixer_clone,
+        "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
+        "--dangerously-skip-permissions",
+        "--output-format", "json",
+    ] + EF.effort_args(model)
+    return {"argv": argv, "env": clean_env(base_env, room, "fixer"), "cwd": room, "clone": fixer_clone, "mode": "fixer"}
+
+
+def refuse_room_publish(publish_cwd, room):
+    """Refuse any `./publish` attempted from a judge room (a fixer publishes only from its pool clone)."""
+    real_room = os.path.realpath(room)
+    real_cwd = os.path.realpath(publish_cwd)
+    if real_cwd == real_room or real_cwd.startswith(real_room + os.sep):
+        raise Refused("publish from judge room %s is refused. Path to pass: publish from the fixer's pool clone." % room)
+    return True
+
+
+class FileHold(object):
+    """One writer of a file at a time: while a fixer holds a line item, the builder run cannot publish files read by
+    that line item; other files publish freely."""
+
+    def __init__(self):
+        self._held = {}     # line_item -> {"fixer": id, "files": set(norm_paths)}
+
+    def hold(self, line_item, fixer_id, files):
+        norm = {str(p).replace("\\", "/").lstrip("./") for p in (files or ()) if p}
+        self._held[line_item] = {"fixer": fixer_id, "files": norm}
+
+    def release(self, line_item):
+        self._held.pop(line_item, None)
+
+    def held_by(self, path):
+        norm = str(path).replace("\\", "/").lstrip("./")
+        for li, rec in self._held.items():
+            if norm in rec["files"]:
+                return li, rec["fixer"]
+        return None, None
+
+    def check_builder_publish(self, paths):
+        """-> True when builder may publish `paths`, else raises Refused with path to pass naming held files."""
+        blocked = []
+        for p in paths or ():
+            li, fx = self.held_by(p)
+            if li:
+                blocked.append((p, li, fx))
+        if blocked:
+            detail = ", ".join("%s (held by fixer %s on %s)" % (p, fx, li) for p, li, fx in blocked)
+            raise Refused("builder publish held back: %s. Path to pass: publish unheld files now and wait for the "
+                          "fixer to release those line items." % detail)
+        return True
+
+
+def verify_mod_fix(fix_result, room):
+    """Verify a fixer's mod fix: must publish from a clone (not room), name a published commit, and have a test that
+    was red on the judged commit and is green on the fix."""
+    if not isinstance(fix_result, dict):
+        raise Refused("fixer returned no fix result")
+    pub_from = fix_result.get("published_from")
+    if not pub_from:
+        raise Refused("fixer must publish from a pool clone (published_from missing)")
+    refuse_room_publish(pub_from, room)
+    commit = fix_result.get("commit")
+    if not (isinstance(commit, str) and re.match(r"^[0-9a-f]{7,40}$", commit)):
+        raise Refused("fixer fix must name the published commit sha")
+    if not (fix_result.get("red_on_judged") is True and fix_result.get("green_on_fix") is True):
+        raise Refused("mod fix counts only with a test seen red on the judged commit and green on the fix "
+                      "(red_on_judged=%r, green_on_fix=%r)" % (fix_result.get("red_on_judged"),
+                                                               fix_result.get("green_on_fix")))
+    return True
+
+
+def verify_check_repair(repair_result):
+    """Verify a judge's repair of a wrong check or scene: fair check ignoring presented evidence's outcome, showing
+    both PASS and FAIL at relevant thresholds."""
+    if not isinstance(repair_result, dict):
+        raise Refused("check repair returned no result")
+    if repair_result.get("evidence_in_hand_determined") is True:
+        raise Refused("check repair must ignore whether the presented evidence will pass or fail")
+    if not (repair_result.get("pass_at_threshold") is True and repair_result.get("fail_at_threshold") is True):
+        raise Refused("repaired check must show both PASS and FAIL at relevant thresholds (pass=%r, fail=%r)"
+                      % (repair_result.get("pass_at_threshold"), repair_result.get("fail_at_threshold")))
+    return True
+
+
+def repaired_check_row_counts(row, sealed_verdicts):
+    """-> (True, "") when a check/scene row counts for its card's exit; if the builder repaired the check or scene,
+    it does NOT count until a sealed PASS look of kind `repaired_check` on that check with both readings passed."""
+    if not isinstance(row, dict):
+        return False, "row is not a dict"
+    if not (row.get("repaired_by") == "builder" or row.get("builder_repaired")):
+        return True, ""
+    cid = row.get("check") or row.get("test") or row.get("id")
+    for v in sealed_verdicts or ():
+        if not isinstance(v, dict) or v.get("void") or not v.get("sealed"):
+            continue
+        if v.get("kind") != "repaired_check" or v.get("verdict") != "PASS":
+            continue
+        if cid in (v.get("scope") or ()) or v.get("repaired_check") == cid:
+            if v.get("both_readings_shown") is True:
+                return True, ""
+    return False, "builder-repaired check %s owes a passed repaired_check look with both readings" % cid
+
+
+def assert_only_judge_writes_pass(actor, verdict_word, writer=None):
+    """Only a judge may write a PASS verdict: the program, the fixer and the builder cannot write one."""
+    if str(verdict_word or "").upper() != "PASS":
+        return True
+    if str(actor or "").lower() in NON_JUDGE_ACTORS or str(actor or "").lower() != "judge":
+        raise Refused("only a judge may write a PASS verdict; %r cannot write PASS" % actor)
+    if writer is not None and not str(writer).startswith("JUDGE."):
+        raise Refused("PASS verdict must be written under a JUDGE.<id> writer, not %r" % writer)
+    return True
+
+
+def detect_alternating_turns(history):
+    """Detect stop 3: counted work refusals of a version alternate A -> B -> A between two distinct line items and
+    the fixes between them changed at least one file in common.
+    history: [{"line_item": str, "fix_files": set/list of paths, "outcome"?: word}, ...] in round order.
+    -> (A, B, sorted_common_files) or None."""
+    counted = [r for r in (history or ())
+               if FC.read(r.get("outcome", FC.LK.MOD_FAILURE)).counts]
+    for r0, r1, r2 in zip(counted, counted[1:], counted[2:]):
+        a, b, a2 = r0.get("line_item"), r1.get("line_item"), r2.get("line_item")
+        if a and b and a != b and a2 == a:
+            f0 = set(r0.get("fix_files") or ())
+            f1 = set(r1.get("fix_files") or ())
+            common = sorted(f0 & f1)
+            if common:
+                return a, b, common
+    return None
+
+
+def _next_look_packet(mod, kind, published_sha, touched_items, role_file, bars, room_manifest, look_id):
+    """Build the neutral packet for look n+1 on `published_sha`: scope is every line item touched since the last
+    judged commit (builder changes included), and NEVER names any Problem of the look before."""
+    return {
+        "look_id": look_id,
+        "mod": mod,
+        "kind": kind,
+        "commit": published_sha,
+        "role_file": role_file,
+        "scope": list(touched_items),
+        "bars": {k: bars[k] for k in touched_items if isinstance(bars, dict) and k in bars},
+        "room": room_manifest["room"] if isinstance(room_manifest, dict) else None,
+        "files": list(room_manifest.get("files") or ()) if isinstance(room_manifest, dict) else [],
+    }
+
+
+def run_judge_loop(
+    root,
+    mod,
+    kind,
+    initial_commit,
+    initial_scope,
+    room,
+    role_file,
+    bars,
+    look_fn,
+    mod_fixer_fn=None,
+    check_repair_fn=None,
+    earlier_tests_fn=None,
+    class_red_test_fn=None,
+    neutral_fixer_fn=None,
+    alarm_fn=None,
+    touched_since_fn=None,
+    file_holds=None,
+    line_item_files=None,
+    prep_rec=None,
+    fixer_clone=None,
+    work_markers=(),
+    prior_bar_refusals=None,
+    max_dead_forks=8,
+):
+    """Run the judge loop for a version's scope (no count of rounds ends it!).
+    Stops on a line item ONLY at:
+    - first PASS (done!),
+    - stop 1: a fix turns red an earlier fix's test and the fixer classes it a real return (stops BOTH line items),
+    - stop 2: the same fault key (line_item, target_id, fault_class) comes back after a fix claimed to repair it,
+    - stop 3: refusals alternate A -> B -> A and the fixes between them changed a file in common (stops BOTH),
+    - a finding with no concrete case after one re-ask (recorded as polish; no fix, no new look).
+    Standing count of 2026-11-12: at the 3rd refusal of one bar in one version (counted across PASS), the bar's
+    criterion goes to `neutral_fixer_fn` and raises REFUSAL_NOTHING_COULD_EVER_PASS; if read sound, the loop goes on.
+    A dead fork (process killed/died) is classed through failure_class (KILLED), spends no trial/round, and forks again.
+    Only a judge's PASS completes a look."""
+    active = list(initial_scope)
+    commit = initial_commit
+    holds = file_holds if file_holds is not None else FileHold()
+    item_files = line_item_files or {}
+    bar_refusals = dict(prior_bar_refusals or {})
+    repaired_keys = {}          # line_item -> set of fault_key_tuple already claimed repaired
+    earlier_fix_tests = []      # [{"line_item", "test_id", "commit"}]
+    refusal_history = []        # [{"line_item", "fix_files"}]
+    stopped = {}                # line_item -> why
+    passed = set()
+    polish = []
+    needs_conductor = []
+    alarms = []
+    neutral_reads = []
+    looks = []
+    rounds = 0
+    dead_readings = []
+
+    while active:
+        scope_now = [li for li in active if li not in stopped and li not in passed]
+        if not scope_now:
+            break
+        # Verify fork vs cold start (never reuse a session that saw a packet or acted as fixer)
+        can_fork, _why = verify_fork_target(prep_rec, work_markers=work_markers, repo_root=root) if prep_rec else (False, "")
+        mode = "fork" if can_fork else "cold"
+        look_id = "LOOP-%s-%d-%s" % (mod, rounds + 1, uuid.uuid4().hex[:6])
+        pkt = _next_look_packet(mod, kind, commit, scope_now, role_file, bars, {"room": room, "files": []}, look_id)
+
+        res = look_fn(packet=pkt, mode=mode, commit=commit, round_no=rounds + 1, retry_concrete=False)
+        # Dead fork: process died -> void, spends NO trial/round, fork again
+        if isinstance(res, dict) and (res.get("dead") or res.get("status") == "killed"):
+            dead_readings.append(FC.read(FC.KILLED, str(res.get("why") or "fork process died")))
+            _counted, skipped = FC.count(dead_readings)
+            if skipped.get(FC.KILLED, 0) > max_dead_forks:
+                needs_conductor.append("dead forks exceeded safety guard (%d) on %s" % (max_dead_forks, mod))
+                break
+            continue
+
+        rounds += 1
+        actor = res.get("actor", "judge")
+        writer = res.get("writer") or ("JUDGE.%s" % look_id)
+        verdict = str(res.get("verdict") or "").upper()
+        assert_only_judge_writes_pass(actor, verdict, writer=writer)
+
+        looks.append({"round": rounds, "look_id": look_id, "commit": commit, "scope": list(scope_now),
+                      "mode": mode, "verdict": verdict, "packet": pkt})
+
+        if verdict == "PASS":
+            for li in scope_now:
+                passed.add(li)
+            active = [li for li in active if li not in passed and li not in stopped]
+            continue
+
+        if verdict != "REFUSE":
+            raise Refused("unexpected verdict word in judge loop: %r" % verdict)
+
+        refusals = list(res.get("refusals") or ())
+        # Check concrete case on each refusal; re-ask judge ONCE if any lacks a concrete case
+        lacking = [r for r in refusals if not has_concrete_case(r)[0]]
+        if lacking:
+            res_retry = look_fn(packet=pkt, mode=mode, commit=commit, round_no=rounds, retry_concrete=True)
+            if isinstance(res_retry, dict) and str(res_retry.get("verdict") or "").upper() == "REFUSE":
+                refusals = list(res_retry.get("refusals") or ())
+            concrete = []
+            for r in refusals:
+                ok_c, why_c = has_concrete_case(r)
+                if ok_c:
+                    concrete.append(r)
+                else:
+                    polish.append({"line_item": (r.get("key") or {}).get("line_item") or r.get("clause"),
+                                   "observed": r.get("observed"), "why": why_c})
+            refusals = concrete
+            if not refusals:
+                # Everything was polish with no concrete case -> no fix, no new look
+                for li in scope_now:
+                    stopped[li] = "recorded as polish (no concrete case)"
+                break
+
+        # Mark passed items in a mixed verdict (clauses in res.get("passed"))
+        for p_item in res.get("passed") or ():
+            c_id = p_item.get("clause") if isinstance(p_item, dict) else str(p_item)
+            if c_id in scope_now:
+                passed.add(c_id)
+
+        # Process each concrete refusal
+        new_commit = commit
+        for ref in refusals:
+            li = (ref.get("key") or {}).get("line_item") or ref.get("clause")
+            fkey = fault_key_tuple(ref)
+            # Standing count of 2026-11-12: 3rd refusal of one bar (counted across PASS) -> neutral fixer + alarm
+            bar_refusals[li] = int(bar_refusals.get(li, 0)) + 1
+            if bar_refusals[li] == 3:
+                alarm_why = "3rd refusal of bar %s in version on %s" % (li, mod)
+                alarms.append({"id": "REFUSAL_NOTHING_COULD_EVER_PASS", "bar": li, "why": alarm_why})
+                if alarm_fn:
+                    alarm_fn(li, alarm_why)
+                nf_verdict = "sound"
+                if neutral_fixer_fn:
+                    nf_res = neutral_fixer_fn(li, ref, list(looks))
+                    neutral_reads.append({"bar": li, "result": nf_res})
+                    nf_verdict = (nf_res or {}).get("criterion_verdict", "sound") if isinstance(nf_res, dict) else str(nf_res)
+                if nf_verdict != "sound":
+                    msg = "%s: neutral fixer read criterion %s on 3rd refusal (%s)" % (mod, nf_verdict, li)
+                    stopped[li] = msg
+                    needs_conductor.append(msg)
+                    continue
+
+            # Stop 2: the exact same fault key came back after an earlier fix claimed to repair it
+            if fkey in repaired_keys.get(li, set()):
+                msg = "%s: fault key %s returned on %s after an earlier fix claimed to repair it" % (mod, fkey, li)
+                stopped[li] = msg
+                needs_conductor.append(msg)
+                continue
+
+            # Stop 3: two line items take turns (A -> B -> A) and the fixes between them changed a file in common
+            alt = detect_alternating_turns(refusal_history + [{"line_item": li, "fix_files": set()}])
+            if alt:
+                a_li, b_li, common = alt
+                msg = ("%s: line items %s and %s took turns (A->B->A) on shared file(s) %s"
+                       % (mod, a_li, b_li, ", ".join(common)))
+                stopped[a_li] = msg
+                stopped[b_li] = msg
+                needs_conductor.append(msg)
+                continue
+
+            cver = str(ref.get("criterion_verdict") or "sound").lower()
+            if cver in ("flawed", "unattainable"):
+                # Judge repairs the wrong check/scene it found, ignoring presented evidence, showing PASS & FAIL
+                if check_repair_fn is None:
+                    raise Refused("check_repair_fn required for criterion_verdict=%s" % cver)
+                rep = check_repair_fn(refusal=ref, judge_session=res.get("judge_session"))
+                verify_check_repair(rep)
+                if rep.get("commit"):
+                    new_commit = rep["commit"]
+                continue
+
+            # Sound criterion -> fault of the mod: continue same judge session as fixer in fixer_clone
+            if mod_fixer_fn is None:
+                raise Refused("mod_fixer_fn required for sound refusal")
+            jsid = (res.get("judge_session") or {}).get("session_id") or res.get("session_id") or ("sess-" + look_id)
+            fspec = fixer_launch_spec(jsid, room, fixer_clone or os.path.join(root, "_fixer_clone"))
+            holds.hold(li, jsid, item_files.get(li, ()))
+            try:
+                fix = mod_fixer_fn(refusal=ref, launch=fspec, judge_session_id=jsid, commit=new_commit)
+                verify_mod_fix(fix, room)
+            finally:
+                holds.release(li)
+
+            new_commit = fix["commit"]
+            changed = list(fix.get("changed_files") or ())
+            repaired_keys.setdefault(li, set()).add(fkey)
+            refusal_history.append({"line_item": li, "fix_files": set(changed)})
+
+            # Stop 1: check earlier fix tests on new_commit
+            if earlier_fix_tests and earlier_tests_fn:
+                red_raw = earlier_tests_fn(new_commit, list(earlier_fix_tests))
+                red_earlier = red_raw if isinstance(red_raw, list) else []
+                broke = False
+                for et in red_earlier:
+                    cls = class_red_test_fn(et, fix) if class_red_test_fn else {"class": "real_return"}
+                    if (cls or {}).get("class") == "wrong_test":
+                        # Earlier test is wrong for the new behaviour: repair check & show both outcomes; stop nothing!
+                        verify_check_repair(cls)
+                    else:
+                        other_li = et["line_item"]
+                        msg = ("%s: fix for %s on %s broke earlier fix's test %s for %s (real return)"
+                               % (mod, li, new_commit[:12], et.get("test_id"), other_li))
+                        passed.discard(li)
+                        passed.discard(other_li)
+                        stopped[li] = msg
+                        stopped[other_li] = msg
+                        needs_conductor.append(msg)
+                        broke = True
+                if broke:
+                    continue
+
+            if fix.get("test_id"):
+                earlier_fix_tests.append({"line_item": li, "test_id": fix["test_id"], "commit": new_commit})
+
+        # Prepare scope for look n+1 on the published commit (including any builder changes landed beside the fix)
+        prev_commit = commit
+        commit = new_commit
+        remaining = [li for li in active if li not in passed and li not in stopped]
+        if touched_since_fn and commit != prev_commit:
+            extra_raw = touched_since_fn(prev_commit, commit)
+            extra_touched = extra_raw if isinstance(extra_raw, (list, tuple, set)) else ()
+            for li in extra_touched:
+                if li not in stopped:
+                    passed.discard(li)
+                    if li not in remaining:
+                        remaining.append(li)
+        active = remaining
+
+    return {
+        "mod": mod,
+        "commit": commit,
+        "rounds": rounds,
+        "dead_forks": len(dead_readings),
+        "passed": sorted(passed),
+        "stopped": stopped,
+        "polish": polish,
+        "needs_conductor": needs_conductor,
+        "alarms": alarms,
+        "neutral_reads": neutral_reads,
+        "bar_refusals": bar_refusals,
+        "looks": looks,
+    }
 
 
 def main(argv=None):

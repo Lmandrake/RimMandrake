@@ -159,9 +159,10 @@ consort with the builder until after his decision. This seems like a way faster 
   first. Or you make the fix that it names, test first.
 - A new fresh judge checks each repair, on the same condition: it gets the new captures, the state reads and the bar,
   and has no exchange with you or with an earlier judge before its decision.
-- The stop level: one inspection, then one check of each repair by a new judge; never a third look at the same
-  picture. What is still refused after the check goes on your item as a short list for the Conductor, not to a third
-  judge.
+- The stop level: for a mod, the judge loop repeats via forks until a judge passes, stopping only on a circle (a fix
+  breaks an earlier fix, the same fault key returns, or two line items alternate on a shared file) or a real stop
+  (`judge_beside.py`). For pipeline code, one inspection then one check of each repair (never a third look). What
+  stops on a circle goes to the Conductor with the record of rounds.
 - You keep the game for the whole of this. Release it when the last judge has decided.
 - Write each decision on the row that it judged (`observed`, with the path of the judge's record). The decision is
   evidence for your run. The decision replaces no stage. These blind boundaries stay as they are, each run started fresh: the

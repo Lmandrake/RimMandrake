@@ -3549,8 +3549,10 @@ older weak test is not challenged again. I am about 65% sure nothing slips throu
   (`mod/<Mod>/v<version>`). When the previous version cannot be read, every bar is in scope. A failure to look never
   narrows the round.
 - A next version whose bars and checks are all unchanged opens no round.
-- There is no second full cycle. A Problem that the round finds is repaired in the round, test first. One fresh reader
-  that did not make the repair validates each mod repair (§Touching code has a cost, the polish rule).
+- There is no second full cycle. A Problem that the round finds is repaired in the round, test first. For a mod's line
+  items, validation of each mod repair repeats by forks until a judge passes, stopping only on a circle (broken earlier
+  fix, repeated fault key, alternating line items on a shared file), the card's spend line or a real stop
+  (`judge_beside.py`; §A stage is a report card).
 - The exit of the blind challenge: the one round is done, and each repair has its fresh validation.
 - A move back into the blind challenge after the version's round is done (a road back from Stage 6 or his walk) opens
   no new round. The steward (the Conductor, or a capped run that the Dispatch tick launches for the Conductor's

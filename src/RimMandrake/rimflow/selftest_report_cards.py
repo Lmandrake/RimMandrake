@@ -1078,6 +1078,434 @@ def t_a_look_that_read_outside_its_room_is_void():
               "VOID (%s; %s)" % (res["void_reasons"], res2["verdict"]))
 
 
+# ------------------------------------------------------------------ the judge loop (ticket 3)
+def _loop_ref(li, target, fclass="wrong value", observed="returns wrong number on input", cver="sound"):
+    return {"clause": li, "observed": observed, "criterion_verdict": cver,
+            "key": {"line_item": li, "target_id": target, "fault_class": fclass}}
+
+
+def t_a_pass_ends_the_loop():
+    calls = []
+
+    def look_fn(packet, mode, commit, round_no, retry_concrete):
+        calls.append(round_no)
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.L1"}
+
+    out = JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1"], tempfile.mkdtemp(dir=_TMP),
+                            "roles/code_review.md", {"B1": "works"}, look_fn)
+    return ok(calls == [1] and out["rounds"] == 1 and out["passed"] == ["B1"] and not out["stopped"],
+              "a-pass-ends-the-loop: loop ends at first PASS (%s)" % out)
+
+
+def t_a_refusal_needs_its_concrete_case():
+    calls, fix_called = [], []
+
+    def look_fn(packet, mode, commit, round_no, retry_concrete):
+        calls.append((round_no, retry_concrete))
+        # No concrete input (target_id="") and vague observed ("looks meh") on both initial and retry
+        return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L1",
+                "refusals": [_loop_ref("B1", "", observed="meh")]}
+
+    out = JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1"], tempfile.mkdtemp(dir=_TMP),
+                            "roles/code_review.md", {"B1": "works"}, look_fn,
+                            mod_fixer_fn=lambda **k: fix_called.append(k))
+    return ok(calls == [(1, False), (1, True)] and not fix_called and out["rounds"] == 1
+              and len(out["polish"]) == 1 and out["polish"][0]["line_item"] == "B1",
+              "a-refusal-needs-its-concrete-case: vague refusal returned once, then recorded as polish with no fix "
+              "and no second look (calls=%s; fixes=%d; polish=%s)" % (calls, len(fix_called), out["polish"]))
+
+
+def t_the_judge_fixes_a_fault_of_the_mod_test_first():
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+    fixer_seen = []
+
+    def look_fn(packet, mode, commit, round_no, retry_concrete):
+        if round_no == 1:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.J1",
+                    "judge_session": {"session_id": "judge-sess-1"},
+                    "refusals": [_loop_ref("B1", "zero_input")]}
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.J2"}
+
+    def mod_fixer(refusal, launch, judge_session_id, commit):
+        fixer_seen.append((judge_session_id, launch["argv"]))
+        return {"commit": "b" * 40, "published_from": clone, "changed_files": ["Kernel.cs"],
+                "test_id": "T_ZERO", "red_on_judged": True, "green_on_fix": True}
+
+    out = JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1"], room, "roles/code_review.md",
+                            {"B1": "works"}, look_fn, mod_fixer_fn=mod_fixer, fixer_clone=clone)
+    # Without a red-before / green-after test, verify_mod_fix refuses
+    no_red_refused = False
+    try:
+        JB.verify_mod_fix({"commit": "b" * 40, "published_from": clone, "red_on_judged": False, "green_on_fix": True}, room)
+    except JB.Refused:
+        no_red_refused = True
+    return ok(out["passed"] == ["B1"] and fixer_seen and fixer_seen[0][0] == "judge-sess-1"
+              and "--resume" in fixer_seen[0][1] and "judge-sess-1" in fixer_seen[0][1] and no_red_refused,
+              "the-judge-fixes-a-fault-of-the-mod-test-first: same judge session continued as fixer; fix requires "
+              "red-before and green-after test (seen=%s; no_red_refused=%s)" % (fixer_seen[0][0], no_red_refused))
+
+
+def t_the_judge_repairs_the_check_it_finds_wrong():
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    repaired = []
+
+    def look_fn(packet, mode, commit, round_no, retry_concrete):
+        if round_no == 1:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.J1",
+                    "judge_session": {"session_id": "judge-chk-1"},
+                    "refusals": [_loop_ref("B1", "scene_1", cver="flawed")]}
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.J2"}
+
+    def repair_fn(refusal, judge_session):
+        repaired.append(judge_session["session_id"])
+        return {"commit": "c" * 40, "pass_at_threshold": True, "fail_at_threshold": True,
+                "evidence_in_hand_determined": False}
+
+    out = JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1"], room, "roles/code_review.md",
+                            {"B1": "works"}, look_fn, check_repair_fn=repair_fn)
+    biased_refused = one_sided_refused = False
+    try:
+        JB.verify_check_repair({"pass_at_threshold": True, "fail_at_threshold": True, "evidence_in_hand_determined": True})
+    except JB.Refused:
+        biased_refused = True
+    try:
+        JB.verify_check_repair({"pass_at_threshold": True, "fail_at_threshold": False, "evidence_in_hand_determined": False})
+    except JB.Refused:
+        one_sided_refused = True
+    return ok(out["passed"] == ["B1"] and repaired == ["judge-chk-1"] and biased_refused and one_sided_refused,
+              "the-judge-repairs-the-check-it-finds-wrong: judge repairs wrong check fairly showing PASS & FAIL; "
+              "biased or one-sided repair refused (repaired=%s; biased=%s; one_sided=%s)"
+              % (repaired, biased_refused, one_sided_refused))
+
+
+def t_the_fixer_publishes_from_a_clone_not_from_the_room():
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+    spec = JB.fixer_launch_spec("js-1", room, clone)
+    room_refused = False
+    try:
+        JB.verify_mod_fix({"commit": "b" * 40, "published_from": room, "red_on_judged": True, "green_on_fix": True}, room)
+    except JB.Refused:
+        room_refused = True
+    clone_ok = JB.verify_mod_fix({"commit": "b" * 40, "published_from": clone, "red_on_judged": True, "green_on_fix": True}, room)
+    return ok("--add-dir" in spec["argv"] and spec["argv"][spec["argv"].index("--add-dir") + 1] == clone
+              and room_refused and clone_ok is True,
+              "the-fixer-publishes-from-a-clone-not-from-the-room: fixer names pool clone via --add-dir; room "
+              "publish refused (clone=%s; room_refused=%s)" % (clone, room_refused))
+
+
+def t_the_builder_does_not_publish_a_held_file():
+    fh = JB.FileHold()
+    fh.hold("B1", "fixer-1", ["src/RimMandrake/TestMod/Kernel.cs"])
+    err = ""
+    try:
+        fh.check_builder_publish(["src/RimMandrake/TestMod/Kernel.cs"])
+    except JB.Refused as e:
+        err = str(e)
+    other_ok = fh.check_builder_publish(["src/RimMandrake/TestMod/Other.cs"])
+    fh.release("B1")
+    after_release = fh.check_builder_publish(["src/RimMandrake/TestMod/Kernel.cs"])
+    return ok("Path to pass" in err and "Kernel.cs" in err and other_ok is True and after_release is True,
+              "the-builder-does-not-publish-a-held-file: held file refused with path to pass; unheld file lands "
+              "(%r)" % err[:90])
+
+
+def t_the_next_look_judges_the_published_commit():
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+    allowed = [os.path.join(_TMP, "role_loop.md")]
+    open(allowed[0], "w").write("role")
+    tp = _write_transcript(os.path.join(_TMP, "p_loop.jsonl"), [_tool_entry("Read", {"file_path": allowed[0]})])
+    prep = JB.prepare_session(MOD, "blind_round", _TMP, allowed,
+                              lambda **k: {"session_id": k["session_id"], "transcript": tp})
+    seen = []
+
+    def look_fn(packet, mode, commit, round_no, retry_concrete):
+        seen.append((round_no, mode, commit, list(packet["scope"]), dict(packet)))
+        if round_no == 1:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L1",
+                    "judge_session": {"session_id": "js-1"},
+                    "refusals": [_loop_ref("B1", "zero_input", observed="unique_problem_xyz_phrase wrong value returned")]}
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.L2"}
+
+    def mod_fixer(refusal, launch, judge_session_id, commit):
+        return {"commit": "d" * 40, "published_from": clone, "changed_files": ["Kernel.cs"],
+                "test_id": "T1", "red_on_judged": True, "green_on_fix": True}
+
+    out = JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1"], room, "roles/code_review.md",
+                            {"B1": "b1", "B2": "b2"}, look_fn, mod_fixer_fn=mod_fixer,
+                            touched_since_fn=lambda old, new: ["B1", "B2"],  # B2 touched by builder alongside fix
+                            prep_rec=prep, fixer_clone=clone)
+    r2 = seen[1]
+    pkt2_str = json.dumps(r2[4])
+    return ok(r2[1] == "fork" and r2[2] == "d" * 40 and sorted(r2[3]) == ["B1", "B2"]
+              and "unique_problem_xyz_phrase" not in pkt2_str and sorted(out["passed"]) == ["B1", "B2"],
+              "the-next-look-judges-the-published-commit: look n+1 is a fork on published sha, includes builder-"
+              "touched B2, and names no prior Problem (%s)" % (r2[:4],))
+
+
+def t_a_fix_that_breaks_an_earlier_fix_stops_both_line_items():
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+
+    def look_fn(packet, mode, commit, round_no, retry_concrete):
+        if round_no == 1:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L1",
+                    "refusals": [_loop_ref("BAR_A", "sort_alpha")]}
+        if round_no == 2:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L2",
+                    "passed": [{"clause": "BAR_A"}],
+                    "refusals": [_loop_ref("BAR_B", "sort_entry")]}
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.L3"}
+
+    commits = iter(["b" * 40, "c" * 40])
+
+    def mod_fixer(refusal, launch, judge_session_id, commit):
+        li = refusal["key"]["line_item"]
+        return {"commit": next(commits), "published_from": clone, "changed_files": ["Sort.cs"],
+                "test_id": "T_" + li, "red_on_judged": True, "green_on_fix": True}
+
+    out = JB.run_judge_loop(
+        _TMP, MOD, "blind_round", "a" * 40, ["BAR_A", "BAR_B", "BAR_C"], room, "roles/code_review.md",
+        {"BAR_A": "alpha", "BAR_B": "entry", "BAR_C": "other"}, look_fn, mod_fixer_fn=mod_fixer,
+        earlier_tests_fn=lambda sha, tests: [t for t in tests if sha == "c" * 40 and t["line_item"] == "BAR_A"],
+        class_red_test_fn=lambda et, fix: {"class": "real_return"},
+        fixer_clone=clone,
+    )
+    return ok("BAR_A" in out["stopped"] and "BAR_B" in out["stopped"] and "BAR_C" in out["passed"]
+              and len(out["needs_conductor"]) == 1,
+              "a-fix-that-breaks-an-earlier-fix-stops-both-line-items: BAR_A and BAR_B stopped with one NEEDS "
+              "CONDUCTOR line while BAR_C passes (stopped=%s; passed=%s; nc=%d)"
+              % (sorted(out["stopped"]), out["passed"], len(out["needs_conductor"])))
+
+
+def t_a_test_classed_wrong_stops_no_line_item():
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+
+    def look_fn(packet, mode, commit, round_no, retry_concrete):
+        if round_no == 1:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L1",
+                    "refusals": [_loop_ref("BAR_A", "msg_text")]}
+        if round_no == 2:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L2",
+                    "passed": [{"clause": "BAR_A"}],
+                    "refusals": [_loop_ref("BAR_B", "msg_in_range")]}
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.L3"}
+
+    commits = iter(["b" * 40, "c" * 40])
+
+    def mod_fixer(refusal, launch, judge_session_id, commit):
+        li = refusal["key"]["line_item"]
+        return {"commit": next(commits), "published_from": clone, "changed_files": ["Msg.cs"],
+                "test_id": "T_" + li, "red_on_judged": True, "green_on_fix": True}
+
+    out = JB.run_judge_loop(
+        _TMP, MOD, "blind_round", "a" * 40, ["BAR_A", "BAR_B"], room, "roles/code_review.md",
+        {"BAR_A": "a", "BAR_B": "b"}, look_fn, mod_fixer_fn=mod_fixer,
+        earlier_tests_fn=lambda sha, tests: [t for t in tests if sha == "c" * 40 and t["line_item"] == "BAR_A"],
+        class_red_test_fn=lambda et, fix: {"class": "wrong_test", "pass_at_threshold": True,
+                                           "fail_at_threshold": True, "evidence_in_hand_determined": False},
+        fixer_clone=clone,
+    )
+    return ok(not out["stopped"] and sorted(out["passed"]) == ["BAR_A", "BAR_B"] and not out["needs_conductor"],
+              "a-test-classed-wrong-stops-no-line-item: earlier test classed wrong is repaired with both outcomes "
+              "and stops nothing (stopped=%s; passed=%s)" % (out["stopped"], out["passed"]))
+
+
+def t_the_same_key_again_stops_its_line_item():
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+    commits = iter(["b" * 40, "c" * 40, "d" * 40])
+
+    def mod_fixer(refusal, launch, judge_session_id, commit):
+        return {"commit": next(commits), "published_from": clone, "changed_files": ["Kernel.cs"],
+                "test_id": "T_" + refusal["key"]["target_id"], "red_on_judged": True, "green_on_fix": True}
+
+    # Case 1: same key returns -> stops line item with 1 NEEDS CONDUCTOR line
+    def look_same(packet, mode, commit, round_no, retry_concrete):
+        return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L%d" % round_no,
+                "refusals": [_loop_ref("B1", "scene_x", "overlap", observed="different words round %d" % round_no)]}
+
+    out1 = JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1"], room, "roles/code_review.md",
+                             {"B1": "works"}, look_same, mod_fixer_fn=mod_fixer, fixer_clone=clone)
+
+    # Case 2: identical prose words, DIFFERENT keys -> stops nothing, finishes PASS
+    def look_diff(packet, mode, commit, round_no, retry_concrete):
+        if round_no == 1:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L1",
+                    "refusals": [_loop_ref("B1", "scene_1", "overlap", observed="same exact prose description")]}
+        if round_no == 2:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L2",
+                    "refusals": [_loop_ref("B1", "scene_2", "overlap", observed="same exact prose description")]}
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.L3"}
+
+    out2 = JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1"], room, "roles/code_review.md",
+                             {"B1": "works"}, look_diff, mod_fixer_fn=mod_fixer, fixer_clone=clone)
+    return ok("B1" in out1["stopped"] and len(out1["needs_conductor"]) == 1
+              and not out2["stopped"] and out2["passed"] == ["B1"],
+              "the-same-key-again-stops-its-line-item: same key stops B1; same prose with different keys passes "
+              "(out1_stopped=%s; out2_passed=%s)" % (sorted(out1["stopped"]), out2["passed"]))
+
+
+def t_two_line_items_that_take_turns_stop_both():
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+
+    def make_look():
+        def look_fn(packet, mode, commit, round_no, retry_concrete):
+            if round_no == 1:
+                return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L1",
+                        "refusals": [_loop_ref("NIGHT", "night_1", "cannot be read")]}
+            if round_no == 2:
+                return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L2",
+                        "refusals": [_loop_ref("TERRAIN", "terr_1", "overlap")]}
+            if round_no == 3:
+                return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L3",
+                        "refusals": [_loop_ref("NIGHT", "night_2", "cannot be read")]}
+            return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.L4"}
+        return look_fn
+
+    c1 = iter(["b" * 40, "c" * 40, "d" * 40])
+    out_shared = JB.run_judge_loop(
+        _TMP, MOD, "blind_round", "a" * 40, ["NIGHT", "TERRAIN"], room, "roles/code_review.md",
+        {"NIGHT": "readable", "TERRAIN": "visible"}, make_look(),
+        mod_fixer_fn=lambda refusal, **k: {"commit": next(c1), "published_from": clone,
+                                           "changed_files": ["OverlayBackdrop.cs"],
+                                           "red_on_judged": True, "green_on_fix": True},
+        fixer_clone=clone,
+    )
+    c2 = iter(["b" * 40, "c" * 40, "d" * 40])
+    out_disjoint = JB.run_judge_loop(
+        _TMP, MOD, "blind_round", "a" * 40, ["NIGHT", "TERRAIN"], room, "roles/code_review.md",
+        {"NIGHT": "readable", "TERRAIN": "visible"}, make_look(),
+        mod_fixer_fn=lambda refusal, **k: {"commit": next(c2), "published_from": clone,
+                                           "changed_files": ["File_%s.cs" % refusal["key"]["line_item"]],
+                                           "red_on_judged": True, "green_on_fix": True},
+        fixer_clone=clone,
+    )
+    return ok("NIGHT" in out_shared["stopped"] and "TERRAIN" in out_shared["stopped"]
+              and len(out_shared["needs_conductor"]) == 1
+              and not out_disjoint["stopped"] and sorted(out_disjoint["passed"]) == ["NIGHT", "TERRAIN"],
+              "two-line-items-that-take-turns-stop-both: A->B->A on shared file stops both; disjoint files stop "
+              "nothing (shared=%s; disjoint=%s)" % (sorted(out_shared["stopped"]), out_disjoint["passed"]))
+
+
+def t_three_faults_on_one_bar_do_not_stop_the_loop():
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+    commits = iter(["b" * 40, "c" * 40, "d" * 40])
+
+    def look_fn(packet, mode, commit, round_no, retry_concrete):
+        if round_no == 1:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L1",
+                    "refusals": [_loop_ref("B1", "empty_target", "crash")]}
+        if round_no == 2:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L2",
+                    "refusals": [_loop_ref("B1", "through_wall", "wrong place")]}
+        if round_no == 3:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L3",
+                    "refusals": [_loop_ref("B1", "after_save_load", "wrong after save and load")]}
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.L4"}
+
+    out = JB.run_judge_loop(
+        _TMP, MOD, "blind_round", "a" * 40, ["B1"], room, "roles/code_review.md", {"B1": "works"}, look_fn,
+        mod_fixer_fn=lambda refusal, **k: {"commit": next(commits), "published_from": clone,
+                                           "changed_files": ["Kernel.cs"], "test_id": "T_" + refusal["key"]["target_id"],
+                                           "red_on_judged": True, "green_on_fix": True},
+        earlier_tests_fn=lambda sha, tests: [],
+        neutral_fixer_fn=lambda li, ref, looks: {"criterion_verdict": "sound"},
+        fixer_clone=clone,
+    )
+    return ok(not out["stopped"] and out["passed"] == ["B1"] and out["rounds"] == 4,
+              "three-faults-on-one-bar-do-not-stop-the-loop: 3 distinct keys on one bar keep going to PASS "
+              "(rounds=%d; passed=%s; stopped=%s)" % (out["rounds"], out["passed"], out["stopped"]))
+
+
+def t_the_third_refusal_of_a_bar_brings_the_neutral_fixer_and_the_alarm():
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+    commits = iter(["b" * 40, "c" * 40])
+    alarmed, neutral = [], []
+
+    # Simulate 2 earlier refusals followed by a PASS earlier in the version (`prior_bar_refusals={"B1": 2}`)
+    def look_fn(packet, mode, commit, round_no, retry_concrete):
+        if round_no == 1:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L3",
+                    "refusals": [_loop_ref("B1", "case_3", "wrong value")]}
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.L4"}
+
+    out = JB.run_judge_loop(
+        _TMP, MOD, "blind_round", "a" * 40, ["B1"], room, "roles/code_review.md", {"B1": "works"}, look_fn,
+        mod_fixer_fn=lambda refusal, **k: {"commit": next(commits), "published_from": clone,
+                                           "changed_files": ["Kernel.cs"], "red_on_judged": True, "green_on_fix": True},
+        neutral_fixer_fn=lambda li, ref, looks: (neutral.append(li) or {"criterion_verdict": "sound"}),
+        alarm_fn=lambda li, why: alarmed.append((li, why)),
+        prior_bar_refusals={"B1": 2},
+        fixer_clone=clone,
+    )
+    return ok(neutral == ["B1"] and len(alarmed) == 1
+              and out["alarms"][0]["id"] == "REFUSAL_NOTHING_COULD_EVER_PASS"
+              and out["passed"] == ["B1"] and not out["stopped"],
+              "the-third-refusal-of-a-bar-brings-the-neutral-fixer-and-the-alarm: 3rd refusal across PASS sends "
+              "criterion to neutral fixer, raises alarm, and goes on when sound (neutral=%s; alarms=%s; passed=%s)"
+              % (neutral, out["alarms"], out["passed"]))
+
+
+def t_a_repaired_check_owes_a_look():
+    row = {"check": "T_GAME", "verdict": "PASS", "repaired_by": "builder"}
+    before = JB.repaired_check_row_counts(row, [])
+    one_reading = JB.repaired_check_row_counts(row, [{
+        "sealed": True, "void": False, "kind": "repaired_check", "verdict": "PASS",
+        "scope": ["T_GAME"], "both_readings_shown": False,
+    }])
+    passed = JB.repaired_check_row_counts(row, [{
+        "sealed": True, "void": False, "kind": "repaired_check", "verdict": "PASS",
+        "scope": ["T_GAME"], "both_readings_shown": True,
+    }])
+    normal = JB.repaired_check_row_counts({"check": "T_OTHER", "verdict": "PASS"}, [])
+    return ok(before[0] is False and one_reading[0] is False and passed[0] is True and normal[0] is True,
+              "a-repaired-check-owes-a-look: builder-repaired check does not count until repaired_check look with "
+              "both readings passes (%s; %s; %s; %s)" % (before[0], one_reading[0], passed[0], normal[0]))
+
+
+def t_a_dead_fork_spends_no_trial():
+    calls = []
+
+    def look_fn(packet, mode, commit, round_no, retry_concrete):
+        calls.append(round_no)
+        if len(calls) == 1:
+            return {"dead": True, "status": "killed", "why": "SIGKILL"}
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.L1"}
+
+    out = JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1"], tempfile.mkdtemp(dir=_TMP),
+                            "roles/code_review.md", {"B1": "works"}, look_fn)
+    return ok(calls == [1, 1] and out["dead_forks"] == 1 and out["rounds"] == 1 and out["passed"] == ["B1"],
+              "a-dead-fork-spends-no-trial: killed fork is void, counts as no round, and forks again "
+              "(calls=%s; dead=%d; rounds=%d)" % (calls, out["dead_forks"], out["rounds"]))
+
+
+def t_the_loop_never_writes_a_pass_of_its_own():
+    refused = []
+    for actor in ("program", "fixer", "builder"):
+        try:
+            JB.assert_only_judge_writes_pass(actor, "PASS", writer="JUDGE.X")
+        except JB.Refused:
+            refused.append(actor)
+    loop_refused = False
+    try:
+        JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1"], tempfile.mkdtemp(dir=_TMP),
+                          "roles/code_review.md", {"B1": "works"},
+                          lambda **k: {"verdict": "PASS", "actor": "fixer", "writer": "FIXER.1"})
+    except JB.Refused:
+        loop_refused = True
+    judge_ok = JB.assert_only_judge_writes_pass("judge", "PASS", writer="JUDGE.L1")
+    return ok(refused == ["program", "fixer", "builder"] and loop_refused and judge_ok is True,
+              "the-loop-never-writes-a-pass-of-its-own: program, fixer and builder cannot write PASS; only judge "
+              "can (refused=%s; loop_refused=%s)" % (refused, loop_refused))
+
+
 
 
 def main(argv=None):
@@ -1124,7 +1552,23 @@ def main(argv=None):
              t_a_verdict_names_what_it_judged,
              t_a_picture_look_counts_on_the_build_that_it_saw,
              t_a_fix_that_a_look_has_read_gets_no_fresh_reader_ticket,
-             t_a_look_that_read_outside_its_room_is_void]   # named here: boundary_check reads which tests main() runs
+             t_a_look_that_read_outside_its_room_is_void,
+             t_a_pass_ends_the_loop,
+             t_a_refusal_needs_its_concrete_case,
+             t_the_judge_fixes_a_fault_of_the_mod_test_first,
+             t_the_judge_repairs_the_check_it_finds_wrong,
+             t_the_fixer_publishes_from_a_clone_not_from_the_room,
+             t_the_builder_does_not_publish_a_held_file,
+             t_the_next_look_judges_the_published_commit,
+             t_a_fix_that_breaks_an_earlier_fix_stops_both_line_items,
+             t_a_test_classed_wrong_stops_no_line_item,
+             t_the_same_key_again_stops_its_line_item,
+             t_two_line_items_that_take_turns_stop_both,
+             t_three_faults_on_one_bar_do_not_stop_the_loop,
+             t_the_third_refusal_of_a_bar_brings_the_neutral_fixer_and_the_alarm,
+             t_a_repaired_check_owes_a_look,
+             t_a_dead_fork_spends_no_trial,
+             t_the_loop_never_writes_a_pass_of_its_own]   # named here: boundary_check reads which tests main() runs
     argv = sys.argv[1:] if argv is None else argv
     only = None
     if "--only" in argv:

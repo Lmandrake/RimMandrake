@@ -534,7 +534,9 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
     concrete risk after `risk:` (this change, this possible wrong result); the change would move a bar, is a new
     feature of the mod, or is one of the owner's five acts.
   - A blind judge that sees a fault fixes the fault in its run, test first. A new blind judge, a run that did not make
-    the fix, then validates the fix. A judge that fixed is no longer blind to that fix.
+    the fix, then validates the fix. A judge that fixed is no longer blind to that fix. For a mod's line items, the
+    judge loop repeats via forks until a judge passes (stopping only on a circle, the card's spend line or a real stop,
+    `judge_beside.py`); for pipeline code, one fresh reader reads the fix once (no third read).
   - Polish never moves a bar. A pass never waits for a polish line that names a file that nobody changed.
   - Take an old polish line only after you read the line now and judge that it is still true. Delete a stale or wrong
     line, and do not do the work that it names.
@@ -736,7 +738,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - The round challenges only the checks of the bars that are new or changed in that version.
 - A first version has only new bars, so its round covers every check.
 - When the previous version cannot be read, every bar is in scope.
-- The judge repairs each Problem in the round, test first. One fresh reader validates each mod repair.
+- The judge repairs each Problem in the round, test first. Validation of a mod repair repeats by forks until a judge
+  passes (stopping on a circle, the card's spend line or a real stop; `judge_beside.py`).
 - The exit: the round is done, and each repair has its fresh validation.
 - A second round opens only on the Conductor's decision. A return to the stage after the round opens no round.
 - Full text: `design/RimMandrake/standing_rulings.md` §One blind round per mod version, new tests only.
@@ -818,7 +821,9 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - After its decision, a judge that refuses may ask questions and fix in the same game, test first. A new fresh judge
   checks each repair, on the same condition.
 - The builder keeps the game until the last judge has decided.
-- One inspection, then one check of each repair. Never a third look at the same picture.
+- For a mod's line items, the judge loop repeats via forks until a judge passes, stopping on a circle (broken earlier
+  fix, repeated fault key, alternating line items on a shared file), the card's spend line or a real stop
+  (`judge_beside.py`). For pipeline code, never a third look.
 - The blind round of a version (Stages 4 and 5), the fresh reader of a code fix and every other blind boundary stay as
   they are (§Touching code has a cost: a resume never crosses a blind boundary).
 - The step, its mechanics and their cost: `src/RimMandrake/rimflow/roles/builder.md`, the block "The fresh judge
