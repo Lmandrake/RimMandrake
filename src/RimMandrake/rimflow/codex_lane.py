@@ -1172,12 +1172,26 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
         if runs is None or any((runs.get(iid) or {}).get(k) for k in ("live", "bundle")):
             return refuse("the item is in a live run or the run records could not be read")
         if routed:
-            from whole_jobs import ARCH, STEVE, fleet_runs, owned_paths
+            from whole_jobs import ARCH, STEVE, fleet_runs, missing_provider_refusal, owned_paths, read_room
             if host not in (None, ARCH, STEVE) and (provider != "gemini" or host != GL.WORK_DESKTOP):
                 return refuse("choose Archmagi or SteveDesktop, or Work Desktop for Gemini")
             records, _ = (fx.get("whole_records") or fleet_runs)()
             if any(r["item"] == iid and r["status"] == "running" for r in records):
                 return refuse("another whole job is running this ticket")
+            room_fn = fx.get("whole_room") or read_room
+            dispatch_fx = dict(fx)
+            if host is not None:
+                try:
+                    reading = room_fn(host, provider)
+                except (OSError, ValueError, subprocess.SubprocessError):
+                    reading = None
+                else:
+                    perm = missing_provider_refusal(host, provider, reading, needs=item.get("needs") or "offline")
+                    if perm:
+                        return refuse(perm)
+                    dispatch_fx["whole_room"] = (
+                        lambda h, p, _h=host, _p=provider, _r=reading, _f=room_fn: _r if (h, p) == (_h, _p) else _f(h, p)
+                    )
             try:
                 paths = owned_paths(iid, brief)
             except ValueError as exc:
@@ -1190,7 +1204,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
             persist = lambda: LD._write(path, st)
             persist()
             try:
-                dispatch_queued(cfg, cst, iid, facts, now, dict(fx, persist_lane=persist))
+                dispatch_queued(cfg, cst, iid, facts, now, dict(dispatch_fx, persist_lane=persist))
             except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
                 recs[iid]["why"] = f"COULD NOT LOOK: routed job pickup: {exc}"
             persist()
@@ -1218,6 +1232,89 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
         execute(cfg, cst, out, facts, now, dict(fx, persist_lane=lambda: LD._write(path, st)))
         LD._write(path, st)
         return out["rows"][0]
+
+
+def withdraw(iid, why="", *, dry_run=False, fx=None, now=None):
+    """Remove a queued routed whole-job request that has no attempt, under tick.lock."""
+    import list_dispatch as LD
+    from whole_jobs import ARCH, change_file_block
+
+    fx = fx or {}
+    now = time.time() if now is None else now
+    directory = LD.sdir()
+    path = os.path.join(directory, "state.json")
+
+    def refuse(reason):
+        return {"item": iid, "decision": "refused", "why": reason}
+
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", iid or ""):
+        return refuse("give a ledger item ID")
+    with open(os.path.join(directory, "tick.lock"), "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            st = LD.saved_status("state.json")
+        except FileNotFoundError:
+            return refuse("no queued whole-job request for this item")
+        cst = st.get("codex_lane")
+        if cst is None:
+            return refuse("no queued whole-job request for this item")
+        if not isinstance(cst, dict) or not isinstance(cst.get("items", {}), dict):
+            raise ValueError("the dispatcher state has an invalid Codex lane")
+        recs = cst.setdefault("items", {})
+        rec = recs.get(iid)
+        if not isinstance(rec, dict):
+            return refuse("no queued whole-job request for this item")
+        state = rec.get("state")
+        if state != "queued":
+            if state == "sent":
+                host = rec.get("host") or ARCH
+                ref = rec.get("attempt") or rec.get("unit") or "unknown attempt"
+                return refuse(f"cannot withdraw: item is in state 'sent' ({ref} on {host}), not queued")
+            return refuse(f"cannot withdraw: item is in state '{state}', not queued")
+        request = rec.get("request")
+        if not (rec.get("direct") and isinstance(request, dict)):
+            return refuse("cannot withdraw: lane record is not a queued whole-job request")
+        if rec.get("attempt") or rec.get("unit"):
+            ref = rec.get("attempt") or rec.get("unit")
+            return refuse(f"cannot withdraw: queued item already has an attempt ({ref})")
+        provider = request.get("provider") or "codex"
+        preferred = request.get("preferred")
+        paths = list(request.get("paths") or [])
+        reason = (why or "").strip() or "withdrawn by hand"
+        if dry_run:
+            host_note = f" (host {preferred})" if preferred else ""
+            files_note = f" and return {len(paths)} owned file(s)" if paths else ""
+            return dict(
+                item=iid,
+                decision="would_withdraw",
+                why=f"would withdraw queued {provider} request{host_note}{files_note}",
+                provider=provider,
+                host=preferred,
+                paths=paths,
+            )
+        if paths:
+            (fx.get("routed_files") or change_file_block)(iid, paths, False)
+        recs.pop(iid)
+        entry = {
+            "item": iid,
+            "at": now,
+            "why": reason,
+            "provider": provider,
+            "preferred": preferred,
+            "queued_at": rec.get("queued_at"),
+            "prior_why": rec.get("why"),
+            "paths_returned": paths,
+        }
+        cst.setdefault("withdrawn", []).append(entry)
+        LD._write(path, st)
+        return dict(
+            item=iid,
+            decision="withdrawn",
+            why=reason,
+            provider=provider,
+            host=preferred,
+            paths_returned=paths,
+        )
 
 
 # ---- the work unit --------------------------------------------------------------------------------------------------
