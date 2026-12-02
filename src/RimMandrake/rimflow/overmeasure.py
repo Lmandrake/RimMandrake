@@ -222,7 +222,7 @@ def judge_reload_segment(segment_rows, prev_segment_rows, tests, relate, owed=No
     return judge(taken, tests, prior, relate, owed or (lambda _p: {}))
 
 
-def observe_looks_and_reloads(st, mod, version, looks, reload_segments, now, rd, fx=None):
+def observe_looks_and_reloads(st, mod, version, looks, reload_segments, now, rd, fx=None, baseline_looks=False):
     """Judge look packets and post-reload segments for `mod`, filing the fixed over-measure ticket
     (FIXED['look'] or FIXED['reload']) and writing one NEEDS CONDUCTOR line for each OVER finding."""
     fx = fx or {}
@@ -261,6 +261,10 @@ def observe_looks_and_reloads(st, mod, version, looks, reload_segments, now, rd,
         scope = list(lk.get("scope") or ())
         sig = _sig({"scope": sorted(scope), "commit": lk.get("commit")})
         if seen.get(k) == sig:
+            continue
+        if baseline_looks:
+            seen[k] = sig
+            out["baseline"] += 1
             continue
         try:
             rel_fn = lk.get("relate")
@@ -339,6 +343,163 @@ def _vkey(name):
     return (int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(4)) if m else None
 
 
+SEALED_LOOKS_REL = os.path.join("judge_looks", "verdicts.jsonl")
+
+
+def _previous_versions(vd, version):
+    prev = os.path.join(vd, "previous")
+    return sorted((v for v in (os.listdir(prev) if os.path.isdir(prev) else []) if _vkey(v) and v != version), key=_vkey)
+
+
+def _read_json_opt(path):
+    if not os.path.isfile(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        raise Unmeasured("%s cannot be read (%s)" % (path, e))
+
+
+def _bars_of(data):
+    if isinstance(data, list):
+        return [b["id"] if isinstance(b, dict) and b.get("id") else str(b) for b in data if b]
+    if isinstance(data, dict):
+        if isinstance(data.get("bars"), (list, dict)):
+            return _bars_of(data["bars"])
+        return [str(k) for k in data.keys()]
+    return []
+
+
+def _walk_passes_from_prev(vd, olds):
+    """-> {line_item: {verdict, version, commit, mod_sha}} from passed previous versions on disk."""
+    out = {}
+    prev = os.path.join(vd, "previous")
+    for v in olds:
+        pdir = os.path.join(prev, v)
+        rec = _read_json_opt(os.path.join(pdir, "stage_record.json"))
+        if isinstance(rec, dict):
+            if isinstance(rec.get("walk_passes"), dict):
+                for li, val in rec["walk_passes"].items():
+                    if isinstance(val, dict) and str(val.get("verdict") or "PASS").upper() == "PASS":
+                        c = val.get("commit") or val.get("mod_sha")
+                        out[li] = dict(val, version=v, commit=c, mod_sha=c)
+            else:
+                moves = [m for m in (rec.get("moves") or []) if isinstance(m, dict) and m.get("to") == "passed"]
+                if rec.get("stage") == "passed" or moves:
+                    c = rec.get("passed_commit") or rec.get("commit")
+                    if not c and moves:
+                        c = moves[-1].get("commit") or moves[-1].get("sha")
+                    if c:
+                        bars = _bars_of(rec.get("bars"))
+                        if not bars:
+                            lb = _read_json_opt(os.path.join(pdir, "locked_bars.json"))
+                            bars = _bars_of(lb)
+                        for b in bars:
+                            out[b] = {"verdict": "PASS", "version": v, "commit": c, "mod_sha": c}
+        wb_dir = os.path.join(pdir, "walk_brief")
+        if os.path.isdir(wb_dir):
+            for name in sorted(os.listdir(wb_dir)):
+                if re.match(r"^walk_\d+_result\.json$", name):
+                    wr = _read_json_opt(os.path.join(wb_dir, name))
+                    if isinstance(wr, dict) and wr.get("passes"):
+                        c = wr.get("commit") or wr.get("mod_sha")
+                        if c:
+                            for li in wr["passes"]:
+                                out[str(li)] = {"verdict": "PASS", "version": v, "commit": c, "mod_sha": c}
+    return out
+
+
+def _apply_verdict_to_prior(prior, rec):
+    commit = rec.get("commit") or rec.get("sha")
+    verdict = str(rec.get("verdict") or "").upper()
+    if verdict == "PASS":
+        for li in (rec.get("passed") or rec.get("scope") or ()):
+            prior[str(li)] = {"verdict": "PASS", "commit": commit, "mod_sha": commit, "look_id": rec.get("look_id")}
+    else:
+        for li in (rec.get("passed") or ()):
+            prior[str(li)] = {"verdict": "PASS", "commit": commit, "mod_sha": commit, "look_id": rec.get("look_id")}
+        for ref in (rec.get("refusals") or ()):
+            if isinstance(ref, dict):
+                key = ref.get("key") if isinstance(ref.get("key"), dict) else {}
+                li = key.get("line_item") or ref.get("line_item")
+                if li:
+                    prior.pop(str(li), None)
+
+
+def _look_item_tests(tt, item):
+    all_tests = tt.get("tests") if isinstance(tt, dict) and isinstance(tt.get("tests"), dict) else {}
+    if item in all_tests and isinstance(all_tests[item], dict):
+        return {item: all_tests[item]}
+    bars = tt.get("bars") if isinstance(tt, dict) else None
+    bar = None
+    if isinstance(bars, list):
+        bar = next((b for b in bars if isinstance(b, dict) and b.get("id") == item), None)
+    elif isinstance(bars, dict) and isinstance(bars.get(item), dict):
+        bar = bars[item]
+    if bar:
+        return {t: all_tests[t] for t in (bar.get("decides") or ()) if t in all_tests and isinstance(all_tests[t], dict)}
+    return {}
+
+
+def _look_relate(root, mod, tt, new_commit):
+    import rerun_relation as RR
+
+    def relate(passed):
+        if not new_commit:
+            raise Unmeasured("sealed look names no commit")
+        states = {}
+        for li, prec in passed.items():
+            p_sha = (prec or {}).get("commit") or (prec or {}).get("mod_sha")
+            ts = _look_item_tests(tt, li)
+            if not p_sha or not ts:
+                states[li] = "unreadable"
+                continue
+            res = RR.relate(root, mod, ts, {t: {"mod_sha": p_sha} for t in ts}, new=new_commit, compare_mod_lists=True)
+            st_set = {(res["rows"].get(t) or {}).get("state") for t in ts}
+            if "touched" in st_set:
+                states[li] = "touched"
+            elif st_set == {"untouched"}:
+                states[li] = "untouched"
+            else:
+                states[li] = "unreadable"
+        return states
+    return relate
+
+
+def disk_looks(root, mod, version):
+    """Read sealed non-void judge looks from `version/judge_looks/verdicts.jsonl` (with prior passes from
+    `version/previous/<v>/judge_looks/verdicts.jsonl`, earlier looks of this version, and passed previous walks)."""
+    import maturation as M
+    vd = os.path.join(M.mod_dir(root, mod), "version")
+    cur_rows = [r for r in _jsonl(os.path.join(vd, SEALED_LOOKS_REL))
+                if isinstance(r, dict) and r.get("sealed") and not r.get("void")]
+    if not cur_rows:
+        return []
+    olds = _previous_versions(vd, version)
+    walk_passes = _walk_passes_from_prev(vd, olds)
+    prior_passes = {}
+    prev = os.path.join(vd, "previous")
+    for v in olds:
+        for r in _jsonl(os.path.join(prev, v, SEALED_LOOKS_REL)):
+            if isinstance(r, dict) and r.get("sealed") and not r.get("void"):
+                _apply_verdict_to_prior(prior_passes, r)
+    tt, _ = table(root, mod)
+    out = []
+    for idx, rec in enumerate(cur_rows):
+        commit = rec.get("commit") or rec.get("sha")
+        out.append({
+            "look_id": str(rec.get("look_id") or ("look_%d" % (idx + 1))),
+            "commit": commit,
+            "scope": list(rec.get("scope") or ()),
+            "prior_passes": dict(prior_passes),
+            "walk_passes": dict(walk_passes),
+            "relate": _look_relate(root, mod, tt, commit),
+        })
+        _apply_verdict_to_prior(prior_passes, rec)
+    return out
+
+
 def all_runs(root, mod):
     """-> (version, [(run key, [rows])]): every in-game run of the mod, oldest version first; the current version last."""
     import maturation as M
@@ -349,7 +510,7 @@ def all_runs(root, mod):
     except (OSError, ValueError) as e:
         raise Unmeasured("version/VERSION.json cannot be read (%s)" % e)
     prev = os.path.join(vd, "previous")
-    olds = sorted((v for v in (os.listdir(prev) if os.path.isdir(prev) else []) if _vkey(v) and v != version), key=_vkey)
+    olds = _previous_versions(vd, version)
     out = []
     for v in olds:
         out += _runs_in(os.path.join(prev, v, "in_game"), v)
@@ -594,8 +755,17 @@ def observe(root, st, facts, now, rd, fx=None):
                 except Exception as e:      # noqa: BLE001  the line stays on the reading and the page
                     out["unmeasured"].append("%s: the NEEDS CONDUCTOR line was not written (%s)" % (k, e))
             seen[k] = sig
-        if f.get("looks") or f.get("reload_segments"):
-            observe_looks_and_reloads(st, mod, version, f.get("looks"), f.get("reload_segments"), now, rd, fx=fx)
+        if f.get("looks") is not None:
+            looks, looks_from_disk = f.get("looks"), False
+        else:
+            looks, looks_from_disk = [], True
+            try:
+                looks = disk_looks(root, mod, version)
+            except Unmeasured as e:
+                out["unmeasured"].append("%s: %s" % (mod, e))
+        if looks or f.get("reload_segments"):
+            observe_looks_and_reloads(st, mod, version, looks, f.get("reload_segments"), now, rd, fx=fx,
+                                      baseline_looks=(first and looks_from_disk))
     if first:
         om["baseline_at"] = now
     return rd

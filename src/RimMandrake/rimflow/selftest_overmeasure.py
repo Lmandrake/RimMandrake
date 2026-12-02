@@ -296,12 +296,96 @@ def t_planted_rows_ignored_in_prior():
         check("planted-rows-ignored-in-prior", ok_fail_ignored and ok_pass_ignored, (got, ok_fail_ignored, ok_pass_ignored))
 
 
+def t_disk_sealed_looks_judged_on_tick():
+    """observe() reads sealed looks from version/judge_looks/verdicts.jsonl and prior walk passes from
+    version/previous/<v>/stage_record.json even when facts carries no injected 'looks' list."""
+    with Repo() as r:
+        v = "design/concepts/%s/version" % MOD
+        # Add bars mapping BAR_A -> A, BAR_B -> B, BAR_WALK -> B into test_table.json
+        tt = {
+            "tests": {
+                "A": {"kind": "live", "stage": "6", "exercises": ["src/RimMandrake/TMod/Defs/a.xml"]},
+                "B": {"kind": "live", "stage": "6", "exercises": ["src/RimMandrake/TMod/Defs/b.xml"]},
+            },
+            "bars": [
+                {"id": "BAR_A", "decides": ["A"]},
+                {"id": "BAR_B", "decides": ["B"]},
+                {"id": "BAR_WALK", "decides": ["B"]},
+            ],
+        }
+        write(r.root, v + "/test_table.json", json.dumps(tt))
+        # Record a passed previous version 0.1.0 at c1 covering BAR_WALK
+        write(r.root, v + "/previous/0.1.0/stage_record.json", json.dumps({
+            "mod": MOD, "version": "0.1.0", "stage": "passed", "commit": r.c1, "bars": ["BAR_WALK"],
+        }))
+        verdicts_rel = v + "/judge_looks/verdicts.jsonl"
+        # 1) Pre-existing sealed look LOOK-1 at c1 passing BAR_A and BAR_B is baselined on the first tick
+        l1 = {"look_id": "LOOK-1", "mod": MOD, "kind": "blind_round", "commit": r.c1,
+              "scope": ["BAR_A", "BAR_B"], "verdict": "PASS", "passed": ["BAR_A", "BAR_B"],
+              "refusals": [], "void": False, "sealed": True}
+        rows(r.root, verdicts_rel, [l1])
+        st = {}
+        rd0, got0, _ = tick(r.root, st, {MOD: {"stage": "in_game", "live_units": []}})
+        ok_base = (not got0 and rd0["overmeasure"]["baseline"] >= 1)
+
+        # 2) New sealed look LOOK-2 at c2 (only a.xml changed) scopes BAR_A and untouched BAR_B -> OVER on BAR_B
+        l2 = {"look_id": "LOOK-2", "mod": MOD, "kind": "blind_round", "commit": r.c2,
+              "scope": ["BAR_A", "BAR_B"], "verdict": "PASS", "passed": ["BAR_A", "BAR_B"],
+              "refusals": [], "void": False, "sealed": True}
+        rows(r.root, verdicts_rel, [l1, l2])
+        rd1, got1, needs1 = tick(r.root, st, {MOD: {"stage": "in_game", "live_units": []}})
+        ok_over = (len(got1) == 1 and got1[0][0] == "look" and "BAR_B" in got1[0][1]
+                   and "BAR_A" not in got1[0][1] and bool(needs1))
+
+        # 3) New sealed look LOOK-3 after bumping a.xml scopes ONLY touched BAR_A -> nothing raised
+        c3 = bump(r.root, 3)
+        l3 = {"look_id": "LOOK-3", "mod": MOD, "kind": "blind_round", "commit": c3,
+              "scope": ["BAR_A"], "verdict": "PASS", "passed": ["BAR_A"],
+              "refusals": [], "void": False, "sealed": True}
+        rows(r.root, verdicts_rel, [l1, l2, l3])
+        _, got2, _ = tick(r.root, st, {MOD: {"stage": "in_game", "live_units": []}})
+        ok_touched = not got2
+
+        # 4) New sealed look LOOK-4 scopes untouched BAR_WALK (passed by 0.1.0 his walk) -> OVER on BAR_WALK
+        l4 = {"look_id": "LOOK-4", "mod": MOD, "kind": "blind_round", "commit": c3,
+              "scope": ["BAR_WALK"], "verdict": "PASS", "passed": ["BAR_WALK"],
+              "refusals": [], "void": False, "sealed": True}
+        rows(r.root, verdicts_rel, [l1, l2, l3, l4])
+        _, got3, _ = tick(r.root, st, {MOD: {"stage": "in_game", "live_units": []}})
+        ok_walk = (len(got3) == 1 and got3[0][0] == "look" and "BAR_WALK" in got3[0][1])
+
+        # 5) A REFUSE on BAR_B clears its prior PASS so a follow-up look on BAR_B is owed, not OVER
+        l5 = {"look_id": "LOOK-5", "mod": MOD, "kind": "blind_round", "commit": c3,
+              "scope": ["BAR_B"], "verdict": "REFUSE", "passed": [],
+              "refusals": [{"key": {"line_item": "BAR_B", "target_id": "x", "fault_class": "wrong"}}],
+              "void": False, "sealed": True}
+        l6 = {"look_id": "LOOK-6", "mod": MOD, "kind": "blind_round", "commit": c3,
+              "scope": ["BAR_B"], "verdict": "PASS", "passed": ["BAR_B"],
+              "refusals": [], "void": False, "sealed": True}
+        rows(r.root, verdicts_rel, [l1, l2, l3, l4, l5, l6])
+        _, got_ref, _ = tick(r.root, st, {MOD: {"stage": "in_game", "live_units": []}})
+        # LOOK-5 itself scoped untouched BAR_B (1 OVER), while LOOK-6 after REFUSE is owed (0 OVER)
+        ok_refuse = (len(got_ref) == 1 and "LOOK-5" in got_ref[0][1] and "LOOK-6" not in got_ref[0][1])
+
+        # 6) Corrupt verdicts.jsonl -> UNMEASURED, raises nothing and never crashes tick
+        write(r.root, verdicts_rel, "{not valid json\n")
+        rd4, got4, _ = tick(r.root, st, {MOD: {"stage": "in_game", "live_units": []}})
+        ok_corrupt = (not got4 and any("verdicts.jsonl" in u for u in rd4["overmeasure"]["unmeasured"]))
+
+        check("disk-sealed-looks-judged-on-tick",
+              ok_base and ok_over and ok_touched and ok_walk and ok_refuse and ok_corrupt,
+              {"base": (ok_base, rd0["overmeasure"], got0), "over": (ok_over, got1),
+               "touched": (ok_touched, got2), "walk": (ok_walk, got3),
+               "refuse": (ok_refuse, got_ref), "corrupt": (ok_corrupt, rd4["overmeasure"], got4)})
+
+
 def main():
     for t in (t_never_run_and_failed_are_owed, t_unreadable_owed_is_not_over, t_unmeasured_raises_nothing,
               t_no_site_check_is_owed, t_fixed_id_per_cause, t_repeat_reopens, t_retired_item_not_refiled,
               t_baseline_files_nothing, t_planted_untouched_raises, t_one_key_raises_once,
               t_touched_only_raises_nothing, t_live_run_waits, t_brief_over_raises, t_unlanded_raise_retries,
-              t_earlier_versions_are_prior, t_planted_rows_ignored_in_prior):
+              t_earlier_versions_are_prior, t_planted_rows_ignored_in_prior,
+              t_disk_sealed_looks_judged_on_tick):
         t()
     print("%d FAILED: %s" % (len(FAILS), ", ".join(FAILS)) if FAILS else "all passed")
     return 1 if FAILS else 0
