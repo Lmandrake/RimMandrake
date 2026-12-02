@@ -72,6 +72,7 @@ class World:
         self.dchain = {}
         self.autolocked, self.evidence = [], {}
         self.card_states = {}   # {mod: report_cards states} planted for the walk brief's card check
+        self.program_exits = []
         self.carded = []        # the program's card completions (the act autocard: report_cards.py)
 
     def fx(self):
@@ -79,6 +80,10 @@ class World:
             self.autolocked.append(mod)
             self.locked = True
             return "PUBLISHED fake-lock"
+
+        def autoexit(root, mod, stage, to, why):
+            self.program_exits.append((mod, stage, to))
+            return "PUBLISHED fake-exit"
 
         def autocard(root, mod, card, to, why, now=None, stage=None):
             self.carded.append((mod, card, to))
@@ -113,7 +118,7 @@ class World:
                 "open_items": lambda ids: self.items.get(ids[0], []) if self.items is not None else None,
                 "designer_state": lambda m: self.dstate.get(m), "designer_unit": lambda m: self.dunits.get(m),
                 "designer_chain": lambda m: self.dchain.get(m), "version_locked": lambda m: self.locked,
-                "version_evidence": lambda m: self.evidence.get(m, []), "autolock": autolock, "autocard": autocard,
+                "version_evidence": lambda m: self.evidence.get(m, []), "autolock": autolock, "autocard": autocard, "autoexit": autoexit,
                 # every card before the walk brief reads complete unless a check plants otherwise (report_cards.py)
                 "cards_states": lambda m: self.card_states.get(m) or {c: ("complete", "") for c in (
                     "offline_build", "blind_challenge", "in_game", "pre_human")},
@@ -265,6 +270,7 @@ def designer_lock_checks(root):
 
     def lane(r, ver, dst, locked, ev=None):
         try:
+            r["stage"] = "designer"
             A._designer_lane(r, "Graffiti", ver, dst, locked, **({"evidence": ev} if ev else {}))
         except TypeError as e:       # the base has no evidence hook: a FAIL, never a crash
             r["error"] = str(e)
@@ -281,11 +287,11 @@ def designer_lock_checks(root):
        % (r.get("decision"), str(r.get("card") or r.get("error"))[:120]))
     r = {}
     lane(r, "0.1.0", {"status": "locked", "stage": 5}, lambda m: True, ev=lambda m: [AGAINST])
-    ok(r.get("decision") == "steward" and r.get("steward_kind") == "designer_locked",
-       "evidence-for-ask 3: a locked tree with VERSION.json locked is the steward's advance, untouched by the lock")
-    r = {}
+    ok(r.get("decision") == "autoexit" and r.get("exit_to") == "preflight",
+       "evidence-for-ask 3: the program reads an already locked version and advances to preflight")
+    r = {"stage": "designer"}
     A._designer_lane(r, "Graffiti", "0.1.0", {"status": "drafting", "stage": 5}, lambda m: True)
-    ok(r.get("decision") == "steward", "designer lock: stage 5 with VERSION.json locked is the steward's advance")
+    ok(r.get("decision") == "autoexit", "designer lock: stage 5 with VERSION.json locked uses the program exit")
     r = {}
     lane(r, "UNMEASURED", {"status": "drafting", "stage": 5}, lambda m: False)
     ok(r.get("decision") == "designer_wait" and not r.get("aut") and not r.get("card"),
@@ -309,8 +315,9 @@ def designer_lock_checks(root):
     rd, g = run(w, ["Gf"], root)
     rd2, g2 = run(w, ["Gf"], root, now=CLOCK + 60)
     ok(w.autolocked == ["Gf"] and g("Gf").get("klass") == "launch" and "PUBLISHED" in str(g("Gf").get("why"))
-       and not w.cards and g2("Gf").get("decision") == "launched" and w.launched and w.launched[0][0] == "brief",
-       "evidence-for-ask 1: the tick locks 0.1.0 once (the act lands it), writes no card, then the steward advances "
+       and not w.cards and g2("Gf").get("decision") == "launched" and not w.launched
+       and w.program_exits == [("Gf", "designer", "preflight")],
+       "evidence-for-ask 1: the tick locks 0.1.0 once (the act lands it), writes no card, then the program advances "
        "the locked version (read %s / %s, locks %s, cards %d)" % (g("Gf").get("decision"), g2("Gf").get("decision"),
                                                                     w.autolocked, len(w.cards)))
     fresh_state()
@@ -334,7 +341,7 @@ def designer_lock_checks(root):
     w.facts = {"Gf": {"mod": "Gf", "stage": "designer", "live_units": []}}
     rd, g = run(w, ["Gf"], root)
     ok(not w.autolocked and g("Gf").get("decision") == "launched",
-       "evidence-for-ask 3: an already-locked version is never re-locked; the steward advances it")
+       "evidence-for-ask 3: the program advances an already-locked version without locking it again")
     upstream_wait_checks()
     evidence_and_act_checks()
 
@@ -839,36 +846,16 @@ def worked_after_checks(root):
 
 
 def rearrival_checks(root):
-    """RIMMANDRAKE_SEE_SECOND_ARRIVAL_AT_STEWARD_STAGE_NOT_SPENT: a steward stage's key was `<ver>|<stage>`, so a mod
-    that reached the stage again at the same version read its first arrival's steward as spent. Measured 2026-11-22
-    06:03Z: GimmeSomeSlack 0.1.1 reached the walk brief (Stage 7) at 04:33 PST 11-21, its steward (…-pre-h-1795265290)
-    wrote arrival_1 and advanced it to his walk; it went back to Stage 6 and arrived at Stage 7 again at 21:40 PST, and
-    read PAUSED 'the steward run is spent … ended and the state has not moved'. A steward booked before the mod's latest
-    arrival at the stage worked an earlier arrival, never this one."""
+    """A preflight or walk-brief state with no recorded inputs starts no reader."""
     for stage in ("pre_human", "preflight"):
         fresh_state()
-        facts = lambda arrived: {"mod": "S", "stage": stage, "version": "0.1.1", "live_units": [],  # noqa: E731
-                                 "owed": "steward", "exit": {"state": "not_met", "why": ["-"]},
-                                 "arrived": {stage: arrived}}
-        briefs = lambda w: [x for x in w.launched if x[0] == "brief"]  # noqa: E731
-        w = World({"S": facts(CLOCK - 60)})
-        rd, g = run(w, ["S"], root)
-        ok(g("S").get("klass") == "launch" and len(briefs(w)) == 1,
-           "re-arrival (%s): the first arrival gets one steward (read %s/%s)" % (
-               stage, g("S").get("klass"), g("S").get("decision")))
-        rd, g = run(w, ["S"], root, now=CLOCK + 900)
-        ok(g("S").get("decision") == "steward_spent" and len(briefs(w)) == 1,
-           "re-arrival (%s): that steward ended on the same arrival: spent, no second (read %s)" % (
-               stage, g("S").get("decision")))
-        w.facts = {"S": facts(CLOCK + 5000)}
-        rd, g = run(w, ["S"], root, now=CLOCK + 5600)
-        ok(g("S").get("klass") == "launch" and len(briefs(w)) == 2,
-           "re-arrival (%s): a later arrival at the same version is a new state, one steward (read %s/%s: %s)" % (
-               stage, g("S").get("klass"), g("S").get("decision"), str(g("S").get("status"))[:120]))
-        rd, g = run(w, ["S"], root, now=CLOCK + 6600)
-        ok(g("S").get("decision") == "steward_spent" and len(briefs(w)) == 2,
-           "re-arrival (%s): that second steward is spent too on its own arrival, never a third (read %s)" % (
-               stage, g("S").get("decision")))
+        w = World({"S": {"mod": "S", "stage": stage, "version": "0.1.1", "live_units": [],
+                         "owed": "steward", "exit": {"state": "not_met", "why": ["-"]},
+                         "arrived": {stage: CLOCK - 60}}})
+        for at in (CLOCK, CLOCK + 900):
+            _, get = run(w, ["S"], root, now=at)
+            ok(get("S").get("decision") == "blocked" and not w.launched,
+               "%s: program names the unreadable record and starts no steward" % stage)
 
 
 def main():

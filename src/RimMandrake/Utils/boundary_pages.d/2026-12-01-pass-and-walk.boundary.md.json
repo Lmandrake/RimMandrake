@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-pass-and-walk/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_walk_owes_checks.py"
+}

@@ -857,8 +857,11 @@ def main():
         ok("owner_said" not in cl and "intake_closed" not in cl and "owner_said" not in e["hand_steps"],
            "intake after a mod reached his walk asks him nothing (Evidence-for-Ask: his card only said wait for one "
            "full pass): %s" % cl)
-        ok(M.advance(root, "Pyrelands", "offline_build", by="CONDUCTOR", why="a Problem he saw: the ember")["ok"],
-           "his walk sends a Problem back to offline build")
+        ok(not M.advance(root, "Pyrelands", "offline_build", by="CONDUCTOR", why="a Problem he saw: the ember")["ok"]
+           and M.load(root, "Pyrelands")["stage"] == "his_walk", "a Problem at his walk leaves the stage there")
+        earlier = M.load(root, "Pyrelands")
+        earlier["stage"] = "offline_build"
+        M.write_text(root, "Pyrelands", M.RECORD, M.dump(earlier))
         cyc0 = M.load(root, "Pyrelands")["cycles"]
         ok(M.advance(root, "Pyrelands", "blind_challenge", by="BENCH", why="fixed")["ok"]
            and M.load(root, "Pyrelands")["cycles"] == cyc0

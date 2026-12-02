@@ -97,13 +97,11 @@ def t_walk_result_records_not_passed(tmp):
     r = run(root)
     rec = M.load(root, MOD)
     got = json.load(open(wpath(root))) if os.path.isfile(wpath(root)) else {}
-    mv = (rec.get("moves") or [{}])[-1]
-    check(r.get("ok") and rec["stage"] == "in_game" and got.get("verdict") == "not_passed"
+    check(r.get("ok") and rec["stage"] == "his_walk" and got.get("verdict") == "not_passed"
           and got.get("fix") == [FIX_A, FIX_B] and got.get("pick") == [PICK] and got.get("next_version") == [NEXT]
           and got.get("owner_said", {}).get("tsn") == str(RELEASE) and os.path.isfile(wpath(root, ext="md"))
-          and mv.get("from") == "his_walk" and mv.get("confirmed", {}).get("walk_result") == M.rel(
-              MOD, "%s/walk_2_result.json" % M.WALK_BRIEF_DIR),
-          "walk-result-records-not-passed", {"ok": r.get("ok"), "stage": rec["stage"], "file": got, "move": mv,
+          and got.get("to") == "his_walk" and r.get("path") == M.rel(MOD, M.walk_result_rel(2)),
+          "walk-result-records-not-passed", {"ok": r.get("ok"), "stage": rec["stage"], "file": got,
                                              "why": r.get("why")})
 
 
@@ -194,9 +192,18 @@ def t_walk_gate_unreadable_result_refuses(tmp):
           r[0].get("observed") if r else e["verdict"]["passed"])
 
 
+def historical_walk_result(root):
+    r = run(root)
+    rec = M.load(root, MOD)
+    rec["stage"] = "in_game"
+    rec["moves"].append({"from": "his_walk", "to": "in_game", "at": "2026-11-22T12:00:00Z",
+                         "confirmed": {"walk_result": r["path"]}})
+    M.write_text(root, MOD, M.RECORD, M.dump(rec))
+
+
 def t_tick_adopts_walk_road_back(tmp):
     root = fixture(tmp)
-    run(root)
+    historical_walk_result(root)
     s = {"road_back": {"caused_by": "RIMMANDRAKE_CONFIRM_WALKMOD_VISIT_SEVEN_OLD", "at": 1.0, "from": "in_game"}}
     MA.adopt_walk_road_back(root, MOD, s)
     rb = s.get("road_back") or {}
@@ -211,7 +218,7 @@ def t_tick_adopts_walk_road_back(tmp):
 
 def t_tick_adopts_once(tmp):
     root = fixture(tmp)
-    run(root)
+    historical_walk_result(root)
     s = {}
     MA.adopt_walk_road_back(root, MOD, s)
     first = json.dumps(s, sort_keys=True)
@@ -238,7 +245,7 @@ def t_tick_runs_no_fixer_on_pick_or_next(tmp):
     for i in (PICK, NEXT, other):
         append(root, "BENCH", {"seat": "BENCH", "event": "file", "id": i + "_CAUSED", "title": "selftest caused %s" % i,
                                "tsn": 4242000000000002000, "caused_by": ROUTE})
-    run(root)
+    historical_walk_result(root)
     s = {}
     MA.adopt_walk_road_back(root, MOD, s)
     rb = s.get("road_back") or {}

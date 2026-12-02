@@ -125,7 +125,6 @@ ROADS_BACK = {
     # in_game -> in_game: a failed line only the game can show stays Stage 6 work and opens the next visit (spec Stage 6
     # road back, "the lowest stage that can show the fault"; RIMMANDRAKE_CLOSE_OFFLINE_STAGE_ITEMS_OFFLINE_GAME_WAS_DEMANDED)
     "in_game": ("offline_build", "blind_challenge", "in_game"),
-    "his_walk": ("offline_build", "blind_challenge", "in_game"),
 }
 # "Offline stages never wait for a game" (spec §5). Only a Stage 6 record's runs may take the bridge or the game (Stage 8
 # is his walk on his machine); every other stage's holder, fixer and steward is offline
@@ -743,6 +742,14 @@ def _conductor_lock_problem(root, v):
     return CA.lock_problem(v, CT.owner_events(root, REPO))
 
 
+def design_version_locked(root, version):
+    state = str((version or {}).get("state") or "")
+    by = (version or {}).get("locked_by")
+    return bool(re.match(r"^locked(\s|$)", state)) and (
+        by == "owner" or (by == "pipeline" and version.get("per_ruling") == EVIDENCE_FOR_ASK)
+        or (by == "conductor" and _conductor_lock_problem(root, version) is None))
+
+
 def owner_event(root, owner, may_refuse_pass=False):
     """RIMMANDRAKE_REQUIRE_OWNER_EVENT_TO_PASS: --owner-said for a pass is OWNER:<tsn>, an event of his on the OWNER
     shard carrying byCard or ownerSaid that does not refuse the pass. -> (event, observed) or (None, why not).
@@ -908,6 +915,32 @@ def certificate(root, mod, to="blind_challenge"):
                     type(e).__name__, e)]}
 
 
+def read_preflight_exit(root, mod, version):
+    """Read the preflight's program record and the routes it gives its refusals."""
+    pf, err = read_json(root, mod, "version/preflight.json")
+    if not isinstance(pf, dict) or str(pf.get("version")) != str(version):
+        return False, "preflight.json for %s: %s" % (version, err or "another version")
+    if pf.get("verdict") == "pass":
+        return True, "preflight passes"
+    if pf.get("verdict") != "refuse":
+        return False, "preflight.json has no pass or refuse verdict"
+    failures = pf.get("refusals")
+    if not isinstance(failures, list):
+        failures = []
+        for check in pf.get("checks") or []:
+            if not isinstance(check, dict) or check.get("verdict") != "refuse":
+                continue
+            for r in check.get("refusals") or [check]:
+                failures.append({"id": check.get("id"), "route": (
+                    (r.get("route") or r.get("return_to") if isinstance(r, dict) else None)
+                    or check.get("route") or check.get("return_to"))})
+    def stage3(f):
+        route = str(f.get("return_to") or f.get("route") or "").strip().lower()
+        return bool(re.match(r"^(stage +)?3(?:\s|$)", route))
+    if failures and all(isinstance(f, dict) and stage3(f) for f in failures):
+        return True, "preflight routes all %d remaining refusals to offline build" % len(failures)
+    return False, "preflight has refusals outside offline build or no recorded route"
+
 def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, why=None, check_by=False, game_only=None):
     """-> {"ok", "verdict", "hand_steps"}: every clause of the move, passed or refused, as a refusal-contract verdict."""
     rec = load(root, mod) or {}
@@ -941,7 +974,7 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
             "criterion_verdict": "sound", "criterion_why": why_sound or "it is the spec's settled rule for this move",
             "new_since": "first"})
 
-    # order: forward one stage, or back along a drawn road
+    # Order for machine-read exits. His pass is recorded by owner-pass.
     i_cur = WORDS.index(cur) if cur in WORDS else -1
     forward = i_cur >= 0 and to in WORDS and WORDS.index(to) == i_cur + 1
     back = to in ROADS_BACK.get(cur, ())
@@ -1051,9 +1084,7 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
             # RIMMANDRAKE_REQUIRE_OWNER_EVENT_TO_PASS: "locked" as a word (a date may follow), locked by him, or by the
             # pipeline under his Evidence-for-Ask ruling (a new mod's 0.1.0 with no recorded evidence against it)
             by_ = str((v or {}).get("locked_by") or "")
-            lk = bool(re.match(r"^locked(\s|$)", st)) and (by_ == "owner" or (
-                by_ == "pipeline" and (v or {}).get("per_ruling") == EVIDENCE_FOR_ASK) or (
-                by_ == "conductor" and _conductor_lock_problem(root, v) is None))
+            lk = design_version_locked(root, v)
             clause("locked", "the Design Version is locked (VERSION.json state locked, by him or by the pipeline "
                    "under the Evidence-for-Ask ruling)",
                    lk, [rel(mod, "version/VERSION.json")],
@@ -1076,7 +1107,7 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                    would_pass="version/preflight.json written by a preflight run for version %s" % rec.get("version"),
                    fix="run the mod's preflight program and write version/preflight.json", cost="rerun",
                    why_sound="Stage 2 is a Python check of the build spec before a token is spent (carried)")
-            if pf is not None and str(pf.get("verdict")) != "pass":
+            if pf is not None and not read_preflight_exit(root, mod, rec.get("version"))[0]:
                 hand.append("steward_confirms")
                 clause("steward_confirms", "when the preflight refuses, the steward says the refusals left are "
                        "offline-build work, not a spec fault", bool(steward), [pref, req_ref],
@@ -1164,9 +1195,14 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                 # game build matches and neither the mod-list change nor the source change touches what it reads or
                 # exercises (build_match.py, read by read_ingame_exit)
                 n = max(1, len(ingame_openings(rec)))
-                bm = read_ingame_exit(root, mod, n).get("build_match")
-                bm_read = BM.summary(bm) if bm else "visit %d has no Exit block to read" % n
-                bm_good = bool(bm) and bm["read"] > 0 and not bm["rerun"] and not bm.get("deploy")
+                reading = read_ingame_exit(root, mod, n)
+                bm = reading.get("build_match")
+                if reading.get("builder_rows"):
+                    bm_read = reasons_said(reading["why"])
+                    bm_good = reading["state"] == "met"
+                else:
+                    bm_read = BM.summary(bm) if bm else "visit %d has no Exit block to read" % n
+                    bm_good = bool(bm) and bm["read"] > 0 and not bm["rerun"] and not bm.get("deploy")
                 bm_how = "none in the request"
                 if not bm_good and owner:   # his word passes it under exit_met's own rule (owner_override)
                     ev, bm_how = owner_override(root, mod, owner, ingame_openings(rec).get(n),
@@ -1224,14 +1260,11 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                    cost="rerun", why_sound="root CLAUDE.md, After a change, only the checks that the change touches run "
                    "again: those checks run before he walks the build (Pyrelands, 2026-11-24)")
             wb = read_walk_brief(root, mod, rec)
-            clause("walk_brief", "his walk brief for this arrival is written (%s), by an agent that made none of the "
-                   "evidence writes" % ", ".join(WALK_BRIEF_HEADINGS), not wb["why"], [wb["path"], rec_ref],
+            clause("walk_brief", "the walk brief for this arrival is written from the records",
+                   not wb["why"], [wb["path"], rec_ref],
                    observed="; ".join(wb["why"]) or "the brief %s is written by %s" % (wb["path"], wb.get("by")),
-                   would_pass="%s with its four headings filled and a written_by line naming a unit that made no move "
-                              "and no in-game row of this version" % wb["path"],
-                   fix="a fresh reader writes it per src/RimMandrake/rimflow/roles/walk_brief.md", cost="rerun",
-                   why_sound="his ruling of 2026-11-17 (RIMMANDRAKE_FOLD_STAGE_SEVEN_INTO_WALK_BRIEF_NO_VETO): one "
-                             "fresh read writes the walk brief; it has no veto, so this is the stage's only exit check")
+                   would_pass="%s with its walk, delta and gaps" % wb["path"],
+                   fix="write it with maturation.py walk-brief %s --out %s" % (mod, wb["path"]), cost="edit")
             if to == "his_walk":
                 # RIMMANDRAKE_STAGE_PYRELANDS_WALK_ON_ARCHSMALL_PENS_SMOKE_UNREAD: Pyrelands and FlowWorks reached his walk
                 # with no walk_stage.json, so walk_stage.py could not stage the walk in one command
@@ -1614,8 +1647,12 @@ def commit_move(root, mod, rec, jtext=None, extra=None, first=None, expect=None)
         for p in sorted(first or {}):
             if os.path.lexists(os.path.join(mod_dir(root, mod), p)):
                 raise FileExistsError("%s already exists: it is written once, never replaced" % rel(mod, p))
-        todo = sorted((first or {}).items()) + [(RECORD, dump(rec))] + (
-            [("journal.md", jtext)] if jtext is not None else []) + sorted((extra or {}).items())
+        todo = sorted((first or {}).items())
+        if rec is not None:
+            todo.append((RECORD, dump(rec)))
+        if jtext is not None:
+            todo.append(("journal.md", jtext))
+        todo.extend(sorted((extra or {}).items()))
         done = []
         try:
             for p, text in todo:
@@ -1864,7 +1901,7 @@ def scope_answer_problem(root, mod, v, new):
             % (sa, repair))
 
 
-def next_version(root, mod, by, why):
+def next_version(root, mod, by, why, *, confirmed=None):
     """RIMMANDRAKE_WRITE_STAGE_MOVES_ATOMICALLY: open the record of the version VERSION.json now names. Allowed when the
     record's version has passed, or VERSION.json names a newer version (the Designer opened it; locked or not). The old
     record is kept as version/stage_record_<version>.json; the new one starts at the Designer, or at preflight when
@@ -1900,6 +1937,8 @@ def next_version(root, mod, by, why):
             "cycles": {"visit": 0, "total": 0}, "pre_human_arrivals": 0, "spend": [],
             "moves": [{"from": "%s at %s" % (old, rec.get("stage")), "to": stage, "at": iso(t), "by": by, "why": why,
                        "version_from": old, "version_to": new}]}
+    if confirmed:
+        nrec["moves"][0]["confirmed"] = dict(confirmed)
     # the old version's numbered evidence is set aside first: the new counters start at 0, and a cycle_2 or visit_1
     # left in place reads as the new version's (design/specs/2026-11-19-maturation-record/boundary.md)
     aside = "%s/%s" % (PREVIOUS_DIR, re.sub(r"[^0-9A-Za-z.-]", "_", str(old)))
@@ -1962,7 +2001,7 @@ def numbered_evidence(root, mod):
     earlier_version_rows reads them, so the change relation, not the version move, decides which checks run again."""
     out = []
     for d, rx in ((BLIND_DIR, r"cycle_\d+$"), (INGAME_DIR, r"visit_\d+$|early_rows\.jsonl$"),
-                  (WALK_BRIEF_DIR, r"arrival_\d+\.md$")):
+                  (WALK_BRIEF_DIR, r"(?:arrival_\d+\.md|walk_build_arrival_\d+\.json|walk_\d+_result\.(?:json|md))$")):
         full = os.path.join(mod_dir(root, mod), d)
         out += ["%s/%s" % (d, f) for f in sorted(os.listdir(full) if os.path.isdir(full) else []) if re.match(rx, f)]
     return out
@@ -2282,6 +2321,12 @@ def gate_step(root, mod, _reread=False):
                 "next": "NEXT (OWNER, through the Conductor): he reviews the scope of the next version on the Designer's "
                         "page version/next_version/scope_proposal_<version>.md before it opens (owner 2026-11-26); "
                         "nothing here opens one"}
+    if cur == "his_walk":
+        return {"mod": mod, "version": rec.get("version"), "stage": cur, "stage_label": label(cur),
+                "since": rec.get("since"), "to": "passed", "passed": [], "refusals": [], "hand_steps": ["owner_said"],
+                "cycles": rec.get("cycles"), "spend": spend_by_stage({"spend": version_spend_rows(root, mod, rec)}),
+                "launch": "none at his walk",
+                "next": "NEXT (OWNER): after his pass, run maturation.py owner-pass %s --owner-event OWNER:<tsn>" % mod}
     to = WORDS[WORDS.index(cur) + 1]
     res = evaluate(root, mod, to, by="next", why="what is the next step")
     prog = [r for r in res["verdict"]["refusals"] if r["clause"] not in res["hand_steps"]]
@@ -2305,10 +2350,8 @@ def gate_step(root, mod, _reread=False):
         nxt = ("NEXT (wait on its live run, else PAUSED): visit %d is recorded without an exit block: its run writes one, "
                "or (nothing live) the mod is PAUSED until someone reads %s/SUMMARY.md" % (ing["visit"], ing["exit"]["record"]))
     elif ing and ing.get("owed") == "exit met":
-        nxt = ("NEXT (automatic: one steward run): visit %d: exit met (a program's reading of its record, the build "
-               "match with it: %s); the steward reads "
-               "%s/SUMMARY.md and confirms: maturation.py advance %s --to pre_human --by <SEAT> --why \"...\" "
-               "--steward-confirms \"...\"" % (ing["visit"], ing["exit"]["why"][0], ing["exit"]["record"], mod))
+        nxt = ("NEXT (automatic): visit %d: exit met (%s); the program completes the card and moves it "
+               "to the walk brief (advance --to pre_human)" % (ing["visit"], ing["exit"]["why"][0]))
     elif ing:
         nxt = ("NEXT (automatic: one steward run, then a fixer per item): visit %d: exit not met (%s); the steward reads "
                "%s/SUMMARY.md, files a named item for each mod-wrong line (and each wrong check a bar needs that the driver "
@@ -2327,9 +2370,8 @@ def gate_step(root, mod, _reread=False):
         nxt = ("NEXT (wait on its live run, else PAUSED): cycle %d is recorded without an exit block: its run writes one, "
                "or (nothing live) the mod is PAUSED until someone reads %s/SUMMARY.md" % (blind["cycle"], blind["exit"]["record"]))
     elif blind and blind.get("owed") == "exit met":
-        nxt = ("NEXT (automatic: one steward run): cycle %d: exit met (a program's reading of its record: %s); the steward reads "
-               "%s/SUMMARY.md and confirms: maturation.py advance %s --to in_game --by <SEAT> --why \"...\" "
-               "--steward-confirms \"...\"" % (blind["cycle"], blind["exit"]["why"][0], blind["exit"]["record"], mod))
+        nxt = ("NEXT (automatic): cycle %d: exit met (%s); the program completes the card and moves it "
+               "to in-game acceptance (advance --to in_game)" % (blind["cycle"], blind["exit"]["why"][0]))
     elif blind:
         import pipeline_control as PC       # the same count and limit the advance reads (`pipe show <Mod>`)
         at_limit = (PC.used(mod, "blind_cycles_total", blind.get("total") or 0)
@@ -2339,11 +2381,15 @@ def gate_step(root, mod, _reread=False):
                    "PAUSED: the version's one blind round is done, the Conductor decides" if at_limit else
                    "automatic: one steward run", blind["cycle"], reasons_said(blind["exit"]["why"]), blind["exit"]["record"], mod,
                    " --conductor-decision \"...\": one round per version" if at_limit else ""))
+    elif cur == "preflight":
+        ready, why = read_preflight_exit(root, mod, rec.get("version"))
+        nxt = "NEXT (%s): %s" % ("automatic" if ready else "preflight", why)
+    elif cur == "pre_human" and not [r for r in prog if r["clause"] != "walk_brief"]:
+        nxt = "NEXT (automatic): the program writes the walk brief and reads the exit to his walk"
     elif prog:
         tag = ("OWNER or the Designer's own launcher: maturation_dispatch.py status says which" if cur in (
                    "intake", "designer") else
                "automatic: the Dispatch tick launches a capped builder" if prog[0]["clause"] in BUILD_CLAUSES else
-               "automatic: one steward run" if cur in ("preflight", "pre_human") else
                "PAUSED, OPS_MATURATION_MOD_PAUSED: %s refuses it" % prog[0]["clause"])
         nxt = "NEXT (%s): %s; then maturation.py advance %s --to %s (%s refuses it now: %s)" % (
             tag, prog[0]["smallest_fix"]["what"], mod, to, prog[0]["clause"], prog[0]["observed"])
@@ -5199,13 +5245,14 @@ def pass_evidence(root, mod, rec, wid):
     old = wid.get("mod_sha")
     if old and SHA_RE.fullmatch(old):
         try:
-            live = {k: t for k, t in tests.items() if str(t.get("kind", "")).startswith("live")}
-            rows = BM.carried_rows(root, mod)
-            related = BM.RR.relate(root, mod, live, rows, new=old, compare_mod_lists=True)
-            ran.update(k for k, row in rows.items() if k in live and k in related["untouched"]
-                       and not LK.spoiled(row) and str(row.get("verdict", "")).upper() in ("PASS", "FAIL")
-                       and (row.get("mod_sha") != old or all(not wid.get(f) or wid[f] == row.get(f)
-                                                              for f in WALK_FIELDS[1:])))
+            for t, runs in BM.check_runs(root, mod).items():
+                if t not in tests or not str(tests[t].get("kind", "")).startswith("live"):
+                    continue
+                if any(LK.same_build(row, wid) and not LK.spoiled(row)
+                       and str(row.get("verdict", "")).upper() in ("PASS", "FAIL")
+                       and all(not wid.get(f) or wid[f] == row.get(f) for f in WALK_FIELDS[1:])
+                       for _, row in runs):
+                    ran.add(t)
             # Offline stamps hash their inputs in the current tree. Credit them only on matching mod files.
             if _g(root, "diff", "--quiet", old, "--", BM.RR.mod_root(mod)).returncode == 0:
                 for k, t in tests.items():
@@ -5218,16 +5265,18 @@ def pass_evidence(root, mod, rec, wid):
                         ran.add(k)
                 cv = certificate(root, mod)
                 refused = {r["bar"] for r in cv["rows"] if r["status"] == "REFUSED"}
+                stamps = [r for r in cv["rows"] if r["clause"] == "ran_on_this_build" and r["status"] == "PASS"]
+                ran.update(r["test"] for r in stamps if r.get("test"))
                 if "*" not in refused:
-                    certified = {r["bar"] for r in cv["rows"]
-                                 if r["clause"] == "ran_on_this_build" and r["status"] == "PASS"} - refused
+                    certified = {r["bar"] for r in stamps} - refused
                 notes.extend(cv.get("did_not_run") or [])
         except (OSError, ValueError, subprocess.SubprocessError) as e:
             notes.append("check evidence could not be read: %s" % e)
     return {"checks": sorted(checks - ran), "bars_without_certificate": sorted(bars - certified), "notes": notes}
 
 
-def record_owner_pass(root, mod, *, words=None, event=None, by="BENCH"):
+def record_owner_pass(root, mod, *, words=None, event=None, by="BENCH", why="His pass of this version",
+                      confirmed=None, evidence_note=None):
     """Record his pass without consulting stage order or requesting machine evidence."""
     rec = load(root, mod)
     if not rec or not _semver(rec.get("version")):
@@ -5247,9 +5296,14 @@ def record_owner_pass(root, mod, *, words=None, event=None, by="BENCH"):
         if not saved:
             return {"ok": False, "why": "%s is already passed but its pass record could not be read" % mod}
         paths = None
-        if not _not_own_repo(root) and _g(root, "status", "--porcelain", "--", rel(mod, prp)).stdout:
-            paths = pass_paths(root, mod, [prp], read_text(root, mod, "journal.md") is not None)
+        if not _not_own_repo(root):
+            pending = _g(root, "status", "--porcelain", "--", rel(mod, prp)).stdout
+            unpublished = _g(root, "log", "--format=%H", "origin/main..HEAD", "--", rel(mod, prp)).stdout
+            if pending or unpublished:
+                paths = pass_paths(root, mod, [prp], read_text(root, mod, "journal.md") is not None)
         return dict(tag_pass(root, mod, rec["version"], paths=paths, slender=True), ok=True)
+    if taken := pass_tag_taken(root, mod, rec["version"], remote=True):
+        return {"ok": False, "tag_taken": taken, "why": "a different commit already has tag %s" % taken}
     n = max(1, len(ingame_openings(rec)))
     wid = {"visit": n, "visit_record": rel(mod, "%s/visit_%d" % (INGAME_DIR, n)), "why": []}
     reading = WALK_READING % (rec.get("pre_human_arrivals") or 0)
@@ -5260,6 +5314,9 @@ def record_owner_pass(root, mod, *, words=None, event=None, by="BENCH"):
         if wid["why"]:
             # Without a saved walk reading the last visit's source cannot identify the build he actually walked.
             wid.pop("mod_sha", None)
+    if evidence_note:
+        wid["why"].append(evidence_note)
+        wid.pop("mod_sha", None)
     if not wid.get("mod_sha"):
         wid["why"].append("the recorded walk does not identify its source build")
     try:
@@ -5269,8 +5326,9 @@ def record_owner_pass(root, mod, *, words=None, event=None, by="BENCH"):
     rev = _g(root, "rev-parse", "HEAD")
     res = {"ok": True, "from": rec["stage"], "to": "passed", "verdict": {"passed": []},
            "revision": (rec["stage"], rec["version"], len(rec.get("moves") or []))}
-    return _write_advance(root, mod, "passed", by, "His pass of this version", res, owner=event or words,
-                          waits_on="his next scope decision", confirmed_extra={"pass_note": rel(mod, prp)},
+    return _write_advance(root, mod, "passed", by, why, res, owner=event or words,
+                          waits_on="his next scope decision",
+                          confirmed_extra=dict(confirmed or {}, pass_note=rel(mod, prp)),
                           owner_pass={"commit": rev.stdout.strip(), "build": wid, "unchecked": gaps,
                                       "authority": {"event": event, "tsn": str(ev["tsn"]) if ev else "", "words": words}})
 
@@ -5300,12 +5358,22 @@ def _not_own_repo(root):
     return None if top == os.path.realpath(root) else "%s is inside the clone %s, not its top" % (root, top)
 
 
-def pass_tag_taken(root, mod, version):
-    """-> the tag name when it already exists in root's clone (the pass is then refused before any write), else None."""
+def pass_tag_taken(root, mod, version, *, remote=False):
+    """Return the occupied tag name. Optionally check the remote for a tag this clone has never fetched."""
     name = PASS_TAG % (mod, version)
     if _not_own_repo(root):
         return None          # nothing to read: tag_pass then names the cause as untagged, step land
-    return name if _g(root, "rev-parse", "-q", "--verify", "refs/tags/" + name, timeout=30).returncode == 0 else None
+    ref = "refs/tags/" + name
+    if _g(root, "rev-parse", "-q", "--verify", ref, timeout=30).returncode == 0:
+        return name
+    if remote:
+        try:
+            result = _g(root, "ls-remote", "--tags", "origin", ref)
+        except (OSError, subprocess.SubprocessError):
+            return None  # transport will be reported at publish
+        if not result.returncode and result.stdout.strip():
+            return name
+    return None
 
 
 def pass_paths(root, mod, first, journal):
@@ -5695,18 +5763,31 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     base = "%s/visit_%d" % (INGAME_DIR, n)
     d = os.path.join(mod_dir(root, mod), base)
     out = {"visit": n, "record": rel(mod, base), "why": [], "rows": {}}
-    if not os.path.isdir(d) or lane_rows_only(d):
+    summary = read_text(root, mod, base + "/SUMMARY.md")
+    early, early_problem = [], None
+    try:
+        early = [dict(r, _early=True) for r in BM.early_rows(root, mod) if r["before_visit"] == n]
+    except ValueError as e:
+        early_problem = str(e)
+    visit_exists = os.path.isdir(d)
+    lane_only = visit_exists and lane_rows_only(d)
+    no_driver = not visit_exists or lane_only or not os.listdir(d)
+    builder_rows = no_driver and not summary and bool(early or early_problem)
+    if (not visit_exists or lane_only) and not builder_rows:
         out["state"] = "absent"
         return out
-    blk = ingame_exit_block(read_text(root, mod, base + "/SUMMARY.md"))
+    blk = ingame_exit_block(summary)
     out["claimed"] = blk
-    if not blk or not all(k in blk for k in INGAME_KEYS):
+    if not builder_rows and (not blk or not all(k in blk for k in INGAME_KEYS)):
         out["state"] = "no_exit_block"
         out["why"].append("%s/SUMMARY.md has no Exit block with %s%s" % (
             rel(mod, base), ", ".join(INGAME_KEYS), "" if blk is None else " (found: %s)" % (", ".join(sorted(blk))
                                                                                             or "none")))
         return out
     why = out["why"]
+    if builder_rows:
+        out.update(record=rel(mod, EARLY_FILE), builder_rows=True)
+        blk = {"exit_met": True, "ingame_rows": {}, "strange_open": 0, "savegame": None}
     if not blk["exit_met"]:
         why.append(DRIVER_SAYS_FALSE)
     checks = ingame_tests(tt)
@@ -5714,14 +5795,13 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         why.append("the test table names no stage-6 in-game check (kind live*, stage 6)")
     for t, f in LK.table_flaws(tt).items():
         why.append("%s%s: %s" % ("" if t.startswith("bar ") else "in-game check ", t, "; ".join(f)))
-    rows = _jsonl(os.path.join(d, "rows.jsonl"))
-    if rows is None:
-        why.append("rows.jsonl is missing")
-    # a live run a builder or fixer made before this visit is a row of it, read before its own (early_rows.jsonl)
-    try:
-        rows = [dict(r, _early=True) for r in BM.early_rows(root, mod) if r["before_visit"] == n] + list(rows or [])
-    except ValueError as e:
-        why.append("%s: no run's outcome is known to be clear" % e)
+    rows_path = os.path.join(d, "rows.jsonl")
+    rows = _jsonl(rows_path)
+    if rows is None and (not builder_rows or os.path.lexists(rows_path)):
+        why.append("rows.jsonl is missing or unreadable")
+    if early_problem:
+        why.append("%s: no run's outcome is known to be clear" % early_problem)
+    rows = early + list(rows or [])
     # a check this visit did not run keeps the last row of the latest earlier visit that ran it (owner, 2026-11-21:
     # only the checks a change touches run again); the build match below decides whether that row still counts
     # (a spoiled run speaks for nobody: a check with only spoiled runs here keeps its earlier row too, live_kinds.py)
@@ -5808,9 +5888,27 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     except OSError as e:
         why.append("the changes that landed while the mod stood at his walk could not be read (%s): whether a fresh "
                    "reader is owed is unknown" % e)
+    repaired = {t: r for t, r in last.items() if t in specs and
+                (r.get("repaired_by") == "builder" or r.get("builder_repaired"))}
+    if repaired:
+        import judge_beside as JB
+        sealed = []
+        try:
+            sealed = [r for r in JB.read_sealed_verdicts(root, mod) if r.get("kind") == "repaired_check"
+                      and r.get("seal_sha256") == JB._seal_digest(r)]
+        except (OSError, UnicodeError) as e:
+            why.append("the repaired checks' sealed verdicts could not be read (%s)" % e)
+        for t, r in repaired.items():
+            build = r.get("repair_commit") or r.get("mod_sha")
+            matching = [v for v in sealed if build and LK.same_build(
+                {"mod_sha": build}, {"mod_sha": v.get("commit")})]
+            counts, detail = JB.repaired_check_row_counts(r, matching)
+            if not counts:
+                why.append("in-game check %s: %s" % (t, detail))
+                lines_[t].update(count="unmeasured", why=detail)
     out["carried"] = sorted(carried)
     for t, _ in checks:
-        claim = blk["ingame_rows"].get(t)
+        claim = "pass" if builder_rows else blk["ingame_rows"].get(t)
         r = last.get(t)
         if claim is None and t in carried and str((r or {}).get("verdict", "")).upper() == "PASS":
             claim = "pass"          # carried from visit r["_visit"]: this visit's block need not list it
@@ -5863,7 +5961,8 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         if claim != "pass":
             why.append("in-game check %s reads %s in the block" % (t, claim or "nothing (left out)"))
         if r is None:
-            why.append("in-game check %s has no row in rows.jsonl" % t)
+            why.append("in-game check %s has no recorded row" % t if builder_rows else
+                       "in-game check %s has no row in rows.jsonl" % t)
             continue
         if v != "PASS" or cnt == "unhandled":
             why.append("in-game check %s: its last row reads %s%s" % (t, v or "no verdict", {
@@ -5910,6 +6009,35 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                    and SHA_RE.match(str(last[t].get("mod_sha") or ""))}, key=len)
     one = all(b.startswith(a) for i, a in enumerate(shas) for b in shas[i + 1:])
     out["build"] = shas[-1] if shas and one else None
+    if builder_rows:
+        # Stage 6 can finish before a walk save exists. Relate the recorded checks to the current source and tier,
+        # then let the walk preparation path read its own save and grid.
+        try:
+            relation = BM.RR.relate(root, mod, dict(checks), last, compare_mod_lists=True)
+            list_owed = BM.planned_list_owed(root, mod, checks, last, relation["new"])
+            stale = out["builder_owed"] = {}
+            for t, _ in checks:
+                if t not in last:
+                    continue
+                row = relation["rows"].get(t) or {}
+                if row.get("state") != "untouched" or t in list_owed:
+                    stale[t] = list_owed.get(t) or row.get("why") or "build relation unreadable"
+                    why.append("in-game check %s needs a row on the current build (%s)" % (t, stale[t]))
+                identity = last[t]
+                missing = [k for k in WALK_FIELDS[1:] if not identity.get(k)]
+                if missing:
+                    why.append("in-game check %s has no recorded %s" % (t, ", ".join(missing)))
+            unrun = unrun_owed(root, mod, tt, carried=BM.carried_rows(root, mod, n))
+            why.extend("in-game check %s is still UNRUN (%s)" % (r["check"], r["owed_why"])
+                       for r in unrun if r.get("check") in specs)
+            if relation.get("new"):
+                out["build"] = relation["new"]
+        except (OSError, ValueError, subprocess.SubprocessError) as e:
+            why.append("the builder rows' build match could not be read: %s" % e)
+        out["state"] = "not_met" if why else "met"
+        if not why:
+            why.append("recorded in-game rows cover %d checks on the current build" % len(checks))
+        return out
     # the BUILD MATCH (owner, 2026-11-17, RIMMANDRAKE_FOLD_STAGE_SEVEN_INTO_WALK_BRIEF_NO_VETO): a check's last row counts
     # only when its game build matches, and any changes to the mod or its reference list leave the check untouched.
     try:
@@ -6053,7 +6181,7 @@ def _owner_words_by_item(root, ids):
 def walk_result_md(mod, ver, n, data, titles, words):
     """-> the plain record of walk N for him and the next reader: the verdict, his passes, each list with each item's
     title and his own words quoted, and the fixer groups."""
-    head = {"fix": "Code defects: fixers run on the road back", "scene": "Scene defects: fixers run on the road back",
+    head = {"fix": "Code defects", "scene": "Scene defects",
             "pick": "Waiting for his pick: no fixer runs; each holds his next walk",
             "next_version": "Next version: not this one; holds nothing"}
     L = ["# %s %s: walk %d result, NOT PASSED" % (mod, ver, n), "",
@@ -6061,8 +6189,7 @@ def walk_result_md(mod, ver, n, data, titles, words):
          "- His words ending the walk: \"%s\" (OWNER:%s)." % (data["owner_said"].get("words"),
                                                              data["owner_said"].get("tsn"))
          if data.get("owner_said") else "- Ended by a Conductor decision: %s." % data.get("conductor_decision"),
-         "- Road back: %s to %s, recorded %s by %s (`maturation.py walk-result`)." % (
-             label("his_walk"), label(data["to"]), data["at"], data["by"]),
+         "- Findings recorded at %s on %s by %s." % (label("his_walk"), data["at"], data["by"]),
          "- Route item: `%s`." % data.get("item"), "- Why: %s" % data.get("why"), ""]
     if data.get("passes"):
         L += ["## Passes he stated", ""] + ["- %s" % p for p in data["passes"]] + [""]
@@ -6083,11 +6210,7 @@ def walk_result_md(mod, ver, n, data, titles, words):
 
 def walk_result(root, mod, to, by, why, owner=None, conductor=None, item=None, fix=(), pick=(), scene=(),
                 next_version=(), groups=(), passes=(), walked=None, joint=None):
-    """Record a Stage 8 walk that did NOT pass and take the road back in one locked write: writes
-    version/walk_brief/walk_<N>_result.json and .md once (N = pre_human_arrivals) and moves the record his_walk -> to.
-    -> {ok, why, path, move result}. Refuses, writing nothing, off his_walk, on an id with no ledger event, on a
-    result already written, or with neither his event nor a Conductor decision. joint: {save, mods} of a joint walk
-    (joint_walk), written into the result and the move's `confirmed`."""
+    """Record the findings and words from a walk in a locked write. Keep the legacy requested route as a note."""
     rec = load(root, mod)
     if rec is None or rec.get("stage") != "his_walk":
         return {"ok": False, "why": "%s stands at %s, not his_walk: only a Stage 8 walk has a walk result" % (
@@ -6123,22 +6246,18 @@ def walk_result(root, mod, to, by, why, owner=None, conductor=None, item=None, f
         return {"ok": False, "why": "%s already exists: a walk result is written once" % rel(mod, p)}
     t = now_ts()
     data = dict(lists, schema=1, mod=mod, version=rec.get("version"), arrival=n, verdict="not_passed", at=iso(t),
-                by=by, why=why, to=to, item=item, walked=walked, passes=list(passes or ()),
+                by=by, why=why, to="his_walk", requested_route=to, item=item, walked=walked, passes=list(passes or ()),
                 groups=[list(g) for g in groups or ()], conductor_decision=conductor, joint_walk=joint,
                 owner_said={"tsn": str(owner).split(":", 1)[-1], "words": str(ev.get("ownerSaid") or ev.get("byCard"))}
                 if ev else None)
     md = walk_result_md(mod, rec.get("version"), n, data, {i: known[i].get("title") for i in known},
                         _owner_words_by_item(root, ids))
-    res = advance(root, mod, to, by=by, why="walk %d not passed: %s" % (n, why), conductor=conductor, owner=owner,
-                  first_files={p: json.dumps(data, indent=1, sort_keys=True) + "\n", walk_result_rel(n, "md"): md},
-                  confirmed_extra=dict({"walk_result": rel(mod, p)}, **({"joint_walk": joint} if joint else {})),
-                  expect_stage="his_walk")
-    res["path"] = rel(mod, p)
-    if not res.get("ok"):
-        res.setdefault("why", "; ".join("%s: %s" % (r.get("clause"), r.get("observed"))
-                                        for r in (res.get("verdict") or {}).get("refusals") or []) or
-                       res.get("moved_meanwhile") or "the move was refused")
-    return res
+    expect = (rec["stage"], rec.get("version"), len(rec.get("moves") or []))
+    try:
+        commit_move(root, mod, None, first={p: dump(data), walk_result_rel(n, "md"): md}, expect=expect)
+    except (MovedMeanwhile, FileExistsError) as e:
+        return {"ok": False, "why": str(e)}
+    return {"ok": True, "path": rel(mod, p), "stage": "his_walk"}
 
 
 # --- the joint walk: one walk of several mods (owner 2026-11-28, "You may use more than one mod at a time to do a human
@@ -6168,9 +6287,7 @@ def joint_build_why(root, mod, save, identity=None, walk_build=None):
 
 def joint_walk(root, save, verdicts, by, why, walked=None, advance_fn=None, build_why=None):
     """Record one walk of several mods: verdicts {mod: {verdict: passed|not_passed|pending, owner, conductor, ...}}.
-    Each mod's verdict is applied by itself (a pass: its build check, then advance to passed; a fail: walk_result); a
-    refusal or an error on one mod never stops, moves or fails another. -> {mod: result}."""
-    advance_fn = advance_fn or advance
+    Each mod keeps its own verdict and findings. A build mismatch is written as evidence on the pass."""
     build_why = build_why or joint_build_why
     mods = list(verdicts)
     joint = {"save": save, "mods": mods}
@@ -6186,10 +6303,18 @@ def joint_walk(root, save, verdicts, by, why, walked=None, advance_fn=None, buil
             elif kind == "pending":
                 out[mod] = {"ok": True, "pending": True, "why": "no verdict yet: the mod stays at his_walk"}
             elif kind == "passed":
-                bw = build_why(root, mod, save)
-                out[mod] = {"ok": False, "why": bw} if bw else advance_fn(
-                    root, mod, "passed", by, "%s (joint walk of %s)" % (why, ", ".join(mods)), owner=v.get("owner"),
-                    conductor=v.get("conductor"), confirmed_extra={"joint_walk": joint})
+                try:
+                    bw = build_why(root, mod, save)
+                except Exception as e:
+                    bw = "the joint walk build could not be read (%s)" % e
+                authority = v.get("owner") or ""
+                owner_ref = authority.strip() if authority.strip().startswith("OWNER:") else None
+                if advance_fn:
+                    out[mod] = advance_fn(root, mod, "passed", by, why, owner=authority,
+                                          confirmed_extra={"joint_walk": joint})
+                else:
+                    out[mod] = record_owner_pass(root, mod, by=by, why=why, confirmed={"joint_walk": joint},
+                                                 event=owner_ref, words=authority, evidence_note=bw)
             else:
                 out[mod] = walk_result(root, mod, v.get("to") or "in_game", by, why, owner=v.get("owner"),
                                        conductor=v.get("conductor"), item=v.get("item"), fix=v.get("fix") or (),
@@ -6214,10 +6339,80 @@ def evidence_writers(root, mod, rec):
     return out
 
 
+def render_walk_brief(root, mod, *, spec=None, save=None):
+    """Render the walk from stored records. It does not stage or interrogate the game."""
+    import walk_stage as WS
+    rec = load(root, mod) or {}
+    v, _ = read_json(root, mod, "version/VERSION.json")
+    v = v or {}
+    tt, _ = read_json(root, mod, "version/test_table.json")
+    tt = tt or {}
+    version = rec.get("version") or v.get("version") or UNM
+    n = max(1, len(ingame_openings(rec)))
+    head = ["# %s %s walk brief" % (mod, version), "", "written_by: program", ""]
+    try:
+        cfg = WS.load_config(mod, path=spec, root=root)
+        save = save or cfg["save"]
+        grid = WS.grid_key_md(WS.grid_key([(mod, cfg)]), save).splitlines()[2:]
+        opening = ["Open save `%s`." % save, "", "Grid key (x, z, width, height)", ""] + grid
+    except WS.Stop as e:
+        opening = ["The walk specification could not be read (%s)." % e.why]
+
+    changes = []
+    if v.get("scope"):
+        changes.append("- Scope: %s" % v["scope"])
+    for key, label_ in (("bars_new", "New bars"), ("bars_changed", "Changed bars"),
+                        ("bars_added_after_lock", "Bars added after lock"), ("work_no_bar", "Other changes")):
+        values = v.get(key)
+        if isinstance(values, list) and values:
+            changes.append("- %s: %s." % (label_, ", ".join(str(x) for x in values)))
+    wr = read_walk_result(root, mod)
+    if wr["data"]:
+        changes.append("- Recorded walk findings: `%s`." % wr["path"])
+    pins = LN.notes(root, mod)
+    changes.extend("- Pin `%s`, cell `%s`: %s → %s (%s)." % (
+        p["id"], p["cell"], p["old"], p["new"], p["why"] or p["state"]) for p in pins["listed"])
+
+    gaps = ["- Bar `%s` is open; its raid scene is paused: %s." % (b, ", ".join(scenes))
+            for b, scenes in sorted(RP.open_bars(RP.read_scenes(root, mod, n, tt)).items())]
+    gaps += ["- Bar `%s` moved to the next version." % b for b in moved_to_next(root, mod, "bars")]
+    gaps += ["- %s" % w for w in wr["why"]]
+    if pins["why"]:
+        gaps.append("- Pins could not be read (%s)." % pins["why"])
+    try:
+        left, _ = ingame_to_run(root, mod, n + (1 if n in visit_numbers(root, mod) else 0), tt)
+        gaps.append("- Checks without a current passing row: %s." % (
+            ", ".join("`%s`" % k for k in left) if left else "none recorded"))
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        gaps.append("- The program could not read which in-game checks still need a row (%s)." % e)
+    passed, _ = read_json(root, mod, "%s/%s.json" % (PASS_RECORD_DIR, version))
+    if passed and isinstance(passed.get("unchecked"), dict):
+        gap = passed["unchecked"]
+        gaps.append("- Walked-build evidence is recorded in `%s` (%d checks without evidence, %d bars without a certificate)."
+                    % (rel(mod, "%s/%s.json" % (PASS_RECORD_DIR, version)), len(gap.get("checks") or []),
+                       len(gap.get("bars_without_certificate") or [])))
+    ids, ierr = locked_bars(root, mod)
+    ids = ids or [x["id"] for x in tt.get("bars") or [] if isinstance(x, dict) and x.get("id")]
+    by_bar = {x["id"]: x for x in tt.get("bars") or [] if isinstance(x, dict) and x.get("id")}
+    bars = ["- `%s`%s" % (b, " — " + ", ".join(by_bar[b].get("decides") or []) if b in by_bar
+                          and by_bar[b].get("decides") else "") for b in ids]
+    if ierr:
+        bars.append("- Locked bar record: %s." % ierr)
+    sections = [opening, changes or ["No changes listed in the version record."],
+                gaps or ["No gaps named in the records."], ["Use the grid key to find the stations in order."]]
+    for title, content in zip(WALK_BRIEF_HEADINGS, sections):
+        head += ["## " + title, ""] + content + [""]
+    return "\n".join(head + ["## Bars and deciding checks", ""] + (bars or ["No bars recorded."]) + [""])
+
+
+def walk_brief_rel(rec):
+    return "%s/arrival_%d.md" % (WALK_BRIEF_DIR, rec.get("pre_human_arrivals") or 0)
+
+
 def read_walk_brief(root, mod, rec):
     """-> {path, by, why[]}: this arrival's walk brief (version/walk_brief/arrival_<N>.md, N = pre_human_arrivals) with
     each heading of WALK_BRIEF_HEADINGS non-empty and a `written_by: <unit>` line naming no evidence writer."""
-    p = "%s/arrival_%d.md" % (WALK_BRIEF_DIR, rec.get("pre_human_arrivals") or 0)
+    p = walk_brief_rel(rec)
     out = {"path": rel(mod, p), "why": []}
     text = read_text(root, mod, p)
     if text is None:
@@ -6236,7 +6431,7 @@ def read_walk_brief(root, mod, rec):
     out["by"] = m.group(1) if m else None
     if not m:
         out["why"].append("the brief has no written_by: <unit> line")
-    elif m.group(1).lower() in evidence_writers(root, mod, rec):
+    elif m.group(1).lower() != "program" and m.group(1).lower() in evidence_writers(root, mod, rec):
         out["why"].append("written_by %s made evidence writes for this version (a move or an in-game row): the brief "
                           "is a fresh read" % m.group(1))
     tt, _ = read_json(root, mod, "version/test_table.json")
@@ -6914,7 +7109,11 @@ def walk_owed(root, mod, rec=None):
         n = max(1, len(ingame_openings(rec)))
         ex = read_ingame_exit(root, mod, n, tt)
         bm = ex.get("build_match")
-        if not bm:
+        if ex.get("builder_rows"):
+            out["owed"].update(ex.get("builder_owed") or {})
+            if ex["state"] != "met" and not out["owed"]:
+                out["why"].extend(ex["why"])
+        elif not bm:
             out["why"].append("visit %d gives no build match (its exit reads %s)" % (n, ex.get("state")))
         elif bm.get("walk_why"):
             out["why"].append("the walk build cannot be read: %s" % "; ".join(bm["walk_why"]))
@@ -6995,7 +7194,8 @@ def ingame_facts(root, mod, *, deploy_stamp=False):
     except Exception as e:      # a relation that cannot be read relates nothing: every check runs
         out["to_run"], out["counted_earlier"] = [k for k, _ in checks], []
         out["to_run_why"] = "the change relation could not be read (%s: %s)" % (type(e).__name__, e)
-    out["owed"] = ("blocked" if blocked else "run" if ex["state"] == "absent" else
+    out["owed"] = ("blocked" if blocked else "run" if ex["state"] == "absent" or (
+                       ex.get("builder_rows") and ex["state"] != "met") else
                    "no exit block" if ex["state"] == "no_exit_block" else
                    "exit met" if ex["state"] == "met" else "exit not met")
     return out
@@ -7406,6 +7606,11 @@ def build_parser():
     authority = op.add_mutually_exclusive_group(required=True)
     authority.add_argument("--owner-said", help="his pass in his own words")
     authority.add_argument("--owner-event", help="OWNER:<tsn> on the OWNER ledger")
+    wb = sub.add_parser("walk-brief", help="render the walk brief from the recorded evidence")
+    wb.add_argument("mod")
+    wb.add_argument("--spec", help="a recorded walk configuration for this sitting")
+    wb.add_argument("--save", help="the save name recorded by staging this sitting")
+    wb.add_argument("--out", help="write this file instead of standard output")
     tp = sub.add_parser("tag-pass", help="tag a passed version again: mod/<Mod>/v<version> on the commit that "
                                          "records its pass, pushed (the retry of a PASSED BUT NOT TAGGED)")
     tp.add_argument("mod")
@@ -7423,10 +7628,10 @@ def build_parser():
     a.add_argument("--game-only", help="ID[,ID...]: back to in_game from an offline stage; every named road-back item "
                                        "is open and needs the live game")
     a.add_argument("--json", action="store_true")
-    w = sub.add_parser("walk-result", help="record a Stage 8 walk that did NOT pass and take its road back "
-                                           "(design/specs/2026-11-22-walk-result/boundary.md)")
+    w = sub.add_parser("walk-result", help="record findings from his walk")
     w.add_argument("mod")
-    w.add_argument("--to", required=True, choices=ROADS_BACK["his_walk"])
+    w.add_argument("--to", choices=("offline_build", "blind_challenge", "in_game"),
+                   help="legacy route marker recorded with the finding")
     w.add_argument("--by", required=True)
     w.add_argument("--why", required=True)
     w.add_argument("--owner-said", help="OWNER:<tsn>, his event ending the walk")
@@ -7627,15 +7832,31 @@ def main(argv=None):
         print("  " + nx["tick"]["line"])
         print(nx["next"])
         return 0
-    if o.cmd == "owner-pass":
-        result = record_owner_pass(root, o.mod, words=o.owner_said, event=o.owner_event, by=o.by)
-        if not result["ok"]:
+    if o.cmd == "walk-brief":
+        text = render_walk_brief(root, o.mod, spec=o.spec, save=o.save)
+        if o.out:
+            os.makedirs(os.path.dirname(os.path.abspath(o.out)), exist_ok=True)
+            with open(o.out, "w", encoding="utf-8") as f:
+                f.write(text)
+        else:
+            print(text, end="")
+        return 0
+    if o.cmd == "owner-pass" or (o.cmd == "advance" and o.to == "passed" and o.owner_said):
+        event = o.owner_event if o.cmd == "owner-pass" else None
+        words = o.owner_said
+        if o.cmd == "advance" and words.strip().startswith("OWNER:"):
+            event, words = words.strip(), None
+        result = record_owner_pass(root, o.mod, words=words, event=event, by=o.by,
+                                   why=getattr(o, "why", "His pass of this version"))
+        if getattr(o, "json", False):
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+        elif not result["ok"]:
             print("PASS COULD NOT BE RECORDED: %s" % (result.get("why") or result.get("moved_meanwhile")))
-            return 1
-        if result.get("pass_record"):
-            print("PASSED %s: %s" % (o.mod, result["pass_record"]))
-        print(tag_line(result))
-        return 5 if result.get("untagged") else 0
+        else:
+            if result.get("pass_record"):
+                print("PASSED %s: %s" % (o.mod, result["pass_record"]))
+            print(tag_line(result))
+        return 5 if result.get("untagged") else 0 if result["ok"] else 1
     if o.cmd == "tag-pass":
         ver = o.version
         if not ver:
@@ -7699,8 +7920,7 @@ def main(argv=None):
                           groups=[[x.strip() for x in g.split("+") if x.strip()] for g in o.group],
                           passes=o.passes, walked=o.walked)
         if res.get("ok"):
-            print("WALK RECORDED %s: not passed; %s written; %s to %s" % (o.mod, res["path"], label("his_walk"),
-                                                                       label(o.to)))
+            print("WALK RECORDED %s: %s written at %s" % (o.mod, res["path"], label("his_walk")))
             return 0
         print("REFUSED: %s" % res.get("why"))
         return 1
@@ -7715,7 +7935,11 @@ def main(argv=None):
                          walked=jd.get("walked"))
         for m, r in res.items():
             print("%s %s: %s" % ("RECORDED" if r.get("ok") else "REFUSED", m, "pending, stays at his_walk"
-                                 if r.get("pending") else r.get("path") or r.get("why") or "moved"))
+                                 if r.get("pending") else r.get("path") or r.get("pass_record") or r.get("why") or "moved"))
+            if tag_line(r):
+                print(tag_line(r))
+        if any(r.get("untagged") for r in res.values()):
+            return 5
         return 0 if res and all(r.get("ok") for r in res.values()) else 1
     if o.cmd in ("live-row", "visit-row"):
         try:

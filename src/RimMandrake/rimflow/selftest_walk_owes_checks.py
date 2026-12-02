@@ -364,7 +364,7 @@ def t_a_fix_that_landed_at_the_walk_owes_a_reader():
 
 def t_the_tick_opens_the_visit():
     out = []
-    for stage in ("pre_human", "his_walk"):
+    for stage in ("pre_human",):
         tr = Tree(stage=stage, cs=True)
         tr.rows({t: tr.c0 for t in CHECKS})
         tr.unrun("sc_a", tr.c1)
@@ -412,24 +412,20 @@ def t_his_hold_keeps_the_walk():
     tr7.unrun("sc_a", tr7.c1)
     with Exit(bm()):
         g7, _ = tick(tr7, "pre_human", game="ArchBig: HIS HOLD")
-    return (got["decision"] == "owner" and not launches and "sc_a" in got["why"] and "HIS HOLD" in got["why"]
+    return (got["decision"] == "owner" and not launches and "sc_a" in got["why"] and "Checks owed on the record" in got["why"]
             and all(out) and g7["decision"] == "autovisit"), (got, launches, out, g7["decision"])
 
 
 def t_nothing_owed_changes_nothing():
-    out = []
-    for stage, want in (("his_walk", "owner"), ("pre_human", "steward")):
-        tr = Tree(stage=stage)
-        tr.rows({t: tr.c0 for t in CHECKS})
-        with Exit(bm()):
-            got, _ = tick(tr, stage)
-        out.append((got.get("decision") == want or got.get("aut") == want or want in str(got.get("steward_kind"))
-                    or got.get("steward_kind") == "stage", got.get("decision"), got.get("walk_note")))
-    return all(x[0] and x[1] != "autovisit" and not x[2] for x in out), out
+    tr = Tree(stage="his_walk")
+    tr.rows({t: tr.c0 for t in CHECKS})
+    with Exit(bm()):
+        got, launches = tick(tr, "his_walk")
+    return got["decision"] == "owner" and not launches and not got.get("walk_note"), got
 
 
 def t_an_unlanded_visit_move_puts_files_back():
-    tr = Tree(stage="his_walk")
+    tr = Tree(stage="pre_human")
     tr.rows({t: tr.c0 for t in CHECKS})
     tr.unrun("sc_a", tr.c1)
 
@@ -451,21 +447,21 @@ def t_an_unlanded_visit_move_puts_files_back():
         except RuntimeError as e:
             raised = "land.sh" in str(e)
     now = snap()
-    return raised and now == was and M.load(tr.root, MOD)["stage"] == "his_walk", (raised, sorted(set(now) ^ set(was)))
+    return raised and now == was and M.load(tr.root, MOD)["stage"] == "pre_human", (raised, sorted(set(now) ^ set(was)))
 
 
 def t_a_visit_planned_on_a_stage_the_record_left_moves_nothing():
-    tr = Tree(stage="his_walk", cs=True)
+    tr = Tree(stage="pre_human", cs=True)
     tr.rows({t: tr.c0 for t in CHECKS})
     tr.unrun("sc_a", tr.c1)
     with Exit(bm(rerun=["sc_c"])):
         st = {"mods": {MOD: {}}}
-        got, launches = tick(tr, "his_walk", st=st)
+        got, launches = tick(tr, "pre_human", st=st)
         planned = got["decision"] == "autovisit"
         # another run moves the record between the plan and the act (the walk-findings route, FlowWorks 2026-11-25)
         rec = M.load(tr.root, MOD)
         rec["stage"] = "offline_build"
-        rec["moves"].append({"from": "his_walk", "to": "offline_build", "at": "2026-11-25T20:16:31-08:00", "by": "BENCH"})
+        rec["moves"].append({"from": "pre_human", "to": "offline_build", "at": "2026-11-25T20:16:31-08:00", "by": "BENCH"})
         tr.put(tr.c("version/stage_record.json"), M.dump(rec))
         landed = []
         A.execute(tr.root, {"seat": "BENCH"}, st, [got], launches, 1000, fx={
@@ -480,6 +476,166 @@ def t_a_visit_planned_on_a_stage_the_record_left_moves_nothing():
         planned, got.get("decision"), got.get("why"), failed, s.get("form_repairs"), after["stage"], landed)
 
 
+def t_his_walk_keeps_findings():
+    tr = Tree(stage="his_walk", cs=True)
+    tr.put(tr.c("version/in_game/visit_1/rows.jsonl"), json.dumps(
+        {"test": "sc_a", "mod_sha": tr.c0, "verdict": "FAIL", "class": "MOD"}) + "\n")
+    tr.unrun("sc_a", tr.c1)
+    with Exit(bm(rerun=["sc_a"])):
+        got, launches = tick(tr, "his_walk")
+        gate = M.evaluate(tr.root, MOD, "offline_build", by="BENCH", why="a failed line")
+    rec = M.load(tr.root, MOD)
+    return (not launches and got["decision"] == "owner" and "sc_a" in got["why"]
+            and "Recorded failing checks: sc_a" in got["why"] and not gate["ok"] and rec["stage"] == "his_walk"), (got, gate["ok"])
+
+
+def t_builder_rows_complete_ingame():
+    outcomes = {}
+    for case in ("all", "missing", "stale"):
+        tr = Tree(stage="in_game", cs=True)
+        ids = CHECKS[:-1] if case == "missing" else CHECKS
+        for t in ids:
+            M.record_early_row(tr.root, MOD, "FIXTURE", {
+                "test": t, "verdict": "PASS", "outcome": "SUCCESS", "site_checked": True, "site": {"fixture": True},
+                "mod_sha": tr.c0 if t == "sc_c" and case == "stale" else tr.c2,
+                "game": "ArchBig", "command": t, "evidence": "fixture", "mod_hash": "fixture mod",
+                "game_build": "fixture game", "held": [], "active_mods": ["fixture.mod"], "tier": "t"})
+        ex = M.read_ingame_exit(tr.root, MOD, 1)
+        gate = M.evaluate(tr.root, MOD, "pre_human", steward="program read")
+        outcomes[case] = (ex["state"], " ".join(ex["why"]), gate["ok"])
+    return (outcomes["all"][0] == "met" and outcomes["all"][2]
+            and all(outcomes[k][0] != "met" and not outcomes[k][2] and "sc_c" in outcomes[k][1]
+                                                 for k in ("missing", "stale"))), outcomes
+
+
+def t_unfinished_driver_keeps_the_visit_open():
+    tr = Tree(stage="in_game")
+    row = {"verdict": "PASS", "outcome": "SUCCESS", "site_checked": True, "site": {"fixture": True},
+           "mod_sha": tr.c2, "game": "ArchBig", "command": "fixture", "evidence": "fixture",
+           "mod_hash": "fixture mod", "game_build": "fixture game", "held": [], "active_mods": ["fixture.mod"],
+           "tier": "t"}
+    M.record_early_row(tr.root, MOD, "FIXTURE", dict(row, test="sc_a"))
+    tr.put(tr.c("version/in_game/visit_1/rows.jsonl"),
+           "".join(json.dumps(dict(row, test=t)) + "\n" for t in ("sc_b", "sc_c")))
+    tr.put(tr.c("version/in_game/visit_1/strange.jsonl"), '{"id":"unexplained-finding"}\n')
+    result = M.read_ingame_exit(tr.root, MOD, 1)
+    return result["state"] == "no_exit_block", result["why"]
+
+
+def t_builder_repaired_row_keeps_its_judge_look():
+    import judge_beside as JB
+    tr = Tree(stage="in_game")
+    row = {"verdict": "PASS", "outcome": "SUCCESS", "site_checked": True, "site": {"fixture": True},
+           "mod_sha": tr.c2, "game": "ArchBig", "command": "fixture", "evidence": "fixture",
+           "mod_hash": "fixture mod", "game_build": "fixture game", "held": [], "active_mods": ["fixture.mod"],
+           "tier": "t"}
+    for t in CHECKS:
+        M.record_early_row(tr.root, MOD, "FIXTURE", dict(row, test=t, builder_repaired=t == "sc_a"))
+    read = lambda: M.read_ingame_exit(tr.root, MOD, 1)
+    absent = read()
+    look = {"sealed": True, "kind": "repaired_check", "verdict": "PASS", "scope": ["sc_a"],
+            "both_readings_shown": True, "commit": tr.c2}
+    tr.put(tr.c(JB.SEALED_REL), json.dumps(dict(look, seal_sha256="bad digest")) + "\n")
+    invalid = read()
+    old = dict(look, commit=tr.c0)
+    tr.put(tr.c(JB.SEALED_REL), json.dumps(dict(old, seal_sha256=JB._seal_digest(old))) + "\n")
+    stale = read()
+    tr.put(tr.c(JB.SEALED_REL), json.dumps(dict(look, seal_sha256=JB._seal_digest(look))) + "\n")
+    valid = read()
+    return (all(x["state"] != "met" for x in (absent, invalid, stale)) and "repaired_check" in " ".join(absent["why"])
+            and valid["state"] == "met"), (absent["why"], invalid["why"], stale["why"], valid["why"])
+
+
+def t_recorded_walk_brief():
+    tr = Tree(stage="pre_human")
+    tr.put(tr.c("version/walk_stage.json"), json.dumps({
+        "save": "WalkFixture", "stations": [{"name": "a station", "number": 12, "rect": [10, 20, 3, 4]}]}))
+    tr.put(tr.c("version/VERSION.json"), json.dumps({"version": VER, "scope": "Fixture delta"}))
+    tr.put(tr.c("version/locked_bars.json"), json.dumps({"ids": ["fixture_bar"], "version": VER}))
+    p = M.walk_brief_rel(M.load(tr.root, MOD))
+    os.remove(os.path.join(tr.d, p))
+    landed = []
+    with Exit(bm()):
+        A.card_and_land(tr.root, MOD, "pre_human", "his_walk", "fixture checks stand",
+                        land=lambda subject, paths: landed.extend(paths) or "PUBLISHED fixture",
+                        stage="pre_human")
+    rec = M.load(tr.root, MOD)
+    txt = M.read_text(tr.root, MOD, p)
+    return (rec["stage"] == "his_walk" and M.rel(MOD, p) in landed
+            and all(word in txt for word in ("WalkFixture", "| 12 | a station | 10, 20, 3, 4 |", "Fixture delta",
+                                             "fixture_bar", "sc_a", "written_by: program"))), (landed, txt[:250])
+
+
+def t_program_exit_readings():
+    tr = Tree(stage="designer")
+    tr.put(tr.c("version/VERSION.json"), json.dumps({"version": VER, "state": "locked", "locked_by": "owner"}))
+    tr.put(tr.c("version/locked_bars.json"), json.dumps({"ids": ["fixture_bar"], "version": VER}))
+    landed = []
+    land = lambda subject, paths: landed.extend(paths) or "PUBLISHED fixture"
+    A.program_exit_and_land(tr.root, MOD, "designer", "preflight", "fixture locked version", land=land)
+    stages = [M.load(tr.root, MOD)["stage"]]
+    decisions = []
+    for route in ("1", "3"):
+        tr.put(tr.c("version/preflight.json"), json.dumps({
+            "version": VER, "verdict": "refuse", "refusals": [{"check": "test", "return_to": route}]}))
+        row_, launches = tick(tr, "preflight")
+        decisions.append((row_.get("aut"), launches))
+    A.program_exit_and_land(tr.root, MOD, "preflight", "offline_build", "fixture preflight", land=land)
+    stages.append(M.load(tr.root, MOD)["stage"])
+    return (decisions == [(None, []), ("autoexit", [MOD])] and stages == ["preflight", "offline_build"]
+            and landed.count(M.rel(MOD, M.RECORD)) == 2), (decisions, stages, landed)
+
+
+def t_program_exit_rolls_back_refusals_and_lands_archives():
+    tr = Tree(stage="designer")
+    tr.put(tr.c("version/VERSION.json"), json.dumps({"version": "0.2.0", "state": "locked", "locked_by": "owner"}))
+    saved = M.lock_bars
+    try:
+        def pin(root, mod, by, why):
+            M.write_text(root, mod, M.LOCKED_BARS, json.dumps({"ids": ["fixture_bar"], "version": VER}))
+            return {"ok": True}
+        M.lock_bars = pin
+        try:
+            A.program_exit_and_land(tr.root, MOD, "designer", "preflight", "fixture lock",
+                                    land=lambda *a: "fixture must not land")
+        except RuntimeError:
+            pass
+        clean_refusal = not os.path.exists(os.path.join(tr.d, M.LOCKED_BARS))
+    finally:
+        M.lock_bars = saved
+    tr.put(tr.c("version/VERSION.json"), json.dumps({"version": VER, "state": "locked", "locked_by": "owner"}))
+    tr.put(tr.c(M.LOCKED_BARS), json.dumps({"ids": ["fixture_bar"], "version": VER}))
+    rec = M.load(tr.root, MOD)
+    rec["version"] = M.UNM
+    M.write_text(tr.root, MOD, M.RECORD, M.dump(rec))
+    row = "version/in_game/visit_1/rows.jsonl"
+    tr.put(tr.c(row), "fixture archived evidence\n")
+    findings = M.walk_result_rel(1)
+    tr.put(tr.c(findings), '{"arrival": 1}\n')
+    tr.commit("version record with evidence")
+    dst = "%s/%s/%s" % (M.PREVIOUS_DIR, M.UNM, row.removeprefix("version/"))
+
+    def reject(subject, paths):
+        raise RuntimeError("fixture landing refused")
+
+    try:
+        A.program_exit_and_land(tr.root, MOD, "designer", "preflight", "fixture lock", land=reject)
+    except RuntimeError:
+        pass
+    restored = M.read_text(tr.root, MOD, row) == "fixture archived evidence\n" and not M.read_text(tr.root, MOD, dst)
+    landed = []
+    try:
+        A.program_exit_and_land(tr.root, MOD, "designer", "preflight", "fixture lock",
+                                land=lambda subject, paths: landed.extend(paths) or "PUBLISHED fixture")
+    except RuntimeError:
+        pass
+    new = M.load(tr.root, MOD)
+    program = (new["moves"][-1].get("confirmed") or {}).get("program_exit")
+    return (clean_refusal and restored and program is True and M.rel(MOD, row) in landed
+            and M.rel(MOD, dst) in landed and M.rel(MOD, findings) in landed
+            and M.read_walk_result(tr.root, MOD)["data"] is None), (clean_refusal, restored, program, landed)
+
+
 def main():
     tests = (t_an_unrun_row_is_owed_until_a_row_on_its_commit_or_later, t_a_check_that_left_the_table_is_not_owed,
              t_the_visit_brief_lists_only_owed_unrun_rows, t_an_owed_unrun_check_runs_in_the_next_visit,
@@ -487,7 +643,10 @@ def main():
              t_stage_six_exit_waits_for_the_unrun_rows, t_no_walk_while_a_check_is_owed, t_could_not_look_is_not_clean,
              t_stage_seven_goes_back_only_for_an_owed_check, t_a_fix_that_landed_at_the_walk_owes_a_reader, t_the_tick_opens_the_visit, t_his_hold_keeps_the_walk,
              t_nothing_owed_changes_nothing, t_an_unlanded_visit_move_puts_files_back,
-             t_a_visit_planned_on_a_stage_the_record_left_moves_nothing)
+             t_a_visit_planned_on_a_stage_the_record_left_moves_nothing, t_his_walk_keeps_findings,
+             t_builder_rows_complete_ingame, t_builder_repaired_row_keeps_its_judge_look, t_recorded_walk_brief,
+             t_program_exit_readings, t_unfinished_driver_keeps_the_visit_open,
+             t_program_exit_rolls_back_refusals_and_lands_archives)
     bad = 0
     for t in tests:
         try:

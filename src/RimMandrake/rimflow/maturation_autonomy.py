@@ -145,8 +145,6 @@ OWNER_STAGES = {"his_walk": "his live walk (Stage 8): the version passes on his 
 RESTED = ("the version passed and the mod rests; its next version opens only on his answer to the Designer's scope "
           "proposal page (version/next_version/scope_proposal_<version>.md), which the Conductor brings him; then "
           "`maturation.py next-version`")
-WALK_STAGES = {"pre_human", "his_walk"}     # no in-game check may be owed here (M.walk_owed)
-STEWARD_STAGES = {"preflight", "pre_human"}     # stages whose whole step is the steward's: run it, then advance
 CHAIN_AFTER = ("coverage_release", "coverage_stop", "lock")
 ROAD_BACK_STAGES = ("offline_build", "blind_challenge", "in_game")
 
@@ -435,7 +433,7 @@ def stop_tickets(dst, s, items):
 
 
 # the pipeline's acts on a concept: one landing each (autodeploy: one deploy), no run, no slot
-ACTS = ("autolock", "autorepin", "autounblock", "autogameonly", "autovisit", "autodeploy", "autocard")
+ACTS = ("autolock", "autorepin", "autounblock", "autogameonly", "autovisit", "autodeploy", "autocard", "autoexit")
 ITEM_NAME = re.compile(r"\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){3,}\b")
 
 
@@ -581,7 +579,7 @@ def _left_stage(root, mod, stage, what):
                           "nothing moved, and the next tick plans from %s" % (what, mod, here, stage, here))
 
 
-def _move_and_land(root, mod, what, move, subject, land=None, stage=None):
+def _move_and_land(root, mod, what, move, subject, land=None, stage=None, extra=()):
     """Make one stage move (`move()` -> maturation.advance's result) and land every file it wrote under
     design/concepts/<mod>/ in one landing. -> the landing's last line. A refused move raises and writes nothing; an
     unlanded move is no move: every changed file is put back byte for byte and every new one removed. stage: the stage
@@ -606,25 +604,42 @@ def _move_and_land(root, mod, what, move, subject, land=None, stage=None):
                 p = os.path.join(top, n)
                 with open(p, "rb") as f:
                     out[p] = f.read()
+        for p in extra:
+            path = os.path.join(d, p)
+            if os.path.isdir(path):
+                for top, _, files in os.walk(path):
+                    for f in files:
+                        fp = os.path.join(top, f)
+                        with open(fp, "rb") as fh:
+                            out[fp] = fh.read()
+            else:
+                try:
+                    with open(path, "rb") as f:
+                        out[path] = f.read()
+                except FileNotFoundError:
+                    pass
         return out
+
+    absent_extra = [os.path.join(d, p) for p in extra if not os.path.lexists(os.path.join(d, p))]
     was = snap()
-    res = move()
-    if not res.get("ok"):
-        gone = _left_stage(root, mod, stage, what)      # it moved between the check above and the evaluation
-        if gone:
-            raise gone
-        raise RuntimeError("%s of %s was refused: %s" % (what, mod, json.dumps(
-            {k: res.get(k) for k in ("malformed", "moved_meanwhile", "submit_error", "why") if res.get(k)} or
-            [r.get("clause") for r in ((res.get("verdict") or {}).get("refusals") or [])])))
-    now_files = snap()
-    rels = sorted(os.path.relpath(p, root).replace(os.sep, "/") for p in now_files if was.get(p) != now_files[p])
-    # a file git ignores (the move's own .stage_move.lock) is never landed: land.sh refused the whole landing for it
-    # (FlowWorks, 2026-11-20 9:24 PM PST). A check-ignore that cannot run keeps every path, and the landing says why.
-    ign = subprocess.run(["git", "-C", root, "check-ignore", "--stdin"], input="\n".join(rels), capture_output=True,
-                         text=True, timeout=60) if rels else None
-    if ign is not None and ign.returncode in (0, 1):
-        rels = [x for x in rels if x not in set(ign.stdout.split("\n"))]
     try:
+        res = move()
+        if not res.get("ok"):
+            gone = _left_stage(root, mod, stage, what)
+            if gone:
+                raise gone
+            raise RuntimeError("%s of %s was refused: %s" % (what, mod, json.dumps(
+                {k: res.get(k) for k in ("malformed", "moved_meanwhile", "submit_error", "why") if res.get(k)} or
+                [r.get("clause") for r in ((res.get("verdict") or {}).get("refusals") or [])])))
+        now_files = snap()
+        rels = sorted(os.path.relpath(p, root).replace(os.sep, "/") for p in was.keys() | now_files.keys()
+                      if was.get(p) != now_files.get(p))
+        # The stage lock and any other ignored scratch files stay out of the landing.
+        ign = subprocess.run(["git", "-C", root, "check-ignore", "--stdin"], input="\n".join(rels),
+                             capture_output=True, text=True, timeout=60) if rels else None
+        if ign is not None and ign.returncode in (0, 1):
+            ignored = set(ign.stdout.splitlines())
+            rels = [x for x in rels if x not in ignored]
         if not rels:
             raise RuntimeError("%s of %s wrote no file" % (what, mod))
         if land:
@@ -634,14 +649,21 @@ def _move_and_land(root, mod, what, move, subject, land=None, stage=None):
         if p.returncode:
             raise RuntimeError("land.sh exited %d: %s" % (p.returncode, p.stderr.strip()))
         return (p.stdout.strip().splitlines() or ["PUBLISHED ?"])[-1]
+    except MovedMeanwhile:
+        raise
     except Exception:
-        for p in now_files:
-            if p not in was:
-                os.remove(p)
+        now_files = snap()
+        for p in now_files.keys() - was.keys():
+            os.remove(p)
         for p, b in was.items():
             if now_files.get(p) != b:
+                os.makedirs(os.path.dirname(p), exist_ok=True)
                 with open(p, "wb") as f:
                     f.write(b)
+        for p in absent_extra:
+            if os.path.isdir(p):
+                for top, _, _ in os.walk(p, topdown=False):
+                    os.rmdir(top)
         raise
 
 
@@ -660,8 +682,10 @@ def gameonly_and_land(root, mod, ids, now=None, land=None, advance=None, stage=N
 
 
 def visit_and_land(root, mod, checks, now=None, land=None, advance=None, stage=None):
-    """The pipeline's move from Stage 7 or 8 back to Stage 6 when in-game checks are owed (M.walk_owed), landed as one
-    landing (_move_and_land). The visit it opens runs only the checks that are owed."""
+    """Open the next visit for checks owed before preparation of his walk."""
+    stage = stage or "pre_human"
+    if stage != "pre_human":
+        raise MovedMeanwhile("the visit is no longer owed after the record reaches his walk")
     why = ("in-game checks are owed before he walks (%s): the Maturation tick opens the next visit for only these "
            "(RIMMANDRAKE_FIX_CHANGE_RELATION_BLIND_TO_CSHARP_NINE_ROWS_MISSED)" % ", ".join(checks))
     return _move_and_land(root, mod, "the visit move", lambda: (advance or M.advance)(
@@ -1030,6 +1054,7 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                                               "(%s) and the record still reads its walk stage; ",
                                  "autodeploy": "the pipeline's deploy of %s's walk build was tried (%s) and the walk "
                                                "folder still reads stale; ",
+                                 "autoexit": "the program exit of %s was tried (%s) and the stage has not changed; ",
                                  "autocard": "the program's completion of a card of %s was tried (%s) and the record "
                                              "still reads it open; "}[row["aut"]])
                            % (mod, str(x.get("failed") or x.get("landed") or "ended")) +
@@ -1581,19 +1606,6 @@ def _road_back(s, row, open_items, now=None, moved=False, endings=None, cfg=None
     return False
 
 
-def _arrival_key(s, key, arrived):
-    """-> the steward key of a steward stage at this arrival: `key` itself while its booked run (`at`) is not older than
-    the mod's latest arrival at the stage, else `key|arrived:<epoch>`. A run booked before the latest arrival worked an
-    earlier arrival at the same version, never this one: GimmeSomeSlack 0.1.1 reached Stage 7 twice on 2026-11-21 and
-    read its first walk-brief steward (which had advanced it) as spent
-    (RIMMANDRAKE_SEE_SECOND_ARRIVAL_AT_STEWARD_STAGE_NOT_SPENT). A booking with no `at` is read as before."""
-    x = (s.get("steward") or {}).get(key)
-    if (isinstance(x, dict) and isinstance(x.get("at"), (int, float)) and isinstance(arrived, (int, float))
-            and x["at"] < arrived):
-        return "%s|arrived:%d" % (key, int(arrived))
-    return key
-
-
 def _after_road_backs(s, key):
     """-> (key, [items]): a steward key whose run opened a road back now closed names a new state (its fixers ran and
     closed what it filed), so the key grows `|after:<item>` once per closed road back; one whose state another run
@@ -1646,10 +1658,8 @@ def walk_game(letter="a"):
     return r.get("line") if r.get("code") in (GL.EX_HIS, GL.EX_BLIND) else None
 
 
-def _walk_owed(root, s, row, ver, owed=None, game=None):
-    """-> True when the row becomes the act `autovisit`: an in-game check is owed before his walk (M.walk_owed) and
-    nothing guards a look at Stage 8. Otherwise False, with `walk_note` on the row when something is owed or unread.
-    design/specs/2026-11-24-walk-owes-its-checks/boundary.md."""
+def _walk_owed(root, row, ver, owed=None):
+    """Route owed checks before his walk and show them as findings once the walk is ready."""
     mod, stage = row["mod"], row["stage"]
     wo = (owed or M.walk_owed)(root, mod)
     checks = sorted(wo["owed"])
@@ -1658,9 +1668,8 @@ def _walk_owed(root, s, row, ver, owed=None, game=None):
             row["walk_note"] = "Whether an in-game check is owed could not be read: %s" % "; ".join(wo["why"])
         return False
     said = "%d in-game check(s) owed before he walks: %s" % (len(checks), ", ".join(checks))
-    guard = ((game or (lambda: walk_game(M.walk_letter(root, mod))))()) if stage == "his_walk" else None
-    if guard:
-        row["walk_note"] = "%s; the visit waits, because it would move the mod from under his look (%s)" % (said, guard)
+    if stage == "his_walk":
+        row["walk_note"] = "Checks owed on the record: %s" % ", ".join(checks)
         return False
     row.update(aut="autovisit", decision="autovisit", visit_checks=checks, need=None,
                why="%s; the pipeline sends the mod back to Stage 6 for only these" % said, steward_why=said,
@@ -1694,6 +1703,25 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
            fx_evidence=None, fx_exam=None, endings=None, fx_version_bugs=None, fx_walk_owed=None, fx_walk_game=None,
            fx_signed=None, fx_ticket_runs=None, fx_cannot_start=None, fx_walk_prep=None, fx_cards=None):
     mod, dec, stage = row["mod"], row.get("decision"), row.get("stage")
+    if stage == "passed":
+        row.update(decision="rested", why=RESTED)
+        return
+    if stage == "his_walk":
+        _walk_owed(root, row, ver, fx_walk_owed)
+        try:
+            failed = sorted(t for t, r in M.BM.carried_rows(root, mod).items() if t
+                            and str(r.get("verdict") or "").upper() == "FAIL" and not M.LK.spoiled(r))
+        except (OSError, ValueError) as e:
+            failed = []
+            unread = "Could not read the recorded checks (%s)" % e
+        else:
+            unread = None
+        findings = M.read_walk_result(root, mod)
+        notes = [row.get("walk_note"), "Recorded failing checks: %s" % ", ".join(failed) if failed else None,
+                 unread, findings["path"], *findings["why"]]
+        why = ". ".join([OWNER_STAGES[stage]] + [x for x in notes if x])
+        row.update(decision="owner", why=why, card="%s %s. %s." % (mod, ver, why))
+        return
     dst = dstate(mod)
     lc = chain_owed(dst)
     if lc and (fx_signed or (lambda m: coverage_signed(root, m)))(mod) is True:
@@ -1738,43 +1766,35 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         return
     if row.get("road_back_closed") and dec == "stopped":
         s.pop("stopped", None)
-    if stage == "passed":
-        row.update(decision="rested", why=RESTED)
-        return
-    if stage in WALK_STAGES and _walk_owed(root, s, row, ver, fx_walk_owed, fx_walk_game):
-        return
-    if stage in OWNER_STAGES:
-        row.update(decision="owner", why=OWNER_STAGES[stage] + (
-                       ". %s" % row["walk_note"] if row.get("walk_note") else ""),
-                   card="%s %s stands at %s. %s. Evidence: design/concepts/%s/journal.md and %s." % (
-                       mod, ver, M.label(stage), OWNER_STAGES[stage], mod, M.RECORD))
+    if stage == "pre_human" and _walk_owed(root, row, ver, fx_walk_owed):
         return
     if stage in (UNM, "designer", "intake") or stage is None:
         _designer_lane(row, mod, ver, dst, locked, fx_dunit, fx_dchain, evidence=fx_evidence, exam=fx_exam,
                        root=root)
         return
-    if stage in STEWARD_STAGES and dec == "not_offline":
-        skey = _arrival_key(s, "%s|%s" % (ver, stage), (f.get("arrived") or {}).get(stage))
-        if stage == "pre_human" and _walk_prep(s, row, cfg, fx_walk_prep or walk_prep_tickets):
+    if stage in ("preflight", "pre_human") and dec == "not_offline":
+        live = [u for u in f.get("live_units") or [] if u]
+        if live and (stage == "preflight" or not set(live) <= RC.builder_units(s)):
+            names = ", ".join(live)
+            row.update(decision="live", waits_on=names, why="waiting for %s to finish writing the record" % names)
             return
-        if stage == "pre_human" and _cards_wait(root, row, ver, fx_cards):
+        if live:
+            row["beside"] = live
+    if stage == "preflight" and dec == "not_offline":
+        ok, why = M.read_preflight_exit(root, mod, ver)
+        if ok:
+            _autoexit(row, ver, "offline_build", why, (f.get("arrived") or {}).get(stage))
+        else:
+            row.update(decision="blocked", why=why, need=why)
+        return
+    if stage == "pre_human" and dec == "not_offline":
+        if _walk_prep(s, row, cfg, fx_walk_prep or walk_prep_tickets) or _cards_wait(root, row, ver, fx_cards):
             return
-        if stage == "pre_human":
-            # Stage 7 judges nothing (owner, 2026-11-17, RIMMANDRAKE_FOLD_STAGE_SEVEN_INTO_WALK_BRIEF_NO_VETO): one
-            # fresh reader, who made none of the evidence writes, writes his walk brief; it has no veto
-            live = [u for u in (f.get("live_units") or []) if u]
-            if live and set(live) <= RC.builder_units(s):
-                row["beside"] = list(live)      # a live builder run does not fence the read-only walk-brief reader
-            _steward(row, "stage", skey, "%s: one fresh reader writes it, then advance" % (
-                         M.label(stage)),
-                     "a fresh reader that made none of %s's evidence writes writes design/concepts/%s/%s/arrival_<N>.md "
-                     "(N = the record's pre_human_arrivals) per "
-                     "src/RimMandrake/rimflow/roles/walk_brief.md (no veto: findings go into the brief or onto a "
-                     "ticket), then maturation.py advance %s --to his_walk" % (mod, mod, M.WALK_BRIEF_DIR, mod))
+        err = M.walk_stage_why(root, mod)
+        if err:
+            row.update(decision="blocked", why=err, need=err)
             return
-        _steward(row, "stage", skey, "%s is the steward's step: run it, then advance" % M.label(stage),
-                 "do %s as the spec says (design/specs/2026-11-13-maturation-pipeline.md) and advance with "
-                 "--steward-confirms naming what you read" % M.label(stage))
+        _autocard(row, ver, stage, stage, "his_walk", "the walk configuration and earlier cards can be read")
         return
     stop = s.get("stopped") or {}
     if (dec == "stopped" and stage == "offline_build" and str(stop.get("why")).startswith("run ")
@@ -1831,6 +1851,44 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
             row["road_back_after"] = after
 
 
+def _autoexit(row, ver, to, why, arrival=None):
+    stage = row["stage"]
+    row.update(aut="autoexit", decision="autoexit", exit_to=to, why=why, need=None,
+               steward_key="%s|%s|autoexit|%s|%s" % (ver, stage, arrival, _h(why)))
+
+
+def program_exit_and_land(root, mod, stage, to, why, land=None):
+    """Record a read of the locked design or preflight and land the next stage."""
+    confirmed = {"program_exit": True}
+    rec = M.load(root, mod) or {}
+    version, _ = M.read_json(root, mod, "version/VERSION.json")
+    old = rec.get("version")
+    version_change = to == "preflight" and isinstance(version, dict) and old != version.get("version")
+    evidence = M.numbered_evidence(root, mod) if version_change else []
+    aside = "%s/%s" % (M.PREVIOUS_DIR, re.sub(r"[^0-9A-Za-z.-]", "_", str(old)))
+    watched = evidence + ["%s/%s" % (aside, p.removeprefix("version/")) for p in evidence]
+
+    def move():
+        if M.held(M.read_text(root, mod, "journal.md"), stage):
+            return {"ok": False, "why": "the Conductor's hold stands on %s" % stage}
+        if to == "preflight":
+            if not isinstance(version, dict):
+                return {"ok": False, "why": "VERSION.json could not be read"}
+            if not M.design_version_locked(root, version):
+                return {"ok": False, "why": "VERSION.json does not record an authorized lock"}
+            if not M.locked_bars(root, mod, version)[0]:
+                locked = M.lock_bars(root, mod, "RUNNER", why)
+                if not locked["ok"]:
+                    return locked
+            if version_change:
+                return M.next_version(root, mod, "RUNNER", why, confirmed=confirmed)
+        return M.advance(root, mod, to, "RUNNER", why, expect_stage=stage, confirmed_extra=confirmed)
+
+    return _move_and_land(root, mod, "the program exit", move,
+                          "maturation: program reads %s's %s exit" % (mod, M.label(stage)), land,
+                          stage=stage, extra=watched)
+
+
 def _autocard(row, ver, stage, card, to, why):
     """The row becomes the act `autocard`: the program completes `card` (and moves the record from `stage` to `to`, or
     nothing when `to` is None: a card read again after its stage). One try per state, as every act."""
@@ -1842,9 +1900,7 @@ def _autocard(row, ver, stage, card, to, why):
 
 
 def _cards_wait(root, row, ver, fx_cards=None):
-    """At the walk brief: -> True when the row waits (an earlier card reads open, or COULD NOT LOOK) or becomes the act
-    that completes an earlier card again whose exit reads met on the mod now. The walk-brief reader is started only
-    when every other card before his walk is complete; no stage record moves back for an open card."""
+    """Wait for an unreadable or open card, or complete it again when its exit reads met."""
     mod = row["mod"]
     try:
         states = (fx_cards or (lambda m: RC.states_with_rereads(root, m)))(mod)
@@ -1871,20 +1927,36 @@ def card_and_land(root, mod, card, to, why, now=None, land=None, advance=None, s
         raise RuntimeError("the commit of %s could not be read: COULD NOT LOOK, no card completed (%s)" % (root, commit))
     now = now or time.time()
     reading = {"met": True, "why": why}
+    brief = None
+    if card == "pre_human" and to == "his_walk":
+        rec = M.load(root, mod) or {}
+        brief = M.walk_brief_rel(rec)
+    created = False
 
     def move():
-        if to:
-            res = (advance or M.advance)(root, mod, to, "RUNNER", "%s complete: %s" % (RC.CARD_NAME.get(card, card), why),
-                                         steward="the program's reading of the exit on %s: %s" % (commit[:12], why),
-                                         confirmed_extra={"card": card, "card_by": RC.PROGRAM, "card_commit": commit})
-            if not res.get("ok"):
-                return res
-        state, c = (write or RC.write_card)(root, mod, card, reading, commit, now)
-        return {"ok": bool(c), "why": "the completion was not written: %s" % state}
+        nonlocal created
+        if brief and M.read_text(root, mod, brief) is None:
+            M.write_text(root, mod, brief, M.render_walk_brief(root, mod))
+            created = True
+        try:
+            if to:
+                res = (advance or M.advance)(root, mod, to, "RUNNER", "%s complete: %s" % (RC.CARD_NAME.get(card, card), why),
+                                             steward="the program's reading of the exit on %s: %s" % (commit[:12], why),
+                                             confirmed_extra={"card": card, "card_by": RC.PROGRAM, "card_commit": commit})
+                if not res.get("ok"):
+                    if created:
+                        os.remove(os.path.join(M.mod_dir(root, mod), brief))
+                    return res
+            state, c = (write or RC.write_card)(root, mod, card, reading, commit, now)
+            return {"ok": bool(c), "why": "the completion was not written: %s" % state}
+        except Exception:
+            if created:
+                os.remove(os.path.join(M.mod_dir(root, mod), brief))
+            raise
     subject = "maturation: the program completes %s's %s card on %s%s" % (
         mod, RC.CARD_NAME.get(card, card), commit[:12], " and moves it to %s" % M.label(to) if to else "")
     return _move_and_land(root, mod, "the completion of the %s card" % RC.CARD_NAME.get(card, card), move, subject,
-                          land, stage=stage)
+                          land, stage=stage, extra=[brief] if brief else ())
 
 
 def _designer_lane(row, mod, ver, dst, locked, dunit=designer_unit, dchain=None, evidence=None, exam=None,
@@ -1920,12 +1992,7 @@ def _designer_lane(row, mod, ver, dst, locked, dunit=designer_unit, dchain=None,
     elif (stt == "locked" or stg == 5) and locked(mod):
         # RIMMANDRAKE_GATE_DESIGNER_LOCKED_ON_VERSION_FILE_NOT_TREE: the Design Version lock is VERSION.json (his word),
         # never stage.json's `locked` (the concept tree passed its gate)
-        _steward(row, "designer_locked", "%s|designer|locked" % ver, "the Design Version is locked: advance it to "
-                 "preflight", "the version is locked; record its bars (`maturation.py lock-bars %s --by BENCH --why ...`, land "
-                 "version/locked_bars.json). If version/stage_record.json names another version than VERSION.json (a "
-                 "record seeded before the lock reads UNMEASURED), open it with `maturation.py next-version %s --by "
-                 "BENCH --why ...` (it starts at preflight); otherwise advance %s --to preflight (the lock clause "
-                 "passes)" % (mod, mod, mod))
+        _autoexit(row, ver, "preflight", "the program reads the locked Design Version")
     elif stt == "locked":
         # his Evidence-for-Ask ruling (2026-11-15): a new mod's first Design Version is 0.1.0; the pipeline locks it
         # unless recorded evidence says otherwise, and only then asks him, quoting that evidence
@@ -2562,6 +2629,13 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                     "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1, "landed": text}
                 row.update(decision="launched" if state == "ok" else "launch_failed",
                            why="the pipeline's deploy of %s's walk build: %s" % (row["mod"], text))
+                continue
+            if row["aut"] == "autoexit":
+                text = fx.get("autoexit", program_exit_and_land)(root, row["mod"], row["stage"], row["exit_to"], row["why"])
+                st["mods"][row["mod"]].setdefault("steward", {})[row["steward_key"]] = {
+                    "item": None, "unit": None, "at": now, "failed": None, "landed": text,
+                    "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1}
+                row.update(decision="launched", why="the program read %s's exit: %s" % (row["mod"], text))
                 continue
             if row["aut"] == "autocard":     # RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT: no steward run
                 text = fx.get("autocard", card_and_land)(root, row["mod"], row["card"], row.get("card_to"),

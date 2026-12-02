@@ -162,7 +162,7 @@ def t_untagged_pass_is_loud(tmp):
         work3, _ = fixture(tmp, "loud_cli")
         open(os.path.join(work3, "FAIL_PUBLISH"), "w").close()
         rc = M.main(["--root", work3, "advance", MOD, "--to", "passed", "--by", "CONDUCTOR", "--why", "x",
-                     "--owner-said", "OWNER:1"])
+                     "--owner-said", "Fixture owner: this version passes."])
     said = out.getvalue()
     check(rc == 5 and "PASSED BUT NOT TAGGED" in said and TAG in said,
           "the CLI prints PASSED BUT NOT TAGGED with the tag name and exits 5", (rc, said.strip().splitlines()[-1:]))
@@ -281,10 +281,42 @@ def t_owner_pass_week_replay(tmp):
               "owner_pass_week_replay: %s %s %s %s" % (when, mod, version, clause), r.get("untagged"))
 
 
+def t_pass_note_distinguishes_the_walked_build(tmp):
+    work, _ = fixture(tmp, "walk_identity")
+    check_dot_py = "src/RimMandrake/%s/validation.py" % MOD
+    os.makedirs(os.path.join(work, os.path.dirname(check_dot_py)))
+    with open(os.path.join(work, check_dot_py), "w") as f:
+        f.write("def current():\n    return True\n\ndef earlier():\n    return True\n")
+    tests = {t: {"kind": "live_minimal", "stage": 6, "file": check_dot_py, "entry": t,
+                 "reads": [check_dot_py]} for t in ("current", "earlier")}
+    M.write_text(work, MOD, "version/test_table.json", json.dumps({"version": VER, "tests": tests}))
+    git(work, "add", "src", "design")
+    git(work, "commit", "-qm", "record checks")
+    old = git(work, "rev-parse", "HEAD")
+    git(work, "commit", "--allow-empty", "-qm", "new walk source")
+    new = git(work, "rev-parse", "HEAD")
+    M.write_text(work, MOD, "%s/visit_1/rows.jsonl" % M.INGAME_DIR, "".join(
+        json.dumps({"test": t, "mod_sha": sha, "verdict": "PASS", "outcome": "SUCCESS"}) + "\n"
+        for t, sha in (("earlier", old), ("current", new))))
+    gaps = M.pass_evidence(work, MOD, M.load(work, MOD), {"mod_sha": new})
+    check(gaps["checks"] == ["earlier"], "pass_note_distinguishes_the_walked_build", gaps)
+
+
+def t_owner_pass_detects_an_occupied_remote_tag(tmp):
+    work, bare = fixture(tmp, "owner_tag_taken")
+    git(bare, "tag", "-a", "-m", "existing tag", TAG, "main")
+    old = git(work, "rev-parse", "HEAD")
+    r = M.record_owner_pass(work, MOD, words="The fixture version passes.")
+    check(not r.get("ok") and (r.get("tag_taken") or TAG in str(r.get("why")))
+          and M.load(work, MOD)["stage"] == "his_walk" and git(work, "rev-parse", "HEAD") == old,
+          "owner_pass_detects_an_occupied_remote_tag", r)
+
+
 def main():
     tests = [t_pass_lands_and_tags, t_untagged_pass_is_loud, t_tag_taken_refuses_before_write,
              t_retry_tags_the_recorded_commit, t_no_commit_outside_its_own_root, t_owner_pass_from_every_stage,
-             t_owner_pass_week_replay]
+             t_owner_pass_week_replay, t_pass_note_distinguishes_the_walked_build,
+             t_owner_pass_detects_an_occupied_remote_tag]
     saved_env = {k: os.environ.get(k) for k in GIT_ENV}
     os.environ.update(GIT_ENV)
     tmp = tempfile.mkdtemp(prefix="pass_tag_selftest_")

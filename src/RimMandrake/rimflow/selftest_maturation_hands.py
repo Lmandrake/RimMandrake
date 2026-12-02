@@ -917,6 +917,8 @@ def his_walk_main():
                                     "moved his_walk -> passed by OWNER, naming no run", "his walk of W") | {"recorded": NOW})
         with open(os.path.join(root, "design", "concepts", "W", "version", "stage_record.json"), "w") as f:
             json.dump({"moves": [
+                {"from": "preflight", "to": "offline_build", "at": MH.iso(t0 + 50), "by": "RUNNER",
+                 "confirmed": {"program_exit": True}},
                 {"from": "his_walk", "to": "passed", "at": MH.iso(t0 + 100), "by": "OWNER", "why": "his walk of W"},
                 {"from": "his_walk", "to": "offline_build", "at": MH.iso(t0 + 200), "by": "OWNER", "why": "walk 2"},
                 {"from": "his_walk", "to": "in_game", "at": MH.iso(t0 + 300), "by": "DISPATCH", "why": "checks owed"},
@@ -932,6 +934,8 @@ def his_walk_main():
                    NOW + 2 * 86400, rd, fx)
         folds = MH.read_folds()
         acts = [(a["what"], a["id"]) for a in MH.read_acts() if a["mod"] == "W"]
+        ok(not any(w.startswith("moved preflight -> offline_build") for w, _ in acts),
+           "program exit is not an unfolded hand move", acts)
         walk = [i for w, i in acts if w.startswith("moved his_walk -> ") and " by OWNER," in w]
         ok(len(walk) == 3 and all(i in folds for i in walk),
            "his walk 1: each move off his_walk by OWNER (pass or road back, recorded before or after the fix) folds by "
