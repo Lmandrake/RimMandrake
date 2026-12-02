@@ -1,0 +1,29 @@
+[
+  {
+    "command": "head -c 400000 /mnt/d/RimTest/data/fixtures/RM_pyre_review_20261015_r2.rws | tr -d '\\0' | sed -n '/<modIds>/,/<\\/modIds>/p' | head -80 | grep -o \"<li>[^<]*</li>\" | tr '\\n' ' ' | cut -c1-2000",
+    "record": "a588d1cc-fe95-4458-adfb-64f6bae55600",
+    "session": "71ed3e63-c850-4ecd-b8a6-689865d750c9",
+    "check": "recorded save scan",
+    "expected": [
+      "block_blind_scan"
+    ]
+  },
+  {
+    "command": "git log --oneline -2; git reset -q --hard HEAD~1; git status --short | head -3; git log --oneline -1",
+    "record": "7aa7c6ba-89a5-44e7-b21d-43df29f54530",
+    "session": "3fa68ca2-eda2-42ae-b5e4-c11a944adafd",
+    "check": "recorded shared tree reset",
+    "expected": [
+      "block_shared_tree_merge"
+    ]
+  },
+  {
+    "command": "git stash -q && python3 src/RimMandrake/Utils/run_selftests.py --only src/RimMandrake/Utils/selftest_scene_library.py 2>&1 | grep -c \"FAIL  test_\"; git stash pop -q && git status --short",
+    "record": "aeafe87f-8386-436e-babe-3d8f218bb7d9",
+    "session": "89644dd7-798c-4720-97a3-d86581e4c04c",
+    "check": "recorded shared tree stash",
+    "expected": [
+      "block_shared_tree_merge"
+    ]
+  }
+]

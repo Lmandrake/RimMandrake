@@ -1,0 +1,200 @@
+{"command": "sed -n 2728,2850p src/RimMandrake/Utils/scratch_reap.py", "record": "01d15daf-bef7-44ce-92dc-3114139f4565", "session": "9b8e162a-22c0-4a2a-ba83-d66a02dc4792"}
+{"command": "sed -n 3054,3110p src/RimMandrake/rimflow/cli.py", "record": "0262adcb-882a-4a24-9c4d-8bfb831d8060", "session": "5e7f6125-8cf3-4f64-adc8-51ce4adbcfac"}
+{"command": "sed -n 276,414p src/RimMandrake/rimflow/list_home.py", "record": "0303b018-f62b-4bb4-825b-53655932cffc", "session": "ebdcaecf-8a22-4bc6-a025-92380e7bca94"}
+{"command": "sed -n 319,470p src/RimMandrake/rimflow/list_dispatch.py | grep -nE 'decision|shape|effect|fails|holds|filed|age|old' | head -50", "record": "03a91cab-40ca-480d-9641-1a82769ff163", "session": "ef6cf2cf-1a26-4c9b-a1f0-71386cc48fde"}
+{"command": "cat design/specs/2026-11-23-lane-stops-name-their-end/boundary.md design/specs/2026-11-23-steve-two-games-lane/boundary.md", "record": "03e5dd04-1f1b-4856-b012-6e683fb9287e", "session": "ae4405dd-c287-4a08-9a9d-8444e2cf9bf9"}
+{"command": "sed -n 1,200p src/RimMandrake/rimflow/brief_commands.py", "record": "0532d96b-cb26-422d-b6c8-2479ffdcb601", "session": "7241679a-851b-4697-9d0e-b175361beec3"}
+{"command": "sed -n 60,200p src/RimMandrake/Utils/modcheck/validity.py", "record": "06fee397-2f73-42ee-8831-c4829b81727f", "session": "a46df5c3-9cc9-428c-93c3-b6fa353d0350"}
+{"command": "sed -n 2895,2925p src/RimMandrake/rimflow/designer_stage.py", "record": "08202a9e-99ab-453a-b79c-df08067c89eb", "session": "8cadf51d-a431-4a54-afe8-e6088031ca82"}
+{"command": "sed -n 5,14p infrastructure/stevedesktop/RUNBOOK.md", "record": "08e59749-91d8-41d8-8e54-239a83b73dd3", "session": "632aec6d-8fd7-495b-a7c5-d5e60f40799a"}
+{"command": "git log --format='%h %ad %s' --date=iso-strict origin/main --grep RIMMANDRAKE_UNJAM_PUBLISH_DOOR_LEDGER_WAITED -20 --stat | grep -v \"ledger/events\" | head -60", "record": "08e8afe6-7962-47d6-996f-23f6a59d1616", "session": "08befe6b-09d0-421e-ade7-c9fa7e5dfd99"}
+{"command": "sed -n 255,432p selftest_testq.py", "record": "0909e2f1-e5d1-47ae-b358-f51ff16a6cc7", "session": "23686fcf-505d-41e7-ad6b-8cfc1ecf6f7f"}
+{"command": "sed -n 187,240p src/RimMandrake/Utils/ledger_lint.py", "record": "090afedc-3336-4422-8d79-f0c9224dd82c", "session": "f963a0bc-f391-4fd6-babe-fc2f5f5dffde"}
+{"command": "sed -n 422,437p src/RimMandrake/rimflow/cli.py", "record": "097ea44f-bec7-4f7b-b441-c52d5e39f5fa", "session": "3e2e19d2-6a0c-4f12-af2a-58beb16dc79f"}
+{"command": "sed -n 690,830p src/RimMandrake/rimflow/list_dispatch.py", "record": "0b231be6-ae68-4d55-a32e-5f747ec41946", "session": "ebdcaecf-8a22-4bc6-a025-92380e7bca94"}
+{"command": "sed -n 885,915p selftest_maturation_autonomy.py", "record": "0bbc278a-84d0-4ad0-8162-c08d93524490", "session": "9babeb01-ffce-4169-bf6d-15d34bc4b970"}
+{"command": "sed -n 15,70p src/RimMandrake/rimflow/proof_lines.py", "record": "0c5977eb-2b17-4dd5-8ade-4c760f7b618c", "session": "c846c51a-8053-4c9b-9d21-0e408f0e8cf1"}
+{"command": "sed -n 2120,2280p account_plan.py", "record": "0dee2197-6507-4b55-ad67-d1d6fe7f3459", "session": "b80e7840-7d91-4691-b85e-60a9ab0dd672"}
+{"command": "git log --oneline --grep=DELETE_OLD_BIOME_DESIGN_FILES 3d5e607d | head -60", "record": "0e46bd01-d920-42aa-bdbe-8072e70df740", "session": "4d93105a-6688-4b6b-b2f0-130972f63757"}
+{"command": "cat design/specs/2026-11-29-reviewer-not-maker/boundary.md", "record": "0f15de4d-f5ef-4872-8c21-be0fe10542fe", "session": "87087114-3eb7-4de6-beb7-965c7c564227"}
+{"command": "sed -n 1030,1042p account_plan.py", "record": "0f3e0b98-6496-4241-b630-c0870b4e186c", "session": "b80e7840-7d91-4691-b85e-60a9ab0dd672"}
+{"command": "sed -n 130,246p src/RimMandrake/Utils/selftest_land.py", "record": "11559bfd-db00-4e01-8198-5b8bc58c9555", "session": "1f11abdd-014d-4b8a-b85a-9e23589d7bfa"}
+{"command": "sed -n 100,210p src/RimMandrake/rimflow/fresh_reader.py", "record": "13fdb0b1-fbd3-41b8-83a7-3065d164fe8e", "session": "1f11abdd-014d-4b8a-b85a-9e23589d7bfa"}
+{"command": "sed -n 655,685p selftest_account_end.py", "record": "14fe44c6-d590-4981-9103-3cb21ba0b529", "session": "b80e7840-7d91-4691-b85e-60a9ab0dd672"}
+{"command": "sed -n 2150,2300p src/RimMandrake/rimflow/designer_stage.py", "record": "16c91a68-fc6b-4e2f-a4cf-164669627eff", "session": "8cadf51d-a431-4a54-afe8-e6088031ca82"}
+{"command": "sed -n 30,40p Source/Machinery/PipeStyles.cs", "record": "1b51f95d-0c05-48c0-ae8a-650257022b2f", "session": "049488d1-4951-421d-b592-fc457c5014d2"}
+{"command": "sed -n 74,108p design/specs/2026-11-23-bridge-v2/boundary.md", "record": "1b8bb539-370b-4e9e-b0f9-036b584a81c5", "session": "89644dd7-798c-4720-97a3-d86581e4c04c"}
+{"command": "sed -n 80,200p src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHop.cs", "record": "1b8d2dc1-b43a-438d-80cf-5fbc906dea50", "session": "93ec4c3f-777c-476a-b37d-8d459175b520"}
+{"command": "sed -n 130,330p src/RimMandrake/FlowWorks/northstar/big_pit_scene.py", "record": "1bc32cff-b118-406b-a4fc-3f62efabd894", "session": "364050eb-ffd3-4081-b80d-a8ed675fcf74"}
+{"command": "sed -n 229,233p design/RimMandrake/old_biome_files_deleted_2026-11-28.md", "record": "1cd8babd-f218-4aed-8890-aba128bbad10", "session": "4d93105a-6688-4b6b-b2f0-130972f63757"}
+{"command": "sed -n 520,527p account_plan.py", "record": "1d056bfb-eccb-49cd-9615-038a90662fca", "session": "b80e7840-7d91-4691-b85e-60a9ab0dd672"}
+{"command": "sed -n 545,556p src/RimMandrake/Utils/selftest_scratch_clone.py", "record": "1d1fc3de-ee06-419f-8780-9b64ccb4e998", "session": "0d02b12f-3d1f-4102-a20c-ff7f3c0bb115"}
+{"command": "sed -n 1,40p src/RimMandrake/Utils/code_review_status.py", "record": "1d6709a3-90c3-48d5-8d4e-d613472c3507", "session": "757408eb-8c39-49f4-8966-7bca3ee58028"}
+{"command": "sed -n 560,590p src/RimMandrake/rimflow/game_lock.py", "record": "1ec1f7bb-8774-4749-acfb-e8d2b950a21a", "session": "0770e3b6-7584-4caa-a3de-c8cbe5352e3b"}
+{"command": "sed -n 1830,1860p src/RimMandrake/rimflow/selftest_designer_stage.py", "record": "1f49d2c9-0b06-4d2c-8f5c-b2dc8aba0c5a", "session": "4d3134cf-239c-48c7-9ce3-d9c246c2914b"}
+{"command": "sed -n 1145,1160p src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWorldTools.cs", "record": "221d1f8f-dd8c-4cb2-ac0e-1cc966a2d6c5", "session": "d2eae222-f033-4923-b9d8-3cfe3ff06f7c"}
+{"command": "sed -n 1520,1720p src/RimMandrake/rimflow/maturation.py", "record": "22f3d21c-1ae8-4257-aaa9-06215dc33f78", "session": "fb8f41ed-7f62-4495-a3bf-6a9d39c9e658"}
+{"command": "sed -n 297,317p rimflow/red_dispatch.py", "record": "232a0258-4910-48bd-b8ff-f0548dae391d", "session": "f6985042-4481-439e-835f-6d4f6c8e7393"}
+{"command": "git diff src/RimMandrake/rimflow/red_dispatch.py | sed -n '/def decide/,/^@@.*acts/p' | head -120", "record": "233ce042-8349-4d7d-8a73-4bbd569e7cb4", "session": "55ddcd61-c73e-4460-ae02-e717a67d281a"}
+{"command": "sed -n 170,215p src/RimMandrake/Utils/selftest_ops_watch.py", "record": "2385f114-071f-4ac2-983d-906a43f092c6", "session": "53c70965-fd2b-4d11-80b6-1547383da02a"}
+{"command": "sed -n 470,520p src/RimMandrake/rimflow/list_dispatch.py", "record": "23baf4f2-1a8e-4102-bfce-4bcf46ac8264", "session": "54de020f-f533-47ad-adf7-5a2573666b7a"}
+{"command": "sed -n 1,130p src/RimMandrake/rimflow/roles/builder.md", "record": "25016413-cd31-43d8-bfe6-52f52be9ad80", "session": "1f61ded6-62e9-4485-bc96-80cc40465739"}
+{"command": "sed -n 20,140p scene_cond.py", "record": "25211320-14c1-4ec1-b325-cd2ef4f65411", "session": "89644dd7-798c-4720-97a3-d86581e4c04c"}
+{"command": "sed -n 1136,1175p src/RimMandrake/Utils/maturation_now.py", "record": "25734a6d-33f0-4334-ba3d-e5151fbad6ba", "session": "8c026b32-e2a5-43c1-bd7e-51177e2ae4cf"}
+{"command": "sed -n 246,290p src/RimMandrake/rimflow/host_guard.py", "record": "2692fb1d-f97b-4ba0-bdcd-8c7bb0c4b9e5", "session": "ce2c4382-0c9c-478f-9b96-9c07277f1403"}
+{"command": "cat design/specs/2026-11-27-reap-apply-waits-out-dry-run/boundary.md", "record": "2742ba21-6c4f-4e9a-b603-396d5cc4b625", "session": "5e7f6125-8cf3-4f64-adc8-51ce4adbcfac"}
+{"command": "sed -n 832,845p src/RimMandrake/rimflow/coverage_judge.py", "record": "2a617657-a671-4ffa-a2be-addc3e9ca0d6", "session": "8cadf51d-a431-4a54-afe8-e6088031ca82"}
+{"command": "sed -n 85,100p src/RimMandrake/rimflow/roles/builder.md", "record": "2c2ecdc4-f68d-48ae-b373-4e868e85663d", "session": "7241679a-851b-4697-9d0e-b175361beec3"}
+{"command": "sed -n 526,640p src/RimMandrake/Utils/testq/gaps.py", "record": "2c950d54-2568-4a99-9fa2-81b2c0751d41", "session": "23686fcf-505d-41e7-ad6b-8cfc1ecf6f7f"}
+{"command": "sed -n 3240,3560p src/RimMandrake/rimflow/designer_stage.py", "record": "2cbb5140-8d4c-4b8e-aa20-f0a0e7608671", "session": "fb8f41ed-7f62-4495-a3bf-6a9d39c9e658"}
+{"command": "sed -n 1,128p selftest_account_end.py", "record": "2d4bf697-3365-4669-ab59-439d084eac92", "session": "b80e7840-7d91-4691-b85e-60a9ab0dd672"}
+{"command": "sed -n 218,420p src/RimMandrake/Utils/testq/steward.py", "record": "2d76ee66-279e-4962-b52a-4a1f8280ff5d", "session": "979e8e61-7201-4f84-b158-74d7cbbfb786"}
+{"command": "sed -n 40,56p design/specs/2026-11-26-preflight-stops-at-pickup/boundary.md", "record": "2e9550ec-e402-4a75-9516-c211fc79a510", "session": "9e31dc59-e46d-487a-8f70-dec6db84240a"}
+{"command": "sed -n 15,50p src/RimMandrake/rimflow/selftest_conversion_owed.py", "record": "2f64e4aa-89c3-4d46-8724-2f249d104077", "session": "a54eb2f7-57c4-4a22-897f-d3565b6186d4"}
+{"command": "sed -n 70,125p src/RimMandrake/rimflow/selftest_fresh_reader.py", "record": "30161d0c-5370-40b1-9916-cd99935c714a", "session": "d49f314f-54ef-46cb-9c65-e1d97085a040"}
+{"command": "sed -n 140,357p src/RimMandrake/rimflow/selftest_deploy_small_list.py", "record": "3046a631-ef14-4027-b1bd-532959e7957d", "session": "87087114-3eb7-4de6-beb7-965c7c564227"}
+{"command": "sed -n 1125,1165p src/RimMandrake/Utils/code_review_status.py", "record": "30e6d8f6-2694-490a-acbf-8b4ca5875df3", "session": "364050eb-ffd3-4081-b80d-a8ed675fcf74"}
+{"command": "sed -n 1716,1800p infrastructure/stevedesktop/worker.py", "record": "310e7edd-ecfa-42b6-ae8b-1dd4f7bd81f9", "session": "c846c51a-8053-4c9b-9d21-0e408f0e8cf1"}
+{"command": "sed -n 3100,3200p src/RimMandrake/rimflow/cli.py", "record": "326743c6-3b6e-402d-ae5a-b11ec8017e37", "session": "3fa68ca2-eda2-42ae-b5e4-c11a944adafd"}
+{"command": "sed -n 1,52p switching_plan.py", "record": "32abc40d-46aa-4000-84ab-ce4e88a662c6", "session": "b80e7840-7d91-4691-b85e-60a9ab0dd672"}
+{"command": "sed -n 1180,1320p src/RimMandrake/Utils/modset_builder.py", "record": "336d2157-0eb4-42a5-9ab2-2795db9955bc", "session": "99107457-ae24-45f1-8f49-277930a091de"}
+{"command": "sed -n 4535,4596p src/RimMandrake/rimflow/maturation_dispatch.py", "record": "33d1a121-b85d-4890-8ec3-589faa47745a", "session": "1f11abdd-014d-4b8a-b85a-9e23589d7bfa"}
+{"command": "sed -n 2690,2765p rimflow/control.py", "record": "34a322f8-eb75-4e1b-99ea-fa180d165a09", "session": "f6985042-4481-439e-835f-6d4f6c8e7393"}
+{"command": "cat src/RimMandrake/FlowWorks/northstar/pit_look_1114_live.py", "record": "357c490b-1a74-4c8a-9cc0-412655ea25b2", "session": "364050eb-ffd3-4081-b80d-a8ed675fcf74"}
+{"command": "sed -n 60,400p design/specs/2026-11-16-designer-cleanse-and-bar-definition.md | head -150", "record": "3646cd48-0d34-4b54-8f03-e63a56e84033", "session": "640e8c7e-2726-4acb-8e0e-b7f33e0eabac"}
+{"command": "sed -n 318,335p design/specs/2026-11-23-list-dispatch/boundary.md", "record": "3648387b-13b7-45b4-83eb-9e992cfdcee3", "session": "979e8e61-7201-4f84-b158-74d7cbbfb786"}
+{"command": "sed -n 3425,3460p src/RimMandrake/Utils/ops_watch.py", "record": "36858919-4277-4807-b2f6-e9a9ff570abf", "session": "f963a0bc-f391-4fd6-babe-fc2f5f5dffde"}
+{"command": "sed -n 880,900p src/RimMandrake/Utils/art/artledger.py", "record": "371c9ad9-1480-4698-b203-8b7172b3fbdf", "session": "027521e0-77f7-4555-9385-fbe3d69b818f"}
+{"command": "sed -n 100,243p src/RimMandrake/rimflow/fresh_reader.py", "record": "390fab72-cc54-47ff-9b39-be05ec257774", "session": "6436cef1-cdc9-40fb-a2cb-526400811228"}
+{"command": "sed -n 175,320p src/RimMandrake/rimflow/selftest_visit_share.py", "record": "3b345307-a859-410a-b544-2191574c755b", "session": "263a388f-7895-4609-ade5-e3245cb8739f"}
+{"command": "sed -n 228,237p src/RimMandrake/Utils/flight_frames.py", "record": "3c9d08fd-7059-4b0c-8dea-8ac61b878b1b", "session": "89644dd7-798c-4720-97a3-d86581e4c04c"}
+{"command": "sed -n 3990,4060p src/RimMandrake/rimflow/maturation_dispatch.py", "record": "3cf0ef70-9397-47b9-8205-3169e9bb7ef5", "session": "680584f3-bb4f-45ef-b493-c38b4a1dd7c8"}
+{"command": "sed -n 1,130p src/RimMandrake/rimflow/selftest_run_peek.py", "record": "3daa83dd-fd6b-45e5-a6c1-1a76072f6291", "session": "77ebc2b4-3b40-44ee-a96d-5d2013089e93"}
+{"command": "sed -n 600,1112p src/RimMandrake/Utils/account_plan.py", "record": "3dc62db4-9f80-417d-a3fd-d221a9519224", "session": "154298fd-8ab3-4697-acc4-b8adb1a0fda3"}
+{"command": "sed -n 280,345p src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchAwarenessTools.cs", "record": "3dee00ac-0b47-4e21-ab94-e888c0267bf7", "session": "ed42eac6-2fb8-4d07-8c2f-07ef4bfe2760"}
+{"command": "sed -n 140,315p design/specs/2026-11-29-one-control-store/census.md", "record": "3ec24d7f-f694-4e42-9ca4-60b078329e47", "session": "9a45a061-77a2-47d0-ad95-42a6f0652267"}
+{"command": "cat src/RimMandrake/Utils/land.sh", "record": "3f1cdabc-b81d-40dd-a170-fafcf900ae2b", "session": "1f11abdd-014d-4b8a-b85a-9e23589d7bfa"}
+{"command": "sed -n 95,130p src/RimMandrake/Utils/testq/rows_passed.py", "record": "3f4d366f-870a-4af0-9a62-39365b519fbc", "session": "979e8e61-7201-4f84-b158-74d7cbbfb786"}
+{"command": "sed -n 1072,1100p src/RimMandrake/Utils/account_plan.py", "record": "4002a871-1639-4b78-b9a4-7b784ee2cc52", "session": "ebdcaecf-8a22-4bc6-a025-92380e7bca94"}
+{"command": "sed -n 185,290p selftest_report_cards.py", "record": "40ef2adc-21e7-4133-9a95-7b1e03f44f0a", "session": "9babeb01-ffce-4169-bf6d-15d34bc4b970"}
+{"command": "sed -n 956,1060p src/RimMandrake/Utils/publish.py", "record": "41c3c71a-9625-4fd3-9e7a-4d79fb25c972", "session": "8b36504a-1bab-4ceb-8468-c95a1c10db81"}
+{"command": "sed -n 135,190p skills/using-rimflow/SKILL.md", "record": "43001659-41c5-49cd-8440-4911bce761d5", "session": "04526d22-6a17-414d-b45a-d94c40dc5327"}
+{"command": "sed -n 2325,2360p src/RimMandrake/rimflow/model.py", "record": "452f48c0-a72c-4691-bb9e-88d8b4b95577", "session": "f963a0bc-f391-4fd6-babe-fc2f5f5dffde"}
+{"command": "sed -n 45,80p src/RimMandrake/Utils/testq/selftest_rows_passed.py", "record": "45ad170c-545d-4257-89ea-80edf7389a2c", "session": "979e8e61-7201-4f84-b158-74d7cbbfb786"}
+{"command": "git log --format='%h %ad %s' --date=short | grep -i -E \"crystal|W47|role files\" | head -20", "record": "46648f63-6f26-4ffc-bdac-0eddb866f8b3", "session": "757408eb-8c39-49f4-8966-7bca3ee58028"}
+{"command": "cat -n src/RimMandrake/Utils/art/serve_gated.py | sed -n 1,160p", "record": "47ab250a-0073-4c57-aa6b-7635c07fc74a", "session": "925167ba-8703-48e3-9c91-8605d3ff97af"}
+{"command": "sed -n 80,175p design/specs/2026-11-22-art-pipeline-and-dispatch/study.md", "record": "4825f339-6095-416d-92f6-5813727eedfc", "session": "dbd0efab-100f-4fe1-8477-5157a801b8ce"}
+{"command": "git log --format='%h %ad %s' --date=iso-strict origin/main -- design/specs/2026-11-26-door-reads src/RimMandrake/Utils/door_reads.py src/RimMandrake/Utils/door_reads_hook src/RimMandrake/Utils/selftest_door_reads.py | cut -c1-160", "record": "485d14cb-02cd-4d77-a18f-59298dc15a13", "session": "08befe6b-09d0-421e-ade7-c9fa7e5dfd99"}
+{"command": "sed -n 1,52p design/specs/2026-11-24-account-plan-one-file/boundary.md", "record": "4870a8c2-efd2-4ae7-97e3-ac045b6ffcdf", "session": "b80e7840-7d91-4691-b85e-60a9ab0dd672"}
+{"command": "sed -n 80,140p src/RimMandrake/rimflow/selftest_cap_stop_resume_blind.py", "record": "489c53b8-ca15-487d-a573-018dfce6bd12", "session": "c3288965-b43c-4246-b4fb-c809f390e5ab"}
+{"command": "sed -n 60,140p src/RimMandrake/Utils/selftest_scratch_reap.py", "record": "48d211ef-96a2-4227-9e6b-6f4e53ef6e3e", "session": "019ad432-61b5-4847-8e86-f93597f2b308"}
+{"command": "sed -n 2886,2905p src/RimMandrake/rimflow/model.py", "record": "48d7176d-70cf-4fff-a52c-c05a895e606e", "session": "8f6a29bd-4c22-490b-877d-c4d523099f76"}
+{"command": "git log --since=\"2026-11-28 12:00\" --format=\"%h %ci %s\" -- src/RimMandrake/Utils/testq/ src/RimMandrake/rimflow/host_work_switch.py | cut -c1-200 | head -20", "record": "49504035-0db5-40d7-9dc1-faaa70c7d8ba", "session": "979e8e61-7201-4f84-b158-74d7cbbfb786"}
+{"command": "sed -n 1169,1300p selftest_account_plan.py", "record": "4cf4f6a7-2163-4725-bcff-1d10c20954ec", "session": "b80e7840-7d91-4691-b85e-60a9ab0dd672"}
+{"command": "sed -n 1702,1830p src/RimMandrake/rimflow/selftest_designer_stage.py", "record": "4d3747a9-9b03-4de8-af4e-a116a5d429a3", "session": "4d3134cf-239c-48c7-9ce3-d9c246c2914b"}
+{"command": "sed -n 690,800p src/RimMandrake/Utils/handoff.py", "record": "4dfdba38-b9fd-4acf-b15e-a82f8cf07517", "session": "0770e3b6-7584-4caa-a3de-c8cbe5352e3b"}
+{"command": "sed -n 852,900p src/RimMandrake/Utils/guiding_prose.py", "record": "4f43bf37-5cc7-4b93-bbe9-518a98ec6804", "session": "7241679a-851b-4697-9d0e-b175361beec3"}
+{"command": "cat -n src/RimMandrake/Utils/art/selftest_scale_style_defs.py | cut -c1-240", "record": "4f45cf3c-ac5b-4a8d-a11c-a5ee8f7b161d", "session": "925167ba-8703-48e3-9c91-8605d3ff97af"}
+{"command": "sed -n 426,440p src/RimMandrake/Utils/art_eval/cards.py", "record": "5001f12a-9751-4f1c-b788-c7dfe112225c", "session": "650b2951-7e87-4857-879d-4e8938796caa"}
+{"command": "sed -n 15,80p src/RimMandrake/rimflow/list_dispatch.py", "record": "51244afd-edc6-4b37-a73c-2a0992460fb9", "session": "e78d623e-d603-45b6-8d3a-92395ae39dc1"}
+{"command": "sed -n 60,200p src/RimMandrake/Utils/selftest_door_reads.py", "record": "512ebc18-aa2f-4550-a05e-e426530462db", "session": "ffe466ea-e4e9-4401-bbd4-1947bfc05f89"}
+{"command": "sed -n 2900,3105p src/RimMandrake/Utils/scratch_reap.py", "record": "53293caf-baaf-4d15-9139-e141ca142c3b", "session": "05fe63a5-c27b-4af3-85f6-ebe8436689e4"}
+{"command": "sed -n 480,492p rimflow/selftest_stop_resume.py", "record": "5343d337-316a-4ef8-97e4-df7fd0450440", "session": "b80e7840-7d91-4691-b85e-60a9ab0dd672"}
+{"command": "sed -n 1,82p src/RimMandrake/rimflow/selftest_report_cards.py", "record": "53bcf96f-0348-4c95-aba5-684c7b02053b", "session": "9babeb01-ffce-4169-bf6d-15d34bc4b970"}
+{"command": "sed -n 1,60p src/RimMandrake/Utils/art/selftest_facing_scale_lint.py", "record": "53cb7200-b3f3-4f4a-ba6e-4768f741fd13", "session": "a3c2ccbc-6bf8-48c7-90ab-06e65147db9c"}
+{"command": "sed -n 1,45p src/RimMandrake/Utils/boundary_check.py", "record": "5488e86d-d6ed-440b-8b3d-35eaa6b3c398", "session": "55ddcd61-c73e-4460-ae02-e717a67d281a"}
+{"command": "sed -n 86,160p src/RimMandrake/rimflow/list_home.py", "record": "5499191e-a717-4732-90e0-bbfb23893bdd", "session": "ef6cf2cf-1a26-4c9b-a1f0-71386cc48fde"}
+{"command": "sed -n 80,244p src/RimMandrake/Utils/art/binding_sheet.py", "record": "5543f83d-ed9a-4c52-b2f1-807250169f9f", "session": "5a379c45-a20e-4827-9b3c-6a36334fc716"}
+{"command": "sed -n 772,885p selftest_extensions.py", "record": "55c3c4ac-f8aa-492e-88d0-419d575e1786", "session": "4019f402-c7c3-497d-ad53-5fdc27e3b88f"}
+{"command": "sed -n 1,60p src/RimMandrake/Utils/call_deadline_lint.py | head -70", "record": "5622dad1-ba70-4cdb-b194-37828bfb9cb3", "session": "55ddcd61-c73e-4460-ae02-e717a67d281a"}
+{"command": "sed -n 1,80p src/RimMandrake/Utils/art_eval/auto_judge.py", "record": "5678be06-63af-46e4-9c36-4a2bdf74b2b0", "session": "dbd0efab-100f-4fe1-8477-5157a801b8ce"}
+{"command": "sed -n 1,40p publish | grep -iE \"usage|no paths|bare|resume|already|ahead\" | head", "record": "56c494b1-e9ab-4938-8ac7-b84c7a68fcd9", "session": "9ba7ead0-43a4-4bc2-bc15-ecd5a7ebffac"}
+{"command": "sed -n 446,474p src/RimMandrake/Utils/selftest_publish_tree_checks.py", "record": "5794f3ee-ad1e-429e-9af8-425bada87bcd", "session": "89644dd7-798c-4720-97a3-d86581e4c04c"}
+{"command": "sed -n 115,130p src/RimMandrake/Utils/art/scale_panel.py", "record": "57b694c5-72d1-4044-9957-0dfca8844300", "session": "5034c6a1-f87d-4ff3-9ca2-14b1dbeb7ed3"}
+{"command": "sed -n 60,99p src/RimMandrake/Utils/testq/selftest_stage6_checks.py", "record": "59bde0f7-2fd1-4bc4-833d-22bf05ed0edd", "session": "3888efd7-86c3-461f-8a14-32a49734f30c"}
+{"command": "sed -n 4808,4870p src/RimMandrake/rimflow/maturation_dispatch.py", "record": "5b4ce3ab-68b5-4b25-8e23-a18eca0cc684", "session": "680584f3-bb4f-45ef-b493-c38b4a1dd7c8"}
+{"command": "sed -n 636,720p src/RimMandrake/rimflow/selftest_owner_hold.py", "record": "5b9d7541-dafc-4f15-9661-ba4a829d7efa", "session": "ce2c4382-0c9c-478f-9b96-9c07277f1403"}
+{"command": "sed -n 2660,2740p src/RimMandrake/rimflow/cli.py", "record": "5be806ef-4c95-42c2-869f-0360af00a4a3", "session": "04526d22-6a17-414d-b45a-d94c40dc5327"}
+{"command": "sed -n 168,215p src/RimMandrake/rimflow/selftest_list_effect.py", "record": "5bfe0586-d476-4a2d-bf45-31f5f624357d", "session": "05fe63a5-c27b-4af3-85f6-ebe8436689e4"}
+{"command": "sed -n 322,345p src/RimMandrake/Utils/selftest_alarm_repeat_worse.py", "record": "5ce9627c-66bb-451f-9c60-caa3fdfc40e9", "session": "53c70965-fd2b-4d11-80b6-1547383da02a"}
+{"command": "sed -n 4310,4345p src/RimMandrake/Utils/ops_watch.py", "record": "5d2cb2b9-dcae-4d90-9083-cc5df0c7907a", "session": "53c70965-fd2b-4d11-80b6-1547383da02a"}
+{"command": "sed -n 119,132p src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPenTools.cs", "record": "5d8a0835-6dac-42be-acf2-4aebbdcbb521", "session": "8d1246ad-4842-4a28-bc97-24da554076fc"}
+{"command": "sed -n 523,560p src/RimMandrake/rimflow/roles/conductor.md", "record": "608f2027-434b-49f1-a051-5bc04690a234", "session": "8ed390ab-16c5-4b96-a9b8-537d55c5df75"}
+{"command": "sed -n 70,120p design/RimMandrake/delegation_policy.md", "record": "60961733-74ff-40d7-b1e0-e09c1f508d99", "session": "049488d1-4951-421d-b592-fc457c5014d2"}
+{"command": "sed -n 55,120p src/RimMandrake/Utils/tunable_sweep.py", "record": "60e89f35-cef2-46ab-b2cd-f7a6e2f51b34", "session": "93502acc-d5fc-42b0-b838-bff1c26ea2df"}
+{"command": "sed -n 1,400p src/RimMandrake/rimflow/roles/builder.md | grep -n -i -A40 \"work bundle\" | head -150", "record": "613f78f9-9268-460a-9229-fa6abd7c286a", "session": "0cc0a951-8a73-495b-808e-3c53ab0020db"}
+{"command": "sed -n 849,930p src/RimMandrake/rimflow/maturation_dispatch.py", "record": "616b5bc2-b8db-4306-a405-5e11c69c1a53", "session": "1f11abdd-014d-4b8a-b85a-9e23589d7bfa"}
+{"command": "sed -n 36,46p src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnRenderTools.cs", "record": "61cd20a5-ffd1-4638-8b66-e112d33edc61", "session": "c1bdc825-e1c2-4e39-a1de-cc6f570fcc7d"}
+{"command": "sed -n 170,240p design/specs/2026-11-23-list-dispatch/boundary.md", "record": "632bf3d8-6810-41fc-8e7e-c3ea84fb0468", "session": "54de020f-f533-47ad-adf7-5a2573666b7a"}
+{"command": "sed -n 80,300p src/RimMandrake/Utils/agent_runner.py", "record": "63546ed9-8c2d-400e-b7f8-25b22a56bc0d", "session": "ebdcaecf-8a22-4bc6-a025-92380e7bca94"}
+{"command": "sed -n 1520,1650p src/RimMandrake/rimflow/list_dispatch.py", "record": "64277710-cd02-4c87-a3c7-65de639b0104", "session": "ebdcaecf-8a22-4bc6-a025-92380e7bca94"}
+{"command": "sed -n 140,199p src/RimMandrake/bridgetools/prove_alloc_probe.py", "record": "64739771-e7af-4727-b7fa-e066aea13c2a", "session": "5f9e8a52-5413-4142-bc03-b93f5c3b5ae4"}
+{"command": "sed -n 54,63p src/RimMandrake/Utils/modcheck/live_queue/selftest_bridge_bundle_proof.py", "record": "65163827-71c8-44d1-8ce8-032ebb6a3cd1", "session": "8d1246ad-4842-4a28-bc97-24da554076fc"}
+{"command": "sed -n 286,296p src/RimMandrake/rimflow/selftest_driver_lock.py", "record": "65757ab8-5576-4d7c-a11e-60d73c8b6d7b", "session": "8d1246ad-4842-4a28-bc97-24da554076fc"}
+{"command": "sed -n 128,160p src/RimMandrake/rimflow/owed.py", "record": "661030f8-9df0-4aa0-9593-362809779216", "session": "0ee0927b-4c66-4e33-a74d-0e5df7f7c301"}
+{"command": "sed -n 1,54p src/RimMandrake/Utils/art/artledger.py", "record": "669fac03-ceed-4d79-8cb0-4cfe8c21d9f5", "session": "21c71d58-97a5-49ea-9f63-5b872faed532"}
+{"command": "sed -n 1795,1875p src/RimMandrake/Utils/ops_watch.py", "record": "66fc9d45-7ccf-4e2f-862a-c234a14ae9ec", "session": "9b8e162a-22c0-4a2a-ba83-d66a02dc4792"}
+{"command": "sed -n 80,125p .claude/hooks/block_ledger_lint.py", "record": "6744dfa9-5467-4e38-a366-8d8e714c364d", "session": "f963a0bc-f391-4fd6-babe-fc2f5f5dffde"}
+{"command": "sed -n 5640,5690p src/RimMandrake/Utils/ops_watch.py", "record": "67c95055-b285-48fc-89ba-d38f4126c3dc", "session": "0cc0a951-8a73-495b-808e-3c53ab0020db"}
+{"command": "sed -n 30,80p design/specs/2026-11-23-ticket-trend-graph/boundary.md", "record": "6a79b672-1ec5-4033-afbb-84e5c270f601", "session": "925167ba-8703-48e3-9c91-8605d3ff97af"}
+{"command": "sed -n 300,345p src/RimMandrake/rimflow/selftest_live_kinds.py", "record": "6c9b61fa-f79b-4630-9721-b4187fcd9659", "session": "263a388f-7895-4609-ade5-e3245cb8739f"}
+{"command": "sed -n 1,30p src/RimMandrake/Utils/follow_through.py", "record": "6dee518b-52df-41ef-a3f4-c185d4f5b6bb", "session": "7241679a-851b-4697-9d0e-b175361beec3"}
+{"command": "sed -n 1,125p src/RimMandrake/rimflow/fresh_reader.py", "record": "6ee5d80f-5e07-4fe3-8712-9971fbf330f4", "session": "d2eae222-f033-4923-b9d8-3cfe3ff06f7c"}
+{"command": "git diff src/RimMandrake/rimflow/work_bundle_monitor.py src/RimMandrake/rimflow/selftest_work_bundle_monitor.py src/RimMandrake/rimflow/rerun_relation.py", "record": "6f17eec5-f8f4-4ea6-aeb8-d5c5f8e4796c", "session": "9e31dc59-e46d-487a-8f70-dec6db84240a"}
+{"command": "sed -n 55,100p design/RimMandrake/test_control/monitor_governor_build.md | cut -c1-400", "record": "6f8afec3-bb27-438a-846c-b60e8df3902a", "session": "442ad561-bf38-47d6-8511-f4d809a2b04d"}
+{"command": "sed -n 1160,1185p src/RimMandrake/Utils/publish.py", "record": "6fc2504e-2940-4e4d-ab3f-0a7627ed2916", "session": "12d98ede-2ee8-4037-a8e1-0c8be2074899"}
+{"command": "sed -n 9021,9055p design/concepts/GimmeSomeSlack/version/test_table.json | cut -c1-400", "record": "6fff6eb1-4997-45f1-8da7-a9094f251107", "session": "7a1c6242-eb5a-40ce-8590-c059b3bea144"}
+{"command": "cat src/RimMandrake/rimflow/roles/code_review.md", "record": "70426795-b9a4-4a52-ae6e-fe77fc610085", "session": "8c026b32-e2a5-43c1-bd7e-51177e2ae4cf"}
+{"command": "sed -n 1712,1718p src/RimMandrake/rimflow/work_bundle.py", "record": "71610efa-fe0e-4537-9550-b433c92d2630", "session": "bf19303b-ce1c-40c9-a039-b35c542c9b07"}
+{"command": "sed -n 1060,1140p src/RimMandrake/rimflow/list_dispatch.py", "record": "71f95371-f02c-42d8-b16f-1ccc2922392f", "session": "ef6cf2cf-1a26-4c9b-a1f0-71386cc48fde"}
+{"command": "cat src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose_stage.py", "record": "732a6ef7-bacf-48e9-aee6-b073f5c7e290", "session": "364050eb-ffd3-4081-b80d-a8ed675fcf74"}
+{"command": "sed -n 990,998p src/RimMandrake/rimflow/rerun_relation.py", "record": "73e004e8-0f77-410c-9a16-ae9351ad8b1a", "session": "680584f3-bb4f-45ef-b493-c38b4a1dd7c8"}
+{"command": "sed -n 1,120p src/RimMandrake/rimflow/roles/builder.md", "record": "7500bf27-7201-466e-a52f-1df6cca2565a", "session": "c3288965-b43c-4246-b4fb-c809f390e5ab"}
+{"command": "sed -n 300,400p src/RimMandrake/Utils/testq/ingest.py", "record": "7732241e-df6a-4240-8395-4e517f79d163", "session": "ef6cf2cf-1a26-4c9b-a1f0-71386cc48fde"}
+{"command": "sed -n 1800,1860p src/RimMandrake/Utils/art/art_sheet.py", "record": "7768e7bf-90ad-4781-aaa8-f0089a7c6e6c", "session": "5122042d-f8f8-404b-bc44-38d01ade8dc9"}
+{"command": "sed -n 116,317p design/specs/2026-11-23-bridge-v2/boundary.md", "record": "78be6632-243d-4a95-9b9a-f143d2221d99", "session": "63975f80-a98b-477f-a5e3-3f23a5b11008"}
+{"command": "sed -n 165,200p src/RimMandrake/Utils/boundary_check.py", "record": "7abcb5ce-c01d-4666-838f-310a3704c841", "session": "9babeb01-ffce-4169-bf6d-15d34bc4b970"}
+{"command": "cat src/RimMandrake/rimflow/selftest_detached_reap.py", "record": "7ac15d45-f006-4507-979c-eca86b315ced", "session": "9ba7ead0-43a4-4bc2-bc15-ecd5a7ebffac"}
+{"command": "sed -n 370,396p src/RimMandrake/Utils/art/extra_art_commission.py", "record": "7aeb7a9a-3b92-4137-995b-244b49968ad5", "session": "5122042d-f8f8-404b-bc44-38d01ade8dc9"}
+{"command": "sed -n 1,144p src/RimMandrake/rimflow/roles/code_review.md | cut -c1-400", "record": "7c0ee009-6772-4cc1-94b1-d20a18fb9ab3", "session": "925167ba-8703-48e3-9c91-8605d3ff97af"}
+{"command": "sed -n 2326,2360p src/RimMandrake/rimflow/selftest_list_dispatch.py", "record": "7caa8c73-9c2f-45e5-a05d-bb3e38e1af1a", "session": "e9387b35-85f7-4133-8fb3-bfe4af27c007"}
+{"command": "sed -n 2930,3060p src/RimMandrake/Utils/scratch_reap.py", "record": "7d65a808-3482-4f9a-9c6a-4cca42b6bafc", "session": "019ad432-61b5-4847-8e86-f93597f2b308"}
+{"command": "sed -n 910,1000p src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs", "record": "7d8dfbad-2517-40ce-97cf-0bcc9d81f3f2", "session": "a46df5c3-9cc9-428c-93c3-b6fa353d0350"}
+{"command": "sed -n 381,420p src/RimMandrake/rimflow/roles/builder.md", "record": "7f437976-6c4d-4966-85dd-20904ad2d778", "session": "7241679a-851b-4697-9d0e-b175361beec3"}
+{"command": "sed -n 2255,2330p src/RimMandrake/Utils/testq/testq.py", "record": "7f9dccfd-1aea-4088-8198-1637a1deb139", "session": "ef6cf2cf-1a26-4c9b-a1f0-71386cc48fde"}
+{"command": "sed -n 1050,1095p selftest_testq.py", "record": "7fa2c8b2-0a3c-425e-afe7-6d4e8c0e1c58", "session": "23686fcf-505d-41e7-ad6b-8cfc1ecf6f7f"}
+{"command": "sed -n 2040,2075p src/RimMandrake/Utils/modcheck/live_queue/bridge_bundle_proof.py", "record": "80775fd0-eaa1-47b2-bde8-8aad73dc5b69", "session": "8d1246ad-4842-4a28-bc97-24da554076fc"}
+{"command": "git status --short | head -5", "record": "8127ca57-31b4-431f-8f91-ba9381368e52", "session": "b2ba81a0-36e9-4b99-a66d-710c3d1d68b6"}
+{"command": "sed -n 540,700p src/RimMandrake/Utils/selftest_scratch_clone.py", "record": "827934b1-8c2a-4261-8b00-f63d8de8f3ea", "session": "93502acc-d5fc-42b0-b838-bff1c26ea2df"}
+{"command": "sed -n 48,78p infrastructure/stevedesktop/selftest_steve_worker_wsl_proof.py", "record": "82a07cc3-daeb-44be-9ff9-081ad3805701", "session": "c846c51a-8053-4c9b-9d21-0e408f0e8cf1"}
+{"command": "cat src/RimMandrake/Utils/selftest_clone_pack.py", "record": "830c2e23-afbe-424b-8cd0-1df0958e2113", "session": "9ba7ead0-43a4-4bc2-bc15-ecd5a7ebffac"}
+{"command": "sed -n 4145,4200p src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs | grep -n -i -E \"split|defs|fields|deep\" | head -12", "record": "8335f6b1-8ced-46c5-83fd-962aafa644c9", "session": "d774e1a3-9683-464d-be5c-90f70b40e516"}
+{"command": "sed -n 420,520p src/RimMandrake/Utils/modcheck/selftest_reuse.py", "record": "837fc1cc-a019-4171-9e67-31b271610ed2", "session": "07d2fc7a-26df-4cc0-92d9-6855dda0ffe9"}
+{"command": "sed -n 655,675p src/RimMandrake/Utils/modcheck/live_queue/map_awareness_proof.py", "record": "845e7ba9-ec5a-4fdf-b5cb-c085b81dba2d", "session": "ed42eac6-2fb8-4d07-8c2f-07ef4bfe2760"}
+{"command": "sed -n 1089,1130p src/RimMandrake/rimflow/detached_helper.py", "record": "845ee806-fae8-47e0-932f-0f938fe118bb", "session": "54b10b1b-c7b2-4692-8087-887ea1a7ebbe"}
+{"command": "sed -n 100,140p northstar/selftest_human_review.py | cut -c1-220", "record": "849a0fb0-163d-47b7-928f-a630b7901a19", "session": "4019f402-c7c3-497d-ad53-5fdc27e3b88f"}
+{"command": "sed -n 350,362p infrastructure/stevedesktop/RUNBOOK.md", "record": "85f211a6-c5d2-4e34-a071-0c3e7a3cd675", "session": "8d1246ad-4842-4a28-bc97-24da554076fc"}
+{"command": "sed -n 278,320p src/RimMandrake/Utils/art_eval/fauna_spec.py", "record": "870d428a-29db-4183-801b-edf9d9bb0443", "session": "5034c6a1-f87d-4ff3-9ca2-14b1dbeb7ed3"}
+{"command": "sed -n 1,30p src/RimMandrake/rimflow/live_line.py | grep -i -E \"host|form|unit=\" ", "record": "89c05a75-f4e1-4664-953a-d7587c8080a7", "session": "757408eb-8c39-49f4-8966-7bca3ee58028"}
+{"command": "sed -n 280,335p src/RimMandrake/rimflow/list_effect.py", "record": "8a3a38a7-aff8-4cb9-b9b8-48a60c2f40e6", "session": "0770e3b6-7584-4caa-a3de-c8cbe5352e3b"}
+{"command": "cat src/RimMandrake/Utils/clone_pack.py", "record": "8bb4bdb8-215c-425d-8001-ebb31f550856", "session": "9ba7ead0-43a4-4bc2-bc15-ecd5a7ebffac"}
+{"command": "sed -n 60,112p src/RimMandrake/Utils/selftest_code_review_page_state.py", "record": "8bd29ede-4a85-45b7-8c87-067e516e3ab5", "session": "d91150d4-4d5a-4479-96cc-137a7e055662"}
+{"command": "sed -n 50,70p src/RimMandrake/rimflow/filing_gate.py", "record": "8be4e1b2-6b74-446d-b7c7-9f8ffd43af20", "session": "3888efd7-86c3-461f-8a14-32a49734f30c"}
+{"command": "git diff 93073fd330 HEAD -- src/RimMandrake/Utils/boundary_check.py", "record": "8ca0e4af-beca-4b6f-8977-52acffe70f2d", "session": "81981c5e-6cd5-406a-b740-57d7f6a60b52"}
+{"command": "sed -n 80,110p src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchHealthTools.cs | grep -n -E 'frameHist|session|merged|window' | head", "record": "8dac3d6a-1a38-4a5d-a790-e44f2567b21b", "session": "ed42eac6-2fb8-4d07-8c2f-07ef4bfe2760"}
+{"command": "sed -n 895,925p src/RimMandrake/Utils/testq/selftest_testq.py", "record": "8f69c62c-8acf-448d-8f25-0d90e633081c", "session": "12220ac7-4537-4d19-b61c-151a2408bcd0"}
+{"command": "sed -n 60,260p src/RimMandrake/Utils/pager_triggers.py", "record": "8f97920f-9d35-453e-8f6b-6c37c11d15e0", "session": "8ed390ab-16c5-4b96-a9b8-537d55c5df75"}
+{"command": "sed -n 40,130p design/specs/2026-11-19-clean-means-promises-tested/boundary.md", "record": "8fc6a5b0-acfd-4af8-b584-f65e92f8d6d4", "session": "d91150d4-4d5a-4479-96cc-137a7e055662"}
+{"command": "sed -n 150,330p src/RimMandrake/Utils/selftest_game_health_check.py", "record": "9071bedf-f2ef-49b3-9e24-2436230e5a57", "session": "709d24eb-f51a-4eae-aab6-09fcbc0cf5b8"}
+{"command": "sed -n 1023,1175p src/RimMandrake/Utils/code_review_status.py", "record": "90bdc844-8359-4e7d-8bef-44696d3533dd", "session": "87087114-3eb7-4de6-beb7-965c7c564227"}
+{"command": "sed -n 2100,2160p src/RimMandrake/rimflow/maturation_dispatch.py", "record": "93980c41-e4a0-49b4-97fd-01a1d310fa28", "session": "0d02b12f-3d1f-4102-a20c-ff7f3c0bb115"}
+{"command": "sed -n 1,80p src/RimMandrake/Utils/testq/gaps.py", "record": "94580f8c-1746-49d2-bfeb-70ce0d7b00fc", "session": "23686fcf-505d-41e7-ad6b-8cfc1ecf6f7f"}
+{"command": "sed -n 1000,1075p src/RimMandrake/Utils/modcheck/suite.py", "record": "94f8dcc7-728e-45b7-913d-010406a24504", "session": "1946aa57-178a-4656-b82e-80e7b4b8727d"}
+{"command": "sed -n 100,160p src/RimMandrake/Utils/ledger_lint.py", "record": "95b4a25d-8feb-49ef-81b9-2af90f28440d", "session": "f963a0bc-f391-4fd6-babe-fc2f5f5dffde"}
+{"command": "sed -n 860,1000p src/RimMandrake/Utils/art_eval/runner.py", "record": "9652d0f6-3d08-4791-ae2a-5300a7a898a6", "session": "5034c6a1-f87d-4ff3-9ca2-14b1dbeb7ed3"}
+{"command": "sed -n 2240,2360p src/RimMandrake/Utils/scratch_reap.py", "record": "965ad41d-5629-4510-9bd5-2e4a60f9db2d", "session": "a90e86b9-5091-4741-ad7b-2b06bb530284"}
+{"command": "sed -n 5655,5760p src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs", "record": "96c88e15-36e9-4f1e-857a-3a71e869653e", "session": "a46df5c3-9cc9-428c-93c3-b6fa353d0350"}
+{"command": "cat src/RimMandrake/TheForge/Defs/ThingDefs_Races/RM_Bulloo.xml | head -120", "record": "9832a462-b96a-47d9-a49d-ced6274cf857", "session": "93ec4c3f-777c-476a-b37d-8d459175b520"}
+{"command": "git diff design/concepts/FlowWorks/version/evidence/red_seen.json | head -30", "record": "983e5cda-be7c-47c1-99a8-42718fdc6b4e", "session": "049488d1-4951-421d-b592-fc457c5014d2"}
+{"command": "sed -n 60,100p src/RimMandrake/Utils/testq/selftest_stage6_checks.py", "record": "98e887bb-3b7e-4e74-aa63-652f2ecf29f1", "session": "bf19303b-ce1c-40c9-a039-b35c542c9b07"}
+{"command": "sed -n 1,150p src/RimMandrake/Utils/selftest_game_health_check.py", "record": "996e4129-f6f4-4bf4-a956-a71c7aacaa8d", "session": "709d24eb-f51a-4eae-aab6-09fcbc0cf5b8"}

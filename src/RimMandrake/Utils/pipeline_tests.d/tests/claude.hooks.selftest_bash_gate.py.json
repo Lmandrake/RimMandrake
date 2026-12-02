@@ -1,0 +1,25 @@
+{
+  "test": ".claude/hooks/selftest_bash_gate.py",
+  "seconds": 3,
+  "inputs": [
+    ".claude/settings.json",
+    "design/specs/2026-12-01-hooks-trial/*.json",
+    ".claude/hooks/block_owner_doc_wsl_paths.py",
+    ".claude/hooks/switch_checkpoint_signal.py",
+    ".claude/hooks/block_blind_scan.py",
+    ".claude/hooks/block_blanket_git_stage.py",
+    ".claude/hooks/block_shared_tree_merge.py",
+    ".claude/hooks/block_dll_source_mismatch.py",
+    ".claude/hooks/block_ledger_lint.py",
+    ".claude/hooks/queue_lint.py",
+    ".claude/hooks/block_canon_contradiction.py",
+    ".claude/hooks/block_unledgered_texture.py",
+    ".claude/hooks/block_orphan_item_prose.py",
+    ".claude/hooks/warn_skill_unwired.py",
+    ".claude/hooks/block_forged_validation.py",
+    ".claude/hooks/block_worktrees.py",
+    ".claude/hooks/block_tmpfs_clone.py",
+    ".claude/hooks/block_unbounded_robocopy.py",
+    ".claude/hooks/block_hand_edited_sheet.py"
+  ]
+}
