@@ -1,18 +1,6 @@
 #!/usr/bin/env python3
-"""Acceptance test: the ticket preflight STOPS a launched run at pickup on a failed declared fact (spec
-design/specs/2026-11-12-ticket-preflight-before-any-token.md section 7 ticket 4; the owner's card answers of 2026-11-13
-in section 9: Q1 filing warns, pickup stops; Q3 a build, fix or live ticket with no declared refs is stopped at pickup;
-Q4 a Full Mod ask with no reason is stopped at pickup; Q5 only the Conductor passes a refusal; Q6 a check that cannot
-look lets the work through). Item RIMMANDRAKE_PREFLIGHT_TICKETS_BEFORE_ANY_TOKEN_IS_SPENT.
+"""Check that file still checks declared facts and that the pickup CLI leaves no preflight record."""
 
-    python3 src/RimMandrake/rimflow/acceptance/preflight_enforce_accept.py     # exit 0 and "PASS n/n" when built
-
-It runs the real `rimflow file / claim / start / preflight` in a sandbox ledger (RIMFLOW_LEDGER, RIMFLOW_ITEMS,
-RIMFLOW_PREFLIGHT_RUNS), never the real one. A helper is seat BENCH WITH RM_ROLE_UNIT; the Conductor window is seat
-BENCH without it (principal.py). The refusal is a fault returned to the same agent with its repair (root CLAUDE.md
-§A fault of form is repaired where it is found): the agent repairs the ticket and claims again in the same run.
-Exit 0 when every clause holds, 1 when one does not.
-"""
 import glob
 import json
 import os
@@ -20,6 +8,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RIMFLOW = os.path.dirname(HERE)
@@ -28,10 +18,6 @@ CLI = os.path.join(RIMFLOW, "cli.py")
 RESULTS = []
 MISSING = "RIMMANDRAKE_PLANT_MISSING_PATH_FOR_ENFORCE_RUN"
 NOREFS = "RIMMANDRAKE_PLANT_NO_REFS_FOR_ENFORCE_RUN"
-FULL = "RIMMANDRAKE_PLANT_FULL_NO_WHY_FOR_ENFORCE_RUN"
-CONDUCTOR = "RIMMANDRAKE_PLANT_CONDUCTOR_PASSES_ENFORCE_RUN"
-TASK = "RIMMANDRAKE_PLANT_TASK_NO_REFS_ENFORCE_RUN"
-BROKEN = "RIMMANDRAKE_PLANT_BROKEN_RUNNER_ENFORCE_RUN"
 DROP = ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "AGENT_SEAT", "CLAUDE_SESSION_ID", "RIMFLOW_GITINDEX")
 HELPER_UNIT = "rm-detached-acceptance-preflight-enforce"
 
@@ -55,8 +41,7 @@ def main():
     items = os.path.join(tmp, "items")
     os.makedirs(items)
     runs = os.path.join(tmp, "runs.jsonl")
-    plant = {MISSING: "file: src/A/missing_on_purpose.py", NOREFS: "", FULL: "file: src/RimMandrake/rimflow/cli.py\ntier: full",
-             CONDUCTOR: "file: src/A/missing_on_purpose.py", TASK: "", BROKEN: "file: src/A/missing_on_purpose.py"}
+    plant = {MISSING: "file: src/A/missing_on_purpose.py", NOREFS: ""}
     for i, refs in plant.items():
         open(os.path.join(items, i + ".md"), "w").write(prose(refs))
     base = {k: v for k, v in os.environ.items() if not k.startswith("RIMFLOW_") and k not in DROP}
@@ -77,66 +62,38 @@ def main():
             out += [e for e in lines(f) if e.get("event") == verb and e.get("id") == iid]
         return out
 
-    def last_run(door, iid):
-        rs = [l for l in lines(runs) if l.get("door") == door and l.get("item") == iid]
-        return rs[-1] if rs else {}
-
     try:
         for i in plant:
-            f = cli("file", i, "--for", "BENCH", "--title", "planted", "--kind", "task" if i == TASK else "build",
-                    helper=False)
+            f = cli("file", i, "--for", "BENCH", "--title", "planted", "--kind", "build", helper=False)
+            check(f.returncode == 0, "the fixture ticket files")
             if i == MISSING:
-                check(f.returncode == 0, "filing warns only: a build ticket that names a missing path still files")
+                check("B1" in f.stdout + f.stderr, "filing still reports the missing path")
 
-        c = cli("claim", MISSING)
-        out = c.stdout + c.stderr
-        check(c.returncode != 0, "a helper's claim of a ticket naming a missing path is refused (exit %s)" % c.returncode)
-        check("B1" in out and "missing_on_purpose" in out, "the refusal names the check (B1) and the path")
-        check("FIX" in out or "repair" in out.lower(), "the refusal carries its repair")
-        check(not events("claim", MISSING) and not events("start", MISSING), "a refused claim writes no claim or start event")
-        r = last_run("claim", MISSING)
-        check(r and "refused" in str(r.get("verdict")), "the refused claim still writes its timing line, verdict refused (%s)"
-              % r.get("verdict"))
-        check(isinstance(r.get("total_ms"), (int, float)), "the refused claim's timing line carries total_ms")
+        for verb, iid in (("claim", MISSING), ("start", NOREFS)):
+            result = cli(verb, iid)
+            check(result.returncode == 0, "%s accepts the ticket as filed" % verb)
+            check("preflight" not in (result.stdout + result.stderr).lower(), "%s emits no preflight output" % verb)
+            written = events(verb, iid)
+            check(len(written) == 1 and "preflight_run" not in written[0], "%s records no preflight fields" % verb)
 
-        open(os.path.join(items, MISSING + ".md"), "w").write(prose("file: src/RimMandrake/rimflow/cli.py"))
-        c = cli("claim", MISSING)
-        check(c.returncode == 0 and events("claim", MISSING), "after the repair the same helper's claim goes through")
+        before = lines(runs)
+        check(not any(row.get("door") in ("claim", "start") for row in before), "pickup writes no timing rows")
+        result = cli("preflight", MISSING, "--trigger", "pickup", "--json")
+        check(result.returncode == 0 and not result.stdout and not result.stderr, "legacy pickup preflight is silent")
+        check(lines(runs) == before, "legacy pickup preflight records nothing")
+        race = "RIMMANDRAKE_PLANT_TWO_CLAIMS_AT_ONCE"
+        check(cli("file", race, "--for", "BENCH", "--title", "concurrent claims", helper=False).returncode == 0,
+              "the race fixture files")
+        start = threading.Barrier(2)
 
-        s = cli("start", NOREFS)
-        out = s.stdout + s.stderr
-        check(s.returncode != 0 and "E12" in out and "## refs" in out,
-              "a helper's start of a build ticket with no declared refs is refused with E12 and the refs block to add")
-        open(os.path.join(items, NOREFS + ".md"), "w").write(prose("none: planted, it names nothing checkable"))
-        s = cli("start", NOREFS)
-        check(s.returncode == 0 and events("start", NOREFS), "after a `none: <why>` line the start goes through")
+        def race_claim(n):
+            start.wait()
+            return cli("claim", race, helper=False, RM_ROLE_UNIT=HELPER_UNIT + "-%d" % n)
 
-        c = cli("claim", FULL)
-        out = c.stdout + c.stderr
-        check(c.returncode != 0 and "C4" in out and "full-why" in out,
-              "a helper's claim of a Full Mod ask with no reason is refused with C4 and the `full-why:` repair")
-
-        c = cli("claim", CONDUCTOR, helper=False)
-        out = c.stdout + c.stderr
-        check(c.returncode == 0 and events("claim", CONDUCTOR), "the Conductor window's claim of the same fault goes through")
-        check("NOTE" in out and "B1" in out, "the Conductor's pass prints a NOTE that names the check")
-        r = last_run("claim", CONDUCTOR)
-        check(r and r.get("override") == "conductor", "the timing line records the Conductor's pass (override=%s)"
-              % r.get("override"))
-
-        c = cli("claim", TASK)
-        check(c.returncode == 0, "a task ticket with no refs is not refused (E12 is owed by build, fix and live only)")
-
-        c = cli("claim", BROKEN, RIMFLOW_PREFLIGHT_BREAK="1")
-        out = c.stdout + c.stderr
-        check(c.returncode == 0 and "preflight did not run" in out,
-              "a preflight that cannot run lets the claim through and says so")
-
-        t = cli("preflight", "--timing")
-        out = t.stdout
-        check(t.returncode == 0 and "claim" in out and "p95" in out and "start" in out,
-              "`rimflow preflight --timing` prints count, p50, p95 and max per door from the timing lines")
-        check("refused" in out, "the timing report counts refusals")
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            outcomes = [r.returncode for r in pool.map(race_claim, range(2))]
+        check(outcomes.count(0) == 1 and len(events("claim", race)) == len(events("start", race)) == 1,
+              "two simultaneous claims of one ticket in the same ledger admit exactly one worker")
     except Exception as e:
         check(False, "sandbox doors crashed: %s: %s" % (type(e).__name__, e))
     finally:

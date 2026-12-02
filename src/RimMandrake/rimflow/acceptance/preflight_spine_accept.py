@@ -178,14 +178,14 @@ def main():
         h = subprocess.run([sys.executable, CLI, "preflight", "--help"], cwd=REPO, env=env,
                            capture_output=True, text=True, timeout=60)
         check(h.returncode == 0, "rimflow preflight --help exits 0")
-        p = subprocess.run([sys.executable, CLI, "preflight", ITEM, "--json"], cwd=REPO, env=env,
+        p = subprocess.run([sys.executable, CLI, "preflight", ITEM, "--trigger", "create", "--json"], cwd=REPO, env=env,
                            capture_output=True, text=True, timeout=120)
         try:
             rep = json.loads(p.stdout)
         except ValueError:
             rep = {}
         check(p.returncode == 0 and isinstance(rep.get("total_ms"), (int, float)),
-              "rimflow preflight <real item> --json exits 0 with total_ms (report-only)")
+              "rimflow preflight <real item> --trigger create --json exits 0 with total_ms (report-only)")
         got = open(env["RIMFLOW_PREFLIGHT_RUNS"]).read().splitlines() if os.path.exists(env["RIMFLOW_PREFLIGHT_RUNS"]) else []
         check(len(got) == 1, "the CLI run wrote exactly one timing line")
         # "No door is touched" was ticket 1's alone: ticket 3 wires claim, file, start and detached_helper.launch in

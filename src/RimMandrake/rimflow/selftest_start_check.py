@@ -159,7 +159,7 @@ def t_the_tick_facts_give_the_same_answer():
 # not made through start_check, is a private reading, unless ALLOWED names it with its reason.
 LAUNCHERS = {
     "rimflow/cli.py": {"decide": ["_start_door"], "via": {"_claim": "_start_door", "_simple_run": "_start_door"},
-                       "scan": ["_start_door", "_claim", "_simple_run", "_pickup_gates"]},
+                       "scan": ["_start_door", "_claim", "_simple_run"]},
     "rimflow/detached_helper.py": {"decide": ["hand_park_hold"], "scan": "file"},
     "rimflow/list_dispatch.py": {"decide": ["_decide", "gather", "old_facts", "onboard_facts"], "scan": "file"},
     "rimflow/codex_lane.py": {"decide": ["parked"], "scan": "file"},
@@ -171,7 +171,6 @@ LAUNCHERS = {
 ALLOWED = {
     ("rimflow/cli.py", "_claim", "call release_reason"):
         "a block that ended by its own rule releases at the claim (priority's own rule, written down as unblock)",
-    ("rimflow/cli.py", "_pickup_gates", ".blocked"): "the preflight's observation G1: it records, it refuses nothing",
     ("rimflow/list_dispatch.py", "_decide", "get(wait_until)"):
         "a wait that passed (a take run, a second look, a reshape): the shared check already said it is not parked",
     ("rimflow/list_dispatch.py", "_decide", "get(blocked)"):

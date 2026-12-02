@@ -36,10 +36,8 @@ check(st("def: RM_Off\ntier: small", "C2", "RM_Off")[0] == ["FAIL"], "C2 bad: de
 check(st("def: RM_Gone\ntier: small", "B4", "RM_Gone")[0] == ["FAIL"], "B4 bad: def known nowhere")
 check(st("def: RM_Gone\ntier: wide", "B4", "RM_Gone")[0] == ["UNMEASURED"], "C10 bad: undumped mod makes 'missing' UNMEASURED")
 _s10, _r10 = st("tier: wide", "C10", None)
-_sh10 = TP.Shadow("claim", "X")
-_sh10.checks = _r10["checks"]
-check(_s10 == ["FAIL"] and not [c for c in _sh10.stops() if c["id"] == "C10"],
-      "C10 is reported but never stops a pickup: a stale dump is the instrument's fault, not a wrong declared tier")
+check(_s10 == ["FAIL"] and any(c["id"] == "C10" and c["origin"] == "instrument" for c in _r10["checks"]),
+      "C10 reports a stale instrument when the declared tier itself may be right")
 check(st("def: RM_Ours\ntier: small", "B5", "RM_Ours", src={"RM_Ours": [["ThingDef", "pkg.a"]]})[0] == ["PASS"], "B5 src-only def is ours")
 check(st("def: RM_Off", "C2", "RM_Off", proof="live-mods: pkg.a\n")[0] == ["FAIL"], "proof file live-mods is read")
 check(st("this is prose", "P0", "line 2")[0] == ["FAIL"], "a malformed refs line is reported")
@@ -85,15 +83,15 @@ import io  # noqa: E402
 import json  # noqa: E402
 import contextlib  # noqa: E402
 SRUNS = os.path.join(os.path.dirname(RUNS), "shadow_runs.jsonl")
-sh = TP.Shadow("claim", "RIMMANDRAKE_NO_SUCH_SELFTEST_ITEM", "BENCH", runs_path=SRUNS)
+sh = TP.Shadow("file", "RIMMANDRAKE_NO_SUCH_SELFTEST_ITEM", "BENCH", runs_path=SRUNS)
 sh.run(paths=["src/x.py"], defs=DEFS, src={}, tiers=KW["tiers"], items={}, kind="build")
 sh.gate("E1", lambda: ["spec"], judge=lambda g: ("FAIL", "missing %s" % g) if g else ("PASS", ""))
 f = sh.fields()
 txt = sh.finish()
 ln = json.loads(open(SRUNS).read().splitlines()[-1])
-check(ln["door"] == "claim" and ln["run_id"] == f["preflight_run"] and {"E1", "E12"} <= {c["id"] for c in ln["checks"]},
+check(ln["door"] == "file" and ln["run_id"] == f["preflight_run"] and {"E1", "E12"} <= {c["id"] for c in ln["checks"]},
       "shadow: one line per run, door and run id as on the event, gates and new checks both")
-check("E1" in txt and "pickup stops a wrong declared fact" in txt and f["preflight"].startswith("fail"),
+check("E1" in txt and "warns only" in txt and f["preflight"].startswith("fail"),
       "shadow: the FAILs print, the door's mode is said, verdict on the event")
 
 # the fork copies none of the parent's heap when the child collects (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG:
@@ -127,9 +125,9 @@ _mb = [float(o["evidence"]) for o in _got if o.get("id") == "COW"]
 check(_mb and _mb[0] < 60, "fork: a child that collects copies under 60 MB of a 200 MB parent heap (read %s MB)" % _mb)
 del _heap
 
-# ticket 4 (the stop at claim and start) is tested in selftest_preflight_enforce.py
+# The legacy pickup calls are covered in selftest_preflight_enforce.py.
 os.environ["RIMFLOW_PREFLIGHT_BREAK"] = "1"
-sb = TP.Shadow("start", "X", runs_path=SRUNS).run()
+sb = TP.Shadow("file", "X", runs_path=SRUNS).run()
 del os.environ["RIMFLOW_PREFLIGHT_BREAK"]
 check(sb.verdict() == "did not run" and "preflight did not run" in sb.finish(), "shadow bad: a raising runner says it did not run")
 err = io.StringIO()
@@ -138,7 +136,7 @@ with contextlib.redirect_stderr(err):
 check("timing" in err.getvalue(), "shadow bad: an unwritable timing file is reported, not raised")
 n0 = len(open(SRUNS).read().splitlines())
 try:
-    TP.Shadow("claim", "X", runs_path=SRUNS).gate("I2", sys.exit, 2)
+    TP.Shadow("file", "X", runs_path=SRUNS).gate("I2", sys.exit, 2)
     check(False, "shadow: a refusing gate's SystemExit is re-raised")
 except SystemExit:
     last = json.loads(open(SRUNS).read().splitlines()[-1])

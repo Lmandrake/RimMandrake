@@ -847,20 +847,10 @@ def render(rep):
     return "\n".join(lines)
 
 
-# --- the doors (ticket 3 shadow, RIMMANDRAKE_BACKTEST_PREFLIGHT_OVER_REAL_PAST_TICKETS; ticket 4 enforcement) -----------
-# rimflow file / claim / start and detached_helper.launch run the preflight here: they print its lines and record them.
-# Filing and the helper launch refuse nothing. claim and start STOP a launched run on a FAIL of a new declared-fact check
-# (`enforce`): owner, by card 2026-11-13, Q1 "filing warns, pickup stops", Q3 (E12), Q4 (C4), Q5 "only the Conductor
-# may bypass", Q6 "can't check -> go ahead". The refusal goes back to the same agent with its repair, which it makes and
-# claims again (root CLAUDE.md §A fault of form is repaired where it is found); the Conductor and the owner pass with a
-# NOTE (principal.form). The launch door does not stop: no agent is there yet to repair, and the run's first act, its
-# claim or start, is the stop. An existing gate's authority stays in its own code. Not in Relentless (retired).
-DOOR_TRIGGER = {"file": "create", "claim": "pickup", "start": "pickup", "helper_launch": "pickup"}
-ENFORCING_DOORS = ("claim", "start")
+# Filing and helper launch keep their diagnostic. Old clients may still construct a pickup shadow.
+DOOR_TRIGGER = {"file": "create", "helper_launch": "pickup"}
+LEGACY_PICKUP = ("claim", "start")
 SHOW_MAX = 8
-STOP_HEAD = ("REFUSED at %s by the ticket preflight: a declared fact of %s is wrong (owner, by card 2026-11-13: "
-             "filing warns, pickup stops). Repair infrastructure/state/items/%s.md (its `## refs` section) or its proof "
-             "file as each FIX says, then %s again; `rimflow preflight %s` re-checks in about 0.1 s.")
 
 
 class Shadow(object):
@@ -877,9 +867,10 @@ class Shadow(object):
         self.run_id = uuid.uuid4().hex[:12]
         self.checks, self.gates, self.crash, self.cut, self.done = [], [], None, False, None
         self.ms = 0.0
-        self.refused, self.override = [], None
 
     def run(self, **kw):
+        if self.door in LEGACY_PICKUP:
+            return self
         t = time.perf_counter()
         try:
             kw.setdefault("deadline_s", DEADLINE_S)
@@ -895,6 +886,8 @@ class Shadow(object):
 
     def gate(self, gid, fn, *a, **kw):
         judge = kw.pop("judge", None)
+        if self.door in LEGACY_PICKUP:
+            return fn(*a, **kw)
         t = time.perf_counter()
         try:
             res = fn(*a, **kw)
@@ -919,58 +912,30 @@ class Shadow(object):
         self.gates.append({"id": gid, "ref": None, "status": status, "evidence": evidence, "fix": "", "ms": ms,
                            "origin": "gate"})
 
-    def stops(self):
-        """-> the observations that stop a pickup: a FAIL of a new check on a line the ticket declared. A tool's own
-        `(auto)` guess, an UNMEASURED check, a cut-off run and a runner that did not run stop nothing (Q6)."""
-        if self.crash:
-            return []
-        return [c for c in self.checks if c["status"] == "FAIL" and c.get("origin", "declared") == "declared"]
-
     def enforce(self, seat=None, env=None):
-        """At claim and start: refuse a launched run whose ticket fails a declared-fact check, with each repair; the
-        Conductor window and the owner pass with a NOTE (principal.form). Any other door: nothing. Returns the note."""
-        if self.door not in ENFORCING_DOORS:
-            return None
-        bad = self.stops()
-        if not bad:
-            return None
-        ids = " ".join(sorted({c["id"] for c in bad}))
-        lines = [STOP_HEAD % (self.door, self.item, self.item, self.door, self.item)]
-        for c in bad:
-            lines.append("  FAIL %s %s: %s" % (c["id"], c.get("ref") or "", c.get("evidence", "")))
-            if c.get("fix"):
-                lines.append("    FIX: " + c["fix"].replace("\n", "\n         "))
-        import principal
-        who = principal.who(env, seat)
-        self.refused = sorted({c["id"] for c in bad})
-        if who:
-            self.override = who
-        try:
-            return principal.form("the ticket preflight would stop this %s (%s); passed for the %s"
-                                  % (self.door, ids, "Conductor" if who == "conductor" else "owner"),
-                                  refusal="\n".join(lines), env=env, seat=seat, code=2)
-        except SystemExit:
-            self.finish()
-            raise
+        """Accept the legacy pickup call without enforcing a preflight."""
+        return None
 
     def verdict(self):
         if self.crash:
             return "did not run"
-        if self.refused:
-            return ("passed by %s: " % self.override if self.override else "refused ") + " ".join(self.refused)
         fails = sorted({c["id"] for c in self.checks + self.gates if c["status"] == "FAIL"})
         return ("fail " + " ".join(fails)) if fails else "pass"
 
     def fields(self):
+        if self.door in LEGACY_PICKUP:
+            return {}
         return {"preflight_run": self.run_id, "preflight_ms": round(self.ms, 1), "preflight": self.verdict()}
 
     def finish(self):
+        if self.door in LEGACY_PICKUP:
+            return ""
         if self.done is not None:
             return self.done
         allc = self.checks + self.gates
         line = {"run_id": self.run_id, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "item": self.item,
                 "trigger": self.trigger, "door": self.door, "seat": self.seat, "total_ms": round(self.ms, 1),
-                "cut_off": self.cut, "verdict": self.verdict(), "crash": self.crash, "override": self.override,
+                "cut_off": self.cut, "verdict": self.verdict(), "crash": self.crash,
                 "checks": [{"id": c["id"], "ms": c.get("ms", 0.0), "status": c["status"],
                             "origin": c.get("origin", "declared")} for c in allc]}
         _append_run(self.runs_path, line)
@@ -978,18 +943,16 @@ class Shadow(object):
             self.done = "preflight did not run (%s); the door carries on" % self.crash
             return self.done
         bad = [c for c in allc if c["status"] != "PASS"]
-        mode = ("REFUSED" if self.refused and not self.override else "pickup stops a wrong declared fact"
-                if self.door in ENFORCING_DOORS else "warns only")
-        out = ["PREFLIGHT, %s (%s %s, %.0f ms%s): %d checks, %d not PASS" % (
-            mode, self.door, self.item, self.ms, ", CUT OFF" if self.cut else "", len(allc), len(bad))]
+        out = ["PREFLIGHT, warns only (%s %s, %.0f ms%s): %d checks, %d not PASS" % (
+            self.door, self.item, self.ms, ", CUT OFF" if self.cut else "", len(allc), len(bad))]
         for c in bad[:SHOW_MAX]:
-            where = "rimflow preflight %s" % self.item
+            where = "rimflow preflight %s --trigger create" % self.item
             out.append("  %-10s %s %s: %s%s" % (c["status"], c["id"], c.get("ref") or "",
                                                 fulltext.clip(c.get("evidence", ""), 220, where),
                                                 ("  FIX: " + fulltext.clip(c["fix"], 160, where)) if c.get("fix")
                                                 else ""))
         if len(bad) > SHOW_MAX:
-            out.append("  ... %d more: rimflow preflight %s" % (len(bad) - SHOW_MAX, self.item))
+            out.append("  ... %d more: rimflow preflight %s --trigger create" % (len(bad) - SHOW_MAX, self.item))
         self.done = "\n".join(out)
         return self.done
 

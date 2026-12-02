@@ -1514,8 +1514,9 @@ def _describe(ev):
 
 
 def cmd_preflight(args, seat):
-    """Read-only, report-only: the ticket preflight over one item's declared facts, or `--timing`, the recorded run time
-    per door. Always exits 0 (the stop is at claim and start, never here)."""
+    """Run filing diagnostics or read recorded timings. The old pickup command is accepted silently."""
+    if args.id and args.trigger == "pickup" and not (args.timing or args.build_index or args.sweep):
+        return 0
     import ticket_preflight
     if args.timing:
         t = ticket_preflight.timing(last=args.last)
@@ -1978,18 +1979,14 @@ class _NoShadow(object):
     def fields(self):
         return {}
 
-    def enforce(self, seat=None, env=None):
-        return None
-
     def finish(self):
         return "preflight did not run (%s); the door carries on" % self.why
 
 
 def _preflight(door, iid, seat):
     """The door's ticket preflight (spec design/specs/2026-11-12-ticket-preflight-before-any-token.md section 7 tickets 3
-    and 4): it prints and records at every door; at claim and start `.enforce` stops a launched run on a failed declared
-    fact (the Conductor and the owner pass with a NOTE); existing gates are observed through `.gate`, their authority
-    unchanged. A preflight that cannot load or run never shuts a door."""
+    and 4): filing observes its existing gates through `.gate`, with their authority unchanged. A preflight that cannot
+    load or run never shuts a door."""
     try:
         import ticket_preflight
         return ticket_preflight.Shadow(door, iid, seat)
@@ -2543,11 +2540,7 @@ def cmd_claim(args, seat):
     `start` still works on its own for scripts; a bare `start` takes no lease.
     Items in any other state (built, validated) keep the old single `claim` event.
     """
-    pf = _preflight("claim", args.id, seat)
-    try:
-        return _claim(args, seat, pf)
-    finally:
-        _say_shadow(pf, "claim", args.id)
+    return _claim(args, seat)
 
 
 def _start_door(w, it, seat, now, verb, args):
@@ -2575,29 +2568,16 @@ def _start_door(w, it, seat, now, verb, args):
     die(SC.refusal(it.id, pk, verb))
 
 
-def _pickup_gates(pf, w, it, seat, now):
-    """The existing gates a pickup door already applies, observed in place (spec 6.3): E1 thin item (a warning, owner
-    2026-08-21), G1 a live block (claimed anyway, said). Then the preflight's own stop (owner, by card 2026-11-13: pickup
-    stops a wrong declared fact), before the door writes anything."""
-    pf.run(kind=(it.kind if it else None) or "task", needs=(it.needs if it else None) or "offline", items=_pf_items(w))
-    pf.gate("E1", lambda: model._missing(it) if it is not None else ["the item is not in the ledger"],
-            judge=_judge_list("missing ##"))
-    pf.gate("G1", lambda: it is not None and it.blocked,
-            judge=lambda b: ("FAIL", "blocked: " + priority.block_line(it)) if b else ("PASS", ""))
-    pf.enforce(seat)
-
-
-def _claim(args, seat, pf):
+def _claim(args, seat):
     tok = getattr(args, "token", None)
     held = None
     with lease.dispatch_lock():
         w = _replay_now()
         it = w.items.get(args.id)
         now = model.epoch_now()
-        _pickup_gates(pf, w, it, seat, now)
-        pfx = pf.fields()
+        start_fields = {}
         if it is not None and it.state != "doing":      # a claim that starts work: the one start check
-            pfx = dict(pfx, **_start_door(w, it, seat, now, "claim", args))
+            start_fields = _start_door(w, it, seat, now, "claim", args)
         rel = priority.release_reason(w, it, now) if it is not None else None
         if rel:     # the block ended by its own rule: the claim writes that down, so the books stop calling it blocked
             _write_one({"seat": seat, "event": "unblock", "id": args.id, "reason": "auto: " + rel})
@@ -2611,17 +2591,17 @@ def _claim(args, seat, pf):
             else:
                 held = _take_lease(it, seat, now)
             if it.state != "doing":
-                _write_one(dict({"seat": seat, "event": "claim", "id": args.id}, **pfx))
-                _write_one(dict({"seat": seat, "event": "start", "id": args.id}, **pfx))
+                _write_one(dict({"seat": seat, "event": "claim", "id": args.id}, **start_fields))
+                _write_one(dict({"seat": seat, "event": "start", "id": args.id}, **start_fields))
         else:
-            _write_one(dict({"seat": seat, "event": "claim", "id": args.id}, **pfx))
+            _write_one(dict({"seat": seat, "event": "claim", "id": args.id}, **start_fields))
         _rerender_queue_views()
     it = _replay_now().items.get(args.id)
     print("claim %s -> %s" % (args.id, it.state if it else "?"))
     if rel:
         print("unblocked %s: %s" % (args.id, rel))
-    if pfx.get("despite_park"):
-        print("⚠️  %s is parked; started anyway: %s" % (args.id, pfx["despite_park"]))
+    if start_fields.get("despite_park"):
+        print("⚠️  %s is parked; started anyway: %s" % (args.id, start_fields["despite_park"]))
     _print_lease(held)
     return 0
 
@@ -2899,26 +2879,17 @@ def cmd_supersede(args, seat):
 
 def _simple(verb, extra=()):
     def run(args, seat):
-        if verb != "start":
-            return _simple_run(verb, extra, args, seat, None)
-        pf = _preflight("start", args.id, seat)
-        try:
-            return _simple_run(verb, extra, args, seat, pf)
-        finally:
-            _say_shadow(pf, "start", args.id)
+        return _simple_run(verb, extra, args, seat)
     return run
 
 
-def _simple_run(verb, extra, args, seat, pf):
+def _simple_run(verb, extra, args, seat):
     _, w = load()
     if verb == "reassign":
         args.to = _unretire(args.to)
     ev = {"seat": seat, "event": verb, "id": args.id}
     for field, attr in extra:
         ev[field] = getattr(args, attr, None)
-    if pf is not None:
-        _pickup_gates(pf, w, w.items.get(args.id), seat, model.epoch_now())
-        ev.update(pf.fields())
     if verb == "start" and w.items.get(args.id) is not None and w.items[args.id].state != "doing":
         ev.update(_start_door(w, w.items[args.id], seat, model.epoch_now(), "start", args))
     _emit(ev, w, quiet=True)
@@ -5438,8 +5409,7 @@ def build_parser():
     s.add_argument("id", nargs="?")
     s.add_argument("--host", choices=("auto",) + testpilot_route.HOSTS, default="auto")
 
-    s = add("preflight", "report-only ticket preflight: are the declared files, defs and tiers real? (never refuses here; "
-            "claim and start stop a launched run on a failed one)", cmd_preflight)
+    s = add("preflight", "report ticket filing facts with --trigger create, or read the recorded timings", cmd_preflight)
     s.add_argument("id", nargs="?")
     s.add_argument("--build-index", action="store_true", help="prepare the installed-mod scan (outside any door)")
     s.add_argument("--sweep", action="store_true", help="every open ticket once, inside a 40 s hang guard, one timing line each")

@@ -385,7 +385,7 @@ def door_timing(sample_ids, n, w):
     loaded cold each run (a door never shares a warm cache), kind, needs and items handed over from the world the
     door already replayed (as cli does), the existing gates excluded (they are the door's own)."""
     out = {}
-    for door in ("file", "claim", "start", "helper_launch"):
+    for door in ("file", "helper_launch"):
         ms = []
         for iid in sample_ids[:n]:
             it = w.items.get(iid)
