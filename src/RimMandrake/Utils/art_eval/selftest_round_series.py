@@ -28,7 +28,7 @@ def renamed_def_checks():
         prev = os.environ.get("ART_LEDGER_DIR")
         os.environ["ART_LEDGER_DIR"] = str(td)
         try:
-            (td / "subject_aliases.json").write_text(json.dumps({"aliases": {"D_old": "D_new", "gristle": "diggerpede"}}))
+            (td / "subject_aliases.json").write_text(json.dumps({"aliases": {"D_old": "D_new", "R_old": "R_new", "gristle": "diggerpede"}}))
             rp = td / "round_resets.jsonl"
             RS.add_reset("D_old", "fauna_x_00", {"per_ruling": "t"}, path=rp, now="2026-10-24T06:00:00-07:00")
             RS.add_stop("D_old", {"why": "kept"}, path=rp, now="2026-10-24T07:00:00-07:00")
@@ -44,6 +44,17 @@ def renamed_def_checks():
             RS.add_reset("RSW_Gristle", "fauna_x_00", {"per_ruling": "t"}, path=rp, now="2026-10-24T06:00:00-07:00")
             RS.add_stop("RSW_Gristle", {"why": "kept"}, path=rp, now="2026-10-24T07:00:00-07:00")
             check("rename: subject-key alias gristle -> diggerpede", bool(RS.stopped("RM_Diggerpede", RS.resets(rp))))
+            # reset under old name, then stopped under renamed name with NO reset under the new name
+            RS.add_reset("R_old", "fauna_x_00", {"per_ruling": "t"}, path=rp, now="2026-10-24T06:00:00-07:00")
+            RS.add_stop("R_new", {"why": "kept under new name"}, path=rp, now="2026-10-24T06:00:00-07:00")
+            rs = RS.resets(rp)
+            check("rename: stop under alias with no new-name reset stops both names",
+                  bool(RS.stopped("R_new", rs)) and bool(RS.stopped("R_old", rs)))
+            RS.add_reset("RSW_Toad", "fauna_x_00", {"per_ruling": "t"}, path=rp, now="2026-10-24T06:00:00-07:00")
+            RS.add_stop("RM_Toad", {"why": "kept after tier move"}, path=rp, now="2026-10-24T07:00:00-07:00")
+            rs = RS.resets(rp)
+            check("rename: stop under tier-moved name with no new-name reset stops both names",
+                  bool(RS.stopped("RM_Toad", rs)) and bool(RS.stopped("RSW_Toad", rs)))
             # a NEWER reset under the new name restarts the series: the old stop no longer applies
             RS.add_reset("D_new", "fauna_y_00", {"per_ruling": "again"}, path=rp, now="2026-10-25T06:00:00-07:00")
             rs = RS.resets(rp)

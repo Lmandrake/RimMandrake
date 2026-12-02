@@ -77,9 +77,19 @@ def resets(path: Path = RESETS) -> dict:
         box = stops if r.get("stop") else out
         if r["def"] not in box or _order(r) >= _order(box[r["def"]]):
             box[r["def"]] = r
+    memo = None
     for d, s in stops.items():
-        if d in out and _order(s) > _order(out[d]):
-            out[d] = dict(out[d], stopped=s)
+        if d in out:
+            targets = [d]
+        else:
+            if memo is None:
+                memo = _subject_memo()
+            me = subject(d, memo)
+            targets = [k for k in out if subject(k, memo) == me]
+        for k in targets:
+            prev = out[k].get("stopped")
+            if _order(s) > _order(out[k]) and (prev is None or _order(s) > _order(prev)):
+                out[k] = dict(out[k], stopped=s)
     return out
 
 
