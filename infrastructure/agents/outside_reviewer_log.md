@@ -1353,3 +1353,10 @@ Outcome: CLEAN
 - what: Read `selftest_publish_job.py` whole against `design/specs/2026-11-29-publish-outlives-its-caller/boundary.md`. Ran `boundary_check.py` (7 of 7 promises covered) and `selftest_publish_job.py` (`PASS: 0 red`). Fixture configures a pipeline probe so source edits take the wide slot. Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_68309FE6C4_WITH_FRESH_EYES   Tue Dec  1 17:52:21 PST 2026
+- files: src/RimMandrake/Utils/publish_tree_checks.json, src/RimMandrake/Utils/door_reads_hook/sitecustomize.py, src/RimMandrake/Utils/run_selftests.py, src/RimMandrake/Utils/selftest_treecheck_slots.py, src/RimMandrake/rimflow/tweak.py, src/RimMandrake/rimflow/selftest_tweak.py
+- result: CLEAN
+- what: Read all six files whole against their boundary pages. Ran `selftest_door_reads.py` (GREEN), `selftest_selftest_deadline.py` (3/3), `selftest_treecheck_slots.py` (GREEN), and `selftest_scene_size.py` (PASS). Ran `boundary_check.py` (10/10) and `selftest_tweak.py --mutants` (10/10 PASS, 4/4 mutants RED). Marked all six clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
