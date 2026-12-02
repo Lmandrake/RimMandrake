@@ -1437,3 +1437,24 @@ Outcome: CLEAN
 - what: Read `selftest_ops_clocks_check.py` and `ops_clocks.json` whole. Verified all clocks exist in `src/RimMandrake/Utils/systemd/` and point at `/home/mandrake/rm/dispatch`, clocks and outside are disjoint, and transient one-time runs (`parse_transient`, `one_time_runs`, `classify`) are tested including unread `Transient` failing closed. Ran `selftest_ops_clocks_check.py` (`0 failure(s)`, rc 0). Marked both clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: Work Desktop (macOS); nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_6F0370978B_BLIND   Tue Dec  1 18:08:12 PST 2026
+- files: design/specs/2026-12-01-publish-door-delta/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-01-publish-door-delta/boundary.md` whole (`selftest_publish_delta.py` already clean at `f1f8da722fd`). Boundary page cleanly states accepts, outside-boundary limits, offline simulation, and 5 named promises matching `selftest_publish_delta.py`. Marked clean; `new_machinery_review.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_CF81F3D1B8_BLIND   Tue Dec  1 18:08:12 PST 2026
+- files: tweak
+- result: CLEAN
+- what: Read `tweak` wrapper whole (`tweak.py` and `selftest_tweak.py` already clean at `f1f8da722fd`). Two-line bash wrapper resolving repo path via `readlink -f "$0"` and execing `src/RimMandrake/rimflow/tweak.py "$@"`. Marked clean; `new_machinery_review.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_0E7404B2C2_BLIND   Tue Dec  1 18:08:12 PST 2026
+- files: design/specs/2026-12-01-conductor-jobs/boundary.md, src/RimMandrake/rimflow/job_clone_return.py, src/RimMandrake/rimflow/run_codex_job.py, src/RimMandrake/rimflow/run_gemini_job.py
+- result: CLEAN
+- what: Judged by full read of all four files plus `selftest_conductor_jobs.py` (macOS lacks `/proc/self/cgroup` so the selftest cannot run here). Verified `boundary_check.py` reads 3 of 3 promises covered (plus hang guard test), `job_clone_return.py` checks Git operations, active job units, and process cwd/cmdline before bundling/patching and again before removal, and both `run_codex_job.py` and `run_gemini_job.py` honor `cwd.txt`, pass `WHOLE_JOB_HANG_S` (24 h), and call `finish_job` in `finally`. Marked all four clean; `new_machinery_review.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); `selftest_conductor_jobs.py` failed with `FileNotFoundError: [Errno 2] No such file or directory: '/proc/self/cgroup'`
