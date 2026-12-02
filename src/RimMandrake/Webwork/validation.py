@@ -730,16 +730,22 @@ def _build_suite():
             off = _wp(t, "ProofHarvest", "false;RM_Webwork_Anchor;0")
             if _live(t) and not ("designatable False" in off and "yield 0" in off):
                 raise ExpectationFailed("webHarvestEnabled off still lets a colonist cut web for silk: %s" % off)
+        _before = t.upstream_failed
         with t.component("webwork_competes_for_tiles", toggle="generateOnWorldgen"):
             if _live(t):
                 _unmeasured(t, "worldgen-affecting and inert on the frozen world (CLAUDE.md: no worldgen feature); no map can exercise it")
+        if not _before:
+            t.upstream_failed = False
         for name, why in (
             ("sun_scald_in_open_sun", "RM_Hediff_SunScald lives in mandrake.rm.creaturebehaviors: its proof belongs there (an ollathrix in lit sun, ticks)"),
             ("loom_spit_fires", "the ranged spit needs an awake ollathrix and a hostile target"),
         ):
+            _before = t.upstream_failed
             with t.component(name, beyond_toggle=True):
                 if _live(t):
                     _unmeasured(t, why)
+            if not _before:
+                t.upstream_failed = False
 
     def _field(text, key):
         """The token after `key ` in a proof line (the next ' | ' ends it)."""
