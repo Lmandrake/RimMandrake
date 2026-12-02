@@ -1,0 +1,24 @@
+{
+  "subject": "RM_Chorn__young__pack_fit",
+  "decision": "ACCEPT",
+  "source_sha256": {
+    "east": "025b66fc4e5ef2f128f7efe741d471ff855300fb229831c16c026bfe4d6cc095",
+    "south": "b5366fc1a565cf9d572fa0cd6b96a8d354d60bdffd7179b8ee6989db66268303",
+    "north": "10bbcc67c3269cf0f54e02f645cf4f360a4dbba2e5b95dee5bab2e09cb7cd784"
+  },
+  "body_sha": {
+    "east": "a7a0d61fe0e41e645fc06e7a5fb124491a520e21466669aea33e89e3b4e1eecc",
+    "south": "f315642caf7aeb919d443e4a223496ad346712c043e4ba80a344b3d6a3606150",
+    "north": "ce2e0e5eb3e349ab53064187c31c91d3f47742272760348adcd56ad6ad2c3812"
+  },
+  "judge_model": "gpt-6.2-sol (independent Codex art judge)",
+  "independent_judge": {
+    "subject": "RM_Chorn__young",
+    "verdict": "KEEP",
+    "notes": {
+      "east": "The bedroll bag sits over the hindquarter and the crate bag sits behind the shoulder. The rope follows the barrel between them. Both bags remain distinct dark shapes at 32 px/cell.",
+      "south": "The bags sit at comparable heights against the shoulders and frame the head. The bedroll, crate and brown leather match the east view. The isolated overlay has clean edges and clear space between the bags.",
+      "north": "The bags rest against the upper haunches, with the bedroll and crate still identifiable at a comparable scale. The gap leaves the rear centerline visible. The isolated overlay shows no backdrop, halo or ground shadow. All three overlay PNGs have transparent corners."
+    }
+  }
+}

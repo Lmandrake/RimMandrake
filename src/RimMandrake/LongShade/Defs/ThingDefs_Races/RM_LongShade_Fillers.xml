@@ -131,13 +131,13 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Sollak/RM_Sollak</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sollak/RM_SollakYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <drawSize>2.27</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Sollak/RM_Sollak</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sollak/RM_SollakYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <drawSize>3.64</drawSize>
         </bodyGraphicData>
       </li>

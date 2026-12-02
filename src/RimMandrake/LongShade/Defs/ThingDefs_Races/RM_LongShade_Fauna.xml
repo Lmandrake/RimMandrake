@@ -1265,7 +1265,7 @@
 		<lifeStages>
 			<li>
 				<bodyGraphicData>
-					<texPath>Things/Pawn/Animal/RM_Groundrunner/RM_Groundrunner</texPath>
+					<texPath>Things/Pawn/Animal/RM_Groundrunner/RM_GroundrunnerYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
 					<drawSize>1.0</drawSize>
 				</bodyGraphicData>
 				<dessicatedBodyGraphicData>
@@ -1275,7 +1275,7 @@
 			</li>
 			<li>
 				<bodyGraphicData>
-					<texPath>Things/Pawn/Animal/RM_Groundrunner/RM_Groundrunner</texPath>
+					<texPath>Things/Pawn/Animal/RM_Groundrunner/RM_GroundrunnerYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
 					<drawSize>1.8</drawSize>
 				</bodyGraphicData>
 				<dessicatedBodyGraphicData>

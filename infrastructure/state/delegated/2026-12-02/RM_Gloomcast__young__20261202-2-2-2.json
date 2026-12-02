@@ -1,0 +1,96 @@
+{
+  "subject": "RM_Gloomcast__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "03b02dd67c0d73a8bb7e440ec1f652a364f05d03982a3fddb2667c9f1d6e0839",
+    "east.png": "a3f5c6b9bf5b5e453caa547e81db2dbf7a5e4b58b85b563c1393ad279e0c63f8",
+    "north.png": "422fea7886a8e2e18773ee88df56cc30bf19e28cb85970295d9a7a9b7574435b",
+    "scale.png": "4094fcd9565363a4a81e5572133e3605e89b10ffa1f9dc07a69e18df983d2d3b",
+    "siblings.png": "1bdf8059dcbea06e877bac6c2dabbc1e58cc60e43403f1bf4976ff15a4863044",
+    "facings.png": "795d148b96a60f5424b99db07529a7b62bc58589f82a19e703236bca958fa045"
+  },
+  "source_sha256": {
+    "south": "03b02dd67c0d73a8bb7e440ec1f652a364f05d03982a3fddb2667c9f1d6e0839",
+    "east": "9b37130448679b7eab697d43e48b5913fc88c37d1fb4056c53a817735a324630",
+    "north": "422fea7886a8e2e18773ee88df56cc30bf19e28cb85970295d9a7a9b7574435b",
+    "scale": "32698efb9db9ee0c3defbdb188cf10c9a781066f6d79d2605eda8abd85e88895",
+    "siblings_south": "b21b5d7436cc43350c2cf95517d97627c9e2fc3296f7777f12e1ddffc2b2deba",
+    "siblings_east": "daacdb6da11f42c6f9c9c0a5b1aa2084f496b366eeccb5de29bee35fbdb727d5",
+    "siblings_north": "9ecef64a8ea3fe0abcb89b439e49e90c51dd2fb91fa0db820ec84dc1f49a06d4"
+  },
+  "independent_judge": {
+    "subject": "RM_Gloomcast__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A broad straining muzzle faces forward between thick forelegs beneath the terraced shell.",
+      "east": "The right-facing profile shows the broad muzzle, orange shell terraces, and folded purple underside.",
+      "north": "A blunt tail sits between the hind legs beneath the shell, with no facial features visible.",
+      "sibling_canon": "The adult shares the porous terraced shell and folded underside. The juvenile has fewer terraces and a proportionally larger head. No library canon entry.",
+      "play_zoom": "It towers over the human, with the orange shell and purple body reading as distinct masses at 32 px/cell."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

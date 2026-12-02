@@ -1,0 +1,97 @@
+{
+  "subject": "RM_Oreclaw__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "f70f82d0dd784ecfa3eac3c2515932d36b87e144a19187d2d19d5f9a6cb01451",
+    "east.png": "dab66d6d986cbe4c53954f5136f06ac9abcb173e1a9d9714deecd643e661b5f8",
+    "north.png": "ca7e4681294775a5755ba831c7686c24f1151de698fcae79abf80080f51e8bb6",
+    "scale.png": "2ac3ffde3bbb2b7cc65534304e96ad5a398d25eeaa45ced309af18fe465aae90",
+    "siblings.png": "d2251a348dd045a4809ac442fbac9c838c37320c83721b6abbdbd17b1c1c9bd0",
+    "facings.png": "734796cc0f1c7e62cceabad3628936d9b0af2fcea924f00ad7cff4817112cdb0"
+  },
+  "source_sha256": {
+    "south": "f70f82d0dd784ecfa3eac3c2515932d36b87e144a19187d2d19d5f9a6cb01451",
+    "east": "57865d87eeec36511bea551e2460a658993de7ba2702e9094728a47e5eefee2a",
+    "north": "ca7e4681294775a5755ba831c7686c24f1151de698fcae79abf80080f51e8bb6",
+    "scale": "0b6c3be03f8731d8c8f36a5026bcec9de50fc427f659cae1f76dc5995867ae14",
+    "siblings_south": "c6c6cbb58f2e49354d4131b4869e8de2330a27b61f95e860fee79ec9e1ceb05d",
+    "siblings_east": "1c8b807c9524889d23adb013839df5d9a0fa20abe8c34ac862c5fd0ae699a470",
+    "siblings_north": "fb2adce27f0a552893555d3d1816436e42ae58d3efae629fd1ad54db98e583cb"
+  },
+  "independent_judge": {
+    "subject": "RM_Oreclaw__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A tapered snout faces forward between oversized curved foreclaws.",
+      "east": "The right-facing profile shows the long pointed snout and curved foreclaws on a low crouch.",
+      "north": "A short tail and broad hindquarters face the camera, with shoulder plates visible above and claw tips at the sides.",
+      "sibling_canon": "The juvenile retains the adult's rough grey shoulder plates, rust-coloured fur, and heavy body, with rounder proportions. No library canon entry.",
+      "play_zoom": "The crouch stands below the human's head, and the rust body and pale claws remain distinct at 32 px/cell."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

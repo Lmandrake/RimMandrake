@@ -235,7 +235,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>swanimals/Gloomcast/Gloomcast</texPath>
+          <texPath>swanimals/Gloomcast/GloomcastYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <!-- GLOOMCAST OWN ART 2026-10-02: own 3-facing render (artpipe RM_Gloomcast_{north,east,south}, downscaled 1024->512); the old ochre body tint is dropped because the colour is baked in. Dessicated sprite is still the Horax-derived copy. -->
           <drawSize>3.3</drawSize>
           <shadowData>
@@ -250,7 +250,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>swanimals/Gloomcast/Gloomcast</texPath>
+          <texPath>swanimals/Gloomcast/GloomcastYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <drawSize>9.6</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
