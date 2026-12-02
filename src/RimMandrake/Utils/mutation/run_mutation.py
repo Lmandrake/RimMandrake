@@ -818,7 +818,8 @@ def cmd_collect(a):
         lines.append("")
     open(os.path.join(out, "summary.md"), "w").write("\n".join(lines))
     states = shard_states(root)
-    done = all(st.get("state") in ("done", "UNREACHED", "export_failed", "baseline_failed") for st in states)
+    done = all(st.get("state") in ("done", "UNREACHED", "export_failed", "baseline_failed", "SOURCE_DIRTY")
+               for st in states)
     if done and scoped:
         open(os.path.join(root, "collected"), "w").write(meta["sha"] + "\n")
     elif done:
@@ -856,7 +857,7 @@ def cmd_nightly(a):
             cmd_collect(argparse.Namespace(run=run, copy_to=os.environ.get("MUTATION_COPY_TO") or None))
     return cmd_launch(argparse.Namespace(
         changed=True, targets=None, scope="full", since=None, override_why=None, workers=a.workers, max_shards=a.max_shards, unit_quota=a.unit_quota,
-        slice_quota=a.slice_quota, gate_phases=a.gate_phases, baseline_s=a.baseline_s, run=None))
+        slice_quota=a.slice_quota, gate_phases=a.gate_phases, shard_timeout_h=a.shard_timeout_h, baseline_s=a.baseline_s, run=None))
 
 
 def main(argv=None):
