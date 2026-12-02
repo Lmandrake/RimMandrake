@@ -1,7 +1,8 @@
 # BOUNDARY: who an art install speaks for, and the correction of a false keep
 
 Code: `src/RimMandrake/Utils/art/artledger.py` (`install`, `conductor_only_authority`, `correct_keep`) and
-`src/RimMandrake/Utils/art/art.py` (`install`, `correct-keep`).
+`src/RimMandrake/Utils/art/art.py` (`install`, `correct-keep`) and
+`src/RimMandrake/Utils/art/art_guard.py` (publication check of conductor installs).
 The tests are in `src/RimMandrake/Utils/art/selftest_art_install_authority.py`.
 
 ## ACCEPTS
@@ -26,6 +27,8 @@ The tests are in `src/RimMandrake/Utils/art/selftest_art_install_authority.py`.
   `--why` text.
 - **conductor-install-never-displaces-other-authority.** An install under a Conductor ruling alone never replaces a
   picture whose keep carries `said`, `by_card` or another `per_ruling` id.
+- **art-guard-accepts-conductor-install.** The publication guard accepts an install that records a recognized
+  Conductor ruling and displaces no owner-kept picture. An unknown ruling or a displaced owner keep fails the check.
 - **correct-keep-releases-conductor-only-keep.** `correct_keep` on a keep that carries a Conductor ruling alone appends
   one release event (by the Conductor, with the ruling and the `--why`). The keep stays in the ledger. A second call
   writes nothing. `--dry-run` writes nothing.

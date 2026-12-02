@@ -125,6 +125,29 @@ def t_conductor_install_never_displaces_other_authority(F):
             check(ok and "stays his" in msg, "a Conductor install (%s) over a keep carrying %s stays refused" % (rul[:20], kind))
 
 
+def t_art_guard_accepts_conductor_install(F):
+    import art_guard
+
+    L = F.L
+    for ruling in (COND_A, COND_B):
+        rel, new = F.slot(), F.pic()
+        path = f"{F.mod}/Textures/{rel}"
+        L.install(F.mod, rel, new, per_ruling=ruling, why="delegated: art")
+        event = L.Index().live[(F.mod, rel)]
+        check(not art_guard.check([(path, None, new)], [event]),
+              f"publication accepts an art install recorded under {ruling}")
+        for bad_ruling in ("", "UNKNOWN_RULING"):
+            changed = dict(event, per_ruling=bad_ruling)
+            check(bool(art_guard.check([(path, None, new)], [changed])),
+                  f"publication rejects a Conductor install with ruling {bad_ruling!r}")
+        kept = F.pic()
+        keep = L.owner_keep_ruling(kept, owner_said="keep this picture")
+        changed = dict(event, prev=kept)
+        bad = art_guard.check([(path, kept, new)], [keep, changed])
+        check(bool(bad) and "displaced owner-kept" in bad[0][1],
+              f"publication rejects an install under {ruling} over an owner keep")
+
+
 def t_correct_keep_releases_conductor_only_keep(F):
     """A keep that carries only a Conductor ruling (recorded before the fix) is released by an appended event."""
     L = F.L
@@ -273,6 +296,7 @@ def main():
     F = Fix()
     Fix_L = F.L
     for t in (t_conductor_install_mints_no_owner_keep, t_conductor_install_never_displaces_other_authority,
+              t_art_guard_accepts_conductor_install,
               t_correct_keep_releases_conductor_only_keep, t_correct_keep_refuses_his_keeps,
               t_correct_keep_by_event_id_releases_install_said, t_art_cli_correct_keep_and_install_help):
         try:

@@ -7,6 +7,7 @@ Every PNG added, changed or deleted under src/**/Textures/ must be the end of a 
   * `ruling_id` naming an owner keep (trust=ruled) of that very sha;
   * a mechanical reason (`artpipe-collect`, `script:<path>`) whose displaced picture was NOT
     owner-kept (a kept picture moves only on his ruling);
+  * a delegated art verdict or a recognized Conductor install ruling, subject to the same owner-keep guard;
   * the ledger's own bookkeeping reason `backfill-observed` (and, for events before ENFORCE_FROM only,
     `retire-duplicate`; from then on a `script:` tag must also name a writer file in the repo).
 
@@ -126,6 +127,10 @@ def _authorized(ev: dict, idx: L.Index) -> str | None:
         if hit and (ev.get("ts") or "9") >= (hit["ban"].get("ts") or ""):
             return L.ban_refusal(hit, ev["sha"])
     deleg = delegated_verdict(ev) is not None
+    conductor_install = (
+        reason == "conductor-ruling" and bool(ev.get("sha"))
+        and L.conductor_only_authority(ev.get("said"), ev.get("by_card"), ev.get("per_ruling"))
+    )
     if ev.get("reason") == "archive" and ev.get("sha") is None and ev.get("mark"):
         return _mark_refusal(ev, idx)                  # his ✕ (newest mark) moved the picture to the art archive
     if ev.get("reason") == "x-delete" and ev.get("sha") is None and ev.get("mark"):
@@ -178,12 +183,12 @@ def _authorized(ev: dict, idx: L.Index) -> str | None:
                 return None                 # the owner's typed words on the event
             return ("`retire-duplicate` is not an authority — retire through artledger.retire with "
                     "script:<writer path>, or the owner's words / ruling when the picture is kept")
-        why = None if deleg else L.mechanical_refusal(reason)
+        why = None if deleg or conductor_install else L.mechanical_refusal(reason)
         if why:
             return f"live event has no ruling and no verifiable reason: {why}"
     elif reason in BOOKKEEPING:
         return None
-    if deleg or L.is_mechanical_reason(reason):
+    if deleg or conductor_install or L.is_mechanical_reason(reason):
         if ev.get("prev") and idx.protected(ev["prev"]) and not (
                 ev.get("sha") is None and L.held_elsewhere(idx, ev["prev"], (ev.get("mod"), ev.get("rel")))):
             return f"mechanical install ({reason}) displaced owner-kept {ev['prev'][:12]}"
