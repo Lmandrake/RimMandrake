@@ -445,6 +445,27 @@ def run_default():
     check("T23_two_requests_same_second_raw: list-order tiebreak avoids bounce",
           not r["double_any"] and len(r["switches"]) == 1 and r["switches"][0]["to"] == "system", r["switches"])
 
+    # F1: commanded() retains protection when a switch decided before req.ends lands slightly after req.ends (slow arm)
+    p = make_plan("OPEN")
+    req_at = NOON - 3600
+    p["requests"] = [
+        {"to": "lukas", "at": AP.iso(req_at), "ends": AP.iso(req_at + 3600), "now": True, "why": "stay on lukas"},
+    ]
+    r = simulate({
+        "name": "F1_commanded_switch_lands_past_req_ends", "plan": p, "live": "steven",
+        "levels": {"steven": 90.0, "system": 3.0, "lukas": 60.0},
+        "resets": {"steven": NOON + 15 * 3600, "system": NOON + 100 * 3600, "lukas": NOON + 150 * 3600},
+        "burn_h": 4.0, "t_start": NOON - 10, "t_end": NOON + 1800, "step_s": 300, "arm_delay_s": 20,
+    })
+    check("F1_commanded_switch_lands_past_req_ends: slow arm past req.ends is not undone by rescue",
+          not r["double_any"] and len(r["switches"]) == 1 and r["switches"][0]["to"] == "lukas", r["switches"])
+    # Negative guard: an unrelated switch that started AFTER req.ends is NOT commanded
+    late_log = [{"op": "use", "changed": True, "from": "steven", "to": "lukas", "ts": AP.iso(NOON + 610)}]
+    late_mk = {"use_steven_to_lukas_x": {"phase": "done", "from": "steven", "to": "lukas",
+                                         "at": AP.iso(NOON + 600), "ended": AP.iso(NOON + 610)}}
+    check("F1_unrelated_switch_after_req_ends: switch started after req.ends is not commanded",
+          not AP.commanded(p, {"live": "lukas", "switches": late_log, "markers": late_mk}), (late_log, late_mk))
+
     elapsed = time.monotonic() - t0
     print("\nselftest_account_plan_double_switch: %d FAIL (%.2f s)" % (len(FAILS), elapsed))
     for f in FAILS:
