@@ -120,6 +120,9 @@ check("instance: no alarm on young work at a start", k[HOT]["v"] == 0 and not al
 k, al, _, _ = cli_pass("instance_end", judged(14, 2, 15))                               # 2026-11-19: 15 at the end, 2 left
 check("instance: an end with 15 clones, 2 left, reads 2, sane", k[KEY]["v"] == 2 and k[KEY]["class"] == "sane", k[KEY])
 check("instance: no alarm on young work at an end", k[HOT]["v"] == 0 and not alarm(al, HOT), al)
+k, al, _, _ = cli_pass("none_left", judged(37, 0, max(37, line)))
+check("a finished run with zero left reads zero, sane", k[KEY]["v"] == 0 and k[KEY]["class"] == "sane", k[KEY])
+check("no distressed alarm when the reaper leaves zero", k[HOT]["v"] == 0 and not alarm(al, HOT), al)
 # The class still rings: clones the reaper left pile up.
 k, al, _, _ = cli_pass("pile_end", judged(14, line, line + 2))
 check("a pile the reaper left at its end reads distressed", k[KEY]["v"] == line and k[KEY]["class"] == "distressed"

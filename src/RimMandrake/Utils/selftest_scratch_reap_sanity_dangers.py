@@ -58,9 +58,12 @@ def young_pile(d: dict):
               % (phase, SR.judge_sanity(phase, m)))
         check(SR.judge_sanity(phase, dict(m, rm_scratch_gb=None)) == [],
               "%s: an unread rm/scratch size (du gave no total, 2026-12-02 00:03Z) is a missing reading, not dirt" % phase)
-        full = dict(m, root_disk_pct=d[phase]["root_disk_pct"] + 1)
-        check(any(p.startswith("root_disk_pct") for p in SR.judge_sanity(phase, full)),
-              "%s: a full / still rings, the danger rm_scratch_gb stood for" % phase)
+        for key in ("root_disk_pct", "refused_gb", "rm_scratch_left"):
+            if key == "rm_scratch_left" and phase == "start":
+                continue
+            over = dict(m, **{key: d[phase][key] + 1})
+            check(any(p.startswith(key + " ") for p in SR.judge_sanity(phase, over)),
+                  "%s: %s above its shipped limit raises a problem" % (phase, key))
     check("rm_scratch_gb" not in (d.get("start") or {}) and "rm_scratch_gb" not in (d.get("end") or {}),
           "rm_scratch_gb is a reading at both ends, not a line")
 

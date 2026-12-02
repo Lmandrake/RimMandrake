@@ -166,12 +166,78 @@ def t_two_waiting_apply_runs_reap_once():
            % ([p.returncode for p in ps], [o[-200:] for o in outs]))
 
 
+def t_waiting_apply_runs_after_failed_apply():
+    # Observe entry to the blocking flock. The first apply holder then dies with its mode still in run.lock.
+    child = """
+import fcntl
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, sys.argv[1])
+import scratch_reap as R
+
+state = Path(os.environ["SCRATCH_REAP_STATE"])
+flock = fcntl.flock
+take_lock = R.take_lock
+
+def observed_flock(lock, operation):
+    if operation == fcntl.LOCK_EX:
+        (state / ("waiting-" + str(os.getpid()))).touch()
+    return flock(lock, operation)
+
+def fail_first(state_dir, apply):
+    lock = take_lock(state_dir, apply)
+    if lock is not None and not (state / "last_run.json").exists():
+        try:
+            (state / "failed-apply").mkdir()
+        except FileExistsError:
+            pass
+        else:
+            os._exit(17)
+    return lock
+
+fcntl.flock = observed_flock
+R.take_lock = fail_first
+sys.exit(R.main(["--apply"]))
+"""
+    with tempfile.TemporaryDirectory(prefix="selftest_reap_lockwait_") as td:
+        t = Path(td)
+        env = fixture(t)
+        state = t / "state"
+        ps = []
+        outs = []
+        try:
+            with hold(state, "dry 4242\n"):
+                for _ in range(2):
+                    ps.append(subprocess.Popen([sys.executable, "-c", child, str(HERE)], env=env,
+                                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
+                deadline = time.monotonic() + QUICK_S
+                while not all((state / ("waiting-%d" % p.pid)).exists() for p in ps):
+                    if any(p.poll() is not None for p in ps) or time.monotonic() >= deadline:
+                        ck(False, "two-waiting-apply-runs-reap-once: both contenders enter the dry-run wait")
+                        return
+                    time.sleep(0.02)
+            for p in ps:
+                outs.append(p.communicate(timeout=QUICK_S)[0])
+            codes = sorted(p.returncode for p in ps)
+            ck(codes == [0, 17] and (state / "last_run.json").exists(),
+               "two-waiting-apply-runs-reap-once: after a waiting apply dies before publishing, the other writes "
+               "last_run.json (codes %r, tails %r)" % (codes, [o[-300:] for o in outs]))
+        finally:
+            for p in ps:
+                if p.poll() is None:
+                    p.kill()
+                p.communicate()
+
+
 def main() -> int:
     t_an_apply_run_waits_out_a_dry_run()
     t_an_apply_run_stands_down_for_an_apply_run()
     t_a_dry_run_stands_down_for_any_run()
     t_an_unnamed_holder_reads_as_an_apply_run()
     t_two_waiting_apply_runs_reap_once()
+    t_waiting_apply_runs_after_failed_apply()
     try:
         t_the_holder_names_itself_until_it_ends()
     except AttributeError as e:             # the parent has no take_lock: a red, not a crash
