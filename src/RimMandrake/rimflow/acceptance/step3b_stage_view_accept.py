@@ -52,8 +52,8 @@ ITEMS = {"A": it(run="live_work"), "B": it(), "C": it(state="done", verdict="hol
          "F": it(stopped=True, run="ended"), "G": it(effect=None, verdict=None, route=ROUTE)}
 
 H.check("no check and no route: shape", lambda: st(effect=None, verdict=None)["stage"] == "shape")
-H.check("a live Shape run: shape; a live Work run: work",
-        lambda: st(effect=None, verdict=None, run="live_shape")["stage"] == "shape" and st(run="live_work")["stage"] == "work")
+H.check("live work appears as Work before and after its split",
+        lambda: st(effect=None, verdict=None, run="live_shape")["stage"] == "work" and st(run="live_work")["stage"] == "work")
 H.check("a failing check and nothing waited on: ready", lambda: st()["stage"] == "ready")
 H.check("a wait names what resumes it",
         lambda: (lambda r: r["stage"] == "waiting" and r["resumes"] == "X closes")(

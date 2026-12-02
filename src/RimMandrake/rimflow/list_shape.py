@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""list_shape.py: the Workshop Pipeline's Shape stage. An item with no outcome check gets parts, each with a check that tests
+"""list_shape.py: the Workshop Pipeline's ticket split. An item with no outcome check gets parts, each with a check that tests
 the need (and its "what would pass this check and leave the need unmet?" line), or a route. No model, no tokens.
 
 Item RIMMANDRAKE_BUILD_SHAPE_STAGE_CHECK_TESTS_THE_NEED_NOT_PAPER, step 4 of
@@ -12,8 +12,8 @@ boundary.md; selftest selftest_list_shape.py; acceptance acceptance/step4_shape_
     python3 src/RimMandrake/rimflow/list_shape.py status [ID...]    the Shape facts of open items: due, shaped, weak, routed
 
 The write is `rimflow shape <ID> --parts '<json list>' [--size small|large]` (cli.cmd_shape, which calls
-`write_fields`), and `rimflow shape <ID> --enter` names an old item for Shape (`--leave` takes it off). The lane launches the Shape run
-(list_dispatch.decide: `shape`), with the brief roles/list_shape.md filled by `brief_text`.
+`write_fields`), and `rimflow shape <ID> --enter` names an old item for intake (`--leave` takes it off). The lane starts a work run
+with the intake instructions from roles/list_shape.md, rendered by `intake_text`.
 A part: {"name", "effect": check or None, "fooled_by": str or None, "route": None or {"who", "ask", "resumes"},
 "holds_why": optional}. The checks are list_effect's forms.
 """
@@ -116,7 +116,7 @@ def item_check(iid, parts):
 
 def due(item, cfg, now):
     """item = {"effect", "route", "parts", "named": epoch or None, "filed": epoch or None, "kind"} -> (bool, why).
-    Due for a Shape run: not of kind owed (filer_owns), no check, no route, no shaped split, and named, or filed at or
+    Due for Work intake: not of kind owed (filer_owns), no check, no route, no shaped split, and named, or filed at or
     after shape_from, at the first tick after its filing (an old item enters only when someone names it: plan §What the
     plan does not do). No wait by time stands before a new ticket (boundary a-new-ticket-is-due-at-the-first-tick)."""
     item = item or {}
@@ -130,14 +130,16 @@ def due(item, cfg, now):
             return False, "it is routed to %s" % item["route"]["who"]
         return False, "it is shaped already"
     if item.get("named"):
-        return True, "named for Shape at %s" % _pac(item["named"])
+        return True, "named for intake at %s" % _pac(item["named"])
     if item.get("guard_return"):
         return True, item["guard_return"]
     frm = (cfg or {}).get("shape_from")
     filed = item.get("filed")
     if not frm:
-        return False, "it was never named for Shape, and no shape_from is set, so no item enters by itself"
+        return False, "it was never named for intake, and no shape_from is set, so no unshaped item enters by itself"
     frm = _epoch(frm)
+    if frm is None:
+        return False, "shape_from could not be read"
     if filed is None or filed < frm:
         return False, "filed before Shape went live (%s) and never named (`rimflow shape <ID> --enter`)" % _pac(frm)
     return True, "filed %.1f h ago with no check and no route" % ((now - filed) / 3600)
@@ -331,28 +333,10 @@ def holds_main(iid):
     return code
 
 
-# ---- the Shape run's brief ------------------------------------------------------------------------------------------
-
-PAUSED_MARK = "<!-- PAUSED -->"
-
-
-def brief_text(iid, it, row):
-    """-> the Shape brief of `iid`. When the lane's row carries shape_only (list_dispatch.shape_only: the game work pause
-    is on and the item has no home), the paused part of the brief goes in at {pause}; else {pause} is empty."""
+def intake_text(iid="<ID>"):
+    """The first steps of a Workshop work run, before it fixes a ticket."""
     with open(BRIEF, encoding="utf-8") as f:
-        text = f.read()
-    text = text.split("<!-- BRIEF -->", 1)[-1]
-    text, _m, paused = text.partition(PAUSED_MARK)
-    only = (row or {}).get("shape_only")
-    if only:
-        paused = (paused.strip().replace("{pause_reason}", str(only.get("reason") or "no reason written"))
-                  .replace("{advancing}", ", ".join(only.get("advancing_mods") or []) or "none"))
-        text = text.replace("{pause}\n", paused + "\n")
-    else:
-        text = text.replace("{pause}\n", "")
-    return (text.replace("{item}", iid).replace("{title}", str((it or {}).get("title") or "-"))
-            .replace("{why_due}", str((it or {}).get("shape_why") or (row or {}).get("why") or "-"))
-            .replace("{routes}", ", ".join(ROUTES)).strip() + "\n")
+        return f.read().split("<!-- BRIEF -->", 1)[1].strip().replace("{item}", iid)
 
 
 def game_pause():

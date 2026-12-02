@@ -26,10 +26,9 @@ left.
 
 | stage | what is in it | what runs | a program moves it on when | to the Conductor | to you |
 |---|---|---|---|---|---|
-| **Shape** | An item with no outcome check and no route. | One Shape run (a helper, not the window). It applies the worth-the-touch test, splits the work into parts, and gives each part an outcome check or a route. | Every part has a check or a route. A program can count that. | A part routed to it, with what is asked and what resumes the item. | A part that is one of your five acts, or a question with evidence. |
-| **Waiting** | An item that cannot start yet. It names what it waits on (a date, another item, your answer, the account, a slot, a game) and the event that resumes it. | A program. | The named event happens. A date that comes runs the check: a pass closes the item, a fail sends it back to Shape for a second look. A date never launches old work. | Nothing. | Nothing. |
-| **Ready** | An item whose check fails and that waits on nothing. | A program picks the next one. | A slot is free. | Nothing. | Nothing. |
-| **Work** | A ready item. | One helper run. At its end the run says one of four things: done; a next act that it may do; a wait, with its resuming event; or help needed. | The run ended and its work is landed on main. | Nothing. | Nothing. |
+| **Waiting** | An item that cannot start yet. It names what it waits on (a date, another item, your answer, the account, a slot, a game) and the event that resumes it. | A program. | The named event happens. A date that comes runs the check: a pass closes the item, an eligible ticket whose check fails gets a second look in Work. A date never launches old work. | Nothing. | Nothing. |
+| **Ready** | An eligible item with a failing check or a missing split that waits on nothing. | A program picks the next one. | A slot is free. | Nothing. | Nothing. |
+| **Work** | A ready item. | One helper run checks the need against current code and records any missing split, then works it. At its end the run says one of four things: done; a next act that it may do; a wait, with its resuming event; or help needed. | The run ended and its work is landed on main. | Nothing. | Nothing. |
 | **Verify** | An item whose run ended, or whose work was done by whoever filed it. | A program runs the check against main, not against the helper's copy. Pipeline code also gets its one fresh reader (your rule of 2026-11-19). | The check passes. If the check fails and the run named a next act, the item goes to Work once more. Two Work runs is the most. | A trouble report, after the second run or when a run asks for help. | Only if the smallest act is one of your five. |
 | **Closed** | An item whose check passed. | Nothing. | | | |
 
@@ -41,12 +40,10 @@ left.
   reopens the item. The page shows promises kept and promises dead in their own row.
 - **Filing is a door, not a stage.** The tool notes a missing cause and refuses nothing.
 
-**A small fix does not pay for five ceremonies.** Waiting, Ready and Verify are programs and take seconds. An item
-filed with its check never enters Shape. A run that finds a pipeline defect and fixes it in the same run (your rule of
-2026-11-15) files the item with its check, and the item enters at Verify: one tick, then Closed. Shape is an activity
-for work that arrives with no check; most items should never sit in it.
+Waiting, Ready and Verify are programs. An outcome check filed with the ticket can go straight to Verify when it holds.
+The [Workshop intake boundary](../2026-12-01-workshop-intake/boundary.md) describes the first step of Work.
 
-## Shape: turning a request into something a program can check
+## Work intake: turning a request into something a program can check
 
 The mod pipeline solved this for mods with the Designer, which turns a wish into bars. Shape is the same move, sized
 down. One difference matters: a mod's design is later tested by blind challenges, game visits and your walk. A list
@@ -57,8 +54,6 @@ item's check may be the only judge of "done". So the check must test the need, n
   correctly and Fleet Now shows it. A study's item is not done until what the study may apply is applied.
 - **One line guards against a cheap check:** beside each check, the answer to "what would pass this check and leave
   the need unmet?" A check with no such line still runs; the page marks it, and the weekly audit reads those first.
-- **A Shape run can shape:** a ruling to write into the pages agents read; a pipeline defect; a study with its
-  application; a store to retire; a measurement to take; a page owed to you.
 - **A route is a hand-over with three parts:** who acts, what is asked of them, and what resumes the item when they
   answer. The routes: a taste call with written constraints goes to a judge run, never to the maker; a question about
   what you want goes to you with its evidence; a choice between goals or a looser bar goes to the Conductor; a look
@@ -67,14 +62,11 @@ item's check may be the only judge of "done". So the check must test the need, n
 - **The Conductor's place, in your words:** it monitors, works with you, and rescues and repairs what must be done. In
   this pipeline that is three things: the routed choices, the trouble reports, and the pipeline itself when it is the
   broken part. Running the stages is not one of them.
-- **What I do not know:** how much of the list a Shape run can shape. GPT doubts that Shape deserves to be a stage at
-  all. The first week measures it: how many items needed a Shape run, and how many of those the audit found well shaped.
-
 ## The six questions, answered by the pipeline and not by a seat
 
 | your question | where the answer comes from |
 |---|---|
-| What are you doing now? | Live Shape and Work runs, and checks being run: the item, the run, since when, and the outcome it serves. |
+| What are you doing now? | Live Work runs, and checks being run: the item, the run, since when, and the outcome it serves. |
 | What is next? | The next items the tick will start, and for each one that cannot start, the event that will release it. |
 | What closed? | Closed in the last day, each with its check and the check's "what would fool this" line. |
 | What remains open, and why? | Every open item grouped by its reason: being shaped; waiting on a named event; ready and waiting for a slot; in trouble; routed and to whom. Each group shows its oldest item and age. |
@@ -182,6 +174,6 @@ enters when someone names it, and tonight's 42 Conductor debts are in scope from
    killed after it did the work.
 3. **The stage view.** The one stage function; the Maturation page shows the List Pipeline's stages and answers the
    six questions; Fleet Now's block and the no-home count read the same records.
-4. **Shape.** The Shape run and its exit check; routes with their three parts; the "what would fool this" line.
+4. **Ticket split.** The Work run records any missing split; routes with their three parts; the "what would fool this" line.
 5. **The audit** for 2026-11-29: follow-through, the Conductor's load, and the first planted need.
 6. Later, each after its evidence: the promise hook; game turns; stores retired by the rule above.

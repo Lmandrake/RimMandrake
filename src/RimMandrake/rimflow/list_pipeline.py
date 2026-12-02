@@ -13,7 +13,7 @@ call it, so the launcher and the page cannot disagree:
     facts(ledger item, runs, lane row, ...) -> the plain item dict stage_of reads
     six(items, now) -> {"doing", "next", "closed", "open_why", "escalated", "review", "counts"}
 
-The Shape stage (plan step 4, list_shape.py) plugs in through the item's `shape` parts: facts() reads their route
+The ticket split lives in its `shape` parts. facts() reads their route
 (list_shape.first_route), and the lane's row carries the same route; stage_of reads it as a plain fact.
 """
 import datetime as dt
@@ -29,9 +29,8 @@ LANE_STALE_S = 1800
 
 # who moves an item on from each stage, today (each-stage-says-program-or-by-hand)
 MOVED_BY = {
-    "shape": ("program", "list_dispatch launches one Shape run on an item due for Shape (list_shape.due: named with "
-                         "`rimflow shape <ID> --enter`, or filed since Shape went live and past its grace); an older item "
-                         "waits until someone names it"),
+    "shape": ("program", "Work starts with intake when the ticket is due (including `rimflow shape <ID> --enter` "
+                         "for an older unshaped ticket) and the lane's gates allow it"),
     "waiting": ("program", "list_dispatch resumes it when the item it waits on closes or its date comes; a date runs the "
                            "check, never a launch"),
     "ready": ("program", "list_dispatch launches one helper when a slot and every gate are free"),
@@ -101,7 +100,7 @@ def stage_of(item, now):
     if run == "live_work":
         return _r("work", "a Work run is live on it" + _note(item))
     if run == "live_shape":
-        return _r("shape", "a run is live on it and it has no outcome check yet" + _note(item))
+        return _r("work", "the work run is live and the ticket still needs its outcome check" + _note(item))
     if isinstance(route, dict) and route.get("who"):
         who, ask, res = route.get("who"), route.get("ask") or "-", route.get("resumes") or None
         if who == "owner":
@@ -123,8 +122,7 @@ def stage_of(item, now):
     if verdict not in ("fails", None):
         return _r("unmeasured", "its check could not be read: %s%s" % (verdict, _note(item)))
     if due and verdict == "fails":
-        return _r("shape", "its wait came due and the check still fails: a date never launches old work, so Shape "
-                           "looks at it again")
+        return _r("shape", "its wait came due and the check still fails: its next Work run reads it against current code")
     if run == "ended" or verdict is None:
         return _r("verify", ("its run ended; the check runs on the next tick" if run == "ended" else
                              "its check has not been run yet") + _note(item))
@@ -240,7 +238,7 @@ def facts(it, runs=(), lane_row=None, lane_at=None, lane_cause=None, his=False, 
                           "resumes": "the block is lifted", "until": epoch(g(it, "blocked_until"))}
     shaped_route = _shape_route(it)
     if shaped_route:
-        d["route"] = shaped_route          # the Shape stage's split (list_shape.first_route): the route it wrote
+        d["route"] = shaped_route          # the ticket's split (list_shape.first_route): the route it wrote
     elif his:
         d["route"] = {"who": "owner", "ask": _clip(g(it, "title") or "his answer", 120), "resumes": "his answer"}
     elif ready_note:
@@ -251,7 +249,7 @@ def facts(it, runs=(), lane_row=None, lane_at=None, lane_cause=None, his=False, 
 
 
 def _shape_route(it):
-    """The route the Shape stage wrote on the item (its `shape` parts, list_shape.first_route), or None."""
+    """The route the worker wrote on the item (its `shape` parts, list_shape.first_route), or None."""
     sh = g(it, "shape")
     parts = sh.get("parts") if isinstance(sh, dict) else None
     if not parts:
@@ -274,7 +272,7 @@ def _clock(t):
     return "%s %s, %s%d" % (x.strftime("%I:%M %p").lstrip("0"), x.strftime("%Z"), x.strftime("%a %b "), x.day)
 
 
-REASONS = {"shape": "no outcome check yet (Shape)", "ready": "ready: a failing check, waiting for a slot",
+REASONS = {"shape": "awaiting ticket intake", "ready": "ready: a failing check, waiting for a slot",
            "work": "a run is live on it", "verify": "its check runs on the next tick (Verify)", "trouble": "in trouble",
            "conflict": "facts disagree", "unmeasured": "its check could not be read"}
 

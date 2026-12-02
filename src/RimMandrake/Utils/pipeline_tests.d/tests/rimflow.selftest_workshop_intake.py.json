@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_workshop_intake.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/rimflow/roles/list_shape.md",
+    "design/specs/2026-12-01-workshop-intake/boundary.md"
+  ]
+}

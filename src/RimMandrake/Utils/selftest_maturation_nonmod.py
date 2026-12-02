@@ -182,7 +182,7 @@ def t_mod_or_not_by_one_rule():
 
 
 WANT_STAGE = {
-    "RIMMANDRAKE_FIX_PAGE_TYPO_NEVER_LAUNCHED": "shape", "RIMMANDRAKE_BUILD_LIVE_THING": "shape",
+    "RIMMANDRAKE_FIX_PAGE_TYPO_NEVER_LAUNCHED": "shape", "RIMMANDRAKE_BUILD_LIVE_THING": "work",
     "SELFTEST_FIX_RED_ONE": "shape", "SELFTEST_FIX_RED_STOPPED": "shape", "RIMMANDRAKE_WAIT_DATE_PASSED": "shape",
     "RIMMANDRAKE_ENDED_LEFT_OPEN": "shape", "RIMMANDRAKE_ENDED_SILENT": "shape", "RIMMANDRAKE_REOPENED": "shape",
     "RIMMANDRAKE_WAIT_DATE_FUTURE": "waiting", "RIMMANDRAKE_BLOCKED_ON_TYPO": "waiting",
@@ -201,13 +201,13 @@ def t_stages_from_one_rule():
         assert st[k]["who"] in ("program", "by hand") and st[k]["how"], st[k]
     assert st["shape"]["who"] == "program" and st["ready"]["who"] == "program" and st["trouble"]["who"] == "by hand"
     assert sum(r["count"] for r in x["stages"]) == x["open_total"]
-    assert st["shape"]["count"] == 8 and st["shape"]["oldest"].startswith("Fix the typo"), st["shape"]
+    assert st["shape"]["count"] == 7 and st["shape"]["oldest"].startswith("Fix the typo"), st["shape"]
     # the stage function the page is given is the one it uses
     seen = []
     N.section(stores(), NOW, spend=spend, stage=lambda f, t: seen.append(1) or N.LP.stage_of(f, t))
     assert len(seen) >= x["open_total"]
     t = text()
-    assert "**Shape** · program · **8**" in t and "**Ready** · program · **1**" in t, t[:900]
+    assert "**Needs intake** · program · **7**" in t and "**Ready** · program · **1**" in t, t[:900]
     # a run end nobody acted on is trouble; one with a later act is not
     s = stores()
     s["evs"].append({"event": "note", "id": "RIMMANDRAKE_ENDED_STOPPED", "ts": iso(NOW - H),
@@ -250,8 +250,9 @@ def t_next_names_its_wait():
     assert "Nightly red: selftest_one fails (`SELFTEST_FIX_RED_ONE`) waits for a free red-fix slot" in nx, nx
     assert "left_open_continue continues u-left" in nx, nx
     assert "1 item waits on a live game" in nx and "ArchBig FREE" in nx and "ArchSmall HELD" in nx, nx
-    assert "Shape: 8 items have no outcome check and no route; the tick lists 0 of them" in nx, nx
+    assert "Needs intake: 7 items have no outcome check and no route; the tick lists 0" in nx, nx
     assert "the oldest is Fix the typo on the status page" in nx
+    assert "work run" in nx and "Shape run" not in nx
     stale = ids_in(sec(stores(red_at=NOW - 3 * H))["next"])
     assert "180 min old" in stale and "SELFTEST_FIX_RED_ONE" not in stale, stale
 
@@ -266,9 +267,9 @@ def t_closed_last_day():
 def t_open_by_reason_oldest_first():
     x = sec()
     o = {g["reason"]: g for g in x["open"]}
-    assert o["no outcome check yet (Shape)"]["count"] == 8, o
-    assert o["no outcome check yet (Shape)"]["oldest"].startswith("Fix the typo on the status page"), o
-    assert o["no outcome check yet (Shape)"]["oldest"].endswith(", 9 days"), o
+    assert o["awaiting ticket intake"]["count"] == 7, o
+    assert o["awaiting ticket intake"]["oldest"].startswith("Fix the typo on the status page"), o
+    assert o["awaiting ticket intake"]["oldest"].endswith(", 9 days"), o
     assert o["waiting on RIMMANDRAKE_FIX_PAGE_TYPO_NEVER_LAUNCHED"]["count"] == 1
     assert any(k.startswith("waiting on a date") for k in o) and any(k.startswith("waiting on a live block") for k in o), o
     assert sum(g["count"] for g in x["open"]) == x["open_total"]
@@ -279,8 +280,8 @@ def t_open_by_reason_oldest_first():
                         "purpose": "a visit", "held_s": 600}) == "ArchBig HELD by BENCH since 9:00 PM PST, for: a visit"
     big = sec(stores(extra_filed=15))
     t = "\n".join(N.markdown(big))
-    assert {g["reason"]: g for g in big["open"]}["no outcome check yet (Shape)"]["count"] == 23
-    assert "**no outcome check yet (Shape)** (23, program): oldest Fix the typo" in t, t[:400]
+    assert {g["reason"]: g for g in big["open"]}["awaiting ticket intake"]["count"] == 22
+    assert "**awaiting ticket intake** (22, program): oldest Fix the typo" in t, t[:400]
 
 
 def t_escalated_from_run_ends():
@@ -397,10 +398,10 @@ def t_page_is_a_picture_not_a_log():
     assert len(one) == 1 and one[0].startswith("<div>"), "the picture is one line of HTML (Typora)"
     import re as _re
     words = _re.findall(r">([^<>]+)</text>", one[0])
-    for w in ("Shape", "Waiting", "Ready", "Work", "Verify", "Closed", "Trouble", "His review", "Conflict", "Unread",
+    for w in ("Needs intake", "Waiting", "Ready", "Work", "Verify", "Closed", "Trouble", "His review", "Conflict", "Unread",
               "being worked now", "stuck, needs a hand"):
         assert w in words, "%s is not in the picture" % w
-    assert "23" in words and "36 open tickets that are not mod work, by stage" in words, words[:30]
+    assert "22" in words and "36 open tickets that are not mod work, by stage" in words, words[:30]
     # a plain title first; an id only small and beside it, and never as the main text
     for w in words:
         assert not _re.match(r"[A-Z0-9]+_[A-Z0-9_]+$", w), "an id is main text: %s" % w

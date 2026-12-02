@@ -315,6 +315,7 @@ def t_a_new_ticket_is_due_at_the_first_tick():
     chk(lambda: got[0] is True, "a task filed a second ago is due (%s)" % (got,))
     iid = "RIMMANDRAKE_TEST_SHAPE_NEW_TICKET_DUE_AT_FIRST_TICK"
     file_item(iid)
+    cli("home", iid, "--home", "pipeline:shape-selftest", "--group", "intake", "--flag", "LOOKS CURRENT")
     import control as C
     C.init(os.environ["RM_CONTROL_DB"])     # an empty store of this test: no pause, nothing off (read, never "blind")
     g = LD().gather({"items": {}})
@@ -327,8 +328,8 @@ def t_a_new_ticket_is_due_at_the_first_tick():
     by = {r["item"]: r for r in rows}
     r = by.get(iid) or {}
     inb = [x for x in rows if iid in ((x.get("bundle") or {}).get("members") or [])]
-    chk(lambda: (r.get("decision") == "shape" and iid in launches) or inb or r.get("decision") == "bundled",
-        "the lane's tick puts it in a Shape run, an onboarding run or a bundle on that tick (%s)"
+    chk(lambda: (r.get("decision") == "launch" and iid in launches) or inb or r.get("decision") == "bundled",
+        "the lane's tick puts it in Work on that tick (%s)"
         % {k: r.get(k) for k in ("decision", "why", "kind")})
 
 
@@ -436,8 +437,8 @@ def t_enter_names_a_checked_item_for_its_second_look():
 
 def t_the_lane_launches_a_shape_run_through_every_gate():
     rows, launches, _ = decide({"A": lane_it()})
-    chk(lambda: rows["A"]["decision"] == "shape" and launches == ["A"] and rows["A"].get("kind") == "shape"
-        and rows["A"].get("model") == "opus", "a due item reads shape and launches one opus run (%s)" % rows["A"])
+    chk(lambda: rows["A"]["decision"] == "launch" and launches == ["A"] and rows["A"].get("kind") == "work"
+        and rows["A"].get("model") == "opus", "a due item launches one opus Work run (%s)" % rows["A"])
     for name, kw, top, want in (
             ("disabled", {}, {"cfg": dict(CFG, enabled=False)}, "disabled"),
             ("the pause", {}, {"paused": "paused by test"}, "pipeline_paused"),
@@ -467,11 +468,11 @@ def t_the_lane_launches_a_shape_run_through_every_gate():
     rows, launches, st = decide({"A": lane_it()})
     LD().execute(CFG, st, list(rows.values()), launches, {"items": {"A": lane_it()}}, NOW, fx)
     att = st["items"]["A"]["attempts"]
-    chk(lambda: got and "rimflow" in got[0][2] and "shape" in got[0][2] and att[0]["kind"] == "shape"
-        and att[0]["unit"] == "u9", "execute launches the Shape brief and records the attempt as kind shape (%s)" % att)
+    chk(lambda: got and "rimflow" in got[0][2] and "shape" in got[0][2] and att[0]["kind"] == "work"
+        and att[0]["unit"] == "u9", "execute launches Work with intake and records a Work attempt (%s)" % att)
     chk(lambda: LD().tick(CFG, False, fx={"facts": lambda s: {"items": {"A": lane_it()}, "runs": {}},
                                          "account": lambda: (True, "")}, now=NOW)["items"]["A"]["decision"]
-        == "would_shape", "a dry tick reads would_shape and launches nothing")
+        == "would_launch", "a dry tick reads would_launch and launches nothing")
 
 
 def t_a_shape_run_that_left_neither_check_nor_route_is_stopped():
@@ -486,18 +487,18 @@ def t_a_shape_run_that_left_neither_check_nor_route_is_stopped():
         "the outcome says that the item has neither, never that a check 'None' fails (%s)" % n.get("outcome"))
     st["items"]["A"]["attempts"][0]["next"] = "LEFT OPEN: try again"
     rows, launches, _ = decide({"A": lane_it()}, runs=runs, st=st)
-    chk(lambda: rows["A"]["decision"] == "stopped" and not launches,
-        "a LEFT OPEN note does not buy a second Shape run (%s)" % rows["A"]["decision"])
+    chk(lambda: rows["A"]["decision"] == "launch" and launches == ["A"] and rows["A"]["run_n"] == 2,
+        "a LEFT OPEN note permits one more Work attempt (%s)" % rows["A"]["decision"])
     wk = [{"at": NOW - 9000, "unit": "u0", "kind": "work", "next": None}]
     runs = {"A": {"live": [], "ended": ["u0", "u1"]}}
     rows, launches, _ = decide({"A": lane_it()}, runs=runs, st={"items": {"A": {"attempts": [dict(wk[0])]}}})
-    chk(lambda: rows["A"]["decision"] == "shape" and launches == ["A"],
-        "a Work run is no Shape run: an item whose wrong check was cleared and that was named gets its Shape run (%s: %s)"
+    chk(lambda: rows["A"]["decision"] == "stopped" and not launches,
+        "a missing check after a Work attempt still needs an explicit next step (%s: %s)"
         % (rows["A"]["decision"], rows["A"]["why"]))
     rows, launches, _ = decide({"A": lane_it()}, runs=runs, st={"items": {"A": {"attempts": wk + [
         {"at": NOW - 3600, "unit": "u1", "kind": "shape", "next": None}]}}})
     chk(lambda: rows["A"]["decision"] == "stopped" and "u1" in rows["A"]["why"],
-        "and its one Shape run is still the most (%s)" % rows["A"]["why"])
+        "two recorded Work attempts still reach the stop (%s)" % rows["A"]["why"])
 
 
 def t_a_large_shape_run_is_not_a_work_run():
@@ -528,11 +529,11 @@ def t_a_large_shape_run_is_not_a_work_run():
 def t_a_due_item_enters_shape_when_its_adoption_cannot_happen():
     acc = "src/x_accept.py"
     rows, launches, _ = decide({"A": lane_it(accept=acc, accept_s=None, accept_why="it did not end inside 120s")})
-    chk(lambda: rows["A"]["decision"] == "shape" and launches == ["A"],
+    chk(lambda: rows["A"]["decision"] == "launch" and launches == ["A"],
         "a due item whose acceptance script is too heavy to adopt enters Shape (%s)" % rows["A"]["decision"])
     st = {"items": {"A": {"adopt_refused": {"fp": [acc, 5], "why": "it holds now"}}}}
     rows, launches, _ = decide({"A": lane_it(accept=acc, accept_s=1.0, events=5)}, st=st)
-    chk(lambda: rows["A"]["decision"] == "shape" and launches == ["A"],
+    chk(lambda: rows["A"]["decision"] == "launch" and launches == ["A"],
         "a due item whose adoption was refused enters Shape (%s)" % rows["A"]["decision"])
     for s, kw, want in (({}, {"accept_s": None}, "adopt_too_heavy"),
                         ({"adopt_refused": {"fp": [acc, 5], "why": "r"}}, {"accept_s": 1.0}, "adopt_refused")):
@@ -562,7 +563,7 @@ def t_a_due_item_enters_shape_when_its_adoption_cannot_happen():
 def t_a_passed_wait_never_keeps_a_due_item_out_of_shape():
     past = {"wait_until": NOW - 3600, "wait_reason": "r"}
     rows, launches, _ = decide({"A": lane_it(**past)})
-    chk(lambda: rows["A"]["decision"] == "shape" and launches == ["A"],
+    chk(lambda: rows["A"]["decision"] == "launch" and launches == ["A"],
         "a due item with no check whose wait passed enters Shape (%s)" % rows["A"]["decision"])
     rows, launches, _ = decide({"A": lane_it(effect="cmd:false", verdict="fails", shape_due=False, **past)})
     chk(lambda: rows["A"]["decision"] == "reshape" and not launches,
@@ -634,9 +635,9 @@ def t_status_lists_every_item_due_for_shape():
 
 
 def t_the_shape_brief_asks_for_the_need():
-    b = LS().brief_text("RIMMANDRAKE_TEST_BRIEF_ITEM", {"title": "a title"}, {})
-    for w in ("RIMMANDRAKE_TEST_BRIEF_ITEM", "worth the touch", "fooled_by", "leave the need unmet", "judge", "owner", "conductor", "review",
-              "small", "large", "cli.py shape", "LEFT OPEN:"):
+    b = LS().intake_text("RIMMANDRAKE_TEST_BRIEF_ITEM")
+    for w in ("RIMMANDRAKE_TEST_BRIEF_ITEM", "worth-the-touch", "fooled_by", "leaving the need unmet", "judge", "owner", "conductor", "review",
+              "current code", "cli.py shape", "same run"):
         chk(lambda w=w: w in b, "the brief says %r" % w)
     chk(lambda: not re.search(r"\{[a-z_]+\}", b), "the brief has no unfilled placeholder")
 
@@ -711,10 +712,10 @@ def t_a_named_item_of_an_onboard_home_joins_its_onboarding_run():
     rows, launches, _ = decide(items, cfg=cfg, systems={"A": "pipeline:x", "C": "game:y", "D": "pipeline:busy"},
                                bundles_live={"pipeline:busy": "WB-pipeline-busy-1"}, join={}, onboard=ob)
     a = rows["A"]
-    chk(lambda: a.get("kind") == "onboard" and a["decision"] == "launch" and sorted(a["bundle"]["members"]) == ["A", "B"]
-        and "A" in launches, "a named item of an on home leads its home's onboarding run, not a Shape run (%s)" % a)
-    chk(lambda: rows["C"]["decision"] == "shape" and rows["C"].get("kind") == "shape" and "C" in launches,
-        "a named item of a home whose class is off still gets its own Shape run (%s)" % rows["C"])
+    chk(lambda: a.get("kind") == "work" and a["decision"] == "launch" and sorted(a["bundle"]["members"]) == ["A", "B"]
+        and "A" in launches, "a named item of an on home leads its home's Work bundle (%s)" % a)
+    chk(lambda: rows["C"]["decision"] == "launch" and rows["C"].get("kind") == "work" and "C" in launches,
+        "a named ticket of a home whose old-ticket admission is off still gets Work (%s)" % rows["C"])
     chk(lambda: rows["D"]["decision"] == "bundle_live" and "WB-pipeline-busy-1" in rows["D"]["why"] and "D" not in launches,
         "a named item of a home with a live bundle waits for it (%s)" % rows["D"])
 

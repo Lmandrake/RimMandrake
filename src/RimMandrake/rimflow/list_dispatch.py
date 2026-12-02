@@ -18,11 +18,8 @@ oldest item that another waits on, then oldest filing, one decision:
                   failing by the step-1 gate); nothing launches on that tick
   owed            a ticket of kind owed is its filer's own act (list_shape.filer_owns): nothing is shaped, adopted,
                   closed, bundled or launched on it, with or without a check
-  shape           no check and no route, and due for Shape (list_shape.due: named, or filed after shape_from, at the
-                  first tick after its filing; no wait by time): one Shape run (opus, the brief roles/list_shape.md), through every gate below. It
-                  shapes the item and, when the item is small, does its work in the same run. A `large` Shape run is not
-                  counted as a Work run. A Shape run that left neither check nor route reads stopped. A due item whose
-                  acceptance script was refused or is too heavy to adopt also reads shape
+  no check       a due unshaped ticket starts Work. The worker filters it against current code, records the split
+                 and does the work it can. A refused or heavy acceptance script may need a new check in that run.
   routed          a part routed to owner, conductor or review and not yet answered (with or without a check):
                   nothing launches; the party that answers shapes the item again (list_shape.py)
   judge           a part routed to a judge: the old-work filter first (judge_facts: an ask whose every named repo path
@@ -37,11 +34,11 @@ oldest item that another waits on, then oldest filing, one decision:
                   could-not-look: the alarm counts it not); games that could not be read read blind
   waits_on | blocked | waiting | reshape   it waits on an open item | is blocked | has a dated wait ahead | its dated
                   wait passed and the check fails on an old item that nobody named (a date never launches old work). A due
-                  item with no check whose wait passed reads shape. A lane item (named, or filed after shape_from) whose
+                  item with no check whose wait passed starts Work with intake. A lane item (named, or filed after shape_from) whose
                   wait passed gets one second look: a Work run, opus, inside max_runs_per_item. An old item that a
                   Shape split gave its check counts as named. The age line: a block
                   idle past block_idle_days whose `needs` window (game UP, a bridge free) opened block_window_min times
-                  since is stale; it does not stop the lane, and an item with no check it makes due for Shape. A block
+                  since is stale; it does not stop the lane, and an item with no check it makes due for intake. A block
                   with no end (block_end) is stale after block_idle_days whatever its needs, where its route is open
   lane cause      a SteveDesktop lane-cause ticket that the steward holds blocked (lane_ticket.py) carries no check. Its
                   cause ended in two incidents and none is live: one Work run (opus, kind lane_cause, never in a bundle)
@@ -78,14 +75,11 @@ oldest item that another waits on, then oldest filing, one decision:
                   others (and slots_full rows of that system) read bundled; a member of a live bundle reads in_bundle; a
                   ready row of a system whose bundle is live reads bundle_live; a member its bundle refused reads stopped;
                   a lead whose room is a host runs its whole bundle on that host (work_bundle.launch_remote)
-  onboard         the row `-onboard`: one onboarding run per home of an on class (list_dispatch.json onboard_classes)
-                  that holds old tickets (no check, no route, no shaped split, not owed; any age) and has no live
-                  bundle, with no hand (onboard_step; work_bundle part 8; brief roles/list_onboard.md). A lead of the
-                  home's bundle takes them; else the home's first Shape row leads it; else it takes room as a launch
-                  does, SteveDesktop first. The row names the homes started, those not started and why, and each
-                  left-out ticket with its reason. Could not look: one blind row, nothing starts
+  old tickets    the row `-onboard` records which homes admit testless tickets. Eligible members join their home's
+                 Work Bundle, and may lead it when the home has no checked ticket. One run takes the ready members.
+                 The row names held and unreadable members with their reasons.
 The no-home step (reading.json `old`; old_step): an applied full tick writes the rule homes of the old tickets with no
-test and no home (list_home.rule_home), then names for Shape the oldest that no rule places, no_home_shape_per_day in
+test and no home (list_home.rule_home), then names for intake the oldest that no rule places, no_home_shape_per_day in
 any 24 h, from no_home_shape_from.
 A run's end is read from the item: closed (done), a wait (Waiting), a `LEFT OPEN:` note (its next act: one more run),
 nothing (stopped). The tick files no item.
@@ -524,12 +518,12 @@ def _need(iid, it, why, smallest):
 
 
 def own_live(facts):
-    """-> the live lane runs on this machine's own slots: runs on lane items (with a check, or due for Shape), less the
+    """-> the live lane runs on this machine's own slots: runs on lane items with a check, route, or intake due, less the
     ones on a host. --only narrows `items`; the slots are the whole lane's (lane_items)."""
     runs = (facts or {}).get("runs") or {}
     lane = (facts or {}).get("lane_items") or (facts or {}).get("items") or {}
     return sum(len((runs.get(i) or {}).get("live") or []) - len((runs.get(i) or {}).get("host_live") or [])
-               for i in lane if (lane[i] or {}).get("effect") or (lane[i] or {}).get("shape_due"))
+               for i in lane if any((lane[i] or {}).get(key) for key in ("effect", "shape_due", "route")))
 
 
 def machine_reading(cfg, facts):
@@ -751,6 +745,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 continue
         if not it.get("effect") and not offer and not take:
             acc = it.get("accept")
+            if run.get("bundle"):
+                put("in_bundle", "its live work bundle %s owns intake" % run["bundle"])
+                continue
+            if run.get("live"):
+                put("live", "%s is live on it and owns intake" % ", ".join(run["live"]))
+                continue
             if claimed:
                 put("claimed", "%s; the holder works it, so its check is not attached" % claimed)
                 continue
@@ -768,7 +768,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 put("adopt_refused", "attaching %s was refused: %s" % (acc, _one(ref.get("why"), 200)))
             elif heavy:
                 put("adopt_too_heavy", "its ## verify runs %s: %s; a check runs on every beat of two timers, so it is "
-                                       "not attached (a Shape run gives it a lighter check when the item is due for Shape: `rimflow "
+                                       "not attached (a Work run can give it a lighter check after `rimflow "
                                        "shape %s --enter`)"
                     % (acc, it.get("accept_why") or "it did not end inside %ss" % cfg.get(
                         "max_adopt_check_s", _shipped().get("max_adopt_check_s")), iid))
@@ -778,10 +778,16 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             elif it.get("shape_due"):
                 shape = True
             else:
-                put("no_effect", "the item carries no outcome check and is not due for Shape: %s"
+                put("no_effect", "the item carries no outcome check and is not due for intake: %s"
                     % (it.get("shape_why") or "not named"))
             if not shape and not judge:
                 continue
+        if it.get("route") and it["route"].get("who") == "judge":
+            judge = True
+        elif it.get("route") and not take:     # an open routed part holds the item: its answer re-shapes it (list_shape.py)
+            r = it["route"]
+            put("routed", "a part is routed to %s: %s; resumes on: %s" % (r.get("who"), r.get("ask"), r.get("resumes")))
+            continue
         verdict = it.get("verdict")
         close_fix = None    # a refused close whose repair a run can do: one close-fix run (boundary
         if not shape and not judge and verdict == "holds":  # a-refused-close-a-run-can-repair-gets-one-run)
@@ -839,12 +845,6 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 repair = n
             else:
                 live_game = True    # its live check cannot look: no game runs what it reads. A free game takes the work
-        if it.get("route") and it["route"].get("who") == "judge":
-            judge = True
-        elif it.get("route") and not take:     # an open routed part holds the item: its answer re-shapes it (list_shape.py)
-            r = it["route"]
-            put("routed", "a part is routed to %s: %s; resumes on: %s" % (r.get("who"), r.get("ask"), r.get("resumes")))
-            continue
         jf = (it.get("judge") or {}) if judge else {}
         if judge:
             row["judge"] = True     # work_bundle.group never folds a judge row into a bundle: a judge is its own run
@@ -907,7 +907,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         sat = it.get("shape_at")
         own = set(a.get("unit") for a in att) | set(run.get("live") or []) | set(run.get("ended") or [])
         fresh = [a for a in done if a.get("at", 0) > sat] if sat and it.get("shape_unit") not in own else done
-        # A `large` Shape run only shaped: it is not a Work run (list_shape.py; boundary a-large-shape-run-is-not-a-work-run)
+        # Historical large Shape attempts ended before Work and did not spend a Work attempt.
         # a chain take run judged the chain; it is no Work run (boundary a-ticket-at-the-chain-stop-gets-one-take-run)
         work = [a for a in fresh if not (a.get("kind") == "shape" and it.get("shape_size") == "large")
                 and a.get("kind") != "chain_take"]
@@ -918,21 +918,14 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             if last.get("unit") not in (run.get("ended") or []):
                 put("unseen", "run %s is neither live nor seen ended in the run records; no second launch" % last.get("unit"))
                 continue
-            shapes = [a for a in done if a.get("kind") == "shape"]
-            if shape and shapes:
-                last = shapes[-1]
-                stop("Shape run %s ended and the item still has neither an outcome check nor a route" % last.get("unit"),
-                     "read run %s's notes on %s, then shape it by hand (`rimflow shape %s --parts ...`), drop it, or "
-                     "`list_dispatch.py clear %s --why ...` for one more Shape run" % (last.get("unit"), iid, iid, iid))
-                continue
         refused = run.get("bundle_refused")
-        if refused and work and not shape:     # its bundle refused it, with a reason: the Conductor reads that reason
+        if refused and work:     # its bundle refused it, with a reason: the Conductor reads that reason
             stop("work bundle %s refused it: %s" % (refused.get("id"), _one(refused.get("why"), 300)),
                  "read the refusal on %s, then act on its reason: drop it, re-home it, or `list_dispatch.py clear %s --why "
                  "...` for one more run" % (iid, iid))
             continue
-        if work and not shape and not offer and not close_fix and not take:  # a Work run on an earlier, cleared check is no Shape
-            # run; an offer's new incident is its own reason to run, so earlier runs stop nothing; a close-fix run counts
+        if work and not offer and not close_fix and not take:
+            # An offer's new incident is its own reason to run; a close-fix run counts
             # only close-fix runs (above)
             last = work[-1]
             if len(work) >= max_runs:
@@ -943,7 +936,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 continue
             if last is done[-1] and not last.get("next") and not look and not run.get("bundle_resume"):
                 stop("run %s ended with no LEFT OPEN: note (no next act of its own) and no wait, and the check still "
-                     "fails" % last.get("unit"),
+                     "fails or is missing" % last.get("unit"),
                      "read run %s's note on %s, then do the rest by hand, put a wait on it, drop it, or "
                      "`list_dispatch.py clear %s --why ...` for one more run" % (last.get("unit"), iid, iid))
                 continue
@@ -1012,6 +1005,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if claude_hold:
             put("off", claude_hold)
             continue
+        if shape:
+            pause = intake_pause(iid, it, facts.get("game_pause"))
+            if pause:
+                put("off", pause)
+                continue
+            row["intake"] = True
         gated = dict(it, needs="archmagi (%s)" % only) if only else it
         if cfg.get("hosts"):
             row["host_no"] = host_refusals(cfg, gated)      # the page counts what SteveDesktop could take
@@ -1022,11 +1021,11 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             put("account_hold", account[1] or "the account gate holds launches")
             continue
         hs = (facts.get("systems") or {}).get(iid)
-        if hold and hs in hold and not (judge or shape or offer or game or repair or close_fix or take or ctake):
+        if hold and hs in hold and not (judge or offer or game or repair or close_fix or take or ctake):
             put("bundle_hold", hold[hs])        # work_bundle.hold_systems: before the room gates, so it takes no slot
             continue
         if hs is not None and (hs in led or hs in (facts.get("bundles_live") or {})) and not (
-                judge or shape or offer or game or repair or close_fix or take or ctake):
+                judge or offer or game or repair or close_fix or take or ctake):
             # a bundle is one run: a member of a bundle that leads this tick, or of a live bundle, takes no slot of its
             # own; work_bundle.group reads it bundled or bundle_live (a-bundle-takes-one-slot)
             put("launch", "joins the bundle of %s" % hs)
@@ -1063,7 +1062,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if ctake:
             model, mwhy = "opus", "judging whether a chain at its limit is a loop is a judgement"
         elif shape:
-            model, mwhy = "opus", "a Shape run is a judgement, and does the work too when the item is small"
+            model, mwhy = "opus", "the worker gives the ticket its first outcome check"
         elif offer:
             model, mwhy = "opus", "finding the cause of a lane stop is a diagnosis that no test proves"
         elif take:
@@ -1090,7 +1089,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row["host"] = host
         else:
             live_total += 1
-        if hs is not None and not (judge or shape or offer or game or repair or close_fix or take or ctake):
+        if hs is not None and not (judge or offer or game or repair or close_fix or take or ctake):
             led.add(hs)     # its other ready tickets join this run, as work_bundle.group groups them
         if ctake:
             row.pop("judge", None)      # the take run judges the chain, not the routed ask
@@ -1113,14 +1112,11 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             put("launch", "Work run %d, a take run: %s (%s); its wait to %s named the Conductor: %s" % (
                 len(work) + 1, model, mwhy, pac(cwu), _one(it.get("wait_reason"), 160)))
         elif shape:
-            row.update(model=model, cap=cap, run_n=1, kind="shape")
-            only = shape_only(it, facts.get("game_pause"))
-            if only:    # its brief: give the home first, and only shape game work (list_shape.brief_text)
-                row["shape_only"] = only
-            put("shape", "Shape run: %s (%s); %s%s" % (
-                model, mwhy, it.get("shape_why") or "due for Shape",
-                "; game work is paused and it has no home: the run gives its home first, and only shapes game work"
-                if only else ""))
+            row.update(model=model, cap=cap, run_n=len(work) + 1, kind="work")
+            if it.get("block_stale"):
+                row["stale_block"] = it["block_stale"]
+            put("launch", "Work run %d begins with intake: %s (%s); %s" % (
+                len(work) + 1, model, mwhy, it.get("shape_why") or "no outcome check"))
         else:
             row.update(model=model, cap=cap, run_n=len(work) + 1)
             if look:
@@ -1157,7 +1153,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     if facts.get("systems") is not None:     # work_bundle.py: one bundle per system, the first launch row leads it
         import work_bundle as WB
         rows, launches = WB.group(rows, launches, facts["systems"], facts.get("bundles_live") or {}, facts.get("join"))
-    if facts.get("onboard") is not None:     # the old tickets of each home: one onboarding run per home (onboard_step)
+    if facts.get("onboard") is not None:     # admit old tickets to work by home (onboard_step)
         room_st = {"live_total": live_total}
 
         def room(home=None):
@@ -1193,7 +1189,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 return None, pool
             room_st["live_total"] += 1
             return "", None
-        rows, launches = onboard_step(cfg, rows, launches, dict(facts["onboard"], systems=facts.get("systems") or {}),
+        rows, launches = onboard_step(cfg, rows, launches, facts["onboard"],
                                       facts.get("bundles_live") or {}, room)
     return rows, launches
 
@@ -1201,91 +1197,67 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
 
 
 def onboard_step(cfg, rows, launches, ob, live, room):
-    """The old tickets of each home become ONE onboarding run per home (boundary old-tickets-are-onboarded-by-home).
-    ob: {"homes": work_bundle.onboard_homes(...)["homes"], "systems": {lane item: system}} or {"could_not_look"};
-    live: {system: live bundle id}; room(home) -> (host, None) | ("", None) | (None, why). For each home that
-    work_bundle.onboard_pick lets start, in its order: a lead bundle of the home (a ticket with a check) takes the home's
-    ready old tickets; else the home's first Shape row leads the run in the room it already has; else the run takes
-    room(). Other Shape rows of a started home read bundled; a Shape row of a home with a live bundle reads
-    bundle_live; one of a home whose class is off stays its own Shape run. One row `-onboard` says what started, what
-    did not and why, and each left-out ticket with its reason. Edits rows and launches in place. -> (rows, launches)."""
+    """Add eligible old tickets to their home's work bundle, or start that bundle with the old tickets.
+    Eligibility and room are the existing old-home rules. The launch uses the ordinary work brief.
+    The -onboard row records which old tickets could enter and which still wait."""
     import work_bundle as WB
     if ob.get("could_not_look"):
-        why = "could not look at the old tickets by home (%s); no onboarding run starts" % ob["could_not_look"]
+        why = "could not look at the old tickets by home (%s); they wait" % ob["could_not_look"]
         rows.append({"item": "-onboard", "decision": "blind", "why": why, "could_not_look": why})
         return rows, launches
     classes = cfg.get("onboard_classes")
     if classes is None:
         classes = _shipped().get("onboard_classes") or {}
-    homes, systems = ob.get("homes") or {}, ob.get("systems") or {}
+    homes = ob.get("homes") or {}
     # A ticket whose own row is any hold (a live run, a lease, system_wait, chain_stop, blind ...) or launches it as work joins
     # no onboarding run: two rows under one id made execute() take the `live` row as a launch (KeyError 'model' on
     # every tick, 2026-11-26 01:10 PST). It is left out with its row's reason.
     held = {r["item"]: "%s: %s" % (r["decision"], _one(r.get("why"), 200)) for r in rows
-            if r.get("decision") not in ("shape", "launch") or (r["item"] in launches and r.get("kind") != "shape")}
-    if held:
-        homes = {s: dict(h, members=[i for i in h.get("members") or [] if i not in held],
-                         left_out=dict(h.get("left_out") or {}, **{i: "its own row holds it (%s)" % held[i]
-                                                                   for i in h.get("members") or [] if i in held}))
-                 for s, h in homes.items()}
+            if r.get("decision") not in ("bundled", "launch") or r["item"] in launches}
+    homes = {
+        s: dict(h, members=[i for i in h.get("members", ()) if i not in held],
+                left_out={**(h.get("left_out") or {}),
+                          **{i: "its own row holds it (%s)" % held[i]
+                             for i in h.get("members", ()) if i in held}})
+        for s, h in homes.items()
+    }
     go, no = WB.onboard_pick(homes, live, classes)
     cap = cfg.get("opus_cap_usd", _shipped().get("opus_cap_usd"))
     leads = {r["bundle"]["system"]: r for r in rows if r.get("bundle") and r["item"] in launches}
-    shapes = {}
-    for r in rows:
-        if r.get("kind") == "shape" and r["item"] in launches and systems.get(r["item"]):
-            shapes.setdefault(systems[r["item"]], []).append(r)
     started = []
-    # a home whose lead or Shape row already holds room starts first: it takes no new room; the rest by go's order
-    for s in sorted(go, key=lambda s: (s not in leads and s not in shapes, go.index(s))):
+    # A home with a lead already has room. Attach its old tickets before taking any new slots.
+    for s in sorted(go, key=lambda s: s not in leads):
         mem = list(homes[s]["members"])
         if s in leads:
             lead = leads[s]
             b = lead["bundle"]
+            if b.get("host"):
+                local = homes[s].get("needs") or {}
+                homes[s].setdefault("left_out", {}).update(
+                    {i: "this member needs %s on Archmagi" % local[i] for i in mem if i in local})
+                mem = [i for i in mem if i not in local]
             b["members"] += [i for i in mem if i not in b["members"]]
-            b["onboard"] = True
-            lead["why"] = "%s; it is also the onboarding run of the %d old ticket(s) of %s" % (lead.get("why", ""), len(mem), s)
-        elif s in shapes:
-            lead = shapes[s][0]
-            ids = [lead["item"]] + [i for i in mem if i != lead["item"]]
-            lead.update(kind="onboard", decision="launch", model="opus", cap=cap, run_n=1,
-                        bundle=dict({"system": s, "members": ids, "onboard": True},
-                                    **({"host": lead["host"]} if lead.get("host") else {})),
-                        why="the onboarding run of %s: %d old ticket(s), led by this named ticket in its own room%s" % (
-                            s, len(ids), "; on %s" % lead["host"] if lead.get("host") else ""))
+            lead["why"] = "%s; the same run takes %d old ticket(s) of %s" % (lead.get("why", ""), len(mem), s)
         else:
             host, why = room(s)
             if host is None:
                 no[s] = "no room: %s" % why
                 continue
-            lead = {"item": mem[0], "decision": "launch", "kind": "onboard", "model": "opus", "cap": cap, "run_n": 1,
-                    "bundle": dict({"system": s, "members": mem, "onboard": True}, **({"host": host} if host else {})),
-                    "why": "the onboarding run of %s: %d old ticket(s); on %s" % (s, len(mem), host or "Archmagi")}
+            lead = {"item": mem[0], "decision": "launch", "kind": "work", "model": "opus", "cap": cap, "run_n": 1,
+                    "bundle": dict({"system": s, "members": mem}, **({"host": host} if host else {})),
+                    "why": "Work bundle of %s: %d old ticket(s); on %s" % (s, len(mem), host or "Archmagi")}
             if host:
                 lead["host"] = host
             rows.append(lead)
             launches.append(lead["item"])
-        for r in shapes.get(s, []):
-            if r is not lead:
-                r.update(decision="bundled", why="joins the onboarding run of %s that %s leads this tick" % (s, lead["item"]))
-                if r["item"] in launches:
-                    launches.remove(r["item"])
-                if r["item"] not in lead["bundle"]["members"]:
-                    lead["bundle"]["members"].append(r["item"])
         started.append({"system": s, "lead": lead["item"], "members": list(lead["bundle"]["members"]),
                         "host": lead["bundle"].get("host")})
-    for s, rs in shapes.items():
-        if s in (live or {}):
-            for r in rs:
-                r.update(decision="bundle_live", why="waits for the live bundle %s of %s; it joins the next one" % (live[s], s))
-                if r["item"] in launches:
-                    launches.remove(r["item"])
     left = {s: dict(h["left_out"]) for s, h in homes.items() if h.get("left_out")}
     head = "; ".join("%s (%d member(s), led by %s%s)" % (x["system"], len(x["members"]), x["lead"],
                                                        ", on %s" % x["host"] if x["host"] else "") for x in started)
     nots = "; ".join("%s: %s" % kv for kv in list(no.items())[:6])
     rows.append({"item": "-onboard", "decision": "onboard",
-                 "why": "onboarding runs started: %s | not started: %d home(s)%s" % (
+                 "why": "Work bundles taking old tickets: %s | not started: %d home(s)%s" % (
                      head or "none", len(no), (" (" + nots + ("; ..." if len(no) > 6 else "") + ")") if no else ""),
                  "onboard": {"started": started, "not_started": no, "left_out": left,
                              "no_system": ob.get("no_system") or {}}})
@@ -1495,13 +1467,14 @@ def _game_pause_setting(path=None):
     return s
 
 
-def work_of(x, mw):
+def work_of(x, mw, *, intake=False):
     """-> the facts `game_work` reads of one ledger item `x`: its own home, whether it holds a live promise (or its
     promise broke), and its mod reading `mw` (a mod_work.of dict, or a function that makes one when it is needed)."""
     h = getattr(x, "home", None)
     return {"home": h.get("home") if isinstance(h, dict) else None,
             "live": bool(getattr(x, "live", None) or getattr(x, "live_broken", None)), "mod_work": mw,
-            "kind": getattr(x, "kind", None), "title": getattr(x, "title", None), "effect": getattr(x, "effect", None)}
+            "kind": getattr(x, "kind", None), "title": getattr(x, "title", None), "effect": getattr(x, "effect", None),
+            "intake": intake}
 
 
 def game_work(iid, work, advancing):
@@ -1545,6 +1518,10 @@ def _game_paused(iid, work):
             os.path.basename(CFG_PATH), type(e).__name__, _one(e, 200))
     if not s or not s["on"]:
         return None, None
+    if w.get("intake") and not w.get("effect"):
+        why = intake_pause(iid, w, s)
+        if why:
+            return why, None
     try:
         if work is None:
             raise ValueError("its home and mod reading were not read")
@@ -1558,18 +1535,16 @@ def _game_paused(iid, work):
     return "%s%s; %s; lift: %s" % (GAME_PAUSE_PREFIX, s.get("reason") or "no reason written", why, GAME_LIFT), None
 
 
-def shape_only(it, gp):
-    """-> {"reason", "advancing_mods"} when the Shape run of ticket `it` may only shape game work, else None. Pure. True
-    while the game work pause is on (or could not be read: never "off") and the ticket has no home, or is unplaced: its
-    home is not known, so the pause cannot yet tell whether it is game work (event 2026-11-29: the Shape run of a
-    homeless ticket that named no mod's files drew ten pictures and rewired five defs of held mods during the pause)."""
+def intake_pause(iid, it, gp):
+    """A pause parks tickets whose missing home leaves game work possible."""
     gp = gp or {}
-    if str((it or {}).get("home") or "") not in ("", "unplaced"):
+    if iid.startswith("OPS_") or it.get("live_promise") or str(it.get("home") or "") not in ("", "unplaced"):
         return None
     if gp.get("could_not_look"):
-        return {"reason": gp["could_not_look"], "advancing_mods": []}
+        return gp["could_not_look"]
     if gp.get("on"):
-        return {"reason": gp.get("reason") or "no reason written", "advancing_mods": list(gp.get("advancing_mods") or [])}
+        return "%s%s; assign the ticket its home or wait for the pause to lift" % (
+            GAME_PAUSE_PREFIX, gp.get("reason") or "no reason written")
     return None
 
 
@@ -1876,7 +1851,7 @@ def block_end(x):
     return None
 
 
-ENDLESS_END = ("its block has no end, so after %g idle days the age line takes it past the block: a lane Shape run "
+ENDLESS_END = ("its block has no end, so after %g idle days the age line takes it past the block: a lane Work run "
                "(list_dispatch.block_age), or its mod's bundle for a mod's ticket (work_bundle.mod_members); that run "
                "types the block or lifts it")
 
@@ -1895,12 +1870,12 @@ def endless_stale(x, since, now, cfg):
 
 def endless_route_shut(system, cfg, now):
     """-> why the route of a ticket of `system` does not take it now, or None. A mod's ticket goes to its mod's bundle,
-    never a lane Shape run; a home whose class is off waits for its class; a ticket with no home waits for
+    never a lane Work run; a home whose class is off waits for its class; a ticket with no home waits for
     no_home_shape_from (the date the Conductor gave the lane's no-home step)."""
     kind = str(system or "").partition(":")[0]
     if kind == "mod":
         return ("one mod's work: its mod's own bundle takes it past this block (work_bundle.mod_members), never a lane "
-                "Shape run")
+                "Work run")
     if kind in ("item", "cause"):
         t = _epoch_of(cfg.get("no_home_shape_from"))
         if t is None or now < t:
@@ -1913,7 +1888,7 @@ def endless_route_shut(system, cfg, now):
 
 
 def block_age(x, op, now, cfg, system=None):
-    """-> (due, why). Due for Shape: a block idle past block_idle_days (since the item's last own event) whose `needs`
+    """-> (due, why). Due for intake: a block idle past block_idle_days (since the item's last own event) whose `needs`
     window opened block_window_min times or more since; or a block with no end (block_end) idle past block_idle_days,
     whatever its needs, when the route of its system is open (endless_route_shut). Pure over (x, op, now, cfg, system)."""
     if not getattr(x, "blocked", None):
@@ -1959,7 +1934,7 @@ def block_age(x, op, now, cfg, system=None):
 
 # ---- the no-home step: old tickets with no test and no home (the Conductor, 2026-11-26, question 1 of
 # design/specs/2026-11-26-testless-tickets/conductor_decisions.md). The applied full tick writes the rule homes
-# (list_home.rule_home), then names for Shape the oldest of the tickets that no rule places, no_home_shape_per_day in
+# (list_home.rule_home), then names for intake the oldest of the tickets that no rule places, no_home_shape_per_day in
 # any 24 h, from no_home_shape_from. Before this, nothing ended such a ticket: Shape takes an old ticket only when
 # someone names it, and onboarding never starts an item: or cause: home (266 tickets, measured 2026-11-26).
 
@@ -2045,7 +2020,7 @@ def old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods):
     return {"homes": homes, "cands": cands}
 
 
-NO_HOME_WHY = ("pipeline act (list_dispatch tick): an old ticket with no test that no rule gives a home, named for Shape "
+NO_HOME_WHY = ("pipeline act (list_dispatch tick): an old ticket with no test that no rule gives a home, named for intake "
                "(the Conductor's decision of 2026-11-26, design/specs/2026-11-26-testless-tickets/conductor_decisions.md "
                "question 1)")
 
@@ -2187,7 +2162,7 @@ def onboard_facts(open_, now, cfg, systems, ordered, w, mw_mods, mw_cause, bundl
         if pk is not None:
             return pk.why
         mod = mod_of(i, x.title, mods)
-        o, cnl = _off(i, mod, work_of(x, lambda: mw_of(i)))
+        o, cnl = _off(i, mod, work_of(x, lambda: mw_of(i), intake=True))
         if o or cnl:
             return o or cnl
         h = _held(mod)
@@ -2212,7 +2187,7 @@ def listed(effect, acc, shape_due, route, lane_cause, walk_wait, take=False):
 
 def runs_check(d, paused, cnl):
     """-> True when gather reads the gate facts of ticket facts `d` and runs its check: a row that may launch (a check,
-    due for Shape, or a judge route, whose launch passes every gate too, the owner's hold and the chain depth included).
+    due for intake, or a judge route, whose launch passes every gate too, the owner's hold and the chain depth included).
     No check runs where the lane may not act, with one exception: a review ticket that only his code review pause
     switches off, which the Codex lane reads under the pause (codex_lane.review_pause; item
     RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS: on 2026-12-01 23 such tickets read no verdict and the
@@ -2305,7 +2280,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
              "shape_size": sf["size"], "shape_at": sf["shape_at"], "shape_unit": sf["shape_unit"],
              "raised": LM.raise_key(x) if x.raised is not None else None, "block_stale": stale,
              "live_promise": bool(getattr(x, "live", None) or getattr(x, "live_broken", None)),
-             # a Shape split is a naming: the run that wrote it read the old item against now (old-work filter)
+             # a recorded split qualifies a ticket for a second look when its wait passes
              "second_look": bool(sf["named"] or sf["shape_at"] or (sf["filed"] and cfg.get("shape_from")
                                                  and sf["filed"] >= LS._epoch(cfg["shape_from"])))})
         if ww:
@@ -2390,7 +2365,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
                                        facts=lambda x: SC.block_facts(w, x, now), lease=lambda x: LM.lease_status(x, now),
                                        off=lambda i: _off(i, mod_of(i, cands[i].title, mods), work_of(
                                            cands[i], lambda: {"mod": None, "unreadable": mw_cause} if mw_mods is None
-                                           else MW.reading(cands[i], mw_mods, LM.ITEMS))),
+                                           else MW.reading(cands[i], mw_mods, LM.ITEMS), intake=True)),
                                        held=lambda i: _held(mod_of(i, cands[i].title, mods)),
                                        refused=lambda i: ref.get(i) or (i in busy))
             except Exception as e:  # noqa: BLE001 - which systems a remote bundle holds is unknown: nothing launches
@@ -2408,7 +2383,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         d["mod"] = mod_of(iid, d.get("title"), mods)
         d["off"], cnl = _off(iid, d["mod"], {"home": d.get("home"), "live": d.get("live_promise"),
                                              "mod_work": d.get("mod_work"), "kind": d.get("kind"),
-                                             "title": d.get("title"), "effect": d.get("effect")})
+                                             "title": d.get("title"), "effect": d.get("effect"),
+                                             "intake": d.get("shape_due")})
         if cnl:
             d["off_unreadable"] = cnl
         if not runs_check(d, paused, cnl):
@@ -2469,13 +2445,14 @@ def account_gate(gate=None, drain=None, now=None):
 # ---- the acts -------------------------------------------------------------------------------------------------------
 
 def brief_text(iid, it, row):
-    if NMR.is_review(it) and not (row.get("close_fix") or row.get("repair_check")):
+    from list_shape import intake_text
+
+    if NMR.is_review(it) and not (row.get("intake") or row.get("close_fix") or row.get("repair_check")):
         return NMR.brief_text(iid, it)
     return """Work list item {item} (the Workshop Pipeline's Work stage, run {n} of at most 2).
 
 Title: {title}
-Its outcome check, which {now}:   {check}
-What the check printed: {out}
+{check_status}
 
 The check is the judge of "done". The item is done when the check holds on origin/main, and not before.
 {look}{stale}
@@ -2485,6 +2462,7 @@ Steps:
 1. Read it whole: the ITEM PACKET below holds its prose, its notes and what earlier runs left. Run
    python3 src/RimMandrake/rimflow/cli.py show {item}
    only for a part that the packet left out or could not read, or when this brief holds no packet.
+{intake}
 2. Do the work the item asks for. The need is what the item says, not only the check's text: a check that you can pass
    while the need stays unmet is wrong, and you say so in a note instead of passing it.
 3. Run the check in your clone until it reads holds:
@@ -2498,10 +2476,12 @@ Steps:
    - a dated wait (`cli.py wait {item} --until <YYYY-MM-DD> --reason "<who acts next and on what>"`) when the next act is
      someone else's (the owner's, the Conductor's, a date).
    Do not file a new item for your own next step.
-""".format(item=iid, n=row.get("run_n", 1), title=it.get("title") or "-", check=it.get("effect"),
-           now="holds now (its close was refused: see below)" if row.get("close_fix") else "fails now",
-               check_q=shlex.quote(it.get("effect") or ""),
-           out=_one(it.get("out"), 600) or "(nothing)",
+""".format(item=iid, n=row.get("run_n", 1), title=it.get("title") or "-",
+           check_status=("Its outcome check: %s\nWhat the check printed: %s" %
+                         (it["effect"], _one(it.get("out"), 600) or "(nothing)"))
+           if it.get("effect") else "Give the ticket its outcome check during intake.",
+           check_q=shlex.quote(it["effect"]) if it.get("effect") else "'<check recorded during intake>'",
+           intake=intake_text(iid),
            look=LOOK % _one(row["look"], 400) if row.get("look") else "",
            stale=STALE.replace("{item}", iid) % _one(row["stale_block"], 600) if row.get("stale_block") else "") + (
         GAME % {"game": row["game"], "item": iid} if row.get("game") else "") + (
@@ -2516,8 +2496,8 @@ def take_brief_text(iid, it, row):
     check = ("Its outcome check, which fails now:   %s\nWhat the check printed: %s\nThe check is the judge of \"done\". "
              "Run it in your clone with: python3 src/RimMandrake/rimflow/list_effect.py check %s"
              % (eff, _one(it.get("out"), 600) or "(nothing)", shlex.quote(eff))) if eff else (
-        "The item has no outcome check. If you do its work, give it one first (`cli.py shape %s --parts ...`, the Shape "
-        "rules of src/RimMandrake/rimflow/roles/list_shape.md), so that a program can say it is done." % iid)
+        "The item has no outcome check. If you do its work, give it one first (`cli.py shape %s --parts ...`, the intake "
+        "steps in src/RimMandrake/rimflow/roles/list_shape.md), so that a program can say it is done." % iid)
     return TAKE.format(item=iid, n=row.get("run_n", 1), title=it.get("title") or "-", check=check,
                        reason=_one(row.get("take") or it.get("wait_reason"), 800)) + _reader(it)
 
@@ -2528,7 +2508,7 @@ def chain_take_brief_text(iid, it, row):
     eff = it.get("effect")
     check = ("Its outcome check, which fails now:   %s\nWhat the check printed: %s"
              % (eff, _one(it.get("out"), 600) or "(nothing)")) if eff else (
-        "The item has no outcome check. A Work run after your clear gives it one (Shape).")
+        "The item has no outcome check. A Work run after your clear records one in its first step.")
     return CHAIN_TAKE.format(item=iid, title=it.get("title") or "-", check=check, depth=it.get("depth"),
                              cause=it.get("caused_by") or "(not read)") + _reader(it)
 
@@ -2974,15 +2954,12 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
                 s["adopt_refused"] = {"fp": [row["accept"], it.get("events")], "why": _one(said, 600), "at": now}
                 row.update(decision="adopt_refused", why=_one(said, 300))
             continue
-        if iid not in launches or row["decision"] not in ("launch", "shape", "judge"):
+        if iid not in launches or row["decision"] not in ("launch", "judge"):
             continue        # a second row under a launched id (a hold row) is never a launch: it has no model
         if row.get("bundle"):       # work_bundle.py: one run for every ready member of the system
             launch_bundle_row(cfg, st, row, items, now, do_launch, remote=fx.get("remote"), rows=rows)
             continue
-        if row.get("kind") == "shape":
-            import list_shape as LS
-            brief = LS.brief_text(iid, it, row)
-        elif row.get("kind") == "lane_cause":
+        if row.get("kind") == "lane_cause":
             brief = lane_cause_brief_text(iid, it, row)
         elif row.get("kind") == "take":
             brief = take_brief_text(iid, it, row)
@@ -3028,16 +3005,16 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
     model = row["model"] if len(b["members"]) == 1 and not b.get("host") else "opus"
     cap = row["cap"] if model == row["model"] else cfg.get("opus_cap_usd", _shipped().get("opus_cap_usd"))
     mod = run_mod(items.get(b["members"][0]))
-    why = ("the onboarding run of the old tickets of %s, with its ready tickets (list_dispatch tick, %s)" if b.get("onboard")
-           else "the Workshop Pipeline's ready tickets of %s (list_dispatch tick, %s)") % (b["system"], UNIT)
+    why = "the Workshop Pipeline's ready tickets of %s (list_dispatch tick, %s)" % (b["system"], UNIT)
+    intake = any(not items.get(i, {}).get("effect") for i in b["members"])
     if b.get("host"):
         rc, rec = WB.launch_remote(b["host"], b["system"], b["members"], why, "workshop", now=now,
-                                   launched_by=UNIT, onboard=bool(b.get("onboard")), **({"runner": remote} if remote else {}))
+                                   launched_by=UNIT, onboard=intake, **({"runner": remote} if remote else {}))
     else:
         def launcher(rec, text):
             return do_launch(rec["lead"], model, cap, text, cfg.get("seat", "BENCH"), mod, env={WB.ENV: rec["id"]})
         rc, rec = WB.launch_bundle(b["system"], b["members"], items, why, "workshop", now=now, launcher=launcher,
-                                   launched_by=UNIT, onboard=bool(b.get("onboard")))
+                                   launched_by=UNIT, onboard=intake)
     sti = st.setdefault("items", {})
     if rc == 2:
         row.update(decision="bundle_live", why=str(rec))
@@ -3114,7 +3091,7 @@ def tick(cfg, apply, fx=None, now=None, only=None):
         except Exception as e:  # noqa: BLE001 - the no-home step never stops the lane's own rows; the reading says it
             old = {"could_not_look": "could not look: the no-home step raised %s: %s" % (type(e).__name__, _one(e, 300))}
         rows += [{"item": i, "decision": "not_found",
-                  "why": "not an open item with an outcome check, an acceptance script, a route, or due for Shape"}
+                  "why": "not an open item with an outcome check, an acceptance script, a route, or due for intake"}
                  for i in gone]
         if apply:
             execute(cfg, st, rows, launches, facts, now, fx)
@@ -3131,7 +3108,7 @@ def tick(cfg, apply, fx=None, now=None, only=None):
         else:
             for r in rows:
                 r["decision"] = {"launch": "would_launch", "close": "would_close", "adopt": "would_adopt",
-                                 "shape": "would_shape", "judge": "would_judge"}.get(
+                                 "judge": "would_judge"}.get(
                     r["decision"], r["decision"])
                 r.pop("need", None)
         counts = {}
@@ -3180,7 +3157,6 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                            if r.get("decision") == "launched"],
               "items": {r["item"]: dict({k: r.get(k) for k in ("decision", "why", "model", "unit", "need", "hold_until")
                                          + (("onboard",) if r.get("onboard") else ())
-                                         + (("shape_only",) if r.get("shape_only") else ())
                                          + (("host_no",) if "host_no" in r else ())},
                                         stage=row_stage((facts.get("items") or {}).get(r["item"]), r, now),
                                         since=ks[r["item"]][1], **_mod_fields((facts.get("items") or {}).get(r["item"]), r))

@@ -1,16 +1,10 @@
-# Workshop Pipeline: the onboarding run of one home's old tickets
+# Maturation Pipeline: old tickets within the mod's work bundle
 
-`list_dispatch.py` launches this brief on one home (one part of the pipeline, one machine) that holds old tickets: open
-tickets with no outcome check, no routed part and no shaped split. For a mod, the one bundle of that mod's road back in
-the Maturation Pipeline (the holder run of `maturation_dispatch.road_back_holder`) sends its old tickets through the
-same steps. `work_bundle.onboard_brief` fills the text below the marker. Page:
-`design/specs/2026-11-24-work-bundles/boundary.md` §Onboarding old tickets by home. The owner, 2026-11-25: "MANY of the
-tickets from before a certain date will not include a custom check already prepared. Propose the right way to onboard
-those tickets and process them into appropriate work bundles, if we have to write tests then so be it, and start work
-on them. We HAVE to have a route like this."
+The mod's road-back holder sends its old tickets through these steps. Existing Workshop runs can still use the
+onboarding brief they started with. New Workshop runs use the intake steps in `roles/list_shape.md`.
 
 <!-- BRIEF -->
-This brief is the role {role}. You are the worker of onboarding run {bid}: all the old tickets of one home, {system}, in one run. Most of them were
+This brief is the role {role}. You work the old tickets of {system} in bundle {bid}. Most of them were
 filed before the Shape stage went live, so they have no outcome check. Many are done already, dead, or not worth the
 touch. You sort them first, then you write the checks of the ones that stay, then you fix them.
 

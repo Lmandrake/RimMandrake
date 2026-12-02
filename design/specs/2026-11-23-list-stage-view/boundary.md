@@ -15,7 +15,7 @@ disagree.
 
 - **an-item-as-plain-facts.** `stage_of(item, now)` takes a dict: `state` (the ledger state), `effect` (the outcome
   check or None), `verdict` (`holds`, `fails`, `unmeasured`, or None when the check has not been run since the last
-  run ended), `route` (None or `{who, ask, resumes}`; from the Shape stage's parts, plan step 4), `waits` (None or
+  run ended), `route` (None or `{who, ask, resumes}`; from the recorded split, plan step 4), `waits` (None or
   `{on, resumes, until}`), `run` (None, `live_shape`, `live_work` or `ended`), `stopped` (bool), `promise` (None,
   `kept` or `dead`), and optional `note` (the lane's words) and `age_h`.
 - **the-ledger-item-the-runs-and-the-lane-row.** `facts(...)` builds that dict from one ledger item (model.Item or a
@@ -30,7 +30,7 @@ disagree.
 - **a-route-said-only-in-prose.** An item is routed only by the Shape stage's parts (`list_shape.first_route` over its
   `shape` event), by `owner_queue.is_his`, or by a note that says `READY TO SHOW`, `keeper save` or `pick image`. A
   route said only in a note is not seen.
-- **a-run-on-an-item-with-no-check.** The page reads any live run on an item with no check as a live Shape run, also
+- **a-run-on-an-item-with-no-check.** The page reads any live run on an item with no check as a live Work run, also
   one the Conductor launched by hand.
 
 ## PROMISES
@@ -70,7 +70,7 @@ disagree.
   `maturation_now` hands `stage_of` to `maturation_nonmod.section`, which places every open non-mod item by
   `stage_of(facts(...))`.
 - **each-stage-says-program-or-by-hand.** `MOVED_BY` names, for each stage, who moves an item on: `program` or
-  `by hand`, with how. The page prints it on each stage row. Shape reads `program` (the lane launches a Shape run on an
+  `by hand`, with how. The page prints it on each stage row. Shape reads `program` (the lane starts Work with intake on an
   item due for Shape, plan step 4); an older item enters only when someone names it, and the row says so.
 - **each-limit-names-its-danger.** `LANE_STALE_S` is written beside its danger.
 

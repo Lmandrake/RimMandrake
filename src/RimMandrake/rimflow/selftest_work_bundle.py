@@ -1312,8 +1312,8 @@ def t_old_tickets_are_onboarded_by_home():
         "lane: one onboarding run per home of an on class, the home with the most old tickets first (%s)"
         % [(r.get("bundle") or {}).get("system") for r in leads])
     b = leads[0]["bundle"] if leads else {}
-    chk(lambda: sorted(b.get("members") or []) == ["B1", "B2", "B3", "B4"] and b.get("onboard") is True
-        and leads[0]["decision"] == "launch" and leads[0]["item"] in launches and leads[0].get("kind") == "onboard",
+    chk(lambda: sorted(b.get("members") or []) == ["B1", "B2", "B3", "B4"]
+        and leads[0]["decision"] == "launch" and leads[0]["item"] in launches and leads[0].get("kind") == "work",
         "lane: the bridge home's onboarding run has the 4 ready old tickets as members, with no hand (%s)" % leads[:1])
     chk(lambda: leads[0]["model"] == "opus" and leads[0].get("cap"), "lane: an onboarding run is Opus, with the lane's cap")
     # SteveDesktop first: with a host that has room, the run goes there
@@ -1498,37 +1498,27 @@ def t_a_home_lead_takes_its_old_tickets():
     W = WB()
     import list_dispatch as LD
     ob = onboard_facts_of(W, onboard_world())
-    # a lead of the bridge home from group() (a ticket with a check), and a named Shape row of the same home
-    rows = [{"item": "BC", "decision": "launch", "model": "sonnet", "cap": 50, "run_n": 1,
-             "bundle": {"system": "pipeline:bridge", "members": ["BC"]}},
-            {"item": "B2", "decision": "shape", "kind": "shape", "model": "opus", "cap": 120, "run_n": 1},
-            {"item": "SG", "decision": "shape", "kind": "shape", "model": "opus", "cap": 120, "run_n": 1}]
+    rows = [{"item": "BC", "decision": "launch", "model": "sonnet", "cap": 50, "run_n": 1},
+            {"item": "B2", "decision": "launch", "kind": "work", "intake": True},
+            {"item": "SG", "decision": "launch", "kind": "work", "intake": True}]
     systems = {"BC": "pipeline:bridge", "B2": "pipeline:bridge", "SG": "game:flight"}
+    rows, launches = W.group(rows, ["BC", "B2", "SG"], systems, {})
     cfg = {"enabled": True, "max_live": 2, "onboard_classes": ON}
-    rows2, l2 = LD.onboard_step(cfg, rows, ["BC", "B2", "SG"], dict(ob, systems=systems), {}, lambda home=None: (None, "no room"))
-    by = {r["item"]: r for r in rows2}
-    chk(lambda: by["BC"]["bundle"]["members"][:1] == ["BC"] and sorted(by["BC"]["bundle"]["members"][1:]) == ["B1", "B2", "B3", "B4"]
-        and by["BC"]["bundle"].get("onboard") is True, "onboard_step: the home's lead takes its ready old tickets and is "
-                                                       "its onboarding run (%s)" % by["BC"].get("bundle"))
-    chk(lambda: by["B2"]["decision"] == "bundled" and "B2" not in l2,
-        "onboard_step: a named Shape row of that home is a member, not its own Shape run (%s)" % by["B2"])
-    chk(lambda: by["SG"]["decision"] == "shape" and "SG" in l2,
-        "onboard_step: a Shape row of a home whose class is off is still its own Shape run")
-    # no lead: the first Shape row of the home leads the onboarding in the room it had
-    rows3 = [{"item": "B2", "decision": "shape", "kind": "shape", "model": "opus", "cap": 120, "run_n": 1,
-              "host": "SteveDesktop"}]
-    rows4, l4 = LD.onboard_step(cfg, rows3, ["B2"], dict(ob, systems={"B2": "pipeline:bridge"}), {},
-                                lambda home=None: (None, "no room"))
-    r = rows4[0]
-    chk(lambda: r.get("kind") == "onboard" and r["decision"] == "launch" and r["bundle"]["members"][0] == "B2"
-        and sorted(r["bundle"]["members"]) == ["B1", "B2", "B3", "B4"] and r["bundle"].get("host") == "SteveDesktop"
-        and l4 == ["B2"], "onboard_step: with no lead, the home's Shape row leads its onboarding run in its room (%s)" % r)
+    rows, launches = LD.onboard_step(cfg, rows, launches, ob, {}, lambda home=None: (None, "no room"))
+    by = {r["item"]: r for r in rows}
+    chk(lambda: by["BC"]["bundle"]["members"][0] == "BC"
+        and sorted(by["BC"]["bundle"]["members"][1:]) == ["B1", "B2", "B3", "B4"],
+        "the home's Work bundle takes its ready old tickets once (%s)" % by["BC"].get("bundle"))
+    chk(lambda: by["B2"]["decision"] == "bundled" and "B2" not in launches,
+        "the named member shares its home's Work run")
+    chk(lambda: by["SG"]["decision"] == "launch" and "SG" in launches,
+        "the class setting holds the old-ticket pool and permits already named Work")
 
 
 def t_the_onboarding_brief_sorts_before_it_checks():
     W = WB()
     items = {"B1": old("B1", "pipeline:bridge", title="bridge reload eats a call"), "B2": old("B2", "pipeline:bridge")}
-    rec = W.new_record("pipeline:bridge", ["B1", "B2"], "why: the lane", "workshop", NOW, onboard=True)
+    rec = W.new_record("mod:Example", ["B1", "B2"], "why: the lane", "maturation", NOW, onboard=True)
     text = W.onboard_brief(rec, items, {})
     import fixer_rule as FR
     chk(lambda: rec.get("onboard") is True and "roles/list_onboard.md" in text and rec["id"] in text
@@ -1546,8 +1536,9 @@ def t_the_onboarding_brief_sorts_before_it_checks():
     calls = []
     rc, got = W.launch_bundle("pipeline:onboardbrief", ["B1", "B2"], items, "why", "workshop", now=NOW,
                               launcher=lambda r, t: (calls.append(t), (0, "DETACHED u", "u-onb"))[1], onboard=True)
-    chk(lambda: rc == 0 and got.get("onboard") is True and calls and "roles/list_onboard.md" in calls[0],
-        "launch_bundle: an onboarding launch writes its record with onboard and launches the onboarding brief")
+    chk(lambda: rc == 0 and not got.get("onboard") and calls and "current code" in calls[0]
+        and "roles/list_onboard.md" not in calls[0],
+        "launch_bundle: the Workshop brief takes old tickets into ordinary work")
     role = open(os.path.join(REPO, "src", "RimMandrake", "rimflow", "roles", "list_onboard.md"), encoding="utf-8").read()
     chk(lambda: all(x in role for x in ("done already", "dead or stale", "duplicate", "not worth the touch",
                                          "rimflow shape", "Acceptance test: none", "REFUSED BY BUNDLE")),
@@ -1602,7 +1593,7 @@ def t_an_onboarding_on_a_host_keeps_its_old_tickets():
     chk(lambda: "./pipe bundle B1 B2 --onboard --why" in cmd and rows[0]["decision"] == "launched",
         "execute: an onboarding run on a host launches `./pipe bundle <ids> --onboard` there (%s %s)" % (cmd, rows[0]))
     rec = W.store_read("WB-pipeline-onbhost-20261126-080000")
-    chk(lambda: rec and rec.get("onboard") is True, "launch_remote: the marker of a host onboarding run says onboard (%s)" % rec)
+    chk(lambda: rec and not rec.get("onboard"), "launch_remote: the marker records ordinary Workshop work (%s)" % rec)
     items = {"O1": old("O1", "pipeline:keep"), "O2": old("O2", "pipeline:keep")}
     common = dict(prose_of=lambda i: "", run_effect=lambda c, r: ("fails", ""), run_script_fn=lambda p, r: ("fails", ""),
                   sha="abc", refused=lambda i: None, held=lambda i: None, leased=lambda it: False, closer=lambda *a: (0, ""))
@@ -1613,9 +1604,9 @@ def t_an_onboarding_on_a_host_keeps_its_old_tickets():
     texts = []
     got2 = W.bundle_command("pipeline:keep2", ["O1", "O2"], items, "why", NOW, onboard=True,
                             launcher=lambda r, t: (texts.append(t), (0, "DETACHED", "u-keep2"))[1], **common)
-    chk(lambda: got2["rc"] == 0 and got2["ready"] == ["O1", "O2"] and got2["rec"].get("onboard") is True
-        and texts and "list_onboard.md" in texts[0],
-        "bundle_command --onboard: the old tickets stay in, the record says onboard, the brief is the onboarding brief")
+    chk(lambda: got2["rc"] == 0 and got2["ready"] == ["O1", "O2"] and not got2["rec"].get("onboard")
+        and texts and "current code" in texts[0] and "list_onboard.md" not in texts[0],
+        "bundle_command --onboard: the old tickets stay in and the ordinary worker filters them first")
     o = W.parse(["launch", "pipeline:keep", "--onboard", "--why", "x"])
     chk(lambda: o.onboard is True, "./pipe bundle takes --onboard")
 
@@ -1623,10 +1614,10 @@ def t_an_onboarding_on_a_host_keeps_its_old_tickets():
 def t_the_page_shows_each_onboarding_run():
     W = WB()
     live = W.new_record("pipeline:bridge", ["P1", "P2", "P3", "P4"], "why", "workshop", NOW, onboard=True)
-    live.update(state="live", units=[{"unit": "u-onb", "at": NOW, "kind": "launch"}],
+    live.update(onboard=True, state="live", units=[{"unit": "u-onb", "at": NOW, "kind": "launch"}],
                 outcomes={"P1": {"outcome": "already_fixed"}, "P2": {"outcome": "dropped"}, "P3": {"outcome": "routed"}})
     ended = W.new_record("pipeline:docs", ["Q1"], "why", "workshop", NOW, onboard=True)
-    ended.update(state="ended")
+    ended.update(onboard=True, state="ended")
     page = W.page_rows(NOW + 60, bundles={b["id"]: b for b in (live, ended)}, unit_live=lambda u: True)
     md = "\n".join(W.page_md(page))
     chk(lambda: "onboarding" in md.lower() and "bridge part of the pipeline" in md and "4 old tickets" in md
@@ -1636,7 +1627,7 @@ def t_the_page_shows_each_onboarding_run():
     # a machine: or a game: home (both are onboard classes) is named too, never "an unnamed system"
     for home, words in (("machine:SteveDesktop", "SteveDesktop"), ("game:research-tree", "research tree")):
         r = W.new_record(home, ["M1"], "why", "workshop", NOW, onboard=True)
-        r.update(state="live", units=[{"unit": "u-m", "at": NOW, "kind": "launch"}])
+        r.update(onboard=True, state="live", units=[{"unit": "u-m", "at": NOW, "kind": "launch"}])
         md2 = "\n".join(W.page_md(W.page_rows(NOW + 60, bundles={r["id"]: r}, unit_live=lambda u: True)))
         chk(lambda md2=md2, words=words: words in md2 and "unnamed system" not in md2,
             "page: an onboarding run of %s names its home (%s)" % (home, md2))

@@ -916,6 +916,11 @@ The rule:
   ticket from before a ruling that changed what it asks needs both, and a judgment against that ruling.
 - **What fails the filter.** A stale or wrong polish line is deleted, not done. A stale or wrong ticket is dropped with
   its reason (`ALREADY FIXED` with the commit, or `not worth the touch: <why>`). The process does not do the work.
+- **Workshop ticket intake.** The run that works a ticket reads it against current code before changing anything.
+  It records any missing split with `rimflow shape` and works the parts it can in that run. A routed part keeps its
+  ask and resumption condition. Old tickets admitted by home enter the same kind of Work Bundle. A program can
+  drop or close old work only with proof that the target is gone or its outcome check holds on main. The working
+  run judges all other evidence. The game-work pause holds an unshaped ticket whose home is still unknown.
 - **How it fits.** The class step of a Work Bundle (`src/RimMandrake/rimflow/roles/builder.md`, "The work", step 1)
   is the filter for its tickets. The polish rule (§Touching code has a cost) is the filter for its polish lines. Test
   1 of §Touching code has a cost is still asked after the filter: work that is still true can still fail test 1.

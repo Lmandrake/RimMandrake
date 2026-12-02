@@ -129,7 +129,7 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   end: no kind (or `other`), `item` or `judge` with no open predecessor, `time` with no date, `external` with no reason,
   `live` with no window. A block with no end, idle `block_idle_days` since the item's last own event, is stale whatever
   its `needs` (this rule decides before the window rule of the promise above: a block with no end and `needs`
-  `game-up` whose window opened is read by this rule alone), and the Shape run's why asks it to drop a stale or wrong ticket first, then type the block (`rimflow
+  `game-up` whose window opened is read by this rule alone), and the Work run's why asks it to drop a stale or wrong ticket first, then type the block (`rimflow
   block --kind`) or lift it. Its route must be open: a `mod:` ticket is its mod's (the next promise of the work bundles
   page), a ticket whose home class is off in `onboard_classes` waits for its class, and a ticket with no home waits for
   `no_home_shape_from`. Decision: the Conductor, 2026-11-26 (`design/specs/2026-11-26-testless-tickets/conductor_decisions.md`,
@@ -169,7 +169,7 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   launches only while the larger of the 1 and 5 minute load averages, plus `load_per_run` for each run that the same
   tick starts on Archmagi and each recent lane launch, is under `load_line` (a ticket that joins a bundle starts no run,
   and a run placed on a host loads that host: neither counts; `acceptance/same_tick_launch_count_accept.py`); a load that cannot be read is no spare room. Mod and nightly-test runs do not count. An item whose chain of causes (its `caused_by` ancestors) already holds `max_chain_depth` lane runs reads
-  `chain_stop`. Live runs on items that carry no check do not fill the lane's slots, except Shape runs on items due for
+  `chain_stop`. Live runs on items that carry no check do not fill the lane's slots, except Work runs on items due for
   Shape, which do.
 - **a-ticket-of-an-archmagi-only-home-runs-on-archmagi.** A ticket whose home (`list_home`) `archmagi_only_homes` in
   `list_dispatch.json` names takes Archmagi's room, though a host has room: its tools are on Archmagi only. Measured
@@ -405,8 +405,7 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   held. Measured 2026-11-27: the hand-named fresh read RIMMANDRAKE_READ_RERUN_IN_CHECKS_TREE_FIX_FRESH_ONCE matched no
   pattern and ran on SteveDesktop during the pause.
 - **the-game-work-pause-holds-every-route-of-game-work.** While `game_work_pause.on` is true in `list_dispatch.json`,
-  the lane starts no run for a ticket of game work: no Shape run, no Work launch, no work bundle (a ready row or a
-  ticket that joins one), no onboarding run, no Codex lane run, and no Shape name of an old ticket with no home. The
+  the lane starts no run for a ticket of game work: no Work launch, bundle lead or member, Codex lane run, or intake name of an old ticket with no home. The
   one reading is `game_work` (pure) through `_off`, which every route reads. A ticket is game work when its home is
   `game:<anything>`, or when `mod_work` reads it as one mod's work or it names a mod's files (`names`) and that mod is
   not in `advancing_mods`. Its row reads `off`, "game work is paused", with the reason, why it is game work and the
@@ -420,14 +419,9 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   item (`OPS_*`), a live promise item (it holds a `--live` promise, or its promise broke), and a ticket of an advancing
   mod are never game work: they launch as before with the pause on, and the pause's own setting is not read for them,
   so even a setting that cannot be read holds no pipeline repair.
-- **a-homeless-ticket-only-shapes-while-game-work-is-paused.** While `game_work_pause.on` is true (or the setting could
-  not be read), the Shape row of a ticket with no home (or `unplaced`) carries `shape_only` (`shape_only`, pure), in the
-  reading too, and its brief (`list_shape.brief_text`) holds the paused part: the run gives the home first and, when
-  the work is game work, only shapes. A ticket with a home, and every row with the pause off, is as before. Once that
-  run wrote a `game:` home and a split with a check, the ticket's row reads `off`, "game work is paused", and no Work
-  run starts: the lane reads the home that the Shape run wrote before any Work run. Why: on 2026-11-29 a homeless
-  ticket read "it names no mod's files", went to Shape, and its Shape run judged it small and built game work in the
-  pause (RIMMANDRAKE_HOLD_HOMELESS_GAME_TICKET_SHAPE_RUN_BUILT_DURING_PAUSE).
+- **a-homeless-ticket-waits-during-the-game-work-pause.** A due unshaped ticket whose missing or unplaced home
+  leaves game work possible waits while the pause is on or unreadable. The row says what holds it and that a
+  known home or release of the pause lets it progress. A pipeline home can still enter Work. A game home waits.
 - **the-game-pause-command-sets-one-line-and-counts-the-held.** `list_dispatch.py pause game on|off|status [--why ...]`
   sets the one `game_work_pause` line of `list_dispatch.json` and leaves every other line byte for byte;
   `pause on|off|show` keeps its present words for the code review pause. `status` prints the pause, its reason, its

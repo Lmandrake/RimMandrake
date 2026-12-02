@@ -86,8 +86,8 @@ WORK_GROUPS = (
     ("owner", "routed to the owner", "a part waits for his act, his look or his answer"),
     ("conductor", "routed to the Conductor", "a part waits for the Conductor's ruling"),
     ("waiting", "waiting for a date, a run or another ticket", "a wait, a block or a live bundle that has not ended"),
-    ("shape", "no outcome check yet (Shape)",
-     "a Shape run gives it a check: one filed in the last 24 h first gets its filer's day; an older one waits to be named"),
+    ("shape", "needs ticket intake",
+     "the work run records a missing check or a route when the item is eligible"),
     ("trouble", "stopped, needs a hand", "its run stopped, its check could not look, or a launch failed"),
     ("unmeasured", "could not look", "the tick's decision is one this page does not know, or the tick does not list it"),
 )
@@ -943,8 +943,8 @@ def section(s, now, spend=None, stage=None):
                      "; ".join(named(i, title(i)) for i in live[:3]) + (" and %d more" % (len(live) - 3) if len(live) > 3 else ""), gw))
     sh = by_stage.get("shape", [])
     due = [i for i in sh if i in lane_rows]
-    nx.append("Shape: %d item%s %s no outcome check and no route; the tick lists %d of them (due for a Shape run, "
-              "list_shape.due); the rest wait until someone names them (`rimflow shape <ID> --enter`)%s."
+    nx.append("Needs intake: %d item%s %s no outcome check and no route; the tick lists %d. "
+              "The work run records the split for eligible tickets%s."
               % (len(sh), "" if len(sh) == 1 else "s", "has" if len(sh) == 1 else "have", len(due),
                  ("; the oldest is " + oldest(sh)) if sh else ""))
     out["next"] = nx
@@ -1103,7 +1103,7 @@ def blocks(sec):
     out.append(("", head + looked))
     out.append(("Why the %s open tickets have not started (one group each; the tick's decision first, else the stage)"
                 % sec["open_total"], group_lines(sec, sec.get("group_titles"))))
-    st = ["**%s** · %s · **%d**%s. %s." % (x["stage"].capitalize(), x["who"], x["count"],
+    st = ["**%s** · %s · **%d**%s. %s." % (("Needs intake" if x["stage"] == "shape" else x["stage"].capitalize()), x["who"], x["count"],
                                          (" · oldest: %s" % x["oldest"]) if x["oldest"] else "", x["how"])
           for x in sec["stages"]]
     pr = sec["promises"]
@@ -1144,7 +1144,7 @@ def blocks(sec):
     a = sec["asked"]
     out.append(("Questions for the Conductor (%d)" % len(a),
                 _capped(a, lambda x: "%s, %s: %s" % (x["what"], x["age"], x["words"]))
-                or ["none (looked: the routes of the Shape stage)"]))
+                or ["none (looked: the routes recorded in ticket splits)"]))
     r = sec["ready"]
     out.append(("Ready for his review (%d)" % len(r),
                 _capped(r, lambda x: ("%s, %s: \"%s\" Where: %s" % (x["what"], x["when"], x["note"], x["where"])) if x["where"]
@@ -1191,7 +1191,7 @@ BG, CARD, EDGE, TEXT, DIM, FAINT = "#171310", "#211b16", "#4a3d2e", "#efe7d9", "
 ACCENT, OLIVE, GOLD, RUST, INK = "#e0803a", "#8aa24a", "#e6c34e", "#d8694a", "#14100c"
 FONT = "'Segoe UI',Helvetica,Arial,sans-serif"
 PW = 1040
-LINE = (("shape", "Shape", "needs a check"), ("waiting", "Waiting", "on a named event"), ("ready", "Ready", "its check fails"),
+LINE = (("shape", "Needs intake", "needs a check or route"), ("waiting", "Waiting", "on a named event"), ("ready", "Ready", "its check fails"),
         ("work", "Work", "a run is on it"), ("verify", "Verify", "check runs next"))
 SIDE = (("trouble", "Trouble", "needs a hand"), ("review", "His review", "ready for him"),
         ("conflict", "Conflict", "facts disagree"), ("unmeasured", "Unread", "check not readable"))
@@ -1309,7 +1309,7 @@ def picture(sec):
                 bx += w
     y += 26
     due = sec.get("shape_due")
-    P.append(_t(14, y, "Shape holds the old backlog: %s of its %d are due for a run; the rest wait until someone names them."
+    P.append(_t(14, y, "The tick lists %s of %d tickets that need intake."
                 % (due, cnt.get("shape", 0)), 11, DIM))
     y += 14
 
@@ -1389,9 +1389,6 @@ def picture(sec):
         if len(d) > TOP:
             P.append(_t(14, y + 6, "and %d more" % (len(d) - TOP), 11, DIM))
             y += 16
-        if any(r["stage"] == "shape" for r in d):
-            P.append(_t(14, y + 4, "A run on a ticket with no outcome check counts at Shape until the ticket has one.", 10.5, FAINT))
-            y += 14
     # two columns: closed, and stuck
     y += 6
     rule(y)

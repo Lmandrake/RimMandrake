@@ -73,8 +73,12 @@ names. Other kinds of work: `skills/BY_WORK.md`.
    - ALREADY FIXED: its acceptance test is green on the current build, or a commit that fixed it is named;
    - NOT WORTH THE TOUCH: it fails test 1 of §Touching code has a cost;
    - REFUSED: see "A refusal has a reason", below.
-   Close ALREADY FIXED and NOT WORTH THE TOUCH tickets now, each with its proof. An old ticket gets this class only
+   Close ALREADY FIXED tickets with the fixing commit. Drop stale, wrong or NOT WORTH THE TOUCH tickets with a reason.
+   An old ticket gets this class only
    after you read it against the code of now (`standing_rulings.md` §Old work is filtered before any process takes it).
+   For Workshop work, follow the intake steps in `src/RimMandrake/rimflow/roles/list_shape.md`. For each retained
+   ticket without a check or split, record its checks or routes with `rimflow shape` before the fix. Work any
+   independent parts in this run.
    Group REAL tickets that have one cause or the same files. Put investigations first, so that what one teaches is
    used by the next. A fault in your unit that has no ticket is yours: fix it in this run (test 1 first), and name it
    in your report.

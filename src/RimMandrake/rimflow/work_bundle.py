@@ -506,13 +506,13 @@ def bundle_id(system, now):
 
 
 def new_record(system, members, why, pipeline, now, launched_by=None, onboard=False):
-    """onboard: an onboarding run of the home's old tickets (part 8): its brief is roles/list_onboard.md."""
+    """Make a work record. Maturation onboarding retains its existing flag and brief."""
     bid = bundle_id(system, now)
     rec = {"schema": 1, "id": bid, "system": system, "pipeline": pipeline, "members": list(members),
            "lead": members[0], "why": why, "at": now, "launched_by": launched_by or os.environ.get("RM_ROLE_UNIT") or "hand",
            "state": "launching", "step": "launched", "state_file": "%s/%s.md" % (STATE_FILES, bid), "units": [],
            "restarts": 0, "outcomes": {}}
-    if onboard:
+    if onboard and pipeline != "workshop":
         rec["onboard"] = True
     return rec
 
@@ -607,6 +607,11 @@ def brief(rec, items, tests, root=REPO):
         t = tests.get(i)
         rows.append("- `%s` %s\n  test: %s" % (i, _one(_g(items.get(i), "title"), 160),
                                               t or "no test (step 1: class it; write its test if it is real)"))
+    intake = ""
+    if rec.get("pipeline") == "workshop":
+        from list_shape import intake_text
+
+        intake = "\n" + intake_text() + "\n"
     return """You are the worker of work bundle {bid}: all the ready tickets of one system, {system}, in one run.
 
 Read your role first and follow it step by step: {role}, in the setting {setting}
@@ -620,10 +625,10 @@ The members ({n}), each with its own test and its own close:
 {rows}
 
 Why this bundle: {why}
-{reads}{reviews}
+{intake}{reads}{reviews}
 {polish}""".format(bid=rec["id"], system=rec["system"], role=ROLE, setting=SETTING, sf=rec["state_file"], lead=rec["lead"],
                     n=len(rec["members"]), rows="\n".join(rows), why=rec["why"], polish=polish_text(rec["system"], root),
-                    reads=read_fold_text(rec["members"], items), reviews=review_fold_text(rec["members"], items))
+                    intake=intake, reads=read_fold_text(rec["members"], items), reviews=review_fold_text(rec["members"], items))
 
 
 def tests_text(ids, items, prose_of):
@@ -711,8 +716,8 @@ def launch_bundle(system, members, items, why, pipeline, now=None, launcher=None
                   onboard=False):
     """One bundle for `system`: refused (2, why) while another bundle of it is live; else the record is written, then
     the run starts. A member that a live detached run of its own item holds is left out (run_holds, record `left_out`);
-    when every member is held, nothing launches (2, why). -> (0, record) | (1, record with launch_failed) | (2, why). onboard: an onboarding run (part 8),
-    launched with the onboarding brief."""
+    when every member is held, nothing launches (2, why). -> (0, record) | (1, record with launch_failed) | (2, why). For Workshop work, onboard allows testless members to enter intake.
+    Maturation may use its existing onboarding brief."""
     now = time.time() if now is None else now
     if not members:
         return 2, "%s has no ready member" % system
@@ -734,7 +739,8 @@ def launch_bundle(system, members, items, why, pipeline, now=None, launcher=None
     finally:
         lk.close()
     try:        # the brief is made inside: a raise there leaves no `launching` record either
-        text = (onboard_brief if onboard else brief)(rec, items, tests or {i: _g(items.get(i), "effect") for i in members})
+        worker_brief = onboard_brief if onboard and pipeline != "workshop" else brief
+        text = worker_brief(rec, items, tests or {i: _g(items.get(i), "effect") for i in members})
         rc, out, unit = (launcher or (lambda r, b: launch_run(r, b)))(rec, text)
     except BaseException as e:      # a raise leaves no `launching` record: that state is live and blocks the system
         holder_launched(rec["id"], None, now, "the launch raised %s: %s" % (type(e).__name__, e))
@@ -1216,9 +1222,8 @@ def mod_gate(mod):
 def bundle_command(system, ids, items, why, now, prose_of, run_effect, run_script_fn, sha, refused, held, leased,
                    launcher, closer=None, dry=False, pipeline="workshop", onboard=False):
     """The batch command's steps over its inputs: the sort (green members close as already fixed at `sha`), then ONE
-    bundle of the ready rest. -> {rows, closed, ready, out, rc: 0 | 1 | 2 | 3 (no ready member), rec}. onboard: an
-    onboarding run (part 8): the age filter does not leave an old ticket out, because the run's own step A (the reality
-    sort) and step B (its check seen red today) are that filter."""
+    bundle of the ready rest. -> {rows, closed, ready, out, rc: 0 | 1 | 2 | 3 (no ready member), rec}. When onboard is set, the worker applies the age filter
+    during intake and sees a retained old ticket's check fail before fixing it."""
     rows = sort_apply(sort(ids, items, prose_of, run_effect, run_script_fn), sha, closer=closer or close_member, dry=dry)
     closed = [r["id"] for r in rows if r.get("closed")]
     rest = [i for i in ids if i not in closed]
@@ -2269,7 +2274,7 @@ def onboard_pick(homes, live, classes):
 
 
 def onboard_brief(rec, items, tests=None, root=REPO):
-    """The onboarding run's brief: roles/list_onboard.md below its marker, filled. No spend, cap or remainder."""
+    """Fill the onboarding brief used by Maturation and kept for historical runs."""
     import fixer_rule as FR
     with open(os.path.join(root, ONBOARD_ROLE), encoding="utf-8") as f:
         text = f.read().split("<!-- BRIEF -->", 1)[-1]
@@ -2506,7 +2511,7 @@ def parse(argv=None):
     s.add_argument("--dry", action="store_true", help="print what it would close; write nothing")
     s = sub.add_parser("launch", help="the hand launch (./pipe bundle): the sort, then one bundle of the ready rest")
     s.add_argument("target", nargs="+", help="a home, a mod or ticket ids of one system")
-    s.add_argument("--onboard", action="store_true", help="an onboarding run of old tickets (roles/list_onboard.md): "
+    s.add_argument("--onboard", action="store_true", help="include testless tickets for the worker to filter in its first step: "
                                                           "the age filter leaves no old ticket out")
     s.add_argument("--why", required=True)
     s = sub.add_parser("context", help="the worker's guard: its context against half of its window")

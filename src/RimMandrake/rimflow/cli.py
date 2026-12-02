@@ -2389,9 +2389,9 @@ def cmd_effect(args, seat):
 
 
 def cmd_shape(args, seat):
-    """`rimflow shape <ID> --parts '<json>' [--size small|large]` | `--enter` | `--leave`: the Shape stage's facts.
+    """`rimflow shape <ID> --parts '<json>' [--size small|large]` | `--enter` | `--leave`: the ticket split and its naming for intake.
     --parts writes the split, each part a check with its fooled_by line or a route, and the item's one outcome check
-    derived from them; an unshaped split writes nothing and names the repair. --enter names an item for a Shape run, --leave takes the naming
+    derived from them; an unshaped split writes nothing and names the repair. --enter names an item for Work intake, --leave takes the naming
     off (list_shape.py)."""
     import list_effect
     import list_shape
@@ -2406,26 +2406,26 @@ def cmd_shape(args, seat):
     ev = {"seat": seat, "event": "shape", "id": args.id}
     if args.leave:
         if not it.shape_named:
-            print("%s: not named for Shape. Nothing was written." % args.id)
+            print("%s: not named for intake. Nothing was written." % args.id)
             return 0
         ev["leave"] = True
         _emit(ev, w, quiet=True)
-        print("%s: its naming for Shape is taken off. It is due again only by its age or a new --enter." % args.id)
+        print("%s: its naming for intake is taken off. It is due again only by its age or a new --enter." % args.id)
         return 0
     if args.enter:
         f = list_shape.facts(it)
         checked = bool(f.get("effect")) and not list_shape.route_ok(f.get("route"))
         if not list_shape.needs_shape_run(f) and not checked:
-            print("%s: not named; it needs no Shape run (%s). Nothing was written."
+            print("%s: not named; it needs no intake (%s). Nothing was written."
                   % (args.id, list_shape.due(f, {}, 0)[1]))
             return 0
         ev["enter"] = True
         _emit(ev, w, quiet=True)
         if checked:     # the lane's `reshape` advice: an old item with a check gets one Work run when its wait passes
-            print("%s: named for its second look: it carries an outcome check, so no Shape run starts; when its dated "
+            print("%s: named for its second look: it carries an outcome check; when its dated "
                   "wait has passed and the check still fails, the Workshop Pipeline gives it one Work run." % args.id)
             return 0
-        print("%s: named for Shape. the Workshop Pipeline (list_dispatch.py) launches its Shape run through its gates." % args.id)
+        print("%s: named for intake. Its Workshop work run records the shape." % args.id)
         return 0
     parts, why = list_shape.read_parts(args.parts)
     if why:
@@ -5498,17 +5498,17 @@ def build_parser():
                    help="the check holds now and did not fail at the item's filing: why it cannot be seen failing")
     s.add_argument("--clear", action="store_true", help="remove the item's outcome check")
 
-    s = add("shape", "the Shape stage: give an item with no check its parts (each a check with its fooled_by line, "
-            "or a route), or --enter to name it for a Shape run (list_shape.py)", cmd_shape)
+    s = add("shape", "record the ticket split (each a check with its fooled_by line, "
+            "or a route), or --enter to name it for Work intake (list_shape.py)", cmd_shape)
     s.add_argument("id")
     s.add_argument("--parts", help="a JSON list of parts, or @<path> to a file of one: [{\"name\", \"effect\": "
                                    "\"<check>\" or null, \"fooled_by\": \"what would pass this check and leave the need "
                                    "unmet\", \"route\": null or {\"who\": judge|owner|conductor|review, \"ask\", "
                                    "\"resumes\"}, \"holds_why\": optional}]")
     s.add_argument("--size", choices=("small", "large"), default="small",
-                   help="small (default): this run also does the work; large: the lane gives it its own Work runs")
-    s.add_argument("--enter", action="store_true", help="name the item for a Shape run (an old item enters only so)")
-    s.add_argument("--leave", action="store_true", help="take that naming off, so no Shape run starts because of it")
+                   help="size label kept on the ledger (default: small)")
+    s.add_argument("--enter", action="store_true", help="make the unshaped item due for Work")
+    s.add_argument("--leave", action="store_true", help="take that naming off")
 
     s = add("home", "the home, group and flag of a list ticket, kept on the ledger (list_home.py prints the list)", cmd_home)
     s.add_argument("id", nargs="?")

@@ -377,8 +377,10 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 
 ## Old work is filtered before any process takes it
 
-- Before any process takes an old ticket or an old polish line, something checks that the work is still true and not
-  harmful.
+- Before any process acts on an old ticket or polish line, it checks that the work is still true and safe to do.
+- In the Workshop Pipeline, the work run reads each ticket against current code first. It records the checks or
+  routes for an unshaped ticket with `rimflow shape`, then does the work in that run.
+- A program drops or closes old work only with proof that the target is gone or its outcome check holds on main.
 - The older the work, the more proof it needs. Read it against the code of now. Run its test on the current build.
 - Drop a stale or wrong ticket with its reason. Delete a stale or wrong polish line. Do not do the work.
 - The filter applies to every process: a Work Bundle, a fixer, a sweep, a judge and a hand.

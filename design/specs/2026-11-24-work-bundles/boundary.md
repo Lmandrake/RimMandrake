@@ -82,8 +82,8 @@ bundle began), `routed` and `rehomed` (see their promises). A member with none o
   that has no lane row (no check: `list_dispatch.join_candidates`; not leased, blocked, waiting, off, held, refused or
   in a live bundle); such a ticket never leads. A home with one ready ticket still gets its run. An `item:<ID>` ticket
   is a bundle of one. `group` bundles no Shape row; the onboarding step after it does (old-tickets-are-onboarded-by-home):
-  a Shape row of a home of an on class is a member of that home's onboarding run, and a Shape row of any other home is
-  its own Shape run. Test: `t_the_lane_bundles_a_home_not_a_ticket`.
+  a due unshaped row joins the same Work Bundle as a checked row from its home. Test:
+  `t_the_lane_bundles_a_home_not_a_ticket`.
 - **a-bundle-on-another-host-launches-there.** A lane lead row whose room is another host (`list_dispatch.host_room`)
   leads a bundle that runs ON that host: `ssh <door> 'cd ~/rm/bench && ./sync && ./pipe bundle <ids> --why ...'`
   (`work_bundle.launch_remote`), so the host's store holds its record and its restarts, and its sort reads a current
@@ -187,25 +187,26 @@ Why: on 2026-11-25 117 of 119 old pipeline and machine tickets had no name for S
 SteveDesktop sat idle; 21 of 28 bundle records held one member; the first 5 hand-named Shape runs each read the repo
 again for one ticket and changed no code. Words: an **old ticket** is an open ticket with no outcome check, no routed
 part and no shaped split (`list_shape.needs_shape_run`), of any age, that is not of kind `owed` (an owed ticket is its
-filer's own act). An **onboarding run** is a bundle record with `onboard` set; its brief is
-`src/RimMandrake/rimflow/roles/list_onboard.md` (the reality sort, then the checks, then the work). Code: part 8 of
+filer's own act). The Workshop bundles use ordinary Work with intake as their first step. Earlier records with
+`onboard` set still render as historical onboarding. Maturation's road-back role still uses
+`src/RimMandrake/rimflow/roles/list_onboard.md`. Code: part 8 of
 `work_bundle.py` (`is_old`, `onboard_class`, `onboard_homes`, `onboard_pick`, `onboard_brief`), `onboard_step` and the
 onboarding lines of `gather` in `list_dispatch.py`, `onboard_classes` in `list_dispatch.json`.
 
 - **old-tickets-are-onboarded-by-home.** The item's acceptance. In a lane tick with room on a host or on Archmagi, a
-  home of a class that `onboard_classes` puts `on`, with open old tickets and no live bundle, gets ONE onboarding run
+  home of a class that `onboard_classes` puts `on`, with open old tickets and no live bundle, gets one Work Bundle
   whose members are all its ready old tickets, launched by the program; no hand names a ticket. On the base commit
-  the lane decided none. A home whose lead or Shape row already holds room starts first (it takes no new room); then
+  the lane decided none. A home whose Work lead already holds room starts first (it takes no new room); then
   the home with the most open old tickets takes the next room. Which home holds a ticket that blocks a switched-on mod
   is not readable by program (a readiness list is one prose line of `./pipe why`), so that order is not built. Each home
   is one run: two homes are never in one run, and one home never gets two. Test: `t_old_tickets_are_onboarded_by_home`.
 - **an-archmagi-only-home-runs-on-archmagi.** A home that `archmagi_only_homes` in `list_dispatch.json` names (home ->
-  the tools only Archmagi has) takes Archmagi's room for its onboarding run, never a host's, though a host has room;
+  the tools only Archmagi has) takes Archmagi's room for its bundle, never a host's, though a host has room;
   every other home still goes to a host first. Measured 2026-11-26: the onboarding run of `game:art-canon` went to
   SteveDesktop, where the art queue, art_eval and its observed inventory are absent. Test:
   `t_an_archmagi_only_home_runs_on_archmagi`.
 - **an-onboarding-run-goes-where-its-members-can-be-worked.** A home with a member whose `needs` is not offline (a
-  deploy, the game, a harvest) takes Archmagi's room for its onboarding run, never a host's: a host gives offline work
+  deploy, the game, a harvest) takes Archmagi's room for its bundle, never a host's: a host gives offline work
   only. A host whose work switch reads pipeline work only refuses a `game:` home, whose tickets build or fix mods.
   Measured 2026-11-26: `WB-game-research-tree-20261126-210323` went to SteveDesktop, a switched host, though its one
   member needs the bridge. Test: `t_an_onboarding_run_goes_where_its_members_can_be_worked`.
@@ -220,27 +221,22 @@ onboarding lines of `gather` in `list_dispatch.py`, `onboard_classes` in `list_d
   `mod:` home. A ticket with no home of its own (`item:`, `cause:`) is never started. A home of a class that is off or
   has no setting starts nothing, and the reading says which setting holds it. The code path is the same for every class.
 - **one-onboarding-beside-no-live-bundle.** A home with a live bundle (here, on a host, or cited on the ledger) starts no
-  onboarding run, and the reading names that bundle.
+  new bundle, and the reading names that bundle.
 - **an-onboarding-that-could-not-look-starts-nothing.** When the old tickets, their homes or the bundle store could not be
-  read, no onboarding run starts and the reading says `could not look` with the cause (one blind row, counted by
+  read, no bundle for those tickets starts and the reading says `could not look` with the cause (one blind row, counted by
   `blind_hold`).
-- **a-home-lead-takes-its-old-tickets.** When the tick already has a bundle lead for a home of an on class (a ticket with
-  a check), that lead's bundle takes the home's ready old tickets and is the home's onboarding run. A Shape row of such a
-  home (a hand-named ticket) is a member and reads `bundled`; when no lead exists, the first Shape row of the home leads
-  the onboarding run in the room it already has. A Shape run that is live is not stopped.
-- **the-onboarding-brief-sorts-before-it-checks.** The brief of an onboarding run names its role file
-  `roles/list_onboard.md`, the bundle id and state file, each member with its title, step A (the reality sort, before
-  any check is written), step B (group, write each check red with its `fooled_by` line), step C (the work, by the role
-  `roles/builder.md`, setting Work Bundle), the two tests of `fixer_rule.py`, the polish rule, and the rule that old work
-  is filtered before any process takes it. It states no spend, cap or remainder.
+- **a-home-lead-takes-its-old-tickets.** A Work Bundle lead for an enabled home takes its eligible old members
+  into the same run. A due unshaped ticket can lead or join the bundle.
+- **the-onboarding-brief-sorts-before-it-checks.** Workshop uses the ordinary work brief. It carries the current-code
+  filter, the split command and the rules for checks and routes. The Maturation brief still uses steps A, B and C.
 - **a-routed-member-has-an-outcome.** A member that the run routes (`rimflow shape --parts` with a routed part, since the
   bundle began) reads the outcome `routed`; it is not open, so the bundle does not restart for it.
 - **a-rehomed-member-has-an-outcome.** A member whose home (`rimflow home`) moved to another system since the bundle
   began reads the outcome `rehomed`; it is not open, so no restart names it and the bundle can end without it. A re-home
   before the bundle began, or to the bundle's own system, changes nothing.
-- **an-onboarding-on-a-host-keeps-its-old-tickets.** An onboarding run whose room is a host launches there with
+- **an-onboarding-on-a-host-keeps-its-old-tickets.** A Work Bundle with testless tickets whose room is a host launches there with
   `./pipe bundle <ids> --onboard`. `--onboard` keeps an old ticket that the age filter (`age_refusal`) would leave out
-  UNVETTED: the run's own step A and step B are that filter, and no member is worked before its check is seen red
+  UNVETTED: the worker applies the filter during intake, and no member is worked before its check is seen red
   today. Without `--onboard` the age filter stands as before.
 - **the-page-shows-each-onboarding-run.** The page line of a live onboarding run says it onboards old tickets, its home,
   the count of its members and the count of each outcome so far; the count line counts the onboarding runs that ended.

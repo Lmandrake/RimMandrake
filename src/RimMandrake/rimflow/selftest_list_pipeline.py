@@ -84,7 +84,7 @@ def t_a_wait_and_a_route_name_what_resumes():
     import list_dispatch as LD
     assert LD.row_stage({"state": "ready", "effect": None, "route": {"who": "owner", "ask": "a", "resumes": "b"}},
                         {"decision": "routed", "why": "x"}, NOW) == "review"
-    assert LD.row_stage({"state": "ready", "effect": None}, {"decision": "launched", "why": "shape"}, NOW) == "shape"
+    assert LD.row_stage({"state": "ready", "effect": None}, {"decision": "launched", "why": "intake"}, NOW) == "work"
 
 
 def t_a_promise_rides_beside_the_stage():
