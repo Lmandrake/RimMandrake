@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import csv
 import glob
+import hashlib
 import json
 import re
 import shutil
@@ -181,8 +182,10 @@ def cmd_looks(a) -> int:
 
 # ---------------------------------------------------------------------------------------------------------- specs
 def base_spec(race: str) -> dict:
-    bd = data() / "base"
-    bd.mkdir(exist_ok=True)
+    # The base card contains absolute source paths into the clone that built it.
+    clone_key = hashlib.sha256(str(REPO.resolve()).encode()).hexdigest()[:16]
+    bd = data() / "base" / clone_key
+    bd.mkdir(parents=True, exist_ok=True)
     p = bd / f"{race}.spec.json"
     if not p.is_file():
         r = subprocess.run([sys.executable, "fauna_spec.py", "build", race, "--out", str(bd)], cwd=ART_EVAL,
@@ -355,7 +358,6 @@ def verdict_file(subj: str, candidate: str | None = None) -> str | None:
 
 
 def _sha(p) -> str:
-    import hashlib
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 

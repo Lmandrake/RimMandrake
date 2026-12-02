@@ -9,8 +9,12 @@ Graphic_Multi on the bodies that draw that texPath. Every edit must leave the XM
 from __future__ import annotations
 
 import sys
+import json
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import xart_drive as X  # noqa: E402
@@ -22,6 +26,28 @@ def check(cond, msg, detail=""):
     print(("PASS " if cond else "FAIL ") + msg + ("" if cond else f"  [{str(detail)[:300]}]"))
     if not cond:
         FAILS.append(msg)
+
+
+def check_base_spec_from_current_clone():
+    """A prior clone's cached card cannot supply the adult art for this clone."""
+    with tempfile.TemporaryDirectory() as td:
+        data = Path(td)
+        base = data / "base"
+        base.mkdir()
+        race = "RM_Foo"
+        cached = base / f"{race}.spec.json"
+        cached.write_text(json.dumps({"images": {"east": str(data / "retired_clone/adult.png")}}))
+        adult = data / "current_clone/adult.png"
+        fresh = {"images": {"east": str(adult)}}
+
+        def build(args, **kwargs):
+            out = Path(args[args.index("--out") + 1])
+            (out / cached.name).write_text(json.dumps(fresh))
+            return SimpleNamespace(stdout="", stderr="")
+
+        with patch.object(X, "REPO", adult.parent), patch.object(X, "data", lambda: data), \
+                patch.object(X.subprocess, "run", side_effect=build):
+            check(X.base_spec(race) == fresh, "spec: a previous clone never supplies the adult reference")
 
 
 DOC = """<?xml version="1.0" encoding="utf-8"?>
@@ -92,6 +118,7 @@ def bodies(d):
 
 
 def main() -> int:
+    check_base_spec_from_current_clone()
     v = X.wire_variant(DOC, "RM_Foo", "T/RM_FooVariant")
     k = kind(v, "RM_Foo")
     alts = [li.findtext("texPath") for li in k.find("alternateGraphics")]
@@ -139,7 +166,6 @@ def main() -> int:
     m = X.wire_multi(DOC, "RM_Bar", "Things/Pawn/Animal/RM_Bar/RM_Bar")
     check(bodies(kind(m, "RM_Bar"))[0].findtext("graphicClass") == "Graphic_Multi", "faces: the body turns Graphic_Multi")
     check(X.wire_multi(DOC, "RM_Bar", "Things/Other") == DOC, "faces: a body drawing another texPath is untouched")
-    import tempfile
     from PIL import Image
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
