@@ -74,7 +74,28 @@ def t_a_reader_that_misses_the_term_is_not_caught():
                                                                                    [(c, missed[c]) for c in false_caught]))
 
 
+def t_calibration_does_not_require_clarify_lint():
+    """Calibration exercises the model reader only and must not fail when clarify.py (program lint) is absent."""
+    real_lint = G.lint
+
+    def missing_lint():
+        raise G.CouldNotLook("clarify.py absent")
+
+    G.lint = missing_lint
+    try:
+        try:
+            rows = GC.run(planted_reader(RECORDED))
+            ok = len(rows) == len(GC.CASES) and all(r.get("got") == r.get("expect") for r in rows)
+            detail = "%d case(s) read without clarify.py" % len(rows)
+        except G.CouldNotLook as e:
+            ok, detail = False, "raised CouldNotLook: %s" % e
+    finally:
+        G.lint = real_lint
+    check("t_calibration_does_not_require_clarify_lint", ok, detail)
+
+
 def main():
+    t_calibration_does_not_require_clarify_lint()
     t_the_recorded_answers_come_out_as_planted()
     t_a_reader_that_misses_the_term_is_not_caught()
     print("%s: %d failure(s)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
