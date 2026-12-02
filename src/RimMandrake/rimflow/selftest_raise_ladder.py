@@ -7,8 +7,10 @@ gate per model with backoff, single flight (old process alive, memory short), a 
 the life note, the endings read from a transcript and memwatch, and a full Dispatcher cycle through decide(). Nothing
 outside a temp dir is touched.
 """
+import atexit
 import json
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -18,6 +20,7 @@ FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_raise_ladder_")
+atexit.register(shutil.rmtree, TMP, True)
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["TESTQ_QUEUE"] = os.path.join(TMP, "testq")
 sys.path.insert(0, HERE)
@@ -169,8 +172,20 @@ def test_note_and_endings():
     open(hp, "w").close()
     check(L.progress_of("FOUNDRY", {"clone": clone}) == hp and L.progress_of("BENCH", {"clone": clone}) is None,
           "progress file: the seat's newest handoff in its clone")
-    ok, why = L.mem_ok()
-    check(ok in (True, False) and "GB available" in why, "memory reads /proc/meminfo (%s)" % why)
+    mi = os.path.join(TMP, "meminfo")
+    with open(mi, "w") as f:
+        f.write("MemTotal:       16777216 kB\nMemAvailable:    4194304 kB\n")
+    ok, why = L.mem_ok(path=mi)
+    check(ok is True and "4.0 GB available" in why, "memory reads meminfo ok (%s)" % why)
+    with open(mi, "w") as f:
+        f.write("MemTotal:       16777216 kB\nMemAvailable:     524288 kB\n")
+    ok, why = L.mem_ok(path=mi)
+    check(ok is False and "0.5 GB available" in why, "memory reads meminfo short (%s)" % why)
+    ok, why = L.mem_ok(path=os.path.join(TMP, "no_meminfo"))
+    check(ok is None and "meminfo unreadable" in why, "memory unreadable returns None (%s)" % why)
+    if os.path.exists("/proc/meminfo"):
+        ok, why = L.mem_ok()
+        check(ok in (True, False) and "GB available" in why, "memory reads /proc/meminfo (%s)" % why)
 
 
 def sched():
@@ -250,8 +265,11 @@ def test_dispatcher_cycle():
 def test_reset_cli():
     root = os.path.join(TMP, "droot")
     rc = L.main(["reset", "--seat", "foundry", "--fix", "X_FIX", "--root", root])
+    with open(os.path.join(L.resets_dir(root), "BENCH.json.tmp"), "w") as f:
+        json.dump({"fix": "PARTIAL", "at": 1.0}, f)
     got = L.read_resets(root)
-    check(rc == 0 and got["FOUNDRY"]["fix"] == "X_FIX" and got["FOUNDRY"]["at"] > 0, "reset CLI writes the request a tick reads")
+    check(rc == 0 and list(got) == ["FOUNDRY"] and got["FOUNDRY"]["fix"] == "X_FIX" and got["FOUNDRY"]["at"] > 0,
+          "reset CLI writes the request a tick reads and read_resets ignores .tmp files (%r)" % got)
 
 
 def main():
