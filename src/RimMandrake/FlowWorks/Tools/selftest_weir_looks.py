@@ -90,9 +90,13 @@ def main():
 
         gen = Path(tmp) / "regen"
         subprocess.run([sys.executable, str(GEN), "--out", str(gen)], check=True, capture_output=True)
-        diff = [str(p.relative_to(OUT_PHOTO)) for p in sorted(OUT_PHOTO.glob("*/*.png"))
-                if not (np.asarray(Image.open(p)) == np.asarray(Image.open(gen / p.relative_to(OUT_PHOTO)))).all()]
-        n = len(list(OUT_PHOTO.glob("*/*.png")))
+        expected = sorted(OUT_PHOTO.glob("*/*.png"))
+        extra = sorted(str(p.relative_to(gen)) for p in gen.glob("*/*.png")
+                       if not (OUT_PHOTO / p.relative_to(gen)).is_file())
+        diff = extra + [str(p.relative_to(OUT_PHOTO)) for p in expected
+                        if not (gen / p.relative_to(OUT_PHOTO)).is_file()
+                        or not np.array_equal(np.asarray(Image.open(p)), np.asarray(Image.open(gen / p.relative_to(OUT_PHOTO))))]
+        n = len(expected)
         check("parity out_photo == weir_by_photo.py", n == len(W.LOOKS) * (len(W.SIZES) + len(W.FACINGS) * W.SPILL_FRAMES) and not diff, "%d files, differ: %s" % (n, diff))
 
         def darken_end(a):
@@ -113,7 +117,12 @@ def main():
             a[60, :] = (245, 245, 245, 160)
             return a
 
+        def white_col_south(a):
+            a[:, a.shape[1] - 1 - 60] = (245, 245, 245, 160)
+            return a
+
         cases = [("spill_no_white_bar", "Modern", "RM_BankWeirSpill_east_07", white_row),
+                 ("spill_no_white_bar", "Modern", "RM_BankWeirSpill_south_07", white_col_south),
                  ("north_ends_drawn", "Industrial", "RM_BankWeir_north", darken_end),
                  ("zigzag_crest", "Futuristic", "RM_BankWeir_north", teeth_3_5),
                  ("seamless", "Modern", "RM_BankWeir_east", cut_right),

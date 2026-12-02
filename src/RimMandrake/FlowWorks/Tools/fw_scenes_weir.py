@@ -397,11 +397,13 @@ def common(d, look):
     # it the boil runs into the white water) may be a near-opaque white bar, in any frame.
     foot = int(np.median(bot[bot >= 0]))
     bars = []
-    for f in ("east", "west", "north"):
+    for f in FACINGS:
         for n in sp[f]:
             q = _a(ims[n])
             if f == "north":
                 q = q.transpose(1, 0, 2)
+            elif f == "south":
+                q = q[:, ::-1].transpose(1, 0, 2)
             hot = (q[..., 3] >= 120) & (_lum(q[..., :3]) >= 230)
             if (hot.mean(1)[:foot] >= 0.9).any():
                 bars.append(n)
