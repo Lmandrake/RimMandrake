@@ -111,7 +111,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(math.Contains("if (a.Kind != b.Kind) return LinkVerdict.WrongKind;") && math.Contains("if (!InRange(a.X, a.Z, b.X, b.Z, range)) return LinkVerdict.OutOfRange;"),
                     "GSS CanLink: kind, then range");
                 string comp = GssSrc("Aerial", "CompAerialAnchor.cs");
-                Assert(comp.Contains("return AerialMath.CanLink(a.Info(), bi, a.Range);") && comp.Contains("public float Range => AerialLineProfiles.RangeFor(Kind);"),
+                Assert(comp.Contains("act = AerialMath.LinkClick(a.Info(), bi, a.Range, cutBetween, out LinkVerdict v);") && comp.Contains("public float Range => AerialLineProfiles.RangeFor(Kind);"),
                     "can-fail: the link verdict uses the anchor's own kind's range, not the wire's");
                 string prof = GssSrc("Aerial", "AerialLineProfiles.cs");
                 Assert(prof.Contains("AerialKinds.RangeFor(k, AerialSettings.maxSpan, k == AerialLineKind.Pipe ? PipeMaxSpanRaw : 0f)")
@@ -201,7 +201,11 @@ namespace RimMandrake.FlowWorks.SelfTest
                 }
                 // the GSS side keeps a span as two link records on the anchor comps, never a Thing on the cells it crosses
                 string link = GssSrc("Aerial", "CompAerialAnchor.cs");
-                string tryLink = link.Substring(link.IndexOf("public static LinkVerdict TryLink(", StringComparison.Ordinal), 900);
+                int tryAt = link.IndexOf("public static LinkVerdict TryLink(", StringComparison.Ordinal);
+                Assert(tryAt >= 0, "can-fail: TryLink is present");
+                int tryEnd = link.IndexOf("Changed(a, b);", tryAt, StringComparison.Ordinal);
+                Assert(tryEnd > tryAt, "can-fail: TryLink ends in Changed(a, b)");
+                string tryLink = link.Substring(tryAt, tryEnd - tryAt);
                 Assert(tryLink.Contains("a.links.Add(new SpanLink") && !tryLink.Contains("GenSpawn") && !tryLink.Contains("ThingMaker"),
                     "can-fail: linking spawns nothing on the ground");
                 string planted = "foo RM_PipePole bar";
