@@ -98,6 +98,8 @@ expect(cc.parse_wer(cc.SENTINEL + "\n{\"records\":5}") == (5, []), "parse_wer re
 NOMSG = {"utc": "2026-10-26T15:37:00Z", "id": 1000, "msg": None, "props": ["RimWorldWin64.exe", "2021.3.30", "0x6527a0b1", "ntdll.dll"]}
 NOMSG1001 = {"utc": "2026-10-26T15:37:01Z", "id": 1001, "msg": None, "props": ["0", "0", "APPCRASH", "Not available", "0", "RimWorldWin64.exe"]}
 expect(cc.wer_crashes([NOMSG, NOMSG1001], SINCE) == [NOMSG, NOMSG1001], "events with a null Message still count via Properties")
+_, nomsg_lines = run([NOMSG1001])
+expect("APPCRASH" in nomsg_lines[1][1], "null-Message 1001 summary still names the event via Properties: %s" % nomsg_lines[1][1])
 try:
     cc.parse_wer(cc.SENTINEL)
     expect(False, "sentinel alone must raise")
@@ -110,6 +112,12 @@ ROOT_U = os.path.join(AL.replace("\\", "/").split("/LocalLow/")[0], "Local", "Te
 expect(cc.crash_root(AL, {}) == ROOT_U, "crash_root of the Steam game's folder")
 expect(cc.crash_root("/mnt/d/ClaudeWork/rimmandrake/instances/b", {"RM_GAME_A_LOGDIR": AL}) == ROOT_U,
        "crash_root of a second game follows the first game's folder")
+win_low = r"C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios"
+wsl_low = "/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios"
+expect(cc.crash_root(win_low, {}) == os.path.join("C:/Users/Mandrake/AppData", "Local", "Temp", "Ludeon Studios", "RimWorld by Ludeon Studios", "Crashes"),
+       "crash_root handles Windows-form AppData path on any OS")
+expect(cc.crash_root(wsl_low, {}) == os.path.join("/mnt/c/Users/Mandrake/AppData", "Local", "Temp", "Ludeon Studios", "RimWorld by Ludeon Studios", "Crashes"),
+       "crash_root handles WSL-form AppData path on any OS")
 expect(cc.crash_root("D:\\x\\instances\\b", {}).endswith("Crashes"), "crash_root with no first game named still reads as a path that check() finds absent")
 
 # the cold-start proof uses the shared check
