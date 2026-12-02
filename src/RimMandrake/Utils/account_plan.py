@@ -1404,11 +1404,21 @@ def open_requests(plan, f):
 
 
 def commanded(plan, f) -> bool:
-    """The last switch is the one that a `switch` request asked for: the first one to that account after the request."""
+    """The last switch is the one that a `switch` request asked for: the first one to that account after the request.
+    A switch started before `ends` (its done marker's `at`) keeps protection even if arm/use finishes slightly after."""
+    import account_actuator as ACT
     log = f.get("switches") or []
     if not log or log[-1].get("to") != f.get("live"):
         return False
-    return any(q["to"] == f["live"] and stamp(q["at"]) <= stamp_or(log[-1].get("ts"), 0) < stamp(q["ends"]) and not any(
+    last = log[-1]
+    ts = stamp_or(last.get("ts"), 0)
+    started = min([ts] + [
+        stamp_or(m.get("at"), ts) for m in (f.get("markers") or {}).values()
+        if m.get("from") == last.get("from") and m.get("to") == last.get("to") and m.get("phase") == "done"
+        and 0 <= ts - stamp_or(m.get("at"), -1) <= ACT.STALE_PENDING_S
+        and (m.get("ended") is None or ts <= stamp_or(m.get("ended"), float("inf")))
+    ])
+    return any(q["to"] == f["live"] and stamp(q["at"]) <= ts and started < stamp(q["ends"]) and not any(
         s.get("to") == q["to"] and stamp_or(s.get("ts"), 0) >= stamp(q["at"]) for s in log[:-1]) for q in plan["requests"])
 
 
