@@ -97,7 +97,7 @@ def t_parse_old_form_still_reads():
 def t_old_forms_still_recognised_not_mintable():
     for iid in OLD_FORMS[:2]:
         assert model.is_named_id(iid), iid
-        assert model.mint_problems(iid, set()), "%s mintable under the old grammar" % iid
+        assert model.mint_problems(iid, set(), strict=True), "%s mintable under the old grammar" % iid
 
 
 def t_legacy_still_valid_for_existing_items():
@@ -124,7 +124,7 @@ def t_malformed_rejected():
         "RIMMASTER_AUDIT_TIMERS_42": "number",           # trailing bare digits
     }
     for iid, needle in bad.items():
-        probs = model.mint_problems(iid, set())
+        probs = model.mint_problems(iid, set(), strict=True)
         assert probs, "%s accepted but should be refused (%s)" % (iid, needle)
         assert any(needle.lower() in p.lower() for p in probs), (
             "%s refused but the reason does not mention %r: %s" % (iid, needle, probs))
@@ -134,7 +134,7 @@ def t_unreadable_registry_refuses_loudly():
     old = os.environ.get("LODESTAR_ROOT")
     os.environ["LODESTAR_ROOT"] = "/nonexistent/lodestar"
     try:
-        probs = model.mint_problems("RIMMASTER_AUDIT_TIMERS_WATCHING_THE_WATCH", set())
+        probs = model.mint_problems("RIMMASTER_AUDIT_TIMERS_WATCHING_THE_WATCH", set(), strict=True)
         assert any("/nonexistent/lodestar" in p for p in probs), probs
     finally:
         if old is None:

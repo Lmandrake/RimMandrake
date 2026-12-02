@@ -8,8 +8,8 @@
   auto     no file, a torn file, another window's file: today's rule
   words    only his whole message flips it, only in the Conductor window
   badge    the status line shows it, only there, through the command settings.json registers
-  wake     every wake prints the old window's last reply, a first launch after a boot too (found from the transcripts,
-           through the command the wake prompt names); an aborted restart does not; both wake commands hold with no,
+  wake     the full wake prints the old window's last reply, a first launch after a boot too (found from the transcripts);
+           an aborted restart does not; both full wake readers hold with no,
            a stale and an aborted record
 """
 import contextlib
@@ -359,7 +359,7 @@ def test_wake_reshows_the_last_reply():
     check("UNMEASURED" in wake({}), "no record and no window to look in: said, never silent")
     check("UNMEASURED" in wake({"session_id": "old", "killed_at": T0}), "no transcript named: said, never silent")
     check("UNMEASURED" in wake({"tx_path": "/no/such/file", "killed_at": T0}), "an unreadable transcript: said, never silent")
-    # through the real cmd_wake, on the path that answers no replay: every wake, not only an unanswered one
+    # through the real full cmd_wake, including an already answered restart
     p = SR.killed_path("BENCH", ROOT)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w") as f:
@@ -371,6 +371,7 @@ def test_wake_reshows_the_last_reply():
     try:
         class A:
             seat, lines, gen = "BENCH", 3, None
+            full = True
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             SR.cmd_wake(A)
@@ -404,8 +405,7 @@ def proc_start(pid):
 
 
 def test_window_that_died_without_a_record():
-    """The checker's case: the first launch after a boot, crash or account switch. Real files in a fake Claude home, driven
-    through the very command the Conductor's first-launch wake prompt names, in a real subprocess."""
+    """The full wake after a boot, crash or account switch reads real files in a fake Claude home."""
     import install_wt_seat_profiles as W
     prompt = W.WAKE_PROMPT["BENCH"]
     check("src/RimMandrake/Utils/handoff.py --wake" in prompt, "the first-launch wake prompt runs handoff.py --wake")
@@ -416,7 +416,7 @@ def test_window_that_died_without_a_record():
     SR.claude_home = lambda: home
     try:
         def run_wake():
-            r = subprocess.run([sys.executable, os.path.join(REPO, "src/RimMandrake/Utils/handoff.py"), "--wake"], cwd=REPO,
+            r = subprocess.run([sys.executable, os.path.join(HERE, "seat_restart.py"), "wake", "--seat", "BENCH", "--full"], cwd=REPO,
                                env=env, capture_output=True, text=True, timeout=120)
             return r.stdout + r.stderr
         check("LAST REPLY: UNMEASURED" in run_wake(), "nothing to read (an empty Claude home): said, never silent")
@@ -475,12 +475,12 @@ def test_window_that_died_without_a_record():
 
 
 def test_both_wake_commands_with_every_record():
-    """The blind check's gaps at 5d471d50: 'seat_restart.py wake' (what a Dispatcher relaunch runs) and 'handoff.py --wake'
-    (what a first launch runs), as real subprocesses over real files in a fake Claude home, with no record, a stale record
+    """The blind check's gaps at 5d471d50: the full seat restart wake and the full handoff reader,
+    as real subprocesses over real files in a fake Claude home, with no record, a stale record
     and an aborted record. The newest dead window's reply shows each time, and the dictated one-liners it ended on do not."""
     clone, home, state, env = wake_world()
-    commands = {"seat_restart wake": [os.path.join(HERE, "seat_restart.py"), "wake", "--seat", "BENCH"],
-                "handoff --wake": [os.path.join(REPO, "src/RimMandrake/Utils/handoff.py"), "--wake"]}
+    commands = {"seat_restart wake --full": [os.path.join(HERE, "seat_restart.py"), "wake", "--seat", "BENCH", "--full"],
+                "handoff.wake(full=True)": full_handoff()}
     old_home = SR.claude_home
     SR.claude_home = lambda: home
     rec_path = SR.killed_path("BENCH", state)
@@ -756,14 +756,19 @@ def test_the_waking_window_is_never_the_dead_one():
         SR.claude_home = old
 
 
+def full_handoff():
+    utils = os.path.join(REPO, "src/RimMandrake/Utils")
+    return ["-c", "import sys; sys.path.insert(0, %r); import handoff; sys.exit(handoff.wake(full=True))" % utils]
+
+
 def test_handoff_says_when_the_reshow_crashed():
-    """handoff.py --wake runs seat_restart.py last-reply; a crash there is said, never a silent empty block."""
+    """The full handoff runs seat_restart.py last-reply and reports a crash."""
     d = tempfile.mkdtemp(prefix="cr-site-")
     with open(os.path.join(d, "sitecustomize.py"), "w") as f:
         f.write("import os, sys\nif sys.argv and sys.argv[0].endswith('seat_restart.py'):\n    sys.stderr.write('boom')\n    sys.stderr.flush()\n    os._exit(5)\n")
     _, _, _, env = wake_world()
     env["PYTHONPATH"] = d + os.pathsep + env.get("PYTHONPATH", "")
-    r = subprocess.run([sys.executable, os.path.join(REPO, "src/RimMandrake/Utils/handoff.py"), "--wake"], cwd=REPO, env=env,
+    r = subprocess.run([sys.executable, *full_handoff()], cwd=REPO, env=env,
                        capture_output=True, text=True, timeout=120)
     check("LAST REPLY: UNMEASURED (exit 5" in r.stdout, "a crashed re-show is said as UNMEASURED with its exit (%s)" % r.stdout[:200])
 

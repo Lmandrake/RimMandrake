@@ -45,6 +45,7 @@ def main():
         e = {k: "" for k in wrapup.HANDOFF_ENV if k != "PATH"}
         # a temp game a lock: the live one is never read, and a hold in it is never released, by a test
         e.update(PATH=os.environ.get("PATH", "/usr/bin:/bin"), RM_WRAPUP_DIR=sd, RM_WRAPUP_PREV_LOG="",
+                 RM_HOST="archmagi",
                  RIMFLOW_DRIVER_LOCK=os.path.join(d, "NO_DRIVER_LOCK.json"))
         r = subprocess.run([sys.executable, os.path.join(HERE, "wrapup.py"), "unit", "--unit", "rm-role-test-1",
                             "--seat", "BENCH", "--clone", wrapup.SEAT_CLONES_DEFAULT], env=e, capture_output=True,
@@ -69,11 +70,13 @@ def main():
         with open(lock, "w") as f:
             json.dump({"seat": "OTHERSEAT", "clone": "/elsewhere", "purpose": "selftest", "acquired": now,
                        "heartbeat": now, "generation": 1, "identity": driver_lock.my_identity()}, f)
-        keys = ("RIMFLOW_DRIVER_LOCK", "RM_GAME_INSTANCE", "RM_WRAPUP_DIR", "RM_WRAPUP_SEAT_CLONES", "RM_WRAPUP_PREV_LOG")
+        keys = ("RM_HOST", "RIMFLOW_DRIVER_LOCK", "RM_GAME_INSTANCE", "RM_WRAPUP_DIR",
+                "RM_WRAPUP_SEAT_CLONES", "RM_WRAPUP_PREV_LOG")
         saved = {k: os.environ.get(k) for k in keys}
         sd2 = os.path.join(d, "wrapup2")
         try:
-            os.environ.update(RIMFLOW_DRIVER_LOCK=lock, RM_WRAPUP_DIR=sd2, RM_WRAPUP_SEAT_CLONES="", RM_WRAPUP_PREV_LOG="")
+            os.environ.update(RM_HOST="archmagi", RIMFLOW_DRIVER_LOCK=lock, RM_WRAPUP_DIR=sd2,
+                              RM_WRAPUP_SEAT_CLONES="", RM_WRAPUP_PREV_LOG="")
             os.environ.pop("RM_GAME_INSTANCE", None)
             rc = wrapup.main(["unit", "--unit", "rm-role-test-2", "--seat", "BENCH", "--clone",
                               wrapup.SEAT_CLONES_DEFAULT])

@@ -13,6 +13,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(HERE, "..", "Utils")
@@ -245,8 +246,9 @@ def go(rec, text, extra_notes=(), now=T0 + 700):
         r = DH.read_record(rec["unit"])
         r["continue_plan"] = p
         DH.write_record(r)
-        res = LOC.run(rec["unit"], now=now + 30, launch_fn=fake_launch, gates=gates(),
-                      reader=lambda t: {"state": "claimed", "notes": []}, projects=PROJECTS)
+        with patch.object(LOC, "account_end_wait", return_value=None):
+            res = LOC.run(rec["unit"], now=now + 30, launch_fn=fake_launch, gates=gates(),
+                          reader=lambda t: {"state": "claimed", "notes": []}, projects=PROJECTS)
     elif p["act"] == "raise":
         res = LOC.raise_first(rec, p, now)
     else:

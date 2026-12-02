@@ -323,7 +323,7 @@ def main():
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         try:
-            SR.main(["wake", "--seat", "CONDUCTOR"])
+            SR.main(["wake", "--seat", "CONDUCTOR", "--full"])
         except Exception as e:  # noqa: BLE001 - a crash is a failed wake, reported below
             print("WAKE RAISED %r" % e)
     out = out.getvalue()

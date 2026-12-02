@@ -2007,14 +2007,16 @@ def _judge_list(what):
 
 
 def _say_shadow(pf, door=None, iid=None):
-    """Print the shadow lines; when the door is being refused (a SystemExit with a non-zero code is in flight), end
-    stdout on `REFUSED: <door> <id> (exit N): <reason's first line>`. The refusal's own words go to stderr, so a caller
-    filtering stdout saw only PREFLIGHT and read silence (twice on 2026-11-19, RIMMANDRAKE_FIX_FOUR_SMALL_DEFECTS_FOUND_
-    AT_TODAYS_WAKE)."""
+    """Print filing observations before any final refusal."""
     try:
         print(pf.finish())
     except Exception as e:      # noqa: BLE001
         print("preflight did not run (%s: %s); the door carries on" % (type(e).__name__, e))
+    _say_refusal(door, iid)
+
+
+def _say_refusal(door, iid):
+    """Give stdout-only callers a final refusal line while SystemExit is in flight."""
     exc = sys.exc_info()[1]
     if door and isinstance(exc, SystemExit) and exc.code not in (0, None):
         code = exc.code if isinstance(exc.code, int) else 1
@@ -2540,7 +2542,11 @@ def cmd_claim(args, seat):
     `start` still works on its own for scripts; a bare `start` takes no lease.
     Items in any other state (built, validated) keep the old single `claim` event.
     """
-    return _claim(args, seat)
+    try:
+        return _claim(args, seat)
+    except SystemExit:
+        _say_refusal("claim", args.id)
+        raise
 
 
 def _start_door(w, it, seat, now, verb, args):
@@ -2879,7 +2885,12 @@ def cmd_supersede(args, seat):
 
 def _simple(verb, extra=()):
     def run(args, seat):
-        return _simple_run(verb, extra, args, seat)
+        try:
+            return _simple_run(verb, extra, args, seat)
+        except SystemExit:
+            if verb == "start":
+                _say_refusal(verb, args.id)
+            raise
     return run
 
 

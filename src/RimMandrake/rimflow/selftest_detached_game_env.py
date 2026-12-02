@@ -21,8 +21,8 @@ TMP = tempfile.mkdtemp(prefix="selftest_detached_game_env_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 os.environ["RM_INSTANCES_ROOT"] = os.path.join(TMP, "instances")     # game_instance's tokens go here, not the real root
-os.environ.pop("RM_GAME_INSTANCE", None)
-os.environ.pop("WSLENV", None)
+for name in ("RM_GAME_INSTANCE", "RM_GAME_LOGDIR", "RM_GAME_USERDATA", "WSLENV"):
+    os.environ.pop(name, None)
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
 
