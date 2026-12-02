@@ -304,7 +304,7 @@ def door_base_cases(tmp):
 # RIMMANDRAKE_CHECK_PUBLISH_TREE_ON_REBASED_HEAD_NOT_STALE (design/specs/2026-11-22-publish-door-judges-landing-tree/
 # boundary.md): a clone 19 behind origin was refused twice by selftest_modledger_tree.py for ledger lines origin had
 # already restored (2026-11-22 ~00:55 PST). The whole-tree checks ran on HEAD before the rebase, and they take no
-# pre-existing excuse (base=None in tree_checks), so origin's old red read as the commit's.
+# comparison was against the landing tree without comparing the red to origin's.
 LEDGER_CHECK = r'''import os, sys
 top = os.path.dirname(os.path.abspath(__file__))
 lines = open(os.path.join(top, "data", "ledger.txt")).read().split()
@@ -418,12 +418,12 @@ def t_a_flaky_red_warning_carries_its_reason(tmp):
     check(not left, "no base tree left in the git dir: %s" % left)
 
 
-def t_a_red_origin_has_not_repaired_is_still_refused(tmp):
+def t_a_red_origin_has_not_repaired_warns(tmp):
     work, up = landing_repo(tmp, "unrepaired", origin_repairs=False)
     err, out = publish_call(work, ["src/other.txt"])
-    check(bool(err) and "line2 deleted" in err and "fix-ledger" in err
-          and head_of(os.path.join(tmp, "unrepaired.git"), "main") == up,
-          "a-red-origin-has-not-repaired-is-still-refused: origin's own red refuses a clone behind it (%r)"
+    check(err is None and "line2 deleted" in out and "PRE-EXISTING RED" in out
+          and head_of(os.path.join(tmp, "unrepaired.git"), "main") != up,
+          "a-red-origin-has-not-repaired-warns: origin's own red warns and the unrelated change lands (%r)"
           % (err or out)[-400:])
 
 
@@ -462,11 +462,13 @@ def t_the_landing_tree_sees_origin_main_as_landed(tmp):
     seed2 = os.path.join(tmp, "cites_bad_seed")
     json.dump(cfg, open(os.path.join(seed2, P.TREE_CHECKS), "w"))
     script(seed2, "cite_check.py", CITE_CHECK)
-    script(seed2, os.path.join("data", "cites.txt"), "0123456789abcdef0123456789abcdef01234567\n")
+    script(seed2, os.path.join("data", "cites.txt"), "")
     g("add", "-A", cwd=seed2)
-    g("commit", "-q", "-m", "a ledger line cites a sha nowhere", cwd=seed2)
+    g("commit", "-q", "-m", "an empty cite list", cwd=seed2)
     g("push", "-q", "origin", "HEAD:main", cwd=seed2)
-    err, out = publish_call(work2, ["src/other.txt"])
+    os.makedirs(os.path.join(work2, "data"), exist_ok=True)
+    script(work2, os.path.join("data", "cites.txt"), "0123456789abcdef0123456789abcdef01234567\n")
+    err, out = publish_call(work2, ["data/cites.txt"])
     check(bool(err) and "SHA_NOT_ON_BASE" in err,
           "the-landing-tree-sees-origin-main-as-landed: a cited sha on no branch is still refused (%r)" % (err or out)[-300:])
 
@@ -522,7 +524,7 @@ def main():
     measured_readings_cases()
     for t in (t_the_door_judges_the_tree_that_lands, t_a_red_origin_already_repaired_does_not_refuse,
               t_the_landing_tree_sees_origin_main_as_landed,
-              t_a_red_the_commit_makes_is_refused_on_the_landing_tree, t_a_red_origin_has_not_repaired_is_still_refused,
+              t_a_red_the_commit_makes_is_refused_on_the_landing_tree, t_a_red_origin_has_not_repaired_warns,
               t_a_flaky_red_warning_carries_its_reason):
         with tempfile.TemporaryDirectory() as tmp:
             t(tmp)

@@ -104,7 +104,7 @@ def _install():
         try:
             if event == "open":
                 r = inside(args[0])
-                if r is not None and r != UNRESOLVED:
+                if r is not None and r != UNRESOLVED and not os.path.isdir(os.path.join(root, r)):
                     put("R", r)
             elif event in ("os.listdir", "os.scandir"):
                 # the import system lists each sys.path folder to cache its names: not a read of the folder by the
@@ -112,7 +112,10 @@ def _install():
                 f = sys._getframe(1)
                 if f.f_code.co_name == "_fill_cache":
                     return
-                r = inside(args[0] if args and args[0] is not None else ".")
+                name = args[0] if args and args[0] is not None else "."
+                if isinstance(name, int):
+                    name = os.readlink(f"/proc/self/fd/{name}")
+                r = inside(name)
                 if r is not None and r != UNRESOLVED:
                     put("D", r)
             elif event == "glob.glob":

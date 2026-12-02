@@ -18,4 +18,6 @@ Offline simulation is yes. Temporary git repositories and a fake remote cover re
 - **scoped_door_lands_only_tweak_and_receipt.** The scoped door uses a temporary Git index and the shared push lock, hooks and same-mod fence. It takes no whole-tree slot, builds no full kept tree and runs no pipeline checks. A red scoped check stops the push.
 - **scoped_checks_follow_inputs.** Changed XML parses, ratchet C# runs the static-state check, named settings C# runs the settings check, a changed namespace line runs the launch-gate check, and changed texture PNGs run both texture checks. Checks run sequentially on committed candidate inputs.
 - **pipeline_paths_use_ordinary_publish.** A path named by a pipeline file or an any-change input is refused with its path and the ordinary publish command. A new mod-local standalone check stays outside those patterns.
-- **deploy_reads_the_landed_change.** An optional deploy plans and then applies from the landed SHA to the named game's Mods folder. A failed plan stops the apply. No bridge or game control is part of deploy.
+- **deploy_reads_the_landed_change.** An optional deploy plans and then applies from the landed SHA to the named game's Mods folder. A plan that reports files to copy proceeds to apply. An
+  unreadable or blocked plan stops there. The receipt can resume a deploy after a clone sync. No bridge or game
+  control is part of deploy.

@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_publish_delta.py",
+  "seconds": 4,
+  "inputs": [
+    "design/specs/2026-12-01-publish-door-delta/*",
+    "src/RimMandrake/Utils/publish_tree_checks.json",
+    "src/RimMandrake/Utils/door_reads_hook/sitecustomize.py"
+  ]
+}

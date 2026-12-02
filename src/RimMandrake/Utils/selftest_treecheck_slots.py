@@ -147,7 +147,7 @@ sys.modules["treecheck_slots"] = m; spec.loader.exec_module(m)
 sys.path.insert(0, sys.argv[2])
 import publish as P
 try:
-    (getattr(P, "door_checks", None) or (lambda t, c: (P.tree_checks(t, c), P.pipeline_checks(t, c))))(sys.argv[3], ["src/x.py"])
+    (getattr(P, "door_checks", None) or (lambda t, c: (P.tree_checks(t, c), P.pipeline_checks(t, c))))(sys.argv[3], ["pipe/a.py"])
     print("DOOR GREEN")
 except P.Refuse as e:
     print("DOOR RED %s" % e)
@@ -156,7 +156,11 @@ except P.Refuse as e:
 
 def t_at_most_the_limit_run_at_once(tmp):
     """Four publishes reach the door at once with the limit at 2: at most 2 probes overlap, and all four go green."""
-    repo = door_repo(tmp)
+    repo = door_repo(tmp, pipeline=True)
+    cfg = json.load(open(os.path.join(repo, P.TREE_CHECKS)))
+    cfg["checks"] = []
+    json.dump(cfg, open(os.path.join(repo, P.TREE_CHECKS), "w"))
+    g("commit", "-qam", "only pipeline probes", cwd=repo)
     log = os.path.join(tmp, "probe.log")
     env = dict(os.environ, TCSLOTS_PROBE_LOG=log, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="2")
     env.pop(TS.HELD_ENV, None)
@@ -390,15 +394,19 @@ print("text check green")
 def t_a_text_publish_passes_held_slots(tmp):
     """Both slots held by planted holders. A publish of only rule or design text (Markdown outside src/, .claude/ and
     the git hooks) lands while they still hold: it runs the whole-tree checks that read text, in the machine's text
-    tree, and not a check marked `"reads_text": false`. A red text check still refuses it. A publish of code, or of code
-    and text together, still waits for a slot (RIMMANDRAKE_BUILD_RULING_FAST_PATH_SENTENCE_TOOK_NINETY_MINUTES: his
+    tree, and the code-only check stays out. A red text check still refuses it. A publish selecting a pipeline test
+    still waits for a slot (RIMMANDRAKE_BUILD_RULING_FAST_PATH_SENTENCE_TOOK_NINETY_MINUTES: his
     one-sentence ruling into standing_rulings.md waited over 50 min in the line on 2026-11-26)."""
     work = landing_clone(tmp)
     seed = os.path.join(tmp, "seed")
     cfg = json.load(open(os.path.join(seed, P.TREE_CHECKS)))
     cfg["checks"] = [{"test": "probe.py", "fix": "f"}, {"test": "textcheck.py", "fix": "drop the word"},
-                     {"test": "codeonly.py", "fix": "f", "reads_text": False}]
+                     {"test": "codeonly.py", "fix": "f", "inputs": ["src/*.py"]}]
     json.dump(cfg, open(os.path.join(seed, P.TREE_CHECKS), "w"))
+    import shared_lists
+    shared_lists.write_pipeline_tests(seed, {"pipeline_files": ["src/*.py"], "tests": [
+        {"test": "probe.py", "inputs": ["src/*.py"]}
+    ]})
     open(os.path.join(seed, "textcheck.py"), "w").write(TEXT_CHECK)
     open(os.path.join(seed, "codeonly.py"), "w").write("import sys\nprint('FAIL the code-only check ran')\nsys.exit(1)\n")
     for d in ("design", "src"):
@@ -439,7 +447,7 @@ def t_a_text_publish_passes_held_slots(tmp):
         out, s = pub(["-m", "rule text", rules], 30)
         check("PUBLISHED" in out and "for a tree-check slot" not in out and "tree checks: 2 green" in out,
               "a-text-publish-passes-held-slots: a Markdown-only publish landed in %.1f s past two held slots, its two "
-              "text checks green and the check marked reads_text false not run (%r)" % (s, out.strip()[-400:]))
+              "text checks green and the code-only check left out (%r)" % (s, out.strip()[-400:]))
         open(rules, "a").write("- FORBIDDEN\n")
         out, s = pub(["-m", "bad rule text", rules], 30)
         check("PUBLISHED" not in out and "textcheck.py" in out and "REFUSED" in out
@@ -474,6 +482,10 @@ def t_a_one_tree_machine_checks_text_in_its_slot(tmp):
     cfg = json.load(open(os.path.join(seed, P.TREE_CHECKS)))
     cfg["checks"] = [{"test": "textcheck.py", "fix": "drop the word"}]
     json.dump(cfg, open(os.path.join(seed, P.TREE_CHECKS), "w"))
+    import shared_lists
+    shared_lists.write_pipeline_tests(seed, {"pipeline_files": [], "tests": [
+        {"test": "textcheck.py", "inputs": ["design/rules.md"], "any_change": True}
+    ]})
     open(os.path.join(seed, "textcheck.py"), "w").write(TEXT_CHECK)
     os.makedirs(os.path.join(seed, "design"), exist_ok=True)
     open(os.path.join(seed, "design", "rules.md"), "w").write("# Rules\n")

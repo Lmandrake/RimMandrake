@@ -805,16 +805,20 @@ _DIRECT: dict = {}       # memo: .py file -> the repo .py files it imports or na
 _FHASH: dict = {}        # memo: file -> sha256 of its bytes (one read per file per run)
 
 
-def _direct_deps(f: Path, root: Path) -> set:
-    if f in _DIRECT:
-        return _DIRECT[f]
+def _direct_deps(f: Path, root: Path, missing=(), *, strict=False) -> set:
+    key = f, strict
+    if not missing and key in _DIRECT:
+        return _DIRECT[key]
     import ast
     deps = set()
     try:
         src = f.read_text(errors="replace")
         tree = ast.parse(src)
     except (OSError, SyntaxError, ValueError):
-        _DIRECT[f] = deps
+        if strict:
+            raise
+        if not missing:
+            _DIRECT[key] = deps
         return deps
     names, rel_cands = set(), []
     for n in ast.walk(tree):
@@ -849,9 +853,10 @@ def _direct_deps(f: Path, root: Path) -> set:
             c = c.resolve()
         except OSError:
             continue
-        if c.suffix == ".py" and c.is_file() and c.is_relative_to(root):
+        if c.suffix == ".py" and c.is_relative_to(root) and (c.is_file() or c.relative_to(root).as_posix() in missing):
             deps.add(c)
-    _DIRECT[f] = deps
+    if not missing:
+        _DIRECT[key] = deps
     return deps
 
 

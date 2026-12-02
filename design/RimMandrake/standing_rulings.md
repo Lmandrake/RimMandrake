@@ -2634,6 +2634,12 @@ Some Slack 0.1.1 (the power switch lamp) had landed. The steward then wrote that
 switch. This is so stupid! We've already agreed that when you change code only the tests that relate get run. Extend
 that logic everywhere! Please get efficient! No more ceremony and over completeness!"*
 
+At about 3:03 PM PST on 2026-12-01:
+
+> For the Tweak Publish route... whatever it finds, we're going to need to port some of it to the
+> main pipeline. Running EVERY publish test on EVERY change is prohibitive for anyone unless it really did touch the
+> whole mod. We need the same "delta" concept applied everywhere, even to publish tests. Period
+
 The earlier agreements that he cites:
 - his card of 2026-11-12 (rule 2d, `design/specs/2026-11-13-maturation-pipeline.md`): *"Piecemeal revalidation of
   specific touched line items is crucial"*;
@@ -2700,8 +2706,10 @@ approve your changes to the Step 6->Step 7 transition and preparation."*
   recorded UNRUN, sends the mod back to Stage 6 for only those checks before he walks;
 - the walk identity (the build that he walked: mod hash, game build and mod list; `walk_identity` in `maturation.py`);
 - the offline certificate (`ran_on_this_build` hashes each test's own reads; `--run` keeps green-on-this-build tests);
-- `./publish` (only the pipeline tests whose inputs the change touches; every test only when the change set cannot be
-  read);
+- `./publish` selects whole-tree checks and pipeline tests from the inputs the change touches. An unknown read keeps
+  its check in scope. A publish with zero pipeline tests uses a tree lane apart from the wide slots. A comparable red
+  already on origin rings the publish incident and permits an unrelated landing. Evidence:
+  `design/specs/2026-12-01-publish-door-delta/`;
 - the nightly (the nightly check; finished mods only).
 
 **Risk, stated once.** A change can break a check that no declaration connects to it. The guards are the whole-mod

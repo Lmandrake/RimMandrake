@@ -25,4 +25,14 @@ The ordinary publish door ran 32 checks. Its shared queue accounted for 355 seco
 planted hardcoded rebound percentage and then passed against the shipped source. The mod stayed at its passed 0.2.0
 stage. The commit was `9d89575a1c989fb5fd4b92d1cfc6cb05c362140f`.
 
+The scoped command landed the ExplosiveKnockback rebound-journal check and its receipt in **103.57 seconds**
+(`3829381a761db597d0022afe9666df261a971791`). Its one offline check caught a planted wrong remainder, and one
+Gemini read passed. This change selected zero door checks. It took no whole-tree slot and ran no pipeline test.
+
+The first ArchSmall plan found two files to copy. The wrapper stopped on the deploy tool's drift exit code.
+After that handling was repaired, the command resumed from the same receipt. Plan, apply and verification took
+**18.11 seconds**. The DLL and source stamp in ArchSmall's Mods folder match the landed revision byte for byte.
+
+
+
 I chose the current Design Version plus a receipt over a new patch number because a pass tag must keep pointing at the snapshot that passed. I chose Gemini for a Codex maker over waiting for Claude capacity. I chose an optional offer on the status page over scheduling a walk. I chose a single reread of a reader's repair over repeating the full review.

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-publish-door-delta/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_publish_delta.py"
+}

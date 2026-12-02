@@ -1011,30 +1011,91 @@ def warn_owner_shard(top, named):
 TREE_CHECKS = os.path.join("src", "RimMandrake", "Utils", "publish_tree_checks.json")
 
 
-def tree_checks(top, changed, gate=None, *, landing=None):
-    """Owner by card 2026-11-12 ~8:25 PM PST: publish runs the fast whole-tree checks and refuses on red, naming it
-    (validation_map_and_rules.md rule 10). The list is TREE_CHECKS; a repo without it (a test fixture) runs nothing.
-    `changed`: the paths the local commits touch; only skip_when_only paths -> nothing runs. A check that times out
-    warns: it measured nothing, so it refuses nothing. A clone runs them on a full checkout (full_head_tree) of the
-    tree that lands (landing_rev: HEAD, or HEAD replayed onto a fresh origin/main when HEAD is behind it). -> None, or raises Refuse naming each red check and its fix."""
-    cfg_path = os.path.join(top, TREE_CHECKS)
-    if not os.path.isfile(cfg_path):
+def tree_selection(top, changed, cfg, *, missing=(), modes=None):
+    """Select whole-tree checks from declared inputs and the local Python import graph."""
+    checks = cfg.get("checks", ())
+    if changed is None or TREE_CHECKS in changed:
+        return list(checks)
+    if not changed:
+        return []
+    changes = set(changed)
+    code_changes = {p for p in changes if p.endswith((".py", ".json"))}
+    pipeline = pipeline_cfg(top) if any(c.get("pipeline_suffixes") for c in checks) else None
+    selected = []
+    for c in checks:
+        inputs = c.get("inputs")
+        excluded = c.get("exclude_inputs", ())
+        suffixes = c.get("pipeline_suffixes", ())
+        if (not isinstance(inputs, list) or not all(isinstance(g, str) and g for g in inputs)
+                or not isinstance(excluded, (list, tuple)) or not all(isinstance(g, str) and g for g in excluded)
+                or not isinstance(suffixes, (list, tuple)) or not all(isinstance(s, str) and s for s in suffixes)
+                or (suffixes and pipeline is None)):
+            selected.append(c)
+            continue
+        relevant = {p for p in changes if not any(fnmatch.fnmatchcase(p, x) for x in excluded)}
+        listed = any(fnmatch.fnmatchcase(p, g) for p in relevant for g in inputs)
+        listed |= bool(suffixes and any(p.endswith(tuple(suffixes)) and pipeline_scope([p], pipeline) for p in relevant))
+        if listed or (c.get("file_modes") and (modes is None or modes & changes)) or c["test"] in changes:
+            selected.append(c)
+        elif code_changes:
+            try:
+                reads = door_inputs(top, c["test"], missing, strict=True)
+            except (OSError, SyntaxError, ValueError):
+                selected.append(c)
+            else:
+                if reads & code_changes:
+                    selected.append(c)
+    return selected
+
+
+def changed_modes(top, base):
+    """True path set for new, removed and mode-changed files in the candidate."""
+    r = run(top, "diff", "--raw", "-z", "--no-renames", base, "HEAD", check=False)
+    if r.returncode:
         return None
+    fields = r.stdout.split("\0")
+    modes = set()
+    for meta, path in zip(fields[0::2], fields[1::2]):
+        old, new, *_ = meta.split()
+        if old.removeprefix(":") != new:
+            modes.add(path)
+    return modes
+
+
+def _run_selected_tree(top, changed, cfg, base, *, committed):
+    if not cfg or changed == [] or (changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ()))):
+        return
     skip = os.environ.get("RM_PUBLISH_SKIP_TREE_CHECKS", "").strip()
     if skip:
         print("tree checks SKIPPED by RM_PUBLISH_SKIP_TREE_CHECKS: %s" % skip)
-        return None
-    cfg = json.load(open(cfg_path, encoding="utf-8"))
+        return
+    listed = _gained_or_lost(top, base[0]) if base[0] and committed else None
+    missing = {p for p in listed or () if p.endswith(".py") and not os.path.exists(os.path.join(top, p))}
+    modes = changed_modes(top, base[0]) if base[0] and committed else None
+    selected = tree_selection(top, changed, cfg, missing=missing, modes=modes)
+    if selected:
+        _run_tree_checks(top, dict(cfg, checks=selected), base=base, committed=committed, changed=changed)
+    else:
+        print("tree checks: no check reads a changed path")
+
+
+def tree_checks(top, changed, gate=None, *, landing=None):
+    """Run the selected whole-tree checks on the committed candidate."""
+    if not os.path.isfile(os.path.join(top, TREE_CHECKS)):
+        return
+    cfg = _committed(top, TREE_CHECKS)
     if changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ())):
-        return None
+        return
+    # The standalone check has no known delta when called with no paths.
+    changed = changed or None
     if gate is not None:
-        gate.take("tree checks")                         # the full checkout and the checks wait for a machine slot
-    if is_clone_top(top):
-        rev, what = landing or landing_rev(top)
-        with full_head_tree(top, rev=rev, what=what, lands=True) as full:
-            cfg = _committed(full, TREE_CHECKS)         # the landing tree's own list: its tests are the ones checked out
-            return _run_tree_checks(full, cfg) if cfg else None
-    return _run_tree_checks(top, cfg)
+        gate.take("tree checks")
+    if not is_clone_top(top):
+        return _run_selected_tree(top, changed, cfg, (None, "no committed origin"), committed=False)
+    rev, what = landing or landing_rev(top)
+    base = door_base(top, rev)
+    with full_head_tree(top, rev=rev, what=what, lands=True) as full:
+        return _run_selected_tree(full, changed, _committed(full, TREE_CHECKS), base, committed=True)
 
 
 def runs_no_tree_check(top, changed, skip_globs):
@@ -1085,19 +1146,63 @@ def pipeline_cfg(tree):
     return shared_lists.read_pipeline_tests(tree)
 
 
+@contextlib.contextmanager
+def selection_tree(top, rev):
+    """A candidate index and its Python and JSON files, for selection before any wide slot."""
+    gitdir = out(top, "rev-parse", "--absolute-git-dir")
+    with tempfile.TemporaryDirectory(prefix=CHECKTREE_PREFIX + "selection-", dir=gitdir) as room:
+        run(top, "clone", "-q", "--shared", "--no-checkout", top, room)
+        run(room, "sparse-checkout", "set", "--no-cone", "*.py", "*.json")
+        run(room, "checkout", "-q", "--detach", rev)
+        yield room
+
+
 def door_checks(top, changed, *, landing=None):
-    """The whole-tree checks, then the pipeline checks, under one per-machine slot (treecheck_slots.SLOTS run at once,
-    the rest wait first come first served; RIMMANDRAKE_THROTTLE_TREECHECKS_WHEN_DISK_SATURATES_HANG_GUARDS_FIRE: six at
-    once saturated SteveDesktop's disk, 2026-11-24). A change that runs no door check takes no slot. Page:
-    design/specs/2026-11-24-treecheck-slots/boundary.md. A text-only change takes text_door instead, with no slot.
-    Raises Refuse as tree_checks and pipeline_checks do."""
-    if text_door(top, changed, landing=landing):
-        return
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import treecheck_slots
-    with treecheck_slots.Gate(os.path.join(RM_ROOT, TREECHECK_GATE)) as gate:
-        tree_checks(top, changed, gate, landing=landing)
-        pipeline_checks(top, changed, gate)
+    """Plan on the candidate, then take a wide slot only when pipeline tests will run."""
+    cfg = _committed(top, TREE_CHECKS)
+    pcfg = pipeline_cfg(top)
+    if not cfg and not pcfg:
+        return tree_checks(top, changed, landing=landing)
+    clone = is_clone_top(top)
+    rev, what = (landing or landing_rev(top)) if clone else ("HEAD", "working tree")
+    base = door_base(top, rev) if clone else (None, "no committed origin")
+    if clone and base[0] and changed is not None:
+        delta = run(top, "diff", "--name-only", "--no-renames", "-z", base[0], rev, check=False)
+        changed = sorted(set(changed) | set(filter(None, delta.stdout.split("\0")))) if not delta.returncode else None
+    skip_pipe = os.environ.get("RM_PUBLISH_SKIP_PIPELINE_CHECKS", "").strip()
+    if cfg and changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ())):
+        if not pipeline_scope(changed, pcfg) and (not clone or
+                run(top, "diff", "--quiet", rev, "--", TREE_CHECKS, PIPELINE_TESTS, check=False).returncode == 0):
+            return
+    if clone and run(top, "diff", "--quiet", rev, "--", TREE_CHECKS, PIPELINE_TESTS, check=False).returncode:
+        planning = selection_tree(top, rev)
+    elif clone and pipeline_scope(changed, pcfg) and not skip_pipe:
+        planning = selection_tree(top, rev)
+    else:
+        planning = contextlib.nullcontext(top)
+    with planning as tree:
+        cfg, pcfg = _committed(tree, TREE_CHECKS), pipeline_cfg(tree)
+        in_pipeline = pipeline_scope(changed, pcfg)
+        if in_pipeline and skip_pipe:
+            print("pipeline checks SKIPPED by RM_PUBLISH_SKIP_PIPELINE_CHECKS: %s" % skip_pipe)
+        selected = selected_pipeline(tree, changed, pcfg, base) if in_pipeline and not skip_pipe else []
+    is_text = cfg and text_only(changed, cfg.get("skip_when_only", ()), pcfg.get("pipeline_files", ()) if pcfg else ())
+    wide = selected and (not is_text or os.environ.get(TEXT_IN_SLOT_ENV, "").strip())
+    if wide:
+        import treecheck_slots
+        slot = treecheck_slots.Gate(os.path.join(RM_ROOT, TREECHECK_GATE))
+    else:
+        slot = contextlib.nullcontext()
+        print("door: %s, using the independent tree lane" % ("a text-only change" if is_text else
+              "no pipeline test selected"), flush=True)
+    with slot as gate:
+        if gate is not None:
+            gate.take("tree checks")
+        checkout = full_head_tree(top, rev=rev, what=what, lands=True, lane=None if wide else TEXT_LANE)
+        with checkout if clone else contextlib.nullcontext(top) as tree:
+            _run_selected_tree(tree, changed, _committed(tree, TREE_CHECKS), base, committed=clone)
+            if selected:
+                run_selected_pipeline(tree, selected, pcfg, base, committed=clone)
 
 
 # Rule and design text: a .md path outside these folders (code, hooks and briefs live in them) that no pipeline_files
@@ -1116,61 +1221,6 @@ def text_only(changed, skip_globs, pipeline_globs):
                               and not any(fnmatch.fnmatch(p, g) for g in pipeline_globs) for p in rest)
 
 
-def text_door(top, changed, *, landing=None):
-    """The door of a text-only change (text_only): no tree-check slot. It runs the whole-tree checks that read text
-    (every check not marked `"reads_text": false` in publish_tree_checks.json) and the pipeline tests whose `inputs`
-    the change matches (`any_change`), on the machine's text tree (full_head_tree lane TEXT_LANE: one kept full checkout,
-    reused, one text publish at a time), and refuses on a red as the ordinary door does. On a machine that keeps one
-    check tree (TEXT_IN_SLOT_ENV set) it waits for the tree-check slot and runs on the slot's kept tree instead. -> True
-    when it took the change, False when the ordinary door takes it (not text only, or no check list here)."""
-    if not os.path.isfile(os.path.join(top, TREE_CHECKS)):
-        return False
-    tcfg = json.load(open(os.path.join(top, TREE_CHECKS), encoding="utf-8"))
-    pcfg = pipeline_cfg(top)                   # None: no pipeline list here, so no path is a pipeline file
-    if not text_only(changed, tcfg.get("skip_when_only", ()), pcfg["pipeline_files"] if pcfg else ()):
-        return False
-    clone = is_clone_top(top)
-    if clone:
-        rev, what = landing or landing_rev(top)
-    if clone and os.environ.get(TEXT_IN_SLOT_ENV, "").strip():
-        print("door: a text-only change (%d path(s)): this machine keeps one check tree (%s), so the checks that read "
-              "text wait for its tree-check slot and run on its kept tree" % (len(changed), TEXT_IN_SLOT_ENV), flush=True)
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import treecheck_slots
-        with treecheck_slots.Gate(os.path.join(RM_ROOT, TREECHECK_GATE)) as gate:
-            gate.take("text checks")
-            with full_head_tree(top, rev=rev, what=what, lands=True) as full:
-                _text_checks(top, full, changed, committed=True)
-        return True
-    print("door: a text-only change (%d path(s)): the checks that read text run on the machine's text tree, with no "
-          "tree-check slot" % len(changed), flush=True)
-    if clone:
-        with full_head_tree(top, rev=rev, what=what, lands=True, lane=TEXT_LANE) as full:
-            _text_checks(top, full, changed, committed=True)
-    else:
-        _text_checks(top, top, changed)
-    return True
-
-
-def _text_checks(top, tree, changed, committed=False):
-    """Run text_door's checks in `tree` (the landing commit's own lists). Raises Refuse on a red."""
-    tcfg = _committed(tree, TREE_CHECKS)
-    if os.environ.get("RM_PUBLISH_SKIP_TREE_CHECKS", "").strip():
-        print("tree checks SKIPPED by RM_PUBLISH_SKIP_TREE_CHECKS: %s" % os.environ["RM_PUBLISH_SKIP_TREE_CHECKS"].strip())
-    elif tcfg:
-        checks = [c for c in tcfg.get("checks", ()) if c.get("reads_text", True) is not False]
-        if checks:
-            _run_tree_checks(tree, dict(tcfg, checks=checks))
-    pcfg = pipeline_cfg(tree)
-    if not pcfg or not _any_change_hit(changed, pcfg):
-        return
-    if os.environ.get("RM_PUBLISH_SKIP_PIPELINE_CHECKS", "").strip():
-        print("pipeline checks SKIPPED by RM_PUBLISH_SKIP_PIPELINE_CHECKS: %s"
-              % os.environ["RM_PUBLISH_SKIP_PIPELINE_CHECKS"].strip())
-        return
-    _run_pipeline_checks(tree, changed, pcfg, door_base(top), committed=committed)
-
-
 def polish_door_check(top):
     """A helper run's new polish.md line about a file it changed, with no `risk:` part, is returned to the run with the
     rule (polish_door.py; CLAUDE.md §Touching code has a cost). Raises Refuse; the caller takes the commit off HEAD."""
@@ -1182,7 +1232,7 @@ def polish_door_check(top):
         raise Refuse(msg)
 
 
-def door_inputs(top, test):
+def door_inputs(top, test, missing=(), *, strict=False):
     """-> repo-relative paths a pipeline test's verdict is taken to depend on: the test, the repo .py files it imports or
     names (transitively; run_selftests' reader, without its whole-directory sweep, which would tie every rimflow test to
     every rimflow file), and each one's same-stem .json beside it (red_dispatch.json, maturation_dispatch.json)."""
@@ -1191,13 +1241,16 @@ def door_inputs(top, test):
     import run_selftests as RS
     root = Path(top).resolve()
     t = (root / test).resolve()
+    if strict and not t.is_file():
+        raise FileNotFoundError(test)
     seen, todo = set(), [t]
     while todo:
         f = todo.pop()
-        if f in seen or not f.is_file():
+        if f in seen:
             continue
         seen.add(f)
-        todo += [c for c in RS._direct_deps(f, root) if c not in seen]
+        if f.is_file():
+            todo += [c for c in RS._direct_deps(f, root, missing, strict=strict) if c not in seen]
     out = set()
     for f in seen:
         out.add(f.relative_to(root).as_posix())
@@ -1310,30 +1363,38 @@ def _gained_or_lost(top, base):
     if r.returncode:
         return None
     f = (r.stdout or "").split("\0")
-    return {f[i + 1] for i in range(0, len(f) - 1, 2) if f[i] in ("A", "D")}
+    return {f[i + 1] for i in range(0, len(f) - 1, 2) if f[i] in ("A", "D", "T")}
+
+
+def pipeline_scope(changed, cfg):
+    return bool(cfg and (changed is None or any(fnmatch.fnmatchcase(p, g)
+                for p in changed for g in cfg.get("pipeline_files", ())) or _any_change_hit(changed, cfg)))
+
+
+def selected_pipeline(top, changed, cfg, base):
+    return narrow_by_reads(top, pipeline_selection(top, changed, cfg), changed, base, cfg)
+
+
+def run_selected_pipeline(top, selected, cfg, base, *, committed):
+    return _run_tree_checks(top, {"checks": selected, "timeout_s": cfg.get("timeout_s", CHECK_CAP_S)},
+                            what="pipeline check", base=base, committed=committed)
 
 
 def _run_pipeline_checks(top, changed, cfg, base=(None, "not asked"), committed=False):
-    sel = pipeline_selection(top, changed, cfg)
-    if not sel:
-        print("pipeline checks: a pipeline file changed, no pipeline test reads it")
-        return 0.0
-    sel = narrow_by_reads(top, sel, changed, base, cfg)
+    sel = selected_pipeline(top, changed, cfg, base)
     if not sel:
         print("pipeline checks: no pipeline test read a changed path")
         return 0.0
-    wall = _run_tree_checks(top, {"checks": sel, "timeout_s": cfg.get("timeout_s", CHECK_CAP_S)}, what="pipeline check",
-                            base=base, committed=committed)
-    return wall
+    return run_selected_pipeline(top, sel, cfg, base, committed=committed)
 
 
-def door_base(top):
+def door_base(top, rev="HEAD"):
     """-> (sha, None): the commit this change sits on (HEAD's merge base with origin/main), which a red pipeline test is
     re-run on; or (None, why) when there is none to read."""
     _, track, _label = target_ref(top)
     if not ref_exists(top, track):
         return None, "no %s in this clone" % track
-    r = run(top, "merge-base", "HEAD", track, check=False)
+    r = run(top, "merge-base", rev, track, check=False)
     sha = (r.stdout or "").strip()
     if r.returncode or not sha:
         return None, "git merge-base HEAD %s: %s" % (track, (r.stderr or "").strip() or "no common commit")
@@ -1392,7 +1453,7 @@ def _norm(ln, tree):
     return TMP_RX.sub("<TMP>", ln)
 
 
-def red_signature(o, tree, rc):
+def red_signature(o, tree, rc, *, strict_details=False):
     """Count failed case names, any traceback, and the exit code, retaining raw lines for the refusal.
 
     Undelimited legacy lines keep their text after normalizing known readings and paths. An aggregate alone gives
@@ -1401,14 +1462,14 @@ def red_signature(o, tree, rc):
     keys, raw = collections.Counter(), {}
     lines = [ln.strip() for ln in o.splitlines() if ln.strip()]
     crash_at = next((i for i, ln in enumerate(lines) if ln.startswith("Traceback (most recent call last):")), len(lines))
-    for ln in lines:
+    for ln in red_reading(o, n=len(lines)) if strict_details else lines:
         status = FAIL_RX.match(ln)
         if not status or CASE_SUMMARY_RX.fullmatch(ln):
             continue
         body = ln[status.end():].removeprefix(":").lstrip()
         if not body:
             continue
-        name, *detail = CASE_DETAIL_RX.split(body, maxsplit=1)
+        name, *detail = CASE_DETAIL_RX.split(body, maxsplit=1) if not strict_details else [body]
         if not detail:
             name = ACCEPT_SHA_RX.sub(r"\g<1>N", _norm(name, tree))
         key = (status[1], name)
@@ -1433,7 +1494,7 @@ def _short_head(tree):
 
 
 @contextlib.contextmanager
-def _head_rerun_tree(top, committed):
+def _head_rerun_tree(top, committed, *, lands=None):
     """The tree of split_pre_existing's re-run of HEAD's commit. committed (the door ran on a check tree of HEAD's
     commit): that tree itself, made exact again by _reuse_kept, so no second checkout of the commit it holds
     (RIMMANDRAKE_FIT_PUBLISH_PROOF_TREES_STEVEDESKTOP_POOL_DISK: while both of the machine's kept trees were held, a red
@@ -1442,19 +1503,22 @@ def _head_rerun_tree(top, committed):
     exact, a tree of its own (full_head_tree)."""
     if committed:
         src = _kept_top_of(top)
-        why = _reuse_kept(src, top, out(top, "rev-parse", "HEAD")) if src else "it names no clone"
+        head = out(top, "rev-parse", "HEAD")
+        why = _reuse_kept(src, top, head) if src else "it names no clone"
         if why is None:
+            if lands:
+                run(top, "update-ref", "refs/remotes/origin/main", head)
             print("tree checks: a red test re-run of HEAD's commit runs in the checks' own tree, made exact again "
                   "(no second checkout)", flush=True)
             yield top
             return
         print("tree checks: the checks' own tree cannot be made exact again for a red test re-run (%s): HEAD's commit "
               "gets a tree of its own" % why, flush=True)
-    with full_head_tree(top, rev="HEAD", what="HEAD's commit") as t:
+    with full_head_tree(top, rev="HEAD", what="HEAD's commit", lands=lands) as t:
         yield t
 
 
-def split_pre_existing(top, base, red, run_one, committed=False, flaky=None):
+def split_pre_existing(top, base, red, run_one, committed=False, flaky=None, *, strict_details=False):
     """RIMMANDRAKE_REPAIR_TWO_GAMES_DOOR_TEST_BLOCKS_EVERY_PUBLISH (A3, A4): re-run each red test on the base commit, in a
     throwaway shared clone, beside a run on HEAD's commit (_head_rerun_tree: the checks' own tree when the door ran on
     HEAD's commit, else another; the door's own run may have read the working tree; the comparison is commit to commit). red: [(c, output, rc)]. -> (still_red [(c, o, note)], pre_existing [(c, o, note)]).
@@ -1471,8 +1535,8 @@ def split_pre_existing(top, base, red, run_one, committed=False, flaky=None):
         return [(c, o, "origin/main's reading UNMEASURED (%s): not proved pre-existing" % why) for c, o, _rc in red], []
     still, pre = [], []
     try:
-        with _head_rerun_tree(top, committed) as htree, \
-                full_head_tree(top, rev=sha, what="the base") as tree:
+        with _head_rerun_tree(top, committed, lands=True if strict_details else None) as htree, \
+                full_head_tree(top, rev=sha, what="the base", lands=True if strict_details else None) as tree:
             here = [x for x in red if os.path.isfile(os.path.join(tree, x[0]["test"]))]
             hsha = _short_head(htree)
             with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
@@ -1499,8 +1563,8 @@ def split_pre_existing(top, base, red, run_one, committed=False, flaky=None):
         if rc == 0:
             still.append((c, o, "green on origin/main %s: this change turned it red" % sha[:10]))
             continue
-        now, raw = red_signature(ho, htree, hrc)
-        was, wraw = red_signature(bo, tree, rc)
+        now, raw = red_signature(ho, htree, hrc, strict_details=strict_details)
+        was, wraw = red_signature(bo, tree, rc, strict_details=strict_details)
         if now is None or was is None:
             still.append((c, o, "red on origin/main %s too, but %s %s: not proved pre-existing" % (
                 sha[:10], "at HEAD's commit" if now is None else "there", raw if now is None else wraw)))
@@ -1544,13 +1608,12 @@ CHECKTREE_PREFIX = "rm-treecheck-"
 # Page: design/specs/2026-11-25-treecheck-kept-tree/boundary.md.
 CHECKTREE_KEPT = CHECKTREE_PREFIX + "kept"   # a clone's own kept tree, the old layout: removed when found
 CHECKTREE_KEPT_LOCK = CHECKTREE_KEPT + ".lock"
-# The machine's one kept tree of text-only publishes (text_door), beside the slot trees under kept_root(); one text
-# publish holds it at a time and the next waits for it, saying so every PUSH_LOCK_SAY_S.
+# The independent kept tree for small publishes, beside the slot trees under kept_root().
+# Small publishes take turns here without holding a wide slot.
 TEXT_LANE = CHECKTREE_PREFIX + "text"
 # Set on a machine that keeps ONE check tree (SteveDesktop's testcentre_env.sh, with RM_TREECHECK_SLOTS=1; his card of
-# 2026-11-29 "One check tree, and repack": its 80 GB disk held three trees, 15 GB): text_door takes the tree-check slot
-# and the slot's kept tree, and the machine keeps no text tree. Its cost, which he accepted: a text publish there waits
-# in the slot's line behind code publishes.
+# 2026-11-29 "One check tree, and repack": its 80 GB disk held three trees, 15 GB). Text with pipeline tests uses
+# the wide slot on this machine. A publish with no pipeline tests still gets the independent lane.
 TEXT_IN_SLOT_ENV = "PUBLISH_TEXT_IN_SLOT"
 KEPT_ROOT_ENV = "PUBLISH_KEPT_ROOT"          # the machine's kept trees (default <RM_ROOT>/treecheck-kept)
 KEPT_N_ENV = "PUBLISH_KEPT_TREES"            # how many (default treecheck_slots.slots_n(): one per slot)
@@ -1776,7 +1839,7 @@ def _take_kept(top, gitdir):
 
 def _drop_extra_kept(root):
     """Remove each kept tree under `root` that this machine's settings do not keep: a slot tree past kept_n(), and the
-    text tree when the text door takes the slot (TEXT_IN_SLOT_ENV). A held tree stays (its flock is tried, never waited
+    independent tree when this machine keeps only one tree (TEXT_IN_SLOT_ENV). A held tree stays (its flock is tried, never waited
     for). A publish that ran without the machine's settings makes such a tree, and a kept tree stays for good, so on
     SteveDesktop's 80 GB disk the owner's one check tree (card of 2026-11-29) became two again on 2026-11-30."""
     keep = {CHECKTREE_PREFIX + "kept-%d" % i for i in range(kept_n())}
@@ -1844,7 +1907,7 @@ def _take_lane(top, gitdir, lane):
             pass
         if said is None or time.monotonic() - said >= PUSH_LOCK_SAY_S:
             said = time.monotonic()
-            print("publish: waiting %d s for the %s tree (another text publish holds it)" % (said - t0, lane),
+            print("publish: waiting %d s for the %s tree (another small publish holds it)" % (said - t0, lane),
                   file=sys.stderr, flush=True)
         time.sleep(0.2)     # budget: ends no work: how often a waiter looks; the holder's own checks are bounded
 
@@ -1997,9 +2060,31 @@ def died_on_enomem(rc, output):
     return rc not in (0, None) and bool(ENOMEM_RX.match(last))
 
 
-def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False):
-    """base: (sha, why) from door_base for the pipeline checks, whose reds are re-run on it (split_pre_existing); None
-    for the whole-tree checks, which refuse on any red."""
+def tree_red_alarm(top, test, reason):
+    """Use the existing publish incident route for a confirmed red on the real tree."""
+    if kept_root(top) is None or os.environ.get("RM_UNDER_SELFTEST"):
+        return
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "rimflow"))
+    import incident
+    try:
+        incident.signal({"incident": {"enabled": True}}, "publish:tree_red:" + test, reason, time.time())
+    except (OSError, RuntimeError, ValueError) as exc:
+        print(f"WARNING: could not record the publish incident for {test}: {exc}")
+
+
+def changed_red_input(top, c, output, changed):
+    """A changed check or a changed path cited by its failure still owns the red."""
+    if changed is None:
+        return True
+    if set(changed) & door_inputs(top, c["test"]):
+        return True
+    diagnostic = "\n".join(red_reading(output, n=len(output.splitlines()))).replace(top.rstrip("/") + "/", "")
+    return any(re.search(r"(?<![\w.-])" + re.escape(path) + r"(?![\w./-])", diagnostic)
+               for p in changed for path in (p, p.removeprefix("src/"), os.path.basename(p)))
+
+
+def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, changed=None):
+    """Run a set of checks and distinguish comparable reds on the origin commit."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import progress_guard       # a hung check ends on no progress; a slow one on a loaded machine does not
     import treecheck_slots      # each check holds one of the machine's check slots while it runs, across all publishes
@@ -2037,7 +2122,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False):
         with own_dir("publish_check", prefix="publish_check_", signals=False) as tdir:
             try:
                 argv = [sys.executable, os.path.join(tree, c["test"])] + [str(x) for x in c.get("args") or []]
-                rec = os.path.join(tdir, "door_reads.rec") if base is not None else None
+                rec = os.path.join(tdir, "door_reads.rec") if what == "pipeline check" else None
                 e = dict(env, TMPDIR=tdir, **{treecheck_slots.CHECK_HELD_ENV: str(os.getpid())})
                 settings_report = None
                 if tree == top and (base is not None or os.path.basename(c["test"]).startswith("selftest")):
@@ -2072,14 +2157,25 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False):
     if red and base is not None:
         settings_red = [row for row in red if row[1].startswith("FAIL live settings read:")]
         other_red = [row for row in red if not row[1].startswith("FAIL live settings read:")]
-        red, pre = split_pre_existing(top, base, other_red, one, committed=committed, flaky=flaky)
+        red, pre = split_pre_existing(top, base, other_red, one, committed=committed, flaky=flaky,
+                                     strict_details=what == "tree check")
         red.extend((c, o, "the test must name a fixture") for c, o, _rc in settings_red)
+        if what == "tree check":
+            unrelated = []
+            for c, o, note in pre:
+                if changed_red_input(top, c, o, changed):
+                    red.append((c, o, note + "; the change touches its check or reported input"))
+                else:
+                    unrelated.append((c, o, note))
+            pre = unrelated
         for c, o, note in flaky:
             fails = red_reading(o)
             print("WARNING: FLAKY, not refused: %s %s is %s (%s). A defect of its own to fix and file. rerun: python3 %s"
                   % (what, c["test"], note, "; ".join(fails) or "no FAIL line", c["test"]))
         for c, o, note in pre:
             fails = red_reading(o)
+            if what == "tree check":
+                tree_red_alarm(top, c["test"], " | ".join(fails) or note)
             print("WARNING: PRE-EXISTING RED, not refused: %s %s is %s (%s). Your change did not make it; it is a defect "
                   "of its own to fix and file. rerun: python3 %s" % (what, c["test"], note,
                                                                    "; ".join(fails) or "no FAIL line", c["test"]))
@@ -2110,8 +2206,8 @@ def _changed_since_origin(top):
     _, track, _label = target_ref(top)
     if not ref_exists(top, track):
         return None
-    r = run(top, "diff", "--name-only", "%s...HEAD" % track, check=False)
-    return [p for p in (r.stdout or "").splitlines() if p]
+    r = run(top, "diff", "--name-only", "--no-renames", "-z", "%s...HEAD" % track, check=False)
+    return [p for p in (r.stdout or "").split("\0") if p] if r.returncode == 0 else None
 
 
 SKIP_VARS = ("RM_PUBLISH_SKIP_TREE_CHECKS", "RM_PUBLISH_SKIP_PIPELINE_CHECKS")

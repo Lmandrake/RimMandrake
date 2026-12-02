@@ -752,13 +752,15 @@ def land(root, work, draft, row, message):
 
 
 DEPLOY_TOOL = "src/RimMandrake/Utils/deploy_custom_mods.py"
+DEPLOY_HOLDS = "src/DEPLOY_HOLD.txt"
+BIOME_MANIFEST = "src/RimMandrake/Biomes.compose.json"
 deploy_process = subprocess.run
 
 
-def deploy_inputs(root, sha, mod):
+def deploy_payload(root, sha, mod):
     import biomes_compose
 
-    manifest = blob(root, sha, "src/" + biomes_compose.MANIFEST_REL)
+    manifest = blob(root, sha, BIOME_MANIFEST)
     manifest = json.loads(manifest) if manifest else None
     members = biomes_compose.composed_entries(manifest) if manifest else []
     folded = any(entry["source"] == mod for entry in members)
@@ -766,26 +768,64 @@ def deploy_inputs(root, sha, mod):
     if folded:
         payload.update(RR.mod_root(entry["source"]) for entry in members)
         payload.add(RR.mod_root(manifest["shell"]["source"]))
+    return (["--compose", "biomes"] if folded else ["--mod", mod]), payload
+
+
+def deploy_inputs(root, sha, mod):
+    options, payload = deploy_payload(root, sha, mod)
 
     def inputs(path):
         return (path.startswith(("src/RimMandrake/Utils/", "src/RimMandrake/rimflow/",
                                  "infrastructure/state/modlists/"))
-                or path == "src/" + biomes_compose.MANIFEST_REL
+                or path in (BIOME_MANIFEST, DEPLOY_HOLDS)
                 or (path.startswith("src/") and path.endswith(".xml"))
                 or any(RR.covers(folder, path) for folder in payload))
 
-    return (["--compose", "biomes"] if folded else ["--mod", mod]), inputs
+    return options, inputs
 
 
 def deploy(root, sha, mod, game):
     options, inputs = deploy_inputs(root, sha, mod)
     with input_checkout(root, sha, inputs) as tree:
         argv = [sys.executable, DEPLOY_TOOL, "--instance", game, *options]
-        for flags in ([], ["--apply"]):
-            result = deploy_process([*argv, *flags], cwd=tree, timeout=JC.RUN_TIMEOUT_S)
-            if result.returncode:
-                act = "apply" if flags else "plan"
-                raise Refused(f"{mod} already published at {sha}; {game} deploy {act} failed")
+        plan_result = deploy_process(argv, cwd=tree, timeout=JC.RUN_TIMEOUT_S, capture_output=True, text=True)
+        print(plan_result.stdout, end="", flush=True)
+        if plan_result.stderr:
+            print(plan_result.stderr, end="", file=sys.stderr)
+        # The deploy tool returns 1 for a completed plan with files to copy.
+        summary = {0: "Everything in sync.", 1: "Drift found. Re-run with --apply to deploy."}
+        if (plan_result.returncode not in summary
+                or not plan_result.stdout.rstrip().endswith(summary[plan_result.returncode])
+                or "DEF GUARD: --apply of this plan would be REFUSED" in plan_result.stdout):
+            raise Refused(f"{mod} already published at {sha}; {game} deploy plan failed")
+        applied = deploy_process([*argv, "--apply"], cwd=tree, timeout=JC.RUN_TIMEOUT_S)
+        if applied.returncode:
+            raise Refused(f"{mod} already published at {sha}; {game} deploy apply failed")
+
+
+def landed_tweak(root, mod, message, upstream, paths):
+    """Recover the receipt when a sync already brought the reviewed bytes into this clone."""
+    sha = git(root, "--literal-pathspecs", "log", "-1", "--format=%H", upstream, "--", *paths).decode().strip()
+    if not sha:
+        return None
+    delta = changes(root, sha + "^", sha)
+    extra = set(delta).difference(paths)
+    if not set(paths).issubset(delta) or len(extra) != 1:
+        return None
+    ident = Path(next(iter(extra))).stem
+    if not re.fullmatch(r"[0-9a-f]{64}", ident) or extra != {receipt_path(mod, ident)}:
+        return None
+    row = receipt_at(root, mod, ident, sha)
+    return sha if row and row["subject"] == message and sorted(row["paths"]) == sorted(paths) else None
+
+
+def resume_deploy(root, mod, game, sha, upstream):
+    stage = read_json(root, upstream, concept(mod) + "/version/stage_record.json").get("stage")
+    require_idle(root, mod, stage)
+    _, payload = deploy_payload(root, sha, mod)
+    if changes(root, sha, upstream, *sorted(payload), BIOME_MANIFEST, DEPLOY_HOLDS):
+        raise Refused(f"{mod} already published at {sha}; deploy the current mod from a synced clone")
+    deploy(root, sha, mod, game)
 
 
 def run(root, args):
@@ -815,12 +855,14 @@ def run(root, args):
             print(f"Tweak {ident[:10]} already published for {mod}")
             if game:
                 sha = git(root, "log", "-1", "--format=%H", upstream, "--", receipt_path(mod, ident)).decode().strip()
-                stage = read_json(root, upstream, concept(mod) + "/version/stage_record.json").get("stage")
-                require_idle(root, mod, stage)
-                if changes(root, sha, upstream, RR.mod_root(mod), "src/RimMandrake/Biomes.compose.json"):
-                    raise Refused(f"{mod} already published at {sha}; deploy the current mod from a synced clone")
-                deploy(root, sha, mod, game)
+                resume_deploy(root, mod, game, sha, upstream)
             return
+        if game and not changes(root, base, cand):
+            sha = landed_tweak(root, mod, args.message, upstream, paths)
+            if sha:
+                print(f"PUBLISHED {sha} (recovered Tweak receipt for {mod})", flush=True)
+                resume_deploy(root, mod, game, sha, upstream)
+                return
         refuse_pipeline(paths, pipeline_at(root, upstream))
         if git(root, "merge-base", "--is-ancestor", base, upstream, missing=True) is None:
             raise Refused("This clone has unpublished commits. Publish those separately, then rerun the Tweak")

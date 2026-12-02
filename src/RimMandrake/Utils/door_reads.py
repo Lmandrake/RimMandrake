@@ -21,6 +21,7 @@ Else, and when there is no record, or the record holds a read the hook cannot se
 keeps its import closure for that test. Page: design/specs/2026-11-26-door-reads/boundary.md.
 """
 import hashlib
+import fnmatch
 import json
 import os
 import posixpath
@@ -30,9 +31,8 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOOK_DIR = os.path.join(HERE, "door_reads_hook")
-FORMAT = 3          # 3 (2026-11-28): records may hold "lists" (git ls-files listings), which a door of format 2 cannot
-#                     read, so it must not take them as deciding. A record of format 2 has no "lists" and still decides.
-FORMATS = (2, 3)    # the formats relation reads
+FORMAT = 4          # Git subtree reads have their own field, distinct from a Python file open.
+FORMATS = (2, 3, 4)
 PYC = re.compile(r"^(?:(.*)/)?__pycache__/([^/.]+)\.[^/]+\.pyc$")
 # children that read no file of the tree whatever folder they start in
 NO_READ = frozenset(("true", "false", "sleep", "systemd-cat", "wslpath", "date", "echo", "nproc", "uname", "id",
@@ -164,12 +164,13 @@ def _git_reads(argv, cwd=None, lists=None):
 def parse(rec):
     """-> {"files": set, "dirs": set, "lists": set, "unknown": [why, ...]} from a record file the hook wrote (no file:
     unknown). lists: the prefixes that a `git ls-files` child listed the names under (_ls_listing)."""
-    files, dirs, unknown, lists = set(), set(), [], []
+    files, dirs, unknown, lists, git_paths = set(), set(), [], [], set()
     try:
         with open(rec, encoding="utf-8", errors="replace") as f:
             lines = f.read().splitlines()
     except FileNotFoundError:
-        return {"files": files, "dirs": dirs, "lists": set(), "unknown": ["the hook wrote no record"]}
+        return {"files": files, "dirs": dirs, "lists": set(), "git_paths": git_paths,
+                "unknown": ["the hook wrote no record"]}
     for ln in lines:
         kind, _, text = ln.partition(" ")
         if kind == "R":
@@ -198,11 +199,12 @@ def parse(rec):
                     unknown.append(why)
                 else:
                     files |= got
+                    git_paths |= got
                 continue
             unknown.append("a %s child aimed at the tree" % (exe or "nameless"))
         elif ln.strip():
             unknown.append("an unreadable record line: %s" % ln[:120])        # cut-ok: names the line, decides nothing
-    return {"files": files, "dirs": dirs, "lists": set(lists), "unknown": unknown}
+    return {"files": files, "dirs": dirs, "lists": set(lists), "git_paths": git_paths, "unknown": unknown}
 
 
 def tree_blobs(git, rev):
@@ -268,6 +270,7 @@ def keep(store, test, rec, blobs):
     files = {p: b.get(p) for p in sorted(reads["files"])}
     doc = {"format": FORMAT, "test": test, "files": files,
            "dirs": {d: names.get(d, []) for d in sorted(reads["dirs"])}, "lists": sorted(reads["lists"]),
+           "git_paths": sorted(reads["git_paths"]),
            "unknown": reads["unknown"][:20]}
     key = hashlib.sha1(json.dumps(sorted((p, v) for p, v in files.items() if p.endswith(".py"))).encode()).hexdigest()
     d = _dir(store, test)
@@ -329,15 +332,17 @@ def relation(store, test, changed, blobs, listed=None):
         return "unknown", "its record holds a read the hook cannot see (%s)" % doc["unknown"][0]
     files, dirs = doc.get("files") or {}, doc.get("dirs") or {}
     changed = set(changed) | set(listed or ())
+    names_changed = changed if listed is None else set(listed)
+    git_paths = doc.get("git_paths") or ()
     if test in changed:
         return "touched", "the change edits the test itself"
     for p in changed:
         if p in files:
             return "touched", "it read %s" % p
-        if (p.rpartition("/")[0] or ".") in dirs:
+        if p in names_changed and (p.rpartition("/")[0] or ".") in dirs:
             return "touched", "it listed %s" % (p.rpartition("/")[0] or ".")
-        if any(p.startswith(f.rstrip("/") + "/") for f in files):
-            return "touched", "it read a folder holding %s" % p
+        if any(p.startswith(f.rstrip("/") + "/") or (GLOB.search(f) and fnmatch.fnmatchcase(p, f)) for f in git_paths):
+            return "touched", "a Git read covered %s" % p
         # a folder it listed higher up gains an entry when p sits in a folder that is new there (a glob of
         # specs/*/page.md, or a walk, finds the file in it)
         parts = p.split("/")
@@ -346,9 +351,12 @@ def relation(store, test, changed, blobs, listed=None):
             if up in dirs and parts[k] not in (dirs[up] or ()):
                 return "touched", "it listed %s, which gains %s" % (up, parts[k])
     lists = doc.get("lists") or []
-    for p in sorted(changed if listed is None else set(listed)):
+    for p in sorted(names_changed):
         x = _in_listing(p, lists)
         if x is not None:
             return "touched", "its git ls-files lists %s, which gains or loses %s" % (x or "the whole tree", p)
+    if doc["format"] < 4 and any(blob is None and p.startswith(f.rstrip("/") + "/")
+                                for f, blob in files.items() for p in changed):
+        return "unknown", "its older record cannot tell a directory open from a Git subtree read"
     return "not touched", "it read none of the changed paths (%d files, %d folders%s)" % (
         len(files), len(dirs), ", %d git ls-files listings" % len(lists) if lists else "")

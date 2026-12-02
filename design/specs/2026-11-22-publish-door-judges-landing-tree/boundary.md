@@ -39,8 +39,8 @@ that stops replay refuses the publish with the local commits intact. The orderin
   and that publishes an unrelated path after origin repaired the check, lands: `publish` prints `PUBLISHED`.
 - **a-red-the-commit-makes-is-refused-on-the-landing-tree.** A commit that turns a whole-tree check red is refused on the
   replayed tree, naming the check and its fix, and the commit is undone, whether the clone is behind origin or not.
-- **a-red-origin-has-not-repaired-is-still-refused.** When origin itself is still red on a whole-tree check, a clone
-  behind it is refused naming that check, as an up-to-date clone is.
+- **a-red-origin-has-not-repaired-warns.** A comparable red on the landing tree and its origin base warns. A new red
+  still refuses. See [Publish door selection boundary](../2026-12-01-publish-door-delta/boundary.md).
 - **a-check-that-died-on-enomem-runs-again.** A check whose last output line is an `OSError: [Errno 12]` or `MemoryError`
   traceback measured nothing: it runs once more, alone, and the output says so. The second reading stands, so a red
   one, or a second out of memory, is refused. A check's own FAIL text that names the words is a red and runs once

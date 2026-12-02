@@ -74,10 +74,8 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
 - **a-text-publish-passes-held-slots.** While both slots are held, a publish of only rule or design text lands: every
   changed path is a `skip_when_only` path or a `.md` file outside `src/`, `.claude/` and `infrastructure/githooks/` that
   no `pipeline_files` glob names (`publish.py text_only`). Such a publish takes no slot. It runs on the machine's text
-  tree (a kept full checkout of the landing commit, `TEXT_LANE`): every whole-tree check that is not marked
-  `"reads_text": false`, and the pipeline tests whose `inputs` the change matches (`any_change`, such as
-  `selftest_conductor_authority.py` for `CLAUDE.md`). A red check refuses it, as at the ordinary door. A publish that
-  changes code, a def, a test, a hook, a brief or a pipeline page, alone or with text, still waits for a slot. Design
+  tree (a kept full checkout of the landing commit, `TEXT_LANE`). The declared path and read relations select its
+  checks. Code, defs or text that select no pipeline tests also use this lane. A new or related red refuses. Design
   (2026-11-26, `RIMMANDRAKE_BUILD_RULING_FAST_PATH_SENTENCE_TOOK_NINETY_MINUTES`): on 2026-11-26 the owner's
   one-sentence ruling, carried into `standing_rulings.md`, waited over 50 min in this line. At 5:35 PM PST that day the
   line held 7 waiters, the oldest 35 min. With two planted holders, a Markdown-only publish was still waiting after 30 s
@@ -90,12 +88,12 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   run waited 443 s and 638 s for a slot.
 
 - **a-one-tree-machine-checks-text-in-its-slot.** A machine can be set to keep one check tree: `RM_TREECHECK_SLOTS=1`
-  and `PUBLISH_TEXT_IN_SLOT=1` (`publish.py TEXT_IN_SLOT_ENV`). There a text-only publish waits for the one tree-check
-  slot, says so, and runs its text checks on the slot's kept tree (`rm-treecheck-kept-0`). The machine makes no text
-  tree. A publish there that takes a kept tree first removes each free tree that the settings do not keep (a slot tree
+  and `PUBLISH_TEXT_IN_SLOT=1` (`publish.py TEXT_IN_SLOT_ENV`). There a text publish that selects a pipeline test waits for the one tree-check
+  slot, says so, and runs its selected checks on the slot's kept tree (`rm-treecheck-kept-0`). A publish with no pipeline test
+  uses the independent lane even on this machine. A publish there that takes a kept tree first removes each free tree that the settings do not keep (a slot tree
   past the one, the text tree), under its lock; a held one stays (`publish.py _drop_extra_kept`). On 2026-11-30 a run
   launched before its launcher carried the settings made the text tree again on SteveDesktop, and a kept tree stays for
-  good. The promise above (a text publish passes held slots) does not hold on such a machine. Design (2026-11-30,
+  good. A seeded small lane may exist while a wide landing holds the slot. Design (2026-11-30,
   `RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS`): the owner's card of 2026-11-29, "One check tree, and
   repack", for SteveDesktop's 80 GB disk, which held three trees of 5.2 GB (two slot trees and the text tree). The cost
   that he accepted: publishes there check one at a time, so a text publish waits behind code publishes. Set in

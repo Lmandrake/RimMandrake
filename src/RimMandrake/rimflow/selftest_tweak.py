@@ -291,14 +291,28 @@ def t_deploy_reads_the_landed_change():
                 assert (cwd / DEF).read_bytes() == T.blob(root, base, DEF)
                 assert argv[-4:] == ["--instance", "ArchSmall", "--mod", MOD] or argv[-1] == "--apply"
                 calls.append(argv[-1] == "--apply")
-                return subprocess.CompletedProcess(argv, 0)
+                if argv[-1] == "--apply":
+                    return subprocess.CompletedProcess(argv, 0)
+                return subprocess.CompletedProcess(argv, 1, "Drift found. Re-run with --apply to deploy.\n", "")
 
             with patch.object(T, "deploy_process", side_effect=inspect):
                 T.deploy(root, base, MOD, "ArchSmall")
             assert calls == [False, True]
-            with patch.object(T, "deploy_process", return_value=subprocess.CompletedProcess([], 1)) as run:
-                refuses(lambda: T.deploy(root, new, MOD, "ArchSmall"), "already published")
-            assert run.call_count == 1
+            for stdout in ("could not find the Mods folder\n",
+                           "DEF GUARD: --apply of this plan would be REFUSED\n"
+                           "Drift found. Re-run with --apply to deploy.\n"):
+                with patch.object(T, "deploy_process", return_value=subprocess.CompletedProcess([], 1, stdout, "")) as run:
+                    refuses(lambda: T.deploy(root, new, MOD, "ArchSmall"), "already published")
+                assert run.call_count == 1
+        assert T.deploy_inputs(root, new, MOD)[1]("src/DEPLOY_HOLD.txt")
+        ident = T.tweak_id(root, base, new, [DEF])
+        receipt = T.receipt_path(MOD, ident)
+        put(root, receipt, {"schema": 1, "id": ident, "mod": MOD, "subject": "Fixture", "paths": [DEF],
+                            "reads": ["gemini"], "offline": {}})
+        git(root, "reset", "-q", "--soft", base)
+        sha = commit(root, "tweak: Fixture", DEF, receipt)
+        assert T.landed_tweak(root, MOD, "Fixture", sha, [DEF]) == sha
+        assert T.landed_tweak(root, MOD, "Another subject", sha, [DEF]) is None
 
 
 def mutants():
@@ -316,7 +330,7 @@ def mutants():
         def apply_only(argv, **kwargs):
             if argv[-1] == "--apply":
                 return run(argv, **kwargs)
-            return subprocess.CompletedProcess(argv, 0)
+            return subprocess.CompletedProcess(argv, 0, "Everything in sync.\n", "")
 
         with patch.object(T, "deploy_process", side_effect=apply_only):
             return deploy(*args)

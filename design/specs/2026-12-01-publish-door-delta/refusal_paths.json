@@ -1,0 +1,10 @@
+[
+  {"when_pst": "11-24 10:40", "checked": "db23a87d4add", "test": "scene_size_tree_check.py", "paths": ["design/concepts/GimmeSomeSlack/version/test_table.json"]},
+  {"when_pst": "11-25 03:54", "checked": "1f8629ddd888", "test": "selftest_standin_shadowed.py", "paths": ["src/RimMandrake/CrackedLands/Defs/ThingDefs_Races/RM_MuttavaqUttaqar.xml", "src/RimStarWars/Armoury/Textures/Things/Projectiles/GaussShot_Small.png"]},
+  {"when_pst": "11-26 13:15", "checked": "2ba62d7f03ed", "test": "selftest_biome_twins_retired.py", "paths": ["src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs"]},
+  {"when_pst": "11-26 23:20", "checked": "20db3d2b182a", "test": "selftest_proof_restore_check.py", "paths": ["src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_SuspensionProofs.cs"]},
+  {"when_pst": "11-27 01:49", "checked": "c40f2da5118a", "test": "selftest_static_game_state.py", "paths": ["src/RimMandrake/Pyrelands/Source/CompWithersUnderRoof.cs"]},
+  {"when_pst": "11-27 05:36", "checked": "8dc048068681", "test": "scene_size_tree_check.py", "paths": ["design/concepts/WreckedMachines/version/test_table.json"]},
+  {"when_pst": "11-27 07:59", "checked": null, "test": "selftest_static_game_state.py", "paths": ["src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRandTrace.cs"]},
+  {"when_pst": "11-27 08:58", "checked": null, "test": "selftest_settings_screens.py", "paths": ["src/RimMandrake/WreckedMachines/Source/WreckedMachinesMod.cs"]}
+]
