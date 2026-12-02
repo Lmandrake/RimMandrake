@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Read a dispatch tick, two local lock files and the alarm path with temporary state."""
+import atexit
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -12,6 +14,7 @@ from unittest.mock import patch
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "rimflow")]
 TMP = Path(tempfile.mkdtemp(prefix="ingame_visit_owed_"))
+atexit.register(shutil.rmtree, TMP, ignore_errors=True)
 os.environ.update({
     "RM_DATA_ROOT": str(TMP / "data"), "RM_OPS_WATCH_DIR": str(TMP / "ops"),
     "RM_MATURATION_DISPATCH_DIR": str(TMP / "dispatch"), "RM_STREAMS_BENCH": str(TMP / "clone"),
@@ -22,6 +25,7 @@ os.environ.update({
     "RM_HOST": "archmagi",
 })
 os.environ.pop("METRONOME_DEADLINE", None)
+os.environ.pop("RM_OPS_WATCH_RULES", None)
 
 import ops_watch as OW  # noqa: E402
 import maturation_dispatch as MD  # noqa: E402
