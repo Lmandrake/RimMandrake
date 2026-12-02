@@ -3,7 +3,8 @@ r"""nulltex_probe.py - prove who passes a null texture to GUI.DrawTexture
 (WORLD_NULLTEX_FLOOD_HUNT_STACKLESS_SO_FAR).
 
 Player.log carries "null texture passed to GUI.DrawTexture" with no stack. The JawaBench tool
-`jawa/nulltex_probe` (JawaBenchNullTextureProbe.cs) records the managed stack of every such call.
+`jawa/nulltex_probe` (JawaBenchNullTextureProbe.cs) counts the calls and samples their managed stacks while
+the companion knows the game is in TEST. Read the warning and NullTexTrace rows for phases with unknown identity.
 
   --offline   no game needed. Decompiles the INSTALLED binaries with ilspycmd.exe and checks:
               O1 Unity's internal 12-arg GUI.DrawTexture holds the warning, under Repaint + image==null,
@@ -219,7 +220,7 @@ def live_world(s) -> int:
         return 2
     world, other = split_stacks(r.get("stacks") or [])
     blind = int(r.get("droppedStacks") or 0) + int(r.get("recordErrors") or 0)
-    print(f"probe: nullCalls={r.get('nullCalls')} droppedStacks={r.get('droppedStacks')} "
+    print(f"probe: nullCalls={r.get('nullCalls')} unsampledCalls={r.get('unsampledCalls')} droppedStacks={r.get('droppedStacks')} "
           f"recordErrors={r.get('recordErrors')} map={info.get('mapBiome')}")
     for label, table in (("world load", world), ("menu or map", other)):
         for caller, count in sorted(table.items(), key=lambda kv: -kv[1])[:5]:

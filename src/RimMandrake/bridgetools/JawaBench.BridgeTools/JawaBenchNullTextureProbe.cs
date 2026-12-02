@@ -11,9 +11,8 @@
 //   (Rect, Texture, ScaleMode, bool, float, Color, Color, Color, Color, Vector4, Vector4, bool)
 // which does: CheckOnGUI; return unless Event.current.type == Repaint; if (image == null)
 // { Debug.LogWarning("null texture passed to GUI.DrawTexture"); return; }.
-// This probe is a Harmony prefix on that overload that records the managed stack under the
-// SAME condition (Repaint and Unity-null image), so each line it counts is one logged line.
-// It never changes what the engine does: the prefix always returns true.
+// The Harmony prefix counts TEST calls under the same condition and samples their managed stacks.
+// Normal draws always proceed to Unity.
 //
 // THE OFFLINE SUSPECT (to be confirmed or refuted by this probe, not assumed): RimThemes'
 // aRandomKiwi.RimThemes.UI_BackgroundMain_Patch.Prefix and LoaderGM draw VideoPlayer.texture
@@ -21,8 +20,8 @@
 // the offline/live proof: src/RimMandrake/bridgetools/nulltex_probe.py.
 //
 // INSTALL. Lazily on the first jawa/ call (JawaBenchInit), like the arg guard: RimBridge reads
-// companion tools from metadata, so nothing here runs earlier. ARMED by default. Recording
-// costs a StackTrace only on a null call; the prefix on a non-null call is one Unity null check.
+// companion tools from metadata, so nothing here runs earlier. It records only in TEST and walks
+// at most 16 stacks per second. The prefix on a non-null call is one Unity null check.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -62,7 +61,8 @@ namespace JawaBench.BridgeTools
         internal static long RecordErrors;
         internal static string LastRecordError;
         internal static float InstalledAt = -1f;
-        internal static long WorldLoadsSeen;   // Game.FinalizeInit while armed, since the last reset: a world load the probe watched
+        internal static long WorldLoadsSeen;   // finalized TEST games observed while armed, since reset
+        private static System.WeakReference<Game> _pendingLoad;
         // Seconds since this class loaded. Not Time.realtimeSinceStartup: Install and Snapshot run on the
         // bridge's worker thread, where a Unity API may refuse to answer.
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
@@ -117,13 +117,32 @@ namespace JawaBench.BridgeTools
             }
         }
 
-        private static void WorldLoaded()
+        private static void WorldLoaded(Game __instance)
         {
-            try { if (Active) Interlocked.Increment(ref WorldLoadsSeen); }
+            try
+            {
+                if (!Armed) return;
+                lock (Gate)
+                {
+                    if (ReferenceEquals(__instance, Current.Game) && Active) Interlocked.Increment(ref WorldLoadsSeen);
+                    else _pendingLoad = new System.WeakReference<Game>(__instance);
+                }
+            }
             catch (Exception e)
             {
                 Interlocked.Increment(ref RecordErrors);
                 LastRecordError = e.GetType().Name + ": " + e.Message;
+            }
+        }
+
+        internal static void OnPlaying(Game game)
+        {
+            lock (Gate)
+            {
+                if (_pendingLoad == null) return;
+                bool finalized = _pendingLoad.TryGetTarget(out var pending) && ReferenceEquals(game, pending);
+                _pendingLoad = null;
+                if (finalized && Active) Interlocked.Increment(ref WorldLoadsSeen);
             }
         }
 
@@ -308,6 +327,7 @@ namespace JawaBench.BridgeTools
                 ByStack.Clear();
                 Interlocked.Exchange(ref NullCalls, 0);
                 Interlocked.Exchange(ref WorldLoadsSeen, 0);
+                _pendingLoad = null;
                 DroppedStacks = 0;
                 _unsampledCalls = 0;
                 _nextStackAt = 0;
@@ -346,7 +366,7 @@ namespace JawaBench.BridgeTools
                 "whether its stack was captured (it is never counted as a game draw). READ 'installed' FIRST: " +
                 "installed=false means nullCalls=0 is blindness, not health.",
             ResultDescription =
-                "installed, installError, armed, nullCalls, worldLoadsSeen (Game.FinalizeInit calls while armed, since the last reset), distinctStacks, droppedStacks, unsampledCalls, byCaller (caller -> " +
+                "installed, installError, armed, nullCalls, worldLoadsSeen (finalized TEST games observed while armed, since reset), distinctStacks, droppedStacks, unsampledCalls, byCaller (caller -> " +
                 "count, the first frame above GUI/Harmony), stacks (top N: count, caller, frames, " +
                 "byProgramState, duringLongEvent, worldLoad (calls in a non-Entry state or a long event), firstAt/lastAt/installedAt/now in seconds on the probe's own clock). " +
                 "'selftest' instead returns installed, armed, target, captured, frames, error, nullCalls.")]

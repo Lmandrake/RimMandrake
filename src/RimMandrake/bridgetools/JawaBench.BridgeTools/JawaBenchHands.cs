@@ -469,6 +469,7 @@ namespace JawaBench.BridgeTools
                 if (t == null)
                     foreach (var a in AppDomain.CurrentDomain.GetAssemblies())
                     {
+                        if (a.ReflectionOnly) continue;
                         try { t = a.GetType(name, false); } catch (Exception) { t = null; }
                         if (t != null) break;
                     }
@@ -673,7 +674,7 @@ namespace JawaBench.BridgeTools
             try
             {
                 if (t == typeof(string)) { got = v is bool ? ((bool)v ? "true" : "false") : C.Canon(v); return null; }
-                if (t.IsEnum && v is string) { got = Enum.Parse(t, (string)v, true); return null; }
+                if (t.IsEnum && v is string) { got = JawaBenchStaticCallArgsCore.Coerce(t, (string)v); return null; }
                 if (C.IsNum(v) && t != typeof(bool))
                 {
                     double d = C.Num(v);

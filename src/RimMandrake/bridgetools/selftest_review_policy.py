@@ -47,6 +47,13 @@ class SaveBoundary(unittest.TestCase):
 
 
 class DiagnosticBoundaries(unittest.TestCase):
+    def test_a_test_load_is_counted_when_its_identity_becomes_known(self):
+        frame = section('TpsSampler', 'var ev = Life.OnFrame(', 'if (ev == JawaBenchTpsLifecycle.Event.Menu)')
+        self.assertIn('JawaBenchNullTextureProbe.OnPlaying(game);', frame)
+        probe = source('NullTextureProbe')
+        self.assertIn('private static void WorldLoaded(Game __instance)', probe)
+        self.assertIn('_pendingLoad.TryGetTarget(out var pending)', probe)
+
     def test_null_texture_flood_is_counted_without_walking_each_stack(self):
         prefix = section('NullTextureProbe', 'private static bool Prefix(', 'internal static object Selftest(')
         self.assertIn('if (!Active) return true;', prefix)

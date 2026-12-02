@@ -305,7 +305,8 @@ namespace JawaBench.BridgeTools
                 string why = JawaBenchSceneTick.Refuse();
                 if (why != null) return Fail(why);
                 TimeSpeed sp;
-                if (!Enum.TryParse(speed, true, out sp) || sp == TimeSpeed.Paused) return Fail("speed is Normal, Fast, Superfast or Ultrafast, not '" + speed + "'");
+                if (!Enum.TryParse(speed, true, out sp) || !Enum.IsDefined(typeof(TimeSpeed), sp) || sp == TimeSpeed.Paused)
+                    return Fail("speed is Normal, Fast, Superfast or Ultrafast, not '" + speed + "'");
                 string err;
                 var p = FindPawn(pawn, out err);
                 if (p == null || !p.Spawned) return Fail(p == null ? err : "the pawn is not spawned");

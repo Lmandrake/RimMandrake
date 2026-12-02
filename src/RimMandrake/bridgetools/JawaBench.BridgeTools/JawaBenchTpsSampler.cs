@@ -463,6 +463,7 @@ namespace JawaBench.BridgeTools
                 {
                     WD.LastSave = "";     // game-scoped (MUST 6)
                     JawaBenchCompanionSafety.PolicyNow();
+                    if (ev == JawaBenchTpsLifecycle.Event.Game) JawaBenchNullTextureProbe.OnPlaying(game);
                 }
                 if (!playing || ev == JawaBenchTpsLifecycle.Event.Game) JawaBenchCalmProfile.Frame();
                 if (programState == ProgramState.Entry) JawaBenchCalm.OnMenuFrame();
