@@ -10,7 +10,10 @@ after he leaves (his rule in slot_rules.json presence._doc). His word (the overr
 import copy
 import json
 import os
+import shutil
 import sys
+import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -180,32 +183,27 @@ check("seat_key maps v3 names and the old window name to the allocator key",
       SA.seat_key("CONDUCTOR") == "BENCH" and SA.seat_key("bench") == "BENCH" and SA.seat_key("MATURATION") == "MATURATION")
 
 # ---- RIMMANDRAKE_FIX_SLOT_ALLOCATOR_OVERRIDE_AND_BURN_PICK (Codex 2026-11-17), findings 2-5, each red on its base
-import os  # noqa: E402
-import tempfile  # noqa: E402
-import time  # noqa: E402
 _tmp = Path(tempfile.mkdtemp(prefix="slot_v3_fixes_"))
-# finding 2: a resumed transcript's idle gap is not running time
-_ag = _tmp / "proj" / "sess" / "subagents"
-_ag.mkdir(parents=True)
-_rt = time.time()
-_f = _ag / "agent-gap.jsonl"
-_f.write_text("".join(json.dumps({"type": "assistant", "timestamp": SA.iso_z(t)}) + "\n"
-                      for t in (_rt - 6 * H + 30, _rt - 6 * H + 60, _rt - 60, _rt - 30)), encoding="utf-8")
-os.utime(_f, (_rt - 30, _rt - 30))
-_mh = SA.mean_helpers([_tmp / "proj"], _rt, 6 * H)
-check("F2: one helper writing a minute at each end of 6 h averages ~0, not ~1 (the gap is idle)", _mh < 0.05, _mh)
-
-# findings 3-5: `set` keeps each word for its own seat and its own time
 _sd_old = os.environ.get("RM_STREAMS_DIR")
-os.environ["RM_STREAMS_DIR"] = str(_tmp / "streams")
-
-
-def _set(*args):
-    rc = SA.main(["set", *args, "--owner-said", "test word"])
-    return rc, json.loads((_tmp / "streams" / "slot_override.json").read_text(encoding="utf-8"))
-
-
 try:
+    # finding 2: a resumed transcript's idle gap is not running time
+    _ag = _tmp / "proj" / "sess" / "subagents"
+    _ag.mkdir(parents=True)
+    _rt = time.time()
+    _f = _ag / "agent-gap.jsonl"
+    _f.write_text("".join(json.dumps({"type": "assistant", "timestamp": SA.iso_z(t)}) + "\n"
+                          for t in (_rt - 6 * H + 30, _rt - 6 * H + 60, _rt - 60, _rt - 30)), encoding="utf-8")
+    os.utime(_f, (_rt - 30, _rt - 30))
+    _mh = SA.mean_helpers([_tmp / "proj"], _rt, 6 * H)
+    check("F2: one helper writing a minute at each end of 6 h averages ~0, not ~1 (the gap is idle)", _mh < 0.05, _mh)
+
+    # findings 3-5: `set` keeps each word for its own seat and its own time
+    os.environ["RM_STREAMS_DIR"] = str(_tmp / "streams")
+
+    def _set(*args):
+        rc = SA.main(["set", *args, "--owner-said", "test word"])
+        return rc, json.loads((_tmp / "streams" / "slot_override.json").read_text(encoding="utf-8"))
+
     _set("--n", "6", "--hours", "4")
     rc, o = _set("--seat", "MATURATION", "--n", "1", "--hours", "4")
     r = d(override=o)
@@ -241,12 +239,13 @@ try:
     check("F5: --hours 0 expires at once, not at the weekly reset",
           rc == 0 and SA._override_live(o, time.time() + 1) is None, (rc, o))
 except Exception as e:  # noqa: BLE001 -- a crash is a failing case, named
-    check("F3-F5 ran without a crash", False, f"{type(e).__name__}: {e}")
+    check("F2-F5 ran without a crash", False, f"{type(e).__name__}: {e}")
 finally:
     if _sd_old is None:
         os.environ.pop("RM_STREAMS_DIR", None)
     else:
         os.environ["RM_STREAMS_DIR"] = _sd_old
+    shutil.rmtree(_tmp, ignore_errors=True)
 
 print(f"\n{'GREEN' if not FAILS else 'RED'}: {len(FAILS)} failed")
 sys.exit(1 if FAILS else 0)
