@@ -1546,3 +1546,18 @@ the Kernel edge with Plumes and Rooms. Three simulator readings for that mix:
 - Very hard wind pushes the dry-grass head to **6.0 cells per second**.
 - In strong wind the harmful plume reaches **15 cells** beyond the standard source.
 - A prepared defence holds in **101 of 101 running bins with spotting off, and zero with it on**.
+
+## Absorb census, 2026-12-01
+
+The owner, about 8:42 PM PST 2026-12-01:
+
+> "We also need to absorb ALL the many smoke, wind, and gas mentions throughout the other biomes and mods. That's a big part of this mod too... explosive knockback for example."
+
+Full census and findings: [one_page.md](../specs/2026-12-01-ignition-absorb-census/one_page.md) (`design/specs/2026-12-01-ignition-absorb-census/one_page.md`; row table `census.tsv`; counter `census.py`).
+
+Counts by class across **449** mentions (`243` code, `128` defs, `78` design; `93` mods/biomes/areas; all MEASURED via `census.py count --strict`):
+- **ABSORB:** 40 (`23` code, `3` defs, `14` design)
+- **DECLARE:** 148 (`57` code, `64` defs, `27` design)
+- **READS:** 65 (`47` code, `5` defs, `13` design)
+- **STAYS:** 178 (`108` code, `49` defs, `21` design)
+- **HIS:** 18 (`8` code, `7` defs, `3` design — 5 forks)
