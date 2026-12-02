@@ -1428,18 +1428,16 @@ def t_live_builder_reloads_under_one_unit():
     base = "design/concepts/%s/version/" % MOD
     commit_file(root, "src/RimMandrake/%s/Kernel.cs" % MOD, "class Kernel { int Ok() => 1; }")
     commit_file(root, base + "VERSION.json", json.dumps({"version": "0.3.0"}))
-    commit_file(root, base + "stage_record.json", json.dumps({"version": "0.3.0", "stage": "blind_challenge",
-                                                              "cycles": {"total": 1, "visit": 1}, "moves": []}))
-    table = {"version": "0.3.0", "bars": [{"id": "B1", "proves_at": "4-5", "decides": ["T1"]}],
+    commit_file(root, base + "stage_record.json", json.dumps({"version": "0.3.0", "stage": "offline_build",
+                                                              "cycles": {"total": 0, "visit": 0}, "moves": []}))
+    table = {"version": "0.3.0", "bars": [{"id": "B1", "proves_at": "4-5", "decides": ["T1"],
+                                          "every_decider_runnable_today": False}],
              "tests": {"T1": {"id": "T1", "kind": "offline", "command": "true"},
                        "T_GAME": {"id": "T_GAME", "kind": "live_minimal", "stage": "6", "tier": "fixture",
                                   "reads": ["src/RimMandrake/%s/Kernel.cs" % MOD]}}}
     sha = commit_file(root, base + "test_table.json", json.dumps(table))
     git(root, "update-ref", "refs/remotes/origin/main", sha)
-    st = {"mods": {MOD: {"launches": [{"unit": "rm-builder", "stage": "offline_build", "cards": True}]}}}
-    f = {MOD: offline_facts(stage="blind_challenge", owed="cycle", cycle=1, visit_first=1,
-                           live_units=["rm-builder"], certificate={"ok": True})}
-    rows, launches = MD.decide(cfg(), st, f, NOW)
+    st = {"mods": {MOD: {}}}
     starts, models, published, readings, segments, done = [], [], [], [], [], []
     in_game = []
 
@@ -1465,32 +1463,74 @@ def t_live_builder_reloads_under_one_unit():
         starts.append(argv)
         script = next(i for i, word in enumerate(argv) if word.endswith("/judge_beside.py"))
         readings.append(JB.main(argv[script + 1:], root=root, runner=model, take=lambda _: (root, "fixture"),
-                                publish=lambda clone, paths: published.extend(paths)))
+                                publish=land_look))
         return subprocess.CompletedProcess(argv, 0, "", "")
 
     def old_launch(*_args, **_kwargs):
         raise AssertionError("the stage path filed a cold judge ticket")
 
     unit = "rm-builder"
-    brief = os.path.join(root, "fixture-brief.md")
-    with open(brief, "w", encoding="utf-8") as fh:
-        fh.write("Build TestMod 0.3.0 through its report cards")
-    rec = {"unit": unit, "clone": root, "seat": "BENCH", "item": "FIXTURE", "state": root, "brief_file": brief,
-           "out": brief + ".out", "err": brief + ".err", "budget_usd": 0, "model": "opus",
-           "env": {"RM_REPORT_CARDS": "1", "RM_CONTROL_MOD": MOD}}
+    pending = []
+    launch_mod = M.launch_mod
+
+    def detach(argv, **_):
+        pending.append(argv)
+        return subprocess.CompletedProcess(argv, 0, "DETACHED %s\n" % unit, "")
+
+    def launch_builder(*args, **kw):
+        return launch_mod(*args, **kw, runner=detach, twins=lambda *_: ([], "fixture"))
+
+    with patch.object(M, "brief_dir", return_value=root), patch.object(M, "launch_mod", side_effect=launch_builder):
+        rows, launches = MD.decide(cfg(), st, {MOD: offline_facts(refused_bars=["B1"])}, NOW)
+        first = MD.execute(root, cfg(), st, rows, launches, NOW,
+                           fx={"known": lambda: set(), "file": lambda *_: (True, "filed fixture")})
+    if not first or len(pending) != 1:
+        return ok(False, "the offline builder did not launch: %s" % rows)
+    request = pending[0]
+    brief = request[request.index("--brief-file") + 1]
+    unit_env = dict(request[n + 1].split("=", 1) for n, value in enumerate(request) if value == "--env")
+    rec = {"unit": unit, "clone": root, "seat": "BENCH", "item": request[request.index("--item") + 1],
+           "state": root, "brief_file": brief, "out": brief + ".out", "err": brief + ".err",
+           "budget_usd": float(request[request.index("--budget-usd") + 1]),
+           "model": "opus", "env": unit_env}
+
+    def land_stage(subject, paths):
+        git(root, "add", *paths)
+        git(root, "commit", "-q", "-m", subject)
+        git(root, "update-ref", "refs/remotes/origin/main", git(root, "rev-parse", "HEAD"))
+        return "PUBLISHED fixture"
+
+    def land_look(_clone, paths):
+        published.extend(paths)
+        return land_stage("seal the fixture look", paths)
 
     def builder(argv, *, cwd, env, input, **_):
-        segments.append((cwd, env["RM_DRIVER_PID"], input))
+        nonlocal sha
+        segments.append((cwd, env["RM_DRIVER_PID"], env.get(GL.GEN_ENV), input))
         if len(segments) == 1:
-            RC.write_card(root, MOD, "offline_build", {"met": True}, sha, NOW)
-            done.extend(MD.execute(root, cfg(), st, rows, launches, NOW, fx={"known": lambda: set(), "file": old_launch,
+            table["bars"][0]["every_decider_runnable_today"] = True
+            commit_file(root, base + "test_table.json", json.dumps(table))
+            AUT.card_and_land(root, MOD, "offline_build", "blind_challenge", "fixture offline decider is green", NOW,
+                              land=land_stage, stage="offline_build")
+            sha = git(root, "rev-parse", "HEAD")
+            f = {MOD: offline_facts(stage="blind_challenge", owed="cycle", cycle=1, visit_first=1,
+                                   live_units=[unit], certificate={"ok": True})}
+            blind_cfg = cfg(blind_cap_tokens=1_000_000.0)
+            rows, launches = MD.decide(blind_cfg, st, f, NOW)
+            done.extend(MD.execute(root, blind_cfg, st, rows, launches, NOW, fx={"known": lambda: set(), "file": old_launch,
                                                                             "judge_unit_runner": start}))
+            with open(env["RM_CARDS_STATE"] + ".json", "w", encoding="utf-8") as fh:
+                json.dump({"game": "ArchSmall", "deployed_build": "fixture-build", "scene_save": "fixture-save"}, fh)
+            early = os.path.join(M.mod_dir(root, MOD), M.EARLY_FILE)
+            os.makedirs(os.path.dirname(early), exist_ok=True)
+            with open(early, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps({"test": "T1", "build": "fixture-build", "verdict": "PASS"}) + "\n")
             reply = "state saved, restart me"
         else:
             exit_read = M.read_exit(root, MOD, 1)
             if exit_read["state"] == "met":
                 AUT.card_and_land(root, MOD, "blind_challenge", "in_game", exit_read["why"][0], NOW + 60,
-                                  land=lambda *_: "PUBLISHED fixture", stage="blind_challenge")
+                                  land=land_stage, stage="blind_challenge")
             M.record_early_row(root, MOD, rec["item"], {
                 "test": "T_GAME", "verdict": "PASS", "outcome": "SUCCESS", "site_checked": True,
                 "site": {"fixture": True}, "mod_sha": sha, "game": "ArchSmall", "command": "fixture scene",
@@ -1500,19 +1540,19 @@ def t_live_builder_reloads_under_one_unit():
             in_game.append(reading)
             if reading["state"] == "met":
                 AUT.card_and_land(root, MOD, "in_game", "pre_human", reading["why"][0], NOW + 61,
-                                  land=lambda *_: "PUBLISHED fixture", stage="in_game")
+                                  land=land_stage, stage="in_game")
             reply = "build cards complete"
         sid = argv[argv.index("--session-id") + 1]
-        return subprocess.CompletedProcess(argv, 0, json.dumps({"result": reply, "session_id": sid}), "")
+        return subprocess.CompletedProcess(argv, 0, json.dumps({"result": reply, "session_id": sid,
+            "modelUsage": {"claude-opus-4-7": {}}, "usage": {"input_tokens": 100, "output_tokens": 10}}), "")
 
-    checkpoint = {"game": "ArchSmall", "deployed_build": "fixture-build", "scene_save": "fixture-save"}
-    rows_written = [{"test": "T1", "build": "fixture-build", "verdict": "PASS"}]
     launch = DH.launch_argv(rec, "", "fixture transport")
+    if "segments" not in launch:
+        return ok(False, "the builder's production unit starts no segment service")
     with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": tempfile.mkdtemp(dir=_TMP)}), \
          patch.object(DH, "find_transcript", side_effect=lambda sid: os.path.join(_TMP, sid + ".jsonl")), \
          patch.object(DH, "carry_session", return_value="prepared transcript"), \
          patch.object(DH, "read_item", return_value=None), \
-         patch.object(DH, "card_segment_evidence", return_value=(checkpoint, rows_written, [])), \
          patch.object(M, "certificate", return_value={"ok": True, "rows": []}), \
          patch.object(GL, "query_all", return_value=[{"game": "b", "holder": {"pid": os.getpid()}, "generation": 23}]), \
          patch.object(GL, "aim_env", side_effect=lambda _, env: env), patch.object(GL, "release") as release:
@@ -1527,8 +1567,12 @@ def t_live_builder_reloads_under_one_unit():
               and len(done) == 1 and done[0].get("beside") == ["rm-builder"]
               and len(published) == 2 and seal and seal.get("cycle") == 1 and exit_state == "met"
               and still_current is True and new_commit_needs_look is False and builder_rc == 0
-              and len(segments) == 2 and segments[0][:2] == segments[1][:2]
-              and "Standing rows" in segments[1][2] and release.call_count == 1
+              and first[0]["version"] == "0.3.0" and unit_env.get("RM_REPORT_CARDS") == "1"
+              and len(st["mods"][MOD]["launches"]) == 1 and M.load(root, MOD)["cycles"]["total"] == 1
+              and len(segments) == 2 and segments[0][:2] == segments[1][:2] == (root, str(os.getpid()))
+              and segments[1][2] == "23"
+              and len({r["session"] for r in DH.card_segment_records(rec)}) == 2
+              and "Standing rows" in segments[1][3] and release.call_count == 1
               and in_game and in_game[0]["state"] == "met" and M.load(root, MOD)["stage"] == "pre_human"
               and all(RC.completion_of(M.load(root, MOD), c) for c in ("offline_build", "blind_challenge", "in_game")),
               "one fixture builder completes its build cards with a reload and a sealed program look: %s"

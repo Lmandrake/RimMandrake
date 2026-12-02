@@ -35,6 +35,7 @@ import contextlib
 import fcntl
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -2273,7 +2274,7 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
     subp.add_argument("--game")
     subp.add_argument("--scene")
     subp.add_argument("--cycle", type=int, help=argparse.SUPPRESS)
-    subp.add_argument("--cap-tokens", type=int, help=argparse.SUPPRESS)
+    subp.add_argument("--cap-tokens", type=float, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", a.mod):
         ap.error("expected a mod name")
@@ -2292,7 +2293,7 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                 raise CouldNotLook(head.cause)
             commit = published_commit(root, head.decode().strip())
             if a.cmd == "look" and a.cycle:
-                if a.kind != "blind_round" or not a.cap_tokens or a.cap_tokens < 1:
+                if a.kind != "blind_round" or a.cap_tokens is None or not math.isfinite(a.cap_tokens) or a.cap_tokens <= 0:
                     raise Refused("a blind stage look needs its cycle and spend line")
                 verdict = run_cycle(root, a.mod, commit, a.model, a.cycle, a.cap_tokens, runner, take=take, publish=publish)
                 print(json.dumps(verdict, sort_keys=True))

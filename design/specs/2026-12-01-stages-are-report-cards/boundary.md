@@ -424,9 +424,10 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ## Offline simulation: yes
 
-The tick's launch decision and the judge loop are simulated offline as the real code against a fake clock, planted
-facts and a fake judge that returns planted verdicts (`design.md` §13). The same approach can test the production
-unit reload and stop decisions using a fake session process, a fixture control store and a fake game transport.
-The fork and the prompt cache are measured live (`fork_measure.py`).
+The tick's launch decision and judge loop run offline against a fake clock and planted facts and verdicts
+(`design.md` §13). The production launcher and unit body carry a fixture version across the cards with a context
+reload, a sealed judge look and an in-game row read by the existing exit reader. A fixture control store delivers
+all three stop kinds and refuses entry under either layer of hold. The tests substitute the session process, unit
+manager and game transport. The fork and the prompt cache have separate live measurements (`fork_measure.py`).
 
 Later lists beside this page: `polish.md` (none yet); `next_version.md` (none yet).
