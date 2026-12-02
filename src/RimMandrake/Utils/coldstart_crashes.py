@@ -36,8 +36,9 @@ def crash_root(locallow, env):
     """One root per Windows user. A second game's data folder (instances/b) is not under AppData: the first game's is
     (RM_GAME_A_LOGDIR, game_instance.py env). SteveDesktop 2026-11-24: Steve2's clause read D:/ClaudeWork/Local/Temp."""
     low = next((p for p in (locallow, env.get("RM_GAME_A_LOGDIR") or "") if "/AppData/" in p.replace("\\", "/")), locallow)
-    appdata = os.path.dirname(os.path.dirname(os.path.dirname(low.rstrip("/\\"))))
-    return os.path.join(appdata, "Local", "Temp", *low.replace("\\", "/").rstrip("/").split("/")[-2:], "Crashes")
+    norm = low.replace("\\", "/").rstrip("/")
+    appdata = os.path.dirname(os.path.dirname(os.path.dirname(norm)))
+    return os.path.join(appdata, "Local", "Temp", *norm.split("/")[-2:], "Crashes")
 
 
 CRASHES = crash_root(LOCALLOW, os.environ)
@@ -171,7 +172,7 @@ def _summary(ev):
     msg = ev.get("msg") or ""
     if ev.get("id") == 1001:
         p4 = re.search(r"P4:\s*(\S+)", msg)
-        return "%s %s" % (event_name(msg), p4.group(1) if p4 else "")
+        return "%s %s" % (event_name(msg, ev.get("props") or ()), p4.group(1) if p4 else "")
     m = re.search(r"Faulting module name:\s*([^,\s]+)", msg)
     c = re.search(r"Exception code:\s*(\S+)", msg)
     return "%s %s" % (m.group(1) if m else "?", c.group(1) if c else "?")
