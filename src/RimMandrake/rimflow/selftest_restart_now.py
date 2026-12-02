@@ -16,6 +16,7 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 
@@ -107,7 +108,8 @@ def test_kill_time_recheck():
         kw = dict(paused=lambda: None, work=lambda s_, ts: [], pending=lambda *a: [])
         h_now = SR.recheck_at_kill("FOUNDRY", sch, {"ts": T0, "session_id": "sid-old", "now": True}, sf,
                                    shard=lambda s_: None, **kw)
-        h_plain = SR.recheck_at_kill("FOUNDRY", sch, {"ts": T0, "session_id": "sid-old"}, sf, **kw)
+        h_plain = SR.recheck_at_kill("FOUNDRY", sch, {"ts": T0, "session_id": "sid-old"}, sf,
+                                     shard=lambda s_: None, **kw)
         hard = {"ts": T0, "session_id": "sid-old", "hard": True, "now": True}
         h_bye = SR.recheck_at_kill("FOUNDRY", F.sched(kind="conductor"), dict(hard, source="request"), sf,
                                    shard=lambda s_: None, **kw)
@@ -199,23 +201,38 @@ def test_send_message_hook():
     saved = SR._schedule
     SR._schedule = lambda: sch
     stp = os.path.join(SR.doorbell.state_dir(), "state.json")
+    sp = SR.now_stamp_path("FOUNDRY")
     try:
         check(H.restarting("AGENT FOUNDRY", now=T0, sr=SR) is None, "no request: a message to AGENT FOUNDRY passes")
-        _write(SR.now_stamp_path("FOUNDRY"), {"seat": "FOUNDRY", "req_ts": T0})
+        _write(sp, {"seat": "FOUNDRY", "req_ts": T0})
         hit = H.restarting("AGENT FOUNDRY", now=T0 + 3, sr=SR)
         check(hit and hit[0] == "FOUNDRY", "a --now stamp holds a message to AGENT FOUNDRY (%s)" % (hit,))
         check(H.restarting("foundry", now=T0 + 3, sr=SR), "the bare seat name is matched too")
         check(H.restarting("AGENT BENCH", now=T0 + 3, sr=SR) is None, "another window's messages pass")
-        os.remove(SR.now_stamp_path("FOUNDRY"))
+        # exercise H.main() end-to-end: exit 2 with Held: on stderr when restarting, 0 when clear
+        _write(sp, {"seat": "FOUNDRY", "req_ts": SR.time.time()})
+        err = io.StringIO()
+        saved_stdin = sys.stdin
+        try:
+            sys.stdin = io.StringIO(json.dumps({"tool_input": {"to": "AGENT FOUNDRY"}}))
+            with contextlib.redirect_stderr(err):
+                rc = H.main()
+        finally:
+            sys.stdin = saved_stdin
+        check(rc == 2 and "Held:" in err.getvalue(), "hook main() refuses a restarting target with rc 2 (%s, %r)"
+              % (rc, err.getvalue()[:80]))
+        os.remove(sp)
         _write(stp, {"seat_restart": {"FOUNDRY": {"state": "killed", "req_ts": T0}}})
         check(H.restarting("AGENT FOUNDRY", now=T0 + 3, sr=SR), "a restart under way (killed) holds a message")
         _write(stp, {"seat_restart": {"FOUNDRY": {"state": "relaunched", "req_ts": T0}}})
         check(H.restarting("AGENT FOUNDRY", now=T0 + 3, sr=SR), "relaunched but not yet awake still holds a message")
         check(H.restarting("AGENT FOUNDRY", now=T0 + 365 * 86400, sr=SR) is None,
               "a restart record unmoved for a year holds nothing (a stopped Dispatcher never strands messages)")
-        os.remove(stp)
     finally:
         SR._schedule = saved
+        for q in (sp, stp):
+            if os.path.exists(q):
+                os.remove(q)
     import subprocess
     r = subprocess.run([sys.executable, os.path.join(REPO, ".claude", "hooks", "block_send_to_restarting.py")],
                        input="not json", capture_output=True, text=True, timeout=60)
@@ -498,4 +515,9 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        rc = main()
+    finally:
+        for d in (TMPN, F.TMP):
+            shutil.rmtree(d, ignore_errors=True)
+    sys.exit(rc)
