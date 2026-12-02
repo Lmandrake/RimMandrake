@@ -36,8 +36,8 @@ Folder expansion counts tracked C# files. Whole-mod scope is counted separately.
 | WreckedMachines | 0×27 | 0–0 |
 
 [Per-file declaration counts and majority file names](csharp_file_counts.tsv) give direct, folder and whole-mod
-counts, including zeros for the mod's other tracked C# files. The last column names files in scope for more than
-half of a mod's checks at whole-file granularity. A change to a mapped member can reach fewer Pyrelands checks.
+counts, including zeros for the mod's other tracked C# files. The majority columns name paths in scope for
+more than half of a mod's checks at whole-file granularity, with and without the missing-scope fallback. A change to a mapped member can reach fewer Pyrelands checks.
 
 - MEASURED Slack has 35 majority files including whole-mod rows. The most-declared file,
   `Aerial/ConduitStyles.cs`, covers 143 checks with those rows. ExplosiveKnockback has 3 majority files.
@@ -47,7 +47,8 @@ half of a mod's checks at whole-file granularity. A change to a mapped member ca
 - Any shipped C# change also sends back checks with no declared shipped C# and no explicit opt-out. Those checks
   alone form a majority in Graffiti (MEASURED 25 of 27 for each of its 38 shipped C# paths) and LeaningScrub
   (MEASURED 79 of 79 for each of its 42 shipped C# paths). The TSV lists the paths and counts for this fallback.
-  FlowWorks also has this fallback. See part 4 for the combined effect.
+  For FlowWorks, MEASURED 39 shipped files cross the halfway mark when the fallback is added to
+  direct and folder scope. See part 4 for the ranked files and indirect relations.
 
 ## 2. What the Slack change reaches
 
@@ -134,8 +135,37 @@ permit a false carry. This job therefore lands the measurement and leaves the re
 
 ## 4. FlowWorks 0.2.0
 
-Count the checks that would rerun if its most-declared C# files changed.
+MEASURED at the census snapshot, the most frequently named C# paths in the table and its sidecar are
+`RimMandrakeFlowWorks_DefOf.cs` (22 direct declarations),
+`JawaBenchFlowWorksTools.cs` (22, in the companion), and `RM_MapComponent_Excavation.cs` (21).
+With folders expanded their counts are MEASURED 23, 22 and 22. If “of FlowWorks” means files inside the
+mod folder, the third slot is a MEASURED six-way tie at 19 direct declarations each. Replacing the
+companion file with any of those tied paths gives the same totals below.
+[Per-file census](csharp_file_counts.tsv)
+
+- **Today: ESTIMATE 53 of 62**, assuming a semantic change in the named files with the same type links and
+  no other changes, and a usable prior PASS for each check. MEASURED 23 distinct rows cover the paths
+  directly or through a folder, and 24 additional rows have no scope in a shipped FlowWorks C# input.
+  Those 24 rerun when either shipped file changes. MEASURED 6 further rows reach the files through the
+  relation's C# type-name expansion. It reads those inferred files whole for these rows. The six rows are
+  `LCB_LIT_CHEMFUEL_BLAST_THROWS`, `WATER_ONE_SURFACE_LIVE`, `sc_dig_controls`, `sc_pit_depth_look`,
+  `sc_tank_port_first_hose` and `sc_tar_sheet_fire`. The declarations and the shipped paths come from the
+  table, sidecar and DLL stamps at the census snapshot. The type links come from `Relation.cs_named_files`
+  at the same snapshot.
+- **Under the recommendation: ESTIMATE 53 of 62** using breadth alone. It gives no proved member exclusions.
+  Each future exclusion needs the actual hunks, the row's closed scope and a usable prior result. New or
+  unproved rows stay due. The actual first visit's plan is UNMEASURED here.
+
+The raw `test_table.json` by itself ranks `Building_LiquidTank.cs` first (MEASURED 3 direct references),
+with a MEASURED four-way tie at 2. The planner also reads `exercises.json`. If the raw rankings supply the
+hypothetical changed files, the same model gives ESTIMATE 9 when none of the chosen files ships in the
+snapshot, or 35–39 across the choices that include shipped C#. These are different hypothetical edits.
 
 ## Rule text owed
 
-An unreadable relation keeps its own check due. Use this page to assess the existing in-game stop.
+The existing rule already covers unresolved reach. If member scope is later written into a rule, use this
+line: “Use a member only when the check's exercised path and the old and new build inputs can be read.
+When the mapping is incomplete, the affected check runs again.”
+
+This offline measurement gives no basis to lift `stage:in_game`. No game or mod ran, and no mod,
+test table or pipeline code was changed.
