@@ -442,15 +442,13 @@ def t_an_unpublished_whole_job_retries_without_a_new_session():
 
 
 def t_unreadable_owner_holds_stop_pickup():
-    from mod_owner_hold import Unreadable
-
     _, coord, state = _make_git_fixture("holds_unreadable")
-    with patch.object(GW, "read_held_mods", side_effect=Unreadable("stale control snapshot")), \
-            patch.object(GW, "ensure_slot_checkout") as checkout:
+    (coord / GW.HELD_MODS_REL).unlink()
+    with patch.object(GW, "ensure_slot_checkout") as checkout:
         result = GW.run_slots_pass(repo=str(coord), state_dir=str(state), slots=1,
                                    signin_check=lambda: (True, "signed in"), syncer=lambda: (True, ""),
                                    events_reader=lambda: [])
-    assert result["action"] == "sync_failed" and "stale control snapshot" in result["message"], result
+    assert result["action"] == "control_unreadable" and "missing acts export" in result["message"], result
     assert not checkout.called
 
 

@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -132,7 +133,7 @@ def t_control_replica_reads_holds_and_advancing_and_fails_closed():
         cs1 = GW.read_control_state(
             repo=str(repo),
             state_dir=str(state),
-            held_mods_path=str(repo / GW.HELD_MODS_REL),
+            held_mods_path=str(repo / GW.HELD_MODS_REL), now=NOW, use_door=False,
         )
         assert cs1["held_mods"] == ["FeverWood", "Stillsand"], cs1
         assert cs1["advancing_mods"] == ["Pyrelands", "FlowWorks"], cs1
@@ -142,10 +143,23 @@ def t_control_replica_reads_holds_and_advancing_and_fails_closed():
         assert replica1.resolve().is_relative_to(state.resolve()), replica1
         assert not replica1.resolve().is_relative_to(repo.resolve()), replica1
 
-        # 2. Noon enactment: owner holds lifted via `on` acts, advancing set to ["Ignition"].
+        # A correctly restored switch table gives the same owner holds as compensation.
+        import control as C
+        with C.txn(replica1) as conn:
+            for mod in ("FeverWood", "Stillsand"):
+                conn.execute(
+                    "INSERT INTO switches (scope, layer, why, act) VALUES (?, 'owner', 'test hold', 'ct_000001')",
+                    ("mod:" + mod,),
+                )
+        fixed = GW.read_control_state(repo=str(repo), state_dir=str(state), now=NOW, use_door=False)
+        assert fixed["held_mods"] == cs1["held_mods"] and fixed["advancing_mods"] == cs1["advancing_mods"], fixed
+
+        # 2. Noon enactment: owner holds lifted via `lift` acts, advancing set to ["Ignition"].
         acts_noon = list(acts_pre) + [
-            _act(3, "on", "mod:Stillsand", {"layer": "owner", "why": "biome hold"}, None, "noon lift"),
-            _act(4, "on", "mod:FeverWood", {"layer": "owner", "why": "biome hold"}, None, "noon lift"),
+            _act(3, "lift", "mod:Stillsand", {"layer": "owner", "why": "biome hold"},
+                 {"lifted": ["Stillsand", "2026-11-16", "biome hold"]}, "noon lift"),
+            _act(4, "lift", "mod:FeverWood", {"layer": "owner", "why": "biome hold"},
+                 {"lifted": ["FeverWood", "2026-11-16", "biome hold"]}, "noon lift"),
             _act(5, "set", "settings", {"mod_pipeline.advancing": ["Pyrelands", "FlowWorks"]},
                  {"mod_pipeline.advancing": ["Ignition"]}, "noon only Ignition advances"),
         ]
@@ -161,7 +175,7 @@ def t_control_replica_reads_holds_and_advancing_and_fails_closed():
         cs2 = GW.read_control_state(
             repo=str(repo),
             state_dir=str(state),
-            held_mods_path=str(repo / GW.HELD_MODS_REL),
+            held_mods_path=str(repo / GW.HELD_MODS_REL), now=NOW, use_door=False,
         )
         assert cs2["held_mods"] == [], cs2
         assert cs2["advancing_mods"] == ["Ignition"], cs2
@@ -175,6 +189,8 @@ def t_control_replica_reads_holds_and_advancing_and_fails_closed():
             _home_ev("T_PYRE_HOME", "mod:Pyrelands", "mod", idx=11),
             _file_ev("T_FEVER_PATH", "Fix src/RimMandrake/FeverWood/Foo.cs", idx=2),
             _file_ev("T_STILL_TITLE", "Stillsand: fix drazzik offset", idx=3),
+            _file_ev("T_GAME_HOME", "Fix src/RimMandrake/FeverWood/Foo.cs", idx=6),
+            _home_ev("T_GAME_HOME", "game:ArchBig", "game", idx=16),
             _file_ev("T_IGNITION_OK", "Fix ignition boot", idx=4),
             _home_ev("T_IGNITION_OK", "mod:Ignition", "mod", idx=14),
             _file_ev("T_PIPE_OK", "Fix src/RimMandrake/rimflow/foo.py mentioning Pyrelands", idx=5),
@@ -205,6 +221,36 @@ def t_control_replica_reads_holds_and_advancing_and_fails_closed():
         )
         assert wj_ok is None, wj_ok
 
+        assert "FeverWood" in hb_map.get("T_GAME_HOME", ""), hb_map
+
+        # Missing or invalid control must stop a real pickup even with a marked mod ticket.
+        def no_pickup(reason, now=NOW):
+            attempts = []
+            candidate = [ev for ev in events if ev["id"] == "T_IGNITION_OK"]
+            with patch.object(GW, "ensure_slot_checkout", return_value=str(repo)) as checkout:
+                result = GW.run_slots_pass(
+                    repo=str(repo), state_dir=str(state), slots=1, now_fn=lambda: now,
+                    signin_check=lambda: (True, "ok"), syncer=lambda: (True, "SYNCED"),
+                    events_reader=lambda: candidate, door_cmd=["/nonexistent/fixture-door"],
+                    slot_publisher=lambda *a: (False, "fixture refuses claims", None),
+                    resetter=lambda: None, session_runner=lambda *a, **k: attempts.append(a),
+                )
+            assert not checkout.called, ("attempted pickup", reason, result)
+            assert result["action"] == "control_unreadable" and reason in result["message"], result
+            assert not attempts and not (repo / GW.CLAIMS_REL).exists(), attempts
+
+        no_pickup("git replay is stale", now=NOW + 1800)
+        with C.txn(cs2["replica"]) as conn:
+            conn.execute("UPDATE settings SET value='null' WHERE name='mod_pipeline.advancing'")
+        no_pickup("mod_pipeline.advancing")
+        with C.txn(cs2["replica"]) as conn:
+            conn.execute("UPDATE settings SET value='[\"Ignition\"]' WHERE name='mod_pipeline.advancing'")
+        with C.txn(cs2["replica"]) as conn:
+            conn.execute("DELETE FROM settings WHERE name='owner_holds.mods'")
+        no_pickup("owner_holds.mods")
+        (repo / GW.ACTS_REL).unlink()
+        no_pickup("missing acts export")
+
         # 4. Corrupt acts.jsonl fails closed: raises ControlReplicaError and takes nothing, writing one line in STATUS.md.
         (repo / GW.ACTS_REL).write_text("{corrupt json\n", encoding="utf-8")
         _git(repo, "add", GW.ACTS_REL)
@@ -214,7 +260,7 @@ def t_control_replica_reads_holds_and_advancing_and_fails_closed():
             GW.read_control_state(
                 repo=str(repo),
                 state_dir=str(state),
-                held_mods_path=str(repo / GW.HELD_MODS_REL),
+                held_mods_path=str(repo / GW.HELD_MODS_REL), now=NOW, use_door=False,
             )
         except GW.ControlReplicaError:
             raised = True

@@ -92,6 +92,7 @@ DEFAULT_DOOR_CMD = (
 # budget: danger=hung tailscale ssh relay blocks a pass; evidence=CHANNEL_TO_ARCHMAGI.md ping took 7 s (2026-12-02); longest=7s
 DOOR_TIMEOUT_S = 30
 DOOR_SNAPSHOT_MAX_AGE_S = 180.0
+GIT_CONTROL_MAX_AGE_S = 16 * 60  # Export timer: 15 min plus one minute of timer accuracy.
 DOOR_RECONNECT_WAIT_S = 30.0
 DOOR_NO_PING_REPORT_S = 600.0
 DOOR_SAY_MAX_BYTES = 262144
@@ -345,20 +346,19 @@ def _read_replica_owner_holds(replica_path):
     """
     import control_settings as CS
 
-    via_setting = CS.setting("owner_holds.mods", p=Path(replica_path))
-    if not isinstance(via_setting, list):
-        raise ControlReplicaError("owner_holds.mods is not a list")
     try:
         with closing(sqlite3.connect(str(replica_path))) as conn:
             conn.row_factory = sqlite3.Row
             sw_count = conn.execute("SELECT COUNT(*) FROM switches").fetchone()[0]
             if sw_count > 0:
-                return sorted({str(r["mod"]).strip() for r in via_setting if isinstance(r, dict) and r.get("mod")})
+                via_setting = CS.setting("owner_holds.mods", conn=conn)
+                return sorted(r["mod"] for r in via_setting)
             row = conn.execute("SELECT value, rev FROM settings WHERE name='owner_holds.mods'").fetchone()
             if row is None:
                 raise ControlReplicaError("restored replica lacks settings row owner_holds.mods")
             raw = json.loads(row["value"])
-            if not isinstance(raw, list):
+            if not isinstance(raw, list) or any(
+                    not isinstance(r, dict) or not isinstance(r.get("mod"), str) or not r["mod"].strip() for r in raw):
                 raise ControlReplicaError("restored owner_holds.mods settings row is not a list")
             held = {str(r["mod"]).strip() for r in raw if isinstance(r, dict) and r.get("mod")}
             acts = conn.execute(
@@ -374,7 +374,9 @@ def _read_replica_owner_holds(replica_path):
                 before = json.loads(act["before"]) if act["before"] else None
                 if kind in ("hold", "off") and isinstance(after, dict) and after.get("layer") == "owner":
                     held.add(mod)
-                elif kind == "on" and after is None:
+                elif kind == "lift":
+                    held.discard(mod)
+                elif kind == "on" and after is None and isinstance(before, dict) and before.get("layer") == "owner":
                     held.discard(mod)
                 elif kind == "undo":
                     if isinstance(after, dict) and after.get("layer") == "owner":
@@ -384,7 +386,7 @@ def _read_replica_owner_holds(replica_path):
             return sorted(held)
     except ControlReplicaError:
         raise
-    except (sqlite3.Error, ValueError, TypeError, KeyError) as exc:
+    except (sqlite3.Error, ValueError, TypeError, KeyError, CS.SettingUnreadable, CS.SettingMissing) as exc:
         raise ControlReplicaError("cannot read owner holds from replica %s: %s" % (replica_path, exc)) from exc
 
 
@@ -398,7 +400,10 @@ def resolve_door_cmd(door_cmd=None):
         return list(door_cmd)
     env_cmd = os.environ.get("GEMINI_WORKER_DOOR_CMD")
     if env_cmd and env_cmd.strip():
-        return shlex.split(env_cmd)
+        try:
+            return shlex.split(env_cmd)
+        except ValueError as exc:
+            raise DoorError("could not parse GEMINI_WORKER_DOOR_CMD: %s" % exc) from exc
     if os.environ.get("RM_DOOR_NO_LIVE_READS") == "1":
         raise DoorError("live Archmagi door disabled under RM_DOOR_NO_LIVE_READS=1")
     return list(DEFAULT_DOOR_CMD)
@@ -423,8 +428,8 @@ def _atomic_write_text(path, text):
 
 
 def _run_door(args, *, door_cmd=None, stdin_text=None, timeout=DOOR_TIMEOUT_S):
-    cmd = resolve_door_cmd(door_cmd) + list(args)
     try:
+        cmd = resolve_door_cmd(door_cmd) + list(args)
         r = subprocess.run(
             cmd,
             input=stdin_text,
@@ -433,7 +438,7 @@ def _run_door(args, *, door_cmd=None, stdin_text=None, timeout=DOOR_TIMEOUT_S):
             timeout=timeout,
             stdin=None if stdin_text is not None else subprocess.DEVNULL,
         )
-    except (OSError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
         raise DoorError("door %s failed: %s" % (args[0] if args else "call", exc)) from exc
     if r.returncode != 0:
         detail = (r.stderr or r.stdout or ("exit %d" % r.returncode)).strip()
@@ -542,17 +547,21 @@ def format_conductor_messages(messages):
         num = msg.get("number", "?")
         body = msg.get("body", "")
         out.append("### Conductor Message #%s" % num)
-        out.append(body)
+        out.extend("> " + line for line in body.splitlines())
         out.append("")
     return "\n".join(out).rstrip()
 
 
 def door_fetch_snapshot(state_dir, door_cmd=None, now=None):
-    """Fetch `DOOR snapshot`, save atomically outside checkout, validate schema and 180 s freshness."""
+    """Fetch and validate a candidate. The caller chooses whether to replace the stored copy."""
     now_ts = time.time() if now is None else float(now)
-    stdout = _run_door(["snapshot"], door_cmd=door_cmd)
+    data = _run_door(["snapshot"], door_cmd=door_cmd)
+    return _decode_door_snapshot(data, Path(state_dir) / "door" / "control_snapshot.json", now_ts)
+
+
+def _decode_door_snapshot(text, snap_path, now=None):
     try:
-        data = json.loads(stdout)
+        data = json.loads(text)
     except ValueError as exc:
         raise DoorError("door snapshot returned invalid JSON: %s" % exc) from exc
     if not isinstance(data, dict) or data.get("schema") != 1:
@@ -563,17 +572,15 @@ def door_fetch_snapshot(state_dir, door_cmd=None, now=None):
     sent_at = data.get("sent_at")
     if not isinstance(sent_at, (int, float)) or not math.isfinite(sent_at):
         raise DoorError("door snapshot has invalid sent_at: %r" % (sent_at,))
-    age = now_ts - float(sent_at)
-    if age >= DOOR_SNAPSHOT_MAX_AGE_S:
-        raise DoorError("door snapshot stale (%.0fs old >= %.0fs)" % (age, DOOR_SNAPSHOT_MAX_AGE_S))
-    if age < -60.0:
-        raise DoorError("door snapshot timestamp is %.0fs in the future" % (-age))
+    if now is not None:
+        _check_door_snapshot_age(now, sent_at)
 
     raw_holds = data.get("owner_holds")
-    if isinstance(raw_holds, dict):
-        held = sorted({str(m).strip() for m in raw_holds.keys() if str(m).strip()})
-    elif isinstance(raw_holds, list):
-        held = sorted({str(r["mod"]).strip() for r in raw_holds if isinstance(r, dict) and r.get("mod")})
+    if isinstance(raw_holds, dict) and all(m.strip() and isinstance(row, dict) for m, row in raw_holds.items()):
+        held = sorted(raw_holds)
+    elif isinstance(raw_holds, list) and all(
+            isinstance(r, dict) and isinstance(r.get("mod"), str) and r["mod"].strip() for r in raw_holds):
+        held = sorted({r["mod"].strip() for r in raw_holds})
     else:
         raise DoorError("door snapshot owner_holds has invalid shape")
 
@@ -583,9 +590,8 @@ def door_fetch_snapshot(state_dir, door_cmd=None, now=None):
     if not isinstance(adv, list) or not all(isinstance(m, str) for m in adv):
         raise DoorError("door snapshot advancing list is missing or invalid")
 
-    snap_path = Path(state_dir) / "door" / "control_snapshot.json"
-    _atomic_write_text(snap_path, json.dumps(data, indent=2, sort_keys=True) + "\n")
     return {
+        "document": text,
         "held_mods": held,
         "advancing_mods": list(adv),
         "rev": rev,
@@ -598,17 +604,24 @@ def door_fetch_snapshot(state_dir, door_cmd=None, now=None):
     }
 
 
-def _read_replica_rev(replica_path):
+def _check_door_snapshot_age(now, sent_at):
+    age = now - sent_at
+    if age >= DOOR_SNAPSHOT_MAX_AGE_S:
+        raise DoorError("door snapshot stale (%.0fs old >= %.0fs)" % (age, DOOR_SNAPSHOT_MAX_AGE_S))
+    if age < -60.0:
+        raise DoorError("door snapshot timestamp is %.0fs in the future" % (-age))
+
+
+def _read_replica_stamp(replica_path):
     try:
         with closing(sqlite3.connect(str(replica_path))) as conn:
-            row = conn.execute("SELECT v FROM meta WHERE k='rev'").fetchone()
-            if row is None or not str(row[0]).isdigit():
-                raise ControlReplicaError("restored replica lacks integer meta.rev")
-            return int(row[0])
-    except ControlReplicaError:
-        raise
-    except sqlite3.Error as exc:
-        raise ControlReplicaError("cannot read meta.rev from replica %s: %s" % (replica_path, exc)) from exc
+            row = conn.execute("SELECT rev, ts FROM acts ORDER BY rev DESC LIMIT 1").fetchone()
+            meta = conn.execute("SELECT v FROM meta WHERE k='rev'").fetchone()
+            if not row or not meta or str(row[0]) != meta[0] or not math.isfinite(row[1]):
+                raise ControlReplicaError("restored replica lacks a valid revision and act timestamp")
+            return row
+    except (sqlite3.Error, TypeError) as exc:
+        raise ControlReplicaError("cannot read replica revision and clock: %s" % exc) from exc
 
 
 def _read_git_control_state(repo, target_state, commit_sha=None, ephemeral=False):
@@ -622,11 +635,12 @@ def _read_git_control_state(repo, target_state, commit_sha=None, ephemeral=False
     if not isinstance(advancing, list) or not all(isinstance(m, str) for m in advancing):
         raise ControlReplicaError("mod_pipeline.advancing in replica is not a list of strings")
     held = _read_replica_owner_holds(replica_path)
-    rev = _read_replica_rev(replica_path)
+    rev, last_act_at = _read_replica_stamp(replica_path)
     return {
         "held_mods": held,
         "advancing_mods": list(advancing),
         "rev": rev,
+        "last_act_at": last_act_at,
         "replica": None if ephemeral else replica_path,
         "commit": sha,
         "source": "git",
@@ -674,38 +688,67 @@ def read_control_state(repo=REPO, state_dir=None, commit_sha=None, held_mods_pat
         else:
             target_state = state_dir
 
+        now_ts = time.time() if now is None else float(now)
         git_state = None
         git_err = None
         try:
             git_state = _read_git_control_state(repo, target_state, commit_sha=commit_sha, ephemeral=(tmp_ctx is not None))
-        except ControlReplicaError as exc:
+        except (ControlReplicaError, OSError) as exc:
             git_err = str(exc)
+        if git_state and now_ts - git_state["last_act_at"] >= GIT_CONTROL_MAX_AGE_S:
+            git_err = "git replay is stale (latest exported act is %.0fs old)" % (now_ts - git_state["last_act_at"])
 
         door_state = None
+        cached = None
         door_err = None
+        fault = None
+        snap_path = Path(target_state) / "door" / "control_snapshot.json"
         if use_door:
             try:
-                door_state = door_fetch_snapshot(target_state, door_cmd=door_cmd, now=now)
+                cached = _decode_door_snapshot(snap_path.read_text(encoding="utf-8"), snap_path)
+            except FileNotFoundError:
+                pass
+            except (DoorError, OSError, UnicodeError) as exc:
+                raise ControlReplicaError("cannot read accepted door copy: %s" % exc) from exc
+            try:
+                door_state = door_fetch_snapshot(target_state, door_cmd=door_cmd, now=now_ts)
             except DoorError as exc:
                 door_err = str(exc)
 
-        if door_state is not None and git_state is not None:
-            if door_state["rev"] < git_state["rev"]:
-                git_state["warning"] = (
-                    "control read fault: door rev %d < git rev %d; using git replay"
-                    % (door_state["rev"], git_state["rev"])
-                )
-                return git_state
+        git_rev = git_state["rev"] if git_state else -1
+        cached_rev = cached["rev"] if cached else -1
+        floor = max(git_rev, cached_rev)
+        if door_state and door_state["rev"] < floor:
+            source = "git" if git_rev >= cached_rev else "cached"
+            fault = "control read fault: door rev %d < %s rev %d" % (door_state["rev"], source, floor)
+            door_state = None
+            if cached and cached_rev == floor:
+                try:
+                    _check_door_snapshot_age(now_ts, cached["sent_at"])
+                except DoorError as exc:
+                    door_err = str(exc)
+                else:
+                    cached["warning"] = fault + "; using cached door copy"
+                    return cached
+
+        if door_state:
+            try:
+                _atomic_write_text(snap_path, door_state.pop("document"))
+            except OSError as exc:
+                raise ControlReplicaError("cannot save accepted door copy: %s" % exc) from exc
+            if git_state is None:
+                door_state["warning"] = "control read: door rev %d (git replay failed: %s)" % (door_state["rev"], git_err)
             return door_state
-        if git_state is not None:
-            if door_err:
+        if git_state and not git_err and git_rev >= cached_rev:
+            if fault:
+                git_state["warning"] = fault + "; using git replay"
+            elif door_err:
                 git_state["warning"] = "control read: git replay, door failed: %s" % door_err
             return git_state
-        if door_state is not None:
-            door_state["warning"] = "control read: door rev %d (git replay failed: %s)" % (door_state["rev"], git_err)
-            return door_state
+        if git_state and not git_err:
+            git_err = "git rev %d < cached rev %d" % (git_rev, cached_rev)
         raise ControlReplicaError(
-            "both door (%s) and git replay (%s) failed" % (door_err or "disabled", git_err or "unknown")
+            "both door (%s) and git replay (%s) failed" % (fault or door_err or "disabled", git_err or "unknown")
         )
     finally:
         if tmp_ctx is not None:
@@ -757,27 +800,28 @@ def wait_between_passes(repo, state_dir, poll_seconds, *, door_cmd=None,
             proc = subprocess.Popen(
                 cmd + ["follow", str(cursor)],
                 stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
                 stdin=subprocess.DEVNULL,
-                text=True,
-                bufsize=1,
             )
             fd = proc.stdout.fileno()
+            pending = b""
             while now_fn() < deadline:
                 rem = max(0.0, deadline - now_fn())
                 ready, _, _ = select.select([fd], [], [], min(0.25, rem))
-                if ready:
-                    line = proc.stdout.readline()
-                    if not line:
-                        break  # pipe dropped / EOF
-                    if _DOOR_MSG_START_RX.match(line.strip()):
+                if not ready:
+                    continue
+                chunk = os.read(fd, 4096)
+                if not chunk:
+                    break
+                *complete, pending = (pending + chunk).split(b"\n")
+                for line in complete:
+                    match = _DOOR_MSG_START_RX.match(line.decode("utf-8", "replace").strip())
+                    if match and int(match.group(1)) > cursor:
                         return {
                             "wake": "conductor_message",
                             "last_ping_ok_ts": now_fn(),
                             "outage_reported": outage_reported,
                         }
-                elif proc.poll() is not None:
-                    break
         except OSError as exc:
             last_ping_err = str(exc)
         finally:
@@ -814,26 +858,6 @@ def wait_between_passes(repo, state_dir, poll_seconds, *, door_cmd=None,
                 _report_outage(last_ping_err)
 
     return {"wake": "poll_timer", "last_ping_ok_ts": ping_ok_ts, "outage_reported": outage_reported}
-
-
-def read_held_mods(path=None):
-    """Read held mod names from an explicit fixture, the local store or the desktop snapshot."""
-    if path and os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-        if isinstance(data, dict) and isinstance(data.get("holds"), list):
-            return [str(row["mod"]).strip() for row in data["holds"] if isinstance(row, dict) and row.get("mod")]
-    import mod_owner_hold as MOH
-    if sys.platform == "darwin":
-        import control as C
-        import control_snapshot as SNAP
-        try:
-            holds = SNAP.snapshot_holds()
-        except C.Unreadable as exc:
-            raise MOH.Unreadable("the control snapshot: %s" % exc) from exc
-    else:
-        holds = MOH.load()
-    return sorted(m for m, h in holds.items() if not h.get("control"))
 
 
 # --------------------------------------------------------------------------- Part 2: claims replay & storage
@@ -1114,6 +1138,13 @@ def _ticket_target_mod(item, prose="", modset=None):
         return str(mw["mod"]), None
     home = getattr(item, "home", None) if not isinstance(item, dict) else item.get("home")
     hval = home.get("home") if isinstance(home, dict) else home
+    if isinstance(hval, str) and hval.startswith("game:"):
+        fields = {name: item.get(name) if isinstance(item, dict) else getattr(item, name, None)
+                  for name in ("title", "effect")}
+        names = MW.of(fields, mods, prose=prose).get("names", ())
+        if len(names) == 1:
+            return names[0], None
+        return None, "game work without one identifiable mod"
     if hval is None or hval == "unplaced":
         title = getattr(item, "title", "") if not isinstance(item, dict) else item.get("title", "")
         effect = getattr(item, "effect", "") if not isinstance(item, dict) else item.get("effect", "")
@@ -1157,6 +1188,8 @@ def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_fil
         if unread:
             return "unreadable mod reading: %s" % unread
         adv_lower = {m.lower() for m in advancing_mods if m}
+        if tmod and tmod.casefold() in {m.casefold() for m in held_mods}:
+            return "work of held mod %s (owner_holds.mods)" % tmod
         if tmod and tmod.lower() not in adv_lower:
             return "work of non-advancing mod %s (mod_pipeline.advancing: %s)" % (
                 tmod, ", ".join(advancing_mods) if advancing_mods else "none",
@@ -1277,7 +1310,7 @@ def _default_modset(repo=REPO):
 
 
 def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), held_mods=(),
-                                    modset=None, now=None, prose_reader=None):
+                                    modset=None, now=None, prose_reader=None, advancing_mods=None):
     """Select offered list tickets with an outcome check and NO provider mark, oldest first.
 
     Excludes tickets that are one mod's work (mod_work.of), tickets of a held mod, tickets
@@ -1349,7 +1382,8 @@ def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), 
             skipped.append((it, "names held mod"))
             continue
 
-        why = refusal_reason(it, prose=prose, held_mods=held_mods, hands_off_globs=hands_off_globs)
+        why = refusal_reason(it, prose=prose, held_mods=held_mods, hands_off_globs=hands_off_globs,
+                             advancing_mods=advancing_mods, modset=mods)
         if why is not None:
             skipped.append((it, why))
             continue
@@ -2944,7 +2978,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                 item = None
             unmarked = item is not None and not item.provider and any(
                 it.id == ticket for it in select_unmarked_checked_tickets(
-                    events, [], held_mods=held_mods, modset=ms_reader(), now=now,
+                    events, [], held_mods=held_mods, modset=ms_reader(), now=now, advancing_mods=advancing_mods,
                     hands_off_globs=read_hands_off(os.path.join(repo, HANDS_OFF_REL)),
                     prose_reader=lambda tid: read_item_prose(repo, tid))["eligible"])
             read_holds = preland_hands_off_reader or (lambda t=hold_item: read_preland_hands_off(repo, ticket_id=t))
@@ -2991,7 +3025,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     if not sel["eligible"] and not wj_sel["eligible"]:
         unmarked_sel = select_unmarked_checked_tickets(
             events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
-            modset=ms_reader(), now=now, prose_reader=lambda tid: read_item_prose(repo, tid),
+            modset=ms_reader(), now=now, advancing_mods=advancing_mods, prose_reader=lambda tid: read_item_prose(repo, tid),
         )
 
     if not sel["eligible"] and not wj_sel["eligible"] and not unmarked_sel["eligible"]:
@@ -3083,7 +3117,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     if not cur_marked["eligible"] and not cur_wj["eligible"]:
                         cur_unmarked = select_unmarked_checked_tickets(
                             cur_events, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
-                            modset=ms_reader(), now=cur_now, prose_reader=lambda tid: read_item_prose(repo, tid),
+                            modset=ms_reader(), now=cur_now, advancing_mods=adv, prose_reader=lambda tid: read_item_prose(repo, tid),
                         )
 
                     # Priority: marked gemini tickets -> committed whole jobs -> unmarked checked tickets
@@ -3663,15 +3697,14 @@ def main(argv=None):
         print(out_s, flush=True)
         return 0 if ok_s else 1
     if a.cmd == "publish-room":
-        import mod_owner_hold as MOH
-
         ok_s, msg_s = check_agy_signin()
         if ok_s and os.path.exists(os.path.join(repo, STOP_REL)):
             ok_s, msg_s = False, "the Work Desktop STOP file is present"
         if ok_s:
             try:
-                read_held_mods(os.path.join(repo, HELD_MODS_REL))
-            except (ImportError, OSError, ValueError, MOH.Unreadable) as exc:
+                state_dir = validate_state_dir(agent_storage_root(repo=repo), repo=repo)
+                read_control_state(repo, state_dir=state_dir, held_mods_path=os.path.join(repo, HELD_MODS_REL))
+            except (ControlReplicaError, OSError, ValueError, RuntimeError) as exc:
                 ok_s, msg_s = False, "could not read owner holds: %s" % exc
         write_whole_job_room(repo, now=time.time(), ready=ok_s, why=(None if ok_s else msg_s))
         ok_p, out_p, sha_p = default_publish(repo, "gemini-worker: publish Work Desktop whole_job_room.json", [ROOM_REL])
