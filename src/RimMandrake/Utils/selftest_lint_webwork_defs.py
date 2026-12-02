@@ -32,6 +32,14 @@ def check(name, cond, detail=""):
         FAILS.append(name)
 
 
+def check_plant_hits():
+    shared = "ERROR compile-listed: csproj lists ../../_Shared/SettingsKit.cs which does not exist"
+    local = "ERROR compile-listed: csproj lists Kernel/Missing.cs which does not exist"
+    check("only missing shared includes are ignored", L._plant_hits(shared + "\n" + local) == [local])
+    crashed = local + "\nTraceback (most recent call last):\nValueError: invalid lint input"
+    check("a crashed lint cannot catch a plant", L._plant_hits(crashed) == [])
+
+
 def main() -> int:
     r_real = subprocess.run([sys.executable, LINT, "--quiet"], capture_output=True, text=True, timeout=120)
     check("1 real Webwork mod passes lint --quiet", r_real.returncode == 0,
@@ -41,6 +49,7 @@ def main() -> int:
     has_filter = hasattr(L, "_plant_hits")
     check("2a lint_webwork_defs exposes _plant_hits artefact filter", has_filter)
     if has_filter:
+        check_plant_hits()
         with tempfile.TemporaryDirectory() as td:
             dst = os.path.join(td, "Webwork")
             shutil.copytree(L.DEFAULT_MOD, dst,

@@ -355,9 +355,12 @@ PLANTS = [
 
 def _plant_hits(output):
     # The temp copy sits outside src/, so every ../../_Shared csproj include "does not exist": that artefact is not a catch.
-    return [l for l in output.splitlines()
-            if (l.startswith("ERROR") and not (l.startswith("ERROR compile-listed: csproj lists") and "does not exist" in l))
-            or "Traceback" in l]
+    if "Traceback (most recent call last):" in output:
+        return []
+    shared = "ERROR compile-listed: csproj lists ../../_Shared/"
+    return [line for line in output.splitlines()
+            if line.startswith("ERROR") and not
+            (line.startswith(shared) and line.endswith(" which does not exist"))]
 
 
 def plant_check():
@@ -369,9 +372,10 @@ def plant_check():
         base = os.path.join(td, "Webwork")
         shutil.copytree(DEFAULT_MOD, base, ignore=ignore)
         rb = subprocess.run([sys.executable, os.path.abspath(__file__), "--quiet", "--mod-dir", base], capture_output=True, text=True, timeout=120)
-        base_hits = _plant_hits(rb.stdout + rb.stderr)
-        if base_hits:
-            print("BASELINE TEMP COPY FAILED:", base_hits[0])
+        base_output = rb.stdout + rb.stderr
+        base_hits = _plant_hits(base_output)
+        if base_hits or rb.returncode not in (0, 1) or "Traceback (most recent call last):" in base_output:
+            print("BASELINE TEMP COPY FAILED:", base_hits[0] if base_hits else base_output.strip())
             return 1
     caught = 0
     for name, rel, old, new in PLANTS:
@@ -387,7 +391,7 @@ def plant_check():
             with open(f, "w", encoding="utf-8") as fh:
                 fh.write(t.replace(old, new, 1))
             r = subprocess.run([sys.executable, os.path.abspath(__file__), "--quiet", "--mod-dir", dst], capture_output=True, text=True)
-            hit = _plant_hits(r.stdout + r.stderr)
+            hit = _plant_hits(r.stdout + r.stderr) if r.returncode in (0, 1) else []
             print(("CAUGHT  " if hit else "MISSED  ") + name + ("  " + hit[0] if hit else ""))
             caught += bool(hit)
     print(f"{caught}/{len(PLANTS)} planted defects caught")
