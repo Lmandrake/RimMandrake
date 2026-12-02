@@ -1928,6 +1928,7 @@ def next_version(root, mod, by, why, *, confirmed=None):
         gap = scope_answer_problem(root, mod, v, new)
         if gap:
             return {"ok": False, "why": gap, "owed": "his scope answer", "who": "Conductor"}
+    gated = {"scope_answer": str(v.get("scope_answer")).strip()} if a is not None and b[:3] > a[:3] else {}
     t = now_ts()
     stage = "preflight" if str(v.get("state", "")).startswith("locked") else "designer"
     keep = "version/stage_record_%s.json" % re.sub(r"[^0-9A-Za-z.-]", "_", str(old))
@@ -1937,8 +1938,9 @@ def next_version(root, mod, by, why, *, confirmed=None):
             "cycles": {"visit": 0, "total": 0}, "pre_human_arrivals": 0, "spend": [],
             "moves": [{"from": "%s at %s" % (old, rec.get("stage")), "to": stage, "at": iso(t), "by": by, "why": why,
                        "version_from": old, "version_to": new}]}
-    if confirmed:
-        nrec["moves"][0]["confirmed"] = dict(confirmed)
+    if confirmed or gated:
+        # the scope answer that gated the opening rides on the move: his recorded act, not a hand's (maturation_hands)
+        nrec["moves"][0]["confirmed"] = dict(confirmed or {}, **gated)
     # the old version's numbered evidence is set aside first: the new counters start at 0, and a cycle_2 or visit_1
     # left in place reads as the new version's (design/specs/2026-11-19-maturation-record/boundary.md)
     aside = "%s/%s" % (PREVIOUS_DIR, re.sub(r"[^0-9A-Za-z.-]", "_", str(old)))

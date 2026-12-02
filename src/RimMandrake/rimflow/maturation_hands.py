@@ -347,6 +347,8 @@ def collect(root, cfg, st, facts, now, fx=None):
             if any(a - 120 <= at <= (e if isinstance(e, (int, float)) else now) + 120 for a, e in spans):
                 continue        # a run the tick launched was live then (a run from before moves carried their unit)
             said = (m.get("confirmed") or {}).get("owner_said") if isinstance(m.get("confirmed"), dict) else None
+            if not said and isinstance(m.get("confirmed"), dict) and m["confirmed"].get("scope_answer"):
+                said = "scope answer %s" % m["confirmed"]["scope_answer"]       # next-version opens only on his answer
             # the id keeps the reading of before 2026-11-27 (key_ts), so an act recorded then resolves to its fold
             out.append(_act("move-%s-%d" % (mod, key_ts(m.get("at"))), at, "hand_move", mod,
                             "moved %s -> %s by %s, naming no run" % (m.get("from"), m.get("to"), m.get("by")),
@@ -457,7 +459,7 @@ def _fold_his_walk(now):
 
 
 def _fold_his_words(now):
-    """Fold every open hand_move to passed, or off his_walk, that carries his words: the move's confirmed.owner_said,
+    """Fold every open hand_move to passed, off his_walk, or off passed (a next version's opening) that carries his words: the move's confirmed.owner_said,
     the `--owner-said` event that maturation.py checks before it writes the move. The Conductor recorded his act; it
     folds as his own move does, whatever its why says (RIMMANDRAKE_FIX_HAND_ACT_CLOCK_LOCAL_TIME_READ_AS_UTC)."""
     folds = read_folds()
@@ -465,7 +467,7 @@ def _fold_his_words(now):
         w = str(a.get("what") or "")
         if a["id"] in folds or a.get("kind") != "hand_move" or not a.get("owner_said"):
             continue
-        if not (w.startswith(WALK_VERDICT) or " -> passed by " in w):
+        if not (w.startswith(WALK_VERDICT) or " -> passed by " in w or " at passed -> " in w):
             continue
         _append(FOLDS, {"id": a["id"], "at": now, "by": "maturation_hands",
                         "why": "his words (%s) recorded by %s: his act, one of his five acts (the pass at his walk), "

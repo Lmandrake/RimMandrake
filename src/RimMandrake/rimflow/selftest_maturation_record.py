@@ -333,6 +333,11 @@ def t_next_version_waits_for_his_scope_answer():
     root = rollover_root("scope_his")
     r = M.next_version(root, MOD, "BENCH", "selftest")
     check(r.get("ok") and M.load(root, MOD).get("version") == "0.2.0", "his recorded answer opens the version", r)
+    # the opening move carries the scope answer it was gated on, so the hand-act census reads it as his act
+    # (RIMMANDRAKE_FOLD_NEXT_VERSION_OPENING_IS_HIS_ACT_NOT_A_HAND_ACT)
+    mv0 = (M.load(root, MOD).get("moves") or [{}])[0]
+    check((mv0.get("confirmed") or {}).get("scope_answer") == "OWNER:%s" % HIS_ANSWER_TSN,
+          "the opening move records the scope answer that gated it", mv0)
     # his card answer opens it too
     root = rollover_root("scope_card", answered=False)
     owner_shard(root, dict(HIS_ANSWER, ownerSaid=None, byCard="Open 0.2.0? -> Yes, this scope"))

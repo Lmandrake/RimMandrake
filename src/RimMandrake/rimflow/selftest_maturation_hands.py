@@ -926,7 +926,13 @@ def his_walk_main():
                 # 2026-11-26 (ExplosiveKnockback 0.2.0): the Conductor records HIS words as the walk verdict
                 {"from": "his_walk", "to": "passed", "at": MH.iso(t0 + 500), "by": "CONDUCTOR",
                  "why": "his live walk on ArchBig; his words pass the version: ALL WALK ITEMS PASS"},
-                {"from": "his_walk", "to": "in_game", "at": MH.iso(t0 + 600), "by": "CONDUCTOR", "why": "tick stuck"}]}, f)
+                {"from": "his_walk", "to": "in_game", "at": MH.iso(t0 + 600), "by": "CONDUCTOR", "why": "tick stuck"},
+                # 2026-12-02 (GimmeSomeSlack 0.3.0, FlowWorks 0.2.0): next-version opens a version only on his recorded
+                # scope answer, and records it on the move; a move that carries it is his act. One without stays open.
+                {"from": "0.1.0 at passed", "to": "preflight", "at": MH.iso(t0 + 700), "by": "BENCH", "why": "scope",
+                 "version_from": "0.1.0", "version_to": "0.2.0", "confirmed": {"scope_answer": "OWNER:1796105717630665211"}},
+                {"from": "0.2.0 at passed", "to": "preflight", "at": MH.iso(t0 + 800), "by": "BENCH", "why": "no answer",
+                 "version_from": "0.2.0", "version_to": "0.3.0"}]}, f)
         st = {"hands": {"since": t0 - 10, "last_tick": NOW + 2 * 86400 - 60}, "mods": {"W": {}}}
         fx = {"events": lambda: [], "known": lambda: set()}
         rd = {"needs_conductor": []}
@@ -947,11 +953,16 @@ def his_walk_main():
         ok(len(cwalk) == 1 and cwalk[0] in folds and len(cstuck) == 1 and cstuck[0] not in folds,
            "his walk 5: the Conductor's move that records his words folds; his move with no words of his stays open",
            (cwalk, cstuck, sorted(folds)))
-        others = [i for w, i in acts if i not in walk and i not in cwalk + cstuck]
+        nv = [i for w, i in acts if w.startswith("moved 0.1.0 at passed -> preflight")]
+        nvbare = [i for w, i in acts if w.startswith("moved 0.2.0 at passed -> preflight")]
+        ok(len(nv) == 1 and nv[0] in folds and len(nvbare) == 1 and nvbare[0] not in folds,
+           "his walk 6: a next-version opening that carries his scope answer folds; one that carries none stays open",
+           (nv, nvbare, sorted(folds)))
+        others = [i for w, i in acts if i not in walk and i not in cwalk + cstuck + nv + nvbare]
         ok(len(others) == 2 and not any(i in folds for i in others),
            "his walk 3 (control): a move off his_walk by DISPATCH, and a move by OWNER from another stage, stay open",
            (others, sorted(folds)))
-        ok(rd["hand_acts"]["overdue"] == 3, "his walk 4: only the two real hand moves and the wordless Conductor move read overdue", rd["hand_acts"])
+        ok(rd["hand_acts"]["overdue"] == 4, "his walk 4: only the two real hand moves, the wordless Conductor move and the answerless opening read overdue", rd["hand_acts"])
     finally:
         if was is None:
             os.environ.pop("RM_MATURATION_DISPATCH_DIR", None)
