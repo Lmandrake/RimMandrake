@@ -22,11 +22,14 @@ def check(ok, msg):
         FAILS.append(msg)
 
 
+UNIT_SUFFIXES = (".service", ".timer", ".path", ".socket", ".slice", ".conf")
+
+
 def retired_refs(text):
-    """Return the retired clone roots a unit's text names (path form /rm/<seat> followed by / or end)."""
+    """Return the retired clone roots a unit's text names (path form /rm/<seat> followed by /, :, quote, space or end)."""
     out = []
     for seat in RETIRED:
-        if re.search(r"/rm/%s(?:/|\s|'|\"|$)" % re.escape(seat), text, re.M):
+        if re.search(r"/rm/%s(?:/|:|\s|'|\"|$)" % re.escape(seat), text, re.M):
             out.append(seat)
     return out
 
@@ -39,15 +42,19 @@ def directives(text, key):
 check(retired_refs("WorkingDirectory=/home/mandrake/rm/foundry\n") == ["foundry"], "a bare retired workdir is caught")
 check(retired_refs("ExecStart=/usr/bin/python3 /home/mandrake/rm/foundry/src/x.py\n") == ["foundry"],
       "a retired script path is caught")
+check(retired_refs("Environment=SCRATCH_REAP_MIRRORS=%h/rm/foundry:%h/rm/mirror.git\n") == ["foundry"],
+      "a retired path in a colon-separated Environment value is caught")
 check(retired_refs("ExecStart=/usr/bin/python3 /home/mandrake/rm/bench/src/x.py\n") == [], "a bench path is clean")
 check(retired_refs("Description=FOUNDRY retired 2026-11-02\n") == [], "prose naming the seat is not a path")
 
-# --- the shipped units
-files = sorted(p for p in UNITS.glob("*") if p.suffix in (".service", ".timer"))
-check(len(files) >= 10, "the unit directory is seen (%d unit files)" % len(files))
+# --- the shipped units and drop-ins
+files = sorted(p for p in UNITS.rglob("*") if p.is_file() and p.suffix in UNIT_SUFFIXES)
+check(len(files) >= 10 and any(p.suffix == ".conf" for p in files),
+      "the unit directory and its drop-in confs are seen (%d unit/drop-in files)" % len(files))
 for p in files:
+    rel = p.relative_to(UNITS)
     bad = retired_refs(p.read_text())
-    check(not bad, "%s names no retired clone%s" % (p.name, (" (names %s)" % bad) if bad else ""))
+    check(not bad, "%s names no retired clone%s" % (rel, (" (names %s)" % bad) if bad else ""))
 
 mirror = (UNITS / "rm-mirror.service").read_text()
 ex = directives(mirror, "ExecStart")
