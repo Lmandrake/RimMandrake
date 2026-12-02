@@ -114,7 +114,22 @@ row8 = {"def": "ShortCircuit", "called": True, "outerBodyRan": "true", "returned
 check("A8 called, returned false", "A8", {"row": row8, "tool": {"fired": False}}, 0)
 check("A8 journal says true", "A8", {"row": dict(row8, returned="true"), "tool": {"fired": False}}, 1)
 check("A8 'fired' wording", "A8", {"row": dict(row8, statement="ShortCircuit fired"), "tool": {"fired": False}}, 1)
+check("A8 worker-false but no journal row", "A8", {"row": None, "tool": {"fired": False}, "def": "ShortCircuit"}, 1)
 check("A8 none failed", "A8", {"why": "all fired"}, 2)
+
+
+class _FakeA8Live(object):
+    def status(self):
+        return {"seq": 10}
+
+    def call(self, tool, **p):
+        return {"success": True, "fired": False}
+
+    def journal_since(self, seq):
+        return []
+
+
+check("A8 gatherer + verdict on missing journal row -> FAIL", "A8", P.g_A8(_FakeA8Live()), 1)
 
 # A9
 row9 = {"def": "RaidEnemy", "chain": RAID, "returned": "true", "pawnsGeneratedDuring": 3, "pawnsSpawnedDuring": 3,
