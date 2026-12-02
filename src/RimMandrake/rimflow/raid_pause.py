@@ -278,7 +278,7 @@ def main(argv=None, root=REPO, runner=subprocess.run, env=None, path=None):
     a = ap.parse_args(argv)
     p = path or SWITCH
     if a.cmd == "show":
-        s = switch(p)
+        s = switch(path)
         print("%s%s; allowed: %s; %s" % ("PAUSED" if s["paused"] else "LIFTED", " (%s)" % s["unreadable"] if s["unreadable"] else "",
                                          ", ".join(s["allow"]) or "none", s["why"]))
         return 0

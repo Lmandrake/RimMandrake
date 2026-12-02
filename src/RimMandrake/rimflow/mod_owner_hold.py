@@ -141,6 +141,13 @@ def load(path=None):
         return load_file(path)
     import control as C
     env_file = _explicit_file()
+    if not env_file:
+        import control_snapshot as SNAP
+        if SNAP.use_snapshot():
+            try:
+                return SNAP.snapshot_holds()
+            except C.Unreadable as e:
+                raise Unreadable("the control snapshot: %s" % e)
     out = load_file(env_file) if env_file else {}
     try:
         if env_file:
@@ -456,8 +463,13 @@ def main(argv=None):
 
 def _run(o):
     import control as C
+    explicit = _explicit_file()
     pub = 'publish it: ./publish -m "owner hold: %s %s" src/RimMandrake/rimflow/mod_owner_hold.json'
     if o.cmd == "mirror":
+        if not explicit:
+            rows, _ = _store_rows()
+            print("owner hold: control store is the one home (%d hold(s)); no mirror file to write" % len(rows))
+            return 0
         doc = mirror()
         print("mod_owner_hold.json written from the store (%d hold(s)); %s" % (len(doc["holds"]), pub % ("mirror",
                                                                                                          "store")))
@@ -468,7 +480,10 @@ def _run(o):
         except (ValueError, C.Refused) as e:
             print(str(e), file=sys.stderr)
             return 1
-        print("held %s; %s" % (key(o.mod), pub % ("hold", key(o.mod))))
+        if not explicit:
+            print("held %s in control store (binds at once)" % key(o.mod))
+        else:
+            print("held %s; %s" % (key(o.mod), pub % ("hold", key(o.mod))))
         return 0
     if o.cmd == "show":
         hs = load()
@@ -484,8 +499,11 @@ def _run(o):
         except (KeyError, ValueError, C.Refused) as e:
             print(str(e), file=sys.stderr)
             return 1
-        print("design pass allowed on held %s; publish it: ./publish -m \"owner hold: allow design %s\" "
-              "src/RimMandrake/rimflow/mod_owner_hold.json" % (key(o.mod), key(o.mod)))
+        if not explicit:
+            print("design pass allowed on held %s in control store (binds at once)" % key(o.mod))
+        else:
+            print("design pass allowed on held %s; publish it: ./publish -m \"owner hold: allow design %s\" "
+                  "src/RimMandrake/rimflow/mod_owner_hold.json" % (key(o.mod), key(o.mod)))
         return 0
     try:
         lift(o.mod, o.said, per_ruling=o.per_ruling, why=o.why)
@@ -493,12 +511,20 @@ def _run(o):
         print(str(e).strip("'\""), file=sys.stderr)
         return 1
     if (o.said or "").strip():     # as lift() tells his words from the Conductor's act
-        print("lifted %s; publish it: ./publish -m \"owner hold: lift %s\" src/RimMandrake/rimflow/mod_owner_hold.json"
-              % (key(o.mod), key(o.mod)))
+        if not explicit:
+            print("lifted %s in control store (binds at once)" % key(o.mod))
+        else:
+            print("lifted %s; publish it: ./publish -m \"owner hold: lift %s\" src/RimMandrake/rimflow/mod_owner_hold.json"
+                  % (key(o.mod), key(o.mod)))
     else:
-        print("the Conductor lifted %s (his digest shows it); publish it: ./publish -m \"owner hold: Conductor lifts %s\" "
-              "src/RimMandrake/rimflow/mod_owner_hold.json infrastructure/state/ledger/events/BENCH.jsonl; it still runs "
-              "only when its readiness list reads READY" % (key(o.mod), key(o.mod)))
+        if not explicit:
+            print("the Conductor lifted %s in control store (his digest shows it); publish the ledger note: "
+                  "./publish -m \"owner hold: Conductor lifts %s\" infrastructure/state/ledger/events/BENCH.jsonl; "
+                  "it still runs only when its readiness list reads READY" % (key(o.mod), key(o.mod)))
+        else:
+            print("the Conductor lifted %s (his digest shows it); publish it: ./publish -m \"owner hold: Conductor lifts %s\" "
+                  "src/RimMandrake/rimflow/mod_owner_hold.json infrastructure/state/ledger/events/BENCH.jsonl; it still runs "
+                  "only when its readiness list reads READY" % (key(o.mod), key(o.mod)))
     return 0
 
 

@@ -1,0 +1,17 @@
+# Push one whole copy of Archmagi's control store settings, owner holds and advancing queue to SteveDesktop
+# (rimflow/control_snapshot.py; item RIMMANDRAKE_PUSH_STORE_SNAPSHOT_TO_STEVEDESKTOP_STALE_STOPS).
+# Install:  cp src/RimMandrake/Utils/systemd/rm-control-snapshot.{service,timer} ~/.config/systemd/user/
+#           systemctl --user daemon-reload && systemctl --user enable --now rm-control-snapshot.timer
+# Off:      systemctl --user disable --now rm-control-snapshot.timer
+[Unit]
+Description=RimMandrake control store snapshot push to SteveDesktop
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/control_snapshot.py push
+Nice=10
+MemoryMax=128M
+TimeoutStartSec=45s

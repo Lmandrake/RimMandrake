@@ -10,6 +10,7 @@ from pathlib import Path
 import sqlite3
 import subprocess
 import sys
+import time
 from tempfile import TemporaryDirectory
 from threading import Barrier
 from unittest.mock import patch
@@ -138,7 +139,9 @@ def reader_nodes(path):
 
 
 def t_every_act_is_a_program(tmp):
+    import control_snapshot as SNAP
     deterministic(accesses(Path(S.__file__)))
+    deterministic(accesses(Path(SNAP.__file__)))
     for node in accesses(Path(C.__file__)):
         if isinstance(node, ast.FunctionDef) and node.name in {"admit", "_admit", "condition", "_act", "export_acts"}:
             deterministic(ast.walk(node))
@@ -748,9 +751,23 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
         assert store_raid == old_raid, (store_raid, old_raid)
         rc_rp, out_rp = command(lambda a: RP.main(a, env={}), "lift", "--why", "test lift")
         assert rc_rp == 0 and RP.paused() is False, (rc_rp, out_rp)
+        rc_show, out_show = command(lambda a: RP.main(a, env={}), "show")
+        assert rc_show == 0 and "LIFTED" in out_show and "cannot be read" not in out_show, (rc_show, out_show)
         rc_rp2, out_rp2 = command(lambda a: RP.main(a, env={}), "pause", "--why", old_raid["why"])
         assert rc_rp2 == 0 and RP.paused() is True, (rc_rp2, out_rp2)
         S.set_values({"raid_pause.since": old_raid["since"]}, "restore since", p=db)
+        # Step 3 fresh-reader fixes: owner_holds.mods direct pipe set refused; pipe settings reflects live owner holds.
+        refused(C.Refused, lambda: S.set_values({"owner_holds.mods": []}, "try bypass", p=db), "mod_owner_hold.py")
+        C.hold_owner("FreshTestMod", "hold for settings check", date="2026-12-01", p=db)
+        assert "FreshTestMod" in "\n".join(S.settings("owner_holds.mods", p=db))
+        C.lift_owner("FreshTestMod", "lift after settings check", p=db)
+        assert "FreshTestMod" not in "\n".join(S.settings("owner_holds.mods", p=db))
+        rc_hws, out_hws = command(HWS.main, "set", "SteveDesktop", "--said", "pipeline only cli")
+        assert rc_hws == 0 and "written to control store" in out_hws and "not landed" not in out_hws, (rc_hws, out_hws)
+        rc_hws2, out_hws2 = command(HWS.main, "lift", "SteveDesktop", "--said", "lifted cli")
+        assert rc_hws2 == 0 and "written to control store" in out_hws2, (rc_hws2, out_hws2)
+        rc_mir, out_mir = command(MOH.main, "mirror")
+        assert rc_mir == 0 and "one home" in out_mir, (rc_mir, out_mir)
         assert RD.load_cfg()["enabled"] is True and QS.load_cfg()["enabled"] is True
         # restore() works even when RM_CONTROL_UNSEEDED is unset (Step 2 fresh-reader finding 1).
         acts_dump = tmp / "step3_acts.jsonl"
@@ -859,6 +876,131 @@ def t_a_migrated_key_leaves_its_file_in_the_same_commit(tmp):
         assert any("planted_reader.py" in ln and "ticket_lane.code_review_pause.on" in ln for ln in lines), lines
 
 
+def t_archmagi_sends_one_whole_copy(tmp):
+    """Promise archmagi-sends-one-whole-copy: build() reads every setting, revision, time, owner holds and advancing
+    mods from one SQLite snapshot; push() sends one whole file atomically (temp + rename), records its reading, and
+    turns SSH failures/timeouts into UNMEASURED without crashing."""
+    import control_snapshot as SNAP
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
+        db = tmp / "archmagi.db"
+        C.init(db, seed_settings=False)
+        stage = tmp / "stage"
+        (stage / "src/RimMandrake/rimflow").mkdir(parents=True)
+        for rel in ("list_dispatch.json", "maturation_dispatch.json", "mod_owner_hold.json",
+                    "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json"):
+            src = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel
+            (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+        for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses"):
+            S.migrate(step, root=stage, p=db)
+        t0 = 1800000000.0
+        payload = SNAP.build(p=db, now=t0)
+        assert payload["schema"] == SNAP.SCHEMA_VERSION and payload["sent_at"] == t0
+        assert payload["rev"] == C.rev(C.read(db))
+        assert set(PRODUCTION_DECLARATIONS) <= set(payload["settings"])
+        assert "Cauldron" in payload["owner_holds"] and "Pyrelands" in payload["advancing"]
+        # Simulated SSH runner executes the exact remote atomic-write python payload against a local dest.
+        dest = tmp / "stevedesktop" / "snapshot.json"
+        reading = tmp / "snapshot_push.json"
+        seen_cmds = []
+
+        def fake_ssh(cmd, *, input, capture_output, timeout):
+            seen_cmds.append((cmd, timeout))
+            # Execute the remote python writer directly against `dest` (proving temp + fsync + os.replace works).
+            r = subprocess.run([sys.executable, "-c", SNAP._REMOTE_WRITE_PY, str(dest)],
+                               input=input, capture_output=True, timeout=timeout)
+            return r
+
+        rec = SNAP.push(p=db, host="stevedesktop-wsl", remote_path=str(dest), runner=fake_ssh,
+                        now=t0, reading_path=reading)
+        assert rec["verdict"] == "pushed" and rec["rev"] == payload["rev"], rec
+        assert seen_cmds and seen_cmds[0][1] == SNAP.SEND_DEADLINE_S and SNAP.SEND_DEADLINE_S == 30
+        assert dest.is_file() and not [f for f in dest.parent.iterdir() if f.name.startswith(".snapshot.")]
+        written = json.loads(dest.read_text(encoding="utf-8"))
+        assert written == payload
+        assert json.loads(reading.read_text(encoding="utf-8"))["verdict"] == "pushed"
+        # SSH timeout and non-zero exit both record UNMEASURED cleanly (next minute retries).
+        def timeout_ssh(cmd, *, input, capture_output, timeout):
+            raise subprocess.TimeoutExpired(cmd, timeout)
+
+        rec_to = SNAP.push(p=db, runner=timeout_ssh, now=t0, reading_path=reading)
+        assert rec_to["verdict"] == "UNMEASURED" and "timed out" in rec_to["cause"], rec_to
+
+        def fail_ssh(cmd, *, input, capture_output, timeout):
+            return subprocess.CompletedProcess(cmd, 255, b"", b"ssh: connect failed")
+
+        rec_err = SNAP.push(p=db, runner=fail_ssh, now=t0, reading_path=reading)
+        assert rec_err["verdict"] == "UNMEASURED" and "exit 255" in rec_err["cause"], rec_err
+
+
+def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
+    """Promise a-stale-copy-stops-new-work-on-stevedesktop: on SteveDesktop, readers read the snapshot copy and raise
+    SettingUnreadable naming the age when missing, unreadable or older than STALE_COPY_S; steve_lane_sweep proves zero
+    new jobs start while stale and catches a planted mutant that ignores the stale copy."""
+    import control_snapshot as SNAP
+    import host_work_switch as HWS
+    import list_dispatch as LD
+    import mod_owner_hold as MOH
+    import time_budget
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
+        db = tmp / "archmagi.db"
+        C.init(db, seed_settings=False)
+        stage = tmp / "stage"
+        (stage / "src/RimMandrake/rimflow").mkdir(parents=True)
+        for rel in ("list_dispatch.json", "maturation_dispatch.json", "mod_owner_hold.json",
+                    "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json"):
+            src = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel
+            (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+        for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses"):
+            S.migrate(step, root=stage, p=db)
+        snap_file = tmp / "snapshot.json"
+        now = time.time()
+        SNAP.write_local(SNAP.build(p=db, now=now), snap_file)
+        # Fresh copy: all readers succeed from snapshot even when local RM_CONTROL_DB points to a nonexistent path.
+        with patch.dict(os.environ, {"RM_CONTROL_SNAPSHOT": str(snap_file),
+                                     "RM_CONTROL_DB": str(tmp / "unused_local.db")}):
+            assert SNAP.use_snapshot() is True
+            assert S.setting("ticket_lane.enabled") is True
+            assert S.setting("ticket_lane.steve_slots") == S.setting("ticket_lane.steve_slots", p=db)
+            assert "Cauldron" in MOH.load()
+            assert "Pyrelands" in C.advancing_mods()
+            assert HWS.switched("SteveDesktop") is None
+            assert LD._game_pause_setting()["on"] is True
+            ok_fresh, _ = SNAP.check_fresh(now=now + SNAP.STALE_COPY_S - 1)
+            assert ok_fresh
+            # Stale copy (> STALE_COPY_S): every reader raises SettingUnreadable / fail-closed naming the age.
+            old_payload = SNAP.build(p=db, now=now - SNAP.STALE_COPY_S - 45)
+            SNAP.write_local(old_payload, snap_file)
+            refused(S.SettingUnreadable, lambda: S.setting("ticket_lane.enabled"), "stale", "age")
+            refused(S.SettingUnreadable, lambda: S.read_snapshot(("ticket_lane.enabled",)), "stale", "age")
+            refused(S.SettingUnreadable, lambda: S.overlay_step("ticket-lane-steering", {}), "stale", "age")
+            refused(S.SettingUnreadable, lambda: C.advancing_mods(), "stale", "age")
+            refused(MOH.Unreadable, lambda: MOH.load(), "stale", "age")
+            sw_stale = HWS.switched("SteveDesktop")
+            assert sw_stale and HWS.UNREADABLE in sw_stale and "stale" in sw_stale, sw_stale
+            ok_stale, detail = SNAP.check_fresh()
+            assert not ok_stale and "stale" in detail and "age" in detail, detail
+            # Corrupt and missing copies also stop.
+            snap_file.write_text("{corrupt", encoding="utf-8")
+            refused(S.SettingUnreadable, lambda: S.setting("ticket_lane.enabled"), "unreadable")
+            snap_file.unlink()
+            refused(S.SettingUnreadable, lambda: S.setting("ticket_lane.enabled"), "missing")
+        # Offline steve_lane_sweep stale-snapshot regime: 0 violations normally, STALE_COPY_ADMITTED with mutant.
+        sweep_probe = (
+            "import sys; sys.path.insert(0, sys.argv[1])\n"
+            "import steve_lane_sweep as SLS\n"
+            "reg = SLS.base(hours=10, stale_snapshot=[[2, 5]], events=[{'kind': 'jobs', 'at_h': 2.5, 'n': 4}])\n"
+            "clean = SLS.run_regime(reg)\n"
+            "assert not clean['violations'], clean['violations']\n"
+            "assert clean['measures']['jobs_done'] > 0, clean['measures']\n"
+            "mut = SLS.run_regime(reg, plant='stale_copy_ignored')\n"
+            "assert any(v['check'] == 'STALE_COPY_ADMITTED' for v in mut['violations']), mut['violations']\n"
+        )
+        import time_budget
+        sr = subprocess.run([sys.executable, "-c", sweep_probe, str(ROOT / "src/RimMandrake/Utils/testq")],
+                            capture_output=True, text=True, timeout=time_budget.CALL_S)
+        assert sr.returncode == 0, sr.stdout + sr.stderr
+
+
 def main():
     tests = (
         t_every_act_is_a_program,
@@ -880,6 +1022,8 @@ def main():
         t_every_act_reaches_the_digest_with_its_undo,
         t_a_test_never_reads_a_live_value,
         t_each_starter_of_work_reads_what_binds_it,
+        t_archmagi_sends_one_whole_copy,
+        t_a_stale_copy_stops_new_work_on_stevedesktop,
         t_each_migration_step_keeps_every_launch_decision,
         t_a_migrated_key_leaves_its_file_in_the_same_commit,
     )

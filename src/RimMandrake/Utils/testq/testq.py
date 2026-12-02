@@ -630,6 +630,38 @@ def admit_key(job, train):
 ADMISSION_WAITS = "admission_waits.json"     # {job id: {"reason", "since"}}: pending jobs admission skipped
 
 
+def _control_snapshot():
+    """Load rimflow/control_snapshot.py without leaving rimflow on sys.path (same rule as pipeline_admit._ld)."""
+    m = sys.modules.get("control_snapshot")
+    if m is not None:
+        return m
+    import importlib.util
+    rf = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "rimflow"))
+    saved = list(sys.path)
+    sys.path.insert(0, rf)
+    try:
+        spec = importlib.util.spec_from_file_location("control_snapshot", os.path.join(rf, "control_snapshot.py"))
+        m = importlib.util.module_from_spec(spec)
+        sys.modules["control_snapshot"] = m
+        spec.loader.exec_module(m)
+    except BaseException:
+        sys.modules.pop("control_snapshot", None)
+        raise
+    finally:
+        sys.path[:] = saved
+    return m
+
+
+def snapshot_stop(now=None):
+    """-> None when SteveDesktop's control snapshot copy is fresh (or not applicable), else the stale/missing reason
+    naming the age of the copy (a-stale-copy-stops-new-work-on-stevedesktop)."""
+    snap = _control_snapshot()
+    if not snap.use_snapshot():
+        return None
+    ok, detail = snap.check_fresh(now=time.time() if now is None else now)
+    return None if ok else detail
+
+
 def admit(status, host=STEVE):
     """Admit the first ready pending job, in admit_key order. A job whose companion is not staged on SteveDesktop
     (companion_unready) would only die at deploy: a filler job is cancelled (the filler picks again); any other job
@@ -642,6 +674,10 @@ def admit(status, host=STEVE):
     `companion STALE` one after another, 2026-11-12 17:13-18:03 UTC, when the gate covered the filler alone)."""
     remote = worker_for(host)       # noqa: F811 - the same verbs, on this game's worker
     if lane_running(host) or paused() or (host != STEVE and paused(host)) or LS.stopped(sys.modules[__name__], host):
+        return
+    why_snap = snapshot_stop()
+    if why_snap:
+        log("snapshot_stop: %s; nothing admitted" % why_snap)
         return
     if status.get("busy"):
         log("worker%s busy with %s (not ours); nothing admitted" % ("" if host == STEVE else " " + host,

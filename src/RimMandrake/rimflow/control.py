@@ -409,7 +409,12 @@ def concepts_dir():
 
 def advancing_mods(p=None):
     """-> the advancing mods from their one home in the control store: `mod_pipeline.advancing` ordered and filtered
-    by any `pipe queue` acts in `queue`, read from one SQLite snapshot. Raises Unreadable or SettingMissing when absent."""
+    by any `pipe queue` acts in `queue`, read from one SQLite snapshot (or from SteveDesktop's pushed snapshot copy).
+    Raises Unreadable or SettingMissing when absent."""
+    if p is None:
+        import control_snapshot as SNAP
+        if SNAP.use_snapshot():
+            return SNAP.snapshot_advancing()
     c = read(p)
     try:
         c.execute("BEGIN")
@@ -669,8 +674,12 @@ def switch(scope, off, why, layer="control", until=None, said=None, owner_said=N
     if layer == "owner" and not (said or owner_said):
         raise Refused("his hold carries his words (--owner-said)")
     try:
-        return _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p, now, date, extra,
-                       expect_act)
+        res = _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p, now, date, extra,
+                      expect_act)
+        if not res.get("replayed"):
+            import control_snapshot as SNAP
+            SNAP.notify_act(p)
+        return res
     finally:
         if scope == "all":      # the containment permit follows the all-switch from every caller, not only `pipe`
             permit_sync(p=p, now=now)
@@ -810,7 +819,10 @@ def lift_owner(mod, said=None, date=None, p=None, now=None, held_said=None, per_
         _act(c, "lift", "mod:" + key(mod), dict(old) if old else None, {"lifted": [key(mod), d, w]}, text,
              now=now, **kw)
         c.execute("DELETE FROM switches WHERE scope=? AND layer='owner'", ("mod:" + key(mod),))
-        return dict(old) if old else None
+        out = dict(old) if old else None
+    import control_snapshot as SNAP
+    SNAP.notify_act(p)
+    return out
 
 
 def lifted_owner(p=None):
@@ -883,7 +895,10 @@ def allow_design_owner(mod, said, date, p=None, now=None):
         _act(c, "allow_design", "mod:" + key(mod), dict(old), {"design_allowed": ex["design_allowed"]},
              "design pass allowed on his hold: %s" % said.strip(), owner_said=said.strip(), now=now)
         c.execute("UPDATE switches SET extra=? WHERE scope=? AND layer='owner'", (json.dumps(ex), "mod:" + key(mod)))
-        return ex["design_allowed"]
+        out = ex["design_allowed"]
+    import control_snapshot as SNAP
+    SNAP.notify_act(p)
+    return out
 
 
 # ---------------------------------------------------------------- accounts (reserve, settle, void, grant)
@@ -1304,6 +1319,9 @@ def undo(act_id, why, owner_said=None, per_ruling=None, p=None, now=None, base=0
         warning = _disarm_escalation(unit, order)
         if warning:
             r["line"] += "; " + warning
+    if r.get("ok"):
+        import control_snapshot as SNAP
+        SNAP.notify_act(p)
     return r
 
 
@@ -1540,7 +1558,10 @@ def queue_act(op, mod, why, n=None, mods=None, owner_said=None, per_ruling=None,
                 member = 1 if (m == mod and op == "add") else r0.get("member", 1)
                 c.execute("INSERT OR REPLACE INTO queue (mod, pos, member, act, at) VALUES (?,?,?,?,?)",
                           (m, i + 1, member, a["id"] if m == mod else r0.get("act"), now))
-        return {"act": a, "before": before, "after": _queue_order(_queue_rows(c), mods), "replayed": False}
+        out = {"act": a, "before": before, "after": _queue_order(_queue_rows(c), mods), "replayed": False}
+    import control_snapshot as SNAP
+    SNAP.notify_act(p)
+    return out
 
 
 def shipped_advancing(p=None):
@@ -2890,7 +2911,11 @@ def import_live(p=None, now=None, hold_file=None, concepts=None, voids_file=None
     out = []
     sys.path.insert(0, HERE) if HERE not in sys.path else None
     import mod_owner_hold as OH
-    out += import_owner(OH.load_file(hold_file or OH.PATH), p=p, now=now)
+    if hold_file is not None or OH.PATH != OH._DEFAULT_PATH:
+        out += import_owner(OH.load_file(hold_file or OH.PATH), p=p, now=now)
+    else:
+        out.append("owner holds: control store is the one home (%d hold(s))"
+                   % sum(1 for r in mod_holds(p, now).values() if r.get("store")))
     try:
         import pipeline_pause as PP
         pz = PP.load_file() if hasattr(PP, "load_file") else PP.load()

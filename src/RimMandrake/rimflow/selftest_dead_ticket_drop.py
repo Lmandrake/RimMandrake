@@ -577,19 +577,20 @@ def t_unreadable_inputs_report_unmeasured_never_empty():
         assert "UNMEASURED" in r_ref.stderr, r_ref.stderr
         assert r_ref.stdout.strip() == "", f"expected empty stdout on UNMEASURED, got {r_ref.stdout!r}"
 
-    # 2. Malformed mod_owner_hold.json -> exit 2, UNMEASURED on stderr, empty stdout
+    # 2. Unreadable control store (owner holds live in control store) -> exit 2, UNMEASURED on stderr, empty stdout
     with tempfile.TemporaryDirectory() as tmp:
         _init_fixture_repo(
             tmp,
             files={"src/RimMandrake/Pyrelands/About/About.xml": "<ModMetaData/>"},
             ledger_events=[_file_ev("RIMMANDRAKE_ONE", "Task")],
-            holds_doc="{not valid json",
+            holds_doc={"holds": []},
         )
         r_hold = subprocess.run(
             [sys.executable, os.path.join(HERE, "dead_ticket_drop.py"), "plan", "--repo", tmp],
             capture_output=True, text=True, timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL,
+            env=dict(os.environ, RM_CONTROL_DB=os.path.join(tmp, "missing.db")),
         )
-        assert r_hold.returncode == 2, f"expected rc 2 on bad hold file, got {r_hold.returncode}: {r_hold.stdout} {r_hold.stderr}"
+        assert r_hold.returncode == 2, f"expected rc 2 on unreadable store, got {r_hold.returncode}: {r_hold.stdout} {r_hold.stderr}"
         assert "UNMEASURED" in r_hold.stderr, r_hold.stderr
         assert r_hold.stdout.strip() == "", f"expected empty stdout on UNMEASURED, got {r_hold.stdout!r}"
 

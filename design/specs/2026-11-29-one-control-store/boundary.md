@@ -164,10 +164,10 @@ authority' system we're building so that our decisions will be honored by such a
 
 The copy to SteveDesktop (his answer to decision 3):
 
-- **archmagi-sends-one-whole-copy.** (PLANNED: RIMMANDRAKE_PUSH_STORE_SNAPSHOT_TO_STEVEDESKTOP_STALE_STOPS) At each act and each minute, `control_snapshot.py push` sends SteveDesktop one file
+- **archmagi-sends-one-whole-copy.** At each act and each minute, `control_snapshot.py push` sends SteveDesktop one file
   that holds every setting, the store's revision and the time of the send. The file is written whole (a temp file,
   then a rename), so a reader never reads half a copy.
-- **a-stale-copy-stops-new-work-on-stevedesktop.** (PLANNED: RIMMANDRAKE_PUSH_STORE_SNAPSHOT_TO_STEVEDESKTOP_STALE_STOPS) On SteveDesktop, the reader of the copy raises
+- **a-stale-copy-stops-new-work-on-stevedesktop.** On SteveDesktop, the reader of the copy raises
   `SettingUnreadable` when the copy is missing, unreadable or older than `STALE_COPY_S`. The test lane there then starts
   no new work and writes one line that names the age of the copy. It never uses the old values.
 

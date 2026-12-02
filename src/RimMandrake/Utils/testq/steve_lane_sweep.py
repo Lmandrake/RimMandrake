@@ -157,9 +157,29 @@ class World:
                       T.STEVE2: Game(self, T.STEVE2, reg.get("steve2"))}
         self.ids = 0
         self.unit_end = {}      # unit -> the time it went inactive (None while active)
+        self.snap_path = None
+        self.snap_sent_at = T0
 
     def h(self, t=None):
         return ((self.t if t is None else t) - T0) / 3600
+
+    def snapshot_stale(self):
+        return any(within(x, self.h()) for x in self.reg.get("stale_snapshot") or [])
+
+    def sync_snapshot(self):
+        if not self.snap_path:
+            return
+        if not self.snapshot_stale():
+            self.snap_sent_at = self.t
+            snap = T._control_snapshot()
+            snap.write_local(
+                {"schema": snap.SCHEMA_VERSION, "rev": 1, "sent_at": self.snap_sent_at,
+                 "sent_at_utc": stamp(self.snap_sent_at), "source_host": "Archmagi",
+                 "settings": {"host_work_switch.switches": [], "ticket_lane.game_work_pause.on": False,
+                              "ticket_lane.game_work_pause.advancing_mods": [], "mod_pipeline.advancing": self.reg.get("mods", [])},
+                 "owner_holds": {}, "mod_switches": {}, "all_switches": [], "advancing": self.reg.get("mods", [])},
+                self.snap_path,
+            )
 
     def ssh_up(self):
         return not any(within(x, self.h()) for x in self.reg.get("ssh_down") or [])
@@ -249,6 +269,7 @@ class Checks:
         self.stale = {}
         self.free_wait = {h: 0 for h in T.STEVE_HOSTS}
         self.unit_seen_on = {}
+        self.started_seen = set()
 
     def flag(self, check, key, detail):
         if check in BLIND or (check, key) in self.seen:
@@ -354,11 +375,20 @@ class Checks:
             if self.stale[key] > STUCK_PASSES:
                 self.flag("JOB_STUCK", jid, {"job": jid, "game": T.GAME_NAMES[host], "state": "running",
                                              "attempt": rec.get("attempt"), "passes": self.stale[key]})
+        snap_is_stale = bool(w.snap_path and (w.t - w.snap_sent_at) > T._control_snapshot().STALE_COPY_S)
+        for host in T.STEVE_HOSTS:
+            for aid in w.games[host].att:
+                if aid not in self.started_seen:
+                    self.started_seen.add(aid)
+                    if snap_is_stale:
+                        self.flag("STALE_COPY_ADMITTED", aid,
+                                  {"game": T.GAME_NAMES[host], "attempt": aid, "age_s": round(w.t - w.snap_sent_at, 1)})
         pend = [j for j in T.records("pending") if T.ready(j, w.t)]
         for host in T.STEVE_HOSTS:
             g = w.games[host]
             free = (pend and not now_running.get(host) and not g.win("busy") and not g.running()
                     and not T.paused() and not T.paused(host) and not LS.stopped(T, host)
+                    and not snap_is_stale
                     and (host == T.STEVE or T.steve2_on()))
             self.free_wait[host] = self.free_wait[host] + 1 if free else 0
             self.worst("pending_free_passes", self.free_wait[host])
@@ -399,11 +429,22 @@ def seams(w, plant=None):
     put(T, "switch_applies", lambda: False)
     put(T, "fill_rank_declared", w.pick)
     put(T, "cmd_submit", w.submit)
+    prev_snap_env = os.environ.get("RM_CONTROL_SNAPSHOT")
+    if w.reg.get("stale_snapshot"):
+        w.snap_path = os.path.join(qhome, "snapshot.json")
+        os.environ["RM_CONTROL_SNAPSHOT"] = w.snap_path
+        w.sync_snapshot()
+    else:
+        put(T, "snapshot_stop", lambda now=None: None)
     for mod, name, val in PLANTS.get(plant) or []:
         put({"LS": LS, "T": T}[mod], name, val)
     try:
         yield qhome
     finally:
+        if prev_snap_env is None:
+            os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+        else:
+            os.environ["RM_CONTROL_SNAPSHOT"] = prev_snap_env
         for obj, name, val in reversed(saved):
             setattr(obj, name, val)
 
@@ -432,6 +473,7 @@ PLANTS = {
     "no_reconcile": [("T", "reconcile", lambda rec: None)],
     "no_admit": [("T", "admit", lambda status, host=None: None)],
     "no_reprobe": [("T", "PROBE_S", 10 ** 9)],
+    "stale_copy_ignored": [("T", "snapshot_stop", lambda now=None: None)],
 }
 
 
@@ -447,6 +489,7 @@ def run_regime(reg, plant=None, trace=None):
     with seams(w, plant), contextlib.redirect_stdout(io.StringIO()):
         while w.t < T0 + hours * 3600:
             w.t += PASS_S
+            w.sync_snapshot()
             hand_events(w)
             T.cmd_tick(None)
             for m in mods:
@@ -498,6 +541,8 @@ def regions(quick=False):
               events=[{"kind": "pause", "at_h": 6, "unit": "rm-sweep-maint.service"}]), None),
         ("Steve2 off, a hand pause during an ssh outage", base(steve2={"off": True}, ssh_down=[[3, 6]],
                                                               events=[{"kind": "pause", "at_h": 2.5}]), None),
+        ("stale control snapshot 4-6 h stops new work and resumes on refresh",
+         base(stale_snapshot=[[4, 6]], events=[{"kind": "jobs", "at_h": 4.2, "n": 4}]), None),
     ]
     forced = os.environ.get("STEVE_LANE_SWEEP_PLANT") or None    # the selftest's proof that the clean sweep can be red
     if quick:

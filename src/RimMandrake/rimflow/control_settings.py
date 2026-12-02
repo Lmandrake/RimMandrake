@@ -435,8 +435,13 @@ def _stored(d, conn):
 
 
 def setting(name, p=None, *, conn=None):
-    """Read a named value afresh, or read it on the caller's existing transaction."""
+    """Read a named value afresh, or read it on the caller's existing transaction. On SteveDesktop (or when
+    RM_CONTROL_SNAPSHOT is set), reads from Archmagi's pushed snapshot copy and stops on stale/missing copy."""
     d = _declaration(name)
+    if conn is None and p is None:
+        import control_snapshot as SNAP
+        if SNAP.use_snapshot():
+            return SNAP.snapshot_setting(name)
     try:
         if conn is not None:
             return _stored(d, conn)
@@ -532,15 +537,24 @@ def set_values(values, why, *, expected_rev=None, owner_said=None, by_card=None,
     """Validate and change an existing set of rows in one act."""
     if not isinstance(why, str) or not why.strip():
         raise C.Refused('--why is required. Give the reason with --why "..." and retry.')
+    if isinstance(values, dict) and "owner_holds.mods" in values:
+        raise C.Refused("owner_holds.mods lives in the store's owner layer; use "
+                        "python3 src/RimMandrake/rimflow/mod_owner_hold.py hold|lift|allow-design")
     changes = _validate(values)
     with C.txn(p) as conn:
         _check_revision(conn, expected_rev)
-        return _write(conn, changes, why, owner_said=owner_said, by_card=by_card, per_ruling=per_ruling)
+        act = _write(conn, changes, why, owner_said=owner_said, by_card=by_card, per_ruling=per_ruling)
+    import control_snapshot as SNAP
+    SNAP.notify_act(p)
+    return act
 
 
 def undo_in_transaction(conn, act, why, *, owner_said=None, by_card=None, per_ruling=None, now=None):
     """Invert a set or undo through the same validation and serialization as a set."""
     for name, after in json.loads(act["after"]).items():
+        if name == "owner_holds.mods":
+            raise C.Refused("owner_holds.mods lives in the store's owner layer; use "
+                            "python3 src/RimMandrake/rimflow/mod_owner_hold.py hold|lift|allow-design")
         current = setting(name, conn=conn)
         latest = conn.execute("SELECT act FROM settings WHERE name=?", (name,)).fetchone()["act"]
         if latest != act["id"] or _json(current) != _json(_validate({name: after})[name]):
@@ -606,9 +620,35 @@ def migrate(step, *, root=None, p=None):
                 raise C.Refused(f"{step}: {d.name} already has a row without this step's recorded import")
         why = f"migrate {step} from {', '.join(sorted(sources))}"
         act = _write(conn, values, why, imported=step)
-    if "owner_holds.mods" in values:
-        C.import_owner({C.key(h["mod"]): h for h in values["owner_holds.mods"]}, p=p)
+        if "owner_holds.mods" in values:
+            _import_owner_in_txn(conn, values["owner_holds.mods"], act)
+    import control_snapshot as SNAP
+    SNAP.notify_act(p)
     return act, False
+
+
+def _import_owner_in_txn(conn, holds_list, act):
+    """Ensure every migrated owner hold row is present in `switches` (`layer='owner'`) inside the migration txn."""
+    existing = {r["scope"][4:] for r in conn.execute(
+        "SELECT scope FROM switches WHERE layer='owner' AND scope LIKE 'mod:%'")}
+    lifted = set()
+    for a in conn.execute("SELECT after FROM acts WHERE kind='lift' ORDER BY rev"):
+        try:
+            m, d, w = json.loads(a["after"])["lifted"]
+            lifted.add((m, d, w))
+        except (ValueError, KeyError, TypeError):
+            continue
+    for h in holds_list:
+        m = C.key(h["mod"])
+        if m in existing or (m, h.get("date") or "", h["said"]) in lifted:
+            continue
+        extra = json.dumps({"design_allowed": h["design_allowed"]}) if h.get("design_allowed") else None
+        conn.execute(
+            "INSERT OR IGNORE INTO switches (scope, layer, why, said, date, until, act, at_pacific, who, extra) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?)",
+            ("mod:" + m, "owner", "his hold (migrated): " + h["said"], h["said"], h.get("date"), None,
+             act["id"], act["at_pacific"], act["who"], extra),
+        )
 
 
 def settings(name=None, p=None):
@@ -625,6 +665,13 @@ def settings(name=None, p=None):
             qrows = C._queue_rows(conn)
             qact = (conn.execute("SELECT id, rev, who, at, at_pacific, why FROM acts WHERE kind='queue' "
                                  "ORDER BY rev DESC LIMIT 1").fetchone() if qrows else None)
+            owner_sw = conn.execute(
+                "SELECT scope, date, said, why, extra, act FROM switches WHERE layer='owner' AND scope LIKE 'mod:%' "
+                "ORDER BY scope").fetchall()
+            owner_act = conn.execute(
+                "SELECT id, rev, who, at, at_pacific, why FROM acts "
+                "WHERE kind IN ('switch', 'lift', 'allow_design') AND scope LIKE 'mod:%' "
+                "ORDER BY rev DESC LIMIT 1").fetchone()
             lines = [f"settings at revision {C.rev(conn)}"]
             for d in decls:
                 row = rows.get(d.name)
@@ -641,6 +688,18 @@ def settings(name=None, p=None):
                         if qact is not None and qact["rev"] > rev_n:
                             who, at, at_pac, why_s, act_id, rev_n = (
                                 qact["who"], qact["at"], qact["at_pacific"], qact["why"], qact["id"], qact["rev"])
+                    elif d.name == "owner_holds.mods":
+                        val = []
+                        for sr in owner_sw:
+                            item = {"mod": sr["scope"][4:], "date": sr["date"] or "", "said": sr["said"] or sr["why"]}
+                            ex = json.loads(sr["extra"]) if sr["extra"] else {}
+                            if ex.get("design_allowed"):
+                                item["design_allowed"] = ex["design_allowed"]
+                            val.append(item)
+                        if owner_act is not None and owner_act["rev"] > rev_n:
+                            who, at, at_pac, why_s, act_id, rev_n = (
+                                owner_act["who"], owner_act["at"], owner_act["at_pacific"],
+                                owner_act["why"], owner_act["id"], owner_act["rev"])
                     lines.append(f"{d.name} = {_json(val)} | {who} | {at} "
                                  f"({at_pac}) | {_json(why_s)} | {act_id} r{rev_n}")
             return lines
@@ -660,8 +719,12 @@ def _set_nested(target, key, value):
 
 
 def read_snapshot(names, p=None):
-    """Read several declared settings in one SQLite snapshot transaction."""
+    """Read several declared settings in one SQLite snapshot transaction (or from SteveDesktop's pushed copy)."""
     decls = [_declaration(n) for n in names]
+    if p is None:
+        import control_snapshot as SNAP
+        if SNAP.use_snapshot():
+            return SNAP.snapshot_settings(names)
     try:
         with closing(C.read(p, timeout=READ_WAIT_S)) as db:
             db.execute("BEGIN")
@@ -675,12 +738,19 @@ def read_snapshot(names, p=None):
 
 def overlay_step(step, raw, p=None, *, source=None):
     """Return a copy of `raw` with every setting declared in `step` (optionally filtered to `source`) read from the
-    store in one snapshot."""
+    store in one snapshot (or from SteveDesktop's pushed copy)."""
     _lookup(step, STEPS, "migration step")
     decls = [d for d in DECLARATIONS.values() if d.step == step and (source is None or d.source == source)]
     if not decls:
         raise C.Refused(f"{step} declares no setting" + (f" for {source}" if source else ""))
     out = json.loads(json.dumps(raw))
+    if p is None:
+        import control_snapshot as SNAP
+        if SNAP.use_snapshot():
+            vals = SNAP.snapshot_settings([d.name for d in decls])
+            for d in decls:
+                _set_nested(out, d.key, vals[d.name])
+            return out
     try:
         with closing(C.read(p, timeout=READ_WAIT_S)) as db:
             db.execute("BEGIN")

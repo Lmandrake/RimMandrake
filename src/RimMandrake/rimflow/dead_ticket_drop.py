@@ -518,11 +518,10 @@ def _load_ledger_events(repo):
 
 
 def _load_held_mods(repo):
-    hold_path = os.path.join(repo, "src", "RimMandrake", "rimflow", "mod_owner_hold.json")
     try:
-        return set(mod_owner_hold.load_file(hold_path).keys())
+        return {m for m, h in mod_owner_hold.load().items() if not h.get("control")}
     except mod_owner_hold.Unreadable as e:
-        raise Unreadable("could not read mod_owner_hold.json (%s)" % e) from e
+        raise Unreadable("could not read owner holds from control store (%s)" % e) from e
 
 
 def _make_prose_reader(repo):

@@ -250,12 +250,19 @@ def main(argv=None):
             print(switched(k))
         return 0
     act = set_switch if o.verb == "set" else lift
+    import control as C
     try:
         row = act(o.host, said=o.said, per_ruling=o.per_ruling, why=o.why, today=o.date)
-    except (ValueError, KeyError) as e:
+    except C.Unreadable as e:
+        print("COULD NOT LOOK: %s" % e)
+        return 3
+    except (ValueError, KeyError, C.Refused) as e:
         print("REFUSED: %s" % (e.args[0] if e.args else e))
         return 1
     print("%s %s: %s" % ("SWITCHED" if o.verb == "set" else "LIFTED", row["host"], json.dumps(row, ensure_ascii=False)))
+    if not _explicit_path():
+        print("written to control store (binds at once)")
+        return 0
     if o.publish:
         return _publish("host_work_switch: %s %s (%s)" % (o.verb, row["host"], (o.said or o.why or "").strip()[:120]))  # cut-ok: a git commit subject; the whole text is in the stored row (danger: a subject of several hundred characters buries the log view)
     print("not landed: run it again with --publish, or ./publish %s" % os.path.relpath(PATH, REPO))

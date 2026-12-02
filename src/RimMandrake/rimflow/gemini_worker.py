@@ -244,13 +244,15 @@ def matching_hands_off(paths, globs):
     return sorted(set(hits))
 
 
-def read_held_mods(path):
-    """Read held mod names from `mod_owner_hold.json`."""
-    if not os.path.exists(path):
-        return []
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    return [str(row["mod"]).strip() for row in data.get("holds", []) if isinstance(row, dict) and row.get("mod")]
+def read_held_mods(path=None):
+    """Read held mod names from the control store's `owner` layer (or an explicit fixture file that carries `holds`)."""
+    if path and os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict) and isinstance(data.get("holds"), list):
+            return [str(row["mod"]).strip() for row in data["holds"] if isinstance(row, dict) and row.get("mod")]
+    import mod_owner_hold as MOH
+    return sorted(m for m, h in MOH.load().items() if not h.get("control"))
 
 
 # --------------------------------------------------------------------------- Part 2: claims replay & storage
