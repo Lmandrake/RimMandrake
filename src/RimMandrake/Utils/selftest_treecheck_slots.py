@@ -35,7 +35,10 @@ def load_slots():
 
 TS = load_slots()
 assert os.path.realpath(TS.__file__) == os.path.realpath(UNDER), "imported %s, not %s" % (TS.__file__, UNDER)
-BASE = tempfile.mkdtemp(prefix="tcslots-", dir=os.path.expanduser("~/.cache"))
+CACHE_DIR = os.path.expanduser("~/.cache")
+os.makedirs(CACHE_DIR, exist_ok=True)
+BASE = tempfile.mkdtemp(prefix="tcslots-", dir=CACHE_DIR)
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 os.environ["PUBLISH_RM_ROOT"] = BASE
 os.environ.pop(TS.HELD_ENV, None)
 CHECK_HELD = "RM_PUBLISH_CHECK_SLOT_HELD"   # set in a door check's env: this selftest may itself run as one
@@ -195,27 +198,34 @@ def t_waiters_go_first_come_first_served(tmp):
 def t_a_dead_holder_frees_its_slot(tmp):
     root, log = os.path.join(tmp, "gate"), os.path.join(tmp, "dead.log")
     holder = drive(root, 1, "H", 60, log)
-    deadline = time.time() + 20
-    while not any(k == "in" for _t, k, _n in events(log)) and time.time() < deadline:
-        time.sleep(0.05)
-    dead_waiter = drive(root, 1, "D", 0.2, log)       # a waiter that dies in the line
-    time.sleep(0.4)
-    w = drive(root, 1, "W", 0.2, log)
-    time.sleep(0.4)
-    dead_waiter.send_signal(signal.SIGKILL)
-    dead_waiter.communicate()
-    killed_at = time.time()
-    holder.send_signal(signal.SIGKILL)
-    holder.communicate()
+    dead_waiter = w = None
     try:
-        # budget: danger=a waiter that never gets the slot (the dead-holder-never-freed plant) holds the test with no end;
-        # budget: evidence=the plant; longest=0.01s (the waiter took the slot 0.01 s after the kill, 2026-11-24), 1000x
-        w.communicate(timeout=10)
-        done = True
-    except subprocess.TimeoutExpired:
-        w.kill()
-        w.communicate()
-        done = False
+        deadline = time.time() + 20
+        while not any(k == "in" for _t, k, _n in events(log)) and time.time() < deadline:
+            time.sleep(0.05)
+        dead_waiter = drive(root, 1, "D", 0.2, log)       # a waiter that dies in the line
+        time.sleep(0.4)
+        w = drive(root, 1, "W", 0.2, log)
+        time.sleep(0.4)
+        dead_waiter.send_signal(signal.SIGKILL)
+        dead_waiter.communicate()
+        killed_at = time.time()
+        holder.send_signal(signal.SIGKILL)
+        holder.communicate()
+        try:
+            # budget: danger=a waiter that never gets the slot (the dead-holder-never-freed plant) holds the test with no end;
+            # budget: evidence=the plant; longest=0.01s (the waiter took the slot 0.01 s after the kill, 2026-11-24), 1000x
+            w.communicate(timeout=10)
+            done = True
+        except subprocess.TimeoutExpired:
+            w.kill()
+            w.communicate()
+            done = False
+    finally:
+        for proc in (holder, dead_waiter, w):
+            if proc is not None and proc.poll() is None:
+                proc.kill()
+                proc.communicate()
     ins = [(t, n) for t, k, n in events(log) if k == "in" and n == "W"]
     check(done and ins and ins[0][0] - killed_at < 3.0,
           "a-dead-holder-frees-its-slot: the waiter behind a killed holder and a killed waiter took the slot (%s)"
@@ -613,6 +623,13 @@ def hold_check_slots(tmp, root, n, log):
     return hs
 
 
+def _kill_all(procs):
+    for h in procs:
+        if h.poll() is None:
+            h.kill()
+        h.communicate()
+
+
 def t_a_check_inside_a_held_check_slot_never_waits(tmp):
     """While every check slot is held, a check runner started inside a held check slot (a fixture publish run by a door
     check) runs its checks at once: no set of checks can wait on each other."""
@@ -620,22 +637,22 @@ def t_a_check_inside_a_held_check_slot_never_waits(tmp):
     hlog, log = os.path.join(tmp, "holders.log"), os.path.join(tmp, "nested.log")
     root = os.path.join(tmp, getattr(P, "CHECK_GATE", ".check-slots"))
     hs = hold_check_slots(tmp, root, 2, hlog)
-    env = dict(os.environ, TCSLOTS_PROBE_LOG=log, PUBLISH_RM_ROOT=tmp, RM_PUBLISH_CHECK_SLOTS="2",
-               **{CHECK_HELD: str(hs[0].pid)})
-    env.pop(TS.HELD_ENV, None)
-    t0 = time.time()
-    p = runner(d, 2, 0.1, env)
     try:
-        # budget: danger=a nested runner that waits on its own parent's slot (the plant) holds the test with no end;
-        # budget: evidence=the plant; longest=0.4s (two 0.1 s probes, 2026-11-29), 50x
-        o = p.communicate(timeout=20)[0]
-    except subprocess.TimeoutExpired:
-        p.kill()
-        o = p.communicate()[0] + " (still waiting after 20 s)"
-    took = time.time() - t0
-    for h in hs:
-        h.kill()
-        h.communicate()
+        env = dict(os.environ, TCSLOTS_PROBE_LOG=log, PUBLISH_RM_ROOT=tmp, RM_PUBLISH_CHECK_SLOTS="2",
+                   **{CHECK_HELD: str(hs[0].pid)})
+        env.pop(TS.HELD_ENV, None)
+        t0 = time.time()
+        p = runner(d, 2, 0.1, env)
+        try:
+            # budget: danger=a nested runner that waits on its own parent's slot (the plant) holds the test with no end;
+            # budget: evidence=the plant; longest=0.4s (two 0.1 s probes, 2026-11-29), 50x
+            o = p.communicate(timeout=20)[0]
+        except subprocess.TimeoutExpired:
+            p.kill()
+            o = p.communicate()[0] + " (still waiting after 20 s)"
+        took = time.time() - t0
+    finally:
+        _kill_all(hs)
     check("RUNNER GREEN" in o and took < 10, "a-check-inside-a-held-check-slot-never-waits: the nested runner ended "
           "in %.1f s past held slots, reading %s" % (took, o.strip().splitlines()[-1:]))
 
@@ -647,15 +664,15 @@ def t_a_waiting_check_says_so_once_per_interval(tmp):
     hlog, log = os.path.join(tmp, "holders.log"), os.path.join(tmp, "say.log")
     root = os.path.join(tmp, getattr(P, "CHECK_GATE", ".check-slots"))
     hs = hold_check_slots(tmp, root, 2, hlog)
-    env = dict(os.environ, TCSLOTS_PROBE_LOG=log, PUBLISH_RM_ROOT=tmp, RM_PUBLISH_CHECK_SLOTS="2")
-    env.pop(TS.HELD_ENV, None)
-    env.pop(CHECK_HELD, None)
-    p = runner(d, 6, 0.1, env)
-    time.sleep(1.5)
-    started = sum(1 for _t, k, _n in events(log) if k == "start")
-    for h in hs:
-        h.kill()
-        h.communicate()
+    try:
+        env = dict(os.environ, TCSLOTS_PROBE_LOG=log, PUBLISH_RM_ROOT=tmp, RM_PUBLISH_CHECK_SLOTS="2")
+        env.pop(TS.HELD_ENV, None)
+        env.pop(CHECK_HELD, None)
+        p = runner(d, 6, 0.1, env)
+        time.sleep(1.5)
+        started = sum(1 for _t, k, _n in events(log) if k == "start")
+    finally:
+        _kill_all(hs)
     try:
         # budget: danger=a runner whose slots never free after the holders die (the dead-holder-never-freed plant) holds
         # budget: the test with no end; evidence=that plant, 2026-11-29; longest=0.5s (six 0.1 s probes after the kill), 60x
@@ -723,11 +740,11 @@ def t_checks_wait_while_the_machine_is_over_its_line(tmp):
     """While the machine's load is at or over its line and a check of another publish runs, a publish starts no new
     check, though check slots are free (3 of 4 here). When that check ends, its checks run one at a time."""
     _d, log, hs, p = load_run(tmp, "over", holders=1)
-    time.sleep(1.5)
-    started = sum(1 for _t, k, _n in events(log) if k == "start")
-    for h in hs:
-        h.kill()
-        h.communicate()
+    try:
+        time.sleep(1.5)
+        started = sum(1 for _t, k, _n in events(log) if k == "start")
+    finally:
+        _kill_all(hs)
     o = finish(p, "checks-wait-while-the-machine-is-over-its-line")
     evs = events(log)
     check(started == 0, "checks-wait-while-the-machine-is-over-its-line: no check started in 1.5 s while another ran "
@@ -755,10 +772,10 @@ def t_under_the_line_the_count_bound_alone_holds(tmp):
     """Under the line, a check waits only for the count bound: beside one running check of another publish, the 3
     checks of a publish run at once in the 3 free slots of 4."""
     _d, log, hs, p = load_run(tmp, "under", holders=1)
-    o = finish(p, "under-the-line-the-count-bound-alone-holds")
-    for h in hs:
-        h.kill()
-        h.communicate()
+    try:
+        o = finish(p, "under-the-line-the-count-bound-alone-holds")
+    finally:
+        _kill_all(hs)
     evs = events(log)
     check("RUNNER GREEN" in o and max_overlap(evs) == 3, "under-the-line-the-count-bound-alone-holds: 3 checks at once "
           "under the line beside one held slot (%d; %s)" % (max_overlap(evs), o.strip().splitlines()[-1:]))
@@ -767,10 +784,10 @@ def t_under_the_line_the_count_bound_alone_holds(tmp):
 def t_a_load_that_cannot_be_read_is_said_and_the_checks_go_on(tmp):
     """A load that cannot be read is no verdict: the publish says so once and its checks run on the count bound alone."""
     _d, log, hs, p = load_run(tmp, "blind", holders=1)
-    o = finish(p, "a-load-that-cannot-be-read-is-said-and-the-checks-go-on")
-    for h in hs:
-        h.kill()
-        h.communicate()
+    try:
+        o = finish(p, "a-load-that-cannot-be-read-is-said-and-the-checks-go-on")
+    finally:
+        _kill_all(hs)
     evs = events(log)
     said = [ln for ln in o.splitlines() if "did not look" in ln]
     check("RUNNER GREEN" in o and max_overlap(evs) == 3 and len(said) == 1,
