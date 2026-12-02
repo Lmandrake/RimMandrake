@@ -11,13 +11,32 @@ rm_scratch_gb is a reading, never a line (OPS DECISION OP-20261202T1020Z, the Co
 SCRATCH_DIRTY_START/END on every hourly run of 2026-12-02 on young Codex- and Gemini-lane clones (60.88 to 80.24 GB, 41
 clones, none past the 24 h TTL) while / stood at 52 to 55% and the pool floor margin at 217 GB. A full / keeps its own
 line (root_disk_pct); bytes the cleaner may not take keep refused_gb; clones past their TTL keep rm_scratch_left.
+
+`--at <rev>` runs the cases against scratch_reap.py and scratch_reap_sanity.json as they were at <rev>, so a class guard
+can be shown red on the parent of a fix (`rimflow guard <ID> --test ... --instance "--at <fix>^"`). Their Utils and
+rimflow dependencies come from this checkout.
 """
 import json
+import os
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-LINES = Path(__file__).resolve().with_name("scratch_reap_sanity.json")
+HERE = Path(__file__).resolve().parent
+LINES = HERE / "scratch_reap_sanity.json"
 FAILS = []
+
+
+def load_at(at: str, td: Path) -> None:
+    """Put scratch_reap.py and its sanity lines as of <at> in td, ahead of this checkout's on the import path."""
+    global LINES
+    for name in ("scratch_reap.py", "scratch_reap_sanity.json"):
+        body = subprocess.run(["git", "-C", str(HERE), "show", f"{at}:./{name}"], capture_output=True, check=True).stdout
+        (td / name).write_bytes(body)
+    LINES = td / "scratch_reap_sanity.json"
+    os.environ["SCRATCH_REAP_SANITY"] = str(LINES)
+    sys.path[:0] = [str(td), str(HERE), str(HERE.parent / "rimflow")]
 
 
 def check(cond, msg):
@@ -28,7 +47,8 @@ def check(cond, msg):
 
 def young_pile(d: dict):
     """The Archmagi readings of 2026-12-02 20:04Z (start) and 20:21Z (end), sanity.json: young work, / far from full."""
-    sys.path.insert(0, str(LINES.parent))
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
     import scratch_reap as SR
     seen = {"pool_clones": 5, "pool_clones_cap": 16, "pool_floor_margin_gb": 217.33, "rm_scratch_clones": 41,
             "rm_scratch_gb": 80.21, "refused_gb": 1.83, "root_disk_pct": 55.4}
@@ -45,7 +65,11 @@ def young_pile(d: dict):
           "rm_scratch_gb is a reading at both ends, not a line")
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if "--at" in argv:
+        td = tempfile.TemporaryDirectory(prefix="selftest_sanity_dangers_")
+        load_at(argv[argv.index("--at") + 1], Path(td.name))
     d = json.loads(LINES.read_text())
     dangers = d.get("_dangers") or {}
     keys = set()
