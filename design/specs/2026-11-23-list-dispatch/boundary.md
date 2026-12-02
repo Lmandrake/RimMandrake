@@ -477,8 +477,3 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   (`reap` None). A chore that raises is a could-not-look line, never a lost tick.
 
 Later lists beside this page: `polish.md`.
-
-## Rule lines for CLAUDE.md
-
-- Art is its own class of work and runs on its own schedule. The game work pause, the one-mod-at-a-time order and a mod owner hold allow art runs, judging and `art install`. Full text is in `design/RimMandrake/standing_rulings.md` §Art runs on its own schedule.
-- On a held mod, use `art install` for pictures and limit def edits to the texture name or size. Builds, tests, live runs and stage advances stay held. Only the owner can replace a picture he kept.

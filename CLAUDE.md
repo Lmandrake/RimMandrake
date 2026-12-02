@@ -106,6 +106,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - A lifted mod still does not run while its readiness list is not READY (next rule).
 - A helper may write design text on a held mod. Builds, tests and live runs stay held. The held mods will return;
   they are not deprecated.
+- A hold on a mod does not hold its art (§Art, below). On a held mod, use `art install` for pictures, and limit def
+  edits to the texture name or size. Builds, tests, live runs and stage advances stay held.
 - Full text: `design/RimMandrake/standing_rulings.md` §Owner hold.
 
 ## No faction work starts until the owner says so; the Deep Desert Tribes mod sleeps
@@ -968,6 +970,10 @@ Transient/              output to LOOK AT, then bin    UNTRACKED (pins only), ~1
   is `AGENT_BRIEF.md`. Count its entries; do not cite a number.
 - A second agent judges art and cosmetic changes against `design/RimMandrake/art_judge_brief.md` (a delegated call).
 - Art goes in through the art ledger's `art install` only.
+- Art is its own class of work and runs on its own schedule. The game work pause, the one-mod-at-a-time order and a
+  hold on a mod do not stop an art run, its judging or `art install`. An explicit `./pipe off <Mod>` still stops the
+  art of that mod. Only the owner replaces a picture that he kept. Full text:
+  `design/RimMandrake/standing_rulings.md` §Art runs on its own schedule.
 - Check for existing regenerated art before queuing more. Search `artpipe_state.py find` and the sheets'
   `.decisions.json` files first.
 - Detail: `design/RimMandrake/standing_rulings.md` §Check for existing regenerated art.
