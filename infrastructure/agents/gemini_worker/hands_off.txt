@@ -16,4 +16,13 @@ src/RimMandrake/Utils/selftest_codex_advice.py
 design/specs/2026-11-29-one-control-store/boundary.md
 acct
 
+# Bridge review Python findings disposition & remaining fixes (RIMMANDRAKE_FIX_BRIDGE_REVIEW_PYTHON_FINDINGS_UNREAD_SINCE_DEC_ONE, job 57f39f12):
+src/RimMandrake/bridgetools/launch_ready.py
+src/RimMandrake/bridgetools/selftest_launch_ready.py
+src/RimMandrake/bridgetools/companion_identity.py
+src/RimMandrake/bridgetools/selftest_tool_metadata_stale.py
+src/RimMandrake/Utils/testq/companion_stage.py
+src/RimMandrake/Utils/testq/selftest_companion_stage.py
+design/specs/2026-11-23-bridge-v2/review_2026-12-01_python_dispositions.md
+
 
