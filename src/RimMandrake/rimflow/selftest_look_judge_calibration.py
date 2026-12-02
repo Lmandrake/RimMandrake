@@ -387,12 +387,24 @@ def t_a_refusal_need_not_cite_the_bars_file():
 
 
 def main():
-    for name, fn in sorted(globals().items()):
-        if name.startswith("t_") and callable(fn):
-            try:
-                fn()
-            except Exception as e:  # noqa: BLE001 - a crash in one promise's test is that test's failure
-                check("%s raised %s: %s" % (name, type(e).__name__, e), False)
+    tests = (
+        t_a_brief_edit_resets_the_row,
+        t_a_case_goes_through_the_production_look,
+        t_a_case_the_judge_could_not_run_leaves_it_untested,
+        t_a_fenced_answer_after_prose_is_read,
+        t_a_judge_that_passes_the_bad_case_fails_the_family,
+        t_a_judge_that_refuses_the_good_case_fails_the_family,
+        t_a_refusal_need_not_cite_the_bars_file,
+        t_the_good_blind_case_decides_its_whole_bar_offline,
+        t_the_judge_brief_names_each_word_the_contract_checks,
+        t_the_lane_two_prompt_asks_for_the_receipt_the_exit_reads,
+        t_the_look_rows_are_model_rows_on_the_launch_brief,
+    )
+    for fn in tests:
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001 - a crash in one promise's test is that test's failure
+            check("%s raised %s: %s" % (fn.__name__, type(e).__name__, e), False)
     print("selftest_look_judge_calibration: %s" % ("PASS" if not FAILS else "FAIL (%d)" % len(FAILS)))
     return 1 if FAILS else 0
 
