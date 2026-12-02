@@ -2385,7 +2385,8 @@ def apply_rows(rows: list[dict], ctx: Ctx, max_s: float, failures: list[str], st
     return freed, deferred
 
 
-CHECK_TREE = re.compile(r"(publish_check|wrong_check)_[a-z0-9_]{8}")     # their mkdtemp prefixes before 2026-11-27
+# Their mkdtemp prefixes. The own_dir trees made today match too: owner_alive holds a marked tree before any age rule.
+CHECK_TREE = re.compile(r"(publish_check|wrong_check)_[a-z0-9_]{8}")
 # A test runner's TMPDIR for one test: run_selftests.py's selftest_run_*, store_write_census.py's census_tmp_* (a killed
 # census strands them: 321 of a selftest's 28 KB repos stood under ~/.seat-tmp/BENCH/census_tmp_* on 2026-11-28).
 RUNNER_TMP = re.compile(r"census_tmp_[a-z0-9_]{8}")
