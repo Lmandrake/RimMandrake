@@ -76,7 +76,8 @@ def main():
         with patch.object(G, "disk_suites", side_effect=AssertionError("empty results must not scan disk_suites")), \
                 patch.object(G, "gate_head", side_effect=AssertionError("empty results must not run git")), \
                 contextlib.redirect_stdout(io.StringIO()):
-            check("main exits 2 with no record without scanning disk_suites or git", G.main(["--results", empty]) == 2)
+            rc2 = G.main(["--results", empty])
+        check("main exits 2 with no record without scanning disk_suites or git", rc2 == 2)
         bad = os.path.join(t, "b.jsonl")
         with open(bad, "w") as f:
             f.write(json.dumps(rec(verdict="FAIL", mods=())) + "\n")
@@ -90,7 +91,8 @@ def main():
                 patch.object(G, "is_ancestor", side_effect=anc), \
                 patch.object(G, "envelope_since", return_value=[]):
             with contextlib.redirect_stdout(io.StringIO()):
-                check("main exits 1 on a failing record", G.main(["--results", bad]) == 1)
+                rc1 = G.main(["--results", bad])
+            check("main exits 1 on a failing record", rc1 == 1)
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 rc0 = G.main(["--results", good])
