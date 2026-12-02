@@ -214,8 +214,8 @@ USAGE_KEYS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_t
 # want you to properly weight tokens by the model as well so they are more comparable."): each usage field weighted
 # by THAT model's own list price for it, divided by the list price of one uncached REF_MODEL input token. One
 # weighted token = the list cost of one uncached Opus 5.5 input token, whatever model spent it.
-# MODEL_PRICES is the one table (list $ per million tokens: input, 5-minute cache write, 1-hour cache write, cache
-# read, output). Source: Anthropic's pricing page, fetched 2026-11-16 (platform.claude.com/docs/en/about-claude/
+# MODEL_PRICES is loaded from the single canonical catalog `~/dev/Lodestar/sync/models.json` (overridable via
+# LODESTAR_MODELS_PATH). Source: Anthropic's pricing page, fetched 2026-11-16 (platform.claude.com/docs/en/about-claude/
 # pricing.md; copy D:\ClaudeWork\rimmandrake\weighted_v2\pricing_2026-11-16.md). Checked against the CLI's own
 # modelUsage costUSD: every costBasis "list" entry of 177 in dispatcher\detached\*.out.json (Opus 5.5 163, Sonnet 5.5
 # 12, Fable 5.2 2) matches to 1e-6 (selftest_weighted_v2_by_model V2); the two Fable 5.2 entries with costBasis
@@ -225,26 +225,40 @@ USAGE_KEYS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_t
 # A model not in the table raises UnknownModel by name: there is no fallback weight. Was weighted_v1 (to 2026-11-16):
 # weights relative to the SAME model's input token (TOKEN_WEIGHTS below, kept for converting old records), so an
 # Opus and a Fable figure were not comparable and Opus 5.5 cache reads weighed 0.1 where their price is 0.05.
-TOKEN_UNIT = "weighted_v2"             # stamped on each finished run: the unit of its `tokens`
-REF_MODEL = "claude-opus-5-5"
-PRICE_FIELDS = ("input_tokens", "cache_write_5m", "cache_write_1h", "cache_read_input_tokens", "output_tokens")
-MODEL_PRICES = {m: dict(zip(PRICE_FIELDS, (Fraction(x) for x in p))) for m, p in {
-    "claude-fable-5-2": ("8", "10", "16", "0.20", "40"),
-    "claude-fable-5-1": ("10", "12.50", "20", "0.25", "50"),
-    "claude-fable-5": ("10", "12.50", "20", "1", "50"),
-    "claude-opus-5-5": ("4", "5", "8", "0.20", "20"),
-    "claude-opus-5": ("5", "6.25", "10", "0.50", "25"),
-    "claude-opus-4-8": ("5", "6.25", "10", "0.50", "25"),
-    "claude-opus-4-7": ("5", "6.25", "10", "0.50", "25"),
-    "claude-opus-4-6": ("5", "6.25", "10", "0.50", "25"),
-    "claude-opus-4-5": ("5", "6.25", "10", "0.50", "25"),
-    "claude-sonnet-5-5": ("2", "2.50", "4", "0.10", "10"),
-    "claude-sonnet-5": ("2", "2.50", "4", "0.20", "10"),
-    "claude-sonnet-4-6": ("3", "3.75", "6", "0.30", "15"),
-    "claude-sonnet-4-5": ("3", "3.75", "6", "0.30", "15"),
-    "claude-haiku-5-5": ("0.10", "0.125", "0.20", "0.01", "0.50"),
-    "claude-haiku-4-5": ("1", "1.25", "2", "0.10", "5"),
-}.items()}
+def _models_json_candidates():
+    cands = []
+    env = os.environ.get("LODESTAR_MODELS_PATH", "").strip()
+    if env:
+        cands.append(os.path.abspath(os.path.expanduser(env)))
+    cands.append(os.path.join(os.path.dirname(ROLE_REPO), "Lodestar", "sync", "models.json"))
+    home_cand = os.path.expanduser("~/dev/Lodestar/sync/models.json")
+    if home_cand not in cands:
+        cands.append(home_cand)
+    return cands
+
+
+def _load_model_prices():
+    cands = _models_json_candidates()
+    for path in cands:
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as fh:
+                doc = json.load(fh)
+            if not isinstance(doc, dict) or doc.get("schema_version") != 1:
+                raise RuntimeError("invalid model catalog at %s: expected schema_version 1" % path)
+            fields = tuple(doc["price_fields"])
+            prices = {
+                m: {f: Fraction(str(entry["prices"][f])) for f in fields}
+                for m, entry in doc["models"].items()
+                if isinstance(entry.get("prices"), dict)
+            }
+            return doc["unit"], doc["ref_model"], fields, prices
+    raise RuntimeError(
+        "canonical model catalog models.json not found (tried %s; set LODESTAR_MODELS_PATH)"
+        % ", ".join(cands)
+    )
+
+
+TOKEN_UNIT, REF_MODEL, PRICE_FIELDS, MODEL_PRICES = _load_model_prices()
 # The ONE dollar<->token rate (RIMMANDRAKE_KEEP_STAGE_CEILING_IN_TOKENS_NOT_LIST_DOLLARS): one list dollar buys
 # 1e6 / (REF_MODEL's input price) uncached reference input tokens, 250,000 at Opus 5.5's 4 $/MTok. The pipeline counts
 # weighted_v2 tokens everywhere; dollars appear only at two edges, each through this rate: a legacy record with no
