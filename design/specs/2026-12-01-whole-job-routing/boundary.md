@@ -33,6 +33,8 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
   tickets-by-hour reading with the job's item, provider and host. The graph's work count uses each
   measured span once per ticket. A failed host read is visible.
 
+- **owner_hold_requires_mod_home_or_path.** The two December evening tickets that mention FlowWorks in passing clear the FlowWorks hold check. Its mod home or a path in its mod folders still binds, including on a ticket with a pipeline home.
+
 ## LIMITS
 
 Use the existing load line and clone pool admission. Load above the line caused false reds and memory

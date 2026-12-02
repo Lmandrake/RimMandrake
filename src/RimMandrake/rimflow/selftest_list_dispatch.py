@@ -1839,7 +1839,7 @@ def t_a_judge_route_launches_one_fresh_judge_run():
     ld, _ids, _cfg, pats = _lag_world()
     jid = "RIMMANDRAKE_JUDGE_STILLSAND_DUNE_ART"
     evs = [{"seat": "BENCH", "ts": "2026-11-22T00:00:00Z", "tsn": 1, "event": "file", "id": jid, "for": "BENCH",
-            "kind": "task", "title": "judge the Stillsand dune art"},
+            "kind": "task", "title": "judge design/concepts/Stillsand/dune.md against design/specs/art.md"},
            {"seat": "BENCH", "ts": "2026-11-22T01:00:00Z", "tsn": 2, "event": "shape", "id": jid,
             "parts": [{"name": "rule", "route": {"who": "judge", "ask": "rule the dune art", "resumes": "a KEEP"}}]}]
     with tempfile.TemporaryDirectory(prefix="ld_judge_held_") as d, patch.dict(os.environ, RM_DISPATCHER_STATE=d), \

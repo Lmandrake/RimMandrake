@@ -885,10 +885,11 @@ def hand_facts(iid, now):
     it = items.get(iid)
     if it is None or it.state in LD.CLOSED:
         return {"items": {}, "runs": {}}
-    mw = MW.reading(it, MW.mods(), model.ITEMS)
-    mod = mw.get("mod") or LD.mod_of(iid, it.title, LD._mods())
+    known = MW.mods() | set(LD._mods())
+    mw = MW.reading(it, known, model.ITEMS)
+    mod = mw.get("mod")
     off, unreadable = LD._off(iid, mod, LD.work_of(it, mw))
-    held = next(filter(None, map(LD._held, {mod, *(mw.get("names") or [])})), None)
+    held = LD.held_work(it, known, model.ITEMS)
     def unit_live(unit):
         rec = DH.read_record(unit)
         return rec is None or DH.live_status(rec) in ("launching", "running")

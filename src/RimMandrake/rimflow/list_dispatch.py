@@ -210,9 +210,7 @@ def mod_of(iid, title, mods):
 
 def run_mod(it):
     """-> the mod a launched run is recorded on (RM_CONTROL_MOD), or None. Only mod_work's reading ties a run to a mod
-    (home mod:<folder>, or every repo path inside that mod's folder). The word tie of mod_of (a word of the id or title)
-    gates a launch (a stop or a hold on the mod) and never names the run's mod: a pipeline-tool ticket that names a mod
-    as its example is no work on that mod, and the status page read such a run as a helper on the mod."""
+    (home mod:<folder>, or every repo path inside that mod's folder)."""
     mw = (it or {}).get("mod_work")
     return mw.get("mod") if isinstance(mw, dict) and mw.get("mod") else None
 
@@ -1291,6 +1289,17 @@ def _held(mod):
     return "HELD BY OWNER: %s (%s): %s" % (mod, h.get("date") or "-", _one(h.get("said"), 120))
 
 
+def held_work(item, mods, items_dir):
+    import mod_work
+
+    reading = mod_work.hold_reading(item, mods, items_dir)
+    for mod in dict.fromkeys((reading["mod"], *reading["names"])):
+        why = _held(mod)
+        if why:
+            return why
+    return reading["unreadable"]
+
+
 def readiness_texts(root=None):
     """-> {mod: the text of its newest readiness list} for each advancing mod (maturation_dispatch.json `advancing`) that
     the owner does not hold. Raises when a list cannot be read (work_bundle.urgent_why then reads none: the ticket waits
@@ -2011,10 +2020,11 @@ def old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods):
         return SC.check(w.items, open_[i], now) is not None
 
     def off(i):
-        o, cnl = _off(i, mod_of(i, open_[i].title, mods), work_of(open_[i], lambda: reading(open_[i])))
+        mw = reading(open_[i])
+        o, cnl = _off(i, mw.get("mod"), work_of(open_[i], mw))
         return o or cnl
     cands = no_home_cands(open_, now, cfg, system=lambda i: WB.system_of(open_[i], reading, w.items), parked=parked,
-                          off=off, held=lambda i: _held(mod_of(i, open_[i].title, mods)),
+                          off=off, held=lambda i: held_work(open_[i], set(mods) | mw_mods, LM.ITEMS),
                           leased=lambda i: open_[i].state == "doing" and LM.lease_status(open_[i], now) == "live",
                           placed=placed)
     return {"homes": homes, "cands": cands}
@@ -2161,11 +2171,11 @@ def onboard_facts(open_, now, cfg, systems, ordered, w, mw_mods, mw_cause, bundl
         pk = SC.check(w.items, x, now)     # start_check: the one answer of every launcher
         if pk is not None:
             return pk.why
-        mod = mod_of(i, x.title, mods)
-        o, cnl = _off(i, mod, work_of(x, lambda: mw_of(i), intake=True))
+        mw = mw_of(i)
+        o, cnl = _off(i, mw.get("mod"), work_of(x, mw, intake=True))
         if o or cnl:
             return o or cnl
-        h = _held(mod)
+        h = held_work(x, set(mods) | (mw_mods or set()), LM.ITEMS)
         if h:
             return h
         if ref.get(i):
@@ -2349,13 +2359,17 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
                 evs = LM.read()
                 cands = {i: x for i, x in open_.items() if i not in ordered}
                 cand_sys = {}
+                cand_mods = {}
+
+                def mod_reading(i):
+                    if i not in cand_mods:
+                        cand_mods[i] = ({"mod": None, "unreadable": mw_cause} if mw_mods is None else
+                                        MW.reading(cands[i], mw_mods, LM.ITEMS))
+                    return cand_mods[i]
 
                 def sys_of(i):
                     if i not in cand_sys:
-                        x = cands[i]
-                        mw = ({"mod": None, "unreadable": mw_cause} if mw_mods is None else
-                              MW.reading(x, mw_mods, LM.ITEMS))
-                        cand_sys[i] = WB.system_of(x, lambda it, m=mw: m, w.items)
+                        cand_sys[i] = WB.system_of(cands[i], lambda it: mod_reading(i), w.items)
                     return cand_sys[i]
                 for s, bid in WB.cited_live(evs, now, bundles, set(systems.values())).items():
                     bundles_live.setdefault(s, bid)
@@ -2363,10 +2377,9 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
                 busy = set(m for b in bundles.values() if b.get("state") in WB.LIVE_STATES for m in b.get("members") or [])
                 join = join_candidates(cands, now, want=set(systems.values()), system=sys_of,
                                        facts=lambda x: SC.block_facts(w, x, now), lease=lambda x: LM.lease_status(x, now),
-                                       off=lambda i: _off(i, mod_of(i, cands[i].title, mods), work_of(
-                                           cands[i], lambda: {"mod": None, "unreadable": mw_cause} if mw_mods is None
-                                           else MW.reading(cands[i], mw_mods, LM.ITEMS), intake=True)),
-                                       held=lambda i: _held(mod_of(i, cands[i].title, mods)),
+                                       off=lambda i: _off(i, mod_reading(i).get("mod"),
+                                                          work_of(cands[i], mod_reading(i), intake=True)),
+                                       held=lambda i: held_work(cands[i], set(mods) | (mw_mods or set()), LM.ITEMS),
                                        refused=lambda i: ref.get(i) or (i in busy))
             except Exception as e:  # noqa: BLE001 - which systems a remote bundle holds is unknown: nothing launches
                 runs, recent = None, PR_could_not_look("the ledger's bundle citations or the tickets that may join a "
@@ -2380,7 +2393,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     paused = _paused(now)
     go = []
     for iid, d in ordered.items():
-        d["mod"] = mod_of(iid, d.get("title"), mods)
+        d["mod"] = (d.get("mod_work") or {}).get("mod")
         d["off"], cnl = _off(iid, d["mod"], {"home": d.get("home"), "live": d.get("live_promise"),
                                              "mod_work": d.get("mod_work"), "kind": d.get("kind"),
                                              "title": d.get("title"), "effect": d.get("effect"),
@@ -2402,7 +2415,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             if d["verdict"] != "fails" and not waits_for_game(d):     # a live check with no game may still launch
                 continue
         try:
-            d["held"] = _held(d["mod"])
+            d["held"] = held_work(open_[iid], set(mods) | (mw_mods or set()), LM.ITEMS)
         except Exception as e:  # noqa: BLE001
             d["off_unreadable"] = "the owner's mod holds could not be read (%s: %s)" % (type(e).__name__, e)
         d["depth"] = chain_depth(iid, lambda i: (w.items.get(i).caused_by if w.items.get(i) else None), st,

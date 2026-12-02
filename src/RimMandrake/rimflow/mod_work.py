@@ -128,3 +128,12 @@ def reading(item, modset, items_dir=None):
     if prose is None and cause and r.get("unreadable"):
         r["unreadable"] = cause
     return r
+
+
+def hold_reading(item, modset, items_dir=None):
+    """Path evidence for holds applies even when the ticket declares a home elsewhere."""
+    prose, cause = prose_of(_g(item, "id"), items_dir)
+    paths = of({"title": _g(item, "title"), "effect": _g(item, "effect")}, modset, prose)
+    home = of(item, modset, "")
+    return {"mod": home["mod"], "names": paths.get("names", ()),
+            "unreadable": home["unreadable"] or cause}

@@ -153,9 +153,49 @@ def t_whole_jobs_appear_in_work_in_hand():
         assert f"Codex whole job · {ITEM}" in cards and f"Gemini whole job · {ITEM}_TWO" in cards
 
 
+def t_owner_hold_requires_mod_home_or_path():
+    import detached_helper
+    import control
+    import mod_work
+    import mod_owner_hold
+    import start_check
+    import work_bundle
+    import whole_jobs
+
+    fish = "RIMMANDRAKE_LAUNCH_FRONT_BACK_REDRAW_FIVE_CREATURES_HE_PICKED"
+    repair = "RIMMANDRAKE_FIX_HOLD_MATCH_THAT_REFUSED_CREATURE_ART_AS_FLOWWORKS"
+    real = start_check.read_items()
+    with tempfile.TemporaryDirectory() as directory, patch.object(model, "ITEMS", directory), \
+            patch.object(start_check, "read_items", return_value=real), \
+            patch.object(mod_work, "mods", return_value={"FlowWorks"}), \
+            patch.object(mod_owner_hold, "held", side_effect=lambda mod: {"said": "hold"} if mod == "FlowWorks" else None), \
+            patch.object(LD, "_mods", return_value=["FlowWorks"]), \
+            patch.object(LD, "load_now", return_value=whole_jobs.PR.value(2)), \
+            patch.dict(os.environ, RM_CONTROL_DB=str(Path(directory, "control.db"))), \
+            patch.object(LD, "_game_paused", return_value=(None, None)), \
+            patch.object(LD, "_paused_class", return_value=(None, None)), patch.object(LD, "_paused", return_value=None), \
+            patch.object(work_bundle, "all_bundles", return_value={}), \
+            patch.object(detached_helper, "item_held", return_value=None):
+        control.init()
+        control.switch("mod:FlowWorks", True, "FlowWorks is off")
+        for iid in (fish, repair):
+            real[iid].home = None
+            real[iid].state = "open"
+        Path(directory, fish + ".md").write_text("The old wait named FlowWorks. Draw the fish.")
+        for iid in (fish, repair):
+            facts = CL.hand_facts(iid, NOW)
+            why = whole_jobs.refusal(facts, iid, "codex", NOW)
+            assert not why or "flowworks" not in why.lower(), (iid, why)
+        real[fish].home = {"home": "mod:FlowWorks"}
+        assert "HELD BY OWNER: FlowWorks" in CL.hand_facts(fish, NOW)["items"][fish]["held"]
+        real[fish].home = {"home": "pipeline:Workshop"}
+        Path(directory, fish + ".md").write_text("Fix src/RimMandrake/FlowWorks/Defs/Thing.xml.")
+        assert "HELD BY OWNER: FlowWorks" in CL.hand_facts(fish, NOW)["items"][fish]["held"]
+
+
 def main():
     for test in (t_whole_send_uses_measured_room_and_ticket_order, t_an_uncertain_send_keeps_one_claim,
-                 t_whole_jobs_appear_in_work_in_hand):
+                 t_whole_jobs_appear_in_work_in_hand, t_owner_hold_requires_mod_home_or_path):
         test()
         print("PASS", test.__name__)
 
