@@ -3,15 +3,18 @@
 # A block binds every job EXCEPT the job that the block names. That job, and each blind judge or reader that it starts
 # to check its own work, may change the files of its block: a judge that finds a fault there fixes it, test first.
 #
-# NOTICE to every job of the slender pipeline plan (the Conductor, 7:25 PM PST 2026-12-01). A cold reader read the plan
+# NOTICE to every job of the slender pipeline plan (the Conductor, about 7:14 PM PST 2026-12-01). A cold reader read the plan
 # against the code: design/specs/2026-12-01-slender-pipeline/cold_read_archmagi.md (30 lines). READ IT BEFORE YOUR NEXT
 # LANDING. Each finding has a file, a line, an input and a wrong result. Answer the findings that name your workstream
 # in your work (fix, or say on your page why the finding is wrong), test first:
 #   Gates: section 1 findings 1 and 2 (a claim with no lease event starts a second run; the run-end line and the
 #     SteveDesktop relay check), and section 2 line 2.
 #   Read beside: findings 3 and 6 (the word-for-word rule tests; new_machinery_review.py, brief_new.py and the runner
-#     rules still file the retired review ticket). CLAUDE.md stays untouched tonight: where a word-for-word test binds
-#     your text to CLAUDE.md, make the test read your page's "Rule text owed" for tonight, and say so on your page.
+#     rules still file the retired review ticket). CLAUDE.md stays untouched tonight. THE OWNER, about 7:17 PM PST:
+#     "We definitely don't want the pipeline so fragile that if someone modifies claude.md the whole thing shuts
+#     down." So DELETE each assertion in your selftests that binds rule prose to code text or to CLAUDE.md
+#     (selftest_fresh_reader.py, selftest_fixer_rule.py, selftest_fresh_judge_beside_game.py); the commit body says
+#     what it caught. Code that needs a rule sentence at run time carries its own copy; nothing compares the two.
 #   Door form: finding 5 (no nightly run exists for a check that leaves the door; could_not_look_lint_armed_accept.py).
 #   Warm runs: findings 2 and 8 (detached_helper.py writes the run-end line; bundle restarts stay cold).
 #   Pass and walk: finding 4 and section 2 line 1 (maturation_autonomy.py holds the bounce from his walk and the cold
@@ -56,3 +59,10 @@ src/RimMandrake/Utils/publish_tree_checks.json
 # Gemini job efficiency_readings on Archmagi
 src/RimMandrake/Utils/efficiency_readings.py
 # The owner's crystallize run from the Work Desktop holds CLAUDE.md, the lessons and the skills tonight.
+# Codex job rule_prose_tests on Archmagi, since 7:19 PM PST 2026-12-01 (his word: no test fails because rule prose changed).
+# It edits selftests, lints and hook selftests that read CLAUDE.md, the lessons or a SKILL.md, in files that no block
+# above names. If your job owns such a test, the deletion is yours (see the NOTICE).
+# The Gemini worker on the Work Desktop, by tickets that the Conductor marked at about 7:25 PM PST 2026-12-01
+# (RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX). This block binds every job but that worker.
+src/RimMandrake/rimflow/list_dispatch.py
+src/RimMandrake/rimflow/list_effect.py
