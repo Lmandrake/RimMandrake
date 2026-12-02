@@ -198,6 +198,37 @@ def t_close_lifts_only_dependents_with_no_other_open_blocker():
     assert w.items["WAITER_D"] not in ranked, "a dependent with another open blocker was offered"
 
 
+def t_multi_blocker_frontier_and_diagnostics_honor_also_on():
+    """Multi-blocker waits (`--on B` + `also_on=[C]`): frontier, wait_edge and diagnostics read every blocker in
+    block_ons(), not only the first `blocked_on`."""
+    base = [filed("WAITER_D"), filed("BLOCKER_B"), filed("BLOCKER_C"),
+            ev(seat="FOUNDRY", event="block", id="WAITER_D", reason="r", on="BLOCKER_B", also_on=["BLOCKER_C"])]
+    # First blocker closes while second is still open: NOT satisfied yet, wait_edge points at the open second blocker
+    w = model.replay(base + [ev(seat="FOUNDRY", event="close", id="BLOCKER_B", sha="598dec613")], strict=True)
+    d = w.items["WAITER_D"]
+    assert priority.frontier_entry(w, d) is None, "partial close falsely satisfied multi-blocker: %r" % (priority.frontier_entry(w, d),)
+    assert not kinds(w), "block_frontier falsely announced partial multi-blocker: %r" % (kinds(w),)
+    assert priority.wait_edge(w, d) == "BLOCKER_C", priority.wait_edge(w, d)
+    # Second blocker closes: NOW satisfied, and closing BLOCKER_C announces WAITER_D via `on="BLOCKER_C"`
+    w2 = model.replay(base + [ev(seat="FOUNDRY", event="close", id="BLOCKER_B", sha="598dec613"),
+                              ev(seat="FOUNDRY", event="close", id="BLOCKER_C", sha="598dec613")], strict=True)
+    assert kinds(w2) == {("WAITER_D", "satisfied")}, kinds(w2)
+    assert kinds(w2, on="BLOCKER_C") == {("WAITER_D", "satisfied")}, "close of also_on blocker did not announce dependent"
+    # Second blocker dropped without release_dependents while first is still open: DEAD -> confirm
+    w3 = model.replay(base + [ev(seat="FOUNDRY", event="drop", id="BLOCKER_C", reason="no")], strict=True)
+    fe = priority.frontier_entry(w3, w3.items["WAITER_D"])
+    assert fe is not None and fe[0] == "confirm" and fe[1].id == "BLOCKER_C", fe
+    assert kinds(w3, on="BLOCKER_C") == {("WAITER_D", "confirm")}, kinds(w3, on="BLOCKER_C")
+    # Unfiled also_on blocker: never satisfied even when first closes, and flagged by block_diagnostics
+    w4 = model.replay([filed("WAITER_D"), filed("BLOCKER_B"),
+                       ev(seat="FOUNDRY", event="block", id="WAITER_D", reason="r", on="BLOCKER_B",
+                          also_on=["NEVER_FILED_Z"]),
+                       ev(seat="FOUNDRY", event="close", id="BLOCKER_B", sha="598dec613")], strict=False)
+    assert priority.frontier_entry(w4, w4.items["WAITER_D"]) is None
+    diag = " ".join(priority.block_diagnostics(w4, w4.items["WAITER_D"]))
+    assert "NEVER_FILED_Z" in diag and "never been filed" in diag, diag
+
+
 def t_satisfied_is_announced_never_applied():
     w = world(ev(seat="FOUNDRY", event="block", id="WAITER_A", reason="r", on="BLOCKER_B"),
               ev(seat="FOUNDRY", event="close", id="BLOCKER_B", sha="598dec613"))
