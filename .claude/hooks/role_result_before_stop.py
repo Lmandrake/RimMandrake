@@ -61,9 +61,9 @@ def alarm(why):
     """The real check could not run: one incident signal row, best effort (a failure to tell is printed, never raised)."""
     try:
         sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+        import dispatcher as D
         import incident
-        with open(os.path.join(REPO, "src", "RimMandrake", "rimflow", "dispatcher_schedule.json"), encoding="utf-8") as f:
-            incident.signal(json.load(f), GUARD_KIND, why, time.time())
+        incident.signal(D.load_schedule(), GUARD_KIND, why, time.time())
     except Exception as e:  # noqa: BLE001
         print("result_before_exit: alarm not raised (%s: %s)" % (type(e).__name__, e), file=sys.stderr)
 

@@ -3235,7 +3235,14 @@ def c_seats(now, rules, ctx):
             rows = tail_json_lines(root / "journal.jsonl")
         except OSError as e:
             why = "journal.jsonl unreadable: %s" % e
-    sch = read_json(settings_path(Path(cfg.get("schedule") or HERE.parent / "rimflow" / "dispatcher_schedule.json")))
+    if cfg.get("schedule"):
+        sch = read_json(settings_path(Path(cfg["schedule"])))
+    else:
+        import dispatcher as D
+        try:
+            sch = D.load_schedule()
+        except Exception:  # noqa: BLE001 - unreadable schedule/store handled below as missing/torn
+            sch = None
     if why is None and not (isinstance(sch, dict) and isinstance(sch.get("seats"), dict)):
         why = "dispatcher_schedule.json missing or torn"
     worst, per, cause = 0, {}, "none"

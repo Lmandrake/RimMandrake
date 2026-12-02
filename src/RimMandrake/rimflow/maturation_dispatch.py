@@ -716,6 +716,7 @@ def cycle_decision(rec):
 def account_gate(sched_path=None, dstate=None):
     """-> (go, why): the Dispatcher's own account pick (its state.json `account_pick`), held only when its rule's `hold`
     list names role_launch and the pick is SWITCH or HOLD, the way the Dispatcher holds a role launch."""
+    import control_settings as S
     try:
         if sched_path:
             sch = _read(settings_path(sched_path), {})
@@ -731,6 +732,8 @@ def account_gate(sched_path=None, dstate=None):
         if rule.get("enabled") and "role_launch" in (rule.get("hold") or []) and state in ("SWITCH", "HOLD"):
             return False, "the Dispatcher's account pick reads %s and its rule holds role launches" % key
         return True, "the Dispatcher's account pick reads %s (hold list %s)" % (key, rule.get("hold"))
+    except (S.SettingUnreadable, S.SettingMissing):
+        raise
     except Exception as e:  # noqa: BLE001
         return True, "account pick unreadable (%s): the Dispatcher holds nothing on it either" % e
 

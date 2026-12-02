@@ -1157,14 +1157,15 @@ def _run_dispatcher_replay(sch, t0, tmp):
         }
 
     ticks = []
-    # Tick 1 (t0): idle observed, under stall_after_s -> no ring yet.
+    # Fixed timestamps so changing stall_after_s (60 -> 90) genuinely changes tick 2's ring decision!
+    # Tick 1 (t0): idle observed -> no ring yet.
     ticks.append(D.decide(test_sch, st, make_obs({"id": "WORK_ITEM_1", "needs": "offline"}), t0, True))
-    # Tick 2 (t0 + stall_after_s): stalled with work -> rings WORKER, never rings BENCH (wake=False).
-    t1 = t0 + test_sch["stall_after_s"]
-    ticks.append(D.decide(test_sch, st, make_obs({"id": "WORK_ITEM_1", "needs": "offline"}), t1, True))
-    # Tick 3 (t1 + verify_s + 1): unanswered ring -> retry or cooldown.
-    t2 = t1 + test_sch["verify_s"] + 1
-    ticks.append(D.decide(test_sch, st, make_obs({"id": "WORK_ITEM_1", "needs": "offline"}), t2, True))
+    # Tick 2 (t0 + 60): rings WORKER when stall_after_s=60, holds when stall_after_s=90.
+    ticks.append(D.decide(test_sch, st, make_obs({"id": "WORK_ITEM_1", "needs": "offline"}), t0 + 60, True))
+    # Tick 3 (t0 + 90): rings WORKER when stall_after_s=90, pending verify when stall_after_s=60.
+    ticks.append(D.decide(test_sch, st, make_obs({"id": "WORK_ITEM_1", "needs": "offline"}), t0 + 90, True))
+    # Tick 4 (t0 + 400): unanswered ring -> retry or cooldown.
+    ticks.append(D.decide(test_sch, st, make_obs({"id": "WORK_ITEM_1", "needs": "offline"}), t0 + 400, True))
     # Snapshot key schedule-steered decisions (enabled roles, seat_restart config, restart_reconcile limits).
     import restart_reconcile as RR
     import seat_restart as SR
@@ -1181,9 +1182,11 @@ def t_the_role_schedule_reads_the_store(tmp):
     """Promise the-role-schedule-reads-the-store: dispatcher.py and its readers read dispatcher_schedule.json
     settings from control.db through setting() while role rows remain in git as definitions, and stop cleanly
     when rows are missing."""
+    import deadman_check as DC
     import dispatcher as D
     import install_wt_seat_profiles as WT
     import maturation_dispatch as MD
+    import maturation_restricted as MR
     import restart_reconcile as RR
     import seat_restart as SR
     import settings_source as SS
@@ -1198,21 +1201,24 @@ def t_the_role_schedule_reads_the_store(tmp):
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
             patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
         os.environ.pop("RM_SEAT_RESTART_SCHEDULE", None)
-        # Missing rows -> stop cleanly (never fall back to defaults).
+        # Missing rows -> stop cleanly (never fall back to defaults, account_gate fails closed!).
         refused(S.SettingMissing, lambda: D.load_schedule(), "role_schedule.")
+        refused(S.SettingMissing, lambda: MD.account_gate(dstate={"account_pick": {"key": "KEEP"}}), "role_schedule.")
         S.migrate("role-schedule", root=stage, p=db)
         store_sch = D.load_schedule()
         for d in PRODUCTION_DECLARATIONS.values():
             if d.step == "role-schedule":
                 assert S._source_value(store_sch, d.key) == S._source_value(old_sch, d.key), d.name
-        # Role definitions stay in git while on/off toggles bind live from the store.
+        # Role definitions stay in git while on/off toggles bind live from the store across all readers.
         assert {r["name"] for r in store_sch["roles"]} == {r["name"] for r in old_sch["roles"]}
         assert SR.config(SR._schedule()).keys() == SR.config(old_sch).keys()
         assert RR.limits(store_sch) == RR.limits(old_sch)
         assert "BENCH" in WT.restart_seats()
+        assert DC.excused("role=Conductor max_age=3d") is False
+        assert DC.excused("role=Designer max_age=3d") is True
         go_store, _ = MD.account_gate(dstate={"account_pick": {"key": "KEEP"}})
         assert go_store is True
-        # Live store change binds on next read.
+        # Live store change binds on next read across dispatcher & deadman_check.
         S.set_values({
             "role_schedule.tick_s": 90,
             "role_schedule.roles_enabled": {"Conductor": False, "Operations": True,
@@ -1221,6 +1227,7 @@ def t_the_role_schedule_reads_the_store(tmp):
         updated = D.load_schedule()
         assert updated["tick_s"] == 90
         assert {r["name"]: r["enabled"] for r in updated["roles"]}["Conductor"] is False
+        assert DC.excused("role=Conductor max_age=3d") is True
         assert (ROOT / "src/RimMandrake/rimflow/dispatcher_schedule.json.pre-store").is_file()
 
 

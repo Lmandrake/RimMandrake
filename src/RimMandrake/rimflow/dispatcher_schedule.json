@@ -1,5 +1,5 @@
 {
- "_doc": "RimFlow v3.0 Dispatcher definitions (role rows, measure registry, golive set, paths). Step 7 (`role-schedule`, group 3) moved all 59 steering settings (tick, timings, caps, seat wakes, login_watch, seat_restart, restart_reconcile, account_pick, and roles[*].enabled) into control.db (`./pipe settings`). Pre-store copy kept beside this file as dispatcher_schedule.json.pre-store.",
+ "_doc": "RimFlow v3.0 Dispatcher definitions (role rows, measure registry, golive set, paths). Step 7 (`role-schedule`, group 3) moved all 60 steering settings (tick, timings, caps, seat wakes, login_watch, seat_restart, restart_reconcile, account_pick, and roles[*].enabled) into control.db (`./pipe settings`). Pre-store copy kept beside this file as dispatcher_schedule.json.pre-store.",
  "_ops_stale_s": "danger=a dead ops reading steers the launches; ends no work: the gate says that the reading is old",
  "_tick_budget_s": "danger=a hung tick stops the Dispatcher; longest=97s (real --apply ticks under the old timer, 2026-11-06)",
  "_stall_after_s": "danger=an idle window with work is never rung; ends no work: the window is rung",

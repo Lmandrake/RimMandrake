@@ -451,7 +451,8 @@ def excused(line, runner=subprocess.run):
         except Exception:  # noqa: BLE001   could not ask: an outage stays an outage, and the sweep lives
             return False
     if p["kind"] == "role":
-        sched = json.loads((settings_path(HERE.parent / "rimflow" / "dispatcher_schedule.json")).read_text(encoding="utf-8"))
+        import dispatcher as D
+        sched = D.load_schedule()
         return not any(r.get("name") == p["role"] and r.get("enabled") for r in sched.get("roles", []))
     return False
 
@@ -747,7 +748,8 @@ def generate_baseline(runner=subprocess.run):
     root = HERE.parent.parent.parent
     wired = json.dumps(json.loads((root / ".claude/settings.json").read_text(encoding="utf-8")).get("hooks") or {})
     lines += ["hook=%s" % h for h in sorted(set(re.findall(r"([\w.-]+\.(?:py|sh))", wired)))]
-    sched = json.loads((settings_path(HERE.parent / "rimflow" / "dispatcher_schedule.json")).read_text(encoding="utf-8"))
+    import dispatcher as D
+    sched = D.load_schedule()
     lines += ["role=%s max_age=3d" % r["name"] for r in sched["roles"] if r.get("enabled")]
     return lines
 

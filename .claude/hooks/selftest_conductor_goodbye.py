@@ -29,8 +29,7 @@ def check(ok, msg):
         FAILS.append(msg)
 
 
-with open(ROOT / "src/RimMandrake/rimflow/dispatcher_schedule.json", encoding="utf-8") as f:
-    LIVE = json.load(f)
+LIVE = G._load_schedule()
 PH = G.phrases(LIVE)
 
 YES = ["goodbye", "Goodbye!", "  bye. ", "BYE", "gn", "GN!", "good night", "Good night!!", "good-night",

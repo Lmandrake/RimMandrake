@@ -1839,10 +1839,11 @@ def _reader_or_die(reader):
 
 
 def _schedule_or_none():
+    import control as C
+    import dispatcher as D
     try:
-        with open(settings_path(os.path.join(_HERE, "dispatcher_schedule.json")), encoding="utf-8") as f:
-            return json.load(f)
-    except (OSError, ValueError):
+        return D.load_schedule()
+    except (OSError, ValueError, C.Unreadable, C.Refused, D.ScheduleInvalid):
         return None
 
 

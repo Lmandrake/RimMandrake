@@ -479,8 +479,17 @@ def read_timers(ctx):
 
 def read_roles(ctx):
     """The Dispatcher's scheduled roles: an enabled role whose off file exists (CONDUCTOR_OFF is the Conductor's)."""
+    import control as C
+    import dispatcher as D
     import role_launch as RL
-    raw = _json(settings_path(ctx.get("schedule_json") or SCHEDULE_JSON))
+    explicit = ctx.get("schedule_json")
+    if explicit:
+        raw = _json(settings_path(explicit))
+    else:
+        try:
+            raw = D.load_schedule()
+        except (OSError, ValueError, C.Unreadable, C.Refused, D.ScheduleInvalid) as e:
+            raise CouldNotLook("control store: %s: %s" % (type(e).__name__, e))
     out = []
     for role in raw.get("roles") or []:
         if not role.get("enabled") or not role.get("off_file"):

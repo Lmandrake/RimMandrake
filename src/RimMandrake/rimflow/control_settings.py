@@ -86,6 +86,8 @@ class ValueType:
             if (self.kind != "map" or not isinstance(self.required, tuple)
                     or set(self.required) - set(self.keys) or len(set(self.required)) != len(self.required)):
                 raise ValueError(f"{self.kind} has invalid required keys")
+        if self.elements and self.kind != "list":
+            raise ValueError(f"{self.kind} does not take elements")
         if self.fields:
             if (self.kind != "map" or self.item is not None or not isinstance(self.fields, tuple)
                     or any(not isinstance(pair, tuple) or len(pair) != 2
@@ -96,7 +98,8 @@ class ValueType:
         elif self.kind == "list":
             if self.elements:
                 if (self.item is not None or not isinstance(self.elements, tuple)
-                        or any(not isinstance(e, ValueType) for e in self.elements)):
+                        or any(not isinstance(e, ValueType) for e in self.elements)
+                        or self.bounds != (len(self.elements), len(self.elements))):
                     raise ValueError("list has invalid elements")
             elif not isinstance(self.item, ValueType):
                 raise ValueError("list needs an item type")
@@ -1478,8 +1481,12 @@ def _set_nested(target, key, value):
         if part == "*" and isinstance(cur, list) and isinstance(value, dict):
             rest = key[i + 1:]
             for item in cur:
-                if isinstance(item, dict) and item.get("name") in value:
+                if not isinstance(item, dict):
+                    continue
+                if item.get("name") in value:
                     _set_nested(item, rest, value[item["name"]])
+                elif len(rest) == 1:
+                    item.pop(rest[0], None)
             return
         nxt = cur.get(part)
         if not isinstance(nxt, dict) and not (isinstance(nxt, list) and key[i + 1] == "*"):
@@ -1625,7 +1632,7 @@ def _key_overridden(key, overridden):
 
 _PATH_FUNCS = frozenset({"open", "Path", "settings_path", "join", "abspath", "normpath", "realpath", "read_text",
                          "with_name", "fspath"})
-_JSON_LOADERS = frozenset({"load", "loads", "_json", "_read", "load_json"})
+_JSON_LOADERS = frozenset({"load", "loads", "_json", "_read", "load_json", "read_json"})
 
 
 def _legacy_readers(root, tracked, decls):
@@ -1874,7 +1881,8 @@ def _legacy_readers(root, tracked, decls):
             elif isinstance(stmt, ast.For):
                 it = eval_expr(stmt.iter)
                 if isinstance(stmt.target, ast.Name):
-                    env[stmt.target.id] = {("dict", t[1], t[2], t[3]) for t in it if t[0] == "items"}
+                    env[stmt.target.id] = ({("dict", t[1], t[2], t[3]) for t in it if t[0] == "items"}
+                                           | {("dict", t[1], t[2] + ("*",), t[3]) for t in it if t[0] == "dict"})
                 else:
                     bind_target(stmt.target, it)
                 _run_block(stmt.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)

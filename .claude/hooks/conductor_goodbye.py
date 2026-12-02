@@ -206,9 +206,12 @@ def untracked_lines(transcript, owed_ids):
 
 def _load_schedule():
     try:
+        if not os.environ.get("CONDUCTOR_GOODBYE_SCHEDULE") and SCHEDULE.resolve() == (RIMFLOW / "dispatcher_schedule.json").resolve():
+            import dispatcher as D
+            return D.load_schedule()
         with open(SCHEDULE, encoding="utf-8") as f:
             return json.load(f)
-    except (OSError, ValueError):
+    except Exception:  # noqa: BLE001 - unreadable schedule/store stays empty so message() reports UNREADABLE
         return {}
 
 
