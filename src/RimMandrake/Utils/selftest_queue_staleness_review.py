@@ -56,7 +56,7 @@ def emit(ts, **kw):
     return model.append(kw)
 
 
-def file_and_start(iid, ts_filed, ts_started, for_="FOUNDRY", needs=None):
+def file_and_start(iid, ts_filed, ts_started, for_="BENCH", needs=None):
     d = {"seat": "BENCH", "event": "file", "id": iid, "title": "t", "kind": "task",
          "for": for_}
     if needs:
@@ -94,7 +94,7 @@ def t_doing_item_recently_touched_is_not_stale():
 
 def t_blocked_item_uses_the_shorter_threshold():
     file_and_start("C_ITEM_1", "2026-09-01T00:00:00Z", "2026-09-01T00:00:01Z")
-    emit("2026-09-01T00:00:02Z", seat="FOUNDRY", event="block", id="C_ITEM_1",
+    emit("2026-09-01T00:00:02Z", seat="BENCH", event="block", id="C_ITEM_1",
         reason="stuck on a decision")
     world, events = world_and_events()
     rows = qsr.collect(world, events, qsr.DEFAULT_BLOCKED_DAYS, qsr.DEFAULT_DOING_DAYS,
@@ -121,13 +121,39 @@ def t_owner_named_by_a_retired_seat_is_mistagged():
     assert any("RETIRED seat" in m for m in row["mistags"]), row
 
 
+def t_foundry_retired_seat_is_mistagged():
+    # FOUNDRY was retired on 2026-11-02 (model.RETIRED_SEATS = {"FOUNDRY": "BENCH"});
+    # priority.rank() filters strictly on `item.owner == seat`, so an open item still
+    # owned by FOUNDRY never appears in `rimflow next --seat BENCH`.
+    file_and_start("D_FOUNDRY_1", "2026-09-04T00:00:00Z", "2026-09-04T00:00:01Z",
+                   for_="FOUNDRY")
+    world, events = world_and_events()
+    rows = qsr.collect(world, events, qsr.DEFAULT_BLOCKED_DAYS, qsr.DEFAULT_DOING_DAYS,
+                       qsr.DEFAULT_MISTAG_MIN, now=NOW)
+    row = next(r for r in rows if r["id"] == "D_FOUNDRY_1")
+    assert any("RETIRED seat" in m for m in row["mistags"]), row
+
+
+def t_active_worker_seat_is_not_mistagged_retired():
+    # Worker seats in model.CODEX_SEATS are live seats in render.VIEW_SEATS that run
+    # `rimflow next --seat <seat>`; they must NOT be flagged as retired.
+    worker = model.CODEX_SEATS[0]
+    file_and_start("D_WORKER_1", "2026-09-04T00:00:00Z", "2026-09-04T00:00:01Z",
+                   for_=worker)
+    world, events = world_and_events()
+    rows = qsr.collect(world, events, qsr.DEFAULT_BLOCKED_DAYS, qsr.DEFAULT_DOING_DAYS,
+                       qsr.DEFAULT_MISTAG_MIN, now=NOW)
+    row = next(r for r in rows if r["id"] == "D_WORKER_1")
+    assert row["mistags"] == [], row
+
+
 def t_needs_bridge_flagged_stale_when_bridge_freed_repeatedly_since():
     file_and_start("E_ITEM_1", "2026-08-01T00:00:00Z", "2026-08-01T00:00:01Z",
                    needs="bridge")
     for i in range(3):
-        emit("2026-08-1%dT00:00:00Z" % (i + 1), seat="FOUNDRY", event="bridge",
+        emit("2026-08-1%dT00:00:00Z" % (i + 1), seat="BENCH", event="bridge",
             state="taken")
-        emit("2026-08-1%dT01:00:00Z" % (i + 1), seat="FOUNDRY", event="bridge",
+        emit("2026-08-1%dT01:00:00Z" % (i + 1), seat="BENCH", event="bridge",
             state="released")
     world, events = world_and_events()
     rows = qsr.collect(world, events, qsr.DEFAULT_BLOCKED_DAYS, qsr.DEFAULT_DOING_DAYS,
@@ -154,9 +180,9 @@ def t_dropped_item_that_was_once_blocked_is_excluded():
     # three as needing attention today. item.open (state in proposed/ready/doing)
     # is what actually distinguishes "still blocked" from "was blocked, then closed".
     file_and_start("I_ITEM_1", "2026-08-01T00:00:00Z", "2026-08-01T00:00:01Z")
-    emit("2026-08-01T00:00:02Z", seat="FOUNDRY", event="block", id="I_ITEM_1",
+    emit("2026-08-01T00:00:02Z", seat="BENCH", event="block", id="I_ITEM_1",
         reason="stuck")
-    emit("2026-08-02T00:00:00Z", seat="FOUNDRY", event="drop", id="I_ITEM_1",
+    emit("2026-08-02T00:00:00Z", seat="BENCH", event="drop", id="I_ITEM_1",
         reason="premise no longer applies")
     world, events = world_and_events()
     rows = qsr.collect(world, events, qsr.DEFAULT_BLOCKED_DAYS, qsr.DEFAULT_DOING_DAYS,
@@ -166,7 +192,7 @@ def t_dropped_item_that_was_once_blocked_is_excluded():
 
 def t_proposed_and_ready_items_are_excluded():
     emit("2026-08-01T00:00:00Z", seat="BENCH", event="file", id="G_ITEM_1", title="t",
-        kind="task", **{"for": "FOUNDRY"})
+        kind="task", **{"for": "BENCH"})
     world, events = world_and_events()
     rows = qsr.collect(world, events, qsr.DEFAULT_BLOCKED_DAYS, qsr.DEFAULT_DOING_DAYS,
                        qsr.DEFAULT_MISTAG_MIN, now=NOW)
