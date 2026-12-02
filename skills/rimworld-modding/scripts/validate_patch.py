@@ -1783,14 +1783,15 @@ def xpath_identity(xp: str) -> str | None:
     return m.group(2)
 
 
-def _check_live_identity(op: ET.Element, path: str, xp: str,
+def _check_live_identity(op: ET.Element, path: str, xp: str, guarded: bool,
                          live: "LiveIndex | None", f: Findings) -> str | None:
-    """Check whether a concrete defName named in `xp` exists in `live`."""
+    """Check the defName of an operation that does not guard its own target."""
     ident = xpath_identity(xp)
-    if live is not None and live.loaded and ident and not live.has(ident):
+    cls = short(op.get("Class", ""))
+    if (live is not None and live.loaded and ident and not guarded
+            and cls not in (GUARD_OPS | {"PatchOperationTest"}) and not live.has(ident)):
         where = (f"checked against a def dump of {live.mod_count} mods"
                  if live.mod_count else "checked against the defName list")
-        cls = short(op.get("Class", ""))
         f.error(f"{path} ({cls}): '{ident}' does not exist in the LIVE game "
                 f"({where}). Typo, renamed def, or lost to an override.\n"
                 f"              {xp}")
@@ -1807,7 +1808,7 @@ def check_live(to_evaluate, docs, f: Findings,
         # matter how many on-disk nodes matched -- it may have been overridden
         # away, renamed, or simply mistyped. Checked before `unsupported` so a
         # missing lxml never skips a defName lookup.
-        ident = _check_live_identity(op, path, xp, live, f)
+        ident = _check_live_identity(op, path, xp, guarded, live, f)
         n, where, elems, n_mods, unsupported = count_matches(xp, docs)
         if unsupported:
             f.info(f"{path} ({cls}): xpath uses an XPath feature this checker "
@@ -2495,8 +2496,8 @@ def validate_file(path: str, docs, scanner: PatchScanner | None,
         # saying "static checks only" here invited the wrong conclusion: that a
         # clean run had validated the xpaths. The index proves a defName exists;
         # only --defs can prove an xpath matches anything.
-        for op, op_path, xp, _guarded in to_evaluate:
-            _check_live_identity(op, op_path, xp, live, f)
+        for op, op_path, xp, guarded in to_evaluate:
+            _check_live_identity(op, op_path, xp, guarded, live, f)
         f.info("--defnames index in use: defName existence IS checked, but "
                "xpath matching is NOT. An xpath that matches nothing still "
                "passes here - that is the most common silent failure, and "

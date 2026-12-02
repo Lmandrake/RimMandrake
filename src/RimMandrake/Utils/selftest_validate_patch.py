@@ -405,6 +405,15 @@ def t_defnames_without_defs_still_checks_defname_existence():
                 '<value><label>x</label></value></Operation></Patch>'
             )
 
+        optional = os.path.join(d, "optional.xml")
+        xp = 'Defs/ThingDef[defName="OptionalFurniture"]/label'
+        with open(optional, "w", encoding="utf-8") as fh:
+            fh.write(
+                '<Patch><Operation Class="PatchOperationConditional">'
+                f'<xpath>{xp}</xpath><match Class="PatchOperationReplace"><xpath>{xp}</xpath>'
+                '<value><label>x</label></value></match></Operation></Patch>'
+            )
+
         def run_cli(patch_path, *extra):
             r = subprocess.run([sys.executable, script, patch_path] + list(extra),
                                capture_output=True, text=True, timeout=120)
@@ -418,6 +427,8 @@ def t_defnames_without_defs_still_checks_defname_existence():
         assert rc == 0, "present defName with --defnames must exit 0; got rc=%s:\n%s" % (rc, out[-400:])
         rc, out = run_cli(abstract, "--defnames", names)
         assert rc == 0, "abstract @Name with --defnames must exit 0; got rc=%s:\n%s" % (rc, out[-400:])
+        rc, out = run_cli(optional, "--defnames", names)
+        assert rc == 0, "an absent optional def does not run its guarded patch: %s" % out[-700:]
         rc, out = run_cli(bad, "--defnames", os.path.join(d, "missing.txt"))
         assert rc == 2 and "defName existence IS checked" not in out, (
             "unloaded --defnames must exit 2 and not claim defName existence was checked; got rc=%s:\n%s"
