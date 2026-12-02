@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "9fb8b166723495166ceea22a734abd657bcfa90a04c49893b3637b28b5c8a63e",
+  "mod": "Pyrelands",
+  "version": "0.2.0",
+  "subject": "polish: catch false default placement wording in About",
+  "paths": [
+    "design/concepts/Pyrelands/checks/selftest_about_placement_default.py",
+    "design/concepts/Pyrelands/version/polish.md"
+  ],
+  "reads": [
+    "gemini"
+  ],
+  "offline": {
+    "design/concepts/Pyrelands/checks/selftest_about_placement_default.py": {
+      "ran": true,
+      "result": "PASS",
+      "rc": 0,
+      "last": "PASS: About's biome placement wording agrees with the shipped default",
+      "command": "python3 design/concepts/Pyrelands/checks/selftest_about_placement_default.py",
+      "build": "220bf1c8ec9a900c9793",
+      "at": "2026-12-02T08:03:45+00:00",
+      "margins": [],
+      "seconds": 0.043
+    }
+  },
+  "visual": false,
+  "deferred": [],
+  "at": "2026-12-02T08:04:53+00:00"
+}
