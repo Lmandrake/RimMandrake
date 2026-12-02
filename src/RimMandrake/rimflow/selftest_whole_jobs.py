@@ -245,7 +245,8 @@ def t_routed_ends_wake_the_conductor_once():
                 systemd = {"killed": "signal/killed/15", "hang guard": "timeout/killed/15"}
                 end = {"result": systemd[state], "ended_at": NOW} if state in systemd else {}
                 location = f"journalctl --user -u {unit}" if end else "/jobs/123/done.json"
-                result = None if end else dict(state="whole_returned", why="Gemini finished", outcome=state,
+                result = None if end else dict(state="whole_returned", why="Gemini finished reading restart:BENCH",
+                                               outcome=state,
                                                result_path=location)
                 record = dict(state="sent", direct=True, whole=True, request={"provider": "gemini"},
                               at=NOW - 29, queued_at=NOW - 30, unit=unit, attempt=ITEM + "-123",
@@ -262,7 +263,8 @@ def t_routed_ends_wake_the_conductor_once():
                 log = Path(directory, "conductor.log")
                 rows = log.read_text().splitlines() if log.exists() else []
                 wake = [row for row in rows if re.match(
-                    r"^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z — NEEDS CONDUCTOR", row)]
+                    r"^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z — NEEDS CONDUCTOR", row)
+                    and "restart:BENCH" not in row]
                 assert len(wake) == 1, (host, state, wake)
                 assert all(word in wake[0] for word in (ITEM, host, state, location, unit)), wake
 

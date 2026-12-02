@@ -361,7 +361,7 @@ def record_end(iid, rec, result, end, now, path=None):
         log.seek(0)
         if not any(f" — NEEDS CONDUCTOR {tag} " in line for line in log):
             log.write(f"\n{stamp(when)} — NEEDS CONDUCTOR {tag} {iid} on {host}: {status}. "
-                      f"Result on {host}: {LD._one(location, 300)}. {LD._one(why, 150)}{copy_note}\n")
+                      f"Result on {host}: {LD._one(location, 300)}.{copy_note}\n")
             log.flush()
             os.fsync(log.fileno())
     return dict(outcome=status, why=why, ended=when, result_path=location, outside_paths=artifacts)

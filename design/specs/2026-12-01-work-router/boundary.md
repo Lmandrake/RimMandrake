@@ -37,6 +37,13 @@ remaining rows into a details section. JSON holds the full available detail.
 - **dec1_morning_shows_why_codex_is_idle.** With last-known room, a stale Codex meter and no ready ticket, the page says both why the lane is idle and what measurement is owed.
 - **routes_use_recorded_evidence_and_weighted_spend.** Live runs and today's ends use recorded destinations and reasons. Unattributed spend remains unattributed and spend uses weighted tokens.
 - **commands_only_read_and_render.** Snapshot, plan and page have no claim, refresh, launch, switch or control write. Only the caller's redirection writes the Markdown file.
+- **shadow_names_the_gemini_whole_job_destination.** A Gemini-ordered offline ticket can use a whole-job destination. When none is ready, the plan gives each destination's reason.
+- **whole_job_screen_shows_queue_start_and_end_evidence.** The page lists queued, running and ended whole jobs with the machine, recorded time and wait reason. A queue with no assigned machine says so through its placement reason.
+
+- **dec1_replay_shows_four_wrong_provider_starts.** The four starts on SteveDesktop retain their intended and actual providers. The shared start check now parks every one.
+- **replay_counts_reset_room_only_with_evidence.** A measured reset and eligible wait yields the points the plan allowed before reset. Missing evidence leaves the count UNMEASURED.
+- **dec1_evening_replay_keeps_source_evidence.** Preserve the observed evening send records and their gaps. Replay the measured pickup loads against the same machine brake used by the worker.
+
 
 ## Replay
 
@@ -44,6 +51,3 @@ remaining rows into a details section. JSON holds the full available detail.
 It uses the shared starter verdict for each recorded start and counts available
 points in proved reset windows with eligible waiting work. Historical gaps remain
 visible. Offline simulation uses no host, meter, provider or control writes.
-
-- **dec1_replay_shows_four_wrong_provider_starts.** The four starts on SteveDesktop retain their intended and actual providers. The shared start check now parks every one.
-- **replay_counts_reset_room_only_with_evidence.** A measured reset and eligible wait yields the points the plan allowed before reset. Missing evidence leaves the count UNMEASURED.

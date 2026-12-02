@@ -224,6 +224,40 @@ def t_shadow_routes_use_ready_work_and_reported_room():
     page = R.render(s)
     check.assertIn("GAME · WAIT", page.split("<details>", 1)[1])
 
+
+def t_shadow_names_the_gemini_whole_job_destination():
+    offer = {"item": "BUILD", "provider_order": "gemini", "read_only": False, "needs": "offline"}
+    s = snapshot(offers=[offer])
+    row, = R.plan(s)
+    check.assertEqual((row["provider"], row["machine"]), ("Gemini", "Archmagi"))
+    s["machines"]["Archmagi"].update(load_open=False, load_why="at the machine's load line")
+    s["machines"]["SteveDesktop"]["gemini_why"] = "Gemini CLI or sign-in marker is missing"
+    s["machines"]["Work Desktop"] = dict(load_open=True, gemini_account="agy")
+    row, = R.plan(s)
+    check.assertEqual((row["provider"], row["machine"]), ("Gemini", "Work Desktop"))
+    del s["machines"]["Work Desktop"]
+    row, = R.plan(s)
+    check.assertIsNone(row["provider"])
+    check.assertIn("Archmagi: at the machine's load line", row["why"])
+    check.assertIn("SteveDesktop: Gemini CLI or sign-in marker is missing", row["why"])
+
+
+def t_whole_job_screen_shows_queue_start_and_end_evidence():
+    s = snapshot()
+    s["whole_jobs"] = [
+        dict(item="WAIT", machine=None, provider="Gemini", status="queued", since=NOW,
+             why="Archmagi is at its load line"),
+        dict(item="LIVE", machine="SteveDesktop", provider="Codex", status="running", since=NOW),
+        dict(item="END", machine="Archmagi", provider="Gemini", status="ended", since=NOW, why="done"),
+    ]
+    page = R.render(s)
+    check.assertIn("WAIT · Gemini · queued", page)
+    check.assertIn("Archmagi is at its load line", page)
+    check.assertIn("LIVE · Codex on SteveDesktop · running", page)
+    check.assertIn("END · Gemini on Archmagi · ended", page)
+    check.assertIn("MEASURED", page)
+
+
 # Red first with an empty renderer, which hid the morning's stale meter and empty queue.
 def t_dec1_morning_shows_why_codex_is_idle():
     page = R.render(snapshot(stale=True))
@@ -291,6 +325,17 @@ def t_replay_counts_reset_room_only_with_evidence():
     check.assertIsNone(R.replay(fixture)["points_erased"])
 
 
+def t_dec1_evening_replay_keeps_source_evidence():
+    fixture = R.object_file(R.REPLAY_FIXTURE)
+    result = R.replay(fixture)
+    check.assertEqual(len(result.get("evening_sends") or ()), 11)
+    by_unit = {row["attempt"]: row for row in result["evening_sends"] if row.get("attempt")}
+    for attempt, load in (("273c480b470a421d9f0f02522f363f4a", 17.1),
+                          ("9fdacb5f50c040e78d0de878015a7e34", 15.0)):
+        check.assertEqual(by_unit[attempt]["pickup_load"], load)
+        check.assertEqual(by_unit[attempt]["pickup_now"], "queued")
+
+
 def main():
     tests = (
         t_stale_readings_are_labeled,
@@ -302,11 +347,14 @@ def main():
         t_codex_orders_never_fall_back_to_claude,
         t_structured_provider_orders_bind_shadow,
         t_shadow_routes_use_ready_work_and_reported_room,
+        t_shadow_names_the_gemini_whole_job_destination,
+        t_whole_job_screen_shows_queue_start_and_end_evidence,
         t_dec1_morning_shows_why_codex_is_idle,
         t_routes_use_recorded_evidence_and_weighted_spend,
         t_commands_only_read_and_render,
         t_dec1_replay_shows_four_wrong_provider_starts,
         t_replay_counts_reset_room_only_with_evidence,
+        t_dec1_evening_replay_keeps_source_evidence,
     )
     for test in tests:
         test()

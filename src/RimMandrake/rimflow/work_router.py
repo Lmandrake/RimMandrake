@@ -287,6 +287,10 @@ def gemini_account():
 
 
 def machines_of(dispatch, cfg, frame, policy, now, errors):
+    from gemini_lane import WORK_DESKTOP, desktop_room
+    from test_process import under_test
+    from whole_jobs import read_room, room_refusal
+
     machines = {}
     published = (dispatch or {}).get("machines") or {}
     arch_load = LD.load_now()
@@ -338,6 +342,19 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
                               account_stale=host == STEVE and not AP.fresh_record(notice, now),
                               gate=gate, gate_why=gate_why, codex=row.get("codex"),
                               gemini_account=gemini.value if host == ARCH and gemini.kind == "value" else None)
+    room = desktop_room(LD.REPO, now)
+    wait = room_refusal(cfg or {}, room)
+    machines[WORK_DESKTOP] = dict(load=room.get("load"), load_open=not wait, gemini_why=wait,
+                                  gemini_account=None if wait else "agy")
+    if not under_test():
+        steve = read_value(errors, f"{STEVE} Gemini room", read_room, STEVE, "gemini")
+        if steve is not None:
+            why = room_refusal(cfg or {}, steve)
+            machines[STEVE].update(gemini_why=why, gemini_account=None if why else "agy")
+            if not why:
+                machines[STEVE].update(load_open=True)
+        else:
+            machines[STEVE]["gemini_why"] = errors[f"{STEVE} Gemini room"]
     return machines
 
 
@@ -408,7 +425,8 @@ def offer_rows(items, status, state, cfg, now, errors):
     unread_orders = {}
     for iid in offered["offer"]:
         rec, view = codex_records.get(iid) or {}, candidates[iid]
-        if rec.get("state") in ("sent", "built", "landing") or view.get("decision") in ("codex_sent", "codex_live", "launched"):
+        if rec.get("state") in ("queued", "sent", "built", "landing") or view.get("decision") in (
+                "codex_sent", "codex_live", "launched"):
             continue
         it = items[iid]
         decision = read_value(unread_orders, iid, ticket_order, it)
@@ -460,17 +478,27 @@ def plan(snapshot):
             elif codex_only:
                 why = f"ordered to Codex; wait for {block}"
             else:
+                gemini_waits = []
                 for name, host in machines.items():
-                    if (offline and offer.get("read_only") and ordered in (None, "gemini")
-                            and host.get("gemini_account") and host.get("load_open") is True):
-                        route.update(machine=name, provider="Gemini", account=host["gemini_account"])
-                        why = "read-only work and this machine has Gemini sign-in evidence"
+                    if not (offline and (ordered == "gemini" or (ordered is None and offer.get("read_only")))):
                         break
-                else:
+                    reason = offer.get("host_no", {}).get(name) or host.get("gemini_why")
+                    if not reason and host.get("load_open") is not True:
+                        reason = host.get("load_why") or "whole-job machine room is unreadable"
+                    if not reason and host.get("gemini_account"):
+                        route.update(machine=name, provider="Gemini", account=host["gemini_account"])
+                        why = ("ordered to Gemini and this machine has room" if ordered == "gemini" else
+                               "read-only work and this machine has Gemini sign-in evidence")
+                        break
+                    gemini_waits.append(f"{name}: {reason or 'Gemini sign-in evidence is missing'}")
+                if route["provider"] is None:
                     destinations = (STEVE, ARCH) if offline else (ARCH,)
-                    if ordered == "gemini" or offer.get("picture"):
+                    if ordered == "gemini":
                         destinations = ()
-                        why = "wait for the assigned or capable provider"
+                        why = "; ".join(gemini_waits) if offline else "the Gemini whole-job route needs offline work"
+                    elif offer.get("picture"):
+                        destinations = ()
+                        why = "wait for a picture-capable provider decision"
                     for name in destinations:
                         host = machines.get(name) or {}
                         account = host.get("live_account")
@@ -631,7 +659,41 @@ def gemini_runs(now):
     return rows
 
 
+def whole_job_rows(state, records):
+    units = {row["unit"]: row for row in records}
+    rows = {}
+    for iid, rec in ((state or {}).get("items") or {}).items():
+        if not rec.get("direct") or not rec.get("request"):
+            continue
+        request = rec["request"]
+        artifacts = rec.get("outside_paths") or []
+        unit = units.pop(rec.get("unit"), None)
+        machine = rec.get("host") or (ARCH if rec.get("unit") else request.get("preferred"))
+        status, since, why = "queued", rec["queued_at"], rec.get("admission_why") or rec.get("why")
+        if rec["state"] == "whole_returned":
+            status, since = "ended", rec.get("ended") or rec["at"]
+            copy = next((row["copy_error"] for row in artifacts if row.get("copy_error")), None)
+            why = ". ".join(filter(None, (rec.get("outcome"), rec.get("result_path"), copy, why)))
+        elif unit and unit["status"] == "running":
+            status, since = "running", unit["at"]
+        elif rec.get("remote_alive") and number(rec.get("remote_started_at")):
+            status, since = "running", rec["remote_started_at"]
+        elif unit and unit["ended"] is not None:
+            status, since = "ended", unit["ended"]
+        elif rec["state"] == "sent" and machine:
+            why = f"pickup on {machine} is unconfirmed. {why or ''}"
+        rows[iid] = dict(item=iid, provider=request["provider"].capitalize(), machine=machine,
+                         status=status, since=since, why=why, outside_paths=artifacts)
+    historical = [dict(item=row["item"], provider=row["provider"], machine=row["host"],
+                       status="running" if row["status"] == "running" else "ended",
+                       since=row["ended"] or row["at"], why=None) for row in units.values()]
+    return sorted([*rows.values(), *historical], key=lambda row: (
+        row["status"] == "ended", row["status"] != "running", -(row["since"] or 0), row["item"]))
+
+
 def collect():
+    from whole_jobs import fleet_runs
+
     now = AP.clock()
     errors = {}
     loaded = read_value(errors, "Account plan", AP.plan_in_force)
@@ -681,6 +743,12 @@ def collect():
     gemini_records = read_source(errors, "Outside reviewer log", gemini_runs, now)
     if gemini_records.ok:
         runs.extend(gemini_records.value)
+    whole = read_value(errors, "Whole jobs", fleet_runs, day_start(now))
+    if whole is not None:
+        records, unread = whole
+        errors.update({f"{machine} whole jobs": f"{CNL}: {why}" for machine, why in unread.items()})
+    else:
+        records = []
     runs.sort(key=lambda r: (r.get("ended") or r.get("at") or 0, r["item"]), reverse=True)
     waits = None if lane_rows is None else [
         {"item": i, "state": r.get("decision"), "why": r.get("why"), "until": LP.epoch(r.get("hold_until"))}
@@ -690,7 +758,8 @@ def collect():
                 policy={"revision": policy.get("rev") if policy else None, "note": plan_note}, burn_mode=burn,
                 lanes={"Claude": cl_state, "Codex": read_value(errors, "Codex lane", codex_lane, state, cfg),
                        "Outside reviewer": {"open": len(outside), "tickets": outside} if outside is not None else None},
-                offers=offers, runs=runs, waits=waits, errors=errors)
+                offers=offers, runs=runs, waits=waits, errors=errors,
+                whole_jobs=whole_job_rows(state, records))
 
 
 def pac(at, fmt="%a %H:%M %Z"):
@@ -788,6 +857,13 @@ def count_text(counts):
 
 
 def machine_line(name, host):
+    from gemini_lane import WORK_DESKTOP
+
+    if name == WORK_DESKTOP:
+        wait = host.get("gemini_why")
+        if wait:
+            return f"{name} · Gemini whole jobs wait · {compact(wait)}"
+        return f"{name} · Gemini whole-job worker has room · load {host['load']:g} MEASURED"
     account, load, slots = host["live_account"], host.get("load"), host["free_slots"]
     login = account + (" (stale notice)" if host.get("account_stale") else "") if account else CNL
     return (f"{name} · {login} · load {f'{load:.1f}' if number(load) else CNL} · "
@@ -853,6 +929,14 @@ def render(snapshot):
             if row.get("state") == "on"}
     if risk:
         out.append("- At risk before reset · " + " · ".join(f"{name} {pts:g} pts" for name, pts in risk.items()))
+    if snapshot.get("whole_jobs"):
+        out += ["", "**Whole jobs**"]
+        for job in snapshot["whole_jobs"]:
+            destination = job["provider"] + (f" on {job['machine']}" if job["machine"] else "")
+            since = pac(job["since"], "%a %H:%M %Z")
+            reading = f" · since {since} (MEASURED)" if since != UNMEASURED else f" · since {UNMEASURED}"
+            why = f" · {compact(job['why'], 240)}" if job.get("why") else ""
+            out.append(f"- {job['item']} · {destination} · {job['status']}{reading}{why}")
     shadow = plan(snapshot)
     shown_runs = route_preview(runs)
     route_count = f"{len(runs)} recorded live or ended today"
@@ -903,6 +987,7 @@ REPLAY_FIXTURE = Path(__file__).resolve().parents[3] / "design/specs/2026-12-01-
 def replay(fixture):
     """Compare recorded starts with today's shared starter check and count measured reset room."""
     import start_check
+    from whole_jobs import room_refusal
 
     wrong = []
     for event in fixture["starts"]:
@@ -915,8 +1000,17 @@ def replay(fixture):
     complete = bool(resets) and all(r.get("source") and isinstance(r.get("waited"), bool)
                                     and number(r.get("left")) and number(r.get("line")) for r in resets)
     points = sum(max(0, r["left"] - r["line"]) for r in resets if r["waited"]) if complete else None
+    evening = []
+    for event in fixture.get("evening_sends", ()):
+        load = event.get("pickup_load")
+        verdict = "UNMEASURED"
+        if number(load):
+            why = room_refusal({"machine_load_per_core": 1}, {"load": load, "cores": event.get("cores")})
+            verdict = "queued" if why else "room"
+        evening.append(dict(event, pickup_now=verdict))
     return dict(date=fixture["date"], wrong_starts=wrong, points_erased=points,
-                reset_gap=None if complete else fixture.get("reset_gap", "reset or ready work could not be read"))
+                reset_gap=None if complete else fixture.get("reset_gap", "reset or ready work could not be read"),
+                evening_sends=evening, evening_gap=fixture.get("evening_gap"))
 
 
 def main(argv=None):

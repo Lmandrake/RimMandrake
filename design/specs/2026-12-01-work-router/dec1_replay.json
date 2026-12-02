@@ -5,7 +5,10 @@
     "conversations/2026-12-01-1810-e3e3e189.md",
     "design/specs/2026-12-01-work-router/fable_reading.md",
     "RIMMANDRAKE_BIND_PROVIDER_ORDER_ON_EVERY_STARTER_BOTH_MACHINES",
-    "Conductor log:15959, stop ct_000019, and owner Dec 1 12:10 instruction"
+    "Conductor log:15959, stop ct_000019, and owner Dec 1 12:10 instruction",
+    "Archmagi /mnt/d/ClaudeWork/rimmandrake/dispatcher/list_dispatch/codex_lane/jobs/*/job.json and result.json, read December 1",
+    "Archmagi journalctl --user for rm-gemini-job-* and rm-codex-job-* at 21:00–22:08 PST",
+    "Conductor log handoff 22:01 PST and the two hold appearances in the ledger"
   ],
   "starts": [
     {
@@ -46,5 +49,134 @@
     }
   ],
   "resets": [],
-  "reset_gap": "No paired before-reset allowance sample and ready-ticket wait at the same reset in the incident record."
+  "reset_gap": "No paired before-reset allowance sample and ready-ticket wait at the same reset in the incident record.",
+  "evening_sends": [
+    {
+      "at": "2026-12-01T21:02:13-08:00",
+      "item": "RIMMANDRAKE_BADGE_MOD_LEVELS_ON_MATURATION_NOW_EMOJI_LAPS",
+      "provider": "gemini",
+      "machine": "Archmagi",
+      "attempt": "f4fc232f550d4fb699ab7fb42f4939cd",
+      "placed_load": 13.5,
+      "cores": 14,
+      "old_outcome": "returned",
+      "pickup_load": null,
+      "source": "routed packet and matching receipt or handoff"
+    },
+    {
+      "at": "2026-12-01T21:02:23-08:00",
+      "item": "RIMMANDRAKE_GRAPH_ACCOUNT_LEFT_OVER_TIME_ON_FLEET_NOW_TILES",
+      "provider": "gemini",
+      "machine": "Archmagi",
+      "attempt": "273c480b470a421d9f0f02522f363f4a",
+      "placed_load": 13.4,
+      "cores": 14,
+      "old_outcome": "void",
+      "pickup_load": 17.1,
+      "source": "routed packet and matching receipt or handoff",
+      "pickup_receipt_at": "2026-12-01T21:02:51.401099-08:00"
+    },
+    {
+      "at": "2026-12-01T21:04:42-08:00",
+      "item": "RIMMANDRAKE_GRAPH_ACCOUNT_LEFT_OVER_TIME_ON_FLEET_NOW_TILES",
+      "provider": "gemini",
+      "machine": "Archmagi",
+      "attempt": "605e43b6ea0242be863b8f2b96f34ca8",
+      "placed_load": 13.8,
+      "cores": 14,
+      "old_outcome": "returned at 21:27",
+      "pickup_load": null,
+      "source": "routed packet and matching receipt or handoff"
+    },
+    {
+      "at": "2026-12-01T21:37:45-08:00",
+      "item": "RIMMANDRAKE_DESIGN_EMBER_EXTREME_SIGN_AND_SWEEP_ITS_WINDOW",
+      "provider": "codex",
+      "machine": "SteveDesktop",
+      "attempt": "28c803fe0fe64067a1fe545592158ac1",
+      "placed_load": 1.7,
+      "cores": 18,
+      "old_outcome": "returned at 21:54",
+      "pickup_load": null,
+      "source": "routed packet and matching receipt or handoff"
+    },
+    {
+      "at": "2026-12-01T21:53:44-08:00",
+      "item": "RIMMANDRAKE_SWAP_LEVEL_BADGES_TO_ONE_ICON_PER_VERSION",
+      "provider": "gemini",
+      "machine": "Archmagi",
+      "attempt": "8d7fa1838500488d9334ae149ed89222",
+      "placed_load": 13.9,
+      "cores": 14,
+      "old_outcome": "still live in 22:01 handoff",
+      "pickup_load": null,
+      "source": "routed packet and matching receipt or handoff"
+    },
+    {
+      "at": "2026-12-01T21:53:55-08:00",
+      "item": "RIMMANDRAKE_CARRY_FIVE_IGNITION_FORK_RULINGS_INTO_EVERY_HOME",
+      "provider": "gemini",
+      "machine": "Archmagi",
+      "attempt": "9fdacb5f50c040e78d0de878015a7e34",
+      "placed_load": 13.9,
+      "cores": 14,
+      "old_outcome": "void",
+      "pickup_load": 15.0,
+      "source": "routed packet and matching receipt or handoff",
+      "pickup_receipt_at": "2026-12-01T21:54:16.569212-08:00"
+    },
+    {
+      "at": "2026-12-01T21:58:00-08:00",
+      "precision": "approximate minute",
+      "item": "RIMMANDRAKE_LAUNCH_FRONT_BACK_REDRAW_FIVE_CREATURES_HE_PICKED",
+      "provider": "codex",
+      "old_outcome": "HELD BY OWNER: FlowWorks",
+      "source": "Conductor report and ledger"
+    },
+    {
+      "at": "2026-12-01T21:58:09-08:00",
+      "item": "RIMMANDRAKE_REDRAW_FRONT_BACK_VIEWS_OF_FOUR_FISH_FOR_HIS_PICK",
+      "provider": "codex",
+      "machine": "SteveDesktop",
+      "attempt": "925c035585fb4a9eae91dc2c2ddab4f8",
+      "placed_load": 1.8,
+      "cores": 18,
+      "old_outcome": "still live in 22:01 handoff",
+      "pickup_load": null,
+      "source": "routed packet and matching receipt or handoff"
+    },
+    {
+      "at": "2026-12-01T21:58:52-08:00",
+      "item": "RIMMANDRAKE_CARRY_FIVE_IGNITION_FORK_RULINGS_INTO_EVERY_HOME",
+      "provider": "gemini",
+      "machine": "Archmagi",
+      "attempt": "440fc1d8a01747d0b218fb17778e809e",
+      "placed_load": 12.8,
+      "cores": 14,
+      "old_outcome": "returned",
+      "pickup_load": null,
+      "source": "routed packet and matching receipt or handoff"
+    },
+    {
+      "at": "2026-12-01T21:59:00-08:00",
+      "precision": "approximate minute",
+      "item": "RIMMANDRAKE_FIX_HOLD_MATCH_THAT_REFUSED_CREATURE_ART_AS_FLOWWORKS",
+      "provider": "codex",
+      "old_outcome": "HELD BY OWNER: FlowWorks",
+      "source": "Conductor report and ledger"
+    },
+    {
+      "at": "2026-12-01T21:59:59-08:00",
+      "item": "OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL",
+      "provider": "codex",
+      "machine": "Archmagi",
+      "attempt": "4a17c95c872749fd8fb662464aba8ea1",
+      "placed_load": 12.3,
+      "cores": 14,
+      "old_outcome": "returned",
+      "pickup_load": null,
+      "source": "routed packet and matching receipt or handoff"
+    }
+  ],
+  "evening_gap": "The brief reports one further load void and a SteveDesktop Gemini login refusal. Their time and packet were unreadable. The eleven recoverable sends do not identify either event."
 }
