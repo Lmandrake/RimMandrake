@@ -541,7 +541,9 @@ def encase_static_checks(ET, re):
         if "mandrake.rm.coldstorage" not in (d.get("MayRequire") or "").split(","):
             fails.append("RSW_CarbonFreezing.xml: %s %s lacks MayRequire mandrake.rm.coldstorage" % (d.tag, name))
         if d.tag == "ThingDef" and d.get("Abstract") != "True":
-            if any(li.get("Class") == "RimMandrake.ColdStorage.CompProperties_Encased" for li in lookup(d, "comps") or []):
+            comps_el = lookup(d, "comps")
+            if any(li.get("Class") == "RimMandrake.ColdStorage.CompProperties_Encased"
+                   for li in (comps_el if comps_el is not None else ())):
                 packs.add(name)
                 if (lookup(d, "stackLimit").text if lookup(d, "stackLimit") is not None else "") != "1":
                     fails.append("%s: has CompEncased but stackLimit is not 1" % name)
@@ -556,7 +558,8 @@ def encase_static_checks(ET, re):
         if d.tag != "RecipeDef" or d.get("Abstract") == "True":
             continue
         name = d.findtext("defName")
-        users = [li.text for li in (lookup(d, "recipeUsers") or [])]
+        users_el = lookup(d, "recipeUsers")
+        users = [li.text for li in (users_el if users_el is not None else ())]
         exts = lookup(d, "modExtensions")
         classes = [li.get("Class") for li in (exts if exts is not None else [])]
         if "RSW_CarbonFreezingPress" in users:
@@ -573,7 +576,8 @@ def encase_static_checks(ET, re):
         mode = ext[0].findtext("mode") or "Encase"
         if mode == "Encase":
             encase += 1
-            prods = [p.tag for p in (d.find("products") or [])]
+            prods_el = d.find("products")
+            prods = [p.tag for p in (prods_el if prods_el is not None else ())]
             if len(prods) != 1 or prods[0] not in packs:
                 fails.append("%s: an encase recipe must make exactly one pack with CompEncased, makes %s" % (name, prods))
         else:
@@ -773,8 +777,8 @@ def main():
     print("coldstorage static checks: %d failed" % len(fails))
     dotnet = next((c for c in DOTNET if os.path.exists(c)), None)
     if dotnet is None:
-        print("UNMEASURED: dotnet.exe not found; the C# selftest needs the Windows-side .NET SDK")
-        return 2
+        print("UNMEASURED, not a pass or a fail: dotnet.exe not found; the C# selftest needs the Windows-side .NET SDK")
+        return 1 if fails else 2
     import winbuild
     rc, rec = winbuild.stage_build(CSPROJ, stage_name="SelfTest_coldstorage")
     if rc:
