@@ -1783,3 +1783,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: no outcome check on marked ticket
 - machine: MT-515497
+
+## RIMMANDRAKE_RESUME_GEMINI_WORKER_AFTER_STOP_STAYED_UNLOADED   2026-12-02 15:40 PST
+- result: HANDED BACK
+- why: two sessions in a row left with no landed commit and no new log entry
+- machine: MT-515497
