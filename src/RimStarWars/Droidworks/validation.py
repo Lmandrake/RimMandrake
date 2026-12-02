@@ -140,6 +140,8 @@ def _pd(t, pawn_id):
     `_hediff`'s own comment on why `jawa/pawn_health`'s echo IS trustworthy
     for hediffs specifically)."""
     r = t.bridge_call("jawa/pawn_get", pawn=pawn_id)
+    if not (r or {}).get("success"):
+        return {}
     pawns = (r or {}).get("pawns") or [{}]
     return pawns[0]
 
@@ -189,6 +191,9 @@ def _price_rows(probe):
 
 def _expect_hediff(t, pawn_id, name, present=True):
     pd = _pd(t, pawn_id)
+    if t._guard() and not pd:
+        raise ExpectationFailed(
+            "UNMEASURED: jawa/pawn_get(%s) returned no pawn while checking %s" % (pawn_id, name))
     got = name in _hediffs(pd)
     ok = got == present
     t._record("expect_hediff(%s, %s present=%s)" % (pawn_id, name, present), ok)
@@ -412,7 +417,11 @@ def bolt_core(t):
         for _ in range(8):
             t.bridge_call("jawa/damage", thingId=walker, damageDef="Blunt",
                           amount=25.0, allowColonists=True)
-            if "RSW_DW_RestrainingBolt" not in _hediffs(_pd(t, walker)):
+            pd = _pd(t, walker)
+            if t._guard() and not pd:
+                raise ExpectationFailed(
+                    "UNMEASURED: %s unreadable after blunt hit (died or pawn_get failed)" % walker)
+            if "RSW_DW_RestrainingBolt" not in _hediffs(pd):
                 sheared = True
                 break
         if not sheared:
@@ -448,6 +457,9 @@ def bolt_core(t):
         _set_need(t, walker, "Mood", 0.0)
         t.wait_ticks(2000)
         mental = t.bridge_call("jawa/pawn_mental", pawn=walker, action="list")
+        if t._guard() and not (mental or {}).get("success"):
+            raise ExpectationFailed(
+                "UNMEASURED: jawa/pawn_mental(%s) did not succeed: %r" % (walker, mental))
         current = (mental or {}).get("currentState")
         if current:
             raise ExpectationFailed(
