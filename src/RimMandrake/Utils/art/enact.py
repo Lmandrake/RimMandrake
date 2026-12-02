@@ -2024,21 +2024,24 @@ def ruling_status(decisions: Path, idx: L.Index | None = None, jobs: list[dict] 
         when = (v.get("decidedAt") or v.get("at") or "")[:16].replace("T", " ")
         st, detail = "reflected", "nothing further was asked"
         conf, todo = mine(P["conflicts"], row), mine(P["todo"], row)
+        asks = mine(P.get("asks") or [], row)
         q, rf, aw = mine(P["queue"], row), mine(P["refile"], row), mine(P["awaiting_pick"], row)
         qa, dn = mine(P["queued_already"], row), mine(P["done"], row)
-        inst, pur = mine(P["install"], row) + mine(P["retire"], row), mine(P["purge"], row)
-        bl, wdr = mine(P["blocked"], row), mine(P["withdraw"], row)
+        inst = mine(P["install"], row) + mine(P["retire"], row)
+        pur = mine(P["purge"], row) + mine(P.get("x_delete") or [], row)
+        bl, wdr = mine(P["blocked"], row) + mine(P.get("x_pending") or [], row), mine(P["withdraw"], row)
         cut = [c for c in P["cuts"] if c["row"] == row]
         noslot = [t for t in todo if "has no slot in any of our mods" in t]
         todo = [t for t in todo if t not in noslot]
         conf = conf + [t.replace(" (donor art? needs an override texture or a def texPath)",
                                  " — your pick is donor art no mod of ours ships; showing it means re-pointing that def")
                        for t in noslot]
-        if todo or q or inst or pur or wdr or any(c["plan"]["sites"] or c["plan"]["deleted"] for c in cut):
+        if todo or asks or q or inst or pur or wdr or any(c["plan"]["sites"] or c["plan"]["deleted"] for c in cut):
             st = "not_acted"
             detail = "; ".join([t.split(": ", 1)[1].split(" (art or def edit?")[0] for t in todo]
+                               + [a.split(": ", 1)[1].split(" (`--mark-done")[0] for a in asks]
                                + (["redraw not yet filed"] if q else []) + (["pick not yet installed"] if inst else [])
-                               + (["✕ not yet purged"] if pur else []) + (["cut not yet done"] if any(c["plan"]["sites"] or c["plan"]["deleted"] for c in cut) else [])
+                               + (["✕ not yet deleted"] if pur else []) + (["cut not yet done"] if any(c["plan"]["sites"] or c["plan"]["deleted"] for c in cut) else [])
                                + (["early renders not yet withdrawn"] if wdr else []))
         elif conf:
             st, detail = "conflict", "; ".join(c.split(": ", 1)[1] for c in conf)
