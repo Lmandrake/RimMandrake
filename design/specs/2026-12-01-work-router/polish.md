@@ -1,0 +1,1 @@
+- `src/RimMandrake/rimflow/run_codex_job.py`, `src/RimMandrake/rimflow/run_gemini_job.py`: the 24-hour hang guard of 52c641206c is under ten times the longest real whole job (the Gemini job report_cards ran 5 h 55 min on 2026-12-01, so the floor is about 59 h). risk: a whole job that works past 24 hours is killed as hung, and its work in hand is lost to a cold restart.

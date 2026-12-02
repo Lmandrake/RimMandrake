@@ -27,12 +27,6 @@ src/RimMandrake/rimflow/maturation.py
 src/RimMandrake/rimflow/maturation_autonomy.py
 src/RimMandrake/rimflow/maturation_hands.py
 src/RimMandrake/Utils/walk_stage.py
-# Codex job router_roomy_machine on SteveDesktop (the Conductor's job runners, the router, the page and graph), since 5:12 PM PST 2026-12-01
-src/RimMandrake/rimflow/run_codex_job.py
-src/RimMandrake/rimflow/run_gemini_job.py
-src/RimMandrake/rimflow/codex_lane.py
-src/RimMandrake/Utils/maturation_nonmod.py
-design/specs/2026-12-01-work-router/*
 # The slender pipeline plan (design/specs/2026-12-01-slender-pipeline/plan.md, "The workstreams") started these at 5:57 PM PST 2026-12-01:
 # Codex job gates_slim on SteveDesktop
 src/RimMandrake/rimflow/filing_gate.py
