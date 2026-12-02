@@ -1,0 +1,98 @@
+{
+  "subject": "RM_ScaldWalker__variant",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "7ec0ccc42dde60c3dbfc5c62bb2567c18e4db17269dd7066b2753bba66825a23",
+    "east.png": "60b578b63b362faeccc7984bbeed64daf9b828116257369a0e4757bc2b4c4cdc",
+    "north.png": "3a461d24ba9d16c2b08bf919a8e782d934cba25e2b5f54142b75ce7135ae3f90",
+    "scale.png": "f63ac409ea3f5f717e1820639a0636eec135b3b39fd08f214e84d4a45ed677ff",
+    "siblings.png": "90d7d95c9e6b515b09dda345970708dc5e53ae49873b87a456b1bed7d5142c20",
+    "facings.png": "44c05f84b0835b755561ad1e6f40364cffc8dc1f73087e9e04147b89f77cb289"
+  },
+  "source_sha256": {
+    "south": "7ec0ccc42dde60c3dbfc5c62bb2567c18e4db17269dd7066b2753bba66825a23",
+    "east": "4ee36aa85c10c0c8885c2c892adcb14055ead347baf616dc2a3d9736f97e9e62",
+    "north": "3a461d24ba9d16c2b08bf919a8e782d934cba25e2b5f54142b75ce7135ae3f90",
+    "scale": "873f6eaf506cba5eb29e6e755807ec38aa50df45e5b2166da9f107ed0499da41",
+    "siblings_south": "9358fc695e8a14295764dda91a43bfefe9350eb65892994706d5950306e97d5c",
+    "siblings_east": "a7a0f1b807385d5388d6e48f4e8057b0be4aabd3ce1c507eebc7b20709514e82",
+    "siblings_north": "09f10749d072eb5d7ccec51e5d795e2b6c510b0f2cfdefba781f26fd097b8afd"
+  },
+  "independent_judge": {
+    "subject": "RM_ScaldWalker__variant",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A low forward face sits between the front feet, with rows of shorter feet behind.",
+      "east": "The domed armour arches above a series of thick feet and a low right-facing head.",
+      "north": "Paired terminal plates and a line of dorsal scutes cover the rear above the feet.",
+      "sibling/canon": "The adult shares the dome, low head and repeated feet. Purple and teal provide a distinct variant palette. No library entry.",
+      "play_zoom": "The giant's glossy dome and feet stay distinct beside the human at 32 px/cell.",
+      "departures": "Many short thick legs: repeated rows are clearest end-on. Glossy domed body: broad curved highlights follow the armour."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}
