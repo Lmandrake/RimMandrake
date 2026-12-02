@@ -42,7 +42,10 @@ def main(argv):
     except (OSError, ValueError) as ex:
         print("UNMEASURED: results unreadable: %s" % ex)
         return 2
-    rows = dict((r.get("id"), r) for r in doc.get("bars") or [])
+    if not isinstance(doc, dict):
+        print("UNMEASURED: results unreadable: expected JSON object, got %s" % type(doc).__name__)
+        return 2
+    rows = dict((r.get("id"), r) for r in doc.get("bars") or [] if isinstance(r, dict))
     code, missing = 0, []
     for want in argv[2:]:
         r = rows.get(want)
@@ -51,9 +54,9 @@ def main(argv):
         if r is None:
             missing.append(want)
         if st == "FAIL":
-            code = max(code, 1)
-        elif st != "PASS":
-            code = 2 if code == 0 else code
+            code = 1
+        elif st != "PASS" and code == 0:
+            code = 2
     if missing:
         print(why_missing(doc, missing))
     return code

@@ -69,12 +69,26 @@ def main():
     check("absent exit", code == 2, code)
     check("absent last line", lines[-1] == "UNMEASURED: the results hold no row %s" % IDS[1], lines[-1])
 
-    # unchanged behaviour: all PASS -> 0 and no extra line; a FAIL -> 1
+    # unchanged behaviour: all PASS -> 0 and no extra line; a FAIL -> 1 in ANY row order
     code, lines, _ = run({"bars": [{"id": i, "status": "PASS", "evidence": "PASS"} for i in IDS]})
     check("pass exit", code == 0 and len(lines) == 2, (code, lines))
     code, lines, _ = run({"bars": [{"id": IDS[0], "status": "FAIL", "evidence": "x"},
                                    {"id": IDS[1], "status": "UNMEASURED", "evidence": "y"}]})
-    check("fail exit", code == 1 and len(lines) == 2, (code, lines))
+    check("fail then unmeasured exit", code == 1 and len(lines) == 2, (code, lines))
+    code, lines, _ = run({"bars": [{"id": IDS[0], "status": "UNMEASURED", "evidence": "y"},
+                                   {"id": IDS[1], "status": "FAIL", "evidence": "x"}]})
+    check("unmeasured then fail exit", code == 1 and len(lines) == 2, (code, lines))
+    code, lines, _ = run({"bars": [{"id": IDS[1], "status": "FAIL", "evidence": "x"}]})
+    check("missing then fail exit", code == 1 and lines[0].startswith("MISSING") and lines[1].startswith("FAIL"), (code, lines))
+    code, lines, _ = run({"bars": [{"id": IDS[0], "status": "PASS", "evidence": "ok"},
+                                   {"id": IDS[1], "status": "UNMEASURED", "evidence": "y"}]})
+    check("unmeasured only exit", code == 2 and len(lines) == 2, (code, lines))
+    code, lines, _ = run(["not", "an", "object"])
+    check("non-object json unreadable", code == 2 and lines and lines[0].startswith("UNMEASURED: results unreadable"), (code, lines))
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        rc_args = P.main(["prove_rows.py"])
+    check("too few args exit 2", rc_args == 2, rc_args)
 
     if fails:
         print("FAIL selftest_prove_rows:\n  " + "\n  ".join(fails))
