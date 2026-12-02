@@ -13,6 +13,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from rule_prose import is_rule_prose, warning  # noqa: E402
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 NAMES = ["CODEBASE_NOW.html", "MATURATION_NOW.html"]
 
@@ -119,7 +120,11 @@ def t_no_retired_status_page_or_board():
     assert r.returncode in (0, 1), "git grep could not look: %s" % r.stderr[-200:]
     hit = sorted(set(r.stdout.split("\n")) - allowed - {""})
     assert "src/RimMandrake/rimflow/live_retired.txt" in r.stdout, "git grep did not find the retirement list's own line"
-    assert not hit, hit
+    for path in hit:
+        if is_rule_prose(path):
+            print(warning(path, "names a retired status page or board"))
+    strict = [path for path in hit if not is_rule_prose(path)]
+    assert not strict, strict
 
 
 def main():

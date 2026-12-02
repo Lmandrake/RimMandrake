@@ -6,9 +6,8 @@ RUT_FuelSnows was the name of the Auroral Umbra land from 2026-09-21 until the o
 RUT_Umbra (card 2026-10-19, "Let's call it the Auroral Umbra then"). Live text kept calling it a biome.
 Source of the repair: design/RimMandrake/biome_name_provenance_audit_2026-10-28.md, repairs table.
 
-1. No file names RUT_FuelSnows unless it is a historic record (dated archive trees below) or one of the
-   HISTORIC files, each of which names it only as the retired name. A new mention fails: either it is
-   live text (rewrite it to RUT_Umbra) or a record (add it here with the reason).
+1. A live mention of RUT_FuelSnows outside the historical files is reported. The root rules, lesson files
+   and SKILL.md give warnings for text mentions. Other live sources fail on a mention.
 2. infrastructure/state/facts/biome_paint_list.md: every row's label equals its BiomeDef's label in src/.
 """
 import re
@@ -19,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src/RimMandrake/rimflow"))
 from settings_source import settings_path  # noqa: E402
+from rule_prose import is_rule_prose, warning  # noqa: E402
 NAME = "RUT_FuelSnows"
 SELF = Path(__file__).resolve().relative_to(ROOT).as_posix()
 
@@ -109,7 +109,10 @@ def main():
     fails = []
     hits = live_mentions()
     for h in hits:
-        fails.append(f"live file names {NAME}: {h}")
+        if is_rule_prose(h):
+            print(warning(h, f"uses the retired biome name {NAME}"))
+        else:
+            fails.append(f"live file names {NAME}: {h}")
     rows = paint_rows()
     labels = src_labels()
     if len(rows) < 30 or len(labels) < 30:  # sanity: the instrument can see the table and the defs

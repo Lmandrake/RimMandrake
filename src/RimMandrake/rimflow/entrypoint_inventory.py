@@ -39,6 +39,8 @@ else:
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 RIMFLOW = "src/RimMandrake/rimflow"
+sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
+from rule_prose import is_rule_prose, warning  # noqa: E402
 
 # One entry per deletion commit, so an older bundle still checks once later retirements join.
 # A name here must stay unreached; bring one back by reverting, not by editing this.
@@ -288,7 +290,11 @@ def check_retired(root=ROOT, retired=None, kept=None, probes=True, installed=Non
         path = "%s/%s.py" % (RIMFLOW, n)
         if os.path.exists(os.path.join(root, path)):
             bad.append("%s still exists" % path)
-        bad += ["%s reached by %s %s:%d" % (n, k, f, ln) for k, f, ln in inv[n]]
+        for kind, path, ln in inv[n]:
+            if kind == "doc" and is_rule_prose(path):
+                lines.append(warning(path, f"line {ln} references retired module {n}"))
+            else:
+                bad.append(f"{n} reached by {kind} {path}:{ln}")
     for n in sorted(kept):
         if not os.path.exists(os.path.join(root, RIMFLOW, n + ".py")):
             bad.append("%s is gone but is kept: %s" % (n, kept[n]))

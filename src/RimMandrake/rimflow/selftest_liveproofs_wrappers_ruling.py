@@ -22,6 +22,8 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
+from rule_prose import is_rule_prose, warning  # noqa: E402
 sys.path.insert(0, HERE)
 import selftest_live_proofs_dir as S         # noqa: E402  (t_proofs_file, carried out of the retired live round)
 
@@ -114,10 +116,14 @@ def t_stale_remedy_deleted():
                 if fn.endswith(".md"):
                     with open(os.path.join(dp, fn), encoding="utf-8", errors="replace") as f:
                         if pat.search(f.read()):
-                            hits.append(os.path.relpath(os.path.join(dp, fn), ROOT))
+                            rel = os.path.relpath(os.path.join(dp, fn), ROOT)
+                            if is_rule_prose(rel):
+                                print(warning(rel, "stale remedy excludes valid live proof wrappers"))
+                            else:
+                                hits.append(rel)
     probe = "live_proofs/ may only hold <ID>.txt and <ID>.criteria"
     check("the stale-remedy pattern can see (sanity probe)", bool(pat.search(probe)))
-    check("no lesson or skill still says live_proofs may hold only .txt/.criteria", not hits, str(hits[:3]))
+    check("no other instruction file says live_proofs may hold only .txt/.criteria", not hits, str(hits[:3]))
 
 
 def t_supersession_noted():

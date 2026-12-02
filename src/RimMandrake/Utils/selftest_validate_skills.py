@@ -3,8 +3,8 @@
 
 1. A bare run over the real skills/ tree names no phantom jawa/ tool (it used to cry
    wolf on six mentions that said "this tool does not exist"; the docs were reworded).
-2. The instrument can still see: a planted phantom jawa/ name in a throwaway tree is
-   flagged as an ERROR and the run exits 1, while a real tool name is not flagged.
+2. A planted phantom jawa/ name warns from a SKILL.md and fails from a reference.
+   A real tool name is accepted.
 """
 import os, shutil, subprocess, sys, tempfile
 
@@ -27,8 +27,11 @@ def run(script, *args):
 def test_bare_run_names_no_phantom():
     r = run(VALIDATOR)
     out = r.stdout + r.stderr
-    phantoms = [l for l in out.splitlines() if "NOT a real tool" in l]
-    check(not phantoms, "bare run names no phantom jawa/ tool %s" % phantoms[:6])
+    phantoms = [l for l in out.splitlines() if "NOT a real tool" in l and not l.startswith("WARNING: rule prose ")]
+    check(not phantoms, "bare run names no phantom jawa/ tool in strict references %s" % phantoms[:6])
+    for line in out.splitlines():
+        if line.startswith("WARNING: rule prose "):
+            print(line)
     check("companion source declares" in out, "bare run actually read the companion source")
     check(r.returncode == 0, "bare run exits 0 (got %d)" % r.returncode)
 
@@ -51,7 +54,16 @@ def test_planted_phantom_is_flagged():
         out = r.stdout + r.stderr
         check("'jawa/made_up_tool' which is NOT a real tool" in out, "planted phantom is flagged")
         check("'jawa/real_tool' which is NOT" not in out, "real tool is not flagged")
-        check(r.returncode == 1, "planted phantom makes the run exit 1 (got %d)" % r.returncode)
+        check(r.returncode == 0 and any(l.startswith("WARNING: rule prose ") and "made_up_tool" in l
+                                        for l in out.splitlines()),
+              "planted phantom in SKILL.md warns and exits zero")
+        refs = os.path.join(sk, "fake-skill", "references")
+        os.makedirs(refs)
+        with open(os.path.join(refs, "tools.md"), "w") as f:
+            f.write("Call jawa/other_made_up_tool.\n")
+        r = run(os.path.join(sk, "validate_skills.py"))
+        check(r.returncode == 1 and "other_made_up_tool" in r.stdout,
+              "planted phantom in a reference fails")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

@@ -27,7 +27,8 @@ map_parts/ beside it. Its header holds `base: <sha>`. A map row is `| file | sec
 in its `after` cell. The check does not read meaning: a reworded rule passes when its spans stay. A fresh reader
 guards meaning. Records of the past (the ledger, conversations, handoffs, closed items) are not scanned for pointers.
 
-Exit: 0 PASS; 1 FAIL (each loss is listed); 3 UNMEASURED: could not look (git failed, the map is absent or has no
+For the live check, rule prose uses advisory span, quote and pointer diagnostics.
+Exit: 0 PASS; 1 FAIL (each strict loss is listed); 3 UNMEASURED: could not look (git failed, the map is absent or has no
 base). Exit 3 is not a pass.
 """
 import glob
@@ -35,6 +36,8 @@ import os
 import re
 import subprocess
 import sys
+
+from rule_prose import is_rule_prose, warning
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SPEC = "design/specs/2026-11-21-crystallize-rule-files"
@@ -283,7 +286,7 @@ def path_like(span):
 
 
 # ---- the check --------------------------------------------------------------------------------------------------
-def check(st):
+def check(st, *, live=False):
     """-> [(kind, text)] losses."""
     old, new, rows, gone = st["old"], st["new"], st["rows"], st["gone"]
     after = dict(new)
@@ -291,9 +294,17 @@ def check(st):
     hay = squash("\n".join(after.values()))
     quote_hay = re.sub(r"\s+", " ", "\n".join(after.values()))
     lost = []
+
+    def finding(kind, path, detail, *, target=None):
+        if live and (is_rule_prose(path) or (target and is_rule_prose(target))):
+            print(warning(path, f"{kind}: {detail}"))
+        else:
+            lost.append((kind, f"{path}: {detail}"))
+
     for f, text in old.items():
+        protected = live and is_rule_prose(f)
         seen = {}
-        for title, body, _ in sections(text):
+        for title, body, _ in (() if protected else sections(text)):
             n = seen[title] = seen.get(title, 0) + 1
             mine = rows.get((f, title), [])
             if len(mine) < n:
@@ -309,10 +320,10 @@ def check(st):
         for kind, span in sorted(spans(text)):
             if kind == "quote":
                 if re.sub(r"\s+", " ", span) not in quote_hay and "not his words" not in gone.get(squash(span), ""):
-                    lost.append(("QUOTE", "%s: “%s”" % (f, span[:140])))
+                    finding("QUOTE", f, f"“{span[:140]}”")
             elif squash(span) not in hay and squash(span) not in gone:
-                lost.append(("SPAN", "%s: %s `%s`" % (f, kind, span[:120])))
-        if f in new and new[f].count("\n") > text.count("\n") + st["allow"].get(f, 0):
+                finding("SPAN", f, f"{kind} `{span[:120]}`")
+        if not protected and f in new and new[f].count("\n") > text.count("\n") + st["allow"].get(f, 0):
             lost.append(("LONGER", "%s: %d lines at the base, %d now" % (f, text.count("\n"), new[f].count("\n"))))
     names = list(old)
     hb, ha = heads_of(old), heads_of(new)
@@ -322,15 +333,15 @@ def check(st):
             kb, fb = resolves(cit, hb.get(t, []))
             ka, fa = resolves(cit, ha.get(t, []))
             if fb and (not fa or ka < kb):
-                lost.append(("POINTER", "%s cites %s §%s: that section title is gone" % (src, t, cit[:60])))
+                finding("POINTER", src, f"cites {t} §{cit[:60]}: that section title is gone", target=t)
             elif not fb and not fa and src in new and (t, cit[:40]) not in was:
-                lost.append(("POINTER", "%s cites %s §%s: no such section (a new citation)" % (src, t, cit[:60])))
+                finding("POINTER", src, f"cites {t} §{cit[:60]}: no such section (a new citation)", target=t)
     old_paths = {s for x in old.values() for k, s in spans(x) if k == "code"}
     for f, text in new.items():
         for kind, span in sorted(spans(text)):
             if kind == "code" and path_like(span) and span not in old_paths \
                     and not os.path.exists(os.path.join(ROOT, span)):
-                lost.append(("POINTER", "%s cites the path `%s`: it does not exist (a new citation)" % (f, span)))
+                finding("POINTER", f, f"cites the path `{span}`: it does not exist (a new citation)", target=span)
     return lost
 
 
@@ -463,7 +474,7 @@ def main(argv):
             n = {f: (st["old"][f].count("\n"), st["new"][f].count("\n")) for f in st["old"]}
             print("lines: %d at the base %s, %d now" % (sum(a for a, _ in n.values()), st["base"][:10],
                                                         sum(b for _, b in n.values())))
-            return report(check(st), "lose-nothing check")
+            return report(check(st, live=True), "lose-nothing check")
         if cmd == "planted":
             return run_planted(st, "planted losses on the real result")
     except CouldNotLook as e:

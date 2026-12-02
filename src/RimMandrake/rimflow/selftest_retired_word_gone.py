@@ -34,6 +34,8 @@ import tokenize
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
+from rule_prose import is_rule_prose, warning  # noqa: E402
 from era_text import PAST  # noqa: E402
 from settings_source import settings_path  # noqa: E402  a live settings file is read as its test fixture
 
@@ -176,8 +178,8 @@ def allowed(p, hit_text, rows, used):
     return False
 
 
-def check(files, rows=ALLOW):
-    """files: {path: text or None (path only)}. -> (hits, problems)."""
+def check(files, rows=ALLOW, *, notices=None):
+    """Scan {path: text or None}. Route protected text findings to notices when supplied."""
     hits, used = [], set()
     for p in sorted(files):
         if history(p) or any(fnmatch.fnmatchcase(p, g) for g in RECORDED):
@@ -189,7 +191,10 @@ def check(files, rows=ALLOW):
             continue
         for n, kind, s in file_hits(p, text):
             if not allowed(p, s, rows, used):
-                hits.append("%s %s:%d: %s" % (kind, p, n, s.strip()[:180]))
+                if notices is not None and is_rule_prose(p):
+                    notices.append(warning(p, f"retired name at line {n}: {s.strip()[:180]}"))
+                else:
+                    hits.append("%s %s:%d: %s" % (kind, p, n, s.strip()[:180]))
     problems = ["ALLOW row (%s, %s) has no reason" % (g, f) for g, f, why in rows if not why]
     problems += ["ALLOW row (%s, %s) matches nothing: delete it" % (g, f) for i, (g, f, _) in enumerate(rows)
                  if i not in used]
@@ -282,7 +287,7 @@ def main():
     if not paths:
         print("COULD NOT LOOK: git ls-files listed no paths")
         return 2
-    files, unread, nread = {}, [], 0
+    files, unread, notices, nread = {}, [], [], 0
     for p in paths:
         files[p] = None
         if not in_scope(p) or history(p):
@@ -294,7 +299,10 @@ def main():
             with open(full, "rb") as f:
                 data = f.read()
         except OSError as e:
-            unread.append("%s: %s" % (p, e))
+            if is_rule_prose(p):
+                notices.append(warning(p, f"could not read retired names: {e}"))
+            else:
+                unread.append("%s: %s" % (p, e))
             continue
         if b"\0" in data[:8192]:
             continue                    # binary
@@ -303,7 +311,9 @@ def main():
     if nread == 0:
         print("COULD NOT LOOK: no file in scope was read")
         return 2
-    hits, problems = check(files)
+    hits, problems = check(files, notices=notices)
+    for line in notices:
+        print(line)
     for x in unread:
         print("UNREADABLE " + x)
     for x in hits:

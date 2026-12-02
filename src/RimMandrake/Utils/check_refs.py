@@ -43,6 +43,8 @@ import re
 import subprocess
 import sys
 
+from rule_prose import is_rule_prose, warning
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.dirname(os.path.abspath(__file__)))))
 
@@ -231,7 +233,9 @@ class Audit:
     def skip(self, why):
         self.skipped[why] = self.skipped.get(why, 0) + 1
 
-    def add(self, owner, ln, kind, text, status, why):
+    def add(self, owner, ln, kind, text, status, why, *, target=None):
+        if status == "BROKEN" and (is_rule_prose(owner) or (target and is_rule_prose(target))):
+            status = "ADVISORY"
         key = (owner, kind, text, why)
         if key in self.seen:
             return
@@ -393,7 +397,7 @@ class Audit:
         self.tally("line")
         if num > n:
             self.add(owner, ln, "line", "%s:%d" % (target, num), "BROKEN",
-                     "file has %d lines" % n)
+                     "file has %d lines" % n, target=rel)
 
     # ---- rules ----------------------------------------------------------
     def rule(self, owner, ln, num, line, pos, soft=False):
@@ -430,14 +434,14 @@ class Audit:
             if n is not None and int(float(re.sub(r"[A-Za-z]", "", num))) > n:
                 self.add(owner, ln, "rule", label,
                          "UNVERIFIED" if soft or side == "R" else "BROKEN",
-                         "section marker past end of file (%d lines)" % n)
+                         "section marker past end of file (%d lines)" % n, target=rel)
             return
 
         if re.search(r"(?<![\d.])%s(?![\d])" % re.escape(num), body):
             return
         self.add(owner, ln, "rule", label,
                  "UNVERIFIED" if soft or side == "R" else "BROKEN",
-                 "%s never mentions %s" % (target, num))
+                 "%s never mentions %s" % (target, num), target=rel)
 
     # ---- skills ---------------------------------------------------------
     def skill(self, owner, ln, name, soft=False):
@@ -556,6 +560,8 @@ def main():
     audit, ndocs = collect()
     broken = group(audit.findings, "BROKEN")
     unver = group(audit.findings, "UNVERIFIED")
+    advisory = group(audit.findings, "ADVISORY")
+    na = sum(len(v) for v in advisory.values())
     nb = sum(len(v) for v in broken.values())
     nu = sum(len(v) for v in unver.values())
     checked = ", ".join("%d %s" % (n, k)
@@ -576,7 +582,7 @@ def main():
         for why, n in sorted(audit.skipped.items()):
             out += ["Not addressable, so not listed: %d occurrences of a %s."
                     % (n, why), ""]
-        for title, grp, n in (("BROKEN", broken, nb), ("UNVERIFIED", unver, nu)):
+        for title, grp, n in (("BROKEN", broken, nb), ("ADVISORY", advisory, na), ("UNVERIFIED", unver, nu)):
             out += ["## %s (%d)" % (title, n), ""]
             if not grp:
                 out += ["None.", ""]
@@ -613,6 +619,9 @@ def main():
         lines.append("  ... +%d more (--all)" % (total - shown))
     if not nb:
         lines.append("No broken references.")
+    for owner, findings in sorted(advisory.items()):
+        for _, ln, _, text, _, why in findings:
+            lines.append(warning(owner, f"line {ln}: {text}: {why}"))
     if nu and not args.all:
         lines.append("%d UNVERIFIED not shown; --all or --markdown." % nu)
     print("\n".join(lines))

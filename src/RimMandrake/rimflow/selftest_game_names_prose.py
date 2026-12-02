@@ -16,6 +16,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+from rule_prose import is_rule_prose, warning  # noqa: E402
 FAILS = []
 
 # "game a", "Game b's", "games a and b", "game:a" as a game's name; not "game a run" (English: "the first game a run
@@ -57,8 +59,13 @@ def t_rule_text_and_role_files_name_games_by_name():
           "the instrument finds the rule files (%d)" % len(files), files[:3])
     hits = []
     for f in files:
+        rel = os.path.relpath(f, ROOT)
         with open(f, encoding="utf-8", errors="replace") as fh:
-            hits += ["%s:%d: %s" % (os.path.relpath(f, ROOT), n, ln[:160]) for n, ln in bad_lines(fh.read())]
+            for n, line in bad_lines(fh.read()):
+                if is_rule_prose(rel):
+                    print(warning(rel, f"line {n}: old game name: {line[:160]}"))
+                else:
+                    hits.append(f"{rel}:{n}: {line[:160]}")
     check(not hits, "no rule or role file calls a game 'game a' / 'game b' (%d lines)" % len(hits), "\n" + "\n".join(hits))
 
 

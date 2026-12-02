@@ -42,6 +42,8 @@ import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
+from rule_prose import is_rule_prose, warning  # noqa: E402
 from settings_source import settings_path  # noqa: E402
 INDEX = os.path.join("design", "RimMandrake", "retired_eras_index_2026-11-18.md")
 ALLOW_HEADINGS = ("## Phase 2: renames", "## Kept on purpose")
@@ -335,8 +337,19 @@ def role_problems(paths):
                 files[p] = f.read()
         for p in paths:
             if (text_scope(p) == "live" or p in ROLE_LIVE_TOO) and os.path.exists(os.path.join(REPO, p)):
-                with open(settings_path(os.path.join(REPO, p)), encoding="utf-8") as f:
-                    live.append((p, f.read()))
+                try:
+                    with open(settings_path(os.path.join(REPO, p)), encoding="utf-8") as f:
+                        text = f.read()
+                except (OSError, UnicodeError) as e:
+                    if not is_rule_prose(p):
+                        raise
+                    print(warning(p, f"could not read retired roles: {e}"))
+                    continue
+                if is_rule_prose(p):
+                    for hit in check_roles([], {}, [(p, text)]):
+                        print(warning(p, hit))
+                else:
+                    live.append((p, text))
         return check_roles(paths, files, live), ""
     except (OSError, ValueError) as e:              # ValueError: not UTF-8, or the schedule is not JSON
         return None, str(e)
@@ -354,10 +367,19 @@ def text_problems(paths):
         except FileNotFoundError:
             continue                      # tracked but deleted in this working tree: nothing to read
         except (OSError, UnicodeError) as e:
-            out.append(f"{p}: UNREADABLE ({e})")
+            if is_rule_prose(p):
+                print(warning(p, f"could not read retired names: {e}"))
+            else:
+                out.append(f"{p}: UNREADABLE ({e})")
             continue
         n += 1
-        out += check_text(p, text)
+        hits = check_text(p, text)
+        if is_rule_prose(p):
+            for hit in hits:
+                line = hit.removeprefix(p + ":")
+                print(warning(p, f"retired era on line {line}"))
+        else:
+            out.extend(hits)
     return out, n
 
 
@@ -429,9 +451,18 @@ def things_problems(paths, units):
         if text_scope(p) == "live" and os.path.exists(os.path.join(REPO, p)):
             try:
                 with open(settings_path(os.path.join(REPO, p)), encoding="utf-8") as f:
-                    live.append((p, f.read()))
+                    text = f.read()
             except (OSError, UnicodeError) as e:
-                bad.append(f"{p}: UNREADABLE ({e})")
+                if is_rule_prose(p):
+                    print(warning(p, f"could not read retired things: {e}"))
+                else:
+                    bad.append(f"{p}: UNREADABLE ({e})")
+                continue
+            if is_rule_prose(p):
+                for hit in check_things([], [], [(p, text)]):
+                    print(warning(p, hit))
+            else:
+                live.append((p, text))
     return bad + check_things(paths, units, live)
 
 

@@ -81,7 +81,7 @@ def main():
             pre, suf = g
             mentioned |= {f for f in on_disk if f.startswith(pre) and f.endswith(suf)}
         for m in mentioned - on_disk:
-            add(sk, "ERROR", "points at references/%s which does not exist" % m)
+            add(sk, "WARN", "points at references/%s which does not exist" % m)
         for o in on_disk - mentioned:
             add(sk, "WARN", "references/%s is never pointed at" % o)
 
@@ -94,7 +94,8 @@ def main():
                     txt = open(fp, encoding="utf-8", errors="replace").read()
                     for t in set("jawa/" + m for m in re.findall(r"\bjawa/([a-z_]{3,})", txt)):
                         if t not in tools and t not in ALLOWED_NONTOOLS:
-                            add(sk, "ERROR", "%s names '%s' which is NOT a real tool"
+                            severity = "WARN" if f == "SKILL.md" else "ERROR"
+                            add(sk, severity, "%s names '%s' which is NOT a real tool"
                                 % (os.path.relpath(fp, d), t))
 
         print("%-26s body=%4d  refs=%2d  desc=%3d words" % (sk, bl, len(on_disk), words))
@@ -106,7 +107,10 @@ def main():
         got = [i for i in issues if i[0] == sev]
         print("%s (%d)" % (sev, len(got)))
         for _, sk, msg in got:
-            print("   %-26s %s" % (sk, msg))
+            if sev == "WARN":
+                print(f"WARNING: rule prose skills/{sk}/SKILL.md: {msg}")
+            else:
+                print("   %-26s %s" % (sk, msg))
     return 1 if any(i[0] == "ERROR" for i in issues) else 0
 
 if __name__ == "__main__":

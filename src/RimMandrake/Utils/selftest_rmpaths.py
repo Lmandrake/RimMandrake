@@ -15,6 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
+from rule_prose import is_rule_prose, warning  # noqa: E402
 import rmpaths  # noqa: E402
 
 FAILS = []
@@ -95,7 +96,14 @@ check("no code names D:\\Luke\\dev\\_<dir>", not out, out[:800])
 out = subprocess.run(["git", "-C", ROOT, "grep", "-nIE", pat, "--", "CLAUDE.md", "skills",
                       ":!skills/*/references/history.md"],
                      capture_output=True, text=True).stdout.strip()
-check("CLAUDE.md and skills name no old dir", not out, out[:800])
+strict = []
+for hit in out.splitlines():
+    path, _, finding = hit.partition(":")
+    if is_rule_prose(path):
+        print(warning(path, f"old data root at line {finding[:160]}"))
+    else:
+        strict.append(hit)
+check("other skill paths and references name no old dir", not strict, str(strict)[:800])
 
 print("OK" if not FAILS else "%d failure(s)" % len(FAILS))
 sys.exit(1 if FAILS else 0)

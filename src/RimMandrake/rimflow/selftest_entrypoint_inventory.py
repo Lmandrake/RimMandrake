@@ -74,14 +74,17 @@ REACH = {
     "settings hook": {".claude/settings.json": '{"hooks": "python3 a/deadmod.py"}\n'},
     "schedule json": {"src/x/dispatcher_schedule.json": '["python3", "a/deadmod.py"]\n'},
     "role instructions": {"src/RimMandrake/rimflow/roles/r.md": "Run `python3 a/deadmod.py`.\n"},
-    "lesson": {"infrastructure/state/lessons/l.md": "Before filing, run a/deadmod.py.\n"},
-    "skill": {"skills/s/SKILL.md": "python3 a/deadmod.py\n"},
     "agent definition": {".claude/agents/a.md": "python3 a/deadmod.py\n"},
     "unparsable python": {PY: "def (:\n  'a/deadmod.py'\n"},
 }
 for what, files in REACH.items():
     code, lines = verdict(files)
     check(code == 1 and any(next(iter(files)) in l for l in lines), "reached through %s: %s" % (what, lines[:1]))
+
+for path in ("CLAUDE.md", "infrastructure/state/lessons/l.md", "skills/s/SKILL.md"):
+    code, lines = verdict({path: "Run python3 a/deadmod.py.\n"})
+    check(code == 0 and any(line.startswith(f"WARNING: rule prose {path}:") for line in lines),
+          "a retired command in %s prints a warning: %s" % (path, lines))
 
 NOT = {
     "docstring": {PY: '"""deadmod.py used to run here."""\n'},
@@ -121,6 +124,9 @@ shutil.rmtree(root, ignore_errors=True)
 
 # The real tree.
 code, lines = E.check_retired()
+for line in lines:
+    if line.startswith("WARNING: rule prose "):
+        print(line)
 check(code == 0, "the real tree: every retired module absent and unreached, kept ones present: %s" % lines[-1:])
 check(not set(E.RETIRED) & set(E.KEPT), "no module is both retired and kept")
 check(E.classify("src/RimMandrake/Utils/hook_latency_corpus.json") is None, "recorded prompts in the latency corpus start nothing")

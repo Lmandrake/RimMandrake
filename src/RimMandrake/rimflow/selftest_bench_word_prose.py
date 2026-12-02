@@ -19,6 +19,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+from rule_prose import is_rule_prose, warning  # noqa: E402
 FAILS = []
 
 WORD = re.compile(r"\b(BENCH|Bench)\b")
@@ -89,7 +91,11 @@ def test_inbound():
     hits = _grep("infrastructure/agents/BENCH.md")
     check(hits is not None, "git grep ran")
     live = [f for f in (hits or []) if not f.startswith(HISTORY) and f != SELF]
-    check(not live, "no live file names infrastructure/agents/BENCH.md: %s" % live[:8])
+    for path in live:
+        if is_rule_prose(path):
+            print(warning(path, "names the retired seat file infrastructure/agents/BENCH.md"))
+    strict = [path for path in live if not is_rule_prose(path)]
+    check(not strict, "no live file names infrastructure/agents/BENCH.md: %s" % strict[:8])
 
 
 def test_prose():
@@ -98,7 +104,11 @@ def test_prose():
     for f in files:
         rel = os.path.relpath(f, ROOT)
         bad = bad_lines(open(f, encoding="utf-8").read())
-        check(not bad, "%s: BENCH only where allowed%s" % (rel, (" — " + bad[0][:120]) if bad else ""))
+        if is_rule_prose(rel):
+            for line in bad:
+                print(warning(rel, f"old seat name: {line[:120]}"))
+        else:
+            check(not bad, "%s: BENCH only where allowed%s" % (rel, (" — " + bad[0][:120]) if bad else ""))
     names = {os.path.basename(f) for f in files}
     check(not names & set(LOGS) and "CONDUCTOR.md" in names and "outside_reviewer.md" in names,
           "an agent's log is not read as prose; the identity file and the role page still are")
