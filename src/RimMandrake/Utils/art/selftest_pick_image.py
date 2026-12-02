@@ -70,6 +70,18 @@ def _not_ground(im, box, ground):
     return ImageChops.difference(crop, Image.new("RGB", crop.size, ground)).getbbox() is not None
 
 
+def t_a_keep_only_decision_can_show_the_current_picture(pic, result, ground):
+    check(len(result["tiles"]) == 1
+          and result["tiles"][0]["mark"] == "now"
+          and _not_ground(pic, result["tiles"][0]["box"], ground),
+          "a keep-only decision can show the current picture")
+
+
+def t_the_pick_picture_shows_the_supplied_scale_notes(pic, result, ground):
+    box = result.get("notes_box")
+    check(box is not None and _not_ground(pic, box, ground), "the pick picture shows the supplied scale notes")
+
+
 def main():
     try:
         import pick_image
@@ -91,14 +103,9 @@ def main():
         current_labels = dict(labels, order=["Row_Two"], rows={"Row_Two": current_row})
         current = pick_image.build(qp, rp, root / "current", "s", labels=current_labels, root=root)
         current_result = current[0]["rows"][0]
-        current_pic = Image.open(current[0]["path"])
-        check(len(current_result["tiles"]) == 1
-              and current_result["tiles"][0]["mark"] == "now"
-              and _not_ground(current_pic, current_result["tiles"][0]["box"], pick_image.GROUND),
-              "a keep-only decision can show the current picture")
-        notes_box = current_result.get("notes_box")
-        check(notes_box is not None and _not_ground(current_pic, notes_box, pick_image.GROUND),
-              "the pick picture shows the supplied scale notes")
+        with Image.open(current[0]["path"]) as current_pic:
+            t_a_keep_only_decision_can_show_the_current_picture(current_pic, current_result, pick_image.GROUND)
+            t_the_pick_picture_shows_the_supplied_scale_notes(current_pic, current_result, pick_image.GROUND)
         check([t_["mark"] for t_ in r3["tiles"]] == ["now", "A"], "row with no now picture: now in words, then A")
         check(r3["tiles"][0]["picture"] is None and "door" in r3["tiles"][0]["label"], "now in words names it")
         check(r3["tiles"][1].get("small_box") is not None, "a menu icon is also shown at build-menu size")
