@@ -20,7 +20,8 @@ SETTINGS_TYPE = "RimMandrake.Miasma.RM_MiasmaSettings"
 DEFAULTS = {"biomeRarityFactor": 1.0, "wardenSuccessionEnabled": True, "selfTameChancePerCheck": 0.12,
             "plantPredationEnabled": True,
             "strandedDeformationEnabled": True, "strandedDeformationChance": 0.25,
-            "ambushFrogHunts": True, "flotsamEnabled": True, "flotsamAmount": 1.0, "youngCallEnabled": True,
+            "ambushFrogHunts": True, "lastvineRearingEnabled": True,
+            "flotsamEnabled": True, "flotsamAmount": 1.0, "youngCallEnabled": True,
             "attarEnabled": True, "decayCellsEnabled": True, "decayCellPowerMultiplier": 1.0,
             "rottingBedCorpsesEnabled": True, "rottingBedRotDays": 3.0,
             "mothersPriceEnabled": True, "youngPriceOffset": 1500.0}
@@ -273,7 +274,9 @@ def static_checks():
 def _build_suite():
     from modcheck import Suite, ExpectationFailed, RowDone
     suite = Suite("Miasma")
-    suite.toggles = ["decayCellsEnabled", "youngCallEnabled", "attarEnabled", "plantPredationEnabled", "strandedDeformationEnabled", "wardenSuccessionEnabled", "mothersPriceEnabled"]
+    suite.toggles = ["decayCellsEnabled", "youngCallEnabled", "attarEnabled", "plantPredationEnabled",
+                     "strandedDeformationEnabled", "wardenSuccessionEnabled", "mothersPriceEnabled",
+                     "flotsamEnabled", "rottingBedCorpsesEnabled", "lastvineRearingEnabled"]
 
     def _proof(t, method):
         r = t.bridge_call("jawa/static_call", type="RimMandrake.Miasma.RM_MiasmaProof", method=method, args="current")
