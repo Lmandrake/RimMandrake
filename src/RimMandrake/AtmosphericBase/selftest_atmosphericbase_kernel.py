@@ -15,9 +15,20 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
-from winbuild import run_interop_captured  # noqa: E402  (WSL lost-launch retry)
+from winbuild import dotnet_exe, run_interop_captured  # noqa: E402  (WSL dotnet discovery + lost-launch retry)
 CSPROJ = os.path.join(HERE, "Source", "SelfTest", "RimMandrakeAtmosphericBase.SelfTest.csproj")
-DOTNET = ("/mnt/c/Users/Mandrake/.dotnet/dotnet.exe", "/mnt/c/Program Files/dotnet/dotnet.exe")
+UNMEASURED_PHRASE = "UNMEASURED, not a pass or a fail"
+
+
+def _find_dotnet():
+    """Find dotnet.exe via winbuild (honours WINBUILD_DOTNET, any /mnt/c/Users/*/.dotnet, Program Files, PATH).
+    An explicit broken WINBUILD_DOTNET still fails loudly; absent dotnet.exe returns None."""
+    if os.environ.get("WINBUILD_DOTNET", "").strip():
+        return dotnet_exe()
+    try:
+        return dotnet_exe()
+    except SystemExit:
+        return None
 
 
 def main():
@@ -28,9 +39,9 @@ def main():
     if w.returncode != 0:
         sys.stderr.write(w.stderr)
         return 1
-    dotnet = next((c for c in DOTNET if os.path.exists(c)), None)
+    dotnet = _find_dotnet()
     if dotnet is None:
-        print("UNMEASURED: dotnet.exe not found; the C# kernel selftest needs the Windows-side .NET SDK")
+        print("%s: dotnet.exe not found; the C# kernel selftest needs the Windows-side .NET SDK" % UNMEASURED_PHRASE)
         return 2
     # selftest_winstage stages the project, this mod (the Phase 2 checks read the shipped
     # Defs/RM_AtmosphericSchemes.xml by walking up from the exe) and the campaign tier's signature folder
