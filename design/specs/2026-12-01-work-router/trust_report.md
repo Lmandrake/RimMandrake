@@ -1,6 +1,46 @@
 # Work router trust report
 
-The offline tests run the router, Workshop send lock, pickup checks and end reconciler. They supply their own clock, load, allowance, transport and outcome records. The live acceptance condition is a clean eight-ticket soak through both machines and both providers. The soak section gives the observed reading.
+The ticket remains open. The offline tests run the router, Workshop send lock, pickup checks and end reconciler. They supply their own clock, load, allowance, transport and outcome records. The live acceptance condition is a clean eight-ticket soak through both machines and both providers. The soak section gives the observed reading.
+
+## Round 2 regressions
+
+| Fault | Red before the fix | Green after the fix |
+| --- | --- | --- |
+| Wrong disk named for SteveDesktop | `whole_job_disk_floor_reads_each_hosts_pool` reproduced `SteveDesktop: disk floor: 11.8 GB free on /` in fake placement. | Each fake machine's own disk and floor decide admission. The refusal identifies the clone pool path and configuration source. Swapping which pool has room swaps which pinned route passes. `b9c74f605f` |
+| Hashes on the fleet page | `routed_unit_and_fleet_folder_have_the_ticket_title` saw no ticket description in the submitted unit options. | Both provider units carry the same single-line ticket ID and title as the lane folder's `item.txt`. The unit reader still finds the job folder through `ExecStart`. `9bb09b0c94` |
+| A filing had not reached main | `an_unpublished_filing_cannot_queue_a_whole_job` received `codex_live` with `awaiting launch receipt: no open ledger item`. | A local-only filing returns `refused` with “No job started”, the publication step, and a retry instruction, before transport. After the filing reaches main, even a stale local origin ref can refresh and send. `a960715b20` |
+
+Each check also failed when the corresponding fault was planted again in memory. The guarded whole-job suite still runs the original state sweep against the real router and lane code.
+
+The disk landing ran the selected dependency suite and whole-tree checks. It reported 110 green pipeline checks and four same-on-origin reds (MEASURED by the door). The naming and unpublished-send landings used direct scoped suites in place of a second broad pipeline run. Their normal whole-tree door stayed enabled. The two router boundary pages have 22 and 19 covered promises, respectively (MEASURED).
+
+The disk number was local to SteveDesktop. At 23:41 PST `df -B1` measured 994,571,464,704 bytes free on SteveDesktop's `/dev/sdd` at `/` and 11,930,136,576 on `/dev/sde` at `/home/mandrake/rm`. Archmagi's `/` and `~/rm` were on the same `/dev/sdd` filesystem with 457,321,504,768 bytes free (MEASURED). The old message printed `/` unconditionally, although the pool probe already ran on the selected host and measured the filesystem holding its pool. SteveDesktop keeps its configured 12 GB floor there. Four large clones filled its work disk on November 30, so changing the admission drive to `/` would leave the job disk unprotected.
+
+The independent disk read found two further pool faults. A clone named in item state through the old symlink path could look unused, and a malformed `RM_POOL_FLOOR_GB` escaped the named floor refusal. The reader added failing cases and repaired both in `37163ee86b`. The pool-floor suite passes with a real symlink in the temporary clone and with the bad override.
+
+The independent naming read found a gap while the live job was checking its outcome. The launcher folder was present, but work-in-hand looked only for the provider runner's folder, which is made after that check. The new case failed before the fix. `6c028208ca` reads the active unit and its matching launcher packet during that interval. The whole-job suite and the existing Codex-order regression passed. The reader used scoped checks at this landing while the shared broad check slot remained occupied.
+
+The naming read's aggregate receipt also expected a change to `codex_lane.py` for a Codex-order finding. The cited stopped-at-the-void-limit case already passes on the naming commit. The fall-through to the ordered wait was present at `0513dd6254`. The receipt therefore still says it could not certify that second file. No code or flag was manufactured to satisfy it.
+
+The independent unpublished-send read found that a fresh Gemini room result could open the Claude load gate in the shadow plan. A failing fixture put the SteveDesktop Claude gate above its line and Gemini below it. `c83d46753079` keeps the two readings separate. The guarded work-router suite passes with the Gemini route open and the Claude route held.
+
+## Round 2: December 1, 22:00–23:00 PST load series
+
+Archmagi's Augur sample stream retained 60 records in that hour (MEASURED). One record had an unread CPU sample. The 59 paired records span 22:00:50 to 22:59:44 PST, with a largest gap of 97 seconds (MEASURED). The router uses the larger of the 1- and 5-minute load averages. All usable records read 14 cores (MEASURED).
+
+| Group | Samples (MEASURED) | Larger load average, min / median / max (MEASURED) | WSL CPU busy, min / median / max (MEASURED) |
+| --- | ---: | --- | --- |
+| All usable | 59 | 5.01 / 12.93 / 20.83 | 1.5% / 41.2% / 92.8% |
+| At or over the router's line | 16 | 14.05 / 16.24 / 20.83 | 16.6% / 50.1% / 92.8% |
+| Below the line | 43 | 5.01 / 12.09 / 13.98 | 1.5% / 39.8% / 83.5% |
+
+Seven above-line samples had CPU busy at or below 35% (MEASURED). The historical stream has no host I/O-wait, blocked-task, or paired Windows CPU series. Augur folds the Linux `iowait` ticks into idle. The difference between the load reading and busy cores cannot be assigned to disk. The load window and the CPU sample span different intervals. The CPU and disk contributions to the historical high load are UNMEASURED.
+
+Keep the launch line at one per core, or 14 on Archmagi (MEASURED configuration and core count). The brake protects concurrent builds and checks from an overloaded host. Archmagi had false reds and memory failures at load 37–50 on 14 cores on November 29, as recorded in the [whole-job boundary](../2026-12-01-whole-job-routing/boundary.md). A CPU-only rule would admit starts during some above-line readings. The retained hour provides no evidence that disk or memory had spare capacity in those samples. Separate CPU and I/O readings would help explain a wait. Replacing the brake needs paired readings and observed job outcomes during sustained high demand so both kinds of saturation stay covered.
+
+The source is `/mnt/d/ClaudeWork/augur/samples/snap-2026-12-01.jsonl` on Archmagi. The timestamp interval is left-inclusive and right-exclusive. The table counts samples, since the intervals varied and an unread sample could not be classified. The Ops Watch disk series held six records for the same hour (MEASURED). Its fields cover free space, disk events, load and pool state. It also lacks an I/O-wait reading.
+
+The follow-up read `/proc/stat`, `/proc/loadavg` and `/proc/pressure/io` on Archmagi every five seconds from 23:49:15 to 23:54:15 PST. Of 60 intervals, 38 ended at or over the brake (MEASURED). In those 38 intervals CPU busy ranged from 20.7% to 99.5%, median 70.8%. CPU time recorded as I/O wait ranged from 0.14% to 14.76%, median 1.40%. Some-task I/O pressure ranged from 0.17% to 23.65% of elapsed time, median 3.18%. The endpoint blocked-task count ranged from 0 to 19 (all MEASURED). I/O stalls and high CPU use both occur with above-line readings. CPU ticks, I/O pressure and endpoint process counts have different denominators. The sample does not identify the device or attribute the old refusals to I/O. The readings are in `/home/mandrake/rm/runs/conductor_jobs/2219e8a647ac45c7aeedece1af40bf84/archmagi_cpu_io.jsonl` on SteveDesktop.
 
 ## December 1 evening
 
@@ -36,6 +76,7 @@ Each row is exercised by the same-named test in `src/RimMandrake/rimflow/selftes
 | `routes_use_recorded_evidence_and_weighted_spend` | The recorded destination survives, and reported spend uses weighted tokens. |
 | `commands_only_read_and_render` | The three screen commands read the supplied snapshot and make no claim or launch. A missing record source stays visible. |
 | `shadow_names_the_gemini_whole_job_destination` | An ordered offline build names Archmagi or the ready Work Desktop. Full or signed-out destinations give their reasons. |
+| `gemini_room_does_not_reopen_steve_claude_route` | A Gemini room reading leaves the SteveDesktop Claude load gate as measured for Claude. |
 | `whole_job_screen_shows_queue_start_and_end_evidence` | The screen gives provider, machine, state, measured time and the cause of the wait. |
 | `dec1_replay_shows_four_wrong_provider_starts` | Four SteveDesktop starts (MEASURED from the tracked fixtures) retain both provider fields and today's starter parks them. |
 | `replay_counts_reset_room_only_with_evidence` | A reading is available for a measured reset with eligible work. The actual historical reset total is UNMEASURED. |
@@ -101,6 +142,61 @@ The multi-provider projection from the same offer reader added eight checked tic
 
 The live `work_router.py page` on Archmagi at 23:30 PST showed the returned SteveDesktop job and its result path. It also showed Gemini waiting with Archmagi at 18.1 on 14 cores (MEASURED), no SteveDesktop sign-in, and no Work Desktop whole-job notice. An unordered picture ticket can still need a provider decision. The sign-in reading alone gives no evidence that its requested image tool is available.
 
+### Round 2 offer census
+
+At 23:44 PST, Archmagi's offer reader gave 59 ordinary offers and 73 with provider orders included (MEASURED). There were 22 with outcome checks, including the 14 above (MEASURED). The coordinator and fleet agreed that the control migration was running on Archmagi. The restart ticket's previous attempt had returned, and the scratch-dirt ticket was still recorded as landing. Ten ordinary checked offers hit a pause (MEASURED). The Nov 19 leftovers belonged to the existing study. The added checked tickets were:
+
+| Ticket | What blocked the soak |
+| --- | --- |
+| `RIMMANDRAKE_BUILD_GEMINI_WORKER_ON_WORK_DESKTOP_MARKED_TICKETS` | Item switch `ct_000452`. This is the Work Desktop's build. Its status says its check already held. |
+| `RIMMANDRAKE_HUNT_OLD_RULING_CONTRADICTIONS_IN_CODEX_FOR_HIS_CARD` | Item switch `ct_000420`, for the owner-directed Codex job. The ledger shows doing. |
+| `RIMMANDRAKE_PROVE_NINE_OFFERED_TICKETS_BELONG_TO_HELD_MODS_BEFORE_PARKING` | The filing assigns it to the Work Desktop. |
+| `RIMMANDRAKE_READ_FIX_4BE60860A3_WITH_FRESH_EYES` | Code review pause until the account reset at noon PST on December 2. |
+| `RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX` | Assigned to the Work Desktop and covered by its file block. Its separate branch landing also had a live job. |
+| `RIMMANDRAKE_RUN_GEMINI_REVIEWER_ON_ARCHMAGI_BY_TIMER_NOT_BY_HAND` | Item switch `ct_000419`. The Work Desktop returned it because the work calls for a systemd unit. |
+| `RIMMANDRAKE_RUN_GEMINI_WORKER_SLOTS_SIDE_BY_SIDE_ONE_TICKET_AT_A_TIME_TODAY` | The filing assigns it to the Work Desktop. |
+| `RIMMANDRAKE_WIDEN_GEMINI_WORKER_TO_WHOLE_JOBS_AND_UNMARKED_CHECKED_TICKETS` | Work Desktop assignment. This is the worker-side dependency for route receipts. |
+
+The Conductor can review item switches `ct_000419`, `ct_000420` and `ct_000452`, reassign Work Desktop tickets after their claims return, and release the review pause at the ordered reset. The Conductor or owner can lift the game-work pause under its own authority. A pause lift would still leave the two bridge tickets outside this offline router and the active migration in its job's custody. A confirmed return or claim repair can clear an old landing claim. The already-passing restart check and the Nov 19 study remain outside the builder soak because neither supplies a remaining builder act. No switch, pause or active claim was overridden for this run.
+
+The first offer after midnight also listed `RELAPSE_DISK_FIX_DIED_TWICE`. Its open criterion is for the Conductor to pick an alarm limit as a mindful act, so it cannot supply a soak job. SteveDesktop had a second measured disk-floor hold after midnight. The clone disk had 9,911,246,848 bytes free at 00:10 PST and the configured floor is 12 GB. The Antigravity CLI and sign-in marker were both absent on SteveDesktop. No sign-in was attempted.
+
+The 00:20 PST recheck gave 76 offers with provider orders included (MEASURED). `RIMMANDRAKE_BLOCK_HELD_MOD_BUILDS_NAMED_ONLY_IN_TITLE` was already sent. `RIMMANDRAKE_PASS_ART_PAST_GAME_PAUSE_ROUTER_REFUSED_HIS_WORD` and `RIMMANDRAKE_RUN_SLENDER_PROOF_TONIGHT_REDS_FOUND_BEFORE_MORNING` were already queued. None was free for a second send. The Work Desktop close-repair ticket had left the offer after its separate landing, while the whole-job worker ticket was still open.
+
+### Round 2 live queue, name and end proof
+
+At 00:10 PST on December 2, the router accepted `OPS_RESTART_UNSTICK_BENCH_YCVY_ZEXY` on the Archmagi Gemini rail and said it was queued. The load reading was 14.8 on 14 cores and no unit existed in the send receipt (MEASURED). The next applied Workshop tick started `rm-gemini-job-9cddfb385f194cf29823d2dbba30c86d` at 00:13:57 PST without a second send.
+
+The live Augur unit reader found the ticket ID and title, “Restart request of BENCH unmatched 3940 s…”. The fleet-page renderer showed the name from that live reading. The unit `Description` and the lane `item.txt` contained the same full line. The scheduled refresh missed the short-lived unit.
+
+At 00:25:58 PST, the scheduled Archmagi `/mnt/d/ClaudeWork/augur/dashboard/FLEET_NOW.md` showed `RIMMANDRAKE_PASS_ART_PAST_GAME_PAUSE_ROUTER_REFUSED_HIS_WORD` with the title beginning “The game work pause refuses art tickets.” It was the real SteveDesktop Codex unit `rm-codex-job-4395017131404231aa56ed4bdcab48bf.service`. The SteveDesktop unit `Description` and the `item.txt` path extracted from its `ExecStart` agreed on the full title (MEASURED). This was an existing Conductor route outside the soak. The two captures are in `/home/mandrake/rm/runs/conductor_jobs/2219e8a647ac45c7aeedece1af40bf84/fleet_title_evidence.txt` on SteveDesktop.
+
+At 00:14:20 PST the unit returned `the outcome check already holds` and the service confirmed `settled: true`. The Archmagi Conductor log has one end line for its exact unit ID (MEASURED), with the job's terminal result path. The router handled the same real ticket on SteveDesktop in round 1 and Archmagi in round 2. Both were check-only returns. There were zero provider calls in these live checks and the eight distinct end-to-end tickets remain unproven.
+
+### Round 2 late soak admission
+
+`RIMMANDRAKE_FIX_CARD_CAPTURE_FIXTURE_ON_STEVEDESKTOP` became a free checked offer after the previous census. Its exact fixture failed on SteveDesktop because it tried to open ArchSmall before the fake bridge. The router took custody of `src/RimMandrake/rimflow/selftest_report_cards.py` in `6fe207937b` and queued the Codex job with no host preference. Archmagi was at 14.2 on 14 cores. SteveDesktop's refusal named 8.63 GB free on the filesystem for `/home/mandrake/rm/runs/clones` against its 12 GB floor (MEASURED at send). This exercised the corrected disk message on a live send. `RIMMANDRAKE_RUN_SCRATCH_REAPER_ON_STEVEDESKTOP_BY_TIMER_DISK_FILLED`, filed at the same time, carried no outcome check and calls for live timer installation.
+
+The 00:43 automatic retry kept the claim. Archmagi was at 18.0 on 14 cores and SteveDesktop had 8.59 GB on its work disk (MEASURED). The applied tick at 00:53 emitted a generic `-codex-lane blind` row without the exception text in its published reading. The original claim survived. A later dry tick read the lane, and the next applied tick placed the original request on SteveDesktop at load 6.1 on 18 cores (MEASURED). Systemd started `rm-codex-job-15952a7f573c4a88bc33ff981dba33a6` at 01:04:18 PST. No second send or hand release was needed to start it. The cause of the single blind tick is UNMEASURED.
+
+`blind_lane_reading_names_the_cause_and_keeps_claims` recreated the failed tick offline. The red decision carried a generic sentence in the field the published page reads, while the exception was only in a separate field. `3da018c1f6ba` puts the exception in the published decision and keeps queued and sent claims in their existing custody. The check passed with the fix, failed again with the generic sentence planted, and passed with the fix restored.
+
+That fix's independent read also exercised a failed Codex-ordered attempt. The normal start check already protected the provider order. The Workshop's own plan skipped the failed record before it could show the ordered wait. `a69a708775` retained the ticket and its failure explanation in the Codex lane. The reader verified that no provider job launches for this stopped path.
+
+The SteveDesktop Codex run published the Cards fixture repair at `ade5abca80`. The second-game name now comes from the fixture's host. The test still requires one bridge connection to instance `b` and verifies the capture's build, tick and bytes. The full fixture passed with both `RM_HOST=stevedesktop` and `RM_HOST=archmagi` after publication. `rm-list-effect.service` closed the Cards ticket through its existing outcome check in `63b7017b9f`.
+
+The runner returned a successful `/home/mandrake/rm/runs/conductor_jobs/15952a7f573c4a88bc33ff981dba33a6/done.json` on SteveDesktop. The Archmagi Conductor log had one notice for the unit, at 01:23:54 PST, and the router published the file-block return in `1844bdd87b` (MEASURED). The worker's SSH acknowledgment timed out after its 60-second read guard while settlement was publishing. The job's local end receipt remained readable. By 01:33:38 PST the coordinator had recorded `whole_returned`, outcome `done`, for the same unit. The file block and attempt claim returned without a hand. This is one model-backed soak ticket (MEASURED). The Archmagi rail has a check-only return. The acceptance soak still needs seven distinct completed provider jobs, including provider execution on Archmagi and a Gemini job.
+
+The Cards receipt exposed another bad host label. It cited the outcome-check evidence `/mnt/d/ClaudeWork/rimmandrake/dispatcher/list_effect/evidence/RIMMANDRAKE_FIX_CARD_CAPTURE_FIXTURE_ON_STEVEDESKTOP-1796203074.txt`. A read found the file on Archmagi and found it absent on SteveDesktop. The old receipt labeled it SteveDesktop because the worker cited it there. `outside_citations_name_a_confirmed_machine` went red with that attribution. In `3b5a0c94a5`, worker-side evidence names a host only after a path read. The coordinator can confirm an Archmagi-only path when it settles. An unconfirmed citation keeps the machine that cited it and leaves the file's host unknown. The regression passed, and the mutation restoring the old label failed. The updated reader replayed the actual receipt on SteveDesktop and left the file's host unknown. Archmagi's filesystem confirmed it independently. `whole_jobs.py` already carried its fresh-read flag from `6c028208ca`.
+
+The end-path audit then found that the citation check reused the Conductor log's path variable. A red check reproduced a missing notice in the Conductor log and an append to an evidence file. `92afb99eca` keeps the two paths separate. The extended test checks one notice on two settlement calls, unchanged closure evidence and no file created for an unresolved citation. It passed in the guarded 22-test suite and failed when the variable was reused again. The Cards notice still appeared exactly once in the live Conductor log at the 01:42 PST recheck.
+
+At 00:55 PST the offer read showed 91 tickets with provider orders included, of which 28 had checks (MEASURED). After `845162e429` allowed recorded art to pass the game pause, the six facing tickets passed that gate. Their checks are `list_shape.py holds` and do not decide whether the chosen art may be replaced. The recorded group card calls for new pictures for the owner's pick and names the kept pictures. The offer also exposed three ongoing art parents. `CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO` requires separate drawing, art install and definition wiring across the listed creatures. `EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN` depends on already installed facing sets. `FACING_CAPPED_REDRAW_STUBBORN_NORTHS` includes kept images and owner picks. These parent checks did not supply eight isolated offline jobs with established custody and permission to land. The two world bridge tickets still hit the game pause.
+
+The 01:41 PST census returned 77 ordinary offers (17 with checks) and 90 including provider orders (27 with checks), all MEASURED. `OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL` had already returned. Its existing offline check printed `HOLDS t_a_killed_units_clone_is_freed`. `RIMMANDRAKE_RUN_SLENDER_PROOF_TONIGHT_REDS_FOUND_BEFORE_MORNING` still belonged to SteveDesktop unit `rm-codex-job-e6568ecebcb2469cb4c348fb864e7cc0` (MEASURED).
+
+`RIMMANDRAKE_SKIP_FLAGGED_FILES_IN_SYNCHRONOUS_FRESH_READS` was newly filed, ordered to Codex and free of claims. Its exact filed check failed on Archmagi with `Fresh read complete: unexpected reader start`. The router took its three declared files in `8ce418ccf0` and accepted the request at 01:43 PST, pinned to Archmagi to exercise the second machine. The interactive send queued it with `Codex CLI or Dispatch door is missing`. That SSH shell lacked `~/.local/bin`. The scheduled Workshop service includes it, where both Codex and the Dispatch door were readable (MEASURED). The pending claim stayed in the queue for the scheduled tick.
+
 ## What a hand still did
 
 - The Conductor reads the result. This is his intended job at the end.
@@ -109,10 +205,15 @@ The live `work_router.py page` on Archmagi at 23:30 PST showed the returned Stev
 - SteveDesktop needs the Antigravity CLI installed on its user PATH and its operator to complete Antigravity CLI sign-in in that WSL user session so the sign-in marker exists.
 - This run returned its own pre-existing hands-off block with the report. Its legacy launch preceded the router's automatic file custody.
 
+### Round 2 custody and worker evidence
+
+- The migration was still running as `rm-gemini-job-2069b97c67f14a579f04f78d010e88f0` on Archmagi. `control.py` and `control_settings.py` are in its hands-off block. The router needs a control-store item switch with an attempt token and acquire-act ID. Acquire in one transaction if the item has no effective stop and no other route owner. Repeat acquisition by the same token returns the same record. All starters observe it. Exempt only the same admitted attempt, item, provider and host in the coordinator and remote pickup checks. An independent operator or owner stop still blocks that attempt. Release with a scope, attempt and acquire-act comparison on confirmed settlement, including normal return, void, error and kill. A lost receipt retains custody, and an old release cannot remove a successor's row. The exact contract is on the ledger ticket.
+- Archmagi could read the Work Desktop's marked-ticket `STATUS.md`, with a 23:00 PST last pass. Its tracked worker subtree and production room read had no `whole_job_room.json` or whole-job `receipt.json`. This leaves readiness, pickup and end UNMEASURED for whole jobs there. The worker-side ticket is `RIMMANDRAKE_WIDEN_GEMINI_WORKER_TO_WHOLE_JOBS_AND_UNMARKED_CHECKED_TICKETS`. One real protocol 1 job with the worker's matching running and terminal receipts, the end line and `DONE.md` would exercise that path.
+
 ## What is not proven
 
-- The offline tests do not measure real systemd stop delivery, SSH disconnect timing, filesystem failure, the actual worker's Git receipts or Gemini usage. A two-host run with measured service end records and an observed reconnect would decide those points.
-- The code review pause is in effect. No additional model did a blind read of this change.
+- Live systemd stop delivery, filesystem failure, Work Desktop Git receipts and Gemini usage remain UNMEASURED. The Cards receipt recovery covers the observed SSH acknowledgment timeout. A deliberate live stop or link failure has yet to be exercised.
+- The code review pause was in effect in round 1. That round had no blind reader. Round 2 used independent Codex reads of the published fixes under the existing route that spends no Claude allowance.
 - A showing outside the repository has to be cited in the result for the router to locate it. Undeclared output is UNMEASURED. A failed transfer or a conflicting destination is on the receipt.
 - A transfer that times out stays pending for the applied tick. The offline recovery test saves state between the timeout and resumed transfer and shows that file custody and the item claim have already returned.
 - The result reader recovered three ember image paths (MEASURED) from the old SteveDesktop result. The published `fetch_showing` ran from Archmagi, read one of them from SteveDesktop over SSH into a temporary directory, and matched all 54,176 bytes (MEASURED by file length and SHA-256) against the existing Archmagi copy. That is live transport evidence for a historical showing.

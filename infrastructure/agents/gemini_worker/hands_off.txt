@@ -30,13 +30,6 @@ src/RimMandrake/rimflow/dispatcher.py
 design/specs/2026-11-29-one-control-store/*
 # The owner's crystallize run from the Work Desktop holds CLAUDE.md, the lessons and the skills tonight.
 
-# Codex on SteveDesktop for RIMMANDRAKE_HARDEN_WORK_ROUTER_UNTIL_TRUSTED_FIRST_PRIORITY.
-src/RimMandrake/Utils/scratch_clone.py
-src/RimMandrake/rimflow/codex_lane.py
-src/RimMandrake/rimflow/whole_jobs.py
-src/RimMandrake/rimflow/work_router.py
-src/RimMandrake/rimflow/selftest_whole_jobs.py
-src/RimMandrake/rimflow/selftest_work_router.py
 # Work Router job RIMMANDRAKE_SKIP_FLAGGED_FILES_IN_SYNCHRONOUS_FRESH_READS
 src/RimMandrake/rimflow/fresh_reader.py
 src/RimMandrake/rimflow/selftest_fresh_read_beside.py
