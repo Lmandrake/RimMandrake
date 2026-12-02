@@ -1072,6 +1072,11 @@ def t_work_router_starters_refuse_gemini_marked_tickets():
     assert SC.check(world.items, it, NOW, starter="gemini") is None
 
 
+def t_control_replica_reads_holds_and_advancing_and_fails_closed():
+    import selftest_gemini_worker_hold_read as HR
+    HR.t_control_replica_reads_holds_and_advancing_and_fails_closed()
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -1101,6 +1106,7 @@ def main():
         t_unreadable_owner_holds_stop_pickup,
         t_hang_guard_ends_the_session_process_group,
         t_work_router_starters_refuse_gemini_marked_tickets,
+        t_control_replica_reads_holds_and_advancing_and_fails_closed,
     )
     bad = 0
     for fn in tests:

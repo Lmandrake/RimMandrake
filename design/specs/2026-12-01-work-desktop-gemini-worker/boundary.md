@@ -75,6 +75,7 @@ Offline simulation: yes.
   and the pass reports the cause. The room command also reports no room.
 - **hang_guard_ends_the_session_process_group.** The hang guard ends the model process and its children in the
   job's process group before the checkout can take more work.
+- **control_replica_reads_holds_and_advancing_and_fails_closed.** On a machine without Archmagi's live `control.db`, the worker restores a fresh control replica outside the checkout from `infrastructure/state/control/acts.jsonl` via `control_settings.restore` keyed to the synced commit SHA, reads both `owner_holds.mods` and `mod_pipeline.advancing`, refuses one-mod game work whose mod is not on `mod_pipeline.advancing`, and fails closed (takes nothing and writes one line in `STATUS.md`) on a failed sync, failed restore, or unreadable replica.
 
 ## LIFE CYCLES
 
