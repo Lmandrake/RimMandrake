@@ -1717,3 +1717,14 @@ Outcome: CLEAN
 - fix_branch: `outside-review/ignition-premortem-fixes` @ `1dfa6dfd8af237db366feb73452ef1503ddc955f` (3 small test-first fixes: `walk_stage.json` `save_as`, `maturation.py::round_scope` `UNMEASURED` first-version bug, `build_match.py::list_repo_mods` composed Biomes `also` resolution + `selftest_ignition_premortem_fixes.py` 0/3 red -> 3/3 green)
 - top_5_stops: missing `version/preflight.json` + absent from advancing; composed `MovingDunes` vs `mandrake_rm_biomes` in `small_list.json`/`test_table.json`/`build_match`; `UNTESTED` judge_beside families + 0-offline-bar `planted_results.jsonl` gate + missing `judge_look_scenes.json`; `Ignition` omitted from `modledger.json` `pilot_mods` (37.5M cap vs 250M + road-back disabled); `walk_stage.json` missing `rebuild.save_as` & missing compose/GimmeSomeSlack deploy args
 - machine: MT-515497 (Work Desktop, Slot 1)
+
+
+## RIMMANDRAKE_READ_TODAYS_UNREAD_PIPELINE_LANDINGS_ON_WORK_DESKTOP   2026-12-02 12:10 PST
+- result: PUBLISHED_READS_AND_FIX_BRANCHES
+- index: `infrastructure/agents/outside_review/reads_2026-12-02/00_reads.md` (`124` unique commits indexed across Shards A–D, `5fe660b3ea` first, then control-store landings, then rest newest first; `10` own/already-clean commits skipped)
+- records: `177` unflagged pipeline files newly marked CLEAN in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl` (`0` refused; `10` skipped because bytes moved on `origin/main` after read)
+- fix_branches:
+  - `outside-review/door-and-store-read-fixes` @ `d6006fda11f5bbd27e0c49475d29810437a822fb` (`work_desktop_door.sh` 5 bugs + `selftest_work_desktop_door.py` 19/19 PASS; `pipeline_control.py::do_show` live-broken `./pipe show`; `install_wt_seat_profiles.py` & `seat_restart.py` unreadable-store crashes)
+  - `outside-review/dirty-scan-utils-oldest` @ `d293dde8f0` (Standing Rule (a) bonus: `gravship_layout.py`, `check_declarations.py`, `check_doc_links.py`, `check_sprite.py` fixed test-first + 8 CLEAN files)
+- hands_off_findings: `control_settings.py::restore()` silent-zero-holds + missing `queue` replay documented without editing
+- machine: MT-515497 (Work Desktop, Slots 2/3/4/5)
