@@ -12,6 +12,8 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 os.environ["TZ"] = "UTC"
+if hasattr(time, "tzset"):
+    time.tzset()
 import dispatcher as D  # noqa: E402
 import role_launch as RL  # noqa: E402
 import selftest_dispatcher as SD  # noqa: E402
