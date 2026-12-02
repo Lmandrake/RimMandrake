@@ -3,7 +3,7 @@
 work a whole item in Gemini, "as self-reliant as we dare"). Usage: run_gemini_job.py <job folder>.
 
 The job folder holds prompt.md (may use {clone} and {job}) and item.txt (the ledger item). It may hold model.txt (a
-gemini- model name; default: gemini_lane.DEFAULT_MODEL). It receives clone.txt, round_<n>.answer.md, round_<n>.err.log,
+gemini- or claude- model name listed by 'agy models'; default: gemini_lane.DEFAULT_MODEL). It receives clone.txt, round_<n>.answer.md, round_<n>.err.log,
 rounds.jsonl, done.json and a patch.diff when there are worktree changes. The job itself writes progress.md, state.md and DONE.md.
 
 A round is one fresh agy session (no --continue: a fresh session cannot pick up another conversation of this machine).
@@ -46,7 +46,8 @@ def run(job):
     modelf = os.path.join(job, "model.txt")
     model = read(modelf).strip() if os.path.exists(modelf) else GL.DEFAULT_MODEL
     if not GL.usable_model(model):
-        raise ValueError("run_gemini_job: model.txt names %r; name a gemini- model, for example %s" % (model, GL.DEFAULT_MODEL))
+        raise ValueError("run_gemini_job: model.txt names %r; name a gemini- or claude- model listed by 'agy models', for example %s" % (model, GL.DEFAULT_MODEL))
+    pool = GL.pool_of(model)
     if not os.path.exists(AGY):
         raise ValueError("run_gemini_job: no agy at %s" % AGY)
     clonef = os.path.join(job, "clone.txt")
@@ -56,12 +57,12 @@ def run(job):
         if fixed:
             raise ValueError("run_gemini_job: cwd.txt names a missing directory")
         clone = CL.make_clone(iid, {}, fetch=True)
-    result = {"state": "runner failed", "model": model}
+    result = {"state": "runner failed", "model": model, "account": pool}
     try:
         with open(clonef, "w", encoding="utf-8") as f:
             f.write(clone + "\n")
         rnd, state = run_rounds(job, clone, model)
-        result = {"rounds": rnd, "state": state, "model": model, "ok": state.startswith("done")}
+        result = {"rounds": rnd, "state": state, "model": model, "account": pool, "ok": state.startswith("done")}
     finally:
         finish_job(job, clone, result, borrowed=fixed is not None)
     print("ENDED", state, clone)
@@ -112,6 +113,7 @@ def run_rounds(job, clone, model):
         after = count_lines(progress)
         with open(os.path.join(job, "rounds.jsonl"), "a", encoding="utf-8") as f:
             f.write(json.dumps({"round": rnd, "rc": rc, "seconds": round(time.time() - t0), "model": model,
+                                "account": GL.pool_of(model),
                                 "progress_lines_before": before, "progress_lines_after": after,
                                 "ended": time.strftime("%Y-%m-%d %H:%M:%S %Z")}) + "\n")
         if os.path.exists(done):

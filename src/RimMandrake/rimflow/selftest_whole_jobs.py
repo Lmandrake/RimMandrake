@@ -658,6 +658,75 @@ def t_blind_lane_reading_names_the_cause_and_keeps_claims():
     assert set(offered["items"]) == {"RIMMANDRAKE_OTHER_TICKET"} and claimed["state"] == "queued"
 
 
+def t_agy_claude_whole_job_takes_bridge_on_archmagi_only():
+    import gemini_lane as GL
+    import whole_jobs as WJ
+
+    with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
+            patch.object(LD, "switch_refuses", return_value=None):
+        item = {"title": "Bridge proof", "effect": "cmd:git diff --check",
+                "needs": "bridge", "provider": None, "verdict": "fails"}
+        launched = []
+
+        def local_launch(iid, job_dir):
+            launched.append((iid, json.loads(Path(job_dir, "job.json").read_text())))
+            return 0, "", "rm-gemini-job-bridge"
+
+        room_hosts = []
+
+        def room(host, provider):
+            room_hosts.append((host, provider))
+            return {"load": 2, "cores": 14}
+
+        fx = {"facts": lambda _: {"items": {ITEM: item}, "runs": {}},
+              "whole_room": room, "whole_records": lambda: ([], {}),
+              "codex_launch": local_launch, "codex_remote_launch": lambda *a: (_ for _ in ()).throw(AssertionError("bridge went remote"))}
+        cfg = {"machine_load_per_core": 1}
+
+        # Non-Archmagi host, gemini- model, and codex stay refused for bridge work.
+        LD._write(str(Path(directory, "state.json")), {"codex_lane": {"items": {}}})
+        for kwargs in (
+            dict(provider="codex"),
+            dict(provider="gemini", model="gemini-4-neon-high"),
+            dict(provider="gemini", model="claude-opus-5-5-high", host=WR.STEVE),
+            dict(provider="gemini", model="claude-opus-5-5-high", host=GL.WORK_DESKTOP),
+            dict(provider="gemini", model="claude-opus"),
+            dict(provider="gemini", model="gemini-pro-orchestrator"),
+        ):
+            reply = CL.send(ITEM, cfg=cfg, fx=fx, now=NOW, routed=True, **kwargs)
+            assert reply["decision"] == "refused", (kwargs, reply)
+        assert not launched
+
+        # Exhausted agy gemini pool does not block agy claude+gpt; exhausted agy claude+gpt does.
+        closed_claude = {
+            GL.POOL: {"source": "MEASURED", "week_pct_left": 70.0, "week_resets_at": WR.AP.iso(NOW + 36000), "stale": False},
+            GL.CLAUDE_POOL: {"source": "MEASURED", "week_pct_left": 0.0, "week_resets_at": WR.AP.iso(NOW + 36000), "stale": False},
+        }
+        reply = CL.send(ITEM, provider="gemini", model="claude-opus-5-5-high", cfg=cfg,
+                        fx=dict(fx, agy_pools=lambda _: closed_claude), now=NOW, routed=True)
+        assert reply["decision"] == "queued" and GL.CLAUDE_POOL in reply["why"] and not launched, reply
+
+        # Reset and verify open claude+gpt with exhausted gemini pool admits on Archmagi only.
+        LD._write(str(Path(directory, "state.json")), {"codex_lane": {"items": {}}})
+        open_claude = {
+            GL.POOL: {"source": "MEASURED", "week_pct_left": 0.0, "week_resets_at": WR.AP.iso(NOW + 36000), "stale": False},
+            GL.CLAUDE_POOL: {"source": "MEASURED", "week_pct_left": 96.0, "week_resets_at": WR.AP.iso(NOW + 36000), "stale": False},
+        }
+        reply = CL.send(ITEM, provider="gemini", model="claude-opus-5-5-high", cfg=cfg,
+                        fx=dict(fx, agy_pools=lambda _: open_claude), now=NOW, routed=True)
+        assert reply["decision"] == "queued" and reply["host"] == WR.ARCH, reply
+        assert len(launched) == 1 and room_hosts == [(WR.ARCH, "gemini")], (launched, room_hosts)
+        _, packet = launched[0]
+        assert packet["model"] == "claude-opus-5-5-high" and packet["account"] == GL.CLAUDE_POOL, packet
+
+        # Pickup authority on Archmagi re-admits the bridge packet with its claude- model.
+        with patch.object(WJ, "local_host", return_value=WR.ARCH), \
+                patch.object(CL, "hand_facts", return_value={"items": {ITEM: item}, "runs": {}}):
+            claim = dict(item=ITEM, provider="gemini", model="claude-opus-5-5-high",
+                         attempt=packet["attempt"], host=WR.ARCH)
+            assert WJ.pickup(claim) == {"why": None}, WJ.pickup(claim)
+
+
 def main():
     for test in (t_whole_send_uses_measured_room_and_ticket_order, t_whole_job_disk_floor_reads_each_hosts_pool,
                  t_an_uncertain_send_keeps_one_claim,
@@ -671,7 +740,8 @@ def main():
                  t_routed_start_regions_preserve_gates, t_a_satisfied_route_reaches_no_provider,
                  t_ended_route_retries_a_showing_after_transport_recovers, t_codex_deadline_is_a_hang_guard_result,
                  t_a_clone_error_returns_a_job_location, t_work_desktop_transport_keeps_its_cause,
-                 t_blind_lane_reading_names_the_cause_and_keeps_claims):
+                 t_blind_lane_reading_names_the_cause_and_keeps_claims,
+                 t_agy_claude_whole_job_takes_bridge_on_archmagi_only):
         test()
         print("PASS", test.__name__)
 

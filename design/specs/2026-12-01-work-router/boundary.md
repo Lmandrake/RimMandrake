@@ -10,8 +10,7 @@ account plan, the timed Claude and Codex meters, published lane readings, the ch
 ledger, and run records. Run the commands on Archmagi. The Workshop status supplies
 readiness, and the offer filter checks which of those tickets still belong in the
 queue. Shadow evaluates each offer independently against the same room. An explicit provider order comes from the ticket ledger. An unordered ticket can
-also carry a legacy Codex-only instruction in its title or prose. Gemini uses local Antigravity sign-in evidence and an Antigravity meter
-row when one exists. The fleet page uses Pacific time.
+also carry a legacy Codex-only instruction in its title or prose. Gemini uses local Antigravity sign-in evidence and reads both Antigravity quota pools (`agy` for Gemini models and `agy claude+gpt` for Claude/GPT models) when Augur's snapshot or meter rows exist. The fleet page uses Pacific time.
 
 ## Failures outside the slice
 
@@ -53,6 +52,7 @@ Workshop's ready rows, which apply the same rule. Tested by
 - **dec1_replay_shows_four_wrong_provider_starts.** The four starts on SteveDesktop retain their intended and actual providers. The shared start check now parks every one.
 - **replay_counts_reset_room_only_with_evidence.** A measured reset and eligible wait yields the points the plan allowed before reset. Missing evidence leaves the count UNMEASURED.
 - **dec1_evening_replay_keeps_source_evidence.** Preserve the observed evening send records and their gaps. Replay the measured pickup loads against the same machine brake used by the worker.
+- **agy_pools_stay_separate_in_router_room_and_runs.** The router projects and renders the `agy` (gemini) and `agy claude+gpt` pools separately from Augur's Antigravity snapshot, checks room on each model's own pool without conflating them, and books `claude-` runs on the `agy` lane to `agy claude+gpt`.
 
 
 ## Replay

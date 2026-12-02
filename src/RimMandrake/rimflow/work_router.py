@@ -287,20 +287,33 @@ def codex_reading(now):
     return reading, stale
 
 
-def antigravity_reading(now):
-    """Read fresh Gemini quota from Augur `fleet.antigravity`, mapped to `AP.reading()` shape."""
+def agy_readings(now, snapshot_path=None):
+    from gemini_lane import read_augur_pools
+
+    return read_augur_pools(now, snapshot_path=snapshot_path)
+
+
+def antigravity_reading(now, pool=None):
+    """Read fresh Antigravity quota for one pool (`agy` or `agy claude+gpt`) from Augur `fleet.antigravity`."""
+    from gemini_lane import AUGUR_POOL_MAP, POOL
+
+    target = pool or POOL
     rows = AS.read_antigravity(now=now)
     if not rows:
         return None
-    gemini_rows = [r for r in rows if r["pool"].lower().startswith("gemini")]
-    if not gemini_rows:
+    pool_rows = [r for r in rows if AUGUR_POOL_MAP.get(r["pool"].lower()) == target]
+    if not pool_rows:
         return None
-    # Pick the binding Gemini window (lowest left_pct; break ties in favor of Weekly).
-    row = min(gemini_rows, key=lambda r: (r["left_pct"], 0 if "week" in r["window"].lower() else 1))
+    # Pick the binding window (lowest left_pct; break ties in favor of Weekly).
+    row = min(pool_rows, key=lambda r: (r["left_pct"], 0 if "week" in r["window"].lower() else 1))
     reset = row.get("resets_at")
     age_min = round(max(0.0, (now - row["measured_at"]) / 60.0), 1) if number(row.get("measured_at")) else None
     passed = number(reset) and reset <= now
     left = None if passed else row["left_pct"]
+    short = next((r for r in pool_rows if r["window"].lower() in ("five hour", "5h")), None)
+    short_reset = short.get("resets_at") if short else None
+    short_closed = (short_reset if short and number(short.get("left_pct")) and short["left_pct"] <= 0
+                    and number(short_reset) and short_reset > now else None)
     return {
         "left": left, "ok": not passed,
         "state": "RESET PASSED" if passed else "MEASURED",
@@ -308,10 +321,15 @@ def antigravity_reading(now):
         "age_min": age_min, "last_left": None if passed else row["left_pct"],
         "why": "the recorded Antigravity window reset; awaiting a fresh meter" if passed else "",
         "source": "augur",
+        "session": {
+            "pct_left": short.get("left_pct") if short else None,
+            "resets_at": AP.iso(short_reset) if number(short_reset) else None,
+            "closed_until": short_closed,
+        },
     }
 
 
-def account_rows(policy, frame, raw, codex, stale, now, errors):
+def account_rows(policy, frame, raw, codex, stale, now, errors, agy=None):
     names = AP.claude_accounts(policy) if policy else AP.claude_accounts(AP.first_plan())
     meters = {name: AP.reading(raw.get(name) if raw is not None else None, now) for name in names}
     meters["codex"] = codex
@@ -339,19 +357,29 @@ def account_rows(policy, frame, raw, codex, stale, now, errors):
             row.update(line=rule.get("line"), step=rule.get("step"), line_note=rule.get("note"),
                        periods=allowance(policy, meters, entry, name, now))
         accounts[name] = row
-    aug_agy = antigravity_reading(now)
-    from gemini_lane import account as gemini_budget
+    from gemini_lane import CLAUDE_POOL, POOL, account as agy_budget
 
-    policy_row = gemini_budget()
-    if aug_agy is not None:
-        accounts["agy"] = dict(account_row("Gemini", aug_agy, False),
-                               budget_basis=policy_row["budget_basis"], hosts=policy_row["hosts"])
-    else:
-        gemini = raw.get("agy") if raw is not None else None
-        accounts["agy"] = dict(account_row("Gemini", AP.reading(gemini, now), gemini is not None and gemini.get("stale")),
-                               budget_basis=policy_row["budget_basis"], hosts=policy_row["hosts"])
-        if gemini is None:
-            accounts["agy"]["why"] = errors.get("Claude meter", "no Antigravity quota reading")
+    for pool_name, label in ((POOL, "Gemini"), (CLAUDE_POOL, "Claude")):
+        policy_row = agy_budget(pool_name)
+        source = (agy or {}).get(pool_name)
+        if source is None and agy is None:
+            aug_row = antigravity_reading(now, pool=pool_name)
+            if aug_row is not None:
+                row = dict(account_row(label, aug_row, False),
+                           budget_basis=policy_row["budget_basis"], hosts=policy_row["hosts"])
+                row["session"] = aug_row["session"]
+                accounts[pool_name] = row
+                continue
+        if source is None and raw is not None:
+            source = raw.get(pool_name)
+        row = dict(account_row(label, AP.reading(source, now), source is not None and source.get("stale", False)),
+                   budget_basis=policy_row["budget_basis"], hosts=policy_row["hosts"])
+        row["session"] = {key: source.get(f"session_{key}") if source is not None else None
+                          for key in ("pct_left", "resets_at")}
+        row["session"]["closed_until"] = AP.closed_short_window(source, now)
+        if source is None:
+            row["why"] = errors.get("Antigravity meter") or errors.get("Claude meter", "no Antigravity quota reading")
+        accounts[pool_name] = row
     return accounts
 
 
@@ -557,15 +585,34 @@ def plan(snapshot):
             elif codex_only:
                 why = f"ordered to Codex; wait for {block}"
             else:
+                from gemini_lane import POOL, is_claude_model, pool_of, usable_model
+
+                needs = offer.get("needs") or "offline"
+                offer_model = offer.get("model")
+                agy_claude = is_claude_model(offer_model) and usable_model(offer_model)
+                agy_pool = pool_of(offer_model) if agy_claude else POOL
+                agy_pool_row = accounts.get(agy_pool) or {}
+                pool_closed = None
+                if (agy_pool_row.get("state") == "MEASURED" and not agy_pool_row.get("stale")
+                        and number(agy_pool_row.get("left")) and agy_pool_row["left"] <= 0):
+                    pool_closed = f"{agy_pool} has 0% weekly allowance left"
+                elif (closed := (agy_pool_row.get("session") or {}).get("closed_until")) is not None:
+                    pool_closed = AP.short_window_reason(agy_pool, closed)
+                agy_eligible = (ordered == "gemini" or (ordered is None and offer.get("read_only"))) and (
+                    offline or (needs == "bridge" and agy_claude))
                 gemini_waits = []
                 for name, host in machines.items():
-                    if not (offline and (ordered == "gemini" or (ordered is None and offer.get("read_only")))):
+                    if not agy_eligible:
                         break
-                    reason = offer.get("host_no", {}).get(name) or host.get("gemini_why")
+                    if needs == "bridge" and name != ARCH:
+                        gemini_waits.append(f"{name}: bridge work on an agy claude- model runs on Archmagi only")
+                        continue
+                    reason = pool_closed or offer.get("host_no", {}).get(name) or host.get("gemini_why")
                     if not reason and host.get("gemini_load_open", host.get("load_open")) is not True:
                         reason = host.get("load_why") or "whole-job machine room is unreadable"
                     if not reason and host.get("gemini_account"):
-                        route.update(machine=name, provider="Gemini", account=host["gemini_account"])
+                        route.update(machine=name, provider="Gemini",
+                                     account=agy_pool if agy_claude else host["gemini_account"])
                         why = ("ordered to Gemini and this machine has room" if ordered == "gemini" else
                                "read-only work and this machine has Gemini sign-in evidence")
                         break
@@ -574,7 +621,8 @@ def plan(snapshot):
                     destinations = (STEVE, ARCH) if offline else (ARCH,)
                     if ordered == "gemini":
                         destinations = ()
-                        why = "; ".join(gemini_waits) if offline else "the Gemini whole-job route needs offline work"
+                        why = ("; ".join(gemini_waits) if (offline or (needs == "bridge" and agy_claude))
+                               else "the Gemini whole-job route needs offline work")
                     elif offer.get("picture"):
                         destinations = ()
                         why = "wait for a picture-capable provider decision"
@@ -699,10 +747,13 @@ def codex_runs(state, reasons, now, errors):
             status = "running" if alive else "recorded live"
             if alive is None:
                 errors["Codex unit status"] = f"{CNL}: systemd did not confirm all sent units"
+        from gemini_lane import pool_of
+
         provider = "Gemini" if launch.get("provider") == "gemini" else "Codex"
+        account = (launch.get("account") or pool_of(launch.get("model"))) if provider == "Gemini" else "codex"
         rows.append(dict(item=launch["item"], unit=rec.get("unit"), at=LP.epoch(launch.get("at")),
                          ended=end if result else None, status=status, provider=provider,
-                         machine=rec.get("host") or ARCH, account="agy" if provider == "Gemini" else "codex",
+                         machine=rec.get("host") or ARCH, account=account,
                          why=reasons.get(rec.get("unit")) or launch.get("route_reason"),
                          weighted_tokens=None, spend_basis=UNMEASURED))
     return rows
@@ -787,7 +838,8 @@ def collect():
     frame = read_value(errors, "Account plan facts", AP.gather, now, False)
     if frame is not None:
         frame = dict(frame, now=now, rows=raw, codex=codex)
-    accounts = account_rows(policy, frame, raw, codex, stale, now, errors)
+    agy = read_value(errors, "Antigravity meter", agy_readings, now)
+    accounts = account_rows(policy, frame, raw, codex, stale, now, errors, agy=agy)
     burn = (read_value(errors, "Burn Mode", AP.burn_mode, policy, frame)
             if policy and frame is not None and raw is not None else None)
     dispatch = read_value(errors, "Claude lane", LD.saved_status)
@@ -1124,12 +1176,18 @@ def ticket_is_published(item):
     return on_origin()
 
 
-def preview_send(item, provider):
+def preview_send(item, provider, model=None, host=None):
     """Check the ticket itself before a whole-job pickup, without taking a claim."""
+    import gemini_lane as GL
     from whole_jobs import refusal
 
+    if provider == "gemini":
+        model = model or GL.DEFAULT_MODEL
+        if not GL.usable_model(model):
+            return dict(item=item, decision="refused",
+                        why="agy work requires a gemini- or claude- model listed by 'agy models'")
     now = AP.clock()
-    why = refusal(CL.hand_facts(item, now), item, provider, now)
+    why = refusal(CL.hand_facts(item, now), item, provider, now, model=model, host=host)
     return dict(item=item, decision="refused" if why else "admissible",
                 why=why or "ticket gates pass; pickup still checks machine and account room")
 
@@ -1142,14 +1200,25 @@ def main(argv=None):
     for command in ("snapshot", "page", "plan"):
         subs.add_parser(command)
     subs.add_parser("replay").add_argument("fixture", nargs="?", type=Path)
-    send = subs.add_parser("send", help="send an open offline ticket as a whole item")
+    send = subs.add_parser(
+        "send",
+        help="send an open ticket as a whole item (offline, or bridge on Archmagi with an agy claude- model)",
+        description=("Send an open ticket as a whole item. Offline tickets run on any permitted host. "
+                     "With --provider gemini, --model accepts a gemini- or claude- model listed by 'agy models' "
+                     "(refusing orchestrator and unknown names); claude- models book to the agy claude+gpt pool "
+                     "(not the gemini pool) and may take bridge work on Archmagi."),
+    )
     send.add_argument("item")
     send.add_argument("--provider", choices=("codex", "gemini"), default="codex")
     send.add_argument("--brief", type=Path)
     send.add_argument("--dry-run", action="store_true", help="read the ticket gates without starting or queuing work")
     send.add_argument("--host", choices=(ARCH, STEVE, WORK_DESKTOP))
     send.add_argument("--sandbox", choices=CL.SANDBOXES)
-    send.add_argument("--model", help="choose a named Gemini model")
+    send.add_argument(
+        "--model",
+        help="choose an agy model listed by 'agy models' (gemini-* for the agy gemini pool, "
+             "or claude-* for the agy claude+gpt pool; a claude- model on Archmagi may take bridge work)",
+    )
     args = parser.parse_args(argv)
     if args.command == "send":
         from whole_jobs import send as send_whole
@@ -1163,7 +1232,7 @@ def main(argv=None):
                                why="No job started. The ticket is missing from origin/main. "
                                    "Publish its existing ledger filing and any item prose with ./publish, then retry.")
             elif args.dry_run:
-                receipt = preview_send(args.item, args.provider)
+                receipt = preview_send(args.item, args.provider, model=args.model, host=args.host)
             else:
                 receipt = send_whole(args.item, args.provider, brief, args.host, args.sandbox, args.model)
                 if receipt.get("why") == "no open ledger item":

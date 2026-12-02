@@ -339,10 +339,19 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             if res and res.get("state") in ("built", "failed", "void", "whole_returned"):
                 r.update(state=res["state"], why=res.get("why"), at=now)
                 if str(r.get("kind") or "").startswith("gemini"):
+                    import gemini_lane as GL
+
+                    pool = res.get("account") or GL.pool_of(res.get("model"))
+                    quotas = cst.setdefault("agy_quota", {})
                     if res.get("quota_refusal"):
-                        cst["gemini_quota"] = res.get("why") or "provider quota refused"
+                        msg = res.get("why") or "provider quota refused"
+                        quotas[pool] = msg
+                        if pool == GL.POOL:
+                            cst["gemini_quota"] = msg
                     elif res["state"] == "whole_returned":
-                        cst.pop("gemini_quota", None)
+                        quotas.pop(pool, None)
+                        if pool == GL.POOL:
+                            cst.pop("gemini_quota", None)
                 if res["state"] == "void":
                     # a refusal at his leave line is no system failure: it spends no try and is no strike
                     r["voids"] = int(r.get("voids") or 0) + (0 if res.get("refused") else 1)
@@ -844,6 +853,8 @@ def dispatch_queued(cfg, cst, iid, facts, now, fx):
     rec = cst["items"][iid]
     request = rec["request"]
     provider = request["provider"]
+    model = request.get("model")
+    preferred = request.get("preferred")
     paths = request.get("paths") or []
     files = fx.get("routed_files") or change_file_block
     item = (facts.get("items") or {}).get(iid)
@@ -854,7 +865,7 @@ def dispatch_queued(cfg, cst, iid, facts, now, fx):
     if paths and not request.get("files_ready"):
         files(iid, paths, True)
         request["files_ready"] = True
-    why = refusal(facts, iid, provider, now)
+    why = refusal(facts, iid, provider, now, model=model, host=preferred)
     if not why:
         records, _ = (fx.get("whole_records") or fleet_runs)()
         if any(r["item"] == iid and r["status"] == "running" for r in records):
@@ -863,8 +874,13 @@ def dispatch_queued(cfg, cst, iid, facts, now, fx):
         allowed, reason = share((fx.get("codex_advice") or read_advice)())
         if not allowed:
             why = reason
+    elif not why and provider == "gemini":
+        import gemini_lane as GL
+
+        pools = (fx.get("agy_pools") or GL.read_augur_pools)(now)
+        why = GL.pool_room_refusal(GL.pool_of(model), pools, now)
     if not why:
-        host, why = place(cfg, item, provider, request.get("preferred"), fx.get("whole_room") or read_room)
+        host, why = place(cfg, item, provider, preferred, fx.get("whole_room") or read_room, model=model)
         if host:
             from fresh_reader import is_reader
 
@@ -1118,7 +1134,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
     if provider == "gemini":
         model = model or GL.DEFAULT_MODEL
         if not GL.usable_model(model):
-            return refuse("Gemini work requires a named gemini- model")
+            return refuse("agy work requires a gemini- or claude- model listed by 'agy models'")
     with open(os.path.join(LD.sdir(), "tick.lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         try:
@@ -1145,7 +1161,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
             return refuse("the ticket is ordered to %s" % order)
         if routed:
             from whole_jobs import refusal
-            reason = refusal(facts, iid, provider, now)
+            reason = refusal(facts, iid, provider, now, model=model, host=host)
         elif provider == "gemini":
             reason = gemini_park(item, now, manual=True)
         else:
@@ -1166,7 +1182,9 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
                 paths = owned_paths(iid, brief)
             except ValueError as exc:
                 return refuse(str(exc))
-            request = dict(brief=brief, sandbox=sandbox, provider=provider, model=model, preferred=host, paths=paths)
+            pool = GL.pool_of(model) if provider == "gemini" else "codex"
+            request = dict(brief=brief, sandbox=sandbox, provider=provider, model=model, account=pool,
+                           preferred=host, paths=paths)
             recs[iid] = dict(state="queued", why="waiting for pickup", at=now, queued_at=now, direct=True,
                              whole=True, request=request)
             persist = lambda: LD._write(path, st)
@@ -1191,7 +1209,8 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
             if not allowed:
                 return refuse(share_why)
         out = {"send": [iid], "land": [], "rows": [{"item": iid, "why": "whole item sent by hand"}],
-               "hand": {"whole": True, "brief": brief, "sandbox": sandbox, "provider": provider, "model": model}}
+               "hand": {"whole": True, "brief": brief, "sandbox": sandbox, "provider": provider, "model": model,
+                        **({"account": GL.pool_of(model)} if provider == "gemini" else {})}}
         if provider == "gemini":
             from fresh_reader import is_reader
             out["kinds"] = {iid: "gemini-read" if is_reader(item) else "gemini"}

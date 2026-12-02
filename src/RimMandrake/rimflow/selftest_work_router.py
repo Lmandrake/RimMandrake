@@ -412,6 +412,67 @@ def t_dec1_evening_replay_keeps_source_evidence():
         check.assertEqual(by_unit[attempt]["pickup_now"], "queued")
 
 
+def t_agy_pools_stay_separate_in_router_room_and_runs():
+    import gemini_lane as GL
+
+    with tempfile.TemporaryDirectory() as directory:
+        snap = Path(directory, "snapshot.json")
+        snap.write_text(json.dumps({
+            "valid_until": NOW + 120,
+            "fleet": {
+                "antigravity": {
+                    "observed_at": NOW - 30,
+                    "rows": [
+                        {"pool": "Gemini Models", "window": "Weekly", "left_pct": 0.0,
+                         "resets_at": NOW + 36000, "measured_at": NOW - 60},
+                        {"pool": "Gemini Models", "window": "Five Hour", "left_pct": 95.0,
+                         "resets_at": NOW + 3600, "measured_at": NOW - 60},
+                        {"pool": "Claude and GPT models", "window": "Weekly", "left_pct": 96.0,
+                         "resets_at": NOW + 72000, "measured_at": NOW - 60},
+                        {"pool": "Claude and GPT models", "window": "Five Hour", "left_pct": 96.0,
+                         "resets_at": NOW + 7200, "measured_at": NOW - 60},
+                    ],
+                },
+            },
+        }), encoding="utf-8")
+        agy = R.agy_readings(NOW, snapshot_path=snap)
+        rows = R.account_rows(None, None, {}, meter(56), False, NOW, {}, agy=agy)
+        check.assertIn(GL.POOL, rows)
+        check.assertIn(GL.CLAUDE_POOL, rows)
+        check.assertEqual(rows[GL.POOL]["left"], 0.0)
+        check.assertEqual(rows[GL.CLAUDE_POOL]["left"], 96.0)
+
+        s = snapshot(offers=[
+            {"item": "GEM", "provider_order": "gemini", "needs": "offline"},
+            {"item": "OPUS_BRIDGE", "provider_order": "gemini", "model": "claude-opus-5-5-high", "needs": "bridge"},
+        ])
+        s["accounts"].update({GL.POOL: rows[GL.POOL], GL.CLAUDE_POOL: rows[GL.CLAUDE_POOL]})
+        gem, opus = R.plan(s)
+        check.assertIsNone(gem["provider"], gem)
+        check.assertEqual((opus["provider"], opus["machine"], opus["account"]),
+                          ("Gemini", R.ARCH, GL.CLAUDE_POOL), opus)
+        page = R.render(s)
+        check.assertIn("agy claude+gpt", page)
+        check.assertIn("96% LEFT", page)
+
+        # codex_runs books an agy claude- run to agy claude+gpt, not agy.
+        import os
+
+        jobs = Path(directory, "codex_lane", "jobs")
+        for name, model_name in (("a1", "gemini-4-neon-high"), ("a2", "claude-opus-5-5-high")):
+            j = jobs / name
+            j.mkdir(parents=True)
+            (j / "job.json").write_text(json.dumps({"item": name.upper(), "provider": "gemini",
+                                                    "model": model_name, "at": NOW - 60}))
+            res_p = j / "result.json"
+            res_p.write_text(json.dumps({"state": "whole_returned"}))
+            os.utime(res_p, (NOW - 30, NOW - 30))
+        with patch.object(R.LD, "sdir", return_value=directory):
+            run_list = R.codex_runs({"items": {}}, {}, NOW, {})
+        by_item = {r["item"]: r["account"] for r in run_list}
+        check.assertEqual(by_item, {"A1": GL.POOL, "A2": GL.CLAUDE_POOL})
+
+
 def main():
     tests = (
         t_stale_readings_are_labeled,
@@ -433,6 +494,7 @@ def main():
         t_dec1_replay_shows_four_wrong_provider_starts,
         t_replay_counts_reset_room_only_with_evidence,
         t_dec1_evening_replay_keeps_source_evidence,
+        t_agy_pools_stay_separate_in_router_room_and_runs,
     )
     for test in tests:
         test()

@@ -1,25 +1,193 @@
 #!/usr/bin/env python3
-"""Gemini transport for the Archmagi Workshop lane."""
+"""Antigravity (`agy`) transport for the Archmagi Workshop lane (Gemini and Claude models)."""
 import json
+import math
+import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import time
 
 DEFAULT_MODEL = "gemini-4-neon-high"
 POOL = "agy"
+CLAUDE_POOL = "agy claude+gpt"
+AUGUR_POOL_MAP = {"gemini models": POOL, "claude and gpt models": CLAUDE_POOL}
+AUGUR_STALE_S = 1200  # 20 min, matching Augur's antigravity freshness limit
 WORK_DESKTOP = "Work Desktop"
 WORKER = Path("infrastructure/agents/gemini_worker")
 
+# Models listed by `agy models` (non-orchestrator); checked offline in tests and as fast path live.
+KNOWN_GEMINI_MODELS = frozenset((
+    "gemini-4-neon-high", "gemini-4-neon-xhigh", "gemini-4-neon-medium", "gemini-4-neon-low",
+    "gemini-4-carbon-high", "gemini-4-carbon-medium", "gemini-4-carbon-low",
+    "gemini-4-hydrogen-high", "gemini-4-hydrogen-xhigh", "gemini-4-hydrogen-medium", "gemini-4-hydrogen-low",
+))
+KNOWN_CLAUDE_MODELS = frozenset((
+    "claude-opus-5-5-low", "claude-opus-5-5-medium", "claude-opus-5-5-high",
+    "claude-sonnet-5-5-low", "claude-sonnet-5-5-medium", "claude-sonnet-5-5-high",
+))
+KNOWN_MODELS = KNOWN_GEMINI_MODELS | KNOWN_CLAUDE_MODELS
+_LISTED_CACHE = None
 
-def account():
-    return {"account": POOL, "hosts": ["Archmagi", WORK_DESKTOP], "left": None, "reset": None,
+
+def account(pool=POOL):
+    return {"account": pool, "hosts": ["Archmagi", WORK_DESKTOP], "left": None, "reset": None,
             "budget_basis": "one Claude Max account"}
 
 
-def usable_model(model):
-    return bool(isinstance(model, str) and re.fullmatch(r"gemini-[a-z0-9-]+", model)
-                and "orchestrator" not in model)
+def is_claude_model(model):
+    return bool(isinstance(model, str) and model.startswith("claude-"))
+
+
+def pool_of(model):
+    return CLAUDE_POOL if is_claude_model(model) else POOL
+
+
+def parse_agy_models(text):
+    """Parse runnable gemini-/claude- model IDs from `agy models` stdout, excluding orchestrators."""
+    models = set()
+    for line in re.split(r"[\r\n]+", text or ""):
+        parts = line.strip().split()
+        if not parts:
+            continue
+        token = parts[0]
+        if re.fullmatch(r"(?:gemini|claude)-[a-z0-9-]+", token) and "orchestrator" not in token:
+            models.add(token)
+    return frozenset(models)
+
+
+def listed_models(*, runner=None, refresh=False):
+    """Read runnable models from `agy models`. Returns None under tests or if `agy` is unavailable."""
+    global _LISTED_CACHE
+    if runner is None:
+        import test_process
+        if test_process.under_test() or os.environ.get(test_process.DOOR_MARK):
+            return None
+        if _LISTED_CACHE is not None and not refresh:
+            return _LISTED_CACHE
+        exe = shutil.which("agy") or os.path.expanduser("~/.local/bin/agy")
+        if not os.path.exists(exe):
+            return None
+        import time_budget
+        try:
+            res = subprocess.run([exe, "models"], stdin=subprocess.DEVNULL, capture_output=True,
+                                 text=True, timeout=time_budget.CALL_S)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if res.returncode != 0:
+            return None
+        _LISTED_CACHE = parse_agy_models(res.stdout)
+        return _LISTED_CACHE
+    res = runner(["agy", "models"], stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    return parse_agy_models(res.stdout) if res.returncode == 0 else None
+
+
+def usable_model(model, *, listed=None):
+    if not isinstance(model, str) or not re.fullmatch(r"(?:gemini|claude)-[a-z0-9-]+", model):
+        return False
+    if "orchestrator" in model:
+        return False
+    if listed is not None:
+        return model in listed
+    if model in KNOWN_MODELS:
+        return True
+    live = listed_models()
+    return bool(live and model in live)
+
+
+def augur_snapshot_path():
+    for env_key in ("AUGUR_SNAPSHOT", "AUGUR_LIVE_DIR", "AUGUR_HOME", "AGENT_STORAGE_ROOT", "RM_DATA_ROOT"):
+        if os.environ.get(env_key, "").strip():
+            import augur_snapshot as AS
+            return AS.snapshot_path()
+    wsl_root = Path("/mnt/d/ClaudeWork")
+    if wsl_root.is_dir():
+        return wsl_root / "augur" / "live" / "snapshot.json"
+    return Path.home() / "ClaudeWork" / "augur" / "live" / "snapshot.json"
+
+
+def read_augur_pools(now, *, snapshot_path=None):
+    """Read both Antigravity pools (`agy` and `agy claude+gpt`) from Augur's live snapshot."""
+    import account_plan as AP
+
+    if snapshot_path is None:
+        import test_process
+        if test_process.under_test() or os.environ.get(test_process.DOOR_MARK):
+            return {}
+        snapshot_path = augur_snapshot_path()
+    path = Path(snapshot_path)
+    try:
+        snap = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    if not isinstance(snap, dict):
+        raise ValueError(f"{path} has no snapshot object")
+    ag = (snap.get("fleet") or {}).get("antigravity")
+    if not isinstance(ag, dict):
+        return {}
+    rows = ag.get("rows")
+    if not isinstance(rows, list) or not rows:
+        return {}
+    valid_until = snap.get("valid_until")
+    snap_stale = type(valid_until) in (int, float) and math.isfinite(valid_until) and now > valid_until
+    grouped = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        pool_key = AUGUR_POOL_MAP.get(str(row.get("pool") or "").strip().lower())
+        if not pool_key:
+            continue
+        entry = grouped.setdefault(pool_key, {})
+        window = str(row.get("window") or "").strip().lower()
+        left = row.get("left_pct")
+        resets_at = row.get("resets_at")
+        measured_at = row.get("measured_at")
+        if type(measured_at) in (int, float) and math.isfinite(measured_at):
+            prev = entry.get("measured_at")
+            entry["measured_at"] = measured_at if prev is None else min(prev, measured_at)
+        if window == "weekly":
+            if type(left) in (int, float) and math.isfinite(left):
+                entry["week_pct_left"] = float(left)
+            if type(resets_at) in (int, float) and math.isfinite(resets_at):
+                entry["week_resets_at"] = AP.iso(resets_at)
+        elif window in ("five hour", "5h"):
+            if type(left) in (int, float) and math.isfinite(left):
+                entry["session_pct_left"] = float(left)
+            if type(resets_at) in (int, float) and math.isfinite(resets_at):
+                entry["session_resets_at"] = AP.iso(resets_at)
+    out = {}
+    for pool_key, entry in grouped.items():
+        measured = entry.get("measured_at")
+        age_s = (now - measured) if measured is not None else None
+        stale = bool(snap_stale or age_s is None or not -60 <= age_s <= AUGUR_STALE_S)
+        out[pool_key] = {
+            "source": "MEASURED" if "week_pct_left" in entry else "UNMEASURED",
+            "week_pct_left": entry.get("week_pct_left"),
+            "week_resets_at": entry.get("week_resets_at"),
+            "session_pct_left": entry.get("session_pct_left"),
+            "session_resets_at": entry.get("session_resets_at"),
+            "age_min": round(max(0.0, age_s) / 60, 1) if age_s is not None else None,
+            "stale": stale,
+            "why": "Antigravity quota reading is stale" if stale else "",
+        }
+    return out
+
+
+def pool_room_refusal(pool, pools, now):
+    """Return a refusal reason if `pool` has a fresh MEASURED exhausted weekly or 5-hour window, else None."""
+    import account_plan as AP
+
+    row = (pools or {}).get(pool)
+    if not row:
+        return None
+    reading = AP.reading(row, now)
+    if reading["ok"] and reading["left"] <= 0:
+        return f"{pool} has 0% weekly allowance left"
+    closed = AP.closed_short_window(row, now)
+    if closed is not None:
+        return AP.short_window_reason(pool, closed)
+    return None
 
 
 def desktop_room(root, now=None):
@@ -118,12 +286,14 @@ def published_check(effect, clone):
 
 
 def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None):
-    """Run one named Gemini model and keep the provider answer separate from the checked outcome."""
+    """Run one named agy model (gemini-* or claude-*) and keep the provider answer separate from the checked outcome."""
     import codex_lane
 
-    record = dict(account=POOL, provider="gemini", model=model)
+    pool = pool_of(model)
+    record = dict(account=pool, provider="gemini", model=model)
     if not usable_model(model):
-        return dict(record, state="refused", why="name a gemini- model, for example " + DEFAULT_MODEL)
+        return dict(record, state="refused",
+                    why="name a gemini- or claude- model listed by 'agy models', for example " + DEFAULT_MODEL)
     argv = ["agy", "--print", prompt, "--model", model, "--dangerously-skip-permissions"]
     try:
         result = runner(argv, cwd=clone, stdin=subprocess.DEVNULL, capture_output=True, text=True,

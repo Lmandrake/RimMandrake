@@ -112,9 +112,24 @@ def room_refusal(cfg, reading):
     return why
 
 
-def place(cfg, item, provider, preferred=None, room=read_room):
+def allows_bridge(provider, model, host=None):
+    from gemini_lane import is_claude_model, usable_model
+
+    return provider == "gemini" and is_claude_model(model) and usable_model(model) and host in (None, ARCH)
+
+
+def place(cfg, item, provider, preferred=None, room=read_room, *, model=None):
     candidates, reasons = [], []
-    hosts = (ARCH, STEVE, WORK_DESKTOP) if provider == "gemini" else (ARCH, STEVE)
+    needs = item.get("needs") or "offline"
+    if needs == "bridge":
+        if not allows_bridge(provider, model, preferred):
+            why = ("bridge work on an agy claude- model runs on Archmagi only"
+                   if provider == "gemini" and preferred not in (None, ARCH)
+                   else f"the whole-job route takes offline work only (this item needs {needs})")
+            return None, why
+        hosts = (ARCH,)
+    else:
+        hosts = (ARCH, STEVE, WORK_DESKTOP) if provider == "gemini" else (ARCH, STEVE)
     for host in (preferred,) if preferred else hosts:
         why = ("the ticket's home needs Archmagi" if host != ARCH and
                item.get("home") in (cfg.get("archmagi_only_homes") or {}) else None)
@@ -139,18 +154,28 @@ def place(cfg, item, provider, preferred=None, room=read_room):
     return host, f"{host} has room (load {reading['load']:.1f} on {reading['cores']} cores)"
 
 
-def refusal(facts, iid, provider, now):
+def refusal(facts, iid, provider, now, *, model=None, host=None):
     import start_check as SC
+    from gemini_lane import is_claude_model, usable_model
 
     item = (facts.get("items") or {}).get(iid)
     if not item:
         return "no open ledger item"
     park = SC.check_facts(item, now, starter=provider)
     needs = item.get("needs") or "offline"
+    needs_why = None
+    if needs == "bridge":
+        if provider == "gemini" and is_claude_model(model) and usable_model(model):
+            if host not in (None, ARCH):
+                needs_why = "bridge work on an agy claude- model runs on Archmagi only"
+        else:
+            needs_why = f"the whole-job route takes offline work only (this item needs {needs})"
+    elif needs != "offline":
+        needs_why = f"the whole-job route takes offline work only (this item needs {needs})"
     run = (facts.get("runs") or {}).get(iid) or {}
     return (item.get("held") or item.get("off_unreadable") or item.get("off") or
             (park.why if park else None) or
-            (f"the whole-job route takes offline work only (this item needs {needs})" if needs != "offline" else None) or
+            needs_why or
             ("the ticket has a live lease" if item.get("claimed") else None) or
             ("the item is in a live run or the run records could not be read"
              if facts.get("runs") is None or run.get("live") or run.get("bundle") else None))
@@ -171,10 +196,15 @@ def pickup(packet):
             (rec.get("host") or ARCH) != packet["host"] or (rec.get("request") or {}).get("provider") != provider):
         return {"why": "the coordinator did not confirm this claim"}
     now = time.time()
-    why = refusal(CL.hand_facts(iid, now), iid, provider, now)
+    model = packet.get("model") or (rec.get("request") or {}).get("model")
+    why = refusal(CL.hand_facts(iid, now), iid, provider, now, model=model, host=packet.get("host"))
     if not why and provider == "codex":
         allowed, reason = CL.share(CL.read_advice())
         why = None if allowed else reason
+    elif not why and provider == "gemini":
+        import gemini_lane as GL
+
+        why = GL.pool_room_refusal(GL.pool_of(model), GL.read_augur_pools(now), now)
     return {"why": why}
 
 
@@ -429,11 +459,12 @@ def run(packet):
     host = local_host()
     now = time.time()
     facts = CL.hand_facts(iid, now)
-    why = refusal(facts, iid, provider, now)
+    model = packet.get("model")
+    why = refusal(facts, iid, provider, now, model=model, host=host)
     if not why and host == STEVE:
         why = LD.switch_refuses(host, facts["items"][iid])
     if not why and packet.get("route_protocol") == 1:
-        claim = dict(item=iid, provider=provider, attempt=packet["attempt"], host=host)
+        claim = dict(item=iid, provider=provider, model=model, attempt=packet["attempt"], host=host)
         try:
             receipt = pickup(claim) if host == ARCH else request(ARCH, "pickup", claim)
             why = receipt["why"]
@@ -448,7 +479,8 @@ def run(packet):
         why = f"COULD NOT LOOK: local room at pickup: {exc}"
     if why:
         return dict(state="queued", reason=why)
-    if effect := facts["items"][iid].get("effect"):
+    needs = (facts["items"][iid].get("needs") or "offline")
+    if needs == "offline" and (effect := facts["items"][iid].get("effect")):
         verdict, _ = CL.run_check(effect, LD.REPO)
         if verdict == "holds":
             return dict(state="whole_returned", outcome="done", reason="the outcome check already holds")
@@ -465,7 +497,11 @@ def run(packet):
         (job / "whole.txt").touch()
         (job / "sandbox.txt").write_text((packet.get("sandbox") or "danger-full-access") + "\n", encoding="utf-8")
     (job / "prompt.md").write_text(job_prompt(packet), encoding="utf-8")
-    LD._write(str(job / "run.json"), dict(item=iid, provider=provider.capitalize(), unit=unit, at=now))
+    meta = dict(item=iid, provider=provider.capitalize(), unit=unit, at=now)
+    if provider == "gemini":
+        from gemini_lane import pool_of
+        meta.update(model=model, account=pool_of(model))
+    LD._write(str(job / "run.json"), meta)
     os.environ[ROUTE_ENV] = f"{iid}: {provider}"
     os.environ["RIMFLOW_SEAT"] = "BENCH"
     os.environ["RM_ROLE_UNIT"] = unit

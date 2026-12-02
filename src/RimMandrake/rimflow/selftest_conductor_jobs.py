@@ -271,12 +271,43 @@ def t_an_active_job_in_another_root_keeps_its_assigned_clone():
         assert returned["status"] == "kept" and unit in returned["reason"] and clone.is_dir(), returned
 
 
+def t_gemini_model_txt_admits_listed_claude_and_refuses_unknown():
+    with job_fixture() as (job, clone, _):
+        (job / "cwd.txt").write_text(str(clone))
+        (job / "model.txt").write_text("claude-opus-5-5-high\n")
+        seen = []
+
+        def fake_agy(argv, cwd, **kwargs):
+            seen.append(argv)
+            return SimpleNamespace(returncode=0)
+
+        with patch.object(gemini, "AGY", sys.executable), \
+                patch.object(gemini.subprocess, "run", fake_agy), \
+                contextlib.redirect_stdout(io.StringIO()):
+            result = gemini.run(str(job))
+        assert result["ok"] and result["model"] == "claude-opus-5-5-high", result
+        assert result["account"] == gemini.GL.CLAUDE_POOL, result
+        assert seen and seen[0][seen[0].index("--model") + 1] == "claude-opus-5-5-high"
+        rounds = [json.loads(line) for line in (job / "rounds.jsonl").read_text().splitlines()]
+        assert rounds[0]["account"] == gemini.GL.CLAUDE_POOL, rounds
+
+        for bad in ("claude-opus", "gemini-pro-orchestrator", "unknown-model"):
+            (job / "model.txt").write_text(bad + "\n")
+            try:
+                gemini.run(str(job))
+            except ValueError:
+                pass
+            else:
+                raise AssertionError(f"model.txt admitted {bad!r}")
+
+
 def main():
     for test in (t_an_owned_clone_returns_with_its_work_saved, t_a_clone_stays_when_return_is_unsafe,
                  t_a_borrowed_directory_stays, t_whole_jobs_get_the_hang_guard,
                  t_whole_job_clones_fetch_current_source, t_codex_entry_point_passes_the_named_sandbox,
                  t_gemini_continues_after_progress, t_a_resumed_gemini_job_preserves_earlier_rounds,
-                 t_an_active_job_in_another_root_keeps_its_assigned_clone):
+                 t_an_active_job_in_another_root_keeps_its_assigned_clone,
+                 t_gemini_model_txt_admits_listed_claude_and_refuses_unknown):
         test()
         print("PASS", test.__name__)
 

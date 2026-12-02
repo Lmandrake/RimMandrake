@@ -7,7 +7,7 @@ Code: `src/RimMandrake/rimflow/work_router.py`, `src/RimMandrake/rimflow/whole_j
 
 ## Accepts
 
-An open offline ledger item, Codex or Gemini, an optional brief file and an optional pinned host.
+An open offline ledger item (or a bridge item on Archmagi with an `agy` `claude-` model), Codex or Gemini, an optional brief file and an optional pinned host.
 Archmagi owns the Workshop send lock and records the attempt before transport. Each host measures its
 load, clone room and provider tools. The selected host checks admission again. The Codex account gate
 stays with the Workshop lane. An explicit Gemini send uses the existing named-job authority and sign-in.
@@ -58,6 +58,7 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
 - **a_clone_error_returns_a_job_location.** A clone creation failure ends the route with the failure and a readable job location.
 - **work_desktop_transport_keeps_its_cause.** An unreadable Work Desktop receipt keeps the claim and shows the cause.
 - **blind_lane_reading_names_the_cause_and_keeps_claims.** A failed Workshop Codex read names its exception in the published decision. Queued and sent routed claims stay out of the alternate lane.
+- **agy_claude_whole_job_takes_bridge_on_archmagi_only.** A whole job sent through the `agy` lane with a listed `claude-` model is admitted for `needs=bridge` work on Archmagi only, books to the `agy claude+gpt` pool, and stays refused for `bridge` work on other hosts, `gemini-` models, or Codex.
 
 ## LIMITS
 
