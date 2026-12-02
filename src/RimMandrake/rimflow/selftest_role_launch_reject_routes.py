@@ -6,12 +6,21 @@ RIMMANDRAKE_RETIRE_SETTER_ARBITER_SEAMS_EVERY_LAUNCH_REFUSED: the Setter and arb
 stage_dispute) are gone from role_launch; check/bar and a repeat take the no-exam route. Before, every rejection chained
 nothing and waited for a person to re-press the same role (incident roles-20261106083416, Designer on Pyrelands).
 Pure: the real role_launch._supervise_one with fake obs and seams, no systemd, no git, no store."""
+import atexit
 import json
 import os
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
+TMP = tempfile.mkdtemp(prefix="selftest_reject_routes_")
+atexit.register(shutil.rmtree, TMP, True)
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
+for _k in ("RM_MATURATION_DISPATCH_DIR", "RM_PIPE_CONTROL_DIR", "RM_PIPELINE_PAUSE_FILE", "RM_CONTROL_DB"):
+    os.environ.pop(_k, None)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -156,33 +165,44 @@ def test_second_identical_not_looped():
 
 def test_real_seams():
     """The real WP-05 calls, on a temp book: the cause-book seam decides an attach only for a live record; cause_attach
-    writes it under the book lock."""
-    import tempfile
+    writes it under the book lock; pipeline_pause.state never raises when its state dir cannot be created."""
     import cause_book as CB
-    tmp = tempfile.mkdtemp(prefix="wp15-")
+    import pipeline_pause as PP
     old = os.environ.get("RM_OPS_WATCH_DIR")
-    os.environ["RM_OPS_WATCH_DIR"] = tmp
-    try:
-        path = os.path.join(tmp, "causes.json")
-        check(RL.to_cause_book("role-env|Designer|x", "said", T) is None and not os.path.exists(path),
-              "cause book seam: no live record -> None and nothing written (no filing here)")
-        book = {}
-        CB.begin(book, "role-env|Designer|x", "lead", "REPAIR_ITEM", T)
-        CB.filed(book, "role-env|Designer|x", "REPAIR_ITEM", T)
-        CB.save(path, book)
-        todo = RL.to_cause_book("role-env|Designer|x", "Designer run rejected", T, role="Designer")
-        check(todo and todo["do"] == "role_cause_attach" and "role-stage" not in CB.load(path)["role-env|Designer|x"]["aids"],
-              "cause book seam: decides the attach and writes nothing")
-        ok = RL.cause_attach(todo["key"], todo["said"], todo["at_s"])
-        rec = CB.load(path)["role-env|Designer|x"]
-        check(ok is True and "role-stage" in rec["aids"] and rec["item"] == "REPAIR_ITEM"
-              and rec["readings"][-1]["said"] == "Designer run rejected",
-              "cause_attach: attached to the live record, its repair item unchanged: %r" % rec)
-    finally:
-        if old is None:
-            os.environ.pop("RM_OPS_WATCH_DIR", None)
-        else:
-            os.environ["RM_OPS_WATCH_DIR"] = old
+    old_md = os.environ.get("RM_MATURATION_DISPATCH_DIR")
+    with tempfile.TemporaryDirectory(prefix="wp15-") as tmp:
+        os.environ["RM_OPS_WATCH_DIR"] = tmp
+        try:
+            path = os.path.join(tmp, "causes.json")
+            check(RL.to_cause_book("role-env|Designer|x", "said", T) is None and not os.path.exists(path),
+                  "cause book seam: no live record -> None and nothing written (no filing here)")
+            book = {}
+            CB.begin(book, "role-env|Designer|x", "lead", "REPAIR_ITEM", T)
+            CB.filed(book, "role-env|Designer|x", "REPAIR_ITEM", T)
+            CB.save(path, book)
+            todo = RL.to_cause_book("role-env|Designer|x", "Designer run rejected", T, role="Designer")
+            check(todo and todo["do"] == "role_cause_attach" and "role-stage" not in CB.load(path)["role-env|Designer|x"]["aids"],
+                  "cause book seam: decides the attach and writes nothing")
+            ok = RL.cause_attach(todo["key"], todo["said"], todo["at_s"])
+            rec = CB.load(path)["role-env|Designer|x"]
+            check(ok is True and "role-stage" in rec["aids"] and rec["item"] == "REPAIR_ITEM"
+                  and rec["readings"][-1]["said"] == "Designer run rejected",
+                  "cause_attach: attached to the live record, its repair item unchanged: %r" % rec)
+            blocker = os.path.join(tmp, "not_a_dir")
+            open(blocker, "w").close()
+            os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(blocker, "sub")
+            pst = PP.state(T)
+            check(bool(pst.get("error")) and PP.reason(pst, C1) is not None,
+                  "pipeline_pause.state: uncreatable state dir returns error (paused), never raises: %r" % pst)
+        finally:
+            if old is None:
+                os.environ.pop("RM_OPS_WATCH_DIR", None)
+            else:
+                os.environ["RM_OPS_WATCH_DIR"] = old
+            if old_md is None:
+                os.environ.pop("RM_MATURATION_DISPATCH_DIR", None)
+            else:
+                os.environ["RM_MATURATION_DISPATCH_DIR"] = old_md
 
 
 def test_void_system():
