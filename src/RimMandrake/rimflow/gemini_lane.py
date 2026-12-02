@@ -80,21 +80,24 @@ def desktop_read(_host, attempt):
     git = lambda *args: subprocess.run(["git", *args], cwd=LD.REPO, stdin=subprocess.DEVNULL,
                                        capture_output=True, text=True, timeout=SSH_READ_S)
     try:
-        if git("fetch", "--quiet", "origin", "main").returncode:
-            return None
+        fetched = git("fetch", "--quiet", "origin", "main")
+        if fetched.returncode:
+            raise OSError(fetched.stderr.strip() or "the worker's repository could not be fetched")
         read = git("show", f"origin/main:{folder}/receipt.json")
-        row = json.loads(read.stdout) if read.returncode == 0 else {}
+        if read.returncode:
+            raise OSError(read.stderr.strip() or f"{folder}/receipt.json is not published")
+        row = json.loads(read.stdout)
         if not isinstance(row, dict) or row.get("attempt") != attempt or row.get("state") not in (
                 "running", "done", "void", "stalled", "error", "killed", "hang guard"):
-            return None
+            raise ValueError("the worker receipt does not identify this attempt and its state")
         if row["state"] == "running":
             return {"alive": True, "started_at": row.get("started_at")}
         return {"alive": False, "result": {"state": "whole_returned" if row["state"] == "done" else "void",
                                            "outcome": row["state"], "why": row.get("why"),
                                            "result_path": str(folder / "DONE.md")},
                 "finished_at": row.get("ended_at")}
-    except (OSError, ValueError, subprocess.SubprocessError):
-        return None
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        return {"alive": None, "why": f"COULD NOT LOOK: {WORK_DESKTOP} receipt: {exc}"}
 
 
 def published_check(effect, clone):

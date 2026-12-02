@@ -1,7 +1,8 @@
 # Whole-job routing
 
 Code: `src/RimMandrake/rimflow/work_router.py`, `src/RimMandrake/rimflow/whole_jobs.py`,
-`src/RimMandrake/rimflow/codex_lane.py`, `src/RimMandrake/Utils/maturation_now.py`,
+`src/RimMandrake/rimflow/codex_lane.py`, `src/RimMandrake/rimflow/gemini_lane.py`,
+`src/RimMandrake/Utils/maturation_now.py`,
 `src/RimMandrake/Utils/maturation_nonmod.py`, `src/RimMandrake/Utils/maturation_trend.py`.
 
 ## Accepts
@@ -44,6 +45,10 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
 - **unreceived_remote_send_retries_the_same_attempt.** When SteveDesktop answers that it has no receipt, retry the same persisted packet and unit identity on that host. An unreachable host never opens a second attempt.
 - **routed_start_regions_preserve_gates.** A sweep of the real send path crosses ticket gates, provider order, host load and Codex allowance. A refused or queued row starts no provider. Simultaneous sends share one durable claim.
 - **a_satisfied_route_reaches_no_provider.** Before the provider starts, the worker rechecks an existing offline outcome check. A confirmed pass returns the item for ordinary closure without a provider call.
+- **ended_route_retries_a_showing_after_transport_recovers.** A temporary showing transfer failure leaves a keyed copy request on the applied tick. The item and file claim return at the end while the copy waits.
+- **codex_deadline_is_a_hang_guard_result.** A Codex deadline carries the hang guard state through the runner's own measured receipt.
+- **a_clone_error_returns_a_job_location.** A clone creation failure ends the route with the failure and a readable job location.
+- **work_desktop_transport_keeps_its_cause.** An unreadable Work Desktop receipt keeps the claim and shows the cause.
 
 ## LIMITS
 

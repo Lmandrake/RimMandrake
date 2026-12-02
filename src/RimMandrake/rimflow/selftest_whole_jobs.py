@@ -117,6 +117,10 @@ def t_an_uncertain_send_keeps_one_claim():
         assert not reading.ok and "admitted" in reading.cause, reading
         status.return_value = {"state": "abandoned"}
         assert WJ.admitted_alive("rm-codex-job-proof").value is False
+    with patch.object(CL, "unit_alive", return_value=None), \
+            patch.object(control, "run_state", return_value={"state": "killed"}):
+        reading = WJ.admitted_alive("rm-codex-job-proof")
+        assert not reading.ok, reading
 
 
 def t_whole_jobs_appear_in_work_in_hand():
@@ -452,6 +456,88 @@ def t_a_satisfied_route_reaches_no_provider():
         assert not provider.called and "outcome check already holds" in result["reason"], result
 
 
+def t_ended_route_retries_a_showing_after_transport_recovers():
+    import whole_jobs as WJ
+
+    with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
+            patch.dict(os.environ, RM_CONDUCTOR_LOG=str(Path(directory, "conductor.log"))):
+        attempt = ITEM + "-showing"
+        record = dict(state="sent", direct=True, whole=True, request={"provider": "codex"},
+                      at=NOW, queued_at=NOW, unit="rm-codex-job-showing", attempt=attempt, host=WR.STEVE,
+                      job=directory)
+        result = dict(state="whole_returned", why="finished", result_path="/jobs/done.json",
+                      outside_paths=[{"path": "/showings/pick.png", "host": WR.STEVE, "showing": "pick.png"}])
+        fx = {"codex_remote_read": lambda h, a: {"alive": False, "result": result},
+              "gemini_available": lambda: False, "codex_notice": lambda: None,
+              "codex_advice": lambda: {"state": "OK"}}
+        st = {"codex_lane": {"items": {ITEM: record}}}
+        attempts = []
+
+        def transfer(paths):
+            attempts.append(True)
+            if len(attempts) == 1:
+                paths[0].update(copy_error="SSH timed out", copy_retry=True)
+            else:
+                paths[0].pop("copy_error")
+                paths[0].pop("copy_retry")
+                paths[0]["home"] = "/arch/showings/pick.png"
+
+        with patch.object(WJ, "return_showings", transfer):
+            CL.step({}, st, {"items": {}, "runs": {}}, NOW + 1, fx, True, (True, "open"))
+            assert CL.claim_refusal(ITEM, st["codex_lane"]) is None
+            LD._write(str(Path(directory, "state.json")), st)
+            st = LD.saved_status("state.json")
+            CL.step({}, st, {"items": {}, "runs": {}}, NOW + 3, fx, True, (True, "open"))
+        assert len(attempts) == 2, attempts
+        assert st["codex_lane"]["items"][ITEM]["outside_paths"][0]["home"] == "/arch/showings/pick.png"
+
+
+def t_codex_deadline_is_a_hang_guard_result():
+    import run_codex_job
+    import whole_jobs as WJ
+
+    packet = dict(item=ITEM, title="Deadline", effect=None, provider="codex",
+                  attempt=ITEM + "-deadline", brief="")
+    with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ), \
+            patch.object(WJ, "job_root", return_value=Path(directory)), \
+            patch.object(WJ, "local_host", return_value=WR.ARCH), \
+            patch.object(WJ, "local_room", return_value={"load": 2, "cores": 14}), \
+            patch.object(CL, "hand_facts", return_value={"items": {ITEM: {"title": "Deadline"}}, "runs": {}}):
+        def deadline(job_dir):
+            Path(job_dir, "spend.json").write_text('{"outcome":"DEADLINE","kind":"no_answer_in_time"}')
+            return {"ok": False, "run": "Codex no_answer_in_time (DEADLINE)"}
+
+        with patch.object(run_codex_job, "run", deadline):
+            result = WJ.run(packet)
+        assert result["outcome"] == "hang guard", result
+
+
+def t_a_clone_error_returns_a_job_location():
+    import whole_jobs as WJ
+
+    packet = dict(item=ITEM, title="Clone error", effect=None, provider="codex",
+                  attempt=ITEM + "-clone", brief="")
+    with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ), \
+            patch.object(WJ, "job_root", return_value=Path(directory)), \
+            patch.object(WJ, "local_host", return_value=WR.ARCH), \
+            patch.object(WJ, "local_room", return_value={"load": 2, "cores": 14}), \
+            patch.object(CL, "hand_facts", return_value={"items": {ITEM: {"title": "Clone error"}}, "runs": {}}), \
+            patch.object(CL, "make_clone", side_effect=OSError("clone pool storage vanished")):
+        result = WJ.run(packet)
+        assert (result["state"], result["outcome"]) == ("void", "error"), result
+        assert Path(result["result_path"]) == Path(directory, "clone"), result
+        assert "clone pool storage vanished" in result["reason"], result
+
+
+def t_work_desktop_transport_keeps_its_cause():
+    import gemini_lane as GL
+
+    failure = OSError("Work Desktop repository door is offline")
+    with patch.object(GL.subprocess, "run", side_effect=failure):
+        reply = GL.desktop_read(GL.WORK_DESKTOP, ITEM + "-receipt")
+    assert reply and reply["alive"] is None and str(failure) in reply["why"], reply
+
+
 def main():
     for test in (t_whole_send_uses_measured_room_and_ticket_order, t_an_uncertain_send_keeps_one_claim,
                  t_whole_jobs_appear_in_work_in_hand, t_owner_hold_requires_mod_home_or_path,
@@ -459,7 +545,9 @@ def main():
                  t_routed_ends_wake_the_conductor_once, t_routed_showings_name_the_source_and_return_home,
                  t_work_desktop_whole_job_needs_its_own_ready_receipt, t_routed_claim_and_owned_files_return_together,
                  t_remote_pickup_rechecks_archmagi_authority, t_unreceived_remote_send_retries_the_same_attempt,
-                 t_routed_start_regions_preserve_gates, t_a_satisfied_route_reaches_no_provider):
+                 t_routed_start_regions_preserve_gates, t_a_satisfied_route_reaches_no_provider,
+                 t_ended_route_retries_a_showing_after_transport_recovers, t_codex_deadline_is_a_hang_guard_result,
+                 t_a_clone_error_returns_a_job_location, t_work_desktop_transport_keeps_its_cause):
         test()
         print("PASS", test.__name__)
 

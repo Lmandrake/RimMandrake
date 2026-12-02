@@ -322,8 +322,10 @@ def return_showings(artifacts, root=None, transfer=fetch_showing):
                         os.link(temp, target)
             row["home"] = str(target)
             row.pop("copy_error", None)
+            row.pop("copy_retry", None)
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             row["copy_error"] = str(exc)
+            row["copy_retry"] = not isinstance(exc, (ValueError, FileExistsError))
 
 
 def record_end(iid, rec, result, end, now, path=None):
@@ -348,8 +350,8 @@ def record_end(iid, rec, result, end, now, path=None):
     why = (result or {}).get("why") or end.get("why") or raw or "the unit ended without a result"
     artifacts = (result or {}).get("outside_paths") or []
     return_showings(artifacts)
-    if any(row.get("copy_error") for row in artifacts):
-        why += ". An outside file could not be copied. See the route receipt."
+    copy_note = (" An outside file could not be copied. See the route receipt."
+                 if any(row.get("copy_error") for row in artifacts) else "")
     when = rec.get("remote_finished_at") or end.get("ended_at") or now
     path = path or conductor_log_path()
     conductor_log_guard.refuse_if_test(path)
@@ -359,7 +361,7 @@ def record_end(iid, rec, result, end, now, path=None):
         log.seek(0)
         if not any(f" — NEEDS CONDUCTOR {tag} " in line for line in log):
             log.write(f"\n{stamp(when)} — NEEDS CONDUCTOR {tag} {iid} on {host}: {status}. "
-                      f"Result on {host}: {LD._one(location, 300)}. {LD._one(why, 200)}\n")
+                      f"Result on {host}: {LD._one(location, 300)}. {LD._one(why, 150)}{copy_note}\n")
             log.flush()
             os.fsync(log.fileno())
     return dict(outcome=status, why=why, ended=when, result_path=location, outside_paths=artifacts)
@@ -378,7 +380,7 @@ def admitted_alive(unit):
         return PR.value(True)
     if row and row["state"] in control.LIVE_STATES:
         return PR.could_not_look(f"{unit} is {row['state']} and has no confirmed live unit or end")
-    if row is None and alive is None:
+    if alive is None:
         return PR.could_not_look(f"systemd could not confirm {unit}")
     return PR.value(alive if row is None else False)
 
@@ -460,9 +462,17 @@ def run(packet):
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         result = dict(ok=False, state=str(exc), outcome="hang guard" if isinstance(exc, subprocess.TimeoutExpired) else "error")
     detail = result.get("state") or str(result.get("run", ""))
-    outcome = result.get("outcome") or (
-        "done" if result["ok"] else "stalled" if detail.startswith("stalled:") else
-        "hang guard" if "hang guard" in detail else "error")
+    outcome = result.get("outcome")
+    if not outcome:
+        spend = LD._read(str(job / "spend.json"), {}) if provider == "codex" and not result["ok"] else {}
+        if result["ok"]:
+            outcome = "done"
+        elif "hang guard" in detail or (isinstance(spend, dict) and spend.get("outcome") == "DEADLINE"):
+            outcome = "hang guard"
+        elif detail.startswith("stalled:"):
+            outcome = "stalled"
+        else:
+            outcome = "error"
     done = job / "done.json"
     paths = outside_paths(job, host)
     if done.is_file():

@@ -896,6 +896,8 @@ def settle_routed(cst, iid, result, end, now, files=None):
         return
     ended = record_end(iid, rec, result, end, now)
     (files or change_file_block)(iid, rec["request"].get("paths") or [], False)
+    if any(row.get("copy_retry") for row in ended["outside_paths"]):
+        cst.setdefault("showing_retries", {})[rec["attempt"]] = {"item": iid, "paths": ended["outside_paths"]}
     rec.update(ended, state="whole_returned")
 
 
@@ -934,6 +936,20 @@ def work_end(job_dir):
     return receive_routed_end(packet) if host == ARCH else request(ARCH, "end", packet)
 
 
+def retry_routed_showings(cst):
+    from whole_jobs import return_showings
+
+    pending = cst.get("showing_retries") or {}
+    for attempt, retry in list(pending.items()):
+        paths = retry["paths"]
+        return_showings(paths)
+        rec = cst["items"].get(retry["item"]) or {}
+        if rec.get("attempt") == attempt:
+            rec["outside_paths"] = paths
+        if not any(row.get("copy_retry") for row in paths):
+            del pending[attempt]
+
+
 def step(cfg, st, facts, now, fx, apply, account):
     """The tick's call. -> (facts for the Claude lane, the lane's rows). A lane that broke never stops the Claude lane:
     its row says so and every ticket stays with Claude."""
@@ -951,6 +967,7 @@ def step(cfg, st, facts, now, fx, apply, account):
         if apply:
             import list_dispatch as LD
 
+            retry_routed_showings(cst)
             persist = lambda: LD._write(os.path.join(LD.sdir(), "state.json"), st)
             for iid, rec in sorted(cst.get("items", {}).items(), key=lambda pair: pair[1].get("queued_at", now)):
                 try:
