@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimMandrake: Ignition</name>
+  <author>Mandrake</author>
+  <packageId>mandrake.rm.ignition</packageId>
+  <modVersion>0.1.0</modVersion>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <description>Read the wind and the air to fight a fire, find shelter and reclaim what the ash covers.
+
+Ignition adds continuous turning wind, a sparse moving fuel front, airborne embers that follow real wind across breaks, coherent outdoor smoke plumes, three-layer indoor smoke stratification and ventilation, breathing and eye exposure with early warning, hot-wall conduction, ash drift and supply burial through Moving Dunes, red-sun optical tinting and local heat shimmer.
+
+Every major effect has an on/off toggle in Mod Settings (all default on); switching everything off restores vanilla fire, gas, targeting and controls cleanly.
+
+Requires Harmony, all five RimWorld expansions and Moving Dunes.</description>
+  <modDependencies>
+    <li>
+      <packageId>Ludeon.RimWorld</packageId>
+      <displayName>RimWorld</displayName>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Royalty</packageId>
+      <displayName>Royalty</displayName>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Ideology</packageId>
+      <displayName>Ideology</displayName>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Biotech</packageId>
+      <displayName>Biotech</displayName>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Anomaly</packageId>
+      <displayName>Anomaly</displayName>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Odyssey</packageId>
+      <displayName>Odyssey</displayName>
+    </li>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>mandrake.rm.movingdunes</packageId>
+      <displayName>Moving Dunes</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>brrainz.harmony</li>
+    <li>mandrake.rm.movingdunes</li>
+  </loadAfter>
+</ModMetaData>

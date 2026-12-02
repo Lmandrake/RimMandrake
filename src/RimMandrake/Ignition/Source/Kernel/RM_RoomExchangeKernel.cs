@@ -1,0 +1,257 @@
+// Pure C# three-layer indoor room smoke stratification and port exchange kernel.
+// Exact port of design/specs/2026-12-01-ignition-engine-proof/sim/rooms.py, extended cleanly
+// to multiple rooms and optional roof vents (chimney / smoke hole) while preserving exact
+// simulator parity for doors and breaches.
+// Zero Verse/UnityEngine dependencies.
+using System;
+using System.Collections.Generic;
+
+namespace RimMandrake.Ignition
+{
+    public struct RoomPort
+    {
+        public Cell2 OutsideCell;
+        public double Share; // 1.0 for open/burned door, 0.25 for wall breach, >0 for roof vent/chimney
+        public bool ExchangesFromRoof; // true for chimney / smoke hole, false for head-height door/breach
+
+        public RoomPort(Cell2 outsideCell, double share, bool exchangesFromRoof = false)
+        {
+            OutsideCell = outsideCell;
+            Share = share;
+            ExchangesFromRoof = exchangesFromRoof;
+        }
+    }
+
+    public sealed class RoomDescriptor
+    {
+        public int RoomId;
+        public int Area;
+        public Func<Cell2, bool> ContainsCell;
+        public List<RoomPort> OpenPorts = new List<RoomPort>();
+    }
+
+    public sealed class RoomSmokeStore
+    {
+        public int RoomId;
+        public double Floor;
+        public double Head;
+        public double Roof;
+
+        public RoomSmokeStore(int roomId, double floor = 0.0, double head = 0.0, double roof = 0.0)
+        {
+            RoomId = roomId;
+            Floor = floor;
+            Head = head;
+            Roof = roof;
+        }
+
+        public RoomSmokeStore Clone() => new RoomSmokeStore(RoomId, Floor, Head, Roof);
+    }
+
+    public struct RoomExchangeSnapshot
+    {
+        public List<RoomSmokeStore> Stores;
+    }
+
+    public sealed class RM_RoomExchangeKernel
+    {
+        private readonly Dictionary<int, RoomSmokeStore> _stores = new Dictionary<int, RoomSmokeStore>();
+
+        public RoomSmokeStore GetOrCreateStore(int roomId)
+        {
+            if (!_stores.TryGetValue(roomId, out RoomSmokeStore store))
+            {
+                store = new RoomSmokeStore(roomId);
+                _stores[roomId] = store;
+            }
+            return store;
+        }
+
+        public bool TryGetStore(int roomId, out RoomSmokeStore store) => _stores.TryGetValue(roomId, out store);
+
+        public void SplitSources(
+            IReadOnlyList<RoomDescriptor> rooms,
+            IReadOnlyList<SmokeEmission> emitters,
+            out Dictionary<int, double> roomInputs,
+            out List<SmokeEmission> outsideEmissions)
+        {
+            roomInputs = new Dictionary<int, double>();
+            outsideEmissions = new List<SmokeEmission>();
+
+            if (emitters == null) return;
+
+            for (int i = 0; i < emitters.Count; i++)
+            {
+                SmokeEmission em = emitters[i];
+                int matchedRoom = -1;
+                if (rooms != null)
+                {
+                    for (int r = 0; r < rooms.Count; r++)
+                    {
+                        if (rooms[r].ContainsCell(em.Cell))
+                        {
+                            matchedRoom = rooms[r].RoomId;
+                            break;
+                        }
+                    }
+                }
+                if (matchedRoom >= 0)
+                {
+                    roomInputs.TryGetValue(matchedRoom, out double prev);
+                    roomInputs[matchedRoom] = prev + em.Amount;
+                }
+                else
+                {
+                    outsideEmissions.Add(em);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Advance one room's three stores (floor, head, roof) and exchange through open ports.
+        /// Exact port of sim/rooms.py::RoomSmoke.exchange when settings are defaults and ports are head-height doors/breaches.
+        /// When <see cref="RM_IgnitionSettingsData.SmokeAndVentilationEnabled"/> is false, adds no new room input
+        /// and safely decays residual layers.
+        /// </summary>
+        public List<SmokeEmission> ExchangeRoom(
+            RoomDescriptor room,
+            double internalAmount,
+            Func<Cell2, double> exteriorDensity,
+            Func<Cell2, double, double> withdrawExterior,
+            RM_IgnitionSettingsData settings = null)
+        {
+            var flux = new List<SmokeEmission>();
+            if (room == null || room.Area <= 0)
+                return flux;
+
+            RoomSmokeStore store = GetOrCreateStore(room.RoomId);
+            bool smokeOn = settings == null || settings.SmokeAndVentilationEnabled;
+            double ventScale = settings != null ? Math.Max(0.0, (double)settings.VentilationScale) : 1.0;
+
+            double floor = store.Floor;
+            double head = store.Head;
+            double roof = store.Roof;
+            double volume = room.Area / 6.0;
+
+            if (smokeOn && internalAmount > 0.0)
+            {
+                roof += internalAmount / volume;
+            }
+
+            // Downward mixing accelerates as the upper store fills.
+            double down = Math.Max(0.0, roof - head) * (0.025 + 0.10 * Math.Min(1.0, roof));
+            double low = (head - floor) * 0.021;
+            floor += low;
+            head += down - low;
+            roof -= down;
+
+            if (smokeOn && room.OpenPorts != null)
+            {
+                for (int i = 0; i < room.OpenPorts.Count; i++)
+                {
+                    RoomPort port = room.OpenPorts[i];
+                    if (port.Share <= 0.0) continue;
+
+                    double outside = 0.20 * exteriorDensity(port.OutsideCell);
+                    if (port.ExchangesFromRoof)
+                    {
+                        // Chimney / smoke hole vents from the roof layer (never creates negative mass).
+                        double exRoof = Math.Min(roof * volume, (roof - outside) * 2.0 * port.Share * ventScale);
+                        if (exRoof < 0.0)
+                            exRoof = -withdrawExterior(port.OutsideCell, -exRoof);
+                        roof -= exRoof / volume;
+                        if (exRoof > 0.0)
+                            flux.Add(new SmokeEmission(port.OutsideCell, exRoof, SmokeMaterialKind.OrdinaryFire));
+                    }
+                    else
+                    {
+                        double exchange = Math.Min(head * volume, (head - outside) * 2.0 * port.Share * ventScale);
+                        if (exchange < 0.0)
+                            exchange = -withdrawExterior(port.OutsideCell, -exchange);
+                        head -= exchange / volume;
+                        if (exchange > 0.0)
+                            flux.Add(new SmokeEmission(port.OutsideCell, exchange, SmokeMaterialKind.OrdinaryFire));
+                    }
+                }
+            }
+
+            double decay = smokeOn ? 0.9996 : 0.95; // faster safe clearing when switched off
+            store.Floor = floor * decay;
+            store.Head = head * decay;
+            store.Roof = roof * decay;
+            return flux;
+        }
+
+        /// <summary>Jointly step room exchange + outdoor plumes on the shared AIR_STEP clock (matches PlumeSmoke.step).</summary>
+        public void StepWithPlumes(
+            IIgnitionMap map,
+            int currentTick,
+            WindSample wind,
+            IReadOnlyList<RoomDescriptor> rooms,
+            IEnumerable<SmokeEmission> rawEmitters,
+            RM_PlumeKernel plumes,
+            RM_IgnitionSettingsData settings = null)
+        {
+            if (currentTick % IgnitionMath.AirStepTicks != 0)
+                return;
+
+            List<SmokeEmission> expanded = RM_PlumeKernel.ExpandWallEmissions(map, rawEmitters);
+            SplitSources(rooms, expanded, out Dictionary<int, double> roomInputs, out List<SmokeEmission> outside);
+
+            if (rooms != null)
+            {
+                for (int i = 0; i < rooms.Count; i++)
+                {
+                    RoomDescriptor room = rooms[i];
+                    roomInputs.TryGetValue(room.RoomId, out double input);
+                    List<SmokeEmission> flux = ExchangeRoom(
+                        room,
+                        input,
+                        cell => plumes.OutdoorDensity(cell),
+                        (cell, amt) => plumes.Withdraw(cell, amt),
+                        settings);
+                    outside.AddRange(flux);
+                }
+            }
+
+            plumes.Step(currentTick, wind, outside, settings);
+        }
+
+        public double SampleHeadDensity(Cell2 cell, IReadOnlyList<RoomDescriptor> rooms, RM_PlumeKernel plumes)
+        {
+            if (rooms != null)
+            {
+                for (int i = 0; i < rooms.Count; i++)
+                {
+                    if (rooms[i].ContainsCell(cell))
+                    {
+                        return _stores.TryGetValue(rooms[i].RoomId, out RoomSmokeStore store) ? store.Head : 0.0;
+                    }
+                }
+            }
+            return plumes.OutdoorDensity(cell);
+        }
+
+        public RoomExchangeSnapshot SaveState()
+        {
+            var list = new List<RoomSmokeStore>(_stores.Count);
+            foreach (RoomSmokeStore s in _stores.Values)
+                list.Add(s.Clone());
+            list.Sort((a, b) => a.RoomId.CompareTo(b.RoomId));
+            return new RoomExchangeSnapshot { Stores = list };
+        }
+
+        public void LoadState(RoomExchangeSnapshot snap)
+        {
+            _stores.Clear();
+            if (snap.Stores != null)
+            {
+                for (int i = 0; i < snap.Stores.Count; i++)
+                {
+                    RoomSmokeStore s = snap.Stores[i].Clone();
+                    _stores[s.RoomId] = s;
+                }
+            }
+        }
+    }
+}

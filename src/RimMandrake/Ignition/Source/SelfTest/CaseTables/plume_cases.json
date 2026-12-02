@@ -1,0 +1,99 @@
+{
+  "constants": {
+    "air_step": 60,
+    "bin": 8,
+    "cluster": 6,
+    "lifetime": 44,
+    "puff_budget": 4096
+  },
+  "hard_wind_scenario": {
+    "end_tick": 1200,
+    "expected_densities": [
+      0.041225396014437525,
+      0.039171922949323326,
+      0.04376283208028665,
+      0.03917977599341496,
+      0.04374944945198967,
+      0.03919544205107489,
+      0.04459922889279069,
+      0.03580730455401264,
+      0.03459687005376573,
+      0.033634159672106756,
+      0.03540681677599956,
+      0.03397462990894419,
+      0.035391675473043775,
+      0.03425149550766439,
+      0.03573478088820508
+    ],
+    "expected_min_density": 0.033634159672106756,
+    "expected_puff_count": 80,
+    "hearth": [
+      50,
+      50
+    ],
+    "hearth_amount": 0.7,
+    "wind": {
+      "bearing_deg": 0.0,
+      "strength": 22.0
+    },
+    "x_range": [
+      50,
+      65
+    ],
+    "y": 50
+  },
+  "merge_budget_case": {
+    "expected_count": 3750,
+    "expected_mass_after": 6000.0,
+    "expected_mass_before": 6000.0,
+    "expected_x_moment": 594000.0,
+    "expected_y_moment": 594000.0,
+    "input_count": 10000
+  },
+  "schema": "ignition_plume_cases_v1",
+  "source": "design/specs/2026-12-01-ignition-engine-proof/sim/plumes.py",
+  "wind_turn_scenario": {
+    "hearth": [
+      50,
+      50
+    ],
+    "hearth_amount": 1.0,
+    "probe_1140": {
+      "50,50": 0.2340114775245441,
+      "50,57": 0.0,
+      "57,50": 0.13296013113498847,
+      "puff_count": 19
+    },
+    "probe_1320": {
+      "50,50": 0.2340114775245441,
+      "50,56": 0.14636982917233032,
+      "57,55": 0.05322076449320015,
+      "puff_count": 22
+    },
+    "turn_tick": 1200,
+    "wind_after": {
+      "bearing_deg": 90.0,
+      "strength": 6.0
+    },
+    "wind_before": {
+      "bearing_deg": 0.0,
+      "strength": 6.0
+    }
+  },
+  "withdraw_case": {
+    "cell": [
+      50,
+      50
+    ],
+    "expected_after": 0.0,
+    "expected_before": 0.05968310365946075,
+    "expected_removed": 0.3,
+    "puff": {
+      "mass": 0.3,
+      "variance": 0.8,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "requested": 0.3
+  }
+}

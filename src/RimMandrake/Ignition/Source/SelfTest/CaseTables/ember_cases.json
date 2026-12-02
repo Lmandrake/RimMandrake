@@ -1,0 +1,618 @@
+{
+  "constants": {
+    "emission_interval": 60,
+    "step": 10,
+    "ticks_per_second": 60
+  },
+  "drift_cases": [
+    {
+      "expected_dx": 0.0,
+      "expected_dy": 0.0,
+      "expected_speed": 0.0,
+      "wind_bearing_deg": 0.0,
+      "wind_strength": 0.0
+    },
+    {
+      "expected_dx": 0.02380411696512839,
+      "expected_dy": 0.0,
+      "expected_speed": 0.14282470179077034,
+      "wind_bearing_deg": 0.0,
+      "wind_strength": 6.0
+    },
+    {
+      "expected_dx": 0.1671897242764108,
+      "expected_dy": 0.11706750524954575,
+      "expected_speed": 1.2246058013920598,
+      "wind_bearing_deg": 35.0,
+      "wind_strength": 12.0
+    },
+    {
+      "expected_dx": 4.392470174523935e-17,
+      "expected_dy": 0.7173448177192222,
+      "expected_speed": 4.304068906315333,
+      "wind_bearing_deg": 90.0,
+      "wind_strength": 18.0
+    },
+    {
+      "expected_dx": -1.4335160775057356,
+      "expected_dy": -1.0037587636143308,
+      "expected_speed": 10.5,
+      "wind_bearing_deg": 215.0,
+      "wind_strength": 24.0
+    }
+  ],
+  "ember_rate_cases": [
+    {
+      "expected": 0.56,
+      "heat": 0.2,
+      "wind_strength": 0.0
+    },
+    {
+      "expected": 0.7448000000000001,
+      "heat": 0.2,
+      "wind_strength": 6.0
+    },
+    {
+      "expected": 1.1144,
+      "heat": 0.2,
+      "wind_strength": 18.0
+    },
+    {
+      "expected": 1.2992000000000004,
+      "heat": 0.2,
+      "wind_strength": 24.0
+    },
+    {
+      "expected": 0.8900000000000001,
+      "heat": 0.8,
+      "wind_strength": 0.0
+    },
+    {
+      "expected": 1.1837000000000002,
+      "heat": 0.8,
+      "wind_strength": 6.0
+    },
+    {
+      "expected": 1.7711000000000003,
+      "heat": 0.8,
+      "wind_strength": 18.0
+    },
+    {
+      "expected": 2.0648000000000004,
+      "heat": 0.8,
+      "wind_strength": 24.0
+    },
+    {
+      "expected": 1.2750000000000001,
+      "heat": 1.5,
+      "wind_strength": 0.0
+    },
+    {
+      "expected": 1.6957500000000003,
+      "heat": 1.5,
+      "wind_strength": 6.0
+    },
+    {
+      "expected": 2.5372500000000002,
+      "heat": 1.5,
+      "wind_strength": 18.0
+    },
+    {
+      "expected": 2.9580000000000006,
+      "heat": 1.5,
+      "wind_strength": 24.0
+    },
+    {
+      "expected": 1.6600000000000001,
+      "heat": 2.2,
+      "wind_strength": 0.0
+    },
+    {
+      "expected": 2.2078,
+      "heat": 2.2,
+      "wind_strength": 6.0
+    },
+    {
+      "expected": 3.3034000000000003,
+      "heat": 2.2,
+      "wind_strength": 18.0
+    },
+    {
+      "expected": 3.851200000000001,
+      "heat": 2.2,
+      "wind_strength": 24.0
+    }
+  ],
+  "flight_sample": {
+    "coordinates": [
+      {
+        "expected_height": 0.15,
+        "expected_x": 100.0,
+        "expected_y": 100.0,
+        "tick": 50,
+        "wind_x": 1.2,
+        "wind_y": 0.4
+      },
+      {
+        "expected_height": 1.1933333333333334,
+        "expected_x": 102.71666666666665,
+        "expected_y": 99.86,
+        "tick": 80,
+        "wind_x": 3.8,
+        "wind_y": 0.4
+      },
+      {
+        "expected_height": 1.1433333333333333,
+        "expected_x": 103.93333333333334,
+        "expected_y": 101.41999999999999,
+        "tick": 110,
+        "wind_x": 4.9,
+        "wind_y": 2.1
+      },
+      {
+        "expected_height": 0.0,
+        "expected_x": 104.05,
+        "expected_y": 103.77999999999999,
+        "tick": 140,
+        "wind_x": 4.9,
+        "wind_y": 4.6
+      }
+    ],
+    "expected_can_light_dry": true,
+    "expected_can_light_zero_flam": false,
+    "expected_remaining_heat": 0.9005908473816759,
+    "heat": 1.4,
+    "lands": 140,
+    "launched": 50,
+    "project_at_tick_80_wind_18_south": {
+      "current_wind_x": 3.8,
+      "current_wind_y": 0.4,
+      "expected_height": 0.0,
+      "expected_x": 102.94999999999999,
+      "expected_y": 103.88406890631532,
+      "wind_bearing_deg": 90.0,
+      "wind_strength": 18.0
+    },
+    "roll": 0.25,
+    "scatter_x": 0.35,
+    "scatter_y": -0.42,
+    "source": [
+      100,
+      100
+    ],
+    "wind_x": 1.2,
+    "wind_y": 0.4
+  },
+  "flight_seconds_cases": [
+    {
+      "expected": 0.22299999999999998,
+      "heat": 0.1
+    },
+    {
+      "expected": 0.515,
+      "heat": 0.5
+    },
+    {
+      "expected": 0.88,
+      "heat": 1.0
+    },
+    {
+      "expected": 1.2449999999999999,
+      "heat": 1.5
+    },
+    {
+      "expected": 1.6099999999999999,
+      "heat": 2.0
+    }
+  ],
+  "ignition_chance_cases": [
+    {
+      "expected": 0.0,
+      "flammability": 0.0,
+      "heat": 0.2
+    },
+    {
+      "expected": 0.0005318585130914574,
+      "flammability": 0.35,
+      "heat": 0.2
+    },
+    {
+      "expected": 0.0009875120886986843,
+      "flammability": 0.65,
+      "heat": 0.2
+    },
+    {
+      "expected": 0.0015188453850789867,
+      "flammability": 1.0,
+      "heat": 0.2
+    },
+    {
+      "expected": 0.0,
+      "flammability": 0.0,
+      "heat": 0.6
+    },
+    {
+      "expected": 0.04217673372709881,
+      "flammability": 0.35,
+      "heat": 0.6
+    },
+    {
+      "expected": 0.07690950050920481,
+      "flammability": 0.65,
+      "heat": 0.6
+    },
+    {
+      "expected": 0.11584244271224271,
+      "flammability": 1.0,
+      "heat": 0.6
+    },
+    {
+      "expected": 0.0,
+      "flammability": 0.0,
+      "heat": 1.0
+    },
+    {
+      "expected": 0.2828713311360143,
+      "flammability": 0.35,
+      "heat": 1.0
+    },
+    {
+      "expected": 0.4607090188331983,
+      "flammability": 0.65,
+      "heat": 1.0
+    },
+    {
+      "expected": 0.6132589765454988,
+      "flammability": 1.0,
+      "heat": 1.0
+    },
+    {
+      "expected": 0.0,
+      "flammability": 0.0,
+      "heat": 1.5
+    },
+    {
+      "expected": 0.8142365613587662,
+      "flammability": 0.35,
+      "heat": 1.5
+    },
+    {
+      "expected": 0.9561110961266855,
+      "flammability": 0.65,
+      "heat": 1.5
+    },
+    {
+      "expected": 0.9918470462982986,
+      "flammability": 1.0,
+      "heat": 1.5
+    }
+  ],
+  "schema": "ignition_ember_cases_v1",
+  "source": "design/specs/2026-12-01-ignition-engine-proof/sim/embers.py",
+  "source_heat_cases": [
+    {
+      "born": 0,
+      "dryness": 0.3,
+      "ends": 2208,
+      "expected": 0.4861205077872778,
+      "fuel": "DRY",
+      "starts_at": 1.35,
+      "tick": 60
+    },
+    {
+      "born": 0,
+      "dryness": 0.3,
+      "ends": 2208,
+      "expected": 0.506234148148343,
+      "fuel": "DRY",
+      "starts_at": 1.35,
+      "tick": 300
+    },
+    {
+      "born": 0,
+      "dryness": 0.3,
+      "ends": 2208,
+      "expected": 0.23120358470058425,
+      "fuel": "DRY",
+      "starts_at": 1.35,
+      "tick": 2088
+    },
+    {
+      "born": 0,
+      "dryness": 0.7,
+      "ends": 2208,
+      "expected": 0.9886271001067108,
+      "fuel": "DRY",
+      "starts_at": 1.35,
+      "tick": 60
+    },
+    {
+      "born": 0,
+      "dryness": 0.7,
+      "ends": 2208,
+      "expected": 1.0295323687061808,
+      "fuel": "DRY",
+      "starts_at": 1.35,
+      "tick": 300
+    },
+    {
+      "born": 0,
+      "dryness": 0.7,
+      "ends": 2208,
+      "expected": 0.4702005486607387,
+      "fuel": "DRY",
+      "starts_at": 1.35,
+      "tick": 2088
+    },
+    {
+      "born": 0,
+      "dryness": 1.0,
+      "ends": 2208,
+      "expected": 1.3655070443462858,
+      "fuel": "DRY",
+      "starts_at": 1.35,
+      "tick": 60
+    },
+    {
+      "born": 0,
+      "dryness": 1.0,
+      "ends": 2208,
+      "expected": 1.422006034124559,
+      "fuel": "DRY",
+      "starts_at": 1.35,
+      "tick": 300
+    },
+    {
+      "born": 0,
+      "dryness": 1.0,
+      "ends": 2208,
+      "expected": 0.6494482716308546,
+      "fuel": "DRY",
+      "starts_at": 1.35,
+      "tick": 2088
+    },
+    {
+      "born": 0,
+      "dryness": 0.3,
+      "ends": 1794,
+      "expected": 0.44939235044963044,
+      "fuel": "GREEN",
+      "starts_at": 1.35,
+      "tick": 60
+    },
+    {
+      "born": 0,
+      "dryness": 0.3,
+      "ends": 1794,
+      "expected": 0.4675046070162445,
+      "fuel": "GREEN",
+      "starts_at": 1.35,
+      "tick": 300
+    },
+    {
+      "born": 0,
+      "dryness": 0.3,
+      "ends": 1794,
+      "expected": 0.20976840927461043,
+      "fuel": "GREEN",
+      "starts_at": 1.35,
+      "tick": 1674
+    },
+    {
+      "born": 0,
+      "dryness": 0.7,
+      "ends": 1794,
+      "expected": 0.9139327576559899,
+      "fuel": "GREEN",
+      "starts_at": 1.35,
+      "tick": 60
+    },
+    {
+      "born": 0,
+      "dryness": 0.7,
+      "ends": 1794,
+      "expected": 0.9507677962914632,
+      "fuel": "GREEN",
+      "starts_at": 1.35,
+      "tick": 300
+    },
+    {
+      "born": 0,
+      "dryness": 0.7,
+      "ends": 1794,
+      "expected": 0.42660766380566834,
+      "fuel": "GREEN",
+      "starts_at": 1.35,
+      "tick": 1674
+    },
+    {
+      "born": 0,
+      "dryness": 1.0,
+      "ends": 1794,
+      "expected": 1.2623380630607597,
+      "fuel": "GREEN",
+      "starts_at": 1.35,
+      "tick": 60
+    },
+    {
+      "born": 0,
+      "dryness": 1.0,
+      "ends": 1794,
+      "expected": 1.3132151882478778,
+      "fuel": "GREEN",
+      "starts_at": 1.35,
+      "tick": 300
+    },
+    {
+      "born": 0,
+      "dryness": 1.0,
+      "ends": 1794,
+      "expected": 0.5892371047039618,
+      "fuel": "GREEN",
+      "starts_at": 1.35,
+      "tick": 1674
+    },
+    {
+      "born": 0,
+      "dryness": 0.3,
+      "ends": 2760,
+      "expected": 0.5347949859231313,
+      "fuel": "BRUSH",
+      "starts_at": 1.35,
+      "tick": 60
+    },
+    {
+      "born": 0,
+      "dryness": 0.3,
+      "ends": 2760,
+      "expected": 0.5570343188000616,
+      "fuel": "BRUSH",
+      "starts_at": 1.35,
+      "tick": 300
+    },
+    {
+      "born": 0,
+      "dryness": 0.3,
+      "ends": 2760,
+      "expected": 0.25904089136167613,
+      "fuel": "BRUSH",
+      "starts_at": 1.35,
+      "tick": 2640
+    },
+    {
+      "born": 0,
+      "dryness": 0.7,
+      "ends": 2760,
+      "expected": 1.0876167691245704,
+      "fuel": "BRUSH",
+      "starts_at": 1.35,
+      "tick": 60
+    },
+    {
+      "born": 0,
+      "dryness": 0.7,
+      "ends": 2760,
+      "expected": 1.1328450753124848,
+      "fuel": "BRUSH",
+      "starts_at": 1.35,
+      "tick": 300
+    },
+    {
+      "born": 0,
+      "dryness": 0.7,
+      "ends": 2760,
+      "expected": 0.5268134981625098,
+      "fuel": "BRUSH",
+      "starts_at": 1.35,
+      "tick": 2640
+    },
+    {
+      "born": 0,
+      "dryness": 1.0,
+      "ends": 2760,
+      "expected": 1.5022331065256498,
+      "fuel": "BRUSH",
+      "starts_at": 1.35,
+      "tick": 60
+    },
+    {
+      "born": 0,
+      "dryness": 1.0,
+      "ends": 2760,
+      "expected": 1.5647031426968023,
+      "fuel": "BRUSH",
+      "starts_at": 1.35,
+      "tick": 300
+    },
+    {
+      "born": 0,
+      "dryness": 1.0,
+      "ends": 2760,
+      "expected": 0.7276429532631351,
+      "fuel": "BRUSH",
+      "starts_at": 1.35,
+      "tick": 2640
+    },
+    {
+      "born": 0,
+      "dryness": 0.3,
+      "ends": 3450,
+      "expected": 0.5955744531885983,
+      "fuel": "WOOD",
+      "starts_at": 1.35,
+      "tick": 60
+    },
+    {
+      "born": 0,
+      "dryness": 0.3,
+      "ends": 3450,
+      "expected": 0.6203543699888405,
+      "fuel": "WOOD",
+      "starts_at": 1.35,
+      "tick": 300
+    },
+    {
+      "born": 0,
+      "dryness": 0.3,
+      "ends": 3450,
+      "expected": 0.2928313829925271,
+      "fuel": "WOOD",
+      "starts_at": 1.35,
+      "tick": 3330
+    },
+    {
+      "born": 0,
+      "dryness": 0.7,
+      "ends": 3450,
+      "expected": 1.2112244497431042,
+      "fuel": "WOOD",
+      "starts_at": 1.35,
+      "tick": 60
+    },
+    {
+      "born": 0,
+      "dryness": 0.7,
+      "ends": 3450,
+      "expected": 1.2616195614379788,
+      "fuel": "WOOD",
+      "starts_at": 1.35,
+      "tick": 300
+    },
+    {
+      "born": 0,
+      "dryness": 0.7,
+      "ends": 3450,
+      "expected": 0.5955334867600831,
+      "fuel": "WOOD",
+      "starts_at": 1.35,
+      "tick": 3330
+    },
+    {
+      "born": 0,
+      "dryness": 1.0,
+      "ends": 3450,
+      "expected": 1.6729619471589836,
+      "fuel": "WOOD",
+      "starts_at": 1.35,
+      "tick": 60
+    },
+    {
+      "born": 0,
+      "dryness": 1.0,
+      "ends": 3450,
+      "expected": 1.7425684550248328,
+      "fuel": "WOOD",
+      "starts_at": 1.35,
+      "tick": 300
+    },
+    {
+      "born": 0,
+      "dryness": 1.0,
+      "ends": 3450,
+      "expected": 0.8225600645857503,
+      "fuel": "WOOD",
+      "starts_at": 1.35,
+      "tick": 3330
+    }
+  ]
+}
