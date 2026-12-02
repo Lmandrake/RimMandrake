@@ -39,7 +39,9 @@ held in every seed that reached the far grass without a defence.
   **101 of 101** with the edge alone. Water crews held none of those same bins across all seeds. Both defences
   failed in every seed in **52** bins, and holds varied by seed in **13**. Holds were concentrated on the
   slow-wind side of each running row. Fully dry grass held at winds **4–9** and **13** with mixed results at
-  **10–12**. In the dampest running row, dryness .3 and winds **21–24**, both defences always lost.
+  **10–12**. Both defences always lost in the whole .3 running row at winds **21–24**. In the other running
+  rows, those losses started at wind **18** for dryness .4, **17** for .5, **14** for .6, **15** for .7, and
+  **14** for .8–1, and continued to the end of each running row.
   Late embers can relight a strip after it drains. Faster fire can also catch grass past a line before the crew
   is ready. Leaving the same strip wet for **15 s** longer raised the count to **46 of 101**. Wetting **five
   cells** instead of three for that longer spell raised it to **67 of 101**.
