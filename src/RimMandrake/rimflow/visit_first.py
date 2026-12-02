@@ -204,9 +204,9 @@ def mod_state(root, mod, now=None):
 def visit_started(st, items, events_by_id):
     """True when the owed visit has started: a ledger item of the mod's visit driver (DRIVE_<MOD>_IN_GAME...) was filed
     at or after the move that opened the visit. Read once per mod reading and ledger (st["_started"])."""
-    key = id(events_by_id)
-    if (st.get("_started") or (None,))[0] == key:
-        return st["_started"][1]
+    cached = st.get("_started")
+    if isinstance(cached, tuple) and len(cached) == 3 and cached[0] is events_by_id and cached[1] is items:
+        return cached[2]
     t0, rx, got = st.get("owed_since"), st.get("driver_rx"), False
     if rx is not None and isinstance(t0, (int, float)) and isinstance(events_by_id, dict):
         for iid in items:
@@ -216,7 +216,7 @@ def visit_started(st, items, events_by_id):
             if any(t is not None and t >= t0 for t in ts):
                 got = True
                 break
-    st["_started"] = (key, got)
+    st["_started"] = (events_by_id, items, got)
     return got
 
 
