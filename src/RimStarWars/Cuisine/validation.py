@@ -260,17 +260,23 @@ def namegen_fallback_on_bare_spawn(t):
         cells = t.spawn("RSW_RoastOnAStick", count=1, at="point")
         x, z = cells[0] if cells else t.anchor
         r = t.bridge_call("jawa/list_things", rect="%d,%d,3,3" % (x - 1, z - 1))
-        rows = (r or {}).get("things") or []
-        row = next((row for row in rows if row.get("def") == "RSW_RoastOnAStick"), None)
-        label = (row or {}).get("label", "")
-        ok = "roasted" not in label.lower()
-        t._record("bare-spawned RSW_RoastOnAStick label -> %r" % label, ok)
-        if not ok:
-            raise ExpectationFailed(
-                "bare-spawned RSW_RoastOnAStick label = %r, expected the "
-                "unchanged fallback label (not a 'Roasted ...' rename, "
-                "which needs recorded ingredients this spawn never sets)"
-                % label)
+        if t._guard():
+            if not (r or {}).get("success"):
+                raise ExpectationFailed("UNMEASURED: jawa/list_things did not answer: %r" % (r,))
+            rows = (r or {}).get("things") or []
+            row = next((row for row in rows if row.get("def") == "RSW_RoastOnAStick"), None)
+            if row is None:
+                raise ExpectationFailed(
+                    "no RSW_RoastOnAStick found at (%d,%d) after spawning: %r" % (x, z, rows))
+            label = row.get("label") or ""
+            ok = bool(label) and "roasted" not in label.lower()
+            t._record("bare-spawned RSW_RoastOnAStick label -> %r" % label, ok)
+            if not ok:
+                raise ExpectationFailed(
+                    "bare-spawned RSW_RoastOnAStick label = %r, expected the "
+                    "unchanged fallback label (not empty or a 'Roasted ...' rename, "
+                    "which needs recorded ingredients this spawn never sets)"
+                    % label)
 
 
 @suite.chain("rotting_bed_grows_marsh_fungus")
