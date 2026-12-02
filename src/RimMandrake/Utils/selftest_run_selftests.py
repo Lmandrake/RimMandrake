@@ -155,17 +155,19 @@ def _raising_is_file(self, *a, **k):
 
 Path.is_file = _raising_is_file
 try:
-    _got, _err = rs._only_names([_long, "c"]), None
-except Exception as _e:  # noqa: BLE001 - the crash is what this case watches for
-    _got, _err = None, "%s: %s" % (type(_e).__name__, _e)
-try:
-    rs._only_names(["x" * 300])
-    _refused = None
-except SystemExit as _e:
-    _refused = str(_e)
+    try:
+        _got, _err = rs._only_names([_long, "c"]), None
+    except (Exception, SystemExit) as _e:  # noqa: BLE001 - the crash or refusal is what this case watches for
+        _got, _err = None, "%s: %s" % (type(_e).__name__, _e)
+    try:
+        rs._only_names(["x" * 300])
+        _refused = None
+    except SystemExit as _e:
+        _refused = str(_e)
 finally:
     Path.is_file = _is_file
-eq(bool(_refused) and "errno 36" in _refused, True, "--only: a long entry with no comma refuses by name and errno (%s)" % _refused)
+eq(bool(_refused) and f"errno {_errno.ENAMETOOLONG}" in _refused, True,
+   "--only: a long entry with no comma refuses by name and errno (%s)" % _refused)
 eq(_got, ["selftest_name_%03d" % i for i in range(60)] + ["c"], "--only with a 1000-char comma list splits, never raises (%s)" % _err)
 _real = Path(__file__).resolve()
 eq(rs._only_names([str(_real)]), [str(_real)], "--only: an entry that IS a real file stays whole")
