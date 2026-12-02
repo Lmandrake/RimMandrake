@@ -86,8 +86,8 @@ from modcheck import Suite, ExpectationFailed
 suite = Suite("Doctrine")
 suite.toggles = ["oilWorksFoundNotBuilt", "noInfiniteHelixien"]   # DoctrineSettings.cs
 
-MEGAFAUNA_GROUPS_MEASURED = 34     # grep -c 'PatchOperationFindMod', 2026-09-17
-MEGAFAUNA_DEFNAMES_MEASURED = 413  # grep -oP defName="..." | sort -u | wc -l
+MEGAFAUNA_GROUPS_MEASURED = 23     # top-level <Operation> blocks in Patches/MegafaunaYield.xml (XML-parsed)
+MEGAFAUNA_DEFNAMES_MEASURED = 314  # unique defName="..." targets in Patches/MegafaunaYield.xml
 
 
 def _get_defs(t, defs, fields):
@@ -113,6 +113,8 @@ def no_load_or_patch_errors(t):
                     "DroidsAreMachines.xml", "MegafaunaYield.xml",
                     "NoDroidManufacture.xml"):
             r = t.bridge_call("jawa/drain_log", limit=400, contains=tag)
+            if t._guard() and not (r or {}).get("success"):
+                raise ExpectationFailed("UNMEASURED: jawa/drain_log did not answer: %r" % (r,))
             msgs = [m.get("text", "") for m in ((r or {}).get("messages") or [])]
             bad = [m for m in msgs if "error" in m.lower() or "Config error" in m]
             t._record("drain_log(%r) error lines -> %r" % (tag, bad), not bad)
@@ -127,6 +129,8 @@ def no_load_or_patch_errors(t):
             "CreateInitialComponents not found by reflection",
         ):
             r = t.bridge_call("jawa/drain_log", limit=400, contains=line)
+            if t._guard() and not (r or {}).get("success"):
+                raise ExpectationFailed("UNMEASURED: jawa/drain_log did not answer: %r" % (r,))
             msgs = [m.get("text", "") for m in ((r or {}).get("messages") or [])]
             ok = not msgs
             t._record("no log line matching %r -> %s" % (line, ok), ok)
@@ -138,23 +142,23 @@ def no_load_or_patch_errors(t):
 @suite.chain("megafauna_yield_group_count")
 def megafauna_yield_group_count(t):
     """Structural, not a live-game check: confirms this suite's own MEASURED
-    counts (module docstring's stale-walk finding #2) are what the CURRENT
-    generated file on disk carries, so a future regeneration that changes
-    the group/defName count is caught here rather than silently drifting
-    further from either stale prose figure. Reads the file directly (the
-    same measurement method used to write this suite), never the game."""
+    counts are what the CURRENT generated file on disk carries, so a future
+    regeneration that changes the top-level group/defName count is caught
+    here rather than silently drifting. Parses XML directly (comments are
+    ignored, and malformed XML fails), never the game."""
     import os
     import re
+    import xml.etree.ElementTree as ET
     with t.component("measured_counts_match_current_file", beyond_toggle=True):
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                             "Patches", "MegafaunaYield.xml")
         try:
-            with open(path, "r", encoding="utf-8") as f:
-                text = f.read()
-        except OSError as e:
-            raise ExpectationFailed("could not read %s: %s" % (path, e))
-        groups = text.count("PatchOperationFindMod")
-        defnames = len(set(re.findall(r'defName="([^"]+)"', text)))
+            root = ET.parse(path).getroot()
+        except (OSError, ET.ParseError) as e:
+            raise ExpectationFailed("could not parse %s: %s" % (path, e))
+        groups = len(root.findall("Operation"))
+        defnames = len({m.group(1) for xp in root.iter("xpath")
+                        for m in re.finditer(r'defName="([^"]+)"', xp.text or "")})
         ok = groups == MEGAFAUNA_GROUPS_MEASURED and defnames == MEGAFAUNA_DEFNAMES_MEASURED
         t._record("groups=%d (expected %d), unique defNames=%d (expected %d)"
                   % (groups, MEGAFAUNA_GROUPS_MEASURED, defnames,
@@ -162,12 +166,10 @@ def megafauna_yield_group_count(t):
         if not ok:
             raise ExpectationFailed(
                 "MegafaunaYield.xml now measures groups=%d defNames=%d, "
-                "expected %d/%d (this suite's own 2026-09-17 measurement) -- "
-                "the file was regenerated; re-measure and update this suite "
-                "AND note whether the walk doc's stale 35/424 or 42 figures "
-                "need correcting too" % (groups, defnames,
-                                          MEGAFAUNA_GROUPS_MEASURED,
-                                          MEGAFAUNA_DEFNAMES_MEASURED))
+                "expected %d/%d -- the file was regenerated; re-measure and "
+                "update this suite" % (groups, defnames,
+                                       MEGAFAUNA_GROUPS_MEASURED,
+                                       MEGAFAUNA_DEFNAMES_MEASURED))
 
 
 @suite.chain("bear_grizzly_yield_readback")
@@ -271,7 +273,7 @@ def droid_relations_fix_no_nre(t):
 
         try:
             rel = t.bridge_call("jawa/pawn_relations", pawn=pid, action="list")
-            ok = rel is not None and "error" not in (rel or {})
+            ok = isinstance(rel, dict) and rel.get("success") is True and "error" not in rel
         except Exception as e:
             ok, rel = False, str(e)
         t._record("pawn_relations(list) on OuterRim_BattleDroid -> %r" % rel, ok)
