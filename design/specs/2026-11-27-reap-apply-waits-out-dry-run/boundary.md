@@ -36,6 +36,8 @@ So `last_run.json` stayed at the 6:24 PM run until the 8:00 PM run ended, and th
 
 - **a-holder-in-its-first-instant.** Between its `flock` and the write of its name, a holder reads as the run before it
   (or as unnamed). A contender then stands down or waits by that reading. The window is microseconds.
+- **a-holder-in-its-last-instant.** `release_lock` erases the holder's name before it lets the lock go. An apply
+  contender that reads in that window (microseconds) stands down, though the holder was a dry run.
 - **an-older-reaper-holding-the-lock.** A reaper from before this page names no mode, so an apply run stands down for it.
 
 ## PROMISES (each one is owed a test of the same name)
@@ -47,3 +49,6 @@ So `last_run.json` stayed at the 6:24 PM run until the 8:00 PM run ended, and th
 - **an-unnamed-holder-reads-as-an-apply-run.** An apply run stands down for a holder that names no mode.
 - **the-holder-names-itself-until-it-ends.** The holder writes `<mode> <pid>`, a contender's open leaves it in place,
   and the name is gone when the holder ends.
+- **two-waiting-apply-runs-reap-once.** Of two apply runs that wait out one dry run (a timer run and one started by
+  hand), the first runs; the second stands down when it gets the lock, because `last_run.json` was written while it
+  waited. An apply run that died before it wrote `last_run.json` does not make the next one stand down.

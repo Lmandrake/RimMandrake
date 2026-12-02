@@ -14,7 +14,9 @@ Proves, each against the real scratch_reap.py in an isolated state dir:
 (4) a holder that names no mode (an older reaper, or the moment before the holder writes its name) is read as an apply
     run: the contender stands down, as before;
 (5) the holder names its mode and pid in run.lock, a contender's open does not erase that name, and the name is gone
-    when the holder ends.
+    when the holder ends;
+(6) of two apply runs that both wait out one dry run, the first runs and the second stands down when it gets the lock:
+    an apply run wrote last_run.json while it waited (polish line of 2026-11-28).
 Page: design/specs/2026-11-27-reap-apply-waits-out-dry-run/boundary.md (each check names its promise)."""
 import fcntl
 import os
@@ -143,11 +145,33 @@ def t_the_holder_names_itself_until_it_ends():
            "the-holder-names-itself-until-it-ends: an apply holder writes 'apply <pid>' (%r)" % named)
 
 
+def t_two_waiting_apply_runs_reap_once():
+    with tempfile.TemporaryDirectory(prefix="selftest_reap_lockwait_") as td:
+        t = Path(td)
+        env = fixture(t)
+        lk = hold(t / "state", "dry 4242\n")
+        ps = [reaper(env, "--apply"), reaper(env, "--apply")]
+        time.sleep(3)
+        lk.close()
+        outs = []
+        for p in ps:
+            try:
+                outs.append(p.communicate(timeout=QUICK_S)[0])
+            except subprocess.TimeoutExpired:
+                p.kill()
+                outs.append(p.communicate()[0])
+        ran = sum(1 for o in outs if "apply run ran while this one waited" not in o)
+        ck(all(p.returncode == 0 for p in ps) and ran == 1,
+           "two-waiting-apply-runs-reap-once: one runs, the other stands down after its wait (rc %r, tails %r)"
+           % ([p.returncode for p in ps], [o[-200:] for o in outs]))
+
+
 def main() -> int:
     t_an_apply_run_waits_out_a_dry_run()
     t_an_apply_run_stands_down_for_an_apply_run()
     t_a_dry_run_stands_down_for_any_run()
     t_an_unnamed_holder_reads_as_an_apply_run()
+    t_two_waiting_apply_runs_reap_once()
     try:
         t_the_holder_names_itself_until_it_ends()
     except AttributeError as e:             # the parent has no take_lock: a red, not a crash

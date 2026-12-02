@@ -3232,7 +3232,8 @@ def take_lock(sd: Path, apply: bool):
     An apply run waits for a DRY run that holds the lock, so a dry run started by hand never costs the hourly apply
     run its slot (a dry run writes no last_run.json: on 2026-11-27 one skipped slot aged that reading past the 2 h line
     of three live promises, LIVE_RESTORE_RM_SCRATCH_REAP). An apply run stands down for an apply run; a dry run stands
-    down for any run. A holder that names no mode (an older reaper, or the moment before a holder writes its name) is
+    down for any run. Of two apply runs that wait out one dry run, the second stands down when it gets the lock: the first
+wrote last_run.json while it waited. A holder that names no mode (an older reaper, or the moment before a holder writes its name) is
     read as an apply run. The wait has no bound of its own: a hung dry run is caught by the unit's TimeoutStartSec and by
     the age of last_run.json, as a hung apply run is."""
     fd = os.open(sd / "run.lock", os.O_RDWR | os.O_CREAT, 0o664)     # never "w": that would erase the holder's name
@@ -3247,7 +3248,16 @@ def take_lock(sd: Path, apply: bool):
             lock.close()
             return None
         print(f"a dry run ({' '.join(holder)}) holds the lock: this apply run waits for it to end", flush=True)
+        waited_from = time.time()
         fcntl.flock(lock, fcntl.LOCK_EX)
+        try:        # only an apply run writes last_run.json: one that ended while we waited has done this slot's work
+            ran = (sd / "last_run.json").stat().st_mtime >= waited_from
+        except OSError:
+            ran = False
+        if ran:
+            print("another apply run ran while this one waited: this apply run stands down")
+            lock.close()
+            return None
     lock.seek(0)
     lock.truncate()
     lock.write(f"{'apply' if apply else 'dry'} {os.getpid()}\n")
