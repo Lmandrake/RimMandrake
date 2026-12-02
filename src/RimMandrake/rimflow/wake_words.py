@@ -369,28 +369,22 @@ class Wake(object):
             self.mods_err = "FAILED: %s: %s" % (type(e).__name__, e)
 
     def _since(self):
-        """-> (epoch or None, how it was read). The previous wake of this seat, from the stamp the last wake wrote;
-        a window that never ended a turn after its wake did not tell him anything, so its own `since` carries back.
-        The first time (no stamp), the start of the old window's transcript. The earlier of the two when both read."""
-        cands = []
+        """Read from the previous wake, carrying back when its window never answered."""
         st = SR._read_json(stamp_path(self.seat, self.root)) or {}
-        self.repeat = None              # the time this window already printed the sections, or None
+        self.repeat = None
         if st.get("at"):
+            since = st.get("since") or st["at"]
             if self.me.get("sessionId") and st.get("session") == self.me.get("sessionId"):
                 self.repeat = pac(st["at"])
-                cands.append((st.get("since") or st["at"], "this window's own earlier wake read from %s" % pac(
-                    st.get("since") or st["at"])))
-            elif st.get("tx") and not SR._turn_ended_since(st["tx"], st["at"]):
-                cands.append((st.get("since") or st["at"], "the wake before last (the last woken window ended no turn)"))
-            else:
-                cands.append((st["at"], "the previous wake of %s" % self.seat))
+                return since, "this window's own earlier wake read from %s" % pac(since)
+            if st.get("tx") and not SR._turn_ended_since(st["tx"], st["at"]):
+                return since, "the wake before last (the last woken window ended no turn)"
+            return st["at"], "the previous wake of %s" % self.seat
         tx = self.old_tx or self.rec.get("tx_path")
         t0 = first_ts(tx) if tx else None
         if t0 is not None:
-            cands.append((t0, "the start of the old window %s" % os.path.basename(tx)[:8]))
-        if not cands:
-            return None, None
-        return min(cands, key=lambda c: c[0])
+            return t0, "the start of the old window %s" % os.path.basename(tx)[:8]
+        return None, None
 
     # -- the first line of the whole wake --
     def first(self):
@@ -448,6 +442,18 @@ class Wake(object):
 
     def _since_text(self):
         return "since %s, %s" % (pac(self.since), self.since_how)
+
+    def word_blocks(self):
+        """Whole owner messages for the bounded wake. Each block fits or stays in the full view."""
+        if self.since is None or self.ledger is None:
+            return self._his_words() + self._homeless()
+        events = self.ledger.his_words(self.since)
+        blocks = ["== HIS WORDS SINCE THE PREVIOUS WAKE (%d)" % len(events)]
+        blocks.extend("UNMEASURED line: " + line for line in self.ledger.owner_bad())
+        for event in events:
+            head = "- %s %s (%s)" % (pac(event["_ts"]), event.get("id") or "(no item)", event_ref(event))
+            blocks.append("\n".join([head] + words_lines(event)))
+        return blocks + self._homeless()
 
     def _his_words(self):
         head = "\n== HIS WORDS SINCE THE PREVIOUS WAKE"

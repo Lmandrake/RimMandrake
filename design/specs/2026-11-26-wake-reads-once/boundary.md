@@ -1,6 +1,6 @@
-# BOUNDARY: a Conductor window's first turn prints the log tail, the owed list and the last reply once
+# BOUNDARY: a Conductor window prints its wake once
 
-Code: `src/RimMandrake/rimflow/seat_restart.py` (`cmd_wake`, `cmd_last_reply`, `_wake_log_tail`, `READ_ONCE`) and
+Code: `src/RimMandrake/rimflow/seat_restart.py` (`cmd_wake`, `cmd_last_reply`, `_wake_log_tail`) and
 `src/RimMandrake/Utils/handoff.py` (`wake`, `show_last_reply`, `owed_shown`).
 Item: `RIMMANDRAKE_SLIM_RUN_END_WAKES_WINDOW_HIT_400K_IN_TWO_HOURS`. Tests: `src/RimMandrake/rimflow/selftest_wake_reads_once.py`.
 The once-per-window rule of his words is on `design/specs/2026-11-23-wake-his-words/boundary.md`; this page uses the same
@@ -22,12 +22,11 @@ the parent code and 33,761 on this code `[measured 2026-11-26]`.
 
 ## PROMISES
 
-- **a-restart-wake-then-handoff-prints-once.** After `seat_restart.py wake`, `handoff.py --wake`'s last-reply read in the
-  same window prints one line that names `--again` in place of the last reply, the top lines, his words, the owed list
-  and the log tail. `--again` prints them whole.
-- **handoff-first-then-restart-wake-prints-once.** After the last-reply read, `seat_restart.py wake` in the same window
-  prints that line in their place, and the rest of its wake.
-- **a-fleet-launch-reads-everything-once.** In a window no restart made, the last-reply read prints the last reply, the
-  owed list and the log tail.
-- **handoff-prints-no-second-owed.** `handoff.py --wake` prints its own owed list only when the last-reply read printed
-  neither the owed list nor the line that says it was printed.
+- **short-wakes-print-once-in-either-order.** Both wake commands call the same short view.
+  The first prints the owner's words, the owed summary and live jobs. The second points
+  to the full command when the first printed all words.
+- **full-context-is-available-after-the-short-wake.** The explicit full view prints the
+  last reply, the owed list, the log tail and the handoff after either short wake.
+
+The current budget and overflow behavior are in the
+[Gates boundary](../2026-12-01-slender-pipeline/gates/boundary.md).

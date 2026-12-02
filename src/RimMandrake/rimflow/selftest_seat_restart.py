@@ -1706,13 +1706,14 @@ def test_g6_wake_lists_his_messages_after_the_goodbye():
                                   "req_ts": SR._ts("1970-01-12T13:46:00Z"), "ticket": "GOODBYE", "gen": "g6",
                                   "tx_path": tx, "tx_offset": len(first) + 1})
         out = io.StringIO()
-        with contextlib.redirect_stdout(out):
+        with contextlib.redirect_stdout(out), patch.object(SR, "_live_jobs", return_value=[]):
             rc = SR.main(["wake", "--seat", "BENCH", "--gen", "g6"])
         o = _replay_only(out.getvalue())
     finally:
         SR._schedule = saved
         os.environ.pop("CLAUDE_CONFIG_DIR", None)
-    check(rc == 0 and "conductor note ABC" in o, "G6 wake prints the Conductor log tail (%r)" % o[:120])
+    check(rc == 0 and "conductor note ABC" not in o and "wake --seat BENCH --full" in o,
+          "G6 the compact wake points to the full log instead of printing it (%r)" % o[:120])
     # only the section of his messages: the rest of the wake prints the live queue, whose titles may say "a program"
     # (RIMMANDRAKE_STUDY_STUCK_ITEMS_HE_ASKS_WHO_UNSTICKS_THEM's wait made this red on 2026-11-26)
     his = o.split("== his messages to the old window")[-1].split("\n== ")[0] if "== his messages to the old window" in o else ""
@@ -2041,7 +2042,7 @@ def test_h5_wake_gives_every_message_whole():
                                   "input_ts": GB_T, "tx_offset": ends[0], "ticket": "GOODBYE", "gen": "g5",
                                   "tx_path": p})
         out = io.StringIO()
-        with contextlib.redirect_stdout(out):
+        with contextlib.redirect_stdout(out), patch.object(SR, "_live_jobs", return_value=[]):
             SR.main(["wake", "--seat", "BENCH", "--gen", "g5"])
         o = out.getvalue()
     finally:
@@ -2254,7 +2255,7 @@ def _wake(rec, gen):
         SR._schedule = lambda: sch
         SR.write_killed("BENCH", rec)
         out = io.StringIO()
-        with contextlib.redirect_stdout(out):
+        with contextlib.redirect_stdout(out), patch.object(SR, "_live_jobs", return_value=[]):
             SR.main(["wake", "--seat", "BENCH"] + (["--gen", gen] if gen else []))
         return _replay_only(out.getvalue()), SR._read_json(SR.killed_path("BENCH")) or {}
     finally:

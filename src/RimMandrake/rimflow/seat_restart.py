@@ -59,6 +59,7 @@ import json
 import math
 import os
 import re
+import shlex
 import signal
 import subprocess
 import sys
@@ -3128,25 +3129,25 @@ def inherited_gaps():
     return [] if rec.get("aborted") else rec.get("gaps") or []
 
 
-def _wake_gaps(rec, cfg):
+def _wake_gaps(rec, cfg, emit=print):
     """B2 step 4: what the old window left off the ledger, printed until it is recorded or dismissed, on every wake."""
     if rec.get("closeout") not in ("partial", "unmeasured"):
         return
-    print("\n== the old window's close-out was %s." % rec["closeout"].upper())
+    emit("\n== the old window's close-out was %s." % rec["closeout"].upper())
     if rec["closeout"] == "unmeasured":
-        print("UNMEASURED: nothing checked his messages against the ledger. Check them in %s." % rec.get("tx_path"))
+        emit("UNMEASURED: nothing checked his messages against the ledger. Check them in %s." % rec.get("tx_path"))
     try:
         import conductor_closeout as CC
         gaps = CC.still_open(rec.get("gaps"), REPO, CC.dismissed_path(cfg.get("seat_log")))
     except Exception:  # noqa: BLE001 - the wake must reach its last line; the stored gaps stand
         gaps = rec.get("gaps") or []
     if not gaps:
-        print("Its gaps have since been recorded.")
+        emit("Its gaps have since been recorded.")
         return
-    print("His messages with no words on the ledger. Do these FIRST: `cli.py note <ITEM> --text ... --owner-said "
+    emit("His messages with no words on the ledger. Do these FIRST: `cli.py note <ITEM> --text ... --owner-said "
           "\"<his words>\"`, or `conductor_closeout.py dismiss --key <key> --why ...` if it ruled on nothing:")
     for g in gaps:
-        print("- key %s at %s:\n%s" % (g.get("key"), _iso(g.get("ts") or 0), g.get("text") or "(no text)"))
+        emit("- key %s at %s:\n%s" % (g.get("key"), _iso(g.get("ts") or 0), g.get("text") or "(no text)"))
 
 
 def kick_handoff(cfg):
@@ -3482,19 +3483,13 @@ READ_ONCE = ("\n== the old window's LAST REPLY, the top lines, his words, the ow
 
 
 def cmd_last_reply(args):
-    """The re-show for a wake no restart made: handoff.py --wake runs it, so the tile's first launch shows it too. For
-    the Conductor it is the whole first read of that launch: the top lines, the old window's last reply, his words, the
-    owed list and the seat log tail. A window whose wake printed them already gets one line (READ_ONCE) instead
-    (RIMMANDRAKE_SLIM_RUN_END_WAKES_WINDOW_HIT_400K_IN_TWO_HOURS: c95f9ab4's first turn printed each twice)."""
+    """On demand, show the previous reply, owner words, owed list and Conductor log tail."""
     seat = (args.seat or doorbell.seat_name() or "").upper()
     seat = SEAT_ALIAS.get(seat, seat)
     cfg = config(_schedule()).get(seat) or {}
     if cfg.get("kind") == "conductor":
         rec = _read_json(killed_path(seat)) or {}
         ww = _wake_words(seat, cfg, rec)     # a window no restart made (a boot, crash or account switch) wakes here only
-        if ww is not None and ww.repeat and not getattr(args, "again", False):
-            print(READ_ONCE % (ww.repeat, seat))
-            return 0
         if ww is not None:
             ww.repeat = None                 # --again: the sections whole too
             print("\n".join(ww.first()))
@@ -3508,7 +3503,7 @@ def cmd_last_reply(args):
     return 0
 
 
-def _wake_conductor(seat, cfg, rec, gen=None, root=None, me=None):
+def _wake_conductor(seat, cfg, rec, gen=None, root=None, me=None, emit=print):
     """The Conductor's wake read after a goodbye restart: EVERY message he sent the old window after his goodbye, read
     in full from the killed record's byte cursor in the transcript the record names (review 1 P1-5; review 2 P1-4).
     Bound to ONE restart (review 2 P1-5): a token for another restart is refused and an aborted record is never read.
@@ -3516,23 +3511,25 @@ def _wake_conductor(seat, cfg, rec, gen=None, root=None, me=None):
     told him anything, so the next window reads it again, with or without the token (a fallback window has none).
     me: the reading window's session file, whose ended turn proves the read; without it the read proves nothing."""
     if not rec:
-        print("\n== no restart record: this window was not made by a goodbye restart (a fleet launch or boot).")
+        emit("\n== no restart record: this window was not made by a goodbye restart (a fleet launch or boot).")
         return
     if rec.get("aborted"):
-        print("\n== no restart record: the last restart (%s) was ABORTED before any kill (%s); the old window was "
+        emit("\n== no restart record: the last restart (%s) was ABORTED before any kill (%s); the old window was "
               "never killed, so there is nothing to recover." % (rec.get("gen") or "?", str(rec["aborted"])))
         return
-    _wake_gaps(rec, cfg)
     if answered(rec):
-        print("\n== restart %s was already recovered by a wake at %s: not replayed." % (rec.get("gen"), _iso(rec["woken_at"])))
+        _wake_gaps(rec, cfg, emit=emit)
+        emit("\n== restart %s was already recovered by a wake at %s: not replayed." % (rec.get("gen"), _iso(rec["woken_at"])))
         return
     if gen and rec.get("gen") != gen:
-        print("\n== no restart record for this window: the killed record is restart %s, this window was given %s. It is "
+        emit("\n== no restart record for this window: the killed record is restart %s, this window was given %s. It is "
               "NOT replayed (it may be an older restart's, already answered). If the fleet launcher opened this window "
               "right after a goodbye restart, the owner's messages are in %s after byte %s." % (
                   rec.get("gen") or "(none)", gen, rec.get("tx_path") or "?", rec.get("tx_offset")))
         return
-    print(SAY_FIRST)
+    if emit(SAY_FIRST) is False:
+        return
+    _wake_gaps(rec, cfg, emit=emit)
     me = me or {}
     mine = transcript_for(me, cfg) if me.get("sessionId") else None
     prior = [t for t in list(rec.get("prior_tx") or []) + [rec.get("woken_tx")] if t and t != mine]
@@ -3544,11 +3541,11 @@ def _wake_conductor(seat, cfg, rec, gen=None, root=None, me=None):
     path = rec.get("tx_path")
     off = rec.get("tx_offset")
     since = rec.get("input_ts") or rec.get("req_ts") or rec.get("killed_at") or 0
-    print("\n== his messages to the old window %s after his goodbye at %s (read in full from byte %s of %s):" % (
+    emit("\n== his messages to the old window %s after his goodbye at %s (read in full from byte %s of %s):" % (
         rec.get("session_id"), _iso(since), off, path))
     msgs = human_since_offset(path, off) if path and off is not None else None
     if msgs is None:
-        print("UNMEASURED: the old transcript %s is unreadable, shorter than the cursor, has a malformed record, or "
+        emit("UNMEASURED: the old transcript %s is unreadable, shorter than the cursor, has a malformed record, or "
               "the killed record names no transcript/cursor. Say so to him in one line; ask whether he sent anything "
               "after his goodbye." % path)
         return                           # not consumed: a later read may still recover them
@@ -3561,20 +3558,26 @@ def _wake_conductor(seat, cfg, rec, gen=None, root=None, me=None):
         if sc is None or sc["malformed"] or sc["torn"]:
             blind.append(tx)
     msgs = [r for r in msgs if _msg_key(r) not in done]
+    shown = []
     if not msgs:
-        print("(none)")
+        emit("(none)")
     else:
         for r in msgs:
             extra = _non_text(r)
-            print("- %s [record %s]%s:\n%s" % (
+            emitted = emit("- %s [record %s]%s:\n%s" % (
                 _iso(_ts(r.get("timestamp"))), r.get("uuid") or "?",
                 " (+ %s: open the record in the transcript to see it)" % ", ".join(extra) if extra else "",
                 _text(r).strip() or "(no text)"))
-        print("Answer these FIRST, before anything else.")
+            if emitted is not False:
+                shown.append(_msg_key(r))
+        if shown:
+            emit("Answer these FIRST, before anything else.")
     for tx in blind:
-        print("UNMEASURED: %s could not be read to its end. Say so to him in one line; ask what he sent that window." % tx)
+        emit("UNMEASURED: %s could not be read to its end. Say so to him in one line; ask what he sent that window." % tx)
+    if len(shown) < len(msgs):
+        return
     _rewrite_own_killed(seat, dict(rec, woken_at=time.time(), woken_by=me.get("sessionId") or "unknown", owed=len(msgs),
-                                   shown=[_msg_key(r) for r in msgs]), root)
+                                   shown=shown), root)
 
 
 # B4 (design/RimMandrake/conductor_briefing_2026-10-28.md, CONDUCTOR_PROMPT_WIRE_SEND_IT_AGAIN_LINE): whether the RC
@@ -3732,7 +3735,7 @@ def _wake_designer_turns():
         print("- UNMEASURED " + b)
 
 
-def _wake_words(seat, cfg, rec):
+def _wake_words(seat, cfg, rec, report=print):
     """The Conductor's reading of his words (wake_words.py; RIMMANDRAKE_SHOW_HIS_WORDS_AT_WAKE_FRESH_WINDOW_DENIED_A_
     MOD_PASS): built by a program from the OWNER shard, the stage records and the window transcripts, never by the dying
     window. -> a Wake, or None with the cause printed. Nothing here may stop the wake."""
@@ -3746,7 +3749,7 @@ def _wake_words(seat, cfg, rec):
             old_tx = None
         return WW.Wake(seat, cfg, rec, me, old_tx=old_tx)
     except Exception as e:                                     # noqa: BLE001 - said, never silent
-        print("== HIS WORDS, EACH MOD NOW, HIS MESSAGES WITH NO HOME: FAILED (%s: %s). Read the OWNER shard "
+        report("== HIS WORDS, EACH MOD NOW, HIS MESSAGES WITH NO HOME: FAILED (%s: %s). Read the OWNER shard "
               "(infrastructure/state/ledger/events/OWNER.jsonl) yourself before you tell him he has not said a thing."
               % (type(e).__name__, e))
         return None
@@ -3792,22 +3795,140 @@ def cmd_words(args):
     return 0
 
 
+WAKE_BYTES = 8192  # the 56 KB brief took about seven minutes before the window's first reply
+
+
+def _compact_owed(seat):
+    try:
+        import conductor_stops
+        import owed
+        from rimflow import model
+        events = model.read()
+        world = model.replay(events)
+        act, wait = owed.split(world, seat)
+        oldest = sorted(act + wait, key=lambda item: (item.created_at or "", item.id))[:5]
+        counts = [owed.banner(world, seat)]
+        for name, (rows, _) in (("stops", conductor_stops.load()), ("asks", conductor_stops.asks(events, world))):
+            counts.append("%s: %s" % (name, len(rows) if rows is not None else "could not look"))
+        return [" | ".join(counts)] + ["  %s %s" % (
+            item.id, " ".join((item.title or "").split())[:80]) for item in oldest]
+    except Exception as e:  # a failed ledger reading must remain visible in the wake
+        return ["OWED could not be read (%s)" % type(e).__name__]
+
+
+def _live_jobs():
+    import socket
+    import detached_helper
+    argv = ["systemctl", "--user", "list-units", "--type=service", "--state=activating,running",
+            "--no-legend", "--no-pager", "rm-detached-*", "rm-role-*", "rm-codex-job-*", "rm-gemini-job-*"]
+    local = socket.gethostname().lower()
+    sources = [(local, argv)]
+    for host in ("archmagi", "stevedesktop"):
+        if host != local:
+            sources.append((host, ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", host + "-wsl",
+                                   shlex.join(argv)]))
+    lines = []
+    for host, command in sources:
+        try:
+            result = subprocess.run(command, check=True, capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                                    # budget: danger=a stuck job listing holds the wake; longest=0.25s
+                                    # budget: evidence=measured on SteveDesktop and Archmagi, 2026-12-01
+                                    timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            lines.append("%s: live jobs could not be read" % host)
+            continue
+        for line in result.stdout.splitlines():
+            fields = line.split()
+            if not fields:
+                continue
+            unit = fields[0]
+            try:
+                rec = detached_helper.read_record(unit.removesuffix(".service"), create=False)
+            except Exception:  # the unit is live even if its ticket record could not be read
+                rec = None
+            rec = rec if isinstance(rec, dict) else {}
+            lines.append("%s %s%s" % (host, unit, " " + rec["item"] if rec.get("item") else ""))
+    return lines
+
+
+def _compact_conductor_wake(seat, cfg, rec, args):
+    full = "Full wake: python3 src/RimMandrake/rimflow/seat_restart.py wake --seat %s --full" % seat
+    overflow = "More entries in the full wake."
+    no_stamp = "The wake stamp could not be written."
+    used = len((overflow + "\n" + full + "\n" + no_stamp + "\n").encode("utf-8"))
+    omitted = False
+
+    def add(block, reserve=0):
+        nonlocal used, omitted
+        size = len((block + "\n").encode("utf-8"))
+        if used + size + reserve > WAKE_BYTES:
+            omitted = True
+            return False
+        print(block, flush=True)
+        used += size
+        return True
+
+    # Keep the owed summary visible when the owner's words are long.
+    again = getattr(args, "again", False)
+    ww = _wake_words(seat, cfg, rec, add)
+    pid = doorbell.claude_ancestor()
+    me = session_file(pid) if pid else None
+    if ww is not None and ww.repeat and not again and (
+            not rec or rec.get("aborted") or (me and rec.get("woken_at") and rec.get("woken_by") == me.get("sessionId"))
+            or answered(rec)):
+        print("The short wake was already printed in this window. " + full)
+        return 0
+    summary = _compact_owed(seat) + ["== LIVE JOBS"]
+    reason = hard_stop_reason()
+    account = "Account status: " + reason if reason else ""
+    account_bytes = len((account + "\n").encode("utf-8")) if account else 0
+    reserve = sum(len((line + "\n").encode("utf-8")) for line in summary) + account_bytes
+    if rec:
+        _wake_conductor(seat, cfg, rec, gen=args.gen, me=me,
+                        emit=lambda block: add(block, reserve))
+    if ww is not None and (not ww.repeat or again):
+        try:
+            blocks = ww.word_blocks()
+        except Exception as e:  # an unread section must not hide owed work
+            add("HIS WORDS could not be read (%s)" % type(e).__name__, reserve)
+            ww = None
+        else:
+            for block in blocks:
+                add(block, reserve)
+    words_complete = not omitted
+    for line in summary:
+        add(line, account_bytes)
+    for row in _live_jobs():
+        add(row, account_bytes)
+    if account:
+        add(account)
+    if omitted:
+        print(overflow)
+    print(full, flush=True)
+    if words_complete and ww is not None and not ww.repeat:
+        try:
+            ww.stamp()
+        except OSError:
+            print(no_stamp)
+    return 0
+
+
 def cmd_wake(args):
     seat = (args.seat or doorbell.seat_name() or "").upper()
     seat = SEAT_ALIAS.get(seat, seat)
     cfg = config(_schedule()).get(seat) or {}
-    ww = _wake_words(seat, cfg, _read_json(killed_path(seat)) or {}) if cfg.get("kind") == "conductor" else None
-    once = ww is not None and bool(ww.repeat) and not getattr(args, "again", False)   # handoff.py --wake ran first
-    if ww is not None and not once:
+    conductor = cfg.get("kind") == "conductor" or seat == "BENCH"
+    rec = _read_json(killed_path(seat)) or {}
+    if conductor and not getattr(args, "full", False):
+        return _compact_conductor_wake(seat, cfg, rec, args)
+    ww = _wake_words(seat, cfg, rec) if conductor else None
+    if ww is not None:
+        ww.repeat = None
         print("\n".join(ww.first()))       # a version passed since the previous wake is the first line of the wake
     reason = hard_stop_reason()
     if reason:
         print("Account status: " + reason)
-    if once:
-        print(READ_ONCE % (ww.repeat, seat))
-    else:
-        _wake_log_tail(seat, cfg, args.lines)
-    rec = _read_json(killed_path(seat)) or {}
+    _wake_log_tail(seat, cfg, args.lines)
     if rec:
         print("\n== the restart that made this window: killed %s at %s after ticket %s" % (
             rec.get("session_id"), _iso(rec.get("killed_at") or 0), rec.get("ticket") or "-"))
@@ -3827,15 +3948,18 @@ def cmd_wake(args):
             print("- %s: %s" % (path, ", ".join(risks)))
     _wake_receipts(seat, cfg, rec)
     _wake_designer_turns()
-    if cfg.get("kind") == "conductor":
+    if conductor:
         pid = doorbell.claude_ancestor()
-        if not once:
-            _wake_last_reply(rec, cfg, (session_file(pid) or {}).get("sessionId") if pid else None)
-            _print_words(ww)
-            _wake_owed()
+        _wake_last_reply(rec, cfg, (session_file(pid) or {}).get("sessionId") if pid else None)
+        _print_words(ww)
+        _wake_owed()
         _wake_conductor(seat, cfg, rec, gen=args.gen, me=session_file(pid) if pid else None)
         _stamp_words(ww)
-        return 0
+        print("\n== LIVE JOBS\n" + "\n".join(_live_jobs()))
+        print("\n== handoff pointers")
+        sys.path.insert(0, UTILS)
+        import handoff
+        return handoff.wake(full=True, show_context=False, seat_name=seat)
     print("\n== handoff pointers (handoff.py --wake)")
     try:
         r = subprocess.run([sys.executable, os.path.join(UTILS, "handoff.py"), "--wake"], cwd=REPO,
@@ -4048,11 +4172,11 @@ def main(argv=None):
     r.add_argument("--pid", type=int, help=argparse.SUPPRESS)
     w = sub.add_parser("wake", help="the fresh window's first read")
     w.add_argument("--seat")
+    w.add_argument("--full", action="store_true", help="print the full Conductor context and handoff")
     w.add_argument("--lines", type=int, default=40)
     w.add_argument("--gen", help="the restart generation the relaunch prompt carries (binds the wake to that restart)")
-    w.add_argument("--again", action="store_true", help="print the last reply, owed list and log tail although this "
-                   "window's wake printed them")
-    lr = sub.add_parser("last-reply", help="re-show the dead Conductor window's last reply (handoff.py --wake runs it)")
+    w.add_argument("--again", action="store_true", help="print the compact wake again in this window")
+    lr = sub.add_parser("last-reply", help="re-show the dead Conductor window's last reply")
     lr.add_argument("--seat")
     lr.add_argument("--again", action="store_true", help="print them although this window's wake printed them")
     lr.add_argument("--lines", type=int, default=40)

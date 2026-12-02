@@ -15,6 +15,8 @@ import json
 import os
 import sys
 import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_send_again_")
@@ -93,6 +95,80 @@ def test_s4_on_the_wake_path():
     check('cfg.get("kind") == "conductor"' in src and "_wake_conductor(" in src,
           "S4 cmd_wake's Conductor branch calls _wake_conductor")
     check("SAY_FIRST" in inspect.getsource(SR._wake_conductor), "S4 _wake_conductor prints SAY_FIRST")
+
+
+def test_compact_wake_orders_whole_words_owed_and_jobs_under_8_kib():
+    words = "his exact words \n" + "é" * 2500 + " END OF WORDS"
+    very_long = "longer than the screen " + "世界" * 5000
+    section = ["== HIS WORDS", "- one\n" + words, "- two\n" + very_long]
+    ww = SimpleNamespace(repeat=None, _his_words=lambda: section, _homeless=lambda: [],
+                         first=lambda: [], sections=lambda: section, word_blocks=lambda: section, stamp=lambda: None)
+    with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": CFG},
+                        hard_stop_reason=lambda: None, _wake_words=lambda *args: ww,
+                        _read_json=lambda path: {}, _wake_owed=lambda: print("OWED " + "x" * 6000)), \
+            patch.object(SR, "_compact_owed", return_value=["OWED 8", "OLDEST_ITEM"], create=True), \
+            patch.object(SR, "_live_jobs", return_value=["UNIT_ONE", "UNIT_TWO"], create=True), \
+            contextlib.redirect_stdout(io.StringIO()) as out:
+        SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
+    printed = out.getvalue()
+    check(len(printed.encode("utf-8")) <= 8192, "Conductor wake stays within 8192 UTF-8 bytes")
+    check(words in printed and very_long not in printed and "longer than the screen" not in printed,
+          "owner words are printed only in whole messages")
+    check(0 <= printed.find(words) < printed.find("OWED 8") < printed.find("OLDEST_ITEM") <
+          printed.find("UNIT_ONE") < printed.find("UNIT_TWO"), "owner words, owed counts and live units are in order")
+    check("wake --seat BENCH --full" in printed, "wake names the full view command")
+
+
+def test_wake_does_not_mark_words_shown_if_output_fails():
+    stamps = []
+    ww = SimpleNamespace(repeat=None, word_blocks=lambda: ["owner words"], stamp=lambda: stamps.append(True))
+
+    class BrokenOutput(io.StringIO):
+        def write(self, text):
+            raise BrokenPipeError("the reader went away")
+
+    with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": CFG},
+                        hard_stop_reason=lambda: None, _wake_words=lambda *args: ww,
+                        _read_json=lambda path: {}, _compact_owed=lambda seat: [], _live_jobs=lambda: []), \
+            contextlib.redirect_stdout(BrokenOutput()):
+        try:
+            SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
+        except BrokenPipeError:
+            pass
+    check(not stamps, "a wake whose output was lost leaves the owner's words due")
+
+
+def test_owner_words_cannot_be_displaced_by_live_jobs():
+    word = "The owner ordered a stop."
+    ww = SimpleNamespace(repeat=None, word_blocks=lambda: [word], stamp=lambda: None)
+    jobs = ["LIVE_UNIT_%03d " % n + "x" * 100 for n in range(100)]
+    with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": CFG},
+                        hard_stop_reason=lambda: None, _wake_words=lambda *args: ww,
+                        _read_json=lambda path: {}, _compact_owed=lambda seat: ["OWED 1"],
+                        _live_jobs=lambda: jobs), contextlib.redirect_stdout(io.StringIO()) as out:
+        SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
+    printed = out.getvalue()
+    check(printed.startswith(word) and "OWED 1" in printed and "More entries" in printed,
+          "the owner words and counts survive a large live job list")
+    check(len(printed.encode("utf-8")) <= 8192, "the overflow still obeys the byte budget")
+
+
+def test_compact_goodbye_keeps_send_again():
+    old = _tx("goodbye_full", [_u("1970-01-12T13:45:00Z", "goodbye")])
+    SR.write_killed("BENCH", {"seat": "BENCH", "gen": "g1", "tx_path": old,
+                             "tx_offset": os.path.getsize(old), "killed_at": 1e6})
+    word = "a" * (SR.WAKE_BYTES - 220)
+    ww = SimpleNamespace(repeat=None, word_blocks=lambda: [word], stamp=lambda: None)
+    try:
+        with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": CFG},
+                            hard_stop_reason=lambda: None, _wake_words=lambda *args: ww,
+                            _compact_owed=lambda seat: ["OWED 1"], _live_jobs=lambda: []), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen="g1", again=False, full=False))
+        check(LINE in out.getvalue() and len(out.getvalue().encode("utf-8")) <= 8192,
+              "the bounded goodbye wake keeps the send-again line")
+    finally:
+        os.unlink(SR.killed_path("BENCH"))
 
 
 def main():

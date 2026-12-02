@@ -288,7 +288,7 @@ def events():
     return out
 
 
-def handoff_files(all_seats=False):
+def handoff_files(all_seats=False, *, seat_name=None):
     """Handoffs on disk, unordered — ordering is never by name here.
 
     `all_seats` serves --harvest and --cull, which sweep the whole corpus and
@@ -302,7 +302,7 @@ def handoff_files(all_seats=False):
              if _HANDOFF_RE.match(fn) and fn.endswith(".md")]
     if all_seats:
         return names
-    s = _canonical(seat())
+    s = _canonical(seat_name or seat())
     return [fn for fn in names if _canonical(_HANDOFF_RE.match(fn).group(1)) == s]
 
 
@@ -340,7 +340,7 @@ def _to_utc_z(iso_ts):
     return dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def previous_handoff():
+def previous_handoff(*, seat_name=None):
     """(path, iso-timestamp) of the newest handoff for this seat, or (None, None).
 
     Timestamp comes from git, not the filesystem: a shared worktree gets touched
@@ -360,7 +360,7 @@ def previous_handoff():
     #     (RIMMANDRAKE_FIX_WAKE_HANDOFF_PICK_EDITED_OLD_FILE_WON).
     best = (None, None)
     times = _corpus_add_times()
-    for fn in handoff_files():
+    for fn in handoff_files(seat_name=seat_name):
         ts = times.get(fn)
         if ts and (best[1] is None or ts > best[1]):
             best = (fn, ts)
@@ -782,22 +782,26 @@ def pointer_ids(text):
     return list(dict.fromkeys(ids))
 
 
-def wake():
+def wake(full=False, show_context=True, *, seat_name=None):
     """The READ side of the ritual: print this seat's latest committed handoff
     with each pointer's CURRENT ledger state. Consumption audit 2026-09-17:
     46 of 76 pointers were never consumed — a handoff nobody is obliged to
     read is write-only by construction. Run on the first turn after a reboot."""
-    from account_stop_notice import hard_stop_reason
-    reason = hard_stop_reason()
-    if reason:
-        print("Account status: " + reason)
-    said = show_last_reply() or ""
-    if not owed_shown(said):        # last-reply prints it for the Conductor; once per window
-        show_owed()
-    prev_name, prev_ts = previous_handoff()
+    which = _canonical(seat_name or seat())
+    if not full and which == "BENCH":
+        return _seat_restart().cmd_wake(argparse.Namespace(seat="BENCH", gen=None, again=False, full=False))
+    if show_context:
+        from account_stop_notice import hard_stop_reason
+        reason = hard_stop_reason()
+        if reason:
+            print("Account status: " + reason)
+        said = show_last_reply() or ""
+        if not owed_shown(said):
+            show_owed()
+    prev_name, prev_ts = previous_handoff(seat_name=which)
     if not prev_name:
-        print("no committed handoff for %s — nothing to wake from" % seat())
-        print(ledger_state_line(pointers=False))
+        print("no committed handoff for %s — nothing to wake from" % which)
+        print(ledger_state_line(seat_name=which, pointers=False))
         return 0
     text = io.open(os.path.join(HANDOFFS, prev_name), encoding="utf-8").read()
     view = _wake_view(text, os.path.join(HANDOFFS, prev_name))
@@ -814,11 +818,11 @@ def wake():
             evs = events()
         except Exception as e:      # noqa: BLE001  a wake must still print; an unread ledger says so
             print("POINTER STATUS: UNMEASURED (%s). Read each with rimflow show <ID>: %s" % (e, ", ".join(ids)))
-            print(ledger_state_line())
+            print(ledger_state_line(seat_name=which))
             return 0
         print("POINTER STATUS (ledger, re-derived now — the handoff above is a")
         print("snapshot and may be stale; %s):" % handoff_age(prev_ts))
-        open_ids, me = [], _canonical(seat())
+        open_ids, me = [], which
         for i in dict.fromkeys(ids):
             it = last.get(i)
             if it is not None and it.state in TERMINAL:
@@ -835,7 +839,7 @@ def wake():
         print("open pointers: %d — pick each up, close it, or say in your first"
               % len(open_ids))
         print("reply why not. Silence is how 60% of pointers died.")
-    print(ledger_state_line())
+    print(ledger_state_line(seat_name=which))
     return 0
 
 
@@ -874,13 +878,13 @@ def since_handoff(evs, iid, ts):
     return out + " (rimflow show for the rest)"
 
 
-def ledger_state_line(pointers=True):
+def ledger_state_line(pointers=True, *, seat_name=None):
     """Regenerate this seat's one-screen ledger state file and name it (HANDOFF_SHRINK_HALF_THE_BYTES_WERE_GIT, half 2):
     open items, owner-pending, live helpers and NEXT lines as the ledger has them now, not as the handoff narrated them.
     Every wake writes it, so it is never older than the wake that points at it."""
     try:
         import ledger_state
-        path = ledger_state.write(seat())
+        path = ledger_state.write(seat_name or seat())
     except Exception as e:      # noqa: BLE001  a wake must still print; an unwritten file says so instead
         return "LEDGER STATE NOW: UNMEASURED (%s). Regenerate: python3 src/RimMandrake/Utils/ledger_state.py" % e
     try:

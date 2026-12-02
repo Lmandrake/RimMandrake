@@ -227,7 +227,7 @@ print("ledger_state: the file lands beside the ledger in use, never in the real 
 path = ledger_state.out_path(B)
 check(path == os.path.join(TMP, "derived", "state_now", "BENCH_STATE_NOW.md"), "path under the test root: %s" % path)
 
-print("handoff --wake: regenerates the file and its pointer lines name it")
+print("full handoff: regenerates the file and its pointer lines name it")
 hdir = os.path.join(TMP, "handoffs")
 os.makedirs(hdir)
 with open(os.path.join(hdir, "BENCH_REBOOT_HANDOFF_209901010000.md"), "w") as fh:
@@ -237,7 +237,7 @@ with open(os.path.join(hdir, "BENCH_REBOOT_HANDOFF_209901010000.md"), "w") as fh
              + "".join("- `%s` — x; NEXT: y\n" % i for i in (ids[11], REOPENED, UNBLOCKED, ids[3], SUPERSEDED, CHAINED))
              + "\n## Filed and still open (1)\n- `%s` — filed, hidden from the view, so no pointer\n" % ids[9])
 handoff.HANDOFFS = hdir
-handoff.previous_handoff = lambda: ("BENCH_REBOOT_HANDOFF_209901010000.md", "2000-01-01T00:00:00Z")
+handoff.previous_handoff = lambda **kw: ("BENCH_REBOOT_HANDOFF_209901010000.md", "2000-01-01T00:00:00Z")
 handoff.show_last_reply = lambda: None
 handoff.events = lambda: ledger_state.model.read()
 if os.path.exists(path):
@@ -245,7 +245,7 @@ if os.path.exists(path):
 rf(B, "note", ids[5], "--text", "NEXT: an action written after the last build")
 out = io.StringIO()
 with contextlib.redirect_stdout(out):
-    handoff.wake()
+    handoff.wake(full=True, show_context=False)
 w = out.getvalue()
 tail = w[w.index("POINTER STATUS"):] if "POINTER STATUS" in w else ""
 check(("LEDGER STATE NOW" in tail) and (path in tail), "the pointer block names the file:\n        "
@@ -270,17 +270,17 @@ check(prow(CHAINED).endswith("work its successor %s (via %s) ***" % (ids[5], SUP
 check("  now: ledger as of " in tail, "the line under it says the game and bridge as the ledger has them now")
 got = open(path).read() if os.path.isfile(path) else ""
 check("NEXT: an action written after the last build" in got, "regenerated from the ledger as it is at the wake")
-handoff.previous_handoff = lambda: (None, None)
+handoff.previous_handoff = lambda **kw: (None, None)
 out = io.StringIO()
 with contextlib.redirect_stdout(out):
-    handoff.wake()
+    handoff.wake(full=True, show_context=False)
 check(path in out.getvalue(), "a seat with no handoff is still pointed at it")
-handoff.previous_handoff = lambda: ("BENCH_REBOOT_HANDOFF_209901010000.md", "2000-01-01T00:00:00Z")
+handoff.previous_handoff = lambda **kw: ("BENCH_REBOOT_HANDOFF_209901010000.md", "2000-01-01T00:00:00Z")
 sys.modules["ledger_state"] = None          # the generator cannot load: the wake must still print, and say so
 out = io.StringIO()
 try:
     with contextlib.redirect_stdout(out):
-        rc = handoff.wake()
+        rc = handoff.wake(full=True, show_context=False)
 except Exception as e:      # noqa: BLE001
     rc = "raised %r" % e
 sys.modules["ledger_state"] = ledger_state

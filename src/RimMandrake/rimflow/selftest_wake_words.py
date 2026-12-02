@@ -248,7 +248,7 @@ def t_since_is_the_previous_wake():
         again = wake(c, me={"sessionId": "w1"}, now=T0 + 1500)
         check(again.since == T0, "since-is-the-previous-wake: a second run in the same window keeps its start",
               again.since)
-        nxt = wake(c, me={"sessionId": "w2"}, now=T0 + 3000)
+        nxt = wake(c, me={"sessionId": "w2"}, old_tx=old, now=T0 + 3000)
         ended = SR._turn_ended_since(me_tx, T0 + 1000)
         check(ended and nxt.since == T0 + 1000, "since-is-the-previous-wake: the next window reads from the stamp",
               (ended, nxt.since))

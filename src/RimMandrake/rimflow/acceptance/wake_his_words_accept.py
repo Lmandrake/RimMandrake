@@ -9,9 +9,9 @@ dispatcher state and ~/.claude, rebuilt as at that moment:
   - a later BENCH note says "He did not say the walk passed" (the stale note);
   - GimmeSomeSlack's stage record is at Stage 8, his walk;
   - the old window's transcript holds one message he typed that no ledger event records.
-It needs, in the wake's output: the pass words above the seat log; the GimmeSomeSlack line in EACH MOD NOW with the pass
-words; the unrecorded message printed whole; the recorded one not printed as homeless. A second case makes the old
-transcript unreadable and needs UNMEASURED, never "looked: none", for his typed messages.
+The compact wake needs the pass words before the owed summary and a pointer to the full wake. The full wake keeps
+the pass above the seat log and pairs the GimmeSomeSlack stage with the pass in EACH MOD NOW. Both print the unrecorded
+message whole and omit the recorded one from the homeless list. An unreadable old transcript yields UNMEASURED.
 
   wake_his_words_accept.py                    the test on this tree's code. Exit 0 pass, 1 fail, 3 could not run
   wake_his_words_accept.py --code DIR         the same on another tree's rimflow folder (the parent commit's, to see red)
@@ -100,14 +100,16 @@ def build(tmp):
     return clone, tx, sch
 
 
-def run_wake(sch):
+def run_wake(sch, full=False):
     import seat_restart as SR
     import doorbell
     SR._schedule = lambda: sch
+    if hasattr(SR, "_live_jobs"):
+        SR._live_jobs = lambda: []
     doorbell.claude_ancestor = lambda *a, **k: None
     out = io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-        SR.cmd_wake(argparse.Namespace(seat="BENCH", lines=5, gen=None))
+        SR.cmd_wake(argparse.Namespace(seat="BENCH", lines=5, gen=None, full=full))
     return out.getvalue()
 
 
@@ -123,6 +125,7 @@ def child(code, mutant, case):
     """Run one case in this process; print PASS/FAIL lines; -> exit code."""
     tmp = tempfile.mkdtemp(prefix="wake_accept_")
     os.environ.update({"RM_DISPATCHER_STATE": os.path.join(tmp, "state"),
+                       "CLAUDE_PROJECT_DIR": os.path.join(tmp, "clone"),
                        "CLAUDE_CONFIG_DIR": os.path.join(tmp, "claude"),
                        "RM_SEAT_LOG_DIR": os.path.join(tmp, "seat_log")})
     sys.path.insert(0, code)
@@ -150,15 +153,17 @@ def child(code, mutant, case):
         check(bool(s) and "UNMEASURED" in s and "looked: none" not in s,
               "an unreadable old transcript reads UNMEASURED for his typed messages, never none")
     else:
-        out = run_wake(sch)
-        seat_log = out.find("== seat log tail")
-        check(PASS_WORDS in out, "the wake prints his pass words")
+        out = run_wake(sch, full=case == "full")
         top = out.find(PASS_WORDS)
-        check(0 <= top < seat_log, "his pass words are above the seat log (the top of the wake)")
-        mods = section(out, "== EACH MOD NOW")
-        gss = [ln for ln in mods.splitlines() if ln.startswith("- GimmeSomeSlack")]
-        check(bool(gss) and "Stage 8" in gss[0] and PASS_WORDS in mods,
-              "EACH MOD NOW gives GimmeSomeSlack's stage with his pass words")
+        if case == "full":
+            check(0 <= top < out.find("== seat log tail"), "his pass words are above the full wake's seat log")
+            mods = section(out, "== EACH MOD NOW")
+            gss = [ln for ln in mods.splitlines() if ln.startswith("- GimmeSomeSlack")]
+            check(bool(gss) and "Stage 8" in gss[0] and PASS_WORDS in mods,
+                  "EACH MOD NOW gives GimmeSomeSlack's stage with his pass words")
+        else:
+            check(0 <= top < out.find("\nOWED "), "his pass words are above the compact wake's owed summary")
+            check("wake --seat BENCH --full" in out, "the compact wake names the full command")
         home = section(out, "== HIS TYPED MESSAGES WITH NO HOME")
         check(UNRECORDED in home, "the unrecorded typed message is printed whole")
         check(bool(home) and RECORDED not in home, "a recorded typed message is not printed as homeless")
@@ -200,7 +205,7 @@ def mutants(code):
     ctl = os.path.join(tmp, "control.py")
     with open(ctl, "w") as f:
         f.write(orig)
-    for case in ("main", "unreadable"):
+    for case in ("main", "full", "unreadable"):
         rc, out = run_child(code, ctl, case)
         ok = rc == 0
         rows.append(("control (unmutated copy), case %s" % case, "green" if ok else "RED", ok))
@@ -237,7 +242,7 @@ def main(argv=None):
     if a.mutants:
         return mutants(os.path.abspath(a.code))
     worst = 0
-    for case in ("main", "unreadable"):
+    for case in ("main", "full", "unreadable"):
         rc, out = run_child(os.path.abspath(a.code), None, case)
         print(out.rstrip())
         worst = max(worst, rc if rc in (0, 1) else 3)

@@ -187,10 +187,8 @@ How this window ends and comes back. The mechanics, hooks, settings and his word
 - **A full handoff is written only when a keyboard sitting ends.** The last message of the handoff says
   `HANDOFF READY` on a line of its own. The Stop hook (`.claude/hooks/handoff_restart.py`) then runs `handoff.py --check`
   and `seat_restart.py request --ticket HANDOFF --fresh --now`. So the window restarts within seconds.
-- **Every wake runs `seat_restart.py wake --seat CONDUCTOR --gen <restart id>` first.** The command prints the last reply
-  of the old window, and everything that he sent after the goodbye. **Put the old reply word for word at the top of
-  your first reply**, because the screen of the fresh window is empty, and he may have been reading it. Then answer
-  what he sent.
+- **A restart runs `seat_restart.py wake --seat CONDUCTOR --gen <restart id>`.** Answer any messages he sent after
+  the goodbye first. Use the full wake if you need to recover the old window's last reply and put it back on his screen.
 - The Dispatcher launches only the `quick_checks_local` runs. A quick run starts also while the `CONDUCTOR` window is
   live, because nothing else prompts that window at 08:00 or 20:00. The hold in the schedule (`window_name` "AGENT
   CONDUCTOR") never matches the `CONDUCTOR` window (`selftest_conductor_identity.py`). The quick run writes its findings
@@ -546,17 +544,14 @@ python3 src/RimMandrake/rimflow/mod_owner_hold.py lift <Mod> --per-ruling RIMMAN
 ## Start of turn
 
 ```
-python3 src/RimMandrake/Utils/handoff.py --wake        # FIRST turn of a fresh window only; opens with the dead window's last reply
+python3 src/RimMandrake/Utils/handoff.py --wake
 python3 src/RimMandrake/rimflow/cli.py seat ready
-python3 src/RimMandrake/rimflow/cli.py queue CONDUCTOR
-python3 src/RimMandrake/rimflow/run_peek.py show        # what each live mod run spends its time on
 ```
 
-On the first turn, the wake prints the old window's last reply, his words and the last 40 lines of the Conductor log,
-once. The wake also prints what you OWE, once (`cli.py queue CONDUCTOR --owed`: at most 40 lines, LATE past 2 h).
-When `seat_restart.py wake` and `handoff.py --wake` both run in one window, the second one prints one line in their
-place. Do not run the owed list or the log tail again on that turn. On a later turn, run `cli.py queue CONDUCTOR --owed`
-and read the newest lines of `/mnt/d/ClaudeWork/rimmandrake/conductor/log.md` when you need them.
+On the first turn of a fresh window, the wake reads his words, the owed counts and five oldest items, and live jobs.
+If the restart already printed the wake, the handoff points to the full command. Use
+`python3 src/RimMandrake/rimflow/seat_restart.py wake --seat CONDUCTOR --full` for the last reply, handoff, log and
+full owed view. On a later turn, `cli.py queue CONDUCTOR --owed` shows the current owed list.
 
 **Tell him in time when the system account needs his full reset** (owner, 2026-11-27: the full reset of system is
 available, and he uses it when needed). At each wake, run `./acct status` (on Archmagi; one pure read, no poll). When the
@@ -699,8 +694,8 @@ Agents decide nearly everything. Only five acts still need him: `design/RimMandr
 - When he leaves ("stepping away", or silence), unfinished joint work becomes a one-line item.
 - When he says a game-state sentence, run `./game --said "<his words>" <state>` on the spot. For a restart that you
   call yourself, run `./game --why "<your reason>" <state>`.
-- `handoff.py --wake` prints the handoff of your predecessor, with the live ledger state of each pointer. Pick up each
-  open pointer, close it, or say in your first reply why not. Measured 2026-09-17: 60% of pointers died unread.
+- The full wake carries the old handoff and the current ledger state of its pointers. Read those pointers when
+  you take up the work they name.
 - Every fleet launch of this tile opens with a first prompt that starts "wake". That prompt runs the Start of turn steps
   (owner, 2026-10-28: "fix the wake ritual to start the agent"). The prompt is `WAKE_PROMPT` in
   `src/RimMandrake/Utils/install_wt_seat_profiles.py`.
