@@ -1339,3 +1339,10 @@ Outcome: CLEAN
 - what: Read both selftest files whole against `design/specs/2026-12-01-publish-door-delta/boundary.md` (5/5 promises covered) and `design/specs/2026-11-22-publish-door-judges-landing-tree/boundary.md` (7/7 promises covered). Ran `selftest_publish_delta.py --mutants` (5/5 PASS and 5/5 planted faults RED) and `selftest_publish_tree_checks.py` (PASS); verified wide-slot enforcement for code publishes is also covered by `selftest_treecheck_slots.py`. Marked both clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_A9406F6A75_WITH_FRESH_EYES   Tue Dec  1 17:47:02 PST 2026
+- files: src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchHands.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchNullTextureProbe.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSceneTick.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsSampler.cs, src/RimMandrake/bridgetools/nulltex_probe.py, src/RimMandrake/bridgetools/selftest_review_policy.py
+- result: CLEAN
+- what: Read all six files whole. Verified `JawaBenchNullTextureProbe` counts null calls in TEST with 16/s stack sampling and defers `WorldLoadsSeen` via weak `_pendingLoad` until `OnPlaying` after `PolicyNow()`, `JawaBenchHands` transfers/reverts deviation overlays on take/expire/close, `JawaBenchSceneTick` guards clock ownership and replaced-game ticks, `JawaBenchTpsSampler` refreshes policy and weak lifecycle without retaining old `Game`, and `nulltex_probe.py` / `selftest_review_policy.py` check wiring and offline DLL signatures. Ran `selftest_review_policy.py` (7/7 OK), `selftest_run_until.py` (19+2+1 PASS, all plants red), `selftest_scene_tick_wiring.py` (11/11 PASS, all plants red), `selftest_game_watcher.py` (10/10 PASS), and `nulltex_probe.py --offline` (OFFLINE PASS). Marked all six clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
