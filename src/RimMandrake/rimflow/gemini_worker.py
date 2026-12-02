@@ -2581,6 +2581,7 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
         if not ok_hb:
             if Path(repo, ".git").exists():
                 default_revert_files(repo, pub_paths)
+                rst()
             printer("gemini-worker: hand-back publish failed for %s: %s" % (
                 handed_back_list[0]["ticket"], hb_out.splitlines()[0] if hb_out else ""
             ))
@@ -3097,6 +3098,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
         if not ok_hb:
             if Path(repo, ".git").exists():
                 default_revert_files(repo, pub_paths)
+                rst()
             return {"action": "sync_failed", "message": hb_out}
         claims = read_claims(claims_path)
 

@@ -1288,6 +1288,18 @@ def t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer():
     _upstream, coord, state = W._make_git_fixture("hb_continue_unmarked")
     sync_repo, publish_repo = W._sync_and_publish()
     now_pass = W.NOW
+    job_name = "blocked-live-job"
+    job_dir = coord / GW.JOBS_REL / job_name
+    job_dir.mkdir()
+    (job_dir / "item.txt").write_text("RM_LIVE_JOB\n", encoding="utf-8")
+    (job_dir / "prompt.md").write_text("Run a live game on ArchBig.\n", encoding="utf-8")
+    publish_repo(coord, "fixture live job", [str(p.relative_to(coord)) for p in job_dir.iterdir()])
+    hand_back_publishes = []
+
+    def publish(repo, message, paths):
+        if message.startswith("gemini-worker: hand back "):
+            hand_back_publishes.append(paths)
+        return publish_repo(repo, message, paths)
 
     events = [
         W._ev_file("RM_BAD_MARKED_1", title="First unshaped marked ticket", provider="gemini",
@@ -1318,7 +1330,7 @@ def t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer():
         syncer=lambda: sync_repo(coord),
         slot_syncer=sync_repo,
         events_reader=lambda: events,
-        slot_publisher=publish_repo,
+        slot_publisher=publish,
         session_runner=fake_session,
         fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
         modset_reader=lambda: {"FlowWorks", "GimmeSomeSlack"},
@@ -1329,7 +1341,12 @@ def t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer():
     assert (coord / "docs" / "offer_ok.txt").is_file()
     claims1 = GW.read_claims(str(coord / GW.CLAIMS_REL))
     hb_ids = [r["ticket"] for r in claims1 if r.get("outcome") == "handed_back"]
-    assert sorted(hb_ids) == ["RM_BAD_MARKED_1", "RM_BAD_MARKED_2"], claims1
+    assert set(hb_ids) == {"RM_BAD_MARKED_1", "RM_BAD_MARKED_2", GW.whole_job_claim_key(job_name)}, claims1
+    assert len(hb_ids) == 3, claims1
+    receipt = job_dir / "receipt.json"
+    expected_paths = sorted([GW.CLAIMS_REL, GW.LOG_REL, GW.STATUS_REL, str(receipt.relative_to(coord))])
+    assert hand_back_publishes == [expected_paths], hand_back_publishes
+    assert json.loads(receipt.read_text(encoding="utf-8"))["state"] == "void"
     landed_ids = [r["ticket"] for r in claims1 if r.get("outcome") == "landed"]
     assert landed_ids == ["RM_OFFER_UNMARKED"], claims1
     status1 = (coord / GW.STATUS_REL).read_text(encoding="utf-8")
@@ -1439,6 +1456,39 @@ def t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer():
     assert W._git(coord3, "status", "--porcelain").strip() == "", "dirty files left after failed hand-back publish"
 
 
+def t_hand_back_publish_refusal_clears_unpushed_commit():
+    import selftest_gemini_worker_whole_jobs as W
+
+    GW = _gw()
+    sync_repo, publish_repo = W._sync_and_publish()
+    for pass_name in ("one", "slots"):
+        upstream, coord, state = W._make_git_fixture("hb_refused_" + pass_name)
+        head = W._git(coord, "rev-parse", "HEAD").strip()
+        events = [W._ev_file("RM_REFUSED_PUBLISH", provider="gemini", effect=None)]
+
+        def refuse_after_commit(repo, message, paths):
+            W._git(repo, "add", "--", *paths)
+            W._git(repo, "commit", "-m", message, "--", *paths)
+            return False, "simulated publish refusal after commit", None
+
+        def run(publish):
+            opts = dict(repo=str(coord), state_dir=str(state), machine="WorkDesktop", now_fn=lambda: W.NOW,
+                        signin_check=lambda: (True, "ok"), syncer=lambda: sync_repo(coord),
+                        events_reader=lambda: events)
+            if pass_name == "one":
+                return GW.run_one_pass(**opts, publisher=lambda m, p: publish(coord, m, p))
+            return GW.run_slots_pass(**opts, slots=1, slot_publisher=publish, slot_syncer=sync_repo,
+                                     modset_reader=lambda: {"FlowWorks"})
+
+        out = run(refuse_after_commit)
+        assert out["action"] == "sync_failed", out
+        assert W._git(coord, "rev-parse", "HEAD").strip() == head, (pass_name, "refused hand-back commit stayed on HEAD")
+        assert W._git(coord, "status", "--porcelain").strip() == "", pass_name
+        assert W._git(upstream, "rev-parse", "HEAD").strip() == head, pass_name
+        out = run(publish_repo)
+        assert out["action"] == "handed_back" and out["ticket"] == "RM_REFUSED_PUBLISH", out
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -1478,6 +1528,7 @@ def main():
         t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage,
         t_handed_back_marked_ticket_not_reclaimed_and_pass_continues_to_workable_marked,
         t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer,
+        t_hand_back_publish_refusal_clears_unpushed_commit,
     )
     bad = 0
     for fn in tests:
