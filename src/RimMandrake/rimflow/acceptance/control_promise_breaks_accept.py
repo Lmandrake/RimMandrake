@@ -85,7 +85,7 @@ def brk(promise, what, *edits):
 brk("off-blocks-starts", "switch() off cancels no unstarted run and condition() re-checks no switch",
     ("            cancelled = _cancel_in_scope(c, scope, why, now, keep=lambda sp: design_passes(row, sp))",
      "            cancelled = []"),
-    ('            rows = blocking_run(c, json.loads(r["spec"] or "{}"), now)', '            rows = []'))
+    ("                rows = blocking_run(c, spec, now)", "                rows = []"))
 brk("one-admission-point", "call_sites() marks every systemd-run site routed",
     ('"routed": not why.startswith("UNROUTED"), "why": why})', '"routed": True, "why": why})'))
 brk("his-hold-refuses-launch", "blocking() drops owner-layer rows",
