@@ -323,7 +323,9 @@ def p6_dispatch_clock():
             try:
                 with patch.dict(os.environ, {"RM_MATURATION_DISPATCH_DIR": source}), \
                         patch(__name__ + ".REPO", root), patch(__name__ + ".page_of", render), \
-                        patch(__name__ + ".check") as verdict, patch("time.time", return_value=now):
+                        patch(__name__ + ".check") as verdict, patch("time.time", return_value=now), \
+                        patch.object(M.MR, "read_all", return_value={}), \
+                        patch.object(M.MR, "section", return_value=M.MR.off_section("fixture")):
                     p6_two_runs()
                 passed = verdict.call_count == 1 and verdict.call_args.args[1]
                 check("6 %s: comparison with source readings 60 s apart" % kind,
