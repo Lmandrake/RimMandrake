@@ -189,6 +189,10 @@ def main():
         )
         check("verify fails when Abrasive is dropped after reload", rc_d == 1, f"rc={rc_d} out={out_d!r}")
 
+        # 8. Passing both --setup and --verify is rejected
+        rc_both, _, _ = run_cli(["--setup", "--verify", "--baseline", b_ok], ok_resp)
+        check("passing both --setup and --verify exits 2", rc_both == 2, f"rc={rc_both}")
+
     print(f"\n{'FAIL' if fails else 'PASS'}: {len(fails)} failure(s)")
     return 1 if fails else 0
 
