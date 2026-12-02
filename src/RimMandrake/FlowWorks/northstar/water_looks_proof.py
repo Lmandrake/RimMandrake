@@ -142,7 +142,8 @@ def terrain_verdict(reads):
 def off_verdict(on, off, vis, strength, needs=None):
     """on/off: reads with the setting on / off; vis: 'tintVisible'; strength: the field that must not move.
     needs: (field, value) that must hold for the layer to be visible at all."""
-    if not on or not off or on.get(vis) in (None, "unread") or off.get(vis) in (None, "unread"):
+    if (not on or not off or on.get(vis) in (None, "unread") or off.get(vis) in (None, "unread")
+            or fnum(on, strength) is None or fnum(off, strength) is None):
         return "UNMEASURED", "HARNESS"
     if needs and on.get(needs[0]) != needs[1]:
         return "UNMEASURED", "SITE"
@@ -154,7 +155,7 @@ def off_verdict(on, off, vis, strength, needs=None):
 
 def drawdown_verdict(steps):
     """steps: [kv before, kv after take 1, kv after take 2]."""
-    if len(steps) != 3 or any(not s or "terrain" not in s or fnum(s, "waterM") is None for s in steps):
+    if len(steps) != 3 or any(not s or "terrain" not in s or fnum(s, "waterM") is None or fnum(s, "tint") is None for s in steps):
         return "UNMEASURED", "HARNESS"
     if not filled(steps[0], "DD"):
         return "UNMEASURED", "SITE"

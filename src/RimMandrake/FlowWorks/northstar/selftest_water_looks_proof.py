@@ -64,6 +64,8 @@ check("A1 off: never visible ON (control): UNMEASURED/HARNESS", W.off_verdict(R(
       == ("UNMEASURED", "HARNESS"))
 check("A1 off: visibility unread: UNMEASURED/HARNESS", W.off_verdict(R(tintVisible="unread"), off, "tintVisible", "tint")
       == ("UNMEASURED", "HARNESS"))
+check("A1 off: strength unread: UNMEASURED/HARNESS", W.off_verdict(R(tintVisible="True", tint="unread"), off, "tintVisible", "tint")
+      == ("UNMEASURED", "HARNESS"))
 dd = [R(waterM=11, tint=2), R(waterM=7.5, tint=1), R(waterM=4, tint=0)]
 check("A3 drawdown: terrain kept, tint follows: PASS", W.drawdown_verdict(dd) == ("PASS", "MOD"))
 check("can-fail A3 drawdown: terrain written: FAIL",
@@ -72,6 +74,8 @@ check("can-fail A3 drawdown: tint frozen at 2: FAIL", W.drawdown_verdict([dd[0],
 check("A3 drawdown: the take missed its target: UNMEASURED/SITE", W.drawdown_verdict([dd[0], R(waterM=10.5, tint=2), dd[2]])
       == ("UNMEASURED", "SITE"))
 check("A3 drawdown: a step unread: UNMEASURED/HARNESS", W.drawdown_verdict(dd[:2])[0] == "UNMEASURED")
+check("A3 drawdown: tint unread: UNMEASURED/HARNESS", W.drawdown_verdict([dd[0], R(waterM=7.5, tint="unread"), dd[2]])
+      == ("UNMEASURED", "HARNESS"))
 base, a1, a2 = R(key=2, watchKey=2), R(key=1, watchKey=1), R(key=0, watchKey=0)
 check("A3 fresh: the watcher re-keyed both times: PASS, stale=False", W.fresh_verdict(base, [a1, a2]) == ("PASS", "MOD", False))
 check("can-fail A3 fresh: stale after the 10 m crossing: FAIL, stale=True",
