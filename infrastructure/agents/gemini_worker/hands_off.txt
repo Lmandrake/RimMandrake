@@ -14,8 +14,10 @@ src/RimMandrake/rimflow/run_gemini_job.py
 src/RimMandrake/rimflow/codex_lane.py
 src/RimMandrake/Utils/maturation_nonmod.py
 design/specs/2026-12-01-work-router/*
-# Codex job remote_launch_attempt on SteveDesktop (a refused remote launch), since 5:12 PM PST 2026-12-01
+# Codex job warm_runs on SteveDesktop (a run resumes after an account switch), since 6:11 PM PST 2026-12-01
 src/RimMandrake/rimflow/detached_helper.py
+src/RimMandrake/rimflow/left_open_continue.py
+src/RimMandrake/rimflow/role_launch.py
 # Codex job fresh_read_beside_run on SteveDesktop is PAUSED since 5:46 PM PST 2026-12-01 (his order: the crystallize run
 # holds CLAUDE.md tonight). Its clone holds unlanded work on these files; CLAUDE.md is free.
 src/RimMandrake/rimflow/fresh_reader.py
