@@ -5,7 +5,7 @@ CLAUDE.md, No limit without the danger it guards: a line that cannot name its da
 The instance: from 2026-11-23 to 2026-11-25 the sanity alarms rang about 300 times on count lines that named no danger
 (selftest_stale 917 over 500, session_stale 122 over 100, refused 111 over 100, oldest_h 496.5 over 480) while / stood at
 57% and the disk lines (root_disk_pct, refused_gb, rm_scratch_gb) read clear. Each line in scratch_reap_sanity.json
-"start" and "end" must have an entry in "_dangers" that names the danger and its evidence; an entry with no line is stale.
+"start" and "end" must have separate "danger" and "evidence" fields in "_dangers". An entry with no line is stale.
 
 rm_scratch_gb is a reading, never a line (OPS DECISION OP-20261202T1020Z, the Conductor's act, 2026-12-02): it rang
 SCRATCH_DIRTY_START/END on every hourly run of 2026-12-02 on young Codex- and Gemini-lane clones (60.88 to 80.24 GB, 41
@@ -79,8 +79,11 @@ def main(argv=None) -> int:
     for phase in ("start", "end"):
         for key in d.get(phase) or {}:
             keys.add(key)
-            text = dangers.get(key)
-            check(isinstance(text, str) and len(text.split()) >= 6, "%s line %s names its danger and evidence in _dangers" % (phase, key))
+            entry = dangers.get(key)
+            for field in ("danger", "evidence"):
+                value = entry.get(field) if isinstance(entry, dict) else None
+                check(isinstance(value, str) and bool(value.strip()),
+                      "%s line %s has a nonempty %s field in _dangers" % (phase, key, field))
     for key in dangers:
         check(key in keys, "_dangers entry %s has a line (a danger with no line is stale text)" % key)
     young_pile(d)
