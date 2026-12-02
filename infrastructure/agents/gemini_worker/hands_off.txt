@@ -2,6 +2,21 @@
 # One path glob on each line; a line that starts with # is a note. The Conductor keeps this file true.
 # A block binds every job EXCEPT the job that the block names. That job, and each blind judge or reader that it starts
 # to check its own work, may change the files of its block: a judge that finds a fault there fixes it, test first.
+#
+# NOTICE to every job of the slender pipeline plan (the Conductor, 7:25 PM PST 2026-12-01). A cold reader read the plan
+# against the code: design/specs/2026-12-01-slender-pipeline/cold_read_archmagi.md (30 lines). READ IT BEFORE YOUR NEXT
+# LANDING. Each finding has a file, a line, an input and a wrong result. Answer the findings that name your workstream
+# in your work (fix, or say on your page why the finding is wrong), test first:
+#   Gates: section 1 findings 1 and 2 (a claim with no lease event starts a second run; the run-end line and the
+#     SteveDesktop relay check), and section 2 line 2.
+#   Read beside: findings 3 and 6 (the word-for-word rule tests; new_machinery_review.py, brief_new.py and the runner
+#     rules still file the retired review ticket). CLAUDE.md stays untouched tonight: where a word-for-word test binds
+#     your text to CLAUDE.md, make the test read your page's "Rule text owed" for tonight, and say so on your page.
+#   Door form: finding 5 (no nightly run exists for a check that leaves the door; could_not_look_lint_armed_accept.py).
+#   Warm runs: findings 2 and 8 (detached_helper.py writes the run-end line; bundle restarts stay cold).
+#   Pass and walk: finding 4 and section 2 line 1 (maturation_autonomy.py holds the bounce from his walk and the cold
+#     stewards; that file is yours for those functions when the Cards job has ended).
+#
 # Gemini job report_cards (the tick's run handling), since 2:37 PM PST 2026-12-01
 src/RimMandrake/rimflow/maturation.py
 src/RimMandrake/rimflow/maturation_dispatch.py
@@ -33,7 +48,7 @@ src/RimMandrake/rimflow/judge_certificate.py
 src/RimMandrake/rimflow/filing_gate.py
 src/RimMandrake/rimflow/run_end_wake.py
 src/RimMandrake/rimflow/seat_restart.py
-src/RimMandrake/rimflow/deadman_check.py
+src/RimMandrake/Utils/deadman_check.py
 src/RimMandrake/rimflow/cli.py
 # Codex job door_form on SteveDesktop
 src/RimMandrake/Utils/publish.py
