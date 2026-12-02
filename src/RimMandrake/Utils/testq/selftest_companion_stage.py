@@ -355,8 +355,15 @@ def main():
     os.remove(flags["down"])
     with open(os.path.join(src, "Tools.cs"), "w") as f:
         f.write("class Dirty {}\n")
-    rec = C.run_pass()
+    behind_at = time.time()
+    rec = C.run_pass(behind_at)
     check(rec["state"] == "behind" and count("count") == n, "a worktree off origin/main builds nothing: %s" % rec["state"])
+    next_pass = behind_at + 60
+    C.run_pass(next_pass)
+    plan = T.fill_plan("Mock", 1, 200, now=next_pass)
+    check(plan["verdict"] == "companion" and plan.get("since") == behind_at,
+          "a second behind pass keeps the first pass's hold time: since=%s, first pass=%s"
+          % (plan.get("since"), behind_at))
     git(repo, "checkout", "-q", "--", tool)
     check(C.run_pass()["state"] == "staged", "level again: staged")
 
