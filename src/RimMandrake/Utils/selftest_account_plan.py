@@ -978,6 +978,12 @@ def t_measured_short_window_exhaustion_refuses_a_new_run():
     check(n + ": the follower gets the refusal without a save order", "5-hour" in (AP.notice_refusal(notice, NOW) or "")
           and not notice.get("account_end"), notice)
     check(n + ": that short-window refusal cannot outlive its reset", AP.notice_refusal(notice, after) is None, notice)
+
+    available = F("system", {**FAR, "system": dict(current, session_pct_left=20)})
+    code, reason = AP.can_use(BASE, available, "system")
+    check(n + ": the start gate permits a run with 20% left in the active short window", code == AP.OK, (code, reason))
+    notice = AP.machine_notice(BASE, available, "system", NOW, "SteveDesktop")
+    check(n + ": the follower also permits a run with 20% left", AP.notice_refusal(notice, NOW) is None, notice)
     for row in (dict(current, stale=True), dict(current, session_pct_left=None),
                 dict(current, session_resets_at=AP.iso(NOW - 1))):
         code, reason = AP.can_use(BASE, dict(frame, rows={**FAR, "system": row}), "system")
