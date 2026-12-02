@@ -1768,3 +1768,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: asks for the control store
 - machine: MT-515497
+
+## RIMMANDRAKE_AUDIT_CONDUCTOR_WORDS_AGAINST_OUTCOMES_ADVERSARIAL   2026-12-02 12:52 PST
+- result: HANDED BACK
+- why: asks for the control store
+- machine: MT-515497
