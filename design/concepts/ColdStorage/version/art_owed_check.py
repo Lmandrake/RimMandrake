@@ -11,6 +11,9 @@ slim clone without media gives the same answer.
   python3 art_owed_check.py cooling       every texPath in src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml
   python3 art_owed_check.py reskin        a Cuisine patch gives VCE_CanningMachine and the 5 VCE_Canned* tins our texPath
   python3 art_owed_check.py motes         at least 3 mote or fleck defs in ColdStorage or Cuisine draw our art
+  python3 art_owed_check.py carbon        every texPath in src/RimStarWars/Cuisine/Defs/RSW_CarbonFreezing.xml, and the
+                                          press's freeze recipes show a carbon-steam fleck of our art while they work
+                                          (item COLD_STORAGE_CARBONFREEZE_REDRAW_INTERIM_ART)
 
 Exit 0: the need is met. Exit 1: not met (each miss printed). Exit 2: could not look (no git, no defs read).
 """
@@ -110,8 +113,40 @@ def check_motes(rels):
     return n >= 3
 
 
+def check_carbon(rels):
+    """Every texPath of the carbon-freezing line draws our art, and each concrete freeze recipe (mode Encase) names an
+    effectWorking EffecterDef of the same file whose flecks all draw our art (the carbon steam of spec section 7)."""
+    f = CUISINE / "Defs/RSW_CarbonFreezing.xml"
+    ok = check_defs([f], rels)
+    root = parse(f)
+    packs = [d for d in root.findall("ThingDef") if d.get("ParentName") == "RSW_CarbonitePackBase"]
+    own = {d.findtext("defName"): (d.findtext("graphicData/texPath") or "").strip() for d in packs}
+    if len(own) < 4 or not all(own.values()) or len(set(own.values())) != len(own):
+        print("PACKS  each carbonite pack owes its own icon; texPath per pack: %s" % own)
+        ok = False
+    for d in root.findall("FleckDef"):
+        t = (d.findtext("graphicData/texPath") or "").strip()
+        fleck_art[d.findtext("defName")] = bool(t) and served(t, rels)
+    effecters = {}
+    for d in root.findall("EffecterDef"):
+        names = [e.text.strip() for e in d.iter("fleckDef") if e.text and e.text.strip()]
+        effecters[d.findtext("defName")] = bool(names) and all(fleck_art.get(n, False) for n in names)
+    freezes = [d for d in root.findall("RecipeDef")
+               if d.get("Abstract") != "True" and any((e.findtext("mode") or "") == "Encase" for e in d.iter("li"))]
+    if not freezes:
+        raise RuntimeError("no concrete Encase recipe read from %s" % f)
+    base = {d.get("Name"): d for d in root.findall("RecipeDef") if d.get("Name")}
+    for d in freezes:
+        eff = d.findtext("effectWorking") or base.get(d.get("ParentName"), d).findtext("effectWorking")
+        good = bool(eff) and effecters.get(eff.strip(), False)
+        print("%-24s effectWorking=%s %s" % (d.findtext("defName"), eff, "OUR CARBON STEAM" if good else
+                                              "NO EFFECTER OF THIS FILE WHOSE FLECKS DRAW OUR ART"))
+        ok = ok and good
+    return ok
+
+
 def main(argv):
-    if len(argv) != 2 or argv[1] not in ("coldstorage", "cooling", "reskin", "motes"):
+    if len(argv) != 2 or argv[1] not in ("coldstorage", "cooling", "reskin", "motes", "carbon"):
         print(__doc__)
         return 2
     try:
@@ -123,6 +158,8 @@ def main(argv):
             ok = check_defs([CUISINE / "Defs/RSW_CoolingUnits.xml"], rels)
         elif scope == "reskin":
             ok = check_reskin(rels)
+        elif scope == "carbon":
+            ok = check_carbon(rels)
         else:
             ok = check_motes(rels)
     except (RuntimeError, OSError) as e:
