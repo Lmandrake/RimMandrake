@@ -1753,3 +1753,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: no outcome check on marked ticket
 - machine: MT-515497
+
+## RIMMANDRAKE_REHEARSE_NOON_HOLDS_OFF_ONLY_IGNITION_STARTS   2026-12-02 12:45 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
