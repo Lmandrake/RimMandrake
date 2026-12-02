@@ -16,7 +16,7 @@ What it does (the seat clone is only READ — never reset, stashed, checked out 
   3. finds the local lines whose event (canonical JSON, i.e. full-line identity after
      key-sorting) is absent from origin/main's shard. Lines already on origin are skipped,
      so a re-run is a no-op (idempotent). A line sharing ledger_lint's identity
-     (seat, event, subject, ts) with an origin line but different content is an edit in
+     (seat, event, subject, ts, tsn) with an origin line but different content is an edit in
      place, not a stranded event: it is reported as CONFLICT and never appended;
   4. appends only the missing lines, in local file order, to the END of the origin shard
      (append-only, the same shape `merge=union` produces), runs ledger_lint.py against
@@ -39,6 +39,10 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from ledger_lint import identity  # noqa: E402,F401 — single source of truth with ledger_lint
+
 SHARD_DIR = "infrastructure/state/ledger/events"
 LINT = os.path.join(HERE, "ledger_lint.py")
 SCRATCH_ROOT = os.environ.get("LEDGER_SYNC_SCRATCH", "/home/mandrake/rm/scratch")
@@ -62,11 +66,6 @@ def canon(line):
     if not isinstance(ev, dict):
         return None
     return json.dumps(ev, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-
-
-def identity(ev):
-    subj = ev.get("id") or ev.get("name") or ev.get("system") or ev.get("path") or ""
-    return (ev.get("seat"), ev.get("event"), subj, ev.get("ts"))
 
 
 def split_lines(text):
@@ -129,7 +128,8 @@ def run(seat, seat_clone, clone, apply=False, lint=LINT, out=print, temp=False):
     origin_url = git(seat_clone, "remote", "get-url", "origin").stdout.strip()
     prepare_clone(clone, origin_url, reference=seat_clone, dissociate=not temp)
     shard = os.path.join(clone, rel)
-    origin_text = open(shard, encoding="utf-8").read() if os.path.exists(shard) else ""
+    origin_exists = os.path.exists(shard)
+    origin_text = open(shard, encoding="utf-8").read() if origin_exists else ""
     missing, conflicts, malformed = missing_lines(local_text, origin_text)
     verbs = collections.Counter(json.loads(l).get("event") for l in missing)
     out("ledger_sync %s: %d line(s) missing from origin/main%s"
@@ -143,6 +143,7 @@ def run(seat, seat_clone, clone, apply=False, lint=LINT, out=print, temp=False):
         if missing:
             out("dry run — pass --apply to append, commit and push")
         return {"missing": len(missing), "conflicts": len(conflicts), "pushed": None}
+    os.makedirs(os.path.dirname(shard), exist_ok=True)
     with open(shard, "a", encoding="utf-8") as fh:
         if origin_text and not origin_text.endswith("\n"):
             fh.write("\n")
@@ -154,6 +155,8 @@ def run(seat, seat_clone, clone, apply=False, lint=LINT, out=print, temp=False):
     msg = ("Ledger: rescue %d stranded %s event(s) from the seat clone\n\n"
            "Appended by ledger_sync.py; lines were absent from origin/main's shard."
            % (len(missing), seat))
+    if not origin_exists:
+        git(clone, "add", "--", rel)
     git(clone, "commit", "-q", "-m", msg, "--", rel)
     git(clone, "pull", "-q", "--rebase", "origin", "main")
     git(clone, "push", "-q", "origin", "HEAD:main")
