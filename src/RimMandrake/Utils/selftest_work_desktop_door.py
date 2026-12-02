@@ -212,6 +212,49 @@ exec "{real_cat}" "$@"
           "hear never emits LAST 2 without printing message 2", (last_line, saw_2, out))
 
 
+def test_follow_never_repeats_a_concurrent_message(tmp):
+    """follow: a tell that lands between follow's read of the newest number and its listing is printed once, never
+    twice (the upper bound of show_from). The sleep shim makes the 5 s poll fast; the run stops after a few polls."""
+    import time
+    root = tmp / "door_follow"
+    (root / "from_conductor").mkdir(parents=True)
+    (root / "from_conductor" / "1.md").write_text("first message\n", encoding="utf-8")
+    log = tmp / "conductor_follow.md"
+    db = tmp / "missing.db"
+    fbin = tmp / "bin_follow"
+    fbin.mkdir()
+    real_ls, real_sleep = shutil.which("ls"), shutil.which("sleep")
+    count = tmp / "follow_ls_calls"
+    # The second ls is show_from's listing, after follow read `now` with the first: message 2 lands between them.
+    write_exec(fbin / "ls", f"""#!/bin/sh
+echo x >> "{count}"
+if [ "$(wc -l < "{count}")" -eq 2 ]; then
+  printf 'second message arrived mid-follow\\n' > "{root}/from_conductor/2.md"
+fi
+exec "{real_ls}" "$@"
+""")
+    write_exec(fbin / "sleep", f"#!/bin/sh\nexec \"{real_sleep}\" 0.2\n")
+    env = base_env(root, log, db, fbin)
+    p = subprocess.Popen(["bash", str(DOOR), "follow", "0"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+    time.sleep(3)
+    p.kill()
+    out = p.communicate(timeout=30)[0].decode("utf-8", "replace")
+    n1, n2 = out.count("=== MESSAGE 1 FROM"), out.count("=== MESSAGE 2 FROM")
+    check(n1 == 1 and n2 == 1, "follow prints a message that lands mid-print exactly once", (n1, n2, out))
+
+
+def test_hear_reads_a_leading_zero_name(tmp):
+    """hear above N compares names as base-10 numbers: 08.md is message 8, not a bash octal error."""
+    root = tmp / "door_octal_hear"
+    (root / "from_conductor").mkdir(parents=True)
+    (root / "from_conductor" / "08.md").write_text("legacy padded\n", encoding="utf-8")
+    env = base_env(root, tmp / "conductor_octal_hear.md", tmp / "missing.db")
+    r = run_door(["hear", "7"], env)
+    out = r.stdout.decode("utf-8", "replace")
+    check(r.returncode == 0 and "legacy padded" in out and out.strip().endswith("LAST 08"),
+          "hear 7 prints message 08 and its LAST", (r.returncode, out, r.stderr.decode("utf-8", "replace")))
+
+
 def test_leading_zero_message_number_no_octal_crash(tmp):
     root = tmp / "door_octal"
     (root / "from_conductor").mkdir(parents=True)
@@ -239,6 +282,8 @@ def main():
         test_lock_failures_refuse_and_clean_up(tmp)
         test_hear_last_never_skips_concurrent_message(tmp)
         test_leading_zero_message_number_no_octal_crash(tmp)
+        test_follow_never_repeats_a_concurrent_message(tmp)
+        test_hear_reads_a_leading_zero_name(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
