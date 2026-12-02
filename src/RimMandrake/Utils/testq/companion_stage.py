@@ -292,7 +292,7 @@ def main(argv=None):
     if a.verb == "status":
         want, got = wanted(), probe()
         print(json.dumps({"want": want, "steve": got, "record": state()}, sort_keys=True))
-        return 0 if got and want in got.values() else 1
+        return 0 if want and got and got.get("inbox") == want else 1
     ok, lines = proof()
     print("\n".join(lines))
     print("PROOF " + ("PASS" if ok else "FAIL"))

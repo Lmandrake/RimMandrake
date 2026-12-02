@@ -134,6 +134,26 @@ def check_unhashable(real, stale_text):
         companion_identity.srchash_worktree = saved
 
 
+def check_git_errors_fail_closed():
+    """descends() and known() fail closed (False) on git TimeoutExpired / OSError instead of crashing callers."""
+    import subprocess
+    saved_run = companion_identity.subprocess.run
+    try:
+        for label, exc in (("TimeoutExpired", subprocess.TimeoutExpired(["git"], 60)),
+                           ("OSError", OSError("ENOMEM"))):
+            def _boom(*_a, _exc=exc, **_kw):
+                raise _exc
+            companion_identity.subprocess.run = _boom
+            d_ok = companion_identity.descends(".", "abc", "def") is False
+            k_ok = companion_identity.known(".", "abc") is False
+            good = d_ok and k_ok
+            print("%s  descends/known fail closed on git %s" % ("ok   " if good else "WRONG", label))
+            if not good:
+                fails.append("git %s fail closed" % label)
+    finally:
+        companion_identity.subprocess.run = saved_run
+
+
 def main():
     if len(SOURCE) < 100 or not GATED or not GATED < SOURCE:
         print("WRONG  the source scan cannot see the roster: %d tools, %d gated" % (len(SOURCE), len(GATED)))
@@ -172,6 +192,7 @@ def main():
     check_real("default hash: no hash is UNMEASURED", None, SOURCE - {victim}, 2, stale_text, "UNMEASURED")
     check_tree_moved(real, victim, stale_text)
     check_unhashable(real, stale_text)
+    check_git_errors_fail_closed()
     check_build_side(real)
 
     if fails:

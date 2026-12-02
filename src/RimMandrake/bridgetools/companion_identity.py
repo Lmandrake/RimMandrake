@@ -133,15 +133,21 @@ def write_fixture(dll, src_hash):
 def descends(repo_root, ancestor, rev):
     """True when `ancestor` is `rev` or one of its ancestors in repo_root's history; False when it is not, or either
     commit is unknown there (fail closed)."""
-    r = subprocess.run(["git", "-C", repo_root, "merge-base", "--is-ancestor", ancestor, rev],
-                       capture_output=True, timeout=120)
-    return r.returncode == 0
+    try:
+        r = subprocess.run(["git", "-C", repo_root, "merge-base", "--is-ancestor", ancestor, rev],
+                           capture_output=True, timeout=120)
+        return r.returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def known(repo_root, rev):
     """True when `rev` names a commit repo_root's object store holds."""
-    r = subprocess.run(["git", "-C", repo_root, "cat-file", "-e", "%s^{commit}" % rev], capture_output=True, timeout=60)
-    return r.returncode == 0
+    try:
+        r = subprocess.run(["git", "-C", repo_root, "cat-file", "-e", "%s^{commit}" % rev], capture_output=True, timeout=60)
+        return r.returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def verdict(dll, repo_root, rev, want=None, cover=False):

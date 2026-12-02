@@ -313,9 +313,16 @@ def main():
     CI.write_fixture(os.path.join(steve, "game", "BridgeTools", "JawaBench", CI.DLL_NAME), C.wanted())
     state = C.state()
     S.dump(dict(state, want=C.wanted(), game=C.wanted()), state_file())
+    import contextlib as _cl, io as _io
+    with _cl.redirect_stdout(_io.StringIO()):
+        status_rc = C.main(["status"])
+    check(status_rc == 1, "status exits 1 when only Steve1's game copy matches and inbox is stale: rc=%s" % status_rc)
     rec = C.run_pass()
     check(rec["state"] == "staged" and rec["how"] == "built" and rec["inbox"] == C.wanted() and count("count") == 3,
           "Steve1's fresh copy does not replace staging the common inbox: %s" % rec)
+    with _cl.redirect_stdout(_io.StringIO()):
+        status_rc_after = C.main(["status"])
+    check(status_rc_after == 0, "status exits 0 once the shared inbox matches: rc=%s" % status_rc_after)
 
     # ---------------------------------------------- failures hold, and say so
     commit(tool, "class D {}\n")
