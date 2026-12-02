@@ -1,0 +1,98 @@
+{
+  "subject": "RM_Grellik__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "4e7ea7a6916ef45bb0faf4a2e51aa4c9a03d4ff8443cac6a65703c6fefe675ec",
+    "east.png": "7017806721f350b800bb02d6a035f2e972f8f71dc997c9b431c9c65fb496145e",
+    "north.png": "185e611fe21a51448f73d67c9735421ce7bdb58111d7adbec35a47da5b96765d",
+    "scale.png": "3fd5aba9da37fdf6f6e81ae3e2e177ea936b1740f2ddd01a10032f7bfa44e8f6",
+    "siblings.png": "52bc217dec572d4b1a1fb5a00e5acc62916dad20f310036ee16f2bcafa53367a",
+    "facings.png": "a48d9871b0136575b0e6a6d0295b8a8f0fab9a19da91d96a7c940ea80a105679"
+  },
+  "source_sha256": {
+    "south": "4e7ea7a6916ef45bb0faf4a2e51aa4c9a03d4ff8443cac6a65703c6fefe675ec",
+    "east": "6a065f74cdbb6cb8cc48cc64110bd98e4d110c71ad4fbb4e5069957cbc7d9df5",
+    "north": "2ce30aa441ec52568473c395dcce773fc1bd09d9db1ac076577f479f6e62975f",
+    "scale": "f6cffc43a7e6a2370b0a9b2a557cc5795f994cce9604cec448cae033a484757a",
+    "siblings_south": "16ff2485b8a728afa46efd6a64176516513710c9196b67ffcead7428832b28a6",
+    "siblings_east": "8bf1dfb1fa8222aa99313b6928d7990e9b950123f47c669b37e1ef7a81e745c0",
+    "siblings_north": "2e5fd847e22d6fa457e6b3a2ab3e7bb25c15395fcfad7941d2292073d8cf6403"
+  },
+  "independent_judge": {
+    "subject": "RM_Grellik__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A broad head and fork-tipped weevil snout face forward beneath sparse caps.",
+      "east": "A right-facing hooked snout and short legs frame the rounded shell.",
+      "north": "The rear shell and soft abdomen face the camera, with fungal threads and caps above.",
+      "sibling_canon": "No canon entry. The young retains the adult's dark weevil armor and pale fungal growth with smaller caps and shorter legs.",
+      "play_zoom": "The 1.4-cell juvenile reads as a dark rounded shell with a pale cap and hooked snout beside the human.",
+      "departures": "Shell fungus present as caps and pale branching growth emerging from the armor."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

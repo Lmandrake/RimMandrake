@@ -885,7 +885,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>RM_TheRot/Fauna/Redrawn/Grellik/Grellik</texPath>
+          <texPath>RM_TheRot/Fauna/Redrawn/Grellik/GrellikYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <drawSize>1.0</drawSize>
           <shaderType>CutoutComplex</shaderType>
           <shadowData>
@@ -900,7 +900,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>RM_TheRot/Fauna/Redrawn/Grellik/Grellik</texPath>
+          <texPath>RM_TheRot/Fauna/Redrawn/Grellik/GrellikYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <drawSize>1.4</drawSize>
           <shaderType>CutoutComplex</shaderType>
           <shadowData>
