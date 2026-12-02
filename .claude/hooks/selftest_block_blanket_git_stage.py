@@ -24,6 +24,7 @@ CASES = [
     (DENY,  "git add -A"),
     (DENY,  "git add --all"),
     (DENY,  "git add ."),
+    (DENY,  "git add ./"),
     (DENY,  "git add -u"),
     (DENY,  "git add -An"),
     (DENY,  "git commit -a -m 'x'"),
@@ -39,6 +40,20 @@ CASES = [
     (DENY,  "git commit --no-verify -m 'x'"),
     (DENY,  "git add file.md && git commit -m 'x'"),   # add-then-naked: the race
     (DENY,  "git commit -m 'touch file.md now'"),      # path only INSIDE the msg
+    # redirect targets after a space and bundled short flags must not count as pathspecs
+    (DENY,  "git commit -m 'x' > out.txt 2>&1"),
+    (DENY,  "git commit -m 'x' 2> err.txt"),
+    (DENY,  "git commit -m 'x' &> out.txt"),
+    (DENY,  "git commit -F - << 'EOF'\nhello\nEOF"),
+    (DENY,  "git commit --amend -m 'x' > out.txt 2>&1"),
+    (DENY,  "git commit -- > out.txt"),
+    (DENY,  "git commit -nm 'x'"),
+    (DENY,  "git commit -qm 'x'"),
+    (ALLOW, "git commit path/one.md -m 'x' > out.txt 2>&1"),
+    (ALLOW, "git commit -m 'x' > out.txt path/one.md"),
+    (ALLOW, "git commit -- > out.txt path/one.md"),
+    (ALLOW, "git commit -nm 'x' path/one.md"),
+    (ALLOW, "git add ./path/one.md"),
 
     # ---- must DENY: hidden in a shell the command runs (2026-10-11) ---------
     (DENY,  "bash -c 'cd /x && git add -A'"),

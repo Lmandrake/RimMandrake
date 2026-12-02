@@ -98,9 +98,21 @@ COMMIT_TAKES_ARG = {
 # deletions, 2026-10-23). `--amend <paths>` passes as any pathspec does.
 COMMIT_PATHSPEC_EXEMPT = {"--pathspec-from-file"}
 
+# Short `git commit` flags that require a following argument when last in a bundle (`-nm`, `-qm`, `-sF`).
+COMMIT_SHORT_TAKES_ARG = {"m", "F", "c", "C", "t"}
+COMMIT_SHORT_ATTACHED = COMMIT_SHORT_TAKES_ARG | {"u", "S"}
+
 # Shell tokens that survive shlex.split but are redirections, not pathspecs.
-# `git commit -F - <<'EOF'` must not look like it names a file.
-REDIR = re.compile(r"^(<<-?|<|>>|>|\d*>&?\d*)")
+# `git commit -F - <<'EOF'` and `git commit -m x > out.txt` must not look like they name a file.
+REDIR = re.compile(r"^(?:<<-?|<<<|<|&?>>?|\d+>>?|\d*>&\d*)")
+REDIR_BARE = re.compile(r"^(?:<<-?|<<<|<|&?>>?|\d*>>?)$")
+
+
+def _short_bundle_takes_arg(a):
+    """True for a short-flag bundle like `-nm` whose final flag consumes the next token."""
+    return (len(a) > 2 and a[0] == "-" and a[1] != "-" and a[1:].isalpha()
+            and a[-1] in COMMIT_SHORT_TAKES_ARG
+            and not any(ch in COMMIT_SHORT_ATTACHED for ch in a[1:-1]))
 
 
 def offence(segment):
@@ -124,7 +136,7 @@ def offence(segment):
 
     if sub in ("add", "stage"):
         for a in args:
-            if a in ADD_BLANKET:
+            if a in ADD_BLANKET or a.rstrip("/") == ".":
                 return "`git %s %s` stages everything in the tree" % (sub, a)
             # short bundles: -An, -Av ...
             if re.fullmatch(r"-[A-Za-z]*[Au][A-Za-z]*", a):
@@ -151,22 +163,32 @@ def commit_has_pathspec(args):
     while i < len(args):
         a = args[i]
 
-        if a == "--":                       # everything after is a pathspec
-            rest = [x for x in args[i + 1:] if not REDIR.match(x)]
-            return bool(rest)
+        if a == "--":                       # everything after is a pathspec (skip redirections)
+            j = i + 1
+            while j < len(args):
+                if REDIR_BARE.match(args[j]):
+                    j += 2
+                elif REDIR.match(args[j]):
+                    j += 1
+                else:
+                    return True
+            return False
 
         if a.startswith("-"):
             base = a.split("=", 1)[0]
             if base in COMMIT_PATHSPEC_EXEMPT:
                 return True
-            # `--opt=value` carries its own argument; `--opt value` eats the next
-            if base in COMMIT_TAKES_ARG and "=" not in a:
+            # `--opt=value` carries its own argument; `--opt value` / `-nm value` eats the next
+            if (base in COMMIT_TAKES_ARG and "=" not in a) or _short_bundle_takes_arg(a):
                 i += 2
                 continue
             i += 1
             continue
 
-        if REDIR.match(a):                  # `<<EOF`, `>log` — not a path
+        if REDIR_BARE.match(a):             # `> out.txt`, `<< 'EOF'` — operator + target
+            i += 2
+            continue
+        if REDIR.match(a):                  # `<<EOF`, `>log`, `2>&1` — attached redirect
             i += 1
             continue
 
