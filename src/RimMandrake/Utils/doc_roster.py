@@ -172,19 +172,27 @@ def design_index() -> str:
     return "\n".join(out)
 
 
-def splice(path: pathlib.Path, block: str, header: str = "") -> bool:
-    """Replace the marked region. Returns True if the file changed."""
-    old = path.read_text(encoding="utf-8") if path.exists() else ""
+def splice(path: pathlib.Path, block: str, header: str = "", write: bool = True) -> bool:
+    """Replace the marked region. Returns True if the content differs from disk.
+
+    When `write=False` (check-only mode), nothing is written or created on disk.
+    """
+    existed = path.exists()
+    old = path.read_text(encoding="utf-8") if existed else ""
     new_region = f"{BEGIN}\n{header}{block}\n{END}"
-    if BEGIN in old and END in old:
+    if BEGIN in old:
         pre, rest = old.split(BEGIN, 1)
-        _, post = rest.split(END, 1)
-        new = pre + new_region + post
+        if END in rest:
+            _, post = rest.split(END, 1)
+            new = pre + new_region + post
+        else:
+            new = (old.rstrip("\n") + "\n\n" + new_region + "\n") if old else new_region + "\n"
     else:
         new = (old.rstrip("\n") + "\n\n" + new_region + "\n") if old else new_region + "\n"
-    if new == old:
+    if existed and new == old:
         return False
-    path.write_text(new, encoding="utf-8")
+    if write:
+        path.write_text(new, encoding="utf-8")
     return True
 
 
@@ -204,11 +212,7 @@ def main() -> int:
     ]
     drift = []
     for path, block, header in targets:
-        before = path.read_text(encoding="utf-8") if path.exists() else ""
-        changed = splice(path, block, header)
-        if changed and not args.write:
-            path.write_text(before, encoding="utf-8")   # check-only: put it back
-        if changed:
+        if splice(path, block, header, write=args.write):
             drift.append(path.relative_to(REPO))
 
     if not drift:
