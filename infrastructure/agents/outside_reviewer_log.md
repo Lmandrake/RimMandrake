@@ -1588,3 +1588,11 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: no outcome check on marked ticket
 - machine: MT-515497
+
+
+## RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX   Tue Dec  1 23:20 PST 2026
+- files: `design/specs/2026-11-22-list-outcome-checks/boundary.md`, `design/specs/2026-11-23-list-dispatch/boundary.md`, `design/specs/2026-12-01-close-repaired-in-run/boundary.md`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-01-close-repaired-in-run.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.selftest_close_repaired_in_run.py.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_close_repaired_in_run.py.json`, `src/RimMandrake/rimflow/list_dispatch.py`, `src/RimMandrake/rimflow/list_effect.py`, `src/RimMandrake/rimflow/selftest_close_repaired_in_run.py`
+- result: SAVED ON BRANCH FOR ARCHMAGI LANDING (worker paused; no restart)
+- what: Ticket 3 of the 3-ticket proof completed its work session (20.4 min / 1224.1 s) and its blind fresh-read session (17.1 min / 1024.0 s, VERDICT: FAULT, fixed test-first), then ran `./publish` on Work Desktop across 313 pipeline tests for 101 min before refusing. Recovered full commit `fd9f2f81887403c3ff90263db4c21b2fa3f3a70c` intact (9 files, +943/-69), saved patch outside the clone at `/Users/mandrake/ClaudeWork/gemini_worker/patches/RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX.patch`, and pushed branch `outside-review/RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX` to `origin` for Archmagi to inspect the real publish refusal and land cleanly. LaunchAgent `com.mandrake.rimmandrake-gemini-worker` is stopped/unloaded per owner order.
+- landed: branch `outside-review/RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX` (`fd9f2f81887403c3ff90263db4c21b2fa3f3a70c`)
+- machine: macOS `./publish` bottleneck diagnosed and fixed locally (awaiting landing): `publish.py:_kill_own_sessions()` failed on missing `/proc` causing `selftest_check_tree_owner.py` to hang 20 min × 3 runs = 60 min (fixed to 5.9 s PASS), `own_cgroup.py` failed on `/proc/self/cgroup` breaking ~10 rimflow tests, `account_plan_sweep.py` forked without exec on macOS spending 89% CPU in `tzload` (10× speedup with `spawn`), and `selftest_treecheck_slots.py` needed extra inherited env var scrubs.
