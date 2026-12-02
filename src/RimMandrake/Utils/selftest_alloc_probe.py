@@ -53,27 +53,29 @@ def read(p):
 def run(core_text, label):
     import winbuild
     fails = []
-    fd, p = tempfile.mkstemp(prefix="AllocCore_", suffix=".cs", dir=winbuild.BUILD_ROOT)
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        f.write(core_text)
-    log = os.path.join(winbuild.BUILD_ROOT, "selftest_alloc_probe_%s.log" % label)
-    try:
-        with open(log, "w") as lf:
-            sys.stdout.flush()
-            saved = os.dup(1)
-            os.dup2(lf.fileno(), 1)
-            try:
-                rc, rec = winbuild.stage_build(PROJ, stage_name="AllocProbeSelfTest", extra=("-p:CoreFile=" + winbuild.win(p),))
-            finally:
+    os.makedirs(winbuild.BUILD_ROOT, exist_ok=True)
+    with winbuild.exclusive("AllocProbeSelfTest"):
+        fd, p = tempfile.mkstemp(prefix="AllocCore_", suffix=".cs", dir=winbuild.BUILD_ROOT)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(core_text)
+        log = os.path.join(winbuild.BUILD_ROOT, "selftest_alloc_probe_%s.log" % label)
+        try:
+            with open(log, "w") as lf:
                 sys.stdout.flush()
-                os.dup2(saved, 1)
-                os.close(saved)
-    finally:
-        os.unlink(p)
-    if rc:
-        return {}, ["build FAILED (rc %s), log %s" % (rc, log)]
-    dll = winbuild.staged_win(rec, os.path.dirname(PROJ)) + "\\bin\\Release\\net8.0\\AllocProbeSelfTest.dll"
-    pr = winbuild.run_interop_captured([winbuild.dotnet_exe(), dll], capture_output=True, text=True, cwd="/mnt/d/Luke/dev", timeout=180)
+                saved = os.dup(1)
+                os.dup2(lf.fileno(), 1)
+                try:
+                    rc, rec = winbuild.stage_build(PROJ, stage_name="AllocProbeSelfTest", extra=("-p:CoreFile=" + winbuild.win(p),))
+                finally:
+                    sys.stdout.flush()
+                    os.dup2(saved, 1)
+                    os.close(saved)
+        finally:
+            os.unlink(p)
+        if rc:
+            return {}, ["build FAILED (rc %s), log %s" % (rc, log)]
+        dll = winbuild.staged_win(rec, os.path.dirname(PROJ)) + "\\bin\\Release\\net8.0\\AllocProbeSelfTest.dll"
+        pr = winbuild.run_interop_captured([winbuild.dotnet_exe(), dll], capture_output=True, text=True, cwd=rec["stage"], timeout=180)
     units = {}
     for ln in pr.stdout.splitlines():
         ln = ln.strip()
