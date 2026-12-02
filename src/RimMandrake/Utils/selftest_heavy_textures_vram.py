@@ -80,8 +80,11 @@ check("no process -> 2", h.judge_process({"running": False}, health)[0] == 2
 
 # the report renders on a full answer
 md = h.markdown("T", h.judge_textures(good, W)[1], h.judge_process(proc, health)[1], good,
-                [{"packageId": W[0], "texMB": 76.1}])
+                [{"packageId": W[0], "texMB": 76.1}, {"packageId": W[1], "error": "no folder", "texMB": 0.0}])
 check("markdown carries estimate and UNKNOWN", "76.1" in md and "UNMEASURED" in md and "UNKNOWN" in md)
+w1_cols = [c.strip() for c in next((ln for ln in md.splitlines() if W[1] in ln), "").strip("|").split("|")]
+check("markdown prints UNMEASURED, not 0.0, for an errored estimate row",
+      len(w1_cols) == 7 and w1_cols[5] == "UNMEASURED")
 
 # the live call is not refused by the client's read-only guard (A1/A2 read UNMEASURED exit 3 on 2026-11-04 without this)
 import rimbridge_client  # noqa: E402

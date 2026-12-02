@@ -190,7 +190,7 @@ def markdown(stamp, tex_rows, procfig, res, est):
         e = est_by.get(r["packageId"])
         out.append("| %s `%s` | %d (%d/%d) | %.1f | %.1f | %s | %s | %d |" % (
             r["label"], r["packageId"], r["textures"], r["fromContent"], r["fromBundle"], r["gpuMB"], r["cpuMB"],
-            fmt(r["profilerMB"], "").strip(), ("%.1f" % e["texMB"]) if e else "UNMEASURED", r["bundleAssets"]))
+            fmt(r["profilerMB"], "").strip(), ("%.1f" % e["texMB"]) if (e and not e.get("error")) else "UNMEASURED", r["bundleAssets"]))
     out += ["", "Largest textures per mod:"]
     for r in tex_rows:
         out.append("- %s: %s" % (r["label"], "; ".join("%s %sx%s %s %.1f MB" % t for t in r["top"]) or "none"))
