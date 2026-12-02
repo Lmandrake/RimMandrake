@@ -16,11 +16,11 @@ src/RimMandrake/Utils/maturation_nonmod.py
 design/specs/2026-12-01-work-router/*
 # Codex job remote_launch_attempt on SteveDesktop (a refused remote launch), since 5:12 PM PST 2026-12-01
 src/RimMandrake/rimflow/detached_helper.py
-# Codex job fresh_read_beside_run on SteveDesktop (the fresh read of a fix, no ticket), since 5:19 PM PST 2026-12-01
+# Codex job fresh_read_beside_run on SteveDesktop is PAUSED since 5:46 PM PST 2026-12-01 (his order: the crystallize run
+# holds CLAUDE.md tonight). Its clone holds unlanded work on these files; CLAUDE.md is free.
 src/RimMandrake/rimflow/fresh_reader.py
 src/RimMandrake/rimflow/judge_beside.py
 src/RimMandrake/rimflow/fixer_rule.py
-CLAUDE.md
 # Codex job shape_reread_collapse on SteveDesktop (no shape-only and no re-read runs), since 5:19 PM PST 2026-12-01
 src/RimMandrake/rimflow/list_dispatch.py
 src/RimMandrake/rimflow/list_shape.py
