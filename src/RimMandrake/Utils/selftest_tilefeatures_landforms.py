@@ -191,7 +191,9 @@ def check(rows, tf_defs, other_defs, classes, compiled, fields, applier, game_na
             if game_names is not None and r in game_names:
                 continue
             if game_names is None and r in {"WaterDeep", "WaterShallow", "Gravel", "Sand", "SoftSand", "SoilRich",
-                                            "ToxicWaterDeep", "ToxicWaterShallow"}:
+                                            "ToxicWaterDeep", "ToxicWaterShallow",
+                                            "ScatterRuinsSimple", "ScatterShrines", "AncientUtilityBuilding",
+                                            "AncientLandingPad"}:
                 continue
             fails.append("%s: names '%s', defined by neither TileFeatures, FlowWorks nor the game" % (dn, r))
         if any(r.startswith("RM_") and ("TerrainDef", r) in other_defs and ("TerrainDef", r) not in tf_defs for r in refs) \
@@ -273,12 +275,16 @@ def main():
         li = d[("TileMutatorDef", "RM_FloodPlains")].find("modExtensions/li")
         li.remove(li.find("offWorkerClass"))
 
+    def bad_genstep(d):
+        ET.SubElement(d[("TileMutatorDef", "RM_QuicksandDunes")].find("preventGenSteps"), "li").text = "NoSuchGenStep"
+
     planted("a port removed", drop_port)
     planted("a VEE_ terrain named", vee_name)
     planted("a typo'd extension field", typo_field)
     planted("an undeclared worker class", bad_worker)
     planted("an undefined terrain", bad_terrain)
     planted("a river port without its off-switch fallback", no_fallback)
+    planted("an undefined preventGenSteps entry", bad_genstep)
     print("OK" if ok else "FAILED")
     sys.exit(0 if ok else 1)
 
