@@ -1,179 +1,225 @@
-"""Make three review images from the ember sweep and a matched wide-break trial."""
+"""Render the three ember showings from the simulator's flights and measured sweep."""
 import argparse
 import json
-from math import ceil
+from math import hypot
 from pathlib import Path
+from statistics import mean
 
 from PIL import Image, ImageDraw
 
-from draw import ALERT, BG, FLAME, PALETTE, SMOKE, SUB, label, frame
-from ember_extreme import (CONDITIONS, DEFENCES, WALK_END, WALK_START, WALK_TICKS, WIDE_BREAK,
-                           DefenceTrace, run_trial, trial_lane)
-from experiments import DRYNESS, LANE_Y, SAFE
-from model import Fuel, STEP, TICKS_PER_SECOND
+from draw import BG, FG, FLAME, SUB, frame, label
+from ember_trials import BANK, WIDE_BREAK, gale_scene, rising_wind
+from experiments import LANE_Y, TRIAL_END, WALK
+from kernel import KernelFire
+from model import STEP, TICKS_PER_SECOND, Fuel, Simulation, World
 from plumes import PlumeSmoke
+from scenarios import start, steady
 
-HOLD = "#208782"
-FAIL = "#8d4660"
-EXTREME = "#e99445"
-QUIET = "#344755"
-ROUTE = "#90edf0"
-INK = "#111a21"
-BOARD = "#192730"
-SEED = 11
-HOT_WIND = 17
-DRY = 1.
-VIEW = (45, 113, 94, 138)
-SCALE = 16
+INK = "#0d151e"
+LINE = "#334653"
+GOLD = "#fff0b5"
+TRACK = "#d88539"
+CYAN = "#81dee7"
+GRASS = "#72755b"
+BARE = "#baa890"
 
 
-def held(trials):
-    return any(all(t["breach"] is None for t in defended) for name in DEFENCES
-               if (defended := [t for t in trials[name] if t is not None]))
+def heading(draw, title, subtitle):
+    label(draw, (56, 29), title, 52, True)
+    label(draw, (58, 98), subtitle, 27, fill=SUB)
 
 
-def map_color(row, setting, condition):
-    if condition and condition(row["wind"], row["dry"]):
-        return EXTREME
-    if not any(t["breach"] is not None for t in row[setting]["control"]):
-        return QUIET
-    return HOLD if held(row[setting]) else FAIL
+class AirPaths:
+    """Keep the observed drift so tracks use the real wind at each step."""
+
+    def __init__(self):
+        self.offset = {}
+
+    def record(self, sim):
+        self.offset[sim.tick] = (sim.embers.wind_x, sim.embers.wind_y)
+
+    def draw(self, sim, draw, project, radius):
+        field = sim.embers
+        for flight in field.flights.values():
+            points = [
+                project(*field.coordinates(flight, tick, *self.offset[tick]))
+                for tick in range(flight.launched, sim.tick + STEP, STEP)
+            ]
+            if len(points) > 1:
+                draw.line(points, fill=TRACK, width=2)
+            x, y = points[-1]
+            draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=GOLD)
 
 
-def key(draw, x, y, items):
-    for title, color in items:
-        draw.rectangle((x, y + 5, x + 19, y + 21), fill=color, outline=SUB)
-        label(draw, (x + 28, y), title, 18)
-        x += round(draw.textlength(title, font_size=18)) + 58
-
-
-def pick_window(output, rows):
-    sheet = Image.new("RGB", (1740, 676), BG)
+def four_winds(output):
+    sheet = Image.new("RGB", (2520, 708), BG)
     draw = ImageDraw.Draw(sheet)
-    label(draw, (38, 23), "Where does a fire become an ember extreme?", 42, True)
-    label(draw, (40, 83), "Same fire and defences in all three maps. Each square is one wind and grass-dryness setting.", 22, fill=SUB)
-    panels = (
-        ("Prepared defences", "Long embers off", "off", None),
-        ("Two limits", "Very hard wind AND very dry grass", "two_limits", CONDITIONS["two_limits"]),
-        ("Wind and dryness together", "Drier grass needs less wind", "combined", CONDITIONS["combined"]),
-    )
-    for i, (title, subtitle, setting, condition) in enumerate(panels):
-        left = 30 + i * 570
-        draw.rounded_rectangle((left, 142, left + 540, 567), radius=15, fill=BOARD)
-        label(draw, (left + 19, 153), title, 26, True)
-        label(draw, (left + 20, 190), subtitle, 18, fill=SUB)
-        x, y = left + 49, 248
-        for row in rows:
-            gx = x + 19 * row["wind"]
-            gy = y + 22 * (len(DRYNESS) - 1 - round(row["dry"] * 10))
-            color = map_color(row, setting, condition)
-            draw.rectangle((gx, gy, gx + 16, gy + 19), fill=color)
-        label(draw, (left + 20, 222), "Driest grass", 16, True)
-        label(draw, (left + 20, 492), "Damp grass", 16, True)
-        label(draw, (x, 527), "Calm", 18, fill=SUB)
-        label(draw, (x + 328, 527), "Hardest wind   →", 18, fill=SUB)
-        if condition:
-            count = sum(condition(row["wind"], row["dry"]) for row in rows)
-            badge = f"{count} extreme settings"
-            w = int(draw.textlength(badge, font_size=17)) + 28
-            draw.rounded_rectangle((left + 518 - w, 215, left + 518, 240), radius=7, fill=EXTREME)
-            label(draw, (left + 531 - w, 217), badge, 17, fill=INK)
-    key(draw, 40, 585, (("At least one defence holds", HOLD), ("Neither defence holds", FAIL),
-                        ("Control fire falls short", QUIET), ("Long embers possible", EXTREME)))
-    label(draw, (41, 628),
-          "The two-limits rule leaves six very fast settings where the defences already fail. The combined rule covers them.",
-          20, fill=SUB)
-    sheet.save(output / "pick_a_ember_window.png", optimize=True)
+    heading(draw, "One fire in four winds",
+            "Side view of the same patch of burning grass at 30 seconds. Wind blows from left to right.")
+    for i, (name, strength, description) in enumerate((
+        ("Calm", 0, "Sparks lift and fall close to the flame."),
+        ("Breeze", 4, "A slight bend, with most sparks close in."),
+        ("Strong wind", 15, "Glowing coals drift several cells downwind."),
+        ("Gale", 24, "Wide arcs carry coals far past the fire."),
+    )):
+        x = 56 + 608 * i
+        label(draw, (x, 166), name, 35, True)
+        label(draw, (x, 217), description, 21, fill=SUB)
+        draw.rounded_rectangle((x, 261, x + 584, 529), radius=12, fill=INK)
+        gx, ground = x + 73, 472
+        draw.line((x + 12, ground, x + 572, ground), fill=GRASS, width=3)
+        for distance in (0, 5, 10, 15, 20, 25):
+            mark = gx + distance * 18
+            draw.line((mark, ground, mark, ground + 8), fill=SUB, width=2)
+            label(draw, (mark - 6, ground + 14), str(distance), 16, fill=SUB)
+        world = World(default=Fuel.BARE)
+        world.fill(99, 99, 102, 102, Fuel.DRY)
+        sim = Simulation(world, KernelFire(), wind=steady(strength))
+        start(sim, [(a, b) for a in range(99, 102) for b in range(99, 102)])
+        paths = AirPaths()
+        counts = []
+        for tick in range(STEP, 1800 + STEP, STEP):
+            sim.advance(tick)
+            paths.record(sim)
+            if tick > 1200:
+                counts.append(len(sim.embers.flights))
+        draw.ellipse((gx - 26, ground - 21, gx + 26, ground + 4), fill=FLAME)
+        paths.draw(sim, draw, lambda a, b, h: (gx + 18 * (a - 100), ground - 118 * h),
+                   radius=4)
+        spans = []
+        for flight in sim.embers.flights.values():
+            a, b, _ = sim.embers.position(flight, sim.tick)
+            spans.append(hypot(a - flight.source[0], b - flight.source[1]))
+        label(draw, (x, 554), f"{len(spans)} airborne  ·  longest track {max(spans, default=0):.1f} cells",
+              23, True)
+        label(draw, (x, 591), f"{mean(counts):.0f} airborne on average over the last 10 s", 21, fill=SUB)
+    label(draw, (57, 655), "Bright dots are live embers. Lines show the paths already flown. "
+          "The ground scale is in cells. Height is enlarged.", 23, fill=SUB)
+    sheet.save(output / "pick_a_four_winds.png", optimize=True)
 
 
-def time_word(tick):
-    return f"{tick / TICKS_PER_SECOND:.1f} s"
+def ramp(value):
+    stops = ((29, 49, 73), (51, 89, 120), (62, 122, 131), (128, 139, 112),
+             (202, 152, 91), (251, 199, 112))
+    position = value * (len(stops) - 1)
+    left = min(int(position), len(stops) - 2)
+    mix = position - left
+    return tuple(round(a + (b - a) * mix) for a, b in zip(stops[left], stops[left + 1]))
 
 
-def cell_at(cell):
-    return ((cell[0] - VIEW[0]) * SCALE + SCALE // 2,
-            (cell[1] - VIEW[1]) * SCALE + SCALE // 2)
-
-
-def put_map(sheet, lane, x, y, route=False, flight=None):
-    tile = frame(lane.sim, VIEW, SCALE)
-    draw = ImageDraw.Draw(tile)
-    top = (LANE_Y[0] - VIEW[1]) * SCALE
-    bottom = (LANE_Y[1] - VIEW[1]) * SCALE
-    for edge in (SAFE - WIDE_BREAK, SAFE):
-        gx = (edge - VIEW[0]) * SCALE
-        for gy in range(top, bottom, 12):
-            draw.line((gx, gy, gx, gy + 6), fill="#fae6af", width=2)
-    if route:
-        a, b = cell_at(WALK_START)
-        _, d = cell_at(WALK_END)
-        draw.line((a, b, a, d), fill=INK, width=9)
-        draw.line((a, b, a, d), fill=ROUTE, width=4)
-        draw.ellipse((a - 6, b - 6, a + 6, b + 6), fill=ROUTE, outline=INK, width=2)
-        draw.polygon(((a, d + 4), (a - 9, d - 8), (a + 9, d - 8)), fill=ROUTE)
-    if flight:
-        a, b = cell_at(flight.source)
-        c, d = cell_at(flight.target)
-        draw.line((a, b, c, d), fill=INK, width=6)
-        draw.line((a, b, c, d), fill="#fff0ac", width=3)
-        draw.ellipse((c - 10, d - 10, c + 10, d + 10), outline="#fff0ac", width=4)
-    sheet.paste(tile, (x, y))
-
-
-def pick_night(output, hot, extreme):
-    condition = CONDITIONS["combined"]
-    wind = HOT_WIND if hot else HOT_WIND - 1
-    lane = trial_lane(wind, DRY, SEED, "none", DefenceTrace(), condition, smoke=PlumeSmoke(),
-                      wide_break=True)
-    flight = extreme.landing
-    marks = (
-        (0, "Warning appears" if hot else "No ember warning",
-         "Dry gale. Embers may cross the break. Move across the wind." if hot else
-         "Still dry and windy. The fire is moving fast."),
-        (WALK_TICKS, "A walker clears the grass lane" if hot else "Same spot on the clock",
-         "The turquoise arrow shows the nine-cell route across the wind." if hot else
-         "The fire advances on the same seven-cell break."),
-        (flight.tick, "First ember lights grass past the break" if hot else "No flame on the far side",
-         "The pale line joins the ember's source and its landing." if hot else
-         "At the time the ember landed in the other run, this side is clear."),
-        (3600, "Fire spreads through the protected grass" if hot else "The break stops the fire",
-         "The bare strip is still there. Fire has taken hold on both sides." if hot else
-         "The ground beyond the same strip is still unburned at the check."),
-    )
-    sheet = Image.new("RGB", (1710, 1176), BG)
+def break_surface(output, evidence):
+    widths = {(int(round(row["dry"] * 10)), row["wind"]): 1 + max(row["crossed"])
+              for row in evidence["bins"]}
+    top = max(widths.values())
+    sheet = Image.new("RGB", (2470, 1040), BG)
     draw = ImageDraw.Draw(sheet)
-    label(draw, (36, 20), "The night the break fails" if hot else "One step less wind, and the same break holds", 43, True)
-    label(draw, (39, 78),
-          f"Wind {wind} on the simulator scale, driest grass, same starting fire. Wind blows to the right.", 21, fill=SUB)
-    for i, (tick, title, caption) in enumerate(marks):
-        x, y = 40 + i % 2 * 833, 150 + i // 2 * 489
-        lane.advance(ceil(tick / STEP) * STEP)
-        color = EXTREME if hot and i in (0, 2) else ROUTE if hot and i == 1 else QUIET
-        draw.rounded_rectangle((x, y - 29, x + 103, y + 3), radius=7, fill=color)
-        label(draw, (x + 10, y - 26), time_word(tick), 21, True, INK if color != QUIET else "#ffffff")
-        label(draw, (x + 118, y - 28), title, 22, True)
-        put_map(sheet, lane, x, y + 12, route=hot and i == 1, flight=flight if hot and i == 2 else None)
-        label(draw, (x, y + 421), caption, 18, fill=SUB)
-    key(draw, 42, 1101, (("Flame", FLAME), ("Bare ground", PALETTE[Fuel.BARE]),
-                         ("Grass", PALETTE[Fuel.DRY]), ("Burned ground", PALETTE[Fuel.BURNED]),
-                         ("Smoke", SMOKE), ("Cyan edge marks harmful smoke", ALERT)))
-    label(draw, (42, 1140),
-          "Offline model. The warning text is a mockup. The seven-cell break is in place before the fire starts.",
-          18, fill=SUB)
-    filename = "pick_b_extreme_night.png" if hot else "pick_c_break_holds.png"
-    sheet.save(output / filename, optimize=True)
+    heading(draw, "How wide a bare break held",
+            "Smallest whole-cell width that held in all three runs of the same grass fire in each square.")
+    gx, gy, dx, dy = 220, 177, 84, 55
+    for dry in range(10, -1, -1):
+        y = gy + (10 - dry) * dy
+        label(draw, (143, y + 14), f"{dry / 10:.1f}", 22, True, SUB)
+        for wind in range(25):
+            x = gx + wind * dx
+            width = widths[dry, wind]
+            draw.rectangle((x, y, x + dx - 2, y + dy - 2), fill=ramp((width - 1) / (top - 1)))
+            label(draw, (x + 29, y + 12), f"{width:2}", 22, True, INK if width > top * .54 else FG)
+    label(draw, (49, 153), "Grass", 20, True, SUB)
+    label(draw, (49, 179), "dryness", 20, True, SUB)
+    label(draw, (49, 219), "Drier ↑", 20, fill=SUB)
+    label(draw, (49, 735), "Damp", 20, fill=SUB)
+    for wind in range(25):
+        label(draw, (gx + wind * dx + 28, gy + 11 * dy + 14), f"{wind:2}", 20, fill=SUB)
+    label(draw, (gx, 846), "Wind strength in the simulator, from calm to gale →", 27, True)
+    gx = 1395
+    for i in range(400):
+        color = ramp(i / 399)
+        draw.line((gx + i, 852, gx + i, 879), fill=color)
+    label(draw, (gx - 128, 852), "1 cell", 22, fill=SUB)
+    label(draw, (gx + 416, 852), f"{top} cells", 22, fill=SUB)
+    label(draw, (220, 917), "The fire ends on the near bank. A crossing counts only if a real ember would light "
+          "grass on the far side at that row’s dryness.", 24, fill=SUB)
+    label(draw, (220, 958), f"Runs follow the fire and its embers until both are gone or for at most {TRIAL_END / TICKS_PER_SECOND:g} s. "
+          "A longer fire or a gust can change the result.", 24, fill=SUB)
+    sheet.save(output / "pick_b_break_width.png", optimize=True)
+
+
+def gale_strip(output, evidence):
+    record = evidence["rising_gale"][0]
+    flight = record["spot"]["flight"]
+    spot = record["spot"]["target"]
+    cue, clear, end = record["cue"], record["clear_at"], flight["lands"]
+    stages = {
+        60: ("Before the long arcs", 0),
+        cue: ("Long tracks become visible", 1),
+        end - TICKS_PER_SECOND: ("A second before the spot fire", 2),
+        end: ("First spot fire across the break", 3),
+    }
+    sheet = Image.new("RGB", (2290, 1360), BG)
+    draw = ImageDraw.Draw(sheet)
+    heading(draw, "A dry grass fire as the wind rises",
+            f"A {WIDE_BREAK}-cell break at night, over {end / TICKS_PER_SECOND:g} seconds. Wind blows east.")
+    paths = AirPaths()
+    view = (43, 112, 100, 138)
+    scale = 18
+    x0, y0, x1, y1 = view
+    pitch = (x1 - x0) * scale
+    pane_height = (y1 - y0) * scale
+    far = BANK + WIDE_BREAK
+
+    def snapshot(sim, sky):
+        paths.record(sim)
+        if sim.tick not in stages:
+            return
+        story, i = stages[sim.tick]
+        px, py = 56 + (pitch + 82) * (i % 2), 230 + 574 * (i // 2)
+        tile = frame(sim, view, scale, airborne=False, night=True)
+        tile_draw = ImageDraw.Draw(tile)
+
+        def project(a, b, height):
+            return ((a - x0 + .5) * scale, (b - y0 + .5 - height) * scale)
+
+        paths.draw(sim, tile_draw, project, radius=3)
+        if sim.tick >= cue:
+            walked = min(LANE_Y[1] - 125, (sim.tick - cue) * WALK / TICKS_PER_SECOND)
+        else:
+            walked = 0
+        ax, ay = project(far, 125, 0)
+        wx, wy = project(far, 125 + walked, 0)
+        tile_draw.line((ax, ay, ax, project(far, LANE_Y[1], 0)[1]), fill=CYAN, width=2)
+        tile_draw.ellipse((wx - 8, wy - 8, wx + 8, wy + 8), fill=CYAN, outline=INK, width=2)
+        if sim.tick == end:
+            sx, sy = project(*spot, 0)
+            tile_draw.ellipse((sx - 14, sy - 14, sx + 14, sy + 14), outline=GOLD, width=4)
+            label(tile_draw, (sx + 20, sy - 17), "New fire", 22, True, GOLD)
+        label(tile_draw, (20, 17), "Upwind fire", 19, True, FG)
+        label(tile_draw, ((BANK - x0) * scale + 6, 17), "Bare break", 18, True, FG)
+        label(tile_draw, ((far - x0) * scale + 14, 17), "Far grass", 19, True, FG)
+        sheet.paste(tile, (px, py))
+        label(draw, (px, py - 76), f"{sim.tick / TICKS_PER_SECOND:.2f} s   {story}", 31, True)
+        label(draw, (px, py - 35), f"{sky.airborne} in the air  ·  longest visible track {sky.span:.1f} cells",
+              22, fill=SUB)
+        label(draw, (px + pitch - 126, py - 31), f"Wind {sim.wind(sim.tick).strength:.1f} →", 18, fill=SUB)
+
+    actual = gale_scene(rising_wind, record["dry"], record["seed"], PlumeSmoke(), snapshot)
+    if json.dumps(actual, sort_keys=True) != json.dumps(record, sort_keys=True):
+        raise ValueError("the pictured gale run differs from the recorded measurement")
+    label(draw, (56, 1301),
+          f"Gold shows live embers and their flown paths. Blue shows the walker, who starts at {cue / TICKS_PER_SECOND:.2f} s "
+          f"and clears the grass at {clear / TICKS_PER_SECOND:.2f} s.", 25, fill=SUB)
+    sheet.save(output / "pick_c_gale_night.png", optimize=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("sweep", type=Path)
+    parser.add_argument("evidence", type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    pick_window(args.output, json.loads(args.sweep.read_text()))
-    extreme = run_trial(HOT_WIND, DRY, SEED, "none", 3600, CONDITIONS["combined"], wide_break=True)
-    for hot in (True, False):
-        pick_night(args.output, hot, extreme)
+    evidence = json.loads(args.evidence.read_text())
+    four_winds(args.output)
+    break_surface(args.output, evidence)
+    gale_strip(args.output, evidence)
 
 
 if __name__ == "__main__":

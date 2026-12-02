@@ -13,7 +13,7 @@ class Scenario:
     view: tuple
     setup: object
     wind: object
-    spotting: bool = False
+    embers: bool | None = None
 
 
 def steady(strength, direction=0):
@@ -92,10 +92,10 @@ SCENARIOS = (
              (40, 65, 250, 155), grass, steady(22, 13)),
     Scenario("turn", "Wind turns 90° clockwise at tick 2,100", (0, 900, 2100, 3000, 4800, 8100),
              (35, 83, 146, 186), front, turning),
-    Scenario("break", "Seven-cell bare break · spotting off", (0, 600, 1500, 3000, 6300, 12000),
-             (40, 86, 139, 144), firebreak, steady(8)),
-    Scenario("embers", "Seven-cell bare break · spotting on", (0, 600, 1500, 3000, 6300, 12000),
-             (40, 86, 139, 144), firebreak, steady(8), True),
+    Scenario("break", "Seven-cell bare break · Ignition embers off", (0, 600, 1500, 3000, 6300, 12000),
+             (40, 86, 139, 144), firebreak, steady(24), False),
+    Scenario("embers", "Seven-cell bare break · Ignition embers on", (0, 600, 1500, 3000, 6300, 12000),
+             (40, 86, 139, 144), firebreak, steady(24), True),
     Scenario("backburn", "Wet line · back-burn lit at tick 900", (0, 900, 1800, 3300, 6600, 12600),
              (35, 84, 146, 143), wet_line, steady(6), True),
     Scenario("barn", "Roofed barn · open east door · one hearth", (0, 600, 1800, 3600, 7200, 13200),
@@ -109,7 +109,7 @@ def run_scene(scene, fire, air=None, measure=False):
     from model import Simulation
 
     world, seeds = scene.setup()
-    sim = Simulation(world, fire, air, scene.wind, spotting=scene.spotting, measure=measure)
+    sim = Simulation(world, fire, air, scene.wind, embers=scene.embers, measure=measure)
     start(sim, seeds)
     for tick in scene.frames:
         if scene.key == "backburn" and sim.tick < 900 <= tick:

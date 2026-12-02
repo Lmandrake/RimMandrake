@@ -9,7 +9,7 @@ class CandidateTests(unittest.TestCase):
     def test_kernel_follows_an_oblique_wind_and_turn(self):
         from kernel import KernelFire
         turn = 1200
-        sim = Simulation(World(), KernelFire(), wind=lambda t: Wind(10, 27 if t < turn else 117))
+        sim = Simulation(World(), KernelFire(), wind=lambda t: Wind(10, 27 if t < turn else 117), embers=False)
         start(sim, [(85, 85)])
         sim.advance(turn)
         before = set(sim.ignited)
@@ -21,7 +21,7 @@ class CandidateTests(unittest.TestCase):
         from kernel import KernelFire
         world = World()
         world.fill(91, 0, 97, 250, Fuel.BARE)
-        sim = Simulation(world, KernelFire(), wind=steady(22, 13))
+        sim = Simulation(world, KernelFire(), wind=steady(22, 13), embers=False)
         start(sim, [(86, 125)])
         sim.advance(1800)
         self.assertEqual(max(x for x, _ in sim.ignited), 90)

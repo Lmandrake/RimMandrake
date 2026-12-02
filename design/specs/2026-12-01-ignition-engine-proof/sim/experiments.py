@@ -55,9 +55,9 @@ class WaterCrew:
         return passes
 
 
-def speed_trial(engine, strength, dryness, seed, angle=0):
+def speed_trial(engine, strength, dryness, seed, angle=0, *, embers=False):
     world = World(dryness=dryness)
-    sim = Simulation(world, engine, wind=steady(strength, angle), seed=seed)
+    sim = Simulation(world, engine, wind=steady(strength, angle), seed=seed, embers=embers)
     origin_x, origin_y = 103, 103
     start(sim, [(origin_x, origin_y)])
     wx, wy = bearing(angle)
@@ -66,11 +66,11 @@ def speed_trial(engine, strength, dryness, seed, angle=0):
         offsets = [(x - origin_x, y - origin_y) for x, y in sim.ignited]
         forward = [x * wx + y * wy for x, y in offsets]
         head = max(forward)
-        if not sim.fire or head >= 48 or end == 14400:
+        if not sim.active or head >= 48 or end == 14400:
             cross = [y * wx - x * wy for x, y in offsets]
             scale = TICKS_PER_SECOND / end
             return Spread(head * scale, (max(cross) - min(cross)) / 2 * scale,
-                          -min(forward) * scale, not sim.fire, end)
+                          -min(forward) * scale, not sim.active, end)
 
 
 def regime(spread):
@@ -86,7 +86,8 @@ def regime(spread):
 class DefenceLane:
     """The proof's fixture, with exact preparation times and any sampling schedule."""
 
-    def __init__(self, engine, strength, dryness, seed, approach, refill=180, **sim_options):
+    def __init__(self, engine, strength, dryness, seed, approach, refill=180,
+                 wet_width=3, wet_time=WET_TIME, **sim_options):
         world = World(default=Fuel.BARE, dryness=dryness)
         world.fill(20, LANE_Y[0], 195, LANE_Y[1], Fuel.DRY)
         crew = WaterCrew(refill=refill) if approach == "water" else None
@@ -95,29 +96,28 @@ class DefenceLane:
         self.approach = approach
         self.prepared = approach in ("backburn", "wet_only")
         self.wet = None
-        if self.sim.ember_rule:
-            self.sim.ember_rule.update(self.sim, self.sim.wind(0))
+        self.wet_start, self.drains_at = SAFE - wet_width, LINE_READY + wet_time
 
     def advance(self, end):
         sim = self.sim
         lower, upper = LANE_Y
         if self.prepared and sim.tick < LINE_READY <= end:
             sim.advance(LINE_READY)
-            self.wet = WetLine(sim, LINE - 1, lower, LINE + 2, upper)
+            self.wet = WetLine(sim, self.wet_start, lower, SAFE, upper)
             if self.approach == "backburn":
-                start(sim, [(LINE - 2, y) for y in range(lower, upper)])
-        if self.wet and sim.tick < LINE_READY + WET_TIME <= end:
-            sim.advance(LINE_READY + WET_TIME)
+                start(sim, [(self.wet_start - 1, y) for y in range(lower, upper)])
+        if self.wet and sim.tick < self.drains_at <= end:
+            sim.advance(self.drains_at)
             self.wet.drain(sim)
         sim.advance(end)
 
     @property
     def finished(self):
-        return not self.sim.fire and (not self.prepared or self.sim.tick >= LINE_READY)
+        return not self.sim.active and (not self.prepared or self.sim.tick >= LINE_READY)
 
 
-def defence_trial(engine, strength, dryness, seed, approach, horizon=TRIAL_END, refill=180, spotting=True, ember_reach=1.):
-    lane = DefenceLane(engine, strength, dryness, seed, approach, refill, spotting=spotting, ember_reach=ember_reach)
+def defence_trial(engine, strength, dryness, seed, approach, horizon=TRIAL_END, refill=180, **lanes):
+    lane = DefenceLane(engine, strength, dryness, seed, approach, refill, **lanes)
     for end in range(120, horizon + 1, 120):
         lane.advance(end)
         if any(x >= SAFE for x, y in lane.sim.ignited):
@@ -139,7 +139,7 @@ def sweep_cell(point):
                                      sum(row.died for row in speed) > len(speed) / 2, 0))
     for setting, enabled, reach in (("", True, 1.), ("_off", False, 1.), ("_short", True, .9)):
         controls = [defence_trial(factory(), strength, dryness, seed, "none",
-                                  spotting=enabled, ember_reach=reach) for seed in SEEDS]
+                                  embers=enabled, drift_scale=reach) for seed in SEEDS]
         result["control" + setting] = controls
         options = [("water", 180), ("backburn", 180)]
         if setting == "_off":
@@ -151,7 +151,7 @@ def sweep_cell(point):
             result[approach + setting] = [
                 None if control is None else defence_trial(
                     factory(), strength, dryness, seed, style, control + 7200,
-                    refill, enabled, reach) is None
+                    refill, embers=enabled, drift_scale=reach) is None
                 for seed, control in zip(SEEDS, controls)
             ]
     if rule == "edge":

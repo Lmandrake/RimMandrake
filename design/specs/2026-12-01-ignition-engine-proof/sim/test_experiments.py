@@ -27,8 +27,8 @@ class ExperimentTests(unittest.TestCase):
 
     def test_backburn_can_hold_after_the_wet_strip_drains(self):
         from experiments import defence_trial
-        self.assertIsNotNone(defence_trial(KernelFire(), 6, 1, 11, "wet_only", spotting=False))
-        self.assertIsNone(defence_trial(KernelFire(), 6, 1, 11, "backburn", spotting=False))
+        self.assertIsNotNone(defence_trial(KernelFire(), 6, 1, 11, "wet_only", embers=False))
+        self.assertIsNone(defence_trial(KernelFire(), 6, 1, 11, "backburn", embers=False))
 
     def test_a_live_edge_heats_fuel_when_a_wet_line_drains(self):
         from model import Fuel, Simulation, WetLine, World
@@ -43,22 +43,3 @@ class ExperimentTests(unittest.TestCase):
         damp.drain(sim)
         sim.advance(1200)
         self.assertIn((63, 90), sim.ignited)
-
-    def test_both_engines_offer_the_same_long_ember_ticks(self):
-        from unittest.mock import patch
-        from model import Fuel, Simulation, World
-        from scenarios import steady
-        from vanilla import VanillaFire
-        traces = []
-        for engine in (VanillaFire(), KernelFire()):
-            world = World(default=Fuel.BARE)
-            world.set((100, 100), Fuel.DRY)
-            sim = Simulation(world, engine, wind=steady(20), spotting=True)
-            sim.light((100, 100))
-            ticks = []
-            with patch.object(VanillaFire, "wind_ember",
-                              side_effect=lambda sim, cell, wind, work, born=None: ticks.append(born)):
-                sim.advance(600)
-            self.assertEqual(len(ticks), 4)
-            traces.append(ticks)
-        self.assertEqual(traces[0], traces[1])

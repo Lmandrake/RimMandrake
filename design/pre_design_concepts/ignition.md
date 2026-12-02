@@ -1536,8 +1536,8 @@ Each fork has its options, and what each gains and costs. Where I have a lean, i
   map, so it should be ruled once. No lean: it is his world.
 - **Which engine. Answered 2026-12-01.** “Moving edge + plumes (Recommended)” on the card. Pairing E keeps
   the Kernel moving edge with Plumes and Rooms.
-- **What long embers do at first. Answered 2026-12-01.** “Only in a visible extreme” on the card.
-  [The sign and its conditions](../specs/2026-12-01-ignition-ember-extreme/one_page.md) are swept in the kept simulator.
+- **What long embers do at first. Answered 2026-12-01.** Every fire throws visible embers. Heat and wind carry them farther.
+  [The continuous ember sweep](../specs/2026-12-01-ignition-ember-extreme/one_page.md) shows what the fire tells the player.
 - **What does ash lie on.** The sand grid: all of vanilla's snow and sand behaviour for free, and no ash on a dune
   map. Its own grid: ash anywhere, and much of that behaviour written twice. A ledger beside the sand grid: both on
   one cell, and a new thing to keep true. This also decides whether deep ash hides grass, which reverses the bar
@@ -1635,12 +1635,24 @@ His words about the simulator, about 9:33 PM PST:
 
 > That was some beautiful simulating you did. Well done. Keep that simulation.
 
-The kept simulator now has the [ember extreme sign and sweep](../specs/2026-12-01-ignition-ember-extreme/one_page.md).
-Three simulator readings for the Kernel edge with Plumes and Rooms:
+His answers to the ember card, about 10:15 PM PST on 2026-12-01:
 
-- Very hard wind pushes the dry-grass head to **6.0 cells per second**.
-- In strong wind the harmful plume reaches **15 cells** beyond the standard source.
-- A prepared defence holds in **101 of 101 running bins with spotting off, and zero with it on**.
+> Let's be clear. Physics is physics. Extreme fire is just fire. Embers are just embers. The ember graphics should
+> always be present. On a calm map they should just float almost straight up and then float back down again, sometimes
+> 1 square away and start fires. This could even take the place of vanilla fire spreading and be tuned to be similar.
+> When the Wind picks up though, more embers are produced, and they visibly arc downwind and land on things with a
+> chance to ignite them. More fire, more embers, and farther travel. That's what it will look like to the players.
+> There's no "threshold" where it becomes "intense fire, embers appear!" we just need to tune it such that it behaves
+> as we need. Same for the intense heat that's "pushed" by the wind in one direction or another, as you've already
+> indicated. Real physics.
+
+> I support any graphics that "tell the story." We don't need letters for players to realize a dangerous-looking
+> fire... is dangerous.
+
+These answers replace “Only in a visible extreme,” the proposed wind and dryness conditions for launching, and the
+proposed Dry gale letter. The kept simulator now shows [continuous ember flights](../specs/2026-12-01-ignition-ember-extreme/one_page.md).
+The moving edge with Plumes and Rooms is the engine pick. The original proof measured a 6.0 cells/s dry-grass head
+in very hard wind, a 15-cell harmful plume in strong wind and 101 of 101 running bins held with the edge alone.
 
 ## Absorb census, 2026-12-01
 

@@ -46,14 +46,14 @@ def arrow(draw, pos, wind):
         label(draw, (x + 40, y + 4), "Calm", 13)
 
 
-def shade(color, amount):
+def shade(color, amount, smoke=SMOKE):
     if amount < VISIBLE:
         return color
     share = min(.85, .18 + .7 * amount ** .48)
-    return tuple(round(a + (b - a) * share) for a, b in zip(color, SMOKE))
+    return tuple(round(a + (b - a) * share) for a, b in zip(color, smoke))
 
 
-def frame(sim, view, scale, exposure=True, compare_front=False):
+def frame(sim, view, scale, exposure=True, compare_front=False, airborne=True, night=False):
     world = sim.world
     x0, y0, x1, y1 = view
     width, height = x1 - x0, y1 - y0
@@ -65,12 +65,16 @@ def frame(sim, view, scale, exposure=True, compare_front=False):
             cell = x, y
             amount = sim.air.density(cell, world) if exposure and sim.air else 0
             local = x - x0, y - y0
-            if amount >= HARM:
+            if amount >= HARM and not night:
                 harm.add(local)
             color = PALETTE[world.at(cell)]
             if world.room and world.room.contains(cell):
                 color = tuple(int(channel * .78) for channel in color)
-            pixels[local] = shade(color, amount)
+            if night:
+                color = tuple(round(channel * factor) for channel, factor in zip(color, (.39, .44, .60)))
+                pixels[local] = shade(color, amount, (104, 113, 133))
+            else:
+                pixels[local] = shade(color, amount)
     tile = tile.resize((width * scale, height * scale), Image.Resampling.NEAREST)
     draw = ImageDraw.Draw(tile)
     for x, y in harm:
@@ -100,6 +104,14 @@ def frame(sim, view, scale, exposure=True, compare_front=False):
         if x0 <= x < x1 and y0 <= y < y1:
             a, b = (x - x0) * scale, (y - y0) * scale
             draw.ellipse((a, b, a + scale, b + scale), fill="#ffe09c")
+    if airborne and sim.embers:
+        for flight in sim.embers.flights.values():
+            x, y, height = sim.embers.position(flight, sim.tick)
+            a = (x - x0 + .5) * scale
+            b = (y - y0 + .5 - height) * scale
+            if 0 <= a < tile.width and 0 <= b < tile.height:
+                radius = max(1, scale // 4)
+                draw.ellipse((a - radius, b - radius, a + radius, b + radius), fill="#ffe19b")
     return tile
 
 
@@ -139,6 +151,8 @@ def render_strip(path, scene, name, simulations):
     if scene.key == "barn":
         label(draw, (28, sheet.height - 29),
               "Wood wall · stone side walls · open door at right · yellow hearth. Layer values are relative densities.", 15, fill=SUB)
-    elif scene.spotting:
-        label(draw, (28, sheet.height - 29), "White points on active fires show ember landings.", 15, fill=SUB)
+    elif scene.embers is not False:
+        label(draw, (28, sheet.height - 29),
+              "Gold points are airborne embers. White points in flames mark successful landings.",
+              15, fill=SUB)
     sheet.save(path, optimize=True)

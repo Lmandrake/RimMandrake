@@ -1,0 +1,1 @@
+- In `design/pre_design_concepts/ignition.md` under Fire behaviour, update the last sentence of “Embers that jump” when that section next opens for edits. The Engine proof section records the ruling that replaced it.

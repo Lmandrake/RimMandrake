@@ -6,9 +6,9 @@ from math import hypot, inf
 from typing import NamedTuple
 
 from model import FUEL, TICKS_PER_SECOND, inside
-from vanilla import EMBER_INTERVAL, NEAR, VanillaFire, ember_phase
+from vanilla import NEAR
 
-EXPIRE, EMBER, ARRIVE = range(3)
+EXPIRE, ARRIVE = range(2)
 
 
 class Link(NamedTuple):
@@ -34,6 +34,8 @@ def travel(wind, dryness, flammability, dx, dy, pace=1.0):
 
 
 class KernelFire:
+    emits_embers = True
+
     def __init__(self, pace=1.0):
         self.pace = pace
         self.links = {}
@@ -75,8 +77,6 @@ class KernelFire:
     def light(self, sim, cell):
         burn = sim.fire[cell]
         self.push(sim, burn.ends, EXPIRE, cell, None)
-        if sim.spotting:
-            self.push(sim, burn.born + ember_phase(cell), EMBER, cell, None)
         for dx, dy in NEAR:
             target = cell[0] + dx, cell[1] + dy
             if sim.work:
@@ -133,10 +133,6 @@ class KernelFire:
                 continue
             if action == EXPIRE:
                 sim.expire(source)
-            elif action == EMBER:
-                VanillaFire.wind_ember(sim, source, self.wind, work, when)
-                if when + EMBER_INTERVAL < burn.ends:
-                    self.push(sim, when + EMBER_INTERVAL, EMBER, source, None)
             else:
                 if work:
                     work.charge(3, target)

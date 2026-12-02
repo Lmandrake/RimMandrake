@@ -1,5 +1,8 @@
 # Ignition engine proof
 
+This page records the original engine comparison. See [Ignition's embers](../2026-12-01-ignition-ember-extreme/one_page.md)
+for the current ember design and measurements.
+
 Five engine pairings run on the same 250 × 250 map model, scenario clock and smoke scale. The map has dry and green
 grass, brush, wood and stone walls, water, wet lines, bare and burned ground, and one roofed barn. Wind strength and
 bearing are sampled on the ten-game-tick clock. Kernel arrivals can occur between samples. A bearing of 0° blows east and 90° blows south. Vanilla
@@ -163,6 +166,8 @@ follow-up window, corrected breach exchange and puff accounting, a matched air-w
 pick labels. Outdoor smoke crossing walls remains a known limitation of plumes and the coarse graph.
 
 ## Reproduce
+
+Use commit `a2a3ff63c3` for the figures, scenarios and results on this page.
 
 From the `sim` folder, run `python3 -m unittest -q`. The model and experiment use the standard library. Rendering
 uses Pillow. With the showing directory in `OUTPUT`, run `python3 render.py "$OUTPUT"`,

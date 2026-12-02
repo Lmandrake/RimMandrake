@@ -1,116 +1,126 @@
-# Ignition’s ember extreme
+# Ignition's embers
 
-Decision design, 2026-12-01 PST. The moving edge carries fire, and Plumes and Rooms carry smoke. In ordinary weather,
-a crew can read the head and hold a prepared line. In a dry gale the ground can catch fire beyond the break.
-Give the player a warning they can act on and a way out across the wind.
+Every fire sheds glowing embers. In calm air they rise and come down in the same cell or a neighbour. Wind puts
+more embers in the air and bends their paths. A hotter fire throws more embers, lofts them higher and keeps them
+airborne longer. The player reads the fire itself. There is no ember threshold, warning letter or alert.
 
-**Pick.** Let dry fuel and hard wind work together. Give the player a **Dry gale** danger letter when the fire starts
-to build the heat that lifts coals. The letter should pause at its first appearance, point to the fire, and say
-“Embers may cross the break. Move across the wind.” Dry grass and bent smoke explain the letter. A player who sees
-dry grass and low, fast spray before ignition can stage water and plan a route while the ground is still clear.
+## How fire travels
 
-## What makes the extreme
+The moving edge pushes heat through adjoining fuel. Wind accelerates the head and leaves the flanks and back
+slower. That rule stays as it was in the engine proof. Embers carry heat through the air. The same ember that the
+player sees can fall on grass across a break and start a second head.
 
-- **Two limits.** The grass has to be very dry and the wind very hard. This is easy to learn from the ground and
-  the way the wind bends cloth, spray and smoke. A hard gale over damp ground stays fightable. Some slightly
-  weaker winds drive the driest grass past the crew before this rule calls for a warning.
-- **Wind and dryness together.** Drier exposed fuel needs less wind for long embers. More moisture takes more
-  wind, then the effect falls away. A stand of dry grass on the edge of a gale can force a retreat. Soaked
-  ground can still keep a landing ember from starting a fire. Use the local fuel and the single wind that
-  Ignition shares with the other mods. A fire can start on any map and reach this state. Wetting fuel, clearing
-  it and falling out of the gale all take something away from the fire.
+The [kept simulator](../2026-12-01-ignition-engine-proof/sim) gives every burning cell a positive ember rate.
+The heat of its fuel, growth of the fire and cooling as it burns out change that rate and the time aloft. Each
+ember rises, falls and drifts with the wind it actually flies through. Scatter makes nearby landings possible
+even in calm air. At touchdown, the ember's remaining heat and the fuel and dryness in that cell give the chance
+of ignition. Stone, bare soil, water and a wet strip cannot light. An ember can keep flying after its source
+goes out. A firebreak stops the moving edge. Once the air carries embers across it, keeping the far bank wet or
+clear of fuel can still stop those landings from starting a fire.
 
-Both rules require fire and a build-up of heat in its exposed fuel before they let long embers go. The onset of that
-build-up is the warning state. Hotter dry fuel makes loose coals sooner. A lull drops those coals back into the
-fire, and fresh fire still has to heat its own fuel. In the lab we use accumulated dry heat for a grass source
-during the current strong-wind spell. In the game that state belongs to the exposed burning patch. When wind
-shifts, the sign and the embers read the shared bearing. When rain wets a patch or the wind eases, launches stop,
-and the sign stays while any long
-embers are still in flight. An ember path and an actual new fire should both be visible. Random throws decide
-where coals land. Fuel, heat and wind decide whether they can travel far.
+## What the simulator showed
 
-## Signs the player can read
+**MEASURED setup.** `ember_trials.py` uses the engine proof's map, clock, and east-wind grid of 275 bins with
+three seeds each. Wind strengths and grass dryness are simulator inputs. Keep the original edge-only spread
+classes to compare the same 101 running bins that the proof held. For each defence, keep the proof's readiness
+times, crew capacity and two-minute follow-up after that seed's undefended breach. A hold means the same defence
+held in every seed that reached the far grass without a defence.
 
-The first danger cue for each option would come from the same build-up state. The steady test first reaches it when
-the front is lit. The lead on an existing fire in changing weather, and the lead a player can actually use, need a
-look in the game.
+- **Calm grass.** At dryness .7, the corrected vanilla reference reached **.029 / .040 / .033 cells per
+  second** east, across the two flanks on average, and west. The edge alone reached **.088 / .088 / .088**, and the edge with
+  embers reached **.088 / .090 / .092**. These are median directional reaches divided by elapsed time, from a
+  single established ignition on open grass over four simulated minutes. All spread outward on all sides. The
+  kept edge already runs much faster than vanilla in calm. Tuning embers cannot slow it. The ember-only
+  comparison, with vanilla's fuel residence and the edge removed, reached **.029 / .027 / .029** on the same
+  grass. Local embers could take over the calm spread rule. This version of them is rounder and sometimes
+  narrower than the vanilla reference. At dryness .6 its head was **.017** against vanilla's **.029**.
+- **A crew can hold an ordinary running fire.** At wind 6 and dryness .8 through 1, the wet strip with a
+  back-burn held in every seed. Across the original running window it held **36 of 101** bins, compared with
+  **101 of 101** with the edge alone. Water crews held none of those same bins across all seeds. Both defences
+  failed in every seed in **52** bins, and holds varied by seed in **13**. Holds were concentrated on the
+  slow-wind side of each running row. Fully dry grass held at winds **4–9** and **13** with mixed results at
+  **10–12**. In the dampest running row, dryness .3 and winds **21–24**, both defences always lost.
+  Late embers can relight a strip after it drains. Faster fire can also catch grass past a line before the crew
+  is ready. Leaving the same strip wet for **15 s** longer raised the count to **46 of 101**. Wetting **five
+  cells** instead of three for that longer spell raised it to **67 of 101**.
+- **Dry gale.** In the six bins at wind **22–24** and dryness **.9–1**, both scheduled defences lost all
+  **18** seeds, and every undefended breach was sampled by **4 s**. Timing alone can defeat a scheduled line.
+  In the separate fixture with a permanent **seven-cell** bare break already in place, a real ember lit the
+  far grass in all **18** runs at **11.67–22.83 s**. These trials crossed bare strips wider than the wet line
+  and the water crew's working strip. The widest crossing in each seed was **9–14 cells**, depending on wind
+  and dryness. This shows what can defeat the crews and widths tested here.
+- **Break width between calm and gale.** The map reports the narrowest bare strip that held in all three
+  trials. Each trial burns its near bank, follows the flights until the fire and embers are gone or the
+  **800 s** clock ends, and applies the same landing roll to grass at the far bank. Up to the first spot, a
+  flight and the source fire are identical for every positive break width. An installed break confirms both a
+  crossing at the measured limit and a hold one cell wider in the dry top-wind example. A one-cell break held
+  throughout the calm column. On fully dry grass the holding width was **2, 4, 7, 10 and 15 cells** at winds
+  **11, 15, 18, 21 and 24**. Across **514** adjacent pairs, **482** differed by at most one cell and **506** by
+  at most two. The largest steps were four cells across dryness **.3 to .4** at winds **22 and 23**, where
+  success depended on a few cooler landings. The underlying rates and transport change continuously. The map
+  shows the actual whole-cell results, including the uneven steps where spots are rare.
 
-- **Ground and wind.** Dry grass pales. Dust, fountain spray and streamers bend low and agree with the smoke.
-  These are preparation signs before a fire. For a precise warning, add ash lifting in a low sheet from the active
-  fire as it enters the dangerous build-up. Let ordinary dust and dry grass keep their everyday meanings so the
-  precise cue is distinct. A dark sky can show that there is a lot of smoke. Its colour can change for other
-  reasons, so use it as context. **ESTIMATE medium to high build cost.** Needs fuel appearance, shared wind
-  effects and a readable ash layer over several ground colours. A player zoomed into a room can miss it.
-- **Crown and sound.** Low sparks climb into a bright ragged crown and the fire’s sound rises to a roar as the
-  build-up starts. The sparks in this cue stay in the fire until the first coals can travel. The crown leans with
-  the plume. It settles in a lull and returns if the fire builds again. **ESTIMATE medium build cost.** Needs
-  an effect and a sound loop tied to the same state, with silhouettes that read through smoke and daylight.
-  A player can miss the fire or play with sound off.
-- **Dry gale letter.** Show it on entry while the coals are heating. A click jumps to the fire. Name the
-  danger and say to move across the wind. Keep the active warning visible while the fire can launch long embers
-  or any are in flight. On a lull, clear it when the last coal has landed. Use one letter for a continuous
-  danger on a map, with an updated target if the dangerous fire moves. **ESTIMATE lowest build cost.** Needs
-  the shared danger state, a letter that pauses, a target and a rule for clearing and renewing the warning.
-  It reaches the player away from the fire. Save the active warning and flight state across load.
+**MEASURED sight and escape.** The rising-wind picture starts at wind 4 and reaches 24 after 5 s, on dry grass
+with the seven-cell break. At 1 s there were **14 embers** in the air and the longest track had travelled
+**0.5 cells**. At **3, 2 and 1 s** before the first spot there were **347, 368 and 463** airborne, and the
+longest tracks had already travelled **16.2, 15.1 and 15.8 cells** along the ground. The last frame before
+ignition, one simulator step earlier, showed **530** embers and a **16.5-cell** track. The spot lit at **12.50 s**.
+Its own ember flew from the near lip to the far lip. The longest tracks above count all embers still airborne,
+including those over the burning bank. Calm scatter stays within the source or its neighbouring cells.
 
-## What the sweep showed
+For the walking check, start when a sampled frame first shows at least three airborne tracks that have already
+travelled two cells. This is a measurement of the image, never a rule in the simulation. In the pictured run
+that frame shows **61** airborne and a **2.5-cell** longest track at **3.17 s**. At the proof's walker speed
+of **4.6 cells/s**, the walker covers **nine cells** across the wind and clears the grass at **5.13 s**. All
+**18** steady gales and **three** rising gales gave time to clear before the first far-bank ignition. The least
+spare time was **9.03 s** in steady wind and **7.37 s** in rising wind. This is a straight walk onto bare ground.
+The clock covers fire arrival and walking distance. Smoke dose, reactions and route choice need the live game.
 
-**MEASURED** with `ember_extreme.py`. Same moving edge, east wind, 275 wind/dryness bins, 3 seeds per bin and
-the proof’s 18-cell grass lane. The two defences are a wet strip with a back-burn and six water crews. A defence
-holds a bin when that same defence holds against every seed whose undefended fire reaches the protected grass.
-“Running” uses the proof’s spread class between creeping fire and fire that outruns a walker. The sweep keeps
-the proof’s control deadline and its follow-up after the control breach. Smoke does not change the crew or
-walking result in this fixture.
+The calmer look and the gale both work with the same ember model. Getting vanilla-like calm spread with the
+kept edge is incompatible with changing embers alone. Two changes are worth trying after a live look:
 
-For these lab settings, two limits means wind at least 21 and dryness at least .8. Combined means wind × dryness
-at least 17. The common heat proxy allows launch after 150 dry-equivalent ticks. These are inputs on the
-proof’s experimental scales. The short-ember comparison uses the same attempts with a reach scaled to .08,
-which yields at most a three-cell jump. The lab samples the first warning and records the first across-strip
-trajectory from upwind to the protected grass, then the first ignition anywhere in that grass. A trajectory can
-arrive without lighting fuel. Flights in this model are instantaneous. The active test follows the trace if
-the grass catches before an ember crosses. Each bin one wind or dryness step below the extreme counts once,
-even if it borders the extreme on both axes.
+- Retune how much heat the edge carries in calm, smoothly with the wind. Local embers could then supply more of
+  that spread. This changes the engine's calm behaviour and needs the fire shape and crew window checked again.
+- Let a crew maintain the wet line until the coals fall and cool, or widen it where there is time. The measured
+  longer and wider cases show why this helps. It asks more water and work and can still lose to a gale.
 
-| Rule | Where long embers can start, of 275 bins | Where at least one defence always holds | Warning to first crossing / to first protected ignition | Crossings one step below |
-| --- | --- | --- | --- | --- |
-| Two limits | **12**, a rectangle in the upper-right. Wind 21–24, dryness .8–1. | **101/101** running bins below. Both lines still lose in **6** faster bins below. Every active bin loses both. | **3.20–5.20 s / 3.20–5.20 s**. Both defences lose in all **72** active trials. The reference walker clears in **72/72**. | **0/42** defended trials in **7** adjacent bins. |
-| Wind and dryness together | **17**, a stepped corner. At dryness .8, wind 22–24. At .9, wind 19–24. At 1, wind 17–24. | **101/101** running bins below. All **208** pressuring bins below have a hold. Every active bin loses both. | **3.20–5.44 s / 3.20–4.97 s**. Both defences lose in all **102** active trials. The reference walker clears in **102/102**. | **0/54** defended trials in **9** adjacent bins. |
-| Short embers, comparison | **0** long-ember bins. Short embers are possible anywhere their ordinary launch and landing conditions hold. | **88/101** running bins. Of the other **13**, **11** vary by seed and **2** lose both defences in every seed. | No extreme warning. **0/1,350** defended trials carry an ember all the way across the three-cell strip. Short hops can still light grass within or beside a defence before it is ready. | No extreme edge. The wide break also held at the top wind in all **3** seeds. |
+Keep this tuning as the offline starting point. The heat, fuel on the far side, size of the fire and crew preparation all affect whether a line holds.
 
-**MEASURED escape reference.** From the first protected column to the side of the lane is 9 cells across the wind.
-At the proof’s 4.6 cells/s, this takes about 2 s from the sign. It is earlier than both the first crossing and the
-first protected ignition in every active trial. That leaves at least 1.2 s on this model clock after walking
-clear. This is a straight walk to fuel-free ground. Smoke exposure, hesitation, doors, injuries, falls and
-orders to gather animals are outside that reading.
+## What the player sees and hears
 
-**MEASURED limit of the proof lane.** With no embers, both scheduled defences already lose in the same 17 bins
-the combined rule warns about. Of those active trials, every water trial loses before the crews are ready and
-every back-burn trial loses before the wet strip goes down. These losses tell us to warn about fast fire as
-well as distant spots. They cannot tell us that a break already in place would lose. In the matched picture run
-the same lane has a permanent seven-cell strip in place before ignition. At dryness 1 and wind 17, the first
-ember to light grass beyond it breaches at **4.39–5.44 s** from the sign, in all **3** seeds. One wind step
-down, all **3** still hold at the **60 s** check. This is a separate demonstration with the same starting
-fire and a prebuilt break. The combined rule’s 17 bins are a small corner of this grid. How often a colony
-actually gets this weather is **UNMEASURED**.
+- **Embers and the crown of sparks.** Draw every airborne ember from its flight state. The low, sparse crown
+  becomes fuller as the fire sheds more. Longer glowing arcs show the same wind carrying real embers. A cold
+  landing fades and a successful one joins the fire. **ESTIMATE medium build cost** for pooled draw records,
+  trajectories, landing effects and saving active flights and their randomness.
+- **Smoke and ash.** The plume leans with the same wind and thickens with its source. Airborne ash follows that
+  flow and falls out as the air slows. Ash is the visible residue of spent fuel. **ESTIMATE low incremental
+  cost** to read wind in the kept plume, and **medium** for a readable ash effect over different terrain and
+  light. The strip pictures show simulator smoke. They leave ash for the game.
+- **Sound.** A small crackle broadens into a roar and the wind carries it. Mix the sound from burning fuel and
+  local wind, in step with what can be seen. **ESTIMATE medium build cost** for loops, spatial mixing and
+  checking them indoors and out.
 
-## What the live game must show
-
-A prepared crew can hold an ordinary running fire. In the rare dry gale, the player can read the change while
-there is still room to move, and can get clear across the wind before the protected side catches. Read it in
-daylight and at night, from normal zoom and while looking away from the fire. Confirm the letter gives real play
-time to redirect pawns, that routes account for smoke and slower walkers, that a gust or a load cannot throw an
-unannounced coal, and that lulls give useful chances to act. Watch actual colony weather for rarity and repeat
-letters. Tune the wind, fuel and look by those experiences.
+Only the live game can show whether the sparks stay readable at normal zoom, in smoke and daylight, and whether
+a player can read them with the fire at the edge of the screen. Watch actual crews, pawn orders, smoke on a
+crosswind route, gusts and lulls, and a reload with embers in flight. Confirm the looks and sound agree with
+ignitions, and measure the draw and tick cost when several fires burn. The lab already saw up to **862**
+embers airborne in a single sampled frame before a far-bank spot across the gale runs.
 
 ## Look and reproduce
 
-- `D:\ClaudeWork\rimmandrake\showings\ignition_ember_extreme_20261201\pick_a_ember_window.png`
-- `D:\ClaudeWork\rimmandrake\showings\ignition_ember_extreme_20261201\pick_b_extreme_night.png`
-- `D:\ClaudeWork\rimmandrake\showings\ignition_ember_extreme_20261201\pick_c_break_holds.png`
+- `D:\ClaudeWork\rimmandrake\showings\ignition_embers_always_on_20261201\pick_a_four_winds.png`
+- `D:\ClaudeWork\rimmandrake\showings\ignition_embers_always_on_20261201\pick_b_break_width.png`
+- `D:\ClaudeWork\rimmandrake\showings\ignition_embers_always_on_20261201\pick_c_gale_night.png`
 
-From the [kept simulator](../2026-12-01-ignition-engine-proof/sim), run `python3 -m unittest -q`,
-`python3 ember_extreme.py /tmp/ignition-ember-sweep.json` and
-`python3 ember_picks.py "$OUTPUT" /tmp/ignition-ember-sweep.json`. The test run checks the warning, the hard edge
-and the wide break alongside the original suite. The sweep reproduced the proof’s 101 running holds with long
-embers off. The images add the existing plume rendering and mark the proposed warning text on the clock.
-A blind read independently reproduced the paired wide-break result and checked the warning and timing claims.
+From the simulator folder, run `python3 -m unittest -q`, then
+`python3 ember_trials.py /tmp/ignition-embers.json` and
+`python3 ember_picks.py "$OUTPUT" /tmp/ignition-embers.json` with the showing directory in `OUTPUT`. The new
+checks first failed on the old simulator. They cover seen flights in calm and in a turn, heat and landing fuel,
+and a real crossing at the break sweep's predicted limit. Two simulator defects also had failing checks
+before their fixes. The calm vanilla reference had dropped the short Spark whenever Ignition spotting was
+disabled. It now uses its near-cell and short Spark routes, including the sight line and target flammability,
+with projectile arrival still approximated. The lane also used to end on the last extinguished flame, even
+when one of its embers could still land and light fuel.
+
+A blind read checked the page, flight and landing code, and all three images. It independently checked the crew
+hold counts.

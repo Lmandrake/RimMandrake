@@ -78,6 +78,7 @@ class World:
     def __init__(self, default=Fuel.DRY, dryness=1.0):
         self.fuel = bytearray([default]) * (SIZE * SIZE)
         self.dryness = dryness
+        self.local_dryness = {}
         self.room = None
         self.door_open = False
         self.hearths = {}
@@ -98,11 +99,14 @@ class World:
         fuel = self.at(cell)
         return fuel in (Fuel.STONE, Fuel.WOOD) or (fuel == Fuel.DOOR and not self.door_open)
 
+    def dryness_at(self, cell):
+        return self.local_dryness.get(cell, self.dryness)
+
     def flammability(self, cell):
         profile = FUEL.get(self.at(cell))
         if not profile:
             return 0.0
-        return profile.flammability * (0.12 + 0.88 * self.dryness)
+        return profile.flammability * (0.12 + 0.88 * self.dryness_at(cell))
 
 
 class WetLine:
@@ -187,12 +191,16 @@ class Work:
 
 class Simulation:
     def __init__(self, world, engine, smoke=None, wind=lambda _: Wind(0, 0),
-                 seed=11, spotting=False, defence=None, measure=False, ember_reach=1.,
-                 ember_rule=None, ember_observer=None):
+                 seed=11, embers=None, defence=None, measure=False, drift_scale=1.,
+                 ember_observer=None):
         self.world, self.engine, self.air, self.wind = world, engine, smoke, wind
-        self.spotting, self.defence = spotting, defence
-        self.ember_reach = ember_reach
-        self.ember_rule, self.ember_observer = ember_rule, ember_observer
+        from embers import EmberField
+
+        self.defence = defence
+        if embers is None:
+            embers = getattr(engine, "emits_embers", False)
+        self.embers = EmberField(drift_scale) if embers else None
+        self.ember_observer = ember_observer
         self.random = Random(seed)
         self.ember_random = Random(seed + 10000)
         self.work = Work() if measure else None
@@ -213,6 +221,8 @@ class Simulation:
         self.fire[cell] = Burn(born, size, born + lifetime, fuel)
         self.ignited.add(cell)
         self.engine.light(self, cell)
+        if self.embers:
+            self.embers.light(self, cell, self.fire[cell])
         return True
 
     def expire(self, cell):
@@ -232,17 +242,22 @@ class Simulation:
                 work.charge(1, cell)
             yield cell, amount
 
+    @property
+    def active(self):
+        return bool(self.fire or (self.embers and self.embers.flights))
+
     def advance(self, end):
         if end < self.tick or end % STEP:
             raise ValueError("target must be a future tick on the simulation clock")
+        wind = self.wind(self.tick)
         while self.tick < end:
             self.tick += STEP
             if self.defence:
                 self.defence.update(self)
-            wind = self.wind(self.tick)
-            if self.ember_rule:
-                self.ember_rule.update(self, wind)
+            previous, wind = wind, self.wind(self.tick)
             self.engine.step(self, wind, self.work)
+            if self.embers:
+                self.embers.step(self, previous, wind)
             if self.air:
                 self.air.step(self, wind, self.work)
             if self.work:
