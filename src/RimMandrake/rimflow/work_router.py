@@ -18,6 +18,7 @@ sys.path.insert(0, str(HERE.parent / "Utils"))
 
 import account_plan as AP
 import account_usage as AU
+import augur_snapshot as AS
 import codex_lane as CL
 import detached_helper as DH
 import fresh_reader as FR
@@ -191,10 +192,38 @@ def allowance(policy, readings, entry, account, now):
     return days
 
 
+def _augur_claude_readings(now):
+    rows = AS.read_accounts(now=now)
+    if not rows:
+        return None
+    out = {}
+    for name, r in rows.items():
+        left = r.get("left_pct")
+        rec = {
+            "account": name,
+            "source": r.get("source") or "MEASURED",
+            "measured_at": AU.iso(r["measured_at"]) if number(r.get("measured_at")) else None,
+            "machine": r.get("measured_on"),
+            "week_pct_used": round(100.0 - left, 1) if number(left) else None,
+            "week_resets_at": AU.iso(r["resets_at"]) if number(r.get("resets_at")) else None,
+        }
+        if number(r.get("fable_left_pct")):
+            rec["other_weeks"] = {"Fable": {"pct_used": round(100.0 - r["fable_left_pct"], 1)}}
+        out[name] = AU.derive_record(rec, now)
+    return out
+
+
 def claude_readings(now):
     # Use the meter's row reader after checking the publication it normally defaults.
+    # When local latest.json is absent (e.g. a peer host), fall back to fresh Augur `fleet.accounts`.
     path = AU.DATA_DIR / "latest.json"
-    published = object_file(path)
+    try:
+        published = object_file(path)
+    except FileNotFoundError:
+        aug = _augur_claude_readings(now)
+        if aug is not None:
+            return aug
+        raise
     rows = published.get("accounts")
     if not isinstance(rows, dict):
         raise ValueError(f"{path} has no account readings map")
@@ -202,6 +231,27 @@ def claude_readings(now):
 
 
 def codex_reading(now):
+    # Prefer fresh Augur `fleet.codex` (live app-server / rollout) before reading local frame.json.
+    aug = AS.read_codex(now=now)
+    if aug is not None:
+        age_min = round(max(0.0, (now - aug["measured_at"]) / 60.0), 1) if number(aug.get("measured_at")) else None
+        reset = aug.get("resets_at")
+        left = aug["left_pct"]
+        if number(reset) and reset <= now:
+            while reset <= now:
+                reset += AP.WEEK
+            return {
+                "left": None, "ok": False, "state": "RESET PASSED", "reset": reset, "reset_passed": True,
+                "age_min": age_min, "last_left": None,
+                "why": "the recorded Codex window reset; awaiting a fresh meter",
+                "reset_approximate": True, "source": "augur",
+            }, False
+        return {
+            "left": left, "ok": True, "state": "MEASURED", "reset": reset, "reset_passed": False,
+            "age_min": age_min, "last_left": left, "why": "",
+            "reset_approximate": number(reset), "source": "augur",
+        }, False
+
     # gather(slow=True) writes this frame, and the direct rollout reader writes a cache.
     path = AP.plan_dir() / "frame.json"
     frame = object_file(path)
@@ -237,6 +287,30 @@ def codex_reading(now):
     return reading, stale
 
 
+def antigravity_reading(now):
+    """Read fresh Gemini quota from Augur `fleet.antigravity`, mapped to `AP.reading()` shape."""
+    rows = AS.read_antigravity(now=now)
+    if not rows:
+        return None
+    gemini_rows = [r for r in rows if r["pool"].lower().startswith("gemini")]
+    if not gemini_rows:
+        return None
+    # Pick the binding Gemini window (lowest left_pct; break ties in favor of Weekly).
+    row = min(gemini_rows, key=lambda r: (r["left_pct"], 0 if "week" in r["window"].lower() else 1))
+    reset = row.get("resets_at")
+    age_min = round(max(0.0, (now - row["measured_at"]) / 60.0), 1) if number(row.get("measured_at")) else None
+    passed = number(reset) and reset <= now
+    left = None if passed else row["left_pct"]
+    return {
+        "left": left, "ok": not passed,
+        "state": "RESET PASSED" if passed else "MEASURED",
+        "reset": reset, "reset_passed": passed,
+        "age_min": age_min, "last_left": None if passed else row["left_pct"],
+        "why": "the recorded Antigravity window reset; awaiting a fresh meter" if passed else "",
+        "source": "augur",
+    }
+
+
 def account_rows(policy, frame, raw, codex, stale, now, errors):
     names = AP.claude_accounts(policy) if policy else AP.claude_accounts(AP.first_plan())
     meters = {name: AP.reading(raw.get(name) if raw is not None else None, now) for name in names}
@@ -265,14 +339,19 @@ def account_rows(policy, frame, raw, codex, stale, now, errors):
             row.update(line=rule.get("line"), step=rule.get("step"), line_note=rule.get("note"),
                        periods=allowance(policy, meters, entry, name, now))
         accounts[name] = row
-    gemini = raw.get("agy") if raw is not None else None
+    aug_agy = antigravity_reading(now)
     from gemini_lane import account as gemini_budget
 
     policy_row = gemini_budget()
-    accounts["agy"] = dict(account_row("Gemini", AP.reading(gemini, now), gemini is not None and gemini.get("stale")),
-                           budget_basis=policy_row["budget_basis"], hosts=policy_row["hosts"])
-    if gemini is None:
-        accounts["agy"]["why"] = errors.get("Claude meter", "no Antigravity quota reading")
+    if aug_agy is not None:
+        accounts["agy"] = dict(account_row("Gemini", aug_agy, False),
+                               budget_basis=policy_row["budget_basis"], hosts=policy_row["hosts"])
+    else:
+        gemini = raw.get("agy") if raw is not None else None
+        accounts["agy"] = dict(account_row("Gemini", AP.reading(gemini, now), gemini is not None and gemini.get("stale")),
+                               budget_basis=policy_row["budget_basis"], hosts=policy_row["hosts"])
+        if gemini is None:
+            accounts["agy"]["why"] = errors.get("Claude meter", "no Antigravity quota reading")
     return accounts
 
 

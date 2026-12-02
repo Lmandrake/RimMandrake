@@ -682,7 +682,19 @@ def read_codex_points() -> dict:
 
 
 def read_genai_status() -> tuple[str, str | None]:
-    """(`absent`, None) when the tool is not on this machine; (`ok`, stdout) on exit 0; (`failed`, cause) otherwise."""
+    """(`absent`, None) when the tool is not on this machine; (`ok`, stdout) on exit 0; (`failed`, cause) otherwise.
+
+    Human-display / slow-frame path only (never called by `poll` or `now --json`, which are Augur's
+    upstream Claude account provider). Prefers fresh Augur `fleet.genai` (non-circular: Augur reads
+    `genai-switch list --json`, not this module) before falling back to spawning `genai-switch status`."""
+    try:
+        import augur_snapshot as AS
+        rows = AS.read_genai(now=time.time())
+    except Exception:
+        rows = None
+    if rows:
+        chosen = next((r for r in rows if r.get("active")), rows[0])
+        return "ok", f"{chosen['left_pct']:g}% left (augur fleet.genai)"
     tool = os.path.expanduser(GENAI_SWITCH)
     if not os.path.exists(tool):
         return "absent", None

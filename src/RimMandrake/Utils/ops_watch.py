@@ -716,9 +716,52 @@ def codex_dirs():
     return env.split(os.pathsep) if env else list(CX.DIRS)
 
 
+def _c_codex_from_augur(now, cr):
+    """Read Codex weekly quota from Augur's `snapshot.json` (`fleet.codex`) when fresh,
+    without scanning rollout files. Returns a collector dict on hit, or `None` to fall back."""
+    if os.environ.get("RM_CODEX_SESSIONS") and not any(
+        os.environ.get(k) for k in ("AUGUR_SNAPSHOT", "AUGUR_LIVE_DIR", "AUGUR_HOME")
+    ):
+        return None
+    import augur_snapshot as AS
+    max_age_s = cr.get("augur_max_age_s", AS.DEFAULT_MAX_AGE_S)
+    aug = AS.read_codex(now=now, max_age_s=max_age_s)
+    if aug is None:
+        return None
+    t, used, reset = aug["measured_at"], aug["used_pct"], aug["resets_at"]
+    src = aug.get("source") or "augur"
+    out = {}
+    if reset is not None and reset <= now:
+        why = "the weekly window of the last reading (%s) reset at %s; no reading since" % (iso(t), iso(reset))
+        out["codex.week_used_pct"] = E(0.0, why, "% of the weekly quota used")
+        out["codex.hours_to_reset"] = U(why)
+        out["codex.runway"] = U(why)
+        return out
+    out["codex.week_used_pct"] = M(used, "% of the weekly quota used", reading_at=iso(t), source="augur:" + src)
+    if reset is None:
+        out["codex.hours_to_reset"] = U("no reset time in Augur fleet.codex")
+        out["codex.runway"] = U("no reset time in Augur fleet.codex")
+        return out
+    h = (reset - now) / HOUR
+    out["codex.hours_to_reset"] = M(round(h, 1), "h to the weekly reset")
+    rate, how = week_avg_rate(used, h)
+    rw = runway(100.0 - used, rate, h)
+    if rw is None:
+        out["codex.runway"] = U("no burn rate")
+    elif rate is None:
+        out["codex.runway"] = M(0.0, "x the time to reset", why="quota spent")
+    else:
+        out["codex.runway"] = E(rw, "rate from " + how, "x the time to reset",
+                                rate_pct_h=round(rate, 3), rate_from=how)
+    return out
+
+
 def c_codex(now, rules, ctx):
-    import csuite_codex_limits as CX
     cr = rules["codex"]
+    aug = _c_codex_from_augur(now, cr)
+    if aug is not None:
+        return aug
+    import csuite_codex_limits as CX
     dirs = [d for d in codex_dirs() if os.path.isdir(d)]
     if not dirs:
         return {k: U("no codex sessions directory (%s)" % os.pathsep.join(codex_dirs())) for k in
