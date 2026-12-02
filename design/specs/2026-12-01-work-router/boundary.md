@@ -37,6 +37,7 @@ remaining rows into a details section. JSON holds the full available detail.
 - **dec1_morning_shows_why_codex_is_idle.** With last-known room, a stale Codex meter and no ready ticket, the page says both why the lane is idle and what measurement is owed.
 - **routes_use_recorded_evidence_and_weighted_spend.** Live runs and today's ends use recorded destinations and reasons. Unattributed spend remains unattributed and spend uses weighted tokens.
 - **commands_only_read_and_render.** Snapshot, plan and page have no claim, refresh, launch, switch or control write. Only the caller's redirection writes the Markdown file.
+- **an_unpublished_filing_cannot_queue_a_whole_job.** An explicit send checks that the ticket exists on origin/main before asking the Workshop to start or queue it. A missing filing says no job started and tells the caller how to publish and retry. A stale local origin ref is refreshed before reporting a missing filing.
 - **shadow_names_the_gemini_whole_job_destination.** A Gemini-ordered offline ticket can use a whole-job destination. When none is ready, the plan gives each destination's reason.
 - **whole_job_screen_shows_queue_start_and_end_evidence.** The page lists queued, running and ended whole jobs with the machine, recorded time and wait reason. A queue with no assigned machine says so through its placement reason.
 

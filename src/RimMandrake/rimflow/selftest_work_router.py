@@ -5,6 +5,8 @@ import copy
 import io
 import json
 from pathlib import Path
+import subprocess
+import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -303,6 +305,57 @@ def t_commands_only_read_and_render():
         check.assertIn("missing fixture", errors["Detached records"])
 
 
+def t_an_unpublished_filing_cannot_queue_a_whole_job():
+    import whole_jobs as WJ
+
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory, "checkout")
+        origin = Path(directory, "origin.git")
+        root.mkdir()
+
+        def git(*args):
+            subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True)
+
+        git("init", "--bare", str(origin))
+        git("init", "-b", "main")
+        git("config", "user.name", "Router Selftest")
+        git("config", "user.email", "router@example.invalid")
+        git("remote", "add", "origin", str(origin))
+        shard = root / "infrastructure/state/ledger/events/BENCH.jsonl"
+        shard.parent.mkdir(parents=True)
+        iid = "RIMMANDRAKE_TEST_FILING_IS_PUBLISHED"
+        existing = [dict(event="file", id=iid + "_OTHER"),
+                    dict(event="finding", id=iid + "_OTHER", name=iid),
+                    dict(event="spawn", id=iid + "_OTHER", name=iid + "_CHILD")]
+        shard.write_text("".join(json.dumps(event) + "\n" for event in existing))
+        git("add", str(shard))
+        git("commit", "-m", "Existing filing")
+        git("push", "origin", "main")
+        with shard.open("a") as f:
+            filing = dict(event="file", id=iid, title="A title with a line separator")
+            f.write(json.dumps(filing, separators=(",", ":"), ensure_ascii=False) + "\n")
+        with patch.object(WJ.LD, "REPO", str(root)), patch.object(WJ, "local_host", return_value=R.ARCH), \
+                patch.object(WJ.CL, "send", return_value={"decision": "codex_live",
+                    "why": "awaiting launch receipt: no open ledger item"}) as send:
+            assert R.ticket_is_published(iid + "_CHILD")
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                code = R.main(["send", iid, "--host", R.STEVE])
+            receipt = json.loads(output.getvalue())
+            assert code == 4 and receipt["decision"] == "refused", receipt
+            assert "No job started" in receipt["why"] and "origin/main" in receipt["why"], receipt
+            assert "Publish" in receipt["why"] and "retry" in receipt["why"], receipt
+            send.assert_not_called()
+
+            git("add", str(shard))
+            git("commit", "-m", "Publish the filing")
+            git("push", str(origin), "main")  # The local origin/main still predates this push.
+            send.return_value = {"decision": "queued", "why": "awaiting pickup"}
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                assert R.main(["send", iid, "--host", R.STEVE]) == 0
+            assert json.loads(output.getvalue())["decision"] == "queued"
+            send.assert_called_once()
+
+
 def t_dec1_replay_shows_four_wrong_provider_starts():
     fixture = R.object_file(R.REPLAY_FIXTURE)
     result = R.replay(fixture)
@@ -352,6 +405,7 @@ def main():
         t_dec1_morning_shows_why_codex_is_idle,
         t_routes_use_recorded_evidence_and_weighted_spend,
         t_commands_only_read_and_render,
+        t_an_unpublished_filing_cannot_queue_a_whole_job,
         t_dec1_replay_shows_four_wrong_provider_starts,
         t_replay_counts_reset_room_only_with_evidence,
         t_dec1_evening_replay_keeps_source_evidence,

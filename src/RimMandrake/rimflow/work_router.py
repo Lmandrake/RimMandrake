@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 
 sys.dont_write_bytecode = True
@@ -1013,6 +1014,38 @@ def replay(fixture):
                 evening_sends=evening, evening_gap=fixture.get("evening_gap"))
 
 
+def ticket_is_published(item):
+    from codex_host import SSH_READ_S
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=LD.REPO, capture_output=True, text=True,
+                              stdin=subprocess.DEVNULL, timeout=SSH_READ_S)
+
+    # Ledger file events have an id, while older spawn events use name.
+    pattern = rf'"(id|name)"[[:space:]]*:[[:space:]]*"{re.escape(item)}"'
+
+    def on_origin():
+        reading = git("grep", "-h", "-E", "-e", pattern, "origin/main", "--",
+                      "infrastructure/state/ledger/events.jsonl", "infrastructure/state/ledger/events/")
+        if reading.returncode == 1:
+            return False
+        if reading.returncode:
+            raise ValueError(reading.stderr.strip() or "could not read the origin/main ledger")
+        for line in reading.stdout.rstrip("\n").split("\n"):
+            event = json.loads(line)
+            if ((event.get("event") == "file" and event.get("id") == item) or
+                    (event.get("event") == "spawn" and event.get("name") == item)):
+                return True
+        return False
+
+    if on_origin():
+        return True
+    fetched = git("fetch", "--quiet", "origin", "main")
+    if fetched.returncode:
+        raise ValueError(fetched.stderr.strip() or "could not refresh origin/main")
+    return on_origin()
+
+
 def main(argv=None):
     from gemini_lane import WORK_DESKTOP
 
@@ -1030,12 +1063,21 @@ def main(argv=None):
     send.add_argument("--model", help="choose a named Gemini model")
     args = parser.parse_args(argv)
     if args.command == "send":
-        import subprocess
         from whole_jobs import send as send_whole
 
         try:
             brief = args.brief.read_text(encoding="utf-8") if args.brief else ""
-            receipt = send_whole(args.item, args.provider, brief, args.host, args.sandbox, args.model)
+            if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", args.item):
+                receipt = dict(item=args.item, decision="refused", why="No job started. Give a ledger item ID.")
+            elif not ticket_is_published(args.item):
+                receipt = dict(item=args.item, decision="refused",
+                               why="No job started. The ticket is missing from origin/main. "
+                                   "Publish its existing ledger filing and any item prose with ./publish, then retry.")
+            else:
+                receipt = send_whole(args.item, args.provider, brief, args.host, args.sandbox, args.model)
+                if receipt.get("why") == "no open ledger item":
+                    receipt["why"] = ("No job started. The Workshop has no open ledger item with this ID. "
+                                      "If it was just published, retry after the Workshop checkout syncs.")
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             print(f"COULD NOT LOOK: whole-job send: {exc}", file=sys.stderr)
             return 2

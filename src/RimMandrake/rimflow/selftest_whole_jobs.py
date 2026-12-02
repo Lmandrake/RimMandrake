@@ -79,7 +79,8 @@ def t_whole_send_uses_measured_room_and_ticket_order():
         carried = {args[i + 1] for i, arg in enumerate(args) if arg == "--setenv"}
         assert {"RM_POOL_FLOOR_GB=12", "RM_TREECHECK_SLOTS=1"} <= carried, "the service lost the host settings"
 
-    with tempfile.TemporaryDirectory() as directory, patch.object(WJ, "request") as request:
+    with tempfile.TemporaryDirectory() as directory, patch.object(WJ, "request") as request, \
+            patch.object(WR, "ticket_is_published", return_value=True):
         brief = Path(directory, "brief.md")
         brief.write_text("Whole brief.\n")
         request.return_value = {"decision": "gemini_sent"}
