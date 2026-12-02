@@ -84,7 +84,6 @@ def names(planted, term):
 
 
 def run(ask=None):
-    G.lint()
     lex = G.glossary()
     ask = ask or G.ask_model
 

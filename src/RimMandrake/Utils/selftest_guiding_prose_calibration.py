@@ -74,9 +74,28 @@ def t_a_reader_that_misses_the_term_is_not_caught():
                                                                                    [(c, missed[c]) for c in false_caught]))
 
 
+def t_a_false_positive_on_a_pass_case_reads_refuse():
+    """A pass case where the reader flags a term must read `refuse` (wrong), never `pass`."""
+    fp = dict(RECORDED, plain_commands=["Work"])
+    rows = {r["id"]: r for r in GC.run(planted_reader(fp))}
+    check("t_a_false_positive_on_a_pass_case_reads_refuse",
+          rows["plain_commands"].get("got") == "refuse" and rows["plain_commands"].get("expect") == "pass",
+          "plain_commands got %r" % (rows["plain_commands"],))
+
+
+def t_an_unparseable_reader_answer_writes_why_not_got():
+    """When the reader returns no JSON, every case reports `why` and no `got` (never silently pass/refuse)."""
+    rows = GC.run(lambda prompt: "not json")
+    bad = [r["id"] for r in rows if not r.get("why") or "got" in r]
+    check("t_an_unparseable_reader_answer_writes_why_not_got", not bad and len(rows) == len(GC.CASES),
+          "%d case(s), %d missing why or carrying got %s" % (len(rows), len(bad), bad))
+
+
 def main():
     t_the_recorded_answers_come_out_as_planted()
     t_a_reader_that_misses_the_term_is_not_caught()
+    t_a_false_positive_on_a_pass_case_reads_refuse()
+    t_an_unparseable_reader_answer_writes_why_not_got()
     print("%s: %d failure(s)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0
 
