@@ -489,7 +489,11 @@ def list_repo_mods(root, mod, tier=None):
                     out.append({"pid": bpid, "mod": m, "composed": True, "dest": dest.get(m, ""), "target": target})
         elif rec["mod"] not in names:
             names.add(rec["mod"])
-            out.append({"pid": pid, "mod": rec["mod"], "composed": rec["composed"]})
+            if rec["composed"] and bpid and rec["mod"] in dest:
+                out.append({"pid": bpid, "mod": rec["mod"], "composed": True, "dest": dest.get(rec["mod"], ""),
+                            "target": target})
+            else:
+                out.append({"pid": pid, "mod": rec["mod"], "composed": rec["composed"]})
     if mod not in names:                        # a mod with no About.xml here still names itself
         out.insert(0, {"pid": me, "mod": mod, "composed": bool(composed_into(root, mod))})
     return out
