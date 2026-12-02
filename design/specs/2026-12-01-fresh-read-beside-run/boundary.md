@@ -1,0 +1,46 @@
+# Boundary for the fresh read beside the fixing run
+
+PLANNED: RIMMANDRAKE_READ_FIX_BESIDE_ITS_RUN_NO_TICKET_FILED
+
+Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/fresh_reader.py` (the beside entry point).
+
+## ACCEPTS
+
+- A published fix commit and its repo-relative file paths. Every code file, including a test, lint, hook or small utility, can be requested.
+- A fixing run of any provider. The program selects an independent reader session.
+
+## DOES NOT SURVIVE
+
+- Provider or credential failure. The call reports an unfinished read. A retry resumes a sealed finding in its reader session and may retry an unsealed judgment.
+- A deleted path, link, binary file or file that cannot be read as UTF-8 source text. A path that cannot be read leaves the batch unfinished.
+- Review-specific comments in the files themselves. A reader sees the file as it stands.
+
+## PROMISES
+
+- **the-packet-contains-only-review-inputs.** The judgment receives the fixed bytes at the requested commit, their named pages and tests, and the reader rules. The preparation contains only the reader brief and rules. Tools and session search are disabled while the reader decides. The packet carries no git history, fixer reasoning or previous verdict.
+- **the-mod-packet-contains-no-result-or-lock-history.** Mod test tables contribute test definitions and the test
+  files declared to read the fix. The packet drops lock history and test runs.
+- **the-command-reads-beside-any-provider.** The command waits for its independent reader and files no ticket. The session never starts from the fixing run or a session that has judged work.
+- **only-a-sealed-decision-counts.** The atomic JSON decision holds the commit, paths, packet hash and independent session id. A program checks its SHA-256 seal. An unavailable or incomplete reading is visible and cannot clear the debt.
+- **a-second-fix-ends-the-read.** Once the decision is sealed, the same session gains tools to repair, test first, and publish. The separate completion record binds the original decision and the published repair. A significant repair flags its changed file. A test gap keeps the file clean and shows red on a planted fault. Either completed outcome clears the debt. A flag also covers the reader's own repair and stops a third read.
+
+- **the-stop-guard-reports-only-unread-fixes-made-here.** Stop names the beside command for this session’s published
+  fixes that still owe a read. It acts while the producer is alive. Bundle finish has no filing or launch step.
+
+## LIFE CYCLES
+
+- Prepare a tool-free session from the reader brief and rules. Reuse it only while its transcript hash matches.
+- Publish the fix → build the blind packet → judge beside the parent → seal the verdict → repair in the same reader session if needed → record completion.
+- The existing reader tickets retain their old effect checks and briefs.
+
+## OFFLINE SIMULATION
+
+Yes. Use the real entry point and record store with a fixture git repository and a fake provider. This controls the work snapshot, the reader response and interrupted calls without loading a game.
+
+## Provider
+
+Claude, Codex and Gemini fixers use the same prepared Codex reader. A Codex CLI without headless fork support uses one fresh tool-free call with the same rules and packet. Gemini's CLI can resume a conversation but exposes no fork command.
+
+## LIMITS
+
+Reader and repair calls use the existing judge and publish hang guards in `time_budget.py`.
