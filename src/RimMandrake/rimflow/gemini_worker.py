@@ -90,9 +90,12 @@ DEFAULT_DOOR_CMD = (
     "/home/mandrake/rm/bench/src/RimMandrake/Utils/work_desktop_door.sh",
 )
 # budget: danger=hung tailscale ssh relay blocks a pass; evidence=CHANNEL_TO_ARCHMAGI.md ping took 7 s (2026-12-02); longest=7s
-DOOR_TIMEOUT_S = 30
+DOOR_TIMEOUT_S = 70
+# budget: danger=acting on a stale control snapshot misses a stop order; ends no work: falls back to git control export when snapshot is older
 DOOR_SNAPSHOT_MAX_AGE_S = 180.0
+# budget: danger=acting on a stale git control export misses a stop order; ends no work: pauses pickup until a fresh snapshot or export arrives
 GIT_CONTROL_MAX_AGE_S = 16 * 60  # Export timer: 15 min plus one minute of timer accuracy.
+# budget: danger=tight reconnect loop hammers tailscale ssh during an outage; ends no work: waits between door reconnect attempts
 DOOR_RECONNECT_WAIT_S = 30.0
 DOOR_NO_PING_REPORT_S = 600.0
 DOOR_SAY_MAX_BYTES = 262144
@@ -849,9 +852,11 @@ def wait_between_passes(repo, state_dir, poll_seconds, *, door_cmd=None,
                 if proc.poll() is None:
                     proc.terminate()
                     try:
+                        # budget: danger=a stuck door follow child holds cleanup; ends no work: escalates terminate to kill on the stopped follow child
                         proc.wait(timeout=2)
                     except subprocess.TimeoutExpired:
                         proc.kill()
+                        # budget: danger=an unkillable door follow child holds cleanup; ends no work: waits briefly to reap the killed follow child
                         proc.wait(timeout=2)
                 for stream in (proc.stdout, proc.stderr):
                     if stream is not None:
