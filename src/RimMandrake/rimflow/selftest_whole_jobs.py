@@ -397,13 +397,20 @@ def t_outside_citations_name_a_confirmed_machine():
         assert by_path[str(local)]["host"] == WR.STEVE
         assert by_path[str(coordinator)].get("host") is None, by_path[str(coordinator)]
         assert by_path[str(missing)].get("host") is None, by_path[str(missing)]
-        coordinator.write_text("Archmagi closure evidence")
+        closure_text = "Archmagi closure evidence"
+        coordinator.write_text(closure_text)
         rec = dict(unit="rm-codex-job-citation", host=WR.STEVE)
         result = dict(outcome="done", result_path=str(job), outside_paths=artifacts)
-        settled = WJ.record_end(ITEM, rec, result, {}, NOW, path=job / "conductor.log")
+        log = job / "conductor.log"
+        settled = WJ.record_end(ITEM, rec, result, {}, NOW, path=log)
         by_path = {row["path"]: row for row in settled["outside_paths"]}
         assert by_path[str(coordinator)]["host"] == WR.ARCH, by_path[str(coordinator)]
         assert by_path[str(missing)].get("host") is None and by_path[str(missing)]["cited_on"] == WR.STEVE
+        WJ.record_end(ITEM, rec, result, {}, NOW, path=log)
+        assert log.is_file(), "the end notice missed the Conductor log"
+        assert log.read_text().count(f"(slender job ended) [{rec['unit']}]") == 1
+        assert coordinator.read_text() == closure_text
+        assert not missing.exists(), "an unresolved citation became an output file"
 
 
 def t_work_desktop_whole_job_needs_its_own_ready_receipt():

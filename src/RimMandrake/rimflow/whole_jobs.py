@@ -359,8 +359,8 @@ def record_end(iid, rec, result, end, now, path=None):
     artifacts = (result or {}).get("outside_paths") or []
     for row in artifacts:
         if row.get("host") is None and row.get("cited_on"):
-            path = outside_path(row["path"])
-            if path.is_absolute() and path.exists():
+            cited = outside_path(row["path"])
+            if cited.is_absolute() and cited.exists():
                 row["host"] = ARCH
     return_showings(artifacts)
     copy_note = (" An outside file could not be copied. See the route receipt."
