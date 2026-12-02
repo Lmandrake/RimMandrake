@@ -1,6 +1,6 @@
 # BOUNDARY: the tick keeps its own clone level, Design Version 0.1.0
 
-Code: `src/RimMandrake/rimflow/maturation_dispatch.py`, the functions `sync_clone`, `seat_sync`,
+Code: `src/RimMandrake/rimflow/maturation_dispatch.py`, the functions `sync_clone`, `seat_sync`, `restore_deleted`,
 `unlanded_ledger_mods`, and the not-a-prefix retry in `land_ledger`. Tests:
 `src/RimMandrake/rimflow/selftest_dispatch_clone_sync.py` (real git against a local bare origin, with the real
 `land.sh` and `seat_sync.py`). Item: `RIMMANDRAKE_UNSTICK_TICK_CLONE_TWO_LINES_BLOCK_EVERY_PULL`.
@@ -22,8 +22,8 @@ shard, and the clone moved only when some other landing from it happened to run.
 
 ## DOES NOT SURVIVE (not handled)
 
-- **a-real-overlap.** A dirty file that is not an append and that origin also changed: `seat_sync` refuses, says so,
-  and the clone stays behind. The reading's `clone_sync` names the refusal, the journal prints it, and the
+- **a-real-overlap.** A dirty file that is not an append, holds bytes of its own, and that origin also changed:
+  `seat_sync` refuses, says so, and the clone stays behind. The reading's `clone_sync` names the refusal, the journal prints it, and the
   `OPS_DISPATCH_CLONE_BEHIND_UNSTICK` alarm fires after 15 minutes.
 - **a-landing-that-always-refuses.** A landing that origin refuses every time (a lint) is tried again on each tick, and
   each try says why in the reading. Nothing stops the retries.
@@ -38,7 +38,11 @@ shard, and the clone moved only when some other landing from it happened to run.
   lands the clone's line, and leaves the clone level with origin/main and clean.
 - **sync-clone-moves-past-a-dirty-view.** Nothing is unlanded, but a derived view in the clone is dirty and origin
   rewrites it, so `git pull --ff-only` refuses. `sync_clone` still moves the clone level with origin/main.
-
+- **sync-clone-moves-past-a-deleted-file.** A tracked file is missing from the clone with nothing staged, and origin
+  changes it, so `seat_sync` refuses ("no merge is defined"; the 2026-12-02 ring, 77 behind and 4 local commits ahead,
+  so no ff-only pull could move it). `sync_clone` puts HEAD's file back (`restore_deleted`: a deletion holds no
+  bytes), runs `seat_sync` again, and the clone is level with origin's bytes in the file. A dirty file that holds an
+  edit of its own is never touched: `seat_sync` still refuses it and its bytes stay.
 - **sync-clone-holds-before-it-fetches.** Before its `seat_sync` fetches, `sync_clone` writes `gc.auto=0` and
   `maintenance.auto=false` into the clone's own config (`clone_pack.hold`), so no git command of the tick starts
   git's automatic packing inside the tick's 1 GB unit. The packing runs in `rm-clone-pack.timer`

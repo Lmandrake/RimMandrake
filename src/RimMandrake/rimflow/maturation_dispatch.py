@@ -3598,6 +3598,35 @@ def unlanded_ledger_mods(root):
     return PR.value(sorted(mods))
 
 
+def restore_deleted(root):
+    """-> the tracked files put back from HEAD: each one missing from the root's working tree, with nothing staged
+    (its index entry is HEAD's), that origin/main changes or deletes. seat_sync refuses such a path ("no merge is
+    defined"), and the tick's clone then sat 77 behind for over 30 min (2026-12-02 1:59 PM PST,
+    selftest_gemini_worker_slots.py went missing, by a hand not found). A deletion holds no bytes, so putting HEAD's
+    file back loses nothing, and the move then gives it origin's bytes. A file with any bytes of its own is never
+    touched. Any git fault -> [] (the refusal stands, the alarm rings)."""
+    import time_budget as TB
+
+    def git(*a):
+        r = subprocess.run(["git", "-C", root, *a], capture_output=True, text=True, timeout=TB.CALL_S,
+                           stdin=subprocess.DEVNULL)
+        if r.returncode:
+            raise RuntimeError("git %s: %s" % (a[0], r.stderr.strip()))
+        return [p for p in r.stdout.split("\0") if p]
+    try:
+        gone = set(git("ls-files", "-d", "-z"))
+        if not gone:
+            return []
+        gone &= set(git("diff", "--name-only", "-z", "--no-renames", "HEAD", "origin/main"))
+        gone -= set(git("diff", "--cached", "--name-only", "-z", "--no-renames", "HEAD"))
+        back = sorted(p for p in gone if not os.path.lexists(os.path.join(root, p)))
+        if back:
+            git("checkout", "--", *back)
+        return back
+    except (OSError, subprocess.SubprocessError, RuntimeError):
+        return []
+
+
 def sync_clone(root, fx=None):
     """Each applying tick, first: move the tick's clone level with origin/main (seat_sync), then land any DISPATCH
     lines a refused or failed landing left (land_ledger; its land.sh syncs the clone again after the push). Every
@@ -3623,7 +3652,14 @@ def sync_clone(root, fx=None):
             out.append("hold wrote %s" % ",".join(wrote))
     except (ImportError, RuntimeError, OSError, subprocess.SubprocessError) as e:
         out.append("hold failed: %s: %s" % (type(e).__name__, e))
-    out.append("sync: %s" % seat_sync(root))
+    synced = seat_sync(root)
+    if "REFUSED" in synced:
+        back = restore_deleted(root)
+        if back:
+            out.append("put back %d file(s) missing from the clone that origin changes (a deletion holds no bytes): "
+                       "%s" % (len(back), ", ".join(back[:4])))
+            synced = seat_sync(root)
+    out.append("sync: %s" % synced)
     mods = unlanded_ledger_mods(root)
     if not mods.ok:
         out.append("unlanded lines: %s" % mods)

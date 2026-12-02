@@ -17,6 +17,9 @@ Each case is real git against a local bare origin, with the real land.sh and sea
                                             both lines, lands the local one and moves the clone level.
   sync-clone-moves-past-a-dirty-view        nothing is unlanded but a derived view is dirty and origin rewrites it
                                             (the ff-only pull refuses); sync_clone still moves the clone level.
+  sync-clone-moves-past-a-deleted-file      a tracked file is missing from the clone and origin changes it (the
+                                            2026-12-02 ring); sync_clone puts it back and moves level, and a real
+                                            dirty edit that overlaps keeps its bytes.
 
 `--at REV` replays maturation_dispatch.py as it was at commit REV (the rest of the repo stays as now): the class
 guard of OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW is shown red on the 2026-11-26 instance with `--at ccfbc2b57e`, the
@@ -209,6 +212,58 @@ def t_sync_clone_holds_before_it_fetches():
         fx.close()
 
 
+def _peer_writes(fx, rel, text, msg):
+    fx.git(fx.peer, "pull", "-q", "--rebase", "origin", "main")
+    full = os.path.join(fx.peer, rel)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    fx.git(fx.peer, "add", rel)
+    fx.git(fx.peer, "commit", "-q", "-m", msg)
+    ok(fx.git(fx.peer, "push", "-q", "origin", "HEAD:main") is not None, "fixture: %s is on origin" % msg)
+
+
+def t_sync_clone_moves_past_a_deleted_file():
+    """The 2026-12-02 ring (19.5 min > 15, 1:59 PM PST): src/RimMandrake/rimflow/selftest_gemini_worker_slots.py went
+    missing from the tick's clone, and origin's next commit changed it, so every seat_sync refused ("really overlap
+    upstream's change") and the clone sat 77 behind (4 local ledger commits ahead, so no ff-only pull could move it). A deletion holds no bytes: sync_clone puts HEAD's file back and
+    moves the clone level. A real dirty EDIT that overlaps upstream keeps its bytes (seat_sync still refuses it)."""
+    fx = Fixture("CloneSyncDeleteFixture")
+    gone, edited = "src/gone_here.py", "src/edited_here.py"
+    try:
+        _peer_writes(fx, gone, "v1\n", "fixture: add the file that goes missing")
+        _peer_writes(fx, edited, "v1\n", "fixture: add the file edited in the clone")
+        fx.git(fx.root, "pull", "-q", "--ff-only", "origin", "main")
+        os.remove(os.path.join(fx.root, gone))
+        _peer_writes(fx, gone, "v2 from origin\n", "fixture: origin changes the missing file")
+        # (a plain `git pull --ff-only` re-creates a deleted file; on Archmagi the clone was 4 local commits ahead, so
+        # only seat_sync could move it, and seat_sync's carry refuses a deletion: "no merge is defined")
+        got = MD.sync_clone(fx.root)
+        print("     sync_clone -> %s" % got)
+        fx.git(fx.root, "fetch", "-q", "origin", "main")
+        counts = fx.git(fx.root, "rev-list", "--left-right", "--count", "HEAD...origin/main")
+        ok(counts == "0\t0", "sync_clone_moves_past_a_deleted_file: the clone moved level (counts %r)" % counts)
+        try:
+            with open(os.path.join(fx.root, gone), encoding="utf-8") as fh:
+                now = fh.read()
+        except OSError as e:
+            now = "missing: %s" % e
+        ok(now == "v2 from origin\n", "sync_clone_moves_past_a_deleted_file: the file holds origin's bytes (%r)" % now)
+        ok(not fx.git(fx.root, "status", "--porcelain", "--", gone),
+           "sync_clone_moves_past_a_deleted_file: the file is clean after")
+        with open(os.path.join(fx.root, edited), "w", encoding="utf-8") as fh:
+            fh.write("a peer's real edit\n")
+        _peer_writes(fx, edited, "v2 from origin\n", "fixture: origin changes the edited file")
+        got = MD.sync_clone(fx.root)
+        print("     sync_clone (real edit) -> %s" % got)
+        with open(os.path.join(fx.root, edited), encoding="utf-8") as fh:
+            kept = fh.read()
+        ok(kept == "a peer's real edit\n",
+           "sync_clone_moves_past_a_deleted_file: a real dirty edit keeps its bytes (%r)" % kept)
+    finally:
+        fx.close()
+
+
 def main(argv):
     global MD
     if "--at" in argv:
@@ -221,6 +276,7 @@ def main(argv):
         t_sync_clone_lands_unlanded_lines_and_moves()
         t_sync_clone_moves_past_a_dirty_view()
         t_sync_clone_holds_before_it_fetches()
+        t_sync_clone_moves_past_a_deleted_file()
     finally:
         for k, v in saved.items():
             if v is not None:
