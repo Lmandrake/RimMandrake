@@ -19,12 +19,14 @@ Proves, each against the real scratch_reap.py in an isolated state dir:
     an apply run wrote last_run.json while it waited (polish line of 2026-11-28).
 Page: design/specs/2026-11-27-reap-apply-waits-out-dry-run/boundary.md (each check names its promise)."""
 import fcntl
+import json
 import os
 import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 F = []
@@ -48,7 +50,13 @@ def fixture(t: Path) -> dict:
 
 
 def reaper(env, *args):
-    return subprocess.Popen([sys.executable, str(HERE / "scratch_reap.py"), *args], env=env,
+    # Narrow /proc scanning to empty: this selftest proves lock-wait semantics, not host /proc visibility.
+    code = (
+        "import sys; sys.path.insert(0, sys.argv[1]); "
+        "import scratch_reap as R; R.proc_entries = lambda: []; "
+        "sys.exit(R.main(sys.argv[2:]))"
+    )
+    return subprocess.Popen([sys.executable, "-c", code, str(HERE), *args], env=env,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
 
@@ -68,38 +76,51 @@ def t_an_apply_run_waits_out_a_dry_run():
     with tempfile.TemporaryDirectory(prefix="selftest_reap_lockwait_") as td:
         t = Path(td)
         env = fixture(t)
-        lk = hold(t / "state", "dry 4242\n")
-        p = reaper(env, "--apply")
-        time.sleep(3)
-        waited = p.poll() is None and not (t / "state" / "last_run.json").exists()
-        lk.close()
+        # Plant an older last_run.json (as production always has): waiting out a dry run must not stand down for it.
+        last_run = t / "state" / "last_run.json"
+        last_run.write_text('{"old": true}\n')
+        stale_t = time.time() - 3600
+        os.utime(last_run, (stale_t, stale_t))
+        p = None
         try:
-            out, _ = p.communicate(timeout=QUICK_S)
-        except subprocess.TimeoutExpired:
-            p.kill()
-            out, _ = p.communicate()
-        ck(waited, "an-apply-run-waits-out-a-dry-run: while a dry run holds the lock, the apply run waits "
-                   "(rc %r, out %r)" % (p.returncode, out[-300:]))
-        ck(p.returncode == 0 and (t / "state" / "last_run.json").exists(),
-           "an-apply-run-waits-out-a-dry-run: when the dry run ends, the apply run runs and writes last_run.json "
-           "(rc %r, out %r)" % (p.returncode, out[-300:]))
+            with hold(t / "state", "dry 4242\n"):
+                p = reaper(env, "--apply")
+                time.sleep(3)
+                waited = p.poll() is None and json.loads(last_run.read_text()).get("old") is True
+            try:
+                out, _ = p.communicate(timeout=QUICK_S)
+            except subprocess.TimeoutExpired:
+                p.kill()
+                out, _ = p.communicate()
+            try:
+                rec = json.loads(last_run.read_text())
+            except (OSError, ValueError):
+                rec = {}
+            ck(waited, "an-apply-run-waits-out-a-dry-run: while a dry run holds the lock, the apply run waits "
+                       "(rc %r, out %r)" % (p.returncode, out[-300:]))
+            ck(p.returncode == 0 and rec.get("apply") is True and "old" not in rec,
+               "an-apply-run-waits-out-a-dry-run: when the dry run ends, the apply run runs and writes a fresh "
+               "last_run.json (rc %r, out %r)" % (p.returncode, out[-300:]))
+        finally:
+            if p is not None and p.poll() is None:
+                p.kill()
+                p.communicate()
 
 
 def stands_down(name: str, *args) -> tuple[bool, str]:
     with tempfile.TemporaryDirectory(prefix="selftest_reap_lockwait_") as td:
         t = Path(td)
         env = fixture(t)
-        lk = hold(t / "state", name)
-        p = reaper(env, *args)
-        try:
-            out, _ = p.communicate(timeout=QUICK_S)
-            ok = p.returncode == 0 and "holds the lock" in out and not (t / "state" / "last_run.json").exists() \
-                and not (t / "state" / "last_dry_run.json").exists()
-        except subprocess.TimeoutExpired:
-            p.kill()
-            out, _ = p.communicate()
-            ok = False
-        lk.close()
+        with hold(t / "state", name):
+            p = reaper(env, *args)
+            try:
+                out, _ = p.communicate(timeout=QUICK_S)
+                ok = p.returncode == 0 and "holds the lock" in out and not (t / "state" / "last_run.json").exists() \
+                    and not (t / "state" / "last_dry_run.json").exists()
+            except subprocess.TimeoutExpired:
+                p.kill()
+                out, _ = p.communicate()
+                ok = False
         return ok, out[-300:]
 
 
@@ -123,47 +144,64 @@ def t_the_holder_names_itself_until_it_ends():
     sys.path.insert(0, str(HERE))
     with tempfile.TemporaryDirectory(prefix="selftest_reap_lockwait_") as td:
         t = Path(td)
-        os.environ.update(fixture(t))
-        import scratch_reap as R
-        lk = R.take_lock(t / "state", apply=False)
-        ck(lk is not None and (t / "state" / "run.lock").read_text() == "dry %d\n" % os.getpid(),
-           "the-holder-names-itself-until-it-ends: a dry holder writes 'dry <pid>' (%r)"
-           % (t / "state" / "run.lock").read_text())
-        p = reaper(fixture(t))                 # a contender: it must stand down and leave the name in place
-        p.communicate(timeout=QUICK_S)
-        ck((t / "state" / "run.lock").read_text() == "dry %d\n" % os.getpid(),
-           "the-holder-names-itself-until-it-ends: a contender's open leaves the holder's name in place")
-        R.release_lock(lk)
-        ck((t / "state" / "run.lock").read_text() == "",
-           "the-holder-names-itself-until-it-ends: the name is gone when the holder ends")
-        # the apply holder's name is what makes a second apply run stand down: one named "dry" would have it wait the
-        # whole run (1.5-2.3 h) and then reap again
-        lk = R.take_lock(t / "state", apply=True)
-        named = (t / "state" / "run.lock").read_text()
-        R.release_lock(lk)
-        ck(lk is not None and named == "apply %d\n" % os.getpid(),
-           "the-holder-names-itself-until-it-ends: an apply holder writes 'apply <pid>' (%r)" % named)
+        env = fixture(t)
+        with patch.dict(os.environ, env):
+            import scratch_reap as R
+            lk = R.take_lock(t / "state", apply=False)
+            try:
+                ck(lk is not None and (t / "state" / "run.lock").read_text() == "dry %d\n" % os.getpid(),
+                   "the-holder-names-itself-until-it-ends: a dry holder writes 'dry <pid>' (%r)"
+                   % (t / "state" / "run.lock").read_text())
+                p = reaper(env)                 # a contender: it must stand down and leave the name in place
+                try:
+                    p.communicate(timeout=QUICK_S)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+                    p.communicate()
+                ck((t / "state" / "run.lock").read_text() == "dry %d\n" % os.getpid(),
+                   "the-holder-names-itself-until-it-ends: a contender's open leaves the holder's name in place")
+            finally:
+                if lk is not None:
+                    R.release_lock(lk)
+            ck((t / "state" / "run.lock").read_text() == "",
+               "the-holder-names-itself-until-it-ends: the name is gone when the holder ends")
+            # the apply holder's name is what makes a second apply run stand down: one named "dry" would have it wait the
+            # whole run (1.5-2.3 h) and then reap again
+            lk = R.take_lock(t / "state", apply=True)
+            try:
+                named = (t / "state" / "run.lock").read_text()
+            finally:
+                if lk is not None:
+                    R.release_lock(lk)
+            ck(lk is not None and named == "apply %d\n" % os.getpid(),
+               "the-holder-names-itself-until-it-ends: an apply holder writes 'apply <pid>' (%r)" % named)
 
 
 def t_two_waiting_apply_runs_reap_once():
     with tempfile.TemporaryDirectory(prefix="selftest_reap_lockwait_") as td:
         t = Path(td)
         env = fixture(t)
-        lk = hold(t / "state", "dry 4242\n")
-        ps = [reaper(env, "--apply"), reaper(env, "--apply")]
-        time.sleep(3)
-        lk.close()
-        outs = []
-        for p in ps:
-            try:
-                outs.append(p.communicate(timeout=QUICK_S)[0])
-            except subprocess.TimeoutExpired:
-                p.kill()
-                outs.append(p.communicate()[0])
-        ran = sum(1 for o in outs if "apply run ran while this one waited" not in o)
-        ck(all(p.returncode == 0 for p in ps) and ran == 1,
-           "two-waiting-apply-runs-reap-once: one runs, the other stands down after its wait (rc %r, tails %r)"
-           % ([p.returncode for p in ps], [o[-200:] for o in outs]))
+        ps = []
+        try:
+            with hold(t / "state", "dry 4242\n"):
+                ps = [reaper(env, "--apply"), reaper(env, "--apply")]
+                time.sleep(3)
+            outs = []
+            for p in ps:
+                try:
+                    outs.append(p.communicate(timeout=QUICK_S)[0])
+                except subprocess.TimeoutExpired:
+                    p.kill()
+                    outs.append(p.communicate()[0])
+            ran = sum(1 for o in outs if "apply run ran while this one waited" not in o)
+            ck(all(p.returncode == 0 for p in ps) and ran == 1,
+               "two-waiting-apply-runs-reap-once: one runs, the other stands down after its wait (rc %r, tails %r)"
+               % ([p.returncode for p in ps], [o[-200:] for o in outs]))
+        finally:
+            for p in ps:
+                if p.poll() is None:
+                    p.kill()
+                    p.communicate()
 
 
 def t_waiting_apply_runs_after_failed_apply():
@@ -198,6 +236,7 @@ def fail_first(state_dir, apply):
     return lock
 
 fcntl.flock = observed_flock
+R.proc_entries = lambda: []
 R.take_lock = fail_first
 sys.exit(R.main(["--apply"]))
 """
