@@ -23,6 +23,8 @@ import socket
 import sys
 import tempfile
 import types
+import uuid
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -224,6 +226,30 @@ def t_expired_before_send():
           % (sent_ids, sorted(getattr(b, "abandoned", set()))))
 
 
+def t_expired_mutation_before_send():
+    ids = [uuid.UUID(int=n << 64) for n in (1, 2, 3, 4)]
+    b, clock = client([(0.0, frame(reply(str(ids[3]), 5)))], timeout=1.0, ids=ids)
+    tool = "rimworld/pause_game"
+    with tempfile.TemporaryDirectory(prefix="bdu_mutation_") as tmp, \
+            patch.multiple(rb, EVIDENCE_LOG=os.path.join(tmp, "evidence.jsonl"),
+                           _driver_crossing=lambda host: None, _deadline_left=lambda: None):
+        clock.step = 2.0
+        try:
+            e = err_of(lambda: b.call(tool, {"paused": True}, check=False))
+        finally:
+            clock.step = 0.0
+        check(e and e.startswith("timed out") and not b.sock.sent,
+              "mutation expired before sendall: timed out with zero sends")
+        pending = rb.outstanding_indeterminate()
+        check(not pending, "an unsent mutation leaves no outstanding marker")
+        try:
+            result = b.call(tool, {"paused": True}, check=False)
+        except rb.IndeterminateError:
+            result = None
+        check(result and result.get("v") == 5 and len(b.sock.sent) == 1,
+              "the next mutation dispatches and receives its reply")
+
+
 # ---------------------------------------------------------------- 2. every split
 def t_splits():
     for lf in (False, True):
@@ -382,7 +408,7 @@ def t_no_clock_kill():
 
 
 def main():
-    for t in (t_flood, t_pipeline_flood, t_expired_before_send, t_splits, t_partial_timeout, t_malformed, t_alive_messages, t_policy, t_no_clock_kill):
+    for t in (t_flood, t_pipeline_flood, t_expired_before_send, t_expired_mutation_before_send, t_splits, t_partial_timeout, t_malformed, t_alive_messages, t_policy, t_no_clock_kill):
         print("-- %s" % t.__name__)
         t()
     print("selftest_bridge_deadlines: %s (%d checks, %d failed)" % ("FAIL" if FAILS else "PASS", N[0], len(FAILS)))
