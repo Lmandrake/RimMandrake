@@ -1362,8 +1362,10 @@ def t_repaired_check_look_reads_the_two_published_runs():
 def t_program_live_look_takes_the_picture_in_the_held_game():
     import detached_helper as DH
     import game_lock as GL
+    import game_names
     import scene_world
 
+    second_game = game_names.show("b")
     root, _, table = _make_mod_repo()
     base = "design/concepts/%s/version/" % MOD
     table["bars"] = [{"id": "B1", "proves_at": "6", "decides": ["B1"]}]
@@ -1406,9 +1408,9 @@ def t_program_live_look_takes_the_picture_in_the_held_game():
          patch.object(scene_world, "RealBridge", return_value=Bridge()) as connector, \
          patch.object(scene_world.RealWorld, "picture_path", side_effect=lambda root, name: os.path.join(root, name + ".png")), \
          patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": tempfile.mkdtemp(dir=_TMP)}):
-        rc = JB.main(["look", MOD, "live_game", "--sha", sha, "--game", "ArchSmall", "--scene", "fixture"],
+        rc = JB.main(["look", MOD, "live_game", "--sha", sha, "--game", second_game, "--scene", "fixture"],
                      root=root, runner=model)
-    return ok(rc == 0 and connector.call_args.args == ("b",) and closed == [True]
+    return ok(rc == 0 and connector.call_count == 1 and connector.call_args.args == ("b",) and closed == [True]
               and pictures == [("fixture-build", 42, b"fixture image")]
               and calls.count("jawa/artboard_capture") == 1 and calls[0] == "rimworld/pause_game",
               "the program takes, stamps, fences and sends the named game's fresh capture")
