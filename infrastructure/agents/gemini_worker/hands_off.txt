@@ -36,3 +36,11 @@ src/RimMandrake/Utils/selftest_maturation_now.py
 # (RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX). This block binds every job but that worker.
 src/RimMandrake/rimflow/list_dispatch.py
 src/RimMandrake/rimflow/list_effect.py
+
+# Codex on SteveDesktop for RIMMANDRAKE_HARDEN_WORK_ROUTER_UNTIL_TRUSTED_FIRST_PRIORITY.
+src/RimMandrake/Utils/scratch_clone.py
+src/RimMandrake/rimflow/codex_lane.py
+src/RimMandrake/rimflow/whole_jobs.py
+src/RimMandrake/rimflow/work_router.py
+src/RimMandrake/rimflow/selftest_whole_jobs.py
+src/RimMandrake/rimflow/selftest_work_router.py
