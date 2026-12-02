@@ -1,0 +1,97 @@
+{
+  "subject": "RM_Pallbearer__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "f414ec8e841bec027bdca8fb31c17256b8904176ff6fda4ebc4ed7f18962a75b",
+    "east.png": "60a40b1f623ec02ba93175e0e927a016b4fb43a41e551bb3c9c7a135d3e8377e",
+    "north.png": "f31657dcbf141d17e618b83183e4374fb613080eba9eb67b11d984096dbd318e",
+    "scale.png": "a58ab7591f82b4e81b46493824487ee171dc55af7c8616e56272b27c1ac69ca9",
+    "siblings.png": "1137b4259554bcd6bccf7208857cc8aa3d40c44e29fc0840bb9df1e422318b80",
+    "facings.png": "3f7cb377cd054ebc94e54f46a148a48460785542ef63145a58e5ab1a6158507a"
+  },
+  "source_sha256": {
+    "south": "c775d7557c8c3117c1bda8b46665ebb00c389b571e737a5e9b94bc3c7084448b",
+    "east": "57b2ad9625b29edcddafe0c4aa4c90f4a86625069fd2ef421580bba30857c06c",
+    "north": "f31657dcbf141d17e618b83183e4374fb613080eba9eb67b11d984096dbd318e",
+    "scale": "c2e68d9158cfb7ffc777becf46771279b819ca3e6c9abe35fe34ea6002783b03",
+    "siblings_south": "f541f640cf64299f5166999eb5638bf98d5a6d1c5f0cc80b44bc1011d4c26b34",
+    "siblings_east": "4f49c7f68e6366d7e83a318e099d21fee493da87869ec2a9f501c1741f46b489",
+    "siblings_north": "5494983d613b8d58dd45036aac839ba586a030675d06ea796810a0276fb387ef"
+  },
+  "independent_judge": {
+    "subject": "RM_Pallbearer__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Pale skull shield faces forward between planted forefeet.",
+      "east": "Right-facing hooked skull projects from a low body under layered brown armor.",
+      "north": "Broad rear plates end above two hind feet and a centered tail tip.",
+      "sibling_canon": "The adult's hooked skull and rust-brown armor carry over to a shorter-legged juvenile. No library canon.",
+      "play_zoom": "The small dark armored back and pale skull remain separate shapes at 32 px/cell."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "n/a",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

@@ -1,0 +1,97 @@
+{
+  "subject": "RM_Chatrak__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "e61e28af868bdc6a14d8b4b2add657f574f75de39b7449ea11ed6fded0c61824",
+    "east.png": "f8f9653704925c06b9ebd2ce34dd56e78e2337342a70f88983c45fe6708fb72e",
+    "north.png": "9f6d3896ebdb2ba83b741fb35c5a142c92ab82834667af844b5cc768e8668d20",
+    "scale.png": "d7605b035147ecf5220965ee19e5b6d7be05746347c2b202c2ecad2d38a57164",
+    "siblings.png": "3795a64d0cf9d16cc6ca2e34e5e6499a42bd1bae50cf7130a455fa7799c74729",
+    "facings.png": "c3099e7b9f7704d1f07192b3a070a11d317e48e864fde15589fdc483751d3c54"
+  },
+  "source_sha256": {
+    "south": "e61e28af868bdc6a14d8b4b2add657f574f75de39b7449ea11ed6fded0c61824",
+    "east": "e4d0f9d6a3e51470cbceb34f0fcea73850572119979337828730398f8160c3f5",
+    "north": "444aa921c95983b9051786f18db112ef217867a19f5e542d34d945d9769b6c17",
+    "scale": "ce990da2d6ab15dd942af7cdd51cc0812dc15f7e94df9c2af69a1c0eaedfe40d",
+    "siblings_south": "1ea001f795d414b0203edefbb4d268fff50ff838253efce19f4bf36c0a1cc9ca",
+    "siblings_east": "6aef1e9b46ccdbd9437b59922693c133b1ee2e3410a760f2c18a50e79eecf877",
+    "siblings_north": "d200232e339f2f26184d40b2559dada05938361d69c7c87fac0ce2a70e160d12"
+  },
+  "independent_judge": {
+    "subject": "RM_Chatrak__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Broad face shield points toward the viewer between short forelegs.",
+      "east": "Right-facing low grazer with an oversized head and stepped, ricochet-pocked back plates.",
+      "north": "Rear hooves and central tail plates sit below a broad plate with a visible impact pit.",
+      "sibling_canon": "Slate armor, orange wear and a low grazing head carry over into juvenile proportions. No library canon.",
+      "play_zoom": "The blue-grey shell and pale belly remain distinct at 32 px/cell, with the juvenile about human height."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}
