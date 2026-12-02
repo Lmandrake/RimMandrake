@@ -521,7 +521,10 @@ def export_shard(shard_dir, target):
     src = open(os.path.join(shard_dir, mod)).read()
     spans = func_spans(src)
     db = sqlite3.connect(os.path.join(shard_dir, ".mutmut-cache"))
-    rows = db.execute("select m.id, m.status, l.line_number, l.line from Mutant m join Line l on m.line = l.id").fetchall()
+    try:
+        rows = db.execute("select m.id, m.status, l.line_number, l.line from Mutant m join Line l on m.line = l.id").fetchall()
+    finally:
+        db.close()
     out = []
     for mid, status, ln0, line in rows:
         rec = {"id": mid, "status": STATUS.get(status, status), "line": ln0 + 1, "func": func_of(spans, ln0 + 1),
@@ -695,7 +698,7 @@ def cmd_launch(a):
     root = os.path.join(BASE, "shards", run)
     os.makedirs(root)
     cost = {n: sum(weights[n].values()) * float(base_s.get(n, 3.0)) for n in names}
-    unit = sum(cost.values()) / max(1, a.workers)
+    unit = (sum(cost.values()) / max(1, a.workers)) or 1.0
     shards = []
     for n in names:
         k = max(1, min(a.max_shards, int(round(cost[n] / unit)) or 1))
@@ -755,7 +758,10 @@ def cmd_status(a):
         if os.path.exists(cache):
             try:
                 db = sqlite3.connect("file:%s?mode=ro" % cache, uri=True, timeout=5)
-                done = dict(db.execute("select status, count(*) from Mutant group by status").fetchall())
+                try:
+                    done = dict(db.execute("select status, count(*) from Mutant group by status").fetchall())
+                finally:
+                    db.close()
             except sqlite3.Error as e:
                 done = repr(e)
         print(st["dir"], st.get("state"), done)
