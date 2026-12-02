@@ -13147,3 +13147,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","text":"ops_watch: cleared at 2026-12-01T23:53:54Z (disk.pool_breach now 0)","ts":"2026-12-01T23:54:05Z","tsn":1796169245525080465}
 {"seat":"RUNNER","event":"live","id":"OPS_SCRATCH_DIRT_MEASURE_AT_START_SANF","result":"broken","detail":"Ops alarm SCRATCH_DIRTY_START: disk.scratch_dirty_start = 1 sanity problems at the start of the last run (MEASURED), line > 0","ts":"2026-12-02T00:05:49Z","tsn":1796169949882522342}
 {"seat":"RUNNER","event":"raise","id":"OPS_SCRATCH_DIRT_MEASURE_AT_START_SANF","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-02T00:05:59Z","tsn":1796169959239876275}
+{"seat":"RUNNER","event":"live","id":"OPS_SCRATCH_DIRT_MEASURE_AT_START_SANF","result":"kept","detail":"sweep: running again","ts":"2026-12-02T00:18:22Z","tsn":1796170702894780351}
