@@ -1325,3 +1325,10 @@ Outcome: CLEAN
 - what: Read both files whole; control_settings.py enforces typed/bounded declarations, atomic idempotent migration, strict act-chain replay and safe non-overwriting restore, and mod_owner_hold.py gives store owner holds precedence over file mirrors, validates non-blank dates, and mirrors atomically under flock with fail-closed Unreadable/alarm semantics. selftest_control_settings.py (19 settings promises passed) and selftest_mod_owner_hold.py (ALL PASS) both passed. Marked both clean; fresh_reader.py holds exits 0.
 - landed: main (pending publish)
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_DD76F72927_WITH_FRESH_EYES   Tue Dec  1 17:37:54 PST 2026
+- files: infrastructure/agents/outside_review/bridge_review/verdicts.md, infrastructure/agents/outside_review/bridge_review/polish.md
+- result: CLEAN
+- what: Read both files whole. `verdicts.md` records all 26 Python and 21 C# bridge-review findings with commit SHAs and concise evidence, and lists every UNRUN live check with its command; `polish.md` records low-impact follow-ups with explicit `risk:` lines where applicable. No broken promise or false statement found; marked both clean and `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Archmagi (WSL); nothing
