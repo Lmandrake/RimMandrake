@@ -13181,3 +13181,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"kept","detail":"sweep: running again","ts":"2026-12-02T06:33:15Z","tsn":1796193195818083098}
 {"seat":"RUNNER","event":"note","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","text":"ops_watch: cleared at 2026-12-02T06:35:43Z (disk.pool_breach now 0)","ts":"2026-12-02T06:35:51Z","tsn":1796193351374214390}
 {"seat":"RUNNER","event":"note","id":"OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ","text":"ops_watch: cleared at 2026-12-02T07:08:26Z (disk.scratch_dirty_end now 0)","ts":"2026-12-02T07:08:37Z","tsn":1796195317206114555}
+{"seat":"RUNNER","event":"note","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","text":"ops_watch: cleared at 2026-12-02T07:17:09Z (maturation.hand_acts_overdue now 0)","ts":"2026-12-02T07:17:19Z","tsn":1796195839997408596}
