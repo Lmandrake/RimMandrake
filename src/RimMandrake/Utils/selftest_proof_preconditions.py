@@ -228,6 +228,7 @@ class RFFake(object):
 
     def __init__(self, refuse=None, noop=None):
         self.refuse, self.noop, self.kinds, self.tick, self.last_end, self.hoses = refuse, noop, [], 0, None, []
+        self.tank_job = "Job: Store"
 
     def call(self, tool, **kw):
         if tool not in self.kinds:
@@ -246,7 +247,10 @@ class RFFake(object):
         if tool == "jawa/get_roof_batch":   # the real reply carries ops; a bare success is no roof data (assert_open_sky)
             return {"success": True, "ops": "None:" + kw.get("rects", ""), "roofs": ["None"]}
         if tool == "rimworld/list_selected_gizmos":
-            return {"success": True, "gizmos": [{"label": "Job: Empty", "gizmoId": 1}]}
+            return {"success": True, "gizmos": [{"label": self.tank_job, "gizmoId": 1}]}
+        if tool == "rimworld/execute_gizmo":
+            self.tank_job = "Job: Empty"
+            return {"success": True}
         return {"success": True}
 
     def hp(self, cmd, wait_s=20.0):
@@ -320,7 +324,7 @@ def part_c1():
                        ("jawa/comp_read", ["NS_hose_carries_real_units", "NS_tank_feeds_hose"]),
                        ("probe:settrail", ["NS_hose_dropped_carries_nothing"]),
                        ("probe:census", ["NS_hose_carries_real_units", "NS_hose_port_removed_discovered"]),
-                       ("rimworld/execute_gizmo", []),
+                       ("rimworld/execute_gizmo", ["NS_tank_feeds_hose"]),
                        ("probe:filltank", ["NS_tank_feeds_hose"])):
         rows, _ = rf_run(refuse=kind)
         bad = {r: rows[r]["status"] for r in rids if rows[r]["status"] != "UNMEASURED"}
@@ -507,7 +511,12 @@ def part_d():
         def call(self, tool, **kw):
             if tool == "rimworld/get_ui_state":
                 self.ui += 1
-                return {"success": False, "message": "loading (selftest)"} if self.ui % 2 == 1 else {"success": True, "programState": "Playing"}
+                m = self.ui % 3
+                if m == 1:
+                    return {"success": False, "message": "loading (selftest)"}
+                if m == 2:
+                    return {"success": True, "programState": "MapInit"}
+                return {"success": True, "programState": "Playing"}
             if tool == "jawa/map_info":
                 self.mi += 1
                 return {"success": False, "message": "no map yet (selftest)"} if self.mi % 2 == 1 else {"success": True}
@@ -517,8 +526,9 @@ def part_d():
             return PreFake.call(self, tool, **kw)
     osleep = V.time.sleep
     V.time.sleep = lambda s: None
+    lf = LoadingFake()
     try:
-        P3 = PH.Proof(argparse.Namespace(only=None, preport_save="C,D"), bridge=LoadingFake())
+        P3 = PH.Proof(argparse.Namespace(only=None, preport_save="C,D"), bridge=lf)
         with quiet_out():
             with V.scope("preport"):
                 P3.preport()
@@ -526,7 +536,8 @@ def part_d():
         V.time.sleep = osleep
     st3 = {r["id"]: r["status"] for r in P3.rows}
     check("D preport: refused polls of a loading map are not faults -- both rows PASS",
-          st3.get("PP1_preport_midcarry_save_loads") == "PASS" and st3.get("PP2_preport_midretract_save_loads") == "PASS", st3)
+          lf.ui >= 6 and lf.mi >= 4 and st3.get("PP1_preport_midcarry_save_loads") == "PASS"
+          and st3.get("PP2_preport_midretract_save_loads") == "PASS", (lf.ui, lf.mi, st3))
     # review 2026-10-20: HP1 read "no startup errors" off a list_logs the bridge refused, and PASSed on ignorance
     class PFFake(PreFake):
         def __init__(self, refuse_logs):
