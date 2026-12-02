@@ -9,7 +9,7 @@
   shrine (0.12 against 0.22) — the god comes, sulking. Unclaimed when found; colonists may meditate at it as at a wild
   animus stone, and may carve one themselves at a stonecutter's-grade build.
 
-  PROVISIONAL: focus strength, cost. ART OWED: placeholder is vanilla's animus stone tinted water-blue.
+  PROVISIONAL: focus strength, cost.
   NOT BUILT: the "sour flavor tint on water rites here" rode the Joining Water rite, deferred to v2 with every biome rite
   of the Nine (owner, 2026-10-23; design/RimMandrake/v2_nine_rituals.md).
 -->
@@ -20,9 +20,8 @@
     <label>Oomo's grudging shrine</label>
     <description>A cracked stone dish on a squat plinth, its carved droplet worn dull, set down in the Cauldron by someone who wanted Oomo the Unspilled to come here anyway. The wettest-looking land on the planet, and not one drop of it can be kept: Oomo dislikes this place. But the dish is still here, so Oomo still comes, sulking.\n\nA colonist can meditate at it, though the god's attention here is thin.</description>
     <graphicData>
-      <texPath>Things/Building/Misc/AnimusStone</texPath>
+      <texPath>Things/Building/RUT_OomoGrudgingShrine</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(92,128,150)</color>
       <shadowData>
         <volume>(0.45,0.8,0.45)</volume>
       </shadowData>

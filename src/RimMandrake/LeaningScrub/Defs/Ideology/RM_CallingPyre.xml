@@ -21,8 +21,7 @@
   the behaviour from BurnCircle (Ritual_Behaviors.xml), the outcome tiers from
   CelebratedDate (Ritual_Outcomes.xml).
 
-  Icons: vanilla Ideology's own BurnCircle ritual icon, interim; the calling-pyre
-  art is a sheet round in the sprint (kickoff §1.3 "Art set").
+  The calling-pyre issue, ritual and ritual pattern share the same icon.
   Mood numbers PROVISIONAL (owner ruling 2026-10-03).
   ============================================================================
 -->
@@ -36,7 +35,7 @@
   <IssueDef>
     <defName>RM_CallingPyre</defName>
     <label>calling-pyre</label>
-    <iconPath>UI/Icons/Rituals/BurnCircle</iconPath>
+    <iconPath>UI/Icons/Rituals/RM_CallingPyre</iconPath>
   </IssueDef>
 
   <PreceptDef Name="RM_CallingPyreBeliefBase" Abstract="True">
@@ -118,7 +117,7 @@
     <impact>Medium</impact>
     <preceptClass>Precept_Ritual</preceptClass>
     <ritualPatternBase>RM_CallingPyre</ritualPatternBase>
-    <iconPath>UI/Icons/Rituals/BurnCircle</iconPath>
+    <iconPath>UI/Icons/Rituals/RM_CallingPyre</iconPath>
     <visible>true</visible>
     <countsTowardsPreceptLimit>false</countsTowardsPreceptLimit>
     <selectionWeight>1.0</selectionWeight>
@@ -132,7 +131,7 @@
     <defName>RM_CallingPyre</defName>
     <shortDescOverride>calling-pyre</shortDescOverride>
     <descOverride>Participants gather at a ritual spot and set the colony's own fields alight around it. Every fire-stamping giant on the map comes for the blaze, and a herd walks in from the edge of the map; the worse the rite goes, the more of them come raging at everyone in their path.</descOverride>
-    <iconPathOverride>UI/Icons/Rituals/BurnCircle</iconPathOverride>
+    <iconPathOverride>UI/Icons/Rituals/RM_CallingPyre</iconPathOverride>
     <canStartAnytime>true</canStartAnytime>
     <alwaysStartAnytime>true</alwaysStartAnytime>
     <ritualObligationTargetFilter>AnyRitualSpot</ritualObligationTargetFilter>

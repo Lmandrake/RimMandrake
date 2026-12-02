@@ -28,9 +28,8 @@
   vaporator" (an ordinary English coinage) and flagged on the item for the
   naming tier question, not decided here.
 
-  ART: the vaporator has its own texture, Things/Building/Misc/RM_WindVaporator/RM_WindVaporator (256 px,
-  installed 2026-11-12, judged KEEP, whittle/biome_ship_contributions_1/evidence/art2/verdict_r1.md). The water still borrows vanilla beer bottles.
-  The wreck has its own art (RM_WindVaporatorWreck).
+  Art: the working vaporator, wreck and fog water each use their own texture.
+  The working vaporator occupies one cell and its mast extends north.
 
   PROVISIONAL (owner ruling 2026-10-03): 120 W, 4 fog water a day, research
   cost 600, all build costs, item value/mass/nutrition.
@@ -67,9 +66,8 @@
     <!-- PROVISIONAL: value, mass and nutrition are placeholder figures (copied from RM_DistilledWater). -->
     <socialPropernessMatters>true</socialPropernessMatters>
     <graphicData>
-      <texPath>Things/Item/Drug/Beer</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(170,200,220)</color>
+      <texPath>Things/Item/RM_FogWater/RM_FogWater</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
       <MaxHitPoints>60</MaxHitPoints>
@@ -98,6 +96,8 @@
     <graphicData>
       <texPath>Things/Building/Misc/RM_WindVaporator/RM_WindVaporator</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,2)</drawSize>
+      <drawOffset>(0,0,0.5)</drawOffset>
       <shadowData>
         <volume>(0.58, 0.35, 0.25)</volume>
         <offset>(0,0,-0.1)</offset>

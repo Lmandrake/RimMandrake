@@ -16,10 +16,8 @@
     ART (CONTAGION_GROWN_LIMBS_ART_1): Pillar Arm uses RM_PillarArmA, Lash
     uses RM_LashA/RM_LashC (artpipe _artsrc, east/north/south; west mirrors
     east). Variants PillarArmB (south is a grey blank) and LashB (coil) are
-    unused. Eyeburst and Caudal Spring still reuse Anomaly placeholders. The
-    rotationOffset/flip values were zeroed because the vanilla whip art they
-    were tuned for is oriented differently: UNVERIFIED in game, needs a live
-    look with the owner present.
+    unused. Pillar Arm and Lash use their own per-facing orientation. Their
+    in-game fit still needs a look with the owner present.
   -->
 
   <HediffDef ParentName="AddedMutationBase">
@@ -202,9 +200,7 @@
     Bellows (Lung). Same shape as the limbs above. Stage fields verified
     against decompiled HediffStage (restFallFactor, totalBleedFactor,
     hungerRateFactorOffset, painOffset). Abilities: RM_GrownLimbAbilities.xml.
-    ART: Eyeburst reuses vanilla's bionic-eye wound texture, Caudal Spring
-    reuses Anomaly's TentacleLimb, Bellows has NO render node (internal
-    organ); bespoke art is owed to CONTAGION_GROWN_LIMBS_ART_1.
+    Art: Caudal Spring and Bellows use directional textures. Eyeburst uses the bionic-eye wound texture.
   -->
 
   <HediffDef ParentName="AddedMutationBase">
@@ -272,7 +268,7 @@
     <renderNodeProperties>
       <li Class="PawnRenderNodeProperties_Spastic">
         <texPaths>
-          <li>Things/Pawn/Humanlike/BodyAttachments/TentacleLimb/TentacleLimbA</li>
+          <li>Things/Pawn/Humanlike/BodyAttachments/RM_CaudalSpring/RM_CaudalSpringA</li>
         </texPaths>
         <parentTagDef>Body</parentTagDef>
         <overrideMeshSize>1</overrideMeshSize>
@@ -281,6 +277,7 @@
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
         <useSkinShader>true</useSkinShader>
         <useRottenColor>true</useRottenColor>
+        <rotateFacing>false</rotateFacing>
         <rotationRange>-15~15</rotationRange>
         <durationTicksRange>40~90</durationTicksRange>
         <nextSpasmTicksRange>120~300</nextSpasmTicksRange>
@@ -294,14 +291,13 @@
             <offset>(0, 0, -0.35)</offset>
           </dataNorth>
           <dataEast>
-            <rotationOffset>270</rotationOffset>
+            <flip>true</flip>
             <offset>(-0.2, 0, -0.35)</offset>
           </dataEast>
           <dataSouth>
             <offset>(0, 0, -0.35)</offset>
           </dataSouth>
           <dataWest>
-            <rotationOffset>90</rotationOffset>
             <offset>(0.2, 0, -0.35)</offset>
           </dataWest>
         </drawData>
@@ -341,6 +337,35 @@
         </statOffsets>
       </li>
     </stages>
+    <renderNodeProperties>
+      <li Class="PawnRenderNodeProperties_Spastic">
+        <texPaths>
+          <li>Things/Pawn/Humanlike/BodyAttachments/RM_Bellows/RM_Bellows</li>
+        </texPaths>
+        <parentTagDef>Body</parentTagDef>
+        <overrideMeshSize>1</overrideMeshSize>
+        <drawSize>0.9</drawSize>
+        <rotateFacing>false</rotateFacing>
+        <scaleRange>0.9~1.1</scaleRange>
+        <drawData>
+          <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>10</layer>
+            <offset>(0.28,0,-0.08)</offset>
+          </defaultData>
+          <dataNorth>
+            <offset>(-0.28,0,0.1)</offset>
+          </dataNorth>
+          <dataEast>
+            <offset>(0.28,0,0)</offset>
+          </dataEast>
+          <dataWest>
+            <flip>true</flip>
+            <offset>(-0.28,0,0)</offset>
+          </dataWest>
+        </drawData>
+      </li>
+    </renderNodeProperties>
     <addedPartProps>
       <solid>true</solid>
       <partEfficiency>1.4</partEfficiency>

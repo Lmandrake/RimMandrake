@@ -21,7 +21,7 @@
     <description>The rusted carcass of a filter works someone built here long ago to wring something drinkable out of the Cauldron: split filter housings caked in green crust, a seized pump, cartridge racks eaten through. Nothing on it will run again, but a careful colonist could work out how it was meant to.</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Wrecked</texPath>
+      <texPath>Things/Building/RM_CorrodedFilterRig/RM_CorrodedFilterRig</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2.6,2.6)</drawSize>
       <shadowData>

@@ -1,0 +1,383 @@
+{
+  "subject": "KIT_ART_INSTALL_FISHED_FROM_THE_WORKERS",
+  "judge_model": "gpt-6.2-sol",
+  "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb821c1574704236d1c359ebe4d465d",
+  "procedure": "One offline review of all fitted views at native size, 128 px per cell beside a vanilla human, and 32 px per cell. One repair check for Corroded Filter Rig only. Calling Pyre is an interface icon shown at 128 and 32 px.",
+  "base": "7674ba15a627eb18cea877000a082480dff68cce",
+  "scope": "Conductor art-only ruling. No game, deploy, build, or stage change. The attachment anchors, occlusion and Bellows pulse were not measured in game.",
+  "source_verdicts": "infrastructure/state/delegated/2026-11-03/kit_art_veto.json",
+  "north_source": {
+    "raw_sha256": "b2635b424a6d80ba6a60be29253a225acfa203f0cdfbb3136eff53272392c5c5",
+    "from_east_sha256": "73ac4bcf8e2d1e41f82a804ea213db63d4c568fd220125effba5ebadcd61bbfd",
+    "method": "ImageGen rear view edited from the east master"
+  },
+  "lines": {
+    "RM_CorrodedFilterRig": {
+      "def": "src/RimMandrake/Cauldron/Defs/ThingDefs_Buildings/RM_CauldronRuins.xml",
+      "before": {
+        "result": "FAIL",
+        "detail": "def names 'Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Wrecked', expected Things/Building/RM_CorrodedFilterRig/RM_CorrodedFilterRig; RM_CorrodedFilterRig.png absent"
+      },
+      "after": {
+        "result": "PASS",
+        "detail": "Def resolves every commissioned local PNG at its intended dimensions."
+      },
+      "pictures": [
+        {
+          "facing": "south",
+          "source_sha256": "8ed2337f1c445aabbfe0d38874d28b89a39ecb73d2b7bfcfd2944a9a53d1a9cc",
+          "fitted_sha256": "c7090cc56dfc131ae4e47f301da308870b11dc6a4669da217dbc725d384700f8",
+          "canvas": [
+            512,
+            512
+          ],
+          "verdict": "KEEP",
+          "notes": "D3 passes. The revised alpha bounds leave 0.106 cells of clearance on each side and at least 0.152 cells vertically inside the centered 2 × 2 footprint. The stand still reads as grounded. At 32 px/cell, the open lid, tank body, and stand remain distinct.",
+          "installed": "src/RimMandrake/Cauldron/Textures/Things/Building/RM_CorrodedFilterRig/RM_CorrodedFilterRig.png",
+          "art_install_event": "7725b5c9afee4cfcb61c"
+        }
+      ]
+    },
+    "RUT_OomoGrudgingShrine": {
+      "def": "src/RimUtinni/UtinniPatches/Defs/ThingDefs_Buildings/RUT_OomoGrudgingShrine.xml",
+      "before": {
+        "result": "FAIL",
+        "detail": "def names 'Things/Building/Misc/AnimusStone', expected Things/Building/RUT_OomoGrudgingShrine; RUT_OomoGrudgingShrine.png absent; old picture tint remains"
+      },
+      "after": {
+        "result": "PASS",
+        "detail": "Def resolves every commissioned local PNG at its intended dimensions."
+      },
+      "pictures": [
+        {
+          "facing": "south",
+          "source_sha256": "b66449b66a43d640245145fcd07c3964e11de4dba16597e7d8ea1931443f51d2",
+          "fitted_sha256": "3ef2a274283876ab5c943e8620f1467c6f5035dab7d36cc2d91202822ea6941f",
+          "canvas": [
+            256,
+            256
+          ],
+          "verdict": "KEEP",
+          "notes": "The hooded figure, bright stone droplet and recessed dish read as separate forms. The low plinth fits the one-cell guide, and the idol above the stepped base still reads at 32 px/cell.",
+          "installed": "src/RimUtinni/UtinniPatches/Textures/Things/Building/RUT_OomoGrudgingShrine.png",
+          "art_install_event": "cc43cd22632e457a9f96"
+        }
+      ]
+    },
+    "RM_WindVaporator": {
+      "def": "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Buildings/RM_WindVaporator.xml",
+      "before": {
+        "result": "FAIL",
+        "detail": "RM_WindVaporator.png is (256, 256), expected (256, 512); drawSize '', expected (1.0, 2.0); drawOffset '', expected (0.0, 0.0, 0.5)"
+      },
+      "after": {
+        "result": "PASS",
+        "detail": "Def resolves every commissioned local PNG at its intended dimensions."
+      },
+      "pictures": [
+        {
+          "facing": "south",
+          "source_sha256": "c676d0b4c7005d695841ea9fad0b0d546cdca522ec44bb3c057ae7602135641c",
+          "fitted_sha256": "0a96a46e7c40c30d871396de797284a8eda8ec6cc49867a9ab4e023b52a2544b",
+          "canvas": [
+            256,
+            512
+          ],
+          "verdict": "KEEP",
+          "notes": "The cistern and pump sit inside the one-cell base. The mast rises north as specified in the design, and the mast, crossbars and squat cistern still define the fog-comb at 32 px/cell. The fine tines are clearest at 128 px/cell.",
+          "installed": "src/RimMandrake/LeaningScrub/Textures/Things/Building/Misc/RM_WindVaporator/RM_WindVaporator.png",
+          "art_install_event": "868edfc55abd46048265"
+        }
+      ]
+    },
+    "RM_FogWater": {
+      "def": "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Buildings/RM_WindVaporator.xml",
+      "before": {
+        "result": "FAIL",
+        "detail": "def names 'Things/Item/Drug/Beer', expected Things/Item/RM_FogWater/RM_FogWater; RM_FogWater.png absent; single-file art requires Graphic_Single; old picture tint remains"
+      },
+      "after": {
+        "result": "PASS",
+        "detail": "Def resolves every commissioned local PNG at its intended dimensions."
+      },
+      "pictures": [
+        {
+          "facing": "south",
+          "source_sha256": "41427b3f811d7aac977ba31716b6b5e2dd182a0f913b0c5861eaf8b355f39898",
+          "fitted_sha256": "a29a2c68d2bc272a2f8d7507ccb9cb116139b6dd001e2631d79c7d7ad99596d1",
+          "canvas": [
+            256,
+            256
+          ],
+          "verdict": "KEEP",
+          "notes": "The cork, metal collar and condensate read at shipping size. At 32 px/cell, the shoulder and loop handle give the jug a distinct silhouette inside the one-cell guide.",
+          "installed": "src/RimMandrake/LeaningScrub/Textures/Things/Item/RM_FogWater/RM_FogWater.png",
+          "art_install_event": "1a2586e6d4e740688f9e"
+        }
+      ]
+    },
+    "RM_Ritual_CallingPyre": {
+      "def": "src/RimMandrake/LeaningScrub/Defs/Ideology/RM_CallingPyre.xml",
+      "before": {
+        "result": "FAIL",
+        "detail": "def names 'UI/Icons/Rituals/BurnCircle', expected UI/Icons/Rituals/RM_CallingPyre; RM_CallingPyre.png absent; issue icon still points elsewhere; pattern icon still points elsewhere"
+      },
+      "after": {
+        "result": "PASS",
+        "detail": "Def resolves every commissioned local PNG at its intended dimensions."
+      },
+      "pictures": [
+        {
+          "facing": "icon",
+          "source_sha256": "4bdca9cac3dfbe79bd70bc69528c4a09edfc444728e93cece0f32be4136fe147",
+          "fitted_sha256": "59b93684df98b8d7d6111e8d4f1e95af764a0e1764089fe5b98bfd11f272c276",
+          "canvas": [
+            256,
+            256
+          ],
+          "verdict": "KEEP",
+          "notes": "The white flame and surrounding leaning stakes form a clear glyph at 128 px UI. At 32 px UI, the central flame and broken ring remain distinct.",
+          "installed": "src/RimMandrake/LeaningScrub/Textures/UI/Icons/Rituals/RM_CallingPyre.png",
+          "art_install_event": "0d997bdeb31646aba886"
+        }
+      ]
+    },
+    "RM_SmotherBlanket": {
+      "def": "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Items/RM_SmotherCraft.xml",
+      "before": {
+        "result": "FAIL",
+        "detail": "def names 'Things/Item/Resource/Cloth', expected Things/Item/RM_SmotherBlanket/RM_SmotherBlanket; RM_SmotherBlanket.png absent; single-file art requires Graphic_Single; old picture tint remains"
+      },
+      "after": {
+        "result": "PASS",
+        "detail": "Def resolves every commissioned local PNG at its intended dimensions."
+      },
+      "pictures": [
+        {
+          "facing": "south",
+          "source_sha256": "8ac2ce7aaf4c6b7be354ec3f78eadc31432869259f79ba6587383af471b38c14",
+          "fitted_sha256": "df96166581e5b7f5adc04915d00f8847cd92229e430fa9e24b91f55e7698ff0a",
+          "canvas": [
+            256,
+            256
+          ],
+          "verdict": "KEEP",
+          "notes": "The folded layers, dark felt and coarse edge stitches are visible at shipping size. The fold and pale stitched edge still separate the blanket from the ground at 32 px/cell.",
+          "installed": "src/RimMandrake/LeaningScrub/Textures/Things/Item/RM_SmotherBlanket/RM_SmotherBlanket.png",
+          "art_install_event": "8816bdca22d94812b350"
+        }
+      ]
+    },
+    "RM_CaudalSpring": {
+      "def": "src/RimMandrake/Contagion/Defs/HediffDefs/RM_GrownLimbHediffs.xml",
+      "before": {
+        "result": "FAIL",
+        "detail": "def names 'Things/Pawn/Humanlike/BodyAttachments/TentacleLimb/TentacleLimbA', expected Things/Pawn/Humanlike/BodyAttachments/RM_CaudalSpring/RM_CaudalSpringA; RM_CaudalSpringA_east.png absent; RM_CaudalSpringA_south.png absent; RM_CaudalSpringA_north.png absent; intrinsically oriented sprites would rotate again"
+      },
+      "after": {
+        "result": "PASS",
+        "detail": "Def resolves every commissioned local PNG at its intended dimensions."
+      },
+      "pictures": [
+        {
+          "facing": "east",
+          "source_sha256": "73ac4bcf8e2d1e41f82a804ea213db63d4c568fd220125effba5ebadcd61bbfd",
+          "fitted_sha256": "1b245ab4010bea719755b0b7d42c6a7e668bdf0e551ad214818b36687c563478",
+          "canvas": [
+            256,
+            256
+          ],
+          "verdict": "KEEP",
+          "notes": "The side view shows a flared root, three compressed bends and a flat end pad. The coil silhouette stays legible under the proposed tint at 32 px/cell. Runtime pawn fit is unmeasured.",
+          "installed": "src/RimMandrake/Contagion/Textures/Things/Pawn/Humanlike/BodyAttachments/RM_CaudalSpring/RM_CaudalSpringA_east.png",
+          "art_install_event": "08cb4bd6cc464f2fba91"
+        },
+        {
+          "facing": "north",
+          "source_sha256": "b2635b424a6d80ba6a60be29253a225acfa203f0cdfbb3136eff53272392c5c5",
+          "fitted_sha256": "7c794c988846858cadddaa768f679a79c79925dd0b56ab480655b3eff673f391",
+          "canvas": [
+            256,
+            256
+          ],
+          "verdict": "KEEP",
+          "notes": "The rear view shows overlapping segment ridges above a broad end pad. The foreshortened form agrees with the side view's thickness and tinted palette, and it remains a distinct ribbed shape at play zoom. Runtime pawn fit is unmeasured.",
+          "installed": "src/RimMandrake/Contagion/Textures/Things/Pawn/Humanlike/BodyAttachments/RM_CaudalSpring/RM_CaudalSpringA_north.png",
+          "art_install_event": "7203e52a233140598461"
+        },
+        {
+          "facing": "south",
+          "source_sha256": "61616ecf2b04c2ee10ee6dc191db02daa5013d044b1c68fe703d93c5a044361f",
+          "fitted_sha256": "61f9fbec1024a443c1617c43524325ea48ee48515c71fc2c981ab23e90b3d4cd",
+          "canvas": [
+            256,
+            256
+          ],
+          "verdict": "KEEP",
+          "notes": "The flared root shows above the stacked segments, with the oval pad closing the silhouette below. The size and tint agree with the other facings. Runtime pawn fit is unmeasured.",
+          "installed": "src/RimMandrake/Contagion/Textures/Things/Pawn/Humanlike/BodyAttachments/RM_CaudalSpring/RM_CaudalSpringA_south.png",
+          "art_install_event": "729bf85455244178838e"
+        }
+      ]
+    },
+    "RM_Bellows": {
+      "def": "src/RimMandrake/Contagion/Defs/HediffDefs/RM_GrownLimbHediffs.xml",
+      "before": {
+        "result": "FAIL",
+        "detail": "def names None, expected Things/Pawn/Humanlike/BodyAttachments/RM_Bellows/RM_Bellows; RM_Bellows_east.png absent; RM_Bellows_south.png absent; RM_Bellows_north.png absent; missing Spastic render node"
+      },
+      "after": {
+        "result": "PASS",
+        "detail": "Def resolves every commissioned local PNG at its intended dimensions."
+      },
+      "pictures": [
+        {
+          "facing": "east",
+          "source_sha256": "30f3fa6a48c7dcc987c237f026212ae54bb0c820c825c0f760191a51a326917b",
+          "fitted_sha256": "3405bc9c23608161e3121553e208d11a4801b727aac8902c40f30250da46fc21",
+          "canvas": [
+            256,
+            256
+          ],
+          "verdict": "KEEP",
+          "notes": "The narrow lateral root and broad bladder make a clear side profile at 32 px/cell. The glossy membrane, veins and red interior read at shipping size. Runtime flank fit and breathing pulse are unmeasured.",
+          "installed": "src/RimMandrake/Contagion/Textures/Things/Pawn/Humanlike/BodyAttachments/RM_Bellows/RM_Bellows_east.png",
+          "art_install_event": "1d93637317444fa595d9"
+        },
+        {
+          "facing": "north",
+          "source_sha256": "a5eb7906f40d91f89048e86bafa6593de43611be2545983d3a524247f7c4bb2d",
+          "fitted_sha256": "6b1754ea91dcfcb2cedaabe321b7410da5edff01b41e8b414789d824d91a64d5",
+          "canvas": [
+            256,
+            256
+          ],
+          "verdict": "KEEP",
+          "notes": "The broad rear-facing bladder retains the side view's scale and pink-red palette. The gathered tissue at the lower edge gives the round silhouette a directional cue. Runtime flank fit and breathing pulse are unmeasured.",
+          "installed": "src/RimMandrake/Contagion/Textures/Things/Pawn/Humanlike/BodyAttachments/RM_Bellows/RM_Bellows_north.png",
+          "art_install_event": "48a5a9ed29944a498d2d"
+        },
+        {
+          "facing": "south",
+          "source_sha256": "5e529abf08a44b61b1e01fb7960dd1c1594ca0f4fea20a2fd3f0a28e5da18151",
+          "fitted_sha256": "41e76faa9d8c9422d36574ae7f3d74c8f6a3f5b58bcfb06ce8d6b346de11707b",
+          "canvas": [
+            256,
+            256
+          ],
+          "verdict": "KEEP",
+          "notes": "The gathered tissue sits above the rounded sac, and the highlight and darker red core keep the bladder readable at play zoom. Its overall scale agrees with the other facings. Runtime flank fit and breathing pulse are unmeasured.",
+          "installed": "src/RimMandrake/Contagion/Textures/Things/Pawn/Humanlike/BodyAttachments/RM_Bellows/RM_Bellows_south.png",
+          "art_install_event": "99b0732a6f9440a5aa05"
+        }
+      ]
+    },
+    "RM_Eyeburst": {
+      "def": "src/RimMandrake/Contagion/Defs/HediffDefs/RM_GrownLimbHediffs.xml",
+      "before": {
+        "result": "FAIL",
+        "detail": "def names 'Things/Pawn/Wounds/BionicEye', expected Things/Pawn/Humanlike/BodyAttachments/RM_Eyeburst/RM_Eyeburst; RM_Eyeburst_east.png absent; RM_Eyeburst_south.png absent; RM_Eyeburst_north.png absent"
+      },
+      "after": {
+        "result": "FAIL",
+        "detail": "def names 'Things/Pawn/Wounds/BionicEye', expected Things/Pawn/Humanlike/BodyAttachments/RM_Eyeburst/RM_Eyeburst; RM_Eyeburst_east.png absent; RM_Eyeburst_south.png absent; RM_Eyeburst_north.png absent"
+      },
+      "pictures": [
+        {
+          "facing": "east",
+          "source_sha256": "aca4651a02ed2ce16ba8b07c26c250fcfad8d6c388230e79246446aeb40b7cc0",
+          "fitted_sha256": "6b3649b4ded0a9d8153931cf2c3a2262afe709d0b5763959054d6122bed09e46",
+          "canvas": [
+            128,
+            128
+          ],
+          "verdict": "UNSURE",
+          "notes": "The projecting eye and smaller offset irises read as a side-facing cluster. At 32 px/cell it has a compact, distinct silhouette. F1's spawned-pawn screenshot was not given. Runtime fit at the vanilla eye anchor and animated face interaction are unmeasured."
+        },
+        {
+          "facing": "north",
+          "source_sha256": "60cc8ab30fff78b07982412db72a063e92a0104ec0c9b09ce56bfb0d87f09dad",
+          "fitted_sha256": "3d74534fb8c2aebb9741fd56aea8eef68aab59ca77c7b2cf51b3df54d1a7525f",
+          "canvas": [
+            128,
+            128
+          ],
+          "verdict": "UNSURE",
+          "notes": "The rear texture shows closed tissue lobes with no visible irises. The manifest reports that the existing eye worker hides the north facing. F1's spawned-pawn screenshot was not given. Runtime visibility, fit and animated face interaction are unmeasured."
+        },
+        {
+          "facing": "south",
+          "source_sha256": "36036bd24694c78d0f8d6d6aa6a9ec114632c820a25c654caed63e1c23dc08c5",
+          "fitted_sha256": "7c9dea2e8556933856704c77ca0fb92eb1fa0b215901412fbfb0ac56d015871e",
+          "canvas": [
+            128,
+            128
+          ],
+          "verdict": "UNSURE",
+          "notes": "Forward-facing irises of different sizes read clearly at shipping size, and the cluster remains distinct at 32 px/cell. F1's spawned-pawn screenshot was not given. Runtime fit at the vanilla eye anchor and animated face interaction are unmeasured."
+        }
+      ],
+      "pending": "The judge could see the three textures but could not clear F1 without a spawned-pawn face capture. The art-only ruling prohibits live runs."
+    },
+    "RM_ContagionMulch": {
+      "def": "src/RimMandrake/Contagion/Defs/ThingDefs/RM_ContagionMulch.xml",
+      "before": {
+        "result": "FAIL",
+        "detail": "def names 'Things/Item/Resource/Kibble', expected Things/Item/RM_ContagionMulch/RM_ContagionMulch; RM_ContagionMulch.png absent; old picture tint remains"
+      },
+      "after": {
+        "result": "PASS",
+        "detail": "Def resolves every commissioned local PNG at its intended dimensions."
+      },
+      "pictures": [
+        {
+          "facing": "south",
+          "source_sha256": "ee51d9488de4d02cc04a960a1d8120177350a0545cd773d92b505a2340acaa52",
+          "fitted_sha256": "dbe9c68bb0a4e65d833147cc1a692e6a49e413e84e55eae4669bb92a5225f259",
+          "canvas": [
+            256,
+            256
+          ],
+          "verdict": "KEEP",
+          "notes": "Wet dark-red clots and pale fibers form a low heap at shipping size. At 32 px/cell, its peaked silhouette and dark value keep it distinct from the ground within the one-cell guide.",
+          "installed": "src/RimMandrake/Contagion/Textures/Things/Item/RM_ContagionMulch/RM_ContagionMulch.png",
+          "art_install_event": "3a9b373337054c159892"
+        }
+      ]
+    }
+  },
+  "repair": {
+    "RM_CorrodedFilterRig": {
+      "before": {
+        "subject": "RM_CorrodedFilterRig",
+        "facing": "south",
+        "verdict": "REDO",
+        "notes": "At 128 px/cell, the broken pipe ends nearly span the two-cell width and the lid-to-feet span is nearly as tall. The visible footprint box does not show the crop by itself: the outermost pipe ends sit only a few pixels inside the two-cell guide in the supplied panel, so the apparent fit depends on the preview's scale. At the proposed 2.6-cell draw size, the fitted silhouette uses too much of the canvas to stay within the centered 2 × 2 footprint. The lid, vessel and stand remain distinct at play zoom.",
+        "violated": "D3",
+        "quote": "The silhouette sits inside the def's footprint.",
+        "would_pass": "At the proposed draw size and zero offset, the lid, pipe ends and stand all fit inside the centered 2 × 2 footprint on a true-scale preview.",
+        "smallest_fix": {
+          "what": "Reduce the silhouette uniformly within the existing 512 × 512 canvas and center it on the footprint.",
+          "attainable": "yes",
+          "cost": "refit"
+        },
+        "criterion_verdict": "sound"
+      },
+      "after": {
+        "subject": "RM_CorrodedFilterRig",
+        "facing": "south",
+        "verdict": "KEEP",
+        "notes": "D3 passes. The revised alpha bounds leave 0.106 cells of clearance on each side and at least 0.152 cells vertically inside the centered 2 × 2 footprint. The stand still reads as grounded. At 32 px/cell, the open lid, tank body, and stand remain distinct."
+      },
+      "measurement": [
+        "rig_before.png alpha > 0 bbox (62, 72, 450, 439) cell extent about center [-0.985, -0.934, 0.985, 0.929]",
+        "rig_before.png alpha > 15 bbox (62, 72, 450, 439) cell extent about center [-0.985, -0.934, 0.985, 0.929]",
+        "rig_before.png alpha > 127 bbox (63, 73, 449, 438) cell extent about center [-0.98, -0.929, 0.98, 0.924]",
+        "candidates/RM_CorrodedFilterRig_south.png alpha > 0 bbox (80, 89, 432, 422) cell extent about center [-0.894, -0.848, 0.894, 0.843]",
+        "candidates/RM_CorrodedFilterRig_south.png alpha > 15 bbox (80, 89, 432, 422) cell extent about center [-0.894, -0.848, 0.894, 0.843]",
+        "candidates/RM_CorrodedFilterRig_south.png alpha > 127 bbox (80, 90, 432, 421) cell extent about center [-0.894, -0.843, 0.894, 0.838]"
+      ]
+    }
+  },
+  "def_scope_check": "PASS: all affected XML defs retain their non-visual fields."
+}

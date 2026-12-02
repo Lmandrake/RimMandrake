@@ -50,9 +50,8 @@
     <label>smother-blanket</label>
     <description>A heavy cloth of fuzz fiber and sweetline felt, woven so tight no light passes. Thrown over a venomvine stand it starves the plant of light for seasons, until what is left is dead wood. A trade good all across the plain.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Cloth</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(70,72,64)</color>
+      <texPath>Things/Item/RM_SmotherBlanket/RM_SmotherBlanket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
       <MarketValue>90</MarketValue>
