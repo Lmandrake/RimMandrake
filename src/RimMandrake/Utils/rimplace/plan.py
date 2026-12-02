@@ -137,7 +137,7 @@ _SECONDARY_ROLES = {"STOOL", "CRATE", "BARREL", "SHELF_SMALL", "END_TABLE",
                     "DRESSER", "PLANT_POT", "WALL_LIGHT", "GAME", "DECOR",
                     "SIGN", "BANNER", "INSTRUMENT", "TROUGH", "ANIMAL_BED",
                     "CHAIR", "DECOR_BIG", "TUB", "BASIN", "SINK", "SCRAP",
-                    "JUNK_PILE", "WRECK", "DECAL", "BANNER"}
+                    "JUNK_PILE", "WRECK", "DECAL"}
 
 
 def lint(plan: BuildPlan, verified_defs: set[str] | None = None) -> list[Finding]:
@@ -645,24 +645,6 @@ def compile_calls(plan: BuildPlan, faction: str | None = None,
             "to any bridge call - no live tool walks a line to the map edge. "
             "RUN only executes on the mapgen-time GenStep path.")
 
-    # E3 PAWN: only state=alive compiles live, via jawa/spawn_pawn - a corpse
-    # (dead/dessicated/skeleton) needs CompRottable surgery no jawa/* tool
-    # exposes yet, so those stay mapgen-only (GenStep_RimplacePlan.ExecutePawn).
-    if plan.pawns:
-        dead = [p for p in plan.pawns if p.state != "alive"]
-        for p in plan.pawns:
-            if p.state != "alive":
-                continue
-            calls.append({"tool": "jawa/spawn_pawn",
-                          "params": {"kindDef": p.kindDef, "x": p.x, "z": p.z,
-                                     "faction": "none" if p.faction == "wild" else p.faction,
-                                     "count": 1}})
-        if dead:
-            plan.notes.append(
-                f"⚠️ live path: {len(dead)} PAWN directive(s) with a corpse "
-                "state were NOT compiled to any bridge call - no live tool "
-                "makes a Corpse. Those only execute on the mapgen-time GenStep path.")
-
     # foundation first (gravship Substructure - the 1.6 third grid), then floors:
     # a floor laid on missing substructure is refused by the engine, so the
     # foundation must exist before the terrain pass runs.
@@ -748,6 +730,27 @@ def compile_calls(plan: BuildPlan, faction: str | None = None,
             calls.append({"tool": "jawa/set_terrain_layer",
                           "params": {"layer": "color", "rect": f"{x},{z},{w},{h}",
                                      "def": color}})
+
+    # E3 PAWN last before map_commit (matching compile_flat's section order) so
+    # a spawned pawn lands on the finished foundation/floor and cannot be wiped
+    # or buried by walls/furniture built after it. Only state=alive compiles
+    # live, via jawa/spawn_pawn - a corpse (dead/dessicated/skeleton) needs
+    # CompRottable surgery no jawa/* tool exposes yet, so those stay mapgen-only
+    # (GenStep_RimplacePlan.ExecutePawn).
+    if plan.pawns:
+        dead = [p for p in plan.pawns if p.state != "alive"]
+        for p in plan.pawns:
+            if p.state != "alive":
+                continue
+            calls.append({"tool": "jawa/spawn_pawn",
+                          "params": {"kindDef": p.kindDef, "x": p.x, "z": p.z,
+                                     "faction": "none" if p.faction == "wild" else p.faction,
+                                     "count": 1}})
+        if dead:
+            plan.notes.append(
+                f"⚠️ live path: {len(dead)} PAWN directive(s) with a corpse "
+                "state were NOT compiled to any bridge call - no live tool "
+                "makes a Corpse. Those only execute on the mapgen-time GenStep path.")
 
     calls.append({"tool": "jawa/map_commit",
                   "params": {"regions": True, "pathing": True,

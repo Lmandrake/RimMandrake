@@ -813,6 +813,35 @@ def t_e6_aisle_blocked_fires():
     assert f, "a bed sealed off by its own neighbours was not caught"
 
 
+@case("E3: compile_calls emits jawa/spawn_pawn AFTER terrain, build_batch and roof, and before map_commit")
+def t_e3_compile_calls_pawn_last():
+    """compile_flat's own ordering invariant: CLEAR -> foundation -> terrain ->
+    things -> roof -> paint -> floor_color -> PAWN last so a spawned pawn cannot
+    be wiped or buried by walls/terrain built after it, ending with map_commit."""
+    from .core import BuildPlan
+    p = BuildPlan({"footprint": [0, 0, 8, 8]})
+    p.add_clear(0, 0, 8, 8, "soft")
+    p.set_foundation(1, 1, "Substructure")
+    p.set_terrain(2, 2, "PavedTile")
+    p.add_thing("Wall", 1, 1, 0, "BlocksSandstone", "WALL")
+    p.things[-1].paint = "PaintWhite"
+    p.set_roof(2, 2, "RoofConstructed")
+    p.set_floor_color(2, 2, "PaintWhite")
+    p.add_pawn("Jawa", 3, 3, "wild", "alive")
+
+    calls = compile_calls(p, dry_run=False)
+    tools = [c["tool"] for c in calls]
+    assert tools[-1] == "jawa/map_commit", tools
+    pawn_idx = tools.index("jawa/spawn_pawn")
+    for earlier in ("jawa/destroy_batch", "jawa/set_terrain_batch",
+                    "jawa/build_batch", "jawa/set_roof_batch",
+                    "jawa/paint_building", "jawa/set_terrain_layer"):
+        last_earlier = len(tools) - 1 - tools[::-1].index(earlier)
+        assert pawn_idx > last_earlier, (
+            f"jawa/spawn_pawn at index {pawn_idx} ran before {earlier} at {last_earlier}: {tools}"
+        )
+
+
 def run_selftest() -> int:
     ok = fail = 0
     for name, fn in CASES:
