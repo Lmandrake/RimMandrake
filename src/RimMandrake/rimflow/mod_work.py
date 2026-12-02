@@ -7,8 +7,8 @@ selftest_list_dispatch.py. Why: measured 2026-11-24, the Codex lane built two Hu
 because HugeThings has no version folder and the page counted its tickets as work that is not mod work. CLAUDE.md
 §Mods keep their own state: the open work of a mod stays with that mod, and the Maturation Pipeline works it.
 
-    of(item, mods, prose=None) -> {"mod": <folder> or None, "why": <words>, "unreadable": <cause> or None,
-                                    "names": <sorted mods whose folder a path of it lies in>}
+    of(item, mods, prose="") -> {"mod": <folder> or None, "why": <words>, "unreadable": <cause> or None}
+    When the answer is based on paths, "names" lists the mod folders those paths name.
 
 The rule, in order:
   1. a home that cannot be read (not a {home: "<kind>:<name>"} record)  -> could not look: the ticket is not launched;
@@ -73,8 +73,11 @@ def place(path_match, modset):
 
 
 def of(item, modset, prose=""):
-    """-> {"mod", "why", "unreadable"} for one ledger item (model.Item or dict). Pure over its inputs.
-    prose: the item's prose text, "" for none, None when it could not be read."""
+    """Read the mod, why and unreadable fields for a ledger item (model.Item or dict).
+
+    A path-based answer also includes names, the sorted mod folders named by its paths.
+    The prose argument is the item's text, "" for no prose, or None when it could not be read.
+    """
     home = _g(item, "home")
     if home is not None:
         h = home.get("home") if isinstance(home, dict) else None
