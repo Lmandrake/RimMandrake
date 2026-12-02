@@ -95,7 +95,7 @@ def boundaries(paths):
 
     root = Path(CRS.ROOT)
     result = {path: [] for path in paths}
-    for page in sorted(root.glob("design/specs/*/boundary.md")):
+    for page in sorted((root / "design/specs").rglob("boundary.md")):
         try:
             files = CRS.code_files(page)
         except CRS.BC.Unreadable:

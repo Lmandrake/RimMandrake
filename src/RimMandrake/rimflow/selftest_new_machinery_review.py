@@ -127,6 +127,9 @@ def t_the_lane_offers_the_review_ticket():
     tests = FLOW + "selftest_new_tool.py"
     assert NR.boundaries([NR.TOOL])[NR.TOOL] == [
         ("design/specs/2026-11-28-new-machinery-review/boundary.md", FLOW + "selftest_new_machinery_review.py")]
+    nested = FLOW + "left_open_continue.py"
+    assert ("design/specs/2026-12-01-slender-pipeline/warm-runs/boundary.md",
+            FLOW + "selftest_left_open_continue.py") in NR.boundaries([nested])[nested], NR.boundaries([nested])
     with patch.object(NR, "boundaries", side_effect=lambda paths: {p: [(page, tests)] for p in paths}):
         LD.execute(cfg, state, rows, launches, facts, now, {"launch": launch})
     assert len(started) == 1 and rows[0]["unit"] == REVIEWER, rows
