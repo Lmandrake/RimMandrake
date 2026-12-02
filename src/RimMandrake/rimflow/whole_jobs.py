@@ -263,6 +263,13 @@ def unit_end(unit):
     return {key: row[key] for key in ("state", "why", "result", "ended_at")}
 
 
+def outside_path(spelling):
+    win = re.fullmatch(r"([A-Za-z]):[/\\](.+)", spelling)
+    if win:
+        return Path(f"/mnt/{win[1].lower()}/{win[2].replace(chr(92), '/')}")
+    return Path(spelling)
+
+
 def outside_paths(job, host):
     """Read the runner's final answer, where it cites paths in backticks or links."""
     clone_file = job / "clone.txt"
@@ -274,13 +281,14 @@ def outside_paths(job, host):
             continue
         for match in re.finditer(r"`([^`\r\n]+)`|\]\(([^)\r\n]+)\)", answer.read_text(errors="replace")):
             spelling = match[1] or match[2]
-            win = re.fullmatch(r"([A-Za-z]):[/\\](.+)", spelling)
-            path = Path(f"/mnt/{win[1].lower()}/{win[2].replace(chr(92), '/')}") if win else Path(spelling)
+            path = outside_path(spelling)
             if not path.is_absolute() or (clone is not None and path.is_relative_to(clone)):
                 continue
             row = dict(path=spelling, host=host)
             canonical = path.resolve()
-            if canonical.is_relative_to(SHOWINGS.resolve()) and canonical.is_file():
+            if not canonical.exists():
+                row.update(host=None, cited_on=host)
+            elif canonical.is_relative_to(SHOWINGS.resolve()) and canonical.is_file():
                 row.update(showing=str(canonical.relative_to(SHOWINGS.resolve())), source=str(canonical))
             paths[spelling] = row
     return list(paths.values())
@@ -349,6 +357,11 @@ def record_end(iid, rec, result, end, now, path=None):
     location = (result or {}).get("result_path") or f"journalctl --user -u {unit}"
     why = (result or {}).get("why") or end.get("why") or raw or "the unit ended without a result"
     artifacts = (result or {}).get("outside_paths") or []
+    for row in artifacts:
+        if row.get("host") is None and row.get("cited_on"):
+            path = outside_path(row["path"])
+            if path.is_absolute() and path.exists():
+                row["host"] = ARCH
     return_showings(artifacts)
     copy_note = (" An outside file could not be copied. See the route receipt."
                  if any(row.get("copy_error") for row in artifacts) else "")

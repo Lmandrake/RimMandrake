@@ -354,11 +354,13 @@ def t_routed_showings_name_the_source_and_return_home():
         source.write_bytes(b"three embers")
         archive = root / "Archmagi" / "showings"
         job = root / "jobs"
+        log = root / "ember.log"
+        log.write_text("local render log")
         packet = dict(item=ITEM, provider="codex", title="Ember", effect=None, brief="",
                       attempt=ITEM + "-ember")
 
         def provider(job_dir):
-            Path(job_dir, "result.json").write_text(f"Pick: `{source}` and data in `/tmp/ember.log`.")
+            Path(job_dir, "result.json").write_text(f"Pick: `{source}` and data in `{log}`.")
             Path(job_dir, "done.json").write_text('{"ok": true}')
             return {"ok": True}
 
@@ -380,6 +382,28 @@ def t_routed_showings_name_the_source_and_return_home():
         assert home.is_file() and home.read_bytes() == source.read_bytes(), artifacts
         assert [row.get("home") for row in artifacts if row["path"] == str(source)] == [
             str(archive / "ember" / "pick.png")]
+
+
+def t_outside_citations_name_a_confirmed_machine():
+    import whole_jobs as WJ
+
+    with tempfile.TemporaryDirectory() as directory:
+        job = Path(directory)
+        local, coordinator, missing = (job / name for name in ("local.md", "closure.txt", "missing.png"))
+        local.write_text("worker output")
+        (job / "result.json").write_text(f"Worker: `{local}`. Closure: `{coordinator}`. Also cited: `{missing}`.")
+        artifacts = WJ.outside_paths(job, WR.STEVE)
+        by_path = {row["path"]: row for row in artifacts}
+        assert by_path[str(local)]["host"] == WR.STEVE
+        assert by_path[str(coordinator)].get("host") is None, by_path[str(coordinator)]
+        assert by_path[str(missing)].get("host") is None, by_path[str(missing)]
+        coordinator.write_text("Archmagi closure evidence")
+        rec = dict(unit="rm-codex-job-citation", host=WR.STEVE)
+        result = dict(outcome="done", result_path=str(job), outside_paths=artifacts)
+        settled = WJ.record_end(ITEM, rec, result, {}, NOW, path=job / "conductor.log")
+        by_path = {row["path"]: row for row in settled["outside_paths"]}
+        assert by_path[str(coordinator)]["host"] == WR.ARCH, by_path[str(coordinator)]
+        assert by_path[str(missing)].get("host") is None and by_path[str(missing)]["cited_on"] == WR.STEVE
 
 
 def t_work_desktop_whole_job_needs_its_own_ready_receipt():
@@ -634,6 +658,7 @@ def main():
                  t_whole_jobs_appear_in_work_in_hand, t_incidental_mod_mentions_do_not_hold_whole_jobs,
                  t_routed_load_wait_survives_until_another_host_has_room, t_routed_load_rise_at_pickup_stays_queued,
                  t_routed_ends_wake_the_conductor_once, t_routed_showings_name_the_source_and_return_home,
+                 t_outside_citations_name_a_confirmed_machine,
                  t_work_desktop_whole_job_needs_its_own_ready_receipt, t_routed_claim_and_owned_files_return_together,
                  t_remote_pickup_rechecks_archmagi_authority, t_unreceived_remote_send_retries_the_same_attempt,
                  t_routed_start_regions_preserve_gates, t_a_satisfied_route_reaches_no_provider,
