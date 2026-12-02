@@ -1,0 +1,2 @@
+A dirty DELETE of a tracked file stops seat_sync for good when origin changes that file (dirty_merges: no merge is defined), but a plain git pull --ff-only re-creates it. In a timer clone with local commits ahead only seat_sync can move it, so the clone stays behind until the file is put back. maturation_dispatch.restore_deleted now does that in the tick's clone.
+item: OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW
