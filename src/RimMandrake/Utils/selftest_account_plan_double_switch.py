@@ -532,6 +532,19 @@ def run_default():
     check("F4c_thin_target_skipped_when_healthy_exists: chooses steven over thin system (no double-switch)",
           not r["double_any"] and len(r["switches"]) == 1 and r["switches"][0]["to"] == "steven", r["switches"])
 
+    # F5a: with burn_h=None, skip a target whose calendar-dated temporary step expires within 1 h above its level
+    # when a non-expiring target (lukas) is available
+    p_f5 = make_plan("TEMP_LINE")
+    p_f5["steps"][AP.find_step(p_f5, "steven")].pop("when", None)
+    r = simulate({
+        "name": "F5a_expiring_temp_line_skipped_when_healthy_exists_no_burn", "plan": p_f5, "live": "steven",
+        "levels": {"steven": 52.0, "system": 40.0, "lukas": 80.0},
+        "resets": {"steven": NOON + 140 * 3600, "system": NOON + 120 * 3600, "lukas": NOON + 150 * 3600},
+        "burn_h": None,
+    })
+    check("F5a_expiring_temp_line_skipped_when_healthy_exists_no_burn: picks lukas directly (no noon bounce)",
+          not r["double_any"] and len(r["switches"]) == 1 and r["switches"][0]["to"] == "lukas", r["switches"])
+
     elapsed = time.monotonic() - t0
     print("\nselftest_account_plan_double_switch: %d FAIL (%.2f s)" % (len(FAILS), elapsed))
     for f in FAILS:
@@ -714,6 +727,15 @@ def run_probes():
            "levels": {"steven": 85.0, "system": 5.5, "lukas": 60.0},
            "resets": {"steven": NOON + 100 * 3600, "system": NOON + 120 * 3600, "lukas": NOON + 140 * 3600},
            "burn_h": 8.0, "events": [{"kind": "cli_switch", "at": NOON - 1800, "to": "system", "now": True, "why": "thin"}]})
+
+    # F5b probe: expiring calendar temporary line when it is the SOLE available target (11:30 -> 12:00).
+    # Choice: using the 30 min the owner opened until noon vs stopping the fleet for 30 min until steven resets.
+    probe("F5b_sole_expiring_temp_line_at_noon",
+          "using sole target system's temporary 5% line for 30m until noon vs stopping fleet to avoid double-switch",
+          {"name": "F5b", "plan": make_plan("TEMP_LINE"), "live": "lukas",
+           "levels": {"steven": 80.0, "system": 40.0, "lukas": 3.0},
+           "resets": {"steven": NOON, "system": NOON + 120 * 3600, "lukas": NOON + 150 * 3600},
+           "burn_h": 4.0})
 
     print("\nprobes: %d reproduced (expected owner-choice stops)" % len(hits))
     return 1 if hits else 0
