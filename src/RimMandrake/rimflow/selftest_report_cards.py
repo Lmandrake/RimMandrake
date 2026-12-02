@@ -20,6 +20,9 @@ sys.path.insert(0, HERE)
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")     # control.db_path: a store of its own, never the live one
 _TMP = tempfile.mkdtemp(prefix="selftest_report_cards_")
 os.environ["RM_CONTROL_DB"] = os.path.join(_TMP, "control.sqlite")
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(_TMP, "dispatcher_state")
+os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(_TMP, "maturation_dispatch")
+os.environ["RM_RUN_VOIDS_FILE"] = os.path.join(_TMP, "run_voids.jsonl")
 
 import control as _CONTROL           # noqa: E402
 _CONTROL.init(os.environ["RM_CONTROL_DB"])   # decide reads the stage spend and its limit from this store
@@ -2530,10 +2533,9 @@ def t_a_look_rides_on_its_runs_slot():
     rows_o, launches_o = MD.decide(c_u, st_o, facts_o, NOW)
     # Also verify _tick injects machine_load from fx["machine_load"] when facts omits it (as gather() does live)
     facts_no_ml = {m: {k: v for k, v in facts_u[m].items() if k != "machine_load"} for m in mods}
-    old_sd = os.environ.get("RM_DISPATCHER_STATE")
     td = tempfile.mkdtemp(prefix="tick_ml_", dir=_TMP)
-    os.environ["RM_DISPATCHER_STATE"] = td
-    try:
+    with patch.dict(os.environ, {"RM_DISPATCHER_STATE": td,
+                                 "RM_MATURATION_DISPATCH_DIR": os.path.join(td, "maturation")}):
         s_dir = MD.sdir()
         os.makedirs(s_dir, exist_ok=True)
         with open(os.path.join(s_dir, "state.json"), "w", encoding="utf-8") as fh:
@@ -2546,11 +2548,6 @@ def t_a_look_rides_on_its_runs_slot():
         }
         rd_tick_over = MD.tick(_TMP, c_u, False, fx=dict(tick_fx_base, machine_load=lambda: over), now=NOW)
         rd_tick_under = MD.tick(_TMP, c_u, False, fx=dict(tick_fx_base, machine_load=lambda: under), now=NOW)
-    finally:
-        if old_sd is None:
-            os.environ.pop("RM_DISPATCHER_STATE", None)
-        else:
-            os.environ["RM_DISPATCHER_STATE"] = old_sd
     tick_rows_over = [(rd_tick_over.get("mods") or {}).get(m) or {} for m in mods]
     tick_rows_under = [(rd_tick_under.get("mods") or {}).get(m) or {} for m in mods]
     tick_over_waited = len(tick_rows_over) == 4 and all(r.get("decision") == "load_wait" for r in tick_rows_over)
@@ -2895,6 +2892,7 @@ def t_launchers_wait_for_the_report_card_switch():
     name = "launchers wait for the report card switch"
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {
         "RM_CONTROL_DB": os.path.join(tmp, "control.db"), "RM_DISPATCHER_STATE": tmp,
+        "RM_MATURATION_DISPATCH_DIR": os.path.join(tmp, "maturation"),
         "RM_RUN_VOIDS_FILE": os.path.join(tmp, "voids.jsonl"),
     }):
         _CONTROL.init(os.environ["RM_CONTROL_DB"])
@@ -2973,7 +2971,8 @@ def t_a_report_card_stop_spends_no_red_trial():
 
     item = "SELFTEST_FIX_FLOWWORKS_STOCK_ELFQ_JHJJ"
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {
-        "RM_CONTROL_DB": os.path.join(tmp, "control.db"),
+        "RM_CONTROL_DB": os.path.join(tmp, "control.db"), "RM_DISPATCHER_STATE": tmp,
+        "RM_MATURATION_DISPATCH_DIR": os.path.join(tmp, "maturation"),
         "RM_RUN_VOIDS_FILE": os.path.join(tmp, "voids.jsonl"),
     }):
         _CONTROL.init(os.environ["RM_CONTROL_DB"])
