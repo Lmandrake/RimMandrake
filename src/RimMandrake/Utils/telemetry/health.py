@@ -37,7 +37,8 @@ def main(argv=None) -> int:
         print("telemetry DISABLED (state/DISABLED present): not kicking")
         return 0
     hb = read_json(os.path.join(st, "heartbeat.json"))
-    agev = time.time() - hb["at"] if hb else None
+    at = hb.get("at") if isinstance(hb, dict) else None
+    agev = time.time() - at if isinstance(at, (int, float)) and not isinstance(at, bool) else None
     if agev is not None and agev < STALE_S:
         print(f"telemetryd heartbeat {agev:.0f}s old: ok (vm_error={hb.get('vm_error')})")
         return 0
