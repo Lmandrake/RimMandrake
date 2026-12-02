@@ -418,7 +418,9 @@ Use code_review_status.py flag only on the files you significantly repaired. Fet
 If a peer changed the same file since {sha}, preserve their work and confirm that your finding still applies.
 Follow the live file holds. Continue your own unfinished repair from this session if there is one.
 Fetch again, then publish the repair and
-its flags in one commit with ./publish and explicit paths. Do not start or file another reader. Respect owner
+its flags in one commit with ./publish and explicit paths.
+./publish can wait a long time for a tree-check slot. Wait for it to print PUBLISHED or a refusal;
+never end your turn while ./publish is still running. Do not start or file another reader. Respect owner
 holds and pipe stops.
 Return only the full published sha of your repair after tests pass.
 Sealed findings: {json.dumps(findings)}
@@ -426,6 +428,9 @@ Sealed findings: {json.dumps(findings)}
     session, answer = codex_call(store / "room", prompt, resume=record["session"])
     if session != record["session"]:
         raise CouldNotLook("repair did not continue the sealed reader session")
+    if not SHA.fullmatch(answer.strip()):
+        raise CouldNotLook("the reader's repair has no published sha yet. The reader said: %s -- run the same command "
+                           "again: it resumes this reader session to finish and publish its repair" % answer.strip())
     landed = published_sha(root, answer.strip())
     from review_identity import parse_makers
     stamps = git(root, "log", "-1", "--format=%(trailers:only,unfold)", landed)

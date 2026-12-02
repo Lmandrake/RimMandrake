@@ -257,6 +257,26 @@ class ReaderTests(unittest.TestCase):
         self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
         self.assertEqual(self.git("diff", "--name-only", self.sha, "HEAD"), test)
 
+    def test_a_repair_that_has_not_published_says_so_and_how_to_finish(self):
+        # 2026-12-02: the reader ended its turn while ./publish waited for a tree-check slot, and the run was told only
+        # "give the published fix sha"
+        words = "The scoped tests passed. ./publish is still waiting for a tree-check slot, so there is no SHA yet."
+        verdict = {p: {"decision": "FIX", "case": "wrong result", "repair": "fix it"} for p in self.paths}
+        prompts = []
+
+        def resume(_, prompt, *, resume):
+            prompts.append(prompt)
+            return resume, words
+
+        with patch.object(self.module, "check_stops"), patch.object(self.module, "codex_call", side_effect=resume):
+            with self.assertRaises(self.module.CouldNotLook) as raised:
+                self.read(lambda _: ("independent-session", verdict),
+                          repair=lambda records: self.module.repair_with_codex(self.root, self.store, records))
+        self.assertIn("still waiting for a tree-check slot", str(raised.exception))
+        self.assertIn("run the same command again", str(raised.exception))
+        self.assertIn("never end your turn while ./publish is still running", " ".join(prompts[0].split()))
+        self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
+
     def test_blind_provider_refuses_a_tool_result(self):
         events = [{"type": "thread.started", "thread_id": "independent"},
                   {"type": "item.completed", "item": {"type": "command_execution"}},
@@ -333,6 +353,7 @@ def main():
         ReaderTests("test_a_gap_keeps_its_file_unflagged"),
         ReaderTests("test_a_gap_repair_demonstrates_red_before_publishing"),
         ReaderTests("test_blind_provider_refuses_a_tool_result"),
+        ReaderTests("test_a_repair_that_has_not_published_says_so_and_how_to_finish"),
         t_the_stop_guard_reports_only_unread_fixes_made_here(),
     ))
     return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
