@@ -6,3 +6,4 @@
 {"claim_id": "gw-9922c481202b", "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "no outcome check on marked ticket", "sha": null, "ticket": "RIMMANDRAKE_PROVE_WHOLE_GEMINI_ROUTE_ARCHMAGI", "time": "2026-12-02T02:47:59Z"}
 {"claim_id": "gw-4381462ff2c9", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_BUILD_GEMINI_WORKER_ON_WORK_DESKTOP_MARKED_TICKETS", "time": "2026-12-02T03:27:28Z"}
 {"claim_id": "gw-4381462ff2c9", "event": "end", "log_lines_delta": 1, "machine": "MT-515497", "outcome": "landed", "reason": "outcome check already holds", "sha": null, "ticket": "RIMMANDRAKE_BUILD_GEMINI_WORKER_ON_WORK_DESKTOP_MARKED_TICKETS", "time": "2026-12-02T03:28:56Z"}
+{"claim_id": "gw-64f7399e0fbc", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_SORT_OPEN_TICKETS_AGAINST_CODE_OF_NOW_BEFORE_RESET", "time": "2026-12-02T03:30:39Z"}
