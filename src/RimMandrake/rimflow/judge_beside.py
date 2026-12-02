@@ -1128,6 +1128,8 @@ def run_look(
                 "sha": commit,
                 "criteria": {str(i): str(bars.get(i, i) if isinstance(bars, dict) else i) for i in computed_scope},
                 "inputs": {f: None for f in manifest["files"]},
+                # the program's copy of the criteria: a verdict may cite it and need not
+                "optional": ["scope_bars.json"],
                 "root": room,
             }
             verdict_obj = res.get("verdict_obj")
@@ -1747,10 +1749,14 @@ def run_judge_loop(
 
 JUDGE_INSTRUCTIONS = """You are the independent judge. Read only the listed room and use only the scope in the program's packet.
 Judge the work against the bar and its evidence. A Problem requires a concrete input and wrong observable result.
-Return only a JSON object with verdict PASS or REFUSE and a refusals array. On REFUSE, account for every listed
-file and bar in your refusals and passed entries. A passed entry has clause and evidence paths. For each refusal give
-clause, criterion_hash (from the packet), evidence paths, observed, would_pass, criterion_verdict,
-criterion_why, smallest_fix (what, attainable, cost), and key (line_item, target_id, fault_class).
+Return only a JSON object with verdict PASS or REFUSE, a refusals array and a passed array. On REFUSE, each bar of
+the scope is in exactly one refusal or passed entry. A passed entry has clause (a bar id) and evidence paths. Each
+listed file is an evidence path of a refusal or a passed entry; a file is never a clause. For each refusal give
+clause (the bar id from the packet, exactly), criterion_hash (from the packet), evidence paths, observed (quote the
+words of that evidence), would_pass (the result that would pass), criterion_verdict, criterion_why (one sentence),
+smallest_fix (what, attainable (yes or no), cost), and key (line_item (the clause again), target_id, fault_class).
+criterion_verdict judges the bar, not the work: sound (the bar is right and the work misses it), flawed or
+unattainable. cost is one of edit, rerun, new instrument or owner.
 Class polish separately and keep it out of the refusals. Give no verdict when the evidence cannot be read.
 """
 
@@ -1870,13 +1876,25 @@ def _judge_process(argv, cwd, env, prompt, runner, *, limit=None):
     return res
 
 
+_FENCE = re.compile(r"```[A-Za-z]*[ \t]*\n(.*?)\n[ \t]*```", re.S)
+
+
 def _json_answer(result):
+    """The reply's JSON: the whole text, else its last fenced block that holds a JSON object (a judge may write a
+    sentence before its fenced answer; the paid calibration of 2026-12-02 saw it in lane 1)."""
     text = str(result.get("result") or "").strip()
     if text.startswith("```") and text.endswith("```"):
         text = text.partition("\n")[2][:-3].strip()
     try:
         return json.loads(text)
     except ValueError as exc:
+        for block in reversed(_FENCE.findall(text)):
+            try:
+                answer = json.loads(block)
+            except ValueError:
+                continue
+            if isinstance(answer, dict):
+                return answer
         return {"malformed": str(exc)}
 
 
@@ -1957,7 +1975,8 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
             prompt += ("\nLane 1 is sealed. Use these independent rows in lane 2: " + json.dumps(lane_one) +
                        "\nRerun the scoped offline deciders and plant faults to show the checks find them. Restore "
                        "every planted change after reading it. A PASS also returns blind_receipt with "
-                       "reruns (list of test, command, rc, result), faults (list), tests_edited (list), and "
+                       "reruns (list of test, command, rc, result (the word PASS or FAIL only)), faults (list of objects with id, class (Problem or "
+                       "Polish) and what; a PASS lists only Polish; [] when none), tests_edited (list), and "
                        "planted_results (list of id, command, observed, caught, tree_clean_after). Report a refusal "
                        "instead of editing the judged code. Work inside this room.")
         if "--resume" not in argv:

@@ -1356,7 +1356,10 @@ def t_repaired_check_look_reads_the_two_published_runs():
         sid = argv[argv.index("--session-id") + 1]
         with open(os.path.join(_TMP, sid + ".jsonl"), "w", encoding="utf-8") as fh:
             fh.write("{}\n")
-        return subprocess.CompletedProcess(argv, 0, json.dumps({"session_id": sid, "result": answer}), "")
+        # a real `claude -p` result carries usage; a CALIBRATED row books it (this test read UNTESTED before)
+        return subprocess.CompletedProcess(argv, 0, json.dumps({"session_id": sid, "result": answer, "usage": {
+            "input_tokens": 100, "output_tokens": 10, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0},
+            "modelUsage": {"claude-opus-4-7": {}}}), "")
 
     with patch.object(DH, "find_transcript", side_effect=lambda sid: os.path.join(_TMP, sid + ".jsonl")), \
          patch.object(DH, "carry_session", return_value="prepared transcript"), \
@@ -1407,7 +1410,10 @@ def t_program_live_look_takes_the_picture_in_the_held_game():
         sid = argv[argv.index("--session-id") + 1]
         with open(os.path.join(_TMP, sid + ".jsonl"), "w", encoding="utf-8") as fh:
             fh.write("{}\n")
-        return subprocess.CompletedProcess(argv, 0, json.dumps({"session_id": sid, "result": answer}), "")
+        # a real `claude -p` result carries usage; a CALIBRATED row books it (this test read UNTESTED before)
+        return subprocess.CompletedProcess(argv, 0, json.dumps({"session_id": sid, "result": answer, "usage": {
+            "input_tokens": 100, "output_tokens": 10, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0},
+            "modelUsage": {"claude-opus-4-7": {}}}), "")
 
     with patch.object(DH, "find_transcript", side_effect=lambda sid: os.path.join(_TMP, sid + ".jsonl")), \
          patch.object(DH, "carry_session", return_value="prepared transcript"), \

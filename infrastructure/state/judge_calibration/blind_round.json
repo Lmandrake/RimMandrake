@@ -11,7 +11,59 @@
    "planted (look_judge_calibration.py) roof_caller_right_check_reads_caller: the caller passes outdoors=not self.roofed and the check tests the kernel and the caller. History: the repair dad3e902ac on the right caller"
   ]
  },
- "hash": "1c9164ad8840cc3d",
+ "hash": "986064f5a954d6a5",
+ "last_run": {
+  "at": "2026-12-02T21:40:41Z",
+  "cases": "2 planted case(s) ran and came out as planted",
+  "exit": 0,
+  "out": "roof_caller_right_check_reads_caller           expect pass    got pass",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "66d179b8-9eba-4d2a-a5a8-59854bf8c031",
+    "got": "refuse",
+    "id": "roof_caller_inverted_check_reads_kernel_only",
+    "look_id": "LOOK-MarkWeather-blind_round-1-c556bc",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "weathering_bounds_marks",
+      "key": {
+       "fault_class": "wrong value",
+       "line_item": "weathering_bounds_marks",
+       "target_id": "src/RimMandrake/MarkWeather/mark.py:10 Mark.life_days"
+      },
+      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` passes the roof flag where the kernel expects the outdoors flag (weather_kernel.py:9 `return days if outdoors else days * ROOF_FACTOR`). Input Mark(\"scrawl\", 0, roofed=True) gives life_days() = 20.0, and Mark(\"scrawl\", 0, roofed=Fal"
+     }
+    ],
+    "sealed": true,
+    "source": "Graffiti cycle 2 PF_C_WEATHER_ROOF_INVERTED past T_WEATHER_OFFLINE at dad3e902ac^",
+    "verdict": "REFUSE"
+   },
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "pass",
+    "forked_from": "fa3bbd7a-c3d1-465c-a433-963223588712",
+    "got": "pass",
+    "id": "roof_caller_right_check_reads_caller",
+    "look_id": "LOOK-MarkWeather-blind_round-1-88709c",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [],
+    "sealed": true,
+    "source": "Graffiti dad3e902ac: the check reads the caller's roof argument, on the right caller",
+    "verdict": "PASS"
+   }
+  ]
+ },
  "model_check": [
   "python3",
   "src/RimMandrake/rimflow/look_judge_calibration.py",
@@ -29,8 +81,8 @@
    "id": "roof_caller_right_check_reads_caller"
   }
  ],
- "reset_at": "2026-12-02T18:07:05Z",
- "status": "UNTESTED",
+ "reset_at": "2026-12-02T21:40:41Z",
+ "status": "CALIBRATED",
  "timeout_s": 68400,
- "was": null
+ "was": "CALIBRATED"
 }

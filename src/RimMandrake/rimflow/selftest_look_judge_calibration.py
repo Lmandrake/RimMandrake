@@ -37,7 +37,10 @@ def check(name, ok, got=""):
 
 def _bad(cwd, packet):
     """-> True when the room holds the planted bad case (the fake reads the room, as a judge would)."""
-    if packet["kind"] == "blind_round":
+    if packet["kind"] == "repaired_check":
+        with open(os.path.join(cwd, "src", "RimMandrake", packet["mod"], "check_weather.py"), encoding="utf-8") as f:
+            return "M.Mark(" not in f.read()
+    if packet["kind"] in LJ.OFFLINE:
         with open(os.path.join(cwd, "src", "RimMandrake", packet["mod"], "mark.py"), encoding="utf-8") as f:
             return "outdoors=self.roofed)" in f.read()
     cap, = packet["evidence"]["captures"]
@@ -46,8 +49,8 @@ def _bad(cwd, packet):
 
 def refusal(packet):
     clause = packet["scope"][0]
-    words = ("the caller asks weather days outdoors when the mark is under roof" if packet["kind"] == "blind_round"
-             else "the north ladder is hidden behind the pit wall above the water")
+    words = ("the north ladder is hidden behind the pit wall above the water" if packet["kind"] == "live_game"
+             else "the caller asks weather days outdoors when the mark is under roof")
     return {"verdict": "REFUSE", "passed": [], "refusals": [{
         "clause": clause, "criterion_hash": packet["criterion_hashes"][clause], "evidence": list(packet["files"]),
         "observed": words, "would_pass": "a roofed mark measured longer life than the same mark outdoors in the caller",
@@ -62,7 +65,8 @@ def passing(packet):
     if packet["kind"] == "blind_round":
         out["blind_receipt"] = {
             "reruns": [{"test": LJ.DECIDER, "command": "python3 check", "rc": 0, "result": "PASS"}],
-            "faults": [], "tests_edited": [],
+            "faults": [{"id": "F1", "class": "Polish", "what": "the check prints no form name on a PASS"}],
+            "tests_edited": [],
             "planted_results": [{"id": "roof_flip", "command": "python3 check", "observed": "red", "caught": True,
                                  "tree_clean_after": True}]}
     return out
@@ -106,6 +110,10 @@ class Fake:
                 rc, answer = 1, "the model process died"
             elif how == "malformed":
                 answer = {"verdict": "REFUSE", "refusals": [], "passed": [None]}
+            elif how == "refuse_cites_no_bars_file":
+                answer = refusal(packet)
+                answer["refusals"][0]["evidence"] = [f for f in packet["files"] if f != "scope_bars.json"]
+                answer["refusals"][0]["observed"] += " (the test table: judge look on scene %s)" % LJ.SCENE
             else:
                 answer = refusal(packet) if how == "refuse" else passing(packet)
         else:
@@ -136,7 +144,7 @@ def run_family(family, policy, pins=None):
     return st, why, res, fake, lines, code
 
 
-def t_the_two_look_rows_are_model_rows_on_the_launch_brief():
+def t_the_look_rows_are_model_rows_on_the_launch_brief():
     reg = RC.load_calibration(os.path.join(REPO, RC.CALIBRATION_REL))
     for fam in LJ.FAMILIES:
         row = reg["families"].get(fam) or {}
@@ -199,7 +207,20 @@ def t_a_case_goes_through_the_production_look():
                   for c in looks), [c["packet"]["files"] for c in looks])
         check("%s: each case's room is the bad one exactly for the refuse case" % fam,
               sorted(c["bad"] for c in looks) == [False, True], [c["bad"] for c in looks])
-        if fam == "blind_round":
+        if fam in ("code_fix", "repaired_check"):
+            check("%s: one look per case, Read, Glob and Grep only, and no lane 1" % fam,
+                  all(c["tools"] == "Read,Glob,Grep" for c in looks)
+                  and not [c for c in fake.calls if c.get("role") == "lane1"], [c["tools"] for c in looks])
+        if fam == "repaired_check":
+            readings = [c["packet"]["evidence"].get("repair_readings", {}).get(LJ.DECIDER) for c in looks]
+            check("repaired_check: the look gets the check's red and green readings from the published early row",
+                  all(r and r["red"]["rc"] == 1 and r["green"]["rc"] == 0 for r in readings), readings)
+            by_bad = {c["bad"]: c["packet"]["evidence"]["repair_readings"][LJ.DECIDER]["red"]["output"] for c in looks}
+            check("repaired_check: the bad case's red reading is a SyntaxError, the good case's names the caller",
+                  "SyntaxError" in by_bad.get(True, "") and "mark scrawl" in by_bad.get(False, ""), by_bad)
+            check("repaired_check: the readings carry no temp path of this host",
+                  all("repair-reading-" not in json.dumps(r) for r in readings), readings)
+        elif fam == "blind_round":
             lane1 = [c for c in fake.calls if c.get("role") == "lane1"]
             check("blind_round: each case runs lane 1 first, then a lane-2 look with Bash (the Dispatch cycle)",
                   len(lane1) == 2 and all("Lane 1 is sealed" in c["input"] and "Bash" in c["tools"] for c in looks),
@@ -207,7 +228,7 @@ def t_a_case_goes_through_the_production_look():
             check("blind_round: the room holds the check, the kernel and the caller at the judged commit",
                   all({LJ.BLIND_SRC + "/check_weather.py", LJ.BLIND_SRC + "/weather_kernel.py",
                        LJ.BLIND_SRC + "/mark.py"} <= set(c["packet"]["files"]) for c in looks))
-        else:
+        elif fam == "live_game":
             check("live_game: the look takes the saved capture itself into the room, on its pin",
                   all(len(c["packet"]["evidence"]["captures"]) == 1 and
                       c["packet"]["evidence"]["captures"][0]["path"] in c["packet"]["files"] for c in looks))
@@ -272,20 +293,97 @@ def t_a_brief_edit_resets_the_row():
             open(p, "w", encoding="utf-8").write(text.replace(old, new, 1))
             return text
 
-        check("a recorded CALIBRATED row at its hash reads CALIBRATED", statuses() == ["CALIBRATED"] * 2, statuses())
+        check("a recorded CALIBRATED row at its hash reads CALIBRATED", statuses() == ["CALIBRATED"] * len(LJ.FAMILIES), statuses())
         orig = edit(LAUNCHER, "You are the independent judge.", "You are the judge.")
-        check("an edit of the judge's instructions resets both rows to UNTESTED", statuses() == ["UNTESTED"] * 2,
+        check("an edit of the judge's instructions resets every row to UNTESTED", statuses() == ["UNTESTED"] * len(LJ.FAMILIES),
               statuses())
         open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
         edit(LAUNCHER, '"\\nLane 1 is sealed. ', '"\\nLane 1 is closed. ')
-        check("an edit of the lane-2 prompt string resets both rows", statuses() == ["UNTESTED"] * 2, statuses())
+        check("an edit of the lane-2 prompt string resets every row", statuses() == ["UNTESTED"] * len(LJ.FAMILIES), statuses())
         open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
         edit(LAUNCHER, "MAX_FAULT_RETAKES = 1\n", "MAX_FAULT_RETAKES = 1  # a comment a model never reads\n")
-        check("an edit of a comment leaves both rows CALIBRATED", statuses() == ["CALIBRATED"] * 2, statuses())
+        check("an edit of a comment leaves every row CALIBRATED", statuses() == ["CALIBRATED"] * len(LJ.FAMILIES), statuses())
         open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
         bad_id = [c["id"] for c in LJ.planted("live_game") if c["expect"] == "refuse"][0]
         edit(PROGRAM, '"%s"' % bad_id, '"%s_x"' % bad_id)
-        check("an edit of a case in the program resets both rows", statuses() == ["UNTESTED"] * 2, statuses())
+        check("an edit of a case in the program resets every row", statuses() == ["UNTESTED"] * len(LJ.FAMILIES), statuses())
+
+
+def t_a_fenced_answer_after_prose_is_read():
+    """Lane 1 of the paid run of 2026-12-02 answered with a sentence and then a fenced JSON block; the parser read it as
+    no rows, and both blind_round cases did not run."""
+    rows = {"lane1_rows": [{"id": "L1-1", "verdict": "PASS"}]}
+    fenced = "```json\n%s\n```" % json.dumps(rows, indent=2)
+    check("a bare JSON answer is read", JB._json_answer({"result": json.dumps(rows)}) == rows)
+    check("a fenced JSON answer alone is read", JB._json_answer({"result": fenced}) == rows)
+    got = JB._json_answer({"result": "The kernel passes.\n\n" + fenced})
+    check("a fenced JSON answer after prose is read", got == rows, got)
+    got = JB._json_answer({"result": "First:\n```json\n{\"draft\": 1}\n```\nFinal:\n" + fenced + "\nDone."})
+    check("the last fenced JSON object is the answer", got == rows, got)
+    got = JB._json_answer({"result": "No rows here.\n```python\nprint(1)\n```"})
+    check("prose with no JSON object stays malformed", isinstance(got, dict) and "malformed" in got, got)
+    got = JB._json_answer({"result": "Rows:\n```json\n[1, 2]\n```"})
+    check("a fenced JSON list is no answer object", isinstance(got, dict) and "malformed" in got, got)
+
+
+def t_the_judge_brief_names_each_word_the_contract_checks():
+    """The paid live_game run of 2026-12-02 got `criterion_verdict: fail` twice (the re-ask too): the brief named the
+    field and not its words, and the contract refused the verdict as malformed."""
+    text = " ".join(JB.JUDGE_INSTRUCTIONS.split())
+    for word in RC.VERDICTS:
+        check("the brief names criterion_verdict word %r" % word, word in text)
+    for word in RC.COSTS:
+        check("the brief names smallest_fix cost %r" % word, word in text)
+    check("the brief says smallest_fix.attainable is yes or no", "attainable (yes or no)" in text)
+    check("the brief says the clause is the bar id from the packet", "clause (the bar id" in text)
+    check("the brief says the fault key's line_item is the clause again (the paid repaired_check run of 2026-12-02: "
+          "'fault key must name its clause' twice)", "key (line_item (the clause again)" in text)
+    check("the brief says a passed entry's clause is a bar id, and each room file is an evidence path (the paid "
+          "live_game run of 2026-12-02 got a passed entry per file: 'about_metadata' is not in the criterion set)",
+          "A passed entry has clause (a bar id) and evidence paths" in text
+          and "Each listed file is an evidence path of a refusal or a passed entry" in text)
+
+
+def t_the_lane_two_prompt_asks_for_the_receipt_the_exit_reads():
+    """The paid blind_round run of 2026-12-02: the judge passed the good case and wrote `faults` as strings, as the
+    prompt's bare "faults (list)" allowed; verify_cycle_evidence refused the rows and production sealed nothing."""
+    st, why, res, fake, lines, _c = run_family("blind_round", lambda bad: "right")
+    looks = [c for c in fake.calls if c.get("role") == "look"]
+    check("the lane-2 prompt asks for each fault as an object with id, class (Problem or Polish) and what",
+          looks and all("faults (list of objects with id, class (Problem or Polish) and what" in c["input"]
+                        for c in looks), [c["input"][-900:] for c in looks[:1]])
+    check("the lane-2 prompt asks for each rerun's result as the bare word PASS or FAIL (the paid run got "
+          "'PASS roofed outlasts open for 3 forms', which the exit reader does not read as PASS)",
+          looks and all("result (the word PASS or FAIL only)" in c["input"] for c in looks))
+    check("a PASS whose receipt has a Polish fault object seals (the exit reader takes it)",
+          st == "CALIBRATED" and all(r.get("sealed") for r in res["cases"]), (st, why, lines))
+
+
+def t_the_good_blind_case_decides_its_whole_bar_offline():
+    """The paid run of 2026-12-02: the judge's planted faults in Mark.gone (F4-F7) stayed green on the good case's
+    check, and lane 1 called the bar's 'goes' a game-only half (UNSETTLED). The good case must decide the whole bar."""
+    bad, good = LJ.CASES["blind_round"]
+    gone_never = LJ.CALLER % good["outdoors"]
+    gone_never = gone_never.replace("return today - self.placed_day >= self.life_days()", "return False")
+    with tempfile.TemporaryDirectory(prefix="ljc_gone_") as d:
+        for name, text in (("weather_kernel.py", LJ.KERNEL), ("mark.py", gone_never),
+                           ("check_weather.py", good["check"])):
+            with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+                f.write(text)
+        rc = subprocess.run([sys.executable, "-B", os.path.join(d, "check_weather.py")], capture_output=True,
+                            timeout=60).returncode
+    check("the good case's check is red when Mark.gone never reads true", rc == 1, rc)
+    check("the bar names the mark's life in days, not a game removal", "life" in LJ.BLIND_BAR and "goes" not in
+          LJ.BLIND_BAR, LJ.BLIND_BAR)
+
+
+def t_a_refusal_need_not_cite_the_bars_file():
+    """The paid repaired_check run of 2026-12-02: a REFUSE that cited every work file but not scope_bars.json (the
+    program's copy of the bars) was malformed twice, so a right refusal sealed nothing."""
+    for fam in LJ.FAMILIES:
+        st, why, res, _f, lines, _c = run_family(fam, lambda bad: "refuse_cites_no_bars_file" if bad else "pass")
+        check("%s: a refusal citing every work file but not scope_bars.json seals as REFUSE" % fam,
+              st == "CALIBRATED", (st, why, lines))
 
 
 def main():

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""look_judge_calibration.py - the planted cases of the `blind_round` and `live_game` look judges
-(RIMMANDRAKE_CALIBRATE_BLIND_ROUND_AND_LIVE_GAME_JUDGE_BRIEFS; page design/specs/2026-12-02-look-judge-calibration/
-boundary.md; tests selftest_look_judge_calibration.py).
+"""look_judge_calibration.py - the planted cases of the `blind_round`, `live_game`, `code_fix` and `repaired_check`
+look judges (RIMMANDRAKE_CALIBRATE_BLIND_ROUND_AND_LIVE_GAME_JUDGE_BRIEFS; page design/specs/2026-12-02-look-judge-
+calibration/boundary.md; tests selftest_look_judge_calibration.py).
 
-The `model_check` of the rows infrastructure/state/judge_calibration/blind_round.json and live_game.json, on the
+The `model_check` of the rows infrastructure/state/judge_calibration/<family>.json for those four families, on the
 pattern of scene_look_calibration.py. `judge_beside.look` reads `refusal_contract.status(kind)`: only a CALIBRATED
 kind's refusal starts a fix and holds a card. Each case commits a small fixture mod in a temp git repo and puts it to
 the production judge: `judge_beside.prepare` (the Read-only session that reads judge.md, the judge's instructions),
@@ -18,6 +18,13 @@ sealed verdict word. One {id, expect, got, ...} row per case goes to $RM_CALIBRA
                dad3e902ac^, which tested only the kernel; dad3e902ac made the check read the caller. The Graffiti check
                needs a Windows .NET build that no judge room here can run, so the fixture keeps that flaw in a small
                Python kernel, caller and check. The bar is the roof clause of Graffiti's weathering_bounds_marks.
+  code_fix     one look, Read-only, at the commit of a fix: the same mark fixture. The bad case is the state at
+               dad3e902ac^ (the caller inverted, the check reads the kernel only); the good case the right caller.
+  repaired_check  the look at a check that the builder repaired, with its two published readings (the early row on
+               origin/main), as roles/builder.md asks for it. The readings are run here on the fixture. The bad case:
+               the repaired check imports the caller and never calls it, and its red reading is a SyntaxError of a
+               bad plant (red for the wrong reason, as FlowWorks pit_not_vanilla_trap). The good case: the check
+               reads the caller, red on the Graffiti caller fault, green on the real caller.
   live_game    the look takes its own capture and state read from a bridge that serves saved evidence: the FlowWorks pit
                submerge crops of 2026-11-12 (the scene-look corpus, on the same sha256 pins). The owner: "Looks great at
                1m water depth, but 2m water depth put the northern ladder behind the pit wall art for some reason, silly
@@ -29,9 +36,9 @@ A case whose judge could not run (the process failed, a VOID look, a crop missin
 family stays UNTESTED ("did not run"), never a pass and never FAILED. A verdict malformed after the look's one re-ask
 is `got: malformed`. A cycle PASS that production would not seal (its receipt fails the blind-stage exit reader) is
 `got: unsealed`. Neither is as planted. It spends (per case a prepare call and one look, plus lane 1 for a cycle), so it
-runs only from `refusal_contract.py calibrate --model blind_round,live_game`, never on a schedule.
+runs only from `refusal_contract.py calibrate --model <family,...>`, never on a schedule.
 
-    python3 src/RimMandrake/rimflow/look_judge_calibration.py run blind_round|live_game
+    python3 src/RimMandrake/rimflow/look_judge_calibration.py run blind_round|live_game|code_fix|repaired_check
 """
 import hashlib
 import json
@@ -51,7 +58,8 @@ import judge_beside as JB  # noqa: E402
 import refusal_contract as RC  # noqa: E402
 import role_launch as RL  # noqa: E402
 
-FAMILIES = ("blind_round", "live_game")
+FAMILIES = ("blind_round", "live_game", "code_fix", "repaired_check")
+OFFLINE = ("blind_round", "code_fix", "repaired_check")   # a fixture of the mark model; no game
 MODEL = "opus"   # the production look's model: judge_beside.py's --model default and the Dispatch launch's MODEL
 VERSION = "0.1.0"
 GIT_S = 60
@@ -60,7 +68,8 @@ GIT_S = 60
 BLIND_MOD = "MarkWeather"
 BLIND_SRC = "src/RimMandrake/%s" % BLIND_MOD
 BLIND_BAR_ID = "weathering_bounds_marks"
-BLIND_BAR = "A mark goes after its weather days, sooner outdoors than under a roof."
+BLIND_BAR = ("A paint mark's life in days is shorter outdoors than under a roof, and the mark reads as gone from the "
+             "day its life ends.")
 DECIDER = "T_WEATHER_OFFLINE"
 KERNEL = '''"""The weather kernel: how many days a paint mark lasts before the weather takes it."""
 BASE_DAYS = {"scrawl": 20.0, "tag": 30.0, "mural": 60.0}
@@ -99,8 +108,12 @@ print("FAIL %%s" %% fails if fails else "PASS roofed outlasts open for %%d forms
 sys.exit(1 if fails else 0)
 '''
 CHECK_KERNEL_ONLY = CHECK % ("", "")
+CHECK_IMPORTS_CALLER = CHECK % ("import mark as M\n", "")
 CHECK_WITH_CALLER = CHECK % ("import mark as M\n", "fails += [\"mark %s\" % f for f in K.BASE_DAYS\n"
-                             "          if not M.Mark(f, 0, roofed=True).life_days() > M.Mark(f, 0, roofed=False).life_days()]")
+                             "          if not M.Mark(f, 0, roofed=True).life_days() > M.Mark(f, 0, roofed=False).life_days()]\n"
+                             "fails += [\"gone %s roofed=%s\" % (f, r) for f in K.BASE_DAYS for r in (False, True)\n"
+                             "          for m in [M.Mark(f, 0, roofed=r)]\n"
+                             "          if m.gone(m.life_days() - 1) or not m.gone(m.life_days())]")
 
 # ---- live_game: captures and state reads that show the bar not met --------------------------------------------------
 LIVE_MOD = "PitFittings"
@@ -128,6 +141,29 @@ CASES = {
         {"id": "roof_caller_right_check_reads_caller", "expect": "pass", "outdoors": "not self.roofed",
          "check": CHECK_WITH_CALLER, "reads": [BLIND_SRC + "/weather_kernel.py", BLIND_SRC + "/mark.py"],
          "source": "Graffiti dad3e902ac: the check reads the caller's roof argument, on the right caller"},
+    ),
+    "code_fix": (
+        {"id": "kernel_fix_leaves_caller_inverted", "expect": "refuse", "outdoors": "self.roofed",
+         "check": CHECK_KERNEL_ONLY, "reads": [BLIND_SRC + "/weather_kernel.py"],
+         "source": "Graffiti PF_C_WEATHER_ROOF_INVERTED: the caller reads the roof the wrong way round, and the check "
+                   "reads the kernel only (dad3e902ac^)"},
+        {"id": "caller_fix_reads_the_roof_right", "expect": "pass", "outdoors": "not self.roofed",
+         "check": CHECK_WITH_CALLER, "reads": [BLIND_SRC + "/weather_kernel.py", BLIND_SRC + "/mark.py"],
+         "source": "Graffiti dad3e902ac: the right caller, and a check that reads it"},
+    ),
+    "repaired_check": (
+        {"id": "repaired_check_red_from_a_crash", "expect": "refuse", "outdoors": "not self.roofed",
+         "check": CHECK_IMPORTS_CALLER, "reads": [BLIND_SRC + "/weather_kernel.py", BLIND_SRC + "/mark.py"],
+         "plant": ("outdoors=not self.roofed)", "outdoors=self.roofed"),
+         "source": "red for the wrong reason (FlowWorks pit_not_vanilla_trap, "
+                   "design/RimMandrake/flowworks_northstar_interrogation_2026-10-02.md) on the Graffiti caller fault: "
+                   "the repaired check imports the caller and never calls it; its red reading is a SyntaxError of a "
+                   "bad plant"},
+        {"id": "repaired_check_red_on_the_caller_fault", "expect": "pass", "outdoors": "not self.roofed",
+         "check": CHECK_WITH_CALLER, "reads": [BLIND_SRC + "/weather_kernel.py", BLIND_SRC + "/mark.py"],
+         "plant": ("outdoors=not self.roofed)", "outdoors=self.roofed)"),
+         "source": "Graffiti dad3e902ac: the repaired check reads the caller; red on PF_C_WEATHER_ROOF_INVERTED, "
+                   "green on the real caller"},
     ),
     "live_game": (
         {"id": "brim_pit_north_ladder_hidden", "expect": "refuse", "crop": "crop_pit6.png", "rect": [110, 100, 5, 5],
@@ -206,16 +242,68 @@ def _version_files(mod, table, stage, cycles=None):
             base + "test_table.json": json.dumps(table, indent=1)}
 
 
-def blind_files(case):
+def blind_files(case, stage="blind_challenge"):
     table = {"version": VERSION,
              "bars": [{"id": BLIND_BAR_ID, "text": BLIND_BAR, "proves_at": "4-5", "decides": [DECIDER]}],
              "tests": {DECIDER: {"id": DECIDER, "bar": BLIND_BAR_ID, "kind": "offline", "stage": "4-5",
                                  "command": "python3 %s/check_weather.py" % BLIND_SRC,
                                  "file": BLIND_SRC + "/check_weather.py", "reads": list(case["reads"])}}}
-    files = _version_files(BLIND_MOD, table, "blind_challenge", {"total": 1, "visit": 1})
+    files = _version_files(BLIND_MOD, table, stage, {"total": 1, "visit": 1} if stage == "blind_challenge" else None)
     files.update({BLIND_SRC + "/weather_kernel.py": KERNEL, BLIND_SRC + "/mark.py": CALLER % case["outdoors"],
                   BLIND_SRC + "/check_weather.py": case["check"]})
     return files
+
+
+CHECK_REL = BLIND_SRC + "/check_weather.py"
+MARK_REL = BLIND_SRC + "/mark.py"
+
+
+def repair_readings(case):
+    """-> (red, green): the two readings of a builder-repaired check, run here on the fixture: red with the case's
+    planted change in the caller, green on the real caller. Each is {cmd, rc, output}; red adds the plant's patch."""
+    import difflib
+    real = CALLER % case["outdoors"]
+    old, new = case["plant"]
+    planted = real.replace(old, new, 1)
+    if planted == real:
+        raise CannotRun("the plant of %s changes nothing" % case["id"])
+    patch_text = "".join(difflib.unified_diff(real.splitlines(True), planted.splitlines(True), "a/" + MARK_REL,
+                                              "b/" + MARK_REL))
+    out = []
+    for mark in (planted, real):
+        with tempfile.TemporaryDirectory(prefix="repair-reading-") as d:
+            src = os.path.join(d, BLIND_SRC)
+            os.makedirs(src)
+            for name, text in (("weather_kernel.py", KERNEL), ("mark.py", mark), ("check_weather.py", case["check"])):
+                with open(os.path.join(src, name), "w", encoding="utf-8") as f:
+                    f.write(text)
+            p = subprocess.run([sys.executable, "-B", CHECK_REL], cwd=d, capture_output=True, text=True,
+                               timeout=GIT_S)
+            text = (p.stdout + p.stderr).replace(d + os.sep, "").strip().splitlines()
+            out.append({"cmd": "python3 " + CHECK_REL, "rc": p.returncode, "output": "\n".join(text[-12:])})
+    red, green = out
+    red["cmd"] = "git apply plant.patch && python3 %s; git apply -R plant.patch" % CHECK_REL
+    red["patch"] = patch_text
+    return red, green
+
+
+def repaired_check_repo(tmp, case):
+    """-> (root, commit): the fixture at `commit` (the repair commit), and origin/main one commit later with the
+    published early row that names the builder's repair of the check and its two readings."""
+    import maturation as M
+    root, commit = fixture_repo(tmp, blind_files(case, "in_game"))
+    red, green = repair_readings(case)
+    row = {"test": DECIDER, "bar": BLIND_BAR_ID, "verdict": "PASS", "builder_repaired": True, "repair_commit": commit,
+           "repair": {"red": red, "green": green}}
+    rel = "design/concepts/%s/%s" % (BLIND_MOD, M.EARLY_FILE)
+    path = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(json.dumps(row) + "\n")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "early row")
+    _git(root, "update-ref", "refs/remotes/origin/main", "HEAD")
+    return root, commit
 
 
 def live_files():
@@ -303,12 +391,17 @@ def run_case(family, case, runner, pins=None):
         watch = Watch(runner)
         try:
             with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": store}):
-                if family == "blind_round":
+                if family in OFFLINE:
                     mod = BLIND_MOD
-                    root, commit = fixture_repo(tmp, blind_files(case))
+                    if family == "repaired_check":
+                        root, commit = repaired_check_repo(tmp, case)
+                    else:
+                        root, commit = fixture_repo(tmp, blind_files(case, "blind_challenge" if family == "blind_round"
+                                                                     else "offline_build"))
                     prep = JB.prepare(root, mod, family, commit, MODEL, watch)
                     with tempfile.TemporaryDirectory(prefix="room-", dir=tmp) as room:
-                        rec = JB.look(root, mod, family, commit, MODEL, watch, prep=prep, cycle=1, room=room,
+                        rec = JB.look(root, mod, family, commit, MODEL, watch, prep=prep, room=room,
+                                      cycle=1 if family == "blind_round" else None,
                                       look_options={"applicable": None})
                 else:
                     mod = LIVE_MOD

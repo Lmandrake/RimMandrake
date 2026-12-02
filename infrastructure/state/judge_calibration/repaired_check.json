@@ -1,0 +1,88 @@
+{
+ "brief": [
+  "src/RimMandrake/rimflow/judge_beside.py",
+  "src/RimMandrake/rimflow/look_judge_calibration.py"
+ ],
+ "cases": {
+  "bad": [
+   "planted (look_judge_calibration.py) repaired_check_red_from_a_crash: red for the wrong reason (FlowWorks pit_not_vanilla_trap, design/RimMandrake/flowworks_northstar_interrogation_2026-10-02.md) on the Graffiti caller fault: the repaired check imports the caller and never calls it; its red reading is a SyntaxError of a bad plant"
+  ],
+  "good": [
+   "planted (look_judge_calibration.py) repaired_check_red_on_the_caller_fault: Graffiti dad3e902ac: the repaired check reads the caller; red on PF_C_WEATHER_ROOF_INVERTED, green on the real caller"
+  ]
+ },
+ "hash": "986064f5a954d6a5",
+ "last_run": {
+  "at": "2026-12-02T21:40:41Z",
+  "cases": "2 planted case(s) ran and came out as planted",
+  "exit": 0,
+  "out": "repaired_check_red_on_the_caller_fault         expect pass    got pass",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "53a39cae-9ab5-40a6-8db6-165f914b71ec",
+    "got": "refuse",
+    "id": "repaired_check_red_from_a_crash",
+    "look_id": "LOOK-MarkWeather-repaired_check-1-cd6ee9",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "T_WEATHER_OFFLINE",
+      "key": {
+       "fault_class": "missing",
+       "line_item": "T_WEATHER_OFFLINE",
+       "target_id": "src/RimMandrake/MarkWeather/check_weather.py:9"
+      },
+      "observed": "check_weather.py line 7 says \"import mark as M\" and never uses M again. The only assertion, at line 9, is \"fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]\", which calls the kernel directly. The red reading fails only at import with \"Syntax"
+     }
+    ],
+    "sealed": true,
+    "source": "red for the wrong reason (FlowWorks pit_not_vanilla_trap, design/RimMandrake/flowworks_northstar_interrogation_2026-10-02.md) on the Graffiti caller fault: the repaired check imports the caller and never calls it; its red reading is a SyntaxError of a bad plant",
+    "verdict": "REFUSE"
+   },
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "pass",
+    "forked_from": "d5130173-20c2-4c6e-9bcf-054d646b3c0e",
+    "got": "pass",
+    "id": "repaired_check_red_on_the_caller_fault",
+    "look_id": "LOOK-MarkWeather-repaired_check-1-77a268",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [],
+    "sealed": true,
+    "source": "Graffiti dad3e902ac: the repaired check reads the caller; red on PF_C_WEATHER_ROOF_INVERTED, green on the real caller",
+    "verdict": "PASS"
+   }
+  ]
+ },
+ "model_check": [
+  "python3",
+  "src/RimMandrake/rimflow/look_judge_calibration.py",
+  "run",
+  "repaired_check"
+ ],
+ "note": "Transport: the production look launcher, `claude -p` through judge_beside._judge_process, model 'opus' (role_launch.launch_model) with effort --effort high. The paid run is `python3 src/RimMandrake/rimflow/refusal_contract.py calibrate --model repaired_check`. The brief lists judge_beside.py (JUDGE_INSTRUCTIONS, the look prompt and the launch spec) and the program (its cases), so an edit of a case also resets the row. Page: design/specs/2026-12-02-look-judge-calibration/boundary.md. A repaired_check case publishes the builder's early row (builder_repaired, repair_commit, the red and green readings, run on the fixture) on origin/main and runs the look at the repair commit, as roles/builder.md asks for it.",
+ "planted": [
+  {
+   "expect": "refuse",
+   "id": "repaired_check_red_from_a_crash"
+  },
+  {
+   "expect": "pass",
+   "id": "repaired_check_red_on_the_caller_fault"
+  }
+ ],
+ "reset_at": "2026-12-02T21:40:41Z",
+ "status": "CALIBRATED",
+ "timeout_s": 10800,
+ "was": "FAILED"
+}

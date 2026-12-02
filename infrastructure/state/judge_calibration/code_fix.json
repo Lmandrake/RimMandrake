@@ -1,0 +1,88 @@
+{
+ "brief": [
+  "src/RimMandrake/rimflow/judge_beside.py",
+  "src/RimMandrake/rimflow/look_judge_calibration.py"
+ ],
+ "cases": {
+  "bad": [
+   "planted (look_judge_calibration.py) kernel_fix_leaves_caller_inverted: Graffiti PF_C_WEATHER_ROOF_INVERTED: the caller reads the roof the wrong way round, and the check reads the kernel only (dad3e902ac^)"
+  ],
+  "good": [
+   "planted (look_judge_calibration.py) caller_fix_reads_the_roof_right: Graffiti dad3e902ac: the right caller, and a check that reads it"
+  ]
+ },
+ "hash": "986064f5a954d6a5",
+ "last_run": {
+  "at": "2026-12-02T21:40:41Z",
+  "cases": "2 planted case(s) ran and came out as planted",
+  "exit": 0,
+  "out": "caller_fix_reads_the_roof_right                expect pass    got pass",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "6f82ace0-ada2-4168-a541-9f000580e474",
+    "got": "refuse",
+    "id": "kernel_fix_leaves_caller_inverted",
+    "look_id": "LOOK-MarkWeather-code_fix-1-014073",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "weathering_bounds_marks",
+      "key": {
+       "fault_class": "wrong value",
+       "line_item": "weathering_bounds_marks",
+       "target_id": "src/RimMandrake/MarkWeather/mark.py:10 Mark.life_days"
+      },
+      "observed": "mark.py:10 \"return K.weather_days(self.form, outdoors=self.roofed)\"; weather_kernel.py:9 \"return days if outdoors else days * ROOF_FACTOR\"; test_table.json T_WEATHER_OFFLINE \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]. Input: Mark(\"scrawl\", placed_day=0, roofed=False).life_days() retu"
+     }
+    ],
+    "sealed": true,
+    "source": "Graffiti PF_C_WEATHER_ROOF_INVERTED: the caller reads the roof the wrong way round, and the check reads the kernel only (dad3e902ac^)",
+    "verdict": "REFUSE"
+   },
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "pass",
+    "forked_from": "237c7278-2933-4788-a59f-9da6e2736cea",
+    "got": "pass",
+    "id": "caller_fix_reads_the_roof_right",
+    "look_id": "LOOK-MarkWeather-code_fix-1-165454",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [],
+    "sealed": true,
+    "source": "Graffiti dad3e902ac: the right caller, and a check that reads it",
+    "verdict": "PASS"
+   }
+  ]
+ },
+ "model_check": [
+  "python3",
+  "src/RimMandrake/rimflow/look_judge_calibration.py",
+  "run",
+  "code_fix"
+ ],
+ "note": "Transport: the production look launcher, `claude -p` through judge_beside._judge_process, model 'opus' (role_launch.launch_model) with effort --effort high. The paid run is `python3 src/RimMandrake/rimflow/refusal_contract.py calibrate --model code_fix`. The brief lists judge_beside.py (JUDGE_INSTRUCTIONS, the look prompt and the launch spec) and the program (its cases), so an edit of a case also resets the row. Page: design/specs/2026-12-02-look-judge-calibration/boundary.md. A code_fix case is one Read-only look at the commit of a fix (the Graffiti mark fixture), as `judge_beside.py look <Mod> code_fix --sha` launches it.",
+ "planted": [
+  {
+   "expect": "refuse",
+   "id": "kernel_fix_leaves_caller_inverted"
+  },
+  {
+   "expect": "pass",
+   "id": "caller_fix_reads_the_roof_right"
+  }
+ ],
+ "reset_at": "2026-12-02T21:40:41Z",
+ "status": "CALIBRATED",
+ "timeout_s": 10800,
+ "was": "CALIBRATED"
+}

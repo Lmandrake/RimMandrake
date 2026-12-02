@@ -394,7 +394,7 @@ def check(verdict, given=None, prior=0):
     unjudged = sorted(set(crit) - set(clauses) - {p["clause"] for p in passed})
     if unjudged:
         errs.append("coverage: clauses neither passed nor refused: %s" % ", ".join(unjudged))
-    unread = sorted(set(inputs) - seen_ev)
+    unread = sorted(set(inputs) - seen_ev - {str(r) for r in given.get("optional") or ()})
     if unread:
         errs.append("coverage: given inputs in no passed or refused evidence: %s" % ", ".join(unread))
     return errs

@@ -88,6 +88,14 @@ def malformed(root):
     v["refusals"][0]["new_since"] = "first"
     check("new_since: 'first' refused after the first refusal", any("'first'" in e for e in RC.check(v, g, prior=1)),
           RC.check(v, g, prior=1))
+    v = good()
+    v["passed"][0].update(evidence=[])
+    uncited = sorted(set(RC._inputs(g)) - {RC._split(e)[0] for r in v["refusals"] for e in r["evidence"]})
+    g3 = dict(g, optional=uncited)
+    check("optional: an input named in given.optional need not be cited (judge_beside's scope_bars.json)",
+          bool(uncited) and RC.check(v, g3) == [], (uncited, RC.check(v, g3)))
+    check("optional: an optional input may still be cited", RC.check(good(), dict(g, optional=uncited)) == [],
+          RC.check(good(), dict(g, optional=uncited)))
     g2 = dict(g, sha="abc123")
     check("sha: the given sha accepted", RC.check(good(), g2) == [], RC.check(good(), g2))
     check("sha: a verdict on another sha than the given one refused",

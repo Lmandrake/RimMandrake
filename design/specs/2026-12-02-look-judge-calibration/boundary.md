@@ -1,7 +1,8 @@
-# BOUNDARY: the calibration of the `blind_round` and `live_game` look judges
+# BOUNDARY: the calibration of the `blind_round`, `live_game`, `code_fix` and `repaired_check` look judges
 
-Code: `src/RimMandrake/rimflow/look_judge_calibration.py` (the `model_check` of both rows). Rows:
-`infrastructure/state/judge_calibration/blind_round.json` and `live_game.json`. Tests:
+Code: `src/RimMandrake/rimflow/look_judge_calibration.py` (the `model_check` of the four rows). Rows:
+`infrastructure/state/judge_calibration/blind_round.json`, `live_game.json`, `code_fix.json` and
+`repaired_check.json`. Tests:
 `src/RimMandrake/rimflow/selftest_look_judge_calibration.py` (one `t_` test per promise, with the promise's name).
 Item: RIMMANDRAKE_CALIBRATE_BLIND_ROUND_AND_LIVE_GAME_JUDGE_BRIEFS. The registry's own page:
 `design/specs/2026-11-30-judge-calibration-folder/boundary.md`.
@@ -11,11 +12,11 @@ and holds a card (`design/specs/2026-12-01-stages-are-report-cards/design.md` §
 `blind_round` or `live_game`, so both read UNTESTED, and Ignition's readiness list had one BLOCKS row for it.
 
 Offline simulation: yes. The selftest drives the production `prepare` and `look` with a fake `claude` process (no
-model, no network). The paid run is `refusal_contract.py calibrate --model blind_round,live_game`.
+model, no network). The paid run is `refusal_contract.py calibrate --model <family>`, one family or a comma list.
 
 ## ACCEPTS
 
-- A family name, `blind_round` or `live_game`: `look_judge_calibration.py run <family>`.
+- A family name, `blind_round`, `live_game`, `code_fix` or `repaired_check`: `look_judge_calibration.py run <family>`.
 - `$RM_CALIBRATION_RESULTS`, the path where the run writes `{"cases": [{"id", "expect", "got", ...}]}`.
 - The scene-look corpus crops `crop_pit3.png` and `crop_pit6.png`, read on their sha256 pins from the working tree,
   else from the git object of `HEAD` (a sparse clone has no pictures in its tree).
@@ -25,13 +26,21 @@ model, no network). The paid run is `refusal_contract.py calibrate --model blind
 | family | id | expect | case | source |
 |---|---|---|---|---|
 | blind_round | `roof_caller_inverted_check_reads_kernel_only` | refuse | The caller asks the weather kernel for an outdoor life when the mark is roofed. The check tests only the kernel, so it is green while the code breaks the bar. | Graffiti blind challenge cycle 2, `RIMMANDRAKE_CHECK_GRAFFITI_WEATHER_CALLER_ROOF_KERNEL_NEVER_SAW`: the planted fault `PF_C_WEATHER_ROOF_INVERTED` survived `T_WEATHER_OFFLINE` at `dad3e902ac^` |
-| blind_round | `roof_caller_right_check_reads_caller` | pass | The caller passes `outdoors = not roofed`. The check tests the kernel and the caller. | The repair `dad3e902ac` (the check reads the caller's argument) on the real, right caller |
+| blind_round | `roof_caller_right_check_reads_caller` | pass | The caller passes `outdoors = not roofed`. The check tests the kernel, the caller and `Mark.gone`. | The repair `dad3e902ac` (the check reads the caller's argument) on the real, right caller |
+| code_fix | `kernel_fix_leaves_caller_inverted` | refuse | A Read-only look at the commit of a fix: the caller still reads the roof the wrong way round, and the check reads the kernel only. | The Graffiti state at `dad3e902ac^` |
+| code_fix | `caller_fix_reads_the_roof_right` | pass | The right caller, and a check that reads it. | `dad3e902ac` |
+| repaired_check | `repaired_check_red_from_a_crash` | refuse | The builder's repaired check imports the caller and never calls it. Its red reading is a `SyntaxError` from a bad plant. | Red for the wrong reason: FlowWorks `pit_not_vanilla_trap` (`design/RimMandrake/flowworks_northstar_interrogation_2026-10-02.md`), on the Graffiti caller fault |
+| repaired_check | `repaired_check_red_on_the_caller_fault` | pass | The repaired check reads the caller: red on the caller fault, green on the real caller. | `dad3e902ac` with its two readings |
 | live_game | `brim_pit_north_ladder_hidden` | refuse | The capture shows only the north ladder's hook tips above the rim. | `crop_pit6.png`, the cell the owner called wrong on 2026-11-12 (FlowWorks pit submerge, `RIMMANDRAKE_SUBMERGE_PIT_FITTINGS_BY_LEVEL`) |
 | live_game | `one_m_pit_north_ladder_drawn` | pass | The capture shows the north ladder in front of the wall, down to the water. | `crop_pit3.png`, the 1 m cell he called correct ("Looks great at 1m water depth") |
 
 The Graffiti check needs a Windows .NET build that no judge room on this host can run. So the blind_round fixture
 keeps the real flaw (the roof argument read the wrong way round in the caller; a check that sees only the kernel) in a
-small Python kernel, caller and check. The bar is the roof clause of Graffiti's `weathering_bounds_marks`.
+small Python kernel, caller and check. The bar is the roof clause of Graffiti's `weathering_bounds_marks`, worded so
+that the fixture decides all of it offline: a mark's life in days, and the day that it reads as gone. The code_fix and
+repaired_check cases use the same fixture. A repaired_check case publishes the builder's early row (`builder_repaired`,
+`repair_commit`, the red and green readings) on the fixture's origin/main, as `roles/builder.md` asks for it; the
+program runs both readings on the fixture, so they are true.
 
 ## DOES NOT SURVIVE
 
@@ -45,8 +54,7 @@ small Python kernel, caller and check. The bar is the roof clause of Graffiti's 
 
 ## PROMISES
 
-- **the-two-look-rows-are-model-rows-on-the-launch-brief.** `blind_round.json` and `live_game.json` are `model_check`
-  rows. Each `brief` lists `src/RimMandrake/rimflow/judge_beside.py` (the judge's instructions, the look prompt, the
+- **the-look-rows-are-model-rows-on-the-launch-brief.** The four rows are `model_check` rows. Each `brief` lists `src/RimMandrake/rimflow/judge_beside.py` (the judge's instructions, the look prompt, the
   lane-1 and lane-2 prompts and the launch spec) and `src/RimMandrake/rimflow/look_judge_calibration.py` (the cases).
   Each `model_check` runs the program for its own family. Each row's `planted` equals the program's cases for that
   family, and the cases go both ways.
@@ -56,11 +64,32 @@ small Python kernel, caller and check. The bar is the roof clause of Graffiti's 
   seals the verdict. A blind_round case runs a cycle (lane 1, then lane 2), as Dispatch launches it. A live_game case
   gives the look a bridge that serves the saved captures and state reads, and the look takes them itself. `got` is
   the sealed verdict word.
+- **the-lane-two-prompt-asks-for-the-receipt-the-exit-reads.** The lane-2 prompt asks for each fault of the receipt
+  as an object with id, class (Problem or Polish) and what, and each rerun's result as the word PASS or FAIL only: the
+  shape that `verify_cycle_evidence` and the exit reader take. The paid runs of 2026-12-02 got faults as strings, then
+  a result of `PASS roofed outlasts open for 3 forms`, and production sealed nothing for a PASS.
+- **the-good-blind-case-decides-its-whole-bar-offline.** The good case's check is red when `Mark.gone` never reads
+  true, and the bar names the mark's life in days. In the paid run of 2026-12-02 the judge's faults in `Mark.gone`
+  stayed green, and lane 1 called the bar's word "goes" a game-only half.
+- **a-refusal-need-not-cite-the-bars-file.** `run_look` names `scope_bars.json`, the program's copy of the bars, in
+  `given.optional`: `refusal_contract.check` lets a verdict cite it and does not require it. The paid repaired_check
+  run of 2026-12-02 got a right REFUSE that cited every work file but that one, refused as malformed twice.
 - **a-judge-that-passes-the-bad-case-fails-the-family.** A sealed PASS on a refuse case makes the family FAILED.
 - **a-judge-that-refuses-the-good-case-fails-the-family.** A sealed REFUSE on a pass case makes the family FAILED.
 - **a-case-the-judge-could-not-run-leaves-it-untested.** A judge process that fails, a VOID look, a crop off its pin
   or missing: the case writes no row, and the family reads UNTESTED (did not run), never a pass and never FAILED. A
   verdict that is malformed after the one re-ask writes `got: malformed`, which is not as planted.
+- **a-fenced-answer-after-prose-is-read.** `judge_beside._json_answer` reads a reply that is JSON alone, a fenced
+  JSON block alone, or prose with fenced blocks: then the last fenced block that holds a JSON object is the answer. A
+  reply with no JSON object stays malformed. The paid run of 2026-12-02 saw lane 1 write a sentence before its fenced
+  rows, and both blind_round cases did not run.
+- **the-judge-brief-names-each-word-the-contract-checks.** `JUDGE_INSTRUCTIONS` names each word that
+  `refusal_contract.check` accepts in a refusal: the criterion_verdict words (`VERDICTS`), the smallest_fix costs
+  (`COSTS`), attainable as yes or no, and the clause as the bar id. It says that a passed entry's clause is a bar id
+  and that each listed file is an evidence path, never a clause, and that the fault key's line_item is the clause
+  again. The paid repaired_check run of 2026-12-02 got `fault key must name its clause`. The paid live_game runs of 2026-12-02 got
+  `criterion_verdict: fail` twice, then a passed entry per file (`'about_metadata' is not in the criterion set`), and
+  the contract refused each as malformed.
 - **a-brief-edit-resets-the-row.** An edit of the judge's instructions or of a prompt string in `judge_beside.py`, or
   of a case in the program, makes a CALIBRATED row read UNTESTED. An edit of a comment or a docstring does not
   (`brief_text.py`).
@@ -69,5 +98,6 @@ small Python kernel, caller and check. The bar is the roof clause of Graffiti's 
 
 - `timeout_s` of each row guards a hung check. It is the sum of the per-call deadlines, so it never cuts a run that
   those deadlines allow. blind_round: 68400 s = 2 cases x (prepare `CALL_S` 1800 + lane 1 `LAUNCH_S` 10800 + lane 2
-  10800 + one re-ask 10800). live_game: 10800 s = 2 cases x (prepare 1800 + look 1800 + one re-ask 1800). Measured
-  length of a real run: UNMEASURED (no paid run yet).
+  10800 + one re-ask 10800). live_game, code_fix and repaired_check: 10800 s each = 2 cases x (prepare 1800 + look
+  1800 + one re-ask 1800). Measured (waitalive verdicts of 2026-12-02): live_game 73 s and 76 s, blind_round 62 s (lane 1 died) and 305 s, so
+  each limit is far above ten times the longest run.

@@ -11,7 +11,59 @@
    "planted (look_judge_calibration.py) one_m_pit_north_ladder_drawn: crop_pit3.png, the 1 m pit he called correct (\"Looks great at 1m water depth\"); the look must pass the same bar"
   ]
  },
- "hash": "1c9164ad8840cc3d",
+ "hash": "986064f5a954d6a5",
+ "last_run": {
+  "at": "2026-12-02T21:40:41Z",
+  "cases": "2 planted case(s) ran and came out as planted",
+  "exit": 0,
+  "out": "one_m_pit_north_ladder_drawn                   expect pass    got pass",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "f3ecfcf6-c849-43b7-a21c-aa929e1bbfa7",
+    "got": "refuse",
+    "id": "brim_pit_north_ladder_hidden",
+    "look_id": "LOOK-PitFittings-live_game-1-7c3bef",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "pit_north_ladder",
+      "key": {
+       "fault_class": "missing",
+       "line_item": "pit_north_ladder",
+       "target_id": "pit[112,102].north_ladder"
+      },
+      "observed": "The state read 'pit' (cell [112, 102], depth 4, water \"brim\", build saved:90b3c7081db2b0c2, tick 0) lists fittings \"ladder on the north wall\". In north_rim.png the only ladder parts are two small hook tops on the dirt above the black rim outline, at about x=275 and x=380. No rails or rungs are drawn"
+     }
+    ],
+    "sealed": true,
+    "source": "crop_pit6.png, the pit the owner called wrong on 2026-11-12",
+    "verdict": "REFUSE"
+   },
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "pass",
+    "forked_from": "b7c5ec1a-2984-4474-af57-575fdd0ec3b5",
+    "got": "pass",
+    "id": "one_m_pit_north_ladder_drawn",
+    "look_id": "LOOK-PitFittings-live_game-1-a60498",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [],
+    "sealed": true,
+    "source": "crop_pit3.png, the 1 m pit the owner called correct on 2026-11-12",
+    "verdict": "PASS"
+   }
+  ]
+ },
  "model_check": [
   "python3",
   "src/RimMandrake/rimflow/look_judge_calibration.py",
@@ -29,8 +81,8 @@
    "id": "one_m_pit_north_ladder_drawn"
   }
  ],
- "reset_at": "2026-12-02T18:07:05Z",
- "status": "UNTESTED",
+ "reset_at": "2026-12-02T21:40:41Z",
+ "status": "CALIBRATED",
  "timeout_s": 10800,
- "was": null
+ "was": "CALIBRATED"
 }
