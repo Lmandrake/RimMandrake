@@ -32,8 +32,10 @@ def run(argv, **kw):
     service = my_service()
     if not service or not shutil.which("systemd-run"):
         return subprocess.run(argv, **kw)
-    r = subprocess.run(scoped(argv, service), **kw)
+    r = subprocess.run(scoped(argv, service), **dict(kw, check=False))
     err = r.stderr if isinstance(r.stderr, str) else (r.stderr or b"").decode("utf-8", "replace")
     if r.returncode and err.lstrip().startswith(REFUSED):
         return subprocess.run(argv, **kw)
+    if kw.get("check"):
+        r.check_returncode()
     return r

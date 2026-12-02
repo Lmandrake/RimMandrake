@@ -96,14 +96,17 @@ class Fake:
     def __call__(self, argv, **kw):
         self.calls.append(list(argv))
         rc, err = self.results.pop(0)
-        return subprocess.CompletedProcess(argv, rc, "", err)
+        result = subprocess.CompletedProcess(argv, rc, "", err)
+        if kw.get("check"):
+            result.check_returncode()
+        return result
 
 
-def with_fake(service_name, fake, argv=("true",), which="/usr/bin/systemd-run"):
+def with_fake(service_name, fake, argv=("true",), which="/usr/bin/systemd-run", check=False):
     keep = OC.my_service, OC.subprocess.run, OC.shutil.which
     OC.my_service, OC.subprocess.run, OC.shutil.which = (lambda: service_name), fake, (lambda n: which)
     try:
-        return OC.run(list(argv), capture_output=True, text=True)
+        return OC.run(list(argv), capture_output=True, text=True, check=check)
     finally:
         OC.my_service, OC.subprocess.run, OC.shutil.which = keep
 
@@ -135,6 +138,22 @@ def t_scope_refused_runs_plain():
     f = Fake((1, "error: cannot lock ref\n"))
     r = with_fake("x.service", f)
     ok("scope-refused-runs-plain: a command that failed is not run twice", len(f.calls) == 1 and r.returncode == 1, f.calls)
+
+    f = Fake((1, "Failed to start transient scope unit: Connection refused\n"), (0, ""))
+    try:
+        r = with_fake("x.service", f, check=True)
+        passed = r.returncode == 0 and len(f.calls) == 2 and f.calls[1] == ["true"]
+    except subprocess.CalledProcessError:
+        passed = False
+    ok("scope-refused-runs-plain: check=True still allows the fallback", passed, f.calls)
+    f = Fake((7, "child failed"))
+    try:
+        with_fake("x.service", f, check=True)
+    except subprocess.CalledProcessError as e:
+        ok("scope-refused-runs-plain: check=True raises for a failed child",
+           e.returncode == 7 and e.stderr == "child failed" and len(f.calls) == 1, f.calls)
+    else:
+        ok("scope-refused-runs-plain: check=True raises for a failed child", False, f.calls)
 
 
 def t_clone_and_landing_children_use_it():
@@ -419,8 +438,9 @@ def t_darwin_without_cgroups_runs_plain():
 
 
 def main():
-    t_child_leaves_the_service_cgroup()
-    t_child_dies_with_its_service()
+    if sys.platform != "darwin":
+        t_child_leaves_the_service_cgroup()
+        t_child_dies_with_its_service()
     t_outside_a_service_runs_plain()
     t_darwin_without_cgroups_runs_plain()
     t_scope_refused_runs_plain()

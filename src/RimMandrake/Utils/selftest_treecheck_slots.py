@@ -400,6 +400,11 @@ def t_a_text_publish_passes_held_slots(tmp):
     one-sentence ruling into standing_rulings.md waited over 50 min in the line on 2026-11-26)."""
     work = landing_clone(tmp)
     seed = os.path.join(tmp, "seed")
+    kept = os.path.join(tmp, "kept")
+    probe_log = os.path.join(tmp, "text-check-cwd")
+    with open(os.path.join(seed, "probe.py"), "w") as f:
+        f.write("import os\nfrom pathlib import Path\n"
+                "Path(os.environ['TCSLOTS_TEXT_CHECK_CWD']).write_text(os.getcwd())\n")
     cfg = json.load(open(os.path.join(seed, P.TREE_CHECKS)))
     cfg["checks"] = [{"test": "probe.py", "fix": "f"}, {"test": "textcheck.py", "fix": "drop the word"},
                      {"test": "codeonly.py", "fix": "f", "inputs": ["src/*.py"]}]
@@ -423,7 +428,8 @@ def t_a_text_publish_passes_held_slots(tmp):
     root, log = os.path.join(tmp, P.TREECHECK_GATE), os.path.join(tmp, "held.log")
     holders = [drive(root, 2, "H%d" % i, 600, log) for i in (1, 2)]
     # PUBLISH_INLINE: these promises are about the door; a killed call here must end its publish (publish_job.py)
-    env = dict(os.environ, PUBLISH_RM_ROOT=tmp, RM_TREECHECK_SLOTS="2", PUBLISH_INLINE="1")
+    env = dict(os.environ, PUBLISH_RM_ROOT=tmp, RM_TREECHECK_SLOTS="2", PUBLISH_INLINE="1",
+               PUBLISH_KEPT_ROOT=kept, TCSLOTS_TEXT_CHECK_CWD=probe_log)
     env.pop(TS.HELD_ENV, None)
 
     def pub(args, wait_s):
@@ -449,6 +455,9 @@ def t_a_text_publish_passes_held_slots(tmp):
         check("PUBLISHED" in out and "for a tree-check slot" not in out and "tree checks: 2 green" in out,
               "a-text-publish-passes-held-slots: a Markdown-only publish landed in %.1f s past two held slots, its two "
               "text checks green and the code-only check left out (%r)" % (s, out.strip()[-400:]))
+        with open(probe_log) as f:
+            check(f.read() == os.path.realpath(os.path.join(kept, P.TEXT_LANE)),
+                  "a-text-publish-passes-held-slots: the check ran in the kept text tree")
         open(rules, "a").write("- FORBIDDEN\n")
         out, s = pub(["-m", "bad rule text", rules], 30)
         check("PUBLISHED" not in out and "textcheck.py" in out and "REFUSED" in out

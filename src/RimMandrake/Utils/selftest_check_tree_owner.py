@@ -211,7 +211,8 @@ def t_a_tree_whose_owner_lives_is_kept():
 
 def t_an_aged_unmarked_check_tree_is_swept():
     import scratch_reap as R
-    names = {"pub": "publish_check_ab12cd34", "wrong": "wrong_check_ef56gh78", "used": "publish_check_inuse123"}
+    names = {"pub": "publish_check_ab12cd34", "wrong": "wrong_check_ef56gh78", "used": "publish_check_inuse123",
+             "touched": "publish_check_touched1"}
     made = {}
     for k, n in names.items():
         d = SEAT / n
@@ -222,10 +223,14 @@ def t_an_aged_unmarked_check_tree_is_swept():
     young = R.sweep_fixtures(fake_ctx(time.time()), True, 0)
     ck(all(d.is_dir() for d in made.values()), "an-aged-unmarked-check-tree-is-swept: a young one is kept (%r)" % young)
     later = time.time() + 3 * 86400
+    # Move only the nested file's mtime up to the simulated sweep time.
+    os.utime(made["touched"] / "sub" / "f.txt", (later, later))
     out = R.sweep_fixtures(fake_ctx(later, users=(made["used"],)), True, 0)
     ck(not made["pub"].exists(), "an-aged-unmarked-check-tree-is-swept: an aged publish_check_ tree goes, a git "
        "fixture inside it too (%r)" % out)
     ck(not made["wrong"].exists(), "an-aged-unmarked-check-tree-is-swept: an aged wrong_check_ tree goes")
+    ck((made["touched"] / "sub" / "f.txt").is_file(),
+       "an-aged-unmarked-check-tree-is-swept: an old tree with a recently touched nested file stays")
     ck(made["used"].is_dir(), "an-aged-unmarked-check-tree-is-swept: an aged one that a process uses is kept")
 
 
