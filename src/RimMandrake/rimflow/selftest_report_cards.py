@@ -2987,6 +2987,16 @@ def t_a_report_card_stop_spends_no_red_trial():
            and system[units[0]].startswith("STOPPED"),
            "a report card stop spends no red trial: %s" % classified)
 
+        _CONTROL.switch("mod:FlowWorks", False, "fixture lifts the switch")
+        facts = {"reds": [{"item": item, "tests": [], "due": None}],
+                 "items": {item: {"state": "ready"}}, "runs": {item: classified}}
+        for unit, expected in zip(units, ("system_wait", "stopped")):
+            trial = {"unit": unit, "at": NOW - 60, "night": RD.night_of(NOW), "model": "sonnet"}
+            state = {"items": {item: {"attempts": [trial]}}}
+            rows, launches = RD.decide({"enabled": True}, state, facts, NOW)
+            ok(rows[0]["decision"] == expected and not launches,
+               "%s: expected %s, got %s" % (unit, expected, rows[0]))
+
 
 def main(argv=None):
     tests = [t_launchers_wait_for_the_report_card_switch,

@@ -685,11 +685,11 @@ def clear_continuations():
         os.remove(f)
 
 
-def resume_go(rec, now):
+def resume_go(rec, now, checkpoint=LEFT):
     """plan at finish (gap 100 s), then the step at `now`, with the fake projects dir."""
     clear_continuations()
     del LAUNCHES[:]
-    got = {"state": "claimed", "notes": [dict(note(LEFT, T0 + 300), id=rec["item"])]}
+    got = {"state": "claimed", "notes": [dict(note(checkpoint, T0 + 300), id=rec["item"])]}
     p = LOC.plan(rec, got, {}, now=T0 + 700, gates=Gates().as_dict())
     rec = DH.read_record(rec["unit"])
     rec["continue_plan"] = p
@@ -711,14 +711,20 @@ def t_a_blind_role_never_resumes():
              ("challenger brief", dict(brief="# Challenge\n\nYou are a blind challenger of the Designer's draft.")),
              ("coverage judge brief", dict(brief="# Coverage\n\nYou are the coverage judge of FlowWorks.")),
              ("judge brief", dict(brief="# Label claims\n\nYou are a detached judge for the Conductor."))]
+    assignment = "Read the assigned files for this verdict."
+    private = "The prior attempt concluded that the final check should pass."
     for name, kw in cases:
+        kw["brief"] = kw.get("brief", "").rstrip() + "\n\n" + assignment
         rec = resumable(session=SID, **kw)
-        r = resume_go(rec, T0 + 660)
+        r = resume_go(rec, T0 + 660, checkpoint="LEFT OPEN: " + private)
         L = LAUNCHES[-1] if LAUNCHES else {}
         ex = L.get("extra") or {}
         check("blind (%s): continued fresh" % name, r.get("act") == "continued" and not L.get("resume_session"),
               str((r, L.get("resume_session"))))
         check("blind (%s): why names the blind role" % name, "blind role" in str(ex.get("continue_fresh_why")), str(ex))
+        brief = L.get("brief", "")
+        check("blind (%s): only the original assignment carries forward" % name,
+              assignment in brief and private not in brief, brief)
     # a builder whose brief only mentions a coverage judge as its subject is not a blind role
     rec = resumable(session=SID, brief="# Prove two coverage-judge faults\n\nYou are a detached builder. Fix the "
                                       "coverage judge's blind spot.")
