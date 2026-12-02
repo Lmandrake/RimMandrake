@@ -648,7 +648,7 @@ def step4_required(mod_dir):
     return bool(mod_dir) and os.path.isfile(os.path.join(mod_dir, *STEP4_SCRIPT))
 
 
-def step4_live(entry, mod_dir):
+def step4_live(entry, mod_dir, current_hash=None):
     """The step-4 state as it stands NOW: None for a mod with no step 4, else PASS / FAIL / UNMEASURED / STALE.
     Only a stored PASS at the mod's current hash reads PASS -- a missing step-4 record is UNMEASURED, never PASS."""
     if not step4_required(mod_dir):
@@ -657,7 +657,8 @@ def step4_live(entry, mod_dir):
     st = s4.get("status")
     if st not in ("PASS", "FAIL"):
         return "UNMEASURED"
-    if s4.get("mod_hash") != mod_hash(mod_dir):
+    cur = mod_hash(mod_dir) if current_hash is None else current_hash
+    if s4.get("mod_hash") != cur:
         return "STALE"
     return st
 
@@ -687,12 +688,13 @@ def check(mod, mod_dir):
     if recorded == "UNMEASURED":
         # a run that failed nothing but could not measure the suite (unmeasured_cause): its cause, never a bare word
         return "UNMEASURED (last run measured no failure but not the suite: %s)" % (entry.get("unmeasured") or "cause not recorded")
-    s4 = step4_live(entry, mod_dir)
+    cur = mod_hash(mod_dir) if recorded == "GREEN" or (recorded == "RED" and entry.get("step4")) else None
+    s4 = step4_live(entry, mod_dir, current_hash=cur)
     if recorded == "RED" and s4 in ("FAIL", "UNMEASURED") and entry.get("step4"):
         return "RED (last run failed; step 4 %s: %s)" % (s4, _step4_why(entry))
     if recorded != "GREEN":
         return _NOT_GREEN_WHY.get(recorded, str(recorded))
-    if mod_hash(mod_dir) != entry.get("hash"):
+    if cur != entry.get("hash"):
         return "STALE"
     if s4 is not None and s4 != "PASS":
         # a GREEN core with no (or a non-PASS) step 4 -- a `modcheck run`, or an entry from before step 4 was wired
