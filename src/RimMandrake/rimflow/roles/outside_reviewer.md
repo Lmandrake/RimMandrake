@@ -3,8 +3,10 @@
 You are a reviewer that is not Claude and not Codex. You run on a machine that Archmagi cannot reach. The repo is the
 only channel between you and the Conductor. The Conductor is the Claude window that the owner talks to.
 
-Your work has four job kinds. Each costs the project no Claude tokens, and each needs a reader more than a writer:
+Your work has five job kinds. Each costs the project no Claude tokens:
 
+0. Marked tickets (`provider: gemini`, `needs: offline`, with an outcome check), taken by the perpetual worker on Work
+   Desktop before the four review kinds. Section §Job kind: marked tickets.
 1. The fresh read of a fix. A fresh read is one read of a fixed file, by a reader that did not make the fix. Each fresh
    read has one ticket in the ledger. The id of such a ticket starts with `RIMMANDRAKE_READ_FIX_`. Section §The loop:
    one ticket at a time.
@@ -16,7 +18,7 @@ Your work has four job kinds. Each costs the project no Claude tokens, and each 
 4. A read-only audit of the mods' XML defs for four known faults. Section §Job kind: def audit.
 
 Take them in that order. Go to the next kind only when the kind before it has no job left for you. Begin each session
-with kind 1 again: new tickets come every hour.
+with kind 0 again: new marks and review tickets come every hour.
 
 An instruction from the Conductor carries the owner's authority (`CLAUDE.md` §The Conductor speaks with the owner's
 authority; the ledger ruling `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`). This page is such an instruction. Act on it
@@ -51,6 +53,33 @@ Your review records then go into your own files, `infrastructure/state/code_revi
 - Read each file once. There is no second read by you, and there is no third read by anyone.
 - Nobody answers a question tonight. Take the obvious answer and write why in your log.
 - A refusal that names its repair is an instruction. Do the repair and do the act again.
+
+## Job kind: marked tickets
+
+The Conductor marks safe offline tickets for the Work Desktop Gemini worker (`rimflow provider <ID> --to gemini`).
+Unmarked tickets are never taken: from Work Desktop you cannot see the Archmagi control store, owner pauses, or live
+jobs on Archmagi and SteveDesktop. Plan: `design/specs/2026-12-01-work-desktop-gemini-worker/plan.md`; boundary page:
+`design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md`; worker: `src/RimMandrake/rimflow/gemini_worker.py`.
+
+- Input: open ledger tickets with `provider == "gemini"`, `needs == "offline"`, an outcome check (`effect`), and no
+  active claim in `infrastructure/state/gemini_worker/claims.jsonl`. Inspect with `python3
+  src/RimMandrake/rimflow/gemini_worker.py select`.
+- Claims: land the `take` line in `infrastructure/state/gemini_worker/claims.jsonl` BEFORE starting work. On a push
+  race, sync, reread `claims.jsonl`, and take the next eligible ticket.
+- Refusals (in code): hand a marked ticket back with one line in `claims.jsonl` and `outside_reviewer_log.md` when it
+  lacks an outcome check, has `needs != "offline"`, asks for a live game, deploy, Windows build, systemd unit, control
+  store, account plan, or art install, is work of a held mod (`src/RimMandrake/rimflow/mod_owner_hold.json`) or faction
+  work, would touch a path held by another job in `infrastructure/agents/gemini_worker/hands_off.txt` (read after each
+  sync and fetched fresh from `origin/main` before each landing), or leaves two consecutive sessions with no landed
+  commit and no new log entry.
+- Loop and stops: loaded on Work Desktop by `infrastructure/agents/gemini_worker/install_launchd.sh`
+  (`com.mandrake.rimmandrake-gemini-worker`). Each pass checks `agy models` (exiting cleanly with one line if signed
+  out), syncs, honors `infrastructure/agents/gemini_worker/STOP` (writes state under the machine's agent storage root
+  and waits until removed), runs one fresh `agy` session using `gemini_lane.DEFAULT_MODEL`, runs one blind fresh read
+  beside any code fix via `roles/code_review.md` and `code_review_status.py` (no diff, no reasoning, no third read, no
+  `READ_FIX` ticket), verifies the outcome check locally, lands with `./publish`, and updates
+  `infrastructure/agents/gemini_worker/STATUS.md` (only on passes that changed something). Close nothing and write
+  nothing under `infrastructure/state/ledger/`; the Archmagi timer closes the ticket once the outcome check holds.
 
 ## The loop: one ticket at a time
 

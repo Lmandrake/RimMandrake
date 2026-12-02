@@ -347,6 +347,24 @@ def t_hands_off_blocks_landing_and_reads_fresh_after_sync_and_before_land():
     assert GW.matching_hands_off(["src/RimMandrake/rimflow/gemini_worker.py"], globs) == []
     assert GW.matching_hands_off([".claude/hooks/check.py"], [".claude/hooks/*"]) == [".claude/hooks/check.py"]
 
+    # Block owned by the Work Desktop Gemini worker for a specific ticket is exempt for that ticket only
+    block_ho = os.path.join(TMP, "hands_off_block.txt")
+    with open(block_ho, "w", encoding="utf-8") as f:
+        f.write(
+            "# Codex job gates_slim on SteveDesktop\n"
+            "src/RimMandrake/rimflow/cli.py\n"
+            "# The Gemini worker on the Work Desktop, by tickets that the Conductor marked\n"
+            "# (RIMMANDRAKE_OWN_TICKET_3). This block binds every job but that worker.\n"
+            "src/RimMandrake/rimflow/list_dispatch.py\n"
+            "src/RimMandrake/rimflow/list_effect.py\n"
+        )
+    own_globs = GW.read_hands_off(block_ho, ticket_id="RIMMANDRAKE_OWN_TICKET_3")
+    other_globs = GW.read_hands_off(block_ho, ticket_id="RIMMANDRAKE_OTHER_TICKET")
+    assert "src/RimMandrake/rimflow/cli.py" in own_globs, own_globs
+    assert "src/RimMandrake/rimflow/list_dispatch.py" not in own_globs, own_globs
+    assert "src/RimMandrake/rimflow/list_effect.py" not in own_globs, own_globs
+    assert "src/RimMandrake/rimflow/list_dispatch.py" in other_globs, other_globs
+
     # Dynamic re-read before landing catches a hands_off glob added AFTER sync and BEFORE landing
     reads = []
     published = []

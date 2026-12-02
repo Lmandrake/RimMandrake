@@ -166,27 +166,58 @@ def read_item_prose(repo, ticket_id):
         return f.read()
 
 
-def _parse_hands_off_lines(lines):
+_OWN_BLOCK_RX = re.compile(r"gemini\s+worker\s+on\s+the\s+work\s+desktop", re.I)
+_TICKET_ID_RX = re.compile(r"\bRIMMANDRAKE_[A-Z0-9_]+\b")
+
+
+def _block_exempt_for_worker(header_lines, ticket_id=None):
+    """Per hands_off.txt header: a block binds every job EXCEPT the job/ticket that the block names."""
+    if not header_lines:
+        return False
+    header = "\n".join(header_lines)
+    if not _OWN_BLOCK_RX.search(header):
+        return False
+    named_ids = _TICKET_ID_RX.findall(header)
+    if named_ids:
+        return bool(ticket_id and ticket_id in named_ids)
+    return True
+
+
+def _parse_hands_off_lines(lines, ticket_id=None):
     globs = []
+    header = []
+    in_paths = False
     for raw in lines:
         s = raw.strip()
-        if not s or s.startswith("#"):
+        if not s:
+            header = []
+            in_paths = False
+            continue
+        if s.startswith("#"):
+            if in_paths:
+                header = [s]
+                in_paths = False
+            else:
+                header.append(s)
+            continue
+        in_paths = True
+        if _block_exempt_for_worker(header, ticket_id=ticket_id):
             continue
         globs.append(s)
     return globs
 
 
-def read_hands_off(path):
-    """Parse path globs from `hands_off.txt` (ignoring blank lines and `#` comments)."""
+def read_hands_off(path, ticket_id=None):
+    """Parse path globs from `hands_off.txt` (skipping blocks owned by this worker/ticket)."""
     if not os.path.exists(path):
         return []
     with open(path, encoding="utf-8") as f:
-        return _parse_hands_off_lines(f.read().splitlines())
+        return _parse_hands_off_lines(f.read().splitlines(), ticket_id=ticket_id)
 
 
-def read_preland_hands_off(repo):
+def read_preland_hands_off(repo, ticket_id=None):
     """Re-read hands_off.txt before landing, fetching origin/main in git repos (fails closed on fetch error)."""
-    globs = list(read_hands_off(os.path.join(repo, HANDS_OFF_REL)))
+    globs = list(read_hands_off(os.path.join(repo, HANDS_OFF_REL), ticket_id=ticket_id))
     if os.path.exists(os.path.join(repo, ".git")):
         r_fetch = subprocess.run(["git", "fetch", "--quiet", "origin", "main"], cwd=repo,
                                  capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
@@ -195,7 +226,7 @@ def read_preland_hands_off(repo):
         r_show = subprocess.run(["git", "show", "origin/main:" + HANDS_OFF_REL], cwd=repo,
                                 capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
         if r_show.returncode == 0:
-            globs.extend(_parse_hands_off_lines(r_show.stdout.splitlines()))
+            globs.extend(_parse_hands_off_lines(r_show.stdout.splitlines(), ticket_id=ticket_id))
     return sorted(set(globs))
 
 
@@ -1096,7 +1127,8 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
         return {"action": "landed", "ticket": it.id, "sha": None, "already_held": True}
 
     prose = prose_fn(it.id)
-    brief = build_brief(it, prose=prose, hands_off_globs=hands_off_globs)
+    ticket_hands_off = read_hands_off(os.path.join(repo, HANDS_OFF_REL), ticket_id=it.id)
+    brief = build_brief(it, prose=prose, hands_off_globs=ticket_hands_off)
     session_dir = os.path.join(state_dir, "sessions", it.id, str(int(now_fn())))
     log_before = count_log_lines(repo)
 
@@ -1105,7 +1137,7 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     sess_res = run_sess(brief, model_name, repo, session_dir)
 
     # 5e. Re-read hands_off.txt BEFORE landing (including origin/main in git repos)
-    ho_preland_fn = preland_hands_off_reader or (lambda: read_preland_hands_off(repo))
+    ho_preland_fn = preland_hands_off_reader or (lambda: read_preland_hands_off(repo, ticket_id=it.id))
     chg_reader = changed_files_reader or (lambda: default_changed_files(repo))
     changed = [p for p in chg_reader() if p not in (CLAIMS_REL, STATUS_REL, LOG_REL)]
     revert_fn = reverter or (lambda ps: default_revert_files(repo, ps))
