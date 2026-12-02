@@ -112,11 +112,13 @@ def t_build_re_bakes_from_the_recorded_source(t: Path) -> list[str]:
     if len(got) != N or not all(np.array_equal(a, b) for a, b in zip(got, want)):
         return [f"build did not bake from the source (rc {r.returncode}): {r.stdout[-200:]}{r.stderr[-300:]}"]
     soft = np.array(striped())
-    soft[60, 70, 3] = 251                            # a resampled body pixel
+    soft[60, 70, 3] = 250                            # boundary pixel: at opaque_from -> made solid
+    soft[60, 71, 3] = 251                            # above opaque_from -> made solid
+    soft[60, 72, 3] = 249                            # below opaque_from -> left unchanged
     Image.fromarray(soft, "RGBA").save(src / "soft.png")
     m = FC.source_master({"path": str(src / "soft.png"), "rev": None, "pad": 0, "opaque_from": 250}, SIZE)
-    if m[60, 70, 3] != 255 or m[0, 0, 3] != 0:
-        return [f"opaque_from 250 did not make alpha 251 solid (got {m[60, 70, 3]}) or touched clear pixels"]
+    if m[60, 70, 3] != 255 or m[60, 71, 3] != 255 or m[60, 72, 3] != 249 or m[0, 0, 3] != 0:
+        return [f"opaque_from 250 wrong: 250->{m[60, 70, 3]}, 251->{m[60, 71, 3]}, 249->{m[60, 72, 3]}, 0->{m[0, 0, 3]}"]
     return []
 
 
@@ -170,16 +172,29 @@ BELLY_CFG = {"master": 1, "falloff": 0, "protect": [[[60, 30], [100, 30], [100, 
 
 
 def t_keep_pale_keeps_the_belly_in_the_plate(t: Path) -> list[str]:
-    m = np.asarray(bellied())
+    im = bellied()
+    # A pale wing-tip spot separated from the protected belly by brown wing pixels: must stay in the wing layer.
+    ImageDraw.Draw(im).rectangle([24, 55, 32, 70], fill=(200, 196, 190, 255))
+    m = np.asarray(im)
     rule = {"min_value": 140, "max_sat": 0.16}
     _, w0 = FC.split(m, BELLY_CFG)
     plate, w1 = FC.split(m, dict(BELLY_CFG, keep_pale=rule))
+    xs = np.arange(SIZE)[None, :]
     pale = (m[..., :3].min(-1) > 180) & (m[..., 3] > 0)
-    before, after = int(((w0[0][..., 3] > 0) & pale).sum()), int(((w1[0][..., 3] > 0) & pale).sum())
+    belly_pale = pale & (xs >= 40)
+    wing_spot = pale & (xs < 40)
+    before = int(((w0[0][..., 3] > 0) & belly_pale).sum())
+    after = int(((w1[0][..., 3] > 0) & belly_pale).sum())
+    in_plate = int(((plate[..., 3] > 0) & belly_pale).sum())
+    spot_in_wing = int(((w1[0][..., 3] > 0) & wing_spot).sum())
     brown_kept = int(((w1[0][..., 3] > 0) & ~pale).sum()) == int(((w0[0][..., 3] > 0) & ~pale).sum())
     out = []
     if not (before > 100 and after == 0):
         out.append(f"belly in the wing layer: {before} px without keep_pale, {after} with it (want >100, then 0)")
+    if in_plate != int(belly_pale.sum()):
+        out.append(f"belly pale pixels did not stay in plate: {in_plate} of {int(belly_pale.sum())}")
+    if spot_in_wing != int(wing_spot.sum()):
+        out.append(f"disconnected pale wing spot left the wing layer: {spot_in_wing} of {int(wing_spot.sum())}")
     if not brown_kept:
         out.append("keep_pale moved brown wing pixels out of the wing layer")
     return out
