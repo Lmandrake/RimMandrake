@@ -1793,3 +1793,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: two sessions in a row left with no landed commit and no new log entry
 - machine: MT-515497
+
+## RIMMANDRAKE_PREDICT_IGNITION_STALLS_CARD_BY_CARD_BEFORE_START   2026-12-02 15:45 PST
+- result: HANDED BACK
+- why: two sessions in a row left with no landed commit and no new log entry
+- machine: MT-515497
