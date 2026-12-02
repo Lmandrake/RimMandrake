@@ -41,7 +41,7 @@ def verdict(st, why, route=None, hole=False, then=None):
 
 def park_of(x, waits, blocked, now, epoch, end=None):
     """-> (kind, end condition or None) of a park that holds `x` now, or None when none holds. waits: the open items its
-    block waits on (list_dispatch.block_facts); blocked: a block with no open predecessor still holds. end(x) -> the
+    block waits on (start_check.block_facts); blocked: a block with no open predecessor still holds. end(x) -> the
     lane's own end of that block (lane_block_end), or None; without it, the kinds below decide alone."""
     if x.wait_until:
         t = epoch(x.wait_until)
@@ -186,6 +186,7 @@ def gather(now=None):
     import mod_owner_hold as MOH
     import model as LM
     import mod_work as MW
+    import start_check as SC
     import work_bundle as WB
     now = time.time() if now is None else now
     w = LE._world()
@@ -220,7 +221,7 @@ def gather(now=None):
         return rb_cache[mod]
 
     def park(x):
-        waits, blocked = LD.block_facts(w, x, now)
+        waits, blocked = SC.block_facts(w, x, now)
         return park_of(x, waits, blocked, now, LM.epoch, end=lambda y: lane_block_end(y, system, cfg, now))
 
     def shape_due(x):
