@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """selftest_detached_helper.py — the detached launcher (CONDUCTOR_RESTART_REDESIGN_NEVER_FREEZE_HIM).
 
-All in a temp state dir with a faked runner: no systemd unit, no claude, no clone, no rimflow write, no real log.
+All in a temp state dir with a faked runner: no systemd unit, no claude, no real clone, ledger write, or log.
   refuse     an unknown item, a blind ledger read, a bad model, an empty brief, an out-of-range bound: nothing starts
   argv       role_launch's shape: systemd-run --user, claude_bounded.sh -p, the model, RuntimeMaxSec and the scope
              bound, spend_watchdog --cap-usd (never --max-budget-usd), ExecStopPost=finish, RM_DISPATCHER_STATE for the finish step, the brief footer
@@ -2207,6 +2207,7 @@ def t_a_despite_load_launch_notes_the_item_in_the_ledger():
     import contextlib
     import io
     import machine_line as ML
+    import selftest_ledger_landing as LL
 
     item = "SOME_ITEM_TO_BUILD"
     reason = "urgent publish fix cannot wait for Archmagi load"
@@ -2219,18 +2220,17 @@ def t_a_despite_load_launch_notes_the_item_in_the_ledger():
     def run_case(extra_argv, reading, systemd_rc=0, note_rc=None):
         root = tempfile.mkdtemp(prefix="despite_load_", dir=TMP)
         state = os.path.join(root, "state")
-        clone = os.path.join(root, "clone")
+        with patch.object(LL, "TMP", root):
+            clone = LL.fixture("launch")
         _bounded(clone)
-        led = os.path.join(root, "ledger")
-        ev_dir = os.path.join(led, "events")
-        os.makedirs(ev_dir, exist_ok=True)
-        items_dir = os.path.join(root, "items")
-        os.makedirs(items_dir, exist_ok=True)
-        bench_shard = os.path.join(ev_dir, "BENCH.jsonl")
+        bench_shard = os.path.join(clone, LL.SEAT_SHARD)
         with open(bench_shard, "w", encoding="utf-8") as fh:
             fh.write(json.dumps({"seat": "BENCH", "event": "file", "id": item, "title": "t", "kind": "fix",
                                  "for": "BENCH", "ts": "2026-12-02T20:00:00Z", "tsn": 1796241600000000000},
                                 separators=(",", ":")) + "\n")
+        LL.git(clone, "add", "--", LL.SEAT_SHARD)
+        LL.git(clone, "commit", "-m", "file the fixture item", "--", LL.SEAT_SHARD)
+        LL.git(clone, "push", "origin", "HEAD:main")
 
         note_calls = []
         sysd_calls = []
@@ -2239,14 +2239,15 @@ def t_a_despite_load_launch_notes_the_item_in_the_ledger():
             if argv[:2] in (["git", "fetch"], ["git", "grep"]):
                 return fake_origin_git(argv, kw)
             if len(argv) >= 4 and argv[1].endswith("cli.py") and argv[2] == "note":
-                note_calls.append((list(argv), dict(kw)))
+                note_calls.append((list(argv), kw.get("cwd")))
                 if note_rc is not None:
                     return R(note_rc, "WRITTEN, NOT PUBLISHED: simulated push failure")
-                # Run the real cli.py note against the isolated temp ledger (without --publish pushing to origin)
-                exec_argv = [sys.executable, real_cli] + [a for a in argv[2:] if a != "--publish"]
-                env = dict(os.environ, RIMFLOW_LEDGER=os.path.join(led, "events.jsonl"), RIMFLOW_ITEMS=items_dir)
-                r = subprocess.run(exec_argv, cwd=root, capture_output=True, text=True, env=env, timeout=30)
-                return r
+                # The real note and publish run against the fixture's bare origin.
+                with patch.object(LL, "TMP", root):
+                    env = LL.cli_env(clone)
+                env["RIMFLOW_SEAT"] = kw.get("env", os.environ)["RIMFLOW_SEAT"]
+                return subprocess.run([sys.executable, real_cli, *argv[2:]], cwd=clone,
+                                      capture_output=True, text=True, env=env, timeout=60)
             sysd_calls.append((list(argv), dict(kw)))
             return R(systemd_rc, "systemd-run failed" if systemd_rc else "")
 
@@ -2264,7 +2265,7 @@ def t_a_despite_load_launch_notes_the_item_in_the_ledger():
         DH.launch = wrapped_launch
         buf = io.StringIO()
         try:
-            with contextlib.redirect_stdout(buf):
+            with contextlib.redirect_stdout(buf), patch.dict(os.environ, {"RIMFLOW_SEAT": "BUILD"}):
                 try:
                     rc = DH.main(["launch", "--seat", "BENCH", "--item", item, "--brief", "Do the work.",
                                   "--model", "sonnet", "--budget-usd", "5", "--clone", clone] + extra_argv)
@@ -2273,7 +2274,8 @@ def t_a_despite_load_launch_notes_the_item_in_the_ledger():
         finally:
             DH.launch, DH.LOAD_READER, DH.PARK_READER, os.environ["RM_DISPATCHER_STATE"] = saved
 
-        events = [json.loads(ln) for ln in open(bench_shard, encoding="utf-8") if ln.strip()]
+        LL.git(clone, "fetch", "--quiet", "origin", "main")
+        events = [json.loads(ln) for ln in LL.git(clone, "show", "origin/main:" + LL.SEAT_SHARD).splitlines()]
         notes = [e for e in events if e.get("event") == "note" and e.get("id") == item]
         rdir = DH.runs_dir(state, create=False)
         units = [f[:-5] for f in os.listdir(rdir) if f.endswith(".json")] if os.path.isdir(rdir) else []
@@ -2283,16 +2285,19 @@ def t_a_despite_load_launch_notes_the_item_in_the_ledger():
     # 1. --despite-load over the line: launches AND leaves one `note` event on the item with reason + 3 load readings
     rc, text, sysd, ncalls, notes, rec, clone = run_case(["--despite-load", reason], over)
     check(rc == 0 and len(sysd) == 1, "despite-load: launch succeeded (rc %s, %d systemd calls)" % (rc, len(sysd)))
-    check(len(ncalls) == 1 and ncalls[0][1].get("cwd") == clone and "--publish" in ncalls[0][0]
+    check(len(ncalls) == 1 and ncalls[0][1] == clone and "--publish" in ncalls[0][0]
           and ncalls[0][0][2:4] == ["note", item],
           "despite-load: one cli.py note --publish call on the item from the clone (%r)" % (ncalls,))
     nt = (notes[0].get("text") or "") if notes else ""
     check(len(notes) == 1 and reason in nt,
-          "despite-load: ledger holds one `note` event on %s whose text holds the reason (%d notes, %r)"
+          "despite-load: origin/main's BENCH shard holds one `note` on %s with the reason (%d notes, %r)"
           % (item, len(notes), nt[:200]))
     check(all(("%.1f" % over[k]) in nt for k in ("load1", "load5", "load15")) and "14 cores" in nt
           and "--despite-load" in nt,
           "despite-load: ledger note text holds all three load readings (1m/5m/15m) and cores (%r)" % (nt[:200],))
+
+    check((rec or {}).get("despite_load_note", "").startswith("published "),
+          "despite-load: launch records a published note (%r)" % (rec or {}).get("despite_load_note"))
 
     # 2. Normal launch without --despite-load: no ledger note
     rc2, _text2, sysd2, ncalls2, notes2, _rec2, _c2 = run_case([], under)

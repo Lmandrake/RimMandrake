@@ -3385,9 +3385,12 @@ def record_despite_load_note(rec, unit, clone, root, runner):
     text = despite_load_note_text(unit, why, rec.get("load_at_launch"))
     argv = ["python3", cli, "note", rec["item"], "--text", text, "--seat", rec["seat"],
             "--why", "detached launch over load line", "--publish"]
+    # The caller's seat can differ from the launched run's. rimflow resolves the environment before --seat.
+    env = dict(os.environ, RIMFLOW_SEAT=rec["seat"])
     warn = None
     try:
-        r = runner(argv, cwd=clone, capture_output=True, text=True, timeout=21600, stdin=subprocess.DEVNULL)  # budget: class=publish
+        r = runner(argv, cwd=clone, env=env, capture_output=True, text=True,
+                   timeout=21600, stdin=subprocess.DEVNULL)  # budget: class=publish
     except (OSError, subprocess.SubprocessError) as e:
         status = "failed (%s: %s)" % (type(e).__name__, e)
         warn = "WARNING: --despite-load ledger note %s" % status
