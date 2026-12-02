@@ -36,10 +36,10 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_contin
 ## PROMISES (each one is owed a check of the same name)
 
 - **a-small-session-resumes.** A continuation of a run whose session has a transcript and a context under
-  `RESUME_WHOLE_MAX_TOKENS` resumes that session, whatever the time since the run ended, and whether or not a progress
+  the applicable limit resumes that session, whatever the time since the run ended, and whether or not a progress
   record exists. A blind role still starts fresh (run-end-continue page, `a-blind-role-never-resumes`).
 - **a-large-session-with-a-progress-record-starts-fresh.** A continuation of a run whose session context is at or over
-  `RESUME_WHOLE_MAX_TOKENS`, when a progress record exists, launches with no `resume_session`. Its brief is the header,
+  the applicable limit, when a progress record exists, launches with no `resume_session`. Its brief is the header,
   the progress record (each note whole, oldest first) and the previous run's brief. The record carries `continue_how`
   `fresh` and a `continue_fresh_why` that names the context and the threshold.
 - **a-large-session-without-a-progress-record-resumes.** The same large session with no progress record resumes, so no
@@ -82,7 +82,10 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_contin
 
 ## LIMITS
 
-- `RESUME_WHOLE_MAX_TOKENS` = 150,000 (`left_open_continue.py`). Danger: a resume carries the session's whole context
+- `RESUME_WHOLE_MAX_TOKENS` = 150,000 for a manual resume and for automatic continuations without a LEFT OPEN
+  checkpoint (`left_open_continue.py`). The 350,000-token checkpoint limit and its evidence are on the
+  [Warm runs boundary](../2026-12-01-slender-pipeline/warm-runs/boundary.md).
+  Danger: a resume carries the session's whole context
   into every request, and on a cache miss (past the 1 h cache life, or on a model change) its first request writes all
   of it again. Evidence, 2026-11-21 (`results.md` §(1)): three resumes of 252k to 362k contexts cost 0.72M to 1.20M
   weighted_v2 in their first request, 29% to 48% of a 2.5M cap; the one warm resume (306k) still spent 50% of its run

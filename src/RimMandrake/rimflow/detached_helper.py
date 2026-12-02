@@ -1703,7 +1703,8 @@ def drain_refusal(now, extra=None, resume_session=None, path=None):
     that is missing or old is COULD NOT LOOK, and nothing new starts. On the deciding machine a gate that cannot answer
     refuses nothing (a broken tool must not hold every launch) and says so on stderr.
     path: a test's notice file; then only that notice is read."""
-    carried = bool((extra or {}).get("continued_from") or resume_session)
+    extra = extra or {}
+    carried = not extra.get("continue_new_account_gate") and bool(extra.get("continued_from") or resume_session)
     try:
         AP = _account_plan()
         if path is not None:

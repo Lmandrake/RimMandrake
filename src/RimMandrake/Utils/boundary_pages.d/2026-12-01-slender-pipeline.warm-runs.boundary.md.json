@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-slender-pipeline/warm-runs/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_left_open_continue.py"
+}

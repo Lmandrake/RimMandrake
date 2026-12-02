@@ -21,6 +21,9 @@ import os
 import re
 import sys
 import tempfile
+from pathlib import Path
+from subprocess import CompletedProcess
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_left_open_continue_")
@@ -723,6 +726,19 @@ def t_a_blind_role_never_resumes():
           str(LAUNCHES[-1].get("extra") if LAUNCHES else None))
 
 
+def t_a_builder_heading_about_blindness_keeps_its_checkpoint():
+    brief = "# Fix blind boundary in left_open_continue.py\n\nRepair the continuation code."
+    plant_session(context=300000)
+    for sid, want_resume in ((SID, True), ("no-transcript-here", False)):
+        rec = resumable(session=sid, brief=brief)
+        res = resume_go(rec, T0 + 660)
+        launch = LAUNCHES[-1] if LAUNCHES else {}
+        check("a-builder-heading-about-blindness-keeps-its-checkpoint: " + ("resume" if want_resume else "fresh"),
+              res.get("act") == "continued" and bool(launch.get("resume_session")) == want_resume
+              and LEFT in launch.get("brief", "") and not (launch.get("env") or {}).get("RM_FRESH_ROLE"),
+              str(launch.get("extra")))
+
+
 # ---------------------------------------------------------------- a run that a Conductor stop order ended
 # RIMMANDRAKE_CONTINUE_A_RUN_THE_CONDUCTOR_STOPPED_VOIDED_MEANS_NO_CARRY_ON (2:23 PM PST 2026-11-24): two runs stopped
 # at an easy spot for the account switch wrote LEFT OPEN notes and read "the run is voided"; the Conductor relaunched
@@ -750,6 +766,126 @@ def _plan_dir(name, notice):
     with open(os.path.join(pd, "log.jsonl"), "w") as f:
         f.write(json.dumps({"do": "normal", "at": notice["at"]}) + "\n")
     return pd
+
+
+def switched_checkpoint(context, *, fresh_role=None):
+    """Exercise the continuation and launch doors. Only systemd and the host login are simulated."""
+    import control as C
+    import run_host
+
+    sid = "cccccccc-2222-3333-4444-%012d" % N[0]
+    if context is not None:
+        plant_session(sid, context)
+    env = {"RM_PICKED_ACCOUNT": "old-account", "RM_ATTEMPT_ID": "old-remote-attempt"}
+    if fresh_role:
+        env["RM_FRESH_ROLE"] = fresh_role
+    rec = resumable(env=env, brief="Read the assigned files.", account="old-account",
+                    out={"session_id": sid, "result": "saved", "usage": {}})
+    now = rec["at"] + 700
+    gates = Gates().as_dict()
+    checkpoint = "LEFT OPEN: the account switch interrupted this run. Prior attempt's private conclusion."
+    _planned(rec, {"state": "doing", "notes": [dict(note(checkpoint, now - 60), id=rec["item"])]}, now=now)
+    drain = _plan_dir(rec["unit"] + "-drain", {"state": "soft", "drain": True,
+                                             "account": "old-account", "at": DH.iso(now)})
+    switched = _plan_dir(rec["unit"] + "-switched", {"state": "none", "account": "new-account",
+                                                    "at": DH.iso(now + 60)})
+    clone = Path(TMP, "successors", rec["item"])
+    bound = clone / "src/RimMandrake/Utils/claude_bounded.sh"
+    bound.parent.mkdir(parents=True)
+    bound.touch()
+    admissions = []
+    login = "old-account"
+    bind = run_host.bind_account
+
+    def runner(argv, **kwargs):
+        if argv[:2] == ["git", "grep"]:
+            event = json.dumps({"event": "file", "id": rec["item"]}, separators=(",", ":"))
+            return CompletedProcess(argv, 0, event, "")
+        return CompletedProcess(argv, 0, "", "")
+
+    def admit(argv, spec, **kwargs):
+        admissions.append((argv, spec))
+        return CompletedProcess(argv, 0, "", "")
+
+    def launch(*args, **kwargs):
+        kwargs.update(runner=runner, known={rec["item"]}, clone=str(clone), events_dir=os.path.join(TMP, "events"))
+        return DH.launch(*args, **kwargs)
+
+    def step(at, plan_dir):
+        return LOC.run(rec["unit"], now=at, gates=gates, reader=open_reader(), projects=PROJECTS,
+                       plan_dir=plan_dir, launch_fn=launch)
+
+    with (patch.object(C, "launch_unit", admit), patch.object(DH._RL(), "unit_state", return_value="not-found"),
+          patch.object(run_host, "bind_account", side_effect=lambda picked: bind(picked, lambda: login))):
+        with patch.dict(os.environ, {"RM_PICKED_ACCOUNT": login}):
+            held = step(now + 10, drain)
+        waited = DH.read_record(rec["unit"]).get("continue_waits")
+        check("checkpoint parks without launching while the old account drains",
+              waited and "waits for the account switch" in held.get("why", "") and not admissions, str(held))
+        LOC.kick_waiting(now + 30, plan_dir=drain, gates=gates)
+        check("the timed pass leaves a checkpoint parked during the drain", not admissions,
+              str([spec["unit"] for _, spec in admissions]))
+        login = "new-account"
+        LOC.kick_waiting(now + 60, plan_dir=switched, gates=gates)
+        unit = rec["unit"] + "-continue"
+        kicks = [spec["unit"] for _, spec in admissions if spec["family"] == "left_open_continue"]
+        check("the timed pass releases the checkpoint after the switch", kicks == [unit], str(kicks))
+        with patch.dict(os.environ, {"RM_PICKED_ACCOUNT": login}):
+            result = step(now + 61, switched)
+            step(now + 62, switched)
+    launches = [argv for argv, spec in admissions if spec["family"] == "detached"]
+    child = DH.read_record(result["new"]) if result.get("act") == "continued" else {}
+    check("one successor binds the new account with a new launch attempt",
+          len(launches) == 1 and child.get("account") == login and child.get("attempt") != "old-remote-attempt",
+          str(result))
+    return child, launches[0] if launches else [], sid, checkpoint
+
+
+def t_a_checkpoint_resumes_on_the_next_account():
+    child, argv, sid, _ = switched_checkpoint(300000)
+    copied = Path(DH.project_dir(child["clone"], PROJECTS), sid + ".jsonl") if child else None
+    check("a-checkpoint-resumes-on-the-next-account",
+          child.get("resume_session") == sid and "--resume" in argv and argv[argv.index("--resume") + 1] == sid
+          and copied.is_file() and DH.context_tokens(copied) == 300000, str(child.get("continue_fresh_why")))
+
+
+def t_an_unusable_checkpoint_starts_fresh():
+    for context in (None, 350000):
+        child, argv, _, checkpoint = switched_checkpoint(context)
+        brief = Path(child["brief_src"]).read_text(encoding="utf-8") if child else ""
+        why = "no transcript" if context is None else "at or over 350000"
+        check("an-unusable-checkpoint-starts-fresh: %s" % why,
+              argv and "--resume" not in argv and checkpoint in brief
+              and why in child.get("continue_fresh_why", ""), str(child.get("continue_fresh_why")))
+
+
+def t_a_blind_checkpoint_starts_fresh():
+    child, argv, _, checkpoint = switched_checkpoint(100000, fresh_role="coverage judge")
+    brief = Path(child["brief_file"]).read_text(encoding="utf-8") if child else ""
+    check("a-blind-checkpoint-starts-fresh",
+          argv and "--resume" not in argv and "coverage judge" in child.get("continue_fresh_why", "")
+          and "Read the assigned files." in brief and checkpoint not in brief, str(child.get("continue_fresh_why")))
+
+
+def t_a_drain_at_launch_parks_the_checkpoint_again():
+    """The initial account check can pass before the launch door observes a new drain."""
+    rec = resumable(session=SID)
+    now = rec["at"] + 700
+    _planned(rec, {"state": "doing", "notes": [dict(note(LEFT, now - 60), id=rec["item"])]}, now=now)
+    switched = _plan_dir(rec["unit"] + "-open", {"state": "none", "at": DH.iso(now)})
+    drain = _plan_dir(rec["unit"] + "-late-drain", {"state": "soft", "drain": True, "at": DH.iso(now)})
+
+    def launch(*args, **kwargs):
+        why = DH.drain_refusal(now, kwargs["extra"], kwargs.get("resume_session"),
+                               path=os.path.join(drain, "notice.json"))
+        return (2, why) if why else fake_launch(*args, **kwargs)
+
+    result = LOC.run(rec["unit"], now=now, gates=Gates().as_dict(), reader=open_reader(), projects=PROJECTS,
+                     plan_dir=switched, launch_fn=launch)
+    saved = DH.read_record(rec["unit"])
+    check("a-drain-at-launch-parks-the-checkpoint-again",
+          not LAUNCHES and saved.get("continue_waits") and not saved.get("continue_claim")
+          and "waits for the account switch" in result.get("why", ""), str(result))
 
 
 def t_a_run_stopped_at_an_easy_spot_with_a_left_open_note_is_continued():
@@ -973,6 +1109,9 @@ def main():
               t_an_open_lane_item_is_its_own_target, t_a_refused_continuation_spends_no_daily_slot,
               t_an_alarm_whose_log_write_failed_is_retried, t_the_alarm_honours_the_run_root,
               t_the_run_end_note_carries_no_spend_sentence, t_a_blind_role_never_resumes,
+              t_a_builder_heading_about_blindness_keeps_its_checkpoint,
+              t_a_checkpoint_resumes_on_the_next_account, t_an_unusable_checkpoint_starts_fresh,
+              t_a_blind_checkpoint_starts_fresh, t_a_drain_at_launch_parks_the_checkpoint_again,
               t_a_run_stopped_at_an_easy_spot_with_a_left_open_note_is_continued,
               t_a_stop_that_ends_the_work_is_never_continued, t_a_hand_void_beside_a_stop_still_bars_the_carry_on,
               t_a_stopped_run_waits_for_the_account_gate_as_a_new_run, t_a_stopped_run_waits_for_its_stop_switch_to_lift,

@@ -370,8 +370,12 @@ def t_blind_roles_get_none():
     with tempfile.TemporaryDirectory() as d:
         unit = "rm-detached-blind-judge"
         at = DH._epoch(EVENTS[2]["ts"])
+        brief_src = os.path.join(d, "judge.md")
+        assignment = "Review the assigned files and record your verdict."
+        with open(brief_src, "w", encoding="utf-8") as f:
+            f.write(assignment)
         rec = {"unit": unit, "item": IT, "seat": "BENCH", "at": at, "result": "success (exited 0)",
-               "env": {"RM_CONTROL_STAGE": "blind_challenge"}}
+               "brief_src": brief_src, "env": {"RM_CONTROL_STAGE": "blind_challenge"}}
         opened = {"state": "doing", "notes": [ev("note", 7, text="LEFT OPEN: finish the remaining checks")]}
         gates = dict.fromkeys(LOC.GATES, lambda _: None)
         rec["continue_plan"] = LOC.plan(rec, opened, {}, now=at + 8, gates=gates, root=d)
@@ -389,7 +393,8 @@ def t_blind_roles_get_none():
                         plan_dir=os.path.join(d, "no_account_notice"))     # never the live account's drain
         msg = launched.get("brief", "")
         chk(lambda: r["act"] == "continued" and not launched.get("resume_session")
-            and launched["extra"]["continue_how"] == "fresh" and opened["notes"][0]["text"] in msg,
+            and launched["extra"]["continue_how"] == "fresh" and assignment in msg
+            and opened["notes"][0]["text"] not in msg,
             "blind-roles-get-none: a blind_challenge with a LEFT OPEN note continues fresh")
         chk(lambda: "You start fresh (blind judge)" in msg and "ITEM PACKET" not in msg and "cli.py show" not in msg,
             "blind-roles-get-none: a blind_challenge continuation has no item packet or show command")

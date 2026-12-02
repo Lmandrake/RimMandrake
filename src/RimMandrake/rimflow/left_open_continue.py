@@ -39,7 +39,8 @@ a `pipe off` switch on its scope; a gate that cannot be read is a named no. At m
 carries no spend, cap or remainder (owner 2026-11-16: no launched agent is told its spend).
 
 The continuation RESUMES the ended session (`--resume`) when its transcript is found and its last context is under
-RESUME_WHOLE_MAX_TOKENS, whatever the time since it ended; the prompt is then the header alone. A larger (or unreadable)
+the applicable limit, whatever the time since it ended; the prompt is then the header alone. A LEFT OPEN checkpoint
+uses CHECKPOINT_RESUME_MAX_TOKENS and waits for the new-run account gate. A larger (or unreadable)
 context starts FRESH when the run left a progress record (PROGRESS: or LEFT OPEN: notes on its item since its chain
 began): the brief is the header, that record and the previous brief, and the record names why (continue_fresh_why).
 With no progress record it resumes anyway, so nothing is lost (continue_resume_why). The Conductor's manual
@@ -77,13 +78,19 @@ BULLET_ID_RX = re.compile(r"^\s*[-*]\s+`([A-Z][A-Z0-9_]{7,})`", re.M)
 # weighted_v2 in that one request, 29-48% of a 2.5M cap; a fresh sitting starts at 74k-105k. Past this, a run that left a
 # progress record starts fresh from it (design/specs/2026-11-21-live-sitting-context-burn/boundary.md LIMITS).
 RESUME_WHOLE_MAX_TOKENS = 150000
+# LEFT OPEN checkpoints use the Dec 1 Gemini audit's 350k proposal, below the 400k holder ceiling. A cache miss
+# can still rewrite the whole context at the cost above. Audit §5 and §8 measured 440k median cold startup and
+# 48 continuations taking 79.2 run-hours. Keep the checkpoint context to save elapsed time rebuilding it.
+CHECKPOINT_RESUME_MAX_TOKENS = 350000
 PROGRESS_HEADS = ("PROGRESS:", "LEFT OPEN:")
 RELOAD_PHRASE = "state saved, restart me"
 CONDUCTOR_PROJECTS = None      # the transcripts' projects dir for conductor_resume (None: detached_helper's default)
-BLIND_STAGES = ("blind_challenge",)
 BLIND_VERBS = ("JUDGE", "CHALLENGE", "PILOT", "EXAMINE")     # maturation_dispatch.JUDGE_VERBS, and the exam's
 ROLE_RX = re.compile(r"\byou are (?:a|an|the)\s+(?:[\w-]+\s+){0,2}?(judge|reviewer|reader|examiner|challenger)\b", re.I)
-TITLE_RX = re.compile(r"\b(blind|fresh read(?:er)?|second reader|naive judge|independent (?:read|review|judge))\b", re.I)
+# A heading that assigns the role can identify an old launch. A heading about fixing its code cannot.
+TITLE_RX = re.compile(r"^#+\s*(?:(?:a|the|one)\s+)?(blind (?:judge|challenge|read(?:er)?|review|round)|"
+                      r"fresh read(?:er)?|second reader|naive judge|independent (?:read|review|judge)|"
+                      r"coverage judge|examiner|challenger)\b", re.I)
 TERMINAL = ("done", "dropped", "superseded")     # model.TERMINAL, without importing the ledger here
 READ_STATES = r"""
 import json, os, sys
@@ -509,23 +516,24 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
 
 def blind_role(rec, target=None):
     """-> the blind role this run holds (a judge, reader, examiner, challenger, coverage judge: its point is NOT to
-    carry another's context), or None. Read from its stage, its item names and the opening of its brief; a builder whose
-    brief only names a judge as its subject is not one. A false yes costs only a fresh start, as before resume existed."""
-    st = (rec.get("env") or {}).get("RM_CONTROL_STAGE")
-    if st in BLIND_STAGES:
-        return "stage %s" % st
+    carry another's context), or None. Read the launch's role or stage, its item names and the opening of its brief.
+    A builder whose brief only names blind work as its subject keeps its checkpoint."""
+    import item_packet
+    b = brief_of(rec)
+    role = item_packet.role_of(b, rec.get("env"))
+    if role:
+        return role
     for it in (rec.get("item"), target):     # BLIND and a judge's verb: its slot-2 verb, or any word of an old name
         s = str(it or "").upper()
         verbs = [s[12:].split("_", 1)[0]] if s.startswith("RIMMANDRAKE_") else s.split("_")
-        if "BLIND" in s and any(v in BLIND_VERBS for v in verbs):
+        if "BLIND" in s.split("_") and any(v in BLIND_VERBS for v in verbs):
             return "item %s" % it
-    b = brief_of(rec)
     m = ROLE_RX.search(b[:800])  # cut-ok: search the brief header for a role
     if m:
         return "its brief says %r" % m.group(0)
     first = next((ln for ln in b.splitlines() if ln.strip()), "")
-    m = TITLE_RX.search(first) if first.lstrip().startswith("#") else None
-    return "its brief's title says %r" % m.group(0) if m else None
+    m = TITLE_RX.match(first.lstrip())
+    return "its brief's title starts with %r" % m.group(1) if m else None
 
 
 def chain_start(rec, root=None):
@@ -560,12 +568,12 @@ def progress_block(progress):
     return "\n".join(lines) + "\n"
 
 
-def whole_or_fresh(ctx, progress):
+def whole_or_fresh(ctx, progress, limit=RESUME_WHOLE_MAX_TOKENS):
     """The one rule. -> (resume?, why). ctx: the session's last context in tokens, or None when unreadable."""
-    if ctx is not None and ctx < RESUME_WHOLE_MAX_TOKENS:
-        return True, "its context of %d tokens is under %d: it resumes" % (ctx, RESUME_WHOLE_MAX_TOKENS)
-    size = ("its context of %d tokens is at or over %d" % (ctx, RESUME_WHOLE_MAX_TOKENS) if ctx is not None else
-            "its context is UNMEASURED (no main-thread usage), counted as at or over %d" % RESUME_WHOLE_MAX_TOKENS)
+    if ctx is not None and ctx < limit:
+        return True, "its context of %d tokens is under %d: it resumes" % (ctx, limit)
+    size = ("its context of %d tokens is at or over %d" % (ctx, limit) if ctx is not None else
+            "its context is UNMEASURED (no main-thread usage), counted as at or over %d" % limit)
     if progress:
         return False, "%s, and it left a progress record (%d note(s)): a fresh session starts from it" % (
             size, len(progress))
@@ -583,14 +591,19 @@ def resume_choice(rec, p, now, projects=None):
     role = blind_role(rec, p.get("target"))
     if role:
         return None, "a blind role (%s) always starts fresh, never in a session that holds earlier context" % role, None
-    import stop_resume as SR
-    sid = rec.get("session") or rec.get("session_id")
-    if not (sid and DH.find_transcript(sid, projects)):
+    import role_launch as RL
+    res = RL.read_result(dict(rec))
+    result_sid = res.get("session_id") if isinstance(res, dict) else None
+    candidates = (result_sid, rec.get("session_id"), rec.get("resume_session"), rec.get("session"))
+    sid = next((s for s in candidates if isinstance(s, str) and DH.SESSION_RE.fullmatch(s)), None)
+    if not sid:
+        import stop_resume as SR
         sid = SR.session_of(rec, projects)
     t = DH.find_transcript(sid, projects) if sid else None
     if not t:
         return None, "no transcript of its session was found", None
-    resume, why = whole_or_fresh(DH.context_tokens(t), p.get("progress") or [])
+    limit = CHECKPOINT_RESUME_MAX_TOKENS if p.get("note") else RESUME_WHOLE_MAX_TOKENS
+    resume, why = whole_or_fresh(DH.context_tokens(t), p.get("progress") or [], limit)
     return (sid, None, why) if resume else (None, why, None)
 
 
@@ -788,6 +801,13 @@ def continued_line(unit, rec, p, new, lad, sid, fresh_why):
         unit, rec["item"], p.get("why"), new, p["target"], how, p["n"], MAX_PER_DAY)
 
 
+def wait_for_account(rec, now, why, root):
+    rec["continue_waits"] = {"at": now, "why": why}
+    DH.write_record(rec, root)
+    journal({"at": DH.iso(now), "unit": rec["unit"], "item": rec.get("item"), "act": "waits", "why": why}, root)
+    return {"unit": rec["unit"], "act": "none", "why": "waits for the account switch: " + why[:200]}  # cut-ok: terminal display
+
+
 def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, reader=None, projects=None,
         plan_dir=None):
     """The continuation unit's step: launch the planned continuation once. -> {act, why, ...}. plan_dir: a test's
@@ -813,12 +833,10 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
             if p.get("bundle") and not why.startswith(("already continued", "another continuation step")):
                 bundle_unstarted(p["bundle"], "the continuation step refused: " + why, now)
         return {"unit": unit, "act": "none", "why": why}
-    waits_for = account_end_wait(now, plan_dir, carried=not p.get("stopped"))
+    new_account_gate = needs_new_account_gate(p)
+    waits_for = account_end_wait(now, plan_dir, carried=not new_account_gate)
     if waits_for:       # its run was told to save and end because the account ends: kick_waiting starts it after
-        rec["continue_waits"] = {"at": now, "why": waits_for}
-        DH.write_record(rec, root)
-        journal({"at": DH.iso(now), "unit": unit, "item": rec.get("item"), "act": "waits", "why": waits_for}, root)
-        return {"unit": unit, "act": "none", "why": "waits for the account switch: " + waits_for[:200]}  # cut-ok: terminal display
+        return wait_for_account(rec, now, waits_for, root)
     rec["continue_claim"] = now
     DH.write_record(rec, root)
     root_brief = rec.get("continue_brief_src") or rec.get("brief_src")
@@ -829,11 +847,15 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
             "writes the whole context again, so it starts fresh from the worker's progress record" % (
                 rec.get("model"), lad.get("model")), None
     model = lad.get("model") if lad.get("step") == "model" else rec.get("model")
+    role = None if p.get("bundle") else blind_role(rec, p["target"])
     import stop_resume as SR
 
     def written(resumed):
-        text = header(rec, dict(p, resumed=resumed), now)
         orig = brief_of(rec)
+        if role:
+            return ("An earlier attempt was interrupted. Carry on with the original assignment in a fresh session.\n\n"
+                    + orig) if orig.strip() else orig
+        text = header(rec, dict(p, resumed=resumed), now)
         if orig.strip() and not resumed:
             text += "\n---- the previous run's brief ----\n" + orig.rstrip() + "\n"
         return SR.with_card_text(p["target"], text, DH.REPO)
@@ -841,6 +863,8 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
              "continue_root_item": rec.get("continue_root_item") or rec["item"], "continue_n": p["n"],
              "continue_brief_src": root_brief, "continue_on_cap": int(rec.get("continue_on_cap") or 0),
              "cap_continues_used": int(rec.get("cap_continues_used") or 0) + (1 if p.get("capped") else 0)}
+    if new_account_gate:
+        extra["continue_new_account_gate"] = True
     if p.get("kind"):
         extra["continue_kind"] = p["kind"]
     extra["effort"] = lad.get("effort") or DH.effort_of(rec)      # not stuck: the same effort as the run it carries on
@@ -848,6 +872,13 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
         extra["ladder_step"] = lad["step"]
         extra["ladder_why"] = lad["why"]
     launch_fn = launch_fn or DH.launch
+    # The remote pickup's pin and receipt identify the previous launch, not its successor.
+    env = dict(rec.get("env") or {})
+    env.pop("RM_PICKED_ACCOUNT", None)
+    env.pop("RM_ATTEMPT_ID", None)
+    if role:
+        import item_packet
+        env[item_packet.ROLE_ENV] = role
 
     def go(session, why):
         x = dict(extra, continue_how="resume" if session else "fresh")
@@ -859,7 +890,7 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
         try:
             return launch_fn(rec.get("seat"), p["target"], written(bool(session)), model,
                              rec.get("max_s") or "none", rec.get("budget_usd") or 0.0, now=now,
-                             env=rec.get("env") or None, clone=SR.given_clone(rec), extra=x,
+                             env=env or None, clone=SR.given_clone(rec), extra=x,
                              skip_launch_checks=("continuation of %s: the same work, whose launch checks already ran"
                                                  % unit) if p["target"] == rec.get("item") else None, **kw)
         except Exception as e:  # noqa: BLE001
@@ -870,6 +901,8 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
         code, out = go(None, fresh_why)
     rec = DH.read_record(unit, root) or rec
     rec.pop("continue_claim", None)
+    if code and str(out).startswith("refused: " + DH.GATE):
+        return wait_for_account(rec, now, out, root)
     m = re.match(r"DETACHED (\S+)", out or "")
     if code == 0 and m:
         rec.update(continued_by=m.group(1), continued_at=now)
@@ -915,10 +948,15 @@ def account_end_wait(now, plan_dir=None, carried=True):
                             path=os.path.join(plan_dir, "notice.json") if plan_dir else None)
 
 
+def needs_new_account_gate(p):
+    """A stopped or checkpointed run has yielded its slot, so a drain holds its successor."""
+    return bool(p.get("stopped") or p.get("note"))
+
+
 def kick_waiting(now=None, root=None, runner=subprocess.run, plan_dir=None, gates=None):
     """Start the continuations that waited for the account switch, once the plan has headroom (the account plan's
-    timed pass calls this after each pass, through the actuator's check). A run that a stop order ended waits also
-    for the gate of a new run and for its gates (its stop's switch) to open. -> one line."""
+    timed pass calls this after each pass, through the actuator's check). Checkpointed runs and runs ended by a
+    writing stop wait for the gate of a new run and for their other gates to open. -> one line."""
     import stop_resume as SR
     now = now or time.time()
     waiting_recs = [r for r in SR.recent_records(root, now) if r.get("continue_waits") and not r.get("continued_by")]
@@ -932,7 +970,7 @@ def kick_waiting(now=None, root=None, runner=subprocess.run, plan_dir=None, gate
     for r in waiting_recs:
         r = DH.read_record(r["unit"], root) or r
         q = r.get("continue_plan") or {}
-        if q.get("stopped"):        # its cause is gone only when a new run may start and no switch blocks it
+        if needs_new_account_gate(q):
             if not looked:
                 new_gate, looked = account_end_wait(now, plan_dir, carried=False), True
             hold = new_gate or gate_why(r, q.get("target"), gates)[1]

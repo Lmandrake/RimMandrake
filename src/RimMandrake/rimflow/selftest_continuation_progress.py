@@ -58,7 +58,7 @@ def t_a_small_session_resumes():
 
 
 def t_a_large_session_with_a_progress_record_starts_fresh():
-    rec, notes = run_with(BIG)
+    rec, notes = run_with(350000)
     notes.append(pnote(PROG, T0 + 250, rec["item"]))
     _, res, L = cont(rec, notes, T0 + 660)
     ex, br = L.get("extra") or {}, L.get("brief") or ""
@@ -71,7 +71,7 @@ def t_a_large_session_with_a_progress_record_starts_fresh():
           "five-step split" in br, br[-300:])
     why = str(ex.get("continue_fresh_why"))
     check("large+progress: continue_how fresh, why names context and threshold",
-          ex.get("continue_how") == "fresh" and "300000" in why.replace(",", "") and "150000" in why.replace(",", ""),
+          ex.get("continue_how") == "fresh" and "350000 tokens is at or over 350000" in why,
           str(ex))
 
 
