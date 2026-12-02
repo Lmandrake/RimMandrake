@@ -256,8 +256,8 @@ def iso(t):
 
 
 def check(now, filer, ids=None, states=None, resume_armed=None):
-    """resume_armed: set of covered timers (or bool, see judge)."""
-    """One pass. -> state dict ({} when quiet). filer(todo, conf) -> {name: None|error}; None files nothing."""
+    """One pass. -> state dict ({} when quiet).
+    resume_armed: set of covered timers (or bool, see judge). filer(todo, conf) -> {name: None|error}; None files nothing."""
     import ops_watch as OW
     if states is None:
         states, resume_armed = read_states()
@@ -271,7 +271,6 @@ def check(now, filer, ids=None, states=None, resume_armed=None):
     if not isinstance(st, dict):
         return {"_state": "UNREADABLE: %s; filing held" % p}
     conf = OW.alarm_conf(OW.load_rules())
-    todo = []
     if not bad:
         ep = st.get("timers") or []
         still_down = any(states.get(t) == "inactive" for t in ep) if ep else tolerated
