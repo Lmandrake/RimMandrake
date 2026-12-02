@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Offline selftest of vitals_overhead.verdict (VITALS_OVERHEAD_MEASURE_FULL_LIST_TOLL). No bridge, no game."""
-import copy, json, os, subprocess, sys, tempfile
+import atexit, copy, json, os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 # never read a cached .pyc: a mutant restored within the same second at the same size leaves bytecode that
 # py_compile's mtime+size check accepts, so the selftest would judge the MUTANT (seen gen 7: TIERS read (30, 80))
 sys.dont_write_bytecode = True
-sys.pycache_prefix = tempfile.mkdtemp(prefix="vo_selftest_pyc_")
+_PYC_DIR = tempfile.mkdtemp(prefix="vo_selftest_pyc_")
+atexit.register(shutil.rmtree, _PYC_DIR, True)
+sys.pycache_prefix = _PYC_DIR
 import vitals_overhead as V
 
 FAILS = []
