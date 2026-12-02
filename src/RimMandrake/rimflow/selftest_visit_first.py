@@ -338,7 +338,9 @@ def t_a_read_only_run_holds_no_visit():
          "live_units": ["u-census"], "read_only_units": vw["read_only"], "last_end": None, "killed": {}}
     MD.decide_ingame({"ingame_enabled": True, "ingame_cap_tokens": 1000, "game_instances": ["a", "b"]}, {}, f, row,
                      lambda d, why, need=None: row.update(decision=d, why=why), NOW, (True, "ok"), 0, [], None)
-    check("8 the tick starts the visit beside a read-only run", row.get("decision") != "live", row)
+    check("8 the tick starts the visit beside a read-only run",
+          row.get("decision") in ("launch", "bridge_held", "driver_busy")
+          and row.get("read_only_beside") == ["u-census"], row)
     import detached_helper as DH
     import argparse
     env = DH.env_of(argparse.Namespace(env=["RM_CONTROL_MOD=FakeMod"], agent=None, read_only=True))
@@ -670,6 +672,20 @@ def t_a_walk_ticket_goes_after_the_visit_starts():
         by = {art.id: [], drv.id: [{"event": "file", "id": drv.id, "ts": "2026-11-20T19:00:00Z"}]}  # an earlier visit's
         sd = VF.gate([art.id], st, its, by, prose())["sides"][art.id]
         check("15 a driver filed before the visit opened does not start it", sd["side"] == "wait", sd)
+        # visit_started cache must not collide on freed dict addresses (replay loop) or ignore a different items dict
+        by_full = {art.id: [], drv.id: [{"event": "file", "id": drv.id, "ts": "2026-11-28T23:00:00Z"}]}
+        t_early, t_late = VF._epoch("2026-11-28T22:00:00Z"), VF._epoch("2026-11-28T23:30:00Z")
+        seen_late = None
+        for t_step, call_vs in ((t_early, True), (t_early, False), (t_late, True)):
+            then = {i: [e for e in by_full.get(i, []) if VF._before(e, t_step)] for i in by_full}
+            if call_vs:
+                seen_late = VF.visit_started(st, its, then)
+        check("15 visit_started does not reuse a stale cached False when a freed dict address is recycled",
+              seen_late is True, seen_late)
+        r_without = VF.visit_started(st, {art.id: art}, by_full)
+        r_with = VF.visit_started(st, its, by_full)
+        check("15 visit_started keys on items as well as events_by_id",
+              r_without is False and r_with is True, "without=%r with=%r" % (r_without, r_with))
         names = Led("FAKE_WALK_FIX_NAMES_A_CHECK", caused_by="FAKE_WALK_FAULT_ONE_FILED",
                     title="his walk: the cover slides; also run sc_green live")
         sd = _sides(st, {names.id: names})["sides"][names.id]
