@@ -45,10 +45,14 @@ def alive(pid):
     except ProcessLookupError:
         return False
     # a zombie still answers kill(0); read its state
-    try:
-        return open("/proc/%d/stat" % pid).read().split(")")[-1].split()[0] != "Z"
-    except OSError:
-        return False
+    if os.path.exists("/proc"):
+        try:
+            return open("/proc/%d/stat" % pid).read().split(")")[-1].split()[0] != "Z"
+        except OSError:
+            return False
+    import subprocess
+    st = subprocess.run(["ps", "-o", "stat=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()
+    return bool(st) and not st.startswith("Z")
 
 
 def guard_checks():
@@ -56,6 +60,7 @@ def guard_checks():
     timeout: a timeout must kill the whole group, a SIGKILLed runner's group must be reapable, and a mutated
     module must be detected and restored from HEAD."""
     import subprocess
+    check(alive(os.getpid()), "alive: reports this process live (not blind on non-/proc hosts)")
     with tempfile.TemporaryDirectory() as td:
         pidf = os.path.join(td, "grandchild.pid")
         t = time.time()
@@ -67,13 +72,15 @@ def guard_checks():
         check(not alive(gc), "run_group: a timeout kills the grandchild too (the whole group)")
 
         pg = os.path.join(td, ".mut-pgid")
-        p = subprocess.Popen(["sh", "-c", "sleep 60 & echo $! > %s; wait" % pidf], start_new_session=True)
+        pidf2 = os.path.join(td, "grandchild_reap.pid")
+        p = subprocess.Popen(["sh", "-c", "sleep 60 & echo $! > %s; wait" % pidf2], start_new_session=True)
         open(pg, "w").write(str(p.pid))
         for _ in range(50):
-            if os.path.exists(pidf) and open(pidf).read().strip():
+            if os.path.exists(pidf2) and open(pidf2).read().strip():
                 break
             time.sleep(0.05)
-        gc = int(open(pidf).read())
+        gc = int(open(pidf2).read())
+        check(alive(gc), "reap_stale: grandchild is live before reaping")
         check(M.reap_stale(pg) and not os.path.exists(pg), "reap_stale: kills a recorded group and clears the file")
         p.wait()
         time.sleep(0.2)
@@ -127,6 +134,7 @@ def gate_checks():
         g("init", "-q")
         g("config", "user.email", "t@t")
         g("config", "user.name", "t")
+        g("config", "commit.gpgsign", "false")
         p = os.path.join(td, "m.py")
         old = str(int(time.time()) - 10 * 86400)
         open(p, "w").write(a)
@@ -222,8 +230,12 @@ def gate_checks():
 
     # TARGETS completeness: every selftest that imports a target module directly reaches its mutants -- the hand list
     # or tests_for's auto-wiring (a new importer must not turn the nightly red: NIGHTLY_COP_FIX_RED_YWAYLS_DPFF)
-    gaps = {n: [t for t in miss if t not in M.tests_for(n, M.REPO)] for n, miss in M.audit_targets(M.REPO).items()}
-    gaps = {n: miss for n, miss in gaps.items() if miss}
+    gaps = {}
+    for n, miss in M.audit_targets(M.REPO).items():
+        eff = set(M.tests_for(n, M.REPO))
+        rem = [t for t in miss if t not in eff]
+        if rem:
+            gaps[n] = rem
     check(gaps == {}, "audit_targets: every selftest that imports a target module is in its effective list (%s)" % gaps)
     with tempfile.TemporaryDirectory() as td:
         d = os.path.join(td, "src", "RimMandrake", "rimflow")
