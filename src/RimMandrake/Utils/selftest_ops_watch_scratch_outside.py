@@ -134,14 +134,15 @@ check("a judgment older than the limit before this start is not used: the start'
 k, _, _, _ = cli_pass("bad_left", judged(14, None, 15))
 check("an end whose rm_scratch_left is no number reads its whole count, never a pass", k[KEY]["v"] == 15, k[KEY])
 # The cleaner's own start line rang SCRATCH_DIRTY_START on the same young clones (rm_scratch_clones 13 to 24 over 12,
-# 2026-11-24 to 2026-11-26). Its danger, bytes outside the pool, has its own line: rm_scratch_gb.
+# 2026-11-24 to 2026-11-26). Its danger, a full /, has its own line: root_disk_pct (rm_scratch_gb is a reading too,
+# OPS DECISION OP-20261202T1020Z).
 import scratch_reap as SR  # noqa: E402
 quiet = {"pool_clones": 5, "pool_clones_cap": 16, "pool_floor_margin_gb": 100.0, "rm_scratch_clones": 37, "rm_scratch_gb": 23.0,
          "refused_gb": 2.65, "root_disk_pct": 57.0}
 check("the cleaner's shipped start lines raise nothing on 37 young slim clones (23 GB)", SR.judge_sanity("start", quiet) == [],
       SR.judge_sanity("start", quiet))
-check("a disk-sized rm/scratch at a start still is a problem", any(p.startswith("rm_scratch_gb")
-      for p in SR.judge_sanity("start", dict(quiet, rm_scratch_gb=SANITY["start"]["rm_scratch_gb"] + 1))))
+check("a full / at a start still is a problem", any(p.startswith("root_disk_pct")
+      for p in SR.judge_sanity("start", dict(quiet, root_disk_pct=SANITY["start"]["root_disk_pct"] + 1))))
 
 # Every way of not seeing: UNMEASURED and alarmed, never sane. A stale record at a SANE value is the case that matters.
 for name, body, says in (("stale_sane", rec(3, age_min=MAX_MIN + 5), "frozen"), ("stale_fault", rec(279, age_min=MAX_MIN + 5), "frozen"),

@@ -2775,7 +2775,8 @@ def rm_scratch() -> Path:
 
 
 def unique_gb(p: Path) -> float | None:
-    """One du over the tree counts a hardlink once: clones share their packs. None: no reading, which is itself a problem."""
+    """One du over the tree counts a hardlink once: clones share their packs. None: no reading. The size is a reading,
+    not a sanity line (OP-20261202T1020Z), so None raises nothing; it never reads as 0."""
     if not p.is_dir():
         return 0.0
     try:

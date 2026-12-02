@@ -6,6 +6,11 @@ The instance: from 2026-11-23 to 2026-11-25 the sanity alarms rang about 300 tim
 (selftest_stale 917 over 500, session_stale 122 over 100, refused 111 over 100, oldest_h 496.5 over 480) while / stood at
 57% and the disk lines (root_disk_pct, refused_gb, rm_scratch_gb) read clear. Each line in scratch_reap_sanity.json
 "start" and "end" must have an entry in "_dangers" that names the danger and its evidence; an entry with no line is stale.
+
+rm_scratch_gb is a reading, never a line (OPS DECISION OP-20261202T1020Z, the Conductor's act, 2026-12-02): it rang
+SCRATCH_DIRTY_START/END on every hourly run of 2026-12-02 on young Codex- and Gemini-lane clones (60.88 to 80.24 GB, 41
+clones, none past the 24 h TTL) while / stood at 52 to 55% and the pool floor margin at 217 GB. A full / keeps its own
+line (root_disk_pct); bytes the cleaner may not take keep refused_gb; clones past their TTL keep rm_scratch_left.
 """
 import json
 import sys
@@ -21,6 +26,25 @@ def check(cond, msg):
         FAILS.append(msg)
 
 
+def young_pile(d: dict):
+    """The Archmagi readings of 2026-12-02 20:04Z (start) and 20:21Z (end), sanity.json: young work, / far from full."""
+    sys.path.insert(0, str(LINES.parent))
+    import scratch_reap as SR
+    seen = {"pool_clones": 5, "pool_clones_cap": 16, "pool_floor_margin_gb": 217.33, "rm_scratch_clones": 41,
+            "rm_scratch_gb": 80.21, "refused_gb": 1.83, "root_disk_pct": 55.4}
+    for phase, extra in (("start", {}), ("end", {"rm_scratch_left": 0})):
+        m = dict(seen, **extra)
+        check(SR.judge_sanity(phase, m) == [], "%s: 80 GB of young rm/scratch work with / at 55%% raises nothing: %s"
+              % (phase, SR.judge_sanity(phase, m)))
+        check(SR.judge_sanity(phase, dict(m, rm_scratch_gb=None)) == [],
+              "%s: an unread rm/scratch size (du gave no total, 2026-12-02 00:03Z) is a missing reading, not dirt" % phase)
+        full = dict(m, root_disk_pct=d[phase]["root_disk_pct"] + 1)
+        check(any(p.startswith("root_disk_pct") for p in SR.judge_sanity(phase, full)),
+              "%s: a full / still rings, the danger rm_scratch_gb stood for" % phase)
+    check("rm_scratch_gb" not in (d.get("start") or {}) and "rm_scratch_gb" not in (d.get("end") or {}),
+          "rm_scratch_gb is a reading at both ends, not a line")
+
+
 def main() -> int:
     d = json.loads(LINES.read_text())
     dangers = d.get("_dangers") or {}
@@ -32,6 +56,7 @@ def main() -> int:
             check(isinstance(text, str) and len(text.split()) >= 6, "%s line %s names its danger and evidence in _dangers" % (phase, key))
     for key in dangers:
         check(key in keys, "_dangers entry %s has a line (a danger with no line is stale text)" % key)
+    young_pile(d)
     print("selftest_scratch_reap_sanity_dangers: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))
     return 1 if FAILS else 0
 
