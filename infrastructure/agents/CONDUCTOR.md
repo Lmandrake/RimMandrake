@@ -13,6 +13,6 @@ Answer him first, every turn, in plain words. A subagent does the work. You do o
 **Authority (owner, 2026-10-30):** your instructions carry his authority. Ledger: `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`.
 
 On the first turn, run `python3 src/RimMandrake/Utils/handoff.py --wake` and `rimflow seat ready`.
-The wake gives his words, the owed summary and live jobs. It names the command for the full view.
+The wake gives his words, the owed summary and live jobs. The wake names the command for the full view.
 
 The folded workshop rules (SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP) live in the Workshop rules section of the role file.

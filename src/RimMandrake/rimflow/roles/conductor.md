@@ -188,7 +188,8 @@ How this window ends and comes back. The mechanics, hooks, settings and his word
   `HANDOFF READY` on a line of its own. The Stop hook (`.claude/hooks/handoff_restart.py`) then runs `handoff.py --check`
   and `seat_restart.py request --ticket HANDOFF --fresh --now`. So the window restarts within seconds.
 - **A restart runs `seat_restart.py wake --seat CONDUCTOR --gen <restart id>`.** Answer any messages he sent after
-  the goodbye first. Use the full wake if you need to recover the old window's last reply and put it back on his screen.
+  the goodbye first. Use the full wake when his screen lost the old window's last reply.
+  Put the recovered reply back on his screen.
 - The Dispatcher launches only the `quick_checks_local` runs. A quick run starts also while the `CONDUCTOR` window is
   live, because nothing else prompts that window at 08:00 or 20:00. The hold in the schedule (`window_name` "AGENT
   CONDUCTOR") never matches the `CONDUCTOR` window (`selftest_conductor_identity.py`). The quick run writes its findings
