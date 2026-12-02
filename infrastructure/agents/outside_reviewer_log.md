@@ -1728,3 +1728,17 @@ Outcome: CLEAN
   - `outside-review/dirty-scan-utils-oldest` @ `d293dde8f0` (Standing Rule (a) bonus: `gravship_layout.py`, `check_declarations.py`, `check_doc_links.py`, `check_sprite.py` fixed test-first + 8 CLEAN files)
 - hands_off_findings: `control_settings.py::restore()` silent-zero-holds + missing `queue` replay documented without editing
 - machine: MT-515497 (Work Desktop, Slots 2/3/4/5)
+
+
+## Order 8.4 (01_unblock_plan.md) & Standing Rule (a) DIRTY Scans Batch 1-4   2026-12-02 12:25 PST
+- result: PUBLISHED_UNBLOCK_PLAN_AND_CLEAN_MARKS
+- report: `infrastructure/agents/outside_review/conductor_audit/01_unblock_plan.md` (all 26 rows of table `a.1` classified: `8` machine-doable today with no Conductor hand, `12` Conductor action, `6` Owner pick/Act 2)
+- dirty_scan_fix_branches:
+  - `outside-review/dirty-scan-rimflow-oldest` @ `d546991b4c` (`artifact.py`, `render.py`)
+  - `outside-review/dirty-scan-rimflow-batch2` @ `389f5cf7d9` (`testpilot_route.py`, `owner_rulings.py`, `evidence.py` test gap)
+  - `outside-review/dirty-scan-rimflow-batch3` @ `31e372367b` (`priority.py`, `new_machinery_review.py`)
+  - `outside-review/dirty-scan-utils-batch2` @ `d6b858d767` (`inhabited_soak.py`, `validate_ideoligion.py`)
+  - `outside-review/dirty-scan-utils-batch3` @ `bc8022fd22` (`art/enact.py`, `art/flyer_cutout.py` test gap, `art/prereview.py` macOS test)
+  - `outside-review/dirty-scan-utils-batch4` @ `53d0acdbf4` (`ecosystem_pyramid_check.py`, `refresh.py`, `settings_audit.py`)
+- records: newly marked CLEAN files in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl` across those 6 completed DIRTY scan batches
+- machine: MT-515497 (Work Desktop, Slots 1-6)
