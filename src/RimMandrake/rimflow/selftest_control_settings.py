@@ -852,7 +852,7 @@ def t_a_migrated_key_leaves_its_file_in_the_same_commit(tmp):
     unmoved keys and legacy readers on a fixture repo while ignoring unrelated dicts and unmigrated sibling keys."""
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
         for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
-                          "caps-and-limits", "slot-allocator", "role-schedule"):
+                          "caps-and-limits", "slot-allocator", "role-schedule", "account-plan"):
             step_decls = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == step_name]
             legacy = list(S._legacy_readers(ROOT, S._tracked(ROOT), step_decls))
             assert not legacy, (step_name, legacy)
@@ -911,8 +911,12 @@ def t_archmagi_sends_one_whole_copy(tmp):
             (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
         slot_fx = ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json"
         (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(slot_fx.read_text(encoding="utf-8"), encoding="utf-8")
+        seed_plan = json.loads((ROOT / "src/RimMandrake/Utils/account_plan.seed.json").read_text(encoding="utf-8"))["plan"]
+        seed_plan.setdefault("machines", {})
+        (stage / "account_plan").mkdir(parents=True)
+        (stage / "account_plan/plan.json").write_text(json.dumps(seed_plan), encoding="utf-8")
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
-                     "caps-and-limits", "slot-allocator", "role-schedule"):
+                     "caps-and-limits", "slot-allocator", "role-schedule", "account-plan"):
             S.migrate(step, root=stage, p=db)
         t0 = 1800000000.0
         payload = SNAP.build(p=db, now=t0)
@@ -976,8 +980,12 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
             (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
         slot_fx = ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json"
         (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(slot_fx.read_text(encoding="utf-8"), encoding="utf-8")
+        seed_plan = json.loads((ROOT / "src/RimMandrake/Utils/account_plan.seed.json").read_text(encoding="utf-8"))["plan"]
+        seed_plan.setdefault("machines", {})
+        (stage / "account_plan").mkdir(parents=True)
+        (stage / "account_plan/plan.json").write_text(json.dumps(seed_plan), encoding="utf-8")
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
-                     "caps-and-limits", "slot-allocator", "role-schedule"):
+                     "caps-and-limits", "slot-allocator", "role-schedule", "account-plan"):
             S.migrate(step, root=stage, p=db)
         snap_file = tmp / "snapshot.json"
         now = time.time()
@@ -1231,6 +1239,236 @@ def t_the_role_schedule_reads_the_store(tmp):
         assert (ROOT / "src/RimMandrake/rimflow/dispatcher_schedule.json.pre-store").is_file()
 
 
+def _acct_cmd(*argv, env=None):
+    import account_plan as AP
+    buf = io.StringIO()
+    with patch.dict(os.environ, env or {}, clear=False), redirect_stdout(buf), redirect_stderr(buf):
+        rc = AP.main(list(argv))
+    return rc, buf.getvalue()
+
+
+def _acct_sample_frame(now):
+    import account_plan as AP
+
+    def r(left, h, age=1.0):
+        return {"source": "MEASURED", "week_pct_left": left, "week_pct_used": 100 - left,
+                "hours_to_week_reset": h, "week_resets_at": AP.iso(now + h * 3600), "stale": False, "age_min": age}
+    return {
+        "now": now, "live": "lukas", "runs": [], "burn_h": 4.0,
+        "burn_live": {"rate": 4.0 / 60, "stale": False, "age_s": 0},
+        "rows": {"steven": r(90, 100), "system": r(80, 110), "lukas": r(18, 120)},
+        "switches": [], "hand": False, "markers": {}, "state": {},
+        "codex": {"left": 60.0, "ok": True, "state": "MEASURED", "reset": now + 100 * 3600,
+                  "reset_passed": False, "age_min": 1.0, "last_left": 60.0, "why": "", "burn_h": 0.5},
+        "genai": ["absent", None], "load": 2.0, "ncpu": 14,
+    }
+
+
+def t_the_account_plan_reads_and_writes_the_store(tmp):
+    """Promise the-account-plan-reads-and-writes-the-store: account_plan.py reads and writes its plan in control.db
+    (not plan.json), each ./acct write is one act, machine-safety brake floors cannot be loosened in the store,
+    and an unreadable store refuses new starts while brakes act on the code floors (THE CONDUCTOR'S CALL)."""
+    import account_actuator as ACT
+    import account_plan as AP
+    seed_plan = AP.first_plan()
+    seed_plan["machines"] = {"stevedesktop": {"ssh": "stevedesktop-wsl"}}
+    stage = tmp / "stage"
+    (stage / "account_plan").mkdir(parents=True)
+    (stage / "account_plan/plan.json").write_text(json.dumps(seed_plan), encoding="utf-8")
+    plan_state = tmp / "plan_state"
+    plan_state.mkdir()
+    out_dir = tmp / "out"
+    out_dir.mkdir()
+    frame_file = tmp / "frame.json"
+    now = AP.stamp("2026-11-24T14:00:00-08:00")
+    frame_file.write_text(json.dumps(_acct_sample_frame(now)), encoding="utf-8")
+    db = tmp / "acct.db"
+    C.init(db, seed_settings=False)
+    env = {
+        "RM_CONTROL_DB": str(db),
+        "RM_ACCOUNT_PLAN_DIR": str(plan_state),
+        "RM_ACCOUNT_PLAN_FRAME": str(frame_file),
+        "RM_ACCOUNT_PLAN_NOW": repr(now),
+        "RM_SWITCH_PLAN_DIR": str(out_dir),
+    }
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), patch.dict(os.environ, env):
+        # Missing rows -> load_plan returns NONE (no fallback to plan.json or seed) and launch_gate refuses on live/decider.
+        loaded, why = AP.load_plan()
+        assert loaded is None and why.startswith("NONE:"), (loaded, why)
+        # Migrate from staged plan.json into control.db as one import act.
+        act, already = S.migrate("account-plan", root=stage, p=db)
+        assert not already and act["kind"] == "import" and act["scope"] == "settings:account-plan", act
+        loaded, why = AP.load_plan()
+        assert why is None and loaded is not None, why
+        assert not (plan_state / "plan.json").exists(), "must read from control.db, not create plan.json"
+        assert loaded["accounts"] == seed_plan["accounts"]
+        assert loaded["steps"] == seed_plan["steps"]
+        assert loaded["numbers"] == S._strip_doc_keys(seed_plan["numbers"])
+        assert loaded["machines"] == seed_plan["machines"]
+        # Each ./acct write is ONE act in control.db and never creates plan.json.
+        rev0, rows0 = acts(db)
+        rc, out = _acct_cmd("line", "lukas", "9", "--why", "keep 9% on lukas")
+        assert rc == 0 and "DONE rev" in out and "undo: ./acct undo" in out, (rc, out)
+        rev1, rows1 = acts(db)
+        assert rev1 == rev0 + 1 and len(rows1) == len(rows0) + 1
+        assert rows1[-1]["kind"] == "set" and rows1[-1]["scope"] == "settings"
+        assert "account_plan.steps" in json.loads(rows1[-1]["after"])
+        assert not (plan_state / "plan.json").exists(), "./acct write must not write plan.json"
+        # A ./pipe set binds immediately on account_plan.load_plan(), and ./pipe undo reverses it.
+        code_p, out_p = command(C.main, "set", "account_plan.numbers.switch_cost_pts", "5", "--why", "pipe write test")
+        assert code_p == 0, out_p
+        assert AP.load_plan()[0]["numbers"]["switch_cost_pts"] == 5
+        pipe_act = acts(db)[1][-1]["id"]
+        code_u, out_u = command(C.main, "undo", pipe_act, "--why", "undo pipe write")
+        assert code_u == 0, out_u
+        assert AP.load_plan()[0]["numbers"]["switch_cost_pts"] == 3
+        # Store acts export + restore reproduces every account_plan.* row cleanly.
+        acts_export = tmp / "acct_acts.jsonl"
+        C.export_acts(acts_export, p=db)
+        restored = tmp / "acct_restored.db"
+        S.restore(acts_export, restored)
+        assert S.setting("account_plan.steps", p=restored) == S.setting("account_plan.steps", p=db)
+        # THE CONDUCTOR'S CALL (2026-11-30): safety brake floors cannot be loosened; stricter values bind.
+        for name, loose in (("account_plan.numbers.floor_pct", 0.5),
+                            ("account_plan.numbers.last_account_floor_pct", 1.5),
+                            ("account_plan.numbers.account_end.emergency_pct", 0.5)):
+            refused(C.Refused, lambda n=name, v=loose: S.set_values({n: v}, "try loosen brake", p=db), name)
+        for cmd_bad in (("set", "numbers.floor_pct=0.5"),
+                        ("set", "numbers.last_account_floor_pct=1"),
+                        ("set", "numbers.account_end.emergency_pct=0.5")):
+            rc_b, out_b = _acct_cmd(*cmd_bad)
+            assert rc_b == AP.REFUSED, (cmd_bad, rc_b, out_b)
+        rc_s, out_s = _acct_cmd("set", "numbers.floor_pct=2", "numbers.last_account_floor_pct=3",
+                                "steps.system.leave=2", "--why", "stricter ok")
+        assert rc_s == 0, (rc_s, out_s)
+        assert S.setting("account_plan.numbers.floor_pct", p=db) == 2.0
+        assert S.setting("account_plan.numbers.last_account_floor_pct", p=db) == 3.0
+        # THE CONDUCTOR'S CALL: when the store cannot be read, NO NEW RUN STARTS and brakes act on the code floors!
+        corrupt_db = tmp / "corrupt_acct.db"
+        corrupt_db.write_text("corrupt sqlite", encoding="utf-8")
+        with patch.dict(os.environ, {"RM_CONTROL_DB": str(corrupt_db)}), patch.object(ACT, "OUT", out_dir):
+            rc_g, msg_g, role_g = AP.launch_gate(now)
+            assert rc_g == AP.NO and role_g == "decider" and "unreadable" in msg_g.lower(), (rc_g, msg_g, role_g)
+            # Timed pass above floor (15%): refuses new starts (notice soft+drain), does NOT switch or stop fleet.
+            sw_calls = []
+
+            class _FakeOrders:
+                def store_runs(self):
+                    return []
+
+                def send(self, units, mode, text, deadline=None):
+                    return "ct_fake", None
+
+                def withdraw(self, acts_, why_):
+                    return 0, None
+
+                def saved(self, unit, since):
+                    return "saved"
+
+            def _fake_run(argv, full=False, timeout=600):
+                sw_calls.append(list(argv))
+                return 0, "ok"
+
+            rows_above = {"steven": {"source": "MEASURED", "week_pct_left": 15, "week_pct_used": 85,
+                                     "hours_to_week_reset": 10, "week_resets_at": AP.iso(now + 36000),
+                                     "stale": False, "age_min": 1.0}}
+            rows_at_floor = {"steven": {"source": "MEASURED", "week_pct_left": 2, "week_pct_used": 98,
+                                        "hours_to_week_reset": 10, "week_resets_at": AP.iso(now + 36000),
+                                        "stale": False, "age_min": 1.0}}
+            with patch.object(ACT, "run", side_effect=_fake_run), \
+                    patch.object(ACT, "switcher_status", return_value={"live": "steven", "machine": "archmagi", "armed": True}), \
+                    patch.object(ACT, "notify_stop", lambda st: None), \
+                    patch.object(ACT, "clock", lambda: now), \
+                    patch.object(AP, "flush_ledger", lambda p_: None):
+                seams_above = {"now": now, "meter_fn": lambda: rows_above, "poll_fn": lambda: None,
+                               "runs_fn": lambda: [], "burn_fn": lambda *a: {"rate": 0.05, "stale": False, "age_s": 0},
+                               "orders": _FakeOrders(), "passes": 1}
+                with redirect_stdout(io.StringIO()):
+                    AP.tick(seams=seams_above)
+                notice_above = json.loads((out_dir / "notice.json").read_text(encoding="utf-8"))
+                assert notice_above["state"] == "soft" and notice_above["drain"] is True, notice_above
+                assert not sw_calls, sw_calls
+                # Timed pass at the 2% floor: safety brake acts on the floor and stops the fleet!
+                seams_floor = {**seams_above, "meter_fn": lambda: rows_at_floor}
+                with redirect_stdout(io.StringIO()):
+                    AP.tick(seams=seams_floor)
+                assert any("fleet-stop" in c for c in sw_calls), sw_calls
+
+
+def t_acct_stays_a_command_on_the_store(tmp):
+    """Promise acct-stays-a-command-on-the-store: every ./acct command works on the store with the same output
+    form, and ./pipe settings shows the plan."""
+    import account_plan as AP
+    seed_plan = AP.first_plan()
+    stage = tmp / "stage"
+    (stage / "account_plan").mkdir(parents=True)
+    (stage / "account_plan/plan.json").write_text(json.dumps(seed_plan), encoding="utf-8")
+    plan_state = tmp / "plan_state"
+    plan_state.mkdir()
+    out_dir = tmp / "out"
+    out_dir.mkdir()
+    frame_file = tmp / "frame.json"
+    now = AP.stamp("2026-11-24T14:00:00-08:00")
+    frame_file.write_text(json.dumps(_acct_sample_frame(now)), encoding="utf-8")
+    db = tmp / "acct_cli.db"
+    C.init(db, seed_settings=False)
+    env = {
+        "RM_CONTROL_DB": str(db),
+        "RM_ACCOUNT_PLAN_DIR": str(plan_state),
+        "RM_ACCOUNT_PLAN_FRAME": str(frame_file),
+        "RM_ACCOUNT_PLAN_NOW": repr(now),
+        "RM_SWITCH_PLAN_DIR": str(out_dir),
+    }
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), patch.dict(os.environ, env):
+        S.migrate("account-plan", root=stage, p=db)
+        # Read commands preserve exact output shape.
+        for subcmd, expect in (
+            (("status",), "ACCOUNTS (what is LEFT)"),
+            (("next",), "NORMAL:"),
+            (("plan",), "STEPS, in order"),
+            (("readings",), "ACCOUNTS (what is LEFT)"),
+            (("forecast",), "THE WEEK AHEAD"),
+            (("burn-mode",), '"raise_ok"'),
+            (("can-use",), "yes"),
+            (("can-use", "codex"), "yes: codex"),
+        ):
+            rc, out = _acct_cmd(*subcmd)
+            assert rc == 0 and expect in out, (subcmd, rc, out)
+        # whatif writes nothing to the store.
+        rev_before, _ = acts(db)
+        rc, out = _acct_cmd("whatif", "--", "order", "lukas", "system", "steven")
+        assert rc == 0 and "WHAT IF order" in out and acts(db)[0] == rev_before, (rc, out)
+        # Write commands all succeed and write one act each to control.db.
+        for subcmd in (
+            ("order", "lukas", "system", "steven", "--why", "reorder"),
+            ("line", "steven", "40", "--why", "raise steven"),
+            ("line", "codex", "--schedule", "Sat 23:59=40 hold; Tue 13:30=0 ramp", "--why", "sched"),
+            ("line", "codex", "25", "--why", "flat again"),
+            ("step", "add", "night", "--use", "lukas", "--leave", "10", "--for", "2h", "--why", "night"),
+            ("step", "set", "night", "leave=12", "--why", "bump"),
+            ("step", "move", "night", "--last", "--why", "move"),
+            ("step", "rm", "night", "--why", "rm"),
+            ("set", "numbers.switch_cost_pts=4", "--why", "cost"),
+            ("hold", "--for", "2h", "--why", "pause"),
+            ("release", "--why", "unpause"),
+            ("pin", "lukas", "--for", "2h", "--why", "pin"),
+            ("unpin", "--why", "unpin"),
+            ("switch", "system", "--why", "switch req"),
+            ("machine", "add", "stevedesktop", "--ssh", "stevedesktop-wsl", "--why", "add steve"),
+            ("undo", "--why", "undo machine add"),
+        ):
+            r_pre = acts(db)[0]
+            rc, out = _acct_cmd(*subcmd)
+            assert rc == 0 and "DONE rev" in out and "undo: ./acct undo" in out, (subcmd, rc, out)
+            assert acts(db)[0] == r_pre + 1, (subcmd, acts(db)[0], r_pre)
+        # ./pipe settings shows the plan settings.
+        code_ps, out_ps = command(C.main, "settings")
+        assert code_ps == 0, out_ps
+        for key in ("account_plan.steps", "account_plan.numbers.floor_pct",
+                    "account_plan.numbers.last_account_floor_pct", "account_plan.holds", "account_plan.requests"):
+            assert key in out_ps, (key, out_ps[-600:])
+
+
 def t_each_group_3_step_shows_equal_decisions_before_it_lands(tmp):
     """Promise each-group-3-step-shows-equal-decisions-before-it-lands: offline replay of real slot_allocator
     decisions and real dispatcher ticks over recorded readings on a fake clock are identical with the old file
@@ -1267,6 +1505,36 @@ def t_each_group_3_step_shows_equal_decisions_before_it_lands(tmp):
         disp_file = _run_dispatcher_replay(old_sch, t0, tmp)
         disp_store = _run_dispatcher_replay(D.load_schedule(), t0, tmp)
         assert disp_file == disp_store, (disp_file, disp_store)
+        # Step 8 (account-plan): replay ALL 1321 recorded passes (account_plan_replay.golden.jsonl) equal on file vs store,
+        # plus account_plan_sweep quick regime green on store.
+        import account_plan as AP
+        with patch.dict(os.environ, {}, clear=False):
+            import selftest_account_plan as SAP
+        golden_lines = (ROOT / "src/RimMandrake/Utils/account_plan_replay.golden.jsonl").read_text(encoding="utf-8").splitlines()
+        golden_plan = json.loads(golden_lines[0])["plan"]
+        golden_rows = [json.loads(x) for x in golden_lines[1:]]
+        assert len(golden_rows) > 1000, len(golden_rows)
+        (stage / "account_plan").mkdir(parents=True)
+        (stage / "account_plan/plan.json").write_text(json.dumps(golden_plan), encoding="utf-8")
+        S.migrate("account-plan", root=stage, p=db)
+        store_plan, why = AP.load_plan()
+        assert why is None and store_plan is not None, why
+        frames = SAP.replay_frames(store_plan)
+        store_rows = [json.loads(json.dumps(SAP.replay_row(store_plan, fr), sort_keys=True)) for fr in frames]
+        file_rows = [json.loads(json.dumps(SAP.replay_row(golden_plan, fr), sort_keys=True)) for fr in frames]
+        assert len(store_rows) == len(golden_rows) and store_rows == file_rows == golden_rows
+        # Also verify real account_plan_sweep runs clean on the store-backed account_plan.
+        import time_budget
+        sw_probe = (
+            "import sys; sys.path.insert(0, sys.argv[1])\n"
+            "import account_plan_sweep as SW\n"
+            "reg = SW.realize(SW.QUICK[0][1], 0, 12)\n"
+            "res = SW.run_regime(reg)\n"
+            "assert not res['violations'], res['violations']\n"
+        )
+        sw_run = subprocess.run([sys.executable, "-c", sw_probe, str(ROOT / "src/RimMandrake/Utils")],
+                                capture_output=True, text=True, timeout=time_budget.CALL_S)
+        assert sw_run.returncode == 0, sw_run.stdout + sw_run.stderr
 
 
 def t_each_group_3_step_has_a_tested_undo(tmp):
@@ -1340,6 +1608,36 @@ def t_each_group_3_step_has_a_tested_undo(tmp):
         assert {r["name"]: r["enabled"] for r in restored_sched["roles"]}["Conductor"] is False
         file_disp = _run_dispatcher_replay(restored_sched, t0, tmp)
         assert file_disp == store_disp, (file_disp, store_disp)
+        # Step 8: account-plan undo (migrate, mutate via ./acct, unmigrate -> restored plan.json gives equal decisions!)
+        import account_plan as AP
+        seed_plan = AP.first_plan()
+        seed_plan["machines"] = {"stevedesktop": {"ssh": "stevedesktop-wsl"}}
+        (stage / "account_plan").mkdir(parents=True)
+        (stage / "account_plan/plan.json").write_text(json.dumps(seed_plan), encoding="utf-8")
+        (stage / "account_plan/plan.json.pre-store").write_text(json.dumps(seed_plan), encoding="utf-8")
+        plan_state = tmp / "acct_undo_state"
+        plan_state.mkdir()
+        now = AP.stamp("2026-11-24T14:00:00-08:00")
+        sample_f = _acct_sample_frame(now)
+        frame_file = tmp / "acct_undo_frame.json"
+        frame_file.write_text(json.dumps(sample_f), encoding="utf-8")
+        S.migrate("account-plan", root=stage, p=db)
+        base_plan = AP.load_plan()[0]
+        base_dec = AP.decide(base_plan, sample_f)
+        with patch.dict(os.environ, {"RM_ACCOUNT_PLAN_DIR": str(plan_state),
+                                     "RM_ACCOUNT_PLAN_FRAME": str(frame_file),
+                                     "RM_ACCOUNT_PLAN_NOW": repr(now)}):
+            rc_m, out_m = _acct_cmd("line", "lukas", "20", "--why", "raise lukas line above 18% left")
+            assert rc_m == 0, (rc_m, out_m)
+        store_plan = AP.load_plan()[0]
+        store_dec = AP.decide(store_plan, sample_f)
+        assert store_dec["do"] != base_dec["do"], (base_dec, store_dec)  # 18% <= 20% triggers switch!
+        (stage / "account_plan/plan.json").unlink()
+        rc3, out3 = command(S.main, "unmigrate", "account-plan", "--root", str(stage))
+        assert rc3 == 0 and "unmigrated account-plan" in out3, (rc3, out3)
+        restored_plan = json.loads((stage / "account_plan/plan.json").read_text(encoding="utf-8"))
+        assert not AP.problems(restored_plan), AP.problems(restored_plan)
+        assert AP.decide(restored_plan, sample_f) == store_dec
 
 
 def main():
@@ -1369,6 +1667,8 @@ def main():
         t_a_migrated_key_leaves_its_file_in_the_same_commit,
         t_the_slot_allocator_reads_the_store,
         t_the_role_schedule_reads_the_store,
+        t_the_account_plan_reads_and_writes_the_store,
+        t_acct_stays_a_command_on_the_store,
         t_each_group_3_step_shows_equal_decisions_before_it_lands,
         t_each_group_3_step_has_a_tested_undo,
     )

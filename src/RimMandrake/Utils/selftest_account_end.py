@@ -525,16 +525,19 @@ def t_an_order_spends_no_trial_and_blocks_nothing():
           o.saved(u, NOW))
     os.rename(TMP / "control.db", TMP / "control.gone")
     try:
-        blind = o.store_runs()
-    except C.Unreadable as e:
-        blind = e
-    check("%s: an unreadable store is said: no list, no order, could not look" % n, isinstance(blind, C.Unreadable)
-          and o.send([u], "write_now", "x")[0] is None and "could not look" in o.saved(u, NOW), blind)
-    f = Fake()
-    f.store_runs = o.store_runs
-    f.go(m(2))
-    check("unreadable-runs-count-as-live: an unreadable store: the runs of systemd are ordered, and the record says so",
-          f.sent and f.sent[0]["units"] == RUN and "control store could not be read" in f.steps()[0]["text"], f.steps())
+        try:
+            blind = o.store_runs()
+        except C.Unreadable as e:
+            blind = e
+        check("%s: an unreadable store is said: no list, no order, could not look" % n, isinstance(blind, C.Unreadable)
+              and o.send([u], "write_now", "x")[0] is None and "could not look" in o.saved(u, NOW), blind)
+        f = Fake()
+        f.store_runs = o.store_runs
+        f.go(m(2))
+        check("unreadable-runs-count-as-live: an unreadable store: the runs of systemd are ordered, and the record says so",
+              f.sent and f.sent[0]["units"] == RUN and "control store could not be read" in f.steps()[0]["text"], f.steps())
+    finally:
+        os.rename(TMP / "control.gone", TMP / "control.db")
 
 
 def t_a_wrapped_run_is_carried_on_after_the_switch():

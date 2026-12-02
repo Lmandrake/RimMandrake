@@ -24,6 +24,7 @@ TMP = Path(tempfile.mkdtemp(prefix="selftest_codex_advice_"))
 os.environ["RM_OPS_WATCH_DIR"] = str(TMP)
 os.environ["RM_ACCOUNT_PLAN_DIR"] = str(TMP / "plan")
 os.environ["RM_ACCOUNT_PLAN_FRAME"] = str(TMP / "frame.json")
+os.environ["RM_CONTROL_DB"] = str(TMP / "control.db")
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 os.environ.pop("RM_CODEX_REQUIRED", None)
 import account_plan as AP  # noqa: E402
@@ -128,20 +129,30 @@ codex(50, ok=False)
 rc, err = consult()
 check("an unread meter: COULD NOT LOOK is said, and the job is sent", rc == "STARTED" and "COULD NOT LOOK" in err
       and "sent" in err, (rc, err))
-plan_file = TMP / "plan" / "plan.json"
-kept = plan_file.read_text()
-plan_file.unlink()
+db_file = TMP / "control.db"
+kept = db_file.read_bytes()
+db_file.unlink()
 rc, err = consult()
-check("no plan file: COULD NOT LOOK is said, and the job is sent", rc == "STARTED" and "COULD NOT LOOK" in err, (rc, err))
-plan_file.write_text("{broken")
+check("no control store: COULD NOT LOOK is said, and the job is sent", rc == "STARTED" and "COULD NOT LOOK" in err, (rc, err))
+db_file.write_text("{broken")
 rc, err = consult()
-check("a plan file that is refused: COULD NOT LOOK, sent", rc == "STARTED" and "COULD NOT LOOK" in err, (rc, err))
-plan_file.write_text(kept)
+check("a corrupt control store: COULD NOT LOOK, sent", rc == "STARTED" and "COULD NOT LOOK" in err, (rc, err))
+db_file.write_bytes(kept)
 codex(LINE - 5)
-saved = os.environ.pop("RM_ACCOUNT_PLAN_DIR")
-check("a selftest child that names no plan folder reads no live plan", CA.advice()["state"] == "UNMEASURED")
-os.environ["RM_ACCOUNT_PLAN_DIR"] = saved
-check("a selftest child that names its plan folder still reads it", CA.advice()["state"] == "LINE")
+saved_dir = os.environ.pop("RM_ACCOUNT_PLAN_DIR")
+saved_db = os.environ.pop("RM_CONTROL_DB")
+saved_unseeded = os.environ.get("RM_CONTROL_UNSEEDED")
+os.environ["RM_CONTROL_UNSEEDED"] = "1"
+try:
+    check("a selftest child that names no store reads no live plan", CA.advice()["state"] == "UNMEASURED")
+finally:
+    os.environ["RM_ACCOUNT_PLAN_DIR"] = saved_dir
+    os.environ["RM_CONTROL_DB"] = saved_db
+    if saved_unseeded is None:
+        os.environ.pop("RM_CONTROL_UNSEEDED", None)
+    else:
+        os.environ["RM_CONTROL_UNSEEDED"] = saved_unseeded
+check("a selftest child that names its store still reads it", CA.advice()["state"] == "LINE")
 doc = (HERE / "gpt_consult.py").read_text()
 check("gpt_consult's own text states no percent of Codex's line", "25%" not in doc and "25 percent" not in doc)
 

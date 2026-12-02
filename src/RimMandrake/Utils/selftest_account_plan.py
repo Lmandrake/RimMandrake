@@ -106,18 +106,48 @@ def acct(*argv, frame=None, cwd=None):
 
 
 def fresh(p=None, frame=None):
-    """A new plan file holding p (default BASE), and the frame that the commands read."""
+    """A new control store holding p (default BASE), and the frame that the commands read."""
+    import control as C
     d = TMP / "plan"
     if d.exists():
         os.chmod(d, 0o700)
         for x in d.iterdir():
             x.unlink()
+    for name in ("control.db", "control.db-wal", "control.db-shm"):
+        dbp = TMP / name
+        if dbp.exists():
+            dbp.unlink()
+    C.init(TMP / "control.db", seed_settings=False)
     AP.commit(lambda _old: copy.deepcopy(p or BASE), {"why": "selftest", "create": True}, base=None)
     (TMP / "frame.json").write_text(json.dumps(frame or F("lukas", FAR)))
 
 
 def on_disk():
-    return json.loads((TMP / "plan" / "plan.json").read_text())
+    p, why = AP.load_plan()
+    assert p is not None, why
+    return p
+
+
+def store_snap():
+    import sqlite3
+    with sqlite3.connect(TMP / "control.db") as conn:
+        rows = conn.execute("SELECT name, value, rev, act FROM settings ORDER BY name").fetchall()
+        rev = conn.execute("SELECT v FROM meta WHERE k='rev'").fetchone()[0]
+    return rev, rows
+
+
+def tamper_store(name, raw_value):
+    import sqlite3
+    with sqlite3.connect(TMP / "control.db") as conn:
+        conn.execute("UPDATE settings SET value=? WHERE name=?", (raw_value, name))
+        conn.commit()
+
+
+def clear_store_plan():
+    import sqlite3
+    with sqlite3.connect(TMP / "control.db") as conn:
+        conn.execute("DELETE FROM settings WHERE name LIKE 'account_plan.%'")
+        conn.commit()
 
 
 def rule(p, a, f):
@@ -622,8 +652,7 @@ def t_one_file_binds_at_the_next_read():
 def t_a_bad_write_keeps_the_old_plan():
     n = "a_bad_write_keeps_the_old_plan"
     fresh()
-    path = TMP / "plan" / "plan.json"
-    before, hist = path.read_bytes(), (TMP / "plan" / "history.jsonl").read_bytes()
+    before, hist = store_snap(), (TMP / "plan" / "history.jsonl").read_bytes()
     for argv in (["line", "lukas", "-5"], ["line", "lukas", "0"], ["line", "nobody", "5"], ["order", "lukas", "codex"],
                  ["step", "add", "x", "--use", "lukas", "--leave", "5", "--when", "left >> 3"],
                  ["step", "add", "x", "--use", "lukas", "--leave", "5", "--until", "moon > 3"],
@@ -632,7 +661,7 @@ def t_a_bad_write_keeps_the_old_plan():
                  ["step", "add", "y", "--use", "lukas", "--leave", "5", "--ends-at-reset", "nobody"],
                  ["line", "lukas", "9", "--until", "tomorrow"], ["step", "set", "lukas", "colour=red"]):
         rc, text = acct(*argv)
-        check("%s: %s" % (n, " ".join(argv)), rc == AP.REFUSED and text.startswith("REFUSED") and path.read_bytes() == before
+        check("%s: %s" % (n, " ".join(argv)), rc == AP.REFUSED and text.startswith("REFUSED") and store_snap() == before
               and (TMP / "plan" / "history.jsonl").read_bytes() == hist, (rc, text))
     rc, text = acct("frobnicate")
     check(n + ": a word that is no command is REFUSED, exit 3, not could-not-look", rc == AP.REFUSED and "repair" in text, (rc, text))
@@ -642,7 +671,7 @@ def t_a_bad_write_keeps_the_old_plan():
         rc, text = acct(*argv)
     check(n + ": the last Claude step cannot be removed", rc == AP.REFUSED and any(
         s["use"] == "lukas" for s in on_disk()["steps"]), (rc, text))
-    path.write_text("{broken")
+    tamper_store("account_plan.steps", json.dumps([{"name": "bad", "use": "nobody", "leave": 5}]))
     rc, text = acct("next")
     check(n + ": a plan broken by hand is refused at the read, with the repair", rc == AP.REFUSED and "./acct undo" in text, text)
     rc, text = acct("undo")
@@ -762,10 +791,11 @@ def t_whatif_writes_nothing():
     fresh(OPEN, rescue_frame(RUN))
     d = TMP / "plan"
     snap = {x.name: x.read_bytes() for x in d.iterdir()}
+    s_snap = store_snap()
     rc, text = acct("whatif", "--", "set", "numbers.rescue.drain_h=null")
     check(n + ": the answer has now and then", rc == 0 and "nothing is written" in text and "now:" in text
           and "then:" in text and "SWITCH" in text.split("then:")[0] and "NORMAL" in text.split("then:")[1], text)
-    check(n + ": no file changed and none appeared", {x.name: x.read_bytes() for x in d.iterdir()} == snap)
+    check(n + ": no file changed and none appeared", {x.name: x.read_bytes() for x in d.iterdir()} == snap and store_snap() == s_snap)
     rc, text = acct("whatif", "--", "line", "lukas", "-3")
     check(n + ": a bad change is refused there too", rc == AP.REFUSED, text)
     rc, text = acct("whatif", "--", "status")
@@ -797,16 +827,18 @@ def t_the_four_answers_stay_apart():
     check(n + ": nothing to release is NONE, exit 5", rc == AP.NONE and text.startswith("NONE"), (rc, text))
     rc, text = acct("measures", frame={**F("lukas", rows), "series": [], "switches": []})
     check(n + ": measures with no reset and no switch is NONE, exit 5", rc == AP.NONE, (rc, text))
-    os.chmod(TMP / "plan", 0o500)
+    os.chmod(TMP / "control.db", 0o400)
     try:
         rc, text = acct("line", "steven", "40", frame=F("lukas", rows))
     finally:
-        os.chmod(TMP / "plan", 0o700)
+        for dbp in TMP.glob("control.db*"):
+            os.chmod(dbp, 0o644)
     check(n + ": a write that broke is FAILED, exit 4", rc == AP.FAILED and text.startswith("FAILED"), (rc, text))
+    clear_store_plan()
     for x in (TMP / "plan").iterdir():
         x.unlink()
     rc, text = acct("next")
-    check(n + ": no plan file is NONE with the repair", rc == AP.NONE and "./acct init" in text, (rc, text))
+    check(n + ": no plan in store is NONE with the repair", rc == AP.NONE and "./acct init" in text, (rc, text))
 
 
 def t_every_account_is_listed_as_left():
@@ -1344,28 +1376,29 @@ def t_the_pass_always_has_rules():
     m = fake("lukas", runs=[])
     try:
         go(m)
-        check(n + ": the plan file decides: lukas above its line stays", m.acts() == [], m.acts())
-        (TMP / "plan" / "plan.json").write_text("{broken")
+        check(n + ": the store plan decides: lukas above its line stays", m.acts() == [], m.acts())
+        tamper_store("account_plan.steps", json.dumps([{"name": "bad", "use": "nobody", "leave": 5}]))
         rc, text = go(m)
         log = [json.loads(x) for x in (TMP / "plan" / "log.jsonl").read_text().splitlines()]
         fb = [r for r in log if r.get("do") == "fallback"]
-        check(n + ": a plan file that is refused: the pass runs on the last revision that history accepted, and says so",
-              m.acts() == [] and "FALLBACK" in text and fb and "not JSON" in fb[-1]["why"]
+        check(n + ": a store plan that is refused: the pass runs on the last revision that history accepted, and says so",
+              m.acts() == [] and "FALLBACK" in text and fb and "refused" in fb[-1]["why"]
               and "last revision that history.jsonl accepted" in fb[-1]["why"] and log[-1].get("line") == 30,
               (m.acts(), text[-300:], log[-1:]))
-        (TMP / "plan" / "plan.json").unlink()
+        clear_store_plan()
         (TMP / "plan" / "history.jsonl").unlink()
         rc, text = go(m)
         log = [json.loads(x) for x in (TMP / "plan" / "log.jsonl").read_text().splitlines()]
-        check(n + ": no plan file and no history: the pass runs on the first plan, and says so",
-              "first plan of account_plan.seed.json" in text and log[-1].get("rev") == 0 and log[-1]["do"] == "normal"
-              and log[-1].get("line") == 1, (m.acts(), text[-300:], log[-1:]))
+        check(n + ": missing store plan and no history: the pass runs on the code safety brake floor (no new run starts)",
+              "SAFETY BRAKE" in text and log[-1].get("safety_brake") is True and log[-1]["do"] == "soft"
+              and log[-1].get("line") == AP.SAFETY_LAST_ACCOUNT_FLOOR_PCT, (m.acts(), text[-300:], log[-1:]))
     finally:
         m.close()
     fresh(dict(BASE, driver="old"))
     rc, text = acct("line", "lukas", "9", "--why", "t")
-    check(n + ": the key of the retired engine switch is dropped at the next write", rc == 0 and "driver" not in on_disk(),
-          on_disk().get("driver"))
+    check(n + ": the key of the retired engine switch is dropped at the next write",
+          rc == 0 and "driver" not in on_disk() and not any("driver" in (h.get("after") or {}) for h in AP.history()),
+          (on_disk().get("driver"), [h.get("rev") for h in AP.history() if "driver" in (h.get("after") or {})]))
     rc, text = acct("driver", "old")
     check(n + ": there is no engine switch", rc != 0, (rc, text))
 
@@ -1612,14 +1645,21 @@ def t_fault_plan_change_needed_edit_publish_pull():
     rc2, nxt = acct("next", cwd="/")
     check(n + ": one command from one folder, and a process in another follows it (%.2f s)" % dt,
           rc == 0 and rc2 == 0 and "Next: system" in nxt and dt < 3, (text, nxt))
-    kept, under = os.environ.pop("RM_ACCOUNT_PLAN_DIR"), os.environ.pop("RM_UNDER_SELFTEST")
+    kept, kept_db, kept_unseeded, under = (
+        os.environ.pop("RM_ACCOUNT_PLAN_DIR"), os.environ.pop("RM_CONTROL_DB"),
+        os.environ.get("RM_CONTROL_UNSEEDED"), os.environ.pop("RM_UNDER_SELFTEST"))
     try:
         home = AP.plan_dir()
         os.environ["RM_UNDER_SELFTEST"] = under
+        os.environ["RM_CONTROL_UNSEEDED"] = "1"
         check(n + ": a test child that names no folder reads no plan and can write none (%s)" % AP.plan_dir(),
               not AP.plan_dir().exists() and AP.load_plan()[0] is None and "nonexistent" in str(AP.plan_dir()))
     finally:
-        os.environ["RM_ACCOUNT_PLAN_DIR"], os.environ["RM_UNDER_SELFTEST"] = kept, under
+        os.environ["RM_ACCOUNT_PLAN_DIR"], os.environ["RM_CONTROL_DB"], os.environ["RM_UNDER_SELFTEST"] = kept, kept_db, under
+        if kept_unseeded is None:
+            os.environ.pop("RM_CONTROL_UNSEEDED", None)
+        else:
+            os.environ["RM_CONTROL_UNSEEDED"] = kept_unseeded
     check(n + ": the plan file's home is outside every clone (%s)" % home,
           home == Path.home() / ".local/state/rimmandrake/account_plan" and HERE.parents[2] not in home.parents, home)
 
@@ -2075,8 +2115,13 @@ def t_a_following_machine_that_cannot_look_refuses():
         d.mkdir(exist_ok=True)
         for x in d.iterdir():
             x.unlink()
-    saved = {k: os.environ.get(k) for k in ("RM_SWITCH_PLAN_DIR", "RM_ACCOUNT_PLAN_DIR")}
-    os.environ.update(RM_SWITCH_PLAN_DIR=str(out), RM_ACCOUNT_PLAN_DIR=str(pd))
+    import control as C
+    empty_db = TMP / "follower_empty.db"
+    if empty_db.exists():
+        empty_db.unlink()
+    C.init(empty_db, seed_settings=False)
+    saved = {k: os.environ.get(k) for k in ("RM_SWITCH_PLAN_DIR", "RM_ACCOUNT_PLAN_DIR", "RM_CONTROL_DB")}
+    os.environ.update(RM_SWITCH_PLAN_DIR=str(out), RM_ACCOUNT_PLAN_DIR=str(pd), RM_CONTROL_DB=str(empty_db))
     try:
         rc, text, role = AP.launch_gate(NOW)
         check(n + ": a machine with no plan and no mark follows nothing: NONE, and its launcher refuses nothing",
@@ -2149,10 +2194,10 @@ def t_readers_take_the_rules_through_one_door():
         finally:
             AP.rules_now = real_rules
         check(n + ": the Dispatcher's priority is the plan's order", prio == ["lukas", "system", "steven"], prio)
-        (TMP / "plan" / "plan.json").write_text("{broken")
+        tamper_store("account_plan.steps", json.dumps([{"name": "bad", "use": "nobody", "leave": 5}]))
         v, src = AP.rules_now(now=NOW)
-        check(n + ": a plan file that is refused: the readers get the last revision that history accepted, said by name",
-              v["accounts"]["lukas"]["leave_pct_left"] == 9 and "not JSON" in src and "history.jsonl accepted" in src, src)
+        check(n + ": a store plan that is refused: the readers get the last revision that history accepted, said by name",
+              v["accounts"]["lukas"]["leave_pct_left"] == 9 and "refused" in src and "history.jsonl accepted" in src, src)
         pi = SA.plan_inputs({"steven": R(90, 150), "system": R(80, 110), "lukas": R(18, 120)}, "lukas", NOW)
         check(n + ": and so does the allocator's pool", pi.get("pool") and "history.jsonl accepted" in pi.get("plan_source", ""),
               pi.get("plan_source"))
@@ -2213,9 +2258,9 @@ def t_codex_door_asks_the_plan():
         rc = CA.gate("a caller", adv=a)
     check(n + ": a meter that is not read: UNMEASURED, the gate says COULD NOT LOOK and sends (exit 0)",
           a["state"] == "UNMEASURED" and rc == 0 and "COULD NOT LOOK" in err.getvalue(), (a, err.getvalue()))
-    (TMP / "plan" / "plan.json").unlink()
+    clear_store_plan()
     a = CA.advice()
-    check(n + ": no plan file: UNMEASURED with the cause, never a refusal", a["state"] == "UNMEASURED" and "no plan file" in a["why"], a)
+    check(n + ": no plan in store: UNMEASURED with the cause, never a refusal", a["state"] == "UNMEASURED" and "no account plan" in a["why"], a)
     src = (HERE / "codex_advice.py").read_text()
     check(n + ": the door holds no line and no runway rule of its own", "codex_conserve_runway" not in src
           and "runway" not in src.split('"""')[2])
@@ -2427,7 +2472,7 @@ def t_ls_an_unreadable_schedule_uses_its_highest_percent():
     check(n + ": a reset that is not measured: the highest percent, COULD NOT LOOK", rl.get("line") == 40
           and str(rl.get("note")).startswith("COULD NOT LOOK"), rl)
     fresh()
-    (TMP / "plan" / "plan.json").write_text(json.dumps(p))
+    tamper_store("account_plan.steps", json.dumps(p["steps"]))
     got, why = AP.load_plan()
     check(n + ": the plan file is not refused for it (the pass keeps every other rule)", got is not None, why)
     rc, text = acct("status", frame=F("lukas", FAR, codex=CX(30, (MON - NOW) / 3600 + 24)))
@@ -2470,10 +2515,10 @@ def t_ls_a_bad_schedule_is_refused_at_the_command():
            ("a point outside the measured week", "codex", "Mon 12:00=40 hold; Wed 12:00=0 ramp", "outside the week"))
     for label, a, text, why in bad:
         fresh(frame=f)
-        before = (TMP / "plan" / "plan.json").read_bytes()
+        before = store_snap()
         rc, out = acct("line", a, "--schedule", text)
         check(n + ": %s is refused with its reason (%s) and repair, nothing written" % (label, why), rc == AP.REFUSED
-              and why in out and "repair" in out and (TMP / "plan" / "plan.json").read_bytes() == before, out)
+              and why in out and "repair" in out and store_snap() == before, out)
 
 
 def t_ls_a_flat_line_clears_the_schedule():
@@ -2600,10 +2645,10 @@ def t_ls_status_plan_forecast_show_the_schedule():
               "SCHEDULE codex" in text and "40% now" in text and "Sat Nov 28 11:59 PM" in text
               and "61.5 h before the reset" in text and "0 h before the reset" in text, text)
     fresh(frame=f)
-    before = (TMP / "plan" / "plan.json").read_bytes()
+    before = store_snap()
     rc, text = acct("whatif", "--", "line", "codex", "--schedule", EX)
     check(n + ": whatif takes a schedule, shows the line before and after, writes nothing", rc == 0
-          and "codex line 25% -> 40%" in text and (TMP / "plan" / "plan.json").read_bytes() == before, text)
+          and "codex line 25% -> 40%" in text and store_snap() == before, text)
 
 
 def t_ls_measures_count_the_reserve():

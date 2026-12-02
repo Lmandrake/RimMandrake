@@ -1,0 +1,107 @@
+{
+ "schema": 1,
+ "rev": 0,
+ "accounts": {
+  "steven": {
+   "kind": "claude"
+  },
+  "system": {
+   "kind": "claude"
+  },
+  "lukas": {
+   "kind": "claude"
+  },
+  "codex": {
+   "kind": "meter"
+  },
+  "jpl-genai": {
+   "kind": "meter"
+  }
+ },
+ "steps": [
+  {
+   "name": "steven",
+   "use": "steven",
+   "leave": 52,
+   "when": "hours_since_reset <= 48",
+   "why": "the standing rule of the first plan (the owner's order of 2026-10-28)"
+  },
+  {
+   "name": "system",
+   "use": "system",
+   "leave": 1,
+   "why": "the standing rule of the first plan (the owner's order of 2026-10-28)"
+  },
+  {
+   "name": "lukas",
+   "use": "lukas",
+   "leave": 1,
+   "why": "the standing rule of the first plan (the owner's order of 2026-10-28)"
+  },
+  {
+   "name": "codex",
+   "use": "codex",
+   "leave": 25,
+   "why": "owner 2026-11-24: 'preserve 25% for personal use unless otherwise instructed'"
+  }
+ ],
+ "holds": [],
+ "pins": [],
+ "requests": [],
+ "machines": {},
+ "numbers": {
+  "floor_pct": 1,
+  "last_account_floor_pct": 2,
+  "blind_pct": 1,
+  "entry_margin_pct": 2,
+  "switch_cost_pts": 3,
+  "idle_weight": 1,
+  "evening_share_pct": 0,
+  "request_default_h": 24,
+  "rescue": {
+   "drain_h": 2
+  },
+  "forecast": {
+   "burn_window_h": 24,
+   "step_min": 30
+  },
+  "reset_day": {
+   "hours": 24,
+   "accounts": [
+    "codex",
+    "system",
+    "lukas"
+   ],
+   "line": {
+    "meter": 0,
+    "claude": "floor"
+   }
+  },
+  "burn_mode": {
+   "window_h": 24,
+   "min_at_risk_pts": 5,
+   "max_load_per_core": 1.5
+  },
+  "account_end": {
+   "warn_pct": 2,
+   "warn_fast_pct": 3,
+   "emergency_pct": 1,
+   "emergency_max_line": 10,
+   "save_need_min": 10,
+   "burn_window_min": 45,
+   "burn_min_span_min": 10,
+   "stale_min": 20,
+   "poll_min": 0.5,
+   "pause_share": 0.2,
+   "pause_from_pct": 0.5,
+   "pause_max_s": 180,
+   "pause_min_s": 20,
+   "clear_pct": 5
+  },
+  "fresh": {
+   "near_pct": 3,
+   "max_age_min": 6
+  }
+ },
+ "ledger_item": "RIMMANDRAKE_DESIGN_ACCOUNT_PLAN_ONE_FILE_COMMANDED_IN_ONE_LINE"
+}

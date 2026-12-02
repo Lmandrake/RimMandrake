@@ -59,6 +59,7 @@ class ValueType:
     required: tuple = ()
     key_type: "ValueType | None" = None
     elements: tuple = ()
+    nullable: bool = False
 
     def __post_init__(self):
         if self.kind not in ("bool", "int", "float", "str", "enum", "scalar", "list", "map"):
@@ -110,6 +111,10 @@ class ValueType:
             raise ValueError(f"{self.kind} does not take an item type")
 
     def allowed(self):
+        base = self._allowed_non_null()
+        return f"{base} or null" if self.nullable else base
+
+    def _allowed_non_null(self):
         if self.kind in ("int", "float"):
             return f"{self.kind} in [{self.bounds[0]}, {self.bounds[1]}]"
         if self.kind in ("str", "list"):
@@ -134,6 +139,8 @@ class ValueType:
 
     def checked(self, value):
         """Return a value of this type, or raise ValueError."""
+        if value is None and self.nullable:
+            return None
         if self.kind == "bool" and type(value) is bool:
             return value
         if self.kind == "enum" and isinstance(value, str) and value in self.choices:
@@ -1082,6 +1089,237 @@ DECLARATIONS = registry((
                 "Switching onto a lent account for tiny remaining draw disrupts sessions for negligible gain.",
                 "Require at least 10% allowed lent draw before recommending a lent account.",
                 "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("account_pick", "lent_min_draw_pct")),
+    # Step 8 (account-plan, group 3, last): the account plan previously stored in ~/.local/state/rimmandrake/account_plan/plan.json.
+    # Note: floor_pct (>= 1.0), last_account_floor_pct (>= 2.0) and account_end.emergency_pct (>= 1.0) keep code-defined
+    # machine-safety brake floors (the Conductor, 2026-11-30); the store's value may only be stricter.
+    Declaration("account_plan.rev", ValueType("int", bounds=(0, 1_000_000)), 3,
+                "Resetting plan revision breaks published-decision freshness checks and undo revision addressing.",
+                "new_run_gate compares decision.json rev against plan rev so every plan change binds at once.",
+                "account-plan", "account_plan/plan.json", ("rev",)),
+    Declaration("account_plan.accounts",
+                ValueType("map", bounds=(1, 32), key_type=ValueType("str", bounds=(1, 64)),
+                          item=ValueType("map", keys=("kind",),
+                                         fields=(("kind", ValueType("str", bounds=(1, 16))),),
+                                         required=("kind",))), 3,
+                "Dropping or misclassifying an account blinds the plan to its leave line or stops switches.",
+                "account_plan requires every account to declare its kind so leave lines and switches bind.",
+                "account-plan", "account_plan/plan.json", ("accounts",)),
+    Declaration("account_plan.steps",
+                ValueType("list", bounds=(1, 100), item=ValueType(
+                    "map",
+                    keys=("name", "use", "leave", "schedule", "warn", "until", "when", "from", "ends",
+                          "ends_at_reset_of", "why", "by"),
+                    fields=(
+                        ("name", ValueType("str", bounds=(1, 128))),
+                        ("use", ValueType("str", bounds=(1, 64))),
+                        ("leave", ValueType("scalar")),
+                        ("schedule", ValueType("str", bounds=(1, 1000), nullable=True)),
+                        ("warn", ValueType("float", bounds=(0.0, 100.0), nullable=True)),
+                        ("until", ValueType("str", bounds=(1, 500), nullable=True)),
+                        ("when", ValueType("str", bounds=(1, 500), nullable=True)),
+                        ("from", ValueType("str", bounds=(1, 64), nullable=True)),
+                        ("ends", ValueType("str", bounds=(1, 64), nullable=True)),
+                        ("ends_at_reset_of", ValueType("str", bounds=(1, 64), nullable=True)),
+                        ("why", ValueType("str", bounds=(0, 4000), nullable=True)),
+                        ("by", ValueType("str", bounds=(0, 128), nullable=True)),
+                    ),
+                    required=("name", "use", "leave"),
+                )), 3,
+                "Wrong step order, leave line or schedule switches onto a spent account or stops the fleet early.",
+                "The account plan steps decide every account's leave line, schedule, window and next-account order.",
+                "account-plan", "account_plan/plan.json", ("steps",)),
+    Declaration("account_plan.holds",
+                ValueType("list", bounds=(0, 100), item=ValueType(
+                    "map",
+                    keys=("id", "at", "ends", "why"),
+                    fields=(
+                        ("id", ValueType("str", bounds=(1, 64))),
+                        ("at", ValueType("str", bounds=(1, 64))),
+                        ("ends", ValueType("str", bounds=(1, 64))),
+                        ("why", ValueType("str", bounds=(0, 4000), nullable=True)),
+                    ),
+                    required=("id", "at", "ends"),
+                )), 3,
+                "Losing an active hold lets an automatic pass switch accounts during an operator hold.",
+                "acct hold writes a dated hold that makes the timed pass passive until its end time.",
+                "account-plan", "account_plan/plan.json", ("holds",)),
+    Declaration("account_plan.pins",
+                ValueType("list", bounds=(0, 100), item=ValueType(
+                    "map",
+                    keys=("account", "at", "ends", "why"),
+                    fields=(
+                        ("account", ValueType("str", bounds=(1, 64))),
+                        ("at", ValueType("str", bounds=(1, 64))),
+                        ("ends", ValueType("str", bounds=(1, 64))),
+                        ("why", ValueType("str", bounds=(0, 4000), nullable=True)),
+                    ),
+                    required=("account", "at", "ends"),
+                )), 3,
+                "Losing an active pin allows rescue switches to leave an account the operator pinned live.",
+                "acct pin prevents rescue switches off the pinned account until its expiry.",
+                "account-plan", "account_plan/plan.json", ("pins",)),
+    Declaration("account_plan.requests",
+                ValueType("list", bounds=(0, 100), item=ValueType(
+                    "map",
+                    keys=("to", "at", "ends", "now", "why"),
+                    fields=(
+                        ("to", ValueType("str", bounds=(1, 64))),
+                        ("at", ValueType("str", bounds=(1, 64))),
+                        ("ends", ValueType("str", bounds=(1, 64))),
+                        ("now", ValueType("bool")),
+                        ("why", ValueType("str", bounds=(0, 4000), nullable=True)),
+                    ),
+                    required=("to", "at", "ends"),
+                )), 3,
+                "Dropping a switch request ignores an operator order to move to a requested account.",
+                "acct switch records a dated switch request checked once against the switcher log.",
+                "account-plan", "account_plan/plan.json", ("requests",)),
+    Declaration("account_plan.machines",
+                ValueType("map", bounds=(0, 16), key_type=ValueType("str", bounds=(1, 64)),
+                          item=ValueType("map", keys=("ssh",),
+                                         fields=(("ssh", ValueType("str", bounds=(1, 128))),),
+                                         required=("ssh",))), 3,
+                "Dropping a follower machine stops sending account notices and switches to that machine.",
+                "Listed machines receive notices and account-end switches each pass (SteveDesktop).",
+                "account-plan", "account_plan/plan.json", ("machines",)),
+    Declaration("account_plan.ledger_item", ValueType("str", bounds=(0, 200), nullable=True), 3,
+                "Losing the ledger item stops flushing owner-authority account plan notes to the ledger.",
+                "flush_ledger posts owner-authority account plan changes to the configured rimflow item.",
+                "account-plan", "account_plan/plan.json", ("ledger_item",)),
+    Declaration("account_plan.numbers.floor_pct", ValueType("float", bounds=(1.0, 100.0)), 3,
+                "A leave line under 1% exhausts an account to 0% where every window and helper errors.",
+                "Machine-safety brake floor (the Conductor, 2026-11-30): floor_pct >= 1.0; store may only be stricter.",
+                "account-plan", "account_plan/plan.json", ("numbers", "floor_pct")),
+    Declaration("account_plan.numbers.last_account_floor_pct", ValueType("float", bounds=(2.0, 100.0)), 3,
+                "Exhausting the last live account below 2% leaves no room to save and stop before 0%.",
+                "Machine-safety brake floor (the Conductor, 2026-11-30): last_account_floor_pct >= 2.0; store may only be stricter.",
+                "account-plan", "account_plan/plan.json", ("numbers", "last_account_floor_pct")),
+    Declaration("account_plan.numbers.blind_pct", ValueType("float", bounds=(0.0, 100.0)), 3,
+                "Treating an unreadable near-empty meter as healthy lets runs exhaust an account to 0%.",
+                "account_plan treats an unmeasured reading at or under blind_pct (1%) as empty.",
+                "account-plan", "account_plan/plan.json", ("numbers", "blind_pct")),
+    Declaration("account_plan.numbers.entry_margin_pct", ValueType("float", bounds=(0.0, 100.0)), 3,
+                "Switching onto an account inside its warning zone immediately triggers warnings and churn.",
+                "Owner card 2026-10-28 (soft line then hard stop): require 2 points above warning line before entry.",
+                "account-plan", "account_plan/plan.json", ("numbers", "entry_margin_pct")),
+    Declaration("account_plan.numbers.switch_cost_pts", ValueType("float", bounds=(0.0, 1000.0)), 3,
+                "A too-low switch cost triggers churn switches that kill live runs and lose prompt caches.",
+                "Measured 2026-11-18: one switch with 9 live runs cost 4.73M weighted tokens in cache misses; 3 pts weight.",
+                "account-plan", "account_plan/plan.json", ("numbers", "switch_cost_pts")),
+    Declaration("account_plan.numbers.idle_weight", ValueType("float", bounds=(0.0, 100.0)), 3,
+                "Wrong idle weight distorts forecast comparisons between erased points and stopped fleet time.",
+                "Plan week-ahead cost weights idle points at 1 beside erased points and switches.",
+                "account-plan", "account_plan/plan.json", ("numbers", "idle_weight")),
+    Declaration("account_plan.numbers.evening_share_pct", ValueType("float", bounds=(0.0, 100.0)), 3,
+                "Hidden evening reserves distort effective leave lines if kept in prose instead of data.",
+                "Stored explicitly as 0% data rather than prose per account-plan boundary specification.",
+                "account-plan", "account_plan/plan.json", ("numbers", "evening_share_pct")),
+    Declaration("account_plan.numbers.request_default_h", ValueType("float", bounds=(0.0, 168.0)), 3,
+                "A switch request with no expiry outlives its reason and switches accounts unexpectedly later.",
+                "Default 24 h lifetime bounds non-immediate switch requests.",
+                "account-plan", "account_plan/plan.json", ("numbers", "request_default_h")),
+    Declaration("account_plan.numbers.rescue.drain_h", ValueType("float", bounds=(0.0, 2000.0), nullable=True), 3,
+                "Too long blocks starts behind one stuck run; null forces rescues to wait for an idle pass.",
+                "Measured 2026-11-20 over 724 runs: p50 24 min, p95 122 min; 2 h bounds rescue and high-line drains.",
+                "account-plan", "account_plan/plan.json", ("numbers", "rescue", "drain_h")),
+    Declaration("account_plan.numbers.forecast.burn_window_h", ValueType("float", bounds=(0.0, 168.0)), 3,
+                "A too-short burn window misreads one busy hour as the whole week's burn rate.",
+                "24 h rolling burn sample smooths forecast and rescue decisions.",
+                "account-plan", "account_plan/plan.json", ("numbers", "forecast", "burn_window_h")),
+    Declaration("account_plan.numbers.forecast.step_min", ValueType("float", bounds=(0.0, 1440.0)), 3,
+                "Too coarse misses reset boundaries; too fine slows status and forecast commands.",
+                "30 min simulation step keeps status and forecast under 1 second.",
+                "account-plan", "account_plan/plan.json", ("numbers", "forecast", "step_min")),
+    Declaration("account_plan.numbers.reset_day.hours", ValueType("float", bounds=(0.0, 168.0)), 3,
+                "Wrong reset-day window drops lines too early or leaves expiring allowance unused before reset.",
+                "Owner ruling: on the day of an account reset (24 h window), lift flat reserve lines to floor.",
+                "account-plan", "account_plan/plan.json", ("numbers", "reset_day", "hours")),
+    Declaration("account_plan.numbers.reset_day.accounts",
+                ValueType("list", bounds=(0, 32), item=ValueType("str", bounds=(1, 64))), 3,
+                "Including a lent account in reset-day lift violates its owner reserve; omitting strands quota.",
+                "Lists accounts eligible for reset-day floor lift while keeping lent accounts at their line.",
+                "account-plan", "account_plan/plan.json", ("numbers", "reset_day", "accounts")),
+    Declaration("account_plan.numbers.reset_day.line",
+                ValueType("map", bounds=(1, 8), key_type=ValueType("str", bounds=(1, 16)), item=ValueType("scalar")), 3,
+                "Wrong reset-day target either strands expiring quota or drains a primary account below its floor.",
+                "Reset-day rule lowers meter accounts to 0 and primary accounts to floor unless dated/scheduled.",
+                "account-plan", "account_plan/plan.json", ("numbers", "reset_day", "line")),
+    Declaration("account_plan.numbers.burn_mode.window_h", ValueType("float", bounds=(0.0, 168.0)), 3,
+                "Wrong burn-mode window raises pace too early or misses expiring allowance on reset day.",
+                "Owner words: on the day of an account reset (24 h window).",
+                "account-plan", "account_plan/plan.json", ("numbers", "burn_mode", "window_h")),
+    Declaration("account_plan.numbers.burn_mode.min_at_risk_pts", ValueType("float", bounds=(0.0, 100.0)), 3,
+                "Too small turns Burn Mode on for noise within the meter's 1-point rounding grain.",
+                "Meter reads whole points (~2 pt uncertainty over 24 h); 5 pts minimum avoids noise triggers.",
+                "account-plan", "account_plan/plan.json", ("numbers", "burn_mode", "min_at_risk_pts")),
+    Declaration("account_plan.numbers.burn_mode.max_load_per_core", ValueType("float", bounds=(0.0, 20.0)), 3,
+                "Raising pace on an overloaded machine causes flaky timing checks and ENOMEM.",
+                "Measured 2026-11-24: load 41-64 on 14 cores (2.9-4.6/core) broke tests; 1.5/core caps raises.",
+                "account-plan", "account_plan/plan.json", ("numbers", "burn_mode", "max_load_per_core")),
+    Declaration("account_plan.numbers.account_end.warn_pct", ValueType("float", bounds=(0.0, 100.0)), 3,
+                "Too low leaves live runs no time to save notes and publish before hitting the leave line.",
+                "Account-end brake: warn live runs at 2% left under normal burn.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "warn_pct")),
+    Declaration("account_plan.numbers.account_end.warn_fast_pct", ValueType("float", bounds=(0.0, 100.0)), 3,
+                "Under fast or stale burn, warning too late leaves runs unable to finish saving before 1%.",
+                "Account-end brake: raise warning to 3% when burn is fast, stale or unknown.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "warn_fast_pct")),
+    Declaration("account_plan.numbers.account_end.emergency_pct", ValueType("float", bounds=(1.0, 100.0)), 3,
+                "Emergency pause under 1% allows live runs to exhaust the account to 0% before switching.",
+                "Machine-safety brake floor (the Conductor, 2026-11-30): emergency_pct >= 1.0; store may only be stricter.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "emergency_pct")),
+    Declaration("account_plan.numbers.account_end.emergency_max_line", ValueType("float", bounds=(0.0, 100.0)), 3,
+                "Running emergency termination on a high reserve line kills runs needlessly far from 0%.",
+                "Accounts with leave line <= 10% have an emergency step; higher lines use bounded drain.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "emergency_max_line")),
+    Declaration("account_plan.numbers.account_end.save_need_min", ValueType("float", bounds=(0.0, 120.0)), 3,
+                "Underestimating save time triggers warnings too late for runs to write notes and publish.",
+                "Measured 2026-11-24: 17 of 19 save orders ended p50 5.0 min, p90 9.5 min; 10 min sizes warning.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "save_need_min")),
+    Declaration("account_plan.numbers.account_end.burn_window_min", ValueType("float", bounds=(0.0, 1440.0)), 3,
+                "A burn window that is too short or too long mis-sizes the warning line and emergency pause.",
+                "45 min recent burn slope sizes account-end warning and pause timing.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "burn_window_min")),
+    Declaration("account_plan.numbers.account_end.burn_min_span_min", ValueType("float", bounds=(0.0, 1440.0)), 3,
+                "Computing burn slope over a tiny span magnifies 1-point meter jitter into false fast/slow rates.",
+                "Require at least 10 min of measured span before trusting the burn slope.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "burn_min_span_min")),
+    Declaration("account_plan.numbers.account_end.stale_min", ValueType("float", bounds=(0.0, 1440.0)), 3,
+                "Using a stale burn rate from before load changed under-sizes the warning and pause.",
+                "Readings older than 20 min read stale and use conservative safe values.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "stale_min")),
+    Declaration("account_plan.numbers.account_end.poll_min", ValueType("float", bounds=(0.0, 60.0)), 3,
+                "Polling too slowly near the leave line lets an account burn past 1% unseen.",
+                "0.5 min (30 s) poll cadence inside the account-end warning zone.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "poll_min")),
+    Declaration("account_plan.numbers.account_end.pause_share", ValueType("float", bounds=(0.0, 1.0)), 3,
+                "Too large a pause share before emergency switch risks hitting 0% during the pause.",
+                "0.2 share of remaining time to zero keeps chance of hitting 0% under 10%.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "pause_share")),
+    Declaration("account_plan.numbers.account_end.pause_from_pct", ValueType("float", bounds=(0.0, 100.0)), 3,
+                "Overestimating remaining percentage at emergency pause makes the pause dangerously long.",
+                "0.5% conservative headroom estimate accounts for whole-point meter rounding at 1%.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "pause_from_pct")),
+    Declaration("account_plan.numbers.account_end.pause_max_s", ValueType("float", bounds=(0.0, 86400.0)), 3,
+                "An unbounded emergency pause lets live runs hit 0% before the switch fires.",
+                "180 s upper bound on emergency pause before switching.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "pause_max_s")),
+    Declaration("account_plan.numbers.account_end.pause_min_s", ValueType("float", bounds=(0.0, 86400.0)), 3,
+                "Zero pause gives live runs no chance to record their LEFT OPEN checkpoint note.",
+                "20 s minimum emergency pause when burn is fast or stale.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "pause_min_s")),
+    Declaration("account_plan.numbers.account_end.clear_pct", ValueType("float", bounds=(0.0, 100.0)), 3,
+                "Clearing account-end state too close to the line causes repeated warning churn.",
+                "Clear warning/end state once level rises to 5% or above.",
+                "account-plan", "account_plan/plan.json", ("numbers", "account_end", "clear_pct")),
+    Declaration("account_plan.numbers.fresh.near_pct", ValueType("float", bounds=(0.0, 100.0)), 3,
+                "Too narrow skips freshness checks near the warning line; too wide polls unnecessarily far away.",
+                "Check meter freshness within 3 points of the warning line before admitting work.",
+                "account-plan", "account_plan/plan.json", ("numbers", "fresh", "near_pct")),
+    Declaration("account_plan.numbers.fresh.max_age_min", ValueType("float", bounds=(0.0, 1440.0)), 3,
+                "Acting on a reading older than the timer beat near the line misses exhaustion.",
+                "6 min max reading age near the warning line matches the 5 min timed pass beat.",
+                "account-plan", "account_plan/plan.json", ("numbers", "fresh", "max_age_min")),
 ), RULES)
 _PRODUCTION_DECLARATIONS = dict(DECLARATIONS)
 
@@ -1327,13 +1565,36 @@ def _source_json(path):
     return value
 
 
+def _resolve_source_path(source, root=None):
+    """Resolve a declaration source path. `account_plan/plan.json` lives in account_plan.plan_dir() when root is None."""
+    if root is None and source == "account_plan/plan.json":
+        import account_plan as AP
+        return AP.plan_dir() / "plan.json"
+    return Path(REPO if root is None else root) / source
+
+
+def _clean_numbers(obj):
+    if isinstance(obj, dict):
+        return {k: _clean_numbers(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_clean_numbers(v) for v in obj]
+    if isinstance(obj, float) and obj.is_integer():
+        return int(obj)
+    return obj
+
+
+_OPTIONAL_SOURCE_DEFAULTS = {
+    ("account_plan/plan.json", ("machines",)): {},
+    ("account_plan/plan.json", ("ledger_item",)): None,
+}
+
+
 def migrate(step, *, root=None, p=None):
     """Import the exact named step, atomically and once. Returns (act, already_imported)."""
     _lookup(step, STEPS, "migration step")
     declarations = [d for d in DECLARATIONS.values() if d.step == step]
     if not declarations:
         raise C.Refused(f"{step} declares no setting")
-    root = Path(REPO if root is None else root)
     with C.txn(p) as conn:
         prior = C._idem_hit(conn, f"settings-import:{step}")
         if prior:
@@ -1345,8 +1606,15 @@ def migrate(step, *, root=None, p=None):
         for d in declarations:
             try:
                 if d.source not in sources:
-                    sources[d.source] = _source_json(root / d.source)
-                values[d.name] = _source_value(sources[d.source], d.key)
+                    sources[d.source] = _source_json(_resolve_source_path(d.source, root))
+                try:
+                    values[d.name] = _source_value(sources[d.source], d.key)
+                except KeyError:
+                    opt_key = (d.source, d.key)
+                    if opt_key in _OPTIONAL_SOURCE_DEFAULTS:
+                        values[d.name] = _OPTIONAL_SOURCE_DEFAULTS[opt_key]
+                    else:
+                        raise
             except (OSError, ValueError, KeyError) as exc:
                 raise C.Refused(f"{step}: cannot import {d.name} from {d.source} ({'.'.join(d.key)}): {exc}") from exc
         # Version 1 stores created before this feature get the table here, with their first settings act.
@@ -1369,23 +1637,31 @@ def unmigrate(step, *, root=None, p=None):
     decls = [d for d in DECLARATIONS.values() if d.step == step]
     if not decls:
         raise C.Refused(f"{step} declares no setting")
-    root = Path(REPO if root is None else root)
     vals = read_snapshot([d.name for d in decls], p=p)
     by_source = {}
     for d in decls:
         by_source.setdefault(d.source, []).append(d)
     restored = {}
     for src, src_decls in sorted(by_source.items()):
-        target = root / src
+        target = _resolve_source_path(src, root)
         pre_store = target.with_name(target.name + ".pre-store")
         if pre_store.is_file():
             doc = _source_json(pre_store)
         elif target.is_file():
             doc = _source_json(target)
         else:
-            doc = {}
+            doc = {"schema": 1} if src == "account_plan/plan.json" else {}
         for d in src_decls:
-            _set_nested(doc, d.key, vals[d.name])
+            v = vals[d.name]
+            if src == "account_plan/plan.json":
+                if d.key == ("ledger_item",) and v is None:
+                    doc.pop("ledger_item", None)
+                    continue
+                if d.key[0] == "numbers":
+                    v = _clean_numbers(v)
+            _set_nested(doc, d.key, v)
+        if src == "account_plan/plan.json":
+            doc["schema"] = 1
         target.parent.mkdir(parents=True, exist_ok=True)
         raw = (json.dumps(doc, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
         fd, tmp_name = tempfile.mkstemp(prefix=f".{target.name}.", dir=str(target.parent))

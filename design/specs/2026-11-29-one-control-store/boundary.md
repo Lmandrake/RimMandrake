@@ -105,7 +105,9 @@ Deterministic Python (his requirement):
   restored with a new `pipe set`. Nothing deletes or edits an act.
 - **an-unreadable-store-starts-nothing.** When the store cannot be read (missing, locked over its limit, corrupt),
   `setting()` raises `SettingUnreadable` with the name of the setting and the cause. Each reader that decides a launch
-  then starts nothing and names the setting.
+  then starts nothing and names the setting. Named exception (`account-plan` machine-safety brake floors, the Conductor,
+  2026-11-30 2:33 AM PST): see §NAMED EXCEPTIONS below — no new run starts, and the timed pass's brakes still act on
+  the code-defined floors so an unreadable store never exhausts an account before its reset.
 - **a-missing-row-is-a-stop.** A declared setting with no row is a stop: `setting()` raises `SettingMissing` with the
   name and the command of the migration step that writes its first row. No reader falls back to a default.
 - **no-reader-falls-back-to-a-default.** The census test is red on a reader that catches `SettingUnreadable` or
@@ -186,10 +188,10 @@ Group 3 (his answer to decision 2: all three groups):
 - **the-role-schedule-reads-the-store.** `src/RimMandrake/rimflow/dispatcher.py` and the other readers of
   `src/RimMandrake/rimflow/dispatcher_schedule.json` read its settings through `setting()`. The role rows (what a role is)
   are definitions and stay in git.
-- **the-account-plan-reads-and-writes-the-store.** (PLANNED: RIMMANDRAKE_MOVE_ACCOUNT_PLAN_INTO_STORE_ACCT_STAYS_UNDO_TESTED) `src/RimMandrake/Utils/account_plan.py` reads and writes its plan
+- **the-account-plan-reads-and-writes-the-store.** `src/RimMandrake/Utils/account_plan.py` reads and writes its plan
   (account order, lines, steps, holds, pins, requests, numbers) in the store, not in
   `~/.local/state/rimmandrake/account_plan/plan.json`. Each `./acct` write is one act.
-- **acct-stays-a-command-on-the-store.** (PLANNED: RIMMANDRAKE_MOVE_ACCOUNT_PLAN_INTO_STORE_ACCT_STAYS_UNDO_TESTED) Every command of `./acct` that exists today does the same thing after the step,
+- **acct-stays-a-command-on-the-store.** Every command of `./acct` that exists today does the same thing after the step,
   with the same output form. `./pipe settings` also shows the plan.
 - **each-group-3-step-shows-equal-decisions-before-it-lands.** For the slot allocator, the role schedule and the account
   plan, the offline replay of the step gives the same decisions with the store as with the old file (§OFFLINE
@@ -198,6 +200,19 @@ Group 3 (his answer to decision 2: all three groups):
   It writes the current values of the step back into the old file form, and the revert of the step's commit then puts
   back the old readers. The test runs the step, sets a value, runs the undo, and shows decisions equal to the
   decisions before the step, with the value set.
+
+## NAMED EXCEPTIONS
+
+- **account-plan-machine-safety-brake-floors** (the Conductor's call, 2026-11-30 2:33 AM PST, on
+  `RIMMANDRAKE_MOVE_ACCOUNT_PLAN_INTO_STORE_ACCT_STAYS_UNDO_TESTED`). The two end lines of a Claude account — no new
+  run at the leave line (`SAFETY_LEAVE_FLOOR_PCT = 1%`) and pause/stop at the last line
+  (`SAFETY_LAST_ACCOUNT_FLOOR_PCT = 2%`, emergency pause `SAFETY_EMERGENCY_FLOOR_PCT = 1%`) — keep a floor in code
+  (`src/RimMandrake/Utils/account_plan.py`) after the move. The floor is a machine-safety brake, a definition and not a
+  setting; the store's value may only be stricter (`>=` the floor). When the store cannot be read, no new run starts
+  (this page), and the timed pass's brakes act on the floor (refusing new starts, draining/stopping at the 2% floor,
+  emergency pause at 1%, with no blind account switch). Reason: a brake that an unreadable store switches off can end
+  the account before its reset. Lost: these brake floor definitions live outside the store. Undo: remove the code floors
+  and let an unreadable store stop the brake pass.
 
 ## RULES THAT ARE NOT PROGRAMS (named, with the reason)
 

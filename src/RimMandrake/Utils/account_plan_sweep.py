@@ -639,6 +639,10 @@ def fresh_dirs():
         if p.exists():
             shutil.rmtree(p)
         p.mkdir(parents=True)
+    for db_name in ("control.db", "control.db-wal", "control.db-shm"):
+        dbp = ROOT / db_name
+        if dbp.exists():
+            dbp.unlink()
     ACT.OUT = ROOT / "out"
     ACT.SWITCH_LOG = ROOT / "accounts" / "log.jsonl"
     assert ACT.OUT != ACT.LIVE_OUT and str(AP.plan_dir()).startswith(str(ROOT)), "the sweep reached a live folder"

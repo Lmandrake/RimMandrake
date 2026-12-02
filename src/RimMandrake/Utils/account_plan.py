@@ -43,6 +43,21 @@ WEEK = 7 * 86400
 SEED = HERE / "account_plan.seed.json"
 STEP_KEYS = {"name", "use", "leave", "schedule", "warn", "until", "when", "from", "ends", "ends_at_reset_of", "why", "by"}
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+ACCOUNT_PLAN_STEP = "account-plan"
+# Machine-safety brake floors (THE CONDUCTOR'S CALL, 2026-11-30; named exception in
+# design/specs/2026-11-29-one-control-store/boundary.md): definitions in code, not settings.
+# The store's values may only be stricter (>= these floors). When the store cannot be read,
+# no new run starts and the timed pass brakes act on these floors so no account hits 0%.
+SAFETY_LEAVE_FLOOR_PCT = 1.0
+SAFETY_LAST_ACCOUNT_FLOOR_PCT = 2.0
+SAFETY_EMERGENCY_FLOOR_PCT = 1.0
+SAFETY_BRAKE_END_CFG = {
+    "warn_pct": 2, "warn_fast_pct": 3, "emergency_pct": 1, "emergency_max_line": 10,
+    "save_need_min": 10, "burn_window_min": 45, "burn_min_span_min": 10, "stale_min": 20,
+    "poll_min": 0.5, "pause_share": 0.2, "pause_from_pct": 0.5, "pause_max_s": 180,
+    "pause_min_s": 20, "clear_pct": 5,
+}
+SAFETY_BRAKE_FRESH_CFG = {"near_pct": 3, "max_age_min": 6}
 
 
 class Refused(Exception):
@@ -324,7 +339,17 @@ def problems(plan, writing=False) -> list:
             v is not None and not (is_num(v) and v >= 0)):
         out.append("numbers.rescue.drain_h must be null (a rescue never refuses a start) or hours; repair: ./acct set "
                    "numbers.rescue.drain_h=2")
-    floor = N.get("floor_pct") if is_num(N.get("floor_pct")) else 0
+    if is_num(N.get("floor_pct")) and N["floor_pct"] < SAFETY_LEAVE_FLOOR_PCT:
+        out.append("numbers.floor_pct cannot be under the machine-safety floor %s%%; repair: ./acct set "
+                   "numbers.floor_pct=%s" % (g(SAFETY_LEAVE_FLOOR_PCT), g(SAFETY_LEAVE_FLOOR_PCT)))
+    if is_num(N.get("last_account_floor_pct")) and N["last_account_floor_pct"] < SAFETY_LAST_ACCOUNT_FLOOR_PCT:
+        out.append("numbers.last_account_floor_pct cannot be under the machine-safety floor %s%%; repair: ./acct set "
+                   "numbers.last_account_floor_pct=%s" % (g(SAFETY_LAST_ACCOUNT_FLOOR_PCT), g(SAFETY_LAST_ACCOUNT_FLOOR_PCT)))
+    epct = dig(N, "account_end.emergency_pct")
+    if is_num(epct) and epct < SAFETY_EMERGENCY_FLOOR_PCT:
+        out.append("numbers.account_end.emergency_pct cannot be under the machine-safety floor %s%%; repair: ./acct set "
+                   "numbers.account_end.emergency_pct=%s" % (g(SAFETY_EMERGENCY_FLOOR_PCT), g(SAFETY_EMERGENCY_FLOOR_PCT)))
+    floor = max(SAFETY_LEAVE_FLOOR_PCT, N.get("floor_pct") if is_num(N.get("floor_pct")) else 0)
     steps = plan.get("steps")
     if not isinstance(steps, list) or not steps:
         return out + ["the plan has no step; repair: ./acct step add <name> --use <account> --leave <percent>"]
@@ -415,50 +440,143 @@ def read_json(path, default=None):
         return default
 
 
+def _rimflow_mods():
+    rimflow_dir = str(HERE.parent / "rimflow")
+    if rimflow_dir not in sys.path:
+        sys.path.insert(0, rimflow_dir)
+    import control as C
+    import control_settings as S
+    import control_snapshot as SNAP
+    return C, S, SNAP
+
+
+def _clean_num(obj):
+    if isinstance(obj, dict):
+        return {k: _clean_num(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_clean_num(v) for v in obj]
+    if isinstance(obj, float) and obj.is_integer():
+        return int(obj)
+    return obj
+
+
+def _plan_decls(S):
+    return [d for d in S.DECLARATIONS.values() if d.step == ACCOUNT_PLAN_STEP]
+
+
+def _plan_to_settings(plan, S):
+    out = {}
+    for d in _plan_decls(S):
+        cur = plan
+        missing = False
+        for part in d.key:
+            if isinstance(cur, dict) and part in cur:
+                cur = cur[part]
+            else:
+                missing = True
+                break
+        if missing:
+            if d.key == ("machines",):
+                cur = {}
+            elif d.key == ("ledger_item",):
+                cur = None
+            else:
+                raise Refused("account plan is missing required field `%s`" % ".".join(d.key))
+        out[d.name] = cur
+    return out
+
+
+def _assemble_plan(vals, S):
+    plan = {"schema": 1}
+    for d in _plan_decls(S):
+        v = vals[d.name]
+        if d.key == ("ledger_item",) and v is None:
+            continue
+        if d.key[0] == "numbers":
+            v = _clean_num(v)
+        S._set_nested(plan, d.key, copy.deepcopy(v))
+    # Enforce machine-safety brake floors at read time (defense in depth; store values may only be stricter).
+    N = plan.get("numbers")
+    if isinstance(N, dict):
+        if is_num(N.get("floor_pct")) and N["floor_pct"] < SAFETY_LEAVE_FLOOR_PCT:
+            N["floor_pct"] = _clean_num(SAFETY_LEAVE_FLOOR_PCT)
+        if is_num(N.get("last_account_floor_pct")) and N["last_account_floor_pct"] < SAFETY_LAST_ACCOUNT_FLOOR_PCT:
+            N["last_account_floor_pct"] = _clean_num(SAFETY_LAST_ACCOUNT_FLOOR_PCT)
+        ae = N.get("account_end")
+        if isinstance(ae, dict) and is_num(ae.get("emergency_pct")) and ae["emergency_pct"] < SAFETY_EMERGENCY_FLOOR_PCT:
+            ae["emergency_pct"] = _clean_num(SAFETY_EMERGENCY_FLOOR_PCT)
+    return plan
+
+
+def store_label() -> str:
+    C, _S, SNAP = _rimflow_mods()
+    if SNAP.use_snapshot():
+        return "control snapshot %s" % SNAP.snapshot_path()
+    return str(C.db_path())
+
+
+def _store_read_plan():
+    """Read all account-plan settings from the control store in one snapshot transaction."""
+    _C, S, _SNAP = _rimflow_mods()
+    decls = _plan_decls(S)
+    if not decls:
+        return {"ok": False, "missing": True, "unreadable": False, "why": "account-plan declares no setting"}
+    try:
+        vals = S.read_snapshot([d.name for d in decls])
+    except S.SettingMissing as exc:
+        return {"ok": False, "missing": True, "unreadable": False, "why": str(exc)}
+    except S.SettingUnreadable as exc:
+        return {"ok": False, "missing": False, "unreadable": True, "why": str(exc)}
+    return {"ok": True, "plan": _assemble_plan(vals, S)}
+
+
+def _store_read_in_txn(conn, S):
+    decls = _plan_decls(S)
+    if not decls:
+        return {"ok": False, "missing": True, "unreadable": False, "why": "account-plan declares no setting"}
+    try:
+        vals = {d.name: S.setting(d.name, conn=conn) for d in decls}
+    except S.SettingMissing as exc:
+        return {"ok": False, "missing": True, "unreadable": False, "why": str(exc)}
+    except S.SettingUnreadable as exc:
+        return {"ok": False, "missing": False, "unreadable": True, "why": str(exc)}
+    return {"ok": True, "vals": vals, "plan": _assemble_plan(vals, S)}
+
+
 def load_plan():
-    """-> (plan, None), or (None, why): NONE when there is no plan file yet, the faults when it is not valid."""
-    p = plan_dir() / "plan.json"
-    try:
-        text = p.read_text()
-    except FileNotFoundError:
-        return None, f"NONE: no plan file at {p}; repair: ./acct init"
-    except OSError as e:
-        return None, f"COULD NOT LOOK: {p}: {e}"
-    try:
-        plan = json.loads(text)
-    except ValueError as e:
-        return None, f"the plan file is not JSON ({e}); repair: ./acct undo"
+    """-> (plan, None), or (None, why): NONE when no account plan rows exist yet, COULD NOT LOOK when the store
+    cannot be read, or the validation faults when stored rows are refused."""
+    res = _store_read_plan()
+    if not res["ok"]:
+        if res.get("missing"):
+            return None, "NONE: no account plan in control store (%s); repair: ./acct init" % res["why"]
+        return None, "COULD NOT LOOK: control store unreadable (%s)" % res["why"]
+    plan = res["plan"]
     bad = problems(plan)
     if bad:
-        return None, "the plan file is refused: " + "; ".join(bad[:3]) + "; repair: ./acct undo"
+        return None, "the account plan in the store is refused: " + "; ".join(bad[:3]) + "; repair: ./acct undo"
     return plan, None
 
 
 def first_plan() -> dict:
-    """The first plan file (account_plan.seed.json `plan`): what `./acct init` writes, and the rules of a pass that has
-    no plan file and no history."""
-    return copy.deepcopy(json.loads(SEED.read_text())["plan"])
+    """The first plan (account_plan.seed.json `plan`): what `./acct init` writes into the store."""
+    p = copy.deepcopy(json.loads(SEED.read_text())["plan"])
+    p.setdefault("machines", {})
+    return p
 
 
 def plan_in_force():
-    """-> (plan, None) from the plan file; when it is missing or refused, (the last revision that history.jsonl
-    accepted, or else the first plan, the cause and which one): the pass and the readers always have rules, and say
-    which. (None, why) only when the file could not be read (COULD NOT LOOK) or nothing at all is valid."""
+    """-> (plan, None) from the control store; when stored rows exist but fail validation, falls back to the last
+    revision that history.jsonl accepted. When the store is unreadable or rows are missing, returns (None, why) so no
+    default setting is substituted (the timed pass then acts on the code-defined machine-safety brake floors)."""
     plan, why = load_plan()
-    if plan is not None or why.startswith("COULD NOT LOOK"):
+    if plan is not None or why.startswith(("COULD NOT LOOK", "NONE:")):
         return plan, why if plan is None else None
     for h in reversed(history()):
         cand = h.get("after")
         if isinstance(cand, dict) and not problems(cand):
             return cand, "%s; the pass runs on rev %s, the last revision that history.jsonl accepted" % (why, cand.get("rev"))
-    try:
-        cand = first_plan()
-    except (OSError, ValueError, KeyError) as e:
-        return None, "%s; and the first plan in %s cannot be read: %s" % (why, SEED, e)
-    bad = problems(cand)
-    if bad:
-        return None, "%s; and the first plan in %s is refused: %s" % (why, SEED, "; ".join(bad[:3]))
-    return cand, "%s; the pass runs on the first plan of %s (no history)" % (why, SEED.name)
+    return None, why
 
 
 def write_atomic(path: Path, obj) -> None:
@@ -485,33 +603,76 @@ def history() -> list:
 
 
 def commit(change, meta: dict, base=None):
-    """One write: lock, read, change a copy, validate, replace, history line. -> (rev, plan). Refused: nothing written."""
+    """One write into control.db: serialised transaction, read, change a copy, validate, write one act, record history.
+    -> (rev, plan). Refused: nothing written."""
+    C, S, SNAP = _rimflow_mods()
     d = plan_dir()
     d.mkdir(parents=True, exist_ok=True)
-    with open(d / "plan.lock", "a") as lk:
-        fcntl.flock(lk, fcntl.LOCK_EX)      # a write takes milliseconds: the second writer waits its turn
-        if base is None:
-            old, why = load_plan()
-            if old is None and not meta.get("create"):
-                raise Refused(why)
-        else:
-            old = base
-        new = change(copy.deepcopy(old) if old is not None else None)
-        if isinstance(new, dict):
-            new.pop("driver", None)     # the key of the retired engine switch (until 2026-11-27): it means nothing now
-        bad = problems(new, writing=True)
-        if bad:
-            raise Refused("; ".join(bad))
-        new["rev"] = max([int((old or {}).get("rev") or 0)] + [int(h.get("rev") or 0) for h in history()]) + 1
-        write_atomic(d / "plan.json", new)
-        rec = {"rev": new["rev"], "at": iso(time.time()), "by": os.environ.get("RM_SEAT") or getpass.getuser(),
-               **{k: v for k, v in meta.items() if k != "create" and v}, "before": old, "after": new}
-        if not any(meta.get(k) for k in ("why", "owner_said", "by_card", "per_ruling")):
-            rec["why"] = "no reason given"
-        if meta.get("owner_said") or meta.get("by_card"):
-            rec["ledger"] = "owed"
-        with open(d / "history.jsonl", "a") as f:
-            f.write(json.dumps(rec) + "\n")
+    db_file = C.db_path()
+    if meta.get("create") and not os.path.exists(db_file) and not C.is_live(db_file):
+        C.init(db_file, seed_settings=False)
+    try:
+        with C.txn(timeout=10.0) as conn:
+            cur = _store_read_in_txn(conn, S)
+            if base is None:
+                if not cur["ok"]:
+                    if not meta.get("create"):
+                        raise Refused(cur["why"])
+                    old = None
+                else:
+                    old = cur["plan"]
+                    if problems(old) and not meta.get("create"):
+                        raise Refused("the account plan in the store is refused: " + "; ".join(problems(old)[:3]) + "; repair: ./acct undo")
+            else:
+                old = base
+            new = change(copy.deepcopy(old) if old is not None else None)
+            if isinstance(new, dict):
+                new.pop("driver", None)     # the key of the retired engine switch (until 2026-11-27): it means nothing now
+            bad = problems(new, writing=True)
+            if bad:
+                raise Refused("; ".join(bad))
+            new["rev"] = max([int((old or {}).get("rev") or 0)] + [int(h.get("rev") or 0) for h in history()]) + 1
+            new_vals = _plan_to_settings(new, S)
+            why_text = (meta.get("why") or meta.get("owner_said") or meta.get("by_card") or meta.get("per_ruling")
+                        or ("%s: no reason given" % (meta.get("cmd") or "acct")))
+            conn.execute(C.SETTINGS_SCHEMA)
+            decls = _plan_decls(S)
+            existing = {r["name"]: r["value"] for r in conn.execute(
+                "SELECT name, value FROM settings WHERE name IN (%s)" % ",".join("?" * len(decls)),
+                [decl.name for decl in decls])}
+            if len(existing) == len(decls):
+                old_vals = cur["vals"] if cur["ok"] else {
+                    decl.name: json.loads(existing[decl.name]) for decl in decls}
+                changed = {k: v for k, v in new_vals.items()
+                           if k not in old_vals or S._json(v) != S._json(old_vals[k])}
+                if "account_plan.rev" not in changed:
+                    changed["account_plan.rev"] = new_vals["account_plan.rev"]
+                S._write(conn, changed, why_text, owner_said=meta.get("owner_said"),
+                         by_card=meta.get("by_card"), per_ruling=meta.get("per_ruling"))
+            elif not existing:
+                # First rows of account-plan in this store (e.g. ./acct init).
+                if C._idem_hit(conn, "settings-import:" + ACCOUNT_PLAN_STEP):
+                    # Prior import act existed and rows were manually removed; re-insert as import with fresh scope.
+                    conn.execute("DELETE FROM settings WHERE name IN (%s)" % ",".join("?" * len(decls)),
+                                 [decl.name for decl in decls])
+                S._write(conn, new_vals, why_text, owner_said=meta.get("owner_said"),
+                         by_card=meta.get("by_card"), per_ruling=meta.get("per_ruling"),
+                         imported=ACCOUNT_PLAN_STEP)
+            else:
+                raise Refused("partial account_plan rows in control store; repair: control_settings.py migrate account-plan")
+            rec = {"rev": new["rev"], "at": iso(time.time()), "by": os.environ.get("RM_SEAT") or getpass.getuser(),
+                   **{k: v for k, v in meta.items() if k != "create" and v}, "before": old, "after": new}
+            if not any(meta.get(k) for k in ("why", "owner_said", "by_card", "per_ruling")):
+                rec["why"] = "no reason given"
+            if meta.get("owner_said") or meta.get("by_card"):
+                rec["ledger"] = "owed"
+            with open(d / "history.jsonl", "a") as f:
+                f.write(json.dumps(rec) + "\n")
+    except C.Refused as exc:
+        raise Refused(str(exc)) from exc
+    except C.Unreadable as exc:
+        raise OSError("control store unreadable: %s" % exc) from exc
+    SNAP.notify_act()
     return new["rev"], new
 
 
@@ -618,7 +779,7 @@ def gather(now=None, slow=False) -> dict:
         runs = None
     markers, sws = ACT.read_markers(), ACT.switches()
     plan, _why = load_plan()
-    cfg = dig(plan or {}, "numbers.account_end") or first_plan()["numbers"]["account_end"]
+    cfg = dig(plan or {}, "numbers.account_end") or SAFETY_BRAKE_END_CFG
     series = series_rows()
     cache = read_json(plan_dir() / "frame.json", {})
     if not isinstance(cache, dict):
@@ -1700,28 +1861,14 @@ def new_run_gate(plan, f, a, carried=False):
 
 def launch_gate(now=None, carried=False):
     """The one answer that a launcher asks before it starts a run on this machine (`./acct can-use`). -> (exit, one
-    line, role). role: `decider` (this machine holds the plan file), `follower` (its notice comes from the deciding
-    machine: follows.json beside the notice), `none`. The actuator's fresh notice refuses on every machine. A following
-    machine whose notice is missing or older than NOTICE_FRESH_S cannot look: COULD_NOT_LOOK, and its launcher starts
-    nothing. A test reads no live plan (plan_dir): it names its own folder, or only the notice counts."""
+    line, role). role: `decider` (this machine holds the account plan in control.db), `follower` (its notice comes from
+    the deciding machine: follows.json beside the notice), `none`. The actuator's fresh notice refuses on every machine.
+    When the control store cannot be read on a deciding machine, NO NEW RUN STARTS (THE CONDUCTOR'S CALL, 2026-11-30).
+    A following machine whose notice is missing or older than NOTICE_FRESH_S cannot look: COULD_NOT_LOOK, and its launcher
+    starts nothing."""
     now = clock() if now is None else now
     nd = notice_dir()
     n = read_json(nd / "notice.json")
-    # a test world that names its notice folder names its plan folder too, or has no plan
-    own = (plan_dir() / "plan.json").exists() and not (
-        os.environ.get("RM_SWITCH_PLAN_DIR") and not os.environ.get("RM_ACCOUNT_PLAN_DIR"))
-    if own:
-        plan, why = plan_in_force()     # the rules of the pass, a fallback included
-        if plan is None:        # no rules could be read: the actuator's notice is the answer
-            r = notice_refusal(n, now, carried)
-            return (NO, "NO: " + r, "decider") if r else (
-                OK, "yes: by the actuator's notice alone (%s)" % why, "decider")
-        f = gather(now)
-        if not f.get("live"):
-            return COULD_NOT_LOOK, "COULD NOT LOOK: the live account of this machine is unknown (%s)" % (
-                f.get("live_why") or "the switcher gave no status"), "decider"
-        rc, text = can_use(plan, f, f["live"], carried)
-        return rc, text, "decider"
     fol = read_json(nd / "follows.json")
     if isinstance(fol, dict):
         of = fol.get("of") or "the deciding machine"
@@ -1739,6 +1886,28 @@ def launch_gate(now=None, carried=False):
         r = notice_refusal(n, now, carried)
         return (NO, "NO: " + r, "follower") if r else (
             OK, "yes: the notice of %s from %s refuses nothing" % (pacific(stamp(n["at"])), of), "follower")
+    # A test world that names only its notice folder without a plan folder or store has no own plan.
+    test_notice_only = bool(os.environ.get("RM_SWITCH_PLAN_DIR") and not os.environ.get("RM_ACCOUNT_PLAN_DIR")
+                            and not os.environ.get("RM_CONTROL_DB"))
+    if not test_notice_only:
+        C, _S, _SNAP = _rimflow_mods()
+        res = _store_read_plan()
+        if res["ok"]:
+            plan, why = plan_in_force()
+            if plan is None:
+                return NO, "NO: account plan in control store unreadable (%s); no new run starts" % why, "decider"
+            f = gather(now)
+            if not f.get("live"):
+                return COULD_NOT_LOOK, "COULD NOT LOOK: the live account of this machine is unknown (%s)" % (
+                    f.get("live_why") or "the switcher gave no status"), "decider"
+            rc, text = can_use(plan, f, f["live"], carried)
+            return rc, text, "decider"
+        if res.get("unreadable"):
+            return NO, ("NO: control store unreadable (%s); no new run starts until the store can be read"
+                        % res["why"]), "decider"
+        if res.get("missing") and (C.is_live() or (plan_dir() / "plan.json.pre-store").exists()):
+            return NO, ("NO: account plan missing from control store (%s); no new run starts"
+                        % res["why"]), "decider"
     r = notice_refusal(n, now, carried)
     return (NO, "NO: " + r, "none") if r else (
         NONE, "NONE: this machine holds no account plan and follows none; nothing is refused", "none")
@@ -2252,7 +2421,7 @@ def status_text(plan, f):
 
 def plan_text(plan, f=None) -> str:
     now = (f or {}).get("now") or time.time()
-    out = ["PLAN rev %s (%s)" % (plan.get("rev"), plan_dir() / "plan.json"), "STEPS, in order (the first live step of "
+    out = ["PLAN rev %s (%s)" % (plan.get("rev"), store_label()), "STEPS, in order (the first live step of "
            "an account is its rule; the order says only which account is next):"]
     for i, s in enumerate(plan["steps"], 1):
         bits = ["use %s by its line schedule \"%s\" (highest %s%%)" % (s["use"], s["schedule"], g(s["leave"]))
@@ -2574,18 +2743,111 @@ def publish_state(plan, f, d) -> None:
                                          **{k: v for k, v in d.items() if k != "week"}})
 
 
+def decide_safety_brake(f, why, polled=True) -> dict:
+    """Machine-safety brake decision when the control store cannot be read (THE CONDUCTOR'S CALL, 2026-11-30).
+    No new run starts (soft drain notice), no blind account switch is made, and at or under the code-defined floor
+    (SAFETY_LAST_ACCOUNT_FLOOR_PCT = 2%, emergency pause at SAFETY_EMERGENCY_FLOOR_PCT = 1%) the brake saves, pauses
+    and stops the fleet so the account never hits 0% before its reset."""
+    import account_actuator as ACT
+    now, cfg, fr = f["now"], SAFETY_BRAKE_END_CFG, SAFETY_BRAKE_FRESH_CFG
+    live = f.get("live")
+    if not live:
+        return {"do": "skip", "why": "COULD NOT LOOK: control store unreadable (%s) and live account unknown" % why}
+    rd = readings_of(f)
+    lr = rd.get(live) or reading(None, now)
+    state, runs = f.get("state") or {}, f.get("runs")
+    stopped_here = (state.get("stopped") or {}).get("account") == live
+    blind = (not lr["ok"] and lr["last_left"] is not None and not lr["reset_passed"]
+             and lr["last_left"] <= SAFETY_LEAVE_FLOOR_PCT)
+    pl = 0.0 if blind else lr["left"]
+    line = SAFETY_LAST_ACCOUNT_FLOOR_PCT
+    warn = AE.warning_line(line, f.get("burn_live"), cfg)
+    base = {"account": live, "line": line, "pct_left": pl if pl is not None else lr["last_left"],
+            "to": None, "warn_line": warn, "step": None, "safety_brake": True}
+    if stopped_here:
+        return {**base, "do": "stopped",
+                "why": "stopped on %s by machine-safety brake while control store is unreadable (%s)" % (live, why)}
+    if not lr["ok"] and not blind and not polled:
+        return {**base, "do": "poll", "poll": True,
+                "why": "control store unreadable (%s); reading %s before applying safety brake" % (why, live)}
+    if lr["ok"] and pl is not None and pl - warn <= fr["near_pct"] and not polled:
+        old = cfg["poll_min"] if pl <= warn + 1 else fr["max_age_min"]
+        if lr["age_min"] is None or lr["age_min"] > old:
+            return {**base, "do": "poll", "poll": True,
+                    "why": "control store unreadable (%s); %s at %s%% near %s%% safety floor" % (why, live, g(pl), g(line))}
+    if pl is not None and pl <= line:
+        d = {**base, "do": "stop", "under": True, "key": ACT.stop_key(live, (f.get("rows") or {}).get(live) or {}, now),
+             "why": "control store unreadable (%s): %s at %s%% hit the %s%% machine-safety brake floor; stopping fleet"
+                    % (why, live, g(pl), g(line))}
+        return ACT.drained(d, {"account_end": cfg}, runs)
+    zone = pl is not None and line < pl <= warn
+    return {**base, "do": "soft", "drain": True, "unread": True,
+            **({"warning": True, "last_account": True} if zone else {}),
+            "why": "control store unreadable (%s): no new run starts; machine-safety brake holds %s%% floor "
+                   "(%s%% emergency)" % (why, g(line), g(SAFETY_EMERGENCY_FLOOR_PCT))}
+
+
+def _safety_brake_numbers(live) -> dict:
+    accts = [live] if live else []
+    return {
+        "order": accts,
+        "accounts": {a: {"leave_pct_left": SAFETY_LAST_ACCOUNT_FLOOR_PCT} for a in accts},
+        "floors": {"switch_away_pct_left": SAFETY_LEAVE_FLOOR_PCT,
+                   "wait_pct_left": SAFETY_LAST_ACCOUNT_FLOOR_PCT,
+                   "blind_zero_pct": SAFETY_LEAVE_FLOOR_PCT},
+        "account_end": SAFETY_BRAKE_END_CFG,
+        "fresh": SAFETY_BRAKE_FRESH_CFG,
+        "soft_margin_pct": 0, "pull_drain_max_s": 0,
+        "switch_lead_min": 0, "window_margin_min": 0, "exceptions": [], "level_model": None,
+    }
+
+
 def tick(dry=False, seams=None) -> int:
     """The timed pass: account_actuator.check, driven with this file's decision and numbers. seams (tests): the keyword
     arguments of account_actuator.check (meter_fn, poll_fn, runs_fn, burn_fn, orders, now, passes), and `machines`
-    (push_machines' seams); with them no live source is read. The rules are plan_in_force's: a pass on a fallback says
-    so in its log."""
+    (push_machines' seams); with them no live source is read. When the control store cannot be read, no new run starts
+    and the brakes act on the code-defined machine-safety brake floors (THE CONDUCTOR'S CALL, 2026-11-30)."""
     import account_actuator as ACT
     seams = dict(seams or {})
     plan, why = plan_in_force()
     if plan is None:
-        log({"do": "passive", "why": why})
-        print("PASSIVE: " + why)
-        return COULD_NOT_LOOK
+        log({"do": "safety_brake", "why": why})
+        print("SAFETY BRAKE: " + why)
+        last = {}
+
+        def decide_brake(meter, live, now, _plan, state, markers, polled=False, manual=None, live_runs=(), burn=None):
+            p, w = plan_in_force()
+            if p is not None:
+                f = frame_for_pass(ACT, meter, live, now, state, markers, manual, live_runs, burn, p)
+                if last.get("draining"):
+                    f["draining"] = True
+                last["draining"] = bool(f["draining"])
+                d = decide(p, f, polled=polled)
+                last.update(plan=p, frame=f, decision=d)
+                return d
+            f = {"now": now, "live": live, "runs": None if live_runs is None else list(live_runs),
+                 "rows": meter, "burn_live": burn, "state": state, "markers": markers}
+            d = decide_safety_brake(f, w, polled=polled)
+            last.update(plan=None, frame=f, decision=d)
+            return d
+
+        def numbers_brake():
+            p, _w = plan_in_force()
+            if p is not None:
+                rows = seams["meter_fn"]() if callable(seams.get("meter_fn")) else None
+                return legacy_view(p, {"now": seams.get("now") or time.time(), "rows": rows, "switches": ACT.switches()}
+                                   if rows is not None else gather_light(ACT))
+            live = (ACT.switcher_status() or {}).get("live")
+            return _safety_brake_numbers(live)
+
+        rc = ACT.check(decide_brake, numbers_brake, dry=dry,
+                       **({"passes": 5} if not seams else {k: v for k, v in seams.items() if k != "machines"}))
+        if "decision" in last:
+            f, d = last["frame"], last["decision"]
+            log({"do": d["do"], "to": d.get("to"), "live": f.get("live"), "why": d.get("why"),
+                 "pct_left": d.get("pct_left"), "line": d.get("line"),
+                 "runs": None if f["runs"] is None else len(f["runs"]), "rev": None, "safety_brake": True})
+        return rc
     if why:
         log({"do": "fallback", "why": why, "rev": plan.get("rev")})
         print("FALLBACK: " + why)
@@ -2604,7 +2866,11 @@ def tick(dry=False, seams=None) -> int:
         """The actuator's decision: the rules are read again at each call, so a write binds inside a pass."""
         p, w = plan_in_force()
         if p is None:
-            return {"do": "passive", "why": w}
+            f = {"now": now, "live": live, "runs": None if live_runs is None else list(live_runs),
+                 "rows": meter, "burn_live": burn, "state": state, "markers": markers}
+            d = decide_safety_brake(f, w, polled=polled)
+            last.update(plan=None, frame=f, decision=d)
+            return d
         f = frame_for_pass(ACT, meter, live, now, state, markers, manual, live_runs, burn, p)
         # the pass rewrites its own notice before it polls and before it calls the switcher: a drain that this pass
         # found in flight stays in flight for each later decision of the pass
@@ -2622,6 +2888,11 @@ def tick(dry=False, seams=None) -> int:
                    **({"passes": 5} if not seams else {k: v for k, v in seams.items() if k != "machines"}))
     if "decision" in last:
         f, d = last["frame"], last["decision"]
+        if last["plan"] is None:
+            log({"do": d["do"], "to": d.get("to"), "live": f.get("live"), "why": d.get("why"),
+                 "pct_left": d.get("pct_left"), "line": d.get("line"),
+                 "runs": None if f["runs"] is None else len(f["runs"]), "rev": None, "safety_brake": True})
+            return rc
         if not seams:
             slow = gather(slow=True)
             f.update(codex=slow["codex"], genai=slow["genai"], slow_at=slow["slow_at"], load=slow["load"],
@@ -2876,8 +3147,8 @@ def run(argv) -> int:
                           % old.get("rev"))
         new = first_plan()
         rev, _p = commit(lambda _old: new, {**meta_of(a, argv), "create": True}, base=old)
-        print("DONE rev %s: the plan file is the first plan of %s (%d steps)\n%s\nundo: ./acct undo %s" % (
-            rev, SEED.name, len(new["steps"]), plan_dir() / "plan.json", rev))
+        print("DONE rev %s: the account plan is the first plan of %s (%d steps)\n%s\nundo: ./acct undo %s" % (
+            rev, SEED.name, len(new["steps"]), store_label(), rev))
         return OK
     if a.cmd == "undo":
         hist = history()
