@@ -265,6 +265,18 @@ CASES = [
      {}, "echo x | tee -a %s" % LS, "BUILD", None),
     ("ALLOW a command that merely names the ledger after 2>/dev/null", ALLOW, None,
      {}, "wc -l 2>/dev/null %s" % L, "BUILD", None),
+    # A newline ends the previous command: an unrelated rm/cp/sed -i on line 1 must not
+    # bleed into a legitimate commit or read of a ledger file on line 2.
+    ("ALLOW git commit of a shard on line 2 after rm on line 1", ALLOW, None,
+     {}, "rm -f /tmp/scratch.txt\ngit commit %s -m x" % LS, "BUILD", None),
+    ("ALLOW grepping a shard on line 2 after cp on line 1", ALLOW, None,
+     {}, "cp a b\ngrep foo %s" % LS, "BUILD", None),
+    ("ALLOW git commit of a shard on line 2 after sed -i on line 1", ALLOW, None,
+     {}, "sed -i 's/a/b/' foo.txt\ngit commit %s -m x" % LS, "BUILD", None),
+    ("DENY  cp onto a shard on line 2 after rm on line 1", DENY, "only writer",
+     {}, "rm -f /tmp/scratch.txt\ncp a %s" % LS, "BUILD", None),
+    ("DENY  cp onto a shard across a backslash line continuation", DENY, "only writer",
+     {}, "cp a \\\n  %s" % LS, "BUILD", None),
     ("ALLOW rimflow itself, which writes it properly", ALLOW, None,
      {L: LEDGER + '{"x":1}\n'},
      "python3 src/RimMandrake/rimflow/cli.py close X_Y_1 --sha abc", "BUILD", None),
