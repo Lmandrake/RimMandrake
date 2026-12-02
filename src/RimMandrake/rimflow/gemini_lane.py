@@ -13,7 +13,6 @@ DEFAULT_MODEL = "gemini-4-neon-high"
 POOL = "agy"
 CLAUDE_POOL = "agy claude+gpt"
 AUGUR_POOL_MAP = {"gemini models": POOL, "claude and gpt models": CLAUDE_POOL}
-AUGUR_STALE_S = 1200  # 20 min, matching Augur's antigravity freshness limit
 WORK_DESKTOP = "Work Desktop"
 WORKER = Path("infrastructure/agents/gemini_worker")
 
@@ -57,30 +56,40 @@ def parse_agy_models(text):
     return frozenset(models)
 
 
-def listed_models(*, runner=None, refresh=False):
-    """Read runnable models from `agy models`. Returns None under tests or if `agy` is unavailable."""
+def listed_models_reading(*, runner=None, refresh=False):
+    """Read runnable models from `agy models` as a probe_result Answer."""
     global _LISTED_CACHE
+    import probe_result as PR
+
     if runner is None:
         import test_process
         if test_process.under_test() or os.environ.get(test_process.DOOR_MARK):
-            return None
+            return PR.empty()
         if _LISTED_CACHE is not None and not refresh:
-            return _LISTED_CACHE
+            return PR.value(_LISTED_CACHE)
         exe = shutil.which("agy") or os.path.expanduser("~/.local/bin/agy")
         if not os.path.exists(exe):
-            return None
+            return PR.empty()
         import time_budget
         try:
             res = subprocess.run([exe, "models"], stdin=subprocess.DEVNULL, capture_output=True,
                                  text=True, timeout=time_budget.CALL_S)
-        except (OSError, subprocess.SubprocessError):
-            return None
+        except (OSError, subprocess.SubprocessError) as exc:
+            return PR.could_not_look(f"agy models failed: {exc}")
         if res.returncode != 0:
-            return None
+            return PR.could_not_look(f"agy models exited {res.returncode}")
         _LISTED_CACHE = parse_agy_models(res.stdout)
-        return _LISTED_CACHE
+        return PR.value(_LISTED_CACHE)
     res = runner(["agy", "models"], stdin=subprocess.DEVNULL, capture_output=True, text=True)
-    return parse_agy_models(res.stdout) if res.returncode == 0 else None
+    if res.returncode != 0:
+        return PR.could_not_look(f"agy models exited {res.returncode}")
+    return PR.value(parse_agy_models(res.stdout))
+
+
+def listed_models(*, runner=None, refresh=False):
+    """Read runnable models from `agy models`. Returns None under tests or if `agy` is unavailable."""
+    reading = listed_models_reading(runner=runner, refresh=refresh)
+    return reading.value if reading.kind == "value" else None
 
 
 def usable_model(model, *, listed=None):
@@ -117,10 +126,9 @@ def read_augur_pools(now, *, snapshot_path=None):
             return {}
         snapshot_path = augur_snapshot_path()
     path = Path(snapshot_path)
-    try:
-        snap = json.loads(path.read_text(encoding="utf-8"))
-    except FileNotFoundError:
+    if not path.is_file():
         return {}
+    snap = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(snap, dict):
         raise ValueError(f"{path} has no snapshot object")
     ag = (snap.get("fleet") or {}).get("antigravity")
@@ -156,11 +164,13 @@ def read_augur_pools(now, *, snapshot_path=None):
                 entry["session_pct_left"] = float(left)
             if type(resets_at) in (int, float) and math.isfinite(resets_at):
                 entry["session_resets_at"] = AP.iso(resets_at)
+    import augur_snapshot as AS
+
     out = {}
     for pool_key, entry in grouped.items():
         measured = entry.get("measured_at")
         age_s = (now - measured) if measured is not None else None
-        stale = bool(snap_stale or age_s is None or not -60 <= age_s <= AUGUR_STALE_S)
+        stale = bool(snap_stale or age_s is None or not -60 <= age_s <= AS.DEFAULT_MAX_AGE_S)
         out[pool_key] = {
             "source": "MEASURED" if "week_pct_left" in entry else "UNMEASURED",
             "week_pct_left": entry.get("week_pct_left"),
