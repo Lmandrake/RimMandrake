@@ -126,6 +126,53 @@ def main():
     ok(seen == [100] and r.get("advanced") == 100 and V._BridgeBase.stop_on == "default",
        "a default _BridgeBase calls advance_chunk(self, n) unchanged")
 
+    # 8. drop_map drops by Map.uniqueID (mapId), not Find.Maps position (mapIndex)
+    class FakeMaps(object):
+        def __init__(self):
+            self.maps = [0]       # home map: uniqueID=0, index=0
+            self.next_id = 1
+            self.cur = 0
+            self.log = []
+
+        def call(self, tool, params, check=False):
+            self.log.append((tool, dict(params)))
+            if tool == "jawa/world_tile_map_generate":
+                mid = self.next_id
+                self.next_id += 1
+                self.maps.append(mid)
+                return {"success": True, "mapId": mid, "mapIndex": len(self.maps) - 1}
+            if tool == "jawa/set_current_map":
+                mid = params["mapId"]
+                if mid not in self.maps:
+                    return {"success": False, "message": "No loaded map has uniqueID %s." % mid}
+                self.cur = mid
+                return {"success": True, "mapId": mid}
+            if tool == "jawa/map_drop":
+                idx = params.get("mapIndex", -1)
+                if idx < 0:
+                    target = self.cur
+                elif 0 <= idx < len(self.maps):
+                    target = self.maps[idx]
+                else:
+                    return {"success": False, "message": "No map with index %s." % idx}
+                self.maps.remove(target)
+                self.cur = self.maps[0] if self.maps else None
+                return {"success": True, "removedMap": {"mapId": target}}
+            return {"success": True}
+
+    fm = fresh(FakeMaps())
+    m1 = S.biome_map(100, "RM_Abyss")
+    r1 = S.drop_map(m1, tile=100, back=0)
+    ok(r1.get("success") is True and fm.maps == [0] and fm.cur == 0,
+       "first biome_map/drop_map drops mapId=%s leaving home map (%s)" % (m1, fm.maps))
+    m2 = S.biome_map(101, "RM_Abyss")       # uniqueID=2, mapIndex=1 (diverges from uniqueID)
+    r2 = S.drop_map(m2, tile=101, back=0)
+    ok(m2 == 2 and r2.get("success") is True and fm.maps == [0] and fm.cur == 0,
+       "second biome_map/drop_map drops mapId=%s even when mapIndex!=mapId (r2=%s, maps=%s)" % (m2, r2, fm.maps))
+    r3 = S.drop_map(999, back=0)
+    ok(r3.get("success") is False and fm.maps == [0] and fm.cur == 0,
+       "drop_map on unknown mapId refuses and never drops the home map (r3=%s, maps=%s)" % (r3, fm.maps))
+
     S._c, S._B = None, None
     print("selftest_scenelib_run_paused: %s" % ("FAIL %d" % len(FAILS) if FAILS else "OK"))
     return 1 if FAILS else 0

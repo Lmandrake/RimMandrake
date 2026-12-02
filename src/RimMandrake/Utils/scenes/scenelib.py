@@ -150,8 +150,9 @@ def biome_map(tile, biome, size=100, layer=None, keeper=(50, 50), surface_biome=
     return mid
 
 def drop_map(mid, tile=None, back=0):
+    sel = call("jawa/set_current_map", mapId=mid)
+    r = call("jawa/map_drop", notifyPlayer=False) if ok(sel) else sel
     call("jawa/set_current_map", mapId=back)
-    r = call("jawa/map_drop", mapIndex=mid, notifyPlayer=False)
     if tile is not None:
         ids = [str(o["id"]) for o in _tile_objs(tile)]
         if ids: call("jawa/world_objects_remove", ids=",".join(ids))
