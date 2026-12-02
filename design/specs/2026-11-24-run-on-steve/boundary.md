@@ -14,7 +14,7 @@ Code: `src/RimMandrake/rimflow/run_host.py`
 
 ## DOES NOT SURVIVE
 
-- ssh that hangs past its timeout (a fact stays None; a live state reads live).
+- ssh that hangs past its timeout (a fact stays None, and the item stays held while status reports COULD NOT LOOK).
 - A `./sync` of the host's seat clone that cannot run (a dirty clone it refuses, git down): the launch stops there (see
   **remote-launch-runs-origin-main**).
 
@@ -37,8 +37,8 @@ Code: `src/RimMandrake/rimflow/run_host.py`
   Test: `t_remote_launch_runs_origin_main`, `t_a_failed_sync_is_could_not_launch`,
   `t_both_remote_launchers_share_the_sync`.
 - **record-names-host-unit-item.** The record on this machine names host, unit and item.
-- **live-until-the-host-says-ended.** A remote run is live while its unit is live or the host cannot be read; its end
-  state is the host record's status, copied into this machine's record (`host_end`).
+- **live-until-the-host-says-ended.** A remote unit holds its item while it is live or the host cannot be read. Status
+  reports COULD NOT LOOK when it cannot read the unit. The host's end is copied into this machine's record (`host_end`).
 - **one-item-one-live-run-across-machines.** One item has one live run, whichever machine runs it. The pool clone
   `<ITEM>.det` guards one machine (`clone_holders`), but a run on a host takes the host's own clone. So each launch reads
   this machine's run records again under the item's clone lock (`detached_helper.item_held`): `launch --host` is
@@ -102,3 +102,10 @@ Tests: `src/RimMandrake/rimflow/selftest_run_host.py` (one test per promise, by 
 
 - **launchers bind the picked account and stamp the run.** A local worker is refused if its actual login differs from the router's pick. Both sides record the account and attempt key for later attribution.
 - **a lost ssh reply is reconciled by attempt.** After a lost reply, read the host's persisted attempt. The same key recovers the started unit. A blind lookup keeps the claim pending.
+- **a refused remote launch leaves the item free.** A refusal from the host or its recovered receipt removes the pending
+  record and returns the host's reason. A local launch on the same item can proceed. Test:
+  `t_a_refused_remote_launch_leaves_the_item_free`.
+- **status reconciles an old attempt with no host receipt.** A pending attempt with a readable, empty host lookup
+  becomes `launch_failed` after the launch grace period. The record stays terminal if the host later goes down. A
+  young attempt or an unreadable lookup still holds the item. Status reports what was read on the host. Test:
+  `t_status_reconciles_an_old_attempt_with_no_host_receipt`.

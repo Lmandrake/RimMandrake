@@ -35,6 +35,7 @@ LAUNCHER = "src/RimMandrake/rimflow/detached_helper.py"
 LANE_CLONES = ("rm/runner", "rm/runner_b")         # the test lane's own clones: a session writing there pauses the lane
 FACTS = ("reachable", "claude", "account", "picked_account", "push", "launcher", "clone", "free_gb")
 LIVE_UNIT = ("active", "activating", "reloading", "deactivating")
+FAILED_LAUNCH = {"refused": 2, "launch_failed": 1}
 
 
 def _norm(host):
@@ -170,9 +171,10 @@ def lookup_attempt(host, attempt, runner=subprocess.run):
     if not target or not re.fullmatch(r"[A-Za-z0-9_-]+", attempt or ""):
         return PR.could_not_look("missing host door or invalid attempt key")
     py = ("import json,sys; sys.path.insert(0,'src/RimMandrake/rimflow'); import detached_helper as D; "
-          "keys=('unit','attempt','account','status','ended'); "
-          "print(json.dumps(next(({k:r.get(k) for k in keys} for r in D.all_records() "
-          "if r.get('attempt')==%r), None)))" % attempt)
+          "keys=('unit','attempt','account','status','ended','why'); unreadable=[]; "
+          "record=next(({k:r.get(k) for k in keys} for r in D.all_records(unreadable=unreadable.append) "
+          "if not r.get('host') and r.get('attempt')==%r), None); "
+          "print(json.dumps(record)); sys.exit(5 if record is None and unreadable else 0)" % attempt)
     cmd = "cd %s && python3 -c %s" % (BENCH, shlex.quote(py))
     try:
         answer = runner(_ssh(target, cmd), stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
@@ -189,37 +191,49 @@ def lookup_attempt(host, attempt, runner=subprocess.run):
 
 
 def _state_cmd(unit):
-    py = ("import json,subprocess,sys; sys.path.insert(0,'src/RimMandrake/rimflow'); import detached_helper as D; "
-          "a=subprocess.run(['systemctl','--user','show','-p','ActiveState','--value',%r],capture_output=True,text=True)"
-          ".stdout.strip(); print(json.dumps({'active':a or 'unknown','record':D.read_record(%r)}))" % (unit, unit))
+    py = ("import json,sys; sys.path.insert(0,'src/RimMandrake/rimflow'); import detached_helper as D, role_launch as RL; "
+          "print(json.dumps({'active':RL.unit_state(%r),'record':D.read_record(%r)}))" % (unit, unit))
     return "cd %s && python3 -c %s" % (BENCH, shlex.quote(py))
 
 
-def remote_status(rec, runner=subprocess.run):
-    """-> (status, host record or None). Live while the host's unit is live or the host cannot be read (could not
-    look is live, never ended); ended: the host record's own status; a dead unit with no record there is "dead"."""
+def remote_status(rec, runner=subprocess.run, now=None):
+    """-> (status, host record or None). A missing old receipt is a failed launch. A failed read leaves the result
+    unknown. A dead unit returns the host's terminal record status when available."""
+    import detached_helper as D
+
     target = door(rec.get("host"))
     if not target:
-        return rec.get("status"), None
+        return D.UNIT_COULD_NOT_LOOK, None
+    now = time.time() if now is None else now
     unit = rec["unit"]
     if rec.get("pending_receipt"):
         known = lookup_attempt(rec["host"], rec.get("attempt"), runner=runner)
-        if known.kind != "value":
-            return "running", None
+        if known.kind == "could_not_look":
+            return D.UNIT_COULD_NOT_LOOK, None
+        if known.kind == "empty":
+            if now - (rec.get("at") or 0) < D.LAUNCH_GRACE_S:
+                return "launching", None
+            return "launch_failed", None
+        if known.value.get("status") in FAILED_LAUNCH:
+            return known.value["status"], known.value
         unit = known.value["unit"]
     try:
         r = runner(_ssh(target, _state_cmd(unit)), capture_output=True, text=True, timeout=60,
                    stdin=subprocess.DEVNULL)
         d = json.loads((r.stdout or "").strip().splitlines()[-1]) if r.returncode == 0 else None
-    except Exception:  # noqa: BLE001
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError):
         d = None
     if not isinstance(d, dict):
-        return "running", None
+        return D.UNIT_COULD_NOT_LOOK, None
     host_rec = d.get("record") if isinstance(d.get("record"), dict) else None
-    if d.get("active") in LIVE_UNIT or d.get("active") == "unknown":
+    if d.get("active") in LIVE_UNIT:
         return "running", host_rec
-    if host_rec and host_rec.get("status") not in ("launching", "running"):
-        return host_rec.get("status"), host_rec
+    if d.get("active") not in D.DEAD_STATES:
+        return D.UNIT_COULD_NOT_LOOK, None
+    if host_rec and host_rec.get("status") == "launching" and now - (host_rec.get("at") or 0) < D.LAUNCH_GRACE_S:
+        return "launching", host_rec
+    if host_rec and host_rec.get("status") and host_rec["status"] not in ("launching", "running"):
+        return host_rec["status"], host_rec
     return "dead", host_rec
 
 

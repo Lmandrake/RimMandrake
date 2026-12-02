@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -130,10 +131,13 @@ def t_record_names_host_unit_item():
 
 
 def t_live_until_the_host_says_ended():
-    """Could not look is live, never ended; the end state is the host's own record."""
+    """An unreadable host holds the item, and the end state comes from the host's own record."""
+    import detached_helper as DH
+
     rec = R.record("SteveDesktop", "X", "rm-u", "opus", 12, 100.0)
     down = Fake([])
-    assert R.remote_status(rec, runner=down)[0] == "running"
+    assert R.remote_status(rec, runner=down)[0] == DH.UNIT_COULD_NOT_LOOK
+    assert DH.live_status(rec, runner=down) == "running"
     up = Fake([(r"rm-u", json.dumps({"active": "active", "record": {"status": "running"}}))])
     assert R.remote_status(rec, runner=up)[0] == "running"
     done = Fake([(r"rm-u", json.dumps({"active": "inactive", "record": {"status": "finished", "outcome": "success"}}))])
@@ -205,10 +209,12 @@ def t_status_reads_a_remote_run_from_its_host():
     DH.all_records = lambda *a, **k: iter([dict(rec)])
     try:
         out = DH.status(runner=runner)
+        unknown = DH.status(runner=Fake([(r"rm-detached-remote-2", json.dumps({"active": "unknown"}))]))
     finally:
         DH.all_records = keep
     line = out.splitlines()[0]
     assert "DEAD" not in line and "running" in line and "SteveDesktop" in line, line
+    assert "COULD NOT LOOK" in unknown and "running" not in unknown, unknown
 
 
 def t_host_live_counts_every_claude_run_there():
@@ -308,8 +314,6 @@ def t_a_failed_sync_is_could_not_launch():
     args = argparse.Namespace(host="stevedesktop", item="X", model="sonnet", budget_usd=5, seat="bench",
                               next_act_owner=None, effort=None)
     import tempfile
-    from unittest.mock import patch
-
     work = tempfile.TemporaryDirectory()
 
     def runner(argv, **kw):
@@ -511,7 +515,8 @@ def t_one_item_one_live_run_across_machines():
         undo()
 
 
-def t_a_scope_stop_reaches_each_host_run():
+@patch("control.socket.gethostname", return_value="Archmagi")
+def t_a_scope_stop_reaches_each_host_run(_hostname):
     """`./pipe stop item:<ID> --kill` on Archmagi answered "no run live" on 2026-12-01 (act ct_000415) while the bundle
     run rm-detached-bench-rimmandrake-hunt-old-ruling-contradictio-1796149170 lived 19 more minutes on SteveDesktop: that
     run had no record here (a bundle on a host keeps only its marker) and no row in this machine's store. A stop of an
@@ -569,7 +574,6 @@ def t_a_scope_stop_reaches_each_host_run():
         control.switch("item:RETRY", False, "the owner lifted the stop")
         code, lines = control.cmd_stop(o("item:RETRY", idem="retry-stop"))
         assert code == control.OK and not ran and "lifted or replaced" in "\n".join(lines), lines
-        from unittest.mock import patch
         with patch.object(control.socket, "gethostname", return_value="SteveDesktop"):
             code, lines = control.cmd_stop(o("item:REVERSE"))
         assert code == control.OK and ran and "archmagi-wsl" in ran[0], lines
@@ -614,8 +618,6 @@ def t_a_lost_ssh_reply_is_reconciled_by_attempt():
     import contextlib
     import io
     import tempfile
-    from unittest.mock import patch
-
     import detached_helper as DH
 
     args = argparse.Namespace(host="SteveDesktop", item="RECEIPT_TEST", model="sonnet", seat="BENCH",
@@ -641,6 +643,87 @@ def t_a_lost_ssh_reply_is_reconciled_by_attempt():
         assert DH.read_record("once")["account"] == "steven"
 
 
+def t_a_refused_remote_launch_leaves_the_item_free():
+    import argparse
+    import contextlib
+    import io
+    import tempfile
+    import detached_helper as DH
+
+    item = "TEST_REFUSED_FABLE_LAUNCH"
+    args = argparse.Namespace(host="SteveDesktop", item=item, model="fable", seat="BENCH",
+                              budget_usd=0, next_act_owner=None, effort=None)
+    refusal = "refused: model 'fable': ANTHROPIC_DEFAULT_FABLE_MODEL is unset"
+    host = Fake([(r"detached_helper.py launch", (2, refusal)), (r"all_records", "null")])
+    with tempfile.TemporaryDirectory() as root, patch.dict(os.environ, {
+            "RM_DISPATCHER_STATE": os.path.join(root, "state"), "RM_DETACHED_POOL": os.path.join(root, "pool")}):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = DH.launch_on_host(args, "fixture brief", {"RM_ATTEMPT_ID": "refused"}, host, lambda *a: GOOD)
+
+        shown = DH.status(show_all=True, runner=host)
+        assert "running on SteveDesktop" not in " ".join(shown.split()), shown
+        assert not DH.item_holders(item, runner=host), "a refused launch still holds the item"
+        assert rc == 2 and refusal in out.getvalue(), (rc, out.getvalue())
+
+        refused_receipt = {"unit": "rm-detached-refused", "attempt": "lost", "status": "refused", "why": refusal}
+        lost = Fake([(r"detached_helper.py launch", (255, "connection lost")),
+                     (r"all_records", json.dumps(refused_receipt))])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = DH.launch_on_host(args, "fixture brief", {"RM_ATTEMPT_ID": "lost"}, lost, lambda *a: GOOD)
+        assert rc == 2 and refusal in out.getvalue(), (rc, out.getvalue())
+        assert not DH.item_holders(item, runner=lost), "a recovered refusal still holds the item"
+
+        clone = os.path.join(root, "clone")
+        utils = os.path.join(clone, "src", "RimMandrake", "Utils")
+        os.makedirs(utils)
+        open(os.path.join(utils, "claude_bounded.sh"), "w").close()
+        filing = json.dumps({"seat": "BENCH", "event": "file", "id": item, "title": "fixture", "for": "BENCH"})
+
+        def local_retry(argv, **kwargs):
+            if argv[0] == "git":
+                return subprocess.CompletedProcess(argv, 0, filing if argv[1] == "grep" else "", "")
+            return host(argv, **kwargs)
+
+        with patch.object(DH, "reserve_record", side_effect=InterruptedError("at local launch record")) as reserve:
+            try:
+                rc, why = DH.launch("BENCH", item, "local retry", "opus", None, 0,
+                                    runner=local_retry, known={item}, clone=clone)
+            except InterruptedError:
+                pass
+            else:
+                raise AssertionError((rc, why))
+        reserve.assert_called_once()
+
+
+def t_status_reconciles_an_old_attempt_with_no_host_receipt():
+    import tempfile
+    import time
+    import detached_helper as DH
+
+    now = time.time()
+    rec = dict(R.record("SteveDesktop", "X", "rm-attempt-stale", "fable", 0, now - 1800, attempt="stale"),
+               pending_receipt=True)
+    empty = Fake([(r"all_records", "null")])
+    down = Fake([(r"all_records", (255, ""))])
+
+    with tempfile.TemporaryDirectory() as root, patch.dict(os.environ, {"RM_DISPATCHER_STATE": root}):
+        DH.write_record(rec)
+        shown = DH.status(show_all=True, runner=down)
+        assert "COULD NOT LOOK" in shown and "running" not in shown, shown
+        assert DH.item_holders("X", runner=down), "an unreadable host still holds the item"
+        shown = DH.status(show_all=True, runner=empty)
+        assert "launch_failed" in shown and "running" not in shown, shown
+        saved = DH.read_record(rec["unit"])
+        assert saved is None or saved["status"] not in ("launching", "running"), saved
+        assert not DH.item_holders("X", runner=down), "the confirmed end persists even if the host goes down"
+
+        fresh = dict(rec, at=now)
+        DH.write_record(fresh)
+        assert DH.item_holders("X", runner=empty), "a launch can still be writing its first receipt"
+
+
 
 def main():
     tests = (t_refused_by_name, t_could_not_look_named, t_no_spend_stated, t_wsl_door, t_login_path, t_every_fact_reads,
@@ -650,7 +733,8 @@ def main():
              t_remote_launch_runs_origin_main, t_a_failed_sync_is_could_not_launch,
              t_both_remote_launchers_share_the_sync, t_host_ends_reach_the_conductor_log,
              t_host_end_wakes_the_conductor_here_once, t_one_item_one_live_run_across_machines,
-             t_a_scope_stop_reaches_each_host_run)
+             t_a_scope_stop_reaches_each_host_run, t_a_refused_remote_launch_leaves_the_item_free,
+             t_status_reconciles_an_old_attempt_with_no_host_receipt)
     bad = 0
     for f in tests:
         try:

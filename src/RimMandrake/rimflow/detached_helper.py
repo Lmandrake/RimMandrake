@@ -414,23 +414,25 @@ def unit_reading(rec, runner=subprocess.run, now=None):
     return "dead" if us in DEAD_STATES else UNIT_COULD_NOT_LOOK if us == "unknown" else "live"
 
 
-def live_status(rec, runner=subprocess.run, now=None):
+def live_status(rec, runner=subprocess.run, now=None, *, root=None):
     """The record's status as its unit sees it (unit_reading): "launching" or "running" whose unit is inactive, failed
     or not found is "dead" (finish never ran: the 2026-11-14 stale records). A young "launching" record and an
     unreadable unit keep theirs. A run on another host reads its host's status (remote_live_status)."""
     r = unit_reading(rec, runner, now)
     if r == "remote":       # a run on another host (run_host.py): its live state and its end are the host's own
-        return remote_live_status(rec, runner)
+        st = remote_live_status(rec, runner, root=root, now=now)
+        return rec.get("status") if st == UNIT_COULD_NOT_LOOK else st
     return "dead" if r == "dead" else rec.get("status")
 
 
-def remote_live_status(rec, runner=subprocess.run, root=None):
+def remote_live_status(rec, runner=subprocess.run, root=None, now=None):
     """The host's reading of a remote run; an end it reports is copied into this machine's record (host_end)."""
     import run_host
-    st, host_rec = run_host.remote_status(rec, runner=runner)
-    if st not in ("launching", "running"):
+    st, host_rec = run_host.remote_status(rec, runner=runner, now=now)
+    if st not in ("launching", "running", UNIT_COULD_NOT_LOOK):
         host_rec = host_rec or {}
-        keep = {k: v for k, v in host_rec.items() if k in ("status", "ended", "outcome", "cost_usd", "rc", "result", "note")}
+        keep = {k: v for k, v in host_rec.items()
+                if k in ("status", "ended", "outcome", "cost_usd", "rc", "result", "note", "why")}
         rec = dict(rec, status=st, host_end=keep or None)
         if st == "finished":
             rec.update({key: host_rec.get(key, "UNMEASURED") for key in ("model_seconds", "tool_seconds")})
@@ -508,7 +510,7 @@ def item_holders(item, remote_only=False, exclude=(), runner=subprocess.run, now
             continue
         if remote_only and not rec.get("host"):
             continue
-        if live_status(rec, runner=runner, now=now) in ("launching", "running"):
+        if live_status(rec, runner=runner, now=now, root=root) in ("launching", "running"):
             out.append((rec["unit"], rec.get("host") or "this machine"))
     return out
 
@@ -3026,18 +3028,23 @@ def status(show_all=False, runner=subprocess.run):
         if rec.get("status") == "finished" and not show_all:
             continue
         st = rec.get("status")
-        if rec.get("host") and st in ("launching", "running"):
-            # a remote run: its unit lives on the host, so local systemd always reads it gone (live_status asks the host)
-            st, live = live_status(rec, runner), "on " + rec["host"]
-            if st == "dead":
-                st = "DEAD (its unit on %s is gone and the host has no end record)" % rec["host"]
+        if rec.get("host"):
+            live = "on " + rec["host"]
+            if st in ("launching", "running"):
+                st = remote_live_status(rec, runner)
+                if st == UNIT_COULD_NOT_LOOK:
+                    st = "COULD NOT LOOK"
+                elif st == "dead":
+                    st = "DEAD (the host has no live unit or end record)"
+                elif st == "running" and rec.get("pending_receipt"):
+                    st = "host unit active (attempt receipt found)"
         else:
             live = RL.unit_state(rec["unit"], runner=runner) if st != "finished" else "-"
         if not rec.get("host") and live in DEAD_STATES and (st == "running" or (st == "launching" and time.time() - (rec.get("at") or 0) >= LAUNCH_GRACE_S)):
             st = "DEAD (unit %s, finish never ran: detached_helper.py finish --unit %s)" % (live, rec["unit"])
         lines.append("%s  %s  %s  item %s  %s  started %s" % (rec["unit"], st, live, rec["item"],
                                                                rec.get("model"), iso(rec["at"])))
-        if rec.get("status") in ("launching", "running"):
+        if st in ("launching", "running"):
             import run_alive
             lines.append("    " + run_alive.status_text(rec["unit"]))
     return "\n".join(lines) or "no detached runs" + ("" if show_all else " running (--all lists finished ones)")
@@ -3094,27 +3101,34 @@ def _launch_on_host(args, brief, env, runner, reader):
         pending = "rm-attempt-" + attempt
         marker = run_host.record(args.host, args.item, pending, args.model, args.budget_usd, seat=args.seat.upper(),
                                  next_act_owner=args.next_act_owner, env=env, account=account, attempt=attempt)
-        write_record(dict(marker, pending_receipt=True))
+        write_record(dict(marker, status="launching", pending_receipt=True))
         with open(fh.name, encoding="utf-8") as stdin:
             r = runner(pl["argv"], stdin=stdin, capture_output=True, text=True, timeout=10800)  # budget: class=launch (hang guard; its remote command now runs ./sync: 6.6 s measured 2026-11-25, ssh to SteveDesktop with a real update)
     finally:
         os.unlink(fh.name)
     out = ((r.stdout or "") + (r.stderr or "")).strip()
-    if r.returncode == run_host.SYNC_RC and run_host.SYNC_FAILED in out:    # the host's launcher never ran: no record
-        Path(record_path(pending)).unlink(missing_ok=True)
-        print(out)      # its own cause line, after the sync's own words
-        return 5
+    pending_path = Path(record_path(pending))
+    sync_failed = r.returncode == run_host.SYNC_RC and run_host.SYNC_FAILED in out
+    if sync_failed or r.returncode == 2:    # the host's sync failed or its launcher refused this request
+        pending_path.unlink(missing_ok=True)
+        print(out)
+        return 5 if sync_failed else 2
     unit = run_host.parse_unit(r.stdout) if r.returncode == 0 else None
     if not unit:
         recovered = run_host.lookup_attempt(args.host, attempt, runner=runner)
         if recovered.kind == "value":
+            host_status = recovered.value.get("status")
+            if host_status in run_host.FAILED_LAUNCH:
+                pending_path.unlink(missing_ok=True)
+                print("%s on %s: %s" % (host_status.upper(), args.host, recovered.value.get("why") or out))
+                return run_host.FAILED_LAUNCH[host_status]
             unit, account = recovered.value["unit"], recovered.value.get("account")
             out += "\nRecovered host receipt for " + attempt
     if unit:
         rec = run_host.record(args.host, args.item, unit, args.model, args.budget_usd, seat=args.seat.upper(),
                               next_act_owner=args.next_act_owner, env=env, account=account, attempt=attempt)
         write_record(rec)
-        Path(record_path(pending)).unlink(missing_ok=True)
+        pending_path.unlink(missing_ok=True)
         print("DETACHED %s\nREMOTE on %s, record %s\n%s" % (unit, args.host, record_path(unit), out))
         return 0
     print("COULD NOT LOOK: awaiting host launch receipt for %s\n%s" % (attempt, out))
