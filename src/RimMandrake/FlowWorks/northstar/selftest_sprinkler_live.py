@@ -80,21 +80,31 @@ class _NoBridge(object):
 _real = validation_hose.H
 validation_hose.H = _NoBridge
 buf = io.StringIO()
-with contextlib.redirect_stdout(buf):
-    rc = sprinkler_live.main(["--dry-run", "--only", "draws,brine"])
-    rc_bad = sprinkler_live.main(["--dry-run", "--only", "nonsense"])
-validation_hose.H = _real
+try:
+    with contextlib.redirect_stdout(buf):
+        rc = sprinkler_live.main(["--dry-run", "--only", "draws,brine"])
+        rc_bad = sprinkler_live.main(["--dry-run", "--only", "nonsense"])
+finally:
+    validation_hose.H = _real
 check("dry-run: exit 0, plan lists RUN/skip", rc == 0 and "draws" in buf.getvalue() and "skip" in buf.getvalue(), buf.getvalue())
 check("dry-run: unknown --only key exits 2", rc_bad == 2, rc_bad)
 
-# ---- (2) clean run
-code, res, B, _ = run()
+# ---- (2) clean run (and mock mode must not invoke driver_stamp.stamp / hash the repo tree)
+import driver_stamp as _ds  # noqa: E402
+_real_stamp = _ds.stamp
+_stamp_calls = []
+_ds.stamp = lambda *a, **k: _stamp_calls.append(1)
+try:
+    code, res, B, _ = run()
+finally:
+    _ds.stamp = _real_stamp
 declared = [i for _, ids in sprinkler_live.PLAN for i in ids]
 got = [r["id"] for r in res["rows"]]
 check("clean: rows == declared rows, in plan order", sorted(got) == sorted(declared) and len(got) == len(set(got)), got)
 check("clean: every row PASS", all(r["status"] == "PASS" for r in res["rows"]), [(r["id"], r["status"]) for r in res["rows"]])
 check("clean: exit 0", code == 0, code)
 check("clean: mode is mock, never live", res.get("mode") == "mock", res.get("mode"))
+check("clean: mock mode does not call driver_stamp.stamp", not _stamp_calls, _stamp_calls)
 check("clean: settings restored", B.settings == sprinkler_fake.SETTINGS0, B.settings)
 
 # ---- (3) faults flip the intended rows (and nothing else is asked of them)

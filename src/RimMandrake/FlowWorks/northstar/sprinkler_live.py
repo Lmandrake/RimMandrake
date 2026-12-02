@@ -94,11 +94,13 @@ def main(argv=None, bridge=None):
                                 "sprinkler_live_%sresult_%s.json" % ("mock_" if mock else "", time.strftime("%Y%m%dT%H%M%S")))
     rows = []
     res = {"script": "sprinkler_live.py", "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "rows": rows, "args": vars(a)}
-    import driver_stamp
-    driver_stamp.stamp(res, B.call)      # validation.py reads a result only at the current mod hash AND deployed DLL
     if mock:
-        res["mode"] = "mock"             # never 'live': validation.py must refuse a result no game produced
+        res["mode"], res["mod"] = "mock", "FlowWorks"  # never 'live': validation.py must refuse a result no game produced
+        rm = B.call("jawa/running_mods", assembly="RimMandrakeFlowWorks", details=False) or {}
+        res.setdefault("env", {})["running"] = [p.lower() for p in rm.get("packageIds") or []]
     else:
+        import driver_stamp
+        driver_stamp.stamp(res, B.call)      # validation.py reads a result only at the current mod hash AND deployed DLL
         # HARNESS (belt live 2026-10-22): run on a fresh quicktest map, a dormant map-gen Hive stopped safe_advance at
         # arm; the site is calmed first (the calm-save route already is calm; this is a no-op there)
         import validation_core as _VC
