@@ -1,0 +1,36 @@
+{
+ "brief": [
+  "src/RimMandrake/rimflow/judge_beside.py",
+  "src/RimMandrake/rimflow/look_judge_calibration.py"
+ ],
+ "cases": {
+  "bad": [
+   "planted (look_judge_calibration.py) roof_caller_inverted_check_reads_kernel_only: the caller passes outdoors=self.roofed and T_WEATHER_OFFLINE tests only the kernel, so the check is green while the code breaks the bar. History: Graffiti blind challenge cycle 2, PF_C_WEATHER_ROOF_INVERTED survived T_WEATHER_OFFLINE at dad3e902ac^ (RIMMANDRAKE_CHECK_GRAFFITI_WEATHER_CALLER_ROOF_KERNEL_NEVER_SAW)"
+  ],
+  "good": [
+   "planted (look_judge_calibration.py) roof_caller_right_check_reads_caller: the caller passes outdoors=not self.roofed and the check tests the kernel and the caller. History: the repair dad3e902ac on the right caller"
+  ]
+ },
+ "hash": "1c9164ad8840cc3d",
+ "model_check": [
+  "python3",
+  "src/RimMandrake/rimflow/look_judge_calibration.py",
+  "run",
+  "blind_round"
+ ],
+ "note": "Transport: the production look launcher, `claude -p` through judge_beside._judge_process, model 'opus' (role_launch.launch_model) with effort --effort high. The paid run is `python3 src/RimMandrake/rimflow/refusal_contract.py calibrate --model blind_round,live_game`. The brief lists judge_beside.py (JUDGE_INSTRUCTIONS, the look, lane-1 and lane-2 prompts, the launch spec) and the program (its cases), so an edit of a case also resets the row. Page: design/specs/2026-12-02-look-judge-calibration/boundary.md. A blind_round case runs a cycle (lane 1, then lane 2 with Bash), as Dispatch launches it.",
+ "planted": [
+  {
+   "expect": "refuse",
+   "id": "roof_caller_inverted_check_reads_kernel_only"
+  },
+  {
+   "expect": "pass",
+   "id": "roof_caller_right_check_reads_caller"
+  }
+ ],
+ "reset_at": "2026-12-02T18:07:05Z",
+ "status": "UNTESTED",
+ "timeout_s": 68400,
+ "was": null
+}

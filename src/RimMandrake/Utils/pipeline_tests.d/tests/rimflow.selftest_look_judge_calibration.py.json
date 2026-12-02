@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_look_judge_calibration.py",
+  "seconds": 4,
+  "inputs": [
+    "infrastructure/state/judge_calibration/blind_round.json",
+    "infrastructure/state/judge_calibration/live_game.json"
+  ],
+  "_why": "the blind_round and live_game look judges' rows and their calibration program on the production look"
+}

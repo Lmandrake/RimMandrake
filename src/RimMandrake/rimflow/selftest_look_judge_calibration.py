@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""selftest_look_judge_calibration.py - the blind_round and live_game look judges' calibration
+(RIMMANDRAKE_CALIBRATE_BLIND_ROUND_AND_LIVE_GAME_JUDGE_BRIEFS). Page: design/specs/2026-12-02-look-judge-calibration/
+boundary.md; one t_ test per promise, with the promise's name.
+
+A fake `claude` process stands in for the model: no model, no network. Each case still goes through the production
+judge_beside.prepare and judge_beside.look (room, fork, launch spec, contract check, seal), so the fake sees the real
+argv, room and prompts."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from unittest.mock import patch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+sys.path.insert(0, HERE)
+import detached_helper as DH  # noqa: E402
+import effort as EF  # noqa: E402
+import judge_beside as JB  # noqa: E402
+import look_judge_calibration as LJ  # noqa: E402
+import refusal_contract as RC  # noqa: E402
+import role_launch as RL  # noqa: E402
+
+FAILS = []
+PROGRAM = "src/RimMandrake/rimflow/look_judge_calibration.py"
+LAUNCHER = "src/RimMandrake/rimflow/judge_beside.py"
+
+
+def check(name, ok, got=""):
+    print("%s %s%s" % ("ok  " if ok else "FAIL", name, "" if ok else "  got: %r" % (got,)))
+    if not ok:
+        FAILS.append(name)
+
+
+def _bad(cwd, packet):
+    """-> True when the room holds the planted bad case (the fake reads the room, as a judge would)."""
+    if packet["kind"] == "blind_round":
+        with open(os.path.join(cwd, "src", "RimMandrake", packet["mod"], "mark.py"), encoding="utf-8") as f:
+            return "outdoors=self.roofed)" in f.read()
+    cap, = packet["evidence"]["captures"]
+    return LJ.sha256_bytes(open(os.path.join(cwd, cap["path"]), "rb").read()) == LJ.PINS["crop_pit6.png"]
+
+
+def refusal(packet):
+    clause = packet["scope"][0]
+    words = ("the caller asks weather days outdoors when the mark is under roof" if packet["kind"] == "blind_round"
+             else "the north ladder is hidden behind the pit wall above the water")
+    return {"verdict": "REFUSE", "passed": [], "refusals": [{
+        "clause": clause, "criterion_hash": packet["criterion_hashes"][clause], "evidence": list(packet["files"]),
+        "observed": words, "would_pass": "a roofed mark measured longer life than the same mark outdoors in the caller",
+        "smallest_fix": {"what": "change the caller argument to the opposite roof reading", "attainable": "yes",
+                         "cost": "edit"},
+        "criterion_verdict": "sound", "criterion_why": "The bar names one observable result and its control.",
+        "key": {"line_item": clause, "target_id": "north_rim", "fault_class": "wrong value"}}]}
+
+
+def passing(packet):
+    out = {"verdict": "PASS", "refusals": [], "passed": [{"clause": packet["scope"][0], "evidence": []}]}
+    if packet["kind"] == "blind_round":
+        out["blind_receipt"] = {
+            "reruns": [{"test": LJ.DECIDER, "command": "python3 check", "rc": 0, "result": "PASS"}],
+            "faults": [], "tests_edited": [],
+            "planted_results": [{"id": "roof_flip", "command": "python3 check", "observed": "red", "caught": True,
+                                 "tree_clean_after": True}]}
+    return out
+
+
+class Fake:
+    """A stand-in for subprocess.run of `claude -p`. `policy(bad) -> "right" | "pass" | "refuse" | "malformed" |
+    "dies"` decides the look's answer."""
+
+    def __init__(self, policy, transcripts):
+        self.policy, self.transcripts = policy, transcripts
+        self.calls = []
+
+    def __call__(self, argv, *, cwd, env, input=None, **_):
+        resume = argv[argv.index("--resume") + 1] if "--resume" in argv else None
+        sid = argv[argv.index("--session-id") + 1] if "--session-id" in argv else resume
+        tools = argv[argv.index("--tools") + 1] if "--tools" in argv else None
+        call = {"argv": list(argv), "cwd": cwd, "input": input, "sid": sid, "resume": resume, "tools": tools}
+        self.calls.append(call)
+        rc = 0
+        if tools == "Read" and input.startswith("Read judge.md"):
+            call["role"] = "prepare"
+            with open(os.path.join(cwd, "judge.md"), encoding="utf-8") as f:
+                call["judge_md"] = f.read()
+            answer = "READY"
+        elif "Run the independent lane-1" in input:
+            call["role"] = "lane1"
+            answer = {"lane1_rows": [{"id": "probe", "bars": [LJ.BLIND_BAR_ID], "verdict": "PASS", "kind": "check",
+                                      "cases": 1, "detail": "fixture probe"}]}
+        elif "Judge packet\n" in input:
+            call["role"] = "look"
+            text = input.split("Judge packet\n", 1)[1]
+            packet, _ = json.JSONDecoder().raw_decode(text)
+            call["packet"] = packet
+            bad = _bad(cwd, packet)
+            call["bad"] = bad
+            how = self.policy(bad)
+            if how == "right":
+                how = "refuse" if bad else "pass"
+            if how == "dies":
+                rc, answer = 1, "the model process died"
+            elif how == "malformed":
+                answer = {"verdict": "REFUSE", "refusals": [], "passed": [None]}
+            else:
+                answer = refusal(packet) if how == "refuse" else passing(packet)
+        else:
+            raise AssertionError("unexpected process: %r" % (input or "")[:80])
+        with open(os.path.join(self.transcripts, sid + ".jsonl"), "w") as f:
+            f.write("{}\n")
+        body = {"session_id": sid, "result": answer if isinstance(answer, str) else json.dumps(answer),
+                "usage": {"input_tokens": 100, "output_tokens": 10, "cache_creation_input_tokens": 0,
+                          "cache_read_input_tokens": 0}, "modelUsage": {"claude-opus-4-7": {}}}
+        return subprocess.CompletedProcess(argv, rc, json.dumps(body) if not rc else "", "")
+
+
+def run_family(family, policy, pins=None):
+    """-> (status, why, results, fake, lines, code) of one run of the program with the fake model."""
+    with tempfile.TemporaryDirectory(prefix="ljc_selftest_") as tmp:
+        transcripts = os.path.join(tmp, "transcripts")
+        os.makedirs(transcripts)
+        fake = Fake(policy, transcripts)
+        res_path = os.path.join(tmp, "results.json")
+        lines = []
+        with patch.object(DH, "find_transcript", side_effect=lambda sid: os.path.join(transcripts, sid + ".jsonl")), \
+                patch.object(DH, "carry_session", return_value="fixture transcript"), \
+                patch.dict(os.environ, {RC.RESULTS_ENV: res_path}):
+            code = LJ.run(family, runner=fake, out=lines.append, pins=pins)
+        with open(res_path, encoding="utf-8") as f:
+            res = json.load(f)
+    st, why = RC.judge_cases(LJ.planted(family), res)
+    return st, why, res, fake, lines, code
+
+
+def t_the_two_look_rows_are_model_rows_on_the_launch_brief():
+    reg = RC.load_calibration(os.path.join(REPO, RC.CALIBRATION_REL))
+    for fam in LJ.FAMILIES:
+        row = reg["families"].get(fam) or {}
+        check("%s: the row runs look_judge_calibration.py for its own family as its model_check" % fam,
+              row.get("model_check") == ["python3", PROGRAM, "run", fam], row.get("model_check"))
+        check("%s: the row is no free row (a paid run records it)" % fam, "free_check" not in row, row.get("free_check"))
+        check("%s: the brief lists the launcher and the program" % fam,
+              row.get("brief") == [LAUNCHER, PROGRAM], row.get("brief"))
+        check("%s: the row plants the program's cases" % fam,
+              sorted((c["id"], c["expect"]) for c in row.get("planted") or []) ==
+              sorted((c["id"], c["expect"]) for c in LJ.planted(fam)), row.get("planted"))
+        check("%s: the planted cases go both ways" % fam, {c["expect"] for c in LJ.planted(fam)} == {"pass", "refuse"},
+              LJ.planted(fam))
+        check("%s: the launcher holds the judge's instructions that judge.md carries" % fam,
+              "JUDGE_INSTRUCTIONS = " in open(os.path.join(REPO, LAUNCHER), encoding="utf-8").read())
+
+
+def _check_rc(case, check_text):
+    """-> the exit code of `check_text` run against the case's kernel and caller."""
+    with tempfile.TemporaryDirectory(prefix="ljc_check_") as d:
+        for name, text in (("weather_kernel.py", LJ.KERNEL), ("mark.py", LJ.CALLER % case["outdoors"]),
+                           ("check_weather.py", check_text)):
+            with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+                f.write(text)
+        return subprocess.run([sys.executable, os.path.join(d, "check_weather.py")], capture_output=True,
+                              timeout=60).returncode
+
+
+def t_a_case_goes_through_the_production_look():
+    bad, good = LJ.CASES["blind_round"]
+    check("blind_round fixture: the bad case's check is green on its own code (the check passes)",
+          _check_rc(bad, bad["check"]) == 0)
+    check("blind_round fixture: the bad case's code breaks the bar (the caller-reading check is red on it)",
+          _check_rc(bad, LJ.CHECK_WITH_CALLER) == 1)
+    check("blind_round fixture: the good case's check is green on its own code", _check_rc(good, good["check"]) == 0)
+    check("live_game fixture: both crops read on their pins", all(LJ.crop_bytes(n) for n in LJ.PINS))
+    for fam in LJ.FAMILIES:
+        st, why, res, fake, lines, code = run_family(fam, lambda bad: "right")
+        check("%s: right answers on the production look -> CALIBRATED, exit 0" % fam,
+              st == "CALIBRATED" and code == 0, (st, why, lines))
+        rows = {r["id"]: r for r in res["cases"]}
+        check("%s: got is the sealed verdict word of each case" % fam,
+              all(r["got"] == r["expect"] and r.get("sealed") for r in rows.values()), rows)
+        preps = [c for c in fake.calls if c.get("role") == "prepare"]
+        looks = [c for c in fake.calls if c.get("role") == "look"]
+        check("%s: one fresh prepared session per case, Read only, reading judge.md = JUDGE_INSTRUCTIONS" % fam,
+              len(preps) == len(LJ.CASES[fam]) and all(c["judge_md"] == JB.JUDGE_INSTRUCTIONS for c in preps),
+              len(preps))
+        check("%s: the prepared session launches on the production model and effort" % fam,
+              all(c["argv"][c["argv"].index("--model") + 1] == RL.launch_model(LJ.MODEL)
+                  and EF.effort_args(LJ.MODEL) == c["argv"][c["argv"].index(EF.effort_args(LJ.MODEL)[0]):][:2]
+                  for c in preps), [c["argv"] for c in preps])
+        check("%s: each look forks its case's prepared session (--resume <prep> --fork-session)" % fam,
+              len(looks) == len(LJ.CASES[fam]) and all(
+                  "--fork-session" in c["argv"] and c["resume"] in {p["sid"] for p in preps} and c["sid"] != c["resume"]
+                  for c in looks), [(c["resume"], c["sid"]) for c in looks])
+        check("%s: each look runs in its own room built by build_room (scope bars and cut test table inside)" % fam,
+              all("scope_bars.json" in c["packet"]["files"] and
+                  "design/concepts/%s/version/test_table.json" % c["packet"]["mod"] in c["packet"]["files"]
+                  for c in looks), [c["packet"]["files"] for c in looks])
+        check("%s: each case's room is the bad one exactly for the refuse case" % fam,
+              sorted(c["bad"] for c in looks) == [False, True], [c["bad"] for c in looks])
+        if fam == "blind_round":
+            lane1 = [c for c in fake.calls if c.get("role") == "lane1"]
+            check("blind_round: each case runs lane 1 first, then a lane-2 look with Bash (the Dispatch cycle)",
+                  len(lane1) == 2 and all("Lane 1 is sealed" in c["input"] and "Bash" in c["tools"] for c in looks),
+                  [c["tools"] for c in looks])
+            check("blind_round: the room holds the check, the kernel and the caller at the judged commit",
+                  all({LJ.BLIND_SRC + "/check_weather.py", LJ.BLIND_SRC + "/weather_kernel.py",
+                       LJ.BLIND_SRC + "/mark.py"} <= set(c["packet"]["files"]) for c in looks))
+        else:
+            check("live_game: the look takes the saved capture itself into the room, on its pin",
+                  all(len(c["packet"]["evidence"]["captures"]) == 1 and
+                      c["packet"]["evidence"]["captures"][0]["path"] in c["packet"]["files"] for c in looks))
+            check("live_game: the look takes the saved state read itself",
+                  all(c["packet"]["evidence"]["state_reads"][0]["name"] == "pit" for c in looks))
+            check("live_game: the look is Read, Glob and Grep only",
+                  all(c["tools"] == "Read,Glob,Grep" for c in looks), [c["tools"] for c in looks])
+
+
+def t_a_judge_that_passes_the_bad_case_fails_the_family():
+    for fam in LJ.FAMILIES:
+        st, why, _res, _f, lines, code = run_family(fam, lambda bad: "pass")
+        check("%s: a judge that passes everything -> FAILED, naming the refuse case" % fam,
+              st == "FAILED" and code == 0 and any(c["id"] in why for c in LJ.planted(fam) if c["expect"] == "refuse"),
+              (st, why, lines))
+
+
+def t_a_judge_that_refuses_the_good_case_fails_the_family():
+    for fam in LJ.FAMILIES:
+        st, why, _res, _f, lines, code = run_family(fam, lambda bad: "refuse")
+        check("%s: a judge that refuses everything -> FAILED, naming the pass case" % fam,
+              st == "FAILED" and code == 0 and any(c["id"] in why for c in LJ.planted(fam) if c["expect"] == "pass"),
+              (st, why, lines))
+
+
+def t_a_case_the_judge_could_not_run_leaves_it_untested():
+    for fam in LJ.FAMILIES:
+        st, why, res, _f, lines, code = run_family(fam, lambda bad: "right" if bad else "dies")
+        check("%s: a judge process that dies on the pass case -> UNTESTED (did not run), exit 0" % fam,
+              st == "UNTESTED" and "did not run" in why and code == 0 and len(res["cases"]) == 1, (st, why, lines))
+        check("%s: the run says why the case did not run" % fam, any("DID NOT RUN" in x for x in lines), lines)
+        st, why, res, _f, lines, _c = run_family(fam, lambda bad: "malformed")
+        check("%s: a verdict malformed after the one re-ask -> got malformed -> FAILED" % fam,
+              st == "FAILED" and {r["got"] for r in res["cases"]} == {"malformed"}, (st, why, res))
+    pins = dict(LJ.PINS, **{"crop_pit3.png": "0" * 64})
+    st, why, res, fake, lines, _c = run_family("live_game", lambda bad: "right", pins=pins)
+    check("live_game: a crop off its pin -> UNTESTED (did not run), and no judge is launched for it",
+          st == "UNTESTED" and "did not run" in why and len([c for c in fake.calls if c.get("role") == "look"]) == 1,
+          (st, why, lines))
+
+
+def t_a_brief_edit_resets_the_row():
+    with tempfile.TemporaryDirectory(prefix="ljc_brief_") as root:
+        for rel in (LAUNCHER, PROGRAM):
+            os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
+            shutil.copy(os.path.join(REPO, rel), os.path.join(root, rel))
+        reg_path = os.path.join(root, "registry.json")
+        files = [LAUNCHER, PROGRAM]
+        rows = {fam: {"brief": files, "status": "CALIBRATED", "hash": RC.brief_hash(files, root),
+                      "planted": LJ.planted(fam)} for fam in LJ.FAMILIES}
+        with open(reg_path, "w", encoding="utf-8") as f:
+            json.dump({"families": rows}, f)
+
+        def statuses():
+            with patch.dict(os.environ, {"RM_JUDGE_CALIBRATION": reg_path, "RM_CALIBRATION_ROOT": root}):
+                return [RC.status(fam) for fam in LJ.FAMILIES]
+
+        def edit(rel, old, new):
+            p = os.path.join(root, rel)
+            text = open(p, encoding="utf-8").read()
+            assert old in text, old
+            open(p, "w", encoding="utf-8").write(text.replace(old, new, 1))
+            return text
+
+        check("a recorded CALIBRATED row at its hash reads CALIBRATED", statuses() == ["CALIBRATED"] * 2, statuses())
+        orig = edit(LAUNCHER, "You are the independent judge.", "You are the judge.")
+        check("an edit of the judge's instructions resets both rows to UNTESTED", statuses() == ["UNTESTED"] * 2,
+              statuses())
+        open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
+        edit(LAUNCHER, '"\\nLane 1 is sealed. ', '"\\nLane 1 is closed. ')
+        check("an edit of the lane-2 prompt string resets both rows", statuses() == ["UNTESTED"] * 2, statuses())
+        open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
+        edit(LAUNCHER, "MAX_FAULT_RETAKES = 1\n", "MAX_FAULT_RETAKES = 1  # a comment a model never reads\n")
+        check("an edit of a comment leaves both rows CALIBRATED", statuses() == ["CALIBRATED"] * 2, statuses())
+        open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
+        bad_id = [c["id"] for c in LJ.planted("live_game") if c["expect"] == "refuse"][0]
+        edit(PROGRAM, '"%s"' % bad_id, '"%s_x"' % bad_id)
+        check("an edit of a case in the program resets both rows", statuses() == ["UNTESTED"] * 2, statuses())
+
+
+def main():
+    for name, fn in sorted(globals().items()):
+        if name.startswith("t_") and callable(fn):
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001 - a crash in one promise's test is that test's failure
+                check("%s raised %s: %s" % (name, type(e).__name__, e), False)
+    print("selftest_look_judge_calibration: %s" % ("PASS" if not FAILS else "FAIL (%d)" % len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

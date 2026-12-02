@@ -1,0 +1,36 @@
+{
+ "brief": [
+  "src/RimMandrake/rimflow/judge_beside.py",
+  "src/RimMandrake/rimflow/look_judge_calibration.py"
+ ],
+ "cases": {
+  "bad": [
+   "planted (look_judge_calibration.py) brim_pit_north_ladder_hidden: crop_pit6.png, the pit the owner called wrong 2026-11-12 (\"2m water depth put the northern ladder behind the pit wall art\"), with the staging note's state read; the look must refuse the north-ladder bar"
+  ],
+  "good": [
+   "planted (look_judge_calibration.py) one_m_pit_north_ladder_drawn: crop_pit3.png, the 1 m pit he called correct (\"Looks great at 1m water depth\"); the look must pass the same bar"
+  ]
+ },
+ "hash": "1c9164ad8840cc3d",
+ "model_check": [
+  "python3",
+  "src/RimMandrake/rimflow/look_judge_calibration.py",
+  "run",
+  "live_game"
+ ],
+ "note": "Transport: the production look launcher, `claude -p` through judge_beside._judge_process, model 'opus' (role_launch.launch_model) with effort --effort high. The paid run is `python3 src/RimMandrake/rimflow/refusal_contract.py calibrate --model blind_round,live_game`. The brief lists judge_beside.py (JUDGE_INSTRUCTIONS, the look, lane-1 and lane-2 prompts, the launch spec) and the program (its cases), so an edit of a case also resets the row. Page: design/specs/2026-12-02-look-judge-calibration/boundary.md. A live_game case gives the look a bridge that serves saved captures and state reads; the look takes them itself.",
+ "planted": [
+  {
+   "expect": "refuse",
+   "id": "brim_pit_north_ladder_hidden"
+  },
+  {
+   "expect": "pass",
+   "id": "one_m_pit_north_ladder_drawn"
+  }
+ ],
+ "reset_at": "2026-12-02T18:07:05Z",
+ "status": "UNTESTED",
+ "timeout_s": 10800,
+ "was": null
+}
