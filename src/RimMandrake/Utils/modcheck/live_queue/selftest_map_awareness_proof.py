@@ -12,10 +12,12 @@ import contract                   # noqa: E402
 
 RAID = "bridge:jawa/fire_incident#3 > incident:RaidEnemy#4"
 fails = []
+seen_codes = {}
 
 
 def check(name, clause, d, want):
     code, why = P.verdict(clause, d)
+    seen_codes.setdefault(clause, set()).add(want)
     ok = code == want
     print("%s %-48s -> %d %s" % ("ok  " if ok else "FAIL", name, code, why[:110]))
     if not ok:
@@ -88,6 +90,7 @@ check("A5 recruit is a state change", "A5", {"id": "Human40", "hits": [sc]}, 0)
 check("A5 recruit read as joiner", "A5", {"id": "Human40", "hits": [sc, hit("player_joiner", "Human40")]}, 1)
 check("A5 before-state unread", "A5", {"id": "Human40", "hits": [hit("pawn_state_changed", "Human40", isPlayerAfter=True)]}, 1)
 check("A5 state change missed", "A5", {"id": "Human40", "hits": []}, 1)
+check("A5 not staged", "A5", {"why": "spawn failed"}, 2)
 
 # A6
 a6 = {"id": "Human50", "back_ok": True, "baseline_max": 57, "hits": [hit("player_joiner", "Human50")]}
@@ -150,6 +153,7 @@ row10 = dict(row9, pawnsSpawnedDuring=0)
 org10 = [{"id": "Mech80", "generation": {"chain": RAID}, "spawn": {"tick": 250}, "ourInvolvement": "confirmedIndirectAction"}]
 check("A10 pods landed later, chain kept", "A10", {"row": row10, "origins": org10, "waited": 600}, 0)
 check("A10 spawned at call tick", "A10", {"row": row10, "origins": [dict(org10[0], spawn={"tick": 100})]}, 1)
+check("A10 call tick missing (not treated as 0)", "A10", {"row": dict(row10, tick=None), "origins": org10, "waited": 600}, 1)
 check("A10 involvement lost", "A10", {"row": row10, "origins": [dict(org10[0], ourInvolvement="unknown")]}, 1)
 check("A10 a landed pawn has no origin row", "A10", {"row": row10, "origins": org10, "new": ["Mech80", "Mech81"]}, 1)
 check("A10 pods never delivered", "A10", {"row": row10, "origins": [], "waited": 600}, 1)
@@ -192,10 +196,13 @@ check("A13 oldest seq went backwards", "A13", dict(d13, journal={"overwritten": 
 check("A13 oldest seq missing", "A13", dict(d13, journal={"overwritten": 60}), 1)
 check("A13 status unreadable", "A13", {"before": {}, "after": {}, "calls": 0, "why": "x"}, 2)
 
-# every clause has a gatherer and a verdict
+# every clause has a gatherer, a verdict, and 0/1/2 fixtures
 missing = [c for c in P.CLAUSES if not hasattr(P, "g_" + c) or c not in P.VERDICTS]
 if missing:
     fails.append("missing clause code: %s" % missing)
+uncovered = [c for c in P.CLAUSES if not ({0, 1, 2} <= seen_codes.get(c, set()))]
+if uncovered:
+    fails.append("clauses missing 0/1/2 fixtures: %s" % uncovered)
 check("malformed data is UNMEASURED, never PASS", "A9", {"row": 5}, 2)
 
 print("RESULT: %s (%d failing)" % ("FAIL" if fails else "PASS", len(fails)))

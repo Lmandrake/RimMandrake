@@ -292,8 +292,9 @@ def v_A10(d):
         g, s = o.get("generation") or {}, o.get("spawn") or {}
         if not _same_call(g.get("chain"), row.get("chain")):
             f.append("%s generation chain %s, not this call's %s" % (o["id"], g.get("chain"), row.get("chain")))
-        if not (s.get("tick") or 0) > (row.get("tick") or 0):
-            f.append("%s spawned at %s, not after the call at %s" % (o["id"], s.get("tick"), row.get("tick")))
+        st, rt = s.get("tick"), row.get("tick")
+        if not isinstance(st, int) or isinstance(st, bool) or not isinstance(rt, int) or isinstance(rt, bool) or not st > rt:
+            f.append("%s spawned at %s, not after the call at %s" % (o["id"], st, rt))
         if o.get("ourInvolvement") != "confirmedIndirectAction":
             f.append("%s involvement %s" % (o["id"], o.get("ourInvolvement")))
     return (1 if f else 0), "; ".join(f[:5]) or "%d pawn(s) landed after tick %s and read %s" % (
