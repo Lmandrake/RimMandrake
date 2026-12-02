@@ -891,6 +891,8 @@ def check(cs, csproj, expected, extra=(), keyed=None):
     is an error."""
     errs = []
     keyed = keyed or {}
+    for perr in keyed.get("__parse_errors__") or ():
+        errs.append(f"English Keyed XML parse error: {perr}")
     scribed = set(re.findall(r'Scribe_Values\.Look\(ref (\w+), "(\w+)"', cs))
     for field, key in scribed:
         if field != key and (field, key) not in DELIBERATE_KEY_RENAMES and not any(key == p + field for p in DELIBERATE_KEY_PREFIXES):
@@ -1351,6 +1353,25 @@ def check_scroll_listings():
     return bad, total
 
 
+def check_keyed_xml_errors():
+    """A malformed Languages/English/Keyed/*.xml file must fail check(), never pass silently."""
+    import tempfile
+    base = os.path.join(ROOT, "Graffiti", "Source")
+    cs = open(os.path.join(base, "RM_GraffitiMod.cs"), encoding="utf-8").read()
+    pj = open(os.path.join(base, "Graffiti.csproj"), encoding="utf-8").read()
+    _, _, expected, extra = MODS["Graffiti"]
+    with tempfile.TemporaryDirectory(prefix="selftest_keyed_xml_") as tmp:
+        kd = os.path.join(tmp, "Languages", "English", "Keyed")
+        os.makedirs(kd)
+        with open(os.path.join(kd, "Broken.xml"), "w", encoding="utf-8") as fh:
+            fh.write("<LanguageData><Key>unclosed")
+        errs, _ = check(cs, pj, expected, extra, english_keyed(tmp))
+    hit = any("Broken.xml" in e and "parse error" in e for e in errs)
+    print(("ok   " if hit else "FAIL ") + "KeyedXML: plant (malformed Languages/English/Keyed/*.xml) is caught"
+          + ("" if hit else f" | got {errs[:2]}"))
+    return (0 if hit else 1), 1
+
+
 def main(argv=None):
     """No argument: every mod and the shared checks. `--mod NAME` (repeatable): only that mod's rows, so a mod's test-table
     decider is judged on its own screen and not turned red by another mod's (RIMMANDRAKE_SCOPE_SETTINGS_SCREENS_DECIDER_TO_
@@ -1374,7 +1395,7 @@ def main(argv=None):
         total += t
     steps = [run_flowworks_main] if (not only or "FlowWorks" in only) else []
     if not only:
-        steps += [check_biomes_shell, check_scroll_listings]
+        steps += [check_biomes_shell, check_scroll_listings, check_keyed_xml_errors]
     for step in steps:
         b, t = step()
         bad += b
