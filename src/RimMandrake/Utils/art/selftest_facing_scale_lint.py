@@ -95,6 +95,18 @@ def main() -> int:
     off.paste(legged(40, 60), (50, 0))                    # 25% off-centre on purpose
     ro, io = F.reseat(off, east)
     check(io["kept_offset"] and io["dx"] == 0, "reseat keeps a deliberate >5% offset", io)
+    # a picture whose top rows hold thin outline (1 opaque px per row, or soft edge alpha) is never clipped by a reseat
+    # upward: the silhouette ignores those rows, the clamp must not (Bulwark north, 2026-12-02: 3 rows cut flat)
+    import numpy as np
+    tall = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
+    tall.paste(legged(60, 150), (0, 0))                   # silhouette top at row 30, feet at row 190
+    for k, y in enumerate((27, 28, 29)):
+        tall.putpixel((100 + k, y), (0, 0, 0, 255))      # one opaque px per row: below MIN_RUN, so not in the silhouette
+    tall.putpixel((90, 26), (0, 0, 0, 60))              # soft edge alpha
+    up, _ = F.reseat(tall, {"bottom": 0.80})            # asks 30 px up; only 26 rows are free
+    a0, a1 = np.asarray(tall)[:, :, 3], np.asarray(up)[:, :, 3]
+    check(int((a1 > 0).sum()) == int((a0 > 0).sum()) and int(a1.sum()) == int(a0.sum()),
+          "reseat clips no pixel of any alpha (thin top rows kept)", (int((a0 > 0).sum()), int((a1 > 0).sum())))
     rr = F.rescale(legged(90, 90), 0.5, east)
     check(abs(F.silhouette(rr)["bottom"] - east["bottom"]) < 0.006, "rescale(east=) seats the feet on east's row")
     # lint rule: FEET_TOL
@@ -239,6 +251,38 @@ def main() -> int:
             t4 = F.truth(files, "elevation", None)
             check("south" in t4["feet_off"],
                   "ground rows: an annotated picture whose claws stand off east's row stays flagged (planted fault)", t4["feet_off"])
+            # height: a tail lying back toward the camera hangs below the rigid body; with the body's ground row
+            # recorded, the creature's height is top to ground row, not top to tail tip (Harvester north, 2026-12-02)
+            def tailed(body_h, tail):                        # 200x300 canvas: body standing on row 189, a tail strip below
+                im = Image.new("RGBA", (200, 300), (0, 0, 0, 0))
+                d = ImageDraw.Draw(im)
+                d.rectangle([60, 190 - body_h, 139, 189], fill=(120, 80, 40, 255))
+                if tail:
+                    d.rectangle([94, 150, 105, 189 + tail], fill=(90, 60, 30, 255))
+                return im
+            files2 = {"east": str(td / "Tail_east.png"), "south": str(td / "Tail_south.png"),
+                      "north": str(td / "Tail_north.png")}
+            tailed(90, 0).save(files2["east"])
+            tailed(90, 0).save(files2["south"])
+
+            def annotate(png, row):
+                sha2 = hashlib.sha256(Path(png).read_bytes()).hexdigest()
+                gpath.write_text(json.dumps({"Tail_north.png": {"sha256": sha2, "ground_row": row, "why": "tail"}}))
+            tailed(90, 0).save(files2["north"])
+            check(F.truth(files2, "elevation", None)["verdict"] == "ok", "ground rows: an untailed north of east's height passes")
+            tailed(90, 6).save(files2["north"])                # a 6 px tail: the silhouette bottom stays inside FEET_TOL
+            gpath.write_text("{}")
+            t5 = F.truth(files2, "elevation", None)
+            check(t5["verdict"] == "ok", "ground rows: a short unannotated tail passes as it always did", t5["flags"])
+            tailed(90, 60).save(files2["north"])
+            annotate(files2["north"], 189)
+            t6 = F.truth(files2, "elevation", None)
+            check(t6["verdict"] == "ok", "ground rows: an annotated tail toward the camera is not read as height", t6["flags"])
+            tailed(150, 60).save(files2["north"])              # the body itself 1.67x east's height: a real size fault
+            annotate(files2["north"], 189)
+            t7 = F.truth(files2, "elevation", None)
+            check(any(x["key"] in ("d_north", "ns") for x in t7["flags"]),
+                  "ground rows: an annotated north whose body is too tall stays flagged (planted fault)", t7["flags"])
         finally:
             F.GROUND = real_g
     print(f"\n{'FAIL' if FAILS else 'OK'}: {len(FAILS)} failure(s)")

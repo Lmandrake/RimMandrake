@@ -137,7 +137,11 @@ def measure_file(path) -> dict | None:
 
 def ratios(m: dict, coef: dict | None = None) -> dict:
     """m: facing -> silhouette. Width of S/N over east's width, hand-drawn west over east, north over south, and —
-    given the depth-model coefficients — each S/N height over the height the model predicts from east's silhouette."""
+    given the depth-model coefficients — each S/N height over the height the model predicts from east's silhouette.
+    A facing with a recorded rigid-body ground row (ground_row_of) is as tall as its top to that row: the feeler, lure,
+    tail or tongue below it reaches toward the camera and is not height."""
+    def hh(s):
+        return s["ground"] - s["y0"] / s["H"] if "ground" in s else s["h"]
     e = m.get("east")
     out = {}
     if not e:
@@ -146,12 +150,12 @@ def ratios(m: dict, coef: dict | None = None) -> dict:
         s = m.get(f)
         if s:
             out[f"w_{f}"] = s["w"] / e["w"]
-            out[f"e_{f}"] = s["h"] / e["h"]
+            out[f"e_{f}"] = hh(s) / e["h"]
             if coef:
                 a, b = coef[f]
-                out[f"d_{f}"] = s["h"] / (a * e["h"] + b * e["w"])
+                out[f"d_{f}"] = hh(s) / (a * e["h"] + b * e["w"])
     if m.get("south") and m.get("north"):
-        out["ns"] = m["north"]["h"] / m["south"]["h"]
+        out["ns"] = hh(m["north"]) / hh(m["south"])
         out["nsw"] = m["north"]["w"] / m["south"]["w"]
     if m.get("west"):
         out["h_west"] = m["west"]["h"] / e["h"]
@@ -800,16 +804,17 @@ def to_md(rows, title) -> str:
 def reseat(img, east: dict, keep_offset: float = CENTRE_KEEP):
     """Integer-translate a S/N picture (no resample) so its feet row equals EAST's (canvas fraction) and its
     silhouette is centred on the canvas, unless it sits more than keep_offset of the width off-centre (deliberate:
-    kept). A translation that would clip opaque pixels is cut short. -> (image, {dx, dy, kept_offset})."""
+    kept). A translation that would clip a pixel of any alpha is cut short. -> (image, {dx, dy, kept_offset})."""
     from PIL import Image
     im = img.convert("RGBA")
     sil = silhouette(im)
     W, H = im.size
+    bx0, by0, bx1, by1 = im.getchannel("A").getbbox()  # every pixel of any alpha: the clamp keeps thin rows the silhouette skips
     dy = round(east["bottom"] * H) - (sil["y1"] + 1)
-    dy = max(-sil["y0"], min(H - 1 - sil["y1"], dy))
+    dy = max(-by0, min(H - by1, dy))
     kept = abs(sil["cx"] - 0.5) > keep_offset
     dx = 0 if kept else round(W / 2 - (sil["x0"] + sil["x1"] + 1) / 2)
-    dx = max(-sil["x0"], min(W - 1 - sil["x1"], dx))
+    dx = max(-bx0, min(W - bx1, dx))
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     out.paste(im, (dx, dy))
     return out, {"dx": dx, "dy": dy, "kept_offset": kept}
@@ -877,7 +882,8 @@ def fix(rows, defs, out_dir: Path, owner_said: str | None, dry_run: bool, by_car
             with Image.open(src) as im:
                 if x["action"] == "drop":                   # side view: vertical shift only, keep its x
                     sil = silhouette(im.convert("RGBA"))
-                    dy = max(0, min(sil["H"] - 1 - sil["y1"], round(t * sil["H"]) - (sil["y1"] + 1)))
+                    by1 = im.convert("RGBA").getchannel("A").getbbox()[3]     # any alpha: a thin bottom row is never cut
+                    dy = max(0, min(sil["H"] - by1, round(t * sil["H"]) - (sil["y1"] + 1)))
                     out = Image.new("RGBA", im.size, (0, 0, 0, 0))
                     out.paste(im.convert("RGBA"), (0, dy))
                     out.save(dst)
