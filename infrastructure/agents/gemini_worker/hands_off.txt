@@ -10,6 +10,9 @@
 #   Gates: section 1 findings 1 and 2 (a claim with no lease event starts a second run; the run-end line and the
 #     SteveDesktop relay check), and section 2 line 2.
 #   Door form: finding 5 (no nightly run exists for a check that leaves the door; could_not_look_lint_armed_accept.py).
+#     ALSO (the Conductor, about 8:07 PM PST 2026-12-01): the job rule_prose_tests ended (926e914c56). Its checks now
+#     print `WARNING: rule prose ` lines and exit zero. Showing those lines at publish is yours:
+#     design/specs/2026-12-01-rule-prose-tests/one_page.md, section "Door wiring owed".
 #   Warm runs: findings 2 and 8 (detached_helper.py writes the run-end line; bundle restarts stay cold).
 #   Pass and walk: finding 4 and section 2 line 1 (maturation_autonomy.py holds the bounce from his walk and the cold
 #     stewards; that file is yours for those functions when the Cards job has ended).
@@ -44,9 +47,6 @@ src/RimMandrake/rimflow/cli.py
 src/RimMandrake/Utils/publish.py
 src/RimMandrake/Utils/publish_tree_checks.json
 # The owner's crystallize run from the Work Desktop holds CLAUDE.md, the lessons and the skills tonight.
-# Codex job rule_prose_tests on Archmagi, since 7:19 PM PST 2026-12-01 (his word: no test fails because rule prose changed).
-# It edits selftests, lints and hook selftests that read CLAUDE.md, the lessons or a SKILL.md, in files that no block
-# above names. If your job owns such a test, the deletion is yours (see the NOTICE).
 # The Gemini worker on the Work Desktop, by tickets that the Conductor marked at about 7:25 PM PST 2026-12-01
 # (RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX). This block binds every job but that worker.
 src/RimMandrake/rimflow/list_dispatch.py
