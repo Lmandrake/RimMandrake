@@ -48,7 +48,7 @@ NOT_A_TEST = ("steve-lane",         # STEVE_LANE_MONITOR_PAUSE_FINDINGS: a lane 
               "steve-filler", "archmagi-filler")   # STEVE_FILLER_MONITOR_FAIL_FINDINGS: item-less filler FAILs (ingest)
 SAT, WANTED = "TESTPILOT_SAT", "TESTPILOT_WANTED"
 ROUTE = "ROUTE rm-testpilot"
-HOSTS = ("stevedesktop", "archmagi")    # preference order: SteveDesktop's game is ours, Archmagi's list is his
+HOSTS = ("stevedesktop", "archmagi")    # preference order: SteveDesktop first, Archmagi second
 FREE_STATES = ("FREE", "STALE")
 EXPLORE = "EXPLORATION PASS"      # the brief's marker for the after-the-item pass (selftest pins it)
 EXPLORE_MAX_FILED = 5             # new items one sitting files from exploring; the rest wait in its PROGRESS file
@@ -240,8 +240,8 @@ HOST_NOTES = {
     "stevedesktop": "Every live call runs on SteveDesktop: ssh \"$STEVE_WSL\" 'cd ~/rm/runner && ...'. That clone is "
                     "read-only to you; code and deploys go by remote_modcheck.sh --sync --no-run from your own clone. "
                     "A running testq job holds the guard: a refused take means pick the other host, never --force.",
-    "archmagi": "Archmagi: back up ModsConfig.xml before any list change and restore it with the game down at the "
-                "end. Take with --idle-ok; his OWNER hold still refuses, and then you pick the other host.",
+    "archmagi": "Archmagi: never restore the owner's mod list (leave ModsConfig.xml on the tier that serves your "
+                "work). Take with --idle-ok; his OWNER hold still refuses, and then you pick the other host.",
 }
 # a detached run that IS the sitting (the Maturation tick's Test Pilot step, RIMMANDRAKE_ROUTE_SPENT_LIVE_FIXER_PILOT_BY_HAND)
 SIT = ("You are this sitting: a RimMandrake builder in the Sitting setting (the Test Pilot, rm-testpilot). Read "
@@ -343,7 +343,7 @@ def brief(verdict, host, detached=False, agent=False):
               "you to expect, what the game did, the bridge read proving it and that your call landed, class "
               "MOD / SITE / HARNESS / EXPECTATION. At most ~%d new items; the rest go in your PROGRESS file. The hard "
               "limits (no flyer flight, no fullscreen or focus, never force a bridge, burden of proof before a reload, "
-              "no worldgen, ModsConfig backup and restore) do not loosen for it." % EXPLORE_MAX_FILED,
+              "no worldgen) do not loosen for it." % EXPLORE_MAX_FILED,
               "End: write the sitting into the mod's functional script, then rimflow note %s --text \"%s: <sha> | "
               "expected: ... | observed: ... | mechanism: ... | evidence: <one per step> | ruled out: <theory: why> | "
               "follow-up: <ITEM> | explored: <what> | surprises: <n scored, ids filed> | book: explained <n>, retired <keys> "
