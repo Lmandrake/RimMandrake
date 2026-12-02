@@ -254,6 +254,61 @@ def main():
            "UncoveredProject" in names(typed_inv, rv.FAIL),
            "; ".join(i.line() for i in typed_inv))
 
+    # ---- typed ResearchProjectDef cut queries (ThingDef/GravForge collision) --
+    # A cut ThingDef sharing a ResearchProjectDef's defName must NOT mark that
+    # research project as cut in check_orphans (row or merge_target), check_prereqs,
+    # or inventory_orphans; a typed ResearchProjectDef cut must still be caught.
+    typed_cuts = StubCuts({"DeadWidget", "ThingDef/GravForge", "ResearchProjectDef/CutResearch"})
+    live_typed = {
+        "GravForge": {"techLevel": "Spacer", "prerequisites": [],
+                      "hiddenPrerequisites": [], "cachedUnlockedDefs": ["DeadWidget"],
+                      "techprintCount": 0},
+        "CutResearch": {"techLevel": "Industrial", "prerequisites": [],
+                        "hiddenPrerequisites": [], "cachedUnlockedDefs": ["Widget"],
+                        "techprintCount": 0},
+        "DonorRow": {"techLevel": "Industrial", "prerequisites": [],
+                     "hiddenPrerequisites": [], "cachedUnlockedDefs": ["Widget"],
+                     "techprintCount": 0},
+        "NeedGrav": {"techLevel": "Spacer", "prerequisites": ["GravForge"],
+                     "hiddenPrerequisites": [], "cachedUnlockedDefs": ["Widget"],
+                     "techprintCount": 0},
+        "NeedCut": {"techLevel": "Industrial", "prerequisites": ["CutResearch"],
+                    "hiddenPrerequisites": [], "cachedUnlockedDefs": ["Widget"],
+                    "techprintCount": 0},
+    }
+    donor_good = rv._normalize_row({"defName": "DonorRow", "source_mod": "x", "fate": "merge",
+                                    "tab": "T", "tier": "T1", "cost": "1000", "merge_target": "GravForge"})
+    donor_bad = rv._normalize_row({"defName": "DonorRow", "source_mod": "x", "fate": "merge",
+                                   "tab": "T", "tier": "T1", "cost": "1000", "merge_target": "CutResearch"})
+    mt_good = rv.check_orphans([donor_good], live_typed, typed_cuts)
+    expect("typed cuts: merge_target=GravForge (only ThingDef cut) does NOT FAIL",
+           not any(i.level == rv.FAIL for i in mt_good),
+           "; ".join(i.line() for i in mt_good))
+    mt_bad = rv.check_orphans([donor_bad], live_typed, typed_cuts)
+    expect("typed cuts: merge_target=CutResearch (ResearchProjectDef cut) still FAILs",
+           "DonorRow" in names(mt_bad, rv.FAIL),
+           "; ".join(i.line() for i in mt_bad))
+
+    need_grav = rv._normalize_row({"defName": "NeedGrav", "source_mod": "x", "fate": "keep",
+                                   "tab": "T", "tier": "T3", "cost": "3500", "prereqs": "GravForge"})
+    need_cut = rv._normalize_row({"defName": "NeedCut", "source_mod": "x", "fate": "keep",
+                                  "tab": "T", "tier": "T1", "cost": "1000", "prereqs": "CutResearch"})
+    pr_issues = rv.check_prereqs([need_grav, need_cut], live_typed, typed_cuts)
+    expect("typed cuts: unmapped live prereq GravForge (only ThingDef cut) WARNs, does NOT FAIL",
+           "NeedGrav" not in names(pr_issues, rv.FAIL) and "NeedGrav" in names(pr_issues, rv.WARN),
+           "; ".join(i.line() for i in pr_issues))
+    expect("typed cuts: unmapped live prereq CutResearch (ResearchProjectDef cut) still FAILs",
+           "NeedCut" in names(pr_issues, rv.FAIL),
+           "; ".join(i.line() for i in pr_issues))
+
+    inv_issues = rv.inventory_orphans(live_typed, typed_cuts)
+    expect("typed cuts: inventory_orphans does NOT skip GravForge as cut (reports its dead unlock FAIL)",
+           "GravForge" in names(inv_issues, rv.FAIL) and "GravForge" not in names(inv_issues, rv.INFO),
+           "; ".join(i.line() for i in inv_issues))
+    expect("typed cuts: inventory_orphans still marks ResearchProjectDef/CutResearch as INFO cut",
+           "CutResearch" in names(inv_issues, rv.INFO) and "CutResearch" not in names(inv_issues, rv.FAIL),
+           "; ".join(i.line() for i in inv_issues))
+
     # ---- summary --------------------------------------------------------
     print("\n%d assertion(s) checked, %d failed" % (CHECKED[0], len(FAILED)))
     if FAILED:
