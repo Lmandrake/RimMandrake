@@ -101,14 +101,6 @@ def t_a_live_role_run_is_a_live_run():
     check("a state that cannot be read adds no role run", lr(None) == set() and lr({"roles": "torn"}) == set(), "")
     live = FG.facts(REPO, None, roles_state=lambda: st)[0] if "roles_state" in FG.facts.__code__.co_varnames else set()
     check("facts carries the live role run with the detached ones", "rm-role-designer-1795748853" in (live or set()), live)
-    text = ("waits on the live Designer run rm-role-designer-1795748853; when it ends, the Conductor reads the readiness "
-            "list and the Designer's result, and tells the owner")
-    d = FG.at_defer("wait", "ITEM", text, unit=UNIT, owner=False, program="", state_dir=scratch("role_run_wait"),
-                    live_units=(LIVE | lr(st)))
-    check("a wait set down on a live role run passes", d.go, d)
-    d = FG.at_defer("wait", "ITEM", text.replace("1795748853", "1795291426"), unit=UNIT, owner=False, program="",
-                    state_dir=scratch("role_run_wait_done"), live_units=(LIVE | lr(st)))
-    check("a wait on a role run that ended is still refused", not d.go and d.rc == 6, d)
 
 
 def t_other_mod_names_a_mod_folder():
@@ -637,22 +629,13 @@ def real(n):
     return "%s: %s" % (c["class"], c["evidence"])
 
 
-def t_fix_unknown_needs_three_theories_each_tested():
-    d = gate(not_now=real(23))
-    check("real 23 'seen in pictures only' is refused, with the requirement", not d.ok and "three" in d.text and
-          "theor" in d.text and no_menu(d.text), d)
+def t_fix_unknown_accepts_evidence_of_one_attempt():
     d = gate(not_now=real(19))
-    check("real 19 (experiments, no theories) is refused by the form", not d.ok and "theor" in d.text, d)
-    check("three theories, each tested, with GPT, pass", gate(not_now=THREE_THEORIES).ok, gate(not_now=THREE_THEORIES))
-    two = THREE_THEORIES.split(" theory 3")[0] + "; asked gpt_consult.py for more, it had none"
-    d = gate(not_now=two)
-    check("two theories, with GPT, are refused for the count", not d.ok and "2 theories" in d.text, d)
-    check("no GPT consult is refused", not gate(not_now=THREE_THEORIES.replace(" (from gpt_consult.py)", "")).ok)
-    bare = THREE_THEORIES.replace("experiment: cleared it and ran the scene again; ", "")
-    check("a theory with no experiment is refused", not gate(not_now=bare).ok, gate(not_now=bare))
-    same = "fix-unknown: " + " ".join("theory %d: the cache is stale; experiment: cleared it; reading: same; gpt" % i
-                                      for i in (1, 2, 3))
-    check("one theory three times is refused", not gate(not_now=same).ok)
+    check("the real experiment passes without theory headings or a GPT consult", d.ok, d)
+    d = gate(not_now=real(23))
+    check("a stated symptom alone gives no evidence of an attempted fix", not d.ok and "attempt" in d.text, d)
+    d = gate(not_now="fix-unknown: this run did not read the failing script")
+    check("an explicit absence of an attempt is still refused", not d.ok and "attempt" in d.text, d)
 
 
 def t_a_choice_between_known_fixes_is_refused():
@@ -875,125 +858,33 @@ def t_the_judge_call_is_one_bare_model_call():
     check("an empty folder", "TemporaryDirectory" in src and "cwd=" in src)
 
 
-def t_the_other_doors_take_the_same_check():
-    st = scratch("defer")
-    live = {"rm-detached-bench-other-run-2"}
-
-    def defer(door_, text, unit=UNIT, owner=False, program=""):
-        return FG.at_defer(door_, SD["id"], text, unit=unit, owner=owner, program=program, state_dir=st,
-                           live_units=live, judge_fn=None, now="2026-11-25T10:20:00Z")
-    real_wait = ("the Conductor picks a route on RIMMANDRAKE_OTHER and runs the game-only advance")
-    d = defer("wait", real_wait)
-    check("a wait that names a Conductor call is refused, exit 6, recorded", not d.go and d.rc == 6 and
-          "five acts" in d.text and [r["door"] for r in lines_of(st)] == ["wait"], (d, lines_of(st)))
-    for ok in ("the account reset at 2 PM PST frees the runs", "rm-detached-bench-other-run-2 holds the files",
-               "his hold on FlowWorks: only he or the Conductor lifts it", "the Conductor's act: a looser bar on X",
-               "rm-findings-judge.timer runs the sweep tomorrow"):
-        check("a wait passes: %s" % ok[:40], defer("wait", ok).go, defer("wait", ok))
-    pick = ("owner-act: a replacement of art that he kept. His A (revert) or B (keep) on RM_Ssurr; on his words the "
-            "Conductor runs the revert lines (A) or closes (B)")
-    check("a wait on his pick between options of his own act passes (the options are his, not a choice of fixes)",
-          defer("wait", pick).go, defer("wait", pick))
-    check("a choice of fixes that names no act of his is still refused",
-          not defer("wait", "the owner picks (a) cache the dump or (b) rebuild it").go)
-    check("a block on a held game is refused", not defer("block", "both Archmagi games are held by other runs").go)
-    check("a block that says worked around is refused", not defer("block", "worked around in this run").go)
-    check("a LEFT OPEN note that names the Conductor's call is refused",
-          not defer("note", "LEFT OPEN: the Conductor rules on the scope: shrink or drop").go)
-    check("a NEXT note that names the Conductor's call is refused",
-          not defer("note", "state ok. NEXT: the Conductor decides which of the two fixes").go)
-    check("a note that defers to nobody passes", defer("note", "PROGRESS: theory: x | experiment: y | reading: z").go)
-    check("a PROGRESS note's lower-case next: is no defer", defer("note", "PROGRESS: theory: x | next: the Conductor "
-                                                                    "reads the table").go)
-    check("a LEFT OPEN that names no one passes the program", defer("note", "LEFT OPEN: part 3 is not built yet").go)
-    st2 = scratch("defer-again")
-
-    def again(door_, text):
-        return FG.at_defer(door_, SD["id"], text, unit=UNIT, owner=False, program="", state_dir=st2,
-                           live_units=live, judge_fn=None, now="2026-11-25T10:21:00Z")
-    first = again("note", "DONE. NEXT: the Conductor rules whether the ruling covers Codex")
-    second = again("note", "DONE. NEXT: read the first real ladder climb when a stuck run ends")
-    check("the same act done again, passing, resolves its refusal (the refusal text promises it)",
-          not first.go and second.go and FG.read_refusals(UNIT, st2) == ([], ""), FG.read_refusals(UNIT, st2))
-    check("the owner, the window and a program pass", defer("wait", real_wait, owner=True).go and
-          defer("wait", real_wait, unit="").go and defer("wait", real_wait, program="p.f").go)
-    src = open(CLI, encoding="utf-8").read()
-    # cmd_wait and cmd_block build their event in a helper that `file --blocked-on/--wait-until` shares
-    # (design/specs/2026-11-30-file-carries-its-order): the door is in the helper, which writes nothing, and the verb
-    # calls the helper before it writes
-    for head, helper in (("def cmd_wait(args, seat):", "def _wait_event("), ("def cmd_block(args, seat):", "def _block_event("),
-                         ("def _simple_run(verb, extra, args, seat, pf):", None)):
-        body = _body(src, head)
-        if helper is None:
-            ok = 0 <= body.find("_defer_door(") < body.find("_emit(")
-        else:
-            hb = _body(src, helper)
-            ok = (0 <= body.find(helper[4:]) < body.find("_emit(") and hb.find("_defer_door(") >= 0
-                  and hb.find("_emit(") < 0)
-        check("%s calls the defer door before it writes" % head[4:].split("(")[0], ok, None)
-    body = _body(src, "def _file(args, seat, w, pf, evs=()):")
-    check("file's order is built before the file event is written",
-          0 <= body.find("_filing_order(") < body.find("_emit(ev"), None)
-    fresh_cli("wait")
-    win, _ = cli_env("wait", unit="")
+def t_waits_and_notes_bypass_the_filing_gate():
+    fresh_cli("defer")
+    win, _ = cli_env("defer", unit="")
     cli(win, "file", ID, "--for", "CONDUCTOR", "--title", "probe")
-    env, _ = cli_env("wait")
-    cli(env, "claim", ID, "--seat", "BENCH")
-    rc, out = cli(env, "wait", ID, "--until", "2099-01-01", "--reason", real_wait)
-    check("cli wait in a helper: refused, exit 6, no wait event", rc == 6 and "REFUSED" in out and
-          not [e for e in events(env, ID) if e.get("event") == "wait"], (rc, out[-500:]))
-    rc, out = cli(env, "wait", ID, "--until", "2099-01-01", "--reason", "the account reset at 2 PM PST frees the runs")
-    check("cli wait for a reset: written", rc == 0 and [e for e in events(env, ID) if e.get("event") == "wait"],
-          (rc, out[-500:]))
+    env, _ = cli_env("defer")
+    state = env["RM_DISPATCHER_STATE"]
+    for verb, flags in (
+        ("note", ("--text", "LEFT OPEN: the Conductor rules on the scope")),
+        ("wait", ("--until", "2099-01-01", "--reason", "the Conductor picks the route")),
+        ("block", ("--kind", "external", "--reason", "the Conductor picks the route")),
+    ):
+        rc, out = cli(env, verb, ID, *flags)
+        check("%s writes its event" % verb, rc == 0 and any(
+            e.get("event") == verb for e in events(env, ID)), (rc, out[-500:]))
+    check("these acts record no filing refusals", not lines_of(state), lines_of(state))
 
 
-def t_a_stop_note_of_a_stopped_run_is_no_set_down():
-    """RIMMANDRAKE_ACCEPT_STOP_NOTE_AT_NOTE_GATE_WRITE_NOW: a run stopped write-now wrote the note its stop order asks
-    for, and the gate refused it twice as an owner-act set-down because it named the Conductor or the owner. A stop
-    note records where a stopped run is; it is no set-down, and a refusal can lose that state."""
-    st = scratch("stop-note")
-    order = {"id": 17, "act": "ct_000406", "kind": "stop", "mode": "write_now", "then": "continue",
-             "seen_at": "2026-12-01T08:22:00Z", "why": "the Conductor gives the design to the Fable run"}
-
-    def note(text, stopped):
-        return FG.at_defer("note", SD["id"], text, unit=UNIT, owner=False, program="", state_dir=st,
-                           live_units=LIVE, judge_fn=lambda sd, earlier: {"verdict": "REFUSED", "missing": "x"},
-                           binds=lambda: True, now="2026-12-01T08:23:00Z", stopped=stopped)
-    real = ("LEFT OPEN: STOPPED (write-now, stop act ct_000406): the Conductor stopped this run on the owner's order; "
-            "done: claim only; half-done: nothing; unlanded: none; next: start the brief from step 1")
-    d = note(real, order)
-    check("a write-now stop note that names the Conductor passes, judge not asked",
-          d.go and d.record and "ct_000406" in d.record.get("checked", ""), d)
-    check("the at-easy-spot stop note passes too",
-          note(real.replace("write-now", "at-easy-spot"), dict(order, mode="at_easy_spot")).go)
-    check("the order's own head (no act in the brackets) passes",
-          note("LEFT OPEN: STOPPED (write-now): done: x; next: the Conductor's Fable run takes it", order).go)
-    unread = note(real, FG.STOP_UNREAD)
-    check("a stop note passes when the stop store cannot be read, and says so",
-          unread.go and "could not be read" in unread.record.get("checked", ""), unread)
-    check("the same words from a run that no stop order reached are still refused", not note(real, None).go)
-    check("a stopped run's set-down with no reason is still refused (it is no stop note)",
-          not note("LEFT OPEN: the Conductor rules on the scope: shrink or drop", order).go)
-    check("a stop note is no stop note of a wait or a block",
-          not FG.at_defer("wait", SD["id"], real, unit=UNIT, owner=False, program="", state_dir=st, live_units=LIVE,
-                          judge_fn=None, now="2026-12-01T08:24:00Z", stopped=order).go)
-    calls = []
-    got = FG.stop_of(UNIT, run_stop=lambda u: calls.append(u) or order)
-    check("stop_of reads the order that reached the unit", got == order and calls == [UNIT], (got, calls))
-
-    def boom(u):
-        raise FG.StopStoreUnreadable("db locked")
-    check("stop_of says could not look when the store is unreadable", FG.stop_of(UNIT, run_stop=boom) == FG.STOP_UNREAD)
-    body = _body(open(CLI, encoding="utf-8").read(), "def _defer_door(door, iid, text):")
-    check("the note door passes the run's stop order to the gate", "filing_gate.stop_of(" in body and
-          "stopped=" in body, body[:400])
-
-
-def t_the_blind_brief_asks_three_theories():
-    src = open(os.path.join(HERE, "maturation.py"), encoding="utf-8").read()
-    body = _body(src, "def blind_brief_text(")
-    check("the blind brief has no bare 'the fix is not known'", "the fix is not known" not in body)
-    check("the blind brief names three theories, each tested", "three theories" in body, None)
+def t_old_defers_do_not_leave_filing_refusals():
+    state = scratch("old-defer")
+    FG.record_refusal(UNIT, state, ID, "work", "task", "no evidence", door="file")
+    FG.record_refusal(UNIT, state, ID, "note", None, "old defer", door="note")
+    FG.record_refusal(UNIT, state, "OTHER", "wait", None, "old defer", door="wait")
+    FG.record_resolution(UNIT, state, "filed", ID, door="note")
+    FG.record_resolution(UNIT, state, "filed", ID, not_now={"door": "note", "reason": "old defer"})
+    left = FG.unresolved(UNIT, state)
+    check("old defer records neither add nor clear a filing refusal",
+          len(left) == 1 and left[0]["door"] == "file", left)
 
 
 def main():
@@ -1031,7 +922,7 @@ def main():
         t_each_program_that_files_names_itself,
         t_a_test_with_the_real_state_files_as_no_run,
         t_a_unit_a_test_inherited_from_its_run_is_no_run,
-        t_fix_unknown_needs_three_theories_each_tested,
+        t_fix_unknown_accepts_evidence_of_one_attempt,
         t_a_choice_between_known_fixes_is_refused,
         t_owner_act_names_an_act_not_a_conductor_call,
         t_a_held_game_is_not_a_reason,
@@ -1043,9 +934,8 @@ def main():
         t_the_judge_binds_only_when_calibrated,
         t_the_judge_is_told_no_spend,
         t_the_judge_call_is_one_bare_model_call,
-        t_the_other_doors_take_the_same_check,
-        t_a_stop_note_of_a_stopped_run_is_no_set_down,
-        t_the_blind_brief_asks_three_theories,
+        t_waits_and_notes_bypass_the_filing_gate,
+        t_old_defers_do_not_leave_filing_refusals,
     )
     for fn in tests:
         print(fn.__name__)

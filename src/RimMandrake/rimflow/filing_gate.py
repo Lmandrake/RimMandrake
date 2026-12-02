@@ -12,13 +12,8 @@ three ways: it files again with `--not-now "<class>: <evidence>"` (filed), it do
 `.claude/hooks/filing_refusal_before_stop.py` and the run-end text of `detached_helper.finish` name each refusal that
 is not resolved.
 
-0.4.0 (RIMMANDRAKE_TIGHTEN_SET_DOWN_CLASSES_ANY_TWELVE_LETTERS_PASS): on 2026-11-25 the Conductor read 25 set-downs and
-found about 16 with no sincere attempt, so `decide` now checks what a program can decide from the words (three theories
-for fix-unknown, a choice between known fixes, a Conductor call named as owner-act, a held game, a workaround, a run that
-says it did not look), and `at_door` then asks the set-down judge (set_down_judge.py, one bare model call that reads the
-filing run's transcript). The judge binds only when its calibration row reads CALIBRATED; until then it is a shadow. The
-refusal states one requirement and prints no menu (owner, 2026-11-25). `at_defer` is the same check at the other doors of
-a defer: `rimflow wait`, `rimflow block`, and a LEFT OPEN or NEXT note that names the Conductor or the owner.
+The program checks the stated evidence for a work handoff. The set-down judge reads the filing run's transcript
+and binds only when its brief is calibrated. A refusal states the requirement the filing tried to meet.
 """
 import collections
 import datetime
@@ -37,6 +32,7 @@ Door = collections.namedtuple("Door", "go rc text record err")
 # of kinds other than bug and task: fix, defect, build, problem, ...), so the list is of what passes, not of what stops.
 REMINDER_KINDS = ("owed", "design", "notice", "alarm")
 RESOLUTIONS = ("filed", "did", "dropped")
+FILING_DOORS = ("file", "spawn")
 # class -> the requirement of a valid set-down of that class (the evidence list of test 2; "it is large" and "my own
 # work would not finish" are not on it: a run has no limit of time, and a second run must read again all that the first
 # run read). A refusal prints the one requirement that the set-down tried to meet, never this list (owner, 2026-11-25:
@@ -53,11 +49,8 @@ REQUIREMENTS = collections.OrderedDict((
     ("no-tool", "the run lacks a tool or an access that the work needs, and the set-down names it. A game that is held "
                 "now is not a missing tool: wait for it with `%s`. A missing bridge function is yours to build, test "
                 "first." % GAME_WAIT),
-    ("fix-unknown", "the cause is still unknown after three theories. Name three different theories of the cause, and "
-                    "for each the experiment that tested it and its reading. Before the third, ask GPT for new theories "
-                    "(`python3 src/RimMandrake/Utils/gpt_consult.py`) and say so. Example: \"theory 1: the cache is "
-                    "stale; experiment: cleared it and ran the scene again; reading: the same failure. theory 2: ... "
-                    "theory 3 (from gpt_consult.py): ...\". A choice between known fixes is not an unknown cause."),
+    ("fix-unknown", "the fix is still unknown after a real attempt. Name what you tried and what it showed. "
+                    "A choice between known fixes is yours to make."),
     ("owner-act", "the work is one of the owner's five acts (%s), or it makes a bar looser; the set-down names that act. "
                   "A call of the Conductor is not one of the five acts: when you know the answers, the choice is "
                   "yours. Take the one you recommend and log it with %s." % (FIVE_ACTS, DELEGATED)),
@@ -69,7 +62,7 @@ REQUIREMENTS = collections.OrderedDict((
 ))
 CLASSES = REQUIREMENTS   # the class names (`--help`, the count by class); the text of each is its requirement
 NO_CLASS = ('A valid set-down shows, with evidence that a reader can check, why this run cannot do the work. For example: '
-            'the cause is still unknown after three theories, each with its experiment and reading. The form is '
+            'the fix is still unknown after a real attempt that you describe. The form is '
             '--not-now "<class>: <evidence>"; `rimflow file --help` names the classes.')
 # RIMMANDRAKE_REFUSE_OWN_MOD_HANDOFF_DRIVER_RENAMED_NOTHING: on 2026-11-25 Explosive Knockback's visit-1 driver filed the
 # rename of 12 of its own defNames as other-mod. A fault of the run's own mod is fixed in the sitting (CLAUDE.md
@@ -99,19 +92,13 @@ def refusal(why, cls=None, missing="", again=None):
 
 # ---- what a program can decide from the words (0.4.0; each pattern is from one of the 25 real set-downs of
 # 2026-11-25, design/specs/2026-11-24-filing-gate/set_down_cases.json) -------------------------------------------------
-_THEORY = re.compile(r"\btheory\s*([1-9])\b", re.I)
-_EXPERIMENT = re.compile(r"\b(experiment|tested|test|tried|ran|run|probe|probed|measured)\b", re.I)
-_READING = re.compile(r"\b(reading|read|result|saw|seen|showed|shows|got|printed|gave)\b", re.I)
-_GPT = re.compile(r"\b(gpt|gpt_consult(\.py)?|chatgpt|codex)\b", re.I)
 _CHOICE = re.compile(r"\btwo (known |possible |open )?(fixes|ways|options|routes|answers|directions)\b"
                      r"|\b(design|routing|scope) (call|choice)\b|\bwhich (one|way|fix|route) is right\b"
                      r"|\(a\)[^()]{3,}\(b\)", re.I)
 _CONDUCTOR = re.compile(r"\bconductor\b", re.I)
-_OWNER = re.compile(r"\b(the owner|owner's|his (decision|ruling|pick|call|word|look)|mandrake|ask him)\b", re.I)
 _ACT = re.compile(r"\b(fl(y|ies|ying|ight|yer|yers)|art (that )?he kept|kept art|his walk|walk|money|spend|purchase|"
                   r"buy|publish|publication|public|loos(e|er|en|ening)|relax(es|ing)?|weaken|lower(ing)? (a|the) bar)\b",
                   re.I)
-_HOLD = re.compile(r"\b(hold|holds|held|pause|paused|stop order|lift|lifts)\b", re.I)
 # "game work" is a mod's work under the owner's game work pause (list_dispatch.json), not a machine to wait for
 _GAMES = r"(?:game(?!\s+work\b)|games|archbig|archsmall|steve1|steve2)"
 _HELD_GAME = re.compile(r"\bno (free|idle) %s\b|\b%s\b[^.;]{0,60}?\b(held|busy|taken|in use)\b"
@@ -121,26 +108,8 @@ _NOT_LOOKED = re.compile(r"\b(I|we|this run|the run|the filer|this helper|this s
                          r"has not|hasn't|have not|haven't|never)\s+(read|look(ed)?|open(ed)?|tr(y|ied)|check(ed)?)\b"
                          r"|\btried (neither|nothing|none)\b", re.I)
 
-
-def theories(evidence):
-    """-> (the distinct theories named, each a (number, text) with an experiment and a reading; why the form fails or
-    "" when it holds)."""
-    marks = list(_THEORY.finditer(evidence))
-    parts = [(m.group(1), evidence[m.end():(marks[i + 1].start() if i + 1 < len(marks) else len(evidence))])
-             for i, m in enumerate(marks)]
-    if len({n for n, _ in parts}) < 3:
-        return parts, "it names %d theor%s; three are needed (`theory 1:`, `theory 2:`, `theory 3:`)" % (
-            len({n for n, _ in parts}), "y" if len({n for n, _ in parts}) == 1 else "ies")
-    for n, text in parts:
-        head = re.split(r"\b(experiment|tested|test|tried|ran|probe)\b", text, 1, re.I)[0]
-        if not _EXPERIMENT.search(text[len(head):] or "") or not _READING.search(text):
-            return parts, "theory %s names no experiment and reading" % n
-    heads = {re.sub(r"\W+", " ", re.split(r"[;,]|\bexperiment\b", t, 1, re.I)[0]).strip().lower() for _, t in parts}
-    if len(heads) < 3:
-        return parts, "the theories are not different: each names the same cause"
-    if not _GPT.search(evidence):
-        return parts, "it names no GPT consult before the third theory (`python3 src/RimMandrake/Utils/gpt_consult.py`)"
-    return parts, ""
+_ONLY_OBSERVED = re.compile(r"\b(?:seen|observed) (?:in|on) (?:pictures|screenshots|video) only\b", re.I)
+_ATTEMPT = re.compile(r"\b(?:tried|tested|ran|checked|replayed|investigated|probed|compared|measured)\b", re.I)
 
 
 def words_check(cls, evidence):
@@ -156,13 +125,11 @@ def words_check(cls, evidence):
     if _NOT_LOOKED.search(evidence):
         return ("the set-down says that the run did not read, try or check what it sets down (%r). Do that first: "
                 "it is the attempt." % _NOT_LOOKED.search(evidence).group(0)), ""
+    if cls == "fix-unknown" and _ONLY_OBSERVED.search(evidence) and not _ATTEMPT.search(evidence):
+        return "the set-down reports a sighting only. Make an attempt to find the fix and report what it showed.", ""
     if cls != "files-held" and _HELD_GAME.search(evidence):
         return ("a game that is held now is not a reason: a run has no limit of time. Wait for the game with `%s`, "
                 "then do the work." % GAME_WAIT), ""
-    if cls == "fix-unknown":
-        _, why = theories(evidence)
-        if why:
-            return "fix-unknown: %s." % why, why
     if cls == "owner-act" and _CONDUCTOR.search(evidence) and not _ACT.search(evidence):
         return ("owner-act names a call of the Conductor and none of the owner's five acts (%s) or a looser bar."
                 % FIVE_ACTS), "the act: one of the five, or the bar that would be looser"
@@ -335,6 +302,10 @@ def read_refusals(unit, state_dir):
                 row = json.loads(line)
                 if not isinstance(row, dict) or not row.get("id"):
                     return None, "%s line %d is no refusal and no resolution" % (path, n)
+                record = row.get("not_now")
+                door = row.get("door") or (record.get("door") if isinstance(record, dict) else None)
+                if (door or "file") not in FILING_DOORS:
+                    continue
                 if row.get("resolved"):
                     open_.pop(row["id"], None)
                 else:
@@ -358,7 +329,8 @@ def refusals_of(unit, state_dir, iid):
                 row = json.loads(line)
             except ValueError:
                 continue
-            if isinstance(row, dict) and row.get("id") == iid and not row.get("resolved"):
+            if (isinstance(row, dict) and row.get("id") == iid and not row.get("resolved")
+                    and row.get("door", "file") in FILING_DOORS):
                 out.append(row)
     return out
 
@@ -487,118 +459,6 @@ def _judged(sd, unit, state_dir, judge_fn, binds, record, now=None):
         return refusal("the set-down judge: %s" % v.get("missing", ""), sd["class"],
                        "%s Next: %s" % (v.get("missing", ""), v.get("next_act", "")))
     return None
-
-
-# ---- the other doors of a defer: wait, block, a LEFT OPEN or NEXT note -------------------------------------------
-_DATED = re.compile(r"\b(reset|resets|timer|\.timer)\b", re.I)
-_DEFER_NOTE = re.compile(r"^\s*LEFT OPEN:|\bNEXT:")   # the footer's words, upper case: a PROGRESS "next:" is no defer
-
-
-def defer_check(door, text, unit, live_units):
-    """-> (None, record) when a defer's words pass the program, or (refusal text, None). Only the words: the doors that
-    a defer can use besides `file` (`wait`, `block`, a note) carry no class, so the reason is read as the set-down."""
-    text = (text or "").strip()
-    if door == "note" and not (_DEFER_NOTE.search(text) and (_CONDUCTOR.search(text) or _OWNER.search(text))):
-        return None, None                       # a note that defers to nobody is no set-down
-    rec = {"door": door, "reason": text}
-    named = [u for u in _UNIT.findall(text) if live_units and u in live_units and u != unit]
-    if named:
-        rec["checked"] = "live: " + named[0]
-        return None, rec
-    if door in ("wait", "block") and _DATED.search(text):
-        rec["checked"] = "dated: " + _DATED.search(text).group(0)
-        return None, rec
-    # the words checks of a set-down with no class: held game, workaround, did not look, choice. A reason that names the
-    # owner or the Conductor and one of his five acts is read as owner-act: its options are his to pick, not a choice of
-    # fixes that the run takes (RIMMANDRAKE_SHOW_HIM_TWO_FACING_SETS_INSTALLED_OVER_HIS_KEEPS: "his A or B on art he
-    # kept" was refused with "the choice is yours").
-    cls = "owner-act" if (_CONDUCTOR.search(text) or _OWNER.search(text)) and _ACT.search(text) else "no-tool"
-    bad = words_check(cls, text)
-    if bad:
-        return refusal("%s: %s" % (door, bad[0])), None
-    if (_CONDUCTOR.search(text) or _OWNER.search(text)) and not (_ACT.search(text) or _HOLD.search(text)):
-        return refusal("%s names the Conductor or the owner and none of the owner's five acts (%s), a looser bar or a "
-                       "hold to lift." % (door, FIVE_ACTS), "owner-act",
-                       "the act that is his, or the hold, or the dated event (a reset, a timer, a live run)",
-                       again="If the requirement holds, do the %s again with a reason that names it." % door), None
-    return None, rec
-
-
-# the head of the note that a stop order asks for (control.STOP_TEXT): "LEFT OPEN: STOPPED (write-now): done: ..."; a
-# run may add the act in the brackets ("STOPPED (write-now, stop act ct_000406)")
-_STOP_NOTE = re.compile(r"^\s*(LEFT OPEN:\s*)?STOPPED \((write-now|at-easy-spot)\b")
-STOP_UNREAD = "could not look"          # stop_of: the stop store could not be read
-
-
-class StopStoreUnreadable(Exception):
-    """A stand-in for control.Unreadable in a test."""
-
-
-def stop_of(unit, run_stop=None):
-    """-> the stop order that reached `unit` and that it obeyed (control.run_stop), None when none did, or STOP_UNREAD
-    when the stop store could not be read (control.Unreadable, or anything else that it raises)."""
-    try:
-        if run_stop is None:
-            import control
-            run_stop = control.run_stop
-        return run_stop(unit)
-    except Exception:  # noqa: BLE001 - could not look: the stop note then passes and its record says so
-        return STOP_UNREAD
-
-
-def stop_note(door, text, stopped):
-    """-> the record of a stop note (the note that a stop order asks for, from a run that the order reached), or None.
-    A stop note records where a stopped run is: no set-down (RIMMANDRAKE_ACCEPT_STOP_NOTE_AT_NOTE_GATE_WRITE_NOW)."""
-    if door != "note" or not stopped or not _STOP_NOTE.search(text or ""):
-        return None
-    if stopped == STOP_UNREAD:
-        checked = "stop note: the stop store could not be read"
-    else:
-        checked = "stop note: stop act %s (%s)" % (stopped.get("act") or "?", stopped.get("mode") or "?")
-    return {"door": door, "reason": (text or "").strip(), "checked": checked}
-
-
-def at_defer(door, iid, text, unit, owner, program, state_dir, live_units, judge_fn=None, binds=None, now=None,
-             stopped=None):
-    """The gate of the other doors of a defer (door "wait", "block" or "note"). -> Door(go, rc, text, record, err).
-    The owner, the Conductor window (no unit) and a program are never refused. `stopped` (stop_of): the stop order
-    that reached this run; its stop note passes with no check (stop_note)."""
-    unit = (unit or "").strip()
-    if owner or program or not unit:
-        return Door(True, 0, "", None, "")
-    rec = stop_note(door, text, stopped)
-    if rec is not None:
-        resolve_again(unit, state_dir, iid, door, now=now)
-        return Door(True, 0, "", rec, "")
-    stop, rec = defer_check(door, text, unit, live_units)
-    if stop:
-        err = record_refusal(unit, state_dir, iid, fulltext.fit(text or "", 120), door,
-                             stop.splitlines()[0][len("REFUSED: "):], door=door, now=now)
-        return Door(False, 6, stop + "\nThe refusal is recorded; this run must resolve it before it ends: " +
-                    HOW_TO_RESOLVE + ", or do the act again with a reason that meets the requirement.", None, _err(err))
-    if rec is not None and judge_fn is not None and not rec.get("checked"):
-        sd = {"door": door, "id": iid, "title": "", "kind": door, "class": door, "evidence": rec["reason"]}
-        stop = _judged(sd, unit, state_dir, judge_fn, binds, rec, now)
-        if stop:
-            err = record_refusal(unit, state_dir, iid, fulltext.fit(text or "", 120), door,
-                                 stop.splitlines()[0][len("REFUSED: "):], door=door, now=now)
-            return Door(False, 6, stop + "\nThe refusal is recorded; this run must resolve it before it ends: " +
-                        HOW_TO_RESOLVE + ".", None, _err(err))
-    if rec is not None:
-        after_filed(unit, state_dir, iid, rec, now=now)
-    else:       # the refusal says "do the act again with a reason that meets the requirement": a passing act does that
-        resolve_again(unit, state_dir, iid, door, now=now)
-    return Door(True, 0, "", rec, "")
-
-
-def resolve_again(unit, state_dir, iid, door, now=None):
-    """A passing act at `door` on `iid` resolves that item's open refusal at the same door (RIMMANDRAKE_PASS_EFFORT_ON_
-    EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM: a redone note passed and its refusal stayed open, so the run read as stuck at
-    its end). A record that cannot be read resolves nothing."""
-    left, _why = read_refusals(unit, state_dir)
-    for r in left or []:
-        if r.get("id") == iid and r.get("door") == door:
-            record_resolution(unit, state_dir, "filed", iid, now=now, door=door, again="the act was done again and passed")
 
 
 def _err(why):

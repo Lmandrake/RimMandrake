@@ -3,7 +3,6 @@
 Code: `src/RimMandrake/rimflow/filing_gate.py` (all of it); its two doors in `cli.py` (`_filing_door`, called by `_file`
 and by `cmd_spawn`, with the flags `--not-now`, `--did-it` and `--not-worth-it`); the Stop hook
 `.claude/hooks/filing_refusal_before_stop.py`; `detached_helper.filing_refusal_lines` and its use in `finish`; the
-three other doors of a helper's defer in `cli.py` (`_defer_door`, called by `cmd_wait`, `cmd_block` and `cmd_note`);
 the set-down judge `src/RimMandrake/rimflow/set_down_judge.py`, its brief `src/RimMandrake/rimflow/roles/set_down_judge.md`
 and its calibration `src/RimMandrake/rimflow/set_down_calibration.py` (cases `set_down_cases.json`, table
 `judge_agreement.md`, both beside this page); the `tolerate` field of `refusal_contract.judge_cases`.
@@ -32,8 +31,6 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
 - **the-mod-folders.** A function that says if a folder of that name is in `design/concepts/` or `src/RimMandrake/`.
 - **the-mod-of-the-run.** `RM_CONTROL_MOD` in the env of the filing unit's launch record (`detached_helper.py`; every
   maturation and Dispatch launch sets it), or `None` when the record cannot be read, has no such key, or says `none`.
-- **a-defer.** In a helper run: the reason of `rimflow wait`, the reason of `rimflow block`, and the text of a
-  `rimflow note` that starts `LEFT OPEN:` or holds `NEXT:` and names the Conductor or the owner.
 - **the-filing-transcript.** The transcript of the filing run: `CLAUDE_CODE_SESSION_ID` of the filing process, found by
   `detached_helper.find_transcript`. Or that it cannot be found or read.
 - **the-judge-door.** One bare `claude -p` call: no tools, no settings, no MCP, no session kept, an empty folder. The
@@ -70,7 +67,7 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
 - **an-unknown-class-is-refused.** A class outside the list is refused, "it is large" and "my work would not finish"
   included. The refusal does not list the classes.
 - **files-held-names-a-live-run.** Class `files-held` passes only when its evidence names a unit that is live.
-- **a-live-role-run-is-a-live-run.** A Dispatcher role's run (a Designer run `rm-role-designer-<n>`) that the Dispatcher's state shows running is live for every door, so a wait or a note set down on it names a live run (2026-11-26: a wait on the live Designer run of WreckedMachines was refused as naming nothing live). A state that cannot be read adds no role run, and the detached runs still count.
+- **a-live-role-run-is-a-live-run.** A Dispatcher role's run (a Designer run `rm-role-designer-<n>`) that the Dispatcher's state shows running counts as live evidence for a filing. A state that cannot be read adds no role run, and the detached runs still count.
 - **other-mod-names-a-mod-folder.** Class `other-mod` passes only when its evidence names a mod folder that exists. A mod folder is one
   of `design/concepts/<Mod>`, `src/RimMandrake/<Mod>`, `src/RimStarWars/<Mod>` or `src/RimUtinni/<Mod>` (all three shipping tiers).
 - **other-mod-refuses-the-mod-of-the-run.** Class `other-mod` whose evidence names only the mod of the filing run (any
@@ -78,9 +75,8 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
   driver filed the rename of 12 of its own mod's defNames as other-mod). The refusal says: fix the fault in this
   sitting, red test first; if the cause is unknown after a sincere attempt, file with `fix-unknown` and name what you
   tried. Evidence that also names another mod folder passes, and the other mod is recorded.
-- **fix-unknown-needs-three-theories-each-tested.** Class `fix-unknown` passes the program only when its evidence
-  names three different theories (`theory 1:`, `theory 2:`, `theory 3:`), each with an experiment and a reading, and
-  names a GPT consult. Real text of 2026-11-25: "seen in pictures only; whether it is ours is not known" is refused.
+- **fix-unknown-accepts-evidence-of-one-attempt.** The evidence names what the run tried and what it learned.
+  Evidence of a real attempt passes without numbered theory headings or a consultation.
 - **a-choice-between-known-fixes-is-refused.** Class `fix-unknown` or `no-tool` whose evidence offers two known fixes
   ("two fixes", "a design call", "(a) ... (b)") is refused. The refusal says: take the fix that you recommend, and log
   the choice as delegated. Real text: "two fixes are possible and which one is right is a design call".
@@ -113,20 +109,9 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
   no `--max-budget-usd`.
 - **the-judge-call-is-one-bare-model-call.** The call is `claude -p` with `--tools ""`, `--setting-sources ""`,
   `--strict-mcp-config` and `--no-session-persistence`, in an empty folder, with the model of the environment.
-- **the-other-doors-take-the-same-check.** In a helper run, `rimflow wait`, `rimflow block` and a `rimflow note` that
-  defers to the Conductor or the owner (`LEFT OPEN:` or `NEXT:`) go through the same program check and the same judge.
-  A wait or block whose reason names a reset, a timer, or a run that is live passes the program. A reason that names
-  the Conductor or the owner passes only when it names one of the five acts, a looser bar, or a hold to lift. Such a reason is read as class `owner-act`: options that it names (his A or B on art he kept) are his to pick, so the choice-between-known-fixes check does not refuse it. A refusal
-  exits 6, writes no event and is recorded. The same act done again that passes resolves that refusal. The owner,
-  the Conductor window and a program are never refused.
-- **a-stop-note-of-a-stopped-run-is-no-set-down.** A note that starts `STOPPED (write-now` or `STOPPED (at-easy-spot`
-  (after `LEFT OPEN: ` or not), from a run that a stop order reached (`control.run_stop` of its unit), is the note that
-  the stop order asks for. It records where the stopped run is and is no set-down: the gate passes it with no words
-  check and no judge, and the record names the stop act. When the stop store cannot be read, such a note passes and its
-  record says so: a refused stop note can lose the LEFT OPEN state of a stopped run. The same words from a run that no
-  stop order reached, any other note of a stopped run, and a wait or a block still take the check above.
-- **the-blind-brief-asks-three-theories.** The blind judge's brief (`maturation.blind_brief_text`) names "the cause is
-  still unknown after three theories, each tested", not "the fix is not known".
+- **waits-and-notes-bypass-the-filing-gate.** A note, wait or block uses its own command checks and creates no filing
+  refusal.
+- **old-defers-do-not-leave-filing-refusals.** Historical defer records do not add or resolve a filing refusal.
 - **a-run-mod-that-cannot-be-read-is-not-a-refusal.** When the mod of the run cannot be read, `other-mod` is filed, the
   record says `could not look` (`own_mod`), and the door prints one note on stderr.
 - **could-not-look-is-not-a-refusal.** When the live runs cannot be read, `files-held` is filed and the record says

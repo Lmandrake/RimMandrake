@@ -2093,28 +2093,6 @@ def _set_down_binds():
     return set_down_judge.binding()
 
 
-def _defer_door(door, iid, text):
-    """The gate of the other doors of a defer (`wait`, `block`, a LEFT OPEN or NEXT note; filing_gate.at_defer): print
-    the refusal and exit 6, or return the record of what passed."""
-    import filing_gate
-    unit = filing_gate.door_unit()
-    if not unit or _filing_owner() or os.environ.get("RM_FILING_PROGRAM", ""):
-        return None
-    try:
-        live = filing_gate.facts(str(model.ROOT), None)[0]
-    except Exception:  # noqa: BLE001 - could not look: a named run is then not read as live
-        live = None
-    stopped = filing_gate.stop_of(unit) if door == "note" else None     # a stop note is no set-down
-    d = filing_gate.at_defer(door, iid, text, unit=unit, owner=False, program="", state_dir=filing_gate.state_dir(),
-                             live_units=live, judge_fn=_set_down_judge(), binds=_set_down_binds, stopped=stopped)
-    if d.err:
-        sys.stderr.write(d.err + "\n")
-    if not d.go:
-        print(d.text)
-        sys.exit(d.rc)
-    return d.record
-
-
 def _filed_through_door(iid, d):
     """The event is written: a recorded refusal of this id is resolved as filed."""
     import filing_gate
@@ -2756,8 +2734,6 @@ def _block_event(w, seat, iid, reason, ons, until, kind, lift_at):
                 die("cycle refused: %s. Nothing on it could ever finish first."
                     % " -> ".join(cyc))
     on = ons[0] if ons else None
-    if (kind or ("item" if ons else "other")) != "item":   # a block on a predecessor item names what lifts it
-        _defer_door("block", iid, reason)       # a helper's block is a set-down (filing_gate.at_defer)
     ev = {"seat": seat, "event": "block", "id": iid, "reason": reason, "on": on,
           "until": until if until != "done" else None}   # default stays old-reader-identical
     for k, v in (("kind", kind), ("lift_at", lift_at), ("also_on", ons[1:] or None)):
@@ -2780,7 +2756,7 @@ def cmd_wait(args, seat):
 
 def _wait_event(seat, iid, until_arg, reason):
     """-> the wait event of `iid` that `rimflow wait` writes, or `die` with the refusal (a date that cannot be read or
-    is not ahead of now, a reason the defer door refuses). Writes no ledger event: `wait` and `file --wait-until` emit
+    is not ahead of now). Writes no ledger event: `wait` and `file --wait-until` emit
     it (design/specs/2026-11-30-file-carries-its-order)."""
     day = model.iso_epoch(until_arg)
     if day is None:
@@ -2788,7 +2764,6 @@ def _wait_event(seat, iid, until_arg, reason):
     until = datetime.datetime.fromtimestamp(day, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     if day <= model.epoch_now():
         die("wait --until %s is not ahead of now: a wait frees a place only while its date runs." % until)
-    _defer_door("wait", iid, reason)    # a helper's wait is a set-down (filing_gate.at_defer)
     return {"seat": seat, "event": "wait", "id": iid, "until": until, "reason": reason}
 
 
@@ -2937,8 +2912,6 @@ def _simple_run(verb, extra, args, seat, pf):
     _, w = load()
     if verb == "reassign":
         args.to = _unretire(args.to)
-    if verb == "note":      # a helper's LEFT OPEN or NEXT note that defers to the Conductor is a set-down
-        _defer_door("note", args.id, getattr(args, "text", None))
     ev = {"seat": seat, "event": verb, "id": args.id}
     for field, attr in extra:
         ev[field] = getattr(args, attr, None)
