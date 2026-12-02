@@ -4,6 +4,8 @@ refuses a reading from the wrong login, the source order (live > remote > vault-
 RimPulse > ESTIMATE > UNMEASURED), that a vault login whose token needs a refresh is never run, and the
 file contract readers consume. Fixture accounts and fake probes; no network, no claude, no credentials."""
 import atexit
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -52,9 +54,11 @@ check("parse: year rolls over at new year", au.parse_reset("resets Jan 2, 1am (U
 check("parse: a time-only reset is today or tomorrow",
       au.parse_reset("resets 3:30pm (America/Los_Angeles)", NOW) == "2026-10-26T15:30-07:00")
 check("parse: no weekly line is no reading", au.parse_usage("Current session: 5% used\n", NOW) is None)
-check("parse: unused session (no reset) still reads", (au.parse_usage(
+unused = au.parse_usage(
     "Current session: 0% used\nCurrent week (all models): 93% used · resets Oct 28, 4pm (America/Los_Angeles)", NOW)
-    or {}).get("session_resets_at") is None)
+check("parse: unused session (no reset) still reads",
+      unused is not None and unused["session_pct_used"] == 0.0 and unused["session_resets_at"] is None
+      and unused["week_pct_used"] == 93.0, unused)
 
 # ---- identity check
 ok_auth = json.dumps({"loggedIn": True, "email": "A@x.test"})
@@ -206,7 +210,12 @@ st = au.read_now(NOW + 4 * 3600)
 d = st["accounts"]["one"]
 check("reader: a passed session reset reads unknown, not the old percent",
       d["session_pct_left"] is None and d["hours_to_session_reset"] is None, d)
-check("reader: --json CLI round-trips", au.main(["now", "--json"]) == 0)
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    rc_json = au.main(["now", "--json"])
+parsed_json = json.loads(buf.getvalue()) if rc_json == 0 else None
+check("reader: --json CLI round-trips", rc_json == 0 and isinstance(parsed_json, dict)
+      and parsed_json.get("accounts", {}).get("one", {}).get("week_pct_used") == 59.0, parsed_json)
 
 # ---- warm that renews: the dormant login is then read
 au.probe_local = fake_local
