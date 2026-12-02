@@ -12,10 +12,10 @@ Pins, offline:
   5. the generated registry and fluid-look patch match the table byte-for-byte (edit the table, never the XML).
 """
 import importlib.util
-import os
 import re
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -38,8 +38,12 @@ cs = (MOD / "Source" / "RM_LiquidSurface.cs").read_text(encoding="utf-8")
 body = cs[cs.index("public class RM_LiquidSurfaceLook"):cs.index("public class RM_LiquidSurface :")]
 names = set()
 for decl in re.findall(r"public\s+(?:float|bool|string|Color)\s+([^;]+);", body):
-    for part in decl.split(","):
+    # Strip parenthesized initializers (e.g. new Color(0.84f, 0.91f, 0.96f)) before splitting multi-declarators on ','
+    cleaned = re.sub(r"\([^)]*\)", "", decl)
+    for part in cleaned.split(","):
         names.add(part.split("=")[0].strip())
+bad_names = sorted(n for n in names if not re.fullmatch(r"[A-Za-z_]\w*", n))
+check(not bad_names, "parsed C# field names are clean identifiers (bad: %s)" % bad_names)
 all_looks = dict(G.SURFACE_LOOKS)
 all_looks.update(G.FLUID_SURFACE_LOOKS)
 unknown = sorted({f for look in all_looks.values() for f in look} - names)
@@ -57,7 +61,11 @@ bad_vanilla = sorted(k for k in G.VANILLA_LOOK_ROWS
 check(not bad_vanilla, "a vanilla-look row has no look and no canal fluid (bad: %s)" % bad_vanilla)
 canal = set()
 for p in (MOD / "Defs" / "Canals" / "FluidDefs").glob("*.xml"):
-    canal |= set(re.findall(r"<defName>(RM_Fluid_\w+)</defName>", p.read_text(encoding="utf-8")))
+    for el in ET.parse(p).getroot():
+        if el.tag == "RimMandrake.FlowWorks.FluidDef":
+            dn = (el.findtext("defName") or "").strip()
+            if dn:
+                canal.add(dn)
 by_row = {r.get("canalFluid"): k for k, r in G.LIQUID_DEF_ROWS.items() if r.get("canalFluid")}
 uncovered = sorted(f for f in canal if f not in G.FLUID_SURFACE_LOOKS and by_row.get(f) not in G.SURFACE_LOOKS)
 check(len(canal) >= 8, "sanity: found the canal fluids (%d)" % len(canal))
