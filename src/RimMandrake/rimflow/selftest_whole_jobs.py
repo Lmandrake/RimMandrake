@@ -3,7 +3,9 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 from unittest.mock import patch
 
@@ -61,6 +63,18 @@ def t_whole_send_uses_measured_room_and_ticket_order():
         assert host == WR.STEVE and packet["direct"] and packet["effect"] == item["effect"]
 
     import whole_jobs as WJ
+    import control
+
+    with tempfile.TemporaryDirectory() as directory, patch.object(control, "launch_unit") as launch, \
+            patch.dict(os.environ, PATH=os.defpath):
+        Path(directory, "job.json").write_text(json.dumps(packet))
+        launch.return_value = subprocess.CompletedProcess([], 0, "", "")
+        assert CL.launch_work(ITEM, directory)[0] == 0
+        args, spec = launch.call_args.args
+        assert spec["unit"] == WJ.unit_of(packet)
+        path = next((arg.removeprefix("--setenv=PATH=") for arg in args if arg.startswith("--setenv=PATH=")), "")
+        assert str(Path.home() / ".local/bin") in path.split(os.pathsep), "the systemd service cannot find Codex"
+
     with tempfile.TemporaryDirectory() as directory, patch.object(WJ, "request") as request:
         brief = Path(directory, "brief.md")
         brief.write_text("Whole brief.\n")

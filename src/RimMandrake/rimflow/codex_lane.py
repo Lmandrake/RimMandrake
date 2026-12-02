@@ -531,12 +531,14 @@ def launch_work(iid, job, unit=None):
         from whole_jobs import unit_of
         unit = unit_of(request)
     unit = unit or "rm-codex-lane-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", iid.lower())[:40].strip("-"), int(time.time()))
-    args = ["--user", "--quiet", "--collect", "--working-directory", REPO, "--",
-            sys.executable, os.path.abspath(__file__), "work", "--job", job]
+    args = ["--user", "--quiet", "--collect", "--working-directory", REPO]
     model = request.get("model") if request.get("provider") == "gemini" else "codex"
     spec = {"family": FAMILY, "unit": unit, "item": iid, "model": model}
     if request.get("direct"):
+        path = os.pathsep.join((os.path.expanduser("~/.local/bin"), os.environ.get("PATH", os.defpath)))
+        args.append("--setenv=PATH=" + path)
         spec["mod"] = request.get("mod")
+    args += ["--", sys.executable, os.path.abspath(__file__), "work", "--job", job]
     r = C.launch_unit(args, spec,
                       capture_output=True, text=True, timeout=GIT_TIMEOUT_S, stdin=subprocess.DEVNULL)
     if getattr(r, "refused", False):
