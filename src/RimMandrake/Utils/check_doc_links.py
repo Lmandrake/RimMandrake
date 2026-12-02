@@ -125,6 +125,8 @@ def links_from(path):
             target = m.group(1) or m.group(2)
             if not target or not target.endswith(".md"):
                 continue
+            if target.startswith(("http://", "https://", "mailto:")):
+                continue
             # 🔑 THE EXEMPTION IS ROW-SCOPED HERE, AND CELL-SCOPED IN check_canon.py.
             # That looks inconsistent and is not. A NUMBER is a claim all by itself, so
             # a `~~` in a neighbouring cell says nothing about it — scoping to the line
@@ -176,7 +178,7 @@ def main():
         for lineno, target, line in links_from(src):
             dst = resolve(src, target)
             if dst not in st:
-                if dst.startswith(DESIGN):
+                if dst.startswith(DESIGN + os.sep):
                     missing_target.append((src, lineno, target))
                 continue
             if st[dst][0] == "dead":
