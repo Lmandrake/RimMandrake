@@ -1742,3 +1742,9 @@ Outcome: CLEAN
   - `outside-review/dirty-scan-utils-batch4` @ `53d0acdbf4` (`ecosystem_pyramid_check.py`, `refresh.py`, `settings_audit.py`)
 - records: newly marked CLEAN files in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl` across those 6 completed DIRTY scan batches
 - machine: MT-515497 (Work Desktop, Slots 1-6)
+
+
+## RIMMANDRAKE_CALIBRATE_BLIND_ROUND_AND_LIVE_GAME_JUDGE_BRIEFS   2026-12-02 12:37 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
