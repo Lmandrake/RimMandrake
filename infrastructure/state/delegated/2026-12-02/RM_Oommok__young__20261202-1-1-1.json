@@ -1,0 +1,96 @@
+{
+  "subject": "RM_Oommok__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "ff7347f65d489d9dd6d65c44ac4081dbea6bfd6a910be83a8a8491f0402cf59c",
+    "east.png": "28db48e672299ba16061a418c5db909550a64e3b4553e9f0f4fea5328e22a8bc",
+    "north.png": "6fd24ec45e1b8f80085472b50d7475e9c6d924e5b522749fbf6e96620f5c0ec8",
+    "scale.png": "97872769851d1c22c6071a199db7a70c14ba23ffc4513445a1643ba14f6d4601",
+    "siblings.png": "ab79c47f8e250b3db134c4656dce16913355bc4890ad82278b6d1af962ae4085",
+    "facings.png": "09e26e82e5e5c3ef8c902f5f7eeef4e284d401ec3fe6920e9665f46aa5176042"
+  },
+  "source_sha256": {
+    "south": "ff7347f65d489d9dd6d65c44ac4081dbea6bfd6a910be83a8a8491f0402cf59c",
+    "east": "cfe3b883a03e5e39e7e42ecdd204dd3010611754b550099c54621aed693f21d3",
+    "north": "6fd24ec45e1b8f80085472b50d7475e9c6d924e5b522749fbf6e96620f5c0ec8",
+    "scale": "bd2a2b39327bc830637ca2d74aa1abb8793f0bbfeed7d2e68e49d52e21f8c6e0",
+    "siblings_south": "5e6976fd4c1eb36dd222826bd9b8fc781ef32f219a59c2df21a1bc97239c37f2",
+    "siblings_east": "827359f7258db2a77e60bde1143fc98e9598e8cb19e2e09e2fdc1320112fe824",
+    "siblings_north": "03b796ba9bd97f9ccbfa771c9d47e2ee2f780e45c6d102ed803b859372954a08"
+  },
+  "independent_judge": {
+    "subject": "RM_Oommok__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Eyes sit in shade under the reflective shell brow.",
+      "east": "The fused bright dome overhangs a low face and thick legs.",
+      "north": "The rear shell rim covers the rump above two broad hind feet.",
+      "sibling_canon": "The bright mineral armor and massive folded legs carry over, with a shorter brow plate on the juvenile. No matching canon entry.",
+      "play_zoom": "The reflective dome and thick legs read separately, and the human comparison supports the giant scale."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}
