@@ -70,7 +70,7 @@ names. A **mod run** is a live detached run of a mod's own work (a build, a blin
   RESULT line reads GREEN, and its tally reads PASS n/n for the n tests. An UNMEASURED test, a lagging clone, another
   exit code or a hang reads unmeasured. RESULT: RED with exit 1 reads red.
 - **a-red-in-a-mod-the-game-work-pause-holds-starts-no-fixer.** While the owner's game work pause is on
-  (`list_dispatch.json` `game_work_pause`), a red whose tests are in a mod outside its advancing list reads `game_paused`
+  (control store `ticket_lane.game_work_pause.*`), a red whose tests are in a mod outside its advancing list reads `game_paused`
   and gets no rerun and no fixer: the fix is that mod's game work. A red of pipeline machinery and a red of an advancing
   mod go on. A pause that cannot be read holds a mod's red and says so. Read through the ticket lane's reader and rule
   (`list_dispatch._game_pause_setting`, `game_work`). Found by the work starters census

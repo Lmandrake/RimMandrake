@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 TMP = tempfile.mkdtemp(prefix="selftest_red_dispatch_")
 os.environ["RM_RED_DISPATCH_DIR"] = TMP
+os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "maturation_dispatch")
 sys.path.insert(0, HERE)
 import red_dispatch as RD  # noqa: E402
 
@@ -308,6 +309,11 @@ rd = RD.tick(CFG, apply=True, fx=dict(fx(), held=lambda: True), now=NOW)
 check("held (no mod has a passed version): an --apply pass launches no fixer and says held",
       not CALLS["launch"] and "held" in [v["decision"] for v in rd["items"].values()]
       and "launch" not in [v["decision"] for v in rd["items"].values()], rd["items"])
+
+# boundary.md names the live control store setting ticket_lane.game_work_pause (not the removed list_dispatch.json key)
+_bpage = (Path(REPO) / "design/specs/2026-11-28-red-dispatch-rerun-and-live-build/boundary.md").read_text(encoding="utf-8")
+check("boundary.md names control store ticket_lane.game_work_pause, not list_dispatch.json",
+      "ticket_lane.game_work_pause" in _bpage and "list_dispatch.json` `game_work_pause" not in _bpage)
 
 print("RESULT: %s (%d fail)" % ("GREEN" if not FAILS else "RED", len(FAILS)))
 sys.exit(1 if FAILS else 0)
