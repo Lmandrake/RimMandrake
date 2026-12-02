@@ -384,7 +384,7 @@ def check_orphans(rows, live, cuts):
                 issues.append(Issue(FAIL, "orphan", dn,
                                      "merge_target '%s' is itself fate='%s' - not a valid "
                                      "survivor to re-point unlocks onto" % (mt, by_name[mt]["fate"])))
-            elif mt not in by_name and (mt not in live or cuts.cut_name(mt)):
+            elif mt not in by_name and (mt not in live or cuts.cut("ResearchProjectDef", mt)):
                 issues.append(Issue(FAIL, "orphan", dn,
                                      "merge_target '%s' is absent from the manifest and not "
                                      "a live, uncut def either" % mt))
@@ -413,7 +413,7 @@ def check_prereqs(rows, live, cuts):
                                              "'%s') - repoint onto the survivor"
                                              % (col, p, by_name[p]["merge_target"] or "?")))
                 elif p in live:
-                    if cuts.cut_name(p):
+                    if cuts.cut("ResearchProjectDef", p):
                         issues.append(Issue(FAIL, "prereq", r["defName"],
                                              "%s '%s' has no manifest row AND is on the "
                                              "Cherry Picker cut list" % (col, p)))
@@ -687,7 +687,7 @@ def inventory_orphans(live, cuts):
     tree' until a manifest says otherwise)."""
     issues = []
     for dn, fields in live.items():
-        if cuts.cut_name(dn):
+        if cuts.cut("ResearchProjectDef", dn):
             issues.append(Issue(INFO, "orphan", dn,
                                  "the PROJECT ITSELF is on the Cherry Picker cut list "
                                  "(still present in the dump - dump is pre-cut)"))
