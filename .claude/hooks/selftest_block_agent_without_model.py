@@ -12,8 +12,8 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location(
-    "hook", os.path.join(HERE, "block_agent_without_model.py"))
+HOOK = os.environ.get("HOOK") or os.path.join(HERE, "block_agent_without_model.py")
+spec = importlib.util.spec_from_file_location("hook", HOOK)
 hook = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(hook)
 
@@ -23,6 +23,7 @@ CASES = [
     ("no subagent_type at all", {"prompt": "go"}, True),
     ("Explore, no model", {"subagent_type": "Explore"}, True),
     ("Plan, no model", {"subagent_type": "Plan"}, True),
+    ("claude, no model", {"subagent_type": "claude"}, True),
     ("empty-string model", {"subagent_type": "general-purpose", "model": ""}, True),
     ("whitespace model", {"subagent_type": "general-purpose", "model": "  "}, True),
     ("sonnet given, general-purpose", {"subagent_type": "general-purpose", "model": "sonnet"}, False),
@@ -56,31 +57,59 @@ for name, ti, expect in BAN_CASES:
     if hook.banned(ti) != expect:
         fails.append("ban %s: expected %s" % (name, expect))
 
-with tempfile.TemporaryDirectory() as root:
-    agents = os.path.join(root, ".claude", "agents")
-    os.makedirs(agents)
-    with open(os.path.join(agents, "pinned.md"), "w") as out:
-        out.write("---\nname: pinned\nmodel: haiku\n---\n")
-    with open(os.path.join(agents, "fine.md"), "w") as out:
-        out.write("---\nname: fine\nmodel: sonnet\n---\nmodel: haiku in the body\n")
-    os.environ["CLAUDE_PROJECT_DIR"] = root
-    if not hook.banned({"subagent_type": "pinned"}):
-        fails.append("definition pin not refused")
-    if hook.banned({"subagent_type": "pinned", "model": "sonnet"}):
-        fails.append("explicit sonnet over a pin refused")
-    if hook.banned({"subagent_type": "fine"}):
-        fails.append("body text read as a pin")
+old_project_dir = os.environ.get("CLAUDE_PROJECT_DIR")
+try:
+    with tempfile.TemporaryDirectory() as root:
+        agents = os.path.join(root, ".claude", "agents")
+        os.makedirs(agents)
+        with open(os.path.join(agents, "pinned.md"), "w") as out:
+            out.write("---\nname: pinned\nmodel: haiku\n---\n")
+        with open(os.path.join(agents, "fine.md"), "w") as out:
+            out.write("---\nname: fine\nmodel: sonnet\n---\nmodel: haiku in the body\n")
+        os.environ["CLAUDE_PROJECT_DIR"] = root
+        if not hook.banned({"subagent_type": "pinned"}):
+            fails.append("definition pin not refused")
+        if hook.banned({"subagent_type": "pinned", "model": "sonnet"}):
+            fails.append("explicit sonnet over a pin refused")
+        if hook.banned({"subagent_type": "fine"}):
+            fails.append("body text read as a pin")
+finally:
+    if old_project_dir is None:
+        os.environ.pop("CLAUDE_PROJECT_DIR", None)
+    else:
+        os.environ["CLAUDE_PROJECT_DIR"] = old_project_dir
 
-# The whole contract: a real deny on stdout, with the ban's reason.
-run = subprocess.run([sys.executable, os.path.join(HERE, "block_agent_without_model.py")],
-                     input=json.dumps({"tool_input": {"model": "haiku"}}),
-                     capture_output=True, text=True)
-out = json.loads(run.stdout)["hookSpecificOutput"]
-if out["permissionDecision"] != "deny" or "banned" not in out["permissionDecisionReason"]:
+
+def run_hook(raw):
+    return subprocess.run([sys.executable, HOOK], input=raw, capture_output=True, text=True)
+
+
+# The whole contract over stdin: ban deny, missing-model deny, valid allow, garbage fail-open.
+run = run_hook(json.dumps({"tool_input": {"model": "haiku"}}))
+try:
+    out = json.loads(run.stdout)["hookSpecificOutput"]
+    if run.returncode != 0 or out["permissionDecision"] != "deny" or "banned" not in out["permissionDecisionReason"]:
+        fails.append("stdin ban: wrong deny")
+except Exception:
     fails.append("stdin ban: no deny")
 
-# fail-open on garbage stdin is exercised by main() returning 0, not needs_model
-total = len(CASES) + len(BAN_CASES) + 4
+run = run_hook(json.dumps({"tool_input": {"subagent_type": "general-purpose"}}))
+try:
+    out = json.loads(run.stdout)["hookSpecificOutput"]
+    if run.returncode != 0 or out["permissionDecision"] != "deny" or "no `model`" not in out["permissionDecisionReason"]:
+        fails.append("stdin needs_model: wrong deny")
+except Exception:
+    fails.append("stdin needs_model: no deny")
+
+run = run_hook(json.dumps({"tool_input": {"subagent_type": "Explore", "model": "sonnet"}}))
+if run.returncode != 0 or run.stdout.strip() != "":
+    fails.append("stdin allowed spawn: rc=%d out=%r" % (run.returncode, run.stdout[:120]))
+
+run = run_hook("{not json")
+if run.returncode != 0 or run.stdout.strip() != "":
+    fails.append("stdin garbage fail-open: rc=%d out=%r" % (run.returncode, run.stdout[:120]))
+
+total = len(CASES) + len(BAN_CASES) + 7
 print("%d/%d" % (total - len(fails), total))
 for f in fails:
     print("  FAIL " + f)
