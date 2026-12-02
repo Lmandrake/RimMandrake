@@ -71,6 +71,12 @@ check("can-fail no drowning: it swims FAIL",
       J.no_drowning_verdict([calm[0], dict(calm[1], swim={"class": "Swimmer", "exhaustion": "0.1"})], 6000)[0] == "FAIL")
 check("no drowning: stopped early UNMEASURED", J.no_drowning_verdict([calm[0], dict(calm[1], tick=2000)], 6000)[0] == "UNMEASURED")
 check("no drowning: no reads UNMEASURED", J.no_drowning_verdict([], 6000)[0] == "UNMEASURED")
+check("no drowning: unreadable swim ({}) is UNMEASURED, never PASS",
+      J.no_drowning_verdict([calm[0], dict(calm[1], swim={})], 6000)[0] == "UNMEASURED")
+check("no drowning: unreadable severity (None) is UNMEASURED, never PASS",
+      J.no_drowning_verdict([calm[0], dict(calm[1], severity=None)], 6000)[0] == "UNMEASURED")
+check("no drowning: measured drowning still FAIL even if another read is unreadable",
+      J.no_drowning_verdict([dict(calm[0], swim={}), dict(calm[1], severity=0.04)], 6000)[0] == "FAIL")
 
 # exit semantics the live round reads (0 PASS, 1 FAIL, else UNMEASURED): a harness fault is never a mod FAIL
 def rws(*st):

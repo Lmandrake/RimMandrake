@@ -94,20 +94,23 @@ def under_head_verdict(drown):
 
 
 def no_drowning_verdict(trace, max_ticks):
-    """trace: [{tick, severity, drown{}, swim{}}] in order, severity = RM_PitDrowning on the Jawa (0 when absent).
-    PASS: the reads cover max_ticks, RM_PitDrowning never appears, and no read has the Jawa swimming (class != None)."""
+    """trace: [{tick, severity, drown{}, swim{}}] in order, severity = RM_PitDrowning on the Jawa (0 when absent, None when unread).
+    PASS: the reads cover max_ticks, every read answered (severity + swim class), RM_PitDrowning never appears, and no read has the Jawa swimming (class != None)."""
     if not trace:
         return "UNMEASURED", {"why": "no reads"}
     swam = next((i for i, r in enumerate(trace) if (r.get("swim") or {}).get("class") not in (None, "None")), None)
     fired = next((i for i, r in enumerate(trace) if (r.get("severity") or 0) > 0), None)
+    unread = [r.get("tick") for r in trace if r.get("severity") is None or not (r.get("swim") or {}).get("class")]
     det = {"reads": len(trace), "firstSwimRead": swam, "firstDrowningRead": fired,
-           "lastTick": trace[-1].get("tick"), "lastSeverity": trace[-1].get("severity")}
+           "unreadTicks": unread[:6], "lastTick": trace[-1].get("tick"), "lastSeverity": trace[-1].get("severity")}
     if fired is not None:
         r = trace[fired]
         return "FAIL", dict(det, why="RM_PitDrowning appeared on the Jawa in 0.5 m shallows", tickAtFire=r.get("tick"),
                             drownAtFire=r.get("drown"), swimAtFire=r.get("swim"))
     if swam is not None:
         return "FAIL", dict(det, why="RM_Swim read the Jawa swimming in 0.5 m shallows", swimAt=trace[swam].get("swim"))
+    if unread:
+        return "UNMEASURED", dict(det, why="unreadable swim or severity at %d read(s) (first tick %s)" % (len(unread), unread[0]))
     if (trace[-1].get("tick") or 0) < max_ticks:
         return "UNMEASURED", dict(det, why="the reads stopped before --max-ticks (%d)" % max_ticks)
     return "PASS", det
@@ -154,12 +157,16 @@ def main():
         return None
 
     def severity(pid):
-        for h in (B.call("jawa/pawn_get", pawn=pid).get("pawns") or [{}])[0].get("hediffs") or []:
+        r = B.call("jawa/pawn_get", pawn=pid) or {}
+        pawns = r.get("pawns") or []
+        if r.get("success") is False or not pawns:
+            return None
+        for h in pawns[0].get("hediffs") or []:
             if h.get("def") == "RM_PitDrowning":
                 try:
                     return float(h.get("severity") or 0)
                 except (TypeError, ValueError):
-                    return 0.0
+                    return None
         return 0.0
 
     if a.fresh_map:
@@ -200,7 +207,7 @@ def main():
 
     trace = [{"tick": 0, "severity": severity(pid), "drown": drown, "swim": swim}]
     played, stop = 0, None
-    while played < a.max_ticks and trace[-1]["severity"] <= 0:
+    while played < a.max_ticks and (trace[-1]["severity"] or 0) <= 0:
         try:
             B.ticks(CHUNK)
         except Exception as e:        # noqa: BLE001  the governor stops on a downed colonist: a down here is the fault this proof refuses
