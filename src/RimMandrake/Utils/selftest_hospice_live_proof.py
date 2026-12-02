@@ -58,13 +58,20 @@ def run(clause, get_def, hook):
     rb = types.ModuleType("rimbridge_client")
     rb.resolve_endpoint = lambda *a, **k: ("127.0.0.1", 1, "t")
     rb.RimBridge = lambda **k: fake
+    prev = sys.modules.get("rimbridge_client")
     sys.modules["rimbridge_client"] = rb
-    spec = importlib.util.spec_from_file_location("hospice_live_proof_under_test", DRIVER)
-    mod = importlib.util.module_from_spec(spec)
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        spec.loader.exec_module(mod)
-        code = mod.main(["hospice_live_proof.py", clause])
+    try:
+        spec = importlib.util.spec_from_file_location("hospice_live_proof_under_test", DRIVER)
+        mod = importlib.util.module_from_spec(spec)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            spec.loader.exec_module(mod)
+            code = mod.main(["hospice_live_proof.py", clause])
+    finally:
+        if prev is None:
+            sys.modules.pop("rimbridge_client", None)
+        else:
+            sys.modules["rimbridge_client"] = prev
     text = out.getvalue()
     hooks = [p.get("method") for t, p in fake.calls if t == "jawa/static_call"]
     defs = [p.get("defName") for t, p in fake.calls if t == "jawa/get_def"]
@@ -99,7 +106,10 @@ for name, gd in (("refused", {"success": False, "message": "no def"}),
                  ("not a dict", None),
                  ("no extra", {"success": True, "defName": "RM_HospiceCradle"}),
                  ("extra without thingClass", {"success": True, "extra": {"modExtensions": None}}),
-                 ("modExtensions not a list", {"success": True, "extra": {"thingClass": "X", "modExtensions": "RM_HospiceWakeExtension"}})):
+                 ("extra without modExtensions key", {"success": True, "extra": {"thingClass": "Building_HospiceCradle"}}),
+                 ("modExtensions not a list", {"success": True, "extra": {"thingClass": "X", "modExtensions": "RM_HospiceWakeExtension"}}),
+                 ("modExtensions empty string", {"success": True, "extra": {"thingClass": "X", "modExtensions": ""}}),
+                 ("modExtensions empty dict", {"success": True, "extra": {"thingClass": "X", "modExtensions": {}}})):
     code, text, hooks, _ = run("A2", gd, SERVITOR_PASS)
     check(code == 2, "def %s: exit %r, want 2 (%s)" % (name, code, last(text)))
     check(not hooks, "def %s: the hook ran on an unread load (%s)" % (name, hooks))
