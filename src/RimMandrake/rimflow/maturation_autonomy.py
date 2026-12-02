@@ -1860,7 +1860,9 @@ def _autoexit(row, ver, to, why, arrival=None):
 def program_exit_and_land(root, mod, stage, to, why, land=None):
     """Record a read of the locked design or preflight and land the next stage."""
     confirmed = {"program_exit": True}
-    rec = M.load(root, mod) or {}
+    rec = M.load(root, mod)
+    if rec is None:
+        raise MovedMeanwhile("the program exit could not read %s's stage record" % mod)
     version, _ = M.read_json(root, mod, "version/VERSION.json")
     old = rec.get("version")
     version_change = to == "preflight" and isinstance(version, dict) and old != version.get("version")
@@ -1929,7 +1931,9 @@ def card_and_land(root, mod, card, to, why, now=None, land=None, advance=None, s
     reading = {"met": True, "why": why}
     brief = None
     if card == "pre_human" and to == "his_walk":
-        rec = M.load(root, mod) or {}
+        rec = M.load(root, mod)
+        if rec is None:
+            raise MovedMeanwhile("the walk brief could not read %s's stage record" % mod)
         brief = M.walk_brief_rel(rec)
     created = False
 

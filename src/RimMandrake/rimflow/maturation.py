@@ -6348,11 +6348,20 @@ def evidence_writers(root, mod, rec):
 def render_walk_brief(root, mod, *, spec=None, save=None):
     """Render the walk from stored records. It does not stage or interrogate the game."""
     import walk_stage as WS
-    rec = load(root, mod) or {}
-    v, _ = read_json(root, mod, "version/VERSION.json")
-    v = v or {}
-    tt, _ = read_json(root, mod, "version/test_table.json")
-    tt = tt or {}
+    unread = []
+    rec = load(root, mod)
+    if rec is None:
+        unread.append("- The stage record `%s` could not be read." % RECORD)
+        rec = {}
+    v, verr = read_json(root, mod, "version/VERSION.json")
+    if not isinstance(v, dict):
+        unread.append("- `version/VERSION.json` could not be read (%s)." % (verr or "not an object"))
+        v = {}
+    tt, terr = read_json(root, mod, "version/test_table.json")
+    table_read = isinstance(tt, dict)
+    if not table_read:
+        unread.append("- `version/test_table.json` could not be read (%s)." % (terr or "not an object"))
+        tt = {}
     version = rec.get("version") or v.get("version") or UNM
     n = max(1, len(ingame_openings(rec)))
     head = ["# %s %s walk brief" % (mod, version), "", "written_by: program", ""]
@@ -6382,15 +6391,16 @@ def render_walk_brief(root, mod, *, spec=None, save=None):
     gaps = ["- Bar `%s` is open; its raid scene is paused: %s." % (b, ", ".join(scenes))
             for b, scenes in sorted(RP.open_bars(RP.read_scenes(root, mod, n, tt)).items())]
     gaps += ["- Bar `%s` moved to the next version." % b for b in moved_to_next(root, mod, "bars")]
-    gaps += ["- %s" % w for w in wr["why"]]
+    gaps += unread + ["- %s" % w for w in wr["why"]]
     if pins["why"]:
         gaps.append("- Pins could not be read (%s)." % pins["why"])
-    try:
-        left, _ = ingame_to_run(root, mod, n + (1 if n in visit_numbers(root, mod) else 0), tt)
-        gaps.append("- Checks without a current passing row: %s." % (
-            ", ".join("`%s`" % k for k in left) if left else "none recorded"))
-    except (OSError, ValueError, subprocess.SubprocessError) as e:
-        gaps.append("- The program could not read which in-game checks still need a row (%s)." % e)
+    if table_read:
+        try:
+            left, _ = ingame_to_run(root, mod, n + (1 if n in visit_numbers(root, mod) else 0), tt)
+            gaps.append("- Checks without a current passing row: %s." % (
+                ", ".join("`%s`" % k for k in left) if left else "none recorded"))
+        except (OSError, ValueError, subprocess.SubprocessError) as e:
+            gaps.append("- The program could not read which in-game checks still need a row (%s)." % e)
     passed, _ = read_json(root, mod, "%s/%s.json" % (PASS_RECORD_DIR, version))
     if passed and isinstance(passed.get("unchecked"), dict):
         gap = passed["unchecked"]

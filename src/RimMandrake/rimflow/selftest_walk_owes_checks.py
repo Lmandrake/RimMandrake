@@ -566,6 +566,16 @@ def t_recorded_walk_brief():
                                              "fixture_bar", "sc_a", "written_by: program"))), (landed, txt[:250])
 
 
+def t_recorded_walk_brief_reports_unreadable_records():
+    tr = Tree(stage="pre_human")
+    tr.put(tr.c("version/walk_stage.json"), json.dumps({
+        "save": "Fixture", "stations": [{"name": "s1", "rect": [0, 0, 3, 4]}]}))
+    for p in (M.RECORD, "version/VERSION.json", "version/test_table.json"):
+        os.remove(os.path.join(tr.d, p))
+    txt = M.render_walk_brief(tr.root, MOD)
+    return all(p in txt for p in (M.RECORD, "VERSION.json", "test_table.json")), txt
+
+
 def t_program_exit_readings():
     tr = Tree(stage="designer")
     tr.put(tr.c("version/VERSION.json"), json.dumps({"version": VER, "state": "locked", "locked_by": "owner"}))
@@ -645,7 +655,8 @@ def main():
              t_nothing_owed_changes_nothing, t_an_unlanded_visit_move_puts_files_back,
              t_a_visit_planned_on_a_stage_the_record_left_moves_nothing, t_his_walk_keeps_findings,
              t_builder_rows_complete_ingame, t_builder_repaired_row_keeps_its_judge_look, t_recorded_walk_brief,
-             t_program_exit_readings, t_unfinished_driver_keeps_the_visit_open,
+             t_program_exit_readings, t_recorded_walk_brief_reports_unreadable_records,
+             t_unfinished_driver_keeps_the_visit_open,
              t_program_exit_rolls_back_refusals_and_lands_archives)
     bad = 0
     for t in tests:

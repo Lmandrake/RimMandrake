@@ -25,6 +25,7 @@ Yes. Use temporary mod records and a local Git remote to run the real outcome pa
 - **builder_repaired_row_keeps_its_judge_look.** A builder-repaired check counts only with a valid sealed look on its repaired build showing both readings.
 - **unfinished_driver_keeps_the_visit_open.** If a driver has started its record, its visit still needs its own exit block.
 - **program_exit_rolls_back_refusals_and_lands_archives.** A refused move restores its writes. An accepted version change lands both ends of any evidence move and keeps its program marker.
+- **recorded_walk_brief_reports_unreadable_records.** Missing stage, version or table records appear by path in the brief.
 
 ## LIFE CYCLES
 
