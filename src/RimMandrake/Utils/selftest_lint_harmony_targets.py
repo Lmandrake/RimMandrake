@@ -151,6 +151,12 @@ public static class BadField { }
 [HarmonyPatch(typeof(Fire), "Tick")]
 [RimMandrake.Shared.PatchFeature("Swim only")]
 public static class NoSetting { }
+[HarmonyPatch(typeof(Fire), "Tick")]
+[PatchFeature("Fire nameof", typeof(Settings), nameof(Settings.fireEnabled))]
+public static class GoodNameof { }
+[HarmonyPatch(typeof(Fire), "Tick")]
+[RimMandrake.Shared.PatchFeature("Ghost nameof", typeof(Settings), nameof(Settings.ghostEnabled))]
+public static class BadNameof { }
 '''}
 
 
@@ -158,14 +164,14 @@ def part1b():
     texts = {k: L.strip_comments(v) for k, v in FEAT.items()}
     f = L.feature_findings(texts)
     kinds = sorted((v, d.split()[1]) for v, _, d in f)
-    check("feature coverage: a bare patch class is NO_FEATURE, a missing field BAD_FEATURE, nothing else",
-          kinds == [("BAD_FEATURE", "BadField"), ("NO_FEATURE", "Bare")], f)
+    check("feature coverage: a bare patch class is NO_FEATURE, a missing field (string or nameof) BAD_FEATURE, nothing else",
+          kinds == [("BAD_FEATURE", "BadField"), ("BAD_FEATURE", "BadNameof"), ("NO_FEATURE", "Bare")], f)
     check("a mod that does not use PatchApplier is not judged",
           L.feature_findings({"b.cs": FEAT["a.cs"].replace("PatchApplier.Apply(", "PatchAll(")}) == [], None)
     raw = L.scan_text(FEAT["a.cs"])
     clean = L.scan_text(L.strip_comments(FEAT["a.cs"]))
     check("a [HarmonyPatch] inside a doc comment is never a target (once comments are stripped)",
-          len(clean) == 4 and len(raw) >= len(clean), (len(raw), len(clean)))
+          len(clean) == 6 and len(raw) >= len(clean), (len(raw), len(clean)))
     check("strip_comments keeps line numbers and string literals",
           L.strip_comments('a // x\n"// y" /* z\n */ b').count("\n") == 2
           and '"// y"' in L.strip_comments('"// y" // gone'), None)
