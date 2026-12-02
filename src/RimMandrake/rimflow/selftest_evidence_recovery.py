@@ -15,6 +15,8 @@
   R8 a pre-seal writer's unsealed tail past HEAD verifies and is sealed by the next append; a sealed row past HEAD or a
      cut under the stale tail is still caught
   R7 harvest reports every failure, and `evidence.py harvest` exits 1 when any receipt failed
+  R9 repair_index (and `evidence.py repair-index`): dry run writes nothing, --apply backs up outside evidence/ and
+     removes only unparseable lines when the remainder verifies, enforces cap, refuses tampering, and restores appends
 
 Temp stores only.
 
@@ -26,6 +28,7 @@ import json
 import multiprocessing
 import os
 import shutil
+import stat
 import sys
 import tempfile
 import types
@@ -405,9 +408,119 @@ def t_harvest_exit():
     shutil.rmtree(d, ignore_errors=True)
 
 
+def t_repair_index():
+    """R9: repair_index and `evidence.py repair-index` (tests lost when selftest_evidence_wire_repair.py was retired)."""
+    def _ip(d):
+        return os.path.join(E.base(d), E.INDEX)
+
+    def _raw(d):
+        with open(_ip(d), "rb") as f:
+            return f.read()
+
+    def _put(d, data):
+        os.chmod(_ip(d), 0o644)
+        with open(_ip(d), "wb") as f:
+            f.write(data)
+        os.chmod(_ip(d), 0o444)
+
+    def _junk(d, at, text=b'{"half": tr'):
+        lines = _raw(d).split(b"\n")[:-1]
+        lines.insert(at - 1, text)
+        _put(d, b"\n".join(lines) + b"\n")
+
+    def _mk():
+        d = tempfile.mkdtemp(prefix="evidence_repair_")
+        E.append_marker(d, "I1", SHA, "PASS", nonce="r9a")
+        E.append_marker(d, "I1", SHA, "FAIL", nonce="r9b")
+        E.append_marker(d, "I2", SHA, "WEAK", nonce="r9c")
+        return d
+
+    old_bdir = os.environ.pop("RM_EVIDENCE_REPAIR_BACKUP_DIR", None)
+    try:
+        d = _mk()
+        try:
+            _junk(d, 3, b"\xff\xfe not text")
+            before = _raw(d)
+            ok(refuses(d), "R9. one corrupt index line refuses the next receipt")
+            r = E.repair_index(d)
+            ok(r["bad"] == [3] and r["would_verify"] and not r["applied"] and not r["refused"]
+               and _raw(d) == before and not os.path.exists(E.repair_backup_dir(d)),
+               "R9. dry run reports the bad line, writes no byte and no backup (%r)" % (r,))
+            r = E.repair_index(d, apply=True)
+            ok(r["applied"] and r["backup"] and open(r["backup"], "rb").read() == before
+               and os.path.commonpath([r["backup"], E.base(d)]) != E.base(d),
+               "R9. apply backs up the whole index outside evidence/")
+            ok(not (stat.S_IMODE(os.stat(_ip(d)).st_mode) & 0o222) and E.verify_all(d) == {"index": []} and not refuses(d),
+               "R9. apply leaves the index 0444, clean, and receipts resume")
+            ok((E.repair_index(d)["refused"] or "").startswith("nothing to repair"),
+               "R9. a clean index reports nothing to repair")
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+        d = _mk()
+        try:
+            _put(d, _raw(d) + b'{"torn":')
+            r = E.repair_index(d, apply=True)
+            ok(r["applied"] and r["bad"] == [4] and not refuses(d), "R9. a torn unparseable tail is removed (%r)" % (r,))
+            _put(d, _raw(d).rstrip(b"\n"))
+            r2 = E.repair_index(d, apply=True)
+            ok(r2["applied"] and r2.get("torn_tail_terminated") and E.verify_all(d) == {"index": []},
+               "R9. a valid last line missing its newline is terminated (%r)" % (r2,))
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+        d = _mk()
+        try:
+            for at in (1, 3, 5):
+                _junk(d, at)
+            before = _raw(d)
+            r = E.repair_index(d, apply=True, cap=2)
+            ok(r["refused"] and "cap" in r["refused"] and not r["applied"] and _raw(d) == before,
+               "R9. above cap: refused, nothing written")
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+        d = _mk()
+        try:
+            lines = _raw(d).split(b"\n")
+            lines[1] = lines[1].replace(b'"FAIL"', b'"PASS"')
+            _put(d, b"\n".join(lines))
+            _junk(d, 2)
+            before = _raw(d)
+            r = E.repair_index(d, apply=True)
+            ok(r["refused"] and not r["would_verify"] and not r["applied"] and _raw(d) == before,
+               "R9. tampered parseable row beside junk: refused, nothing written")
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+        d = _mk()
+        try:
+            _junk(d, 2)
+            before = _raw(d)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc0 = E.main(["--store-dir", d, "repair-index"])
+            ok(rc0 == 0 and "dry run" in buf.getvalue() and _raw(d) == before, "R9. CLI dry run exits 0, writes nothing")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc1 = E.main(["--store-dir", d, "repair-index", "--apply"])
+            ok(rc1 == 0 and "APPLIED" in buf.getvalue() and not refuses(d), "R9. CLI --apply exits 0 and repairs")
+            _junk(d, 1)
+            _junk(d, 2)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc2 = E.main(["--store-dir", d, "repair-index", "--apply", "--cap", "1"])
+            ok(rc2 == 1 and "REFUSED" in buf.getvalue(), "R9. CLI refusal exits 1")
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    finally:
+        if old_bdir is not None:
+            os.environ["RM_EVIDENCE_REPAIR_BACKUP_DIR"] = old_bdir
+
+
 if __name__ == "__main__":
     for t in (t_crash_recovery, t_strict_read_index_chain, t_nonce_under_lock, t_dir_fsync, t_tail_cut, t_stale_writer, t_short_write,
-              t_harvest_exit):
+              t_harvest_exit, t_repair_index):
         try:
             t()
         except Exception as e:      # noqa: BLE001  a crash is a FAIL with its reason
