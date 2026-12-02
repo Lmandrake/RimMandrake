@@ -1,12 +1,12 @@
-# WB-art-mod-Stillsand-20261202-204652 (art:mod:Stillsand)
+# WB-art-mod-Stillsand-20261202-204652 (art:mod:Stillsand) — DONE 2026-12-02
 
-Scratch: /mnt/d/ClaudeWork/scratch/wb_stillsand_art
-
-| member | class | evidence | state |
+| member | class | outcome | commit |
 |---|---|---|---|
-| RIMMANDRAKE_RESEAT_DRAZZIK_NORTH_THIRTEEN_PERCENT_DROP | REAL | facing_scale_lint.truth on repo files 2026-12-02: FLAG 0.133, north feet +0.133 (red) | reseat next |
-| VAALOK_SOUTH_FIX_WEARS_AURROKS_FACE | REAL | RM_Vaalok_south.png md5 f7cde9eb = the 10-01 Aurrok south (sha d165910a7108); Aurrok south since redrawn | regenerate from Vaalok east/north |
-| MURROWBULB_ICON_REDRAW_STILL_A_POTATO | REAL | RM_RawMurrowbulb texPath = vanilla Potatoes (TEMP comment) | draw icon, Graphic_Single 256 |
+| RIMMANDRAKE_RESEAT_DRAZZIK_NORTH_THIRTEEN_PERCENT_DROP | REAL | closed: north reseated (dy -34 only), truth() ok | 66bcee50f1 |
+| VAALOK_SOUTH_FIX_WEARS_AURROKS_FACE | REAL | closed: own south regenerated from kept east/north, judge FAIL -> judge repair -> fresh judge PASS, pack refit | 6985696c1a |
+| MURROWBULB_ICON_REDRAW_STILL_A_POTATO | REAL | closed: own icon Things/Item/Resource/RM_RawMurrowbulb, judge PASS | 6985696c1a |
 
-Notes: Stillsand is owner-held; art is not held (art install, def edit limited to texPath).
-facing_scale_lint.lint crashes on WSL (reads the Windows DefDump path literally); truth() on files is the test.
+Verdicts: infrastructure/state/delegated/2026-12-02/RM_Vaalok__south_regen.json, RM_RawMurrowbulb__icon.json.
+Live pass: not run, Stillsand is owner-held (live runs stay held).
+Filed: RIMMANDRAKE_REDRAW_RAW_FOOD_ICONS_THREE_STILL_POTATOES (LongShade, FeverWood, CrackedLands).
+Unblocked: STILLSAND_CONTENT_LIVE_PROOF_1 (O1 clause green).
