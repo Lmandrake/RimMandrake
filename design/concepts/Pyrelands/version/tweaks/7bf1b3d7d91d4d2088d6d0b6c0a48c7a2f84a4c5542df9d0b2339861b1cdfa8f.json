@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "7bf1b3d7d91d4d2088d6d0b6c0a48c7a2f84a4c5542df9d0b2339861b1cdfa8f",
+  "mod": "Pyrelands",
+  "version": "0.2.0",
+  "subject": "polish: guard wither sprite names against prefix collisions",
+  "paths": [
+    "design/concepts/Pyrelands/checks/selftest_wither_variant_names.py",
+    "design/concepts/Pyrelands/version/polish.md"
+  ],
+  "reads": [
+    "gemini"
+  ],
+  "offline": {
+    "design/concepts/Pyrelands/checks/selftest_wither_variant_names.py": {
+      "ran": true,
+      "result": "PASS",
+      "rc": 0,
+      "last": "PASS: no wither-variant sprite name is a prefix of another",
+      "command": "python3 design/concepts/Pyrelands/checks/selftest_wither_variant_names.py",
+      "build": "0dc05027f8c686f4f983",
+      "at": "2026-12-02T08:06:56+00:00",
+      "margins": [],
+      "seconds": 0.029
+    }
+  },
+  "visual": false,
+  "deferred": [],
+  "at": "2026-12-02T08:08:37+00:00"
+}
