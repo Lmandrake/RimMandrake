@@ -4,6 +4,7 @@
 temp tree whose claude_bounded.sh, sync and systemd-run are fakes; nothing touches systemd or the clone."""
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -63,6 +64,13 @@ def run(result, rc, retry=False):
     tree(d, result, rc)
     out = os.path.join(d, "out")
     env = dict(os.environ, FINDINGS_JUDGE_OUT=out, FINDINGS_JUDGE_SYSTEMD_RUN=os.path.join(d, "systemd-run"))
+    # macOS date supports the timestamp reads here, but rejects GNU date -d.
+    date = os.path.join(d, "date")
+    with open(date, "w", encoding="utf-8") as f:
+        f.write("#!/bin/sh\n[ \"$1\" = -u ] && [ \"$2\" = -d ] && exit 1\n"
+                f"exec {shlex.quote(shutil.which('date'))} \"$@\"\n")
+    os.chmod(date, 0o755)
+    env["PATH"] = d + os.pathsep + env["PATH"]
     env.pop("FINDINGS_JUDGE_RETRY", None)
     if retry:
         env["FINDINGS_JUDGE_RETRY"] = "1"

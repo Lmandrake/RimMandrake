@@ -33,8 +33,8 @@ def check(name, ok, detail=""):
 
 def killed_run(kernel, wrapper):
     """Start run_mutations in its own process group, wait until the kernel reads mutated, SIGKILL the group."""
-    code = ("import sys; sys.path.insert(0, %r); import mutate_explosivegrowth_fuzz as m; "
-            "m.run_mutations(%r, %r, [('swap', 'ORIGINAL', 'MUTANT')])" % (HERE, kernel, wrapper))
+    code = ("import sys; sys.path.insert(0, %r); import mutate_explosivegrowth_fuzz as m; m.JOURNAL = %r; "
+            "m.run_mutations(%r, %r, [('swap', 'ORIGINAL', 'MUTANT')])" % (HERE, engine.JOURNAL, kernel, wrapper))
     p = subprocess.Popen([sys.executable, "-c", code], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     deadline = time.time() + 30
     while time.time() < deadline and b"MUTANT" not in open(kernel, "rb").read():
@@ -43,8 +43,8 @@ def killed_run(kernel, wrapper):
     p.wait()
 
 
-def main():
-    d = tempfile.mkdtemp(prefix="mutation_journal_")
+def check_journal(d):
+    engine.JOURNAL = os.path.join(d, "journal")
     kernel = os.path.join(d, "Kernel.cs")
     wrapper = os.path.join(d, "slow_wrapper.py")
     open(wrapper, "w").write("import time\ntime.sleep(60)\n")
@@ -79,6 +79,11 @@ def main():
 
     print("RESULT: %s (%d failure(s))" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0
+
+
+def main():
+    with tempfile.TemporaryDirectory(prefix="mutation_journal_") as d:
+        return check_journal(d)
 
 
 if __name__ == "__main__":

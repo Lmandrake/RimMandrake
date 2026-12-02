@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline selftest of validate_quest.py (firing routes and CLI --dir / parse-error handling). Needs no game."""
+import os
 import subprocess
 import sys
 import tempfile
@@ -35,7 +36,8 @@ CASES = [  # name, def fields, codes that must be present, codes that must be ab
 
 
 def run_cli(args, empty_game: Path):
-    r = subprocess.run([sys.executable, str(SCRIPT), "--game", str(empty_game)] + args,
+    env = dict(os.environ, XDG_CACHE_HOME=str(empty_game.parent / "cache"))
+    r = subprocess.run([sys.executable, str(SCRIPT), "--game", str(empty_game)] + args, env=env,
                        capture_output=True, text=True, timeout=60)
     return r.returncode, r.stdout + r.stderr
 

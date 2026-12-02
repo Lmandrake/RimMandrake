@@ -298,12 +298,16 @@ def plant_check():
             rt = fh.read()
         old_row = "<li><plant>RM_HeatsinkFungus</plant><top>None</top></li>"
         new_row = "<li><plant>RM_HeatsinkFungus</plant><top>Burst</top></li>"
+        if old_row not in rt:
+            print("FAIL  cross-roster contradiction Core vs Campaign: plant target not found")
+            return 1
         with open(rf, "w", encoding="utf-8") as fh:
             fh.write(rt.replace(old_row, new_row, 1))
         rc = subprocess.run([sys.executable, os.path.abspath(__file__), "--mod-dir", dst],
                             capture_output=True, text=True, timeout=120)
         contra_hit = [l for l in (rc.stdout + rc.stderr).splitlines()
-                      if l.startswith("WARN  eg-roster-rows:") and "RM_HeatsinkFungus" in l]
+                      if l.startswith("WARN  eg-roster-rows: RM_HeatsinkFungus is ")
+                      and "RM_ExplosiveGrowthRoster_Core" in l and "RUT_ExplosiveGrowthRoster_Campaign" in l]
     contra_ok = bool(contra_hit)
     print(("PASS  cross-roster contradiction Core vs Campaign  " + contra_hit[0]) if contra_ok else
           "FAIL  cross-roster contradiction Core vs Campaign: no WARN emitted")
