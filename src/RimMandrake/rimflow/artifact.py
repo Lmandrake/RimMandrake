@@ -119,7 +119,7 @@ def sha_of(path, cap=64 * 1024 * 1024):
         with open(path, "rb") as fh:
             while True:
                 b = fh.read(1 << 20)
-                if not b or h.digest_size and fh.tell() > cap:
+                if not b or fh.tell() > cap:
                     break
                 h.update(b)
     except OSError:
@@ -147,9 +147,11 @@ def defnames_in(path):
     defs = os.path.join(path, "defs") if os.path.isdir(path) else None
 
     try:
-        sys.path.insert(0, os.path.join(
+        utils = os.path.join(
             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-            "Utils"))
+            "Utils")
+        if utils not in sys.path:
+            sys.path.insert(0, utils)
         from dump_manifest import dump_db
         with dump_db(path) as db:
             if db is not None:
