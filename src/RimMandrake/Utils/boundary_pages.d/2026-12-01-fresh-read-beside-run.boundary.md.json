@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-fresh-read-beside-run/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_fresh_read_beside.py"
+}
