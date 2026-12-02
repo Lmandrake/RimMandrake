@@ -357,6 +357,21 @@ def _aliases(nodes):
     return out
 
 
+def _import_names(node):
+    if isinstance(node, ast.Import):
+        return {part for a in node.names for part in a.name.split(".")}
+    if isinstance(node, ast.ImportFrom):
+        return set((node.module or "").split(".")) | {a.name for a in node.names}
+    return set()
+
+
+def _from_ref(node, alias):
+    """The imported attribute's binding in its source module, when the import names the module."""
+    if isinstance(node, ast.ImportFrom) and node.module and alias.name != "*":
+        return {"@%s.%s" % (node.module.rsplit(".", 1)[-1], alias.name)}
+    return set()
+
+
 def _refs(node, mods=None):
     """Names a node reaches: Name ids, attribute names, and dict reads as 'N[k]' (a constant
     key) or 'N[?]' (a computed key); a Name used any other way reaches the whole N. An attribute read through a module
@@ -390,6 +405,10 @@ def _refs(node, mods=None):
         elif isinstance(n, ast.Attribute):
             out.add("@%s.%s" % (mods[n.value.id], n.attr) if isinstance(n.value, ast.Name) and n.value.id in mods
                     else n.attr)
+        elif isinstance(n, (ast.Import, ast.ImportFrom)):
+            out.update("@import:" + name for name in _import_names(n))
+            for alias in n.names:
+                out.update(_from_ref(n, alias))
     return out
 
 
@@ -479,9 +498,13 @@ def py_symbols(text):
     except (SyntaxError, ValueError):
         return None
     out, other = {}, []
+    registry = None
+    if ast.get_docstring(tree, clean=False) is not None:
+        out["__doc__"] = (ast.dump(tree.body[0]), set(), set())
     defs = {st.name: st for st in tree.body if isinstance(st, ast.FunctionDef)}
     top = _aliases([st for st in tree.body if isinstance(st, (ast.Import, ast.ImportFrom))])
-    for st in tree.body:
+    for st in _strip_doc(tree.body):
+        previous_registry, registry = registry, None
         if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             body = _strip_doc(list(st.body))
             dump = ast.dump(st.__class__(**dict(ast.iter_fields(st), body=body)))
@@ -500,6 +523,16 @@ def py_symbols(text):
                     out[n.id] = (ast.dump(val), _refs(val, top), _strings(val))
                 continue
             if not isinstance(tgt, ast.Name) or st.value is None:
+                if (isinstance(st, ast.Assign) and isinstance(tgt, ast.Subscript)
+                        and isinstance(tgt.value, ast.Name) and tgt.value.id == previous_registry
+                        and isinstance(tgt.slice, ast.Constant) and isinstance(tgt.slice.value, str)
+                        and isinstance(st.value, ast.Constant)):
+                    registry = previous_registry
+                    key = tgt.slice.value
+                    symbol = "%s[%s]" % (tgt.value.id, key)
+                    old = out.get(symbol, ("", set(), {key}))
+                    out[symbol] = ("module write " + old[0] + "\n" + ast.dump(st), old[1], old[2] | _strings(st.value))
+                    continue
                 other.append(st)
                 continue
             v = st.value
@@ -515,6 +548,8 @@ def py_symbols(text):
                     out["%s[%s]" % (tgt.id, k)] = (ast.dump(val), _refs(val, top), _strings(val) | {k})
             elif isinstance(v, ast.Dict) and v.keys and all(isinstance(k, ast.Constant) and isinstance(k.value, str)
                                                             for k in v.keys):
+                if all(isinstance(val, ast.Constant) for val in v.values):
+                    registry = tgt.id
                 out[tgt.id] = ("dict", set(), set())
                 for k, val in zip(v.keys, v.values):
                     out["%s[%s]" % (tgt.id, k.value)] = (ast.dump(val), _refs(val, top), _strings(val) | {k.value})
@@ -528,14 +563,16 @@ def py_symbols(text):
         elif isinstance(st, (ast.Import, ast.ImportFrom)):
             for a in st.names:
                 nm = (a.asname or a.name).split(".")[0]
-                out[nm] = (ast.dump(st), set(), set())
+                out[nm] = (ast.dump(st), _from_ref(st, a), set())
         else:
             f = _registers_a_file(st, defs)
             if f:   # its chains live in the file it loads; an added registration changes no other check
                 out["<call %s>" % f] = (ast.dump(st), set(), set())
             else:
                 other.append(st)
-    out["<module>"] = ("\n".join(ast.dump(s) for s in other), set(), set())
+    imports = [st for st in tree.body if isinstance(st, (ast.Import, ast.ImportFrom))]
+    module_refs = set().union(*(_refs(s, top) for s in imports + other))
+    out["<module>"] = ("\n".join(ast.dump(s) for s in other), module_refs, set())
     return out
 
 
@@ -544,7 +581,7 @@ def py_changed(old, new):
     return {k for k in set(old) | set(new) if (old.get(k) or (None,))[0] != (new.get(k) or (None,))[0]}
 
 
-def py_reach(tables, seeds, added=frozenset()):
+def py_reach(tables, seeds, added=frozenset(), entry=None, entry_path=None):
     """-> {path: reached symbols}: from the seeds (the check's id and entry), every top-level symbol of the declared
     Python files that a reached symbol names, to a fixed point. Anchors: a symbol named by a seed, a dict key equal to
     a seed, or a def, class or dict entry holding a seed as a string. Only an anchor's own strings count as names (the
@@ -552,6 +589,9 @@ def py_reach(tables, seeds, added=frozenset()):
     every scene in the mod. `added`: (path, 'N[k]') entries absent at the old commit; a whole-table use does not
     reach them."""
     seeds = {s for s in seeds if s}
+    local_entry = entry if entry and entry in tables.get(entry_path, {}) else None
+    if local_entry:
+        seeds.discard(local_entry)
     names = set(seeds)
     strings = set(seeds)
     ids = {x for x in seeds if ROW_ID.match(x)}
@@ -565,7 +605,8 @@ def py_reach(tables, seeds, added=frozenset()):
                 if sym in reached[p] or sym == "<module>":
                     continue
                 m = re.match(r"^(.*)\[(.*)\]$", sym)
-                anchor = sym in seeds or (dump != "dict" and bool(strs & seeds)) or bool(m and m.group(2) in seeds)
+                anchor = ((p == entry_path and sym == local_entry) or sym in seeds
+                          or (dump != "dict" and bool(strs & seeds)) or bool(m and m.group(2) in seeds))
                 if m:
                     n, k = m.groups()
                     keyed = sym in names or ("%s[?]" % n in names and k in strings)
@@ -586,6 +627,25 @@ def py_reach(tables, seeds, added=frozenset()):
                         ids |= {x for x in add if ROW_ID.match(x)}
                     grew = True
     return reached
+
+
+def py_setup_files(tables, reach, roots):
+    """Python files whose initialization can run through the check's reads and imports."""
+    paths_by_stem = {}
+    for path in tables:
+        paths_by_stem.setdefault(os.path.basename(path)[:-3], []).append(path)
+    seen, pending = set(), list(roots | {p for p, symbols in reach.items() if symbols})
+    while pending:
+        path = pending.pop()
+        if path in seen:
+            continue
+        seen.add(path)
+        table = tables.get(path) or {}
+        for sym in {"<module>"} | reach.get(path, set()):
+            for ref in table.get(sym, ("", (), ()))[1]:
+                if ref.startswith("@import:"):
+                    pending.extend(paths_by_stem.get(ref.removeprefix("@import:"), ()))
+    return seen
 
 
 # ---- JSON, by object ------------------------------------------------------------------------------------------------
@@ -792,11 +852,8 @@ def py_imports(txt):
     except (SyntaxError, ValueError):
         tree = None
     for n in ast.walk(tree) if tree is not None else ():
-        if isinstance(n, ast.Import):
-            names.update(part for a in n.names for part in a.name.split("."))
-        elif isinstance(n, ast.ImportFrom):
-            names.update((n.module or "").split("."))
-            names.update(a.name for a in n.names)
+        if isinstance(n, (ast.Import, ast.ImportFrom)):
+            names.update(_import_names(n))
     return names
 
 
@@ -1094,10 +1151,14 @@ def cs_units(text):
                 own.append((p, x))
                 p = max(p, y)
             own.append((p, b))
+        literals = [v for p, v in strings if any(a <= p < b for a, b in own)]
+        significant_spaces = [(i, v) for i, v in enumerate(literals) if " ".join(v.split()) != v]
         u.text = " ".join(" ".join(plain[a:b].split()) for a, b in own)
+        if significant_spaces:
+            u.text += "\0" + repr(significant_spaces)
         u.refs = {sys.intern(w) for a, b in own for w in CS_WORD.findall(code[a:b])}
         u.calls = calls(own, u.head)
-        u.strs = {v for p, v in strings if any(a <= p < b for a, b in own)}
+        u.strs = set(literals)
     # the nested helpers reach each other through their cells, a cycle that held the text and every unit until a cyclic
     # collection: emptied here, the parse is freed by its last reference (a relation drops each old commit's parses)
     del add, flat, items, body, switches, args, params_range, falls_out, lone_top, plain_tail
@@ -1424,18 +1485,25 @@ class Relation:
             self._py[k] = files is None or any(t is None or rx.search(t) for t in texts)
         return self._py[k]
 
-    def cs_touches(self, f, o, seeds, named=False):
+    def cs_touches(self, f, o, seeds, named=False, entry_file=False, reads_text=False):
         """-> (touches, why) for one changed C# file: by member and by switch section (cs_units). named: the file is one
         the check's declared C# files name a type of (cs_named_files), and seeds are the names the check reaches there."""
         a, b = self._cs(o, f), self._cs(self.new, f)
         if a is None or b is None:
-            return True, "does not read at one commit (related whole)"
+            return None, "does not read at one commit"
+        chg = cs_changed(a, b)
+        if not chg and not reads_text:
+            return False, ""
         seeds = {s for s in seeds if s}
         ro, anc_o = self._cs_reach(o, f, seeds, None, named)
         rn, anc_n = self._cs_reach(self.new, f, seeds, o, named)
         if not named and not (anc_o or anc_n):
-            return True, "no member or case section of it names %s (related whole)" % " or ".join(sorted(seeds))
-        chg = cs_changed(a, b)
+            if not chg:
+                return True, "declared source text changed"
+            reason = "no member or case section names %s" % " or ".join(sorted(seeds))
+            if entry_file:
+                return None, reason
+            return True, "declared whole file changed (%s)" % reason
         if not chg:
             return False, ""
         for k in list(chg):                                     # an instance field's initializer runs with its type
@@ -1847,31 +1915,41 @@ class Relation:
         # the C# the check lists as exercised: for a check that anchors in no C#, that list is the relation
         listed = any(_clean(p).endswith(".cs") for p in self._declared_exercises(tid, spec))
         parts = self._parts(tid, spec)
-        hits, why = [], []
+        reads = {_clean(p) for p in _aslist(spec.get("reads"))}
+        hits, why, unreadable = [], [], []
         pys = [f for f in mine if f.endswith(".py")]
         if pys:
-            decl_py = sorted({p for p in paths if p.endswith(".py")} | set(pys) | imported)
+            py_roots = {p for p in paths if p.endswith(".py")} | {f for f in pys if any(covers(p, f) for p in paths)}
+            decl_py = sorted(py_roots | {p for p in imported if p.endswith(".py")})
             tables_new = {p: self._syms(self.new, p) for p in decl_py}
             tables_old = {p: self._syms(o, p) for p in decl_py}
             added = {(p, k) for p in decl_py for k in (tables_new.get(p) or {})
-                     if "[" in k and not k.endswith("[*]") and k not in (tables_old.get(p) or {})}
-            reach = py_reach({p: (tables_new[p] or {}) for p in decl_py if tables_new[p] is not None}, seeds, added)
-            reach_old = py_reach({p: (tables_old[p] or {}) for p in decl_py if tables_old[p] is not None}, seeds)
+                     if "[" in k and not k.endswith("[*]") and k not in (tables_old.get(p) or {})
+                     and not tables_new[p][k][0].startswith("module write ")}
+            entry_args = {"entry": spec.get("entry"), "entry_path": _clean(spec.get("file"))}
+            reach = py_reach({p: tab for p, tab in tables_new.items() if tab is not None}, seeds, added, **entry_args)
+            reach_old = py_reach({p: tab for p, tab in tables_old.items() if tab is not None}, seeds, **entry_args)
+            setup_files = py_setup_files(tables_new, reach, py_roots) | py_setup_files(tables_old, reach_old, py_roots)
             for f in pys:
+                if f not in setup_files:
+                    continue
                 a, b = tables_old.get(f), tables_new.get(f)
                 if a is None or b is None:
-                    hits.append(f)
-                    why.append("%s does not parse at one commit (related whole)" % f)
+                    unreadable.append((f, "%s does not parse at one commit" % f))
                     continue
                 r = reach.get(f, set()) | reach_old.get(f, set())
                 chg = py_changed(a, b)
                 got = sorted(chg & r)
-                if "<module>" in chg and r:
-                    got.append("<module>")
-                if not r and f == _clean(spec.get("file")):
-                    hits.append(f)
-                    why.append("%s: no top-level name reached from %s (related whole)" % (
-                        f, " or ".join(sorted(s for s in seeds if s))))
+                module_write = any(tab.get(k, ("",))[0].startswith("module write ") for tab in (a, b) for k in chg)
+                opaque_setup = any(tab.get("<module>", ("",))[0] for tab in (a, b))
+                if "<module>" in chg or (module_write and opaque_setup):
+                    unreadable.append((f, "%s: changed shared module setup" % f))
+                elif "__doc__" in chg and any("__doc__" in tab.get("<module>", ("", (), ()))[1]
+                                             for tab in (a, b)):
+                    got.append("__doc__ (shared module setup reads it)")
+                if chg and not r and f == _clean(spec.get("file")):
+                    unreadable.append((f, "%s: no top-level name reached from %s" % (
+                        f, " or ".join(sorted(s for s in seeds if s)))))
                 elif got:
                     hits.append(f)
                     why.append("%s: %s" % (f, ", ".join(got[:6]) + (" ..." if len(got) > 6 else "")))
@@ -1895,8 +1973,12 @@ class Relation:
                 elif f in parts:
                     got, how = self.part_hits(tid, f, o)[:2]
                 else:
-                    got, how = self.cs_touches(f, o, seeds)
-                if got:
+                    got, how = self.cs_touches(f, o, seeds, entry_file=bool(spec.get("entry")) and
+                                               f == _clean(spec.get("file")), reads_text=any(
+                                                   covers(p, f) for p in reads if p))
+                if got is None:
+                    unreadable.append((f, "%s: %s" % (f, how)))
+                elif got:
                     hits.append(f)
                     why.append("%s: %s" % (f, how))
                 continue
@@ -1911,6 +1993,8 @@ class Relation:
             why.append(f)
         if hits:
             return "touched", "; ".join(why), hits
+        if unreadable:
+            return "unreadable", "; ".join(dict.fromkeys(msg for _, msg in unreadable)), sorted({f for f, _ in unreadable})
         return "untouched", "declared file(s) changed only in parts it does not reach (%s)" % ", ".join(mine), []
 
     def undeclared(self, old):

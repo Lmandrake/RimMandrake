@@ -531,7 +531,7 @@ def _proof_tests():
 
 
 def _proof_case(edits, other=None):
-    """-> the touched checks after the edits [(old, new)] to Proof.cs alone, or the error. other: Other.cs's text at both
+    """-> the checks owed after the edits [(old, new)] to Proof.cs alone, or the error. other: Other.cs's text at both
     commits (it never changes, so it touches nothing by itself)."""
     tr = Tree()
     try:
@@ -546,7 +546,7 @@ def _proof_case(edits, other=None):
             tr.edit("src/RimMandrake/Planted/Source/Proof.cs", a, b)
         tr.commit("proof edit")
         res = relate(tr, all_rows(base, tests), tests)
-        return sorted(res["touched"])
+        return sorted(res["touched"] + res["unreadable"])
     finally:
         tr.close()
 
@@ -566,7 +566,7 @@ def t_csharp_relates_by_scene_section():
           ("s.a = Helper(1);", "s.a = Helper(1);\n                    s.b = 2;")], None, ["sc_alpha", "sc_delta"]),
         ("a helper only case alpha calls reruns alpha (and delta)",
          [("x + 1;", "x + 2;")], None, ["sc_alpha", "sc_delta"]),
-        ("a comment-only edit inside case beta reruns nothing but delta",
+        ("a comment-only edit inside case beta owes only delta's unanchored source read",
          [("a comment with { a brace", "a comment with no brace")], None, ["sc_delta"]),
         ("the bridge method Stage, called from outside the file, reruns every check",
          [("scenes[arg] = s;", "scenes[arg] = s; s.a = 0;")], None, allc),
@@ -1063,6 +1063,284 @@ def t_python_dict_call_table_relates_by_key():
     ok("python-dict-call-table-relates-by-key: a changed table it copies is a change that a whole-table use reaches, and one entry's "
        "check does not", ch == {"ROW_LEAVES[*]"} and "ROW_LEAVES[*]" in RR.py_reach({"v.py": c}, {"all_leaves"})["v.py"]
        and "ROW_LEAVES[*]" not in RR.py_reach({"v.py": c}, {"R1_row_one"})["v.py"], sorted(ch))
+
+
+def t_keyed_module_write_follows_its_key():
+    tr = Tree()
+    try:
+        path = "src/RimMandrake/Planted/validation.py"
+        tr.write(path, """SCENES = {"a": 0, "b": 0}
+SCENES["a"] = 1
+
+def scene_a():
+    return SCENES["a"]
+
+def scene_b():
+    return SCENES["b"]
+
+def all_scenes():
+    return list(SCENES.values())
+""")
+        tests = {tid: {"file": path, "entry": entry, "kind": "live_minimal"}
+                 for tid, entry in (("sc_a", "scene_a"), ("sc_b", "scene_b"), ("sc_all", "all_scenes"))}
+        tr.set_table(tests)
+        old = tr.commit("two scenes and a registry reader")
+        tr.edit(path, 'SCENES["a"] = 1', 'SCENES["a"] = 2')
+        tr.commit("change only scene a registration")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("keyed-module-write-follows-its-key",
+           res["touched"] == ["sc_a", "sc_all"] and res["untouched"] == ["sc_b"], res["rows"])
+        tr.write(path, """class Registry(dict):
+    def __setitem__(self, key, value):
+        super().__setitem__("b", value)
+
+SCENES = {"a": 0, "b": 0}
+if True:
+    SCENES = Registry(SCENES)
+SCENES["a"] = 1
+
+def scene_a():
+    return SCENES["a"]
+
+def scene_b():
+    return SCENES["b"]
+
+def all_scenes():
+    return list(SCENES.values())
+""")
+        old = tr.commit("the registry is replaced with an effectful mapping")
+        tr.edit(path, 'SCENES["a"] = 1', 'SCENES["a"] = 2')
+        tr.commit("the apparent write to key a changes key b")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("keyed-module-write-follows-its-key: a rebinding keeps the write shared",
+           not res["untouched"], res["rows"])
+    finally:
+        tr.close()
+
+
+def t_shared_module_effects_still_run():
+    tr = Tree()
+    try:
+        path = "src/RimMandrake/Planted/validation.py"
+        tests = {tid: {"file": path, "entry": tid.replace("sc_", "scene_")} for tid in ("sc_a", "sc_b")}
+        tr.set_table(tests)
+        old = tr.commit("two scene entries")
+        tr.write(path, tr.read(path) + "\nglobals().clear()\n")
+        tr.commit("opaque shared setup")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("shared-module-effects-still-run", not res["untouched"], res["rows"])
+        tests_with_walk = dict(tests, sc_walk={"file": "src/RimMandrake/Planted/walk.py", "entry": "scene_walk"})
+        tr.set_table(tests_with_walk)
+        old = tr.commit("one independent script")
+        tr.write(path, "def broken(\n")
+        tr.commit("the shared script can no longer be read")
+        res = relate(tr, all_rows(old, tests_with_walk))
+        ok("shared-module-effects-still-run: parse failure stays local",
+           set(res["unreadable"]) == set(tests) and res["untouched"] == ["sc_walk"], res["rows"])
+    finally:
+        tr.close()
+
+
+def t_first_version_plans_all_checks():
+    import maturation as M
+    tr = Tree()
+    try:
+        tt = {"tests": table()}
+        planned, counted = M.ingame_to_run(tr.root, MOD, 1, tt)
+        ok("first-version-plans-all-checks",
+           set(planned) == {t for t, _ in M.ingame_tests(tt)} and bool(planned) and not counted)
+    finally:
+        tr.close()
+
+
+def t_module_docstring_relates_only_to_its_readers():
+    tr = Tree()
+    try:
+        path = "src/RimMandrake/Planted/validation.py"
+        tr.write(path, '"""Old usage."""\n\ndef scene_a():\n    return 1\n\n'
+                       'def scene_b():\n    return __doc__\n')
+        tests = {"sc_" + k: {"file": path, "entry": "scene_" + k} for k in ("a", "b")}
+        tr.set_table(tests)
+        old = tr.commit("module doc with one reader")
+        tr.edit(path, "Old usage.", "New usage.")
+        tr.commit("edit the module doc")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("module-docstring-relates-only-to-its-readers",
+           res["touched"] == ["sc_b"] and res["untouched"] == ["sc_a"], res["rows"])
+    finally:
+        tr.close()
+
+
+def t_entry_anchors_in_its_own_file():
+    tr = Tree()
+    try:
+        path = "src/RimMandrake/Planted/validation.py"
+        other = "src/RimMandrake/Planted/walk.py"
+        tr.write(path, "def main():\n    return 1\n")
+        tr.write(other, "def main():\n    return 2\n")
+        tests = {
+            "sc_a": {"file": path, "entry": "main", "reads": [other]},
+            "sc_b": {"file": other, "entry": "main"},
+        }
+        tr.set_table(tests)
+        old = tr.commit("two files each have a main")
+        tr.edit(other, "return 2", "return 3")
+        tr.commit("change the other main")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("entry-anchors-in-its-own-file",
+           res["touched"] == ["sc_b"] and res["untouched"] == ["sc_a"], res["rows"])
+    finally:
+        tr.close()
+
+
+def t_import_setup_follows_the_scene():
+    tr = Tree()
+    try:
+        path = "src/RimMandrake/Planted/validation.py"
+        helper = "src/RimMandrake/Planted/helper.py"
+        tr.write(path, "def scene_a():\n    import helper\n    return 1\n\n"
+                       "def scene_b():\n    return 2\n")
+        tr.write(helper, "print('setup')\n")
+        tests = {"sc_" + k: {"file": path, "entry": "scene_" + k} for k in ("a", "b")}
+        tr.set_table(tests)
+        old = tr.commit("only scene a imports helper")
+        tr.edit(helper, "setup", "other setup")
+        tr.commit("a change to the helper's setup")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("import-setup-follows-the-scene",
+           res["unreadable"] == ["sc_a"] and res["untouched"] == ["sc_b"], res["rows"])
+        tr.edit(path, "def scene_a():\n    import helper", "import helper\n\ndef scene_a():")
+        old = tr.commit("make the import shared")
+        tr.write(helper, "def broken(\n")
+        tr.commit("shared import does not parse")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("import-setup-follows-the-scene: shared import still runs both",
+           res["unreadable"] == list(tests), res["rows"])
+    finally:
+        tr.close()
+
+
+def t_aliased_import_reaches_its_definition():
+    tr = Tree()
+    try:
+        path = "src/RimMandrake/Planted/validation.py"
+        helper = "src/RimMandrake/Planted/helper.py"
+        tr.write(path, "from helper import probe as p\n\n"
+                       "def scene_a():\n    return p()\n\n"
+                       "def scene_b():\n    return 2\n")
+        tr.write(helper, "def probe():\n    return 1\n")
+        tests = {"sc_" + k: {"file": path, "entry": "scene_" + k} for k in ("a", "b")}
+        tr.set_table(tests)
+        old = tr.commit("probe imported under an alias")
+        tr.edit(helper, "return 1", "return 3")
+        tr.commit("change the probe")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("aliased-import-reaches-its-definition",
+           res["touched"] == ["sc_a"] and res["untouched"] == ["sc_b"], res["rows"])
+    finally:
+        tr.close()
+
+
+def t_csharp_unknown_scope_is_local():
+    tr = Tree()
+    try:
+        path = "src/RimMandrake/Planted/Source/A.cs"
+        tests = {
+            "sc_a": {"file": path, "entry": "no_member_with_this_name"},
+            "sc_b": {"file": "src/RimMandrake/Planted/walk.py", "entry": "scene_walk"},
+            "census": {"reads": [path]},
+        }
+        tr.set_table(tests)
+        old = tr.commit("one check has an unanchored C# read")
+        tr.edit(path, "int v", "/* field */ int v")
+        tr.commit("comment change")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("csharp-unknown-scope-is-local: a text reader still sees the comment",
+           res["touched"] == ["census"] and res["untouched"] == ["sc_a", "sc_b"], res["rows"])
+        tr.edit(path, "v = 0", "v = 1")
+        tr.commit("changed field")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("csharp-unknown-scope-is-local",
+           res["unreadable"] == ["sc_a"] and res["untouched"] == ["sc_b"] and res["touched"] == ["census"], res["rows"])
+        tr.write(path, 'class A { string Mode() { return "Power  off"; } }')
+        old = tr.commit("a literal with an inner space")
+        tr.edit(path, "Power  off", "Power off")
+        tr.commit("a literal whose value changes")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("csharp-unknown-scope-is-local: a literal value is code", res["unreadable"] == ["sc_a"], res["rows"])
+    finally:
+        tr.close()
+
+
+def t_certificate_red_seen_follows_the_entry():
+    import judge_certificate as JC
+
+    tr = Tree()
+    try:
+        path = "src/RimMandrake/Planted/offline.py"
+        tests = {tid: {"file": path, "entry": entry, "kind": "offline",
+                       "command": "python3 %s %s" % (path, entry)}
+                 for tid, entry in (("T_A", "check_a"), ("T_B", "check_b"))}
+        tr.write(path, """import sys
+
+def helper():
+    return 1
+
+def check_a():
+    return helper()
+
+def check_b():
+    return 2
+
+if __name__ == "__main__":
+    sys.exit({"check_a": check_a, "check_b": check_b}[sys.argv[1]]())
+""")
+        tr.write("design/concepts/Planted/version/test_table.json", json.dumps({
+            "tests": tests, "bars": [{"id": "decided", "proves_at": "4-5", "offline_decides": list(tests)}]}))
+        tr.commit("original proof file")
+        blob = JC.test_blob(tr.root, tests["T_A"])
+        JC._write_evidence(tr.root, MOD, JC.RED_SEEN, {
+            t: {"rc": 1, "file": path, "test_blob": blob, "command": s["command"]} for t, s in tests.items()})
+
+        def statuses():
+            return {r["test"]: r["status"] for r in JC.certify(tr.root, MOD)["rows"] if r["clause"] == "red_seen"}
+
+        tr.edit(path, "return 2", "return 3")
+        got = statuses()
+        ok("certificate-red-seen-follows-the-entry", got == {"T_A": "PASS", "T_B": "REFUSED"}, got)
+        tr.edit(path, "return 1", "return 4")
+        got = statuses()
+        ok("certificate-red-seen-follows-the-entry: a helper change refuses its proof",
+           got == {"T_A": "REFUSED", "T_B": "REFUSED"}, got)
+        tr.edit(path, "return 4", "return 1")
+        tr.edit(path, "sys.argv[1]", '"check_b"')
+        got = statuses()
+        ok("certificate-red-seen-follows-the-entry: a changed dispatcher refuses the proof",
+           got == {"T_A": "REFUSED", "T_B": "REFUSED"}, got)
+
+        tr.write(path, """def check_a():
+    return 0
+
+def check_b():
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(check_a())
+""")
+        tests["T_A"]["command"] = ("python3 %s ; PYTHONPATH=%s python3 -c 'from offline import check_b; "
+                                   "raise SystemExit(check_b())'" % (path, os.path.dirname(path)))
+        tr.write("design/concepts/Planted/version/test_table.json", json.dumps({
+            "tests": tests, "bars": [{"id": "decided", "proves_at": "4-5", "offline_decides": list(tests)}]}))
+        tr.commit("compound check also invokes a sibling")
+        JC._write_evidence(tr.root, MOD, JC.RED_SEEN, {"T_A": {
+            "rc": 1, "file": path, "test_blob": JC.test_blob(tr.root, tests["T_A"]),
+            "command": tests["T_A"]["command"]}})
+        tr.edit(path, "def check_b():\n    return 0", "def check_b():\n    return 1")
+        got = statuses()
+        ok("certificate-red-seen-follows-the-entry: a compound command needs exact content",
+           got["T_A"] == "REFUSED", got)
+    finally:
+        tr.close()
 
 
 def t_json_relates_by_entry():
@@ -1693,7 +1971,8 @@ def t_csharp_part_relates_by_its_members():
     got = _states(_part_case({"a": [H + "::Rain", "src/RimMandrake/Planted/Source/"]}, ("H.cs", "return 1;", "return 2;")), ["a"])
     ok(name + ": a folder declared beside a part is the whole file", got["a"] == "touched", got)
     res = _part_case(ck, ("H.cs", "class Help {", "class Help { /* unclosed"))
-    ok(name + ": a file that does not read relates whole", set(_states(res, ck).values()) == {"touched"}, _states(res, ck))
+    ok(name + ": a file that does not read relates whole", set(ck).issubset(res["touched"] + res["unreadable"]),
+       _states(res, ck))
     tr, base, tests = _part_tree({"rain": [H + "::Rain"]})
     try:
         tr.write("src/RimMandrake/Planted/Assemblies/P.dll.srchash", "# dll: 1\n00 A.cs\n00 B.cs\n00 C.cs\n11 H.cs\n00 S.cs\n")
@@ -1918,6 +2197,15 @@ def main():
     t_python_chain_registration_is_the_other_files()
     t_python_tuple_assignment_relates_by_name()
     t_python_dict_call_table_relates_by_key()
+    t_keyed_module_write_follows_its_key()
+    t_shared_module_effects_still_run()
+    t_first_version_plans_all_checks()
+    t_module_docstring_relates_only_to_its_readers()
+    t_entry_anchors_in_its_own_file()
+    t_import_setup_follows_the_scene()
+    t_aliased_import_reaches_its_definition()
+    t_csharp_unknown_scope_is_local()
+    t_certificate_red_seen_follows_the_entry()
     t_json_relates_by_entry()
     t_spec_change_reruns()
     t_rows_from_several_builds()

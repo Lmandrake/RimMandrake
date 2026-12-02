@@ -13,7 +13,8 @@ bar, every offline test that decides it (bar["offline_decides"]) is read on four
   green              the run's rc is 0 and result PASS, and the test carries no `known_red`
   red_seen           the decider was seen to fail: PASS on a recorded red run (version/evidence/red_seen.json, written
                      only by red_seen(): a planted fault applied, the test run and seen non-zero, the fault reversed)
-                     against the test file as it is now; WARN "grandfathered" for a test unchanged since its mod's
+                     against the test entry and its helpers, or the file when the entry cannot be traced;
+                     WARN "grandfathered" for a test unchanged since its mod's
                      version/evidence/red_seen_grandfather.json was written (once, by grandfather()); REFUSED for a new
                      or edited deciding test with no proof (RIMMANDRAKE_RECORD_RED_SEEN_PER_TEST_OR_PASSED_GREEN)
 Before an in-game visit (to="in_game") every in-game scene that decides a bar is also read on
@@ -30,16 +31,21 @@ the guard lets the mod through and says so.
 Contract: the docstring of acceptance/guard_judge_certificate_accept.py (the filing seat's; the builder does not edit it).
 """
 from collections import Counter
+import ast
+import copy
 import datetime
 import hashlib
 import json
 import os
 import re
+import shlex
 import subprocess
 import time
 
 import check_margin as CM
 import plant_record as PR       # the record a red-seen writes before it plants (a SIGKILL skips every finally)
+import probe_result
+import rerun_relation as RR
 
 TABLE = "version/test_table.json"
 RUN_TIMEOUT_S = 6000      # the slowest measured offline decider is FlowWorks' C# suite, 531 s # budget: danger=a hung deciding test holds the certificate; longest=599s (the slowest offline PASS on a loaded machine, 2026-11-24)
@@ -308,6 +314,121 @@ def test_blob(root, t):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
+def _entry_fingerprint(test, source):
+    """Read the fingerprint of an isolated Python entry, including its helpers and shared setup."""
+    path, entry = test.get("file"), test.get("entry")
+    if not (isinstance(path, str) and path.endswith(".py") and isinstance(entry, str) and entry.isidentifier()):
+        return probe_result.empty()
+    if source is None:
+        return probe_result.could_not_look("the old test source is unavailable")
+    command = test.get("command")
+    if not isinstance(command, str) or re.search(r"[;&|<>`$\r\n]", command):
+        return probe_result.empty()
+    try:
+        tree = ast.parse(source)
+        words = shlex.split(command)
+    except (SyntaxError, TypeError, ValueError) as e:
+        return probe_result.failed("cannot parse the test source or command: %s" % e)
+    if len(words) < 2 or words[1] != path or not re.fullmatch(r"python(?:[0-9.]+)?(?:\.exe)?",
+                                                           os.path.basename(words[0])):
+        return probe_result.empty()
+    function_types = (ast.FunctionDef, ast.AsyncFunctionDef)
+    defs = {st.name: st for st in tree.body if isinstance(st, function_types)}
+    if entry not in defs:
+        return probe_result.empty()
+    dynamic = {"eval", "exec", "getattr", "globals", "locals", "vars", "__import__", "__dict__", "inspect", "importlib"}
+    if any((isinstance(n, ast.Name) and n.id in dynamic) or (isinstance(n, ast.Attribute) and n.attr in dynamic)
+           for n in ast.walk(tree)):
+        return probe_result.empty()
+
+    # A script that ends with a literal entry table indexed by the command's first argument can select exactly
+    # one branch. Retain the full dispatcher in the fingerprint, so a routing edit still needs proof.
+    shared = []
+    setup = RR._strip_doc(tree.body)
+    for st in tree.body:
+        if isinstance(st, function_types):
+            header = copy.copy(st)
+            header.body = [ast.Pass()]
+            shared.append(header)
+        else:
+            shared.append(st)
+
+    roots = list(shared)
+    pending = set()
+    if (words[2:] == [entry] and setup
+            and all((isinstance(st, function_types) and not st.decorator_list and not st.returns
+                     and not st.args.defaults and not any(st.args.kw_defaults)
+                     and not any(isinstance(n, ast.arg) and n.annotation for n in ast.walk(st.args)))
+                    or (isinstance(st, ast.Import) and [(a.name, a.asname) for a in st.names] == [("sys", None)])
+                    for st in setup[:-1])):
+        main = setup[-1]
+        if isinstance(main, ast.If) and not main.orelse and len(main.body) == 1 and ast.dump(main.test) == ast.dump(
+                ast.parse('__name__ == "__main__"', mode="eval").body):
+            stmt = main.body[0]
+            exit_call = stmt.value if isinstance(stmt, ast.Expr) else None
+            calls = (exit_call.args if isinstance(exit_call, ast.Call) and RR._call_name(exit_call) == "sys.exit"
+                     and not exit_call.keywords else [])
+            call = calls[0] if len(calls) == 1 else None
+            pick = call.func if isinstance(call, ast.Call) else None
+            if (isinstance(pick, ast.Subscript) and isinstance(pick.value, ast.Dict)
+                    and ast.dump(pick.slice) == ast.dump(ast.parse("sys.argv[1]", mode="eval").body)
+                    and all(isinstance(k, ast.Constant) and isinstance(k.value, str) for k in pick.value.keys)
+                    and all(isinstance(v, ast.Name) and v.id in defs for v in pick.value.values)):
+                selectors = {k.value: v.id for k, v in zip(pick.value.keys, pick.value.values)}
+                if selectors.get(entry) == entry:
+                    pending.add(entry)
+                    roots.remove(main)
+                    roots.extend(call.args)
+                    roots.extend(call.keywords)
+
+    reached = set()
+    for st in roots:
+        pending.update(RR._refs(st) & defs.keys())
+    while pending:
+        name = pending.pop()
+        reached.add(name)
+        pending.update(((RR._refs(defs[name]) | RR._strings(defs[name])) & defs.keys()) - reached)
+    if entry not in reached:
+        return probe_result.empty()
+
+    parts = [path, entry, *(ast.dump(st) for st in shared)]
+    parts.extend(ast.dump(st) for st in tree.body if isinstance(st, function_types) and st.name in reached)
+    return probe_result.value(hashlib.sha256("\n".join(parts).encode()).hexdigest())
+
+
+def _entry_at_path(root, test):
+    path = test.get("file")
+    if not isinstance(path, str) or not path.endswith(".py") or not test.get("entry"):
+        return probe_result.empty()
+    try:
+        with open(os.path.join(root, path), "rb") as source:
+            return _entry_fingerprint(test, source.read())
+    except OSError as e:
+        return probe_result.could_not_look("cannot read the test source: %s" % e)
+
+
+def _red_proof_matches(root, test, seen, blob):
+    if seen.get("rc") in (0, None) or seen.get("command") != test.get("command") or blob == "missing":
+        return False
+    old_blob = seen.get("test_blob")
+    before = seen.get("test_entry")
+    if seen.get("file") and seen["file"] != test.get("file"):
+        return False
+    if old_blob == blob and before is None:
+        return True
+    if seen.get("file") != test.get("file"):
+        return False
+    now = _entry_at_path(root, test)
+    if now.kind != "value":
+        return False
+    if before is None and isinstance(old_blob, str) and re.fullmatch(r"[0-9a-f]{40}", old_blob):
+        source = RR.Git(root)._git("cat-file", "blob", old_blob)
+        old = _entry_fingerprint(test, source)
+        if old.kind == "value":
+            before = old.value
+    return now.value == before
+
+
 def grandfather(root, mod):
     """Write version/evidence/red_seen_grandfather.json ONCE: {test id: blob of its file now} for every test of the table
     with a file, so a test that existed when the clause arrived owes no red proof until it is edited. A list already
@@ -548,6 +669,9 @@ def _red_seen(root, mod, test_id, patch, runner, now):
     reds[test_id] = {"rc": rc, "last": last, "at": at, "file": t.get("file"), "test_blob": test_blob(root, t),
                      "command": t["command"], "patch_files": paths, "patch": patch_text,
                      "patch_sha": hashlib.sha256(patch_text.encode("utf-8", "replace")).hexdigest()[:16]}
+    test_entry = _entry_at_path(root, t)
+    if test_entry.kind == "value":
+        reds[test_id]["test_entry"] = test_entry.value
     _write_evidence(root, mod, RED_SEEN, reds)
     return {"ok": True, "why": "%s went red under the fault (rc %s: %s); recorded in %s" % (test_id, rc, last, RED_SEEN)}
 
@@ -572,7 +696,7 @@ def certify(root, mod, to="blind_challenge"):
     tests, rows = tt["tests"], out["rows"]
     run_fix = "python3 src/RimMandrake/rimflow/maturation.py certificate %s --run (reruns only the offline deciders " \
               "that are stale, red or unstamped, and stamps each with its build; no tokens)" % mod
-    builds = {}
+    builds, blobs, red_matches = {}, {}, {}
     reds, gf = _read_evidence(root, mod, RED_SEEN), _read_evidence(root, mod, GRANDFATHER)
     blind = [n for n, v in ((RED_SEEN, reds), (GRANDFATHER, gf)) if v is None]
     if blind:       # could not look: red_seen only warns until the evidence reads again
@@ -658,25 +782,31 @@ def certify(root, mod, to="blind_challenge"):
             row(bid, d, "green", "PASS" if obs is None else "REFUSED",
                 obs or "rc 0, PASS: %s" % (r.get("last") or ""), "rc 0, result PASS, no known_red",
                 None if obs is None else fix)
-            blob = test_blob(root, t)
+            if d not in blobs:
+                blobs[d] = test_blob(root, t)
+            blob = blobs[d]
             seen = (reds or {}).get(d) if isinstance((reds or {}).get(d), dict) else {}
+            if d not in red_matches:
+                red_matches[d] = not blind and _red_proof_matches(root, t, seen, blob)
             if blind:
                 row(bid, d, "red_seen", "WARN", "did not run: %s cannot be read" % " and ".join(blind),
                     "a readable %s" % " and ".join(blind), "repair or restore %s from git" % " and ".join(blind))
-            elif seen.get("rc") not in (0, None) and seen.get("test_blob") == blob \
-                    and seen.get("command") == t.get("command"):
-                row(bid, d, "red_seen", "PASS", "seen red (rc %s) under a planted fault at %s, against %s as it is now"
-                    % (seen.get("rc"), seen.get("at") or "no time", f), "a recorded red run of %s's file as it is now" % d,
+            elif red_matches[d]:
+                scope = f if seen.get("test_blob") == blob else "%s in %s (entry and helpers unchanged)" % (t["entry"], f)
+                row(bid, d, "red_seen", "PASS", "seen red (rc %s) under a planted fault at %s, against %s"
+                    % (seen.get("rc"), seen.get("at") or "no time", scope), "a recorded red run of %s as it is now" % d,
                     None)
             elif (gf or {}).get(d) is not None and gf.get(d) == blob:
                 row(bid, d, "red_seen", "WARN", "grandfathered: %s is unchanged since %s was written (no red proof "
                     "owed for a test that existed then)" % (f, GRANDFATHER),
                     "a recorded red run of %s's file as it is now" % d, None)
             else:
-                why = ("its red proof (%s) was of another version of %s" % (seen.get("at") or "no time", f)
-                       if seen and seen.get("test_blob") != blob else
-                       "its red proof (%s) ran `%s`; the table's command is now `%s`" % (
+                why = ("its red proof (%s) ran `%s`; the table's command is now `%s`" % (
                            seen.get("at") or "no time", str(seen.get("command"))[:60], str(t.get("command"))[:60])
+                       if seen and seen.get("command") != cmd else
+                       "its red proof (%s) was of another version of %s" % (seen.get("at") or "no time", f)
+                       if seen and seen.get("test_blob") != blob else
+                       "its recorded entry cannot be matched to this check"
                        if seen else "no recorded red run") + (
                     "; it was grandfathered, then edited" if d in gf else "")
                 row(bid, d, "red_seen", "REFUSED", "%s: a deciding test nobody has seen fail (%s)" % (d, why),

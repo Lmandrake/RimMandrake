@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-slender-pipeline/ingame-delta/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_rerun_relation.py"
+}
