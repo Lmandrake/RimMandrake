@@ -2,6 +2,8 @@
 """selftest_prereview.py — nothing reaches the owner unread (owner, 2026-10-22). The record's own checks (prereview.py
 --selftest), and the wiring: serve_gated, sheet_to_artifact and review_queue.serve each refuse a sheet with no complete
 pre-review record before anything is served or written, and let a pre-reviewed one through."""
+import contextlib
+import io
 import json
 import subprocess
 import sys
@@ -59,26 +61,39 @@ def main() -> int:
 
         # serve_gated: a stamped sheet (stamp check stubbed) with no record is refused before freshness or serving
         calls = []
-        SV.SG.verify_stamp = lambda html: (True, "stub stamp")
-        SV.startup_freshness = lambda p, ctx=None: calls.append("fresh") or 0
-        SV.REPO = sp.parent     # the fixture lives in a temp dir; off_tree_gate has its own test
-        SV.serve_with_followed_guard = lambda argv, fresh=None, **k: calls.append("serve") or 0
-        rc = SV.main(["--no-open", "--sheet", str(sp), "--decisions", str(dp)])
-        check(rc == 4 and not calls, f"serve_gated refuses an unread stamped sheet, serves nothing (rc {rc}, calls {calls})")
-        complete(sp)
-        rc = SV.main(["--no-open", "--sheet", str(sp), "--decisions", str(dp)])
-        check(rc == 0 and calls == ["fresh", "serve"], f"serve_gated serves a pre-reviewed sheet (rc {rc}, calls {calls})")
-        # the non-art route is gated the same way
-        PR.record_path(sp).unlink()
-        calls.clear()
-        SV.SG.verify_stamp = lambda html: (False, "no stamp")
-        SV.NA.declares_nonart = lambda html: True
-        SV.NA.verify = lambda p, d: (True, "stub non-art")
-        rc = SV.main(["--no-open", "--sheet", str(sp), "--decisions", str(dp)])
-        check(rc == 4 and not calls, f"serve_gated refuses an unread non-art sheet (rc {rc})")
-        complete(sp)
-        rc = SV.main(["--no-open", "--sheet", str(sp), "--decisions", str(dp)])
-        check(rc == 0 and calls == ["serve"], f"serve_gated serves a pre-reviewed non-art sheet (rc {rc}, calls {calls})")
+        orig_sv = (SV.SG.verify_stamp, SV.startup_freshness, SV.REPO, SV.serve_with_followed_guard,
+                   SV.NA.declares_nonart, SV.NA.verify)
+
+        def run_sv(argv):
+            buf = io.StringIO()
+            with contextlib.redirect_stderr(buf):
+                return SV.main(argv), buf.getvalue()
+
+        try:
+            SV.SG.verify_stamp = lambda html: (True, "stub stamp")
+            SV.startup_freshness = lambda p, ctx=None: calls.append("fresh") or 0
+            SV.REPO = sp.parent     # the fixture lives in a temp dir; off_tree_gate has its own test
+            SV.serve_with_followed_guard = lambda argv, fresh=None, **k: calls.append("serve") or 0
+            rc, err = run_sv(["--no-open", "--sheet", str(sp), "--decisions", str(dp)])
+            check(rc == 4 and "unread" in err and not calls,
+                  f"serve_gated refuses an unread stamped sheet, serves nothing (rc {rc}, calls {calls})")
+            complete(sp)
+            rc, err = run_sv(["--no-open", "--sheet", str(sp), "--decisions", str(dp)])
+            check(rc == 0 and calls == ["fresh", "serve"], f"serve_gated serves a pre-reviewed sheet (rc {rc}, calls {calls})")
+            # the non-art route is gated the same way
+            PR.record_path(sp).unlink()
+            calls.clear()
+            SV.SG.verify_stamp = lambda html: (False, "no stamp")
+            SV.NA.declares_nonart = lambda html: True
+            SV.NA.verify = lambda p, d: (True, "stub non-art")
+            rc, err = run_sv(["--no-open", "--sheet", str(sp), "--decisions", str(dp)])
+            check(rc == 4 and "unread" in err and not calls, f"serve_gated refuses an unread non-art sheet (rc {rc})")
+            complete(sp)
+            rc, err = run_sv(["--no-open", "--sheet", str(sp), "--decisions", str(dp)])
+            check(rc == 0 and calls == ["serve"], f"serve_gated serves a pre-reviewed non-art sheet (rc {rc}, calls {calls})")
+        finally:
+            (SV.SG.verify_stamp, SV.startup_freshness, SV.REPO, SV.serve_with_followed_guard,
+             SV.NA.declares_nonart, SV.NA.verify) = orig_sv
 
         # sheet_to_artifact (the phone): a non-art sheet with no record is refused and no page is written
         PR.record_path(sp).unlink()
@@ -95,6 +110,7 @@ def main() -> int:
 
         # review_queue.serve: refuses before reusing or starting any server
         import review_queue as RQ
+        orig_out = RQ.OUT
         RQ.OUT = td
         PR.record_path(sp).unlink()
         try:
@@ -103,6 +119,8 @@ def main() -> int:
         except SystemExit as e:
             check("unread" in str(e) and not (td / f"{sp.stem}.serve.log").exists(),
                   "review_queue.serve refuses an unread page before starting a server")
+        finally:
+            RQ.OUT = orig_out
     print(f"{'FAILED' if FAILS else 'ALL PASS'} ({len(FAILS)} failing)")
     return 1 if FAILS else 0
 
