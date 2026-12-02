@@ -91,14 +91,6 @@ def run_chain(mod, chain, handler, watch=None, waits=None):
     return dict((c.name, c.verdict) for c in t.components), dict((c.name, c.detail) for c in t.components)
 
 
-def _pawn_spawn(ids):
-    it = iter(ids)
-
-    def spawn(**p):
-        return {"success": True, "pawns": [{"id": next(it), "name": "N"}]}
-    return spawn
-
-
 # ------------------------------------------------------------------ JawaIonWeapons
 def _ion_handler(shield_works=True, exponent=2.0):
     """Pawns: Pirate (bodySize 1.0) and Rat (0.2). Severity = 0.03*dmg/bodySize^exponent, clamped to 1.0.
@@ -245,7 +237,6 @@ def t_ashkarr_landmark_art():
 
 
 def t_jawavoice_stuckindoors():
-    suite = runner.load_validation(runner.find_mod_dir("JawaVoice"))
     import importlib.util
     spec = importlib.util.spec_from_file_location("jv_validation_probe",
                                                   os.path.join(runner.find_mod_dir("JawaVoice"), "validation.py"))
@@ -391,17 +382,25 @@ def t_droidworks_quirk_and_prices():
 
 
 def t_droidworks_nimbus():
-    def h(tool, **p):
-        if tool == "jawa/list_things":
-            return {"success": True, "things": [{"id": "Nimbus9", "def": "RSW_DW_ChargeNimbus"}]}
-        if tool == "jawa/spawn_pawn":
-            return {"success": True, "pawns": [{"id": "Droid1"}]}
-        if tool == "jawa/pawn_get":
-            return {"success": True, "pawns": [{"needs": [{"need": "RSW_DW_Power", "level": 0.4}]}]}
-        return {"success": True}
-    v, d = run_chain("Droidworks", "passive_charging", h)
+    def mk(found=True, level=0.4):
+        def h(tool, **p):
+            if tool == "jawa/list_things":
+                return {"success": True, "things": ([{"id": "Nimbus9", "def": "RSW_DW_ChargeNimbus"}] if found else [])}
+            if tool == "jawa/spawn_pawn":
+                return {"success": True, "pawns": [{"id": "Droid1"}]}
+            if tool == "jawa/pawn_get":
+                return {"success": True, "pawns": [{"needs": [{"need": "RSW_DW_Power", "level": level}]}]}
+            return {"success": True}
+        return h
+    v, d = run_chain("Droidworks", "passive_charging", mk(found=True, level=0.4))
     check("Droidworks nimbus: found through list_things rows {id, def} -> PASS",
           v.get("nimbus_charges_in_range") == PASS, (v, d))
+    v, d = run_chain("Droidworks", "passive_charging", mk(found=False, level=0.4))
+    check("Droidworks nimbus: missing nimbus in list_things still FAILS",
+          v.get("nimbus_charges_in_range") == FAIL, (v, d))
+    v, d = run_chain("Droidworks", "passive_charging", mk(found=True, level=0.10))
+    check("Droidworks nimbus: power that stays flat at 0.10 still FAILS",
+          v.get("nimbus_charges_in_range") == FAIL, (v, d))
 
 
 # ------------------------------------------------------------------ Aftermath
@@ -437,14 +436,20 @@ def t_aftermath():
 def t_inhabited():
     calls = []
 
-    def h(tool, **p):
-        calls.append((tool, p))
-        if tool == "jawa/world_objects_get":
-            return {"success": True, "objects": [{"id": 77, "def": "Inhabited_Place"}]}
-        if tool == "jawa/drain_log":
-            return {"success": True, "messages": [{"text": "[RimMandrake.Inhabited] created x dumped 9 goods"}]}
-        return {"success": True}
-    v, d = run_chain("Inhabited", "fate_and_stock", h)
+    def mk(dumped=True):
+        logs = ["[RimMandrake.Inhabited] created"] + (["[RimMandrake.Inhabited] dumped 9 goods"] if dumped else [])
+
+        def h(tool, **p):
+            calls.append((tool, p))
+            if tool == "jawa/world_objects_get":
+                return {"success": True, "objects": [{"id": 77, "def": "Inhabited_Place"}]}
+            if tool == "jawa/drain_log":
+                needle = p.get("contains") or ""
+                return {"success": True, "messages": [{"text": m} for m in logs if needle in m]}
+            return {"success": True}
+        return h
+
+    v, d = run_chain("Inhabited", "fate_and_stock", mk(dumped=True))
     order = [c[0] for c in calls]
     check("Inhabited: the previous chain's place is removed BEFORE the create action",
           "jawa/world_objects_remove" in order and order.index("jawa/world_objects_remove")
@@ -452,6 +457,8 @@ def t_inhabited():
     rm = [c for c in calls if c[0] == "jawa/world_objects_remove"]
     check("Inhabited: it removes exactly the existing place id", rm and rm[0][1].get("ids") == "77", rm)
     check("Inhabited: the chain still measures stock_dumped", v.get("stock_dumped") == PASS, (v, d))
+    v, d = run_chain("Inhabited", "fate_and_stock", mk(dumped=False))
+    check("Inhabited: missing dumped log still FAILS stock_dumped", v.get("stock_dumped") == FAIL, (v, d))
 
 
 # ------------------------------------------------------------------ PawnFlavor
@@ -568,6 +575,10 @@ def t_ninefold():
     check("Ninefold: matcher accepts the letter 'Sad wander: Chaz'", m({"label": "Sad wander: Chaz"}) is True)
     check("Ninefold: matcher rejects another pawn's letter", m({"label": "Sad wander: Vas"}) is False)
     check("Ninefold: component still measured", v.get("mental_break_ledger") == PASS, (v, d))
+    v, d = run_chain("Rites", "mental_break_started",
+                     lambda tool, **p: {"success": True, "messages": []} if tool == "jawa/drain_log" else h(tool, **p),
+                     watch=FakeWatch())
+    check("Ninefold: missing [Ninefold] ledger log still FAILS", v.get("mental_break_ledger") == FAIL, (v, d))
 
     calls[:] = []
     v, d = run_chain("Rites", "building_repaired_and_deconstructed", h)
