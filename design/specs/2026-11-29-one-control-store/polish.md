@@ -1,0 +1,5 @@
+# Later list: polish for the one control store (`design/specs/2026-11-29-one-control-store/boundary.md`)
+
+One line per claim that failed test 1 (no ticket, no fix). Findings are numbered from the 2026-12-01 Work Desktop control store deep review (`infrastructure/agents/outside_review/control_store_review/00_review.md`).
+
+- 5. `src/RimMandrake/rimflow/control_settings.py`: `_check_rules()` calls `setting()` for every setting in a cross-setting rule during `migrate(step)`, which would fail with `SettingMissing` if a future rule ever spanned two unmigrated steps (`RULES = {}` in production and all eight migration steps are complete). risk: skipping unmigrated rows during `import` could hide a malformed cross-step rule on a fresh migration unless `registry()` requires each rule's settings to share one migration step.
