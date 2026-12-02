@@ -1458,3 +1458,17 @@ Outcome: CLEAN
 - what: Judged by full read of all four files plus `selftest_conductor_jobs.py` (macOS lacks `/proc/self/cgroup` so the selftest cannot run here). Verified `boundary_check.py` reads 3 of 3 promises covered (plus hang guard test), `job_clone_return.py` checks Git operations, active job units, and process cwd/cmdline before bundling/patching and again before removal, and both `run_codex_job.py` and `run_gemini_job.py` honor `cwd.txt`, pass `WHOLE_JOB_HANG_S` (24 h), and call `finish_job` in `finally`. Marked all four clean; `new_machinery_review.py holds` exited 0.
 - landed: main
 - machine: Work Desktop (macOS); `selftest_conductor_jobs.py` failed with `FileNotFoundError: [Errno 2] No such file or directory: '/proc/self/cgroup'`
+
+## RIMMANDRAKE_READ_FIX_9B5723A1A3_WITH_FRESH_EYES   Tue Dec  1 18:09:48 PST 2026
+- files: src/RimMandrake/rimflow/selftest_run_host.py
+- result: CLEAN
+- what: Read `selftest_run_host.py` whole. Tests all 27 host-launch, remote-stop, attempt reconciliation, refusal cleanup, and stale-attempt reconciliation cases with isolated temp state. Ran 26/27 PASS on macOS (the 1 failure, `t_status_reads_a_remote_run_from_its_host`, hit macOS's missing `/mnt`). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); `t_status_reads_a_remote_run_from_its_host` failed with `OSError [Errno 30] Read-only file system: '/mnt'`
+
+## RIMMANDRAKE_READ_FIX_6BFD55F596_WITH_FRESH_EYES   Tue Dec  1 18:09:48 PST 2026
+- files: src/RimMandrake/bridgetools/load_session.py, src/RimMandrake/Utils/bridge_latency.py, src/RimMandrake/Utils/rimbridge_lineup.py, src/RimMandrake/Utils/selftest_validate_before_destroys.py
+- result: CLEAN
+- what: Read all four files whole. Verified `load_session.py` checks `playable` readiness, distinguishes failed tool calls from absence/success, and unlocks pawn rotation in `finally`; `bridge_latency.py` checks mutation reply success, gates terrain writes on `do_real` and readable original terrain, guards null status blocks, and restores terrain in `finally`; `rimbridge_lineup.py` validates `--per-row`, avoids writes without `--apply`, verifies bool `godMode` before changing it, and restores god mode in `finally`. Ran `selftest_validate_before_destroys.py` (`0 failure(s)`, rc 0) and `load_session.py --selftest` (`SELFTEST OK`, rc 0). Marked all four clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); nothing
