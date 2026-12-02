@@ -132,9 +132,9 @@ def line(start, end):
 
 @dataclass(frozen=True)
 class Burn:
-    born: int
+    born: float
     starts_at: float
-    ends: int
+    ends: float
     fuel: Fuel
 
 
@@ -163,9 +163,10 @@ class Work:
 
 class Simulation:
     def __init__(self, world, engine, smoke=None, wind=lambda _: Wind(0, 0),
-                 seed=11, spotting=False, defence=None, measure=False):
+                 seed=11, spotting=False, defence=None, measure=False, ember_reach=1.):
         self.world, self.engine, self.air, self.wind = world, engine, smoke, wind
         self.spotting, self.defence = spotting, defence
+        self.ember_reach = ember_reach
         self.random = Random(seed)
         self.ember_random = Random(seed + 10000)
         self.work = Work() if measure else None
@@ -177,12 +178,13 @@ class Simulation:
     def available(self, cell):
         return inside(cell) and cell not in self.fire and self.world.at(cell) in FUEL
 
-    def light(self, cell, size=0.1):
-        if not self.available(cell) or (self.defence and self.defence.intercept(self.tick, cell)):
+    def light(self, cell, size=0.1, born=None):
+        born = self.tick if born is None else born
+        if not self.available(cell) or (self.defence and self.defence.intercept(born, cell)):
             return False
         fuel = self.world.at(cell)
         lifetime = self.engine.lifetime(FUEL[fuel], self.world.dryness)
-        self.fire[cell] = Burn(self.tick, size, self.tick + lifetime, fuel)
+        self.fire[cell] = Burn(born, size, born + lifetime, fuel)
         self.ignited.add(cell)
         self.engine.light(self, cell)
         return True

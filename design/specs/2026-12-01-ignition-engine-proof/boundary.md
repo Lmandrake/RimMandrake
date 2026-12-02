@@ -16,3 +16,18 @@ without RimWorld. Pillow is needed only to render the data.
 The model approximates vanilla growth with phased batches and schedules attempts on the shared clock. Fuel exhaustion,
 wind, spotting and smoke concentrations are experimental. It has one room per fixture, no pawn jobs, no health
 calibration, and no timing claims about the game. The strips need a visual check after rendering.
+
+| Files | Promise and test |
+| --- | --- |
+| sim/kernel.py | An oblique wind and a turn move the active edge, `test_kernel_follows_an_oblique_wind_and_turn` |
+| sim/kernel.py | A bare strip stops direct spread, `test_kernel_direct_edge_stops_at_break` |
+| sim/field.py | The local field transports smoke through an open door, `test_field_finds_door_but_not_sealed_wall` |
+| sim/rooms.py, sim/plumes.py, sim/field.py | Roof-to-floor fill with a one-hearth open-door window, `test_campfire_vent_capacity_and_layering` |
+| sim/plumes.py | New emissions turn and earlier emissions retain a spatial trail, `test_plumes_leave_old_smoke_in_place_when_wind_turns` |
+| sim/rooms.py | A burned door opens the vent path, `test_a_burned_door_vents_like_an_open_door` |
+| sim/plumes.py | A steady hard wind still shows a connected plume near its source, `test_very_hard_wind_does_not_turn_a_steady_plume_into_dots` |
+| sim/experiments.py | Water crews have independent finite reservoirs, `test_crew_budget_is_local_and_refills` |
+| sim/experiments.py | The range tests distinguish extinction, outrunning and line pressure, `test_regimes_and_pressure_distinguish_calm_from_fast_dry` |
+
+`sim/metrics.py` counts the specified workloads and `sim/picks.py` creates the three decision sheets. The numeric
+results and fixed framing are checked against the reproduced output and inspected on the rendered images.

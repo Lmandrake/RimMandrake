@@ -94,7 +94,7 @@ class VanillaFire:
         return True
 
     @staticmethod
-    def wind_ember(sim, cell, wind, work):
+    def wind_ember(sim, cell, wind, work, born=None):
         """Both fire engines use the same optional long-spotting rule."""
         if not sim.spotting or wind.strength < 3:
             return
@@ -106,7 +106,7 @@ class VanillaFire:
         rng = sim.ember_random
         if rng.random() >= chance:
             return
-        reach = 2 + wind.strength * rng.uniform(.45, 1.20)
+        reach = sim.ember_reach * (2 + wind.strength * rng.uniform(.45, 1.20))
         lateral = rng.uniform(-.22, .22) * reach
         wx, wy = wind.vector
         target = (round(cell[0] + reach * wx - lateral * wy),
@@ -114,5 +114,5 @@ class VanillaFire:
         if work:
             work.charge(6, target if inside(target) else None)
         if (sim.available(target) and rng.random() < sim.world.flammability(target)
-                and VanillaFire.clear_shot(sim, cell, target, work) and sim.light(target)):
+                and VanillaFire.clear_shot(sim, cell, target, work) and sim.light(target, born=born)):
             sim.spots.add(target)

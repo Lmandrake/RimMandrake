@@ -3,11 +3,8 @@ import argparse
 from pathlib import Path
 
 from draw import render_strip
-from gas import GasSmoke
+from engines import ENGINES
 from scenarios import SCENARIOS, run_scene
-from vanilla import VanillaFire
-
-ENGINES = {"a": ("A · Vanilla Stretched", VanillaFire, GasSmoke)}
 
 
 def strips(output, keys):

@@ -1,0 +1,130 @@
+"""An edge advances along heated links. Burned interiors need no spread work."""
+from functools import lru_cache
+from heapq import heapify, heappop, heappush
+from itertools import count
+from math import hypot, inf
+from typing import NamedTuple
+
+from model import FUEL, TICKS_PER_SECOND, inside
+from vanilla import NEAR, VanillaFire
+
+EXPIRE, EMBER, ARRIVE = range(3)
+
+
+class Link(NamedTuple):
+    began: float
+    duration: float
+    credit: float
+
+    @property
+    def due(self):
+        return self.began + (1 - self.credit) * self.duration
+
+
+@lru_cache(maxsize=2048)
+def travel(wind, dryness, flammability, dx, dy, pace=1.0):
+    wx, wy = wind.vector
+    length = hypot(dx, dy)
+    dot = (dx * wx + dy * wy) / length
+    slow = dryness * (.065 + .13 * dryness ** 2)
+    slow /= 1 + wind.strength * (.025 + .16 * max(0, -dot))
+    fast = .048 * wind.strength ** 1.67 * dryness ** 2 * max(0, dot) ** 3
+    speed = min(6, (slow + fast) * pace * flammability)
+    return TICKS_PER_SECOND * length / speed if speed else inf
+
+
+class KernelFire:
+    def __init__(self, pace=1.0):
+        self.pace = pace
+        self.links = {}
+        self.queue = []
+        self.wind = None
+        self.serials = count()
+
+    @staticmethod
+    def lifetime(profile, dryness):
+        # Active residence can be short even while a spent interior emits no fire.
+        return int(profile.duration * (.26 + .20 * dryness))
+
+    def push(self, when, action, source, payload):
+        heappush(self.queue, (when, action, next(self.serials), source, payload))
+
+    def plan(self, sim, source, target, when, credit=0):
+        wind = self.wind if self.wind is not None else sim.wind(when)
+        dx, dy = target[0] - source[0], target[1] - source[1]
+        fuel = FUEL[sim.world.at(target)]
+        duration = travel(wind, sim.world.dryness, fuel.flammability, dx, dy, self.pace)
+        if duration == inf:
+            return
+        link = Link(when, duration, min(1, credit))
+        self.links[source, target] = link
+        self.push(link.due, ARRIVE, source, target)
+
+    def light(self, sim, cell):
+        burn = sim.fire[cell]
+        self.push(burn.ends, EXPIRE, cell, None)
+        if sim.spotting:
+            self.push(burn.born + 150, EMBER, cell, None)
+        for dx, dy in NEAR:
+            target = cell[0] + dx, cell[1] + dy
+            if sim.work:
+                sim.work.charge(4, target if inside(target) else None)
+            if sim.available(target):
+                if dx and dy:
+                    # A diagonal edge cannot travel between two non-fuel corners.
+                    if not (FUEL.get(sim.world.at((cell[0] + dx, cell[1])))
+                            or FUEL.get(sim.world.at((cell[0], cell[1] + dy)))):
+                        continue
+                self.plan(sim, cell, target, burn.born)
+
+    @staticmethod
+    def flame(sim, cell, burn):
+        return sim.tick - burn.born <= 210 or any(
+            sim.available((cell[0] + dx, cell[1] + dy)) for dx, dy in NEAR)
+
+    def expire(self, sim, cell):
+        for dx, dy in NEAR:
+            self.links.pop((cell, (cell[0] + dx, cell[1] + dy)), None)
+
+    def replan(self, sim, wind, work):
+        links = self.links
+        self.links = {}
+        self.queue = [event for event in self.queue if event[1] != ARRIVE]
+        heapify(self.queue)
+        self.wind = wind
+        for (source, target), link in links.items():
+            if work:
+                work.charge(8, target)
+            if sim.available(target):
+                elapsed = sim.tick - link.began
+                self.plan(sim, source, target, sim.tick, link.credit + elapsed / link.duration)
+
+    def step(self, sim, wind, work):
+        if self.wind is None:
+            self.wind = wind
+        # Consume the previously heating links through the change time. Surviving
+        # links carry their accumulated credit into the new wind.
+        while self.queue and self.queue[0][0] <= sim.tick:
+            when, action, _, source, target = heappop(self.queue)
+            burn = sim.fire.get(source)
+            if work:
+                work.charge(3, source)
+            if burn is None:
+                continue
+            if action == EXPIRE:
+                sim.expire(source)
+            elif action == EMBER:
+                # Only the active perimeter throws long embers.
+                if any((source, (source[0] + dx, source[1] + dy)) in self.links for dx, dy in NEAR):
+                    VanillaFire.wind_ember(sim, source, self.wind, work, when)
+                    self.push(when + 150, EMBER, source, None)
+                if work:
+                    work.charge(8, source)
+            else:
+                if work:
+                    work.charge(3, target)
+                link = self.links.pop((source, target), None)
+                if link and sim.available(target) and not sim.light(target, born=when):
+                    self.plan(sim, source, target, when)
+        if self.wind != wind:
+            self.replan(sim, wind, work)

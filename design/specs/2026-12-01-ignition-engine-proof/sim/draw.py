@@ -11,6 +11,7 @@ FG = "#f2f6f8"
 SUB = "#bfced8"
 ALERT = (137, 252, 255)
 FLAME = (255, 140, 38)
+HOT = "#713d2d"
 SMOKE = (227, 221, 204)
 PALETTE = {
     Fuel.DRY: (112, 111, 55), Fuel.GREEN: (82, 121, 72), Fuel.BRUSH: (56, 82, 52),
@@ -79,10 +80,14 @@ def frame(sim, view, scale, exposure=True):
                                 ((x, y-1), (a, b, c, b)), ((x, y+1), (a, d, c, d))):
             if neighbour not in harm:
                 draw.line(edge, fill=ALERT, width=1 if scale <= 3 else 2)
+    visible = getattr(sim.engine, "flame", None)
     for (x, y), burn in sim.fire.items():
         if x0 <= x < x1 and y0 <= y < y1:
             a, b = (x - x0) * scale, (y - y0) * scale
-            draw.rectangle((a, b, a + scale - 1, b + scale - 1), fill=FLAME)
+            if visible is None or visible(sim, (x, y), burn):
+                draw.rectangle((a, b, a + scale - 1, b + scale - 1), fill=FLAME)
+            elif (x - x0, y - y0) not in harm:
+                draw.rectangle((a, b, a + scale - 1, b + scale - 1), fill=HOT)
     for x, y in sim.spots:
         if x0 <= x < x1 and y0 <= y < y1 and (x, y) in sim.fire:
             a, b = (x - x0) * scale, (y - y0) * scale
@@ -96,7 +101,7 @@ def frame(sim, view, scale, exposure=True):
 
 def legend(draw, y, exposure=True):
     items = [("Grass", PALETTE[Fuel.DRY]), ("Green", PALETTE[Fuel.GREEN]),
-             ("Brush", PALETTE[Fuel.BRUSH]), ("Fire", FLAME), ("Burned", PALETTE[Fuel.BURNED]),
+             ("Brush", PALETTE[Fuel.BRUSH]), ("Fire", FLAME), ("Hot", HOT), ("Burned", PALETTE[Fuel.BURNED]),
              ("Bare", PALETTE[Fuel.BARE]), ("Water / wet line", PALETTE[Fuel.WET])]
     if exposure:
         items += [("Smoke", SMOKE), ("Harm edge", ALERT)]
@@ -112,7 +117,7 @@ def render_strip(path, scene, name, simulations):
     scale = max(2, min(7, 440 // (x1 - x0)))
     width, height = (x1 - x0) * scale, (y1 - y0) * scale
     pitch = max(width + 32, 424)
-    row = height + 43
+    row = height + (67 if scene.key == "barn" else 43)
     sheet = Image.new("RGB", (3 * pitch + 24, 2 * row + 140), BG)
     draw = ImageDraw.Draw(sheet)
     label(draw, (26, 16), scene.title, 29, True)
@@ -124,7 +129,12 @@ def render_strip(path, scene, name, simulations):
         arrow(draw, (x + width - 95, y - 27), scene.wind(sim.tick))
         if scene.key == "barn" and hasattr(sim.air, "layers"):
             values = sim.air.layers
-            label(draw, (x + 118, y - 25), "Roof / head / floor  " +
+            label(draw, (x, y + height + 5), "Roof / head / floor  " +
                   " / ".join(f"{v:.2f}" for v in reversed(values)), 13, fill=SUB)
-    legend(draw, sheet.height - 35)
+    legend(draw, sheet.height - 57)
+    if scene.key == "barn":
+        label(draw, (28, sheet.height - 29),
+              "Wood wall · stone side walls · open door at right · yellow hearth. Layer values are relative densities.", 15, fill=SUB)
+    elif scene.spotting:
+        label(draw, (28, sheet.height - 29), "White points on active fires show ember landings.", 15, fill=SUB)
     sheet.save(path, optimize=True)
