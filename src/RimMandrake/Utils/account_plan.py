@@ -1353,14 +1353,41 @@ def active(items, now):
     return [h for h in items if stamp_or(h.get("at"), float("inf")) <= now < stamp_or(h.get("ends"), 0)]
 
 
+def _req_key(q) -> str:
+    return "%s@%s" % (q.get("to"), q.get("at"))
+
+
+def _close_met_requests(plan, live, now, state, ACT) -> None:
+    """Record active requests already met by `live` in actuator state so a later move away never refires them."""
+    if not live:
+        return
+    met = [_req_key(q) for q in active(plan["requests"], now) if q["to"] == live]
+    if not met:
+        return
+    closed = list(state.get("closed_requests") or [])
+    keep = {_req_key(q) for q in plan["requests"]}
+    new_closed = [k for k in closed if k in keep] + [k for k in met if k not in closed]
+    if new_closed != closed:
+        state["closed_requests"] = new_closed
+        ACT.save_state(state)
+
+
 def open_requests(plan, f):
-    """Requests still to do: inside their life, and the switcher's log shows no switch to that account since. While
-    that log cannot be read (None), no request is acted on: nobody can say that it was not done already."""
-    out, log = [], f.get("switches")
-    for q in active(plan["requests"], f["now"]):
-        at = stamp(q["at"])
-        done = log is None or q["to"] == f.get("live") or any(
-            s.get("to") == q["to"] and stamp_or(s.get("ts"), 0) >= at for s in log)
+    """Requests still to do: inside their life, not superseded by a newer request, not recorded closed when met, and
+    the switcher's log shows no switch to or from that account since. While that log cannot be read (None), no request
+    is acted on: nobody can say that it was not done already."""
+    out, log, now = [], f.get("switches"), f["now"]
+    closed = set((f.get("state") or {}).get("closed_requests") or ())
+    reqs = plan["requests"]
+    started = [(stamp_or(q.get("at"), float("inf")), i) for i, q in enumerate(reqs)
+               if stamp_or(q.get("at"), float("inf")) <= now]
+    newest = max(started) if started else None
+    for i, q in enumerate(reqs):
+        at = stamp_or(q.get("at"), float("inf"))
+        if not (at <= now < stamp_or(q.get("ends"), 0)) or (newest is not None and (at, i) < newest):
+            continue
+        done = log is None or q["to"] == f.get("live") or _req_key(q) in closed or any(
+            q["to"] in (s.get("to"), s.get("from")) and stamp_or(s.get("ts"), 0) >= at for s in log)
         if not done:
             out.append(q)
     return out
@@ -2656,7 +2683,11 @@ def change_of(a, now):
                 p.setdefault("pins", []).append({"account": a.account, "at": iso(now),
                                                  "ends": lf.get("ends") or iso(now + WEEK), "why": words(a)})
             else:
-                p.setdefault("requests", []).append({
+                reqs = p.setdefault("requests", [])
+                for q in reqs:
+                    if stamp_or(q.get("ends"), 0) > now:
+                        q["ends"] = iso(now)
+                reqs.append({
                     "to": a.account, "at": iso(now), "now": bool(a.now), "why": words(a),
                     "ends": lf.get("ends") or iso(now + (1 if a.now else p["numbers"]["request_default_h"]) * 3600)})
             return p
@@ -2819,6 +2850,8 @@ def tick(dry=False, seams=None) -> int:
         def decide_brake(meter, live, now, _plan, state, markers, polled=False, manual=None, live_runs=(), burn=None):
             p, w = plan_in_force()
             if p is not None:
+                if not dry:
+                    _close_met_requests(p, live, now, state, ACT)
                 f = frame_for_pass(ACT, meter, live, now, state, markers, manual, live_runs, burn, p)
                 if last.get("draining"):
                     f["draining"] = True
@@ -2872,6 +2905,8 @@ def tick(dry=False, seams=None) -> int:
             d = decide_safety_brake(f, w, polled=polled)
             last.update(plan=None, frame=f, decision=d)
             return d
+        if not dry:
+            _close_met_requests(p, live, now, state, ACT)
         f = frame_for_pass(ACT, meter, live, now, state, markers, manual, live_runs, burn, p)
         # the pass rewrites its own notice before it polls and before it calls the switcher: a drain that this pass
         # found in flight stays in flight for each later decision of the pass
