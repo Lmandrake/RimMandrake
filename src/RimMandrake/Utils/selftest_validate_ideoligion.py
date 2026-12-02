@@ -172,6 +172,39 @@ def main():
             f"rc={rc3} out={out3!r}",
         )
 
+        # 4. _active_mods() reads <activeMods> only, ignoring <knownExpansions>
+        orig_override = V.MODS_CONFIG_OVERRIDE
+        try:
+            V.MODS_CONFIG_OVERRIDE = mods_cfg
+            active = V._active_mods()
+        finally:
+            V.MODS_CONFIG_OVERRIDE = orig_override
+        check(
+            "_active_mods reads activeMods only (not knownExpansions)",
+            "ludeon.rimworld.ideology" in active and "sneaky.expansion.only" not in active,
+            f"active={active!r}",
+        )
+
+        # 5. Active-mod lookup checks styles in D.styles (not shadowed by same-named MemeDef)
+        spec_path = root / "collision_spec.json"
+        spec_path.write_text(
+            json.dumps({
+                "religions": [{
+                    "name": "StyleCollision",
+                    "memes": ["Structure_TheistEmbodied", "HumanPrimacy"],
+                    "styles": ["SharedName"],
+                    "deities": 1,
+                }]
+            }),
+            encoding="utf-8",
+        )
+        rc5, out5, _ = run_cli(["--spec", str(spec_path), "--mods-config", str(mods_cfg)], dump_defs)
+        check(
+            "style active-mod check uses D.styles even when a MemeDef shares defName",
+            rc5 == 1 and "def/inactive-mod" in out5 and "mod.inactive.style" in out5,
+            f"rc={rc5} out={out5!r}",
+        )
+
     print(f"\n{'FAIL' if fails else 'PASS'}: {len(fails)} failure(s)")
     return 1 if fails else 0
 

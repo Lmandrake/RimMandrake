@@ -124,8 +124,11 @@ def _active_mods() -> set[str]:
         root = ET.parse(MODS_CONFIG_OVERRIDE or MODS_CONFIG).getroot()
     except Exception:
         return set()
+    active = root.find("activeMods")
+    if active is None:
+        return set()
     out = set()
-    for li in root.iter("li"):
+    for li in active.findall("li"):
         if li.text:
             out.add(li.text.strip().lower().removesuffix("_steam"))
     return out
@@ -195,17 +198,22 @@ def check(rel: dict, D: Dump, budget) -> Report:
     meme_set = set(known_memes)
 
     # -- MayRequire / active mods ------------------------------------------ #
-    for n in known_memes + known_cands + known_precepts + [s for s in styles if s in D.styles]:
-        d = D.memes.get(n) or D.precepts.get(n) or D.styles[n]
-        if not D.is_modded(d):
-            continue
-        pkg = D.pkg(d)
-        if D.active and pkg.removesuffix("_steam") not in D.active:
-            r.add(r.E, "def/inactive-mod",
-                  f"{n} comes from {pkg}, which is NOT in ModsConfig activeMods")
-        else:
-            r.add(r.I, "def/needs-mayrequire",
-                  f'{n} → MayRequire="{d.get("packageId")}"  ({d.get("modName")})')
+    for table, names in (
+        (D.memes, known_memes + known_cands),
+        (D.precepts, known_precepts),
+        (D.styles, [s for s in styles if s in D.styles]),
+    ):
+        for n in names:
+            d = table[n]
+            if not D.is_modded(d):
+                continue
+            pkg = D.pkg(d)
+            if D.active and pkg.removesuffix("_steam") not in D.active:
+                r.add(r.E, "def/inactive-mod",
+                      f"{n} comes from {pkg}, which is NOT in ModsConfig activeMods")
+            else:
+                r.add(r.I, "def/needs-mayrequire",
+                      f'{n} → MayRequire="{d.get("packageId")}"  ({d.get("modName")})')
 
     # -- structure --------------------------------------------------------- #
     # exactly-one applies to the HELD set. Candidate structures are a weighted

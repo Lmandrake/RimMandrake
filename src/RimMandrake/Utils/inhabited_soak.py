@@ -82,12 +82,11 @@ def capture_report(logs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--setup", action="store_true")
-    ap.add_argument("--verify", action="store_true")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--setup", action="store_true")
+    mode.add_argument("--verify", action="store_true")
     ap.add_argument("--baseline", default=BASELINE)
     a = ap.parse_args()
-    if not (a.setup or a.verify):
-        ap.error("pass --setup or --verify")
 
     host, port, token = resolve_endpoint()
     if not token:
@@ -137,7 +136,8 @@ def main():
         if not os.path.exists(a.baseline):
             print("no baseline at %s - run --setup before the quit, not after" % a.baseline)
             return 2
-        base = json.load(io.open(a.baseline, encoding="utf-8"))
+        with io.open(a.baseline, encoding="utf-8") as fh:
+            base = json.load(fh)
         r, logs = run(rb, "Report roster")
         if not r.get("success"):
             print("ERROR: Report roster failed (%s)" % r.get("message"))
