@@ -7,8 +7,10 @@ meter under a temp dir. No real transcript or allocation is read.
     python3 .claude/hooks/selftest_block_agent_over_slots.py
     HOOK=<path> python3 ...   run against another hook file (a no-op stub shows the red-before)
 """
+import atexit
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,6 +39,7 @@ now = time.time()
 with patch.dict(os.environ, {"AGENT_SEAT": ""}):
     check("a Foundry cwd no longer identifies a seat", shipped_hook.seat_of({"cwd": "/home/mandrake/rm/foundry"}) == "")
 tmp = Path(tempfile.mkdtemp(prefix="slothook_"))
+atexit.register(shutil.rmtree, tmp, True)
 # The owner tunes conductor_window in slot_rules.json: the shipped one is range-checked, the hook runs on a pinned copy
 # (RIMMANDRAKE_PIN_TUNABLES_OUT_OF_SELFTESTS; tunable_sweep.py --deep found the 20 min / cap 2 cases red on a change).
 _shipped = SA.load_rules()
@@ -228,19 +231,23 @@ rc, dec, why = run(session=True)
 check("a lapsed word no longer lifts it", dec == "deny", (dec, why[:300]))
 (streams / "slot_override.json").unlink()
 
-# ---- CLOSEOUT_TRAP_FIX_HELPERS_ALWAYS_ALIVE: a window draining for its restart spawns nothing, the owner's open policy
-# included; the drain binds to one session, so no other window and no stale record is touched
+# ---- CLOSEOUT_TRAP_FIX_HELPERS_ALWAYS_ALIVE: a silent window draining for its restart spawns nothing, while a typing
+# owner is not frozen out (owner 2026-11-02); the drain binds to one session, so no other window and no stale record is touched
 state_f = disp / "state.json"
 keep_state = state_f.read_text() if state_f.exists() else None
 # his word raises N to 9, so a refusal below can only be the drain's
 (streams / "slot_override.json").write_text(json.dumps({"ownerSaid": "run nine", "until": iso(time.time() + H),
                                                         "seats": {"BENCH": 9}}))
-body = lambda sid: json.dumps({"tool_name": "Agent", "cwd": "/x", "session_id": sid,
-                               "tool_input": {"prompt": "p", "model": "sonnet", "subagent_type": "rm-fixer"}})
+body = lambda sid, tp=None: json.dumps({
+    "tool_name": "Agent", "cwd": "/x", "session_id": sid,
+    **({"transcript_path": tp} if tp else {}),
+    "tool_input": {"prompt": "p", "model": "sonnet", "subagent_type": "rm-fixer"}})
 state_f.write_text(json.dumps({"seat_restart": {"BENCH": {"state": "pending", "session_id": "sid-drain", "hard": True,
                                                           "reason": "hard context limit: 400000 tokens"}}}))
 rc, dec, why = run(stdin=body("sid-drain"), session=True)
 check("the draining window is refused, with the reason", dec == "deny" and "draining" in why and "hard context" in why, (dec, why[:300]))
+rc, dec, why = run(stdin=body("sid-drain", transcript("t5drain", 5)), session=True)
+check("the draining Conductor window is allowed while the owner is typing (owner 2026-11-02)", dec is None, (dec, why[:300]))
 rc, dec, why = run(stdin=body("sid-other"), session=True)
 check("another session of the seat is not", dec != "deny", (dec, why[:300]))
 state_f.write_text("{torn")
@@ -293,7 +300,7 @@ check("one slot left: an untyped spawn (the unbounded hook refuses it) writes no
 rc, dec, why = run(reserve="90")
 check("... so the corrected, typed spawn right after it is allowed", dec is None, (dec, why[:300]))
 resf.unlink(missing_ok=True)
-env = dict(os.environ, RM_SPAWN_RESERVE_S="90", RM_SLOT_PROJECTS=str(projects), RM_STREAMS_DIR=str(streams),
+env = dict(os.environ, RM_SLOT_RULES=str(PINNED_RULES), RM_SPAWN_RESERVE_S="90", RM_SLOT_PROJECTS=str(projects), RM_STREAMS_DIR=str(streams),
            RM_ACCOUNT_USAGE_DIR=str(au), RM_SLOT_MACHINE="testhost", RM_SLOT_OWNER_LEDGER=str(tmp / "none.jsonl"),
            AGENT_SEAT="BENCH", RM_DISPATCHER_STATE=str(disp), CLAUDE_PROJECT_DIR=str(ROOT), RM_ROLE_UNIT="rm-role-fixture")
 body = json.dumps({"tool_name": "Agent", "cwd": "/x", "tool_input": {"prompt": "p", "model": "sonnet",
