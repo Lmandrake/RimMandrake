@@ -1,0 +1,97 @@
+{
+  "subject": "RM_Radyak__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "bea56fe5127129bfec36dcb8af9fb957d724d6beb2c9c1c1aeda10a8fb9420d5",
+    "east.png": "8c715b9440d2e1e731c582e1afcf3894351132b5ceb4f0aa6b35f7aaca09b39b",
+    "north.png": "8a97dd8cbdcc2536af897ae9d86b5a85e98b29324e27112982cc144e6fdb4945",
+    "scale.png": "db1200c2bb65331c96e9f900ee147356796dd8795684a95c5718cae804fc6dd7",
+    "siblings.png": "ccf6f0eed2a169888bbb3f4144b8c52d5733b189322e80af7c5f8fddf834a523",
+    "facings.png": "a80390d49d769482a2a1fca295725df1368552c604dfad17cce18b2077ce5684"
+  },
+  "source_sha256": {
+    "south": "bea56fe5127129bfec36dcb8af9fb957d724d6beb2c9c1c1aeda10a8fb9420d5",
+    "east": "c478db53e606b2bab2aa992620fa2a545f48207153972452a2bb4aaa30a79109",
+    "north": "8a97dd8cbdcc2536af897ae9d86b5a85e98b29324e27112982cc144e6fdb4945",
+    "scale": "59ba4cda370139a8446939f1de6e705699b40337b06ed2a3a372dbf9b66c08b4",
+    "siblings_south": "3130546fac8b2d31b23b809c57a9a3bfdba6f0c8a68f4cd12eccd2390dba3807",
+    "siblings_east": "3fa7ef55ca4a882dc70ae5fafc3b9cccc0ab3873b8a81e607668862d021d5813",
+    "siblings_north": "c0ca703d1a6a9ba13f4613ae85db32468484053aa3e3ef7ed0205a02e95e9f62"
+  },
+  "independent_judge": {
+    "subject": "RM_Radyak__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A bare skull-like face looks forward above layered bone-white armor.",
+      "east": "Short juvenile legs support the armored body, with green crystal buds emerging through the spinal plates.",
+      "north": "Rear armor and hind legs frame the green spine buds, with the back of the skull above.",
+      "sibling_canon": "The adult repeats the skull, pale plates and green spine in a taller, longer-legged form. No library canon entry.",
+      "play_zoom": "The pale armored profile and short legs stand out beside the human."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

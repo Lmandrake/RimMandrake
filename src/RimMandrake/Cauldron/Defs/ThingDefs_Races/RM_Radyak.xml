@@ -144,7 +144,7 @@
         <label>ossrith calf</label>
         <labelPlural>ossrith calves</labelPlural>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Radyak/RM_Radyak</texPath>
+          <texPath>Things/Pawn/Animal/RM_Radyak/RM_RadyakYoung</texPath>
           <drawSize>1.5</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
@@ -158,7 +158,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Radyak/RM_Radyak</texPath>
+          <texPath>Things/Pawn/Animal/RM_Radyak/RM_RadyakYoung</texPath>
           <drawSize>2.25</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
@@ -166,7 +166,7 @@
           </shadowData>
         </bodyGraphicData>
         <femaleGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Radyak/RM_Radyak</texPath>
+          <texPath>Things/Pawn/Animal/RM_Radyak/RM_RadyakYoung</texPath>
           <drawSize>2</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
