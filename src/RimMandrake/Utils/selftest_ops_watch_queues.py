@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """ops_watch.c_queues checks, standalone (OPS_QUEUES_READING_RESTORE_HQXV): a crash elsewhere in
 selftest_ops_watch.py must not hide them. Fixture-only: temp dirs, no real queue is read."""
+import atexit
 import json
 import os
 import shutil
@@ -12,7 +13,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 _TMP = Path(_tf.mkdtemp(prefix="selftest_ops_watch_queues_"))
+atexit.register(shutil.rmtree, _TMP, True)
 os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops")
+(_TMP / "codex_home").mkdir(parents=True, exist_ok=True)
+(_TMP / "codex_home" / "auth.json").write_text('{"tokens": {"access_token": "x"}}', encoding="utf-8")
+(_TMP / "door_log").mkdir(parents=True, exist_ok=True)
+os.environ["CODEX_HOME"] = str(_TMP / "codex_home")
+os.environ["GPT_DOOR_LOG_DIR"] = str(_TMP / "door_log")
 import ops_watch as OW  # noqa: E402
 
 FAILS = []
@@ -25,7 +32,7 @@ def check(name, cond, detail=""):
 
 
 # queues stalled (QUEUE_ORPHAN_WEDGE_1): pending > 0 with only a stale orphan in active/ is a stall, calm idle or not
-_qd = Path(_tf.mkdtemp(prefix="qs_")); _qn = time.time()
+_qd = _TMP / "qs"; _qd.mkdir(); _qn = time.time()
 for _x in ("pending", "active", "done", "failed"):
     (_qd / _x).mkdir()
 _qr = {"queues": [{"name": "q", "pending": str(_qd / "pending"), "active": str(_qd / "active"),
@@ -39,6 +46,11 @@ check("queues: pending plus a 1 h stale orphan reads ~60 min stalled", 59 <= _qs
 os.utime(_qd / "active" / "orph.json", (_qn - 60, _qn - 60))
 check("queues: a heartbeating active job is movement", _qs()["v"] <= 1.1, _qs())
 os.utime(_qd / "active" / "orph.json", (_qn - 3600, _qn - 3600))
+(_qd / "done" / "fin.json").write_text("{}")
+os.utime(_qd / "done" / "fin.json", (_qn - 60, _qn - 60))
+check("queues: a recent finish in progress/ is movement", _qs()["v"] <= 1.1, _qs())
+(_qd / "done" / "fin.json").unlink()
+os.utime(_qd / "done", (_qn - 3600, _qn - 3600))
 (_qd / "paused.json").write_text("{}")
 check("queues: a paused queue reads 0", _qs()["v"] == 0.0, _qs())
 (_qd / "paused.json").unlink()
@@ -65,6 +77,12 @@ check("queues: a job claimed between glob and stat is not a blind queue", _qv["q
 _qr["queues"][0]["pending"] = str(_qd / "nope")
 check("queues: an unlistable queue is blind, not 0", OW.c_queues(_qn, _qr, {})["queues.blind"]["v"] == 1
       and OW.c_queues(_qn, _qr, {})["queues.q.stalled_min"]["m"] == "UNMEASURED")
+_qr["queues"][0]["armed_file"] = str(_qd / "not_armed")
+_qoff = OW.c_queues(_qn, _qr, {})
+check("queues: a switched-off queue (armed_file absent) reads 0 even when its dirs are absent",
+      _qoff["queues.blind"]["v"] == 0 and _qoff["queues.q.stalled_min"]["v"] == 0.0
+      and _qoff["queues.q.stalled_min"]["m"] == "MEASURED", _qoff)
+_qr["queues"][0].pop("armed_file")
 _rl = OW.load_rules()
 check("queues: artpipe is wired with one fixed alarm id", any(t["key"] == "queues.artpipe.stalled_min" and t["alarm"]
       and t["name"] == "OPS_ARTPIPE_UNSTICK" for t in _rl["targets"]))
@@ -74,7 +92,7 @@ check("queues: artpipe is wired with one fixed alarm id", any(t["key"] == "queue
 # swapped for fixtures under the same names, so a new queue or class in the rules without a fixture here goes red.
 import copy  # noqa: E402
 _cr = copy.deepcopy(_rl)
-_cd = Path(_tf.mkdtemp(prefix="qc_"))
+_cd = _TMP / "qc"; _cd.mkdir()
 _cr["queues"] = []
 for _q in _rl["queues"]:
     _b = _cd / _q["name"]
@@ -137,7 +155,6 @@ check("queues/fleet: the owner's retirement of Fleet Watch is on the ledger",
 check("queues/fleet: no queue entry or queues.* target names the retired Fleet Watch",
       not any("fleet" in json.dumps(q).lower() for q in _rlq["queues"])
       and not any("fleet" in t["key"].lower() for t in _rlq["targets"] if t["key"].startswith("queues.")), _qnames)
-for _d in (_TMP, _qd, _cd):
-    shutil.rmtree(_d, ignore_errors=True)
+shutil.rmtree(_TMP, ignore_errors=True)
 print("GREEN" if not FAILS else "RED: %d failed: %s" % (len(FAILS), ", ".join(FAILS)))
 sys.exit(1 if FAILS else 0)
