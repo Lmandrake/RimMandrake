@@ -1763,3 +1763,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: asks for a live game
 - machine: MT-515497
+
+## RIMMANDRAKE_READ_TODAYS_UNREAD_PIPELINE_LANDINGS_ON_WORK_DESKTOP   2026-12-02 12:48 PST
+- result: HANDED BACK
+- why: asks for the control store
+- machine: MT-515497
