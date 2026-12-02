@@ -16,7 +16,9 @@ artledger.install_image (reason script:<this file>; never a raw save into Textur
     the canvas, so close up it reads as a trunk rising out of view. A colour mask was tried first and cannot work
     (the crown carries grey-green and gold, the bark gold highlights).
 
-These are DERIVED stand-ins built by a script, not painted art: SWEETLINE_CANOPY_REDRAW_TRUNKS_THAT_EARN_IT tracks painting them.
+These are DERIVED stand-ins built by a script, not painted art. A tree in PAINTED has painted, judged trunk and
+canopy pools (RM_SweetlineTree: all 14 pairs, SWEETLINE_CANOPY_REDRAW_TRUNKS_THAT_EARN_IT): the script refuses to
+install over them unless --over-painted is given; --dry-run and --sheet still run.
 The same letters in all three folders keep Graphic_Random's name-sorted variant index identical, so a tree's trunk and
 canopy are always halves of one picture.
 """
@@ -34,6 +36,9 @@ sys.path.insert(0, os.path.join(HERE, "..", "Utils", "art"))
 
 REASON = "script:src/RimMandrake/BiomesShell/canopy_art.py"
 ART_PX_PER_CELL = 32      # CanopyMath.ArtPxPerCell (RM_Canopy.cs); selftest_canopy.py checks they agree
+
+# trees whose trunk and canopy pools are painted art; an install over them needs --over-painted
+PAINTED = {"RM_SweetlineTree"}
 
 # defName -> (textures root, whole pool, trunk pool, canopy pool, largest visual size in cells)
 TREES = {
@@ -145,6 +150,8 @@ def main(argv=None):
     ap.add_argument("defName", choices=sorted(TREES))
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--sheet", help="also write a contact sheet (trunk over canopy per letter) here, for the look")
+    ap.add_argument("--over-painted", action="store_true",
+                    help="install stand-ins even over a tree whose pools are painted art (PAINTED)")
     a = ap.parse_args(argv)
     pairs = build(a.defName)
     if a.sheet:
@@ -156,6 +163,10 @@ def main(argv=None):
             sheet.alpha_composite(tiles[2 * i + 1], (160 * i, 160))
         sheet.save(a.sheet)
         print("SHEET", a.sheet)
+    if a.defName in PAINTED and not a.dry_run and not a.over_painted:
+        print(f"REFUSED {a.defName}: its trunk and canopy pools are painted art; stand-ins would replace them. "
+              "Pass --over-painted to replace them anyway, or --dry-run to look.", file=sys.stderr)
+        return 2
     import artledger  # noqa: E402  (late: --sheet alone needs no ledger seat)
     for dest, img in pairs:
         os.makedirs(os.path.dirname(dest), exist_ok=True)
