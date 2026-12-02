@@ -1748,3 +1748,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: no outcome check on marked ticket
 - machine: MT-515497
+
+## RIMMANDRAKE_REPAIR_PIPELINE_REDS_OF_SECOND_FULL_SUITE   2026-12-02 12:38 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
