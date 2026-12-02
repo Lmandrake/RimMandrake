@@ -130,13 +130,16 @@ def t_polish_entries_leave_with_tweak():
     with fixture() as (root, base):
         check = f"{CONCEPT}/checks/selftest_rate.py"
         put(root, check, f"READS = ({DEF!r},)\n")
-        kept = "# Polish list\n\n- Keep this entry\n"
+        kept = "# Polish list\n\n- Keep this entry\n  - Keep this nested entry\n"
+        put(root, POLISH, kept + "  - Remove this completed nested entry\n- Remove this completed entry\n")
+        base = commit(root, "list open polish", POLISH)
         put(root, POLISH, kept)
         removed = commit(root, "remove the completed polish line", POLISH)
         admissible = commit(root, "add the check", check)
         assert set(T.plan(root, MOD, base, admissible).checks) == {check}
         refuses(lambda: T.plan(root, MOD, base, removed), POLISH)
-        for content in (kept + "- New entry\n", kept.replace("# Polish list", "# Other heading"), ""):
+        for content in (kept + "- New entry\n", kept + "  - New nested entry\n",
+                        kept.replace("# Polish list", "# Other heading"), ""):
             put(root, POLISH, content)
             edited = commit(root, "change more than polish entries", POLISH)
             refuses(lambda: T.plan(root, MOD, base, edited), POLISH)

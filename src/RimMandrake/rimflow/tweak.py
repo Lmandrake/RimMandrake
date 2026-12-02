@@ -170,7 +170,7 @@ def removes_polish_entries(old, new):
     for line in old.splitlines(keepends=True):
         if line == next_line:
             next_line = next(remaining, None)
-        elif not line.startswith(b"- "):
+        elif not line.lstrip(b" \t").startswith(b"- "):
             return False
     return next_line is None
 
