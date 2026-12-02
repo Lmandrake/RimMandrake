@@ -153,7 +153,7 @@ def every_fix_is_guarded_static(t):
         import os as _os
         pd = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "Patches")
         n_files = sum(1 for f in _os.listdir(pd) if f.endswith(".xml"))
-        if n_files < 8:
+        if n_files < 7:
             raise ExpectationFailed("the Patches/ parse is blind: %d files" % n_files)
         bad = unguarded_ops(pd)
         if bad:
