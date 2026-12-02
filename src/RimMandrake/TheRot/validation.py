@@ -938,36 +938,24 @@ def _build_suite():
 
     @suite.chain("map_mechanics")
     def map_mechanics(t):
-        with t.component("sheen_exposure_ladder", toggle="sheenExposure"):
-            if _live(t):
-                _unmeasured(t, 'the Sheen weather rotation bootstrapping a spore-coating hediff needs an RM_TheRot map with a colonist under the Sheen weather and game hours of ticks; weather_set is drivable but the biome-scoped rotation is not')
-        with t.component("accelerated_rot_on_living_ground", toggle="acceleratedRot"):
-            if _live(t):
-                _unmeasured(t, "faster decay of items/corpses on the biome's ground needs a generated RM_TheRot map (or a cross-biome map) and ticks; the rot MapComponent asks this screen through RM_KitFronts; needs a debug [Tool] to flip the setting")
-        with t.component("living_produce_heat", toggle="livingProduceHeat"):
-            if _live(t):
-                _unmeasured(t, 'live-preparation warmth needs a spawned live preparation and a temperature read after ticks on an RM_TheRot map')
-        with t.component("warm_living_ground", toggle="warmMat"):
-            if _live(t):
-                _unmeasured(t, 'ambient warmth of the biome terrain needs a generated RM_TheRot map and a temperature read')
-        with t.component("live_preparations_viability", toggle="livePreparations"):
-            if _live(t):
-                _unmeasured(t, 'viability lapsing on mishandling needs a live preparation thing and game days of ticks')
-        with t.component("guardian_groves_lure_ring", toggle="guardianGroves"):
-            if _live(t):
-                _unmeasured(t, 'wild-spawned defended mushrooms with the false-fruit ring exist only on a map generated with the toggle on; the bridge cannot generate a map')
-        with t.component("health_sharing", toggle="healthSharing"):
-            if _live(t):
-                _unmeasured(t, 'bar 1 (design/RimMandrake/rot_northstar_bars_draft_2026-10-22.md): a bruise on a mullgoth with 2+ RotWildkin kin (mullgoth/durrok) within 12 cells heals at least 0.5 x BodySize more over 15,000 ticks than the same bruise on an isolated one; needs a bridge wound tool and RSW bestiary spawns')
-        with t.component("pale_tree_wild_spawn", toggle="paleTreeSpawn"):
-            if _live(t):
-                _unmeasured(t, 'a rare wild-spawned oddity exists only on a generated map; it is also Royalty-gated')
-        with t.component("spore_cloud_incident", toggle="sporeCloudIncidentWeight"):
-            if _live(t):
-                _unmeasured(t, 'fire_incident dry-run reports success=False with canFireNow=False and gives no weight read; a real firing needs a map and changes the game')
-        with t.component("cross_biome_opt_in", toggle="crossBiomeEnabled"):
-            if _live(t):
-                _unmeasured(t, 'the cross-biome mechanics apply once right after a NEW map generates on a non-Rot biome; the bridge cannot generate a map')
+        for name, toggle, why in (
+            ("sheen_exposure_ladder", "sheenExposure", 'the Sheen weather rotation bootstrapping a spore-coating hediff needs an RM_TheRot map with a colonist under the Sheen weather and game hours of ticks; weather_set is drivable but the biome-scoped rotation is not'),
+            ("accelerated_rot_on_living_ground", "acceleratedRot", "faster decay of items/corpses on the biome's ground needs a generated RM_TheRot map (or a cross-biome map) and ticks; the rot MapComponent asks this screen through RM_KitFronts; needs a debug [Tool] to flip the setting"),
+            ("living_produce_heat", "livingProduceHeat", 'live-preparation warmth needs a spawned live preparation and a temperature read after ticks on an RM_TheRot map'),
+            ("warm_living_ground", "warmMat", 'ambient warmth of the biome terrain needs a generated RM_TheRot map and a temperature read'),
+            ("live_preparations_viability", "livePreparations", 'viability lapsing on mishandling needs a live preparation thing and game days of ticks'),
+            ("guardian_groves_lure_ring", "guardianGroves", 'wild-spawned defended mushrooms with the false-fruit ring exist only on a map generated with the toggle on; the bridge cannot generate a map'),
+            ("health_sharing", "healthSharing", 'bar 1 (design/RimMandrake/rot_northstar_bars_draft_2026-10-22.md): a bruise on a mullgoth with 2+ RotWildkin kin (mullgoth/durrok) within 12 cells heals at least 0.5 x BodySize more over 15,000 ticks than the same bruise on an isolated one; needs a bridge wound tool and RSW bestiary spawns'),
+            ("pale_tree_wild_spawn", "paleTreeSpawn", 'a rare wild-spawned oddity exists only on a generated map; it is also Royalty-gated'),
+            ("spore_cloud_incident", "sporeCloudIncidentWeight", 'fire_incident dry-run reports success=False with canFireNow=False and gives no weight read; a real firing needs a map and changes the game'),
+            ("cross_biome_opt_in", "crossBiomeEnabled", 'the cross-biome mechanics apply once right after a NEW map generates on a non-Rot biome; the bridge cannot generate a map'),
+        ):
+            before = t.upstream_failed
+            with t.component(name, toggle=toggle):
+                if _live(t):
+                    _unmeasured(t, why)
+            if not before:
+                t.upstream_failed = False
 
     HWEL = "RimMandrake.TheRot.RM_HwelgrueProof"
 
@@ -1023,12 +1011,15 @@ def _build_suite():
             text = str((r or {}).get("result", "")) if isinstance(r, dict) else ""
             if _live(t) and not (text.startswith("CORE carriers 1 ") or "spent True" in text):
                 raise ExpectationFailed("spawning hwelgrue did not leave exactly one core carrier: %s" % text)
+        _before = t.upstream_failed
         with t.component("core_reclaimed_after_carrier_leaves", toggle="navigatorCore"):
             # ROTCORE_RECLAIM_FIX_FINDERS_KEEPERS: offline proof is core_reclaim_checks + the fuzz; this is the live read owed.
             if _live(t):
                 _unmeasured(t, "needs the world's carrier to leave the world (vanish it, or send it off in a caravan), then a "
                                "second wild hwelgrue on the map for an hour: ProofClaim must read 'CORE carriers 1' with a NEW "
                                "world carrier id, spent False")
+        if not _before:
+            t.upstream_failed = False
         with t.component("ruined_below_threshold", toggle="navigatorRuinThreshold"):
             outs = []
             for integ in ("80", "10"):
@@ -1036,15 +1027,17 @@ def _build_suite():
                 outs.append(str((r or {}).get("result", "")) if isinstance(r, dict) else "")
             if _live(t) and outs != ["DROP RM_SwallowedDriveCore", "DROP RM_RuinedDriveCore"]:
                 raise ExpectationFailed("integrity 80/10 should drop the core / the ruin: %r" % outs)
-        with t.component("core_multiplies_total_range", toggle="navigatorRangeBonus"):
-            if _live(t):
-                _unmeasured(t, "needs a gravship (engine + thrusters) with an installed, linked core; read RM_SwallowedCoreProof.ProofRange before and after installing it")
-        with t.component("ship_guns_wreck_the_core", toggle="navigatorShipDamageFactor"):
-            if _live(t):
-                _unmeasured(t, "needs a turret on gravship substructure firing at the carrier; read the carrier's inspect integrity before/after, and a rifle hit for the control")
-        with t.component("rest_accelerates_rot", toggle="hwelgrueRotMultiplier"):
-            if _live(t):
-                _unmeasured(t, "needs an idle hwelgrue, two meat stacks at 3 and 20 cells, and ticks; RotProgress read per stack")
+        for name, toggle, why in (
+            ("core_multiplies_total_range", "navigatorRangeBonus", "needs a gravship (engine + thrusters) with an installed, linked core; read RM_SwallowedCoreProof.ProofRange before and after installing it"),
+            ("ship_guns_wreck_the_core", "navigatorShipDamageFactor", "needs a turret on gravship substructure firing at the carrier; read the carrier's inspect integrity before/after, and a rifle hit for the control"),
+            ("rest_accelerates_rot", "hwelgrueRotMultiplier", "needs an idle hwelgrue, two meat stacks at 3 and 20 cells, and ticks; RotProgress read per stack"),
+        ):
+            _before = t.upstream_failed
+            with t.component(name, toggle=toggle):
+                if _live(t):
+                    _unmeasured(t, why)
+            if not _before:
+                t.upstream_failed = False
 
     GM = "RimMandrake.TheRot.RM_GutMotherProof"
 
