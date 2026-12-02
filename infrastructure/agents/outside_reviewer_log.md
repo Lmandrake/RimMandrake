@@ -1486,3 +1486,10 @@ Outcome: CLEAN
 - what: Read all nine newly marked files whole (`scene.py` already clean at `97ce468703`). Verified `live_session.py` aborts on failed stop or deploy and waits for process creation within policy budget; `preflight.py` distinguishes unreadable/cropped censuses, stationary unpaused clocks, extra deployed XML, and unreadable files; `tool_schemas.py` and `tool_snapshot_guard.py` parse C# `[Tool]` declarations with comment/string lexing and check removals/drift; `scene_library_mutants.py` targets each promise test. Ran `northstar_driver/selftest.py` (`all passed`, 0 failures), `selftest_tool_snapshot_guard.py` (`ALL PASS`, including repo-wide check), and `selftest_live_session_launch.py` (`PASS`). Marked all nine clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: Work Desktop (macOS); nothing
+
+## RIMMANDRAKE_READ_FIX_205732FCB3_80C1B0_WITH_FRESH_EYES   Tue Dec  1 18:02:34 PST 2026
+- files: src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCompanionSafety.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDeviationCore.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchLoadStallProbe.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchModSettingsFieldTools.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchModSettingsFieldsBatchTools.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRandTrace.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchReviewLabels.cs
+- result: CLEAN
+- what: Read all eight files whole. Verified game-matched `PolicySnapshot`, deviation transfer and rollback, `FireRaid` awareness scope, native thread probe, batch settings and mailbox guards, `RandTrace` policy docs, and weak label references. Ran `selftest_deviation_record.py` (21/21 PASS); prior runs of `selftest_run_life_cycle.py`, `selftest_review_policy.py`, and `selftest_review_tools.py` cover these bytes. Marked all eight clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
