@@ -208,10 +208,13 @@ def main(argv=None, bridge=None):
     out = a.out or os.path.join(tempfile.gettempdir() if mock else HERE, "thirst_live_%sresult_%s.json" % ("mock_" if mock else "", time.strftime("%Y%m%dT%H%M%S")))
     rows = []
     res = {"script": "thirst_live.py", "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "rows": rows, "args": vars(a)}
-    import driver_stamp
-    driver_stamp.stamp(res, B.call)      # validation.py reads a result only at the current mod hash AND deployed DLL
     if mock:
-        res["mode"] = "mock"             # never 'live': validation.py must refuse a result no game produced
+        res["mode"], res["mod"] = "mock", "FlowWorks"  # never 'live': validation.py must refuse a result no game produced
+        rm = B.call("jawa/running_mods", assembly="RimMandrakeFlowWorks", details=False) or {}
+        res.setdefault("env", {})["running"] = [p.lower() for p in rm.get("packageIds") or []]
+    else:
+        import driver_stamp
+        driver_stamp.stamp(res, B.call)      # validation.py reads a result only at the current mod hash AND deployed DLL
     # THIRST_ROWS_DIAGNOSE_SLIME_SITS_STILL (2026-10-18): T27's RM_BlueIceMeltwaterCan (BlueDesert), T16's RM_Slime_Liquid
     # (GelatinousSlime) and T15's red/green/white hediffs (Contagion, GelatinousSlime, TheRot) all live in the composed
     # mandrake.rm.biomes mod. The flowworks tier (11 mods) does not load it, so those rows read SITE there, never MOD.

@@ -81,16 +81,25 @@ import validation_core as V  # noqa: E402
 _real = V.Bridge
 V.Bridge = _NoBridge
 buf = io.StringIO()
-with contextlib.redirect_stdout(buf):
-    rc = thirst_live.main(["--dry-run", "--only", "T4,T5"])
-V.Bridge = _real
+try:
+    with contextlib.redirect_stdout(buf):
+        rc = thirst_live.main(["--dry-run", "--only", "T4,T5"])
+finally:
+    V.Bridge = _real
 txt = buf.getvalue()
 check("dry run: exit 0, plan lists T4 RUN and T3 skip, no bridge", rc == 0 and "T4    RUN" in txt and "T3    skip" in txt, txt[:200])
 with contextlib.redirect_stdout(io.StringIO()):
     check("dry run: an unknown --only key is refused", thirst_live.main(["--dry-run", "--only", "T99"]) == 2)
 
-# ---- (2) clean full mock run
-code, res, B, _ = run()
+# ---- (2) clean full mock run (and mock mode must not invoke driver_stamp.stamp / hash the repo tree)
+import driver_stamp as _ds  # noqa: E402
+_real_stamp = _ds.stamp
+_stamp_calls = []
+_ds.stamp = lambda *a, **k: _stamp_calls.append(1)
+try:
+    code, res, B, _ = run()
+finally:
+    _ds.stamp = _real_stamp
 declared = set(i for _, ids, _ in thirst_live.PLAN for i in ids)
 emitted = [r["id"] for r in res["rows"]]
 extra_ids = [i for i in emitted if i not in declared]
@@ -102,6 +111,7 @@ unexpected = {k: v for k, v in by.items() if v != "PASS"}
 check("clean mock: every row PASSes (T1 reads Own; Dubs thirst is cut)", not unexpected, unexpected)
 check("clean mock: T1 PASSes and no Dubs-mode row exists", by.get("T1_provider_line") == "PASS" and "T18_dubs_last_resort" not in by, by)
 check("clean mock: result says mode mock, never live", res.get("mode") == "mock", res.get("mode"))
+check("clean mock: mock mode does not call driver_stamp.stamp", not _stamp_calls, _stamp_calls)
 check("clean mock: settings restored to the shipped values",
       all(str(B.settings[k]).lower() == str(thirst_fake.SETTINGS0[k]).lower() for k in thirst_fake.SETTINGS0), B.settings)
 # review 2026-10-26: main ends on validation_core.rows_exit, so an UNMEASURED-only run exits 2 (FAIL keeps 1)
