@@ -29,3 +29,4 @@
 {"claim_id": "gw-25741d3f2a86", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_RESUME_GEMINI_WORKER_AFTER_STOP_STAYED_UNLOADED", "time": "2026-12-02T21:36:09Z"}
 {"claim_id": "gw-0b59bc87434a", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_START_IGNITION_OFFLINE_HEAD_START_ON_WORK_DESKTOP", "time": "2026-12-02T21:47:55Z"}
 {"claim_id": "gw-adb5f3015c99", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_PREDICT_IGNITION_STALLS_CARD_BY_CARD_BEFORE_START", "time": "2026-12-02T22:02:01Z"}
+{"claim_id": "gw-4179bd34f76a", "event": "take", "machine": "MT-515497", "ticket": "OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ", "time": "2026-12-02T22:11:48Z"}
