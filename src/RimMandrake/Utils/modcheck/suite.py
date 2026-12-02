@@ -175,6 +175,9 @@ class _ReportingSession(object):
         return self._pre.reply(tool, kw, r, answer=_answer)
 
 
+_UNREADABLE_SETTING = object()
+
+
 class _SettingsTrackingSession(object):
     """The chain's session for EVERY chain: a Mod Settings write that reaches the game through any path -- set_setting,
     t.bridge_call, a script's own t.session.call wrapper -- first records the field's prior value on the context, so
@@ -193,7 +196,7 @@ class _SettingsTrackingSession(object):
     def call(self, tool, *a, **kw):
         if tool == "jawa/mod_settings_field" and kw.get("action") == "set" and kw.get("field") \
                 and kw.get("typeName"):
-            self._ctx.remember_settings(kw["typeName"], [kw["field"]], session=self._s)
+            self._ctx.remember_settings(kw["typeName"], [kw["field"]], session=self._s, key=kw.get("key"))
         elif tool == "jawa/mod_settings_fields" and kw.get("setField") and kw.get("typeName"):
             self._ctx.remember_settings(kw["typeName"], [kw["setField"]], session=self._s)   # its one set, same as above
         return self._s.call(tool, *a, **kw)
@@ -568,7 +571,7 @@ class TestContext(object):
                 % (type_name, values, settings))
         return ok
 
-    def remember_settings(self, type_name, fields, session=None):
+    def remember_settings(self, type_name, fields, session=None, key=None):
         """Record each field's CURRENT value (once per chain) so Suite.chain's finally writes it back. set_setting and
         every jawa/mod_settings_field set inside a chain call this on their own; call it yourself before anything that
         rewrites settings another way (a proof's Settings("reset") static call), naming the fields it touches."""
@@ -576,14 +579,27 @@ class TestContext(object):
         if s is None or not hasattr(self, "_touched_settings"):
             return
         for field in fields:
-            if (type_name, field) in self._touched_settings:
+            slot = (type_name, field) if key is None else (type_name, field, key)
+            if slot in self._touched_settings:
                 continue
+            call_kw = {"typeName": type_name, "action": "get", "field": field}
+            if key is not None:
+                call_kw["key"] = key
             try:
-                prior = s.call("jawa/mod_settings_field", typeName=type_name, action="get", field=field)
+                prior = s.call("jawa/mod_settings_field", **call_kw)
             except Exception:                                    # noqa: BLE001 - an unreadable prior is left alone
                 prior = None
-            ok = isinstance(prior, dict) and prior.get("success", True) is not False and "value" in prior
-            self._touched_settings[(type_name, field)] = prior.get("value") if ok else None
+            ok = isinstance(prior, dict) and prior.get("success", True) is not False \
+                and ("value" in prior or prior.get("success") is True)
+            if ok and key is not None and prior.get("present") is False:
+                # an absent dictionary entry has no remove action on mod_settings_field; never write "" into it
+                self._touched_settings[slot] = _UNREADABLE_SETTING
+            elif ok:
+                val = prior.get("value")
+                # the bridge returns null or drops "value" for an empty string setting (Greentide / Pyrelands live)
+                self._touched_settings[slot] = "" if val is None else val
+            else:
+                self._touched_settings[slot] = _UNREADABLE_SETTING
 
     def _restore_touched_settings(self):
         """Write every field set_setting touched back to the value it held before the chain first set it. Runs from
@@ -593,19 +609,24 @@ class TestContext(object):
         if self.session is None:
             return []
         out = []
-        for (type_name, field), prior in reversed(list(touched.items())):
-            if prior is None:
-                out.append((type_name, field, None, "prior unreadable: left as set"))
+        for slot, prior in reversed(list(touched.items())):
+            type_name, field = slot[0], slot[1]
+            key = slot[2] if len(slot) > 2 else None
+            label = field if key is None else "%s[%s]" % (field, key)
+            if prior is _UNREADABLE_SETTING or prior is None:
+                out.append((type_name, label, None, "prior unreadable: left as set"))
                 continue
+            call_kw = {"typeName": type_name, "action": "set", "field": field, "value": str(prior)}
+            if key is not None:
+                call_kw["key"] = key
             try:
-                r = self.session.call("jawa/mod_settings_field", typeName=type_name,
-                                      action="set", field=field, value=str(prior))
+                r = self.session.call("jawa/mod_settings_field", **call_kw)
                 ok = bool((r or {}).get("success"))
             except Exception as ex:                              # noqa: BLE001 - restoring never masks the verdict
                 r, ok = "%s: %s" % (type(ex).__name__, ex), False
-            out.append((type_name, field, prior, ok))
+            out.append((type_name, label, prior, ok))
             if not ok:
-                print("[modcheck] SETTING RESTORE FAILED %s.%s -> %r: %r" % (type_name, field, prior, r),
+                print("[modcheck] SETTING RESTORE FAILED %s.%s -> %r: %r" % (type_name, label, prior, r),
                       file=sys.stderr, flush=True)
         try:
             self._record("restore_touched_settings %s" % [(f, p) for _, f, p, _ in out],
