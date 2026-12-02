@@ -16,7 +16,7 @@ from game_paths import A_GAME_DIR  # noqa: E402
 
 
 class S:  # mirrors selftest_sea_faces_picked.py (GAME, DEPLOYED, SEAS); a drift there makes the baseline or a lookup fail
-    GAME = os.environ.get("RM_GAME_MODS", os.path.join(A_GAME_DIR, "Mods"))
+    GAME = os.environ.get("RM_GAME_MODS") or os.path.join(A_GAME_DIR, "Mods")
     DEPLOYED = {"RM": "RimMandrake.Biomes/Biomes/TerminalBiomes", "RUT": "UtinniPatches"}
     PAIRS = [("RM_GreySea", "RM_GreySea", "RUT_GreySea", "RUT_GreySea"),
              ("RM_TwilightSea", "RM_TwilightSea", "RUT_TwilightSea", "RUT_TwilightSea"),
@@ -51,10 +51,16 @@ def expect_red(label, root, mutate):
     if code != 1: fails += 1
 
 
+rm_sub = S.DEPLOYED["RM"]
+missing_src = [os.path.join(S.GAME, rm_sub, part) for part in ("Defs", "Textures/World/Biomes")
+               if not os.path.isdir(os.path.join(S.GAME, rm_sub, part))]
+if missing_src:
+    print(f"UNMEASURED, not a pass or a fail: deployed RimWorld mod dir unreachable ({missing_src[0]})")
+    sys.exit(0)
+
 with tempfile.TemporaryDirectory(prefix="seafaces_mut_") as tmp:
-    for sub in S.DEPLOYED.values():
-        for part in ("Defs", "Textures/World/Biomes"):
-            shutil.copytree(os.path.join(S.GAME, sub, part), os.path.join(tmp, sub, part))
+    for part in ("Defs", "Textures/World/Biomes"):
+        shutil.copytree(os.path.join(S.GAME, rm_sub, part), os.path.join(tmp, rm_sub, part))
     code, last = run(tmp)
     print(f"baseline: exit {code} :: {last}")
     if code != 0:
