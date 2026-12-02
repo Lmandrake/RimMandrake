@@ -14,8 +14,10 @@ Proves, on the real ops_watch_rules.json and the real rimflow mint_problems:
   4. run_alarms, handed that answer for an OPEN alarm whose item this tree's ledger did not show, goes back to OPEN on
      the same item and logs found_filed, not file_failed.
 """
+import atexit
 import json
 import os
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -25,9 +27,11 @@ FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 TMP = Path(tempfile.mkdtemp(prefix="selftest_alarm_names_"))
+atexit.register(shutil.rmtree, TMP, ignore_errors=True)
 os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "ops")
 os.environ["TESTQ_QUEUE"] = str(TMP / "qhome")
 os.environ["RM_DATA_ROOT"] = str(TMP / "data")
+os.environ.pop("METRONOME_DEADLINE", None)
 (TMP / "ops").mkdir()
 (TMP / "qhome").mkdir()
 import ops_watch as OW  # noqa: E402
