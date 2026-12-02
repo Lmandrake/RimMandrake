@@ -472,7 +472,8 @@ def _as_bool(v):
 def _same(got, want):
     """Settings read-back compare: bools by value, numbers numerically (the tool returns text)."""
     if isinstance(want, bool):
-        return _as_bool(got) == want
+        s = str(got).strip().lower()
+        return s in ("true", "false") and (s == "true") == want
     try:
         return abs(float(str(got).replace(",", ".")) - float(want)) < 1e-6
     except (TypeError, ValueError):
@@ -3166,9 +3167,12 @@ def scene_acoustic_payload(t):
         try:
             _stable(t, body)
         finally:
-            for f, v in SCANNER_RESTORE:
-                if got.get("scanner_settings"):
-                    t.bridge_call("jawa/mod_settings_field", typeName=SCANNER_SETTINGS, action="set", field=f, value=str(v))
+            if got.get("scanner_settings") and t.session is not None:
+                for f, v in SCANNER_RESTORE:
+                    try:
+                        t.session.call("jawa/mod_settings_field", typeName=SCANNER_SETTINGS, action="set", field=f, value=str(v))
+                    except Exception as ex:
+                        print("[lscrub] SCANNER RESTORE FAILED %s: %s" % (f, ex), file=sys.stderr, flush=True)
 
 
 # the scanner's shipped values (AcousticScanner validation.py DEFAULTS), put back after the scene
@@ -9166,9 +9170,12 @@ def scene_proximity_hatch(t):
                     if eggs:
                         _note(t, "hatch timer: egg still there", _inspect(t, eggs[0].get("id"))[1])
                 finally:
-                    if on:
-                        t.bridge_call("jawa/mod_settings_field", typeName=HATCH_SETTINGS, action="set",
-                                      field="enabled", value=str(was if was is not None else True))
+                    if on and t.session is not None:
+                        try:
+                            t.session.call("jawa/mod_settings_field", typeName=HATCH_SETTINGS, action="set",
+                                           field="enabled", value=str(was if was is not None else True))
+                        except Exception as ex:
+                            print("[lscrub] HATCH RESTORE FAILED enabled: %s" % ex, file=sys.stderr, flush=True)
                 reset()
                 _note(t, "hatch timer (engine running, early eggs left, (eggs, offspring) past due)",
                       [on, r["early_left"], r["timer"]])
