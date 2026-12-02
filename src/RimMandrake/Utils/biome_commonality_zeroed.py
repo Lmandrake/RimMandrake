@@ -54,6 +54,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import glob
 import json
 import os
 import re
@@ -61,15 +62,25 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
-# ⚠️ This pointed at src/SPLIT_Phase3/Jawa_Patches/ - a path that has not existed since
-# JAWA_PATCHES_SPLIT_1 - and ours() returned {} for a missing file, so the flag that
-# scopes this whole instrument to OUR cast reported "0 at commonality 0" while reading
-# nothing at all. A confident zero from a file that is not there. Corrected 2026-09-09.
-CAST_PATCH = os.path.join(REPO, "src", "RimUtinni", "UtinniPatches", "Patches",
-                          "BiomeCast_Ashkarr.xml")
 
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, "design", "Jawa", "fauna"))
-import cherrypicker                                            # noqa: E402 — same dir
+import cherrypicker                                            # noqa: E402 — in HERE (Utils/)
+
+
+def default_cast_paths():
+    """Our live biome animal sources: inline BiomeDefs/*.xml plus UtinniPatches/Patches/WildAnimals_*.xml.
+
+    BiomeCast_Ashkarr.xml was retired in BIOME_CAST_PATCH_DEAD_NAMES_1 (2026-09-20). Our cast now
+    lives in two places (CLAUDE.md §Biomes, rosters and seas): inline <wildAnimals> on each owned
+    BiomeDef and the campaign patch files UtinniPatches/Patches/WildAnimals_*.xml.
+    """
+    return sorted(
+        glob.glob(os.path.join(REPO, "src", "RimMandrake", "*", "Defs", "BiomeDefs", "*.xml"))
+        + glob.glob(os.path.join(REPO, "src", "RimUtinni", "UtinniPatches", "Defs", "BiomeDefs", "*.xml"))
+        + glob.glob(os.path.join(REPO, "src", "RimUtinni", "UtinniPatches", "Patches", "WildAnimals_*.xml"))
+    )
 
 
 def newest_capture():
@@ -86,7 +97,8 @@ def load_biomes(capture):
     path = os.path.join(capture, "defs", "BiomeDef.json")
     if not os.path.isfile(path):
         sys.exit("UNMEASURED: no defs/BiomeDef.json in %s" % capture)
-    raw = json.load(open(path, encoding="utf-8"))
+    with open(path, encoding="utf-8") as fh:
+        raw = json.load(fh)
     entries = raw["defs"] if isinstance(raw, dict) and "defs" in raw else raw
     out = {}
     for e in entries:
@@ -103,33 +115,51 @@ def load_biomes(capture):
     return out
 
 
-def ours():
-    """{biome: {animal: commonality}} that OUR cast patch writes.
+def ours(paths=None):
+    """{biome: {animal: commonality}} that OUR biome defs and cast patches write.
 
-    ⛔ Never returns {} for a missing or unparseable file - it exits. An empty answer
+    ⛔ Never returns {} for missing or unparseable files - it exits. An empty answer
     here reads as "nothing of ours is zeroed", which is the exact false clean this
-    instrument exists to prevent, and it shipped once (see CAST_PATCH above).
+    instrument exists to prevent.
 
-    🔑 TWO OPERATION SHAPES, and reading only the first halves the answer silently.
-    The base rows arrive as PatchOperationReplace with <value><wildAnimals>…; every
-    donor-gated row arrives as PatchOperationAdd whose xpath already points AT
-    wildAnimals, so its animals sit DIRECTLY in <value>. Most of the cast is donor-
-    gated, so the Replace-only regex saw a small fraction of it.
+    Reads both live shapes:
+      * inline `<BiomeDef><defName>...</defName><wildAnimals>...</wildAnimals>`
+      * patch elements (`<Operation>`, `<match>`, `<li>`) whose `<xpath>` targets
+        `[/]Defs/BiomeDef[defName="..."]/wildAnimals` with `<value>` (either direct
+        animal tags for PatchOperationAdd or wrapped in `<wildAnimals>` for Replace).
     """
     import xml.etree.ElementTree as ET
-    if not os.path.isfile(CAST_PATCH):
-        sys.exit("UNMEASURED: no cast patch at " + CAST_PATCH + " - refusing to report "
-                 "a clean scope built from a file that is not there.")
-    xp_re = re.compile(r'/Defs/BiomeDef\[defName="([^"]+)"\]/wildAnimals')
+    cast_paths = default_cast_paths() if paths is None else list(paths)
+    existing = [p for p in cast_paths if os.path.isfile(p)]
+    if not existing:
+        sys.exit("UNMEASURED: no biome cast files found - refusing to report "
+                 "a clean scope built from files that are not there.")
+    xp_re = re.compile(r'/?Defs/BiomeDef\[defName="([^"]+)"\]/wildAnimals')
     out = {}
-    root = ET.parse(CAST_PATCH).getroot()
-    for op in root.iter("Operation"):
-        m = xp_re.fullmatch((op.findtext("xpath") or "").strip())
-        if not m:
-            continue
-        for val in op.iter("value"):
-            wrapped = val.find("wildAnimals")
-            for kid in (wrapped if wrapped is not None else val):
+    for p in existing:
+        root = ET.parse(p).getroot()
+        for bd in root.iter("BiomeDef"):
+            dn = (bd.findtext("defName") or "").strip()
+            wa = bd.find("wildAnimals")
+            if not dn or wa is None:
+                continue
+            for kid in wa:
+                if not isinstance(kid.tag, str):
+                    continue
+                try:
+                    out.setdefault(dn, {})[kid.tag] = float(kid.text)
+                except (TypeError, ValueError):
+                    continue
+        for el in root.iter():
+            xp_el = el.find("xpath")
+            val_el = el.find("value")
+            if xp_el is None or val_el is None or not xp_el.text:
+                continue
+            m = xp_re.fullmatch(xp_el.text.strip())
+            if not m:
+                continue
+            wrapped = val_el.find("wildAnimals")
+            for kid in (wrapped if wrapped is not None else val_el):
                 if not isinstance(kid.tag, str):
                     continue
                 try:
@@ -137,7 +167,7 @@ def ours():
                 except (TypeError, ValueError):
                     continue
     if not out:
-        sys.exit("UNMEASURED: " + CAST_PATCH + " parsed to zero cast entries - its shape "
+        sys.exit("UNMEASURED: cast files parsed to zero entries - their shape "
                  "changed, and a scoped run would report a false clean.")
     return out
 
@@ -146,7 +176,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--capture", help="capture dir; default is the newest")
     ap.add_argument("--ours", action="store_true",
-                    help="only the biomes BiomeCast_Ashkarr.xml writes")
+                    help="only the biomes our BiomeDefs and WildAnimals_*.xml patches write")
     ap.add_argument("--animal", action="store_true",
                     help="per-ANIMAL census instead of per-biome")
     args = ap.parse_args(argv)
