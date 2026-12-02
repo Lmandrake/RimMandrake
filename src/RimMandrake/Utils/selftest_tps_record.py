@@ -21,9 +21,11 @@
    production accumulator: reword the sampler and the extraction goes red; rewire it and the unit does. Never a copy.
    --mutants proves that: each SAMPLER_MUTANTS entry rebuilds the unit from broken TEXT (no tree file moves) and must go red.
 """
+import glob
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -1079,12 +1081,14 @@ def mutant_checks(tr, res, names=None):
         print("sampler mutants: SKIPPED, the base is already red")
         return
     base = sampler_text()
+    bad = []
     for name, old, new in SAMPLER_MUTANTS:
         if names is not None and name not in names:
             continue
         if base.count(old) != 1:
-            FAILS.append("sampler mutant %s: its text is in the sampler %d times, want 1" % (name, base.count(old)))
+            bad.append("sampler mutant %s: its text is in the sampler %d times, want 1" % (name, base.count(old)))
             continue
+        FAILS[:] = []
         cs_parity(tr, res, base.replace(old, new))
         got, FAILS[:] = list(FAILS), []
         hit = [f for f in got if f.startswith(("C# unit SamplerWiring", "sampler seam"))]
@@ -1092,7 +1096,8 @@ def mutant_checks(tr, res, names=None):
         if hit:
             print("   " + hit[0][:200])
         else:
-            FAILS.append("sampler mutant %s SURVIVED: %s" % (name, got[:2]))
+            bad.append("sampler mutant %s SURVIVED: %s" % (name, got[:2]))
+    FAILS.extend(bad)
 
 
 def cs_parity(tr, res, text=None):
@@ -1142,8 +1147,12 @@ def main(argv):
     print("python checks: %s" % ("PASS" if not FAILS else "FAIL"))
     if "--no-cs" in argv:
         print("C# parity: SKIPPED by --no-cs")
-    elif not any(os.path.exists(c) for c in ["/mnt/c/Users/Mandrake/.dotnet/dotnet.exe",
-                                               "/mnt/c/Program Files/dotnet/dotnet.exe"]):
+    elif not (
+        (os.environ.get("WINBUILD_DOTNET") and os.path.isfile(os.environ["WINBUILD_DOTNET"]))
+        or any(os.path.isfile(c) for c in glob.glob("/mnt/c/Users/*/.dotnet/dotnet.exe")
+               + ["/mnt/c/Program Files/dotnet/dotnet.exe"])
+        or shutil.which("dotnet.exe")
+    ):
         FAILS.append("C# parity UNMEASURED: no dotnet.exe on this machine (pass --no-cs to accept Python-only)")
     else:
         cs_parity(tr, res)
