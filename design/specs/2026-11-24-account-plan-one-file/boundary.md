@@ -309,6 +309,9 @@ Each promise has a check of its name in `src/RimMandrake/Utils/selftest_account_
   a pass runs is seen before the pass acts.
 - **fault_stop_and_undo_crossed.** A `switch` request and its `undo` leave one plan, one history line each, and no act
   that follows a withdrawn request.
+- **fault_met_request_never_refires.** A request to A while A is live (no switch logged), then a newer request to B:
+  the pass switches to B, and no later pass switches back to A. A newer request ends each older request, a request
+  seen met is recorded closed, and a logged switch to or from its account since its start meets it.
 
 ## LIMITS (each number is in the plan file; `./acct set numbers.<key>=<value>` changes it)
 
