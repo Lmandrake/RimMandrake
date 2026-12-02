@@ -37,11 +37,20 @@ sys.exit(1 if mode == "red" else 0)
 """
 
 outer = tempfile.mkdtemp(prefix="selftest_publish_check_tmpdir_")
-saved_tmp, saved_env = tempfile.tempdir, os.environ.get("TMPDIR")
+saved_tmp, saved_env, saved_db = tempfile.tempdir, os.environ.get("TMPDIR"), os.environ.get("RM_CONTROL_DB")
 try:
     top, pub_tmp, seen = (os.path.join(outer, n) for n in ("top", "pubtmp", "seen"))
     for d in (top, pub_tmp, seen):
         os.makedirs(d)
+    # Give this in-process test its own control store outside pub_tmp so treecheck_slots reading settings
+    # does not lazily create pub_tmp/rm-control-selftest mid-process (real ./publish reads DEFAULT_DB).
+    ctrl_db = os.path.join(outer, "control.db")
+    rimflow_dir = str(Path(__file__).resolve().parent.parent / "rimflow")
+    if rimflow_dir not in sys.path:
+        sys.path.insert(0, rimflow_dir)
+    import control as C                                     # noqa: E402
+    C.init(ctrl_db, seed_owner_holds=True)
+    os.environ["RM_CONTROL_DB"] = ctrl_db
     for name in ("ok_check.py", "red_check.py", "slow_check.py"):
         Path(top, name).write_text(LEAKER)
     os.environ["TMPDIR"], os.environ["SEEN_DIR"] = pub_tmp, seen
@@ -68,6 +77,10 @@ finally:
         os.environ.pop("TMPDIR", None)
     else:
         os.environ["TMPDIR"] = saved_env
+    if saved_db is None:
+        os.environ.pop("RM_CONTROL_DB", None)
+    else:
+        os.environ["RM_CONTROL_DB"] = saved_db
     os.environ.pop("SEEN_DIR", None)
     shutil.rmtree(outer, ignore_errors=True)
 

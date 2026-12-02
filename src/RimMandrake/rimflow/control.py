@@ -194,6 +194,23 @@ class Refused(Exception):
 
 # ---------------------------------------------------------------- the store
 
+_AUTO_TEST_DBS = set()
+
+
+def _cleanup_test_db(owner_pid, d, p):
+    if os.getpid() != owner_pid:
+        return
+    for suffix in ("", "-wal", "-shm", "-journal"):
+        try:
+            os.unlink(p + suffix)
+        except OSError:
+            pass
+    try:
+        os.rmdir(d)
+    except OSError:
+        pass
+
+
 def db_path():
     """RM_CONTROL_DB, else (a test process: RM_UNDER_SELFTEST, or a test that pointed the owner hold at its own file) a
     store of its own, empty and initialised, so a test never reads or writes the live one; else the live store."""
@@ -201,12 +218,17 @@ def db_path():
     if p:
         return p
     if test_process():
+        import atexit
         import tempfile
         d = os.path.join(tempfile.gettempdir(), "rm-control-selftest")
         os.makedirs(d, exist_ok=True)
-        p = os.path.join(d, "control-%d.db" % os.getpid())
+        owner_pid = os.getpid()
+        p = os.path.join(d, "control-%d.db" % owner_pid)
         if not os.path.exists(p):
             init(p, seed_owner_holds=True)
+        if (owner_pid, p) not in _AUTO_TEST_DBS:
+            _AUTO_TEST_DBS.add((owner_pid, p))
+            atexit.register(_cleanup_test_db, owner_pid, d, p)
         os.environ["RM_CONTROL_DB"] = p     # its children read and write the same test store
         return p
     return DEFAULT_DB

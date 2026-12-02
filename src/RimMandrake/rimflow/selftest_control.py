@@ -729,11 +729,16 @@ def t_stop_review_fixes():
         check("rm-probe-books-1" in RV.active(vf), "a stopped run is voided in the dispatch books too (voids.jsonl)")
     finally:
         os.environ.pop("RM_RUN_VOIDS_FILE", None)
+    init_tmp = os.path.join(TMP, "init_tmp")
+    os.makedirs(init_tmp, exist_ok=True)
     env = {k: v for k, v in os.environ.items() if k != "RM_CONTROL_DB"}
     env["RM_UNDER_SELFTEST"] = "1"
+    env["TMPDIR"] = init_tmp
     r2 = subprocess.run([PY, TOOL, "init"], capture_output=True, text=True, env=env, timeout=30)
     check(r2.returncode == 0 and C.DEFAULT_DB not in r2.stdout and "rm-control-selftest" in r2.stdout,
           "pipe init in a test process makes a test store, never the live one", r2.stdout)
+    check(os.listdir(init_tmp) == [],
+          "a test process's auto-created control store leaves its TMPDIR empty on exit", os.listdir(init_tmp))
 
 
 def t_kill_bookkeeping():
