@@ -157,8 +157,8 @@ def brief(week, conductor, prev):
 
 
 def opus_cap():
-    with open(settings_path(os.path.join(RIMFLOW, "list_dispatch.json")), encoding="utf-8") as f:
-        return json.load(f)["opus_cap_usd"]     # the one runaway-spend cap of an opus helper; its danger is doc'd there
+    import control_settings as S
+    return S.setting("ticket_lane.opus_cap_usd")     # the one runaway-spend cap of an opus helper; its danger is doc'd there
 
 
 def run(argv):

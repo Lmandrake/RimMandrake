@@ -76,7 +76,8 @@ def load_cfg(path=None):
         return _load_json_file(path)
     raw = _load_json_file(_DEFAULT_CFG_PATH)
     import control_settings as S
-    return S.overlay_step("holds-and-pauses", raw, source=_QUIET_SOURCE)
+    out = S.overlay_step("holds-and-pauses", raw, source=_QUIET_SOURCE)
+    return S.overlay_step("caps-and-limits", out, source=_QUIET_SOURCE)
 
 
 def sdir(create=True):
@@ -186,11 +187,13 @@ def landed_cfg(root):
             raw = json.loads(git(root, "show", "origin/main:" + CFG_REL))
             if isinstance(raw, dict) and "enabled" in raw:
                 return raw
-            return S.overlay_step("holds-and-pauses", raw, source=_QUIET_SOURCE)
+            out = S.overlay_step("holds-and-pauses", raw, source=_QUIET_SOURCE)
+            return S.overlay_step("caps-and-limits", out, source=_QUIET_SOURCE)
         path = os.path.join(root, CFG_REL)
         fixture = settings_path(path)
         raw = _load_json_file(fixture) if fixture != path else json.loads(git(root, "show", "origin/main:" + CFG_REL))
-        return S.overlay_step("holds-and-pauses", raw, source=_QUIET_SOURCE)
+        out = S.overlay_step("holds-and-pauses", raw, source=_QUIET_SOURCE)
+        return S.overlay_step("caps-and-limits", out, source=_QUIET_SOURCE)
     except (ValueError, C.Unreadable, C.Refused) as e:
         raise Blind("quiet_scan settings: %s" % e)
 

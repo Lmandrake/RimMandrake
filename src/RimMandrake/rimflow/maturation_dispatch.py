@@ -222,6 +222,7 @@ def load_cfg(path=None):
     import control as C
     import control_settings as S
     out = S.overlay_step("mod-pipeline-steering", raw)
+    out = S.overlay_step("caps-and-limits", out, source="src/RimMandrake/rimflow/maturation_dispatch.json")
     out["advancing"] = C.advancing_mods()
     return out
 

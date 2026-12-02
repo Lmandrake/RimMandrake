@@ -385,6 +385,8 @@ class Ctx:
                           encoding="utf-8") as f:
                     raw = json.load(f)
                 self._cfg = S.overlay_step("mod-pipeline-steering", raw)
+                self._cfg = S.overlay_step("caps-and-limits", self._cfg,
+                                           source="src/RimMandrake/rimflow/maturation_dispatch.json")
                 self._cfg["advancing"] = C.advancing_mods()
             except (OSError, ValueError, C.Unreadable, C.Refused):
                 self._cfg = {}

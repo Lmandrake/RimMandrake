@@ -87,7 +87,8 @@ def load_cfg(path=None):
         return _load_json_file(path)
     raw = _load_json_file(_DEFAULT_CFG_PATH)
     import control_settings as S
-    return S.overlay_step("holds-and-pauses", raw, source=_RED_SOURCE)
+    out = S.overlay_step("holds-and-pauses", raw, source=_RED_SOURCE)
+    return S.overlay_step("caps-and-limits", out, source=_RED_SOURCE)
 
 
 def sdir():

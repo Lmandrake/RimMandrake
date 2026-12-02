@@ -676,7 +676,7 @@ def switch(scope, off, why, layer="control", until=None, said=None, owner_said=N
     try:
         res = _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p, now, date, extra,
                       expect_act)
-        if not res.get("replayed"):
+        if res.get("act") and not res.get("replayed"):
             import control_snapshot as SNAP
             SNAP.notify_act(p)
         return res

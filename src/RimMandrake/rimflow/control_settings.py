@@ -383,6 +383,201 @@ DECLARATIONS = registry((
                 "Quiet-file scans keep launching or taking files after an operator switches the scan off.",
                 "quiet_scan.json enabled governs the standing quiet-file scan lane.",
                 "holds-and-pauses", "src/RimMandrake/rimflow/quiet_scan.json", ("enabled",)),
+    # Step 5 (caps-and-limits, group 2): run caps, stage ceiling, runs per visit, bundle sizes and retry bounds.
+    Declaration("ticket_lane.load_per_run", ValueType("float", bounds=(0.0, 10.0)), 2,
+                "Burst launches before the load average reflects them overload Archmagi and cause timing reds.",
+                "Measured 2026-11-24: load 14 with 8 live runs (1.75 each, rounded up to 2).",
+                "caps-and-limits", _LANE, ("load_per_run",)),
+    Declaration("ticket_lane.load_lag_s", ValueType("int", bounds=(0, 3600)), 2,
+                "A short dip admits work before 1-min and 5-min load averages see recent launches.",
+                "On 2026-11-24 one dip left 10 lane runs live for 2 slots and load 42.5; 300 s reserves load.",
+                "caps-and-limits", _LANE, ("load_lag_s",)),
+    Declaration("ticket_lane.bundle_hold_h", ValueType("float", bounds=(0.0, 48.0)), 2,
+                "With no hold every ticket starts alone and median bundle stays 1; too long delays small homes.",
+                "bundle_replay.py sweep 2026-11-27: 4 h is the shortest hold reaching median bundle size 5.",
+                "caps-and-limits", _LANE, ("bundle_hold_h",)),
+    Declaration("ticket_lane.bundle_full_n", ValueType("int", bounds=(1, 25)), 2,
+                "Too small misses the owner's median-5 bundle goal; too large prevents bundles of 5 from forming.",
+                "Owner outcome of 2026-11-27: median of 5 or more tickets per bundle.",
+                "caps-and-limits", _LANE, ("bundle_full_n",)),
+    Declaration("ticket_lane.max_runs_per_item", ValueType("int", bounds=(1, 10)), 2,
+                "Unbounded reruns on one ticket create an automatic churn loop spending the account.",
+                "Owner condition 2026-11-14: no automatic loops; retired Relentless churned items on 2026-11-05.",
+                "caps-and-limits", _LANE, ("max_runs_per_item",)),
+    Declaration("ticket_lane.max_chain_depth", ValueType("int", bounds=(0, 10)), 2,
+                "Lane runs filing follow-up items that the lane then launches create an unbounded self-feeding chain.",
+                "Coordination plan §Shares caps caused_by ancestor lane-run depth at 2.",
+                "caps-and-limits", _LANE, ("max_chain_depth",)),
+    Declaration("ticket_lane.chain_take", ValueType("bool"), 2,
+                "Tickets stopped at max_chain_depth sit idle for days waiting for a hand judgment.",
+                "Measured 2026-11-22 to 29: four tickets waited 26 to 52 h at chain_stop.",
+                "caps-and-limits", _LANE, ("chain_take",)),
+    Declaration("ticket_lane.max_never_started", ValueType("int", bounds=(1, 10)), 2,
+                "A launch that cannot start is resent unchanged on every tick without stopping.",
+                "CLAUDE.md fault of form: stop after 2 consecutive never-started launches.",
+                "caps-and-limits", _LANE, ("max_never_started",)),
+    Declaration("ticket_lane.blind_repair_passes", ValueType("int", bounds=(1, 20)), 2,
+                "Too small spends repair runs on transient blind checks; too large holds ready work past alarm line.",
+                "Measured 2026-11-26/27: transient blind episodes cleared in 1-2 passes, real ones lasted 3-11.",
+                "caps-and-limits", _LANE, ("blind_repair_passes",)),
+    Declaration("ticket_lane.max_adopt_check_s", ValueType("int", bounds=(10, 600)), 2,
+                "Slow acceptance checks attached to tickets exhaust timer memory and time budgets every 10-15 min.",
+                "Measured 2026-11-23: modledger_cutover_accept.py ran >3 min and hit the unit's 2 GB cap.",
+                "caps-and-limits", _LANE, ("max_adopt_check_s",)),
+    Declaration("ticket_lane.sonnet_cap_usd", ValueType("float", bounds=(1.0, 200.0)), 2,
+                "Runaway spend by one Sonnet ticket helper drains the account without an external watchdog cap.",
+                "Matches red_dispatch and quiet_scan Sonnet watchdog cap ($50 list USD).",
+                "caps-and-limits", _LANE, ("sonnet_cap_usd",)),
+    Declaration("ticket_lane.opus_cap_usd", ValueType("float", bounds=(1.0, 500.0)), 2,
+                "Runaway spend by one Opus ticket helper drains the account without an external watchdog cap.",
+                "Matches red_dispatch Opus watchdog cap ($120 list USD).",
+                "caps-and-limits", _LANE, ("opus_cap_usd",)),
+    Declaration("ticket_lane.onboard_classes",
+                ValueType("map", keys=("pipeline", "machine", "mod", "game"),
+                          item=ValueType("enum", choices=("on", "off"))), 2,
+                "Onboarding old game tickets consumes account room needed for pipeline repairs before resets.",
+                "Owner card 2026-11-26 set game onboarding off while pipeline, machine and mod stay on.",
+                "caps-and-limits", _LANE, ("onboard_classes",)),
+    Declaration("ticket_lane.block_idle_days", ValueType("int", bounds=(1, 30)), 2,
+                "Stale blocks whose needs window opened sit unseen for weeks if never aged to Shape.",
+                "Measured 2026-11-24: 30 items blocked >3 days, 18 with open windows up to 21.6 days idle.",
+                "caps-and-limits", _LANE, ("block_idle_days",)),
+    Declaration("ticket_lane.block_window_min", ValueType("int", bounds=(1, 20)), 2,
+                "A single brief window opening triggers unnecessary Shape runs on still-valid blocks.",
+                "Requiring 2 openings since last event avoids single-blip Shape churn.",
+                "caps-and-limits", _LANE, ("block_window_min",)),
+    Declaration("ticket_lane.no_home_shape_per_day", ValueType("int", bounds=(0, 100)), 2,
+                "Unbounded Shape runs on testless old tickets drain account room before resets.",
+                "Measured 2026-11-26: 44 Shape runs median 535k weighted tokens; 5/day bounds burn to ~2.7M/day.",
+                "caps-and-limits", _LANE, ("no_home_shape_per_day",)),
+    Declaration("ticket_lane.codex_lane.enabled", ValueType("bool"), 2,
+                "Codex lane keeps dispatching tickets when an operator needs to route all work elsewhere.",
+                "codex_lane.enabled is the one-switch kill for Codex lane launches.",
+                "caps-and-limits", _LANE, ("codex_lane", "enabled")),
+    Declaration("ticket_lane.codex_lane.max_live", ValueType("int", bounds=(0, 16)), 2,
+                "Too many concurrent Codex builds exhaust the 16-clone pool and push machine load over its line.",
+                "Owner card 2026-12-01 burn mode: 6 concurrent builds leaves 10 scratch clones for other writers.",
+                "caps-and-limits", _LANE, ("codex_lane", "max_live")),
+    Declaration("ticket_lane.codex_lane.max_live_reviews", ValueType("int", bounds=(0, 16)), 2,
+                "Too many concurrent Codex reviews push machine load over its line alongside build units.",
+                "Owner card 2026-12-01 burn mode: 6 review units beside 6 build units.",
+                "caps-and-limits", _LANE, ("codex_lane", "max_live_reviews")),
+    Declaration("ticket_lane.codex_lane.max_voids_per_item", ValueType("int", bounds=(1, 10)), 2,
+                "Repeated voided Codex launches resend the same system failure on every tick.",
+                "CLAUDE.md fault of form: cap voided retries at 2 per ticket before handing back.",
+                "caps-and-limits", _LANE, ("codex_lane", "max_voids_per_item")),
+    Declaration("mod_pipeline.cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
+                "Runaway unattended builder burn spends an entire account in one run.",
+                "Owner 2026-11-12: do not let any burn reach 90M; 37.5M weighted_v2 tokens bounds Opus builds.",
+                "caps-and-limits", _MOD_PIPE, ("cap_tokens",)),
+    Declaration("mod_pipeline.build_batch_bars", ValueType("int", bounds=(0, 50)), 2,
+                "Sending dozens of refused bars to one builder stalls it before finishing any bar.",
+                "One Graffiti builder given 33 refused bars spent $7.15 of $8 and stalled; batches of 6 converge.",
+                "caps-and-limits", _MOD_PIPE, ("build_batch_bars",)),
+    Declaration("mod_pipeline.stage_ceiling_tokens", ValueType("int", bounds=(10_000_000, 1_000_000_000)), 2,
+                "A non-converging stage launches capped runs repeatedly until the account is spent.",
+                "ExplosiveKnockback spent ~90M overnight on 2026-11-12; FlowWorks converged at 253.8M; ceiling 250M.",
+                "caps-and-limits", _MOD_PIPE, ("stage_ceiling_tokens",)),
+    Declaration("mod_pipeline.settle_s", ValueType("int", bounds=(0, 1800)), 2,
+                "Judging a run before its published files reach the dispatch clone triggers duplicate launches.",
+                "Dispatch tick runs every 60 s; 180 s settle waits for published files to reach dispatch.",
+                "caps-and-limits", _MOD_PIPE, ("settle_s",)),
+    Declaration("mod_pipeline.idle_alarm_min", ValueType("int", bounds=(5, 1440)), 2,
+                "An advancing mod owing work sits idle unseen if the alarm threshold is too loose.",
+                "maturation_dispatch alarms when an owed mod sits idle past 60 min.",
+                "caps-and-limits", _MOD_PIPE, ("idle_alarm_min",)),
+    Declaration("mod_pipeline.blind_enabled", ValueType("bool"), 2,
+                "Blind challenge judges keep launching when an operator needs Stage 4/5 paused.",
+                "blind_enabled gates automatic blind challenge judge launches.",
+                "caps-and-limits", _MOD_PIPE, ("blind_enabled",)),
+    Declaration("mod_pipeline.blind_cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
+                "A runaway blind judge burns excessive weighted tokens on a single round.",
+                "50M weighted_v2 tokens bounds one blind challenge judge run.",
+                "caps-and-limits", _MOD_PIPE, ("blind_cap_tokens",)),
+    Declaration("mod_pipeline.blind_auto_cycles_per_visit", ValueType("int", bounds=(0, 10)), 2,
+                "Multiple automatic blind cycles create a reject-and-retry loop.",
+                "Owner card 2026-11-29 ('One round, new tests only') set blind_auto_cycles_per_visit to 1.",
+                "caps-and-limits", _MOD_PIPE, ("blind_auto_cycles_per_visit",)),
+    Declaration("mod_pipeline.ingame_enabled", ValueType("bool"), 2,
+                "Live in-game drivers launch automatically when an operator holds Stage 6.",
+                "ingame_enabled gates automatic Stage 6 in-game driver launches.",
+                "caps-and-limits", _MOD_PIPE, ("ingame_enabled",)),
+    Declaration("mod_pipeline.ingame_cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
+                "A runaway live in-game driver burns excessive tokens while holding a RimWorld game.",
+                "75M weighted_v2 tokens matches hand launches (Pyrelands visit 1 spent ~$18, cap $30).",
+                "caps-and-limits", _MOD_PIPE, ("ingame_cap_tokens",)),
+    Declaration("mod_pipeline.ingame_auto_runs_per_visit", ValueType("int", bounds=(0, 10)), 2,
+                "Repeating automatic in-game runs on one visit creates an unattended loop.",
+                "Owner condition 2026-11-14: 1 automatic driver per visit before steward/Conductor reads exit.",
+                "caps-and-limits", _MOD_PIPE, ("ingame_auto_runs_per_visit",)),
+    Declaration("mod_pipeline.ingame_share", ValueType("bool"), 2,
+                "Free games sit idle while one game runs 40 visit checks sequentially.",
+                "Measured 2026-11-28: ArchSmall sat FREE for 2.5 h during FlowWorks visit 14; share splits checks.",
+                "caps-and-limits", _MOD_PIPE, ("ingame_share",)),
+    Declaration("mod_pipeline.steward_enabled", ValueType("bool"), 2,
+                "Steward runs keep launching when an operator needs autonomy paused.",
+                "steward_enabled gates automatic steward hand-step resolution runs.",
+                "caps-and-limits", _MOD_PIPE, ("steward_enabled",)),
+    Declaration("mod_pipeline.steward_cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
+                "A runaway steward run burns excessive tokens reading a single stage transition.",
+                "20M weighted_v2 tokens bounds one Opus steward run.",
+                "caps-and-limits", _MOD_PIPE, ("steward_cap_tokens",)),
+    Declaration("mod_pipeline.fix_cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
+                "A runaway road-back fixer burns excessive tokens on one steward-filed ticket.",
+                "25M weighted_v2 tokens bounds one road-back fixer run.",
+                "caps-and-limits", _MOD_PIPE, ("fix_cap_tokens",)),
+    Declaration("mod_pipeline.steward_max_per_version", ValueType("int", bounds=(1, 500)), 2,
+                "A non-converging steward chain on one mod version spends an account with no end.",
+                "12 real steward runs reached Stage 6 exit on ExplosiveKnockback/Pyrelands 2026-11-24; 120 is 10x.",
+                "caps-and-limits", _MOD_PIPE, ("steward_max_per_version",)),
+    Declaration("mod_pipeline.stalled_min", ValueType("int", bounds=(1, 1440)), 2,
+                "A stalled mod waiting on nothing goes unseen without an alarm.",
+                "OPS_MATURATION_MOD_STALLED fires after 10 min waiting on nothing.",
+                "caps-and-limits", _MOD_PIPE, ("stalled_min",)),
+    Declaration("mod_pipeline.stage_hosts", ValueType("bool"), 2,
+                "Offline mod stages cannot offload to SteveDesktop when Archmagi is over its load line.",
+                "Owner 2026-11-29 released SteveDesktop to take offline mod stages when Archmagi is busy.",
+                "caps-and-limits", _MOD_PIPE, ("stage_hosts",)),
+    Declaration("red_dispatch.max_live", ValueType("int", bounds=(0, 12)), 2,
+                "Too many concurrent nightly red-fix runs crowd out primary pipeline slots and load.",
+                "Capped at 2 live detached runs on red-fix items at once.",
+                "caps-and-limits", "src/RimMandrake/rimflow/red_dispatch.json", ("max_live",)),
+    Declaration("red_dispatch.max_launches_per_night", ValueType("int", bounds=(0, 50)), 2,
+                "A broken night with dozens of red alarms floods the account with fixer launches.",
+                "Bounded at 6 launches per night (03:00 to 03:00 Pacific).",
+                "caps-and-limits", "src/RimMandrake/rimflow/red_dispatch.json", ("max_launches_per_night",)),
+    Declaration("red_dispatch.sonnet_cap_usd", ValueType("float", bounds=(1.0, 200.0)), 2,
+                "Runaway spend by one Sonnet red-fix helper drains the account.",
+                "Matches list_dispatch and quiet_scan Sonnet cap ($50 list USD).",
+                "caps-and-limits", "src/RimMandrake/rimflow/red_dispatch.json", ("sonnet_cap_usd",)),
+    Declaration("red_dispatch.opus_cap_usd", ValueType("float", bounds=(1.0, 500.0)), 2,
+                "Runaway spend by one Opus red-fix helper drains the account.",
+                "Matches list_dispatch Opus cap ($120 list USD).",
+                "caps-and-limits", "src/RimMandrake/rimflow/red_dispatch.json", ("opus_cap_usd",)),
+    Declaration("red_dispatch.detail_lines", ValueType("int", bounds=(10, 500)), 2,
+                "Huge test failure outputs bloat red-fix briefs and context costs; too few hide the root cause.",
+                "60 detail lines per red test keeps briefs focused while showing the failure traceback.",
+                "caps-and-limits", "src/RimMandrake/rimflow/red_dispatch.json", ("detail_lines",)),
+    Declaration("quiet_scan.quiet_days", ValueType("int", bounds=(1, 90)), 2,
+                "Scanning actively rewritten files creates endless review churn.",
+                "Measured 2026-11-19: scan converged at median 0.75 commits/week and failed at 11.3; owner set 7 days.",
+                "caps-and-limits", "src/RimMandrake/rimflow/quiet_scan.json", ("quiet_days",)),
+    Declaration("quiet_scan.files_per_run", ValueType("int", bounds=(1, 50)), 2,
+                "Too many files in one scan run grows context cost quadratically across later files.",
+                "Bounded at 4 files per fresh scan run before the next tick starts a clean context.",
+                "caps-and-limits", "src/RimMandrake/rimflow/quiet_scan.json", ("files_per_run",)),
+    Declaration("quiet_scan.reading_max_age_s", ValueType("int", bounds=(60, 7200)), 2,
+                "A stopped mod pipeline reading looks like an idle machine and launches scans into live work.",
+                "Mod pipeline ticks every minute (943-1438/day measured 2026-11-18 to 23); 600 s flags stale.",
+                "caps-and-limits", "src/RimMandrake/rimflow/quiet_scan.json", ("reading_max_age_s",)),
+    Declaration("quiet_scan.system_wait_s", ValueType("int", bounds=(60, 86400)), 2,
+                "A failed launch is resent into the same system refusal on every tick.",
+                "3600 s wait matches list_dispatch.SYSTEM_WAIT_S after the 2026-11-20 repair-launch storm.",
+                "caps-and-limits", "src/RimMandrake/rimflow/quiet_scan.json", ("system_wait_s",)),
+    Declaration("quiet_scan.sonnet_cap_usd", ValueType("float", bounds=(1.0, 200.0)), 2,
+                "Runaway spend by one quiet-scan helper drains the account.",
+                "Matches list_dispatch and red_dispatch Sonnet watchdog cap ($50 list USD).",
+                "caps-and-limits", "src/RimMandrake/rimflow/quiet_scan.json", ("sonnet_cap_usd",)),
 ), RULES)
 _PRODUCTION_DECLARATIONS = dict(DECLARATIONS)
 
@@ -426,10 +621,26 @@ def _decode(d, row):
         raise SettingUnreadable(f"{d.name}: invalid stored value {row['value']!r}: {exc}") from exc
 
 
+def _owner_holds_from_switches(conn):
+    owner_sw = conn.execute(
+        "SELECT scope, date, said, why, extra, act FROM switches WHERE layer='owner' AND scope LIKE 'mod:%' "
+        "ORDER BY scope").fetchall()
+    val = []
+    for sr in owner_sw:
+        item = {"mod": sr["scope"][4:], "date": sr["date"] or "", "said": sr["said"] or sr["why"]}
+        ex = json.loads(sr["extra"]) if sr["extra"] else {}
+        if ex.get("design_allowed"):
+            item["design_allowed"] = ex["design_allowed"]
+        val.append(item)
+    return val
+
+
 def _stored(d, conn):
     if _settings_table(conn):
         row = conn.execute("SELECT value FROM settings WHERE name=?", (d.name,)).fetchone()
         if row is not None:
+            if d.name == "owner_holds.mods":
+                return _owner_holds_from_switches(conn)
             return _decode(d, row)
     raise _missing(d)
 
@@ -665,12 +876,10 @@ def settings(name=None, p=None):
             qrows = C._queue_rows(conn)
             qact = (conn.execute("SELECT id, rev, who, at, at_pacific, why FROM acts WHERE kind='queue' "
                                  "ORDER BY rev DESC LIMIT 1").fetchone() if qrows else None)
-            owner_sw = conn.execute(
-                "SELECT scope, date, said, why, extra, act FROM switches WHERE layer='owner' AND scope LIKE 'mod:%' "
-                "ORDER BY scope").fetchall()
+            owner_holds_live = _owner_holds_from_switches(conn)
             owner_act = conn.execute(
                 "SELECT id, rev, who, at, at_pacific, why FROM acts "
-                "WHERE kind IN ('switch', 'lift', 'allow_design') AND scope LIKE 'mod:%' "
+                "WHERE kind IN ('hold', 'lift', 'allow_design') AND scope LIKE 'mod:%' "
                 "ORDER BY rev DESC LIMIT 1").fetchone()
             lines = [f"settings at revision {C.rev(conn)}"]
             for d in decls:
@@ -689,13 +898,7 @@ def settings(name=None, p=None):
                             who, at, at_pac, why_s, act_id, rev_n = (
                                 qact["who"], qact["at"], qact["at_pacific"], qact["why"], qact["id"], qact["rev"])
                     elif d.name == "owner_holds.mods":
-                        val = []
-                        for sr in owner_sw:
-                            item = {"mod": sr["scope"][4:], "date": sr["date"] or "", "said": sr["said"] or sr["why"]}
-                            ex = json.loads(sr["extra"]) if sr["extra"] else {}
-                            if ex.get("design_allowed"):
-                                item["design_allowed"] = ex["design_allowed"]
-                            val.append(item)
+                        val = owner_holds_live
                         if owner_act is not None and owner_act["rev"] > rev_n:
                             who, at, at_pac, why_s, act_id, rev_n = (
                                 owner_act["who"], owner_act["at"], owner_act["at_pacific"],

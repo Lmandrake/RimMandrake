@@ -673,25 +673,29 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
 
     fixture_file = SS.PIPELINE_FIXTURE / "rimflow/list_dispatch.json"
     mod_fixture = SS.PIPELINE_FIXTURE / "rimflow/maturation_dispatch.json"
+    red_fixture = SS.PIPELINE_FIXTURE / "rimflow/red_dispatch.json"
+    quiet_fixture = SS.PIPELINE_FIXTURE / "rimflow/quiet_scan.json"
     old_cfg = json.loads(fixture_file.read_text(encoding="utf-8"))
     old_mod_cfg = json.loads(mod_fixture.read_text(encoding="utf-8"))
+    old_red_cfg = json.loads(red_fixture.read_text(encoding="utf-8"))
+    old_quiet_cfg = json.loads(quiet_fixture.read_text(encoding="utf-8"))
     stage = tmp / "stage"
-    for src_rel, fx_path in (("src/RimMandrake/rimflow/list_dispatch.json", fixture_file),
-                             ("src/RimMandrake/rimflow/maturation_dispatch.json", mod_fixture)):
-        dst = stage / src_rel
+    for rel_name in ("list_dispatch.json", "maturation_dispatch.json", "mod_owner_hold.json",
+                     "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json"):
+        dst = stage / "src/RimMandrake/rimflow" / rel_name
         dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_text(fx_path.read_text(encoding="utf-8"), encoding="utf-8")
+        dst.write_text((SS.PIPELINE_FIXTURE / "rimflow" / rel_name).read_text(encoding="utf-8"), encoding="utf-8")
 
     db = tmp / "migrated.db"
     C.init(db)
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
             patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
-        S.migrate("ticket-lane-steering", root=stage)
-        S.migrate("mod-pipeline-steering", root=stage)
-        # Step 1 direct readers: store-backed config equals pre-move file on every migrated key.
+        for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits"):
+            S.migrate(step_name, root=stage)
+        # Step 1 & Step 5 direct readers: store-backed configs equal pre-move files on every migrated key.
         store_cfg = LD.load_cfg()
         for d in PRODUCTION_DECLARATIONS.values():
-            if d.step == "ticket-lane-steering":
+            if d.source == "src/RimMandrake/rimflow/list_dispatch.json":
                 assert S._source_value(store_cfg, d.key) == S._source_value(old_cfg, d.key), d.name
         assert LD._pause_setting() == LD._file_pause_setting(fixture_file)
         assert LD._game_pause_setting() == LD._file_game_pause_setting(fixture_file)
@@ -705,10 +709,10 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
         assert rc_ok == 0 and S.setting("ticket_lane.code_review_pause.on") is False, out_ok
         rc_on, _ = command(LD.main, "pause", "on", "--why", "test restore")
         assert rc_on == 0 and S.setting("ticket_lane.code_review_pause.on") is True
-        # Step 2 direct readers: store-backed maturation config + queue table one-home.
+        # Step 2 & Step 5 direct readers: store-backed maturation config + queue table one-home.
         mod_cfg = MD.load_cfg()
         for d in PRODUCTION_DECLARATIONS.values():
-            if d.step == "mod-pipeline-steering":
+            if d.source == "src/RimMandrake/rimflow/maturation_dispatch.json":
                 assert S._source_value(mod_cfg, d.key) == S._source_value(old_mod_cfg, d.key), d.name
         assert C.advancing_mods(p=db) == old_mod_cfg["advancing"]
         last_mod = old_mod_cfg["advancing"][-1]
@@ -724,17 +728,15 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
         # Restore original order in queue for sweep comparison.
         S.set_values({"mod_pipeline.advancing": old_mod_cfg["advancing"]}, "restore order", p=db)
         assert MD.load_cfg()["advancing"] == old_mod_cfg["advancing"]
-        # Step 3 (holds-and-pauses): migrate from fixtures and verify all 5 readers & writers.
+        # Step 3 (holds-and-pauses) & Step 5 (caps-and-limits): verify all readers & writers.
+        import control_snapshot as SNAP
+        import crystallize_weekly as CW
+        import fast_add as FA
         import host_work_switch as HWS
         import mod_owner_hold as MOH
         import quiet_scan as QS
         import raid_pause as RP
         import red_dispatch as RD
-        for rel_name in ("mod_owner_hold.json", "host_work_switch.json", "raid_pause.json",
-                         "red_dispatch.json", "quiet_scan.json"):
-            src_f = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel_name
-            (stage / "src/RimMandrake/rimflow" / rel_name).write_text(src_f.read_text(encoding="utf-8"), encoding="utf-8")
-        S.migrate("holds-and-pauses", root=stage, p=db)
         old_holds = MOH.load_file(ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow/mod_owner_hold.json")
         store_holds = MOH.load()
         assert set(store_holds) == set(old_holds), (sorted(store_holds), sorted(old_holds))
@@ -756,19 +758,29 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
         rc_rp2, out_rp2 = command(lambda a: RP.main(a, env={}), "pause", "--why", old_raid["why"])
         assert rc_rp2 == 0 and RP.paused() is True, (rc_rp2, out_rp2)
         S.set_values({"raid_pause.since": old_raid["since"]}, "restore since", p=db)
-        # Step 3 fresh-reader fixes: owner_holds.mods direct pipe set refused; pipe settings reflects live owner holds.
+        # Step 3 & Step 4 fresh-reader fixes: owner_holds.mods direct pipe set refused; setting()/settings()/snapshot stay in sync with hold provenance.
         refused(C.Refused, lambda: S.set_values({"owner_holds.mods": []}, "try bypass", p=db), "mod_owner_hold.py")
         C.hold_owner("FreshTestMod", "hold for settings check", date="2026-12-01", p=db)
-        assert "FreshTestMod" in "\n".join(S.settings("owner_holds.mods", p=db))
+        shown_oh = "\n".join(S.settings("owner_holds.mods", p=db))
+        assert "FreshTestMod" in shown_oh and "hold for settings check" in shown_oh, shown_oh
+        assert any(h["mod"] == "FreshTestMod" for h in S.setting("owner_holds.mods", p=db))
+        assert any(h["mod"] == "FreshTestMod" for h in SNAP.build(p=db)["settings"]["owner_holds.mods"])
         C.lift_owner("FreshTestMod", "lift after settings check", p=db)
         assert "FreshTestMod" not in "\n".join(S.settings("owner_holds.mods", p=db))
+        assert not any(h["mod"] == "FreshTestMod" for h in S.setting("owner_holds.mods", p=db))
         rc_hws, out_hws = command(HWS.main, "set", "SteveDesktop", "--said", "pipeline only cli")
         assert rc_hws == 0 and "written to control store" in out_hws and "not landed" not in out_hws, (rc_hws, out_hws)
         rc_hws2, out_hws2 = command(HWS.main, "lift", "SteveDesktop", "--said", "lifted cli")
         assert rc_hws2 == 0 and "written to control store" in out_hws2, (rc_hws2, out_hws2)
         rc_mir, out_mir = command(MOH.main, "mirror")
         assert rc_mir == 0 and "one home" in out_mir, (rc_mir, out_mir)
-        assert RD.load_cfg()["enabled"] is True and QS.load_cfg()["enabled"] is True
+        red_cfg, quiet_cfg = RD.load_cfg(), QS.load_cfg()
+        for d in PRODUCTION_DECLARATIONS.values():
+            if d.source == "src/RimMandrake/rimflow/red_dispatch.json":
+                assert S._source_value(red_cfg, d.key) == S._source_value(old_red_cfg, d.key), d.name
+            elif d.source == "src/RimMandrake/rimflow/quiet_scan.json":
+                assert S._source_value(quiet_cfg, d.key) == S._source_value(old_quiet_cfg, d.key), d.name
+        assert CW.opus_cap() == old_cfg["opus_cap_usd"] and FA.opus_cap() == old_cfg["opus_cap_usd"]
         # restore() works even when RM_CONTROL_UNSEEDED is unset (Step 2 fresh-reader finding 1).
         acts_dump = tmp / "step3_acts.jsonl"
         C.export_acts(acts_dump, p=db)
@@ -822,6 +834,8 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
             refused(S.SettingMissing, lambda: C.advancing_mods(), "mod_pipeline.advancing")
             refused(S.SettingMissing, lambda: RD.load_cfg(), "red_dispatch.enabled")
             refused(S.SettingMissing, lambda: QS.load_cfg(), "quiet_scan.enabled")
+            refused(S.SettingMissing, lambda: CW.opus_cap(), "ticket_lane.opus_cap_usd")
+            refused(S.SettingMissing, lambda: FA.opus_cap(), "ticket_lane.opus_cap_usd")
             assert HWS.switched("SteveDesktop") and HWS.UNREADABLE in HWS.switched("SteveDesktop")
             bad_rp = RP.switch()
             assert bad_rp["paused"] is True and bad_rp["unreadable"], bad_rp
@@ -835,7 +849,7 @@ def t_a_migrated_key_leaves_its_file_in_the_same_commit(tmp):
     """Census reports no legacy readers on the real repo's Python sources for all migrated steps, and catches planted
     unmoved keys and legacy readers on a fixture repo while ignoring unrelated dicts and unmigrated sibling keys."""
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
-        for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses"):
+        for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits"):
             step_decls = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == step_name]
             legacy = list(S._legacy_readers(ROOT, S._tracked(ROOT), step_decls))
             assert not legacy, (step_name, legacy)
@@ -890,7 +904,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
                     "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json"):
             src = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel
             (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
-        for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses"):
+        for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits"):
             S.migrate(step, root=stage, p=db)
         t0 = 1800000000.0
         payload = SNAP.build(p=db, now=t0)
@@ -950,7 +964,7 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
                     "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json"):
             src = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel
             (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
-        for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses"):
+        for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits"):
             S.migrate(step, root=stage, p=db)
         snap_file = tmp / "snapshot.json"
         now = time.time()

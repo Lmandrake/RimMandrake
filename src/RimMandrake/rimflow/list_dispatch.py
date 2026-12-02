@@ -155,7 +155,9 @@ def load_cfg(path=None):
         return _load_json_file(path)
     with open(settings_path(_DEFAULT_CFG_PATH), encoding="utf-8") as f:
         raw = json.load(f)
-    return _store_settings().overlay_step("ticket-lane-steering", raw)
+    s = _store_settings()
+    out = s.overlay_step("ticket-lane-steering", raw)
+    return s.overlay_step("caps-and-limits", out, source="src/RimMandrake/rimflow/list_dispatch.json")
 
 
 def sdir(create=True):

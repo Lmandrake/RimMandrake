@@ -15,11 +15,14 @@ Deterministic Python only.
 """
 import argparse
 import base64
-from contextlib import closing
+from contextlib import closing, contextmanager
+import fcntl
+import hashlib
 import json
 import math
 import os
 from pathlib import Path
+import shlex
 import socket
 import sqlite3
 import subprocess
@@ -74,7 +77,10 @@ _REMOTE_WRITE_PY = (
 
 def is_stevedesktop():
     """True when running on SteveDesktop (hostname or RM_HOST), never on Archmagi."""
-    host = (os.environ.get("RM_HOST") or socket.gethostname() or "").strip().lower()
+    raw = os.environ.get("RM_HOST")
+    if raw is None:
+        raw = socket.gethostname()
+    host = raw.strip().lower()
     return host.startswith("stevedesktop") or host in ("steve", "steve1", "steve2")
 
 
@@ -125,6 +131,8 @@ def build(p=None, *, now=None):
                     if extra.get("design_ok"):
                         entry["design_ok"] = True
                     mod_switches[mod] = entry
+            if "owner_holds.mods" in settings_map:
+                settings_map["owner_holds.mods"] = S._owner_holds_from_switches(conn)
             all_off = [dict(r) for r in conn.execute("SELECT scope, layer, why, said, date, until, act, at_pacific "
                                                      "FROM switches WHERE scope='all'")
                        if r["until"] is None or r["until"] > ts]
@@ -179,53 +187,69 @@ def _record_reading(rec, reading_path=None):
         pass
 
 
+@contextmanager
+def _push_lock(host, remote_path, reading_path=None):
+    """Serialize concurrent pushes to the same destination so an older build never overwrites a newer revision."""
+    rp = Path(reading_path or os.environ.get("RM_CONTROL_SNAPSHOT_READING") or DEFAULT_READING_PATH).expanduser()
+    rp.parent.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256(f"{host}\0{remote_path}".encode("utf-8")).hexdigest()[:16]
+    lock_file = rp.parent / f".push-{digest}.lock"
+    with open(lock_file, "a+", encoding="utf-8") as lf:
+        fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
+
+
 def push(p=None, *, host=REMOTE_HOST, remote_path=DEFAULT_REMOTE_PATH, runner=None,
          now=None, deadline_s=SEND_DEADLINE_S, reading_path=None):
     """Build one whole snapshot from Archmagi's store and push it atomically over SSH to SteveDesktop."""
-    started = time.monotonic()
-    payload = build(p=p, now=now)
-    raw = (json.dumps(payload, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
-    b64 = base64.b64encode(_REMOTE_WRITE_PY.encode("utf-8")).decode("ascii")
-    remote_cmd = f"python3 -c \"import base64, sys; exec(base64.b64decode('{b64}'))\" {remote_path}"
-    cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", host, remote_cmd]
-    run_fn = subprocess.run if runner is None else runner
-    try:
-        # budget: danger=hung ssh holds snapshot push; ends no work: next minute sends again (SEND_DEADLINE_S = 30s)
-        res = run_fn(cmd, input=raw, capture_output=True, timeout=deadline_s)
-    except subprocess.TimeoutExpired:
-        rec = {"verdict": "UNMEASURED", "cause": f"ssh push timed out after {deadline_s}s",
-               "rev": payload["rev"], "sent_at": payload["sent_at"], "sent_at_utc": payload["sent_at_utc"],
-               "host": host, "remote_path": remote_path}
+    with _push_lock(host, remote_path, reading_path=reading_path):
+        started = time.monotonic()
+        payload = build(p=p, now=now)
+        raw = (json.dumps(payload, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+        b64 = base64.b64encode(_REMOTE_WRITE_PY.encode("utf-8")).decode("ascii")
+        remote_cmd = f"python3 -c \"import base64, sys; exec(base64.b64decode('{b64}'))\" {shlex.quote(remote_path)}"
+        cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", host, remote_cmd]
+        run_fn = subprocess.run if runner is None else runner
+        try:
+            # budget: danger=hung ssh holds snapshot push; ends no work: next minute sends again (SEND_DEADLINE_S = 30s)
+            res = run_fn(cmd, input=raw, capture_output=True, timeout=deadline_s)
+        except subprocess.TimeoutExpired:
+            rec = {"verdict": "UNMEASURED", "cause": f"ssh push timed out after {deadline_s}s",
+                   "rev": payload["rev"], "sent_at": payload["sent_at"], "sent_at_utc": payload["sent_at_utc"],
+                   "host": host, "remote_path": remote_path}
+            _record_reading(rec, reading_path)
+            return rec
+        except OSError as exc:
+            rec = {"verdict": "UNMEASURED", "cause": f"ssh push failed: {exc}",
+                   "rev": payload["rev"], "sent_at": payload["sent_at"], "sent_at_utc": payload["sent_at_utc"],
+                   "host": host, "remote_path": remote_path}
+            _record_reading(rec, reading_path)
+            return rec
+        elapsed_ms = round((time.monotonic() - started) * 1000.0, 1)
+        if res.returncode != 0:
+            err = (res.stderr.decode("utf-8", errors="replace") if isinstance(res.stderr, bytes) else str(res.stderr or "")).strip()
+            rec = {"verdict": "UNMEASURED", "cause": f"ssh exit {res.returncode}: {err}",
+                   "rev": payload["rev"], "sent_at": payload["sent_at"], "sent_at_utc": payload["sent_at_utc"],
+                   "host": host, "remote_path": remote_path, "elapsed_ms": elapsed_ms}
+            _record_reading(rec, reading_path)
+            return rec
+        rec = {
+            "verdict": "pushed",
+            "rev": payload["rev"],
+            "sent_at": payload["sent_at"],
+            "sent_at_utc": payload["sent_at_utc"],
+            "host": host,
+            "remote_path": remote_path,
+            "bytes": len(raw),
+            "settings_count": len(payload["settings"]),
+            "owner_holds_count": len(payload["owner_holds"]),
+            "elapsed_ms": elapsed_ms,
+        }
         _record_reading(rec, reading_path)
         return rec
-    except OSError as exc:
-        rec = {"verdict": "UNMEASURED", "cause": f"ssh push failed: {exc}",
-               "rev": payload["rev"], "sent_at": payload["sent_at"], "sent_at_utc": payload["sent_at_utc"],
-               "host": host, "remote_path": remote_path}
-        _record_reading(rec, reading_path)
-        return rec
-    elapsed_ms = round((time.monotonic() - started) * 1000.0, 1)
-    if res.returncode != 0:
-        err = (res.stderr.decode("utf-8", errors="replace") if isinstance(res.stderr, bytes) else str(res.stderr or "")).strip()
-        rec = {"verdict": "UNMEASURED", "cause": f"ssh exit {res.returncode}: {err[-240:]}",
-               "rev": payload["rev"], "sent_at": payload["sent_at"], "sent_at_utc": payload["sent_at_utc"],
-               "host": host, "remote_path": remote_path, "elapsed_ms": elapsed_ms}
-        _record_reading(rec, reading_path)
-        return rec
-    rec = {
-        "verdict": "pushed",
-        "rev": payload["rev"],
-        "sent_at": payload["sent_at"],
-        "sent_at_utc": payload["sent_at_utc"],
-        "host": host,
-        "remote_path": remote_path,
-        "bytes": len(raw),
-        "settings_count": len(payload["settings"]),
-        "owner_holds_count": len(payload["owner_holds"]),
-        "elapsed_ms": elapsed_ms,
-    }
-    _record_reading(rec, reading_path)
-    return rec
 
 
 def notify_act(p=None):
@@ -241,8 +265,11 @@ def notify_act(p=None):
             start_new_session=True,
         )
         return True
-    except OSError:
-        return False
+    except OSError as exc:
+        cause = f"spawn snapshot push failed: {exc}"
+        _record_reading({"verdict": "UNMEASURED", "cause": cause})
+        print(f"control_snapshot: {cause}", file=sys.stderr)
+        return cause
 
 
 def read_copy(path=None, *, now=None, max_age_s=STALE_COPY_S):

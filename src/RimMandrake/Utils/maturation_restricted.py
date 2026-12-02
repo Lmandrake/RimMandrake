@@ -324,8 +324,10 @@ def read_lane_settings(ctx):
                     "until": UNTIL_LIFT, "why": raw.get("_enabled_why"),
                     "lift": './pipe set ticket_lane.enabled true --why "..."'})
     if _dig(raw, "codex_lane.enabled") is False:
+        lift = ("set `codex_lane.enabled` true in %s, then ./publish it" % f if explicit
+                else './pipe set codex_lane.enabled true --why "..."')
         out.append({"reach": STAGE, "what": "The Codex lane is switched off: no ticket goes to Codex", "until": UNTIL_LIFT,
-                    "why": None, "lift": "set `codex_lane.enabled` true in %s, then ./publish it" % f})
+                    "why": None, "lift": lift})
     for n in raw.get("narrowed") or []:
         if _dig(raw, n["setting"]) != n["now"]:
             continue        # the setting is back (or moved on): the narrowing no longer stands
@@ -530,7 +532,7 @@ def read_stage_switches(ctx):
         mj_label = "maturation_dispatch.json"
     for key, reach, what in STAGE_SWITCHES:
         if raw.get(key) is False:
-            lift = ('./pipe set mod_pipeline.enabled true --why "..."' if key == "enabled" and not explicit_mj
+            lift = ('./pipe set mod_pipeline.%s true --why "..."' % key if not explicit_mj
                     else "set `%s` true in src/RimMandrake/rimflow/%s, then ./publish it" % (key, mj_label))
             out.append({"reach": reach, "what": what, "until": UNTIL_LIFT, "why": raw.get("_%s_why" % key),
                         "lift": lift})
