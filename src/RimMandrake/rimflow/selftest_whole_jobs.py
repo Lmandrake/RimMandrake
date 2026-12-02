@@ -96,9 +96,12 @@ def t_an_uncertain_send_keeps_one_claim():
         send = lambda: CL.send(ITEM, cfg=cfg, fx=fx, now=NOW, routed=True)
         assert send()["decision"] == "codex_live"
         assert send()["decision"] == "refused" and len(calls) == 1
-        fx["codex_remote_read"] = lambda host, attempt: {"alive": False, "why": "refused at pickup"}
+        fx["codex_remote_read"] = lambda host, attempt: {"alive": False, "why": "ended",
+                                                          "result": {"state": "whole_returned"}}
         send()
         assert len(calls) == 2 and calls[0][1]["attempt"] != calls[1][1]["attempt"]
+        new = LD.saved_status("state.json")["codex_lane"]["items"][ITEM]
+        assert "remote_result" not in new and "remote_alive" not in new, "a receipt belongs to one attempt"
     with patch.object(CL, "unit_alive", return_value=False), patch.object(control, "run_state") as status:
         status.return_value = {"state": "admitted"}
         reading = WJ.admitted_alive("rm-codex-job-proof")

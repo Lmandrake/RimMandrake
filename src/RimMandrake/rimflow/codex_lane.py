@@ -707,13 +707,16 @@ def execute(cfg, cst, out, facts, now, fx=None):
                 rows[iid].update(decision="codex_waits", why=why)
                 continue
             packet["policy"] = policy
+        previous = recs.get(iid) or {}
+        unit = None
+        if packet.get("direct") and not host:
+            from whole_jobs import unit_of
+            unit = unit_of(packet)
+        attempt_record = dict(state="sent", job=job, unit=unit, at=now, kind=kind, whole=whole, host=host,
+                              attempt=attempt, direct=bool(packet.get("direct")), voids=int(previous.get("voids") or 0))
         if host or packet.get("direct"):
-            unit = None
-            if packet.get("direct") and not host:
-                from whole_jobs import unit_of
-                unit = unit_of(packet)
-            recs[iid] = dict(recs.get(iid) or {}, state="sent", job=job, unit=unit, at=now, kind=kind,
-                             whole=whole, host=host, attempt=attempt, direct=bool(packet.get("direct")))
+            # Keep the retry count but leave the last attempt's receipts with it.
+            recs[iid] = attempt_record
             if fx.get("persist_lane"):
                 fx["persist_lane"]()
         ambiguous = False
@@ -726,17 +729,16 @@ def execute(cfg, cst, out, facts, now, fx=None):
         except Exception as e:  # noqa: BLE001 - one launch that broke is said on its row
             ambiguous = True
             rc, text, unit = 99, "%s: %s" % (type(e).__name__, e), None
-        r = recs.get(iid) or {}
         if rc == 0 and unit:
-            recs[iid] = dict(r, state="sent", job=job, unit=unit, at=now, kind=kind, whole=whole, attempt=attempt)
+            recs[iid] = dict(attempt_record, unit=unit)
             rows[iid].update(decision="gemini_sent" if kind.startswith("gemini") else "codex_sent",
                              unit=unit, host=host)
         elif host or (packet.get("direct") and ambiguous):
             rows[iid].update(decision="gemini_live" if kind.startswith("gemini") else "codex_live",
                              host=host, why="awaiting launch receipt: " + _one(text, 300))
         else:
-            recs[iid] = dict(r, state="void_seen", why="never started: " + _one(text, 300), at=now, kind=kind,
-                             voids=int(r.get("voids") or 0) + 1)
+            recs[iid] = dict(attempt_record, state="void_seen", why="never started: " + _one(text, 300),
+                             voids=attempt_record["voids"] + 1)
             rows[iid].update(decision="codex_launch_failed", why=_one(text, 300) or "rc %s" % rc)
     for job in out.get("free") or ():
         (fx.get("codex_free_job") or free_job_clone)(job)
