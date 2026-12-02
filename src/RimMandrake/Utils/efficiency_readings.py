@@ -147,7 +147,7 @@ def _load_ledger_events(repo: Path) -> probe_result.Answer:
         )
     try:
         events = rimflow_model.read_clone(str(head))
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (rimflow_model.LedgerError, OSError, ValueError, KeyError, TypeError) as exc:
         return probe_result.could_not_look(f"ledger unreadable: {exc}")
     return probe_result.value(events)
 
@@ -272,7 +272,8 @@ def _compute_ledger_readings(
 
         closes_in_win = [e["_t"] for e in evs if e.get("event") == "close" and t0 <= e["_t"] <= t1]
         if t0 <= t_open <= t1 and closes_in_win:
-            lead_s = closes_in_win[-1] - t_open
+            t_close = closes_in_win[-1]
+            lead_s = t_close - t_open
             if lead_s < 0:
                 continue
             all_leads.append(lead_s)
@@ -281,10 +282,10 @@ def _compute_ledger_readings(
                 touches = [
                     e["_t"]
                     for e in evs
-                    if e.get("event") in ("claim", "start", "lease") and e["_t"] >= t_open
+                    if e.get("event") in ("claim", "start", "lease") and t_open <= e["_t"] <= t_close
                 ]
                 if touches:
-                    wait_s = max(0.0, min(lead_s, touches[0] - t_open))
+                    wait_s = max(0.0, touches[0] - t_open)
                     claimed_waits.append(wait_s)
                     claimed_leads.append(lead_s)
 
@@ -478,33 +479,43 @@ def _load_maturation_ticks(data_root: Path | None) -> probe_result.Answer:
     if not ticks_path.is_file():
         return probe_result.could_not_look(f"maturation ticks missing: {ticks_path}")
     ticks: list[tuple[float, dict]] = []
-    bad_lines = 0
     try:
         with open(ticks_path, encoding="utf-8") as fh:
-            for line in fh:
+            for lineno, line in enumerate(fh, 1):
                 s = line.strip()
                 if not s:
                     continue
                 try:
                     d = json.loads(s)
-                    ticks.append((float(d["at"]), d.get("decisions") or {}))
-                except (ValueError, KeyError, TypeError):
-                    bad_lines += 1
+                    if not isinstance(d, dict):
+                        return probe_result.could_not_look(f"{ticks_path}:{lineno} is not a JSON object")
+                    decs = d.get("decisions")
+                    if decs is None:
+                        decs = {}
+                    if not isinstance(decs, dict):
+                        return probe_result.could_not_look(f"{ticks_path}:{lineno} has non-object decisions")
+                    ticks.append((float(d["at"]), decs))
+                except (ValueError, KeyError, TypeError) as exc:
+                    return probe_result.could_not_look(f"malformed tick at {ticks_path}:{lineno}: {exc}")
     except OSError as exc:
         return probe_result.could_not_look(f"cannot read {ticks_path}: {exc}")
-    if not ticks and bad_lines > 0:
-        return probe_result.could_not_look(f"{ticks_path} had {bad_lines} unreadable line(s) and 0 valid ticks")
+    if not ticks:
+        return probe_result.could_not_look(f"maturation ticks file is empty: {ticks_path}")
     ticks.sort(key=lambda x: x[0])
     return probe_result.value(ticks)
 
 
-def _integrate_owner_hold_s(ticks: list[tuple[float, dict]], mod: str, t_start: float, t_end: float) -> float:
+def _integrate_owner_hold_s(
+    ticks: list[tuple[float, dict]], mod: str, t_start: float, t_end: float
+) -> tuple[float, int]:
     hold_s = 0.0
+    overlap = 0
     for i, (at, decs) in enumerate(ticks):
         if at < t_start:
             continue
         if at > t_end:
             break
+        overlap += 1
         nxt = ticks[i + 1][0] if i + 1 < len(ticks) else at + 60.0
         dt = min(max(0.0, nxt - at), MAX_TICK_GAP_S)
         if at + dt > t_end:
@@ -513,7 +524,7 @@ def _integrate_owner_hold_s(ticks: list[tuple[float, dict]], mod: str, t_start: 
         st = val[0] if isinstance(val, list) and val else str(val or "")
         if st == "owner_hold":
             hold_s += dt
-    return hold_s
+    return hold_s, overlap
 
 
 def _compute_minor_mod_active_reading(
@@ -541,35 +552,42 @@ def _compute_minor_mod_active_reading(
         return _reading_could_not_look(key, label, target, f"no stage_record*.json under {concepts_dir}")
 
     matched: list[dict] = []
-    parse_errors: list[str] = []
     for path in record_paths:
         try:
             rec = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
-            parse_errors.append(f"{path.name}: {exc}")
-            continue
+            return _reading_could_not_look(key, label, target, f"unreadable stage record {path}: {exc}")
+        if not isinstance(rec, dict):
+            return _reading_could_not_look(key, label, target, f"stage record is not a JSON object: {path}")
         ver = str(rec.get("version") or "")
         if not _is_minor_or_patch_version(ver):
             continue
         mod = str(rec.get("mod") or path.parents[1].name)
         moves = rec.get("moves") or []
-        if not moves:
+        if not isinstance(moves, list) or not moves:
             continue
-        walk_moves = [m for m in moves if m.get("to") == "his_walk"]
+        walk_moves = [m for m in moves if isinstance(m, dict) and m.get("to") == "his_walk"]
         if not walk_moves:
             # Support slender one-command passes that fast-forward straight to passed
-            walk_moves = [m for m in moves if m.get("to") == "passed"]
+            walk_moves = [m for m in moves if isinstance(m, dict) and m.get("to") == "passed"]
         if not walk_moves:
             continue
         try:
             t_lock = parse_iso_ts(str(moves[0]["at"]))
             t_walk = parse_iso_ts(str(walk_moves[0]["at"]))
-        except (KeyError, ValueError):
-            continue
+        except (KeyError, TypeError, ValueError) as exc:
+            return _reading_could_not_look(key, label, target, f"malformed move timestamp in {path}: {exc}")
         if not (t0 <= t_walk <= t1):
             continue
         clock_s = max(0.0, t_walk - t_lock)
-        hold_s = _integrate_owner_hold_s(ticks, mod, t_lock, t_walk)
+        hold_s, overlap = _integrate_owner_hold_s(ticks, mod, t_lock, t_walk)
+        if overlap == 0:
+            return _reading_could_not_look(
+                key,
+                label,
+                target,
+                f"maturation ticks do not overlap {mod}@{ver} ({moves[0]['at']} to {walk_moves[0]['at']})",
+            )
         active_s = max(0.0, clock_s - hold_s)
         matched.append(
             {
@@ -584,9 +602,6 @@ def _compute_minor_mod_active_reading(
             }
         )
 
-    if parse_errors and not matched:
-        return _reading_could_not_look(key, label, target, "; ".join(parse_errors[:3]))
-
     if not matched:
         return _make_reading(
             key,
@@ -596,7 +611,7 @@ def _compute_minor_mod_active_reading(
             value=None,
             display="n/a (n=0 in window)",
             n=0,
-            details={"versions": [], "parse_errors": parse_errors},
+            details={"versions": []},
         )
 
     med_h = statistics.median([m["active_h"] for m in matched])
@@ -608,7 +623,7 @@ def _compute_minor_mod_active_reading(
         value=round(med_h, 2),
         display=f"{med_h:.1f} h",
         n=len(matched),
-        details={"versions": matched, "parse_errors": parse_errors},
+        details={"versions": matched},
     )
 
 
@@ -616,6 +631,8 @@ def _is_pass_refusal(rec: dict) -> bool:
     if rec.get("family") != "maturation_advance" or rec.get("kind") != "refusal":
         return False
     inner = rec.get("record") or {}
+    if not isinstance(inner, dict):
+        return False
     clause = str(inner.get("clause") or "")
     if clause in ("owner_said", "walk_build"):
         return True
@@ -638,48 +655,45 @@ def _compute_pass_refusals_reading(data_root: Path | None, t0: float, t1: float)
 
     pass_refs: list[dict] = []
     all_adv_refs = 0
-    bad_lines = 0
-    valid_lines = 0
     try:
         with open(ref_path, encoding="utf-8") as fh:
-            for line in fh:
+            for lineno, line in enumerate(fh, 1):
                 s = line.strip()
                 if not s:
                     continue
                 try:
                     rec = json.loads(s)
-                    valid_lines += 1
-                except ValueError:
-                    bad_lines += 1
-                    continue
+                except ValueError as exc:
+                    return _reading_could_not_look(key, label, target, f"malformed JSON at {ref_path}:{lineno}: {exc}")
+                if not isinstance(rec, dict):
+                    return _reading_could_not_look(key, label, target, f"non-object JSON at {ref_path}:{lineno}")
                 if rec.get("family") != "maturation_advance" or rec.get("kind") != "refusal":
                     continue
+                inner = rec.get("record")
+                if inner is not None and not isinstance(inner, dict):
+                    return _reading_could_not_look(key, label, target, f"non-object record at {ref_path}:{lineno}")
                 ts_s = rec.get("at")
                 if not ts_s:
-                    continue
+                    return _reading_could_not_look(key, label, target, f"missing timestamp at {ref_path}:{lineno}")
                 try:
                     ts = parse_iso_ts(str(ts_s))
-                except ValueError:
-                    bad_lines += 1
-                    continue
+                except ValueError as exc:
+                    return _reading_could_not_look(key, label, target, f"malformed timestamp at {ref_path}:{lineno}: {exc}")
                 if not (t0 <= ts <= t1):
                     continue
                 all_adv_refs += 1
                 if _is_pass_refusal(rec):
-                    inner = rec.get("record") or {}
+                    inner_d = inner or {}
                     pass_refs.append(
                         {
                             "at": ts_s,
                             "item": rec.get("item"),
-                            "clause": inner.get("clause"),
-                            "observed": str(inner.get("observed") or ""),
+                            "clause": inner_d.get("clause"),
+                            "observed": str(inner_d.get("observed") or ""),
                         }
                     )
     except OSError as exc:
         return _reading_could_not_look(key, label, target, f"cannot read {ref_path}: {exc}")
-
-    if bad_lines > 0 and valid_lines == 0:
-        return _reading_could_not_look(key, label, target, f"{ref_path} has {bad_lines} malformed line(s)")
 
     return _make_reading(
         key,
@@ -692,7 +706,6 @@ def _compute_pass_refusals_reading(data_root: Path | None, t0: float, t1: float)
         details={
             "all_maturation_advance_refusals": all_adv_refs,
             "pass_refusals": pass_refs,
-            "bad_lines_skipped": bad_lines,
         },
     )
 
