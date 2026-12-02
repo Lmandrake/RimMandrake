@@ -1,0 +1,54 @@
+{
+  "judge_model": "Gemini 4 Neon",
+  "subject": "RM_Karrask__faces",
+  "candidate": "r2",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "decision": "PARTIAL",
+  "verdicts": [
+    {
+      "verdict": "KEEP",
+      "seen": "True rear view: no face, eyes, or outlines, clean alpha. Fixes the C2 refusal: across facings.png and scale.png (160 and 32 px/cell), the rigid carapace matches east and south in low, broad proportions (95 vs 90 px, 6% spread), and the actual dark-clawed hind feet align on the shared ground baseline while the serrated tail tapers naturally into the foreground. Matte desert-brown pointed leaf scales, pale dorsal patch, and jagged edges match siblings.png and south.",
+      "facing": "north"
+    }
+  ],
+  "source_sha256": {
+    "north": "3850b95a0e8145851b271d93c9442a65a78fb55fea2665c1dd4d7809ccaa8f04",
+    "east": "b1883f4471998dbe171dad8ec73bfed0af2a8eeb84f4adad22a474b108998df8",
+    "south": "3668defddc663a19264894d7f7c82fc00f68580b3ef667be52327df8b239af2e"
+  },
+  "image_sha256": {
+    "south.png": "3668defddc663a19264894d7f7c82fc00f68580b3ef667be52327df8b239af2e",
+    "east.png": "b1883f4471998dbe171dad8ec73bfed0af2a8eeb84f4adad22a474b108998df8",
+    "north.png": "3850b95a0e8145851b271d93c9442a65a78fb55fea2665c1dd4d7809ccaa8f04",
+    "scale.png": "c34a2eac37216e30e6372b650a119b8e22bc83b0caa12eb103cc21b91b440099",
+    "siblings.png": "8d1953668ebd2ab6421b6ea7caf4ef1ea1a7f462fb6479d5e64c42f97c40f029",
+    "facings.png": "8eeee65b2e12705237370f760a218380d747413cb234eb97da44cf758d4f61b4"
+  },
+  "canon": "No entry in project canon library",
+  "facing_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.433,
+      "e_south": 1.0,
+      "d_south": 1.0,
+      "w_north": 0.451,
+      "e_north": 1.033,
+      "d_north": 1.033,
+      "ns": 1.033,
+      "nsw": 1.041
+    },
+    "plan": "quadruped",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/RM_Karrask/RM_Karrask",
+    "texpath_from": "target_texpath"
+  },
+  "provenance": {
+    "north": "owedface_RM_Karrask_v2_north",
+    "east": "current repository art",
+    "south": "current repository art"
+  }
+}

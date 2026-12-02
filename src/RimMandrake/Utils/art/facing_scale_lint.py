@@ -18,9 +18,10 @@ different pixel size is stretched too — normalising by canvas catches that cas
 TWO VIEWPOINTS. Vanilla draws S/N TOP-DOWN, so they stand taller than E by the foreshortened body length (the depth
 model below). This project's own art is drawn from a GROUND CAMERA (elevation: front, side and back views of a
 standing creature), so its S/N vertical extent is the creature's height, the same as E's. Art shipped from a
-mandrake.* mod whose S/N silhouette stands on two or more separate feet (bottom 6% of its rows), with an east that does too, is judged as elevation (S/E and N/E height ratio expected 1, tolerance = vanilla's inter-quartile scatter
-around the depth model, re-centred on 1 — see elevation_band); donor and vanilla art is judged top-down. Judging our
-elevation art by the top-down model passes N/S drawn ~30% too large — which is exactly what the owner saw.
+mandrake.* mod uses elevation when the S/N silhouette has a recorded rigid-body ground row or when it and east
+each stand on at least two separate feet (bottom 6% of the silhouette). The expected S/E and N/E height ratio
+is 1, with tolerance from vanilla's inter-quartile scatter re-centred on 1 (see elevation_band).
+Donor and vanilla art is judged top-down. The top-down model can pass elevation S/N drawn ~30% too large.
 
 WHAT MAY LEGITIMATELY DIFFER. East shows body LENGTH, south/north show body WIDTH, so widths differ by design. The
 comparison is HEIGHT (vertical extent) of south and north against east — and, as a second check, the width each
@@ -362,9 +363,8 @@ def judge(m: dict, cal: dict, view: str = "topdown", plan: str | None = None) ->
     further from the model's median is the one flagged. A hand-drawn west must match east.
     ELEVATION art (ground camera) expects S/E and N/E height 1: the same band re-centred on its plan median. A S/N is
     elevation when the picture comes from a mandrake.* mod and either its plan is one whose legs read as separate feet
-    (FEET_PLANS: and the silhouette then stands on 2+ feet, as does east) or its plan has no reliable feet signal
-    (fish, serpent, blob, lowslung, insect: convention alone decides — the feet test misreads their splayed or absent
-    legs)."""
+    (FEET_PLANS: and the silhouette then stands on 2+ feet, as does east), has a recorded rigid-body ground row,
+    or its plan has no reliable feet signal (fish, serpent, blob, lowslung, insect)."""
     q = dict(cal["quantiles"])
     pb = plan_band(cal, plan) if cal.get("plans") else None
     if pb:
@@ -372,8 +372,10 @@ def judge(m: dict, cal: dict, view: str = "topdown", plan: str | None = None) ->
     r = ratios(m, cal["coef"])
     views = {}
     for f in ("south", "north"):
-        feet_ok = (plan in FEET_PLANS or plan is None) and (m.get(f) or {}).get("feet", 0) >= 2 and m["east"].get("feet", 0) >= 2
-        if f in m and view == "elevation" and (feet_ok or (plan is not None and plan not in FEET_PLANS)):
+        facing = m.get(f) or {}
+        recorded_ground = "ground" in facing
+        feet_ok = (plan in FEET_PLANS or plan is None) and facing.get("feet", 0) >= 2 and m["east"].get("feet", 0) >= 2
+        if f in m and view == "elevation" and (recorded_ground or feet_ok or (plan is not None and plan not in FEET_PLANS)):
             views[f] = "elevation"
             if f"e_{f}" in r:
                 r[f"d_{f}"] = r[f"e_{f}"]

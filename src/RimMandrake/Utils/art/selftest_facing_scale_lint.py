@@ -56,6 +56,13 @@ def main() -> int:
           "uniform oversize -> rescale down to the band's inter-quartile edge", j["fixes"])
     check(not F.judge({"east": m["east"], "south": F.silhouette(legged(90, 62)), "north": F.silhouette(legged(90, 61))},
                       cal, "elevation", "quadruped")["flags"], "elevation: equal heights pass")
+    rear = {"east": F.silhouette(legged(180, 50)), "north": F.silhouette(legged(65, 52))}
+    rear["north"]["feet"] = 1
+    rear["north"]["ground"] = 0.93
+    check(not F.judge(rear, cal, "elevation", "quadruped")["flags"],
+          "annotated ground row selects the elevation model when a tail hides the feet signal")
+    check(F.judge(rear, cal, "topdown", "quadruped")["flags"],
+          "a ground row does not change the model for top-down art")
     # top-down model allows the same picture (vanilla's N/S stand taller by the foreshortened length)
     check(not F.judge(m, cal, "topdown", "quadruped")["flags"] or j["severity"] > F.judge(m, cal, "topdown", "quadruped")["severity"],
           "top-down model is more lenient than elevation for tall S/N")

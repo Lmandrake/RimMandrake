@@ -3,5 +3,10 @@
   "sha256": "0adc2dfdce1e1f15df70b4f6f350210b699016027f797d356d4ac23d11e84be9",
   "ground_row": 813,
   "why": "rigid-body ground row = lowest claw-tip pixel (row 813 after the +94 px reseat; 719 before). The tentacle tips below it are feelers reaching toward the camera, not feet. The claws sit on the same row as the side view's claws (row 406 of 512)."
+ },
+ "RM_Karrask/RM_Karrask_north.png": {
+  "sha256": "3850b95a0e8145851b271d93c9442a65a78fb55fea2665c1dd4d7809ccaa8f04",
+  "ground_row": 239,
+  "why": "Hind claw tips end at row 239. The tail extends below both feet."
  }
 }
