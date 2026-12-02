@@ -461,6 +461,8 @@ namespace JawaBench.BridgeTools
             new System.Text.RegularExpressions.Regex("^tps_\\d{8}T\\d{6}Z_([0-9a-f]+)_\\d+_(\\d{3,})\\.jsonl$");
         private static readonly System.Text.RegularExpressions.Regex MetaRe =
             new System.Text.RegularExpressions.Regex("^(?:hb|session)_([0-9a-f]+)\\.json$");
+        private static readonly System.Text.RegularExpressions.Regex StallRe =
+            new System.Text.RegularExpressions.Regex("^stall_([0-9a-f]+)_\\d+\\.json$");
 
         private static void Prune(string dir, string[] patterns, long cap)
         {
@@ -476,6 +478,7 @@ namespace JawaBench.BridgeTools
                 if (m.Success) { sess[i] = m.Groups[1].Value; segNo[i] = int.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture); continue; }
                 segNo[i] = -1;
                 var mm = MetaRe.Match(files[i].Name);
+                if (!mm.Success) mm = StallRe.Match(files[i].Name);
                 sess[i] = mm.Success ? mm.Groups[1].Value : "file:" + files[i].Name;   // anything else: its own bundle
             }
             var activeSessions = new HashSet<string>(StringComparer.Ordinal) { Session ?? "" };
