@@ -12,6 +12,7 @@ Covers the §6 acceptance list with SIMULATED windows (no real Claude window is 
 plus retry/give-up, caps, PAUSE, blind instrument, dry-run writes nothing, doorbell supersede/orphan, and the
 DISPATCHER seat's ledger rule (note only). Nothing outside a temp dir is touched.
 """
+import atexit
 import copy
 import json
 import os
@@ -28,6 +29,7 @@ FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_dispatcher_")
+atexit.register(shutil.rmtree, TMP, True)
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["TESTQ_QUEUE"] = os.path.join(TMP, "testq")      # git_lock's ingest.lock: never the real queue
 sys.path.insert(0, HERE)
@@ -1367,6 +1369,7 @@ def test_review_q():
 
     def raising(argv, **kw):
         raise subprocess.TimeoutExpired(argv, 30)
+    check(RL.unit_state("u", runner=raising) == "unknown", "Q3 systemctl timeout: unknown")
     st = fresh()
     st["roles"] = running(at=t - 1900)
     a = role_acts(rdecide([operations()], st, robs(ops_status(t), unit="unknown"), t))
