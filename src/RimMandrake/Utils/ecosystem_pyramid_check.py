@@ -75,7 +75,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -144,7 +144,7 @@ def body_size_index(db):
         if not isinstance(race, dict):
             continue
         bs = race.get("baseBodySize")
-        if isinstance(bs, (int, float)):
+        if isinstance(bs, (int, float)) and not isinstance(bs, bool):
             out[r["defName"]] = float(bs)
     if not out:
         raise RuntimeError(
