@@ -31,6 +31,24 @@ def renamed_def_checks():
             (td / "subject_aliases.json").write_text(json.dumps({"aliases": {"D_old": "D_new", "R_old": "R_new", "gristle": "diggerpede"}}))
             rp = td / "round_resets.jsonl"
             RS.add_reset("D_old", "fauna_x_00", {"per_ruling": "t"}, path=rp, now="2026-10-24T06:00:00-07:00")
+            rs_open = RS.resets(rp)
+            # regen_counts and apply_to_rounds must also follow renames (not leave D_new at 3 or drop the reset's +1)
+            pic_post = {"south": "1" * 64, "east": "2" * 64, "north": "3" * 64}
+            post_new = [("fauna_y_01", {"subject": "D_new", "decision": "REGEN", "at": "2026-10-24T06:30:00-07:00",
+                                        "source_sha256": pic_post})]
+            post_old = [("fauna_y_00", {"subject": "D_old", "decision": "REGEN", "at": "2026-10-24T06:20:00-07:00",
+                                        "source_sha256": pic_post})]
+            check("rename: apply_to_rounds resets D_new from 3 to 1 when reset was under D_old",
+                  RS.apply_to_rounds({"D_new": 3, "D_other": 2}, [], rs_open).get("D_new") == 1
+                  and RS.apply_to_rounds({"D_new": 3, "D_other": 2}, [], rs_open).get("D_other") == 2)
+            check("rename: regen_counts adds reset's +1 to post-reset REGEN under D_new",
+                  RS.regen_counts(post_new, rs_open).get("D_new") == 2)
+            check("rename: apply_to_rounds uses series count 2 for D_new after post-reset REGEN",
+                  RS.apply_to_rounds({"D_new": 3}, post_new, rs_open).get("D_new") == 2)
+            check("rename: apply_to_rounds carries post-reset REGEN from D_old forward to D_new",
+                  RS.apply_to_rounds({"D_new": 3}, post_old, rs_open).get("D_new") == 2)
+            check("rename: same picture REGEN under D_old and D_new after reset counts once",
+                  RS.regen_counts(post_old + post_new, rs_open).get("D_new") == 2)
             RS.add_stop("D_old", {"why": "kept"}, path=rp, now="2026-10-24T07:00:00-07:00")
             rs = RS.resets(rp)
             check("rename: stop under D_old stops D_new (alias)", bool(RS.stopped("D_new", rs)))
