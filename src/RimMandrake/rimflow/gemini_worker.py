@@ -952,8 +952,11 @@ def replay_claims(records):
                 stalled[tid] = 0
                 handed_back.append(rec)
                 ts = parse_iso(rec.get("time"))
-                if ts is not None:
-                    last_hb[tid] = ts
+                ev_ts = parse_iso(rec.get("ticket_event_ts"))
+                eff_ts = max(t for t in (ts, ev_ts) if t is not None) if (ts is not None or ev_ts is not None) else None
+                if eff_ts is not None:
+                    prev_hb = last_hb.get(tid)
+                    last_hb[tid] = eff_ts if prev_hb is None else max(prev_hb, eff_ts)
             elif outcome == "publish_failed":
                 stalled[tid] = 0
                 publish_failed[tid] = rec
@@ -1007,7 +1010,8 @@ def append_claim_take(path, ticket, machine, now, claim_id=None, session=None):
     return rec
 
 
-def claim_end(ticket, machine, claim_id, now, outcome, reason, sha=None, log_lines_delta=None):
+def claim_end(ticket, machine, claim_id, now, outcome, reason, sha=None, log_lines_delta=None,
+              ticket_event_ts=None):
     rec = {
         "event": "end",
         "ticket": ticket,
@@ -1020,6 +1024,8 @@ def claim_end(ticket, machine, claim_id, now, outcome, reason, sha=None, log_lin
     }
     if log_lines_delta is not None:
         rec["log_lines_delta"] = int(log_lines_delta)
+    if ticket_event_ts is not None:
+        rec["ticket_event_ts"] = iso_utc(ticket_event_ts)
     return rec
 
 
@@ -1673,11 +1679,11 @@ def count_log_lines(repo):
         return sum(1 for ln in f if ln.strip())
 
 
-def record_hand_back(repo, ticket_id, machine, now, reason, claim_id=None):
+def record_hand_back(repo, ticket_id, machine, now, reason, claim_id=None, ticket_event_ts=None):
     """Write hand-back line to claims.jsonl and entry to outside_reviewer_log.md."""
     claims_path = os.path.join(repo, CLAIMS_REL)
     append_claim_end(claims_path, ticket=ticket_id, machine=machine, claim_id=claim_id, now=now,
-                     outcome="handed_back", reason=reason, sha=None)
+                     outcome="handed_back", reason=reason, sha=None, ticket_event_ts=ticket_event_ts)
     stamp = fmt_pacific(now)
     append_log_entry(repo, "%s   %s" % (ticket_id, stamp), [
         "result: HANDED BACK",
@@ -2543,21 +2549,43 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
                                 held_mods=held_mods, now=now, prose_reader=prose_fn,
                                 advancing_mods=advancing_mods, modset=modset)
 
-    # 5a. Hand back any unworkable marked ticket in code
+    # 5a. Hand back all unworkable marked tickets in code, then continue if eligible work waits
+    handed_back_list = []
     if sel["hand_backs"]:
-        it, why = sel["hand_backs"][0]
-        paths = record_hand_back(repo, it.id, machine, now, why)
+        hb_paths = []
+        waiting = []
+        for it_hb, why_hb in sel["hand_backs"]:
+            ev_ts = latest_ticket_event_ts(events, it_hb.id)
+            hb_paths.extend(record_hand_back(repo, it_hb.id, machine, now, why_hb, ticket_event_ts=ev_ts))
+            waiting.append("`%s`: %s" % (it_hb.id, why_hb))
+            handed_back_list.append({"ticket": it_hb.id, "reason": why_hb})
         updated_claims = read_claims(claims_path)
-        waiting = ["`%s`: %s" % (x.id, r) for x, r in sel["hand_backs"]]
         write_status(repo, now, ticket_in_hand=None, claims_records=updated_claims, waiting_for_conductor=waiting)
-        ok_hb, hb_out, _ = pub("gemini-worker: hand back %s (%s)" % (it.id, why), paths + [STATUS_REL])
+        pub_paths = sorted(set(hb_paths + [STATUS_REL]))
+        if len(handed_back_list) == 1:
+            hb_msg = "gemini-worker: hand back %s (%s)" % (
+                handed_back_list[0]["ticket"], handed_back_list[0]["reason"]
+            )
+        else:
+            hb_msg = "gemini-worker: hand back %d marked tickets (%s, ...)" % (
+                len(handed_back_list), handed_back_list[0]["ticket"]
+            )
+        ok_hb, hb_out, _ = pub(hb_msg, pub_paths)
         if not ok_hb:
-            printer("gemini-worker: hand-back publish failed for %s: %s" % (it.id, hb_out.splitlines()[0] if hb_out else ""))
+            if Path(repo, ".git").exists():
+                default_revert_files(repo, pub_paths)
+            printer("gemini-worker: hand-back publish failed for %s: %s" % (
+                handed_back_list[0]["ticket"], hb_out.splitlines()[0] if hb_out else ""
+            ))
             return {"action": "sync_failed", "message": hb_out}
-        return {"action": "handed_back", "ticket": it.id, "reason": why}
+        claims = read_claims(claims_path)
 
-    # 5b. No eligible work -> idle no-op pass (do NOT land STATUS.md)
+    # 5b. No eligible work -> return handed_back if any were handed back, else idle no-op pass (do NOT land STATUS.md)
     if not sel["eligible"]:
+        if handed_back_list:
+            first = handed_back_list[0]
+            return {"action": "handed_back", "ticket": first["ticket"], "reason": first["reason"],
+                    "handed_back": handed_back_list}
         _write_where(state_dir, {"state": "idle", "time": fmt_pacific(now), "ticket_in_hand": None})
         return {"action": "idle"}
 
@@ -2630,7 +2658,8 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
         revert_fn(changed)
         why = ("attempted to edit ledger path(s): %s" % ", ".join(ledger_hits) if ledger_hits
                else "would change hands_off.txt path(s): %s" % ", ".join(ho_hits))
-        record_hand_back(repo, it.id, machine, now_fn(), why, claim_id=claim_id)
+        record_hand_back(repo, it.id, machine, now_fn(), why, claim_id=claim_id,
+                         ticket_event_ts=latest_ticket_event_ts(events, it.id))
         write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path),
                      waiting_for_conductor=["`%s`: %s" % (it.id, why)])
         pub("gemini-worker: hand back %s" % it.id, [CLAIMS_REL, LOG_REL, STATUS_REL])
@@ -2678,7 +2707,8 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
             revert_fn(changed)
             why = ("fresh-read fix touched ledger path(s): %s" % ", ".join(ledger_after) if ledger_after
                    else "fresh-read fix touched hands_off.txt path(s): %s" % ", ".join(ho_after))
-            record_hand_back(repo, it.id, machine, now_fn(), why, claim_id=claim_id)
+            record_hand_back(repo, it.id, machine, now_fn(), why, claim_id=claim_id,
+                         ticket_event_ts=latest_ticket_event_ts(events, it.id))
             write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path),
                          waiting_for_conductor=["`%s`: %s" % (it.id, why)])
             pub("gemini-worker: hand back %s" % it.id, [CLAIMS_REL, LOG_REL, STATUS_REL])
@@ -3024,34 +3054,44 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
                                 now=now, prose_reader=lambda tid: read_item_prose(repo, tid),
                                 advancing_mods=advancing_mods, modset=modset)
-    if sel["hand_backs"]:
-        it, why = sel["hand_backs"][0]
-        paths = record_hand_back(repo, it.id, machine, now, why)
-        waiting = ["`%s`: %s" % (x.id, r) for x, r in sel["hand_backs"]]
-        slot_map = {"slot-%d" % i: None for i in range(1, slot_count + 1)}
-        write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
-                     waiting_for_conductor=waiting, slots=slot_map)
-        ok_hb, hb_out, _ = coord_pub("gemini-worker: hand back %s (%s)" % (it.id, why), paths + [STATUS_REL])
-        if not ok_hb:
-            return {"action": "sync_failed", "message": hb_out}
-        return {"action": "handed_back", "ticket": it.id, "reason": why}
-
     wj_sel = select_whole_jobs(repo, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
                                advancing_mods=advancing_mods, modset=modset)
-    if wj_sel["hand_backs"]:
-        job_info, why = wj_sel["hand_backs"][0]
-        ckey = job_info["claim_key"]
-        paths = record_hand_back(repo, ckey, machine, now, why)
-        rec_rel = write_whole_job_receipt(repo, job_info["name"], "void", ended_at=now, why=why)
-        waiting = ["`%s`: %s" % (j["claim_key"], r) for j, r in wj_sel["hand_backs"]]
+
+    handed_back_list = []
+    if sel["hand_backs"] or wj_sel["hand_backs"]:
+        hb_paths = []
+        waiting = []
+        for it_hb, why_hb in sel["hand_backs"]:
+            ev_ts = latest_ticket_event_ts(events, it_hb.id)
+            hb_paths.extend(record_hand_back(repo, it_hb.id, machine, now, why_hb, ticket_event_ts=ev_ts))
+            waiting.append("`%s`: %s" % (it_hb.id, why_hb))
+            handed_back_list.append({"ticket": it_hb.id, "reason": why_hb})
+        for job_info, why_hb in wj_sel["hand_backs"]:
+            ckey = job_info["claim_key"]
+            hb_paths.extend(record_hand_back(repo, ckey, machine, now, why_hb))
+            hb_paths.append(write_whole_job_receipt(repo, job_info["name"], "void", ended_at=now, why=why_hb))
+            waiting.append("`%s`: %s" % (ckey, why_hb))
+            handed_back_list.append({"ticket": ckey, "job": job_info["name"], "reason": why_hb})
         slot_map = {"slot-%d" % i: None for i in range(1, slot_count + 1)}
         write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
                      waiting_for_conductor=waiting, slots=slot_map)
-        ok_hb, hb_out, _ = coord_pub("gemini-worker: hand back whole job %s (%s)" % (job_info["name"], why),
-                                     paths + [rec_rel, STATUS_REL])
+        pub_paths = sorted(set(hb_paths + [STATUS_REL]))
+        if len(handed_back_list) == 1:
+            first = handed_back_list[0]
+            if "job" in first:
+                hb_msg = "gemini-worker: hand back whole job %s (%s)" % (first["job"], first["reason"])
+            else:
+                hb_msg = "gemini-worker: hand back %s (%s)" % (first["ticket"], first["reason"])
+        else:
+            hb_msg = "gemini-worker: hand back %d unworkable item(s) (%s, ...)" % (
+                len(handed_back_list), handed_back_list[0]["ticket"]
+            )
+        ok_hb, hb_out, _ = coord_pub(hb_msg, pub_paths)
         if not ok_hb:
+            if Path(repo, ".git").exists():
+                default_revert_files(repo, pub_paths)
             return {"action": "sync_failed", "message": hb_out}
-        return {"action": "handed_back", "ticket": ckey, "job": job_info["name"], "reason": why}
+        claims = read_claims(claims_path)
 
     unmarked_sel = {"eligible": []}
     if not sel["eligible"] and not wj_sel["eligible"]:
@@ -3061,6 +3101,13 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
         )
 
     if not sel["eligible"] and not wj_sel["eligible"] and not unmarked_sel["eligible"]:
+        if handed_back_list:
+            first = handed_back_list[0]
+            out_hb = {"action": "handed_back", "ticket": first["ticket"], "reason": first["reason"],
+                      "handed_back": handed_back_list}
+            if "job" in first:
+                out_hb["job"] = first["job"]
+            return out_hb
         _write_where(state_dir, {"state": "idle", "time": fmt_pacific(now), "ticket_in_hand": None})
         if report_room:
             advertise_idle_room(repo, now_fn(), coord_pub, printer)
@@ -3147,8 +3194,12 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     )
                     cur_wj = select_whole_jobs(repo, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
                                                advancing_mods=adv, modset=cur_ms)
+                    avail_marked = [it for it in cur_marked["eligible"]
+                                    if it.id not in in_flight_tickets and it.id not in done_in_pass]
+                    avail_wj = [j for j in cur_wj["eligible"]
+                                if j["claim_key"] not in in_flight_tickets and j["claim_key"] not in done_in_pass]
                     cur_unmarked = {"eligible": []}
-                    if not cur_marked["eligible"] and not cur_wj["eligible"]:
+                    if not avail_marked and not avail_wj:
                         cur_unmarked = select_unmarked_checked_tickets(
                             cur_events, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
                             modset=ms_reader(), now=cur_now, advancing_mods=adv, prose_reader=lambda tid: read_item_prose(repo, tid),
@@ -3156,15 +3207,13 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
                     # Priority: marked gemini tickets -> committed whole jobs -> unmarked checked tickets
                     work_queue = []
-                    for it in cur_marked["eligible"]:
-                        if it.id not in in_flight_tickets and it.id not in done_in_pass:
-                            prose_val = read_item_prose(repo, it.id)
-                            prose = prose_val if prose_val is not None else ""
-                            work_queue.append(("ticket", it.id, it, ticket_named_files(it, prose=prose, hands_off_lines=ho_lines)))
-                    for j in cur_wj["eligible"]:
+                    for it in avail_marked:
+                        prose_val = read_item_prose(repo, it.id)
+                        prose = prose_val if prose_val is not None else ""
+                        work_queue.append(("ticket", it.id, it, ticket_named_files(it, prose=prose, hands_off_lines=ho_lines)))
+                    for j in avail_wj:
                         ckey = j["claim_key"]
-                        if ckey not in in_flight_tickets and ckey not in done_in_pass:
-                            work_queue.append(("whole_job", ckey, j, _text_paths(j["prompt_text"])))
+                        work_queue.append(("whole_job", ckey, j, _text_paths(j["prompt_text"])))
                     for it in cur_unmarked["eligible"]:
                         if it.id not in in_flight_tickets and it.id not in done_in_pass:
                             prose_val = read_item_prose(repo, it.id)
@@ -3536,7 +3585,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
                     def _mark_hb():
                         end_now = now_fn()
-                        record_hand_back(repo, it.id, machine, end_now, why_hb, claim_id=claim_id)
+                        record_hand_back(repo, it.id, machine, end_now, why_hb, claim_id=claim_id,
+                                         ticket_event_ts=latest_ticket_event_ts(events, it.id))
                         snap = slot_status_snapshot()
                         snap[slot_id] = None
                         write_status(repo, end_now, ticket_in_hand=None,
@@ -3588,7 +3638,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
                         def _mark_hb2():
                             end_now = now_fn()
-                            record_hand_back(repo, it.id, machine, end_now, why_hb2, claim_id=claim_id)
+                            record_hand_back(repo, it.id, machine, end_now, why_hb2, claim_id=claim_id,
+                                             ticket_event_ts=latest_ticket_event_ts(events, it.id))
                             snap = slot_status_snapshot()
                             snap[slot_id] = None
                             write_status(repo, end_now, ticket_in_hand=None,
@@ -3696,7 +3747,10 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     for t in threads:
         t.join()
 
-    return {"action": "slots_done", "slots": slot_count, "results": results, "errors": errors}
+    res_out = {"action": "slots_done", "slots": slot_count, "results": results, "errors": errors}
+    if handed_back_list:
+        res_out["handed_back"] = handed_back_list
+    return res_out
 
 
 def main(argv=None):

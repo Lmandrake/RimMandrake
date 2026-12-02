@@ -1134,6 +1134,276 @@ def t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage():
     DR.t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage()
 
 
+def t_handed_back_marked_ticket_not_reclaimed_and_pass_continues_to_workable_marked():
+    import selftest_gemini_worker_whole_jobs as W
+
+    GW = _gw()
+    _upstream, coord, state = W._make_git_fixture("hb_continue_marked")
+    sync_repo, publish_repo = W._sync_and_publish()
+    now_pass = W.NOW  # 2026-12-02T15:40:00Z
+
+    # RM_HB_NO_CHECK has ts 5s ahead of local now_pass (simulates cross-host clock skew).
+    events = [
+        W._ev_file("RM_HB_NO_CHECK", title="Missing check marked ticket", provider="gemini",
+                   effect=None, ts=GW.iso_utc(now_pass + 5)),
+        W._ev_file("RM_HB_CTRL", title="Edit control store directly", provider="gemini",
+                   effect="path-has:docs/ctrl.txt::NO", ts=GW.iso_utc(now_pass - 60)),
+        W._ev_file("RM_MARKED_GOOD", title="Land docs/good_marked.txt", provider="gemini",
+                   effect="path-has:docs/good_marked.txt::GOOD", ts=GW.iso_utc(now_pass - 30)),
+    ]
+
+    sessions = []
+
+    def fake_session(prompt, model, cwd, session_dir, timeout=None):
+        if "RM_MARKED_GOOD" in prompt:
+            tid, rel, val = "RM_MARKED_GOOD", "docs/good_marked.txt", "GOOD"
+        elif "RM_HB_NO_CHECK" in prompt:
+            tid, rel, val = "RM_HB_NO_CHECK", "docs/repaired.txt", "FIXED"
+        else:
+            raise AssertionError("unexpected ticket in session prompt: %s" % prompt[:120])
+        sessions.append(tid)
+        p = Path(cwd) / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(val + "\n", encoding="utf-8")
+        return {"rc": 0, "answer": "done " + tid}
+
+    res1 = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=2,
+        now_fn=lambda: now_pass,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: list(events),
+        slot_publisher=publish_repo,
+        session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        modset_reader=lambda: {"FlowWorks", "GimmeSomeSlack"},
+    )
+    assert res1["action"] == "slots_done", "pass stopped after hand-back instead of working eligible marked ticket: %r" % (res1,)
+    assert sessions == ["RM_MARKED_GOOD"], sessions
+
+    sync_repo(coord)
+    assert (coord / "docs" / "good_marked.txt").is_file()
+    claims1 = GW.read_claims(str(coord / GW.CLAIMS_REL))
+    hb_tickets = [r["ticket"] for r in claims1 if r.get("outcome") == "handed_back"]
+    assert "RM_HB_NO_CHECK" in hb_tickets and "RM_HB_CTRL" in hb_tickets, claims1
+    takes1 = [r["ticket"] for r in claims1 if r.get("event") == "take"]
+    assert takes1 == ["RM_MARKED_GOOD"], takes1
+    status1 = (coord / GW.STATUS_REL).read_text(encoding="utf-8")
+    assert "## Slots" in status1 and "RM_MARKED_GOOD" in status1, status1
+
+    # Pass 2 (2s later, still before RM_HB_NO_CHECK's event ts): must NOT re-hand-back or re-claim either ticket.
+    res2 = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=2,
+        now_fn=lambda: now_pass + 2,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: list(events),
+        slot_publisher=publish_repo,
+        session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        modset_reader=lambda: {"FlowWorks", "GimmeSomeSlack"},
+    )
+    assert res2["action"] == "idle", "handed-back ticket re-triggered on next pass: %r" % (res2,)
+    assert sessions == ["RM_MARKED_GOOD"], sessions
+    sync_repo(coord)
+    claims2 = GW.read_claims(str(coord / GW.CLAIMS_REL))
+    assert len(claims2) == len(claims1), (claims1, claims2)
+
+    # Pass 3: once RM_HB_NO_CHECK gets a newer effect event, it IS re-admitted and landed.
+    events.append({
+        "event": "effect",
+        "id": "RM_HB_NO_CHECK",
+        "seat": "OWNER",
+        "check": "path-has:docs/repaired.txt::FIXED",
+        "ts": GW.iso_utc(now_pass + 60),
+    })
+    res3 = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=2,
+        now_fn=lambda: now_pass + 120,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: list(events),
+        slot_publisher=publish_repo,
+        session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        modset_reader=lambda: {"FlowWorks", "GimmeSomeSlack"},
+    )
+    assert res3["action"] == "slots_done", res3
+    assert sessions == ["RM_MARKED_GOOD", "RM_HB_NO_CHECK"], sessions
+    sync_repo(coord)
+    assert (coord / "docs" / "repaired.txt").is_file()
+
+
+def t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer():
+    import selftest_gemini_worker_whole_jobs as W
+
+    GW = _gw()
+    _upstream, coord, state = W._make_git_fixture("hb_continue_unmarked")
+    sync_repo, publish_repo = W._sync_and_publish()
+    now_pass = W.NOW
+
+    events = [
+        W._ev_file("RM_BAD_MARKED_1", title="First unshaped marked ticket", provider="gemini",
+                   effect=None, ts=GW.iso_utc(now_pass - 120)),
+        W._ev_file("RM_BAD_MARKED_2", title="Second unshaped marked ticket", provider="gemini",
+                   effect=None, ts=GW.iso_utc(now_pass - 100)),
+        W._ev_file("RM_OFFER_UNMARKED", title="Offline pipeline cleanup docs/offer_ok.txt", provider=None,
+                   effect="path-has:docs/offer_ok.txt::OFFER_DONE", ts=GW.iso_utc(now_pass - 300)),
+    ]
+
+    sessions = []
+
+    def fake_session(prompt, model, cwd, session_dir, timeout=None):
+        assert "RM_OFFER_UNMARKED" in prompt, prompt[:120]
+        sessions.append("RM_OFFER_UNMARKED")
+        p = Path(cwd) / "docs" / "offer_ok.txt"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("OFFER_DONE\n", encoding="utf-8")
+        return {"rc": 0, "answer": "done"}
+
+    res1 = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=2,
+        now_fn=lambda: now_pass,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: events,
+        slot_publisher=publish_repo,
+        session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        modset_reader=lambda: {"FlowWorks", "GimmeSomeSlack"},
+    )
+    assert res1["action"] == "slots_done", "pass failed to reach unmarked checked ticket after hand-backs: %r" % (res1,)
+    assert sessions == ["RM_OFFER_UNMARKED"], sessions
+    sync_repo(coord)
+    assert (coord / "docs" / "offer_ok.txt").is_file()
+    claims1 = GW.read_claims(str(coord / GW.CLAIMS_REL))
+    hb_ids = [r["ticket"] for r in claims1 if r.get("outcome") == "handed_back"]
+    assert sorted(hb_ids) == ["RM_BAD_MARKED_1", "RM_BAD_MARKED_2"], claims1
+    landed_ids = [r["ticket"] for r in claims1 if r.get("outcome") == "landed"]
+    assert landed_ids == ["RM_OFFER_UNMARKED"], claims1
+    status1 = (coord / GW.STATUS_REL).read_text(encoding="utf-8")
+    assert "## Slots" in status1 and "RM_OFFER_UNMARKED" in status1, status1
+
+    # Second pass: neither handed-back marked ticket nor landed unmarked ticket is touched again.
+    res2 = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=2,
+        now_fn=lambda: now_pass + 60,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: events,
+        slot_publisher=publish_repo,
+        session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        modset_reader=lambda: {"FlowWorks", "GimmeSomeSlack"},
+    )
+    assert res2["action"] == "idle", res2
+    assert sessions == ["RM_OFFER_UNMARKED"], sessions
+
+    # Also verify run_one_pass continues past hand-backs to claim and land an eligible marked ticket.
+    one_repo = _make_fake_repo("one_pass_hb_continue")
+    one_events = [
+        _ev_file("RM_ONE_BAD", effect=None),
+        _ev_file("RM_ONE_GOOD", title="One pass good ticket", effect="cmd:true"),
+    ]
+    one_pub = []
+    one_out = GW.run_one_pass(
+        repo=one_repo,
+        state_dir=os.path.join(TMP, "state_one_hb_cont"),
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: (True, "SYNCED"),
+        events_reader=lambda: one_events,
+        publisher=lambda m, p: one_pub.append((m, list(p))) or (True, "PUBLISHED sha_one", "sha_one"),
+        session_runner=lambda p, m, c, s: {"rc": 0, "answer": "done"},
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        effect_runner=_fails_then_holds("ok"),
+        changed_files_reader=lambda: [],
+    )
+    assert one_out["action"] == "landed" and one_out["ticket"] == "RM_ONE_GOOD", one_out
+    one_claims = GW.read_claims(os.path.join(one_repo, GW.CLAIMS_REL))
+    assert any(r.get("ticket") == "RM_ONE_BAD" and r.get("outcome") == "handed_back" for r in one_claims), one_claims
+
+    # Also verify a slot moves on to an unmarked checked ticket after leaving a marked ticket in the same pass.
+    _u2, coord2, state2 = W._make_git_fixture("left_marked_then_unmarked")
+    events2 = [
+        W._ev_file("RM_MARKED_LEFT", title="Marked ticket that fails outcome check", provider="gemini",
+                   effect="path-has:docs/never_written.txt::NEVER", ts=GW.iso_utc(now_pass - 60)),
+        W._ev_file("RM_UNMARKED_AFTER_LEFT", title="Unmarked ticket docs/after_left.txt", provider=None,
+                   effect="path-has:docs/after_left.txt::OK", ts=GW.iso_utc(now_pass - 120)),
+    ]
+    ran2 = []
+
+    def sess2(prompt, model, cwd, session_dir, timeout=None):
+        if "RM_MARKED_LEFT" in prompt:
+            ran2.append("RM_MARKED_LEFT")
+            return {"rc": 0, "answer": "could not finish"}
+        assert "RM_UNMARKED_AFTER_LEFT" in prompt, prompt[:120]
+        ran2.append("RM_UNMARKED_AFTER_LEFT")
+        p = Path(cwd) / "docs" / "after_left.txt"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("OK\n", encoding="utf-8")
+        return {"rc": 0, "answer": "done"}
+
+    res_left = GW.run_slots_pass(
+        repo=str(coord2),
+        state_dir=str(state2),
+        machine="WorkDesktop",
+        slots=1,
+        now_fn=lambda: now_pass,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord2),
+        slot_syncer=sync_repo,
+        events_reader=lambda: events2,
+        slot_publisher=publish_repo,
+        session_runner=sess2,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        modset_reader=lambda: {"FlowWorks"},
+    )
+    assert res_left["action"] == "slots_done", res_left
+    assert ran2 == ["RM_MARKED_LEFT", "RM_UNMARKED_AFTER_LEFT"], ran2
+    sync_repo(coord2)
+    assert (coord2 / "docs" / "after_left.txt").is_file()
+
+    # Also verify a failed hand-back publish leaves coordinator git repo clean (no dirty claims/log/status).
+    _u3, coord3, state3 = W._make_git_fixture("hb_publish_fail_clean")
+    res_fail = GW.run_slots_pass(
+        repo=str(coord3),
+        state_dir=str(state3),
+        machine="WorkDesktop",
+        slots=1,
+        now_fn=lambda: now_pass,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord3),
+        slot_syncer=sync_repo,
+        events_reader=lambda: [W._ev_file("RM_FAIL_PUB", provider="gemini", effect=None, ts=GW.iso_utc(now_pass - 60))],
+        slot_publisher=lambda r, m, p: (False, "simulated publish failure", None),
+        modset_reader=lambda: {"FlowWorks"},
+    )
+    assert res_fail["action"] == "sync_failed", res_fail
+    assert W._git(coord3, "status", "--porcelain").strip() == "", "dirty files left after failed hand-back publish"
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -1170,6 +1440,8 @@ def main():
         t_door_hear_tracks_cursor_and_passes_messages_as_data_only,
         t_idle_pass_keeps_message_for_next_session,
         t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage,
+        t_handed_back_marked_ticket_not_reclaimed_and_pass_continues_to_workable_marked,
+        t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer,
     )
     bad = 0
     for fn in tests:
