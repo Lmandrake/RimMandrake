@@ -7,7 +7,7 @@ from statistics import median
 from typing import NamedTuple
 
 from kernel import KernelFire
-from model import Fuel, Simulation, TICKS_PER_SECOND, World, bearing
+from model import Fuel, Simulation, TICKS_PER_SECOND, WetLine, World, bearing
 from scenarios import start, steady
 from vanilla import VanillaFire
 
@@ -21,6 +21,8 @@ LINE = 75
 SAFE = LINE + 2
 LANE_Y = (116, 134)
 TRIAL_END = 36000
+LINE_READY = 300
+WET_TIME = 2220
 
 
 class Spread(NamedTuple):
@@ -89,15 +91,21 @@ def defence_trial(engine, strength, dryness, seed, approach, horizon=TRIAL_END, 
     sim = Simulation(world, engine, wind=steady(strength), seed=seed, spotting=spotting, defence=crew,
                      ember_reach=ember_reach)
     start(sim, [(50, y) for y in range(120, 130)])
+    prepared = approach in ("backburn", "wet_only")
+    wet = None
     for end in range(120, horizon + 1, 120):
-        if approach == "backburn" and sim.tick < 300 <= end:
-            sim.advance(300)
-            world.fill(74, lower, 77, upper, Fuel.WET)
-            start(sim, [(73, y) for y in range(lower, upper)])
+        if prepared and sim.tick < LINE_READY <= end:
+            sim.advance(LINE_READY)
+            wet = WetLine(sim, LINE - 1, lower, LINE + 2, upper)
+            if approach == "backburn":
+                start(sim, [(LINE - 2, y) for y in range(lower, upper)])
+        if wet and sim.tick < LINE_READY + WET_TIME <= end:
+            sim.advance(LINE_READY + WET_TIME)
+            wet.drain(sim)
         sim.advance(end)
         if any(x >= SAFE for x, y in sim.ignited):
             return end
-        if not sim.fire and (approach != "backburn" or end >= 300):
+        if not sim.fire and (not prepared or end >= LINE_READY):
             break
     return None
 
@@ -117,6 +125,8 @@ def sweep_cell(point):
                                   spotting=enabled, ember_reach=reach) for seed in SEEDS]
         result["control" + setting] = controls
         options = [("water", 180), ("backburn", 180)]
+        if setting == "_off":
+            options.append(("wet_only", 180))
         if not setting:
             options.extend((("water_fast", 162), ("water_slow", 198)))
         for approach, refill in options:

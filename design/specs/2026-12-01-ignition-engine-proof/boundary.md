@@ -28,6 +28,8 @@ calibration, and no timing claims about the game. The strips need a visual check
 | sim/plumes.py | A steady hard wind still shows a connected plume near its source, `test_very_hard_wind_does_not_turn_a_steady_plume_into_dots` |
 | sim/experiments.py | Water crews have independent finite reservoirs, `test_crew_budget_is_local_and_refills` |
 | sim/experiments.py | The range tests distinguish extinction, outrunning and line pressure, `test_regimes_and_pressure_distinguish_calm_from_fast_dry` |
+| sim/model.py, sim/kernel.py | Live links heat newly exposed fuel after a wet strip drains, `test_a_live_edge_heats_fuel_when_a_wet_line_drains` |
+| sim/experiments.py | Back-burning can save ground after temporary water drains, `test_backburn_can_hold_after_the_wet_strip_drains` |
 
 `sim/metrics.py` counts the specified workloads and `sim/picks.py` creates the three decision sheets. The numeric
 results and fixed framing are checked against the reproduced output and inspected on the rendered images.

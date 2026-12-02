@@ -105,6 +105,30 @@ class World:
         return profile.flammability * (0.12 + 0.88 * self.dryness)
 
 
+class WetLine:
+    """Hold a layer of water over its original fuel until the experiment drains it."""
+    def __init__(self, sim, x0, y0, x1, y1):
+        self.covered = {}
+        cover = getattr(sim.engine, "fuel_covered", None)
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                cell = x, y
+                if sim.available(cell):
+                    self.covered[cell] = sim.world.at(cell)
+                    sim.world.set(cell, Fuel.WET)
+                    if cover:
+                        cover(cell)
+
+    def drain(self, sim):
+        for cell, fuel in self.covered.items():
+            sim.world.set(cell, fuel)
+        expose = getattr(sim.engine, "fuel_exposed", None)
+        if expose:
+            for cell in self.covered:
+                expose(sim, cell)
+        self.covered.clear()
+
+
 def line(start, end):
     """Supercover between cell centres, excluding endpoints."""
     x, y = start

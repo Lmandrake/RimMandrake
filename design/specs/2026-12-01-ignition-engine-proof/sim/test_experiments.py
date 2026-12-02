@@ -24,3 +24,22 @@ class ExperimentTests(unittest.TestCase):
         self.assertEqual(regime(fast), "outruns")
         self.assertEqual(defence_trial(VanillaFire(), 0, 0, 1, "none"), None)
         self.assertIsNotNone(defence_trial(KernelFire(), 24, 1, 1, "none"))
+
+    def test_backburn_can_hold_after_the_wet_strip_drains(self):
+        from experiments import defence_trial
+        self.assertIsNotNone(defence_trial(KernelFire(), 6, 1, 11, "wet_only", spotting=False))
+        self.assertIsNone(defence_trial(KernelFire(), 6, 1, 11, "backburn", spotting=False))
+
+    def test_a_live_edge_heats_fuel_when_a_wet_line_drains(self):
+        from model import Fuel, Simulation, WetLine, World
+        from scenarios import steady
+        world = World(default=Fuel.BARE)
+        world.fill(60, 90, 66, 91, Fuel.DRY)
+        sim = Simulation(world, KernelFire(), wind=steady(6))
+        damp = WetLine(sim, 63, 90, 64, 91)
+        sim.light((62, 90))
+        sim.advance(600)
+        self.assertNotIn((63, 90), sim.ignited)
+        damp.drain(sim)
+        sim.advance(1200)
+        self.assertIn((63, 90), sim.ignited)

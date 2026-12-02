@@ -38,6 +38,7 @@ class KernelFire:
         self.pace = pace
         self.links = {}
         self.queue = []
+        self.ember_events = set()
         self.wind = None
         self.serials = count()
 
@@ -60,22 +61,41 @@ class KernelFire:
         self.links[source, target] = link
         self.push(link.due, ARRIVE, source, target)
 
+    def schedule_ember(self, sim, cell, when):
+        if sim.spotting and cell not in self.ember_events:
+            self.ember_events.add(cell)
+            self.push(when + 150, EMBER, cell, None)
+
+    @staticmethod
+    def can_link(sim, source, target):
+        if not sim.available(target):
+            return False
+        x, y = source
+        a, b = target
+        return x == a or y == b or (sim.world.at((a, y)) in FUEL or sim.world.at((x, b)) in FUEL)
+
     def light(self, sim, cell):
         burn = sim.fire[cell]
         self.push(burn.ends, EXPIRE, cell, None)
-        if sim.spotting:
-            self.push(burn.born + 150, EMBER, cell, None)
+        self.schedule_ember(sim, cell, burn.born)
         for dx, dy in NEAR:
             target = cell[0] + dx, cell[1] + dy
             if sim.work:
                 sim.work.charge(4, target if inside(target) else None)
-            if sim.available(target):
-                if dx and dy:
-                    # A diagonal edge cannot travel between two non-fuel corners.
-                    if not (FUEL.get(sim.world.at((cell[0] + dx, cell[1])))
-                            or FUEL.get(sim.world.at((cell[0], cell[1] + dy)))):
-                        continue
+            if self.can_link(sim, cell, target):
                 self.plan(sim, cell, target, burn.born)
+
+    def fuel_covered(self, target):
+        for dx, dy in NEAR:
+            source = target[0] + dx, target[1] + dy
+            self.links.pop((source, target), None)
+
+    def fuel_exposed(self, sim, target):
+        for dx, dy in NEAR:
+            source = target[0] + dx, target[1] + dy
+            if source in sim.fire and self.can_link(sim, source, target):
+                self.plan(sim, source, target, sim.tick)
+                self.schedule_ember(sim, source, sim.tick)
 
     @staticmethod
     def flame(sim, cell, burn):
@@ -109,6 +129,8 @@ class KernelFire:
             burn = sim.fire.get(source)
             if work:
                 work.charge(3, source)
+            if action == EMBER:
+                self.ember_events.discard(source)
             if burn is None:
                 continue
             if action == EXPIRE:
@@ -117,14 +139,16 @@ class KernelFire:
                 # Only the active perimeter throws long embers.
                 if any((source, (source[0] + dx, source[1] + dy)) in self.links for dx, dy in NEAR):
                     VanillaFire.wind_ember(sim, source, self.wind, work, when)
-                    self.push(when + 150, EMBER, source, None)
+                    self.schedule_ember(sim, source, when)
                 if work:
                     work.charge(8, source)
             else:
                 if work:
                     work.charge(3, target)
-                link = self.links.pop((source, target), None)
-                if link and sim.available(target) and not sim.light(target, born=when):
-                    self.plan(sim, source, target, when)
+                link = self.links.get((source, target))
+                if link and when == link.due:
+                    del self.links[source, target]
+                    if sim.available(target) and not sim.light(target, born=when):
+                        self.plan(sim, source, target, when)
         if self.wind != wind:
             self.replan(sim, wind, work)
