@@ -48,9 +48,11 @@ PORTS = [
     {"mod": "TheRot", "file": "Defs/Fauna/RM_AgariPorts.xml", "ours": "RM_MycoidColossus", "donor": "AA_MycoidColossus",
      "roster": "Defs/BiomeDefs/RM_TheRot_Biome.xml", "placeholder_tex": set()},
     {"mod": "Miasma", "file": "Defs/ThingDefs_Races/RM_DecayDrake.xml", "ours": "RM_DecayDrake", "donor": "AA_DecayDrake",
-     "roster": "Defs/BiomeDefs/RM_Miasma.xml", "placeholder_tex": set()},
+     "roster": "Defs/BiomeDefs/RM_Miasma.xml", "placeholder_tex": set(),
+     "extern": {"RM_GlowingGrass": "Abyss/Defs/ThingDefs_Plants/RM_GlowingGrass.xml"}},
     {"mod": "Miasma", "file": "Defs/ThingDefs_Races/RM_DecayDrake.xml", "ours": "RM_DecayDrake", "donor": "AA_DecayDrake",
-     "roster_mod": "Cauldron", "roster": "Defs/BiomeDefs/RM_Cauldron.xml", "placeholder_tex": set()},
+     "roster_mod": "Cauldron", "roster": "Defs/BiomeDefs/RM_Cauldron.xml", "placeholder_tex": set(),
+     "extern": {"RM_GlowingGrass": "Abyss/Defs/ThingDefs_Plants/RM_GlowingGrass.xml"}},
     # Phase 0 P3 (biome_sprint_kickoff_2026-10-15.md §0.5.3 item 2): the code-rider creatures, ported plain
     {"mod": "BlueDesert", "file": "Defs/ThingDefs_Races/RM_Thunderbeast.xml", "ours": "RM_Thunderbeast",
      "donor": "AA_Thunderbeast", "roster": "Defs/BiomeDefs/RM_BlueDesert.xml", "placeholder_tex": set()},
