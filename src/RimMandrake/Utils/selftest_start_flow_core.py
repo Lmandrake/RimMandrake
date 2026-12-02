@@ -9,7 +9,6 @@ Without dotnet.exe this FAILS as UNMEASURED (pass --no-cs to accept that). No ga
 Run: python3 src/RimMandrake/Utils/selftest_start_flow_core.py
 """
 import os
-import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,26 +18,34 @@ sys.path.insert(0, HERE)
 MIN_UNITS = 41
 
 
+def _line_ok(ln):
+    return ln.endswith(" ok") and " FAIL" not in ln
+
+
 def main(argv):
     if "--no-cs" in argv:
-        print("start-flow core: SKIPPED by --no-cs")
+        print("start-flow core: SKIPPED by --no-cs; UNMEASURED, not a pass or a fail")
         return 0
-    if not any(os.path.exists(c) for c in ["/mnt/c/Users/Mandrake/.dotnet/dotnet.exe", "/mnt/c/Program Files/dotnet/dotnet.exe"]):
-        print("FAIL start-flow core UNMEASURED: no dotnet.exe on this machine (pass --no-cs to accept)")
-        return 1
     import winbuild
-    proj = os.path.join(REPO, "src", "RimMandrake", "bridgetools", "StartFlowSelfTest")
-    rc, rec = winbuild.stage_build(os.path.join(proj, "StartFlowSelfTest.csproj"), stage_name="StartFlowSelfTest")
-    if rc:
-        print("FAIL harness build FAILED (rc %s)" % rc)
+    try:
+        dotnet = winbuild.dotnet_exe()
+    except SystemExit as exc:
+        print("FAIL start-flow core UNMEASURED: %s (pass --no-cs to accept)" % exc)
         return 1
-    dll = winbuild.staged_win(rec, proj) + "\\bin\\Release\\net8.0\\StartFlowSelfTest.dll"
-    p = winbuild.run_interop_captured([winbuild.dotnet_exe(), dll], capture_output=True, text=True, cwd="/mnt/d/Luke/dev")
+    proj = os.path.join(REPO, "src", "RimMandrake", "bridgetools", "StartFlowSelfTest")
+    with winbuild.exclusive("StartFlowSelfTest"):
+        rc, rec = winbuild.stage_build(os.path.join(proj, "StartFlowSelfTest.csproj"), stage_name="StartFlowSelfTest")
+        if rc:
+            print("FAIL harness build FAILED (rc %s)" % rc)
+            return 1
+        dll = winbuild.staged_win(rec, proj) + "\\bin\\Release\\net8.0\\StartFlowSelfTest.dll"
+        os.makedirs(winbuild.BUILD_ROOT, exist_ok=True)
+        p = winbuild.run_interop_captured([dotnet, dll], capture_output=True, text=True, cwd=winbuild.BUILD_ROOT)
     lines = [ln.strip() for ln in p.stdout.splitlines() if ln.startswith("U ")]
     count = [ln for ln in p.stdout.splitlines() if ln.startswith("U-count ")]
-    bad = [ln for ln in lines if " FAIL" in ln]
+    bad = [ln for ln in lines if not _line_ok(ln)]
     for ln in lines:
-        print(("ok   " if " FAIL" not in ln else "FAIL ") + ln[2:])
+        print(("ok   " if _line_ok(ln) else "FAIL ") + ln[2:])
     want = int(count[0].split()[1]) if count else -1
     if want != len(lines) or want < MIN_UNITS:
         print("FAIL unit count: printed %d, declared %s (expected >= %d) -- the harness did not run whole: %s"
