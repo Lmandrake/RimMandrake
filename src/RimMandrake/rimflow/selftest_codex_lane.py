@@ -947,6 +947,13 @@ def t_a_codex_claim_holds_run_now():
     assert CL.claim_refusal("A") and CL.claim_refusal("OTHER") is None
 
 
+def t_filtering_routed_claims_preserves_an_unreadable_ledger():
+    lane_facts = CL.take_out(facts(None), ["RIMMANDRAKE_TEST_CLAIM"])
+    rows, launches = LD.decide(cfg(), {}, lane_facts, NOW)
+    assert len(rows) == 1 and rows[0]["decision"] == "blind" and rows[0].get("could_not_look"), rows
+    assert launches == [], launches
+
+
 def t_claude_saving_review_pause_admits_zero_claude_steps_but_honors_pipe_off():
     fresh = dict(title=FR.PREFIX + "tests.py at abcdef1 (made by a different run; the reader is never that run)",
                  effect="cmd:python3 src/RimMandrake/rimflow/fresh_reader.py holds abcdef1 tests.py")
@@ -999,7 +1006,7 @@ def main():
              t_a_hand_send_obeys_stops_orders_and_claims, t_a_whole_item_owns_its_proof_and_landing,
              t_a_built_patch_goes_to_an_open_claude_host, t_a_stale_patch_returns_to_codex_before_landing,
              t_codex_send_goes_to_stevedesktop_over_load, t_codex_first_spills_only_compatible_work,
-             t_a_codex_claim_holds_run_now,
+             t_a_codex_claim_holds_run_now, t_filtering_routed_claims_preserves_an_unreadable_ledger,
              t_claude_saving_review_pause_admits_zero_claude_steps_but_honors_pipe_off,
              t_a_gemini_hand_send_keeps_its_pinned_model)
     bad = 0

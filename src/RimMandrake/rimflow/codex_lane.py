@@ -550,7 +550,9 @@ def take_out(facts, ids):
         return facts
     ids = set(ids)
     f = dict(facts)
-    f["items"] = {i: v for i, v in (facts.get("items") or {}).items() if i not in ids}
+    items = facts.get("items")
+    if items is not None:
+        f["items"] = {i: v for i, v in items.items() if i not in ids}
     if isinstance(facts.get("systems"), dict):
         f["systems"] = {i: v for i, v in facts["systems"].items() if i not in ids}
     if isinstance(facts.get("join"), dict):
