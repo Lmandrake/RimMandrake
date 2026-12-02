@@ -48,8 +48,10 @@ for _p in (HERE, UTILS):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-import probe_result as PR   # noqa: E402
-import time_budget          # noqa: E402
+import effort as EF           # noqa: E402
+import failure_class as FC    # noqa: E402
+import probe_result as PR     # noqa: E402
+import time_budget            # noqa: E402
 
 LOOK_KINDS = ("blind_round", "code_fix", "live_game", "repaired_check", "art", "walk_brief")
 PICTURE_KINDS = ("live_game", "art")
@@ -555,8 +557,9 @@ def prepare_argv(session_id, reading_list, model="opus"):
         "--session-id", session_id,
         "--allowedTools", "Read",
         "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
+        "--dangerously-skip-permissions",
         "--output-format", "json",
-    ]
+    ] + EF.effort_args(model)
 
 
 def judge_launch_spec(room, kind, model="opus", fork_session_id=None, base_env=None):
@@ -565,8 +568,9 @@ def judge_launch_spec(room, kind, model="opus", fork_session_id=None, base_env=N
         "claude", "-p",
         "--model", model,
         "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
+        "--dangerously-skip-permissions",
         "--output-format", "json",
-    ]
+    ] + EF.effort_args(model)
     if fork_session_id:
         argv += ["--resume", fork_session_id, "--fork-session"]
         mode = "fork"
@@ -600,7 +604,7 @@ def off_list_calls(transcript_path, reading_list, repo_root=REPO):
                 fp = str(inp.get("file_path") or "")
                 if b.get("name") == "Read" and fp and os.path.realpath(fp) in allowed:
                     continue
-                bad.append("%s %s" % (b.get("name"), str(inp.get("command") or fp or inp)[:160]))
+                bad.append("%s %s" % (b.get("name"), str(inp.get("command") or fp or inp)))
     return bad
 
 
@@ -953,8 +957,9 @@ def run_look(
 
     attempt = 0
     void_reasons = []
+    fault_readings = []
     last_spend = 0
-    while attempt <= MAX_FAULT_RETAKES:
+    while True:
         attempt += 1
         look_id = "LOOK-%s-%s-%d-%s" % (mod, kind, attempt, uuid.uuid4().hex[:6])
         lock_held = False
@@ -1003,8 +1008,11 @@ def run_look(
                     skip_message_ids=res.get("prep_message_ids") or (),
                 )
                 if outside:
-                    void_reasons.append("read outside room: %s" % ", ".join(outside[:4]))
-                    if attempt <= MAX_FAULT_RETAKES:
+                    why_out = "read outside room: %s" % ", ".join(outside[:4])
+                    void_reasons.append(why_out)
+                    fault_readings.append(FC.read(FC.LK.APPARATUS, why_out))
+                    _counted, skipped = FC.count(fault_readings)
+                    if skipped.get(FC.LK.APPARATUS, 0) <= MAX_FAULT_RETAKES:
                         continue
                     return {
                         "look_id": look_id, "mod": mod, "kind": kind, "commit": commit,
@@ -1018,9 +1026,12 @@ def run_look(
                 tick_end = bridge.read_tick()
                 fp_end = bridge.scene_fingerprint()
                 if tick_end != live_ev["tick_start"] or fp_end != live_ev["scene_fp_start"]:
-                    void_reasons.append("live state moved during look (tick %s->%s, fp %s->%s)" % (
-                        live_ev["tick_start"], tick_end, live_ev["scene_fp_start"], fp_end))
-                    if attempt <= MAX_FAULT_RETAKES:
+                    why_mv = "live state moved during look (tick %s->%s, fp %s->%s)" % (
+                        live_ev["tick_start"], tick_end, live_ev["scene_fp_start"], fp_end)
+                    void_reasons.append(why_mv)
+                    fault_readings.append(FC.read(FC.LK.APPARATUS, why_mv))
+                    _counted, skipped = FC.count(fault_readings)
+                    if skipped.get(FC.LK.APPARATUS, 0) <= MAX_FAULT_RETAKES:
                         continue
                     return {
                         "look_id": look_id, "mod": mod, "kind": kind, "commit": commit,
