@@ -99,8 +99,8 @@ def main():
     sel = call("jawa/select_things", ids=volt_id, action="select")
     rows = sel.get("selected") or []
     names = json.dumps(rows)[:300]
-    ok1 = (sel.get("selectedCount") == 1
-           and any(r.get("kind") == "RSW_Vozzik" or "Vozzik" in json.dumps(r) for r in rows))
+    ok1 = (sel.get("success") is True and sel.get("selectedCount") == 1 and len(rows) == 1
+           and rows[0].get("id") == volt_id and rows[0].get("kind") == "RSW_Vozzik")
     record("1. select_things on a wild, faction-less RSW_Vozzik",
            ok1, "selectedCount=%r selected=%s" % (sel.get("selectedCount"), names))
 

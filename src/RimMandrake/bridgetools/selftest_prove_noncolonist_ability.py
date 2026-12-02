@@ -98,6 +98,12 @@ def main():
             (1, False),
         ),
         (
+            "a colonist named Vozzik is not the selected wild pawn",
+            {"success": True, "selectedCount": 1,
+             "selected": [{"id": "Human102", "name": "Vozzik", "kind": "Colonist", "faction": "PlayerColony"}]},
+            (1, False),
+        ),
+        (
             "empty selection fails step 1",
             {"success": True, "selectedCount": 0, "selected": []},
             (1, False),
