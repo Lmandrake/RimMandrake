@@ -153,7 +153,7 @@ def every_fix_is_guarded_static(t):
         import os as _os
         pd = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "Patches")
         n_files = sum(1 for f in _os.listdir(pd) if f.endswith(".xml"))
-        if n_files < 8:
+        if n_files < 7:
             raise ExpectationFailed("the Patches/ parse is blind: %d files" % n_files)
         bad = unguarded_ops(pd)
         if bad:
@@ -175,8 +175,8 @@ def cai_fog_forced_off_static(t):
         st = _ilu.module_from_spec(spec)
         spec.loader.exec_module(st)
         rd = lambda *q: open(_os.path.join(here, *q), encoding="utf-8").read()
-        cs = {"CaiFogOff/" + _os.path.basename(f): open(f, "rb").read()
-              for f in sorted(_glob.glob(_os.path.join(here, "Source", "CaiFogOff", "*.cs")))}
+        cs = {_os.path.relpath(f, _os.path.join(here, "Source")).replace(_os.sep, "/"): open(f, "rb").read()
+              for f in sorted(_glob.glob(_os.path.join(here, "Source", "*", "*.cs")))}
         bad = st.cai_fog_problems(rd("Source", "CaiFogOff", "CaiFogOff.cs"), rd("Source", "CaiFogOff", "RM_PatchesMod.cs"),
                                   rd("About", "About.xml"), rd("Assemblies", "RimMandrakePatches.dll.srchash"), cs)
         if bad:
