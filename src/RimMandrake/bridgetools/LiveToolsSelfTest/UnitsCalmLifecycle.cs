@@ -105,6 +105,8 @@ namespace JawaBench.BridgeTools
                 var reblocked = Act("reassert");
                 Require(reblocked.success && reblocked.secondsLeft == 3580 && AW.Wild.UntilS == 3700,
                         "reassert did not restore the missing spawner block for the remaining calm time");
+                Require(Act("release").success && !AW.Wild.Active(Current.Game, Clock.Now),
+                        "release did not release the spawner block restored by reassert");
                 return true;
             });
         }
