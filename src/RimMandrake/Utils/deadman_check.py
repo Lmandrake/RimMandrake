@@ -503,7 +503,10 @@ def deployed_fix(sha, line):
     try:
         host = live_line.parse(line).get("host")
         runner = live_line._via(host, subprocess.run)
-        repo = str(HERE.parents[2]) if runner is subprocess.run else "/home/mandrake/rm/dispatch"
+        if host == "stevedesktop":
+            repo = "/home/mandrake/rm/runner"
+        else:
+            repo = str(HERE.parents[2]) if runner is subprocess.run else "/home/mandrake/rm/dispatch"
         return runner(["git", "-C", repo, "merge-base", "--is-ancestor", sha, "HEAD"],
                       capture_output=True, timeout=60, stdin=subprocess.DEVNULL).returncode == 0
     except (OSError, ValueError, subprocess.SubprocessError):

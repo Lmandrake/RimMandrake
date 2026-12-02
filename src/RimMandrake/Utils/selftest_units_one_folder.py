@@ -7,6 +7,7 @@ here reads or writes ~/.config/systemd/user or calls systemctl.
     python3 src/RimMandrake/Utils/selftest_units_one_folder.py
 """
 import os
+import socket
 import sys
 import tempfile
 import types
@@ -156,6 +157,29 @@ def t_every_folder_clock_runs_from_the_deploy():
           "a folder service that runs from a seat clone reads red")
 
 
+def t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings():
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp)
+        sc = FakeSC()
+        old_host = socket.gethostname
+        socket.gethostname = lambda: "SteveDesktop"
+        try:
+            rc = OC.install(["rm-scratch-reap"], apply=True, enable=True, dest=dest, sc=sc, out=lambda _: None)
+        finally:
+            socket.gethostname = old_host
+        drop = dest / "rm-scratch-reap.service.d/90-stevedesktop.conf"
+        check(rc == 0 and drop.is_file(), "stevedesktop installs the shared timer and its own service settings")
+        if drop.is_file():
+            service = OC.effective((dest / "rm-scratch-reap.service").read_text() + drop.read_text())
+            check(service["WorkingDirectory"][-1] == "%h/rm/runner"
+                  and "SCRATCH_REAP_KEEP_UNLANDED=1" in service["Environment"]
+                  and "LEFTOVERS_ARCHIVE_ROOT=/mnt/d/ClaudeWork/backups/leftovers" in service["Environment"],
+                  "the SteveDesktop service uses the runner and mounted archive and keeps unlanded clones", service)
+        check((dest / "rm-scratch-reap.timer").read_text() == (OC.UNIT_DIR / "rm-scratch-reap.timer").read_text()
+              and sc.calls == [["daemon-reload"], ["enable", "--now", "rm-scratch-reap.timer"]],
+              "the shared timer text is installed and only that timer starts", sc.calls)
+
+
 def t_test_throwaway_units_are_not_judged():
     inst = dict(same(), **{"testq-selftestthrow-123.timer": TIMER, "rm-probe-r1-.service.d/50-p.conf": DROPIN})
     check(verdict(same(), inst) == [], "a selftest's throwaway unit and drop-in are not judged", verdict(same(), inst))
@@ -194,6 +218,7 @@ def main():
     t_an_unreadable_install_dir_is_could_not_look()
     t_install_writes_only_what_differs_and_never_over_a_mask()
     t_every_folder_clock_runs_from_the_deploy()
+    t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings()
     t_test_throwaway_units_are_not_judged()
     t_deadman_rechecks_units_every_pass()
     print("%d failure(s)" % len(FAILS))

@@ -32,6 +32,7 @@ import fnmatch
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 import time
@@ -59,6 +60,7 @@ def deploy(conf=None):
 # Every unit text of ours is one file in UNIT_DIR with its installed name; `install` is the only installer
 # (design/specs/2026-11-22-units-one-folder/boundary.md).
 UNIT_DIR = HERE / "systemd"
+HOST_UNIT_DIRS = {"stevedesktop": UNIT_DIR / "stevedesktop"}
 UNIT_SUFFIXES = (".service", ".timer", ".path", ".slice", ".socket", ".target")
 INSTALL_GLOBS = UNIT_GLOBS + ("claude-seats*",)
 THROWAWAY = ("testq-selftestthrow-*", "rm-probe-*")   # selftests make and remove these in the real install dir
@@ -194,6 +196,10 @@ def install(names=(), apply=False, enable=False, folder_dir=None, dest=None, sc=
     """Write folder files into the install dir. names: units or files (none = every file that differs). -> exit code."""
     sc = sc or (lambda *a: _sc(*a))
     folder = folder_units(folder_dir)
+    if folder_dir is None:
+        host_dir = HOST_UNIT_DIRS.get(socket.gethostname().lower())
+        if host_dir is not None:
+            folder.update(folder_units(host_dir))
     dest = Path(dest or install_dir())
     inst = installed_units(dest, globs=("*",)) or {}
     todo = _expand(names, folder) if names else sorted(n for n in folder if inst.get(n) != folder[n])

@@ -14,6 +14,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROMISED = ["last_run.json"]
+sys.path.insert(0, str(HERE))
+import scratch_reap as R  # noqa: E402
 
 
 def run(env):
@@ -51,6 +53,14 @@ def main(argv) -> int:
         if not (sd / "last_run.json").exists():
             bad.append(f"the isolated reaper wrote no last_run.json (rc {first.returncode}/{second.returncode}): "
                        f"{(second.stderr or second.stdout)[-300:]!r}")
+        success = sd / "last_ok_run.json"
+        if not success.is_file():
+            bad.append("only-success-refreshes-the-ok-reading: successful apply wrote no last_ok_run.json")
+        else:
+            previous = (success.stat().st_mtime_ns, success.read_bytes())
+            R.record(sd, {"ok": False, "end_epoch": time.time()})
+            if (success.stat().st_mtime_ns, success.read_bytes()) != previous:
+                bad.append("only-success-refreshes-the-ok-reading: a failed run refreshed the reading")
     for b in bad:
         print("FAIL", b)
     print("selftest_scratch_reap_live_reading:", "FAIL" if bad else "PASS", " ".join(readings))

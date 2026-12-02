@@ -74,10 +74,13 @@ An exited thread leader's own cmdline/environ read empty; its workers' copies ar
 reservation filed in the CORPUS_REFRESH_S before the last look is not seen.
 
 Every run: runs.jsonl (rows), alarms.log (each new refusal once), last_run.json (apply runs: the record ops_watch
-alarms on). An unexpected failure exits non-zero, which fails the unit, which reaches the Conductor (signal_watch).
+alarms on), last_ok_run.json (successful apply runs with no global hold). An unexpected failure exits non-zero,
+which fails the unit, which reaches the Conductor (signal_watch).
 
 Env (the selftest uses them): SCRATCH_REAP_ROOTS, _CORPUS, _SCAN, _MIRRORS, _PROTECTED (os.pathsep lists);
 SCRATCH_REAP_TTL_HOURS, _STATE, _TRANSCRIPTS, _PRESSURE_GB, _COOLDOWN_MIN, _UNIT; LEFTOVERS_ARCHIVE_ROOT.
+SCRATCH_REAP_DISK_PATH selects the filesystem to read. SCRATCH_REAP_KEEP_UNLANDED=1 refuses clones with work
+rather than archiving them. SteveDesktop sets both for its work disk and scratch clones.
 """
 from __future__ import annotations
 
@@ -1733,6 +1736,8 @@ def judge_clone(p: Path, ctx: Ctx) -> dict:
     if why:
         return refuse(row, why)
     if st["soft"]:
+        if os.environ.get("SCRATCH_REAP_KEEP_UNLANDED") == "1":
+            return refuse(row, st["soft"])
         row.update(verdict="ARCHIVE", why=st["soft"], tips=st["tips"], unique=st["unique"], dirty=st["dirty"],
                    changed=st["changed"], tracked=st["tracked"], dead_refs=st.get("dead_refs", []), broken=st.get("broken"))
     row["why"] = row["why"] + st["notes"]
@@ -2831,7 +2836,8 @@ def measure(now: float, rows: list[dict] | None, prev: dict) -> dict:
     m = pool_measures()
     m.update(rm_scratch_clones=len(find_clones(scratch)) if scratch.is_dir() else 0, rm_scratch_gb=unique_gb(scratch),
              selftest_dirs=len(fx_ages), selftest_stale=sum(1 for a in fx_ages if a * 3600 >= FIXTURE_TTL_S),
-             session_dirs=sessions, session_stale=stale_sess, root_disk_pct=round(100 * (lambda u: u.used / u.total)(shutil.disk_usage("/")), 1))
+             session_dirs=sessions, session_stale=stale_sess,
+             root_disk_pct=round(100 * (lambda u: u.used / u.total)(shutil.disk_usage(disk_path())), 1))
     if rows is None:
         m.update(refused=(prev.get("counts") or {}).get("REFUSE"), refused_gb=round(prev.get("refused_bytes", 0) / 1e9, 2),
                  oldest_h=round(max(fx_ages + [prev.get("oldest_h") or 0.0]), 1))
@@ -2960,8 +2966,12 @@ def sanity_end(sd: Path, now: float, rows: list[dict], rec: dict):
 
 
 # ---------------------------------------------------------------- records
-def free_gb(path: str = "/") -> float:
-    return round(shutil.disk_usage(path).free / 1e9, 1)
+def disk_path() -> str:
+    return os.environ.get("SCRATCH_REAP_DISK_PATH") or "/"
+
+
+def free_gb(path: str | None = None) -> float:
+    return round(shutil.disk_usage(path or disk_path()).free / 1e9, 1)
 
 
 def write_json(p: Path, obj):
@@ -2978,6 +2988,8 @@ def record(sd: Path, rec: dict):
         prev = None
     rec["last_ok_epoch"] = rec["end_epoch"] if rec["ok"] else prev
     write_json(sd / "last_run.json", rec)
+    if rec["ok"] and not rec.get("global_holds"):
+        write_json(sd / "last_ok_run.json", rec)
 
 
 def last_record(sd: Path) -> dict:
@@ -3179,7 +3191,7 @@ def run(a, sd: Path) -> int:
     end = time.time()
     rec = {"ts": stamp, "end_epoch": end, "seconds": round(end - start), "apply": a.apply, "ok": not failures,
            "failures": failures[:10], "counts": counts, "fixtures": fixtures, "freed_bytes": freed, "deferred": deferred,
-           "archived": sum(1 for r in done if r.get("archive")), "root_free_gb_before": before,
+           "archived": sum(1 for r in done if r.get("archive")), "disk_path": disk_path(), "root_free_gb_before": before,
            "root_free_gb_after": free_gb(), "global_holds": ctx.global_holds(),
            "blind_dirs": len(ctx.borrows.blind), "other_uid_procs": ctx.live.other_uid,
            "refused_bytes": sum(r["bytes"] or 0 for r in rows if r["verdict"] == "REFUSE"),

@@ -114,6 +114,14 @@ clone_runner() {
     as_user "mkdir -p $H/rm && git clone $REPO_SSH $RUNNER"
 }
 
+install_scratch_reap() {
+    # The clone-only retry can be the first time the runner is present after GitHub accepts its key.
+    if ! systemd_up || [ ! -d "$RUNNER/.git" ]; then return 0; fi
+    local runtime=/run/user/$(id -u "$U")
+    sudo -u "$U" -H env XDG_RUNTIME_DIR="$runtime" DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime/bus" \
+        /usr/bin/python3 "$RUNNER/src/RimMandrake/Utils/ops_clocks.py" install rm-scratch-reap --apply --enable
+}
+
 install_tailscale() {
     command -v tailscale >/dev/null || curl -fsSL https://tailscale.com/install.sh | sh || return 1
     systemd_up && systemctl enable --now tailscaled
@@ -215,6 +223,7 @@ step wsl_conf wsl_conf
 step journald_cap journald_cap
 if [ "$PASS" = clone ]; then
     step clone clone_runner
+    step scratch_reap install_scratch_reap
 else
     step apt apt_basics
     step gh install_gh
@@ -225,7 +234,10 @@ else
     step tailscale install_tailscale
     step selfupgrade selfupgrade_units
     step linger user_linger
-    [ "$PASS" = pass2 ] && step tailscale_login tailscale_login
+    if [ "$PASS" = pass2 ]; then
+        step scratch_reap install_scratch_reap
+        step tailscale_login tailscale_login
+    fi
 fi
 echo "systemd_pid1=$(systemd_up && echo yes || echo no)"
 echo "failed_steps=${FAILS[*]:-none}"

@@ -457,6 +457,17 @@ def run_cases(env):
     check(g("clean").exists() and g("unpushed").exists() and not acts(archive), "the dry run touches nothing")
     check(not (td / "state/last_run.json").exists() and (td / "state/last_dry_run.json").exists(),
           "a dry run never writes the record ops_watch alarms on")
+    from unittest.mock import patch
+    with patch.dict(os.environ, SCRATCH_REAP_KEEP_UNLANDED="1", SCRATCH_REAP_DISK_PATH=str(root)):
+        _, held = run_reaper()
+        check(all(held[name]["verdict"] == "REFUSE" for name in
+                  ("unpushed_clone", "dirty_tracked_clone", "stashed_clone", "live_cwd_clone"))
+              and held["clean_pushed_clone"]["verdict"] == "DELETE",
+              "unlanded work keeps its clone, live clones stay held, and clean landed clones can go")
+        real_disk_usage = R.shutil.disk_usage
+        with patch.object(R.shutil, "disk_usage", wraps=real_disk_usage) as disk_usage:
+            R.free_gb()
+            check(disk_usage.call_args.args == (str(root),), "the reading measures the work disk")
     check(rows["mix_clean"]["bytes"] > 0 and rows[UUID_MIX]["bytes"] < rows["mix_clean"]["bytes"],
           "a session's bytes are its residue: no byte counts twice")
 

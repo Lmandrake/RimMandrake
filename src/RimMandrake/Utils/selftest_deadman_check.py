@@ -526,6 +526,18 @@ def exit_names_its_cause():
           ["sweep: 1 promises, 1 kept, 0 broken"], "a clean sweep prints its one line")
 
 
+def t_remote_stevedesktop_deployment_is_read_from_runner():
+    import live_line
+    from types import SimpleNamespace
+
+    with patch.object(live_line, "_via") as via:
+        via.return_value.return_value = SimpleNamespace(returncode=0)
+        check(DM.deployed_fix("published-sha", "unit=rm-scratch-reap.timer max_age=3h host=stevedesktop")
+              and via.return_value.call_args.args[0] == ["git", "-C", "/home/mandrake/rm/runner", "merge-base",
+                                                        "--is-ancestor", "published-sha", "HEAD"],
+              "the deadman checks the SteveDesktop runner's deployed SHA")
+
+
 def t_reopen_needs_two_failures_on_the_same_deployed_fix():
     DM.sweep_file().unlink(missing_ok=True)
     it = It(live=DEAD)
@@ -648,6 +660,7 @@ def main():
               t_a_lone_fault_keeps_its_own_ticket, t_members_file_no_ticket_of_their_own,
               t_the_cause_ticket_is_put_back_when_the_cause_clears, t_a_retired_cause_ticket_gets_a_successor,
               t_cause_ids_are_item_names, t_no_filing_lands_on_a_retired_item, t_a_stale_reading_is_no_restart_wait,
+              t_remote_stevedesktop_deployment_is_read_from_runner,
               t_reopen_needs_two_failures_on_the_same_deployed_fix, t_pending_members_do_not_clear_a_shared_outage):
         try:
             t()
