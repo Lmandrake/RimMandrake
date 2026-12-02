@@ -1,0 +1,104 @@
+{
+  "subject": "RSW_Vulptex__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "9c0042b2b1b0703e492ed6a1cf40213753e0c9f4095946c34ec99f730dae3b88",
+    "east.png": "c1f9d0c1b5063ec9860618d2c73a5a9c523b6157ebd5e0be32cbb4cf3b56caf8",
+    "north.png": "74a660884c901b26acde940f50639380479a6c62b79d80f48cb610c886839fc6",
+    "scale.png": "529e69ce74b73ae851750e13df7abb2e411d9fc4d8229b48445af6f399c8fbef",
+    "siblings.png": "dc20024cecd2fc5b4952dc6b4a8767ce087a24550d7cf742a0201f31b317948f",
+    "canon_pictures.png": "3e9aefba39f355abf61d0839bfa71e4fc7e85abcc0b9e609d571e114711b6dbf",
+    "facings.png": "0623970699024f0a2b6011a655e946c14da084a34d690b94ed9289498a53ed33"
+  },
+  "source_sha256": {
+    "south": "08f42682b0ae48ea304120784a515d0bad6a35ce1c66f18849a5d42c2e618d31",
+    "east": "09ccd9b868de66ef40c226d642333d3fa44aa331cafd27d2c97c3483d5c7a19a",
+    "north": "da5512b14f70f6ea9fbdfff2f973ff90d89e90513da21de309279b490e865e78",
+    "scale": "721b8243b7d928d6da6c216d363a349a40ee28676b1caaaace464f1fe2cb52a6",
+    "siblings_south": "ab90ac7c245ac39da9e516f5b504a7ad9fb690fb028091cd4588b06e40354456",
+    "siblings_east": "ab315bbef61ca3ade62f3ef7a778c67fd8a4c56a7223aff8745caaf2fa55829a",
+    "siblings_north": "ddfb0c397a9fe79567babdcb6e8c689dd81d9d80cfb185dac95b057da50913e2",
+    "canon_pictures_bloggathehutt_post_image": "eadad17760375371744bb86f2ca5f80f5e212e2b7943bc292b1d34c89a3ce8fe",
+    "canon_pictures_wookieepedia_battlescreencap": "d79ec437a33b1224b5ff3e5784fb7a72648624f43b13402f1e910f0352d49090",
+    "canon_pictures_wookieepedia_craitsurface": "f1fcc9f697a68cc8708ce4ce9343c89e66cb3ab424ca022e0d0c6b8e3f4ad277",
+    "canon_pictures_wookieepedia_infobox": "f95e6d4a9b7abce0166c05e0963a4ef50cb280d313f446739d2d8ba304c52323",
+    "canon_pictures_wookieepedia_masterwork": "f5b4e66980c997715cb916c63f4a8fec14ff0ebb519aee1a300c1ad78ac6c2a9"
+  },
+  "independent_judge": {
+    "subject": "RSW_Vulptex__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Blue eyes face forward beneath oversized triangular ears and a faceted crystal ruff.",
+      "east": "Slender muzzle, four separated legs and a long shard-covered tail give a clear juvenile canid profile.",
+      "north": "Faceless ears and back frame a central crystalline tail.",
+      "sibling_canon": "The youngster retains the adult's tall ears, upright carriage and spiked brush, with a larger head and shorter legs.",
+      "play_zoom": "Cool blue silhouette, upright ears and trailing brush read clearly at juvenile scale.",
+      "departures": "White-blue crystalline bristles are visible as angular facets in all three facings."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

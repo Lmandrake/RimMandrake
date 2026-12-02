@@ -1,0 +1,98 @@
+{
+  "subject": "RSW_ShrublandGiant__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "5e442ef9e8b707b7bbb55e074eb1c8a74673eea84454cd73b4a18c2644cfe4cb",
+    "east.png": "3385bafadaecdd81c3faae6cff349b47111514a6d2962d43f56e976b74d2916a",
+    "north.png": "1dae404619509f608ee94d95e49fbbcd9f699a93bad58d82f9139147b52d09a4",
+    "scale.png": "702606f3172f4f745f92303d2086bb4330fa1c6a724c66ae158940acd3e06d40",
+    "siblings.png": "f5dd4317d58868e3b36cfba179bbba126368bb8e7d18ed884d67c5a4099bdf0a",
+    "facings.png": "45ae25f6543e14093d5982470dd7f1d5eb8b5b80c2bd4bb436e9bd668dd89c69"
+  },
+  "source_sha256": {
+    "south": "5e442ef9e8b707b7bbb55e074eb1c8a74673eea84454cd73b4a18c2644cfe4cb",
+    "east": "56e00a621aaa2161df67e61de99cea8686662950596af05c4f43847afb45d7ee",
+    "north": "1dae404619509f608ee94d95e49fbbcd9f699a93bad58d82f9139147b52d09a4",
+    "scale": "7871e472791032ac16e8fda49772c18dc9a28e7659e78b21b0feba9da76ca3e8",
+    "siblings_south": "4200f66f731353eb36709e2d8985fb883d1fd74628c89bdd029c320b3d83e586",
+    "siblings_east": "8aa98ed20a6810c1997160f2b3bbdfd35b4434966d9dc470dff92ff5ed3e0394",
+    "siblings_north": "4f35a47cfece50486f598e3585756cc93836e8b2fcb9c6624380376c77ed5e04"
+  },
+  "independent_judge": {
+    "subject": "RSW_ShrublandGiant__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Front-facing soft muzzle, oversized ears and a leafy sprig above short, sturdy legs.",
+      "east": "Right-facing hooked muzzle carries the sprig over a short-legged shaggy body.",
+      "north": "Rear-facing ears and rump show a glimpse of the sprig beside the head.",
+      "sibling": "The hooked muzzle, shaggy mantle and heavy feet match the adult, with softer features and juvenile proportions.",
+      "canon": "No matching library entry.",
+      "play_zoom": "The pale mantle and dark legs stay distinct at 32 px/cell. The 4-cell juvenile draw quad reads smaller than the adult's 8-cell quad."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "n/a",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

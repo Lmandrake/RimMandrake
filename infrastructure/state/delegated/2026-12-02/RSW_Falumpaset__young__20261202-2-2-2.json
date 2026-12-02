@@ -1,0 +1,100 @@
+{
+  "subject": "RSW_Falumpaset__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "0a3927449503735d288e98895d39ca3303f71d51d5c52252fdd09757e9ce7d58",
+    "east.png": "5a348f7e9c92c2812a64b5e6fe46d97c59f0665e5b6c53e1ebe74ffcb58bf55b",
+    "north.png": "de082d9053c24d57540c12a2a88f29f895b2ca40cbe9f293fdf85074d34b8402",
+    "scale.png": "99c9b8e5fe5b17bf2f8cf8a914ed4c272663dd424093c12ba8049e2bef4f1183",
+    "siblings.png": "25e39b885b2689054467a2a34dc2295b97f65b11f6bbca5a90fb37c5f6dc02a5",
+    "canon_pictures.png": "f060d01dd2de713b68acaea59a68ffbf314aaa8ee44c5a7e20f6df306216fff5",
+    "facings.png": "325a8417b7c430219612db05874eeb93a9c3c5517d81570406fc3c5c94d0473f"
+  },
+  "source_sha256": {
+    "south": "0a3927449503735d288e98895d39ca3303f71d51d5c52252fdd09757e9ce7d58",
+    "east": "83604f0a360530439752cbdd7b7e78fc67f162572623c6a13d2e7b5669533b22",
+    "north": "de082d9053c24d57540c12a2a88f29f895b2ca40cbe9f293fdf85074d34b8402",
+    "scale": "f2285402ca45b3b6ee279b6b821daadf57f4528ea5637a25500990f1f144a204",
+    "siblings_south": "1810c23a9b7a0e2a9fc1ed4fffd8d5421d68f3d748d9bfe1c81ae5a5de07f3ff",
+    "siblings_east": "005cc2e9131f6f4c52cd030dee215172dcbcd58f0b0db86980b8ba6153fd8785",
+    "siblings_north": "a8bdbee94b9cf12aefe75260b79db032164bb3febc2c1efb1057ffe48e3c3d25",
+    "canon_pictures_wookieepedia_canon_1": "e957a2591b4e6b05c150c607f623343e6759087d5247f1f0114a957d227f8842",
+    "canon_pictures_wookieepedia_canon_2": "e421b7f20a3b9668cbeb23d045f95120b91e5988dedf1bdc92216deaeb708dfe"
+  },
+  "independent_judge": {
+    "subject": "RSW_Falumpaset__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "The face points toward the camera, with a low drooping muzzle, small round ears and broad feet.",
+      "east": "Right profile shows the long legs, heavy rump, wrinkled spotted hide and low-hung head, covering all four departures.",
+      "north": "Rear shows the spotted rump, central tufted tail and backs of the legs, with no face visible.",
+      "sibling_canon": "The high rump, downward neck and blunt toes match the adult and source profiles, with a softer juvenile head.",
+      "play_zoom": "The juvenile stands about human height in the 2 × 2 quad. Its rump, neck and legs remain distinct at 32 px/cell."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

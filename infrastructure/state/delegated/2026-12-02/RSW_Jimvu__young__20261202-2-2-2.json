@@ -1,0 +1,99 @@
+{
+  "subject": "RSW_Jimvu__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "2c13abc8109507ed5fc7541a6274e6af8b0e90b606f78d350aafd2016fae9f97",
+    "east.png": "9ba4986a6f0362b7ead04f6c85566748586b79c7d063bf599df075e46753d6b1",
+    "north.png": "82310bdc1a50874d04d89f4714a773f4cff985eae30a63f94f36b6d83b92f89a",
+    "scale.png": "cda7e67decd52cf5199ee82ebdd0f9157454d023465da26073caffa0898034d6",
+    "siblings.png": "51bc77f18b1d71750c711beeb88b1a8999a1e58edda13653a5591b884201344a",
+    "canon_pictures.png": "c97f20758d757ba7f64cb775705c630b85e1d6ae8225adc04d29354c5f355609",
+    "facings.png": "1491e74a98be61d9a176d6508ca49d3df54d9d68e032421dc5c7895ab269c707"
+  },
+  "source_sha256": {
+    "south": "2c13abc8109507ed5fc7541a6274e6af8b0e90b606f78d350aafd2016fae9f97",
+    "east": "d8d83de23a57e04257e7f5e7b9c30ba448dfbe6ae84cdd3ef60378fe9aa138d4",
+    "north": "82310bdc1a50874d04d89f4714a773f4cff985eae30a63f94f36b6d83b92f89a",
+    "scale": "1ea4aeafa3e94fd0e16a6b820425d162a9d5b53087315d1aebb3fc25f8e5d68c",
+    "siblings_south": "15479bba6abfe982fa8574ceed99f638625c3e1f7265b7d7da7b088b7f9841f9",
+    "siblings_east": "c574ecd9e579327802ad4b044a1310c01d6a44f300935d95a6874eb19b4b7328",
+    "siblings_north": "cc9eff84b7ff1dce1485c683afe2a0d4c8a5f2e74ad7c2b15e4271e6eeb69f16",
+    "canon_pictures_wookieepedia_canon_1": "b46d42def9bf6304a492be19b8467057e0f50fc9a14be0d2d8f77b2a1581e1b5"
+  },
+  "independent_judge": {
+    "subject": "RSW_Jimvu__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "The hooked beak faces forward, with the raised tail behind and three pairs of clawed limbs visible.",
+      "east": "Right profile shows six feet, violet blotches, a cream hooked beak and a short row of purple neck knobs.",
+      "north": "The back of the head and neck face away, above the violet rump and turned tail.",
+      "sibling_canon": "The juvenile retains the adult's six-legged runner silhouette and the reference's blotched hide and beak, with smaller knobs.",
+      "play_zoom": "At 1.75 cells the curled tail, raised head and pale violet body separate from the ground."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

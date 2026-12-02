@@ -214,6 +214,14 @@
             <offset>(0,0,0.0)</offset>
           </shadowData>
         </bodyGraphicData>
+        <femaleGraphicData>
+          <texPath>swanimals/Kybuck/KybuckFemale</texPath>
+          <drawSize>1.8</drawSize>
+          <shadowData>
+            <volume>(0.4, 0.4, 0.4)</volume>
+            <offset>(0,0,0.0)</offset>
+          </shadowData>
+        </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Kybuck/Kybuck_Dessicated</texPath>
           <drawSize>1.8</drawSize>

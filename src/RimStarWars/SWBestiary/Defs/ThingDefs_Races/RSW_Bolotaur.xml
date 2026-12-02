@@ -161,7 +161,7 @@
         <label>bolotaur hatchling</label>
         <labelPlural>bolotaur hatchlings</labelPlural>
         <bodyGraphicData>
-          <texPath>swanimals/Bolotaur/Bolotaur</texPath>
+          <texPath>swanimals/Bolotaur/BolotaurYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <drawSize>1</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
@@ -175,7 +175,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>swanimals/Bolotaur/Bolotaur</texPath>
+          <texPath>swanimals/Bolotaur/BolotaurYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <drawSize>2.5</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>

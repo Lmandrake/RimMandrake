@@ -1,0 +1,105 @@
+{
+  "subject": "RSW_Gornt__variant",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "d71bbf130c07c68152ad33ffbd0f63eda27f6a49c293d81fbb1f150d8d2aadfb",
+    "east.png": "62ed9c15513e473394a1e8d3eb9f66f355d0761d5729824a693a23749d6c05b4",
+    "north.png": "706554d5471d67b807b3ddba8721160b3c99cb1af927f76d0b2177215a0c658d",
+    "scale.png": "3b73d31afe6276fe0cde4c4f4210baac3b0600edbe0d851010ffdb4eb1c3c783",
+    "siblings.png": "bc55b41933d5c7dc7563928d194fde54f07158e909c6ca1910f57d01db2bd3a9",
+    "canon_pictures.png": "b004a4fe0bd5bda7f735d4882dc593bdacf39d67b8daa84c99dac2bc2f085fbe",
+    "facings.png": "9d3f108617cfd693f733e5e0b84b363ce9c2b76fcdde7a730c4d0b3f2829846f"
+  },
+  "source_sha256": {
+    "south": "d71bbf130c07c68152ad33ffbd0f63eda27f6a49c293d81fbb1f150d8d2aadfb",
+    "east": "62ed9c15513e473394a1e8d3eb9f66f355d0761d5729824a693a23749d6c05b4",
+    "north": "706554d5471d67b807b3ddba8721160b3c99cb1af927f76d0b2177215a0c658d",
+    "scale": "b4e23c6abbe9b41694adfb047dca58e842817b379991575f46631e833b85fc62",
+    "siblings_south": "7d50d35f740f390d87f69e149220821c298c672d64002740da6a4340680a6372",
+    "siblings_east": "6cbc4b796388c153dcc5a8c1d9fc4bf2f3a8eae42040818cc7314bdf3015bdb8",
+    "siblings_north": "4a2ada0e4782056d15d2b0476d9a5f445ba1cb5c92534f1add9d782ed95e36f9",
+    "canon_pictures_wookieepedia_canon_1": "105952c74461c5b4d186f539d34147f74617cdbc92672c160fde229a8f464e6f",
+    "canon_pictures_wookieepedia_legends_1": "373504a4c3257c1fac3f3bc8591464557fadba91ff7d543e61fe920ca452607c"
+  },
+  "independent_judge": {
+    "subject": "RSW_Gornt__variant",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Faces the camera with a broad flat mouth, small eyes, one horn nub, long paired barbels and small inner foreclaws.",
+      "east": "Right-facing wedge slopes from a peaked rump to a low horned, barbelled head above short forelegs and thick hind legs.",
+      "north": "Rear peak and broad haunches frame two large hind feet, with smaller forefeet visible underneath and facial features occluded.",
+      "sibling_canon": "Matches the adult poses, silhouettes and apparent scale. The warmer muted olive coat repeats across the set, and the folded, hairless wedge and low head agree with the creature reference.",
+      "play_zoom": "Beside the human at true scale, the gornt reads as a compact quadruped. At 32 px/cell its peaked back, low head and feet stand apart from the brown ground.",
+      "departures": {
+        "single horn": "One nub is visible in south and east.",
+        "mouth tendrils": "Long barbels frame the mouth in south and trail below it in east.",
+        "small front legs and much larger hind legs": "East shows the short foreleg and heavy hind leg. North shows the smaller forefeet between the larger hind feet."
+      }
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

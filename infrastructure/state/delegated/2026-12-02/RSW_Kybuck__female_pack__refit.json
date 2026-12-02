@@ -1,0 +1,36 @@
+{
+  "subject": "RSW_Kybuck__female_pack",
+  "decision": "ACCEPT",
+  "source_sha256": {
+    "east": "227f0328997404b7a5e1a23501ade533e8997accce8de70872ceb9540c40de05",
+    "south": "2be4cf14aa9cad6fb02518fb7bce4854f5105b6a64ce9662aee621e181c507da",
+    "north": "e71c7bfaec6b025e0a2537e102228acc7869fe83ef3aeaf831c5e0d62f01119d"
+  },
+  "judge_model": "gpt-6.2-sol (independent Codex art judge)",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "independent_judge": {
+    "subject": "RSW_Kybuck female fitted pack gear",
+    "verdict": "KEEP",
+    "observations": {
+      "east": {
+        "verdict": "KEEP",
+        "notes": "The pannier hangs against the flank below the bedroll. The connecting strap follows the torso and meets the harness behind the shoulder, giving the load visible support."
+      },
+      "south": {
+        "verdict": "KEEP",
+        "notes": "Both bags sit against the upper shoulders and read as a balanced pair. Their inner upper edges meet the base of the neck, where the cross-back attachment would be obscured in this view."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "notes": "The bags hang close to either side of the upper back. Their upper tabs meet the body near the topline, and the bags clear the tail and hind legs."
+      }
+    },
+    "alpha": "All three isolated PNGs are 512 × 512 RGBA and contain fully transparent pixels. The isolated views show only gear, with clean edges and no visible backdrop, halo, or ground shadow.",
+    "scale": "At 256 px/cell beside the vanilla human, the gear reads as a compact pack load on the 1.8 × 1.8-cell draw quad. In the supplied east-facing 32 px/cell panel, the pannier remains distinguishable as a separate mass on the flank."
+  },
+  "body_sha": {
+    "east": "8afab17f2a9216fd4398e24766772bd5808ecf6e2b3e6741ed9300e14e9eec5c",
+    "north": "817182e4ffd8932c8c6107a714d444dd155c2153fa4a31ba7b80fd832c81c1fd",
+    "south": "13b4bc2e73b4d74f255f38638ab92fcd2130508e7e170ea4594ccde688298f3d"
+  }
+}

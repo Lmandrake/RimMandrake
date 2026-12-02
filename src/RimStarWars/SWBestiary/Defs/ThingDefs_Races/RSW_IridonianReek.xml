@@ -265,6 +265,14 @@
             <offset>(0,0,-0.3)</offset>
           </shadowData>
         </bodyGraphicData>
+        <femaleGraphicData>
+          <texPath>swanimals/IridonianReek/IridonianReekFemale</texPath>
+          <drawSize>3.0</drawSize>
+          <shadowData>
+            <volume>(0.8, 0.6, 0.6)</volume>
+            <offset>(0,0,-0.3)</offset>
+          </shadowData>
+        </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Reek/Reek_Dessicated</texPath>
           <drawSize>3.0</drawSize>

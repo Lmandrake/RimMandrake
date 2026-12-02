@@ -1,0 +1,25 @@
+{
+  "subject": "RSW_Sacapillar__young__pack_fit",
+  "decision": "ACCEPT",
+  "source_sha256": {
+    "east": "21fd6ec2d9670b29d92e19d8a4fe37ce7188f9b9948d898bbc647c849f89539e",
+    "south": "5e3c4d6e2be086c30847233fd97cee82dc744c44570c4129ea880a6dcaa19a06",
+    "north": "7bda65cb301f81a88aba000947170338c12a03f2462b98dfde06477b1fb3354b"
+  },
+  "body_sha": {
+    "east": "6119d76116ec91f5cd77fe195c48fa35d6ba8e35aad2970a369bc8648c80d874",
+    "south": "7b444a32825a891b25f45960a78e6c3a90e6dbfa2f6a5e0a5c00dc59abf34570",
+    "north": "6c4d9d030905e5f749c071baf681b3b6856160be2b16f0952662443083baedea"
+  },
+  "judge_model": "gpt-6.2-sol (independent Codex art judge)",
+  "independent_judge": {
+    "subject": "RSW_Sacapillar__young",
+    "verdict": "KEEP",
+    "notes": {
+      "east": "The saddle follows the rounded top of the sac, with both visible bags seated against the upper flank and the head and feelers clear. The load is proportionate beside the human at true scale. At 32 px/cell, the roll and bags resolve into a compact dark shape distinct from the pale body.",
+      "south": "The roll is centered and the paired bags follow the upper sides of the sac. The saddle's lower curve leaves the face exposed and preserves the head-on read. The roll, leather and ropes match the east facing.",
+      "north": "The rear panel lies across the upper sac, with both panniers hugging its shoulders and the tapered rump visible below. The modestly narrower pack follows the rear contour and retains the same roll, leather tones and rope placement.",
+      "alpha": "All three source overlays have transparent backgrounds. The isolated views show clean edges around the bags and hanging ropes, with no visible halo, ground shadow or scenery."
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "subject": "RSW_Skalder__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "644af9ed6d10529da6eaab402b29b7590fd6db02415c0b11a3b991f94cab52cc",
+    "east.png": "85ff2dedc59af0e7f923788d00c8773d122445d2ecd42b68b2a5c27e89704b73",
+    "north.png": "558bedd232bd60325269b3440cfca0ff45aca181a17c742e3204271c6695f0cf",
+    "scale.png": "e6b3e3b6c65b72cbfb9712e764ceee63da265dec1692b4301fa4c2cf19348dd9",
+    "siblings.png": "b3de2861c9df068fc1be4abb32f0e8d27dd4f3b24c6f758c4453e31db4a3b8cf",
+    "canon_pictures.png": "31961e331e480bf029026030be5abd6a5f1136a8243a55a8af7fe2d45c95cc1d",
+    "facings.png": "13acdbefeae05457b600a6ccd12972241ece60a356757eb0fb7111e2e1282650"
+  },
+  "source_sha256": {
+    "south": "644af9ed6d10529da6eaab402b29b7590fd6db02415c0b11a3b991f94cab52cc",
+    "east": "85ff2dedc59af0e7f923788d00c8773d122445d2ecd42b68b2a5c27e89704b73",
+    "north": "558bedd232bd60325269b3440cfca0ff45aca181a17c742e3204271c6695f0cf",
+    "scale": "cd65f9b5aae28f7ff3c88d9b0958d4fff13ae55f0c525445c8ecc61d9163199b",
+    "siblings_south": "3c361e748cad9a06332d7dc5267cdfe8c1d1ff38ff22e81cf0e048a006c8c327",
+    "siblings_east": "aa4dc02c8a75f3962c8f2305b1850edad348240dd116df011cb3042ec61bd688",
+    "siblings_north": "19dbcd4c841c164dd10f30ab58a3317e6df8f435555909c9f158902a1fb5841a",
+    "canon_pictures_wookieepedia_canon_1": "6d2164e767f08b4ac120e1ad89886d768ee3fba55d8f7192a235fc3a3c2012d7",
+    "canon_pictures_wookieepedia_legends_1": "d022fe4411663dccb7d37c122c2f6e875e07f25751b61d69eb5ea36c06a5a910"
+  },
+  "independent_judge": {
+    "subject": "RSW_Skalder__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Front shows a round low face, two budding ivory tusks and stout three-toed feet.",
+      "east": "Right profile shows a low projecting head, short pillar legs and overlapping mantle plates above the banded flank.",
+      "north": "Rear shows stacked plates over striped hindquarters, with no face visible.",
+      "sibling_canon": "The huge ridged mantle, paired tusks and grey-green banded hide carry through from the adult, with a rounder head and shorter juvenile tusks.",
+      "play_zoom": "At the 2.6-cell juvenile draw size, the domed armor and squat legs remain distinct against the ground."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

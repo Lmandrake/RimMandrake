@@ -1,0 +1,102 @@
+{
+  "subject": "RSW_Neebray__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "62727e6c1f1fc25c6fd40d0c6a14a0526dec5713f84681443f99722e9808421e",
+    "east.png": "244c53cccf7552289016e81eb6a2cbbe44c8560dec127c4cf5d66424a6f29958",
+    "north.png": "a64bac5b5d79a4e9d911d84fd519fd123ff6f9a982c2e1aca24ed8bb49df25da",
+    "scale.png": "a7aa3dcf639ede52182762c0c495d5ca134f92c494c58cf724d1a7513494e3fc",
+    "siblings.png": "98bc1354f57ea7433c3e36ba00cb0d2d98b5a773bedb37612a6b412199326f66",
+    "canon_pictures.png": "334355a89785d950b0bad8cce623f98bc5809ab9eaf64e8792e26fc32f5afbbe",
+    "facings.png": "197900b72c9701cf4c16a870e8e45a4c0fb18481e22befe3d13b2605b4f52916"
+  },
+  "source_sha256": {
+    "south": "701271b24c91c20176ce510cefe7389992a3cf6d347e129c5a16abc5df93de89",
+    "east": "f24bc8a0d4242563f900613636384304e6511ead680aeca7267ab94678632d08",
+    "north": "7565631b831d0c5265b4e99c293cb684f28b36ccda2db3a88c3f87bfad784ca6",
+    "scale": "caf4cab5d334bb2a928d54aa8c0f7c90abe905a31a0832e9d1a9670e2afaf06a",
+    "siblings_south": "938fdc08232023d73510ba80ea6461c21d9a3726bed26b88a40cd25f3c375921",
+    "siblings_east": "06af74aed3585111103a6181813841e146aed955faa31eb52af097356149bbd7",
+    "siblings_north": "a922a25502f6e9fe7674f894b6646751fb287d75d10f7f5337e225abc7b8f6b1",
+    "canon_pictures_bloggathehutt_neebray_adults_flying": "3247c9bc3e2ec0ca0959e5ad6d2d4ee2c649340d4d42474fb507fb918af0c897",
+    "canon_pictures_wookieepedia_canon_2": "c2e9b41775f49fcd3bcdfac3693828bbdc44234f382758197fe275c20e45adc7",
+    "canon_pictures_wookieepedia_legends_1": "aa3ef2c24996d8cdd286eb13feeac57f9ad2d526177ac9372e3664ff036cbe76"
+  },
+  "independent_judge": {
+    "subject": "RSW_Neebray__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Six brow eyes and a toothed red mouth face forward between two pale wings.",
+      "east": "The rounded, limbless orange body carries a broad translucent wing and two smaller rear fins.",
+      "north": "The closed orange back faces the camera, with paired wings and smaller fins below.",
+      "sibling_canon": "The juvenile keeps the adult's membrane wings and toothed face, with solid orange skin, a lighter belly and a fuller body relative to its wings.",
+      "play_zoom": "The bird-sized sprite reads as a compact orange body with a pale blue wing shape at 32 px/cell.",
+      "departures": "Six eyes are visible in the front and profile, the two main wings show translucent membranes, and the profile shows two small tail fins."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

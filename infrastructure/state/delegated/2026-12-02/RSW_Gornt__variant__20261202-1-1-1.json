@@ -1,0 +1,100 @@
+{
+  "subject": "RSW_Gornt__variant",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "0e9cb85aec726aa6a5abf2815d7ba6e84b1bc7849a51ebb61fb2a4cd1cdc155c",
+    "east.png": "d38e71cbd72e897e897c9ef44c43d718a7cb893b3fb5579c1a3d04de384002c0",
+    "north.png": "17e8a7074ce709b037eb7554e911a851b199587496f643831a4835e6e3ab5f90",
+    "scale.png": "0248474cdddcdd17d5098773b7488df44b6544eee5430f9ccccc7085afba9a2e",
+    "siblings.png": "bc55b41933d5c7dc7563928d194fde54f07158e909c6ca1910f57d01db2bd3a9",
+    "canon_pictures.png": "b004a4fe0bd5bda7f735d4882dc593bdacf39d67b8daa84c99dac2bc2f085fbe",
+    "facings.png": "2b56e174a9d00306b3800b3420342b817529fcb429f80a7e83dac9d9e7f19e9e"
+  },
+  "source_sha256": {
+    "south": "0e9cb85aec726aa6a5abf2815d7ba6e84b1bc7849a51ebb61fb2a4cd1cdc155c",
+    "east": "d38e71cbd72e897e897c9ef44c43d718a7cb893b3fb5579c1a3d04de384002c0",
+    "north": "17e8a7074ce709b037eb7554e911a851b199587496f643831a4835e6e3ab5f90",
+    "scale": "b1c6d16b200ee104a64a9ea13060175d27806a3792284282e76e5d0627769e78",
+    "siblings_south": "7d50d35f740f390d87f69e149220821c298c672d64002740da6a4340680a6372",
+    "siblings_east": "6cbc4b796388c153dcc5a8c1d9fc4bf2f3a8eae42040818cc7314bdf3015bdb8",
+    "siblings_north": "4a2ada0e4782056d15d2b0476d9a5f445ba1cb5c92534f1add9d782ed95e36f9",
+    "canon_pictures_wookieepedia_canon_1": "105952c74461c5b4d186f539d34147f74617cdbc92672c160fde229a8f464e6f",
+    "canon_pictures_wookieepedia_legends_1": "373504a4c3257c1fac3f3bc8591464557fadba91ff7d543e61fe920ca452607c"
+  },
+  "independent_judge": {
+    "subject": "RSW_Gornt__variant",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Front-facing low, broad mouth with a single horn nub and long barbels.",
+      "east": "Right profile with a peaked rump, short forelegs, larger hindquarters and a low barbelled head.",
+      "north": "Faceless rear with a pointed rump, thick hindlegs and smaller forefeet visible between them.",
+      "sibling_canon": "The rusty mottling changes the paint while the wedge, folded hide and head anatomy follow the kept adult and Legends animal.",
+      "play_zoom": "At 32 px/cell the high rump and low head form a clear wedge beside the human."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

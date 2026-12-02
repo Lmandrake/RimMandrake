@@ -1,0 +1,103 @@
+{
+  "subject": "RSW_Pufferpig__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "9ee8f8b45e74813f81264a358fb3555aed65b009ef65ebdc468a216cb4a1a658",
+    "east.png": "3ba423398305690441aea494837be9165a4f7fe12903f46537a1872ce32f1dbe",
+    "north.png": "77d70dca53bbfc85d9ed1f7e5b850d3ec88d20bb3b9bbb7f9698f63a1ba04527",
+    "scale.png": "8ebf78ab24fe9a39761a91c4d549c366f2a6349fae973e1939902ae51f02badb",
+    "siblings.png": "81963960d5d98095f13d4d44abf2b964e0c8d509342306305b0f45f576c3b0ba",
+    "canon_pictures.png": "598841298f1edd22c5ba18bc1e4f2bda2877ade5f0a12384a2239c621e8935a0",
+    "facings.png": "4fea1fa74f8dc7ed635efa9d51cc051c7c460f1360005495f17983d10c79f54b"
+  },
+  "source_sha256": {
+    "south": "b1b4b51c891269c64ef5d2220cf3a644b27b171c47b9d109ee0ed2fcd1f7b53f",
+    "east": "4aad6a5c1611786f165202105f8cd0b16dee8fd975974121d84b9d05a5b2f7e9",
+    "north": "31054f36c2f275527e8bd2a8a2e4ee41281f1d450a3d2b4aa6308a2ba303a4ac",
+    "scale": "7127e64b50be14ace03dbb88beb43f83d86154d7dab1495a1f3fe04787c31d0f",
+    "siblings_south": "2821e70b530293b8024938c3db374ba083e51b9d814a87cdf0df988f8a737647",
+    "siblings_east": "c5397f9673221b606c833303ca83e0a5318550307f999a5b1576f3b895a3f6b3",
+    "siblings_north": "ed6eda455aa11d434aee1e789e96229a197623f3770f5d66f8084e28e61c287c",
+    "canon_pictures_wookieepedia_canon_1": "c89d431d4d6359e8db28f07b9fc51a85385fe139063fc10f07be6c07d4c36fa4",
+    "canon_pictures_wookieepedia_canon_2": "08322d7b102b9eac50e6ba03e1a163bcf98c350e6ccd1c18efeb72646775284b",
+    "canon_pictures_wookieepedia_canon_3": "2cef5e36f8f5b3eb527660b142aa3dbfcbd406c4c9fe273032d333eb71752290",
+    "canon_pictures_wookieepedia_canon_5": "df13a77d4dab024064eb2642f621dc2d740562010a0b77a6629f185e74a0654a"
+  },
+  "independent_judge": {
+    "subject": "RSW_Pufferpig__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Teal heavy-lidded eyes, budding horns and a wrinkled trunk face forward.",
+      "east": "The small barrel body stands on short legs, with a downward trunk curling out at the tip.",
+      "north": "The patterned rump faces the camera, with small paired horns and a centered spike row above the tail.",
+      "sibling_canon": "The adult's polygon markings, sleepy eyes, trunk and dorsal spikes carry through with softer features and smaller horns.",
+      "play_zoom": "The pale back, rounded belly and projecting trunk remain distinct at 32 px/cell on the smaller juvenile quad.",
+      "departures": "The front and profile show a flexible hanging trunk with a flared tip."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

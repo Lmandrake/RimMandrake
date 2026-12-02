@@ -1,0 +1,101 @@
+{
+  "subject": "RSW_Tauntaun__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "a9a33802c7a1f0e69c1c610dc2a564c02c88e93a03b09cfb3e35964a57b30309",
+    "east.png": "438d4632c031fd16a0b7e1c33e934704da6706c7387726b2382a0ffb19ee5102",
+    "north.png": "30c49bd3287abf7a7c3ce3ad8fb11678dcedfe84a9e4bfa6a1b3e0f872e1afee",
+    "scale.png": "3d9d2da021d1a1c217be9394b4608f4ba179f642502d37e93cebbb1cd63c66fe",
+    "siblings.png": "e0a195a9af71cb5d09575615243c6fc0a09f16d1ec7de9e2d1d2860ef54c41a3",
+    "canon_pictures.png": "167e88e71c6424db0dabc27cc13f0d2236da7f98be1402c0507e2212ff2a1c38",
+    "facings.png": "cfc3e73b2b716e88efffdb2c244c21056ae9acbcd225290bc012cd8bef8ac24f"
+  },
+  "source_sha256": {
+    "south": "b32120b83a00cf7e0770755808f184523b0d54309e1a57337bd4d2e872e1f1d2",
+    "east": "4b41457af5f3ee21eab2064a849617040c803b5b8eb04ec3b692300ec6c1d78f",
+    "north": "30c49bd3287abf7a7c3ce3ad8fb11678dcedfe84a9e4bfa6a1b3e0f872e1afee",
+    "scale": "528680bbbfca8134d5b425e778d58fc7476c85e23b817f0ac94a0e1d2acdf8ec",
+    "siblings_south": "54256ce93ad9bb12ed2c9cdb4ba295404b8dc93b2875ff201e469b837cd5d4ec",
+    "siblings_east": "27e976bc5fea092659db109edbe221d33ee507b3c72f6408e663e0eb6bd806f4",
+    "siblings_north": "d5141e04d0f4ac9a382dd7eb66690e8e4193c7cf5c24e3ef908f307766166c5b",
+    "canon_pictures_bloggathehutt_post_image": "17e05889ed9ab357c49d57239796b5159bb277664a626f3f11b2ced93b17b556",
+    "canon_pictures_wookieepedia_tauntaun_riders_boxart": "2664c48604c1e19607d3caa5cb87abfea5f6a28d23d873f88397e49eb6639e93",
+    "canon_pictures_wookieepedia_tauntaun_swe": "cae86059c3fdf1213209dbff62377fea24d4de004a719076b5d56a31c16310b5"
+  },
+  "independent_judge": {
+    "subject": "RSW_Tauntaun__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Front shows a flat nostrilled snout, pointed ears, paired horn buds and short clawed arms.",
+      "east": "Right profile shows an upright shaggy biped with bent hind legs, clawed feet and a low tapering tail.",
+      "north": "Rear shows the backs of the ears, shaggy haunches and tail, with no face visible.",
+      "sibling_canon": "The furred torso, clawed bipedal legs and long reptilian tail preserve the adult hybrid body plan, with shorter juvenile limbs and budding horns.",
+      "play_zoom": "At the 1.5-cell juvenile draw size, the pale upright body and low tail read clearly against the ground."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

@@ -1,0 +1,102 @@
+{
+  "subject": "RSW_IridonianReek__female",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "f8eb6f687e664f6338bfe668c68acbc85b0761661d897b2965378d113127806b",
+    "east.png": "171559e3db1540260efa3246403f816ad408168ffcbde1c8a0ce91772502d61f",
+    "north.png": "2499bb88dea3c50ef9f305a8611565038cdbebf99cad897a74ca98957048eefa",
+    "scale.png": "e3253054fbd61d06ffc8cc49b76b7ee2b5f445950c7d7d859dc375e3474ccdf0",
+    "siblings.png": "2bef878269dc4d1068dd20042649efed07196aaeea991f2ddec197ad3053dc89",
+    "canon_pictures.png": "2d7ebfe5353ec2edb64e4502e937c92888764538278d7847a9d6bd1111d872a2",
+    "facings.png": "0912060e3415374a663e3623c430a6a78306c2d1000c5fd9a41115cb9f098405"
+  },
+  "source_sha256": {
+    "south": "f8eb6f687e664f6338bfe668c68acbc85b0761661d897b2965378d113127806b",
+    "east": "171559e3db1540260efa3246403f816ad408168ffcbde1c8a0ce91772502d61f",
+    "north": "2499bb88dea3c50ef9f305a8611565038cdbebf99cad897a74ca98957048eefa",
+    "scale": "d20e08075a6a834965f18ab9b620dfd3c8a32e5294deab0ea714f33b3b0f8fad",
+    "siblings_south": "69742fb546a0790401646cb036101c99943830cc89fa2510d1f680d8454e2287",
+    "siblings_east": "08b5026265686961c200fea243c2bab0e84c24c4bc48ab325c9445a1b8ed2fb2",
+    "siblings_north": "b7ec60da704b3b4063095b93ef75eda601594096a9f9fe23a090002e0e13e3aa",
+    "canon_pictures_wookieepedia_canon_1": "c0c16153077b1d2ec5a07e13a5507fc00317d03d085b4785b997c42207c69e33",
+    "canon_pictures_wookieepedia_canon_2": "7c205e8d205ec1c95d8d1532439f19728acb39172b540c8fc78b5d48bfbd40a6",
+    "canon_pictures_wookieepedia_legends_1": "cf8bc860390fea6b024dd0f1bbfd987738e69a8918a2c3dd187b0f9f586b71f2",
+    "canon_pictures_wookieepedia_legends_2": "777f6d8b17a4f27375a2f6d99a0f84336242f3e84bf660405310318c56870e06"
+  },
+  "independent_judge": {
+    "subject": "RSW_IridonianReek__female",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "The low face looks forward between two pale cheek tusks beneath the central horn.",
+      "east": "Right profile shows a domed, knobbly brown body, thick wrinkled legs and a red head and shoulder mantle.",
+      "north": "The broad rump, planted hind feet and red dorsal mantle face away, with the central horn tip above the back.",
+      "sibling_canon": "The heavy silhouette and three-horn arrangement match the male and references, with visibly shorter female horns.",
+      "play_zoom": "At 3 cells the brown body mass, red head and pale horn remain distinct beside the human."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

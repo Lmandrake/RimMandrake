@@ -1,0 +1,25 @@
+{
+  "subject": "RSW_Gelagrub__young__pack_fit",
+  "decision": "ACCEPT",
+  "source_sha256": {
+    "east": "b7805a068f16fe4f5644d78fd3bd2061b5a767a3c8b6550a926e47a2ecf1bd88",
+    "south": "d8ae6e1cd90aedfceb97dfa6b2b2cb4c68795743576f2e68ce2e6ef18142e9a5",
+    "north": "74c71e45f902d7bdc890c7aa9af139c19f464821b6edb3ea2787b1e8a5083837"
+  },
+  "body_sha": {
+    "east": "3e1249ea041d5d4e2f01fc1c898c17782444bdc17240305cd3abb44e835dff04",
+    "south": "8a85d7f272dc18006057fde3a8754f8ee52395bf0fc9e276c434b4b254fc8ce4",
+    "north": "7e00b89dd81f3a392f080b54dfe707da087b4876a12ff411b04f7c5a23c633ea"
+  },
+  "judge_model": "gpt-6.2-sol (independent Codex art judge)",
+  "independent_judge": {
+    "subject": "RSW_Gelagrub__young",
+    "verdict": "KEEP",
+    "notes": {
+      "east": "The saddle follows the blue ridge, with the panniers and rope loops lying against the flank and the forward strap stopping clear of the eyes. Beside the human at true scale, the load sits low on the back. At 32 px/cell, the roll and dark panniers still read against the bright blue body.",
+      "south": "The centered roll and paired panniers sit across the shoulders, with the ropes descending along the sides of the brow. Both eye pairs and the mouth remain readable below the pack, so the front facing is clear.",
+      "north": "The rear panel spans the back, the panniers sit close to the flanks, and the exposed rump establishes the rear view. The narrower span follows the juvenile's rear contour while retaining the same brown leather, tan roll and rope as the other facings.",
+      "alpha": "All three source overlays have transparent backgrounds. The isolated views show clean openings inside the rope loops, with no visible halo, ground shadow or scenery."
+    }
+  }
+}

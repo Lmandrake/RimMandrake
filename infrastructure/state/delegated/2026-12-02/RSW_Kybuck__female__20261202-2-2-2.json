@@ -1,0 +1,101 @@
+{
+  "subject": "RSW_Kybuck__female",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "fd26596e6b693f73b0c90d5cbe63c80c37e6eae3172b4e68bfe26e9523d1bf80",
+    "east.png": "3f3552e6aefc59d5de9187a95ae57b5144add8709b774e30a560f6a7a3c1052c",
+    "north.png": "ba3ac7af2514e78692e403343ba4f635ed52187807018b9cc3e0a0d2a41c9de1",
+    "scale.png": "9f8e093056158abe6aa1451d8421e52ae557e3c8e623ce18e4acc4cde2a47879",
+    "siblings.png": "5c6094f77535502855d94324e373c064c6770071686b3cf7f58df93a528a7007",
+    "canon_pictures.png": "9457180f9bb25013b807f9445f00ea977a65324a60e879d327e109295aac37d6",
+    "facings.png": "ca449a44d6b181ffefe25cdc0b3ab7a79ecdcea7acc265de4523ac03e786f48a"
+  },
+  "source_sha256": {
+    "south": "13b4bc2e73b4d74f255f38638ab92fcd2130508e7e170ea4594ccde688298f3d",
+    "east": "8afab17f2a9216fd4398e24766772bd5808ecf6e2b3e6741ed9300e14e9eec5c",
+    "north": "817182e4ffd8932c8c6107a714d444dd155c2153fa4a31ba7b80fd832c81c1fd",
+    "scale": "f68184f6e55d818dad5799eed80ec1a4659bd6ec6831aa26c5da0467ebbc36b7",
+    "siblings_south": "4487d2badd999c830e9fec3b4e228ab7223f0219b894946d056c8517ee187ed5",
+    "siblings_east": "32df41efef2bb5b7c8159a27cbc6a7526d66604fe679211e363c052d08082cd3",
+    "siblings_north": "a73315992b06fc2bd804465e304d07202e8d4abb05f3ec9a81132cfdcdb1f89d",
+    "canon_pictures_wookieepedia_canon_1": "0688b8ddaf460bd6d34fd7db60d3a941264f25e324d3c01cff981f96d03d702d",
+    "canon_pictures_wookieepedia_legends_2": "591b2cfda1e91d84befd373b340092b94892b6d36eaaa806d747bbc5ddeccb06",
+    "canon_pictures_wookieepedia_legends_3": "07b88d2ef12bd040b7d1a5088a401007292722f7e7032c5507b2d76920fb144a"
+  },
+  "independent_judge": {
+    "subject": "RSW_Kybuck__female",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A broad pale ridged facial plate is visible between the upright ears of the hornless front.",
+      "east": "The dark-brown profile shows four hooves, a long neck, a ridged face plate and a clean chin.",
+      "north": "The backs of the ears, rump and hooves read as a rear view.",
+      "sibling_canon": "The facial plate carries over from the male, and the dark quadruped build follows the supplied Legends reference with the card's hornless female trait.",
+      "play_zoom": "At 32 px/cell the pony-sized silhouette and pale face remain distinct against the ground."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

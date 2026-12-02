@@ -1,0 +1,101 @@
+{
+  "subject": "RSW_Wraid__variant",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "33358b86fd2fdbae21a6ed5eaa8d392797f0ce03c7ae91bab3cc7fd2fce35a9b",
+    "east.png": "4e1e4402bed91fec50bf0b6100b763e6b96a65ad93080bfd2518af2d7bb07f45",
+    "north.png": "9a5b409611d025e3d08d3f8af1f773af92a0a2e987a7da2dbc5b59357f3b1934",
+    "scale.png": "d2dc93ff573cb0db4f7221dc0303e77dee7d397e491a3215c22032644c9b7d5f",
+    "siblings.png": "692eacdfd733828e52646e8a136ecf69e9af0f3cc57f95a285055fb8b4014d59",
+    "canon_pictures.png": "5ebe2eb837d322de0b39d0619beb472abfac731810a62fb97328dfcb10c4d417",
+    "facings.png": "5a33056eb6e708154340c188491e23ba189741d716139684a8fdf047bf65c43f"
+  },
+  "source_sha256": {
+    "south": "4e2010943364d571fe0f4aeee0f438d5aa56eb87b555a8a9d2b8a1b72372c9fd",
+    "east": "1ad64a25474c4699ed040b8fe555950ad72582d44f55d544709bf0a0349283e1",
+    "north": "9c412957a233e9ca90c9e00535dbfe96788e16e4afbb467579eb57bf1a7cdad8",
+    "scale": "46eeb809e5d5790f814a3e0f878fb08bc9308eb92f1198d26d27202b755c7cfe",
+    "siblings_south": "0cef685e6fb917e5d8bd207469be386c29e442ea63544ea5d6fb943923513f78",
+    "siblings_east": "f4ce0b1989e319fb4f90231e0b654f2837d90da2b19bc637adcda6d62127a480",
+    "siblings_north": "88e5f6a2132d96e3f9f4952902c0bff47425bba1db155a71f1852eb8781db40b",
+    "canon_pictures_wookieepedia_canon_1": "f8a81c590bbb6e0cd4312ab9327cf2f5b5b47c452eb1d780d9e8431ed3b196b1",
+    "canon_pictures_wookieepedia_canon_2": "819c9f20b76e23351a262457569eb79ffc1b4c6e6dd4121ab145442cfc601bd5"
+  },
+  "independent_judge": {
+    "subject": "RSW_Wraid__variant",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Wide plated skull and tooth line face forward between two enormous olive knuckles.",
+      "east": "Low, neckless plated head projects from a hunched maroon body with massive forelimbs and slender rear legs.",
+      "north": "Faceless back rises between two heavy forelimbs above two small hind feet.",
+      "sibling_canon": "Knuckle-walking proportions match the sibling, and the maroon body with olive limbs fits the red game reference.",
+      "play_zoom": "Broad skull, humped back and heavy forelimbs remain distinct at a large size beside the human.",
+      "departures": "Broad plated skull present; forelimbs far larger than hind legs; two small hind legs visible."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

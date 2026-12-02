@@ -1,0 +1,98 @@
+{
+  "subject": "RSW_Bolotaur__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "ee36d6c5f613322863c113224f93e869099b6329c64b5930c2cfa4cbcadcba4e",
+    "east.png": "e39e7e14f34954e9d4e3a6b75cd0d561ca1cced20b2e76d80324ec72f0a61a0d",
+    "north.png": "a834cac8715e9901b5a01a3a57de49daf303896335a74fff3faf3ed22d108490",
+    "scale.png": "9048d2fe324b2af567257d6f90b3d5dc0a69ca658be4e54823cfc302333bcf4b",
+    "siblings.png": "66ee1bdb4d18142a742be755da390356ba6165e5e78ec5f9c94526b4ad17e7fa",
+    "canon_pictures.png": "a86b116d07b79209e8c4948a573506c8dd59f7aa84d379df2e84261245fe3776",
+    "facings.png": "29c94e8b5d2ef90283e49f073c772921609fd52780c10fb1fa3cf890abd2fac5"
+  },
+  "source_sha256": {
+    "south": "ee36d6c5f613322863c113224f93e869099b6329c64b5930c2cfa4cbcadcba4e",
+    "east": "39cbbeb5f2f0926ff0bdb0b90997542712006ccbb0db89cab3a8ac475a418e7e",
+    "north": "a834cac8715e9901b5a01a3a57de49daf303896335a74fff3faf3ed22d108490",
+    "scale": "bd82948ef0847f994203c7fa599ea05371fa3978954065121d8352f67a1915c3",
+    "siblings_south": "846fa4d4f6213c621d58c0a21f097e9ae45bf004e51ca4d3a00db854758e3c1e",
+    "siblings_east": "3fb22c349166006b920777141d952410b0a896f3bceca109cf3996d3fb24664b",
+    "siblings_north": "801f040f7596c13db9e73983fa190dbea3011192655f1a8782b021abce41c0a1",
+    "canon_pictures_bolotaur_wookieepedia_1": "60fba50bfa531c0bcb374f542dcb248a9218f19e581cd0641af81a132fa2c0db"
+  },
+  "independent_judge": {
+    "subject": "RSW_Bolotaur__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A broad blunt face with reddish gums looks forward above a pale folded throat and splayed claws.",
+      "east": "The right-facing profile shows a thick neck, low four-legged body and long trailing tail.",
+      "north": "The closed rear repeats the olive pebbled hide, pale crest and broad feet.",
+      "reference": "The olive back, pale underside, short crest and tan claws fit the adult and canon mount. The juvenile has softer features and separate overlapping scales.",
+      "play_zoom": "The raised neck and low body read at 32 px/cell, with a long silhouette beside the human."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

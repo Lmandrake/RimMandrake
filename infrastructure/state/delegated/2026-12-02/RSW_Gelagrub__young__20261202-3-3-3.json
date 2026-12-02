@@ -1,0 +1,99 @@
+{
+  "subject": "RSW_Gelagrub__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "8a85d7f272dc18006057fde3a8754f8ee52395bf0fc9e276c434b4b254fc8ce4",
+    "east.png": "7842915c1917202811ed6a455916ac829647fddf5cc269d8d7f83940696b13fd",
+    "north.png": "7e00b89dd81f3a392f080b54dfe707da087b4876a12ff411b04f7c5a23c633ea",
+    "scale.png": "af65d0590b79d08b02b5378da0030704dfd069eae7b6b5d869cf2677c7d4a9bc",
+    "siblings.png": "73cb02439d92ddf981f46d0a658bac5f83a521163e2eab29d02a3fbd93eb5628",
+    "canon_pictures.png": "3a9e5b458435a1dd69054d89da7cefa758c33eb24fde5de853c77e44a6f52954",
+    "facings.png": "0d3297b0f7f139f755a2029b95226faadff71adc7290b4b91d6a5a861a3fda42"
+  },
+  "source_sha256": {
+    "south": "8a85d7f272dc18006057fde3a8754f8ee52395bf0fc9e276c434b4b254fc8ce4",
+    "east": "3e1249ea041d5d4e2f01fc1c898c17782444bdc17240305cd3abb44e835dff04",
+    "north": "7e00b89dd81f3a392f080b54dfe707da087b4876a12ff411b04f7c5a23c633ea",
+    "scale": "fcc9c375c2990269ef5760a8a4a4e9a4d4f456edff1b054a0c1342259b312662",
+    "siblings_south": "ebeaa51b8cfafcae413d3a982ce5c3970522fab4bc9f541e11fce7a18bcc3e08",
+    "siblings_east": "7a5cb9489047ba6b5a31e31561cc4e7fc032a991740d86ad58a206a33cf1d03b",
+    "siblings_north": "e5e3e7bc19a54fa02de908455264f2a8463cfb3eb86470a1af40aa9bdc710a59",
+    "canon_pictures_wookieepedia_canon_1": "3c162262297be12804a87411142b4855c51b2595ee0d51d293eed10aa24fdac7",
+    "canon_pictures_wookieepedia_legends_1": "35433b062cf682a630d3958efca9e46093753965e77f88b02be394d26c06d442"
+  },
+  "independent_judge": {
+    "subject": "RSW_Gelagrub__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Straight-on rounded face with two eyes stacked on each visible brow and a low mouth.",
+      "east": "Right profile with one exposed eye stack, cobalt segments and rounded stumps beneath a low belly.",
+      "north": "Faceless tapered rear with continuous blue ridges and rounded stumps.",
+      "sibling_canon": "The adult and rider references show the same teal flanks, glossy cobalt ridge and soft larval body. The juvenile’s face is rounder, and its straight-on pose exposes both brows.",
+      "play_zoom": "At 32 px/cell the cobalt ridge and low grub silhouette read clearly at the juvenile scale."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

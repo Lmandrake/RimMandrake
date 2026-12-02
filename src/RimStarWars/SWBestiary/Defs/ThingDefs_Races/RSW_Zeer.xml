@@ -160,7 +160,7 @@
         <label>zeer calf</label>
         <labelPlural>zeer calves</labelPlural>
         <bodyGraphicData>
-          <texPath>RimStarWars/SWBestiary/Zeer/Zeer</texPath>
+          <texPath>RimStarWars/SWBestiary/Zeer/ZeerYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <drawSize>1.5</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
@@ -174,7 +174,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>RimStarWars/SWBestiary/Zeer/Zeer</texPath>
+          <texPath>RimStarWars/SWBestiary/Zeer/ZeerYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <drawSize>3</drawSize>
           <shadowData>
             <volume>(0.7, 0.6, 0.4)</volume>

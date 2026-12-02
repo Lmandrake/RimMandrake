@@ -168,7 +168,7 @@
         <label>taunlet</label>
         <labelPlural>taunlets</labelPlural>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RSW_Tauntaun_Canon/RSW_Tauntaun_Canon</texPath>
+          <texPath>Things/Pawn/Animal/RSW_Tauntaun_Canon/RSW_Tauntaun_CanonYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <shaderType>CutoutComplex</shaderType>
           <drawSize>1</drawSize>
           <shadowData>
@@ -183,7 +183,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RSW_Tauntaun_Canon/RSW_Tauntaun_Canon</texPath>
+          <texPath>Things/Pawn/Animal/RSW_Tauntaun_Canon/RSW_Tauntaun_CanonYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <shaderType>CutoutComplex</shaderType>
           <drawSize>1.5</drawSize>
           <shadowData>

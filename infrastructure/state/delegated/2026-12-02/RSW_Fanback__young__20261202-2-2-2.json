@@ -1,0 +1,100 @@
+{
+  "subject": "RSW_Fanback__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "f746c82646feb3028fb261892e99d81aa522e1b8478560b47a9bc4744c265b6e",
+    "east.png": "20ce78d12cbc01e013c641821bd0f978d3d8779f110ccc951d564d8503586118",
+    "north.png": "c398d5ef4ee1e14db94064c9e050aac10bd20de63a7bc9c25d77b0a4a32abf2e",
+    "scale.png": "7c2e9eb481da5cc83202099a4b81618d6834baaf92e48e377e84115b8f4d5c9b",
+    "siblings.png": "efab82e4548317ecb9a63981035f2dd5b016f7a7021f56418ac7ba3acd716e9d",
+    "canon_pictures.png": "2313f18ac9ec3bb776db962c62d33a941698abd13efc89d7c942a53e10fe188b",
+    "facings.png": "b6cc0242f96568360898ab2c9f292eff5a32fb1e279679eb8f715dc54a52826a"
+  },
+  "source_sha256": {
+    "south": "f746c82646feb3028fb261892e99d81aa522e1b8478560b47a9bc4744c265b6e",
+    "east": "b5d8b317f3e58f8417037b04b3728dd4b62cc4b920d91eafb5a4937e67d15384",
+    "north": "32abe81fa01a5feccd0bce274c4d13a3df1f0dd9ca617c43f542257e9d578c3b",
+    "scale": "10c3f7c16b21f009b03a029cfe289dbd184ea617727f465e6adfa76815087f74",
+    "siblings_south": "25256ddff0c1104faf73c91ef8914dd6bd245cad0acf7f5bc3b39df8e338e522",
+    "siblings_east": "4d89f3a3a3f49813dd96b0b160f91c7aace95d0aef72791e08db80d789e7d4af",
+    "siblings_north": "e2fb11bcff1503b66ffcc0048b033a5536c204fe70271f8a4775590a214e3dac",
+    "canon_pictures_wookieepedia_egg": "c0da76dcb4f16c98ad879a1ad00eaea210cf04cdb6c7c773ca56a272b6676f28",
+    "canon_pictures_wookieepedia_infobox": "d97c6d9321a874ec9ec875a1246e1fadf2e794851e30cd8bbde664f45c70fda3"
+  },
+  "independent_judge": {
+    "subject": "RSW_Fanback__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "The front shows a low toothy jaw, splayed forefeet and the sail above the head.",
+      "east": "Right profile shows the thick tail, short legs, lower fangs and one tall rounded sail, satisfying the dorsal spine departure.",
+      "north": "Rear shows the tapered tail and matching sail from behind, with no face visible.",
+      "sibling_canon": "The squat predator shape matches the adult and canon silhouette. Olive hide, brown mottling and the dark sail rim follow the written palette ruling.",
+      "play_zoom": "The 1.5 × 1.5 juvenile is well below human height, and the dark-rimmed sail and low body stay distinct at 32 px/cell."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

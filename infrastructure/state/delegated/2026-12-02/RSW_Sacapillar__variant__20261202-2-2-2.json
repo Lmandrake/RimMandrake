@@ -1,0 +1,97 @@
+{
+  "subject": "RSW_Sacapillar__variant",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "815e9798d065f2556be609340b6774df1ec3bf7118eddf69c54e008e62ddbfc5",
+    "east.png": "37ad69ec8246b48d08b7257327f8d9529ee168ebaa5429e48db5440048e5b44f",
+    "north.png": "2f6231512c38e0353eb5dd844cc49d5f791a3d3464e901955489ffe5792c2ae2",
+    "scale.png": "9c6b0c9d01a6eb62effbc3040974e7ef6f9f3a086cae9d6d99826a0d1013e621",
+    "siblings.png": "1085ec864a90e15f59d51ef682a0df9ead41c8a4310fbbb7164cc05ec59a5a12",
+    "facings.png": "655918ecc022309e5c33ea667ff6ade06e13e43d1f527cb33bfed0f73719a775"
+  },
+  "source_sha256": {
+    "south": "6d9242c0d6cb487f8cf8de895b968ca89104b494b0d5f74297fab98d3617fb39",
+    "east": "5a3f6f937c332f88e0a61f91b8399d5edf1a5a558dd5cb447d55e38e8be2565e",
+    "north": "535bce1b3cf48f58305d8ebe4b8599a23797674d6fcdaee9229164e5d5f3ea08",
+    "scale": "cba76b56bc78251317394730c6fc2969c27632b58441144a6b653400a14c9e2c",
+    "siblings_south": "d25b14fdabcb7a47974099758016759fa600ac33918faf583a5a334d40c1ff97",
+    "siblings_east": "b836282de6f845aecac2d128728de27173774974569cd2e743f3c2b6a689523b",
+    "siblings_north": "818de67366b1ffc221b1bc407839f3d87bce50048969d0a9543e2038c4e3e2e5"
+  },
+  "independent_judge": {
+    "subject": "RSW_Sacapillar__variant",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A low antennaed head faces forward under the swollen red sac, with only stubby leg tips below it.",
+      "east": "The gas-swollen thorax dominates the profile and rides above several small points of leg contact.",
+      "north": "The closed segmented tail faces the viewer beneath the same mottled sac.",
+      "sibling_canon": "No library entry. The adult's inflated sac, low head and light stance carry through in rust-red paint.",
+      "play_zoom": "The large russet dome and low segmented base separate clearly from the ground at 32 px/cell."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

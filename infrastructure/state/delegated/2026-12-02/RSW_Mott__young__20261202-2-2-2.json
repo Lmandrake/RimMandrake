@@ -1,0 +1,101 @@
+{
+  "subject": "RSW_Mott__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "ee1f87ccd059298cbcf669f50aebcdd7824f896565fa68fb9e37e5b4a2766b90",
+    "east.png": "64dfc7fb0422631546f8acae2c5087650e6e535a2e8644895bafd0c57802e48e",
+    "north.png": "7c34105da10a9b1772d6673df011553b94fa1825f8810fea409c96849c74059a",
+    "scale.png": "1c2655baea59ee23758d57e3ff9c159976eb271800f7f8bf1018f421bf9d0810",
+    "siblings.png": "eeafc708b95bcd8c5ecdf2a3170d84707a842bf53a50d3d104a558456c8275b8",
+    "canon_pictures.png": "72f001b538f0921d5b4a17134f4af5a3446df858522653d2abed796de1a8c65d",
+    "facings.png": "ff64cb1bf4344d128851da241edf69711573c122ca77492243bbc9df891402a0"
+  },
+  "source_sha256": {
+    "south": "ee1f87ccd059298cbcf669f50aebcdd7824f896565fa68fb9e37e5b4a2766b90",
+    "east": "31469cb8a3ecbec2c86608d198423fb4efc2c7e3a8f9428151cb203a1d194cf5",
+    "north": "7c34105da10a9b1772d6673df011553b94fa1825f8810fea409c96849c74059a",
+    "scale": "645fe6b873c09801ec8dd43c99e924b1e1ace72609d141515d63fb2c73328d45",
+    "siblings_south": "ab4d411f8091e0405a4b26a20813ad37e74a7fac0320694236566219eaadb532",
+    "siblings_east": "83aebfc2d39de2d015073c1487c9aa113d2676aa3743a64ee1a358ca78259b1f",
+    "siblings_north": "68fed1b7c644369c3f5c10904419ec063795dc4102768b806f32c6bc446fccf2",
+    "canon_pictures_wookieepedia_canon_1": "e1949766180cda5ac23b216b993e38ca105d11819575d9f49aebdea4ce1de4c4",
+    "canon_pictures_wookieepedia_canon_2": "49f9d91227c00783807297543b8cefb36acaffb6cbcae9b0917b721b53f597c6",
+    "canon_pictures_wookieepedia_legends_1": "ecdaba2033ba42ef334495b9baf0f85bd3ea852bdc4f55e3d9826e8495289c46",
+    "canon_pictures_wookieepedia_legends_2": "8ec7de62519a2f49eeb9086f8883d02d435ff246d7904e54cc3696bc205226df"
+  },
+  "independent_judge": {
+    "subject": "RSW_Mott__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "The broad juvenile muzzle faces forward with a budding horn and broad toes.",
+      "east": "The brown-tan profile shows a low barrel body, stub tail, short legs and a drooping muzzle.",
+      "north": "The rump, short tail and hind feet read as the rear.",
+      "sibling_canon": "The youngster retains the adult's barrel build and blunt snout horn, with the uniform brown-tan coat specified for its age.",
+      "play_zoom": "At 32 px/cell the compact body and muzzle remain readable, with the shoulder well below the human's."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

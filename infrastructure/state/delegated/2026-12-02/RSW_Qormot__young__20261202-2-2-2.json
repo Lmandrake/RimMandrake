@@ -1,0 +1,99 @@
+{
+  "subject": "RSW_Qormot__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "227648eebff265d2b83e8ba1a5e4b11fd0769a71b9e49a115a40c17bc3e2d2cd",
+    "east.png": "9b41afa854b0c82551d6c0e94f5fdc2b1909d79a7947d370b632eebf835f6e21",
+    "north.png": "9ced0a72e359eeb426025c06828d5038eae659b95cd8eb9668630e72ecf45524",
+    "scale.png": "f4ed536320405631407161e663e1397840faec50432b4290ceb538705e2fb650",
+    "siblings.png": "88e82aba4cdd7eddec25cc11ceccfb9abd7346078b73a9cefa6e9f8f25394c70",
+    "canon_pictures.png": "b094d6499d4dc03b43afdee5037eeb26c7a0d38b70c347da827cc68508304c1e",
+    "facings.png": "dd2aed2503c93835910bae6309b974780b1dab500401379fa5aae751a4995ebf"
+  },
+  "source_sha256": {
+    "south": "227648eebff265d2b83e8ba1a5e4b11fd0769a71b9e49a115a40c17bc3e2d2cd",
+    "east": "7cd887c9243a82482f47252f1fc3be49ddb746518237ec4cd8349c24fd86d46f",
+    "north": "9ced0a72e359eeb426025c06828d5038eae659b95cd8eb9668630e72ecf45524",
+    "scale": "fd9aee0061c76786beeb16a3c25028bb1dcc7e87953a6c19520e896ac2230b13",
+    "siblings_south": "9a2ff586540f3f5dcd386e13aa7758c2122357b42f1ff902d1eaa53bd3ab6c07",
+    "siblings_east": "145cdcb69e596f0cb5f456dd87550f0588d85dc048630067f5148939b991341d",
+    "siblings_north": "1b81b5987e806c8c2ee799f77609ff6e2387ca3ef44066603360031ca7d8b839",
+    "canon_pictures_wookieepedia_canon_1": "04199cb626afd8be91c8fef517813618ac10c81d0fbcccce2d5e4d7b0b5d3686"
+  },
+  "independent_judge": {
+    "subject": "RSW_Qormot__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "A single central forehead eye faces the viewer above a pale throat, with quills framing the head and shoulders.",
+      "east": "The single eye and curved tapering snout sit ahead of a long spine and flank quill fan on a stocky four-legged body.",
+      "north": "The back of the head is closed, with rump quills and short hind legs visible.",
+      "sibling_canon": "The adult and canon cues carry through in the single eye, hooked muzzle, clawed feet and quill fan. The juvenile is down on all fours with its jaws closed.",
+      "play_zoom": "The smaller gray body, pale muzzle and spiked back remain distinct against the ground at 32 px/cell."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

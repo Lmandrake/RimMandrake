@@ -1,0 +1,100 @@
+{
+  "subject": "RSW_Zeer__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "3313bf55ce63bde13c898655c1f71291d4445d66ea1c808acc97c190556beba5",
+    "east.png": "11fad5f2bc9959a1d61a9daadeed178f5261a2fa0ca0d1028a30728c5df9a952",
+    "north.png": "225891c863104c047f829113948f6fd06acdf0e53ef792c0d6def9448cf8362f",
+    "scale.png": "ab12a0ec13a83a9058433c6d5fb9cd9683648165979cb3ff895c4e6e02499ca8",
+    "siblings.png": "c01c41fe0a5a0ee5e6ba779b4dd5771ca3839308b66e1cab32168fd604dd45cb",
+    "canon_pictures.png": "490f3d846c1dac0399c3bf17ad889337caae470bf3650519fe4d451923835440",
+    "facings.png": "a57e007a7b81b08f569e55f7b0914a86d1ecd876b5dc7503b6657ef2b3f8c7ed"
+  },
+  "source_sha256": {
+    "south": "52241d35099efe9714d455492c140892c51c4b6b63feca4ffe5f19df11e90a1f",
+    "east": "525c87b64c783ce11e6c9947cde05855d64cf17c9c7e4c13da7ccb20f9c6470a",
+    "north": "225891c863104c047f829113948f6fd06acdf0e53ef792c0d6def9448cf8362f",
+    "scale": "5f58cea0744c94580617600892f2591b238e762bc1a8b56ba4e3ff11484f5b89",
+    "siblings_south": "61c39c921e30e016711f771a5ccc23879e58e59679ede620c3da5746bcd8dff2",
+    "siblings_east": "93357dde17949bac2576c805c09c5990f7fb98a08434d9e14b8073565a3a0015",
+    "siblings_north": "cd220ccc8f4933bdab6cf78a6b642ed4c2cd10610fd34bc0bb3fa65827b34768",
+    "canon_pictures_wookieepedia_exhibition": "aca00a1d1a94d9aeba43ad71bb8e36a5ba73f7c4b9980df45f82e2f7c4e8b6ca",
+    "canon_pictures_wookieepedia_infobox": "40efcabce6d6c52fd60c1d5349b0b91aeea59ded589344efab7e05dcbaad6244"
+  },
+  "independent_judge": {
+    "subject": "RSW_Zeer__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Face and chest look straight toward the camera, with both pale horn buds visible.",
+      "east": "Right-facing profile shows the long neck, slim legs, tufted tail and backswept horn tips.",
+      "north": "Closed back of the head above the striped rump and hanging tail, with no face or eyes visible.",
+      "sibling_canon": "Matches the adult and canon in its tall, lean build and two pale backward hooks, with softer features and shorter horns for the young stage. Both departures are visible: tawny coat crossed by rust-brown bands across the neck, shoulders and upper legs, and paired curved horns.",
+      "play_zoom": "The juvenile stands well above the vanilla human at the 3×3 draw size. Its upright neck, striped torso and legs remain distinct against the ground at 32 px/cell."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "DEPARTURES": "ok",
+      "CANON": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}
