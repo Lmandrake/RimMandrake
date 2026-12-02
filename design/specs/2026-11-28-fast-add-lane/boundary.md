@@ -99,8 +99,8 @@ close; a note never closes it.
 - `LAUNCH_TIMEOUT_S` (`time_budget.LAUNCH_S`, class launch) guards one `cli.py file`, ledger note or
   `detached_helper.py launch`; `PUBLISH_TIMEOUT_S` (`time_budget.PUBLISH_S`, class publish) guards one `./publish`;
   `time_budget.CALL_S` (class call) guards the one `agent_storage.py` call. Each is a hang guard, never a speed bar.
-- The worker's spend cap is `opus_cap_usd` of `src/RimMandrake/rimflow/list_dispatch.json`, read there; its danger is
-  written there. The brief states no spend.
+- The worker's spend cap is `ticket_lane.opus_cap_usd` in the control store (`control_settings.setting("ticket_lane.opus_cap_usd")`);
+  its declaration and danger live in `src/RimMandrake/rimflow/control_settings.py`. The brief states no spend.
 
 ## Offline simulation: yes, and why
 
