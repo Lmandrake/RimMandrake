@@ -293,6 +293,7 @@ def t_scoped_door_lands_only_tweak_and_receipt():
         with patch.object(T.P, "door_checks", side_effect=AssertionError("ordinary door")), \
                 patch.object(T.P, "full_head_tree", side_effect=AssertionError("full tree")), \
                 patch.object(T.P, "pipeline_cfg", return_value={}), \
+                patch.object(T.P, "RM_ROOT", str(root / ".git")), \
                 patch.object(T.C, "txn", return_value=nullcontext()), \
                 patch.object(T, "control_read"):
             with patch.object(T, "scoped_checks", side_effect=T.Refused("planted XML failure")):
