@@ -292,9 +292,10 @@ if Suite is not None:
         raise _Unmeasured(why)
 
     @contextlib.contextmanager
-    def _comp(t, name, **kw):
+    def _comp(t, name, poison=False, **kw):
         """t.component() with the UNMEASURED fix-up (verdict stays UNMEASURED, detail names the reason, the
-        chain is not poisoned for an independent next component)."""
+        chain is not poisoned for an independent next component; poison=True for site-setup components keeps
+        upstream_failed set so later components do not run on a half-built or unseeded site)."""
         before = t.upstream_failed
         t._why = None
         with t.component(name, **kw) as tt:
@@ -302,7 +303,9 @@ if Suite is not None:
         why = getattr(t, "_why", None)
         if why and not before:
             t.components[-1].detail = "UNMEASURED: %s" % why
-            t.upstream_failed = False
+            t.upstream_failed = bool(poison)
+            if poison:
+                t.upstream_reason = "UNMEASURED: %s" % why
         t._why = None
         if t.session is not None:
             c = t.components[-1]
@@ -508,7 +511,7 @@ if Suite is not None:
     @suite.chain("mire")
     def mire(t):
         P = {}
-        with _comp(t, "site_ready_mire", beyond_toggle=True):
+        with _comp(t, "site_ready_mire", poison=True, beyond_toggle=True):
             if _live(t):
                 x, z = _site(t)
                 P["mud"] = _spawn(t, x - 6, z)
@@ -545,7 +548,7 @@ if Suite is not None:
         climb: a stuck pawn stays stuck alone, and RM_FreeMired by a second colonist removes the hediff
         (RM_JobDriver_FreeMired: Touch, 240-tick wait, RemoveHediff)."""
         P = {}
-        with _comp(t, "site_ready_escalation", beyond_toggle=True):
+        with _comp(t, "site_ready_escalation", poison=True, beyond_toggle=True):
             if _live(t):
                 x, z = _site(t)
                 P["stuck"] = _spawn(t, x - 6, z + 3)
@@ -591,7 +594,7 @@ if Suite is not None:
     @suite.chain("swallow", tick_cap=60000)
     def swallow(t):
         P = {}
-        with _comp(t, "site_ready_swallow", beyond_toggle=True):
+        with _comp(t, "site_ready_swallow", poison=True, beyond_toggle=True):
             if _live(t):
                 x, z = _site(t)
                 P["x"], P["z"] = x, z
@@ -666,7 +669,7 @@ if Suite is not None:
     @suite.chain("frenzy_dose")
     def frenzy_dose(t):
         base = {}
-        with _comp(t, "site_ready_dose", beyond_toggle=True):
+        with _comp(t, "site_ready_dose", poison=True, beyond_toggle=True):
             if _live(t):
                 base["x"], base["z"] = _site(t)
         with _comp(t, "dose_gives_frenzy", toggle="frenzyEnabled"):
@@ -771,11 +774,8 @@ if Suite is not None:
         with _comp(t, "vurrak_toggle_off_refused", toggle="vurrakAmbushEnabled"):
             if _live(t):
                 lay(*cells[2])
-                _put(t, "vurrakAmbushEnabled", False)
-                try:
+                with _arm(t, vurrakAmbushEnabled=False):
                     text = step(cells[2][0], cells[2][1], "Colonist")
-                finally:
-                    _put(t, "vurrakAmbushEnabled", True)
                 if not text.startswith("REFUSED"):
                     _fail("vurrakAmbushEnabled OFF but the contact check still ran: %s" % text)
 
