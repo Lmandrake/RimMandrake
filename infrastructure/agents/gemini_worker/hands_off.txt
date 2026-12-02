@@ -1,5 +1,7 @@
 # Files that a live job holds. The Gemini worker changes none of them (design/specs/2026-12-01-work-desktop-gemini-worker/plan.md).
 # One path glob on each line; a line that starts with # is a note. The Conductor keeps this file true.
+# A block binds every job EXCEPT the job that the block names. That job, and each blind judge or reader that it starts
+# to check its own work, may change the files of its block: a judge that finds a fault there fixes it, test first.
 # Gemini job report_cards (the tick's run handling), since 2:37 PM PST 2026-12-01
 src/RimMandrake/rimflow/maturation.py
 src/RimMandrake/rimflow/maturation_dispatch.py
@@ -7,6 +9,7 @@ src/RimMandrake/rimflow/maturation_autonomy.py
 src/RimMandrake/rimflow/maturation_hands.py
 src/RimMandrake/rimflow/control.py
 src/RimMandrake/rimflow/report_cards.py
+src/RimMandrake/rimflow/judge_beside.py
 design/specs/2026-12-01-stages-are-report-cards/*
 # Codex job router_roomy_machine on SteveDesktop (the Conductor's job runners, the router, the page and graph), since 5:12 PM PST 2026-12-01
 src/RimMandrake/rimflow/run_codex_job.py
@@ -21,7 +24,6 @@ src/RimMandrake/rimflow/role_launch.py
 # Codex job fresh_read_beside_run runs on ARCHMAGI since 6:49 PM PST 2026-12-01 (his card answer: resume now, CLAUDE.md
 # untouched). It holds these files and the role files under src/RimMandrake/rimflow/roles/; it does not change CLAUDE.md.
 src/RimMandrake/rimflow/fresh_reader.py
-src/RimMandrake/rimflow/judge_beside.py
 src/RimMandrake/rimflow/fixer_rule.py
 # The slender pipeline plan (design/specs/2026-12-01-slender-pipeline/plan.md, "The workstreams") started these at 5:57 PM PST 2026-12-01:
 # Codex job ingame_delta on SteveDesktop
