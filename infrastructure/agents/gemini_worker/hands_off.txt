@@ -34,8 +34,3 @@ design/specs/2026-11-29-one-control-store/*
 src/RimMandrake/rimflow/codex_lane.py
 src/RimMandrake/rimflow/selftest_codex_lane.py
 # End Work Router job RIMMANDRAKE_PRESERVE_UNREADABLE_LEDGER_WHEN_FILTERING_CLAIMS
-# Work Router job RIMMANDRAKE_SKIP_FLAGGED_FILES_IN_SYNCHRONOUS_FRESH_READS
-src/RimMandrake/rimflow/fresh_reader.py
-src/RimMandrake/rimflow/selftest_fresh_read_beside.py
-design/specs/2026-12-01-fresh-read-beside-run/boundary.md
-# End Work Router job RIMMANDRAKE_SKIP_FLAGGED_FILES_IN_SYNCHRONOUS_FRESH_READS
