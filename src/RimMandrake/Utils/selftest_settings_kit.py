@@ -15,21 +15,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 CSPROJ = os.path.join(REPO, "src", "RimMandrake", "_Shared", "SettingsKit", "SelfTest",
                       "RimMandrakeSettingsKit.SelfTest.csproj")
-DOTNET_CANDIDATES = ["/mnt/c/Users/Mandrake/.dotnet/dotnet.exe", "/mnt/c/Program Files/dotnet/dotnet.exe"]
 
 
 def main():
-    dotnet = next((c for c in DOTNET_CANDIDATES if os.path.isfile(c)), None)
-    if dotnet is None:
-        sys.exit("dotnet.exe not found at any of %r; UNMEASURED, not a pass or a fail" % DOTNET_CANDIDATES)
     sys.path.insert(0, HERE)
     import winbuild
-    rc, rec = winbuild.stage_build(CSPROJ, stage_name="SelfTest_settingskit")
-    if rc:
-        print("selftest build FAILED")
-        sys.exit(rc)
-    r = winbuild.run_interop_captured([dotnet, "run", "--project", winbuild.staged_win(rec, CSPROJ), "-c", "Release", "--no-build"],
-                       capture_output=True, text=True)
+    try:
+        dotnet = winbuild.dotnet_exe()
+    except SystemExit as exc:
+        sys.exit("%s; UNMEASURED, not a pass or a fail" % exc)
+    with winbuild.exclusive("SelfTest_settingskit"):
+        rc, rec = winbuild.stage_build(CSPROJ, stage_name="SelfTest_settingskit")
+        if rc:
+            print("selftest build FAILED")
+            sys.exit(rc)
+        os.makedirs(winbuild.BUILD_ROOT, exist_ok=True)
+        r = winbuild.run_interop_captured(
+            [dotnet, "run", "--project", winbuild.staged_win(rec, CSPROJ), "-c", "Release", "--no-build"],
+            capture_output=True, text=True, cwd=winbuild.BUILD_ROOT)
     print(r.stdout, end="")
     if r.stderr.strip():
         print(r.stderr, end="", file=sys.stderr)
