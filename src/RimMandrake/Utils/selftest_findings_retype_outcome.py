@@ -42,10 +42,37 @@ def fold(rules, done, keep=lambda e: True, keep_dec=lambda d: True):
         t = ff.fold(finds, spawns, states, done, dec, rules, ff.utcnow(), timeline)
     finally:
         model.read = read
-    d = tempfile.mkdtemp(prefix="retype_outcome_")
-    with open(os.path.join(d, ff.REPORT), "w", encoding="utf-8") as f:
-        f.write(ff.render_report(t))
-    return ff.no_outcome([e for e in EVENTS if keep(e)], out=d), t
+    with tempfile.TemporaryDirectory(prefix="retype_outcome_") as d:
+        with open(os.path.join(d, ff.REPORT), "w", encoding="utf-8") as f:
+            f.write(ff.render_report(t))
+        return ff.no_outcome([e for e in EVENTS if keep(e)], out=d), t
+
+
+def _active_dec_ts(decisions, cover_kinds):
+    """-> {sig: active decision ts} from decisions.jsonl alone, respecting undo and memory annotations."""
+    by_sig = {}
+    for k, d in enumerate(decisions):
+        by_sig.setdefault(d.get("sig"), []).append((d.get("ts") or "", k, d))
+    out = {}
+    kinds = set(cover_kinds)
+    for s, rows in by_sig.items():
+        cur, notes, after_note = None, [], False
+        for ts, _k, d in sorted(rows):
+            kind = d.get("as")
+            if kind == "undo":
+                if after_note and notes:
+                    notes.pop()
+                else:
+                    cur, notes = None, []
+                after_note = False
+            elif kind == "memory" and cur is not None and cur.get("as") in kinds:
+                notes.append(d)
+                after_note = True
+            else:
+                cur, notes, after_note = d, [], False
+        if cur is not None:
+            out[s] = cur.get("ts") or ""
+    return out
 
 
 EVENTS = []
@@ -76,9 +103,7 @@ def main(argv):
     retyped = {n for n in alarmed if last.get(n) not in rules["finding_types"]}
     _, t0 = fold(rules, done)
     sig = lambda n: (t0["raw"].get(n) or {}).get("sig")  # noqa: E731
-    dec_ts = {}
-    for d in ff.read_decisions(ff.decisions_path(rules)):
-        dec_ts[d.get("sig")] = max(dec_ts.get(d.get("sig"), ""), d.get("ts") or "")
+    dec_ts = _active_dec_ts(ff.read_decisions(ff.decisions_path(rules)), rules["cover_kinds"])
     at = lambda n: (t0["raw"].get(n) or {}).get("at") or ""  # noqa: E731
     # a finding AFTER its decision is the fold's relapse rule's call (RELAPSE_FLOW_FIX_DIED_TWICE): covered while the item it
     # was routed into stands proposed/ready/doing, news again once that item is built, validated or terminal
