@@ -9,12 +9,12 @@
   "bars_total": 18,
   "bars_met": "UNMEASURED",
   "judge_rounds": 3,
-  "tokens_spent": 0,
+  "tokens_spent": "UNMEASURED",
   "locked_from_commit": "291b57d69b74310ecf72cc59408518fa0a38ded4",
   "measured_from": {
     "bars_total": "coverage_judge.required_ids(record.json inventory + tree.json leaves)",
     "judge_rounds": "coverage_judge.rounds(stage.json)",
-    "tokens_spent": "stage.json budget.spent",
+    "tokens_spent": "Codex collaboration and continuous session do not expose weighted usage for each Designer act.",
     "bars_met": "not measured at the lock: the preflight and judges measure it"
   },
   "caveats": [

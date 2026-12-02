@@ -10,6 +10,7 @@
 - **Code:** no mod named Ignition exists. Measured 2026-11-29 with `ls src/RimMandrake src/RimStarWars src/RimUtinni | grep -i ignit`: no folder. Parts of it exist inside other mods; section 6 lists each part and its file.
 - **Last offered:** never
 - **His answer:** none yet
+- **Went to:** [Ignition, Design Version 0.1.0](../concepts/Ignition/version/VERSION.json)
 
 Written 2026-11-29, about 8:28 PM PST, offline, by a detached helper of the BENCH seat. This page is an early,
 divergent exploration with the owner. It is not a Designer pass. It opens no version, locks no bar, files no ticket
