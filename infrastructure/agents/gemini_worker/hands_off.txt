@@ -25,3 +25,19 @@ src/RimMandrake/rimflow/fixer_rule.py
 src/RimMandrake/rimflow/list_dispatch.py
 src/RimMandrake/rimflow/list_shape.py
 src/RimMandrake/rimflow/list_home.py
+# The slender pipeline plan (design/specs/2026-12-01-slender-pipeline/plan.md, "The workstreams") started these at 5:57 PM PST 2026-12-01:
+# Codex job ingame_delta on SteveDesktop
+src/RimMandrake/rimflow/rerun_relation.py
+src/RimMandrake/rimflow/judge_certificate.py
+# Codex job gates_slim on SteveDesktop
+src/RimMandrake/rimflow/filing_gate.py
+src/RimMandrake/rimflow/run_end_wake.py
+src/RimMandrake/rimflow/seat_restart.py
+src/RimMandrake/rimflow/deadman_check.py
+src/RimMandrake/rimflow/cli.py
+# Codex job door_form on SteveDesktop
+src/RimMandrake/Utils/publish.py
+src/RimMandrake/Utils/publish_tree_checks.json
+# Gemini job efficiency_readings on Archmagi
+src/RimMandrake/Utils/efficiency_readings.py
+# The owner's crystallize run from the Work Desktop holds CLAUDE.md, the lessons and the skills tonight.
