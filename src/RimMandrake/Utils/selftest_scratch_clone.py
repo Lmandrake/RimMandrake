@@ -715,6 +715,20 @@ def main() -> int:
         check("fresh" in rows and not rows["fresh"]["stranded"], "work edited a minute ago is held but not stranded yet")
         check("pushed" not in names and "built" not in names and "rewritten" not in names, "pushed, built and rewritten stay silent")
         check((sc.state_dir() / "scratch_stranded.json").exists(), "the reading is written where the alarm says")
+        # 2026-12-02, fifth pool ring of the day: a Gemini outside-reviewer clone had PUSHED its outside-review/* branch (the
+        # tracking ref says "update by push") but the mirror holds only main, so the pushed review commit read as unlanded.
+        # A tracking ref under origin/outside-review/ proves that push; a bare local branch, and a tracking ref of any other
+        # branch (origin/main at an unpushed tip is the planted case above), still prove nothing.
+        _env = {**os.environ, "GIT_AUTHOR_DATE": "1700006100 +0000", "GIT_COMMITTER_DATE": "1700006100 +0000"}
+        sh("git", "-C", str(scr / "pushed"), "checkout", "-q", "-b", "outside-review/y")
+        subprocess.run(["git", "-C", str(scr / "pushed"), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty",
+                        "-m", "review line"], check=True, env=_env)
+        sh("git", "-C", str(scr / "pushed"), "checkout", "-q", "main")
+        check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "pushed")[0],
+              f"an outside-review branch nobody pushed is held: {sc.clone_unlanded(scr / 'pushed')}")
+        sh("git", "-C", str(scr / "pushed"), "update-ref", "refs/remotes/origin/outside-review/y", "outside-review/y")
+        check(sc.clone_unlanded(scr / "pushed")[0] == [],
+              f"an outside-review branch whose push the tracking ref records is landed: {sc.clone_unlanded(scr / 'pushed')}")
         # seats incident 2026-11-25: a clone of ANOTHER repo (the Codex lane's MandrakeWorkflows-dev clone) read "1787 commits on
         # no remote" because only the RimMandrake mirror was asked. Its own pushed commits are landed; its unpushed one is held.
         fbare, fseed = BASE / "foreign.git", BASE / "foreign_seed"

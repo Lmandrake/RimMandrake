@@ -1022,6 +1022,9 @@ def clone_unlanded(c: Path) -> tuple[list[str], float]:
     foreign = is_foreign_repo(c, tips[0])
     if foreign:     # the mirror cannot prove a push of another repo: its own remote refs do
         tips = tips + sr.git(c, "for-each-ref", "--format=%(objectname)", "refs/remotes/").stdout.split()
+    # An outside reviewer pushes its outside-review/* branch to GitHub; the mirror holds only main, so only the clone's own
+    # tracking ref ("update by push") proves that push. No other tracking ref is trusted: a --shared clone's origin/main is stale.
+    tips = tips + sr.git(c, "for-each-ref", "--format=%(objectname)", "refs/remotes/origin/outside-review/").stdout.split()
     # refs/heads/backup/*: a kept copy of a line that moved on (a Codex job clone's pre-repair line), not the work line.
     r = sr.git(c, "rev-list", "--ignore-missing", "--exclude=refs/remotes/*", "--exclude=refs/tags/*", "--exclude=refs/heads/backup/*", "--all", "--stdin",
                stdin="".join(f"^{t}\n" for t in tips))
