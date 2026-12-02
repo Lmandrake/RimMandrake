@@ -246,6 +246,44 @@ def _write_result(rows):
     return p
 
 
+def t_declare_minor_step4():
+    keep = (status.LOG_PATH, status.LOCK_PATH)
+    with tempfile.TemporaryDirectory() as tmp:
+        status.LOG_PATH = os.path.join(tmp, "modcheck_status.json")
+        status.LOCK_PATH = status.LOG_PATH + ".lock"
+        try:
+            mod_dir = os.path.join(tmp, "Step4Mod")
+            os.makedirs(os.path.join(mod_dir, "northstar"))
+            with open(os.path.join(mod_dir, "northstar", "extension_proof.py"), "w", encoding="utf-8") as f:
+                f.write("# step 4\n")
+            with open(os.path.join(mod_dir, "a.xml"), "w", encoding="utf-8") as f:
+                f.write("<Defs>v1</Defs>\n")
+            h1 = status.mod_hash(mod_dir)
+            status.save({"Step4Mod": {"hash": h1, "run_id": "r1", "status": "GREEN", "ts": 0, "minor": None,
+                                      "owner_review": None, "refused": None,
+                                      "step4": {"status": "PASS", "mod_hash": h1}}})
+            ok(status.check("Step4Mod", mod_dir) == "GREEN", "declare_minor step4 setup: GREEN before edit")
+            with open(os.path.join(mod_dir, "a.xml"), "w", encoding="utf-8") as f:
+                f.write("<Defs>v2</Defs>\n")
+            h2 = status.mod_hash(mod_dir)
+            ok(status.check("Step4Mod", mod_dir) == "STALE", "declare_minor step4 setup: STALE after trivial edit")
+            entry = status.declare_minor("Step4Mod", mod_dir, "typo fix")
+            chk = status.check("Step4Mod", mod_dir)
+            ok(chk == "GREEN" and entry["step4"]["mod_hash"] == h2,
+               "declare_minor re-greens a step-4 mod (updates step4.mod_hash too): got %r" % chk)
+            # control: a step-4 mod with GREEN core but no passing step 4 is UNMEASURED, not GREEN -> refuse
+            status.save({"Step4Mod": {"hash": h1, "run_id": "r2", "status": "GREEN", "ts": 0, "minor": None,
+                                      "owner_review": None, "refused": None}})
+            refused = False
+            try:
+                status.declare_minor("Step4Mod", mod_dir, "typo fix")
+            except RuntimeError:
+                refused = True
+            ok(refused, "declare_minor refuses a step-4 mod with no prior passing step 4")
+        finally:
+            status.LOG_PATH, status.LOCK_PATH = keep
+
+
 if __name__ == "__main__":
     t_judge()
     t_unknown_status_is_named()
@@ -253,5 +291,6 @@ if __name__ == "__main__":
     t_end_to_end_temp_registry()
     t_judge_step4()
     t_step4_end_to_end_temp_registry()
+    t_declare_minor_step4()
     print("%d FAIL" % len(FAILS))
     sys.exit(1 if FAILS else 0)
