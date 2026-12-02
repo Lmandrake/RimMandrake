@@ -11,7 +11,7 @@ because HugeThings has no version folder and the page counted its tickets as wor
     When the answer is based on paths, "names" lists the mod folders those paths name.
 
 The rule, in order:
-  1. a home that cannot be read (not a {home: "<kind>:<name>"} record)  -> could not look: the ticket is not launched;
+  1. unreadable prose or a home that cannot be read (not a {home: "<kind>:<name>"} record)  -> could not look: the ticket is not launched;
   2. a home mod:<folder>                                              -> the work of that mod;
   3. any other home (pipeline:, game:, machine:)                      -> not mod work (the home is the decision);
   4. no home, or unplaced: the repo paths in its title, check and prose. Each one inside one mod's folder
@@ -85,6 +85,10 @@ def of(item, modset, prose=""):
         if not isinstance(h, str) or (h != "unplaced" and (not kind or not name)):
             return {"mod": None, "why": "could not look: its home %r cannot be read" % (home,),
                     "unreadable": "its home %r is not a {home: <kind>:<name>} record" % (home,)}
+    if prose is None:
+        return {"mod": None, "why": "could not look: its prose could not be read",
+                "unreadable": "its prose could not be read"}
+    if home is not None:
         from list_home import is_art_work
 
         if is_art_work(home):
@@ -93,9 +97,6 @@ def of(item, modset, prose=""):
             return {"mod": name, "why": "its home is mod:%s" % name, "unreadable": None}
         if h != "unplaced":
             return {"mod": None, "why": "its home is %s" % h, "unreadable": None}
-    if prose is None:
-        return {"mod": None, "why": "could not look: its prose could not be read",
-                "unreadable": "its prose could not be read"}
     text = " ".join(str(x or "") for x in (_g(item, "title"), _g(item, "effect"), prose))
     inside, outside = set(), []
     for m in PATH_RX.findall(text):

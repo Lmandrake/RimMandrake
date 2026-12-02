@@ -1348,6 +1348,13 @@ def t_a_mod_ticket_is_not_the_list_pipelines():
     chk(lambda: all(of({"home": h, "title": "t"}, mods)["unreadable"] for h in ("mod:HugeThings", {"home": None}, {})),
         "a home that is not a {home: <kind>:<name>} record: could not look")
     chk(lambda: of({"title": "t"}, mods, None)["unreadable"], "prose that could not be read: could not look")
+    pipeline = {"id": "PIPELINE_PROSE", "home": {"home": "pipeline:list-dispatch"}, "title": "repair the lane"}
+    with patch("builtins.open", side_effect=PermissionError("read denied")):
+        mw_pipeline_blind = MW.reading(pipeline, mods, HERE)
+    chk(lambda: mw_pipeline_blind["mod"] is None
+        and "PermissionError" in (mw_pipeline_blind["unreadable"] or "")
+        and "PIPELINE_PROSE.md" in mw_pipeline_blind["unreadable"],
+        "an explicit pipeline home with unreadable prose keeps the read failure")
     # the tick: no check, no launch; the row names the mod's run
     mw_mod, mw_ex = of({"home": home}, mods), ex
     mw_blind = of({"home": "x"}, mods)
