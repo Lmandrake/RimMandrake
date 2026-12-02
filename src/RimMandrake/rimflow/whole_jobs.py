@@ -541,8 +541,24 @@ def local_runs(host, roots=None, units=None, since=None):
                 rows.append(dict(row, host=host))
                 seen.add(row["unit"])
     for name, unit in units.items():
-        if UNIT.fullmatch(name) and unit["active"] and unit["at"] and name not in seen:
-            errors.append(f"{name}: no readable job folder")
+        match = UNIT.fullmatch(name)
+        if not (match and unit["active"] and unit["at"] and name not in seen):
+            continue
+        # During pickup, only the launcher folder exists. Its item.txt is a display label.
+        path = unit.get("path")
+        if path and not unit.get("ended") and re.fullmatch(r"[a-f0-9]{32}", match[2]):
+            try:
+                packet = json.loads((Path(path) / "job.json").read_text(encoding="utf-8"))
+                iid = packet["item"]
+                if not (packet.get("direct") and unit_of(packet) == name and isinstance(iid, str) and iid):
+                    raise ValueError("launcher packet does not identify this routed job")
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                errors.append(f"{name}: {exc}")
+            else:
+                rows.append(dict(item=iid, provider=match[1].capitalize(), unit=name, at=unit["at"],
+                                 ended=None, status="running", host=host))
+            continue
+        errors.append(f"{name}: no readable job folder")
     return dict(records=rows, errors=errors)
 
 

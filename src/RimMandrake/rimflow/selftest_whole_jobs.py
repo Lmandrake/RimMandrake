@@ -190,6 +190,10 @@ def t_routed_unit_and_fleet_folder_have_the_ticket_title():
                        f"ExecMainExitTimestamp=\nDescription={label}\nExecStart={{ argv[]={command} ; }}\n")
             with patch.object(WJ.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, systemd, "")):
                 assert WJ.unit_reading()[unit] == dict(active=True, at=NOW, ended=None, path=str(job))
+                reading = WJ.local_runs(WR.ARCH, roots=(Path(directory, "runner-jobs"),))
+                assert reading["records"] == [dict(item=ITEM, provider=provider.capitalize(), unit=unit,
+                                                   at=NOW, ended=None, status="running", host=WR.ARCH)], reading
+                assert not reading["errors"], reading
 
 
 def t_whole_jobs_appear_in_work_in_hand():
