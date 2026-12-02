@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_efficiency_readings.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/efficiency_readings.py",
+    "src/RimMandrake/Utils/selftest_efficiency_readings.py"
+  ],
+  "_why": "covers the seven slender-pipeline efficiency readings and could-not-look boundary"
+}
