@@ -460,6 +460,18 @@ def t_the_template_holds_no_spend_figure():
     check(res and not rx.search(text), "the brief states no spend")
 
 
+def check_limits_match_store():
+    """The boundary page's LIMITS section names the live control store setting ticket_lane.opus_cap_usd (not the
+    migrated list_dispatch.json key), matching fast_add.opus_cap()."""
+    import control_settings as S
+    page = open(os.path.join(REPO, "design", "specs", "2026-11-28-fast-add-lane", "boundary.md"), encoding="utf-8").read()
+    limits = page.split("## LIMITS", 1)[1].split("## ", 1)[0]
+    check("ticket_lane.opus_cap_usd" in limits and "list_dispatch.json" not in limits,
+          "boundary.md LIMITS names ticket_lane.opus_cap_usd in the control store, not list_dispatch.json")
+    check(FA.opus_cap() == S.setting("ticket_lane.opus_cap_usd"),
+          "fast_add.opus_cap() reads control_settings.setting('ticket_lane.opus_cap_usd')")
+
+
 def main():
     if FA is None:
         print("FAIL %d" % len(FAILS))
@@ -482,6 +494,7 @@ def main():
     t_the_page_shows_each_open_fast_add_in_one_line()
     t_the_brief_holds_every_rule_section_of_the_pilot()
     t_the_template_holds_no_spend_figure()
+    check_limits_match_store()
     shutil.rmtree(TMP, ignore_errors=True)
     print("FAIL %d" % len(FAILS) if FAILS else "PASS")
     return 1 if FAILS else 0
