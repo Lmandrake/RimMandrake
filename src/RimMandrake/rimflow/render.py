@@ -692,7 +692,8 @@ def _tree(root):
             if ".tmp." in f or f.endswith(".tmp"):
                 continue
             p = os.path.join(dirpath, f)
-            out[os.path.relpath(p, root)] = open(p, "rb").read()
+            with open(p, "rb") as fh:
+                out[os.path.relpath(p, root)] = fh.read()
     return out
 
 
