@@ -215,6 +215,59 @@ def gate_checks():
         ns.since = "abc"
         M.policy = lambda path=None: {"stable_days": 3.0, "need_clean": True, "bar": 0.85, "evolving": "none"}
         check(M.cmd_launch(ns) == 2, "cmd_launch: evolving_scope none refuses a scoped run")
+
+        # cmd_nightly forwards shard_timeout_h to cmd_launch and writes worker jobs without crashing
+        with tempfile.TemporaryDirectory() as td:
+            M.BASE = td
+            M.BASE_CLONE = os.path.join(td, "clone")
+            mod_rel = M.TARGETS["dispatcher"][0]
+            mod_abs = os.path.join(M.BASE_CLONE, mod_rel)
+            os.makedirs(os.path.dirname(mod_abs), exist_ok=True)
+            open(mod_abs, "w").write("X = 1\nY = 2\n")
+            M.active_units = lambda: []
+            M.gate_full = lambda names, repo: {}
+            M.due_targets = lambda shas, changed: ["dispatcher"]
+            M.mutant_lines = lambda path: {1: 2, 2: 2}
+            M.prepare_clone = lambda dst, sha, target="": os.makedirs(dst, exist_ok=True)
+            calls.clear()
+            n_ns = argparse.Namespace(workers=1, max_shards=1, unit_quota="50%", slice_quota="100%",
+                                      gate_phases="", shard_timeout_h=2.0, baseline_s='{"dispatcher": 1.0}')
+            try:
+                rc = M.cmd_nightly(n_ns)
+                err = None
+            except Exception as e:  # noqa: BLE001
+                rc, err = -1, repr(e)
+            sroot = os.path.join(td, "shards")
+            runs = os.listdir(sroot) if os.path.isdir(sroot) else []
+            jobs = json.load(open(os.path.join(sroot, runs[0], "worker-0.json"))) if runs and os.path.exists(
+                os.path.join(sroot, runs[0], "worker-0.json")) else []
+            check(rc == 0 and err is None and jobs and jobs[0].get("shard_timeout_s") == 7200.0
+                  and any(c[:1] == ["systemd-run"] for c in calls),
+                  "cmd_nightly: forwards shard_timeout_h to cmd_launch and launches workers (rc=%s err=%s)" % (rc, err))
+
+        # cmd_collect treats SOURCE_DIRTY as a terminal shard state: marks run collected and updates only clean targets
+        with tempfile.TemporaryDirectory() as td:
+            M.BASE = td
+            os.environ["MUTATION_RESULTS"] = os.path.join(td, "results")
+            rdir = os.path.join(td, "shards", "20261202T000000")
+            os.makedirs(os.path.join(rdir, "known_results-0"))
+            os.makedirs(os.path.join(rdir, "dispatcher-0"))
+            json.dump({"run": "20261202T000000", "sha": "abcdef1234567890", "scope": "full"},
+                      open(os.path.join(rdir, "run.json"), "w"))
+            json.dump({"target": "known_results", "shard": 0, "state": "done", "started": 1.0, "ended": 2.0},
+                      open(os.path.join(rdir, "known_results-0", "shard_state.json"), "w"))
+            json.dump([{"id": 1, "status": "killed", "line": 1, "func": "f", "source": "x"}],
+                      open(os.path.join(rdir, "known_results-0", "mutants.json"), "w"))
+            json.dump({"target": "dispatcher", "shard": 0, "state": "SOURCE_DIRTY", "started": 1.0, "ended": 2.0},
+                      open(os.path.join(rdir, "dispatcher-0", "shard_state.json"), "w"))
+            M.cmd_collect(argparse.Namespace(run="20261202T000000", copy_to=None))
+            collected = os.path.exists(os.path.join(rdir, "collected"))
+            last = M.read_last() or {}
+            tgs = last.get("targets", {})
+            os.environ.pop("MUTATION_RESULTS", None)
+            check(collected and "known_results" in tgs and "dispatcher" not in tgs,
+                  "cmd_collect: SOURCE_DIRTY is terminal (writes collected, updates clean targets only; collected=%s tgs=%s)"
+                  % (collected, sorted(tgs)))
     finally:
         M.sh, M.gate_full, M.mutant_lines = real
         import importlib
