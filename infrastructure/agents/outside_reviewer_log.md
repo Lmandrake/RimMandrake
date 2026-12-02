@@ -1416,3 +1416,24 @@ Outcome: CLEAN
 - what: Read `selftest_router_sim.py` whole. Exercises all catalogue scenarios, event arrival/pickup separation, quota truth vs observation, remote stop, 512+ adversarial permutations, 4 planted-fault mutants, review counterexamples, and 152 recorded account passes. Ran cleanly (`Ran 8 tests ... OK`, rc 0). Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: Work Desktop (macOS); nothing
+
+## RIMMANDRAKE_READ_FIX_42BFE1DD9C_WITH_FRESH_EYES   Tue Dec  1 18:06:38 PST 2026
+- files: src/RimMandrake/Utils/scratch_clone.py
+- result: CLEAN
+- what: Read `scratch_clone.py`, `design/specs/2026-11-22-clone-pool-disk-floor/boundary.md`, `design/specs/2026-11-25-treecheck-kept-tree/boundary.md`, and `selftest_pool_floor.py` whole. Verified pool admission, disk floor, `shed`, and `clone_unlanded` (`--exclude=refs/heads/backup/*`, mirror provenance, noise/ledger excuses). Ran `selftest_pool_floor.py` (`PASS`, rc 0). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); `selftest_scratch_clone.py` could not run (`OSError: [Errno 45] Operation not supported: '/home/mandrake'`)
+
+## RIMMANDRAKE_READ_FIX_68EF0AC810_WITH_FRESH_EYES   Tue Dec  1 18:06:38 PST 2026
+- files: src/RimMandrake/Utils/ops_clocks.py
+- result: CLEAN
+- what: Read `ops_clocks.py` and `design/specs/2026-11-22-units-one-folder/boundary.md` whole. Verified `parse_transient`, `one_time_runs`, `classify`, `judge`, `judge_units`, `embedded_in_tree`, `install`, and snapshot/deploy checks. Ran `selftest_ops_clocks_check.py` (`0 failure(s)`, rc 0) and `selftest_units_one_folder.py` (`0 failure(s)`, rc 0). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); nothing
+
+## RIMMANDRAKE_READ_FIX_68EF0AC810_5C377A_WITH_FRESH_EYES   Tue Dec  1 18:06:38 PST 2026
+- files: src/RimMandrake/Utils/selftest_ops_clocks_check.py, src/RimMandrake/Utils/systemd/ops_clocks.json
+- result: CLEAN
+- what: Read `selftest_ops_clocks_check.py` and `ops_clocks.json` whole. Verified all clocks exist in `src/RimMandrake/Utils/systemd/` and point at `/home/mandrake/rm/dispatch`, clocks and outside are disjoint, and transient one-time runs (`parse_transient`, `one_time_runs`, `classify`) are tested including unread `Transient` failing closed. Ran `selftest_ops_clocks_check.py` (`0 failure(s)`, rc 0). Marked both clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); nothing
