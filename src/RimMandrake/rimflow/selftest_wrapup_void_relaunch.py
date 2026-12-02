@@ -17,9 +17,11 @@ aged past DEBT_AGE_S and stood until a hand `resolve`, though the game process h
   V7  new scene and setting debts carry the game's letter, including when filed in an open record
   V8  only that game's previous log can void a registered or filed debt; an absent log leaves it standing
 """
+import atexit
 import glob
 import json
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -28,6 +30,7 @@ from unittest.mock import Mock, patch
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 TMP = tempfile.mkdtemp(prefix="selftest_wrapup_void_")
+atexit.register(shutil.rmtree, TMP, True)
 os.environ["RM_WRAPUP_DIR"] = os.path.join(TMP, "state")
 os.environ["RM_WRAPUP_PREV_LOG"] = ""
 os.environ["RM_HOST"] = "archmagi"
@@ -111,28 +114,30 @@ reset()
 
 # V4 -----------------------------------------------------------------------------------------------------------------
 os.environ["RM_ROLE_UNIT"] = "v4"
-tk = wrapup.owe("setting", "debug_settings:x=False (was True)", "set x", extra={"key": "debug_settings:x", "orig": "True"})
-tu = wrapup.owe("setting", "SettingsTransaction forced debug x=False", "set it back")
-ctx = {"kind": "unit", "key": "v4", "seat": "BENCH", "owner": "unit:v4", "holder": "RELENTLESS", "clones": [],
-       "since": None, "carried": False}
-rec = wrapup.run(Fake(None), ctx)
-debt_rows = [r for r in rec["rows"] if r["kind"] == "debt"]
-check(len(debt_rows) == 2 and all(r.get("at") for r in debt_rows), "V4 filed debt rows carry the debt's own time")
-check(os.path.exists(wrapup._p("debts", "filed", tk + ".json")), "V4 the keyed one waits in debts/filed/")
-t_rec = time.time()
-check(len([r for _, _, rs in wrapup.standing(Fake(t_rec - 3600), now=t_rec) for r in rs]) == 2,
-      "V4 relaunch before the debts: both rows stand")
-check([r for _, _, rs in wrapup.standing(Fake(t_rec + 600), now=t_rec) for r in rs] == [],
-      "V4 relaunch after the debts: no row stands")
-c, left = wrapup.sweep(Fake(t_rec + 600))
-check(not glob.glob(wrapup._p("open", "*.json")) and not glob.glob(wrapup._p("debts", "filed", "*.json")) and left == 0,
-      "V4 sweep resolves the open file and clears debts/filed/ (cleared=%d)" % c)
-# a pre-change record (rows without `at`) falls back to the record's own time
-legacy = dict(rec, rows=[dict(r, at=None) for r in debt_rows])
-wrapup._write_json(wrapup._p("open", "unit-legacy.json"), legacy)
-check([r for _, _, rs in wrapup.standing(Fake(t_rec + 600), now=t_rec) for r in rs] == [],
-      "V4 a legacy row without `at` is judged by its record's time")
-del os.environ["RM_ROLE_UNIT"]
+try:
+    tk = wrapup.owe("setting", "debug_settings:x=False (was True)", "set x", extra={"key": "debug_settings:x", "orig": "True"})
+    tu = wrapup.owe("setting", "SettingsTransaction forced debug x=False", "set it back")
+    ctx = {"kind": "unit", "key": "v4", "seat": "BENCH", "owner": "unit:v4", "holder": "RELENTLESS", "clones": [],
+           "since": None, "carried": False}
+    rec = wrapup.run(Fake(None), ctx)
+    debt_rows = [r for r in rec["rows"] if r["kind"] == "debt"]
+    check(len(debt_rows) == 2 and all(r.get("at") for r in debt_rows), "V4 filed debt rows carry the debt's own time")
+    check(os.path.exists(wrapup._p("debts", "filed", tk + ".json")), "V4 the keyed one waits in debts/filed/")
+    t_rec = time.time()
+    check(len([r for _, _, rs in wrapup.standing(Fake(t_rec - 3600), now=t_rec) for r in rs]) == 2,
+          "V4 relaunch before the debts: both rows stand")
+    check([r for _, _, rs in wrapup.standing(Fake(t_rec + 600), now=t_rec) for r in rs] == [],
+          "V4 relaunch after the debts: no row stands")
+    c, left = wrapup.sweep(Fake(t_rec + 600))
+    check(not glob.glob(wrapup._p("open", "*.json")) and not glob.glob(wrapup._p("debts", "filed", "*.json")) and left == 0,
+          "V4 sweep resolves the open file and clears debts/filed/ (cleared=%d)" % c)
+    # a pre-change record (rows without `at`) falls back to the record's own time
+    legacy = dict(rec, rows=[dict(r, at=None) for r in debt_rows])
+    wrapup._write_json(wrapup._p("open", "unit-legacy.json"), legacy)
+    check([r for _, _, rs in wrapup.standing(Fake(t_rec + 600), now=t_rec) for r in rs] == [],
+          "V4 a legacy row without `at` is judged by its record's time")
+finally:
+    os.environ.pop("RM_ROLE_UNIT", None)
 reset()
 
 # V6 -----------------------------------------------------------------------------------------------------------------
