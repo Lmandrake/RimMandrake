@@ -108,6 +108,12 @@ class CouldNotLook(Exception):
     """An input, capture, or build reading could not be made: COULD NOT LOOK, never PASS or REFUSE."""
 
 
+class LoopStop(Refused):
+    def __init__(self, cause, reason):
+        super().__init__(reason)
+        self.cause = cause
+
+
 def iso(t=None):
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() if t is None else t))
 
@@ -795,6 +801,9 @@ def validate_verdict(verdict, given):
         if verdict.get("refusals"):
             return ["PASS verdict must not carry refusals"]
         return []
+    passed = verdict.get("passed", [])
+    if not isinstance(passed, list) or any(not isinstance(row, (str, dict)) for row in passed):
+        return ["passed must be a list of clause names or objects with clause and evidence"]
     # REFUSE: must satisfy refusal_contract.check AND every refusal must carry its fault key
     errs = list(RC_MOD.check(verdict, given=given))
     refs = verdict.get("refusals")
@@ -804,6 +813,9 @@ def validate_verdict(verdict, given):
         for i, rec in enumerate(refs):
             for e in check_fault_key(rec):
                 errs.append("refusal %d: %s" % (i, e))
+            if isinstance(rec, dict) and isinstance(rec.get("key"), dict):
+                if rec["key"].get("line_item") != rec.get("clause"):
+                    errs.append("refusal %d: fault key must name its clause" % i)
     return errs
 
 
@@ -1076,14 +1088,6 @@ def run_look(
             spend_tokens = 0 if _is_blind(sp) else sp
             last_spend += spend_tokens
 
-            # Mark the judge's own session as having seen a packet / returned a verdict (never forked!)
-            judge_session = {
-                "session_id": res.get("session_id") or ("sess-" + look_id),
-                "given_packet": True,
-                "verdict_returned": True,
-                "forked_from": fork_sid,
-            }
-
             # Check 0: refused blindness check on the look -> our fault, counts spend on card, retake once then stop
             if res.get("blindness_refused"):
                 why_bl = "refused blindness check: %s" % str(res.get("blindness_refused"))
@@ -1139,9 +1143,30 @@ def run_look(
                     last_spend += sp2
                 verdict_obj = res2.get("verdict_obj")
                 errs = validate_verdict(verdict_obj, given)
+                tp = res2.get("transcript")
+                outside = check_look_transcript_in_room(
+                    tp, room, reading_list=(prep_rec or {}).get("reading_list") or (), repo_root=root,
+                    skip_message_ids=res2.get("prep_message_ids") or (),
+                ) if tp and os.path.isfile(tp) else []
+                why = res2.get("blindness_refused") or (("read outside room: " + ", ".join(outside)) if outside else "")
+                if is_live and (bridge.read_tick() != tick_end or bridge.scene_fingerprint() != live_ev["scene_fp_start"]):
+                    why = "live state moved during the form repair"
+                if why:
+                    stopped_rec = _our_fault_stop(look_id, why, spend_tokens + reask_spend)
+                    if stopped_rec is None:
+                        continue
+                    return stopped_rec
                 if errs:
                     _book(spend_tokens + reask_spend, look_id, True)
                     raise Refused("malformed judge verdict after re-ask: %s" % "; ".join(errs[:4]))
+                res = res2
+
+            judge_session = {
+                "session_id": res.get("session_id") or ("sess-" + look_id),
+                "given_packet": True,
+                "verdict_returned": True,
+                "forked_from": fork_sid,
+            }
 
             _book(spend_tokens + reask_spend, look_id, False)
             verdict_word = str(verdict_obj["verdict"]).upper()
@@ -1155,6 +1180,7 @@ def run_look(
                 "kind": kind,
                 "card": card_name,
                 "commit": commit,
+                "version": (test_table or {}).get("version"),
                 "scope": list(computed_scope),
                 "files": list(manifest["files"]),
                 "paths": list(req.get("paths") or ()),
@@ -1178,6 +1204,7 @@ def run_look(
             if is_live:
                 record.update({
                     "game": req.get("game") or "ArchBig",
+                    "scene": req.get("scene"),
                     "loaded_build": loaded_build,
                     "mod_list_hash": mod_list_hash,
                     "tick_start": live_ev["tick_start"],
@@ -1240,7 +1267,7 @@ def fixer_launch_spec(judge_session_id, room, fixer_clone, model="opus", base_en
         raise Refused("fixer clone %s cannot be inside the judge room %s" % (fixer_clone, room))
     argv = [
         "claude", "-p",
-        "--model", model,
+        "--model", RL.launch_model(model, base_env),
         "--resume", judge_session_id,
         "--add-dir", fixer_clone,
         "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
@@ -1327,7 +1354,8 @@ class FileHold(object):
     def held_by(self, path):
         norm = str(path).replace("\\", "/").lstrip("./")
         for li, rec in self.active():
-            if any(norm in ("", ".", file) or file.startswith(norm.rstrip("/") + "/") for file in rec["files"]):
+            if any(norm in ("", ".", file) or file.startswith(norm.rstrip("/") + "/")
+                   or norm.startswith(file.rstrip("/") + "/") for file in rec["files"]):
                 return li, rec["fixer"]
         return None, None
 
@@ -1465,6 +1493,7 @@ def run_judge_loop(
     work_markers=(),
     prior_bar_refusals=None,
     max_dead_forks=8,
+    model="opus",
 ):
     """Run the judge loop for a version's scope (no count of rounds ends it!).
     Stops on a line item ONLY at:
@@ -1532,6 +1561,10 @@ def run_judge_loop(
 
         if verdict != "REFUSE":
             raise Refused("unexpected verdict word in judge loop: %r" % verdict)
+        if res.get("starts_fix") is False:
+            for li in scope_now:
+                stopped[li] = "the judge brief is not calibrated"
+            break
 
         refusals = list(res.get("refusals") or ())
         # Check concrete case on each refusal; re-ask judge ONCE if any lacks a concrete case
@@ -1550,6 +1583,7 @@ def run_judge_loop(
                 continue
             if retry_v == "REFUSE":
                 refusals = list(res_retry.get("refusals") or ())
+                res = res_retry
             concrete = []
             vague_lis = set()
             for r in refusals:
@@ -1582,6 +1616,8 @@ def run_judge_loop(
         new_commit = commit
         for ref in refusals:
             li = (ref.get("key") or {}).get("line_item") or ref.get("clause")
+            if li in stopped:
+                continue
             fkey = fault_key_tuple(ref)
             # Standing count of 2026-11-12: 3rd refusal of one bar (counted across PASS) -> neutral fixer + alarm
             bar_refusals[li] = int(bar_refusals.get(li, 0)) + 1
@@ -1638,8 +1674,10 @@ def run_judge_loop(
             if mod_fixer_fn is None:
                 raise Refused("mod_fixer_fn required for sound refusal")
             jsid = (res.get("judge_session") or {}).get("session_id") or res.get("session_id") or ("sess-" + look_id)
-            fspec = fixer_launch_spec(jsid, room, fixer_clone or os.path.join(root, "_fixer_clone"))
-            holds.hold(li, jsid, item_files.get(li, ()))
+            clone = fixer_clone() if callable(fixer_clone) else fixer_clone
+            fspec = fixer_launch_spec(jsid, room, clone or os.path.join(root, "_fixer_clone"), model=model)
+            paths = item_files(li, new_commit) if callable(item_files) else item_files.get(li, ())
+            holds.hold(li, jsid, paths)
             try:
                 fix = mod_fixer_fn(refusal=ref, launch=fspec, judge_session_id=jsid, commit=new_commit)
                 verify_mod_fix(fix, room)
@@ -1709,8 +1747,9 @@ def run_judge_loop(
 
 JUDGE_INSTRUCTIONS = """You are the independent judge. Read only the listed room and use only the scope in the program's packet.
 Judge the work against the bar and its evidence. A Problem requires a concrete input and wrong observable result.
-Return only a JSON object with verdict PASS or REFUSE and a refusals array. For each refusal give clause,
-criterion_hash (SHA-256 of the exact criterion in the packet), evidence paths, observed, would_pass, criterion_verdict,
+Return only a JSON object with verdict PASS or REFUSE and a refusals array. On REFUSE, account for every listed
+file and bar in your refusals and passed entries. A passed entry has clause and evidence paths. For each refusal give
+clause, criterion_hash (from the packet), evidence paths, observed, would_pass, criterion_verdict,
 criterion_why, smallest_fix (what, attainable, cost), and key (line_item, target_id, fault_class).
 Class polish separately and keep it out of the refusals. Give no verdict when the evidence cannot be read.
 """
@@ -1811,10 +1850,10 @@ def _judge_process(argv, cwd, env, prompt, runner, *, limit=None):
 
     # The judged room stays outside the repo. Project settings, MCPs and memory may name earlier work.
     argv = [*argv, "--setting-sources", "", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
-    if "--session-id" not in argv:
+    if "--session-id" not in argv and ("--resume" not in argv or "--fork-session" in argv):
         argv += ["--session-id", str(uuid.uuid4())]
-    if "--fork-session" in argv and not DH.carry_session(argv[argv.index("--resume") + 1], cwd):
-        raise CouldNotLook("the prepared session transcript could not be copied into the judge room")
+    if "--resume" in argv and not DH.carry_session(argv[argv.index("--resume") + 1], cwd):
+        raise CouldNotLook("the session transcript could not be copied into the judge room")
     argv[0] = DH.claude_bin()
     env = dict(env, CLAUDE_CODE_DISABLE_AUTO_MEMORY="1", CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS="1")
     reply = runner(argv, cwd=cwd, env=env, input=prompt, capture_output=True, text=True,
@@ -1851,7 +1890,9 @@ def prepare(root, mod, kind, commit, model, runner):
     except (OSError, ValueError):
         prior = {}
     markers = ["design/concepts/" + mod, commit]
-    if prior.get("model") == model and verify_fork_target(prior, work_markers=markers, repo_root=root)[0]:
+    brief_hash = hashlib.sha256(JUDGE_INSTRUCTIONS.encode()).hexdigest()
+    if (prior.get("model") == model and prior.get("brief_sha256") == brief_hash
+            and verify_fork_target(prior, work_markers=markers, repo_root=root)[0]):
         return prior
     room = tempfile.mkdtemp(prefix="prepare-", dir=store)
     role = _write_room_file(room, "judge.md", JUDGE_INSTRUCTIONS)
@@ -1861,6 +1902,7 @@ def prepare(root, mod, kind, commit, model, runner):
                               "Read judge.md in this folder. Reply READY, then wait for the work packet.", runner)
 
     prep = prepare_session(mod, kind, room, [role], read_role, model=model, work_markers=markers, repo_root=root)
+    prep["brief_sha256"] = brief_hash
     with tempfile.NamedTemporaryFile(mode="w", dir=store, encoding="utf-8", delete=False) as fh:
         json.dump(prep, fh)
         tmp = fh.name
@@ -1869,7 +1911,7 @@ def prepare(root, mod, kind, commit, model, runner):
 
 
 def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=None, cycle=None,
-         look_options=None):
+         look_options=None, room=None):
     import refusal_contract as RCON
 
     table, scope, bars = look_inputs(root, mod, kind, commit)
@@ -1885,6 +1927,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
         scope = sorted(repaired)
         bars = {check: "The repaired check detects the planted fault and preserves the real result" for check in scope}
         options["pass_evidence"] = lambda _result: {"both_readings_shown": True}
+    full_scope = list(scope)
     applicable = options.pop("applicable", None)
     if applicable is not None:
         scope = [item for item in scope if item in applicable]
@@ -1896,10 +1939,12 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     lane_one = []
     if cycle:
         lane_one = read_lane_one(root, mod, commit, table, scope, bars, model, runner, store)
-        options["pass_evidence"] = lambda result: verify_cycle_evidence(root, mod, cycle, commit, table, lane_one,
-                                                                       result.get("blind_receipt"))
+        if scope == full_scope:
+            options["pass_evidence"] = lambda result: verify_cycle_evidence(root, mod, cycle, commit, table, lane_one,
+                                                                           result.get("blind_receipt"))
 
     def judge(packet, launch, retry_errors, **_):
+        packet["criterion_hashes"] = {item: RCON.criterion_hash(words) for item, words in packet["bars"].items()}
         if repaired:
             packet["evidence"]["repair_readings"] = repaired
         prompt = "Judge packet\n" + json.dumps(packet, ensure_ascii=False)
@@ -1919,11 +1964,17 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
             argv[argv.index("--model") + 1] = RL.launch_model(model)
         result = _judge_process(argv, launch["cwd"], launch["env"], prompt, runner,
                                 limit=time_budget.LAUNCH_S if cycle else None)
-        result["verdict_obj"] = _json_answer(result)
+        answer = _json_answer(result)
+        if isinstance(answer, dict):
+            answer.setdefault("item", packet["look_id"])
+            answer.setdefault("family", kind)
+            answer.setdefault("sha", commit)
+        result["verdict_obj"] = answer
         return result
 
-    with tempfile.TemporaryDirectory(prefix="look-", dir=store) as room:
-        return run_look(root, request, room, scope, "judge.md", bars, judge, test_table=table, prep_rec=prep,
+    workspace = contextlib.nullcontext(room) if room else tempfile.TemporaryDirectory(prefix="look-", dir=store)
+    with workspace as judge_room:
+        return run_look(root, request, judge_room, scope, "judge.md", bars, judge, test_table=table, prep_rec=prep,
                         calibration_status=RCON.status(kind), work_markers=["design/concepts/" + mod, commit],
                         **options)
 
@@ -2016,37 +2067,326 @@ def cycle_inputs_current(root, mod, cycle, head):
     return False
 
 
+def card_launch_runner(mod, kind, model, cap, runner, *, game=None):
+    """Check admission and the shared spend line before each model process in the loop."""
+    import control as C
+    import detached_helper as DH
+    import maturation_dispatch as MD
+    import pipeline_control as PC
+    import refusal_contract as RCON
+    import report_cards as RC
+    import spend_watchdog as SW
+
+    stage = "blind_challenge" if kind == "blind_round" else "in_game"
+    unit = os.environ.get("RM_ROLE_UNIT") or os.environ.get("RM_DETACHED_UNIT")
+    check_order = RC.unit_stop_check(unit)
+    left = cap
+    advisory = kind == "live_game" and RCON.advisory(kind)
+
+    def spend_left():
+        holder = DH.read_record(unit, create=False) if game and unit else None
+        readings = RC.run_usage(unit, record=lambda _: holder) if holder else None
+        if _is_blind(readings):
+            raise CouldNotLook(readings.cause)
+        holder_spend = sum(tokens for _, tokens in readings or ())
+        try:
+            used, ceiling = MD.stage_spend(MD.load_cfg(), mod, stage, 0)
+        except PC.Unreadable as exc:
+            raise CouldNotLook("the %s card's spend line could not be read: %s" % (stage, exc)) from exc
+        if not all(isinstance(value, (int, float)) and math.isfinite(value) for value in (used, ceiling)):
+            raise CouldNotLook("the %s card's spend line could not be read" % stage)
+        remaining = ceiling - used
+        if holder and holder.get("budget_usd"):
+            remaining = min(remaining, RL.list_usd_to_weighted(holder["budget_usd"]) - holder_spend)
+        return remaining
+
+    if cap is None:
+        left = spend_left()
+    initial = left
+
+    def bounded(argv, **kwargs):
+        nonlocal left
+        why = check_order() or C.blocked({"family": "card_look", "mod": mod, "stage": stage, "game": game})
+        if why:
+            raise LoopStop("real_stop", why.cause if _is_blind(why) else str(why))
+        account_ok, reason = MD.account_gate()
+        if not account_ok:
+            raise LoopStop("real_stop", reason)
+        available = min(left, spend_left() - (initial - left))
+        if available <= 0:
+            raise LoopStop("spend_line", "the %s card reached its spend line" % stage)
+        result = runner(SW.wrap(argv, available * SW.rate(model) / 1e6, python=sys.executable), **kwargs)
+        if result.stdout:
+            try:
+                answer = json.loads(result.stdout)
+            except ValueError:
+                answer = None
+            if DH.cap_stopped(answer):
+                cause = answer.get("unknown_model")
+                raise LoopStop("real_stop" if cause else "spend_line",
+                               cause or "the %s card reached its spend line" % stage)
+            if not result.returncode and isinstance(answer, dict):
+                tokens = fork_spend(answer, model=model)
+                if _is_blind(tokens):
+                    if not advisory:
+                        raise CouldNotLook(tokens.cause)
+                else:
+                    left -= tokens
+        return result
+
+    return bounded
+
+
+def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
+                         fixer_clone=None, take=None, game=None, scene=None, scene_at=None):
+    """Production transport for the mod judge loop. Only sealed refusals can start a repair."""
+    import control as C
+    import detached_helper as DH
+
+    store = os.path.join(look_store(), mod, kind)
+    os.makedirs(store, mode=0o700, exist_ok=True)
+    name = "RIMMANDRAKE_CARD_FIX_%s_%s" % (mod.upper(), uuid.uuid4().hex.upper())
+    clone = fixer_clone
+    latest = {}
+    first = None
+    round_records = []
+    repairs = []
+    regressions = {}
+    last_commit = commit
+    holds = FileHold(os.path.join(look_store(), "file_holds"))
+
+    def record_event(cause, **details):
+        event = {"kind": "judge_loop", "look_kind": kind, "mod": mod, "commit": last_commit, "at": iso(),
+                 "cause": cause, "looks": [row.get("look_id") for row in round_records], "repairs": repairs, **details}
+        path = os.path.join(root, "design", "concepts", mod, SEALED_REL)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(event, sort_keys=True) + "\n")
+        return event
+
+    def get_clone():
+        nonlocal clone
+        if clone is None:
+            try:
+                clone, _ = (take or DH.take_clone)(name)
+            except RuntimeError as exc:
+                raise CouldNotLook(str(exc)) from exc
+        return clone
+
+    def judge(*, packet, commit, **_):
+        nonlocal latest, first, last_commit
+        last_commit = commit
+        result = first
+        first = None
+        if result is None:
+            ready, reason = verify_fork_target(prep, work_markers=["design/concepts/" + mod, commit], repo_root=root)
+            if not ready:
+                raise CouldNotLook("the prepared session cannot fork for validation: " + reason)
+            result = inspect(commit, prep, room, packet["scope"])
+            round_records.append(result)
+        if not valid_seal(result):
+            raise CouldNotLook(result.get("needs_conductor") or "the judge returned no sealed verdict")
+        if set(result["scope"]) != set(packet["scope"]):
+            raise CouldNotLook("the validation did not cover its owed scope")
+        latest = result
+        return result
+
+    def files_for(line_item, pin):
+        table = _commit_json(root, pin, "design/concepts/%s/version/test_table.json" % mod)
+        return _scope_read_paths(table, [line_item])
+
+    def repair(refusal, launch, pin, mode, earlier=()):
+        nonlocal last_commit
+        published_commit(launch["clone"], pin)
+        stage = "blind_challenge" if kind == "blind_round" else "in_game"
+        env = dict(launch["env"], RM_JUDGE_FIXER=launch["argv"][launch["argv"].index("--resume") + 1],
+                   RM_CARDS_LOOK_STORE=look_store(), RM_CONTROL_DB=C.db_path(), RM_CONTROL_MOD=mod,
+                   RM_CONTROL_STAGE=stage)
+        for key in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT"):
+            if key in os.environ:
+                env[key] = os.environ[key]
+        game_instruction = ""
+        if game:
+            import driver_lock
+            import game_lock as GL
+            env = GL.aim_env(game, env)
+            env["RM_DRIVER_PID"] = str(driver_lock.owner_pid())
+            for key in (GL.GEN_ENV, GL.GAME_ENV, "WSLENV"):
+                if key in os.environ:
+                    env[key] = os.environ[key]
+            game_instruction = (
+                " Use the builder's existing driver lock on %s. Do not release it, focus the game, or take another "
+                "game. Deploy and load the published repair on this game, and restage scene %s before returning."
+                % (game, scene))
+        instruction = (
+            "Repair the sound mod fault. Write and run a regression test on the judged commit before editing the "
+            "implementation, then run it green. Keep the test in the published fix. Return red_on_judged, "
+            "green_on_fix, test_id (the repo-relative test file), and test_command, red_rc, and green_rc."
+            if mode == "mod_fault" else
+            "Repair the check or scene you found wrong. Leave the mod and locked criterion alone. Show a PASS "
+            "and a FAIL at relevant thresholds without fitting the test to this evidence. Return pass_at_threshold, "
+            "fail_at_threshold and evidence_in_hand_determined."
+        )
+        prompt = (
+            "The program sealed your decision. Work in the added clone %s. Use %s as the test baseline. "
+            "Follow CLAUDE.md there. %s%s Use ./publish from the clone for the changed files. "
+            "Return a JSON object with commit (the PUBLISHED sha), published_from and the test readings. "
+            "If you cannot finish, return stop_reason. Earlier fix tests: %s. Rerun every listed test on the new "
+            "build. Return earlier_tests keyed by test_id, with class green, real_return, or wrong_test. If wrong, "
+            "repair the test and return the two fair threshold readings for it.\nSealed refusal\n%s"
+            % (launch["clone"], pin, instruction, game_instruction, json.dumps(list(earlier)), json.dumps(refusal))
+        )
+        argv = [*launch["argv"], "--tools", "Read,Glob,Grep,Bash,Write,Edit",
+                "--settings", C.claude_settings(clone=launch["clone"])]
+        result = _judge_process(argv, launch["cwd"], env, prompt, runner, limit=time_budget.LAUNCH_S)
+        fix = _json_answer(result)
+        if not isinstance(fix, dict) or not fix.get("commit"):
+            raise CouldNotLook(str(fix.get("stop_reason") or "the repair gave no published commit")
+                               if isinstance(fix, dict) else "the repair gave no readable result")
+        if os.path.realpath(str(fix.get("published_from") or "")) != os.path.realpath(launch["clone"]):
+            raise Refused("the repair must publish from its assigned clone")
+        fixed = published_commit(launch["clone"], fix["commit"])
+        if fixed == pin or _is_blind(_git(launch["clone"], "merge-base", "--is-ancestor", pin, fixed)):
+            raise Refused("the published repair must advance the judged commit")
+        try:
+            published_commit(root, fixed)
+        except Refused:
+            fetched = _git(root, "fetch", "origin", "main")
+            if _is_blind(fetched):
+                raise CouldNotLook(fetched.cause)
+            published_commit(root, fixed)
+        changed = _git(root, "diff", "--name-only", "-z", pin, fixed)
+        if _is_blind(changed):
+            raise CouldNotLook(changed.cause)
+        fixed_files = [path for path in os.fsdecode(changed).split("\0") if path]
+        if not fixed_files:
+            raise Refused("the repair changed no file")
+        fix.update(commit=fixed, changed_files=fixed_files)
+        if mode == "mod_fault":
+            verify_mod_fix(fix, room)
+            test = fix.get("test_id")
+            if not isinstance(test, str) or _is_blind(git_show_bytes(root, fixed, _check_safe_rel(test))):
+                raise Refused("the repair did not publish its named regression test")
+            if (not fix.get("test_command") or type(fix.get("red_rc")) is not int or not fix["red_rc"]
+                    or type(fix.get("green_rc")) is not int or fix["green_rc"] != 0):
+                raise Refused("the repair did not give its command and red/green exit codes")
+            readings = fix.get("earlier_tests") or {}
+            for row in earlier:
+                reading = readings.get(row["test_id"]) if isinstance(readings, dict) else None
+                if not isinstance(reading, dict) or reading.get("class") not in ("green", "real_return", "wrong_test"):
+                    raise Refused("the repair did not rerun earlier test %s" % row["test_id"])
+                regressions[row["test_id"]] = reading
+        else:
+            verify_check_repair(fix)
+        last_commit = fixed
+        receipt_keys = ("test_id", "test_command", "red_rc", "green_rc", "pass_at_threshold", "fail_at_threshold")
+        repairs.append({"kind": mode, "commit": fixed, "baseline": pin, "look_id": latest.get("look_id"),
+                        **{key: fix[key] for key in receipt_keys if key in fix}})
+        return fix
+
+    def fix_mod(*, refusal, launch, commit, **_):
+        result = repair(refusal, launch, commit, "mod_fault", fix_tests)
+        fix_tests.append({"test_id": result["test_id"], "commit": result["commit"]})
+        return result
+
+    def repair_check(*, refusal, judge_session):
+        sid = judge_session["session_id"]
+        launch = fixer_launch_spec(sid, room, get_clone(), model=model)
+        item = refusal["clause"]
+        holds.hold(item, sid, files_for(item, last_commit))
+        try:
+            return repair(refusal, launch, last_commit, "check")
+        finally:
+            holds.release(item)
+
+    def neutral(item, _, __):
+        with tempfile.TemporaryDirectory(prefix="criterion-", dir=store) as folder:
+            launch = judge_launch_spec(folder, kind, model=model)
+            prompt = ("Review whether the locked criterion is clear and attainable. Return a JSON object with "
+                      "criterion_verdict (sound, flawed, or unattainable) and a reason.\n%s"
+                      % json.dumps(bars[item]))
+            answer = _json_answer(_judge_process([*launch["argv"], "--tools", ""], folder, launch["env"],
+                                                   prompt, runner))
+        if not isinstance(answer, dict) or answer.get("criterion_verdict") not in ("sound", "flawed", "unattainable"):
+            raise CouldNotLook("the neutral reader returned no criterion verdict")
+        return answer
+
+    def touched(before, after):
+        import report_cards as RC
+
+        _, eligible, _ = look_inputs(root, mod, kind, after)
+        if kind == "blind_round":
+            return eligible  # The cycle receipt must still cover the full round.
+        current_scene = scene_at(after)
+        scene_changed = current_scene != scene_at(before)
+        return [item for item in eligible if item in current_scene["bars"]
+                and (scene_changed or RC.git_touched(root, files_for(item, after))(before, after) is not False)]
+
+    fix_tests = []
+    try:
+        with tempfile.TemporaryDirectory(prefix="loop-", dir=store) as room:
+            prep = prepare(root, mod, kind, commit, model, runner)
+            first = inspect(commit, prep, room, None)
+            round_records.append(first)
+            if first.get("verdict") != "REFUSE" or not first.get("starts_fix"):
+                return first
+            _, _, bars = look_inputs(root, mod, kind, commit)
+            prior = {}
+            for row in read_sealed_verdicts(root, mod):
+                if (row.get("look_id") != first["look_id"] and row.get("version") == first["version"]
+                        and row.get("starts_fix") and valid_seal(row)):
+                    for ref in row["refusals"]:
+                        item = ref["clause"]
+                        prior[item] = prior.get(item, 0) + 1
+            loop = run_judge_loop(
+                root, mod, kind, commit, first["scope"], room, "judge.md", bars, judge,
+                mod_fixer_fn=fix_mod, check_repair_fn=repair_check, neutral_fixer_fn=neutral,
+                alarm_fn=lambda item, why: record_event("REFUSAL_NOTHING_COULD_EVER_PASS", bar=item, why=why),
+                earlier_tests_fn=lambda _, tests: [row for row in tests
+                                                   if regressions[row["test_id"]]["class"] != "green"],
+                class_red_test_fn=lambda row, _: regressions[row["test_id"]],
+                touched_since_fn=touched, file_holds=holds, line_item_files=files_for,
+                prep_rec=prep, fixer_clone=get_clone, model=model, prior_bar_refusals=prior,
+            )
+        cause = ("circle" if loop["needs_conductor"] else "loop_reading") if loop["stopped"] else "validated"
+        details = {key: loop[key] for key in ("stopped", "needs_conductor", "alarms", "neutral_reads")}
+    except LoopStop as exc:
+        cause, details = exc.cause, {"why": str(exc)}
+    except (Refused, CouldNotLook, OSError, ValueError, C.Unreadable, RL.UnknownModel, subprocess.SubprocessError) as exc:
+        cause, details = "real_stop", {"why": str(exc)}
+    finally:
+        if clone and not fixer_clone and take is None:
+            _, why = DH.evict_clone(name, clone)
+            if why:
+                print(why, file=sys.stderr)
+    verdict = latest or (round_records[-1] if round_records else {})
+    event = record_event(cause, **details)
+    if cause == "validated" and verdict.get("verdict") == "PASS":
+        return {**verdict, "loop": event}
+    return {"verdict": "STOPPED", "commit": last_commit, "loop": event}
+
+
 def run_cycle(root, mod, commit, model, cycle, cap, runner, *, take=None, publish=None):
     import detached_helper as DH
     import maturation as M
-    import spend_watchdog as SW
 
     name = "RIMMANDRAKE_CARD_LOOK_%s_%s" % (mod.upper(), commit[:12].upper())
     clone, _ = (take or DH.take_clone)(name)
-    left = cap
+    bounded = card_launch_runner(mod, "blind_round", model, cap, runner)
 
-    def bounded(argv, **kw):
-        nonlocal left
-        if left <= 0:
-            raise Refused("the blind look reached its spend line")
-        result = runner(SW.wrap(argv, left * SW.rate(model) / 1e6, python=sys.executable), **kw)
-        if result.returncode == 0:
-            tokens = fork_spend(json.loads(result.stdout), model=model)
-            if _is_blind(tokens):
-                raise CouldNotLook(tokens.cause)
-            left -= tokens
-        return result
+    def inspect(pin, prep, room, scope):
+        return look(clone, mod, "blind_round", pin, model, bounded, prep=prep, cycle=cycle, room=room,
+                    look_options={"applicable": scope})
 
     try:
         rec = M.blind_facts(clone, mod)
         if rec.get("owed") != "cycle" or rec.get("cycle") != cycle:
             raise Refused("blind cycle %d is no longer owed" % cycle)
-        prep = prepare(clone, mod, "blind_round", commit, model, bounded)
-        verdict = look(clone, mod, "blind_round", commit, model, bounded, prep=prep, cycle=cycle)
+        verdict = run_card_remediation(clone, mod, "blind_round", commit, model, bounded, inspect, fixer_clone=clone)
         paths = ["design/concepts/%s/%s" % (mod, SEALED_REL)]
         if verdict.get("cycle_evidence"):
             paths.append(verdict["cycle_evidence"])
-        if verdict.get("sealed"):
+        if verdict.get("sealed") or verdict.get("loop"):
             if publish:
                 publish(clone, paths)
             else:
@@ -2223,8 +2563,9 @@ class LiveEvidence:
         return {"path": local}
 
 
-def live_look(root, mod, commit, model, runner, prep, game, scene):
+def live_look(root, mod, commit, model, runner, game, scene, *, take=None):
     import game_lock as GL
+    import game_names
     import scene_world
     from scene_core import Fault
 
@@ -2234,27 +2575,47 @@ def live_look(root, mod, commit, model, runner, prep, game, scene):
             raise Refused("a live look needs one game already held by this builder")
         game = games[0]
     g = GL.check_game(game)
-    data = _commit_json(root, commit, "design/concepts/%s/version/judge_look_scenes.json" % mod)
-    contract = (data.get("scenes") or {}).get(scene)
-    if not isinstance(contract, dict) or not contract.get("bars") or not contract.get("captures"):
-        raise Refused("name a committed scene with bars and capture rects in version/judge_look_scenes.json")
-    for name, rect in contract["captures"].items():
-        if (not re.fullmatch(r"[A-Za-z0-9_-]+", name) or not isinstance(rect, list) or len(rect) != 4 or
-                not all(type(n) is int for n in rect) or min(rect[:2]) < 0 or min(rect[2:]) < 1):
-            raise Refused("the committed scene has a malformed capture rectangle")
+    game = game_names.show(g)
+
+    def scene_at(pin):
+        data = _commit_json(root, pin, "design/concepts/%s/version/judge_look_scenes.json" % mod)
+        contract = (data.get("scenes") or {}).get(scene)
+        if not isinstance(contract, dict) or not contract.get("bars") or not contract.get("captures"):
+            raise Refused("name a committed scene with bars and capture rects in version/judge_look_scenes.json")
+        for name, rect in contract["captures"].items():
+            if (not re.fullmatch(r"[A-Za-z0-9_-]+", name) or not isinstance(rect, list) or len(rect) != 4 or
+                    not all(type(n) is int for n in rect) or min(rect[:2]) < 0 or min(rect[2:]) < 1):
+                raise Refused("the committed scene has a malformed capture rectangle")
+        return contract
+
+    contract = scene_at(commit)
+    store = look_store()
+    os.makedirs(store, mode=0o700, exist_ok=True)
     try:
         bridge = scene_world.RealBridge(g)
     except Fault as exc:
         raise CouldNotLook(str(exc)) from exc
     try:
-        with tempfile.TemporaryDirectory(prefix="evidence-", dir=look_store()) as folder:
+        with tempfile.TemporaryDirectory(prefix="evidence-", dir=store) as folder:
+            bounded = card_launch_runner(mod, "live_game", model, None, runner, game=g)
             live = LiveEvidence(root, mod, g, contract, folder, bridge, commit)
-            live.holder(g)
-            build, mod_list = live.identity()
-            options = {"bridge": live, "game_lock": live, "scene_contract": contract, "deployed_build": build,
-                       "mod_list_hash": mod_list, "evidence_roots": [folder], "applicable": contract["bars"]}
-            return look(root, mod, "live_game", commit, model, runner, prep=prep, game=game, scene=scene,
-                        look_options=options)
+            generation = live.holder(g)
+
+            def inspect(pin, prep, room, scope):
+                if live.holder(g) != generation:
+                    raise CouldNotLook("the builder's driver lock changed between looks")
+                scene_contract = scene_at(pin)
+                live.commit = pin
+                live.contract = scene_contract
+                build, mod_list = live.identity()
+                applicable = scene_contract["bars"] if scope is None else set(scene_contract["bars"]) & set(scope)
+                options = {"bridge": live, "game_lock": live, "scene_contract": scene_contract, "deployed_build": build,
+                           "mod_list_hash": mod_list, "evidence_roots": [folder], "applicable": applicable}
+                return look(root, mod, "live_game", pin, model, bounded, prep=prep, game=game, scene=scene,
+                            look_options=options, room=room)
+
+            return run_card_remediation(root, mod, "live_game", commit, model, bounded, inspect, game=game, take=take,
+                                        scene=scene, scene_at=scene_at)
     finally:
         bridge.close()
 
@@ -2298,12 +2659,15 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                 verdict = run_cycle(root, a.mod, commit, a.model, a.cycle, a.cap_tokens, runner, take=take, publish=publish)
                 print(json.dumps(verdict, sort_keys=True))
                 return 0 if verdict.get("verdict") == "PASS" else 1
+            if a.cmd == "look" and a.kind == "live_game":
+                verdict = live_look(root, a.mod, commit, a.model, runner, a.game, a.scene, take=take)
+                print(json.dumps(verdict, sort_keys=True))
+                return 0 if verdict.get("verdict") == "PASS" else 1
             prep = prepare(root, a.mod, a.kind, commit, a.model, runner)
             if a.cmd == "prepare":
                 print("PREPARED %s %s" % (a.mod, a.kind))
                 return 0
-            verdict = (live_look(root, a.mod, commit, a.model, runner, prep, a.game, a.scene) if a.kind == "live_game"
-                       else look(root, a.mod, a.kind, commit, a.model, runner, prep=prep))
+            verdict = look(root, a.mod, a.kind, commit, a.model, runner, prep=prep)
             print(json.dumps(verdict, sort_keys=True))
             return 0 if verdict.get("verdict") == "PASS" else 1
         except (Refused, CouldNotLook, OSError, ValueError, RL.UnknownModel, subprocess.SubprocessError) as exc:

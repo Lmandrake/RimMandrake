@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Section 13 simulation through the production judge CLI with fixture transports."""
+import contextlib
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+
+from selftest_report_cards import JB, MD, MOD, RCON, _CONTROL, _TMP, _make_mod_repo, _valid_refusal, commit_file, git
+
+import detached_helper as DH
+import game_lock as GL
+import game_names
+import scene_world
+
+
+def simulate(case, kind="live_game"):
+    root, _, table = _make_mod_repo()
+    base = "design/concepts/%s/version/" % MOD
+    source = "src/RimMandrake/%s/Kernel.cs" % MOD
+    table["bars"] = [{"id": "B1", "text": "works cleanly", "proves_at": "6" if kind == "live_game" else "4-5",
+                      "decides": ["B1"]}]
+    if kind == "blind_round":
+        commit_file(root, base + "VERSION.json", json.dumps({"version": table["version"]}))
+        commit_file(root, base + "stage_record.json", json.dumps({"version": table["version"],
+                                                                  "stage": "blind_challenge",
+                                                                  "cycles": {"total": 2, "visit": 1}, "moves": []}))
+    if case == "scene_scope":
+        table["bars"].append({"id": "B2", "text": "the scene includes another reading", "proves_at": "6",
+                              "decides": ["B1"]})
+    commit_file(root, base + "test_table.json", json.dumps(table))
+    scene_path = base + "judge_look_scenes.json"
+    scene = {"bars": ["B1"], "captures": {"station": [1, 2, 3, 4]}, "state_reads": ["station"]}
+    sha = commit_file(root, scene_path, json.dumps({"scenes": {"fixture": scene}}))
+    git(root, "update-ref", "refs/remotes/origin/main", sha)
+    transcripts = Path(tempfile.mkdtemp(dir=_TMP))
+    store = os.path.join(transcripts, "judge-store")
+    fixer_clone = tempfile.mkdtemp(dir=_TMP)
+    git(root, "clone", "-q", root, fixer_clone)
+    git(fixer_clone, "config", "user.email", "t@example.invalid")
+    git(fixer_clone, "config", "user.name", "t")
+    git(fixer_clone, "update-ref", "refs/remotes/origin/main", sha)
+    prepared, judged, fixed, checks, captured, closed, publications = [], [], [], [], [], [], []
+    game_commit = sha
+    game_generation = 23
+    selected_game = game_names.show("b")
+    sealed_unit = "fixture-live-judge-" + case
+
+    class Bridge:
+        def call(self, tool, args):
+            assert not closed
+            if tool == "jawa/artboard_capture":
+                Path(args["path"]).write_bytes(game_commit.encode())
+                captured.append(game_commit)
+                return {"fileSizeBytes": 40, "cameraRestored": True}
+            if tool == "rimworld/get_game_info":
+                return {"ticksGame": 42}
+            return {"success": True, "isCompleteList": True}
+
+        def close(self):
+            closed.append(game_generation)
+
+    def identity(live):
+        assert not closed and live.commit == game_commit
+        return game_commit, "fixture-list"
+
+    def model(argv, *, cwd, env, input=None, **_):
+        nonlocal game_commit
+        answer = "READY"
+        resume = argv[argv.index("--resume") + 1] if "--resume" in argv else None
+        sid = argv[argv.index("--session-id") + 1] if "--session-id" in argv else resume
+        if "--tools" in argv and argv[argv.index("--tools") + 1] == "Read":
+            prepared.append(sid)
+        elif "--add-dir" in argv:
+            assert resume == judged[-1][0]
+            assert not closed and "--fork-session" not in argv
+            assert JB.read_sealed_verdicts(root, MOD)[-1]["verdict"] == "REFUSE"
+            assert "Correct these contract errors" not in input
+            clone = argv[argv.index("--add-dir") + 1]
+            assert os.path.realpath(clone) != os.path.realpath(cwd)
+            assert env["RM_JUDGE_FIXER"] == resume
+            holds = JB.FileHold(os.path.join(store, "file_holds"))
+            assert holds.held_by(source) == ("B1", resume)
+            check_file = "src/RimMandrake/%s/check_fixture.py" % MOD
+            check = [sys.executable, check_file]
+            commit_file(clone, check_file, "from pathlib import Path\nimport sys\n"
+                        "sys.exit('=> 2' not in Path(%r).read_text())\n" % source)
+            red = subprocess.run(check, cwd=clone).returncode
+            game_commit = commit_file(clone, source, "class Kernel { int ok() => 2; }\n")
+            if case == "scene_scope":
+                updated = dict(scene, bars=["B1", "B2"])
+                game_commit = commit_file(clone, scene_path, json.dumps({"scenes": {"fixture": updated}}))
+            green = subprocess.run(check, cwd=clone).returncode
+            checks.append((red, green))
+            git(clone, "update-ref", "refs/remotes/origin/main", game_commit)
+            if clone != root:
+                git(root, "fetch", "-q", clone, game_commit + ":refs/remotes/origin/main")
+            fixed.append(game_commit)
+            answer = {"commit": game_commit, "published_from": clone, "red_on_judged": red != 0,
+                      "green_on_fix": green == 0, "test_id": check_file, "test_command": check,
+                      "red_rc": red, "green_rc": green}
+        elif input.startswith("Judge packet\n"):
+            packet_text, _, correction = input.partition("\nCorrect these contract errors in your answer: ")
+            packet, _ = json.JSONDecoder().raw_decode(packet_text.split("\n", 1)[1])
+            assert "--fork-session" in argv and resume == prepared[0] and sid != resume
+            assert not closed and "RM_JUDGE_FIXER" not in env
+            assert "wrong number" not in packet_text and "smallest_fix" not in packet_text
+            assert packet["commit"] == game_commit
+            if kind == "live_game":
+                capture, = packet["evidence"]["captures"]
+                assert (Path(cwd) / capture["path"]).read_bytes() == game_commit.encode()
+            judged.append((sid, packet["commit"], bool(correction)))
+            if case in ("form", "corrected_refusal") and not correction and not fixed:
+                answer = {"verdict": "REFUSE", "refusals": [], "passed": [None]}
+            elif case == "circle" or (case != "form" and not fixed):
+                answer = _valid_refusal(game_commit, crit_text="works cleanly")
+                answer["refusals"][0]["evidence"] = packet["files"]
+                assert packet["criterion_hashes"]["B1"] == answer["refusals"][0]["criterion_hash"]
+                if case == "spend":
+                    _CONTROL.set_limit(MOD, "spend_in_game", 100, "fixture reached its card line")
+                if case == "stop":
+                    _CONTROL.order_runs([sealed_unit], "write_now", "fixture account stop")
+            else:
+                answer = {"verdict": "PASS", "blind_receipt": {
+                    "reruns": [{"test": "B1", "command": "pytest", "rc": 0, "result": "PASS"}],
+                    "faults": [], "tests_edited": [],
+                    "planted_results": [{"id": "fixture-plant", "caught": True, "tree_clean_after": True}]}}
+        elif "Run the independent lane-1" in input:
+            answer = {"lane1_rows": [{"id": "probe", "bars": ["B1"], "verdict": "PASS",
+                                     "kind": "check", "cases": 1, "detail": "fixture response"}]}
+        else:
+            raise AssertionError("unexpected process")
+        (transcripts / (sid + ".jsonl")).write_text("{}\n")
+        response = {"session_id": sid, "result": answer if isinstance(answer, str) else json.dumps(answer),
+                    "usage": {"input_tokens": 100, "output_tokens": 10,
+                              "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0},
+                    "modelUsage": {"claude-opus-4-7": {}}}
+        return subprocess.CompletedProcess(argv, 0, json.dumps(response), "")
+
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), patch.object(DH, "find_transcript",
+             side_effect=lambda sid: str(transcripts / (sid + ".jsonl"))), \
+         patch.object(DH, "carry_session", return_value="fixture transcript"), \
+         patch.object(GL, "query", side_effect=lambda _: {"mine": True, "generation": game_generation}), \
+         patch.object(JB.LiveEvidence, "identity", identity), \
+         patch.object(scene_world, "RealBridge", side_effect=lambda _: Bridge()), \
+         patch.object(scene_world.RealWorld, "picture_path",
+                      side_effect=lambda folder, name: os.path.join(folder, name + ".png")), \
+         patch.object(RCON, "status", return_value="UNTESTED" if case == "advisory" else "CALIBRATED"), \
+         patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": store, "RM_ROLE_UNIT": sealed_unit}):
+        if kind == "live_game":
+            rc = JB.main(["look", MOD, kind, "--sha", sha, "--game", selected_game, "--scene", "fixture"],
+                         root=root, runner=model, take=lambda _: (fixer_clone, "fixture"))
+        else:
+            def start(argv, **_):
+                script = next(i for i, word in enumerate(argv) if word.endswith("/judge_beside.py"))
+                return subprocess.CompletedProcess(argv, JB.main(argv[script + 1:], root=root, runner=model,
+                                                   take=lambda _: (root, "fixture"),
+                                                   publish=lambda _, paths: publications.extend(paths)), "", "")
+
+            rc, _, _ = MD.launch_card_look(root, MOD, "opus", 2, 1_000_000, lambda: 0, runner=start)
+
+    seals = JB.read_sealed_verdicts(root, MOD)
+    assert out.getvalue().strip(), "the production look wrote no result"
+    result = json.loads(out.getvalue().strip().splitlines()[-1])
+    if case == "form":
+        assert rc == 0 and not fixed and [corrected for _, _, corrected in judged] == [False, True]
+        assert [row["verdict"] for row in seals] == ["PASS"]
+    elif case in ("spend", "stop", "advisory"):
+        assert rc == 1 and not fixed and len(judged) == 1
+        assert [row["verdict"] for row in seals] == ["REFUSE"]
+        if case == "advisory":
+            assert result["starts_fix"] is False
+        else:
+            assert result["loop"]["cause"] == ("spend_line" if case == "spend" else "real_stop")
+    else:
+        assert checks == [(1, 0)], (result, rc, judged)
+        expected = [sha, sha, fixed[0]] if case == "corrected_refusal" else [sha, fixed[0]]
+        assert [commit for _, commit, _ in judged] == expected
+        assert len({sid for sid, _, _ in judged}) == len(expected)
+        assert [row["forked_from"] for row in seals] == [prepared[0]] * 2
+        assert seals[-1]["commit"] == fixed[0]
+        if case == "circle":
+            assert rc == 1 and "fault key" in json.dumps(result) and "returned" in json.dumps(result)
+            assert "fault key" in (Path(root) / base / "judge_looks/verdicts.jsonl").read_text()
+        else:
+            assert rc == 0 and [row["verdict"] for row in seals] == ["REFUSE", "PASS"]
+    if kind == "live_game":
+        assert closed and all(generation == game_generation for generation in closed)
+        assert captured == [sha] + fixed
+    else:
+        assert base + "blind_challenge/cycle_2" in publications
+        assert JB.cycle_inputs_current(root, MOD, 2, fixed[0])
+    if case == "scene_scope":
+        assert seals[-1]["scope"] == ["B1", "B2"], seals[-1]["scope"]
+    assert all(JB.valid_seal(row) for row in seals)
+
+
+def main():
+    try:
+        for case, kind in [("pass", "live_game"), ("circle", "live_game"), ("form", "live_game"),
+                           ("corrected_refusal", "live_game"), ("scene_scope", "live_game"), ("advisory", "live_game"),
+                           ("pass", "blind_round"), ("stop", "live_game"), ("spend", "live_game")]:
+            simulate(case, kind)
+            print("PASS", kind, case)
+    finally:
+        shutil.rmtree(_TMP)
+
+
+if __name__ == "__main__":
+    main()

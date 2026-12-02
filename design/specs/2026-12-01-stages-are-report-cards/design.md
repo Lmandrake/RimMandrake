@@ -339,6 +339,13 @@ reasoning. This design keeps the step and moves the writing to the program (§10
 
 ### The judge loop
 
+**Built in the Dispatch blind-cycle service and the foreground live-game look.** The launcher seals the
+refusal before it resumes the refusing session with the fixer clone. The fixer publishes a test-first
+repair. The next look uses the published commit and forks the preparation that saw no work. The
+live-game command keeps the original holder and lock generation, and reads the loaded repair before
+taking a new capture. A circle, spent card or real stop leaves its cause beside the verdicts. Calibration
+still governs whether a refusal can start a repair.
+
 ```
  look n ──▶ PASS ──▶ the look is done; its verdict stands until a change touches what it read
         └─▶ REFUSE (each Problem a record of the refusal contract, with its key)
@@ -347,7 +354,7 @@ reasoning. This design keeps the step and moves the writing to the program (§10
                │                                on relevant cases
                ▼  the criterion is sound: a fault of the mod
         judge n becomes the fixer: it may now ask the builder; it writes the failing test, then the fix
-               │  at a live game the builder, who holds the game, deploys and stages at the fixer's word
+               │  at a live game the fixer deploys and stages under the builder's existing driver lock
                ▼
         look n+1: a new fork of the prepared session; it gets the line items that the fix touches,
                   and nothing of look n, of the fixer's words or of the builder's answers
@@ -869,22 +876,26 @@ review.
 - **The tick's launch decision** already runs offline: `decide` in `maturation_dispatch.py` is pure over facts, and
   `selftest_maturation_dispatch.py` drives it with planted facts and a fake clock. The cards and the "one run, no
   second run" rule are new cases of that same simulation.
-- **The judge loop** (look, verdict, fixer, fork, the stops, the third-refusal sign) is a small state machine in
-  the new program. Its simulation is the real code with a fake judge: a function that returns planted verdicts. It
-  covers the paths that are rare and costly live: a fix that breaks an earlier fix, the same fault again, a fork that dies, a prepared session
-  whose hash changed, a look voided for a fenced read.
-- **Not simulated:** the fork itself and the prompt cache (measured live, `fork_measure.py`), and the reload inside
-  the unit (one live run of a planted case).
+- **The judge loop** runs through `launch_card_look` and the foreground `judge_beside.py look` in
+  `selftest_live_judge_remediation.py`. The fixture supplies the processes, model responses and game reads.
+  A planted sound refusal is sealed, followed by a failing test, a published green repair and a fresh fork.
+  A repeated key records a circle. A malformed answer is corrected at the look, before any repair can
+  run. The fixture also exercises a spend stop, a control stop and the advisory calibration gate.
+- `selftest_report_cards.py` covers the other loop decisions with planted facts, including earlier-test
+  regressions, dead forks and a fenced read. The actual model fork, prompt cache, deployment and in-game
+  reading still require a real first run. The provider's fork and cache have separate measurements in
+  `fork_measure.py`.
 
 ---
 
 ## 14. The build, in an order that the live mod can meet at every step
 
-Nothing here is built. The design run built only the fork measurement. Each ticket carries a red acceptance test: each
-promise on `boundary.md` names the ticket that builds it as `(PLANNED: <ticket>)`, and the ticket's check is red
-while the page still holds its mark. The run that builds a ticket writes the tests of its promises in
-`src/RimMandrake/rimflow/selftest_report_cards.py`, sees each one red on a planted fault, and removes its marks;
-`./publish` refuses a page whose promise has no mark and no test (`boundary_check.py`). Each ticket also rewrites the
+The design run built the fork measurement. The cards-wiring follow-up put the builder service and first
+look on the production path. The refusal-to-repair and fresh validation route of ticket 3 is also wired
+to both production entry points. Each ticket carries a red acceptance test. A planned promise on
+`boundary.md` names its ticket; the ticket's check is red while the page still holds its mark. The build
+of a promise adds the deciding test, sees it red on a planted fault, and removes the mark.
+`./publish` refuses a page whose promise lacks both a mark and a test (`boundary_check.py`). Each ticket also rewrites the
 texts of the rules that it changes, in the same publish as its code. The reading gate is recorded on `RIMMANDRAKE_LAUNCH_BLIND_REVIEW_OF_PIPELINE_DESIGN_WHEN_FABLE_ENDS`.
 
 **The rule of the order.** After each ticket lands, the pipeline is whole for a mod that is live on it. The blind
@@ -921,7 +932,7 @@ keeps a run alive carries those three parts itself.
      (`fast_add.py status`, root `CLAUDE.md` §A fast add); the blind rule in `left_open_continue.py`;
      `design/specs/2026-11-25-sleep-and-resume/findings.md` rule 1; `roles/builder.md` "The fresh judge beside the
      game" (who writes what the judge gets) with root `CLAUDE.md` §A fresh judge may judge beside the live game.
-3. **The judge loop and its stops** (`RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS`). The record of
+3. **The judge loop and its stops** (`RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS`, with the production runner wired). The record of
    rounds on a line item; the judge fixes a fault of the mod and repairs a wrong check it finds under §5.
    One writer holds each file at a time. Use the fixer's clone and a fork to validate a published mod
    commit; the three stops that a program reads (a fix breaks an earlier fix, with the fixer's classing first; the

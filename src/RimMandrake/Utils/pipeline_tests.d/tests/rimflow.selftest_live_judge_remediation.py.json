@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_live_judge_remediation.py",
+  "seconds": 6,
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/selftest_report_cards.py",
+    "design/specs/2026-12-01-stages-are-report-cards/boundary.md"
+  ],
+  "_why": "Section 13 through the production Dispatch and live-game judge launchers"
+}

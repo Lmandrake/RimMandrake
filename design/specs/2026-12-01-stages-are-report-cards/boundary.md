@@ -97,6 +97,10 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   retains the clone and game lock and spends no trial. The fixture completes offline build, blind challenge and
   in-game acceptance and reaches the walk brief using the recorded in-game row.
 - **live-judge-launch-seals-its-look.** The production launch prepares, takes and seals the independent look.
+  The Dispatch blind cycle and the foreground live-game command start the remediation loop on a calibrated
+  refusal. The program records the repair's test command, red and green exits, published commit and the looks
+  that read it. The builder retains the live game. A repeated fault key, card spend stop or real stop leaves
+  a named cause in the same record file.
 - **repaired-check-look-reads-the-two-published-runs.** A judge of a repaired check sees the committed red and green
   readings. The seal names the repaired check and the commit it read.
 - **program-live-look-takes-the-picture-in-the-held-game.** The program reads the named scene contract, keeps the
@@ -429,10 +433,10 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ## Offline simulation: yes
 
-The tick's launch decision and judge loop run offline against a fake clock and planted facts and verdicts
-(`design.md` §13). The production launcher and unit body carry a fixture version across the cards with a context
-reload, a sealed judge look and an in-game row read by the existing exit reader. A fixture control store delivers
-all three stop kinds and refuses entry under either layer of hold. The tests substitute the session process, unit
-manager and game transport. The fork and the prompt cache have separate live measurements (`fork_measure.py`).
+Yes. The real launch and loop code can read a fixture repository and control store and use substitutes for the
+session process, unit manager and game bridge. Section 13 of `design.md` names the launch and stop simulations.
+`selftest_live_judge_remediation.py` exercises the Dispatch and foreground entry points, including a published
+test-first repair, fresh fork, returned fault key, malformed verdict, advisory refusal, card spend stop and
+control stop. Actual deployment, model receipts and the provider's fork require a live reading.
 
 Later lists beside this page: `polish.md` (none yet); `next_version.md` (none yet).
