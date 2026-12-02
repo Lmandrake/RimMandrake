@@ -45,7 +45,7 @@ not control. The **tar pits** are the receipt — eons of ash-and-flood churned
 into biologically rich tar at the margin, preserving what they catch
 (including things that are not bones). They lie
 interspersed with the Pyrelands' margin, never in a band, and tar kills by
-holding on — a third way to die, after absence and fire [owner 2026-08-15]. Pyrelands fires destroy fixed structures, walls and stored harvests. Everyone
+holding on — a third way to die, after absence and fire [owner 2026-08-15]. Pyrelands fires destroy flammable structures and stored harvests; stone and metal walls do not burn and are not breached by fire, but a fierce fire against a wall heats it significantly until the far side is dangerously hot and can ignite what sits against it [owner 2026-12-01, HIS-5: *"If fierce fire is against a wall, the wall should begin to significantly heat up. So sitting on the other side exposes you to a very hot wall. If that wall becomes hot enough to ignite something..."*]. Combined with smoke and over-wall embers, fixed footholds cannot outlast the burn cycle, so everyone
 who works here must move with the burns, including the Empire. Tuskens camp in
 the scar behind the front. The Deep Desert Tribes reap the flames
 (`04_factions.md`). A Jawa sandcrawler is a wall that moves.

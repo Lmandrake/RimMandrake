@@ -175,6 +175,57 @@ What these words settle:
 Not yet answered by him: what ash lies on and the choices that wait (crafts and chores,
 smoke on the world map, gases of other makers, hooks for faction work).
 
+## Settled by him on 2026-12-01
+
+His words, about 9:48 PM PST 2026-12-01, answering the five forks (`HIS-1` to `HIS-5`) of
+`design/specs/2026-12-01-ignition-absorb-census/one_page.md` in order:
+
+> "1) drift in wind of course [Create a giant fan that makes local wind and can even ventilate corridors of gas!] 2)
+> Ignition owns soot, explosive knockback uses it if it's loaded or ignores it (doesn't have it) if not 3) Yes, it
+> BEGINS to bury plants like water. Only very small plants get covered, or very deep ash. 4) Explosive Knockback keeps
+> what it has, but anything about smoke or lingering effects in the air go to Ignition (as well as lighting things on
+> fire after a hot explosion washes past, unlike now) 5) If fierce fire is against a wall, the wall should begin to
+> significantly heat up. So sitting on the other side exposes you to a very hot wall. If that wall becomes hot enough
+> to ignite something... [I'm not sure how much of this vanilla already does, but I suspect it might!]"
+
+What these words settle:
+
+1. **Vanilla gas clouds drift on Ignition's wind, plus his giant fan idea (`HIS-1`).** His words: *"1) drift in wind of
+   course [Create a giant fan that makes local wind and can even ventilate corridors of gas!]"* Vanilla gas clouds
+   (`BlindSmoke`, `ToxGas`, `RotStink`, `DeadlifeDust` and the like) drift on Ignition's wind. A new idea of his: a giant
+   fan, a building that makes local wind and can ventilate a corridor of gas.
+2. **Ignition owns soot (`HIS-2`).** His words: *"2) Ignition owns soot, explosive knockback uses it if it's loaded or
+   ignores it (doesn't have it) if not"* Ignition owns soot (on buildings, floors and pawns). Explosive Knockback uses
+   Ignition's soot when Ignition is loaded. Without Ignition, Explosive Knockback has no soot. This touches two passed
+   Explosive Knockback 0.2.0 bars (`blast_show_soot_on_things`, `blast_show_soot_on_pawns`): they do not move today; the
+   move is an entry for Explosive Knockback's next version, and the bars and their tests go to Ignition with the soot.
+3. **Ash begins to bury plants like water (`HIS-3`).** His words: *"3) Yes, it BEGINS to bury plants like water. Only
+   very small plants get covered, or very deep ash."* Ash lies like a rising level: it begins to bury plants, as water
+   does. Only very small plants are covered, or any low plant under very deep ash. Ordinary ash leaves grass in view, so
+   the passed Pyrelands bar `grass_still_seen_under_ash` stays true for ordinary ash; its change for very small plants
+   and very deep ash is an entry for Pyrelands' next version. Which grid ash lies on is not ruled by these words and
+   remains open between the two readings of the census page (`SandGrid` with a sand/ash ledger and single renderer vs.
+   Ignition's own ash grid), with his answer leaning to one level that covers things as water does.
+4. **Explosive Knockback keeps its blast; Ignition takes smoke, lingering air, and hot-blast ignition (`HIS-4`).** His
+   words: *"4) Explosive Knockback keeps what it has, but anything about smoke or lingering effects in the air go to
+   Ignition (as well as lighting things on fire after a hot explosion washes past, unlike now)"* Explosive Knockback keeps
+   what it has (its blast show, its throws, its planned air wave). Everything about smoke and about effects that linger
+   in the air goes to Ignition. Also Ignition's: a hot explosion that washes past lights what can burn, which does not
+   happen today. Explosive Knockback tells Ignition that a blast happened; Ignition decides smoke, lingering air and
+   ignition.
+5. **Fierce fire heats a wall (`HIS-5`).** His words: *"5) If fierce fire is against a wall, the wall should begin to
+   significantly heat up. So sitting on the other side exposes you to a very hot wall. If that wall becomes hot enough
+   to ignite something... [I'm not sure how much of this vanilla already does, but I suspect it might!]"* Stone and metal
+   walls do not burn and are not breached by fire. A fierce fire against a wall heats the wall significantly. A pawn or
+   a thing on the other side is exposed to a very hot wall, and a wall hot enough can ignite what is against it.
+   What vanilla already does (READ in the 1.6 source through RimSage on 2026-12-01, not measured in game):
+   `SteadyEnvironmentEffects` has an auto-ignition rule — a cell whose temperature is over 240 C can catch fire by itself
+   (`AutoIgnitionTemperatureRange` 240 to 1000, chance factor 0.7, times the cell's own chance to start a fire);
+   `RoomTempTracker.WallEqualizationTempChangePerInterval` leaks heat through walls, but for a whole room at a time;
+   `GenTemperature.EqualizeTemperaturesThroughBuilding` is used by doors and vents only. So vanilla has heat through
+   walls and ignition by heat, but only room by room: it has no hot wall, and a fire outdoors against a wall heats the
+   open air, not the room behind the wall. His hot wall is new work for Ignition.
+
 ## 1. His words
 
 From the OWNER shard, the `file` event of this item, 2026-11-30T03:53:11Z (about 7:53 PM PST 2026-11-29):
@@ -905,6 +956,14 @@ screens that stop gas and ash. Vanilla has vents, the firefoam popper and the ga
   room clean by pressure. Bellows make a forge fire hotter. A wind tower, the old desert answer, pulls air through a
   house with no power when the wind blows. **Why:** the player moves air on purpose; the wind tower suits the desert
   clan. **Size:** three buildings on the room model. **Needs:** *Draughts indoors*. **Risk:** the indoor model is large.
+- **The giant fan** *(his idea, 2026-12-01)* (medium). His words: *"Create a giant fan that makes local wind and can
+  even ventilate corridors of gas!"* **Sees:** a large powered building that generates a local wind along its facing and
+  drives smoke and drifting gas clouds (including vanilla `BlindSmoke`, `ToxGas`, `RotStink`, `DeadlifeDust`) out of
+  corridors, choke points and rooms. **Why:** gives the player an active wind source to clear gas-filled corridors and
+  steer plumes where the ambient wind will not reach. **Size:** one building declaring a local wind source on Ignition's
+  `Wind` contract, acting on both Ignition air and drifting vanilla `GasGrid` clouds. **Needs:** *One wind* with
+  declared local wind sources; *Gas kinds as data*. **Risk:** local wind interaction with doors, corridors and power loss
+  must stay readable.
 - **Wet lines** (medium). **Sees:** water makes ground too wet to burn for hours, less in
   Direct Sun. A wetted strip is a firebreak. Roof sprinklers stop embers. A colonist with a hose fights fire from a
   distance. *(From the GPT pass:)* the player keeps one narrow lane wet as the way out, and each fuel has its own
@@ -980,6 +1039,19 @@ in a shut room has no cost. FlowWorks pits and Odyssey ships are rooms of a spec
 - **Walls and doors hold** (small). **Sees:** a wooden wall holds a fire for a known time and a stone
   wall holds it for good. A fire door shuts by itself. **Why:** rooms become compartments. **Size:** wall health does
   most of it already. **Needs:** an auto-close door. **Risk:** low.
+- **The hot wall** *(his ruling, 2026-12-01, `HIS-5`)* (medium). His words: *"If fierce fire is against a wall, the wall
+  should begin to significantly heat up. So sitting on the other side exposes you to a very hot wall. If that wall
+  becomes hot enough to ignite something... [I'm not sure how much of this vanilla already does, but I suspect it
+  might!]"* **Sees:** stone and metal walls do not burn and are not breached by fire, but a fierce fire burning against a
+  wall heats that wall significantly; a pawn or thing on the other side is exposed to a very hot wall, and a wall hot
+  enough can ignite what stands against it. **Why:** a non-flammable wall holds physically without making the space
+  directly behind a fierce wildfire trivially safe. **Size:** new work for Ignition — vanilla 1.6 (READ via RimSage, not
+  measured in game) auto-ignites cells over 240 C (`SteadyEnvironmentEffects`, `AutoIgnitionTemperatureRange` 240 to
+  1000, chance factor 0.7) and leaks heat through walls only room by room
+  (`RoomTempTracker.WallEqualizationTempChangePerInterval`; `GenTemperature.EqualizeTemperaturesThroughBuilding` is doors
+  and vents only), so vanilla has no hot wall and an outdoor fire against a wall does not heat what sits behind it.
+  **Needs:** a per-wall heat state driven by adjacent fierce fire; exposure and ignition checks on the far side through
+  vanilla's heat and fire paths. **Risk:** must stay bounded to walls beside fierce fires so ordinary maps pay nothing.
 - **Fire in a pit** (small to medium). **Sees:** a fire in a FlowWorks pit sends its smoke straight up as one
   column, and heavy gas cannot leave it. **Why:** pits behave like the holes they are. **Size:** a depth read in the
   air rules. **Needs:** *Heavy gas pools*. **Risk:** the link to FlowWorks.
@@ -1470,6 +1542,12 @@ Each fork has its options, and what each gains and costs. Where I have a lean, i
   map. Its own grid: ash anywhere, and much of that behaviour written twice. A ledger beside the sand grid: both on
   one cell, and a new thing to keep true. This also decides whether deep ash hides grass, which reverses the bar
   `grass_still_seen_under_ash` that he passed today. No lean before someone looks at a bound ash map in the game.
+  **Plant burial answered 2026-12-01** (`HIS-3`; his words: *"3) Yes, it BEGINS to bury plants like water. Only very
+  small plants get covered, or very deep ash."*): ash lies like a rising level that begins to bury plants as water does —
+  only very small plants get covered, or any low plant under very deep ash; ordinary ash still leaves grass in view so
+  `grass_still_seen_under_ash` stays true for ordinary ash (its change for very small plants and very deep ash is
+  next-version work). **Which grid ash lies on remains open** between the two readings of the census page, with his
+  answer leaning to one level that covers things as water does.
 - **What he watches first.** Section 7. *My lean:* "See it first" or "One great scene first", because his finding
   was that he could not see the smoke, and a look proves or kills the whole idea soonest.
 - **Danger and show, or a craft to tend.** Ignition can stop at danger and spectacle: fire, smoke, ash, a few tools.
@@ -1486,7 +1564,11 @@ Each fork has its options, and what each gains and costs. Where I have a lean, i
   answers wait for faction work. No: smoke is a matter of one map.
 - **What to do about gases of other makers.** Custom Gas Types adds five gases with no licence to reuse; vanilla has
   four. Wind can move vanilla's four through the public grid (the draft's first question). Other makers' gases can
-  be left alone, or declared for by a small patch. *My lean:* move vanilla's four; leave the rest.
+  be left alone, or declared for by a small patch. *My lean:* move vanilla's four; leave the rest. **Vanilla gases
+  answered 2026-12-01** (`HIS-1`; his words: *"1) drift in wind of course [Create a giant fan that makes local wind and
+  can even ventilate corridors of gas!]"*): vanilla `GasGrid` clouds (`BlindSmoke`, `ToxGas`, `RotStink`, `DeadlifeDust`
+  and the like) drift on Ignition's wind, and a giant fan building makes local wind that can ventilate corridors of gas.
+  Third-party `Custom Gas Types` compatibility remains open.
 - **How much of this waits.** Raiders that use or fear fire, settlements, the Tribes and what answers a signal all
   wait for faction work, and raid tests are paused. The fork is whether Ignition's first design leaves named hooks
   for them or says nothing. *My lean:* hooks only, with no behaviour.
@@ -1568,9 +1650,16 @@ The owner, about 8:42 PM PST 2026-12-01:
 
 Full census and findings: [one_page.md](../specs/2026-12-01-ignition-absorb-census/one_page.md) (`design/specs/2026-12-01-ignition-absorb-census/one_page.md`; row table `census.tsv`; counter `census.py`).
 
-Counts by class across **449** mentions (`243` code, `128` defs, `78` design; `93` mods/biomes/areas; all MEASURED via `census.py count --strict`):
-- **ABSORB:** 40 (`23` code, `3` defs, `14` design)
-- **DECLARE:** 148 (`57` code, `64` defs, `27` design)
-- **READS:** 65 (`47` code, `5` defs, `13` design)
+All five `HIS` forks (`HIS-1` to `HIS-5`, 18 rows) were **answered by him on 2026-12-01** (see `## Settled by him on 2026-12-01` above):
+- `HIS-1` (7 rows -> `DECLARE`): vanilla gas clouds drift on Ignition's wind, plus his giant fan idea.
+- `HIS-2` (4 rows -> `ABSORB`): Ignition owns soot; Explosive Knockback uses it if Ignition is loaded or has none if not (bars move at EK's next version).
+- `HIS-3` (3 rows -> 1 `ABSORB`, 1 `READS`, 1 `DECLARE`): ash begins to bury plants like water (only very small plants or very deep ash; ordinary ash leaves grass in view; which grid ash lies on stays open).
+- `HIS-4` (3 rows -> 1 `ABSORB`, 2 `READS`): Explosive Knockback keeps its blast show, throws, and planned air wave and tells Ignition a blast happened; Ignition owns blast smoke, lingering air effects, and lighting what can burn after a hot explosion washes past.
+- `HIS-5` (1 row -> `ABSORB`): stone and metal walls do not burn or breach; fierce fire against a wall heats the wall significantly so the far side is exposed to a very hot wall that can ignite what is against it (new work for Ignition).
+
+Counts by class across **449** mentions (`243` code, `128` defs, `78` design; `93` mods/biomes/areas; all MEASURED via `census.py count --strict` after the 2026-12-01 rulings):
+- **ABSORB:** 47 (`27` code, `5` defs, `15` design)
+- **DECLARE:** 156 (`60` code, `69` defs, `27` design)
+- **READS:** 68 (`48` code, `5` defs, `15` design)
 - **STAYS:** 178 (`108` code, `49` defs, `21` design)
-- **HIS:** 18 (`8` code, `7` defs, `3` design — 5 forks)
+- **HIS:** 0 (`0` code, `0` defs, `0` design — all 5 forks answered 2026-12-01)

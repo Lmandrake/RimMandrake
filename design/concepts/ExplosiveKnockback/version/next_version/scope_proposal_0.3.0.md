@@ -2,10 +2,14 @@
 
 **His answer (about 9:53 PM PST 2026-11-30, ledger `OWNER:1796104415515303327`):** after his words on Pyrelands (*"most
 of what the next wave was going to be was about fire and wind, and that all seems like it belongs in Ignition now"*) he
-said: *"Similar for Explosive Knockback needs Ignition too."* Explosive Knockback 0.3.0 is not opened. The wave of air
-from a large fire needs Ignition (`design/pre_design_concepts/ignition.md`): the design of Ignition decides where the
-wave lives and what Explosive Knockback reads from it. The entries of this page that are not about the wave stay on the
-next-version list of Explosive Knockback.
+said: *"Similar for Explosive Knockback needs Ignition too."* Explosive Knockback 0.3.0 is not opened. **His 2026-12-01
+rulings (`HIS-2` and `HIS-4`) settled the split:** Explosive Knockback keeps what it has (its blast show, its throws,
+and its planned air wave `RM_KnockbackWhoosh`) and tells Ignition when a blast happens; Ignition owns soot (*"2)
+Ignition owns soot, explosive knockback uses it if it's loaded or ignores it (doesn't have it) if not"*), blast smoke,
+lingering effects in the air, and lighting what can burn after a hot explosion washes past (*"4) Explosive Knockback
+keeps what it has, but anything about smoke or lingering effects in the air go to Ignition (as well as lighting things
+on fire after a hot explosion washes past, unlike now)"*). The non-Ignition entries of this page stay on the next-version
+list of Explosive Knockback (`design/pre_design_concepts/ignition.md`).
 
 ## Your decisions
 
@@ -51,7 +55,7 @@ A moat or gas cloud that catches together sends out a wave. The wave is the **wh
 
 A wider fire of the same fuel reaches farther. The wave bends through open doors and gaps and weakens along the way. Closed doors, walls and tight diagonal corners stop it. The wave pushes without dealing damage. Usual landing impacts still apply. A shield belt can stop a damaging blast. The air push spends none of its charge.
 
-Gas still bursts clump by clump. A lone clump keeps its gentle shove. Liquid fuel keeps its own fire and blast damage. Standard blasts keep their existing throws. The wave and its own bursts share a throw decision for each pawn or good. The stronger eligible throw wins. A save during a wave keeps pending throws. Fuel running out ends the source of the wave. The air itself starts no fires. A map with no active wave gains no extra cell scans or chores.
+Gas still bursts clump by clump. A lone clump keeps its gentle shove. Liquid fuel keeps its own fire and blast damage. Standard blasts keep their existing throws. The wave and its own bursts share a throw decision for each pawn or good. The stronger eligible throw wins. A save during a wave keeps pending throws. Fuel running out ends the source of the wave. Explosive Knockback tells Ignition when a blast or wave happens; Ignition owns smoke, lingering air effects, and lighting what can burn after a hot explosion washes past (owner 2026-12-01, `HIS-4`). A map with no active wave gains no extra cell scans or chores.
 
 **Size.** Large. This adds a timed push through open air, links it to existing throws, and gives it a visible edge.
 
@@ -108,9 +112,9 @@ His words on hauling:
 
 ## Work that adds no bar
 
-### Polish for smoke, soot and scars
+### Polish for craters and scars (smoke and soot move to Ignition)
 
-A crater could lose the bright specks baked into its picture. Scorches could read as burns on stone. Smoke could read more clearly at its edges. Soot could tile more cleanly and look black on pawns.
+A crater could lose the bright specks baked into its picture. Scorches could read as burns on stone. Under his 2026-12-01 rulings (`HIS-2` and `HIS-4`), blast smoke and soot (on buildings, floors and pawns) belong to Ignition and move there at Explosive Knockback's next version, so smoke and soot art polish belong to Ignition rather than Explosive Knockback.
 
 **Size.** Medium. Several pictures would need paint and a new in-game look. **Needs.** Existing Explosive Knockback art. The art judge kept the shipped look.
 

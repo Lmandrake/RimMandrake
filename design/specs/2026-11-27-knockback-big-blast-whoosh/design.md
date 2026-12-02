@@ -116,8 +116,11 @@ All of this goes in a new Verse-free file, `RM_KnockbackWhoosh.cs`, beside `RM_K
   method name is a contract. An EK selftest reads the FlowWorks source and fails when the method is renamed, and the
   compat probe logs one warning live when it is missing (a patch that matches nothing logs nothing).
 - Our gas: `GasBurst` adds each clump cell to an open gas event. The clump bursts stay (bar 5). The event gives the
-  whoosh. A lone clump with no burning neighbour stays a one-cell shove. Any future flammable gas (FlowWorks' next version
-  of air flows, a tar smoke) joins through the same call.
+  whoosh. A lone clump with no burning neighbour stays a one-cell shove. Any flammable gas managed by Ignition joins
+  through the same flash call, and Explosive Knockback notifies Ignition when a blast or whoosh happens so Ignition owns
+  blast smoke, lingering air effects, and lighting what can burn after a hot explosion washes past (owner 2026-12-01,
+  `HIS-4`: *"4) Explosive Knockback keeps what it has, but anything about smoke or lingering effects in the air go to
+  Ignition (as well as lighting things on fire after a hot explosion washes past, unlike now)"*).
 - Without FlowWorks: gas still whooshes. With EK absent: FlowWorks burns and blasts as it does today.
 - Charge by fuel: chemfuel and astrofuel give charge by the fuel in the cell; a gas cell by its density. Astrofuel
   detonation, which is a Bomb chain, gives more charge per cell than a chemfuel flash.
@@ -213,7 +216,9 @@ the fake one, as it does for gas today.
   `whoosh_no_hitch` measures it; the reach limit default comes from that measurement.
 - **Chain reactions.** A thrown burning thing can land in a second pool and light it. That is a new event or a join of
   the open one. Each event throws a thing once, and the landing stun window (`KbImmunity`) stops ping-pong between two
-  events. Air lights nothing. The brake is in the world: the fuel burns away (guiding principle 3).
+  events. Explosive Knockback's wave code itself does not ignite cells directly; instead, Explosive Knockback tells
+  Ignition that a blast or wave happened, and Ignition lights what can burn after a hot explosion washes past (owner
+  2026-12-01, `HIS-4`). The brake is in the world: the fuel burns away (guiding principle 3).
 - **A slow chain.** An astrofuel chain runs for many ticks. The event grows while it runs, and each thing flies when the
   front reaches it, with the field of that tick. An early thing gets the push of the fire so far. That is true to a
   travelling flame.

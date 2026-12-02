@@ -42,10 +42,12 @@ leave the lists when our show ships. Custom Gas Types is a gas system, not a bla
 Pyrelands uses the vanilla paint slot, with no new graphic and no comp [measured,
 `src/RimMandrake/Pyrelands/Source/FireEcologyHook.cs`, `CharRuinBuilding` and `CharFloor`]:
 `Building.ChangePaint(RM_FE_Charred)` on a building and `map.terrainGrid.SetTerrainColor(cell, RM_FE_Charred)` on a built
-floor. `RM_FE_Charred` is a ColorDef (58, 52, 49), type Misc, so the colour stays off the player's paint list. The blast
-show reuses exactly this: one soot helper in `src/RimMandrake/_Shared`, used by both mods, that resolves `RM_FE_Charred`
-and registers the same def in code when Pyrelands is not loaded [guess ~70% that a code-made ColorDef saves and loads
-cleanly]. There is no second soot colour and no second soot method.
+floor. `RM_FE_Charred` is a ColorDef (58, 52, 49), type Misc, so the colour stays off the player's paint list. In 0.2.0
+Explosive Knockback shipped its own soot (`RM_KnockbackSoot.cs`, `RM_FE_Charred` patch). **Ruled 2026-12-01 (`HIS-2`,
+owner: *"2) Ignition owns soot, explosive knockback uses it if it's loaded or ignores it (doesn't have it) if not"*):**
+Ignition — not `_Shared` and not Explosive Knockback — owns soot on buildings, floors and pawns going forward;
+Explosive Knockback's passed 0.2.0 soot bars and tests move to Ignition at Explosive Knockback's next version, and
+without Ignition loaded Explosive Knockback has no soot. There is no second soot colour and no second soot method.
 
 ### 1.3 Other mods and other games
 
@@ -182,8 +184,9 @@ their scar and soot.
 ### Later, in order, and cut
 
 Later: water, snow and steam (15); roof dust (14); sound (10); stagger, thoughts and noise (19, 21); heat shimmer (7); sand
-and ash (16); the looks of Stun, EMP, Smoke and Extinguish blasts; soot on goods (25); lights (23); the shell's warning
-(26). Each is cut from 0.2.0 for one reason: his words do not name it, and seven parts with new art are already a full
+and ash (16); the looks of Stun, EMP, Smoke and Extinguish blasts; lights (23); the shell's warning
+(26). (Soot on goods (25), along with all soot and blast smoke, belongs to Ignition under his 2026-12-01 rulings `HIS-2`
+and `HIS-4`.) Each is cut from 0.2.0 for one reason: his words do not name it, and seven parts with new art are already a full
 version. Cut for good: a true light (9), more plant harm (17), wild animals fleeing (20, built), terrain burn (22), slow
 motion (24).
 

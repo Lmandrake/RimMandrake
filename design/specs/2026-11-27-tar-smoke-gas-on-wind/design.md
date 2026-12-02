@@ -67,7 +67,9 @@ Left out, and why:
 - Gas heavier than air that sinks into pits. No gas of 0.2.0 is heavier than air: tar smoke is hot and rises. A propane
   leak would be; that is a later idea.
 - Smoke from vanilla fires (wood, grass, buildings). That changes every fire in the game. It is not his ask.
-- Soot that harms plants or stains floors, and smoke that moves heat. Not asked; extra load (Principle 5).
+- Smoke that moves heat and soot that harms plants. Not asked; extra load (Principle 5). (Soot on buildings, floors and
+  pawns is owned by Ignition under his 2026-12-01 ruling `HIS-2`: *"2) Ignition owns soot, explosive knockback uses it
+  if it's loaded or ignores it (doesn't have it) if not"*.)
 - Raider AI that walks round smoke. Raid tests are paused, and raider will moved to 0.2.0's raid proof.
 - Map-wide smoke weather. That is the Pyrelands item.
 
@@ -242,9 +244,10 @@ doors hold it; masks protect. Nothing holds it back by a hidden limit.
 
 ## 12. Questions for him
 
-1. **Does wind also move vanilla gases?** Smoke grenades, tox gas and rot stink would drift downwind; a smoke screen
-   blows away in a gale. Recommendation: yes, default on, with a setting. Principle 1: wind is a condition, and a tox
-   cloud that stands still beside a drifting tar plume reads false.
+1. **Does wind also move vanilla gases? Answered 2026-12-01 (`HIS-1`).** Owner: *"1) drift in wind of course [Create a
+   giant fan that makes local wind and can even ventilate corridors of gas!]"* Vanilla `GasGrid` clouds (`BlindSmoke`,
+   `ToxGas`, `RotStink`, `DeadlifeDust`) drift on Ignition's wind, and a giant fan building makes local wind to
+   ventilate corridors of gas.
 2. **Who owns the air field?** Recommendation: FlowWorks (section 7). The other way is a new "Air" mod.
 3. **One wind for every mod?** Six mods have their own wind today. Recommendation: yes, one shared law; each mod
    converts at its next version, and a biome may still give a prevailing bearing as its data.
