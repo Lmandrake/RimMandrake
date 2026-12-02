@@ -27,6 +27,7 @@
     "rm-red-dispatch": "rm-red-dispatch.timer",
     "rm-list-effect": "rm-list-effect.timer",
     "rm-work-router-page": "rm-work-router-page.timer",
+    "rm-control-snapshot": "rm-control-snapshot.timer",
     "rm-outside-review-land": "rm-outside-review-land.timer",
     "rm-follow-through": "rm-follow-through.timer",
     "rm-guiding-prose": "rm-guiding-prose.timer",
