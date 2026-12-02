@@ -1,0 +1,529 @@
+mod	in-game check	declared input kinds	MEASURED distinct explicit C# paths	MEASURED C# paths including folders (whole mod separate)
+ExplosiveKnockback	sc_mortar_throw	other path, whole cs	3	3
+ExplosiveKnockback	sc_over_sandbags	other path, whole cs	3	3
+ExplosiveKnockback	sc_pawn_arc	other path, whole cs	3	3
+ExplosiveKnockback	sc_spared	other path, whole cs	3	3
+ExplosiveKnockback	sc_mass_and_power	other path, whole cs	3	3
+ExplosiveKnockback	sc_recovery	other path, whole cs	3	3
+ExplosiveKnockback	sc_hose_drop	other path, whole cs	3	3
+ExplosiveKnockback	sc_settings_off	other path, whole cs	3	3
+ExplosiveKnockback	sc_settings_sweep	other path, whole cs	3	3
+ExplosiveKnockback	sc_wall_stop	other path, whole cs	3	3
+ExplosiveKnockback	sc_pawn_hits_pawn	other path, whole cs	3	3
+ExplosiveKnockback	sc_door_water	other path, whole cs	3	3
+ExplosiveKnockback	sc_shield	other path, whole cs	3	3
+ExplosiveKnockback	sc_storeroom_mortar	other path, whole cs	3	3
+ExplosiveKnockback	sc_all_fly_no_cap	other path, whole cs	3	3
+ExplosiveKnockback	sc_open_storage	other path, whole cs	3	3
+ExplosiveKnockback	sc_closed_containers	other path, whole cs	3	3
+ExplosiveKnockback	sc_heavy_knock	other path, whole cs	3	3
+ExplosiveKnockback	sc_blast_kinds	other path, whole cs	3	3
+ExplosiveKnockback	sc_only_explosions	other path, whole cs	3	3
+ExplosiveKnockback	sc_lookup	other path, whole cs	3	3
+ExplosiveKnockback	sc_gas_chain	other path, whole cs	3	3
+ExplosiveKnockback	sc_cauldron_gas	other path, whole cs	3	3
+ExplosiveKnockback	sc_cover_breaks	other path, whole cs	3	3
+ExplosiveKnockback	sc_pit_fall	other path, whole cs	3	3
+ExplosiveKnockback	sc_pit_enemy	other path, whole cs	3	3
+ExplosiveKnockback	sc_no_careless_fall	other path, whole cs	3	3
+ExplosiveKnockback	sc_pit_fetch	other path, whole cs	3	3
+ExplosiveKnockback	sc_frame_probe_check	other path, whole cs	3	3
+ExplosiveKnockback	sc_barrage_perf	other path, whole cs	3	3
+ExplosiveKnockback	sc_gas_shove_into_pit	other path, whole cs	3	3
+ExplosiveKnockback	sc_killed_thrown	other path, whole cs	3	3
+ExplosiveKnockback	sc_goods_obstacles	other path, whole cs	3	3
+ExplosiveKnockback	P_heavy_skip	whole cs	3	3
+ExplosiveKnockback	P_emp_no_throw	whole cs	3	3
+ExplosiveKnockback	P_fire_half	whole cs	3	3
+ExplosiveKnockback	P_harmful_unpatched	whole cs	3	3
+ExplosiveKnockback	P_items	whole cs	3	3
+ExplosiveKnockback	P_shelf	whole cs	3	3
+ExplosiveKnockback	P_in_pit_skip	whole cs	3	3
+ExplosiveKnockback	P_no_cross	whole cs	3	3
+ExplosiveKnockback	P_corpse_into_pit	whole cs	3	3
+ExplosiveKnockback	P_body_override	whole cs	3	3
+ExplosiveKnockback	P_impact_factor	whole cs	3	3
+ExplosiveKnockback	P_lookup_zero_wins	whole cs	3	3
+ExplosiveKnockback	P_goods_fly_midair	whole cs	3	3
+ExplosiveKnockback	P_goods_fly_lands	whole cs	3	3
+ExplosiveKnockback	P_goods_fly_wall	whole cs	3	3
+ExplosiveKnockback	P_goods_fly_rebound	whole cs	3	3
+ExplosiveKnockback	P_goods_fly_off	whole cs	3	3
+ExplosiveKnockback	P_container_thrown	whole cs	3	3
+ExplosiveKnockback	P_land_no_bump	whole cs	3	3
+ExplosiveKnockback	P_land_no_bump_pit	whole cs	3	3
+ExplosiveKnockback	P_gas_clumps	whole cs	3	3
+ExplosiveKnockback	sc_pawn_arc_carried_thing	other path, py entry, whole cs	1	1
+ExplosiveKnockback	sc_pawn_arc_bruise_sizes	other path, py entry, whole cs	1	1
+ExplosiveKnockback	sc_pawn_land_on_pawn_sizes	py entry, whole cs	2	2
+ExplosiveKnockback	sc_lookup_sources	def/patch, py entry, whole cs	2	2
+ExplosiveKnockback	sc_pawn_arc_sandbag_no_contact	other path, py entry, whole cs	1	1
+ExplosiveKnockback	sc_gas_chain_pawn_on_cover	other path, py entry, whole cs	1	1
+ExplosiveKnockback	sc_storeroom_mortar_rebound_legs	other path, py entry, whole cs	1	1
+ExplosiveKnockback	sc_blast_show	other path, py entry, whole cs	2	2
+ExplosiveKnockback	sc_settings_sweep_show_switches	other path, py entry, whole cs	1	1
+ExplosiveKnockback	sc_save_in_air	other path, py entry, whole cs	3	3
+ExplosiveKnockback	sc_walk_frames	py entry, whole cs	2	2
+FlowWorks	sc_dig_and_read	other path, py entry, whole cs	21	21
+FlowWorks	sc_dig_finds	cs folder, other path, py entry, whole cs	24	27
+FlowWorks	sc_fill_front	other path, py entry, whole cs	24	24
+FlowWorks	sc_fill_tiers	other path, py entry, whole cs	44	44
+FlowWorks	sc_one_surface	other path, py entry, whole cs	27	27
+FlowWorks	sc_source_draws	other path, py entry	0	0
+FlowWorks	sc_source_refills	other path, py entry	0	0
+FlowWorks	sc_lake_endless	other path, py entry	0	0
+FlowWorks	sc_canal_fire	other path, py entry, whole cs	32	32
+FlowWorks	sc_slime	other path, py entry, whole cs	31	31
+FlowWorks	sc_pawn_height	cs folder, other path, py entry, whole cs	32	35
+FlowWorks	sc_pit_reads	cs folder, other path, py entry, whole cs	53	57
+FlowWorks	sc_covered_pit	cs folder, other path, py entry, whole cs	36	40
+FlowWorks	sc_ways_out	other path, py entry, whole cs	31	31
+FlowWorks	sc_sluice	other path, py entry, whole cs	42	42
+FlowWorks	sc_hose_look	cs folder, other path, py entry, whole cs	19	60
+FlowWorks	sc_one_network	other path, py entry, whole cs	45	45
+FlowWorks	sc_trench_cover_pawns	py entry	0	0
+FlowWorks	sc_hung_bridge	cs folder, other path, py entry, whole cs	28	37
+FlowWorks	sc_ice	other path, py entry, whole cs	25	25
+FlowWorks	sc_river	cs folder, other path, py entry	0	10
+FlowWorks	sc_pit_crowd	py entry	0	0
+FlowWorks	sc_moat_walkers	py entry	0	0
+FlowWorks	sc_hole_prison	other path, py entry, whole cs	29	29
+FlowWorks	sc_toss_flame	other path, py entry, whole cs	44	44
+FlowWorks	sc_islands_walker	py entry	0	0
+FlowWorks	sc_walk_reload	other path, py entry	0	0
+FlowWorks	sc_walk_switch	other path, py entry	0	0
+FlowWorks	sc_walk_second_order	other path, py entry	0	0
+FlowWorks	sc_sprinkler_pump	other path, py entry	0	0
+FlowWorks	sc_faucet_drink	other path, py entry	0	0
+FlowWorks	OL_OWNER_LOOK_READS	py without entry, whole cs	18	18
+FlowWorks	sc_geyser_tub	other path, py entry, whole cs	35	35
+FlowWorks	sc_coating_wash	other path, py entry, whole cs	26	26
+FlowWorks	PIT_LOOK_1114_LIVE	py entry, whole cs	15	15
+FlowWorks	WATER_ONE_SURFACE_LIVE	py without entry, whole cs	3	3
+FlowWorks	LCB_LIT_CHEMFUEL_BLAST_THROWS	py entry, whole cs	2	2
+FlowWorks	sc_ladder_weight	py without entry	0	0
+FlowWorks	sc_tank_port_first_hose	other path, py without entry, whole cs	3	3
+FlowWorks	LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE	py entry	0	0
+FlowWorks	sc_tar_sheet_fire	py without entry, whole cs	3	3
+FlowWorks	sc_pipe_down_pit_wall	cs folder, other path, py entry	0	48
+FlowWorks	sc_pool_intake_lift	py entry, whole cs	2	2
+FlowWorks	sc_pump_station_gain	py entry, whole cs	2	2
+FlowWorks	sc_two_liquids_one_network	py entry, whole cs	1	1
+FlowWorks	sc_network_panel	py entry, whole cs	1	1
+FlowWorks	sc_tank_gauges	py entry, whole cs	1	1
+FlowWorks	sc_fountain_loop	other path, py entry	0	0
+FlowWorks	sc_fountain_liquids	other path, py entry	0	0
+FlowWorks	sc_canal_film_crops	cs folder, py entry, whole cs	1	7
+FlowWorks	sc_pour_spreads	cs folder, py entry, whole cs	1	7
+FlowWorks	sc_swale_soaks	def/patch, py entry	0	0
+FlowWorks	sc_rain_fills_moat	cs folder, py entry	0	6
+FlowWorks	sc_dig_controls	py entry, whole cs	3	3
+FlowWorks	sc_pit_depth_look	py entry, whole cs	2	2
+FlowWorks	sc_wet_sluice_face	cs folder, py entry	0	553
+FlowWorks	sc_hidden_body_sign	py entry, whole cs	1	1
+FlowWorks	sc_drawbridge_shores	py entry, whole cs	1	1
+FlowWorks	sc_steel_span_pawn	py entry, whole cs	1	1
+FlowWorks	sc_reel_deployed	cs folder, py entry	0	41
+FlowWorks	sc_works_rebuild_turn	def/patch, py entry	0	0
+FlowWorks	sc_every_switch_off	other path, py entry, whole cs	1	1
+GimmeSomeSlack	sc_conduit_invisible	other path, py entry, whole cs	36	36
+GimmeSomeSlack	sc_cords_slack	other path, py entry, whole cs	125	125
+GimmeSomeSlack	sc_no_sharp_turn	other path, py entry, whole cs	37	37
+GimmeSomeSlack	sc_walls	other path, py entry, whole cs	40	40
+GimmeSomeSlack	sc_junction_strips	other path, py entry, whole cs	37	37
+GimmeSomeSlack	sc_dense_tangle	other path, py entry, whole cs	36	36
+GimmeSomeSlack	sc_no_repeat	other path, py entry, whole cs	34	34
+GimmeSomeSlack	sc_true_to_grid	other path, py entry, whole cs	127	127
+GimmeSomeSlack	sc_cords_under_items	py entry, whole cs	34	34
+GimmeSomeSlack	sc_cut_ends	other path, py entry, whole cs	59	59
+GimmeSomeSlack	sc_rewire_cost	other path, py entry, whole cs	57	57
+GimmeSomeSlack	sc_spans	other path, py entry, whole cs	24	24
+GimmeSomeSlack	sc_fallen_span	other path, py entry, whole cs	16	16
+GimmeSomeSlack	sc_shock	other path, py entry, whole cs	23	23
+GimmeSomeSlack	sc_floor_end_shock	other path, py entry, whole cs	54	54
+GimmeSomeSlack	sc_shock_reach	other path, py entry, whole cs	51	51
+GimmeSomeSlack	sc_restring	other path, py entry, whole cs	30	30
+GimmeSomeSlack	sc_tap_theft	other path, py entry, whole cs	46	46
+GimmeSomeSlack	sc_four_looks	other path, py entry, whole cs	61	61
+GimmeSomeSlack	sc_settings	other path, py entry, whole cs	64	64
+GimmeSomeSlack	sc_gravship	other path, py entry, whole cs	48	48
+GimmeSomeSlack	sc_save_reload_wire_down	other path, py entry, whole mod	0	0
+GimmeSomeSlack	sc_shock_restring	other path, py entry, whole cs	24	24
+GimmeSomeSlack	sc_owner_change	other path, py entry, whole cs	14	14
+GimmeSomeSlack	sc_fuel_ignition	other path, py entry, whole cs	17	17
+GimmeSomeSlack	sc_statics_new_game	other path, py entry, whole cs	7	7
+GimmeSomeSlack	sc_removal_consequence	other path, py entry, whole cs	56	56
+GimmeSomeSlack	sc_stub_joins	py entry, whole cs	34	34
+GimmeSomeSlack	sc_battery_takes_looks	def/patch, py entry, whole cs	1	1
+GimmeSomeSlack	sc_ship_ground_wire_snaps	py entry, whole cs	2	2
+GimmeSomeSlack	sc_switch_off_ends	py entry, whole cs	38	38
+GimmeSomeSlack	sc_pole_icons_loaded	py entry, whole cs	14	14
+GimmeSomeSlack	sc_pole_south_of_tree	def/patch, py entry, whole cs	14	14
+GimmeSomeSlack	sc_no_roof_over_pole	def/patch, py entry, whole cs	15	15
+GimmeSomeSlack	sc_switch_light	py entry, whole cs	39	39
+GimmeSomeSlack	sc_restyle_whole_line	py entry, whole cs	2	2
+GimmeSomeSlack	sc_look_menu_icons	py entry, whole cs	2	2
+GimmeSomeSlack	sc_wall_lamp_looks	py entry, whole cs	4	4
+GimmeSomeSlack	P_MX_D00_n1_S0	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_D05_n10_S1	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_D10_n100_S2	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_D15_n1000_S3	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_C00_empty	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F00_T0_S0	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F04_T1_S0	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F11_T2_S3	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F13_T3_S1	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F18_T4_S2	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F21_T5_S1	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F25_T6_S1	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F30_T7_S2	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F33_T8_S1	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F39_T9_S3	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F42_T10_S2	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F47_T11_S3	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F51_T12_S3	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F54_T13_S2	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F56_T14_S0	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_F60_T15_S0	py entry, whole cs	34	34
+GimmeSomeSlack	P_MX_A04_N3_R12_fallen	py entry, whole cs	14	14
+GimmeSomeSlack	P_MX_A05_N3_R19_up	py entry, whole cs	14	14
+GimmeSomeSlack	P_MX_A06_N5_R6_fallen	py entry, whole cs	14	14
+GimmeSomeSlack	P_MX_A07_N5_R12_up	py entry, whole cs	14	14
+GimmeSomeSlack	P_MX_A08_N5_R19_cut	py entry, whole cs	16	16
+GimmeSomeSlack	P_MX_A09_N2_R6_cut	py entry, whole cs	16	16
+GimmeSomeSlack	P_MX_A10_N2_R12_fallen	py entry, whole cs	14	14
+GimmeSomeSlack	P_MX_A11_N2_R19_up	py entry, whole cs	14	14
+GimmeSomeSlack	P_MX_A12_N3_R6_fallen	py entry, whole cs	14	14
+GimmeSomeSlack	P_M1_conduit_transparent	py entry, whole cs	34	34
+GimmeSomeSlack	P_M1_cords_exist	py entry, whole cs	34	34
+GimmeSomeSlack	P_M1_node_census	py entry, whole cs	34	34
+GimmeSomeSlack	P_M1c_end_pieces	py entry, whole cs	34	34
+GimmeSomeSlack	P_M1h_cords_drawn_into_holes	py entry	0	0
+GimmeSomeSlack	P_M2b_no_vertex_unwalkable	py entry, whole cs	34	34
+GimmeSomeSlack	P_M2c_no_sharp_bends	py entry, whole cs	34	34
+GimmeSomeSlack	P_M6_overlay_lines_intact	py entry, whole cs	34	34
+GimmeSomeSlack	P_M5_local_invalidation	py entry, whole cs	34	34
+GimmeSomeSlack	P_M8_break_two_ends_live_dead	py entry, whole cs	36	36
+GimmeSomeSlack	P_M2_cords_only_within_net	py entry, whole cs	34	34
+GimmeSomeSlack	P_B1_rope_settle	py entry, whole cs	34	34
+GimmeSomeSlack	P_B6_tangle_lit_strips	py entry, whole cs	34	34
+GimmeSomeSlack	P_B3c_spark_rides_whip	py entry, whole cs	36	36
+GimmeSomeSlack	P_B3_whip_live_ends	py entry, whole cs	36	36
+GimmeSomeSlack	P_SW3_break_readout_off_no_glow_no_whip	py entry, whole cs	38	38
+GimmeSomeSlack	P_SW4_sparks_only_overlay_shut_no_glow	py entry, whole cs	38	38
+GimmeSomeSlack	P_B4b_sparks_thrown_ticking	py entry, whole cs	36	36
+GimmeSomeSlack	P_B4c_spark_intensity_scales_downed	py entry, whole cs	38	38
+GimmeSomeSlack	P_B4d_spark_budget_shared_visible_first	py entry, whole cs	38	38
+GimmeSomeSlack	P_M1e_machine_on_inwall_run_draws_a_cord	py entry, whole cs	34	34
+GimmeSomeSlack	P_M1f_machine_on_hidden_conduit_draws_none	py entry, whole cs	34	34
+GimmeSomeSlack	P_B7_ground_cords_never_sway	py entry, whole cs	36	36
+GimmeSomeSlack	P_B5_selection_highlight	py entry, whole cs	36	36
+GimmeSomeSlack	P_SW1_highlight_off_draws_no_ring	py entry, whole cs	36	36
+GimmeSomeSlack	P_SW2_lod_off_far_zoom_draws_full	py entry, whole cs	36	36
+GimmeSomeSlack	P_B8_lod_far_zoom	py entry, whole cs	36	36
+GimmeSomeSlack	P_B9_cutscene_guard_idle	py entry, whole cs	34	34
+GimmeSomeSlack	P_B6b_strips_dark_when_dead	py entry, whole cs	34	34
+GimmeSomeSlack	P_M10_tangle_threshold_setting	py entry, whole cs	36	36
+GimmeSomeSlack	P_M11_dive_through_setting	py entry, whole cs	36	36
+GimmeSomeSlack	P_M12a_slide_under_off_plug_on_cell_centre	py entry, whole cs	36	36
+GimmeSomeSlack	P_M12b_slide_under_on_plug_off_centre	py entry, whole cs	36	36
+GimmeSomeSlack	P_B13_hidden_conduit_hookup_not_drawn	py entry, whole cs	34	34
+GimmeSomeSlack	P_SW5_hide_hookup_off_leaves_vanilla_wire	py entry, whole cs	36	36
+GimmeSomeSlack	P_SW6_needless_loops_off_reaches_builder	py entry, whole cs	36	36
+GimmeSomeSlack	P_P1B_perf_rebuild	py entry, whole cs	34	34
+GimmeSomeSlack	P_A8_same_frame_dirty_not_dropped	py entry, whole cs	34	34
+GimmeSomeSlack	P_ST1_styles_textures_load	py entry, whole cs	42	42
+GimmeSomeSlack	P_ST2_switch_changes_textures	py entry, whole cs	42	42
+GimmeSomeSlack	P_ST3_extcord_colour_modes	py entry, whole cs	42	42
+GimmeSomeSlack	P_ST4_settings_roundtrip	py entry, whole cs	42	42
+GimmeSomeSlack	P_ST5_restore_default_and_master	py entry, whole cs	42	42
+GimmeSomeSlack	P_M8c_source_off_reads_dead_250	py entry, whole cs	34	34
+GimmeSomeSlack	P_M7_off_restores_vanilla	py entry, whole cs	36	36
+GimmeSomeSlack	P_M7b_on_again_invisible	py entry, whole cs	36	36
+GimmeSomeSlack	P_M13a_linked_one_net_across_gap	py entry, whole cs	14	14
+GimmeSomeSlack	P_M13b_far_consumer_powered	py entry, whole cs	14	14
+GimmeSomeSlack	P_M13c_unlink_two_nets_relink_one	py entry, whole cs	14	14
+GimmeSomeSlack	P_M13d_refusals	py entry, whole cs	14	14
+GimmeSomeSlack	P_M13e_hostile_mast_not_autolinked	py entry, whole cs	14	14
+GimmeSomeSlack	P_R1_span_altitude_above_pawns_below_blueprints	py entry, whole cs	14	14
+GimmeSomeSlack	P_R2_spans_and_heads_drawn	py entry, whole cs	14	14
+GimmeSomeSlack	P_M14_gap_control_without_fix	py entry, whole cs	14	14
+GimmeSomeSlack	P_M14a_remove_middle_both_ends_resolve	py entry, whole cs	14	14
+GimmeSomeSlack	P_M14b_dead_pole_drops_live_and_dead_cords	py entry, whole cs	14	14
+GimmeSomeSlack	P_M14c_live_tip_glows	py entry, whole cs	16	16
+GimmeSomeSlack	P_M15_explosion_cuts_span	py entry, whole cs	14	14
+GimmeSomeSlack	P_M15a_wire_down_alert_lists_cut	py entry, whole cs	15	15
+GimmeSomeSlack	P_M15b_restring_rejoins	py entry, whole cs	15	15
+GimmeSomeSlack	P_M15c_wire_down_alert_clears_on_restring	py entry, whole cs	15	15
+GimmeSomeSlack	P_M15e_restring_is_a_colonist_job	py entry, whole cs	21	21
+GimmeSomeSlack	P_M15f_restring_joined_run_one_look	py entry, whole cs	23	23
+GimmeSomeSlack	P_M15d_diagonal_cut_halves_meet_on_line	py entry, whole cs	14	14
+GimmeSomeSlack	P_R3_sway_proxy	py entry, whole cs	14	14
+GimmeSomeSlack	P_R3b_sway_looks_each_draw	py entry, whole cs	14	14
+GimmeSomeSlack	P_M19_tap_drains_one_way	py entry, whole cs	18	18
+GimmeSomeSlack	P_M19n_taps_off_control	py entry, whole cs	18	18
+GimmeSomeSlack	P_M19m_tap_mixed_net_connects_own_conduit	py entry, whole cs	46	46
+GimmeSomeSlack	P_PT_daily_call_unseen_costs_nothing	py entry	0	0
+GimmeSomeSlack	P_PT_daily_call_seen_costs_goodwill	py entry	0	0
+GimmeSomeSlack	P_PT_daily_call_removed_costs_nothing	py entry	0	0
+GimmeSomeSlack	P_M17_owner_change_cuts_cross_owner_wires	py entry, whole cs	14	14
+GimmeSomeSlack	P_M20a_fallen_wire_shock_flip	py entry, whole cs	23	23
+GimmeSomeSlack	P_M20b_fallen_wire_knockback_flip	py entry, whole cs	23	23
+GimmeSomeSlack	P_M20c_fallen_wire_ignites_flip	py entry, whole cs	17	17
+GimmeSomeSlack	P_M20e_shock_cells_die_with_wire	py entry, whole cs	23	23
+GimmeSomeSlack	P_M20d_keep_wires_setting_roundtrip	py entry, whole cs	14	14
+GimmeSomeSlack	P_M21a_cut_wires_on_owner_change_off_keeps_link	py entry, whole cs	14	14
+GimmeSomeSlack	P_M21b_cut_wires_on_owner_change_on_cuts_link	py entry, whole cs	14	14
+GimmeSomeSlack	P_M21c_drip_loops_off_plain_curve	py entry, whole cs	14	14
+GimmeSomeSlack	P_M21d_drip_loops_on_loop_samples	py entry, whole cs	14	14
+GimmeSomeSlack	P_M22a_kinetic_sway_on_swings_never_cuts	py entry, whole cs	14	14
+GimmeSomeSlack	P_M22b_kinetic_sway_off_does_nothing	py entry, whole cs	14	14
+GimmeSomeSlack	P_M21e_keep_wires_on_gravship_off_setting_state	py entry, whole cs	14	14
+GimmeSomeSlack	P_M21f_keep_wires_on_gravship_on_setting_state	py entry, whole cs	14	14
+GimmeSomeSlack	P_S1_pick_reaches_blueprint	py entry, whole cs	22	22
+GimmeSomeSlack	P_S2_blueprint_frame_building	py entry, whole cs	22	22
+GimmeSomeSlack	P_S3_god_mode	py entry, whole cs	22	22
+GimmeSomeSlack	P_S4_copy_carries_look	py entry, whole cs	22	22
+GimmeSomeSlack	P_S5_reinstall_keeps_look	py entry, whole cs	22	22
+GimmeSomeSlack	P_S8_legacy_unstyled_draws_default	py entry, whole cs	24	24
+GimmeSomeSlack	P_S8b_legacy_joined_to_styled_stores_look	py entry, whole cs	24	24
+GimmeSomeSlack	P_S6_spans_in_pole_look	py entry, whole cs	22	22
+GimmeSomeSlack	P_S9a_two_runs_two_styles	py entry, whole cs	37	37
+GimmeSomeSlack	P_S9b_bridge_largest_wins	py entry, whole cs	37	37
+GimmeSomeSlack	P_S9c_split_keeps_styles	py entry, whole cs	37	37
+GimmeSomeSlack	P_S9d_restyle_and_materials	py entry, whole cs	37	37
+GimmeSomeSlack	P_S10_legacy_default_materials	py entry, whole cs	36	36
+GimmeSomeSlack	P_S11_lamp_master_off_vanilla	py entry, whole cs	36	36
+GimmeSomeSlack	P_S12a_D1_legacy_run_one_look	py entry, whole cs	36	36
+GimmeSomeSlack	P_S12b_D7_bulk_spawn_cost	py entry, whole cs	47	47
+GimmeSomeSlack	P_S12c_D5_multilink_one_frame	py entry, whole cs	47	47
+GimmeSomeSlack	P_S12e_batched_links_merge	py entry, whole cs	47	47
+GimmeSomeSlack	P_S7_save_load_styles	py entry, whole cs	50	50
+GimmeSomeSlack	P_S12d_D4_pending_queue_save	py entry, whole cs	50	50
+GimmeSomeSlack	P_SC_doorway_run_is_one_cord	py entry, whole cs	34	34
+GimmeSomeSlack	P_SC_cut_never_powered_both_dead	py entry, whole cs	36	36
+GimmeSomeSlack	P_SC_cut_battery_each_side_both_live	py entry, whole cs	36	36
+GimmeSomeSlack	P_SC_bend_draws_no_joint_tee_draws_one	py entry, whole cs	34	34
+GimmeSomeSlack	P_SC_sparse_room_no_tangle	py entry, whole cs	34	34
+GimmeSomeSlack	P_SC_cords_all_slack	py entry, whole cs	34	34
+GimmeSomeSlack	P_SC_no_two_cords_alike	py entry, whole cs	34	34
+GimmeSomeSlack	P_SC_restring_drafted_no_job	py entry, whole cs	21	21
+GimmeSomeSlack	P_SC_restring_work_scheduler_takes_it	py entry, whole cs	21	21
+GimmeSomeSlack	P_SC_splicer_spared_bystander_shocked	py entry, whole cs	23	23
+GimmeSomeSlack	P_SC_dead_wire_shocks_nobody	py entry, whole cs	23	23
+GimmeSomeSlack	P_SC_floor_end_live_shocks	py entry, whole cs	54	54
+GimmeSomeSlack	P_SC_floor_end_dead_spares	py entry, whole cs	54	54
+GimmeSomeSlack	P_SC_floor_end_cord_behind_spares	py entry, whole cs	54	54
+GimmeSomeSlack	P_SC_floor_end_unfinished_run_bites	py entry, whole cs	54	54
+GimmeSomeSlack	P_SC_floor_end_bites_aerial_master_off	py entry, whole cs	54	54
+GimmeSomeSlack	P_SC_floor_end_every_end_over_spark_budget	py entry, whole cs	54	54
+GimmeSomeSlack	P_SC_floor_end_fixer_spared_other_builder_shocked	py entry, whole cs	54	54
+GimmeSomeSlack	P_SC_shock_reach_default_all	py entry, whole cs	51	51
+GimmeSomeSlack	P_SC_shock_reach_three_values	py entry, whole cs	51	51
+GimmeSomeSlack	P_SC_shock_switch_default_on	py entry	0	0
+GimmeSomeSlack	P_SC_shock_switch_off_keeps_reach	py entry	0	0
+GimmeSomeSlack	P_SC_shock_reach_deck_cord_per_value	py entry, whole cs	51	51
+GimmeSomeSlack	P_SC_dead_wire_lights_no_fuel	py entry, whole cs	17	17
+GimmeSomeSlack	P_SC_under_battery_dry	py entry, whole cs	34	34
+GimmeSomeSlack	P_SC_under_item_stack_dry	py entry, whole cs	34	34
+GimmeSomeSlack	P_SC_under_furniture_dry	py entry, whole cs	34	34
+GimmeSomeSlack	P_SC_under_junction_piece_dry	py entry, whole cs	34	34
+GimmeSomeSlack	P_SC_under_liquid_pit	py entry, whole cs	34	34
+GimmeSomeSlack	P_SC_cord_end_one_kind	py entry, whole cs	37	37
+GimmeSomeSlack	P_SC_box_stub_slope	py entry, whole cs	37	37
+GimmeSomeSlack	P_D1_zero_tick_rereads_same	py entry, whole cs	34	34
+GimmeSomeSlack	P_D2_fresh_builder_same	py entry, whole cs	34	34
+GimmeSomeSlack	P_SL1_save_landed_new_file_only	py entry, whole cs	1	1
+GimmeSomeSlack	P_SL2_save_names_no_class_of_ours	py entry, whole cs	56	56
+GimmeSomeSlack	P_SL3_after_load_census_equal	py entry, whole cs	56	56
+GimmeSomeSlack	P_WD_save_before_cut_refused	py entry	0	0
+GimmeSomeSlack	P_WD_reload_true_to_grid	py entry	0	0
+GimmeSomeSlack	P_WD_reload_live_dead_ends_equal	py entry	0	0
+GimmeSomeSlack	P_Z_log_budget	py entry, whole mod	0	0
+GimmeSomeSlack	P_SC_statics_clear_between_games	py entry, whole cs	7	7
+GimmeSomeSlack	P_GS1_keep_wires_on_gravship_on_aboard_span_flies	py entry, whole cs	14	14
+GimmeSomeSlack	P_GS1_keep_wires_on_gravship_off_aboard_span_taken_down	py entry, whole cs	14	14
+GimmeSomeSlack	P_GS2_prelaunch_cords_fail_on_landed_map	py entry	0	0
+GimmeSomeSlack	P_GS3_auto_link_on_keep_wires_off_span_stays_down	py entry, whole cs	14	14
+GimmeSomeSlack	sc_cord_entry_pump	py entry, whole cs	4	4
+GimmeSomeSlack	sc_every_switch_off	py entry, whole cs	2	2
+GimmeSomeSlack	sc_fallen_wire_curve_look	py entry, whole cs	2	2
+GimmeSomeSlack	sc_launch_warns_snapping_wires	py entry, whole cs	3	3
+GimmeSomeSlack	sc_rejoin_clears_cut_wire	py entry, whole cs	4	4
+GimmeSomeSlack	sc_severed_pole_clicks	py entry, whole cs	2	2
+GimmeSomeSlack	sc_lone_pole_broken_wires	py entry, whole cs	2	2
+Graffiti	sc_spree_corridor	py entry	0	0
+Graffiti	sc_spree_wall	py entry	0	0
+Graffiti	sc_spree_variety	py entry	0	0
+Graffiti	sc_wall_closeup	py entry	0	0
+Graffiti	sc_gallery	py entry	0	0
+Graffiti	sc_beauty_pair	py entry	0	0
+Graffiti	sc_art_skill	py entry	0	0
+Graffiti	sc_own_fun	py entry	0	0
+Graffiti	sc_rereads	py entry	0	0
+Graffiti	sc_mockery	py entry	0	0
+Graffiti	sc_tribute_memorial	py entry	0	0
+Graffiti	sc_answer_wall	py entry	0	0
+Graffiti	sc_scrub_protection	py entry	0	0
+Graffiti	sc_sigil	py entry	0	0
+Graffiti	sc_player_orders	py entry	0	0
+Graffiti	sc_hostile_thought	py entry	0	0
+Graffiti	sc_going_over	py entry	0	0
+Graffiti	sc_visitors	py entry	0	0
+Graffiti	sc_fights	py entry	0	0
+Graffiti	sc_temperament	py entry	0	0
+Graffiti	sc_settings	py entry	0	0
+Graffiti	sc_breach_toggle	py entry	0	0
+Graffiti	sc_wall_loss	py entry	0	0
+Graffiti	sc_lived_in_soak	py entry	0	0
+Graffiti	sc_walk	py entry	0	0
+Graffiti	P_A9	py entry, whole cs	1	1
+Graffiti	H1_IDEO_RELOAD	py entry, whole cs	1	1
+LeaningScrub	look_existing_home	py entry	0	0
+LeaningScrub	sc_wind_plain	py entry	0	0
+LeaningScrub	sc_gale_drawing	py entry	0	0
+LeaningScrub	sc_wind_audio	py entry	0	0
+LeaningScrub	sc_working_wind	py entry	0	0
+LeaningScrub	sc_gale_exposure	py entry	0	0
+LeaningScrub	sc_raid_weight	py entry	0	0
+LeaningScrub	sc_scent	py entry	0	0
+LeaningScrub	sc_fire_bias	py entry	0	0
+LeaningScrub	sc_stall_wait	py entry	0	0
+LeaningScrub	sc_concealment	py entry	0	0
+LeaningScrub	sc_lee_reveal	py entry	0	0
+LeaningScrub	sc_stall_predation	py entry	0	0
+LeaningScrub	sc_island_land	py entry	0	0
+LeaningScrub	sc_creep	py entry	0	0
+LeaningScrub	sc_home_routes	py entry	0	0
+LeaningScrub	sc_ordered_travel	py entry	0	0
+LeaningScrub	sc_vine_contact	py entry	0	0
+LeaningScrub	sc_dripping	py entry	0	0
+LeaningScrub	sc_twitcher	py entry	0	0
+LeaningScrub	sc_hollow	py entry	0	0
+LeaningScrub	sc_crown	py entry	0	0
+LeaningScrub	sc_rearing	py entry	0	0
+LeaningScrub	sc_walking	py entry	0	0
+LeaningScrub	sc_hoard	py entry	0	0
+LeaningScrub	sc_quench	py entry	0	0
+LeaningScrub	sc_sworn	py entry	0	0
+LeaningScrub	sc_shedding	py entry	0	0
+LeaningScrub	sc_strangler	py entry	0	0
+LeaningScrub	sc_weeper	py entry	0	0
+LeaningScrub	sc_sleeper	py entry	0	0
+LeaningScrub	sc_lure	py entry	0	0
+LeaningScrub	sc_smother_claim	py entry	0	0
+LeaningScrub	sc_cane_fuel	py entry	0	0
+LeaningScrub	sc_tree_landmark	py entry	0	0
+LeaningScrub	sc_tree_shed	py entry	0	0
+LeaningScrub	sc_tree_scratch	py entry	0	0
+LeaningScrub	sc_tree_healing	py entry	0	0
+LeaningScrub	sc_tree_bank	py entry	0	0
+LeaningScrub	sc_felt_comfort	py entry	0	0
+LeaningScrub	sc_tree_traces	py entry	0	0
+LeaningScrub	sc_native_cast	py entry	0	0
+LeaningScrub	sc_bloom	py entry	0	0
+LeaningScrub	sc_arm_regrowth	py entry	0	0
+LeaningScrub	sc_arm_food	py entry	0	0
+LeaningScrub	sc_thornhold_quill	py entry	0	0
+LeaningScrub	sc_thornhold_den	py entry	0	0
+LeaningScrub	sc_surrik	py entry	0	0
+LeaningScrub	sc_shokka	py entry	0	0
+LeaningScrub	sc_fuzzviper	py entry	0	0
+LeaningScrub	sc_ribbon_route	py entry	0	0
+LeaningScrub	sc_pillowmoss	py entry	0	0
+LeaningScrub	sc_tanglefuzz	py entry	0	0
+LeaningScrub	sc_cruststar	py entry	0	0
+LeaningScrub	sc_shirrel_flight	py entry	0	0
+LeaningScrub	sc_rollbug	py entry	0	0
+LeaningScrub	sc_ruins	py entry	0	0
+LeaningScrub	sc_vaporator	py entry	0	0
+LeaningScrub	sc_camps	py entry	0	0
+LeaningScrub	sc_stamping	py entry	0	0
+LeaningScrub	sc_maker	py entry	0	0
+LeaningScrub	sc_pyre_beliefs	py entry	0	0
+LeaningScrub	sc_pyre_ritual	py entry	0	0
+LeaningScrub	sc_settings	py entry	0	0
+LeaningScrub	sc_cuts	py entry	0	0
+LeaningScrub	sc_colony_walk	py entry	0	0
+LeaningScrub	sc_removed_save_preservation	py entry	0	0
+LeaningScrub	sc_acoustic_payload	py entry	0	0
+LeaningScrub	sc_proximity_hatch	py entry	0	0
+LeaningScrub	ix_route_growth	py entry	0	0
+LeaningScrub	ix_conceal_hunt	py entry	0	0
+LeaningScrub	ix_materials	py entry	0	0
+LeaningScrub	ix_fire_accountability	py entry	0	0
+LeaningScrub	ix_ecology_places	py entry	0	0
+LeaningScrub	floor_runtime	py entry	0	0
+LeaningScrub	floor_persistence	py entry	0	0
+LeaningScrub	floor_payload	py entry	0	0
+LeaningScrub	floor_visual	py entry	0	0
+LeaningScrub	floor_recovery	py entry	0	0
+Pyrelands	sc_burn_line_walks	followed cs parts, named cs parts, other path, py entry, whole cs	17	17
+Pyrelands	sc_fire_walks_with_wind	followed cs parts, named cs parts, other path, py entry, whole cs	9	9
+Pyrelands	sc_ash_watered	cs folder, followed cs parts, other path, py entry, whole cs	8	11
+Pyrelands	sc_burn_compounds	cs folder, followed cs parts, named cs parts, other path, py entry, whole cs	8	11
+Pyrelands	sc_grass_regreens	cs folder, followed cs parts, named cs parts, other path, py entry, whole cs	14	17
+Pyrelands	sc_scorchfruit	followed cs parts, named cs parts, other path, py entry, whole cs	8	8
+Pyrelands	sc_populations	followed cs parts, named cs parts, other path, py entry, whole cs	12	12
+Pyrelands	sc_ruins	followed cs parts, named cs parts, other path, py entry, whole cs	9	9
+Pyrelands	sc_firehawk	followed cs parts, other path, py entry, whole cs	13	13
+Pyrelands	sc_furnace	followed cs parts, other path, py entry, whole cs	12	12
+Pyrelands	sc_ashwallow	followed cs parts, named cs parts, other path, py entry, whole cs	12	12
+Pyrelands	sc_ullai	followed cs parts, other path, py entry, whole cs	8	8
+Pyrelands	sc_three_skies	followed cs parts, named cs parts, other path, py entry, whole cs	9	9
+Pyrelands	sc_no_rain	followed cs parts, other path, py entry, whole cs	8	8
+Pyrelands	sc_reload_keeps_the_burn	followed cs parts, named cs parts, other path, py entry, whole cs	8	8
+Pyrelands	sc_fire_sense	followed cs parts, other path, py entry, whole cs	9	9
+Pyrelands	sc_firefoam_sprayer	followed cs parts, named cs parts, other path, py entry, whole cs	10	10
+Pyrelands	sc_sand_shovel	cs folder, followed cs parts, other path, py entry, whole cs	7	8
+Pyrelands	sc_rite_hook_alone	followed cs parts, named cs parts, other path, py entry, whole cs	9	9
+Pyrelands	sc_heat_dome	followed cs parts, other path, py entry, whole cs	12	12
+Pyrelands	sc_fire_dusts_ash	followed cs parts, named cs parts, other path, py entry, whole cs	9	9
+Pyrelands	sc_flamefang_venom	explicit no cs, other path, py entry	0	0
+Pyrelands	sc_foreign_arrivals	followed cs parts, other path, py entry, whole cs	7	7
+Pyrelands	sc_firehawk_rewards	followed cs parts, other path, py entry, whole cs	14	14
+Pyrelands	P_startup_and_def_wiring	followed cs parts, named cs parts, py entry	2	2
+Pyrelands	P_mapgen_log	py entry, whole mod	0	0
+Pyrelands	P_grass_cover	followed cs parts, py entry, whole cs	10	10
+Pyrelands	P_animal_census	followed cs parts, named cs parts, py entry, whole cs	9	9
+Pyrelands	P_ambient_ash_drift	followed cs parts, py entry, whole cs	8	8
+Pyrelands	P_scorchfruit_produces	followed cs parts, named cs parts, py entry, whole cs	7	7
+Pyrelands	P_scorchfruit_spoils	followed cs parts, named cs parts, py entry, whole cs	7	7
+Pyrelands	P_furnace_room	followed cs parts, py entry, whole cs	13	13
+Pyrelands	P_ashfall_weather_accumulation	followed cs parts, named cs parts, py entry, whole cs	8	8
+Pyrelands	P_ashfall_drifts	followed cs parts, named cs parts, py entry, whole cs	8	8
+Pyrelands	P_blackrain	followed cs parts, named cs parts, py entry, whole cs	11	11
+Pyrelands	P_firefoam_aim	py without entry, whole cs	1	1
+Pyrelands	firehawk_first_sighting_letter	followed cs parts, py entry, whole cs	14	14
+Pyrelands	firehawk_crestfeather_yield	followed cs parts, py entry, whole cs	8	8
+Pyrelands	sc_fire_catches_and_runs	py entry, whole cs	3	3
+Pyrelands	sc_roofed_grass_declines	py entry, whole cs	1	1
+Pyrelands	sc_smoke_weather_chokes	cs folder, def/patch, py entry	0	61
+Pyrelands	sc_grass_seen_under_ash	py entry, whole cs	2	2
+WreckedMachines	sc_old_save	py entry, whole mod	0	0
+WreckedMachines	sc_menu_and_research	py entry, whole mod	0	0
+WreckedMachines	sc_no_handouts	py entry, whole mod	0	0
+WreckedMachines	sc_ruin_holds_wrecks	py entry, whole mod	0	0
+WreckedMachines	sc_rare_wreck_ordinary_map	py entry, whole mod	0	0
+WreckedMachines	sc_carry_wreck_home	py entry, whole mod	0	0
+WreckedMachines	sc_study_opens_first_project	py entry, whole mod	0	0
+WreckedMachines	sc_second_study	py entry, whole mod	0	0
+WreckedMachines	sc_repair_on_machine	py entry, whole mod	0	0
+WreckedMachines	sc_repair_cancelled	py entry, whole mod	0	0
+WreckedMachines	sc_levels_do_their_work	py entry, whole mod	0	0
+WreckedMachines	sc_levels_under_settings	py entry, whole mod	0	0
+WreckedMachines	sc_forge_plasteel	py entry, whole mod	0	0
+WreckedMachines	sc_cell_and_emanator	py entry, whole mod	0	0
+WreckedMachines	sc_component_gate	py entry, whole mod	0	0
+WreckedMachines	sc_three_looks_rows	py entry, whole mod	0	0
+WreckedMachines	sc_marks_agree	py entry, whole mod	0	0
+WreckedMachines	sc_switch_machine_off	py entry, whole mod	0	0
+WreckedMachines	sc_all_switches_off	py entry, whole mod	0	0
+WreckedMachines	sc_whole_journey	py entry, whole mod	0	0
+WreckedMachines	sc_whole_second_order	py entry, whole mod	0	0
+WreckedMachines	sc_uninstall_during_repair	py entry, whole mod	0	0
+WreckedMachines	sc_repair_needs_ground	py entry, whole mod	0	0
+WreckedMachines	sc_study_without_research_reinvented	py entry, whole mod	0	0
+WreckedMachines	sc_cannery_tier	py entry, whole mod	0	0
+WreckedMachines	sc_every_machine_onboarded	py entry, whole mod	0	0
+WreckedMachines	sc_caravan_wreck_home	py entry, whole mod	0	0
