@@ -17,9 +17,10 @@ Record the shape of each retained ticket that has no recorded split or outcome c
   `path-lacks:<repo path>::<text>`, or `cmd:<command>` (exit 0 for met, 1 for unmet). Include `fooled_by` with
   one concrete case that would pass the check while leaving the need unmet. See the check fail before the fix.
   A part already met takes `holds_why` with its evidence.
-- A route with `who`, `ask` and `resumes`. Use `owner` for one of his five acts or an ask supported by evidence,
-  `conductor` for an act reserved to that window or a decision between goals, `judge` for an independent taste
-  call, and `review` for a look in a sitting with the owner. The answerer updates the split to record the answer.
+- A route with `who`, `ask` and `resumes`. The answerer updates the split to record the answer.
+  Use `owner` for one of his five acts or an ask supported by evidence.
+  Use `conductor` for an act reserved to that window or a decision between goals.
+  Use `judge` for an independent taste call. Use `review` for a look in a sitting with the owner.
 
 Write the split with `python3 src/RimMandrake/rimflow/cli.py shape {item} --parts '<json list>' --seat BENCH
 --why "<work run or bundle ID>" --publish`. A check part uses `name`, `effect`, and `fooled_by`. A routed part
