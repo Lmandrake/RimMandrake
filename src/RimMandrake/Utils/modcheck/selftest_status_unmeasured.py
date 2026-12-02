@@ -107,15 +107,40 @@ def main():
     finally:
         status.LOG_PATH = real
 
-    # env_verify_check: an UNMEASURED run did not prove the environment, and is not a FAIL of it either
+    # env_verify_check: every core contract promise (argv, missing entry, stale hash, env_commit_time gate,
+    # all REAL verdicts, UNMEASURED, REFUSED, and real git lookup via env_commit_time)
     import env_verify_check as EV
     import runner
     saved = (status.load, status.mod_hash, runner.find_mod_dir, EV.env_commit_time)
     try:
+        armoury_dir = runner.find_mod_dir("Armoury")
+        check(isinstance(EV.env_commit_time(armoury_dir), int) and EV.env_commit_time(armoury_dir) > 0,
+              "env_verify_check: env_commit_time reads a committed modcheck_env.py timestamp")
+        check(EV.env_commit_time(HERE) is None,
+              "env_verify_check: env_commit_time returns None when modcheck_env.py has no commit")
+        check(EV.main([]) == EV.UNMEASURED and EV.main(["A", "B"]) == EV.UNMEASURED,
+              "env_verify_check: wrong argv count exits 2 (UNMEASURED)")
+
         status.mod_hash = lambda d: "h"
         runner.find_mod_dir = lambda m: tmp
+        EV.env_commit_time = lambda d: 10
+        status.load = lambda: {}
+        check(EV.main(["M"]) == EV.UNMEASURED, "env_verify_check: missing status entry exits 2")
+
+        status.load = lambda: {"M": {"hash": "stale", "ts": 20, "status": "GREEN", "run_id": "M@1"}}
+        check(EV.main(["M"]) == EV.UNMEASURED, "env_verify_check: stale hash exits 2")
+
+        for ts, why in ((5, "older than env"), (10, "equal to env commit"), (None, "missing ts")):
+            status.load = lambda ts=ts: {"M": {"hash": "h", "ts": ts, "status": "GREEN", "run_id": "M@1"}}
+            check(EV.main(["M"]) == EV.UNMEASURED, "env_verify_check: entry %s exits 2" % why)
+
+        EV.env_commit_time = lambda d: None
+        status.load = lambda: {"M": {"hash": "h", "ts": 20, "status": "GREEN", "run_id": "M@1"}}
+        check(EV.main(["M"]) == EV.UNMEASURED, "env_verify_check: uncommitted modcheck_env.py exits 2")
+
         EV.env_commit_time = lambda d: 1
-        for st, want in (("UNMEASURED", EV.UNMEASURED), ("RED", EV.PASS), ("REFUSED", EV.FAIL)):
+        for st, want in (("UNMEASURED", EV.UNMEASURED), ("GREEN", EV.PASS), ("RED", EV.PASS),
+                         ("DRAFT-CHECKLIST", EV.PASS), ("PENDING-OWNER-REVIEW", EV.PASS), ("REFUSED", EV.FAIL)):
             status.load = lambda st=st: {"M": {"hash": "h", "ts": 10, "status": st, "run_id": "M@1",
                                                "unmeasured": "no component recorded" if st == "UNMEASURED" else None}}
             check(EV.main(["M"]) == want, "env_verify_check: a %s entry exits %d" % (st, want))
