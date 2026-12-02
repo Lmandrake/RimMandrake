@@ -1,24 +1,36 @@
 {
   "schema": 1,
   "mod": "Ignition",
-  "version": "UNMEASURED",
-  "stage": "designer",
-  "stage_label": "Designer (Stage 1)",
-  "since": "UNMEASURED",
-  "since_from": "no dated journal heading names it",
+  "version": "0.1.0",
+  "stage": "preflight",
+  "stage_label": "Preflight (Stage 2)",
+  "since": "2026-12-01T23:56:28-08:00",
+  "since_from": "next-version by RUNNER",
   "at_door": false,
   "seeded": {
-    "at": "2026-12-01T23:54:01-08:00",
-    "by": "maturation.py seed",
-    "stage_read_from": "journal",
-    "stage_line": "Stage 1 Designer. The design lock is the exit",
-    "run_records": "UNMEASURED"
+    "at": "2026-12-01T23:56:28-08:00",
+    "by": "maturation.py next-version",
+    "from_version": "UNMEASURED",
+    "previous": "version/stage_record_UNMEASURED.json"
   },
   "cycles": {
     "visit": 0,
     "total": 0
   },
   "pre_human_arrivals": 0,
-  "moves": [],
-  "spend": []
+  "spend": [],
+  "moves": [
+    {
+      "from": "UNMEASURED at designer",
+      "to": "preflight",
+      "at": "2026-12-01T23:56:28-08:00",
+      "by": "RUNNER",
+      "why": "the program reads the locked Design Version",
+      "version_from": "UNMEASURED",
+      "version_to": "0.1.0",
+      "confirmed": {
+        "program_exit": true
+      }
+    }
+  ]
 }

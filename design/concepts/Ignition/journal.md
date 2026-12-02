@@ -2,7 +2,7 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stage 1 Designer. The design lock is the exit.
+- **Stage now:** Stage 2, preflight, since 2026-12-01 11:56 PM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
@@ -38,3 +38,10 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - The ember warning and player fire-history marks stay outside the lock. The lethal exposure warning remains.
 - The first fire weather is the visible convective column and bounded inflow. The following version list
   holds the wider weather work and the original menu rows.
+
+### 2026-12-01 11:56 PM PST, version change: UNMEASURED to 0.1.0 (by RUNNER)
+
+- Why: the program reads the locked Design Version
+- The UNMEASURED record (at Designer (Stage 1)) is kept as `version/stage_record_UNMEASURED.json`.
+- Was, "Stage now": - **Stage now:** Stage 1 Designer. The design lock is the exit.
+- Record: `version/stage_record.json`.
