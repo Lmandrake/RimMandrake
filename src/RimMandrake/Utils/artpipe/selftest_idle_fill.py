@@ -11,6 +11,7 @@ Codex call is touched: every effect is injected.
 from __future__ import annotations
 
 import errno
+import fcntl
 import json
 import os
 import sys
@@ -87,6 +88,24 @@ def main() -> int:
         IF.tick(st, low_water=3, cap=40, max_age_h=20, dry=False, build=f3.build, submit=f3.submit)
         check("stale list (>max_age_h) is rebuilt before feeding", len(f3.built) == 1, str(f3.built))
 
+        # a failed rebuild with a previous list falls back to that list (idle_fill.py docstring step 2)
+        os.utime(lst, (old, old))
+        f_fb = Fake(filed=1)
+        def fail_rebuild(out_dir):
+            raise RuntimeError("census failed")
+        r_fb = IF.tick(st, low_water=3, cap=40, max_age_h=20, dry=False, build=fail_rebuild, submit=f_fb.submit)
+        check("failed rebuild falls back to previous list and still feeds",
+              r_fb["action"] == "FED" and r_fb["jobs_list"] == str(lst) and not r_fb["rebuilt"]
+              and "build_error" in r_fb and len(f_fb.submitted) == 1, str(r_fb))
+
+        # concurrent tick while .lock is held -> LOCKED, builds/submits nothing
+        f_lk = Fake(filed=1)
+        with (st / IF.LIST_DIR / ".lock").open("w") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            r_lk = IF.tick(st, low_water=3, cap=40, max_age_h=20, dry=False, build=f_lk.build, submit=f_lk.submit)
+        check("contended .lock reads LOCKED and does not build or submit",
+              r_lk["action"] == "LOCKED" and not f_lk.built and not f_lk.submitted, str(r_lk))
+
     with tempfile.TemporaryDirectory() as t:
         st = state(Path(t), pending=2, active=2)
         f = Fake()
@@ -141,6 +160,12 @@ def main() -> int:
             return {"rc": 0, "filed": 0, "tail": ["backing off: 4 429 lines in the artpipe journal; filing nothing"]}
         r = IF.tick(st, low_water=3, cap=40, max_age_h=20, dry=False, build=f.build, submit=backoff_submit)
         check("a 429 back-off reads BACKOFF_429, not NOTHING_OWED", r["action"] == "BACKOFF_429", str(r))
+
+        def nonzero_submit(jobs, cap, dry):
+            return {"rc": 1, "filed": 0, "tail": ["donor_regen_jobs crashed"]}
+        r = IF.tick(st, low_water=3, cap=40, max_age_h=20, dry=False, build=f.build, submit=nonzero_submit)
+        check("a non-zero submit rc reads SUBMIT_FAILED, not NOTHING_OWED",
+              r["action"] == "SUBMIT_FAILED" and r["submit_rc"] == 1, str(r))
 
         def requeue_submit(jobs, cap, dry):
             (st / "pending" / "requeued.json").write_text("{}")   # failed-pool requeue: no 'job(s) filed' line
