@@ -124,7 +124,7 @@ def t_whole_jobs_appear_in_work_in_hand():
         assert not WJ.unit_reading(), "the continuous reviewer has its own status source"
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
-        for name, item in (("one", ITEM), ("two", ITEM + "_TWO")):
+        for name, item in (("one", ITEM), ("two", ITEM + "_TWO"), ("ended", ITEM + "_ENDED")):
             job = root / name
             job.mkdir()
             (job / "item.txt").write_text(item + "\n")
@@ -133,6 +133,7 @@ def t_whole_jobs_appear_in_work_in_hand():
         arch = WJ.local_runs(WR.ARCH, roots=(root,), units={
             "rm-codex-job-one": dict(active=True, at=now-4000),
             "rm-gemini-job-two": dict(active=True, at=now-4000),
+            "rm-codex-job-ended": dict(active=False, at=now-4000, ended=now-900),
         })
         assert {r["provider"] for r in arch["records"]} == {"Codex", "Gemini"}, arch
         evs = [{"event": "file", "seat": "BENCH", "id": row["item"], "title": "Whole proof",
@@ -141,8 +142,9 @@ def t_whole_jobs_appear_in_work_in_hand():
             # The same ticket can also have a Workshop record. It counts once.
             lf = {"_evs": evs, "records": [arch["records"][0]], "errors": []}
             d = MN.trend(lf, [], now, True)
-        assert d["worked"][-1] == 2 and d["worked"][-2] == 2, d
-        assert all(d["where"][row["item"]][1] == "worked" for row in arch["records"]), d
+        # The ended job spans the last full-hour sample and finishes before now.
+        assert d["worked"][-2:] == [3, 2], d["worked"][-2:]
+        assert all(d["where"][item][1] == "worked" for item in (ITEM, ITEM + "_TWO")), d
         graph = MT.block(d)
         assert f"Codex on Archmagi · {ITEM}" in graph
         assert f"Gemini on Archmagi · {ITEM}_TWO" in graph
