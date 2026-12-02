@@ -39,6 +39,12 @@ plutil -lint "$DEST"
 
 UID_NUM="$(id -u)"
 launchctl bootout "gui/${UID_NUM}/${LABEL}" 2>/dev/null || true
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+  if ! launchctl print "gui/${UID_NUM}/${LABEL}" >/dev/null 2>&1; then
+    break
+  fi
+  sleep 0.5
+done
 launchctl bootstrap "gui/${UID_NUM}" "$DEST"
 echo "INSTALLED $DEST"
 echo "STATE_DIR $STATE_DIR"
