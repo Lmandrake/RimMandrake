@@ -98,7 +98,8 @@ expect(cc.parse_wer(cc.SENTINEL + "\n{\"records\":5}") == (5, []), "parse_wer re
 NOMSG = {"utc": "2026-10-26T15:37:00Z", "id": 1000, "msg": None, "props": ["RimWorldWin64.exe", "2021.3.30", "0x6527a0b1", "ntdll.dll"]}
 NOMSG1001 = {"utc": "2026-10-26T15:37:01Z", "id": 1001, "msg": None, "props": ["0", "0", "APPCRASH", "Not available", "0", "RimWorldWin64.exe"]}
 expect(cc.wer_crashes([NOMSG, NOMSG1001], SINCE) == [NOMSG, NOMSG1001], "events with a null Message still count via Properties")
-expect("APPCRASH" in cc._summary(NOMSG1001), "null-Message Event 1001 summary still names the event via Properties")
+_, nomsg_lines = run([NOMSG1001])
+expect("APPCRASH" in nomsg_lines[1][1], "null-Message Event 1001 summary still names the event via Properties")
 try:
     cc.parse_wer(cc.SENTINEL)
     expect(False, "sentinel alone must raise")
@@ -117,6 +118,10 @@ WIN_APPDATA = "C:/Users/Example/AppData"
 WIN_LOW = "/".join([WIN_APPDATA, "LocalLow", *GAME_PARTS]).replace("/", "\\")
 WIN_ROOT = os.path.join(WIN_APPDATA, "Local", "Temp", *GAME_PARTS, "Crashes")
 expect(cc.crash_root(WIN_LOW, {}) == WIN_ROOT, "crash_root preserves AppData root for backslash Windows paths")
+WSL_APPDATA = "/mnt/c" + WIN_APPDATA[2:]
+WSL_LOW = "/".join([WSL_APPDATA, "LocalLow", *GAME_PARTS])
+WSL_ROOT = os.path.join(WSL_APPDATA, "Local", "Temp", *GAME_PARTS, "Crashes")
+expect(cc.crash_root(WSL_LOW, {}) == WSL_ROOT, "crash_root preserves AppData root for WSL paths")
 expect(cc.crash_root("/mnt/d/ClaudeWork/rimmandrake/instances/b", {"RM_GAME_A_LOGDIR": WIN_LOW}) == WIN_ROOT,
        "crash_root of a second game preserves AppData root when RM_GAME_A_LOGDIR uses backslashes")
 
