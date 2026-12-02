@@ -427,6 +427,7 @@ def _build_suite():
 
     @suite.chain("map_mechanics")
     def map_mechanics(t):
+        blocked = t.upstream_failed
         for name, toggle, why in (
             ("gas_emitters_and_gas_effects", "gasEmittersEnabled",
              "missing instrument: a spawnable emitter ThingDef (this kit ships only abstract gas bases; content mods own the concrete ones) "
@@ -464,7 +465,7 @@ def _build_suite():
              "and a static_call hook for RM_GenStep_*"),
         ):
             with t.component(name, toggle=toggle):
-                if _live(t):
+                if t.session is not None and not blocked:
                     _unmeasured(t, why)
 
     # ---------------------------------------------------------------- LAUNCH_HELD_COLONIST_WARNING_1
