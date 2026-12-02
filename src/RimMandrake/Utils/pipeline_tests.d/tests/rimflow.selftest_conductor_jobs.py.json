@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_conductor_jobs.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/rimflow/run_*_job.py",
+    "src/RimMandrake/rimflow/job_clone_return.py",
+    "src/RimMandrake/rimflow/run_store.py",
+    "src/RimMandrake/rimflow/clone_park.py"
+  ]
+}

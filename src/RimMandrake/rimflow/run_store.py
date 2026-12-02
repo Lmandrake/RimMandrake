@@ -339,9 +339,10 @@ class Effects(object):
             return None, "its git-less tree could not be kept aside: %s" % str(e)
         return out, None
 
-    def bundle_clone(self, item, c):
+    def bundle_clone(self, item, c, *, upstream=None):
         """Everything no remote has, on the store's disk, before a clone goes. -> the bundle dir, None when there is
         nothing. Raises when it cannot be sure: the caller then keeps the clone, and no half-written bundle stays.
+        With upstream, use that branch as the base for commits, including job commits that landed on other branches.
         RELENTLESS_BUNDLES_FIX_FOURTEEN_GIG_PATCHES (2026-11-04): a scratch clone whose fetch failed after its `clone
         --no-checkout` had a .git, no index and no tree; every tracked file read as deleted, and three --binary patches each
         carried the whole 3.9 GB tree as preimage (14 GB a bundle, three bundles). So: no index means never checked out
@@ -352,7 +353,8 @@ class Effects(object):
         if unchecked:       # read-tree without -u writes only the index: present files then read as clean or changed
             self.git_ok(c, "read-tree", "HEAD")
         paths = self.changed_paths(c)
-        commits = self.git_ok(c, "rev-list", "HEAD", "--branches", "--tags", "--not", "--remotes").strip()
+        base = ["--not", upstream or "--remotes"]
+        commits = self.git_ok(c, "rev-list", "HEAD", "--branches", "--tags", *base).strip()
         stash = self.git_ok(c, "stash", "list", "--format=%H").split()
         ignored = self.ignored_paths(c)
         deleted = [] if unchecked else [p for p in self.git_ok(c, "diff", "--name-only", "-z", "--no-renames",
@@ -372,13 +374,13 @@ class Effects(object):
             out, n = os.path.join(home, "bundles", "%s-%s-%d" % (stamp, os.path.basename(c), n)), n + 1
         os.makedirs(out)
         try:
-            self._bundle_write(c, out, paths, deleted, ignored, commits, stash)
+            self._bundle_write(c, out, paths, deleted, ignored, commits, stash, base)
         except BaseException:
             shutil.rmtree(out, ignore_errors=True)
             raise
         return out
 
-    def _bundle_write(self, c, out, paths, deleted, ignored, commits, stash):
+    def _bundle_write(self, c, out, paths, deleted, ignored, commits, stash, base):
         real = [p for p in paths if not p.startswith(POOL_NOISE)]
         untracked = self.git_ok(c, "ls-files", "-z", "--others", "--exclude-standard").split("\0")
         untracked = [p for p in untracked if p]
@@ -421,7 +423,7 @@ class Effects(object):
             self.git_ok(c, "update-ref", "refs/rm-stash/%d" % i, sha)
         if commits or stash:
             open(os.path.join(out, "carry"), "w").close()
-            r = self.git(c, "bundle", "create", os.path.join(out, "commits.bundle"), "HEAD", "--all", "--not", "--remotes")
+            r = self.git(c, "bundle", "create", os.path.join(out, "commits.bundle"), "HEAD", "--exclude=refs/remotes/*", "--all", *base)
             if r.returncode:
                 raise RuntimeError("git bundle: %s" % r.stderr)
         size = bundle_bytes(out)

@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Exercise both job entry points with fake providers and small, real Git repositories."""
+import contextlib
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import run_codex_job as codex
+import run_gemini_job as gemini
+
+CODEX_RESULT = {"rc": 0, "summary": "Codex output. " * 300 + "End of result."}
+
+
+def git(cwd, *args):
+    return subprocess.check_output(["git", *args], cwd=cwd, stderr=subprocess.PIPE, text=True).strip()
+
+
+@contextlib.contextmanager
+def job_fixture():
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        pool = base / "scratch"
+        clone = pool / "BENCH" / f"cx-conductor-test-{base.name}"
+        clone.parent.mkdir(parents=True)
+        remote = base / "remote.git"
+        git(base, "init", "--bare", "-b", "main", str(remote))
+        git(base, "clone", str(remote), str(clone))
+        git(clone, "config", "user.name", "Job test")
+        git(clone, "config", "user.email", "job-test@example.invalid")
+        (clone / "tracked").write_text("landed\n")
+        git(clone, "add", "tracked")
+        git(clone, "commit", "-m", "landed")
+        git(clone, "push", "origin", "main")
+        job = base / "jobs/example"
+        job.mkdir(parents=True)
+        (job / "item.txt").write_text("CONDUCTOR_JOB_TEST")
+        (job / "prompt.md").write_text("Job {job} in {clone}.")
+        (job / "DONE.md").touch()
+        bin_dir = base / "bin"
+        bin_dir.mkdir()
+        systemctl = bin_dir / "systemctl"
+        systemctl.write_text('#!/bin/sh\nprintf "%s" "$TEST_JOB_UNITS"\n')
+        systemctl.chmod(0o755)
+        with patch.dict(os.environ, {"RM_SCRATCH_ROOT": str(pool), "RM_RUNS_ROOT": str(base / "runs"),
+                                     "PATH": str(bin_dir) + os.pathsep + os.environ["PATH"], "TEST_JOB_UNITS": ""}):
+            yield job, clone, remote
+
+
+def run_job(runner, job, clone, *, own_unit=False, exit_code=0):
+    expected = f"Job {job} in {clone}."
+
+    def fake_codex(cwd, prompt, *paths, **kwargs):
+        assert cwd == str(clone) and prompt == expected + codex.RULES.replace("{clone}", str(clone))
+        return CODEX_RESULT
+
+    def fake_agy(argv, cwd, **kwargs):
+        assert cwd == str(clone)
+        assert argv == [sys.executable, "--print", expected, "--model", gemini.GL.DEFAULT_MODEL,
+                        "--dangerously-skip-permissions"]
+        assert kwargs.get("timeout"), "the Gemini round needs the lane's hang guard"
+        return SimpleNamespace(returncode=0)
+
+    read_text = Path.read_text
+
+    def fake_cgroup(path, *args, **kwargs):
+        if path == Path("/proc/self/cgroup"):
+            provider = "codex" if runner is codex else "gemini"
+            return f"0::/user.slice/rm-{provider}-job-{job.name}.service\n"
+        return read_text(path, *args, **kwargs)
+
+    with patch.object(sys, "argv", [runner.__file__, str(job)]), \
+            patch.object(runner.CL, "make_clone", return_value=str(clone)) as make_clone, \
+            patch.object(codex.CL, "run_codex", fake_codex), patch.object(gemini, "AGY", sys.executable), \
+            patch.object(gemini, "subprocess", SimpleNamespace(run=fake_agy, DEVNULL=subprocess.DEVNULL)), \
+            (patch.object(Path, "read_text", fake_cgroup) if own_unit else contextlib.nullcontext()), \
+            contextlib.redirect_stdout(io.StringIO()):
+        try:
+            runner.main()
+        except SystemExit as exc:
+            assert exc.code == exit_code, exc.code
+        if (job / "cwd.txt").exists():
+            make_clone.assert_not_called()
+    return json.loads((job / "done.json").read_text())
+
+
+def t_an_owned_clone_returns_with_its_work_saved():
+    for runner in (codex, gemini):
+        with job_fixture() as (job, clone, _):
+            provider = "codex" if runner is codex else "gemini"
+            units = f"rm-{provider}-job-{job.name}.service loaded active running own job\n"
+            with patch.dict(os.environ, TEST_JOB_UNITS=units):
+                receipt = run_job(runner, job, clone, own_unit=True)
+            assert not clone.exists(), receipt
+            assert receipt["clone_return"] == {"status": "freed"}, receipt
+            if runner is codex:
+                assert receipt["run"] == repr(CODEX_RESULT), "done.json lost the end of the Codex result"
+        with job_fixture() as (job, clone, remote):
+            (clone / "tracked").write_text("committed locally\n")
+            git(clone, "commit", "-am", "local")
+            commit = git(clone, "rev-parse", "HEAD")
+            (clone / "tracked").write_text("staged only\n")
+            git(clone, "add", "tracked")
+            (clone / "tracked").unlink()
+            binary = b"\x00\x01untracked"
+            (clone / "new").write_bytes(binary)
+            returned = run_job(runner, job, clone)["clone_return"]
+            assert returned["status"] == "freed" and not clone.exists(), returned
+            bundle = Path(returned["bundle"])
+            assert "staged only" in (bundle / "index.patch").read_text()
+            recovered = remote.parent / "recovered"
+            git(remote.parent, "clone", str(remote), str(recovered))
+            git(recovered, "fetch", str(bundle / "commits.bundle"), "HEAD")
+            assert git(recovered, "rev-parse", "FETCH_HEAD") == commit
+            git(recovered, "checkout", "--detach", commit)
+            assert Path(returned["patch"]) == job / "patch.diff"
+            git(recovered, "apply", returned["patch"])
+            assert (recovered / "new").read_bytes() == binary and not (recovered / "tracked").exists()
+    with job_fixture() as (job, clone, _):
+        (job / "DONE.md").unlink()
+        (clone / "tracked").write_text("on a topic branch\n")
+        git(clone, "commit", "-am", "topic")
+        git(clone, "push", "origin", "HEAD:refs/heads/topic")
+        commit = git(clone, "rev-parse", "HEAD")
+        receipt = run_job(gemini, job, clone, exit_code=1)
+        assert receipt["state"].startswith("stalled:") and not clone.exists(), receipt
+        bundle = Path(receipt["clone_return"]["bundle"], "commits.bundle")
+        assert commit in git(bundle.parent, "bundle", "list-heads", str(bundle), "HEAD")
+    with job_fixture() as (job, clone, _):
+        (job / "progress.md").mkdir()
+        try:
+            run_job(gemini, job, clone)
+        except IsADirectoryError:
+            receipt = json.loads((job / "done.json").read_text())
+            assert receipt["state"] == "runner failed" and not clone.exists(), receipt
+        else:
+            raise AssertionError("an unreadable progress file was reported as empty")
+
+
+def t_a_clone_stays_when_return_is_unsafe():
+    with job_fixture() as (job, clone, remote):
+        for marker in ("rebase-merge", "CHERRY_PICK_HEAD", "MERGE_HEAD"):
+            operation = clone / ".git" / marker
+            operation.touch()
+            returned = run_job(codex, job, clone)["clone_return"]
+            assert returned["status"] == "kept" and marker in returned["reason"] and clone.is_dir(), returned
+            operation.unlink()
+        for cwd, args in ((clone, []), (remote.parent, [str(clone)])):
+            with subprocess.Popen([sys.executable, "-c", "import sys; sys.stdin.read()", *args],
+                                  cwd=cwd, stdin=subprocess.PIPE) as process:
+                returned = run_job(codex, job, clone)["clone_return"]
+                assert returned["status"] == "kept" and str(process.pid) in returned["reason"] and clone.is_dir(), returned
+        other = job.parent / "another_gemini"
+        other.mkdir()
+        (other / "clone.txt").write_text(str(clone))
+        units = f"rm-gemini-job-another.service loaded active running [systemd-run] python3 run_gemini_job.py {other}\n"
+        with patch.dict(os.environ, TEST_JOB_UNITS=units):
+            returned = run_job(codex, job, clone)["clone_return"]
+            assert returned["status"] == "kept" and "rm-gemini-job-another.service" in returned["reason"], returned
+        broken = remote.with_name("missing.git")
+        git(clone, "remote", "set-url", "origin", str(broken))
+        returned = run_job(codex, job, clone)["clone_return"]
+        assert returned["status"] == "kept" and "fetch" in returned["reason"] and clone.is_dir(), returned
+
+
+def t_a_borrowed_directory_stays():
+    for runner in (codex, gemini):
+        with job_fixture() as (job, clone, _):
+            (job / "cwd.txt").write_text(str(clone))
+            returned = run_job(runner, job, clone)["clone_return"]
+            assert returned["status"] == "borrowed" and clone.is_dir(), returned
+
+
+def main():
+    for test in (t_an_owned_clone_returns_with_its_work_saved, t_a_clone_stays_when_return_is_unsafe,
+                 t_a_borrowed_directory_stays):
+        test()
+        print("PASS", test.__name__)
+
+
+if __name__ == "__main__":
+    main()

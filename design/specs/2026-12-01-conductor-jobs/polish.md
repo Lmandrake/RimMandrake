@@ -1,0 +1,1 @@
+- `src/RimMandrake/Utils/selftest_treecheck_slots.py` reported a missing unreadable-load message on the first publish run and passed when the door reran the same commit.

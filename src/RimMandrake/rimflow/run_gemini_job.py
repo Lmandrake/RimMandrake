@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""One whole Gemini job in a scratch clone of its own, sent by the Conductor directly (the owner's order of 2026-12-01:
+work a whole item in Gemini, "as self-reliant as we dare"). Usage: run_gemini_job.py <job folder>.
+
+The job folder holds prompt.md (may use {clone} and {job}) and item.txt (the ledger item). It may hold model.txt (a
+gemini- model name; default: gemini_lane.DEFAULT_MODEL). It receives clone.txt, round_<n>.answer.md, round_<n>.err.log,
+rounds.jsonl, done.json and a patch.diff when there are worktree changes. The job itself writes progress.md, state.md and DONE.md.
+
+A round is one fresh agy session (no --continue: a fresh session cannot pick up another conversation of this machine).
+Each round reads state.md and progress.md first, so the work goes on from the files, not from a carried context.
+The rounds end when DONE.md exists, or when a round added no line to progress.md. That second stop guards one danger:
+a session that no longer moves the work would burn the Gemini allowance in a loop with nothing to show.
+Each round uses the Gemini lane's hang guard. The job publishes its own work."""
+import json
+import os
+import subprocess
+import sys
+import time
+
+from job_clone_return import finish_job, working_directory
+
+REPO = "/home/mandrake/rm/bench"
+sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+import codex_lane as CL  # noqa: E402
+import gemini_lane as GL  # noqa: E402
+
+AGY = os.path.expanduser("~/.local/bin/agy")
+
+
+def count_lines(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            lines = f.read().splitlines()
+    except FileNotFoundError:
+        lines = ()
+    return sum(bool(line.strip()) for line in lines)
+
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def main():
+    job = os.path.abspath(sys.argv[1])
+    iid = read(os.path.join(job, "item.txt")).strip()
+    modelf = os.path.join(job, "model.txt")
+    model = read(modelf).strip() if os.path.exists(modelf) else GL.DEFAULT_MODEL
+    if not GL.usable_model(model):
+        sys.exit("run_gemini_job: model.txt names %r; name a gemini- model, for example %s" % (model, GL.DEFAULT_MODEL))
+    if not os.path.exists(AGY):
+        sys.exit("run_gemini_job: no agy at %s" % AGY)
+    clonef = os.path.join(job, "clone.txt")
+    fixed = working_directory(job)
+    clone = fixed or (read(clonef).strip() if os.path.exists(clonef) else "")
+    if not clone or not os.path.isdir(clone):
+        if fixed:
+            sys.exit("run_gemini_job: cwd.txt names a missing directory")
+        clone = CL.make_clone(iid, {})
+    result = {"state": "runner failed", "model": model}
+    try:
+        with open(clonef, "w", encoding="utf-8") as f:
+            f.write(clone + "\n")
+        rnd, state = run_rounds(job, clone, model)
+        result = {"rounds": rnd, "state": state, "model": model}
+    finally:
+        finish_job(job, clone, result, borrowed=fixed is not None)
+    print("ENDED", state, clone)
+    sys.exit(0 if state.startswith("done") else 1)
+
+
+def run_rounds(job, clone, model):
+    prompt = read(os.path.join(job, "prompt.md")).replace("{clone}", clone).replace("{job}", job)
+    progress = os.path.join(job, "progress.md")
+    done = os.path.join(job, "DONE.md")
+    rnd, state = 0, "running"
+    while True:
+        rnd += 1
+        before = count_lines(progress)
+        t0 = time.time()
+        with open(os.path.join(job, "round_%d.answer.md" % rnd), "w", encoding="utf-8") as out, \
+                open(os.path.join(job, "round_%d.err.log" % rnd), "w", encoding="utf-8") as err:
+            rc = subprocess.run([AGY, "--print", prompt, "--model", model, "--dangerously-skip-permissions"],
+                                cwd=clone, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
+                                timeout=CL.GIT_TIMEOUT_S).returncode
+        after = count_lines(progress)
+        with open(os.path.join(job, "rounds.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps({"round": rnd, "rc": rc, "seconds": round(time.time() - t0), "model": model,
+                                "progress_lines_before": before, "progress_lines_after": after,
+                                "ended": time.strftime("%Y-%m-%d %H:%M:%S %Z")}) + "\n")
+        if os.path.exists(done):
+            state = "done: the job wrote DONE.md"
+            break
+        if after <= before:
+            state = "stalled: round %d added no line to progress.md (agy rc %d); read round_%d.answer.md and .err.log" % (
+                rnd, rc, rnd)
+            break
+    return rnd, state
+
+
+if __name__ == "__main__":
+    main()

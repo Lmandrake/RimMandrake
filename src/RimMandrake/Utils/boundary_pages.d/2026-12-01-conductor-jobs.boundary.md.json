@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-conductor-jobs/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_conductor_jobs.py"
+}
