@@ -365,35 +365,42 @@ def main(argv=None):
         save()
         print("drawbridge proof: %s missing -> every row UNMEASURED/HARNESS -> %s" % (DPROOF, out))
         return 2
-    if not a.mock:
-        rect = (max(ox - 4, 1), max(oz - 2, 1), 50, 90)
-        res["site_calm"] = V.site_calm(B)   # TESTENV_PREFLIGHT_HARDEN_TRISPIKE_AT_ARM: map-gen hostiles/hives stop safe_advance at arm
-        B.call("jawa/kill_hostiles")
-        B.call("jawa/static_call", type="RimMandrake.FlowWorks.RM_NorthstarProofs", method="ProofResetRect",
-               args="%d;%d;%d;%d" % rect)
-        # 2026-11-03 (DRAWBRIDGE_WINCH_DIAGNOSE_UNLINKED_REBUILT): a full-list quicktest map carried 5000 RM_HugeTrunkBlocker
-        # cells, and prepare_site cannot clear them (Huge Things re-plans a blocker while its giant stands) -> SITE UNMEASURED.
-        res["hugePlantsCleared"] = V.clear_huge_plants(B)
-        site_rows = []
-        with V.scope("site"):
-            V.prepare_site(B, rect, site_rows, "drawbridge_site")
-        bad = [r for r in site_rows if r.get("status") not in (None, "PASS")]
-        if bad:
-            for rid in only:
-                row(rid, "UNMEASURED", {"why": "site not prepared", "rect": rect, "site": bad[:3]}, cls="SITE")
-            return 2
-        B.call("rimworld/set_god_mode", enabled=True)
+    try:
+        if not a.mock:
+            rect = (max(ox - 4, 1), max(oz - 2, 1), 50, 90)
+            res["site_calm"] = V.site_calm(B)   # TESTENV_PREFLIGHT_HARDEN_TRISPIKE_AT_ARM: map-gen hostiles/hives stop safe_advance at arm
+            B.call("jawa/kill_hostiles")
+            B.call("jawa/static_call", type="RimMandrake.FlowWorks.RM_NorthstarProofs", method="ProofResetRect",
+                   args="%d;%d;%d;%d" % rect)
+            # 2026-11-03 (DRAWBRIDGE_WINCH_DIAGNOSE_UNLINKED_REBUILT): a full-list quicktest map carried 5000 RM_HugeTrunkBlocker
+            # cells, and prepare_site cannot clear them (Huge Things re-plans a blocker while its giant stands) -> SITE UNMEASURED.
+            res["hugePlantsCleared"] = V.clear_huge_plants(B)
+            site_rows = []
+            with V.scope("site"):
+                V.prepare_site(B, rect, site_rows, "drawbridge_site")
+            bad = [r for r in site_rows if r.get("status") not in (None, "PASS")]
+            if bad:
+                for rid in only:
+                    row(rid, "UNMEASURED", {"why": "site not prepared", "rect": rect, "site": bad[:3]}, cls="SITE")
+                return 2
+            B.call("rimworld/set_god_mode", enabled=True)
 
-    ctx = dict(faction=faction, a=a, B=B, P=P, xz=xz, row=row, dproof=dproof, sproof=sproof, typed=typed, counters=counters, delta=delta,
-               setting=setting, dig=dig, spawn=spawn, walls=walls, pawns=pawns, at=at, ticks=ticks, build=build, leaf=leaf,
-               power=power, assault=assault, ox=ox, oz=oz, res=res, save=save)
-    for rid in ROW_IDS:                 # SAVE_MIDRAISE is last in ROW_IDS: its load replaces the map
-        if rid in only:
-            print("== row %s" % rid, flush=True)
-            with V.scope(rid):
-                SCENES[rid](ctx)
-    res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-    save()
+        ctx = dict(faction=faction, a=a, B=B, P=P, xz=xz, row=row, dproof=dproof, sproof=sproof, typed=typed, counters=counters, delta=delta,
+                   setting=setting, dig=dig, spawn=spawn, walls=walls, pawns=pawns, at=at, ticks=ticks, build=build, leaf=leaf,
+                   power=power, assault=assault, ox=ox, oz=oz, res=res, save=save)
+        for rid in ROW_IDS:                 # SAVE_MIDRAISE is last in ROW_IDS: its load replaces the map
+            if rid in only:
+                print("== row %s" % rid, flush=True)
+                with V.scope(rid):
+                    SCENES[rid](ctx)
+    finally:
+        if "site_calm" in res:
+            try:
+                res["site_calm_restore"] = V.site_calm_restore(B)
+            except Exception as ex:  # noqa: BLE001 - a restore failure is recorded, never hides the rows
+                res["site_calm_restore"] = "RAISED %r" % ex
+        res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        save()
     if a.mock:
         bad = [r["id"] for r in rows if r["detail"].get("mock") != "PASS"]
         print("MOCK: drawbridge proof: %d rows, mock verdicts not PASS: %s -> %s" % (len(rows), bad or "none", out))
@@ -647,7 +654,7 @@ def long_span_not_a_drawbridge(ctx):
         return
     V.require("too_long" in (kv.get("reason") or "").lower().replace(":", "_").replace("-", "_")
               or "too long" in txt.lower(), "the refusal names the length", txt)
-    row("LONG_SPAN_NOT_A_DRAWBRIDGE", "PASS" if kv.get("leaves") in ("0", None) else "FAIL", {"build": txt})
+    row("LONG_SPAN_NOT_A_DRAWBRIDGE", "PASS" if kv.get("leaves") == "0" else "FAIL", {"build": txt})
 
 
 def hostile_locks(ctx):
@@ -1134,8 +1141,10 @@ def _save_midraise(ctx):
     k3, t3 = ctx["leaf"](P(3, 18))
     c3 = ctx["counters"]()
     later = ctx["delta"](c1, c3, "TippedCount")
-    good = (num(k2, "progress") is not None and abs(num(k2, "progress") - num(k1, "progress")) <= 5 and k2.get("tip") == "True"
-            and tip_delta == 0 and at2 == at1 and num(k3, "progress") == num(k3, "full") and later == 0)
+    p1, p2 = num(k1, "progress"), num(k2, "progress")
+    good = (p1 is not None and p2 is not None and abs(p2 - p1) <= 5 and k2.get("tip") == "True"
+            and tip_delta == 0 and at1[0] is not None and at2 == at1
+            and num(k3, "progress", -1) == num(k3, "full", -2) and later == 0)
     ctx["res"]["midraiseSave"] = name
     row("SAVE_MIDRAISE", "PASS" if good else "FAIL",
         {"save": name, "before": t1, "afterLoad": t2, "end": t3, "tipDeltaLoad": tip_delta, "tipDeltaEnd": later,
