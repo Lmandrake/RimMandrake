@@ -47,8 +47,27 @@ def probe_with(reply):
 
 def t_an_unset_data_root_is_unmeasured():
     how, got, said = probe_with(subprocess.CompletedProcess(["python.exe"], 1, "", TRACE))
-    check(how == "exit 2" and "UNMEASURED" in said and "RM_DATA_ROOT" in said,
-          "an-unset-data-root-is-unmeasured: the probe exits 2 and names RM_DATA_ROOT", (how, got, said[-200:]))
+    check(how == "exit 2" and "UNMEASURED, not a pass or a fail" in said and "RM_DATA_ROOT" in said,
+          "an-unset-data-root-is-unmeasured: the probe exits 2 with runner unmeasured phrase and names RM_DATA_ROOT",
+          (how, got, said[-200:]))
+
+
+def t_missing_python_exe_is_unmeasured():
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Utils"))
+    import run_selftests as RS  # noqa: E402
+    real = W.shutil.which
+    W.shutil.which = lambda _name: None
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            rc = W.main()
+    finally:
+        W.shutil.which = real
+    said = out.getvalue()
+    state, _ = RS.classify(rc, said)
+    check(rc == 2 and state == "UNMEASURED" and "python.exe" in said,
+          "missing-python-exe-is-unmeasured: exits 2, runner classifies as UNMEASURED, names python.exe",
+          (rc, state, said.strip()))
 
 
 def t_a_real_reply_is_still_read():
@@ -58,7 +77,7 @@ def t_a_real_reply_is_still_read():
 
 
 def main():
-    for t in (t_an_unset_data_root_is_unmeasured, t_a_real_reply_is_still_read):
+    for t in (t_an_unset_data_root_is_unmeasured, t_missing_python_exe_is_unmeasured, t_a_real_reply_is_still_read):
         t()
     print("selftest_game_lock_windows_env: %s" % ("FAILED %d" % len(FAILS) if FAILS else "OK"))
     return 1 if FAILS else 0

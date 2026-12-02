@@ -129,11 +129,12 @@ def probe(lock, timed=0, **extra):
             break
         time.sleep(5)
     else:       # python.exe never ran: could not look, which is no verdict on the lock (2026-11-23, load 60 on the machine)
-        print("UNMEASURED: WSL could not start a Windows process (3 tries): %s" % (r.stdout + r.stderr).strip()[-160:])
+        print("UNMEASURED, not a pass or a fail: WSL could not start a Windows process (3 tries): %s"
+              % (r.stdout + r.stderr).strip()[-160:])
         sys.exit(2)
     if "RmDataRootUnset" in r.stdout + r.stderr:    # the machine's environment, not the lock: no verdict (SteveDesktop)
-        print("UNMEASURED: this machine's Windows python.exe has no RM_DATA_ROOT or LODESTAR_ROOT (rmpaths.RmDataRootUnset)"
-              "; set one in the Windows user environment to run the Windows-client cases")
+        print("UNMEASURED, not a pass or a fail: this machine's Windows python.exe has no RM_DATA_ROOT or LODESTAR_ROOT "
+              "(rmpaths.RmDataRootUnset); set one in the Windows user environment to run the Windows-client cases")
         sys.exit(2)
     try:
         return json.loads(r.stdout.strip().splitlines()[-1])
@@ -143,7 +144,7 @@ def probe(lock, timed=0, **extra):
 
 def main():
     if not shutil.which("python.exe"):
-        print("UNMEASURED: no python.exe on this machine; the Windows-client cases cannot run")
+        print("UNMEASURED, not a pass or a fail: no python.exe on this machine; the Windows-client cases cannot run")
         return 2
     holder = sleeper()
     other = "/home/mandrake/rm/runs/clones/SOME_OTHER_RUN.det"
@@ -189,7 +190,7 @@ def main():
 def main_timed():
     """`timed`: promise a-windows-python-client-checks-the-lock-in-under-50-ms only."""
     if not shutil.which("python.exe"):
-        print("UNMEASURED: no python.exe on this machine; the timed case cannot run")
+        print("UNMEASURED, not a pass or a fail: no python.exe on this machine; the timed case cannot run")
         return 2
     holder = sleeper()
 
