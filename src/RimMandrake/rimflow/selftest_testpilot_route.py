@@ -168,7 +168,18 @@ def t_each_host_brief_carries_its_own_take():
     v = {"id": IT, "kind": "streak", "why": "3 non-pass runs in a row"}
     steve, arch = R.brief(v, "stevedesktop"), R.brief(v, "archmagi")
     assert "--host stevedesktop" in steve and "STEVE_WSL" in steve and "rm-testpilot" in steve, steve
-    assert "--host archmagi" in arch and "ModsConfig" in arch and R.SAT in arch, arch
+    assert "--host archmagi" in arch and "--idle-ok" in arch and R.SAT in arch, arch
+
+
+def t_brief_never_asks_to_restore_modsconfig():
+    # CLAUDE.md §Facts you cannot guess / standing_rulings.md (owner 2026-10-24): never restore the owner's mod list.
+    v = {"id": IT, "kind": "streak", "why": "3 non-pass runs in a row"}
+    for host in ("archmagi", "stevedesktop", None):
+        b = R.brief(v, host)
+        low = b.lower()
+        assert "back up modsconfig" not in low and "modsconfig backup and restore" not in low and "restore it with the game down" not in low, (
+            "host=%r brief still asks to restore ModsConfig.xml: %s" % (host, b))
+    assert "never restore" in R.brief(v, "archmagi").lower(), "archmagi note must state never restore"
 
 
 def t_brief_carries_the_exploration_pass():
