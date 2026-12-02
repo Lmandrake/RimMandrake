@@ -248,12 +248,12 @@ class _independent(object):
     """`with _independent(t, name):` -- a component whose FAIL/UNMEASURED does not
     poison the next one (each landmark is its own read or its own tile)."""
 
-    def __init__(self, t, name):
-        self.t, self.name = t, name
+    def __init__(self, t, name, toggle=None):
+        self.t, self.name, self.toggle = t, name, toggle
 
     def __enter__(self):
         self.before = self.t.upstream_failed
-        self.ctx = self.t.component(self.name, beyond_toggle=True)
+        self.ctx = self.t.component(self.name, toggle=self.toggle, beyond_toggle=(self.toggle is None))
         return self.ctx.__enter__()
 
     def __exit__(self, *exc):
@@ -774,7 +774,7 @@ def worn_bit_gods(t):
             if made and made.startswith("UNMEASURED"):
                 _unmeasured(t, "the log row reads ProofDeltas' own lines, and " + made[len("UNMEASURED: "):])
             r = t.bridge_call("jawa/drain_log", limit=200, contains="(%s)" % _wb_reason(keep))
-            if _live(t) and not isinstance(r, dict):
+            if _live(t) and (not isinstance(r, dict) or r.get("success") is False):
                 _unmeasured(t, "jawa/drain_log gave no reading: %r" % (r,))
             _wb_gods_judged(t, _live(t) and wb_log_problem([m.get("text", "") for m in r.get("messages") or []], keep))
         with _independent(t, "politics_off_silences_every_god_" + word):
@@ -890,7 +890,7 @@ def sinking(t):
             _sk(t, "ClearTraps", "current")
 
     # any Sinking: a plain valuable, with a foreign Stolen claim on a colony item and one on a colonist
-    timers_before, heat_before, hediffs_before, claimed, colonist, colonist_claims_before, sink_line = {}, "", None, "", "", "", ""
+    timers_before, heat_before, hediffs_before, claimed, claim_seed, colonist, colonist_claims_before, sink_line = {}, "", None, "", "", "", "", ""
     with _independent(t, "any_sinking_imperial_hold_off_5x"):
         if _live(t):
             _sk(t, "Reset", "current")
@@ -898,10 +898,12 @@ def sinking(t):
             heat_before = _sk(t, "HeatSum")
             hediffs_before = _sk_fields(_sk(t, "HediffTotal", "current")).get("hediffs")
             claimed = _sk_spawn(t, SK_CLAIMED, 50)
-            _sk_need(t, _sk(t, "SeedForeignClaim", claimed), "SeedForeignClaim (RimProperty)")
+            # RimProperty is optional: keep seeding best-effort here so its absence only marks the claim row UNMEASURED.
+            claim_seed = _sk(t, "SeedForeignClaim", claimed)
             colonist = _sk_fields(_sk_need(t, _sk(t, "FirstColonist", "current"), "FirstColonist"))["id"]
-            _sk(t, "SeedForeignClaim", colonist)
-            colonist_claims_before = _sk(t, "ClaimsOf", colonist)
+            if claim_seed and not claim_seed.startswith("FAIL"):
+                _sk(t, "SeedForeignClaim", colonist)
+                colonist_claims_before = _sk(t, "ClaimsOf", colonist)
             sink_line = _sk(t, "Sink", "current", _sk_spawn(t, SK_PLAIN, 100))
             _sk_expect(sink_line.startswith("PASS"), "the plain Sinking failed: %s" % sink_line)
             days = _sk_days(_sk(t, "Conditions", "current"), "RUT_ImperialHoldOff")
@@ -942,6 +944,7 @@ def sinking(t):
             _sk_expect("count=1" in line and "Ishko>The Sinking>" in line, "Ninefold deltas: %s" % line)
     with _independent(t, "foreign_claim_wiped_colonist_untouched_letter_names_it"):
         if _live(t):
+            _sk_need(t, claim_seed, "SeedForeignClaim (RimProperty)")
             claims = _sk(t, "ClaimsOf", claimed)
             _sk_expect(claims.startswith("claims=1 ") and "Stolen" not in claims, "the claimed item still carries %s" % claims)
             _sk_expect(_sk(t, "ClaimsOf", colonist) == colonist_claims_before, "a colonist's records changed")
@@ -967,31 +970,33 @@ def sinking(t):
                "sinkingRaidLullEnabled": ("RUT_TarLull_Raids", SK_PLAIN),
                "sinkingBeastLullEnabled": ("RM_TarLull_Beast", SK_PITCH)}
     for field in SK_TOGGLES:
-        with t.component("toggle_off_" + field, toggle=field):
-            if not _live(t):
+        did_set = False
+        with _independent(t, "toggle_off_" + field, toggle=field):
+            if not _live(t) or not t._guard():
                 continue
             t.set_setting(SK_SETTINGS, {field: False})
-            try:
-                if field == "sinkingEnabled":
-                    _sk_expect(_sk_sink(t, SK_PLAIN, 100).startswith("INFO refused"), "the rite ran with sinkingEnabled off")
-                elif field in effects:
-                    cond, offering = effects[field]
-                    line = _sk_sink(t, offering, 100 if offering == SK_PLAIN else SK_PITCH_N)
-                    conds = _sk(t, "Conditions", "current")
-                    _sk_expect(line.startswith("PASS") and _sk_days(conds, cond) is None, "%s off still started %s: %s" % (field, cond, conds))
-                    others = [c for c in ("RUT_ImperialHoldOff", "RUT_TarLull_Raids") if c != cond]
-                    _sk_expect(all(_sk_days(conds, c) is not None for c in others), "%s off removed more than its effect: %s" % (field, conds))
-                elif field == "sinkingOwnershipEraseEnabled":
-                    item = _sk_spawn(t, SK_CLAIMED, 50)
-                    _sk_need(t, _sk(t, "SeedForeignClaim", item), "SeedForeignClaim (RimProperty)")
-                    _sk_sink(t, SK_PLAIN, 100)
-                    _sk_expect("Stolen" in _sk(t, "ClaimsOf", item), "the foreign claim went with the erase toggle off")
-                    _sk_expect(_sk_days(_sk(t, "Conditions", "current"), "RUT_ImperialHoldOff") is not None, "the erase toggle removed the hold-off too")
-                elif field == "sinkingTrapFizzleEnabled":
-                    _sk_sink(t, SK_FIND, SK_FIND_N)
-                    f = _sk_fields(_sk_need(t, _sk(t, "ForceTrapRoll", "current"), "ForceTrapRoll"))
-                    _sk_expect(f.get("armed", "0") != "0", "a trap fizzled with the fizzle toggle off: %r" % f)
-                    _sk(t, "ClearTraps", "current")
-            finally:
-                t.set_setting(SK_SETTINGS, {field: True})
+            did_set = True
+            if field == "sinkingEnabled":
+                _sk_expect(_sk_sink(t, SK_PLAIN, 100).startswith("INFO refused"), "the rite ran with sinkingEnabled off")
+            elif field in effects:
+                cond, offering = effects[field]
+                line = _sk_sink(t, offering, 100 if offering == SK_PLAIN else SK_PITCH_N)
+                conds = _sk(t, "Conditions", "current")
+                _sk_expect(line.startswith("PASS") and _sk_days(conds, cond) is None, "%s off still started %s: %s" % (field, cond, conds))
+                others = [c for c in ("RUT_ImperialHoldOff", "RUT_TarLull_Raids") if c != cond]
+                _sk_expect(all(_sk_days(conds, c) is not None for c in others), "%s off removed more than its effect: %s" % (field, conds))
+            elif field == "sinkingOwnershipEraseEnabled":
+                item = _sk_spawn(t, SK_CLAIMED, 50)
+                _sk_need(t, _sk(t, "SeedForeignClaim", item), "SeedForeignClaim (RimProperty)")
+                _sk_sink(t, SK_PLAIN, 100)
+                _sk_expect("Stolen" in _sk(t, "ClaimsOf", item), "the foreign claim went with the erase toggle off")
+                _sk_expect(_sk_days(_sk(t, "Conditions", "current"), "RUT_ImperialHoldOff") is not None, "the erase toggle removed the hold-off too")
+            elif field == "sinkingTrapFizzleEnabled":
+                _sk_sink(t, SK_FIND, SK_FIND_N)
+                f = _sk_fields(_sk_need(t, _sk(t, "ForceTrapRoll", "current"), "ForceTrapRoll"))
+                _sk_expect(f.get("armed", "0") != "0", "a trap fizzled with the fizzle toggle off: %r" % f)
+                _sk(t, "ClearTraps", "current")
+        # Restore after _independent clears upstream_failed so an UNMEASURED/FAIL does not make restore a no-op.
+        if did_set:
+            t.set_setting(SK_SETTINGS, {field: True})
 
