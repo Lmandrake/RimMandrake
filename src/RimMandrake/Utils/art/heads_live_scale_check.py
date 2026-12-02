@@ -88,24 +88,33 @@ def main():
         print("UNMEASURED: no bridge token in Player.log")
         return 2
     fails, reads = [], {}
-    with rc.RimBridge(host=host, port=port, token=token) as b:
-        cx, cz = (int(v) for v in a.at.split(","))
-        pawns = b.call("jawa/list_pawns", {}, check=False).get("pawns") or []
-        near = [p for p in pawns if not p.get("dead") and p.get("x") is not None
-                and abs(p["x"] - cx) <= 24 and abs(p["z"] - cz) <= 12]
-        for p in near:
-            snap = (b.call("jawa/pawn_get", {"pawn": str(p["id"])}, check=False).get("pawns") or [{}])[0]
-            sp = species_of(snap.get("xenotype"))
-            if sp is None or sp in reads:
-                continue
-            row = {"id": p["id"], "xenotype": snap.get("xenotype"), "headType": snap.get("headType")}
-            for s in STATS:
-                v, err = stat(b, p["id"], s)
-                if v is None:
-                    print("UNMEASURED: %s %s: %s" % (sp, s, err))
-                    return 2
-                row[s] = v
-            reads[sp] = row
+    try:
+        with rc.RimBridge(host=host, port=port, token=token) as b:
+            cx, cz = (int(v) for v in a.at.split(","))
+            pawns = b.call("jawa/list_pawns", {}, check=False).get("pawns") or []
+            near = [p for p in pawns if not p.get("dead") and p.get("x") is not None
+                    and p.get("hasGenes") is not False
+                    and (not p.get("intelligence") or p.get("intelligence") == "Humanlike")
+                    and abs(p["x"] - cx) <= 24 and abs(p["z"] - cz) <= 12]
+            for p in near:
+                pg = b.call("jawa/pawn_get", {"pawn": str(p["id"])}, check=False)
+                if not pg.get("success") or not pg.get("pawns"):
+                    continue
+                snap = pg["pawns"][0]
+                sp = species_of(snap.get("xenotype"))
+                if sp is None or sp in reads:
+                    continue
+                row = {"id": p["id"], "xenotype": snap.get("xenotype"), "headType": snap.get("headType")}
+                for s in STATS:
+                    v, err = stat(b, p["id"], s)
+                    if v is None:
+                        print("UNMEASURED: %s %s: %s" % (sp, s, err))
+                        return 2
+                    row[s] = v
+                reads[sp] = row
+    except (rc.RimBridgeError, OSError) as exc:
+        print("UNMEASURED: bridge error: %s" % exc)
+        return 2
 
     for sp in ("Baseliner",) + SPECIES:
         r = reads.get(sp)
