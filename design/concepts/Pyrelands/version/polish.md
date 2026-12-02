@@ -1,14 +1,5 @@
 # Pyrelands: Polish list
 
-Polish improves play but is not part of passing 0.1.0. **Each entry below is PROPOSED, awaiting his confirmation**, and the decision is marked here when he gives it (owner, by card 2026-11-13).
-
-## RIMMANDRAKE_SHARPEN_BLACK_RAIN_CONTROL_AGAINST_DRY_ASH_WEAR
-- **From:** coverage gap g8 of rm-coverage-judge-1794594804 (2026-11-13). Proposed by this sort, 2026-11-13. Least-sure call: it could be a Problem.
-- **Why:** `sc_three_skies` reads loose ash falling under black rain but has no clear-sky ash patch, so ordinary dry wear (ash lasts about ten days dry) could pass for black rain washing it away.
-- **Change:** add an equal ash patch under clear sky for the same half day to the scene's start and control, and a stated margin to its expect.
-- **Acceptance test:** `python3 -c "import json,sys;x=[c for c in json.load(open('design/concepts/Pyrelands/scenes.json'))['scenes'] if c['id']=='sc_three_skies'][0];c=json.dumps(x['control']).lower();e=x['expect'].lower();sys.exit(0 if 'ash patch' in c and 'clear' in c and any(w in e for w in ('margin','exceeds','more than')) else 1)"` — exit 0 passes, 1 fails; **watched it fail** on 237b791167. Coarse (text, not behaviour): the live read comes with the scene.
-- **Decision:** pending his confirmation.
-
 ## RIMMANDRAKE_TUNE_PYRE_REGREEN_TOWARD_NEARLY_ALL_GREEN
 - **From:** `sheet.md` advisory: "A week-old scar is about 60% green, inside his card thresholds; nearly-all-green is playtest tuning".
 - **Why:** a burn that is nearly all green after a week reads closer to "largely green again", but 60% already meets his thresholds.
@@ -63,7 +54,6 @@ The steward run of RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_TWO_FAILURES_BACK removed e
   - RIMMANDRAKE_NOTE_PYRE_WIND_CALLERS_PROVE_ONLY_LIVE: the wind carry's callers are decided live by sc_burn_line_walks and sc_fire_walks_with_wind, both PASS (visit 5); an earlier offline guard is optional.
   - RIMMANDRAKE_POLISH_PYRE_PROBE_EXPECTED_SKIPS_POLLUTION_CLAMP: ash_fertility_probe can print consistent=False on a polluted or built-over cell; no scene stages one, and the bar's oracle is met.
   - RIMMANDRAKE_HARDEN_PYRE_DECIDERS_FOUR_PLANTS_SLIPPED_PAST: two of four planted faults are caught since blind cycle 2; the other two (renamed firebreak and fulgurite C# constants) re-add no def, text or setting that T_CUT_STAYS_CUT reads.
-  - RIMMANDRAKE_DROP_DONOR_GRASSLANDS_FROM_PYRE_MAP_LIST: PyrelandsTuning lists ZBiome_Grasslands, a More Vanilla Biomes def; that mod is on no list (his 315-mod ModsConfig, 2026-11-22), so no map reaches it; the biome list goes when the mod converts to mechanics by conditions.
   - RIMMANDRAKE_PROVE_ANCHORLESS_HERD_AVOIDS_FRESH_ASH_SECOND_DOOR: with no burn record the ullai herd walks to a random reachable ash cell within 25 cells (Danger.Some refuses burning cells); on a map that is almost all ash the opening front's fresh burn is a small share; sc_ullai PASS (visits 4, 5).
   - RIMMANDRAKE_DROP_PYRE_REVIEW_PAVED_STATIONS: human_review.py still has the paved-strip stations, but his walk is staged by the visit scripts (visit_5/scripts/walk_save.py), not human_review.py; renumber when the file is next changed.
   - RIMMANDRAKE_FREE_PYRE_SITE_SKY_TUTOR_PINS_CLEAR_FOREVER: test sites are disposable fixtures; the weather checks force their weather and sc_three_skies PASSes 4/4 (visit 5).
