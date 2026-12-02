@@ -9,6 +9,7 @@ from rooms import RoomSmoke
 CLUSTER = 6
 BIN = 8
 LIFETIME = 44
+PUFF_BUDGET = 4096
 
 
 @dataclass
@@ -17,7 +18,7 @@ class Puff:
     y: float
     mass: float
     variance: float
-    age: int = 0
+    age: float = 0.
 
     @property
     def spread(self):
@@ -34,12 +35,12 @@ class PlumeSmoke(RoomSmoke):
         x, y = cell
         puffs = self.bins.get((x // BIN, y // BIN), ())
         if work:
-            work.charge(1 + 8 * len(puffs), cell)
+            work.charge(1 + 9 * len(puffs), cell)
         result = 0.
-        for _, px, py, norm, inverse, limit in puffs:
-            distance = (x - px) ** 2 + (y - py) ** 2
+        for puff, factor, inverse, limit in puffs:
+            distance = (x - puff.x) ** 2 + (y - puff.y) ** 2
             if distance <= limit:
-                result += norm * exp(-distance * inverse)
+                result += puff.mass * factor * exp(-distance * inverse)
         return result
 
     def rebuild_index(self, work):
@@ -48,23 +49,25 @@ class PlumeSmoke(RoomSmoke):
             variance = puff.spread
             limit = 9 * variance
             radius = sqrt(limit)
-            view = puff, puff.x, puff.y, puff.mass / (2 * pi * variance), .5 / variance, limit
+            view = puff, 1 / (2 * pi * variance), .5 / variance, limit
+            if work:
+                work.charge(9)
             for y in range(floor((puff.y - radius) / BIN), floor((puff.y + radius) / BIN) + 1):
                 for x in range(floor((puff.x - radius) / BIN), floor((puff.x + radius) / BIN) + 1):
                     bins[x, y].append(view)
                     if work:
-                        work.charge(1)
+                        work.charge(2)
         self.bins = bins
 
     def withdraw(self, cell, requested, work):
         x, y = cell
         weighted = []
-        for puff, px, py, norm, inverse, limit in self.bins.get((x // BIN, y // BIN), ()):
-            distance = (x - px) ** 2 + (y - py) ** 2
+        for puff, factor, inverse, limit in self.bins.get((x // BIN, y // BIN), ()):
+            distance = (x - puff.x) ** 2 + (y - puff.y) ** 2
             if distance <= limit and puff.mass:
-                weighted.append((puff, norm * exp(-distance * inverse)))
+                weighted.append((puff, puff.mass * factor * exp(-distance * inverse)))
             if work:
-                work.charge(8, cell)
+                work.charge(9, cell)
         total = sum(weight for _, weight in weighted)
         removed = 0.
         for puff, weight in weighted:
@@ -72,6 +75,30 @@ class PlumeSmoke(RoomSmoke):
             puff.mass -= amount
             removed += amount
         return removed
+
+    def merge_puffs(self, work=None):
+        """Coarsen in space and age until the index has bounded storage."""
+        stride = 4
+        while len(self.puffs) > PUFF_BUDGET:
+            clusters = {}
+            for puff in self.puffs:
+                key = (floor(puff.x / stride), floor(puff.y / stride), int(puff.age // stride))
+                item = clusters.setdefault(key, [0., 0., 0., 0., 0.])
+                item[0] += puff.mass
+                item[1] += puff.mass * puff.x
+                item[2] += puff.mass * puff.y
+                item[3] += puff.mass * (puff.spread + (puff.x ** 2 + puff.y ** 2) / 2)
+                item[4] += puff.mass * puff.age
+                if work:
+                    work.charge(17)
+            self.puffs = []
+            for mass, sum_x, sum_y, moment, sum_age in clusters.values():
+                x, y, age = sum_x / mass, sum_y / mass, sum_age / mass
+                variance = max(.72, moment / mass - (x * x + y * y) / 2 - .20 * age)
+                self.puffs.append(Puff(x, y, mass, variance, age))
+                if work:
+                    work.charge(12)
+            stride *= 2
 
     def step(self, sim, wind, work):
         if sim.tick % AIR_STEP:
@@ -116,4 +143,5 @@ class PlumeSmoke(RoomSmoke):
                 self.puffs.append(Puff(x + along * wx, y + along * wy, mass / segments, variance))
             if work:
                 work.charge(7 + 6 * segments)
+        self.merge_puffs(work)
         self.rebuild_index(work)

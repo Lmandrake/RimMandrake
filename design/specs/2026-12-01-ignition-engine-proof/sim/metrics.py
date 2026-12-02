@@ -42,7 +42,13 @@ def room_metrics(factory, air_factory):
         air = air_factory()
         sim = Simulation(world, factory(), air)
         sim.advance(36000)
-        out[f'{"open" if opened else "shut"}_{count}'] = getattr(air, "layers", None)
+        reading = getattr(air, "layers", None)
+        if reading is None:
+            room = world.room
+            reading = sum(air.density((x, y), world)
+                          for x in range(room.lo[0], room.hi[0])
+                          for y in range(room.lo[1], room.hi[1])) / room.area
+        out[f'{"open" if opened else "shut"}_{count}'] = reading
     return out
 
 
@@ -54,9 +60,15 @@ def footprint(sim):
             "puffs": len(getattr(sim.air, "puffs", ()))}
 
 
-def cost_trial(factory, air, setup):
+def matched_emitters():
+    world = World()
+    world.hearths = {(x, y): .28 for x in range(44, 124, 4) for y in range(70, 150, 4)}
+    return world, []
+
+
+def cost_trial(factory, air, setup, strength=6):
     world, seeds = setup()
-    sim = Simulation(world, factory(), air, steady(6), measure=True)
+    sim = Simulation(world, factory(), air, steady(strength), measure=True)
     start(sim, seeds)
     peaks = footprint(sim)
     if setup == twenty:
@@ -66,7 +78,7 @@ def cost_trial(factory, air, setup):
         probes = [(55 + 5 * col, 104 + 6 * row) for row in range(4) for col in range(6)]
     for end in range(AIR_STEP, 2401, AIR_STEP):
         sim.advance(end - 10)
-        if sim.fire or getattr(air, "grid", None) or getattr(air, "puffs", None):
+        if world.hearths or sim.fire or getattr(air, "grid", None) or getattr(air, "puffs", None):
             # Same number of hazard queries per second. Count on the air update tick.
             for cell in probes:
                 air.density(cell, world, sim.work)
@@ -90,6 +102,8 @@ def measurements():
         rows[key] = {
             "speed": speed, "plume": plume_metrics(air_factory()),
             "room": room_metrics(factory, air_factory),
+            "matched_air": {strength: cost_trial(factory, air_factory(), matched_emitters, strength)
+                            for strength in (6, 22)},
             "cost": {"quiet": cost_trial(factory, air_factory(), lambda: (World(), [])),
                      "large": cost_trial(factory, air_factory(), large),
                      "twenty": cost_trial(factory, air_factory(), twenty)},

@@ -90,3 +90,46 @@ class CandidateTests(unittest.TestCase):
         sim = Simulation(world, VanillaFire(), air, steady(22))
         sim.advance(1200)
         self.assertGreater(min(air.density((x, 50), world) for x in range(50, 65)), .008)
+
+    def test_puff_budget_keeps_mass_and_centroid(self):
+        from plumes import Puff, PlumeSmoke
+        air = PlumeSmoke()
+        air.puffs = [Puff(float(x), float(y), .6, .8, x % 11)
+                     for x in range(0, 200, 2) for y in range(0, 200, 2)]
+        x_before = sum(p.x * p.mass for p in air.puffs)
+        air.merge_puffs()
+        self.assertLessEqual(len(air.puffs), 4096)
+        self.assertAlmostEqual(sum(p.mass for p in air.puffs), 6000)
+        self.assertAlmostEqual(sum(p.x * p.mass for p in air.puffs), x_before)
+
+    def test_wall_smoke_has_an_exit_without_a_room(self):
+        from gas import GasSmoke
+        from vanilla import VanillaFire
+        world = World()
+        world.set((50, 50), Fuel.WOOD)
+        air = GasSmoke()
+        sim = Simulation(world, VanillaFire(), air)
+        sim.light((50, 50))
+        sim.advance(120)
+        self.assertGreater(air.density((51, 50), world), 0)
+        self.assertEqual(air.density((50, 50), world), 0)
+
+    def test_an_east_wall_breach_vents_outside(self):
+        from plumes import PlumeSmoke
+        from vanilla import VanillaFire
+        world = barn(False)
+        world.breaches.add((110, 120))
+        world.set((110, 120), Fuel.BURNED)
+        air = PlumeSmoke()
+        sim = Simulation(world, VanillaFire(), air, steady(6))
+        sim.advance(3600)
+        self.assertGreater(air.density((111, 120), world), 0)
+
+    def test_puff_index_reflects_an_immediate_door_withdrawal(self):
+        from plumes import Puff, PlumeSmoke
+        air = PlumeSmoke()
+        air.puffs = [Puff(50., 50., .3, .8)]
+        air.rebuild_index(None)
+        self.assertGreater(air.outdoor_density((50, 50)), 0)
+        self.assertAlmostEqual(air.withdraw((50, 50), .3, None), .3)
+        self.assertEqual(air.outdoor_density((50, 50)), 0)

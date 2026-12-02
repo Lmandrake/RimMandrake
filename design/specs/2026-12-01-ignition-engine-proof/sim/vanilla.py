@@ -9,6 +9,13 @@ NEAR = ((0, -1), (1, 0), (0, 1), (-1, 0), (1, -1), (1, 1), (-1, 1), (-1, -1))
 FAR = ((-2, 0), (0, 2), (0, -2), (2, 1), (2, -1), (-2, 1),
        (-2, -1), (-1, 2), (1, 2), (-1, -2), (1, -2))
 GROWTH = 0.00055
+EMBER_INTERVAL = 150
+SPREAD, EMBER = range(2)
+
+
+def ember_phase(cell):
+    """Stagger eligible sources across the same clock in both engines."""
+    return 1 + (53 * cell[0] + 97 * cell[1]) % EMBER_INTERVAL
 
 
 def spread_interval(size):
@@ -37,6 +44,11 @@ class VanillaFire:
         batches = (age + phase) // 150
         return min(1.75, burn.starts_at + GROWTH * sim.world.flammability(cell) * 150 * batches)
 
+    def push(self, sim, when, action, cell, born):
+        heappush(self.queue, (when, action, cell, born))
+        if sim.work:
+            sim.work.charge(2 + len(self.queue).bit_length(), cell)
+
     def light(self, sim, cell):
         burn = sim.fire[cell]
         phase = (53 * cell[0] + 97 * cell[1]) % 150
@@ -45,31 +57,36 @@ class VanillaFire:
         ready = max(0, 150 * batches - phase)
         shift = sim.random.random() * spread_interval(burn.starts_at)
         due = burn.born + ready + max(STEP, ceil(spread_interval(1) - shift))
-        heappush(self.queue, (min(burn.ends, due), cell, burn.born))
+        self.push(sim, min(burn.ends, due), SPREAD, cell, burn.born)
+        if sim.spotting:
+            self.push(sim, burn.born + ember_phase(cell), EMBER, cell, burn.born)
 
     def expire(self, sim, cell):
         pass
 
     def step(self, sim, wind, work):
         while self.queue and self.queue[0][0] <= sim.tick:
-            _, cell, born = heappop(self.queue)
+            when, action, cell, born = heappop(self.queue)
             burn = sim.fire.get(cell)
             if work:
-                work.charge(3, cell)
+                work.charge(3 + len(self.queue).bit_length(), cell)
             if burn is None or burn.born != born:
                 continue
-            if sim.tick >= burn.ends:
+            if when >= burn.ends:
                 sim.expire(cell)
                 continue
-            size = self.size(sim, cell, burn, sim.tick)
+            if action == EMBER:
+                self.wind_ember(sim, cell, wind, work, when)
+                if when + EMBER_INTERVAL < burn.ends:
+                    self.push(sim, when + EMBER_INTERVAL, EMBER, cell, born)
+                continue
+            size = self.size(sim, cell, burn, when)
             if size > 1:
-                self.spread(sim, cell, wind, work)
-            # Subtracting size threshold and summing the phase above approximates the
-            # decompiled interval clock. Wind biases the target lottery only.
-            due = sim.tick + ceil(spread_interval(size))
-            heappush(self.queue, (min(burn.ends, due), cell, born))
+                self.spread(sim, cell, wind, work, when)
+            due = when + ceil(spread_interval(size))
+            self.push(sim, min(burn.ends, due), SPREAD, cell, born)
 
-    def spread(self, sim, cell, wind, work):
+    def spread(self, sim, cell, wind, work, when):
         far = sim.random.random() >= .8
         ring = FAR if far else NEAR
         dx, dy = sim.random.choices(ring, weights=weighted_ring(ring, wind))[0]
@@ -78,11 +95,10 @@ class VanillaFire:
             work.charge(4 + len(ring), target if inside(target) else None)
         if sim.available(target) and sim.random.random() < sim.world.flammability(target):
             if not far:
-                sim.light(target)
+                sim.light(target, born=when)
             elif sim.spotting and self.clear_shot(sim, cell, target, work):
-                if sim.light(target):
+                if sim.light(target, born=when):
                     sim.spots.add(target)
-        self.wind_ember(sim, cell, wind, work)
 
     @staticmethod
     def clear_shot(sim, cell, target, work):

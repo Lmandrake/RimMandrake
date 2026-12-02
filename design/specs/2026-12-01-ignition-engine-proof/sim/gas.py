@@ -31,9 +31,8 @@ def passes(world, source, target):
 
 def sources(sim, work):
     """A burning wall emits on both sides of the wall."""
-    room = sim.world.room
     for cell, amount in sim.emitters(work):
-        if room and sim.world.blocks_air(cell):
+        if sim.world.blocks_air(cell):
             x, y = cell
             neighbors = [at for at in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
                          if inside(at) and not sim.world.blocks_air(at)]

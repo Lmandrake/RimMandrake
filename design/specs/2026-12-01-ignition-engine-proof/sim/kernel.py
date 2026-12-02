@@ -6,7 +6,7 @@ from math import hypot, inf
 from typing import NamedTuple
 
 from model import FUEL, TICKS_PER_SECOND, inside
-from vanilla import NEAR, VanillaFire
+from vanilla import EMBER_INTERVAL, NEAR, VanillaFire, ember_phase
 
 EXPIRE, EMBER, ARRIVE = range(3)
 
@@ -38,7 +38,6 @@ class KernelFire:
         self.pace = pace
         self.links = {}
         self.queue = []
-        self.ember_events = set()
         self.wind = None
         self.serials = count()
 
@@ -47,8 +46,10 @@ class KernelFire:
         # Active residence can be short even while a spent interior emits no fire.
         return int(profile.duration * (.26 + .20 * dryness))
 
-    def push(self, when, action, source, payload):
+    def push(self, sim, when, action, source, payload):
         heappush(self.queue, (when, action, next(self.serials), source, payload))
+        if sim.work:
+            sim.work.charge(2 + len(self.queue).bit_length(), source)
 
     def plan(self, sim, source, target, when, credit=0):
         wind = self.wind if self.wind is not None else sim.wind(when)
@@ -59,12 +60,9 @@ class KernelFire:
             return
         link = Link(when, duration, min(1, credit))
         self.links[source, target] = link
-        self.push(link.due, ARRIVE, source, target)
-
-    def schedule_ember(self, sim, cell, when):
-        if sim.spotting and cell not in self.ember_events:
-            self.ember_events.add(cell)
-            self.push(when + 150, EMBER, cell, None)
+        self.push(sim, link.due, ARRIVE, source, target)
+        if sim.work:
+            sim.work.charge(6, target)
 
     @staticmethod
     def can_link(sim, source, target):
@@ -76,8 +74,9 @@ class KernelFire:
 
     def light(self, sim, cell):
         burn = sim.fire[cell]
-        self.push(burn.ends, EXPIRE, cell, None)
-        self.schedule_ember(sim, cell, burn.born)
+        self.push(sim, burn.ends, EXPIRE, cell, None)
+        if sim.spotting:
+            self.push(sim, burn.born + ember_phase(cell), EMBER, cell, None)
         for dx, dy in NEAR:
             target = cell[0] + dx, cell[1] + dy
             if sim.work:
@@ -95,7 +94,6 @@ class KernelFire:
             source = target[0] + dx, target[1] + dy
             if source in sim.fire and self.can_link(sim, source, target):
                 self.plan(sim, source, target, sim.tick)
-                self.schedule_ember(sim, source, sim.tick)
 
     @staticmethod
     def flame(sim, cell, burn):
@@ -112,6 +110,8 @@ class KernelFire:
         self.queue = [event for event in self.queue if event[1] != ARRIVE]
         heapify(self.queue)
         self.wind = wind
+        if work:
+            work.charge(len(self.queue) + len(links))
         for (source, target), link in links.items():
             if work:
                 work.charge(8, target)
@@ -128,20 +128,15 @@ class KernelFire:
             when, action, _, source, target = heappop(self.queue)
             burn = sim.fire.get(source)
             if work:
-                work.charge(3, source)
-            if action == EMBER:
-                self.ember_events.discard(source)
+                work.charge(3 + len(self.queue).bit_length(), source)
             if burn is None:
                 continue
             if action == EXPIRE:
                 sim.expire(source)
             elif action == EMBER:
-                # Only the active perimeter throws long embers.
-                if any((source, (source[0] + dx, source[1] + dy)) in self.links for dx, dy in NEAR):
-                    VanillaFire.wind_ember(sim, source, self.wind, work, when)
-                    self.schedule_ember(sim, source, when)
-                if work:
-                    work.charge(8, source)
+                VanillaFire.wind_ember(sim, source, self.wind, work, when)
+                if when + EMBER_INTERVAL < burn.ends:
+                    self.push(sim, when + EMBER_INTERVAL, EMBER, source, None)
             else:
                 if work:
                     work.charge(3, target)

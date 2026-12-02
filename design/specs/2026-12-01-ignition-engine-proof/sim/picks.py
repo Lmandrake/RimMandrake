@@ -36,8 +36,8 @@ def pick_front(output):
     draw = ImageDraw.Draw(sheet)
     label(draw, (28, 17), "Which front reads the wind turn?", 34, True)
     label(draw, (29, 62), "Same grass, starting line and clock. Wind turns from east to south at tick 2,100.", 19, fill=SUB)
-    for i, (title, key_name) in enumerate((("A  Wind-biased vanilla fire", "a"),
-                                           ("B  Kernel moving edge", "d"))):
+    for i, (title, key_name) in enumerate((("A–C  Wind-biased vanilla fire", "a"),
+                                           ("D–E  Kernel moving edge", "d"))):
         x = 28 + i * (width + 38)
         label(draw, (x, 100), title, 23, True)
         _, fire, _ = ENGINES[key_name]
@@ -47,7 +47,7 @@ def pick_front(output):
             label(draw, (x, y - 25),
                   "Tick 2,090   just before the turn" if j == 0 else "Tick 4,800   45 seconds after", 16)
             arrow(draw, (x + width - 90, y - 31), scene.wind(sim.tick))
-            sheet.paste(frame(sim, scene.view, scale, False), (x, y))
+            sheet.paste(frame(sim, scene.view, scale, exposure=False, compare_front=True), (x, y))
             j += 1
     key(draw, 28, sheet.height - 27, [("Grass", PALETTE[Fuel.DRY]), ("Flame", FLAME),
         ("Hot fuel behind the edge", HOT), ("Burned", PALETTE[Fuel.BURNED])])
@@ -73,7 +73,7 @@ def pick_plume(output):
     key(draw, 28, height + 179, [("Trace smoke", shade(PALETTE[Fuel.DRY], .03)),
         ("At harm threshold", shade(PALETTE[Fuel.DRY], HARM)),
         ("Dense smoke", shade(PALETTE[Fuel.DRY], .8)), ("Harm edge", ALERT), ("Source", "#ffe09c")])
-    label(draw, (28, height + 204), "Density is evaluated at breathing height. Each cell is 4 pixels wide.", 16, fill=SUB)
+    label(draw, (28, height + 204), "Density is at breathing height. Each cell is 4 pixels wide. Pairing E uses the same plume as C.", 16, fill=SUB)
     sheet.save(output / "pick_b_plume.png", optimize=True)
 
 
@@ -96,8 +96,8 @@ def pick_windows(output, sweep):
     draw = ImageDraw.Draw(sheet)
     label(draw, (28, 17), "Where can the crew hold the line?", 33, True)
     label(draw, (29, 61), "Dryness 0–1 on each vertical axis. Wind strength 0–24 on each horizontal axis.", 19, fill=SUB)
-    for i, (name, rule) in enumerate((("A  Wind-biased vanilla fire", "vanilla"),
-                                     ("B  Kernel moving edge", "edge"))):
+    for i, (name, rule) in enumerate((("A–C  Wind-biased vanilla fire", "vanilla"),
+                                     ("D–E  Kernel moving edge", "edge"))):
         x = 68 + 670 * i
         label(draw, (x, 100), name, 24, True)
         label(draw, (x, 137), "Open grass spread · spotting off", 17, fill=SUB)

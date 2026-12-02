@@ -20,7 +20,7 @@ FIRE = {"vanilla": VanillaFire, "edge": KernelFire}
 LINE = 75
 SAFE = LINE + 2
 LANE_Y = (116, 134)
-TRIAL_END = 36000
+TRIAL_END = 48000
 LINE_READY = 300
 WET_TIME = 2220
 
@@ -133,7 +133,7 @@ def sweep_cell(point):
             style = "water" if approach.startswith("water") else approach
             result[approach + setting] = [
                 None if control is None else defence_trial(
-                    factory(), strength, dryness, seed, style, min(TRIAL_END, control + 7200),
+                    factory(), strength, dryness, seed, style, control + 7200,
                     refill, enabled, reach) is None
                 for seed, control in zip(SEEDS, controls)
             ]

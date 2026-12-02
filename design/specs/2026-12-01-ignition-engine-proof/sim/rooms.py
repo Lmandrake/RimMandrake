@@ -1,4 +1,6 @@
 """Three equal air stores in a roofed room. The door exchanges at head height."""
+from model import inside
+
 class RoomSmoke:
     def __init__(self):
         self.layers = [0., 0., 0.]  # floor, head, roof concentration
@@ -34,9 +36,13 @@ class RoomSmoke:
         roof -= down
         doors = [(room.outside, 1.)] if world.door_open or room.door in world.breaches else []
         for x, y in sorted(world.breaches):
-            at = x - 1, y
-            if not room.contains(at) and at != room.outside:
-                doors.append((at, .25))
+            if (x, y) == room.door:
+                continue
+            for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                inner = x - dx, y - dy
+                outer = x + dx, y + dy
+                if room.contains(inner) and inside(outer) and not world.blocks_air(outer):
+                    doors.append((outer, .25))
         flux = []
         # Door capacity is calibrated at the shared head-height harm threshold.
         # Limit exchange by the room store so many breaches cannot make negative mass.

@@ -1537,3 +1537,12 @@ Each fork has its options, and what each gains and costs. Where I have a lean, i
   older launcher briefs. The fix is in the launcher's text, which this run does not change.
 
 ## Offers
+
+## Engine proof, 2026-12-01
+
+[Offline comparison and pick images](../specs/2026-12-01-ignition-engine-proof/one_page.md). The recommendation is
+the Kernel edge with Plumes and Rooms. Three simulator readings for that mix:
+
+- Very hard wind pushes the dry-grass head to **6.0 cells per second**.
+- In strong wind the harmful plume reaches **15 cells** beyond the standard source.
+- A prepared defence holds in **101 of 101 running bins with spotting off, and zero with it on**.

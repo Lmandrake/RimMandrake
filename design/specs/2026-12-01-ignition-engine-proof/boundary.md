@@ -30,6 +30,11 @@ calibration, and no timing claims about the game. The strips need a visual check
 | sim/experiments.py | The range tests distinguish extinction, outrunning and line pressure, `test_regimes_and_pressure_distinguish_calm_from_fast_dry` |
 | sim/model.py, sim/kernel.py | Live links heat newly exposed fuel after a wet strip drains, `test_a_live_edge_heats_fuel_when_a_wet_line_drains` |
 | sim/experiments.py | Back-burning can save ground after temporary water drains, `test_backburn_can_hold_after_the_wet_strip_drains` |
+| sim/vanilla.py, sim/kernel.py | Both fire rules allow a long-ember attempt on the same elapsed clock, `test_both_engines_offer_the_same_long_ember_ticks` |
+| sim/gas.py | A burning wall without a room sends smoke into passable air, `test_wall_smoke_has_an_exit_without_a_room` |
+| sim/rooms.py | A breach on the east wall vents east, `test_an_east_wall_breach_vents_outside` |
+| sim/plumes.py | Puff merging bounds state and conserves mass and centroid, `test_puff_budget_keeps_mass_and_centroid` |
+| sim/plumes.py | A room's intake immediately reduces indexed plume density, `test_puff_index_reflects_an_immediate_door_withdrawal` |
 
 `sim/metrics.py` counts the specified workloads and `sim/picks.py` creates the three decision sheets. The numeric
 results and fixed framing are checked against the reproduced output and inspected on the rendered images.

@@ -53,7 +53,7 @@ def shade(color, amount):
     return tuple(round(a + (b - a) * share) for a, b in zip(color, SMOKE))
 
 
-def frame(sim, view, scale, exposure=True):
+def frame(sim, view, scale, exposure=True, compare_front=False):
     world = sim.world
     x0, y0, x1, y1 = view
     width, height = x1 - x0, y1 - y0
@@ -80,7 +80,11 @@ def frame(sim, view, scale, exposure=True):
                                 ((x, y-1), (a, b, c, b)), ((x, y+1), (a, d, c, d))):
             if neighbour not in harm:
                 draw.line(edge, fill=ALERT, width=1 if scale <= 3 else 2)
-    visible = getattr(sim.engine, "flame", None)
+    if compare_front:
+        from kernel import KernelFire
+        visible = KernelFire.flame
+    else:
+        visible = getattr(sim.engine, "flame", None)
     for (x, y), burn in sim.fire.items():
         if x0 <= x < x1 and y0 <= y < y1:
             a, b = (x - x0) * scale, (y - y0) * scale
