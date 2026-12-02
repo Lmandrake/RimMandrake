@@ -338,6 +338,9 @@ class RealEnv:
             return
         # game a: through Steam, or directly when Steam answers WaitingPrevProcess beside another game
         # (RIMMANDRAKE_LAUNCH_BOTH_GAMES_STEAM_REFUSES_A_BESIDE_B); the wait for the process stays this launcher's
+        held = game_instance.hold_refusal(game_instance.DEFAULT)
+        if held:
+            raise game_instance.Refused(held)
         why = game_instance.bridge_refusal(game_instance.DEFAULT, "launch_ready")
         if why:
             raise game_instance.Refused(why)

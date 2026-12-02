@@ -239,6 +239,29 @@ def main():
     f.list_game_procs = unstamped
     r = L.run(f, POL, log=lambda *a: None)
     good.append(case("a process with an unmeasured start is polled without guessing", r["verdict"] == "READY", r))
+
+    # RealEnv.launch() on ArchBig must honor pipe off game:ArchBig (hold_refusal) before fire_a()
+    gi = L.game_instance
+    saved_gi = (gi.current, gi.hold_refusal, gi.bridge_refusal, gi.fire_a)
+    try:
+        fired = []
+        gi.current = lambda: gi.DEFAULT
+        gi.hold_refusal = lambda name, despite=None: "pipe off game:ArchBig: owner walk"
+        gi.bridge_refusal = lambda name, purpose=None: None
+        gi.fire_a = lambda: fired.append(True)
+        real_env = L.RealEnv()
+        refused_msg = ""
+        try:
+            real_env.launch()
+        except gi.Refused as exc:
+            refused_msg = str(exc)
+        good.append(case("RealEnv.launch refuses ArchBig under pipe hold without calling fire_a",
+                         "pipe off game:ArchBig" in refused_msg and not fired, (refused_msg, fired)))
+        gi.hold_refusal = lambda name, despite=None: None
+        real_env.launch()
+        good.append(case("RealEnv.launch fires ArchBig when unheld and bridge is clear", fired == [True], fired))
+    finally:
+        gi.current, gi.hold_refusal, gi.bridge_refusal, gi.fire_a = saved_gi
     print("%d/%d" % (sum(good), len(good)))
     return 0 if all(good) else 1
 
