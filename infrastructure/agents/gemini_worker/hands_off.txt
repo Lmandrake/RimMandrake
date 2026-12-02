@@ -41,5 +41,3 @@ src/RimMandrake/Utils/publish_tree_checks.json
 # Gemini job efficiency_readings on Archmagi
 src/RimMandrake/Utils/efficiency_readings.py
 # The owner's crystallize run from the Work Desktop holds CLAUDE.md, the lessons and the skills tonight.
-# Codex job hooks_trial on SteveDesktop (a trial; .claude/settings.json on main does not change)
-.claude/hooks/*
