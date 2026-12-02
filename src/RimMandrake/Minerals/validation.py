@@ -240,7 +240,7 @@ def _build_suite():
         t.upstream_failed = True
 
     def _live(t):
-        return t.session is not None
+        return t.session is not None and not t.upstream_failed
 
     def _get(t, field):
         return ((t.bridge_call("jawa/mod_settings_field", typeName=SETTINGS_TYPE, action="get", field=field) or {}).get("value"))
@@ -577,9 +577,9 @@ def _build_suite():
             with t.component("%s_roundtrip" % field, beyond_toggle=True):
                 if not _live(t):
                     continue
+                if not _same(_get(t, field), DEFAULTS[field]):
+                    raise ExpectationFailed("%s does not read its default %r: %r" % (field, DEFAULTS[field], _get(t, field)))
                 try:
-                    if not _same(_get(t, field), DEFAULTS[field]):
-                        raise ExpectationFailed("%s does not read its default %r: %r" % (field, DEFAULTS[field], _get(t, field)))
                     _set(t, field, ALT[field])
                     if not _same(_get(t, field), ALT[field]):
                         raise ExpectationFailed("%s write did not take" % field)
