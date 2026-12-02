@@ -27,6 +27,7 @@ whose base is an engine type other than the three above (class resolution is sti
 """
 from __future__ import annotations
 
+from functools import lru_cache
 import os
 import re
 import sys
@@ -237,6 +238,23 @@ def line_of(root_text, needle_pos):
     return root_text.count("\n", 0, needle_pos) + 1
 
 
+@lru_cache(maxsize=1)
+def _direct_sun_legacy_xpaths():
+    patch = os.path.join(CB, "Patches", "RM_DirectSun_LegacyFields.xml")
+    if not os.path.isfile(patch):
+        return ()
+    root = ET.parse(patch).getroot()
+    return tuple(xpath.removeprefix("Defs/") for op in root.findall("Operation[@Class='PatchOperationRemove']")
+                 if (xpath := op.findtext("xpath", "").strip()).startswith("Defs/"))
+
+
+def direct_sun_legacy_elements(root):
+    """The exact legacy fields the shared compatibility patch removes before loading defs."""
+    if root.tag != "Defs":
+        return set()
+    return {element for xpath in _direct_sun_legacy_xpaths() for element in root.findall(xpath)}
+
+
 def check_xml(path, text, classes, compiled, findings):
     try:
         root = ET.fromstring(text.encode("utf-8"))
@@ -252,6 +270,7 @@ def check_xml(path, text, classes, compiled, findings):
         elif compiled is not None and os.path.basename(ci.path) not in compiled and not ci.path.startswith("<"):
             findings.append(("NOT_COMPILED", path, ln, "%s is declared in %s, which RM_CreatureBehaviors.csproj does not list"
                              % (name, os.path.basename(ci.path))))
+    removed = direct_sun_legacy_elements(root)
     for el in root.iter():
         cls = el.get("Class")
         if not cls or not cls.startswith(NS):
@@ -263,7 +282,7 @@ def check_xml(path, text, classes, compiled, findings):
         ln = _elem_line(text, el, cls)
         STATS["nodes"] += 1
         fields, complete = all_fields(classes, name)
-        children = [c for c in el if isinstance(c.tag, str)]
+        children = [c for c in el if isinstance(c.tag, str) and c not in removed]
         STATS["fields"] += len(children)
         if complete:
             for c in children:

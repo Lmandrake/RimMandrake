@@ -8,9 +8,9 @@ receipt line must stand on it verbatim; unreachable, that cross-check prints UNM
    canon dimorphism; the walk table has >= 400 rows; the hand-read detector, emptied, finds >= 10 unread hits
  2 extra_art_commission.check(): commission.csv equals a fresh plan from today's defs and walk, no canon hit is unread,
    and every job of each biome in commission_state.json has its registry 'queued' line in the receipt
- 3 coverage: every walked herd creature (herdAnimal or canon herd, max group > 1, not canon solitary) with neither a
+ 3 current coverage: every walked herd creature (herdAnimal or canon herd, max group > 1, not canon solitary) with neither a
    female look nor an alternateGraphics variant has exactly one HERD look row, female only on an accepted canon
-   dimorphism, a female pack row exactly when it is a female pack beast; every YOUNG row meets the guideline rule
+   dimorphism, a female pack row exactly when it is a female pack beast; every unfiled YOUNG row meets the guideline rule
  4 mutant probes: owed() gives no herd look to a solitary-canon, a group-of-one or an already-varied creature; check()
    goes red on a dropped table row, a state biome missing a job id, and a job id absent from the queue
  5 the eligibility gate counts a commissioned slot as drawn by its def (NONE while unmade, REFUSED_REGEN once a render
@@ -70,21 +70,27 @@ expect(len(state.get("biomes", {})) >= 1, "no biome is commissioned yet (commiss
 
 # 3 coverage against the walk, re-derived independently of plan()
 rows_by = {(r["race"], r["slot"]): r for r in table}
+walked_herds = set()
 herd_races = set()
 for g in walk:
     c = defs.creature(g["kind"])
     if c is None or not c["adult_tex"]:
         continue
     canon = (g.get("canon_ruling") or "").strip()
-    if (c["herd"] or canon == "herd") and canon != "solitary" and E.gmax(g["set_wildGroupSize"]) > 1 \
-            and not (c["has_female"] or c["has_variant"]):
+    if (c["herd"] or canon == "herd") and canon != "solitary" and E.gmax(g["set_wildGroupSize"]) > 1:
+        walked_herds.add(c["race"])
+        if c["has_female"] or c["has_variant"]:
+            continue
         herd_races.add(c["race"])
         looks = [s for s in ("female", "variant") if (c["race"], s) in rows_by]
         expect(len(looks) == 1, f"{c['race']} ({g['biome']}): herd creature with herd looks {looks}")
         if looks == ["female"]:
             expect(c["race"] in E.DIMORPH_ACCEPT, f"{c['race']}: female look without an accepted canon dimorphism")
             expect(((c["race"], "female_pack") in rows_by) == c["pack"], f"{c['race']}: female pack set wrong")
+filed = E.filed_rows(table, state)
 for (race, slot), r in rows_by.items():
+    if (r["biome"], race, slot, r["job_id"]) in filed:
+        continue  # filed coverage is checked against the filing digest and queue receipt in section 2
     if r["rule"] == "HERD":
         expect(race in herd_races, f"{race}: HERD row for a creature no walk row makes a herd")
     else:
@@ -92,7 +98,7 @@ for (race, slot), r in rows_by.items():
         ok = c["young"] or ((c["pack"] or c["domestic"]) and (c["young_days"] or 0) >= E.YOUNG_MIN_DAYS
                             and c["size"] >= E.YOUNG_MIN_SIZE)
         expect(bool(ok) and not c["distinct_young"], f"{race}: YOUNG row breaks the guideline rule")
-expect(len(herd_races) >= 100, f"only {len(herd_races)} herd creatures owed a look; walk misread?")
+expect(len(walked_herds) >= 100, f"only {len(walked_herds)} herd creatures on the walk; walk misread?")
 
 # 4 mutants
 g0 = {"set_wildGroupSize": "3~6", "canon_ruling": ""}

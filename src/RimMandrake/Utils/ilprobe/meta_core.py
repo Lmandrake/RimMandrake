@@ -1,6 +1,7 @@
-import struct, sys
+import os, struct, sys
 
-DLL = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/RimWorldWin64_Data/Managed/Assembly-CSharp.dll"
+DLL = os.environ.get("RM_ILPROBE_DLL") or (
+    "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/RimWorldWin64_Data/Managed/Assembly-CSharp.dll")
 d = open(DLL, 'rb').read()
 
 # --- PE parse ---

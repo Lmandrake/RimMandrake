@@ -25,11 +25,13 @@ import os
 import re
 import sys
 
+from game_paths import A_GAME_DIR
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 TIERS = ("RimMandrake", "RimStarWars", "RimUtinni")
 EXT = (".ogg", ".wav", ".mp3")
-GAME_DATA = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data"
+GAME_DATA = os.path.join(A_GAME_DIR, "Data")
 SANITY = "Buildings/GestatorGlassShattering"
 UNMEASURED_PHRASE = "UNMEASURED, not a pass or a fail"
 

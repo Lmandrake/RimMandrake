@@ -24,8 +24,10 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 ILPROBE = os.path.join(REPO, "src", "RimMandrake", "Utils", "ilprobe")
-GAME_DLL = ("/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/"
-            "RimWorldWin64_Data/Managed/Assembly-CSharp.dll")
+sys.path.insert(0, os.path.dirname(ILPROBE))
+from game_paths import A_GAME_DIR  # noqa: E402
+
+GAME_DLL = os.path.join(A_GAME_DIR, "RimWorldWin64_Data", "Managed", "Assembly-CSharp.dll")
 TOOLS = os.path.join(HERE, "JawaBench.BridgeTools")
 
 fails = []
@@ -39,6 +41,7 @@ def check(name, ok, detail=""):
 
 def il(type_name, method):
     out = subprocess.run([sys.executable, "il.py", type_name, method], cwd=ILPROBE,
+                         env=dict(os.environ, RM_ILPROBE_DLL=GAME_DLL),
                          capture_output=True, text=True, timeout=300).stdout
     rows = []
     for line in out.splitlines():

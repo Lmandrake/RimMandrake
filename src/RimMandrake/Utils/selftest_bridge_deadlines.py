@@ -159,16 +159,14 @@ def t_pipeline_flood():
     LP.Deadline = lambda s: real(s, clock=clock)
     try:
         t0 = clock.t
-        try:
-            TR.TimedTransport(b, pipeline=True).call_many([("get_a", {}), ("get_b", {})])
-            e = None
-        except rb.RimBridgeError as ex:
-            e = str(ex)
+        replies = TR.TimedTransport(b, pipeline=True).call_many([("get_a", {}), ("get_b", {})])
     finally:
         LP.Deadline = real
-    check(e is not None and e.startswith("timed out") and clock.t - t0 <= 20.0 + 1e-6 and len(b.sock.sent) == 2,
+    expired = len(replies) == 2 and all(isinstance(e, rb.RimBridgeError) and str(e).startswith("timed out")
+                                        for e in replies)
+    check(expired and clock.t - t0 <= 20.0 + 1e-6 and len(b.sock.sent) == 2,
           "pipelined batch of 2 x 10 s under an event flood: stopped at %.1f s of 20, 2 sends (%r)"
-          % (clock.t - t0, (e or "")[:60]))
+          % (clock.t - t0, str(replies)[:120]))
     check(b._deadline is None and len(b.abandoned) == 2, "the batch deadline is cleared, its ids abandoned")
 
 

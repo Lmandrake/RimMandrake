@@ -19,6 +19,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import fw_walk_common as C  # noqa: E402
+from await_lifecycle import await_lifecycle  # noqa: E402
 
 SUSP = "RimMandrake.FlowWorks.Pits.RM_SuspensionProofs"
 DEPTH = 8
@@ -65,20 +66,10 @@ def main(argv=None):
     a.mock = False
     a.no_shots = False
     w = C.make_walk(a, a.out)
-    if (w.call("rimworld/get_ui_state") or {}).get("programState") != "Playing":
-        w.say("no game in progress: starting a quicktest map")
-        try:
-            r = w.call("rimworld/start_debug_game_ready", timeoutMs=900000, readiness="mapData", pauseIfNeeded=True)
-            w.say("quicktest: %s" % str(r)[:300])
-        except Exception as e:  # noqa: BLE001 -- seen 2026-11-25: the call outlived the client's 600 s deadline while the map was up
-            w.say("quicktest call ended: %s" % str(e)[:200])
-        for _ in range(120):   # hang guard: a quicktest map took ~90 s; 10 min is far above it
-            try:
-                if (w.call("rimworld/get_ui_state") or {}).get("programState") == "Playing":
-                    break
-            except Exception:  # noqa: BLE001
-                pass
-            time.sleep(5)
+    ready = await_lifecycle(w.call, "map_ready", deadline_s=900, start=True, poll_s=5)
+    if not ready.ok:
+        w.say("COULD NOT LOOK: %s" % ready.reason)
+        return 2
     sx, sz = C.map_size(w)
     ox, oz = map(int, a.origin.split(",")) if a.origin else (sx // 2 - 12, sz // 2 - 10)
     stations = plan(ox, oz)

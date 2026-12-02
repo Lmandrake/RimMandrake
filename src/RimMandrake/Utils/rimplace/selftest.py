@@ -7,9 +7,15 @@ these cases is that this tool never joins it.
 """
 from __future__ import annotations
 
+import importlib.util
 import json
+import sys
 import tempfile
 from pathlib import Path
+
+if __package__ in (None, ""):  # the full selftest runner invokes this file by path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    __package__ = "rimplace"
 
 from .core import Palette, Rect
 from .luaenv import (TemplateError, TemplateTooSmall, declared_min_rect,
@@ -819,3 +825,10 @@ def run_selftest() -> int:
             print(f"  FAIL  {name}\n          {type(e).__name__}: {e}")
     print(f"\n  {ok}/{ok + fail} passed")
     return 1 if fail else 0
+
+
+if __name__ == "__main__":
+    if importlib.util.find_spec("lupa") is None:
+        print("UNMEASURED, not a pass or a fail: the rimplace selftest needs the optional lupa dependency")
+        sys.exit(2)
+    sys.exit(run_selftest())

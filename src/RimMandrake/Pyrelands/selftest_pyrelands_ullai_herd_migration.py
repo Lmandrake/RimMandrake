@@ -30,10 +30,13 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+from game_paths import A_GAME_DIR  # noqa: E402
+
 MOD = "src/RimMandrake/Pyrelands"
 ULLAI = "RM_Ullai"
 BIOME = "RM_Pyrelands"
-GAME_DATA = os.environ.get("RIMWORLD_DATA", "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data")
+GAME_DATA = os.environ.get("RIMWORLD_DATA", os.path.join(A_GAME_DIR, "Data"))
 ORGANIC = {"Normal", "Insectoid"}
 
 

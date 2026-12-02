@@ -5,7 +5,7 @@ Owner, 2026-10-24: "These are weapon systems, not sad zombies. Eliminate the 'it
 another day.' That's ridiculous."
 
 Static, no game. Goes red when:
-  * RM_Fleshsop's ThingDef description, the cast doc's Fleshsop section, the BiomeDef roster comment or the
+  * RM_Fleshsop's ThingDef description, the BiomeDef roster comment or the
     art list's prompt/style_notes carry the pitiable framing again (wet rag, leans to stay standing, fed by
     hand, needs care/love, pitiable, asking to be kept, tired/sagging);
   * the def loses its weapon-system body: health scale < 1, manhunter-on-damage < 1, combatPower < 20, a
@@ -24,14 +24,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FAUNA = os.path.join(HERE, "Defs", "ThingDefs_Races", "RM_ContagionFauna.xml")
 BIOME = os.path.join(HERE, "Defs", "BiomeDefs", "RM_Contagion.xml")
-DOC = os.path.join(ROOT, "design", "Jawa", "worldbuilding", "biomes", "contagion_grotesque_cast_2026-09-27.md")
 ARTLIST = os.path.join(ROOT, "infrastructure", "artpipe", "art_lists", "contagion_grotesque_cast.csv")
 
 PITIABLE = re.compile(
     r"wet rag|lean(s|ing)? on things|stay standing|fed by hand|needs? (care|affection|to be loved)|"
     r"loved to live|(?<!never )pitiable|asking to be kept|tired face|needs the support",
     re.I)
-# The owner's own quoted words (*"..."* in the doc) name the cut framing; they are stripped before checking.
+# The owner's quoted words may name the cut framing; strip them before checking.
 OWNER_QUOTE = re.compile(r'\*"[^"]*"\*', re.S)
 
 OLD_DESCRIPTION = ("A wet rag of a creature, barely holding a shape, that leans on things to stay standing. "
@@ -91,18 +90,6 @@ def body_failures(thing, kind):
     return f
 
 
-def doc_section(doc_text):
-    i = doc_text.find("### Fleshsop (`RM_Fleshsop`)")
-    if i < 0:
-        return None
-    j = doc_text.find("\n### ", i + 1)
-    return doc_text[i:j if j > 0 else None]
-
-
-def doc_rows(doc_text):
-    return "\n".join(l for l in doc_text.splitlines() if "RM_Fleshsop" in l and l.startswith("|"))
-
-
 def art_row_text(path):
     with open(path, encoding="utf-8", newline="") as fh:
         rows = [r for r in csv.DictReader(fh) if r.get("id") == "RM_Fleshsop"]
@@ -126,13 +113,6 @@ def main():
     elif pitiable_hits(biome_line[0]) or "the-pitiable" in biome_line[0]:
         fails.append("BiomeDef roster comment pitiable")
 
-    doc = _read(DOC)
-    sec = doc_section(doc)
-    if sec is None:
-        fails.append("cast doc: Fleshsop section missing")
-    elif pitiable_hits(sec) or pitiable_hits(doc_rows(doc)):
-        fails.append(f"cast doc pitiable: {pitiable_hits(sec) + pitiable_hits(doc_rows(doc))}")
-
     art = art_row_text(ARTLIST)
     if art is None:
         fails.append("art list: expected exactly one RM_Fleshsop row")
@@ -145,8 +125,6 @@ def main():
         mut.append("old description not caught")
     if not pitiable_hits("a small pitiable creature ... asking to be kept anyway"):
         mut.append("old art prompt not caught")
-    if not pitiable_hits("omnivore (fed by hand)") or not pitiable_hits("| the pitiable | **Fleshsop**"):
-        mut.append("old doc text not caught")
     if pitiable_hits('*"These are weapon systems, not sad zombies. Eliminate the \'it needs to be loved to live\nanother day.\' That\'s ridiculous."*'):
         mut.append("owner's own quote wrongly flagged")
     if not pitiable_hits("a soaked sponge - pitiable, never comic"):

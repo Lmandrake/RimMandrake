@@ -274,10 +274,14 @@ def plan(defs: Defs | None = None, groups: Path = GROUPS, table: list[dict] | No
     A filed job cannot be refiled under its id (fill_queue refuses a duplicate), so once a biome is filed its rows are a
     record, not a forecast: a later redraw that resizes or moves a reference sprite must not make commission.csv stale.
     The table's rows stand only while they still match the biome's rows_sha in the state; otherwise the derived rows
-    stand and check() shows the mismatch. Owed rows added or dropped since filing still show as missing / extra."""
+    stand and check() shows the mismatch. New obligations appear in the plan and obsolete filed obligations in drift()."""
     rows = derive(defs, groups)
     filed = filed_rows(read_table() if table is None else table, read_state() if state is None else state)
-    return [filed.get((r["biome"], r["race"], r["slot"], r["job_id"]), r) for r in rows]
+    filed_by_job = {r["job_id"]: r for r in filed.values()}
+    planned = [filed_by_job.get(r["job_id"], r) for r in rows]
+    current_jobs = {r["job_id"] for r in rows}
+    planned.extend(r for job, r in filed_by_job.items() if job not in current_jobs)
+    return planned
 
 
 def filed_rows(table: list[dict], state: dict) -> dict[tuple, dict]:
@@ -296,11 +300,15 @@ def drift(defs: Defs | None = None, table: list[dict] | None = None, state: dict
     """Fields where today's defs and art would now derive something other than the row filed (informational)."""
     filed = filed_rows(read_table() if table is None else table, read_state() if state is None else state)
     notes = []
+    current_jobs = set()
     for r in derive(defs):
+        current_jobs.add(r["job_id"])
         f = filed.get((r["biome"], r["race"], r["slot"], r["job_id"]))
         if f:
             notes += [f"{r['job_id']}: {k} filed {f.get(k)!r}, today derives {r[k]!r}"
                       for k in COLUMNS if str(f.get(k, "")) != str(r.get(k, ""))]
+    notes.extend(f"{r['job_id']}: filed in {r['biome']}, no longer owed by today's defs and walk"
+                 for r in filed.values() if r["job_id"] not in current_jobs)
     return notes
 
 

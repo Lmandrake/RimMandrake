@@ -31,6 +31,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+from check_creaturebehaviors_defs import direct_sun_legacy_elements
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 SRC = os.path.join(REPO, "src", "RimMandrake")
@@ -235,6 +237,7 @@ def run(argv, mod_name, settings_cls, mod_file, csproj_name, label, extra=None, 
             E("xml-parses", f"{rel}: {e}")
             continue
         is_patch = p in patch_xml
+        removed = direct_sun_legacy_elements(root) if not is_patch else set()
         if not is_patch:
             for d in root:
                 dn = d.findtext("defName")
@@ -258,7 +261,7 @@ def run(argv, mod_name, settings_cls, mod_file, csproj_name, label, extra=None, 
                         fields |= STRICT_ROOTS[root_base]
                         checked["field-checks"] += 1
                         for ch in el:
-                            if ch.tag not in fields and ch.tag != "li":
+                            if ch.tag not in fields and ch.tag != "li" and ch not in removed:
                                 E("fields-match", f"{rel}: <{el.tag} Class=\"{cls}\"> has <{ch.tag}> but {c.name} (+bases) has no such public field")
             if el.tag in CLASS_ELEMS and (el.text or "").strip():
                 t = el.text.strip()

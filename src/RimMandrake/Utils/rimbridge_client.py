@@ -1262,14 +1262,11 @@ class RimBridge:
 
     def _fill(self):
         dl = getattr(self, "_deadline", None)
+        left = dl.remaining() if dl is not None else self.timeout
+        if dl is not None and left <= 0:
+            self._timed_out(dl)
         try:
-            if dl is not None:
-                left = dl.remaining()
-                if left <= 0:
-                    self._timed_out(dl)
-                self.sock.settimeout(left)
-            else:
-                self.sock.settimeout(self.timeout)
+            self.sock.settimeout(left)
             chunk = self.sock.recv(65536)
         except socket.timeout as ex:
             if dl is not None:

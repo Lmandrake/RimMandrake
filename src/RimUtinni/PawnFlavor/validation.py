@@ -432,6 +432,16 @@ def faction_wiring_static(t):
         bad = pick(["slots", "no faction wires"])
         if bad:
             raise ExpectationFailed("; ".join(bad))
+    with t.component("about_counts_match_the_shipped_defs", beyond_toggle=True):
+        bad = pick(["About.xml"])
+        if bad:
+            raise ExpectationFailed("; ".join(bad))
+    with t.component("no_finding_escapes_the_bars_above", beyond_toggle=True):
+        known = ["declared filter", "drop the parent", "JawaBSC_ categor", "vanilla category", "raw `add", "added filter", "sanity probe",
+                 "leak", "Junkers", "slots", "no faction wires", "wiring targets FactionDef", "trait ", "names trait", "About.xml", "label-only", "DEFERRED_LABEL_ONLY"]
+        stray = [f for f in found if not any(k in f for k in known)]
+        if stray:
+            raise ExpectationFailed("finding(s) no bar claims: %s" % "; ".join(stray))
     with t.component("all_nine_modded_and_the_vanilla_targets_exist", beyond_toggle=True):
         bad = pick(["wiring targets FactionDef"])
         if bad:
@@ -446,16 +456,6 @@ def faction_wiring_static(t):
         if van_t is None:
             t.upstream_reason = "UNMEASURED: no readable offline def dump, so backstory forcedTraits naming vanilla traits were not looked up"
             t.upstream_failed = True
-    with t.component("about_counts_match_the_shipped_defs", beyond_toggle=True):
-        bad = pick(["About.xml"])
-        if bad:
-            raise ExpectationFailed("; ".join(bad))
-    with t.component("no_finding_escapes_the_bars_above", beyond_toggle=True):
-        known = ["declared filter", "drop the parent", "JawaBSC_ categor", "vanilla category", "raw `add", "added filter", "sanity probe",
-                 "leak", "Junkers", "slots", "no faction wires", "wiring targets FactionDef", "trait ", "names trait", "About.xml", "label-only", "DEFERRED_LABEL_ONLY"]
-        stray = [f for f in found if not any(k in f for k in known)]
-        if stray:
-            raise ExpectationFailed("finding(s) no bar claims: %s" % "; ".join(stray))
     with t.component("label_only_traits_are_the_declared_deferred_ones", beyond_toggle=True):
         bad = pick(["label-only", "DEFERRED_LABEL_ONLY"])
         if bad:

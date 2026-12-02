@@ -108,6 +108,7 @@ def main(argv=None):
         return measure_dir(a.measure)
     os.makedirs(a.out, exist_ok=True)
     sys.path.insert(0, os.path.join(HERE, "..", "..", "Utils"))
+    from await_lifecycle import await_lifecycle
     import rimbridge_client as rbc
     host, port, token = rbc.resolve_endpoint()
     B = rbc.RimBridge(host=host, port=port, token=token, timeout=900.0).connect()
@@ -125,20 +126,10 @@ def main(argv=None):
         print(s, flush=True)
         log.append(s)
 
-    if call("rimworld/get_ui_state").get("programState") != "Playing":
-        say("no game: starting a quicktest map")
-        try:
-            say("quicktest: %s" % str(call("rimworld/start_debug_game_ready", timeoutMs=900000, readiness="mapData",
-                                           pauseIfNeeded=True))[:200])
-        except Exception as e:  # noqa: BLE001
-            say("quicktest call ended: %s" % str(e)[:200])
-        for _ in range(120):   # hang guard: a quicktest map took ~90 s; 10 min is far above it
-            try:
-                if call("rimworld/get_ui_state").get("programState") == "Playing":
-                    break
-            except Exception:  # noqa: BLE001
-                pass
-            time.sleep(5)
+    ready = await_lifecycle(call, "map_ready", deadline_s=900, start=True, poll_s=5)
+    if not ready.ok:
+        say("STEEL_RAIL_PAWN_DEPTH COULD NOT LOOK: %s" % ready.reason)
+        return 2
     mi = call("jawa/map_info")
     sx, sz = mi.get("sizeX"), mi.get("sizeZ") or mi.get("sizeY")
     if not sx or not sz:       # a guessed size would stage off the map silently

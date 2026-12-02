@@ -228,15 +228,13 @@ def bridge_steps(do_map=True):
     """Under Windows Python (the bridge binds Windows loopback): wait for the main menu, load one quicktest map, take
     one screenshot -> {marks, shot}. Times are epoch ms."""
     import validation_core as vc
+    from await_lifecycle import await_lifecycle
+
     marks = {}
     B = vc.Bridge()
-    t0 = time.time()
-    # The wait for the menu. Danger: a game whose bridge answers and never reaches the menu holds the run; the bridge's
-    # start line comes with the menu (STARTUP_TIMING), so 900 s is far past 10 x any measured gap between them.
-    while time.time() - t0 < 900:
-        if (B.call("rimworld/get_ui_state") or {}).get("programState") == "Entry":
-            break
-        time.sleep(1)
+    ready = await_lifecycle(B.call, "menu", deadline_s=900)
+    if not ready.ok:
+        raise RuntimeError("main menu was not observed: %s" % ready.reason)
     marks["main menu"] = int(time.time() * 1000)
     time.sleep(15)          # dialogs at the menu
     shot = None

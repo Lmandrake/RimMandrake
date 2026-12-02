@@ -39,9 +39,9 @@ LINES_DIR = os.path.join(HERE, "Defs", "MachineLines")
 LINE_TAG = "RimMandrake.WreckedMachines.RM_MachineLineDef"
 COOKING = "VanillaExpanded.VCookE"
 BASE_GAME = ("VanometricPowerCell", "PsychicEmanator")
-STEAM = "/mnt/c/Program Files (x86)/Steam/steamapps"
-VFEF_DEFAULT = os.environ.get("RM_VFEF_DIR") or STEAM + "/workshop/content/294100/3686924415"
-DATA_DEFAULT = os.environ.get("RM_RIMWORLD_DATA") or STEAM + "/common/RimWorld/Data"
+from selftest_wm_onboarding_table import A_GAME_DIR, VFEF_DEFAULT  # noqa: E402
+
+DATA_DEFAULT = os.environ.get("RM_RIMWORLD_DATA") or os.path.join(A_GAME_DIR, "Data")
 LEVELS = ("wrecked", "kludged", "refurbished")
 
 

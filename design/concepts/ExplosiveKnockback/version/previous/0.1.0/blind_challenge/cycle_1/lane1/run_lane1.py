@@ -2,11 +2,15 @@
 """Run blind lane 1 against a kernel file (default: the shipped RM_KnockbackMath.cs).
     python3 run_lane1.py [--kernel <path>] [--out <rows.jsonl>]
 Stages BlindLane1.cs + the kernel under <agent storage>/scratch/ek_blind_lane1 (dotnet.exe cannot build from a WSL
-path), builds and runs it with the per-user Windows dotnet, writes one JSON row per line, prints the verdict counts.
+path), builds and runs it with the Windows dotnet, writes one JSON row per line, prints the verdict counts.
 Exit 0 = every decided row PASS."""
 import argparse, glob, json, os, re, shutil, subprocess, sys
+from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, *[".."] * 7))
+REPO = Path(__file__).resolve().parents[9]
+sys.path.insert(0, str(REPO / "src" / "RimMandrake" / "Utils"))
+from winbuild import dotnet_exe
+
 KERNEL = os.path.join(REPO, "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMath.cs")
 CSPROJ = """<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
 <LangVersion>latest</LangVersion><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings></PropertyGroup></Project>"""
@@ -19,7 +23,7 @@ def main():
     for f in glob.glob(os.path.join(stage, "*.cs")): os.remove(f)
     shutil.copy(os.path.join(HERE, "BlindLane1.cs"), stage); shutil.copy(a.kernel, os.path.join(stage, "RM_KnockbackMath.cs"))
     open(os.path.join(stage, "BlindLane1.csproj"), "w").write(CSPROJ)
-    dn = sorted(glob.glob("/mnt/c/Users/*/.dotnet/dotnet.exe"))[0]
+    dn = dotnet_exe()
     win = subprocess.run(["wslpath", "-w", stage], capture_output=True, text=True, check=True).stdout.strip()
     b = subprocess.run([dn, "build", win + "\\BlindLane1.csproj", "-c", "Release", "--nologo", "-v", "q"], capture_output=True, text=True)
     if b.returncode: sys.exit("BUILD FAILED\n" + b.stdout[-3000:] + b.stderr[-2000:])

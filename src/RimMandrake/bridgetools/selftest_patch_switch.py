@@ -17,6 +17,9 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "src/RimMandrake/Utils"))
+import winbuild  # noqa: E402
+
 SOURCE = Path(os.environ.get("RM_PATCH_SWITCH_SOURCE", ROOT))
 BRIDGE = SOURCE / "src/RimMandrake/bridgetools/JawaBench.BridgeTools"
 TOOL = BRIDGE / "JawaBenchPatchSwitch.cs"
@@ -70,11 +73,11 @@ def units():
             '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework>'
             '<OutputType>Exe</OutputType></PropertyGroup></Project>')
         env = dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT="1")
-        build = subprocess.run([dotnet, "build", native(d / "Test.csproj"), "--disable-build-servers", "-v:q"],
+        build = winbuild.run_interop_captured([dotnet, "build", native(d / "Test.csproj"), "--disable-build-servers", "-v:q"],
                                cwd=d, env=env, capture_output=True, text=True, timeout=180)
         if build.returncode:
             raise RuntimeError(build.stdout + build.stderr)
-        run = subprocess.run([dotnet, native(d / "bin/Debug/net8.0/Test.dll")],
+        run = winbuild.run_interop_captured([dotnet, native(d / "bin/Debug/net8.0/Test.dll")],
                              cwd=d, env=env, capture_output=True, text=True, timeout=60)
         if run.returncode:
             raise RuntimeError(run.stdout + run.stderr)

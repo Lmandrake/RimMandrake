@@ -293,11 +293,12 @@ def referenced_defs(u):
 
 
 def _data_roots():
+    from game_paths import A_GAME_DIR
+
     here = os.path.dirname(os.path.abspath(__file__))
     repo = os.path.abspath(os.path.join(here, "..", "..", "..", "..", ".."))
-    game = [r"C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Data",
-            "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data"]
-    return os.path.join(repo, "src"), [g for g in game if os.path.isdir(g)]
+    game_data = os.path.join(A_GAME_DIR, "Data")
+    return os.path.join(repo, "src"), [game_data] if os.path.isdir(game_data) else []
 
 
 _DEFNAME = re.compile(r"<defName>\s*([^<\s]+)\s*</defName>")

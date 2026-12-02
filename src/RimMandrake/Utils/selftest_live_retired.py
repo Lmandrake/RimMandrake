@@ -14,6 +14,7 @@ import os
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -63,7 +64,8 @@ def sweep_entry(retired_path=None):
         live_line.can_see = lambda *a, **k: True
         if retired_path:
             DM.RETIRED_FILE = Path(retired_path)
-        rc = DM.main(["run"])
+        with patch.multiple(DM, retired_loops_arm=dict, units_arm=dict):
+            rc = DM.main(["run"])
     finally:
         (DM.promises, DM.read_items, DM.load_baseline, DM.stamps, DM.arm_faults, live_line.can_see,
          DM.RETIRED_FILE) = saved

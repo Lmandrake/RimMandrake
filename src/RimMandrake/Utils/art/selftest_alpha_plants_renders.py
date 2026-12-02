@@ -24,9 +24,14 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from game_paths import A_GAME_DIR, WORKSHOP  # noqa: E402
+
+DONOR_ID = "1841354677"
+WORKSHOP_DONOR = Path(WORKSHOP) / DONOR_ID
+LOCAL_DONOR = Path(A_GAME_DIR) / "Mods" / DONOR_ID
 DONOR = Path(os.environ.get(
-    "ALPHA_BIOMES_DONOR_DIR",
-    "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/1841354677"))
+    "ALPHA_BIOMES_DONOR_DIR", WORKSHOP_DONOR if WORKSHOP_DONOR.is_dir() else LOCAL_DONOR))
 
 DEF_FILES = {
     "TheRot": ROOT / "src/RimMandrake/TheRot/Defs/ThingDefs_Plants/RM_TheRot_DonorPorts.xml",

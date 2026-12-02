@@ -58,6 +58,11 @@ expect(not stale(errs), "every reference resized: commission.csv still equals pl
 if hasattr(E, "drift"):
     notes = E.drift(defs, table, state)
     expect(any("canvas" in n for n in notes), f"drift() names the resized canvases ({len(notes)} notes)")
+    if hasattr(E, "filed_rows"):
+        today = {r["job_id"] for r in E.derive(defs)}
+        dropped = {r["job_id"] for r in E.filed_rows(table, state).values() if r["job_id"] not in today}
+        expect(all(any(n.startswith(job + ":") and "no longer owed" in n for n in notes) for job in dropped),
+               f"drift() names {len(dropped)} obsolete obligations while their filed rows stay in the plan")
 b = next(iter(state["biomes"]))
 bad = copy.deepcopy(state)
 bad["biomes"][b]["rows_sha"] = "0" * 64

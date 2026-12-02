@@ -8,7 +8,7 @@ row: a suite that was PASS at baseline goes FAIL, or a lane-1 row id that was no
 SIGTERM, SIGINT and SIGHUP."""
 import argparse, json, os, signal, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, *[".."] * 7))
+REPO = os.path.abspath(os.path.join(HERE, *[".."] * 9))
 OUT = os.path.join(HERE, "planted_results.jsonl")
 LANE1 = os.path.join(HERE, "..", "lane1", "run_lane1.py")
 SUITES = {

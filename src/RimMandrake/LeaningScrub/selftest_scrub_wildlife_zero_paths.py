@@ -180,11 +180,15 @@ INFO["season"] = {"natives_with_band": len(bands), "min_acceptable": worst[0], "
 check("Z3 season", worst[0] >= 1, "no native is season-acceptable at %s C (range %.2f..%.2f)" % (worst[1], lo_t, hi_t))
 
 # Z4 ---------------------------------------------------------------------------------------------------------------
-# An op on BiomeDef is SAFE only when it is a guard (Conditional/Test/FindMod), an Add (row or mod extension), or scoped by an EQUALITY
-# defName to a biome other than RM_LeaningScrub. Anything else that can reach a BiomeDef is red: an unscoped or
-# negated/contains() selector, or any non-Add op on RM_LeaningScrub itself (whole-def Replace/Remove included).
+# A guard, an Add, or a defName equality scoped to another biome can leave the Scrub's wildlife alone.
+# The named legacy heat leaves are also safe to remove. Whole-def and unscoped wildlife changes stay red.
 ADDS = ("PatchOperationAdd", "PatchOperationAddModExtension")   # add a row / an extension: never removes life
 GUARDS = ("PatchOperationConditional", "PatchOperationTest", "PatchOperationFindMod", "PatchOperationSequence")
+HEAT_LEAF_REMOVALS = {
+    "Defs/BiomeDef/modExtensions/li[@Class='RimMandrake.CreatureBehaviors.RM_SunHeatExtension']/" + field
+    for field in ("heatKind", "heatOffsetC", "heatScalesWithElevation", "minScaledHeatOffsetC",
+                  "overheadAboveElevationDegrees", "maxElevationDegrees", "sandGlareExposureFloor")
+}
 NATIVE_RX = re.compile(r"\b(?:%s)\b" % "|".join(re.escape(x) for x in spec.NATIVES))
 EQ_RX = re.compile(r"""defName\s*=\s*["']([^"']+)["']""")
 # The widen-only selector FaunaNorm_Law5_Tolerance.xml generates: ONE named def's band value, with a numeric comparison
@@ -256,7 +260,7 @@ for path in glob.glob(os.path.join(SRC, "**", "Patches", "**", "*.xml"), recursi
             continue
         rel = os.path.relpath(path, ROOT)
         patch_seen += BIOME in text
-        if cls in GUARDS:
+        if cls in GUARDS or (cls == "PatchOperationRemove" and text in HEAT_LEAF_REMOVALS):
             continue
         names = EQ_RX.findall(text)
         # Safe scope = exactly one defName equality and nothing that widens it (or, |, comparisons, functions).
@@ -304,8 +308,8 @@ REVIEWED = {
     "RimMandrake/EnvironmentalHazards/Source/GameCondition_EnvironmentalWeather.cs": ("13bdd45ce825d1c3", "returns its own def's "
         "factor while that condition runs on a map; no shipped def sets 0"),
     "RimMandrake/GelatinousSlime/Source/Titanoslime.cs": ("32d50651a8e0d2c2", "scales only rows whose animal is the titanoslime kind"),
-    "RimMandrake/Greentide/Source/RM_GreentideMod.cs": ("cfe46921dad09e0e", "RM_Greentide only, removes RM_Krannock"),
-    "RimMandrake/Pyrelands/Source/RM_PyrelandsGiants.cs": ("a243636a2b2fc529", "RM_Pyrelands only"),
+    "RimMandrake/Greentide/Source/RM_GreentideMod.cs": ("25c940e1459e44f9", "RM_Greentide only, removes RM_Krannock"),
+    "RimMandrake/Pyrelands/Source/RM_PyrelandsGiants.cs": ("ba4ab711d3e3291a", "RM_Pyrelands only"),
     "RimMandrake/RimDefDump/Source/DefDumper.cs": ("2e01cc23efd3d815", "reads rosters for the dump; writes none"),
     "RimMandrake/Scarlands/Source/Kernel/RM_TetchikGateKernel.cs": ("df50a6657a995224", "pure gate arithmetic, comment names the "
         "method"),
@@ -321,7 +325,7 @@ REVIEWED = {
     "RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTypeInspect.cs": ("edbaedba90fa9862", "comment only"),
     "RimStarWars/SWBestiary/Source/BeastMechanics/RSW_DragonsnakeAlbinoToggle.cs": ("d489359cdee8630a", "removes only the albino "
         "dragonsnake kind from every roster"),
-    "RimMandrake/bridgetools/AwarenessSelfTest/Program.cs": ("18152ad6f3d988a1", "offline test of the awareness scope stack; names "
+    "RimMandrake/bridgetools/AwarenessSelfTest/Program.cs": ("bd26068f5b4c6c6c", "offline test of the awareness scope stack; names "
         "the method as a label"),
     "RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchAwareness.cs": ("04a0939651ceb996", "void (non-skipping) context prefix on "
         "SpawnRandomWildAnimalAt; the wild-spawner block patches only WildAnimalSpawnerTick (ongoing arrivals, never "

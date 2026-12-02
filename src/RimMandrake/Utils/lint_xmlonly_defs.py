@@ -25,6 +25,8 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
+from game_paths import A_GAME_DIR
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 SRC = os.path.join(REPO, "src")
@@ -375,7 +377,8 @@ def check_stranded(ctx, roots):
         print("LINT UNMEASURED: the quest validator is missing")
         ctx.n["__unmeasured"] = 1
         return
-    r = subprocess.run([sys.executable, v, "--dir", qdir, "--quiet"], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, v, "--dir", qdir, "--game", A_GAME_DIR, "--quiet"],
+                       capture_output=True, text=True)
     out = r.stdout + r.stderr
     if "QuestScriptDef(s) checked" not in out:
         print("LINT UNMEASURED: the quest validator printed no summary: " + out.strip())

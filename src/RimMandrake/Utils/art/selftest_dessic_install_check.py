@@ -10,6 +10,7 @@ in-memory mutants of it (no ledger copy is written; artledger.read_events is swa
   m5  no dessic binding events at all                                     -> BLIND, exit 2
   m6  the owner keeps on the live Akk/Devourer v2 removed                 -> their v1 renders STALE, exit 1
       (KEPT_OTHER passes a render only while an owner keep holds the slot; m0 pins it at 2)
+  m7  delete the Mastmot install while a later render still binds        -> STALE, exit 1
 The owner took v2 for these two on 2026-11-06, so v2 is the live picture and v1 the render passed over.
 Each mutant must turn the named job red, and only the real ledger may pass.
 """
@@ -103,6 +104,11 @@ def main() -> int:
     rc, out = run(m6)
     expect("m6 owner keeps removed", rc, out, 1, "STALE: dessic_akk_dessicated_v1")
     expect("m6 owner keeps removed (Devourer)", rc, out, 1, "STALE: dessic_devourer_dessicated_v1")
+
+    m7 = [e for e in base if e.get("id") != "c1d21156921949c19356"]
+    assert len(base) - len(m7) == 1, "sanity: the Mastmot art.py install event must exist"
+    rc, out = run(m7)
+    expect("m7 old install deleted from a rebound job", rc, out, 1, "STALE: dessic_mastmot_j_dessicated_v1")
 
     print(f"selftest_dessic_install_check: {len(seen) - len(fails)}/{len(seen)} PASS" + (f"; FAIL {fails}" if fails else ""))
     return 1 if fails else 0

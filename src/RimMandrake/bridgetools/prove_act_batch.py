@@ -140,7 +140,12 @@ def main():
     st = [m.get("state") for m in mix.get("acts") or []]
     row("4 the acts before a refused one stay", None if len(st) != 3 else st in (["done", "refused", "not_tried"], ["done", "failed", "not_tried"]) and health(pid) > h3, "%s %s" % (st, R.brief(mix)))
     h4 = health(pid)
-    want = {"NOT_ONE_HOP": act("jawa/pawn_use_ability", pawn=pid), "UNKNOWN_TOOL": act("rimworld/get_ui_state"), "NESTED_HAND": act("jawa/run_until"), "BAD_ARGS": act("jawa/map_info", nonsense=1)}
+    want = {
+        "NOT_ONE_HOP": act("jawa/pawn_use_ability", pawn=pid),
+        "UNKNOWN_TOOL": act("rimworld/get_ui_state"),
+        "NESTED_HAND": act("jawa/run_until"),
+        "BAD_ARGS": act("jawa/map_info", nonsense=1),  # argcheck-ok: this probe requires the bridge to refuse the key
+    }
     got = {k: batch(hit(), w).get("refused") for k, w in want.items()}
     waits = batch(hit(), act("jawa/ordered_job", pawnId=pid, jobDef="Wait")).get("refused")
     nowait = batch(act("jawa/ordered_job", pawnId=pid, jobDef="Wait", waitTicks=0))

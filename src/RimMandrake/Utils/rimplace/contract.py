@@ -139,7 +139,7 @@ def tool_parameters(source_dir: Path | None = None) -> dict[str, set[str]] | Non
         # UNMEASURED, which the selftest correctly refused to score as a pass.
         "jawa/build_batch": {"ops", "stuff", "faction", "quality",
                              "hitPoints", "wipeExisting", "readBack",
-                             "refuseIfDisplaces"},
+                             "refuseIfDisplaces", "style"},
     }
     for tool, expect in known.items():
         if found.get(tool) != expect:

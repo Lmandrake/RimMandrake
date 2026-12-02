@@ -329,6 +329,9 @@ PLANTS = [
 
 
 def live_record():
+    if not os.path.isfile(LIVE_RECORD):
+        print("NOT YET: no live record at %s" % LIVE_RECORD)
+        return 1
     try:
         with open(LIVE_RECORD, encoding="utf-8") as f:
             rec = json.load(f)

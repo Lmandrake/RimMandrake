@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 TOOL = ROOT / "src/RimMandrake/Utils/ship_contributions.py"
-ITEM = ROOT / "infrastructure/state/items/BIOME_SHIP_CONTRIBUTIONS_1.md"
+ITEM = ROOT / "infrastructure/state/items/closed/BIOME_SHIP_CONTRIBUTIONS_1.md"
 
 
 def run(text):

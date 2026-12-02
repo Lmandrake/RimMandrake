@@ -43,6 +43,9 @@ import xml.etree.ElementTree as ET
 
 MOD = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(MOD, "..", "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+from game_paths import A_GAME_DIR  # noqa: E402
+
 DEFS = os.path.join(MOD, "Defs", "Misc", "RUT_NightHorrors.xml")
 RACES = os.path.join(MOD, "Defs", "ThingDefs_Races", "RUT_NightHorrors_Races.xml")
 VISCERAL = os.path.join(MOD, "Defs", "ThingDefs_Races", "RM_Visceral.xml")
@@ -52,7 +55,7 @@ SETTINGS = os.path.join(MOD, "Source", "UtinniPatchesSettings.cs")
 REGISTER = os.path.join(MOD, "Patches", "RUT_NightHorrorLairs_Register.xml")
 TEX = os.path.join(MOD, "Textures")
 SAVE = os.path.join(REPO, "world", "ASHKARR_DEV_START_2026-10-20_PARITY_QUIET_R3.rws")
-VANILLA_DATA = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data"
+VANILLA_DATA = os.path.join(A_GAME_DIR, "Data")
 
 fails = []
 

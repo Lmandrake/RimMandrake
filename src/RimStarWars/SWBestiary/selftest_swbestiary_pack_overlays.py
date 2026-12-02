@@ -6,7 +6,7 @@ Run bare: python3 src/RimStarWars/SWBestiary/selftest_swbestiary_pack_overlays.p
 
 Rule, per adult graphic and facing: <texPath>Pack_<facing>.png exists, is not the transparent placeholder,
 is not a byte copy of the body, has the body's aspect (same quad), and its gear lies mostly on the
-body's silhouette. Juvenile `_j` and `*_Swimming` bodies are waived by the item. Break probes prove each
+body's silhouette. Juvenile `_j` and `*Young` looks and `*_Swimming` bodies are waived by the item. Break probes prove each
 check can fail; the census must see at least 50 races and Ronto, and the group table must hold them all.
 
 Shared, fitted: every graphic the fit installed (art/pack_overlay_installed.json) must be pixel-equal to

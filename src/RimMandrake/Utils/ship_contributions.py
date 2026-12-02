@@ -48,7 +48,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "src"
 COMPOSE = SRC / "RimMandrake" / "Biomes.compose.json"
-ITEM = ROOT / "infrastructure" / "state" / "items" / "BIOME_SHIP_CONTRIBUTIONS_1.md"
+ITEM = ROOT / "infrastructure" / "state" / "items" / "closed" / "BIOME_SHIP_CONTRIBUTIONS_1.md"
 DEFAULT_DATA = [
     "/mnt/d/SteamLibrary/steamapps/common/RimWorld/Data",
     "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data",

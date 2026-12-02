@@ -18,13 +18,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import winbuild  # noqa: E402
+from game_paths import A_GAME_DIR  # noqa: E402
 
 SELFTEST = os.path.join(REPO, "src", "RimMandrake", "LoreStages", "Source", "SelfTest")
 CSPROJ = os.path.join(SELFTEST, "RimMandrakeLoreStages.SelfTest.csproj")
 
 
 def main(argv):
-    if not os.path.isdir("/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/RimWorldWin64_Data/Managed"):
+    assembly = os.path.join(A_GAME_DIR, "RimWorldWin64_Data", "Managed", "Assembly-CSharp.dll")
+    if not os.path.isfile(assembly):
         print("UNMEASURED, not a pass or a fail: the game's Managed/ assemblies are not reachable on this machine")
         return 2
     rc, rec = winbuild.stage_build(CSPROJ, stage_name="LoreStagesFuzzSelfTest")

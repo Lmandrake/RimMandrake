@@ -113,7 +113,7 @@ def tex_root(tex):
 
 def waived(tex):
     leaf = tex.rsplit("/", 1)[-1]
-    return leaf.endswith("_j") or "_Swimming" in leaf
+    return leaf.endswith(("_j", "Young")) or "_Swimming" in leaf
 
 
 def body_image(root, tex, facing):

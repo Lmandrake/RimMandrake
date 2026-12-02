@@ -14,8 +14,8 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-PF = os.path.join(REPO, "design", "concepts", "ExplosiveKnockback", "version", "blind_challenge", "cycle_5", "lane2",
-                  "plant_faults.py")
+PF = os.path.join(REPO, "design", "concepts", "ExplosiveKnockback", "version", "previous", "0.1.0",
+                  "blind_challenge", "cycle_5", "lane2", "plant_faults.py")
 FAILS = []
 
 

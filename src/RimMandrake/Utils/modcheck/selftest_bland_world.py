@@ -90,8 +90,8 @@ import rimbridge_client as RB                          # noqa: E402
 
 class FakeBridge(RB.RimBridge):
     def __init__(self, msgs):
+        super().__init__()
         self.msgs = list(msgs)
-        self.events = []
 
     def _recv_raw(self):
         return self.msgs.pop(0)

@@ -31,7 +31,7 @@ import re
 import sys
 import time
 
-from modcheck import Suite, ExpectationFailed
+from modcheck import Suite, ExpectationFailed, RowDone
 
 suite = Suite("CreatureBehaviors")
 suite.toggles = ["tracksEnabled", "verminBreedingEnabled", "gnawBehaviorEnabled", "eatCleanableBehaviorEnabled",
@@ -618,7 +618,7 @@ def salvage_winch_reel(t):
     state = {}
     with _comp(t, "the_player_hooks_a_wreck_chunk", toggle="salvageWinchEnabled"):
         if t.session is None:
-            return
+            raise RowDone
         t.clear_area(size=2 * WINCH_DIST + 10)
         x, z = t.anchor
         b = t.session.call("jawa/build_batch", ops="%s:%d,%d" % (WINCH_DEF, x, z), faction="PlayerColony")
@@ -647,7 +647,7 @@ def salvage_winch_reel(t):
         state["hooked"] = True
     with _comp(t, "the_winch_drags_it_home_a_cell_per_interval", toggle="salvageWinchEnabled"):
         if t.session is None:
-            return
+            raise RowDone
         if not state.get("hooked"):
             _unmeasured(t, "nothing was hooked, so there is no reel to watch")
         r = t.session.call("jawa/static_call", type=NS + "RM_CompSalvageWinch", method="get_ReelIntervalTicks", args="")

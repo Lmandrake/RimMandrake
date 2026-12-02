@@ -895,6 +895,7 @@ namespace JawaBench.BridgeTools
         internal static void Report(out List<string> lines, out string sustained)
         {
             List<M.StreakWindow> streak;
+            double streakMono;
             @@READ@@
             sustained = @@SUSTAINED@@;
         }
@@ -1058,7 +1059,7 @@ SAMPLER_MUTANTS = [
     ("report_truncates_720", "lines = Ring.Lines();", "lines = Ring.Lines().Take(720).ToList();"),
     ("streak_never_cleared", "else Streak.Clear();", "else { }"),
     ("streak_time_not_stamped", "_streakMono = WD.Now;\n", "_streakMono = 1e9;\n"),
-    ("sustained_ignores_age", "M.SustainedFresh(streak, _streakMono < 0 ? double.MaxValue : WD.Now - _streakMono)",
+    ("sustained_ignores_age", "M.SustainedFresh(streak, streakMono < 0 ? double.MaxValue : WD.Now - streakMono)",
      "M.Sustained(streak)"),
     ("streak_trimmed_to_six", "if (Streak.Count > M.RingMaxWindows) Streak.RemoveAt(0);",
      "if (Streak.Count > 6) Streak.RemoveAt(0);"),

@@ -49,7 +49,9 @@ LIVE_TXT = os.path.join(REPO, "infrastructure", "state", "live_proofs", "PLAYER_
 LIVE_CRIT = os.path.join(REPO, "infrastructure", "state", "live_proofs", "PLAYER_START_SITE_1.criteria")
 LIVE_SCRIPT = "src/RimUtinni/StructureInjectionsRUT/Source/ZeddosYard/zeddos_yard_live_proof.py"
 PAINT = os.path.join(REPO, "infrastructure", "state", "items", "BIOME_PAINT_ONCE_AT_THE_END_1.md")
-GAME_DATA = os.environ.get("RIMWORLD_DATA", "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data")
+from game_paths import A_GAME_DIR  # noqa: E402
+
+GAME_DATA = os.environ.get("RIMWORLD_DATA", os.path.join(A_GAME_DIR, "Data"))
 # The item's own numbers, FIXED here (never read from the generator, whose constants a bad edit could
 # shrink together with the plan): v2 ring hull 92x86 + a 2-cell margin each side = 96x90.
 ITEM_HULL_W, ITEM_HULL_H, ITEM_MARGIN = 92, 86, 2

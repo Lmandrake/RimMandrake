@@ -229,7 +229,7 @@ def ad4(root):
 def ad5(root, store):
     import datetime
     repo, sha = make_repo(root, {"src/a.py": "x = 1\n"})
-    fixed = datetime.datetime(2026, 10, 27, 12, 0, 0, tzinfo=datetime.timezone.utc)
+    fixed = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     real = CE.build_record
     CE.build_record = lambda *a, **k: real(*a, **dict(k, now=fixed))
     try:

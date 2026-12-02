@@ -6,8 +6,11 @@ import time
 from contextlib import contextmanager
 
 
-# Native Windows Python has no directory-fd support.
-USE_DIR_FD = os.scandir in os.supports_fd and os.stat in os.supports_dir_fd and hasattr(os, "O_DIRECTORY")
+# The runner can wrap os.stat for evidence collection. The capability sets
+# still describe the native functions, and Windows lacks these capabilities.
+USE_DIR_FD = (os.scandir in os.supports_fd
+              and any(operation.__name__ == "stat" for operation in os.supports_dir_fd)
+              and hasattr(os, "O_DIRECTORY"))
 
 
 class ListingError(OSError):

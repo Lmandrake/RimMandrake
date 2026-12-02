@@ -51,13 +51,15 @@ import re
 import sys
 import time
 
-STEAM_MODS_ROOT = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods"
-STEAM_DATA_ROOT = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data"
+from game_paths import A_GAME_DIR, WORKSHOP
+
+STEAM_MODS_ROOT = os.path.join(A_GAME_DIR, "Mods")
+STEAM_DATA_ROOT = os.path.join(A_GAME_DIR, "Data")
 # 🔴 The owner's stack is ~618 mods and only ~120 of them sit in Mods/. The rest
 # are Steam Workshop subscriptions, which the game loads from a completely
 # separate root. Resolving against Mods+Data alone reports ~339 dangling refs,
 # 100% of them false -- MEASURED 2026-09-20, the first run of this file.
-STEAM_WORKSHOP_ROOT = "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100"
+STEAM_WORKSHOP_ROOT = WORKSHOP
 REPO_UTINNI_PATCHES_ABOUT = str(_RM_ROOT / 'src' / 'RimUtinni' / 'UtinniPatches' / 'About' / 'About.xml')
 REPO_BIOME_DEFS_GLOB = str(_RM_ROOT / 'src' / 'RimUtinni' / 'UtinniPatches' / 'Defs' / 'BiomeDefs' / '*.xml')
 

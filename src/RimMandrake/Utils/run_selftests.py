@@ -245,8 +245,6 @@ if os.environ.get("RM_SELFTEST_REPO_ROOT"):
     REQUIRED = set()   # a fixture repo (selftest_run_selftests_evidence.py) carries no shipped lints
 
 RIMLUA_PY = Path.home() / ".local/venvs/rimlua/bin/python"
-RIMLUA_FIX = ("python3 -m venv ~/.local/venvs/rimlua && "
-              "~/.local/venvs/rimlua/bin/pip install lupa")
 # a hard-edged sprite: the semi-transparent case proves nothing against soft art (Pyrinth_a.png, redrawn with soft
 # alpha, failed it every night from 2026-11-04). The selftest's own no-argument default is the same file.
 SPRITE_REFERENCE = "src/RimMandrake/CrackedLands/Textures/Things/Item/RM_ZennaqFilament.png"
@@ -255,9 +253,9 @@ SPRITE_REFERENCE = "src/RimMandrake/CrackedLands/Textures/Things/Item/RM_ZennaqF
 # argv builder(root) -> (argv, cwd), `root` being the checkout the test lives in (review AD1: an isolated checkout's
 # test must build and read that checkout, never this instrument clone). A missing prerequisite is a visible FAIL.
 def _rimplace(root=None):
-    if not RIMLUA_PY.exists():
-        raise FileNotFoundError(f"{RIMLUA_PY} missing (rimplace needs lupa) — create it: {RIMLUA_FIX}")
-    return [str(RIMLUA_PY), "-m", "rimplace", "selftest"], Path(root or REPO_ROOT) / "src/RimMandrake/Utils"
+    root = Path(root or REPO_ROOT)
+    python = str(RIMLUA_PY) if RIMLUA_PY.is_file() else sys.executable
+    return [python, str(root / "src/RimMandrake/Utils/rimplace/selftest.py")], root
 
 
 def _sprite(root=None):

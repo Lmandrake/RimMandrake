@@ -1234,19 +1234,24 @@ def run_checks():
 
     # --- art_sheet: --subjects + --textures keeps --references; letters run out loudly (ART_SHEET_FIX_COMBINED_MODE_DROPS_REFERENCES)
     try:
+        from unittest.mock import patch
+
         sys.path.insert(0, str(HERE.parent / "art"))
         import art_sheet as AS
+        import scale_panel
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             mp = td / "m.json"
             mp.write_text(json.dumps({"rows": [{"key": "T_Leaf", "label": "leaf", "part": "Leaf", "look": "Timber", "section": "T",
                                                 "resources": ["Mod/T/Leaf"], "size": {"drawSize": [1.0, 2.0], "footprint": [1, 2], "source": "L.cs:1"}}]}))
-            old_out, AS.BIOME_OUT = AS.BIOME_OUT, td
-            try:
+            def probe_row(resolver, def_name, jobs):
+                return {"key": def_name}
+
+            with (patch.object(AS, "BIOME_OUT", td),
+                  patch.object(AS, "subject_row", probe_row),
+                  patch.object(scale_panel, "Resolver", return_value=object())):
                 cp, key = AS.subjects_with_textures("ref_probe", mp, ["RM_SuspensionDeck_Steel"], label="x",
                                                     references={"RM_SuspensionDeck_Steel": ["/a/cand.png"]})
-            finally:
-                AS.BIOME_OUT = old_out
             rows = {r["key"]: r for r in json.loads(Path(cp).read_text())["biomes"][key]["rows"]}
             check("combined mode keeps --references on the def row", rows["RM_SuspensionDeck_Steel"].get("reference_textures") == ["/a/cand.png"], rows["RM_SuspensionDeck_Steel"].keys())
         n = len(AS.LETTERS)

@@ -50,8 +50,7 @@ COMPONENT = "RM_WM_AncientComponent"
 LEVELS = (("wrecked", "Wrecked"), ("kludged", "Kludged"), ("refurbished", "Refurbished"))
 FACINGS = ("_north", "_south", "_east", "_west")
 ART_RECORDS = os.path.join("design", "concepts", "WreckedMachines", "version", "evidence", "art")
-STEAM = "/mnt/c/Program Files (x86)/Steam/steamapps"
-VFEF_DEFAULT = os.environ.get("RM_VFEF_DIR") or STEAM + "/workshop/content/294100/3686924415"
+from selftest_wm_onboarding_table import VFEF_DEFAULT  # noqa: E402
 ROWS = ("three_level_defs", "wreck_is_carried", "two_projects_studied", "pictures_of_its_own", "pictures_judged",
         "table_row_whole", "settings_line")
 

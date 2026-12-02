@@ -36,7 +36,9 @@ PLAN = os.path.join(ROOT, "design", "RimMandrake", "vee_port_plan_2026-10-22.md"
 TF = os.path.join(ROOT, "src", "RimMandrake", "TileFeatures")
 FLOWWORKS = os.path.join(ROOT, "src", "RimMandrake", "FlowWorks")
 ENVHAZ = os.path.join(ROOT, "src", "RimMandrake", "EnvironmentalHazards")
-GAME_DATA = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data"
+from game_paths import A_GAME_DIR  # noqa: E402
+
+GAME_DATA = os.path.join(A_GAME_DIR, "Data")
 NS = "RimMandrake.TileFeatures."
 
 # VEE's own categories per row, read from its TileMutatorDefs on 2026-11-01 (VEE's XML is not in the repo);

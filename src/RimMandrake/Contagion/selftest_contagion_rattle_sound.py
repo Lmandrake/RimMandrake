@@ -23,7 +23,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-GAME_DATA = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data"
+sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
+from game_paths import A_GAME_DIR  # noqa: E402
+
+GAME_DATA = os.path.join(A_GAME_DIR, "Data")
 UNMEASURED_PHRASE = "UNMEASURED, not a pass or a fail"
 
 

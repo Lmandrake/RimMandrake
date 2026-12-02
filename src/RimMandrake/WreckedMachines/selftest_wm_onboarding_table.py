@@ -40,11 +40,17 @@ import sys
 from lxml import etree as LX
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+from game_paths import A_GAME_DIR, WORKSHOP  # noqa: E402
+
 SRC = os.path.normpath(os.path.join(HERE, "..", ".."))
 LINE_TAG = "RimMandrake.WreckedMachines.RM_MachineLineDef"
 PROC = 'comps/li[@Class="PipeSystem.CompProperties_AdvancedResourceProcessor"]'
-STEAM = "/mnt/c/Program Files (x86)/Steam/steamapps"
-VFEF_DEFAULT = os.environ.get("RM_VFEF_DIR") or STEAM + "/workshop/content/294100/3686924415"
+_VFEF_ID = "3686924415"
+_VFEF_WORKSHOP = os.path.join(WORKSHOP, _VFEF_ID)
+_VFEF_LOCAL = os.path.join(A_GAME_DIR, "Mods", _VFEF_ID)
+VFEF_DEFAULT = os.environ.get("RM_VFEF_DIR") or (
+    _VFEF_WORKSHOP if os.path.isdir(_VFEF_WORKSHOP) else _VFEF_LOCAL)
 ROWS = ("kludged_is_a_part", "refurbished_is_whole", "row_names_real", "conditions_kept", "list_exists")
 
 

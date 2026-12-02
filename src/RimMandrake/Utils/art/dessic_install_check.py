@@ -13,6 +13,9 @@ type=live event for that slot and sha written by an art.py install path — `art
 "install" on a ruling, or "artpipe-collect" for a collected artpipe render) or the 2026-10-18 bulk accept (bulk_accept_renders.py, which calls artledger.install). A file
 whose bytes match but whose slot has no such event is UNLEDGERED (a plain copy that bypassed art.py).
 
+One job ID can bind more than one render. Once a bound render is the art.py-installed live picture, a
+later binding for the same job does not, by itself, replace the installed render.
+
 A render whose slot holds OTHER bytes that the owner kept (an active owner keep on the ledger's live picture
 there, e.g. his 2026-11-03 "Simply accept all art as currently rendered" over a v2 drawn the next day) is
 KEPT_OTHER: displacing kept art is his call, so it is reported, not failed.
@@ -29,7 +32,7 @@ import json
 import os
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import artledger as A  # noqa: E402
@@ -66,11 +69,13 @@ def main() -> int:
     for e in events:
         if e.get("type") == "live" and e.get("mod") and e.get("rel") and e.get("sha"):
             slot_installs.setdefault((A.mod_key(e["mod"]), A.rel_key(e["rel"])), []).append(e)
-    binding = {e["job"]: e for e in events
-               if e.get("type") == "binding" and str(e.get("job", "")).startswith("dessic_")}
+    bindings = defaultdict(list)
+    for e in events:
+        if e.get("type") == "binding" and str(e.get("job", "")).startswith("dessic_"):
+            bindings[e["job"]].append(e)
     install_to = {e["job"]: e["install_to"] for e in events
                   if e.get("kind") == "artpipe" and str(e.get("job", "")).startswith("dessic_") and e.get("install_to")}
-    if not binding:
+    if not bindings:
         print("BLIND: no dessic_* binding events in the art ledger")
         return 2
 
@@ -82,7 +87,8 @@ def main() -> int:
 
     counts: Counter[str] = Counter()
     bad = []
-    for job, b in sorted(binding.items()):
+    for job, renders in sorted(bindings.items()):
+        b = renders[-1]
         path = install_to.get(job)
         if not path:
             counts["NO_INSTALL_TO"] += 1
@@ -95,14 +101,14 @@ def main() -> int:
                 cur = hashlib.sha256(fh.read()).hexdigest()
         else:
             cur = None
-        if cur == b["sha"]:
+        split = A.split_texture_path(path)
+        key = (A.mod_key(split[0]), A.rel_key(split[1])) if split else None
+        led = index.live.get(key) if key else None
+        via = any(e["sha"] == cur and installed_through_art_py(e) for e in slot_installs.get(key, []))
+        if led and led.get("sha") == cur and via and any(r["sha"] == cur for r in renders):
             cls = "LIVE"
-            split = A.split_texture_path(path)
-            key = (A.mod_key(split[0]), A.rel_key(split[1])) if split else None
-            led = index.live.get(key) if key else None
-            via = [e for e in slot_installs.get(key, []) if e["sha"] == b["sha"] and installed_through_art_py(e)]
-            if led is None or led.get("sha") != b["sha"] or not via:
-                cls = "UNLEDGERED"
+        elif cur == b["sha"]:
+            cls = "UNLEDGERED"
         elif not still_drawn:
             cls = "RETIRED"
         elif cur is not None and kept_other(index, path, cur):
@@ -118,7 +124,7 @@ def main() -> int:
             print(cls, job, path)
     for job, cls, path in bad:
         print(f"{cls}: {job} -> {path}")
-    print(f"dessic bindings={len(binding)} " + " ".join(f"{k}={v}" for k, v in sorted(counts.items())))
+    print(f"dessic bindings={len(bindings)} " + " ".join(f"{k}={v}" for k, v in sorted(counts.items())))
     return 1 if bad else 0
 
 

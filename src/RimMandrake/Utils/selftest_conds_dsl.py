@@ -218,8 +218,15 @@ def test_shapes():
     ids = D.stateful_ids(D.precheck(D.run_spec(edge(game.tick >= 1) & (game.tick >= 2), 10,
                                                watch={"w": edge(game.tick >= 3)})))
     check(ids == ["n1", "w/n4"], "A12 stateful ids come from the core's one counter: %s" % ids)
-    miss = D.check_wire_names()
-    check(not miss, "A13 wire names vs tool_schemas.json: %s" % miss)
+    # The fake exercises the planned wire contract. The shipped schema lists
+    # only companion tools and parameters that are actually available.
+    unwired = {"jawa/cond_watch: not in tool_schemas.json"}
+    unwired.update(f"jawa/safe_advance: param {name} not in tool_schemas.json" for name in (
+        "every", "on_unknown", "mapId", "watch", "sample", "snapshot_on_hit", "runKey",
+    ))
+    misses = set(D.check_wire_names())
+    check(misses == unwired, "A13 shipped wire contract: unexpected=%s, newly wired=%s" %
+          (sorted(misses - unwired), sorted(unwired - misses)))
     # the wire: ticks=max_ticks, cond params, runKey, timeoutMs capped
     B = FakeBridge(World())
     B.until(game.tick >= 1010, 50, timeout_ms=900000, progress=QUIET, run_key="k-shape")

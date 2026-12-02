@@ -24,8 +24,11 @@ import sys
 from lxml import etree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..", "RimMandrake", "Utils")))
+from game_paths import A_GAME_DIR  # noqa: E402
+
 PATCH = os.path.join(HERE, "Patches", "RSW_OdysseyAsteroidNoPlasteel.xml")
-ODYSSEY = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data/Odyssey/Defs"
+ODYSSEY = os.path.join(A_GAME_DIR, "Data", "Odyssey", "Defs")
 DROP = ("MineablePlasteel", "MineableComponentsIndustrial")
 QUEST_PICKS = '//QuestScriptDef[defName="OpportunitySite_Asteroid"]//li[@Class="QuestNode_Root_Asteroid"]/mineables/li/text()'
 

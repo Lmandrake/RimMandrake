@@ -1901,8 +1901,17 @@ def scene_three_looks_rows(t):
     Control: one planted row where Kludged is the Wrecked picture in a lighter shade; the reader must call it not told apart.
     The script captures and writes the key; it never judges its own pictures."""
     import random
+    from game_paths import win_to_wsl
+
     st = {}
     x, z = t.anchor
+
+    def capture_row(name, row):
+        path = t.screenshot(name=name, rect=(x - 31, z - 31 + row * 6, 24, 5))
+        if path and os.name != "nt":
+            path = win_to_wsl(path)
+        if not path or not os.path.isfile(path):
+            raise ExpectationFailed("no readable screenshot for %s (path %r)" % (name, path))
     with t.component("start_three_looks_rows"):
         if _live(t):
             ms = _start(t, "sc_three_looks_rows")
@@ -1924,18 +1933,26 @@ def scene_three_looks_rows(t):
             _items(t, SLAG, x + 2, z - 32, 3)
             _items(t, RUBBLE, x + 4, z - 32, 1)
             START_MARK(t, "sc_three_looks_rows")
-    with t.component("rows_captured_for_the_reader"):
-        if _live(t):
-            t.bridge_call("jawa/screenshot_mode", enabled=True)
-            for row in st["key"]:
-                t.screenshot(name="wm_rows_%s" % row["line"], rect="%d,%d,24,5" % (x - 31, z - 31 + row["row"] * 6))
-            t._current.detail = "key (owner_review; the reader names each level against it): %s" % st["key"]
-    with t.component("control_planted_row_for_the_reader"):
-        if _live(t):
-            planted = _proof(t, "PlantLighterWrecked", st["key"][0]["line"]) if st.get("key") else []
-            if not planted:
-                raise ExpectationFailed("the planted row could not be made")
-            t.screenshot(name="wm_rows_planted", rect="%d,%d,24,5" % (x - 31, z - 31))
+    screenshot_mode_started = False
+    try:
+        with t.component("rows_captured_for_the_reader"):
+            if _live(t):
+                if not st["key"]:
+                    raise ExpectationFailed("there are no machine rows to capture")
+                screenshot_mode_started = True
+                t.bridge_call("jawa/screenshot_mode", enabled=True)
+                for row in st["key"]:
+                    capture_row("wm_rows_%s" % row["line"], row["row"])
+                t._current.detail = "key (owner_review; the reader names each level against it): %s" % st["key"]
+        with t.component("control_planted_row_for_the_reader"):
+            if _live(t):
+                planted = _proof(t, "PlantLighterWrecked", st["key"][0]["line"]) if st.get("key") else []
+                if not planted:
+                    raise ExpectationFailed("the planted row could not be made")
+                capture_row("wm_rows_planted", 0)
+    finally:
+        if screenshot_mode_started:
+            t.session.call("jawa/screenshot_mode", enabled=False)
 
 
 @suite.chain("scene_marks_agree")

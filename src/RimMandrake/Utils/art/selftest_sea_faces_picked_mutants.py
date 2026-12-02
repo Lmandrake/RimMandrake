@@ -11,10 +11,12 @@ Exit 0 only if the baseline is green and every mutant is red. Never touches the 
 """
 import os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from game_paths import A_GAME_DIR  # noqa: E402
 
 
 class S:  # mirrors selftest_sea_faces_picked.py (GAME, DEPLOYED, SEAS); a drift there makes the baseline or a lookup fail
-    GAME = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods"
+    GAME = os.environ.get("RM_GAME_MODS", os.path.join(A_GAME_DIR, "Mods"))
     DEPLOYED = {"RM": "RimMandrake.Biomes/Biomes/TerminalBiomes", "RUT": "UtinniPatches"}
     PAIRS = [("RM_GreySea", "RM_GreySea", "RUT_GreySea", "RUT_GreySea"),
              ("RM_TwilightSea", "RM_TwilightSea", "RUT_TwilightSea", "RUT_TwilightSea"),

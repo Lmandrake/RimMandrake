@@ -117,7 +117,10 @@ def real_now_check(sysd, stamp_age, began_age):
 
 
 back_at = lambda began: systemd("active", began=began)
-check(real_now_check(back_at, 21 * 60, 60) == DM.EXCUSED, "restarted 1 min ago, reading 21 min old: its first tick is owed, not dead")
+check(real_now_check(back_at, 16 * 60, 2 * 60) == DM.EXCUSED,
+      "restarted 2 min ago while the reading was still fresh: its first tick is owed")
+why = real_now_check(back_at, 21 * 60, 60)
+check(why and why != DM.EXCUSED, "a restart cannot excuse a reading already stale when it restarted")
 why = real_now_check(back_at, 21 * 60, 16 * 60)
 check(why and why != DM.EXCUSED, "restarted 16 min ago, reading still old: one max_age, then broken (%s)" % why)
 why = real_now_check(back_at, 21 * 60, 86400)

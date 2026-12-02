@@ -28,13 +28,19 @@ RM = os.path.dirname(HERE)
 SRC = os.path.dirname(RM)
 sys.path.insert(0, os.path.join(RM, "Utils"))
 import winbuild  # noqa: E402
+from game_paths import A_GAME_DIR, WORKSHOP  # noqa: E402
+from selftest_wm_onboarding_table import VFEF_DEFAULT  # noqa: E402
 
-STEAM = "/mnt/c/Program Files (x86)/Steam/steamapps"
-PROCESS_XML = STEAM + "/workshop/content/294100/3686924415/1.6/Defs/ProcessDefs/ProcessDefs_AutomatedSmelter.xml"
-CREMATION_XML = STEAM + "/common/RimWorld/Data/Core/Defs/RecipeDefs/Recipes_Cremation.xml"
-PRODUCTION_XML = STEAM + "/common/RimWorld/Data/Core/Defs/RecipeDefs/Recipes_Production.xml"
-DONOR_PROCESS_GLOB = STEAM + "/workshop/content/294100/3686924415/1.6/Defs/**/*.xml"
-PIPESYSTEM_DLL = STEAM + "/workshop/content/294100/2023507013/1.6/Assemblies/PipeSystem.dll"
+DONOR_DEFS = os.path.join(VFEF_DEFAULT, "1.6", "Defs")
+RECIPE_DEFS = os.path.join(A_GAME_DIR, "Data", "Core", "Defs", "RecipeDefs")
+PROCESS_XML = os.path.join(DONOR_DEFS, "ProcessDefs", "ProcessDefs_AutomatedSmelter.xml")
+CREMATION_XML = os.path.join(RECIPE_DEFS, "Recipes_Cremation.xml")
+PRODUCTION_XML = os.path.join(RECIPE_DEFS, "Recipes_Production.xml")
+DONOR_PROCESS_GLOB = os.path.join(DONOR_DEFS, "**", "*.xml")
+PIPE_DLL = os.path.join("2023507013", "1.6", "Assemblies", "PipeSystem.dll")
+PIPESYSTEM_DLL = os.path.join(WORKSHOP, PIPE_DLL)
+if not os.path.isfile(PIPESYSTEM_DLL):
+    PIPESYSTEM_DLL = os.path.join(A_GAME_DIR, "Mods", PIPE_DLL)
 PATCH = os.path.join(HERE, "Patches", "WreckedMachines_SalvageRule.xml")
 SALVAGE_CS = os.path.join(HERE, "Source", "WreckedMachinesSalvage.cs")
 MOD_CS = os.path.join(HERE, "Source", "WreckedMachinesMod.cs")

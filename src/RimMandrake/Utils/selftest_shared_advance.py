@@ -108,8 +108,9 @@ def literal_cases():
 def no_safe_advance_falls_back():
     b, rec = bridge(has_safe=False)
     r = b.call("rimworld/step_game_ticks", {"ticks": 2500, "pauseFirst": True}, check=False)
-    st = [p for t, p in rec.sent if t == "rimworld/step_game_ticks"]
-    check(len(st) == 1 and st[0].get("ticks") == 2500 and r.get("path") == "rimworld/step_game_ticks",
+    check(rec.sent == [("jawa/safe_advance", {"action": "status"}),
+                       ("rimworld/step_game_ticks", {"ticks": 2500, "pauseFirst": True})]
+          and r == {"success": True, "status": "completed"} and rec.tick == 3500,
           "old_companion_falls_back_once_no_recursion", str(tools(rec)))
 
 

@@ -2,6 +2,7 @@
 """art_sheet --textures: a texture C# draws with no def gets a census row sized by its manifest (runtimeSize), its
 same-part rows are linked across looks, former paths ride on the resource, and the resolver honours the size."""
 import json
+import sqlite3
 import sys
 import tempfile
 from pathlib import Path
@@ -45,7 +46,11 @@ with tempfile.TemporaryDirectory() as td:
     check(r0["art"]["resources"][0]["former"] == ["Mod/Old/Clamp"], "former path kept only for the same file name")
     check(r0["render_match"] == "scrapper", "render filter carried")
     check(r0["reopen"] is False and rows["T_00_Clamp_1Industrial"]["reopen"] is True, "manifest reopen carried (default off)")
-    R = SP.Resolver()
+    db_path = Path(td) / "defs.sqlite"
+    with sqlite3.connect(db_path) as db:
+        db.execute("create table provenance (key text, value text)")
+        db.execute("create table mods (load_order int, name text, package_id text, root_dir text)")
+    R = SP.Resolver(db_path)
     s = R.size(r0)
     check(s["status"] == "measured" and s["drawSize"] == [1.5, 1.5] and s["footprint"] == [2, 2]
           and "X.cs:1" in s["source"], "resolver sizes a runtime row from its manifest, citing the source")

@@ -53,14 +53,16 @@ def fixtures():
     if [r[0] for r in past_line([("a", 468.0, 480), ("b", 216.0, 240), ("c", 215.9, 240)])] != ["a", "b"]:
         bad.append("past_line: 468/480 and 216/240 are past the line, 215.9/240 is not")
     with tempfile.TemporaryDirectory() as d:
-        (Path(d) / "selftest_slow.py").write_text("#!/usr/bin/env python3\n# selftest-timeout: 1200\n")
+        tagged_cap = 2 * RS.PER_TEST_TIMEOUT_S
+        (Path(d) / "selftest_slow.py").write_text(f"#!/usr/bin/env python3\n# selftest-timeout: {tagged_cap}\n")
         (Path(d) / "selftest_plain.py").write_text("#!/usr/bin/env python3\n")
         plain = 0.96 * RS.PER_TEST_TIMEOUT_S
-        got = measured({"selftest_slow.py": 600, "selftest_plain.py": plain, "selftest_gone.py": 999}, d)
-        if sorted(got) != [("selftest_plain.py", plain, RS.PER_TEST_TIMEOUT_S), ("selftest_slow.py", 600.0, 1200)]:
+        got = measured({"selftest_slow.py": tagged_cap / 2, "selftest_plain.py": plain, "selftest_gone.py": 999}, d)
+        if sorted(got) != [("selftest_plain.py", plain, RS.PER_TEST_TIMEOUT_S),
+                           ("selftest_slow.py", tagged_cap / 2, tagged_cap)]:
             bad.append("measured: a test's own tag sets its cap and a deleted test is dropped, got %r" % (got,))
         if [r[0] for r in past_line(got)] != ["selftest_plain.py"]:
-            bad.append("the tagged test at half its 1200 s cap passes, the plain one at 96% of the default does not")
+            bad.append("the tagged test at half its cap passes, the plain one at 96% of the default does not")
     return bad
 
 

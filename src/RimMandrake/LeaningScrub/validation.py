@@ -2517,14 +2517,17 @@ def scene_arm_regrowth(t):
             if _live(t):
                 if "first" not in st:
                     _unmeasured(t, "no first shed was seen, so the season boundary is unknown")
-                _ok(t.bridge_call("jawa/time_set_ticks", ticks=st["first"] + SEASON_TICKS - 2500), "time_set_ticks")
+                # Probe the regrowth threshold without simulating a whole season.
+                _ok(t.bridge_call("jawa/time_set_ticks", ticks=st["first"] + SEASON_TICKS - 2500,
+                                  timeException=True), "time_set_ticks")
                 t.wait_ticks(250)
                 m = _missing_arms(t, st["v"])
                 if m != VISSLER_ARMS:
                     _fail("%r arms missing 2500 ticks before the 15-day season ends: an arm regrew early" % m)
         with _comp(t, "arm_regrows_after_one_season"):
             if _live(t):
-                _ok(t.bridge_call("jawa/time_set_ticks", ticks=st["first"] + SEASON_TICKS), "time_set_ticks")
+                _ok(t.bridge_call("jawa/time_set_ticks", ticks=st["first"] + SEASON_TICKS,
+                                  timeException=True), "time_set_ticks")
                 t.wait_ticks(2500)
                 m = _missing_arms(t, st["v"])
                 st["regrown"] = VISSLER_ARMS - (m if m is not None else VISSLER_ARMS)

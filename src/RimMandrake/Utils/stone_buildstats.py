@@ -25,10 +25,12 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from game_paths import A_GAME_DIR
+
 REPO = Path(__file__).resolve().parents[3]
 TABLE = REPO / "design/RimMandrake/world_remake_2026-10-19/stone_buildstats_table.json"
 GAME_DATA = os.environ.get("RM_RIMWORLD_DATA",
-                           "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data")
+                           os.path.join(A_GAME_DIR, "Data"))
 VANILLA_XML = "Core/Defs/ThingDefs_Misc/Various_Stone.xml"
 SECTIONS = ("statBases", "stuffProps/statFactors", "stuffProps/statOffsets")
 VANILLA_STONES = ("BlocksGranite", "BlocksMarble", "BlocksLimestone", "BlocksSlate", "BlocksSandstone")

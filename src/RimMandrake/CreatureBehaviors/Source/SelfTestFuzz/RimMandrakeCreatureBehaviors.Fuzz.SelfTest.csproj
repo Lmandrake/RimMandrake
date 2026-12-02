@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <Compile Include="..\RM_SunHeatMath.cs" />
+    <Compile Include="..\..\..\_Shared\DrawnExtent\DrawnExtentKernel.cs" Link="Shared\DrawnExtentKernel.cs" />
     <Compile Include="..\RM_MovingShadeMath.cs" />
     <Compile Include="..\RM_MovingShadeLayer.cs" />
     <Compile Include="..\RM_SandSwimKernel.cs" />
