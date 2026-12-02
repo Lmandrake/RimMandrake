@@ -9,7 +9,6 @@
 # in your work (fix, or say on your page why the finding is wrong), test first:
 #   Gates: section 1 findings 1 and 2 (a claim with no lease event starts a second run; the run-end line and the
 #     SteveDesktop relay check), and section 2 line 2.
-#   Warm runs: findings 2 and 8 (detached_helper.py writes the run-end line; bundle restarts stay cold).
 #   Pass and walk: finding 4 and section 2 line 1 (maturation_autonomy.py holds the bounce from his walk and the cold
 #     stewards; that file is yours for those functions when the Cards job has ended).
 #
@@ -28,10 +27,6 @@ src/RimMandrake/rimflow/run_gemini_job.py
 src/RimMandrake/rimflow/codex_lane.py
 src/RimMandrake/Utils/maturation_nonmod.py
 design/specs/2026-12-01-work-router/*
-# Codex job warm_runs on SteveDesktop (a run resumes after an account switch), since 6:11 PM PST 2026-12-01
-src/RimMandrake/rimflow/detached_helper.py
-src/RimMandrake/rimflow/left_open_continue.py
-src/RimMandrake/rimflow/role_launch.py
 # The slender pipeline plan (design/specs/2026-12-01-slender-pipeline/plan.md, "The workstreams") started these at 5:57 PM PST 2026-12-01:
 # Codex job gates_slim on SteveDesktop
 src/RimMandrake/rimflow/filing_gate.py
