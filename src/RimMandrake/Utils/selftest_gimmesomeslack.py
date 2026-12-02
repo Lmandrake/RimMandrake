@@ -18,6 +18,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
+import rmpaths  # noqa: E402
 import winbuild  # noqa: E402
 
 SELFTEST = os.path.join(REPO, "src", "RimMandrake", "GimmeSomeSlack", "Source", "SelfTest")
@@ -26,9 +27,9 @@ SOURCE = os.path.dirname(SELFTEST)
 
 
 def selftest_cwd():
-    """Working directory for dotnet.exe: agent scratch on D:, a drive path Windows can use. It was the read-only mirror
-    /mnt/d/Luke/dev (review 9.7), which an agent must never write and which the run could litter."""
-    d = os.path.join("/mnt/d/ClaudeWork/rimmandrake/scratch", "gss_selftest_cwd")
+    """Working directory for dotnet.exe: agent scratch under the RimMandrake data root (on Archmagi, D:). It was the
+    read-only mirror /mnt/d/Luke/dev (review 9.7), which an agent must never write and which the run could litter."""
+    d = rmpaths.rm_str("scratch", "gss_selftest_cwd")
     os.makedirs(d, exist_ok=True)
     return d
 

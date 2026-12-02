@@ -84,11 +84,25 @@ def t_94_95():
 
 
 def t_97():
+    import tempfile
     import selftest_gimmesomeslack as G
     if has(G, "selftest_cwd"):
-        d = G.selftest_cwd()
-        check("9.7 cwd is not the read-only mirror and exists", not d.startswith("/mnt/d/Luke") and os.path.isdir(d), d)
-        check("9.7 the run uses it", "cwd=selftest_cwd()" in open(G.__file__, encoding="utf-8").read())
+        prev = os.environ.get("RM_DATA_ROOT")
+        with tempfile.TemporaryDirectory() as td:
+            os.environ["RM_DATA_ROOT"] = td
+            try:
+                d = G.selftest_cwd()
+                expected = os.path.join(td, "scratch", "gss_selftest_cwd")
+                check("9.7 cwd uses RM_DATA_ROOT scratch, not a hardcoded or read-only path, and exists",
+                      os.path.abspath(d) == os.path.abspath(expected) and not d.startswith("/mnt/d/Luke") and os.path.isdir(d),
+                      d)
+            finally:
+                if prev is None:
+                    os.environ.pop("RM_DATA_ROOT", None)
+                else:
+                    os.environ["RM_DATA_ROOT"] = prev
+        with open(G.__file__, encoding="utf-8") as fh:
+            check("9.7 the run uses it", "cwd=selftest_cwd()" in fh.read())
 
 
 def _ts_count(ln, drip, depth=0.12, reach=0.45, step=0.5):
