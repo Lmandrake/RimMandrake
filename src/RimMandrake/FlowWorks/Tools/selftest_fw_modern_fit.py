@@ -122,23 +122,41 @@ def tees():
              % ("PASSES" if exp else "FAILS", lab, {k: round(v, 3) for k, v in b.items()}, LOBE_MAX * BORE))
 
 
+def _parse_hose_rows(stdout):
+    import re
+    row = re.compile(
+        r"^\s+(RM_LiquidPump|RM_LiquidTank)\s+Modern\s+(\w+)\s+lane \d+ .*with coupler (-?[\d.]+), beneath by (none|-?[\d.]+)",
+        re.M,
+    )
+    seen = {}
+    for kind, side, gap, under in row.findall(stdout):
+        seen.setdefault(kind, []).append((side, float(gap), None if under == "none" else float(under)))
+    return seen
+
+
+def _ports_ok(got, sides):
+    return len({s for s, _, _ in got}) == sides and all(g == 0.0 and u is not None and u > 0.0 for _, g, u in got)
+
+
 def hose_gate_sees_pump():
     """Defects 4 and 5 are selftest_hose_fittings' rows: run it and read its table for the Modern pump and tank ports."""
-    import re
     import subprocess
     r = subprocess.run([sys.executable, str(FW / "selftest_hose_fittings.py"), "--table"], capture_output=True, text=True,
                        timeout=300)
     want(r.returncode == 0, "selftest_hose_fittings is green (exit %d)" % r.returncode)
-    row = re.compile(r"^\s+(RM_LiquidPump|RM_LiquidTank)\s+Modern\s+(\w+)\s+lane \d+ .*with coupler ([\d.]+), beneath by ([\d.]+)",
-                     re.M)
-    seen = {}
-    for kind, side, gap, under in row.findall(r.stdout):
-        seen.setdefault(kind, []).append((side, float(gap), float(under)))
+    seen = _parse_hose_rows(r.stdout)
     for kind, sides in (("RM_LiquidPump", 4), ("RM_LiquidTank", 4)):
         got = seen.get(kind, [])
-        ok = len({s for s, _, _ in got}) == sides and all(g == 0.0 and u > 0.0 for _, g, u in got)
-        want(ok, "%s Modern: %d port rows on %d sides, every one 0 gap with the coupler beneath (%s)"
+        want(_ports_ok(got, sides), "%s Modern: %d port rows on %d sides, every one 0 gap with the coupler beneath (%s)"
              % (kind, len(got), len({s for s, _, _ in got}), got))
+    # can-fail: a failing second lane on a multi-lane side ("beneath by none" or negative) must not be dropped by the regex
+    import re
+    bad_none = re.sub(r"(RM_LiquidTank\s+Modern\s+north\s+lane 1 .*beneath by )[\d.]+", r"\1none RED", r.stdout, count=1)
+    bad_neg = re.sub(r"(RM_LiquidTank\s+Modern\s+south\s+lane 1 .*beneath by )[\d.]+", r"\1-0.05 RED", r.stdout, count=1)
+    want(bad_none != r.stdout and not _ports_ok(_parse_hose_rows(bad_none).get("RM_LiquidTank", []), 4),
+         "hose_gate can-fail: RM_LiquidTank north lane 1 'beneath by none' is caught")
+    want(bad_neg != r.stdout and not _ports_ok(_parse_hose_rows(bad_neg).get("RM_LiquidTank", []), 4),
+         "hose_gate can-fail: RM_LiquidTank south lane 1 'beneath by -0.05' is caught")
 
 
 if __name__ == "__main__":
