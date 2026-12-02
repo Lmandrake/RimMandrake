@@ -5,6 +5,7 @@ Exit 0 when every case holds, 1 otherwise. No live store, ledger or journal is r
 """
 import json
 import os
+import shutil
 import sys
 import tempfile
 
@@ -91,98 +92,102 @@ def main():
 
     # cost: the store fixture prices STAY (two generations) and leaves LATE unpriced
     store = tempfile.mkdtemp(prefix="evm_store_")
-    for item, rows in (("STAY", [{"at": iso(T0), "gen": 1, "start": "u"}, {"at": iso(T0 + 3600), "gen": 1, "end": "x"},
-                                 {"at": iso(T0 + 7200), "gen": 2, "start": "u"}, {"at": iso(T0 + 3 * 3600), "gen": 2, "end": "finish"}]),):
-        d = os.path.join(store, "items", item)
-        os.makedirs(d)
-        with open(os.path.join(d, "state.json"), "w") as f:
-            json.dump({"status": "done"}, f)
-        with open(os.path.join(d, "attempts.jsonl"), "w") as f:
+    try:
+        for item, rows in (("STAY", [{"at": iso(T0), "gen": 1, "start": "u"}, {"at": iso(T0 + 3600), "gen": 1, "end": "x"},
+                                     {"at": iso(T0 + 7200), "gen": 2, "start": "u"}, {"at": iso(T0 + 3 * 3600), "gen": 2, "end": "finish"}]),):
+            d = os.path.join(store, "items", item)
+            os.makedirs(d)
+            with open(os.path.join(d, "state.json"), "w") as f:
+                json.dump({"status": "done"}, f)
+            with open(os.path.join(d, "attempts.jsonl"), "w") as f:
+                f.write("".join(json.dumps(r) + "\n" for r in rows))
+        h = delivery_metrics.short("STAY")
+        with open(os.path.join(store, "spend-20261101.json"), "w") as f:
+            json.dump({"runs": {"rm-relentless-work-%s-g1" % h: 1000, "rm-relentless-check-%s-g1-c1" % h: 500,
+                                "rm-relentless-work-%s-g2" % h: 2500, "rm-relentless-work-0000000000-g1": 99}}, f)
+        snap = delivery_metrics.load(store, os.path.join(store, "noledger"))
+        co = em.cost(stayed, snap)
+        a = co["all"]
+        check(a["closes"] == 5 and a["belt_ran"] == 1, "cost covers the 5 stayed closes, 1 run by the belt: %s" % a)
+        check(a["tokens"] == {"priced": 1, "unpriced": 4, "total": 4000, "median": 4000},
+              "tokens: STAY's own units summed (work+check, both gens), another item's unit ignored, the rest unpriced "
+              "not zero: %s" % a["tokens"])
+        check(a["worker_hours"] == {"measured": 1, "total": 2.0, "median": 2.0},
+              "worker hours sum STAY's two generations start->end (1 h + 1 h): %s" % a["worker_hours"])
+        check(a["elapsed_hours"]["measured"] == 2 and co["offline"]["elapsed_hours"]["median"] is not None,
+              "elapsed hours from the first start to the close where the ledger has a start (STAY 12 h, RECLOSE 12 h): %s"
+              % a["elapsed_hours"])
+        nostore = em.cost(stayed, delivery_metrics.load(os.path.join(store, "absent"), store))
+        check(nostore["all"]["tokens"].get("value") == em.UNMEASURED and nostore["all"]["worker_hours"].get("value") == em.UNMEASURED,
+              "no store: tokens and worker hours say UNMEASURED with why, never 0")
+
+        # jams by class, through the real registry's kinds and the real matcher, on two fixture classes (the live list is
+        # empty since 2026-11-30: its twelve classes were jams of the retired build tick)
+        reg = dict(jam_classes.load(), classes=[
+            {"id": "clone_jam", "plain": "a clone could not be made", "match": ["^clone failed: "],
+             "examples": ["clone failed: the pool is full"]},
+            {"id": "books_jam", "plain": "the books clone stood behind origin", "match": ["^books behind origin "],
+             "examples": ["books behind origin for 40 min"]}])
+        ex = {c["id"]: c["examples"][0] for c in reg["classes"] if c.get("examples")}
+        kind = reg["kinds"][0]
+        two = sorted(ex)[:2]
+        jp = os.path.join(store, "journal.jsonl")
+        rows = [{"do": "alarm", "kind": kind, "at": iso(NOW - 2 * DAY), "why": ex[two[0]]},
+                {"do": "alarm", "kind": kind, "at": iso(NOW - 2 * DAY + 60), "why": ex[two[0]]},
+                {"do": "alarm", "kind": kind, "at": iso(NOW - 20 * DAY), "why": ex[two[1]]},
+                {"do": "alarm", "kind": kind, "at": iso(NOW - DAY), "why": "a jam nobody has named zzqx"},
+                {"do": "enrol", "item": "X", "at": iso(NOW)}]
+        with open(jp, "w") as f:
             f.write("".join(json.dumps(r) + "\n" for r in rows))
-    h = delivery_metrics.short("STAY")
-    with open(os.path.join(store, "spend-20261101.json"), "w") as f:
-        json.dump({"runs": {"rm-relentless-work-%s-g1" % h: 1000, "rm-relentless-check-%s-g1-c1" % h: 500,
-                            "rm-relentless-work-%s-g2" % h: 2500, "rm-relentless-work-0000000000-g1": 99}}, f)
-    snap = delivery_metrics.load(store, os.path.join(store, "noledger"))
-    co = em.cost(stayed, snap)
-    a = co["all"]
-    check(a["closes"] == 5 and a["belt_ran"] == 1, "cost covers the 5 stayed closes, 1 run by the belt: %s" % a)
-    check(a["tokens"] == {"priced": 1, "unpriced": 4, "total": 4000, "median": 4000},
-          "tokens: STAY's own units summed (work+check, both gens), another item's unit ignored, the rest unpriced "
-          "not zero: %s" % a["tokens"])
-    check(a["worker_hours"] == {"measured": 1, "total": 2.0, "median": 2.0},
-          "worker hours sum STAY's two generations start->end (1 h + 1 h): %s" % a["worker_hours"])
-    check(a["elapsed_hours"]["measured"] == 2 and co["offline"]["elapsed_hours"]["median"] is not None,
-          "elapsed hours from the first start to the close where the ledger has a start (STAY 12 h, RECLOSE 12 h): %s"
-          % a["elapsed_hours"])
-    nostore = em.cost(stayed, delivery_metrics.load(os.path.join(store, "absent"), store))
-    check(nostore["all"]["tokens"].get("value") == em.UNMEASURED and nostore["all"]["worker_hours"].get("value") == em.UNMEASURED,
-          "no store: tokens and worker hours say UNMEASURED with why, never 0")
+        j = em.jams(reg, jp, NOW)
+        check(j["last_7d"]["by_class"] == {two[0]: 2, "unnamed": 1} and j["last_7d"]["jams"] == 3,
+              "jams last 7 d by class (a class's own example classifies to it; an unmatched reason is unnamed): %s" % j["last_7d"])
+        check(j["all_time"]["by_class"].get(two[1]) == 1 and j["all_time"]["jams"] == 4,
+              "all-time jams include the 20-day-old one: %s" % j["all_time"])
+        check(set(j["plain"]) == set(two), "each counted class carries its plain sentence: %s" % sorted(j["plain"]))
+        check(em.jams(reg, os.path.join(store, "nojournal.jsonl"), NOW).get("value") == em.UNMEASURED
+              and em.jams(reg, None, NOW).get("value") == em.UNMEASURED, "no journal: jams UNMEASURED, never 0")
 
-    # jams by class, through the real registry's kinds and the real matcher, on two fixture classes (the live list is
-    # empty since 2026-11-30: its twelve classes were jams of the retired build tick)
-    reg = dict(jam_classes.load(), classes=[
-        {"id": "clone_jam", "plain": "a clone could not be made", "match": ["^clone failed: "],
-         "examples": ["clone failed: the pool is full"]},
-        {"id": "books_jam", "plain": "the books clone stood behind origin", "match": ["^books behind origin "],
-         "examples": ["books behind origin for 40 min"]}])
-    ex = {c["id"]: c["examples"][0] for c in reg["classes"] if c.get("examples")}
-    kind = reg["kinds"][0]
-    two = sorted(ex)[:2]
-    jp = os.path.join(store, "journal.jsonl")
-    rows = [{"do": "alarm", "kind": kind, "at": iso(NOW - 2 * DAY), "why": ex[two[0]]},
-            {"do": "alarm", "kind": kind, "at": iso(NOW - 2 * DAY + 60), "why": ex[two[0]]},
-            {"do": "alarm", "kind": kind, "at": iso(NOW - 20 * DAY), "why": ex[two[1]]},
-            {"do": "alarm", "kind": kind, "at": iso(NOW - DAY), "why": "a jam nobody has named zzqx"},
-            {"do": "enrol", "item": "X", "at": iso(NOW)}]
-    with open(jp, "w") as f:
-        f.write("".join(json.dumps(r) + "\n" for r in rows))
-    j = em.jams(reg, jp, NOW)
-    check(j["last_7d"]["by_class"] == {two[0]: 2, "unnamed": 1} and j["last_7d"]["jams"] == 3,
-          "jams last 7 d by class (a class's own example classifies to it; an unmatched reason is unnamed): %s" % j["last_7d"])
-    check(j["all_time"]["by_class"].get(two[1]) == 1 and j["all_time"]["jams"] == 4,
-          "all-time jams include the 20-day-old one: %s" % j["all_time"])
-    check(set(j["plain"]) == set(two), "each counted class carries its plain sentence: %s" % sorted(j["plain"]))
-    check(em.jams(reg, os.path.join(store, "nojournal.jsonl"), NOW).get("value") == em.UNMEASURED
-          and em.jams(reg, None, NOW).get("value") == em.UNMEASURED, "no journal: jams UNMEASURED, never 0")
+        # escapes by tag
+        e0 = em.escapes(cl, None)
+        check(e0["escapes"] == 6 and e0["tags"]["value"] == em.UNMEASURED and e0["by_tag"] == {},
+              "escapes (REOPEN FOLLOW SPAWNED AFTERFAIL RECLOSE#1, and LATE that broke on day 9) with no tag record: "
+              "all untagged, tags UNMEASURED: %s" % e0)
+        check(e0["untagged_by_signal"] == {"broke_live": 1, "failed_after_close": 1, "reopened": 2, "work_filed_against_it": 2},
+              "untagged escapes by the signal that made them: %s" % e0["untagged_by_signal"])
+        tp = os.path.join(store, "escape_tags.jsonl")
+        with open(tp, "w") as f:
+            f.write(json.dumps({"item": "LATE", "tag": "Only proven on the minimal mod list."}) + "\n"
+                    + json.dumps({"item": "FOLLOW", "tag": "old"}) + "\n"
+                    + json.dumps({"item": "FOLLOW", "tag": "The test checked the file, not the running game."}) + "\n")
+        e1 = em.escapes(cl, em.escape_tags(tp))
+        check(e1["by_tag"] == {"Only proven on the minimal mod list.": 1, "The test checked the file, not the running game.": 1}
+              and sum(e1["untagged_by_signal"].values()) == 4 and "tags" not in e1,
+              "with a tag record: tagged escapes count by their plain tag (newest row wins), the rest stay untagged: %s" % e1)
 
-    # escapes by tag
-    e0 = em.escapes(cl, None)
-    check(e0["escapes"] == 6 and e0["tags"]["value"] == em.UNMEASURED and e0["by_tag"] == {},
-          "escapes (REOPEN FOLLOW SPAWNED AFTERFAIL RECLOSE#1, and LATE that broke on day 9) with no tag record: "
-          "all untagged, tags UNMEASURED: %s" % e0)
-    check(e0["untagged_by_signal"] == {"broke_live": 1, "failed_after_close": 1, "reopened": 2, "work_filed_against_it": 2},
-          "untagged escapes by the signal that made them: %s" % e0["untagged_by_signal"])
-    tp = os.path.join(store, "escape_tags.jsonl")
-    with open(tp, "w") as f:
-        f.write(json.dumps({"item": "LATE", "tag": "Only proven on the minimal mod list."}) + "\n"
-                + json.dumps({"item": "FOLLOW", "tag": "old"}) + "\n"
-                + json.dumps({"item": "FOLLOW", "tag": "The test checked the file, not the running game."}) + "\n")
-    e1 = em.escapes(cl, em.escape_tags(tp))
-    check(e1["by_tag"] == {"Only proven on the minimal mod list.": 1, "The test checked the file, not the running game.": 1}
-          and sum(e1["untagged_by_signal"].values()) == 4 and "tags" not in e1,
-          "with a tag record: tagged escapes count by their plain tag (newest row wins), the rest stay untagged: %s" % e1)
-
-    # the whole record: four sections, labelled evidence, no target anywhere
-    m = em.compute(EVENTS, snap, reg, jp, None, NOW)
-    check(all(k in m for k in ("stays_done", "cost_per_stayed_done", "jams_by_class", "escapes_by_tag"))
-          and "not a target" in m["note"], "compute -> the four sections and the evidence-not-target note")
-    blob = json.dumps(m).lower()
-    check(not any(w in blob for w in ('"target"', "threshold\"", '"goal"', '"bar"', '"pass"', '"fail"')),
-          "the record carries no target, goal, bar or pass/fail field")
-    mn = em.compute(None, snap, reg, jp, None, NOW)
-    check(mn["stays_done"].get("value") == em.UNMEASURED and mn["escapes_by_tag"].get("value") == em.UNMEASURED,
-          "no ledger: the ledger metrics say UNMEASURED")
-    rec = os.path.join(store, "rec.jsonl")
-    led = os.path.join(store, "ledger")
-    os.makedirs(led)
-    with open(os.path.join(led, "BENCH.jsonl"), "w") as f:
-        f.write("".join(json.dumps(e) + "\n" for e in EVENTS))
-    rc = em.main(["record", "--store", store, "--ledger", led, "--journal", jp, "--record", rec])
-    with open(rec) as f:
-        got = [json.loads(x) for x in f]
-    check(rc == 0 and len(got) == 1 and "jams_by_class" in got[0] and got[0]["stays_done"]["by_lane"]["offline"]["did_not"] == 3,
-          "record appends one JSON row, read from the ledger it is pointed at, to the record file")
+        # the whole record: four sections, labelled evidence, no target anywhere
+        m = em.compute(EVENTS, snap, reg, jp, None, NOW)
+        check(all(k in m for k in ("stays_done", "cost_per_stayed_done", "jams_by_class", "escapes_by_tag"))
+              and "not a target" in m["note"], "compute -> the four sections and the evidence-not-target note")
+        blob = json.dumps(m).lower()
+        check(not any(w in blob for w in ('"target"', "threshold\"", '"goal"', '"bar"', '"pass"', '"fail"')),
+              "the record carries no target, goal, bar or pass/fail field")
+        mn = em.compute(None, snap, reg, jp, None, NOW)
+        check(mn["stays_done"].get("value") == em.UNMEASURED and mn["escapes_by_tag"].get("value") == em.UNMEASURED,
+              "no ledger: the ledger metrics say UNMEASURED")
+        rec = os.path.join(store, "rec.jsonl")
+        led = os.path.join(store, "ledger")
+        os.makedirs(led)
+        with open(os.path.join(led, "BENCH.jsonl"), "w") as f:
+            f.write("".join(json.dumps(e) + "\n" for e in EVENTS))
+        rc = em.main(["record", "--store", store, "--ledger", led, "--journal", jp, "--escape-tags", tp, "--record", rec])
+        with open(rec) as f:
+            got = [json.loads(x) for x in f]
+        check(rc == 0 and len(got) == 1 and "jams_by_class" in got[0] and got[0]["stays_done"]["by_lane"]["offline"]["did_not"] == 3
+              and got[0]["escapes_by_tag"]["by_tag"] == e1["by_tag"],
+              "record appends one JSON row, read from the ledger and escape tags it is pointed at, to the record file")
+    finally:
+        shutil.rmtree(store, ignore_errors=True)
 
     # wired: the daily findings judge calls record and publishes the file record writes
     with open(os.path.join(em.REPO, "src", "RimMandrake", "Utils", "findings_judge_prompt.md"), encoding="utf-8") as fh:
