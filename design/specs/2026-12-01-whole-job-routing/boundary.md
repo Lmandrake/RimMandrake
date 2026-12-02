@@ -35,6 +35,8 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
 - **whole_jobs_appear_in_work_in_hand.** A provider job appears on the Maturation page and in the
   tickets-by-hour reading with the job's item, provider and host. The graph's work count uses each
   measured span once per ticket. A failed host read is visible.
+- **routed_unit_and_fleet_folder_have_the_ticket_title.** A routed unit and its fleet-readable job folder
+  show the ticket ID and title on one line. Run discovery reads the job path from the unit command.
 
 - **owner_hold_requires_mod_home_or_path.** The two December evening tickets that mention FlowWorks in passing clear the FlowWorks hold check. Its mod home or a path in its mod folders still binds, including on a ticket with a pipeline home.
 - **routed_load_wait_survives_until_another_host_has_room.** Send takes a durable claim and says queued while pickup is pending. The applied Workshop tick tries queued tickets again without a second send. It tries any allowed machine with room unless the caller pinned one.

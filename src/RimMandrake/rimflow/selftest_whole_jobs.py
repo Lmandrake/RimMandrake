@@ -166,6 +166,31 @@ def t_an_uncertain_send_keeps_one_claim():
         assert not reading.ok, reading
 
 
+def t_routed_unit_and_fleet_folder_have_the_ticket_title():
+    import control
+    import whole_jobs as WJ
+
+    with tempfile.TemporaryDirectory() as directory, patch.object(control, "launch_unit") as launch:
+        launch.return_value = subprocess.CompletedProcess([], 0, "", "")
+        for provider in ("codex", "gemini"):
+            attempt = ITEM + "-" + "a" * 32
+            job = Path(directory, provider, attempt)
+            job.mkdir(parents=True)
+            packet = dict(item=ITEM, title="  Check the\n route  ", direct=True, provider=provider, attempt=attempt)
+            (job / "job.json").write_text(json.dumps(packet))
+            assert CL.launch_work(ITEM, str(job))[0] == 0
+            args, spec = launch.call_args.args
+            label = f"{ITEM} — Check the route"
+            assert f"--description={label}" in args, args
+            assert (job / "item.txt").read_text() == label + "\n"
+            command = " ".join(args[args.index("--") + 1:])
+            unit = spec["unit"]
+            systemd = (f"Id={unit}.service\nActiveState=active\nExecMainStartTimestamp=@{NOW}\n"
+                       f"ExecMainExitTimestamp=\nDescription={label}\nExecStart={{ argv[]={command} ; }}\n")
+            with patch.object(WJ.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, systemd, "")):
+                assert WJ.unit_reading()[unit] == dict(active=True, at=NOW, ended=None, path=str(job))
+
+
 def t_whole_jobs_appear_in_work_in_hand():
     import whole_jobs as WJ
 
@@ -586,6 +611,7 @@ def t_work_desktop_transport_keeps_its_cause():
 def main():
     for test in (t_whole_send_uses_measured_room_and_ticket_order, t_whole_job_disk_floor_reads_each_hosts_pool,
                  t_an_uncertain_send_keeps_one_claim,
+                 t_routed_unit_and_fleet_folder_have_the_ticket_title,
                  t_whole_jobs_appear_in_work_in_hand, t_owner_hold_requires_mod_home_or_path,
                  t_routed_load_wait_survives_until_another_host_has_room, t_routed_load_rise_at_pickup_stays_queued,
                  t_routed_ends_wake_the_conductor_once, t_routed_showings_name_the_source_and_return_home,

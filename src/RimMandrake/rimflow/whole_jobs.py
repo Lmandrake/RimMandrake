@@ -484,7 +484,7 @@ def run(packet):
 
 def unit_reading():
     argv = ["systemctl", "--user", "show", "rm-codex-job-*", "rm-gemini-job-*", "--timestamp=unix",
-            "-p", "Id,ActiveState,ExecMainStartTimestamp,ExecMainExitTimestamp,Description", "--no-pager"]
+            "-p", "Id,ActiveState,ExecMainStartTimestamp,ExecMainExitTimestamp,Description,ExecStart", "--no-pager"]
     result = subprocess.run(argv, capture_output=True, text=True, stdin=subprocess.DEVNULL,
                             timeout=CL.SYSTEMCTL_TIMEOUT_S)
     if result.returncode:
@@ -497,14 +497,17 @@ def unit_reading():
         name = props["Id"].removesuffix(".service")
         match = UNIT.fullmatch(name)
         description = props.get("Description", "")
+        command = re.search(r"\bcodex_lane\.py work --job (/.+?)\s+;", props.get("ExecStart", ""))
         legacy = any(script in description for script in ("run_codex_job.py", "run_gemini_job.py"))
-        routed = bool(match and re.fullmatch(r"[a-f0-9]{32}", match[2]) and "codex_lane.py work" in description)
+        routed = bool(match and re.fullmatch(r"[a-f0-9]{32}", match[2]) and
+                      (command or "codex_lane.py work" in description))
         if not (legacy or routed):
             continue
         start, end = (float(props[k][1:]) if props.get(k, "").startswith("@") else None
                       for k in ("ExecMainStartTimestamp", "ExecMainExitTimestamp"))
         active = props["ActiveState"] in run_host.LIVE_UNIT
-        out[name] = dict(active=active, at=start, ended=end, path=description.rsplit(" ", 1)[-1])
+        path = command[1] if routed and command else description.rsplit(" ", 1)[-1]
+        out[name] = dict(active=active, at=start, ended=end, path=path)
     return out
 
 

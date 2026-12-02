@@ -572,6 +572,11 @@ def launch_work(iid, job, unit=None):
     if request.get("direct"):
         from detached_helper import machine_setenv
 
+        title = " ".join((request.get("title") or "").split())
+        label = f"{iid} — {title}" if title else iid
+        with open(os.path.join(job, "item.txt"), "w", encoding="utf-8") as f:
+            f.write(label + "\n")
+        args.append("--description=" + label)
         path = os.pathsep.join((os.path.expanduser("~/.local/bin"), os.environ.get("PATH", os.defpath)))
         args.append("--setenv=PATH=" + path)
         args.extend(machine_setenv())
