@@ -76,13 +76,21 @@ def borrower_retry():
 def main():
     borrower_retry()
     td = Path(tempfile.mkdtemp(prefix="selftest_sanity_"))
+    try:
+        return _run_sanity(td)
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+
+
+def _run_sanity(td: Path):
     root, sd, lim = td / ".seat-tmp", td / "state", td / "limits.json"
     root.mkdir()
     sd.mkdir()
-    os.environ.update(SCRATCH_REAP_ROOTS=str(root), SCRATCH_REAP_STATE=str(sd), SCRATCH_REAP_SANITY=str(lim),
-                      SCRATCH_REAP_RM_SCRATCH=str(td / "rm_scratch"), SCRATCH_REAP_CORPUS=str(td / "corpus"),
-                      SCRATCH_REAP_TRANSCRIPTS=str(td / "transcripts"), LEFTOVERS_ARCHIVE_ROOT=str(td / "archive"),
-                      SCRATCH_REAP_PROTECTED=str(td / "held"))
+    os.environ.update(SCRATCH_REAP_ROOTS=str(root), SCRATCH_REAP_SCAN=str(root), SCRATCH_REAP_STATE=str(sd),
+                      SCRATCH_REAP_SANITY=str(lim), SCRATCH_REAP_RM_SCRATCH=str(td / "rm_scratch"),
+                      SCRATCH_REAP_CORPUS=str(td / "corpus"), SCRATCH_REAP_TRANSCRIPTS=str(td / "transcripts"),
+                      LEFTOVERS_ARCHIVE_ROOT=str(td / "archive"), SCRATCH_REAP_PROTECTED=str(td / "held"),
+                      SCRATCH_REAP_TMP="", RM_RUN_TMP_ROOT="")
     (td / "archive").mkdir()
     R.pool_measures = lambda: dict(POOL)
     R.free_gb = lambda path="/": 500.0
@@ -214,7 +222,6 @@ def main():
     (fx / "f").write_text("fresh")
     os.utime(fx, (0, 0))
     check((R.fixture_age_h(fx, time.time()) or 1e9) < 1, "a fixture dir with fresh contents is young by content, not by dir mtime")
-    shutil.rmtree(td)
     print(f"selftest_scratch_reap_sanity: {'FAIL' if FAILS else 'PASS'}")
     return 1 if FAILS else 0
 
