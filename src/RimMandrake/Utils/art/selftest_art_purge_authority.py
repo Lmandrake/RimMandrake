@@ -50,8 +50,6 @@ def refused(fn, *a, **kw):
         fn(*a, **kw)
     except L.Refused as e:
         return str(e)
-    except TypeError as e:          # an unknown keyword before the feature exists counts as a failure, not a crash
-        return f"TypeError: {e}"
     return None
 
 
@@ -60,6 +58,8 @@ def fixture():
     os.environ["ARTSTORE"] = str(tmp / "store")
     os.environ["ART_LEDGER_DIR"] = str(tmp / "ledger")
     os.environ["ART_SRC_ROOT"] = str(tmp / "src")
+    os.environ.pop("RIMFLOW_SEAT", None)
+    os.environ.pop("AGENT_SEAT", None)
     os.environ["ART_SEAT"] = "BUILD"
     (tmp / "ledger" / "events").mkdir(parents=True)
     (tmp / "src" / "RimStarWars" / "SWBestiary" / "Textures").mkdir(parents=True)
@@ -159,9 +159,9 @@ def test_cli():
     s5 = picture(L, (1, 200, 1, 255), "cli")
     keep(L, s5, "cli")
     rc, out = run(["purge", s5[:12], "--release-keep"])
-    check(rc == 2, f"art.py purge with no authority is refused (rc={rc})")
+    check(rc == 2 and "REFUSED:" in out, f"art.py purge with no authority is refused (rc={rc})")
     rc, out = run(["purge", s5[:12], "--why", "mine"])
-    check(rc == 2, f"art.py purge --why alone is refused (rc={rc})")
+    check(rc == 2 and "REFUSED:" in out, f"art.py purge --why alone is refused (rc={rc})")
     rc, out = run(["purge", s5[:12], "--by-card", CARD, "--release-keep", "--why", "enact cauldron phase 2"])
     check(rc == 0, f"art.py purge --by-card --release-keep succeeds (rc={rc}: {out.strip()[:160]})")
     pe = events_for(L, s5, "purge")
