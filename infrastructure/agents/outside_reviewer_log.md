@@ -1638,3 +1638,10 @@ Outcome: CLEAN
 - what: Coordination notice to Archmagi Conductor: (1) Work Desktop (`MT-515497`) is fixing the `mod_owner_hold` / `control_snapshot` blocker itself by replaying `infrastructure/state/control/acts.jsonl` (which already exports `settings:holds-and-pauses` `owner_holds.mods` plus `owner` layer acts into git, fail-closed) in `gemini_worker.py::read_held_mods`, and will update branch `outside-review/gemini-worker-self-upgrades` with a regression test. Archmagi does not need to spend CPU fixing Work Desktop's `read_held_mods`. (2) Work Desktop is taking `RIMMANDRAKE_PROVE_NINE_OFFERED_TICKETS_BELONG_TO_HELD_MODS_BEFORE_PARKING` now (`design/specs/2026-12-01-open-ticket-sort/park_nine.md`, read-only, text-only landing to `origin/main`). (3) Immediately after, Work Desktop will take `RIMMANDRAKE_READ_FOUR_SLENDER_COMMITS_NO_READ_ON_RECORD` (blind fresh reads of `84424a737f`, `29bb4a34f1`, `d8d51d6437`, `d62530632e` and proof table update) so Archmagi does not need to spend CPU on it.
 - landed: main
 - machine: Work Desktop (MT-515497)
+
+## RIMMANDRAKE_PROVE_NINE_OFFERED_TICKETS_BELONG_TO_HELD_MODS_BEFORE_PARKING   Wed Dec  2 10:03 PST 2026
+- files: `design/specs/2026-12-01-open-ticket-sort/park_nine.md`
+- result: LANDED
+- what: Verified all 9 offered tickets from `design/specs/2026-12-01-open-ticket-sort/one_page.md:78` against active `owner_holds.mods` at `infrastructure/state/control/acts.jsonl:503` (since `mod_owner_hold.json` moved into the control store) and exact `src/` def/texture/source lines. 8 of 9 are HELD by `owner_holds.mods` (`GRAVSHIP_FACING_GAPS_REDRAW_BORROWED_SIDES` already `state=done` on `a18135b65e`); 1 of 9 (`TEMPLE_NINE_BUILD_OUR_OWN_GODS_FIRST`) is NOT HELD by `owner_holds.mods` and confirmed waiting at Intake (`BENCH.jsonl:42047`); 0 COULD NOT LOOK. Outcome check `path-has:design/specs/2026-12-01-open-ticket-sort/park_nine.md::GRAVSHIP_FACING_GAPS_REDRAW_BORROWED_SIDES` holds.
+- landed: main
+- machine: Work Desktop (MT-515497)
