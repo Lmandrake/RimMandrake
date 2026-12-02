@@ -11,7 +11,8 @@ receipt line must stand on it verbatim; unreachable, that cross-check prints UNM
  3 current coverage: every walked herd creature (herdAnimal or canon herd, max group > 1, not canon solitary) with neither a
    female look nor an alternateGraphics variant has exactly one HERD look row, female only on an accepted canon
    dimorphism, a female pack row exactly when it is a female pack beast; every unfiled YOUNG row meets the guideline rule
- 4 mutant probes: owed() gives no herd look to a solitary-canon, a group-of-one or an already-varied creature; check()
+ 4 mutant probes: owed() commissions a female and pack set for an unwired kybuck herd, and gives no herd look to a
+   solitary-canon, a group-of-one or an already-varied creature; check()
    goes red on a dropped table row, a state biome missing a job id, and a job id absent from the queue
  5 the eligibility gate counts a commissioned slot as drawn by its def (NONE while unmade, REFUSED_REGEN once a render
    of ours is bound or installed), and still refuses a path the table does not name
@@ -102,11 +103,14 @@ expect(len(walked_herds) >= 100, f"only {len(walked_herds)} herd creatures on th
 
 # 4 mutants
 g0 = {"set_wildGroupSize": "3~6", "canon_ruling": ""}
-c0 = dict(defs.creature("RSW_Kybuck"))
-expect(any(s == "female" for _, _, s, _ in E.owed(c0, g0)), "owed(): kybuck herd gets no female look")
+# Use the unwired state to probe the initial commission even after the filed looks ship.
+c0 = dict(k, has_female=False, has_variant=False)
+kybuck_herd_slots = {slot for rule, _, slot, _ in E.owed(c0, g0) if rule == "HERD"}
+expect(kybuck_herd_slots == {"female", "female_pack"}, "owed(): unwired kybuck herd must get female and female pack looks")
 expect(not any(r == "HERD" for r, *_ in E.owed(c0, dict(g0, canon_ruling="solitary"))), "solitary canon got a herd look")
 expect(not any(r == "HERD" for r, *_ in E.owed(c0, dict(g0, set_wildGroupSize="1"))), "group of one got a herd look")
 expect(not any(r == "HERD" for r, *_ in E.owed(dict(c0, has_variant=True), g0)), "already-varied creature got a look")
+expect(not any(r == "HERD" for r, *_ in E.owed(dict(c0, has_female=True), g0)), "already-wired female got a new herd look")
 fresh = E.plan(defs)
 expect(E.check(fresh, fresh[1:], {"biomes": {}}, None), "check() blind to a dropped table row")
 if state.get("biomes"):
