@@ -2,21 +2,24 @@
 
 > **The owner (about 2:25 PM PST 2026-12-01):** "report cards is a dumb description... It really should be stated more like 'A single session, work bundle, or rejuvenating session can pass as many stages as there is evidence without requiring handoff, ticketing, re-instantiation, and the loss of context that implies.'"
 
-**A page of promises for machinery that is partly built.** Tickets 1 to 5 of `design.md` §14 are built; the promises
-of the other tickets carry their PLANNED marks. The design is `design.md` in this folder. Item
+**A page of promises for machinery that is built for Tickets 1 to 6.** Tickets 1 to 6 of `design.md` §14 are built;
+only ticket 7 (the standalone Tweak process) keeps its PLANNED marks. The design is `design.md` in this folder. Item
 `RIMMANDRAKE_MAKE_STAGES_REPORT_CARDS_ONE_RUN_COMPLETES_NO_REBIRTH`. His rulings: the OWNER notes of 12:16 AM and
 about 12:19 AM PST 2026-12-01 on that item, and of about 12:12 AM on
 `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE` (`design.md` §1 holds each one word for word).
 Merged once with the blind review (`blind_review.md`) on 2026-12-01.
 
-Code that this page names (built by tickets 1 to 5):
+Code that this page names (built by tickets 1 to 6):
 
 - `src/RimMandrake/rimflow/report_cards.py` (new): the cards, the delta, a card completed by a program, the stop
   causes, the cut, the kill split, the hour and segment readings (`observe`), in-unit context reload & 50-min warm wait,
   card-level spend booking (marks checked against acts, every launch booked on its card, look slot riding, game release
   at non-game card marks), the builder brief's `CARDS_RULE`.
 - `src/RimMandrake/rimflow/judge_beside.py` (new): the room, prepare, look, live evidence & game lock, blindness check,
-  sealed verdicts, the judge loop (mod fixer, fair check repair, file hold, circle stops, standing counts, dead forks).
+  sealed verdicts, the judge loop (mod fixer, fair check repair, file hold, circle stops, standing counts, dead forks),
+  our-fault look spend booking & stop at two.
+- `src/RimMandrake/rimflow/overmeasure.py`: extends over-measure checks to look scopes (including his walk pass of the
+  last version as an earlier pass) and post-reload segments.
 - `src/RimMandrake/rimflow/modledger.py`: game state on `session.checkpoint`, stale causes marked `found on an older build`.
 - `src/RimMandrake/rimflow/fresh_reader.py`, `fast_add.py`: no second read of a fix that a look has read.
 - `src/RimMandrake/rimflow/maturation_dispatch.py`: `decide` reads a met exit beside a live builder run and starts a
@@ -341,13 +344,13 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ### Over-measure
 
-- **a-look-with-an-untouched-passed-line-item-is-over.** (PLANNED: RIMMANDRAKE_EXTEND_OVERMEASURE_TO_LOOKS_RELOADS_WALK_PASS)
+- **a-look-with-an-untouched-passed-line-item-is-over.**
   A look whose scope holds a line item that an earlier look passed and that no change touched since files the fixed
   over-measure ticket.
-- **his-walk-pass-counts-as-the-earlier-pass.** (PLANNED: RIMMANDRAKE_EXTEND_OVERMEASURE_TO_LOOKS_RELOADS_WALK_PASS)
+- **his-walk-pass-counts-as-the-earlier-pass.**
   A look whose scope holds a bar that his walk of the last version passed and that no change touched since files the
   fixed over-measure ticket.
-- **a-check-run-again-only-for-a-new-session-is-over.** (PLANNED: RIMMANDRAKE_EXTEND_OVERMEASURE_TO_LOOKS_RELOADS_WALK_PASS)
+- **a-check-run-again-only-for-a-new-session-is-over.**
   A check that a segment ran after a reload, with a clean pass of the segment before and no change that touches it,
   files the fixed over-measure ticket.
 

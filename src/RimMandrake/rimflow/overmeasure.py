@@ -54,6 +54,14 @@ FIXED = {
             "each tick). Fix what made the run take them (its brief, its driver script, a proof_all --live run of every "
             "check) so that a run executes only the checks that are touched, new, never run, not a clean pass or owed. "
             "Acceptance test: overmeasure.py runs --mod <the mod in the notes> lists no new OVER run"),
+    "look": ("RIMMANDRAKE_FIX_LOOK_SCOPING_UNTOUCHED_PASSED_ITEMS",
+             "A judge look's scope held line items that an earlier look or his walk of the last version passed and "
+             "that no change touched since (overmeasure.py finds it). Fix look scope computation so untouched passed "
+             "line items are not looked at again."),
+    "reload": ("RIMMANDRAKE_FIX_RELOADED_SEGMENT_RERUNNING_UNTOUCHED_CHECKS",
+               "A builder segment after a context reload executed checks that the segment before already passed cleanly "
+               "and that no change touched since (overmeasure.py finds it). Fix the segment handoff so standing rows "
+               "from the previous segment are not re-measured."),
 }
 REOPEN_STATES = ("done", "built", "validated")
 RETIRED_STATES = ("dropped", "superseded")
@@ -141,11 +149,136 @@ def counts(res):
 
 def line(kind, mod, version, where, res):
     c = counts(res)
+    verb = {"brief": "lists", "run": "ran", "look": "scoped", "reload": "re-ran after reload"}.get(kind, "ran")
     return ("%s %s %s: %s %d check(s), %d OVER (a clean PASS that no change touched): %s%s; owed: %s" % (
-        mod, version, where, "lists" if kind == "brief" else "ran", res["taken"], len(res["over"]),
+        mod, version, where, verb, res["taken"], len(res["over"]),
         ", ".join(res["over"][:SHOW]), " and %d more" % (len(res["over"]) - SHOW) if len(res["over"]) > SHOW else "",
         ", ".join("%s %d" % (k, v) for k, v in sorted(c.items()) if k != "over") or "none")) + (
         "; UNMEASURED %d (%s)" % (len(res["blind"]), next(iter(res["blind"].values()))[:160]) if res.get("blind") else "")  # cut-ok: a display line; the reasons stay whole in res["blind"]
+
+
+def judge_look(scope, prior_passes, relate, *, walk_passes=None, owed=None):
+    """Judge a look's scope against earlier look passes and his walk pass of the last version.
+    Any line item in `scope` that an earlier look OR his walk of the last version passed, and that no change
+    touched since (`relate` returns 'untouched' and not otherwise `owed`), is OVER."""
+    taken = list(dict.fromkeys(scope or ()))
+    out = {"taken": len(taken), "over": [], "why": {}, "blind": {}, "outside": []}
+    # Merge earlier passes: his walk pass of the last version counts as the earlier pass; a newer look pass overrides
+    merged = {}
+    for li, rec in (walk_passes or {}).items():
+        if isinstance(rec, dict) and str(rec.get("verdict") or rec.get("result") or "PASS").upper() == "PASS":
+            merged[li] = dict(rec, source="his_walk")
+    for li, rec in (prior_passes or {}).items():
+        if isinstance(rec, dict) and str(rec.get("verdict") or rec.get("result") or "PASS").upper() == "PASS":
+            merged[li] = dict(rec, source=rec.get("source") or "look")
+    passed = {}
+    for li in taken:
+        if li not in merged:
+            out["why"][li] = "no earlier pass"
+        else:
+            passed[li] = merged[li]
+    if passed:
+        try:
+            states = relate(passed)
+            why_owed = owed(passed) if owed else {}
+        except Unmeasured:
+            raise
+        except Exception as e:      # noqa: BLE001  could-not-look is never "nothing over"
+            raise Unmeasured("%s: %s" % (type(e).__name__, e))
+        for li in passed:
+            st = states.get(li)
+            if st in ("touched", "unreadable"):
+                out["why"][li] = st
+            elif st != "untouched":
+                raise Unmeasured("the relation gave %s no state" % li)
+            elif li in why_owed and BLIND.search(why_owed[li]):
+                out["blind"][li] = why_owed[li]
+            elif li in why_owed:
+                out["why"][li] = "owed: %s" % why_owed[li]
+            else:
+                out["over"].append(li)
+    return out
+
+
+def judge_reload_segment(segment_rows, prev_segment_rows, tests, relate, owed=None):
+    """Judge checks executed by a segment after a context reload against the clean passes of the segment before.
+    Any non-planted check re-run only because the session is new (clean PASS in prev_segment_rows and untouched
+    since) is OVER."""
+    taken = [_check(r) for r in (segment_rows or ()) if isinstance(r, dict) and not _planted(r) and _check(r)]
+    prior = {}
+    for i, r in enumerate(prev_segment_rows or ()):
+        if isinstance(r, dict) and not _planted(r):
+            c = _check(r)
+            if c:
+                prior.setdefault(c, []).append((i, r))
+    return judge(taken, tests, prior, relate, owed or (lambda _p: {}))
+
+
+def observe_looks_and_reloads(st, mod, version, looks, reload_segments, now, rd, fx=None):
+    """Judge look packets and post-reload segments for `mod`, filing the fixed over-measure ticket
+    (FIXED['look'] or FIXED['reload']) and writing one NEEDS CONDUCTOR line for each OVER finding."""
+    fx = fx or {}
+    om = st.setdefault("overmeasure", {})
+    seen = om.setdefault("judged", {})
+    raised = om.setdefault("raised", {})
+    out = rd.setdefault("overmeasure", {"judged": 0, "raised": [], "unmeasured": [], "baseline": 0})
+    do_raise = fx.get("raise", raise_item)
+    need = fx.get("need", conductor_need)
+
+    def _handle(kind, k, sig, where, res):
+        out["judged"] += 1
+        told = set(raised.get(k) or [])
+        if [t for t in res["over"] if t not in told]:
+            text = line(kind, mod, version, where, res)
+            ok_r, did = do_raise(kind, text)
+            out["raised"].append({"key": k, "kind": kind, "item": FIXED[kind][0], "ok": ok_r, "did": did, "text": text})
+            if not ok_r:
+                out["unmeasured"].append("%s: the raise did not land (%s); judged again next tick" % (k, did))
+                rd.setdefault("needs_conductor", []).append("over-measure, not yet filed: %s (%s)" % (text, did))
+                return
+            raised[k] = sorted(told | set(res["over"]))
+            msg = "over-measure: %s. %s. Fix the cause, or say why the over checks are owed." % (text, did)
+            rd.setdefault("needs_conductor", []).append(msg)
+            try:
+                need(msg, now)
+            except Exception as e:      # noqa: BLE001
+                out["unmeasured"].append("%s: the NEEDS CONDUCTOR line was not written (%s)" % (k, e))
+        seen[k] = sig
+
+    for lk in looks or ():
+        if not isinstance(lk, dict):
+            continue
+        lid = str(lk.get("look_id") or "look")
+        k = "look|%s|%s|%s" % (mod, version, lid)
+        scope = list(lk.get("scope") or ())
+        sig = _sig({"scope": sorted(scope), "commit": lk.get("commit")})
+        if seen.get(k) == sig:
+            continue
+        try:
+            res = judge_look(scope, lk.get("prior_passes") or {}, lk["relate"],
+                             walk_passes=lk.get("walk_passes"), owed=lk.get("owed"))
+        except Unmeasured as e:
+            out["unmeasured"].append("%s %s: UNMEASURED, %s" % (mod, k, e))
+            continue
+        _handle("look", k, sig, "look %s" % lid, res)
+
+    for seg in reload_segments or ():
+        if not isinstance(seg, dict):
+            continue
+        sid = str(seg.get("segment_id") or "seg")
+        k = "reload|%s|%s|%s" % (mod, version, sid)
+        srows = list(seg.get("rows") or ())
+        sig = _sig(srows)
+        if seen.get(k) == sig:
+            continue
+        try:
+            res = judge_reload_segment(srows, seg.get("prev_rows") or (), seg.get("tests") or {},
+                                       seg["relate"], owed=seg.get("owed"))
+        except Unmeasured as e:
+            out["unmeasured"].append("%s %s: UNMEASURED, %s" % (mod, k, e))
+            continue
+        _handle("reload", k, sig, "reloaded segment %s" % sid, res)
+    return rd
 
 
 # ---- reading the rows of every version -------------------------------------------------------------------------------
@@ -447,6 +580,8 @@ def observe(root, st, facts, now, rd, fx=None):
                 except Exception as e:      # noqa: BLE001  the line stays on the reading and the page
                     out["unmeasured"].append("%s: the NEEDS CONDUCTOR line was not written (%s)" % (k, e))
             seen[k] = sig
+        if f.get("looks") or f.get("reload_segments"):
+            observe_looks_and_reloads(st, mod, version, f.get("looks"), f.get("reload_segments"), now, rd, fx=fx)
     if first:
         om["baseline_at"] = now
     return rd

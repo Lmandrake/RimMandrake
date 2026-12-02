@@ -1908,6 +1908,107 @@ def t_a_look_taken_again_for_our_fault_counts_and_stops_at_two():
               % (calls_a[0], len(ledger_a), calls_b[0], len(ledger_b)))
 
 
+# ---- Ticket 6: Over-measure for looks, his walk pass, and reloaded segments ----------------------------------------
+def t_a_look_with_an_untouched_passed_line_item_is_over():
+    import overmeasure as OM
+    raised, needs = [], []
+    st, rd = {}, {}
+    looks = [{
+        "look_id": "LOOK-1",
+        "commit": "b" * 40,
+        "scope": ["BAR_TOUCHED", "BAR_UNTOUCHED"],
+        "prior_passes": {
+            "BAR_TOUCHED": {"verdict": "PASS", "commit": "a" * 40},
+            "BAR_UNTOUCHED": {"verdict": "PASS", "commit": "a" * 40},
+        },
+        "relate": lambda passed: {li: ("touched" if li == "BAR_TOUCHED" else "untouched") for li in passed},
+    }]
+    OM.observe_looks_and_reloads(
+        st, MOD, "0.3.0", looks, [], now=2000, rd=rd,
+        fx={"raise": lambda kind, text: (raised.append((kind, OM.FIXED[kind][0], text)) or (True, "filed")),
+            "need": lambda msg, now: needs.append(msg)},
+    )
+    # Control: look with ONLY touched item files nothing
+    raised_ok = []
+    OM.observe_looks_and_reloads(
+        {}, MOD, "0.3.0",
+        [{"look_id": "LOOK-2", "commit": "b" * 40, "scope": ["BAR_TOUCHED"],
+          "prior_passes": {"BAR_TOUCHED": {"verdict": "PASS", "commit": "a" * 40}},
+          "relate": lambda passed: {"BAR_TOUCHED": "touched"}}],
+        [], now=2000, rd={},
+        fx={"raise": lambda kind, text: (raised_ok.append(kind) or (True, "filed")), "need": lambda m, n: None},
+    )
+    return ok(len(raised) == 1 and raised[0][0] == "look" and raised[0][1] == OM.FIXED["look"][0]
+              and "BAR_UNTOUCHED" in raised[0][2] and "BAR_TOUCHED" not in raised[0][2]
+              and len(needs) == 1 and not raised_ok,
+              "a-look-with-an-untouched-passed-line-item-is-over: untouched passed item in look scope files "
+              "fixed ticket %s; touched-only look files nothing (raised=%s)" % (OM.FIXED["look"][0], raised))
+
+
+def t_his_walk_pass_counts_as_the_earlier_pass():
+    import overmeasure as OM
+    raised, needs = [], []
+    st, rd = {}, {}
+    looks = [{
+        "look_id": "LOOK-WALK-1",
+        "commit": "c" * 40,
+        "scope": ["BAR_WALKED", "BAR_NEW"],
+        "prior_passes": {},
+        "walk_passes": {"BAR_WALKED": {"verdict": "PASS", "version": "0.2.0", "commit": "a" * 40}},
+        "relate": lambda passed: {li: "untouched" for li in passed},
+    }]
+    OM.observe_looks_and_reloads(
+        st, MOD, "0.3.0", looks, [], now=2100, rd=rd,
+        fx={"raise": lambda kind, text: (raised.append((kind, OM.FIXED[kind][0], text)) or (True, "filed")),
+            "need": lambda msg, now: needs.append(msg)},
+    )
+    return ok(len(raised) == 1 and raised[0][0] == "look" and raised[0][1] == OM.FIXED["look"][0]
+              and "BAR_WALKED" in raised[0][2] and "BAR_NEW" not in raised[0][2] and len(needs) == 1,
+              "his-walk-pass-counts-as-the-earlier-pass: bar passed by his walk of last version and untouched "
+              "since files fixed over-measure ticket when scoped into a look (raised=%s)" % (raised,))
+
+
+def t_a_check_run_again_only_for_a_new_session_is_over():
+    import overmeasure as OM
+    tests = {
+        "CHK_A": {"kind": "live", "stage": "6"},
+        "CHK_B": {"kind": "live", "stage": "6"},
+    }
+    prev_rows = [
+        {"test": "CHK_A", "verdict": "PASS", "outcome": "SUCCESS", "site_checked": True, "mod_sha": "a" * 40},
+        {"test": "CHK_B", "verdict": "PASS", "outcome": "SUCCESS", "site_checked": True, "mod_sha": "a" * 40},
+    ]
+    # Segment 2 after reload re-runs CHK_A (untouched!) and CHK_B (touched)
+    seg2_rows = [
+        {"test": "CHK_A", "verdict": "PASS", "outcome": "SUCCESS", "site_checked": True, "mod_sha": "b" * 40},
+        {"test": "CHK_B", "verdict": "PASS", "outcome": "SUCCESS", "site_checked": True, "mod_sha": "b" * 40},
+    ]
+    raised, needs = [], []
+    st, rd = {}, {}
+    OM.observe_looks_and_reloads(
+        st, MOD, "0.3.0", [],
+        [{"segment_id": "seg-2", "rows": seg2_rows, "prev_rows": prev_rows, "tests": tests,
+          "relate": lambda passed: {t: ("untouched" if t == "CHK_A" else "touched") for t in passed}}],
+        now=2200, rd=rd,
+        fx={"raise": lambda kind, text: (raised.append((kind, OM.FIXED[kind][0], text)) or (True, "filed")),
+            "need": lambda msg, now: needs.append(msg)},
+    )
+    # Control: segment 2 runs ONLY touched CHK_B -> files nothing
+    raised_ok = []
+    OM.observe_looks_and_reloads(
+        {}, MOD, "0.3.0", [],
+        [{"segment_id": "seg-2-ok", "rows": [seg2_rows[1]], "prev_rows": prev_rows, "tests": tests,
+          "relate": lambda passed: {"CHK_B": "touched"}}],
+        now=2200, rd={},
+        fx={"raise": lambda kind, text: (raised_ok.append(kind) or (True, "filed")), "need": lambda m, n: None},
+    )
+    return ok(len(raised) == 1 and raised[0][0] == "reload" and raised[0][1] == OM.FIXED["reload"][0]
+              and "CHK_A" in raised[0][2] and "CHK_B" not in raised[0][2]
+              and len(needs) == 1 and not raised_ok,
+              "a-check-run-again-only-for-a-new-session-is-over: untouched check re-run after reload files "
+              "fixed ticket %s; touched-only reload files nothing (raised=%s)" % (OM.FIXED["reload"][0], raised))
+
+
 def main(argv=None):
     tests = [t_report_cards_use_the_delta_across_versions,
              t_a_complete_card_ends_no_run,
@@ -1984,7 +2085,10 @@ def main(argv=None):
              t_a_mark_is_checked_against_the_acts,
              t_every_launch_has_a_card,
              t_a_segments_first_tokens_count_on_the_last_card,
-             t_a_look_taken_again_for_our_fault_counts_and_stops_at_two]   # named here: boundary_check reads which tests main() runs
+             t_a_look_taken_again_for_our_fault_counts_and_stops_at_two,
+             t_a_look_with_an_untouched_passed_line_item_is_over,
+             t_his_walk_pass_counts_as_the_earlier_pass,
+             t_a_check_run_again_only_for_a_new_session_is_over]   # named here: boundary_check reads which tests main() runs
     argv = sys.argv[1:] if argv is None else argv
     only = None
     if "--only" in argv:

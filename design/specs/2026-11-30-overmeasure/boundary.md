@@ -15,6 +15,12 @@ automatic." The rule it enforces: root `CLAUDE.md` §After a change, only the ch
   planted fault is not a measurement of the mod and is left out.
 - **A brief**: the checks that the Stage 6 brief of the mod's open visit lists (`ingame_facts`' `to_run`, which the tick
   already reads).
+- **A look** (`judge_look`, `observe_looks_and_reloads`, `RIMMANDRAKE_EXTEND_OVERMEASURE_TO_LOOKS_RELOADS_WALK_PASS`):
+  a look whose scope holds a line item passed by an earlier look or by his walk of the last version, with no touching
+  change since, files the fixed over-measure ticket (`FIXED["look"]`).
+- **A reloaded segment** (`judge_reload_segment`, `observe_looks_and_reloads`): a check executed by a segment after a
+  context reload that had a clean pass in the previous segment, with no touching change since, files the fixed
+  over-measure ticket (`FIXED["reload"]`).
 
 A check is **owed** when one of these holds; else a run or brief that takes it takes it **OVER**:
 - it has no row in any version of the mod (`version/previous/<v>/in_game` included);
