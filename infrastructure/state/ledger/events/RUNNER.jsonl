@@ -13192,3 +13192,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_SCRATCH_DIRT_MEASURE_AT_START_SANF","result":"broken","detail":"Ops alarm SCRATCH_DIRTY_START: disk.scratch_dirty_start = 1 sanity problems at the start of the last run (MEASURED), line > 0","ts":"2026-12-02T08:17:34Z","tsn":1796199454774020823}
 {"seat":"RUNNER","event":"raise","id":"OPS_SCRATCH_DIRT_MEASURE_AT_START_SANF","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-02T08:17:46Z","tsn":1796199466417599174}
 {"seat":"RUNNER","event":"live","id":"OPS_SCRATCH_DIRT_MEASURE_AT_START_SANF","result":"kept","detail":"sweep: running again","ts":"2026-12-02T08:18:46Z","tsn":1796199526649063633}
+{"seat":"RUNNER","event":"note","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","text":"ops_watch: cleared at 2026-12-02T08:28:41Z (disk.seat_dirt now 0)","ts":"2026-12-02T08:28:52Z","tsn":1796200132194671659}
