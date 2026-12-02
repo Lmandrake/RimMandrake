@@ -790,6 +790,14 @@ def run_checks():
     check("earthly polish when earth body named", P.severity("STYLE_EARTHLY", P.card_facts({"invented": True, "earth_body_named": True}), pol) == "polish")
     check("topdown polish on wall clinger", P.severity("F_TOPDOWN", P.card_facts({"body_plan": "wall_clinger"}), pol) == "polish")
     check("topdown blocks a walker", P.severity("F_TOPDOWN", inv, pol) == "blocking")
+    # the owner, 2026-12-02, of the fish front/back redraws: "I don't mind the diagonal nature of the front/back images."
+    swim = P.card_facts({"invented": True, "module": "swimmer"})
+    walk = P.card_facts({"invented": True, "module": "walker"})
+    check("topdown polish on a swimmer", P.severity("F_TOPDOWN", swim, pol) == "polish")
+    check("south-not-front polish on a swimmer", P.severity("F_SOUTH_NOT_FRONT", swim, pol) == "polish")
+    check("south-not-front blocks a walker", P.severity("F_SOUTH_NOT_FRONT", walk, pol) == "blocking")
+    check("topdown blocks a walker card", P.severity("F_TOPDOWN", walk, pol) == "blocking")
+    check("a north face still blocks a swimmer", P.severity("F_NORTH_FACE", swim, pol) == "blocking")
     check("scale is polish", P.severity("SCALE_WRONG", inv, pol) == "polish")
     check("unknown code fails closed", P.severity("MADE_UP", inv, pol) == "blocking")
 

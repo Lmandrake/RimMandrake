@@ -114,6 +114,8 @@ def card_facts(card: dict, policy: dict | None = None) -> set:
         f.add("earth_body_named")
     if card.get("body_plan"):
         f.add("body_plan:" + card["body_plan"])
+    if card.get("module"):
+        f.add("module:" + card["module"])
     return f
 
 
