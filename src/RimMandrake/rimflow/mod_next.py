@@ -86,7 +86,8 @@ def tick_class(row):
         return "planned"
     if dec in AUT.WAIT:
         return "wait"
-    return {"owner": "owner", "control_off": "held", "owner_hold": "held", "rested": "rested"}.get(dec, "paused")
+    return {"owner": "owner", "control_off": "held", "not_advancing": "held", "owner_hold": "held",
+            "rested": "rested"}.get(dec, "paused")
 
 
 def tick_of(mod, rd, path, why, now):
@@ -237,6 +238,8 @@ def _from_tick(t, live_clean):
     if k in ("wait", "owner", "rested"):
         return "waiting", "waiting, says the Dispatch tick%s" % when
     if k == "held":
+        if dec == "not_advancing":     # the one-mod rule (maturation_dispatch.one_mod_gate): no store hold to lift
+            return "held", "HELD by the one-mod rule: not on the advancing list (mod_pipeline.advancing)%s" % when
         if live_clean:      # the live stores hold nothing now: a lift binds before the next tick reads it
             return "waiting", "waiting: the tick read a hold that the stores no longer hold%s" % when
         return ("off" if dec == "control_off" else "held"), "HELD by the Dispatch tick%s" % when

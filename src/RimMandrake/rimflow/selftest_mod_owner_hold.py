@@ -304,7 +304,9 @@ def test_dispatch_tick():
         # slots for all six beside Contagion's live run: this asks whether a hold stops the unheld, not how many slots
         # there are. The fake decide ignores max_live, and prioritise (RIMMANDRAKE_LAUNCH_PYRELANDS_FIRST_AT_ONE_SLOT)
         # enforces it after every layer, so at the shipped max_live 1 the held mod's live run fills the slot.
-        rd = MD.tick(HERE, dict(MD.load_cfg(), advancing=["Pyrelands", "Contagion"], max_live=len(UNTOUCHED) + 1),
+        # Both UNTOUCHED mods are on `advancing` so the one-mod rule (maturation_dispatch.one_mod_gate) lets them launch
+        # while the six owner-held mods stay owner_hold.
+        rd = MD.tick(HERE, dict(MD.load_cfg(), advancing=list(UNTOUCHED) + ["Contagion"], max_live=len(UNTOUCHED) + 1),
                      False, fx=fx, now=1794880000, page=False)
     finally:
         MD.decide, AUT.widen, AUT.resolve, MD.pilot_holders = saved

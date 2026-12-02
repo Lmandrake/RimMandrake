@@ -4997,7 +4997,8 @@ def system_fault_stop(cfg, st, rows, launches):
 
 
 # rows the repair gate leaves as they are: a run live on the mod, or a stop someone chose
-REPAIR_KEEP = {"live", "owner_hold", "pipeline_paused", "control_off", "disabled", "stale_clone", "system_fault"}
+REPAIR_KEEP = {"live", "owner_hold", "pipeline_paused", "control_off", "not_advancing", "disabled", "stale_clone",
+               "system_fault"}
 REPAIR_LAUNCH_MOST = 3      # a repair launcher refused this many times names the Conductor (danger: the repair launch
                             # itself refused forever, each tick re-sending it; evidence: the night of 2026-11-20, where
                             # every refused launch was re-sent until a hand came)
@@ -5248,6 +5249,31 @@ def ingame_testq(root, facts, holds):
     return out
 
 
+def one_mod_gate(shipped, rows, launches):
+    """-> `launches` less every mod that is not on the advancing list (the store's mod_pipeline.advancing, in `pipe
+    queue` order and membership): his ruling of 9:28 AM PST 2026-12-02, only one mod advances at first. widen() adds each
+    discovered concept to the tick's list, so a mod that waits reached a builder, a steward, an autolock or a certificate
+    rerun once its hold and OFF switch were lifted (the noon rehearsal, design/specs/2026-12-02-noon-holds-off/
+    runbook.md). Its row reads not_advancing, class held; a row that starts nothing is left as it is. Page:
+    design/specs/2026-12-02-noon-holds-off/boundary.md, promise a-mod-off-the-advancing-list-gets-no-tick-launch."""
+    base = list(shipped.get("advancing") or [])
+    try:
+        import control as C
+        listed = C.queue_apply(base)
+    except Exception:   # noqa: BLE001  the queue cannot be read: the store's own list stands (admission refuses anyway)
+        listed = base
+    keys = {OH.key(m) for m in listed}
+    for r in rows:
+        if r["mod"] in launches and OH.key(r["mod"]) not in keys:
+            why = ("%s is not on the advancing list (mod_pipeline.advancing: %s), so its %s does not start; his "
+                   "ruling of 9:28 AM PST 2026-12-02: only the mods on that list advance. To add it: ./pipe set "
+                   "mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor)" % (
+                       r["mod"], ", ".join(listed) or "none", r.get("aut") or "launch"))
+            r.update(decision="not_advancing", klass="held", why=why, status=why)
+            launches = [m for m in launches if m != r["mod"]]
+    return launches
+
+
 def held_rows(holds, facts):
     """One row per mod the owner holds (mod_owner_hold.py): decision owner_hold, klass held, status HELD BY OWNER with his
     words, date and lift command. A run live on it is named and left to finish."""
@@ -5368,6 +5394,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
         rows, launches = AUT.resolve(root, cfg, st, facts, rows, launches, now, fx)
         rows, launches = pilot_holders(root, cfg, st, facts, rows, launches, now, dict(fx, account=lambda: account))
     launches = one_run_fence(facts, rows, launches)     # before the slots: a mod that waits on its own run takes none
+    launches = one_mod_gate(shipped, rows, launches)    # before slots: a non-advancing mod takes no slot from one that is
     launches = prioritise(cfg, st, facts, rows, launches, root)     # one slot order over every layer: the list's
     # the pause's gate on every layer's launch row: pipeline_paused (class planned: no alarm); a live run is left alone
     for r in rows:
@@ -5384,6 +5411,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             if why:
                 r.update(decision="control_off", klass="held", why=why, status=why)
                 launches = [m for m in launches if m != r["mod"]]
+    launches = one_mod_gate(shipped, rows, launches)
     launches = system_fault_stop(cfg, st, rows, launches)
     # the account drain (drain_gate); a caller that stands in for the account gate (a selftest) stands in for this too
     launches = drain_gate(rows, launches, fx["drain"](now) if "drain" in fx else

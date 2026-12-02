@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-02-noon-holds-off/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_one_mod_rule.py"
+}

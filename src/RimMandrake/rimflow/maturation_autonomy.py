@@ -206,6 +206,7 @@ def widen(root, cfg, st, apply, fx=None):
     fx = fx or {}
     cfg = dict(cfg)
     adv = list(cfg.get("advancing") or [])
+    orig = set(adv)
     found = fx["discovered"]() if "discovered" in fx else discovered(root)
     seed = fx.get("seed", seed_and_land)
     st.setdefault("seed_refused", {})
@@ -226,7 +227,9 @@ def widen(root, cfg, st, apply, fx=None):
             except Exception as e:   # noqa: BLE001
                 st["seed_refused"][m] = "%s: %s" % (type(e).__name__, e)
     q = st.get("ingame_queue") or {}
-    adv.sort(key=lambda m: (0, q[m]) if m in q else (1, 0))     # stable: list order among the rest
+    # Keep advancing mods ahead of discovered non-advancing concepts so a waiting mod in ingame_queue cannot take a
+    # slot ahead of an advancing mod before one_mod_gate runs.
+    adv.sort(key=lambda m: (0 if m in orig else 1, 0 if m in q else 1, q.get(m, 0)))     # stable among the rest
     cfg["advancing"] = adv
     return cfg
 
@@ -2184,8 +2187,8 @@ def _klass(cfg, s, row, now, queue):
         k, txt = "wait", "waiting on %s" % (on or "nothing running (%s)" % dec)
     elif dec == "owner":
         k, txt = "owner", "OWNER %s" % row.get("why")
-    elif dec == "control_off":      # `pipe off` (pipeline_control.py): a planned stop, never a pause or stall alarm
-        k, txt = "held", row.get("why")
+    elif dec in ("control_off", "not_advancing"):   # `pipe off` (pipeline_control.py), or the one-mod rule
+        k, txt = "held", row.get("why")             # (maturation_dispatch.one_mod_gate): a planned stop, never an alarm
     elif dec == "rested":
         k, txt = "rested", "RESTED %s" % row.get("why")
     else:

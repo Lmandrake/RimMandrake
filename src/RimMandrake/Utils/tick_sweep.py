@@ -420,7 +420,7 @@ def lane_reading(w):
 SPENT_PAUSES = ("stopped", "steward_spent", "fixer_spent", "holder_spent", "auto_spent", "cycle_limit",
                 "fix_chain_ended", "hand_run_seen")
 SET_PAUSES = ("held", "no_cap", "blind_off", "ingame_off", "steward_off", "disabled", "designer_chain_cap", "ceiling",
-              "owner_hold", "pipeline_paused", "control_off")
+              "owner_hold", "pipeline_paused", "control_off", "not_advancing")
 
 
 # The tick formats a caught exception as "ClassName: message", sometimes inside a longer reason.

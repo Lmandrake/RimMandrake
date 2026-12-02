@@ -20,6 +20,10 @@ The rule, in order:
      mod as its example stays in the Workshop Pipeline. A mod named only by a word, with no path, stays too.
 "names" lists every mod whose folder one of its paths lies in, whatever the rule decided: a host on pipeline work only
 (list_dispatch.switch_refuses) gives such a ticket no room, since it may build or fix that mod.
+"heading" (rule 4 only) lists the one mod whose heading opens the title (`LeaningScrub (held, locked): ...`,
+heading_mod), when no path names a mod. It never makes the ticket a mod's ("mod" stays None); a hold and the one-mod
+rule read it as that mod's game work (hold_reading, list_dispatch.game_work; page
+design/specs/2026-12-02-noon-holds-off/boundary.md, promise a-single-mod-heading-is-game-work).
 """
 import os
 import re
@@ -115,7 +119,25 @@ def of(item, modset, prose=""):
         why = "its paths lie in %d mods (%s)" % (len(inside), ", ".join(sorted(inside)))
     else:
         why = "no home and no path inside one mod"
-    return {"mod": None, "why": why, "unreadable": None, "names": sorted(inside)}
+    out = {"mod": None, "why": why, "unreadable": None, "names": sorted(inside)}
+    if not inside:
+        out["heading"] = heading_mod(_g(item, "title"), modset)
+    return out
+
+
+def heading_mod(title, modset):
+    """-> [the one mod whose heading opens `title`] or []: `Mod:` or `Mod (words):` at the start, and that mod is the only
+    mod the title names as a whole word. A title that only mentions a mod (`When the hold on Mod lifts: ...`) or names
+    two (`Mod: script scenes with Other`) gives [] (the detection of abf5f90f3101)."""
+    text = str(title or "")
+    heading = re.match(r"[ \t]*([A-Za-z0-9]+)(?:[ \t]+\([^()\n]+\))?[ \t]*:", text)
+    if not heading:
+        return []
+    words = {word.upper() for word in re.findall(r"[A-Za-z0-9]+", text)}
+    matches = [mod for mod in modset if mod and mod.upper() in words]
+    if len(matches) == 1 and matches[0].upper() == heading[1].upper():
+        return matches
+    return []
 
 
 def status(r):
@@ -149,12 +171,6 @@ def hold_reading(item, modset, items_dir=None):
     reading = of({"home": destination}, modset, "")
     names = paths.get("names", ())
     if not names and not cause and (destination is None or destination == {"home": "unplaced"}):
-        text = str(title or "")
-        heading = re.match(r"[ \t]*([A-Za-z0-9]+)(?:[ \t]+\([^()\n]+\))?[ \t]*:", text)
-        if heading:
-            words = {word.upper() for word in re.findall(r"[A-Za-z0-9]+", text)}
-            matches = [mod for mod in modset if mod and mod.upper() in words]
-            if len(matches) == 1 and matches[0].upper() == heading[1].upper():
-                names = matches
+        names = heading_mod(title, modset)
     return {"mod": reading["mod"], "names": names,
             "unreadable": reading["unreadable"] or cause}
