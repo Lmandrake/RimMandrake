@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
@@ -59,6 +60,12 @@ def t_a_near_full_disk_refuses_a_new_clone():
     why = sc.pool_admit(root / "new") or ""
     check("215" in why and "210" in why and "disk_brake_free_gb" in why,
           f"a-near-full-disk-refuses-a-new-clone: 215 GB free, largest clone 10 GB -> {why!r}")
+    free_is(219.999)
+    check(bool(sc.pool_admit(root / "new")),
+          "a-near-full-disk-refuses-a-new-clone: 1 MB below the floor is refused")
+    free_is(220)
+    check(sc.pool_admit(root / "new") is None,
+          "a-near-full-disk-refuses-a-new-clone: exactly at the floor is admitted")
     free_is(221)
     check(sc.pool_admit(root / "new") is None, "a-near-full-disk-refuses-a-new-clone: 221 GB free less 10 is admitted")
 
@@ -110,6 +117,9 @@ def t_a_reading_under_the_floor_is_a_breach():
     r = sc.pool_reading(risk=False)
     check(r["breach"] == 1 and r["root_free_gb"] == 215 and r["floor_gb"] == 210 and r["margin_gb"] == -5,
           f"a-reading-under-the-floor-is-a-breach: {({k: r.get(k) for k in ('breach', 'root_free_gb', 'floor_gb', 'margin_gb')})}")
+    free_is(219.999)
+    r = sc.pool_reading(risk=False)
+    check(r["breach"] == 1, "a-reading-under-the-floor-is-a-breach: 1 MB below the floor counts as a breach")
     free_is(451)
     r = sc.pool_reading(risk=False)
     check(r["breach"] == 0 and r["margin_gb"] == 231, f"a-reading-under-the-floor-is-a-breach: none at 451 GB -> {r['breach']}")
@@ -202,9 +212,23 @@ def t_a_reused_clone_sheds_what_the_last_run_left():
 
 
 def t_pool_reuse_sheds_the_clone():
-    import inspect
-    src = inspect.getsource(sc.pool_reuse)
-    check("shed(dest)" in src, "pool-reuse-sheds-the-clone: pool_reuse calls shed on the clone it gives")
+    c = shed_fixture()
+    root = c.parent
+    warm = root / "warm-spare"
+    c.rename(warm)
+    dest = root / "next"
+    saved = warm / "Transient" / "modcheck"
+    saved.chmod(0o555)
+    try:
+        # Git's clean runs for real. The fixture supplies the idle clone and its fetched state.
+        with patch.object(sc, "pool_root", return_value=root), patch.object(sc, "pool_state_files", return_value=[]), \
+                patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "clone_unpushed", return_value=[]), \
+                patch.object(sc, "refresh"), patch.object(sc, "git"), patch.object(sc, "set_identity"):
+            reused = sc.pool_reuse(dest)
+            check(reused is None and warm.is_dir() and not dest.exists(),
+                  "pool-reuse-sheds-the-clone: a cleanup failure restores the warm clone and refuses reuse")
+    finally:
+        (saved if warm.is_dir() else dest / "Transient" / "modcheck").chmod(0o755)
 
 
 def main() -> int:

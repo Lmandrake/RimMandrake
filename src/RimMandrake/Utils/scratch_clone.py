@@ -496,14 +496,16 @@ def root_free_bytes(path: Path | None = None) -> int:
 
 
 def floor_reading(largest: int) -> dict:
-    """free, floor and margin (free - largest clone - floor) in GB; floor_error names why the floor could not be read."""
+    """Free, floor and margin in GB for display, plus the exact byte margin for decisions."""
     free = root_free_bytes()
     d = {"root_free_gb": round(free / 1e9, 2), "largest_clone_gb": round(largest / 1e9, 2)}
     try:
         floor = pool_floor_bytes()
     except FloorUnreadable as e:
-        return dict(d, floor_gb=None, margin_gb=None, floor_error=str(e))
-    return dict(d, floor_gb=round(floor / 1e9, 2), margin_gb=round((free - largest - floor) / 1e9, 2), floor_error=None)
+        return dict(d, floor_gb=None, margin_gb=None, margin_bytes=None, floor_error=str(e))
+    margin = free - largest - floor
+    return dict(d, floor_gb=round(floor / 1e9, 2), margin_gb=round(margin / 1e9, 2),
+                margin_bytes=margin, floor_error=None)
 
 
 TREECHECK_PREFIX = "rm-treecheck-"      # publish.py CHECKTREE_PREFIX: its full checkout for the door checks
@@ -514,18 +516,20 @@ def shed(c: Path) -> list[str]:
     Saves backup), every publish checkout in .git (a killed run's, and the clone's own kept tree of the layout before
     publish kept its trees per machine: design/specs/2026-11-25-treecheck-kept-tree/boundary.md), and every loose
     object a pack already holds. Only for a clone nobody works in whose work is pushed (pool_reuse's own test). -> what
-    it did, one line per step."""
+    it did, one line per step. Raises on a cleanup failure."""
     said = []
     for d in sorted((c / ".git").glob(TREECHECK_PREFIX + "*")):
         if d.is_dir() and not d.is_symlink():
-            shutil.rmtree(d, ignore_errors=True)
+            shutil.rmtree(d)
         else:
             d.unlink(missing_ok=True)
-        said.append(f"removed {d.name}" + (" (FAILED)" if d.exists() else ""))
+        said.append(f"removed {d.name}")
     for argv, what in ((["clean", "-q", "-ffdx"], "clean"), (["repack", "-d", "-l", "-q"], "repack"),
                        (["prune-packed", "-q"], "prune-packed")):
         r = subprocess.run(["git", *argv], cwd=c, capture_output=True, text=True, timeout=900)
-        said.append(f"{what} exit {r.returncode}" + (f": {r.stderr.strip()[:120]}" if r.returncode else ""))  # cut-ok: terminal display
+        if r.returncode:
+            raise RuntimeError(f"git {what} exit {r.returncode}: {r.stderr.strip()}")
+        said.append(f"{what} exit 0")
     return said
 
 
@@ -876,7 +880,7 @@ def pool_reading(risk: bool = True, cached_sizes: bool = False) -> dict:
          "sizes_oldest_s": round(max([now - r["size_epoch"] for r in rows], default=0.0), 1)}
     d.update(floor_reading(max((r["bytes"] for r in rows), default=0)))
     # under the floor, or a floor nobody can read: both refuse every new clone, so both are a breach
-    d["breach"] = int(len(rows) > cmax) + int(d["margin_gb"] is None or d["margin_gb"] < 0) + len(held)
+    d["breach"] = int(len(rows) > cmax) + int(d["margin_bytes"] is None or d["margin_bytes"] < 0) + len(held)
     if not risk:
         return d
     try:
@@ -1147,7 +1151,7 @@ def pool_admit(dest: Path, reading: dict | None = None) -> str | None:
         return f"pool full: {r['count']} clones, cap {cmax} (no idle clone to reuse); finish or push one, then retry"
     if r.get("floor_error"):
         return r["floor_error"]
-    if r["margin_gb"] < 0:
+    if r.get("margin_bytes", r["margin_gb"]) < 0:
         return (f"disk floor: {r['root_free_gb']} GB free on /, less the largest clone ({r['largest_clone_gb']} GB), is under "
                 f"the {r['floor_gb']:.0f} GB floor (ops.`{FLOOR_KEY}` in slot_rules.json, the DISK_LOW line); free disk or "
                 f"remove a finished clone, then retry")
