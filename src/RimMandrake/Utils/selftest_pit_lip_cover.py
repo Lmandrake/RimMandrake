@@ -67,6 +67,58 @@ def pure():
     shut = P.parse_report(GOOD.replace("112.55 114.05 1", "112.55 114.05 0"))
     check(P.v_window(shut, "Human2", clamp_on=True)[0] == "PASS", "A3 clamp on: shut passes")
     check(P.v_window(shut, "Human2", clamp_on=False)[0] == "FAIL", "can-fail A3: clamp off with the window shut")
+    # FAIL before UNMEASURED in A2: a piece outside its sunk pawn's rect is FAIL even if the muffalo doesn't overhang west_col
+    bad_rect = P.parse_report(GOOD.replace("piece Muffalo1 N 132 134", "piece Muffalo1 N 132 135.5"))
+    check(P.v_cover_with_pit(bad_rect, "Muffalo1", 120, 114)[0] == "FAIL",
+          "can-fail A2: piece outside own rect stays FAIL even when muffalo does not overhang west_col")
+
+
+def refused_clamp_toggle():
+    """A refused pitSinkClampEnabled=False in A3 must read UNMEASURED (exit 2), never a false MOD FAIL (exit 1)."""
+    import tempfile
+    import types
+
+    shut_rep = GOOD.replace("112.55 114.05 1", "112.55 114.05 0")
+
+    class FakeBridge:
+        def call(self, tool, **kw):
+            if tool == "rimworld/get_ui_state":
+                return {"programState": "Playing"}
+            if tool == "jawa/mod_settings_field":
+                if kw.get("action") == "get":
+                    return {"success": True, "value": "True"}
+                if kw.get("field") == "pitSinkClampEnabled" and kw.get("value") == "False":
+                    return {"success": False, "error": "refused"}
+                return {"success": True}
+            if tool == "jawa/static_call":
+                if kw.get("method") == "ProofResetRect":
+                    return {"success": True, "result": "RESET cells=0 levels=0 rolled=0 left=0"}
+                if kw.get("method") == "LastFrameCovers":
+                    return {"success": True, "result": shut_rep}
+            if tool == "jawa/flowworks_excavation_drive":
+                return {"success": True, "depth": 4}
+            if tool == "jawa/spawn_pawn":
+                pid = {"Muffalo": "Muffalo1" if kw.get("x") == 120 else "Muffalo3", "Colonist": "Human2"}[kw["kindDef"]]
+                return {"success": True, "pawns": [{"id": pid}]}
+            return {"success": True}
+
+    fake = types.ModuleType("validation_core")
+    fake.Bridge = FakeBridge
+    fake.prepare_site = lambda *a, **k: True
+    real = sys.modules.get("validation_core")
+    sys.modules["validation_core"] = fake
+    real_sleep = P.time.sleep
+    P.time.sleep = lambda _s: None
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            rc = P.run(["--clause", "A3", "--origin", "120,180", "--no-shots", "--out-dir", d])
+    finally:
+        P.time.sleep = real_sleep
+        if real is not None:
+            sys.modules["validation_core"] = real
+        else:
+            sys.modules.pop("validation_core", None)
+    check(rc == 2, "A3 refused pitSinkClampEnabled=False exits 2 (UNMEASURED), not 1 (FAIL): got %s" % rc)
 
 
 def harness_crash():
@@ -101,6 +153,7 @@ def harness_crash():
 def main(argv):
     pure()
     harness_crash()
+    refused_clamp_toggle()
     if "--no-dotnet" in argv:
         return 0
     r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_flowworks_stock.py"), "--only", "PitLip*,PitSide*"])

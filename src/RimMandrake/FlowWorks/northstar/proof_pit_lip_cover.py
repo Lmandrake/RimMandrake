@@ -105,12 +105,13 @@ def v_cover_with_pit(rep, muff_id, west_col, lip_z):
         if s is None or p["l"] < s["l"] - EPS or p["r"] > s["r"] + EPS or p["a"] < s["bot"] - EPS or p["b"] > s["top"] + EPS:
             out.append(p)
     s = rep["sunk"][muff_id]
+    if out:
+        return "FAIL", {"outsideOwnRect": out[:6], "westSidePieces": [], "sunk": s}
     if s["l"] >= west_col + 1 - EPS:
         return "UNMEASURED", {"why": "the muffalo sprite does not overhang the west rim", "sunk": s}
     side = [p for p in drawn(rep) if p["id"] == muff_id and p["kind"] == "S" and p["l"] < west_col + 1 - EPS
             and p["b"] > lip_z + EPS]
-    ok = not out and bool(side)
-    return ("PASS" if ok else "FAIL"), {"outsideOwnRect": out[:6], "westSidePieces": side[:4], "sunk": s}
+    return ("PASS" if bool(side) else "FAIL"), {"outsideOwnRect": [], "westSidePieces": side[:4], "sunk": s}
 
 
 def v_window(rep, col_id, clamp_on, cut_width=1.0):
@@ -163,7 +164,7 @@ def main(argv=None):
         return (B.call("jawa/mod_settings_field", typeName=S_FW, action="get", field=f) or {}).get("value")
 
     def sset(f, v):
-        return B.call("jawa/mod_settings_field", typeName=S_FW, action="set", field=f, value=str(v))
+        return B.call("jawa/mod_settings_field", typeName=S_FW, action="set", field=f, value=str(v)) or {}
 
     def frame_and_read(tag, rect):
         x, z, w, h = rect
@@ -190,19 +191,34 @@ def main(argv=None):
         B.call("jawa/kill_hostiles")
         for f, v in list(SETTINGS.items()) + [("pitSinkClampEnabled", True)]:
             saved[f] = sget(f)
-            sset(f, v)
+            sr = sset(f, v)
+            if sr.get("success") is not True:
+                res["rows"]["settings"] = {"status": "UNMEASURED", "why": "failed to set %s=%s" % (f, v), "reply": sr}
+                save()
+                print("UNMEASURED: failed to set %s=%s" % (f, v))
+                return 2
         res["settingsBefore"] = saved
         rr = sc(NSP, "ProofResetRect", "%d;%d;%d;%d" % site)
+        reset_ok = bool(rr and rr.startswith("RESET") and " left=0" in (" " + rr))
         rows = []
-        if not V.prepare_site(B, site, rows, "PLC_site"):
-            res["rows"]["site"] = {"status": "UNMEASURED", "why": "site not ready", "reset": rr, "site": rows[:2]}
+        if not reset_ok or not V.prepare_site(B, site, rows, "PLC_site"):
+            res["rows"]["site"] = {"status": "UNMEASURED", "why": "site not ready or old digs not reset", "reset": rr, "site": rows[:2]}
             save()
             print("UNMEASURED: site not ready")
             return 2
+        dig_bad = []
         for i in range(PIT[2]):
             for j in range(PIT[3]):
-                B.call("jawa/flowworks_excavation_drive", x=ox + PIT[0] + i - 1, z=oz + PIT[1] + j - 1,
-                       deepenLevels=DEPTH, setBodyWaterM=0.0)
+                cx, cz = ox + PIT[0] + i - 1, oz + PIT[1] + j - 1
+                dr = B.call("jawa/flowworks_excavation_drive", x=cx, z=cz,
+                            deepenLevels=DEPTH, setBodyWaterM=0.0) or {}
+                if dr.get("success") is not True or ("depth" in dr and dr.get("depth") != DEPTH):
+                    dig_bad.append(((cx, cz), dr))
+        if dig_bad:
+            res["rows"]["dig"] = {"status": "UNMEASURED", "why": "pit dig failed or missed depth %d" % DEPTH, "misses": dig_bad[:4]}
+            save()
+            print("UNMEASURED: pit dig failed")
+            return 2
         ids = {}
         for name, kind, faction, (dx, dz) in (("muffIn", "Muffalo", "none", MUFF_IN), ("colonist", "Colonist", "player", COLONIST),
                                               ("muffOut", "Muffalo", "none", MUFF_OUT)):
@@ -228,9 +244,12 @@ def main(argv=None):
             verdicts["A2"] = v_cover_with_pit(rep_on, ids["muffIn"], west_col, lip_z)
         if "A3" in want:
             on = v_window(rep_on, ids["colonist"], True)
-            sset("pitSinkClampEnabled", False)
-            rep_off = frame_and_read("clamp_off", rect)
-            off = v_window(rep_off, ids["colonist"], False) if rep_off else ("UNMEASURED", {"why": "no report"})
+            sr_off = sset("pitSinkClampEnabled", False)
+            if sr_off.get("success") is not True:
+                off = ("UNMEASURED", {"why": "pitSinkClampEnabled=False refused", "reply": sr_off})
+            else:
+                rep_off = frame_and_read("clamp_off", rect)
+                off = v_window(rep_off, ids["colonist"], False) if rep_off else ("UNMEASURED", {"why": "no report"})
             sts = (on[0], off[0])
             st = "PASS" if sts == ("PASS", "PASS") else ("FAIL" if "FAIL" in sts else "UNMEASURED")
             verdicts["A3"] = (st, {"clampOn": on[1], "clampOff": off[1]})
