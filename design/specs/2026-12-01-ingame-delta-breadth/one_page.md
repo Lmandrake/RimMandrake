@@ -97,7 +97,40 @@ save identity. The evidence supports MEASURED 0 additional safe carries on this 
 
 ## 3. Ways to narrow the plan
 
-Price each way to get a finer relation and account for missed regressions.
+**Use the member declarations the relation already supports, for a small number of costly scenes with
+a source path the next builder can verify.** Keep whole-file declarations where the check reads the source,
+uses shared runtime code or has a dependency the builder cannot rule out. Pyrelands already supplies named
+members and `::~` in its [declaration file](../../concepts/Pyrelands/version/exercises.json).
+The existing [relation boundary](../2026-11-21-rerun-only-related/boundary.md) defines the syntax and fallback.
+The costs below are ESTIMATE worker time, based on the work listed in each row. Game time per scene is
+UNMEASURED. Shared proof rows run in batches, so fewer scheduled rows need not save a game load.
+
+| Option | What it needs | Build cost (ESTIMATE) | Cost per version (ESTIMATE) | What protects against a wrong carry |
+| --- | --- | --- | --- | --- |
+| Compute members from diff hunks | No game, C# build or bridge change for the diff itself. Existing whole-file declarations still need a member input or a proven scene-to-member map. | 8–16 h to resolve syntax, old and new bindings, and test the fallback. A general scene reach map is separate work. | 5–15 min to inspect unresolved hunks for a small increment. Those files keep their existing checks due. | Treat additions, removals, engine hooks, file-scope changes, unmatched members, and DLL/source disagreement as whole-file until resolved. Test both old and new sides. A clean hunk map answers what changed and still needs evidence of what the check uses. |
+| Record reach in a live scene and reuse it | Game, an instrumented C# build, a generic bridge trace/read function, and a way to bind the resulting record to the scene and built inputs. No hand-written member lists for traced scenes. | 16–32 h to instrument, bind and validate, plus the existing acceptance run for each traced fixture or batch. | Record during an already owed visit. Refresh each affected fixture when its inputs or reached members change. The added trace time is UNMEASURED. | A trace proves that a path ran. A single input misses alternate branches. Carry only with bounded, reviewed inputs and complete coverage of the required paths. Keep blind spots due and plant a fault behind a path the trace missed to test that fallback. |
+| Write member declarations in the existing sidecar or table | A hand edit of declarations and their evidence. No game, new bridge function or C# build for a closed source path. Existing acceptance supplies evidence where a live dependency needs checking. | About 1–2 h for a small pilot, budgeting 10–20 min per scene for 5 scenes plus a read. The relation already reads this format. | 15–30 min for a small increment to check the edited scenes and affected member paths. Keep broad scope where a path remains open. | Follow the row's producer and setup into both builds, including callbacks, XML, reflection, shared state and built source. Test with a plant in a reached member and another in an unrelated member. A missing plant hit alone cannot prove a safe carry. Preserve whole-file scope for every unresolved dependency. |
+
+Next builder's declaration edits, when that mod advances:
+
+- Start with costly, separate scenes whose bridge verb, fixture and C# call chain can be read as a unit.
+  Add scoped declarations in `version/exercises.json`. Where a whole-path line in `test_table.json` also
+  covers the file, replace that line in the same version or the whole path still wins.
+- Add a shipped C# scope to a row that has none once its producer and setup are known. Use explicit `none`
+  only for a closed path that exercises no shipped C#. A scene with a saved input also needs the save's
+  identity and the build that produced it.
+- Keep the broad shared builder, the probe dispatcher, settings and whole-mod log scopes wherever the scene
+  can reach them. A stable bridge command can earn a smaller scope when its dispatch and shared setup are
+  both proved. A callback or an unknown dependency keeps the row due.
+
+Slack under this recommendation is **ESTIMATE 225 of 226** for the historical comparison. The MEASURED
+212 touched and 13 first readings remain due with this record. The member witnesses show shared code reach,
+and the remaining rows lack complete exclusion evidence. The recommendation buys narrower scope for future
+small edits where a builder can prove independence. The measured reduction in this work is zero.
+
+A change only in `rerun_relation.py` and its selftest can map changed members, but it cannot supply the
+missing scene dependencies. Matching row names to methods or inferring absence from the plants would
+permit a false carry. This job therefore lands the measurement and leaves the relation in service.
 
 ## 4. FlowWorks 0.2.0
 
