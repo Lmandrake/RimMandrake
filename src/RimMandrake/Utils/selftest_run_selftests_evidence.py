@@ -129,6 +129,15 @@ def main():
         ok, why = store.unchanged("src/x_predates.py")
         eq((ok, "predates" in why), (False, True), f"run 2c: a record without outside probes cannot vouch -> re-run ({why})")
 
+        # symlinked allowed outside roots (e.g. macOS Homebrew sys.prefix -> Cellar, /tmp -> /private/tmp, or a symlinked venv)
+        sym_real = root / ".sym_real"
+        sym_link = root / ".sym_link"
+        sym_real.mkdir()
+        sym_link.symlink_to(sym_real)
+        allowed = suite_evidence._allowed_outside({str(sym_link)})
+        eq(os.path.join(os.path.realpath(sym_real), "") in allowed, True,
+           "run 2d: _allowed_outside allows the realpath of a symlinked interpreter/temp root")
+
         (root / "src/data.txt").write_text("v2\n")
         (root / "src/listed/b").write_text("b")
         (root / "src/FAIL_NOW").write_text("x")
