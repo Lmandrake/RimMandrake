@@ -4,8 +4,10 @@
 launches nothing on it (decide, the steward layer and the pilot holders never see it), the Designer chain sweep, the
 harvest chain and a pending run-now skip it, the Designer stall reader and the idle reading leave it out, and status
 prints HELD BY OWNER with his words, date and the lift command. Unheld mods are untouched. Pure: temp files, fakes."""
+import atexit
 import json
 import os
+import shutil
 import stat
 import sys
 import tempfile
@@ -16,10 +18,25 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
 FAILS = []
+_TEMP_DIRS = []
 SIX = ("Contagion", "Cauldron", "FeverWood", "GelatinousSlime", "LeaningScrub", "Stillsand")
 # the 2026-11-16 ruling names only Pyrelands as never held; any other mod he may hold later (Graffiti, 2026-11-18)
 UNTOUCHED = ("Pyrelands", "PyrelandsMechanics")
 WORDS = "And stop the new biome mods work. Only Pyrelands as a biome mod right now."
+
+
+def _mkdtemp(prefix):
+    d = tempfile.mkdtemp(prefix=prefix)
+    _TEMP_DIRS.append(d)
+    return d
+
+
+def _cleanup_temps():
+    while _TEMP_DIRS:
+        shutil.rmtree(_TEMP_DIRS.pop(), ignore_errors=True)
+
+
+atexit.register(_cleanup_temps)
 
 
 def check(ok, msg):
@@ -29,7 +46,7 @@ def check(ok, msg):
 
 
 def temp_holds(mods):
-    p = os.path.join(tempfile.mkdtemp(prefix="owner_hold_"), "mod_owner_hold.json")
+    p = os.path.join(_mkdtemp("owner_hold_"), "mod_owner_hold.json")
     with open(p, "w") as f:
         json.dump({"holds": [{"mod": m, "date": "2026-11-16", "said": WORDS} for m in mods]}, f)
     os.environ["RM_OWNER_HOLD_FILE"] = p
@@ -93,8 +110,9 @@ def test_allow_design():
     os.environ.pop("RM_OWNER_HOLD_FILE", None)
     os.environ.pop("RM_CONTROL_DB", None)
     hs = OH.load()
-    check(all(OH.design_allowed(h) and "dispatch it on every remaining biome" in OH.design_allowed(h)["said"]
-              and OH.design_allowed(h)["date"] == "2026-11-16" for m, h in hs.items() if m in SIX),
+    check(set(SIX) <= set(hs)
+          and all(OH.design_allowed(hs[m]) and "dispatch it on every remaining biome" in OH.design_allowed(hs[m])["said"]
+                  and OH.design_allowed(hs[m])["date"] == "2026-11-16" for m in SIX),
           "the six shipped holds carry his words allowing the design-only pass (2026-11-16)")
     p = temp_holds(["ModOne", "ModTwo"])
     row = OH.allow_design("ModOne", "design it", date="2026-11-16")
@@ -247,7 +265,7 @@ def test_designer_chain():
 
 def test_stall_reader():
     import ops_watch as OW
-    root = tempfile.mkdtemp(prefix="owner_hold_concepts_")
+    root = _mkdtemp("owner_hold_concepts_")
     for m in ("ModOne", "ModTwo"):
         os.makedirs(os.path.join(root, m))
         with open(os.path.join(root, m, "stage.json"), "w") as f:
@@ -274,7 +292,7 @@ def test_dispatch_tick():
     import maturation_dispatch as MD
     import maturation_autonomy as AUT
     temp_holds(list(SIX))
-    sd = tempfile.mkdtemp(prefix="owner_hold_dispatch_")
+    sd = _mkdtemp("owner_hold_dispatch_")
     os.environ["RM_MATURATION_DISPATCH_DIR"] = sd
     seen = {}
     saved = (MD.decide, AUT.widen, AUT.resolve, MD.pilot_holders)
