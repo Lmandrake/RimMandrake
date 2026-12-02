@@ -19,6 +19,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
+os.environ.setdefault("ANTHROPIC_DEFAULT_FABLE_MODEL", "claude-fable-selftest")
 import install_wt_seat_profiles as W  # noqa: E402
 
 FAILS = []
@@ -125,14 +127,17 @@ def test_tab_closes_only_when_fleet_stopped():
     """Run the real tile tail under bash with a stub launcher: 143 (fleet SIGTERM) closes the tab, any other status
     leaves a login shell (stubbed to print MARK so we can see it was reached)."""
     import subprocess, tempfile
-    d = tempfile.mkdtemp()
-    sh = os.path.join(d, "fakeshell"); open(sh, "w").write("#!/bin/sh\necho SHELL-REACHED\nexit 0\n"); os.chmod(sh, 0o755)
-    for status, closes in ((143, True), (0, False), (1, False), (137, False), (130, False)):
-        r = subprocess.run(["bash", "-c", f"(exit {status}){W.SHELL_TAIL}"], env=dict(os.environ, SHELL=sh),
-                           capture_output=True, text=True, timeout=20)
-        check(("SHELL-REACHED" not in r.stdout) == closes, f"status {status}: tab {'closes' if closes else 'keeps a shell'}")
-        if closes:
-            check(r.returncode == 0, "fleet-stop close exits 0 so WT closeOnExit=graceful really closes the tab")
+    with tempfile.TemporaryDirectory() as d:
+        sh = os.path.join(d, "fakeshell")
+        with open(sh, "w") as fh:
+            fh.write("#!/bin/sh\necho SHELL-REACHED\nexit 0\n")
+        os.chmod(sh, 0o755)
+        for status, closes in ((143, True), (0, False), (1, False), (137, False), (130, False)):
+            r = subprocess.run(["bash", "-c", f"(exit {status}){W.SHELL_TAIL}"], env=dict(os.environ, SHELL=sh),
+                               capture_output=True, text=True, timeout=20)
+            check(("SHELL-REACHED" not in r.stdout) == closes, f"status {status}: tab {'closes' if closes else 'keeps a shell'}")
+            if closes:
+                check(r.returncode == 0, "fleet-stop close exits 0 so WT closeOnExit=graceful really closes the tab")
 
 
 def test_retired_foundry_tile_is_removed():
