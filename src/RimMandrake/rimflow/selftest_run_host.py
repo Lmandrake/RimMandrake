@@ -353,19 +353,21 @@ def t_host_ends_reach_the_conductor_log():
         log = os.path.join(d, "log.md")
         with open(log, "w") as f:
             f.write("\n2026 - DETACHED RUN ENDED: rm-seen on IT_SEEN (BENCH seat): already here\n")
+            f.write("\n2026 - DETACHED RUN ENDED: rm-old-2 on IT_OLD (BENCH seat): a different run\n")
         host = Fake([(r"all_records", json.dumps(ends))])
         rc, text = R.relay_ends("stevedesktop", now=now, runner=host, log_path=log)
         lines = [ln for ln in open(log).read().splitlines() if "DETACHED RUN ENDED" in ln]
         assert rc == 0, (rc, text)
-        assert sum("rm-old" in ln for ln in lines) == 1 and sum("rm-new" in ln for ln in lines) == 1, lines
+        assert sum("DETACHED RUN ENDED: rm-old on " in ln for ln in lines) == 1, lines
+        assert sum("rm-new" in ln for ln in lines) == 1, lines
         assert sum("rm-seen" in ln for ln in lines) == 1, "a unit with a line gets no second one: %r" % lines
-        old = [ln for ln in lines if "rm-old" in ln][0]
+        old = [ln for ln in lines if "DETACHED RUN ENDED: rm-old on " in ln][0]
         for want in ("IT_OLD", "SteveDesktop", "success", "1,234", "did the old thing", "rimflow show IT_OLD"):
             assert want in old, (want, old)
         assert "the host's own words" in [ln for ln in lines if "rm-new" in ln][0]
         assert ".local/bin" in host.calls[0][-1] and R.HOSTS["stevedesktop"] in host.calls[0]
         rc, _ = R.relay_ends("SteveDesktop", now=now, runner=host, log_path=log)
-        assert rc == 0 and len([ln for ln in open(log).read().splitlines() if "DETACHED RUN ENDED" in ln]) == 3, \
+        assert rc == 0 and len([ln for ln in open(log).read().splitlines() if "DETACHED RUN ENDED" in ln]) == 4, \
             "a second beat writes nothing new"
         before = open(log).read()
         rc, text = R.relay_ends("SteveDesktop", now=now, runner=Fake([]), log_path=log)

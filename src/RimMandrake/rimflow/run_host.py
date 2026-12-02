@@ -23,7 +23,6 @@ LOCAL_NAMES = ("archmagi", "local", "")
 # lower-case name -> ssh target. The bare alias `stevedesktop` lands in Windows PowerShell; WSL is this door.
 HOSTS = {"stevedesktop": "mandrake@stevedesktop-wsl"}
 STOP_HOSTS = {**HOSTS, "archmagi": "archmagi-wsl"}
-STOP_HOSTS = {**HOSTS, "archmagi": "archmagi-wsl"}
 NAMES = {"stevedesktop": "SteveDesktop", "archmagi": "Archmagi"}               # the machine's name, as a line names it
 PUSH_ALIAS = "github-rimmandrake-write"            # the host's ssh alias of the write key (its push route)
 LOGIN = "export PATH=$HOME/.local/bin:$PATH; "     # claude and claude-account are on PATH only in a login shell
@@ -420,11 +419,15 @@ def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None)
         return 2, "relay ends: unknown host %r" % host
     host = NAMES.get(_norm(host), host)     # its name in every line, whatever case the caller used
     path = log_path or D.conductor_log_path()
+    seen = set()
     try:
         with open(path, encoding="utf-8", errors="replace") as f:
-            seen = [ln for ln in f.read().splitlines() if RELAY_HEAD in ln]
+            for line in f:
+                fields = line.partition(RELAY_HEAD + ": ")[2].split(maxsplit=1)
+                if fields:
+                    seen.add(fields[0].removesuffix(":"))
     except FileNotFoundError:
-        seen = []
+        pass
     except OSError as e:
         return 5, "relay ends: COULD NOT LOOK at the Conductor log %s: %s" % (path, e)
     ends = host_ends(host, now - RELAY_WINDOW_S, runner)
@@ -433,10 +436,10 @@ def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None)
     wrote, woke = [], []
     for x in sorted(ends, key=lambda y: y.get("ended") or 0):
         u = x.get("unit")
-        if not u or any(u in ln for ln in seen):
+        if not u or u in seen:
             continue
         D.conductor_line(end_line(host, x), now, path, head=RELAY_HEAD)
-        seen.append(u)
+        seen.add(u)
         wrote.append(u)
         if wakes_here(x) and now - (x.get("ended") or 0) <= WAKE_WINDOW_S:
             woke.append(x)
