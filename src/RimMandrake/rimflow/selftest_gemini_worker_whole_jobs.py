@@ -382,6 +382,32 @@ def t_work_router_can_route_whole_gemini_job_to_work_desktop():
         assert host3 is None and "pipeline" in why3.lower(), (host3, why3)
 
 
+def t_idle_worker_advertises_whole_job_room():
+    import machine_line
+    from account_plan import NOTICE_FRESH_S
+
+    _, coord, state = _make_git_fixture("idle_room")
+    sync, publish = _sync_and_publish()
+    clock = NOW
+    args = dict(state_dir=str(state), now_fn=lambda: clock, signin_check=lambda: (True, "signed in"),
+                syncer=lambda: sync(coord), events_reader=lambda: [], slot_publisher=publish)
+    actual_pass = GW.run_slots_pass
+    with patch.object(machine_line, "read_local", return_value={"load1": 2, "load5": 1, "cores": 16}), \
+            patch.object(GW, "run_slots_pass", side_effect=lambda **kw: actual_pass(**kw, **args)):
+        assert GW.main(["once", "--repo", str(coord)]) == 0
+        room = GL.desktop_room(coord, now=clock)
+        assert room == {"load": 2, "cores": 16, "why": None}, room
+        head = _git(coord, "rev-parse", "origin/main").strip()
+        assert _git(coord, "show", "--format=", "--name-only", head).strip() == GW.ROOM_REL
+        clock += NOTICE_FRESH_S / 4
+        assert GW.main(["once", "--repo", str(coord)]) == 0
+        assert _git(coord, "rev-parse", "origin/main").strip() == head
+        clock += NOTICE_FRESH_S / 2
+        assert GW.main(["once", "--repo", str(coord)]) == 0
+        assert _git(coord, "rev-parse", "origin/main").strip() != head
+        assert json.loads((coord / GW.ROOM_REL).read_text())["at"] == clock
+
+
 def t_one_slot_uses_the_whole_job_worker():
     with patch.object(GW, "run_slots_pass", return_value={"action": "idle"}) as slots, \
             patch.object(GW, "run_one_pass", return_value={"action": "idle"}) as old, \
@@ -459,6 +485,7 @@ def main():
         t_unmarked_checked_ticket_is_taken_when_idle_and_held_mod_is_refused,
         t_whole_job_asking_for_live_game_is_refused_with_reason,
         t_work_router_can_route_whole_gemini_job_to_work_desktop,
+        t_idle_worker_advertises_whole_job_room,
         t_one_slot_uses_the_whole_job_worker,
         t_only_committed_job_folders_are_admitted,
         t_an_unpublished_whole_job_retries_without_a_new_session,

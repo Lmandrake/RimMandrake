@@ -1454,6 +1454,23 @@ def write_whole_job_room(repo, now, ready=True, load=None, cores=None, why=None)
     return ROOM_REL
 
 
+def advertise_idle_room(repo, now, publish, printer):
+    from account_plan import NOTICE_FRESH_S
+
+    try:
+        room = json.loads(Path(repo, ROOM_REL).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        room = None
+    if isinstance(room, dict) and room.get("protocol") == 1 and room.get("ready") is True:
+        at = room.get("at")
+        if type(at) in (int, float) and 0 <= now - at < NOTICE_FRESH_S / 2:
+            return
+    rel = write_whole_job_room(repo, now)
+    ok, output, _ = publish("gemini-worker: advertise whole-job room", [rel])
+    if not ok:
+        printer("gemini-worker: whole-job room publish failed: " + publish_tail(output))
+
+
 def write_whole_job_receipt(repo, job_name, state, started_at=None, ended_at=None, why=None):
     """Write `infrastructure/agents/gemini_worker/jobs/<name>/receipt.json` for `gemini_lane.desktop_read`."""
     rel = "%s/%s/receipt.json" % (JOBS_REL, job_name)
@@ -2898,7 +2915,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                    events_reader=None, publisher=None, slot_publisher=None, session_runner=None,
                    fresh_reader=None, review_status_runner=None, effect_runner=None, reverter=None,
                    changed_files_reader=None, preland_hands_off_reader=None, resetter=None,
-                   modset_reader=None, printer=_flush_print, agy_bin=None, model_name=None, door_cmd=None):
+                   modset_reader=None, printer=_flush_print, agy_bin=None, model_name=None, door_cmd=None,
+                   report_room=False):
     """Run up to `slots` marked tickets, whole jobs, or unmarked checked tickets concurrently."""
     slot_count = resolve_slots(slots=slots)
     machine = machine or socket.gethostname()
@@ -3044,6 +3062,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
     if not sel["eligible"] and not wj_sel["eligible"] and not unmarked_sel["eligible"]:
         _write_where(state_dir, {"state": "idle", "time": fmt_pacific(now), "ticket_in_hand": None})
+        if report_room:
+            advertise_idle_room(repo, now_fn(), coord_pub, printer)
         return {"action": "idle"}
 
     # 4. Run up to `slot_count` slot worker threads side by side
@@ -3764,11 +3784,11 @@ def main(argv=None):
         print(render_status(time.time(), None, claims, slots=slot_map), end="")
         return 0
     if a.cmd == "once":
-        out = run_slots_pass(repo=repo, slots=slot_count)
+        out = run_slots_pass(repo=repo, slots=slot_count, report_room=True)
         if out["action"] != "signed_out":
             print("PASS RESULT:", json.dumps(out, default=str), flush=True)
         return 0
-    return run_loop(repo=repo, poll_minutes=poll_minutes, slots=slot_count)
+    return run_loop(repo=repo, poll_minutes=poll_minutes, slots=slot_count, report_room=True)
 
 
 if __name__ == "__main__":
