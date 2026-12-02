@@ -202,7 +202,7 @@ def our_cast(paths):
     nothing is REPORTED, because that is what a shape change looks like.
     """
     import xml.etree.ElementTree as ET
-    xp_re = re.compile(r'/Defs/BiomeDef\[defName="([^"]+)"\]/wildAnimals')
+    xp_re = re.compile(r'/?Defs/BiomeDef\[defName="([^"]+)"\]/wildAnimals')
     out = collections.defaultdict(set)
     for p in paths:
         if not os.path.isfile(p):
@@ -223,29 +223,42 @@ def our_cast(paths):
                 if isinstance(kid.tag, str):
                     out[dn].add(kid.tag)
                     found += 1
-        for op in root.iter("Operation"):                      # a Patch file
+        for op in root.iter():                                 # a Patch file (top-level Operation, nested match, or li)
             xp = op.findtext("xpath") or ""
             m = xp_re.fullmatch(xp.strip())
-            if not m:
+            val = op.find("value") if m else None
+            if val is None:
                 continue
-            for val in op.iter("value"):
-                # ⚠️ TWO SHAPES, and missing the second one silently halved this union
-                # the first time. A Replace carries <value><wildAnimals>…</wildAnimals>;
-                # a donor-gated Add carries the animal nodes DIRECTLY in <value>,
-                # because its xpath already points AT wildAnimals. Reading only the
-                # first shape found 9 of 361 entries and reported success.
-                wrapped = val.find("wildAnimals")
-                holder = wrapped if wrapped is not None else val
-                nodes += 1
-                for kid in holder:
-                    if isinstance(kid.tag, str):
-                        out[m.group(1)].add(kid.tag)
-                        found += 1
+            # ⚠️ TWO SHAPES, and missing the second one silently halved this union
+            # the first time. A Replace carries <value><wildAnimals>…</wildAnimals>;
+            # a donor-gated Add carries the animal nodes DIRECTLY in <value>,
+            # because its xpath already points AT wildAnimals. Reading only the
+            # first shape found 9 of 361 entries and reported success.
+            wrapped = val.find("wildAnimals")
+            holder = wrapped if wrapped is not None else val
+            nodes += 1
+            for kid in holder:
+                if isinstance(kid.tag, str):
+                    out[m.group(1)].add(kid.tag)
+                    found += 1
         print("   our cast: %4d entry(ies) from %s" % (found, os.path.basename(p)))
-        if not nodes and "wildAnimals" in open(p, encoding="utf-8").read():
+        has_wa = (any(el.tag == "wildAnimals" for el in root.iter())
+                  or any("wildAnimals" in (el.text or "") for el in root.iter("xpath")))
+        if not nodes and has_wa:
             print("      ⚠️ this file names wildAnimals but nothing parsed out of it - "
                   "its SHAPE changed and this union is short.")
     return out
+
+
+def default_casts(repo):
+    """Every XML file this repo casts biome wildAnimals from (BiomeDefs and UtinniPatches patches)."""
+    return (
+        [os.path.join(repo, "src", "RimUtinni", "UtinniPatches", "Patches", "BiomeCast_Ashkarr.xml")]
+        + sorted(glob.glob(os.path.join(repo, "src", "RimUtinni", "UtinniPatches", "Patches", "WildAnimals_*.xml")))
+        + sorted(glob.glob(os.path.join(repo, "src", "RimUtinni", "UtinniPatches", "Defs", "BiomeDefs", "*.xml")))
+        + sorted(glob.glob(os.path.join(repo, "src", "RimMandrake", "*", "Defs", "BiomeDefs", "*.xml")))
+        + sorted(glob.glob(os.path.join(repo, "src", "RimMandrake", "*", "Defs", "Biomes", "*.xml")))
+    )
 
 
 PAIR_RE = re.compile(
@@ -343,11 +356,7 @@ def main(argv=None):
     # .../src/RimMandrake/Utils/<this file> -> four levels up is the repo root.
     repo = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                          "..", "..", ".."))
-    casts = a.cast if a.cast is not None else [
-        os.path.join(repo, "src", "RimUtinni", "UtinniPatches", "Patches",
-                     "BiomeCast_Ashkarr.xml"),
-    ] + sorted(glob.glob(os.path.join(
-        repo, "src", "RimUtinni", "UtinniPatches", "Defs", "BiomeDefs", "*.xml")))
+    casts = a.cast if a.cast is not None else default_casts(repo)
 
     cap = a.capture or newest_capture()
     if not cap:
