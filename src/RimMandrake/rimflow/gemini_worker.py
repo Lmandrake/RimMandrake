@@ -524,14 +524,34 @@ def parse_door_hear_output(stdout):
     return {"messages": messages, "last": last_n}
 
 
-def door_hear_and_update(state_dir, door_cmd=None):
+def door_hear_and_update(state_dir, door_cmd=None, *, pending_path=None):
     """Run `DOOR hear <cursor>`, persist updated cursor atomically, and return new Conductor messages."""
     prev = read_door_cursor(state_dir)
     stdout = _run_door(["hear", str(prev)], door_cmd=door_cmd)
     parsed = parse_door_hear_output(stdout)
     new_last = max(prev, parsed["last"])
+    if pending_path is not None and parsed["messages"]:
+        pending = {msg["number"]: msg for msg in _pending_door_messages(pending_path)}
+        pending.update((msg["number"], msg) for msg in parsed["messages"])
+        _atomic_write_text(pending_path, json.dumps(list(pending.values())))
     write_door_cursor(state_dir, new_last)
     return {"messages": parsed["messages"], "last": new_last, "previous": prev}
+
+
+def _pending_door_messages(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+
+
+def read_pass_door_messages(state_dir, door_cmd):
+    pending_path = Path(state_dir, "door", "pending_messages.json")
+    try:
+        door_hear_and_update(state_dir, door_cmd=door_cmd, pending_path=pending_path)
+    except DoorError:
+        pass
+    return _pending_door_messages(pending_path), pending_path
 
 
 def format_conductor_messages(messages):
@@ -2099,7 +2119,9 @@ def run_fresh_read(repo, changed_files, boundary_pages, test_files, model, state
         return {"verdict": "SKIPPED", "reads": 0, "records": [], "code_files": [], "why": None, "errors": []}
     prompt = build_fresh_read_prompt(code_files, boundary_pages, test_files)
     before = {path: review_input_bytes(repo, path) for path in code_files}
-    session_dir = os.path.join(state_dir, "fresh_reads", str(int(time.time())))
+    reads_dir = Path(state_dir, "fresh_reads")
+    reads_dir.mkdir(parents=True, exist_ok=True)
+    session_dir = tempfile.mkdtemp(prefix="%d-" % time.time(), dir=reads_dir)
     runner = agy_runner or (lambda p, m, c, s: invoke_agy_session(p, m, c, s, agy_bin=agy_bin, timeout=time_budget.JUDGE_S))
     res = runner(prompt, model, repo, session_dir)
     answer = res.get("answer") or ""
@@ -2449,12 +2471,7 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
 
     # 3. Read hands_off.txt, hear Conductor door messages, and read fresh control state after sync
     hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
-    conductor_messages = []
-    try:
-        heard = door_hear_and_update(state_dir, door_cmd=door_cmd)
-        conductor_messages = heard["messages"]
-    except DoorError:
-        conductor_messages = []
+    conductor_messages, pending_messages = read_pass_door_messages(state_dir, door_cmd)
     try:
         ctrl = read_control_state(repo=repo, state_dir=state_dir,
                                   held_mods_path=os.path.join(repo, HELD_MODS_REL),
@@ -2566,6 +2583,8 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     # 5d. Run one fresh agy session
     run_sess = session_runner or (lambda p, m, c, s: invoke_agy_session(p, m, c, s, agy_bin=agy_bin))
     sess_res = run_sess(brief, model_name, repo, session_dir)
+    if conductor_messages:
+        pending_messages.unlink(missing_ok=True)
 
     # 5e. Re-read hands_off.txt BEFORE landing (including origin/main in git repos)
     ho_preland_fn = preland_hands_off_reader or (lambda: read_preland_hands_off(repo, ticket_id=it.id))
@@ -2931,12 +2950,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     ms_reader = modset_reader or (lambda: _default_modset(repo))
 
     # 3. Hear Conductor door messages and read fresh control state (door + git replay, fail closed)
-    conductor_messages = []
-    try:
-        heard = door_hear_and_update(state_dir, door_cmd=door_cmd)
-        conductor_messages = heard["messages"]
-    except DoorError:
-        conductor_messages = []
+    conductor_messages, pending_messages = read_pass_door_messages(state_dir, door_cmd)
     try:
         ctrl = read_control_state(repo=repo, state_dir=state_dir,
                                   held_mods_path=os.path.join(repo, HELD_MODS_REL),
@@ -3239,6 +3253,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     timed_out = False
                     try:
                         sess_res = run_sess(brief, job_model, slot_repo, session_dir, timeout=session_timeout)
+                        if conductor_messages:
+                            pending_messages.unlink(missing_ok=True)
                         if sess_res.get("rc") == 124:
                             timed_out = True
                     except subprocess.TimeoutExpired:
@@ -3458,6 +3474,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                 timed_out = False
                 try:
                     sess_res = run_sess(brief, model_name, slot_repo, session_dir, timeout=session_timeout)
+                    if conductor_messages:
+                        pending_messages.unlink(missing_ok=True)
                     if sess_res.get("rc") == 124:
                         timed_out = True
                 except subprocess.TimeoutExpired:

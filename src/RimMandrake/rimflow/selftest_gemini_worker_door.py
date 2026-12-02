@@ -330,6 +330,40 @@ def t_door_hear_tracks_cursor_and_passes_messages_as_data_only():
         assert not ok_big and big_reason.startswith("REFUSED: message exceeds 262144 bytes"), big_reason
 
 
+def t_idle_pass_keeps_message_for_next_session():
+    with tempfile.TemporaryDirectory(prefix="gw_door_idle_") as td:
+        state = str(Path(td) / "state")
+        cfg = Path(td) / "door_cfg.json"
+        fake = _write_fake_door(Path(td) / "fake_door.py", cfg)
+        cfg.write_text(json.dumps({
+            "messages": [{"n": 1, "body": "Review the updated notes."}],
+            "snapshot": {"schema": 1, "rev": 1, "sent_at": NOW,
+                         "owner_holds": {}, "advancing": []},
+        }))
+        repo = HR._make_repo(td, [])
+        events, prompts = [], []
+
+        def session(prompt, *args):
+            prompts.append(prompt)
+            return {"rc": 0}
+
+        def one_pass():
+            return GW.run_one_pass(
+                repo=str(repo), state_dir=state, now_fn=lambda: NOW, door_cmd=fake,
+                signin_check=lambda: (True, "ok"), syncer=lambda: (True, "ok"),
+                events_reader=lambda: events, publisher=lambda *a: (True, "ok", None),
+                session_runner=session, effect_runner=lambda *a: ("fails", ""),
+                changed_files_reader=lambda: [], preland_hands_off_reader=lambda: [],
+            )
+
+        assert one_pass()["action"] == "idle"
+        events.append(HR._file_ev("RM_DOOR_IDLE", "Review offline notes"))
+        assert one_pass()["action"] == "left"
+        assert one_pass()["action"] == "left"
+        assert len(prompts) == 2 and prompts[0].count("> Review the updated notes.") == 1, prompts
+        assert "Review the updated notes." not in prompts[1], prompts[1]
+
+
 def t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage():
     with tempfile.TemporaryDirectory(prefix="gw_door_follow_") as td:
         state = Path(td) / "state"
@@ -404,6 +438,7 @@ def main():
     tests = [
         t_door_snapshot_arbitrates_with_git_replay_and_fails_closed,
         t_door_hear_tracks_cursor_and_passes_messages_as_data_only,
+        t_idle_pass_keeps_message_for_next_session,
         t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage,
     ]
     failed = 0

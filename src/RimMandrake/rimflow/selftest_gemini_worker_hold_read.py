@@ -272,6 +272,7 @@ def t_control_replica_reads_holds_and_advancing_and_fails_closed():
             state_dir=str(state),
             machine="Fixture",
             slots=2,
+            door_cmd=["/nonexistent/fixture-door"],
             now_fn=lambda: NOW,
             signin_check=lambda: (True, "ok"),
             syncer=lambda: (True, "SYNCED"),

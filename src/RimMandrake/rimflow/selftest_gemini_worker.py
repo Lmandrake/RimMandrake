@@ -623,6 +623,31 @@ def t_loop_runs_fresh_agy_session_with_storage_outside_repo_and_default_model():
         assert raised, "validate_state_dir accepted forbidden path: %s" % bad
 
 
+def t_concurrent_fresh_reads_keep_separate_verdicts():
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    GW = _gw()
+    repo = _make_fake_repo("fresh_read_concurrent")
+    state = os.path.join(TMP, "fresh_concurrent_state")
+    sync = Barrier(2)
+
+    def review(verdict):
+        def runner(prompt, model, cwd, session_dir):
+            folder = Path(session_dir)
+            folder.mkdir(parents=True, exist_ok=True)
+            answer = folder / "answer.md"
+            answer.write_text("VERDICT: " + verdict)
+            sync.wait(timeout=5)
+            return {"rc": 0, "answer": answer.read_text()}
+
+        return GW.run_fresh_read(repo, [verdict + ".py"], [], [], GL.DEFAULT_MODEL,
+                                 state, agy_runner=runner, record_status=False)["verdict"]
+
+    with patch.object(GW.time, "time", return_value=NOW), ThreadPoolExecutor(2) as pool:
+        assert list(pool.map(review, ("CLEAN", "FAULT"))) == ["CLEAN", "FAULT"]
+
+
 def t_fresh_read_runs_once_beside_code_fix_without_diff_or_ticket():
     GW = _gw()
     assert all(GW._is_code_file(path) for path in ("publish", "sync"))
@@ -1087,6 +1112,11 @@ def t_door_hear_tracks_cursor_and_passes_messages_as_data_only():
     DR.t_door_hear_tracks_cursor_and_passes_messages_as_data_only()
 
 
+def t_idle_pass_keeps_message_for_next_session():
+    import selftest_gemini_worker_door as DR
+    DR.t_idle_pass_keeps_message_for_next_session()
+
+
 def t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage():
     import selftest_gemini_worker_door as DR
     DR.t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage()
@@ -1104,6 +1134,7 @@ def main():
         t_stop_file_ends_cleanly_and_waits_until_removed,
         t_loop_runs_fresh_agy_session_with_storage_outside_repo_and_default_model,
         t_fresh_read_runs_once_beside_code_fix_without_diff_or_ticket,
+        t_concurrent_fresh_reads_keep_separate_verdicts,
         t_status_file_reports_pass_and_lands_only_on_results,
         t_publish_failure_keeps_finished_fix_and_retries_without_another_session,
         t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
@@ -1124,6 +1155,7 @@ def main():
         t_control_replica_reads_holds_and_advancing_and_fails_closed,
         t_door_snapshot_arbitrates_with_git_replay_and_fails_closed,
         t_door_hear_tracks_cursor_and_passes_messages_as_data_only,
+        t_idle_pass_keeps_message_for_next_session,
         t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage,
     )
     bad = 0

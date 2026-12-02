@@ -384,9 +384,10 @@ def t_work_router_can_route_whole_gemini_job_to_work_desktop():
 
 def t_one_slot_uses_the_whole_job_worker():
     with patch.object(GW, "run_slots_pass", return_value={"action": "idle"}) as slots, \
-            patch.object(GW, "run_one_pass", return_value={"action": "idle"}) as old:
+            patch.object(GW, "run_one_pass", return_value={"action": "idle"}) as old, \
+            patch.object(GW, "agent_storage_root", side_effect=AssertionError("test needs fixture storage")):
         assert GW.main(["once", "--slots", "1"]) == 0
-        assert GW.run_loop(slots=1, max_passes=1) == 0
+        assert GW.run_loop(slots=1, max_passes=1, state_dir=os.path.join(TMP, "one_slot_state")) == 0
         assert slots.call_count == 2 and all(call.kwargs["slots"] == 1 for call in slots.call_args_list)
         assert not old.called
 

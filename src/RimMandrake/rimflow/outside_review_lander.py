@@ -234,6 +234,7 @@ def plan(root, fetch=True, main="origin/main"):
            "branches": [], "writes": {}, "log": None}
     if not rows:
         return out
+    main = out["main"]
     paths = set(JOINED) | {LOG}
     read = [read_branch(root, main, n, t) for n, t, _ in rows]
     for b in read:
@@ -405,7 +406,17 @@ def tick(root=None, apply=False, fx=None, now=None):
     if why:
         return done(PAUSED, status="paused", why=why)
     try:
-        p = plan(root, fetch=fx.get("fetch", True))
+        for attempt in range(2):
+            p = plan(root, fetch=attempt == 0 and fx.get("fetch", True))
+            if not apply or not p["writes"]:
+                break
+            why = level(root, sorted(p["writes"]))
+            if why:
+                raise CouldNotLook(why)
+            if git(root, "rev-parse", "origin/main").strip() == p["main"]:
+                break
+        else:
+            raise CouldNotLook("origin/main moved again while leveling the review plan")
     except CouldNotLook as e:
         return done(COULD_NOT_LOOK, status="could_not_look", why=str(e))
     reading.update(branches=p["branches"], log=p["log"], main=p.get("main"))
@@ -431,12 +442,6 @@ def tick(root=None, apply=False, fx=None, now=None):
         return done(OK, status="would_land", writes=sorted(p["writes"]), landing=[b["branch"] for b in landing],
                     waiting=[b["branch"] for b in waiting])
     paths = sorted(p["writes"])
-    try:
-        why = level(root, paths)
-    except CouldNotLook as e:
-        why = str(e)
-    if why:
-        return done(COULD_NOT_LOOK, status="could_not_look", why=why)
     for path, text in p["writes"].items():
         full = os.path.join(root, path)
         os.makedirs(os.path.dirname(full), exist_ok=True)

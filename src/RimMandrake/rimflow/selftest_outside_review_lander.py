@@ -362,6 +362,29 @@ def t_a_behind_clone_levels_first():
         w.done()
 
 
+def t_main_moves_after_planning():
+    w = World()
+    real_level = L.level
+    try:
+        w.branch("A", None, append={REC: rec(1) + "\n"})
+        moved = []
+
+        def level_after_peer(root, paths):
+            if not moved:
+                w.main_commit({REC: rec(0) + "\n" + rec(9) + "\n"})
+                git(root, "pull", "-q", "--ff-only", "origin", "main")
+                moved.append(True)
+            return real_level(root, paths)
+
+        L.level = level_after_peer
+        code, reading = w.tick()
+        check(code == L.OK and w.origin_text(REC) == "\n".join((rec(0), rec(9), rec(1), "")),
+              "retain the peer record landed after planning", (reading, w.origin_text(REC)))
+    finally:
+        L.level = real_level
+        w.done()
+
+
 def t_a_lost_race_is_run_again():
     """Another writer in the shared dispatch clone wins a race; the beat runs the lost step once more (Archmagi,
     2026-11-30: a fetch ref race at 21:11 PST, publish's 'HEAD moved ... Nothing was lost; re-run' at 22:12 PST)."""
@@ -461,7 +484,7 @@ def main():
     for t in (t_records_only_branch_lands, t_a_landed_branch_is_skipped, t_the_log_never_loses_a_line,
               t_a_reader_receipt_disposes_of_one_tip, t_polish_merges_or_waits, t_a_bad_record_waits, t_a_waiting_branch_is_named_once,
               t_pause_and_off_stop_it, t_could_not_look_is_not_zero, t_a_landing_that_publish_missed_counts,
-              t_a_behind_clone_levels_first, t_a_lost_race_is_run_again):
+              t_a_behind_clone_levels_first, t_main_moves_after_planning, t_a_lost_race_is_run_again):
         print(t.__name__)
         t()
     print("FAIL: %d check(s) failed" % len(FAILS) if FAILS else "ALL PASS")
