@@ -1938,11 +1938,28 @@ def t_a_look_with_an_untouched_passed_line_item_is_over():
         [], now=2000, rd={},
         fx={"raise": lambda kind, text: (raised_ok.append(kind) or (True, "filed")), "need": lambda m, n: None},
     )
+    # Voided prior pass, empty verdict, or missing relate must NOT raise over-measure
+    raised_void, rd_void = [], {}
+    OM.observe_looks_and_reloads(
+        {}, MOD, "0.3.0",
+        [{"look_id": "LOOK-VOID", "commit": "b" * 40, "scope": ["BAR_VOID", "BAR_EMPTY"],
+          "prior_passes": {
+              "BAR_VOID": {"verdict": "PASS", "void": True, "commit": "a" * 40},
+              "BAR_EMPTY": {"verdict": "", "commit": "a" * 40},
+          },
+          "relate": lambda passed: {li: "untouched" for li in passed}},
+         {"look_id": "LOOK-NOREL", "commit": "b" * 40, "scope": ["BAR_VOID"],
+          "prior_passes": {"BAR_VOID": {"verdict": "PASS", "commit": "a" * 40}}}],
+        [], now=2000, rd=rd_void,
+        fx={"raise": lambda kind, text: (raised_void.append(kind) or (True, "filed")), "need": lambda m, n: None},
+    )
     return ok(len(raised) == 1 and raised[0][0] == "look" and raised[0][1] == OM.FIXED["look"][0]
               and "BAR_UNTOUCHED" in raised[0][2] and "BAR_TOUCHED" not in raised[0][2]
-              and len(needs) == 1 and not raised_ok,
+              and len(needs) == 1 and not raised_ok and not raised_void
+              and bool((rd_void.get("overmeasure") or {}).get("unmeasured")),
               "a-look-with-an-untouched-passed-line-item-is-over: untouched passed item in look scope files "
-              "fixed ticket %s; touched-only look files nothing (raised=%s)" % (OM.FIXED["look"][0], raised))
+              "fixed ticket %s; touched-only, voided, empty verdict and missing relate file nothing "
+              "(raised=%s; raised_void=%s)" % (OM.FIXED["look"][0], raised, raised_void))
 
 
 def t_his_walk_pass_counts_as_the_earlier_pass():
@@ -1962,10 +1979,23 @@ def t_his_walk_pass_counts_as_the_earlier_pass():
         fx={"raise": lambda kind, text: (raised.append((kind, OM.FIXED[kind][0], text)) or (True, "filed")),
             "need": lambda msg, now: needs.append(msg)},
     )
+    # A newer REFUSE in prior_passes supersedes the older walk PASS: re-looking at the refused bar is owed, not OVER
+    raised_ref = []
+    OM.observe_looks_and_reloads(
+        {}, MOD, "0.3.0",
+        [{"look_id": "LOOK-WALK-REFUSED", "commit": "c" * 40, "scope": ["BAR_WALKED"],
+          "prior_passes": {"BAR_WALKED": {"verdict": "REFUSE", "commit": "b" * 40}},
+          "walk_passes": {"BAR_WALKED": {"verdict": "PASS", "version": "0.2.0", "commit": "a" * 40}},
+          "relate": lambda passed: {li: "untouched" for li in passed}}],
+        [], now=2100, rd={},
+        fx={"raise": lambda kind, text: (raised_ref.append(kind) or (True, "filed")), "need": lambda m, n: None},
+    )
     return ok(len(raised) == 1 and raised[0][0] == "look" and raised[0][1] == OM.FIXED["look"][0]
-              and "BAR_WALKED" in raised[0][2] and "BAR_NEW" not in raised[0][2] and len(needs) == 1,
+              and "BAR_WALKED" in raised[0][2] and "BAR_NEW" not in raised[0][2] and len(needs) == 1
+              and not raised_ref,
               "his-walk-pass-counts-as-the-earlier-pass: bar passed by his walk of last version and untouched "
-              "since files fixed over-measure ticket when scoped into a look (raised=%s)" % (raised,))
+              "since files fixed over-measure ticket when scoped into a look; newer REFUSE supersedes walk pass "
+              "(raised=%s; raised_ref=%s)" % (raised, raised_ref))
 
 
 def t_a_check_run_again_only_for_a_new_session_is_over():

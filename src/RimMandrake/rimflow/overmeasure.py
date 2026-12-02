@@ -163,14 +163,22 @@ def judge_look(scope, prior_passes, relate, *, walk_passes=None, owed=None):
     touched since (`relate` returns 'untouched' and not otherwise `owed`), is OVER."""
     taken = list(dict.fromkeys(scope or ()))
     out = {"taken": len(taken), "over": [], "why": {}, "blind": {}, "outside": []}
-    # Merge earlier passes: his walk pass of the last version counts as the earlier pass; a newer look pass overrides
+    # Merge earlier passes: his walk pass of the last version counts as the earlier pass; a newer look pass overrides,
+    # a newer non-PASS look verdict (e.g., REFUSE) supersedes the walk pass, and voided or empty verdicts never count.
     merged = {}
     for li, rec in (walk_passes or {}).items():
-        if isinstance(rec, dict) and str(rec.get("verdict") or rec.get("result") or "PASS").upper() == "PASS":
-            merged[li] = dict(rec, source="his_walk")
+        if isinstance(rec, dict) and not rec.get("void"):
+            v = str(rec.get("verdict") or rec.get("result") or "").upper()
+            if v == "PASS":
+                merged[li] = dict(rec, source="his_walk")
     for li, rec in (prior_passes or {}).items():
-        if isinstance(rec, dict) and str(rec.get("verdict") or rec.get("result") or "PASS").upper() == "PASS":
+        if not isinstance(rec, dict) or rec.get("void"):
+            continue
+        v = str(rec.get("verdict") or rec.get("result") or "").upper()
+        if v == "PASS":
             merged[li] = dict(rec, source=rec.get("source") or "look")
+        elif v:
+            merged.pop(li, None)
     passed = {}
     for li in taken:
         if li not in merged:
@@ -255,7 +263,10 @@ def observe_looks_and_reloads(st, mod, version, looks, reload_segments, now, rd,
         if seen.get(k) == sig:
             continue
         try:
-            res = judge_look(scope, lk.get("prior_passes") or {}, lk["relate"],
+            rel_fn = lk.get("relate")
+            if not callable(rel_fn):
+                raise Unmeasured("look %s has no relate reader" % lid)
+            res = judge_look(scope, lk.get("prior_passes") or {}, rel_fn,
                              walk_passes=lk.get("walk_passes"), owed=lk.get("owed"))
         except Unmeasured as e:
             out["unmeasured"].append("%s %s: UNMEASURED, %s" % (mod, k, e))
@@ -272,8 +283,11 @@ def observe_looks_and_reloads(st, mod, version, looks, reload_segments, now, rd,
         if seen.get(k) == sig:
             continue
         try:
+            rel_fn = seg.get("relate")
+            if not callable(rel_fn):
+                raise Unmeasured("reloaded segment %s has no relate reader" % sid)
             res = judge_reload_segment(srows, seg.get("prev_rows") or (), seg.get("tests") or {},
-                                       seg["relate"], owed=seg.get("owed"))
+                                       rel_fn, owed=seg.get("owed"))
         except Unmeasured as e:
             out["unmeasured"].append("%s %s: UNMEASURED, %s" % (mod, k, e))
             continue
