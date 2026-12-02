@@ -9,7 +9,7 @@ Use the production launch decisions, builder unit body, judge entry point and co
 | Check | Reading that decides it |
 |---|---|
 | Reload in the builder | One launch and two sessions retain the unit, clone and game lock. The first segment's evidence stands and the reload spends zero trials. |
-| Judge beside the builder | The production launcher prepares and takes a look on the same version, while the builder remains live. The program writes a valid covering verdict. |
+| Judge beside the builder | The production launcher prepares and takes a look on the same version. A calibrated sound refusal starts the test-first repair and a fresh fork while the builder remains live. The program records a covering verdict or a named stop. |
 | Stops | Easy spot and write now reach a live wait and end the run at their boundaries. Kill ends the unit and voids the interrupted act alone. A mod OFF or held at entry starts nothing. |
 | Stage path | The old client advances on the evidence it already writes. No stage records change at landing. Compare the tick's own dry output before and after with the same idle inputs. |
 | Publish | A held file or judge room is refused. The publish door's existing form repair and behaviour refusal keep working. |
@@ -60,16 +60,46 @@ builder's foreground command and the tick's program as the backstop. Preserve th
 - Step 5's in-game delta plans for a first version and Gimme Some Slack 0.3.0 are in the companion proof.
   [In-game delta proof](../2026-12-01-slender-pipeline/ingame-delta/proof.md)
 
+- `65a38e5237` wired the remediation runner. The section 13 fixture uses the production Dispatch and live-game launchers. The initial
+  refusal was terminal before wiring. The fixture now runs the repair's failing and passing test, checks
+  the new seal, and records a repeated-key stop. The blind read found that a repair could add a bar to a
+  scene and leave it outside validation. A regression on that case was red, then passed after the launch
+  took its scope from the repaired scene. A malformed pass entry is also corrected before a fixer can run.
+  The publish passed 26 tree checks. The remediation, report-card, Dispatch, autonomy, blind-round and refusal
+  contract suites passed directly. The shared pipeline queue was bypassed for that publish after a long wait.
+
 ## First real run
 
-- The shipped `build_batch_bars` is 6. A larger set of owed offline bars can still get a batch-shaped brief.
+- The shipped `build_batch_bars` is 6. A larger set can still receive a batch-shaped brief on the ordinary path. Dispatch gives Ignition 0.1.0 all its owed bars in one brief.
   The non-pilot `cap_tokens` is 37,500,000 weighted tokens and the ceiling is 250,000,000. The Conductor needs
   to decide the batch and cap settings before treating a long version as one uninterrupted holder run.
 - A live picture look needs a committed scene contract, a readable loaded-build receipt and the builder's live
-  driver lock. Verify the contract supplies the bar IDs and capture rectangles for FlowWorks before the first
-  picture look. A clipped or missing receipt leaves that look open. The picture reader can compare a standalone
+  driver lock. Verify the contract supplies the bar IDs and capture rectangles before the first picture look. A clipped or missing receipt leaves that look open. The picture reader can compare a standalone
   deploy with its commit. A composed mod needs a reader for the committed composition before it can seal.
-- The judge program records refusals and the publisher honours file holds. The existing automatic remediation
-  loop has library entry points for a fixer and neutral fixer. The live judge service has no fixer runner.
+- **UNRUN with real models.** The Claude start pause is in force until the noon account reset. The production
+  Dispatch service and foreground game look passed the section 13 transport simulation. The calibration
+  registry reads `UNTESTED` for `blind_round` and `live_game`. Record planted good and bad cases for these
+  briefs through the real fork before using a natural refusal to prove the repair handoff.
+- For the first natural game refusal, run this command from the holder's clone and process tree after staging
+  a scene. Set `SCENE` to the committed key from that version's `judge_look_scenes.json`. The command
+  discovers the game the holder already owns.
+
+  ```sh
+  python3 src/RimMandrake/rimflow/judge_beside.py look Ignition live_game --sha "$(git rev-parse HEAD)" --scene "$SCENE"
+  ```
+
+- For a refusal at the blind challenge, Dispatch starts this command in its service. Its launch supplies
+  `SHA`, `MODEL`, `CYCLE` and `CARD_CAP_TOKENS` from the visit under test.
+
+  ```sh
+  python3 src/RimMandrake/rimflow/judge_beside.py look Ignition blind_round --sha "$SHA" --model "$MODEL" --cycle "$CYCLE" --cap-tokens "$CARD_CAP_TOKENS"
+  ```
+
+- Watch `design/concepts/Ignition/version/judge_looks/verdicts.jsonl`. The first seal should name a sound
+  refusal and the refusing session. The repair record should name that look, the test command and both
+  exits, and the published repair. The next seal should judge that commit in a different session forked
+  from the original preparation. On a game look, check the loaded commit, new capture and the builder's
+  unchanged lock generation. On a circle, spend stop or real stop, read the recorded cause and check
+  that no further fixer starts. A form error should lead to one correction at the look.
 - Watch the first natural context boundary. The service name and clone must stay the same, the session ID must
   change, the game lock generation must stay, and the next segment must reconcile before acting on an old row.
