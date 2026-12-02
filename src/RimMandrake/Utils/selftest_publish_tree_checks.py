@@ -19,6 +19,7 @@ import subprocess
 import sys
 import shutil
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -317,7 +318,7 @@ print("ok ledger whole")
 '''
 
 
-def landing_repo(tmp, name, origin_repairs=True, commit_body="ok\n"):
+def landing_repo(tmp, name, origin_repairs=True, commit_body="ok\n", checker_source=LEDGER_CHECK):
     """-> (work clone, origin sha after the last origin commit). Origin goes red (line2 deleted), the work clone branches
     there, then origin repairs it (or makes an unrelated commit), and the work clone writes src/other.txt (uncommitted:
     publish commits it)."""
@@ -329,7 +330,7 @@ def landing_repo(tmp, name, origin_repairs=True, commit_body="ok\n"):
     os.makedirs(os.path.join(seed, "data"))
     json.dump({"timeout_s": 30, "skip_when_only": [], "checks": [{"test": "ledger_check.py", "fix": "fix-ledger"}]},
               open(os.path.join(seed, P.TREE_CHECKS), "w"))
-    script(seed, "ledger_check.py", LEDGER_CHECK)
+    script(seed, "ledger_check.py", checker_source)
     script(seed, os.path.join("data", "ledger.txt"), "line1\nline2\n")
     script(seed, os.path.join("src", "keep.txt"), "a\n")
     g("add", "-A", cwd=seed)
@@ -565,6 +566,19 @@ def main():
         err, out = call(tmp, ["src/a.py"])
         check(err is None and "UNMEASURED" in out and "slow.py" in out, "a timeout warns and refuses nothing")
         t_a_check_that_died_on_enomem_runs_again(tmp)
+        rules = "src/RimMandrake/Utils/slot_rules.json"
+        script(tmp, rules, "{}\n")
+        reads_rules = "with open(%r) as rules:\n    assert rules.read().strip() == '{}'\n" % rules
+        script(tmp, "budget_lint.py", reads_rules)
+        script(tmp, "selftest_budget_lint.py", reads_rules)
+        fixture(tmp, ["budget_lint.py"])
+        err, out = call(tmp, [rules])
+        check(err is None and "1 green" in out, "a whole-tree lint can read the committed rules it judges (%r)" % err)
+        fixture(tmp, ["selftest_budget_lint.py"])
+        with patch.object(P, "split_pre_existing", wraps=P.split_pre_existing) as compare:
+            err, _ = call(tmp, [rules])
+        check(bool(err) and "live settings read" in err, "a selftest still needs a settings fixture (%r)" % err)
+        check(not compare.called, "a direct settings-read refusal starts no comparison")
         # RIMMANDRAKE_STRIP_HOLDER_WRITER_FROM_DOOR_TESTS: a holder run's unit carries RM_MODLEDGER_WRITER=HOLDER.<lease>;
         # a door test that writes a DISPATCH or BACKFILL shard was refused under it, so no holder could publish.
         script(tmp, "holder.py", "import os, sys\nw = os.environ.get('RM_MODLEDGER_WRITER')\n"

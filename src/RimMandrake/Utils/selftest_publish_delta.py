@@ -81,6 +81,21 @@ def t_unrelated_existing_red_warns_once():
         checker.write_text(red)
         error, log = fixtures.publish_call(work, ["ledger_check.py", "src/other.txt"])
         assert error and "planted fault in src/other.txt" in error, (error, log)
+    for origin_repairs in (True, False):
+        with tempfile.TemporaryDirectory() as tmp:
+            marker = str(Path(tmp) / "first-run")
+            initial_red = (
+                "from pathlib import Path\n"
+                f"marker = Path({marker!r})\n"
+                "if Path('src/other.txt').is_file() and not marker.exists():\n"
+                "    marker.touch()\n"
+                "    print('FAIL first reading was red')\n"
+                "    raise SystemExit(1)\n"
+            )
+            work, _ = fixtures.landing_repo(tmp, "unproved_red", origin_repairs=origin_repairs,
+                                             checker_source=initial_red + fixtures.LEDGER_CHECK)
+            error, log = fixtures.publish_call(work, ["src/other.txt"])
+            assert error and "first reading was red" in error, (error, log)
 
 
 def t_directory_open_does_not_read_descendants():

@@ -1518,7 +1518,7 @@ def _head_rerun_tree(top, committed, *, lands=None):
         yield t
 
 
-def split_pre_existing(top, base, red, run_one, committed=False, flaky=None, *, strict_details=False):
+def split_pre_existing(top, base, red, run_one, committed=False, flaky=None, *, whole_tree=False):
     """RIMMANDRAKE_REPAIR_TWO_GAMES_DOOR_TEST_BLOCKS_EVERY_PUBLISH (A3, A4): re-run each red test on the base commit, in a
     throwaway shared clone, beside a run on HEAD's commit (_head_rerun_tree: the checks' own tree when the door ran on
     HEAD's commit, else another; the door's own run may have read the working tree; the comparison is commit to commit). red: [(c, output, rc)]. -> (still_red [(c, o, note)], pre_existing [(c, o, note)]).
@@ -1526,7 +1526,8 @@ def split_pre_existing(top, base, red, run_one, committed=False, flaky=None, *, 
     in the base's (red_signature). Anything new, or no comparable red on the base, stays red with a note saying why.
     committed: the door's run was on a full checkout of HEAD's commit (is_clone_top), so a red there that is green on the
     re-run of HEAD's commit is a flaky reading of the commit that lands: it goes into `flaky` (a list the caller
-    passes), warned, not refused. A plain folder's run read the working tree, and the same reading stays red.
+    passes) for pipeline checks. Whole-tree checks keep the first red unless a comparison proves it pre-existing.
+    A plain folder's run read the working tree, and the same reading stays red.
     RIMMANDRAKE_FIX_VISIT_WAIT_MISSES_FAILURE_CITED_ON_OLD_ITEM: selftest_game_lock's timing rows, red at load 14-18 on
     14 cores and green on the re-run, were refused three times as "uncommitted edits make it red"."""
     flaky = [] if flaky is None else flaky
@@ -1535,8 +1536,8 @@ def split_pre_existing(top, base, red, run_one, committed=False, flaky=None, *, 
         return [(c, o, "origin/main's reading UNMEASURED (%s): not proved pre-existing" % why) for c, o, _rc in red], []
     still, pre = [], []
     try:
-        with _head_rerun_tree(top, committed, lands=True if strict_details else None) as htree, \
-                full_head_tree(top, rev=sha, what="the base", lands=True if strict_details else None) as tree:
+        with _head_rerun_tree(top, committed, lands=True if whole_tree else None) as htree, \
+                full_head_tree(top, rev=sha, what="the base", lands=True if whole_tree else None) as tree:
             here = [x for x in red if os.path.isfile(os.path.join(tree, x[0]["test"]))]
             hsha = _short_head(htree)
             with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
@@ -1547,13 +1548,16 @@ def split_pre_existing(top, base, red, run_one, committed=False, flaky=None, *, 
     for c, o, _rc in red:
         if not any(c is x[0] for x in here):
             still.append((c, o, "absent on origin/main %s: a test this change adds" % sha[:10]))
-    for (c, o, _rc), ((_h, hrc, ho, _ht), (_b, rc, bo, _t)) in zip(here, got):
+    for (c, o, first_rc), ((_h, hrc, ho, _ht), (_b, rc, bo, _t)) in zip(here, got):
         if hrc is None or rc is None:
             still.append((c, o, "%s reading UNMEASURED (ran past its time there): not proved pre-existing" % (
                 "HEAD's commit" if hrc is None else "origin/main %s" % sha[:10])))
             continue
         if hrc == 0:
-            if committed:   # the door's run was on HEAD's commit too: the same commit read red, then green
+            if whole_tree and committed:
+                still.append((c, o, "red at the door and green on a re-run of HEAD %s. The first failure could not "
+                              "be proved pre-existing" % hsha))
+            elif committed:   # the door's run was on HEAD's commit too: the same commit read red, then green
                 flaky.append((c, o, "red at the door, green on a re-run of the same commit (HEAD %s): a flaky "
                                     "reading; the commit that lands read green" % hsha))
             else:
@@ -1563,13 +1567,21 @@ def split_pre_existing(top, base, red, run_one, committed=False, flaky=None, *, 
         if rc == 0:
             still.append((c, o, "green on origin/main %s: this change turned it red" % sha[:10]))
             continue
-        now, raw = red_signature(ho, htree, hrc, strict_details=strict_details)
-        was, wraw = red_signature(bo, tree, rc, strict_details=strict_details)
+        now, raw = red_signature(ho, htree, hrc, strict_details=whole_tree)
+        was, wraw = red_signature(bo, tree, rc, strict_details=whole_tree)
         if now is None or was is None:
             still.append((c, o, "red on origin/main %s too, but %s %s: not proved pre-existing" % (
                 sha[:10], "at HEAD's commit" if now is None else "there", raw if now is None else wraw)))
             continue
-        new = [raw[k] for k in now if now[k] > was.get(k, 0)]
+        readings = [(now, raw)]
+        if whole_tree:
+            first, first_raw = red_signature(o, top, first_rc, strict_details=True)
+            if first is None:
+                still.append((c, o, "the first reading %s: not proved pre-existing" % first_raw))
+                continue
+            readings.append((first, first_raw))
+        new = list(dict.fromkeys(lines[k] for reading, lines in readings for k in reading
+                                if reading[k] > was.get(k, 0)))
         if new:
             still.append((c, o, "red on origin/main %s too, but these failures are new in this change: %s"
                           % (sha[:10], " | ".join(new[:3]))))
@@ -2125,7 +2137,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
                 rec = os.path.join(tdir, "door_reads.rec") if what == "pipeline check" else None
                 e = dict(env, TMPDIR=tdir, **{treecheck_slots.CHECK_HELD_ENV: str(os.getpid())})
                 settings_report = None
-                if tree == top and (base is not None or os.path.basename(c["test"]).startswith("selftest")):
+                if tree == top and (what == "pipeline check" or os.path.basename(c["test"]).startswith("selftest")):
                     settings_report = os.path.join(tdir, "live_settings_reads")
                     e["RM_UNDER_SELFTEST"] = "1"
                 r = progress_guard.run(argv, cwd=tree, cap_s=limit,
@@ -2157,8 +2169,10 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     if red and base is not None:
         settings_red = [row for row in red if row[1].startswith("FAIL live settings read:")]
         other_red = [row for row in red if not row[1].startswith("FAIL live settings read:")]
-        red, pre = split_pre_existing(top, base, other_red, one, committed=committed, flaky=flaky,
-                                     strict_details=what == "tree check")
+        red = []
+        if other_red:
+            red, pre = split_pre_existing(top, base, other_red, one, committed=committed, flaky=flaky,
+                                         whole_tree=what == "tree check")
         red.extend((c, o, "the test must name a fixture") for c, o, _rc in settings_red)
         if what == "tree check":
             unrelated = []
