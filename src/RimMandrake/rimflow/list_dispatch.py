@@ -546,6 +546,30 @@ def machine_reading(cfg, facts):
 READY_ROWS = ("launch", "slots_full", "bundled", "bundle_hold", "bundle_live", "machine_load", "pool_full")
 
 
+def closing_run_hold(it, run, done, runs_blind, claimed=None, recent=None):
+    """-> (kind, why) when a closing run still holds the item, cannot be proven ended, or is unseen; else (None, None).
+    Pure over its inputs (design/specs/2026-12-01-close-repaired-in-run/boundary.md): a refused close returns to the
+    closing run to repair and close again in the same run; a cold close_fix run starts ONLY when this returns (None, None)."""
+    run = run or {}
+    it = it or {}
+    if run.get("live"):
+        return "live", "run %s is live on it" % ", ".join(run["live"])
+    if run.get("bundle"):
+        return "in_bundle", "the live work bundle %s holds it" % run["bundle"]
+    if it.get("run_hold"):
+        return "live", str(it["run_hold"])
+    if claimed:
+        return "live", str(claimed)
+    if runs_blind or it.get("run_hold_blind"):
+        why = it.get("run_hold_blind")
+        if not why:
+            why = str(recent) if recent is not None else "run records unreadable"
+        return "blind", str(why)
+    if done and done[-1].get("unit") not in (run.get("ended") or []):
+        return "unseen", "closing run %s is neither live nor seen ended in the run records" % done[-1].get("unit")
+    return None, None
+
+
 def decide(cfg, st, facts, now, account=(True, "")):
     """-> (rows, launches). Pure over (cfg, st, facts, now, account); writes only st. One row per item, in order; an
     urgent ticket's row first (work_bundle.urgent_why). The hold (work_bundle.hold_systems, design/specs/2026-11-24-work-
@@ -789,31 +813,40 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             put("routed", "a part is routed to %s: %s; resumes on: %s" % (r.get("who"), r.get("ask"), r.get("resumes")))
             continue
         verdict = it.get("verdict")
-        close_fix = None    # a refused close whose repair a run can do: one close-fix run (boundary
-        if not shape and not judge and verdict == "holds":  # a-refused-close-a-run-can-repair-gets-one-run)
+        close_fix = None    # cold close-fix fallback ONLY after the closing run has already ended (boundary
+        if not shape and not judge and verdict == "holds":  # 2026-12-01-close-repaired-in-run)
+            import form_fault as FF
+            import list_effect as LE
             ref = s.get("close_refused") or {}
-            live = run.get("bundle") or ", ".join(run.get("live") or [])
-            if ref and live:
-                put("in_bundle" if run.get("bundle") else "live", "the check holds and %s works it, so that run owns the "
-                    "close that `rimflow close` refused: %s" % (live, _one(ref.get("why"), 200)))
+            hold_kind, hold_why = closing_run_hold(it, run, done, runs_blind, claimed=claimed, recent=facts.get("recent"))
+            if ref and hold_kind in ("live", "in_bundle"):
+                repair_msg = LE.same_run_refusal(iid, ref.get("why"))
+                if repair_msg:
+                    row["close_repair"] = repair_msg
+                    put(hold_kind, "the check holds and %s, so the refusal returns to that run to repair and "
+                        "close again in the same run: %s" % (hold_why, _one(FF.repair_of(repair_msg) or repair_msg, 260)))
+                else:
+                    put(hold_kind, "the check holds and %s, so that run owns the close that `rimflow close` "
+                        "refused: %s" % (hold_why, _one(ref.get("why"), 200)))
                 continue
             if ref.get("fp") != [it.get("effect"), it.get("events")]:
                 # a run that still works the item closes it, or this tick does after that run ends (item
                 # RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES: two closes under a live run on 2026-12-01)
-                import list_effect as LE
-                held = ("run %s is live on it" % ", ".join(run["live"]) if run.get("live") else
-                        "the live work bundle %s holds it" % run["bundle"] if run.get("bundle") else it.get("run_hold"))
-                if held:
-                    put("in_bundle" if run.get("bundle") and not run.get("live") else "live",
-                        "the check holds and %s%s" % (held, LE.HOLD_TAIL))
+                if hold_kind in ("live", "in_bundle"):
+                    put(hold_kind, "the check holds and %s%s" % (hold_why, LE.HOLD_TAIL))
                     continue
-                if runs_blind or it.get("run_hold_blind"):
-                    put("blind", "the check holds, but whether a run holds it is unknown (%s), so no close"
-                        % (it.get("run_hold_blind") or facts.get("recent")))
+                if hold_kind == "blind":
+                    put("blind", "the check holds, but whether a run holds it is unknown (%s), so no close" % hold_why)
                     continue
                 put("close", "the check holds: the work is done (%s)" % _one(it.get("out"), 160))
                 continue
-            import list_effect as LE
+            if hold_kind == "blind":
+                put("blind", "the check holds and `rimflow close` refused, but whether the closing run has ended is "
+                    "unknown (%s), so no cold close-fix run" % hold_why)
+                continue
+            if hold_kind == "unseen":
+                put("unseen", "%s; no cold close-fix run until it ends" % hold_why)
+                continue
             cause = LE.run_can_repair(ref.get("why"))
             fixes = [a for a in done if a.get("kind") == "close_fix"]
             if not cause:
@@ -925,8 +958,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                  "...` for one more run" % (iid, iid))
             continue
         if work and not offer and not close_fix and not take:
-            # An offer's new incident is its own reason to run; a close-fix run counts
-            # only close-fix runs (above)
+            # An offer's new incident is its own reason to run; close_fix is set ONLY when the closing run has already
+            # ended and counts only close-fix runs (above)
             last = work[-1]
             if len(work) >= max_runs:
                 stop("%d Work runs (%s) ended and the check still fails; %d is the most" % (
@@ -1129,7 +1162,10 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             if repair:
                 row["repair_check"] = repair    # brief_text: repair the check first; work_bundle.group: its own run
             if close_fix:
-                row.update(kind="close_fix", close_fix=close_fix)    # brief_text: the refusal; group: its own run
+                import list_effect as LE
+                repair_msg = LE.same_run_refusal(iid, close_fix)
+                row.update(kind="close_fix", close_fix=close_fix,
+                           **({"close_repair": repair_msg} if repair_msg else {}))    # brief_text: the refusal; group: its own run
             put("launch", "Work run %d%s%s: %s (%s); %s" % (
                 len(work) + 1, ", a second look (its wait to %s passed)" % pac(wu) if look else "",
                 ", past a stale block" if row.get("stale_block") else "", model, mwhy,
@@ -1137,7 +1173,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 % (_one(it.get("out"), 120), game) if game else
                 "its check could not look on %d ticks in a row (%s); the run repairs the check" % (
                     repair, _one(it.get("out"), 120)) if repair else
-                "the check holds but `rimflow close` refused (%s); the run does the repair that the refusal names" % _one(
+                "the check holds, `rimflow close` refused (%s), and the closing run has already ended; one cold "
+                "close-fix fallback run does the repair that the refusal names" % _one(
                     close_fix, 200) if close_fix else "the check fails: %s" % _one(it.get("out"), 120)))
         if grant:
             row["chain_grant"] = grant.get("at")
@@ -2229,7 +2266,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         mw_mods, mw_cause = None, "the mod folders could not be read (%s: %s)" % (type(e).__name__, e)
     adopt_ok = os.path.isdir(LM.ITEMS)
     cfg = _shipped()
-    items = {}
+    items, take_due = {}, set()
     vfw = None      # visit_first.Waits, made at the first mod ticket (the visit goes first)
     import work_bundle as WB_
     ended = None    # the units whose end note is on the ledger (work_bundle.ended_runs), read at the first doing item
@@ -2270,8 +2307,11 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         cwait = bool(x.wait_until) and OW.names_conductor(x.wait_reason)
         wact = bool(cwait and OW.window_act(x))
         cdue = LM.epoch(x.wait_until) if cwait and not wact else None
-        if not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww, take=cdue is not None and cdue <= now):
+        tdue = cdue is not None and cdue <= now
+        if not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww, take=tdue):
             continue
+        if tdue:
+            take_due.add(iid)
         d = dict(SC.facts(w.items, x, now))     # the park's facts (start_check): waits_on, blocked, wait_until, ...
         d.update({"state": x.state,
              "effect": x.effect, "events": len(x.history), "title": x.title, "kind": x.kind,
@@ -2287,7 +2327,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             d["walk_wait"] = ww
         if x.state == "doing" and LM.lease_status(x, now) == "live":
             d["claimed"] = "doing under %s, whose lease is live to %s" % (x.owner, (x.lease or {}).get("expires"))
-        if x.effect and x.state == "doing":     # a run that holds it holds its close (list_effect.run_hold)
+        if x.effect:     # a run that holds an open item (doing, built, validated) holds its close (list_effect.run_hold)
             try:
                 if ended is None:
                     ended = WB_.ended_runs(LM.read())
@@ -2378,7 +2418,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             open_, now, cfg, systems, ordered, w, mw_mods, mw_cause, bundles, mods))
     _read_next(st, ordered, runs or {})
     paused = _paused(now)
-    go = []
+    go, extra_gates = [], []
     for iid, d in ordered.items():
         d["mod"] = mod_of(iid, d.get("title"), mods)
         d["off"], cnl = _off(iid, d["mod"], {"home": d.get("home"), "live": d.get("live_promise"),
@@ -2387,19 +2427,30 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
                                              "intake": d.get("shape_due")})
         if cnl:
             d["off_unreadable"] = cnl
-        if not runs_check(d, paused, cnl):
-            continue
-        go.append(iid)
+        if runs_check(d, paused, cnl):
+            go.append(iid)
+        else:
+            mwd = d.get("mod_work") or {}
+            if (not paused and not cnl and not d.get("off") and not mwd.get("mod") and not mwd.get("unreadable")
+                    and (iid in take_due or d.get("lane_cause") is not None)):
+                extra_gates.append(iid)
     # each check once, in parallel under a bound, a kept result where its reads are unchanged: the list_effect timer
     # reads the same kept results (check_once.py)
     import check_once
     ran, cstats = (run_many or check_once.run_many)([ordered[i]["effect"] for i in go if ordered[i].get("effect")],
                                                     root, world=w, write=keep)
-    for iid in go:
+    rp = cfg.get("blind_repair_passes")
+    for iid in go + extra_gates:
         d = ordered[iid]
         if d.get("effect"):
             d["verdict"], d["out"] = ran.get(d["effect"]) or ("unmeasured", "the check was not run")
-            if d["verdict"] != "fails" and not waits_for_game(d):     # a live check with no game may still launch
+            sti_i = ((st or {}).get("items") or {}).get(iid) or {}
+            may_close_fix = (d["verdict"] == "holds"
+                             and (sti_i.get("close_refused") or {}).get("fp") == [d.get("effect"), d.get("events")])
+            may_repair = (d["verdict"] == "unmeasured" and isinstance(rp, int) and not isinstance(rp, bool)
+                          and rp > 0 and int(sti_i.get("blind_n") or 0) + 1 >= rp)
+            if (d["verdict"] != "fails" and not waits_for_game(d) and not d.get("judge")
+                    and not may_close_fix and not may_repair and iid not in take_due):
                 continue
         try:
             d["held"] = _held(d["mod"])
@@ -2470,6 +2521,10 @@ Steps:
 4. Land with ./publish -m "{item}: <what>" <explicit paths>, then close:
    python3 src/RimMandrake/rimflow/cli.py close {item} --sha <published sha> --seat BENCH --why "Workshop Pipeline: the check holds at <sha>" --publish
    (an operational item also takes its --live promise).
+   If `cli.py close` refuses, do NOT end this run: read the refusal's path to pass / `REPAIR:` line (missing or
+   failing --live line, a class guard with `cli.py guard`, an owed criterion, card work, or an unbuilt remainder),
+   repair it here in this same run, and run `cli.py close` again (CLAUDE.md §A fault of form is repaired where it is
+   found). A cold close-fix run starts only as a fallback if the closing run has already ended without closing.
 5. If you cannot finish, end with exactly one of these on the item, and nothing else:
    - a note whose text starts `LEFT OPEN:` and names the ONE next act that a second run of yours would do. The lane gives
      the item at most one more run, and only on that note.
@@ -2486,7 +2541,8 @@ Steps:
            stale=STALE.replace("{item}", iid) % _one(row["stale_block"], 600) if row.get("stale_block") else "") + (
         GAME % {"game": row["game"], "item": iid} if row.get("game") else "") + (
         REPAIR % {"n": row["repair_check"], "item": iid} if row.get("repair_check") else "") + (
-        CLOSE_FIX % {"why": _one(row["close_fix"], 1200), "item": iid} if row.get("close_fix") else "") + _reader(it)
+        CLOSE_FIX % {"why": _one(row.get("close_repair") or row["close_fix"], 1200), "item": iid}
+        if row.get("close_fix") else "") + _reader(it)
 
 
 def take_brief_text(iid, it, row):
@@ -2545,7 +2601,8 @@ Steps:
 3. End with exactly one of these on the item:
    - `python3 src/RimMandrake/rimflow/cli.py close {item} --sha <published sha> --evidence "<what ran>" --seat BENCH --why
      "<why the cause is gone>" --publish`, when you fixed the cause and the fix is running (an operational fix closes
-     with its --live promise).
+     with its --live promise). If `cli.py close` refuses, do NOT end this run: repair what the refusal's path to pass
+     names in this same run and run `cli.py close` again.
    - a note whose text starts `LEFT OPEN:` with what you found and the ONE next act, when the cause is known and not
      fixed. The ticket stays blocked by the steward until its next incident.
    - a note with your evidence, when you found no cause. Do not close the ticket then.
@@ -2564,14 +2621,16 @@ the game, and never live-test a creature flyer's flight.
 
 
 CLOSE_FIX = """
-Read this before the steps above, which it changes: the check HOLDS now, and the lane's `rimflow close` was refused:
+Read this before the steps above, which it changes: the check HOLDS now, the closing run has already ended without
+closing, and `rimflow close` was refused:
   %(why)s
-So the work this run does is the repair that the refusal names (a class guard test shown failing on the instance with
-`rimflow guard %(item)s --test <selftest*.py>`, a criterion verified at its level, a --live promise for an operational
-item, or the close's words naming each piece of a card's work), then the close with that repair. When the item was an
-alarm that reopened, read the reopen's detail in the packet first: a new cause that the old check cannot see needs a
-check that sees it (shape it again) and its fix. The lane rings the Conductor only if this run ends with the close still
-refused.
+This is the one fallback close-fix run. Do the repair that the refusal names (a class guard test shown failing on the
+instance with `rimflow guard %(item)s --test <selftest*.py>`, a criterion verified at its level, a --live promise for
+an operational item, or the close's words naming each piece of a card's work), then run `cli.py close` again. If
+`cli.py close` refuses again during this run, do NOT end the run: repair what its path to pass names in this same run
+and close again. When the item was an alarm that reopened, read the reopen's detail in the packet first: a new cause
+that the old check cannot see needs a check that sees it (shape it again) and its fix. The lane rings the Conductor
+only if this run ends with the close still refused.
 """
 
 
@@ -2728,6 +2787,8 @@ Steps:
    - what is left is a window act: the `WINDOW ACT:` note and its dated wait (above).
 3. Land with ./publish -m "{item}: <what>" <explicit paths>, then close (an operational item also takes its --live promise):
    python3 src/RimMandrake/rimflow/cli.py close {item} --sha <published sha> --seat BENCH --why "Workshop Pipeline take run" --publish
+   If `cli.py close` refuses, do NOT end this run: repair what the refusal's path to pass names in this same run and
+   run `cli.py close` again.
 4. If you cannot finish, end with a note whose text starts `LEFT OPEN:` and names the ONE next act. Do not file a new item
    for your own next step.
 """

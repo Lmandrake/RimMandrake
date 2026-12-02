@@ -86,11 +86,14 @@ Item: `RIMMANDRAKE_BUILD_LIST_OUTCOME_CHECKS_SEVEN_DONE_NEVER_CLOSED`, step 1 of
   changes. A pending live line or an unreadable git read is checked again because either can recover between beats.
 - **a-refused-close-a-run-can-repair-rings-no-one.** A refusal whose cause `CLOSE_CAUSES` knows (`run_can_repair`:
   each of them names a repair that a run can do) on an item that the lane works (`lane_takes`: no mod's work by
-  `mod_work`) rings no Needs Conductor line, on its first refusal or after the item changes; the row says that the lane
-  starts one close-fix run (`design/specs/2026-11-23-list-dispatch/boundary.md`,
-  a-refused-close-a-run-can-repair-gets-one-run), which rings only if that run ends with the close still refused. A
-  refusal of an unknown cause, a mod's item, or an item whose mod reading cannot be made rings as before. Item
-  RIMMANDRAKE_ROUTE_GUARD_REFUSED_CLOSE_TO_A_RUN_TWO_RANG_TONIGHT (three rings on 2026-11-27 that started nothing).
+  `mod_work`) rings no Needs Conductor line, on its first refusal or after the item changes; the row carries its
+  same-run repair (`same_run_refusal`, `close_repair`) so the closing run repairs it in the same run, and notes that
+  `list_dispatch` starts one cold close-fix fallback run only if the closing run has already ended without closing
+  (`design/specs/2026-12-01-close-repaired-in-run/boundary.md`,
+  `design/specs/2026-11-23-list-dispatch/boundary.md` a-refused-close-a-run-can-repair-gets-one-run), which rings only
+  if that run ends with the close still refused. A refusal of an unknown cause, a mod's item, or an item whose mod
+  reading cannot be made rings as before. Item RIMMANDRAKE_ROUTE_GUARD_REFUSED_CLOSE_TO_A_RUN_TWO_RANG_TONIGHT (three
+  rings on 2026-11-27 that started nothing) and RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX.
 - **one-refusal-rings-once-and-never-while-a-live-run-works-the-item.** A refusal that rings rings once per refusal
   cause (`refusal_cause`) at one state of the item (its check and its state word): a later beat that sends the close
   again after a note and gets the same cause writes no second line, and its row says when the cause was said. While a
