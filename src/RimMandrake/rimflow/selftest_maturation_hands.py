@@ -935,6 +935,9 @@ def his_walk_main():
                  "version_from": "0.1.0", "version_to": "0.2.0", "confirmed": {"scope_answer": "OWNER:1796105717630665211"}},
                 {"from": "0.2.0 at passed", "to": "preflight", "at": MH.iso(t0 + 800), "by": "BENCH", "why": "no answer",
                  "version_from": "0.2.0", "version_to": "0.3.0"}]}, f)
+        opening_id = "move-W-%d" % (t0 + 700)
+        MH._append(MH.ACTS, MH._act(opening_id, t0 + 700, "hand_move", "W",
+                                    "moved 0.1.0 at passed -> preflight by BENCH, naming no run", "scope"))
         st = {"hands": {"since": t0 - 10, "last_tick": NOW + 2 * 86400 - 60}, "mods": {"W": {}}}
         fx = {"events": lambda: [], "known": lambda: set()}
         rd = {"needs_conductor": []}
@@ -960,6 +963,9 @@ def his_walk_main():
         ok(len(nv) == 1 and nv[0] in folds and len(nvbare) == 1 and nvbare[0] not in folds,
            "his walk 6: a next-version opening that carries his scope answer folds; one that carries none stays open",
            (nv, nvbare, sorted(folds)))
+        openings = [a for a in MH.read_acts() if a["id"] == opening_id]
+        ok(len(openings) == 1 and openings[0].get("owner_said") == "scope answer OWNER:1796105717630665211",
+           "his walk 7: the recorded opening keeps its id and gains the scope answer", openings)
         others = [i for w, i in acts if i not in walk and i not in cwalk + cstuck + nv + nvbare]
         ok(len(others) == 2 and not any(i in folds for i in others),
            "his walk 3 (control): a move off his_walk by DISPATCH, and a move by OWNER from another stage, stay open",

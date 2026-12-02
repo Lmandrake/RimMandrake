@@ -145,6 +145,10 @@ def t_lane_launched_run_is_no_hand_run():
               and all("list_dispatch" in folds[i]["why"] for i in ("run-lane-old", "run-lane-cleared")),
               "a recorded hand run the lane's books hold (live or cleared attempt) folds, naming the lane", folds)
         check("run-nobody" not in folds, "a recorded run no lane attempt and no tick book holds stays open", sorted(folds))
+        MH.observe(root, {"advancing": ["F"]}, st, facts, T + 1015.0, {"needs_conductor": []}, fx)
+        lane_fold_ids = [r["id"] for r in MH._lines(MH.FOLDS) if r["id"] in ("run-lane-old", "run-lane-cleared")]
+        check(sorted(lane_fold_ids) == ["run-lane-cleared", "run-lane-old"],
+              "each lane-owned act gets exactly one fold across ticks", lane_fold_ids)
         # the lane state cannot be read: could not look, so nothing folds on its word
         with open(lane_path, "w") as f:
             f.write("{not json")

@@ -132,12 +132,17 @@ def _append(name, rec):
 
 def read_acts():
     """-> every recorded act, oldest first, each id once. A later line {"id", "at_fix"} sets the time of an act
-    recorded before (observe writes one when the act's time was read wrong: a stage move's offset, before 2026-11-27)."""
+    recorded before (a stage move's offset was read wrong before 2026-11-27). An owner_said_fix line adds owner
+    evidence to a previously recorded move."""
     seen, out = {}, []
     for r in _lines(ACTS):
         if "at_fix" in r:
             if r["id"] in seen and isinstance(r["at_fix"], (int, float)):
                 seen[r["id"]]["at"] = float(r["at_fix"])
+            continue
+        if "owner_said_fix" in r:
+            if r["id"] in seen and isinstance(r["owner_said_fix"], str) and r["owner_said_fix"]:
+                seen[r["id"]]["owner_said"] = r["owner_said_fix"]
             continue
         if r["id"] not in seen:
             seen[r["id"]] = r = dict(r)
@@ -519,9 +524,14 @@ def observe(root, cfg, st, facts, now, rd, fx=None):
     # (RIMMANDRAKE_FIX_HAND_ACT_CLOCK_LOCAL_TIME_READ_AS_UTC)
     for a in seen_now:
         o = had.get(a["id"])
-        if o is not None and a["kind"] == "hand_move" and isinstance(a["at"], (int, float)) and o.get("at") != a["at"]:
+        if o is None or a["kind"] != "hand_move":
+            continue
+        if isinstance(a["at"], (int, float)) and o.get("at") != a["at"]:
             _append(ACTS, {"id": a["id"], "at_fix": a["at"], "recorded": now})
             o["at"] = a["at"]
+        if a.get("owner_said") and not o.get("owner_said"):
+            _append(ACTS, {"id": a["id"], "owner_said_fix": a["owner_said"], "recorded": now})
+            o["owner_said"] = a["owner_said"]
     seen = set()
     for a in new:
         if a["id"] in seen:
