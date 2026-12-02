@@ -1488,7 +1488,8 @@ def run_judge_loop(
                 break
 
         # Mark passed items in a mixed verdict (clauses in res.get("passed"))
-        for p_item in res.get("passed") or ():
+        passed_src = res_retry if (lacking and retry_v == "REFUSE") else res
+        for p_item in passed_src.get("passed") or ():
             c_id = p_item.get("clause") if isinstance(p_item, dict) else str(p_item)
             if c_id in scope_now:
                 passed.add(c_id)
@@ -1512,6 +1513,7 @@ def run_judge_loop(
                     nf_verdict = (nf_res or {}).get("criterion_verdict", "sound") if isinstance(nf_res, dict) else str(nf_res)
                 if nf_verdict != "sound":
                     msg = "%s: neutral fixer read criterion %s on 3rd refusal (%s)" % (mod, nf_verdict, li)
+                    passed.discard(li)
                     stopped[li] = msg
                     needs_conductor.append(msg)
                     continue
@@ -1519,6 +1521,7 @@ def run_judge_loop(
             # Stop 2: the exact same fault key came back after an earlier fix claimed to repair it
             if fkey in repaired_keys.get(li, set()):
                 msg = "%s: fault key %s returned on %s after an earlier fix claimed to repair it" % (mod, fkey, li)
+                passed.discard(li)
                 stopped[li] = msg
                 needs_conductor.append(msg)
                 continue
@@ -1529,6 +1532,8 @@ def run_judge_loop(
                 a_li, b_li, common = alt
                 msg = ("%s: line items %s and %s took turns (A->B->A) on shared file(s) %s"
                        % (mod, a_li, b_li, ", ".join(common)))
+                passed.discard(a_li)
+                passed.discard(b_li)
                 stopped[a_li] = msg
                 stopped[b_li] = msg
                 needs_conductor.append(msg)

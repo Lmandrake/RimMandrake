@@ -444,9 +444,15 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
                 stop, why = segment_reading({"open": w.get("seg_open") or [], "fp": w.get("seg_fp"),
                                              "fp_now": row.get("bar_fp")}, op, fx["progressed"])
                 if stop:
-                    act = fx["order"]([u], "report card stop: a segment ended with its open line items unchanged (%s)"
-                                      % why)
-                    orders[u] = {"at": now, "mod": mod, "act": act, "why": why, "kinds": ["segment"]}
+                    seg_scope = "segment:%s" % mod
+                    try:
+                        act = fx["order"]([u], "report card stop: a segment ended with its open line items unchanged (%s)"
+                                          % why, scope=seg_scope)
+                    except TypeError:
+                        act = fx["order"]([u], "report card stop: a segment ended with its open line items unchanged (%s)"
+                                          % why)
+                    orders[u] = o = {"at": now, "mod": mod, "act": act, "why": why, "kinds": ["segment"],
+                                     "scope": seg_scope}
                     s.setdefault("stop_ordered", {})[u] = now
                     lines.append("NEEDS CONDUCTOR %s: a segment of %s ended with the open line items it started with "
                                  "(%s): it has its stop order" % (mod, u, why))

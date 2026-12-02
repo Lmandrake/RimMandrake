@@ -851,7 +851,16 @@ def live_ceiling(cfg, st, facts, mod, releases=None, live_usage=None):
         return None
     try:
         c = MM.for_mod(cfg, mod)
-        spent = offline_tokens(f, s) if stage == "offline_build" else stage_spent(f, stage, [], s)
+        if stage == "offline_build":
+            spent_map = dict(f.get("stage_runs") or {})
+            for x in s.get("launches") or []:
+                if x.get("stage") == "offline_build" and x.get("unit") not in spent_map:
+                    spent_map[x["unit"]] = (f.get("run_tokens") or {}).get(x["unit"], entry_tokens(x))
+            counted_by_unit = _off_ceiling(f, s, spent_map, "offline_build", units=True)
+            spent = int(round(sum(counted_by_unit.values())))
+        else:
+            counted_by_unit = stage_spent(f, stage, [], s, units=True)
+            spent = int(round(sum(counted_by_unit.values())))
         used, ceiling = stage_spend(c, mod, stage, spent)
     except Exception as e:       # noqa: BLE001  could not look
         import probe_result as PR
@@ -859,10 +868,10 @@ def live_ceiling(cfg, st, facts, mod, releases=None, live_usage=None):
     if not (_amount_ok(ceiling, True) and _amount_ok(used)):
         return None
     # Fold in live transcript spend for any live unit whose transcript tokens exceed what stage_spend counted for it
-    live = f.get("live_units") if isinstance(f.get("live_units"), list) else []
+    lane = set(f.get("lane_units") or ())
+    live = [u for u in (f.get("live_units") if isinstance(f.get("live_units"), list) else []) if u not in lane]
     if live:
         usage_reader = live_usage or RC.run_usage
-        sr = f.get("stage_runs") if isinstance(f.get("stage_runs"), dict) else {}
         extra = 0
         for u in live:
             try:
@@ -871,7 +880,7 @@ def live_ceiling(cfg, st, facts, mod, releases=None, live_usage=None):
                 pts = None
             if isinstance(pts, list) and pts:
                 live_tok = sum(n for _t, n in pts if isinstance(n, (int, float)) and not isinstance(n, bool) and n > 0)
-                counted_u = sr.get(u) if _amount_ok(sr.get(u)) else 0
+                counted_u = counted_by_unit.get(u, 0) if _amount_ok(counted_by_unit.get(u)) else 0
                 if live_tok > counted_u:
                     extra += int(round(live_tok - counted_u))
         used = int(round(used + extra))
@@ -5194,6 +5203,11 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     # a caller that stands in for the launch stands in for its deploy too, unless it gives a stand-in unit
     cfg["_deploy_unit"] = "game_deploy" in fx or "launch" not in fx
     facts = own_live(st, fx["facts"]() if "facts" in fx else gather(root, cfg), record)
+    if "facts" not in fx or "machine_load" in fx:
+        import machine_line as MLN
+        ml = fx["machine_load"]() if "machine_load" in fx else MLN.read_local()
+        facts = {m: dict(f, machine_load=ml) if isinstance(f, dict) and "machine_load" not in f else f
+                 for m, f in facts.items()}
     game_deploy_sync(root, st, now, fx)
     account = fx["account"]() if "account" in fx else account_gate()
     releases = fx["releases"]() if "releases" in fx else read_releases()

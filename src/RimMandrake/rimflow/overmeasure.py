@@ -365,15 +365,43 @@ def _bars_of(data):
     if isinstance(data, list):
         return [b["id"] if isinstance(b, dict) and b.get("id") else str(b) for b in data if b]
     if isinstance(data, dict):
-        if isinstance(data.get("bars"), (list, dict)):
-            return _bars_of(data["bars"])
+        for key in ("bars", "locked", "ids"):
+            if isinstance(data.get(key), (list, dict)):
+                return _bars_of(data[key])
+        if any(k in data for k in ("schema", "mod", "version", "locked_from_commit", "record")):
+            return []
         return [str(k) for k in data.keys()]
     return []
 
 
-def _walk_passes_from_prev(vd, olds):
-    """-> {line_item: {verdict, version, commit, mod_sha}} from passed previous versions on disk."""
+def _walk_passes_from_prev(vd, olds, version=None):
+    """-> {line_item: {verdict, version, commit, mod_sha}} from passed previous versions on disk
+    (`version/passes/<v>.json`, `version/previous/<v>/stage_record.json`, and `walk_brief/walk_N_result.json`)."""
     out = {}
+    cur_k = _vkey(version) if version else None
+    passes_dir = os.path.join(vd, "passes")
+    if os.path.isdir(passes_dir):
+        pass_vs = []
+        for fn in os.listdir(passes_dir):
+            if not fn.endswith(".json"):
+                continue
+            v = fn[:-5]
+            vk = _vkey(v)
+            if not vk or v == version or (cur_k is not None and vk >= cur_k):
+                continue
+            pass_vs.append(v)
+        for v in sorted(pass_vs, key=_vkey):
+            pr = _read_json_opt(os.path.join(passes_dir, v + ".json"))
+            if not isinstance(pr, dict):
+                continue
+            bld = pr.get("build") if isinstance(pr.get("build"), dict) else {}
+            c = bld.get("mod_sha") or pr.get("commit")
+            if str(c or "").upper() == "UNMEASURED":
+                c = pr.get("commit")
+            if not c or str(c).upper() == "UNMEASURED":
+                continue
+            for b in _bars_of(pr.get("bars")):
+                out[b] = {"verdict": "PASS", "version": v, "commit": str(c), "mod_sha": str(c)}
     prev = os.path.join(vd, "previous")
     for v in olds:
         pdir = os.path.join(prev, v)
@@ -413,16 +441,23 @@ def _walk_passes_from_prev(vd, olds):
 def _apply_verdict_to_prior(prior, rec):
     commit = rec.get("commit") or rec.get("sha")
     verdict = str(rec.get("verdict") or "").upper()
+    extra = {}
+    if rec.get("loaded_build") or rec.get("build"):
+        extra["loaded_build"] = rec.get("loaded_build") or rec.get("build")
+    if rec.get("mod_list_hash") is not None:
+        extra["mod_list_hash"] = rec.get("mod_list_hash")
     if verdict == "PASS":
         for li in (rec.get("passed") or rec.get("scope") or ()):
-            prior[str(li)] = {"verdict": "PASS", "commit": commit, "mod_sha": commit, "look_id": rec.get("look_id")}
+            prior[str(li)] = dict({"verdict": "PASS", "commit": commit, "mod_sha": commit,
+                                   "look_id": rec.get("look_id")}, **extra)
     else:
         for li in (rec.get("passed") or ()):
-            prior[str(li)] = {"verdict": "PASS", "commit": commit, "mod_sha": commit, "look_id": rec.get("look_id")}
+            prior[str(li)] = dict({"verdict": "PASS", "commit": commit, "mod_sha": commit,
+                                   "look_id": rec.get("look_id")}, **extra)
         for ref in (rec.get("refusals") or ()):
             if isinstance(ref, dict):
                 key = ref.get("key") if isinstance(ref.get("key"), dict) else {}
-                li = key.get("line_item") or ref.get("line_item")
+                li = key.get("line_item") or ref.get("line_item") or ref.get("clause")
                 if li:
                     prior.pop(str(li), None)
 
@@ -467,9 +502,35 @@ def _look_relate(root, mod, tt, new_commit):
     return relate
 
 
+PICTURE_LOOK_KINDS = ("live_game", "art")
+
+
+def _picture_look_owed(rec):
+    kind = str(rec.get("kind") or "")
+    if kind not in PICTURE_LOOK_KINDS:
+        return None
+    cur_build = rec.get("loaded_build") or rec.get("build")
+    cur_ml = rec.get("mod_list_hash")
+
+    def owed(passed):
+        why = {}
+        for li, prec in passed.items():
+            if (prec or {}).get("source") == "his_walk":
+                continue
+            p_build = (prec or {}).get("loaded_build") or (prec or {}).get("build")
+            p_ml = (prec or {}).get("mod_list_hash")
+            if cur_build and p_build and cur_build != p_build:
+                why[li] = "picture look build changed (%s -> %s)" % (p_build, cur_build)
+            elif cur_ml is not None and p_ml is not None and cur_ml != p_ml:
+                why[li] = "picture look mod list changed (%s -> %s)" % (p_ml, cur_ml)
+        return why
+    return owed
+
+
 def disk_looks(root, mod, version):
-    """Read sealed non-void judge looks from `version/judge_looks/verdicts.jsonl` (with prior passes from
-    `version/previous/<v>/judge_looks/verdicts.jsonl`, earlier looks of this version, and passed previous walks)."""
+    """Read sealed non-void judge looks from `version/judge_looks/verdicts.jsonl` (with prior passes keyed by look
+    kind from `version/previous/<v>/judge_looks/verdicts.jsonl`, earlier looks of this version, and passed previous
+    walks from `version/passes/<v>.json`)."""
     import maturation as M
     vd = os.path.join(M.mod_dir(root, mod), "version")
     cur_rows = [r for r in _jsonl(os.path.join(vd, SEALED_LOOKS_REL))
@@ -477,26 +538,29 @@ def disk_looks(root, mod, version):
     if not cur_rows:
         return []
     olds = _previous_versions(vd, version)
-    walk_passes = _walk_passes_from_prev(vd, olds)
-    prior_passes = {}
+    walk_passes = _walk_passes_from_prev(vd, olds, version=version)
+    prior_by_kind = {}
     prev = os.path.join(vd, "previous")
     for v in olds:
         for r in _jsonl(os.path.join(prev, v, SEALED_LOOKS_REL)):
             if isinstance(r, dict) and r.get("sealed") and not r.get("void"):
-                _apply_verdict_to_prior(prior_passes, r)
+                _apply_verdict_to_prior(prior_by_kind.setdefault(str(r.get("kind") or ""), {}), r)
     tt, _ = table(root, mod)
     out = []
     for idx, rec in enumerate(cur_rows):
         commit = rec.get("commit") or rec.get("sha")
+        kind_key = str(rec.get("kind") or "")
+        k_prior = prior_by_kind.setdefault(kind_key, {})
         out.append({
             "look_id": str(rec.get("look_id") or ("look_%d" % (idx + 1))),
             "commit": commit,
             "scope": list(rec.get("scope") or ()),
-            "prior_passes": dict(prior_passes),
+            "prior_passes": dict(k_prior),
             "walk_passes": dict(walk_passes),
             "relate": _look_relate(root, mod, tt, commit),
+            "owed": _picture_look_owed(rec),
         })
-        _apply_verdict_to_prior(prior_passes, rec)
+        _apply_verdict_to_prior(k_prior, rec)
     return out
 
 

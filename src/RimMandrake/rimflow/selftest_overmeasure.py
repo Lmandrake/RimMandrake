@@ -311,6 +311,7 @@ def t_disk_sealed_looks_judged_on_tick():
                 {"id": "BAR_A", "decides": ["A"]},
                 {"id": "BAR_B", "decides": ["B"]},
                 {"id": "BAR_WALK", "decides": ["B"]},
+                {"id": "BAR_PASS_REC", "decides": ["B"]},
             ],
         }
         write(r.root, v + "/test_table.json", json.dumps(tt))
@@ -367,16 +368,44 @@ def t_disk_sealed_looks_judged_on_tick():
         # LOOK-5 itself scoped untouched BAR_B (1 OVER), while LOOK-6 after REFUSE is owed (0 OVER)
         ok_refuse = (len(got_ref) == 1 and "LOOK-5" in got_ref[0][1] and "LOOK-6" not in got_ref[0][1])
 
-        # 6) Corrupt verdicts.jsonl -> UNMEASURED, raises nothing and never crashes tick
+        # 6) Real maturation pass record in version/passes/0.1.0.json (bars.locked + build.mod_sha)
+        #    counts as prior walk pass even without previous/<v>/stage_record.json (on a bar never looked before).
+        os.remove(os.path.join(r.root, v, "previous/0.1.0/stage_record.json"))
+        write(r.root, v + "/passes/0.1.0.json", json.dumps({
+            "mod": MOD, "version": "0.1.0", "commit": r.c1,
+            "build": {"mod_sha": r.c1[:10]},
+            "bars": {"locked": ["BAR_PASS_REC"], "read": None},
+        }))
+        l7 = {"look_id": "LOOK-7", "mod": MOD, "kind": "blind_round", "commit": c3,
+              "scope": ["BAR_PASS_REC"], "verdict": "PASS", "passed": ["BAR_PASS_REC"],
+              "refusals": [], "void": False, "sealed": True}
+        rows(r.root, verdicts_rel, [l1, l2, l3, l4, l5, l6, l7])
+        _, got_pass_rec, _ = tick(r.root, st, {MOD: {"stage": "in_game", "live_units": []}})
+        ok_pass_rec = (len(got_pass_rec) == 1 and got_pass_rec[0][0] == "look" and "BAR_PASS_REC" in got_pass_rec[0][1])
+
+        # 7) Look of a DIFFERENT kind (live_game after blind_round on same commit) is NOT OVER, and a picture look
+        #    whose loaded_build changed (shared GUI def) is owed, NOT OVER.
+        l8 = {"look_id": "LOOK-8", "mod": MOD, "kind": "live_game", "commit": c3, "loaded_build": "buildA",
+              "scope": ["BAR_A"], "verdict": "PASS", "passed": ["BAR_A"],
+              "refusals": [], "void": False, "sealed": True}
+        l9 = {"look_id": "LOOK-9", "mod": MOD, "kind": "live_game", "commit": c3, "loaded_build": "buildB",
+              "scope": ["BAR_A"], "verdict": "PASS", "passed": ["BAR_A"],
+              "refusals": [], "void": False, "sealed": True}
+        rows(r.root, verdicts_rel, [l1, l2, l3, l4, l5, l6, l7, l8, l9])
+        _, got_kinds, _ = tick(r.root, st, {MOD: {"stage": "in_game", "live_units": []}})
+        ok_kinds = not got_kinds
+
+        # 8) Corrupt verdicts.jsonl -> UNMEASURED, raises nothing and never crashes tick
         write(r.root, verdicts_rel, "{not valid json\n")
         rd4, got4, _ = tick(r.root, st, {MOD: {"stage": "in_game", "live_units": []}})
         ok_corrupt = (not got4 and any("verdicts.jsonl" in u for u in rd4["overmeasure"]["unmeasured"]))
 
         check("disk-sealed-looks-judged-on-tick",
-              ok_base and ok_over and ok_touched and ok_walk and ok_refuse and ok_corrupt,
+              ok_base and ok_over and ok_touched and ok_walk and ok_refuse and ok_pass_rec and ok_kinds and ok_corrupt,
               {"base": (ok_base, rd0["overmeasure"], got0), "over": (ok_over, got1),
                "touched": (ok_touched, got2), "walk": (ok_walk, got3),
-               "refuse": (ok_refuse, got_ref), "corrupt": (ok_corrupt, rd4["overmeasure"], got4)})
+               "refuse": (ok_refuse, got_ref), "pass_rec": (ok_pass_rec, got_pass_rec),
+               "kinds": (ok_kinds, got_kinds), "corrupt": (ok_corrupt, rd4["overmeasure"], got4)})
 
 
 def main():

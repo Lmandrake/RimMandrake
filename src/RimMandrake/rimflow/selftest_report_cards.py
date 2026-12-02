@@ -351,11 +351,28 @@ def t_a_passed_spend_line_reaches_a_live_run():
     facts_live = live_facts(stage_runs={"rm-b1": 5_000_000})
     over_live = MD.live_ceiling(cfg(stage_ceiling_tokens=20_000_000), {"mods": {MOD: {}}}, facts_live, MOD,
                                 live_usage=lambda u: [(NOW, 24_000_000)] if u == "rm-b1" else None)
+    # In-game live run already counted in box_runs['6'] at its 12M cap with 9M live transcript spend must NOT
+    # double-count (12M + 9M = 21M > 20M) and must return None; growing to 22M past 20M DOES trigger ceiling.
+    ig_facts = {"mod": MOD, "stage": "in_game", "version": "0.3.0", "live_units": ["rm-ig-1"],
+                "stage_runs": {}, "box_runs": {"6": {"rm-ig-1": 12_000_000}}, "run_tokens": {},
+                "runs_seen": [], "killed": {}}
+    ig_under = MD.live_ceiling(cfg(stage_ceiling_tokens=20_000_000), {"mods": {MOD: {}}}, {MOD: ig_facts}, MOD,
+                               live_usage=lambda u: [(NOW, 9_000_000)] if u == "rm-ig-1" else None)
+    ig_over = MD.live_ceiling(cfg(stage_ceiling_tokens=20_000_000), {"mods": {MOD: {}}}, {MOD: ig_facts}, MOD,
+                              live_usage=lambda u: [(NOW, 22_000_000)] if u == "rm-ig-1" else None)
+    # Offline live run counted via s['launches'] cap (12M, not yet in stage_runs) with 9M transcript spend must NOT
+    # double-count either.
+    off_st = {"mods": {MOD: {"launches": [{"unit": "rm-b1", "stage": "offline_build", "cap_tokens": 12_000_000}]}}}
+    off_no_sr = live_facts(stage_runs={})
+    off_under = MD.live_ceiling(cfg(stage_ceiling_tokens=20_000_000), off_st, off_no_sr, MOD,
+                                live_usage=lambda u: [(NOW, 9_000_000)] if u == "rm-b1" else None)
     needs = [x for x in rd["needs_conductor"] if "spend line" in x]
-    return ok(len(fx.orders) == 1 and len(needs) == 1 and over and under is None and over_live,
+    return ok(len(fx.orders) == 1 and len(needs) == 1 and over and under is None and over_live
+              and ig_under is None and bool(ig_over) and off_under is None,
               "a-passed-spend-line-reaches-a-live-run: the live spend past the ceiling is read (incl. live "
-              "transcript growth); one stop order and ONE NEEDS CONDUCTOR line "
-              "(%s; %s; over=%s; under=%s; over_live=%s)" % (fx.orders, needs, over, under, over_live))
+              "transcript growth, no double-count at in_game or launches cap); one stop order and ONE NEEDS "
+              "CONDUCTOR line (%s; %s; over=%s; under=%s; over_live=%s; ig_under=%s; ig_over=%s; off_under=%s)"
+              % (fx.orders, needs, over, under, over_live, ig_under, ig_over, off_under))
 
 
 def t_a_run_that_does_not_take_the_order_is_cut():
@@ -429,11 +446,17 @@ def t_a_live_run_is_read_each_hour_and_not_ended():
 
 def t_a_segment_is_judged_as_a_run_is_today():
     st = {"mods": {MOD: {}}}
+    scopes_seen = []
     fx = Fx(acts_of={"rm-b1": [NOW - 10]}, session_of={"rm-b1": "s1"})
+    fx_d = fx.fx()
+    fx_d["order"] = lambda units, why, scope=None: (
+        fx.orders.append((list(units), why)) or scopes_seen.append(scope) or "act%d" % len(fx.orders))
     rows = [{"mod": MOD, "stage": "offline_build", "refused_ids": ["B1", "B2"], "bar_fp": {"B1": "x", "B2": "y"}}]
-    observe(st, live_facts(), rows, fx, NOW)
+    rd0 = {"needs_conductor": []}
+    RC.observe(cfg(), st, live_facts(), rows, {}, NOW, rd0, fx_d)
     fx.session_of["rm-b1"] = "s2"
-    l1, rd1 = observe(st, live_facts(), rows, fx, NOW + 60)
+    rd1 = {"needs_conductor": []}
+    RC.observe(cfg(), st, live_facts(), rows, {}, NOW + 60, rd1, fx_d)
     st2 = {"mods": {MOD: {}}}
     fx2 = Fx(acts_of={"rm-b1": [NOW - 10]}, session_of={"rm-b1": "s1"})
     observe(st2, live_facts(), rows, fx2, NOW)
@@ -441,9 +464,10 @@ def t_a_segment_is_judged_as_a_run_is_today():
     rows_b = [{"mod": MOD, "stage": "offline_build", "refused_ids": ["B2"], "bar_fp": {"B1": "z", "B2": "y"}}]
     l2, rd2 = observe(st2, live_facts(), rows_b, fx2, NOW + 60)
     return ok(len(fx.orders) == 1 and len(rd1["needs_conductor"]) == 1 and not fx2.orders
-              and not rd2["needs_conductor"],
+              and not rd2["needs_conductor"] and scopes_seen == ["segment:%s" % MOD],
               "a-segment-is-judged-as-a-run-is-today: a segment that ends with the open set it started with gets the "
-              "stop order and one line; one that closed a line item gets neither (%s; %s)" % (fx.orders, fx2.orders))
+              "stop order (scope-isolated) and one line; one that closed a line item gets neither "
+              "(%s; %s; scopes=%s)" % (fx.orders, fx2.orders, scopes_seen))
 
 
 # ------------------------------------------------------------------ the judge beside the run (ticket 2)
@@ -1470,11 +1494,40 @@ def t_two_line_items_that_take_turns_stop_both():
                                            "red_on_judged": True, "green_on_fix": True},
         fixer_clone=clone,
     )
+    # Realistic mixed verdict: Round 3 passes TERRAIN while refusing NIGHT -> A->B->A stops BOTH and
+    # neither NIGHT nor TERRAIN remains in out["passed"].
+    c3 = iter(["b" * 40, "c" * 40, "d" * 40])
+
+    def mixed_turn_look(packet, mode, commit, round_no, retry_concrete):
+        if round_no == 1:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L1",
+                    "passed": [{"clause": "TERRAIN"}],
+                    "refusals": [_loop_ref("NIGHT", "night_1", "cannot be read")]}
+        if round_no == 2:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L2",
+                    "passed": [{"clause": "NIGHT"}],
+                    "refusals": [_loop_ref("TERRAIN", "terr_1", "overlap")]}
+        return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L3",
+                "passed": [{"clause": "TERRAIN"}],
+                "refusals": [_loop_ref("NIGHT", "night_2", "cannot be read")]}
+
+    out_mixed = JB.run_judge_loop(
+        _TMP, MOD, "blind_round", "a" * 40, ["NIGHT", "TERRAIN"], room, "roles/code_review.md",
+        {"NIGHT": "readable", "TERRAIN": "visible"}, mixed_turn_look,
+        mod_fixer_fn=lambda refusal, **k: {"commit": next(c3), "published_from": clone,
+                                           "changed_files": ["OverlayBackdrop.cs"],
+                                           "red_on_judged": True, "green_on_fix": True},
+        touched_since_fn=lambda old, new: ["NIGHT", "TERRAIN"],
+        fixer_clone=clone,
+    )
     return ok("NIGHT" in out_shared["stopped"] and "TERRAIN" in out_shared["stopped"]
               and len(out_shared["needs_conductor"]) == 1
-              and not out_disjoint["stopped"] and sorted(out_disjoint["passed"]) == ["NIGHT", "TERRAIN"],
-              "two-line-items-that-take-turns-stop-both: A->B->A on shared file stops both; disjoint files stop "
-              "nothing (shared=%s; disjoint=%s)" % (sorted(out_shared["stopped"]), out_disjoint["passed"]))
+              and not out_disjoint["stopped"] and sorted(out_disjoint["passed"]) == ["NIGHT", "TERRAIN"]
+              and "NIGHT" in out_mixed["stopped"] and "TERRAIN" in out_mixed["stopped"]
+              and not out_mixed["passed"],
+              "two-line-items-that-take-turns-stop-both: A->B->A on shared file stops both (and neither stays "
+              "passed); disjoint files stop nothing (shared=%s; disjoint=%s; mixed_passed=%s)"
+              % (sorted(out_shared["stopped"]), out_disjoint["passed"], out_mixed["passed"]))
 
 
 def t_three_faults_on_one_bar_do_not_stop_the_loop():
@@ -1843,12 +1896,41 @@ def t_a_look_rides_on_its_runs_slot():
     st_o = {"mods": {m: {"launches": [{"unit": "rm-b-%s" % m, "stage": "offline_build"}]} for m in mods}}
     facts_o = {m: dict(facts_u[m], machine_load=over) for m in mods}
     rows_o, launches_o = MD.decide(c_u, st_o, facts_o, NOW)
+    # Also verify _tick injects machine_load from fx["machine_load"] when facts omits it (as gather() does live)
+    facts_no_ml = {m: {k: v for k, v in facts_u[m].items() if k != "machine_load"} for m in mods}
+    old_sd = os.environ.get("RM_DISPATCHER_STATE")
+    td = tempfile.mkdtemp(prefix="tick_ml_", dir=_TMP)
+    os.environ["RM_DISPATCHER_STATE"] = td
+    try:
+        s_dir = MD.sdir()
+        os.makedirs(s_dir, exist_ok=True)
+        with open(os.path.join(s_dir, "state.json"), "w", encoding="utf-8") as fh:
+            json.dump({"mods": {m: {"launches": [{"unit": "rm-b-%s" % m, "stage": "offline_build"}]} for m in mods}}, fh)
+        tick_fx_base = {
+            "autonomy": False, "facts": lambda: {m: dict(v) for m, v in facts_no_ml.items()},
+            "account": lambda: (True, "ok"), "releases": lambda: ([], 0), "pins": lambda: {},
+            "pause": lambda now: {}, "record": lambda u: None,
+            "convergence": lambda root, rd: None,
+        }
+        rd_tick_over = MD.tick(_TMP, c_u, False, fx=dict(tick_fx_base, machine_load=lambda: over), now=NOW)
+        rd_tick_under = MD.tick(_TMP, c_u, False, fx=dict(tick_fx_base, machine_load=lambda: under), now=NOW)
+    finally:
+        if old_sd is None:
+            os.environ.pop("RM_DISPATCHER_STATE", None)
+        else:
+            os.environ["RM_DISPATCHER_STATE"] = old_sd
+    tick_rows_over = [(rd_tick_over.get("mods") or {}).get(m) or {} for m in mods]
+    tick_rows_under = [(rd_tick_under.get("mods") or {}).get(m) or {} for m in mods]
+    tick_over_waited = len(tick_rows_over) == 4 and all(r.get("decision") == "load_wait" for r in tick_rows_over)
+    tick_under_launched = len(tick_rows_under) == 4 and all(r.get("decision") == "would_launch" for r in tick_rows_under)
     return ok(all(a["admit"] and not a["takes_slot"] and a["slot"] == "builder_run" for a in admitted)
               and (not waited["admit"]) and waited["wait"] and "load" in waited["why"].lower()
               and launches_u == mods and launches_o == []
-              and all(r["decision"] == "load_wait" for r in rows_o),
+              and all(r["decision"] == "load_wait" for r in rows_o)
+              and tick_over_waited and tick_under_launched,
               "a-look-rides-on-its-run's-slot: all 4 looks start via MD.decide with 4/4 slots held when "
-              "load<line; over line waits (launches_u=%s; launches_o=%s)" % (launches_u, launches_o))
+              "load<line; over line waits (incl. via MD.tick) (launches_u=%s; launches_o=%s; tick_wait=%s; tick_go=%s)"
+              % (launches_u, launches_o, tick_over_waited, tick_under_launched))
 
 
 def t_a_look_with_no_live_run_takes_the_mods_slot():
