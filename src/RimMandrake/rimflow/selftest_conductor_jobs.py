@@ -86,6 +86,8 @@ def run_job(runner, job, clone, *, own_unit=False, exit_code=0):
             assert exc.code == exit_code, exc.code
         if (job / "cwd.txt").exists():
             make_clone.assert_not_called()
+        elif make_clone.called:
+            assert make_clone.call_args.kwargs.get("fetch") is True, "a new whole-job clone needs current origin"
     return json.loads((job / "done.json").read_text())
 
 
@@ -207,9 +209,18 @@ def t_whole_jobs_get_the_hang_guard():
         assert "hang guard" in state, state
 
 
+def t_whole_job_clones_fetch_current_source():
+    with tempfile.TemporaryDirectory() as path:
+        with patch.object(codex.CL.subprocess, "run", return_value=SimpleNamespace(
+                returncode=0, stdout=path + "\n", stderr="")) as clone:
+            assert codex.CL.make_clone("CONDUCTOR_JOB_TEST", {}, fetch=True) == path
+            assert "--slim" in clone.call_args.args[0] and "--fetch" in clone.call_args.args[0]
+
+
 def main():
     for test in (t_an_owned_clone_returns_with_its_work_saved, t_a_clone_stays_when_return_is_unsafe,
-                 t_a_borrowed_directory_stays, t_whole_jobs_get_the_hang_guard):
+                 t_a_borrowed_directory_stays, t_whole_jobs_get_the_hang_guard,
+                 t_whole_job_clones_fetch_current_source):
         test()
         print("PASS", test.__name__)
 

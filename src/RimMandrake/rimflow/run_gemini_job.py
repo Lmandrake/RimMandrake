@@ -53,7 +53,7 @@ def run(job):
     if not clone or not os.path.isdir(clone):
         if fixed:
             raise ValueError("run_gemini_job: cwd.txt names a missing directory")
-        clone = CL.make_clone(iid, {})
+        clone = CL.make_clone(iid, {}, fetch=True)
     result = {"state": "runner failed", "model": model}
     try:
         with open(clonef, "w", encoding="utf-8") as f:

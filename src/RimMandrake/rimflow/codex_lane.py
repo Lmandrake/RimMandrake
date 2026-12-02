@@ -1035,10 +1035,13 @@ def codex_prompt(job, clone, job_dir=None):
                          check_cmd=eff[4:] if eff.startswith("cmd:") else eff)
 
 
-def make_clone(iid, job):
+def make_clone(iid, job, *, fetch=False):
     name = "cx-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", iid.lower())[:30].strip("-"), int(time.time()))
-    r = subprocess.run([sys.executable, os.path.join(UTILS, "scratch_clone.py"), "clone", "codex lane " + iid,
-                        "--name", name, "--slim"], capture_output=True, text=True, timeout=GIT_TIMEOUT_S,
+    argv = [sys.executable, os.path.join(UTILS, "scratch_clone.py"), "clone", "codex lane " + iid,
+            "--name", name, "--slim"]
+    if fetch:
+        argv.append("--fetch")
+    r = subprocess.run(argv, capture_output=True, text=True, timeout=GIT_TIMEOUT_S,
                        stdin=subprocess.DEVNULL, cwd=REPO, env=dict(os.environ, RM_SEAT=os.environ.get("RM_SEAT") or "BENCH"))
     path = (r.stdout or "").strip().splitlines()[-1:] if r.returncode == 0 else []
     if not path or not os.path.isdir(path[0]):

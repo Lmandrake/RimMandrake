@@ -44,7 +44,7 @@ def run(job):
     with open(os.path.join(job, "item.txt"), encoding="utf-8") as f:
         iid = f.read().strip()
     fixed = working_directory(job)
-    clone = fixed or CL.make_clone(iid, {})
+    clone = fixed or CL.make_clone(iid, {}, fetch=True)
     result = {"state": "runner failed"}
     try:
         with open(os.path.join(job, "clone.txt"), "w", encoding="utf-8") as f:

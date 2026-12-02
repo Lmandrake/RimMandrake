@@ -28,6 +28,8 @@ process, so the runner checks for both before saving and again before removal.
 - **a clone stays when return is unsafe.** A live process, another active job unit, a Git operation, or a failed
   preservation step keeps the clone. The receipt gives the reason.
 - **a borrowed directory stays.** With `cwd.txt`, either runner uses that directory and reports it as borrowed.
+- **whole_job_clones_fetch_current_source.** Both runners fetch origin when making a new clone. On December 1,
+  both routed canary clones missed the published acceptance test because the local mirror was behind.
 - **whole_jobs_get_the_hang_guard.** Both provider calls receive a deadline of at least ten times
   the observed bridge run. Gemini starts another round only within the same job deadline.
 
