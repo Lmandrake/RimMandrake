@@ -300,10 +300,9 @@ def check_generator():
         return ["world_decal_rows.json has no rows"]
     with tempfile.TemporaryDirectory() as tmp:
         for name, row in rows.items():
-            for key in ("mod", "sheet", "grid", "palette", "glyphs"):
-                if key not in row:
-                    errs.append("%s: row lacks %s" % (name, key))
-            if errs:
+            missing = [key for key in ("mod", "sheet", "grid", "palette", "glyphs") if key not in row]
+            if missing:
+                errs.extend("%s: row lacks %s" % (name, key) for key in missing)
                 continue
             sheet = row["sheet"].split(" ")[0]
             if not os.path.exists(os.path.join(REPO, sheet)):
