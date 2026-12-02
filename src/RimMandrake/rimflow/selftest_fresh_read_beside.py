@@ -210,6 +210,53 @@ class ReaderTests(unittest.TestCase):
         with self.assertRaisesRegex(self.module.CouldNotLook, "must stay unflagged"):
             self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), [], ["code.py"])
 
+    def test_a_gap_repair_demonstrates_red_before_publishing(self):
+        code, test = self.paths
+        source = self.root / code
+        test_file = self.root / test
+        original = source.read_text()
+        session = "independent-session"
+        verdict = {
+            code: {"decision": "TEST GAP", "case": "A wrong printed value passes",
+                   "repair": "Assert that code.py prints fixed"},
+            test: {"decision": "PASS"},
+        }
+
+        def run_test():
+            return subprocess.run(["python3", test], cwd=self.root, capture_output=True, text=True)
+
+        def resume(_, prompt, *, resume):
+            self.assertEqual(resume, session)
+            self.assertIn("show red on a planted fault and green on the real code", prompt)
+            self.assertEqual(run_test().returncode, 0)
+            source.write_text("print('wrong')")
+            try:
+                red = run_test()
+            finally:
+                source.write_text(original)
+            if red.returncode == 0:
+                raise self.module.CouldNotLook("the proposed test stayed green on the planted fault")
+            self.assertIn("AssertionError", red.stderr)
+            self.git("add", test)
+            self.git("commit", "-qm", "Cover the printed value", "-m", f"Made-in-session: {resume}")
+            landed = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", landed)
+            return resume, landed
+
+        def repair(records):
+            return self.module.repair_with_codex(self.root, self.store, records)
+
+        with patch.object(self.module, "check_stops"), patch.object(self.module, "codex_call", side_effect=resume):
+            with self.assertRaisesRegex(self.module.CouldNotLook, "stayed green"):
+                self.read(lambda _: (session, verdict), repair=repair)
+            self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
+            self.assertEqual(self.git("rev-parse", "refs/remotes/origin/main"), self.sha)
+
+            test_file.write_text("import subprocess\nassert subprocess.check_output(['python3', 'code.py']).strip() == b'fixed'\n")
+            self.read(lambda _: self.fail("the sealed gap was read again"), repair=repair)
+        self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
+        self.assertEqual(self.git("diff", "--name-only", self.sha, "HEAD"), test)
+
     def test_blind_provider_refuses_a_tool_result(self):
         events = [{"type": "thread.started", "thread_id": "independent"},
                   {"type": "item.completed", "item": {"type": "command_execution"}},
@@ -284,6 +331,7 @@ def main():
         ReaderTests("test_a_fix_cannot_be_read_in_its_maker_session"),
         t_a_second_fix_ends_the_read(),
         ReaderTests("test_a_gap_keeps_its_file_unflagged"),
+        ReaderTests("test_a_gap_repair_demonstrates_red_before_publishing"),
         ReaderTests("test_blind_provider_refuses_a_tool_result"),
         t_the_stop_guard_reports_only_unread_fixes_made_here(),
     ))
