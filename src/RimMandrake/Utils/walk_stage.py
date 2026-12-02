@@ -816,21 +816,35 @@ ACCEPT = "walk_stage_accept.json"
 
 
 def _children_claude(root_pid):
-    """-> pids of claude processes that descend from root_pid (read from /proc)."""
+    """-> pids of claude processes that descend from root_pid (read from /proc, or ps where /proc is absent)."""
     kids, found = {}, []
-    for d in os.listdir("/proc"):
-        if not d.isdigit():
-            continue
-        try:
-            with open("/proc/%s/stat" % d) as f:
-                st = f.read()
-            comm = st[st.index("(") + 1:st.rindex(")")]
-            ppid = int(st[st.rindex(")") + 2:].split()[1])
-            with open("/proc/%s/cmdline" % d, "rb") as f:
-                cmd = f.read().replace(b"\0", b" ").decode("utf-8", "replace")
-        except (OSError, ValueError, IndexError):
-            continue
-        kids.setdefault(ppid, []).append((int(d), comm, cmd))
+    if os.path.isdir("/proc"):
+        for d in os.listdir("/proc"):
+            if not d.isdigit():
+                continue
+            try:
+                with open("/proc/%s/stat" % d) as f:
+                    st = f.read()
+                comm = st[st.index("(") + 1:st.rindex(")")]
+                ppid = int(st[st.rindex(")") + 2:].split()[1])
+                with open("/proc/%s/cmdline" % d, "rb") as f:
+                    cmd = f.read().replace(b"\0", b" ").decode("utf-8", "replace")
+            except (OSError, ValueError, IndexError):
+                continue
+            kids.setdefault(ppid, []).append((int(d), comm, cmd))
+    else:
+        r = subprocess.run(["ps", "-axo", "pid=,ppid=,args="], capture_output=True, text=True, check=True, timeout=30)
+        for line in (r.stdout or "").splitlines():
+            parts = line.strip().split(None, 2)
+            if len(parts) < 3:
+                continue
+            try:
+                pid, ppid = int(parts[0]), int(parts[1])
+            except ValueError:
+                continue
+            cmd = parts[2]
+            comm = os.path.basename(cmd.split(" ", 1)[0]) if cmd else ""
+            kids.setdefault(ppid, []).append((pid, comm, cmd))
     todo = [root_pid]
     while todo:
         p = todo.pop()

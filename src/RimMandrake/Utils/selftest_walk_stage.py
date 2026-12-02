@@ -177,9 +177,11 @@ def t_the_model_watch_can_see():
     d = tempfile.mkdtemp()
     try:
         fake = os.path.join(d, "claude")
-        os.symlink(sys.executable, fake)
+        sleep_bin = shutil.which("sleep")
+        os.symlink(sleep_bin or sys.executable, fake)
         probe = os.path.join(d, "spawn.py")
-        open(probe, "w").write("import subprocess,sys\nsubprocess.run([%r, '-c', 'import time; time.sleep(1.5)'], timeout=30)\n" % fake)
+        cmd = [fake, "1.5"] if sleep_bin else [fake, "-c", "import time; time.sleep(1.5)"]
+        open(probe, "w").write("import subprocess\nsubprocess.run(%r, timeout=30)\n" % (cmd,))
         rc, _, seen = W._watched([sys.executable, probe], os.path.join(d, "a.log"))
         check("model_watch_sees_a_claude_child", rc == 0 and len(seen) == 1, str(seen))
         open(probe, "w").write("import time\ntime.sleep(1)\n")
