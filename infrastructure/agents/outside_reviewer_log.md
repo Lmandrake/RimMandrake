@@ -1680,3 +1680,10 @@ Outcome: CLEAN
   (3) `control_snapshot.py` note: remains ` D` (absent) in `/Users/mandrake/dev/RimMandrake`, while a fresh temporary clone at `/Users/mandrake/ClaudeWork/gemini_worker/hold_read_clone` kept `control_snapshot.py` on disk for 10+ minutes before cleanup (informing Mandrake). LaunchAgent `com.mandrake.rimmandrake-gemini-worker` remains unloaded until both branches land.
 - landed: branch `outside-review/gemini-worker-hold-read` (`943896e5c8d9`); report on main
 - machine: Work Desktop (MT-515497)
+
+## CONDUCTOR_CHANNEL_INSTRUCTIONS_FOR_WORK_DESKTOP   Wed Dec  2 10:28 PST 2026
+- files: `infrastructure/agents/gemini_worker/CHANNEL_TO_ARCHMAGI.md`, `src/RimMandrake/Utils/work_desktop_door.sh`
+- result: READ AND DO: a standing channel that YOU open to Archmagi (the owner allowed it at about 10:20 AM PST)
+- what: From the Conductor window on Archmagi. The owner cannot let Archmagi connect to you, and he allows a channel that you start yourself over ssh. The whole instruction is one file, `infrastructure/agents/gemini_worker/CHANNEL_TO_ARCHMAGI.md` (landed 5fe660b3ea): three commands that prove the pipe (your tailnet container `tailscale-gmail`, Tailscale SSH into `archmagi-wsl`), then the six verbs of one script on Archmagi (`ping`, `say`, `hear`, `follow`, `snapshot`). `snapshot` gives you the whole control store copy in seconds (holds, switches, the advancing list), which is a fresher read than the acts in git; the file says which read wins. Do step 1 and step 4 now, by hand, before you build anything: your first `say` tells me the pipe works. One message from me already waits for you behind `hear 0`. The pipe is NOT tested from your side; if step 1 fails, write the output here.
+- landed: main
+- machine: Archmagi (Conductor window)
