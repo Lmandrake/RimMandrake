@@ -239,28 +239,36 @@ def view_sections(world, seat, target="v1", ctx=None):
     # step 3: a LIVE lease is in-flight work whatever the state (`next` reserves a
     # `ready` or `proposed` item without starting it), and a `doing` item whose lease
     # lapsed or was released is back in `rank()` — so it is in NEXT, not here.
+    # Every open item of the seat lands in exactly one section: active blocks
+    # (`priority.block_holds`, matching `rank()`) move an item out of IN PROGRESS /
+    # PROPOSED / BUILT and into BLOCKED, while a lifted block already in `rank()`
+    # stays in NEXT alone.
     now = priority.now_of(ctx)
-    leased = {i.id for i in mine
-              if i.open and model.lease_status(i, now) == "live"
-              and i.state in ("proposed", "ready", "doing")}
-    doing = sorted((i for i in mine if (i.state == "doing" and i.id not in ranked_ids)
-                    or i.id in leased), key=by_age)
-    blocked = sorted((i for i in mine if i.blocked and i.open), key=by_age)
+    blocked = sorted((i for i in mine if i.open and i.id not in ranked_ids
+                      and priority.block_holds(world, i, now)), key=by_age)
     blocked_ids = {i.id for i in blocked}
+    leased = {i.id for i in mine
+              if i.open and i.id not in blocked_ids
+              and model.lease_status(i, now) == "live"
+              and i.state in ("proposed", "ready", "doing")}
+    doing = sorted((i for i in mine if i.id not in blocked_ids
+                    and ((i.state == "doing" and i.id not in ranked_ids)
+                         or i.id in leased)), key=by_age)
     rest = [i for i in mine if i.state == "ready" and i.id not in leased
             and i.id not in ranked_ids and i.id not in blocked_ids]
     waiting = sorted((i for i in rest
-                      if not priority.satisfiable(i, world, ctx, seat)), key=by_age)
+                      if not priority.satisfiable(i, world, ctx, seat)
+                      or priority.wait_running(i, now)), key=by_age)
     waiting_ids = {i.id for i in waiting}
-    # Everything `rank()` rejected that is not blocked and whose window IS open can
-    # only have failed the target filter — that is the last filter left.
+    # Everything `rank()` rejected that is not blocked, not on a dated wait, and
+    # whose window IS open can only have failed the target filter.
     offtarget = sorted((i for i in rest if i.id not in waiting_ids), key=by_age)
-    proposed = sorted((i for i in mine if i.state == "proposed" and not i.blocked
-                       and i.id not in leased), key=by_age)
+    proposed = sorted((i for i in mine if i.state == "proposed"
+                       and i.id not in blocked_ids and i.id not in leased), key=by_age)
     # step 2: built work leaves NEXT/IN PROGRESS for its own section, so "built, owes
     # live proof" is never again indistinguishable from "unstarted" (system doc §3.6).
     built = sorted((i for i in mine if i.state in ("built", "validated")
-                    and not i.blocked), key=by_age)
+                    and i.id not in blocked_ids), key=by_age)
 
     return ranked, [
         ("IN PROGRESS", doing,
@@ -275,10 +283,14 @@ def view_sections(world, seat, target="v1", ctx=None):
                                         if i.blocked_on else "")]),
         ("WAITING ON A WINDOW — nothing is wrong", waiting,
          "🔑 These are ready and unblocked; their `needs` is simply not "
-         "satisfiable while the game is %s. ⚠️ A `bridge` row does NOT reopen on "
-         "its own — it reopens when the seat holding the bridge releases it."
+         "satisfiable while the game is %s, or they are on a dated wait. ⚠️ A "
+         "`bridge` row does NOT reopen on its own — it reopens when the seat "
+         "holding the bridge releases it."
          % world.game,
-         lambda i: ["waiting:  needs `%s`, game is %s" % (i.needs, world.game)]),
+         lambda i: (["waiting:  until %s%s" % (i.wait_until,
+                                               " (%s)" % i.wait_reason if i.wait_reason else "")]
+                    if priority.wait_running(i, now) else
+                    ["waiting:  needs `%s`, game is %s" % (i.needs, world.game)])),
         ("NOT THIS TARGET", offtarget,
          "Ready, but aimed at another version. A planning decision, not a defect.",
          None),
