@@ -18,12 +18,32 @@ Run:  python3 src/RimMandrake/MovingDunes/Source/selftest_moving_dunes_constants
 If the decompiled source is not on this machine the test SKIPS loudly (exit 0 with a
 SKIP line) rather than passing: an absent reference is ignorance, not a green light.
 """
+import os
 import re
 import sys
 from pathlib import Path
 
 # Not in the repo: the decompile is a large reference tree beside it.
-DECOMPILED = Path("/mnt/d/ClaudeWork/retired-trees/archmagi-dev-2026-10-27/reference/rimworld-decompiled")
+_DECOMP_CANDIDATES = (
+    "/mnt/d/ClaudeWork/rimmandrake/decomp/rw16/all",
+    r"D:\ClaudeWork\rimmandrake\decomp\rw16\all",
+    "/mnt/d/ClaudeWork/retired-trees/archmagi-dev-2026-10-27/reference/rimworld-decompiled",
+)
+
+
+def resolve_decompiled():
+    for env in ("RIMWORLD_DECOMPILED", "RW16_DECOMP"):
+        v = os.environ.get(env, "").strip()
+        if v:
+            return Path(v)
+    for c in _DECOMP_CANDIDATES:
+        p = Path(c)
+        if p.is_dir():
+            return p
+    return Path(_DECOMP_CANDIDATES[0])
+
+
+DECOMPILED = resolve_decompiled()
 
 CSHARP = Path(__file__).resolve().parent
 
@@ -41,27 +61,46 @@ def check(name, ok, detail):
         FAILURES.append(name)
 
 
-def read(rel):
-    p = DECOMPILED / rel
+def read(rel, root=None):
+    p = (root or DECOMPILED) / rel
     if not p.exists():
         return None
     return p.read_text(encoding="utf-8", errors="replace")
 
 
-def main():
-    if not DECOMPILED.is_dir():
-        print(f"SKIP  decompiled RimWorld source not found at {DECOMPILED} — "
-              "cannot verify the vanilla constants MovingDunes' patches ride. "
-              "This is ignorance, not a pass.")
-        return 0
+def check_csharp():
+    """Repo-local C# constant checks (run even when the vanilla decompile is absent)."""
+    modcs = (CSHARP / "MovingDunesMod.cs").read_text(encoding="utf-8")
+    check("MovingDunesMod still declares the decay constant as -1f/180f",
+          "VanillaAmbientSandDecay = -1f / 180f" in modcs,
+          "the C# and this test must name the same number, or the test guards nothing.")
+    kernelcs = (CSHARP / "Kernel" / "RM_DuneKernel.cs").read_text(encoding="utf-8")
+    check("RM_DuneKernel still declares CategoryBoundaries as { 0.03f, 0.25f, 0.5f, 0.75f }",
+          re.search(r"CategoryBoundaries\s*=\s*\{\s*0\.03f\s*,\s*0\.25f\s*,\s*0\.5f\s*,\s*0\.75f\s*\}", kernelcs) is not None,
+          "RM_DuneKernel.CategoryBoundaries must match the vanilla WeatherBuildupUtility boundaries checked below.")
 
+
+def main():
+    decompiled = resolve_decompiled()
     print("selftest_moving_dunes_constants")
 
+    # ---- 0. the C# side still says what this test asserts (runs offline without decompile) ---
+    check_csharp()
+
+    if not decompiled.is_dir():
+        print(f"SKIP  decompiled RimWorld source not found at {decompiled} — "
+              "cannot verify the vanilla constants MovingDunes' patches ride (UNMEASURED). "
+              "This is ignorance, not a pass.")
+        if FAILURES:
+            print("FAILED: " + ", ".join(FAILURES))
+            return 1
+        return 0
+
     # ---- 1. the ambient sand decay the AddDepth prefix recognises by value -------
-    steady = read("RimWorld/SteadyEnvironmentEffects.cs")
+    steady = read("RimWorld/SteadyEnvironmentEffects.cs", decompiled)
     if steady is None:
         print("SKIP  SteadyEnvironmentEffects.cs absent from the decompile.")
-        return 0
+        return 1 if FAILURES else 0
     decay_calls = re.findall(r"sandGrid\.AddDepth\(\s*c\s*,\s*(-1f\s*/\s*180f)\s*\)", steady)
     check("ambient sand decay is still -1f/180f, in SteadyEnvironmentEffects",
           len(decay_calls) >= 1,
@@ -76,10 +115,10 @@ def main():
           "and the suppression now covers less than it claims.")
 
     # ---- 2. the sand-terrain exclusion the CanHaveSand prefix re-implements ------
-    sandgrid = read("Verse/SandGrid.cs")
+    sandgrid = read("Verse/SandGrid.cs", decompiled)
     if sandgrid is None:
         print("SKIP  SandGrid.cs absent from the decompile.")
-        return 0
+        return 1 if FAILURES else 0
     check("SandGrid.CanHaveSand is still a private instance method taking an int",
           re.search(r"private\s+bool\s+CanHaveSand\s*\(\s*int\s+\w+\s*\)", sandgrid) is not None,
           "Patch_SandGrid_CanHaveSand targets exactly that signature via "
@@ -109,22 +148,16 @@ def main():
           "to tell which map a grid belongs to. Without it BOTH sand rules go inert.")
 
     # ---- 3. the movement-category boundaries the hysteresis avoids ---------------
-    buildup = read("Verse/WeatherBuildupUtility.cs")
+    buildup = read("Verse/WeatherBuildupUtility.cs", decompiled)
     if buildup is None:
         print("SKIP  WeatherBuildupUtility.cs absent from the decompile.")
-        return 0
+        return 1 if FAILURES else 0
     for boundary in ("0.03f", "0.25f", "0.5f", "0.75f"):
         check(f"buildup category boundary {boundary} still present",
               boundary in buildup,
-              "MapComponent_DuneField.CategoryBoundaries lists these so deposition "
+              "RM_DuneKernel.CategoryBoundaries lists these so deposition "
               "never rests a cell ON one. A stale list means path-cost recalc storms "
               "(design §6.2) come back, as a frame-rate bug nobody attributes here.")
-
-    # ---- 4. the C# side still says what this test asserts ------------------------
-    modcs = (CSHARP / "MovingDunesMod.cs").read_text(encoding="utf-8")
-    check("MovingDunesMod still declares the decay constant as -1f/180f",
-          "VanillaAmbientSandDecay = -1f / 180f" in modcs,
-          "the C# and this test must name the same number, or the test guards nothing.")
 
     print(f"\n{CHECKS - len(FAILURES)}/{CHECKS} checks passed")
     if FAILURES:
