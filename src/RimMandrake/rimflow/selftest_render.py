@@ -316,6 +316,35 @@ def t_view_ids_is_exactly_what_the_file_holds():
         "  view_ids only: %s\n  file only    : %s"
         % (sorted(got - on_disk), sorted(on_disk - got)))
     assert len(got) == 6, sorted(got)
+    all_h = headings(view())
+    assert len(all_h) == len(set(all_h)), "duplicate item headings in rendered view: %s" % all_h
+
+
+def t_blocked_doing_item_moves_to_blocked_once():
+    """Blocking a started item moves it out of IN PROGRESS into BLOCKED without duplicating it."""
+    file_item("DOING_THEN_BLOCKED_1", row=1)
+    emit(seat="BENCH", event="start", id="DOING_THEN_BLOCKED_1")
+    emit(seat="BENCH", event="block", id="DOING_THEN_BLOCKED_1", reason="waiting on fix")
+    render.render(quiet=True)
+    txt = view()
+    assert "DOING_THEN_BLOCKED_1" in headings(txt, "BLOCKED"), txt
+    assert "DOING_THEN_BLOCKED_1" not in headings(txt, "IN PROGRESS"), (
+        "a blocked doing item stayed in IN PROGRESS as well as BLOCKED")
+    assert headings(txt).count("DOING_THEN_BLOCKED_1") == 1, headings(txt)
+
+
+def t_read_time_released_block_is_in_next_not_blocked():
+    """An item whose --on blocker closed releases at read time: offered in NEXT, not duplicated in BLOCKED."""
+    file_item("BLOCKER_DONE_1", row=1)
+    file_item("RELEASED_WAITER_1", row=2)
+    emit(seat="BENCH", event="block", id="RELEASED_WAITER_1", reason="waits", on="BLOCKER_DONE_1")
+    emit(seat="BENCH", event="close", id="BLOCKER_DONE_1", sha="abc1234")
+    render.render(quiet=True)
+    txt = view()
+    assert "RELEASED_WAITER_1" in headings(txt, "NEXT"), txt
+    assert "RELEASED_WAITER_1" not in headings(txt, "BLOCKED"), (
+        "a read-time-released block was offered in NEXT and still listed in BLOCKED")
+    assert headings(txt).count("RELEASED_WAITER_1") == 1, headings(txt)
 
 
 def t_the_drift_table_counts_the_preview_not_every_item_ever_owned():
