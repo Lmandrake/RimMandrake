@@ -27,13 +27,14 @@ Titles, filenames, and inherited homes cannot supply this mark.
 Mark work limited to drawing, preparing, judging, or installing pictures for an
 existing design. When the same ticket also changes gameplay, file the drawing and
 its art install as a separate art ticket, and put the mechanics or new design on an
-unmarked game ticket. An install into a mod still needs that mod's owner hold lifted.
+unmarked game ticket. Follow standing rulings §Art runs on its own schedule for
+the scope of an art install.
 Read the install destination from the ticket's explicit mod home or repo paths.
 
-The mark sends art to the Workshop ticket queue. It bypasses the game pause
-before reading the pause setting or inferring game work from home or paths.
-Workshop status, intake, launch, bundles and hand send share this rule.
-`selftest_art_passes_game_pause.py` checks those routes while the pause is on.
+The mark sends art to the Workshop ticket queue. Workshop rows, bundle intake,
+and hand sends admit art during the game work pause and a mod owner hold.
+A mod's `pipe off` still applies to its art tickets. Non-art work still reads
+the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
 
 ## ACCEPTS (the only inputs this is built for)
 
@@ -476,3 +477,8 @@ Workshop status, intake, launch, bundles and hand send share this rule.
   (`reap` None). A chore that raises is a could-not-look line, never a lost tick.
 
 Later lists beside this page: `polish.md`.
+
+## Rule lines for CLAUDE.md
+
+- Art is its own class of work and runs on its own schedule. The game work pause, the one-mod-at-a-time order and a mod owner hold allow art runs, judging and `art install`. Full text is in `design/RimMandrake/standing_rulings.md` §Art runs on its own schedule.
+- On a held mod, use `art install` for pictures and limit def edits to the texture name or size. Builds, tests, live runs and stage advances stay held. Only the owner can replace a picture he kept.

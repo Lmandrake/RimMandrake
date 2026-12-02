@@ -393,6 +393,21 @@ review is now a secondary priority."*
   evening to prepare the finish of FlowWorks. He put no order between FlowWorks and later art work. His later words
   keep the art pipeline running, 2026-11-07: "It's ok to keep the art pipeline going".)
 
+## Art runs on its own schedule — owner, 2026-12-02
+
+The Conductor told him at about 12:22 AM PST: “I took 'Art is its own thing' to mean a hold on a mod does
+not hold its art, so I restarted it to draw, judge and install the missing views. Nothing else in a held mod moves.”
+He replied: “Nope you got it. Art for arts sake on its own schedule.”
+
+- Art is its own class of work. The game work pause, the one-mod-at-a-time order and a hold on a mod allow its art
+  pipeline runs, art judging and installation through `art install`. A held mod's art install can change the def lines
+  that name or size the new texture.
+- Nothing else moves on a held mod. Builds, tests, live runs and stage advances stay held.
+- Only the owner can replace a picture he KEPT.
+
+Ledger: `RIMMANDRAKE_PASS_ART_PAST_GAME_PAUSE_ROUTER_REFUSED_HIS_WORD` and
+`RIMMANDRAKE_PASS_ART_PAST_MOD_HOLD_HE_CONFIRMED_IT`.
+
 ## Draw order — owner, 2026-10-16 and 2026-11-08
 
 - More south draws in front, for every large pawn, building and plant, game-wide.
@@ -3255,7 +3270,7 @@ mod right now. They are poorly defined builds right now and the system choked at
   word".
 - **A new hold** is a row in the same file, with his words. `mod_owner_hold.py hold <Mod> --said "<his words>"` writes
   the row into the store and the file. Then publish `mod_owner_hold.json`. After a row is written by hand, run `./pipe
-  init --import` (safe to repeat). Then every launch refuses the mod, not only the tick.
+  init --import` (safe to repeat). The hold applies at launch. Art follows §Art runs on its own schedule.
 - **Design text on a held mod is allowed; the held mods will return** (owner, by question card, Thu 2026-11-19 ~5:35
   AM PST). He was asked after six hand-launched helpers wrote design tickets for FeverWood. Their briefs named no mod,
   so the hold never checked them. Picked "Design text is allowed"; his words: *"Design text is allowed, and we WILL

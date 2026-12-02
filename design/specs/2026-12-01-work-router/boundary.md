@@ -27,8 +27,9 @@ remaining rows into a details section. JSON holds the full available detail.
 check and prints the first refusal or an admissible receipt. Pickup still checks
 machine and account room. Art is recorded in the ledger home group as described
 in `design/specs/2026-11-23-list-dispatch/boundary.md`. The art mark passes the
-game pause on both send paths, even when the ticket names files in a
-non-advancing mod. Tested by `selftest_art_passes_game_pause.py`.
+game work pause and the mod owner hold on both send paths. The plan uses the
+Workshop's ready rows, which apply the same rule. Tested by
+`selftest_art_passes_game_pause.py`.
 
 ## PROMISES
 

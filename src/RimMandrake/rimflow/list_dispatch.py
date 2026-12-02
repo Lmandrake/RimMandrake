@@ -1332,12 +1332,24 @@ def _held(mod):
 
 def held_work(item, mods, items_dir):
     import mod_work
+    from list_home import is_art_work
 
     reading = mod_work.hold_reading(item, mods, items_dir)
-    for mod in dict.fromkeys((reading["mod"], *reading["names"])):
-        why = _held(mod)
-        if why:
-            return why
+    destinations = dict.fromkeys((reading["mod"], *reading["names"]))
+    if is_art_work(getattr(item, "home", None)):
+        import control as C
+
+        # Read explicit pipe stops even when an owner hold on the same mod masks them in mod_owner_hold.load().
+        scopes = {"mod:" + C.key(mod) for mod in destinations if mod}
+        if scopes:
+            for switch in C.switches():
+                if switch["layer"] == "control" and switch["scope"] in scopes:
+                    return C.describe(switch)
+    else:
+        for mod in destinations:
+            why = _held(mod)
+            if why:
+                return why
     return reading["unreadable"]
 
 

@@ -15,6 +15,7 @@ Pipeline page. Each promise has a test of its name in `src/RimMandrake/rimflow/s
 
 A ticket whose ledger home group is `art` uses the `art:<home>` system. An unplaced art ticket uses its own ID.
 Onboarding reads the `art` class, which defaults on and uses the normal launch gates and the home's host requirement.
+The mod owner hold and game work pause admit that class under standing rulings §Art runs on its own schedule.
 
 Words. A **system** is one home of `list_home.py` (`pipeline:<part>`, `game:<need>`, `machine:<name>`), one mod
 (`mod:<folder>`). A ticket that has no home takes its parent's home (`caused_by`, one hop, never a `mod:` home), else
@@ -74,7 +75,7 @@ bundle began), `routed` and `rehomed` (see their promises). A member with none o
   exactly one run whose brief lists the other three.
 - **each-limit-names-its-danger.** Each number in `work_bundle.py` names the danger it guards beside it.
 - **ready-members-only.** A hand launch takes the open members that are ready: not under another live lease, no dated
-  wait ahead, not blocked, not waiting on an open item, not refused since its last other event, not held by the owner.
+  wait ahead, not blocked, not waiting on an open item, not refused since its last other event, and passes the applicable owner holds.
   Each member left out is listed with its reason.
 - **one-live-bundle-per-system.** A launch for a system that has a `live` or `restarting` bundle is refused and names
   that bundle. In the lane, a ready item of a system whose bundle is live reads `bundle_live`; a member of the live

@@ -1075,7 +1075,8 @@ def hand_facts(iid, now):
     known = MW.mods() | set(LD._mods())
     mw = MW.reading(it, known, model.ITEMS)
     mod = mw.get("mod")
-    off, unreadable = LD._off(iid, mod, LD.work_of(it, mw))
+    work = LD.work_of(it, mw)
+    off, unreadable = LD._off(iid, mod, work)
     held = LD.held_work(it, known, model.ITEMS)
     def unit_live(unit):
         rec = DH.read_record(unit)
@@ -1086,7 +1087,7 @@ def hand_facts(iid, now):
     load = LD.load_now()
     return {"items": {iid: dict(SC.facts(items, it, now), title=it.title, effect=it.effect, mod=mod,
                                 off=off or LD._paused(now), off_unreadable=unreadable, held=held,
-                                needs=it.needs, home=(it.home or {}).get("home"), mod_work=mw,
+                                needs=it.needs, home=work["home"], group=work["group"], mod_work=mw,
                                 provider=getattr(it, "provider", None), claimed=model.lease_status(it, now) == "live")},
             "runs": {iid: dict(run, live=DH.item_held(iid) or run.get("live"))},
             "load": load.value if load.ok else None, "cores": os.cpu_count()}

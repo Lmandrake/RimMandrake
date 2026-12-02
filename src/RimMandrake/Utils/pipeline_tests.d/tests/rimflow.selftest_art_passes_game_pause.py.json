@@ -5,10 +5,12 @@
     "src/RimMandrake/rimflow/list_dispatch.py",
     "src/RimMandrake/rimflow/list_home.py",
     "src/RimMandrake/rimflow/mod_work.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/mod_owner_hold.py",
     "src/RimMandrake/rimflow/codex_lane.py",
     "src/RimMandrake/rimflow/work_router.py",
     "src/RimMandrake/rimflow/whole_jobs.py",
     "src/RimMandrake/rimflow/work_bundle.py"
   ],
-  "_why": "Real ledger art records bypass only the game work pause."
+  "_why": "Ledger art records pass the game work pause and mod owner hold while pipe stops still apply."
 }
