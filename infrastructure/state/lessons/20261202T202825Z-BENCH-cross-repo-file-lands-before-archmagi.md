@@ -1,0 +1,3 @@
+A RimMandrake commit that reads a new Lodestar file breaks Archmagi's timers until Archmagi's ~/dev/Lodestar clone pulls that file (its sync pull runs about every 25 min). On 2026-12-02 role_launch.py 6af70c91f7 (11:55 PST) needed sync/models.json from Lodestar d4e3becd (11:56 PST); Archmagi pulled it at 12:05:58 PST, and the ops pass at 12:00:23 PST read queues.designer UNMEASURED (models.json not found), so QUEUE_BLIND rang and an Operations run was spent. Land the Lodestar side first and pull it on Archmagi (ssh mandrake@archmagi-wsl 'git -C ~/dev/Lodestar pull --rebase') before you publish the RimMandrake commit that reads it.
+item: OPS_QUEUES_READING_RESTORE_HQXV
+home: skills/clone-landing-commits/SKILL.md
