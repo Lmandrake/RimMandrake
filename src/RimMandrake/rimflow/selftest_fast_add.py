@@ -4,6 +4,7 @@
 The real fast_add.py runs against a fake mod record in a temporary root, a fake hold list and fake runners for the
 ledger filing, ./publish and the launcher. Nothing here reads or writes the live ledger, the live hold list or a game.
 """
+import atexit
 import contextlib
 import io
 import json
@@ -21,6 +22,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
 
 FAILS = []
 TMP = tempfile.mkdtemp(prefix="selftest_fast_add_")
+atexit.register(shutil.rmtree, TMP, True)
 SAID = "Fast add mode. Let's develop this capability for simple tickets like this to not clog the whole pipeline up."
 DESIGN = ("Name: RIMMANDRAKE_BREAK_CRATE_UNDER_HEAVY_SITTER_WITH_CREAK\n"
           "Idea: a crate breaks under a pawn who is too heavy\n"
@@ -461,28 +463,30 @@ def t_the_template_holds_no_spend_figure():
 
 
 def main():
-    if FA is None:
-        print("FAIL %d" % len(FAILS))
-        return 1
-    t_open_files_one_ticket_with_his_words()
-    t_open_writes_one_brief_with_words_design_and_bar()
-    t_open_asks_the_launcher_for_one_worker()
-    t_open_refuses_a_held_mod_and_names_the_lift()
-    t_open_refuses_a_passed_version_and_writes_the_next_version_line()
-    t_open_refuses_a_bar_with_a_number()
-    t_open_refuses_a_mod_not_in_the_pipeline()
-    t_a_design_file_fault_of_form_is_repaired_or_handed_back()
-    t_a_dry_run_writes_and_launches_nothing()
-    t_a_second_fast_add_on_the_same_mod_is_accepted()
-    t_status_is_not_done_while_a_part_is_missing()
-    t_status_is_done_when_all_five_parts_hold()
-    t_status_of_an_unknown_fast_add_could_not_look()
-    t_adopt_takes_a_live_ticket_without_a_launch()
-    t_stop_records_why_and_sends_the_idea_on()
-    t_the_page_shows_each_open_fast_add_in_one_line()
-    t_the_brief_holds_every_rule_section_of_the_pilot()
-    t_the_template_holds_no_spend_figure()
-    shutil.rmtree(TMP, ignore_errors=True)
+    try:
+        if FA is None:
+            print("FAIL %d" % len(FAILS))
+            return 1
+        t_open_files_one_ticket_with_his_words()
+        t_open_writes_one_brief_with_words_design_and_bar()
+        t_open_asks_the_launcher_for_one_worker()
+        t_open_refuses_a_held_mod_and_names_the_lift()
+        t_open_refuses_a_passed_version_and_writes_the_next_version_line()
+        t_open_refuses_a_bar_with_a_number()
+        t_open_refuses_a_mod_not_in_the_pipeline()
+        t_a_design_file_fault_of_form_is_repaired_or_handed_back()
+        t_a_dry_run_writes_and_launches_nothing()
+        t_a_second_fast_add_on_the_same_mod_is_accepted()
+        t_status_is_not_done_while_a_part_is_missing()
+        t_status_is_done_when_all_five_parts_hold()
+        t_status_of_an_unknown_fast_add_could_not_look()
+        t_adopt_takes_a_live_ticket_without_a_launch()
+        t_stop_records_why_and_sends_the_idea_on()
+        t_the_page_shows_each_open_fast_add_in_one_line()
+        t_the_brief_holds_every_rule_section_of_the_pilot()
+        t_the_template_holds_no_spend_figure()
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
     print("FAIL %d" % len(FAILS) if FAILS else "PASS")
     return 1 if FAILS else 0
 
