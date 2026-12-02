@@ -2282,7 +2282,7 @@ def review_landed_fix(repo, changed, fresh_read, review_status_runner):
     return [p for p in paths if os.path.exists(os.path.join(repo, p))], errors
 
 
-def show_kept_record(repo, record, saved_status=None):
+def show_kept_record(repo, record, saved_status=None, slots=None):
     claims_path = os.path.join(repo, CLAIMS_REL)
     claims = read_claims(claims_path)
     if record not in claims:
@@ -2291,7 +2291,7 @@ def show_kept_record(repo, record, saved_status=None):
             _append_jsonl(claims_path, record)
     now = parse_iso(record["time"])
     if saved_status is None:
-        write_status(repo, now, ticket_in_hand=None, claims_records=claims)
+        write_status(repo, now, ticket_in_hand=None, claims_records=claims, slots=slots)
     else:
         saved_status.write_text(render_status(now, None, claims), encoding="utf-8")
 
@@ -2309,29 +2309,31 @@ def reviewed_bytes_changed(repo, pending, *revision):
     return bool(worker_git(repo, "diff", "--name-only", pending["tree"], *revision, "--", *code, env=env))
 
 
-def publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer):
+def publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, slots=None):
     record = pending["record"]
     base = worker_git(repo, "rev-parse", "HEAD").decode().strip()
     committed = worker_git(repo, "show", base + ":" + CLAIMS_REL).decode("utf-8")
     if any(json.loads(line) == record for line in committed.splitlines() if line.strip()):
         return True
-    show_kept_record(repo, record)
+    show_kept_record(repo, record, slots=slots)
     paths = [CLAIMS_REL, STATUS_REL]
     if record["outcome"] == "landed":
         if reviewed_bytes_changed(repo, pending, "HEAD"):
             review, errors = [], ["synced main changed the bytes the fresh reader saw"]
         else:
             review, errors = review_landed_fix(repo, pending["paths"], pending["fresh_read"], review_status_runner)
-        lines = ["result: LANDED (kept patch)", "sha: %s" % (record["sha"] or "already holds on main"),
-                 "machine: %s" % record["machine"]]
+        lines = pending.get("landed_log") or [
+            "result: LANDED (kept patch)", "sha: %s" % (record["sha"] or "already holds on main"),
+            "machine: %s" % record["machine"],
+        ]
         if errors:
             lines.append("review record note: %s" % "; ".join(errors))
         append_log_entry(repo, "%s   %s" % (record["ticket"], fmt_pacific(parse_iso(record["time"]))), lines)
         paths.extend([LOG_REL, *review])
     pending["cleanup"] = [base, paths]
     save_pending(folder, pending)
-    ok, output, _ = publisher("gemini-worker: record %s for %s" % (record["outcome"], record["ticket"]),
-                              sorted(set(paths)))
+    message = pending.get("landed_message") or ("gemini-worker: record %s for %s" % (record["outcome"], record["ticket"]))
+    ok, output, _ = publisher(message, sorted(set(paths)))
     if ok:
         pending.pop("cleanup")
         save_pending(folder, pending)
@@ -3105,6 +3107,29 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                 if head:
                     seen.add(head)
 
+    def publish_landed_slot(slot_id, slot_repo, work_key, claim_id, changed, fix_sha, fr_out, reason, log_delta, lines):
+        record = claim_end(work_key, machine, claim_id, now_fn(), "landed", reason,
+                           sha=fix_sha, log_lines_delta=log_delta + 1)
+        folder = Path(state_dir, "kept", claim_id)
+        folder.mkdir(parents=True, exist_ok=True)
+        tree = worker_git(slot_repo, "rev-parse", "HEAD^{tree}").decode().strip() if changed else None
+        message = "gemini-worker: landed %s (%s)" % (work_key, slot_id)
+        pending = {"record": record, "paths": changed, "tree": tree, "source_repo": slot_repo,
+                   "fresh_read": fr_out, "landed_log": lines, "landed_message": message}
+        save_pending(folder, pending)
+        with publish_lock:
+            ok, output = syn()
+            if ok:
+                snap = slot_status_snapshot()
+                snap[slot_id] = None
+                ok = publish_kept_record(repo, folder, pending, coord_pub, review_status_runner, printer, slots=snap)
+                output = "end record publish failed"
+            if not ok:
+                errors.append((message, output))
+                return False
+            (folder / "pending.json").unlink()
+        return True
+
     def acquire_next_work(slot_id):
         last_failed_head = None
         with slot_cond:
@@ -3269,6 +3294,9 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                                                    conductor_messages=conductor_messages)
                     session_dir = os.path.join(state_dir, "sessions", job_name, "%s-%d" % (slot_id, int(now_fn())))
                     log_before = count_log_lines(slot_repo)
+                    prog_rel = "%s/progress.md" % rel_dir
+                    prog_path = Path(slot_repo, prog_rel)
+                    original_progress = prog_path.read_bytes() if prog_path.is_file() else b""
 
                     timed_out = False
                     try:
@@ -3350,12 +3378,13 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                         outcome = {"slot": slot_id, "ticket": w_key, "action": "left", "reason": why_stalled}
                         continue
 
-                    # Ensure progress.md exists/has an entry and write receipt.json (state="done")
-                    prog_rel = "%s/progress.md" % rel_dir
-                    prog_abs = os.path.join(slot_repo, prog_rel)
-                    if not os.path.isfile(prog_abs):
-                        with open(prog_abs, "a", encoding="utf-8") as pf:
-                            pf.write("- %s: completed whole job session (%s)\n" % (fmt_pacific(now_fn()), slot_id))
+                    progress = prog_path.read_bytes() if prog_path.is_file() else b""
+                    if not progress.startswith(original_progress) or not progress[len(original_progress):].strip():
+                        with prog_path.open("ab") as pf:
+                            if progress and not progress.endswith(b"\n"):
+                                pf.write(b"\n")
+                            pf.write(("- %s: completed whole job session (%s)\n" %
+                                      (fmt_pacific(now_fn()), slot_id)).encode("utf-8"))
                     rec_rel = write_whole_job_receipt(slot_repo, job_name, "done",
                                                       started_at=started_at, ended_at=now_fn(), why="DONE.md written")
                     changed = sorted(set(changed + [prog_rel, "%s/DONE.md" % rel_dir, rec_rel]))
@@ -3434,30 +3463,14 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                                    "reason": record["reason"]}
                         continue
 
-                    def _mark_wj_landed():
-                        review_paths, review_errors = review_landed_fix(repo, changed, fr_out, review_status_runner)
-                        end_now = now_fn()
-                        append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
-                                         now=end_now, outcome="landed", reason="DONE.md landed",
-                                         sha=fix_sha, log_lines_delta=log_delta + 1)
-                        log_lines = [
-                            "result: LANDED (whole job)",
-                            "item: %s" % job_info["item_id"],
-                            "done: %s/DONE.md" % rel_dir,
-                            "sha: %s" % (fix_sha or "no-file-change"),
-                            "machine: %s (%s)" % (machine, slot_id),
-                        ]
-                        if review_errors:
-                            log_lines.append("review record note: %s" % "; ".join(review_errors))
-                        append_log_entry(repo, "%s   %s" % (w_key, fmt_pacific(end_now)), log_lines)
-                        snap = slot_status_snapshot()
-                        snap[slot_id] = None
-                        write_status(repo, end_now, ticket_in_hand=None,
-                                     claims_records=read_claims(claims_path), slots=snap)
-                        return [CLAIMS_REL, LOG_REL, STATUS_REL] + review_paths
-
-                    publish_bookkeeping("gemini-worker: landed whole job %s (%s)" % (job_name, slot_id), _mark_wj_landed)
-                    outcome = {"slot": slot_id, "ticket": w_key, "job": job_name, "action": "landed", "sha": fix_sha}
+                    recorded = publish_landed_slot(
+                        slot_id, slot_repo, w_key, claim_id, changed, fix_sha, fr_out, "DONE.md landed", log_delta,
+                        ["result: LANDED (whole job)", "item: %s" % job_info["item_id"],
+                         "done: %s/DONE.md" % rel_dir, "sha: %s" % (fix_sha or "no-file-change"),
+                         "machine: %s (%s)" % (machine, slot_id)],
+                    )
+                    outcome = {"slot": slot_id, "ticket": w_key, "job": job_name,
+                               "action": "landed" if recorded else "publish_failed", "sha": fix_sha}
                     continue
 
                 # Standard marked or unmarked checked ticket flow
@@ -3622,29 +3635,13 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                                        "reason": record["reason"]}
                             continue
 
-                    def _mark_landed():
-                        review_paths, review_errors = review_landed_fix(repo, changed, fr_out, review_status_runner)
-                        end_now = now_fn()
-                        append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
-                                         now=end_now, outcome="landed", reason="outcome check holds",
-                                         sha=fix_sha, log_lines_delta=log_delta + 1)
-                        log_lines = [
-                            "result: LANDED",
-                            "sha: %s" % (fix_sha or "no-file-change"),
-                            "outcome check: holds",
-                            "machine: %s (%s)" % (machine, slot_id),
-                        ]
-                        if review_errors:
-                            log_lines.append("review record note: %s" % "; ".join(review_errors))
-                        append_log_entry(repo, "%s   %s" % (it.id, fmt_pacific(end_now)), log_lines)
-                        snap = slot_status_snapshot()
-                        snap[slot_id] = None
-                        write_status(repo, end_now, ticket_in_hand=None,
-                                     claims_records=read_claims(claims_path), slots=snap)
-                        return [CLAIMS_REL, LOG_REL, STATUS_REL] + review_paths
-
-                    publish_bookkeeping("gemini-worker: landed %s (%s)" % (it.id, slot_id), _mark_landed)
-                    outcome = {"slot": slot_id, "ticket": it.id, "action": "landed", "sha": fix_sha}
+                    recorded = publish_landed_slot(
+                        slot_id, slot_repo, w_key, claim_id, changed, fix_sha, fr_out, "outcome check holds", log_delta,
+                        ["result: LANDED", "sha: %s" % (fix_sha or "no-file-change"),
+                         "outcome check: holds", "machine: %s (%s)" % (machine, slot_id)],
+                    )
+                    outcome = {"slot": slot_id, "ticket": it.id,
+                               "action": "landed" if recorded else "publish_failed", "sha": fix_sha}
                 else:
                     if changed:
                         rev_fn(changed)

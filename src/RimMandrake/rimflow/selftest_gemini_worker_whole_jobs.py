@@ -144,8 +144,9 @@ def t_whole_job_folder_is_claimed_once_run_and_lands_done_md():
         encoding="utf-8",
     )
     (job_dir / "request.json").write_text(json.dumps({"model": "gemini-4-neon-low"}), encoding="utf-8")
+    (job_dir / "progress.md").write_text("- queued\n", encoding="utf-8")
     publish_repo(coord, "Conductor commits whole job",
-                 [job_rel + "/item.txt", job_rel + "/prompt.md", job_rel + "/request.json"])
+                 [job_rel + "/item.txt", job_rel + "/prompt.md", job_rel + "/request.json", job_rel + "/progress.md"])
 
     sessions = []
 
@@ -154,7 +155,6 @@ def t_whole_job_folder_is_claimed_once_run_and_lands_done_md():
         assert model == "gemini-4-neon-low", model
         assert "{clone}" not in prompt and "{job}" not in prompt, prompt
         out_job = Path(cwd) / job_rel
-        (out_job / "progress.md").write_text("- audited pipeline notes\n", encoding="utf-8")
         (out_job / "DONE.md").write_text("# Done\nAll notes audited.\n", encoding="utf-8")
         (Path(cwd) / "docs").mkdir(exist_ok=True)
         (Path(cwd) / "docs" / "audit_note.md").write_text("audited\n", encoding="utf-8")
@@ -183,7 +183,8 @@ def t_whole_job_folder_is_claimed_once_run_and_lands_done_md():
     sync_repo(coord)
     assert (coord / job_rel / "DONE.md").is_file()
     assert "All notes audited." in (coord / job_rel / "DONE.md").read_text(encoding="utf-8")
-    assert (coord / job_rel / "progress.md").is_file()
+    progress = (coord / job_rel / "progress.md").read_text(encoding="utf-8")
+    assert progress.startswith("- queued\n") and len(progress.splitlines()) > 1, progress
     receipt = json.loads((coord / job_rel / "receipt.json").read_text(encoding="utf-8"))
     assert receipt["attempt"] == job_name and receipt["state"] == "done", receipt
     with patch.object(WJ.LD, "REPO", str(coord)):

@@ -1021,6 +1021,41 @@ def t_publish_failure_keeps_finished_fix_and_retries_without_another_session():
     assert ticket not in (repo / GW.STATUS_REL).read_text().split("## Waiting for Conductor", 1)[1]
 
 
+def t_landed_fix_recovers_failed_end_record():
+    import selftest_gemini_worker_slots as S
+
+    GW = _gw()
+    upstream, coord, state = S._make_git_fixture("end_record_retry")
+    sync, publish, _ = S._make_git_sync_and_publish(upstream)
+    ticket = "RM_END_RETRY"
+    sessions = []
+
+    def session(_prompt, _model, checkout, _session_dir, timeout=None):
+        sessions.append(checkout)
+        Path(checkout, "result.txt").write_text("DONE\n", encoding="utf-8")
+        return {"rc": 0}
+
+    def fail_end(repo, message, paths):
+        if message.startswith("gemini-worker: landed"):
+            return False, "connection lost during end publish", None
+        return publish(repo, message, paths)
+
+    args = dict(repo=str(coord), state_dir=str(state), slots=1, now_fn=lambda: NOW,
+                signin_check=lambda: (True, "ok"), syncer=lambda: sync(coord), slot_syncer=sync,
+                events_reader=lambda: [_ev_file(ticket, effect="path-has:result.txt::DONE")],
+                session_runner=session)
+    first = GW.run_slots_pass(slot_publisher=fail_end, **args)
+    sync(coord)
+    assert (coord / "result.txt").is_file()
+    assert ticket in GW.replay_claims(GW.read_claims(coord / GW.CLAIMS_REL))["active"]
+    GW.run_slots_pass(slot_publisher=publish, **args)
+    sync(coord)
+    claims = GW.read_claims(coord / GW.CLAIMS_REL)
+    assert [r["event"] for r in claims] == ["take", "end"], (first, claims)
+    assert claims[0]["claim_id"] == claims[1]["claim_id"] and claims[1]["outcome"] == "landed", claims
+    assert len(sessions) == 1, sessions
+
+
 def t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap():
     import selftest_gemini_worker_slots as S
     S.t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap()
@@ -1149,6 +1184,7 @@ def main():
         t_concurrent_fresh_reads_keep_separate_verdicts,
         t_status_file_reports_pass_and_lands_only_on_results,
         t_publish_failure_keeps_finished_fix_and_retries_without_another_session,
+        t_landed_fix_recovers_failed_end_record,
         t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
         t_slots_never_overlap_tickets_naming_same_file,
         t_wedged_slot_ends_by_hang_guard_without_blocking_other_slots,

@@ -312,6 +312,7 @@ def t_wedged_slot_ends_by_hang_guard_without_blocking_other_slots():
 
     def fake_session(prompt, model, cwd, session_dir, timeout=None):
         if "RM_WEDGE_1" in prompt:
+            assert timeout == 0.35, timeout
             # Stay wedged until both fast tickets finish (or guard timeout), proving it never blocks other slots
             both_fast_done.wait(timeout=5.0)
             time.sleep(0.05)
