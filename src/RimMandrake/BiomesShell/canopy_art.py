@@ -164,6 +164,8 @@ def main(argv=None):
         sheet.save(a.sheet)
         print("SHEET", a.sheet)
     if a.defName in PAINTED and not a.dry_run and not a.over_painted:
+        if a.sheet:
+            return 0
         print(f"REFUSED {a.defName}: its trunk and canopy pools are painted art; stand-ins would replace them. "
               "Pass --over-painted to replace them anyway, or --dry-run to look.", file=sys.stderr)
         return 2
