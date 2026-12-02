@@ -41,6 +41,9 @@ def proc_start(pid: int) -> str | None:
     """Field 22 of /proc/<pid>/stat: the start time that tells a reused pid from the one we recorded. GONE = no such
     process; None = it could not be read, which proves nothing."""
     try:
+        if not os.path.isdir("/proc"):
+            os.kill(pid, 0)
+            return None
         with open(f"/proc/{pid}/stat", encoding="utf-8", errors="replace") as f:
             return f.read().rpartition(")")[2].split()[19]
     except (FileNotFoundError, ProcessLookupError):
