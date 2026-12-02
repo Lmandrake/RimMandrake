@@ -38,8 +38,11 @@ def compile_set(csproj):
     return edci_false, files
 
 def read(p):
-    try: return open(p, encoding='utf-8-sig', errors='replace').read()
-    except OSError: return ''
+    try:
+        with open(p, encoding='utf-8-sig', errors='replace') as fh:
+            return fh.read()
+    except OSError:
+        return ''
 
 def defaults_check(text):
     """Pair `public static T name = init;` with Scribe_Values.Look(ref name, "key", default)."""
@@ -98,9 +101,11 @@ def main():
     stamps = stamp_status(root)
     rows = []
     for cs in sorted(glob.glob(os.path.join(root, 'src', '**', '*.csproj'), recursive=True)):
-        if '/obj/' in cs or '/_Shared/' in cs: continue
+        cs_norm = cs.replace('\\', '/')
+        if '/obj/' in cs_norm or '/_Shared/' in cs_norm: continue
         d = os.path.dirname(cs)
-        srcs = [p for p in glob.glob(os.path.join(d, '**', '*.cs'), recursive=True) if '/obj/' not in p and '/bin/' not in p]
+        srcs = [p for p in glob.glob(os.path.join(d, '**', '*.cs'), recursive=True)
+                if '/obj/' not in p.replace('\\', '/') and '/bin/' not in p.replace('\\', '/')]
         texts = {p: read(p) for p in srcs}
         has_kit_anywhere = any('SettingsKit' in t for t in texts.values())
         settings_files = [p for p, t in texts.items() if re.search(r':\s*ModSettings\b', t) or re.search(r'class\s+\w+\s*:\s*Mod\b', t)]
