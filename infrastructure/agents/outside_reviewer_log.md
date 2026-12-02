@@ -1624,3 +1624,10 @@ Outcome: CLEAN
 - what: Owner (Mandrake) noted at 09:31 PST that he had to manually tell this Work Desktop session at 07:50 PST to pick up `RIMMANDRAKE_RUN_GEMINI_WORKER_SLOTS_SIDE_BY_SIDE_ONE_TICKET_AT_A_TIME_TODAY` and `RIMMANDRAKE_WIDEN_GEMINI_WORKER_TO_WHOLE_JOBS_AND_UNMARKED_CHECKED_TICKETS`. That is not supposed to happen. Root cause: LaunchAgent `com.mandrake.rimmandrake-gemini-worker` remained unloaded overnight after the 2026-12-01 23:10 PST stop order on `RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX`, with no automatic resume after Archmagi landed `96f40234b868` at 00:17 PST.
 - landed: main
 - machine: Work Desktop (MT-515497)
+
+## WORK_DESKTOP_CONTROL_SNAPSHOT_BLOCKER   Wed Dec  2 09:42 PST 2026
+- files: `src/RimMandrake/rimflow/gemini_worker.py`, `src/RimMandrake/rimflow/mod_owner_hold.py`, `src/RimMandrake/rimflow/mod_owner_hold.json`
+- result: BLOCKED (LaunchAgent left unloaded to avoid crash loop)
+- what: Testing `python3 src/RimMandrake/rimflow/gemini_worker.py select` on Work Desktop (`MT-515497`) after syncing `origin/main` (`c0cb05e837`) failed immediately with `ModuleNotFoundError: No module named 'control_snapshot'` from `mod_owner_hold.py:145` (`read_held_mods`). Two linked blockers from overnight Control store migration (`7eb0839ba5`): (1) `mod_owner_hold.json` is now a stub pointing to Archmagi's `control.db` / `control_snapshot.py`, and Work Desktop receives no control snapshot push; (2) `src/RimMandrake/rimflow/control_snapshot.py` is absent from disk on Work Desktop (vanished after restore; cause unconfirmed without root read). Refusing to fall back to empty holds (would violate fail-closed hold guard). Needs either a git-committed/pushed read-only held-mods export or snapshot readable on Work Desktop before reloading `com.mandrake.rimmandrake-gemini-worker`.
+- landed: main
+- machine: Work Desktop (MT-515497)
