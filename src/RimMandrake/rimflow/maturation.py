@@ -3790,6 +3790,8 @@ def round_scope(root, mod, tt=None, rec=None):
     bars = [b for b in (tt or {}).get("bars") or [] if isinstance(b, dict) and b.get("id")]
     tests = (tt or {}).get("tests") or {}
     prev = ((rec or {}).get("seeded") or {}).get("from_version")
+    if prev == UNM:
+        prev = None
     out = {"first": not prev, "previous": prev, "tag": PASS_TAG % (mod, prev) if prev else None, "in": [], "out": [],
            "why": {}, "could_not_look": None}
 
