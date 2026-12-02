@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "e318ceae9952393eaccdf06ed7ba45ddfc5b74e8dab81c2707d9c39223adfcee",
+  "mod": "Pyrelands",
+  "version": "0.2.0",
+  "subject": "polish: check the furnace-beast roof exemption's mod guard",
+  "paths": [
+    "design/concepts/Pyrelands/checks/selftest_furnace_roof_guard.py",
+    "design/concepts/Pyrelands/version/polish.md"
+  ],
+  "reads": [
+    "gemini"
+  ],
+  "offline": {
+    "design/concepts/Pyrelands/checks/selftest_furnace_roof_guard.py": {
+      "ran": true,
+      "result": "PASS",
+      "rc": 0,
+      "last": "PASS: furnace-beast roof exemption is guarded by mandrake.rm.hugethings",
+      "command": "python3 design/concepts/Pyrelands/checks/selftest_furnace_roof_guard.py",
+      "build": "5ccf390a393577cb1a5c",
+      "at": "2026-12-02T07:30:16+00:00",
+      "margins": [],
+      "seconds": 0.028
+    }
+  },
+  "visual": false,
+  "deferred": [],
+  "at": "2026-12-02T07:32:06+00:00"
+}
