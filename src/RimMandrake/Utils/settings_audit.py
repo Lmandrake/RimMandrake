@@ -166,10 +166,31 @@ def main():
     for r in withs: out.append(f'| {r["mod"]} | {r["status"]} | {r["kit"]} | {r.get("masters","-")} | {r.get("defaults_checked",0)} | {"; ".join(r["notes"])} |')
     # sanity probe
     probe = [r for r in withs if r['mod'].endswith('ShipMemory')]
-    out.append(f'\n## Sanity probe\n\nShipMemory (known to have a SettingsKit screen) found: {bool(probe) and probe[0]["kit"]}')
-    txt = '\n'.join(out) + '\n'
-    if a.out: open(a.out, 'w').write(txt)
-    else: print(txt)
-    if not (probe and probe[0]['kit']): print('SANITY PROBE FAILED', file=sys.stderr); return 2
+    probe_ok = bool(probe) and probe[0]['kit']
+    if a.json:
+        payload = {
+            'summary': {
+                'csproj_scanned': len(rows),
+                'with_settings': len(withs),
+                'using_kit': sum(1 for r in withs if r['kit']),
+                'ok': sum(1 for r in withs if r['status'] == 'OK'),
+                'fail': sum(1 for r in withs if r['status'] == 'FAIL'),
+                'masters_declared': sum(1 for r in withs if r.get('masters') == 'declared'),
+                'masters_undeclared': sum(1 for r in withs if r.get('masters') == 'UNDECLARED'),
+                'defaults_checked': sum(r.get('defaults_checked', 0) for r in withs),
+                'sanity_probe_ok': probe_ok,
+            },
+            'rows': rows,
+        }
+        txt = json.dumps(payload, indent=2) + '\n'
+    else:
+        out.append(f'\n## Sanity probe\n\nShipMemory (known to have a SettingsKit screen) found: {probe_ok}')
+        txt = '\n'.join(out) + '\n'
+    if a.out:
+        with open(a.out, 'w', encoding='utf-8') as fh:
+            fh.write(txt)
+    else:
+        print(txt, end='' if a.json else '\n')
+    if not probe_ok: print('SANITY PROBE FAILED', file=sys.stderr); return 2
     return 0
 if __name__ == '__main__': sys.exit(main())
