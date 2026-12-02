@@ -3,8 +3,8 @@
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from io import StringIO
 import os
-from pathlib import Path
 import shlex
+from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -61,68 +61,47 @@ def run_file(commits, root):
     import fresh_reader as FR
     import new_machinery_review as NR
 
-    filed, ids = [], set()
-
-    def submit(argv, root):
-        filed.append(argv)
-        ids.add(argv[3])
-        return 0
-
-    def review_status(argv):
-        p = argv[-1]
-        return subprocess.CompletedProcess(argv, int(p != CLEAN), f"{'DIRTY' if p != CLEAN else 'READ-CLEAN'} {p}")
-
-    holds = FR.holds
-    with (patch.object(NR, "submit", submit), patch.object(NR, "review_tickets", return_value=ids),
-          patch.object(NR, "landed_refusal", return_value=None)):
-        with patch.object(FR, "holds", side_effect=lambda sha, paths: holds(
-                sha, paths, runner=review_status, flagged=lambda p: "older" if p == FLAGGED else None)):
-            with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
-                args = ["file", *commits]
-                result = NR.main(args, root=root, env={"RM_ROLE_UNIT": WRITER})
-                repeated = NR.main(args, root=root, env={"RM_ROLE_UNIT": WRITER})
-    return result, repeated, filed
+    reads = []
+    with patch.object(FR, "read_published", side_effect=lambda root, sha, paths: reads.append((sha, paths)) or 0):
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            result = NR.main(["file", *commits, "--maker", WRITER], root=root)
+    return result, reads
 
 
 def ticket(commits, root):
-    rc, retry, filed = run_file(commits, root)
-    assert (rc, retry, len(filed)) == (0, 0, 1), (rc, retry, filed)
-    argv = filed[0]
-    fields = dict(zip(argv[4::2], argv[5::2]))
-    return argv[3], {"state": "proposed", "effect": fields["--effect"], "verdict": "fails",
-                     "title": fields["--title"], "out": "DIRTY", "depth": 0, "waits_on": []}
+    """A historical ticket already in the ledger when the live reading route arrived."""
+    import new_machinery_review as NR
+
+    sha = commits[-1]
+    iid = f"RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_{sha[:10].upper()}_BLIND"
+    return iid, {"state": "proposed", "effect": f"cmd:python3 {NR.TOOL} holds {OTHER} {SCRIPT}", "verdict": "fails",
+                 "title": f"{NR.PREFIX}{OTHER} {SCRIPT} (written by {WRITER})", "out": "DIRTY", "depth": 0,
+                 "waits_on": []}
 
 
-def t_a_run_that_adds_a_pipeline_script_files_one_review_ticket():
+def t_a_run_that_adds_a_pipeline_script_reads_it_beside_the_run():
     import brief_new as BN
     import detached_helper as DH
     import fixer_rule as rules
-    import model
-    import new_machinery_review as NR
 
     with history() as (root, first, second, _, _):
-        iid, it = ticket([first, second], root)
-    assert not model.mint_problems(iid, set()), iid
-    assert NR.parse_title(it["title"]) == ([OTHER, SCRIPT], WRITER), it
+        got = run_file([first, second], root)
+    assert got == (0, [(first, sorted([SCRIPT, CLEAN, FLAGGED])), (second, [OTHER])]), got
     assert rules.NEW_MACHINERY_RULE in DH.FOOTER
     for kind in BN.KINDS:
-        assert rules.NEW_MACHINERY_RULE in BN.skeleton(kind, iid), kind
+        assert rules.NEW_MACHINERY_RULE in BN.skeleton(kind, "TEST_ITEM"), kind
 
 
 def t_a_list_row_is_data_not_machinery():
-    """A row file of pipeline_tests.d or boundary_pages.d (one file per row) is data: a run that adds rows files no
-    review of them (2026-11-30: the split added 949 row files and the review's title outgrew the ledger line)."""
-    import new_machinery_review as NR
-
     with history(rows=True) as (root, first, second, _, _):
-        iid, it = ticket([first, second], root)
-    assert NR.parse_title(it["title"]) == ([OTHER, SCRIPT], WRITER), it
+        got = run_file([first, second], root)
+    assert got == (0, [(first, sorted([SCRIPT, CLEAN, FLAGGED])), (second, [OTHER])]), got
 
 
-def t_a_run_that_only_edits_files_none():
+def t_the_legacy_command_reads_additions_only():
     with history() as (root, _, _, edited, unpublished):
-        assert run_file([edited], root) == (0, 0, [])
-        assert run_file([unpublished], root) == (2, 2, [])
+        assert run_file([edited], root) == (0, [])
+        assert run_file([unpublished], root) == (2, [])
 
 
 def t_the_lane_offers_the_review_ticket():
@@ -243,8 +222,8 @@ def t_the_writing_run_is_never_the_reviewer():
 
 
 def main():
-    tests = [t_a_run_that_adds_a_pipeline_script_files_one_review_ticket, t_a_list_row_is_data_not_machinery,
-             t_a_run_that_only_edits_files_none,
+    tests = [t_a_run_that_adds_a_pipeline_script_reads_it_beside_the_run, t_a_list_row_is_data_not_machinery,
+             t_the_legacy_command_reads_additions_only,
              t_the_lane_offers_the_review_ticket, t_the_reviews_of_a_day_fold_into_one_bundle,
              t_the_ticket_check_holds_on_a_review_record,
              t_the_writing_run_is_never_the_reviewer]

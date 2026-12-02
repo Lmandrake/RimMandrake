@@ -1,4 +1,4 @@
-# Boundary: a writing run files the blind review of new machinery
+# Boundary: new machinery is read beside its writing run
 
 Code: `src/RimMandrake/rimflow/new_machinery_review.py`.
 Tests: `src/RimMandrake/rimflow/selftest_new_machinery_review.py`.
@@ -11,16 +11,13 @@ Tests: `src/RimMandrake/rimflow/selftest_new_machinery_review.py`.
 
 ## DOES NOT SURVIVE
 
-- **a-run-that-does-not-file.** As with the fresh reader, the standing lines in the brief bind the writing run to
-  file before it ends.
-- **a-filing-that-cannot-land.** The tool returns the filing refusal. Retry with the same published commits.
+- An unavailable reader leaves the read unfinished. Retry the same published commit through the inline reader.
 
 ## PROMISES
 
-- **a-run-that-adds-a-pipeline-script-files-one-review-ticket.** One filing covers the run's new matching paths.
-  It leaves out READ-CLEAN and FLAGGED paths and repeats of the same filing. Every brief carries the rule.
-- **a-run-that-only-edits-files-none.** Modifications alone file nothing. Unmatched paths and paths no longer on
-  origin/main file nothing.
+- **a-run-that-adds-a-pipeline-script-reads-it-beside-the-run.** The same independent read covers each new matching
+  file at its published commit. The older `file` command goes through the same reader and opens no ticket.
+- **the-legacy-command-reads-additions-only.** Edits, unmatched paths and paths removed from origin/main add no work.
 - **the-lane-offers-the-review-ticket.** With room and the normal gates open, the lane starts an Opus run that did
   not write the files. The brief names the files, their boundary pages and their tests, and assigns
   `roles/code_review.md`. The dispatcher reads the page and test locations. The reviewer runs the tests and starts
@@ -39,6 +36,5 @@ Tests: `src/RimMandrake/rimflow/selftest_new_machinery_review.py`.
 
 ## LIFE CYCLES
 
-- The writer publishes its changes and files one ticket. The lane starts the blind review. A clean read records
-  READ-CLEAN. A significant fix goes through the existing fresh-reader ticket. When every file has a record,
-  the lane can close the initial review ticket.
+- The writer publishes and waits for the sealed read. For review tickets already in the ledger, the lane keeps
+  both their briefs and their record checks.

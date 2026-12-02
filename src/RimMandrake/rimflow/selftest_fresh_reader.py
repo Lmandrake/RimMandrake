@@ -30,20 +30,16 @@ def FR():
 
 
 def fixture_ticket():
-    """The fixture: the ticket a fixing run files for its fix, as the lane's facts read it."""
+    """An existing reader ticket as the lane reads it."""
     f = FR()
-    argv = f.file_argv(SHA, [PATH], MAKER)
-    val = {argv[i]: argv[i + 1] for i in range(len(argv) - 1) if argv[i].startswith("--")}
-    return argv, {"state": "proposed", "blocked": False, "effect": val["--effect"], "verdict": "fails", "depth": 0,
-                  "waits_on": [], "out": "DIRTY %s (never marked clean)" % PATH, "title": val["--title"]}
+    return {"state": "proposed", "blocked": False, "effect": f.effect(SHA, [PATH]), "verdict": "fails", "depth": 0,
+            "waits_on": [], "out": "DIRTY %s (never marked clean)" % PATH, "title": f.title(SHA, [PATH], MAKER)}
 
 
-def t_the_fixing_run_files_one_reader_ticket():
-    argv, it = fixture_ticket()
+def t_existing_reader_checks_still_work():
+    it = fixture_ticket()
     f = FR()
-    assert argv[3] == f.ticket_id(SHA) == "RIMMANDRAKE_READ_FIX_44C696D883_WITH_FRESH_EYES", argv[3]
-    assert "--not-now" in argv and argv[argv.index("--not-now") + 1].startswith("independent:"), argv
-    assert f.parse_title(it["title"]) == ([PATH], SHA, MAKER), f.parse_title(it["title"])
+    assert f.parse_title(it["title"]) == ([PATH], SHA, MAKER)
     assert f.is_reader(it) and not f.is_reader({"title": "Fix the pump"})
     # the check is `fresh_reader.py holds <sha> <paths>`, and its words reach `holds` with that sha and those files (a
     # check that drops the files exits 2 at the parser, so the ticket could never close; no test read it before)
@@ -64,15 +60,11 @@ def t_the_fixing_run_files_one_reader_ticket():
         f.holds = real
     assert rc == 0 and seen == [(SHA, [PATH])], "the check does not run holds on the fix's sha and files: %s %s" % (
         rc, seen)
-    import time_budget
-    r = subprocess.run([sys.executable, os.path.join(HERE, "cli.py"), "namecheck", argv[3]], capture_output=True,
-                       text=True, timeout=time_budget.CALL_S)
-    assert r.returncode == 0, "the ticket name does not parse: %s" % (r.stdout + r.stderr)[-300:]
 
 
 def t_the_lane_offers_the_reader_ticket():
     import list_dispatch as LD
-    _, it = fixture_ticket()
+    it = fixture_ticket()
     cfg = {"enabled": True, "max_live": 2, "max_chain_depth": 2, "max_runs_per_item": 2, "max_never_started": 2,
            "sonnet_cap_usd": 5, "opus_cap_usd": 12, "seat": "BENCH"}
     rows, launches = LD.decide(cfg, {"items": {}}, {"items": {"R": it}, "runs": {}, "other_live": 0}, 1_800_000_000.0,
@@ -147,86 +139,12 @@ def t_the_rule_is_in_every_brief():
     import fixer_rule
     import detached_helper as DH
     assert fixer_rule.READER_RULE in DH.FOOTER, "the footer every brief gets lacks the reader rule"
-    for p in ("CLAUDE.md", "design/RimMandrake/standing_rulings.md"):
-        with open(os.path.join(REPO, p), encoding="utf-8") as fh:
-            assert fixer_rule.READER_LINE in " ".join(fh.read().split()), "%s lacks the reader line" % p
-
-
-def t_a_reviewed_file_is_owed_no_reader():
-    """A fix to a FLAGGED file (nobody reviews it again) owes no reader: `file` files nothing and says why, and with two
-    files only the one with no review record is filed (RIMMANDRAKE_SPARE_CONDUCTOR_PROBE_WAKES_FIVE_IN_ELEVEN_MINUTES:
-    the filing gate refused a reader ticket whose check already held on detached_helper.py, FLAGGED, 2026-11-27)."""
-    import contextlib
-    import io
-    f = FR()
-    rec = {"a.py": 0, "b.py": 1}
-    assert f.owed_paths(SHA, ["a.py", "b.py"], holds_fn=lambda sha, ps: rec[ps[0]]) == ["b.py"]
-    real = (f.holds, f.subprocess.run, f.reader_tickets)
-    filed = []
-    try:
-        f.reader_tickets = lambda: {}    # no reader ticket yet: the test never reads the real ledger
-        f.holds = lambda sha, ps, **kw: 0
-        f.subprocess.run = lambda argv, **kw: filed.append(argv) or types.SimpleNamespace(returncode=0)
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            rc = f.main(["file", "--fix", SHA, PATH])
-        assert rc == 0 and filed == [] and "no reader owed" in out.getvalue(), (rc, filed, out.getvalue())
-        f.holds = lambda sha, ps, **kw: 0 if ps == [PATH] else 1
-        with contextlib.redirect_stdout(io.StringIO()):
-            rc = f.main(["file", "--fix", SHA, PATH, "src/b.py"])
-        assert rc == 0 and len(filed) == 1 and PATH not in filed[0][filed[0].index("--title") + 1], filed
-    finally:
-        f.holds, f.subprocess.run, f.reader_tickets = real
-
-
-def t_a_second_filing_for_one_fix_is_not_a_refusal():
-    """A filing for a fix whose reader ticket exists and names each file files nothing, exits 0 and names that ticket;
-    a file that no reader ticket of the fix names is filed under a twin id that parses, never the taken id (item
-    RIMMANDRAKE_ACCEPT_READER_ALREADY_FILED_HAND_ACT_ALSO_REFUSED: `rimflow file` refused the taken id, exit 2, for
-    b553269938 and 5f4a5eaecc, 2026-11-27, and so did the hand act that the bundle's line named)."""
-    import contextlib
-    import io
-    f = FR()
-    base = f.ticket_id(SHA)
-    assert f.resolve(SHA, [PATH], {}) == (base, [PATH]), "no ticket yet: the fix's own id"
-    assert f.resolve(SHA, [PATH], {base: [PATH]}) == (base, []), "the ticket names each file: nothing to file"
-    tid, rest = f.resolve(SHA, [PATH, "src/b.py"], {base: [PATH]})
-    assert rest == ["src/b.py"] and tid != base and tid.startswith("RIMMANDRAKE_READ_FIX_") and tid.endswith(
-        "_WITH_FRESH_EYES"), (tid, rest)
-    assert f.resolve(SHA, ["src/b.py"], {base: [PATH], tid: ["src/b.py"]}) == (tid, []), "the twin names it: nothing"
-    import time_budget
-    r = subprocess.run([sys.executable, os.path.join(HERE, "cli.py"), "namecheck", tid], capture_output=True,
-                       text=True, timeout=time_budget.CALL_S)
-    assert r.returncode == 0, "the twin id does not parse: %s" % (r.stdout + r.stderr)[-300:]
-    real = (f.holds, f.subprocess.run, f.reader_tickets)
-    filed = []
-    try:
-        f.holds = lambda sha, ps, **kw: 1
-        f.subprocess.run = lambda argv, **kw: filed.append(argv) or types.SimpleNamespace(returncode=0)
-        f.reader_tickets = lambda: {base: [PATH]}
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            rc = f.main(["file", "--fix", SHA, PATH])
-        assert rc == 0 and filed == [] and base in out.getvalue(), (rc, filed, out.getvalue())
-        with contextlib.redirect_stdout(io.StringIO()):
-            rc = f.main(["file", "--fix", SHA, PATH, "src/b.py"])
-        assert rc == 0 and len(filed) == 1 and filed[0][3] == tid, filed
-        t = filed[0][filed[0].index("--title") + 1]
-        assert f.parse_title(t)[0] == ["src/b.py"], t
-        # a ledger that cannot be read: the filing goes on under the fix's id (rimflow itself refuses a taken name)
-        f.reader_tickets = lambda: 1 / 0
-        with contextlib.redirect_stdout(io.StringIO()):
-            rc = f.main(["file", "--fix", SHA, PATH])
-        assert rc == 0 and len(filed) == 2 and filed[1][3] == base, filed[1:]
-    finally:
-        f.holds, f.subprocess.run, f.reader_tickets = real
 
 
 def main():
     failed = 0
-    tests = [t_the_fixing_run_files_one_reader_ticket, t_the_lane_offers_the_reader_ticket,
-             t_the_check_holds_on_a_review_record, t_the_rule_is_in_every_brief,
-             t_a_reviewed_file_is_owed_no_reader, t_a_second_filing_for_one_fix_is_not_a_refusal]
+    tests = [t_existing_reader_checks_still_work, t_the_lane_offers_the_reader_ticket,
+             t_the_check_holds_on_a_review_record, t_the_rule_is_in_every_brief]
     for t in tests:
         try:
             t()

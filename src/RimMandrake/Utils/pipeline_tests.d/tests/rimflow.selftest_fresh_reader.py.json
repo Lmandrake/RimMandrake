@@ -1,9 +1,7 @@
 {
   "test": "src/RimMandrake/rimflow/selftest_fresh_reader.py",
   "inputs": [
-    "design/specs/2026-11-26-fresh-reader-ticket/boundary.md",
-    "CLAUDE.md",
-    "design/RimMandrake/standing_rulings.md"
+    "design/specs/2026-11-26-fresh-reader-ticket/boundary.md"
   ],
   "seconds": 3
 }

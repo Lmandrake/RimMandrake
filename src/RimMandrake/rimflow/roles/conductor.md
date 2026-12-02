@@ -748,10 +748,10 @@ Design work is never done in-window.
   `standing_rulings.md` §Code is clean when its promises are tested). The reviewer reads the code against its boundary
   page, the whole file, once. The fix rule and the meaning of significant: `CLAUDE.md` §Code is clean when its
   promises are tested.
-- **After a fix, brief precisely one blind reread**: a fresh reader who did not make the fix reads the fixed file
+- **After a fix, run precisely one blind reread beside the fixing run**: a fresh reader who did not make the fix reads the fixed file
   once, by the same brief. Give the reader the file, the page and the tests, not the diff and not the earlier
   findings. If the reader also fixes a significant finding, the reader flags the file
-  (`code_review_status.py flag <path> --why`); a test gap (the code keeps its promise) does not flag. Never brief a third read. Never brief a review of a FLAGGED file.
+  (`code_review_status.py flag <path> --why`); a test gap (the code keeps its promise) does not flag. Never brief a third read. The weekly examination reads the flag.
 - **About weekly, examine the flagged files** (`code_review_status.py list --flagged`): must the definition of
   significant change, or is this code really unstable? End a flag with `unflag <path> --why "<the answer>"`. You do
   this until the Friday run of `rm-findings-judge.timer` is wired to do it

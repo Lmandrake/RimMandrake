@@ -28,6 +28,7 @@ sys.path.insert(0, str(UTILS))
 
 import control as C
 import game_names
+import fresh_read_beside as FRB
 import judge_certificate as JC
 import land_door
 import mod_owner_hold as H
@@ -370,10 +371,16 @@ def receipt_at(root, mod, ident, ref):
 
 
 def valid_receipt(row, mod, ident):
-    return (isinstance(row, dict) and row.get("schema") == 1 and row.get("mod") == mod and row.get("id") == ident
+    if not (isinstance(row, dict) and row.get("schema") == 1 and row.get("mod") == mod and row.get("id") == ident
             and isinstance(row.get("subject"), str) and isinstance(row.get("paths"), list)
-            and row.get("reads") in (["gemini"], ["gemini", "codex"], ["codex"], ["codex", "gemini"])
-            and isinstance(row.get("offline"), dict))
+            and isinstance(row.get("offline"), dict)):
+        return False
+    readers = row.get("reads")
+    if "fresh_read" not in row:
+        return readers in (["gemini"], ["gemini", "codex"], ["codex"], ["codex", "gemini"])
+    fresh = row["fresh_read"]
+    return (readers in (["gemini", "codex"], ["codex", "codex"]) and FRB.sealed(fresh)
+            and fresh.get("provider") == readers[-1] and fresh.get("decision") == "pass")
 
 
 def receipts(root, mod):
@@ -430,7 +437,7 @@ def page_lines(root, mod):
     return lines
 
 
-def reviewed_commit(root, mod, sha):
+def reviewed_commit(root, mod, sha, path=None):
     """The old Stage 7/8 scan can count the inline review of this exact commit."""
     paths = changes(root, sha + "^", sha)
     prefix = f"{concept(mod)}/version/tweaks/"
@@ -438,15 +445,17 @@ def reviewed_commit(root, mod, sha):
     if len(records) != 1:
         return False
     row = receipt_at(root, mod, Path(records[0]).stem, sha)
-    return bool(row and set(row["paths"]) == set(paths) - set(records))
+    return bool(row and set(row["paths"]) == set(paths) - set(records) and (path is None or path in row["paths"]))
 
 
 def review(maker, packet, read, repair, flag=None):
-    readers = ["gemini", "codex"] if maker == "codex" else ["codex", "gemini"]
+    readers = ["gemini" if maker == "codex" else "codex", "codex"]
     for index, provider in enumerate(readers):
         verdict = read(provider, packet)
         if verdict.get("decision") == "pass":
             return readers[:index + 1]
+        if verdict.get("decision") == "refuse":
+            full(f"{provider}: {verdict.get('case', 'the edit needs a wider review')}")
         if verdict.get("decision") != "fix" or not all(
                 isinstance(verdict.get(k), str) and verdict[k].strip() for k in ("repair", "plant", "check", "case")):
             raise Refused("Reader returned no usable verdict. Run again when the reader can finish")
@@ -457,27 +466,32 @@ def review(maker, packet, read, repair, flag=None):
             full("The second reader found and repaired another significant case. Flagged for examination, with no third read")
 
 
-REVIEW_RULE = """Review only the changed patch below against the named promises.
-A significant finding has a concrete input and a wrong result that breaks a promise or causes failure.
-Stop when the patch meets those promises. Fix a significant finding yourself, test first. Do the polish in changed
+REVIEW_RULE = """A significant finding has a concrete input and a wrong result that breaks a promise or causes failure.
+Stop when the files in scope meet those promises. Fix a significant finding yourself, test first. Do the polish in changed
 files in this edit when it is part of a significant repair. Any other nit is a note for the existing polish list.
 No ticket or extra review. You may include deferred later-check notes in the array "deferred". You have no repo to read. Return a single plain JSON object. If there is no significant
 finding return {"decision":"pass"}. If you find one return decision "fix", concrete "case", unified "plant" patch that
 makes an approved offline check fail, unified "repair" patch restoring correctness and keeping a regression check
-where appropriate, and the name of that "check". Use only the patch's files and a new mod-local standalone test if
+where appropriate, and the name of that "check". Use only the files in scope and a new mod-local standalone test if
 needed. If the patch needs a different lane return {"decision":"refuse","case":"the concrete reason"}.
 """
 
 
 def provider_read(provider, packet):
+    if isinstance(packet, dict):
+        brief = "Read only the fixed files in the snapshot against their promises and tests. No tools.\n" + REVIEW_RULE
+        _, value = FRB.read_with_codex(FRB.record_store(), packet, brief=brief)
+        return review_value(provider, value)
+    else:
+        prompt_text = "Review only the changed patch below against the named promises.\n" + REVIEW_RULE + packet
     with tempfile.TemporaryDirectory(prefix="rm-tweak-review-") as room:
         if provider == "gemini":
             from gemini_lane import DEFAULT_MODEL
-            argv = ["agy", "--print", REVIEW_RULE + packet, "--model", DEFAULT_MODEL, "--mode", "plan", "--sandbox"]
+            argv = ["agy", "--print", prompt_text, "--model", DEFAULT_MODEL, "--mode", "plan", "--sandbox"]
             prompt = None
         else:
             argv = ["codex", "exec", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only", "-"]
-            prompt = REVIEW_RULE + packet
+            prompt = prompt_text
         result = subprocess.run(argv, cwd=room, input=prompt, capture_output=True, text=True,
                                 timeout=time_budget.JUDGE_S)
     if result.returncode:
@@ -486,12 +500,21 @@ def provider_read(provider, packet):
     answer = result.stdout.strip()
     if answer.startswith("```") and answer.endswith("```"):
         answer = answer.partition("\n")[2][:-3].strip()
-    value = json.loads(answer)
+    return review_value(provider, json.loads(answer))
+
+
+def review_value(provider, value):
     if not isinstance(value, dict):
         raise Refused(f"{provider} returned no review object")
-    if value.get("decision") == "refuse":
-        full(f"{provider}: {value.get('case', 'the edit needs a wider review')}")
     return value
+
+
+def read_repair(work, provider, packet):
+    verdict = provider_read(provider, packet)
+    receipt = FRB.write_record(work / ".git" / "tweak-fresh-read.json", {
+        "provider": provider, "decision": verdict.get("decision"), "packet_sha256": FRB.digest(packet),
+    })
+    return verdict, receipt
 
 
 def packet(root, draft, base, candidate):
@@ -714,7 +737,11 @@ def draft_repair(work, draft, verdict):
             git(tree, "apply", "-R", "--unidiff-zero", "-", data=verdict["plant"].encode())
     measured = proof_runs(work, new)
     apply_patch(work, verdict["repair"], allowed)
-    return new, measured, packet(work, new, draft.candidate, repaired)
+    fixed = changes(work, draft.candidate, repaired)
+    sources = {path for path in fixed if new.kinds[path] not in ("art", "derived")}
+    sources.update(row["file"] for row in new.checks.values() if row.get("file"))
+    snapshot = {path: blob(work, repaired, path).decode("utf-8") for path in sorted(sources)}
+    return new, measured, {"fixed": fixed, "files": snapshot, "promises": new.promises, "checks": list(new.checks)}
 
 
 @contextmanager
@@ -889,9 +916,14 @@ def run(root, args):
             measured = proof_runs(work, draft)
             runs = len(measured)
             deferred = []
+            fresh_read = None
 
             def read(provider, material):
-                verdict = provider_read(provider, material)
+                nonlocal fresh_read
+                if isinstance(material, dict):
+                    verdict, fresh_read = read_repair(work, provider, material)
+                else:
+                    verdict = provider_read(provider, material)
                 notes = verdict.get("deferred", [])
                 if isinstance(notes, list):
                     deferred.extend(note for note in notes if isinstance(note, str) and note.strip())
@@ -913,6 +945,8 @@ def run(root, args):
                    "paths": draft.paths, "reads": readers, "offline": measured,
                    "visual": "art" in draft.kinds.values(), "deferred": list(dict.fromkeys(deferred)),
                    "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            if fresh_read:
+                row["fresh_read"] = fresh_read
             sha = land(root, work, draft, row, args.message)
             landed = True
             print(f"TWEAK {ident[:10]} · {runs} offline check run(s) · {len(readers)} blind read(s) · "
@@ -938,7 +972,7 @@ def main(argv=None):
     P.install_term_handlers()
     try:
         run(Path(P.toplevel()), args)
-    except (Refused, P.Refuse, C.Unreadable, H.Unreadable, OSError, ValueError, ET.ParseError,
+    except (Refused, P.Refuse, C.Unreadable, H.Unreadable, FRB.CouldNotLook, OSError, ValueError, ET.ParseError,
             SyntaxError, subprocess.SubprocessError) as exc:
         print(f"TWEAK REFUSED: {exc}", file=sys.stderr)
         return 2

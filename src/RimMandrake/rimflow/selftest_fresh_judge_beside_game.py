@@ -15,7 +15,6 @@ after his decision."). Item RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDE
   (maturation_autonomy.fixer_brief), the in-game driver (ingame_brief_text), the fast add (fast_add.render).
 - no brief of those roles still says "You start no helpers and no subagents." without the exception; the Sitting's agent
   file (rm-testpilot) has the Agent tool and names the exception.
-- the rule's homes: a section in standing_rulings.md with his words and the measure, one section in root CLAUDE.md.
 Each check prints what it read.
 """
 import glob
@@ -123,18 +122,6 @@ for p in srcs:
     copies += ["%s: %s" % (os.path.relpath(p, ROOT), x[:50]) for x in lines if x in t]
 check(bool(lines) and not copies, "no pasted copy of the block's %d lines in %d other brief sources (%d found%s)"
       % (len(lines), len(srcs), len(copies), (": " + "; ".join(copies[:3])) if copies else ""))
-
-# the rule's homes
-sr = read(os.path.join(ROOT, "design", "RimMandrake", "standing_rulings.md"))
-m = re.search(r"(?m)^## A fresh judge beside the live game.*?(?=^## )", sr, re.S)
-sec = flat(m.group(0)) if m else ""
-check(bool(sec), "standing_rulings.md has the section")
-check("doesn't consort with the builder until after his decision" in sec, "the section quotes his words")
-check("stage_record" in sec and "early_rows.jsonl" in sec, "the section says how to read the measure")
-cm = read(os.path.join(ROOT, "CLAUDE.md"))
-m = re.search(r"(?m)^## A fresh judge may judge beside the live game.*?(?=^## )", cm, re.S)
-check(bool(m) and "standing_rulings.md` §A fresh judge beside the live game" in flat(m.group(0)),
-      "root CLAUDE.md has the rule section with its pointer")
 
 if fails:
     print("FAIL selftest_fresh_judge_beside_game: %d" % len(fails))

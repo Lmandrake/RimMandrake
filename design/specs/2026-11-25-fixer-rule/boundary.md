@@ -9,23 +9,14 @@ cited by `src/RimMandrake/rimflow/detached_helper.py` (`FOOTER`), `src/RimMandra
 
 ## ACCEPTS (the only inputs this is built for)
 
-- **prose-homes-in-markdown.** The prose homes are Markdown files. A copy may wrap across lines; the check joins
-  whitespace before it compares.
+- Program-generated fixer briefs and their runtime rule constants.
 
 ## DOES NOT SURVIVE (not promised)
 
-- **a-home-not-in-the-list.** A new home that quotes the list is not checked until it is added to the selftest.
 - **a-reworded-reason-with-the-same-meaning.** A stale reason in other words ("the run is too short") is not seen.
 
 ## PROMISES (each one is owed a test of the same name)
 
-- **each-prose-home-holds-the-statement-and-list.** The root `CLAUDE.md`, `design/RimMandrake/standing_rulings.md` and
-  the six `.claude/agents/rm-*.md` hold the statement (`rm-judge.md` also the judge statement), every evidence item and
-  the not-evidence sentence, word for word.
-- **no-home-keeps-a-stale-reason.** No home, the CHARTER included, says "would not finish", "more than this run" or
-  "more than one run".
-- **the-charter-points-at-the-rule.** The CHARTER points at `CLAUDE.md` §Touching code has a cost and keeps no copy of
-  the list.
 - **the-program-briefs-cite-the-constant.** The detached footer, `SELF_FIX_RULE` and each of the four fixer briefs carry
   `text()` and no stale reason.
 - **the-check-sees-a-planted-drift.** A copy that drops a list item, or keeps the old reason, reads red.

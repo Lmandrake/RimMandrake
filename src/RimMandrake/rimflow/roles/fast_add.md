@@ -97,7 +97,7 @@ in your clone and name it in your note. A count of lines or files never decides 
   (`~/dev/MandrakeWorkflows/skills/mutate-your-checker/SKILL.md`).
 - `python3 src/RimMandrake/rimflow/fast_add.py status {ID}` reads done: the offline rows pass, the live row is
   recorded or UNRUN with its command, the bar is on the version, the station is on the map, and the fresh reader
-  ticket of your fix is filed (`fresh_reader.py file --fix <sha> <path>...`, §Rules that bind this job).
+  has sealed its verdict on your fix (`fresh_reader.py read --fix <sha> <path>...`, §Rules that bind this job).
 
 ## Another run may work {MOD} at this time
 
@@ -120,8 +120,8 @@ Two writers on one mod are expected. You do not wait for a live run on {MOD}, an
 - `CLAUDE.md` §Touching code has a cost: a fault that you meet on the way, you fix in this run, test first, when its
   fix is known. Do the polish of the files that you change, in a commit of its own with a subject that starts `polish:`.
 - Never put the game in fullscreen or in focus. Never live-test a flyer's flight.
-- File the fresh reader of your fix before you end:
-  `python3 src/RimMandrake/rimflow/fresh_reader.py file --fix <sha> <path>...`. File it and do not launch it.
+- Wait for the fresh reader of your fix beside this run. Run
+  `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...`.
 - Ledger provenance: `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` for your own acts, with the sentence of
   this brief that orders the act in `--why`. His words go in `--owner-said`, word for word as quoted above.
 - Skills, by path: `skills/rimworld-modding/SKILL.md`, `skills/rimworld-deploy/SKILL.md`, `skills/rimbridge/SKILL.md`,

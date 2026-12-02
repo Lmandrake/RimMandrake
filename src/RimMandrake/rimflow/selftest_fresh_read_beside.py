@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Offline acceptance for the fresh read beside its run."""
+import contextlib
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import fresh_reader as FR
+
+
+class ReaderTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name, "repo")
+        self.root.mkdir()
+        self.store = Path(self.temp.name, "records")
+        self.git("init", "-q")
+        self.git("config", "user.email", "test@example.net")
+        self.git("config", "user.name", "Test")
+        for path, data in {
+            "code.py": "print('fixed')",
+            "selftest_example.py": "assert True",
+            "boundary.md": "Code: `code.py`",
+            "maker-notes": "THE PRIOR VERDICT AND DIFF",
+        }.items():
+            (self.root / path).write_text(data)
+        self.git("add", ".")
+        self.git("commit", "-qm", "The maker's rationale")
+        self.sha = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", self.sha)
+        self.paths = ["code.py", "selftest_example.py"]
+        self.module = FR.beside
+        self.inputs = patch.object(self.module, "page_inputs", return_value={"code.py": ["boundary.md", self.paths[1]]})
+        self.inputs.start()
+        self.addCleanup(self.inputs.stop)
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
+
+    def read(self, reader, repair=None):
+        return self.module.read_fix(self.root, self.store, self.sha, self.paths, reader, repair=repair)
+
+    def test_pages_are_selected_at_the_fix_commit(self):
+        page = "design/specs/fixture/boundary.md"
+        row = "src/RimMandrake/Utils/boundary_pages.d/fixture.json"
+        for rel, value in (
+            (page, "Code: `code.py`. The committed promise."),
+            (row, json.dumps({"page": page, "tests": "selftest_example.py"})),
+        ):
+            path = self.root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(value)
+        self.git("add", page, row)
+        self.git("commit", "-qm", "Name the promise and the test")
+        sha = self.git("rev-parse", "HEAD")
+        (self.root / page).write_text("THE PRIOR VERDICT")
+        (self.root / row).unlink()
+        self.inputs.stop()
+        packet = self.module.build_packet(self.root, sha, ["code.py"])
+        self.assertEqual(packet["inputs"]["code.py"], [page, "selftest_example.py"])
+        self.assertIn("The committed promise", packet["files"][page])
+        self.assertNotIn("THE PRIOR VERDICT", json.dumps(packet))
+
+    def test_the_packet_contains_only_review_inputs(self):
+        (self.root / self.paths[0]).write_text("unpublished edit")
+
+        def reader(packet):
+            self.assertEqual(packet["files"], {
+                "code.py": "print('fixed')",
+                "selftest_example.py": "assert True",
+                "boundary.md": "Code: `code.py`",
+            })
+            self.assertNotIn(self.sha, json.dumps(packet))
+            return "new-reader", {path: {"decision": "PASS"} for path in self.paths}
+
+        self.read(reader)
+
+    def test_the_mod_packet_contains_no_result_or_lock_history(self):
+        version = self.root / "design/concepts/Fake/version"
+        version.mkdir(parents=True)
+        table = "design/concepts/Fake/version/test_table.json"
+        locked = "design/concepts/Fake/version/locked_bars.json"
+        (self.root / table).write_text(json.dumps({"tests": {"T": {
+            "bar": "B", "file": "selftest_example.py", "reads": ["code.py"],
+            "runs_today": {"verdict": "THE PRIOR VERDICT"}
+        }}}))
+        (self.root / locked).write_text(json.dumps({"ids": ["B"], "history": ["THE PRIOR VERDICT"]}))
+        self.git("add", "design")
+        self.git("commit", "-qm", "Add the contract")
+        sha = self.git("rev-parse", "HEAD")
+        with patch.object(self.module, "page_inputs", return_value={"code.py": [locked, table]}):
+            packet = self.module.build_packet(self.root, sha, ["code.py"])
+        self.assertNotIn("THE PRIOR VERDICT", json.dumps(packet))
+        self.assertIn("selftest_example.py", packet["files"])
+
+    def test_the_command_reads_beside_any_provider(self):
+        for maker in ("claude", "codex", "gemini"):
+            seen = []
+            with patch.dict(os.environ, {"RM_FIXING_PROVIDER": maker}), \
+                    patch.object(FR, "REPO", str(self.root)), \
+                    patch.object(self.module, "record_store", return_value=self.store), \
+                    patch.object(self.module, "check_stops"), \
+                    patch.object(self.module, "read_fix", side_effect=lambda *a, **k: seen.append("read")), \
+                    patch.object(FR, "reader_tickets", side_effect=AssertionError("a fresh read touched the queue")):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    command = "file" if maker == "claude" else "read"
+                    self.assertEqual(FR.main([command, "--fix", self.sha, *self.paths]), 0)
+            self.assertEqual(seen, ["read"])
+
+    def test_a_fix_cannot_be_read_in_its_maker_session(self):
+        self.git("commit", "--allow-empty", "-qm", "Fix", "-m", "Made-in-session: writer")
+        self.sha = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", self.sha)
+        with self.assertRaises(self.module.CouldNotLook):
+            self.read(lambda _: ("writer", {p: {"decision": "PASS"} for p in self.paths}))
+        self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
+
+    def test_only_a_sealed_decision_counts(self):
+        with self.assertRaises(self.module.CouldNotLook):
+            self.read(lambda _: ("new-reader", {"code.py": {"decision": "PASS"}}))
+        self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
+        self.read(lambda _: ("new-reader", {p: {"decision": "PASS"} for p in self.paths}))
+        self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
+        record = next(self.store.joinpath(self.sha).glob("*.json"))
+        amended = json.loads(record.read_text())
+        amended["session"] = "the-maker"
+        record.write_text(json.dumps(amended))
+        self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
+
+    def test_a_second_fix_ends_the_read(self):
+        decisions = {
+            "code.py": {"decision": "FIX", "case": "This input gives the wrong result", "repair": "Use the right value"},
+            "selftest_example.py": {"decision": "PASS"},
+        }
+        sessions = []
+        repairs = []
+
+        def resume(_, prompt, *, resume):
+            sessions.append(resume)
+            self.assertIn("Your judgment is sealed.", prompt)
+            self.assertIn("do not", prompt.lower())
+            fixed = "print('reader repair')"
+            (self.root / "code.py").write_text(fixed)
+            flag = self.root / "infrastructure/state/code_review/flags/BENCH.jsonl"
+            flag.parent.mkdir(parents=True)
+            flag.write_text(json.dumps({"path": "code.py", "event": "flag",
+                                        "sha256": hashlib.sha256(fixed.encode()).hexdigest()}) + "\n")
+            (self.root / "selftest_example.py").write_text("assert 'reader repair'")
+            self.git("add", "code.py", "selftest_example.py", str(flag))
+            self.git("commit", "-qm", "Repair and flag", "-m", f"Made-in-session: {resume}")
+            repair_sha = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", repair_sha)
+            repairs.append(repair_sha)
+            return resume, repair_sha
+
+        with self.assertRaises(self.module.CouldNotLook):
+            self.read(lambda _: ("independent-session", decisions))
+        self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
+        with patch.object(self.module, "check_stops"), patch.object(self.module, "codex_call", side_effect=resume):
+            self.read(lambda _: self.fail("a sealed finding was read again"),
+                      repair=lambda records: self.module.repair_with_codex(self.root, self.store, records))
+        self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
+        self.read(lambda _: self.fail("a completed file was read again"))
+        self.assertEqual(sessions, ["independent-session"])
+        self.assertTrue(self.module.completed(self.store, repairs[0], self.paths))
+        import new_machinery_review
+        with patch.object(self.module, "record_store", return_value=self.store):
+            self.assertTrue(FR.current_completed(self.root, self.paths[1]))
+            self.assertEqual(new_machinery_review.main(["holds", self.paths[1]], root=self.root), 0)
+            (self.root / self.paths[1]).write_text("assert 'unpublished edit'")
+            self.assertFalse(FR.current_completed(self.root, self.paths[1]))
+
+    def test_a_gap_keeps_its_file_unflagged(self):
+        flag = "infrastructure/state/code_review/flags/BENCH.jsonl"
+        (self.root / flag).parent.mkdir(parents=True)
+        (self.root / "selftest_example.py").write_text("assert True, 'exercise the promise'")
+        self.git("add", "selftest_example.py")
+        self.git("commit", "-qm", "Cover the gap")
+        self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), [], ["code.py"])
+        (self.root / flag).write_text(json.dumps({"path": "code.py", "event": "flag"}) + "\n")
+        self.git("add", flag)
+        self.git("commit", "-qm", "The gap must not be flagged")
+        with self.assertRaisesRegex(self.module.CouldNotLook, "must stay unflagged"):
+            self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), [], ["code.py"])
+
+    def test_blind_provider_refuses_a_tool_result(self):
+        events = [{"type": "thread.started", "thread_id": "independent"},
+                  {"type": "item.completed", "item": {"type": "command_execution"}},
+                  {"type": "item.completed", "item": {"type": "agent_message", "text": "READY"}}]
+        result = subprocess.CompletedProcess([], 0, "\n".join(map(json.dumps, events)), "")
+        with patch.object(self.module.subprocess, "run", return_value=result) as runner:
+            with self.assertRaisesRegex(self.module.CouldNotLook, "used a tool"):
+                self.module.codex_call(self.root, "Preparation")
+            argv = runner.call_args.args[0]
+            self.assertIn("--ignore-user-config", argv)
+            for tool in ("shell_tool", "unified_exec", "plugins", "hooks", "memories"):
+                index = argv.index(tool)
+                self.assertEqual(argv[index - 1], "--disable")
+
+    def test_the_stop_guard_reports_only_unread_fixes_made_here(self):
+        check = "design/concepts/Example/checks/selftest_behavior.py"
+        assembly = "src/RimMandrake/Example/Assemblies/Example.dll"
+        for rel, data in (("code.py", b"second fix"), (check, b"assert True"), (assembly, b"MZ\0")):
+            path = self.root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        self.git("add", "code.py", check, assembly)
+        self.git("commit", "-qm", "Fix it", "-m", "Made-in-session: test-session")
+        sha = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", sha)
+        self.assertEqual(FR.unread_fix_commands(self.root, self.store, "other-session"), [])
+        with patch.object(FR, "covered_elsewhere", return_value=False):
+            commands = FR.unread_fix_commands(self.root, self.store, "test-session")
+            self.assertEqual(commands, [f"python3 src/RimMandrake/rimflow/fresh_reader.py read --fix {sha} code.py {check}"])
+            self.module.read_fix(self.root, self.store, sha, ["code.py", check],
+                                 lambda _: ("new-reader", {p: {"decision": "PASS"} for p in ["code.py", check]}))
+            self.assertEqual(FR.unread_fix_commands(self.root, self.store, "test-session"), [])
+
+
+def t_the_packet_contains_only_review_inputs():
+    return ReaderTests("test_the_packet_contains_only_review_inputs")
+
+
+def t_the_mod_packet_contains_no_result_or_lock_history():
+    return ReaderTests("test_the_mod_packet_contains_no_result_or_lock_history")
+
+
+def t_the_command_reads_beside_any_provider():
+    return ReaderTests("test_the_command_reads_beside_any_provider")
+
+
+def t_only_a_sealed_decision_counts():
+    return ReaderTests("test_only_a_sealed_decision_counts")
+
+
+def t_a_second_fix_ends_the_read():
+    return ReaderTests("test_a_second_fix_ends_the_read")
+
+
+def t_the_stop_guard_reports_only_unread_fixes_made_here():
+    return ReaderTests("test_the_stop_guard_reports_only_unread_fixes_made_here")
+
+
+def main():
+    suite = unittest.TestSuite((
+        t_the_packet_contains_only_review_inputs(),
+        ReaderTests("test_pages_are_selected_at_the_fix_commit"),
+        t_the_mod_packet_contains_no_result_or_lock_history(),
+        t_the_command_reads_beside_any_provider(),
+        t_only_a_sealed_decision_counts(),
+        ReaderTests("test_a_fix_cannot_be_read_in_its_maker_session"),
+        t_a_second_fix_ends_the_read(),
+        ReaderTests("test_a_gap_keeps_its_file_unflagged"),
+        ReaderTests("test_blind_provider_refuses_a_tool_result"),
+        t_the_stop_guard_reports_only_unread_fixes_made_here(),
+    ))
+    return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

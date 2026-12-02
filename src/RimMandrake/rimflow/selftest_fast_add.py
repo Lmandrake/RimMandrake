@@ -305,7 +305,7 @@ def tickets_with(sha):
 def status_of(root, iid, tickets):
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
-        rc, lines, word = FA.status(root, iid, tickets=tickets)
+        rc, lines, word = FA.status(root, iid, tickets=tickets, look_fn=lambda *args: False)
     return rc, lines, word
 
 
@@ -337,6 +337,10 @@ def t_status_is_done_when_all_five_parts_hold():
     rc, lines, word = status_of(root, iid, tickets_with("abcdef1234"))
     check(rc == 0, "status is done when all five parts hold (rc %s: %s)" % (rc, lines))
     check(word.startswith("at your walk as station 3"), "the state word names the station: %r" % word)
+    rc, lines, _ = FA.status(root, iid, tickets=lambda: {})
+    check(rc == 2 and "sealed fresh read" in lines[0], "an unreadable fix is UNMEASURED (rc %s: %s)" % (rc, lines))
+    rc, lines, _ = FA.status(root, iid, tickets=tickets_with("abcdef1234"))
+    check(rc == 0, "the legacy ticket still counts when its sealed record is unavailable (rc %s: %s)" % (rc, lines))
     root = fake_root("done_unrun")
     opened(root)
     five_parts(root, iid, skip="live")

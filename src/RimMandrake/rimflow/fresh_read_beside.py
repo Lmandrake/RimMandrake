@@ -1,0 +1,461 @@
+"""Blind, synchronous reading of a published fix. See 2026-12-01-fresh-read-beside-run/boundary.md."""
+import fcntl
+from fnmatch import fnmatchcase
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+from uuid import uuid4
+
+import judge_beside as judge
+import time_budget
+
+CouldNotLook = judge.CouldNotLook
+BRIEF = """You are the independent fresh reader of a code fix. Read each requested file whole, once, against its
+boundary page or locked bars and tests. A significant finding is a measured failure or a concrete input and wrong
+result that breaks a promise or causes failure. Judge a test gap only if you can describe what broken behavior
+would pass. Without a page, a concrete case must cause failure in ordinary operation. Stop after one read. A nit outside a changed file goes on polish.md and creates no ticket.
+Your next prompt supplies a blind packet, not a patch. Return a JSON object keyed by every requested path. Each
+value has decision PASS, FIX, or TEST GAP. For FIX and TEST GAP include case (the concrete wrong result or
+uncovered failure) and repair (the smallest attainable repair). If unable to inspect an input, report that rather
+than returning PASS. After the program seals your decision, it may ask you to repair it, test first. A significant
+second fix flags its file. A test gap alone never flags it. There is no third read.
+"""
+SHA = re.compile(r"[0-9a-f]{7,40}\Z")
+READER_MODEL = "gpt-6.2-sol"
+PREP_TOOLS = [
+    "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check",
+    "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "plugins",
+    "--disable", "hooks", "--disable", "memories", "--disable", "skill_search",
+    "-c", 'web_search="disabled"', "-c", "project_doc_max_bytes=0",
+]
+
+
+def record_store():
+    sys.path.append(os.path.expanduser("~/dev/Lodestar/bin/lib"))
+    import agent_storage
+    return Path(agent_storage.subdir("scratch", "rimmandrake", "fresh_reads"))
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def write_record(path, record):
+    """Use the same canonical seal as judge_beside. The atomic rename publishes the whole JSON record."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sealed = dict(record, seal_sha256=digest(record))
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        temp = Path(stream.name)
+        try:
+            json.dump(sealed, stream, sort_keys=True, ensure_ascii=False)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+            temp.replace(path)
+        finally:
+            temp.unlink(missing_ok=True)
+    return sealed
+
+
+def sealed(record):
+    if not isinstance(record, dict):
+        return False
+    body = {key: value for key, value in record.items() if key != "seal_sha256"}
+    return record.get("seal_sha256") == digest(body)
+
+
+def read_record(path):
+    try:
+        contents = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        contents = None
+    if contents is None:
+        return None
+    try:
+        record = json.loads(contents)
+    except ValueError as error:
+        raise CouldNotLook("invalid fresh-read record: %s" % path) from error
+    return record if sealed(record) else None
+
+
+def decisions_at(store, sha):
+    """Yield each intact decision and any matching completion receipt."""
+    if not SHA.fullmatch(sha or ""):
+        return
+    for path in sorted((store / sha).glob("*.json")):
+        if path.name.endswith(".repair.json"):
+            continue
+        record = read_record(path)
+        if not record or record.get("commit") != sha:
+            continue
+        done = read_record(path.with_suffix(".repair.json"))
+        yield path, record, bool(done and done.get("decision_seal") == record["seal_sha256"]
+                                 and SHA.fullmatch(done.get("repair_commit") or ""))
+
+
+def completed(store, sha, paths=None):
+    covered = set()
+    if not SHA.fullmatch(sha or ""):
+        return False
+    for path in (store / sha).glob("covered-*.json"):
+        record = read_record(path)
+        if record and record.get("repair_commit") == sha:
+            covered.update(record["paths"])
+    for _, record, repaired in decisions_at(store, sha):
+        covered.update(p for p, verdict in record["decisions"].items() if verdict["decision"] == "PASS" or repaired)
+    return bool(covered) and (paths is None or set(paths) <= covered)
+
+
+def git(root, *args):
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, timeout=time_budget.CALL_S)
+    if result.returncode:
+        raise CouldNotLook(result.stderr.strip() or "git %s exited %d" % (args[0], result.returncode))
+    return result.stdout.strip()
+
+
+def published_sha(root, sha):
+    if not SHA.fullmatch(sha or ""):
+        raise CouldNotLook("give the published fix sha")
+    sha = git(root, "rev-parse", sha + "^{commit}")
+    git(root, "merge-base", "--is-ancestor", sha, "origin/main")
+    return sha
+
+
+def matching_files(root, sha, needles, scope):
+    patterns = [word for needle in sorted(set(needles)) for word in ("-e", needle)]
+    result = subprocess.run(["git", "grep", "-lzF", *patterns, sha, "--", scope],
+                            cwd=root, capture_output=True, text=True, timeout=time_budget.CALL_S)
+    if result.returncode not in (0, 1):
+        raise CouldNotLook(result.stderr.strip())
+    return [entry.partition(":")[2] for entry in result.stdout.split("\0") if entry]
+
+
+def page_inputs(root, sha, paths):
+    """Resolve pages and tests in the same commit as the requested files."""
+    import boundary_check
+    from code_review_status import code_files_from_lines
+    from shared_lists import PAGES_DIR
+
+    inputs = {path: [] for path in paths}
+    pages = matching_files(root, sha, (Path(path).name for path in paths),
+                           ":(glob)design/specs/*/boundary.md")
+    rows = matching_files(root, sha, [*pages, *paths], PAGES_DIR)
+    registered = {}
+    for row in rows:
+        data = json.loads(source_text(root, sha, row))
+        registered[data["page"]] = data["tests"]
+
+    entries = {}
+
+    def exists(path):
+        if path not in entries:
+            names = judge.git_ls_tree(root, sha, path)
+            if judge._is_blind(names):
+                raise CouldNotLook(names.cause)
+            entries[path] = any(rel == path and mode in ("100644", "100755") for mode, rel in names)
+        return entries[path]
+
+    for page in sorted(set(pages) | {p for p, t in registered.items() if t in inputs}):
+        tests = registered.get(page)
+        try:
+            named = code_files_from_lines(source_text(root, sha, page).splitlines(), page, exists)
+        except boundary_check.Unreadable:
+            named = set()
+        if tests in inputs:
+            named.add(tests)
+        for path in named & inputs.keys():
+            inputs[path].append(page)
+            if tests and tests != path:
+                inputs[path].append(tests)
+    for path in paths:
+        parts = path.split("/")
+        if len(parts) >= 4 and parts[:2] == ["src", "RimMandrake"]:
+            version = Path("design/concepts", parts[2], "version")
+            inputs[path].extend(str(version / name) for name in ("bars.md", "locked_bars.json", "test_table.json")
+                                if exists(str(version / name)))
+    return inputs
+
+
+def snapshot(root, sha, path):
+    entries = judge.git_ls_tree(root, sha, path)
+    if judge._is_blind(entries):
+        raise CouldNotLook(entries.cause)
+    if not any(rel == path and mode in ("100644", "100755") for mode, rel in entries):
+        raise CouldNotLook("no regular file at the fix commit: " + path)
+    value = judge.git_show_bytes(root, sha, path)
+    if judge._is_blind(value):
+        raise CouldNotLook(value.cause)
+    return value
+
+
+def build_packet(root, sha, paths):
+    inputs = page_inputs(root, sha, paths)
+    files = {path: source_text(root, sha, path) for path in paths}
+    supporting = {p for rows in inputs.values() for p in rows}
+    for path in sorted(supporting - files.keys()):
+        content = source_text(root, sha, path)
+        if path.endswith("/version/locked_bars.json"):
+            content = json.dumps({"ids": json.loads(content)["ids"]})
+        elif path.endswith("/version/test_table.json"):
+            table = judge._cut_test_table(json.loads(content), ())
+            add_mod_test_sources(root, sha, table, path, inputs, files)
+            content = json.dumps(table, sort_keys=True)
+        files[path] = content
+    return {"requested": list(paths), "inputs": inputs, "files": files}
+
+
+def source_text(root, sha, path):
+    try:
+        content = snapshot(root, sha, path).decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise CouldNotLook("cannot read as UTF-8 source: " + path) from error
+    if "\0" in content:
+        raise CouldNotLook("cannot read as source text: " + path)
+    return content
+
+
+def add_mod_test_sources(root, sha, table, table_path, inputs, files):
+    for row in table["tests"].values():
+        test = row.get("file")
+        if not isinstance(test, str) or judge._check_safe_rel(test) != test:
+            continue
+        related = [p for p, pages in inputs.items() if table_path in pages and
+                   any(fnmatchcase(p, read) or p.startswith(read.rstrip("/") + "/")
+                       for read in row.get("reads") or () if isinstance(read, str))]
+        if not related:
+            continue
+        entries = judge.git_ls_tree(root, sha, test)
+        if judge._is_blind(entries):
+            raise CouldNotLook(entries.cause)
+        if not any(rel == test for _, rel in entries):
+            continue  # a planned test can be named without a built file
+        if test not in files:
+            files[test] = source_text(root, sha, test)
+        for path in related:
+            if test not in inputs[path]:
+                inputs[path].append(test)
+
+
+def normalize_verdict(paths, session, result):
+    if not session or not isinstance(result, dict) or set(result) != set(paths):
+        raise CouldNotLook("reader must return one decision for every requested file")
+    for path, decision in result.items():
+        if not isinstance(decision, dict) or decision.get("decision") not in ("PASS", "FIX", "TEST GAP"):
+            raise CouldNotLook("reader did not decide " + path)
+        if decision["decision"] != "PASS" and not all(isinstance(decision.get(key), str) and decision[key].strip()
+                                                     for key in ("case", "repair")):
+            raise CouldNotLook("reader did not give a concrete case and repair for " + path)
+    return result
+
+
+def read_fix(root, store, sha, paths, reader, repair=None):
+    sha = published_sha(root, sha)
+    paths = list(dict.fromkeys(judge._check_safe_rel(path) for path in paths))
+    directory = store / sha
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with (directory / "lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        pending = []
+        remaining = set(paths)
+        for path, record, repaired in decisions_at(store, sha):
+            overlap = remaining & record["decisions"].keys()
+            if overlap:
+                remaining.difference_update(overlap)
+                if not repaired and any(record["decisions"][p]["decision"] != "PASS" for p in overlap):
+                    pending.append((path, record))
+        if remaining:
+            targets = [p for p in paths if p in remaining]
+            packet = build_packet(root, sha, targets)
+            session, verdict = reader(packet)
+            from review_identity import SESSION_ENVS, parse_makers
+            stamps = git(root, "log", "-1", "--format=%(trailers:only,unfold)", sha)
+            if session in parse_makers(stamps)["session"] or session in {os.environ.get(key) for key in SESSION_ENVS}:
+                raise CouldNotLook("reader session belongs to the fixing run")
+            verdict = normalize_verdict(targets, session, verdict)
+            path = directory / (uuid4().hex + ".json")
+            record = write_record(path, {"commit": sha, "session": session, "packet_sha256": digest(packet),
+                                         "decisions": verdict, "at": judge.iso()})
+            if any(v["decision"] != "PASS" for v in verdict.values()):
+                pending.append((path, record))
+        for path, record in pending:
+            if repair is None:
+                raise CouldNotLook("the sealed finding still needs its repair: " + str(path))
+            repair_sha = published_sha(root, repair([record]))
+            git(root, "merge-base", "--is-ancestor", sha, repair_sha)
+            if repair_sha == sha:
+                raise CouldNotLook("the reader has not published its repair")
+            changed = git(root, "diff-tree", "--no-commit-id", "-r", "-z", "--name-only",
+                          "--diff-filter=ACMRT", repair_sha).split("\0")
+            from work_bundle import is_code
+            receipt = {"decision_seal": record["seal_sha256"], "repair_commit": repair_sha,
+                       "paths": [rel for rel in changed if is_code(rel)], "at": judge.iso()}
+            write_record(store / repair_sha / ("covered-" + record["seal_sha256"] + ".json"), receipt)
+            write_record(path.with_suffix(".repair.json"), receipt)
+    return directory
+
+
+def check_stops(paths):
+    import control
+    import code_review_status
+    import mod_owner_hold
+
+    mods = {mod for path in paths if (mod := code_review_status.mod_of(path))}
+    try:
+        for mod in sorted(mods):
+            hold = mod_owner_hold.held(mod)
+            if hold:
+                raise CouldNotLook(mod_owner_hold.status(hold))
+        scopes = control.run_scopes({"family": "role", "role": "fresh_reader", "mods": sorted(mods),
+                                     "item": os.environ.get("RM_CONTROL_ITEM"),
+                                     "unit": os.environ.get("RM_ROLE_UNIT") or os.environ.get("RM_DETACHED_UNIT")})
+        conn = control.read()
+        try:
+            blocked = control.blocking(conn, scopes)
+        finally:
+            conn.close()
+    except (control.Unreadable, mod_owner_hold.Unreadable) as error:
+        raise CouldNotLook(str(error)) from error
+    if blocked:
+        raise CouldNotLook(control.describe(blocked[0]))
+
+
+def codex_home():
+    return Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+
+
+def transcript(session):
+    if not re.fullmatch(r"[0-9a-f-]{36}", session):
+        raise CouldNotLook("Codex returned an invalid session id")
+    return next((codex_home() / "sessions").glob("*/*/*/rollout-*-" + session + ".jsonl"), None)
+
+
+def codex_call(room, prompt, *, fork=None, resume=None):
+    if resume:
+        # Tool access is added only after the independent decision is sealed. The reader is a distinct run.
+        argv = ["codex", "exec", "--json", "resume", "--skip-git-repo-check",
+                "--dangerously-bypass-approvals-and-sandbox", resume, "-"]
+        env = dict(os.environ, RM_INLINE_READER_REPAIR="1", CODEX_THREAD_ID=resume)
+        for name in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID",
+                     "CLAUDE_CODE_SESSION_ID", "CODEX_SESSION_ID"):
+            env.pop(name, None)
+    else:
+        argv = ["codex", "exec", "--json", "-m", READER_MODEL, *PREP_TOOLS]
+        argv += ["fork", fork, "-"] if fork else ["-"]
+        env = judge.clean_env()
+        if "CODEX_HOME" in os.environ:
+            env["CODEX_HOME"] = os.environ["CODEX_HOME"]
+    result = subprocess.run(argv, cwd=room, env=env, input=prompt, capture_output=True, text=True,
+                            timeout=time_budget.PUBLISH_S if resume else time_budget.JUDGE_S)
+    if result.returncode:
+        raise CouldNotLook("Codex reader exited %d: %s" % (result.returncode, result.stderr.strip()))
+    session, answer = None, None
+    for line in result.stdout.splitlines():
+        event = json.loads(line)
+        if event["type"] == "thread.started":
+            session = event["thread_id"]
+        if event["type"] == "item.completed":
+            item = event["item"]
+            if item["type"] == "agent_message":
+                answer = item["text"]
+            if not resume and item["type"] not in ("agent_message", "reasoning", "error"):
+                raise CouldNotLook("blind reader used a tool: " + item["type"])
+    if not session or not answer or session == fork:
+        raise CouldNotLook("Codex returned no independent reader result")
+    return session, answer
+
+
+def prepared_session(store, room, brief):
+    name = digest([brief, READER_MODEL, PREP_TOOLS])
+    prep = store / (name + ".json")
+    with (store / (name + ".lock")).open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        record = read_record(prep)
+        if record:
+            valid, _ = judge.verify_fork_target(record)
+            if valid:
+                return record["session_id"]
+        session, answer = codex_call(room, brief + "\nThis is preparation only. Reply READY.")
+        log = transcript(session)
+        if answer.strip() != "READY" or not log:
+            raise CouldNotLook("Codex did not leave a prepared reader transcript")
+        write_record(prep, {"session_id": session, "transcript": str(log),
+                            "transcript_sha256": judge.sha256_file(log)})
+        return session
+
+
+def read_with_codex(store, packet, *, brief=BRIEF):
+    store.mkdir(mode=0o700, parents=True, exist_ok=True)
+    room = store / "room"
+    room.mkdir(mode=0o700, parents=True, exist_ok=True)
+    prompt = "Read the following snapshot. Return only the JSON verdict requested in your brief.\n" + json.dumps(packet)
+    support = subprocess.run(["codex", "exec", "fork", "--help"], cwd=room, capture_output=True,
+                             timeout=time_budget.CALL_S)
+    if support.returncode:
+        session, answer = codex_call(room, brief + "\n" + prompt)
+    else:
+        session, answer = codex_call(room, prompt, fork=prepared_session(store, room, brief))
+    text = answer.strip()
+    if text.startswith("```") and text.endswith("```"):
+        text = text.partition("\n")[2][:-3].strip()
+    return session, json.loads(text)
+
+
+def repair_with_codex(root, store, records):
+    record, = records
+    findings = {p: d for p, d in record["decisions"].items() if d["decision"] != "PASS"}
+    repo = str(root)
+    sha = record["commit"]
+    check_stops(findings)
+    prompt = f"""Your judgment is sealed. Repair only your sealed findings now in {repo}.
+You may now read the repo rules and run the scoped tests. For each significant finding, write and see its regression
+test fail first, then fix and see it pass. For a test gap, show red on a planted fault and green on the real code.
+Use code_review_status.py flag only on the files you significantly repaired. Fetch before you touch the files.
+If a peer changed the same file since {sha}, preserve their work and confirm that your finding still applies.
+Follow the live file holds. Continue your own unfinished repair from this session if there is one.
+Fetch again, then publish the repair and
+its flags in one commit with ./publish and explicit paths. Do not start or file another reader. Respect owner
+holds and pipe stops.
+Return only the full published sha of your repair after tests pass.
+Sealed findings: {json.dumps(findings)}
+"""
+    session, answer = codex_call(store / "room", prompt, resume=record["session"])
+    if session != record["session"]:
+        raise CouldNotLook("repair did not continue the sealed reader session")
+    landed = published_sha(root, answer.strip())
+    from review_identity import parse_makers
+    stamps = git(root, "log", "-1", "--format=%(trailers:only,unfold)", landed)
+    if session not in parse_makers(stamps)["session"]:
+        raise CouldNotLook("the published repair is missing the reader's maker stamp")
+    git(root, "merge-base", "--is-ancestor", sha, landed)
+    fixed = [p for p, d in findings.items() if d["decision"] == "FIX"]
+    gaps = [p for p, d in findings.items() if d["decision"] == "TEST GAP"]
+    verify_published_flags(root, landed, fixed, gaps)
+    return landed
+
+
+def verify_published_flags(root, landed, repaired, gaps):
+    shards = git(root, "diff-tree", "--no-commit-id", "-r", "--name-only", "-z", landed,
+                 "--", "infrastructure/state/code_review/flags/").split("\0")
+    flags = {}
+    for shard in shards:
+        if not shard:
+            continue
+        old = judge.git_show_bytes(root, landed + "^", shard)
+        lines = set() if judge._is_blind(old) else set(old.decode("utf-8").splitlines())
+        for line in source_text(root, landed, shard).splitlines():
+            if line not in lines:
+                row = json.loads(line)
+                flags[row["path"]] = row
+    for path in gaps:
+        if flags.get(path, {}).get("event") == "flag":
+            raise CouldNotLook("a test gap must stay unflagged: " + path)
+    for path in repaired:
+        before, after = snapshot(root, landed + "^", path), snapshot(root, landed, path)
+        flag = flags.get(path, {})
+        if before == after or flag.get("event") != "flag" or flag.get("sha256") != hashlib.sha256(after).hexdigest():
+            raise CouldNotLook("reader repair is missing a changed file or its published flag: " + path)

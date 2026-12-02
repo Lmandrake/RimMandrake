@@ -18,7 +18,8 @@ sys.path.insert(0, HERE)
 CRS_PY = os.path.join(HERE, "code_review_status.py")
 TMP = tempfile.mkdtemp(prefix="rnm_selftest_")
 WHO_VARS = ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID", "CLAUDE_CODE_BRIDGE_SESSION_ID", "RM_ROLE_UNIT",
-            "RM_DETACHED_UNIT", "AGENT_SEAT", "AI_AGENT", "RIMFLOW_SEAT")
+            "RM_DETACHED_UNIT", "CODEX_THREAD_ID", "CODEX_SESSION_ID", "AGENT_SEAT", "AI_AGENT",
+            "RIMFLOW_SEAT")
 
 
 def base_env(**who):
@@ -91,6 +92,9 @@ def t_publish_stamps_the_maker():
         for k in WHO_VARS:
             os.environ.pop(k, None)
         eq(publish.with_maker_trailers(TMP, "subj\n"), "subj\n", "no maker in the environment: no trailer")
+        os.environ["CODEX_THREAD_ID"] = "codex-reader"
+        eq(publish.with_maker_trailers(TMP, "subj\n"), "subj\n\nMade-in-session: codex-reader\n",
+           "a Codex reader repair names its distinct thread")
     finally:
         for k in WHO_VARS:
             os.environ.pop(k, None)
@@ -102,7 +106,7 @@ def t_the_maker_session_mark_is_refused():
     r = mark("a.py", CLAUDE_CODE_SESSION_ID="sess-maker", RM_DETACHED_UNIT="rm-detached-other-9")
     eq(r.returncode, 2, "the maker's session marking its own bytes: %s" % r.stderr)
     eq(records("a.py"), [], "a refused mark records nothing")
-    if "fresh_reader.py file --fix %s a.py" % sha not in r.stderr:
+    if "fresh_reader.py read --fix %s a.py" % sha not in r.stderr:
         raise AssertionError("the refusal names no path to pass: %s" % r.stderr)
 
 

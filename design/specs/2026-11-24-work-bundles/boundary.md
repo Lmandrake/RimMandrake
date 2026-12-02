@@ -146,15 +146,8 @@ bundle began), `routed` and `rehomed` (see their promises). A member with none o
   reason and one Conductor line: the way out for a run whose finish never ran.
 - **a-bundle-with-every-outcome-ends.** When every member has an outcome, the bundle reads `ended`. Each `refused`
   member's reason goes to the Conductor log, once.
-- **a-code-bundle-gets-one-fresh-read.** When a bundle ends (finish, in its run's clone; or `end` by hand), its
-  commits are read: those on origin/main since it began whose message names a member or the bundle. When they change
-  code (not the ledger, the bundle state files, design prose or media), and a file of it still owes a read
-  (`fresh_reader.owed_paths`: READ-CLEAN or FLAGGED owes none; a file that an open reader ticket names owes none), the end files one `fresh_reader` ticket per fix sha,
-  each over the files whose newest bundle commit is that sha, and the ticket lane launches the reader. A reader ticket
-  that exists already for that fix and those files (the worker filed it, `fresh_reader.resolve`) counts as filed: no
-  second filing and no "by hand" line. The filings carry no publish each; one `./publish --ledger` lands them all (`land_readers`), so ten readers no longer hold finish past its stop bound (measured 2026-11-28: ten publishes of about 45 s each passed TimeoutStopSec=600, systemd killed finish, and the run's clone stood stranded). A landing that fails is recorded (`landed`) and goes to the Conductor log; the run's return step publishes its shards. The bundle records `reader` (with `tickets`, one per fix sha); a second end files none. A bundle with no code
-  change, or one already read, files none. Commits that cannot be read file nothing, record nothing, and reach the
-  Conductor log. Measured 2026-11-26: three bundle fixes ended unread (c7dd53c26a, 062867f85d, e283fe2c2d62).
+- **a-code-bundle-gets-one-fresh-read.** The builder's brief asks it to wait for a fresh read of its fix while it
+  is alive. The read comes from `fresh_reader.py read` and its sealed record. The bundle's end never files or starts a reader.
 - **a-refused-member-is-stopped-with-its-reason.** In the lane, an open member refused in an ended bundle reads
   `stopped`, and its Needs Conductor line quotes the refusal.
 - **live-pass-takes-a-free-game-or-says-unrun.** `work_bundle.py live <id> --for "..." -- CMD` asks `game_lock.py

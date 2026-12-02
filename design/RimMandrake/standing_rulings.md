@@ -560,16 +560,15 @@ The rule:
   - For a mod fault that is fixed in a sitting, §Touching code has a cost applies. There the reader reads only the fix.
   - One fresh reader who did not make the fix reads the fixed file once. The reader gets the file. The reader does not
     get the diff or the earlier findings.
-  - A run that fixes code files the fresh reader of its fix as a ticket, before it ends (`python3
-    src/RimMandrake/rimflow/fresh_reader.py file --fix <sha> <path>...`); the ticket lane launches the reader. The
-    reader gets the fixed file, its boundary page and its tests, never the diff or the earlier findings. A reader
-    ticket is never given to the run that made the fix. The rule binds every run; the footer that
-    `detached_helper.py` adds to every brief carries it. His answer by card, 2026-11-26: "The fixing run files it
-    (Recommended)". Why: 5 of 6 fresh-reader runs in the 7 days to 2026-11-26 were launched by hand.
+  - A run that fixes code reads its fix with a fresh reader beside the run (`python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...`).
+    The reader gets the fixed files, their pages and tests. The prepared session holds the brief and rules only.
+    The fixing run waits for the sealed record and yields the files if the reader finds a repair. Every code fix is read,
+    including tests, lints, hooks and small utilities. No fresh-reader ticket or later reader run follows.
+    The detached footer carries this rule.
   - If the reader finds nothing significant, the review is over.
   - If the reader also finds a significant thing, the reader fixes it (same test rule). Then the reader flags the file:
     `code_review_status.py flag <path> --why "…"`.
-  - Nobody reviews a FLAGGED file again. There is no third read.
+  - The reader's repair and its tests end the read. The flag goes to the weekly examination. There is no third read.
   - A test gap does not flag a file. In a test gap the code keeps the promise, and no test would go red if the code
     broke it (reason 2 of `src/RimMandrake/rimflow/roles/code_review.md`). The reader still writes the test, red on a
     planted fault and green on the real code, and then marks each file that it read clean. The reader flags a file
@@ -580,11 +579,8 @@ The rule:
     `RIMMANDRAKE_RULE_UNTESTED_PROMISE_SIGNIFICANT_ELEVEN_FLAGS_ASK`). Their readers quoted "The code itself was
     correct", "had no test" and "planted mutants green". Decided 2026-11-28 as a delegated evidence-for-ask call:
     the owner's definition counts a broken promise or a failure, and a missing test is neither.
-- **New pipeline machinery gets a blind Opus review.** A run that adds pipeline machinery files its blind Opus
-  review before it ends. After `./publish` prints PUBLISHED <sha>, run `python3 src/RimMandrake/rimflow/new_machinery_review.py file <sha>...`
-  with your published commits in order. The ticket lane gives the review to a fresh run under
-  `src/RimMandrake/rimflow/roles/code_review.md`. Paths with READ-CLEAN or FLAGGED records are left out.
-  The owner gave this order on 2026-11-26.
+- **New pipeline machinery gets the same blind read.** The same fresh read covers new pipeline machinery in that commit.
+  Include the new files in the read's paths. The standing reading checks and briefs still serve tickets already filed.
 - **Flagged files are examined about weekly.**
   - Read the list with `code_review_status.py list --flagged`.
   - For each file, ask one question: must the definition of significant change, or is this code really unstable?
@@ -825,11 +821,9 @@ The rule:
     - a before/after test (red on the parent, green on the fix);
     - the fix;
     - the check shown passing on the fixed build. In a visit, the checks that the fix touches run again on that build.
-  - Then one fresh reader, a run that did not make the fix, reads only that fix, once. The reader writes its review
-    (`fix_reviews.jsonl`). The steward run that reads the record is that reader. This one read replaces the whole new
-    blind cycle that a fixed mod used to owe. A blind cycle is one blind judge's run
-    of the blind challenge. After the first cycle, each cycle has a new blind judge.
-    That judge reads the changed files and the bars whose inputs changed.
+  - Validate each repair beside the fixing run. Give the fresh reader the fixed files, their pages and tests.
+    The reader starts with a prepared brief and rules. Where its provider cannot fork, it starts fresh with those rules.
+    For repeated mod repairs, follow the report-card judge loop.
   - Only two things go down the road back. The road back takes each such line to the
     lowest stage that can show the fault. That stage can be an earlier stage or the same stage.
     - One is a mod fault that the sitting could not fix. That fault goes with the evidence why. The evidence is one of
@@ -3525,7 +3519,7 @@ simple tickets like this to not clog the whole pipeline up for a single idea." H
   new art, changes another bar, or reaches into a second mod. Then the worker runs `fast_add.py stop <ID> --why "..."`:
   the reason goes on the ticket, and the idea, with his words, goes on the mod's next-version list for the Designer.
 - A fast add keeps the tests: the offline cases are written first and seen to fail; the live scene is seen to PASS on
-  the build and to FAIL on a planted fault; one fresh reader reads the change once (`fresh_reader.py file`). His look
+  the build and to FAIL on a planted fault; one fresh reader reads the change once (`fresh_reader.py read`). His look
   at his walk decides the idea, as for every bar.
 - A fast add adds to the mod's records: one bar on the locked current version, recorded as his words
   (`maturation.py lock-bars --add --source OWNER:<tsn>`, then `designer_stage.py repin`); rows in `test_table.json`
@@ -3541,7 +3535,8 @@ simple tickets like this to not clog the whole pipeline up for a single idea." H
   line holds no token or spend figure.
 - The lane ends a fast add by a check. `fast_add.py status <ID>` reads five parts from the mod's own records: the
   offline rows pass on their present build; the live row is recorded, or UNRUN with its command; the bar is on the
-  locked version; the station is on the walk map; the fresh reader is filed. The ticket closes when the check reads
+  locked version; the station is on the walk map; a sealed fresh read covers the fix. The status command also
+  accepts the reader ticket for a fast add already using the earlier path. The ticket closes when the check reads
   done. A note does not close it.
 - A ticket that a hand opened before the lane joins its record with `fast_add.py adopt <ID> <Mod> --idea "..." --bar
   "..."`. The ladder weight limit is the first fast add, adopted on 2026-11-28.

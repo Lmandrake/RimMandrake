@@ -35,8 +35,8 @@ false answer. Do not write a page.
 4. A Problem: fix it here, now. Write an offline test first, see it FAIL, fix the code, see it PASS. Run the mod's other offline
    tests that read the changed file. A C# change is built with `python3 src/RimMandrake/Utils/winbuild.py <Mod>`, and the DLL
    travels with its `.srchash`. Land with `./publish` and explicit paths.
-   - Then start one fresh reader: the Agent tool, `subagent_type: "rm-fixer"`, `model: "sonnet"`,
-     `run_in_background: false`, with the reader's text below and nothing else. No second reread follows.
+   - Run `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <paths>` beside this run and wait for
+     the reader to finish. The reader seals its verdict, repairs significant findings, and publishes its repair and flags.
    - Never fix a stricter test, a tuning number or a rare failure. Each of those is one line on `polish.md` beside the
      page, when the file has a page. When the file has no page, drop it.
    - A style point in a file that your fix changed, you do now, before the fresh reader (`CLAUDE.md` §Touching code has a
@@ -52,23 +52,10 @@ false answer. Do not write a page.
      `python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path>`, then
      `./publish -m "quiet scan: <path> read clean" infrastructure/state/code_review/$AGENT_SEAT.jsonl`, then
      `python3 src/RimMandrake/rimflow/quiet_scan.py end <path> --outcome clean`.
-     When the fresh reader read it last, add `--reviewer-seat $AGENT_SEAT --reviewer-agent <its name>` to `mark-clean`.
-   - The fresh reader replied `TEST ADDED` (a test gap, the code kept its promise): publish the test, then do the
-     `mark-clean` line above, with `--reviewer-seat`, and end `--outcome clean`.
-   - The fresh reader also found and fixed a Problem, so the file is FLAGGED. Publish the fix and
-     `infrastructure/state/code_review/flags/$AGENT_SEAT.jsonl`, then `quiet_scan.py end <path> --outcome flagged`.
+     When the fresh reader read it last, `quiet_scan.py end` reads the sealed record directly. This also applies
+     after a test gap repair.
+   - The fresh reader fixed a Problem and published the flag: `quiet_scan.py end <path> --outcome flagged`.
    - Anything else: `quiet_scan.py end <path> --outcome noted --reason "<why>"`.
-
-## The fresh reader's text (fill in the path)
-
-> Read `src/RimMandrake/rimflow/roles/code_review.md`. You are its one fresh reader of `<path>` in this clone. Read the whole
-> file, its page if it has one, and its tests. Do not read its git history or any earlier finding. When you find no
-> Problem, reply `NO PROBLEM` and stop. A file with no page has a Problem only where a concrete case (this input, this wrong
-> result) causes a failure in ordinary operation. When you find a Problem, write a test, see it FAIL, fix the code, see it PASS,
-> then run `python3 src/RimMandrake/Utils/code_review_status.py flag <path> --why "<what was found and fixed>"`. A test gap
-> does not flag the file: when the code keeps the promise and only a test was missing, write the test, see it FAIL on a
-> planted fault and PASS on the real code, do not flag, and reply `TEST ADDED`. Do not
-> publish. Reply `PROBLEM FIXED`, the failure, and the paths that you changed. Use no game and no bridge.
 
 ## The level that is enough, and when to stop
 

@@ -1899,7 +1899,6 @@ def end_bundle(bid, why, now, say=None, unit_live=None):
     say("work bundle %s (%s) ENDED by hand: %s%s" % (bid, rec["system"], _one(why, 400),
                                                     ("; its unit %s is still live and runs on, outside any bundle "
                                                      "(`./pipe stop %s`)" % (on, on)) if on else ""))
-    reader_step(bid, REPO, now, say=say)     # its commits still owe their one fresh read (design step 4)
     return 0
 
 
@@ -1910,283 +1909,24 @@ def cmd_end(o):
 
 
 
-# ---- the one fresh reader at a bundle's end (design step 4) ---------------------------------------------------------
-# Item RIMMANDRAKE_LAUNCH_BUNDLE_FRESH_READER_THREE_FIXES_UNREAD. The design and the role promise one fresh run that reads
-# the changed files once, at the bundle's end; the worker may not start it (its brief bars helpers). On 2026-11-26 three
-# bundle fixes ended unread (c7dd53c26a, 062867f85d, e283fe2c2d62). So the bundle's end files that reader, one
-# fresh_reader ticket per fix sha (a reader ticket that the worker filed already counts), and the lane launches it. A bundle's commits are those on origin/main since it began whose
-# message names a member or the bundle; a polish commit touches only files that such a commit changed.
-
-READER_SKIP_PREFIXES = ("infrastructure/state/", STATE_FILES + "/", "design/", "Transient/")
+READER_SKIP_PREFIXES = ("infrastructure/state/", STATE_FILES + "/", "Transient/")
 READER_SKIP_SUFFIXES = (".md", ".txt", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tga", ".dds", ".psd",
-                        ".wav", ".ogg", ".mp3", ".mp4")
+                        ".wav", ".ogg", ".mp3", ".mp4", ".dll", ".pdb", ".srchash")
+DESIGN_SOURCE_SUFFIXES = (".py", ".sh", ".ps1", ".cs", ".js", ".ts")
+
+
+def reader_step(bid, root, now):
+    """Compatibility for a continuation runner already in flight."""
+    return None
 
 
 def is_code(path):
-    """-> True for a file that a code reader reads: not the ledger, the bundle state files, design prose or media."""
-    p = str(path or "").strip()
-    return bool(p) and not p.startswith(READER_SKIP_PREFIXES) and not p.lower().endswith(READER_SKIP_SUFFIXES)
+    """Select source paths, including executable tests under design, for a published fix."""
+    rel = str(path or "").strip()
+    if rel.startswith("design/"):
+        return rel.lower().endswith(DESIGN_SOURCE_SUFFIXES)
+    return bool(rel) and not rel.startswith(READER_SKIP_PREFIXES) and not rel.lower().endswith(READER_SKIP_SUFFIXES)
 
-
-def names_bundle(rec, msg):
-    ids = list(rec.get("members") or []) + [rec.get("id")]
-    return any(i and re.search(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(i), msg or "") for i in ids)
-
-
-def plan_reader(rec, commits, owed=None):
-    """-> None, or {"sha", "paths", "commits", "groups"}: the reader runs that an ended bundle owes, one per fix sha.
-    Pure over its inputs. commits: [{"sha", "ts", "msg", "files"}], newest first (git log order). Each code file goes in
-    the group of the newest bundle commit that changed it (the reader reads it as it stands; that sha names it). groups:
-    [{"sha", "paths"}], newest first. None when the bundle is not ended, has a reader record already, or its commits
-    change no code; owed(sha, paths) -> the paths of that group that still owe a read (a file READ-CLEAN on its bytes,
-    or FLAGGED, owes none: never a third read)."""
-    if (rec or {}).get("state") != "ended" or rec.get("reader"):
-        return None
-    since = float(rec.get("at") or 0)
-    ours = [c for c in commits or [] if float(c.get("ts") or 0) >= since and names_bundle(rec, c.get("msg"))]
-    paths, shas, last = [], [], {}
-    for c in reversed(ours):                        # oldest first: the paths in the order the bundle changed them
-        code = [f for f in c.get("files") or [] if is_code(f)]
-        if code:
-            shas.append(c["sha"])
-        paths += [f for f in code if f not in paths]
-        last.update((f, c["sha"]) for f in code)
-    groups = []
-    for sha in reversed(shas):                      # newest first
-        ps = [p for p in paths if last[p] == sha]
-        if ps and owed is not None:
-            ps = list(owed(sha, ps))
-        if ps:
-            groups.append({"sha": sha, "paths": ps})
-    if not groups:
-        return None
-    return {"sha": groups[0]["sha"], "paths": [p for p in paths if any(p in g["paths"] for g in groups)],
-            "commits": list(reversed(shas)), "groups": groups}
-
-
-OPEN_READERS = r"""
-import json, os, sys
-sys.path.insert(0, os.path.join("src", "RimMandrake", "rimflow"))
-import model, fresh_reader as FR
-out = set()
-for x in model.replay(model.read()).items.values():
-    if x.state not in ("done", "dropped", "superseded") and FR.is_reader(x):
-        out.update(FR.parse_title(x.title)[0])
-print(json.dumps(sorted(out)))
-"""
-
-
-def open_reader_paths(root):
-    """-> {path} that an open fresh_reader ticket names, as the ledger of `root` folds it (the worker's own filing sits
-    there first). Raises when that ledger cannot be read."""
-    import time_budget as TB
-    r = subprocess.run([sys.executable, "-c", OPEN_READERS], cwd=root, capture_output=True, text=True,
-                       timeout=TB.RIMFLOW_S, stdin=subprocess.DEVNULL)
-    if r.returncode:
-        raise RuntimeError("the reader read in %s exited %d: %s" % (root, r.returncode, _one(r.stderr, 300)))
-    return set(json.loads(r.stdout))
-
-
-def reader_owed(paths, sha=None, open_paths=(), owed_fn=None):
-    """-> the paths that still owe their one read: not named by an open reader ticket (the worker filed it), and
-    without a review record (fresh_reader.owed_paths: READ-CLEAN or FLAGGED owes none)."""
-    rest = [p for p in paths if p not in set(open_paths or ())]
-    if not rest:
-        return []
-    if owed_fn is None:
-        import fresh_reader as FR
-        owed_fn = FR.owed_paths
-    return list(owed_fn(sha, rest))
-
-
-def _git(argv, root):
-    import time_budget as TB
-    return subprocess.run(["git", "-C", root] + argv, capture_output=True, text=True, timeout=TB.CALL_S,
-                          stdin=subprocess.DEVNULL)
-
-
-def bundle_commits(rec, root, run=None):
-    """-> the commits on origin/main since the bundle began, newest first, as plan_reader takes them (after a fetch:
-    a stale origin/main would read no commit, and the read would be lost). Raises when git cannot be read."""
-    run = run or _git
-    f = run(["fetch", "-q", "origin", "main"], root)
-    if f.returncode:
-        raise RuntimeError("git fetch in %s exited %d: %s" % (root, f.returncode, _one(f.stderr, 200)))
-    r = run(["log", "origin/main", "--since=@%d" % int(float(rec.get("at") or 0)), "--no-renames", "--name-only",
-             "--format=%x1e%H%x1f%ct%x1f%B%x1f"], root)
-    if r.returncode:
-        raise RuntimeError("git log in %s exited %d: %s" % (root, r.returncode, _one(r.stderr, 200)))
-    out = []
-    for chunk in (r.stdout or "").split("\x1e")[1:]:
-        sha, ct, msg, rest = chunk.split("\x1f", 3)
-        out.append({"sha": sha.strip(), "ts": float(ct), "msg": msg,
-                    "files": [x.strip() for x in rest.splitlines() if x.strip()]})
-    return out
-
-
-def file_reader(argv, root):
-    """Run the `rimflow file` line of fresh_reader.file_argv in `root` (its own cli.py and ledger), with no publish of its
-    own: land_readers lands every filing of the step at once. -> exit code."""
-    argv = [argv[0], os.path.join(root, "src", "RimMandrake", "rimflow", "cli.py")] + [a for a in argv[2:] if a != "--publish"]
-    return subprocess.run(argv, cwd=root, capture_output=True, text=True, stdin=subprocess.DEVNULL,
-                          timeout=6 * 3600).returncode    # budget: danger=a publish that never returns; longest=1800s (a publish in the door's line, 2026-11-26)
-
-
-# One publish lands every reader that a bundle's end filed. Measured 2026-11-28 (OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL): ten
-# readers, each with its own --publish (about 45 s each), held finish past TimeoutStopSec=600; systemd killed finish, the
-# return step never ran, and the run's clone stood stranded until the pool alarm rang.
-def land_readers(root, ids):
-    """`./publish --ledger` of every ledger shard that `root` has changed (the filings of `ids` among them). -> (rc, line).
-    Never raises. A failed landing leaves the lines in the clone, where the return step's own shard publish lands them."""
-    import detached_helper as DH
-    shards = DH.dirty_shards(root, "BENCH")
-    if not shards:
-        return 0, "nothing to land (no ledger shard changed)"
-    argv = [sys.executable, os.path.join(root, "src", "RimMandrake", "Utils", "publish.py"), "--ledger",
-            "-m", "ledger: fresh readers filed: %s" % " ".join(ids)] + shards
-    try:
-        r = subprocess.run(argv, cwd=root, capture_output=True, text=True, stdin=subprocess.DEVNULL,
-                           timeout=6 * 3600)    # budget: danger=a publish that never returns; longest=1800s (a publish in the door's line, 2026-11-26)
-    except (OSError, subprocess.SubprocessError) as e:
-        return 4, "%s: %s" % (type(e).__name__, _one(str(e), 200))
-    said = (r.stdout or "") + (r.stderr or "")
-    line = next((ln for ln in said.splitlines() if ln.startswith("PUBLISHED ")), None)
-    if r.returncode == 0 and line:
-        return 0, line
-    return r.returncode or 4, "publish exited %d: %s" % (r.returncode, _one(" | ".join(said.strip().splitlines()[-3:]), 300))
-
-
-def reader_tickets(root):
-    """-> {id: [path]} of every reader ticket, in any state, as the ledger of `root` folds it. Raises when it cannot."""
-    import time_budget as TB
-    r = subprocess.run([sys.executable, "-c", READER_TICKETS], cwd=root, capture_output=True, text=True,
-                       timeout=TB.RIMFLOW_S, stdin=subprocess.DEVNULL)
-    if r.returncode:
-        raise RuntimeError("the reader-ticket read in %s exited %d: %s" % (root, r.returncode, _one(r.stderr, 300)))
-    return json.loads(r.stdout)
-
-
-READER_TICKETS = r"""
-import json, os, sys
-sys.path.insert(0, os.path.join("src", "RimMandrake", "rimflow"))
-import fresh_reader as FR
-print(json.dumps(FR.reader_tickets()))
-"""
-
-
-def reader_step(bid, root, now, say=None, commits=None, owed=None, filer=None, tickets=None, lander=None):
-    """At a bundle's end: file its fresh readers, one per fix sha that plan_reader plans (fresh_reader.file_argv), and
-    record them on the bundle (`reader`), so a second end files none. A reader ticket that exists already (the worker
-    filed it) counts as filed (fresh_reader.resolve): no second filing, no "by hand" line. The filings carry no publish
-    each; `lander` (land_readers) lands them all with one publish. -> one line. Never raises: the end is written already.
-    Under a selftest with no injected reads it looks at nothing (a test never fetches or files from the real clone)."""
-    say = say or (lambda line: conductor_say(line, now))
-    if os.environ.get("RM_UNDER_SELFTEST") and commits is None and filer is None:
-        return "reader: not looked (a selftest with no injected reads)"
-    import fresh_reader as FR
-    try:
-        lk = _lock()
-        try:
-            rec = store_read(bid)
-            if not rec or rec.get("state") != "ended" or rec.get("reader") or rec.get("host"):
-                return "reader: none (%s)" % ("no bundle" if not rec else "already filed" if rec.get("reader") else
-                                               "a host bundle: its host's end files it" if rec.get("host") else
-                                               "not ended")
-            rec["reader"] = {"at": now, "state": "planning"}    # held under the lock: a second end files nothing
-            store_write(rec)
-        finally:
-            lk.close()
-        seen = []                                   # the open reader paths, read once for every group
-
-        def _owed(sha, ps):
-            if not seen:
-                seen.append(open_reader_paths(root))
-            return reader_owed(ps, sha, seen[0])
-        q = plan_reader(dict(rec, reader=None), (commits or bundle_commits)(rec, root), owed=owed or _owed)
-    except Exception as e:  # noqa: BLE001 - nothing filed, nothing recorded: the Conductor is told
-        _reader_unmark(bid)
-        line = "work bundle %s: its fresh reader could not look (%s: %s); nothing filed. File it by hand: " \
-               "`fresh_reader.py file --fix <sha> <paths>`" % (bid, type(e).__name__, _one(str(e), 300))
-        _say(say, line)
-        return "reader: could not look (%s)" % _one(str(e), 160)
-    if not q:
-        _reader_record(bid, {"at": now, "none": "its commits change no code that still owes a read"})
-        return "reader: none (no code that still owes a read)"
-    units = rec.get("units") or []
-    maker = "work bundle %s (%s)" % (bid, units[-1].get("unit") if units else rec.get("launched_by") or "unknown")
-    try:
-        known = (tickets or (lambda: reader_tickets(root)))()
-    except Exception as e:  # noqa: BLE001 - filed under each fix's own id; rimflow itself refuses a taken name
-        known = {}
-        _say(say, "work bundle %s: its reader tickets could not be read (%s: %s); filing under each fix's own id"
-             % (bid, type(e).__name__, _one(str(e), 200)))
-    done, bad = [], []
-    for g in q["groups"]:
-        tid, rest = FR.resolve(g["sha"], g["paths"], known)
-        if not rest:
-            done.append({"ticket": tid, "sha": g["sha"], "paths": g["paths"], "rc": "exists"})
-            continue
-        try:
-            argv = [a for a in FR.file_argv(g["sha"], rest, maker, tid=tid) if a != "--publish"]
-            rc = (filer or file_reader)(argv, root)
-        except Exception as e:  # noqa: BLE001
-            rc = "%s: %s" % (type(e).__name__, _one(str(e), 200))
-        done.append({"ticket": tid, "sha": g["sha"], "paths": rest, "rc": rc})
-        if rc != 0:
-            bad.append(done[-1])
-    new = [d["ticket"] for d in done if d["rc"] == 0]
-    landed, said = None, ""
-    if new and lander is None and os.environ.get("RM_UNDER_SELFTEST"):
-        said = "not landed (a selftest with no injected lander)"
-    elif new:
-        try:
-            landed, said = (lander or land_readers)(root, new)
-        except Exception as e:  # noqa: BLE001 - the filings stand in the clone; the return step publishes its shards
-            landed, said = 4, "%s: %s" % (type(e).__name__, _one(str(e), 200))
-    _reader_record(bid, {"at": now, "ticket": done[0]["ticket"], "sha": q["sha"], "paths": q["paths"],
-                         "commits": q["commits"], "rc": bad[0]["rc"] if bad else 0, "tickets": done,
-                         "landed": landed, "landing": said})
-    if landed not in (None, 0):
-        _say(say, "work bundle %s: its fresh readers %s were filed but not landed (%s); the run's return step publishes "
-                  "its shards, else in %s run `./publish --ledger -m \"ledger: fresh readers\" "
-                  "infrastructure/state/ledger/events/BENCH.jsonl`" % (bid, " ".join(new), said, root))
-    for b in bad:
-        _say(say, "work bundle %s: its fresh reader %s was NOT filed (%s); file it by hand: `fresh_reader.py file "
-                  "--fix %s %s`" % (bid, b["ticket"], b["rc"], b["sha"], " ".join(b["paths"])))
-    tail = "; NOT landed (%s)" % said if landed not in (None, 0) else ""
-    if bad:
-        return "reader: NOT filed (%s)%s" % (", ".join("%s %s" % (b["ticket"], b["rc"]) for b in bad), tail)
-    return "reader: %s" % "; ".join("%s %s over %d file(s)" % ("filed" if d["rc"] == 0 else "filed already", d["ticket"],
-                                                               len(d["paths"])) for d in done) + tail
-
-
-def _say(say, line):
-    try:
-        say(line)
-    except Exception as e:  # noqa: BLE001 - the record keeps the state; the line is said on stderr
-        print("work_bundle: conductor line not written (%s): %s" % (e, line), file=sys.stderr)
-
-
-def _reader_record(bid, val):
-    lk = _lock()
-    try:
-        rec = store_read(bid)
-        if rec:
-            rec["reader"] = val
-            store_write(rec)
-    finally:
-        lk.close()
-
-
-def _reader_unmark(bid):
-    lk = _lock()
-    try:
-        rec = store_read(bid)
-        if rec and (rec.get("reader") or {}).get("state") == "planning":
-            rec.pop("reader")
-            store_write(rec)
-    finally:
-        lk.close()
 
 # ---- part 8: onboarding old tickets by home --------------------------------------------------------------------------
 # Item RIMMANDRAKE_ONBOARD_OLD_TICKETS_BY_HOME_SHAPED_SINGLY_TODAY; boundary §Onboarding old tickets by home. On

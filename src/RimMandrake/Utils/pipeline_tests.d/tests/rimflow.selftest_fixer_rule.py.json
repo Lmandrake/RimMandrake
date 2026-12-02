@@ -6,10 +6,6 @@
     "src/RimMandrake/rimflow/detached_helper.py",
     "src/RimMandrake/rimflow/maturation.py",
     "src/RimMandrake/rimflow/maturation_autonomy.py",
-    "CLAUDE.md",
-    "design/RimMandrake/standing_rulings.md",
-    "infrastructure/agents/CHARTER.md",
-    ".claude/agents/rm-*.md",
     "design/specs/2026-11-25-fixer-rule/boundary.md"
   ]
 }

@@ -532,8 +532,8 @@ def _ran_green(root, k, t):
 
 def parts(root, rec, run=False, tickets=None, look_fn=None):
     """-> (missing, facts). missing: one line per part that does not hold. facts: offline_green, live_pass, station.
-    tickets: the fresh reader tickets reader ({id: paths}); None leaves the fresh reader part unread (the page).
-    look_fn: optional reader(root, sha, mod) -> sealed look verdict; a sealed look counts as the fresh reader ticket.
+    tickets supplies legacy tickets ({id: paths}). Without it, only the other four parts are measured.
+    look_fn: optional reader(root, sha, mod) -> sealed completion of the fix.
     Raises CouldNotLook when a record that a part needs cannot be read."""
     iid, mod, p = rec["id"], rec["mod"], rec.get("parts") or {}
     v = vdir(root, mod)
@@ -600,10 +600,14 @@ def parts(root, rec, run=False, tickets=None, look_fn=None):
     if tickets is not None:
         sha = str(p.get("fix_sha") or "")
         if not sha:
-            missing.append("MISSING fresh reader: no fix sha is recorded (`fresh_reader.py file --fix <sha> <path>...`, "
+            missing.append("MISSING fresh reader: no fix sha is recorded (`fresh_reader.py read --fix <sha> <path>...`, "
                            "then `fast_add.py record %s --fix-sha <sha>`)" % iid)
         else:
-            sealed = (look_fn or _sealed_look)(root, sha, mod)
+            unread = None
+            try:
+                sealed = (look_fn or _sealed_look)(root, sha, mod)
+            except CouldNotLook as error:
+                unread, sealed = error, False
             if not sealed:
                 try:
                     have = tickets()
@@ -611,8 +615,10 @@ def parts(root, rec, run=False, tickets=None, look_fn=None):
                     raise CouldNotLook("the fresh reader tickets: %s" % e)
                 base = "RIMMANDRAKE_READ_FIX_%s" % re.sub(r"[^0-9A-Fa-f]", "", sha)[:10].upper()
                 if not any(str(i).startswith(base) for i in have or {}):
-                    missing.append("MISSING fresh reader: no reader ticket or sealed look of the fix %s "
-                                   "(`fresh_reader.py file --fix %s <path>...`)" % (sha, sha))
+                    if unread:
+                        raise unread
+                    missing.append("MISSING fresh reader: no sealed read of the fix %s "
+                                   "(`fresh_reader.py read --fix %s <path>...`)" % (sha, sha))
     return missing, facts
 
 
@@ -629,8 +635,19 @@ def word_of(rec, facts):
 
 
 def _sealed_look(root, sha, mod):
-    import judge_beside as JB
-    return JB.has_sealed_look(sha, root=root, mod=mod)
+    from pathlib import Path
+    import fresh_reader as FR
+
+    try:
+        check_root = Path(root)
+        full = FR.beside.published_sha(check_root, sha)
+        from work_bundle import is_code
+        changed = FR.beside.git(check_root, "diff-tree", "--root", "--no-commit-id", "-r", "-z", "--name-only",
+                                "--diff-filter=ACMRT", full).split("\0")
+        fixed = [path for path in changed if is_code(path)]
+        return bool(fixed) and FR.completed_paths(check_root, full, fixed)
+    except (FR.beside.CouldNotLook, OSError, subprocess.SubprocessError) as error:
+        raise CouldNotLook("the sealed fresh read of %s: %s" % (sha, error)) from error
 
 
 def _reader_tickets():
@@ -658,7 +675,7 @@ def status(root, iid, run=False, tickets=None, look_fn=None):
     if missing:
         return 1, [head, "NOT DONE: %d of 5 parts missing" % len(missing)] + missing, word
     return 0, [head, "DONE: the offline rows pass, the live row is recorded or UNRUN with its command, the bar is on the "
-                     "version, the station is on the map, the fresh reader is filed"], word
+                     "version, the station is on the map, the fresh read is recorded"], word
 
 
 def page_lines(root, mod):
@@ -752,7 +769,7 @@ def _record_flags(p):
     p.add_argument("--station", help="the station's number on the mod's walk map")
     p.add_argument("--station-file", help="the repo path of the walk map source that holds the station")
     p.add_argument("--station-mark", help="the text in that file that marks the station (default: the ticket's id)")
-    p.add_argument("--fix-sha", help="the published commit whose fresh reader is filed")
+    p.add_argument("--fix-sha", help="the published commit covered by its fresh read")
     p.add_argument("--publish", action="store_true", help="land the lane's record (./publish, its path only)")
 
 

@@ -74,7 +74,7 @@ close; a note never closes it.
   is accepted. The second brief names the first fast add among the other runs on the mod.
 - **status-is-not-done-while-a-part-is-missing.** `status` exits 1 and names each missing part, while one of the five
   parts is missing: the offline rows pass; the live row is recorded or is UNRUN with its command; the bar is on the
-  locked version; the station is on the walk map; the fresh reader is filed.
+  locked version; the station is on the walk map; the fresh reader has a sealed verdict or a legacy ticket.
 - **status-is-done-when-all-five-parts-hold.** `status` exits 0 when all five parts hold.
 - **status-of-an-unknown-fast-add-could-not-look.** `status` of an ID with no record, or with a mod record it cannot
   read, or an offline row that `--run` could not start or that passed its hang guard, exits 2 and names the cause. It

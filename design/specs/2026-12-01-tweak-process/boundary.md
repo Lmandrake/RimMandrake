@@ -12,7 +12,10 @@ Offline simulation is yes. Temporary git repositories and a fake remote cover re
 - **live_delta_does_not_reopen_walk.** Related or unreadable live rows cause a refusal. Unrelated rows keep their proof.
 - **offline_delta_keeps_certificate.** Only applicable offline commands run. An exact green fingerprint is available to the certificate without replacing old rows.
 - **version_and_exam_bytes_stand.** A Tweak is rejected if it edits pins, bars, tests, rounds, scope answers or version state. A pass tag stays where it is.
-- **significant_repair_gets_one_fresh_read.** The reader receives only the delta and applicable promises. An independent reread sees only the repair after a red and green run. A second finding stops the route with a flag.
+- **significant_repair_gets_one_fresh_read.** The first reader receives the candidate delta and applicable promises.
+  After a red and green run on a repair, the independent reader receives the fixed files, applicable promises and
+  tests as a snapshot. It forks the prepared Tweak reader or uses a tool-free start if the CLI cannot fork.
+  The program seals the decision before using it. A second finding stops the route with a flag.
 - **one_receipt_without_a_ticket.** One receipt lands with the edit. Retries cannot duplicate it. A gathered look is a status offer with no effect on station or exit state.
 - **holds_and_parallel_writers_fence_publish.** Held and OFF mods and live holders refuse. Source or evidence drift refuses even after a clean replay.
 - **scoped_door_lands_only_tweak_and_receipt.** The scoped door uses a temporary Git index and the shared push lock, hooks and same-mod fence. It takes no whole-tree slot, builds no full kept tree and runs no pipeline checks. A red scoped check stops the push.

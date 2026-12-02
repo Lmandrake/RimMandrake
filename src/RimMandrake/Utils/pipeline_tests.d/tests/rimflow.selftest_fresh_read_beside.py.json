@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_fresh_read_beside.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/fresh_reader.py",
+    "src/RimMandrake/rimflow/fresh_read_beside.py",
+    "src/RimMandrake/Utils/code_review_status.py",
+    "design/specs/2026-12-01-fresh-read-beside-run/boundary.md"
+  ],
+  "_why": "Prevent lost inline reads and review of fixer evidence"
+}

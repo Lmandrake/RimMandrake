@@ -136,10 +136,10 @@ def t_significant_repair_gets_one_fresh_read():
     def repair(verdict):
         assert verdict["plant"] == "fault"
         calls.extend(["RED", "GREEN"])
-        return "repair-only"
+        return {"files": {DEF: "repair-only"}}
 
     assert T.review("codex", "initial-only", reader, repair) == ["gemini", "codex"]
-    assert calls == [("gemini", "initial-only"), "RED", "GREEN", ("codex", "repair-only")]
+    assert calls == [("gemini", "initial-only"), "RED", "GREEN", ("codex", {"files": {DEF: "repair-only"}})]
     calls.clear()
     fault = {"decision": "fix", "case": "example", "repair": "delta", "plant": "fault", "check": "RATE"}
     verdicts = iter([fault, fault])
@@ -157,7 +157,43 @@ def t_significant_repair_gets_one_fresh_read():
         plant += "+assert 2 == 1, 'fixed calculation'\n"
         repaired, check_rows, seen = T.draft_repair(root, draft, {"repair": fix, "plant": plant, "check": path})
         assert check_rows[path]["rc"] == 0 and repaired.candidate != new
-        assert "fixed calculation" in seen and "assert 2 == 1" not in seen
+        assert seen["files"][path].splitlines() == [f"READS = ({DEF!r},)", "assert 2 == 2, 'fixed calculation'"]
+        assert "diff --git" not in json.dumps(seen) and "assert 2 == 1" not in json.dumps(seen)
+        assert path in seen["checks"]
+
+        # Even after a Codex first reader, the reread starts from a clean prepared session.
+        from unittest.mock import patch
+        refusal = {"decision": "refuse", "case": "a wider read is required"}
+        with patch.object(T.FRB, "record_store", return_value=root / "reader-store"), \
+                patch.object(T.FRB, "read_with_codex", return_value=("new-session", refusal)) as reader:
+            def read(provider, material):
+                if isinstance(material, str):
+                    return fault
+                assert provider == "codex"
+                return T.read_repair(root, provider, material)[0]
+
+            refuses(lambda: T.review("gemini", "initial", read, lambda _: seen), refusal["case"])
+        assert reader.call_args.args[1] == seen
+        assert T.FRB.read_record(root / ".git" / "tweak-fresh-read.json")["decision"] == "refuse"
+
+    with fixture() as (root, _):
+        import fresh_reader
+        test = f"{CONCEPT}/checks/selftest_new.py"
+        row = {"schema": 1, "id": "fixture", "mod": MOD, "subject": "Review", "paths": [DEF, test],
+               "reads": ["codex", "codex"], "offline": {}}
+        row["fresh_read"] = T.FRB.write_record(root / ".git/fresh-result.json", {
+            "provider": "codex", "decision": "pass", "packet_sha256": T.FRB.digest({}),
+        })
+        receipt = T.receipt_path(MOD, row["id"])
+        put(root, receipt, row)
+        put(root, test, "assert True")
+        put(root, DEF, "<fixture/>")
+        git(root, "add", "--", receipt, test, DEF)
+        git(root, "commit", "-qm", "tweak: Review", "-m", "Made-in-session: maker")
+        sha = git(root, "rev-parse", "HEAD")
+        git(root, "update-ref", "refs/remotes/origin/main", sha)
+        assert fresh_reader.unread_fix_commands(root, root / "empty-store", "maker") == []
+
 
 
 def t_one_receipt_without_a_ticket():

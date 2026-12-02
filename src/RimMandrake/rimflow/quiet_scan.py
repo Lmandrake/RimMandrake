@@ -470,6 +470,10 @@ def look_at(root, path):
             landed = landed and all(x in there for x in here)
     blob = git(root, "hash-object", "--", path).strip()
     landed = landed and blob == git(root, "rev-parse", "origin/main:" + path).strip()
+    if landed and state != "CLEAN":
+        import fresh_reader
+        if fresh_reader.current_completed(root, path):
+            state = "CLEAN"
     return {"record": state, "flag": path in CRS.flags(), "landed": landed}
 
 

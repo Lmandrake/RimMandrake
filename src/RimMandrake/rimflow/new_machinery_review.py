@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""File and launch the blind Opus review of new pipeline machinery."""
+"""Read new machinery beside its maker. Keep the checks and briefs of existing tickets."""
 import argparse
 from fnmatch import fnmatch
 import os
@@ -19,7 +19,6 @@ TOOL = "src/RimMandrake/rimflow/new_machinery_review.py"
 ROLE = "src/RimMandrake/rimflow/roles/code_review.md"
 PREFIX = "Blind review of new machinery: "
 RUN_KEYS = ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "CLAUDE_CODE_SESSION_ID", "CLAUDE_SESSION_ID", "CODEX_THREAD_ID")
-NOT_NOW = "independent: the blind code review belongs to a fresh Opus run that did not write the machinery"
 
 
 def git(root, *args):
@@ -36,7 +35,7 @@ def additions(root, commits):
     data and never count."""
     origin = git(root, "rev-parse", "--verify", "origin/main").strip()
     globs = shared_lists.need_pipeline_tests(str(root))["pipeline_files"]
-    paths = set()
+    groups = []
     for commit in commits:
         if not re.fullmatch(r"[0-9a-fA-F]{7,40}", commit):
             raise ValueError(f"expected a published commit SHA, got {commit!r}")
@@ -49,12 +48,13 @@ def additions(root, commits):
             raise
         added = git(root, "show", "--format=", "--diff-merges=first-parent", "--no-renames", "--diff-filter=A",
                     "--name-only", "-z", sha, "--")
-        paths.update(p for p in added.split("\0") if p and any(fnmatch(p, pattern) for pattern in globs)
-                     and not p.startswith(ROWS))
-    if paths:
-        present = git(root, "--literal-pathspecs", "ls-tree", "-rz", "--name-only", origin, "--", *sorted(paths))
-        paths.intersection_update(present.split("\0"))
-    return sha, sorted(paths)
+        paths = sorted(p for p in added.split("\0") if p and any(fnmatch(p, pattern) for pattern in globs)
+                       and not p.startswith(ROWS))
+        if paths:
+            present = git(root, "--literal-pathspecs", "ls-tree", "-rz", "--name-only", origin, "--", *paths)
+            live = set(present.split("\0"))
+            groups.append((sha, [path for path in paths if path in live]))
+    return [(sha, paths) for sha, paths in groups if paths]
 
 
 def _field(it, name):
@@ -81,39 +81,12 @@ def parse_title(title):
     return (paths, names[0]) if paths and len(names) == 1 and names[0] else ([], None)
 
 
-def review_tickets():
-    import model
-    return {iid for iid, it in model.replay(model.read()).items.items() if is_review(it)}
-
-
-def landed_refusal(iid, root):
-    from detached_helper import origin_check
-    return origin_check(iid, repo=root)
-
-
-def submit(argv, root):
-    return subprocess.run(argv, cwd=root, timeout=time_budget.LAUNCH_S).returncode
-
-
-def file_review(root, commits, maker):
-    sha, paths = additions(root, commits)
-    owed = FR.owed_paths(sha, paths)
-    if not owed:
-        print("No review owed for new machinery.")
-        return 0
-    if not maker or not maker.strip():
-        raise ValueError("supply the writing run's identity with --maker")
-    iid = f"RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_{sha[:10].upper()}_BLIND"
-    if iid in review_tickets():
-        refusal = landed_refusal(iid, root)
-        if refusal:
-            print(refusal)
-            return 2
-        print(f"Already filed: {iid}")
-        return 0
-    title = f"{PREFIX}{shlex.join(owed)} (written by {shlex.quote(maker)})"
-    effect = "cmd:" + shlex.join(["python3", TOOL, "holds", *owed])
-    return submit(FR.filing_argv(iid, title, effect, NOT_NOW, "the writing run files its blind machinery review"), root)
+def read_additions(root, commits):
+    for sha, paths in additions(root, commits):
+        rc = FR.read_published(root, sha, paths)
+        if rc:
+            return rc
+    return 0
 
 
 def boundaries(paths):
@@ -161,9 +134,10 @@ Check each file with `python3 {TOOL} holds <path>` before reviewing it. Leave ou
 review record. If you cannot read a record, report what failed.
 After a clean read, record it with `python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path>`.
 Publish the changed review record shard under `infrastructure/state/code_review/` so the lane can read it.
-For a significant finding, fix it test first, publish the fix and file its fresh reader. The fresh reader
-records that file. Block this item on any fresh-reader tickets that are still open and name them in a
-`LEFT OPEN:` note. The lane can close this item when the check holds.
+For a significant finding, fix it test first and publish the fix. Wait for its sealed fresh read beside this run:
+`python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <paths>`. The check reads the sealed result of
+the fixed bytes and any repair it covers. The reader publishes any flag for its own repair.
+The lane can close this item when the check holds.
 
 Outcome check: {_field(it, 'effect')}
 """
@@ -174,14 +148,14 @@ def main(argv=None, root=FR.REPO, env=None):
     identities = [env[key] for key in RUN_KEYS if env.get(key)]
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    file_cmd = commands.add_parser("file")
+    file_cmd = commands.add_parser("file", help="compatibility command: read the additions here")
     file_cmd.add_argument("commits", metavar="SHA", nargs="+", help="this run's published commits, oldest first")
-    file_cmd.add_argument("--maker", default=next(iter(identities), None))
+    file_cmd.add_argument("--maker", help=argparse.SUPPRESS)
     commands.add_parser("holds").add_argument("paths", nargs="+")
     commands.add_parser("independent").add_argument("maker")
     args = parser.parse_args(argv)
     if args.command == "holds":
-        return FR.holds(None, args.paths)
+        return FR.holds_current(root, args.paths)
     if args.command == "independent":
         if not identities or args.maker in identities:
             print(f"Refused: this review requires a fresh run distinct from {args.maker}.")
@@ -189,9 +163,9 @@ def main(argv=None, root=FR.REPO, env=None):
         print(f"Independent reviewer: {identities[0]}")
         return 0
     try:
-        return file_review(root, args.commits, args.maker)
-    except (OSError, ValueError, subprocess.SubprocessError) as e:
-        print(f"Could not file the new machinery review: {getattr(e, 'stderr', None) or e}", file=sys.stderr)
+        return read_additions(root, args.commits)
+    except (FR.beside.CouldNotLook, FR.beside.judge.Refused, OSError, ValueError, subprocess.SubprocessError) as e:
+        print(f"Could not read new machinery: {getattr(e, 'stderr', None) or e}", file=sys.stderr)
         return 2
 
 

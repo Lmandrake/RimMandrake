@@ -49,12 +49,12 @@ return your Problems. The run that launched you fixes them by this brief.
 
 When you fixed nothing, the review is over. When you fixed something, one fresh reader who did not make the fix reads
 the fixed file once. That reader reads the file, the page and the tests, not your diff and not your findings. That reader
-works by this same brief.
+works by this same brief. Start it beside your run with `fresh_reader.py read --fix <sha> <paths>` and wait
+for its sealed verdict. No ticket follows.
 
 - If the reader finds no Problem, the review is over.
 - If the reader finds a Problem, the reader fixes it (same test rule). Then the reader flags the file:
-  `python3 src/RimMandrake/Utils/code_review_status.py flag <path> --why "<what was found and fixed>"`. Nobody reviews
-  a FLAGGED file again. There is no third read. Flagged files are examined about weekly, not by you.
+  `python3 src/RimMandrake/Utils/code_review_status.py flag <path> --why "<what was found and fixed>"`. The flag ends the reread. Flagged files go to the weekly examination.
 - A test gap does not flag a file. A test gap is a Problem for reason 2 below only: the code keeps the promise, and
   no test would go red if the code broke it. The reader still writes the missing test, and sees it FAIL on a planted
   fault and PASS on the real code. Then the reader marks each file that it read clean (`mark-clean <path>`), the test
@@ -62,7 +62,7 @@ works by this same brief.
   promise) or reason 3 (a wrong page line, or a test that read wrong on the real code). A test file that only gained
   the test of another file's fix is not flagged. A flag marks code that may be unstable; a test gap shows correct code.
 
-If you are the reader of a FLAGGED file, stop: `mark-clean` refuses it, and the file waits for its examination.
+Use the sealed verdict for a new fix. For a legacy full-file review, a flagged file waits for the weekly examination.
 
 ## A Problem: a significant finding, for one of three reasons, with the page quoted
 

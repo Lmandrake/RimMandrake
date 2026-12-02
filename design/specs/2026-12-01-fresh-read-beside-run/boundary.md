@@ -1,7 +1,5 @@
 # Boundary for the fresh read beside the fixing run
 
-PLANNED: RIMMANDRAKE_READ_FIX_BESIDE_ITS_RUN_NO_TICKET_FILED
-
 Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/fresh_reader.py` (the beside entry point).
 
 ## ACCEPTS
@@ -22,10 +20,13 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   files declared to read the fix. The packet drops lock history and test runs.
 - **the-command-reads-beside-any-provider.** The command waits for its independent reader and files no ticket. The session never starts from the fixing run or a session that has judged work.
 - **only-a-sealed-decision-counts.** The atomic JSON decision holds the commit, paths, packet hash and independent session id. A program checks its SHA-256 seal. An unavailable or incomplete reading is visible and cannot clear the debt.
-- **a-second-fix-ends-the-read.** Once the decision is sealed, the same session gains tools to repair, test first, and publish. The separate completion record binds the original decision and the published repair. A significant repair flags its changed file. A test gap keeps the file clean and shows red on a planted fault. Either completed outcome clears the debt. A flag also covers the reader's own repair and stops a third read.
+- **a-second-fix-ends-the-read.** Once the decision is sealed, the same session gains tools to repair, test first, and publish. The separate completion record binds the original decision and the published repair. A significant repair flags its changed file. A test gap keeps the file clean and shows red on a planted fault. Either completed outcome clears the debt. The completion receipt covers changed paths in the reader's own repair and stops a third read.
 
 - **the-stop-guard-reports-only-unread-fixes-made-here.** Stop names the beside command for this session’s published
-  fixes that still owe a read. It acts while the producer is alive. Bundle finish has no filing or launch step.
+  fixes that still owe a read, including executable tests in design folders. A built DLL and its stamp
+  travel with the fix and the reader sees the source. A Tweak receipt or an existing sealed read clears the debt.
+  The Stop handler works while the producer is alive. The existing role briefs call the reader before finishing.
+  Bundle finish has no filing or launch step.
 
 ## LIFE CYCLES
 

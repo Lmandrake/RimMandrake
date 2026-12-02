@@ -653,6 +653,11 @@ def code_files(page):
             lines = f.read().splitlines()
     except (OSError, UnicodeDecodeError) as e:
         raise BC.Unreadable("%s: %s" % (page, e))
+    return code_files_from_lines(lines, page, lambda rel: os.path.isfile(os.path.join(ROOT, rel)))
+
+
+def code_files_from_lines(lines, page, isfile):
+    """Resolve the Code/Source declaration against the caller's snapshot."""
     start = next((i for i, ln in enumerate(lines) if re.match(r"(Code|Source):\s", ln)), None)
     if start is None:
         raise BC.Unreadable("%s: no `Code:` or `Source:` line, so the files it names cannot be read" % page)
@@ -667,7 +672,6 @@ def code_files(page):
             tokens.append(part.strip())
         elif re.search(r"\.(\s|$)", part):
             break  # the sentence ends at a `.` outside backticks
-    isfile = lambda rel: os.path.isfile(os.path.join(ROOT, rel))
     full = [os.path.normpath(t).replace(os.sep, "/") for t in tokens if "/" in t and isfile(t)]
     rooted = [t for t in tokens if "/" not in t and isfile(t)]  # a file at the repo root, named bare (`now`)
     dirs = list(dict.fromkeys(os.path.dirname(t) for t in full))

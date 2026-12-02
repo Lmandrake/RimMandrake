@@ -1,27 +1,18 @@
 #!/usr/bin/env python3
-"""fresh_reader.py: the run that fixes code files the fresh reader of its fix; the ticket lane launches the reader.
+"""Read a fix beside its live run. Legacy reader tickets retain their briefs and effect checks.
 
-Page design/specs/2026-11-26-fresh-reader-ticket/boundary.md; selftest selftest_fresh_reader.py. Item
-RIMMANDRAKE_BUILD_STUCK_STOP_REPAIRS_HE_RULED_SIX, part 7. His answer by card, 2026-11-26: "The fixing run files it
-(Recommended)": a binding rule in every brief; the run files the reader as a ticket, and the ticket lane launches the
-reader. Why: 5 of 6 fresh-reader runs in the 7 days to 2026-11-26 were launched by hand.
-
-    python3 src/RimMandrake/rimflow/fresh_reader.py file --fix <sha> <path>...   the fixing run, before it ends
-                                                    (a file with a review record already, FLAGGED included, is left out;
-                                                    so is a file that a reader ticket of this fix names: exit 0)
-    python3 src/RimMandrake/rimflow/fresh_reader.py holds <sha> <path>...        the ticket's outcome check
-
-The ticket's check holds when each fixed file carries a review record: `code_review_status.py mark-clean` on its
-present bytes, or a flag (`flag`, when the reader found and fixed something; or a flag from before the fix, since nobody
-reviews a FLAGGED file again). The lane's brief for it names the fixed files, their
-boundary pages and tests, and never the diff of the fix or the findings that led to it.
+    fresh_reader.py read --fix <sha> <path>...   start the independent read and wait for its sealed result
+    fresh_reader.py file --fix <sha> <path>...   compatibility spelling for a live read
+    fresh_reader.py holds <sha> <path>...        check the read or the legacy review record
 """
 import argparse
-import hashlib
+import json
 import os
 import re
+import shlex
 import subprocess
 import sys
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -29,12 +20,12 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils"), os.path.join
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+import fresh_read_beside as beside
+
 PREFIX = "Fresh read of a fix: "
 CRS = os.path.join(REPO, "src", "RimMandrake", "Utils", "code_review_status.py")
 PAGE_RX = re.compile(r"(design/specs/[^\s:()]+/boundary\.md)")
 TESTS_RX = re.compile(r"((?:src|infrastructure|\.claude)/[^\s:(),]*selftest_[^\s:(),]+\.py)")
-NOT_NOW = ("independent: the fresh reader of a fix is a run that did not make it "
-           "(CLAUDE.md §Code is clean when its promises are tested)")
 
 
 def ticket_id(sha):
@@ -49,43 +40,10 @@ def title(sha, paths, maker):
     return "%s%s at %s (made by %s; the reader is never that run)" % (PREFIX, ", ".join(paths), sha, maker or "unknown")
 
 
-def twin_id(sha, paths):
-    """-> the id of a second reader ticket of one fix: the files that the fix's own ticket does not name. The id keys on
-    the files, so the same files give the same twin (a numbered `_2` does not parse: numbered ids are retired)."""
-    h = hashlib.sha1("\n".join(sorted(paths)).encode("utf-8")).hexdigest()[:6].upper()
-    return "RIMMANDRAKE_READ_FIX_%s_%s_WITH_FRESH_EYES" % (re.sub(r"[^0-9A-Fa-f]", "", str(sha))[:10].upper(), h)
-
-
-def resolve(sha, paths, tickets):
-    """-> (id, rest). tickets: {id: [path]} of the reader tickets that exist, in any state. rest is the paths that no
-    reader ticket of this fix names; id is the ticket to file them under (the fix's id, or its twin when that id is
-    taken), or, when rest is empty, the ticket that names them (nothing to file: a second filing is not a refusal)."""
-    base = ticket_id(sha)
-    fam = sorted(i for i in tickets or {} if i == base or (i.startswith(base[:-len("_WITH_FRESH_EYES")] + "_")
-                                                           and i.endswith("_WITH_FRESH_EYES")))
-    named = {p for i in fam for p in tickets[i] or []}
-    rest = [p for p in paths if p not in named]
-    if not rest:
-        return next((i for i in fam if set(paths) & set(tickets[i] or [])), base), []
-    return (base if base not in (tickets or {}) else twin_id(sha, rest)), rest
-
-
 def reader_tickets():
     """-> {id: [path]} of every reader ticket in this repo's ledger, in any state. Raises when the ledger cannot be read."""
     import model
     return {i: parse_title(x.title)[0] for i, x in model.replay(model.read()).items.items() if is_reader(x)}
-
-
-def file_argv(sha, paths, maker, seat="BENCH", tid=None):
-    """-> the `rimflow file` line the fixing run runs (exactly one ticket per fix; `tid` names its twin, `resolve`)."""
-    return filing_argv(tid or ticket_id(sha), title(sha, paths, maker), effect(sha, paths), NOT_NOW,
-                       "the fixing run files the fresh reader of its fix (his card, 2026-11-26)", seat)
-
-
-def filing_argv(tid, title_text, check, not_now, why, seat="BENCH"):
-    """Build the ledger filing command shared by a fresh reread and a blind machinery review."""
-    return [sys.executable, os.path.join(HERE, "cli.py"), "file", tid, "--for", "BENCH",
-            "--title", title_text, "--effect", check, "--not-now", not_now, "--seat", seat, "--why", why, "--publish"]
 
 
 def is_reader(it):
@@ -202,9 +160,7 @@ def holds(sha, paths, runner=None, flagged=None):
 
 
 def _sealed_look(sha, paths):
-    """-> sealed verdict if judge_beside has already read this fix, else None (never a second read)."""
-    import judge_beside as JB
-    return JB.has_sealed_look(sha, paths)
+    return sealed_look(REPO, sha, paths)
 
 
 def owed_paths(sha, paths, holds_fn=None, look_fn=None):
@@ -217,36 +173,142 @@ def owed_paths(sha, paths, holds_fn=None, look_fn=None):
     return [p for p in paths if not chk_look(sha, [p]) and (holds_fn or holds)(sha, [p]) != 0]
 
 
+def sealed_look(root, sha, paths, mod=None):
+    import judge_beside as JB
+
+    record = JB.has_sealed_look(sha, paths, root=root, mod=mod)
+    if not record:
+        return None
+    body = {key: value for key, value in record.items() if key != "seal_sha256"}
+    return record if record.get("seal_sha256") == beside.digest(body) else None
+
+
+def covered_elsewhere(root, sha, path):
+    parts = path.split("/")
+    if len(parts) < 4 or parts[:2] not in (["src", "RimMandrake"], ["design", "concepts"]):
+        return False
+    mod = parts[2]
+    if not Path(root, "design", "concepts", mod).is_dir():
+        return False
+    if sealed_look(root, sha, [path], mod=mod):
+        return True
+    if not beside.git(root, "log", "-1", "--format=%s", sha).startswith("tweak:"):
+        return False
+    # Tweak receipts already bind the reviewed paths to the landed bytes.
+    from tweak import Refused, reviewed_commit
+    try:
+        return reviewed_commit(root, mod, sha, path=path)
+    except Refused as error:
+        raise beside.CouldNotLook(str(error)) from error
+
+
+def current_completed(root, path):
+    """Does the current file have a sealed read of its landed bytes?"""
+    rel = ":(literal)" + path
+    sha = beside.git(root, "log", "-1", "--format=%H", "origin/main", "--", rel)
+    if not sha or not completed_paths(root, sha, [path]):
+        return False
+    current = beside.git(root, "hash-object", "--", path)
+    landed = beside.git(root, "rev-parse", sha + ":" + path)
+    return current == landed
+
+
+def holds_current(root, paths, legacy_sha=None):
+    legacy = []
+    for path in paths:
+        try:
+            if current_completed(root, path):
+                print("Fresh read already complete: " + path)
+                continue
+        except (beside.CouldNotLook, OSError, ValueError, subprocess.SubprocessError) as error:
+            print("could not read a sealed result for %s: %s" % (path, error), file=sys.stderr)
+        legacy.append(path)
+    return holds(legacy_sha, legacy) if legacy else 0
+
+
+def unread_fix_commands(root, store, session):
+    """On Stop, show the run's uncovered published fixes while it can still call its reader."""
+    from review_identity import MAKER_SESSION, parse_makers
+    from work_bundle import is_code
+
+    trailer = f"{MAKER_SESSION}: {session}"
+    rows = beside.git(root, "log", "--fixed-strings", "--grep=" + trailer,
+                     "--format=%H%x1f%(trailers:only,unfold)%x1e", "origin/main")
+    commands = []
+    for row in rows.split("\x1e"):
+        if not row.strip():
+            continue
+        sha, stamps = row.strip().split("\x1f", 1)
+        if session not in parse_makers(stamps)["session"]:
+            continue
+        names = beside.git(root, "-c", "core.quotePath=false", "diff-tree", "--root", "--no-commit-id",
+                          "--name-only", "-r", "-z", "--diff-filter=ACMRT", sha).split("\0")
+        paths = [p for p in names if is_code(p) and not beside.completed(store, sha, [p])
+                 and not covered_elsewhere(root, sha, p)]
+        if paths:
+            commands.append(shlex.join(["python3", "src/RimMandrake/rimflow/fresh_reader.py", "read", "--fix", sha, *paths]))
+    return list(reversed(commands))
+
+
+def stop_check(stdin):
+    if os.environ.get("RM_INLINE_READER_REPAIR"):
+        return 0
+    payload = json.loads(stdin or "{}")
+    session = payload.get("session_id") if isinstance(payload, dict) else None
+    if not session:
+        return 0
+    commands = unread_fix_commands(Path(REPO), beside.record_store(), session)
+    if commands:
+        reason = "Your published fixes still owe a sealed fresh read. Run these commands beside this run:\n"
+        print(json.dumps({"decision": "block", "reason": reason + "\n".join(commands)}))
+    return 0
+
+
+def completed_paths(root, sha, paths):
+    full = beside.published_sha(root, sha)
+    store = beside.record_store()
+    return all(beside.completed(store, full, [path]) or covered_elsewhere(root, full, path) for path in paths)
+
+
+def read_published(root, sha, paths):
+    """Read the published bytes beside the caller. Both CLI spellings use this path."""
+    root = Path(root)
+    full = beside.published_sha(root, sha)
+    store = beside.record_store()
+    owed = [path for path in paths if not beside.completed(store, full, [path])
+            and not covered_elsewhere(root, full, path)]
+    if not owed:
+        print("Fresh read already complete.")
+        return 0
+    beside.check_stops(owed)
+    directory = beside.read_fix(root, store, full, owed, lambda packet: beside.read_with_codex(store, packet),
+                                repair=lambda records: beside.repair_with_codex(root, store, records))
+    print("Fresh read complete: %s" % directory)
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    f = sub.add_parser("file")
+    f = sub.add_parser("read", aliases=["file"])
     f.add_argument("--fix", required=True, help="the published sha of the fix")
-    f.add_argument("--maker", default=os.environ.get("RM_ROLE_UNIT") or os.environ.get("RM_DETACHED_UNIT") or "a window")
+    f.add_argument("--maker", help=argparse.SUPPRESS)  # old callers gave this label to the ticket
     f.add_argument("paths", nargs="+")
     h = sub.add_parser("holds")
     h.add_argument("sha")
     h.add_argument("paths", nargs="+")
+    sub.add_parser("stop-check", help="read the Stop hook's session id from stdin")
     a = ap.parse_args(argv)
     if a.cmd == "holds":
-        return holds(a.sha, a.paths)
-    owed = owed_paths(a.fix, a.paths)
-    if not owed:
-        print("no reader owed: each file already has a review record (READ-CLEAN on its bytes, or FLAGGED: nobody "
-              "reviews it again); nothing filed")
-        return 0
+        return holds_current(REPO, a.paths, legacy_sha=a.sha)
+
     try:
-        tickets = reader_tickets()
-    except Exception as e:  # noqa: BLE001 - the filing goes on under the fix's id; rimflow itself refuses a taken name
-        print("could not read the reader tickets (%s: %s); filing under the fix's own id" % (type(e).__name__, e))
-        tickets = {}
-    tid, owed = resolve(a.fix, owed, tickets)
-    if not owed:
-        print("already filed: %s names each file; nothing filed" % tid)
-        return 0
-    argv = file_argv(a.fix, owed, a.maker, tid=tid)
-    print(" ".join(argv[1:3]) + " " + tid)
-    return subprocess.run(argv, cwd=REPO, timeout=6 * 3600).returncode    # budget: danger=a publish that never returns; longest=1800s (a publish in the door's line, 2026-11-26)
+        if a.cmd == "stop-check":
+            return stop_check(sys.stdin.read())
+        return read_published(REPO, a.fix, a.paths)
+    except (beside.CouldNotLook, beside.judge.Refused, OSError, ValueError, subprocess.SubprocessError) as e:
+        print("COULD NOT LOOK: %s" % e, file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

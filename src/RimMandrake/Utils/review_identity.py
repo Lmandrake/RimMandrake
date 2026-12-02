@@ -164,7 +164,7 @@ def identity(rec, key=None, find=find_receipt):
 
 MAKER_SESSION = "Made-in-session"
 MAKER_UNIT = "Made-in-unit"
-SESSION_ENVS = ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID")
+SESSION_ENVS = ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID", "CODEX_SESSION_ID")
 UNIT_ENVS = ("RM_ROLE_UNIT", "RM_DETACHED_UNIT")
 
 
@@ -226,6 +226,6 @@ def maker_refusal(maker, mine, reviewer, rel):
     if not hit:
         return None
     return ("%s was written by this reviewer's own run (commit %s, %s). The maker never marks its own work clean. "
-            "A fresh reader marks it: python3 src/RimMandrake/rimflow/fresh_reader.py file --fix %s %s . If another "
+            "A fresh reader marks it: python3 src/RimMandrake/rimflow/fresh_reader.py read --fix %s %s . If another "
             "agent read it, record that agent: --reviewer-seat <SEAT> --reviewer-agent <its name>."
             % (rel, sha, hit, sha, rel))
