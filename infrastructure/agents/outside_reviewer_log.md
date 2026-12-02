@@ -1561,3 +1561,11 @@ Outcome: CLEAN
 - sha: 89b0ec8115c9fad0af99a47b27362efb304c06ca
 - outcome check: holds
 - machine: MT-515497
+
+
+## RIMMANDRAKE_READ_FIX_BD7DD3DE28_WITH_FRESH_EYES   Tue Dec  1 20:23:09 PST 2026
+- files: src/RimMandrake/rimflow/list_shape.py, src/RimMandrake/rimflow/list_pipeline.py
+- result: CLEAN
+- what: Read `list_shape.py` and `list_pipeline.py` whole against their boundary pages (`2026-11-23-list-shape/boundary.md`, `2026-12-01-workshop-intake/boundary.md`, `2026-11-23-list-stage-view/boundary.md`), `roles/list_shape.md`, and their selftests (`selftest_list_shape.py`, `selftest_workshop_intake.py`, `selftest_list_pipeline.py`). `code_review_status.py check` read CLEAN on both (`list_shape.py`: 26/26, 8/8, 4/4 promises; `list_pipeline.py`: 14/14 promises); every promise holds with no broken promise, test gap, or wrong test/page line. Marked both clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Archmagi (WSL); nothing
