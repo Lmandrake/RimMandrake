@@ -7,6 +7,9 @@
   2 CUT LEFT A FOLDER'S TEXTURES: a cut def whose texPath is a Graphic_Random folder (Things/Plant/RM_X) has its
     files at Things/Plant/RM_X/RM_X_a.png, whose parsed res is the file's own stem, never the folder; the cut step
     compared res to the texPath only, so the files in the folder stayed in the game.
+  3 RULING_STATUS BLIND TO X_DELETE, X_PENDING AND ASKS: build_plan moved every ✕ from P["purge"] to P["x_delete"] /
+    P["x_pending"] and puts schema-2 def/flipbook asks in P["asks"], while ruling_status only read P["purge"] (always
+    empty) and P["todo"], so rows with an unenacted ✕ or open ask read "reflected".
 """
 from __future__ import annotations
 
@@ -114,9 +117,56 @@ def case_cut_folder():
         shutil.rmtree(F["root"], ignore_errors=True)
 
 
+def case_ruling_status_x_and_asks():
+    F = T.build(T.SCRATCH / f"enact_reviewfix3_{os.getpid()}")
+    try:
+        import artledger as L
+        import enact as E
+        L.MARK_ROOT = F["root"]
+        doc = json.loads(F["decisions"].read_text())
+        at = "2026-10-27T10:00:00.000Z"
+        # RM_Bar's live texture is referenced by a def so ✕-ing it without a replacement goes to x_pending
+        races = F["src"] / "RimMandrake/TestMod/Defs/ThingDefs_Races/Races.xml"
+        races.write_text(races.read_text().replace(
+            "</Defs>",
+            "  <PawnKindDef><defName>RM_Bar</defName><race>RM_Bar</race>"
+            "<lifeStages><li><bodyGraphicData><texPath>Things/Pawn/Animal/RM_Bar/RM_Bar</texPath>"
+            "</bodyGraphicData></li></lifeStages></PawnKindDef>\n</Defs>\n",
+        ))
+        doc["decisions"] = {
+            "RM_FreeX": {"schema": 2, "at": at, "decidedAt": at, "decision": "", "purge": [F["shas"]["rej"]]},
+            "RM_PendX": {"schema": 2, "at": at, "decidedAt": at, "decision": "", "purge": [F["shas"]["livex"]]},
+            "RM_AskRow": {"schema": 2, "at": at, "decidedAt": at, "decision": "", "asks": {"rename": "RM_NewName"}},
+        }
+        F["decisions"].write_text(json.dumps(doc))
+        E.reset_caches()
+        P = E.build_plan(F["decisions"])
+        check(any(x["row"] == "RM_FreeX" for x in P["x_delete"]), f"3 fixture: RM_FreeX queued in x_delete ({P['x_delete']})")
+        check(any(x.startswith("RM_PendX:") for x in P["x_pending"]), f"3 fixture: RM_PendX queued in x_pending ({P['x_pending']})")
+        check(any(x.startswith("RM_AskRow:") for x in P["asks"]), f"3 fixture: RM_AskRow queued in asks ({P['asks']})")
+        st = E.ruling_status(F["decisions"])["rows"]
+        check(st.get("RM_FreeX", {}).get("state") == "not_acted",
+              f"3 unenacted ✕ reads 'not_acted', never 'reflected' ({st.get('RM_FreeX')})")
+        check(st.get("RM_PendX", {}).get("state") == "awaiting",
+              f"3 replacement-blocked ✕ reads 'awaiting', never 'reflected' ({st.get('RM_PendX')})")
+        check(st.get("RM_AskRow", {}).get("state") == "not_acted",
+              f"3 open schema-2 ask reads 'not_acted', never 'reflected' ({st.get('RM_AskRow')})")
+        # control: once enacted / marked done, RM_FreeX and RM_AskRow read reflected
+        E.enact(F["decisions"], apply=True, no_deploy=True, mark_done=["RM_AskRow"], ask="rename")
+        E.reset_caches()
+        st2 = E.ruling_status(F["decisions"])["rows"]
+        check(st2.get("RM_FreeX", {}).get("state") == "reflected",
+              f"3 control: enacted ✕ reads 'reflected' ({st2.get('RM_FreeX')})")
+        check(st2.get("RM_AskRow", {}).get("state") == "reflected",
+              f"3 control: marked-done ask reads 'reflected' ({st2.get('RM_AskRow')})")
+    finally:
+        shutil.rmtree(F["root"], ignore_errors=True)
+
+
 def main():
     case_clash_status()
     case_cut_folder()
+    case_ruling_status_x_and_asks()
     print(f"\n{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
 
