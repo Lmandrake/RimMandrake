@@ -17,13 +17,16 @@ Writes nothing under `infrastructure/state/ledger/` and closes no tickets.
     python3 src/RimMandrake/rimflow/gemini_worker.py status       # render STATUS.md to stdout
 """
 import argparse
+from contextlib import closing
 import datetime as dt
 import fnmatch
+import hashlib
 import json
 import os
 import re
 import shutil
 import socket
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -58,6 +61,7 @@ JOBS_REL = "infrastructure/agents/gemini_worker/jobs"
 ROOM_REL = "infrastructure/agents/gemini_worker/whole_job_room.json"
 LOG_REL = "infrastructure/agents/outside_reviewer_log.md"
 HELD_MODS_REL = "src/RimMandrake/rimflow/mod_owner_hold.json"
+ACTS_REL = "infrastructure/state/control/acts.jsonl"
 ITEMS_REL = "infrastructure/state/items"
 REVIEW_STATUS_REL = "src/RimMandrake/Utils/code_review_status.py"
 REVIEW_RECORDS_REL = "infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl"
@@ -252,15 +256,180 @@ def matching_hands_off(paths, globs):
     return sorted(set(hits))
 
 
-def read_held_mods(path=None):
-    """Read held mod names from the control store's `owner` layer (or an explicit fixture file that carries `holds`)."""
+class ControlReplicaError(RuntimeError):
+    """Raised when the local control replica cannot be restored or read cleanly (fail closed)."""
+
+
+def _acts_digest(acts_path):
+    try:
+        data = Path(acts_path).read_bytes()
+    except OSError as exc:
+        raise ControlReplicaError("cannot read %s: %s" % (acts_path, exc)) from exc
+    if not data.strip():
+        raise ControlReplicaError("acts export %s is empty" % acts_path)
+    return hashlib.sha256(data).hexdigest()
+
+
+def build_control_replica(repo, state_dir, commit_sha=None):
+    """Build or reuse a fresh control-store replica DB outside `repo` for the synced commit SHA.
+
+    Uses `control_settings.restore()` to replay `infrastructure/state/control/acts.jsonl` (no second parser).
+    Raises `ControlReplicaError` on any missing/corrupt export, git failure, or restore failure.
+    """
+    import control_settings as CS
+
+    acts_path = os.path.join(repo, ACTS_REL)
+    if not os.path.isfile(acts_path):
+        raise ControlReplicaError("missing acts export at %s" % acts_path)
+    acts_hash = _acts_digest(acts_path)
+
+    sha = commit_sha
+    if sha is None:
+        if os.path.exists(os.path.join(repo, ".git")):
+            try:
+                sha = worker_git(repo, "rev-parse", "HEAD").decode("utf-8").strip()
+            except Exception as exc:
+                raise ControlReplicaError("cannot read synced HEAD commit: %s" % exc) from exc
+            if not sha:
+                raise ControlReplicaError("empty HEAD commit SHA in %s" % repo)
+        else:
+            sha = "nogit"
+
+    replica_dir = Path(state_dir) / "control_replica"
+    replica_dir.mkdir(parents=True, exist_ok=True)
+    stem = "%s-%s" % (sha[:16], acts_hash[:16])
+    dest = replica_dir / (stem + ".db")
+    if not dest.is_file():
+        for old in list(replica_dir.glob("*.db*")):
+            if not old.name.startswith(stem + ".db"):
+                try:
+                    old.unlink()
+                except OSError:
+                    pass
+        try:
+            CS.restore(Path(acts_path), dest)
+        except Exception as exc:
+            try:
+                if dest.exists():
+                    dest.unlink()
+            except OSError:
+                pass
+            raise ControlReplicaError("control_settings.restore failed: %s" % exc) from exc
+    return str(dest), sha
+
+
+def _read_replica_owner_holds(replica_path):
+    """Read owner_holds.mods from a restored replica DB.
+
+    Calls `control_settings.setting('owner_holds.mods', p=replica_path)`. When `control_settings.restore`
+    leaves the `switches` table empty (0 rows), also reads the restored `settings` row plus any subsequent
+    `mod:*` owner-layer switch acts from the same replica DB so owner holds are never silently dropped.
+    """
+    import control_settings as CS
+
+    via_setting = CS.setting("owner_holds.mods", p=Path(replica_path))
+    if not isinstance(via_setting, list):
+        raise ControlReplicaError("owner_holds.mods is not a list")
+    try:
+        with closing(sqlite3.connect(str(replica_path))) as conn:
+            conn.row_factory = sqlite3.Row
+            sw_count = conn.execute("SELECT COUNT(*) FROM switches").fetchone()[0]
+            if sw_count > 0:
+                return sorted({str(r["mod"]).strip() for r in via_setting if isinstance(r, dict) and r.get("mod")})
+            row = conn.execute("SELECT value, rev FROM settings WHERE name='owner_holds.mods'").fetchone()
+            if row is None:
+                raise ControlReplicaError("restored replica lacks settings row owner_holds.mods")
+            raw = json.loads(row["value"])
+            if not isinstance(raw, list):
+                raise ControlReplicaError("restored owner_holds.mods settings row is not a list")
+            held = {str(r["mod"]).strip() for r in raw if isinstance(r, dict) and r.get("mod")}
+            acts = conn.execute(
+                "SELECT rev, kind, scope, before, after FROM acts WHERE rev > ? AND scope LIKE 'mod:%' ORDER BY rev",
+                (int(row["rev"]),),
+            ).fetchall()
+            for act in acts:
+                mod = str(act["scope"])[4:].strip()
+                if not mod:
+                    continue
+                kind = str(act["kind"]) if act["kind"] is not None else ""
+                after = json.loads(act["after"]) if act["after"] else None
+                before = json.loads(act["before"]) if act["before"] else None
+                if kind in ("hold", "off") and isinstance(after, dict) and after.get("layer") == "owner":
+                    held.add(mod)
+                elif kind == "on" and after is None:
+                    held.discard(mod)
+                elif kind == "undo":
+                    if isinstance(after, dict) and after.get("layer") == "owner":
+                        held.add(mod)
+                    elif after is None and isinstance(before, dict) and before.get("layer") == "owner":
+                        held.discard(mod)
+            return sorted(held)
+    except ControlReplicaError:
+        raise
+    except (sqlite3.Error, ValueError, TypeError, KeyError) as exc:
+        raise ControlReplicaError("cannot read owner holds from replica %s: %s" % (replica_path, exc)) from exc
+
+
+def read_control_state(repo=REPO, state_dir=None, commit_sha=None, held_mods_path=None):
+    """Read held mods and advancing mods from an explicit fixture JSON or a fresh control replica DB.
+
+    Returns dict: {"held_mods": [...], "advancing_mods": [...] or None, "replica": str or None, "commit": str or None}.
+    Fails closed by raising `ControlReplicaError` if the replica cannot be built or read.
+    """
+    if held_mods_path and os.path.exists(held_mods_path):
+        try:
+            with open(held_mods_path, encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, ValueError) as exc:
+            raise ControlReplicaError("cannot read %s: %s" % (held_mods_path, exc)) from exc
+        if isinstance(data, dict) and isinstance(data.get("holds"), list):
+            holds = sorted({
+                str(row["mod"]).strip() for row in data["holds"]
+                if isinstance(row, dict) and row.get("mod")
+            })
+            adv = data.get("advancing") if isinstance(data.get("advancing"), list) else None
+            return {"held_mods": holds, "advancing_mods": adv, "replica": None, "commit": commit_sha}
+
+    import control_settings as CS
+
+    tmp_ctx = None
+    try:
+        if state_dir is None:
+            tmp_ctx = tempfile.TemporaryDirectory(prefix="gw_control_replica_")
+            target_state = tmp_ctx.name
+        else:
+            target_state = state_dir
+        replica_path, sha = build_control_replica(repo, target_state, commit_sha=commit_sha)
+        try:
+            advancing = CS.setting("mod_pipeline.advancing", p=Path(replica_path))
+        except Exception as exc:
+            raise ControlReplicaError("cannot read mod_pipeline.advancing from replica: %s" % exc) from exc
+        if not isinstance(advancing, list) or not all(isinstance(m, str) for m in advancing):
+            raise ControlReplicaError("mod_pipeline.advancing in replica is not a list of strings")
+        held = _read_replica_owner_holds(replica_path)
+        return {
+            "held_mods": held,
+            "advancing_mods": list(advancing),
+            "replica": None if tmp_ctx is not None else replica_path,
+            "commit": sha,
+        }
+    finally:
+        if tmp_ctx is not None:
+            tmp_ctx.cleanup()
+
+
+def read_held_mods(path=None, repo=REPO, state_dir=None, commit_sha=None):
+    """Read held mod names from an explicit fixture file, the local control store, or a fresh acts.jsonl replica."""
     if path and os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
         if isinstance(data, dict) and isinstance(data.get("holds"), list):
             return [str(row["mod"]).strip() for row in data["holds"] if isinstance(row, dict) and row.get("mod")]
-    import mod_owner_hold as MOH
-    return sorted(m for m, h in MOH.load().items() if not h.get("control"))
+    try:
+        import mod_owner_hold as MOH
+        return sorted(m for m, h in MOH.load().items() if not h.get("control"))
+    except Exception:
+        return read_control_state(repo=repo, state_dir=state_dir, commit_sha=commit_sha)["held_mods"]
 
 
 # --------------------------------------------------------------------------- Part 2: claims replay & storage
@@ -515,7 +684,44 @@ def tickets_conflict_on_files(files_a, files_b):
     return False
 
 
-def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_files=()):
+def _single_mod_from_title(title, modset):
+    """Detect an unplaced single-mod title (e.g. 'Stillsand: fix ...') when no repo paths exist."""
+    text = str(title) if title is not None else ""
+    if not text:
+        return None
+    heading = re.match(r"[ \t]*([A-Za-z0-9]+)(?:[ \t]+\([^()\n]+\))?[ \t]*:", text)
+    if heading:
+        words = {w.upper() for w in re.findall(r"[A-Za-z0-9]+", text)}
+        matches = [m for m in modset if m and m.upper() in words]
+        if len(matches) == 1 and matches[0].upper() == heading.group(1).upper():
+            return matches[0]
+    return None
+
+
+def _ticket_target_mod(item, prose="", modset=None):
+    """Return (mod_name_or_None, unreadable_err_or_None) for one mod's game work."""
+    import mod_work as MW
+
+    mods = set(modset) if modset is not None else _default_modset()
+    mw = MW.of(item, mods, prose=prose)
+    if mw.get("unreadable"):
+        return None, str(mw["unreadable"])
+    if mw.get("mod"):
+        return str(mw["mod"]), None
+    home = getattr(item, "home", None) if not isinstance(item, dict) else item.get("home")
+    hval = home.get("home") if isinstance(home, dict) else home
+    if hval is None or hval == "unplaced":
+        title = getattr(item, "title", "") if not isinstance(item, dict) else item.get("title", "")
+        effect = getattr(item, "effect", "") if not isinstance(item, dict) else item.get("effect", "")
+        if not _text_paths("\n".join(filter(None, [title, effect, prose]))):
+            tmod = _single_mod_from_title(title, mods)
+            if tmod:
+                return tmod, None
+    return None, None
+
+
+def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_files=(),
+                   advancing_mods=None, modset=None):
     """Pure refusal check for a marked ticket. Returns one-line reason string or None."""
     effect = (getattr(item, "effect", None) or "").strip()
     if not effect:
@@ -542,6 +748,16 @@ def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_fil
         if re.search(r"\b" + re.escape(mod) + r"\b", combined, re.I):
             return "work of held mod %s (mod_owner_hold.json)" % mod
 
+    if advancing_mods is not None:
+        tmod, unread = _ticket_target_mod(item, prose=prose if prose is not None else "", modset=modset)
+        if unread:
+            return "unreadable mod reading: %s" % unread
+        adv_lower = {m.lower() for m in advancing_mods if m}
+        if tmod and tmod.lower() not in adv_lower:
+            return "work of non-advancing mod %s (mod_pipeline.advancing: %s)" % (
+                tmod, ", ".join(advancing_mods) if advancing_mods else "none",
+            )
+
     if FACTION_RX.search(combined):
         return "faction work is refused on Work Desktop"
 
@@ -554,7 +770,8 @@ def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_fil
     return None
 
 
-def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=(), now=None, prose_reader=None):
+def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=(), now=None, prose_reader=None,
+                          advancing_mods=None, modset=None):
     """Pure selector over ledger events and claims records.
 
     Returns dict:
@@ -603,8 +820,10 @@ def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=
             hand_backs.append((it, "two sessions in a row left with no landed commit and no new log entry"))
             continue
 
-        prose = prose_reader(it.id) if prose_reader else ""
-        why = refusal_reason(it, prose=prose or "", held_mods=held_mods, hands_off_globs=hands_off_globs)
+        prose_val = prose_reader(it.id) if prose_reader else ""
+        prose = prose_val if prose_val is not None else ""
+        why = refusal_reason(it, prose=prose, held_mods=held_mods, hands_off_globs=hands_off_globs,
+                             advancing_mods=advancing_mods, modset=modset)
         if why is not None:
             hand_backs.append((it, why))
             continue
@@ -790,8 +1009,9 @@ def write_whole_job_receipt(repo, job_name, state, started_at=None, ended_at=Non
     return rel
 
 
-def whole_job_refusal_reason(job_name, item_id, prompt_text, held_mods=(), hands_off_globs=()):
-    """Pure refusal check for a committed whole-job folder. Returns one-line reason or None."""
+def whole_job_refusal_reason(job_name, item_id, prompt_text, held_mods=(), hands_off_globs=(),
+                             advancing_mods=None, modset=None):
+    """Pure refusal check for a committed whole-job folder. Returns one-line reason string or None."""
     combined = "\n".join(filter(None, [job_name, item_id, prompt_text]))
     for label, rx in SCOPE_REFUSALS:
         if rx.search(combined):
@@ -801,6 +1021,16 @@ def whole_job_refusal_reason(job_name, item_id, prompt_text, held_mods=(), hands
             continue
         if re.search(r"\b" + re.escape(mod) + r"\b", combined, re.I):
             return "work of held mod %s (mod_owner_hold.json)" % mod
+    if advancing_mods is not None:
+        pseudo = {"id": item_id, "title": job_name, "effect": ""}
+        tmod, unread = _ticket_target_mod(pseudo, prose=prompt_text if prompt_text is not None else "", modset=modset)
+        if unread:
+            return "unreadable mod reading: %s" % unread
+        adv_lower = {m.lower() for m in advancing_mods if m}
+        if tmod and tmod.lower() not in adv_lower:
+            return "work of non-advancing mod %s (mod_pipeline.advancing: %s)" % (
+                tmod, ", ".join(advancing_mods) if advancing_mods else "none",
+            )
     if FACTION_RX.search(combined):
         return "faction work is refused on Work Desktop"
     if hands_off_globs:
@@ -810,7 +1040,8 @@ def whole_job_refusal_reason(job_name, item_id, prompt_text, held_mods=(), hands
     return None
 
 
-def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=()):
+def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=(),
+                      advancing_mods=None, modset=None):
     """Scan `infrastructure/agents/gemini_worker/jobs/<name>/` for pending whole jobs."""
     jobs_root = os.path.join(repo, JOBS_REL)
     if not os.path.isdir(jobs_root):
@@ -868,7 +1099,10 @@ def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=()):
         if cstate["stalled_streak"].get(ckey, 0) >= STALL_STREAK_COUNT:
             hand_backs.append((job_info, "two sessions in a row left with no landed commit and no new log entry"))
             continue
-        why = whole_job_refusal_reason(name, item_id, prompt_text, held_mods=held_mods, hands_off_globs=hands_off_globs)
+        why = whole_job_refusal_reason(
+            name, item_id, prompt_text, held_mods=held_mods, hands_off_globs=hands_off_globs,
+            advancing_mods=advancing_mods, modset=modset,
+        )
         if why is not None:
             hand_backs.append((job_info, why))
             continue
@@ -1215,7 +1449,8 @@ def default_reset_unpushed_claim(repo):
 # --------------------------------------------------------------------------- Part 2: claim protocol
 
 def claim_next_ticket(repo, events_reader, machine, now_fn=time.time, publisher=None, syncer=None,
-                      hands_off_globs=(), held_mods=(), resetter=None, prose_reader=None):
+                      hands_off_globs=(), held_mods=(), resetter=None, prose_reader=None,
+                      advancing_mods=None, modset=None):
     """Claim the first eligible marked ticket by landing `claims.jsonl` BEFORE work starts.
 
     On push race (publish failure or lost order after sync), syncs, rereads claims, and tries the next ticket.
@@ -1231,7 +1466,8 @@ def claim_next_ticket(repo, events_reader, machine, now_fn=time.time, publisher=
         events = events_reader()
         claims = read_claims(claims_path)
         sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs,
-                                    held_mods=held_mods, now=now_fn(), prose_reader=pr)
+                                    held_mods=held_mods, now=now_fn(), prose_reader=pr,
+                                    advancing_mods=advancing_mods, modset=modset)
         candidates = [it for it in sel["eligible"] if it.id not in tried]
         if not candidates:
             return {"status": "none", "hand_backs": sel["hand_backs"]}
@@ -1717,14 +1953,32 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     # 2. Sync checkout
     syn = syncer or (lambda: default_sync(repo))
     ok_sync, sync_out = syn()
+    now = now_fn()
+    claims_path = os.path.join(repo, CLAIMS_REL)
     if not ok_sync:
-        printer("gemini-worker: sync failed: %s" % (sync_out.splitlines()[0] if sync_out else ""))
+        msg = "sync failed: %s" % (sync_out.splitlines()[0] if sync_out else "unknown error")
+        write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
+                     waiting_for_conductor=[msg])
+        _write_where(state_dir, {"state": "sync_failed", "time": fmt_pacific(now), "ticket_in_hand": None, "why": msg})
+        printer("gemini-worker: %s" % msg)
         return {"action": "sync_failed", "message": sync_out}
 
-    now = now_fn()
-    # 3. Read hands_off.txt after sync
+    # 3. Read hands_off.txt and fresh control replica after sync
     hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
-    held_mods = read_held_mods(os.path.join(repo, HELD_MODS_REL))
+    try:
+        ctrl = read_control_state(repo=repo, state_dir=state_dir,
+                                  held_mods_path=os.path.join(repo, HELD_MODS_REL))
+    except ControlReplicaError as exc:
+        msg = "control replica unreadable: %s" % exc
+        write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
+                     waiting_for_conductor=[msg])
+        _write_where(state_dir, {"state": "control_unreadable", "time": fmt_pacific(now),
+                                 "ticket_in_hand": None, "why": msg})
+        printer("gemini-worker: %s" % msg)
+        return {"action": "control_unreadable", "message": str(exc)}
+    held_mods = ctrl["held_mods"]
+    advancing_mods = ctrl["advancing_mods"]
+    modset = _default_modset(repo) if advancing_mods is not None else None
 
     # 4. Check STOP file
     stop_path = os.path.join(repo, STOP_REL)
@@ -1738,7 +1992,6 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     rst = resetter or (lambda: default_reset_unpushed_claim(repo))
     ev_reader = events_reader or (lambda: _default_events_reader(repo))
     prose_fn = lambda tid: read_item_prose(repo, tid)
-    claims_path = os.path.join(repo, CLAIMS_REL)
     eff_fn = effect_runner or run_effect_check
 
     # 5. Select marked tickets
@@ -1749,7 +2002,8 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
             ticket = pending["record"]["ticket"]
             item = world.items.get(ticket)
             if item is not None and (SC.check(world.items, item, now, starter="gemini") is not None
-                                     or refusal_reason(item, prose_fn(ticket), held_mods)):
+                                     or refusal_reason(item, prose_fn(ticket), held_mods,
+                                                       advancing_mods=advancing_mods, modset=modset)):
                 item = None
             read_holds = preland_hands_off_reader or (lambda: read_preland_hands_off(repo, ticket_id=ticket))
             result = retry_kept_fix(repo, folder, pending, item, now, pub, eff_fn, read_holds,
@@ -1758,7 +2012,8 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
                 return result
     claims = read_claims(claims_path)
     sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs,
-                                held_mods=held_mods, now=now, prose_reader=prose_fn)
+                                held_mods=held_mods, now=now, prose_reader=prose_fn,
+                                advancing_mods=advancing_mods, modset=modset)
 
     # 5a. Hand back any unworkable marked ticket in code
     if sel["hand_backs"]:
@@ -1783,6 +2038,7 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
         repo=repo, events_reader=ev_reader, machine=machine, now_fn=now_fn,
         publisher=pub, syncer=syn, hands_off_globs=hands_off_globs,
         held_mods=held_mods, resetter=rst, prose_reader=prose_fn,
+        advancing_mods=advancing_mods, modset=modset,
     )
     if claimed["status"] != "claimed":
         return {"action": "idle"}
@@ -2121,11 +2377,17 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     # 2. Sync coordinator repo
     syn = syncer or (lambda: default_sync(repo))
     ok_sync, sync_out = syn()
+    now = now_fn()
+    claims_path = os.path.join(repo, CLAIMS_REL)
+    slot_map_idle = {"slot-%d" % i: None for i in range(1, slot_count + 1)}
     if not ok_sync:
-        printer("gemini-worker: sync failed: %s" % (sync_out.splitlines()[0] if sync_out else ""))
+        msg = "sync failed: %s" % (sync_out.splitlines()[0] if sync_out else "unknown error")
+        write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
+                     waiting_for_conductor=[msg], slots=slot_map_idle)
+        _write_where(state_dir, {"state": "sync_failed", "time": fmt_pacific(now), "ticket_in_hand": None, "why": msg})
+        printer("gemini-worker: %s" % msg)
         return {"action": "sync_failed", "message": sync_out}
 
-    now = now_fn()
     stop_path = os.path.join(repo, STOP_REL)
     if os.path.exists(stop_path):
         where = {"state": "stopped", "time": fmt_pacific(now), "stop_file": STOP_REL, "ticket_in_hand": None}
@@ -2142,18 +2404,32 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     ev_reader = events_reader or (lambda: _default_events_reader(repo))
     eff_fn = effect_runner or run_effect_check
     ms_reader = modset_reader or (lambda: _default_modset(repo))
-    claims_path = os.path.join(repo, CLAIMS_REL)
 
-    # 3. Retry kept patches before starting new sessions
+    # 3. Read fresh control replica for synced commit (fail closed) and retry kept patches
+    try:
+        ctrl = read_control_state(repo=repo, state_dir=state_dir,
+                                  held_mods_path=os.path.join(repo, HELD_MODS_REL))
+    except ControlReplicaError as exc:
+        msg = "control replica unreadable: %s" % exc
+        write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
+                     waiting_for_conductor=[msg], slots=slot_map_idle)
+        _write_where(state_dir, {"state": "control_unreadable", "time": fmt_pacific(now),
+                                 "ticket_in_hand": None, "why": msg})
+        printer("gemini-worker: %s" % msg)
+        return {"action": "control_unreadable", "message": str(exc)}
+    held_mods = ctrl["held_mods"]
+    advancing_mods = ctrl["advancing_mods"]
+    modset = ms_reader() if advancing_mods is not None else None
+
     events = ev_reader()
-    held_mods = read_held_mods(os.path.join(repo, HELD_MODS_REL))
     if kept:
         world = replay_events(events)
         for folder, pending in kept:
             ticket = pending["record"]["ticket"]
             item = world.items.get(ticket)
             if item is not None and (SC.check(world.items, item, now, starter="gemini") is not None
-                                     or refusal_reason(item, read_item_prose(repo, ticket), held_mods)):
+                                     or refusal_reason(item, read_item_prose(repo, ticket), held_mods,
+                                                       advancing_mods=advancing_mods, modset=modset)):
                 item = None
             read_holds = preland_hands_off_reader or (lambda t=ticket: read_preland_hands_off(repo, ticket_id=t))
             result = retry_kept_fix(repo, folder, pending, item, now, coord_pub, eff_fn, read_holds,
@@ -2164,7 +2440,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
     claims = read_claims(claims_path)
     sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
-                                now=now, prose_reader=lambda tid: read_item_prose(repo, tid))
+                                now=now, prose_reader=lambda tid: read_item_prose(repo, tid),
+                                advancing_mods=advancing_mods, modset=modset)
     if sel["hand_backs"]:
         it, why = sel["hand_backs"][0]
         paths = record_hand_back(repo, it.id, machine, now, why)
@@ -2177,7 +2454,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
             return {"action": "sync_failed", "message": hb_out}
         return {"action": "handed_back", "ticket": it.id, "reason": why}
 
-    wj_sel = select_whole_jobs(repo, claims, hands_off_globs=hands_off_globs, held_mods=held_mods)
+    wj_sel = select_whole_jobs(repo, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
+                               advancing_mods=advancing_mods, modset=modset)
     if wj_sel["hand_backs"]:
         job_info, why = wj_sel["hand_backs"][0]
         ckey = job_info["claim_key"]
@@ -2245,21 +2523,42 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                 if os.path.exists(stop_path):
                     return None
                 with publish_lock:
-                    syn()
+                    ok_s, sync_msg = syn()
+                    if not ok_s:
+                        msg = "sync failed: %s" % (sync_msg.splitlines()[0] if sync_msg else "unknown error")
+                        write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path),
+                                     waiting_for_conductor=[msg], slots=slot_status_snapshot())
+                        return None
                     if os.path.exists(stop_path):
                         return None
                     cur_events = ev_reader()
                     cur_claims = read_claims(claims_path)
                     ho_lines = _read_raw_hands_off_lines(repo)
                     ho_globs = _parse_hands_off_lines(ho_lines)
-                    hm = read_held_mods(os.path.join(repo, HELD_MODS_REL))
+                    ctrl_err = None
+                    cur_ctrl = None
+                    try:
+                        cur_ctrl = read_control_state(repo=repo, state_dir=state_dir,
+                                                      held_mods_path=os.path.join(repo, HELD_MODS_REL))
+                    except ControlReplicaError as exc:
+                        ctrl_err = "control replica unreadable: %s" % exc
+                    if ctrl_err is not None:
+                        write_status(repo, now_fn(), ticket_in_hand=None, claims_records=cur_claims,
+                                     waiting_for_conductor=[ctrl_err], slots=slot_status_snapshot())
+                        errors.append(ctrl_err)
+                        return None
+                    hm = cur_ctrl["held_mods"]
+                    adv = cur_ctrl["advancing_mods"]
+                    cur_ms = ms_reader() if adv is not None else None
                     cur_now = now_fn()
 
                     cur_marked = select_marked_tickets(
                         cur_events, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
                         now=cur_now, prose_reader=lambda tid: read_item_prose(repo, tid),
+                        advancing_mods=adv, modset=cur_ms,
                     )
-                    cur_wj = select_whole_jobs(repo, cur_claims, hands_off_globs=ho_globs, held_mods=hm)
+                    cur_wj = select_whole_jobs(repo, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
+                                               advancing_mods=adv, modset=cur_ms)
                     cur_unmarked = {"eligible": []}
                     if not cur_marked["eligible"] and not cur_wj["eligible"]:
                         cur_unmarked = select_unmarked_checked_tickets(
@@ -2812,10 +3111,16 @@ def main(argv=None):
         events = _default_events_reader(repo)
         claims = read_claims(os.path.join(repo, CLAIMS_REL))
         ho = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
-        hm = read_held_mods(os.path.join(repo, HELD_MODS_REL))
+        ctrl = read_control_state(repo=repo, held_mods_path=os.path.join(repo, HELD_MODS_REL))
+        hm = ctrl["held_mods"]
+        adv = ctrl["advancing_mods"]
+        ms = _default_modset(repo) if adv is not None else None
         sel = select_marked_tickets(events, claims, hands_off_globs=ho, held_mods=hm,
-                                    prose_reader=lambda tid: read_item_prose(repo, tid))
-        wj = select_whole_jobs(repo, claims, hands_off_globs=ho, held_mods=hm)
+                                    prose_reader=lambda tid: read_item_prose(repo, tid),
+                                    advancing_mods=adv, modset=ms)
+        wj = select_whole_jobs(repo, claims, hands_off_globs=ho, held_mods=hm,
+                               advancing_mods=adv, modset=ms)
+        print("Control replica: held=%d advancing=%s" % (len(hm), ", ".join(adv) if adv is not None else "(fixture)"))
         print("Marked Eligible (%d):" % len(sel["eligible"]))
         for it in sel["eligible"]:
             print("  %s | %s" % (it.id, it.title[:80]))  # cut-ok: terminal display

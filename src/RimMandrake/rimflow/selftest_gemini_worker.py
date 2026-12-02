@@ -1047,6 +1047,11 @@ def t_work_router_starters_refuse_gemini_marked_tickets():
     assert SC.check(world.items, it, NOW, starter="gemini") is None
 
 
+def t_control_replica_reads_holds_and_advancing_and_fails_closed():
+    import selftest_gemini_worker_hold_read as HR
+    HR.t_control_replica_reads_holds_and_advancing_and_fails_closed()
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -1071,6 +1076,7 @@ def main():
         t_whole_job_asking_for_live_game_is_refused_with_reason,
         t_work_router_can_route_whole_gemini_job_to_work_desktop,
         t_work_router_starters_refuse_gemini_marked_tickets,
+        t_control_replica_reads_holds_and_advancing_and_fails_closed,
     )
     bad = 0
     for fn in tests:

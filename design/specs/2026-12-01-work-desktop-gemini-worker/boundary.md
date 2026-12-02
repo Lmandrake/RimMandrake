@@ -63,6 +63,7 @@ Offline simulation: yes.
 - **whole_job_asking_for_live_game_is_refused_with_reason.** A whole job asking for a running RimWorld, Windows C# compiler, another machine's systemd unit, or Archmagi-only state is refused in code with its reason (`claims.jsonl`, `outside_reviewer_log.md`, and `receipt.json` with `state="void"`) without starting an `agy` session.
 - **work_router_can_route_whole_gemini_job_to_work_desktop.** Publishing `infrastructure/agents/gemini_worker/whole_job_room.json` lets `gemini_lane.desktop_room` and `whole_jobs.place` pick `Work Desktop` for a whole job of provider `gemini`, and `gemini_lane.desktop_read` reads the landed `receipt.json` and `DONE.md`.
 - **work_router_starters_refuse_gemini_marked_tickets.** `start_check` refuses a ticket whose `provider` is `gemini` for `claude` and `codex` starters (even with `--despite-park`) while admitting `gemini`.
+- **control_replica_reads_holds_and_advancing_and_fails_closed.** On a machine without Archmagi's live `control.db`, the worker restores a fresh control replica outside the checkout from `infrastructure/state/control/acts.jsonl` via `control_settings.restore` keyed to the synced commit SHA, reads both `owner_holds.mods` and `mod_pipeline.advancing`, refuses one-mod game work whose mod is not on `mod_pipeline.advancing`, and fails closed (takes nothing and writes one line in `STATUS.md`) on a failed sync, failed restore, or unreadable replica.
 
 ## LIFE CYCLES
 
