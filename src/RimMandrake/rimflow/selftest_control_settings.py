@@ -30,6 +30,7 @@ SOURCE_VALUES = {"enabled": True, "total": 4, "hosts": {"SteveDesktop": {"slots"
                  "ratio": 1.5, "mode": "open", "tags": ["one"], "weights": {"probe": 2}, "note": "order"}
 WHY = "exercise the settings store"
 PRODUCTION_DECLARATIONS = S.DECLARATIONS
+PRODUCTION_RULES = dict(S.RULES)
 
 
 def declared(name, value_type, key, group=1, **extra):
@@ -1291,10 +1292,16 @@ def t_the_account_plan_reads_and_writes_the_store(tmp):
         "RM_ACCOUNT_PLAN_NOW": repr(now),
         "RM_SWITCH_PLAN_DIR": str(out_dir),
     }
-    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), patch.dict(os.environ, env):
-        # Missing rows -> load_plan returns NONE (no fallback to plan.json or seed) and launch_gate refuses on live/decider.
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
+            patch.dict(S.RULES, PRODUCTION_RULES, clear=True), patch.dict(os.environ, env):
+        # Missing rows -> load_plan returns NONE (no fallback to plan.json or seed), and launch_gate refuses on decider.
         loaded, why = AP.load_plan()
         assert loaded is None and why.startswith("NONE:"), (loaded, why)
+        (plan_state / "plan.json.pre-store").write_text(json.dumps(seed_plan), encoding="utf-8")
+        with patch.object(ACT, "OUT", out_dir):
+            rc_m, msg_m, role_m = AP.launch_gate(now)
+            assert rc_m == AP.NO and role_m == "decider" and "missing" in msg_m.lower(), (rc_m, msg_m, role_m)
+        (plan_state / "plan.json.pre-store").unlink()
         # Migrate from staged plan.json into control.db as one import act.
         act, already = S.migrate("account-plan", root=stage, p=db)
         assert not already and act["kind"] == "import" and act["scope"] == "settings:account-plan", act
@@ -1312,16 +1319,47 @@ def t_the_account_plan_reads_and_writes_the_store(tmp):
         rev1, rows1 = acts(db)
         assert rev1 == rev0 + 1 and len(rows1) == len(rows0) + 1
         assert rows1[-1]["kind"] == "set" and rows1[-1]["scope"] == "settings"
-        assert "account_plan.steps" in json.loads(rows1[-1]["after"])
+        after_keys = set(json.loads(rows1[-1]["after"]))
+        assert after_keys == {"account_plan.steps", "account_plan.rev"}, (
+            f"./acct write must only touch changed settings, got {sorted(after_keys)}")
         assert not (plan_state / "plan.json").exists(), "./acct write must not write plan.json"
-        # A ./pipe set binds immediately on account_plan.load_plan(), and ./pipe undo reverses it.
+        # A ./pipe set binds immediately, and an unrelated ./acct write does NOT clobber its provenance or break ./pipe undo.
         code_p, out_p = command(C.main, "set", "account_plan.numbers.switch_cost_pts", "5", "--why", "pipe write test")
         assert code_p == 0, out_p
         assert AP.load_plan()[0]["numbers"]["switch_cost_pts"] == 5
         pipe_act = acts(db)[1][-1]["id"]
-        code_u, out_u = command(C.main, "undo", pipe_act, "--why", "undo pipe write")
+        rc_h, out_h = _acct_cmd("hold", "--for", "1h", "--why", "unrelated hold")
+        assert rc_h == 0, (rc_h, out_h)
+        hold_after = set(json.loads(acts(db)[1][-1]["after"]))
+        assert hold_after == {"account_plan.holds", "account_plan.rev"}, (
+            f"unrelated ./acct hold rewrote extra keys: {sorted(hold_after)}")
+        code_u, out_u = command(C.main, "undo", pipe_act, "--why", "undo pipe write after unrelated acct write")
         assert code_u == 0, out_u
         assert AP.load_plan()[0]["numbers"]["switch_cost_pts"] == 3
+        rc_rel, out_rel = _acct_cmd("release", "--why", "clear test hold")
+        assert rc_rel == 0, (rc_rel, out_rel)
+        # ./pipe set on account_plan.* invalidates cached decision.json immediately at the next launch decision.
+        plan_now, _ = AP.load_plan()
+        f_gate = {**AP.gather(now), "store_rev": AP.plan_store_rev()}
+        d_ok = AP.decide(plan_now, f_gate)
+        assert d_ok["do"] == "normal", d_ok
+        AP.publish_state(plan_now, f_gate, d_ok)
+        pub_doc = AP.read_json(plan_state / "decision.json")
+        assert pub_doc and pub_doc.get("store_rev") == f_gate["store_rev"], pub_doc
+        rc_pre, msg_pre = AP.can_use(plan_now, {**AP.gather(now), "published": pub_doc,
+                                                "store_rev": AP.plan_store_rev()}, "lukas")
+        assert rc_pre == AP.OK and "the pass of" in msg_pre, (rc_pre, msg_pre)
+        tight_steps = [({**st, "leave": 95} if st.get("use") == "lukas" else st) for st in plan_now["steps"]]
+        code_ps, out_ps = command(C.main, "set", "account_plan.steps", json.dumps(tight_steps),
+                                  "--why", "raise lukas leave via pipe set")
+        assert code_ps == 0, out_ps
+        tight_act = acts(db)[1][-1]["id"]
+        plan_after_ps, _ = AP.load_plan()
+        rc_post, msg_post = AP.can_use(plan_after_ps, {**AP.gather(now), "published": pub_doc,
+                                                       "store_rev": AP.plan_store_rev()}, "lukas")
+        assert rc_post == AP.NO and "decided now" in msg_post, (rc_post, msg_post)
+        code_up, out_up = command(C.main, "undo", tight_act, "--why", "restore steps")
+        assert code_up == 0, out_up
         # Store acts export + restore reproduces every account_plan.* row cleanly.
         acts_export = tmp / "acct_acts.jsonl"
         C.export_acts(acts_export, p=db)
@@ -1331,13 +1369,30 @@ def t_the_account_plan_reads_and_writes_the_store(tmp):
         # THE CONDUCTOR'S CALL (2026-11-30): safety brake floors cannot be loosened; stricter values bind.
         for name, loose in (("account_plan.numbers.floor_pct", 0.5),
                             ("account_plan.numbers.last_account_floor_pct", 1.5),
-                            ("account_plan.numbers.account_end.emergency_pct", 0.5)):
+                            ("account_plan.numbers.account_end.emergency_pct", 0.5),
+                            ("account_plan.numbers.reset_day.line", {"claude": 0, "meter": 0})):
             refused(C.Refused, lambda n=name, v=loose: S.set_values({n: v}, "try loosen brake", p=db), name)
         for cmd_bad in (("set", "numbers.floor_pct=0.5"),
                         ("set", "numbers.last_account_floor_pct=1"),
-                        ("set", "numbers.account_end.emergency_pct=0.5")):
+                        ("set", "numbers.account_end.emergency_pct=0.5"),
+                        ("set", "numbers.reset_day.line.claude=0")):
             rc_b, out_b = _acct_cmd(*cmd_bad)
             assert rc_b == AP.REFUSED, (cmd_bad, rc_b, out_b)
+        # Defense in depth: even if a Claude schedule with 0% enters via pipe set, runtime clamps to >= 1% floor.
+        plan_base, _ = AP.load_plan()
+        sched_steps = [({**st, "leave": 40, "schedule": "Sat 23:59=40 hold; Tue 13:30=0 ramp"}
+                        if st.get("use") == "lukas" else st) for st in plan_base["steps"]]
+        code_sch, out_sch = command(C.main, "set", "account_plan.steps", json.dumps(sched_steps),
+                                    "--why", "probe 0% schedule floor clamp")
+        assert code_sch == 0, out_sch
+        sch_act = acts(db)[1][-1]["id"]
+        p_sch, _ = AP.load_plan()
+        t_zero = AP.stamp("2026-11-24T14:00:00-08:00")  # Tue 14:00, after Tue 13:30=0
+        env_sch = AP.Env(t_zero, lambda a: 1.0, lambda a: AP.stamp("2026-11-25T15:00:00-08:00"))
+        rl_sch = AP.rule_of(p_sch, "lukas", env_sch)
+        assert rl_sch is not None and rl_sch["line"] >= AP.SAFETY_LEAVE_FLOOR_PCT, rl_sch
+        code_usch, out_usch = command(C.main, "undo", sch_act, "--why", "restore after schedule probe")
+        assert code_usch == 0, out_usch
         rc_s, out_s = _acct_cmd("set", "numbers.floor_pct=2", "numbers.last_account_floor_pct=3",
                                 "steps.system.leave=2", "--why", "stricter ok")
         assert rc_s == 0, (rc_s, out_s)
@@ -1351,19 +1406,23 @@ def t_the_account_plan_reads_and_writes_the_store(tmp):
             assert rc_g == AP.NO and role_g == "decider" and "unreadable" in msg_g.lower(), (rc_g, msg_g, role_g)
             # Timed pass above floor (15%): refuses new starts (notice soft+drain), does NOT switch or stop fleet.
             sw_calls = []
+            sent_orders = []
+
+            live_units = []
 
             class _FakeOrders:
                 def store_runs(self):
-                    return []
+                    return list(live_units)
 
                 def send(self, units, mode, text, deadline=None):
+                    sent_orders.append((list(units), mode))
                     return "ct_fake", None
 
                 def withdraw(self, acts_, why_):
                     return 0, None
 
                 def saved(self, unit, since):
-                    return "saved"
+                    return "running"
 
             def _fake_run(argv, full=False, timeout=None):
                 sw_calls.append(list(argv))
@@ -1375,20 +1434,49 @@ def t_the_account_plan_reads_and_writes_the_store(tmp):
             rows_at_floor = {"steven": {"source": "MEASURED", "week_pct_left": 2, "week_pct_used": 98,
                                         "hours_to_week_reset": 10, "week_resets_at": AP.iso(now + 36000),
                                         "stale": False, "age_min": 1.0}}
+            rows_emergency = {"steven": {"source": "MEASURED", "week_pct_left": 1, "week_pct_used": 99,
+                                         "hours_to_week_reset": 10, "week_resets_at": AP.iso(now + 36000),
+                                         "stale": False, "age_min": 1.0}}
+            pauses = []
+            clk = [now]
+
+            def _fake_sleep(s):
+                pauses.append(s)
+                clk[0] += s
+
             with patch.object(ACT, "run", side_effect=_fake_run), \
                     patch.object(ACT, "switcher_status", return_value={"live": "steven", "machine": "archmagi", "armed": True}), \
                     patch.object(ACT, "notify_stop", lambda st: None), \
-                    patch.object(ACT, "clock", lambda: now), \
+                    patch.object(ACT, "clock", side_effect=lambda: clk[0]), \
+                    patch.object(ACT, "sleep", side_effect=_fake_sleep), \
                     patch.object(AP, "flush_ledger", lambda p_: None):
                 seams_above = {"now": now, "meter_fn": lambda: rows_above, "poll_fn": lambda: None,
-                               "runs_fn": lambda: [], "burn_fn": lambda *a: {"rate": 0.05, "stale": False, "age_s": 0},
+                               "runs_fn": lambda: list(live_units), "burn_fn": lambda *a: {"rate": 0.05, "stale": False, "age_s": 0},
                                "orders": _FakeOrders(), "passes": 1}
                 with redirect_stdout(io.StringIO()):
                     AP.tick(seams=seams_above)
                 notice_above = json.loads((out_dir / "notice.json").read_text(encoding="utf-8"))
                 assert notice_above["state"] == "soft" and notice_above["drain"] is True, notice_above
                 assert not sw_calls, sw_calls
-                # Timed pass at the 2% floor: safety brake acts on the floor and stops the fleet!
+                # Live runs at the 2% floor: sends save order (account_end=True) while waiting for runs to finish.
+                live_units[:] = ["rm-test-run-1.service"]
+                seams_save = {**seams_above, "meter_fn": lambda: rows_at_floor}
+                with redirect_stdout(io.StringIO()):
+                    AP.tick(seams=seams_save)
+                notice_save = json.loads((out_dir / "notice.json").read_text(encoding="utf-8"))
+                assert notice_save["state"] == "soft" and notice_save.get("account_end") is True, notice_save
+                assert sent_orders and sent_orders[-1][1] == "at_easy_spot", sent_orders
+                assert not sw_calls, sw_calls
+                # Live runs at the 1% emergency floor: orders write_now, pauses runs, and stops the fleet!
+                seams_emerg = {**seams_above, "meter_fn": lambda: rows_emergency}
+                with redirect_stdout(io.StringIO()):
+                    AP.tick(seams=seams_emerg)
+                assert any(m == "write_now" for _u, m in sent_orders), sent_orders
+                assert pauses and any("fleet-stop" in c for c in sw_calls), (pauses, sw_calls)
+                # Idle at the 2% floor (fresh state): safety brake stops the fleet immediately.
+                live_units.clear()
+                sw_calls.clear()
+                ACT.save_state({})
                 seams_floor = {**seams_above, "meter_fn": lambda: rows_at_floor}
                 with redirect_stdout(io.StringIO()):
                     AP.tick(seams=seams_floor)
@@ -1419,7 +1507,8 @@ def t_acct_stays_a_command_on_the_store(tmp):
         "RM_ACCOUNT_PLAN_NOW": repr(now),
         "RM_SWITCH_PLAN_DIR": str(out_dir),
     }
-    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), patch.dict(os.environ, env):
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
+            patch.dict(S.RULES, PRODUCTION_RULES, clear=True), patch.dict(os.environ, env):
         S.migrate("account-plan", root=stage, p=db)
         # Read commands preserve exact output shape.
         for subcmd, expect in (

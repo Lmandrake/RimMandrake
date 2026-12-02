@@ -10,6 +10,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 import sys
@@ -181,6 +182,8 @@ class ValueType:
 
     def parse(self, text):
         # Scalar strings and enum words are passed as shell text. Other values use JSON.
+        if self.nullable and isinstance(text, str) and text.strip().lower() == "null":
+            return None
         if self.kind in ("str", "enum"):
             return self.checked(text)
         return self.checked(json.loads(text, object_pairs_hook=_unique_keys))
@@ -262,7 +265,26 @@ _NARROWED_ROW = ValueType(
 )
 _MOD_PIPE = "src/RimMandrake/rimflow/maturation_dispatch.json"
 _MOD_STEP = "mod-pipeline-steering"
-RULES = {}
+def _reset_day_line_ok(vals):
+    floor = max(1.0, float(vals["account_plan.numbers.floor_pct"]))
+    for kind, target in vals["account_plan.numbers.reset_day.line"].items():
+        if target == "floor":
+            continue
+        if not isinstance(target, (int, float)) or isinstance(target, bool):
+            return False
+        lo = 0.0 if kind == "meter" else floor
+        if not (lo <= float(target) <= 100.0):
+            return False
+    return True
+
+
+RULES = {
+    "account_plan.reset_day_line_above_floor": Rule(
+        "account_plan.reset_day_line_above_floor",
+        ("account_plan.numbers.reset_day.line", "account_plan.numbers.floor_pct"),
+        _reset_day_line_ok,
+    ),
+}
 DECLARATIONS = registry((
     Declaration("ticket_lane.enabled", ValueType("bool"), 1,
                 "The ticket lane keeps launching after a fleet load hold.",
@@ -1189,7 +1211,8 @@ DECLARATIONS = registry((
     Declaration("account_plan.numbers.floor_pct", ValueType("float", bounds=(1.0, 100.0)), 3,
                 "A leave line under 1% exhausts an account to 0% where every window and helper errors.",
                 "Machine-safety brake floor (the Conductor, 2026-11-30): floor_pct >= 1.0; store may only be stricter.",
-                "account-plan", "account_plan/plan.json", ("numbers", "floor_pct")),
+                "account-plan", "account_plan/plan.json", ("numbers", "floor_pct"),
+                rules=("account_plan.reset_day_line_above_floor",)),
     Declaration("account_plan.numbers.last_account_floor_pct", ValueType("float", bounds=(2.0, 100.0)), 3,
                 "Exhausting the last live account below 2% leaves no room to save and stop before 0%.",
                 "Machine-safety brake floor (the Conductor, 2026-11-30): last_account_floor_pct >= 2.0; store may only be stricter.",
@@ -1243,7 +1266,8 @@ DECLARATIONS = registry((
                 ValueType("map", bounds=(1, 8), key_type=ValueType("str", bounds=(1, 16)), item=ValueType("scalar")), 3,
                 "Wrong reset-day target either strands expiring quota or drains a primary account below its floor.",
                 "Reset-day rule lowers meter accounts to 0 and primary accounts to floor unless dated/scheduled.",
-                "account-plan", "account_plan/plan.json", ("numbers", "reset_day", "line")),
+                "account-plan", "account_plan/plan.json", ("numbers", "reset_day", "line"),
+                rules=("account_plan.reset_day_line_above_floor",)),
     Declaration("account_plan.numbers.burn_mode.window_h", ValueType("float", bounds=(0.0, 168.0)), 3,
                 "Wrong burn-mode window raises pace too early or misses expiring allowance on reset day.",
                 "Owner words: on the day of an account reset (24 h window).",
@@ -1772,17 +1796,28 @@ def _set_nested(target, key, value):
     cur[key[-1]] = value
 
 
-def read_snapshot(names, p=None):
+def read_snapshot(names, p=None, *, with_rev=False):
     """Read several declared settings in one SQLite snapshot transaction (or from SteveDesktop's pushed copy)."""
     decls = [_declaration(n) for n in names]
     if p is None:
         import control_snapshot as SNAP
         if SNAP.use_snapshot():
-            return SNAP.snapshot_settings(names)
+            vals = SNAP.snapshot_settings(names)
+            if not with_rev:
+                return vals
+            doc = SNAP.read_copy()
+            return vals, int(doc.get("rev") or 0)
     try:
         with closing(C.read(p, timeout=READ_WAIT_S)) as db:
             db.execute("BEGIN")
-            return {d.name: _stored(d, db) for d in decls}
+            vals = {d.name: _stored(d, db) for d in decls}
+            if not with_rev:
+                return vals
+            rev_row = db.execute(
+                "SELECT MAX(rev) AS r FROM settings WHERE name IN (%s)" % ",".join("?" * len(decls)),
+                [d.name for d in decls],
+            ).fetchone()
+            return vals, (int(rev_row["r"]) if rev_row and rev_row["r"] is not None else 0)
     except (SettingUnreadable, SettingMissing):
         raise
     except (C.Unreadable, sqlite3.Error) as exc:
@@ -1931,16 +1966,16 @@ def _legacy_readers(root, tracked, decls):
             continue
         candidates[path] = text
 
-    # Select files that mention a source filename directly, plus files that explicitly import them.
-    selected = {p for p, text in candidates.items() if any(fn in text for fn in filenames)}
+    # Select files that mention a source filename directly (word-bounded so plan.json != scene_plan.json),
+    # plus files that explicitly import them.
+    fn_pats = [re.compile(r"(?<![A-Za-z0-9_])" + re.escape(fn) + r"(?![A-Za-z0-9_])") for fn in filenames]
+    selected = {p for p, text in candidates.items() if any(pat.search(text) for pat in fn_pats)}
     for _ in range(2):
-        stems_now = {Path(p).stem for p in selected}
-        added = set()
-        for p, text in candidates.items():
-            if p in selected:
-                continue
-            if any((f"import {s}" in text or f"from {s} " in text or f".{s}" in text) for s in stems_now):
-                added.add(p)
+        stems_now = sorted({Path(p).stem for p in selected})
+        if not stems_now:
+            break
+        imp_pat = re.compile(r"\b(?:import|from)\s+[\w.]*\b(?:" + "|".join(re.escape(s) for s in stems_now) + r")\b")
+        added = {p for p, text in candidates.items() if p not in selected and imp_pat.search(text)}
         if not added:
             break
         selected |= added

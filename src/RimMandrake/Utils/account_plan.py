@@ -12,11 +12,11 @@ run and never refuses a start. Each decision says its reason in one line.
     ./acct order A B C · line A N · step add|set|rm|move · switch A · pin · unpin · hold --for 2h · release
     ./acct set numbers.K=V · undo [REV] · whatif -- <a write> · init · tick [--dry-run] · pass
 
-The plan file: $RM_ACCOUNT_PLAN_DIR/plan.json (default ~/.local/state/rimmandrake/account_plan), outside every clone:
+The account plan lives in the control store (`~/.local/state/rimmandrake/control/control.db`, outside every clone):
 a write binds at the next read. Levels are read only through account_usage.py; the switch, the save orders and the
-pause are account_actuator.py's and account_end.py's, which `tick` drives with this file's decision. The pass always
-has rules: the plan file; when that is missing or refused, the last revision that history.jsonl accepted; with no
-history, the first plan of account_plan.seed.json. Each such pass says which in its log.
+pause are account_actuator.py's and account_end.py's, which `tick` drives with this file's decision. When stored rows
+fail validation, the pass falls back to the last revision that history.jsonl accepted; when the store cannot be read,
+no new run starts and the timed pass acts on the code-defined machine-safety brake floors. Each such pass says which.
 Exit: 0 done or a value · 1 no · 2 could not look · 3 refused, nothing written · 4 failed · 5 none.
 Test seams: RM_ACCOUNT_PLAN_DIR, RM_ACCOUNT_PLAN_FRAME (a JSON frame in place of every live reading).
 """
@@ -327,13 +327,15 @@ def problems(plan, writing=False) -> list:
         v = dig(N, k)
         if not is_num(v) or v < 0:
             out.append(f"numbers.{k} must be a number of 0 or more, not {v!r}; repair: ./acct set numbers.{k}=<number>")
+    floor = max(SAFETY_LEAVE_FLOOR_PCT, N.get("floor_pct") if is_num(N.get("floor_pct")) else 0)
     rd = N.get("reset_day") or {}
     if not isinstance(rd.get("accounts"), list) or any(a not in accts for a in rd.get("accounts", [])):
         out.append("numbers.reset_day.accounts must list accounts of the plan")
     ln = rd.get("line") or {}
     for kind in ("claude", "meter"):
-        if not (ln.get(kind) == "floor" or (is_num(ln.get(kind)) and 0 <= ln[kind] <= 100)):
-            out.append(f"numbers.reset_day.line.{kind} must be a percent or `floor`")
+        lo_rd = floor if kind == "claude" else 0
+        if not (ln.get(kind) == "floor" or (is_num(ln.get(kind)) and lo_rd <= ln[kind] <= 100)):
+            out.append(f"numbers.reset_day.line.{kind} must be a percent from {g(lo_rd)} to 100 or `floor`")
     v = dig(N, "rescue.drain_h")
     if not isinstance(N.get("rescue"), dict) or "drain_h" not in N["rescue"] or (
             v is not None and not (is_num(v) and v >= 0)):
@@ -349,7 +351,6 @@ def problems(plan, writing=False) -> list:
     if is_num(epct) and epct < SAFETY_EMERGENCY_FLOOR_PCT:
         out.append("numbers.account_end.emergency_pct cannot be under the machine-safety floor %s%%; repair: ./acct set "
                    "numbers.account_end.emergency_pct=%s" % (g(SAFETY_EMERGENCY_FLOOR_PCT), g(SAFETY_EMERGENCY_FLOOR_PCT)))
-    floor = max(SAFETY_LEAVE_FLOOR_PCT, N.get("floor_pct") if is_num(N.get("floor_pct")) else 0)
     steps = plan.get("steps")
     if not isinstance(steps, list) or not steps:
         return out + ["the plan has no step; repair: ./acct step add <name> --use <account> --leave <percent>"]
@@ -516,18 +517,24 @@ def store_label() -> str:
 
 
 def _store_read_plan():
-    """Read all account-plan settings from the control store in one snapshot transaction."""
+    """Read all account-plan settings and their store revision from the control store in one snapshot transaction."""
     _C, S, _SNAP = _rimflow_mods()
     decls = _plan_decls(S)
     if not decls:
         return {"ok": False, "missing": True, "unreadable": False, "why": "account-plan declares no setting"}
     try:
-        vals = S.read_snapshot([d.name for d in decls])
+        vals, store_rev = S.read_snapshot([d.name for d in decls], with_rev=True)
     except S.SettingMissing as exc:
         return {"ok": False, "missing": True, "unreadable": False, "why": str(exc)}
     except S.SettingUnreadable as exc:
         return {"ok": False, "missing": False, "unreadable": True, "why": str(exc)}
-    return {"ok": True, "plan": _assemble_plan(vals, S)}
+    return {"ok": True, "plan": _assemble_plan(vals, S), "store_rev": store_rev}
+
+
+def plan_store_rev():
+    """Latest control-store revision among account_plan.* settings, or None if unavailable."""
+    res = _store_read_plan()
+    return res["store_rev"] if res["ok"] else None
 
 
 def _store_read_in_txn(conn, S):
@@ -633,7 +640,7 @@ def commit(change, meta: dict, base=None):
             if bad:
                 raise Refused("; ".join(bad))
             new["rev"] = max([int((old or {}).get("rev") or 0)] + [int(h.get("rev") or 0) for h in history()]) + 1
-            new_vals = _plan_to_settings(new, S)
+            new_vals = S._validate(_plan_to_settings(new, S))
             why_text = (meta.get("why") or meta.get("owner_said") or meta.get("by_card") or meta.get("per_ruling")
                         or ("%s: no reason given" % (meta.get("cmd") or "acct")))
             conn.execute(C.SETTINGS_SCHEMA)
@@ -652,13 +659,11 @@ def commit(change, meta: dict, base=None):
                          by_card=meta.get("by_card"), per_ruling=meta.get("per_ruling"))
             elif not existing:
                 # First rows of account-plan in this store (e.g. ./acct init).
-                if C._idem_hit(conn, "settings-import:" + ACCOUNT_PLAN_STEP):
-                    # Prior import act existed and rows were manually removed; re-insert as import with fresh scope.
-                    conn.execute("DELETE FROM settings WHERE name IN (%s)" % ",".join("?" * len(decls)),
-                                 [decl.name for decl in decls])
+                import_tag = (ACCOUNT_PLAN_STEP if not C._idem_hit(conn, "settings-import:" + ACCOUNT_PLAN_STEP)
+                              else "%s-reinit-%d" % (ACCOUNT_PLAN_STEP, new["rev"]))
                 S._write(conn, new_vals, why_text, owner_said=meta.get("owner_said"),
                          by_card=meta.get("by_card"), per_ruling=meta.get("per_ruling"),
-                         imported=ACCOUNT_PLAN_STEP)
+                         imported=import_tag)
             else:
                 raise Refused("partial account_plan rows in control store; repair: control_settings.py migrate account-plan")
             rec = {"rev": new["rev"], "at": iso(time.time()), "by": os.environ.get("RM_SEAT") or getpass.getuser(),
@@ -813,6 +818,7 @@ def gather(now=None, slow=False) -> dict:
             "switches": sws, "hand": bool(ACT.manual_switch((sws or [None])[-1], markers, live)) if sws else False,
             "draining": draining(ACT),
             "notice": read_json(notice_dir() / "notice.json"), "published": read_json(plan_dir() / "decision.json"),
+            "store_rev": plan_store_rev(),
             "markers": markers, "state": ACT.load_state(), "hold_file": (ACT.OUT / "HOLD").exists(),
             "codex": codex, "genai": cache.get("genai"), "slow_at": cache.get("at"), "entry": entry,
             "load": load, "ncpu": os.cpu_count() or 1}
@@ -1024,22 +1030,24 @@ def line_of_step(plan, s, a, env, numeric_only=False):
     with no level at switch-in; numeric_only: an entry-N step). A schedule that cannot be read, or an account whose
     reset is not measured: the step's leave (the schedule's highest percent), and a note that starts COULD NOT LOOK."""
     lv = s["leave"]
+    is_claude = (plan.get("accounts") or {}).get(a, {}).get("kind") == "claude"
+    clamp = (lambda v: max(SAFETY_LEAVE_FLOOR_PCT, v)) if is_claude else (lambda v: v)
     if s.get("schedule") is not None:
         pts, why = schedule_points(s["schedule"])
         rs = None if env is None else env.reset(a)
-        hi = lv if is_num(lv) else 100.0
+        hi = clamp(lv if is_num(lv) else 100.0)
         if pts is None or rs is None:
             return {"line": hi, "schedule": None, "note": "COULD NOT LOOK: the line schedule of %s %s: its highest "
                     "percent, %s%%, holds" % (a, "cannot be read (%s)" % why if pts is None else
                                               "cannot be placed: the reset is not measured", g(hi))}
         info = schedule_at(pts, rs, env.now)
-        return {"line": info["pct"], "schedule": info, "note": "; ".join(info["notes"]) or None}
+        return {"line": clamp(info["pct"]), "schedule": info, "note": "; ".join(info["notes"]) or None}
     if isinstance(lv, str):
         e = None if (numeric_only or env is None) else env.entry_left(a)
         if e is None:
             return None         # the level at switch-in is unknown: this step gives no permission
-        return {"line": max(plan["numbers"]["floor_pct"], e - entry_points(s)), "schedule": None, "note": None}
-    return {"line": lv, "schedule": None, "note": None}
+        return {"line": clamp(max(plan["numbers"]["floor_pct"], e - entry_points(s))), "schedule": None, "note": None}
+    return {"line": clamp(lv), "schedule": None, "note": None}
 
 
 def put_schedule(p, s, text):
@@ -1098,6 +1106,8 @@ def rule_of(plan, a, env):
         if day:
             dl = rd["line"][kind]
             line = min(line, N["floor_pct"] if dl == "floor" else dl)
+        if kind == "claude":
+            line = max(SAFETY_LEAVE_FLOOR_PCT, line)
         out = {"step": s["name"], "line": line, "warn": s.get("warn"), "until": s.get("until"), "reset_day": day}
         if s.get("schedule") is not None:
             out.update(note=ln["note"], schedule=ln["schedule"])
@@ -1428,8 +1438,9 @@ def decide(plan, f, polled=True) -> dict:
         line, warn = standing_line(plan, live, env) if live in accts else None, None
         if line is None:
             line = N["floor_pct"]
+        line = max(SAFETY_LEAVE_FLOOR_PCT, line)
     else:
-        line = rl["line"] if can else max(rl["line"], N["last_account_floor_pct"])
+        line = rl["line"] if can else max(rl["line"], N["last_account_floor_pct"], SAFETY_LAST_ACCOUNT_FLOOR_PCT)
         warn = max(AE.warning_line(line, burn, cfg), line + (rl["warn"] or 0))
         ep = state.get("account_end") or {}
         if ep.get("account") == live and ep.get("warn_line") is not None and not (
@@ -1845,7 +1856,10 @@ def new_run_gate(plan, f, a, carried=False):
     if short_reset is not None:
         return NO, "NO: " + short_window_reason(a, short_reset)
     pd = f.get("published")
-    if fresh_record(pd, now) and not pd.get("shadow") and pd.get("account") == a and pd.get("rev") == plan.get("rev"):
+    store_rev = f.get("store_rev")
+    rev_ok = isinstance(pd, dict) and pd.get("rev") == plan.get("rev") and (
+        store_rev is None or pd.get("store_rev") == store_rev)
+    if fresh_record(pd, now) and not pd.get("shadow") and pd.get("account") == a and rev_ok:
         d, how = pd, "the pass of %s" % pacific(stamp(pd["at"]))
     else:
         d, how = decide(plan, f), "decided now (no pass has published this plan for %s in the last %d min)" % (
@@ -2740,7 +2754,8 @@ def log(rec: dict) -> None:
 def publish_state(plan, f, d) -> None:
     out = plan_dir()
     write_atomic(out / "burn_mode.json", burn_mode(plan, f))
-    write_atomic(out / "decision.json", {"at": iso(f["now"]), "rev": plan.get("rev"),
+    srev = f.get("store_rev") if f.get("store_rev") is not None else plan_store_rev()
+    write_atomic(out / "decision.json", {"at": iso(f["now"]), "rev": plan.get("rev"), "store_rev": srev,
                                          **{k: v for k, v in d.items() if k != "week"}})
 
 
@@ -2838,16 +2853,22 @@ def tick(dry=False, seams=None) -> int:
                 rows = seams["meter_fn"]() if callable(seams.get("meter_fn")) else None
                 return legacy_view(p, {"now": seams.get("now") or time.time(), "rows": rows, "switches": ACT.switches()}
                                    if rows is not None else gather_light(ACT))
-            live = (ACT.switcher_status() or {}).get("live")
+            st = ACT.switcher_status()
+            live = st.get("live") if isinstance(st, dict) else None
             return _safety_brake_numbers(live)
 
         rc = ACT.check(decide_brake, numbers_brake, dry=dry,
                        **({"passes": 5} if not seams else {k: v for k, v in seams.items() if k != "machines"}))
         if "decision" in last:
             f, d = last["frame"], last["decision"]
+            rec_plan = last.get("plan")
             log({"do": d["do"], "to": d.get("to"), "live": f.get("live"), "why": d.get("why"),
                  "pct_left": d.get("pct_left"), "line": d.get("line"),
-                 "runs": None if f["runs"] is None else len(f["runs"]), "rev": None, "safety_brake": True})
+                 "runs": None if f["runs"] is None else len(f["runs"]),
+                 "rev": rec_plan.get("rev") if isinstance(rec_plan, dict) else None,
+                 "safety_brake": rec_plan is None})
+            if not dry and isinstance(rec_plan, dict):
+                publish_state(rec_plan, f, d)
         return rc
     if why:
         log({"do": "fallback", "why": why, "rev": plan.get("rev")})
@@ -3043,7 +3064,7 @@ ANOTHER MACHINE on the same account (./acct status has a line for each)
 WHEN IT LOOKS WRONG
   COULD NOT LOOK in status   the meter or the switcher is unread: python3 src/RimMandrake/Utils/account_usage.py poll
   a switch failed            status says so; `claude-account status` shows the logins; the pass tries again from a stopped fleet
-  the plan file is refused   ./acct undo   (meanwhile the pass runs on the last revision that history accepted, and says so)
+  the plan is refused        ./acct undo   (meanwhile the pass runs on the last revision that history accepted, and says so)
   a launch is refused        ./acct can-use says why; a refusal with ACCOUNT GATE ends by itself after the switch
 
 EXIT  0 done, or yes · 1 no · 2 could not look · 3 refused, nothing written · 4 failed · 5 none
@@ -3144,7 +3165,7 @@ def run(argv) -> int:
     if a.cmd == "init":
         old, _w = load_plan()
         if old is not None and not a.replace:
-            raise Refused("a plan file stands (rev %s); repair: --replace to write over it (./acct undo brings it back)"
+            raise Refused("an account plan stands in the store (rev %s); repair: --replace to write over it (./acct undo brings it back)"
                           % old.get("rev"))
         new = first_plan()
         rev, _p = commit(lambda _old: new, {**meta_of(a, argv), "create": True}, base=old)

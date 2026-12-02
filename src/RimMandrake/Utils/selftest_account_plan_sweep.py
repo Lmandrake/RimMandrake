@@ -31,10 +31,10 @@ UNREAD = [(P, '            return {**base, "do": "soft", "unread": True,   # no 
 # the fault of d469f03d9d: a machine on an account that no step uses was switched only at its line
 NO_STEP = [(P, '    if not (n.get("account_end") or finished):', '    if not n.get("account_end"):')]
 # planted faults of the line schedule (page design/specs/2026-11-27-account-line-schedule/boundary.md)
-SCHED_FLAT = [(P, '        return {"line": info["pct"], "schedule": info,', '        return {"line": hi, "schedule": info,')]
+SCHED_FLAT = [(P, '        return {"line": clamp(info["pct"]), "schedule": info,', '        return {"line": hi, "schedule": info,')]
 RAMP_AS_HOLD = [(P, '        pct = pts[j - 1]["pct"] + (pts[j]["pct"] - pts[j - 1]["pct"]) * (t - a) / (b - a)',
                  '        pct = pts[j]["pct"]')]
-UNREAD_ZERO = [(P, '        hi = lv if is_num(lv) else 100.0', '        hi = 0.0')]
+UNREAD_ZERO = [(P, '        hi = clamp(lv if is_num(lv) else 100.0)', '        hi = 0.0')]
 CODEX_Q = "quick: Codex on the owner's example, with his own use"
 BROKEN_Q = "quick: Codex with a line schedule that a hand edit broke"
 
