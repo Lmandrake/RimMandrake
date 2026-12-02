@@ -274,13 +274,18 @@ def sea_shore_rules(t):
         kv, text = _kv(t)
         if kv:
             _want(kv, text, {"coast_def": "True", "shore_suppressed_when_on": "False", "shore_suppressed_when_off": "True"})
+    was_failed = t.upstream_failed
+    no_map = False
     with t.component("seaCatchTables_off_arm_returns_the_land_biome_and_land_cells_stay_land", toggle="seaCatchTables"):
         kv, text = _kv(t)
         if kv:
             if kv.get("fish_off_is_land") == "-":
                 t.upstream_reason, t.upstream_failed = "UNMEASURED: no current map to resolve a fishing cell on: " + text[:160], True
+                no_map = True
             else:
                 _want(kv, text, {"fish_off_is_land": "True", "fish_on_is_land_when_not_sea": "True"})
+    if no_map and not was_failed:
+        t.upstream_failed = False  # map-only precondition; world-level tile rules below still apply
     with t.component("seasCountAsCoast_makes_land_beside_a_sea_coastal_and_off_restores_vanilla", toggle="seasCountAsCoast"):
         kv, text = _kv(t)
         if kv:

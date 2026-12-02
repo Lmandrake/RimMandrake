@@ -94,7 +94,10 @@ def main():
     check("no tile beside a sea: the always-readable bars still PASS", got["generateSeaShores_switch_suppresses_the_shore"] == "PASS"
           and got["rare_catch_transpiler_rewrote_the_patched_il"] == "PASS", got)
     check("heal setting off: healer bar UNMEASURED", run(heal_setting=False)["healer_leaves_nothing_to_heal_after_load"] == "UNMEASURED")
-    check("no current map: fish bar UNMEASURED", run(map_=False)["seaCatchTables_off_arm_returns_the_land_biome_and_land_cells_stay_land"] == "UNMEASURED")
+    nomap = run(map_=False)
+    check("no current map: fish bar UNMEASURED", nomap["seaCatchTables_off_arm_returns_the_land_biome_and_land_cells_stay_land"] == "UNMEASURED")
+    check("no current map: world-level tile bars still PASS", all(nomap[k] == "PASS" for k in tile_bars), nomap)
+    check("no current map: broken coast rule still FAILs", run(("seas_ignored",), map_=False)[tile_bars[0]] == "FAIL")
     check("stale DLL: proof bars UNMEASURED, never PASS", run(stale=True)["generateSeaShores_switch_suppresses_the_shore"] == "UNMEASURED")
 
     for brk, comp in (("transpiler_noop", "rare_catch_transpiler_rewrote_the_patched_il"), ("transpiler_partial", "rare_catch_transpiler_rewrote_the_patched_il"),
