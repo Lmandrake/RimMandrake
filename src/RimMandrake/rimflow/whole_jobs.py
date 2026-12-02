@@ -15,6 +15,7 @@ import time
 
 import codex_lane as CL
 import list_dispatch as LD
+import probe_result as PR
 import run_host
 
 ARCH, STEVE = "Archmagi", "SteveDesktop"
@@ -148,11 +149,16 @@ def admitted_alive(unit):
 
     try:
         row = control.run_state(unit)
-    except (OSError, control.Unreadable):
-        return None
+    except (OSError, control.Unreadable) as exc:
+        return PR.could_not_look(f"{unit} admission: {exc}")
+    alive = CL.unit_alive(unit)
     if row and row["state"] in control.LIVE_STATES:
-        return True if CL.unit_alive(unit) is True else None
-    return CL.unit_alive(unit) if row is None else False
+        if alive is not True:
+            return PR.could_not_look(f"{unit} is {row['state']} and has no confirmed live unit or end")
+        return PR.value(True)
+    if row is None and alive is None:
+        return PR.could_not_look(f"systemd could not confirm {unit}")
+    return PR.value(alive if row is None else False)
 
 
 def run(packet):
@@ -261,9 +267,9 @@ def local_runs(host, roots=None, units=None, since=None):
 
 def file_time(path):
     try:
-        return path.stat().st_mtime
+        return PR.value(path.stat().st_mtime)
     except FileNotFoundError:
-        return None
+        return PR.empty()
 
 
 def job_row(job, units, named_unit=None):
@@ -281,11 +287,11 @@ def job_row(job, units, named_unit=None):
             provider, unit = "Codex", codex
         else:
             return None
-        start = file_time(job / "clone.txt")
+        start = file_time(job / "clone.txt").value
     observed = units.get(unit) or {}
     start = observed.get("at") or start
     active = bool(observed.get("active") and not observed.get("ended"))
-    end = None if active else observed.get("ended") or file_time(job / "done.json")
+    end = None if active else observed.get("ended") or file_time(job / "done.json").value or None
     if not start or (not active and end is None):
         return None
     iid = (job / "item.txt").read_text(encoding="utf-8").strip()

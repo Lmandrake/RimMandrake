@@ -101,9 +101,10 @@ def t_an_uncertain_send_keeps_one_claim():
         assert len(calls) == 2 and calls[0][1]["attempt"] != calls[1][1]["attempt"]
     with patch.object(CL, "unit_alive", return_value=False), patch.object(control, "run_state") as status:
         status.return_value = {"state": "admitted"}
-        assert WJ.admitted_alive("rm-codex-job-proof") is None
+        reading = WJ.admitted_alive("rm-codex-job-proof")
+        assert not reading.ok and "admitted" in reading.cause, reading
         status.return_value = {"state": "abandoned"}
-        assert WJ.admitted_alive("rm-codex-job-proof") is False
+        assert WJ.admitted_alive("rm-codex-job-proof").value is False
 
 
 def t_whole_jobs_appear_in_work_in_hand():

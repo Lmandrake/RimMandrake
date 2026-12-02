@@ -344,7 +344,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                 live[k] = live.get(k, 0) + 1
                 out["take"].append(iid)
                 label = "Gemini" if k.startswith("gemini") else "Codex"
-                row(iid, label.lower() + "_live",
+                why = r.get("admission_why")
+                row(iid, label.lower() + "_live", why or
                     "%s works it in its unit %s" % (label, r.get("unit") or "awaiting host receipt"))
                 continue
         if r.get("whole") and r.get("state") == "void":
@@ -483,6 +484,10 @@ def sync_host_results(cst, reader=None):
             continue
         reply = (reader or read)(rec["host"], rec["attempt"])
         rec["remote_alive"] = None if reply is None else reply.get("alive")
+        if rec.get("direct") and rec["remote_alive"] is None:
+            rec["admission_why"] = (reply or {}).get("why") or f"COULD NOT LOOK: {rec['host']} has no attempt reply"
+        else:
+            rec.pop("admission_why", None)
         if reply and reply.get("unit"):
             rec["unit"] = reply["unit"]
         if reply and reply.get("result"):
@@ -495,7 +500,12 @@ def sent_alive(rec, alive=unit_alive):
         return rec.get("remote_alive")
     if rec.get("direct") and alive is unit_alive:
         from whole_jobs import admitted_alive
-        return admitted_alive(rec["unit"])
+        reading = admitted_alive(rec["unit"])
+        if not reading.ok:
+            rec["admission_why"] = str(reading)
+            return None
+        rec.pop("admission_why", None)
+        return reading.value
     return alive(rec.get("unit"))
 
 
@@ -1375,7 +1385,10 @@ def host_read(attempt):
     result = result_of(job)
     if unit and packet.get("direct"):
         from whole_jobs import admitted_alive
-        alive = admitted_alive(unit)
+        reading = admitted_alive(unit)
+        alive = reading.value if reading.ok else None
+        if not reading.ok:
+            receipt = dict(receipt, why=str(reading))
     else:
         alive = unit_alive(unit) if unit else False
     reply = dict(receipt, alive=alive, result=result)
