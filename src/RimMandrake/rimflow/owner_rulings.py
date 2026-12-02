@@ -89,7 +89,7 @@ def fmt(r):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--grep", help="regex (case-insensitive) over the words and the item id")
+    ap.add_argument("--grep", help="regex (case-insensitive) over the words, card text, and item id")
     ap.add_argument("--item", help="only this item id")
     ap.add_argument("--since", help="YYYY-MM-DD: only rulings recorded on or after")
     ap.add_argument("--kind", choices=("said", "card"))
