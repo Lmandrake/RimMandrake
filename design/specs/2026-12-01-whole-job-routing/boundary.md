@@ -38,7 +38,10 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
 - **routed_unit_and_fleet_folder_have_the_ticket_title.** A routed unit and its fleet-readable job folder
   show the ticket ID and title on one line. Run discovery reads the job path from the unit command.
 
-- **owner_hold_requires_mod_home_or_path.** The two December evening tickets that mention FlowWorks in passing clear the FlowWorks hold check. Its mod home or a path in its mod folders still binds, including on a ticket with a pipeline home.
+- **incidental_mod_mentions_do_not_hold_whole_jobs.** The two December evening tickets that mention FlowWorks
+  in passing clear the FlowWorks hold check. Its mod home or a path in its mod folders still binds, including on
+  a ticket with a pipeline home. An unplaced ticket can name its hold target with a single mod heading, as
+  specified on the Workshop Pipeline boundary page.
 - **routed_load_wait_survives_until_another_host_has_room.** Send takes a durable claim and says queued while pickup is pending. The applied Workshop tick tries queued tickets again without a second send. It tries any allowed machine with room unless the caller pinned one.
 - **routed_load_rise_at_pickup_stays_queued.** The unit reads the load brake again before starting the provider. A load rise waits without spending a job or requiring a second send.
 - **routed_ends_wake_the_conductor_once.** The coordinator tells the Conductor once per ended attempt, for jobs on either machine. The line carries the item, machine, outcome, result location and unit. An unread unit or unwritten log keeps reconciliation pending.

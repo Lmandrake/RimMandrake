@@ -2469,6 +2469,10 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     rp = cfg.get("blind_repair_passes")
     for iid in go + extra_gates:
         d = ordered[iid]
+        try:
+            d["held"] = held_work(open_[iid], set(mods) | (mw_mods or set()), LM.ITEMS)
+        except Exception as e:  # noqa: BLE001
+            d["off_unreadable"] = "the owner's mod holds could not be read (%s: %s)" % (type(e).__name__, e)
         if d.get("effect"):
             d["verdict"], d["out"] = ran.get(d["effect"]) or ("unmeasured", "the check was not run")
             sti_i = ((st or {}).get("items") or {}).get(iid) or {}
@@ -2479,10 +2483,6 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             if (d["verdict"] != "fails" and not waits_for_game(d) and not d.get("judge")
                     and not may_close_fix and not may_repair and iid not in take_due):
                 continue
-        try:
-            d["held"] = held_work(open_[iid], set(mods) | (mw_mods or set()), LM.ITEMS)
-        except Exception as e:  # noqa: BLE001
-            d["off_unreadable"] = "the owner's mod holds could not be read (%s: %s)" % (type(e).__name__, e)
         d["depth"] = chain_depth(iid, lambda i: (w.items.get(i).caused_by if w.items.get(i) else None), st,
                                  filed_by=op.filed.get)
         above = chain_taken_above(iid, lambda i: (w.items.get(i).caused_by if w.items.get(i) else None), st)

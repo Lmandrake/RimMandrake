@@ -234,8 +234,7 @@ def t_a_stop_names_the_outcome_the_reason_and_the_smallest_act():
 
 def t_a_run_carries_a_mod_only_when_mod_work_reads_the_ticket_as_that_mods():
     """A ticket that names a mod only in its title (a pipeline-tool repair with the mod as its example) launches a run
-    tied to no mod: the status page read such a run as work on the mod (RIMMANDRAKE_FIX_PASSED_MOD_BADGE_HELPER_WAS_TOOL_REPAIR).
-    The word tie (`mod`) still gates the launch (a stop or a hold on the mod); it is never the run's recorded mod."""
+    tied to no mod: the status page read such a run as work on the mod (RIMMANDRAKE_FIX_PASSED_MOD_BADGE_HELPER_WAS_TOOL_REPAIR)."""
     seen = []
     tool = it(mod="FlowWorks", mod_work={"mod": None, "why": "no home and no path inside one mod", "unreadable": None})
     fx = {"facts": lambda s: {"items": {"A": tool}, "runs": {}, "other_live": 0},
@@ -1399,6 +1398,76 @@ def t_a_mod_ticket_is_not_the_list_pipelines():
     chk(lambda: o2["offer"] == [ids[2]] and o2["mods"] == {"HugeThings": ids[:2]} and not o2["blind"],
         "list_home offer: only the pipeline ticket is offered; the two are counted under HugeThings (%s)" % o2)
     chk(lambda: o["offer"] == [] and list(o["blind"]) == [ids[2]], "list_home offer: an unreadable home is not offered")
+
+
+def t_a_title_only_mod_hold_blocks_workshop_and_codex_dispatch():
+    import contextlib
+    import codex_lane as CL
+    import detached_helper as DH
+    import list_effect as LE
+    import model as LM
+    import start_check as SC
+    import whole_jobs as WJ
+    import work_bundle as WB
+
+    iid = "SLIME_SCENE_FIXTURE"
+    mod = "GelatinousSlime"
+    mods = {mod, "Stillsand"}
+    title = "GelatinousSlime (held): script the small scenes"
+    effect = "cmd:python3 src/RimMandrake/rimflow/acceptance/oversized_scenes_accept.py GelatinousSlime"
+    hold = "HELD BY OWNER: GelatinousSlime"
+    fixture = {"id": iid, "title": title, "effect": effect}
+    world = LM.replay([dict(fixture, event="file", seat="BENCH", kind="task", needs="offline",
+                            ts="2026-11-22T00:00:00Z", **{"for": "BENCH"})])
+    ld, _, cfg, patches = _lag_world()
+    cfg = dict(cfg, codex_lane={"enabled": True}, hosts={})
+
+    def run_many(effects, *args, **kwargs):
+        return {e: ("fails", "red") for e in effects}, {}
+
+    with tempfile.TemporaryDirectory(prefix="ld_title_hold_") as directory, contextlib.ExitStack() as stack:
+        for p in patches[1:]:
+            stack.enter_context(p)
+        stack.enter_context(patch.dict(os.environ, RM_DISPATCHER_STATE=directory,
+                                       RM_CONTROL_MOD_FOLDERS="GelatinousSlime,Stillsand",
+                                       RM_CONTROL_MODS="GelatinousSlime,Stillsand"))
+        stack.enter_context(patch.object(LM, "ITEMS", directory))
+        stack.enter_context(patch.object(LE, "_world", return_value=world))
+        stack.enter_context(patch.object(ld, "_held", side_effect=lambda name: hold if name == mod else None))
+        stack.enter_context(patch.object(ld, "host_facts", return_value={}))
+        for home in (None, {"home": "unplaced"}):
+            chk(lambda: ld.held_work(dict(fixture, home=home), mods, directory) == hold,
+                "shared acceptance check with home %r: the title supplies the hold target" % home)
+        for heading in ("GelatinousSlime:", "GelatinousSlime (held, locked):"):
+            chk(lambda: ld.held_work(dict(fixture, title=heading + " script the small scenes"),
+                                     mods, directory) == hold, "%s supplies the mod heading" % heading)
+        for changes in ({"home": {"home": "pipeline:list-dispatch"}},
+                        {"title": "GelatinousSlime: script scenes with Stillsand"},
+                        {"title": "When the hold on GelatinousSlime lifts: repair the art router"},
+                        {"title": "Script scenes in OtherGelatinousSlime"}):
+            chk(lambda: ld.held_work(dict(fixture, **changes), mods, directory) is None,
+                "the title adds no hold for %r" % changes)
+        chk(lambda: ld.held_work(dict(fixture, home={"home": "pipeline:list-dispatch"},
+                                      effect="file:src/RimMandrake/GelatinousSlime/validation.py"),
+                                 mods, directory) == hold, "a mod path still supplies hold evidence")
+        facts = ld.gather({}, NOW, run_many=run_many)
+        stack.enter_context(patch.object(SC, "read_items", return_value=world.items))
+        stack.enter_context(patch.object(DH, "item_held", return_value=False))
+        stack.enter_context(patch.object(WB, "all_bundles", return_value={}))
+        hand = CL.hand_facts(iid, NOW)
+
+    rows, launches = ld.decide(cfg, {}, facts, NOW)
+    row = next(r for r in rows if r["item"] == iid)
+    chk(lambda: row["decision"] == "held" and row["why"] == hold and not launches,
+        "Workshop reports the owner hold and starts no work (%s)" % row["decision"])
+    chk(lambda: WJ.refusal(hand, iid, "codex", NOW) == hold,
+        "the hand Codex admission reads the owner hold from the same ledger item")
+    out = CL.plan(cfg, {}, facts, NOW, (True, "room"), (True, "share"), (True, "account"), lambda unit: False)
+    chk(lambda: not out["send"], "a failing verdict cannot send held work to Codex (%s)" % out["send"])
+    built = {"items": {iid: {"state": "built"}}}
+    out = CL.plan(cfg, built, facts, NOW, (True, "room"), (True, "share"), (True, "account"), lambda unit: False)
+    chk(lambda: not out["land"] and built["items"][iid]["state"] == "built",
+        "a Codex result already built waits under the same hold (%s)" % out["land"])
 
 
 def t_a_lane_run_holds_its_mod_only_on_its_files():
@@ -2860,6 +2929,7 @@ def main():
               t_a_launch_that_never_started_is_not_spent, t_a_list_run_that_died_spends_no_run,
               t_a_stop_names_the_outcome_the_reason_and_the_smallest_act,
               t_a_run_carries_a_mod_only_when_mod_work_reads_the_ticket_as_that_mods,
+              t_a_title_only_mod_hold_blocks_workshop_and_codex_dispatch,
               t_waits_are_not_launched,
               t_a_block_whose_predecessor_is_done_is_not_a_block,
               t_the_gates_launch_nothing,

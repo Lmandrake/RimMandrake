@@ -135,12 +135,22 @@ def reading(item, modset, items_dir=None):
 
 
 def hold_reading(item, modset, items_dir=None):
-    """Path evidence for holds applies even when the ticket declares a home elsewhere."""
+    """Read hold targets from the home and paths, with a mod heading as a fallback for unplaced work."""
     prose, cause = prose_of(_g(item, "id"), items_dir)
-    paths = of({"title": _g(item, "title"), "effect": _g(item, "effect")}, modset, prose)
+    title = _g(item, "title")
+    paths = of({"title": title, "effect": _g(item, "effect")}, modset, prose)
     home = _g(item, "home")
     # Read the install destination independently of the ticket's work class.
     destination = {"home": home.get("home")} if isinstance(home, dict) else home
     reading = of({"home": destination}, modset, "")
-    return {"mod": reading["mod"], "names": paths.get("names", ()),
+    names = paths.get("names", ())
+    if not names and not cause and (destination is None or destination == {"home": "unplaced"}):
+        text = str(title or "")
+        heading = re.match(r"[ \t]*([A-Za-z0-9]+)(?:[ \t]+\([^()\n]+\))?[ \t]*:", text)
+        if heading:
+            words = {word.upper() for word in re.findall(r"[A-Za-z0-9]+", text)}
+            matches = [mod for mod in modset if mod and mod.upper() in words]
+            if len(matches) == 1 and matches[0].upper() == heading[1].upper():
+                names = matches
+    return {"mod": reading["mod"], "names": names,
             "unreadable": reading["unreadable"] or cause}

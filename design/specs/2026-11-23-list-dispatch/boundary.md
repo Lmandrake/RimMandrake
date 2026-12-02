@@ -92,11 +92,16 @@ Workshop status, intake, launch, bundles and hand send share this rule.
   look". A live run on such a ticket still shows as Work. Measured 2026-11-24: the Codex lane built two HugeThings tickets
   (home mod:HugeThings), because HugeThings has no version folder and the page counted them as list work.
 - **a-run-carries-a-mod-only-when-mod-work-reads-the-ticket-as-that-mods.** The mod that a launch records
-  (`RM_CONTROL_MOD`) is `mod_work`'s reading of the ticket (`run_mod`), never the word tie of `mod_of`. A pipeline-tool
-  ticket that names a mod only in its title launches a run tied to no mod. The word tie still gates the launch (a `pipe`
-  stop or an owner hold on the mod). Measured 2026-11-27: a lane run that repaired `maturation_hands.py` carried
+  (`RM_CONTROL_MOD`) comes from `mod_work`'s ownership reading (`run_mod`). A pipeline-tool ticket that names a mod
+  only in its title launches a run with no recorded mod. Measured 2026-11-27: a lane run that repaired `maturation_hands.py` carried
   `RM_CONTROL_MOD=ExplosiveKnockback` and the status page read "helper on it" under that passed mod. Tested by
   `t_a_run_carries_a_mod_only_when_mod_work_reads_the_ticket_as_that_mods`.
+- **a-title-only-mod-hold-blocks-workshop-and-codex-dispatch.** The owner hold gate uses the declared mod home
+  and any mod paths. For a ticket with no home or an unplaced home and no mod path, a title that starts with
+  `Mod:` or `Mod (qualifier):` supplies the hold target if it names exactly one known mod. This covers a build
+  with a shared acceptance check and keeps an incidental mention out of the gate. An explicit pipeline home keeps
+  its authority over title-only evidence. The Workshop tick skips Work starts, Codex sends and landers for a held
+  ticket. Hand sends read the same hold.
 - **a-check-that-holds-is-not-closed-while-a-run-holds-the-item.** An item whose check holds and that a live run, a
   live work bundle or a run's lease holds (`list_effect.run_hold`, the `run_hold` fact) reads `live` or `in_bundle` and
   names that run: no close. When the run records or the lease facts cannot be read, it reads `blind`: no close. After

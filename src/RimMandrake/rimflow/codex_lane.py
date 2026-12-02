@@ -217,6 +217,8 @@ def eligible(it, rx, now):
         return False, "one mod's work, or its mod reading could not be made: it waits for that mod's pipeline"
     if FR.is_reader(it):
         return False, "its check reads review records; the Claude lane supplies the fresh-reader brief"
+    if it.get("held"):
+        return False, it["held"]
     if kind_of(it) != "review" and not rx.search(str(it.get("effect") or "")):
         return False, "its check runs no selftest or acceptance script"
     if it.get("verdict") != "fails":
@@ -391,6 +393,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                 host, host_why = LD.host_first(cfg, facts.get("hosts"), landers_placed, items[iid])
             if pw:          # a block or a wait that came after the send: the result waits, built, for the ticket
                 row(iid, "codex_parked", "Codex's result passes its check; no lander while the ticket is %s" % pw)
+            elif items[iid].get("held"):
+                row(iid, "codex_parked", "the lander waits: %s" % items[iid]["held"])
             elif facts.get("paused") or items[iid].get("off_unreadable") or (items[iid].get("off") and not rp):
                 why = facts.get("paused") or items[iid].get("off_unreadable") or items[iid]["off"]
                 row(iid, "codex_parked", "the lander waits for the ticket switch: %s" % why)

@@ -236,7 +236,7 @@ def t_whole_jobs_appear_in_work_in_hand():
         assert f"Codex whole job · {ITEM}" in cards and f"Gemini whole job · {ITEM}_TWO" in cards
 
 
-def t_owner_hold_requires_mod_home_or_path():
+def t_incidental_mod_mentions_do_not_hold_whole_jobs():
     import detached_helper
     import control
     import mod_work
@@ -631,7 +631,7 @@ def main():
     for test in (t_whole_send_uses_measured_room_and_ticket_order, t_whole_job_disk_floor_reads_each_hosts_pool,
                  t_an_uncertain_send_keeps_one_claim,
                  t_routed_unit_and_fleet_folder_have_the_ticket_title,
-                 t_whole_jobs_appear_in_work_in_hand, t_owner_hold_requires_mod_home_or_path,
+                 t_whole_jobs_appear_in_work_in_hand, t_incidental_mod_mentions_do_not_hold_whole_jobs,
                  t_routed_load_wait_survives_until_another_host_has_room, t_routed_load_rise_at_pickup_stays_queued,
                  t_routed_ends_wake_the_conductor_once, t_routed_showings_name_the_source_and_return_home,
                  t_work_desktop_whole_job_needs_its_own_ready_receipt, t_routed_claim_and_owned_files_return_together,
