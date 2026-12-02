@@ -146,6 +146,42 @@ def same_mod_cases(tmp):
     ]
 
 
+def dangling_alias_cases(tmp):
+    """ALIAS-DANGLING (deploy_def_guard.py): an alias whose `to` is one of OUR repo defs
+    but no deployed mod defines it blocks a deploy touching the alias or home mod, stays
+    PRE-EXISTING for unrelated deploys, and clears once the home mod ships `to`."""
+    d = os.path.join(tmp, "dangling")
+    dangling_alias = (ALIAS.replace("RSW_Ikee", "RSW_Ghost").replace("RM_Ikee", "RM_Home")
+                      .replace("<defName>A</defName>", "<defName>DanglingA</defName>"))
+    a_p = os.path.join(d, "ModAlias", "Defs", "Aliases.xml")
+    h_old_p = os.path.join(d, "ModHome", "Defs", "Old.xml")
+    h_new_p = os.path.join(d, "ModHome", "Defs", "Home.xml")
+    o_p = os.path.join(d, "ModOther", "Defs", "Other.xml")
+    write(a_p, defs(dangling_alias))
+    write(h_old_p, defs(thing("RM_Existing")))
+    write(h_new_p, defs(thing("RM_Home")))
+    write(o_p, defs(thing("RM_Other")))
+    post = {"ModAlias": {"Defs/Aliases.xml": a_p}, "ModHome": {"Defs/Old.xml": h_old_p},
+            "ModOther": {"Defs/Other.xml": o_p}}
+    repo = {"ModAlias": {"Defs/Aliases.xml": a_p}, "ModHome": {"Defs/Home.xml": h_new_p},
+            "ModOther": {"Defs/Other.xml": o_p}}
+    cmd = lambda mods, prune: "--mod %s --apply%s" % (" --mod ".join(mods), " --prune" * prune)  # noqa: E731
+    blk_a, _ = G.check(post, {}, {"ModAlias"}, repo, cmd)
+    blk_o, old_o = G.check(post, {}, {"ModOther"}, repo, cmd)
+    post_ok = dict(post, ModHome={"Defs/Home.xml": h_new_p})
+    blk_ok, old_ok = G.check(post_ok, {}, {"ModAlias"}, repo, cmd)
+    ba = "\n".join(blk_a)
+    oo = "\n".join(old_o)
+    return [
+        ("ALIAS-DANGLING: missing repo-owned `to` blocks target deploy and names home mod",
+         "ALIAS-DANGLING ThingDef RSW_Ghost -> RM_Home" in ba and "--mod ModAlias --mod ModHome --apply" in ba),
+        ("ALIAS-DANGLING: does not block an unrelated deploy (reported PRE-EXISTING)",
+         not blk_o and "ALIAS-DANGLING ThingDef RSW_Ghost -> RM_Home" in oo),
+        ("ALIAS-DANGLING: clears once home mod defines `to` (control)",
+         not blk_ok and "ALIAS-DANGLING" not in "\n".join(old_ok)),
+    ]
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="defguard-")
     try:
@@ -207,7 +243,7 @@ def main():
             ("after: guard clean for the moved mods", "! " not in out_after.split("def guard")[1]
              .split("\n\n")[0] if "def guard" in out_after else False),
             ("--with without --compose is an argparse error", str(rc_w).startswith("exit")),
-        ] + same_mod_cases(tmp)
+        ] + same_mod_cases(tmp) + dangling_alias_cases(tmp)
         bad = 0
         for label, ok in cases:
             bad += not ok
