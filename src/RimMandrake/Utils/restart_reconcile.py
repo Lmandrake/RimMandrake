@@ -272,11 +272,12 @@ def join(rows, journal, now, lim, armed_at, told=(), progress=None):
             or now - kills.get(m["seat"], 0) <= fire      # killed: the relaunch has the ordinary time to verify
         # a goodbye only in the transcript was never taken by the Dispatcher: a hold of the seat is another request's
         taken = any(src != "transcript" for src in m["sources"])
-        patient = (m["held"] or holding) and (taken or not m["goodbye"]) and not cancelled
-        limit = held if patient else fire
+        eligible_for_hold = (m["held"] or holding) and (taken or not m["goodbye"])
+        cancelled_held_goodbye = cancelled and m["goodbye"] and eligible_for_hold
+        limit = held if eligible_for_hold and not cancelled else fire
         key = row_key(m["seat"], ts)
-        if now - ts >= limit or key in told:
-            if key not in told and progress and writing(m["seat"], ts):
+        if cancelled_held_goodbye or now - ts >= limit or key in told:
+            if not cancelled_held_goodbye and key not in told and progress and writing(m["seat"], ts):
                 continue                 # progress, not an outage: the fresh window is alive and writing
             m["age_s"] = int(now - ts)
             m["cancelled"] = bool(cancelled)

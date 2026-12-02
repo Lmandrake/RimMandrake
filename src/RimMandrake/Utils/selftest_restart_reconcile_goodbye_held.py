@@ -92,6 +92,14 @@ check(RR.join([], [rq, hold(T0 + 400)], T0 + LIM["restart_reconcile_held_s"], LI
 cx = {"at": OW.iso(T0 + 300), "do": "restart_cancel", "seat": "BENCH"}
 check(RR.join([], [rq, hold(T0 + 400), cx], T0 + FIRE + 30, LIM, T0 - 1),
       "planted: a goodbye cancelled by its window alarms at the fire time (2026-11-01)")
+early_cancel = dict(cx, at=OW.iso(T0 + 60))
+check(RR.join([], [rq, early_cancel], T0 + 120, LIM, T0 - 1),
+      "planted: a cancelled deferred goodbye alarms on the next pass even before the ordinary fire time")
+taken_file = [{"seat": "BENCH", "ts": T0, "source": "done", "reason": "goodbye", "held": True}]
+check(not RR.join(taken_file, [], T0 + FIRE, LIM, T0 - 1),
+      "control: a deferred goodbye taken into a request file waits without a journal row")
+check(RR.join(taken_file, [], T0 + LIM["restart_reconcile_held_s"], LIM, T0 - 1),
+      "planted: a deferred goodbye taken into a request file still alarms at the held bound")
 plain = dict(rq, why="requested by BENCH: goodbye")
 check(RR.join([], [plain], T0 + FIRE + 30, LIM, T0 - 1), "planted: a goodbye taken with no hold and no kill alarms at the fire time")
 tx = [{"seat": "BENCH", "ts": T0, "source": "transcript", "reason": "goodbye", "held": False}]
