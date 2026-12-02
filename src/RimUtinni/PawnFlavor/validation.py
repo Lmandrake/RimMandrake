@@ -442,6 +442,14 @@ def faction_wiring_static(t):
         stray = [f for f in found if not any(k in f for k in known)]
         if stray:
             raise ExpectationFailed("finding(s) no bar claims: %s" % "; ".join(stray))
+    # The four bars below inspect independent slices of `found` / the dump: an UNMEASURED (e.g. missing offline dump
+    # or declared-deferred stub) on one must not leave `t.upstream_failed` latched and swallow a real FAIL on the next.
+    def _clear_unmeasured(was_failed):
+        if not was_failed and t.components and t.components[-1].verdict == "UNMEASURED":
+            t.upstream_failed = False
+            t.upstream_reason = "upstream failed -- this chain's state is meaningless"
+
+    was_failed = t.upstream_failed
     with t.component("all_nine_modded_and_the_vanilla_targets_exist", beyond_toggle=True):
         bad = pick(["wiring targets FactionDef"])
         if bad:
@@ -449,6 +457,8 @@ def faction_wiring_static(t):
         if van_f is None:
             t.upstream_reason = "UNMEASURED: no readable offline def dump, so the vanilla targets (Empire, Pirate, OutlanderCivil, TribeCivil) were not looked up"
             t.upstream_failed = True
+    _clear_unmeasured(was_failed)
+    was_failed = t.upstream_failed
     with t.component("every_trait_does_something_and_forced_traits_resolve", beyond_toggle=True):
         bad = pick(["trait ", "names trait"])
         if bad:
@@ -456,6 +466,8 @@ def faction_wiring_static(t):
         if van_t is None:
             t.upstream_reason = "UNMEASURED: no readable offline def dump, so backstory forcedTraits naming vanilla traits were not looked up"
             t.upstream_failed = True
+    _clear_unmeasured(was_failed)
+    was_failed = t.upstream_failed
     with t.component("label_only_traits_are_the_declared_deferred_ones", beyond_toggle=True):
         bad = pick(["label-only", "DEFERRED_LABEL_ONLY"])
         if bad:
@@ -464,6 +476,7 @@ def faction_wiring_static(t):
             t.upstream_reason = ("UNMEASURED: %d traits (%s) are label-only until their C# hooks land (their XML comments say so): "
                                  "they do nothing yet, by declaration" % (len(DEFERRED_LABEL_ONLY), ", ".join(DEFERRED_LABEL_ONLY)))
             t.upstream_failed = True
+    _clear_unmeasured(was_failed)
     with t.component("live_draw_per_faction_and_trait_effect_state_read", beyond_toggle=True):
         if t._guard():
             t.upstream_reason = ("UNMEASURED: a spawned pawn of each RUT_Jawa_* faction drawing a flavour backstory (needs mandrake.rut.patches loaded), "
