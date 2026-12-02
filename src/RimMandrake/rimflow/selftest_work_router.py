@@ -42,6 +42,26 @@ def snapshot(stale=False, offers=()):
 check = unittest.TestCase()
 
 
+@contextlib.contextmanager
+def fixture_collection():
+    """collect() over fixture sources. Yields the source mocks, keyed by (owner, name)."""
+    with contextlib.ExitStack() as stack:
+        yield {(obj, name): stack.enter_context(patch.object(obj, name, return_value=value)) for obj, name, value in (
+            (R.AP, "clock", NOW), (R.AP, "plan_in_force", (R.AP.first_plan(), None)),
+            (R, "claude_readings", {}), (R, "codex_reading", (meter(56), False)),
+            (R.AP, "gather", {"live": "steven", "rows": {}, "entry": {}}),
+            (R.AP, "can_use", (R.AP.OK, "fixture gate")),
+            (R, "object_file", {"account": "steven", "at": NOW}),
+            (R, "gemini_account", None), (R.LD, "load_now", SimpleNamespace(ok=True, value=1)),
+            (R.LD, "saved_status", {"at": NOW, "items": {}}),
+            (R.CL, "saved_status", {"items": {"T": {"job": "/fixture/job"}}}),
+            (R.LD, "load_cfg", {}), (R.LD, "sdir", "/fixture"),
+            (R.model, "read", []), (R.model, "replay", SimpleNamespace(items={})),
+            (R, "offer_rows", []), (R, "detached_records", []), (R, "gemini_runs", []),
+            (Path, "iterdir", []),
+        )}
+
+
 # Red first with an empty account projection, which discarded the reading's stale flag and age.
 def t_stale_readings_are_labeled():
     row = R.account_row("Codex", meter(56, state="ESTIMATE"), stale=True)
@@ -83,22 +103,7 @@ def t_unread_inputs_do_not_look_empty_on_the_page():
         "Outside reviewer log": (R, "gemini_runs"),
         "Claude lane": (R.LD, "saved_status"),
     }
-    with contextlib.ExitStack() as stack:
-        for obj, name, value in (
-            (R.AP, "clock", NOW), (R.AP, "plan_in_force", (R.AP.first_plan(), None)),
-            (R, "claude_readings", {}), (R, "codex_reading", (meter(56), False)),
-            (R.AP, "gather", {"live": "steven", "rows": {}, "entry": {}}),
-            (R.AP, "can_use", (R.AP.OK, "fixture gate")),
-            (R, "object_file", {"account": "steven", "at": NOW}),
-            (R, "gemini_account", None), (R.LD, "load_now", SimpleNamespace(ok=True, value=1)),
-            (R.LD, "saved_status", {"at": NOW, "items": {}}),
-            (R.CL, "saved_status", {"items": {"T": {"job": "/fixture/job"}}}),
-            (R.LD, "load_cfg", {}), (R.LD, "sdir", "/fixture"),
-            (R.model, "read", []), (R.model, "replay", SimpleNamespace(items={})),
-            (R, "offer_rows", []), (R, "detached_records", []), (R, "gemini_runs", []),
-            (Path, "iterdir", []),
-        ):
-            stack.enter_context(patch.object(obj, name, return_value=value))
+    with fixture_collection():
         page = R.render(R.collect())
         check.assertIn("0 recorded live or ended today", page)
         check.assertIn("0 shadow rows, 0 recorded waits", page)
@@ -226,6 +231,20 @@ def t_shadow_routes_use_ready_work_and_reported_room():
     page = R.render(s)
     check.assertIn("GAME · WAIT", page.split("<details>", 1)[1])
 
+    # The published status can be older than the ledger: the offer filter drops a ticket parked since that tick.
+    items = {}
+    for iid in ("READY", "PARKED"):
+        item = R.model.Item(iid, 0)
+        item.title = "Ready work"
+        item.home = {"home": "pipeline:test"}
+        items[iid] = item
+    items["PARKED"].wait_until = R.AP.iso(NOW + 86400)
+    lane = {"items": {iid: {"decision": "launch"} for iid in items}}
+    with patch.object(R.MW, "mods", return_value=set()), \
+            patch.object(R.order_signals, "prose_text", return_value=""):
+        ready = R.offer_rows(items, lane, {}, {}, NOW, {})
+    check.assertEqual([o["item"] for o in ready], ["READY"])
+
 
 def t_shadow_names_the_gemini_whole_job_destination():
     offer = {"item": "BUILD", "provider_order": "gemini", "read_only": False, "needs": "offline"}
@@ -320,6 +339,10 @@ def t_commands_only_read_and_render():
             else:
                 check.assertEqual(json.loads(out.getvalue())["schema"], 1)
         check.assertEqual(reader.call_count, 3)
+    # The account plan's slow gather writes its frame, so collection asks for the read-only one.
+    with fixture_collection() as reads:
+        R.collect()
+    reads[R.AP, "gather"].assert_called_once_with(NOW, False)
     with patch.object(R.DH.os, "makedirs", side_effect=AssertionError("a status reader made a directory")), \
             patch.object(R.DH.os, "listdir", side_effect=FileNotFoundError("missing fixture")):
         errors = {}
