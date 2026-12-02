@@ -1,0 +1,16 @@
+[
+ {
+  "id": "arteval_RM_SweetlineTree__layers_G__G_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_SweetlineTree__layers_G",
+  "prompt": "A single ancient giant tree for a RimWorld plant sprite, centuries old, shown in the painterly realistic vanilla RimWorld style on a transparent background. The foliage is a dense crown of dark green leaf masses with bright yellow tips. The masses are packed tightly and swept in one direction as if combed by steady wind, and they overlap into solid clustered sprays with deep green shadow between them. The yellow tips catch the light along the swept edges. The trunk is thick and gnarled, in a dark, deep brown. It has deep vertical furrows, coarse ridges and strong light and shadow in the grooves. Here and there the bark is worn smooth and paler in rubbed patches, where generations of coated beasts have scratched against it. Tufts of animal fur are piled around the root flare at the foot, and amber resin has matted the fur and bark into a thick felt along the lower trunk. The trunk rises and divides into tapering forks at its top, with an open end. Each fork lies under one of the foliage masses, so the crown's silhouette and the trunk's forks share one outline. Soft painted edges; value and colour contrast carry the silhouette: dark green and dark brown body against bright yellow tips and pale fur. The sprite has no hard flat horizontal cut at the top or bottom of the trunk. The drawing is a single tree, centred, with a transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [],
+  "style_notes": "art_eval regen round 1; fixes: SIBLING_MISMATCH, SIBLING_MISMATCH; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sweetline_bg_trim_20261202",
+  "module": "tree"
+ }
+]

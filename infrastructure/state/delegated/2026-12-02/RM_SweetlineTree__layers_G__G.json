@@ -1,0 +1,73 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 47.5,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.5329113999999999
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 24.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_SweetlineTree__layers_G",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_EARTHLY', 'SIBLING_MISMATCH', 'ANCHOR']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "8152460bf403"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "plant@v3",
+   "sha": "d69b4b6246b6"
+  },
+  "severity": {
+   "tag": "severity@v6",
+   "sha": "3e2bbfef0b9d"
+  }
+ },
+ "image_sha256": {
+  "single.png": "fd67da86114f437c69ad167223c70779ab50ed2b8e20ce20539e3dfed4f87733",
+  "scale.png": "daa8f6d740b595070c93332bb43b6588f9cac0f653258164d068e4b53689e4c9",
+  "variants_1.png": "1618d32e1cc681c0a9f80723c892a6a36a9b52a11c6ec4a90b8fdfe44e453574",
+  "variants_2.png": "d5f30458f3c6ee6ddf3ae71df9098e43820ec98850c175d85442292103f92398",
+  "variants_3.png": "ce68b3ce17056d7f6412d1004ae826d396c80cb3ee97f5d7af55bbb4dfbe0ea3",
+  "siblings.png": "daa491d1b3573698f27a72e2190a5276740e4b03c7a7e7ccefd8f6d16ef4a785"
+ },
+ "source_sha256": {
+  "single": "fd67da86114f437c69ad167223c70779ab50ed2b8e20ce20539e3dfed4f87733",
+  "scale": "daa8f6d740b595070c93332bb43b6588f9cac0f653258164d068e4b53689e4c9",
+  "variants_1": "7883c9350425e4b490f9947ff0f93b40707e05eedb2120d64b70c2135be73091",
+  "variants_2": "d5f30458f3c6ee6ddf3ae71df9098e43820ec98850c175d85442292103f92398",
+  "variants_3": "ce68b3ce17056d7f6412d1004ae826d396c80cb3ee97f5d7af55bbb4dfbe0ea3",
+  "siblings_Owner keep (whole-tree A)": "1e3c294c02b736ea3ee94b0f3420f36bc633e01a85983a15053de3aec6a31558"
+ }
+}

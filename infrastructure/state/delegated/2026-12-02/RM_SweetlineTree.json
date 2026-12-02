@@ -19,7 +19,7 @@
       "view": "transparent overlay fades in below 18 screen pixels per cell"
     }
   },
-  "owner_keep": "The original whole-tree graphic A carries two owner keep records. The trunk and canopy slots carry no owner keeps.",
+  "owner_keep": "The original whole-tree graphic A carries two owner keep records. The trunk and canopy slots carry no owner keeps. The B and G repair judging of 2026-12-02 named only whole-tree A as the owner keep; the earlier rounds' 'siblings_Owner keep' panels were each letter's own whole-tree picture (8e2d15e1 = B, ad447c53 = G), not a keep.",
   "prior_render_search": "Archived B\u2013F whole-tree candidates recovered from the art store. They were 256 px whole-tree paintings with different trunk and root contours. There were no separately painted trunk or canopy pool renders to reuse.",
   "crop_check": {
     "baseline": [
@@ -52,7 +52,7 @@
     ],
     "version_tests": "Offline PNG evidence. Held LeaningScrub received art installs only."
   },
-  "remaining": "B and G kept their original texture pairs pending a registration fix. Their repainted canopies passed, the trunks produced a second branch in the overlay, and the fallback root cuts remained visible.",
+  "remaining": "None. B and G were completed in a later run: their second-round painted pairs were repaired (the close trunk's right fork trimmed to the canopy silhouette; G's right prong re-tapered) and judged ACCEPT with whole-tree A, the owner keep, as sibling. Verdicts: RM_SweetlineTree__layers_B__B.json and RM_SweetlineTree__layers_G__G.json in this folder.",
   "artstore": "The B and G second-round painted trunk and canopy bytes are preserved in the art store by the repair source_sha256 keys for future use.",
   "verdicts": [
     {
@@ -765,10 +765,10 @@
           }
         }
       },
-      "installed": "none",
+      "installed": "trunk ec727ef6b872, canopy eb22b80d31b3 (verdict RM_SweetlineTree__layers_B__B.json)",
       "live_textures": {
-        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkB.png": "d8b02a8d6dc5ea88682b48469dcaebf3997b1358c7024d87bdcdf2873aa38c41",
-        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyB.png": "40d29fec251608c77f27cc5101a9f1af3db1a56fbc48c27a006f67064a7291ea"
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkB.png": "ec727ef6b872477d42218ad68a5e9048f86a3dc72102f96001c45122006e93cb",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyB.png": "eb22b80d31b37065cce0bde81ec72a82d6ff8cbb97db3c6baddfbc2fdbf1f196"
       }
     },
     "C": {
@@ -1888,10 +1888,10 @@
           }
         }
       },
-      "installed": "none",
+      "installed": "trunk 7883c9350425, canopy fd67da86114f (verdict RM_SweetlineTree__layers_G__G.json)",
       "live_textures": {
-        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkG.png": "37ee299cf08743d6c467095a8eea404b5ec69fffb06b53591e2774a20ea6f1f8",
-        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyG.png": "2980230c1b4d2c7dbd0173e525c7c4c438dcbd57fbd5dd275ca0b7d1954e3128"
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineTrunk/RM_SweetlineTrunkG.png": "7883c9350425e4b490f9947ff0f93b40707e05eedb2120d64b70c2135be73091",
+        "src/RimMandrake/LeaningScrub/Textures/Things/Plant/RM_SweetlineCanopy/RM_SweetlineCanopyG.png": "fd67da86114f437c69ad167223c70779ab50ed2b8e20ce20539e3dfed4f87733"
       }
     },
     "H": {

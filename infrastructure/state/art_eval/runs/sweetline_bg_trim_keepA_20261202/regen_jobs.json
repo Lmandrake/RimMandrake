@@ -1,0 +1,16 @@
+[
+ {
+  "id": "arteval_RM_SweetlineTree__layers_G__G_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_SweetlineTree__layers_G",
+  "prompt": "A single ancient giant alien tree, centuries old, seen from the front at a slight angle, on a transparent background. Painterly vanilla RimWorld plant sprite, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette. The whole tree leans gently to one side. The trunk is thick and rises from strong root flares. It is made of twisting, braided, fibrous bark strands in warm brown and grey, with rough texture. In several places the bark is rubbed smooth into pale cream worn patches, where generations of beasts have scratched. Between the root flares at the base, matted tufts of shed animal coat in tan, grey and russet, bound with amber resin, gather into a visible pile of sweetline felt, with a few more tufts caught in the bark above it. The top of the trunk divides into tapering forks. Each fork ends in a rounded strand tip, with the bark strands wrapping round the tip edge. The cream worn patch near the top sits fully inside the bark and closes within the strands. The right fork curls and closes just like the left fork. Above the forks sits one broad, dense, irregular canopy mass, sweeping out to one side with the lean. It is made of long, narrow, overlapping leaf-ribbons that flow in combed parallel lines, like brushed fleece, and are layered into heavy rounded lobes. The leaf forms are unlike any Earth conifer or pine. The canopy is dark, with deep green in the shadowed mass shading to warm gold on the sunlit upper edges. Its finish is heavy and painterly, and only small gaps of sky show between the lobes. The canopy covers the tips of the forks, so the trunk adds no limb that the canopy does not show.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_EARTHLY, SIBLING_MISMATCH, DESC_MISS, X_CROP; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sweetline_bg_trim_keepA_20261202",
+  "module": "tree"
+ }
+]
