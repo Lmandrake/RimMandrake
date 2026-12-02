@@ -901,6 +901,10 @@ class RimBridgeTransportError(RimBridgeError, ConnectionError):
     """A request could not complete on this connection."""
 
 
+class _RequestNotSent(RimBridgeTransportError):
+    """The request deadline expired before any bytes were sent."""
+
+
 class RetiredToolError(RimBridgeError):
     """The tool exists on the bridge and the owner has retired it. See RETIRED_TOOLS."""
 
@@ -1210,9 +1214,15 @@ class RimBridge:
         body = json.dumps(envelope, separators=(",", ":")).encode("utf-8")
         head = ("Content-Length: %d\r\nContent-Type: application/json\r\n\r\n"
                 % len(body)).encode("ascii")
+        deadline = getattr(self, "_deadline", None)
+        left = deadline.remaining() if deadline is not None else self.timeout
+        if deadline is not None and left <= 0:
+            # Nothing of this request is on the wire: its deadline ran out before the send. A negative socket timeout
+            # is a raw ValueError that escaped every RimBridgeError handler (MEASURED live on ArchSmall 2026-12-02,
+            # slender proof step 7; in a pipelined call_many it left a sent request's reply unread and unabandoned).
+            self._timed_out(deadline, before_send=True)
         try:
-            deadline = getattr(self, "_deadline", None)
-            self.sock.settimeout(deadline.remaining() if deadline is not None else self.timeout)
+            self.sock.settimeout(left)
             self.sock.sendall(head + body)
         except OSError as ex:
             self.close()
@@ -1282,14 +1292,15 @@ class RimBridge:
             raise RimBridgeTransportError("bridge closed the connection")
         self.buf += chunk
 
-    def _timed_out(self, dl, cause=None):
+    def _timed_out(self, dl, cause=None, *, before_send=False):
         """The absolute call deadline passed. The message starts 'timed out' (call() and _request key on it) and
         states whether the game process is alive; nothing is killed."""
         n_ev = len(self.events) - getattr(self, "_events_at_send", len(self.events))
         msg = ("timed out: %s (%d event(s) arrived meanwhile; RimWorld may be in a long event or the call may be "
                "frame-bound)" % (load_policy.deadline_exceeded("bridge request", dl.elapsed(), dl.limit_s,
                                                                  alive=self._alive_probe()), n_ev))
-        raise RimBridgeTransportError(msg) from cause
+        error = _RequestNotSent if before_send else RimBridgeTransportError
+        raise error(msg) from cause
 
     def _alive_probe(self):
         """Game liveness for a deadline message. RIMBRIDGE_ALIVE_PROBE=off reads UNKNOWN without asking (tests)."""
@@ -1331,7 +1342,7 @@ class RimBridge:
             })
             msg = self._recv_response(rid)
         except RimBridgeError as ex:
-            if str(ex).startswith("timed out"):
+            if str(ex).startswith("timed out") and not isinstance(ex, _RequestNotSent):
                 if not hasattr(self, "abandoned"):
                     self.abandoned = set()
                 self.abandoned.add(rid)
@@ -1575,7 +1586,10 @@ class RimBridge:
             out = self._request("tools/call", {"name": tool, "arguments": params or {}})
         except RimBridgeError as ex:
             answered = " failed: " in str(ex)          # the server replied with an error: outcome known
-            status = "error" if answered else ("INDETERMINATE" if mutating else "lost")
+            if isinstance(ex, _RequestNotSent):
+                status = "not-sent"
+            else:
+                status = "error" if answered else ("INDETERMINATE" if mutating else "lost")
             timed_out = "timed out" in str(ex).lower()
             # outcome/transport/timeout folded in from the retired rimdrive.obs_events (design 08 P5)
             outcome = "error" if answered else ("timeout" if timed_out else "lost")

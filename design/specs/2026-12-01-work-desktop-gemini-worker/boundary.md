@@ -61,4 +61,4 @@ Recorded as the worker takes the Conductor's three proof tickets from mark to la
 |---|---:|---:|---|---|
 | `RIMMANDRAKE_SORT_OPEN_TICKETS_AGAINST_CODE_OF_NOW_BEFORE_RESET` (ticket 1) | 20.0 (1202.6 s work) | 1 (docs/TSV, no code fresh read needed) | `UNMEASURED` (`agy` CLI reports no token meter) | `89b0ec8115c9` |
 | `RIMMANDRAKE_DROP_PROVABLY_DEAD_TICKETS_BY_PROGRAM_NOT_BY_REREAD_RUN` (ticket 2) | 24.9 (17.8 min work + 7.0 min blind fresh read) | 2 (1 work + 1 blind fresh read; fresh read caught & fixed 7 faults test-first) | `UNMEASURED` (`agy` CLI reports no token meter) | `27f954f7030b` |
-| `RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX` (ticket 3) | *(in progress)* | — | — | — |
+| `RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX` (ticket 3) | 37.5 (20.4 min work + 17.1 min blind fresh read) | 2 (1 work + 1 blind fresh read; branch `outside-review/RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX` `fd9f2f818874` reviewed and integrated on Archmagi after macOS publish refusal) | `UNMEASURED` (`agy` CLI reports no token meter) | `96f40234b868` |

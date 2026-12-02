@@ -934,7 +934,7 @@ def t_publish_failure_keeps_finished_fix_and_retries_without_another_session():
         % (result, (repo / binary).exists())
     )
     patch = Path(waiting["patch_path"])
-    assert patch.is_relative_to(state) and patch.is_file(), waiting
+    assert patch.resolve().is_relative_to(state.resolve()) and patch.is_file(), waiting
     assert Path(waiting["log_path"]).read_text() == output, waiting
     assert "FAIL actual publish check" in waiting["reason"], waiting
     branch = "gemini-worker/" + ticket
