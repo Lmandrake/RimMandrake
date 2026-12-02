@@ -395,11 +395,13 @@ def block_diagnostics(world, it):
     elif follow(world, it.blocked_on)[0] is None:
         out.append("block target %s cannot deliver: %s. It never releases; block it --on a filed successor, or "
                    "unblock it." % (it.blocked_on, follow(world, it.blocked_on)[1]))
-    elif wait_edge(world, it):
-        cyc = wait_cycle(world, it.id, it.blocked_on)
-        if cyc:
-            out.append("wait CYCLE: %s. None of these can finish first; unblock one."
-                       % " -> ".join(cyc))
+    else:
+        edge = wait_edge(world, it)
+        if edge:
+            cyc = wait_cycle(world, it.id, edge)
+            if cyc:
+                out.append("wait CYCLE: %s. None of these can finish first; unblock one."
+                           % " -> ".join(cyc))
     return out
 
 
