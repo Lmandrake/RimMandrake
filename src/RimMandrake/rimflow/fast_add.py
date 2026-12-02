@@ -548,6 +548,9 @@ def _ran_green(root, k, t):
                            % (k, JC.RUN_TIMEOUT_S))
     except OSError as e:
         raise CouldNotLook("the offline row %s could not start: %s" % (k, e))
+    if r.returncode in (126, 127):
+        diagnostic = r.stderr.strip() or "shell exit %s" % r.returncode
+        raise CouldNotLook("the offline row %s could not start: %s" % (k, diagnostic))
     return r.returncode == 0
 
 

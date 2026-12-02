@@ -385,6 +385,23 @@ def t_status_of_an_unknown_fast_add_could_not_look():
           "an offline row that passes its hang guard under --run could not look, never red (rc %s: %s)" % (rc, lines))
 
 
+def t_status_run_could_not_start_offline_runner():
+    iid = "RIMMANDRAKE_BREAK_CRATE_UNDER_HEAVY_SITTER_WITH_CREAK"
+    root = fake_root("missing_runner")
+    opened(root)
+    five_parts(root, iid)
+    path = os.path.join(FA.vdir(root, "Crate"), "test_table.json")
+    with open(path, encoding="utf-8") as f:
+        table = json.load(f)
+    runner = "selftest-fast-add-missing-offline-runner"
+    table["tests"]["T_CRATE"]["command"] = runner
+    wjson(path, table)
+    rc, lines, _ = FA.status(root, iid, run=True, tickets=tickets_with("abcdef1234"),
+                             look_fn=lambda *args: False)
+    check(rc == 2 and "T_CRATE" in lines[0] and runner in lines[0],
+          "a missing offline runner could not look and names the row and runner (rc %s: %s)" % (rc, lines))
+
+
 def t_adopt_takes_a_live_ticket_without_a_launch():
     root = fake_root("adopt")
     r = Runner()
@@ -489,6 +506,7 @@ def main():
     t_status_is_not_done_while_a_part_is_missing()
     t_status_is_done_when_all_five_parts_hold()
     t_status_of_an_unknown_fast_add_could_not_look()
+    t_status_run_could_not_start_offline_runner()
     t_adopt_takes_a_live_ticket_without_a_launch()
     t_stop_records_why_and_sends_the_idea_on()
     t_the_page_shows_each_open_fast_add_in_one_line()
