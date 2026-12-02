@@ -11,7 +11,9 @@ labels file where a file name carries no mark. A mark that the question's option
 Plain words come from the labels file (one JSON per batch, keyed by sheet):
   {"<sheet>": {"title": "...", "rows": {"<row key>": {"heading": "...", "now": "<what ships now, in words, when
    no now picture exists>", "marks": {"A": "<plain label>"}, "pictures": {"<file name>": {"mark": "A",
-   "label": "..."}}, "per_line": 3}}}}
+  "label": "..."}}, "per_line": 3, "show_now": true, "notes": "Scale check..."}}}}
+
+A keep-only row displays its current pictures when show_now is true. Notes are optional measured context.
 
 Usage: pick_image.py --dir <art dir> --labels <labels.json> --out <dir> [--root <repo>] [sheet ...]
 """
@@ -107,7 +109,9 @@ def _tiles_for_row(key, refs, rowlab, offered, root):
         tiles.append({"mark": mark, "label": label, "picture": str(path),
                       "icon_px": _icon_px(ref.get("size", {}).get("source"))})
     new = [t for t in tiles if t["mark"] != "now"]
-    if not new:
+    if not new and not rowlab.get("show_now"):
+        return []
+    if not tiles:
         return []
     if not any(t["mark"] == "now" for t in tiles):
         tiles.insert(0, {"mark": "now", "label": "now: " + rowlab.get("now", "nothing is drawn"),
@@ -123,11 +127,22 @@ def _render_row(row, heading):
     head_lines = _wrap(heading if row["tiles"] else f"{heading}: {row['text']}", F_HEAD, inner)
     head_h = len(head_lines) * _line_h(F_HEAD)
     y += head_h + 14
+    notes = _wrap(row["notes"], F_SMALL, inner)
+    if notes:
+        notes_top = y
+        y += len(notes) * _line_h(F_SMALL) + 14
+        row["notes_box"] = [MARGIN, notes_top, WIDTH - MARGIN, y]
+
+    def draw_heading(draw, colour):
+        for i, line in enumerate(head_lines):
+            draw.text((MARGIN, i * _line_h(F_HEAD)), line, font=F_HEAD, fill=colour)
+        if notes:
+            for i, line in enumerate(notes):
+                draw.text((MARGIN, notes_top + i * _line_h(F_SMALL)), line, font=F_SMALL, fill=MUTED)
+
     if not row["tiles"]:
         img = Image.new("RGB", (WIDTH, y + 10), GROUND)
-        d = ImageDraw.Draw(img)
-        for i, ln in enumerate(head_lines):
-            d.text((MARGIN, i * _line_h(F_HEAD)), ln, font=F_HEAD, fill=MUTED)
+        draw_heading(ImageDraw.Draw(img), MUTED)
         return img
     tiles = row["tiles"]
     per_line = max(1, min(row.get("per_line") or 4, len(tiles)))
@@ -154,8 +169,7 @@ def _render_row(row, heading):
         y += lab_h + 8 + line_pic_h + small_h + GAP
     img = Image.new("RGB", (WIDTH, y), GROUND)
     d = ImageDraw.Draw(img)
-    for i, ln in enumerate(head_lines):
-        d.text((MARGIN, i * _line_h(F_HEAD)), ln, font=F_HEAD, fill=CREAM)
+    draw_heading(d, CREAM)
     for (ly, line, lab_h, small_h, line_pic_h, lab_w) in layout:
         for j, (idx, t) in enumerate(line):
             x = MARGIN + j * (tile_w + GAP)
@@ -201,7 +215,8 @@ def build(question_path, references_path, out_dir, sheet, labels=None, root=None
         rowlab = labels.get("rows", {}).get(key, {})
         tiles = _tiles_for_row(key, refs.get(key, []), rowlab, offered, root)
         rows.append({"key": key, "heading": rowlab.get("heading") or key, "tiles": tiles,
-                     "text": "" if tiles else NO_OPTION_TEXT, "per_line": rowlab.get("per_line")})
+                     "text": "" if tiles else NO_OPTION_TEXT, "per_line": rowlab.get("per_line"),
+                     "notes": rowlab.get("notes", "")})
     blocks = [(r, _render_row(r, r["heading"])) for r in rows]
     title = labels.get("title") or question.get("label", sheet)
 
@@ -238,8 +253,8 @@ def build(question_path, references_path, out_dir, sheet, labels=None, root=None
         y = title_h
         for r, b in part:
             img.paste(b, (0, y))
-            for t in r["tiles"]:
-                for k in ("box", "small_box"):
+            for t in [r, *r["tiles"]]:
+                for k in ("box", "small_box", "notes_box"):
                     if t.get(k):
                         t[k] = [t[k][0], t[k][1] + y, t[k][2], t[k][3] + y]
             y += b.height + 30

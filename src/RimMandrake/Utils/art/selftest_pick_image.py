@@ -87,6 +87,18 @@ def main():
         check([t_["mark"] for t_ in r1["tiles"]] == ["now", "A", "B"], "row one: now, A, B")
         check(r1["tiles"][1]["label"].startswith("A: thin"), "an option tile carries its mark and plain label")
         check(r2["tiles"] == [] and "no new option" in r2["text"], "a row with no new option is one line of text")
+        current_row = dict(labels["rows"]["Row_Two"], show_now=True, notes="Scale check: current art flagged")
+        current_labels = dict(labels, order=["Row_Two"], rows={"Row_Two": current_row})
+        current = pick_image.build(qp, rp, root / "current", "s", labels=current_labels, root=root)
+        current_result = current[0]["rows"][0]
+        current_pic = Image.open(current[0]["path"])
+        check(len(current_result["tiles"]) == 1
+              and current_result["tiles"][0]["mark"] == "now"
+              and _not_ground(current_pic, current_result["tiles"][0]["box"], pick_image.GROUND),
+              "a keep-only decision can show the current picture")
+        notes_box = current_result.get("notes_box")
+        check(notes_box is not None and _not_ground(current_pic, notes_box, pick_image.GROUND),
+              "the pick picture shows the supplied scale notes")
         check([t_["mark"] for t_ in r3["tiles"]] == ["now", "A"], "row with no now picture: now in words, then A")
         check(r3["tiles"][0]["picture"] is None and "door" in r3["tiles"][0]["label"], "now in words names it")
         check(r3["tiles"][1].get("small_box") is not None, "a menu icon is also shown at build-menu size")
