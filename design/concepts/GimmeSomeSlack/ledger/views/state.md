@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":448121,"DISPATCH":25410,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=5d9bab5ffbcd2eb8d4e1688be090e5ef7afd3207495c5153421701fc993af287 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":448121,"DISPATCH":25753,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=5847cc2626ed1fd3e676bdacc43a45ca98f0f32ff5374ca9533b54f34556ba18 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.3.0 · stage offline_build · 703 events in 8 shards · reducer 1
+version 0.3.0 · stage passed · 704 events in 8 shards · reducer 1
 holder lease run-1796128315, token 10, last active 2026-12-01T14:52:56Z
 holder session 69e2d3c1-dc7a-4288-9ef0-14a206149f0b, context 471340 of ceiling 400000 — ROTATE DUE
 
@@ -353,6 +353,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 39 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars)
-- the full history: 703 events (views/history.md; never read whole)
+- the full history: 704 events (views/history.md; never read whole)
 
-cursor: t=2026-12-01T16:44:51Z.1796143491845028059 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T16:44:51Z.1796143491845028059 prints what changed after this packet)
+cursor: t=2026-12-02T05:01:05Z.1796187665456003191 (modledger.py since --mod GimmeSomeSlack t=2026-12-02T05:01:05Z.1796187665456003191 prints what changed after this packet)

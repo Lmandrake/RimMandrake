@@ -13,12 +13,12 @@ mods read alike.
 - **Design Version 0.1.0, locked** on his word 2026-11-13 ~3:40 PM PST (`version/VERSION.json`); the lock record pins the text
   at that word, `bf33322d77` (re-pinned 2026-11-14, steward's decision). Code: `src/RimMandrake/GimmeSomeSlack/` (C#, 62
   sources; C# SelfTest 4515 checks; `validation.py`; `northstar/proof_all.py`, the one dense live proof).
-- **Stage now:** Stage 3, offline build, since 2026-11-30 10:25 PM PST (`version/stage_record.json`).
+- **Stage now:** Version passed on his word, since 2026-12-01 9:01 PM PST (`version/stage_record.json`).
 - **Bars:** 48 (23 inventory rows of `record.json` + 26 leaves of `tree.json`; `shock_reach_setting` is both, so 49 rows
   name 48 ids; `cords_draw_under_things` added by his card 2026-11-14). The test-and-stage table is
   `version/test_table.json` (read view `version/test_table.md`), made by the throwaway `version/make_test_table.py`. Of 48
   bars: 48 have a deciding test runnable today (counts as of now: "Waiting on").
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-30 10:25 PM PST).
+- **Waiting on:** his next scope decision
 - **Open questions for him:** "Questions for him", the last part of this top section.
 
 ### The vision (his root paragraph, `record.json` root, OWNER:1793895896496551063)
@@ -697,3 +697,13 @@ row 2; Stage 3 about $10.3 and 50 minutes (12:15 to 13:05 PST). No helpers, no g
 - Scene `sc_fallen_wire_curve_look` (`validation_aerial.py --fallen-curve`, probe verb `fallenpts`): ArchSmall, small list: all measured rows PASS; planted DLL: `FW_open_ground_no_kink` FAIL (50.4 deg). Blind judge passed both real captures and could not tell the planted ones apart on this scene (`version/evidence/fallen_curve_20261130/judge_reading.md`).
 - 2026-12-01 2:05 AM PST: the unkink step moved to `Aerial/FallenUnkink.cs`, found by AerialMath through reflection (`FallenPolishHooked`): the test-table remake showed T_H_EXPLODE_PARSE red because that check compiles AerialMath.cs alone and AerialMath had begun to use Core. Explode parse green again; aerial 237/237 with identical readings; red seen again for T_FALLEN_CURVE_OFFLINE (5978/5980) and T_LAUNCH_WARNING_OFFLINE (5964/5980), both in the edited AerialSelfTest.cs; live FW scene on ArchSmall PASS with `unkinkHooked` true.
 - 2026-12-01 3:35 AM PST: launch warning built by an Opus builder in this run (`7538900c76`: `AerialMath.LaunchWarning` on `PlanRemoval`, `LaunchWireWarning.cs`, setting `warnSnapAtLaunch`; T_LAUNCH_WARNING_OFFLINE red (did not compile) then green, red seen 5964/5980; live GS5 on ArchSmall PASS real, FAIL planted; row in `early_rows.jsonl`). Its entry renamed to the contract's `GS5_launch_dialog_names_snapping_wires`. Offline gate green again after `ee98977632`. Full remake: offline 32 PASS, 1 FAIL (`T_FW_PIT_DRAW_CENSUS`: FlowWorks' bubble alpha floor against the art he picked 2026-11-30, filed RIMMANDRAKE_ALIGN_FLOWWORKS_BUBBLE_ALPHA_CHECK_HE_PICKED_FAINTER). Bars not runnable: 7 -> 2 (shock_reach_setting, shock_switch_plain: T_SHOCK_SWITCH_OFFLINE, the next batch).
+
+### 2026-12-01 9:01 PM PST, stage change: Offline build (Stage 3) to Version passed (Passed) (by BENCH)
+
+- Why: His pass of this version
+- Checks passed: .
+- Owner said: OWNER:1796170138486393509
+- Pass note: design/concepts/GimmeSomeSlack/version/passes/0.3.0.json
+- Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-11-30 10:25 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-30 10:25 PM PST).
+- Record: `version/stage_record.json`.

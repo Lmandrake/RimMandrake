@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":448121,"DISPATCH":25410,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=8547ae5fc475d8157a0edb0f5a65e1272cea5feb4b95aa39bb4b2f79d001c2e6 -->
-# GimmeSomeSlack — mod ledger history (703 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":448121,"DISPATCH":25753,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=3bf38367a3befdeba53e239365ea9812797a963a5353332e0941527c0f27ac09 -->
+# GimmeSomeSlack — mod ledger history (704 events, merged across shards)
 
 - 2026-11-16T07:11:06Z BACKFILL#1 spend spend v0.1.0: 
 - 2026-11-16T07:11:06Z BACKFILL#2 stage.accepted stage v0.1.0: offline_build -> blind_challenge: Stage 3 exit: every bar has a check that runs; the one walk bar proves at Stage 8
@@ -704,3 +704,4 @@
 - 2026-12-01T14:56:41Z DISPATCH#71 run.end run v0.3.0: 
 - 2026-12-01T14:56:41Z DISPATCH#72 session.id session v0.3.0: 
 - 2026-12-01T16:44:51Z BACKFILL#580 bar.locked bar:rejoined_cut_wire_leaves_ground v0.3.0: locked for 0.3.0 in version/locked_bars.json (record 8 of 2026-12-01T16:44:51Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-02T05:01:05Z DISPATCH#73 stage.accepted stage v0.3.0: 
