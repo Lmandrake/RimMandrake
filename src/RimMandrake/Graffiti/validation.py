@@ -603,8 +603,15 @@ def _near(a, b):
     return abs(a - b) <= 0.01 * max(1.0, abs(b))
 
 
+_ZERO_ARG_STATIC = {("RimMandrake.Graffiti.Filth_Mark", "ProbeWallFaces")}
+
+
 def _static(t, typ, method, args=""):
-    """jawa/static_call on one of the mod's probes -> (result text, ticksGame); a refusal or REFUSED answer fails the component."""
+    """jawa/static_call on one of the mod's probes -> (result text, ticksGame); a refusal or REFUSED answer fails the component.
+    jawa/static_call treats args="" as 0 parameters (JawaBenchCompanionProbeTools.cs), so every 1-string probe method
+    receives a non-empty placeholder when no argument is given (";;" for RM_GraffitiPressureProof.Set, which parses ';' parts)."""
+    if args == "" and (typ, method) not in _ZERO_ARG_STATIC:
+        args = ";;" if (typ, method) == (PRESSURE_PROOF, "Set") else "x"
     r = t.bridge_call("jawa/static_call", type=typ, method=method, args=args)
     if not t._guard():
         return "", None
@@ -887,7 +894,7 @@ def scene_raider_pressure(t):
 
     with t.component("site_ready_raider_pressure"):
         _need_pressure("the scene's start")
-        start = _pset(t, "")
+        start = _pset(t, ";;")
         if t._guard() and (start.get("on") != "True" or start.get("mode") != "Larger"):
             raise ExpectationFailed("pressure settings not at shipped defaults (on, Larger): %r" % start)
 
@@ -903,73 +910,80 @@ def scene_raider_pressure(t):
         b = _probe_fields(_static(t, PRESSURE_PROOF, "Other", a)[0]).get("faction")
         return a, b, tg, letters() - l0
 
-    for mode in ("larger", "sooner"):
-        push = float(start.get("push") or 0)
-        order = []
-        with t.component("pressure_%s_names_A_and_beats_B" % mode):
-            _need_pressure("the %s-mode raid of A against B" % mode)
-            faction, other, tags, sent = stage(mode)
-            if t._guard():
-                order = sorted(tags.items(), key=lambda kv: (kv[1]["x"], kv[1]["z"]))
-                letter = _prefresh(t).get("letter", "")
-                if sent != 1 or faction not in letter:
-                    raise ExpectationFailed("%d letter(s) on A's marks, last %r: want one naming %s" % (sent, letter, faction))
-                ra, rb = _pread(t, faction), _pread(t, other)
-                (ao, av), (bo, bv) = _ppoints(t, faction), _ppoints(t, other)
-                if not _near(bv, av) or not _near(bo, bv) or rb.get("pressured") != "False":
-                    raise ExpectationFailed("B is not vanilla at the same budget: A %s/%s, B %s/%s, B read %r" % (ao, av, bo, bv, rb))
-                if mode == "larger":
-                    if not _near(ao, av * push):
-                        raise ExpectationFailed("larger: A's raid %s points, want %s x %s = %s (B %s)" % (ao, av, push, av * push, bo))
-                else:
-                    days = _kernel_const("SoonerBaseDays")
-                    ret = ra.get("returnIn", "-")
-                    if not _near(ao, av):
-                        raise ExpectationFailed("sooner: A's raid size moved (%s vs vanilla %s); sooner keeps the size" % (ao, av))
-                    if ret == "-" or not (0 < int(ret) <= days * 60000 / push) or rb.get("returnIn") != "-":
-                        raise ExpectationFailed("sooner: A returns in %r ticks (want 0 < t <= %d / %s days), B %r" % (ret, days, push, rb.get("returnIn")))
-                t._current.detail = "A %s %r; points A %s (vanilla %s) B %s" % (faction, ra, ao, av, bo)
+    try:
+        for mode in ("larger", "sooner"):
+            push = float(start.get("push") or 0)
+            order = []
+            with t.component("pressure_%s_names_A_and_beats_B" % mode):
+                _need_pressure("the %s-mode raid of A against B" % mode)
+                faction, other, tags, sent = stage(mode)
+                if t._guard():
+                    order = sorted(tags.items(), key=lambda kv: (kv[1]["x"], kv[1]["z"]))
+                    letter = _prefresh(t).get("letter", "")
+                    if sent != 1 or faction not in letter:
+                        raise ExpectationFailed("%d letter(s) on A's marks, last %r: want one naming %s" % (sent, letter, faction))
+                    ra, rb = _pread(t, faction), _pread(t, other)
+                    (ao, av), (bo, bv) = _ppoints(t, faction), _ppoints(t, other)
+                    if not _near(bv, av) or not _near(bo, bv) or rb.get("pressured") != "False":
+                        raise ExpectationFailed("B is not vanilla at the same budget: A %s/%s, B %s/%s, B read %r" % (ao, av, bo, bv, rb))
+                    if mode == "larger":
+                        if not _near(ao, av * push):
+                            raise ExpectationFailed("larger: A's raid %s points, want %s x %s = %s (B %s)" % (ao, av, push, av * push, bo))
+                    else:
+                        days = _kernel_const("SoonerBaseDays")
+                        ret = ra.get("returnIn", "-")
+                        if not _near(ao, av):
+                            raise ExpectationFailed("sooner: A's raid size moved (%s vs vanilla %s); sooner keeps the size" % (ao, av))
+                        if ret == "-" or not (0 < int(ret) <= days * 60000 / push) or rb.get("returnIn") != "-":
+                            raise ExpectationFailed("sooner: A returns in %r ticks (want 0 < t <= %d / %s days), B %r" % (ret, days, push, rb.get("returnIn")))
+                    t._current.detail = "A %s %r; points A %s (vanilla %s) B %s" % (faction, ra, ao, av, bo)
 
-        with t.component("pressure_%s_stays_with_one_scrubbed" % mode):
-            _need_pressure("A's %s-mode pressure with one of its marks scrubbed" % mode)
-            if t._guard():
-                _scrub_one(t, order[0][0], order[0][1], seen)
-                ra = _pread(t, faction)
-                ao, av = _ppoints(t, faction)
-                want = av * push if mode == "larger" else av
-                if ra.get("pressured") != "True" or int(ra.get("standing", 0)) < 1 or not _near(ao, want):
-                    raise ExpectationFailed("one A mark scrubbed, the pressure went: read %r, points %s (want %s)" % (ra, ao, want))
-                if mode == "sooner" and ra.get("returnIn") == "-" and ra.get("returned") != "True":
-                    raise ExpectationFailed("one A mark scrubbed, A's return raid was cancelled: %r" % ra)
-                t._current.detail = "read %r points %s" % (ra, ao)
+            with t.component("pressure_%s_stays_with_one_scrubbed" % mode):
+                _need_pressure("A's %s-mode pressure with one of its marks scrubbed" % mode)
+                if t._guard():
+                    _scrub_one(t, order[0][0], order[0][1], seen)
+                    ra = _pread(t, faction)
+                    ao, av = _ppoints(t, faction)
+                    want = av * push if mode == "larger" else av
+                    if ra.get("pressured") != "True" or int(ra.get("standing", 0)) < 1 or not _near(ao, want):
+                        raise ExpectationFailed("one A mark scrubbed, the pressure went: read %r, points %s (want %s)" % (ra, ao, want))
+                    if mode == "sooner" and ra.get("returnIn") == "-" and ra.get("returned") != "True":
+                        raise ExpectationFailed("one A mark scrubbed, A's return raid was cancelled: %r" % ra)
+                    t._current.detail = "read %r points %s" % (ra, ao)
 
-        with t.component("pressure_%s_gone_with_both_scrubbed" % mode):
-            _need_pressure("A against B in %s mode with both marks scrubbed" % mode)
-            if t._guard():
-                m0 = lifts()
-                for mid, m in order[1:]:
-                    _scrub_one(t, mid, m, seen)
-                ra = _pread(t, faction)
-                (ao, av), (bo, bv) = _ppoints(t, faction), _ppoints(t, other)
-                lifted = lifts() - m0
-                if ra.get("pressured") != "False" or ra.get("returnIn") != "-" or not _near(ao, av) or not _near(ao, bo) or lifted != 1:
-                    raise ExpectationFailed("every A mark scrubbed: read %r, points A %s B %s (vanilla %s), lift messages %d (want 1)"
-                                            % (ra, ao, bo, av, lifted))
-                t._current.detail = "A %s = B %s; one lift message" % (ao, bo)
+            with t.component("pressure_%s_gone_with_both_scrubbed" % mode):
+                _need_pressure("A against B in %s mode with both marks scrubbed" % mode)
+                if t._guard():
+                    m0 = lifts()
+                    for mid, m in order[1:]:
+                        _scrub_one(t, mid, m, seen)
+                    ra = _pread(t, faction)
+                    (ao, av), (bo, bv) = _ppoints(t, faction), _ppoints(t, other)
+                    lifted = lifts() - m0
+                    if ra.get("pressured") != "False" or ra.get("returnIn") != "-" or not _near(ao, av) or not _near(ao, bo) or lifted != 1:
+                        raise ExpectationFailed("every A mark scrubbed: read %r, points A %s B %s (vanilla %s), lift messages %d (want 1)"
+                                                % (ra, ao, bo, av, lifted))
+                    t._current.detail = "A %s = B %s; one lift message" % (ao, bo)
 
-    with t.component("control_pressure_off_equal_raids"):
-        _need_pressure("A against B with the pressure switch off")
-        if t._guard():
-            _pset(t, "false;larger;%s" % start.get("push", ""))
-            l0 = letters()
-            a, tg = _raid_start(t, "control_pressure_off")
-            sent = letters() - l0
-            ra = _pread(t, a)
-            ao, av = _ppoints(t, a)
-            _pset(t, "%s;%s;%s" % (start.get("on", "true"), start.get("mode", "larger"), start.get("push", "")))
-            if sent or ra.get("pressured") != "False" or not _near(ao, av) or not tg:
-                raise ExpectationFailed("switch off with %d A mark(s): %d letter(s), read %r, points %s vs vanilla %s" % (len(tg), sent, ra, ao, av))
-            t._current.detail = "switch off: %d A marks, no letter, points %s = vanilla" % (len(tg), ao)
+        with t.component("control_pressure_off_equal_raids"):
+            _need_pressure("A against B with the pressure switch off")
+            if t._guard():
+                _pset(t, "false;larger;%s" % start.get("push", ""))
+                l0 = letters()
+                a, tg = _raid_start(t, "control_pressure_off")
+                sent = letters() - l0
+                ra = _pread(t, a)
+                ao, av = _ppoints(t, a)
+                if sent or ra.get("pressured") != "False" or not _near(ao, av) or not tg:
+                    raise ExpectationFailed("switch off with %d A mark(s): %d letter(s), read %r, points %s vs vanilla %s" % (len(tg), sent, ra, ao, av))
+                t._current.detail = "switch off: %d A marks, no letter, points %s = vanilla" % (len(tg), ao)
+    finally:
+        if start and t.session is not None:
+            try:
+                t.session.call("jawa/static_call", type=PRESSURE_PROOF, method="Set",
+                               args="%s;%s;%s" % (start.get("on", "true"), start.get("mode", "larger"), start.get("push", "")))
+            except Exception:   # noqa: BLE001 - restore must never mask a chain verdict
+                pass
 
 
 # ------------------------------------------------- own fun, rereads, temperament (scenes.json: sc_own_fun, sc_rereads, sc_temperament)
@@ -1654,79 +1668,96 @@ def scene_settings_each_switch(t):
     x, z = t.anchor
     cells = [(x - 4, z - 1), (x + 4, z - 1)]
     before = {}
-    with t.component("site_ready_settings"):
-        _site_start(t)
-        _prep_site(t, 40)
-        _wall_run(t, x - 8, z, 17)
-        t.bridge_call("jawa/map_commit")
-        if not _classic(t, "on") and t._guard():
-            raise ExpectationFailed("RM_GraffitiSocialProof.Classic('on') left the no-ideoligion flag off")
-        for nick in ("GrfSetA", "GrfSetB"):
-            _cast(t, "Recruit", "%s//10" % nick)
-            _settle_painter(t, nick)
-        _no_cleaning(t)
-
-    with t.component("mark_painted_ideoligions_off"):
-        _order_mark(t, "GrfSetA", VANDAL_DEF, "GrfSetB", *cells[0])     # about a colonist: a subject to carry over
-        _order_mark(t, "GrfSetB", VANDAL_DEF, "", *cells[1])
-        if t._guard():
-            rows = _mark_rows(t)
-            before.update({c: rows.get(c) for c in cells})
-            if not all(before.values()):
-                raise ExpectationFailed("ordered marks not all standing: %s" % before)
-            if not _classic(t):
-                raise ExpectationFailed("the no-ideoligion flag was off while the marks were painted")
-            t._current.detail = "%s" % before
-
-    with t.component("marks_equal_after_reload"):
-        _reload(t)
-        if t._guard():
-            rows = _mark_rows(t)
-            off = {c: (before[c], rows.get(c)) for c in cells if rows.get(c) != before[c]}
-            if off:
-                raise ExpectationFailed("mark fields (before, after) changed across the reload: %s" % off)
-            t._current.detail = "def, craft, by, about and side equal at %s" % cells
-
-    for field, measure in SWITCHES:
-        with t.component("switch_%s_off_stops_it" % field, toggle=field):
-            t.set_setting(SETTINGS, {field: False})
-            n, line = measure(t)
+    classic_was = None
+    try:
+        with t.component("site_ready_settings"):
+            _site_start(t)
+            _prep_site(t, 40)
+            _wall_run(t, x - 8, z, 17)
+            t.bridge_call("jawa/map_commit")
             if t._guard():
-                if n:
-                    raise ExpectationFailed("%s off, its behaviour still ran (%d): %s" % (field, n, line))
-                t._current.detail = line
-        with t.component("control_%s_on_returns_it" % field, toggle=field):
-            t.set_setting(SETTINGS, {field: True})
-            n, line = measure(t)
+                classic_was = _classic(t)
+            if not _classic(t, "on") and t._guard():
+                raise ExpectationFailed("RM_GraffitiSocialProof.Classic('on') left the no-ideoligion flag off")
+            for nick in ("GrfSetA", "GrfSetB"):
+                _cast(t, "Recruit", "%s//10" % nick)
+                _settle_painter(t, nick)
+            _no_cleaning(t)
+
+        with t.component("mark_painted_ideoligions_off"):
+            _order_mark(t, "GrfSetA", VANDAL_DEF, "GrfSetB", *cells[0])     # about a colonist: a subject to carry over
+            _order_mark(t, "GrfSetB", VANDAL_DEF, "", *cells[1])
             if t._guard():
-                if n <= 0:
-                    raise ExpectationFailed("%s back on, its behaviour did not return: %s" % (field, line))
-                t._current.detail = line
+                rows = _mark_rows(t)
+                before.update({c: rows.get(c) for c in cells})
+                if not all(before.values()):
+                    raise ExpectationFailed("ordered marks not all standing: %s" % before)
+                if not _classic(t):
+                    raise ExpectationFailed("the no-ideoligion flag was off while the marks were painted")
+                t._current.detail = "%s" % before
 
-    with t.component("marks_variant_equal_after_reload"):
-        if t._guard():
-            raise ExpectationFailed("MISSING TOOL: no probe reads Filth_Mark.variant (scribed as rmMarkVariant, Filth_Mark.cs:304; "
-                                    "RM_GraffitiSocialProof.Marks leaves it out), so 'variant equal before and after reload' is unread; "
-                                    "filed as %s" % VARIANT_ITEM)
+        with t.component("marks_equal_after_reload"):
+            _reload(t)
+            if t._guard():
+                rows = _mark_rows(t)
+                off = {c: (before[c], rows.get(c)) for c in cells if rows.get(c) != before[c]}
+                if off:
+                    raise ExpectationFailed("mark fields (before, after) changed across the reload: %s" % off)
+                t._current.detail = "def, craft, by, about and side equal at %s" % cells
 
-    with t.component("switch_breachBiasEnabled_off_stops_it", toggle="breachBiasEnabled"):
-        _breach_pick(t, "breach bias's own behaviour (sc_breach_bias_raid)")
+        for field, measure in SWITCHES:
+            with t.component("switch_%s_off_stops_it" % field, toggle=field):
+                t.set_setting(SETTINGS, {field: False})
+                n, line = measure(t)
+                if t._guard():
+                    if n:
+                        raise ExpectationFailed("%s off, its behaviour still ran (%d): %s" % (field, n, line))
+                    t._current.detail = line
+            with t.component("control_%s_on_returns_it" % field, toggle=field):
+                t.set_setting(SETTINGS, {field: True})
+                n, line = measure(t)
+                if t._guard():
+                    if n <= 0:
+                        raise ExpectationFailed("%s back on, its behaviour did not return: %s" % (field, line))
+                    t._current.detail = line
 
-    with t.component("switch_raider_pressure_off_stops_it"):
-        _need_pressure("the raider-pressure switch, its sooner-or-larger mode and push size")
-        if t._guard():
-            start = _pset(t, "")
-            a, tg = _raid_start(t, "switch_raider_pressure_off")
-            _pset(t, "false;;")
-            off_out, off_van = _ppoints(t, a)
-            _pset(t, "true;;")
-            on_out, on_van = _ppoints(t, a)
-            _pset(t, "%s;%s;%s" % (start.get("on", "true"), start.get("mode", "larger"), start.get("push", "")))
-            push = float(start.get("push") or 0)
-            if not _near(off_out, off_van) or (start.get("mode") == "Larger" and not _near(on_out, on_van * push)):
-                raise ExpectationFailed("raider pressure: off %s (vanilla %s), back on %s (want x%s) with %d A marks"
-                                        % (off_out, off_van, on_out, push, len(tg)))
-            t._current.detail = "off %s = vanilla; on %s = x%s" % (off_out, on_out, push)
+        with t.component("marks_variant_equal_after_reload"):
+            if t._guard():
+                raise ExpectationFailed("MISSING TOOL: no probe reads Filth_Mark.variant (scribed as rmMarkVariant, Filth_Mark.cs:304; "
+                                        "RM_GraffitiSocialProof.Marks leaves it out), so 'variant equal before and after reload' is unread; "
+                                        "filed as %s" % VARIANT_ITEM)
+
+        with t.component("switch_breachBiasEnabled_off_stops_it", toggle="breachBiasEnabled"):
+            _breach_pick(t, "breach bias's own behaviour (sc_breach_bias_raid)")
+
+        with t.component("switch_raider_pressure_off_stops_it"):
+            _need_pressure("the raider-pressure switch, its sooner-or-larger mode and push size")
+            if t._guard():
+                start = _pset(t, ";;")
+                try:
+                    a, tg = _raid_start(t, "switch_raider_pressure_off")
+                    _pset(t, "false;;")
+                    off_out, off_van = _ppoints(t, a)
+                    _pset(t, "true;;")
+                    on_out, on_van = _ppoints(t, a)
+                finally:
+                    if t.session is not None:
+                        try:
+                            t.session.call("jawa/static_call", type=PRESSURE_PROOF, method="Set",
+                                           args="%s;%s;%s" % (start.get("on", "true"), start.get("mode", "larger"), start.get("push", "")))
+                        except Exception:   # noqa: BLE001 - restore must never mask a component verdict
+                            pass
+                push = float(start.get("push") or 0)
+                if not _near(off_out, off_van) or (start.get("mode") == "Larger" and not _near(on_out, on_van * push)):
+                    raise ExpectationFailed("raider pressure: off %s (vanilla %s), back on %s (want x%s) with %d A marks"
+                                            % (off_out, off_van, on_out, push, len(tg)))
+                t._current.detail = "off %s = vanilla; on %s = x%s" % (off_out, on_out, push)
+    finally:
+        if classic_was is not None and t.session is not None:
+            try:
+                t.session.call("jawa/static_call", type=SOCIAL_PROOF, method="Classic", args="on" if classic_was else "off")
+            except Exception:   # noqa: BLE001 - restore must never mask a chain verdict
+                pass
 
 
 @suite.chain("scene_ideo_removed_save_reload")
