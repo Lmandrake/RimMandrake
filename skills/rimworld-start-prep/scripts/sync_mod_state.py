@@ -93,11 +93,13 @@ def game_is_running():
     """True if RimWorld holds the files. Unknown -> treated as NOT running, but
     say so, because a wrong 'it is down' is the expensive direction."""
     try:
-        out = subprocess.run(["tasklist.exe"], capture_output=True, text=True,
-                             timeout=30).stdout
+        r = subprocess.run(["tasklist.exe"], capture_output=True, text=True,
+                           timeout=30)
     except Exception:
         return None
-    return "RimWorldWin64.exe" in out
+    if r.returncode != 0:
+        return None
+    return "RimWorldWin64.exe" in r.stdout
 
 
 def _rev(v):
@@ -227,6 +229,8 @@ def index_installed():
 
 
 def backup(path):
+    if not os.path.exists(path):
+        return None
     dst = path + BACKUP_SUFFIX
     shutil.copy2(path, dst)
     return dst
