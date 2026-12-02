@@ -1,1 +1,1 @@
-- `rerun_relation.py` C# parser reads the method name `GroundCells` as `IEnumerable` for its tuple return type at `402091b312`. A declaration of `GroundCells` then falls back to its whole file. See the mapped hunk in this folder.
+- `rerun_relation.py` C# parser reads `GroundCells`, `CutSpansRejoined`, `LaunchAnchor.Spans` and `CompAerialAnchor.LaunchSpans` as their generic tuple container names at `402091b312`. An explicit declaration of one of these missing names falls back to the whole file.

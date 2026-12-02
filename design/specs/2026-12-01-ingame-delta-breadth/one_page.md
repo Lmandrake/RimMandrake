@@ -36,7 +36,8 @@ tracked C# files. Whole-mod scope is counted separately. [Input kinds and C# spr
 | WreckedMachines | 0×27 | 0–0 |
 
 [Per-file declaration counts and majority file names](csharp_file_counts.tsv) give direct, folder and whole-mod
-counts, including zeros for the mod's other tracked C# files. The majority columns name paths in scope for
+counts, including zeros for the mod's other tracked C# files. They also show stale explicit paths and which
+folder declarations cover those paths if they return. The majority columns name paths in scope for
 more than half of a mod's checks at whole-file granularity, with and without the missing-scope fallback.
 A change to a mapped member can reach fewer Pyrelands checks.
 
@@ -78,9 +79,9 @@ of the diff. The class counts are MEASURED under that reading. Which paths the g
 
 | Offline class | Checks (MEASURED) | What the evidence supports |
 | --- | ---: | --- |
-| REACHES A CHANGED MEMBER | 208 | A changed method is reachable through the check's calls or setup. |
+| REACHES A CHANGED MEMBER | 211 | A changed method is reachable through the check's calls or setup. |
 | DOES NOT REACH ONE | 1 | The removal reading loads its save with Slack absent. The input save was made with Slack. |
-| UNKNOWN | 3 | The switch light, the idle cutscene flags and the ground settings round trip have unresolved paths from their setup or reads to a changed member. |
+| UNKNOWN | 0 | The source path or Slack-absent observation was readable for each row. The saved input still has an unresolved dependency. |
 
 The table gives MEASURED 94 witnesses through `AerialProbe.Run`, where many commands share one method.
 For example, the icons and draw-layer commands return before the new `fallenpts` branch. They reach the
@@ -89,6 +90,9 @@ changed `Unbend`, `UnkinkFallen`, `FallenPts` and the settings tooltip on a diff
 They measured **planner** decisions for synthetic entry types and real declarations. For instance, the
 `FallenPts` plant selected both `sc_spans` and `sc_pole_icons_loaded`. The plants give no game trace.
 In the target, `LayFallen` reaches `FallenUnkink.Polish` by reflection. A search for direct calls misses that edge.
+
+The blind read traced the switch-light setting, settings round trip and cutscene control through `Apply`, which
+invalidates the cord snapshot and regenerates the cord layer. The enabled rebuild reaches `CordWorldAdapter.FullBase`.
 
 **225 is the honest plan at the available resolution.** The declarations are broad, and the change also
 reaches shared runtime methods. A method can run while its changed branch does no work for a scene.
