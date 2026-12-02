@@ -13,6 +13,9 @@ rows and `work_bundle.group`; `execute`: a lead row launches its bundle), the bu
 `control.py` (`./pipe bundle`), the bundle step of `maturation_autonomy.py` and the bundle section of the Maturation
 Pipeline page. Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_work_bundle.py`.
 
+A ticket whose ledger home group is `art` uses the `art:<home>` system. An unplaced art ticket uses its own ID.
+Onboarding reads the `art` class, which defaults on and uses the normal launch gates and the home's host requirement.
+
 Words. A **system** is one home of `list_home.py` (`pipeline:<part>`, `game:<need>`, `machine:<name>`), one mod
 (`mod:<folder>`). A ticket that has no home takes its parent's home (`caused_by`, one hop, never a `mod:` home), else
 `cause:<parent>`, else it is `item:<ID>`. A **bundle** is one record that a program writes at

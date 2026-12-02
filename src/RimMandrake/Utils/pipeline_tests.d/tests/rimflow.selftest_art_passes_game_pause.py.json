@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_art_passes_game_pause.py",
+  "seconds": 20,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/list_home.py",
+    "src/RimMandrake/rimflow/mod_work.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/work_bundle.py"
+  ],
+  "_why": "Real ledger art records bypass only the game work pause."
+}

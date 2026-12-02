@@ -82,6 +82,10 @@ def of(item, modset, prose=""):
         if not isinstance(h, str) or (h != "unplaced" and (not kind or not name)):
             return {"mod": None, "why": "could not look: its home %r cannot be read" % (home,),
                     "unreadable": "its home %r is not a {home: <kind>:<name>} record" % (home,)}
+        from list_home import is_art_work
+
+        if is_art_work(home):
+            return {"mod": None, "why": "its ledger home group is art", "unreadable": None}
         if kind == "mod":
             return {"mod": name, "why": "its home is mod:%s" % name, "unreadable": None}
         if h != "unplaced":
@@ -134,6 +138,9 @@ def hold_reading(item, modset, items_dir=None):
     """Path evidence for holds applies even when the ticket declares a home elsewhere."""
     prose, cause = prose_of(_g(item, "id"), items_dir)
     paths = of({"title": _g(item, "title"), "effect": _g(item, "effect")}, modset, prose)
-    home = of(item, modset, "")
-    return {"mod": home["mod"], "names": paths.get("names", ()),
-            "unreadable": home["unreadable"] or cause}
+    home = _g(item, "home")
+    # Read the install destination independently of the ticket's work class.
+    destination = {"home": home.get("home")} if isinstance(home, dict) else home
+    reading = of({"home": destination}, modset, "")
+    return {"mod": reading["mod"], "names": paths.get("names", ()),
+            "unreadable": reading["unreadable"] or cause}

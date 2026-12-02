@@ -1201,7 +1201,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 return None, paused
             if claude_hold:
                 return None, claude_hold
-            only = (cfg.get("archmagi_only_homes") or {}).get(home)
+            ticket_home = home.removeprefix("art:") if home else None
+            only = (cfg.get("archmagi_only_homes") or {}).get(ticket_home)
             needs = (((facts.get("onboard") or {}).get("homes") or {}).get(home) or {}).get("needs") or {}
             if not only and needs:
                 only = "; ".join("%s needs %s" % kv for kv in sorted(needs.items()))
@@ -1323,7 +1324,10 @@ def _held(mod):
     h = MOH.held(mod)
     if not h:
         return None
-    return "HELD BY OWNER: %s (%s): %s" % (mod, h.get("date") or "-", _one(h.get("said"), 120))
+    if h.get("control") or h.get("unreadable"):
+        return "%s: %s" % (mod, MOH.status(h))
+    return "HELD BY OWNER: %s (%s): %s (lift: %s)" % (
+        mod, h.get("date") or "-", _one(h.get("said"), 120), MOH.LIFT % mod)
 
 
 def held_work(item, mods, items_dir):
@@ -1518,16 +1522,21 @@ def work_of(x, mw, *, intake=False):
     promise broke), and its mod reading `mw` (a mod_work.of dict, or a function that makes one when it is needed)."""
     h = getattr(x, "home", None)
     return {"home": h.get("home") if isinstance(h, dict) else None,
+            "group": h.get("group") if isinstance(h, dict) else None,
             "live": bool(getattr(x, "live", None) or getattr(x, "live_broken", None)), "mod_work": mw,
             "kind": getattr(x, "kind", None), "title": getattr(x, "title", None), "effect": getattr(x, "effect", None),
             "intake": intake}
 
 
 def game_work(iid, work, advancing):
-    """-> (is game work, why). Pure. An Ops alarm item (OPS_*), a live promise item, a pipeline: or machine: home and the
-    work of an advancing mod are not game work; a game: home is; else a ticket that mod_work reads as one mod's work, or
+    """-> (is game work, why). Pure. Art work, an Ops alarm item (OPS_*), a live promise item, a pipeline: or machine:
+    home and the work of an advancing mod are not game work; a game: home is; else a ticket that mod_work reads as one mod's work, or
     that names a mod's files (`names`), is game work when that mod is not in `advancing`. Raises ValueError when the
     mod reading could not be made: could not look is never "not game work"."""
+    from list_home import is_art_work
+
+    if is_art_work(work):
+        return False, "its ledger home group is art"
     home = str(work.get("home") or "")
     if str(iid).startswith("OPS_"):
         return False, "an Ops alarm item"
@@ -1552,10 +1561,13 @@ def game_work(iid, work, advancing):
 
 def _game_paused(iid, work):
     """-> (why the game work pause holds the ticket or None, could-not-look text or None). The setting is not read for
-    a ticket that is never game work (an Ops alarm, a live promise, a pipeline: or machine: home), so a setting that
+    a ticket that is never game work (art, an Ops alarm, a live promise, a pipeline: or machine: home), so a setting that
     cannot be read holds no pipeline repair. work: work_of's dict, or None when the caller read no facts."""
+    from list_home import is_art_work
+
     w = work or {}
-    if str(iid).startswith("OPS_") or w.get("live") or str(w.get("home") or "").startswith(("pipeline:", "machine:")):
+    if (is_art_work(w) or str(iid).startswith("OPS_") or w.get("live")
+            or str(w.get("home") or "").startswith(("pipeline:", "machine:"))):
         return None, None
     try:
         s = _game_pause_setting()
@@ -1583,8 +1595,11 @@ def _game_paused(iid, work):
 
 def intake_pause(iid, it, gp):
     """A pause parks tickets whose missing home leaves game work possible."""
+    from list_home import is_art_work
+
     gp = gp or {}
-    if iid.startswith("OPS_") or it.get("live_promise") or str(it.get("home") or "") not in ("", "unplaced"):
+    if (is_art_work(it) or iid.startswith("OPS_") or it.get("live_promise")
+            or str(it.get("home") or "") not in ("", "unplaced")):
         return None
     if gp.get("could_not_look"):
         return gp["could_not_look"]
@@ -2434,10 +2449,9 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     go, extra_gates = [], []
     for iid, d in ordered.items():
         d["mod"] = (d.get("mod_work") or {}).get("mod")
-        d["off"], cnl = _off(iid, d["mod"], {"home": d.get("home"), "live": d.get("live_promise"),
-                                             "mod_work": d.get("mod_work"), "kind": d.get("kind"),
-                                             "title": d.get("title"), "effect": d.get("effect"),
-                                             "intake": d.get("shape_due")})
+        work = work_of(open_[iid], d.get("mod_work"), intake=d.get("shape_due"))
+        d["group"] = work["group"]
+        d["off"], cnl = _off(iid, d["mod"], work)
         if cnl:
             d["off_unreadable"] = cnl
         if runs_check(d, paused, cnl):

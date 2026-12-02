@@ -433,7 +433,7 @@ def offer_rows(items, status, state, cfg, now, errors):
         order, read_only = decision if decision is not None else (None, False)
         facts = dict(title=it.title, effect=it.effect, provider=getattr(it, "provider", None),
                      verdict=LP.lane_verdict(view.get("decision"), bool(it.effect)),
-                     needs=it.needs, home=(it.home or {}).get("home"))
+                     needs=it.needs, home=(it.home or {}).get("home"), group=(it.home or {}).get("group"))
         kind = CL.kind_of(facts)
         test_proven, _ = CL.eligible(facts, rx, now)
         rows.append(dict(item=iid, codex_only=order, provider_order=getattr(it, "provider", None),
@@ -1045,6 +1045,16 @@ def ticket_is_published(item):
     return on_origin()
 
 
+def preview_send(item, provider):
+    """Check the ticket itself before a whole-job pickup, without taking a claim."""
+    from whole_jobs import refusal
+
+    now = AP.clock()
+    why = refusal(CL.hand_facts(item, now), item, provider, now)
+    return dict(item=item, decision="refused" if why else "admissible",
+                why=why or "ticket gates pass; pickup still checks machine and account room")
+
+
 def main(argv=None):
     from gemini_lane import WORK_DESKTOP
 
@@ -1057,6 +1067,7 @@ def main(argv=None):
     send.add_argument("item")
     send.add_argument("--provider", choices=("codex", "gemini"), default="codex")
     send.add_argument("--brief", type=Path)
+    send.add_argument("--dry-run", action="store_true", help="read the ticket gates without starting or queuing work")
     send.add_argument("--host", choices=(ARCH, STEVE, WORK_DESKTOP))
     send.add_argument("--sandbox", choices=CL.SANDBOXES)
     send.add_argument("--model", help="choose a named Gemini model")
@@ -1072,6 +1083,8 @@ def main(argv=None):
                 receipt = dict(item=args.item, decision="refused",
                                why="No job started. The ticket is missing from origin/main. "
                                    "Publish its existing ledger filing and any item prose with ./publish, then retry.")
+            elif args.dry_run:
+                receipt = preview_send(args.item, args.provider)
             else:
                 receipt = send_whole(args.item, args.provider, brief, args.host, args.sandbox, args.model)
                 if receipt.get("why") == "no open ledger item":
@@ -1081,7 +1094,7 @@ def main(argv=None):
             print(f"COULD NOT LOOK: whole-job send: {exc}", file=sys.stderr)
             return 2
         print(json.dumps(receipt))
-        return 0 if receipt["decision"] in ("queued", "codex_sent", "gemini_sent") else 4
+        return 0 if receipt["decision"] in ("admissible", "queued", "codex_sent", "gemini_sent") else 4
     if args.command == "replay":
         print(json.dumps(replay(object_file(args.fixture or REPLAY_FIXTURE)), indent=2, allow_nan=False))
         return 0

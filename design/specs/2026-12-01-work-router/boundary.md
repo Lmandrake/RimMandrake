@@ -23,6 +23,13 @@ Gemini sign-in still works, or discover provider work that produced no shared re
 The screen shows recent routes and a sample of plans and waits. The page folds the
 remaining rows into a details section. JSON holds the full available detail.
 
+`send ITEM --dry-run` reads the ticket gates through the real hand-send admission
+check and prints the first refusal or an admissible receipt. Pickup still checks
+machine and account room. Art is recorded in the ledger home group as described
+in `design/specs/2026-11-23-list-dispatch/boundary.md`. The art mark passes the
+game pause on both send paths, even when the ticket names files in a
+non-advancing mod. Tested by `selftest_art_passes_game_pause.py`.
+
 ## PROMISES
 
 - **stale_readings_are_labeled.** Age and stale status are explicit. The recorded percentage stays distinct from usable room. A fresh Codex frame does not extend the life of its meter sample.

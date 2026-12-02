@@ -209,9 +209,11 @@ def eligible(it, rx, now):
     """-> (ok, why): a ticket of `list_home.py offer` (not parked, not one mod's work) whose outcome check fails now and
     runs a selftest or an acceptance script, and that only needs offline work."""
     import fresh_reader as FR
+    from list_home import is_art_work
 
     mw = it.get("mod_work") or {}
-    if mw.get("mod") or mw.get("unreadable") or it.get("mod") or str(it.get("home") or "").startswith("mod:"):
+    mod_home = str(it.get("home") or "").startswith("mod:") and not is_art_work(it)
+    if mw.get("mod") or mw.get("unreadable") or it.get("mod") or mod_home:
         return False, "one mod's work, or its mod reading could not be made: it waits for that mod's pipeline"
     if FR.is_reader(it):
         return False, "its check reads review records; the Claude lane supplies the fresh-reader brief"

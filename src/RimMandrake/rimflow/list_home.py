@@ -91,6 +91,11 @@ def same(cur, new):
     return bool(cur) and all(cur.get(k) == new[k] for k in ("home", "group", "flag", "reason"))
 
 
+def is_art_work(home):
+    """The exact group on the ticket's own home record marks art work."""
+    return isinstance(home, dict) and home.get("group") == "art"
+
+
 
 # ---- homes by rule (the Conductor, 2026-11-26: design/specs/2026-11-26-testless-tickets/conductor_decisions.md, Q1) ----
 

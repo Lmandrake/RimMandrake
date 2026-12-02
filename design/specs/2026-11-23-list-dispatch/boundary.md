@@ -14,8 +14,26 @@ and `maturation_nonmod.section`,
 Item: `RIMMANDRAKE_BUILD_LIST_LANE_ON_RED_DISPATCH_GOALS_FIRST`, step 2 of
 `design/specs/2026-11-22-coordination-every-agent-must-use/plan.md`. Why: on 2026-11-23 about 918 open list items
 waited for the Conductor's hand, because no program launched them. Each promise has a test of its name in
-`src/RimMandrake/rimflow/selftest_list_dispatch.py`. The plan's acceptance script
+`src/RimMandrake/rimflow/selftest_list_dispatch.py` or `src/RimMandrake/rimflow/selftest_art_passes_game_pause.py`. The plan's acceptance script
 (`src/RimMandrake/rimflow/acceptance/step2_list_lane_accept.py`) checks `decide` over fake facts.
+
+## Art work
+
+Set the ticket's ledger home group to exactly `art` with `rimflow home`.
+The existing home event can carry this mark and preserve the ticket's home, such as
+`game:ship`. The router reads the recorded group through `list_home.is_art_work`.
+Titles, filenames, and inherited homes cannot supply this mark.
+
+Mark work limited to drawing, preparing, judging, or installing pictures for an
+existing design. When the same ticket also changes gameplay, file the drawing and
+its art install as a separate art ticket, and put the mechanics or new design on an
+unmarked game ticket. An install into a mod still needs that mod's owner hold lifted.
+Read the install destination from the ticket's explicit mod home or repo paths.
+
+The mark sends art to the Workshop ticket queue. It bypasses the game pause
+before reading the pause setting or inferring game work from home or paths.
+Workshop status, intake, launch, bundles and hand send share this rule.
+`selftest_art_passes_game_pause.py` checks those routes while the pause is on.
 
 ## ACCEPTS (the only inputs this is built for)
 
@@ -419,6 +437,7 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   are not read. Measured 2026-11-27 7:22 PM PST: after his order of one advancing mod, the lane started the work bundle
   `WB-game-direct-sun-20261128-032012` on a ticket of home `game:direct-sun` (a drawn tree shadow in
   CreatureBehaviors); `onboard_classes.game: off` stopped only the onboarding of old tickets.
+
 - **the-game-work-pause-never-holds-pipeline-work.** A ticket whose home is `pipeline:` or `machine:`, an Ops alarm
   item (`OPS_*`), a live promise item (it holds a `--live` promise, or its promise broke), and a ticket of an advancing
   mod are never game work: they launch as before with the pause on, and the pause's own setting is not read for them,

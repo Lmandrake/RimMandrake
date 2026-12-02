@@ -78,10 +78,12 @@ def system_of(it, reading, items=None):
         return None
     if r.get("mod"):
         return "mod:%s" % r["mod"]
+    import list_home as LH
     h = _home(it)
+    if LH.is_art_work(_g(it, "home")):
+        return "art:%s" % (h or _g(it, "id"))
     if h:
         return h
-    import list_home as LH
     h = LH.reader_home(it)      # a fresh-reader ticket: the area of its files (every-lane-ticket-has-a-real-home)
     if h:
         return h
@@ -1959,7 +1961,7 @@ def onboard_class(system, classes):
     kind = str(system or "").partition(":")[0]
     if not system or kind in ("item", "cause"):
         return False, "it has no home of its own (list_home.py no-home), so no onboarding run starts"
-    v = (classes or {}).get(kind)
+    v = (classes or {}).get(kind, "on" if kind == "art" else None)
     if kind == "mod":
         return False, ("a mod's old tickets join that mod's own bundle (the Maturation Pipeline's road back), never a "
                        "lane run (onboard_classes mod: %s)" % (v or "no setting"))
