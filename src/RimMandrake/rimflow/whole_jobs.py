@@ -48,8 +48,8 @@ def request(host, command, packet=None):
     from codex_host import SSH_READ_S
 
     # A stalled SSH coordinator keeps the caller. The Workshop transport uses
-    # its existing launch guard for sends and read guard for facts.
-    timeout = LD.LAUNCH_TIMEOUT_S if command == "send" else SSH_READ_S
+    # its existing launch guard for sends/withdraws and read guard for facts.
+    timeout = LD.LAUNCH_TIMEOUT_S if command in ("send", "withdraw") else SSH_READ_S
     answer = subprocess.run(run_host._ssh(target, cmd), **options, capture_output=True, text=True, timeout=timeout)
     if answer.returncode:
         raise ValueError(answer.stderr.strip() or answer.stdout.strip() or f"{host} returned {answer.returncode}")
@@ -66,6 +66,39 @@ def send(item, provider, brief="", host=None, sandbox=None, model=None):
                                       sandbox=sandbox, model=model))
 
 
+def withdraw(item, why="", *, dry_run=False):
+    if local_host() == ARCH:
+        return CL.withdraw(item, why=why, dry_run=dry_run)
+    return request(ARCH, "withdraw", dict(item=item, why=why, dry_run=dry_run))
+
+
+MISSING_PROVIDER_REASONS = (
+    "Gemini CLI or sign-in marker is missing",
+    "Codex CLI or Dispatch door is missing",
+    "Codex has no readable login",
+)
+
+
+def missing_provider_refusal(host, provider, reading, *, needs="offline"):
+    """Refuse a pinned host that lacks the provider's CLI or sign-in (a state no wait ends)."""
+    if not isinstance(reading, dict):
+        return None
+    why = str(reading.get("why") or "")
+    if not (reading.get("missing_provider") or any(phrase in why for phrase in MISSING_PROVIDER_REASONS)):
+        return None
+    if needs == "bridge":
+        alternatives = [ARCH] if host != ARCH else []
+    elif provider == "gemini":
+        alternatives = [h for h in (ARCH, WORK_DESKTOP) if h != host]
+    else:
+        alternatives = [h for h in (ARCH, STEVE) if h != host]
+    if alternatives:
+        path = f"Retry without --host, or pass --host {' or '.join(alternatives)}."
+    else:
+        path = f"Install or sign in to {provider} on {host}, then retry."
+    return f"No job started. {host}: {why}. {path}"
+
+
 def local_room(provider):
     import machine_line
 
@@ -73,15 +106,15 @@ def local_room(provider):
         from work_router import gemini_account
 
         if not gemini_account().value:
-            return {"why": "Gemini CLI or sign-in marker is missing"}
+            return {"why": "Gemini CLI or sign-in marker is missing", "missing_provider": True}
     elif not (shutil.which("codex") and (Path.home() / "dev/Dispatch/providers/chatgpt/bin/door_agent.py").is_file()):
-        return {"why": "Codex CLI or Dispatch door is missing"}
+        return {"why": "Codex CLI or Dispatch door is missing", "missing_provider": True}
     else:
         # A wedged local login read must leave the other host available.
         login = subprocess.run(["codex", "login", "status"], stdin=subprocess.DEVNULL, capture_output=True,
                                timeout=CL.SYSTEMCTL_TIMEOUT_S)
         if login.returncode:
-            return {"why": "Codex has no readable login"}
+            return {"why": "Codex has no readable login", "missing_provider": True}
     reading = machine_line.read_local()
     if reading.get("could_not_look"):
         return {"why": reading["could_not_look"]}
@@ -667,7 +700,7 @@ def fleet_runs(since=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("room", "send", "runs", "end", "pickup"))
+    parser.add_argument("command", choices=("room", "send", "withdraw", "runs", "end", "pickup"))
     command = parser.parse_args().command
     packet = json.load(sys.stdin)
     if command == "room":
@@ -678,6 +711,10 @@ def main():
         result = CL.receive_routed_end(packet)
     elif command == "pickup":
         result = pickup(packet)
+    elif command == "withdraw":
+        if local_host() != ARCH:
+            parser.error("Archmagi owns the Workshop send lock")
+        result = CL.withdraw(packet["item"], why=packet.get("why") or "", dry_run=bool(packet.get("dry_run")))
     else:
         if local_host() != ARCH:
             parser.error("Archmagi owns the Workshop send lock")

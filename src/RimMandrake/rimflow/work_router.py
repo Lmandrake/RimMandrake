@@ -1219,7 +1219,25 @@ def main(argv=None):
         help="choose an agy model listed by 'agy models' (gemini-* for the agy gemini pool, "
              "or claude-* for the agy claude+gpt pool; a claude- model on Archmagi may take bridge work)",
     )
+    withdraw = subs.add_parser(
+        "withdraw",
+        help="remove a queued whole-job request that has no attempt",
+        description="Remove a queued whole-job request that has no attempt and return any owned hands_off.txt block.",
+    )
+    withdraw.add_argument("item")
+    withdraw.add_argument("--why", default="", help="reason for withdrawing the queued request")
+    withdraw.add_argument("--dry-run", action="store_true", help="check withdrawal eligibility without changing state")
     args = parser.parse_args(argv)
+    if args.command == "withdraw":
+        from whole_jobs import withdraw as withdraw_whole
+
+        try:
+            receipt = withdraw_whole(args.item, why=args.why, dry_run=args.dry_run)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f"COULD NOT LOOK: whole-job withdraw: {exc}", file=sys.stderr)
+            return 2
+        print(json.dumps(receipt))
+        return 0 if receipt["decision"] in ("withdrawn", "would_withdraw") else 4
     if args.command == "send":
         from whole_jobs import send as send_whole
 
