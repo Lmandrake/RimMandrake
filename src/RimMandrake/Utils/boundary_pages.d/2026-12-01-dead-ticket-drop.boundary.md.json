@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-dead-ticket-drop/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_dead_ticket_drop.py"
+}
