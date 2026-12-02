@@ -41,6 +41,8 @@ namespace JawaBench.BridgeTools
             public Game game;
             public Map map;
             public MethodInfo begin, end;
+            public bool began;
+            public JawaBenchSceneTickCore.SceneRun condition;
             public string beginText;
             public int lastFrame = -1;
             public string until;                 // the condition that ends each scene's ticks, or null
@@ -103,6 +105,8 @@ namespace JawaBench.BridgeTools
             {
                 if (Halt() != null) return Fail("Not started: " + Halt() + ".");
                 if (Current.Game == null || Find.CurrentMap == null) return Fail("No game/map loaded.");
+                string held = JawaBenchSceneTick.RefuseStep();
+                if (held != null) return Fail(held);
                 if (typeName.Length == 0) return Fail("Give type = the suite's full type name.");
                 Type t = GenTypes.GetTypeInAnyAssembly(typeName);
                 if (t == null) return Fail("Type not found: " + typeName + " (mod inactive, a RELEASE build without RM_PROOFS, or the name is wrong).");
@@ -134,8 +138,6 @@ namespace JawaBench.BridgeTools
                     JawaBenchSceneTick.MakeStep(SceneRunnerTool, stopWhen, null, SR.MaxSceneTicks, 0, map, out string whyNot, out var condRefused);
                     if (whyNot != null || condRefused != null) return condRefused ?? Fail(whyNot);
                 }
-                string held = JawaBenchSceneTick.StepOwner;
-                if (held != null) return Fail(held + " is running");
                 JawaBenchSceneTick.StepOwner = SceneRunnerTool;
                 st = new SceneRunState { until = stopWhen.Trim().Length > 0 ? stopWhen : null, suite = t, specs = chosen, origins = origins, game = Current.Game, map = map, begin = bm, end = em };
                 return null;
@@ -145,20 +147,19 @@ namespace JawaBench.BridgeTools
             var rows = new List<SR.Row>();
             var sceneInfo = new List<object>();
             SceneRunState run = st;
-            bool armed = false;
+            int ticksGame = -1;
             try
             {
-                // cleanup is armed BEFORE SuiteBegin runs: a hook that changes some settings and then throws is still undone
-                armed = true;
                 object begun = await SceneDispatch(ctx, () =>
                 {
                     if (Halt() != null) return "not begun: " + Halt();
                     if (!SceneSameGame(run)) return "not begun: the game or map changed";
+                    run.began = true;   // a SuiteBegin that changes settings and then throws still gets SuiteEnd
                     Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
                     if (run.begin == null) { run.beginText = "none"; return null; }
                     try { run.beginText = "ran: " + SR.Clip(run.begin.Invoke(null, new object[] { "" }) as string); return null; }
                     catch (Exception e) { return "SuiteBegin threw " + SceneInner(e); }
-                }, timeoutMs - wall.ElapsedMilliseconds);
+                }, timeoutMs - wall.ElapsedMilliseconds, ct);
                 string beginError = begun is SceneStop bs ? "not begun: " + bs.why : begun as string;
                 if (beginError != null)
                 {
@@ -168,41 +169,63 @@ namespace JawaBench.BridgeTools
                 {
                     for (int i = 0; i < run.specs.Count; i++)
                         await RunOneScene(ctx, run, run.specs[i], run.origins[i][0], run.origins[i][1], SR.TicksFor(run.specs[i], tickOverride),
-                            budget, Halt, () => timeoutMs - wall.ElapsedMilliseconds, rows, sceneInfo);
+                            budget, Halt, () => timeoutMs - wall.ElapsedMilliseconds, rows, sceneInfo, ct);
                 }
             }
             finally
             {
-                JawaBenchSceneTick.StepOwner = null;
-                if (armed)
+                // A cancelled RPC may return while this callback is queued. It still owns the clock until it restores
+                // the suite, and it uses no token so the dispatcher cannot cancel the restoration.
+                var cleanup = ctx.MainThread.InvokeAsync<object>(() =>
                 {
-                    // never the request's token: the suite's own state goes back even when the call was cancelled
-                    string endError = await ctx.MainThread.InvokeAsync<object>(() =>
+                    try
                     {
-                        if (run.end == null) return null;
-                        try { run.end.Invoke(null, new object[] { "" }); return null; }
-                        catch (Exception ex) { return "SuiteEnd threw " + SceneInner(ex); }
-                    }) as string;
-                    if (endError != null) rows.Add(SR.Unmeasured_("(suite)", "SUITE_END", endError + ": the suite's own state (settings, journal) may not be put back"));
+                        try
+                        {
+                            var condition = run.condition;
+                            if (condition != null && condition.Running)
+                                condition.Force("aborted", "the suite ended", SceneSameGame(run) ? TicksGameSafe() : condition.EndTick);
+                        }
+                        finally { if (run.began && run.end != null) run.end.Invoke(null, new object[] { "" }); }
+                        return null;
+                    }
+                    catch (Exception ex)
+                    {
+                        return "Suite cleanup threw " + SceneInner(ex);
+                    }
+                    finally
+                    {
+                        try { ticksGame = TicksGameSafe(); }
+                        finally { JawaBenchSceneTick.StepOwner = null; }
+                    }
+                });
+                using (var cancelWait = CancellationTokenSource.CreateLinkedTokenSource(ct))
+                {
+                    Task completed = await Task.WhenAny(cleanup, Task.Delay(Timeout.Infinite, cancelWait.Token));
+                    cancelWait.Cancel();
+                    if (completed != cleanup) ct.ThrowIfCancellationRequested();
                 }
+                string endError = await cleanup as string;
+                if (endError != null) rows.Add(SR.Unmeasured_("(suite)", "SUITE_END", endError + ": the suite's own state (settings, journal) may not be put back"));
             }
-            return SceneResult(true, rows, sceneInfo, run.beginText, problems, wall);
+            return SceneResult(true, rows, sceneInfo, run.beginText, problems, wall, ticksGame);
         }
 
         /// <summary>A main-thread dispatch bounded by the run's deadline: when the main thread does not answer in msLeft, a
         /// SceneStop comes back at once. Every callback passed here checks halt() FIRST, so one that runs late (after its
         /// answer was given up) changes nothing.</summary>
-        private static async Task<object> SceneDispatch(IRimBridgeContext ctx, Func<object> f, long msLeft)
+        private static async Task<object> SceneDispatch(IRimBridgeContext ctx, Func<object> f, long msLeft, CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             Task<object> t = ctx.MainThread.InvokeAsync<object>(f);
             int wait = (int)Math.Max(1, Math.Min(int.MaxValue, msLeft));
-            if (await Task.WhenAny(t, Task.Delay(wait)).ConfigureAwait(false) != t)
-                return new SceneStop("the main thread did not answer before timeoutMs");
+            if (await Task.WhenAny(t, Task.Delay(wait, cancellationToken)).ConfigureAwait(false) != t)
+                return new SceneStop(cancellationToken.IsCancellationRequested ? "the call was cancelled" : "the main thread did not answer before timeoutMs");
             return await t.ConfigureAwait(false);
         }
 
         private static async Task RunOneScene(IRimBridgeContext ctx, SceneRunState run, SR.Spec spec, int ox, int oz, int want, double budget,
-            Func<string> halt, Func<long> msLeft, List<SR.Row> rows, List<object> sceneInfo)
+            Func<string> halt, Func<long> msLeft, List<SR.Row> rows, List<object> sceneInfo, CancellationToken cancellationToken)
         {
             const string Changed = "the game or map changed under the run";
             var sw = Stopwatch.StartNew();
@@ -215,7 +238,7 @@ namespace JawaBench.BridgeTools
                 try { r = spec.method.Invoke(null, new object[] { spec.name, ox, oz }); }
                 catch (Exception e) { return new SceneStop("staging threw " + SceneInner(e)); }
                 return SceneSameGame(run) ? r : new SceneStop("staging changed the game or map");
-            }, msLeft());
+            }, msLeft(), cancellationToken);
             long stageMs = sw.ElapsedMilliseconds;
             SR.Row refusal = null;
             Delegate judge = null;
@@ -237,9 +260,10 @@ namespace JawaBench.BridgeTools
                     if (!SceneSameGame(run)) return new SceneStop(Changed);
                     var c = JawaBenchSceneTick.MakeStep(SceneRunnerTool, run.until, null, want, 0, run.map, out string whyNot, out var condRefused);
                     if (c == null) return new SceneStop("the condition: " + (whyNot ?? condRefused["refused"] + " at " + condRefused["at"] + ": " + condRefused["detail"]));
+                    run.condition = c;
                     JawaBenchSceneTick.ArmStep(c, run.map);
                     return c;
-                }, msLeft());
+                }, msLeft(), cancellationToken);
                 cond = armedRun as JawaBenchSceneTickCore.SceneRun;
                 if (cond == null)
                 {
@@ -283,7 +307,7 @@ namespace JawaBench.BridgeTools
                     }
                     catch (Exception e) { o.stop = "a tick threw " + SceneInner(e) + " after " + o.ticks + " ticks this frame"; }
                     return o;
-                }, msLeft());
+                }, msLeft(), cancellationToken);
                 if (got is SceneStop gs) { shortWhy = gs.why; break; }
                 SceneSlice sl = got as SceneSlice;
                 if (sl == null) { shortWhy = "a tick slice answered nothing"; break; }
@@ -295,22 +319,32 @@ namespace JawaBench.BridgeTools
                 if (stepped < want)
                 {
                     if (sinceFrame.ElapsedMilliseconds > SceneFrameStallMs) { shortWhy = "no new frame in " + SceneFrameStallMs + " ms (the game is not drawing)"; break; }
-                    await Task.Delay(sl.newFrame ? 1 : 4).ConfigureAwait(false);
+                    await Task.Delay(sl.newFrame ? 1 : 4, cancellationToken).ConfigureAwait(false);
                 }
             }
             long tickMs = sw.ElapsedMilliseconds;
             if (cond != null)
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 string why = shortWhy;
                 // never the run's deadline: a run left armed would lock the game
-                await ctx.MainThread.InvokeAsync<object>(() => { if (cond.Running) cond.Force("aborted", "the scene's ticks ended: " + (why ?? "all were stepped"), TicksGameSafe()); return null; });
+                await SceneDispatch(ctx, () =>
+                {
+                    if (cond.Running)
+                        cond.Force("aborted", "the scene's ticks ended: " + (why ?? "all were stepped"), SceneSameGame(run) ? TicksGameSafe() : cond.EndTick);
+                    return null;
+                }, SceneFrameStallMs, cancellationToken);
                 // danger: a game that stopped drawing closes nothing, and this call would never answer; the bound is the writer's drain
                 // limit and the frame stall above. A run that is still open then closes by itself when frames come back.
                 var settle = Stopwatch.StartNew();
-                while (cond.Stage != "closed" && settle.ElapsedMilliseconds < JawaBenchSceneTickCore.DrainMs + SceneFrameStallMs) await Task.Delay(20).ConfigureAwait(false);
+                while (cond.Stage != "closed" && settle.ElapsedMilliseconds < JawaBenchSceneTickCore.DrainMs + SceneFrameStallMs)
+                    await Task.Delay(20, cancellationToken).ConfigureAwait(false);
                 if (cond.Stage != "closed" && shortWhy == null) shortWhy = "run " + cond.Id + " did not close (the game is not drawing, or its writer is stuck)";
-                if (cond.State == "hit" || cond.State == "done") want = stepped;                 // the condition ended the scene: no tick is owed
-                else if (shortWhy == null) shortWhy = "the condition run ended as " + cond.State + (cond.Why == null ? "" : ": " + cond.Why);
+                if (shortWhy == null)
+                {
+                    if (cond.State == "hit" || cond.State == "done") want = stepped;      // a closed condition ended the scene
+                    else shortWhy = "the condition run ended as " + cond.State + (cond.Why == null ? "" : ": " + cond.Why);
+                }
             }
             sw.Restart();
             object judgedAnswer = await SceneDispatch(ctx, () =>
@@ -329,7 +363,7 @@ namespace JawaBench.BridgeTools
                 if (!SceneSameGame(run)) judged = new List<SR.Row> { SR.Unmeasured_(spec.name, "VERDICT", "the judge changed the game or map; its answer is not kept") };
                 o.AddRange(judged);
                 return o;
-            }, Math.Max(msLeft(), 1000));                        // the judge of a scene that ticked gets at least a second
+            }, Math.Max(msLeft(), 1000), cancellationToken);     // the judge of a scene that ticked gets at least a second
             var sceneRows = judgedAnswer is SceneStop js
                 ? new List<SR.Row> { SR.Unmeasured_(spec.name, "VERDICT", "not judged: " + js.why) }
                 : judgedAnswer as List<SR.Row>;
@@ -377,11 +411,11 @@ namespace JawaBench.BridgeTools
             }
         }
 
-        private static object SceneResult(bool completed, List<SR.Row> rows, List<object> scenes, string begin, List<string> problems, Stopwatch wall) =>
+        private static object SceneResult(bool completed, List<SR.Row> rows, List<object> scenes, string begin, List<string> problems, Stopwatch wall, int ticksGame) =>
             new
             {
                 success = completed, overall = SR.Overall(rows), rows = SRL.Dicts(rows), scenes,
-                suiteBegin = begin, problems, wallS = Math.Round(wall.Elapsed.TotalSeconds, 2), ticksGame = TicksGameSafe(),
+                suiteBegin = begin, problems, wallS = Math.Round(wall.Elapsed.TotalSeconds, 2), ticksGame,
             };
     }
 

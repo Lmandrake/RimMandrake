@@ -281,15 +281,16 @@ namespace JawaBench.BridgeTools
             return o;
         }
 
-        /// <summary>A short advance is not a verdict: when stepped &lt; wanted every row becomes UNMEASURED, outside rows
-        /// included; the status it would have had is kept in the cause and its measured value stays in measured.</summary>
+        /// <summary>Every row from an incomplete or faulted advance is UNMEASURED, with the original measurement
+        /// and status kept alongside the reason.</summary>
         public static List<Row> ShortAdvance(List<Row> rows, int stepped, int wanted, string why)
         {
-            if (stepped >= wanted) return rows;
+            if (stepped >= wanted && string.IsNullOrEmpty(why)) return rows;
+            string advance = stepped < wanted ? "advance short" : "advance fault";
             foreach (Row r in rows)
             {
                 if (r.status == Unmeasured) continue;
-                r.cause = "advance short (" + stepped + " of " + wanted + " ticks" + (string.IsNullOrEmpty(why) ? "" : "; " + why) + "); was " + r.status;
+                r.cause = advance + " (" + stepped + " of " + wanted + " ticks" + (string.IsNullOrEmpty(why) ? "" : "; " + why) + "); was " + r.status;
                 r.status = Unmeasured;
             }
             return rows;

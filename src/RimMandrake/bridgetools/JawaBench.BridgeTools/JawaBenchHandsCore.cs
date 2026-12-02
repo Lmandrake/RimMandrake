@@ -274,9 +274,14 @@ namespace JawaBench.BridgeTools
         internal sealed class Hands
         {
             readonly IHandsHost _h;
+            readonly Action<string, string> _transferDeviations;
             int _serial;
             public Session Cur;
-            public Hands(IHandsHost h) { _h = h; }
+            public Hands(IHandsHost h, Action<string, string> transferDeviations = null)
+            {
+                _h = h;
+                _transferDeviations = transferDeviations;
+            }
 
             public bool IsOpen { get { return Cur != null && Cur.Stage == "open"; } }
             /// <summary>An open session or one that is still writing its end: nobody else may start a run.</summary>
@@ -396,6 +401,7 @@ namespace JawaBench.BridgeTools
                                    "look whether that process is alive; when it is dead, give its text as `from`");
                 if (RunLive) Cur.Last.Run.Force("cancelled", "the session was taken over from '" + old + "'", _h.Tick());
                 bool p = _h.Pause();
+                _transferDeviations?.Invoke(old, driver);
                 Cur.Driver = driver;
                 Cur.Taken = true;
                 Cur.RenewedAt = _h.NowMs();

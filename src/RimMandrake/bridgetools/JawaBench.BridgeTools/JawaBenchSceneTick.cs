@@ -94,14 +94,23 @@ namespace JawaBench.BridgeTools
 
         internal static bool SameGame() { return Current.Game != null && ReferenceEquals(Current.Game, RunGame); }
 
+        private static string ClockOwnerRefusal(string caller)
+        {
+            var run = Cur;
+            var advance = JawaBenchSafeAdvance.Cur;
+            return LK.RefuseArm(run?.Id, run?.Stage, advance != null && advance.State == "running", StepOwner, caller);
+        }
+
+        internal static string RefuseStep(string caller = null) =>
+            JawaBenchHands.Busy ? "a session is open: its driver runs jawa/run_until" : ClockOwnerRefusal(caller);
+
         /// <summary>Null when a run may start, else why not. Changes nothing.</summary>
         internal static string Refuse(string caller = null)
         {
             if (T.Watch == null) T.Watch = JawaBenchModHooks.Registry;    // the mods' trace sinks: armed and cleared with each run
             if (JawaBenchDeviations.Record.Spoiled) return "SPOILED: restart the game";
             if (!JawaBenchVitals.GameReady()) return "no game is playing";
-            var adv = JawaBenchSafeAdvance.Cur;
-            string held = LK.RefuseArm(Cur?.Id, Cur?.Stage, adv != null && adv.State == "running", StepOwner, caller);
+            string held = ClockOwnerRefusal(caller);
             if (held != null) return held;
             if (!W.Running) return "the disk writer is not running: no trace could be kept";
             if (_rand == null)
@@ -120,7 +129,12 @@ namespace JawaBench.BridgeTools
         internal static string NewId() { return "s" + DateTime.UtcNow.ToString("yyyyMMddTHHmmss") + "_" + (++_serial); }
 
         /// <summary>The gate's question, from any thread: the live run's id and its log, or null.</summary>
-        internal static T.SceneRun LockHolder() { var r = Cur; return r != null && (r.Running || r.Stage == "settling") ? r : null; }
+        internal static T.SceneRun LockHolder()
+        {
+            var run = Cur;
+            var stage = run?.Stage;
+            return stage == "running" || stage == "settling" ? run : null;
+        }
 
         /// <summary>The run itself is doing an act on this thread: the lock lets its tool through.</summary>
         [ThreadStatic] internal static int InsideAct;

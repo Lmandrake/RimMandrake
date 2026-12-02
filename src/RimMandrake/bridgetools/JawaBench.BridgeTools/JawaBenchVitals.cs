@@ -107,7 +107,7 @@ namespace JawaBench.BridgeTools
             EnsureDriver();
             double ttl = double.IsNaN(ttlMin) || ttlMin <= 0 ? 30 : Math.Min(ttlMin, 240);
             _until = Mono + ttl * 60.0;
-            bool renew = Armed && Row == row;          // a different row starts a fresh latch and history
+            bool renew = V.RenewsRow(Armed, Row, row);
             By = by; Why = why; Row = row; TimeException = timeException; Budget = budget;
             AutoArmed = false;                         // an explicit arm keeps its own TTL; safe_advance sets this after its own arm
             Critical.Clear(); foreach (var i in critical) Critical.Add(i);
@@ -242,6 +242,7 @@ namespace JawaBench.BridgeTools
                 var ids = new List<int>(Specimens.Keys); ids.AddRange(SpecimensUnresolved);
                 ResolveSpecimens(ids); _specimenLost.Clear();
             }
+            if (!Armed) return;
             var t = new V.Trigger { Kind = V.KCoverage, Severity = V.SCoverage, Tick = Find.TickManager.TicksGame, Mono = now,
                                     Detail = "game replaced (load or new game): epoch " + Epoch + "; histories restart, clock re-based" };
             Latch1(t);
@@ -803,7 +804,7 @@ namespace JawaBench.BridgeTools
             return true;
         }
 
-        internal static Run Cur;
+        internal static volatile Run Cur;
         internal static volatile bool CancelRequested;
 
         internal static void Frame()
@@ -825,6 +826,7 @@ namespace JawaBench.BridgeTools
                 var tm = Find.TickManager;
                 if (tm == null || !JawaBenchVitals.GameReady() || LongEventHandler.AnyEventNowOrWaiting) { r.SettledFrames = 0; return; }
                 if (r.SettledFrames < 3) { r.SettledFrames++; return; }
+                if (EndedByScene(r)) return;
                 r.Frames++;
                 if (tm.CurTimeSpeed != TimeSpeed.Paused) tm.CurTimeSpeed = TimeSpeed.Paused;
                 var sw = Stopwatch.StartNew();

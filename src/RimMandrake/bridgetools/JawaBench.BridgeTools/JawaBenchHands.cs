@@ -25,7 +25,7 @@ namespace JawaBench.BridgeTools
     public static class JawaBenchHands
     {
         private static readonly VerseHost Host = new VerseHost();
-        private static readonly H.Hands Core = new H.Hands(Host);
+        private static readonly H.Hands Core = new H.Hands(Host, (oldDriver, newDriver) => JawaBenchDeviations.Record.Transfer(oldDriver, newDriver));
 
         internal static bool Busy { get { return Core.Busy; } }
         internal static void Frame()

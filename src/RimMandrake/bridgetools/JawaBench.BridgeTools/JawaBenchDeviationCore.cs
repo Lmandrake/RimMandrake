@@ -148,6 +148,12 @@ namespace JawaBench.BridgeTools
                 }
             }
 
+            internal void Transfer(string oldDriver, string newDriver)
+            {
+                if (oldDriver != null && Holder == oldDriver)
+                    Holder = newDriver;
+            }
+
             internal string Revert(string holder)
             {
                 if (_live.Count != 0 && Holder != holder)

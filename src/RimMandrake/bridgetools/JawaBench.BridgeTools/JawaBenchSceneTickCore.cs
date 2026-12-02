@@ -136,7 +136,7 @@ namespace JawaBench.BridgeTools
             IRunWatch _watch;                       // the watch that saw the arm: it sees the end
 
             /// <summary>running -> settling (ended, paused) -> closed.</summary>
-            public string Stage = "new";
+            public volatile string Stage = "new";
             public bool Running { get { return Stage == "running"; } }
             public string State { get { return _forced ?? _cond.State; } }
             public long EndTick { get { return _endTick; } }
@@ -389,12 +389,14 @@ namespace JawaBench.BridgeTools
             public void Settle()
             {
                 if (Stage != "settling") return;
-                long tick = _h.Tick();
+                bool replaced = State == "epoch";
+                long tick = replaced ? _endTick : _h.Tick();
                 if (!_lastTaken)
                 {
                     _lastTaken = true;
                     _settleFrom = _h.NowMs();
-                    if (tick != _endTick && State != "epoch") Fault(tick, "last", "ran_past_end", "ended on " + _endTick + ", the game is on " + tick);
+                    if (replaced) return;
+                    if (tick != _endTick) Fault(tick, "last", "ran_past_end", "ended on " + _endTick + ", the game is on " + tick);
                     try
                     {
                         ulong r0 = _h.RandState();
@@ -411,14 +413,17 @@ namespace JawaBench.BridgeTools
                 foreach (var a in _acts) if (!a.Done) left.Add(a.Name);
                 string alloc = _steady == 0 && _gc == 0 ? "null"
                     : "{\"steadyTicks\":" + _steady + ",\"bytes\":" + _steadyBytes + ",\"ticksThatAllocated\":" + _steadyDirty + ",\"ticksWithGc\":" + _gc + "}";
-                _drained = drained;
-                Emit(tick, "last", "close", "\"rows\":" + _rows + ",\"dropped\":" + _dropped + ",\"drained\":" + (drained ? "true" : "false") +
-                                            ",\"paused\":" + (_paused ? "true" : "false") + ",\"tickAfter\":" + tick + ",\"skipped\":" + _skipped +
-                                            ",\"randFaults\":" + _randFaults + ",\"actsNotDone\":" + S(left) + ",\"alloc\":" + alloc +
-                                            ",\"lockReads\":" + Lock.Reads + ",\"breaches\":" + S(Lock.Breaches()) +
-                                            (Cast != null ? ",\"cast\":" + Cast.Summary() : "") +
-                                            (World != null ? ",\"world\":" + World.Summary() : ""));
-                Stage = "closed";
+                try
+                {
+                    _drained = drained;
+                    Emit(tick, "last", "close", "\"rows\":" + _rows + ",\"dropped\":" + _dropped + ",\"drained\":" + (drained ? "true" : "false") +
+                                                ",\"paused\":" + (_paused ? "true" : "false") + ",\"tickAfter\":" + tick + ",\"skipped\":" + _skipped +
+                                                ",\"randFaults\":" + _randFaults + ",\"actsNotDone\":" + S(left) + ",\"alloc\":" + alloc +
+                                                ",\"lockReads\":" + Lock.Reads + ",\"breaches\":" + S(Lock.Breaches()) +
+                                                (Cast != null ? ",\"cast\":" + Cast.Summary() : "") +
+                                                (World != null ? ",\"world\":" + World.Summary() : ""));
+                }
+                finally { Stage = "closed"; }
             }
         }
     }

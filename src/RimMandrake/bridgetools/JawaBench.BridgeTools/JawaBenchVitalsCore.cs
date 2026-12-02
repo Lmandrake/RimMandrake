@@ -445,6 +445,9 @@ namespace JawaBench.BridgeTools
 
         internal static double AutoArmUntil(double now) => now + AutoArmTtlMin * 60.0;
 
+        internal static bool RenewsRow(bool armed, string currentRow, string requestedRow) =>
+            armed && !string.IsNullOrWhiteSpace(requestedRow) && currentRow == requestedRow;
+
         /// <summary>What jawa/safe_advance does to the monitor at an advance start: "arm" (not armed: arm it for itself),
         /// "renew" (armed by an earlier safe_advance: restart its TTL) or "keep" (armed explicitly by a governor row: that
         /// row's TTL binds).</summary>

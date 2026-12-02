@@ -134,9 +134,11 @@ def t_an_epoch_change_ends_the_run():
 
 
 def t_two_runs_cannot_be_armed_at_once():
+    clock = body("JawaBenchSceneTick.cs", "private static string ClockOwnerRefusal(", "internal static string RefuseStep(")
     s = body("JawaBenchSceneTick.cs", "internal static string Refuse(", "internal static string NewId")
     arm = read(os.path.join(CS, "JawaBenchSceneRunnerTools.cs"))
-    return wired(("Refuse asks the lock core", s, r"LK\.RefuseArm\(Cur\?\.Id, Cur\?\.Stage,.*StepOwner, caller\)"),
+    return wired(("Refuse asks the shared clock guard", s, r"ClockOwnerRefusal\(caller\)"),
+                 ("the clock guard asks the lock core", clock, r"LK\.RefuseArm\(run\?\.Id, run\?\.Stage,.*StepOwner, caller\)"),
                  ("run_scenes owns the step", arm, r"StepOwner = SceneRunnerTool;.*StepOwner = null;")) or unit("two_runs_cannot_be_armed_at_once")
 
 

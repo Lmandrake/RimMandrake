@@ -166,6 +166,8 @@ namespace JawaBench.BridgeTools
 
         private static double? Round3(double x) => double.IsNaN(x) ? (double?)null : Math.Round(x, 3);
 
+        private const int DefaultSafeAdvanceWaitMs = 300000;
+
         [Tool(
             "jawa/safe_advance",
             Description =
@@ -196,7 +198,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "most ticks stepped in one frame (0 = unlimited: only frameBudgetMs ends a frame); a chunk is cut short, never overshoots", DefaultValue = 0)] int perFrameTickCap = 0,
             [ToolParameter(Description = "include per-frame stats (ticks-per-frame histogram, p50/p99/max frame ms); raw=true adds every sample", DefaultValue = false)] bool frameSamples = false,
             [ToolParameter(Description = "with frameSamples: the raw per-frame tick and ms arrays too (at most 20000 frames)", DefaultValue = false)] bool raw = false,
-            [ToolParameter(Description = "start: ms to wait for completion before returning state=running", DefaultValue = 300000)] int timeoutMs = 300000,
+            [ToolParameter(Description = "start: ms to wait for completion before returning state=running", DefaultValue = DefaultSafeAdvanceWaitMs)] int timeoutMs = DefaultSafeAdvanceWaitMs,
             [ToolParameter(Description = "start: a condition (JSON node, the grammar of jawa/cond_eval) that ends the advance on its tick")] string until = null,
             [ToolParameter(Description = "start, with until: values to record on change, a JSON object name -> probe")] string record = null,
             [ToolParameter(Description = "start, with until: the most ms that reading one tick may take; 0 = no bound", DefaultValue = 0.0)] double tickBudgetMs = 0)
@@ -212,10 +214,12 @@ namespace JawaBench.BridgeTools
             }
             if (a != "start") return Fail("action must be start, cancel or status");
             if (timeoutMs < 0) return Fail("timeoutMs must be >= 0 (0 = start and return at once; poll action=status)");
+            SA.Run run = null;
             object err = await ctx.MainThread.InvokeAsync<object>(() =>
             {
                 if (Current.Game == null || Find.TickManager == null || Find.CurrentMap == null) return Fail("No game/map loaded.");
-                if (SA.Cur != null && SA.Cur.State == "running") return Fail("an advance is already running (action=status / cancel)");
+                string held = JawaBenchSceneTick.RefuseStep();
+                if (held != null) return Fail(held);
                 if (chunk < 1 || chunk > V.MaxChunk) return Fail("chunk must be 1.." + V.MaxChunk);
                 if (perFrameTickCap < 0) return Fail("perFrameTickCap must be >= 0 (0 = unlimited)");
                 var kinds = V.ParseKinds(stopOn, out var badK);
@@ -244,23 +248,23 @@ namespace JawaBench.BridgeTools
                 else if (armAct == "renew") VT.RenewAutoArm("advance_start");
                 SA.CancelRequested = false;
                 var tm = Find.TickManager;
-                SA.Cur = new SA.Run
+                run = new SA.Run
                 {
                     Requested = ticks, Chunk = chunk, FrameBudgetMs = Math.Max(5, Math.Min(200, frameBudgetMs)), Stop = kinds, PerFrameTickCap = perFrameTickCap,
-                    StartSeq = VT.Latch.Seq, StartTick = tm.TicksGame, EndTick = tm.TicksGame, StartMono = VT.Mono, MaxWallS = Math.Max(60, timeoutMs / 1000.0 * 4),
+                    StartSeq = VT.Latch.Seq, StartTick = tm.TicksGame, EndTick = tm.TicksGame, StartMono = VT.Mono,
+                    MaxWallS = Math.Max(60, (timeoutMs == 0 ? DefaultSafeAdvanceWaitMs : timeoutMs) / 1000.0 * 4),
                     TimeException = exc, PrevSpeed = tm.CurTimeSpeed,
                     Game = Current.Game, Map = Find.CurrentMap, MapId = Find.CurrentMap.uniqueID, Scene = scene,
                 };
+                SA.Cur = run;
                 tm.CurTimeSpeed = TimeSpeed.Paused;
                 VT.Emit(V.ChClock, "advance", "\"state\":\"start\",\"requested\":" + ticks + ",\"budget\":" + budget + ",\"populated\":" + V.B(pop) +
                                               ",\"timeException\":" + V.B(exc) + ",\"autoArmed\":" + V.B(armedHere) + ",\"armAction\":" + V.J(armAct));
-                if (scene != null) { JawaBenchSceneTick.ArmStep(scene, Find.CurrentMap); SA.EndedByScene(SA.Cur); }
+                if (scene != null) { JawaBenchSceneTick.ArmStep(scene, Find.CurrentMap); SA.EndedByScene(run); }
                 return null;
             });
             if (err != null) return err;
-            // RIMMANDRAKE_BOUND_BRIDGE_MAIN_THREAD_WORK (GPT c06.F10): wait on and answer from THIS call's run; SA.Cur
-            // is replaced by the next advance, whose state and numbers this reply used to report as its own.
-            var run = SA.Cur;
+            // The next advance can replace SA.Cur before this continuation resumes.
             var sw = System.Diagnostics.Stopwatch.StartNew();
             while ((run.State == "running" || (run.Scene != null && run.Scene.Stage != "closed")) && sw.ElapsedMilliseconds < timeoutMs)
                 await Task.Delay(100, cancellationToken).ConfigureAwait(false);
