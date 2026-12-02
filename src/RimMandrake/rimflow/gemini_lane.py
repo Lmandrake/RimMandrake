@@ -16,7 +16,7 @@ AUGUR_POOL_MAP = {"gemini models": POOL, "claude and gpt models": CLAUDE_POOL}
 WORK_DESKTOP = "Work Desktop"
 WORKER = Path("infrastructure/agents/gemini_worker")
 
-# Models listed by `agy models` (non-orchestrator); checked offline in tests and as fast path live.
+# Model catalog fixture for offline simulations.
 KNOWN_GEMINI_MODELS = frozenset((
     "gemini-4-neon-high", "gemini-4-neon-xhigh", "gemini-4-neon-medium", "gemini-4-neon-low",
     "gemini-4-carbon-high", "gemini-4-carbon-medium", "gemini-4-carbon-low",
@@ -97,12 +97,14 @@ def usable_model(model, *, listed=None):
         return False
     if "orchestrator" in model:
         return False
-    if listed is not None:
-        return model in listed
-    if model in KNOWN_MODELS:
-        return True
-    live = listed_models()
-    return bool(live and model in live)
+    if listed is None:
+        import test_process
+
+        if test_process.under_test() or os.environ.get(test_process.DOOR_MARK):
+            listed = KNOWN_MODELS
+        else:
+            listed = listed_models(refresh=True)
+    return listed is not None and model in listed
 
 
 def augur_snapshot_path():

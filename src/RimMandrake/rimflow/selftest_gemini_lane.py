@@ -17,6 +17,30 @@ def t_a_gemini_run_requires_a_gemini_model():
             assert GL.run(work, "blind brief", model, work, None, runner=never)["state"] == "refused"
 
 
+def t_live_model_list_controls_admission():
+    from unittest.mock import patch
+
+    import test_process
+
+    model = "claude-opus-5-5-high"
+    calls = []
+
+    def runner(argv, **kwargs):
+        calls.append(argv)
+        return CompletedProcess(argv, 0, "done", "")
+
+    with TemporaryDirectory() as work, patch.object(test_process, "under_test", return_value=False), \
+            patch.dict("os.environ", {test_process.DOOR_MARK: ""}), \
+            patch.object(GL, "listed_models") as listed:
+        for reading in (frozenset({GL.DEFAULT_MODEL}), None):
+            listed.return_value = reading
+            result = GL.run(work, "blind brief", model, work, None, runner=runner)
+            assert result["state"] == "refused" and not calls, (result, calls)
+        listed.return_value = frozenset({model})
+        result = GL.run(work, "blind brief", model, work, None, runner=runner)
+        assert result["state"] == "whole_returned" and len(calls) == 1, (result, calls)
+
+
 def t_a_fresh_read_returns_one_verified_record():
     with TemporaryDirectory() as work:
         called = []
@@ -224,7 +248,8 @@ def t_agy_claude_model_is_admitted_and_booked_to_its_own_pool():
 
 
 def main():
-    tests = (t_a_gemini_run_requires_a_gemini_model, t_a_fresh_read_returns_one_verified_record,
+    tests = (t_a_gemini_run_requires_a_gemini_model, t_live_model_list_controls_admission,
+             t_a_fresh_read_returns_one_verified_record,
              t_one_gemini_account_has_unmeasured_allowance,
              t_agy_claude_model_is_admitted_and_booked_to_its_own_pool)
     for test in tests:
