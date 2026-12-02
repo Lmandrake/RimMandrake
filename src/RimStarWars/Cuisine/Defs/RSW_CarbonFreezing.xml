@@ -41,10 +41,9 @@
     <fillPercent>0.5</fillPercent>
     <useHitPoints>True</useHitPoints>
     <graphicData>
-      <texPath>Things/Building/SerumCentrifuge/SerumCentrifuge</texPath>
+      <texPath>Things/Building/RSW_CarbonFreezingPress/RSW_CarbonFreezingPress</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(3,3)</drawSize>
-      <color>(150,170,185)</color>
       <damageData>
         <cornerTL>Damage/Corner</cornerTL>
         <cornerTR>Damage/Corner</cornerTR>
@@ -107,10 +106,9 @@
     <label>carbonite charge</label>
     <description>A sealed canister of carbonite gas mix, enough to freeze one batch in a carbon-freezing press.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chemfuel</texPath>
+      <texPath>Things/Item/Resource/RSW_CarboniteCharge</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.85</drawSize>
-      <color>(120,135,150)</color>
     </graphicData>
     <stackLimit>25</stackLimit>
     <statBases>
@@ -129,9 +127,7 @@
 
   <ThingDef Name="RSW_CarbonitePackBase" ParentName="ResourceBase" Abstract="True" MayRequire="mandrake.rm.coldstorage">
     <graphicData>
-      <texPath>Things/Item/Resource/ReinforcedBarrel/ReinforcedBarrel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(110,120,130)</color>
     </graphicData>
     <stackLimit>1</stackLimit>
     <tradeability>Sellable</tradeability>
@@ -162,24 +158,36 @@
 
   <ThingDef ParentName="RSW_CarbonitePackBase" MayRequire="mandrake.rm.coldstorage">
     <defName>RSW_CarbonitePack_Meat</defName>
+    <graphicData>
+      <texPath>Things/Item/Resource/RSW_CarbonitePack/RSW_CarbonitePack_Meat</texPath>
+    </graphicData>
     <label>carbonite meat pack</label>
     <description>Raw meat encased in a block of carbonite. It never rots while frozen; thaw it at a carbon-freezing press to get the meat back exactly as it went in.</description>
   </ThingDef>
 
   <ThingDef ParentName="RSW_CarbonitePackBase" MayRequire="mandrake.rm.coldstorage">
     <defName>RSW_CarbonitePack_Fish</defName>
+    <graphicData>
+      <texPath>Things/Item/Resource/RSW_CarbonitePack/RSW_CarbonitePack_Fish</texPath>
+    </graphicData>
     <label>carbonite fish pack</label>
     <description>Raw fish encased in a block of carbonite. It never rots while frozen; thaw it at a carbon-freezing press to get the fish back exactly as it went in.</description>
   </ThingDef>
 
   <ThingDef ParentName="RSW_CarbonitePackBase" MayRequire="mandrake.rm.coldstorage">
     <defName>RSW_CarbonitePack_Produce</defName>
+    <graphicData>
+      <texPath>Things/Item/Resource/RSW_CarbonitePack/RSW_CarbonitePack_Produce</texPath>
+    </graphicData>
     <label>carbonite produce pack</label>
     <description>Raw plant food encased in a block of carbonite. It never rots while frozen; thaw it at a carbon-freezing press to get the produce back exactly as it went in.</description>
   </ThingDef>
 
   <ThingDef ParentName="RSW_CarbonitePackBase" MayRequire="mandrake.rm.coldstorage">
     <defName>RSW_CarbonitePack_Meal</defName>
+    <graphicData>
+      <texPath>Things/Item/Resource/RSW_CarbonitePack/RSW_CarbonitePack_Meal</texPath>
+    </graphicData>
     <label>carbonite meal pack</label>
     <description>Cooked meals encased in a block of carbonite. They never rot while frozen; thaw the pack at a carbon-freezing press to get the meals back. Now and then a meal comes out of the thaw carbon-burnt.</description>
   </ThingDef>
@@ -189,8 +197,8 @@
     <label>blast-chilled cream</label>
     <description>Milk flash-chilled in a carbon-freezing press until it thickens into a sweet, half-frozen cream. It keeps far longer than fresh milk.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Milk</texPath>
-      <color>(235,240,250)</color>
+      <texPath>Things/Item/Resource/RSW_BlastChilledCream</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <socialPropernessMatters>true</socialPropernessMatters>
     <statBases>
@@ -227,9 +235,8 @@
     <label>carbon-burnt meal</label>
     <description>A meal that came out of a carbonite thaw scorched by the cold: still nourishing, but it tastes of metal.</description>
     <graphicData>
-      <texPath>Things/Item/Meal/Simple</texPath>
-      <graphicClass>Graphic_MealVariants</graphicClass>
-      <color>(150,150,160)</color>
+      <texPath>Things/Item/Meal/RSW_CarbonBurntMeal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
       <MarketValue>8</MarketValue>
@@ -274,11 +281,48 @@
     <prioritizeSustains>true</prioritizeSustains>
   </WorkGiverDef>
 
+  <!-- ================================ Carbon steam ================================ -->
+  <!-- Cold vapour that rolls off the chamber while a batch freezes (spec section 7, "a carbon-steam mote"). A plain Mote
+       shader: the steam is not a light. Every bill of the press shows it (effectWorking on RSW_CarbonFreezeRecipeBase, RSW_MakeCarboniteCharge and
+       RSW_BlastChillMilk). -->
+
+  <FleckDef ParentName="FleckBase_Thrown" MayRequire="mandrake.rm.coldstorage">
+    <defName>RSW_Fleck_CarbonSteam</defName>
+    <graphicData>
+      <texPath>Things/Mote/RSW_CarbonSteam</texPath>
+      <shaderType>Mote</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.3</fadeInTime>
+    <solidTime>0.5</solidTime>
+    <fadeOutTime>1.6</fadeOutTime>
+    <growthRate>0.4</growthRate>
+  </FleckDef>
+
+  <EffecterDef MayRequire="mandrake.rm.coldstorage">
+    <defName>RSW_CarbonSteam</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>RSW_Fleck_CarbonSteam</fleckDef>
+        <spawnLocType>OnSource</spawnLocType>
+        <chancePerTick>0.06</chancePerTick>
+        <positionRadius>0.35</positionRadius>
+        <positionOffset>(0, 0, 0.3)</positionOffset>
+        <scale>0.8~1.3</scale>
+        <angle>-15~25</angle>
+        <speed>0.2~0.4</speed>
+        <rotationRate>-15~15</rotationRate>
+      </li>
+    </children>
+  </EffecterDef>
+
   <!-- ================================ Recipes ================================ -->
 
   <RecipeDef ParentName="RM_SealRecipeBase" Name="RSW_CarbonFreezeRecipeBase" Abstract="True" MayRequire="mandrake.rm.coldstorage">
     <workerClass>RimMandrake.ColdStorage.RecipeWorker_Encase</workerClass>
     <workAmount>600</workAmount>
+    <effectWorking>RSW_CarbonSteam</effectWorking>
     <recipeUsers>
       <li>RSW_CarbonFreezingPress</li>
     </recipeUsers>
@@ -526,7 +570,7 @@
     <workAmount>800</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
-    <effectWorking>Cook</effectWorking>
+    <effectWorking>RSW_CarbonSteam</effectWorking>
     <soundWorking>Recipe_Machining</soundWorking>
     <ingredients>
       <li>
@@ -573,6 +617,7 @@
     <description>Flash-chill milk into blast-chilled cream, which keeps far longer. Needs no carbonite charge.</description>
     <jobString>Blast-chilling milk.</jobString>
     <workAmount>400</workAmount>
+    <effectWorking>RSW_CarbonSteam</effectWorking>
     <ingredientValueGetterClass>IngredientValueGetter_Volume</ingredientValueGetterClass>
     <ingredients>
       <li>
