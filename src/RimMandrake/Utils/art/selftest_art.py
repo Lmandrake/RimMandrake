@@ -101,6 +101,11 @@ def main():
     check(r2.get("new_events") == 0, "disk backfill is idempotent (deterministic ids)")
 
     # install refuses without a ruling, and for a bytes-not-in-store sha
+    try:
+        L.install(mod, rel, "0" * 64, owner_said="missing bytes")
+        check(False, "install for a bytes-not-in-store sha refused")
+    except L.Refused as e:
+        check("not in the art store" in str(e), f"install for a bytes-not-in-store sha refused ({e})")
     L.store_put_bytes(blue)
     try:
         L.install(mod, rel, sblue)
@@ -140,8 +145,13 @@ def main():
     try:
         L.install(mod, rel, sred, owner_said="x")
         check(False, "a purged picture cannot be installed")
-    except L.Refused:
-        check(True, "a purged picture cannot be installed")
+    except L.Refused as e:
+        check("purged" in str(e), f"a purged picture cannot be installed ({e})")
+    try:
+        L.install(mod, rel, sred, owner_said="x", data=red, dry_run=True)
+        check(False, "a purged picture cannot be installed even when bytes are supplied directly")
+    except L.Refused as e:
+        check("purged" in str(e), f"a purged picture cannot be installed even when bytes are supplied directly ({e})")
 
     # ingest: untouched prefill refused; touched rows -> owner rulings + purges
     import ingest
