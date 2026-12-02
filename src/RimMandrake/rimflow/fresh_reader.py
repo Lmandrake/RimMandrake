@@ -176,11 +176,7 @@ def owed_paths(sha, paths, holds_fn=None, look_fn=None):
 def sealed_look(root, sha, paths, mod=None):
     import judge_beside as JB
 
-    record = JB.has_sealed_look(sha, paths, root=root, mod=mod)
-    if not record:
-        return None
-    body = {key: value for key, value in record.items() if key != "seal_sha256"}
-    return record if record.get("seal_sha256") == beside.digest(body) else None
+    return JB.has_sealed_look(sha, paths, root=root, mod=mod)
 
 
 def covered_elsewhere(root, sha, path):

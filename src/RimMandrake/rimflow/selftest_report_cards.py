@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -1122,6 +1123,32 @@ def t_a_fix_that_a_look_has_read_gets_no_fresh_reader_ticket():
               and any("MISSING fresh reader" in m for m in miss_without),
               "a-fix-that-a-look-has-read-gets-no-fresh-reader-ticket: fresh_reader owes nothing and fast_add "
               "counts sealed look (owed=%s; with=%s; without=%s)" % (owed, miss_with_look, miss_without))
+
+
+def t_a_bad_seal_does_not_hide_an_earlier_pass():
+    root, sha, _ = _make_mod_repo()
+    path = "src/RimMandrake/%s/Kernel.cs" % MOD
+    valid = JB.seal_verdict(root, MOD, {"look_id": "valid", "commit": sha, "verdict": "PASS", "files": [path]})
+    malformed = JB.seal_verdict(root, MOD, {"look_id": "malformed", "commit": sha, "verdict": "PASS",
+                                           "files": [{"path": path}]})
+    verdicts = os.path.join(root, "design", "concepts", MOD, JB.SEALED_REL)
+    with open(verdicts, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(dict(valid, look_id="altered")) + "\n")
+    return ok(JB.has_sealed_look(sha, [path], root=root, mod=MOD) == valid
+              and FR.sealed_look(root, sha, [path], mod=MOD) == valid
+              and malformed != valid, "an altered or malformed covering row cannot hide a good earlier seal")
+
+
+def t_live_wait_uses_only_actionable_orders():
+    db = os.path.join(tempfile.mkdtemp(dir=_TMP), "control.sqlite")
+    _CONTROL.init(db)
+    with patch.dict(os.environ, {"RM_CONTROL_DB": db, "RM_DETACHED_UNIT": "rm-wait"}):
+        _CONTROL.order_runs(["rm-wait"], "warn", "save before switching", p=db)
+        warning_rc = RC.main(["wait", "--max-s", "0"])
+        _CONTROL.order_runs(["rm-wait"], "write_now", "switching now", p=db)
+        stop_rc = RC.main(["wait", "--max-s", "0"])
+    return ok(warning_rc == 4 and stop_rc == 7,
+              "CLI wait keeps waiting through a warning and returns the write-now order")
 
 
 def t_a_look_that_read_outside_its_room_is_void():
@@ -2250,7 +2277,9 @@ def t_a_check_run_again_only_for_a_new_session_is_over():
 
 
 def main(argv=None):
-    tests = [t_report_cards_use_the_delta_across_versions,
+    tests = [t_a_bad_seal_does_not_hide_an_earlier_pass,
+             t_live_wait_uses_only_actionable_orders,
+             t_report_cards_use_the_delta_across_versions,
              t_a_complete_card_ends_no_run,
              t_a_program_completes_a_card,
              t_an_unmet_reading_completes_nothing,

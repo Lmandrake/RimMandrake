@@ -27,9 +27,16 @@ Code that this page names (built by tickets 1 to 6):
 - `src/RimMandrake/rimflow/maturation_autonomy.py`: the act `autocard` (the program's completion of a card).
 - `src/RimMandrake/rimflow/control.py`: `order_runs(kind="stop")`.
 
-Code that this page will name when remaining wiring lands (in files held by other workstreams):
+The live wiring is tracked on the [Cards wiring page](../2026-12-01-cards-wiring/one_page.md).
 
-- `src/RimMandrake/rimflow/detached_helper.py`: in-unit reload wrapper (`warm_runs` workstream).
+- **live-builder-reloads-under-one-unit.** The production builder unit takes the reload path with standing rows,
+  retains the clone and game lock and spends no trial. (PLANNED: RIMMANDRAKE_WIRE_CARDS_CODE_INTO_LIVE_LAUNCH_PATH_NO_PRODUCTION_CALLER)
+- **live-judge-launch-seals-its-look.** The production launch runs judge preparation and the look beside the
+  builder. (PLANNED: RIMMANDRAKE_WIRE_CARDS_CODE_INTO_LIVE_LAUNCH_PATH_NO_PRODUCTION_CALLER)
+- **live-stops-and-entry-holds.** The production path delivers easy spot, write now and kill, and starts no work
+  on an OFF or owner-held mod. (PLANNED: RIMMANDRAKE_WIRE_CARDS_CODE_INTO_LIVE_LAUNCH_PATH_NO_PRODUCTION_CALLER)
+- **legacy-stage-path-still-advances.** Stage clients and an idle tick retain their decisions.
+  (PLANNED: RIMMANDRAKE_WIRE_CARDS_CODE_INTO_LIVE_LAUNCH_PATH_NO_PRODUCTION_CALLER)
 
 Each promise is owed a test of the same name in one tests file, `src/RimMandrake/rimflow/selftest_report_cards.py`.
 Each promise that is not built yet names the item that builds it as `(PLANNED: <ITEM>)`.
@@ -297,6 +304,9 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ### The builder run and its reload
 
+- **live-wait-uses-only-actionable-orders.** The wait command returns for a write-now or easy-spot order. An account
+  warning leaves it waiting and is still delivered by the account hook.
+
 - **a-reload-keeps-the-unit.**
   A session that ends with "state saved, restart me" is followed by a fresh session in the same unit, the same clone
   and under the same game lock.
@@ -394,7 +404,8 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 ## Offline simulation: yes
 
 The tick's launch decision and the judge loop are simulated offline as the real code against a fake clock, planted
-facts and a fake judge that returns planted verdicts (`design.md` §13). The fork and the prompt cache are measured
-live (`fork_measure.py`). The reload inside the unit is shown once live on a planted case.
+facts and a fake judge that returns planted verdicts (`design.md` §13). The same approach can test the production
+unit reload and stop decisions using a fake session process, a fixture control store and a fake game transport.
+The fork and the prompt cache are measured live (`fork_measure.py`).
 
 Later lists beside this page: `polish.md` (none yet); `next_version.md` (none yet).

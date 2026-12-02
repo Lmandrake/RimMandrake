@@ -866,8 +866,7 @@ def seal_verdict(root, mod, record, mod_ledger_seal=None):
     rec["writer"] = "JUDGE.%s" % rec["look_id"]
     rec["sealed"] = True
     rec["sealed_at"] = rec.get("sealed_at") or iso()
-    canonical = json.dumps(rec, sort_keys=True, ensure_ascii=False)
-    rec["seal_sha256"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    rec["seal_sha256"] = _seal_digest(rec)
     p = os.path.join(root, "design", "concepts", mod, SEALED_REL)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "a", encoding="utf-8") as fh:
@@ -875,6 +874,11 @@ def seal_verdict(root, mod, record, mod_ledger_seal=None):
     if mod_ledger_seal:
         mod_ledger_seal(rec)
     return rec
+
+
+def _seal_digest(record):
+    body = {key: value for key, value in record.items() if key != "seal_sha256"}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 def read_sealed_verdicts(root, mod=None):
@@ -916,11 +920,20 @@ def has_sealed_look(sha, paths=None, root=REPO, mod=None):
         c = str(rec.get("commit") or "").lower()
         if not c or not (c == want or c.startswith(want) or want.startswith(c)):
             continue
-        if not want_paths:
-            return rec
-        covered = set(rec.get("files") or ()) | set(rec.get("paths") or ())
-        if want_paths <= covered:
-            return rec
+        covered = set()
+        for field in ("files", "paths"):
+            entries = rec.get(field, [])
+            if not isinstance(entries, list) or any(not isinstance(path, str) for path in entries):
+                break
+            covered.update(entries)
+        else:
+            if not want_paths <= covered:
+                continue
+            try:
+                if rec.get("seal_sha256") == _seal_digest(rec):
+                    return rec
+            except UnicodeError:
+                continue
     return None
 
 

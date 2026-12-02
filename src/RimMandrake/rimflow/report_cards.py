@@ -720,7 +720,8 @@ def unit_stop_check(unit, db_path=None):
         try:
             conn = C.connect(db_path, read_only=True)
             row = conn.execute(
-                "SELECT mode, why FROM stops WHERE unit=? AND state IN ('pending','seen') ORDER BY id DESC LIMIT 1",
+                "SELECT mode, why FROM stops WHERE unit=? AND state IN ('pending','seen') "
+                "AND mode IN ('write_now','at_easy_spot') ORDER BY id DESC LIMIT 1",
                 (u,),
             ).fetchone()
             if row:

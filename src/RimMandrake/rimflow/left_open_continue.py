@@ -454,7 +454,7 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
         reloaded = {"ts": "its result text", "text": reload_said}
     item_open = bool(state) and state not in TERMINAL
     kind = None
-    if item_open and reloaded and (not noted or RELOAD_PHRASE in str(noted.get("text") or "").lower()):
+    if item_open and reloaded and (not noted or DH._epoch(reloaded.get("ts")) >= DH._epoch(noted.get("ts"))):
         target, kind, noted = item, "reload", reloaded
     elif item_open and (noted or open_lane or cap):
         target = item

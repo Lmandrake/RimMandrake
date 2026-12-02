@@ -1075,6 +1075,12 @@ def t_a_context_reload_continues_fresh_without_owed_or_daily_limit():
     cl = LOC.continued_line(rec["unit"], rec, p, "u-next", None, None, "reloading context fresh")
     check("a-context-reload-continues-fresh: conductor line claims no daily limit",
           "of at most" not in cl and "reload" in cl.lower(), cl)
+    old = dict(rnote, ts=DH.iso(T0 + 61400), text="LEFT OPEN: finish the remaining checks")
+    newer = dict(old, ts=DH.iso(T0 + 61600))
+    for note, expected in ((old, True), (newer, False)):
+        reading, _ = go(rec, {"state": "claimed", "notes": [rnote, note]}, now=T0 + 61700)
+        check("the newest continuation note wins (%s)" % note["ts"],
+              (reading.get("kind") == "reload") == expected, str(reading))
     # A 2nd, 3rd, and 4th reload in 24 h still continue (never owed-alarm, never blocked by MAX_PER_DAY)
     prev = rec
     for i in range(1, LOC.MAX_PER_DAY + 2):
