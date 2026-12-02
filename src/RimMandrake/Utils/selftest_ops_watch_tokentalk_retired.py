@@ -14,13 +14,16 @@ role.arbiter) raises no silent flag; (2) a configured group's series that goes U
 
     python3 src/RimMandrake/Utils/selftest_ops_watch_tokentalk_retired.py
 """
+import copy
 import os
+import shutil
 import sys
 import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-os.environ["RM_OPS_WATCH_DIR"] = tempfile.mkdtemp(prefix="selftest_ops_watch_tokentalk_retired_")
+TMP = tempfile.mkdtemp(prefix="selftest_ops_watch_tokentalk_retired_")
+os.environ["RM_OPS_WATCH_DIR"] = TMP
 import ops_watch as ow  # noqa: E402
 
 FAILS = []
@@ -34,35 +37,46 @@ def ok(cond, what, got=None):
         FAILS.append(what)
 
 
-R = ow.load_rules()
-R["token_talk"]["roles"] = ["designer"]       # one measured group for the cases; the shipped list is empty today
-groups = ow.tt_groups(R)
-ok("BENCH" not in groups and "role.conductor" not in groups and "role.arbiter" not in groups,
-   "token_talk measures neither BENCH, the conductor role nor the deleted arbiter", groups)
+def main():
+    R = ow.load_rules()
+    shipped = ow.tt_groups(R)
+    ok("BENCH" not in shipped and "role.conductor" not in shipped and "role.arbiter" not in shipped,
+       "token_talk measures neither BENCH, the conductor role nor the deleted arbiter", shipped)
 
-ghosts = ["tokentalk.BENCH.share", "tokentalk.commits.BENCH.share", "tokentalk.role.conductor.share",
-          "tokentalk.role.arbiter.share"]
-live = ["tokentalk.%s.share" % g for g in groups]
-lm = {k: NOW - 30 * HOUR for k in ghosts + live}    # all last MEASURED 30 h ago, well past tokentalk's 6 h limit
+    ghosts = ["tokentalk.BENCH.share", "tokentalk.commits.BENCH.share", "tokentalk.role.conductor.share",
+              "tokentalk.role.arbiter.share"]
 
-# (1) the ghosts are gone from this pass (not reported); the collector itself still runs and reports its live groups
-points = {k: ow.M(3.0, "% of reports") for k in live}
-silent = {f["key"] for f in ow.andon(points, {}, lm, R, NOW) if f["rule"] == "silent"}
-for k in ghosts:
-    ok(k not in silent, "1: %s, retired with its group, raises no silent flag" % k, sorted(silent))
+    # (1) on the unmutated live rules, the ghosts are gone from this pass (not reported) and raise no silent flag
+    lm_live = {k: NOW - 30 * HOUR for k in ghosts}    # last MEASURED 30 h ago, well past tokentalk's 6 h limit
+    silent = {f["key"] for f in ow.andon({}, {}, lm_live, R, NOW) if f["rule"] == "silent"}
+    for k in ghosts:
+        ok(k not in silent, "1: %s, retired with its group, raises no silent flag" % k, sorted(silent))
 
-# (2) a configured group's series gone blind still raises one, reported UNMEASURED or not reported at all
-blind = live[0]
-pts2 = dict(points, **{blind: ow.U("3 report(s) in the window, under min_reports 5", "% of reports")})
-silent2 = {f["key"] for f in ow.andon(pts2, {}, lm, R, NOW) if f["rule"] == "silent"}
-ok(blind in silent2, "2: %s (configured) UNMEASURED past its limit is still silent" % blind, sorted(silent2))
-pts3 = {k: p for k, p in points.items() if k != blind}
-silent3 = {f["key"] for f in ow.andon(pts3, {}, lm, R, NOW) if f["rule"] == "silent"}
-ok(blind in silent3, "2: %s (configured) no longer reported is still silent" % blind, sorted(silent3))
+    # (2) a configured group's series gone blind still raises one, reported UNMEASURED or not reported at all
+    R2 = copy.deepcopy(R)
+    R2["token_talk"]["roles"] = ["designer"]       # one measured group for the cases; the shipped list is empty today
+    live = ["tokentalk.%s.share" % g for g in ow.tt_groups(R2)]
+    lm = {k: NOW - 30 * HOUR for k in ghosts + live}
+    points = {k: ow.M(3.0, "% of reports") for k in live}
+    blind = live[0]
+    pts2 = dict(points, **{blind: ow.U("3 report(s) in the window, under min_reports 5", "% of reports")})
+    silent2 = {f["key"] for f in ow.andon(pts2, {}, lm, R2, NOW) if f["rule"] == "silent"}
+    ok(blind in silent2, "2: %s (configured) UNMEASURED past its limit is still silent" % blind, sorted(silent2))
+    pts3 = {k: p for k, p in points.items() if k != blind}
+    silent3 = {f["key"] for f in ow.andon(pts3, {}, lm, R2, NOW) if f["rule"] == "silent"}
+    ok(blind in silent3, "2: %s (configured) no longer reported is still silent" % blind, sorted(silent3))
 
-# (3) no hand-kept per-key skip left to rot
-skip = R["silent"]["skip"]
-ok(not [s for s in skip if s.startswith("tokentalk.")], "3: silent.skip names no tokentalk key by hand", skip)
+    # (3) no hand-kept per-key skip left to rot
+    skip = R["silent"]["skip"]
+    ok(not [s for s in skip if s.startswith("tokentalk.")], "3: silent.skip names no tokentalk key by hand", skip)
 
-print("%d failure(s)" % len(FAILS))
-sys.exit(1 if FAILS else 0)
+    print("%d failure(s)" % len(FAILS))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    try:
+        rc = main()
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
+    sys.exit(rc)
