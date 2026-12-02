@@ -24,7 +24,7 @@ import re
 import subprocess
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", ".."))
 HEX = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 # replacement refs would let `cat-file` hand back other bytes than the tree holds
 GIT_ENV = dict(os.environ, GIT_NO_REPLACE_OBJECTS="1")
@@ -87,13 +87,15 @@ def main():
     a = ap.parse_args()
     paths = []
     for p in a.paths:  # ledger keys are repo-relative, '/'-separated
-        try:
-            rel = os.path.relpath(os.path.abspath(p), ROOT).replace(os.sep, "/")
-        except ValueError:  # another Windows drive
-            rel = ".."
         if "\n" in p or "\r" in p:
             print("FAIL: a path with a line break cannot go through git's line protocol: %r" % p)
             return 2
+        norm = os.path.normpath(os.path.abspath(p))
+        target = os.path.join(os.path.realpath(os.path.dirname(norm)), os.path.basename(norm))
+        try:
+            rel = os.path.relpath(target, ROOT).replace(os.sep, "/")
+        except ValueError:  # another Windows drive
+            rel = ".."
         if rel == ".." or rel.startswith("../"):
             print("FAIL: %s is outside the repository" % p)
             return 2

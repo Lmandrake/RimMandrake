@@ -27,6 +27,9 @@ def check(cond, what):
 
 def main():
     root = tempfile.mkdtemp(prefix="crsince_")
+    sym_parent = tempfile.mkdtemp(prefix="crsince_sym_")
+    sym_root = os.path.join(sym_parent, "repo_link")
+    os.symlink(root, sym_root)
     try:
         def g(*a):
             return subprocess.run(["git", "-C", root] + list(a), check=True,
@@ -80,6 +83,16 @@ def main():
         check(r.returncode == 1, "one failing path fails the run")
         r = run("--after", fix, os.path.join(root, "b.py"))
         check(r.returncode == 0, "an absolute path finds the repo-relative mark")
+        # symlinked repo path: relative path (cwd resolves symlink) and symlinked absolute path both resolve inside ROOT
+        r = subprocess.run([sys.executable, os.path.join(sym_root, "src/RimMandrake/Utils/code_review_since.py"),
+                            "--after", fix, "b.py"], capture_output=True, text=True, cwd=sym_root)
+        check(r.returncode == 0 and "PASS" in r.stdout, "relative path passes when script is invoked through a symlinked repo")
+        r = subprocess.run([sys.executable, os.path.join(os.path.realpath(root), "src/RimMandrake/Utils/code_review_since.py"),
+                            "--after", fix, os.path.join(sym_root, "b.py")], capture_output=True, text=True, cwd=root)
+        check(r.returncode == 0 and "PASS" in r.stdout, "symlinked absolute path passes when script is invoked via realpath")
+        r = subprocess.run([sys.executable, os.path.join(sym_root, "src/RimMandrake/Utils/code_review_since.py"),
+                            "--after", fix, "../outside.py"], capture_output=True, text=True, cwd=sym_root)
+        check(r.returncode == 2, "outside relative path is still refused through a symlinked repo")
         # a merge that leaves c.py unchanged is still a candidate commit
         g("checkout", "-q", "-b", "x", fix)
         write("e.py", "e\n")
@@ -130,6 +143,7 @@ def main():
         r = run("--after", "nosuchref", "b.py")
         check(r.returncode == 2, "an unknown --after is a usage error")
     finally:
+        shutil.rmtree(sym_parent, ignore_errors=True)
         shutil.rmtree(root, ignore_errors=True)
     print("RESULT: %s" % ("FAIL (%d)" % len(FAILS) if FAILS else "PASS"))
     return 1 if FAILS else 0
