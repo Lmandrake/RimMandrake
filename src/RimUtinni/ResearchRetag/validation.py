@@ -62,7 +62,6 @@ Still not proven / likely first-live-run corrections:
      for a live def check by construction.
 """
 from modcheck import Suite, ExpectationFailed
-from modcheck.suite import Precondition
 
 suite = Suite("ResearchRetag")
 suite.toggles = []
@@ -119,6 +118,8 @@ def own_tab_defs(t):
         pairs = ";".join("ResearchTabDef/%s" % name for name in TAB_DEFS)
         r = t.bridge_call("jawa/get_defs", defs=pairs, fields="label,generalTitle")
         if _live(t):
+            if not (r or {}).get("success"):
+                raise ExpectationFailed("UNMEASURED: jawa/get_defs did not answer: %r" % (r,))
             rows = {row.get("defName"): row for row in (r or {}).get("defs") or []}
             not_found = (r or {}).get("notFound") or []
             bad = []
@@ -127,7 +128,9 @@ def own_tab_defs(t):
             for name, expect_label in TAB_DEFS.items():
                 row = rows.get(name)
                 if row is None:
-                    continue  # already covered by not_found above
+                    if not not_found:
+                        bad.append("%s: missing from get_defs reply" % name)
+                    continue
                 got_label = (row.get("fields") or {}).get("label")
                 if got_label != expect_label:
                     bad.append("%s: expected label=%r, got %r" % (name, expect_label, got_label))
@@ -153,6 +156,8 @@ def core_rows_retagged(t):
         r = t.bridge_call("jawa/get_defs", defs=pairs,
                           fields="baseCost,techLevel,tab,prerequisites")
         if _live(t):
+            if not (r or {}).get("success"):
+                raise ExpectationFailed("UNMEASURED: jawa/get_defs did not answer: %r" % (r,))
             rows = {row.get("defName"): row for row in (r or {}).get("defs") or []}
             not_found = (r or {}).get("notFound") or []
             bad = []
@@ -165,6 +170,8 @@ def core_rows_retagged(t):
             for name, expect in CORE_RETAG_ROWS.items():
                 row = rows.get(name)
                 if row is None:
+                    if not not_found:
+                        bad.append("%s: missing from get_defs reply" % name)
                     continue
                 fields = row.get("fields") or {}
                 for field, expect_value in expect.items():
@@ -252,10 +259,10 @@ def own_prereq_graph_static(t):
             from def_diff import iter_live_defs
             import os as _os
             known = set(d.get("defName") for d in iter_live_defs(_os.path.join(_GP.DEF_DUMP, "defs", "ResearchProjectDef.json")))
-        except Exception as e:      # no dump on this machine: say so, never pass
-            raise Precondition("no readable def dump for ResearchProjectDef: %s" % e)
+        except Exception as e:      # no dump on this machine: say so, never pass or fail
+            raise ExpectationFailed("UNMEASURED: no readable def dump for ResearchProjectDef: %s" % e)
         if len(known) < 200 or "Electricity" not in known:
-            raise Precondition("the def dump's ResearchProjectDef list is blind: %d names" % len(known))
+            raise ExpectationFailed("UNMEASURED: the def dump's ResearchProjectDef list is blind: %d names" % len(known))
         cycles, dangling = prereq_findings(graph, known)
         if cycles or dangling:
             raise ExpectationFailed("prerequisite cycles %s; prerequisites naming no loaded project %s" % (cycles, dangling))
@@ -323,10 +330,10 @@ def hearth_layout_static(t):
             import os as _os
             rows = _json.load(open(_os.path.join(_GP.DEF_DUMP, "defs", "ResearchProjectDef.json"), encoding="utf-8"))["defs"]
         except Exception as e:
-            raise Precondition("no readable def dump for ResearchProjectDef: %s" % e)
+            raise ExpectationFailed("UNMEASURED: no readable def dump for ResearchProjectDef: %s" % e)
         nodes = effective_tab_nodes(rows, "RUT_Tree_Hearth", patched_view_coords())
         if len(nodes) < 20 or "CarpetMaking" not in [n[0] for n in nodes]:
-            raise Precondition("the dump's Hearth tab is blind: %d nodes" % len(nodes))
+            raise ExpectationFailed("UNMEASURED: the dump's Hearth tab is blind: %d nodes" % len(nodes))
         bad = tab_overlaps(nodes)
         if bad:
             raise ExpectationFailed("%d overlapping Hearth pairs: %s" % (len(bad), bad[:6]))
@@ -433,7 +440,7 @@ def _load_rows():
         import game_paths as _GP
         data = _json.load(open(_os.path.join(_GP.DEF_DUMP, "defs", "ResearchProjectDef.json"), encoding="utf-8"))["defs"]
     except Exception as e:
-        raise Precondition("no readable def dump for ResearchProjectDef: %s" % e)
+        raise ExpectationFailed("UNMEASURED: no readable def dump for ResearchProjectDef: %s" % e)
     return dict((d["defName"], d) for d in data)
 
 
@@ -449,27 +456,32 @@ def retag_rows_vs_dump(t):
     """The ~830 retag values and 31 prerequisite removals hold in the dump of a load that ran this mod; the known
     unheld rows (KNOWN_UNHELD) are pinned; forceLoadAfter names every donor owner. Pure static + dump; same verdict offline."""
     exp, targets = patch_expectations()
-    rows = _load_rows()
+    rows = None
     with t.component("patch_files_and_dump_are_readable", beyond_toggle=True):
-        if len(exp) < 600 or len(targets) < 380 or "Electricity" not in rows or len(rows) < 300:
-            raise ExpectationFailed("blind parse: %d expectations over %d targets, %d dump rows" % (len(exp), len(targets), len(rows)))
-    held, checked, bad = retag_findings(exp, rows)
+        if t._guard():
+            rows = _load_rows()
+            if len(exp) < 600 or len(targets) < 380 or "Electricity" not in rows or len(rows) < 300:
+                raise ExpectationFailed("blind parse: %d expectations over %d targets, %d dump rows" % (len(exp), len(targets), len(rows)))
+    held, checked, bad = retag_findings(exp, rows) if rows is not None else (0, 0, [])
     with t.component("dump_was_captured_with_this_patch_applied", beyond_toggle=True):
-        if checked < 300:
-            raise ExpectationFailed("only %d expectations meet a dump row: blind" % checked)
-        if held < 0.9 * checked:
-            raise Precondition("UNMEASURED: only %d of %d retag values hold in the dump, so it predates this patch" % (held, checked))
+        if t._guard():
+            if checked < 300:
+                raise ExpectationFailed("only %d expectations meet a dump row: blind" % checked)
+            if held < 0.9 * checked:
+                raise ExpectationFailed("UNMEASURED: only %d of %d retag values hold in the dump, so it predates this patch" % (held, checked))
     with t.component("every_retag_value_and_prereq_removal_holds_in_the_dump", beyond_toggle=True):
-        if bad:
+        if t._guard() and bad:
             raise ExpectationFailed("%d retag values did not hold live: %s" % (len(bad), "; ".join(bad[:5])))
     with t.component("known_unheld_rows_are_still_unheld", beyond_toggle=True):
-        pin = unheld_findings(exp, rows)
-        if pin:
-            raise ExpectationFailed("; ".join(pin[:4]))
+        if t._guard():
+            pin = unheld_findings(exp, rows)
+            if pin:
+                raise ExpectationFailed("; ".join(pin[:4]))
     with t.component("force_load_after_names_every_donor_owner", beyond_toggle=True):
-        missing = load_order_findings(targets, rows, _force_load_after())
-        if missing:
-            raise ExpectationFailed("%d owners of patched projects are not in forceLoadAfter, so their patches may land after ours: %s" % (len(missing), missing))
+        if t._guard():
+            missing = load_order_findings(targets, rows, _force_load_after())
+            if missing:
+                raise ExpectationFailed("%d owners of patched projects are not in forceLoadAfter, so their patches may land after ours: %s" % (len(missing), missing))
 
 
 # ---- techprint gating (TECHPRINT_FACTION_GATING_1 A5) -------------------------------------------------------------
@@ -559,7 +571,7 @@ def _dump_manifest():
         import game_paths as _GP
         return _json.load(open(_os.path.join(_GP.DEF_DUMP, "manifest.json"), encoding="utf-8-sig"))
     except Exception as e:
-        raise Precondition("no readable def dump manifest: %s" % e)
+        raise ExpectationFailed("UNMEASURED: no readable def dump manifest: %s" % e)
 
 
 def _patch_utc():
@@ -580,20 +592,24 @@ def techprint_gating_vs_dump(t):
     """Each faction-held row of the manifest is held in the dump by exactly its patched factions, and each common row
     has no techprint. Pure static + dump; same verdict offline. A dump from before the patch reads UNMEASURED."""
     exp = techprint_expectations()
-    rows = _load_rows()
-    held, common, bad = techprint_findings(exp, rows)
+    rows = None
+    held, common, bad = 0, 0, []
     with t.component("techprint_patch_and_dump_are_readable", beyond_toggle=True):
-        if len(exp) < 300 or not any(w["count"] for w in exp.values()) or "Electricity" not in rows:
-            raise ExpectationFailed("blind parse: %d techprint rows, %d dump rows" % (len(exp), len(rows)))
-        if held < 1 or common < 1:
-            raise ExpectationFailed("the dump meets %d held and %d common rows: blind" % (held, common))
+        if t._guard():
+            rows = _load_rows()
+            held, common, bad = techprint_findings(exp, rows)
+            if len(exp) < 300 or not any(w["count"] for w in exp.values()) or "Electricity" not in rows:
+                raise ExpectationFailed("blind parse: %d techprint rows, %d dump rows" % (len(exp), len(rows)))
+            if held < 1 or common < 1:
+                raise ExpectationFailed("the dump meets %d held and %d common rows: blind" % (held, common))
     with t.component("dump_was_captured_with_this_techprint_patch", beyond_toggle=True):
-        stale = techprint_dump_currency(_dump_manifest(), _patch_utc())
-        if stale:       # UNMEASURED, never FAIL: the dump saw some other gating (__exit__ reads the latch)
-            t.upstream_reason = "UNMEASURED: " + stale
-            t.upstream_failed = True
+        if t._guard():
+            stale = techprint_dump_currency(_dump_manifest(), _patch_utc())
+            if stale:       # UNMEASURED, never FAIL: the dump saw some other gating (__exit__ reads the latch)
+                t.upstream_reason = "UNMEASURED: " + stale
+                t.upstream_failed = True
     with t.component("faction_held_rows_hold_their_factions_and_common_rows_have_no_print", beyond_toggle=True):
-        if bad:
+        if t._guard() and bad:
             raise ExpectationFailed("%d of %d rows do not hold their techprint gating live: %s"
                                     % (len(bad), held + common, "; ".join(bad[:5])))
 
