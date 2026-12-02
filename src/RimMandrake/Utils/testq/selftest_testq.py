@@ -263,7 +263,8 @@ def t_sweep_split():
               "together the jobs start every driver of the full sweep: %s" % sorted(names))
         n0 = len(glob.glob(os.path.join(tmp, "pending", "*.json")))
         subprocess.run([sys.executable, TESTQ, "sweep", "FlowWorks", "--by", "BENCH"],
-                       env=dict(os.environ, TESTQ_QUEUE=tmp), capture_output=True, text=True, timeout=240)
+                       env=dict(os.environ, TESTQ_QUEUE=tmp, RIMFLOW_LEDGER=os.path.join(tmp, "none.jsonl")),
+                       capture_output=True, text=True, timeout=240)
         check(len(glob.glob(os.path.join(tmp, "pending", "*.json"))) == n0, "a second sweep the same day queues nothing")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -828,8 +829,8 @@ def t_worker_schema_refresh():
         git("-C", str(origin), "commit", "-qm", "new selector", "--", files[0])
         sha = git("-C", str(origin), "rev-parse", "HEAD")
         driver = ("import sys; sys.path.insert(0, sys.argv.pop(1)); import worker as W; "
-                  "W.guard_held_by_other = lambda: None; W.preflight_job = lambda *a: None; "
-                  "W.spawn = lambda *a: None; sys.exit(W.main())")
+                  "W.boot_time = lambda: 2000.0; W.guard_held_by_other = lambda: None; "
+                  "W.preflight_job = lambda *a: None; W.spawn = lambda *a: None; sys.exit(W.main())")
 
         def remote(args, stdin=None):
             r = subprocess.run([sys.executable, "-c", driver, os.path.join(REPO, "infrastructure", "stevedesktop"),
@@ -882,28 +883,39 @@ def t_worker_schema_refresh():
 
 
 def main():
+    import pipeline_admit as PA
+    ctrl_tmp = tempfile.mkdtemp(prefix="rf_testq_ctrl_")
+    saved_env = {k: os.environ.get(k) for k in ("RM_CONTROL_DB", "RM_UNDER_SELFTEST", "RM_CONTROL_SNAPSHOT")}
+    ctrl_db = os.path.join(ctrl_tmp, "control.db")
+    PA._control().init(ctrl_db)
+    os.environ["RM_CONTROL_DB"] = ctrl_db
+    os.environ["RM_UNDER_SELFTEST"] = "1"
+    os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+    try:
+        return _run_main()
+    finally:
+        for k, v in saved_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        shutil.rmtree(ctrl_tmp, ignore_errors=True)
+
+
+def _run_main():
     t_worker_schema_refresh()
     for test in (t_wait_returns_recorded_rows, t_wait_detects_a_stale_heartbeat, t_wait_keeps_waiting_through_a_late_first_heartbeat,
                  t_wait_stops_on_unknown_or_cancelled,
                  t_wait_distinguishes_unreadable_empty_and_zero, t_wait_prints_a_short_result):
         test()
-    try:
-        t_forward_submit()
-        t_running_heartbeat()
-        t_bad_selection()
-        t_driver_sizing()
-        t_hang_guard_timeout()
-        t_cancel_acts_on_the_state_seen()
-        t_sweep_split()
-        t_fill_policy()
-        t_fill_drops_unknown_chains()
-        t_fill_plan_drops_undeclared_chain_like_the_filler()
-        t_fill_no_day_budget()
-        t_fill_brake_released_by_proof()
-        t_fill_brake_stale_companion_out_of_the_window()
-        t_result_hardening()
-    except Exception as ex:     # noqa: BLE001 - reported, the live block still runs
-        check(False, "t_fill_policy raised %s: %s" % (type(ex).__name__, ex))
+    for test in (t_forward_submit, t_running_heartbeat, t_bad_selection, t_driver_sizing, t_hang_guard_timeout,
+                 t_cancel_acts_on_the_state_seen, t_sweep_split, t_fill_policy, t_fill_drops_unknown_chains,
+                 t_fill_plan_drops_undeclared_chain_like_the_filler, t_fill_no_day_budget,
+                 t_fill_brake_released_by_proof, t_fill_brake_stale_companion_out_of_the_window, t_result_hardening):
+        try:
+            test()
+        except Exception as ex:     # noqa: BLE001 - reported, the remaining tests still run
+            check(False, "%s raised %s: %s" % (test.__name__, type(ex).__name__, ex))
     tmp = tempfile.mkdtemp(prefix="rf_testq_")
     try:
         queue, home, sheets = (os.path.join(tmp, d) for d in ("queue", "home", "sheets"))
