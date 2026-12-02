@@ -116,6 +116,11 @@ namespace RimMandrake.FlowWorks.SelfTest
                     checkedPatches++;
                 }
                 Assert(checkedPatches > 100, "the sweep reached the part-level case " + checkedPatches + " times");
+                var splitCells = new[] { 0, 1, 3, 4 };
+                var splitBeds = new[] { 4, 5, 4, 4 };
+                var split = RM_PondDepthMath.PickPatch(5, 1, splitCells, splitBeds, 4, 3);
+                Assert(split.SetEquals(new[] { 0, 1, 3 }),
+                    "after exhausting the first island, seed the next island at its lowest tied index");
             });
 
             // PondDepth_S4_head_rule_ditch_above_surface_stops and PondDepth_S3_pond_canal_pond_level_to_one_surface were deleted

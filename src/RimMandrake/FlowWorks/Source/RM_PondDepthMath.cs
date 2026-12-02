@@ -196,25 +196,47 @@ namespace RimMandrake.FlowWorks
 				}
 			}
 			long n = (long)width * height;
-			long Key(int c) => (long)(RM_BedMath.MaxStorableDepth - bedOf[c]) * n + c;
-			var remaining = new SortedSet<long>();
+			long Key(int c, int bed) => (long)(RM_BedMath.MaxStorableDepth - bed) * n + c;
+			long firstSeed = long.MaxValue;
 			foreach (KeyValuePair<int, int> kv in bedOf)
 			{
-				remaining.Add(Key(kv.Key));
+				firstSeed = Math.Min(firstSeed, Key(kv.Key, kv.Value));
 			}
+			// A connected pond needs no seed ordering beyond its deepest cell.
+			List<long> otherSeeds = null;
+			int seedIndex = 0;
 			var frontier = new SortedSet<long>();
 			var seen = new HashSet<int>();
-			while (picked.Count < r && remaining.Count > 0)
+			while (picked.Count < r && picked.Count < bedOf.Count)
 			{
 				if (frontier.Count == 0)
 				{
-					long seed = remaining.Min;
+					long seed = firstSeed;
+					if (picked.Count != 0)
+					{
+						if (otherSeeds == null)
+						{
+							otherSeeds = new List<long>(bedOf.Count - picked.Count);
+							foreach (KeyValuePair<int, int> kv in bedOf)
+							{
+								if (!picked.Contains(kv.Key))
+								{
+									otherSeeds.Add(Key(kv.Key, kv.Value));
+								}
+							}
+							otherSeeds.Sort();
+						}
+						do
+						{
+							seed = otherSeeds[seedIndex++];
+						}
+						while (picked.Contains((int)(seed % n)));
+					}
 					frontier.Add(seed);
 					seen.Add((int)(seed % n));
 				}
 				long top = frontier.Min;
 				frontier.Remove(top);
-				remaining.Remove(top);
 				int c = (int)(top % n);
 				picked.Add(c);
 				int x = c % width, z = c / width;
@@ -227,9 +249,9 @@ namespace RimMandrake.FlowWorks
 						continue;
 					}
 					int nb = nz * width + nx;
-					if (bedOf.ContainsKey(nb) && seen.Add(nb))
+					if (bedOf.TryGetValue(nb, out int bed) && seen.Add(nb))
 					{
-						frontier.Add(Key(nb));
+						frontier.Add(Key(nb, bed));
 					}
 				}
 			}
