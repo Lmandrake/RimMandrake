@@ -428,8 +428,10 @@ def judge(index, t, usings):
     return best
 
 
-_FEATURE = re.compile(r"\[(?:RimMandrake\.Shared\.)?PatchFeature\(\s*\"([^\"]*)\"(?:\s*,\s*typeof\(\s*([\w.]+)\s*\)"
-                      r"\s*,\s*\"(\w+)\")?\s*\)\]")
+_FEATURE = re.compile(
+    r"\[(?:RimMandrake\.Shared\.)?PatchFeature\(\s*\"([^\"]*)\""
+    r"(?:\s*,\s*typeof\(\s*([\w.]+)\s*\)\s*,\s*(?:\"(\w+)\"|nameof\(\s*(?:[\w.]+\.)?(\w+)\s*\)))?\s*\)\]"
+)
 _BOOLS = re.compile(r"public\s+static\s+bool\s+(\w+)\s*=")
 
 
@@ -477,9 +479,11 @@ def feature_findings(texts):
             where = "%s:%d" % (path, text.count("\n", 0, s) + 1)
             if not fm:
                 out.append(("NO_FEATURE", where, "class %s has no [PatchFeature]" % m.group(2)))
-            elif fm.group(3) and fm.group(3) not in bools:
-                out.append(("BAD_FEATURE", where, "class %s names %s.%s, not a public static bool in this mod"
-                            % (m.group(2), fm.group(2), fm.group(3))))
+            else:
+                field = fm.group(3) or fm.group(4)
+                if field and field not in bools:
+                    out.append(("BAD_FEATURE", where, "class %s names %s.%s, not a public static bool in this mod"
+                                % (m.group(2), fm.group(2), field)))
     # a stacked class gets one finding per attribute; keep the first per class
     seen, uniq = set(), []
     for v, w, d in out:
