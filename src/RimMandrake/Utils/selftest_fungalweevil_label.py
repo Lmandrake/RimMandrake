@@ -15,12 +15,13 @@ This test holds the source to that verdict:
   4. no other def under src/ uses the pick as its label or shares its four-letter
      stem in a label (the eggs, "<pick> egg (...)", are the twins' own);
   5. nor in the def dump (DUMP_ROOT/defs.sqlite, every mod incl. donors): no label
-     uses the pick, no creature label shares its stem; a missing db fails UNMEASURED;
-  6. a planted copy with the old label is caught (the instrument can see).
+     uses the pick, no creature label shares its stem; a missing db reports
+     UNMEASURED (never a PASS, and never masking real FAILs);
+  6. planted copies (src/ and synthetic dump db) are caught (the instrument can see).
 
 defNames (RM_Grellik, texture folders) are unchanged on purpose: renaming a defName
 is alias work, and a defName is never shown to a player.
-Exit 0 pass, 1 fail.
+Exit 0 pass, 1 fail, 2 unmeasured (when only the def dump db is absent).
 """
 from __future__ import annotations
 
@@ -29,7 +30,10 @@ import os
 import re
 import sqlite3
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
+
+UNMEASURED_PHRASE = "UNMEASURED, not a pass or a fail"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -99,21 +103,25 @@ def label_findings(pick, rows):
     return bad
 
 
-def dump_findings(pick):
+def dump_findings(pick, db=None, min_rows=10000):
     """The pick against every label in the def dump (all mods, ours and donors).
 
     Exact label anywhere, or a 4-letter stem clash with a creature (race-bearing
     ThingDef/PawnKindDef) label, outside the twins and their eggs. Returns
-    (findings, labels seen); an unreadable db is a finding, never a pass."""
-    sys.path.insert(0, HERE)
-    from game_paths import DUMP_ROOT
-    db = os.path.join(DUMP_ROOT, "defs.sqlite")
+    (findings, unmeasured, labels seen); an absent db is unmeasured (never a pass)."""
+    if db is None:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        from game_paths import DUMP_ROOT
+        db = os.path.join(DUMP_ROOT, "defs.sqlite")
     if not os.path.exists(db):
-        return ["UNMEASURED: no def dump db at %s (run `measure build`)" % db], 0
+        return [], ["no def dump db at %s (run `measure build`)" % db], 0
     con = sqlite3.connect("file:%s?mode=ro" % db, uri=True)
-    rows = con.execute("select def_type, def_name, lower(label), json "
-                       "from defs where label is not null and label <> ''").fetchall()
-    con.close()
+    try:
+        rows = con.execute("select def_type, def_name, lower(label), json "
+                           "from defs where label is not null and label <> ''").fetchall()
+    finally:
+        con.close()
     own = {(t, d) for d in TWINS for t in ("ThingDef", "PawnKindDef")} | {("ThingDef", e) for e in EGGS}
     # the engine's implied corpse of a twin ("<pick> corpse") is the twin's own, as its eggs are
     own |= {("ThingDef", "Corpse_" + d) for d in TWINS}
@@ -134,14 +142,59 @@ def dump_findings(pick):
             bad.append("dump %s %s label %r uses the pick" % (dtype, dn, lab))
         elif is_creature and any(w[:4] == pick[:4] for w in words if len(w) >= 4):
             bad.append("dump creature %s %s label %r shares the pick's stem" % (dtype, dn, lab))
-    if len(rows) < 10000:
+    if len(rows) < min_rows:
         bad.append("only %d labels in the dump db — it cannot see" % len(rows))
-    return bad, len(rows)
+    return bad, [], len(rows)
+
+
+def dump_planted(pick):
+    """Offline planted checks on dump_findings using a temp SQLite db."""
+    bad = []
+    with tempfile.TemporaryDirectory(prefix="selftest_fungalweevil_db_") as td:
+        db = os.path.join(td, "defs.sqlite")
+
+        def run_rows(entries, min_rows=0):
+            if os.path.exists(db):
+                os.remove(db)
+            con = sqlite3.connect(db)
+            try:
+                con.execute("create table defs (def_type text, def_name text, label text, json text)")
+                con.executemany("insert into defs values (?, ?, ?, ?)", entries)
+                con.commit()
+            finally:
+                con.close()
+            return dump_findings(pick, db=db, min_rows=min_rows)
+
+        # Own twin, egg, implied corpse, and a non-creature sharing only the stem must pass.
+        clean_rows = [
+            ("ThingDef", "RM_Grellik", pick, '{"fields": {"race": {"baseBodySize": 0.4}}}'),
+            ("PawnKindDef", "RM_Grellik", pick, '{"fields": {"race": "RM_Grellik"}}'),
+            ("ThingDef", "RM_EggFungalWeevilFertilized", pick + " egg (fert.)", "{}"),
+            ("ThingDef", "Corpse_RM_Grellik", pick + " corpse", "{}"),
+            ("ThingDef", "RM_StemChair", pick[:4] + "chair", '{"fields": {}}'),
+        ]
+        got, unm, n = run_rows(clean_rows, min_rows=0)
+        if got or unm or n != len(clean_rows):
+            bad.append("dump planted clean cases failed: findings=%r unmeasured=%r n=%d" % (got, unm, n))
+
+        # Exact pick match, creature stem clash, malformed race JSON, and too-few-rows guard must each be caught.
+        cases = [
+            ("exact pick on stranger", [("ThingDef", "RM_Other", "wild " + pick, "{}")], 0),
+            ("creature stem clash", [("ThingDef", "RM_OtherBug", pick[:4] + "zz", '{"fields": {"race": {"body": "Beetle"}}} ')], 0),
+            ("unreadable race json fails closed", [("ThingDef", "RM_Corrupt", pick[:4] + "yy", '{"race": broken')], 0),
+            ("small dump guard", clean_rows, 10000),
+        ]
+        for label, entries, min_rows in cases:
+            got, _, _ = run_rows(entries, min_rows=min_rows)
+            if not got:
+                bad.append("dump planted case not caught: %s" % label)
+    return bad
 
 
 def main():
     bad = []
-    v = json.load(open(VERDICT, encoding="utf-8"))
+    with open(VERDICT, encoding="utf-8") as fh:
+        v = json.load(fh)
     cands = [c["label"] for c in v["candidates"]]
     pick = v["pick"]
     if not 3 <= len(cands) <= 5:
@@ -170,13 +223,23 @@ def main():
     missed = [row for row in planted if not label_findings(pick, [row])]
     if missed:
         bad.append("planted cases not caught: %s" % missed)
-    dbad, dn = dump_findings(pick)
+    bad += dump_planted(pick)
+    dbad, dunm, dn = dump_findings(pick)
     bad += dbad
     print("labels scanned: %d in src/, %d in the def dump; pick %r; candidates %s" % (len(rows), dn, pick, cands))
-    for b in bad:
-        print("FAIL " + b)
-    print("PASS" if not bad else "FAIL (%d)" % len(bad))
-    return 1 if bad else 0
+    if bad:
+        for b in bad:
+            print("FAIL " + b)
+        for u in dunm:
+            print("UNMEASURED " + u)
+        print("FAIL (%d)" % len(bad))
+        return 1
+    if dunm:
+        for u in dunm:
+            print("%s — %s" % (u, UNMEASURED_PHRASE))
+        return 2
+    print("PASS")
+    return 0
 
 
 if __name__ == "__main__":
