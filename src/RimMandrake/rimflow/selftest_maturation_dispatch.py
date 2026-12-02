@@ -160,7 +160,7 @@ def main():
     before = git_status()
     root = tempfile.mkdtemp(prefix="maturation_dispatch_")
     keys = ("MATURATION_DETACHED_HELPER", "FAKE_DH_LOG", "MATURATION_BRIEF_DIR", "MATURATION_CLOCK",
-            "RM_MATURATION_DISPATCH_DIR", "FAKE_DH_FAIL")
+            "RM_MATURATION_DISPATCH_DIR", "FAKE_DH_FAIL", "RM_CONDUCTOR_LOG")
     env_was = {k: os.environ.get(k) for k in keys}
     env_was.update(SM.isolate(root))    # advance() submits: never the real refusal store, never a real alarm
     try:
@@ -178,8 +178,10 @@ def main():
             f.write(FAKE_DH)
         open(log, "w").close()
         sd = os.path.join(root, "state")
+        clog = os.path.join(root, "conductor.log")
         os.environ.update(MATURATION_DETACHED_HELPER=fake, FAKE_DH_LOG=log, MATURATION_CLOCK=str(CLOCK),
-                          MATURATION_BRIEF_DIR=os.path.join(root, "briefs"), RM_MATURATION_DISPATCH_DIR=sd)
+                          MATURATION_BRIEF_DIR=os.path.join(root, "briefs"), RM_MATURATION_DISPATCH_DIR=sd,
+                          RM_CONDUCTOR_LOG=clog)
         os.environ.pop("FAKE_DH_FAIL", None)
 
         def launches():
@@ -201,6 +203,7 @@ def main():
             return out
 
         fx = {"autonomy": False, "convergence": no_convergence, "repair_launch": REPAIRED_IN_PLACE, "facts": facts, "account": lambda: world["account"], "known": lambda: set(),
+              "conductor_log": clog, "rescue": {"conductor_log": clog}, "shortfall": {"conductor_log": clog},
               "clone": lambda: world.get("clone", (0, 0)),
               "file": lambda item, title, why: (filed.append((item, title, why)) or True, "filed %s" % item),
               "launch": lambda mod, cap, item, **kw: M.launch_mod(root, mod, RL.weighted_to_list_usd(cap), item, model=cfg["model"],
@@ -280,12 +283,18 @@ def main():
         ok(d["Graffiti"] == "not_offline" and d["PyrelandsMechanics"] == "not_offline",
            "Graffiti (no record, the Designer) and Pyrelands Mechanics (intake) launch nothing")
         hp = os.environ.get("RM_OWNER_HOLD_FILE")
-        fixture_holds(["Graffiti"])
-        rdh = MD.tick(root, cfg, False, fx=fx, now=CLOCK, page=False)
-        ok(rdh["mods"]["Graffiti"]["decision"] == "owner_hold" and rdh["mods"]["FlowWorks"]["decision"] != "owner_hold",
-           "a fixture owner hold on Graffiti: Graffiti reads owner_hold, FlowWorks is still decided (%s, %s)"
-           % (rdh["mods"]["Graffiti"]["decision"], rdh["mods"]["FlowWorks"]["decision"]))
-        os.environ["RM_OWNER_HOLD_FILE"] = hp
+        gp = fixture_holds(["Graffiti"])
+        try:
+            rdh = MD.tick(root, cfg, False, fx=fx, now=CLOCK, page=False)
+            ok(rdh["mods"]["Graffiti"]["decision"] == "owner_hold" and rdh["mods"]["FlowWorks"]["decision"] != "owner_hold",
+               "a fixture owner hold on Graffiti: Graffiti reads owner_hold, FlowWorks is still decided (%s, %s)"
+               % (rdh["mods"]["Graffiti"]["decision"], rdh["mods"]["FlowWorks"]["decision"]))
+        finally:
+            if hp is None:
+                os.environ.pop("RM_OWNER_HOLD_FILE", None)
+            else:
+                os.environ["RM_OWNER_HOLD_FILE"] = hp
+            shutil.rmtree(os.path.dirname(gp), ignore_errors=True)
         ok(len(filed) == 1 and filed[0][0] == "RIMMANDRAKE_AUTOBUILD_FLOWWORKS_SEVEN_BARS_LEFT",
            "the build item is filed once, named by the refused count (%s)" % [x[0] for x in filed])
         nc = subprocess.run([sys.executable, os.path.join(HERE, "cli.py"), "namecheck", filed[0][0] if filed else "X"],
@@ -862,7 +871,7 @@ def blind_main():
     before = git_status()
     root = tempfile.mkdtemp(prefix="maturation_dispatch_blind_")
     keys = ("MATURATION_DETACHED_HELPER", "FAKE_DH_LOG", "MATURATION_BRIEF_DIR", "MATURATION_CLOCK",
-            "RM_MATURATION_DISPATCH_DIR", "FAKE_DH_FAIL")
+            "RM_MATURATION_DISPATCH_DIR", "FAKE_DH_FAIL", "RM_CONDUCTOR_LOG")
     env_was = {k: os.environ.get(k) for k in keys}
     env_was.update(SM.isolate(root))    # advance() submits: never the real refusal store, never a real alarm
     try:
@@ -881,8 +890,10 @@ def blind_main():
             f.write(FAKE_DH)
         open(log, "w").close()
         sd = os.path.join(root, "state")
+        clog = os.path.join(root, "conductor.log")
         os.environ.update(MATURATION_DETACHED_HELPER=fake, FAKE_DH_LOG=log, MATURATION_CLOCK=str(BLIND_CLOCK),
-                          MATURATION_BRIEF_DIR=os.path.join(root, "briefs"), RM_MATURATION_DISPATCH_DIR=sd)
+                          MATURATION_BRIEF_DIR=os.path.join(root, "briefs"), RM_MATURATION_DISPATCH_DIR=sd,
+                          RM_CONDUCTOR_LOG=clog)
         os.environ.pop("FAKE_DH_FAIL", None)
 
         def launches():
@@ -905,6 +916,7 @@ def blind_main():
             return out
 
         fx = {"autonomy": False, "convergence": no_convergence, "repair_launch": REPAIRED_IN_PLACE, "account": lambda: world["account"], "known": lambda: set(),
+              "conductor_log": clog, "rescue": {"conductor_log": clog}, "shortfall": {"conductor_log": clog},
               "file": lambda item, title, why: (filed.append((item, title, why)) or True, "filed %s" % item),
               "launch": lambda mod, cap, item, **kw: M.launch_mod(root, mod, RL.weighted_to_list_usd(cap), item, model="opus", seat="BENCH",
                                                                   **kw),
@@ -1416,7 +1428,8 @@ def ingame_main():
     before = git_status()
     root = tempfile.mkdtemp(prefix="maturation_dispatch_ingame_")
     keys = ("MATURATION_DETACHED_HELPER", "FAKE_DH_LOG", "MATURATION_BRIEF_DIR", "MATURATION_CLOCK",
-            "RM_MATURATION_DISPATCH_DIR", "FAKE_DH_FAIL", "MATURATION_BRIDGE_IDLE", "FAKE_IDLE", "FAKE_IDLE_LOG")
+            "RM_MATURATION_DISPATCH_DIR", "FAKE_DH_FAIL", "MATURATION_BRIDGE_IDLE", "FAKE_IDLE", "FAKE_IDLE_LOG",
+            "RM_CONDUCTOR_LOG")
     env_was = {k: os.environ.get(k) for k in keys}
     env_was.update(SM.isolate(root))    # advance() submits: never the real refusal store, never a real alarm
 
@@ -1439,9 +1452,10 @@ def ingame_main():
         open(log, "w").close()
         open(ilog, "w").close()
         sd = os.path.join(root, "state")
+        clog = os.path.join(root, "conductor.log")
         os.environ.update(MATURATION_DETACHED_HELPER=fake, FAKE_DH_LOG=log, MATURATION_CLOCK=str(SM.INGAME_CLOCK),
                           MATURATION_BRIEF_DIR=os.path.join(root, "briefs"), RM_MATURATION_DISPATCH_DIR=sd,
-                          MATURATION_BRIDGE_IDLE=idle, FAKE_IDLE="NOT", FAKE_IDLE_LOG=ilog)
+                          MATURATION_BRIDGE_IDLE=idle, FAKE_IDLE="NOT", FAKE_IDLE_LOG=ilog, RM_CONDUCTOR_LOG=clog)
         os.environ.pop("FAKE_DH_FAIL", None)
         T0 = SM.INGAME_CLOCK
 
@@ -1468,6 +1482,7 @@ def ingame_main():
             return world["bridge"]
 
         fx = {"autonomy": False, "convergence": no_convergence, "repair_launch": REPAIRED_IN_PLACE, "account": lambda: world["account"], "known": lambda: set(), "bridge": bridge,
+              "conductor_log": clog, "rescue": {"conductor_log": clog}, "shortfall": {"conductor_log": clog},
               # the zero-token certificate rerun at the visit gate, never a real systemd-run from a selftest
               "cert_rerun": lambda mod, key: (1, "selftest: no real certificate rerun", None),
               "file": lambda item, title, why, **kw: (filed.append((item, title, why, kw)) or True, "filed %s" % item),
@@ -2124,11 +2139,11 @@ def cert_rerun_main():
        "silent wait (%s)" % rows[0].get("decision"))
     if hasattr(MD, "rerun_landed"):
         head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
-        ok(MD.rerun_landed(REPO, {"published": head}) is True and MD.rerun_landed(REPO, {"published": "0" * 40}) is False
-           and MD.rerun_landed(REPO, {"published": None}) is None and MD.rerun_landed(d0 := tempfile.mkdtemp(),
-                                                                                     {"published": head}) is None,
-           "cert rerun: rerun_landed reads True for a commit in the tree, False for one not yet here, None with no "
-           "published commit or no git tree")
+        with tempfile.TemporaryDirectory(prefix="rerun_landed_") as d0:
+            ok(MD.rerun_landed(REPO, {"published": head}) is True and MD.rerun_landed(REPO, {"published": "0" * 40}) is False
+               and MD.rerun_landed(REPO, {"published": None}) is None and MD.rerun_landed(d0, {"published": head}) is None,
+               "cert rerun: rerun_landed reads True for a commit in the tree, False for one not yet here, None with no "
+               "published commit or no git tree")
     else:
         ok(False, "cert rerun: maturation_dispatch has rerun_landed")
     red = two + [{"bar": "bar_t", "test": "T_RED", "clause": "green", "status": "REFUSED", "observed": "rc 1",
@@ -2804,40 +2819,48 @@ def fixture_holds(holds=()):
 
 
 if __name__ == "__main__":
-    fixture_holds()
-    if "--priority" in sys.argv[1:]:
-        sys.exit(priority_main())
-    if "--cert-rerun" in sys.argv[1:]:
-        sys.exit(cert_rerun_main())
-    if "--cert-rerun-gates" in sys.argv[1:]:
-        sys.exit(cert_rerun_gates_main())
-    if "--cert-red-gates" in sys.argv[1:]:
-        sys.exit(cert_red_gates_main())
-    if "--kill-clear" in sys.argv[1:]:
-        sys.exit(kill_clear_main())
-    if "--test-pilot" in sys.argv[1:]:
-        sys.exit(test_pilot_main())
-    if "--item-names" in sys.argv[1:]:
-        sys.exit(item_names_main())
-    if "--land-views" in sys.argv[1:]:
-        sys.exit(land_views_main())
-    if "--land-race" in sys.argv[1:]:
-        sys.exit(land_race_main())
-    if "--ingame" in sys.argv[1:]:
-        sys.exit(ingame_main())
-    if "--release" in sys.argv[1:]:
-        sys.exit(release_main())
-    rc = main()
-    rc = clone_status_main() or rc
-    rc = release_main() or rc
-    rc = blind_main() or rc
-    rc = land_views_main() or rc
-    rc = land_race_main() or rc
-    rc = item_names_main() or rc
-    rc = cert_rerun_main() or rc
-    rc = cert_rerun_gates_main() or rc
-    rc = cert_red_gates_main() or rc
-    rc = kill_clear_main() or rc
-    rc = priority_main() or rc
-    rc = test_pilot_main() or rc
-    sys.exit(ingame_main() or rc)
+    _hold_was = os.environ.get("RM_OWNER_HOLD_FILE")
+    _hold_file = fixture_holds()
+    try:
+        if "--priority" in sys.argv[1:]:
+            sys.exit(priority_main())
+        if "--cert-rerun" in sys.argv[1:]:
+            sys.exit(cert_rerun_main())
+        if "--cert-rerun-gates" in sys.argv[1:]:
+            sys.exit(cert_rerun_gates_main())
+        if "--cert-red-gates" in sys.argv[1:]:
+            sys.exit(cert_red_gates_main())
+        if "--kill-clear" in sys.argv[1:]:
+            sys.exit(kill_clear_main())
+        if "--test-pilot" in sys.argv[1:]:
+            sys.exit(test_pilot_main())
+        if "--item-names" in sys.argv[1:]:
+            sys.exit(item_names_main())
+        if "--land-views" in sys.argv[1:]:
+            sys.exit(land_views_main())
+        if "--land-race" in sys.argv[1:]:
+            sys.exit(land_race_main())
+        if "--ingame" in sys.argv[1:]:
+            sys.exit(ingame_main())
+        if "--release" in sys.argv[1:]:
+            sys.exit(release_main())
+        rc = main()
+        rc = clone_status_main() or rc
+        rc = release_main() or rc
+        rc = blind_main() or rc
+        rc = land_views_main() or rc
+        rc = land_race_main() or rc
+        rc = item_names_main() or rc
+        rc = cert_rerun_main() or rc
+        rc = cert_rerun_gates_main() or rc
+        rc = cert_red_gates_main() or rc
+        rc = kill_clear_main() or rc
+        rc = priority_main() or rc
+        rc = test_pilot_main() or rc
+        sys.exit(ingame_main() or rc)
+    finally:
+        if _hold_was is None:
+            os.environ.pop("RM_OWNER_HOLD_FILE", None)
+        else:
+            os.environ["RM_OWNER_HOLD_FILE"] = _hold_was
+        shutil.rmtree(os.path.dirname(_hold_file), ignore_errors=True)
