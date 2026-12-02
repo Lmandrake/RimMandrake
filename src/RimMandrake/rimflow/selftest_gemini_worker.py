@@ -989,6 +989,51 @@ def t_publish_failure_keeps_finished_fix_and_retries_without_another_session():
     assert ticket not in (repo / GW.STATUS_REL).read_text().split("## Waiting for Conductor", 1)[1]
 
 
+def t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap():
+    import selftest_gemini_worker_slots as S
+    S.t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap()
+
+
+def t_slots_never_overlap_tickets_naming_same_file():
+    import selftest_gemini_worker_slots as S
+    S.t_slots_never_overlap_tickets_naming_same_file()
+
+
+def t_wedged_slot_ends_by_hang_guard_without_blocking_other_slots():
+    import selftest_gemini_worker_slots as S
+    S.t_wedged_slot_ends_by_hang_guard_without_blocking_other_slots()
+
+
+def t_slot_landings_serialize_and_retry_when_main_moves():
+    import selftest_gemini_worker_slots as S
+    S.t_slot_landings_serialize_and_retry_when_main_moves()
+
+
+def t_status_file_shows_each_slot_and_its_ticket():
+    import selftest_gemini_worker_slots as S
+    S.t_status_file_shows_each_slot_and_its_ticket()
+
+
+def t_whole_job_folder_is_claimed_once_run_and_lands_done_md():
+    import selftest_gemini_worker_whole_jobs as W
+    W.t_whole_job_folder_is_claimed_once_run_and_lands_done_md()
+
+
+def t_unmarked_checked_ticket_is_taken_when_idle_and_held_mod_is_refused():
+    import selftest_gemini_worker_whole_jobs as W
+    W.t_unmarked_checked_ticket_is_taken_when_idle_and_held_mod_is_refused()
+
+
+def t_whole_job_asking_for_live_game_is_refused_with_reason():
+    import selftest_gemini_worker_whole_jobs as W
+    W.t_whole_job_asking_for_live_game_is_refused_with_reason()
+
+
+def t_work_router_can_route_whole_gemini_job_to_work_desktop():
+    import selftest_gemini_worker_whole_jobs as W
+    W.t_work_router_can_route_whole_gemini_job_to_work_desktop()
+
+
 def t_work_router_starters_refuse_gemini_marked_tickets():
     GW = _gw()
     events = [_ev_file("RM_GEM_ONLY", provider="gemini")]
@@ -1016,6 +1061,15 @@ def main():
         t_fresh_read_runs_once_beside_code_fix_without_diff_or_ticket,
         t_status_file_reports_pass_and_lands_only_on_results,
         t_publish_failure_keeps_finished_fix_and_retries_without_another_session,
+        t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
+        t_slots_never_overlap_tickets_naming_same_file,
+        t_wedged_slot_ends_by_hang_guard_without_blocking_other_slots,
+        t_slot_landings_serialize_and_retry_when_main_moves,
+        t_status_file_shows_each_slot_and_its_ticket,
+        t_whole_job_folder_is_claimed_once_run_and_lands_done_md,
+        t_unmarked_checked_ticket_is_taken_when_idle_and_held_mod_is_refused,
+        t_whole_job_asking_for_live_game_is_refused_with_reason,
+        t_work_router_can_route_whole_gemini_job_to_work_desktop,
         t_work_router_starters_refuse_gemini_marked_tickets,
     )
     bad = 0

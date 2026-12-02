@@ -1,0 +1,463 @@
+#!/usr/bin/env python3
+"""selftest_gemini_worker_slots.py - Offline acceptance tests for multi-slot Work Desktop Gemini worker.
+
+Item: RIMMANDRAKE_RUN_GEMINI_WORKER_SLOTS_SIDE_BY_SIDE_ONE_TICKET_AT_A_TIME_TODAY
+Page: design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md
+Code: src/RimMandrake/rimflow/gemini_worker.py
+
+Tests with a fake session runner and a local bare git origin:
+- 3 slots and 5 marked tickets end with each ticket landed once and no ticket taken twice;
+- never more sessions alive than slots (and >1 actually run concurrently);
+- two tickets that name the same file (in ticket prose/title/effect or hands_off.txt) never run at the same time;
+- a wedged slot ends by its hang guard without blocking the other slots;
+- landings serialize through ./publish and retry cleanly when origin/main moved;
+- STATUS.md shows each slot and its ticket.
+"""
+import atexit
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+UTILS = os.path.join(REPO, "src", "RimMandrake", "Utils")
+for _p in (HERE, UTILS):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import gemini_worker as GW  # noqa: E402
+
+TMP = tempfile.mkdtemp(prefix="st_gemini_worker_slots_")
+atexit.register(shutil.rmtree, TMP, True)
+
+NOW = 1796176800.0  # 2026-12-01 18:00 PST
+
+
+def _ev_file(tid, title="Do offline fix", provider="gemini", needs="offline",
+             effect="path-has:out.txt::DONE", ts="2026-12-02T01:00:00Z"):
+    ev = {
+        "event": "file",
+        "id": tid,
+        "title": title,
+        "kind": "task",
+        "target": "v1",
+        "for": "BUILD",
+        "seat": "OWNER",
+        "ts": ts,
+    }
+    if provider is not None:
+        ev["provider"] = provider
+    if needs is not None:
+        ev["needs"] = needs
+    if effect is not None:
+        ev["effect"] = effect
+    return ev
+
+
+def _git(cwd, *args):
+    r = subprocess.run(["git", *args], cwd=str(cwd), capture_output=True, text=True, check=False)
+    if r.returncode != 0:
+        raise RuntimeError("git %s failed (%d): %s" % (" ".join(args), r.returncode, (r.stderr or r.stdout).strip()))
+    return r.stdout
+
+
+def _make_git_fixture(name, hands_off_text="# empty\n"):
+    base = Path(TMP) / name
+    upstream = base / "origin.git"
+    coord = base / "coord"
+    state = base / "state"
+    base.mkdir(parents=True, exist_ok=True)
+    _git(base, "init", "--bare", "-b", "main", str(upstream))
+    coord.mkdir(parents=True, exist_ok=True)
+    _git(coord, "init", "-b", "main")
+    _git(coord, "config", "user.name", "Fixture")
+    _git(coord, "config", "user.email", "fixture@example.invalid")
+    _git(coord, "remote", "add", "origin", str(upstream))
+
+    (coord / "infrastructure" / "agents" / "gemini_worker").mkdir(parents=True, exist_ok=True)
+    (coord / "infrastructure" / "state" / "gemini_worker").mkdir(parents=True, exist_ok=True)
+    (coord / "infrastructure" / "state" / "items").mkdir(parents=True, exist_ok=True)
+    (coord / "src" / "RimMandrake" / "rimflow").mkdir(parents=True, exist_ok=True)
+
+    (coord / GW.HANDS_OFF_REL).write_text(hands_off_text, encoding="utf-8")
+    (coord / GW.CLAIMS_REL).write_text("", encoding="utf-8")
+    (coord / GW.LOG_REL).write_text("# Outside Reviewer Log\n", encoding="utf-8")
+    (coord / GW.STATUS_REL).write_text("# Status\n", encoding="utf-8")
+    (coord / GW.HELD_MODS_REL).write_text('{"holds": []}\n', encoding="utf-8")
+
+    _git(coord, "add", "--all")
+    _git(coord, "commit", "-m", "fixture base")
+    _git(coord, "push", "-u", "origin", "main")
+    return upstream, coord, state
+
+
+def _make_git_sync_and_publish(upstream, publish_trace=None, publish_delay=0.0):
+    """Real git sync & push against a local bare origin (fails push if origin moved without rebase)."""
+    active_publishes = {"n": 0, "max": 0}
+    pub_mu = threading.Lock()
+
+    def sync_repo(repo_path):
+        _git(repo_path, "fetch", "--quiet", "origin", "main")
+        _git(repo_path, "reset", "--keep", "origin/main")
+        return True, "SYNCED"
+
+    def publish_repo(repo_path, message, paths):
+        with pub_mu:
+            active_publishes["n"] += 1
+            active_publishes["max"] = max(active_publishes["max"], active_publishes["n"])
+        try:
+            if publish_delay:
+                time.sleep(publish_delay)
+            if publish_trace is not None:
+                publish_trace.append((str(repo_path), message, list(paths)))
+            _git(repo_path, "add", "--all", "--", *paths)
+            r_diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(repo_path))
+            if r_diff.returncode == 0:
+                sha = _git(repo_path, "rev-parse", "HEAD").strip()
+                return True, "PUBLISHED " + sha, sha
+            _git(repo_path, "commit", "-m", message, "--", *paths)
+            r_push = subprocess.run(
+                ["git", "push", "origin", "HEAD:main"],
+                cwd=str(repo_path), capture_output=True, text=True,
+            )
+            if r_push.returncode != 0:
+                # Simulate ./publish push refusal when origin/main moved (undo local commit)
+                _git(repo_path, "reset", "--soft", "HEAD~1")
+                _git(repo_path, "reset", "-q", "HEAD", "--", *paths)
+                return False, "non-fast-forward: origin/main moved: " + (r_push.stderr or r_push.stdout), None
+            sha = _git(repo_path, "rev-parse", "HEAD").strip()
+            return True, "PUBLISHED " + sha, sha
+        finally:
+            with pub_mu:
+                active_publishes["n"] -= 1
+
+    return sync_repo, publish_repo, active_publishes
+
+
+def t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap():
+    upstream, coord, state = _make_git_fixture("slots_3x5")
+    sync_repo, publish_repo, active_pub = _make_git_sync_and_publish(upstream, publish_delay=0.02)
+
+    tickets = ["RM_SLOT_%d" % i for i in range(1, 6)]
+    events = [
+        _ev_file(tid, title="Create doc_%s.txt" % tid, effect="path-has:docs/%s.txt::DONE_%s" % (tid, tid))
+        for tid in tickets
+    ]
+
+    mu = threading.Lock()
+    live = {"count": 0, "max": 0}
+    saw_parallel = threading.Event()
+    seen_cwds = {}
+    session_calls = []
+
+    def fake_session(prompt, model, cwd, session_dir, timeout=None):
+        tid = next(t for t in tickets if t in prompt)
+        with mu:
+            live["count"] += 1
+            live["max"] = max(live["max"], live["count"])
+            if live["count"] >= 2:
+                saw_parallel.set()
+            seen_cwds[tid] = os.path.realpath(cwd)
+            session_calls.append(tid)
+        try:
+            # Hold briefly until at least two slots overlap (or timeout), proving true concurrency
+            saw_parallel.wait(timeout=2.0)
+            time.sleep(0.05)
+            out_file = Path(cwd) / "docs" / ("%s.txt" % tid)
+            out_file.parent.mkdir(parents=True, exist_ok=True)
+            out_file.write_text("DONE_%s\n" % tid, encoding="utf-8")
+            return {"rc": 0, "answer": "done " + tid}
+        finally:
+            with mu:
+                live["count"] -= 1
+
+    res = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=3,
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: events,
+        slot_publisher=publish_repo,
+        session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        review_status_runner=lambda act, rel: (True, "OK"),
+    )
+
+    assert res["action"] == "slots_done", res
+    assert live["max"] <= 3, "exceeded slot cap 3: max=%d" % live["max"]
+    assert live["max"] >= 2, "expected concurrent execution across slots, got max=%d" % live["max"]
+    assert active_pub["max"] == 1, "publishes must serialize, saw max=%d" % active_pub["max"]
+    assert sorted(session_calls) == sorted(tickets), "each ticket must run once: %r" % (session_calls,)
+    # Every slot checkout must be isolated outside coord repo
+    coord_real = os.path.realpath(coord)
+    for tid, cwd in seen_cwds.items():
+        assert cwd != coord_real and not cwd.startswith(coord_real + os.sep), (tid, cwd)
+    assert len(set(seen_cwds.values())) <= 3 and len(set(seen_cwds.values())) >= 2, seen_cwds
+
+    # Verify all 5 files landed on origin/main and each ticket was claimed once & landed once
+    sync_repo(coord)
+    for tid in tickets:
+        p = coord / "docs" / ("%s.txt" % tid)
+        assert p.is_file() and ("DONE_%s" % tid) in p.read_text(encoding="utf-8"), tid
+    claims = GW.read_claims(str(coord / GW.CLAIMS_REL))
+    takes = [r["ticket"] for r in claims if r.get("event") == "take"]
+    landed = [r["ticket"] for r in claims if r.get("event") == "end" and r.get("outcome") == "landed"]
+    assert sorted(takes) == sorted(tickets), "no ticket taken twice: %r" % (takes,)
+    assert sorted(landed) == sorted(tickets), "each ticket landed once: %r" % (landed,)
+
+
+def t_slots_never_overlap_tickets_naming_same_file():
+    hands_off = (
+        "# The Gemini worker on the Work Desktop (RIMMANDRAKE_SHARED_B)\n"
+        "src/RimMandrake/rimflow/shared_target.py\n"
+    )
+    upstream, coord, state = _make_git_fixture("slots_file_conflict", hands_off_text=hands_off)
+    sync_repo, publish_repo, _ = _make_git_sync_and_publish(upstream)
+
+    # Ticket A names shared_target.py in its title; Ticket B owns it via hands_off.txt; Ticket C is independent
+    events = [
+        _ev_file("RIMMANDRAKE_SHARED_A", title="Update src/RimMandrake/rimflow/shared_target.py for A",
+                 effect="path-has:docs/shared_a.txt::OK_A"),
+        _ev_file("RIMMANDRAKE_SHARED_B", title="Follow-up on shared target for B",
+                 effect="path-has:docs/shared_b.txt::OK_B"),
+        _ev_file("RIMMANDRAKE_INDEP_C", title="Independent doc update docs/indep_c.txt",
+                 effect="path-has:docs/indep_c.txt::OK_C"),
+    ]
+
+    # Direct unit check of conflict detection
+    files_a = GW.ticket_named_files(GW.replay_events(events).items["RIMMANDRAKE_SHARED_A"], "", hands_off.splitlines())
+    files_b = GW.ticket_named_files(GW.replay_events(events).items["RIMMANDRAKE_SHARED_B"], "", hands_off.splitlines())
+    files_c = GW.ticket_named_files(GW.replay_events(events).items["RIMMANDRAKE_INDEP_C"], "", hands_off.splitlines())
+    assert GW.tickets_conflict_on_files(files_a, files_b), (files_a, files_b)
+    assert not GW.tickets_conflict_on_files(files_a, files_c), (files_a, files_c)
+
+    mu = threading.Lock()
+    active = set()
+    overlaps = []
+    indep_overlapped_with_shared = False
+    indep_started = threading.Event()
+
+    def fake_session(prompt, model, cwd, session_dir, timeout=None):
+        nonlocal indep_overlapped_with_shared
+        tid = next(t for t in ("RIMMANDRAKE_SHARED_A", "RIMMANDRAKE_SHARED_B", "RIMMANDRAKE_INDEP_C") if t in prompt)
+        with mu:
+            active.add(tid)
+            if "RIMMANDRAKE_SHARED_A" in active and "RIMMANDRAKE_SHARED_B" in active:
+                overlaps.append(set(active))
+            if "RIMMANDRAKE_INDEP_C" in active and ("RIMMANDRAKE_SHARED_A" in active or "RIMMANDRAKE_SHARED_B" in active):
+                indep_overlapped_with_shared = True
+            if tid == "RIMMANDRAKE_INDEP_C":
+                indep_started.set()
+        try:
+            if tid == "RIMMANDRAKE_SHARED_A":
+                indep_started.wait(timeout=2.5)
+            time.sleep(0.05)
+            tag = {"RIMMANDRAKE_SHARED_A": ("docs/shared_a.txt", "OK_A"),
+                   "RIMMANDRAKE_SHARED_B": ("docs/shared_b.txt", "OK_B"),
+                   "RIMMANDRAKE_INDEP_C": ("docs/indep_c.txt", "OK_C")}[tid]
+            p = Path(cwd) / tag[0]
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(tag[1] + "\n", encoding="utf-8")
+            return {"rc": 0, "answer": "done"}
+        finally:
+            with mu:
+                active.discard(tid)
+
+    res = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=3,
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: events,
+        slot_publisher=publish_repo,
+        session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+    )
+    assert res["action"] == "slots_done", res
+    assert not overlaps, "conflicting tickets ran simultaneously: %r" % (overlaps,)
+    assert indep_overlapped_with_shared, "independent ticket should still run concurrently with shared ticket"
+    sync_repo(coord)
+    for rel in ("docs/shared_a.txt", "docs/shared_b.txt", "docs/indep_c.txt"):
+        assert (coord / rel).is_file(), rel
+
+
+def t_wedged_slot_ends_by_hang_guard_without_blocking_other_slots():
+    upstream, coord, state = _make_git_fixture("slots_wedged")
+    sync_repo, publish_repo, _ = _make_git_sync_and_publish(upstream)
+
+    events = [
+        _ev_file("RM_WEDGE_1", title="Wedged ticket", effect="path-has:docs/wedge.txt::WEDGE"),
+        _ev_file("RM_FAST_2", title="Fast ticket 2", effect="path-has:docs/fast2.txt::FAST2"),
+        _ev_file("RM_FAST_3", title="Fast ticket 3", effect="path-has:docs/fast3.txt::FAST3"),
+    ]
+
+    fast_finished_at = {}
+    both_fast_done = threading.Event()
+    fast_mu = threading.Lock()
+    wedge_ended_at = {"t": None}
+
+    def fake_session(prompt, model, cwd, session_dir, timeout=None):
+        if "RM_WEDGE_1" in prompt:
+            # Stay wedged until both fast tickets finish (or guard timeout), proving it never blocks other slots
+            both_fast_done.wait(timeout=5.0)
+            time.sleep(0.05)
+            wedge_ended_at["t"] = time.monotonic()
+            raise subprocess.TimeoutExpired(cmd=["agy"], timeout=timeout or 0.35)
+        tid = "RM_FAST_2" if "RM_FAST_2" in prompt else "RM_FAST_3"
+        time.sleep(0.05)
+        fname = "docs/fast2.txt" if tid == "RM_FAST_2" else "docs/fast3.txt"
+        val = "FAST2" if tid == "RM_FAST_2" else "FAST3"
+        p = Path(cwd) / fname
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(val + "\n", encoding="utf-8")
+        with fast_mu:
+            fast_finished_at[tid] = time.monotonic()
+            if len(fast_finished_at) == 2:
+                both_fast_done.set()
+        return {"rc": 0, "answer": "done"}
+
+    res = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=3,
+        session_timeout=0.35,
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: events,
+        slot_publisher=publish_repo,
+        session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+    )
+    assert res["action"] == "slots_done", res
+    assert wedge_ended_at["t"] is not None
+    assert sorted(fast_finished_at) == ["RM_FAST_2", "RM_FAST_3"], fast_finished_at
+    # Both fast tickets finished well BEFORE the wedged slot hit its hang guard
+    for tid, t_done in fast_finished_at.items():
+        assert t_done < wedge_ended_at["t"], (tid, t_done, wedge_ended_at["t"])
+
+    sync_repo(coord)
+    claims = GW.read_claims(str(coord / GW.CLAIMS_REL))
+    by_ticket = {r["ticket"]: r for r in claims if r.get("event") == "end"}
+    assert by_ticket["RM_FAST_2"]["outcome"] == "landed", by_ticket
+    assert by_ticket["RM_FAST_3"]["outcome"] == "landed", by_ticket
+    assert by_ticket["RM_WEDGE_1"]["outcome"] == "left" and "hang guard" in by_ticket["RM_WEDGE_1"]["reason"].lower(), by_ticket
+
+
+def t_slot_landings_serialize_and_retry_when_main_moves():
+    upstream, coord, state = _make_git_fixture("slots_main_moved")
+    sync_repo, publish_repo, active_pub = _make_git_sync_and_publish(upstream)
+
+    events = [
+        _ev_file("RM_MOVE_1", title="Land docs/move1.txt", effect="path-has:docs/move1.txt::M1"),
+        _ev_file("RM_MOVE_2", title="Land docs/move2.txt", effect="path-has:docs/move2.txt::M2"),
+    ]
+
+    # Track how many publish calls failed once due to moved origin/main and retried cleanly
+    retry_inject = {"done": False, "attempts": 0}
+    external_clone = Path(TMP) / "slots_main_moved" / "external"
+    _git(Path(TMP) / "slots_main_moved", "clone", "--quiet", str(upstream), str(external_clone))
+    _git(external_clone, "config", "user.name", "External")
+    _git(external_clone, "config", "user.email", "ext@example.invalid")
+
+    def moving_publisher(repo_path, message, paths):
+        if any(p.startswith("docs/move") for p in paths):
+            retry_inject["attempts"] += 1
+            if not retry_inject["done"]:
+                retry_inject["done"] = True
+                # Advance origin/main from an external clone right before this slot pushes!
+                _git(external_clone, "fetch", "--quiet", "origin", "main")
+                _git(external_clone, "reset", "--keep", "origin/main")
+                (external_clone / "external_touch.txt").write_text("concurrent push\n", encoding="utf-8")
+                _git(external_clone, "add", "external_touch.txt")
+                _git(external_clone, "commit", "-m", "external move on main")
+                _git(external_clone, "push", "origin", "HEAD:main")
+        return publish_repo(repo_path, message, paths)
+
+    def fake_session(prompt, model, cwd, session_dir, timeout=None):
+        tid = "RM_MOVE_1" if "RM_MOVE_1" in prompt else "RM_MOVE_2"
+        fname = "docs/move1.txt" if tid == "RM_MOVE_1" else "docs/move2.txt"
+        val = "M1" if tid == "RM_MOVE_1" else "M2"
+        p = Path(cwd) / fname
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(val + "\n", encoding="utf-8")
+        return {"rc": 0, "answer": "done"}
+
+    res = GW.run_slots_pass(
+        repo=str(coord),
+        state_dir=str(state),
+        machine="WorkDesktop",
+        slots=2,
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_repo(coord),
+        slot_syncer=sync_repo,
+        events_reader=lambda: events,
+        slot_publisher=moving_publisher,
+        session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+    )
+    assert res["action"] == "slots_done", res
+    assert active_pub["max"] == 1, active_pub
+    assert retry_inject["attempts"] >= 3, "expected at least one retry after origin/main moved: %r" % (retry_inject,)
+    sync_repo(coord)
+    assert (coord / "external_touch.txt").is_file()
+    assert (coord / "docs/move1.txt").is_file()
+    assert (coord / "docs/move2.txt").is_file()
+
+
+def t_status_file_shows_each_slot_and_its_ticket():
+    md = GW.render_status(
+        last_pass_epoch=NOW,
+        ticket_in_hand="RM_A, RM_B",
+        claims_records=[],
+        slots={"slot-1": "RM_A", "slot-2": "RM_B", "slot-3": None},
+    )
+    assert "## Slots" in md, md
+    assert "`slot-1`" in md and "`RM_A`" in md, md
+    assert "`slot-2`" in md and "`RM_B`" in md, md
+    assert "`slot-3`" in md and "idle" in md, md
+
+    # Also verify resolve_slots default and override
+    assert GW.DEFAULT_SLOTS >= 2 and GW.resolve_slots(env={}) == GW.DEFAULT_SLOTS
+    assert GW.resolve_slots(slots=3) == 3
+    assert GW.resolve_slots(env={"GEMINI_WORKER_SLOTS": "2"}) == 2
+
+
+def main():
+    tests = (
+        t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
+        t_slots_never_overlap_tickets_naming_same_file,
+        t_wedged_slot_ends_by_hang_guard_without_blocking_other_slots,
+        t_slot_landings_serialize_and_retry_when_main_moves,
+        t_status_file_shows_each_slot_and_its_ticket,
+    )
+    bad = 0
+    for fn in tests:
+        try:
+            fn()
+            print("PASS %s" % fn.__name__)
+        except Exception as exc:  # noqa: BLE001
+            bad += 1
+            print("FAIL %s: %s: %s" % (fn.__name__, type(exc).__name__, exc))
+    print("%d of %d pass" % (len(tests) - bad, len(tests)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
