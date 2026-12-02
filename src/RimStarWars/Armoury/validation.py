@@ -149,6 +149,12 @@ Still not proven / likely first-live-run corrections:
      simulate (a `jawa/damage` hit does not run the mining job's own
      completion path); wiring-only.
 """
+import os as _os
+import sys as _sys
+
+_UTILS = _os.path.normpath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "RimMandrake", "Utils"))
+if _os.path.isdir(_UTILS) and _UTILS not in _sys.path:
+    _sys.path.insert(0, _UTILS)
 from modcheck import Suite, ExpectationFailed, RowDone
 
 suite = Suite("Armoury")
@@ -184,10 +190,11 @@ def _harmony_owner_present(t, type_name, method_name, owner):
     # "harmonyError" key, so this guard never fired and a genuinely blind
     # instrument fell through to the generic "no patch found" raise below,
     # misreporting an instrument failure as a missing patch.
-    if (r or {}).get("details", {}).get("harmonyError"):
+    harmony_err = ((r or {}).get("details") or {}).get("harmonyError")
+    if harmony_err:
         raise ExpectationFailed(
             "jawa/harmony_patches itself failed (%r) -- THIS INSTRUMENT IS BLIND, "
-            "not proof the patch is missing" % r.get("harmonyError"))
+            "not proof the patch is missing" % (harmony_err,))
     methods = (r or {}).get("methods") or []
     for m in methods:
         for bucket in ("prefixes", "postfixes", "transpilers", "finalizers"):
@@ -387,22 +394,27 @@ def def_and_spawn_wiring(t):
         _class_wired(t, "JobDef/MinePocket_Job", "Absorbed_KotorCore/Absorbed_KotorCore_JobDefs_misc.xml",
                      "<driverClass>MinePocket.MinePocketJob</driverClass>")
 
+    kolto_cell = None
     with _pure(t, "kolto_tank_spawns_with_comp", toggle="koltoHealEnabled"):
-        cells = t.spawn("KoltoTank", count=1)
-        if not cells:
-            raise ExpectationFailed("t.spawn('KoltoTank') produced no cells")
-        x, z = cells[0]
-        present = t.session.things_at(x, z)
-        if "KoltoTank" not in present:
-            raise ExpectationFailed(
-                "KoltoTank not found at its own spawn cell (%d,%d) after spawning -- "
-                "either the ThingDef or its CompProperties_KoltoTank failed to load: %r"
-                % (x, z, present))
-        t.screenshot()
+        if t.session is not None:
+            cells = t.spawn("KoltoTank", count=1)
+            if not cells:
+                raise ExpectationFailed("t.spawn('KoltoTank') produced no cells")
+            x, z = cells[0]
+            kolto_cell = (x, z)
+            present = t.session.things_at(x, z)
+            if "KoltoTank" not in present:
+                raise ExpectationFailed(
+                    "KoltoTank not found at its own spawn cell (%d,%d) after spawning -- "
+                    "either the ThingDef or its CompProperties_KoltoTank failed to load: %r"
+                    % (x, z, present))
+            t.screenshot()
     with _pure(t, "kolto_heal_speed_floor", toggle="koltoHealSpeed"):
-        present = t.session.things_at(*t.anchor)
-        if "KoltoTank" not in present:
-            raise ExpectationFailed("KoltoTank no longer present at anchor for the floor check")
+        if t.session is not None:
+            cell = kolto_cell or t.anchor
+            present = t.session.things_at(*cell)
+            if "KoltoTank" not in present:
+                raise ExpectationFailed("KoltoTank no longer present at %r for the floor check" % (cell,))
 
     with _pure(t, "plasma_grenade_damagedef_wired", toggle="plasmaGrenadeFires"):
         _class_wired(t, "DamageDef/guy762_GrenadeDamage_plasma",
@@ -875,6 +887,7 @@ def ores_and_smelts(t):
             raise ExpectationFailed("; ".join(bad[:10]))
     for tog, dn in (("dooniumAsteroidEnabled", "ThingDef/RSW_MineableDoonium"), ("dooniumSmeltEnabled", "PipeSystem.ProcessDef/RSW_SmeltDoonium"),
                     ("phrikSmeltEnabled", "PipeSystem.ProcessDef/RSW_SmeltPhrik"), ("slagRemeltAboardEnabled", "PipeSystem.ProcessDef/RSW_SmeltPlasteelFromSlag")):
+        _before = t.upstream_failed
         with t.component("defs_present_" + tog, toggle=tog):
             if t.session is None:
                 raise RowDone
@@ -887,6 +900,8 @@ def ores_and_smelts(t):
                 t.upstream_reason = "UNMEASURED: %s absent (VFE Factory or the patch not loaded)" % dn
                 t.upstream_failed = True
                 raise RowDone
+        if not _before:
+            t.upstream_failed = False
 
 
 @suite.chain("durasteel_convert")
@@ -902,3 +917,4 @@ if __name__ == "__main__":
     print("DURASTEEL STATIC: %s" % ("PASS (0 findings)" if not _bad else "FAIL"))
     for _p in _bad:
         print("  - " + _p)
+    _sys.exit(1 if _bad else 0)

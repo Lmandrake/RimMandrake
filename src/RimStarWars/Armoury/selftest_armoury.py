@@ -213,6 +213,49 @@ def main():
     finally:
         shutil.rmtree(tmp)
 
+    # _harmony_owner_present: nested details.harmonyError is printed (never None), and details=None does not raise AttributeError
+    class _T:
+        def __init__(self, reply):
+            self.reply = reply
+        def bridge_call(self, tool, **kw):
+            return self.reply
+    err_msg = ""
+    try:
+        V._harmony_owner_present(_T({"success": False, "details": {"harmonyError": "RealHarmonyBoom"}}), "Verb", "X", "own")
+    except V.ExpectationFailed as ex:
+        err_msg = str(ex)
+    check("_harmony_owner_present reports details.harmonyError (not None)", "RealHarmonyBoom" in err_msg, err_msg)
+    null_ok = False
+    try:
+        V._harmony_owner_present(_T({"success": True, "details": None, "methods": []}), "Verb", "X", "own")
+    except V.ExpectationFailed:
+        null_ok = True
+    check("_harmony_owner_present handles details=None without AttributeError", null_ok)
+
+    # ores_and_smelts: one absent def in the loop must not clobber subsequent independent get_defs checks
+    class _OreSess:
+        def __init__(self):
+            self.asked = []
+        def sweep(self):
+            pass
+        def call(self, tool, **kw):
+            if tool == "jawa/get_defs":
+                dn = kw.get("defs")
+                self.asked.append(dn)
+                found = 0 if "RSW_MineableDoonium" in dn else 1
+                return {"success": True, "foundCount": found, "defs": [] if not found else [{"defName": dn}]}
+            return {"success": True}
+    ore_suite = Suite("ArmouryOres")
+    ore_suite.chain("ores_and_smelts")(V.ores_and_smelts)
+    osess = _OreSess()
+    ores = runner.run_suite(ore_suite, osess, anchor=(50, 50), mod=None)
+    overd = dict((c["name"], c["verdict"]) for ch in ores["chains"] for c in ch["components"])
+    check("ores_and_smelts: absent first def leaves later loop defs measured",
+          len(osess.asked) == 4 and overd.get("defs_present_dooniumAsteroidEnabled") == "UNMEASURED"
+          and overd.get("defs_present_dooniumSmeltEnabled") == "PASS"
+          and overd.get("defs_present_phrikSmeltEnabled") == "PASS"
+          and overd.get("defs_present_slagRemeltAboardEnabled") == "PASS", (osess.asked, overd))
+
     if FAILS:
         print("\n%d Armoury selftest(s) FAILED" % len(FAILS))
         return 1
