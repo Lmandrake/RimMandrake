@@ -10,18 +10,14 @@ A round is one fresh agy session (no --continue: a fresh session cannot pick up 
 Each round reads state.md and progress.md first, so the work goes on from the files, not from a carried context.
 The rounds end when DONE.md exists, or when a round added no line to progress.md. That second stop guards one danger:
 a session that no longer moves the work would burn the Gemini allowance in a loop with nothing to show.
-Each round uses the Gemini lane's hang guard. The job publishes its own work."""
+All rounds share the whole-job hang guard. The job publishes its own work."""
 import json
 import os
 import subprocess
 import sys
 import time
 
-from job_clone_return import finish_job, working_directory
-
-REPO = "/home/mandrake/rm/bench"
-sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
-sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+from job_clone_return import WHOLE_JOB_HANG_S, finish_job, working_directory
 import codex_lane as CL  # noqa: E402
 import gemini_lane as GL  # noqa: E402
 
@@ -75,15 +71,22 @@ def run_rounds(job, clone, model):
     progress = os.path.join(job, "progress.md")
     done = os.path.join(job, "DONE.md")
     rnd, state = 0, "running"
+    deadline = time.monotonic() + WHOLE_JOB_HANG_S
     while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return rnd, "timed out: whole-job hang guard"
         rnd += 1
         before = count_lines(progress)
         t0 = time.time()
         with open(os.path.join(job, "round_%d.answer.md" % rnd), "w", encoding="utf-8") as out, \
                 open(os.path.join(job, "round_%d.err.log" % rnd), "w", encoding="utf-8") as err:
-            rc = subprocess.run([AGY, "--print", prompt, "--model", model, "--dangerously-skip-permissions"],
-                                cwd=clone, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
-                                timeout=CL.GIT_TIMEOUT_S).returncode
+            try:
+                rc = subprocess.run([AGY, "--print", prompt, "--model", model, "--dangerously-skip-permissions"],
+                                    cwd=clone, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
+                                    timeout=remaining).returncode
+            except subprocess.TimeoutExpired:
+                return rnd, "timed out: whole-job hang guard"
         after = count_lines(progress)
         with open(os.path.join(job, "rounds.jsonl"), "a", encoding="utf-8") as f:
             f.write(json.dumps({"round": rnd, "rc": rc, "seconds": round(time.time() - t0), "model": model,

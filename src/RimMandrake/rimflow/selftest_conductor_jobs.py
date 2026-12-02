@@ -176,9 +176,40 @@ def t_a_borrowed_directory_stays():
             assert returned["status"] == "borrowed" and clone.is_dir(), returned
 
 
+def t_whole_jobs_get_the_hang_guard():
+    observed_bridge_run = (2 * 60 + 8) * 60
+    with job_fixture() as (job, clone, _):
+        (job / "whole.txt").touch()
+        (job / "cwd.txt").write_text(str(clone))
+        from agent_runner import run
+        with patch.object(sys, "argv", [codex.__file__, str(job)]), \
+                patch("agent_runner.run", autospec=True, return_value=CODEX_RESULT) as provider, \
+                contextlib.redirect_stdout(io.StringIO()):
+            codex.main()
+        timeout = provider.call_args.kwargs.get("timeout", run.__kwdefaults__["timeout"])
+        assert timeout >= 10 * observed_bridge_run, ("Codex got the short lane deadline", timeout)
+
+    with job_fixture() as (job, clone, _):
+        (job / "DONE.md").unlink()
+        limits = []
+
+        def advance(*args, timeout, **kwargs):
+            limits.append(timeout)
+            (job / "progress.md").write_text("A finished unit.\n")
+            return SimpleNamespace(returncode=0)
+
+        # Time between rounds can use up the remaining job budget.
+        clock = iter((0, 0, 24 * 60 * 60))
+        with patch.object(gemini.time, "monotonic", side_effect=lambda: next(clock)), \
+                patch.object(gemini.subprocess, "run", advance):
+            _, state = gemini.run_rounds(str(job), str(clone), gemini.GL.DEFAULT_MODEL)
+        assert len(limits) == 1 and limits[0] >= 10 * observed_bridge_run, limits
+        assert "hang guard" in state, state
+
+
 def main():
     for test in (t_an_owned_clone_returns_with_its_work_saved, t_a_clone_stays_when_return_is_unsafe,
-                 t_a_borrowed_directory_stays):
+                 t_a_borrowed_directory_stays, t_whole_jobs_get_the_hang_guard):
         test()
         print("PASS", test.__name__)
 

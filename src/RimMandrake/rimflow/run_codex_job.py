@@ -2,16 +2,13 @@
 """One whole Codex job in a scratch clone of its own, sent by the Conductor directly (his order of 2026-12-01: "For
 CODEX, BURN BABY BURN!"). Usage: run_codex_job.py <job folder>. The job folder holds prompt.md (may use {clone}) and
 item.txt (the ledger item). It may hold sandbox.txt (codex_lane.SANDBOXES). It receives clone.txt, result.json, events.jsonl, spend.json, done.json and a patch.diff when there are worktree changes.
-Uses the Codex lane's own clone and run functions; lands nothing."""
+Uses the Codex lane's clone and transport. In whole mode the agent publishes its own work."""
 import os
 import sys
 
 import fulltext
-from job_clone_return import finish_job, working_directory
+from job_clone_return import WHOLE_JOB_HANG_S, finish_job, working_directory
 
-REPO = "/home/mandrake/rm/bench"
-sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
-sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 import codex_lane as CL  # noqa: E402
 
 RULES = """
@@ -55,10 +52,9 @@ def main():
         rules = RULES_WHOLE if os.path.exists(os.path.join(job, "whole.txt")) else RULES
         with open(os.path.join(job, "prompt.md"), encoding="utf-8") as f:
             prompt = (f.read() + rules).replace("{clone}", clone).replace("{job}", job)
-        sb = CL.job_sandbox(job) if hasattr(CL, "job_sandbox") else None
-        kw = {"sandbox": sb} if sb else {}
+        sb = CL.job_sandbox(job)
         r = CL.run_codex(clone, prompt, os.path.join(job, "result.json"), os.path.join(job, "events.jsonl"),
-                         os.path.join(job, "spend.json"), **kw)
+                         os.path.join(job, "spend.json"), sandbox=sb, timeout=WHOLE_JOB_HANG_S)
         result = {"run": repr(r)}
     finally:
         finish_job(job, clone, result, borrowed=fixed is not None)

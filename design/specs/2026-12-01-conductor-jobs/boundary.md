@@ -11,7 +11,7 @@ named in `clone.txt`. Either runner accepts a borrowed working directory in `cwd
 
 The runners write `clone.txt` and `done.json`. Codex keeps `result.json`, `events.jsonl` and `spend.json`.
 Gemini keeps each round's answer and stderr, plus `rounds.jsonl`. It ends on `DONE.md`, a round without a new
-`progress.md` line, or a provider call that hits the lane's hang guard. The `done.json` receipt retains the provider
+`progress.md` line, or a provider call that hits the whole-job hang guard. The `done.json` receipt retains the provider
 result and adds `clone_return` with a status and any recovery paths or reason.
 
 ## Failures outside the boundary
@@ -28,3 +28,13 @@ process, so the runner checks for both before saving and again before removal.
 - **a clone stays when return is unsafe.** A live process, another active job unit, a Git operation, or a failed
   preservation step keeps the clone. The receipt gives the reason.
 - **a borrowed directory stays.** With `cwd.txt`, either runner uses that directory and reports it as borrowed.
+
+## LIMITS
+
+Both whole-item runners allow 24 hours. A hung provider can hold a clone and a provider slot.
+On 2026-12-01 the Codex lane's short deadline ended the bridge review after 2 hours 8 minutes,
+during publication. The 24-hour guard allows more than ten times that observed run. Gemini rounds
+share the same elapsed-time budget for the job.
+
+- **whole_jobs_get_the_hang_guard.** Both provider calls receive a deadline of at least ten times
+  the observed bridge run. Gemini starts another round only within the same job deadline.

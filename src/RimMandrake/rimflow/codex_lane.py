@@ -1035,9 +1035,9 @@ def job_sandbox(job_dir):
     return name
 
 
-def run_codex(cwd, prompt, result, events, spend, sandbox=None):
+def run_codex(cwd, prompt, result, events, spend, sandbox=None, **options):
     import agent_runner as AR
-    return AR.run(cwd, prompt, result, events, spend, sandbox=sandbox or "workspace-write", effort="high")
+    return AR.run(cwd, prompt, result, events, spend, sandbox=sandbox or "workspace-write", effort="high", **options)
 
 
 def run_check(effect, root):
