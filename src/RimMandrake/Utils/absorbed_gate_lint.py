@@ -11,7 +11,8 @@ The day the donor leaves the list the FindMod goes false, the zeroing never runs
 onto every rocky map, and nothing logs (a patch whose gate is false logs nothing). A gate guarding defs we own
 must key on the defs (PatchOperationConditional per defName), never on the mod we absorbed them from.
 
-absorbed copy  every src/**.xml whose header says "Absorbed from <packageId>" (the generators' stamp); its
+absorbed copy  every src/**.xml whose header says "Absorbed from <packageId>" (the generators' stamp), or
+               "Absorbed from <title> (..., packageId <packageId>)", where the stated packageId wins; its
                concrete defNames and abstract Name="" are the names we own for that donor.
 donor key      the donor's packageId (case-insensitive) or its display name, from
                design/RimMandrake/mod_archive/ALL_ORIGINAL_MODS.tsv (PatchOperationFindMod matches NAMES).
@@ -48,6 +49,9 @@ ALLOW: dict = {}
 OWED: dict = {}
 
 ABSORBED_RE = re.compile(r"Absorbed from\s+([A-Za-z0-9_.]+)")
+# A stamp may name the pack by title ("Absorbed from JDS Armory (workshop N, packageId x.y)"): without this
+# the donor read as "jds", matched no donor row, and no gate on it could ever be a HIT.
+STATED_PID_RE = re.compile(r"Absorbed from\s+[^()<>]*\([^()]*?\bpackageId\s+([A-Za-z0-9_.]+)")
 NAME_IN_XPATH_RE = re.compile(r'(?:defName|@Name)\s*=\s*["\']([^"\']+)["\']|defName\s*\[\s*text\(\)\s*=\s*["\']([^"\']+)["\']')
 SKIP_DIRS = {".git", "__pycache__", "bin", "obj", "node_modules"}
 
@@ -83,9 +87,11 @@ def absorbed_copies(src=SRC):
     """{donor_pid_lower: {"names": set, "files": [rel]}} from files stamped 'Absorbed from <pid>'."""
     out = {}
     for path in _xml_files(src, want_patches=False):
-        m = ABSORBED_RE.search(_head(path))
+        head = _head(path)
+        m = ABSORBED_RE.search(head)
         if not m:
             continue
+        m = STATED_PID_RE.match(head, m.start()) or m
         root = _parse(path)
         if root is None:
             continue

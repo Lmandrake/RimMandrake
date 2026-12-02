@@ -68,13 +68,18 @@ CONDITIONAL = """<Patch><Operation Class="PatchOperationConditional">
 """ % (REPLACE % "Force_CrystalFormation_Small")
 
 
+# The stamp gen_jds_armory_absorption.py writes: a pack's TITLE after "Absorbed from", the packageId further on.
+TITLED = ABSORBED.replace("<!-- Absorbed from lee.theforce.lightsaber (workshop). -->",
+                          "<!-- Absorbed from JDS Armory (workshop 3511954303, packageId %s),\n     WAVE. -->" % DONOR)
+
+
 def tree(tmp, patches, absorbed=True):
     src = os.path.join(tmp, "src")
     os.makedirs(os.path.join(src, "Mod", "Defs"), exist_ok=True)
     os.makedirs(os.path.join(src, "Mod", "Patches"), exist_ok=True)
     if absorbed:
         with open(os.path.join(src, "Mod", "Defs", "Absorbed.xml"), "w", encoding="utf-8") as fh:
-            fh.write(ABSORBED)
+            fh.write(ABSORBED if absorbed is True else absorbed)
     for name, body in patches.items():
         with open(os.path.join(src, "Mod", "Patches", name), "w", encoding="utf-8") as fh:
             fh.write(body)
@@ -100,6 +105,9 @@ def synthetic():
           "pre-fix kyber gate (FindMod on donor name over owned def) must be one hit: %r" % r["hits"])
     r = run({"pid.xml": FINDMOD % (lis(DONOR), REPLACE % "Force_CrystalFormation_Small")})
     check(len(r["hits"]) == 1, "FindMod naming the donor packageId must hit: %r" % r["hits"])
+    r = run({"old.xml": OLD_KYBER_GATE}, absorbed=TITLED)
+    check(len(r["hits"]) == 1 and r["hits"][0]["donor"] == DONOR,
+          "a stamp that names the pack by title and states its packageId must still own its donor: %r" % r["hits"])
     r = run({"mr.xml": MAYREQ})
     check(len(r["hits"]) == 1 and r["hits"][0]["ownedDefs"] == ["Force_CrystalBase"],
           "MayRequire=donor over an owned abstract Name must hit: %r" % r["hits"])
@@ -131,6 +139,9 @@ def repo():
         k: r[k] for k in ("absorbedDonors", "absorbedNames", "patchFiles", "donorRows")})
     check(any("Absorbed_TheForceLightsaber" in f for f in L.absorbed_copies().get(DONOR, {}).get("files", [])),
           "lint no longer sees the absorbed lightsaber copy")
+    check(any("Absorbed_JDSArmory" in f for f in
+              L.absorbed_copies().get("m3.continued.jangodsoul.starwars.bti", {}).get("files", [])),
+          "the absorbed JDS Armory copy is not filed under its donor's packageId")
 
 
 def unmeasured():
