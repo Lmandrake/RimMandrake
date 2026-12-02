@@ -32,6 +32,8 @@ What this file holds (the real code; the tick calls it, the selftest drives it w
     python3 src/RimMandrake/rimflow/report_cards.py show <Mod>     each card before his walk: complete, open or
                                                                    COULD NOT LOOK, with why (read-only)
 """
+import fcntl
+import hashlib
 import json
 import os
 import re
@@ -261,6 +263,87 @@ def builder_units(s):
     out |= {r.get("unit") for r in (s or {}).get("ledger_runs") or [] if r.get("unit") and not r.get("ended")
             and r.get("stage") == "offline_build" and str(r.get("writer") or "").startswith("HOLDER.")}
     return out
+
+
+def pipe_off(mod, stage, item=None):
+    """The switch the live observer would stop on. Launchers may also supply their ticket's own switch scope."""
+    import control as C
+    try:
+        switches = {(r["scope"], r["layer"]): r for r in C.switches()}
+    except C.Unreadable as e:
+        return PR.could_not_look("control store unreadable: %s" % e)
+    scopes = ["all", "mod:" + mod, "stage:" + str(stage)] if mod else []
+    if item:
+        scopes.append("item:" + item)
+    for layer in ("owner", "control"):
+        for scope in scopes:
+            row = switches.get((scope, layer))
+            if row:
+                owner = layer == "owner"
+                return {"why": C.describe(row), "scope": "hold:" + scope.removeprefix("mod:") if owner else scope,
+                        "owner": owner}
+    return None
+
+
+def ticket_switch(item, mod=None, mods=None, check_item=False):
+    """The wait line, using the recorded mod or the item ID as the live run placement does."""
+    from item_identity import item_mod
+    if not item:
+        return None
+    if not mod:
+        if mods is None:
+            try:
+                with os.scandir(os.path.join(REPO, "design", "concepts")) as entries:
+                    mods = [e.name for e in entries if e.is_dir() and not e.name.startswith("_")]
+            except OSError:
+                mods = ()
+        mod = item_mod(item, mods)
+    if not mod and not check_item:
+        return None
+    stage = None
+    if mod:
+        import maturation
+        record = maturation.load(REPO, mod)
+        stage = record.get("stage") if isinstance(record, dict) else None
+    hold = pipe_off(mod, stage, item=item if check_item else None)
+    if not hold or _is_blind(hold):
+        return None
+    scope = hold["scope"]
+    if hold["owner"]:
+        from mod_owner_hold import LIFT
+        lift = LIFT % scope.removeprefix("hold:")
+    else:
+        lift = './pipe on %s --why "..."' % scope
+    return "Launch waits for %s. Lift with `%s`." % (" ".join(hold["why"].split()), lift)
+
+
+def _write_switch_note(item, words):
+    from doorbell import seat_name
+    r = subprocess.run([sys.executable, os.path.join(HERE, "cli.py"), "note", item, "--text", words,
+                        "--seat", seat_name() or "BENCH", "--publish"], cwd=REPO, capture_output=True,
+                       text=True, timeout=300, stdin=subprocess.DEVNULL)  # budget: class=rimflow
+    return r.returncode in (0, 4), ((r.stdout or "") + (r.stderr or "")).strip()
+
+
+def note_switch_wait(item, words, write=None):
+    """Write one receipt per item and switch, shared by the launchers on this host."""
+    from doorbell import state_dir
+    key = hashlib.sha256((item + "\n" + words).encode()).hexdigest()
+    directory = os.path.join(state_dir(), "switch_wait_notes")
+    try:
+        os.makedirs(directory, exist_ok=True)
+        with open(os.path.join(directory, key), "a+", encoding="utf-8") as receipt:
+            # A Dispatcher note may already hold ingest.lock. Leave the note due if another launcher is publishing it.
+            fcntl.flock(receipt, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            receipt.seek(0)
+            if receipt.read(1):
+                return True, "already noted"
+            ok, said = (write or _write_switch_note)(item, words)
+            if ok:
+                receipt.write("1\n")
+            return ok, said
+    except (OSError, subprocess.SubprocessError) as e:
+        return False, "%s: %s" % (type(e).__name__, e)
 
 
 def stop_causes(mod, holds, pipe_off, ceiling):

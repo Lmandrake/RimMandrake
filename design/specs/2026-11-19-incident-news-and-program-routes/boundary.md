@@ -7,6 +7,7 @@ alarm-run filter in `src/RimMandrake/rimflow/role_launch.py` (`program_answered`
 of 2026-11-19 ("Fix the news bug", "Program answers 5 repeat alarms") and
 `D:\ClaudeWork\rimmandrake\conductor\operations_role_analysis_20261117.md` sections 3, 4 and 5 (options c and f).
 Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_incident_news.py`.
+The alarm launch's shared switch promise and test are on the [report-card boundary](../2026-12-01-stages-are-report-cards/boundary.md#promises).
 
 ## ACCEPTS (the only inputs these readers are built for)
 

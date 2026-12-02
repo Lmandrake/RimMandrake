@@ -270,6 +270,13 @@ def gate_no(rec, item, gates):
     return gate_why(rec, item, gates, carry=False)[1]
 
 
+def continuation_switch(rec, item, gates=None):
+    if "ticket_switch" in (gates or {}):
+        return gates["ticket_switch"](rec, item)
+    import report_cards as RC
+    return RC.ticket_switch(item, (rec.get("env") or {}).get("RM_CONTROL_MOD"))
+
+
 def today(rec, now, root=None):
     """-> the continuations of this chain's item (or this item) launched in the last DAY_S, oldest first. A refused or
     failed launch ran nothing and spends no slot, and nor does a continuation that died of a system cause
@@ -470,18 +477,20 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
         target = free[0]
     elif not item_open:
         return dict(base, act="none", why="%s is %s" % (item, state or "absent from the ledger"))
-    elif rec.get("continue_kind") == "owed":
-        return dict(base, act="alarm", why="%s is still %s after a continuation asked only to close it or say what is "
-                                           "left, and it did neither" % (item, state))
     else:
         target, kind = item, "owed"
+    switch = continuation_switch(rec, target, gates)
+    owed_alarm = ("%s is still %s after a continuation asked only to close it or say what is left, and it did neither"
+                  % (item, state)) if kind == "owed" and rec.get("continue_kind") == "owed" else None
+    if owed_alarm and not switch:
+        return dict(base, act="alarm", why=owed_alarm)
     waits = waiting(got, now) if target == item else None
     if waits:
         return dict(base, act="none", why=waits)
     seen = {}
     gname, no = gate_why(rec, target, gates, seen)
     stopped = seen.get("stopped")
-    if no and not (stopped and gname == "blocked"):     # a stop's switch still on: the step waits for its lift
+    if no and not switch and not (stopped and gname == "blocked"):     # the step waits for the switch to lift
         return dict(base, act="none", why=no)
     ladder = None
     if target == item and not cap and kind != "reload":
@@ -492,11 +501,11 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
             stuck, swhy = stuck_why(noted.get("text"))
         if stuck:
             ladder = ladder_step(rec, swhy)
-    if ladder and ladder["step"] == "conductor":
+    if ladder and ladder["step"] == "conductor" and not switch:
         return dict(base, act="raise", why=ladder["why"], ladder=ladder,
                     note={"ts": noted.get("ts"), "text": noted.get("text")} if noted else None)
     done = today(rec, now, root)
-    if kind != "reload" and len(done) >= MAX_PER_DAY:
+    if kind != "reload" and len(done) >= MAX_PER_DAY and not switch:
         return dict(base, act="alarm", why="%d continuations of %s in 24 h already (%s)" % (
             len(done), rec.get("continue_root_item") or item, ", ".join(r["unit"] for r in done[-MAX_PER_DAY:])))
     progress = progress_record(got.get("notes"), [x for x in (item, rec.get("continue_root_item")) if x],
@@ -507,6 +516,8 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
         progress.append({"ts": "its result text", "text": reload_said})
     return dict(base, act="continue", target=target, open_lane=open_lane, capped=cap, kind=kind, progress=progress,
                 ladder=ladder, stopped=stopped, waits_on=(SWITCH_WAIT + no) if no else None,
+                **({"switch_hold": switch} if switch else {}),
+                **({"owed_alarm": owed_alarm} if owed_alarm else {}),
                 note={"ts": noted.get("ts"), "text": noted.get("text")} if noted else None,
                 n=int(rec.get("continue_n") or 0) + 1,
                 why=("stopped from outside; --continue-on-cap %d" % opt) if cap else
@@ -812,6 +823,17 @@ def wait_for_account(rec, now, why, root):
     return {"unit": rec["unit"], "act": "none", "why": "waits for the account switch: " + why[:200]}  # cut-ok: terminal display
 
 
+def wait_for_ticket_switch(rec, item, now, why, root):
+    import report_cards as RC
+    old = rec.get("continue_waits") or {}
+    if old.get("why") != why:
+        rec["continue_waits"] = {"at": now, "why": why, "on": "switch"}
+        DH.write_record(rec, root)
+        journal({"at": DH.iso(now), "unit": rec["unit"], "item": item, "act": "waits", "why": why}, root)
+    ok, said = RC.note_switch_wait(item, why)
+    return {"unit": rec["unit"], "act": "none", "why": why if ok else "%s Note owed (%s)." % (why, said)}
+
+
 def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, reader=None, projects=None,
         plan_dir=None):
     """The continuation unit's step: launch the planned continuation once. -> {act, why, ...}. plan_dir: a test's
@@ -821,6 +843,10 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
     if not rec:
         return {"unit": unit, "act": "none", "why": "no record"}
     p = dict(rec.get("continue_plan") or {})
+    if p.get("act") == "continue" and not rec.get("continued_by"):
+        switch = continuation_switch(rec, p["target"], gates)
+        if switch:
+            return wait_for_ticket_switch(rec, p["target"], now, switch, root)
     why = recheck(rec, now, gates, root, reader)
     if why == "limit":
         return alarm(rec, dict(p, why="%d continuations in 24 h already" % MAX_PER_DAY), now, log_path, root)
@@ -837,6 +863,10 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
             if p.get("bundle") and not why.startswith(("already continued", "another continuation step")):
                 bundle_unstarted(p["bundle"], "the continuation step refused: " + why, now)
         return {"unit": unit, "act": "none", "why": why}
+    if p.get("owed_alarm"):
+        return alarm(rec, dict(p, why=p["owed_alarm"]), now, log_path, root)
+    if (p.get("ladder") or {}).get("step") == "conductor":
+        return raise_first(rec, dict(p, why=p["ladder"]["why"]), now, log_path, root)
     new_account_gate = needs_new_account_gate(p)
     waits_for = account_end_wait(now, plan_dir, carried=not new_account_gate)
     if waits_for:       # its run was told to save and end because the account ends: kick_waiting starts it after
@@ -974,6 +1004,11 @@ def kick_waiting(now=None, root=None, runner=subprocess.run, plan_dir=None, gate
     for r in waiting_recs:
         r = DH.read_record(r["unit"], root) or r
         q = r.get("continue_plan") or {}
+        switch = continuation_switch(r, q.get("target"), gates)
+        if switch:
+            rs = wait_for_ticket_switch(r, q["target"], now, switch, root)
+            said.append("left_open: %s waits (%s)" % (r["unit"], rs["why"]))
+            continue
         if needs_new_account_gate(q):
             if not looked:
                 new_gate, looked = account_end_wait(now, plan_dir, carried=False), True
@@ -1077,6 +1112,9 @@ def at_finish(rec, got, clone, now, runner=subprocess.run, continuer=None, state
         return p, "continue: RAISE FIRST, the effort ladder's end (%s; %s)" % (p["why"], r.get("act"))
     if p["act"] != "continue":
         return p, "continue: none (%s)%s" % (p["why"], "; " + p["reader"] if p.get("reader") else "")
+    if p.get("switch_hold"):
+        held = wait_for_ticket_switch(fresh, p["target"], now, p["switch_hold"], None)
+        return p, held["why"]
     line = (continuer or (lambda r, q: kick(r, q, runner)))(fresh, p)
     if p.get("bundle") and not kick_started(line):    # no step will start the restart
         bundle_unstarted(p["bundle"], line, now)

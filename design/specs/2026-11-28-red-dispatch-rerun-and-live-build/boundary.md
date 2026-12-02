@@ -4,6 +4,7 @@ Code: `src/RimMandrake/rimflow/red_dispatch.py`. Item `RIMMANDRAKE_SKIP_NIGHTLY_
 promise has a test of its name in `src/RimMandrake/rimflow/selftest_red_dispatch_build_live.py`. The decisions that
 came before this page (one attempt a red, the caps, the hold, a system death) have their checks in
 `src/RimMandrake/rimflow/selftest_red_dispatch.py`; the promise `the-older-decisions-hold` runs that file.
+The red fixer's shared switch promise and test are on the [report-card boundary](../2026-12-01-stages-are-report-cards/boundary.md#promises).
 
 Words: a **red** is one OPEN nightly-red alarm of the build cop and the SELFTEST_FIX_* or NIGHTLY_COP_FIX_* item that it
 names. A **mod run** is a live detached run of a mod's own work (a build, a blind cycle, a visit), placed on its mod as

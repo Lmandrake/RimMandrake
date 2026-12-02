@@ -11,6 +11,7 @@ run's own result said work was left ("Not done", "Next:", two wrote `LEFT OPEN:`
 at run end, from the run's exit alone, would have closed 6 items with work left. The end therefore does not close: it
 continues the run once, with one job: close the item on its published sha, or say what is left.
 Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_left_open_continue.py`.
+The continuation's shared switch promise and test are on the [report-card boundary](../2026-12-01-stages-are-report-cards/boundary.md#promises).
 
 ## ACCEPTS (the only inputs this is built for)
 

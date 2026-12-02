@@ -1967,7 +1967,14 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                         # the off switch and PAUSE again, now: decide() read them before the ingest.lock wait
                         off = do_off(RL.wsl_path(role.get("off_file") or ""))
                         paused = do_paused()
-                        if off is not None or paused or not role.get("enabled"):
+                        held_alarms = RL.alarm_switch_holds(a.get("seen") or ()) if a.get("mode") == "alarm" else {}
+                        if held_alarms:
+                            for item, why in held_alarms.items():
+                                actions.append(dict(RL.alarm_switch_note(a["role"], item, why), at=iso(now)))
+                            a["note"] = False
+                            res = "held at launch: " + ", ".join(held_alarms)
+                            RL.unlaunch(st.setdefault("roles", {}).setdefault(a["role"], {}), a["unit"])
+                        elif off is not None or paused or not role.get("enabled"):
                             res = "held at launch: %s" % (
                                 ("PAUSE (%s)" % paused) if paused else ("off switch %s (%s)" % (
                                     role.get("off_file"), off or "no reason given")) if off is not None
@@ -2144,12 +2151,14 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                                 a.get("role"), a.get("unit"), res, "its slot/event stays due and is retried"
                                 if back else "no reservation to give back")))
                 if a.get("note") and sch.get("ledger_notes"):
-                    who = (a["do"], a.get("seat") or a.get("role") or "")
-                    item, text = route_note(sch, SR.note_item(a.get("ticket")) or sch.get("alarm_item"), "dispatcher %s %s: %s" % (
-                        # the full text (what Operations' item gets when a blind role's note is diverted)
-                        who + (a.get("evidence") or a.get("why") or a.get("ring_id") or "",)),
-                        # a blind item gets only the closed-set text (None: diverted) - review dispatcher-full #2
-                        blind_text=RL.blind_note(a.get("blind")))
+                    if a.get("switch_wait"):
+                        item, text = a["ticket"], a["why"]
+                    else:
+                        who = (a["do"], a.get("seat") or a.get("role") or "")
+                        item, text = route_note(sch, SR.note_item(a.get("ticket")) or sch.get("alarm_item"),
+                                                "dispatcher %s %s: %s" % (
+                            who + (a.get("evidence") or a.get("why") or a.get("ring_id") or "",)),
+                            blind_text=RL.blind_note(a.get("blind")))
                     if item and item != (a.get("ticket") or sch.get("alarm_item")):
                         a["noted_on"] = item
                     if not item:
@@ -2163,7 +2172,11 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                     else:
                         t0 = time.time()
                         try:
-                            ok, out = do_note(item, text)
+                            if a.get("switch_wait"):
+                                import report_cards as RC
+                                ok, out = RC.note_switch_wait(item, text, do_note)
+                            else:
+                                ok, out = do_note(item, text)
                         except Exception as e:  # noqa: BLE001 - a rimflow timeout
                             ok, out = False, "%s: %s" % (type(e).__name__, str(e))
                         took = time.time() - t0
@@ -2173,7 +2186,7 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                             measure_cost(st, "note", took)
                         else:           # killed at the deadline: it took at least that long
                             measure_cost(st, "note", max(took, beat_cost(st, "note")))
-                        notes += ok
+                        notes += ok and not (a.get("switch_wait") and out == "already noted")
                         a["ledger"] = "noted" if ok else "note failed: " + out
             if stamped:      # a stamp means somebody was told: an alarm no destination took is retried next tick
                 told = a.get("ledger") == "noted" or (a.get("conductor_log") and str(res).startswith("conductor log appended"))

@@ -188,17 +188,27 @@ def ledger_items_of(w, ids, closed, now):
 
 def detached_runs(ids):
     """-> {item: {"live": [units], "ended": [units]}} from the detached-run records (live_status, never a stale record)."""
+    import control as C
     import detached_helper as DH
+    import run_void as RV
     out = {}
+    voids = RV.active()
     for rec in DH.all_records():
         if rec.get("item") not in ids:
             continue
         st = DH.live_status(rec)
         r = out.setdefault(rec["item"], {"live": [], "ended": []})
-        r["live" if st in ("launching", "running") else "ended"].append(rec["unit"])
-        fc = FC.of_run(rec)
-        if st not in ("launching", "running") and not fc.counts:
-            r.setdefault("system", {})[rec["unit"]] = "%s (%s)" % (fc.word, fc.why)
+        unit = rec["unit"]
+        if st in ("launching", "running"):
+            r["live"].append(unit)
+            continue
+        r["ended"].append(unit)
+        if unit in voids:
+            r.setdefault("system", {})[unit] = "VOID (%s)" % voids[unit]["why"]
+            continue
+        fc = FC.of_run(rec, stop=C.run_stop(unit))
+        if not fc.counts:
+            r.setdefault("system", {})[unit] = "%s (%s)" % (fc.word, fc.why)
     return out
 
 
@@ -407,6 +417,7 @@ def decide(cfg, st, facts, now, account=(True, ""), rerun_fn=None):
     """-> (rows, launches). Pure over (cfg, st, facts) and rerun_fn (the rerun, or None: none runs); mutates st. One row
     per OPEN red item."""
     import start_check as SC
+    import report_cards as RC
     rows, launches = [], []
     reruns = 0
     mods, mruns = facts.get("mods"), facts.get("mod_runs")
@@ -437,6 +448,10 @@ def decide(cfg, st, facts, now, account=(True, ""), rerun_fn=None):
             continue
         if led["state"] in CLOSED:
             put("closed", "the item is %s" % led["state"])
+            continue
+        hold = RC.ticket_switch(iid, mods=mods, check_item=True)
+        if hold:
+            put("switch_wait", hold)
             continue
         pk = SC.check_facts(led, now)       # a block that holds, or a dated wait ahead (start_check)
         if pk is not None:
@@ -629,7 +644,7 @@ def close_item(item, text):
 
 def note_item(item, text):
     """`rimflow note ITEM --text TEXT`. -> (rc, output)."""
-    return _rimflow(["note", item, "--text", text, "--seat", "BENCH", "--why", "red_dispatch: a red in a live run's mod",
+    return _rimflow(["note", item, "--text", text, "--seat", "BENCH", "--why", "red_dispatch: nightly red launch decision",
                      "--publish"])
 
 
@@ -663,14 +678,29 @@ def conductor_need(text, now, path=None):
 
 
 def execute(cfg, st, rows, launches, now, details, fx=None):
+    import report_cards as RC
     fx = fx or {}
     do_launch = fx.get("launch", launch)
     do_need = fx.get("need", conductor_need)
     do_close = fx.get("close", close_item)
     do_note = fx.get("note", note_item)
     night = night_of(now)
+
+    def write_wait(item, words):
+        rc, said = do_note(item, words)
+        return rc in (0, 4), said
+
     for row in rows:
         s = (st.get("items") or {}).get(row["item"])
+        if row["item"] in launches:
+            hold = RC.ticket_switch(row["item"], check_item=True)
+            if hold:
+                row.update(decision="switch_wait", why=hold)
+        if row.get("decision") == "switch_wait":
+            ok, said = RC.note_switch_wait(row["item"], row["why"], write_wait)
+            if not ok:
+                row["note_failed"] = [said]
+            continue
         for run_item, unit, text in row.get("notes") or []:
             rc, said = do_note(run_item, text)
             if rc in (0, 4):        # 4: written, its landing failed; the note stands (ledger_landing.py)

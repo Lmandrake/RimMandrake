@@ -2875,8 +2875,123 @@ def t_a_check_run_again_only_for_a_new_session_is_over():
               "fixed ticket %s; touched-only reload files nothing (raised=%s)" % (OM.FIXED["reload"][0], raised))
 
 
+def t_launchers_wait_for_the_report_card_switch():
+    import detached_helper as DH
+    import dispatcher as DP
+    import left_open_continue as LOC
+    import red_dispatch as RD
+    import role_launch as RL
+
+    item = "SELFTEST_FIX_FLOWWORKS_STOCK_ELFQ_JHJJ"
+    mod = "FlowWorks"
+    scope = "mod:" + mod
+    test = "src/RimMandrake/Utils/selftest_flowworks_stock.py"
+    name = "launchers wait for the report card switch"
+    with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {
+        "RM_CONTROL_DB": os.path.join(tmp, "control.db"), "RM_DISPATCHER_STATE": tmp,
+        "RM_RUN_VOIDS_FILE": os.path.join(tmp, "voids.jsonl"),
+    }):
+        _CONTROL.init(os.environ["RM_CONTROL_DB"])
+        _CONTROL.switch(scope, True, "FlowWorks waits", now=NOW)
+        role = {"name": "Operations", "enabled": True, "instructions": "src/RimMandrake/rimflow/roles/operations.md",
+                "seat": "BENCH", "clone": tmp, "model": "sonnet", "ledger_item": "OPS_TEST", "off_file": "unused",
+                "runs_local": [], "alarm_runs": True, "run_token_cap": 60000}
+        schedule = {"roles": [role], "ledger_notes": True}
+        alarm = {"state": "OPEN", "item": item, "title": "nightly red", "noted": [test]}
+        role_state = {"alarms": {}}
+        red_state = {}
+        facts = {"reds": RD.red_alarms({"NIGHTLY_RED:testing.red_test": alarm}),
+                 "items": {item: {"state": "ready"}}, "mods": [mod], "mod_runs": {}, "runs": {}}
+        red_cfg = {"enabled": True, "sonnet_cap_usd": 50, "opus_cap_usd": 50}
+        rec = {"unit": "rm-previous-red", "item": item, "seat": "BENCH", "model": "sonnet", "state": tmp,
+               "result": "success (exited 0)", "status": "finished", "at": NOW - 100, "env": {},
+               "continue_plan": {"act": "continue", "target": item, "n": 1, "why": "LEFT OPEN note"}}
+        DH.write_record(rec, tmp)
+        starts, notes, rings = [], [], []
+
+        def note(iid, words):
+            notes.append((iid, words))
+            return True, ""
+
+        def start(lane, unit):
+            starts.append((lane, unit))
+            return 0, "started", unit
+
+        def tick(now):
+            rows, launches = RD.decide(red_cfg, red_state, facts, now)
+            RD.execute(red_cfg, red_state, rows, launches, now, {}, {
+                "launch": lambda *args: start("red", "rm-red"), "need": lambda *args: rings.append(args),
+                "note": lambda iid, words: (0 if note(iid, words)[0] else 1, ""),
+            })
+            LOC.run(rec["unit"], now=now, root=tmp, reader=lambda i: {"state": "ready"},
+                    launch_fn=lambda *args, **kw: start("continuation", "rm-continuation")[:2])
+            status = {"at": DH.iso(now), "alarms": {"NIGHTLY_RED:testing.red_test": alarm},
+                      "points": {"accounts.acct.runway": {"m": "MEASURED", "v": 2.0},
+                                 "accounts.acct.week_left_pct": {"m": "MEASURED", "v": 40.0}}}
+            acts = []
+            RL.decide_roles(schedule, role_state, {"ops": lambda: status, "account": lambda: "acct",
+                                                  "off": lambda p: None}, now,
+                            lambda **a: acts.append(dict(a, at=DH.iso(now))), busy=set())
+            DP.execute(acts, schedule, role_state, tmp, True, now,
+                       fx={"note": note, "lock": tempfile.TemporaryFile,
+                           "off": lambda p: None, "paused": lambda: None,
+                           "role_launch": lambda role, unit, *args: (start("alarm", unit)[0] == 0, "started", {}),
+                           "conductor_log": lambda *args: rings.append(args)})
+
+        # Every process reads the same temporary store and writes only through fixture effects.
+        with patch.object(LOC, "account_end_wait", return_value=None), patch.object(
+                RC, "_write_switch_note", side_effect=note, create=True):
+            tick(NOW)
+            live = [u for lane, u in starts if lane in ("red", "continuation")]
+            fx = Fx()
+            stop_fx = dict(fx.fx(), pipe_off=MD.cards_fx({}, {}, {}, None, None)["pipe_off"])
+            RC.observe(cfg(), {}, {mod: {"live_units": live}}, [], {}, NOW, {}, stop_fx)
+            ok(not starts and not fx.orders, "%s: OFF launchers=%s, ensuing report-card stops=%s" %
+               (name, [lane for lane, _ in starts], fx.orders))
+            ok(len(notes) == 1 and notes[0][0] == item and scope in notes[0][1]
+               and "./pipe on mod:FlowWorks" in notes[0][1] and not rings,
+               "%s: OFF notes=%d, hand rings=%d" % (name, len(notes), len(rings)))
+            before = list(notes)
+            tick(NOW + 1)
+            ok(notes == before and not rings, "%s: next tick adds %d notes" % (name, len(notes) - len(before)))
+            _CONTROL.switch(scope, False, "fixture lifts the switch", now=NOW + 2)
+            starts.clear()
+            tick(NOW + 2)
+            ok(sorted(lane for lane, _ in starts) == ["alarm", "continuation", "red"],
+               "%s: ON launches=%s" % (name, sorted(lane for lane, _ in starts)))
+
+
+def t_a_report_card_stop_spends_no_red_trial():
+    import detached_helper as DH
+    import red_dispatch as RD
+
+    item = "SELFTEST_FIX_FLOWWORKS_STOCK_ELFQ_JHJJ"
+    with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {
+        "RM_CONTROL_DB": os.path.join(tmp, "control.db"),
+        "RM_RUN_VOIDS_FILE": os.path.join(tmp, "voids.jsonl"),
+    }):
+        _CONTROL.init(os.environ["RM_CONTROL_DB"])
+        units = ["rm-stopped-red", "rm-ordinary-red"]
+        records = [{"unit": u, "item": item, "status": "finished", "result": "success (exited 0)"} for u in units]
+        # A detached launch recorded its item, as in the incident, and the mod switch reached it only after launch.
+        admitted = _CONTROL.admit({"family": "detached", "unit": units[0], "item": item})
+        _CONTROL.condition(admitted["run"])
+        _CONTROL.switch("mod:FlowWorks", True, "FlowWorks waits")
+        RC.order_run(units[:1], "report card stop: pipe off", scope="mod:FlowWorks")
+        _CONTROL.hook(unit=units[0])
+        _CONTROL.ended(admitted["run"], "success/exited/0")
+        with patch.object(DH, "all_records", return_value=records), patch.object(DH, "live_status", return_value="finished"):
+            classified = RD.detached_runs({item})[item]
+        system = classified.get("system", {})
+        ok(set(classified["ended"]) == set(units) and set(system) == {units[0]}
+           and system[units[0]].startswith("STOPPED"),
+           "a report card stop spends no red trial: %s" % classified)
+
+
 def main(argv=None):
-    tests = [t_a_bad_seal_does_not_hide_an_earlier_pass,
+    tests = [t_launchers_wait_for_the_report_card_switch,
+             t_a_report_card_stop_spends_no_red_trial,
+             t_a_bad_seal_does_not_hide_an_earlier_pass,
              t_live_wait_uses_only_actionable_orders,
              t_a_withdrawn_scope_does_not_cut_a_live_run,
              t_the_stop_follows_the_switch_that_issued_it,

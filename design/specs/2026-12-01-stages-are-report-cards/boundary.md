@@ -15,6 +15,9 @@ Code that this page names (built by tickets 1 to 6):
   causes, the cut, the kill split, the hour and segment readings (`observe`), in-unit context reload & 50-min warm wait,
   card-level spend booking (marks checked against acts, every launch booked on its card, look slot riding, game release
   at non-game card marks), the builder brief's `CARDS_RULE`.
+- `src/RimMandrake/rimflow/red_dispatch.py`, `src/RimMandrake/rimflow/left_open_continue.py`,
+  `src/RimMandrake/rimflow/role_launch.py` and `src/RimMandrake/rimflow/dispatcher.py`: the launchers that use
+  the report-card switch reader and share its wait note.
 - `src/RimMandrake/rimflow/judge_beside.py` (new): the room, prepare, look, live evidence & game lock, blindness check,
   sealed verdicts, the judge loop (mod fixer, fair check repair, file hold, circle stops, standing counts, dead forks),
   our-fault look spend booking & stop at two.
@@ -87,6 +90,14 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   deploy time; if neither can be read, the look reads COULD NOT LOOK and is not taken.
 
 ## PROMISES
+
+- **launchers wait for the report card switch.** The nightly red fixer (`red_dispatch.py`), detached continuation
+  (`left_open_continue.py`) and Operations alarm launch (`role_launch.py`, `dispatcher.py`) read the same mod
+  switch as the live report-card observer. A switched-off FlowWorks red starts no run and gets one item note
+  naming the switch and its lift command. The next tick adds no note and rings nobody. Lifting the switch makes
+  the work eligible again. The offline test runs all three launch paths against one temporary control store.
+- **a report card stop spends no red trial.** Red dispatch classes a clean process exit as STOPPED when the control
+  store confirms that a report-card stop reached the fixer. An ordinary clean exit still counts as an attempt.
 
 ### Production entry points
 

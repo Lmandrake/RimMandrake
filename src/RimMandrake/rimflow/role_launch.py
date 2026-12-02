@@ -1649,6 +1649,7 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                 continue
             due.append({"key": key, "slot": hhmm, "first": i == 0, "mode": mode, "cap": cap,
                         "item": role["ledger_item"], "trigger": "slot %s local" % hhmm})
+        switch_held = set()
         if role.get("alarm_runs") and not req:
             # alarms_seen holds the OPEN alarms a run already covered (or a cap/off switch passed over). It is
             # pruned to what is open now, so an alarm that clears is eligible again when it re-crosses (review W, W1).
@@ -1696,6 +1697,12 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                 rs["program_noted"] = sorted(k for k in set(rs.get("program_noted") or []) | set(pa) if k in open_items)
                 if not rs["program_noted"]:
                     rs.pop("program_noted")
+                alarm_items = {k: row.get("item") for k, _aid, row in _open_alarms(reading_cache["s"]["alarms"])}
+                holds = alarm_switch_holds(alarm_items.get(k) for k in fresh)
+                for item, why in holds.items():
+                    act(**alarm_switch_note(name, item, why))
+                switch_held = {k for k in fresh if alarm_items.get(k) in holds}
+                fresh = [k for k in fresh if k not in switch_held]
                 # daily limits, held as data in the schedule (review X, X1): at most alarm_runs_per_alarm_per_day runs
                 # for one alarm key and alarm_runs_per_day alarm runs in all, so a flapping alarm cannot make a paid
                 # run every cycle. Absent = no limit. Limited keys stay unseen: they wait for tomorrow (or clearing).
@@ -1919,7 +1926,7 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
         if (job.get("slot") or cv is not None) and role.get("alarm_runs") and reading()["state"] == "MEASURED":
             # (a run covering a slot diagnoses that slot's alarms too: unmarked, they would buy another run, g2r3)
             # finish_slot_alarms: what this scheduled run diagnoses, marked when it finishes done
-            keys = alarm_reading((reading_cache["s"] or {}).get("alarms"))
+            keys = [k for k in (alarm_reading((reading_cache["s"] or {}).get("alarms")) or ()) if k not in switch_held]
             if keys:
                 rs["slot_alarms"] = {"unit": unit, "keys": keys}
         if job["mode"] == "alarm":
@@ -2014,6 +2021,17 @@ def _open_alarms(alarms):
         elif a.get("for") == "Operations":
             out.append((ALARM_KEY_PREFIX + str(aid) + tail, aid, a))
     return out
+
+
+def alarm_switch_holds(items):
+    """Read each actual alarm item once. Operations-only alarms carry no item switch."""
+    import report_cards as RC
+    return {item: why for item in sorted(set(i for i in items if i and not i.startswith(ALARM_KEY_PREFIX)))
+            if (why := RC.ticket_switch(item, check_item=True))}
+
+
+def alarm_switch_note(role, item, why):
+    return dict(do="role_hold", role=role, ticket=item, note=True, switch_wait=True, why=why)
 
 
 def program_answered(status, table=None):

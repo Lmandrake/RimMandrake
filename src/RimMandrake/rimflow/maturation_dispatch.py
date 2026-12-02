@@ -856,28 +856,9 @@ def cards_fx(cfg, st, facts, releases, root, fx=None):
     return {"order": RC.order_run, "kill": RC.cut_run, "acts": lambda u: RC.run_acts(u, root),
             "session": RC.run_session, "usage": RC.run_usage, "progressed": progressed,
             "order_active": RC.order_active,
-            "pipe_off": lambda mod, stage: _pipe_off(mod, stage),
+            "pipe_off": RC.pipe_off,
             "ceiling": lambda mod: live_ceiling(cfg, st, facts, mod, releases),
             "killed": lambda mod, f, s: sorted(system_killed(f, s))}
-
-
-def _pipe_off(mod, stage):
-    """-> why a `pipe off` names the mod (all, the mod, its stage), None when on, or probe_result.could_not_look when
-    the store cannot be read (writes no stop order)."""
-    import control as C
-    try:
-        switches = {(r["scope"], r["layer"]): r for r in C.switches()}
-    except C.Unreadable as e:
-        import probe_result as PR
-        return PR.could_not_look("control store unreadable: %s" % e)
-    for layer in ("owner", "control"):
-        for scope in ("all", "mod:" + mod, "stage:" + str(stage)):
-            row = switches.get((scope, layer))
-            if row:
-                owner = layer == "owner"
-                return {"why": C.describe(row), "scope": "hold:" + scope.removeprefix("mod:") if owner else scope,
-                        "owner": owner}
-    return None
 
 
 def live_ceiling(cfg, st, facts, mod, releases=None, live_usage=None):

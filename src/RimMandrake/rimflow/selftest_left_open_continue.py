@@ -110,7 +110,8 @@ class Gates(object):
 
     def as_dict(self):
         return {"paused": lambda mod: self.p, "held": lambda mod: self.h if mod else None,
-                "voided": lambda unit: unit in self.v, "blocked": lambda spec: self.b}
+                "voided": lambda unit: unit in self.v, "blocked": lambda spec: self.b,
+                "ticket_switch": lambda rec, item: None}
 
 
 LAUNCHES = []
