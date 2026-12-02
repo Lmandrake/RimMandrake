@@ -6,11 +6,13 @@ first prefer_start_of_week_h after the reset, at most max_used_by_us_pct, from s
 edges and note flags, withdraw()'s evidence order, stop-runs, decide.one_seat's verify/recover/ring paths, execute's
 side effects, tick and main. Boundaries are asserted on BOTH sides (n-1, n); clocks start away from 0 so a
 `now + x` mutant cannot hide behind x == 0. Reuses the fixtures of selftest_dispatcher.py."""
+import atexit
 import contextlib
 import errno
 import io
 import json
 import os
+import shutil
 import signal
 import sys
 import tempfile
@@ -27,6 +29,7 @@ import account_pick as AP  # noqa: E402
 import doorbell  # noqa: E402
 
 TMP = tempfile.mkdtemp(prefix="selftest_dispatcher_mut_")
+atexit.register(shutil.rmtree, TMP, True)
 NOW = 1_800_000_000.0           # far from 0 on purpose
 
 
@@ -74,7 +77,7 @@ def test_gate_lent_rule_steven():
     g, p, _ = go(150, 45)
     check(not g and p["state"] == "HOLD", "Steven: over 50%% used -> HOLD")
     g, p, _ = go(150, 80, other=(3.0, 60, 20, "MEASURED"))
-    check(not g and p["state"] == "HOLD" or p["state"] == "KEEP", "Steven: sanity")
+    check(g and p["state"] == "KEEP", "Steven: inside window with another fit account still keeps lent (%s)" % p["state"])
     g, p, acts = go(10, 80, other=(3.0, 60, 20, "MEASURED"))
     check(not g and p["state"] == "SWITCH" and p["to"] == "b" and "lent account allowance" in p["why"],
           "Steven outside the window with an owned account fit -> SWITCH to it")
@@ -1138,7 +1141,9 @@ def test_tick():
               "tick: a dry tick adds the live-runs alarm and does not unreserve")
     with TickRig("tk4", unreserve=lambda st: ["u1"]) as rig:
         acts = D.tick(sch, True, obs=obs(), now=now)
-        check(not [x for x in acts if x.get("kind") == "tick:unreserved"] or True, "tick sanity")
+        un1 = [x for x in acts if x.get("kind") == "tick:unreserved"]
+        check(len(un1) == 1 and un1[0]["why"] == "launches decided but never executed, given back: u1",
+              "tick: single unreserved launch -> alarm without comma (%r)" % un1[:1])
     with TickRig("tk5", unreserve=lambda st: []) as rig:
         acts = D.tick(sch, True, obs=obs(), now=now)
         check(not [x for x in acts if x.get("kind") == "tick:unreserved"] and not os.path.exists(os.path.join(rig.root, "journal.jsonl")),
@@ -1232,8 +1237,17 @@ def test_main():
           and lines[2] == "T3 %-16s %-10s %s" % ("skip", "", "ONLY") and lines[3] == "T4 %-16s %-10s %s" % ("skip", "", ""),
           "main tick: line = at, do, seat, result|why|ticket (%r)" % lines)
     check(sig == D._sigterm_exit, "main tick: SIGTERM raises SystemExit so the state still saves")
-    rc, out, _ = run_main(["tick", "--apply", "--schedule", sp], tick=fake_tick)
+    rc, out, _ = run_main(["tick", "--apply", "--schedule", sp], tick=fake_tick, metronome_owner=lambda: None)
     check(tick_calls[-1] is True and rc == 0, "main tick --apply: really applies")
+    n_before = len(tick_calls)
+    rc, out, _ = run_main(["tick", "--apply", "--schedule", sp], tick=fake_tick,
+                          metronome_owner=lambda: "dispatch", old_timer_state=lambda: "active")
+    check(rc == 0 and len(tick_calls) == n_before and "acts nothing" in out,
+          "main tick --apply: metronome-owned with active old timer -> refused without ticking (%r)" % out.strip())
+    rc, out, _ = run_main(["tick", "--apply", "--schedule", sp], tick=fake_tick,
+                          metronome_owner=lambda: "dispatch", old_timer_state=lambda: "inactive")
+    check(rc == 0 and len(tick_calls) == n_before + 1 and tick_calls[-1] is True,
+          "main tick --apply: metronome-owned with inactive old timer -> runs on-demand wake")
     rc, out, _ = run_main(["tick", "--json", "--schedule", sp], tick=lambda sch, apply, **kw: [
         {"do": "ring", "message": "secret", "at": "A", "seat": "S"}, {"do": "skip", "message": None, "at": "B"}])
     rows = [json.loads(x) for x in out.splitlines()]
@@ -1241,13 +1255,15 @@ def test_main():
           and out.splitlines()[0] == json.dumps(rows[0], sort_keys=True), "main tick --json: sorted JSON, the ring message dropped")
     rc, out, _ = run_main(["tick", "--schedule", sp], tick=lambda sch, apply, **kw: [])
     check(rc == 0 and out.strip().endswith("nothing to do (dry-run)"), "main tick: empty -> 'nothing to do (dry-run)'")
-    rc, out, _ = run_main(["tick", "--apply", "--schedule", sp], tick=lambda sch, apply, **kw: [])
+    rc, out, _ = run_main(["tick", "--apply", "--schedule", sp], tick=lambda sch, apply, **kw: [],
+                          metronome_owner=lambda: None)
     check(out.strip().endswith("nothing to do (apply)"), "main tick --apply: empty -> 'nothing to do (apply)'")
     # publish: its own child, no signal handler, prints the result
     got = []
     before = signal.getsignal(signal.SIGTERM)
+    n_calls = len(tick_calls)
     rc, out, sig = run_main(["publish", "7"], publish=lambda n: got.append(n) or "pub-out")
-    check(rc == 0 and got == [7] and out.strip() == "pub-out" and sig == before and not tick_calls[3:],
+    check(rc == 0 and got == [7] and out.strip() == "pub-out" and sig == before and len(tick_calls) == n_calls,
           "main publish N: calls publish(int N), prints it, installs no handler")
     # status: the live state with --apply, the dry one without
     root = D.state_root(True)
@@ -1893,7 +1909,7 @@ def test_execute_journal_records():
     check(notes == ["dispatcher skip : "], "empty note text: %r" % notes)
     a = {"do": "skip", "why": "w", "note": True, "ticket": "TK"}
     ex([a], sch=sched(alarm_item="ALARMS"))
-    check(a.get("noted_on") is None or a["noted_on"] != "x", "ticket kept")
+    check("noted_on" not in a, "ticket kept")
     orig = D.route_note
     D.route_note = lambda sch, item, text, rx=None, blind_text=None: ("ALARMS", text)
     try:
