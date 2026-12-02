@@ -98,6 +98,7 @@ expect(cc.parse_wer(cc.SENTINEL + "\n{\"records\":5}") == (5, []), "parse_wer re
 NOMSG = {"utc": "2026-10-26T15:37:00Z", "id": 1000, "msg": None, "props": ["RimWorldWin64.exe", "2021.3.30", "0x6527a0b1", "ntdll.dll"]}
 NOMSG1001 = {"utc": "2026-10-26T15:37:01Z", "id": 1001, "msg": None, "props": ["0", "0", "APPCRASH", "Not available", "0", "RimWorldWin64.exe"]}
 expect(cc.wer_crashes([NOMSG, NOMSG1001], SINCE) == [NOMSG, NOMSG1001], "events with a null Message still count via Properties")
+expect("APPCRASH" in cc._summary(NOMSG1001), "null-Message Event 1001 summary still names the event via Properties")
 try:
     cc.parse_wer(cc.SENTINEL)
     expect(False, "sentinel alone must raise")
@@ -111,6 +112,11 @@ expect(cc.crash_root(AL, {}) == ROOT_U, "crash_root of the Steam game's folder")
 expect(cc.crash_root("/mnt/d/ClaudeWork/rimmandrake/instances/b", {"RM_GAME_A_LOGDIR": AL}) == ROOT_U,
        "crash_root of a second game follows the first game's folder")
 expect(cc.crash_root("D:\\x\\instances\\b", {}).endswith("Crashes"), "crash_root with no first game named still reads as a path that check() finds absent")
+WIN_LOW = r"C:\Users\sjlewis\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios"
+WIN_ROOT = os.path.join("C:/Users/sjlewis/AppData", "Local", "Temp", "Ludeon Studios", "RimWorld by Ludeon Studios", "Crashes")
+expect(cc.crash_root(WIN_LOW, {}) == WIN_ROOT, "crash_root preserves AppData root for backslash Windows paths")
+expect(cc.crash_root("/mnt/d/ClaudeWork/rimmandrake/instances/b", {"RM_GAME_A_LOGDIR": WIN_LOW}) == WIN_ROOT,
+       "crash_root of a second game preserves AppData root when RM_GAME_A_LOGDIR uses backslashes")
 
 # the cold-start proof uses the shared check
 src = open(os.path.join(HERE, "..", "bridgetools", "prove_tps_startup_no_bg_jit.py")).read()
