@@ -5,6 +5,7 @@ A checker that only ever says PASS proves nothing (grader-validation). Each muta
 real running list into a copy and must flip the verdict to exit 1 with the expected reason; the unmutated copy must
 exit 0. Real defs are used as the bad examples, so the checker's view of the repo is exercised, not a fixture.
 """
+import os
 import re
 import subprocess
 import sys
@@ -16,11 +17,21 @@ TOOL = ROOT / "src/RimMandrake/Utils/ship_contributions.py"
 ITEM = ROOT / "infrastructure/state/items/closed/BIOME_SHIP_CONTRIBUTIONS_1.md"
 
 
-def run(text):
+def find_game_data(sc):
+    for p in ([os.environ.get("RIMWORLD_DATA")] if os.environ.get("RIMWORLD_DATA") else []) + list(sc.DEFAULT_DATA):
+        if p and Path(p).is_dir():
+            return Path(p)
+    return None
+
+
+def run(text, data_dir=None):
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as f:
         f.write(text)
     try:
-        p = subprocess.run([sys.executable, str(TOOL), "--item", f.name], capture_output=True, text=True, timeout=300)
+        argv = [sys.executable, str(TOOL), "--item", f.name]
+        if data_dir is not None:
+            argv += ["--data", str(data_dir)]
+        p = subprocess.run(argv, capture_output=True, text=True, timeout=300)
     finally:
         Path(f.name).unlink()
     return p.returncode, p.stdout + p.stderr
@@ -33,11 +44,9 @@ def set_defs(text, biome, defs):
     return out
 
 
-def unit_checks():
+def unit_checks(sc, data_dir):
     """The source heuristic on real data: a costList-only mention is not a source, About.xml prose is not one,
     a mineable/butcher/trader mention is; an install-only def nothing hands out fails."""
-    sys.path.insert(0, str(TOOL.parent))
-    import ship_contributions as sc
     errs = []
     if sc.material_sources("RM_NoSuchMaterial"):
         errs.append("a nonexistent material has sources")
@@ -57,21 +66,16 @@ def unit_checks():
     if len(real) < 3 or any(hot for _, hot in real):
         errs.append("patches_touching(RM_SekkulaathTank): wanted its 3 label/comp patches, none placement: %s" % real)
     saved = sc._PATCHES
-    sc._PATCHES = [(sc.ROOT / "src/x/Patches/fake.xml",
-                    '<Patch><Operation Class="PatchOperationAdd"><xpath>Defs/ThingDef[defName="RM_FossilCase"]'
-                    '/placeWorkers</xpath><value><li>PlaceWorker_OnSteamGeyser</li></value></Operation></Patch>')]
-    if sc.patches_touching("RM_FossilCase") != [(str((sc.ROOT / "src/x/Patches/fake.xml").relative_to(sc.ROOT)), True)]:
-        errs.append("a synthetic placeWorkers patch on RM_FossilCase was not flagged as placement-relevant")
-    if sc.patches_touching("RM_PatternHull"):
-        errs.append("a patch on RM_FossilCase was attributed to RM_PatternHull")
-    sc._PATCHES = saved
-    ix = sc.build_index(sc.find_data(None))
-    if sc.obtainable(ix, "RM_ToxinSealant"):
-        errs.append("RM_ToxinSealant: its machining-table recipe was not accepted: %s" % sc.obtainable(ix, "RM_ToxinSealant"))
-    if sc.obtainable(ix, "RM_LivePatternMetal"):  # deepCommonality: the vanilla deep drill
-        errs.append("RM_LivePatternMetal: deep-drill resource read as unobtainable")
-    if not sc.obtainable(ix, "RM_NoSuchMaterial"):
-        errs.append("a nonexistent material read as obtainable")
+    try:
+        sc._PATCHES = [(sc.ROOT / "src/x/Patches/fake.xml",
+                        '<Patch><Operation Class="PatchOperationAdd"><xpath>Defs/ThingDef[defName="RM_FossilCase"]'
+                        '/placeWorkers</xpath><value><li>PlaceWorker_OnSteamGeyser</li></value></Operation></Patch>')]
+        if sc.patches_touching("RM_FossilCase") != [(str((sc.ROOT / "src/x/Patches/fake.xml").relative_to(sc.ROOT)), True)]:
+            errs.append("a synthetic placeWorkers patch on RM_FossilCase was not flagged as placement-relevant")
+        if sc.patches_touching("RM_PatternHull"):
+            errs.append("a patch on RM_FossilCase was attributed to RM_PatternHull")
+    finally:
+        sc._PATCHES = saved
     if not any("RM_PyrelandsFauna" in h for h in sc.material_sources("RM_FurnaceHide")):
         errs.append("RM_FurnaceHide: the leatherDef source was not seen")
     # consumption-only and path-only mentions are not sources (code review 2026-11-11): RM_DeltaSilt's RM_MakeAttar
@@ -93,16 +97,30 @@ def unit_checks():
         errs.append("RM_PalluCatch: the Twilight Sea's fishTypes table was not seen")
     if not any("RM_HelixCurators" in h for h in sc.material_sources("RM_CloudRepulsorShip")):
         errs.append("RM_CloudRepulsorShip: the Helix trader stock line was not seen")
+    if data_dir is not None:
+        ix = sc.build_index(data_dir)
+        if sc.obtainable(ix, "RM_ToxinSealant"):
+            errs.append("RM_ToxinSealant: its machining-table recipe was not accepted: %s" % sc.obtainable(ix, "RM_ToxinSealant"))
+        if sc.obtainable(ix, "RM_LivePatternMetal"):  # deepCommonality: the vanilla deep drill
+            errs.append("RM_LivePatternMetal: deep-drill resource read as unobtainable")
+        if not sc.obtainable(ix, "RM_NoSuchMaterial"):
+            errs.append("a nonexistent material read as obtainable")
     return errs
 
 
 def main():
-    errs = unit_checks()
+    sys.path.insert(0, str(TOOL.parent))
+    import ship_contributions as sc
+    data_dir = find_game_data(sc)
+    errs = unit_checks(sc, data_dir)
     if errs:
         print("FAIL\n" + "\n".join(errs))
         return 1
+    if data_dir is None:
+        print("UNMEASURED, not a pass or a fail: no RimWorld Data dir on this machine (pure-repo unit checks passed)")
+        return 0
     real = ITEM.read_text(encoding="utf-8")
-    code, out = run(real)
+    code, out = run(real, data_dir)
     assert code == 0, "the real list should pass:\n" + out[-2000:]
     cases = [
         ("bridge affordance", set_defs(real, "Fever Wood", ["RM_StiltPlatform"]), "needs affordance Bridgeable"),
@@ -124,7 +142,7 @@ def main():
     ]
     bad = []
     for name, text, want in cases:
-        code, out = run(text)
+        code, out = run(text, data_dir)
         if code != 1 or want not in out:
             bad.append("%s: exit %s, wanted '%s'\n%s" % (name, code, want, out[-800:]))
     if bad:
