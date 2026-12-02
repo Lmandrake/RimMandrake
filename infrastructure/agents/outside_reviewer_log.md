@@ -1788,3 +1788,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: two sessions in a row left with no landed commit and no new log entry
 - machine: MT-515497
+
+## RIMMANDRAKE_START_IGNITION_OFFLINE_HEAD_START_ON_WORK_DESKTOP   2026-12-02 15:42 PST
+- result: HANDED BACK
+- why: two sessions in a row left with no landed commit and no new log entry
+- machine: MT-515497
