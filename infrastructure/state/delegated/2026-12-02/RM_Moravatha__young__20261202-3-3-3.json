@@ -1,0 +1,103 @@
+{
+  "subject": "RM_Moravatha__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "55f1870eb1b807fff1548d38e9c49c990d987ece63ee7f7c921113bab2e1ac4d",
+    "east.png": "4eba6afe43d50423294e101b5dec62f0b8f3baef5cd2960d7a866d6c241a5ed9",
+    "north.png": "d0ebc8b22090d9e4c910bfc318e4c92045affa14082b18d0522f59ba868c0ed0",
+    "scale.png": "21384847b0a4afb390aded1b8ea7cd4fb5b0cf2cfdef931677265cec73e96fdb",
+    "siblings.png": "16832606f501a589aa52c231b2231ee47631abe46ce19f992c4dcfd7b9b175f5",
+    "facings.png": "bed0014f11beaa15c705545ad5534cb1ee65d1d38380ceca563754fbd59ab031"
+  },
+  "source_sha256": {
+    "south": "55f1870eb1b807fff1548d38e9c49c990d987ece63ee7f7c921113bab2e1ac4d",
+    "east": "4eba6afe43d50423294e101b5dec62f0b8f3baef5cd2960d7a866d6c241a5ed9",
+    "north": "d0ebc8b22090d9e4c910bfc318e4c92045affa14082b18d0522f59ba868c0ed0",
+    "scale": "1f8ede16bad308e038996e8ba09e3ef1354c2e68d1237f0409fc0dbfaf6ebc3a",
+    "siblings_south": "ee59dc494fdfee60210d34901ac17da80dd26f672749639f020ab50be86917b0",
+    "siblings_east": "1dfb21ab642d6ce777b140670b98dcaa208c2a96ecfc9dcd01eecf5fb74c6f8c",
+    "siblings_north": "ad9fc4221bd556026a04e2af5b5c42e16535483208ce10125930bfa8b62840c7"
+  },
+  "independent_judge": {
+    "subject": "RM_Moravatha__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Four glowing eyes and paired mouthplates sit under a rounded front plate with two small buds.",
+      "east": "The right-facing blunt head leads a low row of short jointed legs under broad red plates.",
+      "north": "Three broad shell tiers descend over the rear leg fan.",
+      "sibling/canon": "The youngster retains the adult's red overlapping armor, teal seams and multiple leg pairs with shorter limbs. No library canon entry.",
+      "play zoom": "At 32 px/cell the red dome and low fringe of legs separate clearly from the tan ground.",
+      "seen": [
+        "Numerous short jointed legs are visible along the flank.",
+        "Four glowing yellow eyes are visible from south.",
+        "Blood-dark red plates overlap in a dome with distinct teal seams.",
+        "Large plates span much of the juvenile shell in profile."
+      ]
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

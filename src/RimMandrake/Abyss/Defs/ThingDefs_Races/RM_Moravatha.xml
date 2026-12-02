@@ -114,14 +114,14 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>RM_Abyss/Things/Pawn/Animal/RM_Moravatha/RM_Moravatha</texPath>
+          <texPath>RM_Abyss/Things/Pawn/Animal/RM_Moravatha/RM_MoravathaYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.8</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>RM_Abyss/Things/Pawn/Animal/RM_Moravatha/RM_Moravatha</texPath>
+          <texPath>RM_Abyss/Things/Pawn/Animal/RM_Moravatha/RM_MoravathaYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>3.2</drawSize>
         </bodyGraphicData>

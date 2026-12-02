@@ -1,0 +1,103 @@
+{
+  "subject": "RM_Aveluthia__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "c44a0830383248981e89376e9147120de8440f3b189c50fa854cd3f8a0e99436",
+    "east.png": "c121f711f641dcd604f644493b87a26ca21302d508f77b105d63cc5762d6bfa8",
+    "north.png": "9dfa40793241296d6ff5e4f36a1f309dfc9d1589668fb58f0c50924e52e016bd",
+    "scale.png": "3d990a2b00fbcdfdecd0705da10f0d85cf6888d1ea3dfdb9e71ced45ddb2bdff",
+    "siblings.png": "df6d4ef9b8623b6379bb9cca38010c50e4a2d2c9b1902752c5a8001f58f9bef0",
+    "facings.png": "fc388d44bd8f18efe4017a345f089b563a8e963d9909f84f14bdeed3bb234efe"
+  },
+  "source_sha256": {
+    "south": "c44a0830383248981e89376e9147120de8440f3b189c50fa854cd3f8a0e99436",
+    "east": "0fddc27288b6b84c1d7e193c6bdfcab8a5f17ad97f76de98b9102b7e4f2b24bd",
+    "north": "9dfa40793241296d6ff5e4f36a1f309dfc9d1589668fb58f0c50924e52e016bd",
+    "scale": "2328c30d8157a5692ef5e5c436b412d5a49e12765d970b1a540a474e1eae7a44",
+    "siblings_south": "2fd0196f019db4a646c0793b42b56de36bc18deb634ebc36f61c3550be8f1e01",
+    "siblings_east": "bbdba019ca5f62e762eaf4642509b5550c910b59f7f36fb75dcf849e142b71b2",
+    "siblings_north": "be3cd93f42f87e1131dd37de6ba7c2bcec34b9af0138f2fcda248043aea079e5"
+  },
+  "independent_judge": {
+    "subject": "RM_Aveluthia__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Four yellow eyes in paired clusters sit above the blunt drooping snout between short forelegs.",
+      "east": "The right-facing youngster has a rounded hump and a heavy head carried low over short legs.",
+      "north": "A curved tail hangs between the rear legs below layered back folds.",
+      "sibling/canon": "The youngster retains the adult's charcoal folds, layered snout and broad feet at a smaller build. No library canon entry.",
+      "play zoom": "At 32 px/cell the dark hump, low head and planted feet stand out against the tan ground.",
+      "seen": [
+        "Four softly glowing yellow eyes are visible from south.",
+        "The profile shows an elongated head ending in a heavy, blunt snout.",
+        "Thick charcoal-black wrinkles wrap the body and legs.",
+        "The feet have broad, splayed toes."
+      ]
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}
