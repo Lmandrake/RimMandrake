@@ -11,12 +11,38 @@ Without dotnet.exe this FAILS as UNMEASURED (pass --no-cs to accept that). No ga
 Run: python3 src/RimMandrake/Utils/selftest_map_awareness_core.py
 """
 import os
-import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
+
+
+def _line_ok(ln):
+    return ln.endswith(" ok") and " FAIL" not in ln
+
+
+def judge_output(stdout, stderr, returncode):
+    """Parse and judge AwarenessSelfTest stdout/stderr/rc. Returns exit code (0 = pass, 1 = fail)."""
+    lines = [ln.strip() for ln in stdout.splitlines() if ln.startswith("U ")]
+    counts = [ln.strip() for ln in stdout.splitlines() if ln.startswith("U-count ")]
+    bad = [ln for ln in lines if not _line_ok(ln)]
+    for ln in lines:
+        print(("ok   " if _line_ok(ln) else "FAIL ") + ln[2:])
+    want = -1
+    if len(counts) == 1:
+        parts = counts[0].split()
+        if len(parts) == 2:
+            try:
+                want = int(parts[1])
+            except ValueError:
+                want = -1
+    if want != len(lines) or want < 40:
+        print("FAIL unit count: printed %d, declared %s (expected >= 40) -- the harness did not run whole: %s"
+              % (len(lines), want, stderr[-400:]))
+        return 1
+    print("map awareness core: %d/%d passed" % (len(lines) - len(bad), len(lines)))
+    return 1 if bad or returncode else 0
 
 
 def main(argv):
@@ -37,18 +63,7 @@ def main(argv):
     dll = winbuild.staged_win(rec, proj) + "\\bin\\Release\\net8.0\\AwarenessSelfTest.dll"
     os.makedirs(winbuild.BUILD_ROOT, exist_ok=True)
     p = winbuild.run_interop_captured([dotnet, dll], capture_output=True, text=True, cwd=winbuild.BUILD_ROOT)
-    lines = [ln.strip() for ln in p.stdout.splitlines() if ln.startswith("U ")]
-    count = [ln for ln in p.stdout.splitlines() if ln.startswith("U-count ")]
-    bad = [ln for ln in lines if " FAIL" in ln]
-    for ln in lines:
-        print(("ok   " if " ok" in ln and " FAIL" not in ln else "FAIL ") + ln[2:])
-    want = int(count[0].split()[1]) if count else -1
-    if want != len(lines) or want < 40:
-        print("FAIL unit count: printed %d, declared %s (expected >= 40) -- the harness did not run whole: %s"
-              % (len(lines), want, p.stderr[-400:]))
-        return 1
-    print("map awareness core: %d/%d passed" % (len(lines) - len(bad), len(lines)))
-    return 1 if bad or p.returncode else 0
+    return judge_output(p.stdout, p.stderr, p.returncode)
 
 
 if __name__ == "__main__":
