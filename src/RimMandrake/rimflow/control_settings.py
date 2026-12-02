@@ -55,9 +55,10 @@ class ValueType:
     choices: tuple = ()
     item: "ValueType | None" = None
     keys: tuple = ()
+    fields: tuple = ()
 
     def __post_init__(self):
-        if self.kind not in ("bool", "int", "float", "str", "enum", "list", "map"):
+        if self.kind not in ("bool", "int", "float", "str", "enum", "scalar", "list", "map"):
             raise ValueError(f"unknown setting type {self.kind!r}")
         if self.kind in ("int", "float", "str", "list"):
             types = (int, float) if self.kind == "float" else (int,)
@@ -74,9 +75,19 @@ class ValueType:
                     or any(not isinstance(w, str) or not w.strip() for w in words)
                     or len(set(words)) != len(words)):
                 raise ValueError(f"{self.kind} has invalid {field}")
-        if self.kind in ("list", "map"):
+        if self.fields:
+            if (self.kind != "map" or self.item is not None or not isinstance(self.fields, tuple)
+                    or any(not isinstance(pair, tuple) or len(pair) != 2
+                           or not isinstance(pair[0], str) or not isinstance(pair[1], ValueType)
+                           for pair in self.fields)
+                    or tuple(k for k, _ in self.fields) != self.keys):
+                raise ValueError(f"{self.kind} has invalid fields")
+        elif self.kind == "list":
+            if not isinstance(self.item, ValueType) or self.item.kind == "list":
+                raise ValueError("list needs a scalar or map item type")
+        elif self.kind == "map":
             if not isinstance(self.item, ValueType) or self.item.kind in ("list", "map"):
-                raise ValueError(f"{self.kind} needs a scalar item type")
+                raise ValueError("map needs a scalar item type or fields")
         elif self.item is not None:
             raise ValueError(f"{self.kind} does not take an item type")
 
@@ -87,9 +98,14 @@ class ValueType:
             kind = "str" if self.kind == "str" else f"list of {self.item.allowed()}"
             return f"{kind} of length {self.bounds[0]} to {self.bounds[1]}"
         if self.kind == "map":
+            if self.fields:
+                spec = ", ".join(f"{k}: {vt.allowed()}" for k, vt in self.fields)
+                return f"map with typed keys ({spec})"
             return f"map with keys from {', '.join(self.keys)} and values of {self.item.allowed()}"
         if self.kind == "enum":
             return f"enum ({', '.join(self.choices)})"
+        if self.kind == "scalar":
+            return "bool, int, float, or str"
         return "bool (true or false)"
 
     def checked(self, value):
@@ -100,13 +116,21 @@ class ValueType:
             return value
         if self.kind == "int" and type(value) is int and self._in_range(value):
             return value
-        if self.kind == "float" and type(value) in (int, float) and self._in_range(value):
+        if self.kind == "float" and type(value) in (int, float) and math.isfinite(value) and self._in_range(value):
             return float(value)
         if self.kind == "str" and isinstance(value, str) and self._in_range(len(value)):
             return value
+        if self.kind == "scalar":
+            if type(value) in (bool, int, str):
+                return value
+            if type(value) is float and math.isfinite(value):
+                return value
         if self.kind == "list" and isinstance(value, list) and self._in_range(len(value)):
             return [self.item.checked(item) for item in value]
         if self.kind == "map" and isinstance(value, dict) and value.keys() <= set(self.keys):
+            if self.fields:
+                by_key = dict(self.fields)
+                return {key: by_key[key].checked(item) for key, item in value.items()}
             return {key: self.item.checked(item) for key, item in value.items()}
         raise ValueError(self.allowed())
 
@@ -175,9 +199,24 @@ def registry(entries, rules=None):
     return result
 
 
-# These declarations describe the current source keys. The ticket-lane move will change their readers.
+# Step 1 (ticket-lane-steering) declarations: list_dispatch.json steering settings moved into control.db.
 _LANE = "src/RimMandrake/rimflow/list_dispatch.json"
 _LANE_STEP = "ticket-lane-steering"
+_NARROWED_ROW = ValueType(
+    "map",
+    keys=("setting", "now", "usual", "reach", "what", "since", "until", "said", "why"),
+    fields=(
+        ("setting", ValueType("str", bounds=(1, 120))),
+        ("now", ValueType("scalar")),
+        ("usual", ValueType("scalar")),
+        ("reach", ValueType("enum", choices=("machine", "stage", "pipeline"))),
+        ("what", ValueType("str", bounds=(1, 400))),
+        ("since", ValueType("str", bounds=(0, 64))),
+        ("until", ValueType("str", bounds=(0, 300))),
+        ("said", ValueType("str", bounds=(0, 1000))),
+        ("why", ValueType("str", bounds=(0, 1000))),
+    ),
+)
 RULES = {}
 DECLARATIONS = registry((
     Declaration("ticket_lane.enabled", ValueType("bool"), 1,
@@ -188,10 +227,35 @@ DECLARATIONS = registry((
                 "Fix reviews use account room needed for pipeline repairs.",
                 "The owner paused fix reviews until the system account reset on 2026-11-29.",
                 _LANE_STEP, _LANE, ("code_review_pause", "on")),
+    Declaration("ticket_lane.code_review_pause.reason", ValueType("str", bounds=(0, 2000)), 1,
+                "Operators lose the owner's words and reason for the code review pause.",
+                "The owner paused fix reviews by card on 2026-11-29 and status pages quote the reason.",
+                _LANE_STEP, _LANE, ("code_review_pause", "reason")),
+    Declaration("ticket_lane.code_review_pause.since", ValueType("str", bounds=(0, 64)), 1,
+                "The Restricted-now section cannot show when the code review pause began.",
+                "Restricted-now displays pause start timestamps from list_dispatch settings.",
+                _LANE_STEP, _LANE, ("code_review_pause", "since")),
+    Declaration("ticket_lane.code_review_pause.until", ValueType("str", bounds=(0, 200)), 1,
+                "The Restricted-now section cannot show when the code review pause ends.",
+                "The owner's card of 2026-11-29 paused fix reviews until the Wed Dec 2 reset.",
+                _LANE_STEP, _LANE, ("code_review_pause", "until")),
     Declaration("ticket_lane.game_work_pause.on", ValueType("bool"), 1,
                 "Game tickets use the account room reserved for pipeline cleanup.",
                 "A crown-shadow game ticket launched on 2026-11-27 after the owner ordered a throttle.",
                 _LANE_STEP, _LANE, ("game_work_pause", "on")),
+    Declaration("ticket_lane.game_work_pause.reason", ValueType("str", bounds=(0, 2000)), 1,
+                "Operators lose the owner's words and reason for the game work pause.",
+                "The owner's orders of 2026-11-27 and 2026-11-29 set the game work pause words.",
+                _LANE_STEP, _LANE, ("game_work_pause", "reason")),
+    Declaration("ticket_lane.game_work_pause.advancing_mods",
+                ValueType("list", bounds=(0, 50), item=ValueType("str", bounds=(1, 64))), 1,
+                "Game tickets for non-advancing mods launch while game work is paused.",
+                "The owner allowed only Pyrelands and FlowWorks on 2026-11-29 while other mods wait.",
+                _LANE_STEP, _LANE, ("game_work_pause", "advancing_mods")),
+    Declaration("ticket_lane.game_work_pause.since", ValueType("str", bounds=(0, 64)), 1,
+                "The Restricted-now section cannot show when the game work pause began.",
+                "Restricted-now displays pause start timestamps from list_dispatch settings.",
+                _LANE_STEP, _LANE, ("game_work_pause", "since")),
     Declaration("ticket_lane.max_live", ValueType("int", bounds=(0, 14)), 1,
                 "Guaranteed ticket slots crowd out mod work even before the lane considers spare room.",
                 "On 2026-11-24 the ticket lane counted toward mod slots and held the GimmeSomeSlack walk.",
@@ -208,7 +272,12 @@ DECLARATIONS = registry((
                 "Launching at high load makes timing checks fail even at the guaranteed slots.",
                 "Timing checks failed at load 50 on 14 cores. The owner lowered the gate from two to one per core.",
                 _LANE_STEP, _LANE, ("machine_load_per_core",)),
+    Declaration("ticket_lane.narrowed", ValueType("list", bounds=(0, 50), item=_NARROWED_ROW), 1,
+                "Temporarily lowered settings disappear from the Restricted-now status view.",
+                "Restricted-now displays dated narrowings so operators see active limits and restore them.",
+                _LANE_STEP, _LANE, ("narrowed",)),
 ), RULES)
+_PRODUCTION_DECLARATIONS = dict(DECLARATIONS)
 
 
 def _lookup(name, names, noun):
@@ -438,6 +507,80 @@ def settings(name=None, p=None):
         raise C.Unreadable(C._err(exc)) from exc
 
 
+def _set_nested(target, key, value):
+    cur = target
+    for part in key[:-1]:
+        nxt = cur.get(part)
+        if not isinstance(nxt, dict):
+            nxt = {}
+            cur[part] = nxt
+        cur = nxt
+    cur[key[-1]] = value
+
+
+def overlay_step(step, raw, p=None):
+    """Return a copy of `raw` with every setting declared in `step` read from the store in one snapshot."""
+    _lookup(step, STEPS, "migration step")
+    decls = [d for d in DECLARATIONS.values() if d.step == step]
+    if not decls:
+        raise C.Refused(f"{step} declares no setting")
+    out = json.loads(json.dumps(raw))
+    try:
+        with closing(C.read(p, timeout=READ_WAIT_S)) as db:
+            db.execute("BEGIN")
+            for d in decls:
+                _set_nested(out, d.key, setting(d.name, conn=db))
+    except (SettingUnreadable, SettingMissing):
+        raise
+    except (C.Unreadable, sqlite3.Error) as exc:
+        cause = C._err(exc) if isinstance(exc, sqlite3.Error) else str(exc)
+        raise SettingUnreadable(f"{step}: {cause}") from exc
+    return out
+
+
+def seed_fixture_store(p, *, steps=None):
+    """Populate a test store at `p` from frozen settings fixtures. Never touches the live store."""
+    if C.is_live(p):
+        raise C.Refused("seed_fixture_store never writes the live control store")
+    import settings_source as SS
+    decls_by_step = {}
+    for d in _PRODUCTION_DECLARATIONS.values():
+        if steps is None or d.step in steps:
+            decls_by_step.setdefault(d.step, []).append(d)
+    for step in sorted(decls_by_step, key=lambda s: (STEPS.get(s, 99), s)):
+        step_decls = decls_by_step[step]
+        sources = {}
+        values = {}
+        ok = True
+        for d in step_decls:
+            rel = d.source[len("src/RimMandrake/"):] if d.source.startswith("src/RimMandrake/") else d.source
+            fixture = SS.PIPELINE_FIXTURE / rel
+            if not fixture.is_file():
+                ok = False
+                break
+            if d.source not in sources:
+                sources[d.source] = _source_json(fixture)
+            try:
+                values[d.name] = _source_value(sources[d.source], d.key)
+            except KeyError:
+                ok = False
+                break
+        if not ok or not values:
+            continue
+        with C.txn(p) as conn:
+            if C._idem_hit(conn, f"settings-import:{step}"):
+                continue
+            conn.execute(C.SETTINGS_SCHEMA)
+            saved = dict(DECLARATIONS)
+            try:
+                DECLARATIONS.clear()
+                DECLARATIONS.update(_PRODUCTION_DECLARATIONS)
+                _write(conn, values, f"fixture seed {step}", imported=step)
+            finally:
+                DECLARATIONS.clear()
+                DECLARATIONS.update(saved)
+
+
 def _tracked(root):
     output = subprocess.run(["git", "-C", os.fspath(root), "ls-files", "-z"], capture_output=True, check=True,
                             timeout=time_budget.CALL_S).stdout
@@ -463,64 +606,336 @@ def _python_sources(root, tracked, needles):
             yield path, tree
 
 
+_SETTING_CALLS = frozenset({"setting", "overlay_step"})
+
+
 def setting_readers(root):
-    """Tracked production Python callers of setting(), for the boundary checks."""
+    """Tracked production Python callers of setting() or overlay_step(), for the boundary checks."""
     root = Path(root)
-    for path, tree in _python_sources(root, _tracked(root), ("setting(", "control_settings")):
+    for path, tree in _python_sources(root, _tracked(root), ("setting(", "overlay_step(", "control_settings")):
         for node in ast.walk(tree):
-            if isinstance(node, ast.Call) and (isinstance(node.func, ast.Name) and node.func.id == "setting"
-                    or isinstance(node.func, ast.Attribute) and node.func.attr == "setting"):
+            if isinstance(node, ast.Call) and (isinstance(node.func, ast.Name) and node.func.id in _SETTING_CALLS
+                    or isinstance(node.func, ast.Attribute) and node.func.attr in _SETTING_CALLS):
                 yield path
                 break
 
 
-def _legacy_readers(root, tracked, decls):
-    """Find file-backed key access in source readers and users of their modules."""
-    filenames = {Path(d.source).name for d in decls}
-    keys = {d.key[0] for d in decls}
-    modules = {}
-    for path, tree in _python_sources(root, tracked, filenames | keys):
-        references, imports, accesses = set(), set(), set()
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Constant) and isinstance(node.value, str):
-                references.add(Path(node.value).name)
-            elif isinstance(node, ast.Import):
-                imports.update(a.name.rsplit(".", 1)[-1] for a in node.names)
-            elif isinstance(node, ast.ImportFrom):
-                if node.module:
-                    imports.add(node.module.rsplit(".", 1)[-1])
-                else:
-                    imports.update(a.name for a in node.names)
-            elif isinstance(node, ast.Subscript):
-                if isinstance(node.slice, ast.Constant) and isinstance(node.slice.value, str):
-                    accesses.add(node.slice.value)
-            elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-                if node.func.attr in ("get", "setdefault", "pop") and node.args:
-                    key = node.args[0]
-                    if isinstance(key, ast.Constant) and isinstance(key.value, str):
-                        accesses.add(key.value)
-            elif isinstance(node, ast.Compare) and isinstance(node.left, ast.Constant):
-                if isinstance(node.left.value, str) and any(isinstance(op, (ast.In, ast.NotIn)) for op in node.ops):
-                    accesses.add(node.left.value)
-        modules[path] = (references & filenames, imports, accesses & keys)
+def _key_matches(accessed, declared):
+    return len(accessed) == len(declared) and all(a == b or a == "*" for a, b in zip(accessed, declared))
 
-    # Resolve shared readers through imports. A module must also access a declared key to be reported.
-    by_module = {}
-    for path, (files, _, _) in modules.items():
-        by_module.setdefault(Path(path).stem, set()).update(files)
-    changed = True
-    while changed:
-        changed = False
-        for path, (files, imports, _) in modules.items():
-            known = by_module[Path(path).stem]
-            reachable = files.union(*(by_module[name] for name in imports if name in by_module))
-            if reachable - known:
-                known.update(reachable)
-                changed = True
-    for path, (files, imports, accesses) in modules.items():
-        reachable = files.union(*(by_module[name] for name in imports if name in by_module))
+
+def _key_overridden(key, overridden):
+    return any(_key_matches(key, ov) for ov in overridden)
+
+
+_PATH_FUNCS = frozenset({"open", "Path", "settings_path", "join", "abspath", "normpath", "realpath", "read_text",
+                         "with_name", "fspath"})
+_JSON_LOADERS = frozenset({"load", "loads", "_json", "_read", "load_json"})
+
+
+def _legacy_readers(root, tracked, decls):
+    """Find file-backed nested-key access by following source values across imports and calls."""
+    filenames = {Path(d.source).name for d in decls}
+    step_keys = {}
+    for d in DECLARATIONS.values():
+        step_keys.setdefault(d.step, set()).add(d.key)
+
+    # First find files naming a source file directly, then add files that import them (fast and exact).
+    candidates = {}
+    for path in sorted(tracked):
+        file = Path(path)
+        if (file.suffix != ".py" or file.name.startswith(("test_", "selftest_"))
+                or "acceptance" in file.parts or file.name == Path(__file__).name):
+            continue
+        try:
+            text = (root / file).read_text(encoding="utf-8")
+        except FileNotFoundError:
+            continue
+        candidates[path] = text
+
+    # Select files that mention a source filename directly, plus files that explicitly import them.
+    selected = {p for p, text in candidates.items() if any(fn in text for fn in filenames)}
+    for _ in range(2):
+        stems_now = {Path(p).stem for p in selected}
+        added = set()
+        for p, text in candidates.items():
+            if p in selected:
+                continue
+            if any((f"import {s}" in text or f"from {s} " in text or f".{s}" in text) for s in stems_now):
+                added.add(p)
+        if not added:
+            break
+        selected |= added
+
+    parsed = []
+    for path in sorted(selected):
+        tree = ast.parse(candidates[path], filename=path)
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                if ast.get_docstring(node, clean=False) is not None:
+                    node.body.pop(0)
+        parsed.append((path, tree))
+
+    stems = {Path(path).stem for path, _ in parsed}
+    exports = {stem: {} for stem in stems}       # stem -> {var_name: set of taints}
+    func_returns = {stem: {} for stem in stems}  # stem -> {func_name: set of taints}
+    str_consts = {stem: {} for stem in stems}    # stem -> {var_name: str}
+
+    def _call_name(node):
+        if isinstance(node, ast.Name):
+            return node.id
+        if isinstance(node, ast.Attribute):
+            return node.attr
+        return ""
+
+    def _str_key(node, stem, local_consts):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return node.value
+        if isinstance(node, ast.Name):
+            return local_consts.get(node.id) or str_consts.get(stem, {}).get(node.id)
+        return None
+
+    def _run_block(stmts, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink=None):
+        def eval_expr(node):
+            if node is None:
+                return set()
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                name = Path(node.value).name
+                return {("path", name)} if name in filenames else set()
+            if isinstance(node, ast.Name):
+                return set(env.get(node.id, ()))
+            if isinstance(node, ast.Attribute):
+                base = eval_expr(node.value)
+                if isinstance(node.value, ast.Name) and node.value.id in mod_aliases:
+                    target_stem = mod_aliases[node.value.id]
+                    return set(exports.get(target_stem, {}).get(node.attr, ()))
+                return {t for t in base if t[0] == "path"} if node.attr in _PATH_FUNCS else set()
+            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+                left, right = eval_expr(node.left), eval_expr(node.right)
+                return {t for t in (left | right) if t[0] == "path"}
+            if isinstance(node, ast.BoolOp):
+                out = set()
+                for v in node.values:
+                    out |= eval_expr(v)
+                return out
+            if isinstance(node, ast.IfExp):
+                eval_expr(node.test)
+                return eval_expr(node.body) | eval_expr(node.orelse)
+            if isinstance(node, ast.Dict):
+                out = set()
+                explicit = {k.value for k in node.keys if isinstance(k, ast.Constant) and isinstance(k.value, str)}
+                for k, v in zip(node.keys, node.values):
+                    if k is None:
+                        for t in eval_expr(v):
+                            if t[0] == "dict":
+                                out.add(("dict", t[1], t[2], t[3] | frozenset((ek,) for ek in explicit)))
+                    else:
+                        eval_expr(k)
+                        eval_expr(v)
+                return out
+            if isinstance(node, (ast.List, ast.Tuple, ast.Set)):
+                for elt in node.elts:
+                    eval_expr(elt)
+                return set()
+            if isinstance(node, ast.Subscript):
+                base = eval_expr(node.value)
+                eval_expr(node.slice)
+                k = _str_key(node.slice, stem, local_consts)
+                if k is not None:
+                    out = set()
+                    for t in base:
+                        if t[0] == "dict":
+                            full = t[2] + (k,)
+                            if not _key_overridden(full, t[3]):
+                                accesses.add((t[1], full))
+                            out.add(("dict", t[1], full, t[3]))
+                    return out
+                return set()
+            if isinstance(node, ast.Compare):
+                eval_expr(node.left)
+                lk = _str_key(node.left, stem, local_consts)
+                for comp in node.comparators:
+                    ct = eval_expr(comp)
+                    if lk is not None and any(isinstance(op, (ast.In, ast.NotIn)) for op in node.ops):
+                        for t in ct:
+                            if t[0] == "dict":
+                                full = t[2] + (lk,)
+                                if not _key_overridden(full, t[3]):
+                                    accesses.add((t[1], full))
+                return set()
+            if isinstance(node, ast.Call):
+                cname = _call_name(node.func)
+                arg_taints = [eval_expr(a) for a in node.args]
+                kw_taints = {kw.arg: eval_expr(kw.value) for kw in node.keywords}
+                all_arg = set().union(*arg_taints, *kw_taints.values()) if (arg_taints or kw_taints) else set()
+                if isinstance(node.func, ast.Attribute):
+                    obj = eval_expr(node.func.value)
+                    if cname in ("get", "setdefault", "pop") and node.args:
+                        k = _str_key(node.args[0], stem, local_consts)
+                        if k is not None:
+                            out = set()
+                            for t in obj:
+                                if t[0] == "dict":
+                                    full = t[2] + (k,)
+                                    if not _key_overridden(full, t[3]):
+                                        accesses.add((t[1], full))
+                                    out.add(("dict", t[1], full, t[3]))
+                            return out
+                        return set()
+                    if cname in ("items", "values"):
+                        return {("items", t[1], t[2] + ("*",), t[3]) for t in obj if t[0] == "dict"}
+                    if cname == "read_text":
+                        return {t for t in obj if t[0] == "path"}
+                    if cname == "overlay_step" and len(node.args) >= 2:
+                        step_name = node.args[0].value if isinstance(node.args[0], ast.Constant) else None
+                        ov_add = frozenset(step_keys.get(step_name, ()))
+                        return {("dict", t[1], t[2], t[3] | ov_add) for t in arg_taints[1] if t[0] == "dict"}
+                    if cname in _JSON_LOADERS:
+                        return {("dict", t[1], (), frozenset()) for t in (obj | all_arg) if t[0] == "path"}
+                    if cname in _PATH_FUNCS:
+                        return {t for t in (obj | all_arg) if t[0] == "path"}
+                    if isinstance(node.func.value, ast.Name) and node.func.value.id in mod_aliases:
+                        target_stem = mod_aliases[node.func.value.id]
+                        return set(func_returns.get(target_stem, {}).get(cname, ()))
+                    return set()
+                if cname == "overlay_step" and len(node.args) >= 2:
+                    step_name = node.args[0].value if isinstance(node.args[0], ast.Constant) else None
+                    ov_add = frozenset(step_keys.get(step_name, ()))
+                    return {("dict", t[1], t[2], t[3] | ov_add) for t in arg_taints[1] if t[0] == "dict"}
+                if cname == "dict" and arg_taints:
+                    kw_ov = frozenset((k,) for k in kw_taints if k)
+                    return {("dict", t[1], t[2], t[3] | kw_ov) for t in arg_taints[0] if t[0] == "dict"}
+                if cname in _JSON_LOADERS:
+                    return {("dict", t[1], (), frozenset()) for t in all_arg if t[0] == "path"}
+                if cname in _PATH_FUNCS:
+                    return {t for t in all_arg if t[0] == "path"}
+                if cname in sym_imports:
+                    tstem, tsym = sym_imports[cname]
+                    return set(func_returns.get(tstem, {}).get(tsym, ()))
+                if cname in func_returns.get(stem, {}):
+                    return set(func_returns[stem][cname])
+                return set()
+            for child in ast.iter_child_nodes(node):
+                eval_expr(child)
+            return set()
+
+        def bind_target(target, taints, value_node=None):
+            if isinstance(target, ast.Name):
+                env[target.id] = set(taints)
+                if isinstance(value_node, ast.Constant) and isinstance(value_node.value, str):
+                    local_consts[target.id] = value_node.value
+            elif isinstance(target, (ast.Tuple, ast.List)):
+                for idx, elt in enumerate(target.elts):
+                    if isinstance(elt, ast.Name):
+                        if idx == len(target.elts) - 1:
+                            env[elt.id] = {("dict", t[1], t[2], t[3]) for t in taints if t[0] == "items"}
+                        else:
+                            env[elt.id] = set()
+            elif isinstance(target, ast.Subscript) and isinstance(target.value, ast.Name):
+                k = _str_key(target.slice, stem, local_consts)
+                if k is not None:
+                    updated = set()
+                    for t in env.get(target.value.id, ()):
+                        if t[0] == "dict":
+                            updated.add(("dict", t[1], t[2], t[3] | frozenset((t[2] + (k,),))))
+                        else:
+                            updated.add(t)
+                    env[target.value.id] = updated
+
+        for stmt in stmts:
+            if isinstance(stmt, ast.Import):
+                for a in stmt.names:
+                    m = a.name.rsplit(".", 1)[-1]
+                    if m in stems:
+                        mod_aliases[a.asname or m] = m
+            elif isinstance(stmt, ast.ImportFrom):
+                parent = stmt.module.rsplit(".", 1)[-1] if stmt.module else ""
+                for a in stmt.names:
+                    local = a.asname or a.name
+                    if a.name in stems:
+                        mod_aliases[local] = a.name
+                    elif parent in stems:
+                        sym_imports[local] = (parent, a.name)
+                        if a.name in exports[parent]:
+                            env[local] = set(exports[parent][a.name])
+            elif isinstance(stmt, ast.Assign):
+                val = eval_expr(stmt.value)
+                for tgt in stmt.targets:
+                    bind_target(tgt, val, stmt.value)
+            elif isinstance(stmt, ast.AnnAssign):
+                val = eval_expr(stmt.value) if stmt.value else set()
+                bind_target(stmt.target, val, stmt.value)
+            elif isinstance(stmt, ast.Return):
+                val = eval_expr(stmt.value)
+                if return_sink is not None:
+                    return_sink |= val
+            elif isinstance(stmt, ast.With):
+                for item in stmt.items:
+                    ct = eval_expr(item.context_expr)
+                    if item.optional_vars is not None:
+                        bind_target(item.optional_vars, ct)
+                _run_block(stmt.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
+            elif isinstance(stmt, ast.For):
+                it = eval_expr(stmt.iter)
+                if isinstance(stmt.target, ast.Name):
+                    env[stmt.target.id] = {("dict", t[1], t[2], t[3]) for t in it if t[0] == "items"}
+                else:
+                    bind_target(stmt.target, it)
+                _run_block(stmt.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
+                _run_block(stmt.orelse, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
+            elif isinstance(stmt, ast.If):
+                eval_expr(stmt.test)
+                _run_block(stmt.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
+                _run_block(stmt.orelse, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
+            elif isinstance(stmt, ast.Try):
+                _run_block(stmt.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
+                for h in stmt.handlers:
+                    _run_block(h.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
+                _run_block(stmt.orelse, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
+                _run_block(stmt.finalbody, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
+            elif isinstance(stmt, ast.While):
+                eval_expr(stmt.test)
+                _run_block(stmt.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
+            elif isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                fn_env = dict(env)
+                fn_mods = dict(mod_aliases)
+                fn_syms = dict(sym_imports)
+                fn_consts = dict(local_consts)
+                for arg, default in zip(reversed(stmt.args.args), reversed(stmt.args.defaults)):
+                    fn_env[arg.arg] = eval_expr(default)
+                sink = set()
+                _run_block(stmt.body, fn_env, fn_mods, fn_syms, fn_consts, stem, accesses, sink)
+                if sink:
+                    func_returns[stem].setdefault(stmt.name, set()).update(sink)
+            elif isinstance(stmt, ast.ClassDef):
+                _run_block(stmt.body, dict(env), dict(mod_aliases), dict(sym_imports), dict(local_consts), stem, accesses)
+            elif isinstance(stmt, ast.Expr):
+                eval_expr(stmt.value)
+
+    # Fixed-point pass over all parsed modules so cross-module exports and function returns settle.
+    all_accesses = {}
+    for _ in range(4):
+        prev_exports = {s: {k: frozenset(v) for k, v in m.items()} for s, m in exports.items()}
+        prev_returns = {s: {k: frozenset(v) for k, v in m.items()} for s, m in func_returns.items()}
+        all_accesses = {}
+        for path, tree in parsed:
+            stem = Path(path).stem
+            env, mod_aliases, sym_imports, local_consts, accesses = {}, {}, {}, {}, set()
+            _run_block(tree.body, env, mod_aliases, sym_imports, local_consts, stem, accesses)
+            for k, v in env.items():
+                if v:
+                    exports[stem].setdefault(k, set()).update(v)
+            str_consts[stem].update(local_consts)
+            all_accesses[path] = accesses
+        cur_exports = {s: {k: frozenset(v) for k, v in m.items()} for s, m in exports.items()}
+        cur_returns = {s: {k: frozenset(v) for k, v in m.items()} for s, m in func_returns.items()}
+        if cur_exports == prev_exports and cur_returns == prev_returns:
+            break
+
+    for path, accesses in sorted(all_accesses.items()):
         for d in sorted(decls, key=lambda d: d.name):
-            if d.key[0] in accesses and Path(d.source).name in reachable:
+            src_name = Path(d.source).name
+            if any(fn == src_name and _key_matches(acc, d.key) for fn, acc in accesses):
                 yield f"{path}: legacy settings reader for {d.name} ({d.source}:{'.'.join(d.key)})"
 
 

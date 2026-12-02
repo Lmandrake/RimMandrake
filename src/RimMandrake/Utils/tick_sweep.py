@@ -459,6 +459,8 @@ def run_regime(reg, hours=24, trace=False):
         if os.path.exists(p):
             os.remove(p)
     C.init(os.environ["RM_CONTROL_DB"])
+    import control_settings as CS_SET
+    CS_SET.seed_fixture_store(os.environ["RM_CONTROL_DB"])
     _write(os.environ["RM_OWNER_HOLD_FILE"], {"holds": [{"mod": mod, "said": "hold %s (sweep)" % mod, "date": "2026-11-27"}
                                                      for mod in reg.get("hold") or []]})
     root = str(ROOT / ("repo_%s" % reg["name"]))

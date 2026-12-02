@@ -736,6 +736,10 @@ def main():
                       RM_LIST_DISPATCH_CFG=os.path.join(top, "list_dispatch.json"))
     with open(os.environ["RM_LIST_DISPATCH_CFG"], "w", encoding="utf-8") as f:
         f.write("{}")       # no game work pause: the shipped pause never decides a test's shape write
+    import control as C
+    import control_settings as CS
+    C.init(os.environ["RM_CONTROL_DB"])
+    CS.seed_fixture_store(os.environ["RM_CONTROL_DB"])
     os.environ.pop("RM_ROLE_UNIT", None)
     os.makedirs(os.environ["RIMFLOW_ITEMS"])
     try:

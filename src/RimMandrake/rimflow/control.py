@@ -207,6 +207,8 @@ def db_path():
         p = os.path.join(d, "control-%d.db" % os.getpid())
         if not os.path.exists(p):
             init(p)
+            import control_settings as S
+            S.seed_fixture_store(p)
         os.environ["RM_CONTROL_DB"] = p     # its children read and write the same test store
         return p
     return DEFAULT_DB
@@ -1866,8 +1868,8 @@ def _admit(spec, now, p, reaped):
 
 def condition(run, p=None, now=None):
     """The unit's ExecCondition: -> (exit code, line). 0 = start (marked started, in one transaction with the check);
-    1 = REFUSED (cancelled, already started once, or a switch now blocks it: reservations released); 2 = the store
-    cannot be read (skipped: fail closed). systemd skips the unit on any of 1-254."""
+    1 = REFUSED (cancelled, already started once, or a switch or launch setting now blocks it: reservations released);
+    2 = the store cannot be read (skipped: fail closed). systemd skips the unit on any of 1-254."""
     now = time.time() if now is None else now
     try:
         with txn(p) as c:
@@ -1876,9 +1878,19 @@ def condition(run, p=None, now=None):
                 return 1, "REFUSED %s: no admission for this run" % run
             if r["state"] != "admitted":
                 return 1, "REFUSED %s: its intent is %s (%s), not admitted" % (run, r["state"], r["why"] or "-")
-            rows = blocking_run(c, json.loads(r["spec"] or "{}"), now)
-            if rows:
-                why = describe(rows[0])
+            spec = json.loads(r["spec"] or "{}")
+            why = None
+            if spec.get("settings"):
+                import control_settings as S
+                try:
+                    why = S.admission_refusal(c, spec["settings"])
+                except Refused as e:
+                    why = str(e)
+            if not why:
+                rows = blocking_run(c, spec, now)
+                if rows:
+                    why = describe(rows[0])
+            if why:
                 c.execute("UPDATE runs SET state='refused', ended_at=?, why=? WHERE id=?", (now, why, run))
                 _release(c, "run=?", (run,), "refused at start: " + why, now)
                 return 1, "REFUSED %s at start: %s" % (run, why)

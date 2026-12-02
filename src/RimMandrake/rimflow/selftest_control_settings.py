@@ -117,15 +117,37 @@ def deterministic(nodes):
                     assert Path(value).name.lower() not in blocked and not value.endswith(".md"), ast.unparse(node)
 
 
+def reader_nodes(path):
+    """Module-level imports plus every function that calls setting() or overlay_step()."""
+    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    for stmt in tree.body:
+        if isinstance(stmt, (ast.Import, ast.ImportFrom)):
+            yield stmt
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            calls_setting = any(
+                isinstance(n, ast.Call) and (
+                    (isinstance(n.func, ast.Name) and n.func.id in S._SETTING_CALLS)
+                    or (isinstance(n.func, ast.Attribute) and n.func.attr in S._SETTING_CALLS)
+                )
+                for n in ast.walk(node)
+            )
+            if calls_setting:
+                yield from ast.walk(node)
+
+
 def t_every_act_is_a_program(tmp):
     deterministic(accesses(Path(S.__file__)))
     for node in accesses(Path(C.__file__)):
-        if isinstance(node, ast.FunctionDef) and node.name in {"admit", "_admit", "_act", "export_acts"}:
+        if isinstance(node, ast.FunctionDef) and node.name in {"admit", "_admit", "condition", "_act", "export_acts"}:
             deterministic(ast.walk(node))
-    for path in S.setting_readers(ROOT):
-        deterministic(accesses(ROOT / path))
-    for source in ("subprocess.run(['codex'])", "from openai import OpenAI", "Path('policy.md').read_text()"):
-        refused(AssertionError, lambda: deterministic(ast.walk(ast.parse(source))))
+    readers = list(S.setting_readers(ROOT))
+    assert readers, "expected at least one migrated setting reader"
+    for path in readers:
+        deterministic(reader_nodes(ROOT / path))
+    for source in ("subprocess.run(['codex'])", "from openai import OpenAI", "Path('policy.md').read_text()",
+                   "def read_it():\n    setting('x')\n    subprocess.run(['codex'])\n"):
+        refused(AssertionError, lambda s=source: deterministic(ast.walk(ast.parse(s))))
 
 
 def t_a_setting_is_declared_in_code(tmp):
@@ -234,6 +256,30 @@ def t_an_act_binds_at_the_next_launch_decision(tmp):
         S.set_values({name: True}, WHY)
         with patch.object(S, "setting", side_effect=read_in_transaction):
             assert C.admit(spec, p=db)["ok"]
+        # Fence the admitted-to-ExecCondition race: setting flips after admit -> condition refuses & releases reservations.
+        race_spec = {"family": "probe", "unit": "settings-race-1", "mod": "Pyrelands",
+                     "resources": [{"resource": "look", "base": 1, "qty": 1}], "settings": {name: True}}
+        ad = C.admit(race_spec, p=db)
+        assert ad["ok"]
+        S.set_values({name: False}, WHY, p=db)
+        rc, line = C.condition(ad["run"], p=db)
+        assert rc == 1 and name in line and "REFUSED" in line, (rc, line)
+        assert C.run_state(ad["run"], p=db)["state"] == "refused"
+        res = C._q("SELECT state FROM reservations WHERE run=?", (ad["run"],), p=db)
+        assert res == [{"state": "released"}], res
+        # Missing row after admit -> condition also refuses & releases reservations.
+        S.set_values({name: True}, WHY, p=db)
+        miss_spec = {"family": "probe", "unit": "settings-race-2", "mod": "Pyrelands",
+                     "resources": [{"resource": "look", "base": 1, "qty": 1}], "settings": {name: True}}
+        ad2 = C.admit(miss_spec, p=db)
+        assert ad2["ok"]
+        with closing(C.connect(db)) as c, c:
+            c.execute("DELETE FROM settings WHERE name=?", (name,))
+        rc2, line2 = C.condition(ad2["run"], p=db)
+        assert rc2 == 1 and "MISSING" in line2 and "REFUSED" in line2, (rc2, line2)
+        assert C.run_state(ad2["run"], p=db)["state"] == "refused"
+        res2 = C._q("SELECT state FROM reservations WHERE run=?", (ad2["run"],), p=db)
+        assert res2 == [{"state": "released"}], res2
 
 
 def t_one_act_one_record(tmp):
@@ -608,6 +654,121 @@ def t_each_starter_of_work_reads_what_binds_it(tmp):
     assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-2000:]
 
 
+def t_each_migration_step_keeps_every_launch_decision(tmp):
+    """Offline sweeps (lane_sweep, tick_sweep) and direct readers give equal decisions with the old file and with the
+    migrated store for each migrated step."""
+    import lane_sweep as LS
+    import list_dispatch as LD
+    import machine_line as ML
+    import settings_source as SS
+
+    fixture_file = SS.PIPELINE_FIXTURE / "rimflow/list_dispatch.json"
+    old_cfg = json.loads(fixture_file.read_text(encoding="utf-8"))
+    stage = tmp / "stage"
+    src_copy = stage / "src/RimMandrake/rimflow/list_dispatch.json"
+    src_copy.parent.mkdir(parents=True)
+    src_copy.write_text(fixture_file.read_text(encoding="utf-8"), encoding="utf-8")
+
+    db = tmp / "migrated.db"
+    C.init(db)
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
+            patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
+        S.migrate("ticket-lane-steering", root=stage)
+        # Direct readers: store-backed config equals pre-move file on every migrated key.
+        store_cfg = LD.load_cfg()
+        for d in PRODUCTION_DECLARATIONS.values():
+            if d.step == "ticket-lane-steering":
+                assert S._source_value(store_cfg, d.key) == S._source_value(old_cfg, d.key), d.name
+        assert LD._pause_setting() == LD._file_pause_setting(fixture_file)
+        assert LD._game_pause_setting() == LD._file_game_pause_setting(fixture_file)
+        reading = {"load1": 15.0, "load5": 14.5, "load15": 14.0, "cores": 14}
+        assert ML.over_line(reading) == ML.over_line(reading, old_cfg)
+        assert ML.hand_hold(reading) == ML.hand_hold(reading, old_cfg)
+        # Lane sweep: compare launch decisions with old file vs migrated store across representative regimes.
+        regimes = ("idle", "block", "chain", "load_held", "load_burst", "home")
+        LS._MEMO.clear()
+        with patch.object(LD, "load_cfg", lambda path=None: json.loads(json.dumps(old_cfg))):
+            file_res = LS.sweep(regimes, ticks=48)
+        LS._MEMO.clear()
+        store_res = LS.sweep(regimes, ticks=48)
+        LS._MEMO.clear()
+        assert file_res["findings"] == store_res["findings"] == [], (file_res["findings"], store_res["findings"])
+        assert file_res["cases"] == store_res["cases"], (file_res["cases"], store_res["cases"])
+        assert file_res["bundles"] == store_res["bundles"]
+        # Tick sweep: compare mod launch decisions with old file vs migrated store (isolated child process).
+        tick_probe = (
+            "import json, os, sys; from pathlib import Path; from unittest.mock import patch\n"
+            "sys.path[:0] = [sys.argv[1], sys.argv[2]]\n"
+            "import tick_sweep as TS, list_dispatch as LD\n"
+            "old_cfg = json.loads(Path(sys.argv[3]).read_text(encoding='utf-8'))\n"
+            "reg = TS.grid(quick=True)[0]\n"
+            "with patch.object(LD, 'load_cfg', lambda path=None: json.loads(json.dumps(old_cfg))):\n"
+            "    f_tick = TS.run_regime(reg, hours=4)\n"
+            "s_tick = TS.run_regime(reg, hours=4)\n"
+            "assert f_tick['stuck'] == s_tick['stuck'] == [], (f_tick['stuck'], s_tick['stuck'])\n"
+            "assert f_tick['rows'] == s_tick['rows'], 'tick_sweep rows differed between file and store'\n"
+        )
+        import time_budget
+        tick_run = subprocess.run(
+            [sys.executable, "-c", tick_probe, str(ROOT / "src/RimMandrake/Utils"),
+             str(ROOT / "src/RimMandrake/rimflow"), str(fixture_file)],
+            capture_output=True, text=True, timeout=time_budget.CALL_S,
+        )
+        assert tick_run.returncode == 0, tick_run.stdout + tick_run.stderr
+        # Unreadable / missing store stops readers cleanly (never falls back to a default).
+        empty_db = tmp / "empty.db"
+        C.init(empty_db)
+        with patch.dict(os.environ, {"RM_CONTROL_DB": str(empty_db)}):
+            refused(S.SettingMissing, lambda: LD.load_cfg(), "ticket_lane.")
+            refused(S.SettingMissing, lambda: LD._pause_setting(), "ticket_lane.code_review_pause.on")
+            refused(S.SettingMissing, lambda: LD._game_pause_setting(), "ticket_lane.game_work_pause.on")
+            refused(S.SettingMissing, lambda: ML.line_of(14), "ticket_lane.machine_load_per_core")
+
+
+def t_a_migrated_key_leaves_its_file_in_the_same_commit(tmp):
+    """Census reports no legacy readers on the real repo's Python sources, and catches planted unmoved keys and legacy
+    readers on a fixture repo while ignoring unrelated dicts and unmigrated sibling keys (code_review_pause.id_patterns)."""
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
+        step_decls = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == "ticket-lane-steering"]
+        legacy = list(S._legacy_readers(ROOT, S._tracked(ROOT), step_decls))
+        assert not legacy, legacy
+        # Build a scratch git repo mimicking post-move list_dispatch.json and test clean + planted faults.
+        repo = tmp / "repo"
+        (repo / "src/RimMandrake/rimflow").mkdir(parents=True)
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        cfg_file = repo / "src/RimMandrake/rimflow/list_dispatch.json"
+        cfg_file.write_text(json.dumps({"code_review_pause": {"id_patterns": ["^X$"]}, "hosts": {"SteveDesktop": {}}}),
+                            encoding="utf-8")
+        (repo / "src/RimMandrake/rimflow/list_dispatch.py").write_text(
+            "CFG_PATH = 'list_dispatch.json'\n", encoding="utf-8")
+        (repo / "unrelated.py").write_text(
+            "from rimflow import list_dispatch\nother = {'enabled': True}\nprint(other['enabled'])\n", encoding="utf-8")
+        (repo / "idpats.py").write_text(
+            "from rimflow import list_dispatch\nimport json\n"
+            "raw = json.load(open(list_dispatch.CFG_PATH))\nprint(raw['code_review_pause']['id_patterns'])\n",
+            encoding="utf-8")
+        subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+        code, lines = S.census("ticket-lane-steering", root=repo)
+        assert code == 0, f"expected clean post-move census, got: {lines}"
+        # Plant 1: unmoved key re-added to list_dispatch.json -> red.
+        cfg_file.write_text(json.dumps({"enabled": True, "code_review_pause": {"id_patterns": ["^X$"]}}),
+                            encoding="utf-8")
+        code, lines = S.census("ticket-lane-steering", root=repo)
+        assert code == 1 and any("ticket_lane.enabled" in ln and "unmoved" in ln for ln in lines), lines
+        cfg_file.write_text(json.dumps({"code_review_pause": {"id_patterns": ["^X$"]}}), encoding="utf-8")
+        # Plant 2: legacy reader via `from rimflow import list_dispatch` -> red.
+        bad = repo / "planted_reader.py"
+        bad.write_text(
+            "from rimflow import list_dispatch\nimport json\n"
+            "raw = json.load(open(list_dispatch.CFG_PATH))\nprint(raw['enabled'], raw['code_review_pause']['on'])\n",
+            encoding="utf-8")
+        subprocess.run(["git", "-C", str(repo), "add", "planted_reader.py"], check=True)
+        code, lines = S.census("ticket-lane-steering", root=repo)
+        assert code == 1, lines
+        assert any("planted_reader.py" in ln and "ticket_lane.enabled" in ln for ln in lines), lines
+        assert any("planted_reader.py" in ln and "ticket_lane.code_review_pause.on" in ln for ln in lines), lines
+
+
 def main():
     tests = (
         t_every_act_is_a_program,
@@ -629,6 +790,8 @@ def main():
         t_every_act_reaches_the_digest_with_its_undo,
         t_a_test_never_reads_a_live_value,
         t_each_starter_of_work_reads_what_binds_it,
+        t_each_migration_step_keeps_every_launch_decision,
+        t_a_migrated_key_leaves_its_file_in_the_same_commit,
     )
     rule = S.Rule("steve-fits-total", (STEVE, TOTAL), steve_fits_total)
     for test in tests:

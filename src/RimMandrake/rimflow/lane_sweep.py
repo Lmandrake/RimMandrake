@@ -519,6 +519,10 @@ def world(sim):
         raise RuntimeError("lane_sweep: a stand-in is missing; the real code reached the world")
     with contextlib.ExitStack() as es:
         es.enter_context(mock.patch.dict(os.environ, env))
+        import control as C
+        import control_settings as CS_SET
+        C.init(env["RM_CONTROL_DB"])
+        CS_SET.seed_fixture_store(env["RM_CONTROL_DB"])
         for k in ("RIMFLOW_LEDGER", "RIMFLOW_ITEMS"):
             os.environ.pop(k, None)
         es.enter_context(mock.patch.object(time, "time", lambda: float(sim.now)))

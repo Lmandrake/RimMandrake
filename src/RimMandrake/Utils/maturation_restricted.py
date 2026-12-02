@@ -276,21 +276,22 @@ def read_games(ctx):
 
 
 def read_lane_pauses(ctx):
-    """The ticket lane's code review pause and game work pause (list_dispatch.json, through list_dispatch)."""
+    """The ticket lane's code review pause and game work pause (from the control store, or ctx['lane_json'])."""
+    import control as C
     import list_dispatch as LD
-    path = settings_path(ctx.get("lane_json") or LANE_JSON)
+    explicit = ctx.get("lane_json")
+    path = settings_path(explicit) if explicit else None
     try:
         cr = LD._pause_setting(path)
         gw = LD._game_pause_setting(path)
-    except (OSError, ValueError) as e:
-        raise CouldNotLook("%s: %s: %s" % (os.path.basename(path), type(e).__name__, e))
+    except (OSError, ValueError, C.Unreadable, C.Refused) as e:
+        raise CouldNotLook("%s: %s: %s" % (os.path.basename(path) if path else "control store", type(e).__name__, e))
     out = []
     if cr and cr["on"]:
         out.append({"reach": STAGE, "what": "Code review tickets do not start in the ticket lane (the code review pause)",
                     "since": cr.get("since"), "until": cr.get("until") or UNTIL_LIFT, "said": cr.get("said"),
                     "why": cr.get("reason"),
-                    "lift": 'python3 src/RimMandrake/rimflow/list_dispatch.py pause off --why "...", then ./publish '
-                            'src/RimMandrake/rimflow/list_dispatch.json'})
+                    "lift": 'python3 src/RimMandrake/rimflow/list_dispatch.py pause off --why "..."'})
     if gw and gw["on"]:
         out.append({"reach": STAGE, "what": "Game work does not start in the ticket lane, except for %s (the game work "
                     "pause)" % (", ".join(gw.get("advancing_mods") or []) or "no mod"),
@@ -300,15 +301,25 @@ def read_lane_pauses(ctx):
 
 
 def read_lane_settings(ctx):
-    """list_dispatch.json: the lane or the Codex lane switched off, and each setting that a dated act narrowed."""
-    path = settings_path(ctx.get("lane_json") or LANE_JSON)
-    raw = _json(path)
-    if not isinstance(raw, dict):
-        raise CouldNotLook("%s holds no object" % os.path.basename(path))
+    """Ticket lane settings: the lane or the Codex lane switched off, and each setting that a dated act narrowed."""
+    import control as C
+    import list_dispatch as LD
+    explicit = ctx.get("lane_json")
+    if explicit:
+        path = settings_path(explicit)
+        raw = _json(path)
+        if not isinstance(raw, dict):
+            raise CouldNotLook("%s holds no object" % os.path.basename(path))
+    else:
+        try:
+            raw = LD.load_cfg()
+        except (OSError, ValueError, C.Unreadable, C.Refused) as e:
+            raise CouldNotLook("control store: %s: %s" % (type(e).__name__, e))
     out, f = [], "src/RimMandrake/rimflow/list_dispatch.json"
     if raw.get("enabled") is False:
         out.append({"reach": PIPELINE, "what": "The ticket lane (the Workshop Pipeline) is switched off: it starts no run",
-                    "until": UNTIL_LIFT, "why": raw.get("_enabled_why"), "lift": "set `enabled` true in %s, then ./publish it" % f})
+                    "until": UNTIL_LIFT, "why": raw.get("_enabled_why"),
+                    "lift": './pipe set ticket_lane.enabled true --why "..."'})
     if _dig(raw, "codex_lane.enabled") is False:
         out.append({"reach": STAGE, "what": "The Codex lane is switched off: no ticket goes to Codex", "until": UNTIL_LIFT,
                     "why": None, "lift": "set `codex_lane.enabled` true in %s, then ./publish it" % f})
@@ -323,8 +334,17 @@ def read_lane_settings(ctx):
 
 
 def read_load(ctx):
-    """The machine load line of the lane (list_dispatch.json machine_load_per_core, load_line) against the load now."""
-    raw = _json(settings_path(ctx.get("lane_json") or LANE_JSON))
+    """The machine load line of the lane (machine_load_per_core, load_line from the control store) against the load now."""
+    import control as C
+    import list_dispatch as LD
+    explicit = ctx.get("lane_json")
+    if explicit:
+        raw = _json(settings_path(explicit))
+    else:
+        try:
+            raw = LD.load_cfg()
+        except (OSError, ValueError, C.Unreadable, C.Refused) as e:
+            raise CouldNotLook("control store: %s: %s" % (type(e).__name__, e))
     try:
         if ctx.get("load"):
             l1, l5, ncpu = ctx["load"]()
@@ -336,17 +356,16 @@ def read_load(ctx):
         raise CouldNotLook("the load average: %s" % e)
     hi, host = max(l1, l5), ctx.get("host") or socket.gethostname()
     per, ln = raw.get("machine_load_per_core"), raw.get("load_line")
-    f = "src/RimMandrake/rimflow/list_dispatch.json"
     if isinstance(per, (int, float)) and ncpu and hi >= per * ncpu:
         return [{"reach": MACHINE, "what": "%s starts no lane run: its load is over the machine line" % host,
                  "since_text": "since: read now", "until": "until its load falls under the line",
                  "why": "launches into an overloaded machine make every check time out", "lift":
-                 "none: it lifts when the load falls (the line is `machine_load_per_core` in %s)" % f}]
+                 "none: it lifts when the load falls (the line is `ticket_lane.machine_load_per_core` in `./pipe settings`)"}]
     if isinstance(ln, (int, float)) and hi >= ln:
         return [{"reach": MACHINE, "what": "%s starts no lane run past the lane's own slots: its load is over the lane's "
                  "line" % host, "since_text": "since: read now", "until": "until its load falls under the line",
                  "why": "at a high load timing tests read false reds", "lift":
-                 "none: it lifts when the load falls (the line is `load_line` in %s)" % f}]
+                 "none: it lifts when the load falls (the line is `ticket_lane.load_line` in `./pipe settings`)"}]
     return []
 
 

@@ -116,7 +116,8 @@ ONE_RUN = "ONE LIVE RUN PER ITEM"     # detached_helper.ONE_RUN: the launch foun
 ITEM = "RIMMANDRAKE_BUILD_LIST_LANE_ON_RED_DISPATCH_GOALS_FIRST"
 UNIT = "rm-list-dispatch.service"
 FAMILY = "list_dispatch"
-CFG_PATH = os.path.join(HERE, "list_dispatch.json")
+_DEFAULT_CFG_PATH = os.path.join(HERE, "list_dispatch.json")
+CFG_PATH = _DEFAULT_CFG_PATH
 CLOSED = ("done", "dropped", "superseded")
 # after a run or launches that did not count: the danger is a launch sent again every tick into the same refusal (the
 # night of 2026-11-20, maturation_dispatch.REPAIR_LAUNCH_MOST)
@@ -132,9 +133,29 @@ LAUNCH_TIMEOUT_S = 10800  # budget: class=launch
 EFFECT_TIMEOUT_S = 6000  # budget: danger=a hung outcome check holds the list tick; longest=584s (rm-list-effect.service, user journal, 14 days to 2026-11-24)
 
 
-def load_cfg(path=CFG_PATH):
+def _override_cfg_path(path):
+    target = CFG_PATH if path is None else path
+    if os.path.abspath(os.fspath(target)) == os.path.abspath(_DEFAULT_CFG_PATH):
+        return None
+    return target
+
+
+def _store_settings():
+    import control_settings as S
+    return S
+
+
+def _load_json_file(path):
     with open(settings_path(path), encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_cfg(path=None):
+    if path is not None and os.path.abspath(os.fspath(path)) != os.path.abspath(_DEFAULT_CFG_PATH):
+        return _load_json_file(path)
+    with open(settings_path(_DEFAULT_CFG_PATH), encoding="utf-8") as f:
+        raw = json.load(f)
+    return _store_settings().overlay_step("ticket-lane-steering", raw)
 
 
 def sdir(create=True):
@@ -1377,12 +1398,8 @@ PAUSE_KEY = "code_review_pause"
 PAUSE_PREFIX = "code review is paused: "
 
 
-def _pause_setting(path=None):
-    """-> the pause setting of list_dispatch.json (or of `path`): None when the file is readable and has no such key, else
-    {"on": bool, "reason": str, "id_patterns": [str]} as written. Raises when the file cannot be read or the setting is
-    malformed: a pause that cannot be read is never "off" (CLAUDE.md: could not look, failed, zero and empty are four
-    answers)."""
-    with open(settings_path(path or CFG_PATH), encoding="utf-8") as f:
+def _file_pause_setting(path):
+    with open(settings_path(path), encoding="utf-8") as f:
         raw = json.load(f)
     if not isinstance(raw, dict):
         raise ValueError("%s holds %s, not an object" % (os.path.basename(CFG_PATH), type(raw).__name__))
@@ -1397,6 +1414,34 @@ def _pause_setting(path=None):
     for p in pats or []:
         re.compile(p)
     return s
+
+
+def _pause_setting(path=None):
+    """-> the code review pause: from the control store for the default path (with id_patterns from list_dispatch.json),
+    or from an explicit test file path. Raises when unreadable or malformed: a pause that cannot be read is never off."""
+    explicit = _override_cfg_path(path)
+    if explicit is not None:
+        return _file_pause_setting(explicit)
+    S = _store_settings()
+    on = S.setting("ticket_lane.code_review_pause.on")
+    reason = S.setting("ticket_lane.code_review_pause.reason")
+    since = S.setting("ticket_lane.code_review_pause.since")
+    until = S.setting("ticket_lane.code_review_pause.until")
+    with open(settings_path(_DEFAULT_CFG_PATH), encoding="utf-8") as f:
+        raw = json.load(f)
+    if not isinstance(raw, dict):
+        raise ValueError("%s holds %s, not an object" % (os.path.basename(_DEFAULT_CFG_PATH), type(raw).__name__))
+    pats = (raw.get(PAUSE_KEY) or {}).get("id_patterns")
+    if on and (not isinstance(pats, list) or not all(isinstance(p, str) for p in pats)):
+        raise ValueError("%s.id_patterns must be a list of regexes" % PAUSE_KEY)
+    for p in pats or []:
+        re.compile(p)
+    out = {"on": on, "reason": reason, "id_patterns": pats or []}
+    if since:
+        out["since"] = since
+    if until:
+        out["until"] = until
+    return out
 
 
 def _pause_cnl(e):
@@ -1510,11 +1555,8 @@ GAME_LIFT = ('python3 src/RimMandrake/rimflow/list_dispatch.py pause game off --
              'window), then ./publish src/RimMandrake/rimflow/list_dispatch.json')
 
 
-def _game_pause_setting(path=None):
-    """-> the game work pause of list_dispatch.json (or of `path`): None when the file is readable and has no such key,
-    else {"on": bool, "reason": str, "advancing_mods": [str]} as written. Raises when the file cannot be read or the
-    setting is malformed: a pause that cannot be read is never "off"."""
-    with open(settings_path(path or CFG_PATH), encoding="utf-8") as f:
+def _file_game_pause_setting(path):
+    with open(settings_path(path), encoding="utf-8") as f:
         raw = json.load(f)
     if not isinstance(raw, dict):
         raise ValueError("%s holds %s, not an object" % (os.path.basename(CFG_PATH), type(raw).__name__))
@@ -1527,6 +1569,23 @@ def _game_pause_setting(path=None):
     if not isinstance(am, list) or not all(isinstance(m, str) and m for m in am):
         raise ValueError("%s.advancing_mods must be a list of mod folder names" % GAME_PAUSE_KEY)
     return s
+
+
+def _game_pause_setting(path=None):
+    """-> the game work pause: from the control store for the default path, or from an explicit test file path.
+    Raises when unreadable or malformed: a pause that cannot be read is never off."""
+    explicit = _override_cfg_path(path)
+    if explicit is not None:
+        return _file_game_pause_setting(explicit)
+    S = _store_settings()
+    on = S.setting("ticket_lane.game_work_pause.on")
+    reason = S.setting("ticket_lane.game_work_pause.reason")
+    am = S.setting("ticket_lane.game_work_pause.advancing_mods")
+    since = S.setting("ticket_lane.game_work_pause.since")
+    out = {"on": on, "reason": reason, "advancing_mods": am}
+    if since:
+        out["since"] = since
+    return out
 
 
 def work_of(x, mw, *, intake=False):
@@ -3541,9 +3600,32 @@ def main(argv=None):
         if mode == "show":
             print(_pause_line(pause_reading({})))
             return 0
+        key, label = target[:2] if target else (PAUSE_KEY, "code review")
+        if key in (PAUSE_KEY, GAME_PAUSE_KEY) and _override_cfg_path(None) is None:
+            S = _store_settings()
+            import control as C
+            prefix = "ticket_lane.%s" % key
+            try:
+                was_on = S.setting("%s.on" % prefix)
+                want_on = mode == "on"
+                changes = {"%s.on" % prefix: want_on}
+                if o.why:
+                    changes["%s.reason" % prefix] = o.why
+                if want_on and not was_on:
+                    from zoneinfo import ZoneInfo
+                    changes["%s.since" % prefix] = dt.datetime.fromtimestamp(
+                        time.time(), ZoneInfo("America/Los_Angeles")).isoformat(timespec="seconds")
+                elif not want_on:
+                    changes["%s.since" % prefix] = ""
+                act = S.set_values(changes, o.why or "list_dispatch.py pause %s %s" % (label, mode))
+            except (C.Refused, C.Unreadable) as e:
+                print("REFUSED: %s" % e)
+                return 2
+            print("%s pause %s in the control store (%s, rev %d); it binds immediately" % (
+                label, mode, act["id"], act["rev"]))
+            return 0
         with open(CFG_PATH, encoding="utf-8") as f:
             text = f.read()
-        key, label = target[:2] if target else (PAUSE_KEY, "code review")
         try:
             new = set_pause(text, mode == "on", o.why, key=key)
         except ValueError as e:

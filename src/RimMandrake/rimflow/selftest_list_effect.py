@@ -776,7 +776,9 @@ def main():
     try:
         try:
             import control as C
+            import control_settings as CS
             C.init(os.environ["RM_CONTROL_DB"])
+            CS.seed_fixture_store(os.environ["RM_CONTROL_DB"])
         except Exception as e:  # noqa: BLE001
             print("     (control store init raised %s: %s)" % (type(e).__name__, e))
         for t in (t_parse_reads_three_forms_and_never_raises,

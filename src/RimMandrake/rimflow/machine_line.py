@@ -26,14 +26,26 @@ else:
     from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CFG = os.path.join(HERE, "list_dispatch.json")
+_DEFAULT_CFG = os.path.join(HERE, "list_dispatch.json")
+CFG = _DEFAULT_CFG
 # what a host prints for its reading over ssh: /proc/loadavg's line, then its core count
 REMOTE_CMD = "cat /proc/loadavg; nproc"
 FLAG = "--despite-load"
 
 
-def lane_cfg(path=CFG):
-    """-> list_dispatch.json as a dict. Raises OSError or ValueError when it cannot be read."""
+def _is_default_cfg(path):
+    return os.path.abspath(os.fspath(path)) == os.path.abspath(_DEFAULT_CFG)
+
+
+def _store_settings():
+    import sys
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import control_settings as S
+    return S
+
+
+def _load_json_file(path):
     with open(settings_path(path), encoding="utf-8") as fh:
         d = json.load(fh)
     if not isinstance(d, dict):
@@ -41,15 +53,33 @@ def lane_cfg(path=CFG):
     return d
 
 
+def lane_cfg(path=None):
+    """-> list_dispatch settings as a dict (steering keys from the control store for the default path).
+    Raises OSError, ValueError, SettingMissing or SettingUnreadable when it cannot be read."""
+    target = CFG if path is None else path
+    if not _is_default_cfg(target):
+        return _load_json_file(target)
+    with open(settings_path(_DEFAULT_CFG), encoding="utf-8") as fh:
+        d = json.load(fh)
+    if not isinstance(d, dict):
+        raise ValueError("%s holds %s, not an object" % (_DEFAULT_CFG, type(d).__name__))
+    return _store_settings().overlay_step("ticket-lane-steering", d)
+
+
 def line_of(cores, cfg=None):
     """-> (line, per core, why not). The line is machine_load_per_core times cores; None with the cause when either
     cannot be read. Pure when cfg is given."""
     if cfg is None:
-        try:
-            cfg = lane_cfg()
-        except (OSError, ValueError) as e:
-            return None, None, "list_dispatch.json could not be read: %s" % e
-    per = cfg.get("machine_load_per_core")
+        if _is_default_cfg(CFG):
+            per = _store_settings().setting("ticket_lane.machine_load_per_core")
+        else:
+            try:
+                cfg = lane_cfg()
+            except (OSError, ValueError) as e:
+                return None, None, "list_dispatch.json could not be read: %s" % e
+            per = cfg.get("machine_load_per_core")
+    else:
+        per = cfg.get("machine_load_per_core")
     if not isinstance(per, (int, float)) or isinstance(per, bool) or per <= 0:
         return None, None, "list_dispatch.json machine_load_per_core is %r, not a number over 0" % (per,)
     if not isinstance(cores, int) or isinstance(cores, bool) or cores <= 0:

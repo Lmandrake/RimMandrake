@@ -173,10 +173,10 @@ The copy to SteveDesktop (his answer to decision 3):
 
 The migration (each step in §MIGRATION):
 
-- **each-migration-step-keeps-every-launch-decision.** (PLANNED: RIMMANDRAKE_MOVE_TICKET_LANE_STEERING_INTO_STORE) Before a step lands, the offline sweeps run the real tick code
+- **each-migration-step-keeps-every-launch-decision.** Before a step lands, the offline sweeps run the real tick code
   against a fake clock twice, once with the old file and once with the store after the step. The launch decisions are
   equal (§OFFLINE SIMULATION). A step whose decisions differ does not land.
-- **a-migrated-key-leaves-its-file-in-the-same-commit.** (PLANNED: RIMMANDRAKE_MOVE_TICKET_LANE_STEERING_INTO_STORE) The commit of a step removes each key of the step from its old
+- **a-migrated-key-leaves-its-file-in-the-same-commit.** The commit of a step removes each key of the step from its old
   file, and moves each reader of the key to `setting()`. The census of the step then exits 0.
 
 Group 3 (his answer to decision 2: all three groups):
