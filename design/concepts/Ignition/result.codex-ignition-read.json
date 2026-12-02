@@ -1,0 +1,6 @@
+{
+  "run": "codex-ignition-read",
+  "stage": 0,
+  "outcome": "done",
+  "summary": "Grounded the standalone implementation and identified the existing simulator and neighbour-owned predecessors."
+}

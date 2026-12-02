@@ -1,0 +1,7 @@
+{
+ "decision": "Independent coverage refusal rm-coverage-judge-1796196213. Tighten the setup and controls in all numbered gaps, keeping the frozen bars and sheet.",
+ "outcome": "return",
+ "run": "codex-ignition-lock-return",
+ "stage": 5,
+ "to": 3
+}

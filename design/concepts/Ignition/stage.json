@@ -1,0 +1,886 @@
+{
+ "aliases": [],
+ "budget": {
+  "cap": 4000000,
+  "charges": [
+   {
+    "at": "2026-12-02T07:15:08Z",
+    "kind": "unmeasured",
+    "ref": "Codex collaboration /root/examiner has no provider usage in the tool response",
+    "stage": 4,
+    "tokens": 0
+   },
+   {
+    "at": "2026-12-02T07:15:08Z",
+    "kind": "unmeasured",
+    "ref": "Codex collaboration /root/challenger has no provider usage in the tool response",
+    "stage": 4,
+    "tokens": 0
+   },
+   {
+    "at": "2026-12-02T07:15:08Z",
+    "kind": "unmeasured",
+    "ref": "Codex collaboration /root/reader_a has no provider usage in the tool response",
+    "stage": 4,
+    "tokens": 0
+   },
+   {
+    "at": "2026-12-02T07:15:08Z",
+    "kind": "unmeasured",
+    "ref": "Codex collaboration /root/reader_b has no provider usage in the tool response",
+    "stage": 4,
+    "tokens": 0
+   },
+   {
+    "at": "2026-12-02T07:15:08Z",
+    "kind": "unmeasured",
+    "ref": "Codex collaboration /root/reader_c has no provider usage in the tool response",
+    "stage": 4,
+    "tokens": 0
+   },
+   {
+    "at": "2026-12-02T07:22:28Z",
+    "kind": "unmeasured",
+    "ref": "rm-coverage-judge-1796195744",
+    "stage": 5,
+    "tokens": 0
+   },
+   {
+    "at": "2026-12-02T07:29:17Z",
+    "kind": "unmeasured",
+    "ref": "rm-coverage-judge-1796196213",
+    "stage": 5,
+    "tokens": 0
+   },
+   {
+    "at": "2026-12-02T07:33:48Z",
+    "kind": "unmeasured",
+    "ref": "rm-coverage-judge-1796196671",
+    "stage": 5,
+    "tokens": 0
+   },
+   {
+    "at": "2026-12-02T07:35:44Z",
+    "kind": "unmeasured",
+    "ref": "rm-coverage-judge-1796196895",
+    "stage": 5,
+    "tokens": 0
+   }
+  ],
+  "reserve": 60000,
+  "spent": 0
+ },
+ "coverage_releases": [
+  {
+   "at": "2026-12-02T07:34:09Z",
+   "judges_at": [
+    "rm-coverage-judge-1796195744",
+    "rm-coverage-judge-1796196213",
+    "rm-coverage-judge-1796196671"
+   ],
+   "rounds_at": 2,
+   "why": "Conductor's delegated Designer pass: one more independent repair check on the remaining dry nonfuel direct-order and sand-covered draw controls. Both are concrete acceptance-scene edits with the locked scope unchanged."
+  }
+ ],
+ "coverage_rounds": [
+  {
+   "at": "2026-12-02T07:15:44Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 19,
+   "ids": [
+    "ash",
+    "black",
+    "blast",
+    "breathing",
+    "cover",
+    "embers",
+    "fan",
+    "fire_edge",
+    "fire_orders",
+    "fire_weather",
+    "hot_wall",
+    "plumes",
+    "settings",
+    "shelter",
+    "shimmer",
+    "turning_wind",
+    "whole_fire"
+   ],
+   "judge": "rm-coverage-judge-1796195744",
+   "judge_fixed": false,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 18,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {
+    "first": 19
+   },
+   "tokens": null,
+   "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89",
+   "unmeasured_calls": 1,
+   "unplaced": 0,
+   "verdict": "malformed",
+   "void_system": "a re-ask of its refusal records died (the judge did not answer: The independent Codex judge receives a separate delta packet.): its malformed verdict counts nothing"
+  },
+  {
+   "at": "2026-12-02T07:23:33Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 20,
+   "ids": [
+    "ash",
+    "black",
+    "blast",
+    "breathing",
+    "cover",
+    "embers",
+    "fan",
+    "fire_edge",
+    "fire_orders",
+    "hot_wall",
+    "plumes",
+    "red_sun",
+    "settings",
+    "shelter",
+    "turning_wind",
+    "whole_fire"
+   ],
+   "judge": "rm-coverage-judge-1796196213",
+   "judge_fixed": false,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 16,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {
+    "first": 20
+   },
+   "tokens": null,
+   "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89",
+   "unmeasured_calls": 1,
+   "unplaced": 0,
+   "verdict": "not_covered",
+   "void_system": null
+  },
+  {
+   "at": "2026-12-02T07:31:11Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 2,
+   "ids": [
+    "ash",
+    "fire_orders"
+   ],
+   "judge": "rm-coverage-judge-1796196671",
+   "judge_fixed": false,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {
+    "unfixed": 2
+   },
+   "tokens": null,
+   "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89",
+   "unmeasured_calls": 1,
+   "unplaced": 0,
+   "verdict": "not_covered",
+   "void_system": null
+  },
+  {
+   "at": "2026-12-02T07:34:55Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 0,
+   "ids": [],
+   "judge": "rm-coverage-judge-1796196895",
+   "judge_fixed": false,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {},
+   "tokens": null,
+   "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89",
+   "unmeasured_calls": 1,
+   "unplaced": 0,
+   "verdict": "covered",
+   "void_system": null
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-02T07:04:52Z",
+   "stage": 0,
+   "what": "init",
+   "why": "stage 0, budget 4000000 (reserve 60000), runner codex"
+  },
+  {
+   "at": "2026-12-02T07:04:54Z",
+   "stage": 0,
+   "what": "open",
+   "why": "run codex-ignition-read, stage 0, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:06:30Z",
+   "stage": 1,
+   "what": "close",
+   "why": "run codex-ignition-read: stage 0 done"
+  },
+  {
+   "at": "2026-12-02T07:06:36Z",
+   "stage": 1,
+   "what": "open",
+   "why": "run codex-ignition-root, stage 1, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:06:37Z",
+   "stage": 2,
+   "what": "close",
+   "why": "run codex-ignition-root: stage 1 done"
+  },
+  {
+   "at": "2026-12-02T07:06:50Z",
+   "stage": 2,
+   "what": "open",
+   "why": "run codex-ignition-edge, stage 2, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:06:51Z",
+   "stage": 3,
+   "what": "close",
+   "why": "run codex-ignition-edge: stage 2 done"
+  },
+  {
+   "at": "2026-12-02T07:08:36Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run codex-ignition-write, stage 3, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:12:47Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run codex-ignition-write: stage 3 done"
+  },
+  {
+   "at": "2026-12-02T07:12:50Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run codex-ignition-exam, stage 4, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:15:09Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run codex-ignition-exam: stage 4 done"
+  },
+  {
+   "at": "2026-12-02T07:15:09Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 18 scenarios"
+  },
+  {
+   "at": "2026-12-02T07:22:50Z",
+   "stage": 3,
+   "what": "invalidated",
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-02T07:22:51Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run codex-ignition-write-repair, stage 3, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:23:03Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run codex-ignition-write-repair: stage 3 done"
+  },
+  {
+   "at": "2026-12-02T07:23:09Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run codex-ignition-exam-carry, stage 4, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:23:19Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run codex-ignition-exam-carry: stage 4 done"
+  },
+  {
+   "at": "2026-12-02T07:23:20Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 18 scenarios"
+  },
+  {
+   "at": "2026-12-02T07:29:47Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run codex-ignition-lock-return, stage 5, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:29:52Z",
+   "stage": 3,
+   "what": "close",
+   "why": "run codex-ignition-lock-return: stage 5 return"
+  },
+  {
+   "at": "2026-12-02T07:29:54Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run codex-ignition-write-final, stage 3, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:30:42Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run codex-ignition-write-final: stage 3 done"
+  },
+  {
+   "at": "2026-12-02T07:30:51Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run codex-ignition-exam-final, stage 4, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:31:00Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run codex-ignition-exam-final: stage 4 done"
+  },
+  {
+   "at": "2026-12-02T07:31:00Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 18 scenarios"
+  },
+  {
+   "at": "2026-12-02T07:33:48Z",
+   "stage": 5,
+   "what": "coverage_stop",
+   "why": "REFUSAL_NOTHING_COULD_EVER_PASS: 2 not_covered verdicts (limit 2); judging stopped on Ignition (coverage_judge.py release <dir> --why ... grants one more look)"
+  },
+  {
+   "at": "2026-12-02T07:34:09Z",
+   "stage": 5,
+   "what": "coverage_release",
+   "why": "Conductor's delegated Designer pass: one more independent repair check on the remaining dry nonfuel direct-order and sand-covered draw controls. Both are concrete acceptance-scene edits with the locked scope unchanged."
+  },
+  {
+   "at": "2026-12-02T07:34:18Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run codex-ignition-lock-two, stage 5, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:34:19Z",
+   "stage": 3,
+   "what": "close",
+   "why": "run codex-ignition-lock-two: stage 5 return"
+  },
+  {
+   "at": "2026-12-02T07:34:22Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run codex-ignition-write-two, stage 3, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:34:34Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run codex-ignition-write-two: stage 3 done"
+  },
+  {
+   "at": "2026-12-02T07:34:36Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run codex-ignition-exam-two, stage 4, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:34:44Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run codex-ignition-exam-two: stage 4 done"
+  },
+  {
+   "at": "2026-12-02T07:34:44Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 18 scenarios"
+  },
+  {
+   "at": "2026-12-02T07:36:04Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run codex-ignition-lock, stage 5, budget 3940000"
+  },
+  {
+   "at": "2026-12-02T07:36:07Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run codex-ignition-lock: stage 5 done"
+  }
+ ],
+ "item": "RIMMANDRAKE_DESIGN_IGNITION_FIRST_VERSION_FULL_DESIGNER_PASS_IN_CODEX",
+ "mod": "Ignition",
+ "recovery": [],
+ "results": [
+  {
+   "at": "2026-12-02T07:06:30Z",
+   "inputs": {
+    "exam": null,
+    "floor": null,
+    "owner": "77d7f0335677116d3531b6fbea65352342067ba77ba0e35bcc85d3b9b51f8179",
+    "root": null,
+    "scenes": null,
+    "sheet": null,
+    "tree": null
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_grounding.md": "216397a15bd3fa23ac2ec7ed560dbc8c208583abd735d8d37339d6b87a2c63b2",
+    "designer_scene_contract.md": "09226da911e86bf1a7e5930a39dd7b7afb416df68b4ff54fffd2e5b090b629b8"
+   },
+   "outcome": "done",
+   "owner_uncited": [
+    "1796195129590678276"
+   ],
+   "pinned_at": {
+    "exam": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "floor": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "root": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "scenes": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "sheet": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "tree": "a791c6773a3cd3c55823a53c88218f5ba654df01"
+   },
+   "run": "codex-ignition-read",
+   "stage": 0,
+   "summary": "Grounded the standalone implementation and identified the existing simulator and neighbour-owned predecessors."
+  },
+  {
+   "at": "2026-12-02T07:06:37Z",
+   "inputs": {
+    "exam": null,
+    "floor": null,
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "897c129f44dea14dfc568e771b8de148f28990e2a79c738d5153a2db971c4d15",
+    "scenes": null,
+    "sheet": null,
+    "tree": null
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_dialogue.md": "83bf743a11d9c04907ac4b1124a66121599d41c2e873011d6b978ea146111758"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "floor": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "root": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "scenes": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "sheet": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "tree": "a791c6773a3cd3c55823a53c88218f5ba654df01"
+   },
+   "run": "codex-ignition-root",
+   "stage": 1,
+   "summary": "Recorded the approved root under Evidence-for-Ask."
+  },
+  {
+   "at": "2026-12-02T07:06:51Z",
+   "inputs": {
+    "exam": null,
+    "floor": null,
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "897c129f44dea14dfc568e771b8de148f28990e2a79c738d5153a2db971c4d15",
+    "scenes": null,
+    "sheet": null,
+    "tree": null
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_dialogue.md": "83bf743a11d9c04907ac4b1124a66121599d41c2e873011d6b978ea146111758"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "floor": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "root": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "scenes": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "sheet": "a791c6773a3cd3c55823a53c88218f5ba654df01",
+    "tree": "a791c6773a3cd3c55823a53c88218f5ba654df01"
+   },
+   "run": "codex-ignition-edge",
+   "stage": 2,
+   "summary": "Resolved the dependency floor, every locked pick and the local-weather limit. All remaining menu ideas have a next-version disposition."
+  },
+  {
+   "at": "2026-12-02T07:22:50Z",
+   "outcome": "invalidated",
+   "stage": 3,
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-02T07:23:03Z",
+   "inputs": {
+    "exam": "cee06e9aad977a0b10b9c7f103c61e4292a2120aae481f8285bf85a5ab629fe4",
+    "floor": "238528d3ebf6bfef1a7b779c975dca5cfaad3ce1738003be55174789d3e45d95",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "897c129f44dea14dfc568e771b8de148f28990e2a79c738d5153a2db971c4d15",
+    "scenes": "7b755f0a6f0e79e619b06a4a45a1f19b27dcebd630f5b21e69a438416dd14d41",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_scene_contract.md": "09226da911e86bf1a7e5930a39dd7b7afb416df68b4ff54fffd2e5b090b629b8",
+    "designer_write.md": "c97c5bac20083d5d6c474f01c6c1ff1de9db66915ea20e709a6ba1a384dbf026"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "floor": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "root": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "scenes": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "sheet": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "tree": "154d70f1b2a2331994e1f9742ddda7e7cf424e26"
+   },
+   "run": "codex-ignition-write-repair",
+   "stage": 3,
+   "summary": "Coverage reader specified scene controls and measurable outcomes. Scheduled the escape interaction and aligned the table with the repaired scenes."
+  },
+  {
+   "at": "2026-12-02T07:23:19Z",
+   "inputs": {
+    "exam": "6b19a86deb123ea818762daf361b1c79a5069531602bbeb46bf2e7dcea2cec16",
+    "floor": "238528d3ebf6bfef1a7b779c975dca5cfaad3ce1738003be55174789d3e45d95",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "897c129f44dea14dfc568e771b8de148f28990e2a79c738d5153a2db971c4d15",
+    "scenes": "7b755f0a6f0e79e619b06a4a45a1f19b27dcebd630f5b21e69a438416dd14d41",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "floor": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "root": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "scenes": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "sheet": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "tree": "154d70f1b2a2331994e1f9742ddda7e7cf424e26"
+   },
+   "run": "codex-ignition-exam-carry",
+   "stage": 4,
+   "summary": "Scene repairs only. Exam retake plan found no changed Reader input, so all frozen answers and the discriminating control stand."
+  },
+  {
+   "at": "2026-12-02T07:29:52Z",
+   "decision": "Independent coverage refusal rm-coverage-judge-1796196213. Tighten the setup and controls in all numbered gaps, keeping the frozen bars and sheet.",
+   "inputs": {
+    "exam": "6b19a86deb123ea818762daf361b1c79a5069531602bbeb46bf2e7dcea2cec16",
+    "floor": "238528d3ebf6bfef1a7b779c975dca5cfaad3ce1738003be55174789d3e45d95",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "897c129f44dea14dfc568e771b8de148f28990e2a79c738d5153a2db971c4d15",
+    "scenes": "7b755f0a6f0e79e619b06a4a45a1f19b27dcebd630f5b21e69a438416dd14d41",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_lock.md": "30f6cbb386c39181a89f77ad0b6b060cef558335448758c7c54c9dbaf2197876"
+   },
+   "outcome": "return",
+   "owner_uncited": [],
+   "run": "codex-ignition-lock-return",
+   "stage": 5,
+   "to": 3
+  },
+  {
+   "at": "2026-12-02T07:30:42Z",
+   "inputs": {
+    "exam": "6b19a86deb123ea818762daf361b1c79a5069531602bbeb46bf2e7dcea2cec16",
+    "floor": "238528d3ebf6bfef1a7b779c975dca5cfaad3ce1738003be55174789d3e45d95",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "897c129f44dea14dfc568e771b8de148f28990e2a79c738d5153a2db971c4d15",
+    "scenes": "25c4ecaad680cee51f968aef2b42c3157a5bab7ec2768721ba1948602e251b91",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_scene_contract.md": "09226da911e86bf1a7e5930a39dd7b7afb416df68b4ff54fffd2e5b090b629b8",
+    "designer_write.md": "c97c5bac20083d5d6c474f01c6c1ff1de9db66915ea20e709a6ba1a384dbf026"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "floor": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "root": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "scenes": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "sheet": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "tree": "154d70f1b2a2331994e1f9742ddda7e7cf424e26"
+   },
+   "run": "codex-ignition-write-final",
+   "stage": 3,
+   "summary": "Closed the numbered live coverage gaps with direct observations and controls. No frozen bar changed."
+  },
+  {
+   "at": "2026-12-02T07:31:00Z",
+   "inputs": {
+    "exam": "41d00ed1f13461bb0cc20db94f075f2e0b1bbfd1414e64faeebca993e4a7a47d",
+    "floor": "238528d3ebf6bfef1a7b779c975dca5cfaad3ce1738003be55174789d3e45d95",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "897c129f44dea14dfc568e771b8de148f28990e2a79c738d5153a2db971c4d15",
+    "scenes": "25c4ecaad680cee51f968aef2b42c3157a5bab7ec2768721ba1948602e251b91",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "floor": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "root": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "scenes": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "sheet": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "tree": "154d70f1b2a2331994e1f9742ddda7e7cf424e26"
+   },
+   "run": "codex-ignition-exam-final",
+   "stage": 4,
+   "summary": "Repaired acceptance-scene conditions only. Frozen tree and sheet carry the independent exam results."
+  },
+  {
+   "at": "2026-12-02T07:34:19Z",
+   "decision": "Fix the two remaining acceptance-scene controls named by independent coverage rm-coverage-judge-1796196671. One independent recheck granted.",
+   "inputs": {
+    "exam": "41d00ed1f13461bb0cc20db94f075f2e0b1bbfd1414e64faeebca993e4a7a47d",
+    "floor": "238528d3ebf6bfef1a7b779c975dca5cfaad3ce1738003be55174789d3e45d95",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "897c129f44dea14dfc568e771b8de148f28990e2a79c738d5153a2db971c4d15",
+    "scenes": "25c4ecaad680cee51f968aef2b42c3157a5bab7ec2768721ba1948602e251b91",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_lock.md": "30f6cbb386c39181a89f77ad0b6b060cef558335448758c7c54c9dbaf2197876"
+   },
+   "outcome": "return",
+   "owner_uncited": [],
+   "run": "codex-ignition-lock-two",
+   "stage": 5,
+   "to": 3
+  },
+  {
+   "at": "2026-12-02T07:34:34Z",
+   "inputs": {
+    "exam": "41d00ed1f13461bb0cc20db94f075f2e0b1bbfd1414e64faeebca993e4a7a47d",
+    "floor": "238528d3ebf6bfef1a7b779c975dca5cfaad3ce1738003be55174789d3e45d95",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "897c129f44dea14dfc568e771b8de148f28990e2a79c738d5153a2db971c4d15",
+    "scenes": "c99e31865b862df292e847fb371cc46c15cdb17afd77118711071045ad7277ef",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_scene_contract.md": "09226da911e86bf1a7e5930a39dd7b7afb416df68b4ff54fffd2e5b090b629b8",
+    "designer_write.md": "c97c5bac20083d5d6c474f01c6c1ff1de9db66915ea20e709a6ba1a384dbf026"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "floor": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "root": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "scenes": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "sheet": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "tree": "154d70f1b2a2331994e1f9742ddda7e7cf424e26"
+   },
+   "run": "codex-ignition-write-two",
+   "stage": 3,
+   "summary": "Added a dry nonfuel foil for the direct order and a separate ordinary-item draw check under the remaining cover."
+  },
+  {
+   "at": "2026-12-02T07:34:44Z",
+   "inputs": {
+    "exam": "dedc1c19eebbd008628d5c8ecf4d68f6e598a538edd3a3c1001707a08dc8a60d",
+    "floor": "238528d3ebf6bfef1a7b779c975dca5cfaad3ce1738003be55174789d3e45d95",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "897c129f44dea14dfc568e771b8de148f28990e2a79c738d5153a2db971c4d15",
+    "scenes": "c99e31865b862df292e847fb371cc46c15cdb17afd77118711071045ad7277ef",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "floor": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "root": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "scenes": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "sheet": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "tree": "154d70f1b2a2331994e1f9742ddda7e7cf424e26"
+   },
+   "run": "codex-ignition-exam-two",
+   "stage": 4,
+   "summary": "The final two scene controls leave the examined bar and sheet unchanged. The exam stands."
+  },
+  {
+   "at": "2026-12-02T07:36:07Z",
+   "by": "program",
+   "inputs": {
+    "exam": "dedc1c19eebbd008628d5c8ecf4d68f6e598a538edd3a3c1001707a08dc8a60d",
+    "floor": "238528d3ebf6bfef1a7b779c975dca5cfaad3ce1738003be55174789d3e45d95",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "897c129f44dea14dfc568e771b8de148f28990e2a79c738d5153a2db971c4d15",
+    "scenes": "c99e31865b862df292e847fb371cc46c15cdb17afd77118711071045ad7277ef",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_lock.md": "30f6cbb386c39181a89f77ad0b6b060cef558335448758c7c54c9dbaf2197876"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "floor": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "root": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "scenes": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "sheet": "154d70f1b2a2331994e1f9742ddda7e7cf424e26",
+    "tree": "154d70f1b2a2331994e1f9742ddda7e7cf424e26"
+   },
+   "run": "codex-ignition-lock",
+   "stage": 5,
+   "summary": "locked by program: rm-coverage-judge-1796196895 returned covered and signed the tree"
+  }
+ ],
+ "runner": "codex",
+ "runner_spend": [
+  {
+   "run": "codex-ignition-read",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-root",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-edge",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-write",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-exam",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-write-repair",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-exam-carry",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-lock-return",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-write-final",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-exam-final",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-lock-two",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-write-two",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-exam-two",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "codex-ignition-lock",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  }
+ ],
+ "running": null,
+ "schema": 1,
+ "stage": 5,
+ "status": "locked"
+}

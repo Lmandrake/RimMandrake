@@ -1,0 +1,769 @@
+{
+ "schema_version": 1,
+ "subject": "Ignition",
+ "kind": "mod",
+ "authored_by": "concept",
+ "root_ref": "design/validation_walks/_drafts/Ignition.md#north-star",
+ "root_state": "VALIDATED",
+ "root_hash": "e65ee746702b2a05527d3dc4cf15e908c9bb6563a8d8bdf156f5eeb083c7b59a",
+ "coverage": {
+  "signed_by": "CoverageJudge",
+  "at": "2026-12-02T07:35:44Z",
+  "tree_hash": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89",
+  "sheet_hash": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+  "ledger_item": "RIMMANDRAKE_DESIGN_IGNITION_FIRST_VERSION_FULL_DESIGNER_PASS_IN_CODEX"
+ },
+ "floor": {
+  "ref": "concept_floor.json",
+  "hash": "9f5d9b761d114cdd8ac7505f14c1e5a7209ed812eca9008fd0daad2b204a1d68",
+  "off": []
+ },
+ "exam_waived": null,
+ "waived": [],
+ "advisory": [],
+ "leaves": [
+  {
+   "id": "turning_wind",
+   "says": "A player can read a gust, a lull and a wind turn from a small plume, windsock, vane or the way a wind turbine faces.",
+   "meant": {
+    "intent": "On a sheltered lane with real airflow, the sock lifts and drops as the plume follows the same vector.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "On a sheltered lane with real airflow, the sock lifts and drops as the plume follows the same vector.",
+    "During a settled turn the vane and turbine point into the flow while smoke streams away."
+   ],
+   "reject": [
+    "The props sway in a preset loop while the fire and campfire smoke still use their old heading.",
+    "The plume agrees with the windsock in a gust but stays horizontal in a lull."
+   ],
+   "lazy": "The props sway in a preset loop while the fire and campfire smoke still use their old heading.",
+   "range": {
+    "varies": "Bearing, strength, prevailing bias, lulls, gusts and worker-scale and building-scale readers",
+    "left_out": "Eddies and full terrain wind"
+   },
+   "sees": {
+    "instrument": "sc_turning_wind",
+    "start": "A campfire, exposed sock, vane and wind turbine with seeded weather easing and then changing direction.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "Run fixed-bearing and calm comparisons against independent headings or decorative movement.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "The actual turbine, sock and moving plume must render in the game."
+   },
+   "touches": [
+    "wind"
+   ],
+   "live_only": true,
+   "experience": "A player can read a gust, a lull and a wind turn from a small plume, windsock, vane or the way a wind turbine faces."
+  },
+  {
+   "id": "fire_edge",
+   "says": "A player can hold a grass fire with a prepared wet or bare break and see a quiet flank become the advancing head when the wind turns.",
+   "meant": {
+    "intent": "The downwind grass front outpaces the flank, and a crew has time to hold the site with water.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "The downwind grass front outpaces the flank, and a crew has time to hold the site with water.",
+    "When the weather swings, living grass on the former flank begins to burn toward the player while the cooled strip holds."
+   ],
+   "reject": [
+    "The flames lean beautifully but the advancing line still spreads in a circle.",
+    "The strip holds solely because every lane is damp and the original fire died."
+   ],
+   "lazy": "The flames lean beautifully but the advancing line still spreads in a circle.",
+   "range": {
+    "varies": "Dry and wet fuels, multiple bearings, calm to gale, upwind wait and any edge in calm for the Burn",
+    "left_out": "Layered crown fire and formal back-burn crew jobs"
+   },
+   "sees": {
+    "instrument": "sc_fire_edge",
+    "start": "Assert matched live dry fuel lanes, a prepared wet break, a burnable foil, calm and a real fire pawn job.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "Pair the lanes with wind fixed and then with the break wet versus dry, keeping fuel and the primary fire mechanic on.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "The model gives shape and timing. Only game atmosphere and a real firefighting job show a usable defence."
+   },
+   "touches": [
+    "wind",
+    "fire"
+   ],
+   "live_only": true,
+   "experience": "A player can hold a grass fire with a prepared wet or bare break and see a quiet flank become the advancing head when the wind turns."
+  },
+  {
+   "id": "embers",
+   "says": "A player sees sparks rise and settle beside a calm fire and sees real glowing embers arc downwind and light suitable fuel across a break as the fire strengthens.",
+   "meant": {
+    "intent": "A calm hearth drops visible sparks nearby and a spark can light nearby dry fuel.",
+    "source": "OWNER:1796192266755116798",
+    "figurative": []
+   },
+   "accept": [
+    "A calm hearth drops visible sparks nearby and a spark can light nearby dry fuel.",
+    "A glowing arc leaves a broad front and lands across a bare break, starting a new fire on the dry bank."
+   ],
+   "reject": [
+    "Sparks appear only once the fire reaches an extreme mode, then a letter says the break is unsafe.",
+    "The far side ignites at the scripted time while the displayed sparks fall short into the break."
+   ],
+   "lazy": "Sparks appear only once the fire reaches an extreme mode, then a letter says the break is unsafe.",
+   "range": {
+    "varies": "Continuous calm to gale, source death, cooling and midflight reload",
+    "left_out": "An ember alert and a launch threshold"
+   },
+   "sees": {
+    "instrument": "sc_embers",
+    "start": "Use a calm hearth and paired dry and wet far banks, a bare gap and repeatable weather and ember seeds.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "A wetted landing or cold ember on the same path cannot start a fire. Hold the source and take away the visual cue in a planted fault.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "Offline flights establish physics, but they cannot show what a player actually sees or load through game saves."
+   },
+   "touches": [
+    "wind",
+    "fire"
+   ],
+   "live_only": true,
+   "experience": "A player sees sparks rise and settle beside a calm fire and sees real glowing embers arc downwind and light suitable fuel across a break as the fire strengthens."
+  },
+  {
+   "id": "fire_weather",
+   "says": "A player sees a broad hot fire raise a smoke column and draw nearby ground air toward it.",
+   "meant": {
+    "intent": "A hot front lofts a broad plume while nearby smoke bends toward the active heat.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "A hot front lofts a broad plume while nearby smoke bends toward the active heat.",
+    "As the fire burns out, the local draw weakens and an exposed reader returns toward the background wind."
+   ],
+   "reject": [
+    "A tall smoke sprite grows but nearby air always follows the background wind.",
+    "Air flows toward a cold smoke source across the whole map."
+   ],
+   "lazy": "A tall smoke sprite grows but nearby air always follows the background wind.",
+   "range": {
+    "varies": "Open large and small sources, roof shelter and burnout",
+    "left_out": "Mobile fire whirls, fire thunderstorms and world weather"
+   },
+   "sees": {
+    "instrument": "sc_fire_weather",
+    "start": "Stage a connected exposed front plus hot and cooling snapshots and an outside reader.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "An equivalent cool visual smoke source produces no draw. A far reader keeps the background wind.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "A state read proves the vector. The actual column and indicators must visibly match it."
+   },
+   "touches": [
+    "wind",
+    "fire",
+    "air"
+   ],
+   "live_only": true,
+   "experience": "A player sees a broad hot fire raise a smoke column and draw nearby ground air toward it."
+  },
+  {
+   "id": "fire_orders",
+   "says": "A player can order a fire or throw a burning rag and see suitable fuel catch where the flame lands.",
+   "meant": {
+    "intent": "The order shows as queued, then a pawn lights the dry strip from the safe side.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "The order shows as queued, then a pawn lights the dry strip from the safe side.",
+    "A rag visible in flight lands on a declared spill under a grate and lights fire at its depth."
+   ],
+   "reject": [
+    "A throw animation starts a fire at the original target regardless of where the rag lands.",
+    "The order lights wet grass or an inert spill and silently leaves a pawn waiting when there is no path."
+   ],
+   "lazy": "A throw animation starts a fire at the original target regardless of where the rag lands.",
+   "range": {
+    "varies": "Direct and tossed ignition, native and declared fuel, wet and submerged landings",
+    "left_out": "Crosswind aim error and new fire tools"
+   },
+   "sees": {
+    "instrument": "sc_fire_orders",
+    "start": "Assert a pawn, reachable dry tinder and an eligible spill beside wet ground and a solid deck.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "A matching submerged or ineligible fuel landing stays unlit, and the path refusal is visible.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "The real order queue, path, ballistic landing and rendering depth need game objects."
+   },
+   "touches": [
+    "fire",
+    "air"
+   ],
+   "live_only": true,
+   "experience": "A player can order a fire or throw a burning rag and see suitable fuel catch where the flame lands."
+  },
+  {
+   "id": "hot_wall",
+   "says": "A player can see a fierce fire heat the far face of a stone or metal wall enough to endanger nearby pawns or light fuel against the wall.",
+   "meant": {
+    "intent": "After sustained heating a pawn feels the hot face from the other room and fuel touching it catches.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "After sustained heating a pawn feels the hot face from the other room and fuel touching it catches.",
+    "Cooling restores a safe lane while a stone wall and the clean room boundary still hold."
+   ],
+   "reject": [
+    "The far side ignites because smoke and flames leak through a hidden gap in the wall.",
+    "The wall immediately lights anything next to it as soon as a small flame appears."
+   ],
+   "lazy": "The far side ignites because smoke and flames leak through a hidden gap in the wall.",
+   "range": {
+    "varies": "Stone and metal, sustained heat and cooling, close and farther targets",
+    "left_out": "Wall breach or a new ambient heat geometry"
+   },
+   "sees": {
+    "instrument": "sc_hot_wall",
+    "start": "Assert a closed wall with no air path, near and distant fuel and a pawn at the far face.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "A mild fire and distant fuel stay below the effect and an air read confirms that the sealed wall did not pass smoke.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "The wall face, health effect and adjacent fuel use live heat and pawn integration."
+   },
+   "touches": [
+    "fire",
+    "air"
+   ],
+   "live_only": true,
+   "experience": "A player can see a fierce fire heat the far face of a stone or metal wall enough to endanger nearby pawns or light fuel against the wall."
+  },
+  {
+   "id": "plumes",
+   "says": "A player can see where smoke from fire or weather is going and tell a thin grass plume from a dense tar bank.",
+   "meant": {
+    "intent": "A campfire's small plume tilts downwind and thins as it travels.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "A campfire's small plume tilts downwind and thins as it travels.",
+    "Grass and tar produce distinct visible smoke and a moving weather bank reaches an open doorway."
+   ],
+   "reject": [
+    "A thin decorative plume drifts east while the harmful sample follows a hidden westward grid.",
+    "Every source looks like the same black column at the same height."
+   ],
+   "lazy": "A thin decorative plume drifts east while the harmful sample follows a hidden westward grid.",
+   "range": {
+    "varies": "Fire, grass, tar, weather and blast sources, drift, room ingress and solid vs grated decks",
+    "left_out": "The expanded material palette"
+   },
+   "sees": {
+    "instrument": "sc_plumes",
+    "start": "Assert a real grass fire, declared burning tar and declared weather bank on matched open ground.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "After extinguishing a source or changing bearing its puff ages out and the hazard footprint follows the same path.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "Offline transport does not show player-visible motion, height or the actual foreign emission paths."
+   },
+   "touches": [
+    "air",
+    "wind"
+   ],
+   "live_only": true,
+   "experience": "A player can see where smoke from fire or weather is going and tell a thin grass plume from a dense tar bank."
+  },
+  {
+   "id": "shelter",
+   "says": "A player can keep a room clear of an outside plume or vent a smoky hearth through a door, chimney or smoke hole.",
+   "meant": {
+    "intent": "A roofed room with closed boundaries stays clear as trouble sweeps past outside.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "A roofed room with closed boundaries stays clear as trouble sweeps past outside.",
+    "A roof-down fill appears over a campfire, an outside door clears its head-height smoke and a dirtier source needs a proper vent."
+   ],
+   "reject": [
+    "An arbitrary roof flag makes every room safe, including the room containing the smoky hearth.",
+    "An open door pulls dirty outdoor air out of a room even when the door leads straight into a denser plume."
+   ],
+   "lazy": "An arbitrary roof flag makes every room safe, including the room containing the smoky hearth.",
+   "range": {
+    "varies": "Closed to open door, small to dirty hearth, chimney and smoke hole, clean and dirty outdoor air",
+    "left_out": "Crawling, rooftop pressure and oxygen"
+   },
+   "sees": {
+    "instrument": "sc_shelter",
+    "start": "Assert ordinary and dirtier hearths in closed rooms, a clean exterior and a separate outside plume beside a clean sealed room.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "Shut the same opening while heat and smoke stay on. Smoke stays trapped inside or remains out of the separate clean room.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "The offline room graph needs a live match to doors, roofs, chimneys and drawn layers."
+   },
+   "touches": [
+    "air"
+   ],
+   "live_only": true,
+   "experience": "A player can keep a room clear of an outside plume or vent a smoky hearth through a door, chimney or smoke hole."
+  },
+  {
+   "id": "breathing",
+   "says": "A player gets time to order a retreat when smoke or gas threatens a pawn, and can see eyes sting, breathing worsen and protection or clean air help.",
+   "meant": {
+    "intent": "A pawn coughs, rubs their eyes or shows irritation and turns away from a severe plume.",
+    "source": "OWNER:1796011058193917157",
+    "figurative": []
+   },
+   "accept": [
+    "A pawn coughs, rubs their eyes or shows irritation and turns away from a severe plume.",
+    "An unprotected pawn receives a warning and can retreat, while an otherwise matched masked pawn lasts longer in the same air."
+   ],
+   "reject": [
+    "A warning appears only after a pawn collapses, leaving no time for the player to order a retreat.",
+    "Smoke always uses the same health effect even on a pawn without lungs or a pawn in clean air."
+   ],
+   "lazy": "A warning appears only after a pawn collapses, leaving no time for the player to order a retreat.",
+   "range": {
+    "varies": "Fire smoke and harmful gas, cold clean room, masks, eye coverage, nonbreathers and restored episodes",
+    "left_out": "Rescue, sleep and animal herd systems"
+   },
+   "sees": {
+    "instrument": "sc_breathing",
+    "start": "Assert breathing pawns with and without compatible protection, a lungless pawn and an exposed route plus a clean refuge.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "Keep paired pawns at identical visible density and keep the harmful air on. A protected eye and clean-air lane provide separate controls.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "Actual health, apparel, jobs, eyes and letters need game pawns."
+   },
+   "touches": [
+    "air",
+    "safety"
+   ],
+   "live_only": true,
+   "experience": "A player gets time to order a retreat when smoke or gas threatens a pawn, and can see eyes sting, breathing worsen and protection or clean air help."
+  },
+  {
+   "id": "cover",
+   "says": "A player can cross behind thick smoke and see the existing shot and target read respond to the smoke in the line of sight.",
+   "meant": {
+    "intent": "A pawn's shot preview worsens when the plume crosses the lane.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "A pawn's shot preview worsens when the plume crosses the lane.",
+    "A turret governed by the vanilla smoke LOS flag loses its target in an obscuring bank and reacquires as it clears."
+   ],
+   "reject": [
+    "Ignition adds a second numerical penalty when its smoke overlaps a vanilla smoke cloud.",
+    "The plume changes the shot chance across the whole map while the actual line is clear."
+   ],
+   "lazy": "Ignition adds a second numerical penalty when its smoke overlaps a vanilla smoke cloud.",
+   "range": {
+    "varies": "Shot preview, flagged acquisition, exempt weapons and overlapping sources",
+    "left_out": "A new combat formula or map-wide penalty"
+   },
+   "sees": {
+    "instrument": "sc_cover",
+    "start": "Assert a clear matched shot geometry and eligible pawn weapon plus flagged turret and exemption control.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "Move the cloud off the line while the smoke system stays on. Compare the native and overlap readings for one effect.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "A calculation cannot prove the live vanilla shot report and turret search use the same predicate."
+   },
+   "touches": [
+    "air"
+   ],
+   "live_only": true,
+   "experience": "A player can cross behind thick smoke and see the existing shot and target read respond to the smoke in the line of sight."
+  },
+  {
+   "id": "fan",
+   "says": "A player can point a powered fan down a gas-filled corridor and see the gas drift out through an open outlet.",
+   "meant": {
+    "intent": "Native smoke blows down the passage and dissipates sooner where the fan faces the open end.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "Native smoke blows down the passage and dissipates sooner where the fan faces the open end.",
+    "Turning the fan turns the nearby gas drift while gas beyond its influence still follows the weather."
+   ],
+   "reject": [
+    "The fan clears a sealed corridor by deleting the gas where no air can leave.",
+    "A fan rotates visually but gas moves the same way on or off."
+   ],
+   "lazy": "The fan clears a sealed corridor by deleting the gas where no air can leave.",
+   "range": {
+    "varies": "Vanilla gas types, fan power and facing, open and closed exhaust",
+    "left_out": "Heavy gas in pits and gas pipe transport"
+   },
+   "sees": {
+    "instrument": "sc_fan",
+    "start": "Assert native BlindSmoke and ToxGas, a powered directional fan, a clean outlet and a sealed-ended sibling.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "With the outlet sealed, gas redistributes and decays normally without an artificial sink.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "The fan power, direction and native GasGrid movement must be measured in game."
+   },
+   "touches": [
+    "wind",
+    "air"
+   ],
+   "live_only": true,
+   "experience": "A player can point a powered fan down a gas-filled corridor and see the gas drift out through an open outlet."
+  },
+  {
+   "id": "blast",
+   "says": "A player can see a hot blast leave downwind smoke, soot where it reaches and new fire on exposed fuel.",
+   "meant": {
+    "intent": "An open doorway lets part of the blast and its smoke reach the room while a shut doorway shelters it.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "An open doorway lets part of the blast and its smoke reach the room while a shut doorway shelters it.",
+    "A user sees a declared liquid or gas flash leave real lingering air and optional soot as Explosive Knockback owns the push."
+   ],
+   "reject": [
+    "The blast paints smoke and soot through a sealed wall and lights the fuel on the safe side.",
+    "A replayed flash notification grows a second wake and queues a second push."
+   ],
+   "lazy": "The blast paints smoke and soot through a sealed wall and lights the fuel on the safe side.",
+   "range": {
+    "varies": "Native event and adapter, open and shut paths, gas and liquid flash, optional soot",
+    "left_out": "Knockback throws, flash animation and blast clear of existing smoke"
+   },
+   "sees": {
+    "instrument": "sc_blast",
+    "start": "Assert hot and harmless blast types, exposed and shielded fuel, open and closed doors and recorded event identities.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "A non-hot blast and a shut-door lane are controls. Repeat the same event ID and verify one receipt and no duplicate output.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "An offline path kernel cannot prove a real blast reaches the hook or that the aftermath is visible."
+   },
+   "touches": [
+    "fire",
+    "air",
+    "ash_state"
+   ],
+   "live_only": true,
+   "experience": "A player can see a hot blast leave downwind smoke, soot where it reaches and new fire on exposed fuel."
+  },
+  {
+   "id": "ash",
+   "says": "A player sees ash drift onto exposed paths, sees a mound where supplies are buried and can recover those supplies by clearing the ash.",
+   "meant": {
+    "intent": "A sweeping pawn uncovers the stored stack and a slowed route becomes easy to cross again.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "A sweeping pawn uncovers the stored stack and a slowed route becomes easy to cross again.",
+    "Rain reduces an exposed drift while ordinary ash leaves grass visible and a low seedling can be covered."
+   ],
+   "reject": [
+    "The storm draws fake mounds and creates replacement supplies when swept.",
+    "An ordinary ash dusting hides normal grass and roofed paths collect deep weather ash."
+   ],
+   "lazy": "The storm draws fake mounds and creates replacement supplies when swept.",
+   "range": {
+    "varies": "Wind fall, shallow and deep depth, covered plants, sand overlap, sweeping and rain",
+    "left_out": "Heavy roof load and black rain runoff"
+   },
+   "sees": {
+    "instrument": "sc_ash",
+    "start": "Assert exposed and roofed paths, grass and low seedlings, known loose payload IDs and a sand lane.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "A roofed lane and a dry unworked mound control accumulation and recovery, with a sand-only lane checking separation.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "Live drawers, path costs and game item identities determine whether someone can recover supplies."
+   },
+   "touches": [
+    "wind",
+    "ash_state"
+   ],
+   "live_only": true,
+   "experience": "A player sees ash drift onto exposed paths, sees a mound where supplies are buried and can recover those supplies by clearing the ash."
+  },
+  {
+   "id": "black",
+   "says": "A fleeing pawn or animal can retreat into cooled black ground when the route and air there are safe.",
+   "meant": {
+    "intent": "A fleeing worker crosses into visibly spent ground and leaves the advancing fire behind.",
+    "source": "delegated: Evidence-for-Ask CONDUCTOR:1796195129590678276",
+    "figurative": []
+   },
+   "accept": [
+    "A fleeing worker crosses into visibly spent ground and leaves the advancing fire behind.",
+    "An animal that can flee makes the same choice when the cooled lane is reachable."
+   ],
+   "reject": [
+    "A smoke-covered black strip attracts a pawn into choking air.",
+    "A cool-looking scar still contains a live fire but every fleeing pawn treats it as a guaranteed refuge."
+   ],
+   "lazy": "A smoke-covered black strip attracts a pawn into choking air.",
+   "range": {
+    "varies": "Reachable safe black and invaded black, pawn and animal",
+    "left_out": "Herd routing and truce"
+   },
+   "sees": {
+    "instrument": "sc_black",
+    "start": "Assert a real flee trigger and matched cooled burnt, unburnt and hazardous burnt routes, and a pawn or animal with ordinary movement.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "A cooler but disconnected burnt cell or a dangerous route forces an alternative.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "Only the game runs the actual escape job and pathing for pawn and animal."
+   },
+   "touches": [
+    "fire",
+    "ash_state",
+    "safety"
+   ],
+   "live_only": true,
+   "experience": "A fleeing pawn or animal can retreat into cooled black ground when the route and air there are safe."
+  },
+  {
+   "id": "red_sun",
+   "says": "A player sees the sky and light on water warm toward red as smoke thickens and clear as the pall disperses.",
+   "meant": {
+    "intent": "The same sunny yard shifts from normal to amber and red across a passing smoke bank.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "The same sunny yard shifts from normal to amber and red across a passing smoke bank.",
+    "A visible reflection warms under smoky light and returns to normal under clear air."
+   ],
+   "reject": [
+    "A weather timer applies the tint even when the pall has already cleared.",
+    "The effect colours the whole scene uniformly without the water or sun response changing."
+   ],
+   "lazy": "A weather timer applies the tint even when the pall has already cleared.",
+   "range": {
+    "varies": "Different optical densities, shade and water, clear recovery",
+    "left_out": "Solar output, crop growth and moving plume shadows"
+   },
+   "sees": {
+    "instrument": "sc_red_sun",
+    "start": "Assert same sun angle, water and clear air before a dense and then dispersing pall.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "A clear-air run at the same clock and geometry has the original palette and shadows.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "A density read cannot decide how the rendered sky and water change or clear."
+   },
+   "touches": [
+    "air",
+    "heat_look"
+   ],
+   "live_only": true,
+   "experience": "A player sees the sky and light on water warm toward red as smoke thickens and clear as the pall disperses."
+  },
+  {
+   "id": "shimmer",
+   "says": "A player sees heat shimmer over a sunny hot surface and over a hot fire, stove or smelter indoors.",
+   "meant": {
+    "intent": "A patterned background wavers only over the exposed hot plate while a matching shaded plate reads still.",
+    "source": "OWNER:1796194902478540565",
+    "figurative": []
+   },
+   "accept": [
+    "A patterned background wavers only over the exposed hot plate while a matching shaded plate reads still.",
+    "A working indoor stove or smelter and a declared foreign hot object show a narrow ripple that fades when cool."
+   ],
+   "reject": [
+    "A full-screen blur pulses for any nearby heat source and makes labels and silhouettes hard to read.",
+    "Shimmer is a loop above stoves even when cold and never appears above a hot sunny surface."
+   ],
+   "lazy": "A full-screen blur pulses for any nearby heat source and makes labels and silhouettes hard to read.",
+   "range": {
+    "varies": "Sun geometry, ambient and actual heat, active indoor sources, camera, smoke and settings",
+    "left_out": "New sunlight simulation and screen-wide distortion"
+   },
+   "sees": {
+    "instrument": "sc_shimmer",
+    "start": "Assert a fixed background with hot in sun, hot in shade, cool in sun, indoor fire, active and idle appliances and a declared foreign hot source.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "A matched cool/shaded patch and switched-off renderer stay sharp. Keep smoke and hot-source status unchanged for the switch control.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "Motion and readability over the game camera and renderer must be seen."
+   },
+   "touches": [
+    "heat_look"
+   ],
+   "live_only": true,
+   "experience": "A player sees heat shimmer over a sunny hot surface and over a hot fire, stove or smelter indoors."
+  },
+  {
+   "id": "settings",
+   "says": "A player can switch off individual Ignition effects and keep playing after switching them all off.",
+   "meant": {
+    "intent": "A player turns down shimmer or switches it off while the stove still runs.",
+    "source": "CLAUDE.md#every-mod-ships-superb-mod-settings",
+    "figurative": []
+   },
+   "accept": [
+    "A player turns down shimmer or switches it off while the stove still runs.",
+    "After disabling all features, vanilla fire and gas still work and buried supplies can be recovered."
+   ],
+   "reject": [
+    "An off switch hides the plume while its added harm is silently left behind.",
+    "Disabling the mod's switches leaves ignition or gas transport broken."
+   ],
+   "lazy": "An off switch hides the plume while its added harm is silently left behind.",
+   "range": {
+    "varies": "Per-feature defaults and controls, live settings, existing save and restore",
+    "left_out": "Uninstall without recovering mod-owned contents"
+   },
+   "sees": {
+    "instrument": "sc_settings",
+    "start": "Assert a copied prior save with vanilla fire and gas, then a save with active Ignition air, heat and buried goods.",
+    "on": "Keep main mechanic on at its shipped settings throughout the positive run.",
+    "control": "Compare native fire, gas and aiming with equivalent baseline readings, with one enabled unrelated feature as the independence control.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "Offline settings can check defaults. The in-game menu and save prove that its switches reach live behaviour."
+   },
+   "touches": [
+    "safety"
+   ],
+   "live_only": true,
+   "experience": "A player can switch off individual Ignition effects and keep playing after switching them all off."
+  },
+  {
+   "id": "whole_fire",
+   "says": "A player can read a turning fire, pull a crew into clean air and reclaim supplies after the ash settles.",
+   "meant": {
+    "intent": "With the whole mod on, a crew uses a break, then retreats as the fire turns and recovers the marked supplies.",
+    "source": "delegated: approved Ignition root CONDUCTOR:1796195129590678276",
+    "figurative": []
+   },
+   "accept": [
+    "With the whole mod on, a crew uses a break, then retreats as the fire turns and recovers the marked supplies.",
+    "After a mid-way reload the player can open shelter first, then light a controlled fire and sweep a reachably buried stack."
+   ],
+   "reject": [
+    "A showcase starts with the hard mechanism switched off so no turn, dangerous drift or burden needs to be handled.",
+    "The final scene shows the result once but a reload loses the flight, warning episode or buried supplies."
+   ],
+   "lazy": "A showcase starts with the hard mechanism switched off so no turn, dangerous drift or burden needs to be handled.",
+   "range": {
+    "varies": "All mechanics on, two orders of actions, and reload in the middle while hazards and a queued action are live",
+    "left_out": "Season-long play and raids"
+   },
+   "sees": {
+    "instrument": "sc_whole_fire",
+    "start": "Prepare a disposable small-list map with all major features on, actual fuel, scheduled wind and ash, an openable shelter and staged labelled stations.",
+    "on": "The whole mod runs with all switches on and all mechanics active. Reload halfway and restart in a different order.",
+    "control": "Same climate/geometry with a closed refuge, a wetter bank and a declared missing adapter: each leads to its specific observation without bypassing the main mechanics.",
+    "reset": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
+    "live_only_why": "A walk and reload across the complete player loop are needed to confirm coherence."
+   },
+   "touches": [
+    "wind",
+    "fire",
+    "air",
+    "ash_state",
+    "safety",
+    "heat_look"
+   ],
+   "live_only": true,
+   "root": [
+    "ignition_experience"
+   ],
+   "experience": "A player can read a turning fire, pull a crew into clean air and reclaim supplies after the ash settles."
+  }
+ ],
+ "checks": [
+  {
+   "id": "T_KERNEL_AND_CENSUS",
+   "what": "Run shipped rules against fake ticks/map: direction, case tables, state round trips, each contract and missing or malformed declarations, hot-surface heat reader, warning order, payload identity and blast deduplication."
+  }
+ ],
+ "meetings": [
+  {
+   "thing": "wind",
+   "members": [
+    "turning_wind",
+    "fire_edge",
+    "embers",
+    "fire_weather",
+    "plumes",
+    "fan",
+    "ash",
+    "whole_fire"
+   ],
+   "holds_together": "argued",
+   "why": "Readers use the same local vector and clock. A global bearing is only an input, with local fan and fire contributions."
+  },
+  {
+   "thing": "fire",
+   "members": [
+    "fire_edge",
+    "embers",
+    "fire_weather",
+    "fire_orders",
+    "hot_wall",
+    "blast",
+    "black",
+    "whole_fire"
+   ],
+   "holds_together": "argued",
+   "why": "Native ignition and neighbour declarations feed one ignition law. Ember landings enter as attempts. The moving edge and the protected wall cannot bypass local fuel rules."
+  },
+  {
+   "thing": "air",
+   "members": [
+    "fire_weather",
+    "fire_orders",
+    "hot_wall",
+    "plumes",
+    "shelter",
+    "breathing",
+    "cover",
+    "fan",
+    "blast",
+    "red_sun",
+    "whole_fire"
+   ],
+   "holds_together": "argued",
+   "why": "Air path topology governs room ingress, cover, gas and blast propagation. One sampled smoke state drives render, exposure and cover."
+  },
+  {
+   "thing": "ash_state",
+   "members": [
+    "blast",
+    "ash",
+    "black",
+    "whole_fire"
+   ],
+   "holds_together": "argued",
+   "why": "Physical ash depth and burn history are separate. A spent cool cell can be safe, and a plume or remaining heat can make it unsafe."
+  },
+  {
+   "thing": "safety",
+   "members": [
+    "breathing",
+    "black",
+    "settings",
+    "whole_fire"
+   ],
+   "holds_together": "argued",
+   "why": "A safe action and one warning episode are verified with all features working. The comparable baseline keeps native behaviour available."
+  },
+  {
+   "thing": "heat_look",
+   "members": [
+    "red_sun",
+    "shimmer",
+    "whole_fire"
+   ],
+   "holds_together": "argued",
+   "why": "Optical smoke tint and local heat refraction read separate state. Their combination preserves heat, flame, shelter and game UI cues."
+  }
+ ],
+ "rules": [],
+ "whole": "whole_fire"
+}

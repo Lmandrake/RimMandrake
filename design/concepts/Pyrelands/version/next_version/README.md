@@ -155,3 +155,22 @@ parameters and visual effects. That should not hold up this mod's advancement." 
 - **What:** stone and metal walls do not burn and are not breached by fire. Instead, a fierce fire against a wall heats the wall significantly: a pawn or thing on the other side is exposed to a very hot wall, and a wall hot enough can ignite what is against it (new work owned by Ignition; census row `D030`, answering `owner_lore_2026-12-01.md` / OR-07). What vanilla 1.6 already does (READ in the 1.6 source through RimSage on 2026-12-01, not measured in game): `SteadyEnvironmentEffects` auto-ignites cells over 240 C (`AutoIgnitionTemperatureRange` 240 to 1000, chance factor 0.7, times cell fire chance); `RoomTempTracker.WallEqualizationTempChangePerInterval` leaks heat through walls only room by room; `GenTemperature.EqualizeTemperaturesThroughBuilding` is used by doors and vents only — so vanilla has no hot wall and an outdoor fire against a wall heats the open air, not the room behind it. Pyrelands' nomadism relies on Ignition's hot walls, over-wall embers, and smoke rather than burning non-flammable walls.
 - **Who, when, why not now:** owner, about 9:48 PM PST 2026-12-01, answering fork `HIS-5` of `design/specs/2026-12-01-ignition-absorb-census/one_page.md`: *"5) If fierce fire is against a wall, the wall should begin to significantly heat up. So sitting on the other side exposes you to a very hot wall. If that wall becomes hot enough to ignite something... [I'm not sure how much of this vanilla already does, but I suspect it might!]"* Built in Ignition; no bar of Pyrelands 0.2.0 moves and no version opens now.
 - **Acceptance test:** none yet (designed and tested in Ignition). When built: a fierce fire burning against a stone or metal wall leaves the wall intact (unburned and unbreached), significantly raises the wall's heat, exposes pawns on the far side to high heat from the wall, and ignites flammable things sitting against the far face when the wall becomes hot enough.
+
+## Handoff to Ignition once its first version proves a sound home
+
+Version 0.1.0 of [Ignition](../../../Ignition/plan.md) specifies Wind, IgnitionLaw, SmokeSource, BreathingHarm
+and AshAndBurn. In the next scoped Pyrelands version, transfer the work in these rows only after the
+Ignition replacement can carry the existing stored state, looks, bars and checks. Keep Pyrelands' local
+fire clock, terrain, weather odds, species, scorch-fruit, watered deep-ash fertility and adaptations as data
+or consumers. Fire-hawks and furnace-beasts keep their established native actions and declare their ignition
+sources at the handoff.
+
+| Work to hand off | Carry forward and repeat |
+| --- | --- |
+| Grass front, wind and fire state | `burn_line_walks`, `inv_burn_line_fire_clock`, `fire_walks_with_wind`. Carry `sc_burn_line_walks`, `sc_fire_walks_with_wind` and `T_WIND_BURN_ROWS_OFFLINE`. Add the Burn's upwind, unusable-edge and calm contrasts. |
+| Ash state, fall and recent-burn readers | `ash_ground_and_blowing_ash`, `fresh_burn_compounds_with_black_rain`, `grass_still_seen_under_ash`. Carry `sc_fire_dusts_ash`, `sc_burn_compounds`, `sc_grass_seen_under_ash` and `T_GRASS_HIDE_DEPTH_OFFLINE`. Verify old ash and burn dates on a copied save, new ash reveal at the ruled depth, fresh-burn fertility and watered local ash. |
+| Smoke weather and current plume exposure | `pyre_smoke_weather_chokes`. Carry `T_SMOKE_WEATHER_ACCEPT` and `sc_smoke_weather_chokes`. Verify a closed clear room, an open ingress and actual mask protection in the shared air. |
+| Fire sense and foam response | `firefoam_sprayer_reaches_the_fruit`, `inv_firefoam_sprayer`. Carry `sc_firefoam_sprayer` and verify burn avoidance helps the crew reach the line with its own equipment. |
+
+Source and consumer census rows and the new test plan are in
+[Ignition contracts](../../../Ignition/contracts.md) and [the test table](../../../Ignition/version/test_table.md).

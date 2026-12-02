@@ -1,0 +1,7 @@
+{
+ "by": "program",
+ "outcome": "done",
+ "run": "codex-ignition-lock",
+ "stage": 5,
+ "summary": "locked by program: rm-coverage-judge-1796196895 returned covered and signed the tree"
+}

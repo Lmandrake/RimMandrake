@@ -1,0 +1,6 @@
+{
+  "run": "codex-ignition-edge",
+  "stage": 2,
+  "outcome": "done",
+  "summary": "Resolved the dependency floor, every locked pick and the local-weather limit. All remaining menu ideas have a next-version disposition."
+}

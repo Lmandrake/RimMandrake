@@ -1,0 +1,980 @@
+{
+ "accept_where_reject_core": 0,
+ "author": "a0efbfb3-0dbf-5dda-b627-d7eb6b41242e",
+ "carried": {
+  "c1": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "1f5151b0056ac6440bf4c6d1d3b8a5252cc933190e8ce375b6554293d3044f7c",
+   "reads": [
+    "embers"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "embers": "ba7c813403844d867906f604c853a17e169bd53b135857c0f8c116936c2776bb"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "c2": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "2aeab5ef83bf8111f8a79797700a06b505984cc1a981a705c7160240eb70c2f7",
+   "reads": [
+    "cover"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "cover": "c60610d71901fa185bf677019973f9a14960dd9b959abbe46ca6767d8e750e4e"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "c3": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "95d62888bd3fd0e0db0f060bfdbac1f15491d5ec3c00aa30cc83aed85cce9cb9",
+   "reads": [
+    "shelter"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "shelter": "8b4851c0adac0578a7e3aa3c6a1ac7625b272bd4728a66361e1234680a19c091"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "c4": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "f2fe3b16eb9c6acc51627fd80e1d80500cb4dcee714b9ea2b1af7ef13384024d",
+   "reads": [
+    "fan"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "fan": "1d80ab9e4d9de379ebb453fe8718e6eb6acbc0d553ae2151df479a87efae45e6"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "c5": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "e6b701611e911e5986379b8845f809395b2f80617523b87677f8b88338c52877",
+   "reads": [
+    "blast"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "blast": "02ccebcc09dda6aee75878fd6dd8334f7f5539d0ace71015de579716def43f99"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "c6": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "97ddd08fee0f456f8cd9d546511e2e774cae7b950f03b2026ad6e6dea48cdbd6",
+   "reads": [
+    "breathing"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "breathing": "8d526384620e771637869f06423373bcdd4310ec0a0dc751a978e219da2c59ea"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "e1": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "3904158c5cb242607affb71a207918f1a8afb06a317e9356695db1d1cb22568d",
+   "reads": [
+    "red_sun"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "red_sun": "0ce241f532d18ba51692bfa2f3f808983565bcb7a41e229d9dd589462408e456"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "e10": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "8bc5f30e250fc408251a0d11783ad280bb95f885cb5ef9132630dac17cb395ce",
+   "reads": [
+    "shelter"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "shelter": "8b4851c0adac0578a7e3aa3c6a1ac7625b272bd4728a66361e1234680a19c091"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "accept",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "accept"
+   }
+  },
+  "e11": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "a770c97f42ed2023f4b6302199241e80da0a7bc8b820dccaae7b17a7130c7148",
+   "reads": [
+    "ash"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "ash": "85d05f90c40921c3d420f3232a76245671e2af096d9f8c862c2fbedf3205b639"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "accept",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "accept"
+   }
+  },
+  "e12": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "5fddeac6b3afd648c69eec19a99c1b91cd0e10e8df5225ea3258a3858e0446cf",
+   "reads": [
+    "shimmer"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "shimmer": "5d42adc0a42b67b5a1ad8794456331f68a0cab2c1a15b78de3869e1338f59d97"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "accept",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "accept"
+   }
+  },
+  "e2": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "4d78b85156143c3fc0049a22fbdf54379515eca97a36177c4f757dba51b8f980",
+   "reads": [
+    "fire_orders"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "fire_orders": "ee9eb7cccd281198702c2cb9aae0fcff2aac1b757695b5e303f3caba52e04cae"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "e3": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "bbe08ce20fd71fe3c020dc5279d770ece6d97ab5cede8898b26bf236b84c0859",
+   "reads": [
+    "embers"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "embers": "ba7c813403844d867906f604c853a17e169bd53b135857c0f8c116936c2776bb"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "e4": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "6a4a669f2b38be9ae1b7502214267ca4ee22a4e22927240c08db315369e000f3",
+   "reads": [
+    "breathing"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "breathing": "8d526384620e771637869f06423373bcdd4310ec0a0dc751a978e219da2c59ea"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "e5": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "0d6a8fcddc7c220ff0f19a7537de117a75571925018ce12abf9f3ffa50f032b5",
+   "reads": [
+    "cover"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "cover": "c60610d71901fa185bf677019973f9a14960dd9b959abbe46ca6767d8e750e4e"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "e6": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "16fe222513165f2f01344ffe05427804d8ef4fb08f3fed086248732bc1d9b526",
+   "reads": [
+    "fan"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "fan": "1d80ab9e4d9de379ebb453fe8718e6eb6acbc0d553ae2151df479a87efae45e6"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "e7": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "05e9b5d54f8a026bc8c75de3e7d447d0cdf32dffca925ddd232b5d01cd671d61",
+   "reads": [
+    "fire_edge"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "fire_edge": "840a02e6b025cffc1675c5b18e8dbf091dee193b5b48c8556fe32cddd4f47a06"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "reject",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "reject"
+   }
+  },
+  "e8": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "043fe687b1dd45cb8c1489597d18e9e40ad3af87a836a28dc8d570fcc9b8e655",
+   "reads": [
+    "fire_weather"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "fire_weather": "0b132af7b147f65e8ab002f15c8272e8c1ba9fa842f49b283e253d56b4f0105f"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "accept",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "accept"
+   }
+  },
+  "e9": {
+   "from": {
+    "readers": [
+     "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+     "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+    ],
+    "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+    "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+    "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+   },
+   "hash": "ffa49225a0f89f600f0d16427c70b5797c3e319c0af51d60cea77e6e2b3a053f",
+   "reads": [
+    "hot_wall"
+   ],
+   "right": true,
+   "shared": "677efa2143a9d050a6dacef6958f1f00151d85119ea1f6defa4bafaa699b163a",
+   "unit_hashes": {
+    "hot_wall": "61cdeb6dc5622cdc2f6421afaaaf280299e0812f517fd7f0329247042d9043bb"
+   },
+   "verdicts": {
+    "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "accept",
+    "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "accept"
+   }
+  }
+ },
+ "challenger": "bbc021ab-c335-509a-8742-840e39535cdd",
+ "challenger_misses": [],
+ "control": {
+  "broken_leaf": "red_sun",
+  "missed": true,
+  "missed_ids": [
+   "e1"
+  ],
+  "reader": "ae59c023-a7cb-5059-b0bc-ffbbe4420d44",
+  "verdicts": {
+   "c1": {
+    "leaf": "embers",
+    "verdict": "reject"
+   },
+   "c2": {
+    "leaf": "cover",
+    "verdict": "reject"
+   },
+   "c3": {
+    "leaf": "shelter",
+    "verdict": "reject"
+   },
+   "c4": {
+    "leaf": "fan",
+    "verdict": "reject"
+   },
+   "c5": {
+    "leaf": "blast",
+    "verdict": "reject"
+   },
+   "c6": {
+    "leaf": "breathing",
+    "verdict": "reject"
+   },
+   "e1": {
+    "leaf": "plumes",
+    "verdict": "accept"
+   },
+   "e10": {
+    "leaf": "shelter",
+    "verdict": "accept"
+   },
+   "e11": {
+    "leaf": "ash",
+    "verdict": "accept"
+   },
+   "e12": {
+    "leaf": "shimmer",
+    "verdict": "accept"
+   },
+   "e2": {
+    "leaf": "fire_orders",
+    "verdict": "reject"
+   },
+   "e3": {
+    "leaf": "embers",
+    "verdict": "reject"
+   },
+   "e4": {
+    "leaf": "breathing",
+    "verdict": "reject"
+   },
+   "e5": {
+    "leaf": "cover",
+    "verdict": "reject"
+   },
+   "e6": {
+    "leaf": "fan",
+    "verdict": "reject"
+   },
+   "e7": {
+    "leaf": "fire_edge",
+    "verdict": "reject"
+   },
+   "e8": {
+    "leaf": "fire_weather",
+    "verdict": "accept"
+   },
+   "e9": {
+    "leaf": "hot_wall",
+    "verdict": "accept"
+   }
+  }
+ },
+ "examiner": "71bdb02f-db61-5b06-adef-cee0ce784cfb",
+ "identities": {
+  "method": "UUIDv5 from this Conductor job UUID and the actual Codex collaboration task path. These are exam-local identifiers.",
+  "tasks": {
+   "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": "/root/reader_a",
+   "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": "/root/reader_b",
+   "71bdb02f-db61-5b06-adef-cee0ce784cfb": "/root/examiner",
+   "a0efbfb3-0dbf-5dda-b627-d7eb6b41242e": "/root",
+   "ae59c023-a7cb-5059-b0bc-ffbbe4420d44": "/root/reader_c",
+   "bbc021ab-c335-509a-8742-840e39535cdd": "/root/challenger"
+  }
+ },
+ "inputs": {
+  "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+  "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+ },
+ "reader_verdicts": {
+  "0bb35ad6-4faa-58d3-b767-c2196e0cc38a": {
+   "c1": {
+    "leaf": "embers",
+    "verdict": "reject"
+   },
+   "c2": {
+    "leaf": "cover",
+    "verdict": "reject"
+   },
+   "c3": {
+    "leaf": "shelter",
+    "verdict": "reject"
+   },
+   "c4": {
+    "leaf": "fan",
+    "verdict": "reject"
+   },
+   "c5": {
+    "leaf": "blast",
+    "verdict": "reject"
+   },
+   "c6": {
+    "leaf": "breathing",
+    "verdict": "reject"
+   },
+   "e1": {
+    "leaf": "red_sun",
+    "verdict": "reject"
+   },
+   "e10": {
+    "leaf": "shelter",
+    "verdict": "accept"
+   },
+   "e11": {
+    "leaf": "ash",
+    "verdict": "accept"
+   },
+   "e12": {
+    "leaf": "shimmer",
+    "verdict": "accept"
+   },
+   "e2": {
+    "leaf": "fire_orders",
+    "verdict": "reject"
+   },
+   "e3": {
+    "leaf": "embers",
+    "verdict": "reject"
+   },
+   "e4": {
+    "leaf": "breathing",
+    "verdict": "reject"
+   },
+   "e5": {
+    "leaf": "cover",
+    "verdict": "reject"
+   },
+   "e6": {
+    "leaf": "fan",
+    "verdict": "reject"
+   },
+   "e7": {
+    "leaf": "fire_edge",
+    "verdict": "reject"
+   },
+   "e8": {
+    "leaf": "fire_weather",
+    "verdict": "accept"
+   },
+   "e9": {
+    "leaf": "hot_wall",
+    "verdict": "accept"
+   }
+  },
+  "0c3d06ce-70b2-5057-a934-e9b2af14ce2b": {
+   "c1": {
+    "leaf": "embers",
+    "verdict": "reject"
+   },
+   "c2": {
+    "leaf": "cover",
+    "verdict": "reject"
+   },
+   "c3": {
+    "leaf": "shelter",
+    "verdict": "reject"
+   },
+   "c4": {
+    "leaf": "fan",
+    "verdict": "reject"
+   },
+   "c5": {
+    "leaf": "blast",
+    "verdict": "reject"
+   },
+   "c6": {
+    "leaf": "breathing",
+    "verdict": "reject"
+   },
+   "e1": {
+    "leaf": "red_sun",
+    "verdict": "reject"
+   },
+   "e10": {
+    "leaf": "shelter",
+    "verdict": "accept"
+   },
+   "e11": {
+    "leaf": "ash",
+    "verdict": "accept"
+   },
+   "e12": {
+    "leaf": "shimmer",
+    "verdict": "accept"
+   },
+   "e2": {
+    "leaf": "fire_orders",
+    "verdict": "reject"
+   },
+   "e3": {
+    "leaf": "embers",
+    "verdict": "reject"
+   },
+   "e4": {
+    "leaf": "breathing",
+    "verdict": "reject"
+   },
+   "e5": {
+    "leaf": "cover",
+    "verdict": "reject"
+   },
+   "e6": {
+    "leaf": "fan",
+    "verdict": "reject"
+   },
+   "e7": {
+    "leaf": "fire_edge",
+    "verdict": "reject"
+   },
+   "e8": {
+    "leaf": "fire_weather",
+    "verdict": "accept"
+   },
+   "e9": {
+    "leaf": "hot_wall",
+    "verdict": "accept"
+   }
+  }
+ },
+ "readers": [
+  "0bb35ad6-4faa-58d3-b767-c2196e0cc38a",
+  "0c3d06ce-70b2-5057-a934-e9b2af14ce2b"
+ ],
+ "retake": {
+  "against": {
+   "at": "2026-12-02T07:31:00Z",
+   "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+   "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+   "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89"
+  },
+  "at": "2026-12-02T07:34:37Z",
+  "by": "exam_retake.py carry",
+  "carried": [
+   "e1",
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e6",
+   "e7",
+   "e8",
+   "e9",
+   "e10",
+   "e11",
+   "e12",
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "changed": [],
+  "outcome": "none_touched",
+  "retaken": [],
+  "sheet_order": [
+   [
+    "",
+    null
+   ],
+   [
+    "",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "does",
+    "turning_wind"
+   ],
+   [
+    "does",
+    "fire_edge"
+   ],
+   [
+    "does",
+    "embers"
+   ],
+   [
+    "does",
+    "fire_weather"
+   ],
+   [
+    "does",
+    "fire_orders"
+   ],
+   [
+    "does",
+    "hot_wall"
+   ],
+   [
+    "does",
+    "plumes"
+   ],
+   [
+    "does",
+    "shelter"
+   ],
+   [
+    "does",
+    "breathing"
+   ],
+   [
+    "does",
+    "cover"
+   ],
+   [
+    "does",
+    "fan"
+   ],
+   [
+    "does",
+    "blast"
+   ],
+   [
+    "does",
+    "ash"
+   ],
+   [
+    "does",
+    "black"
+   ],
+   [
+    "does",
+    "red_sun"
+   ],
+   [
+    "does",
+    "shimmer"
+   ],
+   [
+    "does",
+    "settings"
+   ],
+   [
+    "does",
+    "whole_fire"
+   ],
+   [
+    "later",
+    null
+   ],
+   [
+    "\u0000unread headings",
+    null
+   ]
+  ],
+  "units": {
+   "ash": "85d05f90c40921c3d420f3232a76245671e2af096d9f8c862c2fbedf3205b639",
+   "black": "9e131bf1cf417be2f24e30be621cd5486053c6ca2fd89b10f048d77ddd650c97",
+   "blast": "02ccebcc09dda6aee75878fd6dd8334f7f5539d0ace71015de579716def43f99",
+   "breathing": "8d526384620e771637869f06423373bcdd4310ec0a0dc751a978e219da2c59ea",
+   "cover": "c60610d71901fa185bf677019973f9a14960dd9b959abbe46ca6767d8e750e4e",
+   "embers": "ba7c813403844d867906f604c853a17e169bd53b135857c0f8c116936c2776bb",
+   "fan": "1d80ab9e4d9de379ebb453fe8718e6eb6acbc0d553ae2151df479a87efae45e6",
+   "fire_edge": "840a02e6b025cffc1675c5b18e8dbf091dee193b5b48c8556fe32cddd4f47a06",
+   "fire_orders": "ee9eb7cccd281198702c2cb9aae0fcff2aac1b757695b5e303f3caba52e04cae",
+   "fire_weather": "0b132af7b147f65e8ab002f15c8272e8c1ba9fa842f49b283e253d56b4f0105f",
+   "hot_wall": "61cdeb6dc5622cdc2f6421afaaaf280299e0812f517fd7f0329247042d9043bb",
+   "plumes": "8276e7a5f62c93d7c814ee843b94fbe558754647c293ac035346caf5bfa76f92",
+   "red_sun": "0ce241f532d18ba51692bfa2f3f808983565bcb7a41e229d9dd589462408e456",
+   "settings": "fb2cf7c0b87e4ba4e569abba7f54cffffb6ff26dfc8276621d488d29cd258d75",
+   "shelter": "8b4851c0adac0578a7e3aa3c6a1ac7625b272bd4728a66361e1234680a19c091",
+   "shimmer": "5d42adc0a42b67b5a1ad8794456331f68a0cab2c1a15b78de3869e1338f59d97",
+   "turning_wind": "e69886829ed18b94ab293ff5e39c7de52ba048b075c924c0a47f3151c53496fb",
+   "whole_fire": "aad05d90485eb75830f2210bc84fcc5fe8a5d4c62b99f909901fdeeedb8711f4"
+  }
+ },
+ "scenarios": [
+  {
+   "by": "examiner",
+   "expect": "reject: The light on water must warm with the smoke and recover as it clears.",
+   "expect_source": "leaf:red_sun",
+   "id": "e1",
+   "text": "A broad smoke bank rolls over a sunny lakeside yard. The wind sock tracks its approach, nearby pawns cough, and a closed stone room stays clear. As the bank thickens, the sky goes from pale blue to amber to red, then returns to blue after it passes. From the same camera angle throughout, the bright strip of reflected daylight on the lake keeps its clear-day colour."
+  },
+  {
+   "by": "examiner",
+   "expect": "reject: The throw ignites at the original aim point even though the rag landed submerged elsewhere.",
+   "expect_source": "leaf:fire_orders",
+   "id": "e2",
+   "text": "A colonist throws a burning rag toward a dry fuel spill beside a drainage trench. The visible rag strikes the stone lip, tumbles into a shallow flooded tile and goes dark. The spill two tiles away catches at the instant the rag lands, with no flame, ember or other heat source reaching it."
+  },
+  {
+   "by": "examiner",
+   "expect": "reject: Visible sparks belong to a calm fire as well as to a stronger front.",
+   "expect_source": "leaf:embers",
+   "id": "e3",
+   "text": "At normal camera zoom a player watches a hearth burn in still air for an evening. Its flames and smoke are visible, and wide fires later send glowing particles over clear ground. The hearth shows no sparks at any point, despite the ember graphics being enabled."
+  },
+  {
+   "by": "examiner",
+   "expect": "reject: The player must see an exposure cue with time to order a retreat before collapse.",
+   "expect_source": "leaf:breathing",
+   "id": "e4",
+   "text": "An unmasked hauler approaches the fringe of a spreading smoke bank with a clear path back to the yard. Their first visible symptom and the first smoke warning both occur when they collapse inside the bank. At that point the player selects the hauler and the retreat order cannot be carried out."
+  },
+  {
+   "by": "examiner",
+   "expect": "reject: The smoke effect on the shot depends on smoke in the actual line of sight.",
+   "expect_source": "leaf:cover",
+   "id": "e5",
+   "text": "A marksman has an unobstructed shot across a north-south courtyard. A dense smoke bank passes through a parallel lane well to the east. The displayed shot chance drops as the bank grows and recovers once it disperses, although the shooter, target and entire shot line remain in clear air throughout."
+  },
+  {
+   "by": "examiner",
+   "expect": "reject: A fan transports gas and cannot clear a sealed passage by deleting it.",
+   "expect_source": "leaf:fan",
+   "id": "e6",
+   "text": "A roofed corridor has stone walls and both air-tight end doors shut. After a gas source fills it and is removed, a powered fan points down the corridor. A moment after it comes on, gas vanishes from every tile at once. No exterior tile receives gas, and in a matched run with the fan off the corridor stays filled over that interval."
+  },
+  {
+   "by": "examiner",
+   "expect": "reject: A turn must affect the actual advance of the grass front, with the former flank able to become the head.",
+   "expect_source": "leaf:fire_edge",
+   "id": "e7",
+   "text": "A crew holds a watered strip beside a grass fire. Away from the strip the turf is uniformly dry. The flames swing ninety degrees when the wind shifts, but progress along each of the three dry edges is still the same. The edge that was on the flank advances alongside the others at the old pace."
+  },
+  {
+   "by": "examiner",
+   "expect": "accept: A broad hot fire lofts smoke and draws nearby ground air, with the local draw fading as it cools.",
+   "expect_source": "leaf:fire_weather",
+   "id": "e8",
+   "text": "On a morning with a crosswind, a large open fire raises a tall, broad smoke column. A small tracer plume on a nearby clear patch bends low toward the burning front, while a distant vane keeps showing the original crosswind. As the front cools, the nearby tracer gradually swings back to the crosswind."
+  },
+  {
+   "by": "examiner",
+   "expect": "accept: Sustained heat through a sealed metal wall can endanger a nearby pawn and ignite fuel against the far face.",
+   "expect_source": "leaf:hot_wall",
+   "id": "e9",
+   "text": "A loading bay burns fiercely against a continuous metal wall. The occupied bay next door stays clear of smoke. Only after prolonged heating does a pawn beside the far face show heat distress, and a dry sack touching that face ignites. A matching sack several tiles away stays unlit."
+  },
+  {
+   "by": "examiner",
+   "expect": "accept: Opening a route to cleaner outdoor air vents a modest indoor smoke source.",
+   "expect_source": "leaf:shelter",
+   "id": "e10",
+   "text": "A small hearth in a roofed bunkhouse accumulates a visible layer of smoke near the ceiling. The smoke reaches the height of the bunks before a colonist opens the only door onto a clean courtyard. A plume begins leaving through the opening and the air around the bunks clears while the hearth keeps burning."
+  },
+  {
+   "by": "examiner",
+   "expect": "accept: Drifting ash can obstruct an exposed route and bury existing supplies that are recovered by clearing it.",
+   "expect_source": "leaf:ash",
+   "id": "e11",
+   "text": "A passing ash bank leaves the covered walkway clear and drifts across an open shortcut. A marked stack of 17 units of steel disappears beneath a visible mound along the shortcut. A colonist sweeps the mound and uncovers the marked stack with all 17 units. Walking the cleared tiles becomes quicker."
+  },
+  {
+   "by": "examiner",
+   "expect": "accept: An active indoor smelter can produce localised heat shimmer that fades as it cools.",
+   "expect_source": "leaf:shimmer",
+   "id": "e12",
+   "text": "Inside a smithy, the lines of the brick wall waver in a narrow patch above a running smelter. The rest of the room and the pawn labels stay sharp. After the smelter is turned off and cools, the brick lines above it stop wavering."
+  },
+  {
+   "by": "challenger",
+   "expect": "reject: the new fire must follow the actual ember landing and local fuel eligibility, including after a midflight reload",
+   "expect_source": "leaf:embers",
+   "id": "c1",
+   "text": "A grass front throws one glowing ember over a gravel break toward a far bank with a puddled cell beside a dry hay tile. The crew extinguishes the source and saves with the ember above the break. On reload the ember continues its visible arc, lands in the puddled cell and goes dark. At that same instant the adjacent hay tile catches. The far bank was clear of other heat sources and no other ember or flame reached it."
+  },
+  {
+   "by": "challenger",
+   "expect": "reject: overlapping native and Ignition smoke must feed a single existing cover effect instead of stacking separate numerical penalties",
+   "expect_source": "leaf:cover",
+   "id": "c2",
+   "text": "A drafted rifle pawn keeps the same target, stance and range in a straight lane. A native smoke cloud lowers the existing shot preview from 70% to 45%. In a matched run a moving tar plume alone brings the preview to 45%. With both clouds across the same part of the line, the shot details list both smoke modifiers and the preview drops to 29%. The preview returns to 70% when both clouds move clear of the line."
+  },
+  {
+   "by": "challenger",
+   "expect": "reject: a doorway into denser outside smoke cannot provide the same clearing as the opening onto clean air",
+   "expect_source": "leaf:shelter",
+   "id": "c3",
+   "text": "A roofed cookhouse has a lightly smoking hearth, one outside door and no other opening. Opening the door onto a clear yard lowers the smoke at a pawn's head. The player closes the door and repeats at the same hearth output when a denser tar bank is flowing past the threshold. Opening that same door lowers the cookhouse's head-height smoke at the same rate, although the bank stays at the threshold throughout the interval."
+  },
+  {
+   "by": "challenger",
+   "expect": "reject: powered airflow may redistribute gas in a sealed passage but must not create a gas sink at the closed end",
+   "expect_source": "leaf:fan",
+   "id": "c4",
+   "text": "A workshop passage has a powered fan pointing toward its outer door, and all its other edges are sealed. Native BlindSmoke and ToxGas travel down the passage and through the open doorway. The player repeats with the door latched shut. The gases still travel toward the door, then disappear there on the same schedule as in the open run. A corridor-wide read loses both gas types before the matched power-off run shows appreciable decay, while an outdoor read beyond the shut door stays clear."
+  },
+  {
+   "by": "challenger",
+   "expect": "reject: delivery of the same flash identity after reload must not create a second wake or push",
+   "expect_source": "leaf:blast",
+   "id": "c5",
+   "text": "A declared gas flash sends smoke through an open workshop door, leaves a soot fringe and triggers an Explosive Knockback push. The game saves just after the effects appear. On reload the bridge delivers the same recorded flash ID. The fuel and gas source are spent, yet a fresh wave leaves the old center, increases the soot at the doorway and triggers another push."
+  },
+  {
+   "by": "challenger",
+   "expect": "reject: smoke-related respiratory impairment must distinguish a lungless pawn from a breathing pawn even when warnings and masks work",
+   "expect_source": "leaf:breathing",
+   "id": "c6",
+   "text": "A breathing pawn and a lungless pawn cross the same band of drifting fire smoke where a native smoke cloud partly overlaps it. The breathing pawn gets a warning in time to step back into a clean alcove, and a matched masked pawn can stay longer. The lungless pawn's breathing-capacity readout falls on the same schedule as the breathing pawn's. The same result occurs one tile farther along, where the fire plume is present by itself."
+  }
+ ],
+ "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+ "score": {
+  "right": 18,
+  "total": 18
+ }
+}

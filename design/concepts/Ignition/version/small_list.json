@@ -1,0 +1,27 @@
+{
+  "mod": "Ignition",
+  "tier": "mods__mandrake_rm_ignition__mandrake_rm_movingdunes__ray1203_simplecamerasetting__void_charactereditor",
+  "why": "Design membership for the keeper and walk. This tier carries the bridge and its Gimme Some Slack dependency. Contract tests add the adopting caller and its actual dependencies only.",
+  "also": {
+    "mandrake.rm.movingdunes": "shared buried-cache and recovery service"
+  },
+  "packages": [
+    "ludeon.rimworld",
+    "ludeon.rimworld.royalty",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.anomaly",
+    "ludeon.rimworld.odyssey",
+    "brrainz.harmony",
+    "mandrake.rm.ignition",
+    "ray1203.simplecamerasetting",
+    "void.charactereditor",
+    "mandrake.rm.movingdunes",
+    "brrainz.rimbridgeserver",
+    "mandrake.rm.gimmesomeslack"
+  ],
+  "mixed_lists": {
+    "Moving Dunes": "Ignition uses the shared cache. The builder extends the cache service with per-material depth input before staging ash recovery.",
+    "contracts": "Use fixture declarations first. Add each adopting source or consumer only for its mixed-list census case."
+  }
+}

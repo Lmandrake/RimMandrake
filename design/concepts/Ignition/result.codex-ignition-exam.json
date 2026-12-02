@@ -1,0 +1,6 @@
+{
+ "outcome": "done",
+ "run": "codex-ignition-exam",
+ "stage": 4,
+ "summary": "Both cold readers matched 18 of 18 frozen outcomes. The removed-leaf control missed e1."
+}

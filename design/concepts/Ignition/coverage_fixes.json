@@ -1,0 +1,13 @@
+{
+  "against": "rm-coverage-judge-1796196671",
+  "claims": [
+    {
+      "gap": "g1",
+      "evidence": "scenes.json sc_fire_orders adds dry nonfuel direct order and eligible dry direct twin, with visible refusal and no ignition."
+    },
+    {
+      "gap": "g2",
+      "evidence": "scenes.json sc_ash checks ordinary item draw and label as well as the mound and availability under the material that still covers the cache."
+    }
+  ]
+}

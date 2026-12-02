@@ -1,0 +1,7 @@
+{
+ "decision": "Fix the two remaining acceptance-scene controls named by independent coverage rm-coverage-judge-1796196671. One independent recheck granted.",
+ "outcome": "return",
+ "run": "codex-ignition-lock-two",
+ "stage": 5,
+ "to": 3
+}

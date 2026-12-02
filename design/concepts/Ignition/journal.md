@@ -1,0 +1,40 @@
+# Ignition journal
+
+## The mod as it stands
+
+- **Stage now:** Stage 1 Designer. The design lock is the exit.
+- **Version:** 0.1.0, first version under Evidence-for-Ask.
+- **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
+- **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
+  flagship, ash implementation, local fire weather and the black-ground retreat decision.
+- **Waiting on:** [Pipeline readiness](version/readiness.md). Build and game readings are owed on later cards.
+
+## History
+
+### 2026-12-01 11:36 PM PST Designer pass
+
+The scope came from OWNER:1796194902478540565. The Conductor's Evidence-for-Ask record is
+CONDUCTOR:1796195129590678276. The ember model and proof suite were read at the upstream continuous-physics
+revision. The local RimWorld 1.6 decompile gave the vanilla BlindSmoke shot and target rules.
+
+The first Read gate required a structured result. Rimflow also required note text in addition to the authority
+and reason. The validated north-star root stays at the draft walk path for this lock. The builder wires the live walk separately. The two cold readers passed the full exam. The removed red-sun leaf caused the control miss.
+
+The first coverage reader repaired specific missing controls and pass readings in the proof scenes. The ordered
+table also needed the live escape interaction, a real tier token and the per-bar runnable flag. The coverage
+record refused the first reader's extra citations outside its input set. The repaired scenes reopened Write.
+The exam-retake tool carried the Reader answers because the examined tree and sheet did not change. The fresh
+coverage look takes an independent Codex result through the coverage gate's existing runner interface. The
+ordinary launcher transports that look through Opus. The gate itself owns the signature. The repaired coverage set tests the distinct wind, gas, heat and escape cases
+against their own matched controls. The locked bars keep their original words.
+The coverage stop after the second refusal was released for one look. That independent look verified the
+dry nonfuel direct-order foil and the tile-ground item draw while sand still covers a cache. The calibrated
+gate signed the unchanged tree and sheet, and the launcher accepted Lock.
+
+### Conductor interventions
+
+- The black-ground retreat preference is in under Evidence-for-Ask. A cooled scar is eligible only while
+  the actual route and air are safe. The owner can strike this choice.
+- The ember warning and player fire-history marks stay outside the lock. The lethal exposure warning remains.
+- The first fire weather is the visible convective column and bounded inflow. The following version list
+  holds the wider weather work and the original menu rows.

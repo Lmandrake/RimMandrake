@@ -1,0 +1,277 @@
+{
+  "scope": [
+    {
+      "id": "first_scope",
+      "speaker": "owner",
+      "source": "OWNER:1796194902478540565",
+      "text": "The dependency floor and the December picks form this first version."
+    }
+  ],
+  "inventory": [
+    {
+      "id": "turning_wind",
+      "name": "Turning wind",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "fire_edge",
+      "name": "Fire edge",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "embers",
+      "name": "Continuous embers",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "fire_weather",
+      "name": "Fire weather",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "fire_orders",
+      "name": "Fire orders",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "hot_wall",
+      "name": "Hot wall",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "plumes",
+      "name": "Fire and weather smoke",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "shelter",
+      "name": "Clean shelter",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "breathing",
+      "name": "Breathing and eyes",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "cover",
+      "name": "Smoke cover",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "fan",
+      "name": "Drifting gas and fan",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "blast",
+      "name": "Blast wakes",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "ash",
+      "name": "Ash and recovery",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "black",
+      "name": "The black is safe",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "red_sun",
+      "name": "Red sun",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "shimmer",
+      "name": "Heat shimmer",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "settings",
+      "name": "Mod Settings",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    },
+    {
+      "id": "whole_fire",
+      "name": "Fight, shelter and recover",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "scope": "approved",
+      "impl": "absent",
+      "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
+      "proof": "missing"
+    }
+  ],
+  "asks": [
+    {
+      "id": "root_call",
+      "status": "answered",
+      "decision": "Approve the first root sentence",
+      "evidence_against": "",
+      "source": "CONDUCTOR:1796195129590678276"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "flagship",
+      "flagship": "turning_grass_fire",
+      "speaker": "conductor",
+      "delegated": "evidence-for-ask",
+      "source": "CONDUCTOR:1796195129590678276",
+      "text": "Lead with the moving grass fire, visible embers and clean-air retreat."
+    },
+    {
+      "id": "spent_fuel",
+      "speaker": "conductor",
+      "delegated": "evidence-for-ask",
+      "source": "CONDUCTOR:1796195129590678276",
+      "text": "The black is safe stays as a fallback preference for cooled spent ground when the route and destination are safe."
+    },
+    {
+      "id": "local_weather",
+      "speaker": "conductor",
+      "source": "CONDUCTOR:1796195129590678276",
+      "text": "The fire creates a visible convective column and local inflow. Vortices and storms go later."
+    },
+    {
+      "id": "ash_depth",
+      "speaker": "conductor",
+      "source": "CONDUCTOR:1796195129590678276",
+      "text": "Ash has a sparse depth store and shares the Moving Dunes burial service."
+    },
+    {
+      "id": "standalone",
+      "speaker": "owner",
+      "source": "OWNER:1796010791284386092",
+      "text": "Whole fire, own mod. Let air act in any direction."
+    },
+    {
+      "id": "bounds",
+      "speaker": "owner",
+      "source": "OWNER:1796011058193917157",
+      "text": "Every vanilla fire, warning before lethal exposure, chimneys, FlowWorks handoff, no oxygen or back-draught."
+    },
+    {
+      "id": "engine",
+      "speaker": "owner",
+      "source": "OWNER:1796189685122915743",
+      "text": "Moving edge with Plumes and Rooms. Keep the simulator."
+    },
+    {
+      "id": "flights",
+      "speaker": "owner",
+      "source": "OWNER:1796192266755116798",
+      "text": "One continuous ember physics, visible from calm to gale."
+    },
+    {
+      "id": "no_ember_letter",
+      "speaker": "owner",
+      "source": "OWNER:1796192304273674742",
+      "text": "Show the ember risk through the fire itself."
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "old_spot_gate",
+      "source": "OWNER:1796192266755116798",
+      "core": true,
+      "resolved": true,
+      "text": "Continuous flight supersedes the earlier visible extreme gating and letter proposal."
+    },
+    {
+      "id": "old_scope_overlap",
+      "source": "design/specs/2026-12-01-ignition-first-version/scope_menu.md",
+      "core": true,
+      "resolved": true,
+      "text": "Ash storm is a first-version dependency. Existing Pyrelands and Explosive Knockback implementations and verdicts stay in their current versions."
+    },
+    {
+      "id": "who_lit_it",
+      "source": "OWNER:1796194902478540565",
+      "core": true,
+      "resolved": true,
+      "text": "Cause and actor stay in the shared record. Skip the player mark and report. Fire history overlay is out."
+    }
+  ],
+  "failure_modes": [
+    "The fire turns on paper but the flames, moving edge, flying embers and wind readers tell different stories.",
+    "The visible cloud is harmless while clean-looking shelter poisons a pawn, or the pawn collapses before a usable warning.",
+    "On reload or a neighbour handoff, fires, buried items or pressure events duplicate or disappear."
+  ],
+  "root": {
+    "text": "Read the wind and the air to fight a fire, find shelter and reclaim what the ash covers.",
+    "speaker": "conductor",
+    "delegated": "evidence-for-ask",
+    "source": "CONDUCTOR:1796195129590678276",
+    "answers": "root_call"
+  }
+}

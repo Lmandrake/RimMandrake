@@ -68,3 +68,17 @@ Divergent work: anything that shifts or extends the 0.1.0 vision (`../vision.md`
 - **What:** Explosive Knockback keeps what it has (its blast show — flash, fireball, sparks, debris, ripple, craters, shake — its throws, and its planned expanding air wave `RM_KnockbackWhoosh`, census rows `D015`, `D016`). Everything about smoke (`DrawSmoke`, census row `C001`) and about effects that linger in the air goes to Ignition, as does lighting what can burn after a hot explosion washes past (which does not happen today). Explosive Knockback notifies Ignition that a blast or wave happened; Ignition decides smoke, lingering air effects, and hot-blast ignition.
 - **Why not 0.2.0:** 0.2.0 already passed (`blast_show_smoke` stays untouched in 0.2.0 today), and no version opens now. The handoff runs at Explosive Knockback's next version once Ignition is a sound home.
 - **Acceptance test:** none yet (written with the Ignition integration pass). When built: Explosive Knockback fires its blast notification on explosions and whoosh waves while keeping its throws, blast show, and whoosh push; with Ignition loaded, Ignition owns blast smoke, lingering air movement, and ignition of burnable targets washed by a hot blast; without Ignition loaded, Explosive Knockback runs its blast show and throws cleanly with no smoke/air simulation of its own.
+
+## Handoff checks for the Ignition air and soot work
+
+When the first [Ignition design](../../../Ignition/plan.md) has a proven build, scope the next version's
+AirWave, SmokeSource and AshAndBurn handoffs. The current passed version keeps its implementation and proof.
+
+- Carry `blast_show_smoke`, `blast_show_soot_on_things` and `blast_show_soot_on_pawns` with the applicable
+  cases of `T_BLAST_SHOW_OFFLINE` and `sc_blast_show`. Check the same blast with Ignition present and absent.
+  With it present, require visible lingering smoke and optional deposits on buildings, floors and pawns from
+  one notice. The absent arm keeps the push and immediate show, with the delegated smoke and soot absent.
+- Keep `sc_blast_show` on the native instant flash, sound and throws where it already reads them. Use matched
+  open/closed door lanes and one declared gas or liquid group with duplicate delivery to prove one push
+  handoff, no cross-wall effect and ignition only on eligible exposed fuel. See the
+  [Ignition blast scene](../../../Ignition/scenes.json) and [contracts](../../../Ignition/contracts.md).

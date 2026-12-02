@@ -1,0 +1,122 @@
+{
+  "mod": "Ignition",
+  "why": "Proposed stations for the builder keeper. Rectangles are staging assignments to pin from the first actual site.",
+  "save": "IGNITION_0.1.0_WALK",
+  "rebuild": {
+    "steps": [
+      {
+        "run": "src/RimMandrake/Ignition/validation.py",
+        "args": [
+          "--scene",
+          "sc_whole_fire",
+          "--save",
+          "IGNITION_0.1.0_WALK"
+        ]
+      }
+    ]
+  },
+  "stations": [
+    {
+      "name": "Turning fire and wind",
+      "rect": [
+        18,
+        18,
+        36,
+        30
+      ],
+      "bars": [
+        "turning_wind",
+        "fire_edge",
+        "embers",
+        "fire_weather",
+        "black"
+      ],
+      "look": "From a campfire and wind readers to the upwind Burn lane, break crossing, large column and black retreat."
+    },
+    {
+      "name": "Hearths and breathing",
+      "rect": [
+        60,
+        18,
+        36,
+        30
+      ],
+      "bars": [
+        "plumes",
+        "shelter",
+        "breathing",
+        "cover"
+      ],
+      "look": "Follow the grass and tar banks to a shut room, a door-vented hearth and a chimney. Compare masks, eyes, letter timing and the shot line."
+    },
+    {
+      "name": "Gas corridor and blast",
+      "rect": [
+        102,
+        18,
+        36,
+        30
+      ],
+      "bars": [
+        "fan",
+        "blast"
+      ],
+      "look": "Turn or depower the fan, compare open and sealed ends, then see the openings and hot-fuel aftermath of a typed blast."
+    },
+    {
+      "name": "Ignition orders and hot wall",
+      "rect": [
+        18,
+        58,
+        36,
+        30
+      ],
+      "bars": [
+        "fire_orders",
+        "hot_wall"
+      ],
+      "look": "Light dry ground, throw to a declared spill and compare the heated wall faces and closed air paths."
+    },
+    {
+      "name": "Ash court",
+      "rect": [
+        60,
+        58,
+        36,
+        30
+      ],
+      "bars": [
+        "ash"
+      ],
+      "look": "Read different depths, compare grass and seedlings, walk a deep drift and sweep the mound back to the original supplies."
+    },
+    {
+      "name": "Sun and shimmer court",
+      "rect": [
+        102,
+        58,
+        36,
+        30
+      ],
+      "bars": [
+        "red_sun",
+        "shimmer"
+      ],
+      "look": "Look from smoke-tinted water to hot/shaded outdoor tiles and working and idle indoor sources at play zoom."
+    },
+    {
+      "name": "Settings and reload",
+      "rect": [
+        18,
+        98,
+        36,
+        30
+      ],
+      "bars": [
+        "settings",
+        "whole_fire"
+      ],
+      "look": "Save with a live hazard, then reload and complete the route and recovery in a different order. Compare independent and all-off settings."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "run": "codex-ignition-write-final",
+  "stage": 3,
+  "outcome": "done",
+  "summary": "Closed the numbered live coverage gaps with direct observations and controls. No frozen bar changed."
+}

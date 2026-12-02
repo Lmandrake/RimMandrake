@@ -1,0 +1,34 @@
+{
+ "outcome": "none_touched",
+ "why": "looked: nothing any of the 18 scenarios read changed (tree and sheet as examined for every scenario's units): zero re-run, 18 answers stand; run `exam_retake.py carry <dir> --fresh <file>` on a file holding {} to restamp the exam's inputs (a sheet edit no scenario reads still moves the hash the gate checks)",
+ "retake": [],
+ "carry": [
+  "e1",
+  "e2",
+  "e3",
+  "e4",
+  "e5",
+  "e6",
+  "e7",
+  "e8",
+  "e9",
+  "e10",
+  "e11",
+  "e12",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6"
+ ],
+ "changed": [],
+ "against": {
+  "tree": "335d76c4b45caf4c65f8f8e55880456fdddf91918aef0c959382c0afcbc69b89",
+  "sheet": "e2c646a3d3dab35d82271755b4597e8f62055e90aea0307fb941d2b317802364",
+  "scenarios_hash": "2c568674a789863fd8444b5caef3fe83b92222ecba7427fe54c9bcb13d4c2ab1",
+  "at": "2026-12-02T07:31:00Z"
+ },
+ "by": "exam_retake.py plan",
+ "at": "2026-12-02T07:34:36Z"
+}
