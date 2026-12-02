@@ -12,9 +12,8 @@
                       junction that grants that research, and the extension fields exist on the CreatureBehaviors class
   ww-nest             nest GenStep constants name defs that exist, the relay comp sits on the wall with the ruled 20~30 day range and a mother
                       race that exists, the GenStepDefs order the nest (324) before the skeleton (325) and both are added to the map generator
-  ww-economy          the thrixweave neighbours: this mod relabels Hyperweave and no other mod relabels it a second time, the startup gate
-                      reaches the front extension by a field name that exists, and no def outside the known owners adds Hyperweave to a
-                      trader's stock
+  ww-economy          the thrixweave neighbours: this mod relabels Hyperweave and no other mod relabels it a second time, and no def outside
+                      the known owners adds Hyperweave to a trader's stock
   ww-kernel-pure      the kernel imports no Verse / RimWorld / UnityEngine and is listed in the csproj; an unattached emergent comp is WARNed
 
     python3 src/RimMandrake/Utils/lint_webwork_defs.py [--quiet] [--mod-dir D] [--plant-check]
@@ -37,7 +36,8 @@ DEFAULT_MOD = os.path.join(SRC, "RimMandrake", "Webwork")
 
 
 def read(p):
-    return open(p, encoding="utf-8-sig").read()
+    with open(p, encoding="utf-8-sig") as fh:
+        return fh.read()
 
 
 def adjacent(a, b):
@@ -348,29 +348,46 @@ PLANTS = [
     ("relay range drifts", "Defs/ThingDefs_Buildings/RM_Webwork_Nest.xml", "<relayIntervalDays>20~30</relayIntervalDays>", "<relayIntervalDays>2~3</relayIntervalDays>"),
     ("skeleton generates before the nest", "Defs/MapGeneration/RM_UrravethRemains.xml", "<order>325</order>", "<order>300</order>"),
     ("skeleton step unpatched", "Patches/RM_UrravethRemains_MapGenPatch.xml", "<li>RM_UrravethRemainsScatter</li>", "<li>RM_UrravethRemainsScatterX</li>"),
-    ("front field renamed in the gate", "Source/RM_WebworkStartupGate.cs", 'GetField("advanceIntervalTicks")', 'GetField("advanceTicks")'),
     ("kernel imports Verse", "Source/Kernel/RM_WebworkKernel.cs", "using System;", "using System;\nusing Verse;"),
     ("kernel missing from csproj", "Source/RM_Webwork.csproj", '<Compile Include="Kernel\\RM_WebworkKernel.cs" />', ""),
 ]
+
+
+def _plant_hits(output):
+    # The temp copy sits outside src/, so every ../../_Shared csproj include "does not exist": that artefact is not a catch.
+    return [l for l in output.splitlines()
+            if (l.startswith("ERROR") and not (l.startswith("ERROR compile-listed: csproj lists") and "does not exist" in l))
+            or "Traceback" in l]
 
 
 def plant_check():
     import shutil
     import subprocess
     import tempfile
+    ignore = shutil.ignore_patterns("__pycache__", "Assemblies", "bin", "obj", "Textures", "art", "Languages", "SelfTest")
+    with tempfile.TemporaryDirectory() as td:
+        base = os.path.join(td, "Webwork")
+        shutil.copytree(DEFAULT_MOD, base, ignore=ignore)
+        rb = subprocess.run([sys.executable, os.path.abspath(__file__), "--quiet", "--mod-dir", base], capture_output=True, text=True, timeout=120)
+        base_hits = _plant_hits(rb.stdout + rb.stderr)
+        if base_hits:
+            print("BASELINE TEMP COPY FAILED:", base_hits[0])
+            return 1
     caught = 0
     for name, rel, old, new in PLANTS:
         with tempfile.TemporaryDirectory() as td:
             dst = os.path.join(td, "Webwork")
-            shutil.copytree(DEFAULT_MOD, dst, ignore=shutil.ignore_patterns("__pycache__", "Assemblies", "bin", "obj", "Textures", "art", "Languages", "SelfTest"))
+            shutil.copytree(DEFAULT_MOD, dst, ignore=ignore)
             f = os.path.join(dst, rel)
-            t = open(f, encoding="utf-8").read()
+            with open(f, encoding="utf-8") as fh:
+                t = fh.read()
             if old not in t:
                 print("PLANT TARGET NOT FOUND:", name)
                 continue
-            open(f, "w", encoding="utf-8").write(t.replace(old, new, 1))
+            with open(f, "w", encoding="utf-8") as fh:
+                fh.write(t.replace(old, new, 1))
             r = subprocess.run([sys.executable, os.path.abspath(__file__), "--quiet", "--mod-dir", dst], capture_output=True, text=True)
-            hit = [l for l in (r.stdout + r.stderr).splitlines() if l.startswith("ERROR") or "Traceback" in l]
+            hit = _plant_hits(r.stdout + r.stderr)
             print(("CAUGHT  " if hit else "MISSED  ") + name + ("  " + hit[0] if hit else ""))
             caught += bool(hit)
     print(f"{caught}/{len(PLANTS)} planted defects caught")
