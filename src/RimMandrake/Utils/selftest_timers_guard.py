@@ -3,8 +3,10 @@
 
     python3 src/RimMandrake/Utils/selftest_timers_guard.py
 """
+import atexit
 import json
 import os
+import shutil
 import subprocess as SP
 import sys
 import tempfile
@@ -14,6 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 TMP = Path(tempfile.mkdtemp(prefix="selftest_timers_guard_"))
+atexit.register(shutil.rmtree, TMP, True)
 os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "ops")
 os.environ["TESTQ_QUEUE"] = str(TMP / "q")
 os.environ["RM_TIMER_GUARD_READING"] = str(TMP / "reading")
@@ -104,7 +107,21 @@ def main():
     st = TG.check(NOW + 3000, None, None, {"rm-b.timer": "inactive"}, False)
     check(st.get("name") and st.get("state") == "PENDING", "ids=None reads the real ledger and mints a name (%s)" % st)
     TG.state_file().unlink(missing_ok=True)
-    check(TG.main(["run"]) == 0 and json.loads(TG.reading_file().read_text()).get("at"), "a completed pass leaves its reading")
+    real_read_states = TG.read_states
+    TG.read_states = lambda runner=SP.run: ({"rm-a.timer": "active"}, set())
+    try:
+        rc = TG.main(["run"])
+        rd = json.loads(TG.reading_file().read_text()) if TG.reading_file().exists() else {}
+        check(rc == 0 and rd.get("at") and rd.get("state") == "clear",
+              "a completed pass leaves its reading (fixture read_states, no live systemctl)")
+        TG.reading_file().unlink(missing_ok=True)
+        TG.state_file().write_text("{not json", encoding="utf-8")
+        rc_bad = TG.main(["run"])
+        check(rc_bad == 1 and not TG.reading_file().exists(),
+              "an unreadable state file fails main(['run']) (rc=%s) and writes no reading" % rc_bad)
+    finally:
+        TG.read_states = real_read_states
+        TG.state_file().unlink(missing_ok=True)
 
     # pause helper: arms restart BEFORE stopping, against a throwaway timer
     cmds = []
@@ -125,6 +142,11 @@ def main():
         check(False, "non-timer name refused")
     except ValueError:
         check(True, "non-timer name refused")
+
+    if not (shutil.which("systemctl") and shutil.which("systemd-run")):
+        print("UNMEASURED, not a pass or a fail: no systemctl/systemd-run on this host (live throwaway timer skipped)")
+        print("%d failure(s)" % len(FAILS))
+        return 1 if FAILS else 0
 
     name = "testq-selftestthrow-%d" % os.getpid()
     d = Path.home() / ".config/systemd/user"
