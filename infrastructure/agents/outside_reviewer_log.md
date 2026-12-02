@@ -1569,3 +1569,10 @@ Outcome: CLEAN
 - what: Read `list_shape.py` and `list_pipeline.py` whole against their boundary pages (`2026-11-23-list-shape/boundary.md`, `2026-12-01-workshop-intake/boundary.md`, `2026-11-23-list-stage-view/boundary.md`), `roles/list_shape.md`, and their selftests (`selftest_list_shape.py`, `selftest_workshop_intake.py`, `selftest_list_pipeline.py`). `code_review_status.py check` read CLEAN on both (`list_shape.py`: 26/26, 8/8, 4/4 promises; `list_pipeline.py`: 14/14 promises); every promise holds with no broken promise, test gap, or wrong test/page line. Marked both clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: Archmagi (WSL); nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_BD7DD3DE28_BLIND   Tue Dec  1 20:26:55 PST 2026
+- files: design/specs/2026-12-01-workshop-intake/boundary.md, src/RimMandrake/rimflow/selftest_workshop_intake.py
+- result: CLEAN
+- what: Read `design/specs/2026-12-01-workshop-intake/boundary.md` and `src/RimMandrake/rimflow/selftest_workshop_intake.py` whole against the real intake code in `list_dispatch.py`, `list_shape.py`, `roles/list_shape.md`, and `work_bundle.py`. Verified `boundary_check.py` reads 4 of 4 promises covered, and `selftest_workshop_intake.py` passes standalone, under `RM_DOOR_NO_LIVE_READS=1`, and under `run_selftests.py --only` (`PASS 1/1`, 0.2 s) without touching live stores. Marked both clean; `new_machinery_review.py holds` exited 0.
+- landed: main
+- machine: Archmagi (WSL); nothing
