@@ -60,7 +60,11 @@ def _entry_ok(e):
 
 def load(p=None):
     """-> the store ({"all": None, "mods": {}, "history": []} when absent). Raises Unreadable on a torn or misshapen file."""
-    p = p or path()
+    if not p:
+        try:
+            p = path()
+        except OSError as e:
+            raise Unreadable("pause.json: %s: %s" % (type(e).__name__, e))
     try:        # only a file that is not there is "nothing paused"; any other failure to read is Unreadable
         with open(p, encoding="utf-8") as f:
             d = json.load(f)
