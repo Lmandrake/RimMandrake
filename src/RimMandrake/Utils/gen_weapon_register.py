@@ -506,6 +506,28 @@ def melee_ap(tools):
     return sum(_tool_weight(t) * tool_ap(t) for t in tools) / w
 
 
+def _projectile_ap_detail(pj, dmgdef):
+    """-> (ap, derived_from_damage). Exact transcription of ProjectileProperties.GetArmorPenetration."""
+    if not pj:
+        return None, False
+    if dmgdef is not None and not (dmgdef.get("armorCategory")):
+        return 0.0, False
+    ap = _num(pj.get("armorPenetrationBase"))
+    dmg = _num(pj.get("damageAmountBase"))
+    if not (dmg is not None and dmg != -1) and (ap is None or ap < 0):
+        ap = _num((dmgdef or {}).get("defaultArmorPenetration"))
+    if ap is None or ap < 0:
+        eff_dmg = dmg
+        if eff_dmg is None or eff_dmg < 0:
+            eff_dmg = _num((dmgdef or {}).get("defaultDamage"))
+            if eff_dmg is not None and eff_dmg < 0:
+                eff_dmg = None
+        if eff_dmg is None:
+            return None, False
+        return max(0.0, eff_dmg) * 0.015, True
+    return ap, False
+
+
 def projectile_ap(pj, dmgdef):
     """ProjectileProperties.GetArmorPenetration, transcribed.
 
@@ -515,17 +537,7 @@ def projectile_ap(pj, dmgdef):
       otherwise the damageDef's default;
       a negative anywhere                        -> damage x 0.015.
     """
-    if not pj:
-        return None
-    if dmgdef is not None and not (dmgdef.get("armorCategory")):
-        return 0.0
-    ap = _num(pj.get("armorPenetrationBase"))
-    dmg = _num(pj.get("damageAmountBase"))
-    if not (dmg is not None and dmg != -1) and (ap is None or ap < 0):
-        ap = _num((dmgdef or {}).get("defaultArmorPenetration"))
-    if ap is None or ap < 0:
-        return None if dmg is None else max(0.0, dmg) * 0.015
-    return ap
+    return _projectile_ap_detail(pj, dmgdef)[0]
 
 
 # ═════════════════════════════════════════════════════════════ stage: data
@@ -836,8 +848,7 @@ def _ranged_fields(r, f, v, stats, dmgdefs, projs):
     r["damageDefName"] = (pj or {}).get("damageDef")
     r["damageLabel"] = (dd or {}).get("label")
     r["damageArmorCategory"] = (dd or {}).get("armorCategory")
-    r["ap"] = projectile_ap(pj, dd)
-    r["apDerived"] = bool(pj and (_num(pj.get("armorPenetrationBase")) or -1) < 0)
+    r["ap"], r["apDerived"] = _projectile_ap_detail(pj, dd)
     r["range"] = _num(v.get("range"))
     r["minRange"] = _num(v.get("minRange"))
     r["warmup"] = _num(v.get("warmupTime"))
@@ -893,7 +904,11 @@ def _ranged_fields(r, f, v, stats, dmgdefs, projs):
 def _melee_fields(r, f, tools, dmgdefs):
     r["dps"] = melee_dps(tools)
     r["ap"] = melee_ap(tools)
-    r["apDerived"] = any((_num(t.get("armorPenetration")) or -1) < 0 for t in tools)
+    r["apDerived"] = any(
+        (_num(t.get("armorPenetration")) is None or _num(t.get("armorPenetration")) < 0)
+        and _num(t.get("power")) is not None
+        for t in tools
+    )
     best = None
     for t in tools:
         p = _num(t.get("power"))
