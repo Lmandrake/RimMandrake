@@ -102,6 +102,7 @@ def env(seat="FOUNDRY", fixture=True):
          if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID", "RIMFLOW_GITINDEX")}
     e["RIMFLOW_LEDGER"] = os.path.join(_TMP["dir"], "events.jsonl")
     e["RIMFLOW_ITEMS"] = os.path.join(_TMP["dir"], "items")
+    e["RIMFLOW_SCHEDULE"] = os.path.join(_TMP["dir"], "no_schedule.json")  # live seat_focus must not filter fixtures
     e["RIMFLOW_PROBE"] = "no-reading"
     e["RIMFLOW_SEAT"] = seat
     e["RIMFLOW_GITINDEX"] = os.path.join(_TMP["dir"], "gitfixture.json") if fixture else "off"
@@ -375,8 +376,9 @@ def t_cli_implemented_from_prose_then_acceptance_then_verify_to_done():
     assert len(imp) == 1 and imp[0]["needs"] == "bridge" and imp[0]["sha"] == sha(1)[:12], imp
     assert [c["id"] for c in imp[0]["criteria"]] == ["O1", "A1", "A4"], imp
     assert state_of() == "built"
-    out = ok("next")
-    assert "rimflow start %s" % IID not in out, "built item offered as build work:\n" + out
+    out = ok("next", "--peek", seat="BENCH")
+    assert "nothing offered for BENCH" in out and "-> rimflow claim %s" % IID not in out, \
+        "built item offered as build work:\n" + out
     # FOUNDRY is retired (owner by card 2026-11-02): BENCH sits every level, FOUNDRY none
     acc = ok("next", "--acceptance", seat="BENCH")
     assert "## L1" in acc and IID in acc and "A1 L1" in acc, acc
@@ -445,6 +447,9 @@ def t_cli_implemented_criteria_file_and_none_owed():
     file_ready("OFFLINE_ONLY_THING_PROBE_FIXTURE")
     out = ok("implemented", "OFFLINE_ONLY_THING_PROBE_FIXTURE", "--sha", sha(2)[:9], "--none-owed")
     assert "holds short of done" in out, out
+    nxt = ok("next", "--peek", seat="FOUNDRY")
+    assert "nothing offered for FOUNDRY" in nxt and "-> rimflow claim OFFLINE_ONLY_THING_PROBE_FIXTURE" not in nxt, \
+        "built offline item offered as build work:\n" + nxt
     out = ok("verify", "OFFLINE_ONLY_THING_PROBE_FIXTURE", "--sha", sha(2)[:9], "--level", "L0", "--result", "pass",
              "--config", "fixture", "--evidence", "ran it")
     assert state_of("OFFLINE_ONLY_THING_PROBE_FIXTURE") == "done", out
