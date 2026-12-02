@@ -334,23 +334,25 @@ _ptxt = "- `A_ONE_1` -- x; NEXT: y\n- B_TWO_2 -- s; NEXT: t\n- C_THREE_3 \u2014 
 check(handoff.pointer_ids(_ptxt) == ["A_ONE_1", "B_TWO_2", "C_THREE_3"], "backtick, double hyphen and em dash pointers all found")
 
 print("handoff: a BENCH wake reads CONDUCTOR_HANDOFF_* too (one seat, two spellings)")
-_hd = tempfile.mkdtemp(prefix="selftest_handoff_alias.")
-for _n in ("CONDUCTOR_HANDOFF_202611110123.md", "BENCH_REBOOT_HANDOFF_202611111355.md", "CODEX_X_REBOOT_HANDOFF_202611110000.md"):
-    open(os.path.join(_hd, _n), "w").close()
-_old = (handoff.HANDOFFS, os.environ.get("RIMFLOW_SEAT"))
-handoff.HANDOFFS = _hd
-for _s in ("BENCH", "CONDUCTOR"):
-    os.environ["RIMFLOW_SEAT"] = _s
-    check(sorted(handoff.handoff_files()) == ["BENCH_REBOOT_HANDOFF_202611111355.md", "CONDUCTOR_HANDOFF_202611110123.md"],
-          "seat %s sees both spellings and no other seat's: %s" % (_s, sorted(handoff.handoff_files())))
-for _raw in ("Conductor", "CONDUCTOR", "BENCH"):
-    os.environ["RIMFLOW_SEAT"] = _raw
-    check(handoff.seat() == "BENCH", "RIMFLOW_SEAT=%s is seat BENCH, as rimflow resolves it: %r" % (_raw, handoff.seat()))
-handoff.HANDOFFS = _old[0]
-if _old[1] is None:
-    os.environ.pop("RIMFLOW_SEAT", None)
-else:
-    os.environ["RIMFLOW_SEAT"] = _old[1]
+with tempfile.TemporaryDirectory(prefix="selftest_handoff_alias.") as _hd:
+    for _n in ("CONDUCTOR_HANDOFF_202611110123.md", "BENCH_REBOOT_HANDOFF_202611111355.md", "CODEX_X_REBOOT_HANDOFF_202611110000.md"):
+        open(os.path.join(_hd, _n), "w").close()
+    _old = (handoff.HANDOFFS, os.environ.get("RIMFLOW_SEAT"))
+    handoff.HANDOFFS = _hd
+    try:
+        for _s in ("BENCH", "CONDUCTOR"):
+            os.environ["RIMFLOW_SEAT"] = _s
+            check(sorted(handoff.handoff_files()) == ["BENCH_REBOOT_HANDOFF_202611111355.md", "CONDUCTOR_HANDOFF_202611110123.md"],
+                  "seat %s sees both spellings and no other seat's: %s" % (_s, sorted(handoff.handoff_files())))
+        for _raw in ("Conductor", "CONDUCTOR", "BENCH"):
+            os.environ["RIMFLOW_SEAT"] = _raw
+            check(handoff.seat() == "BENCH", "RIMFLOW_SEAT=%s is seat BENCH, as rimflow resolves it: %r" % (_raw, handoff.seat()))
+    finally:
+        handoff.HANDOFFS = _old[0]
+        if _old[1] is None:
+            os.environ.pop("RIMFLOW_SEAT", None)
+        else:
+            os.environ["RIMFLOW_SEAT"] = _old[1]
 
 print("handoff: the bridge gate judges the holder's process, not the seat name")
 # RIMMANDRAKE_FREE_HANDOFF_GATE_FROM_DETACHED_RUNS_DRIVER_LOCK: measured 2026-11-17, handoff refused "BRIDGE still held by
@@ -370,17 +372,19 @@ def _gate(reading):
     return [p for p in handoff.gates(future) if "BRIDGE" in p]
 
 
-_drv = lambda pid: {"state": "MEASURED", "holders": ["BENCH"], "bridge": [], "driver": {"seat": "BENCH", "identity": _ident(pid)}}
-_r = _gate(_drv(900))
-check(not _r, "driver lock held by a detached run (pid 900, parent init) does not refuse: %s" % _r)
-for _pid in (100, 150):
-    _r = _gate(_drv(_pid))
-    check(len(_r) == 1 and "window" in _r[0], "driver lock held by the window / its child (pid %d) refuses: %s" % (_pid, _r))
-_r = _gate({"state": "MEASURED", "holders": ["BENCH"], "bridge": ["BENCH"], "shared": {"identity": _ident(100)}})
-check(len(_r) == 1 and "ArchBig's lock is the window's" in _r[0], "ArchBig's lock held by the window refuses: %s" % _r)
-_r = _gate(_drv(777))       # 777 has no parent entry: ancestry unreadable
-check(len(_r) == 1 and "UNMEASURED" in _r[0], "an unplaceable holder pid refuses and says UNMEASURED: %s" % _r)
-handoff.sh, handoff.read_bridge, handoff.window_pid, handoff.ppid_of = _real
+try:
+    _drv = lambda pid: {"state": "MEASURED", "holders": ["BENCH"], "bridge": [], "driver": {"seat": "BENCH", "identity": _ident(pid)}}
+    _r = _gate(_drv(900))
+    check(not _r, "driver lock held by a detached run (pid 900, parent init) does not refuse: %s" % _r)
+    for _pid in (100, 150):
+        _r = _gate(_drv(_pid))
+        check(len(_r) == 1 and "window" in _r[0], "driver lock held by the window / its child (pid %d) refuses: %s" % (_pid, _r))
+    _r = _gate({"state": "MEASURED", "holders": ["BENCH"], "bridge": ["BENCH"], "shared": {"identity": _ident(100)}})
+    check(len(_r) == 1 and "ArchBig's lock is the window's" in _r[0], "ArchBig's lock held by the window refuses: %s" % _r)
+    _r = _gate(_drv(777))       # 777 has no parent entry: ancestry unreadable
+    check(len(_r) == 1 and "UNMEASURED" in _r[0], "an unplaceable holder pid refuses and says UNMEASURED: %s" % _r)
+finally:
+    handoff.sh, handoff.read_bridge, handoff.window_pid, handoff.ppid_of = _real
 
 print("\n%s: %d failure(s)" % (os.path.basename(__file__), len(fails)))
 sys.exit(1 if fails else 0)
