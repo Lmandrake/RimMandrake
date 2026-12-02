@@ -1,0 +1,97 @@
+{
+  "subject": "RM_Vellak__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "5adc6ed563ef6dcf02bb98a1c5d297585b7b4b7c7fdf76e68314c6793e029eac",
+    "east.png": "23be32cac0d457ccf8e90590c16b2107dbe540fe9ad082f6fae9067c975dcfbd",
+    "north.png": "4b1924e2a18991078e02c0d08de57aec8288a001bb051eb59bae7bf95ded34b2",
+    "scale.png": "3992dedc7aa7986a4d3b4a711e9fdb521d170f44e7eaf5f9fbee8abbcf728cb9",
+    "siblings.png": "261cefc05a214ee35d0511a3d798261f8422b3b802dcd1cde7cc6a0f604ee56f",
+    "facings.png": "cb4a4da94a592c8a04056e2053d796c1b97a4431aaa376135362232c6e3a2bdb"
+  },
+  "source_sha256": {
+    "south": "5adc6ed563ef6dcf02bb98a1c5d297585b7b4b7c7fdf76e68314c6793e029eac",
+    "east": "23be32cac0d457ccf8e90590c16b2107dbe540fe9ad082f6fae9067c975dcfbd",
+    "north": "4b1924e2a18991078e02c0d08de57aec8288a001bb051eb59bae7bf95ded34b2",
+    "scale": "5792f183942ce7f7290310747d53658a8a87f66ce5b7bd65cd50e35c1d81ea01",
+    "siblings_south": "7b8f75708adc19877cff4853494285ae66d0fdcf392c758d0a9ba3b43fe0c204",
+    "siblings_east": "8a2eed2f99925a69bdf77bd9c6d53f240225d74b6964c2150282811a90b6da97",
+    "siblings_north": "e3eb7013f22e23391d26ae46e46e51b393ba746dc602cf3c96cfd9daf0fa02bc"
+  },
+  "independent_judge": {
+    "subject": "RM_Vellak__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "The face looks toward the camera, with a small rust sail visible behind the turned neck.",
+      "east": "A proportionally larger head caps the curved neck, and a low rust sail rises over the short body.",
+      "north": "The tail hangs over the rump, with the back of the neck and the small sail visible above it.",
+      "sibling_canon": "The juvenile carries the adult's tan markings, stilt-legged build and curved neck, with a budding sail. No canon entry.",
+      "play_zoom": "At 32 px/cell the rust sail and pale curved neck remain distinct against brown on the smaller juvenile quad."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "n/a",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

@@ -1,0 +1,96 @@
+{
+  "subject": "RM_Vellak__variant",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "20667db60f398c8c5c6a9a22f7912ed2902e1e301e67a8882bae911558d0ba24",
+    "east.png": "ff932d2dc916e824b1b34fd59185cfdc62d0650f0ad670dbd11580f16b42bb39",
+    "north.png": "86c6af39802fb2329109dac9d3c6e163320042090040fb5d1987571fd179b747",
+    "scale.png": "02c5fcde1d96769c559aed3dfcaf7d0db10974d8fa9bd33a12e5e0e3d51a7974",
+    "siblings.png": "261cefc05a214ee35d0511a3d798261f8422b3b802dcd1cde7cc6a0f604ee56f",
+    "facings.png": "06c4a2bed06a7468ef379c85af089b634a1e84437209b9f65d2b82a449665d75"
+  },
+  "source_sha256": {
+    "south": "20667db60f398c8c5c6a9a22f7912ed2902e1e301e67a8882bae911558d0ba24",
+    "east": "ff932d2dc916e824b1b34fd59185cfdc62d0650f0ad670dbd11580f16b42bb39",
+    "north": "86c6af39802fb2329109dac9d3c6e163320042090040fb5d1987571fd179b747",
+    "scale": "c797a581644ecc43ea38653aa2c7bbaa41dec20eee4a90a3619f5b25434bd523",
+    "siblings_south": "7b8f75708adc19877cff4853494285ae66d0fdcf392c758d0a9ba3b43fe0c204",
+    "siblings_east": "8a2eed2f99925a69bdf77bd9c6d53f240225d74b6964c2150282811a90b6da97",
+    "siblings_north": "e3eb7013f22e23391d26ae46e46e51b393ba746dc602cf3c96cfd9daf0fa02bc"
+  },
+  "independent_judge": {
+    "subject": "RM_Vellak__variant",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "The narrow face looks straight ahead, framed by the rust-red sail.",
+      "east": "The right-facing profile shows the long S-curved neck, stilt legs, and fanned sail.",
+      "north": "The rump and tail face the viewer, with the closed back of the head visible above the sail.",
+      "sibling_canon": "Matches the adult's anatomy, poses, and silhouette. Cool slate replaces tan across all three views while the rust sail and pale trim remain. The card specifies no library canon.",
+      "play_zoom": "The Vellak stands taller than the human at true scale, and its rust sail, pale neck, and stilt legs remain distinct against the brown ground at 32 px/cell."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}
