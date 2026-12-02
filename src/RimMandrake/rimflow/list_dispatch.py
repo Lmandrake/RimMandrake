@@ -1423,10 +1423,12 @@ def _pause_setting(path=None):
     if explicit is not None:
         return _file_pause_setting(explicit)
     S = _store_settings()
-    on = S.setting("ticket_lane.code_review_pause.on")
-    reason = S.setting("ticket_lane.code_review_pause.reason")
-    since = S.setting("ticket_lane.code_review_pause.since")
-    until = S.setting("ticket_lane.code_review_pause.until")
+    snap = S.read_snapshot(("ticket_lane.code_review_pause.on", "ticket_lane.code_review_pause.reason",
+                            "ticket_lane.code_review_pause.since", "ticket_lane.code_review_pause.until"))
+    on = snap["ticket_lane.code_review_pause.on"]
+    reason = snap["ticket_lane.code_review_pause.reason"]
+    since = snap["ticket_lane.code_review_pause.since"]
+    until = snap["ticket_lane.code_review_pause.until"]
     with open(settings_path(_DEFAULT_CFG_PATH), encoding="utf-8") as f:
         raw = json.load(f)
     if not isinstance(raw, dict):
@@ -1578,10 +1580,12 @@ def _game_pause_setting(path=None):
     if explicit is not None:
         return _file_game_pause_setting(explicit)
     S = _store_settings()
-    on = S.setting("ticket_lane.game_work_pause.on")
-    reason = S.setting("ticket_lane.game_work_pause.reason")
-    am = S.setting("ticket_lane.game_work_pause.advancing_mods")
-    since = S.setting("ticket_lane.game_work_pause.since")
+    snap = S.read_snapshot(("ticket_lane.game_work_pause.on", "ticket_lane.game_work_pause.reason",
+                            "ticket_lane.game_work_pause.advancing_mods", "ticket_lane.game_work_pause.since"))
+    on = snap["ticket_lane.game_work_pause.on"]
+    reason = snap["ticket_lane.game_work_pause.reason"]
+    am = snap["ticket_lane.game_work_pause.advancing_mods"]
+    since = snap["ticket_lane.game_work_pause.since"]
     out = {"on": on, "reason": reason, "advancing_mods": am}
     if since:
         out["since"] = since
@@ -3525,12 +3529,13 @@ def _game_status():
 
 
 def _claude_status():
+    import control as C
     try:
         cfg = load_cfg(CFG_PATH)
         if not isinstance(cfg, dict):
             raise ValueError("list_dispatch.json needs a settings object")
         reason = claude_pause_reason(cfg)
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, C.Unreadable, C.Refused) as e:
         print("Claude start pause: UNMEASURED (%s)" % e)
         return 2
     print(reason or "Claude start pause: off")
@@ -3617,7 +3622,7 @@ def main(argv=None):
                         time.time(), ZoneInfo("America/Los_Angeles")).isoformat(timespec="seconds")
                 elif not want_on:
                     changes["%s.since" % prefix] = ""
-                act = S.set_values(changes, o.why or "list_dispatch.py pause %s %s" % (label, mode))
+                act = S.set_values(changes, o.why)
             except (C.Refused, C.Unreadable) as e:
                 print("REFUSED: %s" % e)
                 return 2

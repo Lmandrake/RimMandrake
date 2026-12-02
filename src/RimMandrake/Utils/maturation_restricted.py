@@ -504,14 +504,27 @@ STAGE_SWITCHES = (("enabled", PIPELINE, "The Maturation Pipeline's tick launches
 
 
 def read_stage_switches(ctx):
-    """maturation_dispatch.json's enabled flags, and red_dispatch.json's."""
+    """Maturation Pipeline enabled flags (control store + maturation_dispatch.json) and red_dispatch.json's."""
+    import control as C
+    import maturation_dispatch as MD
     out = []
-    mj = settings_path(ctx.get("maturation_json") or MATURATION_JSON)
-    raw = _json(mj)
+    explicit_mj = ctx.get("maturation_json")
+    if explicit_mj:
+        mj = settings_path(explicit_mj)
+        raw = _json(mj)
+        mj_label = os.path.basename(mj)
+    else:
+        try:
+            raw = MD.load_cfg()
+        except (OSError, ValueError, C.Unreadable, C.Refused) as e:
+            raise CouldNotLook("control store: %s: %s" % (type(e).__name__, e))
+        mj_label = "maturation_dispatch.json"
     for key, reach, what in STAGE_SWITCHES:
         if raw.get(key) is False:
+            lift = ('./pipe set mod_pipeline.enabled true --why "..."' if key == "enabled" and not explicit_mj
+                    else "set `%s` true in src/RimMandrake/rimflow/%s, then ./publish it" % (key, mj_label))
             out.append({"reach": reach, "what": what, "until": UNTIL_LIFT, "why": raw.get("_%s_why" % key),
-                        "lift": "set `%s` true in src/RimMandrake/rimflow/%s, then ./publish it" % (key, os.path.basename(mj))})
+                        "lift": lift})
     rj = settings_path(ctx.get("red_json") or RED_JSON)
     if _json(rj).get("enabled") is False:
         out.append({"reach": STAGE, "what": "The red dispatcher (nightly red tests) launches nothing", "until": UNTIL_LIFT,

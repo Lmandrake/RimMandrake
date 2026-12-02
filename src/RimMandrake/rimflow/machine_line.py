@@ -92,10 +92,14 @@ def alarm_line_of(cores, cfg=None):
     launch line (line_of). A key that is not a number at or over machine_load_per_core is no line, with its cause: an
     alarm under the launch line rings on a load that the gates do not yet hold. Pure when cfg is given."""
     if cfg is None:
+        import sys
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import control as C
         try:
             cfg = lane_cfg()
-        except (OSError, ValueError) as e:
-            return None, None, "list_dispatch.json could not be read: %s" % e
+        except (OSError, ValueError, C.Unreadable, C.Refused) as e:
+            return None, None, "control store / list_dispatch.json could not be read: %s" % e
     line, launch_per, why = line_of(cores, cfg)
     if line is None or "alarm_load_per_core" not in cfg:
         return line, launch_per, why
@@ -163,10 +167,14 @@ def sustained_over(reading, cfg=None):
     if "could_not_look" in reading:
         return None, reading["could_not_look"]
     if cfg is None:
+        import sys
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import control as C
         try:
             cfg = lane_cfg()
-        except (OSError, ValueError) as e:
-            return None, "list_dispatch.json could not be read: %s" % e
+        except (OSError, ValueError, C.Unreadable, C.Refused) as e:
+            return None, "control store / list_dispatch.json could not be read: %s" % e
     line, per, why = alarm_line_of(reading.get("cores"), cfg)
     if line is None:
         return None, why

@@ -56,6 +56,7 @@ class ValueType:
     item: "ValueType | None" = None
     keys: tuple = ()
     fields: tuple = ()
+    required: tuple = ()
 
     def __post_init__(self):
         if self.kind not in ("bool", "int", "float", "str", "enum", "scalar", "list", "map"):
@@ -75,6 +76,10 @@ class ValueType:
                     or any(not isinstance(w, str) or not w.strip() for w in words)
                     or len(set(words)) != len(words)):
                 raise ValueError(f"{self.kind} has invalid {field}")
+        if self.required:
+            if (self.kind != "map" or not isinstance(self.required, tuple)
+                    or set(self.required) - set(self.keys) or len(set(self.required)) != len(self.required)):
+                raise ValueError(f"{self.kind} has invalid required keys")
         if self.fields:
             if (self.kind != "map" or self.item is not None or not isinstance(self.fields, tuple)
                     or any(not isinstance(pair, tuple) or len(pair) != 2
@@ -98,10 +103,11 @@ class ValueType:
             kind = "str" if self.kind == "str" else f"list of {self.item.allowed()}"
             return f"{kind} of length {self.bounds[0]} to {self.bounds[1]}"
         if self.kind == "map":
+            req = f" (required: {', '.join(self.required)})" if self.required else ""
             if self.fields:
                 spec = ", ".join(f"{k}: {vt.allowed()}" for k, vt in self.fields)
-                return f"map with typed keys ({spec})"
-            return f"map with keys from {', '.join(self.keys)} and values of {self.item.allowed()}"
+                return f"map with typed keys ({spec}){req}"
+            return f"map with keys from {', '.join(self.keys)} and values of {self.item.allowed()}{req}"
         if self.kind == "enum":
             return f"enum ({', '.join(self.choices)})"
         if self.kind == "scalar":
@@ -128,6 +134,8 @@ class ValueType:
         if self.kind == "list" and isinstance(value, list) and self._in_range(len(value)):
             return [self.item.checked(item) for item in value]
         if self.kind == "map" and isinstance(value, dict) and value.keys() <= set(self.keys):
+            if self.required and not set(self.required) <= value.keys():
+                raise ValueError(self.allowed())
             if self.fields:
                 by_key = dict(self.fields)
                 return {key: by_key[key].checked(item) for key, item in value.items()}
@@ -216,7 +224,10 @@ _NARROWED_ROW = ValueType(
         ("said", ValueType("str", bounds=(0, 1000))),
         ("why", ValueType("str", bounds=(0, 1000))),
     ),
+    required=("setting", "now", "usual", "what"),
 )
+_MOD_PIPE = "src/RimMandrake/rimflow/maturation_dispatch.json"
+_MOD_STEP = "mod-pipeline-steering"
 RULES = {}
 DECLARATIONS = registry((
     Declaration("ticket_lane.enabled", ValueType("bool"), 1,
@@ -276,6 +287,20 @@ DECLARATIONS = registry((
                 "Temporarily lowered settings disappear from the Restricted-now status view.",
                 "Restricted-now displays dated narrowings so operators see active limits and restore them.",
                 _LANE_STEP, _LANE, ("narrowed",)),
+    # Step 2 (mod-pipeline-steering): maturation_dispatch.json on/off, advancing list (synced to queue table), slots.
+    Declaration("mod_pipeline.enabled", ValueType("bool"), 1,
+                "The Maturation Pipeline tick keeps launching mod runs after an operator disables it.",
+                "maturation_dispatch.json enabled is the pipeline-wide on/off switch for mod stage launches.",
+                _MOD_STEP, _MOD_PIPE, ("enabled",)),
+    Declaration("mod_pipeline.advancing",
+                ValueType("list", bounds=(0, 50), item=ValueType("str", bounds=(1, 64))), 1,
+                "The advancing mod list had two homes (maturation_dispatch.json and control.db queue table).",
+                "census.md measured 7 steering acts in 14 days and an uncreated queue table in the live store.",
+                _MOD_STEP, _MOD_PIPE, ("advancing",)),
+    Declaration("mod_pipeline.max_live", ValueType("int", bounds=(0, 12)), 1,
+                "Too many concurrent mod runs push machine load over its line and cause false timing reds.",
+                "At load 50 on 14 cores with 10 runs live on 2026-11-23 timing checks failed; owner tuned max_live 5 times.",
+                _MOD_STEP, _MOD_PIPE, ("max_live",)),
 ), RULES)
 _PRODUCTION_DECLARATIONS = dict(DECLARATIONS)
 
@@ -355,12 +380,13 @@ def admission_refusal(conn, expected):
     return None
 
 
-def _validate(values, *, text=False):
+def _validate(values, *, text=False, decls=None):
     if not isinstance(values, Mapping) or not values:
         raise C.Refused("give at least one setting name and value")
+    reg = DECLARATIONS if decls is None else decls
     result = {}
     for name, value in values.items():
-        d = _declaration(name)
+        d = _lookup(name, reg, "setting")
         try:
             result[name] = d.value_type.parse(value) if text else d.value_type.checked(value)
         except (ValueError, TypeError, OverflowError) as exc:
@@ -391,11 +417,20 @@ def _check_revision(conn, expected):
         raise C.Refused(f"stale --rev {expected}, current revision is {current}. {between}Read pipe settings and retry.")
 
 
+def _sync_queue(conn, mods, act, *, imported=False):
+    """On an explicit set/undo of `mod_pipeline.advancing`, clear older `queue` overrides so the new list is one home."""
+    if imported:
+        return
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='queue'").fetchone():
+        conn.execute("DELETE FROM queue")
+
+
 def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None, undoes=None,
-           imported=None, now=None):
-    changes = _validate(changes)
+           imported=None, now=None, decls=None, check_rules=True):
+    changes = _validate(changes, decls=decls)
     before = {} if imported else {name: setting(name, conn=conn) for name in changes}
-    _check_rules(conn, changes)
+    if check_rules:
+        _check_rules(conn, changes)
     kind = "import" if imported else "undo" if undoes else "set"
     act = C._act(conn, kind, f"{SCOPE}:{imported}" if imported else SCOPE, before, changes, why,
                  owner_said=owner_said, by_card=by_card, per_ruling=per_ruling, undoes=undoes,
@@ -406,6 +441,8 @@ def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None
     else:
         conn.executemany("UPDATE settings SET value=?, rev=?, act=? WHERE name=?",
                          [(_json(value), act["rev"], act["id"], name) for name, value in changes.items()])
+    if "mod_pipeline.advancing" in changes:
+        _sync_queue(conn, changes["mod_pipeline.advancing"], act, imported=bool(imported))
     return act
 
 
@@ -518,6 +555,20 @@ def _set_nested(target, key, value):
     cur[key[-1]] = value
 
 
+def read_snapshot(names, p=None):
+    """Read several declared settings in one SQLite snapshot transaction."""
+    decls = [_declaration(n) for n in names]
+    try:
+        with closing(C.read(p, timeout=READ_WAIT_S)) as db:
+            db.execute("BEGIN")
+            return {d.name: _stored(d, db) for d in decls}
+    except (SettingUnreadable, SettingMissing):
+        raise
+    except (C.Unreadable, sqlite3.Error) as exc:
+        cause = C._err(exc) if isinstance(exc, sqlite3.Error) else str(exc)
+        raise SettingUnreadable(f"{', '.join(names)}: {cause}") from exc
+
+
 def overlay_step(step, raw, p=None):
     """Return a copy of `raw` with every setting declared in `step` read from the store in one snapshot."""
     _lookup(step, STEPS, "migration step")
@@ -571,14 +622,8 @@ def seed_fixture_store(p, *, steps=None):
             if C._idem_hit(conn, f"settings-import:{step}"):
                 continue
             conn.execute(C.SETTINGS_SCHEMA)
-            saved = dict(DECLARATIONS)
-            try:
-                DECLARATIONS.clear()
-                DECLARATIONS.update(_PRODUCTION_DECLARATIONS)
-                _write(conn, values, f"fixture seed {step}", imported=step)
-            finally:
-                DECLARATIONS.clear()
-                DECLARATIONS.update(saved)
+            _write(conn, values, f"fixture seed {step}", imported=step,
+                   decls=_PRODUCTION_DECLARATIONS, check_rules=False)
 
 
 def _tracked(root):
@@ -606,13 +651,13 @@ def _python_sources(root, tracked, needles):
             yield path, tree
 
 
-_SETTING_CALLS = frozenset({"setting", "overlay_step"})
+_SETTING_CALLS = frozenset({"setting", "overlay_step", "read_snapshot"})
 
 
 def setting_readers(root):
-    """Tracked production Python callers of setting() or overlay_step(), for the boundary checks."""
+    """Tracked production Python callers of setting(), read_snapshot() or overlay_step(), for the boundary checks."""
     root = Path(root)
-    for path, tree in _python_sources(root, _tracked(root), ("setting(", "overlay_step(", "control_settings")):
+    for path, tree in _python_sources(root, _tracked(root), ("setting(", "overlay_step(", "read_snapshot(", "control_settings")):
         for node in ast.walk(tree):
             if isinstance(node, ast.Call) and (isinstance(node.func, ast.Name) and node.func.id in _SETTING_CALLS
                     or isinstance(node.func, ast.Attribute) and node.func.attr in _SETTING_CALLS):

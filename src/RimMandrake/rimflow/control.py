@@ -207,8 +207,6 @@ def db_path():
         p = os.path.join(d, "control-%d.db" % os.getpid())
         if not os.path.exists(p):
             init(p)
-            import control_settings as S
-            S.seed_fixture_store(p)
         os.environ["RM_CONTROL_DB"] = p     # its children read and write the same test store
         return p
     return DEFAULT_DB
@@ -273,8 +271,9 @@ def connect(p=None, timeout=3.0, *, read_only=False):
     return c
 
 
-def init(p=None):
-    """Create the store (idempotent). -> path."""
+def init(p=None, *, seed_settings=None):
+    """Create the store (idempotent). -> path. In test processes (never on the live store), seeds migrated settings
+    from the frozen fixture directory unless seed_settings=False or RM_CONTROL_UNSEEDED=1."""
     p = p or db_path()
     os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
     # budget: danger=a locked store holds its caller; its reach leaves no record; no record of its run
@@ -288,6 +287,11 @@ def init(p=None):
         c.execute("INSERT OR IGNORE INTO meta VALUES ('initialised', ?)", (pac(time.time()),))
     finally:
         c.close()
+    if seed_settings is None:
+        seed_settings = test_process() and not is_live(p) and os.environ.get("RM_CONTROL_UNSEEDED") != "1"
+    if seed_settings and not is_live(p):
+        import control_settings as S
+        S.seed_fixture_store(p)
     return p
 
 
@@ -403,17 +407,31 @@ def concepts_dir():
     return os.environ.get("RM_CONTROL_CONCEPTS") or os.path.join(REPO, "design", "concepts")
 
 
+def advancing_mods(p=None):
+    """-> the advancing mods from their one home in the control store: `mod_pipeline.advancing` ordered and filtered
+    by any `pipe queue` acts in `queue`. Raises Unreadable or SettingMissing when absent."""
+    c = read(p)
+    try:
+        import control_settings as S
+        base = [key(m) for m in S.setting("mod_pipeline.advancing", conn=c)]
+        rows = _queue_rows(c)
+        return _queue_order(rows, base) if rows else base
+    except sqlite3.Error as e:
+        raise Unreadable(_err(e))
+    finally:
+        c.close()
+
+
 def known_mods(advancing_only=False):
-    """-> the pipeline's mods: maturation_dispatch.json's advancing list, then (unless advancing_only) every concept
-    folder (this tree's). RM_CONTROL_MODS="A,B" names them for a test."""
+    """-> the pipeline's mods: the store's advancing list, then (unless advancing_only) every concept folder
+    (this tree's). RM_CONTROL_MODS="A,B" names them for a test."""
     env = os.environ.get("RM_CONTROL_MODS")
     if env is not None:
         return [m for m in env.split(",") if m]
     out = []
     try:
-        with open(settings_path(os.path.join(HERE, "maturation_dispatch.json")), encoding="utf-8") as f:
-            out = [key(m) for m in json.load(f).get("advancing") or []]
-    except (OSError, ValueError):
+        out = advancing_mods()
+    except (Unreadable, Refused):
         pass
     if advancing_only:
         return out
@@ -1524,24 +1542,14 @@ def queue_act(op, mod, why, n=None, mods=None, owner_said=None, per_ruling=None,
         return {"act": a, "before": before, "after": _queue_order(_queue_rows(c), mods), "replayed": False}
 
 
-def shipped_advancing():
-    """-> maturation_dispatch.json's advancing list (the queue's base) from the live tick's tree (DISPATCH_ROOT), else
-    this tree: a queue edit renumbers against the list the tick reads (slice review 5). The tick may widen that list
-    with seeded Designer concepts before it applies the queue; those keep their place after the positioned mods."""
-    local = os.path.join(HERE, "maturation_dispatch.json")
-    fixture = settings_path(local)
-    if fixture != local and DISPATCH_ROOT == DEFAULT_DISPATCH_ROOT:
-        path = fixture
-    else:
-        own = os.path.join(DISPATCH_ROOT, "src", "RimMandrake", "rimflow", "maturation_dispatch.json")
-        path = settings_path(own) if os.path.isfile(own) else fixture
-    with open(path, encoding="utf-8") as f:
-        return list(json.load(f).get("advancing") or [])
+def shipped_advancing(p=None):
+    """-> the advancing list from its one home in the control store (`queue` table / `mod_pipeline.advancing`)."""
+    return advancing_mods(p=p)
 
 
 def cmd_queue(o):
-    mods = shipped_advancing()
     if not o.op or o.op == "list":
+        mods = shipped_advancing()
         c = read()
         try:
             rows = _queue_rows(c)
@@ -1560,6 +1568,7 @@ def cmd_queue(o):
     if not sc.startswith("mod:"):
         raise Refused("pipe queue takes a mod, not %s" % sc)
     m = sc[4:]
+    mods = shipped_advancing()
     r = queue_act(o.op, m, o.why or "", n=o.n, mods=mods, owner_said=o.owner_said, per_ruling=o.per_ruling,
                   idem=o.idem)
     if r["replayed"]:

@@ -224,11 +224,14 @@ def last_filled_mod():
 
 
 def advancing():
-    """-> the mods the Maturation Pipeline advances (maturation_dispatch.json `advancing`); [] when unreadable."""
+    """-> the mods the Maturation Pipeline advances (from the control store's queue/settings); [] when unreadable."""
+    rf = os.path.abspath(os.path.join(HERE, "..", "..", "rimflow"))
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import control as C
     try:
-        with open(settings_path(os.path.join(HERE, "..", "..", "rimflow", "maturation_dispatch.json")), encoding="utf-8") as f:
-            return [m for m in json.load(f).get("advancing") or [] if isinstance(m, str)]
-    except (OSError, ValueError, AttributeError):
+        return [m for m in C.advancing_mods() if isinstance(m, str)]
+    except (C.Unreadable, C.Refused, OSError, ValueError, AttributeError):
         return []
 
 

@@ -42,6 +42,7 @@ UNRUN = []
 TMP = tempfile.mkdtemp(prefix="selftest-control-")
 DB = os.path.join(TMP, "c.db")
 os.environ["RM_CONTROL_DB"] = DB
+os.environ["RM_CONTROL_UNSEEDED"] = "1"
 os.environ["RM_CONTROL_MODS"] = "Graffiti,Cauldron,Pyrelands"
 os.environ["RM_CONTROL_TICK_UNIT"] = ""
 os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "md")
@@ -1559,6 +1560,8 @@ def t_queue():
     """Slice 3 (RIMMANDRAKE_ADD_PIPE_QUEUE_VERBS_QUEUE_VIEW_PRINTS_MEGABYTES): `pipe queue` keeps order and membership
     apart (critique 23) in this store, and the tick's advancing list reads it."""
     fresh()
+    import control_settings as CS
+    CS.seed_fixture_store(DB, steps=("mod-pipeline-steering",))
     ship = ["Pyrelands", "Graffiti", "Cauldron"]
     check(C.queue_apply(ship) == ship, "no queue act: the shipped advancing order, unchanged")
     C.queue_act("top", "Cauldron", "first", mods=ship)
@@ -1628,7 +1631,9 @@ def t_queue():
           "the compact queue view: running or touched today, at most 25, no prose, says --full",
           (out.count("## "), len(out), out[-200:]))
     import pipeline_control as PC     # slice review 18: the retained `pipeline_control.py show` reads this store's queue
+    import control_settings as CS
     fresh()
+    CS.seed_fixture_store(DB, steps=("mod-pipeline-steering",))
     ship = C.shipped_advancing()
     C.queue_act("top", ship[-1], "queue probe", mods=ship)
     q = [x for x in PC.do_show(PC.Ctx()) if x.startswith("queue")]
@@ -1843,17 +1848,12 @@ def t_slices_review():
     except C.Refused:
         got = "refused"
     check(got == "refused", "slice review 20: pipe grant all look is refused (a mod only)", got)
-    real_root = C.DISPATCH_ROOT
-    d = os.path.join(TMP, "dispatch_tree", "src", "RimMandrake", "rimflow")
-    os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, "maturation_dispatch.json"), "w") as f:
-        json.dump({"advancing": ["X", "Y", "Z"]}, f)
-    C.DISPATCH_ROOT = os.path.join(TMP, "dispatch_tree")
-    try:
-        base = C.shipped_advancing()
-    finally:
-        C.DISPATCH_ROOT = real_root
-    check(base == ["X", "Y", "Z"], "slice review 5: queue verbs edit the live tick tree's shipped list", base)
+    import control_settings as CS
+    fresh()
+    CS.seed_fixture_store(DB, steps=("mod-pipeline-steering",))
+    CS.set_values({"mod_pipeline.advancing": ["X", "Y", "Z"]}, "slice review 5 test", p=DB)
+    base = C.shipped_advancing()
+    check(base == ["X", "Y", "Z"], "slice review 5: queue verbs read the store's advancing list", base)
     fresh()
     C.set_account("Graffiti", "coverage_runs", -5, "forgive", verb="add", measured=1)
     r = C.set_account("Graffiti", "coverage_runs", 1, "one more", verb="add", measured=1)

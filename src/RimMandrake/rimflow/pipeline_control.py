@@ -377,11 +377,16 @@ class Ctx:
 
     def cfg(self):
         if self._cfg is None:
+            self._imp()
+            import control as C
+            import control_settings as S
             try:
                 with open(settings_path(os.path.join(self.root, "src", "RimMandrake", "rimflow", "maturation_dispatch.json")),
                           encoding="utf-8") as f:
-                    self._cfg = json.load(f)
-            except (OSError, ValueError):
+                    raw = json.load(f)
+                self._cfg = S.overlay_step("mod-pipeline-steering", raw)
+                self._cfg["advancing"] = C.advancing_mods()
+            except (OSError, ValueError, C.Unreadable, C.Refused):
                 self._cfg = {}
         return self._cfg
 

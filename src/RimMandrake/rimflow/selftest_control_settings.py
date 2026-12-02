@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 from threading import Barrier
 from unittest.mock import patch
 
+os.environ["RM_CONTROL_UNSEEDED"] = "1"
 import control as C
 import control_settings as S
 
@@ -183,6 +184,10 @@ def t_a_write_is_checked_against_its_declaration(tmp):
     code, output = command(C.main, "set", "--help")
     assert code == C.OK and "NAME VALUE" in output and "MOD RESOURCE N" in output, output
     assert not S.handles_set(["Graffiti", "coverage_runs", "1", "--by-card", "CARD", "--why", WHY])
+    assert S._NARROWED_ROW.checked({"setting": "a", "now": 1, "usual": 2, "what": "x"})["now"] == 1
+    for bad_row in ({}, {"setting": "a", "now": 1, "usual": 2}, {"setting": "a", "now": float("nan"), "usual": 2, "what": "x"},
+                    {"setting": "a", "now": 1, "usual": 2, "what": "x", "reach": "bogus"}):
+        refused(ValueError, lambda r=bad_row: S._NARROWED_ROW.checked(r))
     for name, text, value in (("lane.ratio", "2", 2.0), ("lane.note", "false", "false"),
                               ("lane.mode", "hold", "hold"), ("lane.tags", '["a"]', ["a"]),
                               ("lane.weights", '{"probe": 3}', {"probe": 3})):
@@ -660,21 +665,27 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
     import lane_sweep as LS
     import list_dispatch as LD
     import machine_line as ML
+    import maturation_dispatch as MD
     import settings_source as SS
 
     fixture_file = SS.PIPELINE_FIXTURE / "rimflow/list_dispatch.json"
+    mod_fixture = SS.PIPELINE_FIXTURE / "rimflow/maturation_dispatch.json"
     old_cfg = json.loads(fixture_file.read_text(encoding="utf-8"))
+    old_mod_cfg = json.loads(mod_fixture.read_text(encoding="utf-8"))
     stage = tmp / "stage"
-    src_copy = stage / "src/RimMandrake/rimflow/list_dispatch.json"
-    src_copy.parent.mkdir(parents=True)
-    src_copy.write_text(fixture_file.read_text(encoding="utf-8"), encoding="utf-8")
+    for src_rel, fx_path in (("src/RimMandrake/rimflow/list_dispatch.json", fixture_file),
+                             ("src/RimMandrake/rimflow/maturation_dispatch.json", mod_fixture)):
+        dst = stage / src_rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(fx_path.read_text(encoding="utf-8"), encoding="utf-8")
 
     db = tmp / "migrated.db"
     C.init(db)
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
             patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
         S.migrate("ticket-lane-steering", root=stage)
-        # Direct readers: store-backed config equals pre-move file on every migrated key.
+        S.migrate("mod-pipeline-steering", root=stage)
+        # Step 1 direct readers: store-backed config equals pre-move file on every migrated key.
         store_cfg = LD.load_cfg()
         for d in PRODUCTION_DECLARATIONS.values():
             if d.step == "ticket-lane-steering":
@@ -684,6 +695,25 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
         reading = {"load1": 15.0, "load5": 14.5, "load15": 14.0, "cores": 14}
         assert ML.over_line(reading) == ML.over_line(reading, old_cfg)
         assert ML.hand_hold(reading) == ML.hand_hold(reading, old_cfg)
+        # Step 1 fresh-reader fixes: pause CLI requires --why, and writes directly to control.db when given --why.
+        rc_no_why, out_no_why = command(LD.main, "pause", "off")
+        assert rc_no_why == 2 and "--why" in out_no_why and S.setting("ticket_lane.code_review_pause.on") is True, out_no_why
+        rc_ok, out_ok = command(LD.main, "pause", "off", "--why", "test lift")
+        assert rc_ok == 0 and S.setting("ticket_lane.code_review_pause.on") is False, out_ok
+        rc_on, _ = command(LD.main, "pause", "on", "--why", "test restore")
+        assert rc_on == 0 and S.setting("ticket_lane.code_review_pause.on") is True
+        # Step 2 direct readers: store-backed maturation config + queue table one-home.
+        mod_cfg = MD.load_cfg()
+        for d in PRODUCTION_DECLARATIONS.values():
+            if d.step == "mod-pipeline-steering":
+                assert S._source_value(mod_cfg, d.key) == S._source_value(old_mod_cfg, d.key), d.name
+        assert C.advancing_mods(p=db) == old_mod_cfg["advancing"]
+        last_mod = old_mod_cfg["advancing"][-1]
+        C.queue_act("top", last_mod, "test queue priority", mods=old_mod_cfg["advancing"], p=db)
+        assert MD.load_cfg()["advancing"][0] == last_mod
+        # Restore original order in queue for sweep comparison.
+        S.set_values({"mod_pipeline.advancing": old_mod_cfg["advancing"]}, "restore order", p=db)
+        assert MD.load_cfg()["advancing"] == old_mod_cfg["advancing"]
         # Lane sweep: compare launch decisions with old file vs migrated store across representative regimes.
         regimes = ("idle", "block", "chain", "load_held", "load_burst", "home")
         LS._MEMO.clear()
@@ -695,14 +725,16 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
         assert file_res["findings"] == store_res["findings"] == [], (file_res["findings"], store_res["findings"])
         assert file_res["cases"] == store_res["cases"], (file_res["cases"], store_res["cases"])
         assert file_res["bundles"] == store_res["bundles"]
-        # Tick sweep: compare mod launch decisions with old file vs migrated store (isolated child process).
+        # Tick sweep: compare mod launch decisions with old files vs migrated store (isolated child process).
         tick_probe = (
             "import json, os, sys; from pathlib import Path; from unittest.mock import patch\n"
             "sys.path[:0] = [sys.argv[1], sys.argv[2]]\n"
-            "import tick_sweep as TS, list_dispatch as LD\n"
+            "import tick_sweep as TS, list_dispatch as LD, maturation_dispatch as MD\n"
             "old_cfg = json.loads(Path(sys.argv[3]).read_text(encoding='utf-8'))\n"
+            "old_mod = json.loads(Path(sys.argv[4]).read_text(encoding='utf-8'))\n"
             "reg = TS.grid(quick=True)[0]\n"
-            "with patch.object(LD, 'load_cfg', lambda path=None: json.loads(json.dumps(old_cfg))):\n"
+            "with patch.object(LD, 'load_cfg', lambda path=None: json.loads(json.dumps(old_cfg))), \\\n"
+            "     patch.object(MD, 'load_cfg', lambda path=None: json.loads(json.dumps(old_mod))):\n"
             "    f_tick = TS.run_regime(reg, hours=4)\n"
             "s_tick = TS.run_regime(reg, hours=4)\n"
             "assert f_tick['stuck'] == s_tick['stuck'] == [], (f_tick['stuck'], s_tick['stuck'])\n"
@@ -711,11 +743,11 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
         import time_budget
         tick_run = subprocess.run(
             [sys.executable, "-c", tick_probe, str(ROOT / "src/RimMandrake/Utils"),
-             str(ROOT / "src/RimMandrake/rimflow"), str(fixture_file)],
+             str(ROOT / "src/RimMandrake/rimflow"), str(fixture_file), str(mod_fixture)],
             capture_output=True, text=True, timeout=time_budget.CALL_S,
         )
         assert tick_run.returncode == 0, tick_run.stdout + tick_run.stderr
-        # Unreadable / missing store stops readers cleanly (never falls back to a default).
+        # Unreadable / missing store stops launch readers cleanly, and status/alarm readers return UNMEASURED/(None, why).
         empty_db = tmp / "empty.db"
         C.init(empty_db)
         with patch.dict(os.environ, {"RM_CONTROL_DB": str(empty_db)}):
@@ -723,15 +755,22 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
             refused(S.SettingMissing, lambda: LD._pause_setting(), "ticket_lane.code_review_pause.on")
             refused(S.SettingMissing, lambda: LD._game_pause_setting(), "ticket_lane.game_work_pause.on")
             refused(S.SettingMissing, lambda: ML.line_of(14), "ticket_lane.machine_load_per_core")
+            refused(S.SettingMissing, lambda: MD.load_cfg(), "mod_pipeline.")
+            refused(S.SettingMissing, lambda: C.advancing_mods(), "mod_pipeline.advancing")
+            assert ML.alarm_line_of(14)[0] is None and "MISSING" in ML.alarm_line_of(14)[2]
+            assert ML.sustained_over(reading)[0] is None and "MISSING" in ML.sustained_over(reading)[1]
+            rc_st, out_st = command(lambda _a: LD._claude_status())
+            assert rc_st == 2 and "UNMEASURED" in out_st, (rc_st, out_st)
 
 
 def t_a_migrated_key_leaves_its_file_in_the_same_commit(tmp):
-    """Census reports no legacy readers on the real repo's Python sources, and catches planted unmoved keys and legacy
-    readers on a fixture repo while ignoring unrelated dicts and unmigrated sibling keys (code_review_pause.id_patterns)."""
+    """Census reports no legacy readers on the real repo's Python sources for all migrated steps, and catches planted
+    unmoved keys and legacy readers on a fixture repo while ignoring unrelated dicts and unmigrated sibling keys."""
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
-        step_decls = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == "ticket-lane-steering"]
-        legacy = list(S._legacy_readers(ROOT, S._tracked(ROOT), step_decls))
-        assert not legacy, legacy
+        for step_name in ("ticket-lane-steering", "mod-pipeline-steering"):
+            step_decls = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == step_name]
+            legacy = list(S._legacy_readers(ROOT, S._tracked(ROOT), step_decls))
+            assert not legacy, (step_name, legacy)
         # Build a scratch git repo mimicking post-move list_dispatch.json and test clean + planted faults.
         repo = tmp / "repo"
         (repo / "src/RimMandrake/rimflow").mkdir(parents=True)

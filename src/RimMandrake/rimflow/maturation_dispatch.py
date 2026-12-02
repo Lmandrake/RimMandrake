@@ -198,7 +198,8 @@ def wt(tokens):
     return "≈%s weighted tokens" % ("%.1fM" % (n / 1e6) if n >= 1e6 else "%dk" % round(n / 1e3) if n >= 1e3 else n)
 
 
-CFG_PATH = os.path.join(HERE, "maturation_dispatch.json")
+_DEFAULT_CFG_PATH = os.path.join(HERE, "maturation_dispatch.json")
+CFG_PATH = _DEFAULT_CFG_PATH
 ALARM_NAME = "OPS_MATURATION_IDLE_ADVANCING_MOD"
 CLONE_ALARM_NAME = "OPS_DISPATCH_CLONE_BEHIND_UNSTICK"     # ops_watch_rules.json: maturation.clone_behind_min > 15
 ITEM = "RIMMANDRAKE_WIRE_DISPATCH_TO_LAUNCH_BUILDERS_MODS_SAT_IDLE"
@@ -208,9 +209,21 @@ ONES = ("ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE THI
 TENS = "_ _ TWENTY THIRTY FORTY FIFTY SIXTY SEVENTY EIGHTY NINETY".split()
 
 
-def load_cfg(path=CFG_PATH):
+def _load_json_file(path):
     with open(settings_path(path), encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_cfg(path=None):
+    if path is not None and os.path.abspath(os.fspath(path)) != os.path.abspath(_DEFAULT_CFG_PATH):
+        return _load_json_file(path)
+    with open(settings_path(_DEFAULT_CFG_PATH), encoding="utf-8") as f:
+        raw = json.load(f)
+    import control as C
+    import control_settings as S
+    out = S.overlay_step("mod-pipeline-steering", raw)
+    out["advancing"] = C.advancing_mods()
+    return out
 
 
 def sdir():

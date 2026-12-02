@@ -16,6 +16,7 @@ sys.path.insert(0, HERE)
 FAILS = []
 TMP = tempfile.mkdtemp(prefix="selftest-acts-export-")
 os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "unused.db")
+os.environ["RM_CONTROL_UNSEEDED"] = "1"
 os.environ["RM_CONTROL_MODS"] = "Graffiti,Cauldron,Pyrelands"
 os.environ["RM_CONTROL_TICK_UNIT"] = ""
 import control as C  # noqa: E402

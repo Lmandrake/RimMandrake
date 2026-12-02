@@ -39,6 +39,7 @@ import datetime as dt
 import hashlib
 import os
 import re
+import sys
 import weakref
 from collections import namedtuple
 from typing import Annotated, Literal, Optional
@@ -960,22 +961,21 @@ def _verb_domain():
     return _VERB_DOMAIN[0]
 
 
-_MOD_DOMAIN = []
+_MOD_DOMAIN_CACHE = {}
 
 
 def _mod_domain():
-    """The mods a ceiling release may name: maturation_dispatch.json's advancing list (release refuses any other)."""
-    if not _MOD_DOMAIN:
-        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        try:
-            import json
-            path = os.path.join(root, "rimflow", "maturation_dispatch.json")
-            with open(C.settings_path(path), encoding="utf-8") as fh:
-                mods = json.load(fh).get("advancing") or []
-        except (OSError, ValueError):
-            mods = []
-        _MOD_DOMAIN.append(tuple(sorted(m for m in mods if isinstance(m, str) and re.fullmatch(r"[A-Za-z]{2,40}", m))))
-    return _MOD_DOMAIN[0]
+    """The mods a ceiling release may name: the advancing list from the control store (release refuses any other)."""
+    rf = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import control as CTL
+    try:
+        mods = CTL.advancing_mods()
+    except (CTL.Unreadable, CTL.Refused, OSError, ValueError):
+        mods = []
+    dom = tuple(sorted(m for m in mods if isinstance(m, str) and re.fullmatch(r"[A-Za-z]{2,40}", m)))
+    return _MOD_DOMAIN_CACHE.setdefault(dom, dom)
 
 
 def _page(ids):
