@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "59a5b7a4bdbefc376600ea1ef46c0588f9fe3e7f4c99999637b1b176ce531b5a",
+  "mod": "ExplosiveKnockback",
+  "version": "0.2.0",
+  "subject": "Check the remaining distance in the goods rebound journal",
+  "paths": [
+    "design/concepts/ExplosiveKnockback/checks/selftest_rebound_journal_remainder.py"
+  ],
+  "reads": [
+    "gemini"
+  ],
+  "offline": {
+    "design/concepts/ExplosiveKnockback/checks/selftest_rebound_journal_remainder.py": {
+      "ran": true,
+      "result": "PASS",
+      "rc": 0,
+      "last": "PASS: the goods rebound journal records the current remainder",
+      "command": "python3 design/concepts/ExplosiveKnockback/checks/selftest_rebound_journal_remainder.py",
+      "build": "1258805b8214d2e33d94",
+      "at": "2026-12-02T00:22:20+00:00",
+      "margins": [],
+      "seconds": 0.022
+    }
+  },
+  "visual": false,
+  "deferred": [],
+  "at": "2026-12-02T00:23:04+00:00"
+}
