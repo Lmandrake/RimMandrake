@@ -310,6 +310,10 @@ def t_view_ids_is_exactly_what_the_file_holds():
     render.render(quiet=True)
     world, _ = render.build()
     got = render.view_ids(world, "BENCH")
+    txt = open(os.path.join(render.PREVIEW, "BENCH.md"), encoding="utf-8").read()
+    all_heads = headings(txt)
+    assert len(all_heads) == len(set(all_heads)), (
+        "view_sections is not a disjoint partition — duplicate headings: %s" % all_heads)
     on_disk = render.queue_item_ids(os.path.join(render.PREVIEW, "BENCH.md"))
     assert got == on_disk, (
         "view_ids() and the rendered file disagree — the second partition is back.\n"
@@ -345,6 +349,49 @@ def t_read_time_released_block_is_in_next_not_blocked():
     assert "RELEASED_WAITER_1" not in headings(txt, "BLOCKED"), (
         "a read-time-released block was offered in NEXT and still listed in BLOCKED")
     assert headings(txt).count("RELEASED_WAITER_1") == 1, headings(txt)
+
+
+def t_blocked_doing_item_moves_out_of_in_progress():
+    """`IN PROGRESS` says `rimflow block` moves items, and `view_sections` is THE ONE PARTITION."""
+    file_item("STARTED_THEN_BLOCKED_1", row=1)
+    emit(seat="BENCH", event="start", id="STARTED_THEN_BLOCKED_1")
+    emit(seat="BENCH", event="block", id="STARTED_THEN_BLOCKED_1", reason="waiting on hardware")
+    render.render(quiet=True)
+    txt = view()
+    assert "STARTED_THEN_BLOCKED_1" in headings(txt, "BLOCKED"), txt
+    assert "STARTED_THEN_BLOCKED_1" not in headings(txt, "IN PROGRESS"), (
+        "a blocked doing item stayed in IN PROGRESS as a duplicate:\n" + txt)
+    all_heads = headings(txt)
+    assert all_heads.count("STARTED_THEN_BLOCKED_1") == 1, all_heads
+
+
+def t_lifted_block_appears_in_next_only_not_blocked():
+    """When a blocker closes, `priority.rank` lifts the block into NEXT; the view must not also list it BLOCKED."""
+    file_item("BLOCKER_ITEM_HERE_1", row=1)
+    file_item("BLOCKED_ON_CLOSER_1", row=2)
+    emit(seat="BENCH", event="block", id="BLOCKED_ON_CLOSER_1",
+         reason="needs blocker", on="BLOCKER_ITEM_HERE_1")
+    emit(seat="BENCH", event="close", id="BLOCKER_ITEM_HERE_1", sha="abc1234")
+    render.render(quiet=True)
+    txt = view()
+    assert "BLOCKED_ON_CLOSER_1" in headings(txt, "NEXT"), txt
+    assert "BLOCKED_ON_CLOSER_1" not in headings(txt, "BLOCKED"), (
+        "an item whose blocker closed appeared in both NEXT and BLOCKED:\n" + txt)
+    all_heads = headings(txt)
+    assert all_heads.count("BLOCKED_ON_CLOSER_1") == 1, all_heads
+
+
+def t_dated_wait_is_in_waiting_not_offtarget():
+    """A ready v1 item with a future `wait_until` belongs in WAITING ON A WINDOW, not NOT THIS TARGET."""
+    file_item("DATED_WAIT_ITEM_HERE_1", row=1)
+    emit(seat="BENCH", event="wait", id="DATED_WAIT_ITEM_HERE_1",
+         until="2099-01-01T00:00:00Z", reason="revisit after launch")
+    render.render(quiet=True)
+    txt = view()
+    assert "DATED_WAIT_ITEM_HERE_1" not in headings(txt, "NOT THIS TARGET"), (
+        "a v1 item on a dated wait was misfiled under NOT THIS TARGET:\n" + txt)
+    assert "DATED_WAIT_ITEM_HERE_1" in headings(txt, "WAITING ON A WINDOW"), txt
+    assert "2099-01-01T00:00:00Z" in txt and "revisit after launch" in txt, txt
 
 
 def t_the_drift_table_counts_the_preview_not_every_item_ever_owned():
