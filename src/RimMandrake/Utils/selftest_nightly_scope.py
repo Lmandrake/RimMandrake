@@ -157,6 +157,27 @@ states["rm-other.timer"] = "inactive"
 check("4 timers_guard: the held timers are covered, an unheld stopped timer still alarms",
       TG.judge(states, TG.held_covered()) == {"rm-other.timer": "inactive (stopped, not failed)"},
       TG.judge(states, TG.held_covered()))
+# Regression: an open episode for rm-other.timer must clear (and post recovery) when rm-other.timer returns active,
+# even while held timers stay inactive; otherwise timers_guard.json stays OPEN forever and suppresses future alarms.
+_filed = []
+
+
+def _tg_filer(todo, conf):
+    _filed.extend(todo)
+    return {a["name"]: None for a in todo}
+
+
+_ids = set()
+_st1 = TG.check(1_800_000_000.0, _tg_filer, _ids, states, TG.held_covered())
+_recovered = dict(states, **{"rm-other.timer": "active"})
+_st2 = TG.check(1_800_000_600.0, _tg_filer, _ids, _recovered, TG.held_covered())
+_second = dict(_recovered, **{"rm-third.timer": "inactive"})
+_st3 = TG.check(1_800_001_200.0, _tg_filer, _ids, _second, TG.held_covered())
+TG.check(1_800_001_800.0, None, _ids, dict(_second, **{"rm-third.timer": "active"}), TG.held_covered())
+check("4 timers_guard: open episode clears when its own timer recovers despite held timers staying inactive",
+      _st1.get("state") == "OPEN" and _st2 == {} and any(x.get("note_only") for x in _filed)
+      and _st3.get("state") == "OPEN" and sum(1 for x in _filed if not x.get("note_only")) == 2,
+      (_st1.get("state"), _st2, _filed))
 import deadman_check as DC   # noqa: E402
 check("4 deadman: a held timer's promise is excused, not an outage",
       DC.excused("unit=rm-selftests-nightly.timer max_age=75h", runner=fake)

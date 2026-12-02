@@ -273,8 +273,10 @@ def check(now, filer, ids=None, states=None, resume_armed=None):
     conf = OW.alarm_conf(OW.load_rules())
     todo = []
     if not bad:
-        if st and tolerated:
-            return st      # inactive only under a pending restart: neither recovery nor a new alarm; keep the episode
+        ep = st.get("timers") or []
+        still_down = any(states.get(t) == "inactive" for t in ep) if ep else tolerated
+        if st and still_down:
+            return st      # episode's timer still inactive under a pending restart: neither recovery nor a new alarm
         if st:
             if st.get("item") and filer:
                 filer([{"note_only": True, "item": st["item"], "name": "note:timers",
