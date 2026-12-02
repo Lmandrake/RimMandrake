@@ -3099,8 +3099,12 @@ def _schedule():
         if override:
             with open(settings_path(override), encoding="utf-8") as f:
                 return json.load(f)
+        import control as C
         import dispatcher as D
-        return D.load_schedule()
+        try:
+            return D.load_schedule()
+        except (C.Unreadable, C.Refused, D.ScheduleInvalid):
+            return {}
     except (OSError, ValueError):
         return {}
 

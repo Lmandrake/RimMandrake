@@ -33,24 +33,31 @@ last() {  # the highest message number in a folder; 0 when it holds none
 }
 
 store() {  # store stdin as the next message of folder $1; print its number
-  local dir="$1" tmp n
+  local dir="$1" tmp n rc
   tmp=$(mktemp "$dir/.in.XXXXXX") || { echo "COULD NOT LOOK: cannot write in $dir" >&2; return 2; }
-  head -c $((MAX_BYTES + 1)) > "$tmp"
+  head -c $((MAX_BYTES + 1)) > "$tmp" || { rm -f "$tmp"; echo "COULD NOT LOOK: cannot write temp file in $dir" >&2; return 2; }
   if [ ! -s "$tmp" ]; then rm -f "$tmp"; echo "REFUSED: the message is empty; send the text on stdin" >&2; return 64; fi
   if [ "$(wc -c < "$tmp")" -gt "$MAX_BYTES" ]; then
     rm -f "$tmp"; echo "REFUSED: the message is over $MAX_BYTES bytes; put the long part in git and send its path" >&2; return 64
   fi
   (
-    flock 9
-    n=$(( $(last "$dir") + 1 ))
-    mv "$tmp" "$dir/$n.md" && echo "$n"
+    flock 9 || { echo "COULD NOT LOOK: cannot lock $dir/.lock" >&2; exit 2; }
+    n=$(( 10#$(last "$dir") + 1 ))
+    mv "$tmp" "$dir/$n.md" || { echo "COULD NOT LOOK: cannot move message into $dir/$n.md" >&2; exit 2; }
+    echo "$n"
   ) 9> "$dir/.lock"
+  rc=$?
+  if [ "$rc" -ne 0 ]; then
+    rm -f "$tmp"
+    return 2
+  fi
 }
 
-show_from() {  # print every message of $OUT numbered above $1
-  local since="$1" n
+show_from() {  # print every message of $OUT numbered above $1 (and at most $2 when given)
+  local since="$1" upto="${2:-}" n
   for n in $(ls "$OUT" 2>/dev/null | sed -n 's/^\([0-9][0-9]*\)\.md$/\1/p' | sort -n); do
-    [ "$n" -gt "$since" ] || continue
+    [ "$((10#$n))" -gt "$((10#$since))" ] || continue
+    if [ -n "$upto" ] && [ "$((10#$n))" -gt "$((10#$upto))" ]; then continue; fi
     printf '=== MESSAGE %s FROM THE CONDUCTOR (written %s) ===\n' "$n" "$(date -r "$OUT/$n.md" '+%Y-%m-%d %H:%M:%S %Z')"
     cat "$OUT/$n.md"; printf '\n=== END %s ===\n' "$n"
   done
@@ -73,13 +80,14 @@ case "${1:-}" in
     ;;
   hear)
     since=$(number "${2:-0}") || exit 64
-    show_from "$since"; echo "LAST $(last "$OUT")"
+    upto=$(last "$OUT")
+    show_from "$since" "$upto"; echo "LAST $upto"
     ;;
   follow)
     since=$(number "${2:-0}") || exit 64
     while true; do
       now=$(last "$OUT")
-      if [ "$now" -gt "$since" ]; then show_from "$since"; since="$now"; fi
+      if [ "$((10#$now))" -gt "$((10#$since))" ]; then show_from "$since" "$now"; since="$now"; fi
       sleep 5
     done
     ;;

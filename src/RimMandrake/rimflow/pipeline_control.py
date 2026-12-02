@@ -894,13 +894,16 @@ def do_show(ctx, mod=None):
         if HERE not in sys.path:
             sys.path.insert(0, HERE)
         import mod_owner_hold as OH
-        holds = OH.load(os.environ.get("RM_OWNER_HOLD_FILE") or OH.PATH)    # his own list; pipe's offs are below
+        hold_file = os.environ.get("RM_OWNER_HOLD_FILE")
+        holds = OH.load(hold_file) if hold_file else {m: h for m, h in OH.load().items() if not h.get("control")}    # his own list; pipe's offs are below
     except Exception as e:      # noqa: BLE001  shown, never read as "no holds"
         holds = None
         out.append("owner hold list: %s (%s)" % (UNM, e))
+    ctrl_scopes = {r["scope"] for r in sw}
     for m in mods:
         why = off(mod=m)
-        onoff = "OFF" if why else "HELD" if holds and m in holds else "?" if holds is None else "ON"
+        ctrl_off = "all" in ctrl_scopes or ("mod:" + m) in ctrl_scopes
+        onoff = "OFF" if ctrl_off else "HELD" if holds and m in holds else "?" if holds is None else "ON"
         cells = []
         for res, (lab, doc, _f, _r) in RESOURCES.items():
             r = reading(ctx, m, res, st)
