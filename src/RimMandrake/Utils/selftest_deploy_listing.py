@@ -81,6 +81,9 @@ def t_enomem_listing_is_retried():
 def t_a_listing_that_still_fails_is_named_not_skipped():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
+        missing = root / "absent_mod"
+        for walk in walks(missing):
+            assert walk() == {}, f"absent mod root {missing} did not return empty inventory"
         folder = file_in(root).parent
         matches = folder_matcher(folder)
         real_scandir = os.scandir
