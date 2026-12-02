@@ -16,12 +16,13 @@ def main():
     if harmony is None:
         print('FAIL required installed Harmony input missing: '+str(harmony_root))
         return 1
-    rc, record = winbuild.stage_build(project, stage_name='HugeThingsTrunkDoorsSelfTest',
-        extra=['/p:HarmonyDll='+winbuild.win(str(harmony))])
-    if rc:
-        return rc
-    dll = winbuild.staged_win(record, os.path.dirname(project))+'\\bin\\Release\\net8.0\\TrunkDoors.dll'
-    return winbuild.run_interop([winbuild.dotnet_exe(), dll], cwd=record['stage'], timeout=None)
+    with winbuild.exclusive('HugeThingsTrunkDoorsSelfTest'):
+        rc, record = winbuild.stage_build(project, stage_name='HugeThingsTrunkDoorsSelfTest',
+            extra=['/p:HarmonyDll='+winbuild.win(str(harmony))])
+        if rc:
+            return rc
+        dll = winbuild.staged_win(record, os.path.dirname(project))+'\\bin\\Release\\net8.0\\TrunkDoors.dll'
+        return winbuild.run_interop([winbuild.dotnet_exe(), dll], cwd=record['stage'], timeout=None)
 
 
 if __name__ == '__main__':
