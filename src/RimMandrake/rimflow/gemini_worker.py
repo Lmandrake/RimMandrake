@@ -257,6 +257,7 @@ def replay_claims(records):
     open_takes = {}  # ticket -> list of active take records in file order
     ended_by_ticket = {}
     last_hb = {}
+    last_landed = {}
     stalled = {}
     landed = []
     handed_back = []
@@ -282,6 +283,9 @@ def replay_claims(records):
             if outcome == "landed":
                 stalled[tid] = 0
                 landed.append(rec)
+                ts = parse_iso(rec.get("time"))
+                if ts is not None:
+                    last_landed[tid] = ts
             elif outcome == "handed_back":
                 stalled[tid] = 0
                 handed_back.append(rec)
@@ -302,6 +306,7 @@ def replay_claims(records):
         "open_takes": open_takes,
         "ended_by_ticket": ended_by_ticket,
         "last_hand_back_ts": last_hb,
+        "last_landed_ts": last_landed,
         "stalled_streak": stalled,
         "landed": landed,
         "handed_back": handed_back,
@@ -393,11 +398,9 @@ def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_fil
     if FACTION_RX.search(combined):
         return "faction work is refused on Work Desktop"
 
-    if hands_off_globs:
-        # Check changed files (before landing) or paths explicitly named in title/prose (never the read-only effect command).
-        prose_and_title = "\n".join(filter(None, [getattr(item, "title", ""), prose or ""]))
-        paths_to_check = list(changed_files) if changed_files else _text_paths(prose_and_title)
-        hits = matching_hands_off(paths_to_check, hands_off_globs)
+    if hands_off_globs and changed_files:
+        # Enforce hands_off.txt on actual changed files (never false-positive on read-only CLI references in ticket prose).
+        hits = matching_hands_off(list(changed_files), hands_off_globs)
         if hits:
             return "touches hands_off.txt path(s): %s" % ", ".join(hits[:5])
 
@@ -439,6 +442,12 @@ def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=
             if ev_ts is None or ev_ts <= hb_ts:
                 skipped.append((it, "already handed back at %s" % iso_utc(hb_ts)))
                 continue
+        landed_ts = cstate["last_landed_ts"].get(it.id)
+        if landed_ts is not None:
+            ev_ts = latest_ticket_event_ts(events, it.id)
+            if ev_ts is None or ev_ts <= landed_ts:
+                skipped.append((it, "already landed at %s (waiting for Archmagi timer to close)" % iso_utc(landed_ts)))
+                continue
 
         if cstate["stalled_streak"].get(it.id, 0) >= STALL_STREAK_COUNT:
             hand_backs.append((it, "two sessions in a row left with no landed commit and no new log entry"))
@@ -455,7 +464,7 @@ def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=
     return {"eligible": eligible, "hand_backs": hand_backs, "skipped": skipped}
 
 
-def build_brief(item, prose=None, rules_text=RULES_OF_WORK):
+def build_brief(item, prose=None, rules_text=RULES_OF_WORK, hands_off_globs=()):
     """Build the session prompt brief for one marked ticket."""
     parts = [
         "# Marked Ticket: %s" % item.id,
@@ -470,6 +479,13 @@ def build_brief(item, prose=None, rules_text=RULES_OF_WORK):
         "## Outcome Check",
         "`%s`" % (getattr(item, "effect", None) or "(none)"),
         "",
+    ])
+    if hands_off_globs:
+        parts.append("## Held Paths (do NOT modify; reading or running read-only commands is fine)")
+        for g in hands_off_globs:
+            parts.append("- `%s`" % g)
+        parts.append("")
+    parts.extend([
         "## Rules of the Work",
         rules_text.strip(),
         "",
@@ -979,7 +995,7 @@ def _flush_print(line):
 def _default_events_reader(repo):
     ledger = os.path.join(repo, "infrastructure", "state", "ledger", "events.jsonl")
     if os.path.exists(ledger) or os.path.isdir(os.path.join(repo, "infrastructure", "state", "ledger", "events")):
-        return rim_model.read(ledger)
+        return rim_model.read_clone(ledger)
     return rim_model.read()
 
 
@@ -1061,8 +1077,26 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
 
     it = claimed["item"]
     claim_id = claimed["claim_id"]
+    eff_fn = effect_runner or run_effect_check
+
+    # 5c-pre. If the outcome check already holds before any session runs, do not burn a session.
+    pre_verdict, _pre_out = eff_fn(it.effect, repo)
+    if pre_verdict == "holds":
+        end_now = now_fn()
+        append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                         now=end_now, outcome="landed", reason="outcome check already holds",
+                         sha=None, log_lines_delta=1)
+        append_log_entry(repo, "%s   %s" % (it.id, fmt_pacific(end_now)), [
+            "result: ALREADY HOLDS",
+            "sha: none (already satisfied on main; waiting for Archmagi timer to close)",
+            "machine: %s" % machine,
+        ])
+        write_status(repo, end_now, ticket_in_hand=None, claims_records=read_claims(claims_path))
+        pub("gemini-worker: %s outcome check already holds" % it.id, [CLAIMS_REL, LOG_REL, STATUS_REL])
+        return {"action": "landed", "ticket": it.id, "sha": None, "already_held": True}
+
     prose = prose_fn(it.id)
-    brief = build_brief(it, prose=prose)
+    brief = build_brief(it, prose=prose, hands_off_globs=hands_off_globs)
     session_dir = os.path.join(state_dir, "sessions", it.id, str(int(now_fn())))
     log_before = count_log_lines(repo)
 
@@ -1152,7 +1186,6 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
             return {"action": "handed_back", "ticket": it.id, "reason": why}
 
     # 5g. Verify outcome check locally
-    eff_fn = effect_runner or run_effect_check
     verdict, eff_out = eff_fn(it.effect, repo)
     log_after = count_log_lines(repo)
     log_delta = max(0, log_after - log_before)

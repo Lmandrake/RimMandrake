@@ -39,6 +39,14 @@ def _gw():
     return GW
 
 
+def _fails_then_holds(ok_msg="ok"):
+    calls = [0]
+    def _run(eff, repo):
+        calls[0] += 1
+        return ("fails", "not yet") if calls[0] == 1 else ("holds", ok_msg)
+    return _run
+
+
 def _ev_file(iid, title="Small offline refactor", needs="offline", provider="gemini",
              effect="cmd:python3 src/selftest_example.py", ts=TS_EARLY):
     ev = {
@@ -130,6 +138,20 @@ def t_marked_ticket_selector_picks_only_eligible_gemini_offline_work():
     ]
     res_needs = GW.select_marked_tickets(ev_needs_fix, claims_hb, hands_off_globs=[], held_mods=[], now=NOW)
     assert [it.id for it in res_needs["eligible"]] == ["RM_NEEDS_FIXED"], res_needs
+
+    # Already-landed ticket is skipped while waiting for Archmagi timer to close it
+    claims_landed = [
+        {"event": "take", "ticket": "RM_DONE_WAIT", "machine": "WorkDesktop", "time": TS_MID, "claim_id": "l1"},
+        {"event": "end", "ticket": "RM_DONE_WAIT", "machine": "WorkDesktop", "time": TS_MID, "claim_id": "l1",
+         "outcome": "landed", "reason": "outcome check holds", "sha": "abc1234", "log_lines_delta": 1},
+    ]
+    res_landed = GW.select_marked_tickets([_ev_file("RM_DONE_WAIT", ts=TS_EARLY)], claims_landed, now=NOW)
+    assert not res_landed["eligible"] and any(it.id == "RM_DONE_WAIT" for it, _ in res_landed["skipped"]), res_landed
+
+    # Read-only reference to a held path in ticket title (e.g. `cli.py show`) must NOT falsely refuse the ticket
+    ev_ro = [_ev_file("RM_RO_CLI", title="Read-only audit via python3 src/RimMandrake/rimflow/cli.py show <ID>")]
+    res_ro = GW.select_marked_tickets(ev_ro, [], hands_off_globs=["src/RimMandrake/rimflow/cli.py"], now=NOW)
+    assert [it.id for it in res_ro["eligible"]] == ["RM_RO_CLI"], res_ro
 
 
 def t_brief_carries_title_prose_outcome_check_and_rules():
@@ -268,7 +290,7 @@ def t_claim_lands_before_work_and_push_race_takes_next_ticket():
         publisher=pub_fail_fix,
         session_runner=lambda p, m, c, s: {"rc": 0, "answer": "fixed"},
         fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
-        effect_runner=lambda eff, r: ("holds", "ok"),
+        effect_runner=_fails_then_holds("ok"),
         changed_files_reader=lambda: ["src/RimMandrake/rimflow/foo.py"],
         reverter=lambda ps: rev_called.extend(ps),
         resetter=lambda: rst_called.append(1),
@@ -363,7 +385,7 @@ def t_hands_off_blocks_landing_and_reads_fresh_after_sync_and_before_land():
         publisher=fake_publish,
         session_runner=fake_agy,
         fresh_reader=fake_fresh,
-        effect_runner=lambda eff, r: ("holds", "ok"),
+        effect_runner=_fails_then_holds("ok"),
         reverter=fake_revert,
         changed_files_reader=lambda: ["src/RimMandrake/rimflow/newly_held.py"],
     )
@@ -566,7 +588,7 @@ def t_loop_runs_fresh_agy_session_with_storage_outside_repo_and_default_model():
         publisher=e2e_publish,
         session_runner=e2e_session,
         fresh_reader=e2e_fresh_read,
-        effect_runner=lambda eff, r: ("holds", "all green"),
+        effect_runner=_fails_then_holds("all green"),
         changed_files_reader=lambda: ["src/RimMandrake/rimflow/helper_fix.py"],
     )
     assert e2e_out["action"] == "landed" and e2e_out["sha"] == "1234567890", e2e_out
@@ -701,7 +723,7 @@ def t_fresh_read_runs_once_beside_code_fix_without_diff_or_ticket():
             or {"verdict": "CLEAN", "reads": 1, "records": [], "code_files": list(ch)}
         ),
         review_status_runner=lambda act, rel: (call_order.append(("status", act, rel)) or (True, "OK")),
-        effect_runner=lambda eff, r: ("holds", "ok"),
+        effect_runner=_fails_then_holds("ok"),
         changed_files_reader=lambda: [fixed_file],
     )
     assert fr_calls == [[fixed_file]], fr_calls
@@ -726,7 +748,7 @@ def t_fresh_read_runs_once_beside_code_fix_without_diff_or_ticket():
         publisher=lambda msg, paths: (True, "PUBLISHED sha_u", "sha_u"),
         session_runner=lambda p, m, c, s: {"rc": 0, "answer": "fixed"},
         fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "UNMEASURED", "reads": 1, "records": []},
-        effect_runner=lambda eff, r: ("holds", "ok"),
+        effect_runner=_fails_then_holds("ok"),
         changed_files_reader=lambda: [fixed_file],
         reverter=lambda ps: reverted_unm.extend(ps),
     )
