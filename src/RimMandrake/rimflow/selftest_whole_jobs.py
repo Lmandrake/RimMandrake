@@ -613,6 +613,20 @@ def t_work_desktop_transport_keeps_its_cause():
     assert reply and reply["alive"] is None and str(failure) in reply["why"], reply
 
 
+def t_blind_lane_reading_names_the_cause_and_keeps_claims():
+    def unreadable_advice():
+        raise OSError("Codex advice could not be opened")
+
+    claimed = {"state": "queued", "direct": True}
+    state = {"codex_lane": {"items": {ITEM: claimed}}}
+    facts = {"items": {ITEM: {}, "RIMMANDRAKE_OTHER_TICKET": {}}}
+    fx = {"codex_notice": lambda: None, "codex_advice": unreadable_advice}
+    offered, [row] = CL.step({}, state, facts, NOW, fx, True, (True, "open"))
+    assert row["decision"] == "blind" and "OSError" in row["why"], row
+    assert "Codex advice could not be opened" in row["why"], row
+    assert set(offered["items"]) == {"RIMMANDRAKE_OTHER_TICKET"} and claimed["state"] == "queued"
+
+
 def main():
     for test in (t_whole_send_uses_measured_room_and_ticket_order, t_whole_job_disk_floor_reads_each_hosts_pool,
                  t_an_uncertain_send_keeps_one_claim,
@@ -624,7 +638,8 @@ def main():
                  t_remote_pickup_rechecks_archmagi_authority, t_unreceived_remote_send_retries_the_same_attempt,
                  t_routed_start_regions_preserve_gates, t_a_satisfied_route_reaches_no_provider,
                  t_ended_route_retries_a_showing_after_transport_recovers, t_codex_deadline_is_a_hang_guard_result,
-                 t_a_clone_error_returns_a_job_location, t_work_desktop_transport_keeps_its_cause):
+                 t_a_clone_error_returns_a_job_location, t_work_desktop_transport_keeps_its_cause,
+                 t_blind_lane_reading_names_the_cause_and_keeps_claims):
         test()
         print("PASS", test.__name__)
 

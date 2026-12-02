@@ -53,6 +53,7 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
 - **codex_deadline_is_a_hang_guard_result.** A Codex deadline carries the hang guard state through the runner's own measured receipt.
 - **a_clone_error_returns_a_job_location.** A clone creation failure ends the route with the failure and a readable job location.
 - **work_desktop_transport_keeps_its_cause.** An unreadable Work Desktop receipt keeps the claim and shows the cause.
+- **blind_lane_reading_names_the_cause_and_keeps_claims.** A failed Workshop Codex read names its exception in the published decision. Queued and sent routed claims stay out of the alternate lane.
 
 ## LIMITS
 

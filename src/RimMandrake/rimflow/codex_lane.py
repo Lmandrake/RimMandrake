@@ -999,9 +999,10 @@ def step(cfg, st, facts, now, fx, apply, account):
     except Exception as e:  # noqa: BLE001
         claimed = [iid for iid, rec in (st.get("codex_lane", {}).get("items") or {}).items()
                    if rec.get("direct") and rec.get("state") in ("queued", "sent")]
+        cause = "the Codex lane raised %s: %s" % (type(e).__name__, _one(e, 300))
         return take_out(facts, claimed), [{"item": "-codex-lane", "decision": "blind",
-                        "could_not_look": "the Codex lane raised %s: %s" % (type(e).__name__, _one(e, 300)),
-                        "why": "the Codex lane could not look; every ticket stays with the Claude lane"}]
+                        "could_not_look": cause,
+                        "why": f"Could not look: {cause}. Existing routed claims stay in place."}]
 
 
 def gemini_park(item, now, manual=False):
