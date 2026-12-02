@@ -337,6 +337,17 @@ def t_an_ordered_ticket_waits_at_the_codex_line():
     assert row["decision"] == "codex_order_waits" and "leave line" in row["why"], row
 
 
+def t_a_failed_ticket_ordered_to_codex_stays_with_codex():
+    failure = "its check still fails in Codex's clone"
+    cst = {"items": {"A": {"state": "failed", "kind": "build", "why": failure}}}
+    offered = facts({"A": item(provider="codex")})
+    out = CL.plan(cfg(), cst, offered, NOW, (CL.AMPLE, ""), (True, ""), (True, ""), lambda _: False)
+    assert out["take"] == ["A"] and not CL.take_out(offered, out["take"])["items"], out
+    row, = out["rows"]
+    assert row["decision"] == "codex_order_waits" and failure in row["why"], row
+    assert out["send"] == [] and out["land"] == [], out
+
+
 STALE_ADV = {"state": "UNMEASURED", "why": "COULD NOT LOOK: codex reads ESTIMATE (last reading 9.2 h old: a floor)"}
 
 
@@ -976,7 +987,8 @@ def main():
              t_a_member_of_a_live_bundle_or_run_is_never_sent, t_codex_room_sends_whatever_the_claude_room, t_a_mod_ticket_is_never_sent,
              t_a_parked_ticket_is_never_sent, t_a_parked_tickets_result_is_not_landed,
              t_a_result_that_fails_its_check_is_not_landed, t_his_codex_share_is_left,
-             t_an_ordered_ticket_waits_at_the_codex_line, t_a_stale_codex_reading_is_probed_at_the_next_tick,
+             t_an_ordered_ticket_waits_at_the_codex_line, t_a_failed_ticket_ordered_to_codex_stays_with_codex,
+             t_a_stale_codex_reading_is_probed_at_the_next_tick,
              t_a_passing_result_gets_one_sonnet_lander, t_one_try_per_ticket,
              t_two_failed_launches_return_the_ticket_to_claude, t_the_codex_child_reads_no_real_state,
              t_review_goes_by_code_review_brief, t_a_codex_review_of_new_machinery_ends_in_a_landed_result,

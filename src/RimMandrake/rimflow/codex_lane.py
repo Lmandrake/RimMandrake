@@ -445,6 +445,10 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
         # ticket whose one try went by the build route (failed: no build writes review records) gets its review try.
         if r.get("state") not in (None, "void_seen") and not (
                 kind == "review" and r.get("state") == "failed" and r.get("kind") != "review"):
+            if r.get("state") == "failed" and ordered_here(it):
+                out["take"].append(iid)
+                row(iid, "codex_order_waits", "the Codex try failed: %s. The ticket is still ordered to Codex"
+                    % (_one(r.get("why"), 200) or "no reason recorded"))
             continue
         ok, why = eligible(it, rx, now)
         if not ok:
