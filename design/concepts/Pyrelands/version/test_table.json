@@ -1715,7 +1715,29 @@
    "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py",
    "observes": "the 17 round-6 coverage gaps (g1, g2, g4-g18) stay closed in scenes.json, tree.json, sheet.md, record.json and floor.json, and the Designer's gates (concept_tree lint, scene_errors, showcase_check) stay clean",
    "reads": [
-    "design/concepts/Pyrelands/"
+    "design/concepts/Pyrelands/floor.json",
+    "design/concepts/Pyrelands/record.json",
+    "design/concepts/Pyrelands/scenes.json",
+    "design/concepts/Pyrelands/sheet.md",
+    "design/concepts/Pyrelands/tree.json",
+    "design/validation_walks/RimMandrake/Pyrelands.md",
+    "src/RimMandrake/Pyrelands/Defs/",
+    "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+    "src/RimMandrake/Pyrelands/Textures/",
+    "src/RimMandrake/Pyrelands/firehawk_rewards_live.py",
+    "src/RimMandrake/Pyrelands/selftest_pyrelands_self_contained.py",
+    "src/RimMandrake/Pyrelands/validation.py",
+    "src/RimMandrake/Pyrelands/walk_small_live.py",
+    "src/RimMandrake/Pyrelands/wind_burn_live.py",
+    "src/RimMandrake/rimflow/concept_floor.json",
+    "src/RimMandrake/rimflow/concept_tree.py",
+    "src/RimMandrake/rimflow/designer_stage.py",
+    "src/RimMandrake/rimflow/showcase_rules.json"
+   ],
+   "exercises": [
+    "design/concepts/Pyrelands/version/test_table.json",
+    "infrastructure/state/items/",
+    "infrastructure/state/ledger/"
    ],
    "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py",
    "item": "RIMMANDRAKE_FIX_PYRELANDS_ROUND_SIX_SEVENTEEN_GAPS",
