@@ -291,11 +291,12 @@ def main(argv=None):
     ap.add_argument("--store", default=STORE)
     ap.add_argument("--ledger", default=LEDGER)
     ap.add_argument("--journal")
+    ap.add_argument("--escape-tags", default=ESCAPE_TAGS)
     ap.add_argument("--record", default=RECORD)
     a = ap.parse_args(argv)
     now = dt.datetime.now(dt.timezone.utc).timestamp()
     m = compute(ledger_events(a.ledger), delivery_metrics.load(a.store, a.ledger), jam_classes.load(),
-                a.journal or journal_path(), escape_tags(), now)
+                a.journal or journal_path(), escape_tags(a.escape_tags), now)
     if a.cmd == "record":
         with open(a.record, "a", encoding="utf-8") as f:
             f.write(json.dumps(m, sort_keys=True) + "\n")
