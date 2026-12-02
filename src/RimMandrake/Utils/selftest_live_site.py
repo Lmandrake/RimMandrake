@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """selftest_live_site.py - live_site.py's pure parts and its --menu-dwell sequence against a fake bridge
 (WORLD_NULLTEX_FLOOD_HUNT_STACKLESS_SO_FAR). No game: the fake records calls and answers like the bridge."""
+import contextlib
+import io
 import os
 import sys
+import tempfile
 import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,7 +47,10 @@ class FakeRB:
     def call(self, tool, params=None):
         self.log.append(tool)
         if tool == "jawa/map_info":
-            return {"tile": 7, "mapBiome": "TemperateForest", "sizeX": 50, "sizeZ": 50}
+            return {"tile": 7, "mapBiome": FakeRB.biome, "sizeX": 50, "sizeZ": 50}
+        if tool == "jawa/world_tile_set":
+            FakeRB.biome = (params or {}).get("biome") or FakeRB.biome
+            return {"success": True}
         if tool == "jawa/time_clock":
             return {"ticksGame": self.ticks}
         if tool == "rimworld/go_to_main_menu" and self.menu_ok:
@@ -87,6 +93,7 @@ class FakeRB:
 def run(argv, running=("ludeon.rimworld", "7f.alienworlds"), **kw):
     log = []
     FakeRB.running = running
+    FakeRB.biome = kw.pop("biome", "TemperateForest")
     FakeRB.shared = {"programState": kw.pop("state", "Playing")}
     FakeRB.missing = kw.pop("missing", False)
     FakeRB.loads = []
@@ -109,6 +116,26 @@ def run(argv, running=("ludeon.rimworld", "7f.alienworlds"), **kw):
 check("need_regen ok when biome matches", L.need_regen({"mapBiome": "X"}, "X", [])[0] == "ok")
 check("need_regen regen when biome differs", L.need_regen({"mapBiome": "Y"}, "X", [])[0] == "regen")
 check("need_regen no when only --not-biome matches", L.need_regen({"mapBiome": "Y"}, None, ["Y"])[0] == "no")
+
+# --biome / --not-biome (biome_site)
+with contextlib.redirect_stdout(io.StringIO()):
+    rc, log = run(["--biome", "TemperateForest"])
+check("--biome already matching -> READY, no regen",
+      rc == L.READY and "jawa/world_tile_set" not in log and "rimworld/execute_debug_action" not in log)
+with contextlib.redirect_stdout(io.StringIO()):
+    rc, log = run(["--biome", "RM_Stillsand"])
+check("--biome differing -> sets tile, commits, regens, spawns colonists, READY",
+      rc == L.READY and FakeRB.biome == "RM_Stillsand"
+      and "jawa/world_tile_set" in log and "jawa/world_commit" in log
+      and "rimworld/execute_debug_action" in log and "jawa/spawn_pawn" in log)
+with contextlib.redirect_stdout(io.StringIO()):
+    rc, log = run(["--biome", "RM_Stillsand"], ticks=10 ** 6)
+check("--biome refuses a colony past --max-ticks",
+      rc == L.NOT_READY and "jawa/world_tile_set" not in log)
+with contextlib.redirect_stdout(io.StringIO()):
+    rc, log = run(["--not-biome", "TemperateForest"])
+check("--not-biome matching with no --biome -> NOT READY, no regen",
+      rc == L.NOT_READY and "jawa/world_tile_set" not in log)
 
 # --menu-dwell: first contact is a jawa/ call, then menu, then a quicktest back, READY
 rc, log = run(["--menu-dwell", "5"])
@@ -139,7 +166,6 @@ rc, log = run(["--game"], state="MapInitializing")
 check("--game over a load that never ends -> NOT READY, no quicktest started over it",
       rc == L.NOT_READY and "rimworld/start_debug_game_ready" not in log)
 
-import io, contextlib  # noqa: E401,E402
 # --powered (GAMEENV_FIX_PROOFSITE_28883863_ITEMS_WAIT): a map with no PowerTrader building gets one SolarGenerator,
 # read back; a map that has one is left alone; a spawn that never reads back is NOT READY, never a site
 rc, log = run(["--game", "--powered"], powered=[{"id": "Lamp1", "def": "StandingLamp"}])
@@ -164,7 +190,6 @@ except SystemExit as e:
     check("argparse refuses --powered with --menu-dwell", e.code == 2)
 
 # --needs/--without (GENERATOR_MODS_PROVE_INERT_AFTER_CREATION): a wrong RUNNING list ends on `reload needed:`, loads nothing
-import io, contextlib  # noqa: E401,E402
 import live_def_check  # noqa: E402
 live_def_check.aliases = lambda *a: {}
 out = io.StringIO()
@@ -218,9 +243,11 @@ check("RETIRED: retired_gap on an unread input calls nothing retired",
 def retired_case(recorded, full, argv=("--save", "S"), **kw):
     L.save_mod_ids, L.full_list_ids = (lambda save: recorded), (lambda: full)
     out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        rc, _ = run(list(argv), missing=True, **kw)
-    L.save_mod_ids, L.full_list_ids = real_save_ids, real_full_ids
+    try:
+        with contextlib.redirect_stdout(out):
+            rc, _ = run(list(argv), missing=True, **kw)
+    finally:
+        L.save_mod_ids, L.full_list_ids = real_save_ids, real_full_ids
     return rc, out.getvalue()
 
 
@@ -241,21 +268,24 @@ check("RETIRED: a refusal the header does not explain -> NOT READY, no second lo
 L.save_mod_ids, L.full_list_ids = (lambda save: ["x.y"]), (lambda: ["a.b"])
 _rd = L.reply
 L.reply = lambda r: {}      # an unreadable jawa/running_mods answer
-with contextlib.redirect_stdout(io.StringIO()):
-    rc, _ = run(["--save", "S"], missing=True)
-L.reply, L.save_mod_ids, L.full_list_ids = _rd, real_save_ids, real_full_ids
+try:
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc, _ = run(["--save", "S"], missing=True)
+finally:
+    L.reply, L.save_mod_ids, L.full_list_ids = _rd, real_save_ids, real_full_ids
 check("RETIRED: an unread running load -> NOT READY, no second load", rc == L.NOT_READY and len(FakeRB.loads) == 1)
 # the header reader on a file shaped like a real save, and its path through game_paths
-import tempfile as _tf  # noqa: E402
-_dir = _tf.mkdtemp()
-with open(os.path.join(_dir, "S.rws"), "w", encoding="utf-8") as f:
-    f.write('<?xml version="1.0"?>\n<savegame><meta><modIds><li>Ludeon.RimWorld</li><li>mlie.AdvancedBiomes</li></modIds>'
-            '<modSteamIds><li>0</li></modSteamIds></meta></savegame>')
 import game_paths as _gp  # noqa: E402
-_saves, _gp.SAVES = _gp.SAVES, _dir
-check("RETIRED: save_mod_ids reads a header, lowercased", L.save_mod_ids("S") == ["ludeon.rimworld", "mlie.advancedbiomes"])
-check("RETIRED: save_mod_ids of no file is None", L.save_mod_ids("NoSuchSave") is None)
-_gp.SAVES = _saves
+with tempfile.TemporaryDirectory(prefix="selftest_live_site_saves_") as _dir:
+    with open(os.path.join(_dir, "S.rws"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0"?>\n<savegame><meta><modIds><li>Ludeon.RimWorld</li><li>mlie.AdvancedBiomes</li></modIds>'
+                '<modSteamIds><li>0</li></modSteamIds></meta></savegame>')
+    _saves, _gp.SAVES = _gp.SAVES, _dir
+    try:
+        check("RETIRED: save_mod_ids reads a header, lowercased", L.save_mod_ids("S") == ["ludeon.rimworld", "mlie.advancedbiomes"])
+        check("RETIRED: save_mod_ids of no file is None", L.save_mod_ids("NoSuchSave") is None)
+    finally:
+        _gp.SAVES = _saves
 # --stage-with (GAMEENV_FIX_PROOFSITE_DFFDAFCB_ITEMS_WAIT): the mod's stager builds its scene in the running game, nothing saved
 scenes = []
 real_scene = L.run_scene_stager
@@ -268,37 +298,50 @@ def _scene(rc, line="READY: scene"):
     return go
 
 
-L.run_scene_stager = _scene(0)
-buf = io.StringIO()
-with contextlib.redirect_stdout(buf):
-    rc, log = run(["--needs", "7f.alienworlds", "--without", "oblitus.mylittleplanet", "--game", "--stage-with", "FlowWorks", "--max-seconds", "2100"])
-check("--stage-with: runs FlowWorks' stager with its limit and READY (%s)" % scenes,
-      rc == L.READY and len(scenes) == 1 and scenes[0][2] == 2100
-      and scenes[0][0].endswith(os.path.join("FlowWorks", "stage_proof_site.py")))
-scenes.clear()
-L.run_scene_stager = _scene(2, "NOT READY: the staged scene reads links=3 < 100")
-buf = io.StringIO()
-with contextlib.redirect_stdout(buf):
-    rc, log = run(["--game", "--stage-with", "FlowWorks"])
-check("--stage-with: a stager that fails -> NOT READY, its reason in the LAST line (the row's why)",
-      rc == L.NOT_READY and "links=3 < 100" in buf.getvalue().strip().splitlines()[-1])
-scenes.clear()
-L.run_scene_stager = _scene(0)
-with contextlib.redirect_stdout(io.StringIO()):
-    rc, log = run(["--needs", "no.such.mod", "--game", "--stage-with", "FlowWorks"])
-check("--stage-with: a load that fails its --needs stages nothing", rc == L.NOT_READY and not scenes)
-for bad in (["--game", "--stage-with", "NoSuchMod"], ["--menu-dwell", "5", "--stage-with", "FlowWorks"]):
-    try:
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            L.main(bad)
-        refused = False
-    except SystemExit as e:
-        refused = e.code == 2
-    check("--stage-with refuses %s" % bad, refused)
-L.run_scene_stager = real_scene
+try:
+    L.run_scene_stager = _scene(0)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc, log = run(["--needs", "7f.alienworlds", "--without", "oblitus.mylittleplanet", "--game", "--stage-with", "FlowWorks", "--max-seconds", "2100"])
+    check("--stage-with: runs FlowWorks' stager with its limit and READY (%s)" % scenes,
+          rc == L.READY and len(scenes) == 1 and scenes[0][2] == 2100
+          and scenes[0][0].endswith(os.path.join("FlowWorks", "stage_proof_site.py")))
+    scenes.clear()
+    L.run_scene_stager = _scene(2, "NOT READY: the staged scene reads links=3 < 100")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc, log = run(["--game", "--stage-with", "FlowWorks"])
+    check("--stage-with: a stager that fails -> NOT READY, its reason in the LAST line (the row's why)",
+          rc == L.NOT_READY and "links=3 < 100" in buf.getvalue().strip().splitlines()[-1])
+    scenes.clear()
+    L.run_scene_stager = _scene(0)
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc, log = run(["--needs", "no.such.mod", "--game", "--stage-with", "FlowWorks"])
+    check("--stage-with: a load that fails its --needs stages nothing", rc == L.NOT_READY and not scenes)
+    for bad in (["--game", "--stage-with", "NoSuchMod"], ["--menu-dwell", "5", "--stage-with", "FlowWorks"]):
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                L.main(bad)
+            refused = False
+        except SystemExit as e:
+            refused = e.code == 2
+        check("--stage-with refuses %s" % bad, refused)
+finally:
+    L.run_scene_stager = real_scene
+
+# run_scene_stager: empty stdout + multi-line stderr returns only the last line of stderr
+with tempfile.TemporaryDirectory(prefix="selftest_live_site_stager_") as _stmp:
+    _bad_stager = os.path.join(_stmp, "fail_stager.py")
+    with open(_bad_stager, "w", encoding="utf-8") as f:
+        f.write("import sys\nsys.stderr.write('Traceback:\\n  line 1\\nRuntimeError: boom\\n')\nsys.exit(1)\n")
+    with contextlib.redirect_stdout(io.StringIO()):
+        _src, _sline = L.run_scene_stager(_bad_stager, 120000, 30)
+    check("run_scene_stager: multi-line stderr with empty stdout returns only the last line",
+          _src == 1 and _sline == "RuntimeError: boom")
 
 # --restage-with (ATMOSBASE_PROOF_FIX_UNLIT_LEAVES_DARK_LAMP): a refused fixture is re-made on the running list, then loaded
 staged = []
+real_stager = L.run_stager
 
 
 def _stager(path, save):
@@ -307,56 +350,89 @@ def _stager(path, save):
     return 0
 
 
-L.run_stager = _stager
-with contextlib.redirect_stdout(io.StringIO()):
-    rc, log = run(["--save", "rm_proof_atmosphere", "--restage-with", "AtmosphericBase"], missing=True)
-check("--restage-with: refused load -> stager on that save, second load READY",
-      rc == L.READY and len(staged) == 1 and staged[0][1] == "rm_proof_atmosphere"
-      and staged[0][0].endswith(os.path.join("AtmosphericBase", "stage_proof_site.py")) and len(FakeRB.loads) == 2)
-staged.clear()
-with contextlib.redirect_stdout(io.StringIO()):
-    rc, log = run(["--save", "rm_proof_atmosphere", "--restage-with", "AtmosphericBase"])
-check("--restage-with: a loadable fixture is not re-made", rc == L.READY and not staged and len(FakeRB.loads) == 1)
-L.run_stager = lambda path, save: 2
-with contextlib.redirect_stdout(io.StringIO()):
-    rc, log = run(["--save", "rm_proof_atmosphere", "--restage-with", "AtmosphericBase"], missing=True)
-check("--restage-with: a stager that cannot make the site -> NOT READY, no second load",
-      rc == L.NOT_READY and len(FakeRB.loads) == 1)
+try:
+    L.run_stager = _stager
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc, log = run(["--save", "rm_proof_atmosphere", "--restage-with", "AtmosphericBase"], missing=True)
+    check("--restage-with: refused load -> stager on that save, second load READY",
+          rc == L.READY and len(staged) == 1 and staged[0][1] == "rm_proof_atmosphere"
+          and staged[0][0].endswith(os.path.join("AtmosphericBase", "stage_proof_site.py")) and len(FakeRB.loads) == 2)
+    staged.clear()
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc, log = run(["--save", "rm_proof_atmosphere", "--restage-with", "AtmosphericBase"])
+    check("--restage-with: a loadable fixture is not re-made", rc == L.READY and not staged and len(FakeRB.loads) == 1)
+    L.run_stager = lambda path, save: 2
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc, log = run(["--save", "rm_proof_atmosphere", "--restage-with", "AtmosphericBase"], missing=True)
+    check("--restage-with: a stager that cannot make the site -> NOT READY, no second load",
+          rc == L.NOT_READY and len(FakeRB.loads) == 1)
+
+    # --restage-with from Entry: stager leaves the game Playing and may write Player.log;
+    # save_site must refresh was_up (so it awaits leaving Playing) and log offset (so pre-restage log lines are ignored)
+    with tempfile.TemporaryDirectory(prefix="selftest_live_site_restage_") as _rtmp:
+        _rlog = os.path.join(_rtmp, "Player.log")
+        open(_rlog, "w", encoding="utf-8").close()
+
+        def _stager_from_menu(path, save):
+            FakeRB.missing = False
+            FakeRB.shared["programState"] = "Playing"
+            with open(_rlog, "a", encoding="utf-8") as f:
+                f.write(DEATH.replace("BENCH_r17_midrain", save))
+            return 0
+
+        _real_plog = L.player_log_path
+        L.player_log_path = lambda: _rlog
+        L.run_stager = _stager_from_menu
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc, log = run(["--save", "rm_proof_atmosphere", "--restage-with", "AtmosphericBase"],
+                              state="Entry", missing=True)
+        finally:
+            L.player_log_path = _real_plog
+        _load_idxs = [idx for idx, call in enumerate(log) if call == "rimworld/load_game"]
+        _after_second = log[_load_idxs[-1] + 1:] if len(_load_idxs) == 2 else []
+        check("--restage-with from Entry refreshes was_up (awaits leaving Playing) and log offset",
+              rc == L.READY and len(_load_idxs) == 2 and _after_second.count("rimworld/get_ui_state") >= 2)
+finally:
+    L.run_stager = real_stager
 
 # a load that DIES (GAMEENV_FIX_HARNESS_47EE6093_ITEMS_WAIT): BENCH_r17_midrain went back to the menu with an NRE
-import tempfile  # noqa: E402
-tmp = tempfile.mkdtemp()
-plog = os.path.join(tmp, "Player.log")
-with open(plog, "w", encoding="utf-8") as f:     # an exception BEFORE the load line is the old game's, never the load's
-    f.write("Exception from asynchronous event: System.Exception: an earlier game's\n")
-L.player_log_path = lambda: plog
-out = io.StringIO()
-with contextlib.redirect_stdout(out):
-    rc, log = run(["--needs", "7f.alienworlds", "--save", "BENCH_r17_midrain", "--ignore-missing-mods"],
-                  dies=True, death_log=plog)
-said = out.getvalue()
-polls = log.count("rimworld/get_ui_state")
-check("a dead load -> NOT READY at once, naming the exception and its top frame, as a site defect (%d polls): %s"
-      % (polls, said.strip().splitlines()[-1][:160] if said.strip() else "-"),
-      rc == L.NOT_READY and polls < 10
-      and "site defect: the save BENCH_r17_midrain does not load on the running list" in said
-      and "NullReferenceException" in said and "WorldGrid.CreateRequiredLayers" in said and "an earlier game" not in said)
-L.player_log_path = lambda: None     # no readable log: the menu holding MENU_DEAD_S after the load ends it
-out = io.StringIO()
-with contextlib.redirect_stdout(out):
-    rc, log = run(["--save", "BENCH_r17_midrain"], dies=True)
-polls = log.count("rimworld/get_ui_state")
-check("a dead load with no Player.log -> NOT READY after the menu dwell, not the 300 s budget (%d polls)" % polls,
-      rc == L.NOT_READY and "does not load on the running list" in out.getvalue()
-      and polls <= 2 + L.MENU_DEAD_S // 5 + 2)
-check("the dead-load line is a site defect to relentless_envcause, never a harness fault",
-      all(w not in out.getvalue() for w in ("did not reach Playing", "harness fault")))
-out = io.StringIO()
-with contextlib.redirect_stdout(out):
-    rc, log = run(["--save", "S"], state="Playing")
-i = log.index("rimworld/load_game")
-check("a game already on a map: after load_game the wait first sees it leave Playing, then READY",
-      rc == L.READY and "READY: S loaded" in out.getvalue() and log[i + 1:].count("rimworld/get_ui_state") >= 2)
+_real_plog = L.player_log_path
+try:
+    with tempfile.TemporaryDirectory(prefix="selftest_live_site_plog_") as tmp:
+        plog = os.path.join(tmp, "Player.log")
+        with open(plog, "w", encoding="utf-8") as f:     # an exception BEFORE the load line is the old game's, never the load's
+            f.write("Exception from asynchronous event: System.Exception: an earlier game's\n")
+        L.player_log_path = lambda: plog
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc, log = run(["--needs", "7f.alienworlds", "--save", "BENCH_r17_midrain", "--ignore-missing-mods"],
+                          dies=True, death_log=plog)
+        said = out.getvalue()
+        polls = log.count("rimworld/get_ui_state")
+        check("a dead load -> NOT READY at once, naming the exception and its top frame, as a site defect (%d polls): %s"
+              % (polls, said.strip().splitlines()[-1][:160] if said.strip() else "-"),
+              rc == L.NOT_READY and polls < 10
+              and "site defect: the save BENCH_r17_midrain does not load on the running list" in said
+              and "NullReferenceException" in said and "WorldGrid.CreateRequiredLayers" in said and "an earlier game" not in said)
+    L.player_log_path = lambda: None     # no readable log: the menu holding MENU_DEAD_S after the load ends it
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc, log = run(["--save", "BENCH_r17_midrain"], dies=True)
+    polls = log.count("rimworld/get_ui_state")
+    check("a dead load with no Player.log -> NOT READY after the menu dwell, not the 300 s budget (%d polls)" % polls,
+          rc == L.NOT_READY and "does not load on the running list" in out.getvalue()
+          and polls <= 2 + L.MENU_DEAD_S // 5 + 2)
+    check("the dead-load line is a site defect to relentless_envcause, never a harness fault",
+          all(w not in out.getvalue() for w in ("did not reach Playing", "harness fault")))
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc, log = run(["--save", "S"], state="Playing")
+    i = log.index("rimworld/load_game")
+    check("a game already on a map: after load_game the wait first sees it leave Playing, then READY",
+          rc == L.READY and "READY: S loaded" in out.getvalue() and log[i + 1:].count("rimworld/get_ui_state") >= 2)
+finally:
+    L.player_log_path = _real_plog
 
 # argument exclusivity
 for argv in (["--save", "ASHKARR_DEV_START_2026-10-20_PARITY_QUIET_R3", "--restage-with", "AtmosphericBase"],
@@ -369,7 +445,8 @@ for argv in (["--save", "ASHKARR_DEV_START_2026-10-20_PARITY_QUIET_R3", "--resta
         check("argparse refuses %s" % argv, e.code == 2)
 for argv in (["--menu-dwell", "5", "--save", "x"], ["--menu-dwell", "0"], []):
     try:
-        L.main(argv)
+        with contextlib.redirect_stderr(io.StringIO()):
+            L.main(argv)
         check("argparse refuses %s" % argv, False)
     except SystemExit as e:
         check("argparse refuses %s" % argv, e.code == 2)
