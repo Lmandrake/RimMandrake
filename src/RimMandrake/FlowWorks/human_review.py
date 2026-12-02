@@ -1109,17 +1109,28 @@ def _textures():
 
 def _rx_dir(path, rx):
     p = os.path.join(REPO, path)
-    files = [p] if os.path.isfile(p) else [os.path.join(dp, f) for dp, dn, fn in os.walk(p)
-                                          if "__pycache__" not in dp and "/bin" not in dp and "/obj" not in dp for f in fn
-                                          if f.endswith((".cs", ".xml", ".py")) and f not in SELF_FILES]
+    key = ("rx", os.path.abspath(p))
+    texts = _cache.get(key)
+    if texts is None:
+        if os.path.isfile(p):
+            files = [p]
+        else:
+            files = []
+            for dp, dn, fn in os.walk(p):
+                dn[:] = [d for d in dn if d not in ("bin", "obj", "__pycache__")]
+                for f in fn:
+                    if f.endswith((".cs", ".xml", ".py")) and f not in SELF_FILES:
+                        files.append(os.path.join(dp, f))
+        texts = []
+        for f in files:
+            try:
+                with open(f, encoding="utf-8", errors="replace") as fh:
+                    texts.append(fh.read())
+            except OSError:
+                pass
+        _cache[key] = texts
     r = re.compile(rx)
-    for f in files:
-        try:
-            if r.search(open(f, encoding="utf-8", errors="replace").read()):
-                return True
-        except OSError:
-            pass
-    return False
+    return any(r.search(t) for t in texts)
 
 
 def probe(spec):
@@ -1159,13 +1170,15 @@ def latest_result(path=None):
     # Every source competes per row on (carries the CURRENT mod_hash, then mtime): an older or stale PASS never
     # overwrites a current-hash FAIL, and a proof file's freshness is its own (GPT FF_validation_suite_1.2).
     rows, best, fresh, src = Rows(), {}, {}, {}
+    cur_hash, cur_err = _current_mod_hash()
     for f in files:
         try:
-            d = json.load(open(f, encoding="utf-8"))
+            with open(f, encoding="utf-8") as fh:
+                d = json.load(fh)
         except (OSError, ValueError):
             continue
         h = d.get("mod_hash")
-        fr = _freshness(h)
+        fr = _freshness(h, cur_hash, cur_err)
         fresh[f] = fr
         rank = (1 if fr == "mod_hash current" else 0, os.path.getmtime(f))
         for r in d.get("rows", []):
@@ -1184,13 +1197,20 @@ def latest_result(path=None):
     return label, rows
 
 
-def _freshness(result_hash):
+def _current_mod_hash():
     try:
         sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils", "modcheck"))
         import status as _ST
-        now = _ST.mod_hash(HERE)
+        return _ST.mod_hash(HERE), None
     except Exception as e:  # noqa: BLE001 - freshness unknown is said, never assumed current
-        return "mod_hash UNMEASURED (%s)" % type(e).__name__
+        return None, type(e).__name__
+
+
+def _freshness(result_hash, now=None, err=None):
+    if now is None and err is None:
+        now, err = _current_mod_hash()
+    if err is not None:
+        return "mod_hash UNMEASURED (%s)" % err
     if not result_hash:
         return "result carries no mod_hash: freshness UNMEASURED"
     return "mod_hash current" if result_hash == now else "STALE: result mod_hash %s != current %s" % (
@@ -1229,7 +1249,8 @@ def derive_status(cap, rows, probe_fn=probe, stale=False):
     # one passing row does not prove a capability another of its rows FAILs: a mapped FAIL demotes it
     passed = any(s == "PASS" for _, s in live) and not failed
     if isinstance(stale, (set, frozenset)):
-        stale = any(r in stale for r, s in live if s == "PASS")
+        pass_rows = [r for r, s in live if s == "PASS"]
+        stale = bool(pass_rows) and all(r in stale for r in pass_rows)
     proven = passed and not stale
     oks = [ok for _, ok in pr]
     if proven:

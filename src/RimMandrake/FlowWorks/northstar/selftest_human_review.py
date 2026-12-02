@@ -107,6 +107,20 @@ def main():
         ok(st(lambda p: True, {"R1": ("PASS", "")}) == "PROVEN-LIVE"
            and H.derive_status(c, {"R1": ("PASS", "")}, lambda p: True, stale=True)["status"] == "BUILT-UNPROVEN",
            "a PASS from a STALE result does not prove the cap")
+        st_mix = H.derive_status(c2, {"R1": ("PASS", ""), "R2": ("PASS", "")}, lambda p: True, stale={"R2"})
+        ok(st_mix["status"] == "PROVEN-LIVE" and not st_mix["stale_pass"],
+           "a current PASS beside a stale PASS still proves the cap: %s" % st_mix["status"])
+        st_all_stale = H.derive_status(c2, {"R1": ("PASS", ""), "R2": ("PASS", "")}, lambda p: True, stale={"R1", "R2"})
+        ok(st_all_stale["status"] == "BUILT-UNPROVEN" and st_all_stale["stale_pass"],
+           "when every PASS row is stale the cap is not PROVEN-LIVE: %s" % st_all_stale["status"])
+        rx_tmp = os.path.join(tmp, "rx_prune")
+        os.makedirs(os.path.join(rx_tmp, "bin"))
+        os.makedirs(os.path.join(rx_tmp, "obj"))
+        with open(os.path.join(rx_tmp, "bin", "gen.cs"), "w", encoding="utf-8") as fh:
+            fh.write("ZZ_PruneOnlyToken")
+        with open(os.path.join(rx_tmp, "obj", "gen.cs"), "w", encoding="utf-8") as fh:
+            fh.write("ZZ_PruneOnlyToken")
+        ok(not H._rx_dir(rx_tmp, "ZZ_PruneOnlyToken"), "_rx_dir skips bin/ and obj/ directories")
         ok(H.result_is_stale("x [STALE: result mod_hash a != current b]")
            and not H.result_is_stale("x [mod_hash current]"), "staleness read from the result label")
         allno = {H.derive_status(x, {}, lambda p: False)["status"] for x in caps if not x.get("rows")}
