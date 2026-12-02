@@ -33,7 +33,10 @@ def probe(call, phase, saved=None):
     """The sky: BurnActive must read False. -> (problems, {member: text})."""
     v = B.comp_read(call, S.SKY_COMP, S.SKY_MEMBERS)
     P = []
-    if "BurnActive" not in v or B.as_bool(v.get("BurnActive")):
+    raw = str(v.get("BurnActive", "")).strip().lower()
+    if "BurnActive" not in v or raw not in ("true", "false"):
+        P.append("sky at %s: BurnActive unreadable (%s)" % (phase, v))
+    elif raw == "true":
         P.append("sky at %s: a Burn is active (%s)" % (phase, v))
     return P, v
 
@@ -89,7 +92,7 @@ def prove(build_if_missing=False, saves_dir=None):
         if build_if_missing and not os.path.isfile(path):
             work = os.path.join(B.ROOT, "Transient", "test_site_saves")
             os.makedirs(work, exist_ok=True)
-            rec["build"] = {"verified": build_site_save(s, work).get("verified")}
+            rec["build"] = {"verified": build_site_save(s, work, saves_dir=saves_dir).get("verified")}
         rec["A1"], rec["mods"] = header_problems(path)
         if not rec["A1"]:
             ld = TS.load_site(s.call, S.SITE)

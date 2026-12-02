@@ -40,7 +40,8 @@ roster = []
 for f in glob.glob(os.path.join(HERE, "Defs", "BiomeDefs", "*.xml")):
     for d in ET.parse(f).getroot().iter("BiomeDef"):
         if d.findtext("defName") == S.BIOME:
-            roster = [e.tag for e in (d.find("wildAnimals") or []) if "MayRequire" not in e.attrib]
+            wa = d.find("wildAnimals")
+            roster = [e.tag for e in (wa if wa is not None else ()) if "MayRequire" not in e.attrib]
 check("NATIVES == roster", tuple(roster) == S.NATIVES and roster, (roster, S.NATIVES))
 
 # Food cache (stock_food: 6 stacks at x FOOD_AT.x+25.., row FOOD_AT.z) clear of every validation.py pad.
@@ -96,6 +97,11 @@ P, info = PS.probe(Fake().call, "save")
 check("calm sky is clean", not P and info.get("NextBurnTick") == "180000", (P, info))
 P, _i = PS.probe(Fake(burn=True).call, "save")
 check("active Burn is a problem", any("Burn" in x for x in P), P)
+for _bad in ("", None, "null", "ERROR"):
+    P, _i = PS.probe(lambda tool, _v=_bad, **p: (
+        {"success": True, "missing": [], "values": {"BurnActive": _v, "NextBurnTick": "180000", "TellsBegun": "False"}}
+        if tool == "jawa/map_comp_read" else Fake().call(tool, **p)), "save")
+    check("unreadable BurnActive %r is a problem, never calm" % (_bad,), any("BurnActive" in x for x in P), P)
 P, _i = PS.site_problems(Fake(biome="TemperateForest").call)
 check("wrong biome is a problem", any("biome" in x for x in P), P)
 P, _i = PS.site_problems(Fake(natives=0).call)
@@ -285,6 +291,25 @@ try:
         check("dirty check_map -> prove exit 1, A2 names it", rc == 1 and "fog over the colony" in prec["A2"], (rc, prec))
     finally:
         TS.check_map = lambda call, site: {"verified": True, "problems": []}
+    # build_if_missing forwards saves_dir to build_site_save rather than writing into the default game Saves dir.
+    _bd = tempfile.mkdtemp(prefix="cg_build_")
+    _seen_dir = []
+    _orig_build = PS.build_site_save
+
+    def _stub_build(s, work_dir, saves_dir=None, sleep=None):
+        _seen_dir.append(saves_dir)
+        if saves_dir:
+            with open(_st_os.path.join(saves_dir, S.SAVE + ".rws"), "w", encoding="utf-8") as fh:
+                fh.write("<savegame><meta><modIds>%s</modIds></meta></savegame>" % "".join("<li>%s</li>" % i for i in MODS))
+        return {"verified": True}
+    PS.build_site_save = _stub_build
+    try:
+        _Sess.fake = LoadFake()
+        rc, prec = PS.prove(build_if_missing=True, saves_dir=_bd)
+        check("prove build_if_missing forwards saves_dir", rc == 0 and _seen_dir == [_bd] and not prec["A1"],
+              (rc, _seen_dir, prec))
+    finally:
+        PS.build_site_save = _orig_build
     # GAP 3: A2 "loaded from the main menu" -- a game already Playing goes to the main menu BEFORE load_game.
     class PlayingFake(LoadFake):
         def __init__(self, **kw):
