@@ -91,6 +91,7 @@ def test_allow_design():
     """A design-only pass on a held mod (designer_cleanse.py run): his words on the hold row; the hold stays."""
     import mod_owner_hold as OH
     os.environ.pop("RM_OWNER_HOLD_FILE", None)
+    os.environ.pop("RM_CONTROL_DB", None)
     hs = OH.load()
     check(all(OH.design_allowed(h) and "dispatch it on every remaining biome" in OH.design_allowed(h)["said"]
               and OH.design_allowed(h)["date"] == "2026-11-16" for m, h in hs.items() if m in SIX),

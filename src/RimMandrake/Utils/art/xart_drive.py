@@ -46,7 +46,6 @@ sys.path.insert(0, str(HERE.parent))
 from rmpaths import rm_path  # noqa: E402
 
 COMMISSION = REPO / "design/RimMandrake/extra_art_commission/commission.csv"
-HOLDS = REPO / "src/RimMandrake/rimflow/mod_owner_hold.json"
 OWED = REPO / "src/RimMandrake/Utils/facing_art_owed.json"
 ART_EVAL = REPO / "src/RimMandrake/Utils/art_eval"
 DELEGATED = REPO / "infrastructure/state/delegated"
@@ -68,7 +67,11 @@ def artpipe() -> Path:
 
 
 def held() -> set:
-    return {h["mod"] for h in json.loads(HOLDS.read_text())["holds"]}
+    rf = str(REPO / "src/RimMandrake/rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import mod_owner_hold as MOH
+    return {m for m, h in MOH.load().items() if not h.get("control")}
 
 
 # ---------------------------------------------------------------------------------------------------------- looks

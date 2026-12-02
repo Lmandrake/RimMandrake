@@ -73,12 +73,14 @@ def _p(root, *a):
 
 
 def held_mods(root):
-    p = _p(root, "src", "RimMandrake", "rimflow", "mod_owner_hold.json")
+    rf = _p(root, "src", "RimMandrake", "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import mod_owner_hold as MOH
     try:
-        with open(p, encoding="utf-8") as f:
-            return {h["mod"] for h in json.load(f).get("holds", [])}
-    except (OSError, ValueError, KeyError) as e:
-        raise CouldNotLook("the hold list %s cannot be read: %s" % (p, e))
+        return {m for m, h in MOH.load().items() if not h.get("control")}
+    except MOH.Unreadable as e:
+        raise CouldNotLook("the hold list cannot be read: %s" % e)
 
 
 def mod_of(root, path):

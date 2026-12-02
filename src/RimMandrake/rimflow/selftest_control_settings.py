@@ -709,11 +709,57 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
                 assert S._source_value(mod_cfg, d.key) == S._source_value(old_mod_cfg, d.key), d.name
         assert C.advancing_mods(p=db) == old_mod_cfg["advancing"]
         last_mod = old_mod_cfg["advancing"][-1]
+        a_set = S.set_values({"mod_pipeline.advancing": list(old_mod_cfg["advancing"])}, "explicit set", p=db)
         C.queue_act("top", last_mod, "test queue priority", mods=old_mod_cfg["advancing"], p=db)
         assert MD.load_cfg()["advancing"][0] == last_mod
+        assert C.shipped_advancing(p=db) == old_mod_cfg["advancing"]
+        # One-command-shows-every-value reflects queue order, and undo refuses when superseded by a queue act.
+        shown_adv = "\n".join(S.settings("mod_pipeline.advancing", p=db))
+        assert f'["{last_mod}"' in shown_adv, shown_adv
+        u_res = C.undo(a_set["id"], "stale undo", p=db)
+        assert not u_res["ok"] and "queue act" in (u_res["why"] or ""), u_res
         # Restore original order in queue for sweep comparison.
         S.set_values({"mod_pipeline.advancing": old_mod_cfg["advancing"]}, "restore order", p=db)
         assert MD.load_cfg()["advancing"] == old_mod_cfg["advancing"]
+        # Step 3 (holds-and-pauses): migrate from fixtures and verify all 5 readers & writers.
+        import host_work_switch as HWS
+        import mod_owner_hold as MOH
+        import quiet_scan as QS
+        import raid_pause as RP
+        import red_dispatch as RD
+        for rel_name in ("mod_owner_hold.json", "host_work_switch.json", "raid_pause.json",
+                         "red_dispatch.json", "quiet_scan.json"):
+            src_f = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel_name
+            (stage / "src/RimMandrake/rimflow" / rel_name).write_text(src_f.read_text(encoding="utf-8"), encoding="utf-8")
+        S.migrate("holds-and-pauses", root=stage, p=db)
+        old_holds = MOH.load_file(ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow/mod_owner_hold.json")
+        store_holds = MOH.load()
+        assert set(store_holds) == set(old_holds), (sorted(store_holds), sorted(old_holds))
+        for m, h in old_holds.items():
+            assert store_holds[m]["said"] == h["said"] and store_holds[m]["date"] == h["date"], m
+            assert store_holds[m].get("design_allowed") == h.get("design_allowed"), m
+        assert HWS.load() == {} and HWS.switched("SteveDesktop") is None
+        HWS.set_switch("SteveDesktop", said="pipeline only today", today="2026-12-01")
+        assert HWS.switched("SteveDesktop") and "pipeline only today" in HWS.switched("SteveDesktop")
+        HWS.lift("SteveDesktop", said="back to all work", today="2026-12-01")
+        assert HWS.switched("SteveDesktop") is None
+        old_raid = RP.switch(ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow/raid_pause.json")
+        store_raid = RP.switch()
+        assert store_raid == old_raid, (store_raid, old_raid)
+        rc_rp, out_rp = command(lambda a: RP.main(a, env={}), "lift", "--why", "test lift")
+        assert rc_rp == 0 and RP.paused() is False, (rc_rp, out_rp)
+        rc_rp2, out_rp2 = command(lambda a: RP.main(a, env={}), "pause", "--why", old_raid["why"])
+        assert rc_rp2 == 0 and RP.paused() is True, (rc_rp2, out_rp2)
+        S.set_values({"raid_pause.since": old_raid["since"]}, "restore since", p=db)
+        assert RD.load_cfg()["enabled"] is True and QS.load_cfg()["enabled"] is True
+        # restore() works even when RM_CONTROL_UNSEEDED is unset (Step 2 fresh-reader finding 1).
+        acts_dump = tmp / "step3_acts.jsonl"
+        C.export_acts(acts_dump, p=db)
+        restored_db = tmp / "restored_seeded_env.db"
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("RM_CONTROL_UNSEEDED", None)
+            S.restore(acts_dump, restored_db)
+        assert S.setting("raid_pause.paused", p=restored_db) is True
         # Lane sweep: compare launch decisions with old file vs migrated store across representative regimes.
         regimes = ("idle", "block", "chain", "load_held", "load_burst", "home")
         LS._MEMO.clear()
@@ -757,6 +803,11 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
             refused(S.SettingMissing, lambda: ML.line_of(14), "ticket_lane.machine_load_per_core")
             refused(S.SettingMissing, lambda: MD.load_cfg(), "mod_pipeline.")
             refused(S.SettingMissing, lambda: C.advancing_mods(), "mod_pipeline.advancing")
+            refused(S.SettingMissing, lambda: RD.load_cfg(), "red_dispatch.enabled")
+            refused(S.SettingMissing, lambda: QS.load_cfg(), "quiet_scan.enabled")
+            assert HWS.switched("SteveDesktop") and HWS.UNREADABLE in HWS.switched("SteveDesktop")
+            bad_rp = RP.switch()
+            assert bad_rp["paused"] is True and bad_rp["unreadable"], bad_rp
             assert ML.alarm_line_of(14)[0] is None and "MISSING" in ML.alarm_line_of(14)[2]
             assert ML.sustained_over(reading)[0] is None and "MISSING" in ML.sustained_over(reading)[1]
             rc_st, out_st = command(lambda _a: LD._claude_status())
@@ -767,7 +818,7 @@ def t_a_migrated_key_leaves_its_file_in_the_same_commit(tmp):
     """Census reports no legacy readers on the real repo's Python sources for all migrated steps, and catches planted
     unmoved keys and legacy readers on a fixture repo while ignoring unrelated dicts and unmigrated sibling keys."""
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
-        for step_name in ("ticket-lane-steering", "mod-pipeline-steering"):
+        for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses"):
             step_decls = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == step_name]
             legacy = list(S._legacy_readers(ROOT, S._tracked(ROOT), step_decls))
             assert not legacy, (step_name, legacy)

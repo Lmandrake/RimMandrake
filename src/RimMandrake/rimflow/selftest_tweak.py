@@ -250,9 +250,9 @@ def t_holds_and_parallel_writers_fence_publish():
         C.switch("all", True, "planted stop", p=db)
         refuses(lambda: T.require_idle(root, MOD, "passed", db=db), "planted stop")
         C.switch("all", False, "fixture lift", p=db)
-        put(root, HOLD, {"holds": [{"mod": MOD, "date": "2026-12-01", "said": "planted owner hold"}]})
+        C.hold_owner(MOD, "planted owner hold", date="2026-12-01", p=db)
         refuses(lambda: T.require_idle(root, MOD, "passed", db=db), "planted owner hold")
-        put(root, HOLD, {"holds": []})
+        C.lift_owner(MOD, "lifted for test", p=db)
         spec = {"family": "probe", "unit": "builder", "mod": MOD}
         assert C.admit(spec, p=db)["ok"]
         refuses(lambda: T.require_idle(root, MOD, "passed", db=db), "builder")

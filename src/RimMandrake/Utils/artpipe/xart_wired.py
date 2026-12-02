@@ -24,7 +24,11 @@ ARCHMAGI = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "mandrake@a
 
 def reading(queue: Path, repo: Path = REPO) -> tuple[int, list[str]]:
     """-> (rendered unheld looks, those not installed and wired), from the queue's done/ and the repo at `repo`."""
-    held = {h["mod"] for h in json.loads((repo / "src/RimMandrake/rimflow/mod_owner_hold.json").read_text())["holds"]}
+    rf = str(repo / "src/RimMandrake/rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import mod_owner_hold as MOH
+    held = {m for m, h in MOH.load().items() if not h.get("control")}
     looks = collections.defaultdict(list)
     for p in (queue / "done").glob("xart_*.json"):
         if p.name.endswith(".manifest.json"):

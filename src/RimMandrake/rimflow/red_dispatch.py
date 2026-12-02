@@ -63,6 +63,8 @@ import failure_class as FC  # noqa: E402
 
 ITEM = "RIMMANDRAKE_ROUTE_NIGHTLY_REDS_RAISED_INTO_A_RETIRED_POOL"
 CFG_PATH = os.path.join(HERE, "red_dispatch.json")
+_DEFAULT_CFG_PATH = CFG_PATH
+_RED_SOURCE = "src/RimMandrake/rimflow/red_dispatch.json"
 PREFIXES = ("SELFTEST_FIX_", "NIGHTLY_COP_FIX_")
 ALARM_PREFIX = "NIGHTLY_RED:testing.red_"
 CLOSED = ("done", "dropped", "superseded")
@@ -75,9 +77,17 @@ PAC = dt.timezone(dt.timedelta(hours=-8), "PST")
 NIGHT_START_H = 3
 
 
-def load_cfg(path=CFG_PATH):
+def _load_json_file(path):
     with open(settings_path(path), encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_cfg(path=None):
+    if path is not None:
+        return _load_json_file(path)
+    raw = _load_json_file(_DEFAULT_CFG_PATH)
+    import control_settings as S
+    return S.overlay_step("holds-and-pauses", raw, source=_RED_SOURCE)
 
 
 def sdir():

@@ -978,13 +978,14 @@ def _mod_domain():
     return _MOD_DOMAIN_CACHE.setdefault(dom, dom)
 
 
-def _page(ids):
+def _page(ids, mod_dom=None):
     """A Page for one blind render: the registered domains, and the Identity the projection used (None: no item id
     and no name can be written)."""
+    mods = _mod_domain() if mod_dom is None else mod_dom
     enums = (Source.__args__, DigestClass.__args__, Decision.__args__, Pick.__args__, MarkAction.__args__,
              JudgeFamily.__args__, By.__args__, LeftKind.__args__, SourceFault.__args__, Seat.__args__,
              State.__args__, Needs.__args__, Kind.__args__, SectionTitle.__args__, NoteCategory.__args__, SRC_LABELS,
-             _verb_domain(), ReleaseStage.__args__, _mod_domain(), ShardClass.__args__,
+             _verb_domain(), ReleaseStage.__args__, mods, ShardClass.__args__,
              EntryKind.__args__, WasOpen.__args__)
     if ids is None:
         return C.Page(TEMPLATE_VOCAB, enums)
@@ -992,7 +993,7 @@ def _page(ids):
                   name_ok=lambda n: C.registered_name(n, ids.known) == (n, False) and not _names_hidden(n, ids.hidden))
 
 
-def _rec_line(P, r):
+def _rec_line(P, r, mod_dom=None):
     P.lit("- ")
     P.time(r.t, "hm")
     P.lit(" ")
@@ -1021,7 +1022,7 @@ def _rec_line(P, r):
         P.enum(r.kind, LeftKind.__args__)
     if r.mod:
         P.lit(" ")
-        P.enum(r.mod, _mod_domain())
+        P.enum(r.mod, _mod_domain() if mod_dom is None else mod_dom)
     if r.stage:
         P.lit(" at ")
         P.enum(r.stage, ReleaseStage.__args__)
@@ -1173,7 +1174,8 @@ def render_digest(page):
     """DigestPage -> markdown (a blind_core.Rendered: .handles maps each E<n> to its sha or path), written through
     the allowlist Page. Records grouped by class, newest first."""
     page, ids = _issued(page, DigestPage)
-    P = _page(ids)
+    mod_dom = _mod_domain()
+    P = _page(ids, mod_dom)
     total = len(page.records)
     blind = [s for s in page.sources if s.state != "measured"]
     P.lit("# Delegated calls digest ")
@@ -1259,7 +1261,7 @@ def render_digest(page):
                   "command, is in the owner file store_acts of this date in the ops_watch owner folder.\n\n")
             continue
         for r in rs:
-            _rec_line(P, r)
+            _rec_line(P, r, mod_dom)
         P.lit("\n")
     return _guard(P.text())
 

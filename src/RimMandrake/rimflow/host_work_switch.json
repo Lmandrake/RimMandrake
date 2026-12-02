@@ -1,5 +1,5 @@
 {
- "switches": [],
+ "_doc": "Active host work switches moved into the control store (`host_work_switch.switches`; item RIMMANDRAKE_MOVE_HOLDS_AND_PAUSES_INTO_STORE_ONE_HOME). Inspect with `python3 src/RimMandrake/rimflow/host_work_switch.py show` or `./pipe settings`.",
  "lifted": [
   {
    "host": "SteveDesktop",

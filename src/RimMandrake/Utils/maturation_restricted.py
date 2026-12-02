@@ -240,11 +240,14 @@ def read_control(ctx):
 
 
 def read_hold_file(ctx):
-    """His holds on mods in mod_owner_hold.json that the control store does not hold yet (the mirror lags)."""
+    """Owner holds live in the control store (read by read_control). An explicit ctx['hold_file'] is still checked."""
+    explicit = ctx.get("hold_file")
+    if not explicit:
+        return []
     import control as C
     import mod_owner_hold as MOH
     try:
-        holds = MOH.load_file(ctx.get("hold_file"))
+        holds = MOH.load_file(explicit)
     except MOH.Unreadable as e:
         raise CouldNotLook(str(e))
     try:
@@ -419,14 +422,20 @@ def read_accounts(ctx):
 def read_raid(ctx):
     """The raid test pause (raid_pause.py)."""
     import raid_pause as RP
-    path = settings_path(ctx.get("raid_json") or RAID_JSON)
-    s = RP.switch(path)
+    explicit = ctx.get("raid_json")
+    if explicit:
+        path = settings_path(explicit)
+        s = RP.switch(path)
+    else:
+        path = settings_path(RAID_JSON)
+        s = RP.switch()
     if s["unreadable"]:
         raise CouldNotLook("%s (it reads as paused)" % s["unreadable"])
     if not s["paused"]:
         return []
     raw = _json(path)
-    return [{"reach": STAGE, "what": "Raid tests do not start (the raid test pause)", "since": raw.get("since"),
+    return [{"reach": STAGE, "what": "Raid tests do not start (the raid test pause)",
+             "since": s.get("since") or None,
              "until": raw.get("until") or "until the Bridge 2 scene library holds a raid still", "why": s["why"],
              "lift": raw.get("lift") or 'python3 src/RimMandrake/rimflow/raid_pause.py lift --why "..."'}]
 
@@ -525,10 +534,21 @@ def read_stage_switches(ctx):
                     else "set `%s` true in src/RimMandrake/rimflow/%s, then ./publish it" % (key, mj_label))
             out.append({"reach": reach, "what": what, "until": UNTIL_LIFT, "why": raw.get("_%s_why" % key),
                         "lift": lift})
-    rj = settings_path(ctx.get("red_json") or RED_JSON)
-    if _json(rj).get("enabled") is False:
+    explicit_rj = ctx.get("red_json")
+    if explicit_rj:
+        rj = settings_path(explicit_rj)
+        red_raw = _json(rj)
+        red_lift = "set `enabled` true in src/RimMandrake/rimflow/%s, then ./publish it" % os.path.basename(rj)
+    else:
+        import red_dispatch as RD
+        try:
+            red_raw = RD.load_cfg()
+        except (OSError, ValueError, C.Unreadable, C.Refused) as e:
+            raise CouldNotLook("control store: %s: %s" % (type(e).__name__, e))
+        red_lift = './pipe set red_dispatch.enabled true --why "..."'
+    if red_raw.get("enabled") is False:
         out.append({"reach": STAGE, "what": "The red dispatcher (nightly red tests) launches nothing", "until": UNTIL_LIFT,
-                    "why": None, "lift": "set `enabled` true in src/RimMandrake/rimflow/%s, then ./publish it" % os.path.basename(rj)})
+                    "why": None, "lift": red_lift})
     return out
 
 
@@ -542,10 +562,12 @@ def read_readiness(ctx):
     try:
         texts = LD.readiness_texts(ctx.get("concepts_root"))
         off = {s["scope"][4:] for s in C.switches(p=ctx.get("control_db"), now=ctx["now"]) if s["scope"].startswith("mod:")}
-    except (OSError, UnicodeDecodeError, C.Unreadable) as e:
+        mods = (C.known_mods(advancing_only=True) if os.environ.get("RM_CONTROL_MODS") is not None
+                else C.advancing_mods(p=ctx.get("control_db")))
+    except (OSError, UnicodeDecodeError, C.Unreadable, C.Refused) as e:
         raise CouldNotLook("the readiness lists: %s: %s" % (type(e).__name__, e))
     out, root = [], ctx.get("concepts_root") or POE.CONCEPTS
-    for mod in C.known_mods(advancing_only=True):
+    for mod in mods:
         if mod in off or LD._held(mod):
             continue
         rec = os.path.join(root, mod, "version", "stage_record.json")

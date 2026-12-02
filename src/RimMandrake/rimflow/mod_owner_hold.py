@@ -56,6 +56,11 @@ if __package__:
 else:
     from settings_source import settings_path
 PATH = os.path.join(HERE, "mod_owner_hold.json")
+_DEFAULT_PATH = PATH
+
+
+def _explicit_file():
+    return os.environ.get("RM_OWNER_HOLD_FILE") or (PATH if PATH != _DEFAULT_PATH else None)
 LIFT = 'python3 src/RimMandrake/rimflow/mod_owner_hold.py lift %s --said "<his words>"'
 CONDUCTOR_LIFT = "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE"     # = control.CONDUCTOR_LIFT
 CLI = os.path.join(HERE, "cli.py")
@@ -99,9 +104,12 @@ def key(name):
 
 
 def load_file(path=None):
-    """-> {mod: {"mod", "date", "said"}} from the JSON file alone (the published mirror). Raises Unreadable on a missing,
-    unparsable or wrong-shaped file."""
-    p = settings_path(path or os.environ.get("RM_OWNER_HOLD_FILE") or PATH)
+    """-> {mod: {"mod", "date", "said"}} from an explicit JSON file (a fixture or RM_OWNER_HOLD_FILE). Raises
+    Unreadable when no path is given or the file is missing, unparsable or wrong-shaped."""
+    raw_p = path or os.environ.get("RM_OWNER_HOLD_FILE")
+    if not raw_p:
+        raise Unreadable("no hold file path given; owner holds live in the control store")
+    p = settings_path(raw_p)
     try:
         with open(p, encoding="utf-8") as f:
             doc = json.load(f)
@@ -126,24 +134,25 @@ def load_file(path=None):
 
 
 def load(path=None):
-    """-> {mod: {"mod", "date", "said"}}: the file's holds (minus any the control store records as lifted, so a lift
-    binds at once, before its mirror is published), with store owner rows taking precedence over their mirrors and
-    `pipe off <Mod>` rows filling in where there is no owner hold. Raises Unreadable on a
-    bad file or an unreadable store: a reader launches nothing it cannot prove unheld (never a calm "no holds").
-    path: read that file alone (no store)."""
-    out = load_file(path)
-    if path is None:
-        import control as C
-        try:
+    """-> {mod: {"mod", "date", "said"}}: the control store's `owner` and `control` switch layers (one home).
+    When `path` is given, reads that file alone (a fixture). When RM_OWNER_HOLD_FILE is set (test isolation), merges
+    that file with the store. Raises Unreadable on an unreadable store (or bad explicit file)."""
+    if path is not None:
+        return load_file(path)
+    import control as C
+    env_file = _explicit_file()
+    out = load_file(env_file) if env_file else {}
+    try:
+        if env_file:
             lifted = C.lifted_owner()
             out = {m: h for m, h in out.items() if (m, h.get("date") or "", h.get("said") or "") not in lifted}
-            for m, row in C.mod_holds().items():
-                if row.get("store"):
-                    out[key(m)] = row
-                else:
-                    out.setdefault(key(m), row)
-        except C.Unreadable as e:
-            raise Unreadable("the control store: %s" % e)
+        for m, row in C.mod_holds().items():
+            if row.get("store"):
+                out[key(m)] = row
+            else:
+                out.setdefault(key(m), row)
+    except C.Unreadable as e:
+        raise Unreadable("the control store: %s" % e)
     return out
 
 
@@ -217,10 +226,10 @@ def lift(mod, said=None, path=None, per_ruling=None, why=None):
         ok, who = conductor_window()
         if not ok:
             raise ValueError("only the Conductor window lifts by %s: %s" % (CONDUCTOR_LIFT, who))
-    p = path or os.environ.get("RM_OWNER_HOLD_FILE") or PATH
+    env_file = _explicit_file()
     if path is None:
         import control as C
-        f = load_file(p).get(key(mod))
+        f = load_file(env_file).get(key(mod)) if env_file else None
         if f is None and key(mod) not in {m for m, r in C.mod_holds().items() if r.get("store")}:
             raise KeyError("%s is not held" % mod)
         if not his:
@@ -230,7 +239,8 @@ def lift(mod, said=None, path=None, per_ruling=None, why=None):
                             why=None if his else why)
         if f is None and gone is None:
             raise KeyError("%s is not held" % mod)
-        _mirror_or_alarm(p, "lift %s" % key(mod))
+        if env_file:
+            _mirror_or_alarm(env_file, "lift %s" % key(mod))
         return f or gone
 
     def change(doc):
@@ -241,7 +251,7 @@ def lift(mod, said=None, path=None, per_ruling=None, why=None):
         doc["holds"] = keep
         doc.setdefault("lifted", []).append(dict(gone, lifted_said=said) if his else _by_conductor(gone, why))
         return gone
-    return _rewrite(p, change)
+    return _rewrite(path, change)
 
 
 def _by_conductor(row, why):
@@ -250,17 +260,18 @@ def _by_conductor(row, why):
 
 
 def hold(mod, said, date=None):
-    """Hold `mod` with his words: the store first (binds at once), then the mirror. -> the store's row. Raises
-    ValueError on empty words, MirrorFailed (alarm raised) when the file could not be written."""
+    """Hold `mod` with his words in the control store's `owner` layer (binds at once). -> the store's row."""
     import control as C
     if not (isinstance(said, str) and said.strip()):
         raise ValueError("a hold needs his words")
     if date is not None and not (isinstance(date, str) and date.strip()):
         raise ValueError("a hold's date must be a non-blank date string")
-    p = os.environ.get("RM_OWNER_HOLD_FILE") or PATH
-    C.import_owner(load_file(p))        # the file's rows the store lacks are learned first, never dropped
+    env_file = _explicit_file()
+    if env_file:
+        C.import_owner(load_file(env_file))
     C.hold_owner(key(mod), said, date=date)
-    _mirror_or_alarm(p, "hold %s" % key(mod))
+    if env_file:
+        _mirror_or_alarm(env_file, "hold %s" % key(mod))
     return C.mod_holds()[key(mod)]
 
 
@@ -346,8 +357,15 @@ def _mirror_or_alarm(p, what):
 
 
 def drift(path=None):
-    """-> (in_step, lines): does the hold file read exactly as the store would write it? Reads only."""
-    p = settings_path(path or os.environ.get("RM_OWNER_HOLD_FILE") or PATH)
+    """-> (in_step, lines): when no explicit mirror file is set, reports the store's one-home owner hold count."""
+    raw_p = path or os.environ.get("RM_OWNER_HOLD_FILE")
+    if not raw_p:
+        try:
+            rows, _ = _store_rows()
+        except Exception as e:      # noqa: BLE001  the store could not be read
+            raise Unreadable("the control store: %s" % e)
+        return True, ["owner hold: control store is the one home (%d hold(s))" % len(rows)]
+    p = settings_path(raw_p)
     try:
         with open(p, encoding="utf-8") as f:
             doc = json.load(f)
@@ -386,13 +404,16 @@ def allow_design(mod, said, path=None, date=None):
         raise ValueError("allow-design needs his words")
     if date is not None and not (isinstance(date, str) and date.strip()):
         raise ValueError("allow-design's date must be a non-blank date string")
-    p = path or os.environ.get("RM_OWNER_HOLD_FILE") or PATH
-    if path is None:        # the store first, then its mirror
+    env_file = _explicit_file()
+    if path is None:
         import control as C
-        C.import_owner(load_file(p))
+        if env_file:
+            C.import_owner(load_file(env_file))
         C.allow_design_owner(key(mod), said, date or datetime.date.today().isoformat())
-        _mirror_or_alarm(p, "allow-design %s" % key(mod))
-        return [h for h in load_file(p).values() if key(h["mod"]) == key(mod)][0]
+        if env_file:
+            _mirror_or_alarm(env_file, "allow-design %s" % key(mod))
+            return [h for h in load_file(env_file).values() if key(h["mod"]) == key(mod)][0]
+        return C.mod_holds()[key(mod)]
 
     def change(doc):
         rows = [h for h in doc["holds"] if key(h.get("mod")) == key(mod)]
@@ -400,7 +421,7 @@ def allow_design(mod, said, path=None, date=None):
             raise KeyError("%s is not held" % mod)
         rows[0]["design_allowed"] = {"said": said.strip(), "date": date or datetime.date.today().isoformat()}
         return rows[0]
-    return _rewrite(p, change)
+    return _rewrite(path, change)
 
 
 def main(argv=None):

@@ -346,15 +346,6 @@ def control_read(root, mod, stage, conn):
     rows = C.blocking(conn, ["all", "family:tweak", scope, f"stage:{stage}", "role:Tweak"])
     if rows:
         raise Refused(C.describe(rows[0]) + ". Run the Tweak when that stop clears")
-    holds = H.load_file(root / "src/RimMandrake/rimflow/mod_owner_hold.json")
-    hold = H.held(mod, holds)
-    if hold:
-        stamp = [C.key(mod), hold.get("date", ""), hold["said"]]
-        for row in conn.execute("SELECT after FROM acts WHERE kind='lift'"):
-            if (json.loads(row["after"] or "{}").get("lifted")) == stamp:
-                break
-        else:
-            raise Refused(f"Owner hold: {hold['said']}. Run the Tweak when the hold clears")
     for row in conn.execute("SELECT unit, mod, spec FROM runs WHERE state IN ('admitted', 'started')"):
         spec = json.loads(row["spec"])
         if row["mod"] == C.key(mod) or C.key(mod) in [C.key(m) for m in spec.get("mods") or []]:

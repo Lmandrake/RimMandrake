@@ -58,9 +58,12 @@ PROGRAM_SEATS = ("RUNNER", "DISPATCHER")
 
 
 def held_mods():
-    """The mods on the owner's hold list (mod_owner_hold.py's mirror). Raises when it cannot be read."""
-    with open(settings_path(os.path.join(REPO, "src", "RimMandrake", "rimflow", "mod_owner_hold.json")), encoding="utf-8") as f:
-        return {str(h["mod"]) for h in json.load(f)["holds"]}
+    """The mods on the owner's hold list (control store owner layer). Raises when it cannot be read."""
+    rf = os.path.join(REPO, "src", "RimMandrake", "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import mod_owner_hold as MOH
+    return {m for m, h in MOH.load().items() if not h.get("control")}
 
 
 def old_mods(page_mods, root=REPO):

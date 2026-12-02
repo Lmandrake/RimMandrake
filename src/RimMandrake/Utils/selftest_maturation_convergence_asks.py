@@ -82,6 +82,8 @@ def t_a_diverging_stage_asks_the_conductor():
 def t_a_passed_or_held_mod_asks_nothing():
     root = tree(hold={"holds": [{"mod": "Held", "date": "2026-11-16", "said": "hold it"}]},
                 record={"mod": "Passed", "version": "0.2.0", "stage": "passed"})
+    prev = os.environ.get("RM_OWNER_HOLD_FILE")
+    os.environ["RM_OWNER_HOLD_FILE"] = os.path.join(root, HOLD)
     try:
         d = MC.read_all(root)
         check("a-passed-or-held-mod-asks-nothing: only Free asks", lines_by_mod(root) == ["Free"], MC.needs_lines(d))
@@ -95,6 +97,10 @@ def t_a_passed_or_held_mod_asks_nothing():
         check("a-passed-or-held-mod-asks-nothing: a next version that runs asks again",
               lines_by_mod(root) == ["Free", "Passed"], MC.needs_lines(MC.read_all(root)))
     finally:
+        if prev is None:
+            os.environ.pop("RM_OWNER_HOLD_FILE", None)
+        else:
+            os.environ["RM_OWNER_HOLD_FILE"] = prev
         shutil.rmtree(root, ignore_errors=True)
 
 
@@ -104,10 +110,16 @@ def t_an_unreadable_record_quiets_nothing():
                                 ("wrong shape", [{"mod": "Held"}], ["passed"]),
                                 ("holds not a list", {"holds": {"mod": "Held"}}, {"stage": ["passed"]})):
         root = tree(hold=hold, record=record)
+        prev = os.environ.get("RM_OWNER_HOLD_FILE")
+        os.environ["RM_OWNER_HOLD_FILE"] = os.path.join(root, HOLD)
         try:
             got = lines_by_mod(root)
             check("an-unreadable-record-quiets-nothing: %s hold file and stage record" % label, got == everyone, got)
         finally:
+            if prev is None:
+                os.environ.pop("RM_OWNER_HOLD_FILE", None)
+            else:
+                os.environ["RM_OWNER_HOLD_FILE"] = prev
             shutil.rmtree(root, ignore_errors=True)
 
 

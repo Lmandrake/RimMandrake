@@ -1,6 +1,5 @@
 {
-  "_doc": "red_dispatch.py's settings (item RIMMANDRAKE_ROUTE_NIGHTLY_REDS_RAISED_INTO_A_RETIRED_POOL). The build cop files one SELFTEST_FIX_* / NIGHTLY_COP_FIX_* item per red root cause; this step hands each one to ONE capped detached fixer, at most once a night and never a second automatic try (a failed attempt is a Needs Conductor line). The owner, 2026-11-14 ~9 PM PST: \"As long as we don't have automated loops rejecting/cycling things, we can't get into too much trouble.\"",
-  "enabled": true,
+  "_doc": "red_dispatch.py's settings (item RIMMANDRAKE_ROUTE_NIGHTLY_REDS_RAISED_INTO_A_RETIRED_POOL). `enabled` moved into the control store (`red_dispatch.enabled`). The build cop files one SELFTEST_FIX_* / NIGHTLY_COP_FIX_* item per red root cause; this step hands each one to ONE capped detached fixer, at most once a night and never a second automatic try (a failed attempt is a Needs Conductor line). The owner, 2026-11-14 ~9 PM PST: \"As long as we don't have automated loops rejecting/cycling things, we can't get into too much trouble.\"",
   "seat": "BENCH",
   "max_live": 2,
   "_max_live_doc": "At most this many live detached runs on red-fix items at once, hand launches included.",

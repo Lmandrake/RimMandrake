@@ -36,12 +36,15 @@ else:
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+_DEFAULT_REPO = REPO
 for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
     if _p not in sys.path:
         sys.path.append(_p)
 
 FAMILY = "quiet_scan"
 CFG_PATH = os.path.join(HERE, "quiet_scan.json")
+_DEFAULT_CFG_PATH = CFG_PATH
+_QUIET_SOURCE = "src/RimMandrake/rimflow/quiet_scan.json"
 CFG_REL = os.path.relpath(CFG_PATH, REPO)
 ROLE = os.path.join(HERE, "roles", "quiet_scan.md")
 # The closed item each scan run is launched on: a detached run needs one on the ledger, and a closed one asks no close of it.
@@ -63,9 +66,17 @@ class Blind(Exception):
     """Could not look. Never "none"."""
 
 
-def load_cfg(path=CFG_PATH):
+def _load_json_file(path):
     with open(settings_path(path), encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_cfg(path=None):
+    if path is not None:
+        return _load_json_file(path)
+    raw = _load_json_file(_DEFAULT_CFG_PATH)
+    import control_settings as S
+    return S.overlay_step("holds-and-pauses", raw, source=_QUIET_SOURCE)
 
 
 def sdir(create=True):
@@ -166,15 +177,22 @@ def last_commit(root, path):
 
 
 def landed_cfg(root):
-    """The settings on origin/main: the run's own clone was taken before it started and misses a later `enabled: false`."""
-    path = os.path.join(root, CFG_REL)
-    fixture = settings_path(path)
+    """The live settings: `quiet_scan.enabled` from the control store overlaid onto origin/main's quiet_scan.json
+    (an isolated temp repo with its own `enabled` on origin/main keeps its test value)."""
+    import control as C
+    import control_settings as S
     try:
-        if fixture != path:
-            return load_cfg(fixture)
-        return json.loads(git(root, "show", "origin/main:" + CFG_REL))
-    except ValueError as e:
-        raise Blind("quiet_scan.json on origin/main: %s" % e)
+        if os.path.abspath(root) != os.path.abspath(_DEFAULT_REPO):
+            raw = json.loads(git(root, "show", "origin/main:" + CFG_REL))
+            if isinstance(raw, dict) and "enabled" in raw:
+                return raw
+            return S.overlay_step("holds-and-pauses", raw, source=_QUIET_SOURCE)
+        path = os.path.join(root, CFG_REL)
+        fixture = settings_path(path)
+        raw = _load_json_file(fixture) if fixture != path else json.loads(git(root, "show", "origin/main:" + CFG_REL))
+        return S.overlay_step("holds-and-pauses", raw, source=_QUIET_SOURCE)
+    except (ValueError, C.Unreadable, C.Refused) as e:
+        raise Blind("quiet_scan settings: %s" % e)
 
 
 def mod_dirs(root, tracked):

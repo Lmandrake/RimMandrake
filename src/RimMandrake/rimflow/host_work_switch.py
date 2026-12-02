@@ -77,8 +77,8 @@ def known(name):
     return k.startswith(("stevedesktop", "archmagi")) or k in ("steve1", "steve2", "steve", "archbig", "archsmall")
 
 
-def _path(path=None):
-    return path or os.environ.get("RM_HOST_SWITCH_FILE") or PATH
+def _explicit_path(path=None):
+    return path or os.environ.get("RM_HOST_SWITCH_FILE")
 
 
 def _under_selftest():
@@ -86,20 +86,30 @@ def _under_selftest():
 
 
 def load(path=None):
-    """-> {host key: row}. Raises Unreadable when the file is missing or cannot be parsed. A test process that names
-    no file (RM_HOST_SWITCH_FILE) reads no switch: the machine's live order is not its input."""
-    if path is None and not os.environ.get("RM_HOST_SWITCH_FILE") and _under_selftest():
-        return {}
-    p = settings_path(_path(path))
+    """-> {host key: row}. Reads `host_work_switch.switches` from the control store (or an explicit file/RM_HOST_SWITCH_FILE
+    when given). Raises Unreadable when the store or file cannot be read. A test process that names no file reads the test
+    store (empty in fixture -> {})."""
+    exp = _explicit_path(path)
+    if exp:
+        p = settings_path(exp)
+        try:
+            with open(p, encoding="utf-8") as f:
+                doc = json.load(f)
+            rows = doc["switches"]
+            if not isinstance(rows, list):
+                raise TypeError("switches must be a list")
+            return {host_key(r["host"]): r for r in rows}
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            raise Unreadable("%s: %s" % (p, e))
+    import control as C
+    import control_settings as S
     try:
-        with open(p, encoding="utf-8") as f:
-            doc = json.load(f)
-        rows = doc["switches"]
+        rows = S.setting("host_work_switch.switches")
         if not isinstance(rows, list):
             raise TypeError("switches must be a list")
         return {host_key(r["host"]): r for r in rows}
-    except (OSError, ValueError, KeyError, TypeError) as e:
-        raise Unreadable("%s: %s" % (p, e))
+    except (C.Unreadable, C.Refused, OSError, ValueError, KeyError, TypeError) as e:
+        raise Unreadable("control store: %s" % e)
 
 
 def switched(host, path=None):
@@ -134,17 +144,16 @@ def _authority(said, per_ruling, why, env=None):
     return his
 
 
-def _write(doc, path=None):
-    p = _path(path)
-    with open(p + ".tmp", "w", encoding="utf-8") as f:
+def _write(doc, path):
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)
         f.write("\n")
-    os.replace(p + ".tmp", p)
+    os.replace(path + ".tmp", path)
 
 
-def _doc(path=None):
+def _doc(path):
     try:
-        with open(_path(path), encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             return json.load(f)
     except OSError:
         return {"switches": [], "lifted": []}
@@ -154,13 +163,25 @@ def set_switch(host, said=None, per_ruling=None, why=None, path=None, env=None, 
     """Switch HOST to pipeline work only. -> the row. Raises ValueError on a missing or wrong authority."""
     his = _authority(said, per_ruling, why, env)
     k = host_key(host)
-    doc = _doc(path)
-    doc.setdefault("switches", [])
-    doc["switches"] = [r for r in doc["switches"] if host_key(r["host"]) != k]
     row = {"host": HOSTS[k], "mode": MODE, "date": today or datetime.date.today().isoformat()}
     row.update({"said": said.strip()} if his else {"per_ruling": CONDUCTOR_ACT, "why": why.strip()})
-    doc["switches"].append(row)
-    _write(doc, path)
+    exp = _explicit_path(path)
+    if exp:
+        doc = _doc(exp)
+        doc.setdefault("switches", [])
+        doc["switches"] = [r for r in doc["switches"] if host_key(r["host"]) != k]
+        doc["switches"].append(row)
+        _write(doc, exp)
+        return row
+    import control_settings as S
+    cur = list(S.setting("host_work_switch.switches"))
+    nxt = [r for r in cur if host_key(r["host"]) != k] + [row]
+    S.set_values(
+        {"host_work_switch.switches": nxt},
+        why.strip() if not his else f"host_work_switch set {HOSTS[k]}: {said.strip()}",
+        owner_said=said.strip() if his else None,
+        per_ruling=None if his else CONDUCTOR_ACT,
+    )
     return row
 
 
@@ -168,15 +189,32 @@ def lift(host, said=None, per_ruling=None, why=None, path=None, env=None, today=
     """Lift the switch on HOST. -> the lifted row. Raises KeyError when HOST is not switched, ValueError on authority."""
     his = _authority(said, per_ruling, why, env)
     k = host_key(host)
-    doc = _doc(path)
-    gone = [r for r in doc.get("switches", []) if host_key(r["host"]) == k]
+    exp = _explicit_path(path)
+    if exp:
+        doc = _doc(exp)
+        gone = [r for r in doc.get("switches", []) if host_key(r["host"]) == k]
+        if not gone:
+            raise KeyError("%s is not switched" % HOSTS[k])
+        doc["switches"] = [r for r in doc["switches"] if host_key(r["host"]) != k]
+        done = dict(gone[0], lifted=today or datetime.date.today().isoformat())
+        done.update({"lifted_said": said.strip()} if his else {"lifted_by": "CONDUCTOR", "lifted_why": why.strip()})
+        doc.setdefault("lifted", []).append(done)
+        _write(doc, exp)
+        return done
+    import control_settings as S
+    cur = list(S.setting("host_work_switch.switches"))
+    gone = [r for r in cur if host_key(r["host"]) == k]
     if not gone:
         raise KeyError("%s is not switched" % HOSTS[k])
-    doc["switches"] = [r for r in doc["switches"] if host_key(r["host"]) != k]
+    nxt = [r for r in cur if host_key(r["host"]) != k]
     done = dict(gone[0], lifted=today or datetime.date.today().isoformat())
     done.update({"lifted_said": said.strip()} if his else {"lifted_by": "CONDUCTOR", "lifted_why": why.strip()})
-    doc.setdefault("lifted", []).append(done)
-    _write(doc, path)
+    S.set_values(
+        {"host_work_switch.switches": nxt},
+        why.strip() if not his else f"host_work_switch lift {HOSTS[k]}: {said.strip()}",
+        owner_said=said.strip() if his else None,
+        per_ruling=None if his else CONDUCTOR_ACT,
+    )
     return done
 
 

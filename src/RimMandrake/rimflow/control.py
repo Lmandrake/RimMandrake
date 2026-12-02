@@ -206,7 +206,7 @@ def db_path():
         os.makedirs(d, exist_ok=True)
         p = os.path.join(d, "control-%d.db" % os.getpid())
         if not os.path.exists(p):
-            init(p)
+            init(p, seed_owner_holds=True)
         os.environ["RM_CONTROL_DB"] = p     # its children read and write the same test store
         return p
     return DEFAULT_DB
@@ -231,7 +231,7 @@ def test_process():
 
 
 def is_live(p=None):
-    return os.path.abspath(p or db_path()) == os.path.abspath(DEFAULT_DB)
+    return os.path.realpath(p or db_path()) == os.path.realpath(DEFAULT_DB)
 
 
 def _err(e):
@@ -271,7 +271,7 @@ def connect(p=None, timeout=3.0, *, read_only=False):
     return c
 
 
-def init(p=None, *, seed_settings=None):
+def init(p=None, *, seed_settings=None, seed_owner_holds=False):
     """Create the store (idempotent). -> path. In test processes (never on the live store), seeds migrated settings
     from the frozen fixture directory unless seed_settings=False or RM_CONTROL_UNSEEDED=1."""
     p = p or db_path()
@@ -291,7 +291,7 @@ def init(p=None, *, seed_settings=None):
         seed_settings = test_process() and not is_live(p) and os.environ.get("RM_CONTROL_UNSEEDED") != "1"
     if seed_settings and not is_live(p):
         import control_settings as S
-        S.seed_fixture_store(p)
+        S.seed_fixture_store(p, seed_owner_holds=seed_owner_holds)
     return p
 
 
@@ -409,9 +409,10 @@ def concepts_dir():
 
 def advancing_mods(p=None):
     """-> the advancing mods from their one home in the control store: `mod_pipeline.advancing` ordered and filtered
-    by any `pipe queue` acts in `queue`. Raises Unreadable or SettingMissing when absent."""
+    by any `pipe queue` acts in `queue`, read from one SQLite snapshot. Raises Unreadable or SettingMissing when absent."""
     c = read(p)
     try:
+        c.execute("BEGIN")
         import control_settings as S
         base = [key(m) for m in S.setting("mod_pipeline.advancing", conn=c)]
         rows = _queue_rows(c)
@@ -1543,8 +1544,9 @@ def queue_act(op, mod, why, n=None, mods=None, owner_said=None, per_ruling=None,
 
 
 def shipped_advancing(p=None):
-    """-> the advancing list from its one home in the control store (`queue` table / `mod_pipeline.advancing`)."""
-    return advancing_mods(p=p)
+    """-> the base advancing list from `mod_pipeline.advancing` in the control store (before `pipe queue` acts)."""
+    import control_settings as S
+    return [key(m) for m in S.setting("mod_pipeline.advancing", p=p)]
 
 
 def cmd_queue(o):

@@ -57,21 +57,26 @@ class ValueType:
     keys: tuple = ()
     fields: tuple = ()
     required: tuple = ()
+    key_type: "ValueType | None" = None
 
     def __post_init__(self):
         if self.kind not in ("bool", "int", "float", "str", "enum", "scalar", "list", "map"):
             raise ValueError(f"unknown setting type {self.kind!r}")
-        if self.kind in ("int", "float", "str", "list"):
+        if self.kind in ("int", "float", "str", "list") or (self.kind == "map" and self.key_type is not None):
             types = (int, float) if self.kind == "float" else (int,)
             if (not isinstance(self.bounds, tuple) or len(self.bounds) != 2
                     or any(type(n) not in types or (type(n) is float and not math.isfinite(n)) for n in self.bounds)
                     or self.bounds[0] > self.bounds[1]
-                    or (self.kind in ("str", "list") and self.bounds[0] < 0)):
+                    or (self.kind in ("str", "list", "map") and self.bounds[0] < 0)):
                 raise ValueError(f"{self.kind} needs finite, ordered bounds")
         elif self.bounds is not None:
             raise ValueError(f"{self.kind} does not take bounds")
+        if self.key_type is not None:
+            if (self.kind != "map" or self.keys or self.fields or self.required
+                    or not isinstance(self.key_type, ValueType) or self.key_type.kind not in ("str", "enum")):
+                raise ValueError(f"{self.kind} has invalid key_type")
         for field, words, required in (("choices", self.choices, self.kind == "enum"),
-                                       ("keys", self.keys, self.kind == "map")):
+                                       ("keys", self.keys, self.kind == "map" and self.key_type is None)):
             if (bool(words) != required or not isinstance(words, tuple)
                     or any(not isinstance(w, str) or not w.strip() for w in words)
                     or len(set(words)) != len(words)):
@@ -91,7 +96,7 @@ class ValueType:
             if not isinstance(self.item, ValueType) or self.item.kind == "list":
                 raise ValueError("list needs a scalar or map item type")
         elif self.kind == "map":
-            if not isinstance(self.item, ValueType) or self.item.kind in ("list", "map"):
+            if not isinstance(self.item, ValueType) or (self.key_type is None and self.item.kind in ("list", "map")):
                 raise ValueError("map needs a scalar item type or fields")
         elif self.item is not None:
             raise ValueError(f"{self.kind} does not take an item type")
@@ -103,6 +108,8 @@ class ValueType:
             kind = "str" if self.kind == "str" else f"list of {self.item.allowed()}"
             return f"{kind} of length {self.bounds[0]} to {self.bounds[1]}"
         if self.kind == "map":
+            if self.key_type is not None:
+                return f"map of {self.key_type.allowed()} -> {self.item.allowed()} (size {self.bounds[0]} to {self.bounds[1]})"
             req = f" (required: {', '.join(self.required)})" if self.required else ""
             if self.fields:
                 spec = ", ".join(f"{k}: {vt.allowed()}" for k, vt in self.fields)
@@ -133,13 +140,18 @@ class ValueType:
                 return value
         if self.kind == "list" and isinstance(value, list) and self._in_range(len(value)):
             return [self.item.checked(item) for item in value]
-        if self.kind == "map" and isinstance(value, dict) and value.keys() <= set(self.keys):
-            if self.required and not set(self.required) <= value.keys():
-                raise ValueError(self.allowed())
-            if self.fields:
-                by_key = dict(self.fields)
-                return {key: by_key[key].checked(item) for key, item in value.items()}
-            return {key: self.item.checked(item) for key, item in value.items()}
+        if self.kind == "map" and isinstance(value, dict):
+            if self.key_type is not None:
+                if not self._in_range(len(value)):
+                    raise ValueError(self.allowed())
+                return {self.key_type.checked(k): self.item.checked(v) for k, v in value.items()}
+            if value.keys() <= set(self.keys):
+                if self.required and not set(self.required) <= value.keys():
+                    raise ValueError(self.allowed())
+                if self.fields:
+                    by_key = dict(self.fields)
+                    return {key: by_key[key].checked(item) for key, item in value.items()}
+                return {key: self.item.checked(item) for key, item in value.items()}
         raise ValueError(self.allowed())
 
     def _in_range(self, number):
@@ -301,6 +313,76 @@ DECLARATIONS = registry((
                 "Too many concurrent mod runs push machine load over its line and cause false timing reds.",
                 "At load 50 on 14 cores with 10 runs live on 2026-11-23 timing checks failed; owner tuned max_live 5 times.",
                 _MOD_STEP, _MOD_PIPE, ("max_live",)),
+    # Step 3 (holds-and-pauses): mod_owner_hold (owner layer one home), host_work_switch, raid_pause, red/quiet on/off.
+    Declaration("owner_holds.mods",
+                ValueType("list", bounds=(0, 200), item=ValueType(
+                    "map",
+                    keys=("mod", "date", "said", "design_allowed"),
+                    fields=(
+                        ("mod", ValueType("str", bounds=(1, 64))),
+                        ("date", ValueType("str", bounds=(1, 32))),
+                        ("said", ValueType("str", bounds=(1, 4000))),
+                        ("design_allowed", ValueType(
+                            "map",
+                            keys=("said", "date"),
+                            fields=(("said", ValueType("str", bounds=(1, 4000))),
+                                    ("date", ValueType("str", bounds=(1, 32)))),
+                            required=("said", "date"),
+                        )),
+                    ),
+                    required=("mod", "date", "said"),
+                )), 1,
+                "Owner holds had two homes (mod_owner_hold.json and control.db switches owner layer) that drifted.",
+                "On 2026-11-18 a hold took 21 min 27 s to bind because a test pinned the hold file (census.md table 3).",
+                "holds-and-pauses", "src/RimMandrake/rimflow/mod_owner_hold.json", ("holds",)),
+    Declaration("host_work_switch.switches",
+                ValueType("list", bounds=(0, 16), item=ValueType(
+                    "map",
+                    keys=("host", "mode", "date", "said", "per_ruling", "why"),
+                    fields=(
+                        ("host", ValueType("enum", choices=("SteveDesktop", "Archmagi"))),
+                        ("mode", ValueType("enum", choices=("pipeline",))),
+                        ("date", ValueType("str", bounds=(1, 32))),
+                        ("said", ValueType("str", bounds=(1, 4000))),
+                        ("per_ruling", ValueType("str", bounds=(1, 128))),
+                        ("why", ValueType("str", bounds=(1, 4000))),
+                    ),
+                    required=("host", "mode", "date"),
+                )), 1,
+                "Mod work gets dispatched to a machine restricted to pipeline work when the switch file lags.",
+                "On 2026-11-25 an idle filler started a mod job on SteveDesktop while pipeline-only was ordered.",
+                "holds-and-pauses", "src/RimMandrake/rimflow/host_work_switch.json", ("switches",)),
+    Declaration("raid_pause.paused", ValueType("bool"), 1,
+                "Raid-staging scenes run while raid tools are broken, wasting in-game looks and failing exits.",
+                "Owner 2026-11-23 paused raid tests until Bridge 2 holds a raid still.",
+                "holds-and-pauses", "src/RimMandrake/rimflow/raid_pause.json", ("paused",)),
+    Declaration("raid_pause.since", ValueType("str", bounds=(0, 64)), 1,
+                "Restricted-now loses when the raid test pause started.",
+                "Restricted-now reports the start date of the 2026-11-23 raid test pause.",
+                "holds-and-pauses", "src/RimMandrake/rimflow/raid_pause.json", ("since",)),
+    Declaration("raid_pause.why", ValueType("str", bounds=(0, 2000)), 1,
+                "Operators lose the owner's words and lift condition for the raid test pause.",
+                "Owner 2026-11-23 words explain the pause lifts when Bridge 2 holds a raid still.",
+                "holds-and-pauses", "src/RimMandrake/rimflow/raid_pause.json", ("why",)),
+    Declaration("raid_pause.allow",
+                ValueType("list", bounds=(0, 50), item=ValueType("str", bounds=(1, 128))), 1,
+                "Items building raid tools cannot stage raids, or unrelated items slip past the raid pause.",
+                "raid_pause.allow names the exact tool-building items permitted to stage raids during the pause.",
+                "holds-and-pauses", "src/RimMandrake/rimflow/raid_pause.json", ("allow",)),
+    Declaration("raid_pause.allow_why",
+                ValueType("map", bounds=(0, 50), key_type=ValueType("str", bounds=(1, 128)),
+                          item=ValueType("str", bounds=(0, 2000))), 1,
+                "Allow-list exemptions lose their recorded authority and justification.",
+                "Each Conductor raid_pause allow records its standing-ruling authority and undo path.",
+                "holds-and-pauses", "src/RimMandrake/rimflow/raid_pause.json", ("allow_why",)),
+    Declaration("red_dispatch.enabled", ValueType("bool"), 1,
+                "Nightly red-fix runs keep launching after an operator switches the red-fix lane off.",
+                "red_dispatch.json enabled governs the nightly red-fix side lane.",
+                "holds-and-pauses", "src/RimMandrake/rimflow/red_dispatch.json", ("enabled",)),
+    Declaration("quiet_scan.enabled", ValueType("bool"), 1,
+                "Quiet-file scans keep launching or taking files after an operator switches the scan off.",
+                "quiet_scan.json enabled governs the standing quiet-file scan lane.",
+                "holds-and-pauses", "src/RimMandrake/rimflow/quiet_scan.json", ("enabled",)),
 ), RULES)
 _PRODUCTION_DECLARATIONS = dict(DECLARATIONS)
 
@@ -464,6 +546,14 @@ def undo_in_transaction(conn, act, why, *, owner_said=None, by_card=None, per_ru
         if latest != act["id"] or _json(current) != _json(_validate({name: after})[name]):
             raise C.Refused(f"{name} is no longer at {act['id']} (current act {latest}). "
                             "Read pipe log and use pipe set to restore an older value.")
+        if name == "mod_pipeline.advancing":
+            qrow = conn.execute(
+                "SELECT id, rev FROM acts WHERE kind='queue' AND rev > ? ORDER BY rev DESC LIMIT 1",
+                (act["rev"],),
+            ).fetchone()
+            if qrow is not None:
+                raise C.Refused(f"{name} was changed by queue act {qrow['id']} at rev {qrow['rev']} after {act['id']}. "
+                                "Read pipe queue / pipe settings and use pipe set or pipe queue.")
     return _write(conn, json.loads(act["before"]), why, owner_said=owner_said, by_card=by_card,
                   per_ruling=per_ruling, undoes=act["id"], now=now)
 
@@ -515,7 +605,10 @@ def migrate(step, *, root=None, p=None):
             if conn.execute("SELECT 1 FROM settings WHERE name=?", (d.name,)).fetchone() is not None:
                 raise C.Refused(f"{step}: {d.name} already has a row without this step's recorded import")
         why = f"migrate {step} from {', '.join(sorted(sources))}"
-        return _write(conn, values, why, imported=step), False
+        act = _write(conn, values, why, imported=step)
+    if "owner_holds.mods" in values:
+        C.import_owner({C.key(h["mod"]): h for h in values["owner_holds.mods"]}, p=p)
+    return act, False
 
 
 def settings(name=None, p=None):
@@ -529,6 +622,9 @@ def settings(name=None, p=None):
                 rows = {r["name"]: r for r in conn.execute(
                     "SELECT s.name, s.value, s.act, s.rev, a.who, a.at, a.at_pacific, a.why "
                     "FROM settings s LEFT JOIN acts a ON a.id=s.act AND a.rev=s.rev")}
+            qrows = C._queue_rows(conn)
+            qact = (conn.execute("SELECT id, rev, who, at, at_pacific, why FROM acts WHERE kind='queue' "
+                                 "ORDER BY rev DESC LIMIT 1").fetchone() if qrows else None)
             lines = [f"settings at revision {C.rev(conn)}"]
             for d in decls:
                 row = rows.get(d.name)
@@ -537,8 +633,16 @@ def settings(name=None, p=None):
                 elif row["why"] is None:
                     raise SettingUnreadable(f"{d.name}: no matching act for {row['act']} at revision {row['rev']}")
                 else:
-                    lines.append(f"{d.name} = {_json(_decode(d, row))} | {row['who']} | {row['at']} "
-                                 f"({row['at_pacific']}) | {_json(row['why'])} | {row['act']} r{row['rev']}")
+                    val = _decode(d, row)
+                    who, at, at_pac, why_s, act_id, rev_n = (
+                        row["who"], row["at"], row["at_pacific"], row["why"], row["act"], row["rev"])
+                    if d.name == "mod_pipeline.advancing" and qrows:
+                        val = C._queue_order(qrows, [C.key(m) for m in val])
+                        if qact is not None and qact["rev"] > rev_n:
+                            who, at, at_pac, why_s, act_id, rev_n = (
+                                qact["who"], qact["at"], qact["at_pacific"], qact["why"], qact["id"], qact["rev"])
+                    lines.append(f"{d.name} = {_json(val)} | {who} | {at} "
+                                 f"({at_pac}) | {_json(why_s)} | {act_id} r{rev_n}")
             return lines
     except sqlite3.Error as exc:
         raise C.Unreadable(C._err(exc)) from exc
@@ -569,12 +673,13 @@ def read_snapshot(names, p=None):
         raise SettingUnreadable(f"{', '.join(names)}: {cause}") from exc
 
 
-def overlay_step(step, raw, p=None):
-    """Return a copy of `raw` with every setting declared in `step` read from the store in one snapshot."""
+def overlay_step(step, raw, p=None, *, source=None):
+    """Return a copy of `raw` with every setting declared in `step` (optionally filtered to `source`) read from the
+    store in one snapshot."""
     _lookup(step, STEPS, "migration step")
-    decls = [d for d in DECLARATIONS.values() if d.step == step]
+    decls = [d for d in DECLARATIONS.values() if d.step == step and (source is None or d.source == source)]
     if not decls:
-        raise C.Refused(f"{step} declares no setting")
+        raise C.Refused(f"{step} declares no setting" + (f" for {source}" if source else ""))
     out = json.loads(json.dumps(raw))
     try:
         with closing(C.read(p, timeout=READ_WAIT_S)) as db:
@@ -589,7 +694,7 @@ def overlay_step(step, raw, p=None):
     return out
 
 
-def seed_fixture_store(p, *, steps=None):
+def seed_fixture_store(p, *, steps=None, seed_owner_holds=False):
     """Populate a test store at `p` from frozen settings fixtures. Never touches the live store."""
     if C.is_live(p):
         raise C.Refused("seed_fixture_store never writes the live control store")
@@ -618,12 +723,16 @@ def seed_fixture_store(p, *, steps=None):
                 break
         if not ok or not values:
             continue
+        imported_now = False
         with C.txn(p) as conn:
             if C._idem_hit(conn, f"settings-import:{step}"):
                 continue
             conn.execute(C.SETTINGS_SCHEMA)
             _write(conn, values, f"fixture seed {step}", imported=step,
                    decls=_PRODUCTION_DECLARATIONS, check_rules=False)
+            imported_now = True
+        if imported_now and seed_owner_holds and "owner_holds.mods" in values and not os.environ.get("RM_OWNER_HOLD_FILE"):
+            C.import_owner({C.key(h["mod"]): h for h in values["owner_holds.mods"]}, p=p)
 
 
 def _tracked(root):
@@ -1041,7 +1150,7 @@ def _replay_settings(conn, act):
 
 def _replay(source, store):
     """Replay every act of `source` into the new store `store`. -> its revision."""
-    C.init(store)
+    C.init(store, seed_settings=False)
     with source.open(encoding="utf-8", newline="") as f:
         lines = f.read().split("\n")
     if lines and lines[-1] == "":

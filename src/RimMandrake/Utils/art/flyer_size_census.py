@@ -55,9 +55,12 @@ def kinds() -> list[tuple[str, Path, ET.Element]]:
 
 
 def held_mods() -> dict[str, str]:
-    """{mod folder name: hold date} from the owner's hold list (mod_owner_hold.json)."""
-    data = json.loads((settings_path(REPO / "src/RimMandrake/rimflow/mod_owner_hold.json")).read_text())
-    return {h["mod"]: h.get("date", "?") for h in data["holds"]}
+    """{mod folder name: hold date} from the owner's hold list (control store owner layer)."""
+    rf = str(REPO / "src/RimMandrake/rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import mod_owner_hold as MOH
+    return {m: h.get("date", "?") for m, h in MOH.load().items() if not h.get("control")}
 
 
 def mod_of(f: Path) -> str:

@@ -19,8 +19,12 @@ else:
     from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SWITCH = os.path.join(HERE, "raid_pause.json")
+_DEFAULT_SWITCH = SWITCH
+_RAID_SOURCE = "src/RimMandrake/rimflow/raid_pause.json"
 WORD = "PAUSED: raid tests wait for the tools"
 STANDS = "PASS stands"
 FOR_ENV = "RM_RAID_FOR"      # the item whose work builds the raid tools; from WSL to python.exe pass it with WSLENV=RM_RAID_FOR
@@ -38,19 +42,49 @@ ALWAYS = ("jawa/spawn_mech_cluster", "jawa/lord_assault_spawn")
 NAMES = re.compile(r"jawa/(fire_raid|raid_shape_fire|lord_assault_spawn|spawn_mech_cluster)\b")
 
 
+def _read_switch_file(p):
+    with open(p, encoding="utf-8") as f:
+        d = json.load(f)
+    if not isinstance(d, dict):
+        raise ValueError("switch JSON is not an object")
+    return d
+
+
 def switch(path=None):
-    """-> {paused, why, allow, chains, unreadable}. A switch that cannot be read is a pause (unreadable says why)."""
+    """-> {paused, since, why, allow, allow_why, chains, unreadable}. Reads steering keys from the control store
+    (overlaying `chains` from raid_pause.json) unless an explicit `path` or monkey-patched SWITCH is used.
+    A switch that cannot be read is a pause (unreadable says why)."""
+    explicit = path is not None or SWITCH != _DEFAULT_SWITCH
     p = settings_path(path or SWITCH)
+    if explicit:
+        try:
+            d = _read_switch_file(p)
+            if not isinstance(d.get("paused"), bool):
+                raise ValueError("no true or false `paused`")
+        except (OSError, ValueError) as e:
+            return {"paused": True, "since": "", "why": "the switch cannot be read", "allow": [], "allow_why": {},
+                    "chains": {}, "unreadable": "%s: %s: %s" % (p, type(e).__name__, e)}
+        allow, chains = d.get("allow"), d.get("chains")
+        allow_why = d.get("allow_why")
+        return {"paused": d["paused"], "since": str(d.get("since") or ""), "why": str(d.get("why") or ""),
+                "allow": allow if isinstance(allow, list) else [],
+                "allow_why": allow_why if isinstance(allow_why, dict) else {},
+                "chains": chains if isinstance(chains, dict) else {}, "unreadable": None}
+    import control as C
+    import control_settings as S
     try:
-        with open(p, encoding="utf-8") as f:
-            d = json.load(f)
-        if not isinstance(d, dict) or not isinstance(d.get("paused"), bool):
+        raw = _read_switch_file(p)
+        d = S.overlay_step("holds-and-pauses", raw, source=_RAID_SOURCE)
+        if not isinstance(d.get("paused"), bool):
             raise ValueError("no true or false `paused`")
-    except (OSError, ValueError) as e:
-        return {"paused": True, "why": "the switch cannot be read", "allow": [], "chains": {},
-                "unreadable": "%s: %s: %s" % (p, type(e).__name__, e)}
+    except (OSError, ValueError, C.Unreadable, C.Refused) as e:
+        return {"paused": True, "since": "", "why": "the switch cannot be read", "allow": [], "allow_why": {},
+                "chains": {}, "unreadable": "control store: %s: %s" % (type(e).__name__, e)}
     allow, chains = d.get("allow"), d.get("chains")
-    return {"paused": d["paused"], "why": str(d.get("why") or ""), "allow": allow if isinstance(allow, list) else [],
+    allow_why = d.get("allow_why")
+    return {"paused": d["paused"], "since": str(d.get("since") or ""), "why": str(d.get("why") or ""),
+            "allow": allow if isinstance(allow, list) else [],
+            "allow_why": allow_why if isinstance(allow_why, dict) else {},
             "chains": chains if isinstance(chains, dict) else {}, "unreadable": None}
 
 
@@ -264,11 +298,35 @@ def main(argv=None, root=REPO, runner=subprocess.run, env=None, path=None):
     if not a.why.strip():
         print("REFUSED: --why is empty; nothing was written")
         return 2
+    explicit = path is not None or SWITCH != _DEFAULT_SWITCH
+    if not explicit:
+        import control as C
+        import control_settings as S
+        try:
+            snap = S.read_snapshot(("raid_pause.paused", "raid_pause.since", "raid_pause.why",
+                                    "raid_pause.allow", "raid_pause.allow_why"))
+            if a.cmd in ("lift", "pause"):
+                changes = {"raid_pause.paused": a.cmd == "pause", "raid_pause.why": a.why.strip()}
+                if a.cmd == "pause" and snap["raid_pause.paused"] is not True:
+                    changes["raid_pause.since"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+                elif a.cmd == "lift":
+                    changes["raid_pause.since"] = ""
+            else:
+                have = [i for i in snap["raid_pause.allow"] if i != a.item]
+                changes = {
+                    "raid_pause.allow": have + [a.item] if a.cmd == "allow" else have,
+                    "raid_pause.allow_why": dict(snap["raid_pause.allow_why"],
+                                                 **{a.item: "%s: %s" % (a.cmd, a.why.strip())}),
+                }
+            act = S.set_values(changes, a.why.strip())
+        except (C.Unreadable, C.Refused, ValueError) as exc:
+            print("REFUSED: %s" % exc)
+            return 2
+        print("%s written to control store (%s r%s)" % (a.cmd, act["id"], act["rev"]))
+        return 0
     try:
-        with open(p, encoding="utf-8") as f:
-            d = json.load(f)
-        assert isinstance(d, dict)
-    except (OSError, ValueError, AssertionError):
+        d = _read_switch_file(p)
+    except (OSError, ValueError):
         d = {"allow": [], "chains": {}}
     if a.cmd in ("lift", "pause"):
         if a.cmd == "pause" and d.get("paused") is not True:    # the "Restricted now" section prints since when
