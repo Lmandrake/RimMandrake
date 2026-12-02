@@ -17,17 +17,18 @@ nine pictures (`art.py status`). No flier (`flier_guard`). Shapes recorded with 
 The filed acceptance test calls `lint()`, which needs a DefDump capture. SteveDesktop has none; Archmagi has one.
 The outcome check uses the same `judge()` and `feet_offsets()` through `truth()`.
 
-## Fix plan
+## Outcome
 
-- Bulwark, Prowler: `facing_scale_lint.py fix --dry-run` (shift only: Bulwark seats every facing on row 0.968
-  because its north fills the canvas; Prowler north moves up 22 px).
-- Harvester: the tool proposed a common 0.65 shrink of S and N. That would shrink the creature by a third when it
-  turns south. Its north instead carries a downward tail spike below an outline identical to south's. The fix caps
-  the north's tail at row 328 with a rounded outlined end (depth 12 px), then seats S and N on east's row
-  (shift only).
+| ticket | outcome | commit |
+|---|---|---|
+| RIMMANDRAKE_RESCALE_HARVESTER_FACINGS_TALLER_FROM_BEHIND | closed: S and N seated on east's row, tail kept, north body ground row recorded | 9f5945d963 |
+| RIMMANDRAKE_RESEAT_BULWARK_NORTH_SEVEN_PERCENT_HOP | closed: every facing on one feet row; stray mark removed (polish 35c1c5334d) | 9f5945d963 |
+| RIMMANDRAKE_RESEAT_PROWLER_NORTH_JUST_PAST_TOLERANCE | closed: north seated on east's row | 9f5945d963 |
 
-## State
-
-- [x] intake, shapes, red run
-- [ ] independent art judge (rm-judge)
-- [ ] art install, checks green, publish, close
+- Tool fix without a ticket (f4cf1f03f8, tests red first): `reseat`/`drop` clamp on the any-alpha bbox (the Bulwark
+  north lost 3 thin top rows); `ratios()` reads an annotated picture's height to its ground row.
+- The tool's own Harvester fix (a common 0.65 shrink of S and N) was wrong: three judges hold that the north's extra
+  height is the tail lying back toward the camera. A capped tail and a squashed tail were both refused.
+- Fresh reader of f4cf1f03f8: no fault in the change; it repaired an older roster() gap (4a4f79ecb2) and flagged the file.
+- Filed: RIMMANDRAKE_REDRAW_NIGHT_HORRORS_PAINTERLY_WITHOUT_KEYLINES (flat cel art with keylines, B1/B1a).
+- UNRUN: the filed `lint()` acceptance test needs a DefDump capture (none on SteveDesktop) and a deploy.

@@ -1,0 +1,3 @@
+A south or north picture that stands taller than east only because a tail, feeler or tongue reaches toward the camera is not a size fault. Record its rigid-body ground row in src/RimMandrake/Utils/art/facing_ground_rows.json (facing_scale_lint then reads both its feet row and its height to that row) and seat it shift-only. Do not take the lint's rescale suggestion (it shrank the Harvester's S and N by a third) and do not crop or squash the tail: three fresh art judges refused both on 2026-12-02 (design/concepts/UtinniPatches/art_verdicts/night_horror_facings_2026-12-02/).
+item: RIMMANDRAKE_RESCALE_HARVESTER_FACINGS_TALLER_FROM_BEHIND
+home: src/RimMandrake/Utils/art/facing_scale_lint.py docstring
