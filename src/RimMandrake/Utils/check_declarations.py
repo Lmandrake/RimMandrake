@@ -46,20 +46,15 @@ break a correct, resolvable `loadAfter` (skills/rimworld-start-prep/SKILL.md sec
 """
 import glob
 import os
-import re
 import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from game_paths import MODS_CONFIG  # noqa: E402
+from game_paths import GAME_DATA, LOCAL_MODS, MODS_CONFIG, WORKSHOP  # noqa: E402
 
 FIELDS = ("loadAfter", "loadBefore", "forceLoadAfter", "forceLoadBefore",
           "modDependencies", "incompatibleWith")
-MOD_ROOTS = (
-    "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100",
-    "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods",
-    "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data",
-)
+MOD_ROOTS = (WORKSHOP, LOCAL_MODS, GAME_DATA)
 CONFIG = MODS_CONFIG
 
 

@@ -282,6 +282,27 @@ def test_declarations(tmp):
     expect("0", "no mods on disk exits 2, not 0", 2,
            run_declarations_cli(os.path.join(tmp, "nothing_here"), src, config))
 
+    # MOD_ROOTS must follow game_paths (RM_STEAMAPPS / SteveDesktop / Windows / ArchSmall),
+    # never hardcode /mnt/c/Program Files (x86)/Steam.
+    import subprocess
+    fake_steam = os.path.join(tmp, "custom_steamapps")
+    fake_ws = os.path.join(fake_steam, "workshop", "content", "294100")
+    fake_mods = os.path.join(fake_steam, "common", "RimWorld", "Mods")
+    fake_data = os.path.join(fake_steam, "common", "RimWorld", "Data")
+    for d in (fake_ws, fake_mods, fake_data):
+        os.makedirs(d, exist_ok=True)
+    env = dict(os.environ, RM_STEAMAPPS=fake_steam)
+    env.pop("RM_GAME_INSTANCE", None)
+    probe = (
+        "import json, sys; sys.path.insert(0, %r); "
+        "import check_declarations as d; print(json.dumps(list(d.MOD_ROOTS)))"
+        % CHECKER_DIR
+    )
+    proc = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, env=env, timeout=30)
+    got_roots = json.loads(proc.stdout) if proc.returncode == 0 and proc.stdout.strip() else None
+    expect("0", "MOD_ROOTS follows RM_STEAMAPPS via game_paths",
+           [fake_ws, fake_mods, fake_data], got_roots)
+
 
 def run_declarations_cli(disk, src, config):
     """Drive check_declarations.main() end to end against the fixture."""
