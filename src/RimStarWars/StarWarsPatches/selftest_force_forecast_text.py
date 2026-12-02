@@ -111,12 +111,13 @@ def main():
     if not dumps:
         print("note  no def dump reachable; the dump probe is UNMEASURED (the offline checks above still decide)")
     else:
-        live = {x["defName"]: x.get("fields", {}).get("descriptionFuture") for x in json.load(open(dumps[-1]))["defs"]}
+        with open(dumps[-1], encoding="utf-8") as fh:
+            live = {x["defName"]: x.get("fields", {}).get("descriptionFuture") for x in json.load(fh)["defs"]}
         shipped = {d: "".join(v.find("descriptionFuture").itertext()) for x, v in ops_with_value(root)
                    for d in ORIGINAL if x == '/Defs/GameConditionDef[defName="%s"]/descriptionFuture' % d}
         for d, orig in ORIGINAL.items():
             if d not in live:
-                print("note  %s absent from %s (its mod not loaded there)" % (d, dumps[-1].split("/captures/")[1]))
+                print("note  %s absent from %s (its mod not loaded there)" % (d, os.path.relpath(dumps[-1], CAPTURES)))
                 continue
             check("dump probe %s holds the original or the shipped text" % d, live[d] in (orig, shipped.get(d)), repr(live[d]))
     print("force forecast text: %d failure(s) -> %s" % (len(FAILS), "OK" if not FAILS else "FAILED"))
