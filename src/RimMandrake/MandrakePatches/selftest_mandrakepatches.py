@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.abspath(os.path.join(HERE, "..", "Utils"))
 if UTILS not in sys.path:
     sys.path.insert(0, UTILS)
+import game_paths  # noqa: E402
 FAILS = []
 
 
@@ -27,7 +28,7 @@ def anima_check():
     except ImportError:
         print("skip  anima: lxml missing")
         return
-    core = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data/Core/Defs"
+    core = os.path.join(game_paths.GAME_DATA, "Core", "Defs")
     pairs = [("MapGeneration/BasePlayerMapGenerator.xml", "/Defs/MapGeneratorDef[defName='Base_Player']/genSteps/li[text()='AnimaTrees']"),
              ("Storyteller/Storytellers.xml", "/Defs/StorytellerDef/comps/li[incident='AnimaTreeSpawn']")]
     patch = etree.parse(os.path.join(HERE, "Patches", "AnimaTree_NoRandomSpawn.xml"))
@@ -78,7 +79,7 @@ def ghost_target_ops(patch_dir):
 CAI_MEMBERS = {"FinderType": "CombatAI.Finder", "ModType": "CombatAI.CombatAIMod", "FinderSettingsField": "Settings",
                "FinderModField": "Mod", "FogField": "FogOfWar_Enabled", "SightField": "NewSightSystem_Enabled",
                "PrevFogField": "prevFogEnabled", "WriteSettingsMethod": "WriteSettings"}
-CAI_DLL = "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/3673768803/1.6/Assemblies/CombatAI.dll"
+CAI_DLL = os.path.join(game_paths.WORKSHOP, "3673768803", "1.6", "Assemblies", "CombatAI.dll")
 
 
 # Force()'s if-conditions, in order. Pinned exactly: a flipped guard (e.g. the toggle polarity) keeps every
@@ -369,7 +370,7 @@ def cai_fog_check():
 
 
 NTC_TARGET = ("RimWorld.ReadingPolicyDatabase", "method", "GenerateStartingPolicies")
-RW_DLL = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/RimWorldWin64_Data/Managed/Assembly-CSharp.dll"
+RW_DLL = os.path.join(game_paths.GAME_DIR, "RimWorldWin64_Data", "Managed", "Assembly-CSharp.dll")
 RW_DECOMP = "/mnt/d/ClaudeWork/rimmandrake/decomp/rw16/all/RimWorld/ReadingPolicyDatabase.cs"
 
 
@@ -609,11 +610,9 @@ def metal_nonflammable_check():
         check("break: planted '%s' changed the text" % name, (a, b) != (src, mod_src))
         check("break: metal non-flammable %s is reported" % name, len(metal_nonflammable_problems(a, b)) >= 1)
     # The def-level rule, offline, on the real def dump: every shipped stuff the C# would touch (mineral category, no organic one).
-    dump = os.path.join(os.environ.get("RM_DEF_DUMP", ""), "defs", "ThingDef.json")
+    env_dump = os.environ.get("RM_DEF_DUMP", "").strip()
     try:
-        sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
-        import game_paths
-        dump = os.path.join(game_paths.DEF_DUMP, "defs", "ThingDef.json")
+        dump = os.path.join(env_dump or game_paths.DEF_DUMP, "defs", "ThingDef.json")
         import json
         with open(dump, encoding="utf-8") as f:
             defs = json.load(f)["defs"]
@@ -706,6 +705,19 @@ def main():
     spec.loader.exec_module(v)
     shipped = v.unguarded_ops()
     check("shipped Patches/: every top-level op guarded", shipped == [], shipped)
+    # Run the offline cai_fog_forced_off_static chain through modcheck's runner (catches Source/*/*.cs srchash drift in validation.py).
+    from modcheck import runner as _mc_runner
+    from northstar_driver.session import FastSession as _FastSession
+    from northstar_driver.transport import MockGame as _MockGame, MockTransport as _MockTransport
+    _own_cai = v.Suite("MandrakePatches")
+    _own_cai.toggles = []
+    _own_cai.chains = [(n, f) for n, f in v.suite.chains if n == "cai_fog_forced_off_static"]
+    with _FastSession(transport=_MockTransport(_MockGame()), strict=False) as _sess:
+        _res_cai = _mc_runner.run_suite(_own_cai, _sess, anchor=None, mod=None)
+    _cai_verdicts = {c["name"]: (c["verdict"], c.get("detail", ""))
+                     for ch in _res_cai["chains"] for c in ch["components"]}
+    check("validation.py chain cai_fog_forced_off_static PASSes on shipped source",
+          _cai_verdicts == {"cai_fog_forced_off_by_default": ("PASS", "")}, _cai_verdicts)
     anima_check()
     cai_fog_check()
     null_guard_check()

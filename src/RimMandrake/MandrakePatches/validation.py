@@ -175,8 +175,8 @@ def cai_fog_forced_off_static(t):
         st = _ilu.module_from_spec(spec)
         spec.loader.exec_module(st)
         rd = lambda *q: open(_os.path.join(here, *q), encoding="utf-8").read()
-        cs = {"CaiFogOff/" + _os.path.basename(f): open(f, "rb").read()
-              for f in sorted(_glob.glob(_os.path.join(here, "Source", "CaiFogOff", "*.cs")))}
+        cs = {_os.path.relpath(f, _os.path.join(here, "Source")).replace(_os.sep, "/"): open(f, "rb").read()
+              for f in sorted(_glob.glob(_os.path.join(here, "Source", "*", "*.cs")))}
         bad = st.cai_fog_problems(rd("Source", "CaiFogOff", "CaiFogOff.cs"), rd("Source", "CaiFogOff", "RM_PatchesMod.cs"),
                                   rd("About", "About.xml"), rd("Assemblies", "RimMandrakePatches.dll.srchash"), cs)
         if bad:
@@ -316,10 +316,11 @@ def effect_findings(ops, rows_by_type, active_names, installed_names):
 
 def _installed_names():
     import glob as _glob
+    import os as _os
+    import game_paths as _GP
     out = set()
-    for r in ("/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100",
-              "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods"):
-        for p in _glob.glob(r + "/*/About/About.xml"):
+    for r in (_GP.WORKSHOP, _GP.LOCAL_MODS):
+        for p in _glob.glob(_os.path.join(r, "*", "About", "About.xml")):
             try:
                 m = _re.search(r"<name>([^<]*)</name>", open(p, encoding="utf-8-sig", errors="replace").read())
             except OSError:
