@@ -24,6 +24,9 @@
     <Compile Include="..\Kernel\RM_SleepingIceKernel.cs" />
     <Compile Include="SleepingIceFuzz.cs" />
     <Compile Include="Program.cs" />
+    <Compile Include="TelluroxButcheryTest.cs" />
+    <Compile Include="..\RM_TelluroxButchery*.cs" />
+    <None Include="..\..\Defs\Fauna\RM_Tellurox.xml" Link="RM_Tellurox.xml" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

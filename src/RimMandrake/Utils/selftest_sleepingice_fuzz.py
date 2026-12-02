@@ -21,8 +21,9 @@ CSPROJ = os.path.join(SELFTEST, "RimMandrakeSleepingIce.SelfTest.csproj")
 
 
 def main(argv):
+    mod = os.path.dirname(os.path.dirname(SELFTEST))
     rc, rec = winbuild.stage_build(CSPROJ, stage_name="SleepingIceFuzzSelfTest",
-                                   extra_dirs=[os.path.join(REPO, "src", "RimMandrake", "SleepingIce", "Source", "Kernel")])
+                                   extra_dirs=[os.path.join(mod, "Source"), os.path.join(mod, "Defs", "Fauna")])
     if rc:
         print("selftest build FAILED")
         return rc

@@ -14,7 +14,8 @@
      CompHasGatherableBodyResource shear job (that is karrask's mechanism,
      the opposite design). RM_TelluroxShell is a bonus butcherProducts
      entry only, alongside the animal's ordinary leather/meat — first-rate
-     plate comes only from slaughtering a mature working animal. -->
+     plate comes only from slaughtering a mature working animal.
+     RM_TelluroxButchery filters this entry out before adulthood. -->
 <Defs>
 
   <ThingDef ParentName="LeatherBase">

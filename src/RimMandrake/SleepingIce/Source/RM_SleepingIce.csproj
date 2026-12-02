@@ -10,10 +10,8 @@
 
     Output lands in ../Assemblies/, which is where RimWorld looks.
 
-    No Harmony, and no kit or worker C# at all: the def's own workerClass
-    stays the vanilla Core BiomeWorker_IceSheet (the twin never named a donor
-    type), and this biome ships no kit spec/mechanic of its own. This
-    assembly is Mod + ModSettings only.
+    The biome uses the vanilla Core BiomeWorker_IceSheet. Tellurox butchery
+    uses Harmony, already required by CreatureBehaviors.
   -->
 
   <PropertyGroup>
@@ -49,10 +47,15 @@
          (a declared hard dependency); build that first. -->
     <Compile Include="RM_Shivven.cs" />
     <Compile Include="RM_BreachCracks.cs" />
+    <Compile Include="RM_TelluroxButchery.cs" />
   </ItemGroup>
 
   <PropertyGroup Condition="'$(CreatureBehaviorsDll)' == ''">
     <CreatureBehaviorsDll>$(MSBuildThisFileDirectory)..\..\CreatureBehaviors\Assemblies\RimMandrake.CreatureBehaviors.dll</CreatureBehaviorsDll>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(HarmonyDll)' == ''">
+    <HarmonyDll>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\Current\Assemblies\0Harmony.dll</HarmonyDll>
   </PropertyGroup>
 
   <ItemGroup>
@@ -60,6 +63,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="Assembly-CSharp">
       <HintPath>$(RimWorldManaged)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>

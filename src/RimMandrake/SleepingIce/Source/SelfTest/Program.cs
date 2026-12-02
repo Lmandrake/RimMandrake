@@ -17,7 +17,8 @@ namespace RimMandrake.SleepingIce.SelfTest
             string only = null;
             i = Array.IndexOf(args, "--fuzz-only");
             if (i >= 0) only = args[i + 1];
-            return SleepingIceFuzz.Run(scale, one, only) ? 0 : 1;
+            bool butcheryPassed = TelluroxButcheryTest.Run();
+            return SleepingIceFuzz.Run(scale, one, only) && butcheryPassed ? 0 : 1;
         }
     }
 }
