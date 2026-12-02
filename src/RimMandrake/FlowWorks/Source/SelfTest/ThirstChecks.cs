@@ -556,9 +556,11 @@ namespace RimMandrake.FlowWorks.SelfTest
                 RiverSwitchFlipChecks.Has(prov, @"""\[FlowWorks\] thirst provider: Own \("" \+ Reason", "T1's log line");
                 // Allow a measured reference from this machine's assembly instead of requiring one retired checkout path.
                 string decRoot = Environment.GetEnvironmentVariable("RIMWORLD_DECOMPILED");
-                string dec = Path.Combine(string.IsNullOrEmpty(decRoot) ? "/mnt/d/Luke/dev/reference/rimworld-decompiled" : decRoot,
+                // The tree lives at D:\ClaudeWork\rimmandrake\decomp\rw16\all (research/RimMandrake/reference/rimworld_decompiled_source.md);
+                // the selftest runs as a Windows process (dotnet.exe) or a Linux one, so try both spellings.
+                string dec = Path.Combine(string.IsNullOrEmpty(decRoot) ? "/mnt/d/ClaudeWork/rimmandrake/decomp/rw16/all" : decRoot,
                     "RimWorld", "Pawn_NeedsTracker.cs");
-                if (string.IsNullOrEmpty(decRoot) && !File.Exists(dec)) dec = @"D:\Luke\dev\reference\rimworld-decompiled\RimWorld\Pawn_NeedsTracker.cs";
+                if (string.IsNullOrEmpty(decRoot) && !File.Exists(dec)) dec = @"D:\ClaudeWork\rimmandrake\decomp\rw16\all\RimWorld\Pawn_NeedsTracker.cs";
                 if (File.Exists(dec))
                 {
                     Assert(File.ReadAllText(dec).Contains("private bool ShouldHaveNeed(NeedDef nd)"), "1.6 signature: private bool ShouldHaveNeed(NeedDef nd)");
