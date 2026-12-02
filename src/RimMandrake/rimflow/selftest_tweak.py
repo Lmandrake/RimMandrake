@@ -243,10 +243,14 @@ def t_one_receipt_without_a_ticket():
 
 
 def t_holds_and_parallel_writers_fence_publish():
+    import control_settings as S
     with fixture() as (root, base):
         db = str(root / "control.db")
         C.init(db)
+        S.set_values({"mod_pipeline.advancing": [MOD]}, "fixture advancing list", p=db)
         T.require_idle(root, MOD, "passed", db=db)
+        refuses(lambda: T.require_idle(root, "OtherMod", "passed", db=db), "not on the advancing list")
+        T.require_idle(root, "OtherMod", "passed", db=db, art_only=True)
         C.switch("all", True, "planted stop", p=db)
         refuses(lambda: T.require_idle(root, MOD, "passed", db=db), "planted stop")
         C.switch("all", False, "fixture lift", p=db)

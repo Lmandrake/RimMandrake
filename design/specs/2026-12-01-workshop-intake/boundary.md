@@ -22,7 +22,9 @@ current code and rulings mean for the ticket.
 - **old-tickets-start-the-ordinary-work-bundle.** The old-home path gives its members a Work Bundle brief that
   filters and shapes them before work. A ready ticket with a check and an old ticket of its home can share that run.
   Unreadable, held, or ambiguous items gain no automatic drop.
-- **intake-respects-the-game-pause.** A pause or an unreadable pause prevents a launch whose missing home leaves
-  game work possible. Work with a known pipeline or machine home can still proceed.
+- **intake-respects-the-game-pause.** Under the standing one-mod rule (his ruling of 2026-12-02), an active game work
+  pause holds a homeless intake launch when `game_work` reads it as a non-advancing mod's game work (paths or heading)
+  or unreadable, and an unreadable pause holds any homeless ticket. A homeless ticket that is not game work, and work
+  with a known pipeline or machine home, can still proceed.
 - **a-working-run-can-record-a-route.** A shape split can still route a part to the Conductor or owner, with its
   ask and resumption condition. The ledger projection keeps that part visible after the worker ends.

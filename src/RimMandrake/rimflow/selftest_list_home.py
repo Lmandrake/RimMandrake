@@ -194,7 +194,8 @@ def t_a_parked_ticket_is_not_offered():
     w.items[passed].wait_until, w.items[passed].wait_reason = tomorrow, "r"
     ids = [owner, waited, free, ended, passed]
     later = time.time() + 3 * 86400        # past the second wait's date, long before 2099
-    o = LH().offer(w.items, ids, set(), reading=lambda it: {}, now=later)
+    o = LH().offer(w.items, ids, set(), reading=lambda it: {}, now=later,
+                   game_pause={"on": False, "advancing_mods": []})
     chk(lambda: sorted(o["offer"]) == sorted([free, ended, passed]) and sorted(o["parked"]) == sorted([owner, waited]),
         "a holding block and a wait ahead are parked, not offered (%s)" % o)
     chk(lambda: "faction work starts on his word" in o["parked"].get(owner, "")

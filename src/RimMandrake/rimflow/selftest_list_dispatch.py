@@ -2469,24 +2469,29 @@ def t_the_game_work_pause_never_holds_pipeline_work():
 
 
 G_HOMELESS = "RIMMANDRAKE_JUDGE_SPUN_PICTURES_NO_HOME_YET"
+G_HOMELESS_GAME = "RIMMANDRAKE_SHRINK_LEANINGSCRUB_NO_HOME_YET"
 G_HOMED = "RIMMANDRAKE_FIX_LANE_ROW_PIPELINE_HOME_NEW"
 HOMELESS_TICKETS = {G_HOMELESS: (None, "judge nine spun pictures: draw sides or plan view", None, "2026-12-01T00:00:00Z"),
+                    G_HOMELESS_GAME: (None, "LeaningScrub: shrink walk scenes", None, "2026-12-01T00:00:00Z"),
                     G_HOMED: ("pipeline:list-dispatch", "fix a lane row", None, "2026-12-01T00:00:00Z")}
 
 
-def t_a_homeless_ticket_waits_during_the_game_work_pause():
+def t_a_homeless_game_ticket_waits_during_the_game_work_pause():
     tick, _gather = _game_world(GAME_ON, extra=HOMELESS_TICKETS)
     rd = tick()
     dec, why = _dec(rd, G_HOMELESS)
-    chk(lambda: dec == "off" and GAME_WHY in why and "assign the ticket its home" in why,
-        "pause on: a homeless ticket starts no work (%s: %s)" % (dec, why))
+    chk(lambda: dec in ("would_launch", "bundled"),
+        "pause on: a homeless ticket that is not game work runs (%s: %s)" % (dec, why))
+    gdec, gwhy = _dec(rd, G_HOMELESS_GAME)
+    chk(lambda: gdec == "off" and GAME_WHY in gwhy and "LeaningScrub" in gwhy,
+        "pause on: a homeless ticket with a waiting mod heading is held (%s: %s)" % (gdec, gwhy))
     h = rd["items"].get(G_HOMED) or {}
     chk(lambda: h.get("decision") in ("would_launch", "bundled"),
         "pause on: a known pipeline ticket can work (%s: %s)" % (h.get("decision"), h.get("why")))
     tick0, _g0 = _game_world(dict(GAME_ON, on=False), extra=HOMELESS_TICKETS)
-    r0 = tick0()["items"].get(G_HOMELESS) or {}
+    r0 = tick0()["items"].get(G_HOMELESS_GAME) or {}
     chk(lambda: r0.get("decision") == "would_launch",
-        "pause off: the homeless ticket can work (%s)" % r0.get("decision"))
+        "pause off: the homeless game ticket can work (%s)" % r0.get("decision"))
     # A ticket assigned a game home remains held under the pause, with or without a split.
     shaped = [{"id": G_HOMELESS, "event": "home", "home": "game:art-canon", "group": "pictures", "flag": "LOOKS CURRENT",
                "seat": "BENCH", "ts": "2026-12-01T01:00:00Z"},
@@ -2988,7 +2993,7 @@ def main():
               t_the_game_work_pause_never_holds_pipeline_work,
               t_the_game_pause_command_sets_one_line_and_counts_the_held,
               t_the_claude_pause_holds_starts_on_both_hosts,
-              t_a_homeless_ticket_waits_during_the_game_work_pause,
+              t_a_homeless_game_ticket_waits_during_the_game_work_pause,
               t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run,
               t_a_lane_cause_counts_the_incidents_of_its_copies_and_joined_tickets,
               t_a_dead_lane_run_is_finished_and_its_clone_returned,

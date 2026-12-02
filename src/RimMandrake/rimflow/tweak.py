@@ -341,20 +341,37 @@ def check_drift(root, draft, upstream):
             raise Refused(f"{path} changed after this Tweak was measured. Sync and rerun the same Tweak")
 
 
-def control_read(root, mod, stage, conn):
+def _advancing_in_conn(conn):
+    import control_settings as S
+    try:
+        base = [C.key(m) for m in S.setting("mod_pipeline.advancing", conn=conn)]
+    except S.SettingMissing as e:
+        raise Refused(f"The advancing list could not be read ({e}). Set mod_pipeline.advancing first") from None
+    rows = C._queue_rows(conn)
+    return C._queue_order(rows, base) if rows else base
+
+
+def control_read(root, mod, stage, conn, art_only=False):
     scope = f"mod:{C.key(mod)}"
     rows = C.blocking(conn, ["all", "family:tweak", scope, f"stage:{stage}", "role:Tweak"])
     if rows:
         raise Refused(C.describe(rows[0]) + ". Run the Tweak when that stop clears")
+    if not art_only:
+        listed = _advancing_in_conn(conn)
+        if C.key(mod) not in {C.key(m) for m in listed}:
+            raise Refused(
+                f"{mod} is not on the advancing list (mod_pipeline.advancing: {', '.join(listed) or 'none'}). "
+                f"Path to pass: ./pipe set mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor)"
+            )
     for row in conn.execute("SELECT unit, mod, spec FROM runs WHERE state IN ('admitted', 'started')"):
         spec = json.loads(row["spec"])
         if row["mod"] == C.key(mod) or C.key(mod) in [C.key(m) for m in spec.get("mods") or []]:
             raise Refused(f"{row['unit']} already holds {mod}. Run the Tweak after that run ends")
 
 
-def require_idle(root, mod, stage, db=None):
+def require_idle(root, mod, stage, db=None, art_only=False):
     with closing(C.read(db)) as conn:
-        control_read(root, mod, stage, conn)
+        control_read(root, mod, stage, conn, art_only=art_only)
 
 
 @contextmanager
@@ -762,8 +779,9 @@ def fence(root, work, draft, recpath, receipt, head, upstream):
         raise Refused("The landing bytes differ from the reviewed change. Sync and rerun the same Tweak")
     if blob(work, head, recpath) != receipt:
         raise Refused("The landing receipt differs from the completed proof")
+    art_only = bool(draft.paths) and all(draft.kinds[p] == "art" for p in draft.paths)
     with C.txn() as conn:
-        control_read(root, draft.mod, draft.stage, conn)
+        control_read(root, draft.mod, draft.stage, conn, art_only=art_only)
         yield
 
 
@@ -903,8 +921,9 @@ def run(root, args):
         if git(root, "merge-base", "--is-ancestor", base, upstream, missing=True) is None:
             raise Refused("This clone has unpublished commits. Publish those separately, then rerun the Tweak")
         stage = read_json(root, upstream, concept(mod) + "/version/stage_record.json").get("stage")
-        require_idle(root, mod, stage)
         draft = plan(root, mod, base, cand)
+        art_only = bool(draft.paths) and all(draft.kinds[p] == "art" for p in draft.paths)
+        require_idle(root, mod, stage, art_only=art_only)
         check_drift(root, draft, upstream)
         verify_art(root, draft)
         import code_review_status
@@ -921,7 +940,8 @@ def run(root, args):
             base = rev(work, "HEAD")
             cand = candidate_commit(work, base, paths, work / ".git")
             draft = plan(work, mod, base, cand)
-            require_idle(work, mod, draft.stage)
+            art_only = bool(draft.paths) and all(draft.kinds[p] == "art" for p in draft.paths)
+            require_idle(work, mod, draft.stage, art_only=art_only)
             measured = proof_runs(work, draft)
             runs = len(measured)
             deferred = []
@@ -961,7 +981,7 @@ def run(root, args):
             print(f"TWEAK {ident[:10]} · {runs} offline check run(s) · {len(readers)} blind read(s) · "
                   f"1 publish · {time.monotonic() - start:.2f} s · {sha}", flush=True)
             if game:
-                require_idle(work, mod, draft.stage)
+                require_idle(work, mod, draft.stage, art_only=art_only)
                 deploy(work, sha, mod, game)
         finally:
             if landed and not git(work, "status", "--porcelain") and not git(work, "log", "origin/main..HEAD", "--oneline"):

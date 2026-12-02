@@ -105,11 +105,12 @@ def states_for(item_state, lane_states=None):
 
 
 class Gates(object):
-    def __init__(self, paused=None, held=None, voided=(), blocked=None):
-        self.p, self.h, self.v, self.b = paused, held, set(voided), blocked
+    def __init__(self, paused=None, held=None, voided=(), blocked=None, not_advancing=None):
+        self.p, self.h, self.v, self.b, self.na = paused, held, set(voided), blocked, not_advancing
 
     def as_dict(self):
         return {"paused": lambda mod: self.p, "held": lambda mod: self.h if mod else None,
+                "not_advancing": lambda mod: self.na if mod else None,
                 "voided": lambda unit: unit in self.v, "blocked": lambda spec: self.b,
                 "ticket_switch": lambda rec, item: None}
 

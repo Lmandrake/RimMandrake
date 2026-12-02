@@ -104,7 +104,7 @@ class Runner:
         return [c for c in self.calls if any(word in str(x) for x in c)]
 
 
-def opened(root, holds=None, dry=False, runner=None, said=SAID, design=None, mod="Crate", **kw):
+def opened(root, holds=None, dry=False, runner=None, said=SAID, design=None, mod="Crate", advancing=None, **kw):
     """-> (result or None, refusal text or None, runner, stdout)."""
     runner = runner or Runner()
     out = io.StringIO()
@@ -113,6 +113,7 @@ def opened(root, holds=None, dry=False, runner=None, said=SAID, design=None, mod
         try:
             res = FA.open_fast_add(root, mod, said=said, design_path=design or os.path.join(root, "design_crate.md"),
                                    dry=dry, runner=runner, holds={} if holds is None else holds,
+                                   advancing=[mod] if advancing is None else advancing,
                                    briefs_dir=os.path.join(root, "briefs"), runs=[], **kw)
         except FA.Refused as e:
             ref = str(e)

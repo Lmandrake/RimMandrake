@@ -66,10 +66,17 @@ def t_old_tickets_start_the_ordinary_work_bundle():
 
 
 def t_intake_respects_the_game_pause():
-    for pause in ({"on": True, "reason": "owner pause"}, {"could_not_look": "unreadable"}):
-        for home in (None, "unplaced"):
-            _, called = launch({FRESH: item(home=home, shape_due=True)}, game_pause=pause)
-            assert not called
+    on = {"on": True, "reason": "owner pause", "advancing_mods": ["Ignition"]}
+    unreadable = {"could_not_look": "unreadable"}
+    for home in (None, "unplaced"):
+        _, called = launch({FRESH: item(home=home, shape_due=True,
+                                        mod_work={"mod": None, "heading": ["LeaningScrub"]})}, game_pause=on)
+        assert not called
+        _, called = launch({FRESH: item(home=home, shape_due=True)}, game_pause=on)
+        assert len(called) == 1
+        _, called = launch({FRESH: item(home=home, shape_due=True)}, game_pause=unreadable)
+        assert not called
+    for pause in (on, unreadable):
         _, called = launch({FRESH: item(shape_due=True)}, game_pause=pause)
         assert len(called) == 1
 

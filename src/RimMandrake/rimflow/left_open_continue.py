@@ -237,7 +237,22 @@ def _stopped(unit):
     return C.carry_stop(unit, books=run_void.active().get(unit))
 
 
-GATES = {"paused": _paused, "held": _held, "voided": _voided, "blocked": _blocked, "stopped": _stopped}
+def _not_advancing(mod):
+    """-> refusal when `mod` is not on the advancing list (control.advancing_mods), else None. A non-mod/art run
+    carries no RM_CONTROL_MOD and passes (design/specs/2026-12-02-noon-holds-off/boundary.md)."""
+    if not mod:
+        return None
+    import control as C
+    listed = C.advancing_mods()
+    if C.key(mod) not in {C.key(m) for m in listed}:
+        return ("%s is not on the advancing list (mod_pipeline.advancing: %s); to add it: ./pipe set "
+                "mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor)"
+                % (mod, ", ".join(listed) or "none"))
+    return None
+
+
+GATES = {"paused": _paused, "held": _held, "not_advancing": _not_advancing,
+         "voided": _voided, "blocked": _blocked, "stopped": _stopped}
 SWITCH_WAIT = "switch: "    # recheck's answer for a stopped run whose stop's switch (or another) still blocks it
 
 
@@ -248,7 +263,7 @@ def gate_why(rec, item, gates, seen=None, carry=True):
     g = dict(GATES, **(gates or {}))
     mod = (rec.get("env") or {}).get("RM_CONTROL_MOD")
     spec = {"family": "detached", "item": item, "mod": mod, "stage": (rec.get("env") or {}).get("RM_CONTROL_STAGE")}
-    for name, arg in (("voided", rec.get("unit")), ("held", mod), ("paused", mod), ("blocked", spec)):
+    for name, arg in (("voided", rec.get("unit")), ("held", mod), ("paused", mod), ("not_advancing", mod), ("blocked", spec)):
         try:
             v = g[name](arg)
             if name == "voided" and v and carry:

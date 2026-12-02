@@ -1673,19 +1673,31 @@ def _game_paused(iid, work):
 
 
 def intake_pause(iid, it, gp):
-    """A pause parks tickets whose missing home leaves game work possible."""
+    """Under the standing one-mod rule, a homeless ticket with no check is held only when game_work classes it as game
+    work (or unreadable), never blindly parked waiting for a pause that will not lift
+    (design/specs/2026-12-02-noon-holds-off/boundary.md)."""
     from list_home import is_art_work
 
     gp = gp or {}
-    if (is_art_work(it) or iid.startswith("OPS_") or it.get("live_promise")
-            or str(it.get("home") or "") not in ("", "unplaced")):
+    home = str(it.get("home") or "")
+    if (is_art_work(it) or iid.startswith("OPS_") or it.get("live_promise") or it.get("live")
+            or home.startswith(("pipeline:", "machine:"))):
         return None
     if gp.get("could_not_look"):
         return gp["could_not_look"]
-    if gp.get("on"):
-        return "%s%s; assign the ticket its home or wait for the pause to lift" % (
-            GAME_PAUSE_PREFIX, gp.get("reason") or "no reason written")
-    return None
+    if not gp.get("on"):
+        return None
+    mw = it.get("mod_work")
+    try:
+        work = dict(it, live=bool(it.get("live") or it.get("live_promise")),
+                    mod_work=mw() if callable(mw) else mw)
+        game, why = game_work(iid, work, gp.get("advancing_mods") or [])
+    except Exception as e:  # noqa: BLE001 - could not look is never "not game work"
+        return "could not look whether it is game work, so the game work pause holds it: %s: %s" % (
+            type(e).__name__, _one(e, 200))
+    if not game:
+        return None
+    return "%s%s; %s; lift: %s" % (GAME_PAUSE_PREFIX, gp.get("reason") or "no reason written", why, GAME_LIFT)
 
 
 def game_pause_reading(items):

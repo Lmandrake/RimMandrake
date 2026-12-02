@@ -125,17 +125,33 @@ def of(item, modset, prose=""):
     return out
 
 
+def _spaced_mod_name(mod):
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", str(mod or ""))
+
+
 def heading_mod(title, modset):
-    """-> [the one mod whose heading opens `title`] or []: `Mod:` or `Mod (words):` at the start, and that mod is the only
-    mod the title names as a whole word. A title that only mentions a mod (`When the hold on Mod lifts: ...`) or names
-    two (`Mod: script scenes with Other`) gives [] (the detection of abf5f90f3101)."""
+    """-> [the one mod whose heading opens `title`] or []: `Mod:`, `Mod (words):`, or spaced CamelCase `Wrecked Machines:`
+    at the start, and that mod is the only mod the title names as a whole word (or spaced form). A title that only
+    mentions a mod (`When the hold on Mod lifts: ...`) or names two (`Mod: script scenes with Other`) gives [] (the
+    detection of abf5f90f3101, extended for spaced CamelCase headings)."""
     text = str(title or "")
-    heading = re.match(r"[ \t]*([A-Za-z0-9]+)(?:[ \t]+\([^()\n]+\))?[ \t]*:", text)
+    heading = re.match(r"[ \t]*([A-Za-z0-9]+(?:[ \t]+[A-Za-z0-9]+){0,3})(?:[ \t]+\([^()\n]+\))?[ \t]*:", text)
     if not heading:
         return []
+    head_key = re.sub(r"\s+", "", heading[1]).upper()
     words = {word.upper() for word in re.findall(r"[A-Za-z0-9]+", text)}
-    matches = [mod for mod in modset if mod and mod.upper() in words]
-    if len(matches) == 1 and matches[0].upper() == heading[1].upper():
+    matches = []
+    for mod in modset:
+        if not mod:
+            continue
+        if mod.upper() in words:
+            matches.append(mod)
+            continue
+        spaced = _spaced_mod_name(mod)
+        if " " in spaced and re.search(
+                r"(?<![A-Za-z0-9])" + re.escape(spaced).replace(r"\ ", r"[ \t]+") + r"(?![A-Za-z0-9])", text, re.I):
+            matches.append(mod)
+    if len(matches) == 1 and matches[0].upper() == head_key:
         return matches
     return []
 

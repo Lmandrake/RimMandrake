@@ -268,6 +268,24 @@ def hold_refusal(mod, holds=None):
     return "%s is held: %s. Nothing is filed, written or launched until it is lifted." % (mod, H.status(h))
 
 
+def advancing_refusal(mod, advancing=None):
+    """-> None when `mod` is on the advancing list (control.advancing_mods), else the refusal with its path to pass
+    (design/specs/2026-12-02-noon-holds-off/boundary.md)."""
+    import control as C
+    if advancing is None:
+        try:
+            listed = C.advancing_mods()
+        except Exception as e:  # noqa: BLE001 - could not look is never "mod is advancing"
+            raise CouldNotLook("the advancing list: %s (nothing opens on a mod that the lane cannot prove advancing)" % e)
+    else:
+        listed = list(advancing)
+    if C.key(mod) in {C.key(m) for m in listed}:
+        return None
+    return ("%s is not on the advancing list (mod_pipeline.advancing: %s). Nothing is filed, written or launched "
+            "until it is added. Path to pass: ./pipe set mod_pipeline.advancing '[...]' --why \"...\" (the owner "
+            "or the Conductor)." % (mod, ", ".join(listed) or "none"))
+
+
 def next_version_line(root, mod, place, f, said, why, now=None):
     """Append the idea, with his words, as one section of the mod's version/next_version/README.md. -> its repo path."""
     rel = "design/concepts/%s/version/next_version/README.md" % mod
@@ -429,7 +447,7 @@ def briefs_root():
 
 
 def open_fast_add(root, mod, said=None, design_path=None, iid=None, dry=False, why=None, runner=None, now=None,
-                  holds=None, briefs_dir=None, runs=None, model="opus", per_ruling=CONDUCTOR_ACT):
+                  holds=None, briefs_dir=None, runs=None, model="opus", per_ruling=CONDUCTOR_ACT, advancing=None):
     """Open one fast add. -> {"id", "brief", "unit", "lines"}. Raises Refused (with its path to pass) or CouldNotLook."""
     runner = runner or default_runner
     said = said.strip() if isinstance(said, str) and said.strip() else None
@@ -447,6 +465,9 @@ def open_fast_add(root, mod, said=None, design_path=None, iid=None, dry=False, w
     hr = hold_refusal(mod, holds)
     if hr:
         raise Refused(hr)
+    ar = advancing_refusal(mod, advancing)
+    if ar:
+        raise Refused(ar)
     if place.get("passed"):
         why_here = "%s %s is passed: an idea for a passed version goes on its next version" % (mod, place["version"])
         if dry:

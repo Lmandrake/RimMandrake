@@ -131,7 +131,7 @@ def t_a_mod_off_the_advancing_list_gets_no_tick_launch():
            "a passed version off the list still reads rested (read %s)" % g("Pyrelands").get("klass"))
 
 
-def _game(item, advancing=("Ignition",), mods=("LeaningScrub", "GelatinousSlime", "FlowWorks", "Ignition")):
+def _game(item, advancing=("Ignition",), mods=("LeaningScrub", "GelatinousSlime", "FlowWorks", "WreckedMachines", "Ignition")):
     import list_dispatch as LD
     import mod_work
     mw = mod_work.of(item, set(mods), item.get("prose", ""))
@@ -145,8 +145,8 @@ class _Obj(object):
 
 def t_a_single_mod_heading_is_game_work():
     """The real ticket RIMMANDRAKE_SHRINK_LEANINGSCRUB_WALK_FORTY_HANDS_SIX_SYSTEMS (no home; its check is the shared
-    acceptance script with the mod as its argument): on the copy it was admitted by `work_router.py send --dry-run`
-    and placed on SteveDesktop by `work_router.py plan` once the LeaningScrub hold was lifted."""
+    acceptance script with the mod as its argument) and RIMMANDRAKE_HUNT_REFURBISHED_SMELTER_STALL_ONE_SILENT_STOP_SEEN
+    (spaced CamelCase heading 'Wrecked Machines:')."""
     scene = {"id": "RIMMANDRAKE_SHRINK_LEANINGSCRUB_WALK_FORTY_HANDS_SIX_SYSTEMS", "home": None, "kind": "task",
              "title": "LeaningScrub (held, locked): replace sc_colony_walk and floor_persistence (table.md section 3). "
                       "Starts when the hold lifts",
@@ -159,8 +159,17 @@ def t_a_single_mod_heading_is_game_work():
     ok(game, "an unplaced home reads the same (read %s: %s)" % (game, why))
     (game, why), _ = _game(scene, advancing=("Ignition", "LeaningScrub"))
     ok(not game, "once LeaningScrub is on the advancing list it is not held (read %s: %s)" % (game, why))
+    # Spaced CamelCase heading: real ticket RIMMANDRAKE_HUNT_REFURBISHED_SMELTER_STALL_ONE_SILENT_STOP_SEEN
+    smelter = {"id": "RIMMANDRAKE_HUNT_REFURBISHED_SMELTER_STALL_ONE_SILENT_STOP_SEEN", "home": None, "kind": "task",
+               "title": "Wrecked Machines: a kind C hunt on the Refurbished smelter that held 'Smelt metal from slag: "
+                        "100%' for 56000 ticks with no output and a clean log",
+               "effect": None}
+    (game, why), _ = _game(smelter)
+    ok(game and "WreckedMachines" in why,
+       "spaced CamelCase heading 'Wrecked Machines:' is WreckedMachines's game work (read %s: %s)" % (game, why))
     for title in ("When the hold on GelatinousSlime lifts: repair the art router",
                   "GelatinousSlime: script scenes with LeaningScrub",
+                  "Wrecked Machines: script scenes with Leaning Scrub",
                   "Repair the tool that refused creature art as FlowWorks"):
         (game, why), _ = _game(dict(scene, title=title, effect="cmd:python3 src/RimMandrake/rimflow/selftest_x.py"))
         ok(not game, "a title that only mentions a mod stays eligible: %r (read %s: %s)" % (title, game, why))
@@ -168,9 +177,173 @@ def t_a_single_mod_heading_is_game_work():
     ok(not game, "a pipeline home is never game work (read %s: %s)" % (game, why))
 
 
+def t_a_homeless_non_game_ticket_is_not_held_by_intake():
+    """The MISS of the noon rehearsal: homeless pipeline tickets with no check were parked forever by intake_pause
+    ('assign the ticket its home or wait for the pause to lift'). Under the one-mod rule, a homeless ticket that is
+    not game work is not held; a homeless game-work ticket stays held."""
+    from unittest.mock import patch
+    import list_dispatch as LD
+    import mod_work
+    mods = {"GimmeSomeSlack", "WreckedMachines", "LeaningScrub", "Ignition"}
+    pause = {"on": True, "reason": "His ruling of 9:28 AM PST 2026-12-02: only Ignition advances",
+             "advancing_mods": ["Ignition"]}
+
+    def held(d):
+        item = dict({"home": None, "effect": None, "live": None}, **d)
+        mw = mod_work.of(item, mods, "")
+        w = LD.work_of(_Obj(item), mw, intake=True)
+        with patch.object(LD, "_game_pause_setting", return_value=pause):
+            gp_why, gp_cnl = LD._game_paused(item["id"], w)
+        in_why = LD.intake_pause(item["id"], w, pause)
+        return gp_why, gp_cnl, in_why
+
+    for d in (
+        {"id": "RIMMANDRAKE_READ_FOUR_SLENDER_COMMITS_NO_READ_ON_RECORD", "kind": "review",
+         "title": "One fresh read each of four slender commits that changed pipeline code"},
+        {"id": "RIMMANDRAKE_SLIM_FILING_CLAIM_AND_CLOSE_GATES_FORM_ONLY_REFUSALS", "kind": "task",
+         "title": "Workstream Gates: the filing gate reads new work tickets only and has no three-theories clause"},
+        {"id": "RIMMANDRAKE_WRITE_STORE_ACTS_PAGE_WHERE_DIGEST_SAYS_IT_IS", "kind": "task",
+         "title": "The digest names an owner store-acts file that is not where the run wrote it"},
+    ):
+        gp_why, gp_cnl, in_why = held(d)
+        ok(gp_why is None and gp_cnl is None and in_why is None,
+           "homeless pipeline ticket %s is not held by intake or game pause (read %r / %r / %r)"
+           % (d["id"], gp_why, gp_cnl, in_why))
+
+    # Homeless game-work tickets stay held (by path or by heading)
+    gp_why, _, in_why = held({"id": "RIMMANDRAKE_READ_FIX_E5A78912E6_WITH_FRESH_EYES", "kind": "review",
+                              "title": "Fresh read of a fix: src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"})
+    ok(gp_why and "GimmeSomeSlack" in gp_why and in_why and "GimmeSomeSlack" in in_why,
+       "homeless ticket naming a waiting mod's files is held (read %r / %r)" % (gp_why, in_why))
+    gp_why, _, in_why = held({"id": "RIMMANDRAKE_HUNT_REFURBISHED_SMELTER_STALL_ONE_SILENT_STOP_SEEN", "kind": "task",
+                              "title": "Wrecked Machines: a kind C hunt on the Refurbished smelter"})
+    ok(gp_why and "WreckedMachines" in gp_why and in_why and "WreckedMachines" in in_why,
+       "homeless ticket with spaced single-mod heading is held (read %r / %r)" % (gp_why, in_why))
+
+
+def t_list_home_offer_applies_the_one_mod_rule():
+    """list_home.offer keeps game: homes and non-advancing heading tickets out of `offer` while the game work pause
+    is on, and keeps art, pipeline work and advancing mods offered."""
+    import list_home as LH
+    import mod_work
+    mods = {"LeaningScrub", "Ignition", "FlowWorks"}
+    pause = {"on": True, "reason": "His ruling of 9:28 AM PST 2026-12-02: only Ignition advances",
+             "advancing_mods": ["Ignition"]}
+
+    def mk(iid, title, home=None, effect=None):
+        return _Obj({"id": iid, "state": "proposed", "title": title, "home": home, "effect": effect,
+                     "kind": "task", "provider": None, "live": None, "live_broken": None,
+                     "blocked": None, "wait_until": None, "waits_on": [], "history": []})
+
+    items = {
+        "DONOR_MUTATORS_MIGRATE_TWENTY_TWO_CAME_HOME": mk(
+            "DONOR_MUTATORS_MIGRATE_TWENTY_TWO_CAME_HOME", "Migrate donor mutators",
+            home={"home": "game:mutators", "group": "content", "flag": "LOOKS CURRENT"}),
+        "RIMMANDRAKE_SHRINK_LEANINGSCRUB_WALK_FORTY_HANDS_SIX_SYSTEMS": mk(
+            "RIMMANDRAKE_SHRINK_LEANINGSCRUB_WALK_FORTY_HANDS_SIX_SYSTEMS",
+            "LeaningScrub (held, locked): replace sc_colony_walk"),
+        "RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART": mk(
+            "RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART", "Install approved smelter art",
+            home={"home": "game:art", "group": "art", "flag": "LOOKS CURRENT"}),
+        "RIMMANDRAKE_FIX_PIPELINE_THING": mk(
+            "RIMMANDRAKE_FIX_PIPELINE_THING", "Fix pipeline list_home offer",
+            home={"home": "pipeline:list-home", "group": "pipe", "flag": "LOOKS CURRENT"}),
+        "RIMMANDRAKE_IGNITION_SCENE": mk(
+            "RIMMANDRAKE_IGNITION_SCENE", "Ignition: verify burn scene"),
+    }
+    o = LH.offer(items, list(items), mods, reading=lambda it: mod_work.of(it, mods, ""), now=SMA.CLOCK,
+                 game_pause=pause)
+    ok("DONOR_MUTATORS_MIGRATE_TWENTY_TWO_CAME_HOME" not in o["offer"]
+       and "DONOR_MUTATORS_MIGRATE_TWENTY_TWO_CAME_HOME" in o["parked"],
+       "game: home is kept out of offer and parked (%s)" % (o["offer"],))
+    ok("RIMMANDRAKE_SHRINK_LEANINGSCRUB_WALK_FORTY_HANDS_SIX_SYSTEMS" not in o["offer"]
+       and "RIMMANDRAKE_SHRINK_LEANINGSCRUB_WALK_FORTY_HANDS_SIX_SYSTEMS" in o["parked"],
+       "LeaningScrub heading ticket is kept out of offer and parked (%s)" % (o["offer"],))
+    ok("RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART" in o["offer"],
+       "art ticket stays offered (%s)" % (o["offer"],))
+    ok("RIMMANDRAKE_FIX_PIPELINE_THING" in o["offer"],
+       "pipeline ticket stays offered (%s)" % (o["offer"],))
+    ok("RIMMANDRAKE_IGNITION_SCENE" in o["offer"],
+       "advancing mod (Ignition) stays offered (%s)" % (o["offer"],))
+    # Unreadable pause keeps non-exempt tickets in blind, never offered
+    o_bad = LH.offer(items, list(items), mods, reading=lambda it: mod_work.of(it, mods, ""), now=SMA.CLOCK,
+                     game_pause={"could_not_look": "store unreadable"})
+    ok("DONOR_MUTATORS_MIGRATE_TWENTY_TWO_CAME_HOME" in o_bad["blind"]
+       and "RIMMANDRAKE_FIX_PIPELINE_THING" in o_bad["offer"]
+       and "RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART" in o_bad["offer"],
+       "unreadable pause blinds non-exempt tickets while pipeline and art stay offered (offer=%s blind=%s)"
+       % (o_bad["offer"], list(o_bad["blind"])))
+
+
+def t_hand_doors_and_continuations_read_the_advancing_list():
+    """F4: left_open_continue, fast_add.open_fast_add and tweak.require_idle each refuse a mod not on
+    mod_pipeline.advancing, naming the advancing list and `./pipe set mod_pipeline.advancing` as the path to pass.
+    Art stays past the rule."""
+    import control_settings as S
+    import fast_add as FA
+    import left_open_continue as LOC
+    import tweak as TW
+    with _tick_env() as (root, db):
+        S.set_values({"mod_pipeline.advancing": ["Ignition"]}, "test: only Ignition advances", p=db)
+        # 1. left_open_continue.gate_why
+        rec_wait = {"unit": "rm-wait-1", "env": {"RM_CONTROL_MOD": "LeaningScrub", "RM_CONTROL_STAGE": "offline_build"}}
+        rec_adv = {"unit": "rm-adv-1", "env": {"RM_CONTROL_MOD": "Ignition", "RM_CONTROL_STAGE": "offline_build"}}
+        rec_pipe = {"unit": "rm-pipe-1", "env": {}}
+        base_gates = {"paused": lambda m: None, "held": lambda m: None, "voided": lambda u: False,
+                      "blocked": lambda sp: None, "stopped": lambda u: None}
+        gname, gwhy = LOC.gate_why(rec_wait, "RIMMANDRAKE_WAIT_ITEM", base_gates)
+        ok(gname == "not_advancing" and "LeaningScrub" in str(gwhy) and "pipe set mod_pipeline.advancing" in str(gwhy),
+           "left_open_continue refuses a waiting mod with path to pass (read %r: %r)" % (gname, gwhy))
+        ok(LOC.gate_why(rec_adv, "RIMMANDRAKE_ADV_ITEM", base_gates) == (None, None),
+           "left_open_continue allows Ignition (read %r)" % (LOC.gate_why(rec_adv, "RIMMANDRAKE_ADV_ITEM", base_gates),))
+        ok(LOC.gate_why(rec_pipe, "RIMMANDRAKE_ART_OR_PIPE_ITEM", base_gates) == (None, None),
+           "left_open_continue allows non-mod/art continuations")
+
+        # 2. fast_add.advancing_refusal / open_fast_add
+        dpath = os.path.join(root, "idea.md")
+        with open(dpath, "w", encoding="utf-8") as f:
+            f.write("Name: RIMMANDRAKE_ADD_SPARK_FOR_ONE_MOD_TEST\n"
+                    "Idea: add a spark\n"
+                    "Bar: spark lights dry grass\n"
+                    "Test: python3 t.py\n\n"
+                    "One spark comp that lights dry grass when a flame lands nearby.\n")
+        for mod in ("LeaningScrub", "Ignition"):
+            vdir = os.path.join(root, "design", "concepts", mod, "version")
+            os.makedirs(vdir, exist_ok=True)
+            with open(os.path.join(vdir, "VERSION.json"), "w", encoding="utf-8") as f:
+                json.dump({"version": "0.1.0", "state": "locked:test"}, f)
+            with open(os.path.join(vdir, "stage_record.json"), "w", encoding="utf-8") as f:
+                json.dump({"stage": "offline_build", "version": "0.1.0"}, f)
+        ref_msg = None
+        try:
+            FA.open_fast_add(root, "LeaningScrub", said="try it", design_path=dpath, dry=True, holds={})
+        except FA.Refused as e:
+            ref_msg = str(e)
+        ok(ref_msg and "LeaningScrub" in ref_msg and "pipe set mod_pipeline.advancing" in ref_msg,
+           "fast_add.open_fast_add refuses a waiting mod with path to pass (read %r)" % (ref_msg,))
+        res = FA.open_fast_add(root, "Ignition", said="try it", design_path=dpath, dry=True, holds={})
+        ok(bool(res and res.get("id")), "fast_add.open_fast_add allows Ignition dry-run (read %r)" % (res and res.get("id"),))
+
+        # 3. tweak.require_idle (control_read) — refuses waiting mod, allows Ignition, allows art_only on waiting mod
+        tw_ref = None
+        try:
+            TW.require_idle(root, "LeaningScrub", "passed", db=db)
+        except TW.Refused as e:
+            tw_ref = str(e)
+        ok(tw_ref and "LeaningScrub" in tw_ref and "pipe set mod_pipeline.advancing" in tw_ref,
+           "tweak.require_idle refuses a waiting mod with path to pass (read %r)" % (tw_ref,))
+        TW.require_idle(root, "Ignition", "passed", db=db)
+        ok(True, "tweak.require_idle allows Ignition")
+        TW.require_idle(root, "LeaningScrub", "passed", db=db, art_only=True)
+        ok(True, "tweak.require_idle allows art-only tweak on a waiting mod (art stays past the rule)")
+
+
 def main():
     for t in (t_a_mod_off_the_advancing_list_gets_no_tick_launch,
-              t_a_single_mod_heading_is_game_work):
+              t_a_single_mod_heading_is_game_work,
+              t_a_homeless_non_game_ticket_is_not_held_by_intake,
+              t_list_home_offer_applies_the_one_mod_rule,
+              t_hand_doors_and_continuations_read_the_advancing_list):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a crash is a failure of that test, said by name

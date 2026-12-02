@@ -448,9 +448,10 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   item (`OPS_*`), a live promise item (it holds a `--live` promise, or its promise broke), and a ticket of an advancing
   mod are never game work: they launch as before with the pause on, and the pause's own setting is not read for them,
   so even a setting that cannot be read holds no pipeline repair.
-- **a-homeless-ticket-waits-during-the-game-work-pause.** A due unshaped ticket whose missing or unplaced home
-  leaves game work possible waits while the pause is on or unreadable. The row says what holds it and that a
-  known home or release of the pause lets it progress. A pipeline home can still enter Work. A game home waits.
+- **a-homeless-game-ticket-waits-during-the-game-work-pause.** Under the standing one-mod rule (his ruling of
+  2026-12-02), a due unshaped ticket with no home (or `unplaced`) is held by the game work pause only when `game_work`
+  reads it as a non-advancing mod's game work (paths or single-mod heading) or unreadable. A homeless ticket that is
+  not game work runs; a `pipeline:` home runs; a `game:` home waits.
 - **the-game-pause-command-sets-one-line-and-counts-the-held.** `list_dispatch.py pause game on|off|status [--why ...]`
   sets the one `game_work_pause` line of `list_dispatch.json` and leaves every other line byte for byte;
   `pause on|off|show` keeps its present words for the code review pause. `status` prints the pause, its reason, its

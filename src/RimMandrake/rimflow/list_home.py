@@ -328,14 +328,25 @@ def parked(items, it, now, starter=None):
     return None if p is None else p.why
 
 
-def offer(items, ids, modset, reading=None, now=None, any_provider=False):
+def offer(items, ids, modset, reading=None, now=None, any_provider=False, game_pause=None):
     """-> {"offer": [ids], "mods": {mod: [ids]}, "parked": {id: why}, "blind": {id: cause}} over the open list tickets
-    `ids`. A parked ticket (a block that holds, a dated wait ahead) is not offered; a ticket that is one mod's work waits
-    for that mod's Maturation Pipeline run; a ticket whose home cannot be read is not offered. A multi-provider view
-    can ask whether an ordered ticket is otherwise ready for its assigned provider."""
+    `ids`. A parked ticket (a block that holds, a dated wait ahead, or game work held by the one-mod rule) is not
+    offered; a ticket that is one mod's work waits for that mod's Maturation Pipeline run; a ticket whose home or game
+    pause cannot be read is not offered. A multi-provider view can ask whether an ordered ticket is otherwise ready for
+    its assigned provider."""
+    import list_dispatch as LD
     import mod_work as MW
     reading = reading or (lambda it: MW.reading(it, modset))
     now = time.time() if now is None else now
+    gp, gp_err = game_pause, None
+    if gp is None:
+        try:
+            gp = LD._game_pause_setting()
+        except Exception as e:  # noqa: BLE001 - could not look is never "the pause is off"
+            gp_err = "could not look whether game work is paused (%s: %s)" % (type(e).__name__, e)
+    elif isinstance(gp, dict) and gp.get("could_not_look"):
+        gp_err = str(gp["could_not_look"])
+        gp = None
     out = {"offer": [], "mods": collections.defaultdict(list), "parked": {}, "blind": {}}
     for i in sorted(ids):
         it = items[i]
@@ -352,6 +363,23 @@ def offer(items, ids, modset, reading=None, now=None, any_provider=False):
         elif r.get("mod"):
             out["mods"][r["mod"]].append(i)
         else:
+            work = LD.work_of(it, r)
+            exempt = (is_art_work(work) or str(i).startswith("OPS_") or work.get("live")
+                      or str(work.get("home") or "").startswith(("pipeline:", "machine:")))
+            if not exempt:
+                if gp_err:
+                    out["blind"][i] = gp_err
+                    continue
+                if gp and gp.get("on"):
+                    try:
+                        game, gwhy = LD.game_work(i, work, gp.get("advancing_mods") or [])
+                    except Exception as e:  # noqa: BLE001 - could not look is never "not game work"
+                        out["blind"][i] = "could not look whether it is game work (%s: %s)" % (type(e).__name__, e)
+                        continue
+                    if game:
+                        out["parked"][i] = "%s%s; %s; lift: %s" % (
+                            LD.GAME_PAUSE_PREFIX, gp.get("reason") or "no reason written", gwhy, LD.GAME_LIFT)
+                        continue
             out["offer"].append(i)
     out["mods"] = dict(out["mods"])
     return out
