@@ -2,9 +2,9 @@
 """Acceptance for RIMMANDRAKE_HARDEN_PROMISE_TESTS_SEVEN_BREAKS_SLIPPED_PAST.
 
 Every promise on `design/specs/2026-11-18-pipeline-control-surface/boundary.md` is owed a test of its name in
-`selftest_control.py` (`boundary_check.py`). This holds one deliberately broken stand-in of `control.py` (or of `mod_owner_hold.py`, for his hold's mirror) per promise
+`selftest_control.py` (`boundary_check.py`). This holds deliberately broken stand-ins of `control.py` (or of `mod_owner_hold.py`, for his hold's mirror) for each promise
 (the breaks of `promise_tests_broken_on_purpose.md`, RIMMANDRAKE_BREAK_EACH_PROMISE_DOES_ITS_NAMED_TEST_FAIL) and
-runs that promise's named test against it, in a private copy of src/RimMandrake/{rimflow,Utils,contracts} (temp dir):
+runs that promise's named test against each break, in a private copy of src/RimMandrake/{rimflow,Utils,contracts} (temp dir):
 the real files are never edited. First the unbroken copy must pass every named test (else a test that always
 fails would read as a catch). Then each break must turn its named test red.
 
@@ -13,7 +13,7 @@ fails would read as a catch). Then each break must turn its named test red.
   exit 3  COULD NOT LOOK: a break no longer matches its file exactly once, the copy failed, or the unbroken copy
           does not pass a named test (cause named); not a verdict about the tests
 
-`--only <promise> ...` runs those promises alone. A real `rm-probe` unit left by one break (a disabled kill leaves
+`--only <promise> ...` runs those promises alone and rejects unknown names. A real `rm-probe` unit left by one break (a disabled kill leaves
 `sleep 300` running) is stopped after its test, or its name collides in the next test: only a unit (or escalation
 timer) whose systemd commands name that test's own temp store, never another run's (a machine-wide `rm-probe` sweep
 killed a sibling's real-agent drill, 2026-11-19, RIMMANDRAKE_SPARE_OTHER_RUNS_PROBE_UNITS_SWEEP_KILLED_DRILL)."""
@@ -74,12 +74,12 @@ if S.UNRUN:
 print("GREEN"); sys.exit(0)
 """
 
-BREAKS = {}     # promise -> (the break in one line, [(text in control.py, its replacement)]); an edit of another rimflow
-#                 file is (that file's name, text, replacement)
+BREAKS = {}     # promise -> [(description, edits)]
+# An edit is (text, replacement) for control.py or (filename, text, replacement) for another file.
 
 
 def brk(promise, what, *edits):
-    BREAKS[promise] = (what, list(edits))
+    BREAKS.setdefault(promise, []).append((what, edits))
 
 
 brk("off-blocks-starts", "switch() off cancels no unstarted run and condition() re-checks no switch",
@@ -224,7 +224,12 @@ def main(argv):
         print("COULD NOT LOOK control_promise_breaks: the page's promises and this file's breaks differ: page only %s; "
               "breaks only %s" % (sorted(set(names) - set(BREAKS)), sorted(set(BREAKS) - set(names))))
         return 3
+    unknown = sorted(set(only) - set(names))
+    if unknown:
+        print("COULD NOT LOOK control_promise_breaks: unknown --only promises: %s" % ", ".join(unknown))
+        return 3
     names = [n for n in names if not only or n in only]
+    breaks = [(n, what, edits) for n in names for what, edits in BREAKS[n]]
     tmp = tempfile.mkdtemp(prefix="control_promise_breaks_")
     try:
         for d in ("rimflow", "Utils", "contracts"):
@@ -235,8 +240,8 @@ def main(argv):
         with open(os.path.join(rimflow, RUN_ONE_FILE), "w", encoding="utf-8") as f:
             f.write(RUN_ONE)
         files = {}      # name -> its unbroken text
-        for n in names:
-            for e in BREAKS[n][1]:
+        for _, _, edits in breaks:
+            for e in edits:
                 name = e[0] if len(e) == 3 else "control.py"
                 if name not in files:
                     with open(os.path.join(rimflow, name), encoding="utf-8") as f:
@@ -246,17 +251,16 @@ def main(argv):
             word, line = run_test(rimflow, B.test_name(n))
             if word != "GREEN":
                 blind.append("%s: unbroken, %s is %s (%s)" % (n, B.test_name(n), word, line))
-        for n in names:
-            for e in BREAKS[n][1]:
+        for n, what, edits in breaks:
+            for e in edits:
                 name, old = (e[0], e[1]) if len(e) == 3 else ("control.py", e[0])
                 if files[name].count(old) != 1:
-                    blind.append("%s: its break no longer matches %s exactly once" % (n, name))
+                    blind.append("%s: %s no longer matches %s exactly once" % (n, what, name))
         if blind:
             print("COULD NOT LOOK control_promise_breaks: %s" % "; ".join(blind))
             return 3
         slipped = []
-        for n in names:
-            what, edits = BREAKS[n]
+        for n, what, edits in breaks:
             src = dict(files)
             for e in edits:
                 name, old, new = e if len(e) == 3 else ("control.py",) + tuple(e)
@@ -284,9 +288,9 @@ def main(argv):
                 slipped.append(n)
         if slipped:
             print("FAIL control_promise_breaks: %d of %d breaks slipped past their named test: %s" % (
-                len(slipped), len(names), ", ".join(slipped)))
+                len(slipped), len(breaks), ", ".join(slipped)))
             return 1
-        print("PASS control_promise_breaks: %d of %d breaks rejected by their named test" % (len(names), len(names)))
+        print("PASS control_promise_breaks: %d of %d breaks rejected by their named test" % (len(breaks), len(breaks)))
         return 0
     finally:
             shutil.rmtree(tmp, ignore_errors=True)
