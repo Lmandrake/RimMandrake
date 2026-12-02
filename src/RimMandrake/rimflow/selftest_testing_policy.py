@@ -53,6 +53,9 @@ def main():
         check(True, "unknown param raises KeyError")
 
     good = {"value": 1, "unit": "u", "why": "w", "provenance": "D", "signal": "s"}
+    for prov, want in (("O", False), ("C", False), ("D", True), ("A", True)):
+        check(TP.tunable("p", {"params": {"p": dict(good, provenance=prov)}}) is want,
+              "provenance %s tunable is %s" % (prov, want))
     check(TP.validate({"params": {"a": dict(good)}}) is not None, "a well-formed param validates")
     check(refused({"params": {}}, "no params"), "an empty params object is refused")
     check(refused({"params": {"a": {k: v for k, v in good.items() if k != "signal"}}}, "a: missing signal"),
@@ -62,9 +65,11 @@ def main():
 
     with tempfile.TemporaryDirectory() as td:
         p = os.path.join(td, "tp.json")
-        json.dump({"params": {"x.y": dict(good, value=7)}}, open(p, "w"))
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump({"params": {"x.y": dict(good, value=7)}}, fh)
         check(TP.param("x.y", path=p) == 7, "param() reads an explicit path")
-        json.dump({"params": {"x.y": {"value": 7}}}, open(p, "w"))
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump({"params": {"x.y": {"value": 7}}}, fh)
         try:
             TP.load_policy(p)
             check(False, "load_policy refuses a malformed file")
