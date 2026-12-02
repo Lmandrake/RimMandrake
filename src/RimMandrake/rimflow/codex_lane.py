@@ -288,7 +288,7 @@ def claim_refusal(iid, state=None):
         except (OSError, ValueError) as exc:
             return "COULD NOT LOOK: the Codex claim for %s: %s" % (iid, exc)
     rec = (state.get("items") or {}).get(iid) or {}
-    if rec.get("state") in ("sent", "built"):
+    if rec.get("state") in ("queued", "sent", "built"):
         return "%s holds %s (%s)" % (rec.get("unit") or "the Codex lane", iid, rec["state"])
     return None
 
@@ -322,6 +322,14 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
     out["send_hosts"] = {}
     for iid in sorted(recs):
         r = recs[iid]
+        if r.get("state") == "queued":
+            out["take"].append(iid)
+            row(iid, "queued", r.get("why"))
+            continue
+        if r.get("state") == "sent" and r.get("request"):
+            out["take"].append(iid)
+            row(iid, r["request"]["provider"] + "_live", r.get("admission_why") or r.get("why"))
+            continue
         if r.get("state") == "sent":
             res = r.get("remote_result") if r.get("host") else result_of(r.get("job") or "")
             if res and res.get("state") in ("built", "failed", "void", "whole_returned"):
@@ -486,18 +494,27 @@ def picture_product(item):
 def sync_host_results(cst, reader=None):
     """Read each remote attempt by its key. A failed lookup never frees it."""
     from codex_host import read
+    from gemini_lane import WORK_DESKTOP, desktop_read
 
     for rec in (cst.get("items") or {}).values():
         if rec.get("state") != "sent" or not rec.get("host"):
             continue
-        reply = (reader or read)(rec["host"], rec["attempt"])
+        get = desktop_read if rec["host"] == WORK_DESKTOP else read
+        reply = (reader or get)(rec["host"], rec["attempt"])
         rec["remote_alive"] = None if reply is None else reply.get("alive")
         if rec.get("direct") and rec["remote_alive"] is None:
             rec["admission_why"] = (reply or {}).get("why") or f"COULD NOT LOOK: {rec['host']} has no attempt reply"
         else:
             rec.pop("admission_why", None)
+        rec["remote_missing"] = bool(reply and reply.get("missing"))
         if reply and reply.get("unit"):
             rec["unit"] = reply["unit"]
+        if reply and reply.get("refused") and rec["remote_alive"] is False:
+            rec["remote_refused"] = reply.get("why") or "the host refused before pickup"
+        if reply and reply.get("end"):
+            rec["remote_end"] = reply["end"]
+        if reply and reply.get("started_at"):
+            rec["remote_started_at"] = reply["started_at"]
         if reply and reply.get("result"):
             rec["remote_result"] = reply["result"]
             rec["remote_finished_at"] = reply.get("finished_at")
@@ -558,6 +575,8 @@ def launch_work(iid, job, unit=None):
         path = os.pathsep.join((os.path.expanduser("~/.local/bin"), os.environ.get("PATH", os.defpath)))
         args.append("--setenv=PATH=" + path)
         args.extend(machine_setenv())
+        finish = shlex.join([sys.executable, os.path.abspath(__file__), "work-end", "--job", job])
+        args.extend(("-p", "ExecStopPost=-" + finish))
         spec["mod"] = request.get("mod")
     args += ["--", sys.executable, os.path.abspath(__file__), "work", "--job", job]
     r = C.launch_unit(args, spec,
@@ -708,8 +727,6 @@ def execute(cfg, cst, out, facts, now, fx=None):
         if packet.get("direct"):
             packet["route_reason"] = rows[iid]["why"]
             rows[iid]["attempt"] = attempt
-        with open(os.path.join(job, "job.json"), "w", encoding="utf-8") as f:
-            json.dump(packet, f, indent=1)
         if host and packet.get("provider") != "gemini":
             import account_plan
 
@@ -718,6 +735,8 @@ def execute(cfg, cst, out, facts, now, fx=None):
                 rows[iid].update(decision="codex_waits", why=why)
                 continue
             packet["policy"] = policy
+        with open(os.path.join(job, "job.json"), "w", encoding="utf-8") as f:
+            json.dump(packet, f, indent=1)
         previous = recs.get(iid) or {}
         unit = None
         if packet.get("direct") and not host:
@@ -725,6 +744,9 @@ def execute(cfg, cst, out, facts, now, fx=None):
             unit = unit_of(packet)
         attempt_record = dict(state="sent", job=job, unit=unit, at=now, kind=kind, whole=whole, host=host,
                               attempt=attempt, direct=bool(packet.get("direct")), voids=int(previous.get("voids") or 0))
+        if packet.get("direct"):
+            attempt_record.update(request=previous["request"], queued_at=previous["queued_at"],
+                                  why=rows[iid]["why"])
         if host or packet.get("direct"):
             # Keep the retry count but leave the last attempt's receipts with it.
             recs[iid] = attempt_record
@@ -734,7 +756,9 @@ def execute(cfg, cst, out, facts, now, fx=None):
         try:
             if host:
                 from codex_host import start
-                rc, text, unit = (fx.get("codex_remote_launch") or start)(host, packet)
+                from gemini_lane import WORK_DESKTOP, desktop_send
+                launch = desktop_send if host == WORK_DESKTOP else start
+                rc, text, unit = (fx.get("codex_remote_launch") or launch)(host, packet)
             else:
                 rc, text, unit = do_work(iid, job)
         except Exception as e:  # noqa: BLE001 - one launch that broke is said on its row
@@ -748,7 +772,8 @@ def execute(cfg, cst, out, facts, now, fx=None):
             rows[iid].update(decision="gemini_live" if kind.startswith("gemini") else "codex_live",
                              host=host, why="awaiting launch receipt: " + _one(text, 300))
         else:
-            recs[iid] = dict(attempt_record, state="void_seen", why="never started: " + _one(text, 300),
+            recs[iid] = dict(attempt_record, state="queued" if packet.get("direct") else "void_seen",
+                             why="never started: " + _one(text, 300),
                              voids=attempt_record["voids"] + 1)
             rows[iid].update(decision="codex_launch_failed", why=_one(text, 300) or "rc %s" % rc)
     for job in out.get("free") or ():
@@ -794,6 +819,121 @@ def execute(cfg, cst, out, facts, now, fx=None):
 DRY = {"codex_send": "would_codex", "codex_land": "would_land", "gemini_send": "would_gemini"}
 
 
+def dispatch_queued(cfg, cst, iid, facts, now, fx):
+    """Try one queued request while holding the Workshop tick lock."""
+    from list_dispatch import run_mod
+    from whole_jobs import ARCH, change_file_block, fleet_runs, place, read_room, refusal
+
+    rec = cst["items"][iid]
+    request = rec["request"]
+    provider = request["provider"]
+    paths = request.get("paths") or []
+    files = fx.get("routed_files") or change_file_block
+    item = (facts.get("items") or {}).get(iid)
+    if not item:
+        files(iid, paths, False)
+        rec.update(state="whole_returned", why="no open ledger item", at=now)
+        return
+    if paths and not request.get("files_ready"):
+        files(iid, paths, True)
+        request["files_ready"] = True
+    why = refusal(facts, iid, provider, now)
+    if not why:
+        records, _ = (fx.get("whole_records") or fleet_runs)()
+        if any(r["item"] == iid and r["status"] == "running" for r in records):
+            why = "another whole job is running this ticket"
+    if not why and provider == "codex":
+        allowed, reason = share((fx.get("codex_advice") or read_advice)())
+        if not allowed:
+            why = reason
+    if not why:
+        host, why = place(cfg, item, provider, request.get("preferred"), fx.get("whole_room") or read_room)
+        if host:
+            from fresh_reader import is_reader
+
+            row = {"item": iid, "why": why}
+            kinds = {iid: "gemini-read" if is_reader(item) else "gemini"} if provider == "gemini" else {}
+            hand = dict(request, direct=True, whole=True, mod=run_mod(item), route_protocol=1)
+            execute(cfg, cst, {"send": [iid], "land": [], "rows": [row], "kinds": kinds,
+                              "hand": hand, "send_hosts": {iid: host} if host != ARCH else {}}, facts, now, fx)
+            why = row["why"]
+    cst["items"][iid]["why"] = why
+
+
+def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
+    """One confirmed end either permits another pickup or returns the work."""
+    from whole_jobs import unit_end
+
+    rec = cst["items"][iid]
+    if not (rec.get("request") and rec.get("state") == "sent"):
+        return
+    if rec.get("remote_missing"):
+        from codex_host import start
+
+        packet_path = os.path.join(rec["job"], "job.json")
+        with open(packet_path, encoding="utf-8") as source:
+            packet = json.load(source)
+        _, why, unit = (fx.get("codex_remote_launch") or start)(rec["host"], packet)
+        if unit:
+            rec["unit"] = unit
+        rec["admission_why"] = why or "awaiting the same attempt's pickup"
+        return
+    if sent_alive(rec, alive) is not False:
+        return
+    result = rec.get("remote_result") if rec.get("host") else result_of(rec["job"])
+    end = (rec.get("remote_end") or {}) if rec.get("host") else (fx.get("whole_unit_end") or unit_end)(rec["unit"])
+    settle_routed(cst, iid, result, end, now, fx.get("routed_files"))
+
+
+def settle_routed(cst, iid, result, end, now, files=None):
+    from whole_jobs import change_file_block, record_end
+
+    rec = cst["items"][iid]
+    if (result or {}).get("state") == "queued" or (not result and rec.get("remote_refused")):
+        cst["items"][iid] = {**{key: rec[key] for key in ("request", "queued_at", "direct", "whole")},
+                             "state": "queued", "at": now, "voids": rec.get("voids", 0),
+                             "why": result["why"] if result else rec["remote_refused"]}
+        return
+    ended = record_end(iid, rec, result, end, now)
+    (files or change_file_block)(iid, rec["request"].get("paths") or [], False)
+    rec.update(ended, state="whole_returned")
+
+
+def receive_routed_end(packet, now=None):
+    """Only an end from the recorded attempt and machine can return the item."""
+    import list_dispatch as LD
+    from whole_jobs import ARCH, local_host
+
+    if local_host() != ARCH:
+        raise ValueError("only Archmagi can settle a routed job")
+    now = time.time() if now is None else now
+    directory = LD.sdir()
+    with open(os.path.join(directory, "tick.lock"), "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        st = LD.saved_status("state.json")
+        lane = st["codex_lane"]
+        iid = packet["item"]
+        rec = lane["items"].get(iid)
+        if (not rec or rec.get("state") != "sent" or not rec.get("request") or
+                rec.get("attempt") != packet["attempt"] or (rec.get("host") or ARCH) != packet["host"]):
+            return {"settled": False}
+        settle_routed(lane, iid, packet["result"], packet["end"], now)
+        LD._write(os.path.join(directory, "state.json"), st)
+        return {"settled": True}
+
+
+def work_end(job_dir):
+    from whole_jobs import ARCH, local_host, request
+
+    with open(os.path.join(job_dir, "job.json"), encoding="utf-8") as source:
+        job = json.load(source)
+    raw = "/".join(os.environ.get(field, "?") for field in ("SERVICE_RESULT", "EXIT_CODE", "EXIT_STATUS"))
+    end = {"result": raw, "ended_at": time.time()}
+    host = local_host()
+    packet = dict(item=job["item"], attempt=job["attempt"], host=host, result=result_of(job_dir), end=end)
+    return receive_routed_end(packet) if host == ARCH else request(ARCH, "end", packet)
+
+
 def step(cfg, st, facts, now, fx, apply, account):
     """The tick's call. -> (facts for the Claude lane, the lane's rows). A lane that broke never stops the Claude lane:
     its row says so and every ticket stays with Claude."""
@@ -808,6 +948,18 @@ def step(cfg, st, facts, now, fx, apply, account):
         alive = fx.get("codex_alive", unit_alive)
         if apply and lane_cfg(cfg).get("enabled") and not facts.get("paused"):
             share_r = refresh(cst, now, share_r, fx)
+        if apply:
+            import list_dispatch as LD
+
+            persist = lambda: LD._write(os.path.join(LD.sdir(), "state.json"), st)
+            for iid, rec in sorted(cst.get("items", {}).items(), key=lambda pair: pair[1].get("queued_at", now)):
+                try:
+                    reconcile_routed(cst, iid, now, fx, alive)
+                    if cst["items"][iid].get("state") == "queued":
+                        hand = fx["facts"](st) if "facts" in fx else hand_facts(iid, now)
+                        dispatch_queued(cfg, cst, iid, hand, now, dict(fx, persist_lane=persist))
+                except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+                    cst["items"][iid]["why"] = f"COULD NOT LOOK: routed job reconciliation: {exc}"
         out = plan(cfg, cst, facts, now, room_r, share_r, account, alive)
         from work_router import gemini_account
         offer_gemini(cfg, cst, out, facts, now,
@@ -821,7 +973,9 @@ def step(cfg, st, facts, now, fx, apply, account):
                 r["decision"] = DRY.get(r["decision"], r["decision"])
         return take_out(facts, out["take"]), out["rows"]
     except Exception as e:  # noqa: BLE001
-        return facts, [{"item": "-codex-lane", "decision": "blind",
+        claimed = [iid for iid, rec in (st.get("codex_lane", {}).get("items") or {}).items()
+                   if rec.get("direct") and rec.get("state") in ("queued", "sent")]
+        return take_out(facts, claimed), [{"item": "-codex-lane", "decision": "blind",
                         "could_not_look": "the Codex lane raised %s: %s" % (type(e).__name__, _one(e, 300)),
                         "why": "the Codex lane could not look; every ticket stays with the Claude lane"}]
 
@@ -938,13 +1092,13 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
         cst = st.setdefault("codex_lane", {})
         recs = cst.setdefault("items", {})
         rec = recs.get(iid) or {}
-        if routed and rec.get("direct") and rec.get("state") == "sent":
+        if routed and rec.get("direct") and rec.get("state") == "sent" and not rec.get("request"):
             if rec.get("host"):
                 sync_host_results({"items": {iid: rec}}, fx.get("codex_remote_read"))
             if sent_alive(rec, fx.get("codex_alive") or unit_alive) is False:
                 rec.update(state="whole_returned", why="the host confirmed the unit ended or never started")
                 LD._write(path, st)
-        if rec.get("state") in ("sent", "built", "landing"):
+        if rec.get("state") in ("queued", "sent", "built", "landing"):
             return refuse("the lane already holds this item (%s)" % rec["state"])
         facts = fx["facts"](st) if "facts" in fx else hand_facts(iid, now)
         item = (facts.get("items") or {}).get(iid)
@@ -966,17 +1120,32 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
         if runs is None or any((runs.get(iid) or {}).get(k) for k in ("live", "bundle")):
             return refuse("the item is in a live run or the run records could not be read")
         if routed:
-            from whole_jobs import ARCH, STEVE, fleet_runs, place, read_room
-            if host not in (None, ARCH, STEVE):
-                return refuse("choose Archmagi or SteveDesktop")
+            from whole_jobs import ARCH, STEVE, fleet_runs, owned_paths
+            if host not in (None, ARCH, STEVE) and (provider != "gemini" or host != GL.WORK_DESKTOP):
+                return refuse("choose Archmagi or SteveDesktop, or Work Desktop for Gemini")
             records, _ = (fx.get("whole_records") or fleet_runs)()
             if any(r["item"] == iid and r["status"] == "running" for r in records):
                 return refuse("another whole job is running this ticket")
-            host, why = place(cfg, item, provider, host, fx.get("whole_room") or read_room)
-            if host is None:
-                return refuse(why)
-            if host == ARCH:
-                host = None
+            try:
+                paths = owned_paths(iid, brief)
+            except ValueError as exc:
+                return refuse(str(exc))
+            request = dict(brief=brief, sandbox=sandbox, provider=provider, model=model, preferred=host, paths=paths)
+            recs[iid] = dict(state="queued", why="waiting for pickup", at=now, queued_at=now, direct=True,
+                             whole=True, request=request)
+            persist = lambda: LD._write(path, st)
+            persist()
+            try:
+                dispatch_queued(cfg, cst, iid, facts, now, dict(fx, persist_lane=persist))
+            except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+                recs[iid]["why"] = f"COULD NOT LOOK: routed job pickup: {exc}"
+            persist()
+            rec = recs[iid]
+            pending = rec["state"] == "sent"
+            detail = "the selected machine confirms pickup" if pending else "a permitted machine has room"
+            return dict(item=iid, decision="queued", why=f"queued, starts when {detail}. {rec['why']}",
+                        host=(rec.get("host") or ARCH) if pending else host,
+                        attempt=rec.get("attempt"), unit=rec.get("unit"))
         else:
             over, why, _ = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
             if over:
@@ -985,21 +1154,14 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
             allowed, share_why = share((fx.get("codex_advice") or read_advice)())
             if not allowed:
                 return refuse(share_why)
-            if routed:
-                why = f"{why}. {share_why}"
-        out = {"send": [iid], "land": [], "rows": [{"item": iid, "why": why if routed else "whole item sent by hand"}],
+        out = {"send": [iid], "land": [], "rows": [{"item": iid, "why": "whole item sent by hand"}],
                "hand": {"whole": True, "brief": brief, "sandbox": sandbox, "provider": provider, "model": model}}
-        if routed:
-            out["hand"].update(direct=True, mod=item.get("mod"))
-            out["send_hosts"] = {iid: host} if host else {}
         if provider == "gemini":
             from fresh_reader import is_reader
             out["kinds"] = {iid: "gemini-read" if is_reader(item) else "gemini"}
 
         execute(cfg, cst, out, facts, now, dict(fx, persist_lane=lambda: LD._write(path, st)))
         LD._write(path, st)
-        if routed and out["rows"][0].get("host") is None:
-            out["rows"][0]["host"] = ARCH
         return out["rows"][0]
 
 
@@ -1186,7 +1348,8 @@ def work(job_dir, fx=None):
         os.environ["RM_ACCOUNT_PLAN_DIR"] = os.path.join(job_dir, "account-plan")
         account_plan.write_atomic(Path(os.environ["RM_ACCOUNT_PLAN_DIR"], "plan.json"), job["policy"])
     if job.get("provider") != "gemini" and (fx.get("gate") or gate)():
-        return done("void", "refused before Codex ran: Codex is at its leave line (his share of the week)",
+        return done("queued" if job.get("direct") else "void",
+                    "refused before Codex ran: Codex is at its leave line (his share of the week)",
                     refused=True)
     if job.get("direct"):
         from whole_jobs import run
@@ -1194,7 +1357,10 @@ def work(job_dir, fx=None):
             record = run(job)
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
             return done("void", f"whole runner: {exc}")
-        return done(record["state"], record["reason"])
+        if record["state"] != "queued":
+            record.setdefault("result_path", os.path.join(job_dir, "result.json"))
+        return done(record["state"], record["reason"],
+                    **{key: record[key] for key in ("outcome", "result_path", "outside_paths") if key in record})
     if job.get("kind") == "review":
         res["kind"] = "review"
         rels = review_paths(job.get("effect"))
@@ -1395,11 +1561,11 @@ def host_read(attempt):
             receipt = LD._read(os.path.join(job, "receipt.json"), None)
             packet = LD._read(os.path.join(job, "job.json"), {})
     except FileNotFoundError:
-        return {"alive": None, "why": "host has no receipt yet"}
+        return {"alive": None, "missing": True, "why": "host has no receipt yet"}
     except BlockingIOError:
         return {"alive": None, "why": "host is still admitting the attempt"}
     if receipt is None:
-        return {"alive": None, "why": "host has no receipt yet"}
+        return {"alive": None, "missing": True, "why": "host has no receipt yet"}
     unit = receipt.get("unit")
     result = result_of(job)
     if unit and packet.get("direct"):
@@ -1411,6 +1577,12 @@ def host_read(attempt):
     else:
         alive = unit_alive(unit) if unit else False
     reply = dict(receipt, alive=alive, result=result)
+    if packet.get("direct") and unit and alive is False:
+        from whole_jobs import unit_end
+        reply["end"] = unit_end(unit)
+        if reply.get("why") == "prepared" and not result and not reply["end"]:
+            reply["refused"] = True
+            reply["why"] = "the host prepared the attempt but did not create its unit"
     if result:
         reply["finished_at"] = os.path.getmtime(os.path.join(job, "result.json"))
         patch = os.path.join(job, "patch.diff")
@@ -1460,14 +1632,14 @@ def host_start(attempt, packet):
                 why = why or LD._pool()
             unit = "rm-codex-host-" + attempt.rsplit("-", 1)[-1]
         if why:
-            receipt = {"unit": None, "why": why}
+            receipt = {"unit": None, "why": why, "refused": True}
             LD._write(path, receipt)
             return receipt
         # Same key always maps to the same systemd name, even if the sending SSH call loses its reply.
         LD._write(os.path.join(job, "job.json"), packet)
         LD._write(path, {"unit": unit, "why": "prepared"})
         rc, why, ack = launch_work(iid, job, unit)
-        receipt = {"unit": ack, "why": why}
+        receipt = {"unit": ack, "why": why, "refused": ack is None}
         LD._write(path, receipt)
         return receipt
 
@@ -1488,6 +1660,8 @@ def main(argv=None):
     h.add_argument("--model", help="the pinned Gemini model")
     w = sub.add_parser("work")
     w.add_argument("--job", required=True)
+    finish = sub.add_parser("work-end")
+    finish.add_argument("--job", required=True)
     r = sub.add_parser("review")
     r.add_argument("paths", nargs="+")
     r.add_argument("--item", help="the ledger item the judge run works under (default: this lane's item)")
@@ -1531,6 +1705,9 @@ def main(argv=None):
     if a.cmd == "work":
         res = work(a.job)
         print(json.dumps({k: res.get(k) for k in ("item", "state", "why")}))
+        return 0
+    if a.cmd == "work-end":
+        print(json.dumps(work_end(a.job)))
         return 0
     res = review(a.paths, {"item": a.item} if a.item else None)
     print(json.dumps(res))

@@ -34,6 +34,16 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
   measured span once per ticket. A failed host read is visible.
 
 - **owner_hold_requires_mod_home_or_path.** The two December evening tickets that mention FlowWorks in passing clear the FlowWorks hold check. Its mod home or a path in its mod folders still binds, including on a ticket with a pipeline home.
+- **routed_load_wait_survives_until_another_host_has_room.** Send takes a durable claim and says queued while pickup is pending. The applied Workshop tick tries queued tickets again without a second send. It tries any allowed machine with room unless the caller pinned one.
+- **routed_load_rise_at_pickup_stays_queued.** The unit reads the load brake again before starting the provider. A load rise waits without spending a job or requiring a second send.
+- **routed_ends_wake_the_conductor_once.** The coordinator tells the Conductor once per ended attempt, for jobs on either machine. The line carries the item, machine, outcome, result location and unit. An unread unit or unwritten log keeps reconciliation pending.
+- **routed_showings_name_the_source_and_return_home.** Outside paths cited in the result carry their source machine. Existing files under showings are copied back to Archmagi and the receipt records the home copy or the transfer failure.
+- **work_desktop_whole_job_needs_its_own_ready_receipt.** Work Desktop is a Gemini destination. The coordinator publishes a job folder only when the worker advertises fresh load and the ability to recheck admission and report a keyed outcome. A missing worker receipt never frees the claim.
+- **routed_claim_and_owned_files_return_together.** The Workshop routing claim excludes another starter. Put exact repository paths under `## Files owned by this job` in a brief or ticket to publish a hands-off block before pickup. End reconciliation removes only that block and returns the claim.
+- **remote_pickup_rechecks_archmagi_authority.** SteveDesktop asks the coordinator for current ticket and account permission just before starting a provider. An unreadable answer or a newly closed gate keeps the job queued.
+- **unreceived_remote_send_retries_the_same_attempt.** When SteveDesktop answers that it has no receipt, retry the same persisted packet and unit identity on that host. An unreachable host never opens a second attempt.
+- **routed_start_regions_preserve_gates.** A sweep of the real send path crosses ticket gates, provider order, host load and Codex allowance. A refused or queued row starts no provider. Simultaneous sends share one durable claim.
+- **a_satisfied_route_reaches_no_provider.** Before the provider starts, the worker rechecks an existing offline outcome check. A confirmed pass returns the item for ordinary closure without a provider call.
 
 ## LIMITS
 

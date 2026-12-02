@@ -58,7 +58,8 @@ def t_whole_send_uses_measured_room_and_ticket_order():
                 assert reply["decision"] == "refused" and phrase in reply["why"], reply
         assert not calls
         reply = CL.send(ITEM, cfg=cfg, fx=fx, now=NOW, routed=True)
-        assert reply["decision"] == "codex_sent" and reply["host"] == WR.STEVE, reply
+        assert reply["decision"] == "queued" and reply["host"] == WR.STEVE, reply
+        assert "confirms pickup" in reply["why"], reply
         assert "SteveDesktop has room" in reply["why"], reply
         [(host, packet)] = calls
         assert host == WR.STEVE and packet["direct"] and packet["effect"] == item["effect"]
@@ -93,14 +94,19 @@ def t_an_uncertain_send_keeps_one_claim():
     import whole_jobs as WJ
 
     with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
-            patch.object(LD, "switch_refuses", return_value=None):
+            patch.object(LD, "switch_refuses", return_value=None), \
+            patch.dict(os.environ, RM_CONDUCTOR_LOG=str(Path(directory, "conductor.log"))):
         _, fx, calls = send_fixture(directory, iter([(75, "lost SSH reply", None), (75, "no room", None)]))
         cfg = {"machine_load_per_core": 1}
         send = lambda: CL.send(ITEM, cfg=cfg, fx=fx, now=NOW, routed=True)
-        assert send()["decision"] == "codex_live"
+        assert send()["decision"] == "queued"
         assert send()["decision"] == "refused" and len(calls) == 1
         fx["codex_remote_read"] = lambda host, attempt: {"alive": False, "why": "ended",
                                                           "result": {"state": "whole_returned"}}
+        st = LD.saved_status("state.json")
+        CL.step(cfg, st, {"items": {}, "runs": {}}, NOW + 20, dict(
+            fx, codex_notice=lambda: None, gemini_available=lambda: False), True, (True, "open"))
+        LD._write(str(Path(directory, "state.json")), st)
         send()
         assert len(calls) == 2 and calls[0][1]["attempt"] != calls[1][1]["attempt"]
         new = LD.saved_status("state.json")["codex_lane"]["items"][ITEM]
@@ -193,9 +199,267 @@ def t_owner_hold_requires_mod_home_or_path():
         assert "HELD BY OWNER: FlowWorks" in CL.hand_facts(fish, NOW)["items"][fish]["held"]
 
 
+def t_routed_load_wait_survives_until_another_host_has_room():
+    with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
+            patch.object(LD, "switch_refuses", return_value=None):
+        _, fx, calls = send_fixture(directory, iter([(0, "", "rm-codex-job-proof")]))
+        available = set()
+        fx["whole_room"] = lambda host, _: {"load": 13.9 if host in available else 15, "cores": 14}
+        cfg = {"machine_load_per_core": 1}
+        reply = CL.send(ITEM, cfg=cfg, fx=fx, now=NOW, routed=True)
+        assert reply["decision"] == "queued" and "starts when" in reply["why"], reply
+        assert not calls
+        available.add(WR.STEVE)
+        st = LD.saved_status("state.json")
+        _, reads = CL.step(cfg, st, {"items": {}, "runs": {}}, NOW + 20, dict(
+            fx, codex_notice=lambda: None, gemini_available=lambda: False), True, (True, "open"))
+        assert [host for host, _ in calls] == [WR.STEVE], reads
+
+
+def t_routed_load_rise_at_pickup_stays_queued():
+    import whole_jobs as WJ
+
+    item = {"title": "Route proof", "provider": "gemini", "needs": "offline"}
+    facts = {"items": {ITEM: item}, "runs": {}}
+    cfg = {"machine_load_per_core": 1}
+    packet = dict(item=ITEM, title=item["title"], effect=None, provider="gemini",
+                  attempt=ITEM + "-route", brief="", model="gemini-test")
+    with patch.object(CL, "hand_facts", return_value=facts), patch.object(LD, "load_cfg", return_value=cfg), \
+            patch.object(WJ, "local_room", return_value={"load": 15.0, "cores": 14}):
+        reply = WJ.run(packet)
+        assert reply["state"] == "queued" and "load average 15.0" in reply["reason"], reply
+
+
+def t_routed_ends_wake_the_conductor_once():
+    import re
+
+    for host in (WR.ARCH, WR.STEVE):
+        for state in ("done", "error", "void", "stalled", "killed", "hang guard"):
+            with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
+                    patch.dict(os.environ, RM_CONDUCTOR_LOG=str(Path(directory, "conductor.log"))):
+                unit = "rm-gemini-job-123"
+                systemd = {"killed": "signal/killed/15", "hang guard": "timeout/killed/15"}
+                end = {"result": systemd[state], "ended_at": NOW} if state in systemd else {}
+                location = f"journalctl --user -u {unit}" if end else "/jobs/123/done.json"
+                result = None if end else dict(state="whole_returned", why="Gemini finished", outcome=state,
+                                               result_path=location)
+                record = dict(state="sent", direct=True, whole=True, request={"provider": "gemini"},
+                              at=NOW - 29, queued_at=NOW - 30, unit=unit, attempt=ITEM + "-123",
+                              host=host if host == WR.STEVE else None, job=directory)
+                if result:
+                    LD._write(str(Path(directory, "result.json")), result)
+                fx = {"codex_alive": lambda _: False, "gemini_available": lambda: False,
+                      "whole_unit_end": lambda _: end,
+                      "codex_remote_read": lambda h, a: {"alive": False, "result": result, "finished_at": NOW, "end": end},
+                      "codex_notice": lambda: None, "codex_advice": lambda: {"state": "OK"}}
+                for clock in (NOW, NOW + 10):
+                    st = {"codex_lane": {"items": {ITEM: dict(record)}}}
+                    CL.step({}, st, {"items": {}, "runs": {}}, clock, fx, True, (True, "open"))
+                log = Path(directory, "conductor.log")
+                rows = log.read_text().splitlines() if log.exists() else []
+                wake = [row for row in rows if re.match(
+                    r"^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z — NEEDS CONDUCTOR", row)]
+                assert len(wake) == 1, (host, state, wake)
+                assert all(word in wake[0] for word in (ITEM, host, state, location, unit)), wake
+
+
+def t_routed_showings_name_the_source_and_return_home():
+    import run_codex_job
+    import whole_jobs as WJ
+
+    with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ):
+        root = Path(directory)
+        showings = root / "SteveDesktop" / "showings"
+        source = showings / "ember" / "pick.png"
+        source.parent.mkdir(parents=True)
+        source.write_bytes(b"three embers")
+        archive = root / "Archmagi" / "showings"
+        job = root / "jobs"
+        packet = dict(item=ITEM, provider="codex", title="Ember", effect=None, brief="",
+                      attempt=ITEM + "-ember")
+
+        def provider(job_dir):
+            Path(job_dir, "result.json").write_text(f"Pick: `{source}` and data in `/tmp/ember.log`.")
+            Path(job_dir, "done.json").write_text('{"ok": true}')
+            return {"ok": True}
+
+        with patch.object(CL, "hand_facts", return_value={"items": {ITEM: {}}, "runs": {}}), \
+                patch.object(WJ, "refusal", return_value=None), \
+                patch.object(WJ, "local_room", return_value={"load": 1, "cores": 14}), \
+                patch.object(WJ, "local_host", return_value=WR.STEVE), patch.object(WJ, "SHOWINGS", showings), \
+                patch.object(WJ, "job_root", return_value=job), patch.object(run_codex_job, "run", provider):
+            result = WJ.run(packet)
+        artifacts = result.get("outside_paths")
+        assert artifacts and {row["host"] for row in artifacts} == {WR.STEVE}, result
+
+        def transfer(host, path, target):
+            assert host == WR.STEVE and path == str(source), (host, path)
+            target.write_bytes(source.read_bytes())
+
+        WJ.return_showings(artifacts, archive, transfer)
+        home = archive / "ember" / "pick.png"
+        assert home.is_file() and home.read_bytes() == source.read_bytes(), artifacts
+        assert [row.get("home") for row in artifacts if row["path"] == str(source)] == [
+            str(archive / "ember" / "pick.png")]
+
+
+def t_work_desktop_whole_job_needs_its_own_ready_receipt():
+    with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory):
+        desktop = "Work Desktop"
+        item, fx, calls = send_fixture(directory, iter([(0, "", "rm-gemini-job-proof")]))
+        item["provider"] = "gemini"
+        available = False
+        fx["whole_room"] = lambda host, provider: (dict(load=2, cores=12) if available else
+                                                   {"why": "worker has not confirmed whole-job pickup"})
+        cfg = {"machine_load_per_core": 1}
+        reply = CL.send(ITEM, provider="gemini", host=desktop, cfg=cfg, fx=fx, now=NOW, routed=True)
+        assert reply["decision"] == "queued" and "worker has not confirmed" in reply["why"], reply
+        assert not calls
+        available = True
+        st = LD.saved_status("state.json")
+        CL.step(cfg, st, {"items": {}, "runs": {}}, NOW + 20, dict(
+            fx, codex_notice=lambda: None, gemini_available=lambda: False), True, (True, "open"))
+        assert [host for host, _ in calls] == [desktop], calls
+
+
+def t_routed_claim_and_owned_files_return_together():
+    with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
+            patch.object(LD, "switch_refuses", return_value=None), \
+            patch.dict(os.environ, RM_CONDUCTOR_LOG=str(Path(directory, "conductor.log"))):
+        _, fx, calls = send_fixture(directory, iter([(0, "", "rm-codex-job-proof")]))
+        tracked = []
+        fx["routed_files"] = lambda iid, paths, take: tracked.append((iid, paths, take))
+        cfg = {"machine_load_per_core": 1}
+        path = "design/specs/ember/one_page.md"
+        brief = f"## Files owned by this job\n\n- `{path}`\n"
+        reply = CL.send(ITEM, brief=brief, cfg=cfg, fx=fx, now=NOW, routed=True)
+        assert tracked == [(ITEM, [path], True)], (reply, tracked)
+        assert CL.claim_refusal(ITEM)
+        assert len(calls) == 1
+        cfg = {"machine_load_per_core": 1}
+        st = LD.saved_status("state.json")
+        fx["codex_remote_read"] = lambda h, a: {"alive": False,
+                                                "result": {"state": "whole_returned", "why": "finished"}}
+        CL.step(cfg, st, {"items": {}, "runs": {}}, NOW + 30, dict(
+            fx, codex_notice=lambda: None, gemini_available=lambda: False), True, (True, "open"))
+        assert tracked == [(ITEM, [path], True), (ITEM, [path], False)], tracked
+        assert CL.claim_refusal(ITEM, st["codex_lane"]) is None
+
+
+def t_remote_pickup_rechecks_archmagi_authority():
+    import whole_jobs as WJ
+
+    item = {"title": "Waiting to pick up", "provider": "gemini"}
+    packet = dict(item=ITEM, title=item["title"], provider="gemini", attempt=ITEM + "-late",
+                  brief="", effect=None, model="gemini-test", route_protocol=1)
+    with tempfile.TemporaryDirectory() as directory, patch.object(WJ, "job_root", return_value=Path(directory)), \
+            patch.object(CL, "hand_facts", return_value={"items": {ITEM: item}, "runs": {}}), \
+            patch.object(WJ, "local_host", return_value=WR.STEVE), \
+            patch.object(WJ, "local_room", return_value={"load": 2, "cores": 18}), \
+            patch.object(WJ, "request", return_value={"why": "Archmagi says OFF item: routed item"}) as authority:
+        import run_gemini_job
+        with patch.object(run_gemini_job, "run", return_value={"ok": True}):
+            reply = WJ.run(packet)
+        assert reply["state"] == "queued" and "Archmagi says OFF" in reply["reason"], reply
+        assert authority.call_args.args[:2] == (WR.ARCH, "pickup")
+        assert not list(Path(directory).iterdir()), reply
+
+
+def t_unreceived_remote_send_retries_the_same_attempt():
+    with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
+            patch.object(LD, "switch_refuses", return_value=None):
+        _, fx, calls = send_fixture(directory, iter([(75, "transport dropped", None), (0, "", "rm-codex-job-proof")]))
+        cfg = {"machine_load_per_core": 1}
+        first = CL.send(ITEM, cfg=cfg, fx=fx, now=NOW, routed=True)
+        fx["codex_remote_read"] = lambda h, a: {"alive": None, "missing": True}
+        state = LD.saved_status("state.json")
+        CL.step(cfg, state, {"items": {}, "runs": {}}, NOW + 20, dict(
+            fx, codex_notice=lambda: None, gemini_available=lambda: False), True, (True, "open"))
+        assert len(calls) == 2, calls
+        assert calls[0] == calls[1], calls
+        assert calls[1][1]["attempt"] == first["attempt"], (first, calls)
+
+
+def t_routed_start_regions_preserve_gates():
+    from concurrent.futures import ThreadPoolExecutor
+    from itertools import product
+
+    ticket_states = {
+        "open": {}, "held": {"held": "held by owner"}, "off": {"off": "pipe off"},
+        "parked": {"blocked": True}, "claimed": {"claimed": True},
+        "busy": {}, "closed": {},
+    }
+    loads = {"room": 13.9, "line": 14, "over": 15, "unreadable": None, "unreachable": None}
+    cfg = {"machine_load_per_core": 1}
+    covered = set()
+    with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
+            patch.object(LD, "switch_refuses", return_value=None):
+        lane = Path(directory, "state.json")
+        for status, host, provider, meter, load_state, same_order in product(
+            ticket_states, (WR.ARCH, WR.STEVE), ("codex", "gemini"), ("OK", "LINE", "BLIND"), loads, (True, False)
+        ):
+            calls = []
+            LD._write(str(lane), {"codex_lane": {"items": {}}})
+            order = provider if same_order else "claude"
+            items = {} if status == "closed" else {ITEM: dict(ticket_states[status], title="Item", provider=order)}
+            facts = {"items": items, "runs": {ITEM: {"live": True}} if status == "busy" else {}}
+
+            def launch(*args):
+                calls.append(args)
+                return (0, "", "rm-job-test")
+
+            def machine(name, lane_provider):
+                assert (name, lane_provider) == (host, provider)
+                if load_state == "unreachable":
+                    raise OSError("the machine did not answer")
+                return {"load": loads[load_state], "cores": 14}
+
+            options = dict(facts=lambda _: facts, whole_room=machine, whole_records=lambda: ([], {}),
+                           codex_advice=lambda: {"state": meter}, codex_policy=lambda: ({"rev": 1}, None),
+                           codex_remote_launch=launch, codex_launch=launch)
+            reply = CL.send(ITEM, provider=provider, host=host, cfg=cfg, fx=options, now=NOW, routed=True)
+            accepted = status == "open" and same_order
+            starts = accepted and load_state == "room" and (meter == "OK" or provider == "gemini")
+            region = status, host, provider, meter, load_state, same_order
+            assert (reply["decision"], len(calls)) == ("queued" if accepted else "refused", int(starts)), (region, reply)
+            if accepted and load_state == "unreachable" and (provider != "codex" or meter == "OK"):
+                assert "machine did not answer" in reply["why"], reply
+            covered.add(region)
+        assert len(covered) == 7 * 2 * 2 * 3 * 5 * 2
+
+        _, options, calls = send_fixture(directory, iter([(0, "", "rm-job-test")]))
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            replies = list(pool.map(lambda _: CL.send(ITEM, cfg=cfg, fx=options, now=NOW, routed=True), range(2)))
+        assert sorted(r["decision"] for r in replies) == ["queued", "refused"] and len(calls) == 1, replies
+
+
+def t_a_satisfied_route_reaches_no_provider():
+    import run_codex_job
+    import whole_jobs as WJ
+
+    effect = "cmd:confirmed by the acceptance check"
+    item = {"title": "Check already passed", "provider": "codex", "effect": effect}
+    packet = dict(item=ITEM, title=item["title"], provider="codex", attempt=ITEM + "-met",
+                  brief="", effect=effect)
+    with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ), \
+            patch.object(WJ, "job_root", return_value=Path(directory)), \
+            patch.object(CL, "hand_facts", return_value={"items": {ITEM: item}, "runs": {}}), \
+            patch.object(WJ, "local_host", return_value=WR.ARCH), \
+            patch.object(WJ, "local_room", return_value={"load": 2, "cores": 14}), \
+            patch.object(CL, "run_check", return_value=("holds", "confirmed")), \
+            patch.object(run_codex_job, "run", return_value={"ok": True}) as provider:
+        result = WJ.run(packet)
+        assert not provider.called and "outcome check already holds" in result["reason"], result
+
+
 def main():
     for test in (t_whole_send_uses_measured_room_and_ticket_order, t_an_uncertain_send_keeps_one_claim,
-                 t_whole_jobs_appear_in_work_in_hand, t_owner_hold_requires_mod_home_or_path):
+                 t_whole_jobs_appear_in_work_in_hand, t_owner_hold_requires_mod_home_or_path,
+                 t_routed_load_wait_survives_until_another_host_has_room, t_routed_load_rise_at_pickup_stays_queued,
+                 t_routed_ends_wake_the_conductor_once, t_routed_showings_name_the_source_and_return_home,
+                 t_work_desktop_whole_job_needs_its_own_ready_receipt, t_routed_claim_and_owned_files_return_together,
+                 t_remote_pickup_rechecks_archmagi_authority, t_unreceived_remote_send_retries_the_same_attempt,
+                 t_routed_start_regions_preserve_gates, t_a_satisfied_route_reaches_no_provider):
         test()
         print("PASS", test.__name__)
 

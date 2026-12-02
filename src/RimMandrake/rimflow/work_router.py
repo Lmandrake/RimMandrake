@@ -920,6 +920,8 @@ def replay(fixture):
 
 
 def main(argv=None):
+    from gemini_lane import WORK_DESKTOP
+
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="command", required=True)
     for command in ("snapshot", "page", "plan"):
@@ -929,7 +931,7 @@ def main(argv=None):
     send.add_argument("item")
     send.add_argument("--provider", choices=("codex", "gemini"), default="codex")
     send.add_argument("--brief", type=Path)
-    send.add_argument("--host", choices=(ARCH, STEVE))
+    send.add_argument("--host", choices=(ARCH, STEVE, WORK_DESKTOP))
     send.add_argument("--sandbox", choices=CL.SANDBOXES)
     send.add_argument("--model", help="choose a named Gemini model")
     args = parser.parse_args(argv)
@@ -944,7 +946,7 @@ def main(argv=None):
             print(f"COULD NOT LOOK: whole-job send: {exc}", file=sys.stderr)
             return 2
         print(json.dumps(receipt))
-        return 0 if receipt["decision"] in ("codex_sent", "gemini_sent") else 4
+        return 0 if receipt["decision"] in ("queued", "codex_sent", "gemini_sent") else 4
     if args.command == "replay":
         print(json.dumps(replay(object_file(args.fixture or REPLAY_FIXTURE)), indent=2, allow_nan=False))
         return 0

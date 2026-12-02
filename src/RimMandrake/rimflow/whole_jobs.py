@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
 """Whole-item job admission, runner packets and measured runs on the two WSL hosts."""
 import argparse
+import fcntl
+import filecmp
 import json
 import math
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shlex
 import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 
 import codex_lane as CL
+from gemini_lane import WORK_DESKTOP
 import list_dispatch as LD
 import probe_result as PR
 import run_host
@@ -22,6 +26,7 @@ ARCH, STEVE = "Archmagi", "SteveDesktop"
 ROOTS = {ARCH: "~/rm/dispatch", STEVE: run_host.BENCH}
 TOOL = "src/RimMandrake/rimflow/whole_jobs.py"
 LEGACY = Path("/mnt/d/ClaudeWork/rimmandrake/scratch/codex_jobs")
+SHOWINGS = Path("/mnt/d/ClaudeWork/rimmandrake/showings")
 UNIT = re.compile(r"rm-(codex|gemini)-job-([A-Za-z0-9_.-]+)")
 
 
@@ -84,6 +89,9 @@ def local_room(provider):
 
 
 def read_room(host, provider):
+    if host == WORK_DESKTOP:
+        from gemini_lane import desktop_room
+        return desktop_room(LD.REPO)
     if host == local_host():
         return local_room(provider)
     return request(host, "room", {"provider": provider})
@@ -95,15 +103,24 @@ def room_refusal(cfg, reading):
     load, cores = reading.get("load"), reading.get("cores")
     if type(load) not in (int, float) or not math.isfinite(load) or load < 0 or type(cores) is not int or cores <= 0:
         return "COULD NOT LOOK: load or core count is unreadable"
-    _, why, unread = LD.machine_load(cfg, load, cores)
-    return why or unread
+    import machine_line
+
+    _, _, unread = machine_line.line_of(cores, cfg)
+    if unread:
+        return f"COULD NOT LOOK: {unread}"
+    _, why, _ = LD.machine_load(cfg, load, cores)
+    return why
 
 
 def place(cfg, item, provider, preferred=None, room=read_room):
     candidates, reasons = [], []
-    for host in (preferred,) if preferred else (ARCH, STEVE):
-        why = ("the ticket's home needs Archmagi" if host == STEVE and
+    hosts = (ARCH, STEVE, WORK_DESKTOP) if provider == "gemini" else (ARCH, STEVE)
+    for host in (preferred,) if preferred else hosts:
+        why = ("the ticket's home needs Archmagi" if host != ARCH and
                item.get("home") in (cfg.get("archmagi_only_homes") or {}) else None)
+        if host == WORK_DESKTOP and ((item.get("mod_work") or {}).get("mod") or
+                                     (item.get("mod_work") or {}).get("names")):
+            why = "the Work Desktop worker takes offline pipeline work"
         if host == STEVE:
             why = why or LD.switch_refuses(host, item)
         if not why:
@@ -143,6 +160,211 @@ def unit_of(packet):
     return f"rm-{packet['provider']}-job-{packet['attempt'].rsplit('-', 1)[-1]}"
 
 
+def pickup(packet):
+    """Read the authoritative claim and gates without modifying the queue."""
+    if local_host() != ARCH:
+        raise ValueError("Archmagi owns pickup authority")
+    iid, provider = packet["item"], packet["provider"]
+    state = CL.saved_status().get("items") or {}
+    rec = state.get(iid) or {}
+    if (rec.get("state") != "sent" or rec.get("attempt") != packet["attempt"] or
+            (rec.get("host") or ARCH) != packet["host"] or (rec.get("request") or {}).get("provider") != provider):
+        return {"why": "the coordinator did not confirm this claim"}
+    now = time.time()
+    why = refusal(CL.hand_facts(iid, now), iid, provider, now)
+    if not why and provider == "codex":
+        allowed, reason = CL.share(CL.read_advice())
+        why = None if allowed else reason
+    return {"why": why}
+
+
+def owned_paths(iid, brief):
+    import mod_work
+
+    prose, why = mod_work.prose_of(iid)
+    if why:
+        raise OSError(why)
+    paths = []
+    for text in (prose, brief):
+        section = re.search(r"^(#{2,6}) Files owned by this job\s*$\n(.*?)(?=^#{1,6} |\Z)", text or "", re.M | re.S)
+        if not section:
+            continue
+        for line in section[2].splitlines():
+            if not line.strip():
+                continue
+            match = re.fullmatch(r"\s*[-*]\s+`([^`]+)`\s*", line)
+            if not match:
+                raise ValueError("list each owned repository file as a backticked bullet")
+            value = match[1]
+            path = PurePosixPath(value)
+            if (path.is_absolute() or ".." in path.parts or not path.parts or path.parts[0] == ".git"
+                    or any(char in value for char in "*?[]\\") or value != str(path)):
+                raise ValueError(f"give an exact repository file path: {value}")
+            paths.append(value)
+    return list(dict.fromkeys(paths))
+
+
+def file_block_text(text, iid, paths, take):
+    start, end = f"# Work Router job {iid}\n", f"# End Work Router job {iid}\n"
+    block = start + "".join(path + "\n" for path in paths) + end
+    if start in text:
+        if block not in text:
+            raise ValueError(f"the hands_off block for {iid} changed")
+        return text if take else text.replace(block, "", 1)
+    return text + ("" if text.endswith("\n") else "\n") + block if take else text
+
+
+def change_file_block(iid, paths, take):
+    from gemini_worker import HANDS_OFF_REL, _parse_hands_off_lines, matching_hands_off
+
+    if not paths:
+        return
+    repo = Path(LD.REPO)
+    path = repo / HANDS_OFF_REL
+
+    def checked(*argv):
+        reply = subprocess.run(argv, cwd=repo, capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                               timeout=LD.LAUNCH_TIMEOUT_S)
+        if reply.returncode:
+            raise OSError((reply.stderr or reply.stdout).strip() or f"{argv[0]} returned {reply.returncode}")
+        return reply.stdout
+
+    checked("./sync")
+    before = checked("git", "show", f"HEAD:{HANDS_OFF_REL}")
+    after = file_block_text(before, iid, paths, take)
+    current = path.read_text(encoding="utf-8")
+    if current not in (before, after):
+        raise OSError(f"{HANDS_OFF_REL} has another unpublished edit")
+    if take:
+        others = file_block_text(before, iid, paths, False)
+        conflicts = matching_hands_off(paths, _parse_hands_off_lines(others.splitlines(), ticket_id=iid))
+        if conflicts:
+            raise OSError("another job holds " + ", ".join(conflicts))
+    if before == after:
+        return
+    if current != after:
+        with tempfile.TemporaryDirectory(dir=path.parent) as temp:
+            pending = Path(temp) / path.name
+            pending.write_text(after, encoding="utf-8")
+            os.replace(pending, path)
+    verb = "take" if take else "return"
+    checked("./publish", "-m", f"Work Router: {verb} files for {iid}", HANDS_OFF_REL)
+
+
+def unit_end(unit):
+    import control
+
+    try:
+        row = control.run_state(unit) if unit else None
+    except control.Unreadable as exc:
+        raise ValueError(f"the end of {unit}: {exc}") from exc
+    if not row:
+        return {}
+    return {key: row[key] for key in ("state", "why", "result", "ended_at")}
+
+
+def outside_paths(job, host):
+    """Read the runner's final answer, where it cites paths in backticks or links."""
+    clone_file = job / "clone.txt"
+    clone = Path(clone_file.read_text().strip()) if clone_file.is_file() else None
+    paths = {}
+    for name in ("result.json", "DONE.md"):
+        answer = job / name
+        if not answer.is_file():
+            continue
+        for match in re.finditer(r"`([^`\r\n]+)`|\]\(([^)\r\n]+)\)", answer.read_text(errors="replace")):
+            spelling = match[1] or match[2]
+            win = re.fullmatch(r"([A-Za-z]):[/\\](.+)", spelling)
+            path = Path(f"/mnt/{win[1].lower()}/{win[2].replace(chr(92), '/')}") if win else Path(spelling)
+            if not path.is_absolute() or (clone is not None and path.is_relative_to(clone)):
+                continue
+            row = dict(path=spelling, host=host)
+            canonical = path.resolve()
+            if canonical.is_relative_to(SHOWINGS.resolve()) and canonical.is_file():
+                row.update(showing=str(canonical.relative_to(SHOWINGS.resolve())), source=str(canonical))
+            paths[spelling] = row
+    return list(paths.values())
+
+
+def fetch_showing(host, source, target):
+    from codex_host import SSH_READ_S
+
+    door = run_host.door(host)
+    if not door or not Path(source).is_relative_to(SHOWINGS):
+        raise ValueError("the result does not name a remote file under showings")
+    quoted = shlex.quote(source)
+    cmd = 'test "$(realpath -- ' + quoted + ')" = ' + quoted + ' && cat -- ' + quoted
+    with target.open("wb") as out:
+        reply = subprocess.run(run_host._ssh(door, cmd), stdin=subprocess.DEVNULL, stdout=out,
+                               stderr=subprocess.PIPE, timeout=SSH_READ_S)
+    if reply.returncode:
+        raise OSError(reply.stderr.decode(errors="replace").strip() or f"could not copy {host}: {source}")
+
+
+def return_showings(artifacts, root=None, transfer=fetch_showing):
+    root = (root or SHOWINGS).resolve()
+    for row in artifacts:
+        if not row.get("showing") or row.get("home"):
+            continue
+        try:
+            target = (root / row["showing"]).resolve()
+            if not target.is_relative_to(root):
+                raise ValueError("the destination leaves the Archmagi showings folder")
+            if row["host"] != ARCH:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with tempfile.TemporaryDirectory(dir=target.parent) as directory:
+                    temp = Path(directory) / target.name
+                    transfer(row["host"], row["source"], temp)
+                    if target.exists():
+                        if not filecmp.cmp(temp, target, shallow=False):
+                            raise FileExistsError(f"Archmagi already has a different file at {target}")
+                    else:
+                        os.link(temp, target)
+            row["home"] = str(target)
+            row.pop("copy_error", None)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            row["copy_error"] = str(exc)
+
+
+def record_end(iid, rec, result, end, now, path=None):
+    import conductor_log_guard
+    from detached_helper import conductor_log_path
+    from model import stamp
+
+    unit = rec.get("unit") or unit_of(dict(rec, provider=rec["request"]["provider"]))
+    host = rec.get("host") or ARCH
+    status = result.get("outcome") if result else None
+    raw = end.get("result") or ""
+    if not status:
+        if raw.startswith("timeout/"):
+            status = "hang guard"
+        elif end.get("state") == "killed" or raw.startswith("signal/") or "/killed/" in raw:
+            status = "killed"
+        elif raw.startswith("exit-code/"):
+            status = "error"
+        else:
+            status = "done" if (result or {}).get("state") == "whole_returned" else "void"
+    location = (result or {}).get("result_path") or f"journalctl --user -u {unit}"
+    why = (result or {}).get("why") or end.get("why") or raw or "the unit ended without a result"
+    artifacts = (result or {}).get("outside_paths") or []
+    return_showings(artifacts)
+    if any(row.get("copy_error") for row in artifacts):
+        why += ". An outside file could not be copied. See the route receipt."
+    when = rec.get("remote_finished_at") or end.get("ended_at") or now
+    path = path or conductor_log_path()
+    conductor_log_guard.refuse_if_test(path)
+    tag = f"(slender job ended) [{unit}]"
+    with open(path, "a+", encoding="utf-8") as log:
+        fcntl.flock(log, fcntl.LOCK_EX)
+        log.seek(0)
+        if not any(f" — NEEDS CONDUCTOR {tag} " in line for line in log):
+            log.write(f"\n{stamp(when)} — NEEDS CONDUCTOR {tag} {iid} on {host}: {status}. "
+                      f"Result on {host}: {LD._one(location, 300)}. {LD._one(why, 200)}\n")
+            log.flush()
+            os.fsync(log.fileno())
+    return dict(outcome=status, why=why, ended=when, result_path=location, outside_paths=artifacts)
+
+
 def admitted_alive(unit):
     """Keep an ambiguous admission until control reconciles or records the end."""
     import control
@@ -152,13 +374,34 @@ def admitted_alive(unit):
     except (OSError, control.Unreadable) as exc:
         return PR.could_not_look(f"{unit} admission: {exc}")
     alive = CL.unit_alive(unit)
-    if row and row["state"] in control.LIVE_STATES:
-        if alive is not True:
-            return PR.could_not_look(f"{unit} is {row['state']} and has no confirmed live unit or end")
+    if alive is True:
         return PR.value(True)
+    if row and row["state"] in control.LIVE_STATES:
+        return PR.could_not_look(f"{unit} is {row['state']} and has no confirmed live unit or end")
     if row is None and alive is None:
         return PR.could_not_look(f"systemd could not confirm {unit}")
     return PR.value(alive if row is None else False)
+
+
+def job_prompt(packet, desktop=False):
+    prompt = (f"Own the whole RimMandrake ticket {packet['item']} in {{clone}}.\n{packet['title']}\n"
+              f"Outcome check: {packet['effect'] or 'use the evidence the item asks for'}.\n\n"
+              f"{packet['brief']}\n\n"
+              "Cite every outside output file by absolute path in backticks in your final result. "
+              "For Gemini put those paths in DONE.md as well.\n\n"
+              "Before starting another unit of work or publishing, read any stop order with "
+              "`python3 src/RimMandrake/rimflow/control.py hook` and follow the order it prints.\n")
+    if desktop:
+        prompt += ("\nFollow the Work Desktop worker's rules. The worker writes the job's progress and DONE.md "
+                   "into its inbox folder. Leave ledger writes and closure to Archmagi.\n")
+    elif packet["provider"] == "gemini":
+        prompt += ("\nRead CLAUDE.md and `rimflow show` for this ticket. Read any state.md and progress.md "
+                   "in {job} to pick up where the previous round left off. Test first, publish finished units with "
+                   "./publish and explicit paths, and close the item with its published SHA when it passes. "
+                   "Keep the owner's holds, five acts and pipe stops. Start no Claude run. "
+                   "Append the local time, landed work and SHA to {job}/progress.md after each publish. "
+                   "Leave the outcome and evidence in {job}/DONE.md when done, or the next step in {job}/state.md.\n")
+    return prompt
 
 
 def run(packet):
@@ -168,40 +411,65 @@ def run(packet):
     import run_gemini_job
 
     iid, provider = packet["item"], packet["provider"]
+    host = local_host()
     now = time.time()
-    why = refusal(CL.hand_facts(iid, now), iid, provider, now)
-    why = why or room_refusal(LD.load_cfg(), local_room(provider))
+    facts = CL.hand_facts(iid, now)
+    why = refusal(facts, iid, provider, now)
+    if not why and host == STEVE:
+        why = LD.switch_refuses(host, facts["items"][iid])
+    if not why and packet.get("route_protocol") == 1:
+        claim = dict(item=iid, provider=provider, attempt=packet["attempt"], host=host)
+        try:
+            receipt = pickup(claim) if host == ARCH else request(ARCH, "pickup", claim)
+            why = receipt["why"]
+        except (OSError, KeyError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+            why = f"COULD NOT LOOK: Archmagi pickup authority: {exc}"
     if why:
-        return dict(state="void", reason=why)
+        return dict(state="void" if why == "no open ledger item" else "queued", reason=why)
+    try:
+        cfg = LD.load_cfg()
+        why = room_refusal(cfg, local_room(provider))
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        why = f"COULD NOT LOOK: local room at pickup: {exc}"
+    if why:
+        return dict(state="queued", reason=why)
+    if effect := facts["items"][iid].get("effect"):
+        verdict, _ = CL.run_check(effect, LD.REPO)
+        if verdict == "holds":
+            return dict(state="whole_returned", outcome="done", reason="the outcome check already holds")
+        why = room_refusal(cfg, local_room(provider))
+        if why:
+            return dict(state="queued", reason=why)
     unit = unit_of(packet)
     job = job_root() / packet["attempt"].rsplit("-", 1)[-1]
     job.mkdir(parents=True, exist_ok=False)
     (job / "item.txt").write_text(iid + "\n", encoding="utf-8")
-    prompt = (f"Own the whole RimMandrake ticket {iid} in {{clone}}.\n{packet['title']}\n"
-              f"Outcome check: {packet['effect'] or 'use the evidence the item asks for'}.\n\n"
-              f"{packet['brief']}\n\n"
-              "Before starting another unit of work or publishing, read any stop order with "
-              "`python3 src/RimMandrake/rimflow/control.py hook` and follow the order it prints.\n")
     if provider == "gemini":
-        prompt += ("\nRead CLAUDE.md and `rimflow show` for this ticket. Read any state.md and progress.md "
-                   "in {job} to pick up where the previous round left off. Test first, publish finished units with "
-                   "./publish and explicit paths, and close the item with its published SHA when it passes. "
-                   "Keep the owner's holds, five acts and pipe stops. Start no Claude run. "
-                   "Append the local time, landed work and SHA to {job}/progress.md after each publish. "
-                   "Leave the outcome and evidence in {job}/DONE.md when done, or the next step in {job}/state.md.\n")
         (job / "model.txt").write_text(packet["model"] + "\n", encoding="utf-8")
     else:
         (job / "whole.txt").touch()
         (job / "sandbox.txt").write_text((packet.get("sandbox") or "danger-full-access") + "\n", encoding="utf-8")
-    (job / "prompt.md").write_text(prompt, encoding="utf-8")
+    (job / "prompt.md").write_text(job_prompt(packet), encoding="utf-8")
     LD._write(str(job / "run.json"), dict(item=iid, provider=provider.capitalize(), unit=unit, at=now))
     os.environ[ROUTE_ENV] = f"{iid}: {provider}"
     os.environ["RIMFLOW_SEAT"] = "BENCH"
     os.environ["RM_ROLE_UNIT"] = unit
     runner = run_codex_job if provider == "codex" else run_gemini_job
-    result = runner.run(str(job))
-    return dict(state="whole_returned" if result["ok"] else "void",
-                reason=f"{provider.capitalize()} returned in {job}")
+    try:
+        result = runner.run(str(job))
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        result = dict(ok=False, state=str(exc), outcome="hang guard" if isinstance(exc, subprocess.TimeoutExpired) else "error")
+    detail = result.get("state") or str(result.get("run", ""))
+    outcome = result.get("outcome") or (
+        "done" if result["ok"] else "stalled" if detail.startswith("stalled:") else
+        "hang guard" if "hang guard" in detail else "error")
+    done = job / "done.json"
+    paths = outside_paths(job, host)
+    if done.is_file():
+        LD._write(str(done), dict(json.loads(done.read_text()), outside_paths=paths))
+    return dict(state="whole_returned" if result["ok"] else "void", outside_paths=paths,
+                outcome=outcome, result_path=str(done) if done.is_file() else str(job),
+                reason=f"{provider.capitalize()} {outcome} in {job}: {LD._one(detail, 200)}")
 
 
 def unit_reading():
@@ -321,13 +589,17 @@ def fleet_runs(since=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("room", "send", "runs"))
+    parser.add_argument("command", choices=("room", "send", "runs", "end", "pickup"))
     command = parser.parse_args().command
     packet = json.load(sys.stdin)
     if command == "room":
         result = local_room(packet["provider"])
     elif command == "runs":
         result = local_runs(local_host(), since=packet["since"])
+    elif command == "end":
+        result = CL.receive_routed_end(packet)
+    elif command == "pickup":
+        result = pickup(packet)
     else:
         if local_host() != ARCH:
             parser.error("Archmagi owns the Workshop send lock")
