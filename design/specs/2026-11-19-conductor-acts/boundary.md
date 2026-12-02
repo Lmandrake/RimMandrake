@@ -42,6 +42,9 @@ write this page (the helper that wrote it could start none).
   ruling-only OWNER take or release only when it is the Conductor window's act under this ruling with `lost:` and
   `undo:`, and never for a flyer's flight; any other `--per-ruling` refuses (before 2026-11-19 any ruling cut it). The
   cut take is marked, so it does not restart his 45 minutes.
+- **helper-ruling-take-holds-as-its-seat.** A launched helper (`RM_ROLE_UNIT` set) whose one owner flag is
+  `--per-ruling` takes the bridge as its own seat, never as his OWNER hold, with a note, and releases that take at
+  once. Found 2026-12-02: a detached BENCH run's ruling-cited take became his 45-minute hold on ArchSmall.
 - **repin-takes-conductor-act.** `designer_stage.repin` (the hand re-pin of a LOCKED concept) takes as a source
   `OWNER:<tsn>@<commit>` whose event is the Conductor's act of loosening a bar (`is_conductor_event(ev, act="loosen a
   bar")`: this ruling, a tagged why with `lost:` and `undo:`, hands BENCH or CONDUCTOR, no `role_unit`), tied to its

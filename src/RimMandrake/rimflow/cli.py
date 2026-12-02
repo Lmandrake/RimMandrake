@@ -4882,9 +4882,27 @@ def _refuse_pipe_hold(hk, despite=None):
             "  (--force does not cut his switch)" % (nm, hold, nm), code=game_lock.EX_HIS)
 
 
+def _helper_ruling_take_seat(args, seat):
+    """-> the seat a bridge take holds as. A launched helper (RM_ROLE_UNIT) whose one owner flag is --per-ruling holds
+    as its own seat: a ruling that a helper cites never makes his OWNER hold, which no seat, the helper included, may
+    release for 45 minutes (found 2026-12-02: a detached BENCH run's ruling-cited take locked ArchSmall). A fault of
+    form: the take goes on as the helper's seat, and a note says so."""
+    if (seat != "OWNER" or args.action not in ("take", "idle") or not os.environ.get("RM_ROLE_UNIT")
+            or model.OWNER_SAID or model.BY_CARD or not model.PER_RULING):
+        return seat
+    own = resolve_seat(getattr(args, "seat", None), required=False)
+    if not own or own == "OWNER":
+        return seat
+    print("note: a launched run's --per-ruling %s does not make his OWNER hold; the bridge is taken as %s"
+          % (model.PER_RULING, own), file=sys.stderr)
+    model.PER_RULING = ""
+    return own
+
+
 def cmd_bridge(args, seat):
     """Dispatch only. Each action is its own function so the take rule — the one piece
     with a real race in it — can be read and tested without the other three."""
+    seat = _helper_ruling_take_seat(args, seat)
     seat = model.bridge_identity(seat)      # a worker holds as itself, so every holder-vs-seat check below can tell
     evs, w = load()
     holder, since, purpose = w.bridge_holder, w.bridge_since, w.bridge_purpose

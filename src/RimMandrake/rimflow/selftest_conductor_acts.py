@@ -169,6 +169,36 @@ def t_bridge_cut_only_mindful():
     check(rc != 0, "his own take still counts: a plain release inside his 45 min is refused again")
 
 
+def t_helper_ruling_take_holds_as_its_seat():
+    """A launched helper's `bridge take --per-ruling <ruling>` on a free bridge holds as the helper's own seat, never as
+    his OWNER hold (found 2026-12-02: a detached BENCH run's take became his 45-minute hold and locked every seat out,
+    itself included)."""
+    import subprocess
+    import tempfile
+    T = tempfile.mkdtemp(prefix="conductor_acts_helper_take_")
+    base = {k: v for k, v in os.environ.items() if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "RM_ROLE_UNIT",
+                                                             "RM_DETACHED_UNIT", "RIMFLOW_RAN_BY")}
+    base.update(RIMFLOW_LEDGER=os.path.join(T, "events.jsonl"), RIMFLOW_ITEMS=os.path.join(T, "items"),
+                RIMFLOW_PROBE="no-reading", RIMFLOW_DRIVER_LOCK="", RM_HOST="archmagi",
+                RIMFLOW_BRIDGE_LOCK=os.path.join(T, "b.lock"), RIMFLOW_SCHEDULE=os.path.join(T, "none.json"),
+                RM_WRAPUP_DIR=os.path.join(T, "wrapup"), RM_UNDER_SELFTEST="1")
+    cli = os.path.join(HERE, "cli.py")
+
+    def run(env, *a):
+        r = subprocess.run([sys.executable, cli] + list(a), env=dict(base, **env), capture_output=True, text=True,
+                           timeout=120)
+        return r.returncode, r.stdout + r.stderr
+    run(WINDOW, "file", "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM", "--title", "fixture", "--for", "BENCH", "--why",
+        "fixture ruling item")
+    rc, out = run(HELPER, "bridge", "take", "--per-ruling", "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM", "--why",
+                  "the Conductor's brief: run the live checks", "--for", "live checks")
+    check(rc == 0, "a helper's ruling-cited take of a free bridge succeeds (%s)" % out.strip()[-160:])
+    check("taken by BENCH" in out and "taken by OWNER" not in out,
+          "the helper's take holds as BENCH, not as his OWNER hold (%s)" % out.strip()[-160:])
+    rc, out = run(HELPER, "bridge", "release", "--why", "done with the live checks")
+    check(rc == 0 and "released" in out, "the helper releases its own take at once (%s)" % out.strip()[-160:])
+
+
 LOOSER_WHY = ("cut the long-play words of a locked bar, by his rule that season play is play testing; lost: a week of "
               "play as the proof; undo: git revert of the apply commit")
 
@@ -226,7 +256,7 @@ def t_repin_takes_conductor_act():
 
 def main():
     for t in (t_five_acts_refused, t_only_the_window, t_why_states_act_and_reason, t_mindful_names_loss_and_undo,
-              t_recorded_as_conductor_not_his_words, t_event_check, t_bridge_cut_only_mindful,
+              t_recorded_as_conductor_not_his_words, t_event_check, t_bridge_cut_only_mindful, t_helper_ruling_take_holds_as_its_seat,
               t_digest_note_written_first, t_repin_takes_conductor_act):
         try:
             t()
