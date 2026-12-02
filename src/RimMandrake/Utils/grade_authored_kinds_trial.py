@@ -11,9 +11,14 @@ import xml.etree.ElementTree as ET
 
 P = "src/RimUtinni/UtinniPatches/Patches/{}.xml"
 FILES = ["DeepDesertTribes", "BlackstarCompany", "GalacticEmpire"]
+# 2026-11-07 split (f826b4ee10): UtinniPatches renamed GalacticEmpire.xml to
+# GalacticEmpire_Campaign.xml (StarWarsPatches took the reskin half). Accept
+# either name so pre-split trial worktrees and HEAD both grade cleanly.
+ALIASES = {"GalacticEmpire": ("GalacticEmpire", "GalacticEmpire_Campaign")}
 # vanilla kinds that must never appear in one of OUR combat groups
 VANILLA_TRIBAL = re.compile(r"<Tribal_\w+>")
 VANILLA_PIRATE = re.compile(r"<(Pirate|Grenadier|Mercenary|Scavenger|Drifter|Thrasher)\w*>")
+XML_COMMENT = re.compile(r"<!--.*?-->", re.S)
 
 
 def combat_blocks(text):
@@ -38,11 +43,17 @@ def main():
 
     texts = {}
     for f in FILES:
-        p = os.path.join(root, P.format(f))
-        if not os.path.isfile(p):
+        p = None
+        for cand in ALIASES.get(f, (f,)):
+            cand_p = os.path.join(root, P.format(cand))
+            if os.path.isfile(cand_p):
+                p = cand_p
+                break
+        if p is None:
             check(f"{f} exists", False, "missing")
             continue
-        texts[f] = open(p, encoding="utf-8").read()
+        with open(p, encoding="utf-8") as fh:
+            texts[f] = fh.read()
         try:
             ET.parse(p)
             check(f"{f} parses as XML", True)
@@ -68,14 +79,20 @@ def main():
               f"{len(kinds)} group kinds declared")
 
     # STOP SIGN 2 - no vanilla kinds inside a combat group we rewrote
+    # Inspect BOTH Replace-on-Combat blocks AND inline <kindDef>Combat</kindDef>
+    # declarations inside a wholesale <pawnGroupMakers Inherit="False"> block
+    # (matching CRITERION below; DeepDesertTribes on HEAD uses the inline form).
     for f, pat in (("DeepDesertTribes", VANILLA_TRIBAL),
                    ("BlackstarCompany", VANILLA_PIRATE)):
         if f not in texts:
             continue
+        body = XML_COMMENT.sub("", texts[f])
         hits = []
-        for xp, val in combat_blocks(texts[f]):
+        for xp, val in combat_blocks(body):
             if "Combat" in xp:
                 hits += pat.findall(val)
+        for block in re.findall(r"<kindDef>Combat</kindDef>.*?</options>", body, re.S):
+            hits += pat.findall(block)
         check(f"{f}: no vanilla kinds in a Combat group", not hits,
               ", ".join(sorted(set(hits))[:6]))
 
