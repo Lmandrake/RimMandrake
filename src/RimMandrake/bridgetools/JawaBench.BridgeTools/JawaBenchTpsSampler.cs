@@ -84,7 +84,7 @@ namespace JawaBench.BridgeTools
 
         // ---- main-thread state ------------------------------------------------------------------
         private static readonly M.FrameAccumulator Acc = new M.FrameAccumulator();
-        private static Game _game;
+        private static bool _gameEntered;
         internal static readonly JawaBenchTpsLifecycle Life = new JawaBenchTpsLifecycle(JawaBenchTpsProfiler.Stages);
         internal static readonly JawaBenchTpsExplained Explained = new JawaBenchTpsExplained();
         private static double _lastSim, _lastContext = -1, _lastMarker;
@@ -459,10 +459,16 @@ namespace JawaBench.BridgeTools
                             programState == ProgramState.Entry ? "menu" :
                             playing ? (game.CurrentMap == null ? "no_map" : "map") : "");
                 var ev = Life.OnFrame(game, playing, now);
-                if (ev != JawaBenchTpsLifecycle.Event.None) WD.LastSave = "";     // game-scoped (MUST 6)
+                if (ev != JawaBenchTpsLifecycle.Event.None)
+                {
+                    WD.LastSave = "";     // game-scoped (MUST 6)
+                    JawaBenchCompanionSafety.PolicyNow();
+                }
+                if (!playing || ev == JawaBenchTpsLifecycle.Event.Game) JawaBenchCalmProfile.Frame();
+                if (programState == ProgramState.Entry) JawaBenchCalm.OnMenuFrame();
                 if (ev == JawaBenchTpsLifecycle.Event.Menu)
                 {
-                    _game = null;
+                    _gameEntered = false;
                     Acc.Reset();
                     Explained.Reset();
                     BreakStreak();
@@ -475,7 +481,7 @@ namespace JawaBench.BridgeTools
                 }
                 if (ev == JawaBenchTpsLifecycle.Event.Game)
                 {
-                    _game = game;
+                    _gameEntered = true;
                     Acc.Reset();
                     Explained.Reset();
                     BreakStreak();
@@ -628,7 +634,7 @@ namespace JawaBench.BridgeTools
             __state = default(JawaBenchHookGuard.Scope);
             try
             {
-                if (RuntimeError != null || __instance == null || _game == null) { __state.Rejected = true; return; }
+                if (RuntimeError != null || __instance == null || !_gameEntered) { __state.Rejected = true; return; }
                 if (!GTmu.TryEnter(OnMain(), out __state)) return;
                 double now = WD.Now;
                 bool paused = __instance.Paused;
@@ -797,7 +803,8 @@ namespace JawaBench.BridgeTools
         {
             List<string> lines;
             List<M.StreakWindow> streak;
-            lock (Gate) { lines = Ring.Lines(); streak = Streak.ToList(); }
+            double streakMono;
+            lock (Gate) { lines = Ring.Lines(); streak = Streak.ToList(); streakMono = _streakMono; }
             if (last <= 0) last = 60;
             var tail = lines.Skip(Math.Max(0, lines.Count - last)).ToList();
             var rat = new List<double>();
@@ -848,7 +855,7 @@ namespace JawaBench.BridgeTools
                 ratioMin = rat.Count > 0 ? (double?)rat.Min() : null,
                 ratioMedian = rat.Count > 0 ? (double?)M.Median(rat) : null,
                 ratioMax = rat.Count > 0 ? (double?)rat.Max() : null,
-                sustained = M.SustainedFresh(streak, _streakMono < 0 ? double.MaxValue : WD.Now - _streakMono),
+                sustained = M.SustainedFresh(streak, streakMono < 0 ? double.MaxValue : WD.Now - streakMono),
                 tier = JawaBenchTpsTier.Status(true),
                 samplesJsonl = tail,
             };

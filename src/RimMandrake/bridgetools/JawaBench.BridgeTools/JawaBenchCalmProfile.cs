@@ -38,7 +38,6 @@ namespace JawaBench.BridgeTools
         private static readonly Dictionary<string, long> _gateSeen = new Dictionary<string, long>();
         private static readonly List<KeyValuePair<Need, float>> _needs = new List<KeyValuePair<Need, float>>();
         private static string _weatherWant;
-        private static double _saveKnownAt = -1;
         internal static string RearmPolicy;
         private static bool _weatherOff;
 
@@ -58,8 +57,9 @@ namespace JawaBench.BridgeTools
             var hook = JawaBenchCalm.EnsurePatched();
             if (hook != null) return "REFUSED: the frame hook that ends the lease is not on (" + hook + "): nothing was armed";
             double minutes = p.Minutes;
+            PrepareKeeps(p);
             var why = S.Arm(p, Current.Game, Campaign(), Now, (c, r) => Apply(c, r, map, p, minutes));
-            if (why == null) Watch(map, p);
+            if (why == null) Watch(map);
             return why;
         }
 
@@ -67,36 +67,37 @@ namespace JawaBench.BridgeTools
         /// certified lines and its deadline. Under CAMPAIGN every control is refused and nothing is applied.</summary>
         private static void Rearm()
         {
+            S.SuspendForLoad();
+            MapId = -1;
+            if (Current.Game == null || Current.ProgramState != ProgramState.Playing) return;
+            if (JawaBenchCompanionSafety.LoadedSave(out _) == null) return;
             var map = Find.CurrentMap;
-            if (map == null || Current.ProgramState != ProgramState.Playing) return;      // still loading: the next frame
-            // Right after a load the companion does not know the loaded save yet, and its policy reads CAMPAIGN until it does (and
-            // keeps a reading for 2 s): measured on ArchBig 2026-11-25, a re-arm on the first frame read every control REFUSED.
-            // So the re-arm waits until the save is known and the policy has been read again after that.
-            string unknownWhy;
-            if (JawaBenchCompanionSafety.LoadedSave(out unknownWhy) == null) { _saveKnownAt = -1; return; }
-            if (_saveKnownAt < 0) { _saveKnownAt = Now; return; }
-            if (Now - _saveKnownAt < 2.5) return;
-            _saveKnownAt = -1;
+            if (map == null) return;
             string pw, pd;
             RearmPolicy = JawaBenchCompanionSafety.Effective(out pw, out pd) + ": " + pw;
             var p = S.P;
             double minutes = S.L.SecondsLeft(Now) / 60.0;
             var lines = new List<string>();
+            PrepareKeeps(p);
             var why = S.Rearm(Current.Game, Campaign(), Now, (c, r) => Apply(c, r, map, p, minutes), lines);
             S.LastLeave = lines;
-            if (why == null) Watch(map, p);
+            if (why == null) Watch(map);
             else LastFault = "re-arm after a load refused: " + why;
         }
 
-        private static void Watch(Map map, P.Profile p)
+        private static void PrepareKeeps(P.Profile p)
+        {
+            _weatherWant = null;
+            _keepDefs = JawaBenchCalmCore.ParseNames(p.KeepDefs, null, out _);
+            _keepIds = JawaBenchCalmCore.ParseNames(p.KeepIds, null, out _);
+        }
+
+        private static void Watch(Map map)
         {
             MapId = map.uniqueID;
             _known = new HashSet<int>(map.mapPawns.AllPawnsSpawned.Select(x => x.thingIDNumber));
             Placed = 0;
             _weatherOff = false;
-            string unknown;
-            _keepDefs = JawaBenchCalmCore.ParseNames(p.KeepDefs, null, out unknown);
-            _keepIds = JawaBenchCalmCore.ParseNames(p.KeepIds, null, out unknown);
             _gateSeen.Clear();
             foreach (var g in JawaBenchGates.G.All) _gateSeen[g.Kind] = g.Rows().Select(a => a.Seq).DefaultIfEmpty(0).Max();
         }
@@ -235,25 +236,26 @@ namespace JawaBench.BridgeTools
             return P.Applied.Ok(_needs.Count + " needs of " + found.Count + " pawns held at their levels");
         }
 
-        private static bool Kept(Pawn x) => _keepIds.Contains(x.ThingID) || _keepIds.Contains(x.thingIDNumber.ToString(CultureInfo.InvariantCulture)) ||
-                                            _keepDefs.Contains(x.def?.defName ?? "") || _keepDefs.Contains(x.kindDef?.defName ?? "");
+        private static bool Kept(Thing x) => _keepIds.Contains(x.ThingID) || _keepIds.Contains(x.thingIDNumber.ToString(CultureInfo.InvariantCulture)) ||
+                                             _keepDefs.Contains(x.def?.defName ?? "") || (x is Pawn pawn && _keepDefs.Contains(pawn.kindDef?.defName ?? ""));
 
         private static P.Applied ClearSite(P.Record r, Map map)
         {
             var player = Faction.OfPlayer;
             var hostiles = map.mapPawns.AllPawnsSpawned.Where(x => !x.Dead && player != null && x.HostileTo(player) && !x.IsPrisonerOfColony && !Kept(x)).ToList();
             var predators = map.mapPawns.AllPawnsSpawned.Where(x => !x.Dead && x.Faction == null && x.RaceProps != null && x.RaceProps.Animal && x.RaceProps.predator && !Kept(x)).ToList();
-            var fires = map.listerThings.ThingsOfDef(ThingDefOf.Fire).ToList();
+            var fires = map.listerThings.ThingsOfDef(ThingDefOf.Fire).Where(f => !Kept(f)).ToList();
             var threats = new List<Building>();
             foreach (var b in map.listerBuildings.allBuildingsNonColonist)
             {
                 bool a1, a2, a3, a4;
-                if (VT.IsThreatStructure(b, player, out a1, out a2, out a3, out a4) && !_keepDefs.Contains(b.def?.defName ?? "")) threats.Add(b);
+                if (VT.IsThreatStructure(b, player, out a1, out a2, out a3, out a4) && !Kept(b)) threats.Add(b);
             }
             var all = new List<GameCondition>();
             map.gameConditionManager.GetAllGameConditionsAffectingMap(map, all);
-            var conds = all.Where(x => !(x is GameCondition_ForceWeather && x.ForcedWeather()?.defName == _weatherWant) && !_keepDefs.Contains(x.def?.defName ?? "")).ToList();
-            foreach (var x in hostiles.Concat(predators)) x.Destroy(DestroyMode.Vanish);
+            var conds = all.Where(x => !(_weatherWant != null && x is GameCondition_ForceWeather && x.ForcedWeather()?.defName == _weatherWant)
+                && !_keepDefs.Contains(x.def?.defName ?? "") && !_keepIds.Contains(x.GetUniqueLoadID())).ToList();
+            foreach (var x in hostiles.Union(predators)) x.Destroy(DestroyMode.Vanish);
             foreach (var f in fires) f.Destroy(DestroyMode.Vanish);
             foreach (var b in threats) { if (b.def != null && b.def.destroyable) b.Destroy(DestroyMode.Vanish); else if (b.Spawned) b.DeSpawn(DestroyMode.Vanish); }
             foreach (var x in conds) { x.suppressEndMessage = true; x.End(); }
@@ -267,7 +269,7 @@ namespace JawaBench.BridgeTools
         // ------------------------------------------------------------------ each frame (JawaBenchCalm.FramePre, main thread)
         internal static void Frame()
         {
-            if (!S.Armed) return;
+            if (!S.Armed && !S.AwaitingGame) return;
             try
             {
                 bool rearm;
@@ -316,7 +318,7 @@ namespace JawaBench.BridgeTools
         {
             try
             {
-                if (!S.Armed || !runOriginal || respawningAfterLoad || pawn == null || map == null || map.uniqueID != MapId) return;
+                if (!S.Armed || !ReferenceEquals(S.Game, Current.Game) || !runOriginal || respawningAfterLoad || pawn == null || map == null || map.uniqueID != MapId) return;
                 if (!_known.Add(pawn.thingIDNumber) || Kept(pawn)) return;
                 if (new StackTrace(2, false).ToString().IndexOf("DoSingleTick", StringComparison.Ordinal) >= 0)
                     S.B.Add(P.Environment, "arrival", Tick(), pawn.ThingID + " " + (pawn.kindDef?.defName ?? pawn.def?.defName) + " (" + (pawn.Faction?.def?.defName ?? "no faction") + ") at " + pawn.Position.x + "," + pawn.Position.z);
@@ -330,7 +332,8 @@ namespace JawaBench.BridgeTools
         {
             var d = new Dictionary<string, object>
             {
-                ["action"] = action, ["armed"] = S.Armed, ["profile"] = S.P?.Id, ["driver"] = S.P?.Driver, ["mapId"] = MapId,
+                ["action"] = action, ["armed"] = S.Armed, ["awaitingGame"] = S.AwaitingGame,
+                ["profile"] = S.P?.Id, ["driver"] = S.P?.Driver, ["mapId"] = MapId,
                 ["controls"] = S.P == null ? new List<object>() : S.P.Controls.Select(c =>
                 {
                     P.ControlState st;
@@ -440,9 +443,10 @@ namespace JawaBench.BridgeTools
                     if (map == null) return Done("REFUSED: " + err);
                     return Done(JawaBenchCalmProfile.Arm(p, map));
                 }
-                if (!S.Armed) return Done("REFUSED: no calm profile is armed");
+                if (!S.Armed && !(S.AwaitingGame && a == "leave")) return Done("REFUSED: no calm profile is armed");
                 if (a == "renew")
                 {
+                    if (minutes < 0 || double.IsNaN(minutes) || double.IsInfinity(minutes)) return Done("REFUSED: minutes must be finite and >= 0");
                     double m = minutes > 0 ? minutes : S.P.Minutes;
                     S.L.Arm(JawaBenchTpsWatchdog.Now, m);
                     if (AW.Wild.By == "jawa/calm_profile" && AW.Wild.Active(Current.Game, JawaBenchTpsWatchdog.Now)) AW.Wild.Block(Current.Game, JawaBenchTpsWatchdog.Now, m, "jawa/calm_profile");

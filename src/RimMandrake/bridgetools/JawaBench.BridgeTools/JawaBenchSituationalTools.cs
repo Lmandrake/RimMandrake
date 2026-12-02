@@ -139,8 +139,21 @@ namespace JawaBench.BridgeTools
     {
         internal const int DamageCapacity = 4096;
         internal const int LineageCapacity = 4096;
-        internal static readonly JawaEventRing<JawaDamageEvent> Damage = new JawaEventRing<JawaDamageEvent>(DamageCapacity);
-        internal static readonly JawaEventRing<JawaLineageEvent> Lineage = new JawaEventRing<JawaLineageEvent>(LineageCapacity);
+        private static readonly JawaEventRing<JawaDamageEvent> _damage = new JawaEventRing<JawaDamageEvent>(DamageCapacity);
+        private static readonly JawaEventRing<JawaLineageEvent> _lineage = new JawaEventRing<JawaLineageEvent>(LineageCapacity);
+        internal static int GameEpoch { get; private set; }
+        internal static JawaEventRing<JawaDamageEvent> Damage { get { ScopeToGame(); return _damage; } }
+        internal static JawaEventRing<JawaLineageEvent> Lineage { get { ScopeToGame(); return _lineage; } }
+
+        // All readers and writers are on the game thread. Reads must notice a reload even before its first recorded event.
+        private static void ScopeToGame()
+        {
+            int epoch = JawaBenchCompanionSafety.Epochs.For(Current.Game);
+            if (epoch == GameEpoch) return;
+            _damage.Clear();
+            _lineage.Clear();
+            GameEpoch = epoch;
+        }
 
         internal static bool DamageInstalled, KillInstalled, LineageInstalled;
         internal static readonly List<string> InstallErrors = new List<string>();
@@ -1086,7 +1099,7 @@ namespace JawaBench.BridgeTools
                 "clear. Refuses if the patches did not install.",
             ResultDescription =
                 "success, action, installed{damage, kill}, installErrors[], recorderInstalledUtc, capacity, " +
-                "totalRecorded, overwritten, oldestRetainedSeq, oldestRetainedTick, completeSinceSeq, " +
+                "gameEpoch (sequence numbers belong to this game), totalRecorded, overwritten, oldestRetainedSeq, oldestRetainedTick, completeSinceSeq, " +
                 "recordErrors, lastRecordError, coverage (ok|degraded|disabled: worst recorder hook), hookCoverage[] (hook, " +
                 "coverage, entered, foreignRejected, orphanExits, originalSkipped, originalThrew, faults, lastFault), matchedCount, returned, truncated, nextSeq, events[] (seq, " +
                 "tick, kind, victimId, victimDef, victimIsPawn, victimFaction, victimColonist, " +
@@ -1128,7 +1141,8 @@ namespace JawaBench.BridgeTools
                 {
                     long dropped = ring.Total;
                     ring.Clear();
-                    return new { success = true, action = act, clearedTotal = dropped, totalAfter = ring.Total, ticksGame = TicksGameSafe() };
+                    return new { success = true, action = act, gameEpoch = JawaBenchEventRecorder.GameEpoch, clearedTotal = dropped,
+                                 totalAfter = ring.Total, ticksGame = TicksGameSafe() };
                 }
 
                 var all = ring.Snapshot();
@@ -1149,6 +1163,7 @@ namespace JawaBench.BridgeTools
                 {
                     success = true,
                     action = act,
+                    gameEpoch = JawaBenchEventRecorder.GameEpoch,
                     installed = new { damage = JawaBenchEventRecorder.DamageInstalled, kill = JawaBenchEventRecorder.KillInstalled },
                     installErrors = JawaBenchEventRecorder.InstallErrors.ToList(),
                     recorderInstalledUtc = JawaBenchEventRecorder.InstalledUtc.ToString("o"),
@@ -1212,7 +1227,7 @@ namespace JawaBench.BridgeTools
                 "concluding anything. An item id vanishing is not quantity vanishing - follow absorb " +
                 "and split to the surviving stack.",
             ResultDescription =
-                "success, lineageInstalled, installErrors[], recorderInstalledUtc, journalTotal, journalOverwritten, recordErrors, lastRecordError, coverage, hookCoverage[], " +
+                "success, gameEpoch, lineageInstalled, installErrors[], recorderInstalledUtc, journalTotal, journalOverwritten, recordErrors, lastRecordError, coverage, hookCoverage[], " +
                 "results[] (id, found, def, label, stackCount, spawned, destroyed, mapUniqueId, x, z, holderChain[], " +
                 "carriedBy, forbidden, rotStage, rotProgress, fate, events[] (seq, tick, kind, thingId, def, otherId, " +
                 "otherDef, count, stackAfter, holder, destroyMode, mapUniqueId, x, z)), ticksGame.")]
@@ -1235,7 +1250,8 @@ namespace JawaBench.BridgeTools
                 if (list.Count == 0) return Fail("ids held no usable id.");
                 if (list.Count > 200) return Fail("At most 200 ids per call, got " + list.Count + ".");
 
-                var journal = JawaBenchEventRecorder.Lineage.Snapshot();
+                var ring = JawaBenchEventRecorder.Lineage;
+                var journal = ring.Snapshot();
                 var results = new List<object>();
                 foreach (var id in list)
                 {
@@ -1300,11 +1316,12 @@ namespace JawaBench.BridgeTools
                 return new
                 {
                     success = true,
+                    gameEpoch = JawaBenchEventRecorder.GameEpoch,
                     lineageInstalled = JawaBenchEventRecorder.LineageInstalled,
                     installErrors = JawaBenchEventRecorder.InstallErrors.ToList(),
                     recorderInstalledUtc = JawaBenchEventRecorder.InstalledUtc.ToString("o"),
-                    journalTotal = JawaBenchEventRecorder.Lineage.Total,
-                    journalOverwritten = JawaBenchEventRecorder.Lineage.Overwritten,
+                    journalTotal = ring.Total,
+                    journalOverwritten = ring.Overwritten,
                     recordErrors = JawaBenchEventRecorder.RecordErrors,
                     lastRecordError = JawaBenchEventRecorder.LastRecordError,
                     coverage = JawaBenchEventRecorder.Coverage(),

@@ -1065,8 +1065,9 @@ namespace JawaBench.BridgeTools
                         ? $"Destroyed {destroyed} thing(s) across {seen.Count} cell(s)" +
                           (skippedPawns > 0 ? $"; {skippedPawns} pawn(s) left alone" : "") +
                           (skippedUndestroyable > 0 ? $"; {skippedUndestroyable} non-destroyable thing(s) left alone" : "") + "."
-                        : $"{outOfBounds} cell(s) were off-map" +
-                          (seen.Count > 0 ? $"; destroyed {destroyed} thing(s) across the remaining {seen.Count} cell(s)" : "; nothing examined") + ".",
+                        : (outOfBounds > 0 ? $"{outOfBounds} cell(s) were off-map; " : "") +
+                          (seen.Count > 0 ? $"destroyed {destroyed} thing(s) across {seen.Count} cell(s)" : "nothing examined") +
+                          ((bool)readBack["ok"] ? "." : "; read-back found things left behind."),
                     cellsExamined = seen.Count,
                     outOfBounds,
                     destroyed,
@@ -2009,23 +2010,31 @@ namespace JawaBench.BridgeTools
         {
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
-                var msgs = Log.Messages.ToList();
+                object gate = JawaBenchSessionHealth.LogGate;
+                if (gate == null) return Fail("The game log's writer lock could not be read.");
+                int total = 0;
                 var rows = new List<object>();
-                foreach (var m in msgs)
+                if (!Monitor.TryEnter(gate, JawaBenchSessionHealth.LogGateWaitMs)) return Fail("The game log is busy. Read it again.");
+                try
                 {
-                    var kind = m.type.ToString();
-                    if (errorsOnly && kind != "Error" && kind != "Warning") continue;
-                    if (!string.IsNullOrWhiteSpace(contains) &&
-                        (m.text == null || m.text.IndexOf(contains, StringComparison.OrdinalIgnoreCase) < 0))
-                        continue;
-                    rows.Add(new { type = kind, text = m.text, repeats = m.repeats });
+                    foreach (var m in Log.Messages)
+                    {
+                        total++;
+                        var kind = m.type.ToString();
+                        if (errorsOnly && kind != "Error" && kind != "Warning") continue;
+                        if (!string.IsNullOrWhiteSpace(contains) &&
+                            (m.text == null || m.text.IndexOf(contains, StringComparison.OrdinalIgnoreCase) < 0))
+                            continue;
+                        rows.Add(new { type = kind, text = m.text, repeats = m.repeats });
+                    }
                 }
+                finally { Monitor.Exit(gate); }
                 if (rows.Count > limit) rows = rows.Skip(rows.Count - limit).ToList();
                 return new
                 {
                     success = true,
-                    message = $"{rows.Count} message(s) of {msgs.Count} in the buffer.",
-                    totalInBuffer = msgs.Count,
+                    message = $"{rows.Count} message(s) of {total} in the buffer.",
+                    totalInBuffer = total,
                     messages = rows,
                     ticksGame = TicksGameSafe()
                 };
@@ -2234,7 +2243,7 @@ namespace JawaBench.BridgeTools
                             "defName, or faction='none'.",
                             new { resolvedFaction = fac.def?.defName, factionName = fac.Name });
 
-                    Pawn pawn;
+                    Pawn pawn = null;
                     try
                     {
                         // The request must come from the real constructor:
@@ -2266,13 +2275,18 @@ namespace JawaBench.BridgeTools
                             req.ForceBaselinerChance = 0f;
                         }
                         pawn = PawnGenerator.GeneratePawn(req);
+                        GenSpawn.Spawn(pawn, cell, map);
                     }
                     catch (Exception ex)
                     {
-                        rb.Made("pawn", null, cell.x, cell.z).Want("spawned", "True").Got("spawned", "False").Got("threw", ex.GetType().Name);
+                        bool spawned = pawn?.Spawned == true;
+                        rb.Made("pawn", pawn?.ThingID, cell.x, cell.z).Want("spawned", "True")
+                            .Got("spawned", spawned ? "True" : "False").Got("threw", ex.GetType().Name);
                         rows.Add(new
                         {
                             ok = false,
+                            id = pawn?.ThingID,
+                            spawned,
                             kindDef = kind.defName,
                             factionResolved = fac?.def?.defName ?? "none",
                             factionName = fac?.Name,
@@ -2283,8 +2297,6 @@ namespace JawaBench.BridgeTools
                         });
                         continue;
                     }
-                    GenSpawn.Spawn(pawn, cell, map);
-
                     // Read the xenotype back off the pawn. Asking for one and not
                     // getting it is a FAILED row, not a footnote -- a forced xenotype
                     // that quietly fell back to Baseliner is the exact silent success
@@ -4596,18 +4608,20 @@ namespace JawaBench.BridgeTools
 
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
+                var stack = Current.Game == null ? null : Find.LetterStack;
+                if (stack == null) return Fail("No letter stack. This needs a game loaded.");
                 var map = Find.CurrentMap;
-                var ldef = DefDatabase<LetterDef>.GetNamedSilentFail(letterDef)
-                           ?? LetterDefOf.NeutralEvent;
+                var ldef = DefDatabase<LetterDef>.GetNamedSilentFail(letterDef ?? "NeutralEvent");
+                if (ldef == null) return Fail("No LetterDef named '" + letterDef + "'.");
 
                 if (map != null && x >= 0 && z >= 0)
                 {
                     var cell = new IntVec3(x, 0, z);
-                    Find.LetterStack.ReceiveLetter(label, text, ldef, new LookTargets(cell, map));
+                    stack.ReceiveLetter(label, text, ldef, new LookTargets(cell, map));
                 }
                 else
                 {
-                    Find.LetterStack.ReceiveLetter(label, text, ldef);
+                    stack.ReceiveLetter(label, text, ldef);
                 }
 
                 return new
@@ -5721,7 +5735,7 @@ namespace JawaBench.BridgeTools
             ThingRequestGroup grp = ThingRequestGroup.Undefined;
             if (!string.IsNullOrWhiteSpace(group))
             {
-                if (!Enum.TryParse(group.Trim(), true, out grp))
+                if (!Enum.TryParse(group.Trim(), true, out grp) || !Enum.IsDefined(typeof(ThingRequestGroup), grp))
                     return Fail(
                         $"No ThingRequestGroup named '{group}'.",
                         new { valid = Enum.GetNames(typeof(ThingRequestGroup)) });
@@ -6593,53 +6607,29 @@ namespace JawaBench.BridgeTools
 
                 if (!dryRun)
                 {
-                    // Goodwill first, then kind. Order matters: SetRelationDirect
-                    // is the authority on kind, and doing it last means a
-                    // goodwill write cannot drag the kind somewhere unasked.
+                    const string reason = "Set by jawa/set_faction_relation for testing.";
+                    var rel = target.RelationWith(player, false);
+                    var mirror = player.RelationWith(target, false);
+                    if (rel == null || mirror == null)
+                        return Fail("One side has no relation record. Nothing was changed.");
                     if (wantGoodwill)
                     {
-                        var rel = target.RelationWith(player, false);
-                        if (rel == null)
-                            return Fail("Faction has no relation record with the player.");
-                        // 🔴 A BARE `rel.baseGoodwill = n` IS HALF A WRITE, and the
-                        // half it skips is the half this tool exists for.
-                        // Faction relations are stored on BOTH factions and both
-                        // records are Scribed, so writing one side persists an
-                        // ASYMMETRIC relation into the savegame. And `kind` is not
-                        // derived from goodwill on read -- it is a stored field the
-                        // engine recomputes at every write via
-                        // CheckKindThresholds (goodwill <= -75 => Hostile). Without
-                        // that, goodwill=-100 left kind=Neutral, hostileToPlayer
-                        // false, and the aimed raid still unaimable -- while the
-                        // read-back below said success, because it re-read the one
-                        // field it had just written.
-                        // Mirrors Faction::TryAffectGoodwillWith (RimWorld/Faction.cs
-                        // 601-613): write both baseGoodwill fields, then let the
-                        // engine reconcile kind on both sides and notify.
                         rel.baseGoodwill = goodwill;
-                        var mirror = player.RelationWith(target, true);
-                        if (mirror != null) mirror.baseGoodwill = goodwill;
-                        target.Notify_GoodwillSituationsChanged(
-                            player, sendLetter,
-                            "Set by jawa/set_faction_relation for testing.", null);
+                        mirror.baseGoodwill = goodwill;
+                        if (!wantKind) target.Notify_GoodwillSituationsChanged(player, sendLetter, reason, null);
                     }
-
                     if (wantKind)
-                        target.SetRelationDirect(player, parsed, sendLetter,
-                            "Set by jawa/set_faction_relation for testing.", null);
+                        SetFactionKind(target, player, rel, mirror, parsed, sendLetter, reason);
                 }
 
-                // 🔴 Read back. SetRelationDirect returns void and the goodwill
-                // write is a bare field assignment, so neither can tell us it
-                // worked. Everything below is measured off the faction after the
-                // fact, and `success` compares the read-back to the request.
                 var nowKind = target.RelationKindWith(player).ToString();
                 var nowGoodwill = target.GoodwillWith(player);
+                var mirrorKind = player.RelationKindWith(target);
+                var mirrorGoodwill = player.GoodwillWith(target);
 
                 var kindOk = !wantKind || dryRun
-                             || string.Equals(nowKind, parsed.ToString(),
-                                              StringComparison.OrdinalIgnoreCase);
-                var goodwillOk = !wantGoodwill || dryRun || nowGoodwill == goodwill;
+                             || (nowKind == parsed.ToString() && mirrorKind == parsed);
+                var goodwillOk = !wantGoodwill || dryRun || (nowGoodwill == goodwill && mirrorGoodwill == goodwill);
 
                 return new
                 {

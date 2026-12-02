@@ -257,9 +257,10 @@ namespace JawaBench.BridgeTools
         [Tool(
             "jawa/rand_trace",
             Description =
-                "READ ONLY for the game (its postfix draws nothing): count every Verse.Rand draw by tick, phase and caller for the " +
+                "Count Verse.Rand draws by tick, phase and caller for the " +
                 "first ticks of the next scene run that writes back a random state. action=arm window=<ticks> depth=<frames>: install " +
-                "the postfix on Rand.Value and Rand.Int (once) and wait for the write-back. action=read: the counts so far. " +
+                "the postfix on Rand.Value and Rand.Int (once) and wait for the write-back. Arm is refused in CAMPAIGN and during active runs. " +
+                "action=read: the counts so far. " +
                 "isolate=<Namespace.Type:Method,...> (arm): wrap each in Rand.PushState/PopState while armed, so its draws leave the global stream still. " +
                 "action=off: stop counting and isolating. Phases: pre (after the write-back, before the first tick), tick (inside DoSingleTick), " +
                 "frame (between ticks); +pushed = a draw at a pushed state that leaves the global stream still. Each traced tick reads " +

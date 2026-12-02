@@ -60,7 +60,7 @@ namespace JawaBench.BridgeTools
                 "queuedEventCount (-1 if the field is gone), executingToExecuteWhenFinished, " +
                 "toExecuteWhenFinished[] of {declaringType, method, assembly}, eventThread" +
                 "{alive, state, managedId, stackTrace|stackTraceError}, topThreads[] of " +
-                "{id, cpuSeconds, state, waitReason}, fieldErrors[].")]
+                "{id, cpuSeconds, state: null, waitReason: null} from Windows native CPU counters, fieldErrors[].")]
         public static async Task<object> LoadStallProbe(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
@@ -181,25 +181,12 @@ namespace JawaBench.BridgeTools
             // --- native thread CPU: diff two probes to find the spinner ---
             object topThreads = Grab("topThreads", () =>
             {
-                var rows = new List<object>();
-                foreach (System.Diagnostics.ProcessThread pt in System.Diagnostics.Process.GetCurrentProcess().Threads)
-                {
-                    try
-                    {
-                        rows.Add(new
-                        {
-                            id = pt.Id,
-                            cpuSeconds = Math.Round(pt.TotalProcessorTime.TotalSeconds, 1),
-                            state = pt.ThreadState.ToString(),
-                            waitReason = pt.ThreadState == System.Diagnostics.ThreadState.Wait
-                                ? pt.WaitReason.ToString() : null
-                        });
-                    }
-                    catch { /* threads die between enumeration and read; skip silently is fine here */ }
-                }
-                return (object)rows
-                    .OrderByDescending(r => (double)r.GetType().GetProperty("cpuSeconds").GetValue(r))
-                    .Take(8).ToList();
+                var rows = JawaBenchStallDump.NativeThreads().Where(t => !double.IsNaN(t.Value))
+                    .OrderByDescending(t => t.Value).Take(8)
+                    .Select(t => new { id = t.Key, cpuSeconds = Math.Round(t.Value, 2), state = (string)null, waitReason = (string)null })
+                    .ToList();
+                if (rows.Count == 0) throw new InvalidOperationException("No native CPU counter could be read.");
+                return rows;
             });
 
             return await Task.FromResult<object>(new

@@ -137,7 +137,7 @@ namespace JawaBench.BridgeTools
             if (fieldType == typeof(float)) return float.Parse(raw, CultureInfo.InvariantCulture);
             if (fieldType == typeof(double)) return double.Parse(raw, CultureInfo.InvariantCulture);
             if (fieldType == typeof(string)) return raw;
-            if (fieldType.IsEnum) return Enum.Parse(fieldType, raw, ignoreCase: true);
+            if (fieldType.IsEnum) return JawaBenchStaticCallArgsCore.Coerce(fieldType, raw);
             throw new NotSupportedException("field type " + fieldType.FullName + " not supported (bool/int/float/double/string/enum only)");
         }
 
@@ -149,11 +149,22 @@ namespace JawaBench.BridgeTools
             string immutable = key == null ? JawaBenchDeviationCore.FieldRefusal(fi) : null;
             if (immutable != null) return immutable;
             Assembly asm = settingsType.Assembly;
-            bool modAsm = LoadedModManager.RunningMods.Any(m => m.assemblies?.loadedAssemblies?.Contains(asm) == true)
-                && asm.GetTypes().Any(t => typeof(ModSettings).IsAssignableFrom(t));
-            if (!JawaBenchSafetyCore.SettingsTypeWritable(typeof(ModSettings).IsAssignableFrom(settingsType),
+            bool derivesSettings = typeof(ModSettings).IsAssignableFrom(settingsType);
+            bool modAsm = !derivesSettings &&
+                IsLoadedModAssembly(asm) &&
+                JawaBenchSafetyCore.HasSettingsType(asm, typeof(ModSettings));
+            if (!JawaBenchSafetyCore.SettingsTypeWritable(derivesSettings,
                     settingsType.IsAbstract && settingsType.IsSealed, modAsm, settingsType.FullName))
                 return "REFUSED: '" + typeName + "' is neither a Verse.ModSettings class nor a static *Settings class of a running mod's assembly; set writes only a mod's settings (list and get still read any type).";
+            return TestSettingsWriteRefusal(out details);
+        }
+
+        private static bool IsLoadedModAssembly(Assembly asm) =>
+            LoadedModManager.RunningMods.Any(m => m.assemblies?.loadedAssemblies?.Contains(asm) == true);
+
+        private static string TestSettingsWriteRefusal(out object details)
+        {
+            details = null;
             string why, declared;
             if (JawaBenchCompanionSafety.Effective(out why, out declared) == JawaBenchSafetyCore.Test)
             {

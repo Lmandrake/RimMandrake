@@ -39,9 +39,11 @@ namespace JawaBench.BridgeTools
             if (pt == typeof(bool)) return bool.Parse(a);
             if (pt.IsEnum)
             {
-                // a name (any case) or a number, refused unless it names a defined member
+                // Enum.Format uses the number when a flags value cannot be expressed by declared members.
                 object e = Enum.Parse(pt, a, true);
-                if (!Enum.IsDefined(pt, e)) throw new ArgumentException("'" + a + "' is not a defined " + pt.Name);
+                bool namedFlags = pt.IsDefined(typeof(FlagsAttribute), inherit: false) &&
+                    Enum.Format(pt, e, "F") != Enum.Format(pt, e, "D");
+                if (!Enum.IsDefined(pt, e) && !namedFlags) throw new ArgumentException("'" + a + "' is not a defined " + pt.Name);
                 return e;
             }
             if (Integral(pt))

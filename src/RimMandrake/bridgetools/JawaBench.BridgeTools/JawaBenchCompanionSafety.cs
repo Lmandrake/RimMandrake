@@ -67,9 +67,35 @@ namespace JawaBench.BridgeTools
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
         private static double _readAt = -10;
         private static string _effective = S.Campaign, _why = "not resolved yet: campaign", _declared = "none";
-        /// <summary>The policy of the last resolved profile: a volatile read for hot hooks (GeneratePawn, the wild
-        /// spawner). Refreshed by Effective(), i.e. by every jawa tool call and at install.</summary>
-        internal static volatile S.Policy CurrentPolicy = S.CampaignPolicy;
+
+        private sealed class PolicySnapshot
+        {
+            private readonly System.WeakReference<Game> _game;
+            internal readonly string Save;
+            internal readonly S.Policy Policy;
+
+            internal PolicySnapshot(Game game, string save, S.Policy policy)
+            {
+                _game = game == null ? null : new System.WeakReference<Game>(game);
+                Save = save;
+                Policy = policy;
+            }
+
+            internal bool Matches(Game game) =>
+                _game == null ? game == null : _game.TryGetTarget(out var previous) && ReferenceEquals(previous, game);
+        }
+
+        private static volatile PolicySnapshot _profile = new PolicySnapshot(null, null, S.CampaignPolicy);
+
+        /// <summary>Hot hooks fail closed as soon as the game changes, even before its first Playing frame.</summary>
+        internal static S.Policy CurrentPolicy
+        {
+            get
+            {
+                var snapshot = _profile;
+                return snapshot.Matches(Current.Game) ? snapshot.Policy : S.CampaignPolicy;
+            }
+        }
 
         internal static string ProfilePath
         {
@@ -87,7 +113,10 @@ namespace JawaBench.BridgeTools
             lock (Gate)
             {
                 double now = Clock.Elapsed.TotalSeconds;
-                if (now - _readAt >= 2.0)
+                var game = Current.Game;
+                string save = LoadedSave(game, out string unknownWhy);
+                var snapshot = _profile;
+                if (!snapshot.Matches(game) || snapshot.Save != save || now - _readAt >= 2.0)
                 {
                     _readAt = now;
                     try
@@ -95,14 +124,12 @@ namespace JawaBench.BridgeTools
                         string text = null, path = ProfilePath;
                         if (path != null && File.Exists(path)) text = File.ReadAllText(path);
                         var f = S.ProfileFile.Parse(text, DateTime.UtcNow);
-                        string unknownWhy;
-                        string save = LoadedSave(out unknownWhy);
                         _effective = S.Effective(f, DateTime.UtcNow, save, out _why, unknownWhy);
                         _declared = !f.Present ? "none" : f.Error != null ? "invalid" : (f.Profile ?? "none");
                         if (path == null) _why += " (profile directory not resolved yet)";
                     }
                     catch (Exception e) { _effective = S.Campaign; _why = "profile unreadable (" + e.GetType().Name + "): campaign"; _declared = "unreadable"; }
-                    CurrentPolicy = S.PolicyFor(_effective);
+                    _profile = new PolicySnapshot(game, save, S.PolicyFor(_effective));
                 }
                 why = _why; declared = _declared;
                 return _effective;
@@ -112,14 +139,16 @@ namespace JawaBench.BridgeTools
         /// <summary>The loaded save for the campaign gate: "" = no game or a new game, a name, or null = UNKNOWN with the
         /// reason (RIMMANDRAKE_CLOSE_CAMPAIGN_GATE_BYPASSES, GPT c01.F3: an unreadable name used to read as a new game,
         /// i.e. TEST). Only the TPS lifecycle sees loads, so a game it is not tracking has an unknown save.</summary>
-        internal static string LoadedSave(out string unknownWhy)
+        internal static string LoadedSave(out string unknownWhy) => LoadedSave(Current.Game, out unknownWhy);
+
+        private static string LoadedSave(Game game, out string unknownWhy)
         {
             unknownWhy = null;
             try
             {
-                var game = Current.Game;
                 var life = JawaBenchTpsSampler.Life;
-                return S.LoadedSave(game != null, JawaBenchTpsSampler.Installed, JawaBenchTpsSampler.LoadHooked, life.Tracks(game), life.SaveUnknown, life.SaveName, out unknownWhy);
+                bool tracked = life.ReadSave(game, out var saveName, out var saveUnknown);
+                return S.LoadedSave(game != null, JawaBenchTpsSampler.Installed, JawaBenchTpsSampler.LoadHooked, tracked, saveUnknown, saveName, out unknownWhy);
             }
             catch (Exception e) { unknownWhy = "save name unreadable (" + e.GetType().Name + ")"; return null; }
         }
@@ -161,10 +190,13 @@ namespace JawaBench.BridgeTools
                         lock (Gate)
                         {
                             ToolOf[m] = attr.Name;
+                            string selector = attr.Name == "jawa/mod_settings_fields" ? "setField" :
+                                attr.Name == "jawa/drawn_positions" ? "autoSettle" :
+                                attr.Name == "jawa/telemetry_mark" ? "dump" : "action";
                             var ps = m.GetParameters();
                             for (int i = 0; i < ps.Length; i++)
                             {
-                                if (ps[i].Name == "action" && ps[i].ParameterType == typeof(string)) ActionArg[m] = i;
+                                if (ps[i].Name == selector) ActionArg[m] = i;
                                 if (attr.Name == JawaBenchRunLockCore.NeverARead && ps[i].Name == "type") ActionArg[m] = i;
                                 if (attr.Name == JawaBenchRunLockCore.NeverARead && ps[i].Name == "method") MethodArg[m] = i;
                             }
@@ -207,13 +239,17 @@ namespace JawaBench.BridgeTools
                 if (tool == null) tool = "(unmapped " + m?.Name + ")";
                 string why, declared;
                 string eff = Effective(out why, out declared);
-                if (S.Allowed(tool, eff))
+                object argument = args != null && at >= 0 && at < args.Length ? args[at] : null;
+                string act = argument as string;
+                if (at >= 0 && tool == "jawa/mod_settings_fields") act = string.IsNullOrWhiteSpace(act) ? "read" : "set";
+                if (at >= 0 && tool == "jawa/drawn_positions") act = act ?? "keep";
+                if (at >= 0 && tool == "jawa/telemetry_mark" && argument is bool dump) act = dump ? "dump" : "mark";
+                if (act != null && at2 >= 0 && at2 < args.Length) act = act.Trim() + "." + (args[at2] as string ?? "").Trim();
+                if (S.Allowed(tool, eff, act))
                 {
                     // the run lock: while a scene run is live, nothing but the run changes the game
                     var run = JawaBenchSceneTick.LockHolder();
                     if (run == null) return null;
-                    string act = args != null && at >= 0 && at < args.Length ? args[at] as string : null;
-                    if (act != null && args != null && at2 >= 0 && at2 < args.Length) act = act.Trim() + "." + (args[at2] as string ?? "").Trim();
                     string no = JawaBenchRunLockCore.Refuse(tool, read, act, run.Id, JawaBenchSceneTick.InsideAct > 0, run.Lock);
                     if (no != null) Interlocked.Increment(ref LockRefusals);
                     return no;

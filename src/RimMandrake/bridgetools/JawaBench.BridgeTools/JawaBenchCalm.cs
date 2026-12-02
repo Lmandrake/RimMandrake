@@ -147,6 +147,11 @@ namespace JawaBench.BridgeTools
             catch { }
         }
 
+        internal static void OnMenuFrame()
+        {
+            if (_owed && !Active()) Restore("lease ended: " + (Lease.LastRelease ?? "unknown"));
+        }
+
         private static void SpawnPost(Pawn __instance, Map map, bool respawningAfterLoad, bool __runOriginal)
         {
             try
@@ -333,6 +338,7 @@ namespace JawaBench.BridgeTools
                 var err = AW.EnsureWildPatch();
                 if (err != null) throw new InvalidOperationException(err);
                 bool wildActive = AW.Wild.Active(Current.Game, now);
+                if (wildActive && (!_wildOurs || AW.Wild.By != by)) return;
                 if (!wildActive) _wildOurs = true;
                 if (!wildActive || renewal.HasValue)
                     AW.Wild.Block(Current.Game, now, renewal ?? (Lease.UntilS - now) / 60.0, by);
@@ -444,7 +450,11 @@ namespace JawaBench.BridgeTools
                 if (left != null) o.Add("the weather is still forced to " + left.defName + " by a condition that this calm did not set (another tool, or a save made while calm)");
             }
             catch (Exception e) { o.Add("the forced weather could not be read: " + e.Message); }
-            if (_wildOurs) { AW.Wild.Release("calm released"); _wildOurs = false; o.Add("wild spawner released"); }
+            if (_wildOurs)
+            {
+                if (AW.Wild.By == Lease.By) { AW.Wild.Release("calm released"); o.Add("wild spawner released"); }
+                _wildOurs = false;
+            }
             try
             {
                 var q = Find.Storyteller?.incidentQueue;

@@ -76,6 +76,8 @@ namespace JawaBench.BridgeTools
         private static readonly FieldInfo FReached = AccessTools.Field(typeof(Log), "reachedMaxMessagesLimit");
         private static readonly FieldInfo FLock = AccessTools.Field(typeof(Log), "logLock");
         private static readonly FieldInfo FQueue = AccessTools.Field(typeof(Log), "messageQueue");
+        internal static object LogGate => FLock?.GetValue(null);
+        internal const int LogGateWaitMs = 5;
 
         private static Dictionary<LogMessage, int> _seen = new Dictionary<LogMessage, int>(new RefEq());
         private static long _err, _warn;
@@ -131,9 +133,9 @@ namespace JawaBench.BridgeTools
         private static string Scan()
         {
             object gate = null;
-            try { gate = FLock?.GetValue(null); } catch { }
+            try { gate = LogGate; } catch { }
             if (gate == null) return "unreadable";
-            if (!Monitor.TryEnter(gate, 5)) return "busy";
+            if (!Monitor.TryEnter(gate, LogGateWaitMs)) return "busy";
             try
             {
                 int max = 1000;

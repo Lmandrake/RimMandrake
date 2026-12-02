@@ -3755,6 +3755,25 @@ namespace JawaBench.BridgeTools
             };
         }
 
+        private static bool SetFactionKind(Faction a, Faction b, FactionRelation relAB, FactionRelation relBA,
+            FactionRelationKind kind, bool sendLetter, string reason)
+        {
+            if (!a.HasGoodwill || !b.HasGoodwill)
+            {
+                a.SetRelationDirect(b, kind, sendLetter, reason, null);
+                return true;
+            }
+
+            // Goodwill-bearing pairs require their records set before notifying each faction of its own prior kind.
+            var prevA = relAB.kind;
+            var prevB = relBA == null ? default : relBA.kind;
+            relAB.kind = kind;
+            if (relBA != null) relBA.kind = kind;
+            a.Notify_RelationKindChanged(b, prevA, sendLetter, reason, GlobalTargetInfo.Invalid, out _);
+            if (relBA != null) b.Notify_RelationKindChanged(a, prevB, sendLetter, reason, GlobalTargetInfo.Invalid, out _);
+            return false;
+        }
+
         [Tool(
             "jawa/faction_relations_set",
             Description =
@@ -3896,44 +3915,8 @@ namespace JawaBench.BridgeTools
                     }
 
                     if (wantKind)
-                    {
-                        if (!a.HasGoodwill || !b.HasGoodwill)
-                        {
-                            // The sanctioned path for no-goodwill pairs. It
-                            // mirrors and notifies on its own.
-                            a.SetRelationDirect(b, parsed, sendLetter,
-                                "Set by jawa/faction_relations_set.", null);
-                            usedSetRelationDirect = true;
-                        }
-                        else
-                        {
-                            // SetRelationDirect would Log.Error and return here
-                            // (note 2), so write the records and fire the
-                            // notification ourselves - note 4, the difference
-                            // between a number changing and the game moving.
-                            var prevA = relAB.kind;
-                            var prevB = relBA != null ? relBA.kind : prevA;
-                            relAB.kind = parsed;
-                            if (both && relBA != null) relBA.kind = parsed;
-
-                            bool sentA;
-                            a.Notify_RelationKindChanged(b, prevA, sendLetter,
-                                "Set by jawa/faction_relations_set.",
-                                GlobalTargetInfo.Invalid, out sentA);
-                            if (both && relBA != null)
-                            {
-                                bool sentB;
-                                // B's own PRIOR kind, not A's - this tool exists in part to
-                                // repair exactly the case where the two records disagree
-                                // (see the class header), so on that case this notify must
-                                // not tell B's faction that its own record changed from A's
-                                // kind, which it never actually held.
-                                b.Notify_RelationKindChanged(a, prevB, sendLetter,
-                                    "Set by jawa/faction_relations_set.",
-                                    GlobalTargetInfo.Invalid, out sentB);
-                            }
-                        }
-                    }
+                        usedSetRelationDirect = SetFactionKind(a, b, relAB, both ? relBA : null, parsed, sendLetter,
+                            "Set by jawa/faction_relations_set.");
 
                     if (!both)
                         notes.Add("⚠️ one-sided write (both=false). The two stored records may " +

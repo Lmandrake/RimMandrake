@@ -1939,6 +1939,7 @@
   },
   "jawa/mod_settings_fields": {
    "parameters": [
+    "driver",
     "fields",
     "setField",
     "setValue",

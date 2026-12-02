@@ -183,7 +183,8 @@ def t_a_hold_on_needs_is_two_entries():
 
 
 def t_the_put_back_runs_in_reverse_order_with_read_back():
-    return both(wired(VERSE, "S.Leave(", "JawaBenchGates.GiveBackQueue(back);"), wired(CORE, "lines?.AddRange(R.PutBackAll(", "lines.AddRange(R.PutBackAll(why, npb));"),
+    return both(wired(VERSE, "S.Leave(", "S.SuspendForLoad();", "JawaBenchGates.GiveBackQueue(back);"),
+                wired(CORE, 'lines.AddRange(R.PutBackAll("", npb));', "lines.AddRange(R.PutBackAll(why, npb));"),
                 unit("the_put_back_runs_in_reverse_order_with_read_back"))
 
 
@@ -272,7 +273,7 @@ PLANTS = [
     ("a re-arm after a load that renews the lease", "a_lease_that_ran_out_puts_back",
      [("if (!keepLease || !L.On) L.Arm(nowS, p.Minutes);", "L.Arm(nowS, p.Minutes);")]),
     ("exceptions dropped at a re-arm after a load", "a_scene_exception_opens_one_gate_for_one_named_event",
-     [("if (x.Gate.TakeBack(x.Name) > 0) carry.Add(x);", "if (x.Gate.TakeBack(x.Name) > 0) { }")]),
+     [("if (x.Gate.TakeBack(x.Name) > 0) _carried.Add(x);", "if (x.Gate.TakeBack(x.Name) > 0) { }")]),
     ("a value that reads otherwise counted as put back", "a_value_that_could_not_be_put_back_is_named",
      [("if (err == null && now != e.Before)", "if (false)")]),
     ("a failed put-back left unnamed", "a_value_that_could_not_be_put_back_is_named",
@@ -284,7 +285,7 @@ PLANTS = [
     ("schedulers counted as attempts stopped", "attempts_stopped_and_scheduling_switched_off_are_two_numbers",
      [("                return n;\n            }\n\n            internal int SchedulingSwitchedOff()", "                return n + SchedulingSwitchedOff();\n            }\n\n            internal int SchedulingSwitchedOff()")]),
     ("a second driver let through", "a_second_driver_is_an_apparatus_breach",
-     [("if (!Armed || P == null || string.Equals(driver ?? \"\", P.Driver, StringComparison.Ordinal)) return null;", "return null;")]),
+     [('if ((!Armed && !AwaitingGame) || P == null || string.Equals(driver ?? "", P.Driver, StringComparison.Ordinal)) return null;', "return null;")]),
     ("a second driver refused with no breach", "a_second_driver_is_an_apparatus_breach",
      [('                B.Add(Apparatus, "second_driver", tick, ', '                if (false) B.Add(Apparatus, "second_driver", tick, ')]),
     ("an unknown key ignored", "unknown_profile_keys_are_refused",
@@ -296,7 +297,7 @@ PLANTS = [
 # Plants on a copy of the Verse half's tool body, judged by call_order: the order of the read, the driver check and the writes.
 _CALL = '                var no = S.Call(driver, a, t);\n                if (no != null) return Done(no);\n'
 _READ = '                if (a == "read") return Done(null);\n'
-_ARMED = '                if (!S.Armed) return Done("REFUSED: no calm profile is armed");\n'
+_ARMED = '                if (!S.Armed && !(S.AwaitingGame && a == "leave")) return Done("REFUSED: no calm profile is armed");\n'
 VERSE_PLANTS = [
     ("a read that meets the driver check (another driver's read is a breach)", [(_READ, ""), (_CALL, _CALL + _READ)]),
     ("a write before the driver check", [(_CALL, ""), (_ARMED, _ARMED + _CALL)]),

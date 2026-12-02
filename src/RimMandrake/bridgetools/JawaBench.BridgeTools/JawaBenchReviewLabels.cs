@@ -44,7 +44,12 @@ namespace JawaBench.BridgeTools
         public string Text, Sub, Tag, SubRaw, SizeName;
         public Color Color;
         public GameFont Font;
-        public Game Game;          // the game it was pinned in: map uniqueIDs restart per game, so a label never crosses
+        private readonly System.WeakReference<Game> _game = new System.WeakReference<Game>(null);
+        public Game Game          // map uniqueIDs restart per game
+        {
+            get => _game.TryGetTarget(out var game) ? game : null;
+            set => _game.SetTarget(value);
+        }
     }
 
     internal static class JawaBenchReviewLabelDrawer
@@ -60,7 +65,7 @@ namespace JawaBench.BridgeTools
         internal static bool SidecarHooks;
         internal static string SidecarError, PendingSave, LastSidecarRead, LastSidecarWritten;
         internal static int LastSidecarCount;
-        private static Map _mapAtLoad;     // the map current when a load was requested: the sidecar waits for a NEW one
+        private static System.WeakReference<Map> _mapAtLoad;     // the sidecar waits for the current map to change
         private const float SignMinCellPx = 28f;
 
         internal static string SidecarDir => Path.Combine(GenFilePaths.SaveDataFolderPath, "JawaBenchReviewSigns");
@@ -161,7 +166,7 @@ namespace JawaBench.BridgeTools
             {
                 Labels.Clear();
                 PendingSave = saveFileName;
-                _mapAtLoad = Find.CurrentMap;
+                _mapAtLoad = new System.WeakReference<Map>(Find.CurrentMap);
             }
             catch (Exception e) { SidecarError = "load " + saveFileName + ": " + e.GetType().Name + ": " + e.Message; }
         }
@@ -169,10 +174,12 @@ namespace JawaBench.BridgeTools
         private static void TryPendingSidecar()
         {
             // LoadGame only QUEUES the load: until it runs, the old map is still current and still Playing
-            if (PendingSave == null || Current.ProgramState != ProgramState.Playing || Find.CurrentMap == null ||
-                Find.CurrentMap == _mapAtLoad) return;
+            if (PendingSave == null || Current.ProgramState != ProgramState.Playing) return;
+            var map = Find.CurrentMap;
+            if (map == null || (_mapAtLoad != null && _mapAtLoad.TryGetTarget(out var before) && ReferenceEquals(map, before))) return;
             string name = PendingSave;
             PendingSave = null;
+            _mapAtLoad = null;
             try { ReadSidecar(name); }
             catch (Exception e) { SidecarError = "read " + name + ": " + e.GetType().Name + ": " + e.Message; }
         }

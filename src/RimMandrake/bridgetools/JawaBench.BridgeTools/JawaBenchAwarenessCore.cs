@@ -323,7 +323,7 @@ namespace JawaBench.BridgeTools
         {
             internal readonly object Gate = new object();
             internal int Epoch;
-            internal object GameKey;                     // reference identity of the current Game (opaque here)
+            private readonly WeakReference<object> _gameKey = new WeakReference<object>(null);
             internal long Seq;
             internal long InstallSeq = -1;               // seq when hooks went live; pawns before it are "baseline"
             internal readonly BoundedMap<GenObs> Tags = new BoundedMap<GenObs>(TagCapacity);
@@ -340,9 +340,9 @@ namespace JawaBench.BridgeTools
                 lock (Gate)
                 {
                     if (game == null) return Epoch;
-                    if (!ReferenceEquals(game, GameKey))
+                    if (!_gameKey.TryGetTarget(out var previous) || !ReferenceEquals(game, previous))
                     {
-                        GameKey = game;
+                        _gameKey.SetTarget(game);
                         Epoch++;
                         Tags.Clear(); Seen.Clear(); Spawns.Clear(); Incidents.Clear();
                     }

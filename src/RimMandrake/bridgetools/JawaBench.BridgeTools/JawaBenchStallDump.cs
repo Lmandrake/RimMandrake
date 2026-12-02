@@ -213,7 +213,7 @@ namespace JawaBench.BridgeTools
         [DllImport("kernel32.dll")] private static extern uint GetCurrentProcessId();
 
         /// <summary>This process's native threads: (tid, kernel+user CPU seconds or NaN when unreadable).</summary>
-        private static List<KeyValuePair<uint, double>> NativeThreads()
+        internal static List<KeyValuePair<uint, double>> NativeThreads()
         {
             var list = new List<KeyValuePair<uint, double>>();
             uint pid = GetCurrentProcessId();

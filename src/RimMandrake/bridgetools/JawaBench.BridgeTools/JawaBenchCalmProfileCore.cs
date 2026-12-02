@@ -273,18 +273,20 @@ namespace JawaBench.BridgeTools
             internal Profile P;
             internal object Game;
             internal bool Armed;
+            internal bool AwaitingGame { get; private set; }
             internal readonly Lease L = new Lease();
             internal readonly Record R = new Record();
             internal readonly Breaches B = new Breaches();
             internal readonly Dictionary<string, ControlState> State = new Dictionary<string, ControlState>(StringComparer.Ordinal);
             private readonly List<Exception1> _exceptions = new List<Exception1>();
+            private readonly List<Exception1> _carried = new List<Exception1>();
             internal List<string> LastLeave = new List<string>(), LastNotPutBack = new List<string>();
             internal int Rearms;
 
             /// <summary>null when this driver may write, else the refusal; a write by a second driver is a breach of class APPARATUS.</summary>
             internal string Call(string driver, string op, long tick)
             {
-                if (!Armed || P == null || string.Equals(driver ?? "", P.Driver, StringComparison.Ordinal)) return null;
+                if ((!Armed && !AwaitingGame) || P == null || string.Equals(driver ?? "", P.Driver, StringComparison.Ordinal)) return null;
                 B.Add(Apparatus, "second_driver", tick, "driver '" + (driver ?? "") + "' called " + op + " while '" + P.Driver + "' holds the calm profile " + P.Id);
                 return "REFUSED: the calm profile " + P.Id + " belongs to driver '" + P.Driver + "'; '" + (driver ?? "") + "' may only read. Nothing was changed.";
             }
@@ -294,10 +296,10 @@ namespace JawaBench.BridgeTools
             internal string Arm(Profile p, object game, bool campaign, double nowS, Func<ControlDef, Record, Applied> apply, bool keepLease = false)
             {
                 if (p == null) return "REFUSED: no profile";
-                if (Armed && P != null && !ReferenceEquals(P, p) && !string.Equals(P.Driver, p.Driver, StringComparison.Ordinal))
+                if ((Armed || AwaitingGame) && P != null && !ReferenceEquals(P, p) && !string.Equals(P.Driver, p.Driver, StringComparison.Ordinal))
                     return Call(p.Driver, "arm", -1);
                 if (game == null) return "REFUSED: the calm profile needs a game";
-                if (Armed && !keepLease) Leave("armed again");
+                if ((Armed || AwaitingGame) && !keepLease) Leave("armed again");
                 P = p; Game = game; State.Clear();
                 foreach (var c in p.Controls)
                 {
@@ -322,6 +324,7 @@ namespace JawaBench.BridgeTools
                     State[c.Name] = new ControlState { Status = st, Why = why + (a.Detail != null ? "; " + a.Detail : ""), Stopped = a.Stopped };
                 }
                 if (!keepLease || !L.On) L.Arm(nowS, p.Minutes);
+                AwaitingGame = false;
                 Armed = true;
                 return null;
             }
@@ -342,45 +345,71 @@ namespace JawaBench.BridgeTools
             /// <summary>Leave: close every exception (an unused one is named), put back every entry in reverse order, end the lease.</summary>
             internal List<string> Leave(string why)
             {
-                var lines = new List<string>();
+                var lines = AwaitingGame ? new List<string>(LastLeave) : new List<string>();
                 foreach (var x in _exceptions)
                 {
                     int left = x.Gate.TakeBack(x.Name);
                     lines.Add("exception " + x.Gate.Kind + ":" + x.Name + (left > 0 ? " closed UNUSED" : " closed, used"));
                 }
                 _exceptions.Clear();
-                var npb = new List<string>();
+                foreach (var x in _carried)
+                    lines.Add("exception " + x.Gate.Kind + ":" + x.Name + " closed UNUSED");
+                _carried.Clear();
+                var npb = AwaitingGame ? new List<string>(LastNotPutBack) : new List<string>();
                 lines.AddRange(R.PutBackAll(why, npb));
                 LastNotPutBack = npb;
                 L.End(why);
                 Armed = false;
+                AwaitingGame = false;
+                Game = null;
                 LastLeave = lines;
                 return lines;
             }
 
-            /// <summary>After a load: close every exception (a used one is named closed, an unused one is carried), put back what can be
-            /// put back on the old game, arm the same profile on the new game with its deadline kept, and open the carried exceptions
-            /// again on their gates (the re-arm cleared the allow lists). null when armed, else the refusal (the profile is then left).</summary>
-            internal string Rearm(object game, bool campaign, double nowS, Func<ControlDef, Record, Applied> apply, List<string> lines)
+            /// <summary>Release the old game's controls while the replacement save is still unclassified.</summary>
+            internal void SuspendForLoad()
             {
-                var carry = new List<Exception1>();
+                if (!Armed) return;
+                var lines = new List<string>();
                 foreach (var x in _exceptions)
                 {
-                    if (x.Gate.TakeBack(x.Name) > 0) carry.Add(x);
-                    else lines?.Add("exception " + x.Gate.Kind + ":" + x.Name + " closed, used");
+                    if (x.Gate.TakeBack(x.Name) > 0) _carried.Add(x);
+                    else lines.Add("exception " + x.Gate.Kind + ":" + x.Name + " closed, used");
                 }
                 _exceptions.Clear();
                 var npb = new List<string>();
-                lines?.AddRange(R.PutBackAll("the game changed (a load)", npb));
+                lines.AddRange(R.PutBackAll("the game changed (a load)", npb));
+                LastLeave = lines;
                 LastNotPutBack = npb;
+                State.Clear();
+                Game = null;
+                Armed = false;
+                AwaitingGame = true;
+            }
+
+            /// <summary>Reapply the same profile within the original lease and reopen its unused exceptions.</summary>
+            internal string Rearm(object game, bool campaign, double nowS, Func<ControlDef, Record, Applied> apply, List<string> lines)
+            {
+                SuspendForLoad();
+                if (!AwaitingGame) return "REFUSED: no calm profile is awaiting a game";
+                if (campaign)
+                {
+                    const string refusal = "REFUSED: calm controls are off in CAMPAIGN";
+                    var left = Leave("re-arm refused: " + refusal);
+                    lines?.AddRange(left);
+                    lines?.Add("re-arm refused: " + refusal);
+                    return refusal;
+                }
+                lines?.AddRange(LastLeave);
                 Rearms++;
                 var why = Arm(P, game, campaign, nowS, apply, keepLease: true);
                 if (why != null) { Leave("re-arm refused: " + why); return why; }
-                foreach (var x in carry)
+                foreach (var x in _carried)
                 {
                     if (x.Gate.On) { x.Gate.AllowOne(x.Name); _exceptions.Add(x); lines?.Add("exception " + x.Gate.Kind + ":" + x.Name + " carried over the load"); }
                     else lines?.Add("exception " + x.Gate.Kind + ":" + x.Name + " closed UNUSED: its gate did not arm again");
                 }
+                _carried.Clear();
                 return null;
             }
 
@@ -388,9 +417,9 @@ namespace JawaBench.BridgeTools
             internal List<string> Tick(double nowS, object game, out bool rearm)
             {
                 rearm = false;
-                if (!Armed) return null;
+                if (!Armed && !AwaitingGame) return null;
                 if (L.Expired(nowS)) return Leave("lease ended");
-                if (!ReferenceEquals(game, Game)) rearm = true;
+                if (AwaitingGame || !ReferenceEquals(game, Game)) rearm = true;
                 return null;
             }
 

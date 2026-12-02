@@ -100,12 +100,19 @@ namespace JawaBench.BridgeTools
             // Only an overlay of an open session blocks the disk write; a standalone set (no holder) leaves it to the mod.
             internal bool BlocksSettings(string settings) => Holder != null && _live.Any(e => e.Settings != null && e.Settings == settings);
 
-            internal string Apply(string holder, string name, IList<Entry> entries, bool canonical = false)
+            internal string WriteRefusal(string holder)
             {
-                if (canonical) return "CANONICAL_SAVE: overlay refused";
                 if (Spoiled) return "SPOILED: restart the game";
                 if (holder == "" || (_live.Count != 0 && Holder != holder))
                     return "NOT_THE_DRIVER: the deviation record belongs to " + (Holder ?? "standalone settings");
+                return null;
+            }
+
+            internal string Apply(string holder, string name, IList<Entry> entries, bool canonical = false)
+            {
+                if (canonical) return "CANONICAL_SAVE: overlay refused";
+                var refusal = WriteRefusal(holder);
+                if (refusal != null) return refusal;
                 int from = _live.Count;
                 string oldName = _name;
                 _name = name ?? oldName ?? "settings";
@@ -237,7 +244,7 @@ namespace JawaBench.BridgeTools
 
             internal void Load(bool tuned, bool dirty = false)
             {
-                SaveDirty = tuned || dirty;
+                SaveDirty = tuned || dirty || _live.Any(e => e.Kind == "overlay" || e.Reach == "save");
                 _stationDirty = false;
                 Tainted |= tuned;
             }

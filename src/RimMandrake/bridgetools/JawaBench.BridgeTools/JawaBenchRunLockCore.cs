@@ -40,7 +40,10 @@ namespace JawaBench.BridgeTools
         {
             { "jawa/scene_slice", new[] { "status", "cancel" } }, { "jawa/safe_advance", new[] { "status", "cancel" } },
             { "jawa/first_exception", new[] { "read" } }, { "jawa/health", new[] { "status" } }, { "jawa/vitals", new[] { "status" } },
-            { "jawa/quiet_site", new[] { "status" } }, { "jawa/damage_log", new[] { "read" } },
+            { "jawa/quiet_site", new[] { "status" } }, { "jawa/damage_log", new[] { "read", "status" } },
+            { "jawa/rand_trace", new[] { "read" } },
+            { "jawa/mod_settings_fields", new[] { "read" } },
+            { "jawa/drawn_positions", new[] { "keep" } }, { "jawa/telemetry_mark", new[] { "mark" } },
             // list, admit and digest read; prove reads the digest (the dirtying is the caller's act); reset changes the mod's state
             { "jawa/mod_hooks", new[] { "list", "admit", "digest", "prove" } },
             // state reads the gates' summary; arm and release change what the game lets through
@@ -59,8 +62,8 @@ namespace JawaBench.BridgeTools
             "jawa/thing_stats", "jawa/pawn_census", "jawa/pawn_roles", "jawa/list_pawns", "jawa/list_things", "jawa/list_things_batch",
             "jawa/get_pawns_batch", "jawa/get_power_nets_batch", "jawa/get_terrain_batch", "jawa/get_terrain_layers", "jawa/get_roof_batch",
             "jawa/get_def", "jawa/get_defs", "jawa/weather_get", "jawa/running_mods", "jawa/room_get", "jawa/cell_temperature", "jawa/inspect_string",
-            "jawa/incident_journal", "jawa/incident_queue_peek", "jawa/thing_lineage", "jawa/drawn_positions", "jawa/alerts_list",
-            "jawa/letter_list", "jawa/list_factions", "jawa/tps_report", "jawa/telemetry_mark", "jawa/drain_log", "jawa/heat_events",
+            "jawa/incident_journal", "jawa/incident_queue_peek", "jawa/thing_lineage", "jawa/alerts_list",
+            "jawa/letter_list", "jawa/list_factions", "jawa/tps_report", "jawa/drain_log", "jawa/heat_events",
         };
 
         internal const string NeverARead = "jawa/static_call";

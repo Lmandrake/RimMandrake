@@ -191,8 +191,6 @@ REVIEWED = {
     "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSceneTick.cs::RunGame": "the Game a scene run was armed in, set at each arm and only ever compared by reference with Current.Game: a replaced game ends the run as `epoch`",
     "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchVitals.cs::LastSampleTick": "diagnostic stamp, re-written each sample",
     "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchAwareness.cs::Open": "keyed by our own monotonic context ids, never game ids",
-    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsSampler.cs::_game": "the sampler's own Game guard",
-    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchReviewLabels.cs::_mapAtLoad": "deliberately the OLD game's Map: compared by reference only while a load is pending, to wait for a new map",
     # FlowWorks, GimmeSomeSlack, Pyrelands, reviewed 2026-11-15 (RIMMANDRAKE_DRAIN_NIGHTLY_REDS_WHILE_PIPELINE_SLEEPS)
     "src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidTheft.cs::actor": "[ThreadStatic] scope value: set by the using-scope's constructor and restored to the previous actor in Dispose on every exit",
     "src/RimMandrake/FlowWorks/Source/Machinery/RM_WreckedLinksProof.cs::shown": "dev capture staging (jawa/static_call only); dropped, never destroyed, when Current.Game differs from shownGame",

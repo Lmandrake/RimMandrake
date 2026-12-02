@@ -57,12 +57,23 @@ namespace JawaBench.BridgeTools
             return null;
         }
 
+        private static bool IsProbeRequest(Type type, FieldInfo field)
+        {
+            const BindingFlags Mailbox = BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly;
+            return type.IsAbstract && type.IsSealed && type.Name.EndsWith("Probe", StringComparison.Ordinal) &&
+                field.DeclaringType == type && field.IsStatic && field.Name == "request" && field.FieldType == typeof(string) &&
+                type.GetField("serial", Mailbox)?.FieldType == typeof(int) &&
+                type.GetField("result", Mailbox)?.FieldType == typeof(string) && IsLoadedModAssembly(type.Assembly);
+        }
+
         [Tool(
             "jawa/mod_settings_fields",
             Description = "Read MANY public fields (static or instance) of one ModSettings-derived class, and optionally " +
                 "write ONE, in a single call and a single main-thread pass - the batched form of mod_settings_field " +
                 "(same type resolution, lookup and coercion). The reads happen FIRST, then the set, so a mailbox probe can " +
-                "read its serial and post its request atomically. A field that cannot be read is listed in 'missing', makes " +
+                "read its serial and post its request atomically. Writes require TEST and the session driver. Settings writes " +
+                "enter the deviation journal. A running mod's static Probe mailbox accepts only its string request field. " +
+                "A field that cannot be read is listed in 'missing', makes " +
                 "success false and stops the set (NOT applied); the other values are still returned.",
             ResultDescription = "success, typeName, values {field: string value}, kinds {field: static|instance}, " +
                 "missing {field: why}, set {field, fieldKind, valueBefore, valueAfter} when a set was asked, typeIdentity, ticksGame.")]
@@ -78,7 +89,8 @@ namespace JawaBench.BridgeTools
             string setField = null,
             [ToolParameter(Description = "The value for setField as a string, coerced to the field's type (as mod_settings_field).",
                 DefaultValue = null)]
-            string setValue = null)
+            string setValue = null,
+            [ToolParameter(Description = "Session driver for writes while a session is open.")] string driver = null)
         {
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
@@ -99,6 +111,8 @@ namespace JawaBench.BridgeTools
                 {
                     return Fail("Give 'setValue' with 'setField'.");
                 }
+                string driverRefusal = wantSet ? JawaBenchHands.SettingsDriver(driver) : null;
+                if (driverRefusal != null) return Fail(driverRefusal);
 
                 object instance = null;
                 bool instanceLooked = false;
@@ -113,8 +127,12 @@ namespace JawaBench.BridgeTools
                         missing[name] = err;
                         continue;
                     }
-                    values[fi.Name] = SafeFieldToString(fi.GetValue(target));
-                    kinds[fi.Name] = kind;
+                    try
+                    {
+                        values[fi.Name] = SafeFieldToString(fi.GetValue(target));
+                        kinds[fi.Name] = kind;
+                    }
+                    catch (Exception e) { missing[name] = e.GetType().Name + ": " + e.Message; }
                 }
 
                 object setResult = null;
@@ -135,10 +153,30 @@ namespace JawaBench.BridgeTools
                     {
                         try
                         {
-                            object coerced = CoerceSettingsValue(setValue, fi.FieldType);
-                            string before = SafeFieldToString(fi.GetValue(target));
-                            fi.SetValue(target, coerced);
-                            setResult = new { field = fi.Name, fieldKind = kind, valueBefore = before, valueAfter = SafeFieldToString(fi.GetValue(target)) };
+                            bool probe = IsProbeRequest(settingsType, fi);
+                            setError = probe ? JawaBenchDeviationCore.FieldRefusal(fi) ?? TestSettingsWriteRefusal(out _) :
+                                SettingsWriteRefusal(settingsType, typeName, fi, null, out _);
+                            if (setError == null)
+                            {
+                                object coerced = CoerceSettingsValue(setValue, fi.FieldType);
+                                string before = SafeFieldToString(fi.GetValue(target));
+                                if (probe)
+                                {
+                                    // A request is consumed by the mod into a result. Replaying it as an overlay would
+                                    // post it twice, so only settings (whose value persists) enter the overlay journal.
+                                    setError = JawaBenchDeviations.Record.WriteRefusal(JawaBenchHands.SettingsSessionOpen ? driver : null);
+                                    if (setError == null && !string.IsNullOrEmpty(before)) setError = "The probe has an unread request.";
+                                    if (setError == null) fi.SetValue(target, coerced);
+                                }
+                                else
+                                {
+                                    JawaBenchDeviations.ObserveDefault(settingsType, fi, target);
+                                    setError = JawaBenchDeviations.ApplySettings(driver, null,
+                                        JawaBenchDeviations.Setting(settingsType, fi, target, null, coerced));
+                                }
+                                if (setError == null)
+                                    setResult = new { field = fi.Name, fieldKind = kind, valueBefore = before, valueAfter = SafeFieldToString(fi.GetValue(target)), mailbox = probe };
+                            }
                         }
                         catch (Exception e)
                         {

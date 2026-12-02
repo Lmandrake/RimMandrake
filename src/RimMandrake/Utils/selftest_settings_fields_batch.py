@@ -138,6 +138,9 @@ def batched_set_is_owed():
           "batched_set_on_debt_register", str(ch))
     import rimbridge_client as RB
     check("jawa/mod_settings_fields" in RB._SETTING_TOOLS, "client_routes_batched_set_to_register")
+    mailbox = {"success": True, "set": {"field": "request", "valueBefore": "", "valueAfter": "ping", "mailbox": True}}
+    check(not WD.setting_changes("jawa/mod_settings_fields", {"typeName": PT, "setField": "request"}, mailbox),
+          "mailbox_request_is_not_a_setting_to_restore")
     suite = open(os.path.join(UT, "modcheck", "suite.py"), encoding="utf-8").read()
     check('"jawa/mod_settings_fields" and kw.get("setField")' in suite, "chain_recorder_remembers_batched_set")
 

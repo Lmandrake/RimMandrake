@@ -106,7 +106,7 @@ def setting_changes(tool, params, out):
     if tool == "jawa/mod_settings_fields":
         # the batched form: its one optional set, same key and undo as the single-field tool's
         st = out.get("set")
-        if not isinstance(st, dict) or "valueBefore" not in st:
+        if not isinstance(st, dict) or "valueBefore" not in st or st.get("mailbox") is True:
             return []
         t, f = params.get("typeName"), st.get("field") or params.get("setField")
         return [("mod_settings_field:%s.%s" % (t, f), st.get("valueBefore"), st.get("valueAfter"),

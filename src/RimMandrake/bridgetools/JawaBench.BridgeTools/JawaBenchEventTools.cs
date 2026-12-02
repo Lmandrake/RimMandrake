@@ -625,8 +625,10 @@ namespace JawaBench.BridgeTools
                 var windowIdsBefore = SnapshotWindowIds();
 
                 bool executed;
+                var awareness = JawaBenchAwareness.BridgeBegin("jawa/fire_raid");
                 try { executed = incident.Worker.TryExecute(parms); }
                 catch (Exception e) { return Fail("TryExecute threw: " + e.GetType().Name + ": " + e.Message); }
+                finally { JawaBenchAwareness.BridgeEnd(awareness); }
 
                 var windowsOpened = WindowsOpenedSince(windowIdsBefore);
 

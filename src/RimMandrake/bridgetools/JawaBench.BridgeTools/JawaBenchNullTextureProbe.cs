@@ -49,12 +49,16 @@ namespace JawaBench.BridgeTools
         internal const string Target = "UnityEngine.GUI.DrawTexture(Rect, Texture, ScaleMode, bool, float, Color x4, Vector4, Vector4, bool)";
         internal const int MaxStacks = 64;     // distinct stacks kept; later new ones only counted
         internal const int MaxFrames = 14;     // frames kept per stack, after the GUI/Harmony frames
+        private const double StackIntervalS = 1.0 / 16;
 
         internal static bool Installed;
         internal static string InstallError;
         internal static volatile bool Armed = true;
-        internal static long NullCalls;        // every recorded null call, kept stack or not
+        internal static bool Active => Armed && !JawaBenchCompanionSafety.CurrentPolicy.DenyCampaignFamilies;
+        internal static long NullCalls;        // every null call while active, with or without a sample
         internal static long DroppedStacks;    // null calls whose (new) stack did not fit MaxStacks
+        private static long _unsampledCalls;
+        private static double _nextStackAt;
         internal static long RecordErrors;
         internal static string LastRecordError;
         internal static float InstalledAt = -1f;
@@ -102,7 +106,7 @@ namespace JawaBench.BridgeTools
                             typeof(JawaBenchNullTextureProbe).GetMethod(nameof(WorldLoaded), BindingFlags.Static | BindingFlags.NonPublic)));
                     Installed = true;
                     InstalledAt = Now;
-                    Log.Message("[JawaBench] null-texture probe installed on " + Target + ", armed=" + Armed +
+                    Log.Message("[JawaBench] null-texture probe installed on " + Target + ", armed=" + Active +
                                 ". Read it with jawa/nulltex_probe.");
                 }
                 catch (Exception e)
@@ -115,7 +119,7 @@ namespace JawaBench.BridgeTools
 
         private static void WorldLoaded()
         {
-            try { if (Armed) Interlocked.Increment(ref WorldLoadsSeen); }
+            try { if (Active) Interlocked.Increment(ref WorldLoadsSeen); }
             catch (Exception e)
             {
                 Interlocked.Increment(ref RecordErrors);
@@ -135,7 +139,7 @@ namespace JawaBench.BridgeTools
                 catch (Exception e) { _selftestFrames = new List<string> { "WalkStack threw " + e.GetType().Name + ": " + e.Message }; }
                 return false;   // not a draw: Unity's body would read Event.current off the main thread
             }
-            if (!Armed) return true;
+            if (!Active) return true;
             try
             {
                 var ev = Event.current;
@@ -180,7 +184,7 @@ namespace JawaBench.BridgeTools
             return new
             {
                 installed = Installed,
-                armed = Armed,
+                armed = Active,
                 target = Target,
                 captured = frames != null && frames.Any(f => f.StartsWith(own, StringComparison.Ordinal)),
                 frames,
@@ -233,24 +237,24 @@ namespace JawaBench.BridgeTools
 
         private static void Record()
         {
-            var kept = WalkStack(out var caller);
-            string key = string.Join(" <- ", kept);
-            float now = Now;
-            string state = "unknown";
-            bool longEvent = false;
-            try { state = Current.ProgramState.ToString(); } catch { }
-            try { longEvent = LongEventHandler.AnyEventNowOrWaiting; } catch { }
             lock (Gate)     // the count and the table move together, so a Reset can never split them
             {
                 Interlocked.Increment(ref NullCalls);
+                double now = Clock.Elapsed.TotalSeconds;
+                if (now < _nextStackAt) { _unsampledCalls++; return; }
+                _nextStackAt = now + StackIntervalS;
+                var kept = WalkStack(out var caller);
+                string key = string.Join(" <- ", kept);
                 if (!ByStack.TryGetValue(key, out var e))
                 {
                     if (ByStack.Count >= MaxStacks) { DroppedStacks++; return; }
-                    e = new Entry { Caller = caller, Frames = kept, FirstAt = now };
+                    e = new Entry { Caller = caller, Frames = kept, FirstAt = (float)now };
                     ByStack[key] = e;
                 }
+                string state = Current.ProgramState.ToString();
+                bool longEvent = LongEventHandler.AnyEventNowOrWaiting;
                 e.Count++;
-                e.LastAt = now;
+                e.LastAt = (float)now;
                 e.ByProgramState.TryGetValue(state, out var c);
                 e.ByProgramState[state] = c + 1;
                 if (longEvent) e.DuringLongEvent++;
@@ -281,13 +285,14 @@ namespace JawaBench.BridgeTools
                     installed = Installed,
                     installError = InstallError,
                     target = Target,
-                    armed = Armed,
+                    armed = Active,
                     installedAt = InstalledAt,
                     now = Now,
                     nullCalls = Interlocked.Read(ref NullCalls),
                     worldLoadsSeen = Interlocked.Read(ref WorldLoadsSeen),
                     distinctStacks = ByStack.Count,
                     droppedStacks = DroppedStacks,
+                    unsampledCalls = _unsampledCalls,
                     recordErrors = Interlocked.Read(ref RecordErrors),
                     lastRecordError = LastRecordError,
                     byCaller = callers,
@@ -304,6 +309,8 @@ namespace JawaBench.BridgeTools
                 Interlocked.Exchange(ref NullCalls, 0);
                 Interlocked.Exchange(ref WorldLoadsSeen, 0);
                 DroppedStacks = 0;
+                _unsampledCalls = 0;
+                _nextStackAt = 0;
                 Interlocked.Exchange(ref RecordErrors, 0);
                 LastRecordError = null;
             }
@@ -329,17 +336,17 @@ namespace JawaBench.BridgeTools
         [Tool(
             "jawa/nulltex_probe",
             Description =
-                "Name the managed caller behind every 'null texture passed to GUI.DrawTexture' warning " +
+                "Sample the managed callers behind 'null texture passed to GUI.DrawTexture' warnings " +
                 "(Player.log carries no stack for it). A Harmony prefix on Unity's internal 12-argument " +
                 "GUI.DrawTexture - the overload every public one funnels into and the only place the warning " +
-                "is written - records the stack of each null call under the engine's own condition (Repaint, " +
-                "Unity-null image). Installed and ARMED on the first jawa/ call of the session, so it sees " +
-                "nothing before that. 'get' (default) reads; 'arm' / 'disarm' toggle recording; 'reset' clears " +
+                "is written - counts null calls under the engine's own condition (Repaint, Unity-null image) " +
+                "and samples at most 16 stacks per second. Recording is off under CAMPAIGN. 'get' (default) reads; " +
+                "'arm' / 'disarm' toggle recording in TEST; 'reset' clears " +
                 "the counts; 'selftest' makes one deliberate null call through the patched overload and reports " +
                 "whether its stack was captured (it is never counted as a game draw). READ 'installed' FIRST: " +
                 "installed=false means nullCalls=0 is blindness, not health.",
             ResultDescription =
-                "installed, installError, armed, nullCalls, worldLoadsSeen (Game.FinalizeInit calls while armed, since the last reset), distinctStacks, droppedStacks, byCaller (caller -> " +
+                "installed, installError, armed, nullCalls, worldLoadsSeen (Game.FinalizeInit calls while armed, since the last reset), distinctStacks, droppedStacks, unsampledCalls, byCaller (caller -> " +
                 "count, the first frame above GUI/Harmony), stacks (top N: count, caller, frames, " +
                 "byProgramState, duringLongEvent, worldLoad (calls in a non-Entry state or a long event), firstAt/lastAt/installedAt/now in seconds on the probe's own clock). " +
                 "'selftest' instead returns installed, armed, target, captured, frames, error, nullCalls.")]
@@ -360,6 +367,8 @@ namespace JawaBench.BridgeTools
                 return Task.FromResult(Fail("The probe is not installed, so '" + act + "' would do nothing.",
                     new { installError = JawaBenchNullTextureProbe.InstallError }));
             if (act == "selftest") return Task.FromResult(JawaBenchNullTextureProbe.Selftest());
+            if (act == "arm" && JawaBenchCompanionSafety.CurrentPolicy.DenyCampaignFamilies)
+                return Task.FromResult(Fail("The null texture probe records only in TEST."));
             if (act == "arm") JawaBenchNullTextureProbe.Armed = true;
             else if (act == "disarm") JawaBenchNullTextureProbe.Armed = false;
             else if (act == "reset") JawaBenchNullTextureProbe.Reset();
