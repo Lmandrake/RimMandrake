@@ -60,20 +60,25 @@ def fixture(tmp):
 CI_ROOTS = ("/mnt/d/ClaudeWork/rimmandrake/scratch", r"D:\ClaudeWork\rimmandrake\scratch")
 
 
+def _is_case_insensitive(root):
+    """True when `root` sits on a case-insensitive filesystem, False if case-sensitive, None if unusable."""
+    try:
+        os.makedirs(root, exist_ok=True)
+        d = tempfile.mkdtemp(prefix="ciprobe-", dir=root)
+    except OSError:
+        return None
+    try:
+        open(os.path.join(d, "A"), "w").close()
+        return os.path.exists(os.path.join(d, "a"))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def case_insensitive_root():
     """A scratch root on a case-INSENSITIVE fs (the game folder's kind), or None."""
     for root in [tempfile.gettempdir()] + list(CI_ROOTS):
-        try:
-            os.makedirs(root, exist_ok=True)
-            d = tempfile.mkdtemp(prefix="ciprobe-", dir=root)
-        except OSError:
-            continue
-        try:
-            open(os.path.join(d, "A"), "w").close()
-            if os.path.exists(os.path.join(d, "a")):
-                return root
-        finally:
-            shutil.rmtree(d, ignore_errors=True)
+        if _is_case_insensitive(root) is True:
+            return root
     return None
 
 
@@ -165,7 +170,11 @@ def main():
         # --- case 4: committed case-only rename. Case-sensitive fs: old pruned,
         # new deployed. Case-INSENSITIVE fs (the real game folder): prune used
         # to delete the file copy() had just written into the old spelling.
-        rc4, names4, body4, out4 = case_rename(tempfile.gettempdir())
+        cs_root = tempfile.gettempdir() if _is_case_insensitive(tempfile.gettempdir()) is False else None
+        if cs_root:
+            rc4, names4, body4, out4 = case_rename(cs_root)
+        else:
+            print("SKIP  case-only rename on a case-sensitive fs (tempdir is case-insensitive)")
         ci = case_insensitive_root()
         if ci:
             rc5, names5, body5, out5 = case_rename(ci)
@@ -183,15 +192,17 @@ def main():
             ("... plain --apply does not crash", isinstance(rc1a, int)),
             ("... plain --apply keeps both (uncommitted deletes are not pruned)", kept),
             ("file vanishing after staging: plan does not crash", isinstance(rc2, int)),
-            ("... vanished file reported as a `-` line", bool(line2)),
+            ("... vanished file reported as a `-` line",
+             bool(line2) and line2[0].lstrip().startswith("-  ")),
             ("staging really happened (instrument can see)", "MayRequire: rewrote" in out2),
             ("XML vanishing between compare and copy: --apply does not crash",
              isinstance(rc3, int)),
             ("... reported as a failed write, exit 1", rc3 == 1 and "FAILED to write" in out3),
             ("... game copy left in place (no prune after a failed write)", game_keep),
-            ("case-only rename, case-sensitive fs: old spelling pruned, new deployed, exit 0",
-             rc4 == 0 and names4 == ["cap.png"] and body4 == "new"),
         ]
+        if cs_root:
+            cases.append(("case-only rename, case-sensitive fs: old spelling pruned, new deployed, exit 0",
+                          rc4 == 0 and names4 == ["cap.png"] and body4 == "new"))
         if ci:
             cases.append(("case-only rename, case-INSENSITIVE fs (%s): deployed file survives "
                           "under the new spelling, exit 0" % ci,
