@@ -1,0 +1,1 @@
+Before you lift an item switch, run the end command that the switch itself carries (./pipe show, extra.end.cmd); a proxy reading (a page that only looks right) lifted ct_000452 and ct_000514 on 2026-12-02 and two tickets closed without their live proof.

@@ -1,0 +1,1 @@
+Never put a pipeline repair on the same ticket or brief as work on a mod's files: the run is homed to the mod, and a mod that is OFF stops the whole run (ct_000549 ended a reader of the account plan fix after 264 s on 2026-12-02). Check ./pipe show for the mod before a launch that touches src/RimMandrake/<Mod>/.

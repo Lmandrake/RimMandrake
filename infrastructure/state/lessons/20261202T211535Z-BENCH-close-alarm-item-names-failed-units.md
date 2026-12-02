@@ -1,0 +1,1 @@
+A close of an alarm item names the failed units from the journal (journalctl --user, the minutes before the ring) and compares their times with the ring; a cause taken from memory closed OPS_TIMER_REPAIR_PRXC_XKGA on 2026-12-02 with a unit that started 38 s after the ring.
