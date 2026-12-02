@@ -3,8 +3,8 @@
   SHIP_TOW_LINE_1 (design pass X-13 / CB-9). A hand-ordered winch that hooks a wreck chunk, a carcass or a downed beast
   within reach and drags it home beside itself. Not the capstan: it never fights, never ropes pawns on its own, and has its
   own comp (RimMandrake.CreatureBehaviors.RM_CompSalvageWinch), so the capstan's tether save keys are untouched. Unpowered:
-  a crank and a ratchet. Pairs with KeelHoist's vertical lift: the winch brings it to the ship's foot, the hoist raises it.
-  Mod Settings: Creature Behaviors salvageWinch*. ART: placeholder reuses the capstan base (PROVISIONAL); own art is owed.
+  a crank and a ratchet. The KeelHoist pairing awaits design.
+  Mod Settings: Creature Behaviors salvageWinch*.
 -->
 <Defs>
   <ThingDef ParentName="BuildingBase">
@@ -12,7 +12,7 @@
     <label>salvage winch</label>
     <description>A crank winch on a ratcheted drum with a heavy iron hook. Order it to hook a wreck chunk, a carcass or a downed beast within reach and it drags the load home along the ground, cell by cell, until it rests beside the drum. It cannot lift, cannot pull a standing creature, and refuses what is too heavy.</description>
     <graphicData>
-      <texPath>Things/Building/CapstanTurret/RM_CapstanTurret_Base</texPath>
+      <texPath>Things/Building/SalvageWinch/RM_SalvageWinch</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,2)</drawSize>
     </graphicData>

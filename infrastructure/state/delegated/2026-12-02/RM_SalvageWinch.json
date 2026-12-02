@@ -1,0 +1,22 @@
+{
+  "judge_model": "Gemini 4 Neon",
+  "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb821c1574704236d1c359ebe4d465d",
+  "subject": "RM_SalvageWinch",
+  "verdicts": [
+    {
+      "picture": "5a2021f77e2228efbeb5dc58f7a40cf1fb939d53da8c4610bd0226ac97ecff5f",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "Inputs complete (full 256x256 candidate.png, 128 px/cell salvage_winch_true_scale.png, 32 px/cell play_zoom.png, card/siblings.png, def/card facts; owner_kept=false; no canon entry, no owner notes, no alternate winch facings or kept winch sibling slots; A/C1/C2/C4/C5/E3/E4/F1 N/A). B1/B1a pass: painterly weathered metal shading with zero drawn black outline or keyline; value and edge highlights carry the silhouette cleanly. B2 pass: at 32 px/cell (play_zoom.png) it reads immediately as bold distinct shapes—bright ribbed horizontal cable drum, two dark vertical flanges/pedestals, bolted steel baseplate, vertical cable leading down through the dual-roller fairlead to an iron hook, and a right-side crank—clearly separated from the tan-brown ground with no grey mud. B3/B4 pass: matches The Sump's rusted dark-iron/scavenger hardware register (riveted front patch plates, heavy corner hex bolts, weathered steel and braided wire reading as bare material, not paint) while properly following B1a's no-outline rule rather than copying the dark outlines on the non-sibling Sump reference buildings in siblings.png. C3/C6 pass: building camera shows the lit top baseplate surface and a ~32% front vertical band, overhead-front lighting, and parallel vertical drum flanges, pedestals, and fairlead frame, with the solid cable lying cleanly on plane (non-blocking polish notes: slight northward taper on the baseplate's ground-plane side edges and stylized ratchet pawl teeth facing the right drum flange). D1/D2/D3/D4 pass: 256x256 matches 2x2 drawSize at 128 px/cell; at true scale beside the vanilla colonist the 2x2 winch has appropriate industrial mass and ergonomic crank height and reads unmistakably distinct from the circular geared red-harpooned capstan turret; the silhouette sits cleanly inside the 2x2 gold footprint box (200/256 px visible height, ~97% width including crank, no overflow or floating); real alpha composites cleanly onto the tan-brown ground with no backdrop, edge halo, painted ground shadow, or scenery. E1/E2 pass: original pipeline art replacing the provisional capstan base borrow."
+    }
+  ],
+  "proposals": [],
+  "evaluation": {
+    "artpipe_job": "RM_SalvageWinch_static_v1",
+    "card_sha": "77ce15c763ce99da",
+    "reviewer_requested": "gemini-4-neon-high",
+    "conversation_id": "94595324-c533-45ed-b664-9742dee042c5",
+    "round": 1,
+    "scope": "Offline Graphic_Single art. A2 live capture remains UNRUN."
+  }
+}
