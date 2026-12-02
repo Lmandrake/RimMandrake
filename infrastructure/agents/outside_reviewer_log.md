@@ -1360,3 +1360,10 @@ Outcome: CLEAN
 - what: Read all six files whole against their boundary pages. Ran `selftest_door_reads.py` (GREEN), `selftest_selftest_deadline.py` (3/3), `selftest_treecheck_slots.py` (GREEN), and `selftest_scene_size.py` (PASS). Ran `boundary_check.py` (10/10) and `selftest_tweak.py --mutants` (10/10 PASS, 4/4 mutants RED). Marked all six clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_205732FCB3_5184A2_WITH_FRESH_EYES   Tue Dec  1 17:55:13 PST 2026
+- files: src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWait.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWorldTools.cs, src/RimMandrake/bridgetools/selftest_calm_profile.py, src/RimMandrake/bridgetools/selftest_review_tools.py
+- result: CLEAN
+- what: Read `JawaBenchWait.cs`, `selftest_calm_profile.py`, `selftest_review_tools.py`, and faction relation tools in `JawaBenchWorldTools.cs`. Verified `WaitForGameTicks` tracks wall elapsed time against `deadlineClock` and `SetFactionKind` writes goodwill pairs with notifications. Ran `selftest_order_wait.py` (4/4), `selftest_calm_profile.py` (11/11, all plants red), and `selftest_review_tools.py` (8/8 OK). Marked all four clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
