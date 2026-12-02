@@ -40,8 +40,9 @@ def windows_project_path(csproj, restage=True, whole_src=True, extra_dirs=()):
     `whole_src=False`: a test that reads no shipped file stages only what its csproj compiles, not the 3 GB src tree;
     one that reads a few adds them as `extra_dirs` (the whole tree alone costs more than the 240 s budget under load)."""
     p = os.path.abspath(csproj)
-    if os.path.realpath(p).startswith("/mnt/") and len(p) > 6 and p[6] == "/":
-        return "%s:\\%s" % (p[5].upper(), p[7:].replace("/", "\\"))
+    rp = os.path.realpath(p)
+    if rp.startswith("/mnt/") and len(rp) > 6 and rp[6] == "/":
+        return "%s:\\%s" % (rp[5].upper(), rp[7:].replace("/", "\\"))
     import winbuild
     name = stage_name_for(p, winbuild.ROOT)
     stage = os.path.join(winbuild.BUILD_ROOT, name)
@@ -76,9 +77,61 @@ def _selftest():
         check("name keeps the csproj stem and is path-safe",
               na.startswith("selftest_RimMandrakeFlowWorks.SelfTest_")
               and re.fullmatch(r"[A-Za-z0-9_.-]+", na) is not None)
+    import subprocess
     import winbuild
+    here = os.path.dirname(os.path.abspath(__file__))
+    override_dir = os.path.join(rm_str("build"), "_winstage_override_probe")
+    probe_env = dict(os.environ, WINBUILD_ROOT=override_dir)
+    r = subprocess.run([sys.executable, "-c", "import winbuild; print(winbuild.BUILD_ROOT)"],
+                       cwd=here, env=probe_env, capture_output=True, text=True, timeout=60)
     check("WINBUILD_ROOT override still decides the base dir",
+          r.returncode == 0 and r.stdout.strip() == override_dir)
+    check("default winbuild.BUILD_ROOT uses rmpaths build dir when WINBUILD_ROOT is unset",
           winbuild.BUILD_ROOT == os.environ.get("WINBUILD_ROOT", rm_str("build")))
+
+    # windows_project_path: direct /mnt/<drive> and symlinks into /mnt/<drive> return the resolved Windows drive path
+    orig_rp = os.path.realpath
+    try:
+        mnt_target = "/mnt/d/Luke/dev/RimMandrake/src/X/X.csproj"
+        os.path.realpath = lambda p: mnt_target if p in (mnt_target, "/links/proj/X.csproj", "/home/mandrake/dev/X.csproj") else orig_rp(p)
+        want_win = "D:\\Luke\\dev\\RimMandrake\\src\\X\\X.csproj"
+        check("windows_project_path: /mnt/d path returns D:\\ path",
+              windows_project_path(mnt_target) == want_win)
+        check("windows_project_path: symlink with / at index 6 resolves to target drive, not symlink char",
+              windows_project_path("/links/proj/X.csproj") == want_win)
+        check("windows_project_path: ~/dev-style symlink into /mnt/d returns D:\\ path without staging",
+              windows_project_path("/home/mandrake/dev/X.csproj") == want_win)
+    finally:
+        os.path.realpath = orig_rp
+
+    # windows_project_path(restage=False): reuses an existing stage without calling stage_build
+    with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as build_root:
+        rel_proj = os.path.join("src", "M", "M.csproj")
+        proj_abs = os.path.join(root, rel_proj)
+        os.makedirs(os.path.dirname(proj_abs), exist_ok=True)
+        open(proj_abs, "w").close()
+        name = stage_name_for(proj_abs, root)
+        staged_proj = os.path.join(build_root, name, rel_proj)
+        os.makedirs(os.path.dirname(staged_proj), exist_ok=True)
+        open(staged_proj, "w").close()
+        orig_root, orig_broot = winbuild.ROOT, winbuild.BUILD_ROOT
+        orig_sb, orig_sw = winbuild.stage_build, winbuild.staged_win
+        called = []
+        winbuild.ROOT, winbuild.BUILD_ROOT = os.path.realpath(root), build_root
+        winbuild.stage_build = lambda *a, **k: (called.append(a) or (0, {"stage": os.path.join(build_root, name)}))
+        winbuild.staged_win = lambda rec, rp: "STAGED:" + os.path.relpath(os.path.realpath(rp), winbuild.ROOT)
+        try:
+            got_reuse = windows_project_path(proj_abs, restage=False)
+            check("windows_project_path(restage=False) reuses existing stage without calling stage_build",
+                  got_reuse == "STAGED:" + rel_proj and not called)
+            os.unlink(staged_proj)
+            got_miss = windows_project_path(proj_abs, restage=False)
+            check("windows_project_path(restage=False) stages when staged csproj is absent",
+                  got_miss == "STAGED:" + rel_proj and len(called) == 1)
+        finally:
+            winbuild.ROOT, winbuild.BUILD_ROOT = orig_root, orig_broot
+            winbuild.stage_build, winbuild.staged_win = orig_sb, orig_sw
+
     print("\n%s" % ("PASS: 0 failure(s)" if not fails else "FAIL: %d failure(s)" % len(fails)))
     return 1 if fails else 0
 
