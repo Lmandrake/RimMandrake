@@ -896,13 +896,16 @@ def test_r5_fallback_and_tile_share_one_election():
     ran = []
     st = killed_state(fresh(), at=killed_at)
     a = {"do": "restart_fallback", "seat": "FOUNDRY", "argv": ["x"], "killed_at": killed_at}
+    def dead(pid):
+        return False
+
     r1 = SR.execute(a, sched(), st, True, killed_at + 40, {"fallback": lambda argv: ran.append(1) or "ran",
-                                                            "root": root})
+                                                            "alive": dead, "root": root})
     check(ran == [1], "R5 the fallback claims the launch first (%s)" % r1)
-    check(SR.intile_claim("FOUNDRY", killed_at + 41, alive=lambda pid: False, root=root) is None,
+    check(SR.intile_claim("FOUNDRY", killed_at + 41, alive=dead, root=root) is None,
           "R5 ... so a late tile cannot launch a second window")
     r2 = SR.execute(a, sched(), st, True, killed_at + 42, {"fallback": lambda argv: ran.append(2) or "ran",
-                                                            "root": root})
+                                                            "alive": dead, "root": root})
     check(ran == [1] and "claimed" in r2, "R5 a claimed launch is never run twice (%s)" % r2)
 
 

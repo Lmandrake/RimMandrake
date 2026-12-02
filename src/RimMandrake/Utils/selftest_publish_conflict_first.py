@@ -117,14 +117,15 @@ def t_a_clean_replay_still_runs_checks(root):
     git(work, "update-ref", "HEAD", local, base)
     output = io.StringIO()
 
-    def ready_to_land(top):
+    def ready_to_land(top, *, push_fence):
+        assert callable(push_fence), "clean replay lost the push fence"
         assert git(top, "rev-parse", "HEAD") == local, "preflight moved HEAD"
         assert log.read_text().splitlines() == ["tree True", "pipeline True"], output.getvalue()
         return local
 
     with contextlib.redirect_stdout(output), patch.object(P, "land", side_effect=ready_to_land) as land:
         assert P.publish(str(work), [], None) == local
-    land.assert_called_once_with(str(work))
+    assert land.call_count == 1 and land.call_args.args == (str(work),)
     assert "replayed onto origin/main " + upstream[:12] in output.getvalue(), output.getvalue()
 
 

@@ -70,6 +70,7 @@ class World:
         os.makedirs(os.path.join(self.root, "design", "concepts", MOD, "ledger"))
         ML.append(self.root, MOD, "DISPATCH", "version.open", "version", body={"version": "0.1.0"}, version="0.1.0")
         self.recs, self.launched, self.strip = {}, [], strip
+        self.completed = []
         self.unreadable, self.no_status, self.gone = set(), set(), set()
         self.open = [{"id": CARRIER, "needs": "offline"}, {"id": FRAMES, "needs": "offline"}]
         self.blind_records = False
@@ -119,6 +120,10 @@ class World:
         return [e["body"]["token"] for e in ML.read(self.root, MOD) if e.get("kind") == "lease.grant"]
 
     def tick(self, now):
+        def complete(root, mod, card, to, why, **kwargs):
+            self.completed.append((card, to))
+            return "completed in fixture"
+
         fx = {"facts": self.facts, "account": lambda: (True, "ok"), "bridge": lambda p: (True, "free"),
               "record": self.record, "launch_brief": self.launch_brief, "known": lambda: set(),
               "file": lambda item, title, why, **k: (True, "filed"), "publish": lambda item: (True, "pushed"),
@@ -131,7 +136,7 @@ class World:
               "repair_launch": lambda *a, **k: (True, "fixture", None), "land_ledger": lambda paths: "landed",
               "adopt_walk": lambda *a: None, "endings": lambda *a, **k: [], "clone": lambda: (0, 0),
               "convergence": lambda root, rd: None, "hands": {}, "rescue": {}, "pause": lambda n: {},
-              "pins": lambda: {},
+              "pins": lambda: {}, "autoexit": complete, "autocard": complete,
               "cards_states": lambda m: {c: ("complete", "") for c in (
                   "offline_build", "blind_challenge", "in_game", "pre_human")}}
         with Patch((MD, "pilot_ledger", lambda root, mod: True), (MD, "land_ledger", lambda *a, **k: "landed"),
@@ -141,6 +146,8 @@ class World:
                    (MD.PP, "state", lambda n=None: {}), (MD.PP, "reason", lambda pz, mod=None: None),
                    (MD.PP, "summary", lambda pz: {"said": []}), (MD.PC, "state", lambda: {}),
                    (MD.PC, "off", lambda **k: None), (MD.OH, "load", lambda: {}),
+                   (M, "read_preflight_exit", lambda *a: (True, "fixture preflight")),
+                   (M, "walk_stage_why", lambda *a: None),
                    (control, "queue_apply", lambda a: a), (control, "heartbeat", lambda *a: None),
                    (control, "game_held", lambda g: None)):
             rd = MD.tick(self.root, dict(CFG), True, fx=fx, now=now)
@@ -208,9 +215,9 @@ def t_a_live_run_that_placement_missed_is_live():
 
 
 def t_a_live_run_holds_the_mod_at_every_stage():
-    """A live run moves its own mod's stage (`maturation.py advance`): the next stage's steward waits for its end. Each
-    stage has its control: the same tick with that run finished launches."""
+    """The next stage waits for the holder's end before starting its program act or steward."""
     out = []
+    program_acts = {"preflight": ("preflight", "offline_build"), "pre_human": ("pre_human", "his_walk")}
     for stage in ("preflight", "pre_human", "in_game"):
         for rec, go in (({"status": "running"}, False), (None, False), ({"status": "finished"}, True)):
             w = World(strip=True)
@@ -223,9 +230,17 @@ def t_a_live_run_holds_the_mod_at_every_stage():
                                     **rec}
             ML.launch(w.root, MOD, "run-1", "holder", stage=stage)
             r = w.tick(NOW)
-            out.append((stage, rec, (len(w.launched) == 1 and len(w.grants()) == 2) if go else (
-                not w.launched and len(w.grants()) == 1 and r.get("decision") == "live" and "rm-old" in str(r.get("why"))
-                and ("cannot be read" in str(r.get("why"))) is (rec is None)), say(w, [r])))
+            if go and stage in program_acts:
+                passed = w.completed == [program_acts[stage]] and not w.launched and len(w.grants()) == 1
+            elif go:
+                passed = not w.completed and len(w.launched) == 1 and len(w.grants()) == 2
+            else:
+                passed = (
+                    not w.completed and not w.launched and len(w.grants()) == 1
+                    and r.get("decision") == "live" and "rm-old" in str(r.get("why"))
+                    and ("cannot be read" in str(r.get("why"))) is (rec is None)
+                )
+            out.append((stage, rec, passed, (say(w, [r]), w.completed)))
     # a launch refused only for a slot is never granted again past the fence (prioritise), and an act or a zero-token
     # rerun, which grants no lease, is left alone; a mod whose live run is not a ledger run keeps its launch
     own, other = {MOD: {"live_units": ["u"], "own_live": ["u"]}}, {MOD: {"live_units": ["u"]}}
@@ -252,12 +267,13 @@ def t_a_live_run_holds_the_mod_at_every_stage():
     moved = w.state().get("voided") or []
     assert any(e["book"] == "ledger_runs" and e["unit"] == unit for e in moved), moved
     out.append(("cooperative stop pending", None, pending.get("decision") == "live" and unit in pending.get("live", [])
-                and len(w.launched) == grants == 1, "pre_human read %s with %d launches and %d leases" % (
+                and not w.completed and len(w.launched) == grants == 1, "pre_human read %s with %d launches and %d leases" % (
                     pending.get("decision"), len(w.launched), grants)))
     w.recs[unit].update(status="finished", ended=NOW + 100, result="success (exited 0)")
     ended = w.tick(NOW + 120)
-    out.append(("cooperative stop ended", None, ended.get("decision") == "launched" and len(w.grants()) == grants + 1,
-                "pre_human read %s with %d leases" % (ended.get("decision"), len(w.grants()))))
+    out.append(("cooperative stop ended", None, w.completed == [program_acts["pre_human"]]
+                and len(w.launched) == len(w.grants()) == grants,
+                "pre_human read %s with %d leases and acts %s" % (ended.get("decision"), len(w.grants()), w.completed)))
     return all(x[2] for x in out), [x for x in out if not x[2]]
 
 
