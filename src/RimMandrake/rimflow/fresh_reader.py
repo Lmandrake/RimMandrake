@@ -188,7 +188,7 @@ def covered_elsewhere(root, sha, path):
         return False
     if sealed_look(root, sha, [path], mod=mod):
         return True
-    if not beside.git(root, "log", "-1", "--format=%s", sha).startswith("tweak:"):
+    if not beside.git(root, "log", "-1", "--format=%s", sha).startswith(("tweak:", "polish:")):
         return False
     # Tweak receipts already bind the reviewed paths to the landed bytes.
     from tweak import Refused, reviewed_commit

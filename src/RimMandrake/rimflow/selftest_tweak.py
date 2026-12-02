@@ -197,7 +197,7 @@ def t_significant_repair_gets_one_fresh_read():
     with fixture() as (root, _):
         import fresh_reader
         test = f"{CONCEPT}/checks/selftest_new.py"
-        row = {"schema": 1, "id": "fixture", "mod": MOD, "subject": "Review", "paths": [DEF, test],
+        row = {"schema": 1, "id": "fixture", "mod": MOD, "subject": "polish: Review", "paths": [DEF, test],
                "reads": ["codex", "codex"], "offline": {}}
         row["fresh_read"] = T.FRB.write_record(root / ".git/fresh-result.json", {
             "provider": "codex", "decision": "pass", "packet_sha256": T.FRB.digest({}),
@@ -207,7 +207,7 @@ def t_significant_repair_gets_one_fresh_read():
         put(root, test, "assert True")
         put(root, DEF, "<fixture/>")
         git(root, "add", "--", receipt, test, DEF)
-        git(root, "commit", "-qm", "tweak: Review", "-m", "Made-in-session: maker")
+        git(root, "commit", "-qm", row["subject"], "-m", "Made-in-session: maker")
         sha = git(root, "rev-parse", "HEAD")
         git(root, "update-ref", "refs/remotes/origin/main", sha)
         assert fresh_reader.unread_fix_commands(root, root / "empty-store", "maker") == []
