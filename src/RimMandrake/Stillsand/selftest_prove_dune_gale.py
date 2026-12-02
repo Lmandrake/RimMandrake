@@ -74,6 +74,18 @@ def run_case(clause, verdicts, write=True, preexisting_age=None, summary=None):
 ALL_PASS = dict((r, "PASS") for r in P.ROWS)
 
 
+def _ctor_subscribes_before_return(eraser):
+    """True iff static RM_DuneTrackEraser() exists and subscribes TracksWiped += OnGaleWiped before its first return."""
+    ci = eraser.find("static RM_DuneTrackEraser()")
+    if ci < 0:
+        return False
+    end = eraser.find("\n        }\n", ci)
+    ctor = eraser[ci:end] if end >= 0 else eraser[ci:]
+    si = ctor.find("TracksWiped += OnGaleWiped")
+    ri = ctor.find("return;")
+    return si >= 0 and (ri < 0 or si < ri)
+
+
 def static_checks(check):
     defs = os.path.join(HERE, "Defs")
     skin = ET.parse(os.path.join(defs, "ThingDefs_Items", "RM_CaravanWaterSkin.xml")).getroot()
@@ -91,14 +103,16 @@ def static_checks(check):
     src = os.path.join(HERE, "Source")
     eraser = open(os.path.join(src, "RM_DuneTrackEraser.cs"), encoding="utf-8").read()
     check("eraser subscribes TracksWiped", "RM_GameCondition_DuneGale.TracksWiped += OnGaleWiped;" in eraser)
-    sub = eraser[eraser.find("public static int OnGaleWipedCount"):]
-    check("the subscriber clears through ClearCell", "grid.ClearCell(cells[i])" in sub[:900])
-    ctor = eraser[eraser.find("static RM_DuneTrackEraser()"):]
-    check("subscribed before any early return in the static ctor",
-          ctor.find("TracksWiped += OnGaleWiped") < ctor.find("return;"))
+    si = eraser.find("public static int OnGaleWipedCount")
+    check("the subscriber clears through ClearCell", si >= 0 and "grid.ClearCell(cells[i])" in eraser[si:si + 900])
+    check("subscribed before any early return in the static ctor", _ctor_subscribes_before_return(eraser))
+    check("can-fail: missing ctor subscription is caught",
+          not _ctor_subscribes_before_return(eraser.replace("TracksWiped += OnGaleWiped", "")))
     proof = open(os.path.join(src, "RM_GaleTakenPolicy.cs"), encoding="utf-8").read()
     val = open(os.path.join(HERE, "validation.py"), encoding="utf-8").read()
-    for m in sorted(set(re.findall(r'_gale_probe\(t, "(\w+)"', val))):
+    probes = sorted(set(re.findall(r'_gale_probe\(t, "(\w+)"', val)))
+    check("gale probes found in validation.py", len(probes) >= 1)
+    for m in probes:
         check("probe %s exists" % m, ("public static string %s(string arg)" % m) in proof)
     for r in P.ROWS:
         check("validation row %s exists" % r, ('_comp(t, "%s"' % r) in val)
