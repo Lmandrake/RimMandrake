@@ -212,7 +212,16 @@ def test_blind_counts_body_malformed():
         missing = [p for p in PLANTS if p.lower() not in raw.lower()]
         check(not missing, "instrument: every planted value is in the RAW records (%s)" % missing)
         check(len(leaks(raw)) >= len(PLANTS), "instrument: the detector sees the raw plants (%d)" % len(leaks(raw)))
-        reads = D.gather(events(), tmp, ddir, lp, added={}, commits=COMMITS, art_events=ART)
+        store_acts = dict(D._read(), items=[
+            ("ct_000001", tm(14), {"source": "store_act", "t": tm(14), "act_id": "ct_000001", "kind": "set",
+                                   "at_pacific": "2026-10-27 07:00 PST", "scope": "settings",
+                                   "before": {"lane.total": 4}, "after": {"lane.total": 6}, "who": "BENCH"}),
+            ("ct_000002", tm(15), {"source": "store_act", "t": tm(15), "act_id": "ct_000002", "kind": "off",
+                                   "at_pacific": "2026-10-27 08:00 PST", "scope": "mod:FlowWorks",
+                                   "before": None, "after": {"off": True}, "who": "BENCH"}),
+        ])
+        reads = D.gather(events(), tmp, ddir, lp, added={}, commits=COMMITS, art_events=ART,
+                         releases=os.path.join(tmp, "none.jsonl"), deletions={"flagged": []}, store_acts=store_acts)
         cut = max(tm(20), dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1))   # verdict files carry mtime
         text, seen = D.build("2026-10-27", None, cut, reads, ids=_ids({"OPS_ACCOUNT_DRAIN_C01D"}),
                              resolve=RESOLVE)
@@ -234,6 +243,9 @@ def test_blind_counts_body_malformed():
         check(ai and ai[1] == "1", "art installs: the delegated live install only (%s)" % ai)
         lf = tb.get("leftover deletions")
         check(lf and lf[1] == "2" and lf[2] == "1", "malformed: leftovers 2 records, 1 bad line: %s" % lf)
+        sa = tb.get("store acts")
+        check(sa and sa[1] == "2" and "2 store act(s) since the last digest" in text,
+              "store acts: 2 fixture acts counted and summarized by count only (%s)" % sa)
         check("RM_Chittik" in text and "ACCEPT" in text and "opus+gpt" in text, "blind: closed fields still show")
         check(handled(text, text.handles, "sha", "abcdef123456") and handled(text, text.handles, "git", "abcdef012345")
               and "abcdef123456" not in text and "abcdef012345" not in text,
@@ -242,15 +254,17 @@ def test_blind_counts_body_malformed():
               "sha: a sha git does not know never prints, nor gets a handle")
         check(" OTHER" in text, "blind: a prose decision reads OTHER, never its words")
         held = sum(int(r[3]) for r in tb.values())
-        check(sum(len(x) for x in seen.values()) == len(lines(text)) + held,
-              "counts: every record in the window is seen (shown + %d withheld): %d vs %d" % (
-                  held, sum(len(x) for x in seen.values()), len(lines(text))))
+        sa_n = len(seen["store_act"])
+        check(sum(len(x) for x in seen.values()) == len(lines(text)) + held + sa_n,
+              "counts: every record in the window is seen (shown + %d withheld + %d store acts): %d vs %d" % (
+                  held, sa_n, sum(len(x) for x in seen.values()), len(lines(text)) + held + sa_n))
 
 
 def _reads(evs=None, commit=None, verdict_added=None, tmp=None, ddir=None):
     return D.gather(evs if evs is not None else [], tmp, ddir or os.path.join(tmp, "none"),
                     os.path.join(tmp, "none.jsonl"), added=verdict_added or {},
-                    commits=commit if commit is not None else [], art_events=[])
+                    commits=commit if commit is not None else [], art_events=[],
+                    releases=os.path.join(tmp, "none.jsonl"), deletions={"flagged": []}, store_acts=D._read())
 
 
 def test_window_fail_force_pending():
@@ -312,13 +326,15 @@ def test_window_fail_force_pending():
 def test_identity():
     with tempfile.TemporaryDirectory() as tmp:
         ddir, _recs = verdicts(tmp)
-        r1 = D.gather([], tmp, ddir, os.path.join(tmp, "x"), added={}, commits=[], art_events=[])
+        r1 = D.gather([], tmp, ddir, os.path.join(tmp, "x"), added={}, commits=[], art_events=[],
+                      releases=os.path.join(tmp, "none.jsonl"), deletions={"flagged": []}, store_acts=D._read())
         t1 = max(t for _i, t, _r in r1["verdict"]["items"])
         D.main(args(tmp, "2026-10-27", cut=D.iso(t1 + dt.timedelta(seconds=5))), sources=(r1, IDS, RESOLVE))
         check("RM_Chittik" in page_of(tmp, "2026-10-27"), "identity: an untracked verdict shows (mtime)")
         rel = os.path.relpath(os.path.join(ddir, "2026-10-27", "RM_Chittik_n__r1.json"), tmp).replace(os.sep, "/")
         later = t1 + dt.timedelta(hours=2)
-        r2 = D.gather([], tmp, ddir, os.path.join(tmp, "x"), added={rel: later}, commits=[], art_events=[])
+        r2 = D.gather([], tmp, ddir, os.path.join(tmp, "x"), added={rel: later}, commits=[], art_events=[],
+                      releases=os.path.join(tmp, "none.jsonl"), deletions={"flagged": []}, store_acts=D._read())
         D.main(args(tmp, "2026-10-28", cut=D.iso(later + dt.timedelta(hours=1))), sources=(r2, IDS, RESOLVE))
         check("RM_Chittik_n" not in page_of(tmp, "2026-10-28"),
               "identity: once committed (a new git time) it is not shown again")
