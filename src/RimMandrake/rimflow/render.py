@@ -240,13 +240,14 @@ def view_sections(world, seat, target="v1", ctx=None):
     # `ready` or `proposed` item without starting it), and a `doing` item whose lease
     # lapsed or was released is back in `rank()` — so it is in NEXT, not here.
     now = priority.now_of(ctx)
-    leased = {i.id for i in mine
-              if i.open and model.lease_status(i, now) == "live"
-              and i.state in ("proposed", "ready", "doing")}
-    doing = sorted((i for i in mine if (i.state == "doing" and i.id not in ranked_ids)
-                    or i.id in leased), key=by_age)
-    blocked = sorted((i for i in mine if i.blocked and i.open), key=by_age)
+    blocked = sorted((i for i in mine if i.open and priority.block_holds(world, i, now)), key=by_age)
     blocked_ids = {i.id for i in blocked}
+    leased = {i.id for i in mine
+              if i.open and i.id not in blocked_ids and model.lease_status(i, now) == "live"
+              and i.state in ("proposed", "ready", "doing")}
+    doing = sorted((i for i in mine if i.id not in blocked_ids
+                    and ((i.state == "doing" and i.id not in ranked_ids)
+                         or i.id in leased)), key=by_age)
     rest = [i for i in mine if i.state == "ready" and i.id not in leased
             and i.id not in ranked_ids and i.id not in blocked_ids]
     waiting = sorted((i for i in rest
@@ -255,12 +256,12 @@ def view_sections(world, seat, target="v1", ctx=None):
     # Everything `rank()` rejected that is not blocked and whose window IS open can
     # only have failed the target filter — that is the last filter left.
     offtarget = sorted((i for i in rest if i.id not in waiting_ids), key=by_age)
-    proposed = sorted((i for i in mine if i.state == "proposed" and not i.blocked
+    proposed = sorted((i for i in mine if i.state == "proposed" and i.id not in blocked_ids
                        and i.id not in leased), key=by_age)
     # step 2: built work leaves NEXT/IN PROGRESS for its own section, so "built, owes
     # live proof" is never again indistinguishable from "unstarted" (system doc §3.6).
     built = sorted((i for i in mine if i.state in ("built", "validated")
-                    and not i.blocked), key=by_age)
+                    and i.id not in blocked_ids), key=by_age)
 
     return ranked, [
         ("IN PROGRESS", doing,
