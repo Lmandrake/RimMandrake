@@ -25,4 +25,8 @@ src/RimMandrake/Utils/testq/companion_stage.py
 src/RimMandrake/Utils/testq/selftest_companion_stage.py
 design/specs/2026-11-23-bridge-v2/review_2026-12-01_python_dispositions.md
 
+# Control store review findings disposition & mutation guard refresh (RIMMANDRAKE_FIX_CONTROL_STORE_REVIEW_FINDINGS_UNREAD_SINCE_DEC_ONE, job 27ce1a80):
+src/RimMandrake/rimflow/acceptance/control_promise_breaks_accept.py
+design/specs/2026-11-29-one-control-store/review_2026-12-01_dispositions.md
+
 
