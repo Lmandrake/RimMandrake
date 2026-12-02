@@ -33,6 +33,7 @@ os.environ["RM_SWITCH_PLAN_DIR"] = str(TMP / "out")
 os.environ["RM_ACCOUNTS_DIR"] = str(TMP / "accounts")
 os.environ["RM_CONTROL_DB"] = str(TMP / "control.db")
 os.environ["RM_DISPATCHER_STATE"] = str(TMP / "state")
+os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "ops_watch")   # the gate's refusals go here, never into the live log
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
@@ -2196,6 +2197,8 @@ def t_codex_door_asks_the_plan():
         rc = CA.gate("a caller", "a rule that requires it", adv=a)
     check(n + ": the gate refuses (exit 4), required or not, and names the command that changes the line",
           rc == CA.EXIT_LINE == 4 and "./acct line codex" in err.getvalue(), err.getvalue())
+    check(n + ": the test's refusal is recorded in the test's folder, never in the live refusal log",
+          TMP in CA.refusals_path().parents and CA.refusals_path().is_file(), CA.refusals_path())
     (TMP / "frame.json").write_text(json.dumps(F("lukas", FAR, codex=CX(20, 10))))
     check(n + ": on Codex's reset day the same level is OK", CA.advice()["state"] == "OK", CA.advice())
     (TMP / "frame.json").write_text(json.dumps(F("lukas", FAR)))
