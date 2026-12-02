@@ -1701,3 +1701,19 @@ Outcome: CLEAN
 - report: `infrastructure/agents/outside_review/conductor_audit/00_audit.md`
 - scope: `634` `OWNER.jsonl` `ownerSaid`/`byCard` events (`2026-11-25` to `2026-12-02 11:30 PST`), `71/71` Conductor owed-queue entries, `140` 48h control-store acts (`rev 519`), `411` lines
 - machine: MT-515497 (Work Desktop, Slot 3)
+
+
+## RIMMANDRAKE_START_IGNITION_OFFLINE_HEAD_START_ON_WORK_DESKTOP   2026-12-02 11:52 PST
+- result: PUSHED_BRANCH_AND_PUBLISHED_HANDOVER
+- branch: `outside-review/ignition-head-start` @ `5f1337a275f9704276405195c60f9ce43cc3f332` (`25` files strictly under `src/RimMandrake/Ignition/`, `0` forbidden/hands_off files touched)
+- handover: `infrastructure/agents/outside_review/ignition_head_start/00_handover.md`
+- checks: `selftest_ignition.py` 5/5 PASS (`case_tables` 5/5, `python_sim` 28/28, `csharp_kernels` `net8.0` 37/37 across 7 suites, `validation.py` STATIC + `--mock` 19/19 scenes, `naming_lint` 0 violations; 9/9 planted-fault red-then-green proofs)
+- machine: MT-515497 (Work Desktop, Slot 2)
+
+
+## RIMMANDRAKE_PREDICT_IGNITION_STALLS_CARD_BY_CARD_BEFORE_START   2026-12-02 11:53 PST
+- result: PUBLISHED_PREMORTEM_AND_FIX_BRANCH
+- report: `infrastructure/agents/outside_review/ignition_premortem/00_read.md`
+- fix_branch: `outside-review/ignition-premortem-fixes` @ `1dfa6dfd8af237db366feb73452ef1503ddc955f` (3 small test-first fixes: `walk_stage.json` `save_as`, `maturation.py::round_scope` `UNMEASURED` first-version bug, `build_match.py::list_repo_mods` composed Biomes `also` resolution + `selftest_ignition_premortem_fixes.py` 0/3 red -> 3/3 green)
+- top_5_stops: missing `version/preflight.json` + absent from advancing; composed `MovingDunes` vs `mandrake_rm_biomes` in `small_list.json`/`test_table.json`/`build_match`; `UNTESTED` judge_beside families + 0-offline-bar `planted_results.jsonl` gate + missing `judge_look_scenes.json`; `Ignition` omitted from `modledger.json` `pilot_mods` (37.5M cap vs 250M + road-back disabled); `walk_stage.json` missing `rebuild.save_as` & missing compose/GimmeSomeSlack deploy args
+- machine: MT-515497 (Work Desktop, Slot 1)
