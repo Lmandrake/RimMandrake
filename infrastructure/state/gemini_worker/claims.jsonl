@@ -38,3 +38,4 @@
 {"claim_id": "gw-4cacb8ab4d91", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_START_IGNITION_OFFLINE_HEAD_START_ON_WORK_DESKTOP", "time": "2026-12-02T22:58:44Z"}
 {"claim_id": "gw-f850660b03fb", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_PREDICT_IGNITION_STALLS_CARD_BY_CARD_BEFORE_START", "time": "2026-12-02T23:00:53Z"}
 {"claim_id": "gw-c0b6ff63672b", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_REDRAW_NEEBRAY_NORTH_TOO_SMALL_TO_STRETCH", "time": "2026-12-02T23:03:24Z"}
+{"claim_id": "gw-c0b6ff63672b", "event": "end", "machine": "MT-515497", "outcome": "left", "reason": "slot could not finish: slot sync failed: git reset: error: You do not have a valid HEAD.\nfatal: Could not reset index file to revision 'origin/main'.", "sha": null, "ticket": "RIMMANDRAKE_REDRAW_NEEBRAY_NORTH_TOO_SMALL_TO_STRETCH", "time": "2026-12-02T23:05:59Z"}
