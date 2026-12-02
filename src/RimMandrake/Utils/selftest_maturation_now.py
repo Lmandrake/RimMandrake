@@ -1220,11 +1220,14 @@ def t_phone_renders_fixed_strike_emoji():
     from PIL import Image, ImageDraw, ImageFont
 
     M = MN()
+    preferred = "seguiemj.ttf"
     bitmap = "NotoColorEmoji.ttf"
     real_font = ImageFont.truetype
     real_text = ImageDraw.ImageDraw.text
 
     def fixed_font(path, size, *args, **kwargs):
+        if path == preferred:
+            raise OSError("cannot open resource")
         if path == bitmap:
             if size != 109:
                 raise OSError("invalid pixel size")
@@ -1240,7 +1243,8 @@ def t_phone_renders_fixed_strike_emoji():
         return real_text(draw, xy, text, *args, **kwargs)
 
     with tempfile.TemporaryDirectory() as directory, \
-            patch.object(M.Phone, "emoji_font_path", return_value=bitmap), \
+            patch.object(M, "PH_EMOJI_CANDIDATES", (preferred, bitmap)), \
+            patch.object(M.os.path, "isfile", side_effect=lambda path: path in (preferred, bitmap)), \
             patch.object(ImageFont, "truetype", side_effect=fixed_font), \
             patch.object(ImageDraw.ImageDraw, "text", draw_text):
         phone = M.Phone()

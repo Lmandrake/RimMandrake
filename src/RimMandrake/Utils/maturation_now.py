@@ -2486,27 +2486,25 @@ class Phone:
     """A portrait page laid out top to bottom, drawn at the end at its measured height."""
 
     @staticmethod
-    def emoji_font_path():
-        return next((p for p in PH_EMOJI_CANDIDATES if os.path.isfile(p)), None)
-
-    @staticmethod
     def fonts():
         from PIL import ImageFont
         out = {k + style: ImageFont.truetype(path, size)
                for k, size in PH_SIZES.items() for style, path in PH_FONTS.items()}
-        ep = Phone.emoji_font_path()
-        if ep:
-            for k, size in PH_SIZES.items():
+        for path in PH_EMOJI_CANDIDATES:
+            if not os.path.isfile(path):
+                continue
+            try:
+                emoji = {k + "e": ImageFont.truetype(path, size) for k, size in PH_SIZES.items()}
+            except OSError:
+                if os.path.basename(path) != "NotoColorEmoji.ttf":
+                    continue
                 try:
-                    out[k + "e"] = ImageFont.truetype(ep, size)
+                    strike = ImageFont.truetype(path, PH_NOTO_STRIKE)
                 except OSError:
-                    if os.path.basename(ep) == "NotoColorEmoji.ttf":
-                        try:
-                            strike = ImageFont.truetype(ep, PH_NOTO_STRIKE)
-                        except OSError:
-                            break
-                        out.update({key + "e": strike for key in PH_SIZES})
-                    break
+                    continue
+                emoji = {k + "e": strike for k in PH_SIZES}
+            out.update(emoji)
+            break
         return out
 
     def __init__(self, fonts=None):
@@ -2883,10 +2881,10 @@ def write_phone(d, outdir, now):
     folder = os.path.abspath(outdir)
     cache = store.get(folder) if isinstance(store.get(folder), dict) else {}
     before = dict(cache)
-    ep = Phone.emoji_font_path()
-    renderer = [PIL.__version__, image_stamp(__file__), [image_stamp(path) for path in PH_FONTS.values()],
-                image_stamp(ep) if ep else None]
     fonts = Phone.fonts()
+    emoji = fonts.get("h1e")
+    renderer = [PIL.__version__, image_stamp(__file__), [image_stamp(path) for path in PH_FONTS.values()],
+                image_stamp(emoji.path) if emoji else None]
     overview = os.path.join(outdir, "00_overview.png")
     out = [(overview, phone_overview(d, now, fonts).save(overview, cache, renderer))]
     for m in d["mods"]:
