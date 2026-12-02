@@ -1,27 +1,27 @@
 # Files that a live job holds. The Gemini worker changes none of them (design/specs/2026-12-01-work-desktop-gemini-worker/plan.md).
 # One path glob on each line; a line that starts with # is a note. The Conductor keeps this file true.
-# Codex job publish_delta_door (publish door and Tweak door), since 3:52 PM PST 2026-12-01
-src/RimMandrake/Utils/publish.py
-src/RimMandrake/Utils/publish_tree_checks.json
-src/RimMandrake/Utils/door_reads.py
-src/RimMandrake/Utils/sitecustomize.py
-src/RimMandrake/Utils/land_door.py
-src/RimMandrake/rimflow/tweak.py
-src/RimMandrake/rimflow/selftest_tweak.py
-design/specs/2026-12-01-tweak-process/*
 # Gemini job report_cards (the tick's run handling), since 2:37 PM PST 2026-12-01
 src/RimMandrake/rimflow/maturation.py
 src/RimMandrake/rimflow/maturation_dispatch.py
 src/RimMandrake/rimflow/maturation_autonomy.py
 src/RimMandrake/rimflow/maturation_hands.py
 src/RimMandrake/rimflow/control.py
+src/RimMandrake/rimflow/report_cards.py
 design/specs/2026-12-01-stages-are-report-cards/*
-# Codex job job_clone_return (the Conductor's job runners), since 3:57 PM PST 2026-12-01
+# Codex job router_roomy_machine on SteveDesktop (the Conductor's job runners, the router, the page and graph), since 5:12 PM PST 2026-12-01
 src/RimMandrake/rimflow/run_codex_job.py
 src/RimMandrake/rimflow/run_gemini_job.py
 src/RimMandrake/rimflow/codex_lane.py
-# Codex job bridge_review_fixes on SteveDesktop (the bridge and its companion), since 4:31 PM PST 2026-12-01
-src/RimMandrake/bridgetools/*
-src/RimMandrake/Utils/rimbridge_client.py
-src/RimMandrake/Utils/northstar_driver/*
-infrastructure/agents/outside_review/bridge_review/*
+src/RimMandrake/Utils/maturation_nonmod.py
+design/specs/2026-12-01-work-router/*
+# Codex job remote_launch_attempt on SteveDesktop (a refused remote launch), since 5:12 PM PST 2026-12-01
+src/RimMandrake/rimflow/detached_helper.py
+# Codex job fresh_read_beside_run on SteveDesktop (the fresh read of a fix, no ticket), since 5:19 PM PST 2026-12-01
+src/RimMandrake/rimflow/fresh_reader.py
+src/RimMandrake/rimflow/judge_beside.py
+src/RimMandrake/rimflow/fixer_rule.py
+CLAUDE.md
+# Codex job shape_reread_collapse on SteveDesktop (no shape-only and no re-read runs), since 5:19 PM PST 2026-12-01
+src/RimMandrake/rimflow/list_dispatch.py
+src/RimMandrake/rimflow/list_shape.py
+src/RimMandrake/rimflow/list_home.py
