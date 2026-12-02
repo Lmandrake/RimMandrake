@@ -523,6 +523,15 @@ def run_default():
     check("F3d_urgent_rescue_under_2h_not_blocked_by_cooldown: urgent rescue still goes",
           urgent_d["do"] == "switch" and urgent_d["to"] == "steven", urgent_d)
 
+    # F4c (guard): when a healthy alternative exists alongside a thin target (6% > 5% entry_line), week_ahead picks healthy
+    r = simulate({
+        "name": "F4c_thin_target_skipped_when_healthy_exists", "plan": make_plan("OPEN"), "live": "lukas",
+        "levels": {"steven": 90.0, "system": 6.0, "lukas": 1.5},
+        "resets": {"steven": NOON + 150 * 3600, "system": NOON + 20 * 3600, "lukas": NOON + 120 * 3600}, "burn_h": 8.0,
+    })
+    check("F4c_thin_target_skipped_when_healthy_exists: chooses steven over thin system (no double-switch)",
+          not r["double_any"] and len(r["switches"]) == 1 and r["switches"][0]["to"] == "steven", r["switches"])
+
     elapsed = time.monotonic() - t0
     print("\nselftest_account_plan_double_switch: %d FAIL (%.2f s)" % (len(FAILS), elapsed))
     for f in FAILS:
@@ -687,6 +696,24 @@ def run_probes():
            "levels": {"steven": 85.0, "system": 80.0, "lukas": 60.0},
            "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
            "burn_h": 2.0, "events": [{"kind": "cli_switch", "at": NOON - 1800, "to": "steven", "now": True, "why": "use steven"}]})
+
+    # F4 probes: thin target just above entry_line (5.5-6% > 5%) burns to 1% within 1 h at 8%/h.
+    # Choice: refusing a sole thin target stops the fleet (idle) and hardcoding a burn-scaled floor violates
+    # boundary promise `one_file_binds_at_the_next_read` (entry_margin_pct is a plan number; adding min_entry_runway_h
+    # requires control_settings.py schema change, deferred while b51da2b6 moves account_plan into control.db).
+    probe("F4a_thin_sole_target_above_entry_line_burns_out_within_1h",
+          "using sole target system's last 5% (38m at 8%/h) vs stopping fleet / adding plan number min_entry_runway_h",
+          {"name": "F4a", "plan": make_plan("BASE"), "live": "lukas",
+           "levels": {"steven": 50.0, "system": 6.0, "lukas": 5.0},
+           "resets": {"steven": NOON + 100 * 3600, "system": NOON + 120 * 3600, "lukas": NOON},
+           "burn_h": 8.0})
+
+    probe("F4b_req_to_thin_system_burns_to_line_within_1h",
+          "honoring explicit `./acct switch system --now` at 5.5% (>5% entry_line) vs refusing/warning on <1h runway",
+          {"name": "F4b", "plan": make_plan("OPEN"), "live": "lukas",
+           "levels": {"steven": 85.0, "system": 5.5, "lukas": 60.0},
+           "resets": {"steven": NOON + 100 * 3600, "system": NOON + 120 * 3600, "lukas": NOON + 140 * 3600},
+           "burn_h": 8.0, "events": [{"kind": "cli_switch", "at": NOON - 1800, "to": "system", "now": True, "why": "thin"}]})
 
     print("\nprobes: %d reproduced (expected owner-choice stops)" % len(hits))
     return 1 if hits else 0
