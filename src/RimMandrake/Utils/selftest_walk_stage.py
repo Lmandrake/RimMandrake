@@ -243,7 +243,12 @@ def t_a_composed_mod_deploys_through_its_compose():
     check("joint_mix_rides_with", da is not None and da(["Pyrelands", "FlowWorks", "MovingDunes"], folded)
           == ["--compose", "biomes", "--with", "FlowWorks"], str(da and da(["Pyrelands", "FlowWorks", "MovingDunes"], folded)))
     real = W.deploy_args(["Pyrelands"]) if da else None
-    check("real_manifest_folds_pyrelands", real == ["--compose", "biomes"], str(real))
+    check("real_manifest_folds_pyrelands",
+          real is not None and real[:2] == ["--compose", "biomes"] and "Pyrelands" not in real, str(real))
+    ign = W.deploy_args(["Ignition"]) if da else None
+    check("ignition_deploys_biomes_and_small_list_deps",
+          ign is not None and ign[:2] == ["--compose", "biomes"]
+          and "--with" in ign and "Ignition" in ign and "GimmeSomeSlack" in ign, str(ign))
 
 
 def main():

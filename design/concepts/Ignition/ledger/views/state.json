@@ -1,0 +1,658 @@
+{
+ "_view": {
+  "body_sha256": "871e8ce74cb3465154343c73850784bb64aa4b8a935da1b5f9f0a8bf80d606ea",
+  "reducer": 1,
+  "shards": {
+   "BACKFILL": 52164
+  }
+ },
+ "state": {
+  "answers": {
+   "decision:finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
+    "answer": "I think we already did work on Ignition did we not?",
+    "authority": {
+     "owner_said": "I think we already did work on Ignition did we not?"
+    },
+    "question": null,
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "decision:finding:RIMMANDRAKE_CENSUS_EVERY_SMOKE_WIND_GAS_MENTION_IGNITION_ABSORBS_THEM": {
+    "answer": "We also need to absorb ALL the many smoke, wind, and gas mentions throughout the other biomes and mods. That's a big part of this mod too... explosive knockback for example.",
+    "authority": {
+     "owner_said": "We also need to absorb ALL the many smoke, wind, and gas mentions throughout the other biomes and mods. That's a big part of this mod too... explosive knockback for example."
+    },
+    "question": null,
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "decision:finding:RIMMANDRAKE_DESIGN_EMBER_EXTREME_SIGN_AND_SWEEP_ITS_WINDOW": {
+    "answer": "That was some beautiful simulating you did. Well done. Keep that simulation.",
+    "authority": {
+     "owner_said": "That was some beautiful simulating you did. Well done. Keep that simulation."
+    },
+    "question": null,
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "decision:finding:RIMMANDRAKE_DESIGN_IGNITION_FIRST_VERSION_FULL_DESIGNER_PASS_IN_CODEX": {
+    "answer": "Don't care who lit it (though we need the functionality later for animals at the terminator who stomp on people who light fires... · It was always strange the wind in Rimworld was so laminar. · HEAT SHIMMER is amazing, must have! · I don't get that one. · On our world, it should mostly be in one direction but with a temper, and big fires make their own wind and weather as well.",
+    "authority": {
+     "owner_said": "Don't care who lit it (though we need the functionality later for animals at the terminator who stomp on people who light fires... · It was always strange the wind in Rimworld was so laminar. · HEAT SHIMMER is amazing, must have! · I don't get that one. · On our world, it should mostly be in one direction but with a temper, and big fires make their own wind and weather as well."
+    },
+    "question": null,
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "decision:finding:RIMMANDRAKE_ENACT_ALL_HOLDS_OFF_AT_RESET_ONLY_IGNITION_ADVANCES": {
+    "answer": "Once the system account restores (it does this first), we can switch to it and then all holds are off. One mod at a time at first, but otherwise keep no holds. We have a very cluttered field of what's allowed and not allowed. ONLY one mod first (Ignition), no other game content (art exempted). But all pipeline work, all platforms, including game access. Pushback if needed.",
+    "authority": {
+     "owner_said": "Once the system account restores (it does this first), we can switch to it and then all holds are off. One mod at a time at first, but otherwise keep no holds. We have a very cluttered field of what's allowed and not allowed. ONLY one mod first (Ignition), no other game content (art exempted). But all pipeline work, all platforms, including game access. Pushback if needed."
+    },
+    "question": null,
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "decision:finding:RIMMANDRAKE_EXPLORE_IGNITION_FIRE_SMOKE_GAS_MOD_DIVERGENT_WITH_HIM": {
+    "answer": "Use GPT to critique, improve and review our plans as you go.",
+    "authority": {
+     "owner_said": "Use GPT to critique, improve and review our plans as you go."
+    },
+    "question": null,
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "decision:finding:RIMMANDRAKE_LOOK_AT_IGNITION_ENGINE_PICK_IMAGES_THEN_BRING_HIM_THE_PICKS": {
+    "answer": "Engine → Moving edge + plumes (Recommended); Long embers → Only in a visible extreme",
+    "authority": {
+     "by_card": "Engine → Moving edge + plumes (Recommended); Long embers → Only in a visible extreme"
+    },
+    "question": null,
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "decision:finding:RIMMANDRAKE_PROVE_IGNITION_ENGINE_OFFLINE_IN_PICTURES_BEFORE_ANY_CSHARP": {
+    "answer": "Is there some design work we could do in the meantime perhaps? Like for Ignition, or is its 0.1.0 locked in already?",
+    "authority": {
+     "owner_said": "Is there some design work we could do in the meantime perhaps? Like for Ignition, or is its 0.1.0 locked in already?"
+    },
+    "question": null,
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "decision:finding:RIMMANDRAKE_READ_IGNITION_ABSORB_CENSUS_THEN_BRING_HIM_ITS_FORKS": {
+    "answer": "4) Explosive Knockback keeps what it has, but anything about smoke or lingering effects in the air go to Ignition (as well as lighting things on fire after a hot explosion washes past, unlike now) 5) If fierce fire is against a wall, the wall should begin to significantly heat up.",
+    "authority": {
+     "owner_said": "4) Explosive Knockback keeps what it has, but anything about smoke or lingering effects in the air go to Ignition (as well as lighting things on fire after a hot explosion washes past, unlike now) 5) If fierce fire is against a wall, the wall should begin to significantly heat up."
+    },
+    "question": null,
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "decision:finding:RIMMANDRAKE_REDESIGN_EMBERS_AS_ALWAYS_ON_PHYSICS_NO_THRESHOLD": {
+    "answer": "I support any graphics that \"tell the story.\" We don't need letters for players to realize a dangerous-looking fire... is dangerous.",
+    "authority": {
+     "owner_said": "I support any graphics that \"tell the story.\" We don't need letters for players to realize a dangerous-looking fire... is dangerous."
+    },
+    "question": null,
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "decision:q:rimmandrake-select-ignition-first-version-ideas-dependencies-first": {
+    "answer": "What about the other optional, exciting brainstorm ideas to put into Ignition? We had a bunch of them. Perhaps it's time to select more of them to put in, either first version, or later? Certainly we need in the first version to put in everything OTHER mods need to function, for dependency. Explosive Knockback and Pyrelands are actually waiting for this right now.",
+    "authority": {
+     "owner_said": "What about the other optional, exciting brainstorm ideas to put into Ignition? We had a bunch of them. Perhaps it's time to select more of them to put in, either first version, or later? Certainly we need in the first version to put in everything OTHER mods need to function, for dependency. Explosive Knockback and Pyrelands are actually waiting for this right now."
+    },
+    "question": null,
+    "ts": "2026-12-02T20:23:40Z"
+   }
+  },
+  "bars": {
+   "bar:ash": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:black": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:blast": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:breathing": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:cover": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:embers": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:fan": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:fire_edge": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:fire_orders": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:fire_weather": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:hot_wall": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:plumes": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:red_sun": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:settings": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:shelter": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:shimmer": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:turning_wind": {
+    "status": "locked",
+    "text": "experience bar from tree.json, proves at stage 6",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:whole_fire": {
+    "status": "locked",
+    "text": "walk bar from tree.json, proves at stage 8",
+    "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   }
+  },
+  "causes": {},
+  "checkpoint": null,
+  "decisions": {
+   "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
+    "authority": {
+     "owner_said": "I think we already did work on Ignition did we not?"
+    },
+    "by": "BACKFILL",
+    "text": "I think we already did work on Ignition did we not?",
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "finding:RIMMANDRAKE_CENSUS_EVERY_SMOKE_WIND_GAS_MENTION_IGNITION_ABSORBS_THEM": {
+    "authority": {
+     "owner_said": "We also need to absorb ALL the many smoke, wind, and gas mentions throughout the other biomes and mods. That's a big part of this mod too... explosive knockback for example."
+    },
+    "by": "BACKFILL",
+    "text": "We also need to absorb ALL the many smoke, wind, and gas mentions throughout the other biomes and mods. That's a big part of this mod too... explosive knockback for example.",
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "finding:RIMMANDRAKE_DESIGN_EMBER_EXTREME_SIGN_AND_SWEEP_ITS_WINDOW": {
+    "authority": {
+     "owner_said": "That was some beautiful simulating you did. Well done. Keep that simulation."
+    },
+    "by": "BACKFILL",
+    "text": "That was some beautiful simulating you did. Well done. Keep that simulation.",
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "finding:RIMMANDRAKE_DESIGN_IGNITION_FIRST_VERSION_FULL_DESIGNER_PASS_IN_CODEX": {
+    "authority": {
+     "owner_said": "Don't care who lit it (though we need the functionality later for animals at the terminator who stomp on people who light fires... · It was always strange the wind in Rimworld was so laminar. · HEAT SHIMMER is amazing, must have! · I don't get that one. · On our world, it should mostly be in one direction but with a temper, and big fires make their own wind and weather as well."
+    },
+    "by": "BACKFILL",
+    "text": "Don't care who lit it (though we need the functionality later for animals at the terminator who stomp on people who light fires... · It was always strange the wind in Rimworld was so laminar. · HEAT SHIMMER is amazing, must have! · I don't get that one. · On our world, it should mostly be in one direction but with a temper, and big fires make their own wind and weather as well.",
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "finding:RIMMANDRAKE_ENACT_ALL_HOLDS_OFF_AT_RESET_ONLY_IGNITION_ADVANCES": {
+    "authority": {
+     "owner_said": "Once the system account restores (it does this first), we can switch to it and then all holds are off. One mod at a time at first, but otherwise keep no holds. We have a very cluttered field of what's allowed and not allowed. ONLY one mod first (Ignition), no other game content (art exempted). But all pipeline work, all platforms, including game access. Pushback if needed."
+    },
+    "by": "BACKFILL",
+    "text": "Once the system account restores (it does this first), we can switch to it and then all holds are off. One mod at a time at first, but otherwise keep no holds. We have a very cluttered field of what's allowed and not allowed. ONLY one mod first (Ignition), no other game content (art exempted). But all pipeline work, all platforms, including game access. Pushback if needed.",
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "finding:RIMMANDRAKE_EXPLORE_IGNITION_FIRE_SMOKE_GAS_MOD_DIVERGENT_WITH_HIM": {
+    "authority": {
+     "owner_said": "Use GPT to critique, improve and review our plans as you go."
+    },
+    "by": "BACKFILL",
+    "text": "Use GPT to critique, improve and review our plans as you go.",
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "finding:RIMMANDRAKE_LOOK_AT_IGNITION_ENGINE_PICK_IMAGES_THEN_BRING_HIM_THE_PICKS": {
+    "authority": {
+     "by_card": "Engine → Moving edge + plumes (Recommended); Long embers → Only in a visible extreme"
+    },
+    "by": "BACKFILL",
+    "text": "Engine → Moving edge + plumes (Recommended); Long embers → Only in a visible extreme",
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "finding:RIMMANDRAKE_PROVE_IGNITION_ENGINE_OFFLINE_IN_PICTURES_BEFORE_ANY_CSHARP": {
+    "authority": {
+     "owner_said": "Is there some design work we could do in the meantime perhaps? Like for Ignition, or is its 0.1.0 locked in already?"
+    },
+    "by": "BACKFILL",
+    "text": "Is there some design work we could do in the meantime perhaps? Like for Ignition, or is its 0.1.0 locked in already?",
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "finding:RIMMANDRAKE_READ_IGNITION_ABSORB_CENSUS_THEN_BRING_HIM_ITS_FORKS": {
+    "authority": {
+     "owner_said": "4) Explosive Knockback keeps what it has, but anything about smoke or lingering effects in the air go to Ignition (as well as lighting things on fire after a hot explosion washes past, unlike now) 5) If fierce fire is against a wall, the wall should begin to significantly heat up."
+    },
+    "by": "BACKFILL",
+    "text": "4) Explosive Knockback keeps what it has, but anything about smoke or lingering effects in the air go to Ignition (as well as lighting things on fire after a hot explosion washes past, unlike now) 5) If fierce fire is against a wall, the wall should begin to significantly heat up.",
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "finding:RIMMANDRAKE_REDESIGN_EMBERS_AS_ALWAYS_ON_PHYSICS_NO_THRESHOLD": {
+    "authority": {
+     "owner_said": "I support any graphics that \"tell the story.\" We don't need letters for players to realize a dangerous-looking fire... is dangerous."
+    },
+    "by": "BACKFILL",
+    "text": "I support any graphics that \"tell the story.\" We don't need letters for players to realize a dangerous-looking fire... is dangerous.",
+    "ts": "2026-12-02T20:23:40Z"
+   },
+   "q:rimmandrake-select-ignition-first-version-ideas-dependencies-first": {
+    "authority": {
+     "owner_said": "What about the other optional, exciting brainstorm ideas to put into Ignition? We had a bunch of them. Perhaps it's time to select more of them to put in, either first version, or later? Certainly we need in the first version to put in everything OTHER mods need to function, for dependency. Explosive Knockback and Pyrelands are actually waiting for this right now."
+    },
+    "by": "BACKFILL",
+    "text": "What about the other optional, exciting brainstorm ideas to put into Ignition? We had a bunch of them. Perhaps it's time to select more of them to put in, either first version, or later? Certainly we need in the first version to put in everything OTHER mods need to function, for dependency. Explosive Knockback and Pyrelands are actually waiting for this right now.",
+    "ts": "2026-12-02T20:23:40Z"
+   }
+  },
+  "events": 72,
+  "exit_claims": [],
+  "fenced": [],
+  "findings": {
+   "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
+    "accept": "none, a reading and a talk",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER",
+    "status": "open",
+    "tags": [
+     "test"
+    ],
+    "text": "When the run on RIMMANDRAKE_EXPLORE_IGNITION_FIRE_SMOKE_GAS_MOD_DIVERGENT_WITH_HIM ends: the Conductor reads design/pre_design_concepts/ignition.md whole, brings it to him in chat text (he is on his phone), and narrows the trade space with him; then the next plans. Acceptance test: none, a reading and a talk",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR": {
+    "accept": "Pass the shipped-kernel and census checks and make each locked bar's selected scene runnable. - Record each later card's evidence on the actual build. A new check catches its planted fault before acceptance.",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "Use the locked [Ignition plan](../../../design/concepts/Ignition/plan.md), the contracts, the test table and the walk stations. Start when the Conductor admits the version after its readiness list reads READY. One holder builds the complete version through the report cards with its usual stops and independent looks.",
+    "status": "open",
+    "tags": [
+     "test"
+    ],
+    "text": "Build Ignition 0.1.0 through the whole-version report-card path",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_CALIBRATE_JUDGE_BRIEFS_THEN_BUILD_IGNITION_AT_RESET": {
+    "accept": "none, not written at filing",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_CALIBRATE_JUDGE_BRIEFS_THEN_BUILD_IGNITION_AT_RESET",
+    "status": "open",
+    "tags": [
+     "live",
+     "test"
+    ],
+    "text": "Owed by the Conductor: after the system account resets at 12:00 PM PST 2026-12-02, launch the calibration of the blind_round and live_game judge briefs (both read UNTESTED; it is the one BLOCKS row left on design/concepts/Ignition/version/readiness.md after the fixer runner landed at 65a38e5237).",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_CARRY_FIVE_IGNITION_FORK_RULINGS_INTO_EVERY_HOME": {
+    "accept": "none, not written at filing",
+    "bars": [
+     "fan",
+     "blast",
+     "ash"
+    ],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": "0398ae24dce363e7c28c76cc3ad8bc2ab986acf5",
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_CARRY_FIVE_IGNITION_FORK_RULINGS_INTO_EVERY_HOME",
+    "status": "verified",
+    "tags": [],
+    "text": "Carry his five rulings on the Ignition forks (gas clouds drift on the wind, with his giant fan idea; Ignition owns soot; ash begins to bury small plants; Explosive Knockback keeps its blast, Ignition takes smoke, lingering air and ignition after a hot blast",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_CENSUS_EVERY_SMOKE_WIND_GAS_MENTION_IGNITION_ABSORBS_THEM": {
+    "accept": "none, a census that the Conductor reads; outcome check: the page and census.tsv exist. A Gemini job on Archmagi (unit rm-gemini-job-ignition_absorb) works it, started by the Conductor directly, not the Work Desktop worker",
+    "bars": [
+     "ash"
+    ],
+    "by": "BACKFILL",
+    "claim": "ignition: land full absorb census report and ignition.md pointer",
+    "class": "problem",
+    "code_sha": "b089dea55728",
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_CENSUS_EVERY_SMOKE_WIND_GAS_MENTION_IGNITION_ABSORBS_THEM",
+    "status": "claimed_fixed",
+    "tags": [],
+    "text": "Design evidence for Ignition, no mod work: the full census of every place in the repo (code, defs, design text, held biome designs included) that makes, moves, reads or promises smoke, wind, gas, fire or ash, each with its class by his rulings of 2026-11-30 (ABSORB, DECLARE, READS, STAYS, HIS)",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_DESIGN_EMBER_EXTREME_SIGN_AND_SWEEP_ITS_WINDOW": {
+    "accept": "none, not written at filing",
+    "bars": [
+     "embers",
+     "plumes"
+    ],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": "6bc5c8a1277798f08382712762ac25f85d6e4923",
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_DESIGN_EMBER_EXTREME_SIGN_AND_SWEEP_ITS_WINDOW",
+    "status": "verified",
+    "tags": [],
+    "text": "Ignition, his card answers of 9:34 PM PST 2026-12-01: the engine is the moving edge with plumes and rooms; long embers come only in a visible extreme.",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_DESIGN_IGNITION_FIRST_VERSION_FULL_DESIGNER_PASS_IN_CODEX": {
+    "accept": "none, not written at filing",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": "1099476c83944cf03b5f2269402b600e344de101",
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_DESIGN_IGNITION_FIRST_VERSION_FULL_DESIGNER_PASS_IN_CODEX",
+    "status": "verified",
+    "tags": [
+     "code"
+    ],
+    "text": "Ignition: the full Designer pass in Codex, from the concept to a locked Design Version 0.1.0 with its bars, on the scope he locked tonight (the floor plus his picks), so that Ignition is the first mod to start on the new pipeline",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_ENACT_ALL_HOLDS_OFF_AT_RESET_ONLY_IGNITION_ADVANCES": {
+    "accept": "none, not written at filing",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_ENACT_ALL_HOLDS_OFF_AT_RESET_ONLY_IGNITION_ADVANCES",
+    "status": "open",
+    "tags": [
+     "live",
+     "test",
+     "settings",
+     "art",
+     "other-mod"
+    ],
+    "text": "Carry out his ruling of about 9:35 AM PST 2026-12-02 when the system account has reset (12:00 PM PST; MEASURE it with accounts.py first).",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_EXPLORE_IGNITION_FIRE_SMOKE_GAS_MOD_DIVERGENT_WITH_HIM": {
+    "accept": "none, a design exploration put to him",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": "f545567caf91092148b89517205b79ada8b0828c",
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_EXPLORE_IGNITION_FIRE_SMOKE_GAS_MOD_DIVERGENT_WITH_HIM",
+    "status": "verified",
+    "tags": [
+     "test",
+     "other-mod"
+    ],
+    "text": "Ignition, a new mod for fire, smoke and gas (his name): a divergent design exploration with him, not a Designer pass.",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_LOOK_AT_IGNITION_ENGINE_PICK_IMAGES_THEN_BRING_HIM_THE_PICKS": {
+    "accept": "none, not written at filing",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": "No defect at 6ac0fd7e42: page a2a3ff63c3 read whole, the three pick images looked at and sent to him; he answered the card at 9:34 PM PST 2026-12-01",
+    "class": "problem",
+    "code_sha": "6ac0fd7e42",
+    "how_checked": "reading",
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_LOOK_AT_IGNITION_ENGINE_PICK_IMAGES_THEN_BRING_HIM_THE_PICKS",
+    "status": "withdrawn",
+    "tags": [
+     "test"
+    ],
+    "text": "Owed by the Conductor (told him about 8:37 PM PST 2026-12-01): when the Codex job ignition_engine ends, read design/specs/2026-12-01-ignition-engine-proof/one_page.md whole, look at each pick image in D:\\ClaudeWork\\rimmandrake\\showings\\ignition_engine_20261201 first, then bring him the three picks (fire front, plume",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_PREDICT_IGNITION_STALLS_CARD_BY_CARD_BEFORE_START": {
+    "accept": "none, not written at filing",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_PREDICT_IGNITION_STALLS_CARD_BY_CARD_BEFORE_START",
+    "status": "open",
+    "tags": [
+     "live",
+     "test"
+    ],
+    "text": "For the Gemini session on the Work Desktop, by the Conductor's order (2026-12-02): Ignition 0.1.0 will be the first mod version that the slender Maturation Pipeline carries from Preflight to the owner's walk. Predict where that run stops.",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_PROVE_IGNITION_ENGINE_OFFLINE_IN_PICTURES_BEFORE_ANY_CSHARP": {
+    "accept": "none, design evidence that he judges by looking; outcome check: the page and the three pick images exist. A Codex job on Archmagi works it, started by the Conductor",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": "a2a3ff63c3c116e9767949a253d4c29761600e32",
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_PROVE_IGNITION_ENGINE_OFFLINE_IN_PICTURES_BEFORE_ANY_CSHARP",
+    "status": "verified",
+    "tags": [
+     "test"
+    ],
+    "text": "Design evidence for Ignition, no mod work: prove the engine offline in Python and show it in pictures (design/pre_design_concepts/ignition.md says the engine is ours to prove).",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_READ_IGNITION_ABSORB_CENSUS_THEN_BRING_HIM_ITS_FORKS": {
+    "accept": "none, not written at filing",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": "No defect at df2ce66fa6: census page b089dea557 read; the five forks told to him at 9:41 PM PST 2026-12-01; he ruled all five in the window (words on this event)",
+    "class": "problem",
+    "code_sha": "df2ce66fa6",
+    "how_checked": "reading",
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_READ_IGNITION_ABSORB_CENSUS_THEN_BRING_HIM_ITS_FORKS",
+    "status": "withdrawn",
+    "tags": [
+     "code"
+    ],
+    "text": "Owed by the Conductor (told him about 8:45 PM PST 2026-12-01): when the Gemini job ignition_absorb ends, read design/specs/2026-12-01-ignition-absorb-census/one_page.md whole, bring him the counts and the forks that are his, then close the census ticket",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_READ_IGNITION_SCOPE_MENU_THEN_BRING_HIM_THE_PICK": {
+    "accept": "none, not written at filing",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_READ_IGNITION_SCOPE_MENU_THEN_BRING_HIM_THE_PICK",
+    "status": "open",
+    "tags": [
+     "code"
+    ],
+    "text": "Owed by the Conductor (told him 10:25 PM PST 2026-12-01): when Codex unit rm-codex-job-a7a79be027ad4f30955664326038d8f7 on SteveDesktop ends (check the unit by hand), read design/specs/2026-12-01-ignition-first-version/scope_menu.md whole, open it for him, and take his pick of ideas for the first version and later",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_REDESIGN_EMBERS_AS_ALWAYS_ON_PHYSICS_NO_THRESHOLD": {
+    "accept": "none, not written at filing",
+    "bars": [
+     "embers"
+    ],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": "8044086a32a37323ac215ebb161444db59e0c4d4",
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_REDESIGN_EMBERS_AS_ALWAYS_ON_PHYSICS_NO_THRESHOLD",
+    "status": "verified",
+    "tags": [],
+    "text": "Ignition: redesign embers in the kept simulator as one continuous physics with no threshold and no warning letter (his answer to the ember card, about 10:15 PM PST 2026-12-01); embers are always drawn, rise and fall in calm, arc downwind in wind; more fire gives more embers and farther travel",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_REHEARSE_NOON_HOLDS_OFF_ONLY_IGNITION_STARTS": {
+    "accept": "none, not written at filing",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_REHEARSE_NOON_HOLDS_OFF_ONLY_IGNITION_STARTS",
+    "status": "open",
+    "tags": [
+     "live",
+     "test"
+    ],
+    "text": "Rehearse the noon enactment of his ruling of 2026-12-02 on a COPY of the control store: apply the plan (advancing = Ignition, pauses and holds off), run every starter dry, and list what would start. A build, fix, test, scene or in-game run of any mod but Ignition is a LEAK",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_START_IGNITION_OFFLINE_HEAD_START_ON_WORK_DESKTOP": {
+    "accept": "none, not written at filing",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_START_IGNITION_OFFLINE_HEAD_START_ON_WORK_DESKTOP",
+    "status": "open",
+    "tags": [
+     "test",
+     "settings"
+    ],
+    "text": "For the Gemini session on the Work Desktop, by the owner's order of about 11:22 AM PST 2026-12-02 ('Get a head start on the Ignite mod'): do the builder's first OFFLINE cards of Ignition 0.1.0 as far as a macOS machine with no game can carry them, tests first.",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_WIRE_FIXER_AFTER_JUDGE_REFUSAL_ON_LIVE_PATH_IGNITION_WAITS": {
+    "accept": "none, not written at filing",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_WIRE_FIXER_AFTER_JUDGE_REFUSAL_ON_LIVE_PATH_IGNITION_WAITS",
+    "status": "open",
+    "tags": [
+     "live"
+    ],
+    "text": "The live judge service has no fixer runner: after a sound judge refusal a mod version has no next automatic act (the one BLOCKS row of Ignition 0.1.0's readiness list, read 12:50 AM PST 2026-12-02)",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_WRITE_ELEMENT_SUBTITLES_FLOWWORKS_IGNITION_HE_RULED": {
+    "accept": "none, an owed design text",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": "'FlowWorks: Earth & Water' and 'Ignition: Fire & Air'",
+    "class": "problem",
+    "code_sha": "adc34f981189",
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_WRITE_ELEMENT_SUBTITLES_FLOWWORKS_IGNITION_HE_RULED",
+    "status": "claimed_fixed",
+    "tags": [
+     "test",
+     "other-mod"
+    ],
+    "text": "Owed by the Conductor: write his ruling of about 9:08 PM PST 2026-11-30 into the designs. The two mods keep their names and each carries a subtitle of its elements: 'FlowWorks: Earth & Water' and 'Ignition: Fire & Air'.",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_WRITE_IGNITION_SCOPE_MENU_FLOOR_THEN_EVERY_IDEA": {
+    "accept": "none, not written at filing",
+    "bars": [],
+    "by": "BACKFILL",
+    "claim": null,
+    "class": "problem",
+    "code_sha": "4592166d8055bedde64369b965f03876b5a47489",
+    "proposed_fix": "not written by its filer: read item:RIMMANDRAKE_WRITE_IGNITION_SCOPE_MENU_FLOOR_THEN_EVERY_IDEA",
+    "status": "verified",
+    "tags": [
+     "code"
+    ],
+    "text": "Ignition: write one scope menu page for his pick: the floor that the waiting mods need from Ignition's first version, what he already ruled, and every other brainstorm idea with a size and a recommendation (first version, later, not worth it)",
+    "ts": "2026-12-02T20:23:40Z",
+    "version": "0.1.0"
+   }
+  },
+  "lease": null,
+  "notes": [],
+  "questions": {},
+  "reducer": 1,
+  "session": null,
+  "shards": [
+   "BACKFILL"
+  ],
+  "spend_tokens": 0,
+  "spend_usd": 0.0,
+  "stage": "preflight",
+  "superseded": [],
+  "tests": [],
+  "traps": {},
+  "version": "0.1.0"
+ }
+}

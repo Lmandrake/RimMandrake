@@ -67,17 +67,37 @@ REBUILD_S = 2400
 PHASE_S = 3600 + REBUILD_S
 
 
-def deploy_args(mods, folded=None):
+def deploy_args(mods, folded=None, root=REPO):
     """-> deploy_custom_mods.py's mod flags. A mod folded into the composed Biomes mod deploys only through
-    `--compose biomes` (deploy_custom_mods refuses `--mod` on it); the other mods of a joint walk ride `--with`.
-    folded: {source folder: (target, key)}, default read from src/RimMandrake/Biomes.compose.json."""
-    if folded is None:
-        import biomes_compose
-        folded = biomes_compose.folded_sources(os.path.join(REPO, "src"))
-    inside = [m for m in mods if m in folded]
-    if not inside:
-        return [a for m in mods for a in ("--mod", m)]
-    return ["--compose", "biomes"] + [a for m in mods if m not in folded for a in ("--with", m)]
+    `--compose biomes` (deploy_custom_mods refuses `--mod` on it); other repo mods on each mod's small list
+    (small_list.json -> build_match.list_repo_mods) ride alongside via `--with` (or `--mod` when no Biomes
+    member is present). When `folded` is explicitly passed, only `mods` and `folded` are consulted."""
+    if folded is not None:
+        inside = [m for m in mods if m in folded]
+        if not inside:
+            return [a for m in mods for a in ("--mod", m)]
+        return ["--compose", "biomes"] + [a for m in mods if m not in folded for a in ("--with", m)]
+    import biomes_compose
+    import build_match as BM
+    folded = biomes_compose.folded_sources(os.path.join(root, "src"))
+    plain, any_composed = [], False
+    for m in mods:
+        if m in folded:
+            any_composed = True
+        try:
+            entries = BM.list_repo_mods(root, m)
+        except BM.ListUnreadable:
+            entries = [{"mod": m, "composed": m in folded}]
+        if BM.composed_into(root, m):
+            any_composed = True
+        for rec in entries:
+            if rec.get("composed") or rec["mod"] in folded:
+                any_composed = True
+            elif rec["mod"] not in plain:
+                plain.append(rec["mod"])
+    if any_composed:
+        return ["--compose", "biomes"] + [a for n in plain for a in ("--with", n)]
+    return [a for n in plain for a in ("--mod", n)]
 
 class Stop(Exception):
     """A step that cannot go on: code is EX_FAULT, EX_BLIND or EX_HELD; step names it."""

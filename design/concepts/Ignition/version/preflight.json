@@ -1,0 +1,169 @@
+{
+ "mod": "Ignition",
+ "version": "0.1.0",
+ "program": "design/concepts/Ignition/version/preflight_ignition.py (zero-model)",
+ "table": "design/concepts/Ignition/version/test_table.json",
+ "at": "2026-12-02T20:22:55Z",
+ "seconds": 1.964,
+ "verdict": "refuse",
+ "refusals": 1,
+ "refusals_by_route": {
+  "Stage 3 (the bar is sound; the build is owed)": 1
+ },
+ "stage3_owed": [
+  "T_KERNEL_AND_CENSUS",
+  "sc_air_and_escape",
+  "sc_ash",
+  "sc_black",
+  "sc_blast",
+  "sc_breathing",
+  "sc_cover",
+  "sc_embers",
+  "sc_fan",
+  "sc_fire_edge",
+  "sc_fire_orders",
+  "sc_fire_weather",
+  "sc_hot_wall",
+  "sc_plumes",
+  "sc_red_sun",
+  "sc_settings",
+  "sc_shelter",
+  "sc_shimmer",
+  "sc_turning_wind",
+  "sc_whole_fire"
+ ],
+ "checks": [
+  {
+   "id": "C0_version_locked",
+   "what": "the Design Version is locked, and the test table is for it",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "VERSION.json 0.1.0, state locked",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "C1_bars_complete",
+   "what": "the table holds exactly the locked bars (version/locked_bars.json), each once",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "18 locked, 18 in table",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "C2_every_bar_has_a_test",
+   "what": "every bar names at least one deciding test, and every named test is defined",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "18 bars, 21 tests",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "C3_every_test_has_a_stage",
+   "what": "every test names a stage of 2, 4-5, 6 or 8 and each bar proves_at its highest decider",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "21 tests",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "C4_read_and_built_files_real",
+   "what": "every built test file and every non-Ignition read path exists on disk",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "60 unbuilt Ignition path(s) owed to Stage 3",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "C5_built_offline_tests_green",
+   "what": "every built offline test runs green today",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "1 built offline test(s) run",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 1.143
+  },
+  {
+   "id": "C6_stage3_build_owed",
+   "what": "Stage 3 build work owed for Ignition 0.1.0 (mod C#/XML, selftest_ignition.py, validation.py)",
+   "verdict": "refuse",
+   "refusals": [
+    "20 specified test(s) not yet built (T_KERNEL_AND_CENSUS, sc_air_and_escape, sc_ash, sc_black, sc_blast, sc_breathing, +14 more)"
+   ],
+   "evidence": "20 test(s) specified for Stage 3",
+   "smallest_fix": "Stage 3 builds src/RimMandrake/Ignition/ and its checks, then updates test_table.json",
+   "route": "Stage 3 (the bar is sound; the build is owed)",
+   "seconds": 0.0
+  },
+  {
+   "id": "C7_game_reason_written",
+   "what": "every in-game test says why an offline test cannot decide it and why it uses its tier",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "19 live tests",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "C8_small_list_tiers_and_walk_stage",
+   "what": "small_list.json, live tiers, walk_stage.json, and deploy_args use composed mandrake.rm.biomes cleanly",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "tier mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor; deploy_args=['--compose', 'biomes', '--with', 'Ignition', '--with', 'GimmeSomeSlack', '--with', 'FlowWorks', '--with', 'LuminousPigment', '--with', 'HugeThings']",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.258
+  },
+  {
+   "id": "C9_locked_files_unchanged",
+   "what": "all locked bar files match the git blob pins in version/bars.md",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "9 pins checked",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.481
+  },
+  {
+   "id": "C10_scenes_wired",
+   "what": "every scene in scenes.json is in test_table.json and decides its required bars",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "19 scenes",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "C11_judge_look_scenes_valid",
+   "what": "version/judge_look_scenes.json satisfies judge_beside.live_look for every Ignition scene",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "19 scenes",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "C12_items_real",
+   "what": "every ledger item named by test_table.json exists in the ledger",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "1 items: RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.074
+  }
+ ]
+}

@@ -4243,13 +4243,18 @@ def read_exit(root, mod, n, tt=None, game_only_bars=None, scope=None):
             terr or "it holds %s" % type(te).__name__))
     pr = _jsonl(os.path.join(d, "lane2", "planted_results.jsonl"))
     planted = [r for r in pr or [] if not _is_baseline(r) and (r.get("id") or r.get("file"))]   # a fault, not a tally
-    if not pr or pr[-1].get("tree_clean_after") is not True:
-        why.append("lane2/planted_results.jsonl %s" % ("is missing" if pr is None else
-                                                       "does not end with tree_clean_after true"))
+    if pr is None:
+        why.append("lane2/planted_results.jsonl is missing")
+    elif not pr:
+        if bars:
+            why.append("lane2/planted_results.jsonl does not end with tree_clean_after true")
+    elif pr[-1].get("tree_clean_after") is not True:
+        why.append("lane2/planted_results.jsonl does not end with tree_clean_after true")
     elif any(r.get("tree_clean_after") is False or "_bad" in r for r in pr):
         why.append("lane2/planted_results.jsonl has a row left the tree not clean (tree_clean_after false) or unreadable")
     if pr is not None and not planted:
-        why.append("lane2/planted_results.jsonl plants no fault (only a baseline): the tests were never shown to catch one")
+        if bars:
+            why.append("lane2/planted_results.jsonl plants no fault (only a baseline): the tests were never shown to catch one")
     elif pr is not None and not any(_planted_caught(r) for r in planted):
         why.append("lane2/planted_results.jsonl: none of its %d planted fault(s) was caught" % len(planted))
     edited = _edited_paths(te)
