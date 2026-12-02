@@ -1,0 +1,831 @@
+#!/usr/bin/env python3
+"""selftest_gemini_worker.py - offline tests for the Work Desktop Gemini worker.
+
+Page: design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md (12 promises, one test each).
+Pure offline simulation: ledger event fixtures, fake clock, fake `agy` script, throwaway temp dirs.
+No real model call, no network, no live settings, no live ledger write.
+"""
+import atexit
+import json
+import os
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+
+TMP = tempfile.mkdtemp(prefix="st_gemini_worker_")
+atexit.register(shutil.rmtree, TMP, True)
+os.environ["TMPDIR"] = TMP
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UTILS = os.path.join(os.path.dirname(HERE), "Utils")
+for _p in (HERE, UTILS):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import gemini_lane as GL  # noqa: E402
+import start_check as SC  # noqa: E402
+
+NOW = 1796176800.0  # 2026-12-01 18:00:00 PST (2026-12-02T02:00:00Z)
+TS_EARLY = "2026-12-01T20:00:00Z"
+TS_MID = "2026-12-02T00:00:00Z"
+TS_LATE = "2026-12-02T01:30:00Z"
+TS_FUTURE = "2026-12-05T00:00:00Z"
+
+
+def _gw():
+    import gemini_worker as GW
+    return GW
+
+
+def _ev_file(iid, title="Small offline refactor", needs="offline", provider="gemini",
+             effect="cmd:python3 src/selftest_example.py", ts=TS_EARLY):
+    ev = {
+        "event": "file",
+        "id": iid,
+        "title": title,
+        "kind": "task",
+        "needs": needs,
+        "for": "BUILD",
+        "seat": "OWNER",
+        "ts": ts,
+    }
+    if provider is not None:
+        ev["provider"] = provider
+    if effect is not None:
+        ev["effect"] = effect
+    return ev
+
+
+def _make_fake_repo(name):
+    root = os.path.join(TMP, name)
+    os.makedirs(os.path.join(root, "infrastructure", "agents", "gemini_worker"), exist_ok=True)
+    os.makedirs(os.path.join(root, "infrastructure", "state", "gemini_worker"), exist_ok=True)
+    os.makedirs(os.path.join(root, "infrastructure", "state", "items"), exist_ok=True)
+    os.makedirs(os.path.join(root, "infrastructure", "state", "code_review"), exist_ok=True)
+    os.makedirs(os.path.join(root, "src", "RimMandrake", "rimflow", "roles"), exist_ok=True)
+    with open(os.path.join(root, "infrastructure", "agents", "outside_reviewer_log.md"), "w", encoding="utf-8") as f:
+        f.write("# Outside Reviewer Log\n")
+    with open(os.path.join(root, "infrastructure", "agents", "gemini_worker", "hands_off.txt"), "w", encoding="utf-8") as f:
+        f.write("# Held files\nsrc/RimMandrake/rimflow/control.py\ndesign/specs/2026-12-01-work-router/*\n")
+    with open(os.path.join(root, "src", "RimMandrake", "rimflow", "mod_owner_hold.json"), "w", encoding="utf-8") as f:
+        json.dump({"holds": [{"mod": "Stillsand"}, {"mod": "PyrelandsMechanics"}]}, f)
+    with open(os.path.join(root, "src", "RimMandrake", "rimflow", "roles", "code_review.md"), "w", encoding="utf-8") as f:
+        f.write("# Code Review Role\nRead the file whole.\n")
+    return root
+
+
+def _write_fake_agy(path, body):
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("#!/usr/bin/env python3\n" + body)
+    os.chmod(path, os.stat(path).st_mode | stat.S_IXUSR)
+    return path
+
+
+def t_marked_ticket_selector_picks_only_eligible_gemini_offline_work():
+    GW = _gw()
+    events = [
+        _ev_file("RM_OK_FIRST", title="Fix pure parser edge case", ts=TS_EARLY),
+        _ev_file("RM_WRONG_PROV", title="Codex task", provider="codex", ts=TS_EARLY),
+        _ev_file("RM_UNMARKED", title="Unmarked task", provider=None, ts=TS_EARLY),
+        _ev_file("RM_NEEDS_LIVE", title="Live bridge check", needs="bridge", ts=TS_EARLY),
+        _ev_file("RM_NO_EFFECT", title="No check yet", effect=None, ts=TS_EARLY),
+        _ev_file("RM_DONE", title="Already finished", ts=TS_EARLY),
+        {"event": "close", "id": "RM_DONE", "sha": "abc1234", "no_code": True, "seat": "OWNER", "ts": TS_MID},
+        _ev_file("RM_BLOCKED", title="Blocked ticket", ts=TS_EARLY),
+        {"event": "block", "id": "RM_BLOCKED", "reason": "waiting on design", "seat": "BUILD", "ts": TS_MID},
+        _ev_file("RM_WAITING", title="Dated wait ticket", ts=TS_EARLY),
+        {"event": "wait", "id": "RM_WAITING", "until": TS_FUTURE, "reason": "tomorrow", "seat": "BUILD", "ts": TS_MID},
+        _ev_file("RM_CLAIMED", title="Claimed by Archmagi", ts=TS_EARLY),
+        _ev_file("RM_HANDED_BACK", title="Handed back earlier", ts=TS_EARLY),
+        _ev_file("RM_REMARKED", title="Handed back then remarked", ts=TS_EARLY),
+        {"event": "provider", "id": "RM_REMARKED", "to": "gemini", "reason": "ready again", "seat": "OWNER", "ts": TS_LATE},
+    ]
+    claims = [
+        {"event": "take", "ticket": "RM_CLAIMED", "machine": "Archmagi", "time": TS_MID, "claim_id": "c1"},
+        {"event": "take", "ticket": "RM_HANDED_BACK", "machine": "WorkDesktop", "time": TS_MID, "claim_id": "c2"},
+        {"event": "end", "ticket": "RM_HANDED_BACK", "machine": "WorkDesktop", "time": TS_MID, "claim_id": "c2",
+         "outcome": "handed_back", "reason": "needs offline"},
+        {"event": "take", "ticket": "RM_REMARKED", "machine": "WorkDesktop", "time": TS_MID, "claim_id": "c3"},
+        {"event": "end", "ticket": "RM_REMARKED", "machine": "WorkDesktop", "time": TS_MID, "claim_id": "c3",
+         "outcome": "handed_back", "reason": "was missing check"},
+    ]
+    res = GW.select_marked_tickets(events, claims, hands_off_globs=[], held_mods=[], now=NOW)
+    eligible_ids = [it.id for it in res["eligible"]]
+    assert eligible_ids == ["RM_OK_FIRST", "RM_REMARKED"], "unexpected eligible: %r" % (eligible_ids,)
+    hb_ids = [it.id for it, _why in res["hand_backs"]]
+    assert "RM_NEEDS_LIVE" in hb_ids and "RM_NO_EFFECT" in hb_ids, "expected hand-backs: %r" % (hb_ids,)
+    assert "RM_WRONG_PROV" not in hb_ids and "RM_UNMARKED" not in hb_ids, "unmarked/other provider handed back: %r" % (hb_ids,)
+
+    # Re-admission after a `needs` event updating a previously handed-back ticket to offline
+    ev_needs_fix = [
+        _ev_file("RM_NEEDS_FIXED", title="Originally bridge", needs="bridge", ts=TS_EARLY),
+        {"event": "needs", "id": "RM_NEEDS_FIXED", "seat": "DECIDE", "to": "offline", "ts": TS_LATE},
+    ]
+    claims_hb = [
+        {"event": "take", "ticket": "RM_NEEDS_FIXED", "machine": "WorkDesktop", "time": TS_MID, "claim_id": "hb1"},
+        {"event": "end", "ticket": "RM_NEEDS_FIXED", "machine": "WorkDesktop", "time": TS_MID, "claim_id": "hb1",
+         "outcome": "handed_back", "reason": "needs is 'bridge', not offline", "sha": None},
+    ]
+    res_needs = GW.select_marked_tickets(ev_needs_fix, claims_hb, hands_off_globs=[], held_mods=[], now=NOW)
+    assert [it.id for it in res_needs["eligible"]] == ["RM_NEEDS_FIXED"], res_needs
+
+
+def t_brief_carries_title_prose_outcome_check_and_rules():
+    GW = _gw()
+    events = [_ev_file("RM_BRIEF_ONE", title="Fix JSON parsing of empty lines",
+                       effect="cmd:python3 src/RimMandrake/rimflow/selftest_example.py")]
+    world = GW.replay_events(events)
+    it = world.items["RM_BRIEF_ONE"]
+    brief = GW.build_brief(it, prose="Detailed context: handle trailing newlines cleanly.")
+    assert "RM_BRIEF_ONE" in brief
+    assert "Fix JSON parsing of empty lines" in brief
+    assert "Detailed context: handle trailing newlines cleanly." in brief
+    assert "cmd:python3 src/RimMandrake/rimflow/selftest_example.py" in brief
+    assert "CLAUDE.md" in brief and "outside_reviewer.md" in brief
+    assert "Do NOT commit, push, or run `./publish`" in brief and "infrastructure/state/ledger/" in brief
+    assert "Land each finished unit with" not in brief, "brief contradicts itself on inner publishing"
+    brief_no_prose = GW.build_brief(it, prose=None)
+    assert "RM_BRIEF_ONE" in brief_no_prose and "Fix JSON parsing of empty lines" in brief_no_prose
+
+
+def t_claim_lands_before_work_and_push_race_takes_next_ticket():
+    GW = _gw()
+    repo = _make_fake_repo("claim_race")
+    claims_path = os.path.join(repo, GW.CLAIMS_REL)
+    events = [
+        _ev_file("RM_RACE_1", title="First ticket"),
+        _ev_file("RM_RACE_2", title="Second ticket"),
+    ]
+    call_log = []
+    publish_attempt = [0]
+
+    def fake_publish(message, paths):
+        publish_attempt[0] += 1
+        call_log.append(("publish", publish_attempt[0], list(paths)))
+        if publish_attempt[0] == 1:
+            return False, "CONFLICT in claims.jsonl", None
+        return True, "PUBLISHED sha999", "sha999"
+
+    def fake_sync():
+        call_log.append(("sync",))
+        with open(claims_path, "w", encoding="utf-8") as f:
+            f.write(json.dumps({
+                "event": "take", "ticket": "RM_RACE_1", "machine": "Archmagi",
+                "time": TS_MID, "claim_id": "arch-1",
+            }) + "\n")
+        return True, "SYNCED"
+
+    taken = GW.claim_next_ticket(
+        repo=repo,
+        events_reader=lambda: events,
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        publisher=fake_publish,
+        syncer=fake_sync,
+    )
+    assert taken["status"] == "claimed", taken
+    assert taken["item"].id == "RM_RACE_2", "did not move to next ticket after push race: %r" % (taken,)
+    assert call_log[0][0] == "publish" and GW.CLAIMS_REL in call_log[0][2]
+    assert ("sync",) in call_log
+    recs = GW.read_claims(claims_path)
+    assert any(r.get("event") == "take" and r.get("ticket") == "RM_RACE_2" and r.get("machine") == "WorkDesktop" for r in recs)
+
+    # Now verify end record written cleanly
+    GW.append_claim_end(claims_path, ticket="RM_RACE_2", machine="WorkDesktop", claim_id=taken["claim_id"],
+                        now=NOW + 60, outcome="landed", reason="fix landed", sha="deadbeef")
+    recs2 = GW.read_claims(claims_path)
+    state = GW.replay_claims(recs2)
+    assert "RM_RACE_2" not in state["active"], "ended claim still active: %r" % (state,)
+    assert state["landed"][-1]["sha"] == "deadbeef"
+
+    # Also verify post-rebase race: if another worker's take precedes ours in claims.jsonl, we yield
+    claims_path2 = os.path.join(repo, "claims_rebase.jsonl")
+    with open(claims_path2, "w", encoding="utf-8") as f:
+        f.write(json.dumps({"event": "take", "ticket": "RM_X", "machine": "Archmagi", "time": TS_MID, "claim_id": "a1"}) + "\n")
+        f.write(json.dumps({"event": "take", "ticket": "RM_X", "machine": "WorkDesktop", "time": TS_LATE, "claim_id": "w1"}) + "\n")
+    assert not GW.claim_is_winner(GW.read_claims(claims_path2), "RM_X", "w1")
+    assert GW.claim_is_winner(GW.read_claims(claims_path2), "RM_X", "a1")
+
+    # Even if a rebase merges two takes and publish returns ok=True, the later worker yields and takes next ticket
+    repo2 = _make_fake_repo("claim_rebase_race")
+    claims_path3 = os.path.join(repo2, GW.CLAIMS_REL)
+    pub_calls = [0]
+
+    def fake_publish_rebase(msg, paths):
+        pub_calls[0] += 1
+        if pub_calls[0] == 1:
+            existing = open(claims_path3, encoding="utf-8").read()
+            rival = json.dumps({"event": "take", "ticket": "RM_RACE_1", "machine": "Archmagi", "time": TS_MID, "claim_id": "arch_earlier"}) + "\n"
+            with open(claims_path3, "w", encoding="utf-8") as f:
+                f.write(rival + existing)
+        return True, "PUBLISHED sha_rb", "sha_rb"
+
+    res2 = GW.claim_next_ticket(
+        repo=repo2,
+        events_reader=lambda: events,
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        publisher=fake_publish_rebase,
+        syncer=lambda: (True, "SYNCED"),
+        hands_off_globs=[],
+        held_mods=[],
+    )
+    assert res2["status"] == "claimed" and res2["item"].id == "RM_RACE_2", res2
+    # Yielding a lost race must NOT poison RM_RACE_1 with handed_back: if winner leaves it, RM_RACE_1 is eligible again
+    recs_after_yield = GW.read_claims(claims_path3)
+    st_yield = GW.replay_claims(recs_after_yield)
+    assert "RM_RACE_1" not in st_yield["last_hand_back_ts"], st_yield
+    assert not st_yield["handed_back"], st_yield
+    recs_winner_left = recs_after_yield + [
+        {"event": "end", "ticket": "RM_RACE_1", "machine": "Archmagi", "time": TS_LATE, "claim_id": "arch_earlier",
+         "outcome": "left", "reason": "stopped", "sha": None, "log_lines_delta": 1},
+    ]
+    sel_again = GW.select_marked_tickets(events, recs_winner_left, hands_off_globs=[], held_mods=[], now=NOW)
+    assert any(it.id == "RM_RACE_1" for it in sel_again["eligible"]), sel_again
+
+    # Publish failure on a fix commit must revert changed files AND call resetter before recording left
+    repo3 = _make_fake_repo("claim_pub_fail")
+    rev_called = []
+    rst_called = []
+    pub_idx = [0]
+
+    def pub_fail_fix(msg, paths):
+        pub_idx[0] += 1
+        if pub_idx[0] == 2:
+            return False, "DOOR CHECK RED", None
+        return True, "PUBLISHED sha_ok", "sha_ok"
+
+    out_pf = GW.run_one_pass(
+        repo=repo3,
+        state_dir=os.path.join(TMP, "state_pf"),
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: (True, "SYNCED"),
+        events_reader=lambda: [_ev_file("RM_PF_1", title="Fix publish failure handling")],
+        publisher=pub_fail_fix,
+        session_runner=lambda p, m, c, s: {"rc": 0, "answer": "fixed"},
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        effect_runner=lambda eff, r: ("holds", "ok"),
+        changed_files_reader=lambda: ["src/RimMandrake/rimflow/foo.py"],
+        reverter=lambda ps: rev_called.extend(ps),
+        resetter=lambda: rst_called.append(1),
+    )
+    assert out_pf["action"] == "left", out_pf
+    assert rev_called == ["src/RimMandrake/rimflow/foo.py"], rev_called
+    assert rst_called == [1], rst_called
+
+
+def t_refusals_hand_back_unworkable_tickets_in_code():
+    GW = _gw()
+    held_mods = ["Contagion", "Stillsand", "PyrelandsMechanics"]
+    cases = [
+        ("missing check", _ev_file("RM_R1", effect=None), "", "outcome check"),
+        ("needs bridge", _ev_file("RM_R2", needs="bridge"), "", "offline"),
+        ("live game", _ev_file("RM_R3", title="Verify on live game ArchBig"), "", "live game"),
+        ("deploy", _ev_file("RM_R4", title="Run deploy_custom_mods to install"), "", "deploy"),
+        ("windows build", _ev_file("RM_R5", title="Build C# dll with dotnet.exe"), "", "Windows build"),
+        ("systemd unit", _ev_file("RM_R6", title="Install systemd timer unit"), "", "systemd"),
+        ("control store", _ev_file("RM_R7", title="Switch ./pipe off in control store"), "", "control store"),
+        ("account plan", _ev_file("RM_R8", title="Update account plan limits"), "", "account plan"),
+        ("art install", _ev_file("RM_R9", title="Run art install for new sprites"), "", "art install"),
+        ("held mod", _ev_file("RM_R10", title="Fix Stillsand sand dune tuning"), "", "held mod"),
+        ("faction work", _ev_file("RM_R11", title="Implement RimUtinni faction work tribes"), "", "faction"),
+    ]
+    for label, ev, prose, needle in cases:
+        it = GW.replay_events([ev]).items[ev["id"]]
+        why = GW.refusal_reason(it, prose=prose, held_mods=held_mods)
+        assert why is not None and needle.lower() in why.lower(), "case %s: got %r (wanted %r)" % (label, why, needle)
+
+    ok_ev = _ev_file("RM_GOOD", title="Add offline unit test for parser")
+    ok_it = GW.replay_events([ok_ev]).items["RM_GOOD"]
+    assert GW.refusal_reason(ok_it, prose="Pure Python helper under rimflow.", held_mods=held_mods) is None
+
+    # Verify hand_back writes both claims.jsonl and outside_reviewer_log.md
+    repo = _make_fake_repo("refusal_hb")
+    bad_it = GW.replay_events([cases[0][1]]).items["RM_R1"]
+    GW.record_hand_back(repo, bad_it.id, "WorkDesktop", NOW, "no outcome check on marked ticket")
+    recs = GW.read_claims(os.path.join(repo, GW.CLAIMS_REL))
+    assert any(r.get("ticket") == "RM_R1" and r.get("outcome") == "handed_back" for r in recs)
+    log_text = open(os.path.join(repo, GW.LOG_REL), encoding="utf-8").read()
+    assert "RM_R1" in log_text and "HANDED BACK" in log_text
+
+
+def t_hands_off_blocks_landing_and_reads_fresh_after_sync_and_before_land():
+    GW = _gw()
+    repo = _make_fake_repo("hands_off")
+    ho_path = os.path.join(repo, GW.HANDS_OFF_REL)
+    globs = GW.read_hands_off(ho_path)
+    assert GW.matching_hands_off(["src/RimMandrake/rimflow/control.py"], globs) == ["src/RimMandrake/rimflow/control.py"]
+    assert GW.matching_hands_off(["design/specs/2026-12-01-work-router/design.md"], globs) == [
+        "design/specs/2026-12-01-work-router/design.md"
+    ]
+    assert GW.matching_hands_off(["src/RimMandrake/rimflow/gemini_worker.py"], globs) == []
+    assert GW.matching_hands_off([".claude/hooks/check.py"], [".claude/hooks/*"]) == [".claude/hooks/check.py"]
+
+    # Dynamic re-read before landing catches a hands_off glob added AFTER sync and BEFORE landing
+    reads = []
+    published = []
+    reverted = []
+    fresh_reads = [0]
+    events = [_ev_file("RM_HO_1", title="Touch newly_held.py")]
+
+    def fake_sync():
+        reads.append("sync")
+        return True, "SYNCED"
+
+    def fake_publish(msg, paths):
+        published.append((msg, list(paths)))
+        return True, "PUBLISHED sha1", "sha1"
+
+    def fake_agy(prompt, model, cwd, state_dir):
+        with open(ho_path, "a", encoding="utf-8") as f:
+            f.write("src/RimMandrake/rimflow/newly_held.py\n")
+        return {"rc": 0, "changed_files": ["src/RimMandrake/rimflow/newly_held.py"], "answer": "edited"}
+
+    def fake_fresh(*a, **k):
+        fresh_reads[0] += 1
+        return {"verdict": "CLEAN", "records": []}
+
+    def fake_revert(paths):
+        reverted.extend(paths)
+
+    out = GW.run_one_pass(
+        repo=repo,
+        state_dir=os.path.join(TMP, "state_ho"),
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=fake_sync,
+        events_reader=lambda: events,
+        publisher=fake_publish,
+        session_runner=fake_agy,
+        fresh_reader=fake_fresh,
+        effect_runner=lambda eff, r: ("holds", "ok"),
+        reverter=fake_revert,
+        changed_files_reader=lambda: ["src/RimMandrake/rimflow/newly_held.py"],
+    )
+    assert out["action"] == "handed_back", out
+    assert "newly_held.py" in out["reason"], out
+    assert fresh_reads[0] == 0, "fresh read ran despite pre-landing hands_off hit"
+    assert reverted == ["src/RimMandrake/rimflow/newly_held.py"], reverted
+    for _msg, paths in published:
+        assert "src/RimMandrake/rimflow/newly_held.py" not in paths, "held file was published: %r" % (paths,)
+
+
+def t_two_stalled_sessions_hand_back_the_ticket():
+    GW = _gw()
+    claims = [
+        {"event": "take", "ticket": "RM_STALL", "machine": "WorkDesktop", "time": TS_EARLY, "claim_id": "s1"},
+        {"event": "end", "ticket": "RM_STALL", "machine": "WorkDesktop", "time": TS_EARLY, "claim_id": "s1",
+         "outcome": "left", "reason": "timed out", "sha": None, "log_lines_delta": 0},
+        {"event": "take", "ticket": "RM_STALL", "machine": "WorkDesktop", "time": TS_MID, "claim_id": "s2"},
+        {"event": "end", "ticket": "RM_STALL", "machine": "WorkDesktop", "time": TS_MID, "claim_id": "s2",
+         "outcome": "left", "reason": "no progress", "sha": None, "log_lines_delta": 0},
+    ]
+    st = GW.replay_claims(claims)
+    assert st["stalled_streak"].get("RM_STALL") == 2, st
+    events = [_ev_file("RM_STALL", title="Stalled ticket")]
+    sel = GW.select_marked_tickets(events, claims, hands_off_globs=[], held_mods=[], now=NOW)
+    assert not sel["eligible"], sel
+    assert any(it.id == "RM_STALL" and "two sessions" in why.lower() for it, why in sel["hand_backs"]), sel
+
+    # Control: if the second session wrote a new log line, streak resets to 0
+    claims_prog = list(claims)
+    claims_prog[-1] = dict(claims[-1], log_lines_delta=1)
+    st2 = GW.replay_claims(claims_prog)
+    assert st2["stalled_streak"].get("RM_STALL", 0) == 0, st2
+
+    # Leaving a ticket after writing to outside_reviewer_log.md must NOT revert LOG_REL and MUST publish LOG_REL
+    repo_left = _make_fake_repo("left_log_keep")
+    reverted_left = []
+    pub_left = []
+
+    def sess_writes_log(prompt, model, cwd, sdir):
+        GW.append_log_entry(cwd, "RM_LEFT_LOG   2026-12-01 18:00 PST", ["tried fixing, hit snag"])
+        return {"rc": 0, "answer": "partial"}
+
+    out_left = GW.run_one_pass(
+        repo=repo_left,
+        state_dir=os.path.join(TMP, "state_left_log"),
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: (True, "SYNCED"),
+        events_reader=lambda: [_ev_file("RM_LEFT_LOG", title="Partial progress")],
+        publisher=lambda m, p: pub_left.append((m, list(p))) or (True, "PUBLISHED sha_l", "sha_l"),
+        session_runner=sess_writes_log,
+        effect_runner=lambda eff, r: ("fails", "still failing"),
+        changed_files_reader=lambda: [GW.LOG_REL, "docs/note.md"],
+        reverter=lambda ps: reverted_left.extend(ps),
+    )
+    assert out_left["action"] == "left", out_left
+    assert GW.LOG_REL not in reverted_left, reverted_left
+    assert any(GW.LOG_REL in paths for _m, paths in pub_left), pub_left
+
+
+def t_signed_out_agy_writes_one_line_and_stops():
+    GW = _gw()
+    repo = _make_fake_repo("signed_out")
+    fake_agy = _write_fake_agy(
+        os.path.join(TMP, "agy_signed_out.py"),
+        "import sys\nsys.stderr.write('Fetching available models...\\rError: Please sign in to view available models.\\n')\nsys.exit(1)\n",
+    )
+    ok, line = GW.check_agy_signin(agy_bin=fake_agy)
+    assert not ok and "signed out" in line.lower() and "Please sign in" in line, (ok, line)
+
+    synced = []
+    lines = []
+    out = GW.run_one_pass(
+        repo=repo,
+        state_dir=os.path.join(TMP, "state_so"),
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        signin_check=lambda: GW.check_agy_signin(agy_bin=fake_agy),
+        syncer=lambda: synced.append(1) or (True, "SYNCED"),
+        events_reader=lambda: [],
+        publisher=lambda m, p: (True, "ok", "sha"),
+        printer=lines.append,
+    )
+    assert out["action"] == "signed_out", out
+    assert not synced, "signed-out worker synced the repo"
+    assert len(lines) == 1 and "signed out" in lines[0].lower(), lines
+
+
+def t_stop_file_ends_cleanly_and_waits_until_removed():
+    GW = _gw()
+    repo = _make_fake_repo("stop_file")
+    stop_path = os.path.join(repo, GW.STOP_REL)
+    with open(stop_path, "w", encoding="utf-8") as f:
+        f.write("owner requested pause\n")
+
+    events = [_ev_file("RM_STOP_1", title="Should not be claimed while STOP exists")]
+    claimed = []
+    published = []
+    lines = []
+    out = GW.run_one_pass(
+        repo=repo,
+        state_dir=os.path.join(TMP, "state_stop"),
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: (True, "SYNCED"),
+        events_reader=lambda: events,
+        publisher=lambda m, p: published.append((m, p)) or (True, "ok", "sha"),
+        session_runner=lambda *a, **k: claimed.append(1) or {"rc": 0},
+        printer=lines.append,
+    )
+    assert out["action"] == "stopped", out
+    assert not claimed, "claimed a ticket while STOP existed"
+    assert not published, "landed commits while STOP existed"
+    assert os.path.isfile(os.path.join(TMP, "state_stop", "where.json"))
+
+    # Remove STOP -> next pass proceeds
+    os.remove(stop_path)
+    out2 = GW.run_one_pass(
+        repo=repo,
+        state_dir=os.path.join(TMP, "state_stop"),
+        machine="WorkDesktop",
+        now_fn=lambda: NOW + 300,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: (True, "SYNCED"),
+        events_reader=lambda: [],
+        publisher=lambda m, p: published.append((m, p)) or (True, "ok", "sha"),
+    )
+    assert out2["action"] == "idle", out2
+
+
+def t_loop_runs_fresh_agy_session_with_storage_outside_repo_and_default_model():
+    GW = _gw()
+    repo = _make_fake_repo("loop_fresh")
+    state_dir = os.path.join(TMP, "agent_storage_root", "gemini_worker")
+    argv_log = os.path.join(TMP, "agy_argv.json")
+    fake_agy = _write_fake_agy(
+        os.path.join(TMP, "agy_fake_work.py"),
+        "import json, os, sys\n"
+        "if len(sys.argv) > 1 and sys.argv[1] == 'models':\n"
+        "    print('gemini-4-neon-high')\n"
+        "    sys.exit(0)\n"
+        "open(%r, 'w').write(json.dumps(sys.argv[1:]))\n"
+        "print('SESSION DONE')\n" % (argv_log,),
+    )
+    assert GW.resolve_model(env={}) == GL.DEFAULT_MODEL
+    # Verify no account/key/host is named in worker source
+    src_text = open(os.path.join(HERE, "gemini_worker.py"), encoding="utf-8").read()
+    for forbidden in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "us-gov.", "aiplatform.googleapis.com"):
+        assert forbidden not in src_text, "forbidden credential/host literal in gemini_worker.py: %s" % forbidden
+
+    res = GW.invoke_agy_session(
+        prompt="Work ticket RM_TEST",
+        model=GW.resolve_model(env={}),
+        cwd=repo,
+        session_dir=os.path.join(state_dir, "sessions", "RM_TEST"),
+        agy_bin=fake_agy,
+    )
+    assert res["rc"] == 0, res
+    argv = json.loads(open(argv_log, encoding="utf-8").read())
+    assert "--print" in argv and "--continue" not in argv, argv
+    assert "--model" in argv and argv[argv.index("--model") + 1] == GL.DEFAULT_MODEL, argv
+    assert os.path.isfile(os.path.join(state_dir, "sessions", "RM_TEST", "prompt.md"))
+    assert os.path.isfile(os.path.join(state_dir, "sessions", "RM_TEST", "answer.md"))
+    # Ensure nothing was written under repo ledger or repo root scratch
+    assert not os.path.exists(os.path.join(repo, "infrastructure", "state", "ledger"))
+
+    # End-to-end happy path: claim -> fresh agy session -> fresh blind read -> outcome check -> land fix + STATUS.md
+    e2e_repo = _make_fake_repo("e2e_happy")
+    e2e_events = [_ev_file("RM_E2E_1", title="Fix pure helper")]
+    e2e_pub = []
+    e2e_fr = []
+
+    def e2e_publish(msg, paths):
+        e2e_pub.append((msg, list(paths)))
+        sha = "1234567890" if "work desktop gemini worker fix" in msg else "abcdef1234"
+        return True, "PUBLISHED " + sha, sha
+
+    def e2e_session(prompt, model, cwd, sdir):
+        target = os.path.join(cwd, "src", "RimMandrake", "rimflow", "helper_fix.py")
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "w", encoding="utf-8") as f:
+            f.write("def fixed():\n    return 42\n")
+        return {"rc": 0, "answer": "done"}
+
+    def e2e_fresh_read(repo_, ch, bp, tf, mn, sd):
+        e2e_fr.append(list(ch))
+        return {"verdict": "CLEAN", "reads": 1, "records": []}
+
+    e2e_out = GW.run_one_pass(
+        repo=e2e_repo,
+        state_dir=os.path.join(TMP, "state_e2e"),
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: (True, "SYNCED"),
+        events_reader=lambda: e2e_events,
+        publisher=e2e_publish,
+        session_runner=e2e_session,
+        fresh_reader=e2e_fresh_read,
+        effect_runner=lambda eff, r: ("holds", "all green"),
+        changed_files_reader=lambda: ["src/RimMandrake/rimflow/helper_fix.py"],
+    )
+    assert e2e_out["action"] == "landed" and e2e_out["sha"] == "1234567890", e2e_out
+    assert e2e_fr == [["src/RimMandrake/rimflow/helper_fix.py"]], e2e_fr
+    assert len(e2e_pub) == 3, "expected claim + fix + end/status publishes, got %r" % (e2e_pub,)
+    status_md = open(os.path.join(e2e_repo, GW.STATUS_REL), encoding="utf-8").read()
+    assert "RM_E2E_1" in status_md and "1234567890" in status_md, status_md
+
+    # Storage guard refuses path inside repo or $HOME top-level
+    for bad in (os.path.join(repo, "state"), os.path.expanduser("~")):
+        raised = False
+        try:
+            GW.validate_state_dir(bad, repo=repo)
+        except ValueError:
+            raised = True
+        assert raised, "validate_state_dir accepted forbidden path: %s" % bad
+
+
+def t_fresh_read_runs_once_beside_code_fix_without_diff_or_ticket():
+    GW = _gw()
+    repo = _make_fake_repo("fresh_read")
+    fixed_file = "src/RimMandrake/rimflow/sample_mod.py"
+    boundary_file = "design/specs/2026-12-01-sample/boundary.md"
+    test_file = "src/RimMandrake/rimflow/selftest_sample.py"
+    for rel, txt in ((fixed_file, "def f():\n    return 1\n"),
+                     (boundary_file, "# Sample\n## PROMISES\n- **f_returns_one.**\n"),
+                     (test_file, "def main():\n    return 0\n")):
+        p = os.path.join(repo, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(txt)
+
+    seen_prompts = []
+    review_calls = []
+
+    def fake_agy(prompt, model, cwd, session_dir):
+        seen_prompts.append(prompt)
+        return {"rc": 0, "answer": "VERDICT: CLEAN\nNo significant faults found."}
+
+    def fake_review_status(action, path):
+        review_calls.append((action, path))
+        return True, "CLEAN recorded"
+
+    out = GW.run_fresh_read(
+        repo=repo,
+        changed_files=[fixed_file],
+        boundary_pages=[boundary_file],
+        test_files=[test_file],
+        model=GL.DEFAULT_MODEL,
+        state_dir=os.path.join(TMP, "state_fr"),
+        agy_runner=fake_agy,
+        review_status_runner=fake_review_status,
+    )
+    assert len(seen_prompts) == 1, "fresh read must run exactly once, got %d" % len(seen_prompts)
+    prompt = seen_prompts[0]
+    assert fixed_file in prompt and boundary_file in prompt and test_file in prompt
+    assert "code_review.md" in prompt
+    assert "git diff" not in prompt.lower() and "reasoning" not in prompt.lower()
+    assert out["verdict"] == "CLEAN" and out["reads"] == 1
+    assert ("mark-clean", fixed_file) in review_calls
+    assert not os.path.exists(os.path.join(repo, "infrastructure", "state", "ledger"))
+
+    # Fault case: records flag and still never runs a third read (reads == 1)
+    seen_prompts.clear()
+    review_calls.clear()
+
+    def fake_agy_fault(prompt, model, cwd, session_dir):
+        seen_prompts.append(prompt)
+        return {"rc": 0, "answer": "VERDICT: FAULT\nFixed edge case and flagged."}
+
+    out2 = GW.run_fresh_read(
+        repo=repo,
+        changed_files=[fixed_file],
+        boundary_pages=[boundary_file],
+        test_files=[test_file],
+        model=GL.DEFAULT_MODEL,
+        state_dir=os.path.join(TMP, "state_fr2"),
+        agy_runner=fake_agy_fault,
+        review_status_runner=fake_review_status,
+    )
+    assert len(seen_prompts) == 1 and out2["verdict"] == "FAULT" and out2["reads"] == 1
+    assert ("flag", fixed_file) in review_calls
+    # Selftest files must not be flagged when a non-test code file was also changed
+    review_calls.clear()
+    out_nt = GW.run_fresh_read(
+        repo=repo,
+        changed_files=[fixed_file, test_file],
+        boundary_pages=[boundary_file],
+        test_files=[test_file],
+        model=GL.DEFAULT_MODEL,
+        state_dir=os.path.join(TMP, "state_fr_nt"),
+        agy_runner=fake_agy_fault,
+        review_status_runner=fake_review_status,
+    )
+    assert ("flag", fixed_file) in review_calls and ("flag", test_file) not in review_calls, review_calls
+
+    # Missing explicit VERDICT line must be UNMEASURED (never silently CLEAN)
+    out_missing = GW.run_fresh_read(
+        repo=repo,
+        changed_files=[fixed_file],
+        boundary_pages=[boundary_file],
+        test_files=[test_file],
+        model=GL.DEFAULT_MODEL,
+        state_dir=os.path.join(TMP, "state_fr_miss"),
+        agy_runner=lambda p, m, c, s: {"rc": 0, "answer": "Looks fine but omitted verdict tag."},
+        review_status_runner=fake_review_status,
+    )
+    assert out_missing["verdict"] == "UNMEASURED", out_missing
+
+    # Unmodified boundary.md discovery via boundary_pages.d
+    b_real, t_real = GW.find_related_boundary_and_tests(GW.REPO, ["src/RimMandrake/rimflow/gemini_worker.py"])
+    assert "design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md" in b_real, b_real
+    assert "src/RimMandrake/rimflow/selftest_gemini_worker.py" in t_real, t_real
+
+    # End-to-end wiring: run_one_pass runs fresh read before fix commit, records status AFTER fix commit,
+    # and refuses to land if fresh read verdict is UNMEASURED
+    fr_calls = []
+    call_order = []
+    events = [_ev_file("RM_FR_CODE", title="Fix sample_mod.py")]
+    GW.run_one_pass(
+        repo=repo,
+        state_dir=os.path.join(TMP, "state_fr_e2e"),
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: (True, "SYNCED"),
+        events_reader=lambda: events,
+        publisher=lambda msg, paths: (call_order.append(("pub", list(paths))) or (True, "PUBLISHED sha_fr", "sha_fr")),
+        session_runner=lambda p, m, c, s: {"rc": 0, "answer": "fixed"},
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: (
+            fr_calls.append(list(ch)) or call_order.append(("fresh_read", list(ch)))
+            or {"verdict": "CLEAN", "reads": 1, "records": [], "code_files": list(ch)}
+        ),
+        review_status_runner=lambda act, rel: (call_order.append(("status", act, rel)) or (True, "OK")),
+        effect_runner=lambda eff, r: ("holds", "ok"),
+        changed_files_reader=lambda: [fixed_file],
+    )
+    assert fr_calls == [[fixed_file]], fr_calls
+    kinds = [c[0] for c in call_order]
+    assert kinds.index("fresh_read") < kinds.index("status"), call_order
+    # The fix publish must precede review_status_runner so code_review_status.py sees committed bytes
+    fix_pub_idx = next(i for i, c in enumerate(call_order) if c[0] == "pub" and fixed_file in c[1])
+    status_idx = kinds.index("status")
+    assert fix_pub_idx < status_idx, call_order
+
+    # UNMEASURED fresh read refuses to land and reverts changed files
+    reverted_unm = []
+    repo_unm = _make_fake_repo("fr_unmeasured")
+    out_unm = GW.run_one_pass(
+        repo=repo_unm,
+        state_dir=os.path.join(TMP, "state_fr_unm"),
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: (True, "SYNCED"),
+        events_reader=lambda: [_ev_file("RM_FR_UNM", title="Unmeasured fresh read")],
+        publisher=lambda msg, paths: (True, "PUBLISHED sha_u", "sha_u"),
+        session_runner=lambda p, m, c, s: {"rc": 0, "answer": "fixed"},
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "UNMEASURED", "reads": 1, "records": []},
+        effect_runner=lambda eff, r: ("holds", "ok"),
+        changed_files_reader=lambda: [fixed_file],
+        reverter=lambda ps: reverted_unm.extend(ps),
+    )
+    assert out_unm["action"] == "left", out_unm
+    assert reverted_unm == [fixed_file], reverted_unm
+
+
+def t_status_file_reports_pass_and_lands_only_on_results():
+    GW = _gw()
+    repo = _make_fake_repo("status_test")
+    claims = [
+        {"event": "take", "ticket": "RM_LANDED", "machine": "WorkDesktop", "time": "2026-12-02T01:00:00Z", "claim_id": "c1"},
+        {"event": "end", "ticket": "RM_LANDED", "machine": "WorkDesktop", "time": "2026-12-02T01:20:00Z", "claim_id": "c1",
+         "outcome": "landed", "reason": "done", "sha": "abc1234567"},
+        {"event": "take", "ticket": "RM_HB", "machine": "WorkDesktop", "time": "2026-12-02T01:30:00Z", "claim_id": "c2"},
+        {"event": "end", "ticket": "RM_HB", "machine": "WorkDesktop", "time": "2026-12-02T01:31:00Z", "claim_id": "c2",
+         "outcome": "handed_back", "reason": "no outcome check on marked ticket"},
+    ]
+    md = GW.render_status(
+        last_pass_epoch=NOW,
+        ticket_in_hand=None,
+        claims_records=claims,
+        waiting_for_conductor=["RM_HB: no outcome check on marked ticket"],
+    )
+    assert "PST" in md or "PDT" in md, md
+    assert "RM_LANDED" in md and "abc1234567" in md, md
+    assert "RM_HB" in md and "no outcome check on marked ticket" in md, md
+    assert "Ticket in hand" in md and "none" in md, md
+
+    # No-op pass must NOT land STATUS.md
+    published = []
+    out = GW.run_one_pass(
+        repo=repo,
+        state_dir=os.path.join(TMP, "state_noop"),
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: (True, "SYNCED"),
+        events_reader=lambda: [],
+        publisher=lambda m, p: published.append((m, list(p))) or (True, "ok", "sha"),
+    )
+    assert out["action"] == "idle", out
+    assert not published, "no-op pass landed STATUS.md: %r" % (published,)
+
+    # Hand-back pass DOES land STATUS.md alongside claims + log
+    events = [_ev_file("RM_NEEDS_CHECK", effect=None)]
+    out2 = GW.run_one_pass(
+        repo=repo,
+        state_dir=os.path.join(TMP, "state_noop"),
+        machine="WorkDesktop",
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: (True, "SYNCED"),
+        events_reader=lambda: events,
+        publisher=lambda m, p: published.append((m, list(p))) or (True, "ok", "sha"),
+    )
+    assert out2["action"] == "handed_back", out2
+    assert published and any(GW.STATUS_REL in paths for _m, paths in published), published
+
+
+def t_work_router_starters_refuse_gemini_marked_tickets():
+    GW = _gw()
+    events = [_ev_file("RM_GEM_ONLY", provider="gemini")]
+    world = GW.replay_events(events)
+    it = world.items["RM_GEM_ONLY"]
+    for other in ("claude", "codex"):
+        park = SC.check(world.items, it, NOW, starter=other)
+        assert park is not None and park.kind == "ordered" and "gemini" in park.why, (other, park)
+        ref = SC.refusal(it.id, park, "claim")
+        assert "--despite-park" in ref and "Nothing passes an order" in ref, ref
+    assert SC.check(world.items, it, NOW, starter="gemini") is None
+
+
+def main():
+    tests = (
+        t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
+        t_brief_carries_title_prose_outcome_check_and_rules,
+        t_claim_lands_before_work_and_push_race_takes_next_ticket,
+        t_refusals_hand_back_unworkable_tickets_in_code,
+        t_hands_off_blocks_landing_and_reads_fresh_after_sync_and_before_land,
+        t_two_stalled_sessions_hand_back_the_ticket,
+        t_signed_out_agy_writes_one_line_and_stops,
+        t_stop_file_ends_cleanly_and_waits_until_removed,
+        t_loop_runs_fresh_agy_session_with_storage_outside_repo_and_default_model,
+        t_fresh_read_runs_once_beside_code_fix_without_diff_or_ticket,
+        t_status_file_reports_pass_and_lands_only_on_results,
+        t_work_router_starters_refuse_gemini_marked_tickets,
+    )
+    bad = 0
+    for fn in tests:
+        try:
+            fn()
+            print("PASS %s" % fn.__name__)
+        except Exception as exc:  # noqa: BLE001
+            bad += 1
+            print("FAIL %s: %s: %s" % (fn.__name__, type(exc).__name__, exc))
+    print("%d of %d pass" % (len(tests) - bad, len(tests)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -181,6 +181,10 @@
    "n": 2,
    "why": "rings a seat did not take: an alarm about the seat, no item is charged and the ring goes on"
   },
+  "src/RimMandrake/rimflow/gemini_worker.py::select_marked_tickets::cstate['stalled_streak'].get(it.id, 0) >= STALL_STREAK_COUNT": {
+   "n": 1,
+   "why": "hands a marked ticket back to the Conductor (never closes or fails it) after two consecutive sessions leave with no landed commit and no new log entry, guarding the Gemini allowance per plan.md"
+  },
   "src/RimMandrake/rimflow/left_open_continue.py::plan::len(done) >= MAX_PER_DAY": {
    "n": 1,
    "why": "`done` is today(), which leaves out refused, never started and killed continuations (failure_class)"

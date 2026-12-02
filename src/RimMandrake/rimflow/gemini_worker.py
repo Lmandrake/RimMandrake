@@ -1,0 +1,1277 @@
+#!/usr/bin/env python3
+"""gemini_worker.py - Work Desktop perpetual Gemini worker for Conductor-marked tickets.
+
+Page: design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md
+Plan: design/specs/2026-12-01-work-desktop-gemini-worker/plan.md
+Selftest: src/RimMandrake/rimflow/selftest_gemini_worker.py
+
+Takes only open tickets whose provider is `gemini` (plus the four outside-reviewer job kinds when invoked by the role
+file), hands back unworkable tickets in code, lands claims before work starts, runs one fresh `agy` session per ticket
+with state under the machine's agent storage root, runs one fresh blind read beside each code fix before landing, and
+maintains `infrastructure/agents/gemini_worker/STATUS.md` (landed only with results, never on no-op passes).
+Writes nothing under `infrastructure/state/ledger/` and closes no tickets.
+
+    python3 src/RimMandrake/rimflow/gemini_worker.py select       # list eligible & hand-back marked tickets
+    python3 src/RimMandrake/rimflow/gemini_worker.py once         # run one pass
+    python3 src/RimMandrake/rimflow/gemini_worker.py run          # perpetual loop (for launchd)
+    python3 src/RimMandrake/rimflow/gemini_worker.py status       # render STATUS.md to stdout
+"""
+import argparse
+import datetime as dt
+import fnmatch
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import uuid
+from zoneinfo import ZoneInfo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+UTILS = os.path.join(REPO, "src", "RimMandrake", "Utils")
+for _p in (HERE, UTILS):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import boundary_check as BC  # noqa: E402
+import code_review_status as CRS  # noqa: E402
+import gemini_lane as GL  # noqa: E402
+import list_effect as LE  # noqa: E402
+import model as rim_model  # noqa: E402
+import start_check as SC  # noqa: E402
+import time_budget  # noqa: E402
+
+PAC_TZ = ZoneInfo("America/Los_Angeles")
+
+CLAIMS_REL = "infrastructure/state/gemini_worker/claims.jsonl"
+HANDS_OFF_REL = "infrastructure/agents/gemini_worker/hands_off.txt"
+STOP_REL = "infrastructure/agents/gemini_worker/STOP"
+STATUS_REL = "infrastructure/agents/gemini_worker/STATUS.md"
+LOG_REL = "infrastructure/agents/outside_reviewer_log.md"
+HELD_MODS_REL = "src/RimMandrake/rimflow/mod_owner_hold.json"
+ITEMS_REL = "infrastructure/state/items"
+REVIEW_STATUS_REL = "src/RimMandrake/Utils/code_review_status.py"
+REVIEW_RECORDS_REL = "infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl"
+REVIEW_FLAGS_REL = "infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl"
+CODE_REVIEW_ROLE_REL = "src/RimMandrake/rimflow/roles/code_review.md"
+LEDGER_PREFIX = "infrastructure/state/ledger/"
+
+IDLE_POLL_S = 300  # 5 minutes between idle passes (not a failure limit; see boundary.md §LIMITS)
+STALL_STREAK_COUNT = 2
+
+# Hang guard for one worker agy session (matches job_clone_return.WHOLE_JOB_HANG_S).
+# budget: danger=a wedged agy session holds the worker with no end; evidence=bridge review ran 2 h 8 min (2026-12-01); longest=7680s (2026-12-01)
+WHOLE_SESSION_HANG_S = 24 * 60 * 60
+
+CODE_SUFFIXES = (".py", ".cs", ".xml", ".sh", ".js", ".ts", ".ps1")
+
+# Part 3 refusal patterns over ticket title + item prose + outcome check.
+SCOPE_REFUSALS = (
+    ("asks for a live game",
+     re.compile(r"\b(?:live\s+game|in[- ]game\s+(?:visit|run|test|proof)|RimWorldWin64|RimBridge|ArchBig|ArchSmall|Steve1|Steve2|bridge\s+live)\b", re.I)),
+    ("asks for a deploy",
+     re.compile(r"\b(?:deploy_custom_mods|deploy\s+(?:to|the|mod|companion)|deployed\s+mod|sync_test_mods)\b", re.I)),
+    ("asks for a Windows build",
+     re.compile(r"\b(?:Windows\s+build|dotnet\.exe|python\.exe|winbuild|msbuild\.exe)\b|(?<![A-Za-z])C:\\", re.I)),
+    ("asks for a systemd unit",
+     re.compile(r"\b(?:systemd|systemctl|journalctl|timer\s+unit|unit\s+that\s+a\s+timer)\b|\.(?:service|timer)\b", re.I)),
+    ("asks for the control store",
+     re.compile(r"\b(?:control\s+store|control\.db)\b|\./pipe\s+(?:off|on)\b", re.I)),
+    ("asks for the account plan",
+     re.compile(r"\b(?:account\s+plan|account_plan|genai-switch)\b", re.I)),
+    ("asks for an art install",
+     re.compile(r"\b(?:art\s+install|install\s+art|sync_art|art_install)\b", re.I)),
+)
+
+FACTION_RX = re.compile(r"\b(?:faction\s+work|RimUtinni|UtinniPatches|tribes\s+sleep|faction\s+def|factions?\s+mod)\b", re.I)
+
+RULES_OF_WORK = """\
+Rules of the work:
+- Read `CLAUDE.md` whole at the start of the session, then `src/RimMandrake/rimflow/roles/outside_reviewer.md`, then `skills/clone-landing-commits/SKILL.md`.
+- Test 1: before touching code, a def, a test, a hook, or a brief, confirm someone would care (a failure happened, the finding is significant and ordinary operation reaches it, or a red test shows a wrong result).
+- Test 2: fix any fault you find and can fix in this session, test first. Write what you could not fix in `infrastructure/agents/outside_reviewer_log.md` with what you tried.
+- Do NOT commit, push, or run `./publish` inside this session: leave clean, tested edits in the working tree so the outer worker runs the pre-landing `hands_off.txt` check, the blind fresh read, and `PUBLISH_INLINE=1 ./publish`. Never skip a check, loosen a bar, force push, stash, merge, or rebase a shared checkout.
+- Never write anything under `infrastructure/state/ledger/` and never run `rimflow` / `cli.py` ledger-mutating commands; close no tickets (the outcome check timer on Archmagi closes them).
+- Never touch any file matching `infrastructure/agents/gemini_worker/hands_off.txt`.
+- Launch no Claude run and no Codex run. Stop no run. Start no game. Deploy nothing.
+- The owner's five acts, his holds, and `infrastructure/agents/gemini_worker/STOP` bind you.
+- Nobody answers a question while you work. Take the obvious answer and write why in your log.
+"""
+
+
+# --------------------------------------------------------------------------- time helpers
+
+def iso_utc(epoch):
+    return dt.datetime.fromtimestamp(float(epoch), tz=dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+ISO_TS_RX = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?$")
+
+
+def parse_iso(text):
+    if not text:
+        return None
+    s = str(text).strip()
+    if not ISO_TS_RX.match(s):
+        return None
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+
+
+def fmt_pacific(epoch):
+    return dt.datetime.fromtimestamp(float(epoch), tz=PAC_TZ).strftime("%Y-%m-%d %H:%M %Z")
+
+
+def pacific_date(epoch):
+    return dt.datetime.fromtimestamp(float(epoch), tz=PAC_TZ).strftime("%Y-%m-%d")
+
+
+# --------------------------------------------------------------------------- Part 1: ledger replay, selector, brief
+
+def replay_events(events):
+    """Pure wrapper around `model.replay` over raw ledger event dicts."""
+    return rim_model.replay(events)
+
+
+def _strip_dot_slash(path):
+    norm = path.replace("\\", "/")
+    while norm.startswith("./"):
+        norm = norm[2:]
+    return norm
+
+
+def latest_ticket_event_ts(events, ticket_id):
+    """-> latest epoch timestamp among ledger events updating `ticket_id`, or None."""
+    latest = None
+    for ev in events:
+        if ev.get("id") != ticket_id:
+            continue
+        if ev.get("event") not in ("file", "spawn", "provider", "effect", "needs", "unblock", "unwait", "retarget", "reclaim", "live"):
+            continue
+        ts = parse_iso(ev.get("ts"))
+        if ts is not None and (latest is None or ts > latest):
+            latest = ts
+    return latest
+
+
+def read_item_prose(repo, ticket_id):
+    path = os.path.join(repo, ITEMS_REL, ticket_id + ".md")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def _parse_hands_off_lines(lines):
+    globs = []
+    for raw in lines:
+        s = raw.strip()
+        if not s or s.startswith("#"):
+            continue
+        globs.append(s)
+    return globs
+
+
+def read_hands_off(path):
+    """Parse path globs from `hands_off.txt` (ignoring blank lines and `#` comments)."""
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return _parse_hands_off_lines(f.read().splitlines())
+
+
+def read_preland_hands_off(repo):
+    """Re-read hands_off.txt before landing, fetching origin/main in git repos (fails closed on fetch error)."""
+    globs = list(read_hands_off(os.path.join(repo, HANDS_OFF_REL)))
+    if os.path.exists(os.path.join(repo, ".git")):
+        r_fetch = subprocess.run(["git", "fetch", "--quiet", "origin", "main"], cwd=repo,
+                                 capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+        if r_fetch.returncode != 0:
+            raise RuntimeError("could not refresh origin/main hands_off.txt: %s" % (r_fetch.stderr or r_fetch.stdout).strip())
+        r_show = subprocess.run(["git", "show", "origin/main:" + HANDS_OFF_REL], cwd=repo,
+                                capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+        if r_show.returncode == 0:
+            globs.extend(_parse_hands_off_lines(r_show.stdout.splitlines()))
+    return sorted(set(globs))
+
+
+def matching_hands_off(paths, globs):
+    """-> sorted list of repo-relative paths that match any glob in `globs`."""
+    hits = []
+    for rel in paths:
+        norm = _strip_dot_slash(rel)
+        for g in globs:
+            pat = _strip_dot_slash(g)
+            if fnmatch.fnmatch(norm, pat) or (pat.endswith("/*") and norm.startswith(pat[:-1])):
+                hits.append(norm)
+                break
+    return sorted(set(hits))
+
+
+def read_held_mods(path):
+    """Read held mod names from `mod_owner_hold.json`."""
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    return [str(row["mod"]).strip() for row in data.get("holds", []) if isinstance(row, dict) and row.get("mod")]
+
+
+# --------------------------------------------------------------------------- Part 2: claims replay & storage
+
+def read_claims(path):
+    """Read JSONL claim records from `path`. Missing file -> empty list."""
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        lines = f.read().splitlines()
+    out = []
+    for idx, raw in enumerate(lines, 1):
+        s = raw.strip()
+        if not s:
+            continue
+        try:
+            rec = json.loads(s)
+        except ValueError as exc:
+            raise ValueError("%s:%d invalid JSON: %s" % (path, idx, exc)) from exc
+        if isinstance(rec, dict):
+            out.append(rec)
+    return out
+
+
+def replay_claims(records):
+    """Pure fold of `claims.jsonl` records.
+
+    Returns:
+      active: {ticket: first active take record}
+      ended_by_ticket: {ticket: [end records in order]}
+      last_hand_back_ts: {ticket: epoch of latest handed_back end}
+      stalled_streak: {ticket: trailing count of consecutive `left` ends with sha=None and log_lines_delta==0}
+      landed: [end records with outcome == "landed"]
+      handed_back: [end records with outcome == "handed_back"]
+    """
+    open_takes = {}  # ticket -> list of active take records in file order
+    ended_by_ticket = {}
+    last_hb = {}
+    stalled = {}
+    landed = []
+    handed_back = []
+
+    for rec in records:
+        ev = rec.get("event")
+        tid = rec.get("ticket")
+        if not tid:
+            continue
+        if ev == "take":
+            open_takes.setdefault(tid, []).append(rec)
+        elif ev == "end":
+            cid = rec.get("claim_id")
+            takes = open_takes.get(tid, [])
+            if cid:
+                open_takes[tid] = [t for t in takes if t.get("claim_id") != cid]
+            elif takes:
+                open_takes[tid] = takes[1:]
+            if not open_takes.get(tid):
+                open_takes.pop(tid, None)
+            ended_by_ticket.setdefault(tid, []).append(rec)
+            outcome = rec.get("outcome")
+            if outcome == "landed":
+                stalled[tid] = 0
+                landed.append(rec)
+            elif outcome == "handed_back":
+                stalled[tid] = 0
+                handed_back.append(rec)
+                ts = parse_iso(rec.get("time"))
+                if ts is not None:
+                    last_hb[tid] = ts
+            elif outcome == "left":
+                no_commit = not rec.get("sha")
+                no_log = int(rec.get("log_lines_delta") or 0) <= 0
+                if no_commit and no_log:
+                    stalled[tid] = stalled.get(tid, 0) + 1
+                else:
+                    stalled[tid] = 0
+
+    active = {tid: takes[0] for tid, takes in open_takes.items() if takes}
+    return {
+        "active": active,
+        "open_takes": open_takes,
+        "ended_by_ticket": ended_by_ticket,
+        "last_hand_back_ts": last_hb,
+        "stalled_streak": stalled,
+        "landed": landed,
+        "handed_back": handed_back,
+    }
+
+
+def claim_is_winner(records, ticket, claim_id):
+    """True iff `claim_id` is the FIRST active `take` for `ticket` in `records`."""
+    state = replay_claims(records)
+    first = state["active"].get(ticket)
+    return bool(first and first.get("claim_id") == claim_id)
+
+
+def _append_jsonl(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(obj, sort_keys=True) + "\n")
+
+
+def append_claim_take(path, ticket, machine, now, claim_id=None, session=None):
+    cid = claim_id or ("gw-" + uuid.uuid4().hex[:12])
+    rec = {
+        "event": "take",
+        "ticket": ticket,
+        "machine": machine,
+        "time": iso_utc(now),
+        "claim_id": cid,
+    }
+    if session:
+        rec["session"] = session
+    _append_jsonl(path, rec)
+    return rec
+
+
+def append_claim_end(path, ticket, machine, claim_id, now, outcome, reason, sha=None, log_lines_delta=None):
+    rec = {
+        "event": "end",
+        "ticket": ticket,
+        "machine": machine,
+        "time": iso_utc(now),
+        "claim_id": claim_id,
+        "outcome": outcome,
+        "reason": reason,
+        "sha": sha,
+    }
+    if log_lines_delta is not None:
+        rec["log_lines_delta"] = int(log_lines_delta)
+    _append_jsonl(path, rec)
+    return rec
+
+
+# --------------------------------------------------------------------------- Part 3: refusals in code
+
+def _text_paths(text):
+    """Extract repo-relative path-like tokens mentioned in ticket prose/title/effect."""
+    if not text:
+        return []
+    raw = re.findall(r"(?:src|design|infrastructure|skills|\.claude)/[A-Za-z0-9_./*-]+", text)
+    return [p.rstrip(".,;:)") for p in raw if p.rstrip(".,;:)")]
+
+
+def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_files=()):
+    """Pure refusal check for a marked ticket. Returns one-line reason string or None."""
+    effect = (getattr(item, "effect", None) or "").strip()
+    if not effect:
+        return "no outcome check on marked ticket"
+    needs = (getattr(item, "needs", None) or "offline").strip().lower()
+    if needs != "offline":
+        return "needs is %r, not offline" % needs
+
+    combined = "\n".join(filter(None, [
+        getattr(item, "id", ""),
+        getattr(item, "title", ""),
+        getattr(item, "target", ""),
+        prose or "",
+        effect,
+    ]))
+
+    for label, rx in SCOPE_REFUSALS:
+        if rx.search(combined):
+            return label
+
+    for mod in held_mods:
+        if not mod:
+            continue
+        if re.search(r"\b" + re.escape(mod) + r"\b", combined, re.I):
+            return "work of held mod %s (mod_owner_hold.json)" % mod
+
+    if FACTION_RX.search(combined):
+        return "faction work is refused on Work Desktop"
+
+    if hands_off_globs:
+        # Check changed files (before landing) or paths explicitly named in title/prose (never the read-only effect command).
+        prose_and_title = "\n".join(filter(None, [getattr(item, "title", ""), prose or ""]))
+        paths_to_check = list(changed_files) if changed_files else _text_paths(prose_and_title)
+        hits = matching_hands_off(paths_to_check, hands_off_globs)
+        if hits:
+            return "touches hands_off.txt path(s): %s" % ", ".join(hits[:5])
+
+    return None
+
+
+def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=(), now=None, prose_reader=None):
+    """Pure selector over ledger events and claims records.
+
+    Returns dict:
+      eligible: [Item] ready to claim and work (in ledger creation order)
+      hand_backs: [(Item, why)] marked open gemini tickets that must be handed back now
+      skipped: [(Item, why)] already claimed, parked, or previously handed back with no newer update
+    """
+    now = time.time() if now is None else float(now)
+    world = replay_events(events)
+    cstate = replay_claims(claims_records)
+    eligible = []
+    hand_backs = []
+    skipped = []
+
+    items = sorted(world.items.values(), key=lambda it: (getattr(it, "created_index", 0), it.id))
+    for it in items:
+        if it.state not in rim_model.OPEN_STATES:
+            continue
+        if (getattr(it, "provider", None) or "").strip().lower() != "gemini":
+            continue
+        park = SC.check(world.items, it, now, starter="gemini")
+        if park is not None:
+            skipped.append((it, "parked (%s): %s" % (park.kind, park.why)))
+            continue
+        if it.id in cstate["active"]:
+            holder = cstate["active"][it.id]
+            skipped.append((it, "claimed by %s at %s" % (holder.get("machine"), holder.get("time"))))
+            continue
+        hb_ts = cstate["last_hand_back_ts"].get(it.id)
+        if hb_ts is not None:
+            ev_ts = latest_ticket_event_ts(events, it.id)
+            if ev_ts is None or ev_ts <= hb_ts:
+                skipped.append((it, "already handed back at %s" % iso_utc(hb_ts)))
+                continue
+
+        if cstate["stalled_streak"].get(it.id, 0) >= STALL_STREAK_COUNT:
+            hand_backs.append((it, "two sessions in a row left with no landed commit and no new log entry"))
+            continue
+
+        prose = prose_reader(it.id) if prose_reader else ""
+        why = refusal_reason(it, prose=prose or "", held_mods=held_mods, hands_off_globs=hands_off_globs)
+        if why is not None:
+            hand_backs.append((it, why))
+            continue
+
+        eligible.append(it)
+
+    return {"eligible": eligible, "hand_backs": hand_backs, "skipped": skipped}
+
+
+def build_brief(item, prose=None, rules_text=RULES_OF_WORK):
+    """Build the session prompt brief for one marked ticket."""
+    parts = [
+        "# Marked Ticket: %s" % item.id,
+        "",
+        "## Title",
+        item.title or "(no title)",
+        "",
+    ]
+    if prose and prose.strip():
+        parts.extend(["## Item Prose", prose.strip(), ""])
+    parts.extend([
+        "## Outcome Check",
+        "`%s`" % (getattr(item, "effect", None) or "(none)"),
+        "",
+        "## Rules of the Work",
+        rules_text.strip(),
+        "",
+        "## Completion",
+        "- Make the change test-first, run the outcome check in this checkout until it passes.",
+        "- Do NOT commit, push, or run `./publish`; leave your clean, tested edits in the working tree so the outer worker runs the pre-landing `hands_off.txt` check, blind fresh read, and `./publish`.",
+        "- Write a concise summary of what changed and what checks ran.",
+        "- Never write anything under `infrastructure/state/ledger/`.",
+    ])
+    return "\n".join(parts) + "\n"
+
+
+# --------------------------------------------------------------------------- log & STATUS.md (Part 6)
+
+def append_log_entry(repo, heading, lines):
+    log_path = os.path.join(repo, LOG_REL)
+    os.makedirs(os.path.dirname(log_path), exist_ok=True)
+    block = "\n\n## %s\n" % heading + "\n".join("- %s" % ln for ln in lines)
+    with open(log_path, "a", encoding="utf-8") as f:
+        f.write(block)
+    return log_path
+
+
+def count_log_lines(repo):
+    log_path = os.path.join(repo, LOG_REL)
+    if not os.path.exists(log_path):
+        return 0
+    with open(log_path, encoding="utf-8", errors="replace") as f:
+        return sum(1 for ln in f if ln.strip())
+
+
+def record_hand_back(repo, ticket_id, machine, now, reason, claim_id=None):
+    """Write hand-back line to claims.jsonl and entry to outside_reviewer_log.md."""
+    claims_path = os.path.join(repo, CLAIMS_REL)
+    cid = claim_id
+    if not cid:
+        take = append_claim_take(claims_path, ticket=ticket_id, machine=machine, now=now)
+        cid = take["claim_id"]
+    append_claim_end(claims_path, ticket=ticket_id, machine=machine, claim_id=cid, now=now,
+                     outcome="handed_back", reason=reason, sha=None)
+    stamp = fmt_pacific(now)
+    append_log_entry(repo, "%s   %s" % (ticket_id, stamp), [
+        "result: HANDED BACK",
+        "why: %s" % reason,
+        "machine: %s" % machine,
+    ])
+    return [CLAIMS_REL, LOG_REL]
+
+
+def render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor=()):
+    """Program-generated Markdown for `infrastructure/agents/gemini_worker/STATUS.md`."""
+    today = pacific_date(last_pass_epoch)
+    cstate = replay_claims(claims_records)
+
+    landed_today = []
+    for rec in cstate["landed"]:
+        ts = parse_iso(rec.get("time"))
+        if ts is not None and pacific_date(ts) == today:
+            landed_today.append(rec)
+
+    handed_today = []
+    for rec in cstate["handed_back"]:
+        ts = parse_iso(rec.get("time"))
+        if ts is not None and pacific_date(ts) == today:
+            handed_today.append(rec)
+
+    lines = [
+        "# Work Desktop Gemini Worker Status",
+        "",
+        "Generated by `src/RimMandrake/rimflow/gemini_worker.py` (do not hand-edit).",
+        "",
+        "- **Last pass:** %s" % fmt_pacific(last_pass_epoch),
+        "- **Ticket in hand:** %s" % (ticket_in_hand or "none"),
+        "",
+        "## Landed today (%s)" % today,
+    ]
+    if landed_today:
+        for rec in landed_today:
+            lines.append("- `%s` — `%s` (%s)" % (rec["ticket"], rec.get("sha") or "unrecorded", rec.get("reason") or "landed"))
+    else:
+        lines.append("- none")
+
+    lines.extend(["", "## Handed back today (%s)" % today])
+    if handed_today:
+        for rec in handed_today:
+            lines.append("- `%s` — %s" % (rec["ticket"], rec.get("reason") or "handed back"))
+    else:
+        lines.append("- none")
+
+    lines.extend(["", "## Waiting for Conductor"])
+    if waiting_for_conductor:
+        for item_line in waiting_for_conductor:
+            lines.append("- %s" % item_line)
+    else:
+        lines.append("- none")
+
+    return "\n".join(lines) + "\n"
+
+
+def write_status(repo, last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor=()):
+    path = os.path.join(repo, STATUS_REL)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    text = render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return STATUS_REL
+
+
+# --------------------------------------------------------------------------- Part 4: agy, storage, git, publish
+
+def find_agy_bin():
+    found = shutil.which("agy")
+    if found:
+        return found
+    local = os.path.expanduser("~/.local/bin/agy")
+    return local if os.path.exists(local) else "agy"
+
+
+def resolve_model(env=None):
+    e = os.environ if env is None else env
+    chosen = (e.get("GEMINI_WORKER_MODEL") or GL.DEFAULT_MODEL).strip()
+    if not GL.usable_model(chosen):
+        raise ValueError("unusable Gemini model %r; expected gemini-* (default %s)" % (chosen, GL.DEFAULT_MODEL))
+    return chosen
+
+
+def validate_state_dir(state_dir, repo=REPO):
+    real_state = os.path.realpath(state_dir)
+    real_repo = os.path.realpath(repo)
+    real_home = os.path.realpath(os.path.expanduser("~"))
+    if real_state == real_repo or real_state.startswith(real_repo + os.sep):
+        raise ValueError("state_dir %s must not be inside repo %s" % (real_state, real_repo))
+    if real_state == real_home:
+        raise ValueError("state_dir %s must not be the home folder top level" % real_state)
+    return real_state
+
+
+def agent_storage_root(repo=REPO):
+    override = os.environ.get("GEMINI_WORKER_STATE_DIR")
+    if override:
+        return validate_state_dir(override, repo=repo)
+    helper = os.path.expanduser("~/dev/Lodestar/bin/lib/agent_storage.py")
+    r = subprocess.run([sys.executable, helper], capture_output=True, text=True,
+                       stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+    if r.returncode != 0 or not r.stdout.strip():
+        raise RuntimeError("agent_storage.py failed (rc %d): %s" % (r.returncode, (r.stderr or r.stdout).strip()))
+    root = os.path.join(r.stdout.strip(), "gemini_worker")
+    return validate_state_dir(root, repo=repo)
+
+
+def check_agy_signin(agy_bin=None):
+    """Check `agy models` exits 0. Returns (ok, message)."""
+    exe = agy_bin or find_agy_bin()
+    try:
+        r = subprocess.run([exe, "models"], capture_output=True, text=True,
+                           stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return False, "STOPPED: agy is signed out or unreachable (%s)" % exc
+    if r.returncode != 0:
+        combined = (r.stderr or "") + "\n" + (r.stdout or "")
+        parts = [p.strip() for p in re.split(r"[\r\n]+", combined) if p.strip()]
+        first = parts[-1] if parts else ("exit %d" % r.returncode)
+        return False, "STOPPED: agy is signed out (%s)" % first
+    return True, "signed in"
+
+
+def invoke_agy_session(prompt, model, cwd, session_dir, agy_bin=None, timeout=WHOLE_SESSION_HANG_S):
+    """Run one fresh `agy --print` session (never `--continue`)."""
+    exe = agy_bin or find_agy_bin()
+    os.makedirs(session_dir, exist_ok=True)
+    with open(os.path.join(session_dir, "prompt.md"), "w", encoding="utf-8") as f:
+        f.write(prompt)
+    argv = [exe, "--print", prompt, "--model", model, "--dangerously-skip-permissions"]
+    t0 = time.monotonic()
+    with open(os.path.join(session_dir, "answer.md"), "w", encoding="utf-8") as out, \
+            open(os.path.join(session_dir, "err.log"), "w", encoding="utf-8") as err:
+        try:
+            proc = subprocess.run(argv, cwd=cwd, stdin=subprocess.DEVNULL, stdout=out, stderr=err, timeout=timeout)
+            rc = proc.returncode
+        except subprocess.TimeoutExpired:
+            rc = 124
+    elapsed = round(time.monotonic() - t0, 1)
+    with open(os.path.join(session_dir, "answer.md"), encoding="utf-8", errors="replace") as f:
+        answer = f.read()
+    meta = {"rc": rc, "model": model, "elapsed_s": elapsed, "ended": iso_utc(time.time())}
+    with open(os.path.join(session_dir, "meta.json"), "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=2)
+    return {"rc": rc, "answer": answer, "elapsed_s": elapsed, "session_dir": session_dir}
+
+
+def run_effect_check(effect_text, repo):
+    """Evaluate a ticket's outcome check locally (macOS-safe without `/proc/self/cgroup`)."""
+    parsed = LE.parse(effect_text)
+    if parsed["kind"] == "unreadable":
+        return "unmeasured", parsed["why"]
+    if parsed["kind"] in ("path-has", "path-lacks"):
+        return LE.run(effect_text, repo)
+    if os.path.exists("/proc/self/cgroup"):
+        return LE.run(effect_text, repo)
+    with tempfile.TemporaryDirectory(prefix="gw_eff_") as td:
+        env = dict(os.environ, RM_UNDER_SELFTEST="1", TMPDIR=td, TEMP=td, TMP=td)
+        try:
+            r = subprocess.run(["bash", "-c", parsed["cmd"]], cwd=repo, capture_output=True, text=True,
+                               errors="replace", stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S, env=env)
+        except subprocess.TimeoutExpired:
+            return "unmeasured", "command timed out"
+        except OSError as exc:
+            return "unmeasured", "command could not start: %s" % exc
+    out = ((r.stdout or "") + (r.stderr or "")).strip()
+    if r.returncode == 0:
+        return "holds", out
+    if r.returncode == 1:
+        return "fails", out
+    first_out = out.splitlines()[0] if out else ""
+    return "unmeasured", "exit %d: %s" % (r.returncode, first_out)
+
+
+def default_sync(repo):
+    r = subprocess.run(["./sync"], cwd=repo, capture_output=True, text=True,
+                       stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+    out = ((r.stdout or "") + (r.stderr or "")).strip()
+    return r.returncode == 0, out
+
+
+def default_publish(repo, message, paths):
+    for p in paths:
+        norm = _strip_dot_slash(p)
+        if norm.startswith(LEDGER_PREFIX):
+            raise ValueError("gemini_worker never publishes ledger paths: %s" % norm)
+    env = dict(os.environ, PUBLISH_INLINE="1", RIMFLOW_SEAT="OUTSIDE_REVIEWER", RM_UNDER_SELFTEST="1")
+    argv = ["./publish", "-m", message] + list(paths)
+    r = subprocess.run(argv, cwd=repo, capture_output=True, text=True,
+                       stdin=subprocess.DEVNULL, timeout=time_budget.PUBLISH_S, env=env)
+    out = ((r.stdout or "") + (r.stderr or "")).strip()
+    sha = None
+    m = re.search(r"PUBLISHED\s+([0-9a-f]{7,40})", out)
+    if m:
+        sha = m.group(1)
+    return r.returncode == 0, out, sha
+
+
+def default_changed_files(repo):
+    r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=repo,
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+    if r.returncode != 0:
+        raise RuntimeError("git status failed: %s" % r.stderr.strip())
+    files = []
+    for ln in r.stdout.splitlines():
+        if len(ln) < 4:
+            continue
+        path = ln[3:].strip()
+        if " -> " in path:
+            path = path.split(" -> ", 1)[1]
+        if path.startswith("infrastructure/dashboards/"):
+            continue
+        files.append(path)
+    return files
+
+
+def default_revert_files(repo, paths):
+    tracked = []
+    for rel in paths:
+        r = subprocess.run(["git", "ls-files", "--error-unmatch", "--", rel], cwd=repo,
+                           capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+        if r.returncode == 0:
+            tracked.append(rel)
+        else:
+            full = os.path.join(repo, rel)
+            if os.path.isfile(full) or os.path.islink(full):
+                os.remove(full)
+    if tracked:
+        subprocess.run(["git", "checkout", "--"] + tracked, cwd=repo,
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+
+
+def default_reset_unpushed_claim(repo):
+    """If a local claim commit conflicted with origin/main during publish, reset cleanly to origin/main."""
+    default_revert_files(repo, [CLAIMS_REL, STATUS_REL])
+    subprocess.run(["git", "fetch", "--quiet", "origin", "main"], cwd=repo,
+                   capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+    subprocess.run(["git", "reset", "--keep", "origin/main"], cwd=repo,
+                   capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+
+
+# --------------------------------------------------------------------------- Part 2: claim protocol
+
+def claim_next_ticket(repo, events_reader, machine, now_fn=time.time, publisher=None, syncer=None,
+                      hands_off_globs=(), held_mods=(), resetter=None, prose_reader=None):
+    """Claim the first eligible marked ticket by landing `claims.jsonl` BEFORE work starts.
+
+    On push race (publish failure or lost order after sync), syncs, rereads claims, and tries the next ticket.
+    """
+    claims_path = os.path.join(repo, CLAIMS_REL)
+    pub = publisher or (lambda m, p: default_publish(repo, m, p))
+    syn = syncer or (lambda: default_sync(repo))
+    rst = resetter or (lambda: default_reset_unpushed_claim(repo))
+    pr = prose_reader or (lambda tid: read_item_prose(repo, tid))
+
+    tried = set()
+    while True:
+        events = events_reader()
+        claims = read_claims(claims_path)
+        sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs,
+                                    held_mods=held_mods, now=now_fn(), prose_reader=pr)
+        candidates = [it for it in sel["eligible"] if it.id not in tried]
+        if not candidates:
+            return {"status": "none", "hand_backs": sel["hand_backs"]}
+        it = candidates[0]
+        tried.add(it.id)
+        now = now_fn()
+        take = append_claim_take(claims_path, ticket=it.id, machine=machine, now=now)
+        all_claims = read_claims(claims_path)
+        write_status(repo, now, ticket_in_hand=it.id, claims_records=all_claims)
+        ok, out, sha = pub("gemini-worker: claim %s" % it.id, [CLAIMS_REL, STATUS_REL])
+        if not ok:
+            rst()
+            syn()
+            continue
+        # Verify our take is the winning (earliest active) claim after landing/rebase
+        landed_claims = read_claims(claims_path)
+        if not claim_is_winner(landed_claims, it.id, take["claim_id"]):
+            winner = replay_claims(landed_claims)["active"].get(it.id, {})
+            append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=take["claim_id"],
+                             now=now_fn(), outcome="yielded",
+                             reason="lost claim race to %s" % winner.get("machine", "other"))
+            write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path))
+            pub("gemini-worker: yield lost claim race for %s" % it.id, [CLAIMS_REL, STATUS_REL])
+            continue
+        return {"status": "claimed", "item": it, "claim_id": take["claim_id"], "claim_sha": sha}
+
+
+# --------------------------------------------------------------------------- Part 5: fresh read beside the work
+
+def _is_code_file(rel):
+    norm = _strip_dot_slash(rel)
+    if norm.startswith("infrastructure/"):
+        return False
+    return norm.endswith(CODE_SUFFIXES)
+
+
+def _is_selftest_file(rel):
+    base = os.path.basename(rel)
+    return base.startswith("selftest_") and base.endswith(".py")
+
+
+def find_related_boundary_and_tests(repo, changed_files):
+    """Locate boundary pages and test files relevant to `changed_files` (including unmodified boundary.md)."""
+    norm_changed = {_strip_dot_slash(rel) for rel in changed_files}
+    tests = []
+    boundaries = []
+    for rel in norm_changed:
+        base = os.path.basename(rel)
+        if _is_selftest_file(rel):
+            tests.append(rel)
+        elif base.endswith(".py"):
+            cand = os.path.join(os.path.dirname(rel), "selftest_" + base).replace("\\", "/")
+            if os.path.isfile(os.path.join(repo, cand)):
+                tests.append(cand)
+        if rel.endswith("boundary.md"):
+            boundaries.append(rel)
+
+    pages_dir = os.path.join(repo, "src", "RimMandrake", "Utils", "boundary_pages.d")
+    if os.path.isdir(pages_dir):
+        pages = BC.load_pages(repo)
+        for page_rel, test_rel in pages.items():
+            page_abs = os.path.join(repo, page_rel)
+            if not os.path.isfile(page_abs):
+                continue
+            with open(page_abs, encoding="utf-8", errors="replace") as pf:
+                head_text = pf.read(4096)
+            declared = ({_strip_dot_slash(c) for c in CRS.code_files(page_abs)}
+                        if re.search(r"(?m)^(?:Code|Source)\s*:", head_text) else set())
+            test_norm = _strip_dot_slash(test_rel) if test_rel else ""
+            if (declared & norm_changed) or (test_norm and test_norm in norm_changed):
+                boundaries.append(_strip_dot_slash(page_rel))
+                if test_norm and os.path.isfile(os.path.join(repo, test_norm)):
+                    tests.append(test_norm)
+    return sorted(set(boundaries)), sorted(set(tests))
+
+
+def build_fresh_read_prompt(changed_files, boundary_pages, test_files):
+    """Build the blind fresh-read prompt: fixed file(s), boundary page(s), tests, and code_review.md ONLY."""
+    lines = [
+        "# Fresh Blind Code Review",
+        "",
+        "Follow `%s` strictly." % CODE_REVIEW_ROLE_REL,
+        "Read each listed file whole from disk, run its tests, and judge it cleanly with no prior context.",
+        "If you find a significant fault, fix it test-first and end your reply with `VERDICT: FAULT`.",
+        "If the code is clean, end your reply with `VERDICT: CLEAN`.",
+        "Never write anything under `infrastructure/state/ledger/` and never file a READ_FIX ticket.",
+        "",
+        "## Files to read",
+    ]
+    for f in changed_files:
+        lines.append("- `%s`" % f)
+    if boundary_pages:
+        lines.extend(["", "## Boundary page(s)"])
+        for b in boundary_pages:
+            lines.append("- `%s`" % b)
+    if test_files:
+        lines.extend(["", "## Test file(s)"])
+        for t in test_files:
+            lines.append("- `%s`" % t)
+    return "\n".join(lines) + "\n"
+
+
+def default_review_status_runner(repo, action, rel_path, why=None):
+    env = dict(os.environ, RIMFLOW_SEAT="OUTSIDE_REVIEWER", RM_UNDER_SELFTEST="1")
+    if action == "mark-clean":
+        argv = [
+            sys.executable, os.path.join(repo, REVIEW_STATUS_REL), "mark-clean", rel_path,
+            "--reviewer-agent", "outside-reviewer", "--reviewer-seat", "OUTSIDE_REVIEWER",
+        ]
+    elif action == "flag":
+        reason = (why or "fresh-read session found and fixed a significant fault").strip()
+        argv = [sys.executable, os.path.join(repo, REVIEW_STATUS_REL), "flag", rel_path, "--why", reason]
+    else:
+        argv = [sys.executable, os.path.join(repo, REVIEW_STATUS_REL), action, rel_path]
+    r = subprocess.run(argv, cwd=repo, capture_output=True, text=True,
+                       stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S, env=env)
+    return r.returncode == 0, ((r.stdout or "") + (r.stderr or "")).strip()
+
+
+def _parse_fresh_verdict(rc, answer):
+    """Require explicit VERDICT: CLEAN or VERDICT: FAULT (last match wins); never treat missing verdict as CLEAN."""
+    if rc != 0:
+        return "UNMEASURED", None
+    matches = list(re.finditer(r"VERDICT\s*:\s*(CLEAN|FAULT)\b", answer or "", re.I))
+    if not matches:
+        return "UNMEASURED", None
+    last = matches[-1]
+    verdict = last.group(1).upper()
+    if verdict == "FAULT":
+        tail = (answer or "")[last.end():].strip().splitlines()
+        why = tail[0].strip() if tail else "fresh-read session found and fixed a significant fault"
+        return "FAULT", why
+    return "CLEAN", None
+
+
+def record_fresh_read_status(repo, verdict, code_files, why=None, review_status_runner=None):
+    """Record committed review verdict via code_review_status.py (checking exit codes)."""
+    status_fn = review_status_runner or (lambda act, rel: default_review_status_runner(repo, act, rel, why=why))
+    records = []
+    errors = []
+    if verdict == "CLEAN":
+        for rel in code_files:
+            ok, out = status_fn("mark-clean", rel)
+            if not ok:
+                errors.append("%s: %s" % (rel, out))
+        if not errors:
+            records.append(REVIEW_RECORDS_REL)
+    elif verdict == "FAULT":
+        # Per roles/code_review.md, do not flag selftest files that only gained the test of another file's fix.
+        non_test = [f for f in code_files if not _is_selftest_file(f)]
+        targets = non_test or list(code_files)
+        for rel in targets:
+            ok, out = status_fn("flag", rel)
+            if not ok:
+                errors.append("%s: %s" % (rel, out))
+        if not errors:
+            records.append(REVIEW_FLAGS_REL)
+    return records, errors
+
+
+def run_fresh_read(repo, changed_files, boundary_pages, test_files, model, state_dir,
+                   agy_runner=None, review_status_runner=None, agy_bin=None, record_status=True):
+    """Run ONE fresh `agy` review session beside a code fix (never a third read, never a READ_FIX ticket)."""
+    code_files = [f for f in changed_files if _is_code_file(f)]
+    if not code_files:
+        return {"verdict": "SKIPPED", "reads": 0, "records": [], "code_files": [], "why": None, "errors": []}
+    prompt = build_fresh_read_prompt(code_files, boundary_pages, test_files)
+    session_dir = os.path.join(state_dir, "fresh_reads", str(int(time.time())))
+    runner = agy_runner or (lambda p, m, c, s: invoke_agy_session(p, m, c, s, agy_bin=agy_bin, timeout=time_budget.JUDGE_S))
+    res = runner(prompt, model, repo, session_dir)
+    answer = res.get("answer") or ""
+    verdict, fault_why = _parse_fresh_verdict(res.get("rc"), answer)
+
+    records = []
+    errors = []
+    if record_status and verdict in ("CLEAN", "FAULT"):
+        records, errors = record_fresh_read_status(
+            repo, verdict, code_files, why=fault_why, review_status_runner=review_status_runner
+        )
+    return {
+        "verdict": verdict,
+        "reads": 1,
+        "records": records,
+        "code_files": code_files,
+        "why": fault_why,
+        "errors": errors,
+        "answer": answer,
+    }
+
+
+# --------------------------------------------------------------------------- Part 4: single pass & perpetual loop
+
+def _write_where(state_dir, payload):
+    os.makedirs(state_dir, exist_ok=True)
+    with open(os.path.join(state_dir, "where.json"), "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, sort_keys=True)
+
+
+def _flush_print(line):
+    print(line, flush=True)
+
+
+def _default_events_reader(repo):
+    ledger = os.path.join(repo, "infrastructure", "state", "ledger", "events.jsonl")
+    if os.path.exists(ledger) or os.path.isdir(os.path.join(repo, "infrastructure", "state", "ledger", "events")):
+        return rim_model.read(ledger)
+    return rim_model.read()
+
+
+def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, signin_check=None,
+                 syncer=None, events_reader=None, publisher=None, session_runner=None,
+                 fresh_reader=None, review_status_runner=None, effect_runner=None, reverter=None,
+                 changed_files_reader=None, preland_hands_off_reader=None,
+                 resetter=None, printer=_flush_print, agy_bin=None, model_name=None):
+    """Execute one pass of the Work Desktop Gemini worker loop."""
+    machine = machine or socket.gethostname()
+    model_name = model_name or resolve_model()
+    state_dir = validate_state_dir(state_dir or agent_storage_root(repo=repo), repo=repo)
+
+    # 1. Check sign-in first
+    check_fn = signin_check or (lambda: check_agy_signin(agy_bin=agy_bin))
+    signed_in, sign_msg = check_fn()
+    if not signed_in:
+        printer(sign_msg)
+        return {"action": "signed_out", "message": sign_msg}
+
+    # 2. Sync checkout
+    syn = syncer or (lambda: default_sync(repo))
+    ok_sync, sync_out = syn()
+    if not ok_sync:
+        printer("gemini-worker: sync failed: %s" % (sync_out.splitlines()[0] if sync_out else ""))
+        return {"action": "sync_failed", "message": sync_out}
+
+    now = now_fn()
+    # 3. Read hands_off.txt after sync
+    hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
+    held_mods = read_held_mods(os.path.join(repo, HELD_MODS_REL))
+
+    # 4. Check STOP file
+    stop_path = os.path.join(repo, STOP_REL)
+    if os.path.exists(stop_path):
+        where = {"state": "stopped", "time": fmt_pacific(now), "stop_file": STOP_REL, "ticket_in_hand": None}
+        _write_where(state_dir, where)
+        printer("gemini-worker: STOP file present at %s; waiting until removed" % fmt_pacific(now))
+        return {"action": "stopped", "where": where}
+
+    pub = publisher or (lambda m, p: default_publish(repo, m, p))
+    rst = resetter or (lambda: default_reset_unpushed_claim(repo))
+    ev_reader = events_reader or (lambda: _default_events_reader(repo))
+    prose_fn = lambda tid: read_item_prose(repo, tid)
+    claims_path = os.path.join(repo, CLAIMS_REL)
+
+    # 5. Select marked tickets
+    events = ev_reader()
+    claims = read_claims(claims_path)
+    sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs,
+                                held_mods=held_mods, now=now, prose_reader=prose_fn)
+
+    # 5a. Hand back any unworkable marked ticket in code
+    if sel["hand_backs"]:
+        it, why = sel["hand_backs"][0]
+        paths = record_hand_back(repo, it.id, machine, now, why)
+        updated_claims = read_claims(claims_path)
+        waiting = ["`%s`: %s" % (x.id, r) for x, r in sel["hand_backs"]]
+        write_status(repo, now, ticket_in_hand=None, claims_records=updated_claims, waiting_for_conductor=waiting)
+        ok_hb, hb_out, _ = pub("gemini-worker: hand back %s (%s)" % (it.id, why), paths + [STATUS_REL])
+        if not ok_hb:
+            printer("gemini-worker: hand-back publish failed for %s: %s" % (it.id, hb_out.splitlines()[0] if hb_out else ""))
+            return {"action": "sync_failed", "message": hb_out}
+        return {"action": "handed_back", "ticket": it.id, "reason": why}
+
+    # 5b. No eligible work -> idle no-op pass (do NOT land STATUS.md)
+    if not sel["eligible"]:
+        _write_where(state_dir, {"state": "idle", "time": fmt_pacific(now), "ticket_in_hand": None})
+        return {"action": "idle"}
+
+    # 5c. Claim next eligible ticket BEFORE starting work
+    claimed = claim_next_ticket(
+        repo=repo, events_reader=ev_reader, machine=machine, now_fn=now_fn,
+        publisher=pub, syncer=syn, hands_off_globs=hands_off_globs,
+        held_mods=held_mods, resetter=rst, prose_reader=prose_fn,
+    )
+    if claimed["status"] != "claimed":
+        return {"action": "idle"}
+
+    it = claimed["item"]
+    claim_id = claimed["claim_id"]
+    prose = prose_fn(it.id)
+    brief = build_brief(it, prose=prose)
+    session_dir = os.path.join(state_dir, "sessions", it.id, str(int(now_fn())))
+    log_before = count_log_lines(repo)
+
+    # 5d. Run one fresh agy session
+    run_sess = session_runner or (lambda p, m, c, s: invoke_agy_session(p, m, c, s, agy_bin=agy_bin))
+    sess_res = run_sess(brief, model_name, repo, session_dir)
+
+    # 5e. Re-read hands_off.txt BEFORE landing (including origin/main in git repos)
+    ho_preland_fn = preland_hands_off_reader or (lambda: read_preland_hands_off(repo))
+    chg_reader = changed_files_reader or (lambda: default_changed_files(repo))
+    changed = [p for p in chg_reader() if p not in (CLAIMS_REL, STATUS_REL, LOG_REL)]
+    revert_fn = reverter or (lambda ps: default_revert_files(repo, ps))
+
+    try:
+        fresh_hands_off = ho_preland_fn()
+    except RuntimeError as exc:
+        if changed:
+            revert_fn(changed)
+        log_delta = max(0, count_log_lines(repo) - log_before)
+        why_ho_err = "could not refresh hands_off.txt before landing: %s" % exc
+        append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                         now=now_fn(), outcome="left", reason=why_ho_err, sha=None, log_lines_delta=log_delta)
+        write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path))
+        book = [CLAIMS_REL, STATUS_REL] + ([LOG_REL] if log_delta > 0 else [])
+        pub("gemini-worker: left %s (hands_off refresh failed)" % it.id, book)
+        return {"action": "left", "ticket": it.id, "reason": why_ho_err}
+
+    # Refuse ledger edits or hands_off hits
+    ledger_hits = [p for p in changed if _strip_dot_slash(p).startswith(LEDGER_PREFIX)]
+    ho_hits = matching_hands_off(changed, fresh_hands_off)
+    if ledger_hits or ho_hits:
+        revert_fn(changed)
+        why = ("attempted to edit ledger path(s): %s" % ", ".join(ledger_hits) if ledger_hits
+               else "would change hands_off.txt path(s): %s" % ", ".join(ho_hits))
+        record_hand_back(repo, it.id, machine, now_fn(), why, claim_id=claim_id)
+        write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path),
+                     waiting_for_conductor=["`%s`: %s" % (it.id, why)])
+        pub("gemini-worker: hand back %s" % it.id, [CLAIMS_REL, LOG_REL, STATUS_REL])
+        return {"action": "handed_back", "ticket": it.id, "reason": why}
+
+    # 5f. Fresh blind read beside any code fix BEFORE landing (status recorded AFTER fix commit lands)
+    fr_out = None
+    if any(_is_code_file(p) for p in changed):
+        b_pages, t_files = find_related_boundary_and_tests(repo, changed)
+        fr_fn = fresh_reader or (
+            lambda r, ch, bp, tf, mn, sd: run_fresh_read(
+                r, ch, bp, tf, mn, sd, agy_bin=agy_bin, record_status=False
+            )
+        )
+        fr_out = fr_fn(repo, changed, b_pages, t_files, model_name, state_dir)
+        # Re-read changed files in case fresh read fixed a fault test-first
+        changed = [p for p in chg_reader() if p not in (CLAIMS_REL, STATUS_REL, LOG_REL)]
+        if fr_out.get("verdict") not in ("CLEAN", "FAULT"):
+            if changed:
+                revert_fn(changed)
+            log_delta = max(0, count_log_lines(repo) - log_before)
+            why_fr = "fresh read verdict was %s; refused to land unreviewed code" % fr_out.get("verdict")
+            append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                             now=now_fn(), outcome="left", reason=why_fr, sha=None, log_lines_delta=log_delta)
+            write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path))
+            book = [CLAIMS_REL, STATUS_REL] + ([LOG_REL] if log_delta > 0 else [])
+            pub("gemini-worker: left %s (fresh read unmeasured)" % it.id, book)
+            return {"action": "left", "ticket": it.id, "reason": why_fr}
+        try:
+            fresh_hands_off_after = ho_preland_fn()
+        except RuntimeError as exc:
+            if changed:
+                revert_fn(changed)
+            log_delta = max(0, count_log_lines(repo) - log_before)
+            why_ho_err = "could not refresh hands_off.txt after fresh read: %s" % exc
+            append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                             now=now_fn(), outcome="left", reason=why_ho_err, sha=None, log_lines_delta=log_delta)
+            write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path))
+            book = [CLAIMS_REL, STATUS_REL] + ([LOG_REL] if log_delta > 0 else [])
+            pub("gemini-worker: left %s (hands_off refresh failed)" % it.id, book)
+            return {"action": "left", "ticket": it.id, "reason": why_ho_err}
+        ledger_after = [p for p in changed if _strip_dot_slash(p).startswith(LEDGER_PREFIX)]
+        ho_after = matching_hands_off(changed, fresh_hands_off_after)
+        if ledger_after or ho_after:
+            revert_fn(changed)
+            why = ("fresh-read fix touched ledger path(s): %s" % ", ".join(ledger_after) if ledger_after
+                   else "fresh-read fix touched hands_off.txt path(s): %s" % ", ".join(ho_after))
+            record_hand_back(repo, it.id, machine, now_fn(), why, claim_id=claim_id)
+            write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path),
+                         waiting_for_conductor=["`%s`: %s" % (it.id, why)])
+            pub("gemini-worker: hand back %s" % it.id, [CLAIMS_REL, LOG_REL, STATUS_REL])
+            return {"action": "handed_back", "ticket": it.id, "reason": why}
+
+    # 5g. Verify outcome check locally
+    eff_fn = effect_runner or run_effect_check
+    verdict, eff_out = eff_fn(it.effect, repo)
+    log_after = count_log_lines(repo)
+    log_delta = max(0, log_after - log_before)
+
+    if verdict == "holds":
+        fix_sha = None
+        if changed:
+            ok_fix, fix_out, fix_sha = pub("%s: work desktop gemini worker fix" % it.id, sorted(set(changed)))
+            if not ok_fix:
+                revert_fn(changed)
+                rst()
+                append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                                 now=now_fn(), outcome="left",
+                                 reason="publish failed: %s" % (fix_out.splitlines()[0] if fix_out else ""),
+                                 sha=None, log_lines_delta=log_delta)
+                write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path))
+                book = [CLAIMS_REL, STATUS_REL] + ([LOG_REL] if log_delta > 0 else [])
+                pub("gemini-worker: record publish failure for %s" % it.id, book)
+                return {"action": "left", "ticket": it.id, "reason": "publish failed"}
+        # Record fresh-read status AFTER the fix commit landed (code_review_status.py requires clean committed bytes)
+        review_paths = []
+        review_errors = []
+        if fr_out is not None and fr_out.get("verdict") in ("CLEAN", "FAULT"):
+            if fr_out.get("records"):
+                review_paths = [p for p in fr_out["records"] if os.path.exists(os.path.join(repo, p))]
+            else:
+                code_targets = [f for f in changed if _is_code_file(f)] or fr_out.get("code_files", [])
+                recs, review_errors = record_fresh_read_status(
+                    repo, fr_out["verdict"], code_targets, why=fr_out.get("why"),
+                    review_status_runner=review_status_runner,
+                )
+                review_paths = [p for p in recs if os.path.exists(os.path.join(repo, p))]
+        end_now = now_fn()
+        append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                         now=end_now, outcome="landed", reason="outcome check holds",
+                         sha=fix_sha, log_lines_delta=log_delta + 1)
+        log_lines = [
+            "result: LANDED",
+            "sha: %s" % (fix_sha or "no-file-change"),
+            "outcome check: holds",
+            "machine: %s" % machine,
+        ]
+        if review_errors:
+            log_lines.append("review record note: %s" % "; ".join(review_errors))
+        append_log_entry(repo, "%s   %s" % (it.id, fmt_pacific(end_now)), log_lines)
+        write_status(repo, end_now, ticket_in_hand=None, claims_records=read_claims(claims_path))
+        pub("gemini-worker: landed %s" % it.id, sorted(set([CLAIMS_REL, LOG_REL, STATUS_REL] + review_paths)))
+        return {"action": "landed", "ticket": it.id, "sha": fix_sha, "review_records": review_paths}
+
+    # Outcome check did not hold -> leave cleanly with what is missing (preserve outside_reviewer_log.md!)
+    if changed:
+        revert_fn(changed)
+    eff_first = (eff_out or "").splitlines()[0] if (eff_out or "").strip() else ""
+    why_left = "outcome check %s (session rc %s): %s" % (verdict, sess_res.get("rc"), eff_first)
+    append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                     now=now_fn(), outcome="left", reason=why_left, sha=None, log_lines_delta=log_delta)
+    write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path))
+    book = [CLAIMS_REL, STATUS_REL] + ([LOG_REL] if log_delta > 0 else [])
+    pub("gemini-worker: left %s" % it.id, book)
+    return {"action": "left", "ticket": it.id, "reason": why_left}
+
+
+def run_loop(repo=REPO, poll_minutes=5.0, max_passes=None, sleeper=time.sleep, **pass_kwargs):
+    """Perpetual loop for launchd: stops immediately on signed-out agy; sleeps on idle or STOP."""
+    passes = 0
+    sleep_s = max(1.0, float(poll_minutes) * 60.0)
+    while max_passes is None or passes < max_passes:
+        passes += 1
+        out = run_one_pass(repo=repo, **pass_kwargs)
+        action = out.get("action")
+        if action == "signed_out":
+            return 0
+        if max_passes is not None and passes >= max_passes:
+            return 0
+        if action in ("idle", "stopped", "sync_failed"):
+            sleeper(sleep_s)
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Work Desktop Gemini worker for marked tickets.")
+    ap.add_argument("--repo", default=None)
+    ap.add_argument("--poll-minutes", type=float, default=None)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("select", "once", "run", "status"):
+        sp = sub.add_parser(name)
+        sp.add_argument("--repo", dest="sub_repo", default=None)
+        sp.add_argument("--poll-minutes", dest="sub_poll_minutes", type=float, default=None)
+    a = ap.parse_args(argv)
+
+    repo = os.path.abspath(a.sub_repo or a.repo or REPO)
+    poll_minutes = (a.sub_poll_minutes if a.sub_poll_minutes is not None
+                    else (a.poll_minutes if a.poll_minutes is not None else IDLE_POLL_S / 60.0))
+    print("gemini-worker: PATH=%s repo=%s model=%s" % (os.environ.get("PATH", ""), repo, resolve_model()), flush=True)
+
+    if a.cmd == "select":
+        events = _default_events_reader(repo)
+        claims = read_claims(os.path.join(repo, CLAIMS_REL))
+        ho = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
+        hm = read_held_mods(os.path.join(repo, HELD_MODS_REL))
+        sel = select_marked_tickets(events, claims, hands_off_globs=ho, held_mods=hm,
+                                    prose_reader=lambda tid: read_item_prose(repo, tid))
+        print("Eligible (%d):" % len(sel["eligible"]))
+        for it in sel["eligible"]:
+            print("  %s | %s" % (it.id, it.title[:80]))
+        print("Hand-backs (%d):" % len(sel["hand_backs"]))
+        for it, why in sel["hand_backs"]:
+            print("  %s | %s" % (it.id, why))
+        return 0
+    if a.cmd == "status":
+        claims = read_claims(os.path.join(repo, CLAIMS_REL))
+        print(render_status(time.time(), None, claims), end="")
+        return 0
+    if a.cmd == "once":
+        out = run_one_pass(repo=repo)
+        print("PASS RESULT:", json.dumps(out, default=str), flush=True)
+        return 0
+    return run_loop(repo=repo, poll_minutes=poll_minutes)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

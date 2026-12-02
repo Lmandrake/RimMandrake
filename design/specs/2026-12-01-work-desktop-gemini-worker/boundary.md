@@ -1,0 +1,55 @@
+# Work Desktop Gemini Worker — Boundary
+
+Code: `src/RimMandrake/rimflow/gemini_worker.py`.
+Selftest: `src/RimMandrake/rimflow/selftest_gemini_worker.py`.
+Plan: `design/specs/2026-12-01-work-desktop-gemini-worker/plan.md`.
+Build item: `RIMMANDRAKE_BUILD_GEMINI_WORKER_ON_WORK_DESKTOP_MARKED_TICKETS`.
+Offline simulation: yes.
+
+## ACCEPTS
+
+- The synced checkout ledger (`infrastructure/state/ledger/events/*.jsonl` via `model.read()` / `model.replay()`) and optional item prose (`infrastructure/state/items/<ID>.md`).
+- The Gemini claims log (`infrastructure/state/gemini_worker/claims.jsonl`), written only by Gemini workers.
+- The Conductor's held-file globs (`infrastructure/agents/gemini_worker/hands_off.txt`), read after each sync and again before each landing.
+- The owner's mod holds (`src/RimMandrake/rimflow/mod_owner_hold.json`).
+- The remote stop switch (`infrastructure/agents/gemini_worker/STOP`).
+- One model name setting defaulting to `gemini_lane.DEFAULT_MODEL`, validated by `gemini_lane.usable_model()`; uses the local `agy` sign-in (`agy models`) and names no account, key, or host.
+- Per-session state under `<agent_storage>/gemini_worker/` resolved from `python3 ~/dev/Lodestar/bin/lib/agent_storage.py` (never in the repo and never at `$HOME` top level).
+- Explicit file paths landed through `./publish` (`PUBLISH_INLINE=1` on macOS where `/proc/<pid>/stat` is absent). Writes nothing under `infrastructure/state/ledger/` and closes no tickets.
+
+## DOES NOT SURVIVE
+
+- A broken or deleted `agy` sign-in mid-session (the next pass detects sign-out via `agy models` and stops with one line).
+- A lost network link to Git origin (sync or publish fails cleanly; nothing is force-pushed, stashed, or merged; the next pass retries after the poll wait).
+- Unmarked tickets or tickets whose real scope contradicts their text (only Conductor-marked `provider == "gemini"` tickets are considered, plus the four job kinds of `src/RimMandrake/rimflow/roles/outside_reviewer.md`).
+- Live game tests, deploys, Windows `.NET` builds, Linux `systemd` units, Archmagi control store reads, account plan changes, or art installs (all refused in code and handed back).
+- Concurrent hand edits in the same Work Desktop checkout while the LaunchAgent runs.
+
+## LIMITS
+
+- **Idle poll wait (not a failure limit):** 5 minutes (`IDLE_POLL_S = 300`, configurable via `--poll-minutes`). Cost when idle: one local `agy models` call and one `./sync` (`git fetch` + fast-forward check) every 5 minutes, zero `agy` model sessions, zero git commits or pushes (no-op passes never land `STATUS.md`).
+- **Two-session stall guard:** 2 consecutive sessions leaving the same ticket with no landed commit and no new entry in `outside_reviewer_log.md` hand the ticket back automatically so a stuck session cannot burn the Gemini allowance in a loop.
+- **Subprocess hang guards:** local commands (`agy models`, `git`, `agent_storage.py`, `code_review_status.py`) use `time_budget.CALL_S` (1800 s); landing uses `time_budget.PUBLISH_S` (21600 s); fresh-read `agy` session uses `time_budget.JUDGE_S` (5400 s); whole worker `agy` session uses `WHOLE_SESSION_HANG_S` (24 h, matching `job_clone_return.WHOLE_JOB_HANG_S`).
+
+## PROMISES
+
+- **marked_ticket_selector_picks_only_eligible_gemini_offline_work.** Selecting over ledger events returns only open tickets whose `provider` is `gemini`, whose `needs` is `offline`, that carry an outcome check, that `start_check` does not park for `gemini`, that no active claim holds, and that were not already handed back for their current ledger revision.
+- **brief_carries_title_prose_outcome_check_and_rules.** The generated brief for a marked ticket contains its title, its item prose (`infrastructure/state/items/<ID>.md` when present), its outcome check, and the rules of the work.
+- **claim_lands_before_work_and_push_race_takes_next_ticket.** Each take writes one line (ticket, machine, time) to `infrastructure/state/gemini_worker/claims.jsonl` and lands it before work starts; if the push loses a race (conflict or an earlier active claim after sync), the worker syncs, rereads claims, and takes the next eligible ticket; ending writes one end line (landed, handed_back, or left with what is missing).
+- **refusals_hand_back_unworkable_tickets_in_code.** Marked tickets with no outcome check, `needs != "offline"`, text asking for a live game, deploy, Windows build, systemd unit, control store, account plan, or art install, or belonging to a held mod (`mod_owner_hold.json`) or faction work are handed back in code with one line in `claims.jsonl` and one entry in `outside_reviewer_log.md` (not a failure).
+- **hands_off_blocks_landing_and_reads_fresh_after_sync_and_before_land.** `infrastructure/agents/gemini_worker/hands_off.txt` path globs are read after each sync and again before each landing; a change touching any held glob is never landed, is reverted cleanly, and hands the ticket back naming the held path.
+- **two_stalled_sessions_hand_back_the_ticket.** A ticket left by two consecutive sessions with no landed commit and no new entry in `outside_reviewer_log.md` is handed back automatically.
+- **signed_out_agy_writes_one_line_and_stops.** Each pass checks `agy models` exit 0 first; when signed out, the worker writes one line naming the sign-out and stops without syncing, claiming, or starting a session.
+- **stop_file_ends_cleanly_and_waits_until_removed.** When `infrastructure/agents/gemini_worker/STOP` exists after sync, the worker finishes any ticket in hand at its next easy spot, records where it stopped, claims no new ticket, and waits until `STOP` is removed.
+- **loop_runs_fresh_agy_session_with_storage_outside_repo_and_default_model.** Each ticket runs in one fresh `agy` session (never `--continue`) using `gemini_lane.DEFAULT_MODEL` by default with no account, key, or host named, writes session state only under the resolved agent storage root (never in the repo or `$HOME` top level), and writes nothing under `infrastructure/state/ledger/`.
+- **fresh_read_runs_once_beside_code_fix_without_diff_or_ticket.** After a code fix and before landing, one fresh `agy` session that did not make the fix receives only the fixed file(s), boundary page, tests, and `code_review.md` (never the diff or fixer reasoning), records its verdict with `code_review_status.py`, never triggers a third read, and files no `READ_FIX` ticket.
+- **status_file_reports_pass_and_lands_only_on_results.** `infrastructure/agents/gemini_worker/STATUS.md` is generated by code with the last pass time (Pacific), ticket in hand, landed today (ticket and sha), handed back with reasons, and items waiting for the Conductor; it lands with each result and is never landed on a no-op pass.
+- **work_router_starters_refuse_gemini_marked_tickets.** `start_check` refuses a ticket whose `provider` is `gemini` for `claude` and `codex` starters (even with `--despite-park`) while admitting `gemini`.
+
+## PROOF COST LOG
+
+Recorded once the Conductor marks the three small proof tickets and the worker lands each end-to-end (minutes, sessions, and `agy` use in weighted tokens or `UNMEASURED`).
+
+| Ticket | Minutes | Sessions | `agy` use (`weighted_v2` or `UNMEASURED`) | Landed SHA |
+|---|---:|---:|---|---|
+| *(pending Conductor proof marks)* | — | — | — | — |

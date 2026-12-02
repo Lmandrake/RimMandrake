@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_gemini_worker.py"
+}

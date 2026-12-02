@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_gemini_worker.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/gemini_worker.py",
+    "src/RimMandrake/rimflow/selftest_gemini_worker.py",
+    "design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md"
+  ],
+  "_why": "Work Desktop Gemini worker boundary promises"
+}
