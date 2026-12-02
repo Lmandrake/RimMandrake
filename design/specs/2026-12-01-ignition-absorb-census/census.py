@@ -195,7 +195,10 @@ def cmd_scan(area_filter: str | None, out_json: str | None) -> int:
     return 0
 
 
-def cmd_count() -> int:
+CONTRACT_RE = re.compile(r"\[([A-Za-z0-9_-]+)\]")
+
+
+def cmd_count(strict: bool = False) -> int:
     if not TSV_PATH.exists():
         print("UNMEASURED: census.tsv not found", file=sys.stderr)
         return 2
@@ -218,6 +221,8 @@ def cmd_count() -> int:
                 errors.append(f"line {idx} ({rid}): invalid kind '{row.get('kind')}'")
             if row.get("class") not in VALID_CLASSES:
                 errors.append(f"line {idx} ({rid}): invalid class '{row.get('class')}'")
+            if strict and row.get("class") == "PENDING":
+                errors.append(f"line {idx} ({rid}): class is still PENDING")
             where = (row.get("where") or "").strip()
             rel_path = where.split(":")[0]
             if not rel_path or not (REPO_ROOT / rel_path).exists():
@@ -244,8 +249,54 @@ def cmd_count() -> int:
     for k, v in sorted(by_kind.items()):
         print(f"  {k}: {v}")
     print("\nBy class:")
-    for k, v in sorted(by_class.items()):
-        print(f"  {k}: {v}")
+    for k in ("ABSORB", "DECLARE", "READS", "STAYS", "HIS", "PENDING"):
+        if by_class[k]:
+            print(f"  {k}: {by_class[k]}")
+
+    print("\nArea x Class:")
+    classes_present = [c for c in ("ABSORB", "DECLARE", "READS", "STAYS", "HIS", "PENDING") if by_class[c]]
+    print("  area    " + " ".join(f"{c:>8}" for c in classes_present) + "    TOTAL")
+    for area in ("code", "defs", "design"):
+        sub = Counter(r["class"] for r in rows if r["area"] == area)
+        print(f"  {area:<7} " + " ".join(f"{sub[c]:>8}" for c in classes_present) + f" {by_area[area]:>8}")
+
+    print("\nState x Class:")
+    for st in ("built and running", "built and off", "designed", "only promised in text"):
+        sub = Counter(r["class"] for r in rows if r["state_today"] == st)
+        print(f"  {st:<22} " + " ".join(f"{sub[c]:>8}" for c in classes_present) + f" {by_state[st]:>8}")
+
+    contract_rows: dict[str, list[str]] = defaultdict(list)
+    untagged_dr = []
+    for r in rows:
+        if r["class"] in ("DECLARE", "READS"):
+            tags = CONTRACT_RE.findall(r.get("contract_or_detail") or "")
+            if not tags:
+                untagged_dr.append(r["id"])
+            for t in set(tags):
+                contract_rows[t].append(r["id"])
+    print("\nContracts across DECLARE + READS rows:")
+    for c, rids in sorted(contract_rows.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        sample = ", ".join(rids[:8]) + (f" ... (+{len(rids) - 8})" if len(rids) > 8 else "")
+        print(f"  {c}: {len(rids)} rows ({sample})")
+    if untagged_dr:
+        print(f"  UNTAGGED DECLARE/READS: {len(untagged_dr)} ({', '.join(untagged_dr[:15])})")
+
+    his_groups: dict[str, list[dict]] = defaultdict(list)
+    for r in rows:
+        if r["class"] == "HIS":
+            m = re.search(r"(HIS-\d+)", r.get("contract_or_detail") or "")
+            key = m.group(1) if m else "HIS-OTHER"
+            his_groups[key].append(r)
+    print(f"\nHIS forks ({sum(len(v) for v in his_groups.values())} rows across {len(his_groups)} forks):")
+    for k in sorted(his_groups):
+        rids = [r["id"] for r in his_groups[k]]
+        print(f"  {k}: {len(rids)} rows -> {', '.join(rids)}")
+
+    ek_rows = [r for r in rows if r["mod_or_biome"] == "ExplosiveKnockback"]
+    print(f"\nExplosiveKnockback rows ({len(ek_rows)}):")
+    for r in ek_rows:
+        print(f"  {r['id']} [{r['area']}] [{r['state_today']}] [{r['class']}] {r['where']} :: {r['contract_or_detail'][:100]}")
+
     print(f"\nUnique mods/biomes/areas: {len(by_mod)}")
     for k, v in by_mod.most_common():
         print(f"  {k}: {v}")
@@ -260,14 +311,15 @@ def main() -> int:
     p_scan = sub.add_parser("scan")
     p_scan.add_argument("--area", choices=["code", "defs", "design"], default=None)
     p_scan.add_argument("--out", default=None)
-    sub.add_parser("count")
+    p_count = sub.add_parser("count")
+    p_count.add_argument("--strict", action="store_true")
     args = parser.parse_args()
     if args.cmd == "coverage":
         return cmd_coverage()
     if args.cmd == "scan":
         return cmd_scan(args.area, args.out)
     if args.cmd == "count":
-        return cmd_count()
+        return cmd_count(strict=args.strict)
     return 64
 
 
