@@ -39,11 +39,14 @@ SEEN = OUTER / "seen"
 TOP = OUTER / "top"                 # the fake landing tree that holds the fake checks
 SEAT_ROOT = OUTER / ".seat-tmp"     # the reaper's fake reap root
 SEAT = SEAT_ROOT / "BENCH"
-for d in (PUB_TMP, SEEN, TOP, SEAT):
+RM_ROOT = OUTER / "rmroot"          # isolated check-slot root (never live /home/mandrake/rm)
+for d in (PUB_TMP, SEEN, TOP, SEAT, RM_ROOT):
     d.mkdir(parents=True)
 ENV = dict(os.environ, TMPDIR=str(PUB_TMP), SELFTEST_OWN_DIRS_REG=str(OUTER / "registry"),
-           SCRATCH_REAP_ROOTS=str(SEAT_ROOT), SCRATCH_REAP_STATE=str(OUTER / "reapstate"))
-os.environ.update({k: ENV[k] for k in ("TMPDIR", "SELFTEST_OWN_DIRS_REG", "SCRATCH_REAP_ROOTS", "SCRATCH_REAP_STATE")})
+           SCRATCH_REAP_ROOTS=str(SEAT_ROOT), SCRATCH_REAP_STATE=str(OUTER / "reapstate"),
+           PUBLISH_RM_ROOT=str(RM_ROOT), RM_PUBLISH_LOAD_GATE="0", RM_UNDER_SELFTEST="1")
+os.environ.update({k: ENV[k] for k in ("TMPDIR", "SELFTEST_OWN_DIRS_REG", "SCRATCH_REAP_ROOTS", "SCRATCH_REAP_STATE",
+                                       "PUBLISH_RM_ROOT", "RM_PUBLISH_LOAD_GATE", "RM_UNDER_SELFTEST")})
 tempfile.tempdir = str(PUB_TMP)
 
 # A check that says where its TMPDIR is, then sleeps until it is killed.
@@ -103,9 +106,12 @@ def kill_quietly(pid):
 def end_by(sig):
     """-> (the tree the check ran in, whether it is still there once the publisher has exited)."""
     p, check_pid, tree = start_publisher()
-    os.kill(p.pid, sig)
-    p.wait(timeout=WAIT_S)
-    kill_quietly(check_pid)                     # a SIGKILLed publisher leaves its check running in its own session
+    try:
+        os.kill(p.pid, sig)
+        p.wait(timeout=WAIT_S)
+    finally:
+        kill_quietly(p.pid)
+        kill_quietly(check_pid)                 # a SIGKILLed publisher leaves its check running in its own session
     return tree, tree.exists()
 
 
@@ -157,10 +163,16 @@ def t_an_imported_wrong_check_tree_goes_at_exit():
 
 def t_a_killed_wrong_check_tree_goes_at_the_next_run():
     p = importer("sleep")
-    tmp = Path(p.stdout.readline().strip())
-    p.kill()
-    p.wait(timeout=WAIT_S)
-    ck(tmp.is_dir(), "a-killed-wrong-check-tree-goes-at-the-next-run: the SIGKILLed run's tree is there (%s)" % tmp)
+    try:
+        raw = p.stdout.readline().strip()
+        tmp = Path(raw) if raw else None
+    finally:
+        p.kill()
+        p.wait(timeout=WAIT_S)
+    ck(tmp is not None and tmp.parent == PUB_TMP and tmp.is_dir(),
+       "a-killed-wrong-check-tree-goes-at-the-next-run: the SIGKILLed run's tree is there (%s)" % tmp)
+    if tmp is None:
+        return
     q = importer()
     q.communicate(timeout=WAIT_S)
     ck(not tmp.exists(), "a-killed-wrong-check-tree-goes-at-the-next-run: the next import removes it (%s exists: %s)"
@@ -197,13 +209,17 @@ def t_a_tree_whose_owner_lives_is_kept():
     p = subprocess.Popen([sys.executable, "-c", OWNER], env=ENV, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                          text=True)
     try:
-        tree = Path(p.stdout.readline().strip())
-        ck(tree.is_dir(), "a-tree-whose-owner-lives-is-kept: the live owner's tree exists (%s)" % tree)
+        raw = p.stdout.readline().strip()
+        tree = Path(raw) if raw else None
+        ck(tree is not None and tree.parent == SEAT and tree.is_dir() and p.poll() is None,
+           "a-tree-whose-owner-lives-is-kept: the live owner's tree exists (%s)" % tree)
+        if tree is None:
+            return
         P._run_tree_checks(str(TOP), {"timeout_s": 600, "checks": [{"test": "ok_check.py"}]})   # it reaps on entry
         ck(tree.is_dir(), "a-tree-whose-owner-lives-is-kept: the next run of publish keeps it")
         out = R.sweep_fixtures(fake_ctx(time.time() + 3 * 86400), True, 0)
-        ck(tree.is_dir(), "a-tree-whose-owner-lives-is-kept: the scratch reap's sweep keeps it three days on, "
-           "untouched and used by no file handle (%r)" % out)
+        ck(tree.is_dir() and out["held"] >= 1, "a-tree-whose-owner-lives-is-kept: the scratch reap's sweep keeps it "
+           "three days on, untouched and used by no file handle (%r)" % out)
     finally:
         p.kill()
         p.wait(timeout=WAIT_S)
