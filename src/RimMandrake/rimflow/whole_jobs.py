@@ -210,11 +210,17 @@ def unit_reading():
         if not section:
             continue
         props = dict(line.split("=", 1) for line in section.splitlines())
+        name = props["Id"].removesuffix(".service")
+        match = UNIT.fullmatch(name)
+        description = props.get("Description", "")
+        legacy = any(script in description for script in ("run_codex_job.py", "run_gemini_job.py"))
+        routed = bool(match and re.fullmatch(r"[a-f0-9]{32}", match[2]) and "codex_lane.py work" in description)
+        if not (legacy or routed):
+            continue
         start, end = (float(props[k][1:]) if props.get(k, "").startswith("@") else None
                       for k in ("ExecMainStartTimestamp", "ExecMainExitTimestamp"))
         active = props["ActiveState"] in run_host.LIVE_UNIT
-        description = props.get("Description", "").rsplit(" ", 1)[-1]
-        out[props["Id"].removesuffix(".service")] = dict(active=active, at=start, ended=end, path=description)
+        out[name] = dict(active=active, at=start, ended=end, path=description.rsplit(" ", 1)[-1])
     return out
 
 

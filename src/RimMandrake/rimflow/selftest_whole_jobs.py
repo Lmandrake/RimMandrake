@@ -110,6 +110,11 @@ def t_whole_jobs_appear_in_work_in_hand():
     import whole_jobs as WJ
 
     now = NOW
+    systemd = ("Id=rm-gemini-job-outside_reviewer.service\nActiveState=active\n"
+               f"ExecMainStartTimestamp=@{now - 4000}\nExecMainExitTimestamp=\n"
+               "Description=[systemd-run] /usr/bin/bash /tmp/run_reviewer_evening.sh\n")
+    with patch.object(WJ.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, systemd, "")):
+        assert not WJ.unit_reading(), "the continuous reviewer has its own status source"
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         for name, item in (("one", ITEM), ("two", ITEM + "_TWO")):
