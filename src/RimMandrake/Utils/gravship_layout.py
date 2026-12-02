@@ -249,7 +249,7 @@ class Layout(object):
     def validate(self):
         """Problems that make a layout silently wrong rather than invalid."""
         bad = []
-        if self.gravEngineX is None:
+        if self.gravEngineX is None or self.gravEngineZ is None:
             bad.append("no gravEngineX/Z -- the game needs the engine's cell")
         else:
             if not (0 <= self.gravEngineX < self.width
@@ -326,9 +326,12 @@ def roundtrip(path):
     """
     a = Layout.load(path)
     tmp = path + ".roundtrip.tmp"
-    a.save(tmp)
-    b = Layout.load(tmp)
-    os.remove(tmp)
+    try:
+        a.save(tmp)
+        b = Layout.load(tmp)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
 
     diffs = []
     for attr in ("width", "height", "defName", "label",

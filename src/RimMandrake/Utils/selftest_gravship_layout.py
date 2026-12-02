@@ -59,6 +59,9 @@ def t_coordinates_on_a_cell_with_no_foundation_are_reported():
     assert "outside" in lay.validate()[0], lay.validate()[0]
     lay.gravEngineX = None
     assert "no gravEngineX/Z" in lay.validate()[0], lay.validate()[0]
+    lay.gravEngineX = 2
+    lay.gravEngineZ = None
+    assert "no gravEngineX/Z" in lay.validate()[0], lay.validate()[0]
 
 
 def t_a_save_keeps_storage_and_comp_settings_and_the_description():
