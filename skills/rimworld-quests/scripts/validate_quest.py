@@ -225,7 +225,7 @@ def _iter_quest_defs(path: Path):
     """Yield (defName, element) for every QuestScriptDef in an XML file."""
     try:
         root = ET.parse(path).getroot()
-    except ET.ParseError:
+    except (ET.ParseError, OSError):
         return
     tags = [root] if root.tag == "QuestScriptDef" else root.findall(".//QuestScriptDef")
     for el in tags:
@@ -834,11 +834,12 @@ def main() -> int:
                         f"the shipped corpus. Everything it was meant to inherit - root "
                         f"tree, text rules - is absent, and the def will not load.")
             check_def(defname, resolve_inheritance(el, parents), corpus, rep, f)
-        if not found and f in args.paths:
+        if not found:
             try:
                 ET.parse(f)
-                rep.add(WARN, f.name, "no-quest", "no <QuestScriptDef> in this file")
-            except ET.ParseError as e:
+                if f in args.paths:
+                    rep.add(WARN, f.name, "no-quest", "no <QuestScriptDef> in this file")
+            except (ET.ParseError, OSError) as e:
                 rep.add(ERROR, f.name, "unparseable", f"XML will not parse: {e}")
 
     order = sorted(rep.items, key=lambda i: (_ORDER[i[0]], i[1], i[2]))
