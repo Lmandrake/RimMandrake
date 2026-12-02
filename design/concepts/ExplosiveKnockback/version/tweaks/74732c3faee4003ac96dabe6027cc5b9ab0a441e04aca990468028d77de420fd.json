@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "74732c3faee4003ac96dabe6027cc5b9ab0a441e04aca990468028d77de420fd",
+  "mod": "ExplosiveKnockback",
+  "version": "0.2.0",
+  "subject": "polish: check the Knockback rules settings mapping",
+  "paths": [
+    "design/concepts/ExplosiveKnockback/checks/selftest_rules_settings_mapping.py",
+    "design/concepts/ExplosiveKnockback/version/polish.md"
+  ],
+  "reads": [
+    "gemini"
+  ],
+  "offline": {
+    "design/concepts/ExplosiveKnockback/checks/selftest_rules_settings_mapping.py": {
+      "ran": true,
+      "result": "PASS",
+      "rc": 0,
+      "last": "PASS: Rules() passes the configured values to KbRules",
+      "command": "python3 design/concepts/ExplosiveKnockback/checks/selftest_rules_settings_mapping.py",
+      "build": "26e860a9aa9bf83b2108",
+      "at": "2026-12-02T07:56:47+00:00",
+      "margins": [],
+      "seconds": 0.023
+    }
+  },
+  "visual": false,
+  "deferred": [
+    "Confirm selftest_explosiveknockback_blind_cycle1.py was already repointed or dropped from the check table in an earlier commit, since polish.md removes RIMMANDRAKE_AUTOBUILD_EXPLOSIVEKNOCKBACK_FOURTEEN_BARS_LEFT without changing that file or table in this patch.",
+    "Consider tightening selftest_rules_settings_mapping.py later to match through the closing }; } of Rules() and to check that any future KbRules fields are also covered in EXPECTED."
+  ],
+  "at": "2026-12-02T07:58:40+00:00"
+}
