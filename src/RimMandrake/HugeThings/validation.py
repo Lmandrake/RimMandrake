@@ -332,7 +332,10 @@ def _build_suite():
     def _same(ty, a, b):
         if ty == "bool":
             return str(a).lower() == str(b).lower()
-        return a is not None and b is not None and abs(float(a) - float(b)) <= 1e-4 * max(1.0, abs(float(b)))
+        try:
+            return a is not None and b is not None and abs(float(a) - float(b)) <= 1e-4 * max(1.0, abs(float(b)))
+        except (TypeError, ValueError):
+            return False
 
     def _count(t, defName, rect):
         r = t.bridge_call("jawa/list_things", defName=defName, rect=rect, limit=200)
@@ -511,6 +514,7 @@ def _build_suite():
     @suite.chain("harmony_titans")
     def harmony_titans(t):
         for ty, name, _f in PATCHES:
+            saved = (t.upstream_failed, t.upstream_reason)
             with t.component("%s_%s_postfix_attached" % (ty, name), beyond_toggle=True):
                 r = t.bridge_call("jawa/harmony_patches", typeName=ty, methodName=name)
                 if not _live(t):
@@ -530,6 +534,8 @@ def _build_suite():
                 if TITAN_HARMONY_ID not in owners:
                     raise ExpectationFailed("%s.%s carries no patch owned by %s (owners: %s)"
                                             % (ty, name, TITAN_HARMONY_ID, sorted(set(o for o in owners if o))[:8]))
+            if t.components and t.components[-1].surprises is None:
+                t.upstream_failed, t.upstream_reason = saved
 
     def _rect(t, x0, z0, w, h):
         return "%d,%d,%d,%d" % (x0, z0, w, h)
@@ -699,9 +705,11 @@ def _build_suite():
                  "soft reflection into neku.largepawns at startup; needs that mod loaded and a multi-cell OccupiedRect read (a list gap, not a bodySize gap: the test races do not help)"),
                 ("giant_plants_master_off_is_vanilla", "giantPlantsEnabled", "offline: kernel fuzz `gates`; live: the trunk chain's toggle-off case covers trunks only"),
                 ("giant_animals_master_off_is_vanilla", "giantAnimalsEnabled", "offline: kernel fuzz `gates`; live: needs the wake lane rerun with the master off")):
+            saved = (t.upstream_failed, t.upstream_reason)
             with t.component(name, toggle=toggle, beyond_toggle=toggle is None):
                 if _live(t):
                     _unmeasured(t, why)
+            t.upstream_failed, t.upstream_reason = saved
 
     return suite
 
