@@ -192,6 +192,7 @@ def main(argv) -> int:
           loads(b"[" * 100000 + b"]" * 100000) is None)
     check("[parse_ts] a boolean is not a time", parse_ts(True) is None and parse_ts(1.5e9) == 1.5e9)
     check("[parse_ts] an integer past float range is None, not an OverflowError", parse_ts(10 ** 400) is None)
+    con = None
     try:
         # ---------------------------------------------------------------- parsing
         r = loads('{"seq":1,"kind":"incident","type":"stall","kind":"stall","gapS":41}')
@@ -958,12 +959,12 @@ def main(argv) -> int:
         fs._spool = disk_full
         fs.add("rm_y", {}, 1.0, now)
         fs.flush()
-        held = len(fs.points)
+        held, err_spool = len(fs.points), fs.last_error
         flaky.down = False
         fs.flush()
         check("[spool] VM down and the spool unwritable: the batch stays queued and is sent on the next flush",
-              held == 1 and fs.sent == 1 and [x["values"] for x in flaky.lines] == [[1.0]] and "spool" in
-              (fs.last_error or "spool"), (held, fs.sent, flaky.lines))
+              held == 1 and "spool" in (err_spool or "") and fs.sent == 1 and fs.last_error is None
+              and [x["values"] for x in flaky.lines] == [[1.0]], (held, err_spool, fs.sent, fs.last_error, flaky.lines))
         # ---------------------------------------------------------------- the VM read path (_get, vm_export)
         import subprocess
         import urllib.error
@@ -1236,6 +1237,8 @@ def main(argv) -> int:
             uids = {p.get("datasource", {}).get("uid") for p in d["panels"] if p["type"] != "row"}
             check(f"{fn}: panels use only the two provisioned datasources", uids <= {"vm", "events"}, uids)
     finally:
+        if con is not None:
+            con.close()
         shutil.rmtree(tmp, ignore_errors=True)
 
     if "--live" in argv:
