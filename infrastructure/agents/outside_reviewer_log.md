@@ -1583,3 +1583,8 @@ Outcome: CLEAN
 - sha: 27f954f7030b1bc03c343a4a5c1cb34043b05537
 - outcome check: holds
 - machine: MT-515497
+
+## RIMMANDRAKE_NAME_ART_CODEX_JOBS_BY_THING_DRAWN_ON_FLEET_NOW   2026-12-01 23:00 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
