@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_work_router_withdraw.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "design/specs/2026-12-02-work-router-withdraw/boundary.md"
+  ],
+  "_why": "withdraw and missing-provider refusal (RIMMANDRAKE_ADD_WITHDRAW_FOR_QUEUED_SEND_BOUND_TO_DEAD_HOST)"
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-02-work-router-withdraw/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_work_router_withdraw.py"
+}
