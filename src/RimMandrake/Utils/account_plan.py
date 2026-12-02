@@ -612,6 +612,7 @@ def commit(change, meta: dict, base=None):
     if meta.get("create") and not os.path.exists(db_file) and not C.is_live(db_file):
         C.init(db_file, seed_settings=False)
     try:
+        # budget: danger=a locked store holds its caller; its reach leaves no record; no record of its run
         with C.txn(timeout=10.0) as conn:
             cur = _store_read_in_txn(conn, S)
             if base is None:

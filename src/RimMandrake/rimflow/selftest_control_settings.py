@@ -1365,7 +1365,7 @@ def t_the_account_plan_reads_and_writes_the_store(tmp):
                 def saved(self, unit, since):
                     return "saved"
 
-            def _fake_run(argv, full=False, timeout=600):
+            def _fake_run(argv, full=False, timeout=None):
                 sw_calls.append(list(argv))
                 return 0, "ok"
 
