@@ -459,13 +459,16 @@ IDEO_LIST_FIELDS = {"forcedMemes": "memes", "requiredMemes": "memes",
                     "allowedMemes": "candidateMemes", "styles": "styles"}
 
 
-def from_xml(path: Path) -> list[dict]:
+def from_xml(path: Path, parse_errors: list[tuple[Path, str]] | None = None) -> list[dict]:
     rels = []
     for f in ([path] if path.is_file() else sorted(path.rglob("*.xml"))):
         try:
             root = ET.parse(f).getroot()
         except ET.ParseError as e:
-            print(f"  🔴 ERROR xml/parse  {f}: {e}")
+            if parse_errors is not None:
+                parse_errors.append((f, str(e)))
+            else:
+                print(f"  🔴 ERROR xml/parse  {f}: {e}")
             continue
         # A religion may arrive as a FactionDef, or as the <value> of a
         # PatchOperationAdd that grafts an ideo block onto someone else's
@@ -535,12 +538,13 @@ def main() -> int:
         MODS_CONFIG_OVERRIDE = a.mods_config
 
     D = Dump()
+    parse_errors: list[tuple[Path, str]] = []
     if a.spec:
         rels = json.loads(a.spec.read_text(encoding="utf-8"))["religions"]
     elif a.md:
         rels = from_markdown(a.md, D)
     else:
-        rels = from_xml(a.xml)
+        rels = from_xml(a.xml, parse_errors=parse_errors)
 
     if a.only:
         rels = [r for r in rels if a.only.lower() in (r.get("name") or "").lower()]
@@ -549,7 +553,7 @@ def main() -> int:
 
     skipped = [r["name"] for r in rels if not _has_content(r)]
     rels = [r for r in rels if _has_content(r)]
-    if not rels:
+    if not rels and not parse_errors:
         print("no religions found in the input")
         return 1
 
@@ -560,6 +564,10 @@ def main() -> int:
           f" · {len(D.active) or '?'} active mods")
 
     reports = [check(r, D, a.impact_budget) for r in rels]
+    for f, err in parse_errors:
+        rep = Report(f"{f.name}  [xml/parse]")
+        rep.add(rep.E, "xml/parse", f"{f}: {err}")
+        reports.append(rep)
     for rep in reports:
         rep.print()
 
