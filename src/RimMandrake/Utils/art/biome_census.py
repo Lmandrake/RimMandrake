@@ -372,6 +372,8 @@ def wookiee_lookup(names, cache):
             base = t[:-8] if t.endswith("/Legends") else t
             if norm(base) == norm(n):
                 box = wookiee_infobox(t, cache)
+                if isinstance(box, dict):
+                    return {"query": n, **box}
                 if box is None:
                     continue          # a person/place/object page with the same name: not a lifeform
                 return {"query": n, "title": t, "legends": t.endswith("/Legends"), "infobox": box}
@@ -382,7 +384,7 @@ LIFEFORM_BOX = re.compile(r"\{\{\s*(Species|Creature|Plant|Fungus|Lifeform|Fauna
 
 
 def wookiee_infobox(title, cache):
-    """The page's lifeform infobox name (Species/Plant/...), or None. Cached under 'page:<title>'."""
+    """Return the lifeform infobox name, None if absent, or an error dict if the fetch fails."""
     k = "page:" + title
     if k not in cache:
         url = ("https://starwars.fandom.com/api.php?action=query&prop=revisions&rvprop=content&rvslots=main"
@@ -395,7 +397,7 @@ def wookiee_infobox(title, cache):
             m = LIFEFORM_BOX.search(w)
             cache[k] = m.group(1) if m else ""
         except Exception as e:  # noqa: BLE001
-            return f"ERROR {str(e)[:60]}"
+            return {"error": str(e)[:120] or type(e).__name__}
     return cache[k] or None
 
 

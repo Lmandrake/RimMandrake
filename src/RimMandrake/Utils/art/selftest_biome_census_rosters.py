@@ -5,6 +5,7 @@ import os
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import biome_census as B  # noqa: E402
@@ -29,7 +30,15 @@ PATCH = ('<Patch><Operation Class="PatchOperationFindMod"><mods><li>x</li></mods
                    f'<match Class="PatchOperationAdd"><xpath>{X}fishTypes/{g}</xpath>'
                    f'<value><RSW_{g}Catch MayRequire="a.b">0.4</RSW_{g}Catch></value></match></li>' for g in GROUPS)
          + add(X + "wildAnimals/RM_Frog", "<RM_NotARow>1</RM_NotARow>")
+         + add(X + "fishTypes/freshwater_Common/RM_InlineCatch", "<RM_NotAFish>1</RM_NotAFish>")
          + "</operations></match></Operation></Patch>")
+
+
+def check_wookiee_timeout(fails):
+    with patch.object(B.urllib.request, "urlopen", side_effect=TimeoutError("page timed out")):
+        result = B.wookiee_lookup(["Frog"], {"Frog": ["Frog"]})
+    if not result or not result.get("error") or result.get("title"):
+        fails.append(f"Wookieepedia page timeout should be unmeasured: {result}")
 
 
 def main() -> int:
@@ -55,6 +64,7 @@ def main() -> int:
     row = ent.get(("fishTypes", "RSW_freshwater_CommonCatch"))
     if row and (row["commonality"], row["source"], row["may_require"]) != (0.4, "patch", "a.b"):
         fails.append(f"patched fish row {row}")
+    check_wookiee_timeout(fails)
     print("FAIL " + "; ".join(fails) if fails else "PASS selftest_biome_census_rosters")
     return 1 if fails else 0
 
