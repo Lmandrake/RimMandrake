@@ -10,7 +10,9 @@ account reset. Offline only: fake clock, scratch temp dir, zero live reads or wr
 
 Modes:
   python3 src/RimMandrake/Utils/selftest_account_plan_double_switch.py           # fast targeted suite (< 5 s, ./publish door)
-  python3 src/RimMandrake/Utils/selftest_account_plan_double_switch.py --grid    # 1,440-scenario Cartesian sweep (~20 s)
+  python3 src/RimMandrake/Utils/selftest_account_plan_double_switch.py --grid    # 1,440-scenario Cartesian sweep (526 s on
+                                                                                 # SteveDesktop, 2026-12-03); exit 1 when any
+                                                                                 # double switch inside 1 h was not asked for
   python3 src/RimMandrake/Utils/selftest_account_plan_double_switch.py --probes  # owner-choice / stop-at-test probes
 """
 import argparse
@@ -920,6 +922,11 @@ def run_grid():
     print("operator-commanded 2nd switch cause pairs:")
     for k, lst in sorted(op_causes.items(), key=lambda kv: -len(kv[1])):
         print("  %s -> %s: %d (e.g. %s, dt=%ds)" % (k[0], k[1], len(lst), lst[0][0], int(lst[0][3])))
+    if unasked_double:
+        print("grid: FAIL, %d scenarios switch twice inside 1 h with no operator asking for the second switch"
+              % unasked_double)
+        return 1
+    print("grid: 0 FAIL, no double switch inside 1 h that no operator asked for")
     return 0
 
 
