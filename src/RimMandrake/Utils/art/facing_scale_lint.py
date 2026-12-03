@@ -850,7 +850,7 @@ def to_md(rows, title) -> str:
 def reseat(img, east: dict, keep_offset: float = CENTRE_KEEP):
     """Integer-translate a S/N picture (no resample) so its feet row equals EAST's (canvas fraction) and its
     silhouette is centred on the canvas, unless it sits more than keep_offset of the width off-centre (deliberate:
-    kept). A translation that would clip a pixel of any alpha is cut short. -> (image, {dx, dy, kept_offset})."""
+    kept). A translation that would clip a visible pixel (visible_box) is cut short. -> (image, {dx, dy, kept_offset})."""
     from PIL import Image
     im = img.convert("RGBA")
     sil = silhouette(im)
