@@ -39,14 +39,36 @@ NOTE_S = 6 * 3600                   # ends no work: an unread end of another cal
 
 
 def _start_ticks(pid):
-    """-> the start time of pid in clock ticks, or None when pid is gone (or is a zombie). Any other failure to read
-    /proc is raised: could not look is not "gone"."""
+    """-> the start token of pid (clock ticks on Linux, epoch seconds where /proc is absent), or None when pid is gone
+    (or is a zombie). Any other failure to read is raised: could not look is not "gone"."""
+    if sys.platform.startswith("linux"):
+        try:
+            with open("/proc/%d/stat" % pid) as f:
+                st = f.read().rsplit(")", 1)[1].split()
+        except (FileNotFoundError, ProcessLookupError):
+            if not os.path.exists("/proc/self/stat"):
+                raise OSError("no /proc mounted")
+            return None
+        return None if st[0] == "Z" else st[19]
     try:
-        with open("/proc/%d/stat" % pid) as f:
-            st = f.read().rsplit(")", 1)[1].split()
-    except (FileNotFoundError, ProcessLookupError):
+        r = subprocess.run(["ps", "-o", "state=", "-o", "lstart=", "-p", str(pid)],
+                           env=dict(os.environ, LC_ALL="C"), stdin=subprocess.DEVNULL,
+                           capture_output=True, text=True, timeout=10)
+    except subprocess.SubprocessError as e:
+        raise OSError("ps failed: %s" % e) from e
+    parts = (r.stdout or "").split()
+    if r.returncode and not parts:
+        if (r.stderr or "").strip():
+            raise OSError("ps exited %d: %s" % (r.returncode, r.stderr.strip()))
         return None
-    return None if st[0] == "Z" else st[19]
+    if len(parts) < 6:
+        raise OSError("ps line unparseable: %r" % r.stdout)
+    if parts[0].startswith("Z"):
+        return None
+    try:
+        return str(int(time.mktime(time.strptime(" ".join(parts[1:]), "%a %b %d %H:%M:%S %Y"))))
+    except (ValueError, OverflowError) as e:
+        raise OSError("ps start unparseable: %s" % e) from e
 
 
 def _read(path, default=None):
@@ -67,7 +89,11 @@ def _write(path, text):
 class Job:
     def __init__(self, d):
         self.dir = d
-        self.meta = json.loads(_read(os.path.join(d, "job.json"), "{}") or "{}")
+        try:
+            meta = json.loads(_read(os.path.join(d, "job.json"), "{}") or "{}")
+        except ValueError:
+            meta = {}
+        self.meta = meta if isinstance(meta, dict) else {}
 
     def path(self, name):
         return os.path.join(self.dir, name)
@@ -75,7 +101,7 @@ class Job:
     def pid(self):
         """-> (pid, start ticks) the worker wrote, or None before it wrote them."""
         t = (_read(self.path("pid"), "") or "").split()
-        return (int(t[0]), t[1]) if len(t) == 2 and t[0].isdigit() else None
+        return (int(t[0]), t[1]) if len(t) == 2 and t[0].isdigit() and t[1] != "None" else None
 
     def result(self):
         r = _read(self.path("result.json"))
@@ -156,12 +182,14 @@ def call_key(cwd, argv, stdin_msg):
 
 
 def stdin_file_arg(argv):
-    """-> the index of the '-' that follows -F/--file (the message is read from stdin), or None."""
+    """-> (start, end) slice of the -F/--file stdin option in argv, or None."""
     for i, a in enumerate(argv):
         if a == "--":
             return None
+        if a in ("-F-", "--file=-"):
+            return i, i + 1
         if a in ("-F", "--file") and i + 1 < len(argv) and argv[i + 1] == "-":
-            return i + 1
+            return i, i + 2
     return None
 
 
@@ -227,10 +255,17 @@ def _spawn(job, argv):
             if os.fork():
                 os._exit(0)
             nul = os.open(os.devnull, os.O_RDONLY)
-            os.dup2(nul, 0)
-            os.dup2(out, 1)
-            os.dup2(err, 2)
-            _write(job.path("pid"), "%d %s\n" % (os.getpid(), _start_ticks(os.getpid())))
+            for src, dst in ((nul, 0), (out, 1), (err, 2)):
+                if src == dst:
+                    os.set_inheritable(dst, True)
+                else:
+                    os.dup2(src, dst)
+            for fd in {nul, out, err} - {0, 1, 2}:
+                os.close(fd)
+            start = _start_ticks(os.getpid())
+            if not start:
+                os._exit(127)
+            _write(job.path("pid"), "%d %s\n" % (os.getpid(), start))
             os.execve(sys.executable, [sys.executable, PUBLISH_PY] + list(argv), env)
         except BaseException:  # noqa: BLE001  the forked child must never return into the caller's code
             os._exit(127)
@@ -310,7 +345,7 @@ def entry(argv, main):
              "publish" % (root, e), err=True)
         if msg is not None:                            # stdin is read: hand the message on as -m
             argv = list(argv)
-            argv[stdin_at - 1:stdin_at + 1] = ["-m", msg]
+            argv[stdin_at[0]:stdin_at[1]] = ["-m", msg]
         return main(argv)
     for j in jobs:
         if j.reported() or j.meta.get("key") != key:
@@ -340,7 +375,7 @@ def entry(argv, main):
     wargv = list(argv)
     if msg is not None:
         _write(job.path("message.txt"), msg)
-        wargv[stdin_at] = job.path("message.txt")
+        wargv[stdin_at[0]:stdin_at[1]] = ["-F", job.path("message.txt")]
     _write(job.path("job.json"), json.dumps({"key": key, "argv": list(argv), "cwd": cwd, "caller": os.getpid(),
                                              "started": time.strftime("%Y-%m-%d %H:%M:%S %Z")}))
     job.meta = json.loads(_read(job.path("job.json")))
