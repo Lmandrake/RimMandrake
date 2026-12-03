@@ -370,6 +370,14 @@ class DenseTests(unittest.TestCase):
             read_targets = {tg for tg, _ in fs.reads if tg not in ("map", "rectangle") and not str(tg).startswith(("static:", "thing:"))}
             self.assertEqual(sorted(x for x in read_targets if not str(x).startswith(tags)), [], "P2: reads name only own aliases")
 
+    def test_p2_tags_that_could_share_an_alias_are_refused(self):
+        dense, _ = self._dense()
+        import types
+        a = types.SimpleNamespace(SCENE="sc_a", collect=lambda s, rd: None, decide=lambda r: [])
+        ab = types.SimpleNamespace(SCENE="sc_a_b", collect=lambda s, rd: None, decide=lambda r: [])
+        with self.assertRaises(ValueError):
+            dense.collect_all(FakeSession(), [a, ab], real_run=lambda gap: None)
+
     def test_p3_a_member_that_raises_is_its_own(self):
         dense, _ = self._dense()
         import types

@@ -259,6 +259,11 @@ def _contract_of(members):
 
 def collect_all(real, members, lock=None, real_run=None, margin=None):
     """Run every member's collect on one session and clock. -> {scene: (Reader, MemberSession, error or None)}, clock."""
+    tags = [tag_of(m) for m in members]
+    clash = [(a, b) for a in tags for b in tags if a != b and b.startswith(a + "_")]
+    if clash or len(set(tags)) != len(tags):
+        # P2: "<tag>_<alias>" must name one member's alias only (fresh read of 24a25f5b)
+        raise ValueError("member tags that could make one session alias: %s" % (clash or tags))
     lock = lock or threading.RLock()
     clock = Clock(real_run or (lambda gap: real.run(until=int(gap), limit=int(gap) + 60)), lock)
     out, threads, before = {}, [], None

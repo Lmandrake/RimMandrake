@@ -254,6 +254,7 @@ namespace RimMandrake.Ignition
                     emberLitTick[i] = t;
                     emberLitSource[i] = si;
                     if (litTick[i] < 0) litTick[i] = t;
+                    if (declaredGroundFuel.Contains(i) && spillLitTick[i] < 0) spillLitTick[i] = t;
                     // the spot fire keeps its flight's lineage (contract AshAndBurn: cause and actor through spread)
                     burnCause[i] = string.IsNullOrEmpty(landing.Flight.Cause) ? "ember" : landing.Flight.Cause;
                     burnActor[i] = RM_BurnRead.Name(landing.Flight.ActorId);

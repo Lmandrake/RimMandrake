@@ -162,9 +162,20 @@ namespace RimMandrake.MovingDunes
             }
             Map map = Map;
             IntVec3 pos = Position;
+            // each stack comes back as itself: never onto a cell that holds a stack of the same def (a Near drop would merge
+            // into it and retire the payload's ThingID); a stack with no such cell nearby stays buried for a later reveal
+            for (int i = innerContainer.Count - 1; i >= 0; i--)
+            {
+                Thing t = innerContainer[i];
+                ThingDef def = t.def;
+                Thing dropped;
+                innerContainer.TryDrop(t, pos, map, ThingPlaceMode.Near, out dropped, null,
+                    c => c.GetFirstThing(map, def) == null);
+            }
+            NoteContents();
             if (innerContainer.Count > 0)
             {
-                innerContainer.TryDropAll(pos, map, ThingPlaceMode.Near);
+                return;
             }
             Destroy();
         }

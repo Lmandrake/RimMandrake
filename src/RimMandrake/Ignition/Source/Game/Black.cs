@@ -95,7 +95,9 @@ namespace RimMandrake.Ignition
                                && j.targetA.Cell == c;
                 bool arrived = heading && p.Position == c;
                 if (!heading) { drop.Add(p); continue; }
-                if (RM_BlackSafetyKernel.Reassess(heading, c.InBounds(map) && blackSafe[Idx(c)], arrived))
+                // the refuge still qualifies, no flame burns beside it, and the rest of the walk there is breathable
+                bool still = arrived || (c.InBounds(map) && blackSafe[Idx(c)] && !FlameNear(c) && WalkedRouteAirSafe(p, c));
+                if (RM_BlackSafetyKernel.Reassess(heading, still, arrived))
                 {
                     drop.Add(p);
                     p.jobs.EndCurrentJob(JobCondition.InterruptForced);   // the pawn thinks again; a new flee picks a new refuge

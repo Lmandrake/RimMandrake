@@ -276,7 +276,12 @@ namespace RimMandrake.Ignition
                         if (!n.InBounds(map) || set.Contains(Idx(n)) || roofs.Roofed(n) || !n.Walkable(map)) continue;
                         if (seenPort.Add(Idx(n))) desc.OpenPorts.Add(new RoomPort(C2(n), 1.0, false));
                     }
-                if (desc.OpenPorts.Count == 0) continue;
+                if (desc.OpenPorts.Count == 0)
+                {
+                    // no open side: not a pocket (fresh read of 24a25f5b: a kept id read as indoors with no store, zero smoke)
+                    foreach (IntVec3 c in cells) pocketOf[Idx(c)] = int.MinValue;
+                    continue;
+                }
                 pocketDescs.Add(desc);
                 pocketCells[id] = cells;
             }
