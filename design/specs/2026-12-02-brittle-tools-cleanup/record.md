@@ -188,3 +188,15 @@ clean-up reads the forms that repeat.
 - **Cost:** One incident that climbed to the Conductor after 30 minutes; sporadic tool errors all day.
 - **Act then:** Incident acked with its cause; `RIMMANDRAKE_FIX_WINDOWS_DRIVE_READS_FAIL_ON_FRAGMENTED_MEMORY` filed.
 - **Tools:** `role_launch.py` (`chain_sweep`), every reader of a file under `/mnt/d`.
+
+### A guard reads a project file by text and takes a valid wildcard for a file name
+
+- **Form:** A check re-derives what a build tool would include by matching the project file's text, so a form the build
+  tool accepts (here a wildcard include) reads as a mismatch, and the guard refuses a correct build.
+- **Seen:** 2026-12-02, 8:45 PM PST. `./publish` refused the Ignition DLL twice (`DLL_SOURCE_STAMP_GUARD_1`), once
+  after its own rebuild from committed source, because the csproj used `<Compile Include="Kernel\*.cs" />` with
+  `EnableDefaultCompileItems` false. MEASURED: `dll_source_stamp.expected_compile_set` takes each Include literally.
+- **Cost:** One publish (about 4 minutes of tree checks) and a stray rebuild commit; the csproj went back to one
+  explicit line per file.
+- **Act then:** The Ignition csproj lists each file; no ticket (the explicit form is the house pattern).
+- **Tools:** `src/RimMandrake/Utils/dll_source_stamp.py`, `src/RimMandrake/Utils/publish.py`.
