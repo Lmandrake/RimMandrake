@@ -8,6 +8,7 @@
 - **Code:** Art tickets already run as work bundles, grouped by mod (the home `art:mod:<Mod>`); no grouping across mods exists (measured 2026-12-02 from the bundle names in the Conductor log).
 - **Last offered:** never
 - **His answer:** none yet
+- **Went to:** the item `RIMMANDRAKE_EVALUATE_ART_AND_TWEAK_BUNDLE_OPTIONS_SET_THRESHOLDS` (he picked the idea on 2026-12-02, about 7:20 PM PST: "I like it." and "yes for Art, we should have options on how to bundle joint requests for art"); the evaluation page will be `design/specs/2026-12-02-bundle-options/evaluation.md`
 
 ## His words
 
