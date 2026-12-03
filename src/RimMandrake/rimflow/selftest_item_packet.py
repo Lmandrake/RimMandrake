@@ -243,6 +243,9 @@ def t_an_unknown_item_is_said():
         chk(lambda: "step 1\n" not in r["text"] and "step 15" in r["text"], "gather: a longer item name is another item")
         chk(lambda: any(x.startswith("3 older commit(s)") for x in r["left_out"]) and "git log --extended-regexp --grep=" in
             r["text"], "left-out-is-counted: the commits past the newest ones, with their own command")
+        gl = subprocess.run(["/bin/sh", "-c", (IP.GITLOG % IT) + " --format=%s"], cwd=c, capture_output=True, text=True, check=True)
+        chk(lambda: "step 15" in gl.stdout and "step 1\n" not in gl.stdout,
+            "left-out-is-counted: the printed git log command matches the item and excludes longer item names")
         u = IP.packet("RIMMANDRAKE_NOBODY_FILED_THIS_ONE", IP.gather("RIMMANDRAKE_NOBODY_FILED_THIS_ONE", c))
         chk(lambda: "does not know this item" in u["text"] and u["could_not_look"] == [] and "does not know" not in t,
             "an-unknown-item-is-said")
