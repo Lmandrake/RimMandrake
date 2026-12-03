@@ -311,27 +311,37 @@ def memo_path(root=None):
 
 def context_tokens(tx_path, tail_bytes=1 << 20):
     """-> the context tokens of the transcript's last assistant turn (input + cache read + cache write), or None
-    (no path, unreadable, or no turn with usage in the tail)."""
+    (no path, unreadable, compacted with no turn since, or no turn with usage in the tail)."""
     if not tx_path:
         return None
     try:
         with open(tx_path, "rb") as f:
             f.seek(0, 2)
-            f.seek(max(0, f.tell() - tail_bytes))
+            start = max(0, f.tell() - tail_bytes)
+            f.seek(start)
             lines = f.read().decode("utf-8", "replace").splitlines()
     except OSError:
         return None
+    if start > 0:
+        lines = lines[1:]
     for ln in reversed(lines):
-        if '"usage"' not in ln:
+        if '"usage"' not in ln and '"compact_boundary"' not in ln:
             continue
         try:
             r = json.loads(ln)
         except ValueError:
             continue
-        u = (r.get("message") or {}).get("usage") if r.get("type") == "assistant" else None
+        if not isinstance(r, dict) or r.get("isSidechain"):
+            continue
+        if r.get("type") == "system" and r.get("subtype") == "compact_boundary":
+            return None
+        msg = r.get("message") if r.get("type") == "assistant" else None
+        u = msg.get("usage") if isinstance(msg, dict) else None
         if isinstance(u, dict):
-            return sum(int(u.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens",
-                                                     "cache_creation_input_tokens"))
+            tot = sum(int(u.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens",
+                                                   "cache_creation_input_tokens"))
+            if tot > 0:
+                return tot
     return None
 
 
