@@ -963,7 +963,9 @@ def read_fold_text(ids, items):
     rows = "\n".join("- `%s`: covers %s" % (p, ", ".join(t)) for p, t in f.items())
     return ("\n## The reads, folded (%d file(s) for %d reader ticket(s))\n\nRead each file ONCE, as it stands on "
             "origin/main now, by the role of the fresh reader (`python3 src/RimMandrake/rimflow/fresh_reader.py`, its "
-            "brief block). One read at the present bytes covers every reader ticket that names the file: "
+            "brief block). You are none of the runs that made these fixes. Do NOT read the diff of a covered fix (no "
+            "`git show`, `git diff` or `git log -p`) and do NOT read the findings, notes or tickets that led to it, "
+            "also where a step above says to read what changed. One read at the present bytes covers every reader ticket that names the file: "
             "`code_review_status.py mark-clean <path>` (or `flag`) once, then close each covered ticket whose check "
             "now holds, with the sha of that read.\n\n%s\n" % (len(f), len({t for v in f.values() for t in v}), rows))
 

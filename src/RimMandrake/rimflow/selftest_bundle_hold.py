@@ -221,6 +221,8 @@ def t_fresh_reader_tickets_fold():
     txt = WB.read_fold_text(["R1", "R2", "W1"], items)
     chk(txt.count("`src/RimMandrake/Utils/a.py`") == 1 and "2 file(s) for 2 reader ticket(s)" in txt,
         "the brief lists the file once, with the tickets it covers")
+    chk("Do NOT read the diff" in txt and "the findings, notes or tickets that led to" in txt,
+        "the folded block keeps the reader blind")
     chk(WB.read_fold_text(["W1"], items) == "", "a bundle with no reader ticket has no read block")
     rec = {"id": "WB-x", "system": "pipeline:read-utils", "state_file": "s.md", "lead": "R1", "members": ["R1", "R2"],
            "why": "w"}

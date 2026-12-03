@@ -41,6 +41,9 @@ def t_existing_reader_checks_still_work():
     f = FR()
     assert f.parse_title(it["title"]) == ([PATH], SHA, MAKER)
     assert f.is_reader(it) and not f.is_reader({"title": "Fix the pump"})
+    # tickets filed by hand wrote a comma where title() writes ";": they stand in the ledger, so they are historic too
+    typed = {"title": it["title"].replace("; the reader", ", the reader")}
+    assert f.parse_title(typed["title"]) == ([PATH], SHA, MAKER), f.parse_title(typed["title"])
     # the check is `fresh_reader.py holds <sha> <paths>`, and its words reach `holds` with that sha and those files (a
     # check that drops the files exits 2 at the parser, so the ticket could never close; no test read it before)
     import shlex
