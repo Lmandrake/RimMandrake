@@ -33,7 +33,7 @@ The stand-ins replace only what touches the world:
 ## ACCEPTS
 
 - **a-regime.** A JSON object (`one '<json>'`): `hours`, `seed`, `mods`, `steve1` and `steve2` (each a map of windows
-  in hours: `broken`, `canary`, `sync`, `crash`, `lose`, `unread`, `busy`, `guard`; `off` for a game switched off),
+  in hours: `broken`, `canary`, `sync`, `crash`, `lose`, `unread`, `busy`, `guard`; `off` for Steve2 switched off: Steve1 has no off),
   `ssh_down`, `units` (a unit's active window), `systemd_unread`, and `events` (`pause`, `legacy_pause`, `jobs`).
 - **a-plant.** One name of `PLANTS` (a monkeypatched reversal of a shipped fix, or a mutant of a shipped step), for the
   selftest only; `STEVE_LANE_SWEEP_PLANT` forces one on every regime.

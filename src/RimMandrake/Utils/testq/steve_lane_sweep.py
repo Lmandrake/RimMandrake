@@ -26,11 +26,13 @@ Deterministic: seeded, no network, no live game, no model call; writes only unde
   steve_lane_sweep.py gate [--plant]       Part C (JSON)
 Design: design/specs/2026-11-27-steve-lane-sweep/boundary.md."""
 import argparse
+import atexit
 import contextlib
 import io
 import json
 import os
 import random
+import shutil
 import subprocess as _subprocess
 import sys
 import tempfile
@@ -40,6 +42,7 @@ import types
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.dirname(HERE)
 _SCRATCH = tempfile.mkdtemp(prefix="steve_lane_sweep_")
+atexit.register(shutil.rmtree, _SCRATCH, True)                # each run removes its own scratch
 os.environ["TESTQ_QUEUE"] = os.path.join(_SCRATCH, "q0")    # before testq is imported: its QHOME is never the live one
 sys.path.insert(0, HERE)
 import testq as T  # noqa: E402
@@ -224,7 +227,6 @@ class World:
         return 0
 
     def pick(self, mod, n, now, today=None):
-        self.ids += 0
         k = int((now - T0) // PASS_S)
         return {"verdict": "pick", "rank": "sweep", "purpose": "sweep", "pick": ["%s_c%d" % (mod, k % 7)],
                 "row_items": {}, "dry": [], "blind": [], "gone": [], "text": "would queue (sweep)"}
