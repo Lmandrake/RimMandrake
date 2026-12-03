@@ -380,6 +380,17 @@ def t_a_stop_order_ends_the_wait():
          "a write-now order ends the wait at once (rc %s, %.0f s, %s)" % (rc, T.time() - t, last))
 
 
+def _no_proc_contract():
+    need(W.MAX_WAIT_S <= 3300, "MAX_WAIT_S %s" % W.MAX_WAIT_S)
+    DH, _ = launch_argv()
+    need(W.MAX_WAIT_S * 1000 < DH.BASH_MAX_MS <= 59 * 60 * 1000, "BASH_MAX_MS %s" % DH.BASH_MAX_MS)
+    need(wa("run", "--")[0] == 2 and wa("run")[0] == 2 and wa()[0] == 2, "no command is not usage")
+    need(wa("run", "--max", "soon", "--", "true")[0] == 2 and wa("attach")[0] == 2, "bad duration or attach with no name")
+    st = os.path.join(TMP, "no_proc_logged")
+    rc, _out, last = wa("run", "--", "true", env=env(st))
+    need(rc == 5 and "COULD NOT LOOK" in last and "/proc" in last, "no /proc is not COULD NOT LOOK: rc %s, %s" % (rc, last))
+
+
 def main():
     tests = [t_a_hung_job_is_named, t_a_live_job_is_never_called_hung, t_a_failure_is_never_finished_well,
              t_a_dead_job_is_died, t_could_not_look_is_its_own_answer, t_no_wait_outlives_the_cache,
@@ -388,6 +399,20 @@ def main():
              t_the_brief_names_the_command, t_a_stop_order_ends_the_wait]
     serial = [t_no_wait_outlives_the_cache, t_the_setting_stands_on_the_experiment,
               t_the_brief_names_the_command]
+    if not os.path.exists("/proc/self/stat"):
+        portable = [t_the_setting_stands_on_the_experiment, t_the_brief_names_the_command, _no_proc_contract]
+        got = {t: run_one(t) for t in portable}
+        for t, why in got.items():
+            name = t.__name__.lstrip("_")[2:] if t.__name__.startswith("t_") else t.__name__.lstrip("_")
+            print("%s  %s%s" % ("FAIL" if why else "PASS", name.replace("_", "-"), "  -- " + why if why else ""))
+        bad = sum(1 for w in got.values() if w)
+        subprocess.run(["rm", "-rf", TMP], timeout=60)      # budget: class=call
+        if bad:
+            print("FAIL %d/%d" % (len(got) - bad, len(got)))
+            return 1
+        print("UNMEASURED, not a pass or a fail: no /proc/self/stat on %s (%d /proc promises unmeasured)"
+              % (sys.platform, len(tests) - 2))
+        return 0
     with ThreadPoolExecutor(6) as ex:       # each test waits far more than it works
         got = dict(zip([t for t in tests if t not in serial], ex.map(run_one, [t for t in tests if t not in serial])))
     for t in serial:
@@ -400,7 +425,7 @@ def main():
     for t, why in got.items():
         print("%s  %s%s" % ("FAIL" if why else "PASS", t.__name__[2:].replace("_", "-"), "  -- " + why if why else ""))
     bad = sum(1 for w in got.values() if w)
-    subprocess.run(["rm", "-rf", TMP])
+    subprocess.run(["rm", "-rf", TMP], timeout=60)          # budget: class=call
     print("%s %d/%d" % ("FAIL" if bad else "PASS", len(got) - bad, len(got)))
     return 1 if bad else 0
 
