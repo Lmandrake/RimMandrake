@@ -13,6 +13,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 import defdump_db_tick as T  # noqa: E402
 import dump_manifest  # noqa: E402
 
@@ -136,6 +137,13 @@ def t_check_tells_the_cases_apart(root):
     capture(root, recent_id(60))                      # a newer one inside the grace: not yet red
     rc, line = T.check(root)
     assert rc == 0 and "grace" in line, line
+    saved_skill = dump_manifest.skill_scripts
+    dump_manifest.skill_scripts = lambda: None
+    try:
+        rc, line = T.check(root)
+        assert rc == 2 and "could not look" in line, line
+    finally:
+        dump_manifest.skill_scripts = saved_skill
     os.remove(os.path.join(root, T.DB_NAME))
     rc, line = T.check(root)
     assert rc == 1 and "absent" in line, line
@@ -145,24 +153,31 @@ def t_check_tells_the_cases_apart(root):
 
 def main():
     if dump_manifest.skill_scripts() is None:
-        print("UNMEASURED: the measuring-large-artifacts skill is not installed, so the real build cannot run")
+        print("UNMEASURED, not a pass or a fail: the measuring-large-artifacts skill is not installed, so the real build cannot run")
         return 2
     bad = 0
     tests = (t_a_stale_db_is_rebuilt, t_a_current_db_is_left_alone, t_no_capture_builds_nothing,
              t_a_failed_build_is_named, t_a_failed_build_is_named_cut_and_old_db_stays,
              t_check_tells_the_cases_apart)
-    for fn in tests:
-        root = tempfile.mkdtemp(prefix="ddbt_")
-        os.environ["RM_DEFDUMP_DB_DIR"] = os.path.join(root, "_state")
-        os.makedirs(os.environ["RM_DEFDUMP_DB_DIR"])
-        try:
-            fn(root)
-            print("ok    %s" % fn.__name__)
-        except Exception as exc:                      # noqa: BLE001
-            bad += 1
-            print("FAIL  %s: %r" % (fn.__name__, exc))
-        finally:
-            shutil.rmtree(root, ignore_errors=True)
+    saved_dir = os.environ.get("RM_DEFDUMP_DB_DIR")
+    try:
+        for fn in tests:
+            root = tempfile.mkdtemp(prefix="ddbt_")
+            os.environ["RM_DEFDUMP_DB_DIR"] = os.path.join(root, "_state")
+            os.makedirs(os.environ["RM_DEFDUMP_DB_DIR"])
+            try:
+                fn(root)
+                print("ok    %s" % fn.__name__)
+            except Exception as exc:                      # noqa: BLE001
+                bad += 1
+                print("FAIL  %s: %r" % (fn.__name__, exc))
+            finally:
+                shutil.rmtree(root, ignore_errors=True)
+    finally:
+        if saved_dir is None:
+            os.environ.pop("RM_DEFDUMP_DB_DIR", None)
+        else:
+            os.environ["RM_DEFDUMP_DB_DIR"] = saved_dir
     print("%d of %d passed" % (len(tests) - bad, len(tests)))
     return 1 if bad else 0
 
