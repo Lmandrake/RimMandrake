@@ -6,7 +6,7 @@ System: art:mod:StarWarsRaces. Worker clone: /home/mandrake/rm/runs/clones/SPECI
 
 | ticket | class | state |
 |---|---|---|
-| SPECIES_HEADS_REDRAW_GREY_FOR_TINT | REAL: 28 head sets (84 facings) are donor bytes; Togruta/Dathomirian heads and the montrals draw CutoutComplex with masks, not the skin shader | in progress |
+| SPECIES_HEADS_REDRAW_GREY_FOR_TINT | REAL: 28 head sets (84 facings) are donor bytes; Togruta/Dathomirian heads and the montrals draw CutoutComplex with masks, not the skin shader | check 31/31 met; closing |
 
 ## Group 1: SPECIES_HEADS_REDRAW_GREY_FOR_TINT
 
@@ -34,4 +34,17 @@ System: art:mod:StarWarsRaces. Worker clone: /home/mandrake/rm/runs/clones/SPECI
   STYLE_OFF), the montrals (CANON_MISS: canon montrals taller), Gungan M. Gungan F: round 9 filed (gate flags so far).
 - Fresh reads (sealed, scratch/rimmandrake/fresh_reads): fit_head_canvas FIX (a translucent tip loses alpha in
   `_place`); driver TEST GAP (no selftest drives `cmd_install`'s hash guard). Neither repair is applied.
-- Next: the Conductor rules on the 7 escalations; judge Gungan F r9; apply the two fresh-read repairs, test first.
+- Restart 1 (2026-12-02 evening): the two fresh-read repairs were already on main (77010799 alpha paste, 1e38c1a0 stale
+  spec). That 1e38c1a0 repair named the spec path `p`, which the grey loop rebinds: `spec` wrote the spec JSON over the
+  north render (Gungan F r9). Fixed test-first at ac1eea8e0e; its fresh read added a test (8d5ab58663).
+- gen_races_mod.py keeps the skin-shader bases, the montrals gene and the redrawn pictures on a re-run (1ae0b12201,
+  selftest_gen_races_skin_heads).
+- The judge rulings (OWNER-seat note 2026-12-03T05:27:35Z) installed through the new `install --ruled SUBJECT=JOB
+  --ruling REF` (guard: the spec was fitted from the ruled job; the judge ruled on the job's renders; it writes a delegated verdict file of decision RULED, which art_guard needs and check reads): Togruta F0 r3,
+  F1 r4, F2 r3, M2 r2, M3 r3, montrals r7, Gungan M r8 (r4 fails the fit gate). `check` counts a ruled install by its
+  art-ledger live event. Dathomirian F2's r4 ACCEPT had no delegated file (run sphead_20261202_r4 cut short); written
+  from its decision record with runner.write_delegated, then installed through the hash guard.
+- Gungan F: r9 REGEN; a judge (rm-judge) ruled r4, then r6, but both fail the fit gate; rounds 10-11 filed (short
+  stalks); a fresh judge ruled INSTALL r10; installed. Check: 31 met, 0 unmet, exit 0.
+- Not re-run live: the Steve1 pass reads the skin shader on these slots (defs unchanged); the new bytes are greyscale
+  (check, chroma) at the same paths.

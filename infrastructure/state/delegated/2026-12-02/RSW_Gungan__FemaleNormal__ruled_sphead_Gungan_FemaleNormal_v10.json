@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Gungan__FemaleNormal",
+ "decision": "RULED",
+ "ruling": "ledger BENCH note 'JUDGE RULING ON GUNGAN F, ROUNDS 10-11' on SPECIES_HEADS_REDRAW_GREY_FOR_TINT (rm-judge a0118f70659833500)",
+ "artpipe_job": "sphead_Gungan_FemaleNormal_v10",
+ "source_sha256": {
+  "south": "564f5d908dad26a4442bbbe6913caa0ede6e4b83feddd685dd23bec8cfdaa08c",
+  "east": "8a0a49e3dab3d7864efd1c81aba71a3fe0b756ba6da5053c1f1eab5c82ede01a",
+  "north": "9e81a9da0044cb24caefcc697b28ec0223ef0d0bdd95d0d0a9dc23670d32c152"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

@@ -16,6 +16,7 @@ is one picture slot with its three facings (south, east, north); its judge subje
     species_heads_redraw.py spec  --round N [SUBJECT...]   greyscale + envelope fit + panels -> DATA/specs/<subject>.spec.json
     species_heads_redraw.py judge --run-id RUN SUBJECT...  art_eval runner.py run --record over those specs
     species_heads_redraw.py install --run-id RUN [--dry-run]  art.py install of every facing of each ACCEPT
+    species_heads_redraw.py install --ruled SUBJECT=JOB... --ruling REF   install a set a judge ruled (escalation)
     species_heads_redraw.py wire [--dry-run]           the skin-shader def edits and the mask removal (independent of the redraws)
 
 The art queue lives on Archmagi only (artpipe/state_dir.py); this machine reaches it over ssh, as xart_wired.py does.
@@ -27,6 +28,7 @@ installed bytes. State lives in the queue, DATA, the runner's decision logs and 
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import glob
 import hashlib
 import io
@@ -50,6 +52,9 @@ HEAD_DIR = "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads"
 MONTRALS = "RimMandrakeSW/OR/OuterRim/Genes/Headbone/Montrals"
 PROVENANCE = HERE / "species_heads_provenance.json"
 DELEGATED = REPO / "infrastructure/state/delegated"
+ART_EVENTS = REPO / "infrastructure/state/art/events"     # the art ledger's event shards (one per seat)
+DELEGATED_ART = "delegated: art "     # artledger.DELEGATED_ART: art_guard admits a delegated install by its verdict file
+RULED_DECISION = "RULED"              # the decision of the verdict file install --ruled writes for a judge's ruling
 RUNS = REPO / "infrastructure/state/art_eval/runs"
 ITEM = "SPECIES_HEADS_REDRAW_GREY_FOR_TINT"
 FACINGS = ("south", "east", "north")
@@ -230,6 +235,34 @@ def accepted_shas(subject: str) -> dict:
     return out
 
 
+def ruled_shas(tex: str) -> dict:
+    """{facing: sha256} of the pictures `install --ruled` put in place for this slot (a judge's ruling on an escalated
+    set): the latest live event of each facing in the art ledger, when its --why names a verdict file of decision RULED
+    whose source_sha256 is that very picture."""
+    last = {}
+    for shard in sorted(ART_EVENTS.glob("*.jsonl")):
+        for line in shard.read_text().splitlines():
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            for f in FACINGS:
+                if e.get("type") == "live" and e.get("rel") == f"{tex}_{f}.png":
+                    last[f] = (e.get("ts") or "", e)
+    out = {}
+    for f, (_, e) in last.items():
+        why = e.get("why") or ""
+        tok = why[len(DELEGATED_ART):].split() if why.startswith(DELEGATED_ART) else []
+        vf = REPO / tok[0] if tok else None
+        try:
+            v = json.loads(vf.read_text()) if vf and vf.is_file() else {}
+        except ValueError:
+            v = {}
+        if v.get("decision") == RULED_DECISION and (v.get("source_sha256") or {}).get(f) == e.get("sha"):
+            out[f] = e.get("sha")
+    return out
+
+
 def check_rows() -> list[dict]:
     """One row per set: what holds and what does not. Every reading is from disk; a file that cannot be read is
     UNMEASURED, never a pass."""
@@ -248,10 +281,10 @@ def check_rows() -> list[dict]:
         why = []
         if any(sha(p) in donors for p in files.values()):
             why.append("donor bytes")
-        acc = accepted_shas(s["subject"])
-        unjudged = [f for f, p in files.items() if acc.get(f) != sha(p)]
+        acc, ruled = accepted_shas(s["subject"]), ruled_shas(s["tex"])
+        unjudged = [f for f, p in files.items() if sha(p) not in (acc.get(f), ruled.get(f))]
         if unjudged:
-            why.append(f"no ACCEPT judged the installed {'/'.join(unjudged)}")
+            why.append(f"no ACCEPT or ruling judged the installed {'/'.join(unjudged)}")
         t = HT.truth({"template": "head", "module": "attachment" if s["module"] == "attachment" else "head",
                       "skin_tint": True, "species": s["species"], "images": {f: str(p) for f, p in files.items()}},
                      limits)
@@ -729,7 +762,63 @@ def cmd_judge(a) -> int:
 
 
 # ---------------------------------------------------------------------------------------------------------- install
+def _install_facings(subj: str, sp: dict, why: str, dry_run: bool) -> int:
+    """art.py install of each facing of a spec; the number of facings that failed."""
+    bad = 0
+    for f in FACINGS:
+        stage = REPO / "Transient" / "sphead_stage" / f"{subj}_{f}.png"
+        stage.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(sp["images"][f], stage)
+        cmd = [sys.executable, "src/RimMandrake/Utils/art/art.py", "install", "StarWarsRaces",
+               f"{sp['target_texpath']}_{f}.png", "--file", str(stage), "--why", why]
+        if dry_run:
+            cmd.append("--dry-run")
+        r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=600)  # hang guard: ~5 s each
+        stage.unlink(missing_ok=True)
+        tail = (r.stdout + r.stderr).strip().splitlines()
+        print(subj, f, "rc", r.returncode, tail[-1][:160] if tail else "")
+        bad += r.returncode != 0
+    return bad
+
+
+def cmd_install_ruled(a) -> int:
+    """Install the sets a judge RULED (an escalation's ruling names the artpipe job of the round to install). The judge
+    ruled on that job's renders, so the guard is job identity: the spec must have been fitted from the ruled job."""
+    if not a.ruling:
+        print("install --ruled needs --ruling: where the judge's ruling is recorded; nothing installed")
+        return 2
+    specs = data() / "specs"
+    bad = 0
+    for item in a.ruled:
+        subj, _, job = item.partition("=")
+        sf = specs / f"{subj}.spec.json"
+        if not job or not sf.is_file():
+            print(subj, "NOT INSTALLED:", "no job named (SUBJECT=JOB)" if not job else f"no spec {sf}")
+            bad += 1
+            continue
+        sp = json.loads(sf.read_text())
+        if sp.get("artpipe_job") != job:   # never install a round the judge did not rule
+            print(subj, "NOT INSTALLED: the spec was fitted from", sp.get("artpipe_job"), "not the ruled", job,
+                  f"(re-spec that round first: spec --round N {subj})")
+            bad += 1
+            continue
+        verdict = dict(subject=subj, decision=RULED_DECISION, ruling=a.ruling, artpipe_job=job,
+                       source_sha256={f: sha(sp["images"][f]) for f in FACINGS},
+                       brief="design/RimMandrake/art_judge_brief.md (a judge that did not make the art)")
+        vf = DELEGATED / dt.date.today().isoformat() / f"{subj}__ruled_{job}.json"
+        if not a.dry_run:
+            vf.parent.mkdir(parents=True, exist_ok=True)
+            vf.write_text(json.dumps(verdict, indent=1) + "\n")
+        bad += _install_facings(subj, sp, f"{DELEGATED_ART}{vf.relative_to(REPO)}", a.dry_run)
+    return 1 if bad else 0
+
+
 def cmd_install(a) -> int:
+    if a.ruled:
+        return cmd_install_ruled(a)
+    if not a.run_id:
+        print("install needs --run-id RUN (its ACCEPTs) or --ruled SUBJECT=JOB --ruling REF")
+        return 2
     p = RUNS / a.run_id / "decisions.jsonl"
     if not p.is_file():
         print("no decision log", p)
@@ -761,19 +850,7 @@ def cmd_install(a) -> int:
             print(subj, "NOT INSTALLED: the spec's pictures are not the ones this ACCEPT judged", moved)
             bad += 1
             continue
-        for f, q in files.items():
-            stage = REPO / "Transient" / "sphead_stage" / f"{subj}_{f}.png"
-            stage.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(q, stage)
-            cmd = [sys.executable, "src/RimMandrake/Utils/art/art.py", "install", "StarWarsRaces",
-                   f"{sp['target_texpath']}_{f}.png", "--file", str(stage), "--why", f"delegated: art {vf}"]
-            if a.dry_run:
-                cmd.append("--dry-run")
-            r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=600)  # hang guard: ~5 s each
-            stage.unlink(missing_ok=True)
-            tail = (r.stdout + r.stderr).strip().splitlines()
-            print(subj, f, "rc", r.returncode, tail[-1][:160] if tail else "")
-            bad += r.returncode != 0
+        bad += _install_facings(subj, sp, f"delegated: art {vf}", a.dry_run)
     return 1 if bad else 0
 
 
@@ -846,7 +923,10 @@ def main(argv=None) -> int:
     j.add_argument("subjects", nargs="+")
     j.set_defaults(fn=cmd_judge)
     i = sub.add_parser("install")
-    i.add_argument("--run-id", required=True)
+    i.add_argument("--run-id", help="install the ACCEPTs of this judge run")
+    i.add_argument("--ruled", action="append", default=[], metavar="SUBJECT=JOB",
+                   help="install SUBJECT's current spec, which must be fitted from artpipe job JOB (a judge's ruling)")
+    i.add_argument("--ruling", help="with --ruled: where the ruling is recorded (cited in the art ledger)")
     i.add_argument("--dry-run", action="store_true")
     i.set_defaults(fn=cmd_install)
     w = sub.add_parser("wire")

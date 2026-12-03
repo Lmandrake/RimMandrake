@@ -81,8 +81,9 @@ def main() -> int:
         td = Path(td)
         tex, runs = td / "Textures", td / "runs"
         prov = td / "prov.json"
-        old = (D.TEX, D.RUNS, D.PROVENANCE, D.DELEGATED)
-        D.TEX, D.RUNS, D.PROVENANCE, D.DELEGATED = tex, runs, prov, td / "delegated"
+        old = (D.TEX, D.RUNS, D.PROVENANCE, D.DELEGATED, D.ART_EVENTS, D.REPO)
+        D.TEX, D.RUNS, D.PROVENANCE, D.DELEGATED, D.ART_EVENTS, D.REPO = (tex, runs, prov, td / "delegated",
+                                                                          td / "art_events", td)
         try:
             for x in s:
                 for f in D.FACINGS:
@@ -119,12 +120,43 @@ def main() -> int:
             (tex / f"{s[0]['tex']}_southm.png").write_bytes(b"x")
             rows5 = {r["subject"]: r for r in D.check_rows()}
             check("a colour mask left beside it -> UNMET", "mask" in rows5[s[0]["subject"]]["why"])
+            # a judge's ruling (escalation) installed through install --ruled: the art ledger's live event cites it
+            x4, x5 = s[4], s[5]
+            (runs / "r1" / "decisions.jsonl").write_text("\n".join(
+                json.dumps(r) for r in recs if r["subject"] not in (x4["subject"], x5["subject"])) + "\n")
+            rows_bare = {r["subject"]: r for r in D.check_rows()}
+            check("no ACCEPT and no ruling -> UNMET", rows_bare[x4["subject"]]["state"] == "UNMET", rows_bare[x4["subject"]])
+            (td / "art_events").mkdir()
+            vdir = td / "delegated" / "day"
+            vdir.mkdir(parents=True)
+            ruled_file = vdir / f"{x4['subject']}__ruled.json"
+            ruled_file.write_text(json.dumps(dict(subject=x4["subject"], decision=D.RULED_DECISION, ruling="note X",
+                                                  source_sha256={f: D.sha(tex / f"{x4['tex']}_{f}.png")
+                                                                 for f in D.FACINGS})))
+            evs = [dict(type="live", rel=f"{x4['tex']}_{f}.png", sha=D.sha(tex / f"{x4['tex']}_{f}.png"),
+                        why=f"{D.DELEGATED_ART}{ruled_file.relative_to(td)}") for f in D.FACINGS]
+            (td / "art_events" / "BENCH.jsonl").write_text("\n".join(json.dumps(e) for e in evs) + "\n")
+            rows7 = {r["subject"]: r for r in D.check_rows()}
+            check("bytes a judge's ruling installed -> MET", rows7[x4["subject"]]["state"] == "MET", rows7[x4["subject"]])
+            head_png(tex / f"{x4['tex']}_north.png", fill=(180, 180, 180))
+            rows8 = {r["subject"]: r for r in D.check_rows()}
+            check("bytes changed after the ruled install -> UNMET", rows8[x4["subject"]]["state"] == "UNMET"
+                  and "north" in rows8[x4["subject"]]["why"], rows8[x4["subject"]])
+            plain = [dict(type="live", rel=f"{x5['tex']}_{f}.png", sha=D.sha(tex / f"{x5['tex']}_{f}.png"),
+                          why=f"{D.DELEGATED_ART}delegated/day/{x5['subject']}__r1.json") for f in D.FACINGS]
+            (vdir / f"{x5['subject']}__r1.json").write_text(json.dumps(dict(
+                subject=x5["subject"], decision="REGEN",
+                source_sha256={f: D.sha(tex / f"{x5['tex']}_{f}.png") for f in D.FACINGS})))
+            (td / "art_events" / "OTHER.jsonl").write_text("\n".join(json.dumps(e) for e in plain) + "\n")
+            rows9 = {r["subject"]: r for r in D.check_rows()}
+            check("an install that cites no ruling and no ACCEPT -> UNMET", rows9[x5["subject"]]["state"] == "UNMET",
+                  rows9[x5["subject"]])
             # a missing facing reads UNMEASURED, never MET
             (tex / f"{s[3]['tex']}_north.png").unlink()
             rows6 = {r["subject"]: r for r in D.check_rows()}
             check("a missing facing -> UNMEASURED", rows6[s[3]["subject"]]["state"] == "UNMEASURED")
         finally:
-            D.TEX, D.RUNS, D.PROVENANCE, D.DELEGATED = old
+            D.TEX, D.RUNS, D.PROVENANCE, D.DELEGATED, D.ART_EVENTS, D.REPO = old
 
     # --- the montrals head_reference composite: {label: file}, never one path string (the card builder iterates it)
     with tempfile.TemporaryDirectory() as td:
@@ -240,6 +272,45 @@ def main() -> int:
             install_rc = D.main(["install", "--run-id", "r1"])
         check("install refuses changed east bytes before invoking the installer",
               install_rc == 1 and not installer.called, (install_rc, installer.call_count))
+
+    # --- install --ruled: a judge's ruling names a job; install the spec only when the spec was fitted from that job
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        subject = hs["subject"]
+        (root / "specs").mkdir()
+        files = {f: root / f"{f}.png" for f in D.FACINGS}
+        for p in files.values():
+            head_png(p)
+        ruled_job = D.job_base(hs, 3)
+        spec = root / "specs" / f"{subject}.spec.json"
+        spec.write_text(json.dumps(dict(images={f: str(p) for f, p in files.items()}, target_texpath=hs["tex"],
+                                        artpipe_job=ruled_job)))
+        ok = D.subprocess.CompletedProcess([], 0, "", "")
+        with (patch.object(D, "data", return_value=root), patch.object(D, "REPO", root),
+              patch.object(D, "DELEGATED", root / "delegated"),
+              patch.object(D.subprocess, "run", return_value=ok) as installer):
+            ruled_rc = D.main(["install", "--ruled", f"{subject}={ruled_job}", "--ruling", "note X"])
+            whys = [c.args[0][c.args[0].index("--why") + 1] for c in installer.call_args_list]
+            cited = {w[len(D.DELEGATED_ART):].split()[0] for w in whys if w.startswith(D.DELEGATED_ART)}
+            vf = root / next(iter(cited)) if len(cited) == 1 else None
+            v = json.loads(vf.read_text()) if vf and vf.is_file() else {}
+            check("install --ruled installs every facing, citing a verdict file in the repo that records the ruling "
+                  "(art_guard admits a delegated install only by its verdict file)",
+                  ruled_rc == 0 and installer.call_count == len(D.FACINGS) and v.get("decision") == D.RULED_DECISION
+                  and v.get("ruling") == "note X" and v.get("artpipe_job") == ruled_job
+                  and v.get("source_sha256") == {f: D.sha(p) for f, p in files.items()},
+                  (ruled_rc, installer.call_count, whys, v))
+            installer.reset_mock()
+            other_rc = D.main(["install", "--ruled", f"{subject}={D.job_base(hs, 4)}", "--ruling", "note X"])
+            check("install --ruled refuses a spec fitted from another job before invoking the installer",
+                  other_rc == 1 and not installer.called, (other_rc, installer.call_count))
+            installer.reset_mock()
+            try:
+                bare_rc = D.main(["install", "--ruled", f"{subject}={ruled_job}"])
+            except SystemExit as e:
+                bare_rc = e.code
+            check("install --ruled without --ruling installs nothing", bare_rc not in (0, None) and not installer.called,
+                  (bare_rc, installer.call_count))
 
     # --- register: an attachment keeps the donor's width and base; a taller picture stays taller
     from PIL import ImageDraw

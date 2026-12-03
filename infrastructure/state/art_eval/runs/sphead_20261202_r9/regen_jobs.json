@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Gungan__FemaleNormal_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Gungan__FemaleNormal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in pure neutral greyscale values only, light skin as near-white and shading as soft mid greys, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nThe head of a female Gungan with fine, slender features: a narrow oval skull, a slim jaw and chin, and a slim, flattened duckbill muzzle that projects forward of the skull by about half the skull's depth and tapers clearly from its base to a narrow rounded tip, with a small narrow mouth. In the front view the head is distinctly taller than it is wide. Two eye pods on short slender stalks rise from the top of the skull, above and behind the bill. Leathery strap-like ear-flaps (haillu) hang straight down close against the sides of the head, within the width of the skull. The crown is bald and the skin is bare all over.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic, with simplified detail. The skin reads as dry, tough, matte leather painted in oil. The skull, bill, eyelids, lips, cheeks and jaw are all built from the same broad flat value planes, laid down as distinct visible brushstrokes that follow each form, with slightly ragged dry-brushed ends and restrained leathery variation inside each plane. The eyes, lids, nostrils and lips are a few simplified brushed shapes each, painted with the same brush size as the skull. A few short painted creases sit where the bill joins the face and around the base of each eye stalk.\n\nThe skin is mottled with a scattering of irregular darker patches that differ from one another in size, shape and spacing. Each patch is dabbed on with a soft, feathered brush edge, stretched and curved to follow the round of the skull, and melts into the surrounding skin tone, with open stretches of lighter skin between patches. On the crown and the rear of the skull the patches flow loosely downward along the curve of the head.\n\nSoft painted edges; value and colour contrast carry the silhouette. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: STYLE_OFF, STYLE_OFF, CANON_MISS, STYLE_OFF, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r9",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Gungan/Female_Normal"
+ }
+]

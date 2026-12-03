@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Togruta__Male2",
+ "decision": "RULED",
+ "ruling": "ledger OWNER-seat note 2026-12-03T05:27:35Z 'JUDGE RULINGS ON SEVEN HEAD SETS' on SPECIES_HEADS_REDRAW_GREY_FOR_TINT (Gungan M: its next acceptable r8, since r4 fails the fit gate: east skull 0.842 < 0.850)",
+ "artpipe_job": "sphead_Togruta_Male2_v2",
+ "source_sha256": {
+  "south": "5774604d62e7fb52907b757d2a58740b587e7bbb3c98669f1d6c317cd3a4c895",
+  "east": "8038c0cf0f10bf20c3c6807ee4d26a9ac61ed98616cb3be42ea908a58684c6ed",
+  "north": "38f6d3618e1e83f33ff36f9b2746e99bbde945ad614d30fb08c4ca6507687ed1"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}
