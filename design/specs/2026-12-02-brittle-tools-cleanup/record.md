@@ -146,3 +146,35 @@ clean-up reads the forms that repeat.
 - **Cost:** A large growth of a tracked ledger file for one picture.
 - **Act then:** None.
 - **Tools:** `art.py backfill`, `art_sheet.py`.
+
+### A stage exit passes on checks alone while the product does not exist
+
+- **Form:** An exit check counts that each test exists and can fail, so the exit passes on a product that was never built, and no later step builds the product.
+- **Seen:** 2026-12-02, 7:34 PM PST. Stage 3 of Ignition 0.1.0 passed by program with kernels, settings and 19 scenes on
+  main, and no game-side build (no DLL, no map component). The tick moved the mod to the blind round. The item that
+  builds the runtime sat blocked on a finished item, and the ticket lane classed it as work of the mod's pipeline run.
+  MEASURED by the Conductor at 7:55 PM PST (`report_cards.py show Ignition`, the files under `src/RimMandrake/Ignition/Source`).
+- **Cost:** About 25 minutes with no run on the game-side build of the one advancing mod; one hand launch.
+- **Act then:** The Conductor unblocked and launched the build by hand at 7:58 PM PST
+  (`RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR`), and filed the repair
+  `RIMMANDRAKE_FIX_STAGE_THREE_EXIT_PASSES_WITH_NO_RUNTIME`.
+- **Tools:** `maturation.py` (the Stage 3 exit), `maturation_dispatch.py` (the Stage 3 launch), `list_dispatch.py` (the class mod_work).
+
+### A run frees a game and leaves the game running
+
+- **Form:** A tool releases its claim on a costly resource and does not stop the resource, and no program stops a resource that nobody claims.
+- **Seen:** 2026-12-02, 8:14 PM PST. ArchSmall, started at 3:19 PM PST by a live-check run and free since, used 2.25 of the
+  host's 14 logical processors. MEASURED over 10 s with `Get-Process`, while 9 publishes waited for a check slot.
+- **Cost:** About 16 percent of the machine for up to five hours.
+- **Act then:** The Conductor stopped ArchSmall at 8:17 PM PST and filed `RIMMANDRAKE_STOP_FREE_GAME_BURNS_TWO_CORES_WHILE_IDLE`.
+- **Tools:** `game_lock.py` (release), `game_instance.py`, each live-check run.
+
+### A label for the owner keeps a count that his answers already settled
+
+- **Form:** A route to a person is written once with a count, and nothing lowers the count when the person answers part of it.
+- **Seen:** 2026-12-02, 8:05 PM PST. The ticket lane still read "42 creature facing sets ... routed to owner" on
+  `FACING_CAPPED_REDRAW_STUBBORN_NORTHS`. He had answered 11 sets by card on 2026-11-28, and 26 never needed him.
+  MEASURED from the item's card records. The Conductor repeated the stale count to him.
+- **Cost:** A false ask to the owner, and his question about it.
+- **Act then:** A correcting note on the item; `RIMMANDRAKE_SHOW_HIM_LAST_FOUR_CAPPED_FACING_SETS_CANON_BESIDE` filed.
+- **Tools:** `list_shape.py` (the route text), `list_dispatch.py status`.
