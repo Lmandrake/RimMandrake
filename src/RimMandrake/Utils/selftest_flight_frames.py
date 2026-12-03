@@ -145,8 +145,8 @@ def t_a_landing_that_keeps_a_flying_picture_fails():
 
 
 def t_a_bird_still_in_the_air_at_the_limit_is_not_judged():
-    """a bird still in the air at the limit is not judged, and is no miss: alone, the run has no reading; beside a"""
-    #    bird that passed, the run is a SUCCESS
+    """a bird still in the air at the limit is not judged, and is no miss: alone, the run has no reading; beside a
+    bird that passed, the run is a SUCCESS"""
     s6 = [r for r in flight() if r["tick"] < 100 + 5 + 50 + 30]
     v6 = F.judge_bird(s6, CHICKEN)
     check(v6["verdict"] == F.NOT_JUDGED and not v6["faults"] and F.outcome({"a": v6}) == "COULD NOT LOOK"
