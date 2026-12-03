@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_publish_control_first_read.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/fixtures/settings/rimflow/list_dispatch.json"
+  ],
+  "_why": "Five concurrent publish readers saw missing settings on a fresh sandbox while the first reader seeded the store."
+}

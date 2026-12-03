@@ -77,6 +77,7 @@ import socket
 import sqlite3
 import subprocess
 import sys
+import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -97,7 +98,6 @@ sys.path.insert(0, HERE) if HERE not in sys.path else None
 import probe_result as P  # noqa: E402  a read of systemd or a cgroup answers value, empty or could-not-look
 SCHEMA_VERSION = 1
 DEFAULT_DB = os.path.join(os.path.expanduser("~"), ".local", "state", "rimmandrake", "control", "control.db")
-TICK_UNIT = "rm-maturation-dispatch.service"
 OK, REFUSED, UNREADABLE, FAILED = 0, 2, 3, 4
 LAUNCH_REFUSED_RC = 75              # the rc launch_unit returns for a refused launch (systemd-run was never called)
 FAULT_LIMIT = 3                     # fail_system settlements per mod in 24 h before the system-fault alarm
@@ -194,7 +194,7 @@ class Refused(Exception):
 
 # ---------------------------------------------------------------- the store
 
-_AUTO_TEST_DBS = set()
+_TEST_DB_INIT_LOCK = threading.Lock()
 
 
 def _cleanup_test_db(owner_pid, d, p):
@@ -213,24 +213,30 @@ def _cleanup_test_db(owner_pid, d, p):
 
 def db_path():
     """RM_CONTROL_DB, else (a test process: RM_UNDER_SELFTEST, or a test that pointed the owner hold at its own file) a
-    store of its own, empty and initialised, so a test never reads or writes the live one; else the live store."""
+    store of its own, initialised and seeded before sharing, so a test never reads or writes the live one; else the live
+    store."""
     p = os.environ.get("RM_CONTROL_DB")
     if p:
         return p
     if test_process():
         import atexit
         import tempfile
-        d = os.path.join(tempfile.gettempdir(), "rm-control-selftest")
-        os.makedirs(d, exist_ok=True)
-        owner_pid = os.getpid()
-        p = os.path.join(d, "control-%d.db" % owner_pid)
-        if not os.path.exists(p):
-            init(p, seed_owner_holds=True)
-        if (owner_pid, p) not in _AUTO_TEST_DBS:
-            _AUTO_TEST_DBS.add((owner_pid, p))
+
+        with _TEST_DB_INIT_LOCK:
+            p = os.environ.get("RM_CONTROL_DB")
+            if p:
+                return p
+            d = tempfile.mkdtemp(prefix="rm-control-selftest-")
+            p = os.path.join(d, "control.db")
+            owner_pid = os.getpid()
+            try:
+                init(p, seed_owner_holds=True)
+            except BaseException:
+                _cleanup_test_db(owner_pid, d, p)
+                raise
             atexit.register(_cleanup_test_db, owner_pid, d, p)
-        os.environ["RM_CONTROL_DB"] = p     # its children read and write the same test store
-        return p
+            os.environ["RM_CONTROL_DB"] = p     # share with parallel readers and children only after seeding
+            return p
     return DEFAULT_DB
 
 
@@ -3265,7 +3271,7 @@ def _brief(raw, n=60):
 def tick_now():
     """An enabling act asks for a tick at once (non-blocking) instead of waiting up to 60 s. -> line or None (a test
     store asks for no tick unless RM_CONTROL_TICK_UNIT names one)."""
-    unit = os.environ.get("RM_CONTROL_TICK_UNIT", TICK_UNIT if is_live() else "")
+    unit = os.environ.get("RM_CONTROL_TICK_UNIT", "rm-maturation-dispatch.service" if is_live() else "")
     if not unit:
         return None
     rc, said = _systemctl(["start", "--no-block", unit], 5)
