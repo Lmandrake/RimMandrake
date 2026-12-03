@@ -2968,7 +2968,7 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
         row["retry_kind"] = retry_kind
     again = (", try %d of %d after look %s ended on a real stop (%s)" % (
         len(retry.get("stopped_before") or []) + 2, AUT.tries_most(cfg, mod), retry.get("unit"),
-        str((end or {}).get("why") or "-")[:300]) if retry_kind == "stopped" else retried(cfg, retry, mod))
+        str((end or {}).get("why") or "-")) if retry_kind == "stopped" else retried(cfg, retry, mod))
     put("launch", "blind cycle %s owed, nothing live or recorded on it, the visit's first automatic cycle%s (%s)" % (
         n, again, account[1]))
     return True
@@ -3026,7 +3026,7 @@ def look_retriable(cfg, x, end, mod=None):
 def look_stop_said(cfg, n, x, end, mod):
     """-> (why, need) for a card look that ended STOPPED and is not retried: its cause, its words and its record."""
     cause = end.get("cause") or "-"
-    words = str(end.get("why") or "; ".join(str(w) for w in end.get("needs_conductor") or []) or "-")[:400]
+    words = str(end.get("why") or "; ".join(str(w) for w in end.get("needs_conductor") or []) or "-")
     why = "the automatic cycle %s's look (%s) ended STOPPED, %s: %s (record: %s at %s)" % (
         n, x.get("unit"), cause, words, LOOK_RECORD % mod, end.get("at"))
     if cause == "real_stop":
