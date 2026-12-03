@@ -164,6 +164,7 @@ class ReaderTests(unittest.TestCase):
 
         def resume(_, prompt, *, resume, name=None):
             sessions.append(resume)
+            self.assertEqual(name, f"Fresh read repair: code.py for fix {self.sha[:7]}")
             self.assertIn("Your judgment is sealed.", prompt)
             self.assertIn("do not", prompt.lower())
             fixed = "print('reader repair')"
