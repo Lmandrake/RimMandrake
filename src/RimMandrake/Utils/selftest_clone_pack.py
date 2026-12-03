@@ -89,7 +89,8 @@ def counts(repo):
 def held_cfg(repo):
     """-> True when the clone's own config holds the hold, as git reads it (not the reading's own word)."""
     return (git(repo, "config", "--local", "gc.auto", check=False) == "0"
-            and git(repo, "config", "--local", "maintenance.auto", check=False) == "false")
+            and git(repo, "config", "--local", "maintenance.auto", check=False) == "false"
+            and git(repo, "config", "--local", "maintenance.geometric-repack.enabled", check=False) == "false")
 
 
 def t_hold_stops_auto_packing(tmp):
@@ -98,8 +99,8 @@ def t_hold_stops_auto_packing(tmp):
     for r in (before, held):
         add_packs(r, 51)            # past git's gc.autoPackLimit (50): gc --auto then repacks
     CP.hold(held)
-    ok(git(held, "config", "--local", "gc.auto") == "0" and git(held, "config", "--local", "maintenance.auto") == "false",
-       "hold_stops_auto_packing: the clone's own config has gc.auto=0 and maintenance.auto=false")
+    ok(held_cfg(held),
+       "hold_stops_auto_packing: the clone's own config has gc.auto=0, maintenance.auto=false and geometric-repack off")
     for r in (before, held):
         git(r, "-c", "gc.autoDetach=false", "-c", "maintenance.autoDetach=false", "maintenance", "run", "--auto",
             "--quiet", check=False)
@@ -222,6 +223,23 @@ def t_one_failure_does_not_stop_the_rest(tmp):
     ok(CP.exit_code(reading) == 1, "one_failure_does_not_stop_the_rest: the command exits 1")
     ok(CP.exit_code(CP.run([], apply=False, state=tmp / "state_empty")) == 3,
        "one_failure_does_not_stop_the_rest: no clone named is its own answer (exit 3), never a pass")
+    u_both, u_good = tmp / "units_show_both", tmp / "units_show_good"
+    u_both.mkdir()
+    u_good.mkdir()
+    (u_both / "rm-a.service").write_text("[Service]\nWorkingDirectory=%s\nExecStart=/bin/true %s/f0.txt\n" % (broken, good))
+    (u_good / "rm-a.service").write_text("[Service]\nWorkingDirectory=%s\n" % good)
+    keep = (CP.REPO_UNITS, CP.USER_UNITS, CP.ROOT)
+    try:
+        CP.USER_UNITS, CP.ROOT = tmp / "no_user_units", tmp
+        CP.REPO_UNITS = u_both
+        rc_both = CP.main(["show"])
+        CP.REPO_UNITS = u_good
+        rc_good = CP.main(["show"])
+    finally:
+        CP.REPO_UNITS, CP.USER_UNITS, CP.ROOT = keep
+    ok(rc_both == 1 and rc_good == 0,
+       "one_failure_does_not_stop_the_rest: show exits 1 when a clone could not be read and 0 when all read (got %d, %d)"
+       % (rc_both, rc_good))
 
 
 def main():
