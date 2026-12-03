@@ -1,8 +1,10 @@
-// Heat (hot walls, source heat, Direct Sun read, shimmer), ash and the sky. Hot walls and ash are built; shimmer and the
-// sky are still frames: each lands with its bar (shimmer, red_sun), test first.
+// Heat (hot walls, source heat, Direct Sun read, shimmer), ash and the sky (red sun). The decisions are the kernels'
+// (RM_SkyKernel, RM_ShimmerKernel, RM_AshKernel, RM_HotWallRule); this file feeds them the map and shows what they return.
 using System;
 using System.Collections.Generic;
+using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace RimMandrake.Ignition
@@ -94,10 +96,16 @@ namespace RimMandrake.Ignition
                 if (!flame && power == null) continue;   // an unpowered, flameless pusher (a body, a cooler) is not a hot source
                 PutHeat(b.Position, 0.5 * Math.Min(2f, push.heatPerSecond / 21f));
             }
+            surfaceHeatCells.Clear();
             foreach (DeclaredHeatSource src in heatSources.Values)
             {
                 if (src.UntilTick >= 0 && t >= src.UntilTick) continue;
-                foreach (IntVec3 c in src.Cells) PutHeat(c, src.Heat);
+                foreach (IntVec3 c in src.Cells)
+                {
+                    // a hot surface shimmers only in Direct Sun, unless a fire or appliance also heats the cell
+                    if (src.Surface && c.InBounds(map) && sourceHeat[Idx(c)] <= 0f) surfaceHeatCells.Add(Idx(c));
+                    PutHeat(c, src.Heat);
+                }
             }
         }
 
@@ -408,12 +416,152 @@ namespace RimMandrake.Ignition
             ShowAsh();
         }
 
-        private void TickSky(int t)
+        // ------------------------------------------------------------ Direct Sun, red sun and shimmer
+        public const int SkyStepTicks = 60;
+        private readonly HashSet<int> surfaceHeatCells = new HashSet<int>();
+        private readonly Dictionary<string, List<IntVec3>> shades = new Dictionary<string, List<IntVec3>>();
+        private readonly HashSet<int> shadedCells = new HashSet<int>();
+        private readonly List<int> shimmerCells = new List<int>();
+        private readonly List<int> litWaterCells = new List<int>();
+        private double[] skyColumn, shimmerWork;
+        private static FleckDef heatDistortion;
+        private static readonly Material[] waterMats = new Material[16];
+
+        /// <summary>A declared shade (a canopy, a parasol): no Direct Sun reaches these cells.</summary>
+        public void RegisterShade(string id, List<IntVec3> cells)
         {
+            shades[id] = cells ?? new List<IntVec3>();
+            RebuildShade();
         }
 
+        public void UnregisterShade(string id)
+        {
+            if (shades.Remove(id)) RebuildShade();
+        }
+
+        private void RebuildShade()
+        {
+            shadedCells.Clear();
+            foreach (List<IntVec3> cells in shades.Values)
+                foreach (IntVec3 c in cells)
+                    if (c.InBounds(map)) shadedCells.Add(Idx(c));
+        }
+
+        private void TickSky(int t)
+        {
+            if (t % SkyStepTicks != 0) return;
+            if (skyColumn == null || skyColumn.Length != N) { skyColumn = new double[N]; shimmerWork = new double[N]; }
+            double glow = GenCelestial.CurCelestialSunGlow(map);
+            litWaterCells.Clear();
+            for (int i = 0; i < N; i++)
+            {
+                bool roofed = map.roofGrid.Roofed(i);
+                directSun[i] = (float)RM_SkyKernel.DirectSun(glow, roofed, shadedCells.Contains(i));
+                // the light path crosses the outdoor head layer and everything passing overhead
+                skyColumn[i] = (roofed ? 0.0 : smokeHead[i]) + smokeOverhead[i];
+            }
+            palDensity = (float)RM_SkyKernel.PallDensity(skyColumn, Width, Height);
+            skyRedness = (float)RM_SkyKernel.Redness(palDensity, S);
+            for (int i = 0; i < N; i++)
+            {
+                TerrainDef ter = map.terrainGrid.TerrainAt(i);
+                waterTint[i] = (float)RM_SkyKernel.WaterTint(skyRedness, ter != null && ter.IsWater, directSun[i]);
+                if (waterTint[i] > 0f) litWaterCells.Add(i);
+            }
+            TickShimmer(t);
+        }
+
+        private void TickShimmer(int t)
+        {
+            for (int k = 0; k < shimmerCells.Count; k++) shimmer[shimmerCells[k]] = 0f;
+            shimmerCells.Clear();
+            if (sourceHeatCells.Count == 0) return;
+            Array.Clear(shimmerWork, 0, shimmerWork.Length);
+            var hot = new List<(int, double)>(sourceHeatCells.Count);
+            foreach (int i in sourceHeatCells)
+                hot.Add((i, RM_ShimmerKernel.At(sourceHeat[i], surfaceHeatCells.Contains(i), directSun[i], false, S)));
+            RM_ShimmerKernel.Spread(shimmerWork, Width, Height, hot);
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+                if (p.Position.InBounds(map)) shimmerWork[Idx(p.Position)] = 0.0;   // a pawn's silhouette stays sharp
+            foreach ((int c, double _) in hot)
+            {
+                int cx = c % Width, cz = c / Width;
+                for (int dz = -1; dz <= 1; dz++)
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        int x = cx + dx, z = cz + dz;
+                        if (x < 0 || z < 0 || x >= Width || z >= Height) continue;
+                        int i = Idx(x, z);
+                        if (shimmerWork[i] <= 0 || shimmer[i] > 0f) continue;
+                        shimmer[i] = (float)shimmerWork[i];
+                        shimmerCells.Add(i);
+                    }
+            }
+            ThrowShimmer(t);
+        }
+
+        /// <summary>The draw: the vanilla heat-distortion fleck (a refraction over what lies behind) over each shimmering
+        /// cell in view, staggered so the waver is layered and never a pulse in step.</summary>
+        private void ThrowShimmer(int t)
+        {
+            if (shimmerCells.Count == 0 || Find.CurrentMap != map) return;
+            if (heatDistortion == null) heatDistortion = DefDatabase<FleckDef>.GetNamedSilentFail("HeatDistortion");
+            if (heatDistortion == null) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            int step = t / SkyStepTicks;
+            foreach (int i in shimmerCells)
+            {
+                if ((step + i) % 4 != 0) continue;   // one fleck per cell about every 4 s; each lives about 9 s
+                IntVec3 c = CellOf(i);
+                if (!view.Contains(c)) continue;
+                Vector3 at = c.ToVector3Shifted() + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, Rand.Range(0f, 0.3f));
+                FleckMaker.Static(at, map, heatDistortion, 0.9f + 1.1f * shimmer[i]);
+            }
+        }
+
+        /// <summary>The warm highlight of the red sun on sunlit water.</summary>
         private void UpdateSky()
         {
+            if (litWaterCells.Count == 0) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.MoteLow.AltitudeFor();
+            foreach (int i in litWaterCells)
+            {
+                IntVec3 c = CellOf(i);
+                if (!view.Contains(c)) continue;
+                int bucket = Math.Min(15, (int)(waterTint[i] * 16f));
+                if (bucket <= 0) continue;
+                if (waterMats[bucket] == null)
+                {
+                    double r, g, b;
+                    RM_SkyKernel.Tint(0.9, 0.9, 0.9, bucket / 15.0, out r, out g, out b);
+                    waterMats[bucket] = SolidColorMaterials.SimpleSolidColorMaterial(new Color((float)r, (float)g, (float)b, 0.28f * bucket / 15f));
+                }
+                Graphics.DrawMesh(MeshPool.plane10, new Vector3(c.x + 0.5f, y, c.z + 0.5f), Quaternion.identity, waterMats[bucket], 0);
+            }
+        }
+
+        /// <summary>The sky's light colour this frame, pulled toward amber then red by the pall (red sun).</summary>
+        public void TintSky(ref SkyTarget target)
+        {
+            if (skyRedness <= 0f) return;
+            Color c = target.colors.sky;
+            RM_SkyKernel.Tint(c.r, c.g, c.b, skyRedness, out double r, out double g, out double b);
+            target.colors.sky = new Color((float)r, (float)g, (float)b, c.a);
+        }
+    }
+
+    /// <summary>Red sun: the map's sky colour follows the pall over it. The glow (plants, solar power) is never touched.</summary>
+    [HarmonyPatch(typeof(SkyManager), "CurrentSkyTarget")]
+    public static class Patch_SkyManager_CurrentSkyTarget
+    {
+        private static readonly AccessTools.FieldRef<SkyManager, Map> MapOf = AccessTools.FieldRefAccess<SkyManager, Map>("map");
+
+        public static void Postfix(SkyManager __instance, ref SkyTarget __result)
+        {
+            Map m = MapOf(__instance);
+            if (m == null || !RM_IgnitionSettings.redSunEnabled) return;
+            RM_IgnitionMapComponent.Of(m)?.TintSky(ref __result);
         }
     }
 }

@@ -135,6 +135,20 @@ namespace RimMandrake.Ignition.SelfTest
                 });
             }
 
+            // wind off is the vanilla-compatible fallback whatever the strength scale says (fresh read of a0e68455:
+            // scale 0 then wind off at vanilla speed 1 read calm instead of strength 4)
+            t.RunCase("wind/off_fallback_ignores_the_strength_scale", () =>
+            {
+                var k = new RM_WindKernel();
+                double vanilla = RM_WindLevels.FromVanillaWindSpeed(1.0);
+                var off = new RM_IgnitionSettingsData { WindEnabled = false, WindStrengthScale = 0f };
+                var on = new RM_IgnitionSettingsData { WindEnabled = true, WindStrengthScale = 0f };
+                TestRunner.AssertTrue(!k.WeatherCalm(vanilla, off), "wind off at vanilla speed 1 is not calm");
+                WindSample w = k.SampleAt(new Cell2(5, 5), vanilla, 90.0, default(PrevailingWindSpec), off);
+                TestRunner.AssertTrue(!w.IsCalm, "the fallback sample is not calm");
+                TestRunner.AssertNear(vanilla, w.Strength, 1e-9, "the fallback carries the converted vanilla strength");
+                TestRunner.AssertTrue(k.WeatherCalm(vanilla, on), "wind on at scale 0 is calm");
+            });
             t.RunCase("wind/phase_trace_and_save_reload", () =>
             {
                 JsonElement tr = root.GetProperty("phase_trace");

@@ -184,6 +184,15 @@ namespace RimMandrake.Ignition
             return d - 180.0;
         }
 
+        /// <summary>Whether the weather strength the game stores (unscaled) reads calm in the active mode. Wind on: the
+        /// player's strength scale applies. Wind off: the vanilla-compatible fallback reads the strength as it is.</summary>
+        public bool WeatherCalm(double weatherStrength, RM_IgnitionSettingsData settings = null)
+        {
+            bool windOn = settings == null || settings.WindEnabled;
+            double scale = windOn && settings != null ? Math.Max(0.0, (double)settings.WindStrengthScale) : 1.0;
+            return Math.Max(0.0, weatherStrength) * scale < CalmThreshold;
+        }
+
         /// <summary>
         /// Sample the composed wind vector at <paramref name="cell"/>.
         /// When <see cref="RM_IgnitionSettingsData.WindEnabled"/> is false, returns a neutral/vanilla-compatible

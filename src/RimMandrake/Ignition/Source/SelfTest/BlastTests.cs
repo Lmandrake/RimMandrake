@@ -44,6 +44,34 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(!m.ContainsKey((22, 15)) && !m.ContainsKey((15, 22)), "nothing past the radius");
                 TestRunner.AssertNear(At(m, 18, 15), At(m, 15, 18), 1e-9, "open ground is even in every direction");
             });
+            t.RunCase("blast/blocked_centre_keeps_its_own_cell_only", () =>
+            {
+                // A blast inside a cell that blocks air (a wall, a closed door) hits that cell; its air does not pass on.
+                var m = Reach(15, 15, 3, new HashSet<(int, int)> { (15, 15) });
+                TestRunner.AssertNear(1.0, At(m, 15, 15), 1e-9, "the blocked centre still takes its own blast");
+                TestRunner.AssertEqual(1, m.Count, $"no air spreads from a blocked centre (cells reached: {m.Count})");
+            });
+            // every smouldering blast keeps its own centre and radius across a save (fresh read of a0e68455: only the
+            // last hot blast's source came back)
+            t.RunCase("blast/every_linger_survives_save_load", () =>
+            {
+                var a = new RM_BlastLingerBook();
+                a.Add("blast:one", 10, 12, 3.0, 5000);
+                a.Add("blast:two", 30, 4, 5.9, 5600);
+                var b = new RM_BlastLingerBook();
+                b.LoadState(a.SaveState());
+                TestRunner.AssertEqual(2, b.Count, "both lingers come back");
+                TestRunner.AssertTrue(b.TryGet("blast:one", out BlastLinger one) && one.X == 10 && one.Z == 12, "the first blast keeps its centre");
+                TestRunner.AssertTrue(b.TryGet("blast:two", out BlastLinger two) && two.X == 30 && two.Z == 4, "the second blast keeps its centre");
+                TestRunner.AssertNear(5.9, two.Radius, 1e-9, "radius kept");
+                TestRunner.AssertEqual(5600, two.Until, "end tick kept");
+                List<string> done = b.Expire(5300, true);
+                TestRunner.AssertTrue(done.Count == 1 && done[0] == "blast:one" && b.Count == 1, "the first ends at its own tick");
+                TestRunner.AssertEqual(1, b.Expire(5300, false).Count, "aftermath off ends every linger");
+                var c = new RM_BlastLingerBook();
+                c.LoadState(null);
+                TestRunner.AssertEqual(0, c.Count, "an old save without the book loads empty");
+            });
             t.RunCase("blast/wall_and_closed_door_shelter", () =>
             {
                 var shed = Room(5, 12, null);                       // closed: a shut door is a blocking cell

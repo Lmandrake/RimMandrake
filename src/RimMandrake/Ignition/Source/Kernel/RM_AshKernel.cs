@@ -88,7 +88,7 @@ namespace RimMandrake.Ignition
 
         /// <summary>One air step: move each parcel with the local wind, settle its share on the exposed cell under it,
         /// merge parcels that share a cell, and wash exposed ash with the rain. Returns the cells (y * width + x) that
-        /// reached BuryDepth in this step. Off: the airborne residual is dropped and nothing lands; rain still washes.</summary>
+        /// reached BuryDepth in this step and still hold it after the rain. Off: the airborne residual is dropped and nothing lands; rain still washes.</summary>
         public List<int> Step(float[] depth, Func<int, int, bool> exposed, Func<double, double, WindSample> windAt, bool enabled,
                               double rainRate)
         {
@@ -145,6 +145,8 @@ namespace RimMandrake.Ignition
                     if (depth[i] <= 0f) dry.Add(i);
                 }
                 foreach (int i in dry) cells.Remove(i);
+                // a cell the same step's rain washed back under burial depth buries nothing
+                crossed.RemoveAll(i => depth[i] < BuryDepth);
             }
             return crossed;
         }

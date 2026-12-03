@@ -413,6 +413,26 @@ namespace RimMandrake.Ignition.SelfTest
                 var n0 = RM_GasDriftRule.Step(new List<int> { 1 * w + 2 }, i => c[i], i => new Vec2(0, 0), Open, w, h, 1.0);
                 TestRunner.AssertEqual(0, n0.Count, "no flow, no drift");
             });
+            // a fan blowing on the diagonal moves native gas on both axes, as it moves Ignition smoke (fresh read of a0e68455)
+            t.RunCase("game_rules/gas_drifts_on_both_axes_of_a_diagonal_flow", () =>
+            {
+                int w = 12, h = 12;
+                var a = new int[w * h];
+                a[2 * w + 2] = 200;
+                Func<int, Vec2> diag = i => new Vec2(3.0, 3.0);
+                for (int step = 0; step < 10; step++)
+                {
+                    var cells = new List<int>(); for (int i = 0; i < a.Length; i++) if (a[i] > 0) cells.Add(i);
+                    var n = RM_GasDriftRule.Step(cells, i => a[i], diag, i => true, w, h, 1.0);
+                    foreach (var kv in n) a[kv.Key] = kv.Value;
+                }
+                double sx = 0, sz = 0; int sum = 0;
+                for (int i = 0; i < a.Length; i++) { sum += a[i]; sx += a[i] * (i % w); sz += a[i] * (i / w); }
+                double mx = sx / sum - 2, mz = sz / sum - 2;
+                TestRunner.AssertEqual(200, sum, "mass kept");
+                TestRunner.AssertTrue(mx > 0.5 && mz > 0.5, $"the gas moved on both axes (x {mx:F2}, z {mz:F2})");
+                TestRunner.AssertTrue(Math.Abs(mx - mz) < 0.35 * Math.Max(mx, mz), $"an even diagonal moves it evenly (x {mx:F2}, z {mz:F2})");
+            });
             // an uncommanded pawn's own AI leaves harmful air, but never over a player's order: one running, or one
             // queued behind a finished job (sc_shelter b5: every door keeper's queued Wait lost to the avoid at +1080)
             t.RunCase("game_rules/avoid_never_overrides_a_player_order", () =>

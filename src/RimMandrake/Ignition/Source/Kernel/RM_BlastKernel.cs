@@ -115,6 +115,7 @@ namespace RimMandrake.Ignition
                 frontier.RemoveAt(best);
                 if (settled[k]) continue;
                 settled[k] = true;
+                if (open[k] < 0) continue;   // a blocked centre keeps its own blast and passes no air on
                 int kx = k % side, ky = k / side;
                 for (int dy = -1; dy <= 1; dy++)
                     for (int dx = -1; dx <= 1; dx++)
@@ -141,6 +142,66 @@ namespace RimMandrake.Ignition
                     if (s > 0) result.Add(new BlastCell(x, y, s));
                 }
             return result;
+        }
+    }
+    /// <summary>One smouldering blast centre: its cell, its radius and the tick its linger ends.</summary>
+    public struct BlastLinger
+    {
+        public int X, Z, Until;
+        public double Radius;
+    }
+
+    /// <summary>The smouldering blast centres of a map, each with its own centre and radius, so every one comes back
+    /// after a save and load and ends at its own tick. Saved as one string per linger.</summary>
+    public sealed class RM_BlastLingerBook
+    {
+        private readonly Dictionary<string, BlastLinger> lingers = new Dictionary<string, BlastLinger>();
+
+        public int Count => lingers.Count;
+        public IEnumerable<KeyValuePair<string, BlastLinger>> All => lingers;
+
+        public void Add(string id, int x, int z, double radius, int until) =>
+            lingers[id] = new BlastLinger { X = x, Z = z, Radius = radius, Until = until };
+
+        public bool TryGet(string id, out BlastLinger linger) => lingers.TryGetValue(id, out linger);
+
+        /// <summary>Removes and returns the lingers that end at tick t (all of them when the aftermath is off).</summary>
+        public List<string> Expire(int t, bool enabled)
+        {
+            var done = new List<string>();
+            foreach (KeyValuePair<string, BlastLinger> kv in lingers)
+                if (!enabled || t >= kv.Value.Until) done.Add(kv.Key);
+            foreach (string id in done) lingers.Remove(id);
+            return done;
+        }
+
+        public List<string> SaveState()
+        {
+            var rows = new List<string>();
+            foreach (KeyValuePair<string, BlastLinger> kv in lingers)
+                rows.Add(string.Join("|", kv.Key, kv.Value.X.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    kv.Value.Z.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    kv.Value.Radius.ToString("R", System.Globalization.CultureInfo.InvariantCulture),
+                    kv.Value.Until.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            return rows;
+        }
+
+        /// <summary>Loads saved rows; a row that does not parse is skipped (the id may itself hold no '|').</summary>
+        public void LoadState(List<string> rows)
+        {
+            lingers.Clear();
+            if (rows == null) return;
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            foreach (string row in rows)
+            {
+                string[] f = row?.Split('|');
+                if (f == null || f.Length != 5) continue;
+                if (int.TryParse(f[1], System.Globalization.NumberStyles.Integer, inv, out int x)
+                    && int.TryParse(f[2], System.Globalization.NumberStyles.Integer, inv, out int z)
+                    && double.TryParse(f[3], System.Globalization.NumberStyles.Float, inv, out double r)
+                    && int.TryParse(f[4], System.Globalization.NumberStyles.Integer, inv, out int until))
+                    Add(f[0], x, z, r, until);
+            }
         }
     }
 }

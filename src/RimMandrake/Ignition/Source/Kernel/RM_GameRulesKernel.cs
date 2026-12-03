@@ -394,8 +394,9 @@ namespace RimMandrake.Ignition
     /// <summary>Native gas drift (plan.md: vanilla gas moves with local wind, conservative and direction-sensitive). Gas moves
     /// at the one air speed that carries Ignition's own smoke puffs (RM_PlumeKernel: 0.36 cells per air step per unit of
     /// local strength), so a fan or the weather carries native gas and Ignition smoke alike. A sample is split into
-    /// sub-steps; in each, a share (at most MaxShare) of each kind in a cell moves one cell along the local vector's
-    /// dominant axis, only into a cell gas can enter; what cannot move stays (a sealed outlet never makes mass vanish).
+    /// sub-steps; in each, a share (at most MaxShare) of each kind in a cell moves one cell along each signed axis of the
+    /// local vector, split by that axis's share of the flow, only into a cell gas can enter; what cannot move stays (a
+    /// sealed outlet never makes mass vanish).
     /// Kinds move separately (identity kept).</summary>
     public static class RM_GasDriftRule
     {
@@ -445,11 +446,19 @@ namespace RimMandrake.Ignition
                     if (move <= 0) continue;
                     int x = i % width, z = i / width;
                     double ax = Math.Abs(w.X), az = Math.Abs(w.Y);
-                    int tx = x + (ax >= az ? Math.Sign(w.X) : 0), tz = z + (az > ax ? Math.Sign(w.Y) : 0);
-                    if (tx < 0 || tz < 0 || tx >= width || tz >= height) continue;
-                    int ti = tz * width + tx;
-                    if (ti == i || !canEnter(ti)) continue;
-                    moves.Add((i, ti, move));
+                    // the move splits over both signed axes by their share of the flow; a blocked share stays at its source
+                    int moveX = (int)Math.Round(move * ax / (ax + az)), moveZ = move - moveX;
+                    int tx = x + Math.Sign(w.X), tz = z + Math.Sign(w.Y);
+                    if (moveX > 0 && tx >= 0 && tx < width)
+                    {
+                        int ti = z * width + tx;
+                        if (canEnter(ti)) moves.Add((i, ti, moveX));
+                    }
+                    if (moveZ > 0 && tz >= 0 && tz < height)
+                    {
+                        int ti = tz * width + x;
+                        if (canEnter(ti)) moves.Add((i, ti, moveZ));
+                    }
                 }
                 // every move reads the sub-step's start (no order bias); a full target keeps the overflow at its source
                 foreach ((int from, int to, int amount) in moves)

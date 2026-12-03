@@ -156,8 +156,7 @@ namespace RimMandrake.Ignition
 
         private bool SetWeather(double strength, double bearing)
         {
-            double scaled = strength * Math.Max(0.0, (double)S.WindStrengthScale);
-            bool calm = scaled < windKernel.CalmThreshold;
+            bool calm = windKernel.WeatherCalm(strength, S);
             // the kernel applies the player's strength scale itself: store the unscaled weather strength
             windStrength = calm ? 0f : (float)strength;
             windBearingDeg = (float)WindSample.WrapDegrees(bearing);

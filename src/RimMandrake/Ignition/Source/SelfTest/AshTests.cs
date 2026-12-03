@@ -114,6 +114,21 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertEqual(1, times, "the cell is reported once, when it crosses the burial depth");
                 foreach (int c in crossed) TestRunner.AssertTrue(d[c] >= RM_AshKernel.BuryDepth, "every reported cell is at burial depth");
             });
+            t.RunCase("ash/burial_not_reported_when_rain_washes_it_back_below", () =>
+            {
+                // A cell just under burial depth takes a little ash and crosses BuryDepth, then the same step's full rain
+                // washes it back under. Nothing is buried there: the game buries every reported cell.
+                var k = new RM_AshKernel(W, H);
+                var d = new float[W * H];
+                int cell = 5 * W + 5;
+                d[cell] = 0.349f;
+                k.RebuildCells(d);
+                k.Emit(5, 5, 0.04);
+                List<int> crossed = k.Step(d, (x, y) => true, (x, y) => new WindSample(0, 0), true, 1.0);
+                TestRunner.AssertTrue(d[cell] < RM_AshKernel.BuryDepth, $"the rain left the cell under burial depth: {d[cell]:G4}");
+                foreach (int c in crossed)
+                    TestRunner.AssertTrue(d[c] >= RM_AshKernel.BuryDepth, $"reported cell {c} ends the step at burial depth: {d[c]:G4}");
+            });
             t.RunCase("ash/sweep_clears_and_reveals", () =>
             {
                 var k = new RM_AshKernel(W, H);

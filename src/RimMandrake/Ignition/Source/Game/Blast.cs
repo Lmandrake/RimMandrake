@@ -36,7 +36,7 @@ namespace RimMandrake.Ignition
 
         private RM_BlastDeduplicator blastDedup = new RM_BlastDeduplicator();
         private BlastNotice lastHotBlast;
-        private Dictionary<string, int> blastLingerUntil = new Dictionary<string, int>();
+        private RM_BlastLingerBook blastLingers = new RM_BlastLingerBook();
 
         /// <summary>The public AirWave entry: a blast at `center` of `radius`, hot or harmless, with its event identity.
         /// Returns true when it left an aftermath (hot, on, and not seen before).</summary>
@@ -118,7 +118,7 @@ namespace RimMandrake.Ignition
                 Id = id, Material = SmokeMaterialKind.Blast, Layer = SmokeLayer.Head,
                 AmountPerStep = RM_BlastAftermathKernel.LingerMass(n.Radius), Cells = new List<IntVec3> { n.Center },
             });
-            blastLingerUntil[id] = t + RM_BlastAftermathKernel.LingerSteps * IgnitionMath.AirStepTicks;
+            blastLingers.Add(id, n.Center.x, n.Center.z, n.Radius, t + RM_BlastAftermathKernel.LingerSteps * IgnitionMath.AirStepTicks);
         }
 
         /// <summary>The load-replay stand-in: send the last handled hot notice again with its own identity.</summary>
@@ -126,15 +126,8 @@ namespace RimMandrake.Ignition
 
         private void TickBlast(int t)
         {
-            if (t % IgnitionMath.AirStepTicks != 0 || blastLingerUntil.Count == 0) return;
-            var done = new List<string>();
-            foreach (KeyValuePair<string, int> kv in blastLingerUntil)
-                if (t >= kv.Value || !S.BlastAftermathEnabled) done.Add(kv.Key);
-            foreach (string id in done)
-            {
-                blastLingerUntil.Remove(id);
-                UnregisterSmokeSource(id);
-            }
+            if (t % IgnitionMath.AirStepTicks != 0 || blastLingers.Count == 0) return;
+            foreach (string id in blastLingers.Expire(t, S.BlastAftermathEnabled)) UnregisterSmokeSource(id);
         }
 
         private void ExposeBlast()
@@ -142,23 +135,25 @@ namespace RimMandrake.Ignition
             List<string> seen = Scribe.mode == LoadSaveMode.Saving ? blastDedup.SaveState() : null;
             Scribe_Collections.Look(ref seen, "blastSeen", LookMode.Value);
             Scribe_Deep.Look(ref lastHotBlast, "blastLastHot");
-            Scribe_Collections.Look(ref blastLingerUntil, "blastLingerUntil", LookMode.Value, LookMode.Value);
+            List<string> lingers = Scribe.mode == LoadSaveMode.Saving ? blastLingers.SaveState() : null;
+            Scribe_Collections.Look(ref lingers, "blastLingers", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
                 blastDedup = new RM_BlastDeduplicator();
                 blastDedup.LoadState(seen);
+                blastLingers = new RM_BlastLingerBook();
+                blastLingers.LoadState(lingers);
             }
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                if (blastLingerUntil == null) blastLingerUntil = new Dictionary<string, int>();
-                foreach (KeyValuePair<string, int> kv in blastLingerUntil)
-                    if (lastHotBlast != null && kv.Key == "blast:" + lastHotBlast.Id)
-                        RegisterSmokeSource(new DeclaredSmokeSource
-                        {
-                            Id = kv.Key, Material = SmokeMaterialKind.Blast, Layer = SmokeLayer.Head,
-                            AmountPerStep = RM_BlastAftermathKernel.LingerMass(lastHotBlast.Radius),
-                            Cells = new List<IntVec3> { lastHotBlast.Center },
-                        });
+                if (blastLingers == null) blastLingers = new RM_BlastLingerBook();
+                foreach (KeyValuePair<string, BlastLinger> kv in blastLingers.All)
+                    RegisterSmokeSource(new DeclaredSmokeSource
+                    {
+                        Id = kv.Key, Material = SmokeMaterialKind.Blast, Layer = SmokeLayer.Head,
+                        AmountPerStep = RM_BlastAftermathKernel.LingerMass(kv.Value.Radius),
+                        Cells = new List<IntVec3> { new IntVec3(kv.Value.X, 0, kv.Value.Z) },
+                    });
             }
         }
     }

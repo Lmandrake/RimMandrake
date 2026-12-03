@@ -69,7 +69,7 @@ namespace RimMandrake.Ignition
         private string Id => parent.ThingID;
         private int Rel => Find.TickManager.TicksGame - startTick;
 
-        public List<IntVec3> Rect(int shift = 0)
+        public List<IntVec3> Rect(int shift = 0, Map onMap = null)
         {
             var cells = new List<IntVec3>();
             IntVec3 o = parent.Position;
@@ -80,7 +80,7 @@ namespace RimMandrake.Ignition
                 for (int x = 0; x < Props.w; x++)
                 {
                     var c = new IntVec3(x0 + x + f.x, 0, z0 + z + f.z);
-                    if (c.InBounds(parent.Map)) cells.Add(c);
+                    if (c.InBounds(onMap ?? parent.Map)) cells.Add(c);
                 }
             return cells;
         }
@@ -102,7 +102,8 @@ namespace RimMandrake.Ignition
             m.UnregisterSmokeSource(Id);
             m.UnregisterHeatSource(Id);
             m.UnregisterAshFall(Id);
-            if (Props.kind == "Deck" || Props.kind == "DeckSpill") m.UnregisterDeck(Rect());
+            m.UnregisterShade(Id);
+            if (Props.kind == "Deck" || Props.kind == "DeckSpill") m.UnregisterDeck(Rect(0, map));   // parent.Map is null once despawned
         }
 
         private void Register(bool afterLoad)
@@ -129,6 +130,16 @@ namespace RimMandrake.Ignition
                 case "Roof":
                     if (!afterLoad)
                         foreach (IntVec3 c in Rect()) parent.Map.roofGrid.SetRoof(c, RoofDefOf.RoofConstructed);
+                    applied = true;
+                    break;
+                case "ShadeCanopy":
+                    // a parasol-like canopy: shade with no roof (no Direct Sun below; the air stays outdoor air)
+                    m.RegisterShade(Id, Rect());
+                    applied = true;
+                    break;
+                case "SmokyWeather":
+                    // the nominal smoky-weather trigger of sc_red_sun's control: Ignition's sky reads the actual smoke
+                    // only, so holding this trigger changes nothing by design
                     applied = true;
                     break;
                 case "Deck":
