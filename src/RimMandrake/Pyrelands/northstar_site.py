@@ -165,7 +165,10 @@ def _flag(v, path, tile):
 def read_tile_csv(path):
     rows = {}
     with open(path, newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
+        rd = csv.DictReader(f)
+        if not rd.fieldnames or "waterCovered" not in rd.fieldnames:
+            raise Unmeasured("tile export %s is not the EXTENDED csv (no waterCovered column)" % path)
+        for r in rd:
             rows[int(r["tile"])] = {
                 "lat": float(r["lat"]), "long": float(r["long"]), "biome": r["biome"],
                 "hilliness": r["hilliness"],
@@ -174,8 +177,8 @@ def read_tile_csv(path):
                 "roadCount": int(float(r.get("roadCount") or 0)),
                 "mutatorCount": int(float(r.get("mutatorCount") or 0)),
             }
-    if not rows or "waterCovered" not in open(path, encoding="utf-8").readline():
-        raise Unmeasured("tile export %s is not the EXTENDED csv (no waterCovered column)" % path)
+    if not rows:
+        raise Unmeasured("tile export %s is not the EXTENDED csv (no tile rows)" % path)
     return rows
 
 
@@ -185,7 +188,7 @@ def read_neighbor_csv(path):
     out = {}
     with open(path, newline="", encoding="utf-8") as f:
         rd = csv.reader(f)
-        head = next(rd)
+        head = next(rd, None)
         for r in rd:
             if not r or not r[0].strip().isdigit():
                 continue
@@ -280,6 +283,13 @@ def choose_tile(s, export_dir, colony_tile, max_landmark_checks=50):
 
 # ------------------------------------------------------------------ step 3/4: re-tile, strip mutators
 
+def _temp_off(row, want):
+    try:
+        return abs(float((row or {}).get("temperature")) - want) > 0.5
+    except (TypeError, ValueError):
+        return True
+
+
 def retile(s, patch, temp):
     """Biome, temperature, rainfall 0, elevation, flat -- written BEFORE anything reads the
     tile's lazy Min/MaxTemperature caches (world-editing skill, trap 2). Read back RAW."""
@@ -290,7 +300,7 @@ def retile(s, patch, temp):
     if r.get("written") is not None and r["written"] != len(patch):
         raise SiteError("world_tile_set wrote %s of %d tiles" % (r["written"], len(patch)))
     bad = [t for t in patch if (back.get(t) or {}).get("biome") != BIOME
-           or abs(float((back.get(t) or {}).get("temperature", 1e9)) - temp) > 0.5
+           or _temp_off(back.get(t), temp)
            or (back.get(t) or {}).get("hilliness") != HILLINESS]
     if bad:
         raise SiteError("re-tile read-back wrong on %d tile(s): %s" % (len(bad), bad[:5]))
@@ -412,7 +422,9 @@ def stock_food(s, cx, cz, packs=None):
 def top_up_needs(s):
     """Food and Rest to 1.0 on every living player pawn (jawa/pawn_need, the tool the suites already use)."""
     r = _call(s, "jawa/list_pawns", faction="player", limit=100)
-    pids = [p["id"] for p in r.get("pawns") or [] if p.get("id") and not p.get("dead")]
+    if r.get("isCompleteList") is False or not isinstance(r.get("pawns"), list):
+        raise Unmeasured("list_pawns(player) gave no complete pawns[]: %s" % str(r)[:200])
+    pids = [p["id"] for p in r["pawns"] if p.get("id") and not p.get("dead")]
     for pid in pids:
         for need in ("Food", "Rest"):
             _call(s, "jawa/pawn_need", pawn=pid, action="need", need=need, level=1.0)
@@ -590,7 +602,9 @@ def settle_site(s, tile, map_id, sleep=time.sleep):
     # the shared quiet isolated profile (isolated suite; the receipt rides on the returned map_info). A load resets
     # DebugSettings.enableStoryteller, so it is applied after EVERY load, before the settle ticks.
     quiet = _QS().site_profile_receipt(s, "pyrelands_settle_%s" % tile)
-    s.call("rimworld/step_game_ticks", ticks=SETTLE_TICKS, pauseFirst=True, timeoutMs=120000)
+    st = _call(s, "rimworld/step_game_ticks", ticks=SETTLE_TICKS, pauseFirst=True, timeoutMs=120000)
+    if st.get("completedTicks") is not None and int(st["completedTicks"]) < SETTLE_TICKS:
+        raise SiteError("settle_site stepped %s of %d ticks: %s" % (st.get("completedTicks"), SETTLE_TICKS, str(st)[:160]))
     _call(s, "jawa/incident_queue_clear")          # anything queued during the settle
     _call(s, "jawa/set_current_map", mapId=map_id)
     mi = _call(s, "jawa/map_info")
@@ -776,7 +790,7 @@ def main(argv=None):
     with s:
         rec = build_site(s, a.site, a.fingerprint, SAVES, a.work, temp=a.temp, tag=a.tag)
     out = a.out or os.path.join(a.work, "site_%d%s.json" % (a.site, "_" + a.tag if a.tag else ""))
-    os.makedirs(os.path.dirname(out), exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(rec, f, indent=1, sort_keys=True, default=str)
     print("site %d: tile %s map %s saved %s -> %s" % (a.site, rec["pick"]["centre"], rec.get("mapId"),
