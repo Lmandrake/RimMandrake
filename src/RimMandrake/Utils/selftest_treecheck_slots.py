@@ -8,6 +8,7 @@ Page: design/specs/2026-11-24-treecheck-slots/boundary.md. One test per promise,
 TREECHECK_SLOTS_UNDER_TEST=<file> runs the promises against that copy of the module (the --mutants harness sets it).
 """
 import contextlib
+from concurrent.futures import ThreadPoolExecutor
 import importlib.util
 import io
 import json
@@ -17,8 +18,10 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -778,6 +781,60 @@ def t_checks_wait_while_the_machine_is_over_its_line(tmp):
           "line names the load and its line (%s)" % (lines[:1] or o.strip().splitlines()[:2]))
 
 
+def t_alarm_cap_survives_a_delayed_ticket(tmp):
+    """A ticket delayed in rename cannot race a later ticket's admission under a cap of one."""
+    root = os.path.join(tmp, "gate")
+    first = TS.Gate(root, n=2, held_env=None, load=lambda: (1, "fake alarm line"), poll_s=0.01, out=io.StringIO())
+    second = TS.Gate(root, n=2, held_env=None, load=first.load, poll_s=0.01, out=io.StringIO())
+    at_rename, counted_empty, first_in, second_in, release_first = (threading.Event() for _ in range(5))
+    rename = os.rename
+    holders = second._holders
+
+    # budget: danger=blocked fixture handshakes hang the selftest; evidence=the delayed-ticket schedule below
+    def delayed_rename(src, dst):
+        if not at_rename.is_set():
+            at_rename.set()
+            counted_empty.wait(1)
+        rename(src, dst)
+
+    def stale_count():
+        held = holders()
+        if not held and not first_in.is_set():
+            counted_empty.set()
+            if not first_in.wait(10):
+                raise AssertionError("first waiter did not acquire its slot")
+        return held
+
+    def take_first():
+        with first:
+            first.take()
+            assert first.fd is not None
+            first_in.set()
+            if not release_first.wait(10):
+                raise AssertionError("first waiter was not released")
+
+    def take_second():
+        with second:
+            second.take()
+            assert second.fd is not None
+            second_in.set()
+
+    with patch.object(TS.os, "rename", delayed_rename), patch.object(second, "_holders", stale_count):
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            try:
+                a = pool.submit(take_first)
+                assert at_rename.wait(10), "first waiter did not reach ticket publication"
+                b = pool.submit(take_second)
+                assert first_in.wait(10), "first waiter did not acquire its slot"
+                overlapped = second_in.wait(1)
+            finally:
+                release_first.set()
+            a.result(timeout=10)
+            b.result(timeout=10)
+    check(not overlapped and second_in.is_set(), "checks-wait-while-the-machine-is-over-its-line: a delayed ticket "
+          "and a later ticket shared the alarm slot interval (%s)" % overlapped)
+
+
 def t_a_publish_always_moves_over_the_line(tmp):
     """While the machine's load is over its line and no check of any publish runs, a publish starts its first check at
     once, so the door always moves; its other checks wait for it (one at a time)."""
@@ -897,6 +954,24 @@ def t_the_door_slots_read_idle_and_memory(tmp):
         os.environ["RM_PUBLISH_LOAD_GATE"] = saved if saved is not None else "0"
 
 
+def t_live_idle_and_memory_reads_are_refused(tmp):
+    """A publish-door check raises before touching either live /proc input."""
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "rimflow"))
+    import test_process as TP
+
+    with patch.dict(os.environ, {TP.DOOR_MARK: "1"}):
+        for read in (TS.read_cpu_idle, TS.read_mem_available):
+            with patch.object(TS, "open", side_effect=OSError("fixture opener"), create=True) as opener:
+                try:
+                    read()
+                except TP.TestReadLiveState as exc:
+                    refused = "TEST READ LIVE STATE" in str(exc)
+                else:
+                    refused = False
+            check(refused and not opener.called, "the-door-slots-read-idle-and-memory: %s refuses before opening "
+                  "a live input" % read.__name__)
+
+
 def t_the_checks_read_the_machine_line(tmp):
     """The gate's reading is the lane's: the larger of the 1 and 5 minute loads against list_dispatch.json
     machine_load_per_core times the cores (machine_line.py). RM_PUBLISH_LOAD_GATE=0 turns it off for one machine."""
@@ -930,11 +1005,12 @@ def main():
               t_a_close_publish_passes_held_slots, t_a_text_publish_passes_held_slots,
               t_a_one_tree_machine_checks_text_in_its_slot, t_live_checks_never_exceed_the_machine_bound, t_a_check_inside_a_held_check_slot_never_waits,
               t_a_waiting_check_says_so_once_per_interval, t_the_bound_is_sized_from_the_cores,
-              t_checks_wait_while_the_machine_is_over_its_line, t_a_publish_always_moves_over_the_line,
+              t_checks_wait_while_the_machine_is_over_its_line, t_alarm_cap_survives_a_delayed_ticket,
+              t_a_publish_always_moves_over_the_line,
               t_under_the_line_the_count_bound_alone_holds, t_a_load_that_cannot_be_read_is_said_and_the_checks_go_on,
               t_the_checks_read_the_machine_line, t_the_door_keeps_slots_of_its_own_while_the_processors_idle,
               t_at_the_alarm_line_the_door_takes_one_slot, t_busy_processors_leave_the_door_one_slot,
-              t_the_door_slots_read_idle_and_memory):
+              t_the_door_slots_read_idle_and_memory, t_live_idle_and_memory_reads_are_refused):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:
             t(tmp)
@@ -952,10 +1028,10 @@ PLANTS = [
      '        if self.fd is not None or (self.held_env and os.environ.get(self.held_env)):\n            return\n',
      '        return\n'),
     ("dead-holder-never-freed", "a-dead-holder-frees-its-slot",     # a slot is a file that exists, not a held lock
-     '                        fd = _try_lock(p, keep=True)\n',
-     '                        fd = HELD if os.path.exists(p + ".held") else _try_lock(p, keep=True)\n'
-     '                        if fd != HELD:\n                            open(p + ".held", "w").close()\n'
-     '                            self.mpath = p + ".held"\n'),
+     '                            fd = _try_lock(p, keep=True)\n',
+     '                            fd = HELD if os.path.exists(p + ".held") else _try_lock(p, keep=True)\n'
+     '                            if fd != HELD:\n                                open(p + ".held", "w").close()\n'
+     '                                self.mpath = p + ".held"\n'),
     ("no-waiting-line", "a-waiter-shows-progress",
      '                    if self.say("waiting %d s', '                    if 0 and self.say("waiting %d s'),
     ("held-env-ignored", "a-check-under-a-held-slot-never-waits-again",
@@ -969,12 +1045,12 @@ PLANTS = [
     ("bound-not-from-cores", "the-bound-is-sized-from-the-cores",
      '    dflt = max(2, (os.cpu_count() or 4) // 2)', '    dflt = 32'),
     ("load-ignored", "checks-wait-while-the-machine-is-over-its-line",
-     '                if ahead == 0 and (cap is None or len(self._holders()) < cap):', '                if ahead == 0:'),
+     '                    if ahead == 0 and (cap is None or len(self._holders()) < cap):', '                    if ahead == 0:'),
     ("load-holds-alone", "a-publish-always-moves-over-the-line",
-     '                if ahead == 0 and (cap is None or len(self._holders()) < cap):', '                if ahead == 0 and cap is None:'),
+     '                    if ahead == 0 and (cap is None or len(self._holders()) < cap):', '                    if ahead == 0 and cap is None:'),
     ("load-holds-under-the-line", "under-the-line-the-count-bound-alone-holds",
-     '                if ahead == 0 and (cap is None or len(self._holders()) < cap):',
-     '                if ahead == 0 and not self._holders():'),
+     '                    if ahead == 0 and (cap is None or len(self._holders()) < cap):',
+     '                    if ahead == 0 and not self._holders():'),
     ("blind-said-per-check", "a-load-that-cannot-be-read-is-said-and-the-checks-go-on",
      '            first = self.throttle.first_blind() if self.throttle is not None else not self.blind_said',
      '            first = True'),

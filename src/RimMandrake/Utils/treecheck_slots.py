@@ -252,6 +252,13 @@ class Gate:
     def _slot_paths(self):
         return [os.path.join(self.root, "slot.%d" % i) for i in range(self.n)]
 
+    @contextlib.contextmanager
+    def _admission_lock(self):
+        # A ticket cannot become visible ahead of a waiter that is deciding whether to take a slot.
+        with open(os.path.join(self.root, ".admission.lock"), "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            yield
+
     def _live_tickets(self, qdir, mine):
         """-> the sorted names of live waiters' tickets; a ticket with no lock on it is a dead waiter's: removed."""
         live = []
@@ -311,34 +318,41 @@ class Gate:
         if self.fd is not None or (self.held_env and os.environ.get(self.held_env)):
             return
         qdir = os.path.join(self.root, "queue")
+        tfd = None
         try:
             os.makedirs(qdir, exist_ok=True)
             tmp = os.path.join(qdir, ".new-%d-%d-%d" % (os.getpid(), threading.get_ident(), time.time_ns()))
             tfd = os.open(tmp, os.O_CREAT | os.O_RDWR, 0o644)
             fcntl.flock(tfd, fcntl.LOCK_EX)              # locked before it is visible, so no live ticket reads as dead
-            mine = "%020d-%d-%d" % (time.time_ns(), os.getpid(), threading.get_ident())
-            os.rename(tmp, os.path.join(qdir, mine))
+            with self._admission_lock():
+                mine = "%020d-%d-%d" % (time.time_ns(), os.getpid(), threading.get_ident())
+                os.rename(tmp, os.path.join(qdir, mine))
         except OSError as e:
+            if tfd is not None:
+                os.close(tfd)
+                with contextlib.suppress(OSError):
+                    os.unlink(tmp)
             self.say("could not open the %s line %s (%s); running the %s without it" % (self.noun, self.root, e, what))
             return
         began, said = time.monotonic(), None
         try:
             while self.fd is None:
-                live = self._live_tickets(qdir, mine)
-                ahead = live.index(mine) if mine in live else 0
                 cap, over = self._read_load()
-                # over the machine's load line, a free slot is taken only while fewer than cap slots are held
-                if ahead == 0 and (cap is None or len(self._holders()) < cap):
-                    for p in self._slot_paths():
-                        fd = _try_lock(p, keep=True)
-                        if fd != HELD:
-                            self.fd = fd
-                            try:
-                                os.ftruncate(fd, 0)
-                                os.write(fd, ("%d %s\n" % (os.getpid(), (what + " " + " ".join(sys.argv))[:200])).encode())   # cut-ok: the lock-holder line (pid and command), not stored text
-                            except OSError:
-                                pass
-                            break
+                with self._admission_lock():
+                    live = self._live_tickets(qdir, mine)
+                    ahead = live.index(mine) if mine in live else 0
+                    # over the machine's load line, a free slot is taken only while fewer than cap slots are held
+                    if ahead == 0 and (cap is None or len(self._holders()) < cap):
+                        for p in self._slot_paths():
+                            fd = _try_lock(p, keep=True)
+                            if fd != HELD:
+                                self.fd = fd
+                                try:
+                                    os.ftruncate(fd, 0)
+                                    os.write(fd, ("%d %s\n" % (os.getpid(), (what + " " + " ".join(sys.argv))[:200])).encode())   # cut-ok: the lock-holder line (pid and command), not stored text
+                                except OSError:
+                                    pass
+                                break
                 if self.fd is not None:
                     break
                 now = time.monotonic() - began
