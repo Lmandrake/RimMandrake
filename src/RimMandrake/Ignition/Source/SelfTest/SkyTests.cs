@@ -22,6 +22,12 @@ namespace RimMandrake.Ignition.SelfTest
 
         public static void Run(TestRunner t)
         {
+            t.RunCase("sky/thickest_disc_can_have_clear_centre", () =>
+            {
+                var column = new double[24 * 24];
+                column[8 * 24 + 2] = column[8 * 24 + 14] = 1.0;
+                TestRunner.AssertNear(2.0 / 113, RM_SkyKernel.PallDensity(column, 24, 24), 1e-12, "disc includes both smoke columns");
+            });
             t.RunCase("sky/density_grows_with_the_pall_and_falls_after", () =>
             {
                 double clear = RM_SkyKernel.PallDensity(new double[W * H], W, H);

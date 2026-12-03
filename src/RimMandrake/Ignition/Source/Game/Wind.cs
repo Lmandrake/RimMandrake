@@ -12,6 +12,7 @@ namespace RimMandrake.Ignition
 
         internal RM_WindKernel windKernel;
         private double weatherBearing;
+        private double weatherInputStrength;
         private ulong wanderRng;
         private int lastWindTick = -1;
 
@@ -128,7 +129,7 @@ namespace RimMandrake.Ignition
                 localSourcesDirty = false;
             }
 
-            double ws = windStrength, wb = windBearingDeg;
+            double ws = weatherInputStrength, wb = windBearingDeg;
             var centre = new Cell2(Width / 2, Height / 2);
             // the uniform weather part: sampled with no local source in reach of the centre
             var savedSources = new List<LocalWindSource>(windKernel.LocalSources);
@@ -157,7 +158,8 @@ namespace RimMandrake.Ignition
         private bool SetWeather(double strength, double bearing)
         {
             bool calm = windKernel.WeatherCalm(strength, S);
-            // the kernel applies the player's strength scale itself: store the unscaled weather strength
+            // Keep the raw input for vector composition, including weather below the calm threshold.
+            weatherInputStrength = strength;
             windStrength = calm ? 0f : (float)strength;
             windBearingDeg = (float)WindSample.WrapDegrees(bearing);
             windCalm = calm;

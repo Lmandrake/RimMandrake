@@ -35,6 +35,20 @@ namespace RimMandrake.Ignition.SelfTest
 
         public static void Run(TestRunner t)
         {
+            t.RunCase("blast/typed_identity_and_replay", () =>
+            {
+                var d = new RM_BlastDeduplicator();
+                TestRunner.AssertTrue(RM_BlastAftermathKernel.Accept(d, "flash:pool", true, null), "blast accepted");
+                TestRunner.AssertTrue(RM_BlastAftermathKernel.AcceptFlash(d, "pool", FlashKind.CombustibleGas, 1, null), "flash accepted independently");
+                var loaded = new RM_BlastDeduplicator();
+                loaded.LoadState(d.SaveState());
+                TestRunner.AssertTrue(!RM_BlastAftermathKernel.Accept(loaded, "flash:pool", true, null), "blast replay refused");
+                TestRunner.AssertTrue(!RM_BlastAftermathKernel.AcceptFlash(loaded, "pool", FlashKind.CombustibleGas, 1, null), "flash replay refused");
+
+                loaded.LoadState(RM_BlastAftermathKernel.UpgradeLegacySeen(new[] { "explosion:1", "flash:pool" }));
+                TestRunner.AssertTrue(!RM_BlastAftermathKernel.Accept(loaded, "explosion:1", true, null), "legacy blast replay refused");
+                TestRunner.AssertTrue(!RM_BlastAftermathKernel.AcceptFlash(loaded, "pool", FlashKind.CombustibleGas, 1, null), "legacy flash replay refused");
+            });
             t.RunCase("blast/reach_falls_with_distance", () =>
             {
                 var m = Reach(15, 15, 6, new HashSet<(int, int)>());

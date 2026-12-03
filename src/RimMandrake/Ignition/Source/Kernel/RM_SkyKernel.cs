@@ -29,29 +29,28 @@ namespace RimMandrake.Ignition
             var hot = new List<int>();
             for (int i = 0; i < column.Length; i++) if (column[i] > 0) hot.Add(i);
             if (hot.Count == 0) return 0.0;
-            int r2 = radius * radius, area = 0;
+            int r2 = radius * radius;
+            var offsets = new List<(int X, int Z)>();
             for (int dz = -radius; dz <= radius; dz++)
                 for (int dx = -radius; dx <= radius; dx++)
-                    if (dx * dx + dz * dz <= r2) area++;
+                    if (dx * dx + dz * dz <= r2) offsets.Add((dx, dz));
+
+            // Each smoky cell contributes to every disc that contains it, including discs with clear centres.
+            var sums = new double[column.Length];
             double best = 0.0;
             foreach (int c in hot)
             {
                 int cx = c % width, cz = c / width;
-                double sum = 0.0;
-                for (int dz = -radius; dz <= radius; dz++)
+                foreach ((int dx, int dz) in offsets)
                 {
-                    int z = cz + dz;
-                    if (z < 0 || z >= height) continue;
-                    for (int dx = -radius; dx <= radius; dx++)
-                    {
-                        int x = cx + dx;
-                        if (x < 0 || x >= width || dx * dx + dz * dz > r2) continue;
-                        sum += column[z * width + x];
-                    }
+                    int x = cx + dx, z = cz + dz;
+                    if (x < 0 || x >= width || z < 0 || z >= height) continue;
+                    int i = z * width + x;
+                    sums[i] += column[c];
+                    best = Math.Max(best, sums[i]);
                 }
-                best = Math.Max(best, sum / area);
             }
-            return best;
+            return best / offsets.Count;
         }
 
         /// <summary>The sky's redness, 0 clear .. 1 full red, from the pall's optical density. Red sun off: 0.</summary>

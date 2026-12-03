@@ -78,7 +78,10 @@ namespace RimMandrake.Ignition
         public bool SubmitFlash(string id, IEnumerable<IntVec3> cells, FlashKind kind, string cause)
         {
             var group = new List<IntVec3>();
-            if (cells != null) foreach (IntVec3 c in cells) if (c.InBounds(map)) group.Add(c);
+            var seen = new HashSet<IntVec3>();
+            if (cells != null)
+                foreach (IntVec3 c in cells)
+                    if (c.InBounds(map) && seen.Add(c)) group.Add(c);
             if (!RM_BlastAftermathKernel.AcceptFlash(blastDedup, id, kind, group.Count, S)) return false;
             flashEvents++;
             int t = Now;
@@ -133,7 +136,13 @@ namespace RimMandrake.Ignition
         private void ExposeBlast()
         {
             List<string> seen = Scribe.mode == LoadSaveMode.Saving ? blastDedup.SaveState() : null;
-            Scribe_Collections.Look(ref seen, "blastSeen", LookMode.Value);
+            Scribe_Collections.Look(ref seen, "blastSeenTyped", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.LoadingVars && seen == null)
+            {
+                List<string> legacySeen = null;
+                Scribe_Collections.Look(ref legacySeen, "blastSeen", LookMode.Value);
+                seen = RM_BlastAftermathKernel.UpgradeLegacySeen(legacySeen);
+            }
             Scribe_Deep.Look(ref lastHotBlast, "blastLastHot");
             List<string> lingers = Scribe.mode == LoadSaveMode.Saving ? blastLingers.SaveState() : null;
             Scribe_Collections.Look(ref lingers, "blastLingers", LookMode.Value);

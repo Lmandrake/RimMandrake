@@ -430,11 +430,13 @@ namespace RimMandrake.Ignition
             double dt = seconds / sub;
             var moves = new List<(int From, int To, int Amount)>();
             var keys = new List<int>();
+            var capacity = new Dictionary<int, int>();
             for (int k = 0; k < sub; k++)
             {
                 moves.Clear();
                 keys.Clear();
                 keys.AddRange(cur.Keys);
+                keys.Sort();
                 foreach (int i in keys)
                 {
                     int d = cur[i];
@@ -460,12 +462,20 @@ namespace RimMandrake.Ignition
                         if (canEnter(ti)) moves.Add((i, ti, moveZ));
                     }
                 }
-                // every move reads the sub-step's start (no order bias); a full target keeps the overflow at its source
+                // Allocate each target's starting free capacity in cell order. Overflow stays at its source.
+                capacity.Clear();
+                foreach (var move in moves)
+                {
+                    if (capacity.ContainsKey(move.To)) continue;
+                    int have = cur.TryGetValue(move.To, out int v) ? v : density(move.To);
+                    capacity.Add(move.To, Math.Max(0, 255 - have));
+                }
                 foreach ((int from, int to, int amount) in moves)
                 {
-                    int have = cur.TryGetValue(to, out int v) ? v : density(to);
-                    int take = Math.Min(Math.Min(amount, cur[from]), Math.Max(0, 255 - have));
+                    int take = Math.Min(amount, capacity[to]);
                     if (take <= 0) continue;
+                    int have = cur.TryGetValue(to, out int v) ? v : density(to);
+                    capacity[to] -= take;
                     cur[from] -= take;
                     cur[to] = have + take;
                 }

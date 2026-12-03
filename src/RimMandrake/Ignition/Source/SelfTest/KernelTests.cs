@@ -867,6 +867,15 @@ namespace RimMandrake.Ignition.SelfTest
         // =====================================================================
         public static void RunContractsSuite(TestRunner t)
         {
+            t.RunCase("gas/saturated_corridor_is_order_independent", () =>
+            {
+                int[] densities = { 255, 255, 0 };
+                var forward = RM_GasDriftRule.Step(new[] { 0, 1 }, i => densities[i], _ => new Vec2(1, 0), _ => true, 3, 1, 1);
+                var reverse = RM_GasDriftRule.Step(new[] { 1, 0 }, i => densities[i], _ => new Vec2(1, 0), _ => true, 3, 1, 1);
+                for (int i = 0; i < 3; i++) TestRunner.AssertEqual(forward[i], reverse[i], $"same density at cell {i}");
+                TestRunner.AssertEqual(92, forward[2], "gas reaches outlet");
+                TestRunner.AssertEqual(510, forward[0] + forward[1] + forward[2], "gas conserved");
+            });
             t.RunCase("contracts/blast_deduplication_across_reload", () =>
             {
                 var dedup = new RM_BlastDeduplicator();

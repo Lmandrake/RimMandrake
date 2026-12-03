@@ -324,7 +324,8 @@ namespace RimMandrake.Ignition
             foreach (int i in gone)
             {
                 ashShown.Remove(i);
-                CellOf(i).GetFirstThing(map, ThingDefOf.Filth_Ash)?.Destroy();
+                if (sootDepth[i] < SootVisibleDepth)
+                    CellOf(i).GetFirstThing(map, ThingDefOf.Filth_Ash)?.Destroy();
             }
             foreach (int i in ash.AshCells)
             {

@@ -45,8 +45,8 @@ namespace RimMandrake.Ignition
         /// or the same notice sent twice, is ignored). A harmless notice does not use up its identity.</summary>
         public static bool Accept(RM_BlastDeduplicator dedup, string eventId, bool hot, RM_IgnitionSettingsData settings)
         {
-            if (!hot || dedup == null) return false;
-            return dedup.TryAccept(eventId, settings);
+            if (!hot || dedup == null || string.IsNullOrWhiteSpace(eventId)) return false;
+            return dedup.TryAccept("blast:" + eventId, settings);
         }
 
         /// <summary>A flash notice (AirWave: a declared flammable liquid group or combustible gas cloud that met a spark) is
@@ -56,6 +56,20 @@ namespace RimMandrake.Ignition
         {
             if (dedup == null || kind == FlashKind.Undeclared || cellCount <= 0 || string.IsNullOrWhiteSpace(eventId)) return false;
             return dedup.TryAccept("flash:" + eventId, settings);
+        }
+
+        /// <summary>Protect replays from the old save format, where a flash-prefixed entry could be either kind.</summary>
+        public static List<string> UpgradeLegacySeen(IReadOnlyList<string> saved)
+        {
+            var typed = new List<string>();
+            if (saved == null) return typed;
+            foreach (string id in saved)
+            {
+                if (string.IsNullOrWhiteSpace(id)) continue;
+                typed.Add("blast:" + id);
+                if (id.StartsWith("flash:", StringComparison.Ordinal)) typed.Add(id);
+            }
+            return typed;
         }
 
         /// <summary>The strength a flash brings to each cell of its group: the whole group burns at once, so it lights the
