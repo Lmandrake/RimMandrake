@@ -59,7 +59,8 @@ def t_pending_messages_distinguish_absence_from_failure():
     run_check(UTILS / "could_not_look_lint.py", "--files", str(RIMFLOW / "gemini_worker.py"))
     with tempfile.TemporaryDirectory() as tmp:
         journal = Path(tmp) / "pending_messages.json"
-        assert gemini_worker._pending_door_messages(journal) == []
+        if gemini_worker._pending_door_messages(journal) != []:
+            raise AssertionError("an absent message journal must read as an empty list")
         journal.write_text("{", encoding="utf-8")
         try:
             gemini_worker._pending_door_messages(journal)

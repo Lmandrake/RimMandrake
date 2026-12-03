@@ -63,7 +63,7 @@ class Led:
         # Seed the ledger before taking the helper role that the close exercises.
         self.ok("file", iid, "--for", "BENCH", "--title", title, *args, unit=None)
 
-    def cli(self, *args, unit=RUN, seat="BENCH", program=None):
+    def cli(self, *args, unit=RUN, seat="BENCH", program=None, why="selftest"):
         env = {k: v for k, v in os.environ.items()
                if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID", "RM_ROLE_UNIT", "RIMFLOW_GITINDEX",
                             "RM_FILING_PROGRAM")}
@@ -72,7 +72,7 @@ class Led:
             env["RM_ROLE_UNIT"] = unit
         if program:
             env["RM_FILING_PROGRAM"] = program
-        r = subprocess.run([sys.executable, os.path.join(HERE, "cli.py"), *args, "--why", "selftest"], cwd=REPO, env=env,
+        r = subprocess.run([sys.executable, os.path.join(HERE, "cli.py"), *args, "--why", why], cwd=REPO, env=env,
                            capture_output=True, text=True, timeout=120)
         return r.returncode, r.stdout + r.stderr
 
@@ -106,6 +106,15 @@ def t_a_run_whose_evidence_names_unbuilt_parts_is_answered_with_the_repair():
     for words in (("--no-code", "study done; the second table is unbuilt"), ("--reason", "done but for the login alarm, not wired")):
         rc, out = Led().close(*words)
         check(rc != 0 and "cli.py file" in out, "evidence: %s is read too" % words[0])
+
+    led = Led()
+    n = len(led.events())
+    words = "the boundary page is not built"
+    rc, out = led.close(why=words)
+    check(rc != 0 and len(led.events()) == n and not led.closed()
+          and "cli.py file RIMMANDRAKE_FINISH_" in out and "--caused-by " + ITEM in out
+          and "close again" in out and words in out,
+          "why: the close is refused with its filing command and writes nothing (rc %d)" % rc)
 
 
 def t_a_run_whose_last_note_names_unbuilt_parts_is_answered():
