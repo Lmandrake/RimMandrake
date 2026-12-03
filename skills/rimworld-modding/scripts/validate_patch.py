@@ -1525,7 +1525,7 @@ def check_value_shape(op: ET.Element, cls: str, path: str,
 
 _LIVE_DEFNAME_RE = re.compile(r'"defName"\s*:\s*"([^"]+)"')
 # /Defs/ThingDef[defName="X"]/...  or  /Defs/ThingDef[@Name="X"]/...
-_XPATH_IDENT_RE = re.compile(r'\[\s*@?(defName|Name)\s*=\s*"([^"]+)"\s*\]')
+_XPATH_IDENT_RE = re.compile(r"""\[\s*@?(defName|Name)\s*=\s*(?:"([^"]+)"|'([^']+)')\s*\]""")
 
 
 class LiveIndex:
@@ -1780,7 +1780,7 @@ def xpath_identity(xp: str) -> str | None:
     m = _XPATH_IDENT_RE.search(xp)
     if not m or m.group(1) != "defName":
         return None
-    return m.group(2)
+    return m.group(2) or m.group(3)
 
 
 def _check_live_identity(op: ET.Element, path: str, xp: str, guarded: bool,

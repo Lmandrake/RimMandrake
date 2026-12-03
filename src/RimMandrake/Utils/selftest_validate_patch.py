@@ -302,13 +302,26 @@ def t_an_unusable_live_dump_exits_2_unmeasured_not_0():
 def t_defs_descendant_xpath_is_not_a_false_zero():
     """VALIDATE_PATCH_DESCENDANT_FIX_FALSE_ZERO: `/Defs//Tag` became the absolute `/Tag`
     (matches nothing) in BOTH the ElementPath and lxml branches."""
-    for xp, want in (("/Defs//weaponTags", 1), ("Defs//li", 4),
-                     ('/Defs//defName[text()="Gun_Autopistol"]', 1)):
+    for xp, want in (("/Defs//weaponTags", 1), ("Defs//li", 4)):
         got = n(xp)
         assert got == want, "%r matched %d, want %d (false zero)" % (xp, got, want)
+
+    text_xpath = '/Defs//defName[text()="Gun_Autopistol"]'
+    if V.HAVE_LXML:
+        assert n(text_xpath) == 1
+    else:
+        assert V.count_matches(text_xpath, docs())[-1], (
+            "text() must be reported as unsupported without lxml")
     p = V.to_elementtree_xpath("/Defs//weaponTags")
     assert p == ".//weaponTags", p
     assert V.rebase_for_root_element("/Defs//weaponTags") == ".//weaponTags"
+
+
+def t_defs_descendant_xpath_selftest_runs_without_lxml():
+    from unittest.mock import patch
+
+    with patch.object(V, "HAVE_LXML", False):
+        t_defs_descendant_xpath_is_not_a_false_zero()
 
 
 CUSTOM_OP_PATCH = """<?xml version="1.0" encoding="utf-8"?>
@@ -383,13 +396,14 @@ def t_defnames_without_defs_still_checks_defname_existence():
         names = os.path.join(d, "names.txt")
         with open(names, "w", encoding="utf-8") as fh:
             fh.write("Steel\nWoodLog\n")
-        bad = os.path.join(d, "bad.xml")
-        with open(bad, "w", encoding="utf-8") as fh:
-            fh.write(
-                '<Patch><Operation Class="PatchOperationReplace">'
-                '<xpath>Defs/ThingDef[defName="NoSuchDef_Typo"]/label</xpath>'
-                '<value><label>x</label></value></Operation></Patch>'
-            )
+        bad, bad_single = (os.path.join(d, name) for name in ("bad.xml", "bad_single.xml"))
+        for path, quote in ((bad, '"'), (bad_single, "'")):
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(
+                    '<Patch><Operation Class="PatchOperationReplace">'
+                    f'<xpath>Defs/ThingDef[defName={quote}NoSuchDef_Typo{quote}]/label</xpath>'
+                    '<value><label>x</label></value></Operation></Patch>'
+                )
         good = os.path.join(d, "good.xml")
         with open(good, "w", encoding="utf-8") as fh:
             fh.write(
@@ -419,10 +433,11 @@ def t_defnames_without_defs_still_checks_defname_existence():
                                capture_output=True, text=True, timeout=120)
             return r.returncode, r.stdout
 
-        rc, out = run_cli(bad, "--defnames", names)
-        assert rc == 1 and "NoSuchDef_Typo" in out and "does not exist in the LIVE game" in out, (
-            "missing defName with --defnames (no --defs) must exit 1 and name the def; got rc=%s:\n%s"
-            % (rc, out[-400:]))
+        for missing_def_patch in (bad, bad_single):
+            rc, out = run_cli(missing_def_patch, "--defnames", names)
+            assert rc == 1 and "NoSuchDef_Typo" in out and "does not exist in the LIVE game" in out, (
+                "missing defName with --defnames (no --defs) must exit 1 and name the def; got rc=%s:\n%s"
+                % (rc, out[-400:]))
         rc, out = run_cli(good, "--defnames", names)
         assert rc == 0, "present defName with --defnames must exit 0; got rc=%s:\n%s" % (rc, out[-400:])
         rc, out = run_cli(abstract, "--defnames", names)
