@@ -1,0 +1,3 @@
+facing_scale_lint.py fix --out must be a folder inside the clone (e.g. Transient/...): art.py install refuses a --file outside the clone, so an --out under agent scratch makes every row REFUSED after the pictures are written. A ground-camera rear view whose tail reaches toward the camera has the tail tip as its lowest pixel, so the lint reads it as top-down (1 foot) and flags it: conform the hind claws onto east's feet row and record the claw row in facing_ground_rows.json (sha-bound), as for RM_Karrask and FanbackV_C north.
+item: RIMMANDRAKE_RESEAT_MYNOCK_FACINGS_SINCE_GRAPHIC_MULTI_SWAP
+home: skills/generating-rimworld-sprites
