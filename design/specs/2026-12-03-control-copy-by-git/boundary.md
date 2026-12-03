@@ -58,5 +58,5 @@ makes of them, and read it with the shipped reader. Planted faults show each tes
 
 ## LIFE CYCLES (a move not listed here is a defect)
 
-- **a read:** read the two files (missing: REFUSED; git fails: COULD NOT LOOK) → check the acts file's last line →
-  parse the copy and check it whole against that revision (any fault: REFUSED) → `view` at the reader's clock.
+- **a read:** read the two files (missing: REFUSED; git fails: COULD NOT LOOK) → check that each line n holds revision n →
+  take the last act's revision → parse the copy and check it whole against that revision (any fault: REFUSED) → `view` at the reader's clock.
