@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/annotated-facing-elevation/boundary.md",
+  "tests": "src/RimMandrake/Utils/art_eval/selftest_annotated_facing_elevation.py"
+}

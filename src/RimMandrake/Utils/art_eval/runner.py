@@ -411,7 +411,7 @@ def facing_truth(spec: dict) -> dict | None:
         return None
     sys.path.insert(0, str(HERE.parent / "art"))
     import facing_scale_lint as FSL
-    return dict(FSL.truth(files, view, plan), plan=plan, view=view, texpath=tex, texpath_from=how)
+    return dict(FSL.truth(files, view, plan, texpath=tex), plan=plan, view=view, texpath=tex, texpath_from=how)
 
 
 def facing_candidate(spec: dict, ft: dict, card_dir: Path) -> tuple[dict, Path]:

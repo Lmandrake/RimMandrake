@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Check the reviewed Karrask rear through installed and staged facing truth."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from unittest.mock import patch
+
+import runner
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "art"))
+import facing_scale_lint as F  # noqa: E402
+
+ROOT = F.REPO
+REVIEW = ROOT / "infrastructure/state/delegated/2026-12-02/RM_Karrask__faces__r2.json"
+KARRASK = Path("src/RimMandrake/Stillsand/Textures/Things/Pawn/Animal/RM_Karrask")
+
+
+def sprite(name):
+    relative = KARRASK / name
+    path = ROOT / relative
+    if path.is_file():
+        return path.read_bytes()
+    # Sparse bench clones omit PNGs from disk.
+    return subprocess.check_output(["git", "show", f"HEAD:{relative.as_posix()}"], cwd=ROOT)
+
+
+def staged_truth(review, files, north, texpath):
+    context = review["facing_truth"]
+    spec = {
+        "subject": review["subject"],
+        "template": "creature",
+        "target_texpath": texpath,
+        "images": dict(files, north=north),
+    }
+    with patch.object(runner, "facing_context",
+                      return_value=(context["view"], context["plan"], "Karrask rear review")):
+        return runner.facing_truth(spec)
+
+
+def t_reviewed_rear_uses_claw_row(review, files):
+    north = files["north"]
+    sha = hashlib.sha256(north.read_bytes()).hexdigest()
+    assert any(v["facing"] == "north" and v["verdict"] == "KEEP" for v in review["verdicts"]), review
+    assert sha == review["source_sha256"]["north"] == review["image_sha256"]["north.png"], sha
+    assert hashlib.sha256(files["south"].read_bytes()).hexdigest() == review["source_sha256"]["south"]
+    context = review["facing_truth"]
+    assert (context["view"], context["plan"], context["verdict"]) == ("elevation", "quadruped", "ok"), context
+    rear = F.measure_file(north)
+    assert F.ground_row_of(north) == 239, rear
+    assert (rear["H"], rear["y1"], rear["feet"]) == (256, 251, 1), rear
+    east = F.measure_file(files["east"])
+    assert east["feet"] >= 2, east
+    result = F.truth(files, "elevation", "quadruped")
+    assert result["verdict"] == "ok" and not result["feet_off"], result
+    grounded_ratio = (240 - rear["y0"]) / (256 * east["h"])
+    assert result["ratios"]["d_north"] == round(grounded_ratio, 3), result
+    overhead = F.truth(files, "topdown", "quadruped")
+    assert any(f["facing"] == "north" and f["key"] == "d_north" for f in overhead["flags"]), overhead
+    print(f"PASS reviewed-rear-uses-claw-row: Karrask claws 239, tail {rear['y1']}, "
+          f"feet signal {rear['feet']}, north/east elevation height {grounded_ratio:.3f}", flush=True)
+    return result
+
+
+def t_staged_rear_uses_claw_row(review, files, north, installed):
+    north.write_bytes(files["north"].read_bytes())
+    result = staged_truth(review, files, north, review["facing_truth"]["texpath"])
+    assert result["verdict"] == "ok" and not result["feet_off"], result
+    assert result["ratios"]["d_north"] == installed["ratios"]["d_north"], result
+    print("PASS staged-rear-uses-claw-row")
+
+
+def t_stale_or_unrelated_row_is_ignored(review, files, north):
+    # Changing PNG bytes leaves the row stale even when the pixels still decode.
+    payload = files["north"].read_bytes()
+    for texpath, png in (("Other/Other", payload), (review["facing_truth"]["texpath"], payload + b"changed")):
+        north.write_bytes(png)
+        result = staged_truth(review, files, north, texpath)
+        assert result["verdict"] == "FLAG" and result["feet_off"].get("north", 0) > F.FEET_TOL, result
+        assert any(f["facing"] == "north" and f["key"] == "d_north" for f in result["flags"]), result
+    print("PASS stale-or-unrelated-row-is-ignored")
+
+
+def main():
+    review = json.loads(REVIEW.read_text())
+    with tempfile.TemporaryDirectory() as td:
+        folder = Path(td)
+        installed = folder / "RM_Karrask"
+        installed.mkdir()
+        files = {}
+        for facing, suffix in (("east", ""), ("south", "_south"), ("north", "_north")):
+            name = f"RM_Karrask{suffix}.png"
+            path = installed / name
+            path.write_bytes(sprite(name))
+            files[facing] = path
+        baseline = t_reviewed_rear_uses_claw_row(review, files)
+        t_staged_rear_uses_claw_row(review, files, folder / "north.png", baseline)
+        t_stale_or_unrelated_row_is_ignored(review, files, folder / "north.png")
+
+
+if __name__ == "__main__":
+    main()

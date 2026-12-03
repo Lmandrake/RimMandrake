@@ -106,27 +106,34 @@ def silhouette(img) -> dict | None:
             "bottom": (y1 + 1) / H, "cx": (x0 + x1 + 1) / 2 / W}
 
 
-def ground_row_of(path) -> int | None:
+def ground_row_of(path, *, texture_file: str | None = None) -> int | None:
     """The row (inclusive) of the rigid body's lowest pixel, for a picture whose silhouette bottom is a feeler, lure,
     tail or tongue (a front view whose feelers reach toward the camera), from facing_ground_rows.json. Keyed by the
-    file path's tail and bound to the file's sha256: a changed file ignores its row, so a stale row never applies."""
+    file path's tail and bound to the file's sha256. For a staged PNG, also look up its intended texture filename."""
     import hashlib
     try:
         rows = json.loads(GROUND.read_text()) if GROUND.exists() else {}
     except (OSError, ValueError):
         return None
-    p = str(path).replace("\\", "/")
-    for key, row in rows.items():
-        if p.endswith("/" + key) or p == key:
+    digest = None
+    for name in (str(path), texture_file):
+        if name is None:
+            continue
+        name = name.replace("\\", "/")
+        for key, row in rows.items():
+            if name != key and not name.endswith("/" + key):
+                continue
             try:
-                ok = hashlib.sha256(Path(path).read_bytes()).hexdigest() == row["sha256"]
+                if digest is None:
+                    digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
             except OSError:
                 return None
-            return int(row["ground_row"]) if ok else None
+            if digest == row["sha256"]:
+                return int(row["ground_row"])
     return None
 
 
-def measure_file(path) -> dict | None:
+def measure_file(path, *, texture_file: str | None = None) -> dict | None:
     from PIL import Image
     try:
         with Image.open(path) as im:
@@ -134,7 +141,7 @@ def measure_file(path) -> dict | None:
     except OSError:
         return None
     if m:
-        g = ground_row_of(path)
+        g = ground_row_of(path, texture_file=texture_file)
         if g is not None:
             m["ground"] = (g + 1) / m["H"]
     return m
@@ -721,11 +728,12 @@ def feet_offsets(m: dict) -> dict:
             if f in m and "east" in m and abs(row(m[f]) - row(m["east"])) > FEET_TOL}
 
 
-def truth(files: dict, view: str, plan: str | None) -> dict:
+def truth(files: dict, view: str, plan: str | None, *, texpath: str | None = None) -> dict:
     """The player truth `gate` holds a picture set to (same size from every side, no hop when it turns), on any files:
     {facing: png} -> {verdict FLAG|ok|UNMEASURED, flags, fixes, severity, feet_off}. lint() judges installed sets with
-    the same judge() and feet_offsets(); fixers judge their candidates with this before they install."""
-    m = {f: measure_file(p) for f, p in files.items() if f in FACES}
+    the same judge() and feet_offsets(). The target texPath allows review staging filenames to find ground rows."""
+    m = {f: measure_file(p, texture_file=f"{texpath}_{f}.png" if texpath else None)
+         for f, p in files.items() if f in FACES}
     m = {f: v for f, v in m.items() if v}
     if "east" not in m or not ({"south", "north"} & set(m)):
         return {"verdict": "UNMEASURED", "why": "no east facing" if "east" not in m else "no south/north facing",
