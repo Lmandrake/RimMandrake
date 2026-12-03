@@ -1851,3 +1851,45 @@ Outcome: CLEAN
 - what: Read `selftest_testq.py` whole against `testq.py`, `worker.py`, `design/specs/2026-11-24-wait-lane-job/boundary.md`, and `design/specs/2026-11-23-one-failure-classifier/boundary.md`. Verified `main()` isolates `RM_CONTROL_DB` in a scratch store while keeping all six `t_wait_*` promised tests directly visible to `boundary_check.py` (`promises covered 6 of 6`), and `selftest_testq.py` passes completely (`0 failed`, rc 0). Marked clean.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_09D336AAD9_WITH_FRESH_EYES   Thu Dec  3 01:06:18 PST 2026
+- files: src/RimMandrake/Utils/art_eval/race.py, src/RimMandrake/Utils/art_eval/selftest_art_eval.py
+- result: CLEAN
+- what: Read `race.py` and `selftest_art_eval.py` in full against `skills/rimworld-art-evaluation/references/prompt_variants_2026-10-23.md` (no readable boundary page names either file). Verified variant validation before spawning shards, absolute `ART_EVAL_REFS` propagation, `replay_worker` lookup across `spec_key(rec)` and legacy `subject` card directories, plain-subject candidate identity and resume keys, `ImageCapError` turning into `HOLD_ERROR`, and `selftest_art_eval.py` passing with 0 failures in isolated temp directories.
+- landed: main
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_0D7EE12EFD_WITH_FRESH_EYES   Thu Dec  3 01:06:18 PST 2026
+- files: src/RimMandrake/Utils/atomic_copy.py, src/RimMandrake/Utils/selftest_atomic_copy.py
+- result: CLEAN
+- what: Read `atomic_copy.py` and `selftest_atomic_copy.py` in full (no readable boundary page names either file). Verified per-call unique `O_EXCL` temp naming (`pid`, `time.time_ns()`, monotonic `_SEQ`, `FileExistsError` retry), `memoryview` short-write loop, single `os.close` in `finally` before `shutil.copystat` and `os.replace`, `BaseException` temp cleanup leaving existing `dst` intact, and all 10 assertions in `selftest_atomic_copy.py` passing.
+- landed: main
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_1325133BCA_WITH_FRESH_EYES   Thu Dec  3 01:06:18 PST 2026
+- files: src/RimMandrake/Utils/doc_roster.py, src/RimMandrake/Utils/selftest_doc_roster.py
+- result: CLEAN
+- what: Read `doc_roster.py` and `selftest_doc_roster.py` in full (no readable boundary page names either file). Verified check-only mode never creates missing targets, mutates mtime/bytes, or fails on read-only (`0o444`) drifted targets, `splice()` handles `END` preceding `BEGIN` and preserves prose after an unmatched `BEGIN` across repeated `--write` runs, and all 17 assertions in `selftest_doc_roster.py` pass.
+- landed: main
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_133FD470B1_WITH_FRESH_EYES   Thu Dec  3 01:06:18 PST 2026
+- files: src/RimMandrake/ExplosiveGrowth/selftest_explosivegrowth_validation_settings.py
+- result: CLEAN
+- what: Read `selftest_explosivegrowth_validation_settings.py` in full against `src/RimMandrake/ExplosiveGrowth/validation.py` (`DEFAULTS`, `FLIPS`, `scope_native_only`; ExplosiveGrowth has no locked bars yet and no readable boundary page names this file). Verified `fireDryMultiplier` default/flip check and `ProofTestScopeAllOn` cleanup in `finally` when `ProofTestScopeAllOff` sets `upstream_failed = True`; `selftest_explosivegrowth_validation_settings.py` passed (`RC=0`).
+- landed: main
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_2184017528_WITH_FRESH_EYES   Thu Dec  3 01:06:18 PST 2026
+- files: src/RimMandrake/Utils/lint_webwork_defs.py, src/RimMandrake/Utils/selftest_lint_webwork_defs.py
+- result: CLEAN
+- what: Read `lint_webwork_defs.py` and `selftest_lint_webwork_defs.py` in full (no readable boundary page names either file). Verified all six Webwork data lint sections, `_plant_hits` filtering only temp-copy `../../_Shared/` missing-include artefacts while rejecting tracebacks and preserving real missing-file errors, baseline temp-copy validation before `PLANTS`, and `selftest_lint_webwork_defs.py` passing (`RC=0`, 14/14 planted defects caught).
+- landed: main
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_35FD382074_WITH_FRESH_EYES   Thu Dec  3 01:06:18 PST 2026
+- files: src/RimMandrake/Utils/lint_harmony_targets.py, src/RimMandrake/Utils/selftest_lint_harmony_targets.py
+- result: CLEAN
+- what: Read `lint_harmony_targets.py` and `selftest_lint_harmony_targets.py` in full (no readable boundary page names either file). Verified `dnfile` ECMA-335 coded-index width fix, non-inheritance of `Constructor` and `StaticConstructor` across base chains, compound C# modifier parsing (`private protected`) in `scan_text` and `feature_findings`, comment stripping preserving line numbers and literals, fail-closed exit on missing `GAME_DLLS`, and `selftest_lint_harmony_targets.py` passing (`RC=0`).
+- landed: main
+- machine: `selftest_lint_harmony_targets.py` part 2 reported `UNMEASURED` on macOS because `/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/RimWorldWin64_Data/Managed/Assembly-CSharp.dll` is not present here.
