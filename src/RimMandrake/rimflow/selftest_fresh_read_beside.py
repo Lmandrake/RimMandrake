@@ -291,6 +291,27 @@ class ReaderTests(unittest.TestCase):
         self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
         self.assertEqual(self.git("diff", "--name-only", self.sha, "HEAD"), test)
 
+    def test_an_answer_without_the_stamp_takes_the_stamped_published_repair(self):
+        # 2026-12-02: the reader's ./publish was cut while it waited, so a rerun printed another run's head; the reader
+        # answered that sha, and its own stamped repair, already published, was refused for "missing maker stamp"
+        code, test = self.paths
+        session = "independent-session"
+        verdict = {code: {"decision": "TEST GAP", "case": "a gap", "repair": "cover it"}, test: {"decision": "PASS"}}
+
+        def resume(_, prompt, *, resume):
+            (self.root / test).write_text("assert True, 'covered'\n")
+            self.git("add", test)
+            self.git("commit", "-qm", "Cover the gap", "-m", f"Made-in-session: {resume}")
+            self.git("commit", "--allow-empty", "-qm", "Another run's commit")
+            other = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", other)
+            return resume, other
+
+        with patch.object(self.module, "check_stops"), patch.object(self.module, "codex_call", side_effect=resume):
+            self.read(lambda _: (session, verdict),
+                      repair=lambda records: self.module.repair_with_codex(self.root, self.store, records))
+        self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
+
     def test_a_repair_that_has_not_published_says_so_and_how_to_finish(self):
         # 2026-12-02: the reader ended its turn while ./publish waited for a tree-check slot, and the run was told only
         # "give the published fix sha"
@@ -366,6 +387,10 @@ def t_only_a_sealed_decision_counts():
     return ReaderTests("test_only_a_sealed_decision_counts")
 
 
+def t_an_answer_without_the_stamp_takes_the_stamped_published_repair():
+    return ReaderTests("test_an_answer_without_the_stamp_takes_the_stamped_published_repair")
+
+
 def t_a_second_fix_ends_the_read():
     return ReaderTests("test_a_second_fix_ends_the_read")
 
@@ -390,6 +415,7 @@ def main():
         ReaderTests("test_a_gap_repair_demonstrates_red_before_publishing"),
         ReaderTests("test_blind_provider_refuses_a_tool_result"),
         ReaderTests("test_a_repair_that_has_not_published_says_so_and_how_to_finish"),
+        t_an_answer_without_the_stamp_takes_the_stamped_published_repair(),
         t_the_stop_guard_reports_only_unread_fixes_made_here(),
     ))
     return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1

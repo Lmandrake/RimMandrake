@@ -131,6 +131,14 @@ def published_sha(root, sha):
     return sha
 
 
+def stamped_repair(root, sha, session, parse_makers):
+    """-> the one commit in sha..origin/main whose trailers name this reader session, else None (none, or several)."""
+    log = git(root, "log", "--format=%H%x00%(trailers:only,unfold)%x1e", sha + "..origin/main")
+    found = [h.strip() for h, _, t in (entry.partition("\0") for entry in log.split("\x1e") if entry.strip())
+             if session in parse_makers(t)["session"]]
+    return found[0] if len(found) == 1 else None
+
+
 def matching_files(root, sha, needles, scope):
     patterns = [word for needle in sorted(set(needles)) for word in ("-e", needle)]
     result = subprocess.run(["git", "grep", "-lzF", *patterns, sha, "--", scope],
@@ -440,7 +448,11 @@ Sealed findings: {json.dumps(findings)}
     from review_identity import parse_makers
     stamps = git(root, "log", "-1", "--format=%(trailers:only,unfold)", landed)
     if session not in parse_makers(stamps)["session"]:
-        raise CouldNotLook("the published repair is missing the reader's maker stamp")
+        # The answer can name another run's head: a cut ./publish prints it on a rerun (2026-12-02). The repair is then
+        # the one published commit after the read sha that carries this reader's stamp.
+        landed = stamped_repair(root, sha, session, parse_makers)
+        if landed is None:
+            raise CouldNotLook("the published repair is missing the reader's maker stamp")
     git(root, "merge-base", "--is-ancestor", sha, landed)
     fixed = [p for p, d in findings.items() if d["decision"] == "FIX"]
     gaps = [p for p, d in findings.items() if d["decision"] == "TEST GAP"]

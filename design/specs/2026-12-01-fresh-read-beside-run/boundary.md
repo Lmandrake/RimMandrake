@@ -23,6 +23,7 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
 - **only-a-sealed-decision-counts.** The atomic JSON decision holds the commit, paths, packet hash and independent session id. A program checks its SHA-256 seal. An unavailable or incomplete reading is visible and cannot clear the debt.
 - **a-second-fix-ends-the-read.** Once the decision is sealed, the same session gains tools to repair, test first, and publish. The separate completion record binds the original decision and the published repair. A significant repair flags its changed file. A test gap keeps the file clean and shows red on a planted fault. Either completed outcome clears the debt. The completion receipt covers changed paths in the reader's own repair and stops a third read.
 
+- **an-answer-without-the-stamp-takes-the-stamped-published-repair.** When the sha that the reader answers lacks its maker stamp, the repair is the one commit after the read sha on origin/main that carries that stamp. No such commit, or more than one, stays COULD NOT LOOK. Found 2026-12-02: a cut ./publish printed another run's head on its rerun.
 - **the-stop-guard-reports-only-unread-fixes-made-here.** Stop names the beside command for this session’s published
   fixes that still owe a read, including executable tests in design folders. A built DLL and its stamp
   travel with the fix and the reader sees the source. A flag, a Tweak receipt or an existing sealed read clears the debt.
