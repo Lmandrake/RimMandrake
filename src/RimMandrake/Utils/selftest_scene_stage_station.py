@@ -84,10 +84,17 @@ def a_pocket_stage_refuses_a_raid_scene_before_any_change():
 
 
 def a_colony_station_says_shared_map_on_its_receipt():
-    world(kind="colony", size=(100, 100))
+    W = world(kind="colony", size=(100, 100))
+    W.game.pawns_on[None] = [{"id": "c_bystander"}, {"id": "c_hero"}]
+    W.game.values[("thing:c_hero", "def.defName")] = ("ok", "Human")
+    W.game.values[("thing:c_hero", "positionInt")] = ("ok", "12,0,12")
     with scene.open("ArchSmall", needs={"map": STAGE}) as s:
-        c = s.stage(cast={"d": dict(kind="Colonist", at=(1, 1))}, station=dict(size=(8, 8), incident=True))
+        c = s.stage(cast={"d": dict(kind="Colonist", at=(1, 1)), "hero": dict(take="c_hero")},
+                    station=dict(size=(8, 8), incident=True))
         must(any(x.startswith("shared map") for x in c.receipt.could_not_look), "%s" % c.receipt.could_not_look)
+        held_pawns = [a.get("pawnId") for t, a in W.game.log if t == "jawa/set_player_settings" and "area" in a]
+        must("c_bystander" in held_pawns and "c_hero" not in held_pawns,
+             "take= cast pawn was held out of its own colony station: %s" % held_pawns)
 
 
 def a_map_that_is_not_a_made_stage_is_refused_no_stage():

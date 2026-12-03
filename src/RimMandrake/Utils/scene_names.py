@@ -305,10 +305,14 @@ def read_many(s, reads=None, rect=None, path=None):
     if (reads is None) == (rect is None):
         raise Refused("BAD_ARGS", "give reads=[(target, path), ...], or rect=(x, z, w, h) with path=")
     if rect is not None:
-        if not (isinstance(rect, (list, tuple)) and len(rect) == 4 and all(isinstance(n, int) for n in rect)):
-            raise Refused("BAD_ARGS", "rect is (x, z, w, h) in map cells, not %r" % (rect,))
+        if not (isinstance(rect, (list, tuple)) and len(rect) == 4
+                and all(isinstance(n, int) and not isinstance(n, bool) for n in rect)
+                and rect[2] > 0 and rect[3] > 0):
+            raise Refused("BAD_ARGS", "rect is (x, z, w, h) in map cells with positive width and height, not %r" % (rect,))
         _read_args(s, "map", path)
     else:
+        if not isinstance(reads, (list, tuple)) or not all(isinstance(item, (list, tuple)) and len(item) == 2 for item in reads):
+            raise Refused("BAD_ARGS", "reads is a list of (target, path) pairs, not %r" % (reads,))
         for t, p in reads:
             _read_args(s, t, p)
     rec = s._begin("s.read_many")
@@ -394,8 +398,13 @@ def _plan_stage(s, cast, things, terrain, station):
                 raise Refused("BAD_ARGS", "%s.%s needs %s= (a defName)" % (group, alias, need))
             if group == "terrain":
                 r = d.get("rect")
-                if not (isinstance(r, tuple) and len(r) == 4 and all(isinstance(n, int) for n in r)):
-                    raise Refused("BAD_ARGS", "terrain.%s rect is (x, z, w, h)" % alias)
+                if not (isinstance(r, tuple) and len(r) == 4
+                        and all(isinstance(n, int) and not isinstance(n, bool) for n in r)
+                        and r[2] > 0 and r[3] > 0):
+                    raise Refused("BAD_ARGS", "terrain.%s rect is (x, z, w, h) with positive width and height" % alias)
+                odd = set(d) - {"terrain", "rect"}
+                if odd:
+                    raise Refused("BAD_ARGS", "terrain.%s takes no %s (`help stage`)" % (alias, ", ".join(sorted(odd))))
                 corners = [place((r[0], r[1])), place((r[0] + r[2] - 1, r[1] + r[3] - 1))]
                 plan.append(("terrain", alias, False, [(corners[0][0], corners[0][1], r[2], r[3])], d))
                 continue
@@ -438,18 +447,20 @@ def stage(s, cast=None, things=None, terrain=None, station=None):
     if s.closed:
         raise Refused("SESSION_CLOSED", "this session has ended; open a session")
     request = station if isinstance(station, dict) else None
+    pre_plan = None
     if request is not None:
         size = request.get("size")
-        if not (isinstance(size, tuple) and len(size) == 2 and all(isinstance(n, int) for n in size)):
+        if not (isinstance(size, tuple) and len(size) == 2 and all(isinstance(n, int) and not isinstance(n, bool) for n in size)):
             raise Refused("BAD_ARGS", "a station request names its size=(w, h)")
-        _plan_stage(s, cast, things, terrain, (0, 0) + size)     # the whole plan is checked before a station is taken
+        pre_plan = _plan_stage(s, cast, things, terrain, (0, 0) + size)     # the whole plan is checked before a station is taken
         stage = _stage_of(s)
     plan = _plan_stage(s, cast, things, terrain, station) if request is None else None
     rec = s._begin("s.stage")
     _paused(s, "staging")
     did, bad, out = [], [], Cast()
     if request is not None:
-        station = _take_station(s, stage, request, rec, did)
+        taking = {i for what, _a, _m, cells, _d in pre_plan if what == "take" for i in cells}
+        station = _take_station(s, stage, request, rec, did, taking=taking)
         plan = _plan_stage(s, cast, things, terrain, station)
         _unroof(s, station, did)
     elif station:
@@ -533,11 +544,11 @@ def stage(s, cast=None, things=None, terrain=None, station=None):
                 rec.could_not_look.append("can=%s of %s was not checked: the cast asserts are %s" % (d["can"], alias, OWED_ORDER))
         out[alias] = made if many else made[0]
         s._aliases[alias] = [m.id for m in made] if many else made[0].id
-    _bind(s, rec, [a for _w, a, _m, _c, _d in plan if _w != "terrain"])
     if request is not None:
         did += stage_breaches(s)
     if bad:
         raise Fault("STAGING_FAULT", done=did + ["made: %s" % out], detail="; ".join(bad))
+    _bind(s, rec, [a for _w, a, _m, _c, _d in plan if _w != "terrain"])
     out.receipt = s._finish(rec, did=did)
     return out
 
@@ -580,7 +591,7 @@ def stage_breaches(s):
     """-> one line for each pawn on the stage map that is not cast in this session (a stage holds cast and nothing else)."""
     cast = set()
     for v in s._aliases.values():
-        cast.update(v if isinstance(v, list) else [v])
+        cast.update(x for x in (v if isinstance(v, list) else [v]) if x)
     r = s._call(LIST_PAWNS)
     if r.get("success") is False or not isinstance(r.get("pawns"), list):
         raise Fault("COULD_NOT_LOOK", detail="the pawns of the stage could not be read: %s" % str(r))
@@ -590,7 +601,7 @@ def stage_breaches(s):
             for p in r["pawns"] if p.get("id") not in cast and str(p.get("id")).replace("Thing_", "") not in cast]
 
 
-def _take_station(s, stage, request, rec, did):
+def _take_station(s, stage, request, rec, did, taking=()):
     """Give a station, clean it, and retire it and give another when the clean leaves a thing that blocks. -> its rect."""
     import scene_stations as ST
     while True:
@@ -610,9 +621,13 @@ def _take_station(s, stage, request, rec, did):
         did.append("took station %s %s on the %s stage %s, cleaned" % (got["id"], got["rect"], got["kind"], got["stage"]))
         if got["shared_map"]:
             import colony_holds as CH
-            cast = set()
+            raw_cast = set(taking)
             for v in s._aliases.values():
-                cast.update(v if isinstance(v, list) else [v])
+                raw_cast.update(x for x in (v if isinstance(v, list) else [v]) if x)
+            cast = set()
+            for i in raw_cast:
+                bare = i.removeprefix("Thing_")
+                cast.update((i, bare, "Thing_" + bare))
             try:
                 h = CH.hold(lambda tool, **a: s._call(tool, **a), stage.size, got["rect"], got["margin"], cast=cast)
             except CH.HoldFault as e:
@@ -666,12 +681,15 @@ def put_back_stations(s):
 
 
 def _cell(v):
-    if isinstance(v, str) and "," in v:
-        parts = v.split(",")                    # "x,z", or "x,y,z" for an IntVec3 read whole
-        a, b = (parts[0], parts[2]) if len(parts) == 3 else parts[:2]
-        return int(float(a)), int(float(b))
-    if isinstance(v, (list, tuple)) and len(v) >= 2:
-        return int(v[0]), int(v[1])
+    try:
+        if isinstance(v, str) and "," in v:
+            parts = v.split(",")                    # "x,z", or "x,y,z" for an IntVec3 read whole
+            a, b = (parts[0], parts[2]) if len(parts) == 3 else parts[:2]
+            return int(float(a)), int(float(b))
+        if isinstance(v, (list, tuple)) and len(v) >= 2:
+            return int(v[0]), int(v[1])
+    except (TypeError, ValueError):
+        return None
     return None
 
 
@@ -873,20 +891,32 @@ def shot(s, rect, name, zoom=64):
         raise Refused("BAD_ARGS", "name is letters, digits, _ and -, unique in the run, not %r" % (name,))
     if name in s._shots:
         raise Refused("NAME_TAKEN", "%s was used in this run: choose another name" % name)
-    if not isinstance(zoom, int) or not 8 <= zoom <= 256:
+    if isinstance(zoom, bool) or not isinstance(zoom, int) or not 8 <= zoom <= 256:
         raise Refused("BAD_ARGS", "zoom is pixels per cell, 8 to 256, not %r" % (zoom,))
+    shot_targets = None
     if isinstance(rect, tuple) and len(rect) == 2 and isinstance(rect[0], str):
         alias, margin = rect
-        _check_alias_target(s, alias)
-    elif not (isinstance(rect, tuple) and len(rect) == 4 and all(isinstance(n, int) for n in rect)):
-        raise Refused("BAD_ARGS", "rect is (x, z, w, h), or (alias, margin), not %r" % (rect,))
+        if isinstance(margin, bool) or not isinstance(margin, int) or margin < 0:
+            raise Refused("BAD_ARGS", "rect margin is 0 or more map cells, not %r" % (margin,))
+        base_alias, idx = _check_alias_target(s, alias)
+        if base_alias is None:
+            if not alias.startswith("thing:") or len(alias) <= len("thing:"):
+                raise Refused("BAD_ARGS", "rect target %r has no map position; give a cast/thing alias, member, or thing:<id>" % (alias,))
+            shot_targets = [alias]
+        elif idx is None and isinstance(s._aliases[base_alias], list):
+            shot_targets = ["%s[%d]" % (base_alias, i) for i in range(len(s._aliases[base_alias]))]
+        else:
+            _thing_of(s, alias)
+            shot_targets = [alias]
+    elif not (isinstance(rect, tuple) and len(rect) == 4
+              and all(isinstance(n, int) and not isinstance(n, bool) for n in rect)
+              and rect[2] > 0 and rect[3] > 0):
+        raise Refused("BAD_ARGS", "rect is (x, z, w, h) with positive width and height, or (alias, margin), not %r" % (rect,))
     rec = s._begin("s.shot")
     _paused(s, "a picture")
-    if isinstance(rect[0], str):
-        ids = s._aliases[rect[0]]
-        cells = [v.v for v in _values(s, rec, [("%s[%d]" % (rect[0], i) if isinstance(ids, list) else rect[0], "positionInt")
-                                                for i in range(len(ids) if isinstance(ids, list) else 1)]) if v.state == "ok"]
-        cells = [_cell(c) for c in cells]
+    if shot_targets is not None:
+        cells = [c for c in (_cell(v.v) for v in _values(s, rec, [(t, "positionInt") for t in shot_targets]) if v.state == "ok")
+                 if c is not None]
         if not cells:
             raise Fault("COULD_NOT_LOOK", detail="no member of %s could be placed on the map" % rect[0])
         xs, zs = [c[0] for c in cells], [c[1] for c in cells]
