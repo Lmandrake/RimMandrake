@@ -374,6 +374,9 @@ def footprint_row():
     check("wrapper verdict: footprint UNMEASURED SITE (no Large Pawns) -> 1",
           F.verdict(rows[:-1] + [dict(id=F.FOOT, status="UNMEASURED", cls="SITE")]) == 1)
     check("wrapper verdict: a runner row missing -> 1", F.verdict(rows[1:]) == 1)
+    check("runner map_centre reads jawa/map_info sizeX/sizeZ",
+          hasattr(L, "map_centre") and L.map_centre({"success": True, "sizeX": 150, "sizeZ": 200}) == (75, 100)
+          and L.map_centre({"size": {"x": 250, "z": 250}}) == (125, 125) and L.map_centre({}) == (125, 125))
 
 
 def no_bridge_no_verdict():

@@ -356,6 +356,23 @@ def open_bridge():
         return None
 
 
+def map_centre(mi):
+    """Map centre (cx, cz) from jawa/map_info (top-level sizeX/sizeZ, or legacy size/mapSize dict); defaults to (125, 125)."""
+    mi = mi if isinstance(mi, dict) else {}
+    sx, sz = mi.get("sizeX"), mi.get("sizeZ")
+    if sx is None or sz is None:
+        size = mi.get("size") or mi.get("mapSize") or {}
+        if isinstance(size, dict):
+            sx, sz = size.get("x"), size.get("z")
+    try:
+        cx, cz = int(sx) // 2, int(sz) // 2
+        if cx > 0 and cz > 0:
+            return cx, cz
+    except (TypeError, ValueError):
+        pass
+    return 125, 125
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", default="", help="first probe cell X,Z (default: map centre, then offsets)")
@@ -372,12 +389,7 @@ def main():
             R.row("settings_snapshot", "UNMEASURED", "HARNESS", "could not read %r" % snap)
             print("rows -> %s" % a.out)
             return 1
-        mi = R.call("jawa/map_info")
-        size = mi.get("size") or mi.get("mapSize") or {}
-        try:
-            cx, cz = int(size.get("x")) // 2, int(size.get("z")) // 2
-        except (TypeError, ValueError, AttributeError):
-            cx = cz = 125
+        cx, cz = map_centre(R.call("jawa/map_info"))
         if a.site:
             cx, cz = [int(v) for v in a.site.split(",")]
         cells = [(cx + dx, cz + dz) for dx, dz in ((0, 0), (12, 0), (-12, 0), (0, 12), (0, -12), (12, 12), (-12, -12), (20, 20))]
