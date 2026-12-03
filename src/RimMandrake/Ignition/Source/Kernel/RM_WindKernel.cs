@@ -205,7 +205,8 @@ namespace RimMandrake.Ignition
             PrevailingWindSpec prevailing,
             RM_IgnitionSettingsData settings = null,
             bool forced = false,
-            Func<Cell2, bool> blocksAir = null)
+            Func<Cell2, bool> blocksAir = null,
+            double weatherShare = 1.0)
         {
             bool windOn = settings == null || settings.WindEnabled;
             if (!windOn)
@@ -248,8 +249,10 @@ namespace RimMandrake.Ignition
             }
 
             double rad = composedBearing * (Math.PI / 180.0);
-            double vx = baseStrength * Math.Cos(rad);
-            double vy = baseStrength * Math.Sin(rad);
+            // the weather part is scaled by the cell's lee share (RM_WindLee): a wall upwind shelters the cells behind it
+            double share = Math.Max(0.0, Math.Min(1.0, weatherShare));
+            double vx = baseStrength * share * Math.Cos(rad);
+            double vy = baseStrength * share * Math.Sin(rad);
 
             bool allowFans = settings == null || settings.GasDriftAndFansEnabled;
             bool allowFireWeather = settings == null || settings.FireWeatherEnabled;
@@ -290,6 +293,40 @@ namespace RimMandrake.Ignition
 
             double outBearing = WindSample.WrapDegrees(Math.Atan2(vy, vx) * (180.0 / Math.PI));
             return new WindSample(totalStrength, outBearing, vx, vy, false);
+        }
+    }
+    /// <summary>The lee of walls: weather wind does not blow through a cell that blocks air. A cell whose upwind line
+    /// meets a blocking cell within LeeCells sits in that wall's wind shadow; the weather comes back linearly over the
+    /// fetch (share = distance / LeeCells), and is whole past it or with no wall upwind. Local sources (fans, a fire's
+    /// inflow) are not sheltered by this rule: they stop at walls by RM_PlumeKernel.WallBetween.</summary>
+    public static class RM_WindLee
+    {
+        /// <summary>Cells of wind shadow behind a one-storey wall. Physical rule of thumb: the shadow of a solid wall runs
+        /// about five to ten wall heights downwind; eight cells (guess within that range), not a bar.</summary>
+        public const int LeeCells = 8;
+
+        /// <summary>The share (0..1) of the weather that reaches cell (x, z) for weather blowing toward bearingDeg
+        /// (0 = +x, 90 = +z, as WindSample). blocksAir(x, z) reads the map; off the map reads open.</summary>
+        public static double Share(int x, int z, double bearingDeg, Func<int, int, bool> blocksAir, int width, int height)
+        {
+            double rad = bearingDeg * (Math.PI / 180.0);
+            double ux = -Math.Cos(rad), uz = -Math.Sin(rad);   // march upwind
+            double px = x + 0.5, pz = z + 0.5;
+            int lx = x, lz = z;
+            const double step = 0.5;
+            for (double d = step; d <= LeeCells + 1e-9; d += step)
+            {
+                int cx = (int)Math.Floor(px + ux * d), cz = (int)Math.Floor(pz + uz * d);
+                if (cx == lx && cz == lz) continue;
+                lx = cx; lz = cz;
+                if (cx < 0 || cz < 0 || cx >= width || cz >= height) return 1.0;
+                if (blocksAir(cx, cz))
+                {
+                    double dist = Math.Max(Math.Abs(cx - x), Math.Abs(cz - z)) - 1;   // open cells between the wall and here
+                    return Math.Max(0.0, Math.Min(1.0, dist / LeeCells));
+                }
+            }
+            return 1.0;
         }
     }
 }

@@ -137,8 +137,10 @@ namespace RimMandrake.Ignition
             WeatherWind = windKernel.SampleAt(centre, ws, wb, prev, S, forced);
             foreach (LocalWindSource s in savedSources) windKernel.RegisterLocalSource(s);
 
+            // the weather part at each cell is cut by the lee of walls upwind of it (RM_WindLee)
+            UpdateLee(t, WeatherWind.BearingDegrees);
             float ux = (float)WeatherWind.Vx, uz = (float)WeatherWind.Vy;
-            for (int i = 0; i < N; i++) { cellWindX[i] = ux; cellWindZ[i] = uz; }
+            for (int i = 0; i < N; i++) { cellWindX[i] = ux * leeShare[i]; cellWindZ[i] = uz * leeShare[i]; }
             for (int k = 0; k < savedSources.Count; k++)
             {
                 LocalWindSource src = savedSources[k];
@@ -147,12 +149,33 @@ namespace RimMandrake.Ignition
                 for (int z = Math.Max(0, src.Origin.Y - r); z <= Math.Min(Height - 1, src.Origin.Y + r); z++)
                     for (int x = Math.Max(0, src.Origin.X - r); x <= Math.Min(Width - 1, src.Origin.X + r); x++)
                     {
-                        WindSample w = windKernel.SampleAt(new Cell2(x, z), ws, wb, prev, S, forced, gameMap.BlocksAir);
                         int i = Idx(x, z);
+                        WindSample w = windKernel.SampleAt(new Cell2(x, z), ws, wb, prev, S, forced, gameMap.BlocksAir, leeShare[i]);
                         cellWindX[i] = (float)w.Vx;
                         cellWindZ[i] = (float)w.Vy;
                     }
             }
+        }
+
+        // ------------------------------------------------------------ the lee of walls
+        /// <summary>Ticks between full lee rebuilds at one bearing (a wall built or removed shows within this). A guess at
+        /// what a player would not notice; not a bar.</summary>
+        public const int LeeRebuildTicks = 600;
+        private float[] leeShare;
+        private double leeBearing = double.NaN;
+        private int leeTick = -1;
+
+        private void UpdateLee(int t, double bearing)
+        {
+            if (leeShare == null || leeShare.Length != N) { leeShare = new float[N]; leeBearing = double.NaN; }
+            bool turned = double.IsNaN(leeBearing) || Math.Abs(RM_WindKernel.AngularDiffDegrees(leeBearing, bearing)) > 3.0;
+            if (!turned && t - leeTick < LeeRebuildTicks) return;
+            leeBearing = bearing;
+            leeTick = t;
+            Func<int, int, bool> blocks = (x, z) => gameMap.BlocksAir(new Cell2(x, z));
+            for (int z = 0; z < Height; z++)
+                for (int x = 0; x < Width; x++)
+                    leeShare[Idx(x, z)] = (float)RM_WindLee.Share(x, z, bearing, blocks, Width, Height);
         }
 
         private bool SetWeather(double strength, double bearing)

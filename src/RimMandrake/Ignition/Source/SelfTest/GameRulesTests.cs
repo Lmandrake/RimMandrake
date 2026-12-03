@@ -413,6 +413,31 @@ namespace RimMandrake.Ignition.SelfTest
                 var n0 = RM_GasDriftRule.Step(new List<int> { 1 * w + 2 }, i => c[i], i => new Vec2(0, 0), Open, w, h, 1.0);
                 TestRunner.AssertEqual(0, n0.Count, "no flow, no drift");
             });
+            // weather wind does not blow through a wall: a cell behind an upwind wall sits in its lee, and the weather
+            // comes back over the fetch past it (sc_fan b9: a dead-end corridor closed upwind flushed at full weather)
+            t.RunCase("game_rules/weather_wind_has_a_lee_behind_walls", () =>
+            {
+                int w = 30, h = 9;
+                // a 3-wide corridor along x, walled on both long sides and closed at its west end (x 1)
+                bool Blocks(int x, int z) => (z == 2 || z == 6) && x >= 1 && x <= 20 || x == 1 && z >= 2 && z <= 6;
+                double east = 0.0;
+                double behind = RM_WindLee.Share(2, 4, east, Blocks, w, h);
+                double mid = RM_WindLee.Share(5, 4, east, Blocks, w, h);
+                double far = RM_WindLee.Share(1 + RM_WindLee.LeeCells + 2, 4, east, Blocks, w, h);
+                double open = RM_WindLee.Share(25, 8, east, Blocks, w, h);
+                TestRunner.AssertTrue(behind < 0.2, $"the cell behind the upwind wall is sheltered ({behind:F2})");
+                TestRunner.AssertTrue(behind < mid && mid < 1.0, $"the weather comes back with distance ({mid:F2})");
+                TestRunner.AssertNear(1.0, far, 1e-9, "past the lee the weather is whole");
+                TestRunner.AssertNear(1.0, open, 1e-9, "open ground takes the whole weather");
+                // the long side walls run with the wind: they shelter nothing for a wind along them
+                TestRunner.AssertNear(1.0, RM_WindLee.Share(25, 4, east, Blocks, w, h), 1e-9, "past the corridor's end, in line with it");
+                double north = 90.0;   // wind toward +z: the south wall (z 2) is upwind of the corridor's cells
+                TestRunner.AssertTrue(RM_WindLee.Share(10, 3, north, Blocks, w, h) < 0.2, "a crosswind is stopped by the side wall");
+                var k = new RM_WindKernel();
+                WindSample whole = k.SampleAt(new Cell2(5, 4), 6.0, 0.0, default(PrevailingWindSpec), null, true);
+                WindSample lee = k.SampleAt(new Cell2(5, 4), 6.0, 0.0, default(PrevailingWindSpec), null, true, null, 0.0);
+                TestRunner.AssertTrue(whole.Strength > 1.0 && lee.IsCalm, "a cell in full lee samples calm weather");
+            });
             // a fan blowing on the diagonal moves native gas on both axes, as it moves Ignition smoke (fresh read of a0e68455)
             t.RunCase("game_rules/gas_drifts_on_both_axes_of_a_diagonal_flow", () =>
             {
