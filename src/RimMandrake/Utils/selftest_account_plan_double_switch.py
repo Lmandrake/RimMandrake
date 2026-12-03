@@ -113,6 +113,7 @@ def simulate(scenario: dict) -> dict:
     notice = {}
     draining = False
     plan_switches = []
+    met_requests = set()
     stops = []
 
     class FakeACT:
@@ -182,6 +183,8 @@ def simulate(scenario: dict) -> dict:
             }
 
         runs = runs_fn(t, live)
+        active_requests = AP.active(plan["requests"], t)
+        met_requests.update(AP._req_key(q) for q in active_requests if q["to"] == live)
         if not AP.active(plan.get("holds", []), t):
             AP._close_met_requests(plan, live, t, state, FakeACT)
 
@@ -227,10 +230,24 @@ def simulate(scenario: dict) -> dict:
                     "from": frm, "to": to, "under": d.get("under"), "line": d.get("line"),
                 }
                 switches.append({"op": "use", "changed": True, "from": frm, "to": to, "ts": AP.iso(land_t)})
+                why = d.get("why", "")
+                request_key = None
+                if why.startswith("requested at "):
+                    matching = [
+                        q for q in active_requests if q["to"] == to and why.startswith(
+                            "requested at %s: switch to %s (%s)" % (
+                                AP.pacific(AP.stamp(q["at"])), to, q.get("why") or "no reason given"
+                            )
+                        )
+                    ]
+                    if matching:
+                        request_key = AP._req_key(max(reversed(matching), key=lambda q: AP.stamp(q["at"])))
                 plan_switches.append({
                     "at": land_t, "from": frm, "to": to, "by": "plan",
-                    "under": bool(d.get("under")), "why": d.get("why", ""),
+                    "under": bool(d.get("under")), "why": why,
+                    "request_key": request_key, "request_already_met": request_key in met_requests,
                 })
+                met_requests.update(AP._req_key(q) for q in AP.active(plan["requests"], land_t) if q["to"] == to)
                 live = to
                 state.pop("stopped", None)
                 state.pop("account_end", None)
@@ -285,7 +302,7 @@ def classify(sw: dict) -> str:
 def is_operator_commanded_second(sw2: dict, sw1: dict = None) -> bool:
     """True when the second switch in a <= 1 h pair is a distinct explicit operator request, or is the exit at the
     window's end after an explicit --now into a window that the first switch's note said was closing."""
-    if classify(sw2) == "request":
+    if sw2.get("request_key") and not sw2["request_already_met"]:
         return True
     return bool(sw1) and "the plan leaves" in sw1["why"] and classify(sw2) == "window_closed(rl=None)"
 
@@ -294,9 +311,44 @@ def fmt_sw(s: dict) -> str:
     return "%s %s->%s (%s; %s)" % (AP.pacific(s["at"]), s["from"], s["to"], s["by"], s["why"][:90])
 
 
+def check_grid_request_replay():
+    from contextlib import redirect_stdout
+    from io import StringIO
+    from unittest.mock import patch
+
+    requested_at = NOON - 3600
+    plan = make_plan("OPEN")
+    plan["requests"] = [
+        {"to": "steven", "at": AP.iso(requested_at), "ends": AP.iso(NOON + 3600), "now": False, "why": "stay"},
+    ]
+    scenario = {
+        "name": "grid_already_met_request_replay", "plan": plan, "live": "steven",
+        "levels": {"steven": 85.0, "system": 80.0, "lukas": 60.0},
+        "resets": {"steven": NOON + 140 * 3600, "system": NOON, "lukas": NOON + 120 * 3600},
+        "t_end": NOON + 300,
+    }
+
+    def replay(_plan, frame, **_kwargs):
+        if frame["now"] == NOON:
+            return {"do": "switch", "to": "system", "why": "rescue: move to system"}
+        if frame["now"] == NOON + 300:
+            return {"do": "switch", "to": "steven",
+                    "why": "requested at %s: switch to steven (stay)" % AP.pacific(requested_at)}
+        return {"do": "normal"}
+
+    output = StringIO()
+    with patch.object(AP, "decide", replay), patch(
+        __name__ + ".build_grid_scenarios", return_value=[scenario]
+    ), redirect_stdout(output):
+        rc = run_grid()
+    check("grid_already_met_request_replay: grid fails on an unasked return", rc == 1, output.getvalue())
+
+
 # ------------------------------------------------------------------ Order 10 targeted checks (fast default suite)
 def run_default():
     t0 = time.monotonic()
+
+    check_grid_request_replay()
 
     # T01: exact production fault (2026-12-02 12:11:08 PM PST)
     p = make_plan("OPEN")
@@ -598,7 +650,8 @@ def run_default():
           "steven is left at the first pass past its 48h window",
           len(r["switches"]) == 2 and r["switches"][0]["to"] == "steven" and r["switches"][0]["at"] < NOON
           and "requested at" in r["switches"][0]["why"] and "step window of steven closes" in r["switches"][0]["why"]
-          and r["switches"][1]["from"] == "steven" and NOON < r["switches"][1]["at"] <= NOON + 300,
+          and r["switches"][1]["from"] == "steven" and NOON < r["switches"][1]["at"] <= NOON + 300
+          and is_operator_commanded_second(r["switches"][1], r["switches"][0]),
           r["switches"])
     import io
     from contextlib import redirect_stdout
