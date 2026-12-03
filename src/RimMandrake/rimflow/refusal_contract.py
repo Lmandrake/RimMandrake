@@ -655,13 +655,16 @@ def load_calibration(path=None):
 
 def brief_hash(files, root=None):
     """sha256 over a brief's files (repo-relative), in order; a missing file hashes as its name: the hash still moves.
-    A docstring or a comment of a .py file is not brief text and does not move it (brief_text.py)."""
+    A docstring or a comment of a .py file is not brief text and does not move it (brief_text.py). An entry
+    `path.py::root,root` counts only the statements that those names reach in that file (brief_text.reached_lines)."""
     h = hashlib.sha256()
-    for rel in files:
-        h.update(rel.encode())
+    for entry in files:
+        h.update(entry.encode())
+        rel, _, names = entry.partition("::")
+        roots = tuple(n.strip() for n in names.split(",") if n.strip())
         try:
             with open(os.path.join(root or calibration_root(), rel), "rb") as f:
-                h.update(brief_text.rule_bytes(rel, f.read()))
+                h.update(brief_text.rule_bytes(rel, f.read(), roots))
         except OSError:
             h.update(b"MISSING")
     return h.hexdigest()[:16]

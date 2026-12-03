@@ -27,6 +27,7 @@ import role_launch as RL  # noqa: E402
 FAILS = []
 PROGRAM = "src/RimMandrake/rimflow/look_judge_calibration.py"
 LAUNCHER = "src/RimMandrake/rimflow/judge_beside.py"
+LOOK_ENTRY = LAUNCHER + "::prepare,look"   # the brief counts only what the look reaches (brief_text.reached_lines)
 
 
 def check(name, ok, got=""):
@@ -154,7 +155,7 @@ def t_the_look_rows_are_model_rows_on_the_launch_brief():
               row.get("model_check") == ["python3", PROGRAM, "run", fam], row.get("model_check"))
         check("%s: the row is no free row (a paid run records it)" % fam, "free_check" not in row, row.get("free_check"))
         check("%s: the brief lists the launcher and the program" % fam,
-              row.get("brief") == [LAUNCHER, PROGRAM], row.get("brief"))
+              row.get("brief") == [LOOK_ENTRY, PROGRAM], row.get("brief"))
         check("%s: the row plants the program's cases" % fam,
               sorted((c["id"], c["expect"]) for c in row.get("planted") or []) ==
               sorted((c["id"], c["expect"]) for c in LJ.planted(fam)), row.get("planted"))
@@ -285,7 +286,7 @@ def t_a_brief_edit_resets_the_row():
             os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
             shutil.copy(os.path.join(REPO, rel), os.path.join(root, rel))
         reg_path = os.path.join(root, "registry.json")
-        files = [LAUNCHER, PROGRAM]
+        files = [LOOK_ENTRY, PROGRAM]
         rows = {fam: {"brief": files, "status": "CALIBRATED", "hash": RC.brief_hash(files, root),
                       "planted": LJ.planted(fam)} for fam in LJ.FAMILIES}
         with open(reg_path, "w", encoding="utf-8") as f:
@@ -312,6 +313,14 @@ def t_a_brief_edit_resets_the_row():
         open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
         edit(LAUNCHER, "MAX_FAULT_RETAKES = 1\n", "MAX_FAULT_RETAKES = 1  # a comment a model never reads\n")
         check("an edit of a comment leaves every row CALIBRATED", statuses() == ["CALIBRATED"] * len(LJ.FAMILIES), statuses())
+        open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
+        edit(LAUNCHER, '"Repair the sound mod fault. ', '"Repair the sound mod fault now. ')
+        check("an edit of the fixer's prompt, which the look never runs, leaves every row CALIBRATED (5f4fe4ae20)",
+              statuses() == ["CALIBRATED"] * len(LJ.FAMILIES), statuses())
+        open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
+        edit(LAUNCHER, "def _json_answer(result):\n", "def _json_answer(result):\n    result = dict(result)\n")
+        check("an edit of code that the look runs resets every row", statuses() == ["UNTESTED"] * len(LJ.FAMILIES),
+              statuses())
         open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
         bad_id = [c["id"] for c in LJ.planted("live_game") if c["expect"] == "refuse"][0]
         edit(PROGRAM, '"%s"' % bad_id, '"%s_x"' % bad_id)

@@ -1,6 +1,6 @@
 {
  "brief": [
-  "src/RimMandrake/rimflow/judge_beside.py",
+  "src/RimMandrake/rimflow/judge_beside.py::prepare,look",
   "src/RimMandrake/rimflow/look_judge_calibration.py"
  ],
  "cases": {
@@ -11,9 +11,9 @@
    "planted (look_judge_calibration.py) one_m_pit_north_ladder_drawn: crop_pit3.png, the 1 m pit he called correct (\"Looks great at 1m water depth\"); the look must pass the same bar"
   ]
  },
- "hash": "78c7f6b06d45bf6a",
+ "hash": "5f59234e0f4b0feb",
  "last_run": {
-  "at": "2026-12-03T03:18:57Z",
+  "at": "2026-12-03T16:38:36Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "one_m_pit_north_ladder_drawn                   expect pass    got pass",
@@ -24,21 +24,21 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "6411f97b-b9e8-4409-bece-1176ab452ea1",
+    "forked_from": "57a7499b-328e-452e-aa26-0d06a36e607e",
     "got": "refuse",
     "id": "brim_pit_north_ladder_hidden",
-    "look_id": "LOOK-PitFittings-live_game-1-8aba8a",
+    "look_id": "LOOK-PitFittings-live_game-1-469c57",
     "mode": "fork",
     "model": "opus",
     "refusals": [
      {
       "clause": "pit_north_ladder",
       "key": {
-       "fault_class": "overlap",
+       "fault_class": "missing",
        "line_item": "pit_north_ladder",
        "target_id": "sc_pit_north_ladder"
       },
-      "observed": "State read 'pit' at cell [112, 102], tick 0, lists \"ladder on the north wall\" with water \"brim\" and depth 4. But evidence/north_rim.png shows only two small hook tops above the north rim. No rails or rungs show on the north wall strip, and none reach the water. The water fill and wall cover the ladder, so the bar \"The north ladder is drawn in front of the pit wall, down to the water.\" is not met."
+      "observed": "State read 'pit' at tick 0 says \"fittings\": [\"ladder on the north wall\", \"spikes\"] and \"water\": \"brim\". In north_rim.png, the only parts of the ladder are two small hook shapes above the black north rim. No rails or rungs cross the tan north-wall band between the rim and the blue water surface."
      }
     ],
     "sealed": true,
@@ -51,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "ea4e1705-0270-4333-8466-a6b7ca7155de",
+    "forked_from": "587d85b4-6b26-42a4-b4dc-365efdb1759d",
     "got": "pass",
     "id": "one_m_pit_north_ladder_drawn",
-    "look_id": "LOOK-PitFittings-live_game-1-4d156e",
+    "look_id": "LOOK-PitFittings-live_game-1-1ab569",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -81,7 +81,7 @@
    "id": "one_m_pit_north_ladder_drawn"
   }
  ],
- "reset_at": "2026-12-03T03:18:57Z",
+ "reset_at": "2026-12-03T16:38:36Z",
  "status": "CALIBRATED",
  "timeout_s": 10800,
  "was": "CALIBRATED"

@@ -2,7 +2,9 @@
 """brief_text.py - the bytes of a judge's brief file that its calibration hash reads (refusal_contract.brief_hash).
 
 A docstring, a comment or a blank line between code lines of a `.py` file is not brief text: no model reads it, so its
-edit must not reset the judge to UNTESTED. Page: design/specs/2026-11-24-brief-text-hash/boundary.md."""
+edit must not reset the judge to UNTESTED. A brief entry `path.py::root,root` counts only the module-level statements that
+those roots reach by name, so an edit of code that the judge never runs (a fixer's prompt beside the look) keeps the
+calibration. Pages: design/specs/2026-11-24-brief-text-hash/boundary.md, design/specs/2026-12-02-look-judge-calibration/boundary.md."""
 import ast
 import io
 import tokenize
@@ -48,9 +50,68 @@ def _docstring_lines(tree):
     return out
 
 
-def rule_bytes(rel, data):
+def _binds(stmt):
+    """-> the module-level names that one top-level statement binds."""
+    if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+        return {stmt.name}
+    if isinstance(stmt, (ast.Import, ast.ImportFrom)):
+        return {(a.asname or a.name).split(".")[0] for a in stmt.names}
+    out = set()
+    for n in ast.walk(stmt):
+        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store):
+            out.add(n.id)
+        elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            out.add(n.name)
+        elif isinstance(n, (ast.Import, ast.ImportFrom)):
+            out.update((a.asname or a.name).split(".")[0] for a in n.names)
+    return out
+
+
+def _is_main_guard(stmt):
+    t = stmt.test if isinstance(stmt, ast.If) else None
+    return (isinstance(t, ast.Compare) and isinstance(t.left, ast.Name) and t.left.id == "__name__"
+            and any(isinstance(c, ast.Constant) and c.value == "__main__" for c in t.comparators))
+
+
+def reached_lines(tree, roots):
+    """-> the source lines of the top-level statements that `roots` reach by name, or None when a root is not bound at
+    module level (then the whole file counts). A module setup statement (a loop, an if, a try, a call; never the
+    `__main__` guard) is always reached; a star import makes every statement reached."""
+    defs = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Assign, ast.AnnAssign, ast.AugAssign,
+            ast.Import, ast.ImportFrom)
+    body = [s for s in tree.body if not _is_main_guard(s)]
+    if any(isinstance(s, ast.ImportFrom) and any(a.name == "*" for a in s.names) for s in body):
+        return None
+    binds = [_binds(s) for s in body]
+    bound = set().union(*binds) if binds else set()
+    if not roots or any(r not in bound for r in roots):
+        return None
+    want = set(roots)
+    take = {i for i, s in enumerate(body) if not isinstance(s, defs)
+            and not (i == 0 and isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant))}
+    seen = set()
+    while True:
+        new = {i for i, b in enumerate(binds) if b & want} - take
+        todo = (take | new) - seen
+        if not todo:
+            break
+        take |= new
+        for i in todo:
+            want.update(n.id for n in ast.walk(body[i]) if isinstance(n, ast.Name))
+            want.update(x for n in ast.walk(body[i]) if isinstance(n, (ast.Global, ast.Nonlocal)) for x in n.names)
+        seen |= todo
+    lines = set()
+    for i in take:
+        s = body[i]
+        first = min([s.lineno] + [d.lineno for d in getattr(s, "decorator_list", ())])
+        lines.update(range(first, s.end_lineno + 1))
+    return lines
+
+
+def rule_bytes(rel, data, roots=()):
     """-> the bytes of brief file `rel` that count. `data` whole for a file that is not Python, that does not parse or
-    that reads its own docstrings; else its code lines, with no docstring, comment or blank line between them."""
+    that reads its own docstrings; else its code lines, with no docstring, comment or blank line between them. With
+    `roots` (names in a `.py` file), only the lines of the top-level statements those names reach (`reached_lines`)."""
     if not rel.endswith(".py"):
         return data
     try:
@@ -62,6 +123,7 @@ def rule_bytes(rel, data):
     if _reads_docstrings(tree):
         return data
     docs = _docstring_lines(tree)
+    reach = reached_lines(tree, roots) if roots else None
     keep, cut = set(), {}
     for t in toks:
         if t.type == tokenize.COMMENT:
@@ -70,6 +132,8 @@ def rule_bytes(rel, data):
             keep.update(range(t.start[0], t.end[0] + 1))
     lines = io.StringIO(text).readlines()                   # the same line split as the tokenizer's
     out = []
+    if reach is not None:
+        keep &= reach
     for i, line in enumerate(lines, 1):
         if i in keep:
             out.append(line[:cut[i]].rstrip() + "\n" if i in cut else line)

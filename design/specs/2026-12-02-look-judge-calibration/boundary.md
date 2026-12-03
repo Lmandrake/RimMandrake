@@ -54,8 +54,10 @@ program runs both readings on the fixture, so they are true.
 
 ## PROMISES
 
-- **the-look-rows-are-model-rows-on-the-launch-brief.** The four rows are `model_check` rows. Each `brief` lists `src/RimMandrake/rimflow/judge_beside.py` (the judge's instructions, the look prompt, the
-  lane-1 and lane-2 prompts and the launch spec) and `src/RimMandrake/rimflow/look_judge_calibration.py` (the cases).
+- **the-look-rows-are-model-rows-on-the-launch-brief.** The four rows are `model_check` rows. Each `brief` lists
+  `src/RimMandrake/rimflow/judge_beside.py::prepare,look` (the code that the calibration runs: the judge's
+  instructions, the look prompt, the lane-1 and lane-2 prompts, the room, the launch spec and the seal, and every
+  function or constant they reach by name; `brief_text.reached_lines`) and `src/RimMandrake/rimflow/look_judge_calibration.py` (the cases).
   Each `model_check` runs the program for its own family. Each row's `planted` equals the program's cases for that
   family, and the cases go both ways.
 - **a-case-goes-through-the-production-look.** Each case commits a fixture mod repo, then calls `judge_beside.prepare`
@@ -90,9 +92,10 @@ program runs both readings on the fixture, so they are true.
   again. The paid repaired_check run of 2026-12-02 got `fault key must name its clause`. The paid live_game runs of 2026-12-02 got
   `criterion_verdict: fail` twice, then a passed entry per file (`'about_metadata' is not in the criterion set`), and
   the contract refused each as malformed.
-- **a-brief-edit-resets-the-row.** An edit of the judge's instructions or of a prompt string in `judge_beside.py`, or
-  of a case in the program, makes a CALIBRATED row read UNTESTED. An edit of a comment or a docstring does not
-  (`brief_text.py`).
+- **a-brief-edit-resets-the-row.** An edit of the judge's instructions, of a prompt string or of code that `prepare` or
+  `look` reaches in `judge_beside.py`, or of a case in the program, makes a CALIBRATED row read UNTESTED. An edit of a
+  comment or a docstring does not (`brief_text.py`), and neither does an edit of code that the look never runs, such as
+  the fixer's prompt in `run_card_remediation` (commit 5f4fe4ae20 reset the four rows on 2026-12-03 with such an edit).
 
 ## LIMITS
 

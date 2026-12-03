@@ -141,6 +141,98 @@ def t_an_edited_docstring_leaves_the_row_calibrated():
         check("an-edited-docstring-leaves-the-row-calibrated", got == ("CALIBRATED", "CALIBRATED", "UNTESTED"), got)
 
 
+REACH_SRC = SRC + '''
+import json as J
+
+FIX_PROMPT = "repair the fault"
+SHARED = 2
+
+
+def helper():
+    return PROMPT + J.dumps(SHARED)
+
+
+def look(n):
+    return ask(n) + helper()
+
+
+def fixer():
+    return FIX_PROMPT + str(SHARED)
+
+
+if __name__ == "__main__":
+    fixer()
+'''
+REACH = "b.py::look"
+
+
+def hr(text, entry=REACH):
+    with tempfile.TemporaryDirectory() as root:
+        with open(os.path.join(root, "b.py"), "w", encoding="utf-8") as f:
+            f.write(text)
+        return RC.brief_hash([entry], root)
+
+
+def t_an_edit_the_look_never_reaches_keeps_the_hash():
+    edits = (("repair the fault", "repair the fault, or publish the test"), ("return FIX_PROMPT", "return 'x' + FIX_PROMPT"),
+             ("    fixer()\n", "    look(1)\n"), ("    LIMIT = 3", "    LIMIT = 4"), ("print(__doc__)", "print(1)"))
+    moved = [e for e in edits if hr(sub(REACH_SRC, e)) != hr(REACH_SRC)]
+    check("an-edit-the-look-never-reaches-keeps-the-hash", not moved, moved)
+
+
+def t_an_edit_the_look_reaches_moves_the_hash():
+    edits = (("judge the bar", "judge each bar"), ("return ask(n)", "return ask(n + 1)"), ("SHARED = 2", "SHARED = 3"),
+             ("import json as J", "import pickle as J"), ("    return f\"\"\"look {n}", "    return f\"\"\"see {n}"))
+    kept = [e for e in edits if hr(sub(REACH_SRC, e)) == hr(REACH_SRC)]
+    setup = "import sys\nfor _p in ('a',):\n    sys.path.insert(0, _p)\n"
+    kept += ["a module setup statement"] if hr(setup + REACH_SRC) == hr(sub(setup, ("'a'", "'b'")) + REACH_SRC) else []
+    check("an-edit-the-look-reaches-moves-the-hash", not kept, kept)
+
+
+def t_a_root_that_is_not_defined_counts_the_whole_file():
+    whole = "b.py::look,nolook"
+    check("a-root-that-is-not-defined-counts-the-whole-file",
+          hr(sub(REACH_SRC, ("repair the fault", "fix it")), whole) != hr(REACH_SRC, whole)
+          and hr(REACH_SRC, whole) != hr(REACH_SRC))
+    star = "from os.path import *\n" + REACH_SRC
+    check("a-root-that-is-not-defined-counts-the-whole-file: a star import",
+          hr(sub(star, ("repair the fault", "fix it"))) != hr(star))
+
+
+def t_a_reached_docstring_edit_keeps_the_hash():
+    check("a-reached-docstring-edit-keeps-the-hash",
+          hr(sub(REACH_SRC, ("function doc: one", "two"), ("# a comment", "# b"))) == hr(REACH_SRC))
+
+
+def t_the_fixer_prompt_commit_5f4fe4ae20_keeps_the_look_hash():
+    """5f4fe4ae20 (2026-12-03) changed only the fixer prompt of run_card_remediation; the four look rows went UNTESTED
+    and Ignition's blind-round refusal LOOK-Ignition-blind_round-1-14ee9c started no repair."""
+    import subprocess
+    repo = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+    rel = "src/RimMandrake/rimflow/judge_beside.py"
+    entry = rel + "::prepare,look"
+    got = {}
+    for rev in ("5f4fe4ae20^", "5f4fe4ae20"):
+        data = subprocess.run(["git", "-C", repo, "show", "%s:%s" % (rev, rel)], capture_output=True).stdout
+        if not data:
+            check("the-fixer-prompt-commit-5f4fe4ae20-keeps-the-look-hash: could not read %s" % rev, False)
+            return
+        got[rev] = data.decode("utf-8")
+    with tempfile.TemporaryDirectory() as root:
+        os.makedirs(os.path.join(root, os.path.dirname(rel)))
+
+        def hj(text):
+            with open(os.path.join(root, rel), "w", encoding="utf-8") as f:
+                f.write(text)
+            return RC.brief_hash([entry], root)
+        a, b = hj(got["5f4fe4ae20^"]), hj(got["5f4fe4ae20"])
+        check("the-fixer-prompt-commit-5f4fe4ae20-keeps-the-look-hash", a == b, (a, b))
+        check("the-fixer-prompt-commit-5f4fe4ae20-keeps-the-look-hash: a judge instruction edit moves it",
+              hj(sub(got["5f4fe4ae20"], ("You are the independent judge", "You are a judge"))) != b)
+        check("the-fixer-prompt-commit-5f4fe4ae20-keeps-the-look-hash: a lane-2 prompt edit moves it",
+              hj(sub(got["5f4fe4ae20"], ("Lane 1 is sealed", "Lane one is sealed"))) != b)
+
+
 def main():
     t_a_docstring_edit_keeps_the_hash()
     t_a_comment_or_blank_line_edit_keeps_the_hash()
@@ -151,6 +243,11 @@ def main():
     t_a_non_python_brief_counts_whole()
     t_the_docstring_commit_of_2026_11_24_keeps_the_hash()
     t_an_edited_docstring_leaves_the_row_calibrated()
+    t_an_edit_the_look_never_reaches_keeps_the_hash()
+    t_an_edit_the_look_reaches_moves_the_hash()
+    t_a_root_that_is_not_defined_counts_the_whole_file()
+    t_a_reached_docstring_edit_keeps_the_hash()
+    t_the_fixer_prompt_commit_5f4fe4ae20_keeps_the_look_hash()
     print("ALL PASS" if not FAILS else "%d FAILED: %s" % (len(FAILS), ", ".join(FAILS)))
     return 1 if FAILS else 0
 
