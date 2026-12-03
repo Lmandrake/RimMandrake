@@ -6,7 +6,7 @@ Unit: the one control store (`design/specs/2026-11-29-one-control-store/boundary
 
 | ticket | class | state |
 |---|---|---|
-| RIMMANDRAKE_FIX_STORE_RESTORE_LEAVES_SWITCHES_EMPTY_HOLDS_READ_NONE | REAL | fixed; publish of the fix, fresh read, close |
+| RIMMANDRAKE_FIX_STORE_RESTORE_LEAVES_SWITCHES_EMPTY_HOLDS_READ_NONE | REAL | closed at 78767ad897 (+8795c25399); fresh read repair 8d671c1060 |
 
 ## Group 1: the restore rebuilds the switches
 
@@ -22,3 +22,10 @@ Unit: the one control store (`design/specs/2026-11-29-one-control-store/boundary
   record the row the store writes.
 - Evidence: `D:\ClaudeWork\scratch\store_restore_fix\` (red_before_fix.log, red_parent.log, red_parent_gw.log,
   after_fix.log, selftests.log).
+
+## End
+
+- Published 78767ad897 and 8795c25399. The fresh read of 8795c25399 is sealed. Its repair, 8d671c1060, makes the
+  restore refuse a settings act whose after value is outside its declaration.
+- A publish was refused at 851 of 850 line events (selftest_game_lock.py 'query work'). The fix moved the import
+  prefix out of control.py. Filed RIMMANDRAKE_NAME_GAME_LOCK_QUERY_LINE_LIMIT_DANGER_AT_ITS_EDGE.
