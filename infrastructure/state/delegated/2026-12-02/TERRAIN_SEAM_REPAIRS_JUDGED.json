@@ -1,0 +1,299 @@
+{
+ "item": "RIMMANDRAKE_HEAL_FRAMED_TERRAINS_GRID_AT_EVERY_REPEAT",
+ "doc": "Seam repairs (src/RimMandrake/Utils/art/terrain_wrap.py heal) of 32 framed repeating grounds, each looked at by a fresh Opus judge (rm-judge, two sessions of 16) that made none of them: BEFORE/AFTER 2x2 tiles, a 1:1 crop at the repeat corner, the AFTER 2x2 at half size. Bar: no line at the repeat, no new mark inside, the look kept. Panels: D:\\ClaudeWork\\scratch\\heal_framed_terrains\\judge (scratch).",
+ "maker": "the run of RIMMANDRAKE_HEAL_FRAMED_TERRAINS_GRID_AT_EVERY_REPEAT (made the repairs, judged none)",
+ "proposals": [
+  "For textures made of separate whole objects (stones, pebbles, tiles), name it in bar 2: an object cut in half, fused with a neighbour, or overlaid by a see-through copy at or near the repeat is a flaw, even when no straight line shows. A repair that blends across the join works on fine grain but leaves these marks on large discrete objects (FordStones).",
+  "For terrain repeat repairs, also give a 1:1 crop centred on the mid-point of one tile edge (not only the four-way corner), so a seam that fades out near the corner is still judged at full resolution."
+ ],
+ "rows": [
+  {
+   "subject": "Abyss__AB_FineForsakenSands",
+   "path": "src/RimMandrake/Abyss/Textures/Terrain/Surfaces/AB_FineForsakenSands.png",
+   "before_sha256": "d779ab4cf7c6f6bfad04ada0d723fc89bd77b687aec8bbeb057b07a5cad4941b",
+   "repair_sha256": "bb9c2a4a0b371bfc365bef3469f44dd2841ad2055eb56f2567973d69f1ca21bc",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows thin dark grid lines at the four-way join; AFTER shows none. a and c: AFTER keeps the tan palette, fine grain and mottling, with no new band, ghost or edge mark.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "Abyss__AB_ForsakenSands",
+   "path": "src/RimMandrake/Abyss/Textures/Terrain/Surfaces/AB_ForsakenSands.png",
+   "before_sha256": "ee38bc1255ee5551a92a98e90ad819e3a44fc257edaea7da862c25b893cd8626",
+   "repair_sha256": "bc2e50cb94db3379aad9e56f4d037650dac48f523cd993043cfb4348924c82c2",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows faint dark grid lines crossing at the join; AFTER shows a continuous surface with no line or step. a and c: palette, blotch size and grain match BEFORE; no new band or doubled detail seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "Cauldron__RM_CauldronSoil",
+   "path": "src/RimMandrake/Cauldron/Textures/Terrain/Surfaces/RM_CauldronSoil.png",
+   "before_sha256": "aafaebbcefca9dc7ffbf6d899c3e528c2d180f9953ee8231c1383db6592b6945",
+   "repair_sha256": "bb2774de77157bdf071400755dd6733e21766922c2eb99baba9b7c2894877eaf",
+   "verdict": "PASS",
+   "why": "b: AFTER at the four-way join is continuous dark soil with pebbles and pits, no line or step. a and c: palette, pebble size and the grey crust patches match BEFORE; no new band, ghost or doubled pit seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "Cauldron__RM_CauldronSoilRich",
+   "path": "src/RimMandrake/Cauldron/Textures/Terrain/Surfaces/RM_CauldronSoilRich.png",
+   "before_sha256": "8fa5484f3f51989addce2ddfed8ffc9cdb310b719e618bef49c9780660d96d01",
+   "repair_sha256": "3d672f9e5be4d0c22dbdc2934e62c1f42118c0615fa0b6d936641ba88efd3f4a",
+   "verdict": "PASS",
+   "why": "b: AFTER at the join is continuous lumpy soil with yellow/blue crater rims and maroon patches, no line or step. a and c: palette, crater size and contrast match BEFORE; no new band, ghost or doubled crater seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "Contagion__GU_AlienSand",
+   "path": "src/RimMandrake/Contagion/Textures/Terrain/Surfaces/GU_AlienSand.png",
+   "before_sha256": "e78fb3908874c31ff19d5fad6e78979d9c7691531cd661a134a46d266c15b529",
+   "repair_sha256": "65254378585f3fe5e5d2b541c371655522cc3468ec3b080419cd941c88700a24",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows faint grid lines crossing at the join; AFTER is continuous rust-red sand with no line or step. a and c: palette, grain and blotch scale match BEFORE; no new band or ghost seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "Contagion__GU_AlienSandFine",
+   "path": "src/RimMandrake/Contagion/Textures/Terrain/Surfaces/GU_AlienSandFine.png",
+   "before_sha256": "2ef1a09bde1d630de683a9a3fb167c49fa081744ce83405f5b270b50f3296e09",
+   "repair_sha256": "691ebd04b799729e383de88ac6eddfae83fca037d41ff9462c0ad69ab190becc",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows faint grid lines at the join; AFTER is continuous fine red grain with no line or step. a and c: palette and grain size match BEFORE; no new band or mark seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "Contagion__GU_AlienSandFine_Polluted",
+   "path": "src/RimMandrake/Contagion/Textures/Terrain/Surfaces/GU_AlienSandFine_Polluted.png",
+   "before_sha256": "06152aabb70404aac100d84667d2ede27d5f637b633e342adc72554a78cd29c6",
+   "repair_sha256": "19605242f7f4752ee1195cf9ec34469cd30fe43943e6b9e729695efab4e4df0f",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows clear thin dark grid lines at the join; AFTER is continuous red sand with olive pollution blotches, no line or step. a and c: palette, blotch scale and soft contrast match BEFORE; no new band or ghost seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "Contagion__GU_AlienSand_Polluted",
+   "path": "src/RimMandrake/Contagion/Textures/Terrain/Surfaces/GU_AlienSand_Polluted.png",
+   "before_sha256": "76237b60cf1fc3bae785036e37227fc858cc97039cf4c5ff3865cb5134517293",
+   "repair_sha256": "25e4888dae9d65c55a6df4d8c8a9e4140c9880eb677bdadd26550b38c2d75d79",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows a faint horizontal and vertical line through the join; AFTER is continuous red-brown mottling with no line or step. a and c: palette, blotch size and contrast match BEFORE; no new band or ghost seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "FlowWorks__RM_FordStones",
+   "path": "src/RimMandrake/FlowWorks/Textures/Terrain/Surfaces/RM_FordStones.png",
+   "before_sha256": "52856ed1b01dfe51f7714ec6177c63fc782496ddb60a1ad2b28a69b6e9349eb0",
+   "repair_sha256": "4c70996c5d5e4202ea00ceb573ea30bb5123907dff337d72c3936817f548a21b",
+   "verdict": "REFUSE",
+   "why": "Bar 2 (and bar 1): AFTER makes new doubled and ghost stones where the picture repeats. In c, along each horizontal repeat (top rows and middle, e.g. near x 420 and x 930 at y ~570) two stones are fused into notched heart shapes, and at the left edge (x 0-40) stones show translucent ghost halves. In b, at the four-way join a pale see-through stone overlaps the lower-left stone, and stone outlines meet in a dark pinched smear right of centre. BEFORE has whole, separate stones with no such marks.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "GelatinousSlime__AB_RichSlime",
+   "path": "src/RimMandrake/GelatinousSlime/Textures/Terrain/Surfaces/AB_RichSlime.png",
+   "before_sha256": "ff016614d2eef285969e7910863345e50e64dfa537e96d0a52646977dad540e3",
+   "repair_sha256": "06ade50b393bc4676dce7a6fe952207dc3b81f0620f1c90acdbff6a3bdfbd367",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows faint grid lines through the join; AFTER is continuous olive slime with no line or step. a and c: palette, slime-vein size and contrast match BEFORE; no new band, ghost or doubled vein seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "GelatinousSlime__AB_RichSlime_Polluted",
+   "path": "src/RimMandrake/GelatinousSlime/Textures/Terrain/Surfaces/AB_RichSlime_Polluted.png",
+   "before_sha256": "64137fda511724d1deea046d173f2ae84ef0f59ee3d7d74d55192efd0035671c",
+   "repair_sha256": "479c300cc47ae0a115754200e69777f941fbcfe2a1eb7599c0f4b4b0ee29405e",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows clear dark grid lines through the join; AFTER is continuous olive-and-mauve mottling with no line or step. a and c: palette, blotch size and contrast match BEFORE; no new band or ghost seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "GelatinousSlime__AB_Slime",
+   "path": "src/RimMandrake/GelatinousSlime/Textures/Terrain/Surfaces/AB_Slime.png",
+   "before_sha256": "ef69ec69fd0472c9b53628a5e9c4523eaa481d2e378936aa6c184ea337c214a4",
+   "repair_sha256": "f15d0e791a447db88c562bd3c8c89a994b685ced8cdd9c09046fa43e6bf99b00",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows faint grid lines through the join; AFTER is continuous green slime cells, no line or step (a slightly softer ridge patch right of centre reads as natural texture, not a mark). a and c: palette, cell size and ridge contrast match BEFORE; no new band or doubled ridge seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "GelatinousSlime__AB_Slime_Polluted",
+   "path": "src/RimMandrake/GelatinousSlime/Textures/Terrain/Surfaces/AB_Slime_Polluted.png",
+   "before_sha256": "5c173e090621f49d3529ea38f28e5e545c18779de3a809368021e003c9962fa0",
+   "repair_sha256": "8e7f613ed535358ae67146cebbacc2c2f72132485a6b5a6a887996040f9f8681",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows clear dark grid lines through the join; AFTER is continuous green-and-brown scalloped patches with no line or step. a and c: palette, patch size and contrast match BEFORE; no new band or ghost seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "Miasma__AB_FertileMud",
+   "path": "src/RimMandrake/Miasma/Textures/Terrain/Surfaces/AB_FertileMud.png",
+   "before_sha256": "d1c71e1af432773a91c8f6f1bba56796b3bd8984040205a7a3a35d9b26c45e40",
+   "repair_sha256": "714cea091580e51c7f8d36e1ea5cf05ad81ad5602b8e6ca318d7e3bac3c7ced4",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows faint grid lines through the join; AFTER is continuous brown mud clods with no line or step. a and c: palette, clod size and contrast match BEFORE; no new band or ghost seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "Pyrelands__RM_FE_Ash_Deep",
+   "path": "src/RimMandrake/Pyrelands/Textures/Terrain/Surfaces/RM_FE_Ash_Deep.png",
+   "before_sha256": "15816a886b82a15441501062094290e285f001671ab0a008958526f5ab3196cf",
+   "repair_sha256": "7a6dee7e5aa7a7fe6c53fa313a94ca31288deeeb768f5ec88cd23d5b50464163",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows a visible vertical line through the join; AFTER shows continuous ash ripples and scattered debris with no line or step. a and c: dark palette, ripple size and debris detail match BEFORE; no new band, ghost or doubled debris seen.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "Pyrelands__RM_FE_Ash_Heavy",
+   "path": "src/RimMandrake/Pyrelands/Textures/Terrain/Surfaces/RM_FE_Ash_Heavy.png",
+   "before_sha256": "6977f879b7e1b06163bcaeb16ce41d67250895afc86a8ed9d51d14937c88763a",
+   "repair_sha256": "66b3bfcb312fe6d7919030e3d834b4820dc3d3c5a348034456ab2c94060b1c4f",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows a faint vertical line through the join; AFTER shows continuous diagonal ash ripples, rubble bands and stones with no line or step. a and c: palette, rock size and contrast match BEFORE; no new band, ghost or doubled rock seen. Polish: in b a small patch right of centre has slightly softer ripples, not noticeable at play scale in a or c.",
+   "judge": "rm-judge batch 1"
+  },
+  {
+   "subject": "Pyrelands__RM_FE_Ash_Light",
+   "path": "src/RimMandrake/Pyrelands/Textures/Terrain/Surfaces/RM_FE_Ash_Light.png",
+   "before_sha256": "3681bf98db7f866acd3945b54f7c534ab2d5840bb273dd9d648b3b513e2732fd",
+   "repair_sha256": "4c4a42bd72922f8451950788aa7e9eca692f68d7877e77f2da9d308fcc7abb0f",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows a faint thin cross of lines at the repeat corner; AFTER shows none, ripples and pebbles run across the join. a/c: no new band, ghost or doubled pebble; palette, ripple size and grain match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "Pyrelands__RM_FE_Ash_Trace",
+   "path": "src/RimMandrake/Pyrelands/Textures/Terrain/Surfaces/RM_FE_Ash_Trace.png",
+   "before_sha256": "3544dde3e3ca48f9c9de9af04ab7a2cc46eeb2decf32c850b2578229cee9a3b3",
+   "repair_sha256": "393aaef1c06f706179e9f799d2fa88a98523dfa23ccf54d85e348c9f561d18f3",
+   "verdict": "PASS",
+   "why": "b: AFTER shows no line or step at the repeat corner; cracks and pale ash patches cross it continuously. a/c: no new band, ghost or doubled crack; dark-brown/pale-ash palette, patch size and crack sharpness match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "RustCathedral__AB_Polymer",
+   "path": "src/RimMandrake/RustCathedral/Textures/Terrain/Surfaces/AB_Polymer.png",
+   "before_sha256": "3a3171e2b38d20af25444184067d490588f30835734fad6aaa9471646e01b5f5",
+   "repair_sha256": "dd0ada5f61fed9f6329d707a5627a173fc45838597d56d424251367a7d182010",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows a clear dark cross of lines at the repeat corner; AFTER shows none, the mottle runs straight across. a/c: no new band or mark inside the tile; flat grey palette and fine mottle match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "RustCathedral__AB_SoilOnCrackedMetal",
+   "path": "src/RimMandrake/RustCathedral/Textures/Terrain/Surfaces/AB_SoilOnCrackedMetal.png",
+   "before_sha256": "35c1f32d978a4d48863195ffdd583195c33f5ac4f88d970f9ea6ec4f40a58646",
+   "repair_sha256": "896efad6b453eca5698c587937ec91b2f67689f39b351d9b0c0955ad9f3e1648",
+   "verdict": "PASS",
+   "why": "b: AFTER shows no line or step at the repeat corner; metal plates, cracks and gravel continue across it. a/c: no new band, ghost or doubled plate; rust-brown soil and grey plate palette, plate size and gravel sharpness match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "TerminalBiomes__AB_Snow",
+   "path": "src/RimMandrake/TerminalBiomes/Textures/Terrain/Surfaces/AB_Snow.png",
+   "before_sha256": "8e98d5e469d6b2800f9292795efa394c0985fdef5350f5a66b1a46f8b85d1e0f",
+   "repair_sha256": "e9bc16877fe93b113e25d5985c3380eef41935c24a9f45c964df6d34a13b8f2c",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows a thin grey-blue cross of lines at the repeat corner; AFTER shows none, the snow texture runs across. a/c: no new band, ghost or mark inside the tile; pale blue-white palette, clump size and contrast match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "TerminalBiomes__AB_WhiteIce",
+   "path": "src/RimMandrake/TerminalBiomes/Textures/Terrain/Surfaces/AB_WhiteIce.png",
+   "before_sha256": "3dfb871e56f38b02f5dedb7881a0f0ac8d3a9b44284184a7b594da19ad13906f",
+   "repair_sha256": "efae13016558bd8d90ee7d94e2f96a21de5cb27f1312ba2f9facbcd8b3d9a12a",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows a thin blue-grey cross of lines at the repeat corner; AFTER shows none, ice facets continue across. a/c: no new band, ghost or doubled facet; pale-blue palette, facet size and edge contrast match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "TheForge__AB_BlackPebbles",
+   "path": "src/RimMandrake/TheForge/Textures/Terrain/Surfaces/AB_BlackPebbles.png",
+   "before_sha256": "66f9290b7efae1f2cdb8cf9d01d5d5cc1b70800c8f018dc01b33704c34ce1d52",
+   "repair_sha256": "e47776c9b4ad9d3da0953d361cfca344ca3101498b6e2eafa342eca78e56cfea",
+   "verdict": "PASS",
+   "why": "b: AFTER shows no line or step at the repeat corner; pebbles are whole and continuous across it. a/c: no new band, ghost or doubled pebble; near-black palette, pebble size and highlight sharpness match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "TheForge__AB_HardenedGrass",
+   "path": "src/RimMandrake/TheForge/Textures/Terrain/Surfaces/AB_HardenedGrass.png",
+   "before_sha256": "fe8d33b5500377b13a7a50664181b70e3bd854a1ea6bd4e0d3796e5a11d64658",
+   "repair_sha256": "4171887476a41d42669c0d6292947b7f91974c4ece7b4c4f8cbf7774514842f9",
+   "verdict": "PASS",
+   "why": "b: AFTER shows no line or step at the repeat corner; grass strands cross it continuously. a/c: no new band, ghost or doubled patch; olive/straw palette, blade size and contrast match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "TheSump__AB_GrassySand",
+   "path": "src/RimMandrake/TheSump/Textures/Terrain/Surfaces/AB_GrassySand.png",
+   "before_sha256": "995a1d1bb0206bed85c92fb7e59e05472a6b8fdf6c0bdbcb52b3f9c625eba1de",
+   "repair_sha256": "00c826165dfa5fb589af156433be956cef8a2963ab0a42203fba6eb28319a02f",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows a faint dark cross at the repeat corner; AFTER shows none, grass tufts and sand cross it. a/c: no new band, ghost or doubled tuft; sand/olive palette, tuft size and grass sharpness match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "TheSump__AB_LushGrass",
+   "path": "src/RimMandrake/TheSump/Textures/Terrain/Surfaces/AB_LushGrass.png",
+   "before_sha256": "8e4bfe884fd4b94cce28f1e563397d89dcf9f3abd386783a82d9b28d07e00929",
+   "repair_sha256": "5fc4d7039cde11fe5b15c30fd4e65fbca6da8ee3e7e5ebbc602db948e6778657",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows a faint dark line along the horizontal join; AFTER shows no line or step, grass tufts run across the corner. a/c: no new band, ghost or doubled tuft; green palette, tuft size and painted contrast match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "Wastes__RM_MiddenshellEdgeScar",
+   "path": "src/RimMandrake/Wastes/Textures/Terrain/Surfaces/RM_MiddenshellEdgeScar.png",
+   "before_sha256": "eb3b9a18abe25dc348da7b9c9c7e9161584f4a7a70691b46dd8b83efecdf6336",
+   "repair_sha256": "e2302ef382b46f2754b3a67610330532c54a329d70b0cbce89e6b7eee07a0f1c",
+   "verdict": "PASS",
+   "why": "b: AFTER shows no line or step at the repeat corner; diagonal ridges and rubble run across it. a/c: no new band, ghost or doubled ridge; dark brown-grey palette, ridge size and rubble sharpness match BEFORE. Polish: the dark wet streak just left of the corner in b reads slightly softer than BEFORE's rubble, not noticeable in a or c.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "Wastes__RM_MiddenshellTrack",
+   "path": "src/RimMandrake/Wastes/Textures/Terrain/Surfaces/RM_MiddenshellTrack.png",
+   "before_sha256": "638fd3accd883faacb06b650b58f7fc03420300f85883dafbae6979852c3b2ee",
+   "repair_sha256": "c075bd5b14a1452a8cf5649fd9531afe02ee236d647df11edd6a57d01917b3bf",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows a faint cross at the repeat corner; AFTER shows none, track streaks and cracked mud run across it. a/c: no new band, ghost or doubled streak; brown palette, crack size and grit sharpness match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "Wastes__VolcanoSoil",
+   "path": "src/RimMandrake/Wastes/Textures/Terrain/VolcanoSoil.png",
+   "before_sha256": "c8343471587f52f0499cd3c51eb23c3758702fe48408adfa1b8acdbe84227516",
+   "repair_sha256": "fff4d0078df9aeab993e49e83de2d5433c0f921c03b09bb5017d6fd5a4b40963",
+   "verdict": "PASS",
+   "why": "b: AFTER shows no line or step at the repeat corner; the speckled grit is continuous across it. a/c: no new band, ghost or mark inside the tile; grey-brown palette, speckle size and contrast match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "Wastes__WastelandAsphalt",
+   "path": "src/RimMandrake/Wastes/Textures/Terrain/WastelandAsphalt.png",
+   "before_sha256": "edfc2f2be0acd5491af35d7200904bb3d85a9775c814fbfba245a4896a73324d",
+   "repair_sha256": "2461ba53c5a2c735c5063dd3b82ce8b7acecad34c277e04638b921e3196eca85",
+   "verdict": "PASS",
+   "why": "b: AFTER shows no line or step at the repeat corner; asphalt slabs and gravel-filled cracks are whole across it. a/c: no new band, ghost or doubled slab; grey-brown palette, slab size and pebble sharpness match BEFORE.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "Webwork__AB_DenseGrass",
+   "path": "src/RimMandrake/Webwork/Textures/Terrain/Surfaces/AB_DenseGrass.png",
+   "before_sha256": "bcd0f34848468cdac9a7796ba81ddf2aa0217874ee80180f405c7656485ca902",
+   "repair_sha256": "f9dd3a205c73c69b066e4cddc08462d080d10d0b6b5c370ec28b174c66abb8a9",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows a faint horizontal line at the join; AFTER shows no line or step, grass blades cross the corner. a/c: no new band, ghost or doubled tuft; green/yellow-green palette, blade size and sharpness match BEFORE. Polish: a small patch near the left edge of the AFTER crop in b is a touch softer, not visible in a or c.",
+   "judge": "rm-judge batch 2"
+  },
+  {
+   "subject": "Webwork__AB_DenseMud",
+   "path": "src/RimMandrake/Webwork/Textures/Terrain/Surfaces/AB_DenseMud.png",
+   "before_sha256": "ab27627e9dcfee43263adfaf1008ddadeb1cad4443f337bfc3980b269a5342a3",
+   "repair_sha256": "f83f97f931f22cc05e30e0fdb1f3b8ab3ef7ed8a60f9f3305fd633459859d103",
+   "verdict": "PASS",
+   "why": "b: BEFORE shows a faint vertical step at the join; AFTER shows no line or step, the mottled mud runs across the corner. a/c: no new band, ghost or mark inside the tile; brown palette, mottle size and contrast match BEFORE.",
+   "judge": "rm-judge batch 2"
+  }
+ ]
+}
