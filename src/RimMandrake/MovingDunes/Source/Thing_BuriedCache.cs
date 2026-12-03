@@ -94,8 +94,8 @@ namespace RimMandrake.MovingDunes
                 thing.DeSpawn();
             }
             bool took = thing.holdingOwner != null
-                ? thing.holdingOwner.TryTransferToContainer(thing, innerContainer, thing.stackCount) > 0
-                : innerContainer.TryAdd(thing);
+                ? thing.holdingOwner.TryTransferToContainer(thing, innerContainer, thing.stackCount, RM_CacheKernel.MergeStacksInCache) > 0
+                : innerContainer.TryAdd(thing, RM_CacheKernel.MergeStacksInCache);
             NoteContents();
             return took;
         }
@@ -120,7 +120,7 @@ namespace RimMandrake.MovingDunes
             {
                 return;
             }
-            other.innerContainer.TryTransferAllToContainer(innerContainer);
+            other.innerContainer.TryTransferAllToContainer(innerContainer, RM_CacheKernel.MergeStacksInCache);
             NoteContents();
             buriedAtTick = RM_CacheKernel.AbsorbTick(buriedAtTick, other.buriedAtTick);
             other.Destroy();

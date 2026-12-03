@@ -90,6 +90,7 @@ namespace RimMandrake.Ignition
         {
             base.MapComponentUpdate();
             if (!initialized || Find.CurrentMap != map) { EndFireSound(); return; }
+            CheckPaintSwitch();
             UpdateSky();
             UpdateFireSound();
             if (S.MovingFireEnabled) RM_IgnitionDraw.EmberGlow(map, embers, Find.TickManager.TicksGame);

@@ -111,6 +111,25 @@ namespace RimMandrake.Ignition
             return hazardHead[Idx(c)] >= IgnitionMath.HarmThreshold || FireAt(c);
         }
 
+        /// <summary>The route the pawn would really walk to `to` is breathable (fresh read of 9f5cb473: a straight line
+        /// through a wall missed a smoky doorway on the walked route).</summary>
+        private bool WalkedRouteAirSafe(Pawn p, IntVec3 to)
+        {
+            PawnPath path = map.pathFinder.FindPathNow(p.Position, to, p);
+            try
+            {
+                if (path == null || !path.Found) return false;
+                var cells = new List<Cell2>(path.NodesLeftCount + 1) { C2(p.Position) };
+                List<IntVec3> nodes = path.NodesReversed;
+                for (int k = nodes.Count - 1; k >= 0; k--) cells.Add(C2(nodes[k]));
+                return RM_BlackSafetyKernel.RouteCellsAirSafe(cells, UnsafeAirAt);
+            }
+            finally
+            {
+                path?.ReleaseToPool();
+            }
+        }
+
         private bool FlameNear(IntVec3 c)
         {
             int n = GenRadial.NumCellsInRadius(FlameNearRadius);
@@ -136,10 +155,13 @@ namespace RimMandrake.Ignition
                 if (cleanAirOnly && hazardHead[Idx(c)] > RM_BreathingRule.CleanAir) continue;
                 cands.Add(c);
             }
-            Cell2 from = C2(p.Position);
-            int pick = RM_BlackSafetyKernel.FirstRefuge(cands.Count, i => RM_BlackSafetyKernel.IsRefuge(true,
-                p.CanReach(cands[i], PathEndMode.OnCell, Danger.Some), RM_BlackSafetyKernel.RouteAirSafe(from, C2(cands[i]), UnsafeAirAt),
-                FlameNear(cands[i])));
+            // nearest first; the cheap reads first, and a path is found only for a reachable cell with no flame beside it
+            int pick = RM_BlackSafetyKernel.FirstRefuge(cands.Count, i =>
+            {
+                bool flame = FlameNear(cands[i]);
+                bool reach = !flame && p.CanReach(cands[i], PathEndMode.OnCell, Danger.Some);
+                return RM_BlackSafetyKernel.IsRefuge(true, reach, reach && WalkedRouteAirSafe(p, cands[i]), flame);
+            });
             return pick >= 0 ? cands[pick] : IntVec3.Invalid;
         }
     }

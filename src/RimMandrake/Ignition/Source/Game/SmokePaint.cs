@@ -88,6 +88,21 @@ namespace RimMandrake.Ignition
             paintSections.Add((z / 17) * 4096 + x / 17);
         }
 
+        private bool paintSwitch = true;
+
+        /// <summary>The smoke switch changed (in Mod Settings, paused or not): repaint every section at once, so a bank never
+        /// stays painted after the switch is off. Called every frame from MapComponentUpdate.</summary>
+        private void CheckPaintSwitch()
+        {
+            bool on = RM_IgnitionSettings.smokeAndVentilationEnabled;
+            if (on == paintSwitch) return;
+            paintSwitch = on;
+            for (int z = 0; z < Height; z += 17)
+                for (int x = 0; x < Width; x += 17)
+                    paintSections.Add((z / 17) * 4096 + x / 17);
+            FlushSmokePaint();
+        }
+
         /// <summary>Rebuild the painted smoke of every section whose smoke changed (one cell per section is enough).</summary>
         private void FlushSmokePaint()
         {

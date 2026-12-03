@@ -119,8 +119,12 @@ class _Batch(object):
 
     def __enter__(self):
         self.ms.lock.acquire()
-        self.cm = self.ms.real.act.batch()
-        self.real = self.cm.__enter__()
+        try:
+            self.cm = self.ms.real.act.batch()
+            self.real = self.cm.__enter__()
+        except BaseException:
+            self.ms.lock.release()   # P3: a batch that could not open never keeps the other members waiting
+            raise
         return _Acts(self.ms, self.real)
 
     def __exit__(self, *x):

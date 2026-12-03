@@ -26,6 +26,17 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertEqual("unknown", RM_BurnRead.Name(""), "an empty actor reads unknown");
                 TestRunner.AssertEqual("Thing_Human12", RM_BurnRead.Name("Thing_Human12"), "a known actor reads as itself");
             });
+            t.RunCase("black/the_walked_route_must_be_clean", () =>
+            {
+                // fresh read of 9f5cb473: a refuge behind a wall whose only doorway is smoky is unsafe even when the straight
+                // line through the wall is clean; the route the pawn walks decides (its first cell, where it stands, excluded)
+                var route = new List<Cell2> { new Cell2(0, 0), new Cell2(1, 0), new Cell2(2, 1), new Cell2(3, 2) };
+                Func<int, int, bool> smokyDoor = (x, z) => x == 2 && z == 1;
+                TestRunner.AssertTrue(!RM_BlackSafetyKernel.RouteCellsAirSafe(route, smokyDoor), "the doorway on the walked route is smoky");
+                TestRunner.AssertTrue(RM_BlackSafetyKernel.RouteCellsAirSafe(route, (x, z) => x == 0 && z == 0), "the start cell does not count");
+                TestRunner.AssertTrue(RM_BlackSafetyKernel.RouteCellsAirSafe(route, (x, z) => false), "a clean route");
+                TestRunner.AssertTrue(!RM_BlackSafetyKernel.RouteCellsAirSafe(null, (x, z) => false), "no route is not a safe route");
+            });
             t.RunCase("black/a_running_flee_is_reassessed", () =>
             {
                 // plan.md: "Reassess if a plume, hot wall or new fire makes the black unsafe": a pawn still on its way to a

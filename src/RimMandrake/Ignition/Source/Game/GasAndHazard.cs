@@ -38,6 +38,7 @@ namespace RimMandrake.Ignition
             public List<IntVec3> Cells;
         }
 
+        private int gasStep;
         private readonly Dictionary<string, DeclaredGasSource> gasSources = new Dictionary<string, DeclaredGasSource>();
 
         /// <summary>Register (or replace, by id: never a duplicate emitter) a native gas emission: kind, gas units per air
@@ -56,12 +57,15 @@ namespace RimMandrake.Ignition
         private void EmitDeclaredGas()
         {
             if (gasSources.Count == 0 || !S.GasDriftAndFansEnabled) return;
+            gasStep++;
             foreach (DeclaredGasSource g in gasSources.Values)
             {
                 var open = g.Cells.FindAll(c => !gameMap.BlocksAir(C2(c)));
-                int each = RM_ContractRules.GasPerCell(g.RatePerStep, open.Count);
-                if (each <= 0) continue;
-                foreach (IntVec3 c in open) GasUtility.AddGas(c, map, g.Kind, each);
+                for (int k = 0; k < open.Count; k++)
+                {
+                    int n = RM_ContractRules.GasAt(g.RatePerStep, open.Count, k, gasStep);
+                    if (n > 0) GasUtility.AddGas(open[k], map, g.Kind, n);
+                }
             }
         }
 

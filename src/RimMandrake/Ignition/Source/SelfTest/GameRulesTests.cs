@@ -319,11 +319,19 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertNear(0.0, RM_ContractRules.BoundGust(5.0, new[] { -2.0 }), 1e-12, "a bad negative bound reads as calm, never a negative wind");
                 // contracts.md GasSource: an omitted or bad rate emits none; a rate spreads over the reachable cells, at least
                 // one unit on each while the rate covers them; cells with no air path receive nothing
-                TestRunner.AssertEqual(0, RM_ContractRules.GasPerCell(0, 4), "omitted rate emits none");
-                TestRunner.AssertEqual(0, RM_ContractRules.GasPerCell(-5, 4), "a bad rate emits none");
-                TestRunner.AssertEqual(0, RM_ContractRules.GasPerCell(100, 0), "no reachable cell receives nothing");
-                TestRunner.AssertEqual(25, RM_ContractRules.GasPerCell(100, 4), "a rate spreads over its cells");
-                TestRunner.AssertEqual(1, RM_ContractRules.GasPerCell(2, 4), "a small rate still reaches each cell it covers");
+                int Sum(int rate, int cells, int step) { int s = 0; for (int c = 0; c < cells; c++) s += RM_ContractRules.GasAt(rate, cells, c, step); return s; }
+                TestRunner.AssertEqual(0, Sum(0, 4, 0), "omitted rate emits none");
+                TestRunner.AssertEqual(0, Sum(-5, 4, 0), "a bad rate emits none");
+                TestRunner.AssertEqual(0, RM_ContractRules.GasAt(100, 0, 0, 0), "no reachable cell receives nothing");
+                TestRunner.AssertEqual(25, RM_ContractRules.GasAt(100, 4, 2, 0), "a rate spreads over its cells");
+                for (int step = 0; step < 6; step++)
+                {
+                    TestRunner.AssertEqual(1, Sum(1, 4, step), "the declared rate is the total: one unit over four cells is one unit");
+                    TestRunner.AssertEqual(7, Sum(7, 3, step), "a remainder is not lost or doubled");
+                }
+                int[] got = new int[4];
+                for (int step = 0; step < 4; step++) for (int c = 0; c < 4; c++) got[c] += RM_ContractRules.GasAt(1, 4, c, step);
+                TestRunner.AssertTrue(got[0] == 1 && got[1] == 1 && got[2] == 1 && got[3] == 1, "a small rate rotates over its cells");
             });
             t.RunCase("game_rules/fire_sound_crackle_to_roar", () =>
             {

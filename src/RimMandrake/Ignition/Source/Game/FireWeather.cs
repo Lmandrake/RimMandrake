@@ -29,7 +29,9 @@ namespace RimMandrake.Ignition
             loftCells.Clear();
             columnStrength = 0f;
             var keep = new HashSet<string>();
-            if (S.FireWeatherEnabled && fireEdge != null && fireEdge.Fires.Count > 0)
+            // the column reads the moving front's live records: with moving fire off the front is frozen, so no column,
+            // no inflow and no roar (the inflow sources are removed below)
+            if (S.FireWeatherEnabled && S.MovingFireEnabled && fireEdge != null && fireEdge.Fires.Count > 0)
             {
                 var cells = new List<FireWeatherCell>(fireEdge.Fires.Count);
                 foreach (KeyValuePair<Cell2, BurnRecord> kv in fireEdge.Fires)

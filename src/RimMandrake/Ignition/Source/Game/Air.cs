@@ -101,6 +101,7 @@ namespace RimMandrake.Ignition
             WriteAirFields();
             TickGasAdapter(t);
             TickGasDrift(t);
+            WriteHazard();   // after the gas sample: hazard and gas describe the same step
         }
 
         /// <summary>The local vector at a puff's position (head-height puffs move with fire inflow and fans).</summary>

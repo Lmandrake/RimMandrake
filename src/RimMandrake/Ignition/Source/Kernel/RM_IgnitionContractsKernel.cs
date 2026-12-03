@@ -190,12 +190,15 @@ namespace RimMandrake.Ignition
             return s;
         }
 
-        /// <summary>Gas units a declared source puts on each reachable cell per air step: its rate spread over its cells, at
-        /// least one on each while the rate covers them. An omitted or bad rate, or no reachable cell, emits none.</summary>
-        public static int GasPerCell(int ratePerStep, int reachableCells)
+        /// <summary>Gas units a declared source puts on one reachable cell (index `cell` of `reachableCells`) in air step
+        /// `step`: the rate split evenly, its remainder rotating over the cells from step to step, so every step's total is
+        /// exactly the declared rate. An omitted or bad rate, or no reachable cell, emits none.</summary>
+        public static int GasAt(int ratePerStep, int reachableCells, int cell, int step)
         {
-            if (ratePerStep <= 0 || reachableCells <= 0) return 0;
-            return Math.Max(1, ratePerStep / reachableCells);
+            if (ratePerStep <= 0 || reachableCells <= 0 || cell < 0 || cell >= reachableCells) return 0;
+            int each = ratePerStep / reachableCells, rem = ratePerStep % reachableCells;
+            int slot = ((cell - step) % reachableCells + reachableCells) % reachableCells;
+            return each + (slot < rem ? 1 : 0);
         }
     }
 
@@ -213,6 +216,15 @@ namespace RimMandrake.Ignition
 
     public static class RM_BlackSafetyKernel
     {
+        /// <summary>The route a pawn would walk is breathable: no cell after its start is unsafe (harmful air or flame). No
+        /// route is not a safe route.</summary>
+        public static bool RouteCellsAirSafe(IList<Cell2> route, Func<int, int, bool> unsafeAt)
+        {
+            if (route == null || route.Count == 0) return false;
+            for (int k = 1; k < route.Count; k++) if (unsafeAt(route[k].X, route[k].Y)) return false;
+            return true;
+        }
+
         /// <summary>Reassess a running flee (plan.md: "Reassess if a plume, hot wall or new fire makes the black unsafe"):
         /// a pawn still on its way to a black refuge that no longer qualifies thinks again; one that already stands there is
         /// left to the breathing retreat, and one no longer heading there is not touched.</summary>

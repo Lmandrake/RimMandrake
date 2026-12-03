@@ -336,6 +336,38 @@ class DenseTests(unittest.TestCase):
         rows = dense.decide_all([bad], got)["sc_broken"]
         self.assertEqual([r["verdict"] for r in rows], ["UNMEASURED"])
 
+    def test_p3_a_batch_that_cannot_open_frees_the_lock(self):
+        dense, _ = self._dense()
+        import threading
+        import types
+
+        class BadBatch(object):
+            def __enter__(self):
+                raise RuntimeError("planted batch fault")
+
+            def __exit__(self, *x):
+                return False
+
+        fs = FakeSession()
+        fs.act.batch = lambda: BadBatch()
+
+        def broken(s, rd):
+            K.stage(s, rd, station=dict(size=(4, 4)), things={"x": dict(thing="Steel", at=(1, 1))})
+            with s.act.batch() as b:
+                b.place("Steel", (1, 1))
+        bad = types.SimpleNamespace(SCENE="sc_badbatch", BAR="x", STATION=dict(size=(4, 4)), collect=broken, decide=lambda r: [])
+        good = importlib.import_module("sc_fan")
+        done = {}
+
+        def go():
+            done["got"] = dense.collect_all(fs, [bad, good], real_run=lambda gap: None)[0]
+        th = threading.Thread(target=go, daemon=True)
+        th.start()
+        th.join(20)
+        self.assertFalse(th.is_alive(), "P3: a member whose batch failed to open kept the lock (deadlock)")
+        self.assertIn("planted batch fault", done["got"]["sc_badbatch"][2])
+        self.assertIsNone(done["got"]["sc_fan"][2])
+
     def test_p4_the_game_runs_only_while_every_member_waits(self):
         dense, _ = self._dense()
         ms = [importlib.import_module(n) for n in ("sc_fan", "sc_blast")]
@@ -355,6 +387,32 @@ class DenseTests(unittest.TestCase):
             dense.collect_all(FakeSession(), ms, lock=lock, real_run=run)
         finally:
             dense.Clock.__init__ = orig
+
+
+class SoundDefTests(unittest.TestCase):
+    """The fire's crackle-to-roar mix (Defs/SoundDefs/RM_Ignition_Sounds.xml; fresh read of 9f5cb473: a test gap)."""
+
+    def test_roar_mix_resolves_and_responds(self):
+        import xml.etree.ElementTree as ET
+        root = ET.parse(os.path.join(HERE, "Defs", "SoundDefs", "RM_Ignition_Sounds.xml")).getroot()
+        sd = [d for d in root.findall("SoundDef") if d.findtext("defName") == "RM_IgnitionFireRoar"]
+        self.assertEqual(len(sd), 1, "one RM_IgnitionFireRoar")
+        self.assertEqual(sd[0].findtext("sustain"), "True", "a sustainer")
+        subs = {li.findtext("name"): li for li in sd[0].find("subSounds")}
+        self.assertEqual(sorted(subs), ["crackle", "roar"])
+
+        def curve(li):
+            pm = li.find("paramMappings").find("li")
+            self.assertEqual(pm.find("inParam").findtext("inParamName"), "IgnitionRoar")
+            self.assertTrue(pm.find("outParam").get("Class").endswith("SoundParamTarget_Volume"))
+            return [tuple(float(x) for x in p.text.strip("() ").split(",")) for p in pm.find("curve").find("points")]
+        for name, li in subs.items():
+            # the clip vanilla's own FireBurning plays (RimSage: SoundDef FireBurning, AudioGrain_Clip Misc/Fire/BurningLoop)
+            self.assertEqual(li.find("grains").find("li").findtext("clipPath"), "Misc/Fire/BurningLoop", name)
+        crackle, roar = curve(subs["crackle"]), curve(subs["roar"])
+        self.assertGreater(crackle[0][1], crackle[-1][1], "the crackle falls as the roar rises")
+        self.assertEqual(roar[0], (0.0, 0.0), "no roar at IgnitionRoar 0")
+        self.assertEqual(roar[-1], (1.0, 1.0), "full roar at IgnitionRoar 1")
 
 
 def component_path_allowed(target, path):
@@ -468,7 +526,8 @@ def main(argv=None):
         want = [w for w in want if w in a.only.split(",")]
     problems, out = [], []
     checks = unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromTestCase(ReadingRegressions),
-                                 unittest.defaultTestLoader.loadTestsFromTestCase(DenseTests)])
+                                 unittest.defaultTestLoader.loadTestsFromTestCase(DenseTests),
+                                 unittest.defaultTestLoader.loadTestsFromTestCase(SoundDefTests)])
     result = unittest.TextTestRunner(stream=sys.stdout).run(checks)
     if not result.wasSuccessful():
         problems.append("shared reading regressions failed")

@@ -613,6 +613,8 @@ namespace RimMandrake.MovingDunes.SelfTest
             Check(!RM_CacheKernel.SameMaterial(null, "mandrake.rm.ignition/ash"), "sand and ash caches never merge");
             Check(!RM_CacheKernel.SameMaterial("", "mandrake.rm.ignition/ash"), "an empty provider is sand, not ash");
             Check(RM_CacheKernel.SameMaterial("", null), "an empty provider is sand");
+            // fresh read of 9f5cb473: two compatible partial stacks buried together keep both identities
+            Check(!RM_CacheKernel.MergeStacksInCache, "a cache never merges stacks (each payload keeps its ThingID)");
             return f;
         }
 

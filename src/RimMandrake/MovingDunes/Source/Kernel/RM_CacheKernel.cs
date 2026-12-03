@@ -35,6 +35,10 @@ namespace RimMandrake.MovingDunes
         // A cache gives its contents back once the sand over it has fallen to the reveal depth; off a dune field it uses vanilla's.
         public static bool ShouldReveal(float depth, bool hasMaterial, float revealDepth) { return depth <= (hasMaterial ? revealDepth : VanillaRevealDepth); }
 
+        // A cache keeps every buried stack as itself: two compatible partial stacks are never merged inside it, so each
+        // payload keeps its ThingID through burial and reveal.
+        public const bool MergeStacksInCache = false;
+
         // A cache buried under another mod's covering (a depth provider, e.g. Ignition's ash) reveals on THAT covering's
         // depth; a provider that is no longer registered reveals, so a stored payload is never a permanent hole.
         public static bool ShouldRevealProvided(bool providerRegistered, float providerDepth, float providerRevealDepth)

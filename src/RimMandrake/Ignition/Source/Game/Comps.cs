@@ -216,6 +216,13 @@ namespace RimMandrake.Ignition
             for (int k = 0; k < TrailSteps.Length; k++)
             {
                 List<Matrix4x4> all = glowMatrices[k];
+                if (!SystemInfo.supportsInstancing)
+                {
+                    // a backend with no GPU instancing: the same matrices, one draw each
+                    for (int n = 0; n < all.Count; n++) Graphics.DrawMesh(MeshPool.plane10, all[n], GlowMat[k], 0);
+                    continue;
+                }
+                GlowMat[k].enableInstancing = true;   // Unity refuses an instanced draw of a material without it
                 for (int from = 0; from < all.Count; from += 1023)
                 {
                     int n = Math.Min(1023, all.Count - from);
