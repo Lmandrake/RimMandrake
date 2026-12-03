@@ -3083,7 +3083,11 @@ def main():
     # turns, or one run's unit is "already loaded" for the other (RIMMANDRAKE_SERIALIZE_CONTROL_SELFTEST_SIBLINGS_SHARE_UNIT_NAMES)
     import fcntl
     lock = open("/tmp/rm-selftest-control-%d.lock" % os.getuid(), "w")
-    fcntl.flock(lock, fcntl.LOCK_EX)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("selftest_control: waiting for %s: another clone's run holds it" % lock.name, flush=True)
+        fcntl.flock(lock, fcntl.LOCK_EX)
     for t in (t_void_books_by_run_id, t_verbs, t_scope, t_a_design_only_switch_admits_the_designer_alone, t_race, t_look, t_unreadable, t_crash, t_clones, t_void_stage, t_owner_import, t_stop,
               t_dead_holders_do_not_keep_a_reservation_or_an_admission,
               t_stop_review_fixes, t_kill_bookkeeping, t_coverage_look, t_sites,
