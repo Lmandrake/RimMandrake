@@ -13,7 +13,7 @@ Ignition adds continuous turning wind, a sparse moving fuel front, airborne embe
 
 Every major effect has an on/off toggle in Mod Settings (all default on); switching everything off restores vanilla fire, gas, targeting and controls cleanly.
 
-Requires Harmony, all five RimWorld expansions and Moving Dunes.</description>
+Requires Harmony, all five RimWorld expansions and Baroque Biomes (for Moving Dunes).</description>
   <modDependencies>
     <li>
       <packageId>Ludeon.RimWorld</packageId>
@@ -45,8 +45,8 @@ Requires Harmony, all five RimWorld expansions and Moving Dunes.</description>
       <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
     </li>
     <li>
-      <packageId>mandrake.rm.movingdunes</packageId>
-      <displayName>Moving Dunes</displayName>
+      <packageId>mandrake.rm.biomes</packageId>
+      <displayName>RimMandrake: Baroque Biomes</displayName>
     </li>
   </modDependencies>
   <loadAfter>
@@ -57,6 +57,6 @@ Requires Harmony, all five RimWorld expansions and Moving Dunes.</description>
     <li>Ludeon.RimWorld.Anomaly</li>
     <li>Ludeon.RimWorld.Odyssey</li>
     <li>brrainz.harmony</li>
-    <li>mandrake.rm.movingdunes</li>
+    <li>mandrake.rm.biomes</li>
   </loadAfter>
 </ModMetaData>
