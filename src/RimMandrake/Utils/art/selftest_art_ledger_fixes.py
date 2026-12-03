@@ -257,6 +257,32 @@ def test_a():
     check(any("backfill" in w for _c, _p, w in bad), f"…also when only the event moves ({bad})")
 
 
+def test_merge_resolution_keeps_ledger_agreement():
+    import art_guard as G
+    import artledger as L
+
+    repo = git_fixture()
+    mod, rel = "src/RimMandrake/Fix", "T/Beast_south.png"
+    slot = f"{mod}/Textures/{rel}"
+    kept = L.store_put_bytes(png((255, 0, 0, 255)))
+    L.install(mod, rel, kept, owner_said="keep this picture")
+    git(repo, "add", slot, G.LEDGER_EVENTS)
+    git(repo, "commit", "-qm", "record owner-kept texture")
+    base = git(repo, "rev-parse", "HEAD")
+
+    git(repo, "switch", "-qc", "side")
+    git(repo, "commit", "-qm", "unrelated side commit", "--allow-empty")
+    git(repo, "switch", "-q", "main")
+    git(repo, "merge", "--no-ff", "--no-commit", "side")
+    (repo / slot).write_bytes(png((0, 0, 255, 255)))
+    git(repo, "add", slot)
+    git(repo, "commit", "-qm", "merge with an unrecorded texture replacement")
+
+    bad = G.check_range(repo, base, "HEAD")
+    check(any(p == slot and "pushed tree holds" in why for _, p, why in bad),
+          f"push check catches a merge-only replacement of an owner-kept texture ({bad})")
+
+
 def test_c():
     import artledger as L
     import art_guard as G
@@ -387,6 +413,7 @@ def main():
     tmp = fixture()
     test_b(tmp)
     test_a()
+    test_merge_resolution_keeps_ledger_agreement()
     test_c()
     test_d()
     test_e()

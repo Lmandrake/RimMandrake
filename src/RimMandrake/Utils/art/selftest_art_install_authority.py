@@ -342,8 +342,9 @@ def t_why_alone_install_reads_as_the_push_guard_reads(F):
         rel, s = F.slot(), F.pic()
         n_before = len(L.read_events())
         ok, msg = refused(L.install, F.mod, rel, s, why=why)
-        check(ok and "delegated: art <" in msg and len(L.read_events()) == n_before,
-              "a --why alone not in the delegated form is refused at install, naming the form (%r): %s" % (why[:24], msg[:90]))
+        check(ok and "delegated: art <" in msg and "--reason script:<" in msg
+              and len(L.read_events()) == n_before,
+              f"a --why alone outside the delegated form is refused with both forms named ({why!r}): {msg}")
     rel, s = F.slot(), F.pic()
     check(L.install(F.mod, rel, s, why="delegated: art verdicts/x.json the judge kept it")["status"] == "installed",
           "a --why alone in the delegated form installs")

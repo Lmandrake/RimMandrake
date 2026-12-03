@@ -393,7 +393,8 @@ def check_range(cwd, base: str, head: str) -> list[tuple[str, str, str]]:
     commits = _git(cwd, "rev-list", "--no-merges", "--reverse", f"{base}..{head}").split()
     per = [(c, commit_changes(cwd, c)) for c in commits]
     new_lives = [e for e in added_events(cwd, base, head) if e.get("type") == "live" and e.get("mod") and e.get("rel")]
-    if not any(ch for _c, ch in per) and not new_lives:
+    tree_changes = range_changes(cwd, base, head)
+    if not any(ch for _c, ch in per) and not new_lives and not tree_changes:
         return []
     events = ledger_at(cwd, head)
     out = []
@@ -401,7 +402,7 @@ def check_range(cwd, base: str, head: str) -> list[tuple[str, str, str]]:
         for path, why in check(ch, events):
             out.append((c, path, why))
     keys = {_key(e) for e in new_lives}
-    for path, _o, _n in range_changes(cwd, base, head):
+    for path, _o, _n in tree_changes:
         sp = L.split_texture_path(path)
         if sp:
             keys.add((L.mod_key(sp[0]), L.rel_key(sp[1])))
