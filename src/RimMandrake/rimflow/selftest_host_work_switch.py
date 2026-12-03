@@ -14,16 +14,20 @@ A temp switch file stands in for the real one; no ledger, ssh, git or game is to
 """
 import json
 import os
+import shutil
 import sys
 import tempfile
 import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
+_SAVED_ENV = {k: os.environ.get(k) for k in ("RM_HOST_SWITCH_FILE", "RM_WORK_BUNDLE_DIR", "RM_DISPATCHER_STATE")}
 TMP = tempfile.mkdtemp(prefix="hws_")
 SW = os.path.join(TMP, "host_work_switch.json")
 os.environ["RM_HOST_SWITCH_FILE"] = SW
 os.environ["RM_WORK_BUNDLE_DIR"] = os.path.join(TMP, "wb")
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 
 import host_work_switch as H  # noqa: E402
 import work_bundle as W  # noqa: E402
@@ -67,6 +71,15 @@ def t_switch():
     gone = H.lift("SteveDesktop", said="Lift it.", today="2026-11-26")
     check(H.switched("SteveDesktop") is None and gone.get("lifted_said") == "Lift it.",
           "his lift removes it and keeps the lifted row with his words")
+    cond_env = {"AGENT_SEAT": "BENCH"}
+    H.set_switch("SteveDesktop", per_ruling=H.CONDUCTOR_ACT, why="pipeline focus", env=cond_env, today="2026-11-27")
+    sw_cond = H.switched("SteveDesktop")
+    check(bool(sw_cond) and "the Conductor's act, 2026-11-27: pipeline focus" in sw_cond,
+          "the Conductor window can set the switch by ruling (%s)" % sw_cond)
+    gone_cond = H.lift("SteveDesktop", per_ruling=H.CONDUCTOR_ACT, why="done", env=cond_env, today="2026-11-28")
+    check(H.switched("SteveDesktop") is None and gone_cond.get("lifted_by") == "CONDUCTOR"
+          and gone_cond.get("lifted_why") == "done",
+          "the Conductor window can lift the switch by ruling and keeps the lifted row")
     check(raises(lambda: H.lift("SteveDesktop", said="again"), KeyError), "lifting an unswitched host says so")
     with open(SW, "w") as f:
         f.write("{not json")
@@ -194,12 +207,20 @@ def t_loads_by_path_from_a_clean_interpreter():
 
 
 def main():
-    t_loads_by_path_from_a_clean_interpreter()
-    t_switch()
-    t_status_page_shows_it()
-    t_age_filter()
-    t_bundle_command_filters()
-    t_mod_work_not_sent_to_a_switched_host()
+    try:
+        t_loads_by_path_from_a_clean_interpreter()
+        t_switch()
+        t_status_page_shows_it()
+        t_age_filter()
+        t_bundle_command_filters()
+        t_mod_work_not_sent_to_a_switched_host()
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
+        for k, v in _SAVED_ENV.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
     print("FAILED %d" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 
