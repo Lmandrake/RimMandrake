@@ -150,6 +150,16 @@ def t_an_about_that_fails_once_is_read_again():
         check(SL.scan() == {"a": {"name": "A"}} and len(calls) == 2, "an-about-that-fails-once-is-read-again")
         bad[0] = 99
         check("could not parse" in (raises(SL.scan) or ""), "...one that keeps failing is could not look, never not installed")
+    with Patch(MB, scan=lambda *a, **k: (_ for _ in ()).throw(MB.AboutUnreadable(12, "no memory", "/x/About.xml"))):
+        check("no memory" in (raises(SL.scan) or ""), "...AboutUnreadable in scan is could not look, never uncaught")
+    with Patch(MB, DATA="/no_such_rimworld_data_dir_zz", WORKSHOP="/no_such_workshop_dir_zz"):
+        check(bool(raises(SL.scan)), "...absent RimWorld Data or Workshop dir is could not look, never missing DLC")
+    bad_src = tree({"src/RimMandrake/Broken/About/About.xml": "<ModMetaData><broken"})
+    check("About.xml" in (raises(SL.with_our_names, {}, bad_src) or ""),
+          "...an unparseable source About.xml is could not look, never not installed")
+    bad_comp = tree({"src/RimMandrake/Biomes.compose.json": "{broken"})
+    check("Biomes.compose.json" in (raises(SL.folded, bad_comp) or ""),
+          "...an unreadable Biomes.compose.json in root is could not look")
 
 
 def t_could_not_look_exits_two():
