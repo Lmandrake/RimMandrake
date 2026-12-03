@@ -13,6 +13,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 import selftest_wrong_check_fixed_in_sitting as S  # noqa: E402  its temp roots, rows and stubbed build match
 import live_kinds as LK  # noqa: E402
 import maturation_rescue as RES  # noqa: E402
@@ -25,6 +26,7 @@ B = {"test_kind": "B", "tag_evidence": EV, "budget": 3}
 XY = dict(B, x_of_y=[2, 4], budget=4)
 N = [0]
 M.BM.RR.relate = lambda root, mod, tests, last, **k: {"rows": {t: {"state": "untouched"} for t in tests}}
+M.BM.source_sha = lambda root, mod: None
 
 
 def table(**c1):
@@ -387,13 +389,16 @@ def t_hunt_open_tells_both():
         sys.stdout = out
         quiet.close()
         os.environ.pop("RM_CONDUCTOR_LOG") if old is None else os.environ.update(RM_CONDUCTOR_LOG=old)
+        shutil.rmtree(d, ignore_errors=True)
     return (blanks == [2] * 5 and none and ok == 0 and text.count("HUNT OPENED") == 1 and "RAISE FIRST" in text
             and full[0] in text and noted and failed == 4 and nolog == 3 and len(seen) == n), (
         blanks, none, ok, text, noted, failed, nolog)
 
 
 def t_budgeted_runs_repeat():
-    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils", "testq"))
+    tq_dir = os.path.join(REPO, "src", "RimMandrake", "Utils", "testq")
+    if tq_dir not in sys.path:
+        sys.path.insert(0, tq_dir)
     import testq as T
     import gaps
     root = tempfile.mkdtemp(prefix="tq_")
@@ -424,6 +429,7 @@ def t_budgeted_runs_repeat():
         held = bool(ask(["kb"])) and bool(ask(["kc"]))
     finally:
         T.REPO, T.retest_stop, T.pilot_stop, gaps.settled, T.records, T.log = keep
+        shutil.rmtree(root, ignore_errors=True)
     return free and refused and unread and spent and held, (free, refused, unread, spent, held)
 
 
@@ -448,46 +454,49 @@ def t_shortfall_escalates():
     tt = table(**XY)
     ex = M.read_ingame_exit(root, MOD, 1, tt)
     d = tempfile.mkdtemp(prefix="short_")
-    log = os.path.join(d, "log.md")
-    item = "RIMMANDRAKE_DRIVE_WMOD_IN_GAME_ACCEPTANCE_VISIT_ONE"
-    facts = {MOD: {"stage": "in_game", "visit": 1, "exit": ex, "runs_seen": [
-        {"unit": "u0", "item": "RIMMANDRAKE_FIX_WMOD_LATER", "at": 9.0}, {"unit": "u1", "item": item, "at": 5.0}]}}
-    notes, bad = [], []
+    try:
+        log = os.path.join(d, "log.md")
+        item = "RIMMANDRAKE_DRIVE_WMOD_IN_GAME_ACCEPTANCE_VISIT_ONE"
+        facts = {MOD: {"stage": "in_game", "visit": 1, "exit": ex, "runs_seen": [
+            {"unit": "u0", "item": "RIMMANDRAKE_FIX_WMOD_LATER", "at": 9.0}, {"unit": "u1", "item": item, "at": 5.0}]}}
+        notes, bad = [], []
 
-    def note(it, text):
-        notes.append((it, text))
-        return (not bad, "note refused" if bad else "ok")
-    st, rd = {}, {}
-    fx = {"conductor_log": log, "note": note, "holds": set()}
-    SF.observe(facts, st, 1000.0, rd, fx)
-    text = open(log, encoding="utf-8").read() if os.path.exists(log) else ""
-    want = ("RAISE FIRST", MOD, "c1", "1 of", "2 of 4", EV, "Does the mod REQUIRE", "guess", "shortfall.py call %s c1 needed" % MOD,
-            "shortfall.py call %s c1 guess" % MOD, item)
-    lacks = [w for w in want if w not in text] + [w for w in want[1:] if not notes or w not in notes[0][1]]
-    once = len(notes) == 1 and notes[0][0] == item and text.count("RAISE FIRST") == 1
-    need = any("c1" in x and "2 of 4" in x for x in rd.get("needs_conductor") or [])
-    rd2 = {}
-    SF.observe(facts, st, 1060.0, rd2, fx)
-    again = len(notes) == 1 and open(log, encoding="utf-8").read().count("RAISE FIRST") == 1 and bool(rd2.get("needs_conductor"))
-    # a refused note is named and tried again after 10 minutes; the log line is not written twice
-    bad.append(1)
-    st3, rd3 = {}, {}
-    SF.observe(facts, st3, 1000.0, rd3, fx)
-    n = len(notes)
-    SF.observe(facts, st3, 1060.0, {}, fx)
-    quiet = len(notes) == n
-    bad.clear()
-    SF.observe(facts, st3, 1700.0, {}, fx)
-    retried = len(notes) == n + 1 and "note refused" in json.dumps(rd3) and open(
-        log, encoding="utf-8").read().count("RAISE FIRST") == 2
-    nolog = {}
-    SF.observe(facts, {}, 1000.0, nolog, dict(fx, conductor_log=os.path.join(d, "none", "log.md")))
-    told = "FileNotFoundError" in json.dumps(nolog) and bool(nolog.get("needs_conductor"))
-    held, n = {}, len(notes)
-    SF.observe(facts, {}, 1000.0, held, dict(fx, holds={MOD}))
-    noitem = {}
-    SF.observe({MOD: dict(facts[MOD], runs_seen=[])}, {}, 1000.0, noitem, fx)
-    quiet_held = not held.get("needs_conductor") and len(notes) == n and "no in-game run item" in json.dumps(noitem)
+        def note(it, text):
+            notes.append((it, text))
+            return (not bad, "note refused" if bad else "ok")
+        st, rd = {}, {}
+        fx = {"conductor_log": log, "note": note, "holds": set()}
+        SF.observe(facts, st, 1000.0, rd, fx)
+        text = open(log, encoding="utf-8").read() if os.path.exists(log) else ""
+        want = ("RAISE FIRST", MOD, "c1", "1 of", "2 of 4", EV, "Does the mod REQUIRE", "guess", "shortfall.py call %s c1 needed" % MOD,
+                "shortfall.py call %s c1 guess" % MOD, item)
+        lacks = [w for w in want if w not in text] + [w for w in want[1:] if not notes or w not in notes[0][1]]
+        once = len(notes) == 1 and notes[0][0] == item and text.count("RAISE FIRST") == 1
+        need = any("c1" in x and "2 of 4" in x for x in rd.get("needs_conductor") or [])
+        rd2 = {}
+        SF.observe(facts, st, 1060.0, rd2, fx)
+        again = len(notes) == 1 and open(log, encoding="utf-8").read().count("RAISE FIRST") == 1 and bool(rd2.get("needs_conductor"))
+        # a refused note is named and tried again after 10 minutes; the log line is not written twice
+        bad.append(1)
+        st3, rd3 = {}, {}
+        SF.observe(facts, st3, 1000.0, rd3, fx)
+        n = len(notes)
+        SF.observe(facts, st3, 1060.0, {}, fx)
+        quiet = len(notes) == n
+        bad.clear()
+        SF.observe(facts, st3, 1700.0, {}, fx)
+        retried = len(notes) == n + 1 and "note refused" in json.dumps(rd3) and open(
+            log, encoding="utf-8").read().count("RAISE FIRST") == 2
+        nolog = {}
+        SF.observe(facts, {}, 1000.0, nolog, dict(fx, conductor_log=os.path.join(d, "none", "log.md")))
+        told = "FileNotFoundError" in json.dumps(nolog) and bool(nolog.get("needs_conductor"))
+        held, n = {}, len(notes)
+        SF.observe(facts, {}, 1000.0, held, dict(fx, holds={MOD}))
+        noitem = {}
+        SF.observe({MOD: dict(facts[MOD], runs_seen=[])}, {}, 1000.0, noitem, fx)
+        quiet_held = not held.get("needs_conductor") and len(notes) == n and "no in-game run item" in json.dumps(noitem)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
     # nothing is raised before the scene ends short, on a pass, on a scene held for another reason, or after the call
     none = [read([good(), miss()], **XY), read([good(), good()], **XY), read(SHORT + [o(LK.UNRESOLVED)], **XY),
             read([o(LK.MOD_FAILURE, "FAIL")] + SHORT, **XY), read([env()] * 3, **B), read(SHORT, **called("needed"))]
@@ -506,8 +515,9 @@ def tick_asks():
     root, log, notes = short_root(), os.path.join(d, "log.md"), []
     hold = os.path.join(d, "holds.json")
     S.put(d, "holds.json", {"holds": []})
-    keep = {k: os.environ.get(k) for k in ("RM_MATURATION_DISPATCH_DIR", "RM_OWNER_HOLD_FILE")}
+    keep = {k: os.environ.get(k) for k in ("RM_MATURATION_DISPATCH_DIR", "RM_OWNER_HOLD_FILE", "RM_CONTROL_DB")}
     os.environ.update(RM_MATURATION_DISPATCH_DIR=os.path.join(d, "st"), RM_OWNER_HOLD_FILE=hold)
+    os.environ.pop("RM_CONTROL_DB", None)
     cfg = {"enabled": False, "advancing": [MOD], "cap_tokens": 3_750_000, "max_live": 4, "stage_ceiling_tokens": 25_000_000, "settle_s": 180,
            "ingame_enabled": True, "ingame_cap_tokens": 7_500_000, "ingame_auto_runs_per_visit": 1, "launch_tries": 3}
 
