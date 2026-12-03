@@ -143,6 +143,14 @@ def main():
             (1, False),
         ),
         (
+            "extra selected row fails step 1 even with selectedCount 1",
+            {**selected_vozzik, "selected": [
+                vozzik,
+                {"id": "Human102", "name": "Alice", "kind": "Colonist", "faction": "PlayerColony"},
+            ]},
+            (1, False),
+        ),
+        (
             "empty selection fails step 1",
             {"success": True, "selectedCount": 0, "selected": []},
             (1, False),
