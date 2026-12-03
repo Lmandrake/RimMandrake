@@ -1,4 +1,7 @@
 {
   "test": "src/RimMandrake/Utils/selftest_publish_one_setting_selects_few.py",
-  "seconds": 1
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/pipeline_tests.d/tests/*.json"
+  ]
 }

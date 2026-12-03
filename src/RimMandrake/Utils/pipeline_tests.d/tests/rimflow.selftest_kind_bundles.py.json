@@ -3,6 +3,6 @@
   "seconds": 2,
   "inputs": [
     "design/specs/2026-12-02-bundle-options/boundary.md",
-    "src/RimMandrake/rimflow/list_dispatch.json"
+    "src/RimMandrake/rimflow/fixtures/settings/rimflow/list_dispatch.json"
   ]
 }
