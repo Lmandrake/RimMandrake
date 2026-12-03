@@ -594,8 +594,10 @@ def dialogs_row(s, rid="3.8.dialogs"):
                 pass
             return FAIL, "unexpected: %s screenshot %s" % (
                 [(w.get("type"), w.get("optionalTitle")) for w in other], shot), "0 non-benign windows"
-        again = [w for w in (_call(s, "jawa/window_list_close", action="list").get("windows") or [])
-                 if w.get("type") not in IGNORED_WINDOWS]
+        again_r = _call(s, "jawa/window_list_close", action="list")
+        if not isinstance(again_r.get("windows"), list):
+            raise Unmeasured("window_list_close re-read gave no windows[]")
+        again = [w for w in again_r["windows"] if w.get("type") not in IGNORED_WINDOWS]
         if again:
             return FAIL, "still open after closing benign: %s" % [w.get("type") for w in again], "0"
         return PASS, "closed %d benign, 0 open" % len(benign), "0 open dialogs"
@@ -640,12 +642,24 @@ def gate_a(s, env, snapshot_dir=None, out=None):
 
 def sample_cells(size, n, seed_tile, avoid=()):
     """Deterministic per tile; avoids a 3-cell edge band and the given cells."""
-    rnd = random.Random("pyrelands-site-%s" % seed_tile)
     sx, sz = size
-    cells, avoid = [], set(avoid)
-    while len(cells) < n:
+    if sx <= 6 or sz <= 6 or n <= 0:
+        return []
+    avoid = set(avoid)
+    avail = (sx - 6) * (sz - 6) - sum(1 for x, z in avoid if 3 <= x < sx - 3 and 3 <= z < sz - 3)
+    if avail <= 0:
+        return []
+    target = min(n, avail)
+    rnd = random.Random("pyrelands-site-%s" % seed_tile)
+    if target * 2 > avail:
+        pool = [(x, z) for x in range(3, sx - 3) for z in range(3, sz - 3) if (x, z) not in avoid]
+        rnd.shuffle(pool)
+        return pool[:target]
+    cells, seen = [], set()
+    while len(cells) < target:
         c = (rnd.randrange(3, sx - 3), rnd.randrange(3, sz - 3))
-        if c not in avoid and c not in cells:
+        if c not in avoid and c not in seen:
+            seen.add(c)
             cells.append(c)
     return cells
 
@@ -655,6 +669,8 @@ def b8_site(s, tile, expect_temp, out):
         mi = _call(s, "jawa/map_info")
         problems = []
         size = (mi.get("sizeX"), mi.get("sizeZ"))
+        if not isinstance(size[0], int) or not isinstance(size[1], int):
+            raise Unmeasured("map_info has no sizeX/sizeZ")
         if size != (MAP_SIZE, MAP_SIZE):
             problems.append("size %sx%s" % size)
         if tile is not None and mi.get("tile") != tile:
@@ -779,6 +795,8 @@ def b10_quiet(s):
 def b11_colonists(s):
     def f():
         r = _call(s, "jawa/list_pawns", limit=500)
+        if r.get("isCompleteList") is False:
+            raise Unmeasured("pawn census truncated")
         pawns = r.get("pawns")
         if not isinstance(pawns, list):
             raise Unmeasured("list_pawns gave no pawns[]")
@@ -825,12 +843,22 @@ def gate_c(s, env, snapshot_dir=None, storyteller_before=None, restore_tier=Fals
     def c_settings_defaults():
         bad = {}
         for field, want in sorted(DEFAULTS.items()):
-            v = _call(s, "jawa/mod_settings_field", typeName=SETTINGS, action="get", field=field).get("value")
+            r = _call(s, "jawa/mod_settings_field", typeName=SETTINGS, action="get", field=field)
+            if "value" not in r and r.get("success") is True and want == "":
+                r = dict(r, value="")
+            if "value" not in r:
+                raise Unmeasured("mod_settings_field get %s: no value" % field)
+            v = r["value"]
             if _norm_val(v) != _norm_val(want):
                 # restore-check: ok -- gate A row 3.3 refuses a run unless every field starts at DEFAULTS: the default IS the prior
                 _call(s, "jawa/mod_settings_field", typeName=SETTINGS, action="set", field=field,
                       value=str(want).lower() if isinstance(want, bool) else str(want))
-                v2 = _call(s, "jawa/mod_settings_field", typeName=SETTINGS, action="get", field=field).get("value")
+                r2 = _call(s, "jawa/mod_settings_field", typeName=SETTINGS, action="get", field=field)
+                if "value" not in r2 and r2.get("success") is True and want == "":
+                    r2 = dict(r2, value="")
+                if "value" not in r2:
+                    raise Unmeasured("mod_settings_field get %s after set: no value" % field)
+                v2 = r2["value"]
                 if _norm_val(v2) != _norm_val(want):
                     bad[field] = v2
         return (FAIL if bad else PASS), bad or "all at defaults", "shipped defaults in memory"
