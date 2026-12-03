@@ -22,7 +22,7 @@ import start_check as SC
 import work_bundle as WB
 import work_router as WR
 import whole_jobs as WJ
-from selftest_list_dispatch import CFG, _game_world, _dec, _onboard_members, run
+from selftest_list_dispatch import CFG, _game_world, _dec, run
 
 GRAVSHIP = "GRAVSHIP_FACING_GAPS_REDRAW_BORROWED_SIDES"
 WINCH = "RIMMANDRAKE_FINISH_SALVAGE_WINCH_ART_AND_KEELHOIST_PAIR_STILL_A_CAPSTAN"
@@ -45,6 +45,16 @@ TICKETS = {
     SUMP: ("mod:Ignition", "Build and prove the Sump mechanics", "cmd:false", FILED),
     ART_WORD: ("game:ship", "Art and KeelHoist mechanics", "cmd:false", FILED),
 }
+
+
+def _kind_bundle_members(facts, iid):
+    """Members of the launched kind bundle that holds iid, with the lane's slots free so only pause and hold can refuse.
+    Art bundles by kind since fd985eee23, not by onboard home."""
+    rows, launches = LD.decide(dict(CFG, max_live=99), {}, dict(facts, runs={}), NOW)[:2]
+    for row in rows:
+        if row["item"] in launches and iid in ((row.get("bundle") or {}).get("members") or ()):
+            return set(row["bundle"]["members"]), row
+    return set(), [r for r in rows if r["item"] == iid]
 
 
 def mark(iid, home):
@@ -106,8 +116,8 @@ class ArtPassesGamePause(unittest.TestCase):
         self.assertEqual(decision, "would_launch", why)
         old = dict(TICKETS, **{GRAVSHIP: ("game:ship", TICKETS[GRAVSHIP][1], None, FILED)})
         _, gather_old = _game_world(PAUSE, extra=old, extra_events=[mark(GRAVSHIP, "game:ship")])
-        members, left = _onboard_members(gather_old(), "art:game:ship")
-        self.assertIn(GRAVSHIP, members, left)
+        members, rows = _kind_bundle_members(gather_old(), GRAVSHIP)
+        self.assertIn(GRAVSHIP, members, rows)
         self.assertEqual(WB.onboard_class("art:game:ship", {"game": "off"}), (True, None))
         with patch.object(LD, "_game_pause_setting", side_effect=OSError("settings unreadable")):
             facts = LD.work_of(model.replay([dict(id=GRAVSHIP, event="file", kind="bug", title="Facings",
@@ -143,8 +153,8 @@ class ArtPassesGamePause(unittest.TestCase):
     def t_art_of_a_held_mod_can_enter_a_bundle(self):
         with hand_reading():
             facts = LD.gather({}, NOW, run_many=lambda *a, **k: ({}, {}))
-            members, left = _onboard_members(facts, "art:mod:LeaningScrub")
-            self.assertIn(SWEETLINE, members, left)
+            members, rows = _kind_bundle_members(facts, SWEETLINE)
+            self.assertIn(SWEETLINE, members, rows)
 
     def t_art_of_a_held_mod_passes_the_lane_row(self):
         with hand_reading("cmd:false") as items:

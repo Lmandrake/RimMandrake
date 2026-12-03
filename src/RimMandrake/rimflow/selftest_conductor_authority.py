@@ -304,6 +304,8 @@ OWNER_ONLY = {
     "src/RimMandrake/Utils/fake_two_games.py": "a test fixture that plants an OWNER lock, authorizes nothing",
     "src/RimMandrake/rimflow/owner_interaction.py": "measures HIS activity clock, authorizes nothing",
     "src/RimMandrake/rimflow/incident.py": "routes a needs=owner alarm to the OWNER seat, authorizes nothing",
+    "src/RimMandrake/rimflow/bundle_replay.py": "replays recorded OWNER-seat stamps (a --per-ruling act resolves seat "
+                                                "OWNER) to rebuild past bundles, authorizes nothing",
     "src/RimMandrake/Utils/broadcast.py": "OWNER ONLY broadcast skill: announce to every window is his",
     "src/RimMandrake/Utils/mod_completion.py": "reads ledger history for evidence, authorizes nothing",
     "src/RimMandrake/Utils/look_changed_labels.py": "reads stage records to date his last look (his moves out of his_walk), authorizes nothing",
