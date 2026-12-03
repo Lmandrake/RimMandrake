@@ -35,7 +35,13 @@ for _p in (HERE, UTILS):
 import surface as S  # noqa: E402
 
 GAME = "ArchSmall"                 # a scene's default game; `scene.py accept <file> --game <name>` names another
-MAP = "fresh:quicktest"            # the one fresh map (scene_contracts/open.md, Limits)
+MAP = None                         # None: the game's stage save (stage_map.py make <game> --kind settlement), which gives
+                                   # s.stage(station=dict(...)) its allocator; a fresh quicktest map has none (NO_STAGE)
+
+
+def stage_save(game):
+    """-> the stage save name stage_map.py makes on a game: RM_Stage_<Game>_settlement."""
+    return "RM_Stage_%s_settlement" % game
 
 OK, ABSENT, UNREAD = "ok", "absent", "unread"
 _PROMISED = S.all_names()
@@ -296,14 +302,16 @@ def run(module):
     readings, the rows, the judge. Exit 0 SUCCESS, else the judge's code."""
     import scene
     planted = scene.plant()
-    needs = {"mods": [S.MOD] + list(getattr(module, "NEEDS_MODS", [])), "map": getattr(module, "MAP", MAP), "calm": "standard"}
+    game = scene.LAUNCH.get("game") or getattr(module, "GAME", GAME)
+    needs = {"mods": [S.MOD] + list(getattr(module, "NEEDS_MODS", [])),
+             "map": getattr(module, "MAP", MAP) or stage_save(game), "calm": "standard"}
     if planted:
         feature = getattr(module, "FEATURE", None)
         if planted != "%s_off" % feature:
             raise scene.Refused("BAD_ARGS", "this scene plants only %s_off" % feature)
         needs["overlay"] = plant_overlay(feature)
     con = module.contract()
-    with scene.open(getattr(module, "GAME", GAME), contract=con, needs=needs) as s:
+    with scene.open(game, contract=con, needs=needs) as s:
         rd = Reader(s)
         module.collect(s, rd)
         folder = s.run_dir
