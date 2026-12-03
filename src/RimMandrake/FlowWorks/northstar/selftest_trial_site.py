@@ -288,6 +288,46 @@ def sec8_live_tier():
     check("live proofs: modset_builder knows tier %s (testq can load it)" % S.TIER, S.TIER in MB.TIERS)
 
 
+def sec9_preflight_guards(d):
+    import io
+    P = FakeP(d)
+    prefs_xml(P.prefs, autosaveIntervalDays="14")
+    # report([]) must never claim CLEAN (exit 0)
+    buf = io.StringIO()
+    rc = PF.report([], stream=buf)
+    check("preflight report: empty check list is NOT CLEAN (exit 1)", rc == 1 and "CLEAN" not in buf.getvalue(),
+          (rc, buf.getvalue()))
+    # unknown --only row id must be refused (exit 2)
+    rc2 = PF.main(["offline", "--only", "P-TYPO"])
+    check("preflight CLI: unknown --only row id refused (exit 2)", rc2 == 2, rc2)
+    # P-E4: list_pawns without 'pawns' key must be UNMEASURED, never PASS
+    r_e4 = PF.p_e4(Stub({"jawa/list_pawns": {}}), P, {})
+    check("P-E4: list_pawns missing 'pawns' key -> UNMEASURED (not PASS)", r_e4.status == UNMEASURED,
+          (r_e4.status, r_e4.evidence))
+    # P-S3: list_things without 'things' key must be UNMEASURED, never PASS
+    s3_stub = Stub({"jawa/flowworks_excavation_report": {"excavatedCellCount": 0, "sinkTransferredTotal": 0,
+                                                         "overflowDestroyedTotal": 0},
+                    "jawa/list_things": {}})
+    r_s3 = PF.p_s3(s3_stub, P, {"plots": [{"rect": (10, 10, 2, 2)}]})
+    check("P-S3: list_things missing 'things' key -> UNMEASURED (not PASS)", r_s3.status == UNMEASURED,
+          (r_s3.status, r_s3.evidence))
+    # P-S1: excavation_report missing 'depth' key must raise (-> UNMEASURED via _guard), never PASS
+    class _S1Stub(Stub):
+        def call_many(self, calls):
+            return [{} for _ in calls]
+    s1_stub = _S1Stub({
+        "jawa/get_terrain_layers": {"cells": [{"x": 10, "z": 10, "top": "Soil", "temp": "none"}]},
+        "jawa/get_roof_batch": {"ops": ""},
+        "jawa/list_things": {"things": [], "isCompleteList": True},
+    })
+    sc1 = {"generation": {"sizeX": 50, "sizeZ": 50},
+           "plots": [{"id": "A", "rect": (10, 10, 1, 1), "buffered": (10, 10, 1, 1), "bodies": []}],
+           "manifest": {"A": {"10,10": {"base": "Soil", "temp": "none", "roof": "none", "things": []}}}}
+    r_s1 = PF._guard("P-S1", PF.p_s1, s1_stub, P, sc1)
+    check("P-S1: excavation_report missing 'depth' key -> UNMEASURED (not PASS)", r_s1.status == UNMEASURED,
+          (r_s1.status, r_s1.evidence))
+
+
 def main():
     d = tempfile.mkdtemp(prefix="selftest_trial_site_")
     try:
@@ -299,6 +339,7 @@ def main():
         sec6_pe8(d)
         sec7_pe4(d)
         sec8_live_tier()
+        sec9_preflight_guards(d)
     finally:
         for root, dirs, files in os.walk(d):
             for f in files:
