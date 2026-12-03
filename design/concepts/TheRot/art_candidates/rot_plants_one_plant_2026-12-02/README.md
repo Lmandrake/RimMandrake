@@ -63,3 +63,11 @@ On his answer, through the art ledger only, for each added file and each retired
 python3 src/RimMandrake/Utils/art/art.py install TheRot RotSporeKit/Things/Plant/<Plant>/<cut>.png --file design/concepts/TheRot/art_candidates/rot_plants_one_plant_2026-12-02/<cut>.png --owner-said "<his words>"
 python3 src/RimMandrake/Utils/art/art.py purge <sha of the retired file> --owner-said "<his words>" --release-keep
 ```
+
+## His answer (2026-12-02, about 6:22 PM PST)
+
+He approved item (1) of the Conductor's art card: "Approve Mynock proposed. FanbackV_C. Neebray. and all the mushrooms.
+Approved." Work bundle WB-art-mod-TheRot-20261203-022607 installed every judged cut (FruitingBodies_B_l and _B_r
+included, as the card showed) with `art.py install --owner-said`. It retired every multi-plant file through the art
+ledger (`artledger.retire`, bytes archived in the art store, not purged), and released his keeps on them with
+`art.py release`. AgelessCap_B stays as it is.

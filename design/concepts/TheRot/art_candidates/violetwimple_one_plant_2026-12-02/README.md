@@ -66,3 +66,11 @@ python3 src/RimMandrake/Utils/art/art.py purge <sha of each retired file> --owne
 `rot_plants_shape_census.txt` and `rot_plants_several_per_file.png`: 14 more Rot plant files hold two or three plants
 side by side (AgelessCap, FlakespireFungus, FruitingBodies, Nuitae, RegenerantVeil). Several are byte-equal pairs. That
 work is its own item, which names this folder.
+
+## His answer (2026-12-02, about 6:22 PM PST)
+
+He approved item (1) of the Conductor's art card: "Approve Mynock proposed. FanbackV_C. Neebray. and all the mushrooms.
+Approved." Work bundle WB-art-mod-TheRot-20261203-022607 installed every judged cut (FruitingBodies_B_l and _B_r
+included, as the card showed) with `art.py install --owner-said`. It retired every multi-plant file through the art
+ledger (`artledger.retire`, bytes archived in the art store, not purged), and released his keeps on them with
+`art.py release`. AgelessCap_B stays as it is.
