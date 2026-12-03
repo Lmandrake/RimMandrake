@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
-"""Keep the door's read records fresh on origin/main, so a wide publish runs only the tests that its change touches.
+"""Refresh stale, missing and blind pipeline read records on a full checkout of origin/main.
 
-Item RIMMANDRAKE_CUT_PUBLISH_WAIT_SMALL_PUBLISHES_SKIP_SLOT_RECORDS_FRESH, part 3. A read record (door_reads.py) decides
-only while every .py file that its test read has the same blob as the change's base. A landing that changes a hub
-module makes the records of most tests stale, and then the next wide publish runs them all: about 144 of its about 220
-tests on 2026-12-02 (design/specs/2026-12-02-publish-wait-measured/measurement.md). This run, on a timer, runs each
-pipeline test whose records cannot decide at origin/main, on a full checkout of origin/main, through the door's own
-check runner (publish._run_tree_checks: the same hook, the same environment, the same record), so its green run leaves
-a fresh record. A stale record never decides at the door: this run does not change that rule.
+The timed job uses the door's check runner and records each completed attempt at the exact tip. A green run
+updates the test's observed reads. The next tip rechecks outstanding reds. With
+PUBLISH_LEGACY_PIPELINE_SELECTION=1 the refresh skips blind records as before.
 
     door_reads_refresh.py run [--top DIR]    one refresh (the timer rm-door-reads-refresh runs it in the ops deploy)
     door_reads_refresh.py show               print the last reading
@@ -38,7 +34,7 @@ import door_reads as DR          # noqa: E402
 import publish as P              # noqa: E402
 import treecheck_slots           # noqa: E402
 
-STATE = "door-reads-refresh"     # under RM_ROOT: reading.json, state.json, refresh.lock
+STATE = os.path.dirname(P.DOOR_REFRESH_STATE)
 # budget: danger=a refresh that goes on after the load crosses the line adds its checks to a busy machine; the line is
 # budget: read before each batch; 6 is the door's own pool (_run_tree_checks), so a batch is one pass of it
 BATCH = 6
@@ -62,7 +58,8 @@ def _write_json(path, doc):
 def _read_json(path):
     try:
         with open(path, encoding="utf-8") as f:
-            return json.load(f), None
+            doc = json.load(f)
+            return (doc, None) if isinstance(doc, dict) else ({}, "unreadable: expected a JSON object")
     except FileNotFoundError:
         return {}, "none yet"
     except (OSError, ValueError) as e:
@@ -91,13 +88,16 @@ def _states(store, tests, blobs):
 
 
 def _run(tree, checks, timeout_s):
-    """-> ({test: output} of the red tests, or {}): one pass of the door's runner over `checks`."""
+    """Return confirmed outputs from this pass and the tests that timed out."""
+    unmeasured = set()
     try:
         P._run_tree_checks(tree, {"checks": checks, "timeout_s": timeout_s}, what="pipeline check", base=None,
-                           committed=True)
-        return {}
+                           committed=True, unmeasured=unmeasured)
+        return {}, unmeasured
     except P.Refuse as e:
-        return {t: e.outputs.get(t, str(e)) for t in (e.reds or [c["test"] for c in checks])}
+        if e.reds is None:
+            raise
+        return {t: e.outputs.get(t, str(e)) for t in e.reds}, unmeasured
 
 
 def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=print):
@@ -108,7 +108,7 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
     t0 = time.monotonic()
     reading = {"at": _now(), "sha": None, "prev_sha": None, "tests": 0, "fresh_before": 0, "stale_before": 0,
                "none_before": 0, "blind": 0, "ran": [], "made_fresh": 0, "red": [], "flaky": [], "stopped": None,
-               "could_not_look": None}
+               "unmeasured": [], "could_not_look": None}
     lock = os.open(os.path.join(state_dir, "refresh.lock"), os.O_CREAT | os.O_RDWR, 0o644)
     try:
         try:
@@ -117,15 +117,17 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
             reading["stopped"] = "another refresh holds the lock"
             say("door_reads_refresh: another refresh holds the lock; nothing done")
             return reading
-        state, _why = _read_json(os.path.join(state_dir, "state.json"))
+        state_path = os.path.join(state_dir, "state.json")
+        state, _why = _read_json(state_path)
         reading["prev_sha"] = state.get("sha")
         stop = _load_stop()
         if stop:
             reading["stopped"] = stop
         else:
-            _refresh_tree(top, reading, alarm, fetch, batch, say)
+            _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path)
         if reading["sha"] and not reading["stopped"] and not reading["could_not_look"]:
-            _write_json(os.path.join(state_dir, "state.json"), {"sha": reading["sha"], "at": reading["at"]})
+            state.update(sha=reading["sha"], at=reading["at"])
+            _write_json(state_path, state)
         reading["seconds"] = round(time.monotonic() - t0, 1)
         _write_json(os.path.join(state_dir, "reading.json"), reading)
         say("door_reads_refresh: %d tests at origin/main %s: %d fresh, %d stale, %d with no record, %d blind before; "
@@ -141,7 +143,7 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
         os.close(lock)
 
 
-def _refresh_tree(top, reading, alarm, fetch, batch, say):
+def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path):
     if fetch:
         r = _fetch(top)
         if r.returncode:
@@ -153,6 +155,11 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say):
         reading["could_not_look"] = "no %s/%s in %s" % (P.REMOTE, P.BRANCH, top)
         return
     reading["sha"] = sha
+    legacy = P.legacy_pipeline_selection()
+    if state.get("tip") != sha or state.get("legacy", False) != legacy:
+        state.update(tip=sha, done=[], legacy=legacy)
+    done = set(state.get("done", ()))
+    reds = state.setdefault("reds", {})
     store = os.path.join(P.RM_ROOT, P.DOOR_READS)
     with ExitStack() as checkout:
         try:
@@ -170,9 +177,14 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say):
         tests = [c for c in cfg.get("tests", ()) if c["test"] not in live]
         blobs = DR.tree_blobs(lambda *a: P.run(tree, *a, check=False), "HEAD")
         before = _states(store, tests, blobs)
-        todo = [c for c in tests if before[c["test"]] in ("stale", "none")]
+        stale = [c for c in tests if before[c["test"]] in ("stale", "none")]
+        todo = [c for c in tests if c["test"] not in done and (
+            before[c["test"]] in ("stale", "none") or
+            (not legacy and (before[c["test"]] == "blind" or c["test"] in reds)))]
+        for test in reds.keys() - before.keys():
+            del reds[test]
         reading.update(tests=len(tests), fresh_before=sum(v == "fresh" for v in before.values()),
-                       stale_before=len(todo), none_before=sum(v == "none" for v in before.values()),
+                       stale_before=len(stale), none_before=sum(v == "none" for v in before.values()),
                        blind=sum(v == "blind" for v in before.values()))
         timeout_s = cfg.get("timeout_s", P.CHECK_CAP_S)
         prev = reading["prev_sha"]
@@ -185,17 +197,33 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say):
                 break
             part = todo[i:i + batch]
             reading["ran"] += [c["test"] for c in part]
-            for test, _out in sorted(_run(tree, part, timeout_s).items()):
-                c = next(x for x in part if x["test"] == test)
-                again = _run(tree, [c], timeout_s)
+            failed, unmeasured = _run(tree, part, timeout_s)
+            for c in part:
+                test = c["test"]
+                if test in unmeasured:
+                    reading["unmeasured"].append(test)
+                    continue
+                if test not in failed:
+                    reds.pop(test, None)
+                    continue
+                again, unmeasured = _run(tree, [c], timeout_s)
+                if test in unmeasured:
+                    reading["unmeasured"].append(test)
+                    continue
                 if not again:
+                    reds.pop(test, None)
                     reading["flaky"].append(test)
                     say("door_reads_refresh: FLAKY %s: red in its batch, green alone (no alarm; its record is kept)"
                         % test)
                     continue
                 reading["red"].append(test)
-                fails = P.red_reading(again.get(test, "")) or ["no FAIL line"]
+                output = again[test].replace(tree.rstrip("/") + "/", "")
+                reds[test] = output
+                fails = P.red_reading(output) or ["no FAIL line"]
                 alarm(top, test, "red in the read-record refresh on %s: %s" % (span, " | ".join(fails)))
+            done.update(c["test"] for c in part)
+            state["done"] = sorted(done)
+            _write_json(state_path, state)
         after = _states(store, todo, blobs)
         reading["made_fresh"] = sum(after[c["test"]] == "fresh" for c in todo)
 

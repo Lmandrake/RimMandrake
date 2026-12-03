@@ -294,7 +294,7 @@ def run_refresh(tmp, work, **kw):
     import door_reads_refresh as RR
     alarms = []
     with refresh_env(tmp), patch.object(P, "RM_ROOT", tmp):
-        reading = RR.refresh(work, state_dir=os.path.join(tmp, "state"),
+        reading = RR.refresh(work,
                              alarm=lambda top, test, reason: alarms.append((test, reason)), **kw)
     return reading, alarms
 
@@ -319,9 +319,9 @@ def t_refresh_makes_stale_records_fresh():
         assert reading["stale_before"] == 1 and reading["ran"] == ["t_a.py"], reading
         assert reading["made_fresh"] == 1 and not alarms, (reading, alarms)
         fixtures.g("fetch", "-q", "origin", cwd=work)
-        states, _ = fresh_states(tmp, work)
+        states, RR = fresh_states(tmp, work)
         assert states == {"t_a.py": "fresh", "t_b.py": "fresh"}, states
-        assert json.loads(Path(tmp, "state", "reading.json").read_text())["sha"] == fixtures.head_of(seed)
+        assert json.loads(Path(tmp, RR.STATE, "reading.json").read_text())["sha"] == fixtures.head_of(seed)
 
 
 def t_refresh_red_raises_the_alarm_with_its_range():
@@ -391,7 +391,7 @@ def t_refresh_records_checkout_failure():
             reading, alarms = run_refresh(tmp, work)
         assert reading["sha"] == sha and not reading["ran"] and not alarms, (reading, alarms)
         assert "no space for the refresh checkout" in reading["could_not_look"], reading
-        state = Path(tmp, "state")
+        state = Path(tmp, RR.STATE)
         assert json.loads((state / "reading.json").read_text()) == reading
         assert json.loads((state / "state.json").read_text())["sha"] == first["sha"]
 
@@ -479,7 +479,7 @@ def mutants():
         (t_record_failure_never_stops_a_publish, patch.object(door_timing, "SWALLOW", ())),
         (t_no_record_from_a_fixture_by_default, patch.object(door_timing, "_holds_the_door", lambda top: True)),
         (t_refresh_makes_stale_records_fresh, patch.object(RR.DR, "freshness", lambda *a: ("fresh", None))),
-        (t_refresh_red_raises_the_alarm_with_its_range, patch.object(RR, "_run", lambda *a: {})),
+        (t_refresh_red_raises_the_alarm_with_its_range, patch.object(RR, "_run", lambda *a: ({}, set()))),
         (t_refresh_runs_only_under_the_load_line, patch.object(RR, "_load_stop", lambda: None)),
         (t_refresh_takes_no_tree_check_slot, patch.object(RR.P, "full_head_tree", tree_in_a_slot)),
         (t_refresh_retries_a_lost_fetch_race, patch.object(RR, "FETCH_TRIES", 1)),

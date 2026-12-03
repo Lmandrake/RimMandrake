@@ -13,6 +13,7 @@ record. Page: design/specs/2026-12-01-publish-door-delta/boundary.md, door_keeps
     finish(rec, result)              appends the line; never raises
 
 The line: start (UTC ISO), run (the helper's unit, else the seat), clone, lane ("independent", "wide" or "none"),
+candidate, base and changed_paths (the plan checked by the door, when available),
 slot_wait_s (the wait for a tree-check slot), tree_wait_s (the wait for an independent tree), checks ([{kind, test, s,
 wait_s, rc}]: s the check's own seconds, wait_s its wait for a check slot), pipeline_selected ({test: why}), result
 ("PUBLISHED <sha>", "REFUSED: <first line>" or "ERROR: <type>"), total_s.

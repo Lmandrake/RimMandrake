@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -313,7 +314,8 @@ print("ok")
 
 
 def t_the_door_runs_only_the_tests_a_change_touches(tmp):
-    """Two pipeline tests share a hub that imports each leaf lazily: the import closure ties both tests to both leaves.
+    """In legacy mode two pipeline tests share a hub that imports each leaf lazily.
+    The import closure ties both tests to both leaves.
     The first door run has no records and runs both; after it, a change to leaf_b runs only the test that loads it, and
     a change to the hub runs both."""
     r = repo(tmp)
@@ -332,7 +334,7 @@ def t_the_door_runs_only_the_tests_a_change_touches(tmp):
         if os.path.exists(log):
             os.unlink(log)
         buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
+        with contextlib.redirect_stdout(buf), patch.dict(os.environ, {P.LEGACY_PIPELINE_SELECTION: "1"}):
             P._run_pipeline_checks(r, changed, cfg, base=(g("rev-parse", "HEAD", cwd=r), None))
         ran = sorted(open(log).read().split()) if os.path.exists(log) else []
         return ran, buf.getvalue()

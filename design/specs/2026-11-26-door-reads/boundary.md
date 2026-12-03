@@ -34,7 +34,8 @@ most pipeline files, so the time falls less than the count.
   would shadow one the test imports from a later `sys.path` folder is not seen.
 - **a-reader-that-is-not-python.** A non-Python child aimed at the tree (other than `git` with named paths, a `git
   ls-files` that lists only names, and a short list of programs that read no file) makes the record "unknown": the
-  door keeps the import closure for it.
+  legacy selection keeps the import closure for it. The publish delta uses its observed reads and declared
+  inputs, and the tip refresh covers blind records.
 - **a-read-by-stat-only.** A test that only asks whether a repo file exists (`os.path.exists`, `os.stat`) and never
   opens it or lists its folder does not record that file. A change that adds or deletes only that file leaves the
   test out. No pipeline test was seen to do this (a census of `exists`/`isfile`/`stat` on repo paths, 2026-11-26).
@@ -58,7 +59,7 @@ most pipeline files, so the time falls less than the count.
   `hash-object --stdin-paths`), names the whole tree after `--` (nothing, or `.`), or takes a magic pathspec
   (`:(exclude)a.txt` reads every path but one). So does a `systemctl` with any other verb (`start` runs a unit, `link`
   reads a unit file) or a path argument. A git child in a subfolder reads its `-- paths`
-  under that subfolder. Then the door runs the test whenever its import closure names it.
+  under that subfolder.
 - **an-untouched-test-is-left-out.** With a record that decides, a change touches the test when it edits the test, a
   file that the test read, or a folder that the test listed. A file in a folder that is new inside a listed folder
   changes that listing too (a glob of `design/specs/*/boundary.md`, or a walk, finds it). Any other change leaves the
@@ -78,8 +79,9 @@ most pipeline files, so the time falls less than the count.
   tree never lands, or lands later, does not hide the record of the base's code (on 2026-11-27, 46 % of the door's
   selected runs were "another version", because each publish overwrote the one record of a test with its own tree's
   blobs: `design/specs/2026-11-26-slow-actions/publish_line.md`). The store keeps the newest `TREES` records of a test.
-- **the-door-runs-only-the-tests-a-change-touches.** `publish.py` runs the pipeline tests with the hook, keeps the
-  record of each green run, and leaves out a test that its import closure names only when a record that decides
+- **the-door-runs-only-the-tests-a-change-touches.** `publish.py` runs the pipeline tests with the hook and keeps the
+  record of each green run. The default selection is specified in [the publish delta boundary](../2026-12-01-publish-door-delta/boundary.md).
+  With legacy selection the door leaves out a test that its import closure names only when a record that decides
   shows the change untouched and no `inputs` glob of the test names a changed path. With no base to read, every
   test that the closure names runs, and the door says why.
 

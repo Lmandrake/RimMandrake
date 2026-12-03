@@ -4,7 +4,7 @@ Code: `src/RimMandrake/Utils/publish.py`, `src/RimMandrake/Utils/door_timing.py`
 `src/RimMandrake/Utils/run_selftests.py`, `src/RimMandrake/Utils/door_reads.py` and `src/RimMandrake/Utils/door_reads_hook/sitecustomize.py`.
 
 The door accepts a candidate commit and its changed paths. It compares the checked commit with the origin commit
-under it. Unknown inputs keep a check in scope. A comparison with an unreadable base cannot prove a failure
+under it. A comparison with an unreadable base cannot prove a failure
 pre-existing. Remote writes can still race the push. Host state and opaque child processes remain outside what
 the Python read hook can prove.
 
@@ -23,7 +23,14 @@ selection replay measures which checks run and takes no reading of their wall ti
   still refuses.
 - **directory_open_does_not_read_descendants.** Opening a directory does not count as reading its files.
   Directory listings still react to membership changes. A Git command that reads a named subtree keeps that
-  dependency. An older record that cannot tell those reads apart keeps its check in scope until it is refreshed.
+  dependency. The refresh revisits an older record that cannot tell those reads apart. Legacy door selection
+  keeps the check in scope until the refresh updates the record.
+- **publish_charges_its_own_delta.** The candidate's paths select the pipeline tests whose recorded reads
+  intersect the delta, even when an earlier landing made a record stale. The test's own path, its recorded imports,
+  and declared input globs also select it. Blind records still supply the reads they captured. An unseen input
+  needs a declaration to select its test at the door. The refresh covers blind and missing records.
+- **legacy_pipeline_selection_can_be_restored.** Set `PUBLISH_LEGACY_PIPELINE_SELECTION=1` for the previous
+  pipeline selection and refusal policy. With an unknown candidate delta the door runs the pipeline suite.
 - **a_fixture_red_stays_off_the_alarm_ledger.** A pre-existing red in a repo that does not hold the door's code
   records no publish incident, whatever root settings the process carries. A clone of this repo still records one.
 - **no_pipeline_checks_need_no_wide_slot.** A publish with zero selected pipeline tests takes the independent
@@ -36,19 +43,25 @@ selection replay measures which checks run and takes no reading of their wall ti
   The lane has `text_n()` trees; a publish takes a free one, and waits while every one is held. A tree past
   `text_n()` is removed when no publish holds it.
 - **door_keeps_a_timing_record.** Each publish appends one JSON line to the door's timing record: its start, its run,
-  its lane, its waits for a tree-check slot and for an independent tree, the seconds of each check and its wait for a
+  its lane, its checked candidate, base and paths when available, its waits for a tree-check slot and for an independent tree, the seconds of each check and its wait for a
   check slot, why each selected pipeline test was selected, and its result. A record that cannot be written prints
   one WARNING line and never stops the publish.
 - **refresh_keeps_records_fresh.** The timed refresh (`rm-door-reads-refresh.timer`) runs, on a full checkout of
-  origin/main, each pipeline test whose read records cannot decide there (a stale record, or none) and keeps a fresh
+  origin/main, each pipeline test with a stale, missing or blind record and keeps a fresh
   record of each green run, so the next wide publish leaves out the tests whose fresh record reads no changed path.
-  A stale record never decides at the door: only a record made on the same code does. The refresh takes no tree-check
+  The refresh takes no tree-check
   slot. It starts a batch of tests only while the machine's load is under its line (`machine_load_per_core` in
   `list_dispatch.json`); over the line, or with the load unreadable, it stops and says why. Its reading is
   `<RM_ROOT>/door-reads-refresh/reading.json`.
 - **refresh_red_raises_the_door_alarm.** A test red twice in the refresh (once in its batch, once alone) raises the
   publish incident (`publish:tree_red:<test>`, the alarm of a red whole-tree check on origin), with the test and the
   commit range of origin/main since the last refresh, and keeps no record.
+- **refresh_resumes_each_tip_once.** A completed attempt is checkpointed at its exact origin tip. A later run
+  resumes an interrupted tip without repeating the completed attempts. The next tip rechecks outstanding reds.
+- **publish_refuses_a_known_red_on_its_cause.** The door selects a refresh red when the delta touches a path
+  named by its failure, even when the hook missed that path. A comparable red refuses when the change touches
+  the check or a reported input. An unrelated change can pass, and a green repair can land. An unreadable
+  refresh state makes the door ask for a readable record before it can apply this rule.
 - **refresh_retries_a_lost_fetch_race.** A refresh whose fetch loses the ref update to another process in the same
   clone fetches again, three tries in all. Three lost tries, or any other fetch fault, read could not look.
 - **footer_lands_pipeline_code_once.** The footer of every detached brief tells a run to land its pipeline code once,

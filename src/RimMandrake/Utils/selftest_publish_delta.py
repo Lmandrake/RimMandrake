@@ -128,6 +128,8 @@ def t_directory_open_does_not_read_descendants():
         parsed["format"] = 3
         legacy_doc.write_text(json.dumps(parsed))
         assert DR.relation(tmp, "legacy.py", {"src/existing.txt"}, blobs, listed=set())[0] == "unknown"
+        assert DR.observed_input(tmp, "legacy.py", {"src/existing.txt"}, set()) is None
+        assert DR.freshness(tmp, "legacy.py", blobs)[0] == "blind"
         assert DR.relation(tmp, "listing.py", {"src/new.txt"}, blobs, listed={"src/new.txt"})[0] == "touched"
         fds = os.path.join(tmp, "fds.rec")
         assert hooked(root, "fds.py", fds).returncode == 0
@@ -240,6 +242,117 @@ def t_refresh_red_raises_the_door_alarm():
     SL.t_refresh_red_raises_the_alarm_with_its_range()
 
 
+def t_publish_charges_its_own_delta():
+    from selftest_door_reads import repo, write, commit
+
+    with tempfile.TemporaryDirectory() as tmp, patch.object(P, "RM_ROOT", tmp):
+        tree = repo(tmp)
+        for path in ("data/X.txt", "data/declared.txt", "side.py", "lib.py"):
+            write(tree, path, "initial\n")
+        commit(tree, "old inputs")
+        git = lambda *a: P.run(tree, *a, check=False)
+        old = DR.tree_blobs(git, "HEAD")
+        write(tree, "lib.py", "an earlier landing\n")
+        commit(tree, "earlier landing")
+        base = P.out(tree, "rev-parse", "HEAD")
+        fresh = DR.tree_blobs(git, base)
+        tests = [
+            ("fresh.py", fresh, ["R data/X.txt"], []),
+            ("stale.py", old, ["R data/X.txt", "R lib.py"], []),
+            ("stale_unrelated.py", old, ["R lib.py"], []),
+            ("blind.py", fresh, ['C {"argv":["cat","opaque"],"cwd":"."}'], []),
+            ("blind_declared.py", fresh, ['C {"argv":["cat","opaque"],"cwd":"."}'], ["data/declared.txt"]),
+            ("blind_seen.py", old, ["R data/X.txt", "R lib.py", 'C {"argv":["cat","opaque"],"cwd":"."}'], []),
+            ("importer.py", old, ["R lib.py", "R side.py"], []),
+        ]
+        cfg = {"pipeline_files": ["*.py"], "tests": []}
+        store = os.path.join(tmp, P.DOOR_READS)
+        trace = Path(tmp, "trace")
+        for test, blobs, reads, inputs in tests:
+            trace.write_text("\n".join(reads) + "\n")
+            DR.keep(store, test, trace, blobs)
+            cfg["tests"].append({"test": test, "inputs": inputs})
+        changed = ["data/X.txt", "data/declared.txt", "side.py", "blind.py"]
+        for path in changed:
+            write(tree, path, "this publish\n")
+        commit(tree, "change X, a recorded import, a declaration and a check")
+        selected = P.selected_pipeline(tree, changed, cfg, (base, None))
+        expected = {"fresh.py", "stale.py", "blind.py", "blind_declared.py", "blind_seen.py", "importer.py"}
+        assert {c["test"] for c in selected} == expected, selected
+
+
+def t_legacy_pipeline_selection_can_be_restored():
+    from selftest_door_reads import repo, write, commit
+
+    with tempfile.TemporaryDirectory() as tmp, patch.object(P, "RM_ROOT", tmp):
+        tree = repo(tmp)
+        write(tree, "check.py", "import helper\n")
+        write(tree, "helper.py", "x = 1\n")
+        commit(tree, "base")
+        base = P.out(tree, "rev-parse", "HEAD"), None
+        write(tree, "helper.py", "x = 2\n")
+        commit(tree, "edit an import without a read record")
+        cfg = {"pipeline_files": ["*.py"], "tests": [{"test": "check.py"}]}
+        with patch.dict(os.environ, {"PUBLISH_LEGACY_PIPELINE_SELECTION": ""}):
+            assert P.selected_pipeline(tree, ["helper.py"], cfg, base) == []
+            assert P.selected_pipeline(tree, None, cfg, base) == cfg["tests"]
+        with patch.dict(os.environ, {"PUBLISH_LEGACY_PIPELINE_SELECTION": "1"}):
+            assert P.selected_pipeline(tree, ["helper.py"], cfg, base) == cfg["tests"]
+
+
+def t_refresh_resumes_each_tip_once():
+    import selftest_publish_small_lane as SL
+    import door_reads_refresh as RR
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = SL.refresh_origin(tmp)
+        first, _ = SL.run_refresh(tmp, work)
+        SL.push_change(seed, "t_a.py", "import subprocess\nsubprocess.run(['cat','lib_a.py'], check=True)\n"
+                       "raise SystemExit('FAIL lib_a.py broken')\n", "blind red")
+        tip = SL.push_change(seed, "t_b.py", "import subprocess\nsubprocess.run(['cat','lib_b.py'], check=True)\n",
+                             "blind green")
+        with patch.object(RR, "_load_stop", side_effect=[None, None, "planted stop"]):
+            interrupted, alarms = SL.run_refresh(tmp, work, batch=1)
+        assert interrupted["sha"] == tip and interrupted["ran"] == ["t_a.py"] and len(alarms) == 1, interrupted
+        assert first["sha"][:12] in alarms[0][1] and tip[:12] in alarms[0][1], alarms
+        resumed, alarms = SL.run_refresh(tmp, work)
+        assert resumed["ran"] == ["t_b.py"] and not alarms, (resumed, alarms)
+        repeated, alarms = SL.run_refresh(tmp, work)
+        assert not repeated["ran"] and not alarms, (repeated, alarms)
+        SL.push_change(seed, "lib_b.py", "B = 2\n", "advance with the blind green record")
+        advanced, alarms = SL.run_refresh(tmp, work)
+        assert advanced["ran"] == ["t_a.py", "t_b.py"] and len(alarms) == 1, (advanced, alarms)
+
+
+def t_publish_refuses_a_known_red_on_its_cause():
+    import selftest_publish_small_lane as SL
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = SL.refresh_origin(tmp)
+        SL.push_change(seed, "t_a.py", "import subprocess\n"
+                       "value = subprocess.check_output(['cat','lib_a.py'])\n"
+                       "if b'A = 1' not in value: raise SystemExit('FAIL lib_a.py has a bad value')\n", "blind read")
+        SL.run_refresh(tmp, work)
+        SL.push_change(seed, "lib_a.py", "A = 2\n", "land a blind failure")
+        reading, alarms = SL.run_refresh(tmp, work)
+        assert reading["red"] == ["t_a.py"] and len(alarms) == 1, (reading, alarms)
+        with SL.refresh_env(tmp), patch.object(P, "RM_ROOT", tmp):
+            fixtures.script(seed, "lib_b.py", "B = 3\n")
+            error, log = fixtures.publish_call(seed, ["lib_b.py"])
+            assert error is None and "PUBLISHED " in log, (error, log)
+            fixtures.script(seed, "lib_a.py", "A = 3\n")
+            error, log = fixtures.publish_call(seed, ["lib_a.py"])
+            assert error and "lib_a.py has a bad value" in error, (error, log)
+            fixtures.script(seed, "lib_a.py", "A = 1\n")
+            error, log = fixtures.publish_call(seed, ["lib_a.py"])
+            assert error is None and "PUBLISHED " in log, (error, log)
+            state = Path(tmp, P.DOOR_REFRESH_STATE)
+            state.write_text("{")
+            fixtures.script(seed, "lib_b.py", "B = 4\n")
+            error, log = fixtures.publish_call(seed, ["lib_b.py"])
+            assert error and str(state) in error and "rerun" in error, (error, log)
+
+
 def t_refresh_retries_a_lost_fetch_race():
     import selftest_publish_small_lane as SL
     SL.t_refresh_retries_a_lost_fetch_race()
@@ -251,7 +364,7 @@ def t_footer_lands_pipeline_code_once():
 
 
 def mutants():
-    relation, tree_selection = DR.relation, P.tree_selection
+    relation, tree_selection, records = DR.relation, P.tree_selection, DR.records
 
     def select_without_restore(*args, **kwargs):
         return [c for c in tree_selection(*args, **kwargs) if not c["test"].endswith("selftest_proof_restore_check.py")]
@@ -268,9 +381,11 @@ def mutants():
              side_effect=lambda t, b, red, *args, **kwargs: ([(c, o, "uncompared") for c, o, _ in red], []))),
         (t_directory_open_does_not_read_descendants, patch.object(DR, "relation", side_effect=treat_directory_as_tree)),
         (t_no_pipeline_checks_need_no_wide_slot, patch.multiple(
-            P, pipeline_scope=lambda *a: True, selected_pipeline=lambda *a: [{"test": "ledger_check.py"}])),
-        (t_wide_publish_waits_for_a_tree_check_slot, patch.object(P, "text_only", return_value=True)),
+            P, pipeline_cfg=lambda *a: {"tests": []}, takes_wide_slot=lambda *a: True)),
+        (t_wide_publish_waits_for_a_tree_check_slot, patch.object(P, "takes_wide_slot", return_value=False)),
         (t_a_fixture_red_stays_off_the_alarm_ledger, patch.object(P, "holds_the_door", return_value=True)),
+        (t_publish_charges_its_own_delta, patch.object(DR, "records", side_effect=lambda store, test:
+            [] if test == "stale.py" else records(store, test))),
     ):
         with plant:
             try:
@@ -289,6 +404,8 @@ def main():
         t_a_fixture_red_stays_off_the_alarm_ledger, t_small_publish_passes_held_slots,
         t_independent_trees_never_shared, t_door_keeps_a_timing_record, t_refresh_keeps_records_fresh,
         t_refresh_red_raises_the_door_alarm, t_refresh_retries_a_lost_fetch_race, t_footer_lands_pipeline_code_once,
+        t_publish_charges_its_own_delta, t_legacy_pipeline_selection_can_be_restored,
+        t_refresh_resumes_each_tip_once, t_publish_refuses_a_known_red_on_its_cause,
     ):
         test()
         print("PASS", test.__name__, flush=True)

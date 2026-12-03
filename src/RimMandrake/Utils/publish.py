@@ -1269,9 +1269,16 @@ def door_checks(top, changed, *, landing=None, forms=None):
     clone = is_clone_top(top)
     rev, what = (landing or landing_rev(top)) if clone else ("HEAD", "working tree")
     base = door_base(top, rev) if clone else (None, "no committed origin")
+    legacy = legacy_pipeline_selection()
     if clone and base[0] and changed is not None:
         delta = run(top, "diff", "--name-only", "--no-renames", "-z", base[0], rev, check=False)
-        changed = sorted(set(changed) | set(filter(None, delta.stdout.split("\0")))) if not delta.returncode else None
+        if delta.returncode:
+            changed = None
+        else:
+            paths = set(filter(None, delta.stdout.split("\0")))
+            changed = sorted(paths.union(changed) if legacy else paths)
+    DT = _door_timing()
+    DT.note(candidate=rev, base=base[0], changed_paths=changed)
     skip_pipe = os.environ.get("RM_PUBLISH_SKIP_PIPELINE_CHECKS", "").strip()
     if cfg and changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ())):
         if not pipeline_scope(changed, pcfg) and (not clone or
@@ -1279,19 +1286,19 @@ def door_checks(top, changed, *, landing=None, forms=None):
             return
     if clone and run(top, "diff", "--quiet", rev, "--", TREE_CHECKS, PIPELINE_TESTS, check=False).returncode:
         planning = selection_tree(top, rev)
-    elif clone and pipeline_scope(changed, pcfg) and not skip_pipe:
+    elif clone and legacy and pipeline_scope(changed, pcfg) and not skip_pipe:
         planning = selection_tree(top, rev)
     else:
         planning = contextlib.nullcontext(top)
     with planning as tree:
         cfg, pcfg = _committed(tree, TREE_CHECKS), pipeline_cfg(tree)
-        in_pipeline = pipeline_scope(changed, pcfg)
+        in_pipeline = pipeline_scope(changed, pcfg) if legacy else bool(pcfg and changed != [])
         if in_pipeline and skip_pipe:
             print("pipeline checks SKIPPED by RM_PUBLISH_SKIP_PIPELINE_CHECKS: %s" % skip_pipe)
-        selected = selected_pipeline(tree, changed, pcfg, base) if in_pipeline and not skip_pipe else []
-    is_text = cfg and text_only(changed, cfg.get("skip_when_only", ()), pcfg.get("pipeline_files", ()) if pcfg else ())
+        selected = selected_pipeline(tree, changed, pcfg, base, rev) if in_pipeline and not skip_pipe else []
+    is_text = (legacy or not selected) and cfg and text_only(
+        changed, cfg.get("skip_when_only", ()), pcfg.get("pipeline_files", ()) if pcfg else ())
     wide = takes_wide_slot(len(selected), bool(is_text))
-    DT = _door_timing()
     DT.note(lane="wide" if wide else "independent")
     if wide:
         import treecheck_slots
@@ -1311,7 +1318,7 @@ def door_checks(top, changed, *, landing=None, forms=None):
         with checkout if clone else contextlib.nullcontext(top) as tree:
             _run_selected_tree(tree, changed, _committed(tree, TREE_CHECKS), base, committed=clone, forms=forms)
             if selected:
-                run_selected_pipeline(tree, selected, pcfg, base, committed=clone, forms=forms)
+                run_selected_pipeline(tree, selected, pcfg, base, committed=clone, forms=forms, changed=changed)
 
 
 def takes_wide_slot(n_selected, is_text):
@@ -1426,8 +1433,7 @@ def pipeline_checks(top, changed, gate=None):
     cfg = pipeline_cfg(top)
     if changed is None:     # no origin/main to diff against: what the change touches is unknown, so nothing is skipped
         print("pipeline checks: the change set is unknown (no origin/main here), so every pipeline test runs")
-    elif not any(fnmatch.fnmatch(p, g) for p in changed for g in cfg.get("pipeline_files", ())) \
-            and not _any_change_hit(changed, cfg):
+    elif legacy_pipeline_selection() and not pipeline_scope(changed, cfg):
         return 0.0
     if gate is not None:
         gate.take("pipeline checks")                     # a no-op when this publish's tree checks hold a slot already
@@ -1440,6 +1446,12 @@ def pipeline_checks(top, changed, gate=None):
 
 
 DOOR_READS = "door-reads"     # under RM_ROOT: each pipeline test's records of its last green runs, one per tree (door_reads.py)
+DOOR_REFRESH_STATE = os.path.join("door-reads-refresh", "state.json")
+LEGACY_PIPELINE_SELECTION = "PUBLISH_LEGACY_PIPELINE_SELECTION"
+
+
+def legacy_pipeline_selection():
+    return os.environ.get(LEGACY_PIPELINE_SELECTION) == "1"
 
 
 def _door_timing():
@@ -1494,11 +1506,11 @@ def narrow_by_reads(top, sel, changed, base, cfg):
     return keep
 
 
-def _gained_or_lost(top, base):
+def _gained_or_lost(top, base, rev="HEAD"):
     """-> the paths that HEAD adds or deletes against `base` (a rename is both: --no-renames), which a `git ls-files`
     listing sees, and the old path of a rename, which `changed` (git's rename detection) lacks; None when git cannot
     say, and then door_reads.relation counts every changed path as added."""
-    r = run(top, "diff", "--no-renames", "--name-status", "-z", base, "HEAD", check=False)
+    r = run(top, "diff", "--no-renames", "--name-status", "-z", base, rev, check=False)
     if r.returncode:
         return None
     f = (r.stdout or "").split("\0")
@@ -1510,13 +1522,63 @@ def pipeline_scope(changed, cfg):
                 for p in changed for g in cfg.get("pipeline_files", ())) or _any_change_hit(changed, cfg)))
 
 
-def selected_pipeline(top, changed, cfg, base):
-    return narrow_by_reads(top, pipeline_selection(top, changed, cfg), changed, base, cfg)
+def pipeline_delta(store, tests, changed, listed, reds=None, top=""):
+    """Yield (check, reason) for each test with evidence that the candidate delta touches an input."""
+    from shared_lists import row_name
+
+    DR = _door_reads()
+    paths = set(changed) | set(listed or ())
+    names = paths if listed is None else set(listed)
+    reds = reds or {}
+    for c in tests:
+        test = c["test"]
+        row = os.path.join(PIPELINE_TESTS, "tests", row_name(test))
+        if test in paths or row in paths:
+            yield c, "the change edits the test or its registration"
+        elif any(fnmatch.fnmatchcase(p, g) for g in c.get("inputs", ()) for p in paths):
+            yield c, "an inputs glob of its row names a changed path"
+        elif test in reds and reported_red_input(top, reds[test], paths):
+            yield c, "the change touches a path reported by the refresh red"
+        else:
+            why = DR.observed_input(store, test, paths, names)
+            if why:
+                yield c, why
 
 
-def run_selected_pipeline(top, selected, cfg, base, *, committed, forms=None):
+def refresh_reds():
+    """The most recent confirmed refresh reds, retained until a green refresh or removal of the test."""
+    path = os.path.join(RM_ROOT, DOOR_REFRESH_STATE)
+    try:
+        with open(path, encoding="utf-8") as f:
+            reds = json.load(f).get("reds", {})
+        if not isinstance(reds, dict) or not all(isinstance(output, str) for output in reds.values()):
+            raise ValueError("the red readings must map test paths to their output")
+        return reds
+    except FileNotFoundError:
+        pass  # no refresh has recorded reds on this machine yet
+    except (OSError, ValueError, AttributeError) as e:
+        raise Refuse("could not read the refresh reds at %s: %s. Restore access or refresh the record, then rerun "
+                     "./publish." % (path, e)) from e
+    return {}
+
+
+def selected_pipeline(top, changed, cfg, base, rev="HEAD"):
+    if legacy_pipeline_selection() or changed is None or not base[0]:
+        return narrow_by_reads(top, pipeline_selection(top, changed, cfg), changed, base, cfg)
+    listed = _gained_or_lost(top, base[0], rev)
+    store = os.path.join(RM_ROOT, DOOR_READS)
+    tests = pipeline_selection(top, None, cfg)
+    DT, selected = _door_timing(), []
+    for c, why in pipeline_delta(store, tests, changed, listed, refresh_reds(), top):
+        DT.selected(c["test"], "touched: " + why)
+        selected.append(c)
+    print("pipeline checks: the publish's delta selects %d of %d tests" % (len(selected), len(tests)))
+    return selected
+
+
+def run_selected_pipeline(top, selected, cfg, base, *, committed, forms=None, changed=None):
     return _run_tree_checks(top, {"checks": selected, "timeout_s": cfg.get("timeout_s", CHECK_CAP_S)},
-                            what="pipeline check", base=base, committed=committed, forms=forms)
+                            what="pipeline check", base=base, committed=committed, forms=forms, changed=changed)
 
 
 def _run_pipeline_checks(top, changed, cfg, base=(None, "not asked"), committed=False):
@@ -1524,7 +1586,7 @@ def _run_pipeline_checks(top, changed, cfg, base=(None, "not asked"), committed=
     if not sel:
         print("pipeline checks: no pipeline test read a changed path")
         return 0.0
-    return run_selected_pipeline(top, sel, cfg, base, committed=committed)
+    return run_selected_pipeline(top, sel, cfg, base, committed=committed, changed=changed)
 
 
 def door_base(top, rev="HEAD"):
@@ -2299,9 +2361,15 @@ def changed_red_input(top, c, output, changed):
     """A changed check or a changed path cited by its failure still owns the red."""
     if changed is None:
         return True
-    if set(changed) & door_inputs(top, c["test"]):
+    if c["test"] in changed or set(changed) & door_inputs(top, c["test"]):
         return True
-    diagnostic = "\n".join(red_reading(output, n=len(output.splitlines()))).replace(top.rstrip("/") + "/", "")
+    return reported_red_input(top, output, changed)
+
+
+def reported_red_input(top, output, changed):
+    diagnostic = "\n".join(red_reading(output, n=len(output.splitlines())))
+    if top:
+        diagnostic = diagnostic.replace(top.rstrip("/") + "/", "")
     return any(re.search(r"(?<![\w.-])" + re.escape(path) + r"(?![\w./-])", diagnostic)
                for p in changed for path in (p, p.removeprefix("src/"), os.path.basename(p)))
 
@@ -2383,7 +2451,7 @@ def nightly_door_checks(top):
 
 
 def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, changed=None, *, forms=None,
-                     nightly=False):
+                     nightly=False, unmeasured=None):
     """Run a set of checks and distinguish comparable reds on the origin commit."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import progress_guard       # a hung check ends on no progress; a slow one on a loaded machine does not
@@ -2452,6 +2520,8 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
             res[i] = one(c)
     wall = time.monotonic() - t0
     slow = [(c["test"], o) for c, rc, o, _t in res if rc is None]
+    if unmeasured is not None:
+        unmeasured.update(t for t, _ in slow)
     for c, _rc, o, _t in res:   # a shadow check is shown, never refused
         if c.get("shadow") and not nightly:
             print("shadow %s %s: %s" % (what, c["test"], (o.strip().splitlines() or ["(no output)"])[-1]))
@@ -2487,10 +2557,14 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
             red, pre = split_pre_existing(top, base, other_red, compare_one, committed=committed, flaky=flaky,
                                          whole_tree=what == "tree check")
         red.extend((c, o, "the test must name a fixture") for c, o, _rc in settings_red)
-        if what == "tree check":
+        known_reds = refresh_reds() if pre and what == "pipeline check" and not legacy_pipeline_selection() else {}
+        if what == "tree check" or known_reds:
             unrelated = []
             for c, o, note in pre:
-                if changed_red_input(top, c, o, changed):
+                prior = known_reds.get(c["test"])
+                if (what == "tree check" or prior is not None) and (
+                    changed_red_input(top, c, o, changed) or (prior and reported_red_input(top, prior, changed))
+                ):
                     red.append((c, o, note + "; the change touches its check or reported input"))
                 else:
                     unrelated.append((c, o, note))

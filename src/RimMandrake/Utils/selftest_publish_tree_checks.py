@@ -204,7 +204,7 @@ def pipe_repo(tmp, name, base_faults, after_faults, remote=True, new_test=False)
     """-> a work clone whose origin/main holds pipe.py with base_faults and whose HEAD commit makes it after_faults."""
     up = os.path.join(tmp, name + "_up")
     shared_lists.write_pipeline_tests(up, {"timeout_s": 30, "pipeline_files": ["src/*.py"],
-                                           "tests": [{"test": "src/selftest_pipe.py"}]})
+                                           "tests": [{"test": "src/selftest_pipe.py", "inputs": ["src/pipe.py"]}]})
     script(up, os.path.join("src", "pipe.py"), "FAULTS = %r\n" % (base_faults,))
     if not new_test:
         script(up, os.path.join("src", "selftest_pipe.py"), PIPE_TEST)

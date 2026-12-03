@@ -18,8 +18,8 @@ a green run the record is kept, with the git blob of every path it read.
 A record decides only while the code it ran is unchanged: every .py file it read must have the same blob at the base;
 the newest such record decides. A plain `git ls-files` reads the names under its pathspec, not the files: only a path
 that the change adds or deletes there touches it (a rename is both).
-Else, and when there is no record, or the record holds a read the hook cannot see, the answer is "unknown" and the door
-keeps its import closure for that test. Page: design/specs/2026-11-26-door-reads/boundary.md.
+The legacy relation returns "unknown" for a stale, missing or blind record. The publish delta also looks for
+positive intersections in those records' observed reads. Page: design/specs/2026-12-01-publish-door-delta/boundary.md.
 """
 import hashlib
 import fnmatch
@@ -356,23 +356,30 @@ def _in_listing(p, lists):
     return None
 
 
-def _deciding(store, test, blobs):
-    """-> (the newest kept record of `test` whose .py blobs all match `blobs`, None), or (None, why) when none does:
-    the first reason a newer record could not decide, else "no record of a green run yet"."""
-    paths = records(store, test) + [_path(store, test)]
-    b = blobs[0]
-    first = None
-    for path in paths:
+def _documents(store, test):
+    """Yield each readable record or its error, newest first, including the old single-record file."""
+    for path in records(store, test) + [_path(store, test)]:
         try:
             with open(path, encoding="utf-8") as f:
                 doc = json.load(f)
         except FileNotFoundError:
             continue
         except (OSError, ValueError) as e:
-            first = first or "its record cannot be read: %s" % e
+            yield None, "its record cannot be read: %s" % e
             continue
-        if doc.get("format") not in FORMATS or doc.get("test") != test:
-            first = first or "its record is of another format or test"
+        if not isinstance(doc, dict) or doc.get("format") not in FORMATS or doc.get("test") != test:
+            yield None, "its record is of another format or test"
+            continue
+        yield doc, None
+
+
+def _deciding(store, test, blobs):
+    """-> (the newest kept record of `test` whose .py blobs all match `blobs`, None), or (None, why) when none does."""
+    b = blobs[0]
+    first = None
+    for doc, why in _documents(store, test):
+        if doc is None:
+            first = first or why
             continue
         other = next((p for p, blob in (doc.get("files") or {}).items() if p.endswith(".py") and b.get(p) != blob),
                      None)
@@ -393,6 +400,9 @@ def freshness(store, test, blobs):
         return ("none" if why == "no record of a green run yet" else "stale"), why
     if doc.get("unknown"):
         return "blind", "its record holds a read the hook cannot see (%s)" % doc["unknown"][0]
+    if doc["format"] < 4 and any(blob is None and path in blobs[1]
+                                 for path, blob in (doc.get("files") or {}).items()):
+        return "blind", "its older record cannot tell a directory open from a Git subtree read"
     return "fresh", None
 
 
@@ -407,12 +417,26 @@ def relation(store, test, changed, blobs, listed=None):
         return "unknown", why
     if doc.get("unknown"):
         return "unknown", "its record holds a read the hook cannot see (%s)" % doc["unknown"][0]
-    files, dirs = doc.get("files") or {}, doc.get("dirs") or {}
     changed = set(changed) | set(listed or ())
     names_changed = changed if listed is None else set(listed)
-    git_paths = doc.get("git_paths") or ()
     if test in changed:
         return "touched", "the change edits the test itself"
+    return _intersection(doc, changed, names_changed)
+
+
+def observed_input(store, test, changed, names_changed):
+    """Return the reason a recorded read intersects this delta, including reads in stale and blind records."""
+    for doc, _why in _documents(store, test):
+        if doc is not None:
+            answer, why = _intersection(doc, changed, names_changed)
+            if answer == "touched":
+                return why
+    return None
+
+
+def _intersection(doc, changed, names_changed):
+    files, dirs = doc.get("files") or {}, doc.get("dirs") or {}
+    git_paths = doc.get("git_paths") or ()
     for p in changed:
         if p in files:
             return "touched", "it read %s" % p
