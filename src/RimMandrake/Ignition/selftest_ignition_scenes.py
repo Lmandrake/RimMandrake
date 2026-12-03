@@ -7,6 +7,7 @@ A live check that has only run on a good game proves nothing. For each scene mod
   wiring    collect() runs against a recording fake session: every reading that decide() needs is read live (no row can
             stay "never read"), every map or comp path is on the runtime surface, every staged def is vanilla (verified
             in RimSage, VANILLA below) or a def/fixture the surface promises
+            and no Wear order targets an apparel that the SHIP Cherry Picker list cuts (Cherry Picker skips that Wear)
   green     decide(GOOD): every row PASS (a game with the behaviour passes)
   absent    decide(every reading absent): the verdict is FAIL (the mod loaded with its behaviour missing is red)
   blind     decide(every reading unread): no row PASS and no row FAIL (a game that could not look decides nothing)
@@ -30,6 +31,11 @@ SCENES_DIR = os.path.join(HERE, "scenes")
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SCENES_JSON = os.path.join(REPO, "design", "concepts", "Ignition", "scenes.json")
 PAGE = os.path.join(REPO, "design", "concepts", "Ignition", "version", "runtime_surface.md")
+# Every test tier loads Cherry Picker with the SHIP cut list (modset_builder.CHERRY). Cherry Picker 1.6 patches
+# Pawn_ApparelTracker.Wear (Patch_Wear) and skips the Wear of a cut apparel, with no log line: a scene that orders a cut
+# apparel worn waits for a thing the game refuses (RIMMANDRAKE_FIND_MASK_WEAR_SILENTLY_FAILS_ON_IGNITION_SMALL_LIST: the
+# placed Apparel_GasMask was never worn). A cut gun or building still equips and places, so only the Wear is checked.
+CHERRY_SHIP = os.path.join(REPO, "infrastructure", "state", "cherrypicker", "CherryPicker.SHIP.xml")
 sys.path.insert(0, SCENES_DIR)
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 import common as K  # noqa: E402
@@ -45,6 +51,34 @@ VANILLA = {"Campfire", "WindTurbine", "Plant_Grass", "ElectricSmelter",
            "Plant_Bush", "Plant_Potato", "Plasteel", "PowerConduit", "Soil", "Steel", "Turret_MiniTurret",
            "VanometricPowerCell", "Villager", "Wait", "Wall", "WaterShallow", "WoodLog", "Wear", "Equip", "AttackStatic",
            "ClearSnow"}
+
+
+_CUT = None
+
+
+def cut_defs():
+    """The def names that the SHIP Cherry Picker list cuts (its keys are `<DefType>/<defName>`)."""
+    global _CUT
+    if _CUT is None:
+        import xml.etree.ElementTree as ET
+        keys = ET.parse(CHERRY_SHIP).getroot().find("./ModSettings/keys")
+        if keys is None:
+            raise RuntimeError("%s holds no ModSettings/keys: the cut list cannot be read" % CHERRY_SHIP)
+        _CUT = frozenset(li.text.split("/", 1)[1] for li in keys.findall("li") if li.text and "/" in li.text)
+    return _CUT
+
+
+def worn_cut_defs(sess):
+    """The cut defs that a scene orders worn: a Wear job whose target is a placed thing of a def on the cut list."""
+    bound = {k.get("bind"): a[0] for verb, a, k in sess.acts if verb == "place" and a and k.get("bind")}
+    out = []
+    for verb, a, k in sess.acts:
+        job = a[1] if len(a) > 1 else k.get("job")
+        if verb == "job" and job == "Wear":
+            d = bound.get(k.get("target"))
+            if d in cut_defs() and d not in out:
+                out.append(d)
+    return out
 
 
 def load(path):
@@ -282,6 +316,9 @@ def check_module(m, page_text, out):
     for d in sorted(x for x in sess.defs if x):
         if d not in VANILLA | set(getattr(m, "VANILLA_VERIFIED", ())) and d not in S.DEFS and d not in S.FIXTURES:
             bad.append("wiring: staged def %s is neither verified vanilla nor promised by the surface" % d)
+    for d in worn_cut_defs(sess):
+        bad.append("wiring: a Wear order targets %s, which the SHIP Cherry Picker list cuts; every test tier loads that "
+                   "list, and Cherry Picker skips the Wear: stage an apparel the shipped game keeps" % d)
     for target, path in sess.reads:
         if not component_path_allowed(target, str(path)):
             problem = "wiring: component path %s on %s is outside the runtime surface" % (path, target)

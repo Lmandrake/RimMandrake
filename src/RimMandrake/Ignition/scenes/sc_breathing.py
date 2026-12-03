@@ -11,8 +11,9 @@ each with a breathable refuge at x 28. L0 smoke: RM_IgnitionFixture_SmokeField (
 RM_IgnitionFixture_GasHold_ToxGas at (8,9). L2 weather smoke: RM_IgnitionFixture_WeatherBank at (8,15). L3 native
 BlindSmoke only: RM_IgnitionFixture_GasHold_BlindSmoke under bu (20,20). L4 overlap: a SmokeField centred (8,27) and a GasHold
 BlindSmoke under ou (6,26). L5 clear air. Colonists start 8 cells east of their exposure cell (clean), the mask wearer and the
-goggles wearer put on a placed Apparel_GasMask / RM_SmokeGoggles (Wear), then every compared pawn walks the same 8 cells in
-(Goto) and is held there (Wait): u unprotected (also the smoke lethality arm), m mask, g goggles, r the retreat arm, gu gas
+goggles wearer put on a placed Apparel_VacsuitHelmet (the sealed mask the shipped game keeps: the SHIP Cherry Picker
+list cuts Apparel_GasMask and Apparel_ClothMask, and Cherry Picker skips their Wear) / RM_SmokeGoggles (Wear), then
+every compared pawn walks the same 8 cells in (Goto) and is held there (Wait): u unprotected (also the smoke lethality arm), m mask, g goggles, r the retreat arm, gu gas
 (the gas lethality arm), wu weather, bu BlindSmoke, ou overlap, cu clear. A Mech_Militor l is placed in the field. Workers
 w (field edge) and cw (clear lane, same cell) are never commanded. r's retreat order is issued the poll after its warning
 (polled every 150 ticks); after it reads recovered (episodeOpen false) it is walked back in and must warn again. Rows:
@@ -40,7 +41,7 @@ import surface as S  # noqa: E402
 
 BAR, SCENE, FEATURE = "breathing", "sc_breathing", "breathingAndEyesEnabled"
 STATION = dict(size=(31, 37), margin=4)
-VANILLA_VERIFIED = {"Granite", "Wall", "BlocksGranite", "Colonist", "Mech_Militor", "Apparel_GasMask"}
+VANILLA_VERIFIED = {"Granite", "Wall", "BlocksGranite", "Colonist", "Mech_Militor", "Apparel_VacsuitHelmet"}
 REFUGE_X = 28
 # pawn -> exposure cell (walkers start 8 cells east of it)
 WALK = {"u": (6, 2), "m": (7, 2), "g": (8, 2), "r": (6, 4), "gu": (9, 9), "wu": (8, 14), "bu": (20, 20), "ou": (6, 26),
@@ -139,11 +140,12 @@ def collect(s, rd):
     for p in ("u", "m", "g", "cu"):
         rd.read(p + ".base_dose", p, _b("dose"))
         rd.read(p + ".base_eye", p, _b("eyeIrritant"))
-    s.act.place("Apparel_GasMask", at=rd.at((WALK["m"][0] + 8, WALK["m"][1])), bind="mask")
+    s.act.place("Apparel_VacsuitHelmet", at=rd.at((WALK["m"][0] + 8, WALK["m"][1])), bind="mask")
     s.act.place("RM_SmokeGoggles", at=rd.at((WALK["g"][0] + 8, WALK["g"][1])), bind="goggles")
     s.act.job("m", "Wear", target="mask")
     s.act.job("g", "Wear", target="goggles")
-    K.play(s, 300)
+    # the helmet's EquipDelay 4 s is 240 ticks, plus the delay of a worn headwrap that it replaces; 600 leaves twice that
+    K.play(s, 600)
     # diagnostic, no row: whether the mask was put on (b4: m.bp read 0 at +300 while the goggles were on)
     rd.read("diag.m_job", "m", "jobs.curJob.def.defName")
     rd.pos("diag.mask_at", "mask")
