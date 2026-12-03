@@ -1,19 +1,26 @@
+{
+ "biome": "SUBJECTS_art_eval_shadow_murrincatch_redraw_20261202",
+ "html": "Transient/biome_ffar/art_eval_shadow_murrincatch_redraw_20261202_sheet_2026-12-03.html",
+ "decisions": "Transient/biome_ffar/art_eval_shadow_murrincatch_redraw_20261202_sheet_2026-12-03.decisions.json",
+ "wrote_decisions": true,
+ "gate": "PASS v1",
+ "snapshot": "infrastructure/state/art/sheets/art_eval_shadow_murrincatch_redraw_20261202_sheet_2026-12-03.snapshot.json",
+ "snapshotId": "7ae023a6e115869b",
+ "census_rows": 1,
+ "rows": 1,
+ "ruled_rows_gone_kept_in_snapshot": [],
+ "collapsed_ruled_elsewhere": 0,
+ "dropped_all_ruled": [],
+ "canon_rows": 0,
+ "canon_rows_with_images": 0,
+ "canon_rows_with_must_show": 0,
+ "linked_rows": 0,
+ "prefilled_sit1": 0,
+ "no_art": [],
+ "sets": 14,
+ "images": 960
+}
 
 --- stderr ---
-Traceback (most recent call last):
-  File "/home/mandrake/rm/runs/clones/MURRINCATCH_REDRAW_KEPT_BUT_OUTSHONE.det/src/RimMandrake/Utils/art/art_sheet.py", line 4129, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/home/mandrake/rm/runs/clones/MURRINCATCH_REDRAW_KEPT_BUT_OUTSHONE.det/src/RimMandrake/Utils/art/art_sheet.py", line 4078, in main
-    cpath, key = subjects_census(a.name, a.subjects, a.jobs, a.label, a.lead, a.reopen,
-                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                 load_question(a.question) if a.question else None, a.hide_sets,
-                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                 json.loads(Path(a.references).read_text()) if a.references else None)
-                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/mandrake/rm/runs/clones/MURRINCATCH_REDRAW_KEPT_BUT_OUTSHONE.det/src/RimMandrake/Utils/art/art_sheet.py", line 3868, in subjects_census
-    R = scale_panel.Resolver()
-  File "/home/mandrake/rm/runs/clones/MURRINCATCH_REDRAW_KEPT_BUT_OUTSHONE.det/src/RimMandrake/Utils/art/scale_panel.py", line 130, in __init__
-    self.db = sqlite3.connect(str(db_path))
-              ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-sqlite3.OperationalError: unable to open database file
+/home/mandrake/rm/runs/clones/RIMMANDRAKE_SHOW_MURRINCATCH_SWAP_SHEET_ON_ARCHMAGI.det/src/RimMandrake/Utils/art/art_sheet.py:2613: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = [q for q in Image.open(f).convert("RGBA").getdata() if q[3] > 8]

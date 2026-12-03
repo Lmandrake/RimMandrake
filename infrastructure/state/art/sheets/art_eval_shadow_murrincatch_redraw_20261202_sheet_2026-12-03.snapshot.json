@@ -1,0 +1,131 @@
+{
+ "biome": "SUBJECTS_art_eval_shadow_murrincatch_redraw_20261202",
+ "built": "2026-12-03T08:41:54-0800",
+ "census": "Transient/biome_ffar/art_eval_shadow_murrincatch_redraw_20261202.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_MurrinCatch": {
+   "columns": {
+    "A": {
+     "single": "b91048586294e0b5c775652d1c27955bf0442a67aa9250bd5309df58ae7c0944"
+    },
+    "B": {
+     "single": "94ddb6a01d13b31cd934613b7d7ddb5da00b27d2266583f71cd3b4b5ddc9ffd4"
+    },
+    "C": {
+     "single": "848eea3e71d32536310abb125922650579e3af0a783e7c4d06321b370723430b"
+    },
+    "D": {
+     "east": "525cb84dc809f9085efbc2a35234d3632069a90671247ec1228f0f4e152bc0a7",
+     "north": "5d78aaa13fcbbad3c987ebe073653269a9ae6f5c67a1a522311d0ba8c6857604",
+     "south": "a72c4108fda4fc03ecd5650dc6e6cf74c6f380f3555369ee09a9553bb9d2aa3b"
+    },
+    "E": {
+     "east": "525cb84dc809f9085efbc2a35234d3632069a90671247ec1228f0f4e152bc0a7",
+     "north": "b24c18798cc8d5edd36f3883ac8975f6e2ed6c386a1067a5725c044070b942a2",
+     "south": "f0e089bc72779ab01d5ccecaf3a77389e8a2a3784f056306dfe70bb180aa862c"
+    },
+    "F": {
+     "north": "bc17efa9ae7e275d3bb213833656579671a4735750ae0a58b31bd78063407c17",
+     "south": "4d98de89ef2af3489eacd85ad3e57d9a9a5d198c6550cb4645153bf35a278e14"
+    },
+    "G": {
+     "north": "252c00ab54b46f4c5d0945104d98bb9e686cca74d39eb6337c56dfa001b68106",
+     "south": "c1399322830b49cda9a4e89e46141831d7b9e95003106beaae17b2eabe06426c"
+    },
+    "H": {
+     "east": "033853752df32752d5c36641bb851c83c50ebe1dc938dd40223c64a14d7dee7c",
+     "north": "c46861b70ddd843c42942d4cd4df2867551629d7ac19f80c71783cd8744a3541",
+     "south": "a1a6cbfae0d1626b065e91f3030f6bb69bce9fa353d9ec4522ecb45ecabb6436"
+    },
+    "I": {
+     "east": "bd224b827f1942abda6ef840603fa57204ac26fc7680707737e7a1a3b4aaca8c",
+     "north": "f90c8e25074735c179a4cb424a32c00c061e9f778cb4edae2b4a784e270f45a6",
+     "south": "22fdd11c154c2264da21ef263739a283d1b1cdef5115e0ceccbda2c9d699f6e9"
+    },
+    "J": {
+     "east": "525cb84dc809f9085efbc2a35234d3632069a90671247ec1228f0f4e152bc0a7",
+     "north": "b5c937a64a38cd0d9b97e80dd5733d58b85c156f02b10768fb803bed64c4bcba",
+     "south": "2933600dfd802d9f76cc9b386765c854cb28a1dd4b39df115628cbcab98ebd8d"
+    },
+    "K": {
+     "east": "525cb84dc809f9085efbc2a35234d3632069a90671247ec1228f0f4e152bc0a7",
+     "north": "12e7ed08c34dc7666330a038e865fe7dba2011df2b9dc4effac11a89dfd70c6c",
+     "south": "d71755d71d6c4151648d5a2d0bae3cbc190c85069b074174f1e398f2b06f3c33"
+    },
+    "L": {
+     "east": "033853752df32752d5c36641bb851c83c50ebe1dc938dd40223c64a14d7dee7c",
+     "north": "c46861b70ddd843c42942d4cd4df2867551629d7ac19f80c71783cd8744a3541",
+     "south": "a1a6cbfae0d1626b065e91f3030f6bb69bce9fa353d9ec4522ecb45ecabb6436"
+    },
+    "M": {
+     "east": "525cb84dc809f9085efbc2a35234d3632069a90671247ec1228f0f4e152bc0a7",
+     "north": "b5c937a64a38cd0d9b97e80dd5733d58b85c156f02b10768fb803bed64c4bcba",
+     "south": "2933600dfd802d9f76cc9b386765c854cb28a1dd4b39df115628cbcab98ebd8d"
+    },
+    "N": {
+     "east": "bd224b827f1942abda6ef840603fa57204ac26fc7680707737e7a1a3b4aaca8c",
+     "north": "f90c8e25074735c179a4cb424a32c00c061e9f778cb4edae2b4a784e270f45a6",
+     "south": "22fdd11c154c2264da21ef263739a283d1b1cdef5115e0ceccbda2c9d699f6e9"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Item/RM_MurrinCatch",
+    "B": "Things/Item/RM_MurrinCatch",
+    "C": "Things/Item/RM_MurrinCatch",
+    "D": "Things/Pawn/Animal/RM_Murrin/RM_Murrin",
+    "E": "Things/Pawn/Animal/RM_Murrin/RM_Murrin",
+    "F": "Things/Pawn/Animal/RM_Murrin/RM_Murrin",
+    "G": "Things/Pawn/Animal/RM_Murrin/RM_Murrin",
+    "H": "Things/Pawn/Animal/RM_Murrin/RM_Murrin",
+    "I": "Things/Pawn/Animal/RM_Murrin/RM_Murrin",
+    "J": "Things/Pawn/Animal/RM_Murrin/RM_Murrin",
+    "K": "Things/Pawn/Animal/RM_Murrin/RM_Murrin",
+    "L": "_reference:RM_Murrin",
+    "M": "_reference:RM_Murrin",
+    "N": "_reference:RM_Murrin"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WeepingStones",
+    "B": "render RM_MurrinCatch_v3_nooutline",
+    "C": "render RM_MurrinCatch",
+    "D": "IN GAME \u2014 WeepingStones",
+    "E": "render standtall_b1_rm_murrin",
+    "F": "render arteval_RM_Murrin_r1_ns",
+    "G": "render arteval_RM_Murrin_r2_ns",
+    "H": "render enact_e6d931f4_murrin_v1",
+    "I": "render weepingstones_murrin",
+    "J": "history WeepingStones 2026-10-18",
+    "K": "history WeepingStones 2026-11-05",
+    "L": "render enact_e6d931f4_murrin_v1",
+    "M": "render enact_e6d931f4_murrin_v2",
+    "N": "render weepingstones_murrin"
+   },
+   "pools": [],
+   "res": "Things/Item/RM_MurrinCatch",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "shownBase": [],
+   "subject_key": "murrincatch"
+  }
+ },
+ "sheetId": "art_eval_shadow_murrincatch_redraw_20261202_sheet_2026-12-03",
+ "snapshotId": "7ae023a6e115869b"
+}

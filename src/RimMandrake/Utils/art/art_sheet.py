@@ -886,7 +886,7 @@ def generate(resources: list[str], out_html: Path, title: str, sheet_id: str, br
         thumbs = {}
         for c in row["cols"]:
             for s in c["faces"].values():
-                if not L.store_has(s):
+                if not L.ensure_stored(s):
                     raise SystemExit(f"BYTES_MISSING {s} — every shown picture must be archived first")
                 thumbs[s] = thumb(s, imgdir)
         masks = []
@@ -2709,7 +2709,7 @@ def _scale_for(R, row: dict, gitems: list, prefill_letter: str, dec: dict | None
     qx = (size.get("drawSize") or [None])[0] if size.get("kind") == "animal" else size.get("quad")
     sets = []
     for c in prim["cols"]:
-        f = next((f for f in faces_order if f in c["faces"] and L.store_has(c["faces"][f])), None)
+        f = next((f for f in faces_order if f in c["faces"] and L.ensure_stored(c["faces"][f])), None)
         px = _img_px(c["faces"][f]) if f else None
         c["ppc"] = round(px[0] / qx) if (px and qx) else None
         c["srcPx"] = list(px) if px else None
@@ -2721,7 +2721,7 @@ def _scale_for(R, row: dict, gitems: list, prefill_letter: str, dec: dict | None
     col = next((c for c in prim["cols"] if c["letter"] == want), None) or prim["cols"][0]
     if col["letter"] != want:
         by = "first set (no pick, no prefill)"
-    f = next((f for f in faces_order if f in col["faces"] and L.store_has(col["faces"][f])), None)
+    f = next((f for f in faces_order if f in col["faces"] and L.ensure_stored(col["faces"][f])), None)
     if not f:
         out["why"] = f"set {col['letter']} has no archived picture"
         return out
@@ -2729,7 +2729,7 @@ def _scale_for(R, row: dict, gitems: list, prefill_letter: str, dec: dict | None
     # EVERY candidate gets its own true-scale panel beside the vanilla human (owner, 2026-10-15), not only the picked
     # set: each primary column carries {img, full, ppc, face}; the gate checks every shown column has one on disk
     for c in prim["cols"]:
-        cf = next((x for x in list(faces_order) + sorted(c["faces"]) if x in c["faces"] and L.store_has(c["faces"][x])), None)
+        cf = next((x for x in list(faces_order) + sorted(c["faces"]) if x in c["faces"] and L.ensure_stored(c["faces"][x])), None)
         if not cf:
             continue
         cm, cc, cfull = (m, comp, full) if c is col else _panel_for(row, size, c["faces"][cf], imgdir)
@@ -2774,11 +2774,15 @@ def _reference_dupes(row: dict, col_faces: list[dict]) -> list:
     """The row's reference_textures entries whose bytes are ALREADY one of its columns (any face). A reference is a
     picture shown read-only and never pickable; one that is also the installed art, a render or a history state is on the
     row as that column (gate req 15 keeps installed bytes shown as installed), so listing it as a reference too would put
-    a reference in a pickable column. Those entries are the duplicates the build drops."""
+    a reference in a pickable column. Those entries are the duplicates the build drops. An OLD reference (shadow.py
+    kept_references' `kept_*.png`, the owner's kept picture a redraw replaced) is never dropped: the swap sheet promises
+    him that OLD panel beside the NEW IN GAME column, and the panel is read-only whatever column shares its bytes."""
     shas = {s for f in col_faces for s in (f or {}).values()}
     out = []
     for ent in row.get("reference_textures") or []:
         p = L.REPO_ROOT / (ent["path"] if isinstance(ent, dict) else ent)
+        if p.name.startswith("kept_"):
+            continue
         if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() in shas:
             out.append(ent)
     return out
@@ -3347,7 +3351,7 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
                 for f, s in list(c["faces"].items()):
                     if s in thumbs:
                         continue
-                    if not L.store_has(s):
+                    if not L.ensure_stored(s):
                         missing += 1
                         continue
                     thumbs[s] = thumb(s, imgdir, size=thumb_size)
@@ -3546,7 +3550,7 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
         for sb in _sib:
             sm = {}
             for f, sh in sb["faces"].items():
-                if L.store_has(sh):
+                if L.ensure_stored(sh):
                     sm[f] = thumb(sh, imgdir, size=thumb_size)
             if sm:
                 item["siblings"].append({"label": sb["label"], "res": sb["res"], "protected": sb["protected"], "imgs": sm})

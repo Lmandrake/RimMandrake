@@ -340,7 +340,17 @@ def cmd_doctor(a):
         nob = [s for s in un if not L.store_has(s)]
         print(f"unpurged by the owner: {len(un)} picture(s)" + (f"; {len(nob)} have no bytes in the store (put them "
               f"before installing): {', '.join(s[:12] for s in nob[:8])}" if nob else ""))
-    return 1 if rows else 0
+    lost = L.heal_live_store(apply=a.heal_store)
+    if lost:
+        n = {}
+        for r in lost:
+            n[r["status"]] = n.get(r["status"], 0) + 1
+        print(f"store: {len(lost)} live picture(s) have no bytes in the store: "
+              + ", ".join(f"{k} {v}" for k, v in sorted(n.items()))
+              + ("" if a.heal_store else " (--heal-store puts each back from its Textures file when the file is that sha)"))
+        for r in [r for r in lost if r["status"] not in ("healed", "would heal")][:20]:
+            print(f"  {r['status']:<12} {r['mod']}/Textures/{r['rel']}  ledger={r['sha'][:12]}")
+    return 1 if rows or any(r["status"] != "healed" for r in lost) else 0
 
 
 def cmd_kept_purged(a):
@@ -632,6 +642,8 @@ def main(argv=None):
     sp.add_parser("index")
     p = sp.add_parser("kept-purged"); p.add_argument("--out")
     p = sp.add_parser("doctor"); p.add_argument("--rev", default="HEAD"); p.add_argument("--out")
+    p.add_argument("--heal-store", action="store_true",
+                   help="put back into the art store each live picture whose bytes it lost, from its Textures file")
     p = sp.add_parser("backfill-rejections", help="record the bytes behind past owner redo/reject rulings")
     p.add_argument("--dry-run", action="store_true")
     p = sp.add_parser("rotate", help="move old events of a seat's live shard into write-once archive files")

@@ -149,6 +149,19 @@ def kept_references(recs: list, qdir: Path, get=None) -> dict:
     return out
 
 
+def shown_references(refs: dict) -> dict:
+    """The references the sheet can show: a candidate file that no longer exists (a scratch render cleaned away after
+    its install) is dropped with a stderr line, so the row shows no "missing:" panel in place of a picture."""
+    out = {}
+    for k, files in refs.items():
+        for f in files:
+            if (Path(f) if Path(f).is_absolute() else ROOT / f).is_file():
+                out.setdefault(k, []).append(f)
+            else:
+                print(f"[art_eval] {k}: reference {f} no longer exists — not shown on the sheet", file=sys.stderr)
+    return out
+
+
 def file_sha(path: str) -> str | None:
     import hashlib
     p = Path(path)
@@ -189,6 +202,7 @@ def build(run_id: str, name: str | None = None) -> Path:
     refs = reference_map(recs)
     for k, files in kept_references(recs, qdir).items():
         refs.setdefault(k, []).extend(f for f in files if f not in refs.get(k, []))
+    refs = shown_references(refs)
     reff = qdir / "shadow_references.json"
     reff.write_text(json.dumps(refs, indent=1))
     jobs = [f"{r['artpipe_job']}={row_id(r)}" for r in recs if r.get("artpipe_job")]

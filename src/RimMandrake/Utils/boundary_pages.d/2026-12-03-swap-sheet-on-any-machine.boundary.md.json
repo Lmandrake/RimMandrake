@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-swap-sheet-on-any-machine/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_art_store_heal.py"
+}

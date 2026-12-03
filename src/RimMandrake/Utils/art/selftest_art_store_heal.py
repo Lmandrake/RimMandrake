@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""selftest_art_store_heal.py — the tests of design/specs/2026-12-03-swap-sheet-on-any-machine/boundary.md, on a
+disposable fixture (item RIMMANDRAKE_SHOW_MURRINCATCH_SWAP_SHEET_ON_ARCHMAGI).
+
+Each machine has its own art store. A picture installed on SteveDesktop reaches Archmagi only as its Textures file in
+git, so on 2026-12-03 Archmagi's store lacked 217 live pictures that were on disk with the ledger's sha (the murrin
+catch redraw among them). Every sheet row of such a picture lost its true-scale panel (gate req 2), so the swap sheet
+of art-eval run murrincatch_redraw_20261202 could not build on Archmagi. Once it built, its row had no OLD panel: the
+kept picture's bytes were also a render column, so art_sheet dropped the OLD panel as a duplicate reference, and the
+one reference left was the judged candidate file, deleted from scratch ("missing: …/RM_MurrinCatch_r1.png").
+"""
+from __future__ import annotations
+
+import atexit as _st_atexit, os as _st_os, shutil as _st_shutil, tempfile as _st_tempfile  # noqa: E401
+_st_tempfile.tempdir = _st_os.environ["TMPDIR"] = _st_tempfile.mkdtemp(prefix="st_selftest_art_store_heal_")
+_st_atexit.register(_st_shutil.rmtree, _st_tempfile.tempdir, True)
+import contextlib
+import hashlib
+import io
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "art_eval"))
+FAILS = []
+WRITER = "script:src/RimMandrake/Utils/art/selftest_art_store_heal.py"
+MOD = "src/RimMandrake/FlowWorks"
+
+
+def check(cond, msg):
+    print(("PASS " if cond else "FAIL ") + msg)
+    if not cond:
+        FAILS.append(msg)
+
+
+def picture(seed: int) -> bytes:
+    """A structured picture (a flat colour reads as a placeholder and install refuses it)."""
+    from PIL import Image
+    im = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    for x in range(64):
+        for y in range(64):
+            if (x - 32) ** 2 + (y - 32) ** 2 < 600:
+                im.putpixel((x, y), ((x * 4 + seed * 37) % 256, (y * 4 + seed * 11) % 256, (seed * 53) % 256, 255))
+    b = io.BytesIO()
+    im.save(b, "PNG")
+    return b.getvalue()
+
+
+def fixture() -> Path:
+    tmp = Path(tempfile.mkdtemp(prefix="art-store-heal-"))
+    os.environ["ARTSTORE"] = str(tmp / "store")
+    os.environ["ART_LEDGER_DIR"] = str(tmp / "ledger")
+    os.environ["ART_SRC_ROOT"] = str(tmp / "src")
+    os.environ["ART_SEAT"] = "BUILD"
+    (tmp / "ledger" / "events").mkdir(parents=True)
+    (tmp / "ledger" / "mod_aliases.json").write_text(json.dumps({"aliases": {}}))
+    (tmp / MOD / "Textures").mkdir(parents=True)
+    (tmp / "store").mkdir()
+    return tmp
+
+
+def installed(L, rel: str, seed: int) -> str:
+    """A live picture whose bytes this store then lacks (installed on another machine)."""
+    sha = L.store_put_bytes(picture(seed))
+    L.install(MOD, rel, sha, reason=WRITER)
+    L.store_path(sha).unlink()
+    return sha
+
+
+def run_art(argv):
+    import art
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        rc = art.main(argv)
+    return rc, out.getvalue()
+
+
+def t_live_picture_bytes_come_from_its_textures_file(tmp, L):
+    sha = installed(L, "Things/Item/Heal_A.png", 1)
+    check(not L.store_has(sha), "setup: this store lacks the live picture's bytes")
+    check(L.ensure_stored(sha) is True, "ensure_stored puts a live picture's bytes in from its Textures file")
+    check(L.store_has(sha) and hashlib.sha256(L.store_get(sha)).hexdigest() == sha, "the store's bytes hash to the sha")
+    check(L.ensure_stored(sha) is True, "ensure_stored is True for a sha the store holds")
+
+
+def t_no_other_bytes_under_a_sha(tmp, L):
+    sha = installed(L, "Things/Item/Heal_B.png", 2)
+    (tmp / MOD / "Textures" / "Things/Item/Heal_B.png").write_bytes(picture(3))
+    check(L.ensure_stored(sha) is False and not L.store_has(sha), "a file on disk that is not the sha is never stored under it")
+    check(L.ensure_stored("ab" * 32) is False and not L.store_has("ab" * 32), "a sha that no live slot names is not put in")
+    return sha
+
+
+def t_purged_or_banned_never_put_in(tmp, L):
+    sha = installed(L, "Things/Item/Heal_P.png", 4)
+    idx = L.cached_index()
+    idx.purged[sha] = {"type": "purge", "sha": sha, "id": "fixture"}
+    check(L.ensure_stored(sha, idx) is False and not L.store_has(sha), "a purged sha is never put in")
+    del idx.purged[sha]
+    real = L.is_banned
+    L.is_banned = lambda _i, s: s == sha
+    try:
+        check(L.ensure_stored(sha, idx) is False and not L.store_has(sha), "a banned sha is never put in")
+    finally:
+        L.is_banned = real
+    return sha
+
+
+def t_heal_live_store_dry_run_writes_nothing(tmp, L, sha_b, sha_p):
+    sha_c = installed(L, "Things/Item/Heal_C.png", 5)
+    by = {r["sha"]: r for r in L.heal_live_store(apply=False)}
+    check(set(by) == {sha_b, sha_p, sha_c}, f"the pass lists every live slot whose bytes the store lacks ({sorted(s[:8] for s in by)})")
+    check(by.get(sha_c, {}).get("status") == "would heal" and not L.store_has(sha_c), "a dry run writes nothing")
+    check(by.get(sha_b, {}).get("status") == "disk differs", "a slot whose file is other bytes reads 'disk differs'")
+    rows = {r["sha"]: r for r in L.heal_live_store(apply=True)}
+    check(L.store_has(sha_c) and rows[sha_c]["status"] == "healed", "apply puts the bytes in")
+
+
+def t_doctor_heal_store(tmp, L):
+    sha = installed(L, "Things/Item/Heal_D.png", 6)
+    cwd = os.getcwd()
+    os.chdir(tmp)
+    try:
+        rc, out = run_art(["doctor"])
+        check("live picture(s) have no bytes in the store" in out and not L.store_has(sha),
+              f"plain doctor reports the missing bytes and writes nothing ({out.strip()[-160:]!r})")
+        rc, out = run_art(["doctor", "--heal-store"])
+        check(L.store_has(sha) and "healed 1" in out, f"doctor --heal-store puts them in ({out.strip()[-160:]!r})")
+    finally:
+        os.chdir(cwd)
+
+
+def t_old_panel_kept_beside_its_column(tmp, L):
+    import art_sheet as A
+    tdir = L.REPO_ROOT / "Transient"
+    tdir.mkdir(exist_ok=True)
+    d = Path(tempfile.mkdtemp(dir=tdir, prefix="st_shadow_old_"))
+    _st_atexit.register(_st_shutil.rmtree, d, True)
+    b = b"\x89PNG\r\n\x1a\nfixture-bytes"
+    sha = hashlib.sha256(b).hexdigest()
+    kept, plain = d / f"kept_RM_X_{sha[:12]}.png", d / "canon_twin.png"
+    kept.write_bytes(b)
+    plain.write_bytes(b)
+    rel = lambda p: str(p.relative_to(L.REPO_ROOT))   # noqa: E731
+    dup = A._reference_dupes({"key": "RM_X", "reference_textures": [rel(kept), rel(plain)]}, [{"single": sha}])
+    check(rel(kept) not in dup, "an OLD (kept_*) reference whose bytes are a column stays on the row")
+    check(rel(plain) in dup, "a plain reference whose bytes are a column is still dropped as a duplicate")
+    return d, rel(kept)
+
+
+def t_deleted_candidate_file_not_shown(tmp, L, d, kept_rel):
+    import shadow as SH
+    gone = str(d / "deleted_candidate.png")
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        out = SH.shown_references({"RM_X": [gone, kept_rel], "RM_Y": [gone]})
+    check(out == {"RM_X": [kept_rel]}, f"a deleted candidate file is not sent to the sheet; existing files stay ({out})")
+    check("deleted_candidate.png" in err.getvalue(), "the dropped file is named on stderr")
+
+
+def main() -> int:
+    tmp = fixture()
+    import artledger as L
+    t_live_picture_bytes_come_from_its_textures_file(tmp, L)
+    sha_b = t_no_other_bytes_under_a_sha(tmp, L)
+    sha_p = t_purged_or_banned_never_put_in(tmp, L)
+    t_heal_live_store_dry_run_writes_nothing(tmp, L, sha_b, sha_p)
+    t_doctor_heal_store(tmp, L)
+    d, kept_rel = t_old_panel_kept_beside_its_column(tmp, L)
+    t_deleted_candidate_file_not_shown(tmp, L, d, kept_rel)
+    print("\nOK" if not FAILS else f"\n{len(FAILS)} FAILED")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

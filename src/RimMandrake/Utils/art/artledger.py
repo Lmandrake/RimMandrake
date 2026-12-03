@@ -206,6 +206,70 @@ def store_get(sha: str) -> bytes:
     return store_path(sha).read_bytes()
 
 
+def _live_slots_of(idx: "Index", sha: str) -> list:
+    """[(mod, rel)] of the live slots that hold sha. The reverse map is cached on the Index and rebuilt when it does not
+    name sha (a cached Index absorbs this process's later installs, which the map would not see)."""
+    rev = getattr(idx, "_live_by_sha", None)
+    if rev is None or sha not in rev:
+        rev = {}
+        for k, ev in idx.live.items():
+            if ev.get("sha"):
+                rev.setdefault(ev["sha"], []).append(k)
+        idx._live_by_sha = rev
+    return rev.get(sha, [])
+
+
+def _heal_one(idx: "Index", sha: str, apply: bool) -> tuple[str, str | None]:
+    """(status, slot path) of putting a live picture's bytes back from its Textures file."""
+    if idx.is_purged(sha):
+        return "purged", None
+    if is_banned(idx, sha):
+        return "banned", None
+    root = src_root().resolve().parent
+    seen = None
+    for mod, rel in _live_slots_of(idx, sha):
+        f = root / mod / "Textures" / rel
+        seen = str(f)
+        try:
+            b = read_file_checked(f)
+        except Refused:
+            continue
+        if sha256_bytes(b) != sha:
+            continue
+        if apply:
+            store_put_bytes(b, sha)
+            print(f"[artledger] store had no bytes for live {sha[:12]}; put them back from {mod}/Textures/{rel}",
+                  file=_rm_sys.stderr)
+            return "healed", str(f)
+        return "would heal", str(f)
+    return ("disk differs" if seen else "not live"), seen
+
+
+def ensure_stored(sha: str, idx: "Index | None" = None) -> bool:
+    """True when the store holds sha's bytes. When it does not, a live slot of the ledger names sha, and that slot's
+    Textures file hashes to sha, the file's bytes go into this machine's store first. Each machine has its own store,
+    and a picture installed on another machine (SteveDesktop) arrives here only as its Textures file in git: on
+    2026-12-03 Archmagi's store lacked 217 such live pictures (RIMMANDRAKE_SHOW_MURRINCATCH_SWAP_SHEET_ON_ARCHMAGI). A
+    purged or banned sha is never put in, and no other bytes are ever stored under the sha."""
+    if store_has(sha):
+        return True
+    return _heal_one(idx or cached_index(), sha, True)[0] == "healed"
+
+
+def heal_live_store(apply: bool = False, idx: "Index | None" = None) -> list[dict]:
+    """Every live slot whose sha the store lacks: [{mod, rel, sha, status}], status one of healed / would heal /
+    disk differs / purged / banned. A dry run (apply False) writes nothing."""
+    idx = idx or cached_index()
+    out = []
+    for (mod, rel), ev in sorted(idx.live.items()):
+        sha = ev.get("sha")
+        if not sha or store_has(sha):
+            continue
+        st, _f = _heal_one(idx, sha, apply)
+        out.append({"mod": mod, "rel": rel, "sha": sha, "status": st})
+    return out
+
+
 # ──────────────────────────────────────────────────────────────── events ──
 
 def shard_path(s: str | None = None) -> Path:
