@@ -20,6 +20,7 @@ import os
 import shutil
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
@@ -28,6 +29,7 @@ TMP = tempfile.mkdtemp(prefix="selftest_quiet_self_close_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 sys.path.insert(0, HERE)
+from acceptance import steve_ends_in_conductor_log_accept as SteveAccept  # noqa: E402
 import detached_helper as DH  # noqa: E402
 import run_end_wake as RW  # noqa: E402
 import run_host as RH  # noqa: E402
@@ -129,8 +131,46 @@ def t_an_unreadable_report_still_reports():
 def t_a_quiet_end_on_another_host_is_not_relayed():
     check("if r.get('quiet_end'): continue" in RH._ENDS_PY,
           "a-quiet-end-on-another-host-is-not-relayed: the host's end reader leaves out a quiet_end record")
-    src = open(os.path.join(HERE, "acceptance", "steve_ends_in_conductor_log_accept.py"), encoding="utf-8").read()
-    check("quiet_end" in src, "a-quiet-end-on-another-host-is-not-relayed: the SteveDesktop log check does not ask for it")
+
+
+STEVE_UNIT = "rm-detached-bench-steve-1800000010"
+
+
+def steve_acceptance(quiet_end, log_text):
+    log_path = os.path.join(TMP, "steve-conductor.md")
+    with open(log_path, "w", encoding="utf-8") as f:
+        f.write(log_text)
+    record = {"unit": STEVE_UNIT, "status": "finished",
+              "ended": T0 - SteveAccept.GRACE_S - 1, "quiet_end": quiet_end}
+    output = io.StringIO()
+    with (patch.object(SteveAccept.R, "door", return_value="SteveDesktop"),
+          patch.object(SteveAccept.R, "_ssh", return_value=["ssh"]),
+          patch.object(SteveAccept.subprocess, "run", return_value=R(out=json.dumps([record]))),
+          patch.object(SteveAccept.time, "time", return_value=T0),
+          patch.dict(os.environ, {"RM_CONDUCTOR_LOG": log_path}),
+          contextlib.redirect_stdout(output)):
+        rc = SteveAccept.main()
+    return rc, output.getvalue()
+
+
+def t_steve_log_check_leaves_out_quiet_ends():
+    rc, output = steve_acceptance(True, "")
+    check(rc == 0, "a quiet SteveDesktop run needs no log entry (%d, %s)" % (rc, output.strip()))
+    rc, output = steve_acceptance(False, "")
+    check(rc == 1 and "MISSING " + STEVE_UNIT in output,
+          "a reporting SteveDesktop run needs its log entry (%d, %s)" % (rc, output.strip()))
+
+
+def t_steve_log_check_matches_the_entry_unit():
+    head = "2027-01-15T08:00:00Z — DETACHED RUN ENDED: "
+    other = "rm-detached-bench-other-1800000011"
+    log = head + other + " on OTHER_ITEM (BENCH seat): mentioned " + STEVE_UNIT + "\n"
+    rc, output = steve_acceptance(False, log)
+    check(rc == 1 and "MISSING " + STEVE_UNIT in output,
+          "another run mentioning the SteveDesktop unit cannot count (%d, %s)" % (rc, output.strip()))
+    log += head + STEVE_UNIT + " on SOME_ITEM (BENCH seat): finished\n"
+    rc, output = steve_acceptance(False, log)
+    check(rc == 0, "the SteveDesktop unit's own entry counts (%d, %s)" % (rc, output.strip()))
 
 
 def t_a_launched_claim_prints_no_renew():

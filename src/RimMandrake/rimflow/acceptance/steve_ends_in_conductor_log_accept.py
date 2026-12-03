@@ -44,14 +44,20 @@ def main():
         return 2
     try:
         with open(D.conductor_log_path(), encoding="utf-8", errors="replace") as f:
-            ended = [ln for ln in f.read().splitlines() if "DETACHED RUN ENDED" in ln]
+            ended_units = set()
+            for line in f:
+                entry = line.partition(" — ")[2]
+                if entry.startswith(R.RELAY_HEAD + ": "):
+                    fields = entry.removeprefix(R.RELAY_HEAD + ": ").split(maxsplit=1)
+                    if fields:
+                        ended_units.add(fields[0])
     except OSError as e:
         print("COULD NOT LOOK: the Conductor log: %s" % e)
         return 2
     due = [x for x in recs if x.get("status") == "finished" and not x.get("quiet_end")
            and isinstance(x.get("ended"), (int, float))
            and now - WINDOW_S <= x["ended"] <= now - GRACE_S]
-    missing = [x["unit"] for x in due if not any(x["unit"] in ln for ln in ended)]
+    missing = [x["unit"] for x in due if x["unit"] not in ended_units]
     for u in missing:
         print("MISSING %s" % u)
     print("%d of %d SteveDesktop run ends (ended %d s to %d days ago) have a DETACHED RUN ENDED line in %s"
