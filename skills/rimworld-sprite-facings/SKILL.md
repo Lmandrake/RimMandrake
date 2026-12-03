@@ -57,7 +57,7 @@ with this method. The tool is `src/RimMandrake/Utils/art/diagonal_front_back.py`
 2. `draw`: one image edit per view, given [kept side, guide]. The prompt asks the model to match the side picture
    and keep the guide's position, diagonal and size.
 3. `fit`: each drawing goes onto the kept side's canvas, bottom on the side view's bottom row, at the largest scale
-   that `facing_scale_lint.truth()` passes. South and north must be drawn at one steepness: the lint holds their
+   that `facing_scale_lint.truth()` passes. Draw south and north at one steepness: the lint holds their
    heights and widths within a band of each other.
 
 `facing_regen.py` draws head-on and prints a `LONG BODY` line for such a row. `art_checks.facing_symmetry` scores a
