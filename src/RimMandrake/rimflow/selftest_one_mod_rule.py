@@ -393,6 +393,7 @@ def t_the_control_read_refuses_game_work_of_a_waiting_mod():
                             ("pipeline work", {"family": "detached", "mod": "LeaningScrub", "work": "pipeline"}),
                             ("the Designer", {"family": "role", "role": "Designer", "mod": "LeaningScrub"}),
                             ("a designer cleanse", {"family": "designer_cleanse", "mods": ["LeaningScrub"]}),
+                            ("a selftest probe", {"family": "probe", "mod": "LeaningScrub"}),
                             ("a run that names no mod", {"family": "detached", "item": "RIMMANDRAKE_X"}),
                             ("RM_CONTROL_MOD=none", {"family": "detached", "mod": "none"})):
             got = C.blocked(spec, p=db)
@@ -456,6 +457,23 @@ def t_a_resumed_run_of_a_waiting_mod_meets_the_one_read():
                                "rm-detached-bench-x-3", "RIMMANDRAKE_ART", "opus", "BENCH")
         ok(C.blocked(spec, p=db) is None and spec.get("work") == "art",
            "a run that says its work is art (RM_CONTROL_WORK=art) passes (spec %r)" % (spec,))
+        got.clear()
+        art = {"unit": "rm-detached-bench-leaningscrub-art-1", "item": "RIMMANDRAKE_ART_ITEM", "seat": "BENCH",
+               "model": "opus", "env": {"RM_CONTROL_MOD": "LeaningScrub", "RM_CONTROL_WORK": "art"}}
+        os.environ["RM_DETACHED_STATE"] = state
+        try:
+            SR.resume(dict(art), {"stop": {"ts": 0, "kind": "fleet"}, "why": "test"}, 1.0, state, root, None, launch_fn,
+                      os.path.join(root, "say.log"))
+        finally:
+            if saved is None:
+                os.environ.pop("RM_DETACHED_STATE", None)
+            else:
+                os.environ["RM_DETACHED_STATE"] = saved
+        spec = DH.control_spec({"env": got.get("env") or {}, **(got.get("extra") or {})}, "rm-detached-bench-x-4",
+                               "RIMMANDRAKE_ART_ITEM", "opus", "BENCH")
+        ok(C.blocked(spec, p=db) is None and spec.get("work") == "art",
+           "the resume of a waiting mod's art run forwards RM_CONTROL_WORK, so its relaunch passes (env %r, spec %r)"
+           % (got.get("env"), spec))
 
 
 def t_a_hand_launch_carries_its_ticket_mods_to_the_one_read():
