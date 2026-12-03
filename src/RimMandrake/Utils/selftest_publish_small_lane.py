@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import publish as P                                 # noqa: E402
 import selftest_publish_tree_checks as fixtures     # noqa: E402
 import treecheck_slots as slots                     # noqa: E402
+import time_budget                                  # noqa: E402
 
 QUIET = {slots.HELD_ENV: "", P.TEXT_IN_SLOT_ENV: "", "RM_PUBLISH_SKIP_PIPELINE_CHECKS": "", "PUBLISH_TEXT_TREES": "",
          P.SMALL_LANE_ENV: ""}
@@ -149,9 +150,9 @@ def t_small_publishes_check_in_distinct_trees():
                 ThreadPoolExecutor(max_workers=2) as pool:
             try:
                 one = pool.submit(P.publish, first, first_paths, "first fixture change")
-                first_tree = entered.get(timeout=20)
+                first_tree = entered.get(timeout=time_budget.CALL_S)
                 two = pool.submit(P.publish, second, second_paths, "second fixture change")
-                second_tree = entered.get(timeout=20)
+                second_tree = entered.get(timeout=time_budget.CALL_S)
                 assert first_tree != second_tree, f"overlapping publishes checked in {first_tree}"
             finally:
                 release.set()
