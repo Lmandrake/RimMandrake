@@ -103,8 +103,11 @@ def source_of(ledger: dict[str, str], cur: str, n: str) -> str | None:
         return f"source_rel {ev.get('source_rel')!r} is not RM_{n}'s art"
     for shard in (ROOT / "infrastructure/state/art/events").glob("*.jsonl"):
         for line in shard.read_text(encoding="utf-8").splitlines():
-            if src and src in line and folder in line and '"type":"binding"' not in line:
-                return None
+            if src and src in line and folder in line:
+                picture = json.loads(line)
+                if (picture.get("type") == "live" and picture.get("sha") == src
+                        and (picture.get("rel") or "").startswith(folder)):
+                    return None
     return f"source_sha {src[:12]!r} is not a ledger picture of RM_{n}"
 
 
