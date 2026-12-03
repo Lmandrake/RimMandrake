@@ -37,7 +37,8 @@ def _dist(a, b):
 
 def summarise(track):
     """track: [{"tick", "x", "z", "job"}...] for one pawn -> path, net vector, and the jobs seen on moving steps."""
-    pts = [s for s in track if s.get("x") is not None and s["x"] >= 0]    # list_pawns reports -1 when unspawned
+    pts = [s for s in track if s.get("x") is not None and s.get("z") is not None
+           and s["x"] >= 0 and s["z"] >= 0]    # list_pawns reports -1 when unspawned
     path = sum(_dist((a["x"], a["z"]), (b["x"], b["z"])) for a, b in zip(pts, pts[1:]))
     net = (pts[-1]["x"] - pts[0]["x"], pts[-1]["z"] - pts[0]["z"]) if len(pts) > 1 else (0, 0)
     during = []
@@ -47,18 +48,19 @@ def summarise(track):
                 if j not in during:
                     during.append(j)
     named = [j for j in during if j not in WANDER]
-    return {"path": round(path, 1), "net": net, "jobsDuringMove": during, "named": named, "samples": len(track)}
+    return {"path": round(path, 1), "net": net, "jobsDuringMove": during, "named": named,
+            "samples": len(track), "positioned": len(pts)}
 
 
 def verdict(on, off):
     """on/off: {SMALL: summary, BIG: summary} (off may be None). -> (exit code, lines)."""
     lines = []
-    moved = [n for n in (SMALL, BIG) if on.get(n) and on[n]["path"] >= MOVE]
     for n in (SMALL, BIG):
         s = on.get(n)
-        if not s:
-            return 2, ["UNMEASURED: no samples for %s in the scent-ON arm" % n]
+        if not s or s.get("positioned", 0) < 2:
+            return 2, ["UNMEASURED: fewer than 2 positioned samples for %s in the scent-ON arm" % n]
         lines.append("ON  %s path %.1f net %s jobs-during-move %s" % (n, s["path"], s["net"], s["jobsDuringMove"]))
+    moved = [n for n in (SMALL, BIG) if on[n]["path"] >= MOVE]
     if not moved:
         return 1, lines + ["NOT REPRODUCED: neither animal moved >= %.0f cells in 300 ticks; the job is not named" % MOVE]
     # The item is a SHARED move: both animals, the same vector (10-07: +12,+12 each). One animal walking alone is some
@@ -75,8 +77,8 @@ def verdict(on, off):
         return 1, lines + ["MOVE WITHOUT A NAME: %s moved but every job sampled on a moving step was wander-family %s"
                            % (moved, sorted(set(str(j) for n in moved for j in on[n]["jobsDuringMove"])))]
     lines.append("NAMED: the job during the move was %s (%s)" % (", ".join(named), ", ".join(moved)))
-    if off is None:
-        lines.append("ATTRIBUTION UNMEASURED: the leanScentEnabled-OFF arm did not run")
+    if off is None or any(not off.get(n) or off[n].get("positioned", 0) < 2 for n in (SMALL, BIG)):
+        lines.append("ATTRIBUTION UNMEASURED: the leanScentEnabled-OFF arm did not run or lacked positioned samples")
         return 0, lines
     for n in (SMALL, BIG):
         s = off.get(n) or {}
@@ -259,6 +261,11 @@ def selftest():
     gflee = summarise(tr(flee_pts, [None, "Goto", "Goto", "Goto"] + ["Wait_Wander"] * 9))
     code, lines = verdict({SMALL: gflee, BIG: gflee}, {SMALL: gflee, BIG: held})
     assert code == 0 and "neither suspect" in lines[-1], lines
+    # unreadable list_pawns (< 2 positioned samples) is UNMEASURED, never NOT REPRODUCED or false lean-scent attribution
+    blind = summarise(tr([(None, None)] * 13, [None] * 13))
+    assert blind["positioned"] == 0 and verdict({SMALL: blind, BIG: held}, None)[0] == 2
+    code, lines = verdict({SMALL: flee, BIG: flee}, {SMALL: blind, BIG: held})
+    assert code == 0 and any("ATTRIBUTION UNMEASURED" in l for l in lines), lines
     print("selftest ok")
     return 0
 
