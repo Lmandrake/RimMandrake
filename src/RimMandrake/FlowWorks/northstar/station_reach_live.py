@@ -56,6 +56,38 @@ def rig_readable(s):
     return _tank_units(s) is not None and bool(s.get("water0")) and bool(s.get("water1")) and all(x is not None for x in w)
 
 
+def grade_draws_at_4(s):
+    """-> (status, cls, detail_extra): Scene A passes on any verified draw; missing tank, unread water, dry channel or
+    unpowered station is UNMEASURED/SITE rather than a MOD FAIL."""
+    ma, ua = moved(s)
+    run = (s.get("kv") or {}).get("running") == "True"
+    rig = rig_readable(s)
+    wet0 = rig and sum(s.get("water0") or []) > 0
+    if ma:
+        st, cls = "PASS", "MOD"
+    elif not (run and rig and wet0):
+        st, cls = "UNMEASURED", "SITE"
+    else:
+        st, cls = "FAIL", "MOD"
+    return st, cls, {"tankUnits": ua, "tank": (s.get("kv") or {}).get("tank"), "rigReadable": rig}
+
+
+def grade_skips_at_5(s):
+    """-> (status, cls, detail_extra): a confirmed draw at 5 is always FAIL/MOD (never hidden behind UNMEASURED);
+    absence of draw is PASS only when powered, rig-readable, and the channel started wet."""
+    mb, ub = moved(s)
+    run = (s.get("kv") or {}).get("running") == "True"
+    rig = rig_readable(s)
+    wet0 = rig and sum(s.get("water0") or []) > 0
+    if mb:
+        st, cls = "FAIL", "MOD"
+    elif not (run and rig and wet0):
+        st, cls = "UNMEASURED", "SITE"
+    else:
+        st, cls = "PASS", "MOD"
+    return st, cls, {"tankUnits": ub, "tank": (s.get("kv") or {}).get("tank"), "rigReadable": rig}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out", nargs="?", default=None)
@@ -124,17 +156,13 @@ def main():
     res["scenes"] = scenes
     a_, b_ = scenes["A"], scenes["B"]
 
-    ma, ua = moved(a_)
-    mb, ub = moved(b_)
-    run_a, run_b = a_["kv"].get("running") == "True", b_["kv"].get("running") == "True"
-    rig_b = rig_readable(b_)
-    row("STATION_DRAWS_AT_4", "UNMEASURED" if not run_a else ("PASS" if ma else "FAIL"), "SITE" if not run_a else "MOD",
-        {"after": a_["after"], "water": [a_["water0"], a_["water1"]], "tankUnits": ua, "off": 4})
+    st_a, cls_a, ex_a = grade_draws_at_4(a_)
+    st_b, cls_b, ex_b = grade_skips_at_5(b_)
+    row("STATION_DRAWS_AT_4", st_a, cls_a,
+        dict({"after": a_["after"], "water": [a_["water0"], a_["water1"]], "off": 4}, **ex_a))
     # GPT review 5.4: "did not move" is only evidence when the station had a receiving tank and every water read answered
-    row("STATION_SKIPS_AT_5", "UNMEASURED" if not (run_b and rig_b) else ("PASS" if not mb else "FAIL"),
-        "SITE" if not (run_b and rig_b) else "MOD",
-        {"after": b_["after"], "water": [b_["water0"], b_["water1"]], "tankUnits": ub, "off": 5, "tank": b_["kv"].get("tank"),
-         "rigReadable": rig_b})
+    row("STATION_SKIPS_AT_5", st_b, cls_b,
+        dict({"after": b_["after"], "water": [b_["water0"], b_["water1"]], "off": 5}, **ex_b))
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     save()
     return V.rows_exit(rows)     # review 2026-10-26: FAIL -> 1, UNMEASURED -> 2 (was 1)
