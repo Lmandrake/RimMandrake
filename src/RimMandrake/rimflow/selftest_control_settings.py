@@ -552,6 +552,12 @@ def t_the_store_is_restored_from_the_acts_file(tmp):
     code, output = restore_command(forged, tmp / "forged.db")
     assert code != 0 and f"line {revision}" in output and "lane.ratio" in output, output
     assert not (tmp / "forged.db").exists()
+    last = json.loads(lines[revision - 1])
+    last["after"] = json.dumps({"lane.ratio": 9.0})
+    forged.write_text("\n".join(lines[:revision - 1] + [json.dumps(last)]) + "\n", encoding="utf-8")
+    code, output = restore_command(forged, tmp / "forged.db")
+    assert code != 0 and f"line {revision}" in output and "lane.ratio" in output, output
+    assert not (tmp / "forged.db").exists()
     first = json.loads(lines[0])
     assert first["kind"] == "import"
     first["before"] = json.dumps({ENABLED: True})

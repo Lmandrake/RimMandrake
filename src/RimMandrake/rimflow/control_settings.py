@@ -2295,6 +2295,13 @@ def _replay_settings(conn, act):
     if (kind == "import") != (act["scope"] != SCOPE) or (bool(before) if kind == "import" else before.keys() != after.keys()):
         raise ValueError(f"settings act {act['id']}: {kind} in scope {act['scope']} with keys {sorted(before)}")
     for name, value in sorted(after.items()):
+        # Retired settings keep their rows even though their declarations are gone.
+        declaration = DECLARATIONS.get(name)
+        if declaration is not None:
+            try:
+                declaration.value_type.checked(value)
+            except (ValueError, TypeError, OverflowError) as exc:
+                raise ValueError(f"{name}={value!r} requires {declaration.value_type.allowed()}") from exc
         row = conn.execute("SELECT value FROM settings WHERE name=?", (name,)).fetchone()
         if kind == "import":
             if row is not None:
