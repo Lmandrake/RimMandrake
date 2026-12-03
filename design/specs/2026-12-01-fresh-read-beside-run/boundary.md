@@ -16,6 +16,11 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
 ## PROMISES
 
 - **the-packet-contains-only-review-inputs.** The judgment receives the fixed bytes at the requested commit, their named pages and tests, and the reader rules. The preparation contains only the reader brief and rules. Tools and session search are disabled while the reader decides. The packet carries no git history, fixer reasoning or previous verdict.
+- **a-packet-over-the-input-cap-leaves-out-supporting-tests-largest-first.** The packet stays under
+  `PACKET_MAX_CHARS`, below Codex's input cap of 1,048,576 characters (the read of `maturation_autonomy.py` at
+  7afcbe5fc0fb sent 1,416,985 and was refused whole). Supporting files that are not a requested file, a boundary page
+  or a mod's version input leave first, largest first, each named under `omitted`. When the requested files and their
+  pages alone pass the cap, the read is COULD NOT LOOK with the size and the cap named.
 - **the-mod-packet-contains-no-result-or-lock-history.** Mod test tables contribute test definitions and the test
   files declared to read the fix. The packet drops lock history and test runs.
 - **the-command-reads-beside-any-provider.** The command waits for its independent reader and files no ticket. The session never starts from the fixing run or a session that has judged work.

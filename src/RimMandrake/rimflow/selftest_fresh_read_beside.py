@@ -47,6 +47,30 @@ class ReaderTests(unittest.TestCase):
     def read(self, reader, repair=None):
         return self.module.read_fix(self.root, self.store, self.sha, self.paths, reader, repair=repair)
 
+    def test_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first(self):
+        # 2026-12-03: the read of maturation_autonomy.py at 7afcbe5fc0fb sent 1,416,985 characters and Codex refused
+        # every one (input_too_large, max 1,048,576): the read could not look at all
+        files = {"code.py": "print('fixed')", "boundary.md": "Code: `code.py`", "selftest_big.py": "x" * 900,
+                 "selftest_mid.py": "y" * 300, "selftest_small.py": "z" * 10}
+        for rel, text in files.items():
+            (self.root / rel).write_text(text)
+        self.git("add", ".")
+        self.git("commit", "-qm", "big tests")
+        sha = self.git("rev-parse", "HEAD")
+        supporting = {"code.py": ["boundary.md", "selftest_big.py", "selftest_mid.py", "selftest_small.py"]}
+        with patch.object(self.module, "page_inputs", return_value=supporting), \
+                patch.object(self.module, "PACKET_MAX_CHARS", 1000):
+            packet = self.module.build_packet(self.root, sha, ["code.py"])
+            self.assertLessEqual(len(json.dumps(packet)), 1000)
+            self.assertEqual(sorted(packet.get("omitted") or ()), ["selftest_big.py"])
+            for kept in ("code.py", "boundary.md", "selftest_mid.py", "selftest_small.py"):
+                self.assertIn(kept, packet["files"])
+        with patch.object(self.module, "page_inputs", return_value=supporting), \
+                patch.object(self.module, "PACKET_MAX_CHARS", 40):
+            with self.assertRaises(self.module.CouldNotLook) as raised:
+                self.module.build_packet(self.root, sha, ["code.py"])
+            self.assertIn("input cap", str(raised.exception))
+
     def test_pages_are_selected_at_the_fix_commit(self):
         page = "design/specs/fixture/boundary.md"
         row = "src/RimMandrake/Utils/boundary_pages.d/fixture.json"
@@ -628,8 +652,13 @@ def t_every_codex_call_carries_a_name_in_words_for_the_fleet_page():
     return ReaderTests("test_every_codex_call_carries_a_name_in_words_for_the_fleet_page")
 
 
+def t_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first():
+    return ReaderTests("test_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first")
+
+
 def main():
     suite = unittest.TestSuite((
+        t_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first(),
         t_the_packet_contains_only_review_inputs(),
         ReaderTests("test_pages_are_selected_at_the_fix_commit"),
         t_the_mod_packet_contains_no_result_or_lock_history(),

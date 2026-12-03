@@ -22,13 +22,18 @@ would pass. Without a page, a concrete case must cause failure in ordinary opera
 Your next prompt supplies a blind packet, not a patch. Return a JSON object keyed by every requested path. Each
 value has decision PASS, FIX, or TEST GAP. For FIX and TEST GAP include case (the concrete wrong result or
 uncovered failure) and repair (the smallest attainable repair). If unable to inspect an input, report that rather
-than returning PASS. After the program seals your decision, it may ask you to repair it, test first. A significant
+than returning PASS; a supporting file listed under `omitted` was left out only for size, and its absence alone is
+no reason to refuse. After the program seals your decision, it may ask you to repair it, test first. A significant
 second fix flags its file. A test gap alone never flags it. There is no third read.
 """
 SHA = re.compile(r"[0-9a-f]{7,40}\Z")
 MOD_ROOTS = (["src", "RimMandrake"], ["src", "RimStarWars"], ["src", "RimUtinni"], ["design", "concepts"])
 NON_MOD_SRC = frozenset(("rimflow", "Utils", "bridgetools"))
 READER_MODEL = "gpt-6.2-sol"
+# LIMIT: danger=Codex refuses a turn whose input passes 1,048,576 characters, and the whole read is then COULD NOT LOOK;
+# evidence: the read of maturation_autonomy.py at 7afcbe5fc0fb, 2026-12-03, sent 1,416,985 (input_too_large). The packet
+# keeps room under that cap for the brief and the prompt line. Supporting tests go first, largest first.
+PACKET_MAX_CHARS = 1_000_000
 
 
 def clean_rel(path, root=None):
@@ -248,7 +253,30 @@ def build_packet(root, sha, paths):
             add_mod_test_sources(root, sha, table, path, inputs, files)
             content = json.dumps(table, sort_keys=True)
         files[path] = content
-    return {"requested": list(paths), "inputs": inputs, "files": files}
+    return fit_packet({"requested": list(paths), "inputs": inputs, "files": files})
+
+
+def fit_packet(packet):
+    """-> the packet under PACKET_MAX_CHARS: supporting files that are not a requested file, a boundary page or a mod's
+    version input leave the packet largest first, each named under `omitted`. Raises CouldNotLook when the requested
+    files and their pages alone pass the cap."""
+    def size():
+        return len(json.dumps(packet))
+    if size() <= PACKET_MAX_CHARS:
+        return packet
+    keep = set(packet["requested"])
+    droppable = sorted((p for p in packet["files"] if p not in keep and not p.endswith("boundary.md")
+                        and "/version/" not in p), key=lambda p: -len(packet["files"][p]))
+    omitted = packet.setdefault("omitted", {})
+    for path in droppable:
+        if size() <= PACKET_MAX_CHARS:
+            break
+        del packet["files"][path]
+        omitted[path] = "left out: the packet passed the reader's input cap; judge the requested file without it"
+    if size() > PACKET_MAX_CHARS:
+        raise CouldNotLook("the packet of the requested files and their pages is %d characters, over the reader's input "
+                           "cap of %d" % (size(), PACKET_MAX_CHARS))
+    return packet
 
 
 def source_text(root, sha, path):
