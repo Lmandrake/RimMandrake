@@ -21,6 +21,7 @@ Exit 0 = done, 1 = the game refused a step (named), 2 = could not look (no bridg
 import argparse
 import json
 import os
+import shlex
 import subprocess
 import sys
 import time
@@ -59,8 +60,10 @@ def outer(argv):
     e = dict(os.environ)
     for ln in env.stdout.splitlines():
         if ln.startswith("export ") and "=" in ln:
-            k, v = ln[7:].split("=", 1)
-            e[k] = v
+            toks = shlex.split(ln)
+            if len(toks) == 2 and toks[0] == "export" and "=" in toks[1]:
+                k, v = toks[1].split("=", 1)
+                e[k] = v
     e["PYTHONIOENCODING"] = "utf-8"
     e["WSLENV"] = e.get("WSLENV", "") + ":PYTHONIOENCODING"
     # budget: danger=a hung wslpath holds the make; evidence=none seen, a hang guard; longest=1s (one measured run, 2026-11-24)
@@ -160,9 +163,11 @@ def provision(c, say):
 
 def pick_tile(c, home):
     """A flat, settleable tile near the green room's, with no map on it."""
-    taken = {m.get("tile") for m in maps(c)}
-    for lo in range(home - 60, home - 2000, -60):
-        r = call(c, "jawa/world_tile_get", range="%d-%d" % (max(0, lo), lo + 59), limit=60)
+    taken = {m.get("tile") for m in maps(c)} | {home}
+    spans = [(max(0, hi - 59), hi) for hi in range(home - 1, max(-1, home - 2001), -60)]
+    spans += [(lo, lo + 59) for lo in range(max(0, home + 1), max(0, home) + 2001, 60)]
+    for lo, hi in spans:
+        r = call(c, "jawa/world_tile_get", range="%d-%d" % (lo, hi), limit=hi - lo + 1)
         flat = [t["tile"] for t in (r.get("tiles") or []) if t.get("hilliness") == "Flat" and t["tile"] not in taken]
         if not flat:
             continue
@@ -170,7 +175,7 @@ def pick_tile(c, home):
         for row in s.get("tiles") or s.get("rows") or []:
             if row.get("settleable") is True or row.get("ok") is True:
                 return int(row.get("tile"))
-    raise Stop(1, "no flat settleable tile was found below tile %d" % home)
+    raise Stop(1, "no flat settleable tile was found within 2000 tiles of tile %d" % home)
 
 
 def make(c, kind, size, save, say):
@@ -178,15 +183,21 @@ def make(c, kind, size, save, say):
     import scene_stations as ST
     import scene_world
     st = call(c, "rimworld/get_game_info")
-    if (st.get("state") or {}).get("programState") == "Playing" and len(maps(c)) != 1:
+    if st.get("success") is False or not isinstance(st.get("state"), dict):
+        raise Stop(2, "the game state could not be read: %s" % str(st))
+    if st["state"].get("programState") == "Playing" and len(maps(c)) != 1:
         say("the game holds %d maps: leaving it for the main menu (a test game is disposable)" % len(maps(c)))
         must(call(c, "rimworld/go_to_main_menu"), "go_to_main_menu")
         for _ in range(120):            # the menu comes in seconds; 120 polls of 1 s guard a menu that never comes
             st = call(c, "rimworld/get_game_info")
-            if (st.get("state") or {}).get("programState") == "Entry":
+            if st.get("success") is False or not isinstance(st.get("state"), dict):
+                raise Stop(2, "the game state could not be read: %s" % str(st))
+            if st["state"].get("programState") == "Entry":
                 break
             time.sleep(1)
-    if (st.get("state") or {}).get("programState") != "Playing":
+        else:
+            raise Stop(1, "the game did not reach the main menu in 120 s: %s" % st["state"])
+    if st["state"].get("programState") != "Playing":
         say("the game stands at %s: starting a quicktest for the green room" % (st.get("state") or {}).get("programState"))
         # budget: danger=a quicktest start that never answers holds the make; evidence=none seen, a hang guard; longest=8s (bridge split load, prove_stage_map.py, 2026-11-24)
         must(call(c, "rimworld/start_debug_game_ready", timeoutMs=280000, readiness="mapData", pauseIfNeeded=True), "quicktest")

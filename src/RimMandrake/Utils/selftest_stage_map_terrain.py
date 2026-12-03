@@ -4,7 +4,10 @@
 Substructure (foundation) before the top grid, so a bare paint leaves those cells showing and set_terrain_batch refuses
 (ArchSmall, 2026-11-25, tile 113515: 619 of 10000 cells did not read back). A fake client; no game, no bridge."""
 import os
+import re
+import subprocess
 import sys
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -12,11 +15,28 @@ import stage_map  # noqa: E402
 
 
 class Fake:
-    def __init__(self):
+    def __init__(self, game_info=None, maps=None, tiles=None):
         self.calls = []
+        self.game_info = game_info
+        self.maps = maps if maps is not None else [{"mapId": 0, "tile": 30, "biome": "AridShrubland"}]
+        self.tiles = tiles or {}
 
     def call(self, tool, args, check=False):
         self.calls.append((tool, dict(args)))
+        if tool == "rimworld/get_game_info" and self.game_info is not None:
+            return self.game_info() if callable(self.game_info) else dict(self.game_info)
+        if tool == "jawa/set_current_map" and args.get("mapId") == -987654:
+            return {"success": False, "loadedMaps": list(self.maps)}
+        if tool == "jawa/world_tile_get":
+            m = re.fullmatch(r"(\d+)-(\d+)", str(args.get("range", "")))
+            if not m or int(m.group(1)) > int(m.group(2)):
+                return {"success": False, "error": "bad range %r" % args.get("range")}
+            lo, hi = int(m.group(1)), int(m.group(2))
+            return {"success": True, "tiles": [dict(v, tile=t) for t, v in sorted(self.tiles.items()) if lo <= t <= hi]}
+        if tool == "jawa/tile_settleable":
+            ids = [int(x) for x in str(args.get("tiles", "")).split(",") if x]
+            return {"success": True, "tiles": [{"tile": t, "settleable": bool(self.tiles.get(t, {}).get("settleable"))}
+                                               for t in ids]}
         if tool == "jawa/list_pawns":
             return {"success": True, "pawns": []}
         if tool == "jawa/set_terrain_batch":
@@ -24,20 +44,94 @@ class Fake:
         return {"success": True}
 
 
-def main():
+def check_empty_map():
     c = Fake()
     stage_map.empty_map(c, 100, 100, lambda s: None)
     paints = [a for t, a in c.calls if t == "jawa/set_terrain_batch"]
     if len(paints) != 1:
-        print("FAIL: want one set_terrain_batch call, got %d" % len(paints))
-        return 1
+        return "want one set_terrain_batch call, got %d" % len(paints)
     if paints[0].get("clearOverlays") is not True:
-        print("FAIL: empty_map's set_terrain_batch has no clearOverlays=True: %r" % paints[0])
-        return 1
+        return "empty_map's set_terrain_batch has no clearOverlays=True: %r" % paints[0]
     if paints[0].get("ops") != "%s:0,0,100,100" % stage_map.TERRAIN:
-        print("FAIL: the paint covers the wrong cells: %r" % paints[0])
+        return "the paint covers the wrong cells: %r" % paints[0]
+    return None
+
+
+def check_outer_unquotes_env():
+    captured = {}
+
+    def fake_run(cmd, **kw):
+        if len(cmd) >= 3 and cmd[1].endswith("game_instance.py") and cmd[2] == "env":
+            out = ("export RM_GAME_USERDATA='D:\\ClaudeWork\\rimmandrake\\instances\\b\\data'\n"
+                   "export RM_GAME_A_LOGDIR='/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld'\n")
+            return subprocess.CompletedProcess(cmd, 0, out, "")
+        if cmd[0] == "wslpath":
+            return subprocess.CompletedProcess(cmd, 0, r"C:\repo\stage_map.py" + "\n", "")
+        captured["env"] = dict(kw.get("env") or {})
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+
+    with patch.object(stage_map.subprocess, "run", side_effect=fake_run):
+        rc = stage_map.outer(["census", "ArchSmall"])
+    env = captured.get("env") or {}
+    if rc != 0:
+        return "outer returned %d" % rc
+    if env.get("RM_GAME_USERDATA") != r"D:\ClaudeWork\rimmandrake\instances\b\data":
+        return "RM_GAME_USERDATA kept shell quotes: %r" % env.get("RM_GAME_USERDATA")
+    if env.get("RM_GAME_A_LOGDIR") != "/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld":
+        return "RM_GAME_A_LOGDIR kept shell quotes: %r" % env.get("RM_GAME_A_LOGDIR")
+    return None
+
+
+def check_pick_tile_near_zero():
+    c = Fake(maps=[{"mapId": 0, "tile": 30}], tiles={50: {"hilliness": "Flat", "settleable": True}})
+    try:
+        got = stage_map.pick_tile(c, 30)
+    except stage_map.Stop as e:
+        got = ("Stop", e.code, e.why)
+    ranges = [a.get("range") for t, a in c.calls if t == "jawa/world_tile_get"]
+    bad = [r for r in ranges if not re.fullmatch(r"\d+-\d+", str(r)) or int(r.split("-")[0]) > int(r.split("-")[1])]
+    if bad:
+        return "pick_tile sent malformed tile ranges: %r" % (bad[:4],)
+    if got != 50:
+        return "pick_tile near tile 0 did not find settleable tile 50 above home: got %r (ranges %r)" % (got, ranges[:6])
+    return None
+
+
+def check_unreadable_game_info_exits_two():
+    c = Fake(game_info={"success": False, "error": "bridge read failed"})
+    with patch.object(stage_map, "connect", return_value=c), patch.object(stage_map.time, "sleep", lambda _s: None):
+        rc = stage_map.inner(["make", "ArchBig"])
+    started = [t for t, _a in c.calls if t == "rimworld/start_debug_game_ready"]
+    if rc != 2 or started:
+        return "unreadable get_game_info should exit 2 with no quicktest start, got rc=%d started=%r" % (rc, started)
+    c2 = Fake(game_info={"success": True, "state": {"programState": "Playing"}},
+              maps=[{"mapId": 0, "tile": 30}, {"mapId": 1, "tile": 40}])
+    with patch.object(stage_map, "connect", return_value=c2), patch.object(stage_map.time, "sleep", lambda _s: None):
+        rc2 = stage_map.inner(["make", "ArchBig"])
+    if rc2 != 1:
+        return "stuck go_to_main_menu should refuse with exit 1, got rc=%d" % rc2
+    return None
+
+
+def main():
+    checks = [
+        ("empty_map paints with clearOverlays", check_empty_map),
+        ("outer unquotes shlex-quoted game_instance env lines", check_outer_unquotes_env),
+        ("pick_tile clamps at 0 and searches above home when needed", check_pick_tile_near_zero),
+        ("make treats unreadable game_info as exit 2 and stuck menu as exit 1", check_unreadable_game_info_exits_two),
+    ]
+    bad = 0
+    for name, fn in checks:
+        why = fn()
+        if why:
+            print("FAIL: %s: %s" % (name, why))
+            bad += 1
+        else:
+            print("PASS: %s" % name)
+    if bad:
+        print("FAIL selftest_stage_map_terrain: %d of %d failed" % (bad, len(checks)))
         return 1
-    print("PASS selftest_stage_map_terrain: 1 of 1 (empty_map paints with clearOverlays)")
+    print("PASS selftest_stage_map_terrain: %d of %d" % (len(checks), len(checks)))
     return 0
 
 
