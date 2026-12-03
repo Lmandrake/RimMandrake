@@ -56,10 +56,16 @@ LEATHER_TOL = 60
 
 def _keyed(raw_path: str) -> Image.Image:
     """Chroma-key via the shared script so this cut matches the first one."""
-    tmp = os.path.join(tempfile.gettempdir(), "east_keyed.png")
-    subprocess.run([sys.executable, CHROMA, "--input", raw_path, "--out", tmp],
-                   check=True, capture_output=True)
-    return Image.open(tmp).convert("RGBA")
+    with tempfile.TemporaryDirectory(prefix="recrop_east_") as tmpdir:
+        tmp = os.path.join(tmpdir, "east_keyed.png")
+        r = subprocess.run(
+            [sys.executable, CHROMA, "--input", raw_path, "--out", tmp],
+            capture_output=True, text=True)
+        if r.returncode != 0:
+            detail = (r.stderr or r.stdout or "").strip()
+            sys.exit(f"chroma_key.py failed (exit {r.returncode}): {detail}")
+        with Image.open(tmp) as im:
+            return im.convert("RGBA")
 
 
 def _animal_bands(img: Image.Image):
@@ -69,7 +75,10 @@ def _animal_bands(img: Image.Image):
     px = img.load()
     w, h = img.size
     counts = [sum(1 for x in range(w) if px[x, y][3] > 8) for y in range(h)]
-    thick = max(counts) * 0.25
+    peak = max(counts, default=0)
+    if peak == 0:
+        return []
+    thick = peak * 0.25
     bands, run = [], None
     for y, c in enumerate(counts):
         if c >= thick and run is None:
@@ -87,7 +96,10 @@ def _body_left(img: Image.Image) -> int:
     px = img.load()
     w, h = img.size
     counts = [sum(1 for y in range(h) if px[x, y][3] > 8) for x in range(w)]
-    thick = max(counts) * 0.30
+    peak = max(counts, default=0)
+    if peak == 0:
+        return 0
+    thick = peak * 0.30
     for x, c in enumerate(counts):
         if c >= thick:
             return x
@@ -142,18 +154,31 @@ def main() -> None:
     # to a nonexistent `Source/Source/art/...` instead of the intended
     # `Source/art/...`. Falling back on whether the parent directory exists
     # relative to CWD covers both the existing-input and new-output cases.
-    def _resolve(p):
+    def _resolve_in(p):
+        if os.path.isabs(p) or os.path.exists(p):
+            return os.path.abspath(p)
+        here_p = os.path.join(HERE, p)
+        if os.path.exists(here_p):
+            return os.path.abspath(here_p)
+        return os.path.abspath(p)
+
+    def _resolve_out(p):
         if os.path.isabs(p):
             return os.path.abspath(p)
-        if os.path.exists(p) or os.path.isdir(os.path.dirname(p) or "."):
+        parent = os.path.dirname(p)
+        if not parent or os.path.isdir(parent):
             return os.path.abspath(p)
-        return os.path.join(HERE, p)
+        if os.path.isdir(os.path.join(HERE, parent)):
+            return os.path.abspath(os.path.join(HERE, p))
+        return os.path.abspath(p)
 
-    raw, out = _resolve(raw), _resolve(out)
+    raw, out = _resolve_in(raw), _resolve_out(out)
 
     keyed = _keyed(raw)
     bbox = keyed.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
     print(f"raw {keyed.size}  subject bbox {bbox}")
+    if bbox is None:
+        sys.exit(f"no opaque subject found after chroma-keying {raw}")
     # ⚠️ The subject bbox is NOT the crop. The two traces run off the raw's left
     # edge, so the bbox always starts at x=0 and would drag ~460 px of rope into
     # the pair — which the build script then scales down along with the animals
@@ -161,9 +186,12 @@ def main() -> None:
     # = the committed 873 px exactly); this reproduces that by cutting at the
     # first column thick enough to be a body rather than a rope.
     left = _body_left(keyed)
+    if left >= bbox[2]:
+        sys.exit(f"body_left ({left}) >= subject right edge ({bbox[2]}) for {raw}")
     bbox = (left, bbox[1], bbox[2], bbox[3])
     print(f"body-only crop box {bbox}  (dropped {left} px of trace)")
     crop = keyed.crop(bbox)
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     crop.save(out)
     w, h = crop.size
     print(f"wrote {os.path.normpath(out)}  {w}x{h}  aspect {w / h:.4f}")
@@ -172,6 +200,8 @@ def main() -> None:
     print(f"animal bands (rows): {bands}")
     if len(bands) != 2:
         print("⚠️  expected exactly 2 animals; check the image before pasting")
+    if not bands:
+        sys.exit("no animal bands detected in cropped image")
     fracs = tuple(round(((t + b) / 2) / h, 4) for t, b in bands)
     print(f"ANIMAL_CY_FRACS = {fracs}")
 
