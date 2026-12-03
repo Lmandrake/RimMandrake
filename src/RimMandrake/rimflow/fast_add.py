@@ -529,11 +529,33 @@ def _q(x):
 # ---- the five parts ------------------------------------------------------------------------------------------------
 
 def _green(root, t):
-    """-> True when the row's runs_today stamp is green on its present build and command (judge_certificate's rule)."""
+    """-> True when the row's runs_today stamp is green on its present build and non-empty command (judge_certificate's rule)."""
     import judge_certificate as JC
+    cmd = str(t.get("command") or "").strip()
     r = t.get("runs_today") if isinstance(t.get("runs_today"), dict) else {}
-    return bool(r.get("ran") and r.get("rc") == 0 and r.get("result", "PASS") == "PASS"
+    return bool(cmd and r.get("ran") and r.get("rc") == 0 and r.get("result", "PASS") == "PASS"
                 and r.get("build") == JC.test_build(root, t) and r.get("command") == t.get("command"))
+
+
+def _live_row_passed(r):
+    """-> True iff an early_rows.jsonl record is an actual passing live reading."""
+    if not isinstance(r, dict) or r.get("forbidden"):
+        return False
+    if str(r.get("verdict") or "").strip().upper() != "PASS":
+        return False
+    return str(r.get("outcome") or "SUCCESS").strip().upper() == "SUCCESS"
+
+
+def _live_row_failed(r):
+    """-> True iff an early_rows.jsonl record is a decisive failure of the mod/check (not an environmental/no-look non-run)."""
+    if not isinstance(r, dict):
+        return False
+    import failure_class as FC
+    if FC.of_row(r).counts or r.get("forbidden"):
+        return True
+    return str(r.get("verdict") or "").strip().upper() == "FAIL" and str(r.get("outcome") or "").strip().upper() not in (
+        "COULD NOT LOOK", "ENVIRONMENT FAULT", "APPARATUS FAULT", "RANDOM MISS"
+    )
 
 
 def _ran_green(root, k, t):
@@ -575,7 +597,8 @@ def parts(root, rec, run=False, tickets=None, look_fn=None):
     else:
         red = []
         for k, t in sorted(offline.items()):
-            ok = _ran_green(root, k, t) if run and t.get("command") else _green(root, t)
+            cmd = str(t.get("command") or "").strip()
+            ok = (_ran_green(root, k, t) if run else _green(root, t)) if cmd else False
             if not ok:
                 red.append(k)
         if red:
@@ -589,15 +612,24 @@ def parts(root, rec, run=False, tickets=None, look_fn=None):
         early = _jsonl(os.path.join(v, "in_game", "early_rows.jsonl"))
         unrun = _jsonl(os.path.join(v, "in_game", "unrun.jsonl"))
         lacking = []
+        all_live_pass = True
         for k in sorted(live):
-            got = [r for r in early if r.get("test") == k]
-            if any(str(r.get("verdict") or "").upper() == "PASS" for r in got):
-                facts["live_pass"] = True
-            if not got and not any(r.get("check") == k and str(r.get("command") or "").strip() for r in unrun):
+            got = [r for r in early if isinstance(r, dict) and r.get("test") == k]
+            passed = bool(got) and _live_row_passed(got[-1])
+            if not passed:
+                all_live_pass = False
+            failed = bool(got) and _live_row_failed(got[-1])
+            has_unrun = any(isinstance(r, dict) and r.get("check") == k and str(r.get("command") or "").strip()
+                            for r in unrun)
+            if failed:
+                lacking.append("%s (latest live reading is %s)" % (k, got[-1].get("outcome") or got[-1].get("verdict")))
+            elif not passed and not has_unrun:
                 lacking.append(k)
+        if all_live_pass:
+            facts["live_pass"] = True
         if lacking:
-            missing.append("MISSING live: %s is neither recorded (`maturation.py live-row %s`) nor UNRUN with its command "
-                           "(`maturation.py unrun %s`)" % (", ".join(lacking), mod, mod))
+            missing.append("MISSING live: %s has no passing live reading (`maturation.py live-row %s`) and is not "
+                           "UNRUN with its command (`maturation.py unrun %s`)" % (", ".join(lacking), mod, mod))
     lb = _json(os.path.join(v, "locked_bars.json"))
     ids = lb.get("ids") if isinstance(lb, dict) else None
     if not isinstance(ids, list):
