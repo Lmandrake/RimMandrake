@@ -152,13 +152,38 @@ def t_old_panel_kept_beside_its_column(tmp, L):
     return d, rel(kept)
 
 
-def t_deleted_candidate_file_not_shown(tmp, L, d, kept_rel):
+def t_deleted_candidate_file_not_shown(tmp, d, kept_rel):
+    import subprocess
+    from unittest.mock import patch
+
     import shadow as SH
+
+    run_id = "fixture"
+    state = tmp / "shadow"
+    qdir = state / "runs" / run_id
+    qdir.mkdir(parents=True)
     gone = str(d / "deleted_candidate.png")
+    recs = [{"subject": subject, "decision": "ACCEPT", "image_sha256": {},
+             "source_files": {"single": gone}} for subject in ("RM_X", "RM_Y")]
+    (qdir / "decisions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+    sheet = qdir / "sheet.html"
+    sent = {}
+
+    def fake_sheet(cmd, **kwargs):
+        if "--references" in cmd:
+            sent.update(json.loads(Path(cmd[cmd.index("--references") + 1]).read_text()))
+        sheet.touch()
+        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps({"html": str(sheet)}), stderr="")
+
     err = io.StringIO()
-    with contextlib.redirect_stderr(err):
-        out = SH.shown_references({"RM_X": [gone, kept_rel], "RM_Y": [gone]})
-    check(out == {"RM_X": [kept_rel]}, f"a deleted candidate file is not sent to the sheet; existing files stay ({out})")
+    with (patch.object(SH, "STATE", state),
+          patch.object(SH, "kept_references", return_value={"RM_X": [kept_rel]}),
+          patch.object(SH.subprocess, "run", side_effect=fake_sheet),
+          patch.object(SH, "write_prereview"),
+          contextlib.redirect_stderr(err)):
+        SH.build(run_id)
+    check(sent == {"RM_X": [kept_rel]},
+          f"the sheet receives the OLD reference and no deleted candidate ({sent})")
     check("deleted_candidate.png" in err.getvalue(), "the dropped file is named on stderr")
 
 
@@ -171,7 +196,7 @@ def main() -> int:
     t_heal_live_store_dry_run_writes_nothing(tmp, L, sha_b, sha_p)
     t_doctor_heal_store(tmp, L)
     d, kept_rel = t_old_panel_kept_beside_its_column(tmp, L)
-    t_deleted_candidate_file_not_shown(tmp, L, d, kept_rel)
+    t_deleted_candidate_file_not_shown(tmp, d, kept_rel)
     print("\nOK" if not FAILS else f"\n{len(FAILS)} FAILED")
     return 1 if FAILS else 0
 

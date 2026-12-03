@@ -353,6 +353,25 @@ def t_why_alone_install_reads_as_the_push_guard_reads(F):
           == "installed", "a --why beside a mechanical --reason installs whatever its words")
 
 
+def t_why_alone_cli_file_refusal_keeps_store_unchanged(F):
+    import contextlib
+    import io
+    import art
+
+    L = F.L
+    data = noisy(900)
+    sha = L.sha256_bytes(data)
+    src = L.src_root().parent / "fresh.png"
+    src.write_bytes(data)
+    rel = F.slot()
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = art.main(["install", F.mod, rel, "--file", str(src), "--why", "the judge kept it"])
+    check(rc == 2 and "REFUSED" in out.getvalue() and "delegated: art <verdict file>" in out.getvalue(),
+          "install --file refuses a malformed standalone --why")
+    check(not L.store_has(sha), "a refused standalone --why leaves the incoming PNG out of the store")
+
+
 def main():
     global Fix_L
     F = Fix()
@@ -361,7 +380,8 @@ def main():
               t_blank_owner_words_do_not_displace_keep, t_art_guard_accepts_conductor_install,
               t_correct_keep_releases_conductor_only_keep, t_correct_keep_refuses_his_keeps,
               t_correct_keep_by_event_id_releases_install_said, t_correct_keep_by_event_id_with_sha_in_why,
-              t_art_cli_correct_keep_and_install_help, t_why_alone_install_reads_as_the_push_guard_reads):
+              t_art_cli_correct_keep_and_install_help, t_why_alone_install_reads_as_the_push_guard_reads,
+              t_why_alone_cli_file_refusal_keeps_store_unchanged):
         try:
             t(F)
         except Exception as e:  # noqa: BLE001  a crash in one promise is that promise's FAIL, the rest still run

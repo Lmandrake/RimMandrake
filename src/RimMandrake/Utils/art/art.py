@@ -243,6 +243,8 @@ def cmd_install(a):
             sha = L.sha256_bytes(data)
             print(f"would put {a.file} -> {sha}")
         elif a.file:
+            if a.why and not (a.ruling or a.owner_said or a.by_card or a.per_ruling or a.reason):
+                L.validate_standalone_install_why(a.why)
             sha = L.put_file_checked(a.file)
         r = L.install(a.mod, a.rel, sha, ruling_id=a.ruling, owner_said=a.owner_said, reason=a.reason,
                       by_card=a.by_card, per_ruling=a.per_ruling, why=a.why, dry_run=a.dry_run, data=data)
