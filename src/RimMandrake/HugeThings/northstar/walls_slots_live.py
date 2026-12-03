@@ -544,15 +544,21 @@ class Session(object):
     # restored; the next run restores it first and its A8 row says which fields a killed run had left changed.
     UNRESTORED = os.path.join(REPO, "Transient", "walls_slots_live", "UNRESTORED_SETTINGS.json")
 
-    def _persist_snapshot(self):
+    def _write_unrestored(self, mapping):
         if self.mock:
             return
         try:
-            os.makedirs(os.path.dirname(self.UNRESTORED), exist_ok=True)
-            with open(self.UNRESTORED, "w", encoding="utf-8") as f:
-                json.dump(self.saved_settings, f)
+            if mapping:
+                os.makedirs(os.path.dirname(self.UNRESTORED), exist_ok=True)
+                with open(self.UNRESTORED, "w", encoding="utf-8") as f:
+                    json.dump(mapping, f)
+            elif os.path.exists(self.UNRESTORED):
+                os.remove(self.UNRESTORED)
         except OSError:
             pass
+
+    def _persist_snapshot(self):
+        self._write_unrestored(self.saved_settings)
 
     def restore_left_over(self):
         """Settings a killed run changed and never restored: put them back before anything reads them. Returns the fields."""
@@ -563,16 +569,22 @@ class Session(object):
                 old = json.load(f)
         except (OSError, ValueError):
             return {}
+        if not isinstance(old, dict):
+            return {}
+        restored, pending = {}, {}
         for k, v in old.items():
-            self.call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=k, value=str(v))
-        try:
-            os.remove(self.UNRESTORED)
-        except OSError:
-            pass
-        return old
+            r = self.call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=k, value=str(v))
+            if r.get("success") is True:
+                restored[k] = v
+            else:
+                pending[k] = v
+                self.saved_settings.setdefault(k, v)
+        self._write_unrestored(pending)
+        return restored
 
     def sget(self, f):
-        return self.call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=f).get("value")
+        r = self.call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=f)
+        return r.get("value") if r.get("success") is True else None
 
     def sset(self, f, v):
         if f not in self.saved_settings:
@@ -585,14 +597,14 @@ class Session(object):
         return r.get("success") is True
 
     def restore_settings(self):
+        pending = {}
         for f, v in list(self.saved_settings.items()):
-            self.call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=f, value=str(v))
+            r = self.call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=f, value=str(v))
+            if r.get("success") is not True:
+                pending[f] = v
         self.saved_settings.clear()
-        if not self.mock:
-            try:
-                os.remove(self.UNRESTORED)
-            except OSError:
-                pass
+        self.saved_settings.update(pending)
+        self._write_unrestored(pending)
 
     # ---- the world
     def pawns(self):
@@ -1107,9 +1119,12 @@ def set_full_rule(s, on=True):
 
 # ---- B1 / A8 defaults and dialog
 def b1_a8_defaults(s):
-    bad = {}
+    bad, unread = {}, []
     for f, want in DEFAULTS.items():
         got = s.sget(f)
+        if got is None:
+            unread.append(f)
+            continue
         if isinstance(want, bool):
             ok = str(got).lower() == str(want).lower()
         else:
@@ -1118,8 +1133,9 @@ def b1_a8_defaults(s):
         if not ok:
             bad[f] = dict(got=got, want=want)
     left = getattr(s, "left_over", {}) or {}
-    s.row("A8_defaults", "A8", "PASS" if not bad else "FAIL", "MOD",
-          dict(checked=len(DEFAULTS), differing=bad, restored_from_killed_run=left,
+    st = "FAIL" if bad else ("UNMEASURED" if unread else "PASS")
+    s.row("A8_defaults", "A8", st, "HARNESS" if st == "UNMEASURED" else "MOD",
+          dict(checked=len(DEFAULTS), differing=bad, unread=unread, restored_from_killed_run=left,
                note="a differing value may be the player's own (or a killed run's, restored in B0 and listed here): compare "
                     "with the snapshot before calling it a mod bug"), "B1")
     # the Mod Settings group: every label of the walls-and-slots group is found in the open dialog's UI text
@@ -1468,7 +1484,10 @@ def scrape_runner(s, lane):
                 # the flanks are read only while the creature is at the gap (no scrape can land elsewhere)
                 th = {t["cell"]: t for t in s.things(lane.zone, "Wall")}
                 for c in flank_cells:
-                    hp_hist[c].append((s.now() - t0, th[c]["hp"] if c in th else 0.0))
+                    if c not in th:
+                        hp_hist[c].append((s.now() - t0, 0.0))
+                    elif th[c]["hp"] is not None:
+                        hp_hist[c].append((s.now() - t0, th[c]["hp"]))
             if pw["cell"] and abs(pw["cell"][0] - dest[0]) <= 2:
                 arrived = True
                 break
@@ -1521,13 +1540,20 @@ def roof_row(s, lane, pid, info, notes):
     ok_r, txt = s.static("RoofedWall", "current|%d,%d|true" % (wx, zc))
     o["roofed_read_before"] = txt.strip().lower() == "true" if ok_r else None
     o["blows_seen"] = o.get("blows_seen") or 0           # observe_lane: stood-smashing ticks / 60 + 1
-    s.roof_blows[lane.meta["roofed"]] = o["blows_seen"]
+    got = classify_wall_lane(o, lane)
     want_roof = lane.meta["roofed"]
     detail = dict(B=info["b"], roofed_staged=want_roof, roofed_read=o["roofed_read_before"], blows_est=o["blows_seen"],
-                  expect_blows=lane_expect(info["b"], 1, GRANITE_HP, want_roof, **s.knobs)["blows"], notes=notes)
+                  expect_blows=lane_expect(info["b"], 1, GRANITE_HP, want_roof, **s.knobs)["blows"], got=got, notes=notes)
     if notes or o.get("lost"):
         s.row(rid, "A6", "UNMEASURED", "SITE" if notes else "HARNESS", dict(detail, lost=o.get("lost")), "B5")
         return
+    if got == "leaked":
+        s.row(rid, "A6", "UNMEASURED", "SITE", dict(detail, why="goal reached with every wall standing in a sealed lane: the moat leaked"), "B5")
+        return
+    if o["roofed_read_before"] is None:
+        s.row(rid, "A6", "UNMEASURED", "HARNESS", dict(detail, why="RoofedWall static_call unreadable"), "B5")
+        return
+    s.roof_blows[want_roof] = o["blows_seen"]
     ok = (o["roofed_read_before"] == want_roof) and abs(o["blows_seen"] - detail["expect_blows"]) <= 2
     s.row(rid, "A6", "PASS" if ok else "FAIL", "MOD", detail, "B5")
 
@@ -1633,6 +1659,10 @@ def concurrency_runner(s, zone):
         s.row("A7_concurrency", "A7", "UNMEASURED", "HARNESS", dict(why="spawn failed", pids=pids), "B6")
         return
     infos = {sl: read_creature(s, pid, sl) for sl, pid in pids.items()}
+    if not all(infos.values()):
+        s.row("A7_concurrency", "A7", "UNMEASURED", "HARNESS", dict(why="Breadth unreadable", infos=infos), "B6")
+        s.kill_pawns(list(pids.values()))
+        return
     exp = {sl: decide(infos[sl].get("b", 1), 3, 3 * WOOD_HP, False, s.knobs["b2_breaks"], s.knobs["hold_line"], s.knobs["per"])
            for sl in pids if infos[sl]}
     for sl, pid in pids.items():
@@ -1759,6 +1789,13 @@ def pen_runner(s, name, zone, inner, thick, fed, shot, granite=False):
         s.row("A5_%s" % name, "A5", "UNMEASURED", "HARNESS", dict(why="spawn failed"), "B7")
         return
     info = read_creature(s, pid, "B3")
+    if not info:
+        s.row("A5_%s" % name, "A5", "UNMEASURED", "HARNESS", dict(why="Breadth unreadable"), "B7")
+        if name == "hungry_small":
+            s.row("A5_breakout_at_100", "A5", "UNMEASURED", "HARNESS", dict(why="Breadth unreadable"), "B7")
+        s.kill_pawns([pid])
+        s.clear(zone)
+        return
     food_ok = s.call("jawa/pawn_need", pawn=pid, action="need", need="Food", level=1.0 if fed else 0.0).get("success") is True
     pen_cells = (inner + 2 * thick) ** 2
     walls_n = len(ln.walls)
@@ -1789,8 +1826,9 @@ def pen_runner(s, name, zone, inner, thick, fed, shot, granite=False):
     left = len([t for t in s.things(zone, "Wall")])
     rest = restless_of(s, pid)
     rate = None
-    if len(rest_hist) >= 2 and rest_hist[-1][0] > rest_hist[0][0]:
-        rate = (rest_hist[-1][1] - rest_hist[0][1]) / float(rest_hist[-1][0] - rest_hist[0][0])
+    valid_rest = [(t, rv) for t, rv in rest_hist if rv is not None]
+    if len(valid_rest) >= 2 and valid_rest[-1][0] > valid_rest[0][0]:
+        rate = (valid_rest[-1][1] - valid_rest[0][1]) / float(valid_rest[-1][0] - valid_rest[0][0])
     detail = dict(P=info.get("p"), area=area_cells, six_p2=6 * info.get("p", 3) ** 2, confined=confined, fed_set=food_ok,
                   restless_start=rest0, restless_end=rest, rate_per_tick=rate, out_tick=out_t, walls_left=left, walls=walls_n)
     rid = "A5_%s" % name

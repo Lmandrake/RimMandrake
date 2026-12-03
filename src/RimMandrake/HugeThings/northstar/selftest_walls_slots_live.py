@@ -96,5 +96,69 @@ check(not aggregate([], ["missing"])["gameplay_pass"], "missing required row can
 check(W.verdicts([dict(id="ok", criterion="A7", status="PASS", cls="MOD"),
                   dict(id="load", criterion="A7", status="SKIP", cls="OWED")])["A7"][0] != "pass",
       "owed save/load prevents criterion PASS")
+
+# Regression checks: unreadable settings / restless / roof-pair lanes report UNMEASURED rather than crashing or false MOD verdicts,
+# and failed settings restores preserve UNRESTORED_SETTINGS.json.
+import argparse as _ap
+def _mk_session(mock=True):
+    a = _ap.Namespace(mock=mock, dry_run=False, mock_fault=None, full_ladder=False, wave=8, long_restless=False, frame_budget_ms=150.0)
+    s = W.Session(a, tempfile.mkdtemp(prefix="wsl_unit_"))
+    s.knobs = dict(per=100.0, blow=20.0, hold_line=1.0, roof_hp=1.5, roof_dmg=0.6667, at_half=2.0, b2_breaks=True)
+    s.canyon, s.roof_blows = {}, {}
+    s.arena = W.plan_arena(s.size)
+    return s
+
+# 1) b1_a8_defaults: unreadable setting (None) -> UNMEASURED HARNESS, never FAIL MOD
+_s = _mk_session()
+_g = W.FakeHugeGame()
+_g.settings.pop("wallsSlotsEnabled")
+_s.B = _g
+W.b1_a8_defaults(_s)
+_r = next(r for r in _s.rows if r["id"] == "A8_defaults")
+check(_r["status"] == "UNMEASURED" and _r["cls"] == "HARNESS", "unreadable setting in A8_defaults -> UNMEASURED HARNESS")
+
+# 2) pen_runner: unreadable Restless (None across >=2 polls) -> UNMEASURED HARNESS, no TypeError crash
+_s = _mk_session()
+_g = W.FakeHugeGame()
+_g.t_j_static_call = lambda method=None, args="", **kw: (
+    {"success": False, "error": "unreadable"} if method == "Restless"
+    else W.FakeHugeGame.t_j_static_call(_g, method=method, args=args, **kw))
+_g.t_j_inspect_string = lambda **kw: {"success": True, "things": []}
+_s.B = _g
+W.b7_pen(_s)
+_hs = next((r for r in _s.rows if r["id"] == "A5_hungry_small"), None)
+check(_hs is not None and _hs["status"] == "UNMEASURED" and _hs["cls"] == "HARNESS"
+      and not [r for r in _s.rows if r["id"].endswith("_crashed")],
+      "unreadable Restless in pen_runner -> UNMEASURED HARNESS without TypeError crash")
+
+# 3) roof_row + roof_compare: a lost open lane does not pollute roof_blows with 0 (no false PASS on roof_ratio)
+_s = _mk_session()
+_s.B = W.FakeHugeGame()
+_ln_open = W.build_ladder_lane("roofpair_open", "B4", "granite", False, 1, (20, 20, 20, W.LANE_H))
+_ln_open.out.update(lost="pawn dead", blows_seen=0)
+W.roof_row(_s, _ln_open, "P1", {"b": 4, "p": 4, "f": 3}, [])
+_s.roof_blows[True] = 10
+W.roof_compare(_s, [])
+_rr = next(r for r in _s.rows if r["id"] == "A6_roof_ratio")
+check(_rr["status"] == "UNMEASURED" and _rr["cls"] == "HARNESS",
+      "lost roof-pair lane leaves A6_roof_ratio UNMEASURED instead of false PASS against 0 blows")
+
+# 4) UNRESTORED_SETTINGS.json survives a failed restore and clears only when set succeeds
+_s = _mk_session(mock=False)
+_s.UNRESTORED = os.path.join(tempfile.mkdtemp(prefix="wsl_unrest_"), "UNRESTORED_SETTINGS.json")
+with open(_s.UNRESTORED, "w", encoding="utf-8") as _fh:
+    json.dump({"temperamentEnabled": "True"}, _fh)
+class _DownBridge(object):
+    ok = False
+    def call(self, tool, **kw):
+        return {"success": self.ok}
+_s.B = _DownBridge()
+check(_s.restore_left_over() == {} and os.path.exists(_s.UNRESTORED), "failed restore_left_over keeps UNRESTORED_SETTINGS.json")
+_s.restore_settings()
+check(os.path.exists(_s.UNRESTORED), "failed restore_settings keeps UNRESTORED_SETTINGS.json")
+_s.B.ok = True
+_s.restore_settings()
+check(not os.path.exists(_s.UNRESTORED), "successful restore_settings removes UNRESTORED_SETTINGS.json")
+
 print("FAILS: %d" % len(FAILS))
 sys.exit(1 if FAILS else 0)
