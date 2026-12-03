@@ -310,3 +310,15 @@ Fixed: 0df1f0d9327
 - **Cost:** One scene batch (ten scenes) refused; about two minutes and one relaunch of the batch.
 - **Act then:** `git restore` of the shard and a plain `git pull --rebase` in the clone.
 - **Tools:** `src/RimMandrake/rimflow/cli.py note --publish`, `src/RimMandrake/Utils/scene.py accept`.
+
+- **Form:** A tool's stop verb takes only a process id and refuses the game's name, and its refusal names the wrong game for that pid.
+- **Seen:** 2026-12-03, about 4:10 AM PST, Archmagi. `game_instance.py stop ArchSmall` refused "argument pid: invalid int value"; `stop 56748` (ArchSmall's pid) refused "pid 56748 is not ArchBig's"; only `stop 56748 --instance ArchSmall` worked. MEASURED by the three exits in one session.
+- **Cost:** Three calls and a mis-read deploy ("STILL DIFFERS") while the game still ran.
+- **Act then:** `stop <pid> --instance ArchSmall`.
+- **Tools:** `src/RimMandrake/Utils/game_instance.py stop`.
+
+- **Form:** The same mid-batch ledger write repeats: a note published from the clone a scene batch runs in leaves the shard dirty again, and the batch loses a run's identity and refuses the rest.
+- **Seen:** 2026-12-03, about 3:50 AM PST, Archmagi (batch b8): one `rimflow note --publish` mid-batch; sc_fire_edge's SUCCESS ended "THE TREE CHANGED DURING THE RUN" and three planted runs refused. MEASURED by the batch logs.
+- **Cost:** One SUCCESS without identity and three planted runs (about 15 minutes of game time).
+- **Act then:** restore the shard; notes and code moved to a second clone (`scratch_clone.py clone`).
+- **Tools:** `src/RimMandrake/rimflow/cli.py note --publish`, `src/RimMandrake/Utils/scene.py accept`.
