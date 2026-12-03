@@ -651,9 +651,9 @@ def cmd_spec(a) -> int:
     bad = 0
     vanilla = d / "vanilla"
     for s in by_subject(a.subjects):
-        p = specs / f"{s['subject']}.spec.json"
+        spec_path = specs / f"{s['subject']}.spec.json"
         # A failed rebuild must not leave an older candidate available to judge.
-        p.unlink(missing_ok=True)
+        spec_path.unlink(missing_ok=True)
         ids, raw = pick_renders(s, a.round, rend)
         if not all(p.is_file() for p in raw.values()):
             print(s["subject"], "NOT READY: renders missing", [f for f, p in raw.items() if not p.is_file()])
@@ -711,8 +711,8 @@ def cmd_spec(a) -> int:
                 f"{fl.get('code')} {fl.get('facing', '')} {fl.get('seen', '')}" for fl in t["flags"])[:300])
             bad += 1
             continue
-        p.write_text(json.dumps(spec, indent=1))
-        print(s["subject"], "->", p)
+        spec_path.write_text(json.dumps(spec, indent=1))
+        print(s["subject"], "->", spec_path)
     return 1 if bad else 0
 
 

@@ -181,6 +181,37 @@ def main() -> int:
               spec_rc == 1 and judge_rc == 2 and not stale.exists() and not runner.called,
               (spec_rc, judge_rc, stale.exists(), runner.call_count))
 
+    # --- a complete rebuild writes its spec into specs/ and leaves every render's bytes alone
+    # (Gungan F round 9, 2026-12-02: the spec JSON was written over the north render, because the grey loop's
+    # `for f, p in raw.items()` rebound the spec path `p`)
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        (root / "specs").mkdir()
+        (root / "renders").mkdir()
+        subject = hs["subject"]
+        renders = {f: root / "renders" / f"{D.job_ids(hs, 5)[f]}.png" for f in D.FACINGS}
+        for p in renders.values():
+            head_png(p)
+        before = {f: D.sha(p) for f, p in renders.items()}
+
+        def fake_fit(s, files, out):
+            return {f: str(p) for f, p in files.items()}
+
+        def fake_run(argv, **_k):
+            Path(argv[argv.index("--out") + 1]).write_bytes(b"panel")
+            return D.subprocess.CompletedProcess(argv, 0, "", "")
+
+        with (patch.object(D, "data", return_value=root), patch.object(D, "fit_set", fake_fit),
+              patch.object(D.subprocess, "run", fake_run),
+              patch.dict(sys.modules, head_truth=type(sys)("head_truth"))):
+            sys.modules["head_truth"].truth = lambda spec: None
+            spec_rc = D.main(["spec", "--round", "5", subject])
+        spec_file = root / "specs" / f"{subject}.spec.json"
+        after = {f: D.sha(p) for f, p in renders.items()}
+        check("a complete rebuild writes the spec in specs/ and changes no render",
+              spec_rc == 0 and spec_file.is_file() and after == before,
+              (spec_rc, spec_file.is_file(), [f for f in D.FACINGS if after[f] != before[f]]))
+
     # --- install refuses every facing if one changed after ACCEPT
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
