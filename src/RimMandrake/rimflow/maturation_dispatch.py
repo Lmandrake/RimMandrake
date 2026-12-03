@@ -686,6 +686,11 @@ def add_blind(root, mod, f, runs):
     f["cert_rerun_result"] = rerun_result(mod)     # cert_wait's zero-token rerun reads its last result
     f["cert_rerun_landed"] = rerun_landed(root, f["cert_rerun_result"])
     f["cycle_decision"] = cycle_decision(M.load(root, mod) or {})
+    try:        # how each card look of the tick ended (decide_blind reads a STOPPED look by its cause: look_end)
+        f["look_ends"] = loop_events(root, mod, "blind_round")
+    except OSError as e:     # could not look: the stop then says so, never "wrote no record"
+        f["look_ends"] = None
+        f["look_ends_error"] = "%s: %s" % (type(e).__name__, e)
     t0 = _ts(f.get("opened"))
     void = RV.active()      # a VOID run worked on nothing the cycle counts (run_void.py)
     f["blind_runs"] = [r.get("unit") for r in runs or [] if _is_blind_item(r.get("item")) and ran(r)
@@ -2879,8 +2884,14 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
                 n, M.reasons_said(ex.get("why")), summ, mod, (n or 0) + 1))
         return False
     mine = [x for x in ours if x.get("cycle") == n]
-    retry = mine[-1] if mine and retriable(cfg, mine[-1], f.get("killed"), mod) else None
-    resume = bool(retry and retry.get("unit"))     # a killed judge's half-written cycle is resumed, not unfinished
+    last = mine[-1] if mine else None
+    end = look_end(f, last) if last and last.get("unit") not in (f.get("killed") or {}) else None
+    retry, retry_kind = None, None
+    if last and retriable(cfg, last, f.get("killed"), mod):
+        retry, retry_kind = last, ("killed" if last.get("unit") else None)
+    elif last and look_retriable(cfg, last, end, mod):
+        retry, retry_kind = last, "stopped"     # the card look ended on a real stop: a fresh look, on HEAD
+    resume = retry_kind == "killed"     # a killed judge's half-written cycle is resumed, not unfinished
     if owed == "no exit block" and not resume:
         put("cycle_unfinished", "nothing is live and %s has no exit block" % summ,
             "blind cycle %s has a record (%s) with no exit block and nothing live on it; nothing launches: the "
@@ -2892,8 +2903,14 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
         return False
     if mine and not retry:
         x = mine[-1]
+        if end:
+            why, need = look_stop_said(cfg, n, x, end, mod)
+            put("stopped", why, need)
+            return False
         why = ("the automatic launch of cycle %s failed%s: %s" % (n, spent_tries(x), x.get("failed"))
-               if x.get("failed") else "the automatic cycle %s (%s) ended and wrote no record" % (n, x.get("unit")))
+               if x.get("failed") else "the automatic cycle %s (%s) ended and wrote no record%s" % (
+                   n, x.get("unit"), " (its look records could not be read: %s)" % f.get("look_ends_error")
+                   if x.get("program_look") and f.get("look_ends") is None else ""))
         put("stopped", why, "stopped, %s; never a second automatic try" % why)
         return False
     per = PC.limit(mod, "blind_cycles_visit", int(cfg.get("blind_auto_cycles_per_visit", 1)))
@@ -2948,9 +2965,98 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
     row.update(cap=cap, visit_id=vid)
     if retry:
         row["retry_of"] = dict(retry)
+        row["retry_kind"] = retry_kind
+    again = (", try %d of %d after look %s ended on a real stop (%s)" % (
+        len(retry.get("stopped_before") or []) + 2, AUT.tries_most(cfg, mod), retry.get("unit"),
+        str((end or {}).get("why") or "-")[:300]) if retry_kind == "stopped" else retried(cfg, retry, mod))
     put("launch", "blind cycle %s owed, nothing live or recorded on it, the visit's first automatic cycle%s (%s)" % (
-        n, retried(cfg, retry, mod), account[1]))
+        n, again, account[1]))
     return True
+
+
+LOOK_RECORD = "design/concepts/%s/version/judge_looks/verdicts.jsonl"     # judge_beside.SEALED_REL
+
+
+def loop_events(root, mod, kind):
+    """-> the judge_loop records of `mod`'s `kind` looks in its verdicts file, oldest first: each look's end, PASS or
+    STOPPED, with its cause (validated, circle, loop_reading, spend_line, real_stop; judge_beside.run_card_remediation).
+    Read here, not in judge_beside.py: a code edit of that file resets the look judge's calibration (its brief). A
+    missing file is []; an unreadable one raises OSError."""
+    p = os.path.join(root, LOOK_RECORD % mod)
+    if not os.path.isfile(p):
+        return []
+    out = []
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        for ln in fh:
+            try:
+                rec = json.loads(ln)
+            except ValueError:
+                continue
+            if isinstance(rec, dict) and rec.get("kind") == "judge_loop" and rec.get("look_kind") == kind:
+                out.append(rec)
+    return out
+
+
+def look_end(f, x):
+    """-> the judge_loop record that the tick's card look `x` (a blind_auto entry with program_look and unit) wrote when
+    it ended, or None. A record that names a unit is matched by it; a record with no unit (all of them today: the loop
+    does not write one) is matched by time: the newest at or after the launch. The tick runs one look per mod and cycle
+    at a time. A look that PASSED wrote its cycle_N folder and is never read here; one that ended STOPPED wrote only
+    this record."""
+    if not (isinstance(x, dict) and x.get("program_look") and x.get("unit")):
+        return None
+    evs = [e for e in f.get("look_ends") or [] if isinstance(e, dict)]
+    ours = [e for e in evs if e.get("unit") == x["unit"]]
+    t0 = x.get("at")
+    if not ours and _num(t0):
+        ours = [e for e in evs if not e.get("unit") and (_ts(e.get("at")) or 0) >= t0]
+    return ours[-1] if ours else None
+
+
+def look_retriable(cfg, x, end, mod=None):
+    """-> True when the tick's card look ended STOPPED on a real stop (a hold or the account's line met in the loop, a
+    look that could not be taken, a repair that found its refused fault already repaired on the tree) with tries left
+    (launch_tries, counted by stopped_before). Such a look did not judge the mod to its end, so a fresh look on HEAD
+    goes on (CLAUDE.md §A stage is a report card: the loop repeats until a judge passes). A circle, a loop reading and
+    the card's spend line are the loop's own stops: never retried (look_stop_said)."""
+    return bool(end and end.get("cause") == "real_stop" and not x.get("failed")
+                and AUT.tries_left(cfg, mod, len(x.get("stopped_before") or []) + 1))
+
+
+def look_stop_said(cfg, n, x, end, mod):
+    """-> (why, need) for a card look that ended STOPPED and is not retried: its cause, its words and its record."""
+    cause = end.get("cause") or "-"
+    words = str(end.get("why") or "; ".join(str(w) for w in end.get("needs_conductor") or []) or "-")[:400]
+    why = "the automatic cycle %s's look (%s) ended STOPPED, %s: %s (record: %s at %s)" % (
+        n, x.get("unit"), cause, words, LOOK_RECORD % mod, end.get("at"))
+    if cause == "real_stop":
+        then = ("its %d automatic tries are spent; nothing launches: the Conductor reads the record (one more try: "
+                "./pipe add %s launch_tries -1)" % (len(x.get("stopped_before") or []) + 1, mod))
+    elif cause in ("circle", "loop_reading"):
+        then = "the judge loop stops here by design; nothing launches: the Conductor reads the record and decides"
+    elif cause == "spend_line":
+        then = ("the card reached its spend line; nothing launches: the Conductor reads the record and releases the "
+                "stage ceiling or decides (maturation_dispatch.py release %s --stage blind_challenge ...)" % mod)
+    else:
+        then = "nothing launches: the Conductor reads the record"
+    return why, "stopped, %s; %s" % (why, then)
+
+
+def card_look_entry(row, now, unit):
+    """-> the blind_auto book entry of a card look the tick launched (unit None: it did not start). A relaunch carries
+    the units before it: killed_before (retriable) and stopped_before (look_retriable) count its tries."""
+    prior = row.get("retry_of") or {}
+    entry = {"cycle": row["cycle"], "visit_id": row.get("visit_id"), "at": now, "program_look": True}
+    for key in ("killed_before", "stopped_before"):
+        if prior.get(key):
+            entry[key] = list(prior[key])
+    kind = row.get("retry_kind")
+    if prior.get("unit") and kind in ("killed", "stopped"):
+        key = kind + "_before"
+        entry[key] = list(entry.get(key) or []) + [prior["unit"]]
+    if unit:
+        entry.update(unit=unit, cap_tokens=row.get("cap"))
+    return entry
 
 
 def decide_void_resume(cfg, s, f, row, put, n, vid, account, live_total, releases=None):
@@ -4557,9 +4663,9 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             prior = row.get("retry_of") or {}
             if prior and prior in book:
                 book.remove(prior)
-            entry = {"cycle": row["cycle"], "visit_id": row.get("visit_id"), "at": now, "program_look": True}
+            entry = card_look_entry(row, now, unit)
             if unit:
-                book.append(dict(entry, unit=unit, cap_tokens=row["cap"]))
+                book.append(entry)
                 row.update(decision="launched", unit=unit, why=text)
                 done.append(row)
             else:
@@ -4800,12 +4906,14 @@ def record_holder_session(root, mod, r, fx=None):
 
 
 def resume_kw(row):
-    """The launch's resume argument for a retry of a KILLED run (its unit), else none. A voided blind judge
+    """The launch's resume argument for a retry of a KILLED run (its unit; never a card look's), else none. A voided blind judge
     (decide_void_resume) also carries judge_resume (its own session and ledger run), or only fresh_of (a fresh judge:
     no resume section)."""
     if row.get("judge_fresh"):
         return {"fresh_of": dict(row["judge_fresh"])}
-    u = (row.get("retry_of") or {}).get("unit")
+    prior = row.get("retry_of") or {}
+    # a card look (program_look) is a judge_beside unit, not a session: its relaunch is a fresh look (launch_card_look)
+    u = None if prior.get("program_look") else prior.get("unit")
     kw = {"resume": u} if u else {}
     if row.get("judge_resume"):
         kw["judge_resume"] = dict(row["judge_resume"])

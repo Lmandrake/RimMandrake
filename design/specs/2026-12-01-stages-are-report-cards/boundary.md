@@ -167,6 +167,11 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   real stop; it never starts a second one.
 - **a-judge-owed-and-not-asked-is-started.**
   A card that owes a look, with no live run that asked for it, gets the look from the tick on its next pass.
+- **a-stopped-look-is-read-by-its-cause.**
+  A card look that the tick launched and that ended STOPPED is read by the judge_loop record that it wrote, matched
+  by its unit. A real stop gets a fresh look on HEAD while launch tries are left. A circle, a loop reading and the
+  card's spend line stop for the Conductor, and the stop names the cause and the record. Only a look that left no
+  record reads "wrote no record". A card look's relaunch is never a session resume.
 - **a-failed-line-item-opens-its-cards.**
   A line item that goes red after its card completed makes each card whose exit reads it read open again; no stage
   record moves back and no run ends for it.
