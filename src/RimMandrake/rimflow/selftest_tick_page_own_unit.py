@@ -12,6 +12,7 @@ byte-for-byte unchanged after the run.
 """
 import hashlib
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -22,6 +23,9 @@ SYSTEMD = os.path.join(REPO, "src", "RimMandrake", "Utils", "systemd")
 TMP = tempfile.mkdtemp(prefix="tick_page_own_unit_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "mstate")
+os.environ["RM_REFUSAL_DIR"] = os.path.join(TMP, "refusals")
+os.environ["RM_OPS_WATCH_DIR"] = os.path.join(TMP, "ops")
+os.environ["RM_WORK_BUNDLE_DIR"] = os.path.join(TMP, "wb")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 os.environ["RM_OWNER_HOLD_FILE"] = os.path.join(TMP, "mod_owner_hold.json")
 os.environ["MATURATION_NOW_OUT"] = os.path.join(TMP, "page")       # a page child, if one runs, writes here
@@ -70,7 +74,8 @@ class Recorder:
 
 
 def fx(extra=None):
-    f = {"autonomy": False, "facts": lambda: {}}
+    f = {"autonomy": False, "facts": lambda: {}, "account": lambda: (True, "ok"),
+         "hands": {"events": lambda: [], "known": set, "lane_units": set}}
     f.update(extra or {})
     return f
 
@@ -165,6 +170,8 @@ print("REAL_CHILD_DONE mods=%d page=%s" % (len(facts), rd.get("page")))
 
 
 def t_real_size_applying_tick_under_ceiling():
+    if not shutil.which("systemd-run"):
+        return "systemd-run is absent on %s" % sys.platform
     env = dict(os.environ, SELFTEST_HERE=HERE, SELFTEST_REPO=REPO, SELFTEST_ROOT=ROOT)
     unit = "selftest-tick-page-%d" % os.getpid()
     argv = ["systemd-run", "--user", "--scope", "--quiet", "--unit", unit, "-p", "MemoryMax=" + CEILING,
@@ -173,15 +180,16 @@ def t_real_size_applying_tick_under_ceiling():
         r = subprocess.run(argv, capture_output=True, text=True, timeout=HANG_S, env=env)
     except subprocess.TimeoutExpired:
         ok("real-size-applying-tick-under-ceiling: the tick ended inside the %d s hang guard" % HANG_S, False, "hung")
-        return
+        return None
     except OSError as e:
         ok("real-size-applying-tick-under-ceiling: systemd-run could be started", False, e)
-        return
+        return None
     out = (r.stdout or "") + (r.stderr or "")
     done = [ln for ln in out.splitlines() if ln.startswith("REAL_CHILD_DONE")]
     ok("real-size-applying-tick-under-ceiling: a real-size applying tick ends with exit 0 in a %s, no-swap cgroup"
        % CEILING, r.returncode == 0 and len(done) == 1,
        "rc %s (137 or a kill: over the ceiling); tail: %s" % (r.returncode, out.strip().splitlines()[-3:]))
+    return None
 
 
 def _ledger_digest():
@@ -197,14 +205,20 @@ def _ledger_digest():
 
 def main():
     before = _ledger_digest()
-    t_applying_tick_starts_no_page_builder()
-    t_hand_tick_page_still_builds()
-    t_page_has_its_own_unit()
-    if "--real" in sys.argv:
-        t_real_size_applying_tick_under_ceiling()
-    else:
-        print("skip  real-size-applying-tick-under-ceiling: run with --real (about 2 min)")
-    ok("the run left infrastructure/state/ledger/events/ unchanged", _ledger_digest() == before)
+    unmeasured = None
+    try:
+        t_applying_tick_starts_no_page_builder()
+        t_hand_tick_page_still_builds()
+        t_page_has_its_own_unit()
+        if "--real" in sys.argv:
+            unmeasured = t_real_size_applying_tick_under_ceiling()
+        else:
+            print("skip  real-size-applying-tick-under-ceiling: run with --real (about 2 min)")
+        ok("the run left infrastructure/state/ledger/events/ unchanged", _ledger_digest() == before)
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
+    if unmeasured and not FAILS:
+        print("UNMEASURED, not a pass or a fail — real-size-applying-tick-under-ceiling: %s" % unmeasured)
     print("%d of %d checks failed" % (len(FAILS), len(SEEN)))
     return 1 if FAILS else 0
 
