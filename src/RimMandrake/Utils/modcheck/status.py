@@ -566,16 +566,22 @@ def declare_minor(mod, mod_dir, why):
             raise RuntimeError(
                 "%s has no prior GREEN run to declare minor against -- "
                 "run `modcheck run %s` first." % (mod, mod))
-        if step4_required(mod_dir) and (entry.get("step4") or {}).get("status") != "PASS":
+        s4 = entry.get("step4")
+        prior_hash = entry.get("hash")
+        matching_step4 = (
+            isinstance(s4, dict) and s4.get("status") == "PASS" and prior_hash
+            and s4.get("mod_hash") == prior_hash
+        )
+        if step4_required(mod_dir) and not matching_step4:
             raise RuntimeError(
-                "%s has no prior passing step 4 to declare minor against -- "
+                "%s has no prior passing step 4 for its last GREEN hash -- "
                 "record step 4 first." % mod)
         diff_stat = _git(["diff", "--stat", "HEAD", "--", mod_dir]) or \
                    "(git diff --stat unavailable)"
         h = mod_hash(mod_dir)
         entry["hash"] = h
-        if isinstance(entry.get("step4"), dict) and entry["step4"].get("status") == "PASS":
-            entry["step4"]["mod_hash"] = h
+        if matching_step4:
+            s4["mod_hash"] = h
         entry["minor"] = {"why": why, "diff_stat": diff_stat, "ts": time.time()}
         data[mod] = entry
         save(data)

@@ -262,7 +262,10 @@ def t_declare_minor_step4():
             status.save({"Step4Mod": {"hash": h1, "run_id": "r1", "status": "GREEN", "ts": 0, "minor": None,
                                       "owner_review": None, "refused": None,
                                       "step4": {"status": "PASS", "mod_hash": h1}}})
-            ok(status.check("Step4Mod", mod_dir) == "GREEN", "declare_minor step4 setup: GREEN before edit")
+            from unittest.mock import patch
+            with patch.object(status, "mod_hash", wraps=status.mod_hash) as hashes:
+                ok(status.check("Step4Mod", mod_dir) == "GREEN", "declare_minor step4 setup: GREEN before edit")
+                ok(hashes.call_count == 1, "checking a GREEN step-4 mod reads the hash once")
             with open(os.path.join(mod_dir, "a.xml"), "w", encoding="utf-8") as f:
                 f.write("<Defs>v2</Defs>\n")
             h2 = status.mod_hash(mod_dir)
@@ -280,6 +283,17 @@ def t_declare_minor_step4():
             except RuntimeError:
                 refused = True
             ok(refused, "declare_minor refuses a step-4 mod with no prior passing step 4")
+            stale_step4 = {"hash": h2, "run_id": "r3", "status": "GREEN",
+                           "step4": {"status": "PASS", "mod_hash": h1}}
+            status.save({"Step4Mod": stale_step4})
+            try:
+                status.declare_minor("Step4Mod", mod_dir, "typo fix")
+            except RuntimeError:
+                stale_refused = True
+            else:
+                stale_refused = False
+            ok(stale_refused and status.load()["Step4Mod"] == stale_step4,
+               "declare_minor cannot turn a PASS from unrelated code into a current step-4 PASS")
         finally:
             status.LOG_PATH, status.LOCK_PATH = keep
 
