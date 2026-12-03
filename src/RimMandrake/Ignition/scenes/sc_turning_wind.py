@@ -33,7 +33,10 @@ import surface as S  # noqa: E402
 BAR, SCENE, FEATURE = "turning_wind", "sc_turning_wind", "windEnabled"
 STATION = dict(size=(34, 22), margin=4)
 FIRE, SOCK, VANE, SPRAY = (8, 10), (14, 10), (17, 10), (20, 10)
-TURBINE = (24, 3)                                   # 7 x 2, south of the lane, rot 0 (its open space runs north-south)
+TURBINE = (24, 7)                                   # 5 x 2, south of the lane, rot 0 (its open space runs north-south):
+                                                    # vanilla's wind path reaches 6 cells south and 11 north
+                                                    # (WindTurbineUtility.CalculateWindCells), so it stays inside the station;
+                                                    # at z 3 it ran off the map edge and vanilla's spawn threw (SITE)
 LANE = (14, 12)                                     # the lane cell every reader shares
 READERS = ("sock", "vane", "turbine", "spray")
 PHASES = (("ordinary", 900), ("gust", 1800), ("calm", 3000), ("turned", 4800), ("hold_gust", 6000), ("hold_calm", 7200))
