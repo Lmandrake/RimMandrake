@@ -534,8 +534,8 @@ def t_a_restart_that_ended_no_member_raises():
     p3 = LOC.plan(run_rec(W, rec1), {"state": "proposed", "notes": []}, facts_of(Q3={}, Q4={}), now=NOW + 100,
                   gates={k: (lambda a: None) for k in LOC.GATES})
     chk(lambda: p3["act"] == "continue", "progress guard: the first run that ended none is restarted once (%s)" % p3)
-    import inspect
-    chk(lambda: "bundle" in inspect.getsource(LOC.recheck), "progress guard: recheck reads the bundle rule")
+    chk(lambda: not hasattr(LOC, "MAX_PER_DAY") and not hasattr(LOC, "today"),
+        "progress guard: no daily count binds a restart (left_open_continue's own guard is a landed commit)")
 
 
 def _stop_store(name):

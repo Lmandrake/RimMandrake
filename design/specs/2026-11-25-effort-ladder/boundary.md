@@ -116,8 +116,9 @@ The card of 2026-11-25 ("a Fable run on stuck work: High") still holds for these
 - **then-the-conductor-raise-first.** A Fable run that ended stuck launches nothing. One line that starts `RAISE FIRST`
   goes to the Conductor log, with the note. Nothing files a ticket before this step.
 - **a-ladder-step-spends-no-counted-run.** A ladder step is a continuation (`continued_from`, read by
-  `maturation_hands.continued_from` as a program's launch). It writes no failed verify on the item, and it does not count
-  against `MAX_PER_DAY`.
+  `maturation_hands.continued_from` as a program's launch). It writes no failed verify on the item, and the landing
+  guard of `left_open_continue.plan` (a continuation that landed no work commit is not continued again) does not stop
+  it: a stuck run lands nothing by its nature, and the ladder's own end is the Conductor.
 
 ## LIMITS
 

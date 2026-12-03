@@ -293,7 +293,9 @@ def fake_launch(seat, item, brief, model, max_s, budget, **kw):
 
 
 def gates():
-    return {"paused": lambda m: None, "held": lambda m: None, "voided": lambda u: False, "blocked": lambda s: None}
+    # landed: no work commit, so only the ladder carries a continuation on (left_open_continue.landed)
+    return {"paused": lambda m: None, "held": lambda m: None, "voided": lambda u: False, "blocked": lambda s: None,
+            "landed": lambda rec, now: (0, "test: no work commit landed", [])}
 
 
 def plant_session(context=60000):
@@ -454,15 +456,14 @@ def t_then_the_conductor_raise_first():
 
 
 def t_a_ladder_step_spends_no_counted_run():
+    """A stuck continuation lands nothing by its nature: the landing guard (left_open_continue.landed) does not stop
+    the ladder, whose own end is the Conductor."""
     plant_session()
     import maturation_hands as MH
-    rec = make_run()
-    for i in range(LOC.MAX_PER_DAY):    # three ladder steps today already on its chain
-        DH.write_record({"unit": "rm-detached-bench-ladder-old-%d-%d" % (N[0], i), "seat": "BENCH", "item": rec["item"],
-                         "model": "opus", "at": T0 - 3000 + i, "state": STATE, "status": "finished",
-                         "continued_from": "x", "continue_root_item": rec["item"], "ladder_step": "effort"})
+    rec = make_run(continued_from="rm-detached-bench-ladder-root", continue_root_item=None, continue_n=4)
     p, res = go(rec, STUCK)
-    check("ladder steps do not count against MAX_PER_DAY", res.get("act") == "continued", (p.get("why"), res))
+    check("a stuck continuation that landed nothing still climbs the ladder", res.get("act") == "continued",
+          (p.get("why"), res))
     new = res.get("new")
     check("a ladder step reads as a program's launch, not a hand run", new and MH.continued_from(new) == rec["unit"],
           (new, MH.continued_from(new) if new else None))

@@ -103,8 +103,9 @@ request gives the same refusal).
 - **a-killed-repair-run-is-no-repair** (`rimflow/selftest_repair_at_refusal.py`). A repair run of the tick that was killed
   from outside reads `void`. Its refusal coming back is no fault of substance, it is none of `FAULT_REPAIRS_MOST` runs,
   it resets no fault count, and the next one waits `VOID_REPAIR_WAIT_S`.
-- **a-killed-continuation-spends-no-slot** (`rimflow/selftest_left_open_continue.py`). A continuation that died of a system
-  cause is none of the three a day.
+- **a-killed-continuation-spends-no-slot** (`rimflow/selftest_left_open_continue.py`). Continuations that died of a
+  system cause stop nothing later in their chain: the continuation guard reads only the ended run's own landing
+  (`left_open_continue.landed`), never a count of earlier runs.
 - **a-dead-wake-is-tried-after-its-cooldown** (`testq/selftest_testq_steward.py`). A wake of the lane's steward that died on
   the login after its quick retries, or was killed from outside, is tried again after its cooldown. A surviving wake
   wrapper records the child's signal in the exit file. A wake that ended in its own error is told and not tried again.

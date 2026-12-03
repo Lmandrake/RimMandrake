@@ -8,7 +8,8 @@ Hermetic: a temp run-record dir and conductor log; a fake launch, fake gates and
   A  open item, LEFT OPEN note since the start   -> one continuation, same item and model, header quotes the note
   B  closed item, no lane                        -> none
   C  lane brief with open tickets                -> continuation listing them, on the first open ticket
-  D  limit reached (3 today for the item)        -> alarm line with the fixed id, no launch
+  D  a continuation that landed no work commit  -> alarm line with the fixed id, no launch; one that landed is
+                                                   continued again, with no count
   E  run stopped by the spend watchdog, no opt-in -> none; with --continue-on-cap 1 -> one, then none (opt-in used)
   F  killed run, voided run                      -> none
   G  owner-held mod, paused pipeline, `pipe off` -> none
@@ -116,7 +117,8 @@ class Gates(object):
         return {"paused": lambda mod: self.p, "held": lambda mod: self.h if mod else None,
                 "not_advancing": lambda mod: self.na if mod else None,
                 "voided": lambda unit: unit in self.v, "blocked": lambda spec: self.b,
-                "ticket_switch": lambda rec, item: None}
+                "ticket_switch": lambda rec, item: None,
+                "landed": lambda rec, now: (1, "test: one work commit landed", ["0123456789"])}
 
 
 LAUNCHES = []
@@ -228,28 +230,111 @@ def test_lane():
           str(LOC.lane_tickets_of(plain)))
 
 
-def test_limit():
-    item = "RIMMANDRAKE_LIMIT_TEST_ITEM_LOOPS"
-    for i in range(3):
-        make_run(item=item, at=T0 - 3000 + i * 100, continued_from="x%d" % i, continue_root_item=item, continue_n=i + 1)
-    rec = make_run(item=item, at=T0, continued_from="x2", continue_root_item=item, continue_n=3)
+LANDING_REPO = os.path.join(TMP, "landing_repo")
+
+
+def _git(*args, env=None):
+    import subprocess
+    return subprocess.run(["git"] + list(args), cwd=LANDING_REPO, capture_output=True, text=True, check=True,
+                          env=dict(os.environ, **(env or {})), stdin=subprocess.DEVNULL)
+
+
+def land(at, subject, path="src/work.txt"):
+    """One commit on the test repo's origin/main at the fake time `at` (committer date), touching `path`."""
+    if not os.path.isdir(os.path.join(LANDING_REPO, ".git")):
+        os.makedirs(LANDING_REPO, exist_ok=True)
+        _git("init", "-q")
+        _git("config", "user.email", "selftest@example.invalid")
+        _git("config", "user.name", "selftest")
+    f = os.path.join(LANDING_REPO, path)
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    with open(f, "a", encoding="utf-8") as fh:
+        fh.write("%s %s\n" % (at, subject))
+    stamp = "@%d +0000" % int(at)
+    _git("add", "--", path)
+    _git("commit", "-q", "-m", subject, "--", path, env={"GIT_COMMITTER_DATE": stamp, "GIT_AUTHOR_DATE": stamp})
+    _git("update-ref", "refs/remotes/origin/main", "HEAD")
+
+
+def landing_gates(repo=LANDING_REPO):
+    """The real landing look (LOC.landed) on the test repo, with no fetch; every other gate faked open."""
+    return dict(Gates().as_dict(), landed=lambda rec, now: LOC.landed(rec, now, repo=repo, fetch=False))
+
+
+def t_a_continuation_that_landed_is_continued_without_a_count():
+    """2026-12-03: the Ignition builder's chain had three continuations in the day, each landing 16-31 commits; the
+    fourth was refused by the old count of three (DETACHED_CONTINUE_LIMIT_REACHED) and no builder ran for 3 h 17 min.
+    A continuation that landed a work commit naming its item is continued again, whatever the count."""
+    item = "RIMMANDRAKE_LANDING_TEST_EACH_SEGMENT_LANDS"
+    base = T0 + 70000
+    root = make_run(item=item, at=base)
+    land(base + 300, "%s: segment 0 work" % item)
+    prev = root
+    for n in range(1, 5):
+        at = base + n * 1000
+        rec = make_run(item=item, at=at, continued_from=prev["unit"], continue_root=root["unit"],
+                       continue_root_item=item, continue_n=n)
+        land(at + 300, "%s: segment %d work" % (item, n))
+        prev = rec
+        if n < 3:
+            continue
+        open(LOG, "w").close()
+        p, _ = go(rec, {"state": "claimed", "notes": [dict(note(LEFT, at + 500), id=item)]}, gates=landing_gates(),
+                  now=at + 700)
+        check("a-continuation-that-landed-is-continued-without-a-count: continuation %d after %d that each landed"
+              % (n + 1, n), p["act"] == "continue" and LAUNCHES and LOC.ALARM_ID not in log_text(), str(p))
+
+
+CLAIMS_PROGRESS = "LEFT OPEN: part 2 holds at 1a2b3c4d; parts 3-5 are left"     # a note that reads as work moved on
+
+
+def t_a_continuation_that_landed_nothing_is_an_alarm():
+    """A continued run that landed no work commit on origin/main (only ledger notes, only another item's commits, or
+    commits from before it began) is not continued again: the Conductor log gets the alarm line, nothing launches."""
+    item = "RIMMANDRAKE_LANDING_TEST_SEGMENT_LANDS_NOTHING"
+    base = T0 + 80000
+    land(base - 50, "%s: work landed before the continuation began" % item)
+    first = make_run(item=item, at=base - 1000)
+    rec = make_run(item=item, at=base, continued_from=first["unit"], continue_root=first["unit"],
+                   continue_root_item=item, continue_n=1)
+    land(base + 200, "ledger: %s note" % item, path="infrastructure/state/ledger/events/BENCH.jsonl")
+    land(base + 250, "RIMMANDRAKE_SOME_OTHER_ITEM_ENTIRELY: its own work")
     open(LOG, "w").close()
-    p, res = go(rec, {"state": "claimed", "notes": [dict(note(LEFT, T0 + 500), id=item)]})
-    check("D: the fourth in a day is an alarm, not a launch", p["act"] == "alarm" and not LAUNCHES, str(p))
-    check("D: the alarm line carries the fixed id", LOC.ALARM_ID in log_text() and item in log_text(), log_text()[-300:])
-    # a-killed-continuation-spends-no-slot (failure_class): three continuations killed by a fleet stop are none of the three
-    kitem = "RIMMANDRAKE_LIMIT_KILLED_ITEM_FLEET_STOP"
+    p, res = go(rec, {"state": "claimed", "notes": [dict(note(CLAIMS_PROGRESS, base + 500), id=item)]},
+                gates=landing_gates(), now=base + 700)
+    check("a-continuation-that-landed-nothing-is-an-alarm: no launch", p["act"] == "alarm" and not LAUNCHES, str(p))
+    check("a-continuation-that-landed-nothing-is-an-alarm: the alarm line carries the fixed id and the item",
+          LOC.ALARM_ID in log_text() and item in log_text() and "landed no" in log_text(), log_text()[-400:])
+    # the first run of a chain is no continuation: it is continued once though it landed nothing
+    lone = make_run(item="RIMMANDRAKE_LANDING_TEST_FIRST_RUN_LANDS_NOTHING", at=base + 2000)
+    p, _ = go(lone, {"state": "claimed", "notes": [dict(note(LEFT, base + 2500), id=lone["item"])]},
+              gates=landing_gates(), now=base + 2700)
+    check("a-continuation-that-landed-nothing-is-an-alarm: a chain's first run is still continued once",
+          p["act"] == "continue", str(p))
+    # a landing that cannot be read is a named no: the alarm names it UNMEASURED
+    blind = make_run(item=item, at=base + 3000, continued_from=first["unit"], continue_root=first["unit"],
+                     continue_root_item=item, continue_n=2)
+    open(LOG, "w").close()
+    p, _ = go(blind, {"state": "claimed", "notes": [dict(note(CLAIMS_PROGRESS, base + 3500), id=item)]},
+              gates=landing_gates(repo=os.path.join(TMP, "no_such_repo")), now=base + 3700)
+    check("a-continuation-that-landed-nothing-is-an-alarm: a landing it could not read is the alarm, UNMEASURED",
+          p["act"] == "alarm" and "UNMEASURED" in p.get("why", "") and not LAUNCHES, str(p))
+    # a stuck continuation that landed nothing climbs the effort ladder: the ladder is its own guard, and its end is
+    # the Conductor (ladder_step)
+    stuck = make_run(item=item, at=base + 4000, continued_from=first["unit"], continue_root=first["unit"],
+                     continue_root_item=item, continue_n=3)
+    p, _ = go(stuck, {"state": "claimed", "notes": [dict(note(LEFT, base + 4500), id=item)]}, gates=landing_gates(),
+              now=base + 4700)
+    check("a-continuation-that-landed-nothing-is-an-alarm: a stuck one climbs the effort ladder instead",
+          p["act"] == "continue" and (p.get("ladder") or {}).get("step") == "effort", str(p))
+    # a-killed-continuation-spends-no-slot (failure_class page): continuations killed by a fleet stop stop nothing later
+    kitem = "RIMMANDRAKE_LANDING_KILLED_ITEM_FLEET_STOP"
     for i in range(3):
-        make_run(item=kitem, at=T0 - 3000 + i * 100, continued_from="k%d" % i, continue_root_item=kitem, continue_n=i + 1,
-                 status="finished", result="killed: signal (exited 143)")
-    p, _ = go(make_run(item=kitem, at=T0, continued_from="k2", continue_root_item=kitem, continue_n=3),
-              {"state": "claimed", "notes": [dict(note(LEFT, T0 + 500), id=kitem)]})
-    check("D: a-killed-continuation-spends-no-slot", p["act"] == "continue", str(p))
-    old = make_run(item="RIMMANDRAKE_LIMIT_OLD_ITEM_DAY_LATER", at=T0)
-    for i in range(3):
-        make_run(item=old["item"], at=T0 - 90000 - i, continued_from="y", continue_root_item=old["item"])
-    p, _ = go(old, {"state": "claimed", "notes": [dict(note(LEFT, T0 + 500), id=old["item"])]})
-    check("D: continuations older than a day do not count", p["act"] == "continue", str(p))
+        make_run(item=kitem, at=base + 5000 + i * 100, continued_from="k%d" % i, continue_root_item=kitem,
+                 continue_n=i + 1, status="finished", result="killed: signal (exited 143)")
+    p, _ = go(make_run(item=kitem, at=base + 5400, continued_from="k2", continue_root_item=kitem, continue_n=4),
+              {"state": "claimed", "notes": [dict(note(CLAIMS_PROGRESS, base + 5500), id=kitem)]}, now=base + 5700)
+    check("a-killed-continuation-spends-no-slot", p["act"] == "continue", str(p))
 
 
 def capped_out():
@@ -595,15 +680,6 @@ def t_an_open_lane_item_is_its_own_target():
     p, _ = go(rec, {"state": "claimed", "notes": []}, states=states_for("claimed", lane_states), now=T0 + 48700)
     check("an-open-lane-item-is-its-own-target", p.get("target") == own and LAUNCHES
           and LANE[1] in LAUNCHES[0]["brief"].split("---- the previous run's brief")[0], str(p))
-
-
-def t_a_refused_continuation_spends_no_daily_slot():
-    item = "RIMMANDRAKE_REFUSED_SLOTS_TEST_ITEM_THREE"
-    for i, st in enumerate(("refused", "launch_failed", "refused")):
-        make_run(item=item, at=T0 + 49000 + i, continued_from="z%d" % i, continue_root_item=item, status=st)
-    rec = make_run(item=item, at=T0 + 49100)
-    p, _ = go(rec, {"state": "claimed", "notes": [dict(note(LEFT, T0 + 49500), id=item)]}, now=T0 + 49700)
-    check("a-refused-continuation-spends-no-daily-slot", p["act"] == "continue", str(p))
 
 
 def t_an_alarm_whose_log_write_failed_is_retried():
@@ -1028,7 +1104,7 @@ def t_a_stopped_run_waits_for_its_stop_switch_to_lift():
 def t_a_bundle_restart_line_claims_no_daily_limit():
     """The FlowWorks bundle WB-mod-FlowWorks-20261126-113858 restarted 5 times and the Conductor log said "5 of at most
     3 today": a daily limit a bundle does not have (its guard is progress). The bundle's line names its restart and
-    that guard; a lane continuation's line keeps its daily count."""
+    that guard; a lane continuation's line names its guard too, never a daily count."""
     rec = {"unit": "u-b5", "item": "RIMMANDRAKE_M1", "model": "opus"}
     b = LOC.continued_line("u-b5", rec, {"why": "work bundle WB-x: 1 member(s) still open", "target": "RIMMANDRAKE_M1",
                                          "n": 5, "bundle": "WB-mod-FlowWorks-20261126-113858"}, "u-b6", None, None,
@@ -1039,8 +1115,9 @@ def t_a_bundle_restart_line_claims_no_daily_limit():
           "restart 5 of work bundle WB-mod-FlowWorks-20261126-113858" in b and "progress" in b, b)
     lane = LOC.continued_line("u-l2", dict(rec, unit="u-l2"), {"why": "LEFT OPEN", "target": "RIMMANDRAKE_M1", "n": 2},
                               "u-l3", None, "sid", None)
-    check("a-bundle-restart-line-claims-no-daily-limit: a lane continuation keeps its daily count",
-          "(2 of at most %d today)" % LOC.MAX_PER_DAY in lane and "its session resumed" in lane, lane)
+    check("a-bundle-restart-line-claims-no-daily-limit: a lane continuation names its guard, no daily count",
+          "of at most" not in lane and "today" not in lane and "(continuation 2; the next one starts only if this one "
+          "lands a work commit)" in lane and "its session resumed" in lane, lane)
 
 
 def t_a_brief_that_only_mentions_a_lane_names_no_lane():
@@ -1074,7 +1151,7 @@ def t_a_brief_that_only_mentions_a_lane_names_no_lane():
 def t_a_context_reload_continues_fresh_without_owed_or_daily_limit():
     """A builder run that notes 'PROGRESS: state saved, restart me' (report_cards.CARDS_RULE / roles/builder.md) is
     reloading its context, NOT leaving its item unsaid (owed) and NOT stuck. It starts fresh (never --resume), never
-    alarms on the 2nd reload, and spends no daily continuation slot (MAX_PER_DAY)."""
+    alarms on the 2nd reload, and is never held by the landing guard (a reload lands nothing by itself)."""
     item = "RIMMANDRAKE_AUTOBUILD_TESTMOD_THREE_BARS_LEFT"
     rec = make_run(item=item, at=T0 + 61000)
     rnote = {"ts": DH.iso(T0 + 61500), "event": "note", "id": item,
@@ -1097,9 +1174,9 @@ def t_a_context_reload_continues_fresh_without_owed_or_daily_limit():
         reading, _ = go(rec, {"state": "claimed", "notes": [rnote, note]}, now=T0 + 61700)
         check("the newest continuation note wins (%s)" % note["ts"],
               (reading.get("kind") == "reload") == expected, str(reading))
-    # A 2nd, 3rd, and 4th reload in 24 h still continue (never owed-alarm, never blocked by MAX_PER_DAY)
+    # A 2nd, 3rd, and 4th reload in 24 h still continue (never owed-alarm, never held by the landing guard)
     prev = rec
-    for i in range(1, LOC.MAX_PER_DAY + 2):
+    for i in range(1, 5):
         rec_i = make_run(item=item, at=T0 + 61000 + i * 1000,
                          continued_from=prev["unit"], continue_root=rec["unit"],
                          continue_root_item=item, continue_kind="reload", continue_n=i)
@@ -1107,11 +1184,11 @@ def t_a_context_reload_continues_fresh_without_owed_or_daily_limit():
                "text": "PROGRESS: state saved, restart me (segment %d)" % (i + 1)}
         pi, _ = go(rec_i, {"state": "claimed", "notes": [rnote, n_i]}, now=T0 + 61700 + i * 1000)
         if pi.get("act") != "continue" or pi.get("kind") != "reload":
-            check("a-context-reload-continues-fresh: reload %d past MAX_PER_DAY continues" % (i + 1), False, str(pi))
+            check("a-context-reload-continues-fresh: reload %d continues" % (i + 1), False, str(pi))
             break
         prev = rec_i
     else:
-        check("a-context-reload-continues-fresh: reloads past MAX_PER_DAY all continue", True)
+        check("a-context-reload-continues-fresh: reloads all continue", True)
     # Result-text reload phrase (without a note) is also recognized as a reload, not owed
     rec_res = make_run(item="RIMMANDRAKE_AUTOBUILD_TESTMOD_RESULT_RELOAD", at=T0 + 69000,
                        out={"result": "Checkpoint written. state saved, restart me", "usage": {}})
@@ -1227,14 +1304,15 @@ def t_a_bundle_that_asked_for_a_fresh_context_restarts_fresh():
 
 
 def main():
-    for t in (test_open_with_note, test_closed, test_lane, test_limit, test_capped, test_killed_voided, test_gates,
+    for t in (test_open_with_note, test_closed, test_lane, t_a_continuation_that_landed_is_continued_without_a_count,
+              t_a_continuation_that_landed_nothing_is_an_alarm, test_capped, test_killed_voided, test_gates,
               test_finish_kicks, test_launch_records_opt_in, test_waiting,
               t_an_owed_run_is_continued_to_close_or_say, t_an_owed_continuation_that_ends_owed_again_is_an_alarm,
               t_a_left_open_in_the_result_counts_as_the_note, t_a_left_open_mention_inside_a_sentence_is_not_a_note,
               t_a_late_remark_keeps_the_report,
               t_a_lane_ticket_under_a_running_wait_is_skipped,
               t_the_step_rereads_the_target_before_launch, t_launch_checks_are_skipped_only_for_the_same_item,
-              t_an_open_lane_item_is_its_own_target, t_a_refused_continuation_spends_no_daily_slot,
+              t_an_open_lane_item_is_its_own_target,
               t_an_alarm_whose_log_write_failed_is_retried, t_the_alarm_honours_the_run_root,
               t_the_run_end_note_carries_no_spend_sentence, t_a_blind_role_never_resumes,
               t_a_builder_heading_about_blindness_keeps_its_checkpoint,

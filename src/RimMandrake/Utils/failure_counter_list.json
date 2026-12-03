@@ -205,10 +205,6 @@
    "n": 1,
    "why": "hands a committed whole job back to the Conductor (never closes or fails it) after two consecutive sessions leave with no landed commit and no new log entry, guarding the Gemini allowance"
   },
-  "src/RimMandrake/rimflow/left_open_continue.py::plan::len(done) >= MAX_PER_DAY": {
-   "n": 1,
-   "why": "`done` is today(), which leaves out refused, never started and killed continuations (failure_class)"
-  },
   "src/RimMandrake/rimflow/maturation.py::gate_step::PC.used(mod, 'blind_cycles_total', blind.get('total') or 0) >= PC.limit(mod, 'blind_cycles_total', CYCLE_LIMIT)": {
    "n": 1,
    "why": "blind rounds of the version (one round per version, his card of 2026-11-29); a blind run that died is retried inside its own round (run_void, blind_auto key)"

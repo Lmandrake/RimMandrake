@@ -1,6 +1,6 @@
 # BOUNDARY: what a detached run's end does with an item it left open, Design Version 0.1.0
 
-Code: `src/RimMandrake/rimflow/left_open_continue.py` (`plan`, `recheck`, `run`, `alarm`, `today`, `read_states`) and
+Code: `src/RimMandrake/rimflow/left_open_continue.py` (`plan`, `recheck`, `run`, `alarm`, `landed`, `read_states`) and
 `detached_helper.owed_close` / `detached_helper.finish` (`src/RimMandrake/rimflow/detached_helper.py`).
 Items: `RIMMANDRAKE_CLOSE_DETACHED_ITEM_AT_RUN_END` (its twin `RIMMANDRAKE_CLOSE_UNCLOSED_DETACHED_RUNS_THREE_IN_TWO_MINUTES`
 is superseded into it) and `RIMMANDRAKE_REPAIR_CONTINUE_STEP_FLAWS_CODEX_FOUND_SEVEN`, written 2026-11-19.
@@ -28,6 +28,12 @@ The continuation's shared switch promise and test are on the [report-card bounda
 - **a-ledger-behind-origin.** The step's recheck reads the ledger of the clone the step runs from. A close published
   on origin/main that this clone has not pulled is not seen, and the run's own `relaunched` and launch checks stay the
   only other guards.
+
+- **a-commit-that-does-not-name-its-item.** `landed` counts only commits whose subject names the run's item or its
+  chain's first item. A run that publishes its work under other subjects reads as having landed nothing, and its next
+  continuation is the alarm.
+- **a-long-segment-that-publishes-nothing.** A continuation that works for its whole life without one publish (a
+  long live pass, all of it unpublished) reads as having landed nothing, and its next continuation is the alarm.
 
 - **a-work-bundle-run-that-a-stop-ended.** A work bundle's restart (work_bundle.loc_plan) reads every void as a no,
   a stop's void included: a bundle that a stop order ended is restarted by hand.
@@ -67,8 +73,15 @@ The continuation's shared switch promise and test are on the [report-card bounda
   names no lane, whatever ids it bullets, so a run whose own item closed is not continued on one of them.
 - **an-open-lane-item-is-its-own-target.** A lane run whose own item is still open is continued on that item, with the
   open lane tickets listed in the header.
-- **a-refused-continuation-spends-no-daily-slot.** A continuation record with status `refused` or `launch_failed` is
-  not counted toward `MAX_PER_DAY`.
+- **a-continuation-that-landed-is-continued-without-a-count.** A continuation that ended with work left and landed a
+  work commit on origin/main is continued again, whatever the number of continuations before it. A work commit lies
+  between the run's start and its end, names the run's item (or its chain's first item) in its subject, and touches a
+  file outside the ledger (`infrastructure/state/ledger/`, `items/`, `queue/`).
+- **a-continuation-that-landed-nothing-is-an-alarm.** A continuation that landed no work commit is not continued again:
+  the `DETACHED_CONTINUE_LIMIT_REACHED` alarm goes in the Conductor log and nothing launches. A landing that could not
+  be read is the same alarm, its why naming it UNMEASURED. A chain's first run is not a continuation and is continued
+  once whatever it landed. A stuck continuation climbs the effort ladder instead (the ladder's own end is the
+  Conductor), and a context reload is never held by this guard.
 - **an-alarm-whose-log-write-failed-is-retried.** When the Conductor-log write fails, the record does not get
   `continue_alarm`, so the next pass raises the alarm again; the step's answer is `alarm_failed`, with the cause.
 - **the-run-end-note-carries-no-spend-sentence.** `finish`'s item note quotes the run's result text with every spend
@@ -92,9 +105,10 @@ The continuation's shared switch promise and test are on the [report-card bounda
   the step waits and the timed pass starts nothing until the switch is lifted (`pipe on`); the next pass then starts
   the continuation.
 - **a-bundle-restart-line-claims-no-daily-limit.** The Conductor line of a launched continuation (`continued_line`)
-  counts a lane continuation against `MAX_PER_DAY` ("N of at most 3 today"); a work bundle's restart names its restart
-  and its guard ("restart N of work bundle X; a bundle has no daily limit, its guard is progress"), never a count of a
-  limit it does not have (the FlowWorks bundle WB-mod-FlowWorks-20261126-113858 logged "5 of at most 3 today").
+  names no daily count. A continuation's line names its number and its guard ("continuation N; the next one starts
+  only if this one lands a work commit"); a work bundle's restart names its restart and its guard ("restart N of work
+  bundle X; a bundle has no daily limit, its guard is progress"). The FlowWorks bundle WB-mod-FlowWorks-20261126-113858
+  logged "5 of at most 3 today", a limit it did not have.
 - **a-blind-role-never-resumes.** A run whose role is to read without the maker's context starts fresh, every time: a
   blind judge (stage `blind_challenge`, or an item named BLIND with a judge's verb), a fresh or second reader, an
   examiner, a challenger, a coverage judge, or any brief that declares itself a judge, reviewer or reader. The why
@@ -103,8 +117,16 @@ The continuation's shared switch promise and test are on the [report-card bounda
 
 ## LIMITS
 
-- `MAX_PER_DAY` = 3 continuations per chain item in 24 h. Danger: a run that ends the same way each time relaunches
-  for ever (each start is a full session). Evidence: the 2026-11-18 relaunch loop this file was built after.
+- No count of continuations. The count of three a day (`MAX_PER_DAY`) is removed: in all its life it fired twice,
+  both on 2026-12-03 on the Ignition builder, whose three segments before each refusal had landed 16, 31 and 26 work
+  commits; no builder ran for 3 h 17 min after the first refusal. Its stated evidence, "the 2026-11-18 relaunch loop",
+  was a run relaunched by hand, not a loop.
+- The guard instead is the danger's own sign (`landed`): a continuation that landed no work commit on origin/main is
+  not continued again. Danger: a run that ends the same way each time relaunches for ever, and each start is a full
+  session. Evidence, measured 2026-12-03 over the 62 finished continuations on Archmagi outside work bundles: 30
+  landed no work commit naming their item, and two chains (`ATTRIBUTE_MANUAL_SWITCH`, `REDRAW_STEPPED_PIT`) ran two
+  such continuations in a row. Under this guard the second of each would not have started.
+- The two git calls of `landed` (fetch, log) have a deadline of 120 s each: a hang guard (class call), not a speed bar.
 
 - The resume threshold `RESUME_WHOLE_MAX_TOKENS`: `design/specs/2026-11-21-live-sitting-context-burn/boundary.md` LIMITS.
 

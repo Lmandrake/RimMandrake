@@ -34,8 +34,12 @@ with --end, a kill or a hand void stays void (RIMMANDRAKE_CONTINUE_A_RUN_THE_CON
 relaunched both by hand).
 Boundary: design/specs/2026-11-19-run-end-continue/boundary.md. Never continued:
 a killed, voided (but see above) or failed run, a closed item (a lane with every ticket closed), an owner-held mod, a paused pipeline,
-a `pipe off` switch on its scope; a gate that cannot be read is a named no. At most MAX_PER_DAY continuations per item
-(its chain's first item) in 24 h; the next one is the alarm ALARM_ID in the Conductor log and no launch. The header
+a `pipe off` switch on its scope; a gate that cannot be read is a named no. A continuation that landed no work commit
+on origin/main (`landed`: a commit in its own time that names its item and touches more than the ledger) is not
+continued again: the next one is the alarm ALARM_ID in the Conductor log and no launch. A continuation that landed one
+is continued again, with no count (RIMMANDRAKE_CONTINUE_BUILDER_PAST_THREE_RESTARTS_WHEN_EACH_MADE_PROGRESS: on
+2026-12-03 a count of three a day stopped the Ignition builder twice, each segment having landed 16-31 commits). A
+stuck run's effort ladder keeps its own guard. The header
 carries no spend, cap or remainder (owner 2026-11-16: no launched agent is told its spend).
 
 The continuation RESUMES the ended session (`--resume`) when its transcript is found and its last context is under
@@ -64,8 +68,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
 
-MAX_PER_DAY = 3
-DAY_S = 86400
 ALARM_ID = "DETACHED_CONTINUE_LIMIT_REACHED"
 HEAD = "LEFT OPEN CONTINUE"
 # A lane brief names itself a lane in its first heading ("# Lane watchers: ...", "# Lane 3 meters: ..."). The word
@@ -92,6 +94,7 @@ TITLE_RX = re.compile(r"^#+\s*(?:(?:a|the|one)\s+)?(blind (?:judge|challenge|rea
                       r"fresh read(?:er)?|second reader|naive judge|independent (?:read|review|judge)|"
                       r"coverage judge|examiner|challenger)\b", re.I)
 TERMINAL = ("done", "dropped", "superseded")     # model.TERMINAL, without importing the ledger here
+LEDGER_PATHS = ("infrastructure/state/ledger/", "infrastructure/state/items/", "infrastructure/state/queue/")  # cli._LEDGER_ONLY
 READ_STATES = r"""
 import json, os, sys
 sys.path.insert(0, os.path.join("src", "RimMandrake", "rimflow"))
@@ -292,22 +295,47 @@ def continuation_switch(rec, item, gates=None):
     return RC.ticket_switch(item, (rec.get("env") or {}).get("RM_CONTROL_MOD"))
 
 
-def today(rec, now, root=None):
-    """-> the continuations of this chain's item (or this item) launched in the last DAY_S, oldest first. A refused or
-    failed launch ran nothing and spends no slot, and nor does a continuation that died of a system cause
-    (failure_class: no trial is spent by a system failure)."""
-    import stop_resume as SR
-    import failure_class as FC
-
-    def died(r):
-        fc = FC.of_run(r) if r.get("status") == "finished" else None
-        return bool(fc and fc.classed and not fc.counts)
-    key = rec.get("continue_root_item") or rec.get("item")
-    return sorted((r for r in SR.recent_records(root, now)
-                   if r.get("continued_from") and not r.get("ladder_step") and r.get("continue_kind") != "reload"
-                   and (r.get("at") or 0) >= now - DAY_S
-                   and r.get("status") not in ("refused", "launch_failed") and not died(r)
-                   and key in (r.get("continue_root_item"), r.get("item"))), key=lambda r: r.get("at") or 0)
+def landed(rec, now, repo=None, fetch=True, runner=subprocess.run):
+    """-> (n, why, shas): the work commits this run landed on origin/main. A work commit is one whose committer time
+    lies between the run's start and its end (or now), whose subject names the run's item or its chain's first item
+    (`./publish -m "<ITEM>: ..."`), and which touches a file outside LEDGER_PATHS (a note or claim is no work).
+    n is None when the look failed (UNMEASURED, why names it). repo: the run's clone while it stands, else this repo.
+    One fetch first; a fetch that failed reads the clone's origin/main as it is, and why says so."""
+    clone = rec.get("clone")
+    repo = repo or (clone if clone and os.path.isdir(os.path.join(clone, ".git")) else DH.REPO)
+    stale = ""
+    if fetch:
+        try:
+            r = runner(["git", "fetch", "-q", "--no-tags", "origin", "main"], cwd=repo, capture_output=True, text=True,
+                       # budget: class=call
+                       timeout=120, stdin=subprocess.DEVNULL)
+            if r.returncode:
+                stale = "; fetch exit %d, origin/main may be stale" % r.returncode
+        except (OSError, subprocess.SubprocessError) as e:
+            stale = "; fetch failed (%s), origin/main may be stale" % str(e)[-80:]
+    items = [x for x in (rec.get("item"), rec.get("continue_root_item")) if x]
+    start, end = int(rec.get("at") or 0), int(rec.get("ended") or now)
+    try:
+        r = runner(["git", "log", "origin/main", "--since=@%d" % start, "--until=@%d" % end, "--format=%x1e%H %s",
+                    "--name-only"], cwd=repo, capture_output=True, text=True,
+                   # budget: class=call
+                   timeout=120, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as e:
+        return None, "UNMEASURED: git log of origin/main in %s failed (%s)" % (repo, str(e)[-80:]), []
+    if r.returncode:
+        return None, "UNMEASURED: git log of origin/main in %s exit %d (%s)" % (
+            repo, r.returncode, ((r.stderr or "") + (r.stdout or "")).strip()[-80:]), []
+    shas = []
+    for block in r.stdout.split("\x1e")[1:]:
+        lines = [ln for ln in block.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        sha, _, subject = lines[0].partition(" ")
+        if any(i in subject for i in items) and any(not f.startswith(LEDGER_PATHS) for f in lines[1:]):
+            shas.append(sha[:10])
+    return len(shas), "%d work commit(s) naming %s on origin/main between %s and %s%s%s" % (
+        len(shas), " or ".join(sorted(set(items))) or "no item", local(start), local(end),
+        (" (" + ", ".join(shas[:5]) + ")") if shas else "", stale), shas
 
 
 def relaunched(rec, targets, now, root=None):
@@ -519,10 +547,11 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     if ladder and ladder["step"] == "conductor" and not switch:
         return dict(base, act="raise", why=ladder["why"], ladder=ladder,
                     note={"ts": noted.get("ts"), "text": noted.get("text")} if noted else None)
-    done = today(rec, now, root)
-    if kind != "reload" and len(done) >= MAX_PER_DAY and not switch:
-        return dict(base, act="alarm", why="%d continuations of %s in 24 h already (%s)" % (
-            len(done), rec.get("continue_root_item") or item, ", ".join(r["unit"] for r in done[-MAX_PER_DAY:])))
+    if kind != "reload" and rec.get("continued_from") and not ladder and not switch:
+        n, lwhy, _ = ((gates or {}).get("landed") or landed)(rec, now)
+        if not n:       # 0 landed, or a look that failed: a named no
+            return dict(base, act="alarm", why="continuation %s of %s landed no work commit, so the next one does not "
+                        "start: %s" % (rec.get("continue_n") or "?", rec.get("continue_root_item") or item, lwhy))
     progress = progress_record(got.get("notes"), [x for x in (item, rec.get("continue_root_item")) if x],
                                chain_start(rec, root))
     if said:
@@ -740,8 +769,9 @@ def header(rec, p, now):
             lines.append("Its reload note (%s), verbatim:" % (p["note"].get("ts") or "?"))
             lines += ["> " + ln for ln in str(p["note"].get("text") or "").splitlines() or [""]]
         return "\n".join(lines) + "\n" + ("\n" + progress_block(p.get("progress")) if p.get("progress") else "")
-    lines = ["CONTINUED BY ITSELF (left_open_continue.py, %s): continuation %d of at most %d a day for %s." % (
-        local(now), p["n"], MAX_PER_DAY, rec.get("continue_root_item") or rec["item"])]
+    lines = ["CONTINUED BY ITSELF (left_open_continue.py, %s): continuation %d for %s. Publish your work as you go: "
+             "a continuation that lands no work commit is not continued again." % (
+                 local(now), p["n"], rec.get("continue_root_item") or rec["item"])]
     if p.get("capped") or (p.get("stopped") and p.get("kind") != "owed"):
         lines.append("Your previous run %s on %s was interrupted before it finished." % (rec["unit"], rec["item"]))
     elif p.get("kind") == "owed":
@@ -838,8 +868,6 @@ def recheck(rec, now, gates=None, root=None, reader=None):
     gname, no = gate_why(rec, p["target"], gates)
     if no:
         return (SWITCH_WAIT + no) if p.get("stopped") and gname == "blocked" else no
-    if not p.get("bundle") and p.get("kind") != "reload" and len(today(rec, now, root)) >= MAX_PER_DAY:    # a bundle's guard is on progress
-        return "limit"
     try:
         got = (reader or read_target)(p["target"])
     except Exception as e:  # noqa: BLE001
@@ -855,9 +883,9 @@ def recheck(rec, now, gates=None, root=None, reader=None):
 
 
 def continued_line(unit, rec, p, new, lad, sid, fresh_why):
-    """The Conductor's line for a continuation that launched. A lane continuation counts against MAX_PER_DAY; a work
-    bundle's restart has no daily limit (its guard is progress, recheck), so its line names the restart, never a count
-    of a limit it does not have: the FlowWorks bundle WB-mod-FlowWorks-20261126-113858 logged "5 of at most 3 today"."""
+    """The Conductor's line for a continuation that launched. Neither a continuation nor a work bundle's restart has a
+    daily count (the guard of each is progress), so no line names one: the FlowWorks bundle
+    WB-mod-FlowWorks-20261126-113858 logged "5 of at most 3 today"."""
     how = "%s, %s" % (("EFFORT LADDER: " + lad["why"]) if lad else "same model %s" % rec.get("model"),
                       "its session resumed" if sid else "fresh: " + str(fresh_why))
     if p.get("bundle"):
@@ -867,8 +895,8 @@ def continued_line(unit, rec, p, new, lad, sid, fresh_why):
     if p.get("kind") == "reload":
         return "%s on %s requested a context reload (%s); continued as %s on %s, %s (reload %d; a reload spends no " \
                "daily continuation slot)" % (unit, rec["item"], p.get("why"), new, p["target"], how, p["n"])
-    return "%s on %s ended with work left (%s); continued as %s on %s, %s (%d of at most %d today)" % (
-        unit, rec["item"], p.get("why"), new, p["target"], how, p["n"], MAX_PER_DAY)
+    return "%s on %s ended with work left (%s); continued as %s on %s, %s (continuation %d; the next one starts only " \
+           "if this one lands a work commit)" % (unit, rec["item"], p.get("why"), new, p["target"], how, p["n"])
 
 
 def wait_for_account(rec, now, why, root):
@@ -903,8 +931,6 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
         if switch:
             return wait_for_ticket_switch(rec, p["target"], now, switch, root)
     why = recheck(rec, now, gates, root, reader)
-    if why == "limit":
-        return alarm(rec, dict(p, why="%d continuations in 24 h already" % MAX_PER_DAY), now, log_path, root)
     if why and why.startswith(SWITCH_WAIT):      # a stopped run: its stop's cause (a switch) is not gone yet
         rec["continue_waits"] = {"at": now, "why": why, "on": "switch"}
         DH.write_record(rec, root)
@@ -1176,6 +1202,18 @@ def at_finish(rec, got, clone, now, runner=subprocess.run, continuer=None, state
     return p, line
 
 
+def plan_again(rec, now=None):
+    """`plan --again`: what plan decides for this finished run now, read-only (no record written, nothing launched).
+    -> plan, or act none with why it could not plan."""
+    if not rec:
+        return {"act": "none", "why": "no record"}
+    if (rec.get("env") or {}).get("RM_WORK_BUNDLE"):
+        return {"act": "none", "why": "a work bundle's run: its plan is work_bundle.loc_plan, read at finish only"}
+    got = DH.read_item(DH.REPO, rec.get("item"))
+    lane = lane_tickets_of(rec)
+    return plan(rec, got, read_states(DH.REPO, lane) if lane else {}, now=now)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1183,9 +1221,13 @@ def main(argv=None):
     r.add_argument("--unit", required=True)
     s = sub.add_parser("plan", help="read-only: what finish would plan for a finished run, from its record alone")
     s.add_argument("--unit", required=True)
+    s.add_argument("--again", action="store_true", help="plan it again now with this code, read-only: the item from "
+                   "this clone's ledger, the landing from origin/main; writes no record and launches nothing")
     a = ap.parse_args(argv)
     if a.cmd == "run":
         x = run(a.unit)
+    elif a.again:
+        x = plan_again(DH.read_record(a.unit))
     else:
         rec = DH.read_record(a.unit) or {}
         x = rec.get("continue_plan") or {"act": "none", "why": "no plan on the record (finish wrote none)"}

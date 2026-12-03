@@ -117,12 +117,11 @@ def _old_block_facts(world, x, now):
 
 
 def _old_continued_line(unit, rec, p, new, lad, sid, fresh_why):
-    """left_open_continue's continuation line as it read before its fix: a daily count for a bundle too."""
-    import left_open_continue as LOC
+    """left_open_continue's continuation line as it read before its fix: a daily count of 3 for a bundle too."""
     return "%s on %s ended with work left (%s); continued as %s on %s, %s, %s (%d of at most %d today)" % (
         unit, rec["item"], p.get("why"), new, p["target"],
         ("EFFORT LADDER: " + lad["why"]) if lad else "same model %s" % rec.get("model"),
-        "its session resumed" if sid else "fresh: " + str(fresh_why), p["n"], LOC.MAX_PER_DAY)
+        "its session resumed" if sid else "fresh: " + str(fresh_why), p["n"], 3)
 
 
 PLANTS = ("block_on_done", "chain_no_row", "load_no_row", "loc_old_line", "system_per_ticket", "bundle_no_end")
