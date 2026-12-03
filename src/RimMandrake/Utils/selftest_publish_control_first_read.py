@@ -21,16 +21,26 @@ WAIT_S = 30
 
 def t_parallel_first_reads_see_seeded_control():
     seeding = Event()
+    seeded = Event()
+    read_before_seed = Event()
     followers_ready = Barrier(READERS)
     follower_finished = Event()
     seed = control_settings.seed_fixture_store
+    stored = control_settings._stored
 
     def seed_fixture_store(*args, **kwargs):
         seeding.set()
         followers_ready.wait(WAIT_S)
         # Hold the schema-only store open for the other readers. Without the fix, they can finish in this window.
         follower_finished.wait(1)
-        return seed(*args, **kwargs)
+        result = seed(*args, **kwargs)
+        seeded.set()
+        return result
+
+    def observe_stored(declaration, conn):
+        if not seeded.is_set():
+            read_before_seed.set()
+        return stored(declaration, conn)
 
     def load_cap():
         # A load above the fixture alarm line exercises the settings read without probing the host.
@@ -49,7 +59,8 @@ def t_parallel_first_reads_see_seeded_control():
 
     with tempfile.TemporaryDirectory(prefix="publish-control-") as sandbox, patch.dict(os.environ), \
             patch.object(tempfile, "tempdir", sandbox), patch.object(treecheck_slots, "_LANE_CFG", []), \
-            patch.object(control_settings, "seed_fixture_store", seed_fixture_store):
+            patch.object(control_settings, "seed_fixture_store", seed_fixture_store), \
+            patch.object(control_settings, "_stored", observe_stored):
         for key in ("RM_CONTROL_DB", "RM_CONTROL_UNSEEDED", "RM_CONTROL_SNAPSHOT", treecheck_slots.LOAD_GATE_ENV):
             os.environ.pop(key, None)
         os.environ["RM_DISPATCHER_STATE"] = str(Path(sandbox) / "dispatcher.json")
@@ -58,6 +69,7 @@ def t_parallel_first_reads_see_seeded_control():
             assert seeding.wait(WAIT_S), "first reader never reached fixture seeding"
             readers = [first] + [pool.submit(follow) for _ in range(READERS - 1)]
             readings = [reader.result(timeout=WAIT_S) for reader in readers]
+        assert not read_before_seed.is_set(), "a publish reader queried settings before fixture seeding committed"
         assert all(cap == 1 for cap, _ in readings), readings
         assert control_settings.setting("ticket_lane.enabled") is True
 
