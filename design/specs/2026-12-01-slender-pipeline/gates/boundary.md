@@ -46,7 +46,10 @@ Tests: `src/RimMandrake/rimflow/selftest_quiet_self_close.py`.
 - The blind judge brief in `maturation.py` asks for "the fix is unknown after a real attempt, with the attempt and its
   result", never three theories.
 
-## Rule text owed
+## Rule text
+
+The code above keeps these rules. On 2026-12-03 no rule file (`CLAUDE.md`, `standing_rulings.md`, the
+`using-rimflow` skill, the role briefs) said otherwise.
 
 - The filing gate reads new work tickets. A helper gives evidence when it hands off work
   it cannot do in its current run. A note or wait passes without that check.
