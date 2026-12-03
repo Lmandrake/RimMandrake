@@ -53,7 +53,10 @@ HELD = ("u", "m", "g", "r", "gu", "wu", "bu", "ou", "cu")   # r is held until it
 MID = {0: 3, 1: 9, 2: 15}
 # the lethality arms are read every 600 ticks: a pawn's comp reads "gone: dead" after its death, so the last read before
 # it must already hold its warning and collapse ticks (repair 2026-12-03: at 2500 both arms died between reads)
-POLL, WARN_LIMIT, RECOVER_LIMIT, LETHAL_STEP, LETHAL_LIMIT = 150, 6000, 30000, 600, 60000
+# repair 2026-12-03, b8 (open granite lanes, 236a5708): r's dose was 0.135 at the 6000 limit and climbs about 0.0013 a
+# second (the warning dose 0.20 near +9200); a lethality arm went from stage 3 (gu 0.80) to death inside one 600-tick
+# step, so its collapse tick was never read: the arms are now read every 60 ticks
+POLL, WARN_LIMIT, RECOVER_LIMIT, LETHAL_STEP, LETHAL_LIMIT = 150, 20000, 30000, 60, 60000
 TC = 1500   # the matched comparison: ticks after the walk-in
 
 
@@ -169,6 +172,9 @@ def collect(s, rd):
         rd.read(p + ".stage", p, _b("lastStage"))
     rd.read("l.dose", "l", _b("dose"))
     rd.read("cu.warned", "cu", _b("warnedTick"))
+    rd.map_field("diag.wu.cell_smoke", "smokeHead", WALK["wu"])   # diagnostic, no row (b8: wu's dose read 0)
+    rd.map_field("diag.wu.cell_hazard", "hazardHead", WALK["wu"])
+    rd.map_field("diag.wu.bank_smoke", "smokeHead", (8, 15))
     for k, c in (("u", WALK["u"]), ("ou", WALK["ou"]), ("cu", WALK["cu"])):
         rd.map_field(k + ".cell_smoke", "smokeHead", c)
     rd.map_field("cu.cell_hazard", "hazardHead", WALK["cu"])
@@ -217,6 +223,8 @@ def collect(s, rd):
         rd.read(p + ".avoid", p, _b("lastAvoidTick"))
         rd.read(p + ".collapse", p, _b("collapseTick"))
     rd.read("l.end_dose", "l", _b("dose"))
+    rd.pos("diag.r.end_at", "r")   # diagnostic, no row (b8: r collapsed at +16740 after its second retreat order)
+    rd.read("diag.r.end_job", "r", "jobs.curJob.def.defName")
     rd.shot("shot.end", (0, 0, 31, 37), "breathing_end")
     K.final_run(s, contract())
 
