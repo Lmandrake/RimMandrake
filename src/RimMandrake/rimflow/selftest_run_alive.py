@@ -175,6 +175,26 @@ def t_a_long_wait_is_not_hung():
     os.utime(p[:-6] + "/subagents/agent-1.jsonl", (NOW - 20, NOW - 20))
     got = look(new_rec(c, tok))
     check("a subagent's transcript that grows is a sign of life", got["act"] == "renew", got)
+    fs, proc = os.path.join(TMP, "cg_fs"), os.path.join(TMP, "proc_fs")
+    os.makedirs(os.path.join(fs, "scope", "leaf"), exist_ok=True)
+    with open(os.path.join(fs, "scope", "cgroup.procs"), "w", encoding="ascii") as fh:
+        fh.write("100\n")
+    with open(os.path.join(fs, "scope", "leaf", "cgroup.procs"), "w", encoding="ascii") as fh:
+        fh.write("101\n102\n")
+    os.makedirs(os.path.join(proc, "100"), exist_ok=True)
+    with open(os.path.join(proc, "100", "cmdline"), "wb") as fh:
+        fh.write(b"/usr/local/bin/claude\0-p\0")
+    with open(os.path.join(proc, "100", "stat"), "w", encoding="utf-8") as fh:
+        fh.write("100 (claude (main)) S 1 100 100 0 -1 0 0 0 0 0 0 0 0 0 20 0 1 0 99\n")
+    os.makedirs(os.path.join(proc, "101"), exist_ok=True)
+    with open(os.path.join(proc, "101", "cmdline"), "wb") as fh:
+        fh.write(b"/bin/bash\0-c\0source /tmp/.claude/shell-snapshots/s.sh && sleep 5\0")
+    with open(os.path.join(proc, "101", "stat"), "w", encoding="utf-8") as fh:
+        fh.write("101 (bash) S 100 100 100 0 -1 0 0 0 0 0 0 0 0 0 20 0 1 0 105\n")
+    pids = RA.cgroup_pids("u.scope", Systemd(), fs=fs)
+    pf = RA.process_facts({pid: RA.read_proc(pid, proc=proc) for pid in pids})
+    check("real cgroup_pids + read_proc walk nested cgroups, parse parenthesised comm, and treat an ended pid as ENDED",
+          pids == [100, 101, 102] and RA.read_proc(102, proc=proc) == RA.ENDED and pf == (True, True), (pids, pf))
 
 
 def t_a_dead_run_loses_its_lease():
@@ -233,6 +253,24 @@ def t_a_blind_beat_changes_nothing():
     finally:
         RA.read_proc, RA.cgroup_pids = keep
     check("a process that cannot be read: blind", got["act"] == "blind" and "permission denied" in got["why"], got)
+    for label, fn in (("missing cgroup root", lambda: RA.cgroup_pids("u.scope", Systemd(), fs=os.path.join(TMP, "no_cg"))),
+                      ("missing /proc root", lambda: RA.read_proc(100, proc=os.path.join(TMP, "no_proc")))):
+        try:
+            res = fn()
+            blind_ok = False
+        except RA.CouldNotLook:
+            res, blind_ok = None, True
+        check("%s raises CouldNotLook (never empty or ENDED)" % label, blind_ok, res)
+    bad_cg = os.path.join(TMP, "bad_cg")
+    os.makedirs(os.path.join(bad_cg, "scope"), exist_ok=True)
+    with open(os.path.join(bad_cg, "scope", "cgroup.procs"), "w", encoding="ascii") as fh:
+        fh.write("not-a-pid\n")
+    try:
+        RA.cgroup_pids("u.scope", Systemd(), fs=bad_cg)
+        bad_cg_ok = False
+    except RA.CouldNotLook:
+        bad_cg_ok = True
+    check("malformed cgroup.procs raises CouldNotLook", bad_cg_ok)
 
 
 def t_a_run_on_another_host_is_not_gone():
