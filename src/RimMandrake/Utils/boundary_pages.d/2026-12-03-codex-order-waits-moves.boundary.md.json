@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-codex-order-waits-moves/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_codex_order_waits_moves.py"
+}

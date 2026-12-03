@@ -680,8 +680,8 @@ def t_an_order_to_codex_parks_every_other_starter():
     rows, _l = LD.decide(cfg, {"items": {}}, {"items": {T: _tick_facts("ordered")}, "runs": {}, "other_live": 0}, NOW)
     row = [r for r in rows if r["item"] == T]
     assert row and row[0]["decision"] == "ordered" and "codex" in row[0]["why"].lower(), row
-    # the Codex lane: an ordered ticket whose check runs no test waits for Codex and its row says what it lacks; an
-    # ordered ticket whose Codex tries stopped never falls to the Claude lane
+    # A Codex order with an unfinished check gets a whole-item repair. A stopped
+    # ticket whose check already runs a test keeps the explicit order.
     import codex_lane as CL
     c = dict(LD.load_cfg())
     c["codex_lane"], c["hosts"] = dict(c.get("codex_lane") or {}, enabled=True), {}
@@ -690,7 +690,7 @@ def t_an_order_to_codex_parks_every_other_starter():
     out = CL.plan(c, {}, fx, NOW, (CL.SHORT, ""), (True, ""), (True, ""), lambda u: True)
     assert T in out["take"], "the Claude lane sees a ticket ordered to Codex that Codex cannot take: %r" % out
     r = [x for x in out["rows"] if x["item"] == T]
-    assert r and r[0]["decision"] == "codex_order_waits" and "runs no selftest" in r[0]["why"], r
+    assert r and r[0]["decision"] == "codex_send" and T in out["check_first"], r
     it2 = _tick_facts("ordered", effect="cmd:python3 src/RimMandrake/rimflow/selftest_x.py")
     cst = {"items": {T: {"state": "void", "voids": 2, "why": "no result", "job": "/nowhere"}}}
     out = CL.plan(c, cst, dict(fx, items={T: it2}), NOW, (CL.SHORT, ""), (True, ""), (True, ""), lambda u: True)

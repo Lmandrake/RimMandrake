@@ -201,21 +201,55 @@ def parked(it, now):
 
 def ordered_here(it):
     """-> True when the ticket of tick facts `it` is ordered to Codex: no Claude starter takes it, so this lane holds it
-    out of the Claude lane whether or not it can send it, and its row says why it waits."""
+    out of the Claude lane until the ledger order changes."""
     return str((it or {}).get("provider") or "").strip().lower() == "codex"
+
+
+def mod_item(it):
+    from list_home import is_art_work
+
+    return bool((it.get("mod_work") or {}).get("mod") or it.get("mod") or
+                (str(it.get("home") or "").startswith("mod:") and not is_art_work(it)))
+
+
+def unfinished_check(it, rx):
+    """Recognize missing test form without running a mod pipeline's check in Workshop."""
+    effect = it.get("effect")
+    verdict = it.get("verdict")
+    needs_test = effect and not rx.search(effect) and (verdict == "fails" or (verdict is None and mod_item(it)))
+    return (ordered_here(it) and kind_of(it) == "build" and
+            (not effect or needs_test))
+
+
+def repair_route(it, rec, now):
+    """Choose the check-first route or name the next step for the Claude lane. None leaves the current gate in force."""
+    from fresh_reader import is_reader
+
+    mw = it.get("mod_work") or {}
+    if (mw.get("unreadable") or it.get("held") or it.get("off") or it.get("off_unreadable") or
+            it.get("claimed") or parked(it, now)):
+        return None
+    if is_reader(it):
+        return "its check reads review records; use the fresh-reader brief"
+    if rec.get("check_first") and rec.get("state") in ("whole_returned", "failed", "stopped"):
+        return "the check-first attempt ended with the work still open; complete its check and verify the outcome"
+    if mod_item(it):
+        return "it belongs to a mod pipeline; write or repair its check in that pipeline"
+    if (it.get("needs") or "offline") != "offline":
+        return "it needs %s work; write or repair its check through that route" % it["needs"]
+    if it.get("judge") or it.get("route"):
+        return "it has a recorded judge or Shape route; continue there and repair its check"
+    return "check_first"
 
 
 def eligible(it, rx, now):
     """-> (ok, why): a ticket of `list_home.py offer` (not parked, not one mod's work) whose outcome check fails now and
     runs a selftest or an acceptance script, and that only needs offline work."""
     import fresh_reader as FR
-    from list_home import is_art_work
 
     if it.get("kind_bundle") and not ordered_here(it):
         return False, "the Workshop Pipeline packs these tickets by kind"
-    mw = it.get("mod_work") or {}
-    mod_home = str(it.get("home") or "").startswith("mod:") and not is_art_work(it)
-    if mw.get("mod") or mw.get("unreadable") or it.get("mod") or mod_home:
+    if mod_item(it) or (it.get("mod_work") or {}).get("unreadable"):
         return False, "one mod's work, or its mod reading could not be made: it waits for that mod's pipeline"
     if FR.is_reader(it):
         return False, "its check reads review records; the Claude lane supplies the fresh-reader brief"
@@ -300,10 +334,9 @@ def claim_refusal(iid, state=None):
 
 
 def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
-    """-> {"take", "send", "land", "rows"}. Pure over its arguments; edits cst (the lane's own state). take: the ids
-    the Claude lane does not see this tick; send: new Codex jobs; land: built results whose lander starts now."""
+    """Plan sends, landings, and provider returns. Edits only the lane state passed in."""
     c = lane_cfg(cfg)
-    out = {"take": [], "send": [], "land": [], "free": [], "rows": []}
+    out = {"take": [], "send": [], "land": [], "free": [], "rows": [], "check_first": set(), "return_to_claude": []}
     if not c.get("enabled") and not cst.get("items"):
         return out
     recs = cst.setdefault("items", {})
@@ -317,6 +350,12 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
     import list_dispatch as LD
     over, owhy, ocnl = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
     claude_hold = LD.claude_pause_reason(cfg)
+    rx = check_rx(cfg)
+    from fresh_reader import is_reader
+
+    def needs_route(item, rec):
+        return ordered_here(item) and (unfinished_check(item, rx) or
+                (item.get("verdict") == "fails" and (is_reader(item) or rec.get("check_first"))))
 
     def row(iid, decision, why):
         out["rows"].append(dict({"item": iid, "decision": decision, "why": why},
@@ -357,6 +396,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                 if res["state"] == "void":
                     # a refusal at his leave line is no system failure: it spends no try and is no strike
                     r["voids"] = int(r.get("voids") or 0) + (0 if res.get("refused") else 1)
+                    if r.get("check_first") and res.get("refused"):
+                        r["state"] = "void_seen"
             elif sent_alive(r, alive) is False:
                 # a host that refused before pickup ran nothing: a system failure spends no try, and a whole item
                 # goes back to the send queue, never to whole_returned
@@ -386,6 +427,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                     "takes it" % (r["voids"], _one(r.get("why"), 200)))
                 continue
         if r.get("state") == "stopped" and iid in items and ordered_here(items[iid]):
+            if needs_route(items[iid], r):
+                continue
             out["take"].append(iid)     # his order is Codex: it never falls to Claude; it waits, and its row says why
             row(iid, "codex_order_waits", "%d Codex tries in a row ended with no result, the last: %s; it is ordered to "
                 "Codex, so no Claude run takes it: it waits for a hand to send it again, or for its order to change "
@@ -435,19 +478,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
     # about 9:24 AM PST: "For CODEX, BURN BABY BURN! We should have been using it harder.")
     if not c.get("enabled") or facts.get("paused"):
         return out
-    if not share_r[0]:
-        cst["last"] = {"at": now, "sends": False, "why": share_r[1]}
-        rows = {entry["item"]: entry for entry in out["rows"]}
-        for iid, item in items.items():
-            if ordered_here(item) and iid not in out["take"]:
-                out["take"].append(iid)
-                if iid in rows:
-                    rows[iid].update(decision="codex_order_waits", why=share_r[1])
-                else:
-                    row(iid, "codex_order_waits", share_r[1])
-        return out
-    cst["last"] = {"at": now, "sends": True, "why": "%s; %s" % (room_r[1], share_r[1])}
-    rx = check_rx(cfg)
+    cst["last"] = {"at": now, "sends": share_r[0],
+                   "why": "%s; %s" % (room_r[1], share_r[1]) if share_r[0] else share_r[1]}
     runs = facts.get("runs")
     for iid, it in items.items():
         if iid in out["take"]:
@@ -460,16 +492,35 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             continue
         r = recs.get(iid) or {}
         kind = kind_of(it)
+        repair = None
+        if needs_route(it, r) and r.get("state") != "landing":
+            repair = repair_route(it, r, now)
+            if repair is None:
+                # The Claude starter sees the provider order before the ticket's own block.
+                if why := parked(it, now):
+                    out["take"].append(iid)
+                    row(iid, "codex_parked", why)
+                continue
+            if repair != "check_first":
+                out["take"].append(iid)
+                out["return_to_claude"].append(iid)
+                row(iid, "codex_return_to_claude", "Codex lane returns this ticket to Claude: " + repair)
+                continue
+        if not share_r[0]:
+            if ordered_here(it):
+                out["take"].append(iid)
+                row(iid, "codex_waits" if repair else "codex_order_waits", share_r[1])
+            continue
         # one try: failed, stopped and landing are final here; the Claude lane or the lander carries it. A review
         # ticket whose one try went by the build route (failed: no build writes review records) gets its review try.
-        if r.get("state") not in (None, "void_seen") and not (
+        if not repair and r.get("state") not in (None, "void_seen") and not (
                 kind == "review" and r.get("state") == "failed" and r.get("kind") != "review"):
             if r.get("state") == "failed" and ordered_here(it):
                 out["take"].append(iid)
                 row(iid, "codex_order_waits", "the Codex try failed: %s. The ticket is still ordered to Codex"
                     % (_one(r.get("why"), 200) or "no reason recorded"))
             continue
-        ok, why = eligible(it, rx, now)
+        ok, why = (True, "") if repair else eligible(it, rx, now)
         if not ok:
             if ordered_here(it):    # ordered to Codex: no Claude run takes it; the row says what Codex lacks to take it
                 out["take"].append(iid)
@@ -498,6 +549,11 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
         live[kind] += 1
         out["send"].append(iid)
         out["kinds"][iid] = kind
+        if repair:
+            out["check_first"].add(iid)
+            row(iid, "codex_send", "Codex takes the whole item to write its check first"
+                + (" on %s: %s" % (host, placement) if host else ""))
+            continue
         row(iid, "codex_send", "Codex has room (%s); Claude room: %s: Codex %s; %s"
             % (_one(share_r[1], 100), _one(room_r[1], 100),
                "builds it" if kind == "build" else "reviews its files by roles/code_review.md",
@@ -730,6 +786,24 @@ def lander_brief(iid, rec, it, patch=None):
                          answer=_one(res.get("answer"), 600) or "(none)")
 
 
+CHECK_FIRST_BRIEF = """Write the check first. Read the full ledger item and any evidence it names.
+Write its brief boundary page and a selftest or acceptance script for the requested outcome. Run the
+check on today's code and see it fail for the reported reason before you fix the cause. If the item
+asks for measurements or a review, make its check verify the required evidence. Keep any existing
+outcome criterion and record the runnable check on the ticket. Then own the fix, verification,
+required review, publication and closure of the whole item."""
+
+
+def return_to_claude(iid, reason):
+    """Record the fallback and its reason in the ledger, through its existing publication door."""
+    r = subprocess.run(
+        [sys.executable, os.path.join(HERE, "cli.py"), "provider", iid, "--from", "codex", "--to", "claude",
+         "--reason", reason, "--seat", "BENCH", "--publish"], cwd=REPO, capture_output=True, text=True,
+        timeout=GIT_TIMEOUT_S, stdin=subprocess.DEVNULL,
+    )
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
 def execute(cfg, cst, out, facts, now, fx=None):
     """Start what plan() chose; edits out["rows"] and cst. Never raises for one ticket's failure."""
     fx = fx or {}
@@ -738,6 +812,16 @@ def execute(cfg, cst, out, facts, now, fx=None):
     recs = cst.setdefault("items", {})
     items = facts.get("items") or {}
     rows = {r["item"]: r for r in out["rows"]}
+    for iid in out.get("return_to_claude", ()):
+        entry = rows[iid]
+        try:
+            rc, detail = (fx.get("codex_return_to_claude") or return_to_claude)(iid, entry["why"])
+        except (OSError, subprocess.SubprocessError) as exc:
+            rc, detail = 2, str(exc)
+        if rc == 0:
+            entry["decision"] = "codex_returned_to_claude"
+        else:
+            entry.update(decision="codex_return_retry", why=entry["why"] + " (ledger: %s)" % _one(detail, 300))
     for iid in out["send"]:
         it = items.get(iid) or {}
         attempt = "%s-%s" % (iid, uuid.uuid4().hex)
@@ -746,6 +830,9 @@ def execute(cfg, cst, out, facts, now, fx=None):
         kind = (out.get("kinds") or {}).get(iid) or "build"
         host = (out.get("send_hosts") or {}).get(iid)
         hand = out.get("hand") or {}
+        check_first = iid in out.get("check_first", ())
+        if check_first:
+            hand = dict(hand, whole=True, brief=CHECK_FIRST_BRIEF)
         whole = bool(hand.get("whole") or kind.startswith("gemini") or
                      (kind == "build" and (host or lane_cfg(cfg).get("whole_first"))))
         if kind == "gemini-read":
@@ -757,6 +844,8 @@ def execute(cfg, cst, out, facts, now, fx=None):
         packet = dict(item=iid, effect=it.get("effect"), title=it.get("title"), out=_one(it.get("out"), 2000),
                       kind=kind, at=now, attempt=attempt, brief="", **{k: v for k, v in hand.items() if k != "brief"})
         packet.update(whole=whole, brief=hand.get("brief", ""))
+        if check_first:
+            packet["check_first"] = True
         if packet.get("direct"):
             packet["route_reason"] = rows[iid]["why"]
             rows[iid]["attempt"] = attempt
@@ -777,6 +866,8 @@ def execute(cfg, cst, out, facts, now, fx=None):
             unit = unit_of(packet)
         attempt_record = dict(state="sent", job=job, unit=unit, at=now, kind=kind, whole=whole, host=host,
                               attempt=attempt, direct=bool(packet.get("direct")), voids=int(previous.get("voids") or 0))
+        if check_first:
+            attempt_record["check_first"] = True
         if packet.get("direct"):
             attempt_record.update(request=previous["request"], queued_at=previous["queued_at"],
                                   why=rows[iid]["why"])
@@ -849,7 +940,8 @@ def execute(cfg, cst, out, facts, now, fx=None):
             rows[iid].update(decision="codex_lander_failed", why=_one(text, 300) or "rc %s" % rc)
 
 
-DRY = {"codex_send": "would_codex", "codex_land": "would_land", "gemini_send": "would_gemini"}
+DRY = {"codex_send": "would_codex", "codex_land": "would_land", "gemini_send": "would_gemini",
+       "codex_return_to_claude": "would_return_to_claude"}
 
 
 def dispatch_queued(cfg, cst, iid, facts, now, fx):
@@ -1355,6 +1447,8 @@ def codex_prompt(job, clone, job_dir=None):
                 "note or close --sha for this item and file any faults and required fresh reviews. "
                 "Never start Claude or use force push, stash, merge or rebase. Honor owner holds, "
                 "./pipe stops and the five owner acts. Keep the game out of fullscreen and focus. "
+                "Before a new unit or publication run python3 src/RimMandrake/rimflow/control.py hook "
+                "and follow its stop order. "
                 "After each publication append local time, the change and its sha to {job_dir}/progress.md. "
                 "Return a short summary of what landed, what is left, and anything you could not read."
                 ).format(clone=clone, job_dir=job_dir, **job)
@@ -1510,6 +1604,16 @@ def work(job_dir, fx=None):
         return done("queued" if job.get("direct") else "void",
                     "refused before Codex ran: Codex is at its leave line (his share of the week)",
                     refused=True)
+    if job.get("check_first"):
+        from whole_jobs import refusal
+
+        now = time.time()
+        facts = (fx.get("hand_facts") or hand_facts)(iid, now)
+        why = refusal(facts, iid, "codex", now)
+        if not why and not ordered_here(facts["items"][iid]):
+            why = "the Codex order changed before pickup"
+        if why:
+            return done("void", "refused before pickup: " + why, refused=True)
     if job.get("direct"):
         from whole_jobs import run
         try:
@@ -1540,11 +1644,16 @@ def work(job_dir, fx=None):
     with open(os.path.join(job_dir, "clone"), "w", encoding="utf-8") as f:
         f.write(clone)      # a tick frees it if this unit is killed before done() (free_job_clone)
     # the Codex child has full file access: its state paths point at a sandbox of this job (lesson of 2026-11-17)
-    sandbox, saved = os.path.join(job_dir, "sandbox"), {k: os.environ.get(k) for k in SANDBOX_KEYS}
+    from start_check import ROUTE_ENV
+
+    sandbox = os.path.join(job_dir, "sandbox")
+    saved = {k: os.environ.get(k) for k in (*SANDBOX_KEYS, ROUTE_ENV)}
     for k in SANDBOX_KEYS:
         os.makedirs(os.path.join(sandbox, k.lower()), exist_ok=True)
         os.environ[k] = os.path.join(sandbox, k.lower())
     try:
+        if job.get("check_first"):
+            os.environ[ROUTE_ENV] = "%s: codex" % iid
         if job.get("provider") == "gemini":
             import gemini_lane as GL
 

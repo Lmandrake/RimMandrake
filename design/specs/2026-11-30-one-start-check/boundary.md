@@ -87,9 +87,9 @@ throwaway ledger on disk with the real `cli.py`), and runs the real decision cod
   and a launch for SteveDesktop, refused here and again by the host's own launcher after its `./sync`), the ticket
   lane (row `ordered`), the list offer, the red fixer launch and the continuation of a LEFT OPEN run leave it
   unstarted. Neither `--despite-park` nor a carried pass passes an order; the refusal names `rimflow provider`. The
-  Codex lane asks as `codex` and takes a ticket ordered to Codex; when it cannot send one (its check runs no test, it
-  is parked, claimed, and so on), or after its Codex tries stopped, the lane still holds it out of the Claude lane and
-  its row `codex_order_waits` says what it lacks. A Claude run on the Codex route of one ticket (the Codex lane's
+  Codex lane asks as `codex` and takes a ticket ordered to Codex. The lane repairs unfinished checks on these
+  orders as described in `design/specs/2026-12-03-codex-order-waits-moves/boundary.md`. Other Codex orders keep
+  their existing gates and stopped states. A Claude run on the Codex route of one ticket (the Codex lane's
   lander) carries `RM_START_ROUTE="<ID>: codex"`, and its claim and launch pass. Seen 2026-12-01: four Claude Opus
   runs started on SteveDesktop on tickets whose order to Codex or Gemini lived only in their words.
 

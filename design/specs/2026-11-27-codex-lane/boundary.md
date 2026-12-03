@@ -10,6 +10,9 @@ Settings: the `codex_lane` block of `src/RimMandrake/rimflow/list_dispatch.json`
 
 ## What it does
 
+Explicit Codex orders with unfinished checks use the whole-item repair in
+`design/specs/2026-12-03-codex-order-waits-moves/boundary.md`.
+
 Whenever Codex has room (its own leave line in the account plan), each tick of the ticket lane takes the
 test-proven tickets of
 `list_home.py offer` out of the Claude lane and sends each one to Codex, in its own scratch clone. When Codex ends,

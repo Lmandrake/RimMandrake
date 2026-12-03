@@ -2481,7 +2481,8 @@ def runs_check(d, paused, cnl):
     RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS: on 2026-12-01 23 such tickets read no verdict and the
     Codex lane sent nothing)."""
     mwd = d.get("mod_work") or {}
-    if (not (d.get("effect") or d.get("shape_due") or d.get("judge") or d.get("kind_bundle")) or paused or cnl
+    if (not (d.get("effect") or d.get("shape_due") or d.get("judge") or d.get("kind_bundle")
+             or d.get("provider") == "codex") or paused or cnl
             or mwd.get("mod") or mwd.get("unreadable")):
         return False
     if d.get("off"):
@@ -2589,7 +2590,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         wact = bool(cwait and OW.window_act(x))
         cdue = LM.epoch(x.wait_until) if cwait and not wact else None
         tdue = cdue is not None and cdue <= now
-        if not kf["kind_bundle"] and not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww, take=tdue):
+        if (not kf["kind_bundle"] and getattr(x, "provider", None) != "codex" and
+                not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww, take=tdue)):
             continue
         if tdue:
             take_due.add(iid)
@@ -2710,7 +2712,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         d["off"], cnl = _off(iid, d["mod"], work)
         if cnl:
             d["off_unreadable"] = cnl
-        if d.get("kind_bundle") and not (paused or cnl or d.get("off")):
+        if (d.get("kind_bundle") or d.get("provider") == "codex") and not (paused or cnl or d.get("off")):
             try:
                 d["held"] = held_work(open_[iid], set(mods) | (mw_mods or set()), LM.ITEMS)
             except Exception as e:  # noqa: BLE001
@@ -3439,8 +3441,8 @@ def tick(cfg, apply, fx=None, now=None, only=None):
         if only and facts.get("items") is not None:     # the Conductor's run-now: these items, every gate
             gone = [i for i in only if i not in facts["items"]]
             facts = dict(facts, lane_items=facts["items"], items={i: facts["items"][i] for i in only if i in facts["items"]})
-        # the Codex lane (codex_lane.py): whenever Codex has room it takes the test-proven tickets first, and
-        # the Claude lane does not see them; a run-now (--only) is the Conductor's and goes to Claude
+        # The Codex lane takes test-proven tickets and repairs Codex orders with unfinished checks.
+        # A run-now (--only) is the Conductor's and goes to Claude.
         import codex_lane as CL
         lane_facts, cx_rows = (facts, []) if only else CL.step(cfg, st, facts, now, fx, apply, account)
         if only and lane_facts.get("items") is not None:

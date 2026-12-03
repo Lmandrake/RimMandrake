@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_codex_order_waits_moves.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/list_dispatch.py"
+  ]
+}

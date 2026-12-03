@@ -3969,6 +3969,10 @@ def cmd_provider(args, seat):
     """Order an item to a provider (codex, gemini, claude), or lift the order (none). Every starter that is not that
     provider leaves the ticket unstarted (start_check.py; design/specs/2026-11-30-one-start-check/boundary.md)."""
     _, w = load()
+    if args.from_provider:
+        item = w.items.get(args.id)
+        if item is None or item.provider != args.from_provider:
+            die("%s no longer has the %s provider order; read its current route" % (args.id, args.from_provider))
     _emit({"seat": seat, "event": "provider", "id": args.id, "to": args.to, "reason": args.reason}, w, quiet=True)
     print("%s: %s" % (args.id, "no provider order: any starter may take it" if args.to == "none" else
                       "ordered to %s: every other starter leaves it unstarted; it waits for %s" % (args.to, args.to)))
@@ -5689,6 +5693,8 @@ def build_parser():
             cmd_provider)
     s.add_argument("id")
     s.add_argument("--to", required=True, choices=model.PROVIDERS + ("none",))
+    s.add_argument("--from", dest="from_provider", choices=model.PROVIDERS,
+                   help="change the order only if it still names this provider")
     s.add_argument("--reason", help="the order's words, or who ordered it")
 
     s = add("retarget", "move it between v1 and v2 — a planning move", cmd_retarget)
