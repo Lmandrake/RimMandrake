@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":1335} body_sha256=7bcc1084bb6b140f2fb778481d9930386168fdb38efd822e7b95aeb0dc121384 -->
-# Ignition — mod ledger history (76 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":1335,"HOLDER.run-1796262080":2188} body_sha256=81e605831a9f2f0581bc6ec86f9fd1484901f4d7f9ef927bb0ffe0c27bb4a2de -->
+# Ignition — mod ledger history (82 events, merged across shards)
 
 - 2026-12-02T20:23:40Z BACKFILL#1 version.open version v0.1.0: Design Version 0.1.0, locked on 2026-12-01 by pipeline; UNMEASURED of 18 bars met at the lock
 - 2026-12-02T20:23:40Z BACKFILL#2 spend spend v0.1.0: 
@@ -76,4 +76,10 @@
 - 2026-12-03T01:41:11Z DISPATCH#1 stage.accepted stage v0.1.0: 
 - 2026-12-03T01:42:17Z DISPATCH#2 lease.grant lease v0.1.0: 
 - 2026-12-03T01:42:17Z DISPATCH#3 run.start run v0.1.0: 
+- 2026-12-03T01:49:20Z HOLDER.run-1796262080#1 lease.renew session v0.1.0: 
+- 2026-12-03T01:54:14Z HOLDER.run-1796262080#2 lease.renew lease v0.1.0: 
+- 2026-12-03T01:59:59Z HOLDER.run-1796262080#3 lease.renew lease v0.1.0: 
 - 2026-12-03T02:37:07Z DISPATCH#4 stage.accepted stage v0.1.0: 
+- 2026-12-03T02:38:07Z HOLDER.run-1796262080#4 lease.renew lease v0.1.0: 
+- 2026-12-03T03:21:49Z HOLDER.run-1796262080#5 lease.renew lease v0.1.0: 
+- 2026-12-03T03:28:12Z HOLDER.run-1796262080#6 session.checkpoint session v0.1.0: 

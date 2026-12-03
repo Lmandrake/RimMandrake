@@ -1,10 +1,11 @@
 {
  "_view": {
-  "body_sha256": "1772536fc629f9138ef3a943a4e8805ef5402637b006564fdade3339dca1f69e",
+  "body_sha256": "185b89b84ea49dabe7d7bc11a1d1563ec1d4f5a8d4318586068502ebc5a72e3e",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
-   "DISPATCH": 1335
+   "DISPATCH": 1335,
+   "HOLDER.run-1796262080": 2188
   }
  },
  "state": {
@@ -209,7 +210,13 @@
    }
   },
   "causes": {},
-  "checkpoint": null,
+  "checkpoint": {
+   "by": "HOLDER.run-1796262080",
+   "done": "19 scene modules in src/RimMandrake/Ignition/scenes/, runtime_surface.md, T_SCENE_DECISIONS proof (469 rows, 149 plants, red seen); bars not runnable 18 -> 0; 19 scenes UNRUN (no game-side build to load); fresh reader repairs at e7e2f4cb6f",
+   "next": "Build the runtime to runtime_surface.md (RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR), deploy, run each scene red-first",
+   "ruled_out": "small_list tier refusal for mandrake_rm_ignition is machine state (deployed on no game), not a defect",
+   "ts": "2026-12-03T03:28:12Z"
+  },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
     "authority": {
@@ -300,7 +307,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 76,
+  "events": 82,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -641,7 +648,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-03T01:42:17Z",
+   "last": "2026-12-03T03:28:12Z",
    "lease": "run-1796262080",
    "released": false,
    "token": 1
@@ -652,7 +659,8 @@
   "session": null,
   "shards": [
    "BACKFILL",
-   "DISPATCH"
+   "DISPATCH",
+   "HOLDER.run-1796262080"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,

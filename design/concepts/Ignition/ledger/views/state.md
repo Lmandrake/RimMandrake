@@ -1,7 +1,12 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":1335} body_sha256=ca6b794b06af97eabaa59491d60864d2cb05cad790c46a26162a121bad542cee -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":1335,"HOLDER.run-1796262080":2188} body_sha256=19e7dce971fa75da42ef6281d456c91cfe8579a78fbcbd92ed6d80076a564282 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage blind_challenge · 76 events in 2 shards · reducer 1
-holder lease run-1796262080, token 1, last active 2026-12-03T01:42:17Z
+version 0.1.0 · stage blind_challenge · 82 events in 3 shards · reducer 1
+holder lease run-1796262080, token 1, last active 2026-12-03T03:28:12Z
+
+## Last checkpoint (HOLDER.run-1796262080, 2026-12-03T03:28:12Z)
+- done: 19 scene modules in src/RimMandrake/Ignition/scenes/, runtime_surface.md, T_SCENE_DECISIONS proof (469 rows, 149 plants, red seen); bars not runnable 18 -> 0; 19 scenes UNRUN (no game-side build to load); fresh reader repairs at e7e2f4cb6f
+- next: Build the runtime to runtime_surface.md (RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR), deploy, run each scene red-first
+- ruled out: small_list tier refusal for mandrake_rm_ignition is machine state (deployed on no game), not a defect
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -91,6 +96,6 @@ spend recorded: USD 0.00, 0 tokens
 - finding:RIMMANDRAKE_WRITE_IGNITION_SCOPE_MENU_FLOOR_THEN_EVERY_IDEA verified 4592166d8055bedde64369b965f03876b5a47489
 
 ## Left out
-- the full history: 76 events (views/history.md; never read whole)
+- the full history: 82 events (views/history.md; never read whole)
 
-cursor: t=2026-12-03T02:37:07Z.1796265427333054085 (modledger.py since --mod Ignition t=2026-12-03T02:37:07Z.1796265427333054085 prints what changed after this packet)
+cursor: t=2026-12-03T03:28:12Z.1796268492311554365 (modledger.py since --mod Ignition t=2026-12-03T03:28:12Z.1796268492311554365 prints what changed after this packet)
