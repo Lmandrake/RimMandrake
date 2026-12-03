@@ -176,6 +176,11 @@ def t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings():
                   and "LEFTOVERS_ARCHIVE_ROOT=/mnt/d/ClaudeWork/backups/leftovers" in service["Environment"],
                   "the SteveDesktop service uses the runner and archives unlanded clones on the mounted D: (a kept "
                   "clone filled the work disk, 2026-12-02)", service)
+            startup = service.get("ExecStartPre", [])
+            check(startup[:2] == [
+                "/usr/bin/mountpoint -q /mnt/d",
+                "/usr/bin/mkdir -p /mnt/d/ClaudeWork/backups/leftovers",
+            ], "SteveDesktop checks the D: mount before creating the archive directory", startup)
         check((dest / "rm-scratch-reap.timer").read_text() == (OC.UNIT_DIR / "rm-scratch-reap.timer").read_text()
               and sc.calls == [["daemon-reload"], ["enable", "--now", "rm-scratch-reap.timer"]],
               "the shared timer text is installed and only that timer starts", sc.calls)
