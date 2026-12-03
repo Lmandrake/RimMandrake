@@ -13266,3 +13266,4 @@
 {"seat":"RUNNER","event":"live","id":"LIVE_RESTORE_RM_POOL_ROOM","result":"kept","detail":"sweep: running again","ts":"2026-12-03T05:33:31Z","tsn":1796276011687683662}
 {"seat":"RUNNER","event":"live","id":"OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM_MSKC","result":"broken","detail":"Ops alarm LIST_IDLE_ROOM: the Workshop lane held 2 startable ticket(s) up to 592 min while SteveDesktop had a free slot: CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO","ts":"2026-12-03T06:26:44Z","tsn":1796279204269432528}
 {"seat":"RUNNER","event":"raise","id":"OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM_MSKC","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-03T06:26:56Z","tsn":1796279216978440738}
+{"seat":"RUNNER","event":"live","id":"OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM_MSKC","result":"kept","detail":"sweep: running again","ts":"2026-12-03T06:33:24Z","tsn":1796279604136963093}
