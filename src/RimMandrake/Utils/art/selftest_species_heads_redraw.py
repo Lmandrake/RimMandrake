@@ -212,7 +212,7 @@ def main() -> int:
               spec_rc == 0 and spec_file.is_file() and after == before,
               (spec_rc, spec_file.is_file(), [f for f in D.FACINGS if after[f] != before[f]]))
 
-    # --- install refuses every facing if one changed after ACCEPT
+    # --- install accepts the judged set and refuses every facing if one changed after ACCEPT
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         subject, candidate = hs["subject"], "r1"
@@ -228,10 +228,15 @@ def main() -> int:
         (verdicts / f"{subject}__{candidate}.json").write_text(json.dumps(decision))
         (specs / f"{subject}.spec.json").write_text(json.dumps(
             dict(images={f: str(p) for f, p in files.items()}, target_texpath=hs["tex"])))
-        head_png(files["east"], fill=(190, 190, 190))
         with (patch.object(D, "data", return_value=root), patch.object(D, "REPO", root),
               patch.object(D, "RUNS", run.parent), patch.object(D, "DELEGATED", verdicts.parent),
               patch.object(D.subprocess, "run", return_value=D.subprocess.CompletedProcess([], 0, "", "")) as installer):
+            accepted_rc = D.main(["install", "--run-id", "r1"])
+            check("install invokes the installer for every facing with matching ACCEPT hashes",
+                  accepted_rc == 0 and installer.call_count == len(D.FACINGS),
+                  (accepted_rc, installer.call_count))
+            installer.reset_mock()
+            head_png(files["east"], fill=(190, 190, 190))
             install_rc = D.main(["install", "--run-id", "r1"])
         check("install refuses changed east bytes before invoking the installer",
               install_rc == 1 and not installer.called, (install_rc, installer.call_count))
