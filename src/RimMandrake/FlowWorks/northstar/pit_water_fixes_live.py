@@ -141,6 +141,8 @@ def pick_row(z_click, click_z, sink, max_rows=MAX_ROWS):
 def v_click_wired(harmony, sinks, z_click):
     """sinks: {z: RestingSinkAt} for the clicked column. PASS = prefix present AND the live pick is not the clicked row."""
     st, det = v_patched(harmony, "prefixes", "RM_Patch_PitClickDrawnRow.Prefix")
+    if st == "FAIL":
+        return st, dict(det, sinks=sinks, clicked=z_click)
     if not sinks or any(v is None for v in sinks.values()):
         return "UNMEASURED", dict(det, why="RestingSinkAt did not answer", sinks=sinks)
     picked = pick_row(z_click, z_click + 0.5, lambda z: sinks.get(z, 0.0))
@@ -177,10 +179,16 @@ def v_all_cells(cells):
     """cells: [{'cell','mode','arrived','swims','sink'}]. Every square, both modes, arrived + swimming + at the surface."""
     if not cells:
         return "UNMEASURED", {"why": "no cell ordered"}
+    bad = [c for c in cells if c.get("arrived") is False
+           or (c.get("arrived") is True and (c.get("swims") is False
+               or (c.get("sink") is not None and abs(c.get("sink")) > FLOAT_SINK_MAX)))]
+    if bad:
+        return "FAIL", {"n": len(cells), "bad": bad[:8]}
+    if any(c.get("arrived") is None for c in cells):
+        return "UNMEASURED", {"why": "order_pawn did not answer", "cells": cells}
     if any(c.get("swims") is None or c.get("sink") is None for c in cells if c.get("arrived")):
         return "UNMEASURED", {"why": "SwimsAt/ProofPawnSink did not answer", "cells": cells}
-    bad = [c for c in cells if not (c.get("arrived") and c.get("swims") and abs(c.get("sink")) <= FLOAT_SINK_MAX)]
-    return ("PASS" if not bad else "FAIL"), {"n": len(cells), "bad": bad[:8]}
+    return "PASS", {"n": len(cells), "bad": []}
 
 
 def v_enter(in_arrived, out_arrived):
@@ -252,21 +260,23 @@ def v_sluice(sluice_arrived, door_arrived):
 
 
 # ---------------------------------------------------------------- live driver
-def main():
+def main(argv=None, bridge=None, validation=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("out", nargs="?", default=None)
     ap.add_argument("--fresh-map", action="store_true")
     ap.add_argument("--origin", default="140,100")
-    a = ap.parse_args()
-    import proof_hose as PH  # noqa: E402
-    V = PH.V
-    B = PH.PB()
+    a = ap.parse_args(argv)
+    if bridge is None or validation is None:
+        import proof_hose as PH  # noqa: E402
+    V = validation or PH.V
+    B = bridge or PH.PB()
     out = a.out or os.path.join(r"D:\ClaudeWork\rimmandrake\scratch", "pit_water_fixes_live_%s.json" % time.strftime("%Y%m%dT%H%M%S"))
     rows = []
     res = {"script": "pit_water_fixes_live.py", "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "rows": rows, "args": vars(a)}
 
     def save():
-        os.makedirs(os.path.dirname(out), exist_ok=True)
+        if os.path.dirname(out):
+            os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out + ".tmp", "w", encoding="utf-8") as f:
             json.dump(res, f, indent=1, default=str)
         os.replace(out + ".tmp", out)
@@ -291,7 +301,7 @@ def main():
 
     def dig(c, n, fill=-1):
         r = B.call("jawa/flowworks_excavation_drive", x=c[0], z=c[1], deepenLevels=n, setBodyWaterM=(fill) * 0.5) or {}
-        if r.get("success") is False:
+        if r.get("success") is not True:
             could_not.append("dig %s refused" % (c,))
 
     def pit(o, w, h, n, fill):
@@ -503,13 +513,19 @@ def main():
         st, det = v_godmode([d for d in found])
         row("PWF_godmode_ladder_free", st, dict(det, trail=trail, incap=str(inc)[:160]))
     finally:
-        B.call("rimworld/set_god_mode", enabled=False)
-        B.call("jawa/debug_settings", action="set", field="enableStoryteller", value=True)
+        for tool, kw in (("rimworld/set_god_mode", {"enabled": False}),
+                         ("jawa/debug_settings", {"action": "set", "field": "enableStoryteller", "value": True})):
+            try:
+                B.call(tool, **kw)
+            except Exception as ex:  # noqa: BLE001
+                res.setdefault("restoreErrors", []).append("%s: %r" % (tool, ex))
         res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
         res["summary"] = {s: sum(1 for r in rows if r["status"] == s) for s in ("PASS", "FAIL", "UNMEASURED")}
         save()
         print("result ->", out, res["summary"])
-    return 0
+    if rows and res["summary"].get("FAIL", 0) == 0 and res["summary"].get("UNMEASURED", 0) == 0:
+        return 0
+    return 1 if res["summary"].get("FAIL", 0) else 2
 
 
 if __name__ == "__main__":
