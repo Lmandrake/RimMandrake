@@ -988,6 +988,39 @@ def t_a_gemini_hand_send_keeps_its_pinned_model():
     assert rd["items"]["A"]["decision"] == "gemini_live" and fxo.codex == ["A"] and not fxo.claude
 
 
+def t_every_codex_unit_carries_the_machine_settings():
+    """2026-12-02 on SteveDesktop: rm-codex-host-* units ran with an empty Environment; their ./publish made a second
+    kept check tree (11 GB) because RM_TREECHECK_SLOTS=1 never reached them. A lane or host job gets the settings too."""
+    import control as C
+    from unittest.mock import patch
+    seen = []
+
+    class R:
+        returncode, stdout, stderr, refused, why = 0, "", "", False, None
+
+    def fake(args, spec, **k):
+        seen.append(list(args))
+        return R()
+    saved = {k: os.environ.get(k) for k in ("RM_TREECHECK_SLOTS", "PUBLISH_TEXT_IN_SLOT")}
+    job = tempfile.mkdtemp(prefix="cx_env_")
+    try:
+        os.environ.update(RM_TREECHECK_SLOTS="1", PUBLISH_TEXT_IN_SLOT="1")
+        with open(os.path.join(job, "job.json"), "w") as f:
+            json.dump({"item": "A", "attempt": "A-abc"}, f)        # a host job: no "direct"
+        with patch.object(C, "launch_unit", fake):
+            rc, _, unit = CL.launch_work("A", job, "rm-codex-host-abc")
+        flat = " ".join(seen[-1]) if seen else ""
+        assert rc == 0 and unit == "rm-codex-host-abc", (rc, unit)
+        assert "--setenv RM_TREECHECK_SLOTS=1" in flat and "--setenv PUBLISH_TEXT_IN_SLOT=1" in flat, flat
+    finally:
+        shutil.rmtree(job, ignore_errors=True)
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
     tests = (t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
@@ -1008,7 +1041,7 @@ def main():
              t_codex_send_goes_to_stevedesktop_over_load, t_codex_first_spills_only_compatible_work,
              t_a_codex_claim_holds_run_now, t_filtering_routed_claims_preserves_an_unreadable_ledger,
              t_claude_saving_review_pause_admits_zero_claude_steps_but_honors_pipe_off,
-             t_a_gemini_hand_send_keeps_its_pinned_model)
+             t_a_gemini_hand_send_keeps_its_pinned_model, t_every_codex_unit_carries_the_machine_settings)
     bad = 0
     saved = {k: os.environ.get(k) for k in CL.SANDBOX_KEYS}
     try:

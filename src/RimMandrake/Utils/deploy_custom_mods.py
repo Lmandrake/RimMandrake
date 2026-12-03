@@ -685,9 +685,6 @@ def main():
                          "guard) and write the index again. For a person who doubts the index")
     args = ap.parse_args()
     forget_all()                               # a second main() in one process re-walks
-    slim_note = widen_slim_clone(ROOT)
-    if slim_note:
-        print(slim_note)
     if args.gate and (args.apply or args.pull):
         ap.error("--gate is a read-only partial plan; it never combines with --apply or --pull")
     if args.compose and (args.mod or args.pull):
@@ -715,6 +712,15 @@ def main():
     config = first_existing(_CONFIG, "ModsConfig.xml")
     active = active_ids(config)
 
+    # The repair of a slim clone, just before the first read of the repo's mods: a run that stops before (a refused
+    # flag, a parse-only probe) leaves the clone as it is, and only the clone whose files this run deploys is widened, so
+    # a selftest's SRC_ROOT in a temp dir never widens the clone that runs it (2026-12-02: a slim clone went from 1.8 to
+    # 5.8 GB); a --gate plan reads no media. Page design/specs/2026-12-02-deploy-slim-clone/boundary.md.
+    own = os.path.realpath(SRC_ROOT) == os.path.realpath(ROOT) or \
+        os.path.realpath(SRC_ROOT).startswith(os.path.realpath(ROOT) + os.sep)
+    slim_note = widen_slim_clone(ROOT) if own and not args.gate else None     # --gate reads *.dll alone
+    if slim_note:
+        print(slim_note)
     known_mods = mod_dirs()
     if args.pull:
         # Same guard --mod has: mod_dir() GUESSES a path for an unknown name,
@@ -906,7 +912,7 @@ def _run_with(args, targets, holds, mods_dir, active, idx):
             # a held path that exists only in the game — the two cases need
             # different words or the note misleads on the case it exists for.
             in_game = os.path.exists(os.path.join(dst, rel))
-            in_repo = os.path.exists(os.path.join(src, rel))
+            in_repo = os.path.exists(os.path.join(real_src, rel))     # the repo path, not a staged copy
             note = ("   (game copy left as-is)" if in_game and in_repo else
                     "   (game-only; kept, not pruned)" if in_game else
                     "   (repo-only; not deployed)")

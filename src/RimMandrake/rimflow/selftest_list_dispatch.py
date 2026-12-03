@@ -193,6 +193,83 @@ def t_a_list_run_that_died_spends_no_run():
     os.remove(os.path.join(os.environ["RM_LIST_DISPATCH_DIR"], "state.json"))
 
 
+POOL_NO = ("on SteveDesktop, rc 1: IN SYNC 769b53485 LAUNCH FAILED WB-x-1: clone failed: scratch_clone failed (exit 1): "
+           "scratch_clone: FAILED: POOL REFUSED: disk floor: 10.44 GB free on the filesystem for "
+           "/home/mandrake/rm/runs/clones, less the largest clone (5.74 GB), is under the 12 GB floor (RM_POOL_FLOOR_GB)")
+
+
+def t_a_launch_refused_for_disk_room_is_a_wait():
+    """2026-12-02 on SteveDesktop: launches that the host's clone pool refused for its disk floor were written as
+    never-started attempts; two in a row sent the item to system_wait with a NEEDS CONDUCTOR line. No room is a wait."""
+    p = os.path.join(os.environ["RM_LIST_DISPATCH_DIR"], "state.json")
+    fx = {"facts": lambda st: {"items": {"A": it()}, "runs": {}, "other_live": 0}, "account": lambda: (True, ""),
+          "launch": lambda *a, **k: (1, "COULD NOT LAUNCH: " + POOL_NO, None),
+          "need": lambda *a: None, "close": lambda *a: (0, ""), "effect": lambda *a: (0, "")}
+    for n in (1, 2, 3):
+        rd = LD().tick(dict(CFG), apply=True, fx=fx, now=NOW + n)
+    st = json.load(open(p)) if os.path.exists(p) else {}
+    row = rd["items"]["A"]
+    chk(lambda: row["decision"] == "pool_full" and "POOL REFUSED" in row["why"],
+        "a launch the clone pool refused for room reads pool_full with the refusal (%s: %s)"
+        % (row["decision"], str(row.get("why"))[:120]))
+    chk(lambda: not ((st.get("items") or {}).get("A") or {}).get("attempts"),
+        "three such launches write no attempt (never NEVER STARTED, never toward max_never_started)")
+    chk(lambda: not row.get("need"), "and raise no need (no NEEDS CONDUCTOR line)")
+    if os.path.exists(p):
+        os.remove(p)
+    # a work bundle placed on a host whose launch the pool refused: the same wait, for every member
+    import work_bundle as WB
+    st = {"items": {}}
+    row = {"item": "A", "decision": "launch", "model": "opus", "cap": 12,
+           "bundle": {"system": "S", "members": ["A", "B"], "host": "SteveDesktop"}}
+    other = {"item": "B", "decision": "bundled"}
+    items = {"A": it(), "B": it()}
+    with patch.object(WB, "launch_remote", lambda *a, **k: (1, {"id": "WB-x-1", "launch_out": POOL_NO,
+                                                                "members": ["A", "B"]})):
+        LD().launch_bundle_row(dict(CFG), st, row, items, NOW, None, rows=[row, other])
+    chk(lambda: row["decision"] == "pool_full" and "POOL REFUSED" in row["why"],
+        "a bundle launch the pool refused reads pool_full (%s: %s)" % (row["decision"], str(row.get("why"))[:100]))
+    chk(lambda: not any((st["items"].get(m) or {}).get("attempts") for m in "AB"),
+        "and writes no attempt on any member")
+    # planted: any other launch failure still counts as never started
+    fx["launch"] = lambda *a, **k: (1, "COULD NOT LAUNCH: the host's seat clone could not sync", None)
+    rd = LD().tick(dict(CFG), apply=True, fx=fx, now=NOW)
+    st = json.load(open(p)) if os.path.exists(p) else {}
+    chk(lambda: rd["items"]["A"]["decision"] == "launch_failed" and st["items"]["A"]["attempts"][-1].get("failed"),
+        "another launch failure is still a never-started attempt")
+    if os.path.exists(p):
+        os.remove(p)
+
+
+class _Ran:
+    def __init__(self, rc, out):
+        self.returncode, self.stdout, self.stderr = rc, out, ""
+
+
+def t_a_host_reads_its_clone_room_fresh_at_the_tick():
+    timer = {"verdict": "ROOM", "more_clones": 10, "new_clone_gb": 1.64, "why": "34.1 GB free at 9:31 PM"}
+
+    def fake(reply, rc=0):
+        return lambda argv, **k: _Ran(rc, json.dumps(reply) if not isinstance(reply, str) else reply)
+    floor = "disk floor: 10.04 GB free on the filesystem for /home/mandrake/rm/runs/clones, less the largest clone"
+    pr = LD().pool_room("SteveDesktop", runner=fake({"refusal": floor, "margin_bytes": -7.7e9, "timer": timer}))
+    chk(lambda: pr.ok and pr.value["more"] == 0 and "disk floor" in pr.value["why"],
+        "a fresh refusal is no room, in the host's words, though the hourly timer read ROOM 10 (%s)" % (pr,))
+    pr = LD().pool_room("SteveDesktop", runner=fake({"refusal": None, "margin_bytes": 5e9, "timer": timer}))
+    chk(lambda: pr.ok and pr.value["more"] == 4, "a fresh admission counts 1 + margin / new clone size: 4 (%s)" % (pr,))
+    pr = LD().pool_room("SteveDesktop", runner=fake({"refusal": None, "margin_bytes": 5e9, "timer_error": "absent"}))
+    chk(lambda: pr.ok and pr.value["more"] == 1, "a fresh admission with no clone size reads 1 (%s)" % (pr,))
+    pr = LD().pool_room("SteveDesktop", runner=fake({"fresh_error": "PoolUnreadable: x", "timer": timer}))
+    chk(lambda: pr.ok and pr.value["more"] == 10, "no fresh reading: the timer's count, as before (%s)" % (pr,))
+    pr = LD().pool_room("SteveDesktop", runner=fake("", rc=255))
+    chk(lambda: not pr.ok, "an ssh that fails is could not look (%s)" % (pr,))
+    hcfg = dict(CFG, hosts={"SteveDesktop": {"max_live": 6}})
+    r, l, _ = run({"A": it()}, cfg=hcfg, hosts={"SteveDesktop": {"live": 0, "left": 50.0, "gate": True,
+                                                                  "pool_more": 0, "pool_why": floor}})
+    chk(lambda: r["A"].get("host") != "SteveDesktop" and "disk floor" in r["A"]["why"],
+        "no fresh room: the run is not placed there, and the row says the host's words (%s)" % r["A"]["why"][:200])
+
+
 def t_a_launch_refused_by_a_live_run_reads_live_and_spends_nothing():
     """The launch reads the run records again under the item's clone lock (detached_helper.item_held). When a run that
     landed after the tick read the records holds the item (2026-11-30: the Conductor's run on Archmagi, the lane's second
@@ -3047,7 +3124,9 @@ def main():
               t_a_young_launching_record_is_not_touched,
               t_a_unit_that_cannot_be_read_finishes_nothing,
               t_the_tick_runs_the_dead_run_chore,
-              t_a_launch_refused_by_a_live_run_reads_live_and_spends_nothing):
+              t_a_launch_refused_by_a_live_run_reads_live_and_spends_nothing,
+              t_a_launch_refused_for_disk_room_is_a_wait,
+              t_a_host_reads_its_clone_room_fresh_at_the_tick):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a promise whose test cannot run is a FAIL, never a crash

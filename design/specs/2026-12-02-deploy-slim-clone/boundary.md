@@ -1,0 +1,39 @@
+# Deploy from a slim clone: boundary page
+
+Code: `widen_slim_clone` and its call in `main()` of `src/RimMandrake/Utils/deploy_custom_mods.py`. Tests:
+`src/RimMandrake/Utils/selftest_deploy_slim_clone.py` (offline; each `t_` function is one promise below, by name).
+Items: RIMMANDRAKE_LOAD_FLOWWORKS_WALK_SAVE_ON_ARCHBIG_HE_WAITS (the repair),
+RIMMANDRAKE_TRIM_STEVEDESKTOP_WORK_DISK_NINE_RUNS_FILL_IT (its scope).
+
+Why: a slim clone (`scratch_clone.py --slim`: no media on disk) made every deployed texture look like a file the repo
+does not ship, and the plan offered `--prune` (2026-11-29). So `main()` makes a slim clone full before it plans. But
+`main()` widened the clone of the script itself even when a selftest had pointed `SRC_ROOT` at a temporary repo. So
+`selftest_deploy_hold.py` and the other selftests that call `main()` turned the clone that ran them from slim
+(about 1.8 GB) to full (about 5.8 GB). Measured 2026-12-02: a Codex job clone on SteveDesktop became full at
+9:44:16 PM PST, during its `./publish`, on a disk with no room for it; `selftest_deploy_hold.py` alone flips a slim
+clone, and so does the parse-only probe of `selftest_modcheck_deploy_closure.py` (a loop over 71 selftests on
+Archmagi).
+
+## ACCEPTS
+
+- **a-repo-clone.** `ROOT` is the git clone that holds this script; `SRC_ROOT` is `ROOT/src` (the default) or a
+  folder a test names.
+
+## DOES NOT SURVIVE (not promised)
+
+- **a-clone-made-slim-by-hand.** A sparse checkout that is not `scratch_clone.shape`'s slim pattern is not seen as
+  slim (`scratch_clone.is_slim`) and is not widened.
+
+## PROMISES (each one is owed a test of the same name)
+
+- **a-slim-clone-is-made-full-before-the-plan.** When `SRC_ROOT` lies inside `ROOT`, `ROOT` is a slim clone and the run is not a `--gate`
+  plan, `main()` makes `ROOT` full (`scratch_clone.shape`) before any plan, `--pull` or `--apply`, and prints one line that says so. A
+  full clone is left alone, with no line.
+- **a-run-that-stops-before-the-plan-never-widens.** The repair runs after the argument checks and after the game's
+  Mods folder and ModsConfig.xml are found, just before the first read of the repo's mods. A run that stops before
+  that point (a refused flag combination, a missing game folder, the parse-only probe of
+  `selftest_modcheck_deploy_closure.py`) leaves the clone as it is. Measured 2026-12-02: that probe flipped a slim clone.
+- **a-gate-plan-never-widens.** A `--gate` plan compares `*.dll` alone and reads no media, so it leaves a slim
+  clone slim. Measured 2026-12-02: the `--gate` plans of `selftest_game_hold_split_install.py` flipped a slim clone.
+- **a-source-outside-the-clone-never-widens-it.** When `SRC_ROOT` does not lie inside `ROOT` (a selftest's temporary
+  repo), `main()` leaves `ROOT` as it is: a slim clone stays slim.

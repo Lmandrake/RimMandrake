@@ -592,9 +592,11 @@ def launch_work(iid, job, unit=None):
     args = ["--user", "--quiet", "--collect", "--working-directory", REPO]
     model = request.get("model") if request.get("provider") == "gemini" else "codex"
     spec = {"family": FAMILY, "unit": unit, "item": iid, "model": model}
+    from detached_helper import machine_setenv
+    # every unit: a ./publish in any Codex job keeps the machine's one kept check tree (page: every codex unit carries
+    # the machine settings; 2026-12-02, two kept trees of 11 GB on SteveDesktop from rm-codex-host-* units)
+    args.extend(machine_setenv())
     if request.get("direct"):
-        from detached_helper import machine_setenv
-
         title = " ".join((request.get("title") or "").split())
         label = f"{iid} — {title}" if title else iid
         with open(os.path.join(job, "item.txt"), "w", encoding="utf-8") as f:
@@ -602,7 +604,6 @@ def launch_work(iid, job, unit=None):
         args.append("--description=" + label)
         path = os.pathsep.join((os.path.expanduser("~/.local/bin"), os.environ.get("PATH", os.defpath)))
         args.append("--setenv=PATH=" + path)
-        args.extend(machine_setenv())
         finish = shlex.join([sys.executable, os.path.abspath(__file__), "work-end", "--job", job])
         args.extend(("-p", "ExecStopPost=-" + finish))
         spec["mod"] = request.get("mod")

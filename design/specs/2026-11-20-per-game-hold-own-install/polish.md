@@ -5,5 +5,4 @@
 - Codex review 2026-11-24, not significant in ordinary operation (companion_aim_keeps_previous_target, `build.py:110`): not handled: A second `aim` call in one process can label ArchSmall's destination ArchBig. In memory, `aim('ArchSmall')` followed by `aim('ArchBig')` returned the same ArchSmall deploy directory.
 
 ## (fresh read, WB-pipeline-read-utils-20261128-092119, 2026-11-28)
-- `src/RimMandrake/Utils/deploy_custom_mods.py` in the held-file note, `in_repo` tests the staged source path, not the repo path; the output is still correct.
 - `src/RimMandrake/Utils/modset_builder.py` (fresh read, WB-pipeline-read-utils-20261128-214156): `owned_backups` (about line 1959) and the import-time BACKUPS name the swap book from the raw lowercased RM_GAME_INSTANCE, not its letter: `Steve2` gives `modset_swaps/<seat>.steve2`, `b` gives `<seat>.b`. Outside ACCEPTS: every exporter in the repo sets the letter (game_instance env, deploy_custom_mods.py through game_names.letter). Fold it through game_names.letter when the file is next changed.

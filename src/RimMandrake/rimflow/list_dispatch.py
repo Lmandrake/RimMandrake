@@ -114,6 +114,7 @@ import new_machinery_review as NMR  # noqa: E402
 from kind_bundles import ledger_stamp  # noqa: E402
 import start_check as SC  # noqa: E402
 ONE_RUN = "ONE LIVE RUN PER ITEM"     # detached_helper.ONE_RUN: the launch found a live run on the item (item_held)
+POOL_NO = "POOL REFUSED: "      # scratch_clone.make: the clone pool had no room (its cap or its disk floor): a wait
 
 ITEM = "RIMMANDRAKE_BUILD_LIST_LANE_ON_RED_DISPATCH_GOALS_FIRST"
 UNIT = "rm-list-dispatch.service"
@@ -424,8 +425,8 @@ def host_room(cfg, hosts, new=0):
             whys.append("%s: its own account gate %s (%s)" % (
                 name, "refuses a new run" if f["gate"] is False else "could not be read", f.get("gate_why") or "no line"))
         elif isinstance(f.get("pool_more"), int) and placed >= f["pool_more"]:
-            whys.append("%s: its disk holds %d more helper clone(s) and %d were placed this tick (rm-pool-room.timer)"
-                        % (name, f["pool_more"], placed))
+            whys.append("%s: its disk holds %d more helper clone(s) and %d were placed this tick (%s)"
+                        % (name, f["pool_more"], placed, f.get("pool_why") or "its clone room"))
         else:
             return name, None
     return None, "; ".join(whys) or "no host is configured"
@@ -461,10 +462,33 @@ def host_refusals(cfg, it):
             else switch_refuses(name, it) for name in sorted(cfg.get("hosts") or {})}
 
 
+# The host's own clone admission, read fresh (scratch_clone.pool_admit on a pool_reading with no git: about 0.4 s on
+# SteveDesktop, 2026-12-02), and rm-pool-room.timer's hourly reading for the size of a new clone. Sent on stdin to a
+# python3 in the host's seat clone; the ssh login shell carries the host's floor (RM_POOL_FLOOR_GB, testcentre_env.sh).
+ROOM_PROBE = """import json, os, sys
+out = {}
+try:
+    import scratch_clone as S
+    r = S.pool_reading(risk=False)
+    out["refusal"] = S.pool_admit(S.pool_root() / "list-dispatch-probe.det", r)
+    out["margin_bytes"] = r.get("margin_bytes")
+except Exception as e:
+    out["fresh_error"] = "%s: %s" % (type(e).__name__, e)
+try:
+    with open(os.path.expanduser("~/.local/state/rm-ssd/pool_room.json")) as f:
+        out["timer"] = json.load(f)
+except Exception as e:
+    out["timer_error"] = "%s: %s" % (type(e).__name__, e)
+print(json.dumps(out))
+"""
+
+
 def pool_room(host, runner=subprocess.run):
-    """-> probe_result: the helper clones the host's disk still holds (rm-pool-room.timer's more_clones), or
-    could_not_look(cause) (no door, the file could not be read, or its verdict is COULD_NOT_LOOK). No count is no
-    verdict here: the host's own pool_admit still refuses a clone its disk cannot hold, at launch."""
+    """-> probe_result of {"more": the helper clones the host's disk still holds, "why": its words or None}, or
+    could_not_look(cause) (no door, the ssh failed, or neither reading could be made). The host's own pool_admit, read
+    fresh, decides: a refusal is more 0 with its words; an admission is 1 + the margin over the floor / a new clone's
+    size (1 when the size cannot be read). With no fresh reading, rm-pool-room.timer's count (ROOM or SHORT) stands.
+    Page: design/specs/2026-11-23-list-dispatch/boundary.md, a-host-reads-its-clone-room-fresh-at-the-tick."""
     import probe_result as PR
     import run_host
     import time_budget
@@ -472,17 +496,26 @@ def pool_room(host, runner=subprocess.run):
     if not target:
         return PR.could_not_look("no ssh door to %s" % host)
     try:
-        r = runner(run_host._ssh(target, "cat ~/.local/state/rm-ssd/pool_room.json"), capture_output=True, text=True,
-                   timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL)
+        r = runner(run_host._ssh(target, "cd %s/src/RimMandrake/Utils && python3 -" % run_host.BENCH), input=ROOM_PROBE,
+                   capture_output=True, text=True, timeout=time_budget.CALL_S)
         if r.returncode:
-            return PR.could_not_look("reading pool_room.json on %s exited %s" % (host, r.returncode))
+            return PR.could_not_look("reading the clone room on %s exited %s" % (host, r.returncode))
         rec = json.loads(r.stdout)
     except Exception as e:  # noqa: BLE001
-        return PR.could_not_look("pool_room.json on %s: %s: %s" % (host, type(e).__name__, e))
-    more = rec.get("more_clones")
-    if rec.get("verdict") in ("ROOM", "SHORT") and isinstance(more, int):
-        return PR.value(more)
-    return PR.could_not_look("pool_room.json on %s reads %s: %s" % (host, rec.get("verdict"), rec.get("why") or "-"))
+        return PR.could_not_look("the clone room on %s: %s: %s" % (host, type(e).__name__, e))
+    timer = rec.get("timer") if isinstance(rec.get("timer"), dict) else {}
+    if "refusal" in rec:
+        if rec["refusal"]:
+            return PR.value({"more": 0, "why": "%s, read now: %s" % (host, rec["refusal"])})
+        size, margin = timer.get("new_clone_gb"), rec.get("margin_bytes")
+        ok = isinstance(size, (int, float)) and size > 0 and isinstance(margin, (int, float)) and margin >= 0
+        return PR.value({"more": 1 + int(margin // (size * 1e9)) if ok else 1, "why": None})
+    more = timer.get("more_clones")
+    if timer.get("verdict") in ("ROOM", "SHORT") and isinstance(more, int):
+        return PR.value({"more": more, "why": "rm-pool-room.timer's count (the fresh reading failed: %s)"
+                                              % (rec.get("fresh_error") or "no reading")})
+    return PR.could_not_look("the clone room on %s: %s; pool_room.json: %s" % (
+        host, rec.get("fresh_error") or "no fresh reading", rec.get("timer_error") or timer.get("verdict")))
 
 
 def host_facts(cfg, live, runner=None):
@@ -500,7 +533,7 @@ def host_facts(cfg, live, runner=None):
             there = run_host.live_units(name, **({"runner": runner} if runner else {}))
             d["live"] = None if there is None else max(there, d["live"])
             pr = pool_room(name, **({"runner": runner} if runner else {}))
-            d["pool_more"], d["pool_why"] = (pr.value, None) if pr.ok else (None, pr.cause)
+            d["pool_more"], d["pool_why"] = (pr.value["more"], pr.value["why"]) if pr.ok else (None, pr.cause)
             import account_usage as AU
             acct = run_host.read_facts(name, "-", **({"runner": runner} if runner else {})).get("account")
             d["account"] = acct
@@ -3276,6 +3309,9 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
         if rc and ONE_RUN in (text or ""):    # a run that landed after this tick read the records holds it: no attempt
             row.update(decision="live", why="at launch: " + (_one(text, 300) or "a live run holds it"))
             continue
+        if rc and POOL_NO in (text or ""):    # no room for its clone: a wait, no attempt (a-launch-refused-for-disk-room-is-a-wait)
+            row.update(decision="pool_full", why="at launch: " + _one(text[text.index(POOL_NO):], 300))
+            continue
         ok = rc == 0 and bool(unit)
         s.pop("told", None)
         s.setdefault("attempts", []).append({"at": now, "unit": unit, "model": row["model"], "cap": row["cap"],
@@ -3329,6 +3365,11 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
     if b.get("host"):
         cap = None
     unit = (rec.get("units") or [{}])[-1].get("unit") if rc == 0 else None
+    out = str(rec.get("launch_out") or "")
+    if not unit and POOL_NO in out:     # no room for its clone: a wait for every member, no attempt
+        row.update(decision="pool_full", why="at launch of work bundle %s: %s" % (
+            rec.get("id"), _one(out[out.index(POOL_NO):], 300)))
+        return
     for m in (rec.get("members") if unit else None) or b["members"]:
         s = sti.setdefault(m, {})
         s.pop("told", None)

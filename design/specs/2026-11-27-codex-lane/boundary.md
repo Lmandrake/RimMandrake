@@ -141,6 +141,12 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
 - **the lane sends at the burn rate**: the shipped settings send `max_live` builds and `max_live_reviews` reviews in
   one tick (6 and 6); a ticket past its kind's slots waits for a slot (`codex_waits`) and does not go to Claude.
 
+- **every codex unit carries the machine settings**: `launch_work` passes each `detached_helper.MACHINE_ENV` variable
+  that its own environment sets (`machine_setenv`) into every work unit, a lane or host job as well as a whole job. So a
+  `./publish` inside a Codex job keeps the machine's one kept check tree (`RM_TREECHECK_SLOTS=1`,
+  `PUBLISH_TEXT_IN_SLOT=1` on SteveDesktop). Measured 2026-12-02: the `rm-codex-host-*` units there ran with an empty
+  Environment, and the kept check trees held 11 GB, two trees, on a work disk under its pool floor.
+
 ## LIFE CYCLES
 
 One record per ticket in `<list_dispatch state dir>/codex_lane/state.json`:

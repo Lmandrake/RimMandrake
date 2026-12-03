@@ -42,47 +42,129 @@ def make_repo(root):
     git(root, "commit", "-qm", "seed")
 
 
-with tempfile.TemporaryDirectory() as tmp:
-    slim = os.path.join(tmp, "slim")
-    make_repo(slim)
-    S.shape(slim, slim=True)
-    png = os.path.join(slim, "Mod", "Textures", "a.png")
-    check("planted: the slim clone holds no png on disk", not os.path.exists(png))
-    widen = getattr(D, "widen_slim_clone", None)
-    check("deploy_custom_mods has widen_slim_clone", widen is not None)
-    if widen:
-        note = widen(slim)
-        check("a slim clone is made full and the png is back", os.path.exists(png) and not S.is_slim(slim), str(note))
-        check("the repair says what it did", bool(note) and "slim" in note, str(note))
-        full = os.path.join(tmp, "full")
-        make_repo(full)
-        check("a full clone is left alone (no note)", widen(full) is None)
+def t_a_slim_clone_is_made_full_before_the_plan():
+    with tempfile.TemporaryDirectory() as tmp:
+        slim = os.path.join(tmp, "slim")
+        make_repo(slim)
+        S.shape(slim, slim=True)
+        png = os.path.join(slim, "Mod", "Textures", "a.png")
+        check("planted: the slim clone holds no png on disk", not os.path.exists(png))
+        widen = getattr(D, "widen_slim_clone", None)
+        check("deploy_custom_mods has widen_slim_clone", widen is not None)
+        if widen:
+            note = widen(slim)
+            check("a slim clone is made full and the png is back", os.path.exists(png) and not S.is_slim(slim), str(note))
+            check("the repair says what it did", bool(note) and "slim" in note, str(note))
+            full = os.path.join(tmp, "full")
+            make_repo(full)
+            check("a full clone is left alone (no note)", widen(full) is None)
 
-# main() calls the repair before anything else, so no plan or --apply ever reads a slim tree.
-called = []
+    # main() calls the repair before anything else, so no plan or --apply ever reads a slim tree.
+    called = []
 
-
-class Sentinel(Exception):
-    pass
-
-
-def spy(root):
-    called.append(root)
-    raise Sentinel()
-
-
-if hasattr(D, "widen_slim_clone"):
-    real, argv = D.widen_slim_clone, sys.argv
-    D.widen_slim_clone, sys.argv = spy, ["deploy_custom_mods.py", "--gate"]
-    try:
-        D.main()
-    except Sentinel:
+    class Sentinel(Exception):
         pass
-    except SystemExit:
-        pass
-    finally:
-        D.widen_slim_clone, sys.argv = real, argv
-check("main() runs the slim repair on the repo root first", called == [D.ROOT], str(called))
 
-print("selftest_deploy_slim_clone: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))
-sys.exit(1 if FAILS else 0)
+    def spy(root):
+        called.append(root)
+        raise Sentinel()
+
+    if hasattr(D, "widen_slim_clone"):
+        real, argv, dirs = D.widen_slim_clone, sys.argv, (D._MODS, D._CONFIG)
+        with tempfile.TemporaryDirectory() as g:
+            D._MODS, D._CONFIG = [g], [game_config(g)]
+            D.widen_slim_clone, sys.argv = spy, ["deploy_custom_mods.py"]
+            try:
+                D.main()
+            except Sentinel:
+                pass
+            except SystemExit:
+                pass
+            finally:
+                D.widen_slim_clone, sys.argv = real, argv
+                D._MODS, D._CONFIG = dirs
+    check("main() runs the slim repair on the repo root before it plans", called == [D.ROOT], str(called))
+
+
+def game_config(g):
+    p = os.path.join(g, "ModsConfig.xml")
+    with open(p, "w") as fh:
+        fh.write("<ModsConfigData><activeMods></activeMods></ModsConfigData>\n")
+    return p
+
+
+def main_in(clone, src, argv, first_existing=None):
+    """main() with ROOT = clone, SRC_ROOT = src and temp game folders; every exit and error is swallowed."""
+    keep = D.ROOT, D.SRC_ROOT, sys.argv, D._MODS, D._CONFIG, D.first_existing
+    with tempfile.TemporaryDirectory() as g:
+        D.ROOT, D.SRC_ROOT, sys.argv = clone, src, ["deploy_custom_mods.py"] + argv
+        D._MODS, D._CONFIG = [g], [game_config(g)]
+        if first_existing:
+            D.first_existing = first_existing
+        try:
+            D.main()
+        except (SystemExit, Exception):     # noqa: BLE001 - the clone's shape is the reading, not the plan
+            pass
+        finally:
+            D.ROOT, D.SRC_ROOT, sys.argv, D._MODS, D._CONFIG, D.first_existing = keep
+
+
+def t_a_run_that_stops_before_the_plan_never_widens():
+    """selftest_modcheck_deploy_closure.py runs main() as a parse-only probe that exits at first_existing; a refused flag
+    combination exits at argparse. Neither may widen the clone (2026-12-02: the probe flipped a slim clone)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        clone = os.path.join(tmp, "clone")
+        make_repo(clone)
+        S.shape(clone, slim=True)
+        src = os.path.join(clone, "src")
+
+        def probe(*a):
+            sys.exit("PARSE_OK")
+        main_in(clone, src, ["--gate"], first_existing=probe)
+        check("a parse-only probe leaves the slim clone slim", S.is_slim(clone))
+        main_in(clone, src, ["--gate", "--apply"])
+        check("a refused flag combination leaves the slim clone slim", S.is_slim(clone))
+        main_in(clone, src, [])
+        check("planted reach: the same clone and source with a real plan is widened", not S.is_slim(clone))
+
+
+def t_a_gate_plan_never_widens():
+    """--gate compares *.dll alone (2026-12-02: selftest_game_hold_split_install.py's --gate plans flipped a slim clone)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        clone = os.path.join(tmp, "clone")
+        make_repo(clone)
+        S.shape(clone, slim=True)
+        main_in(clone, os.path.join(clone, "src"), ["--gate"])
+        check("a --gate plan leaves the slim clone slim", S.is_slim(clone))
+        main_in(clone, os.path.join(clone, "src"), [])
+        check("planted reach: the same clone with a full plan is widened", not S.is_slim(clone))
+
+
+def t_a_source_outside_the_clone_never_widens_it():
+    """A selftest points SRC_ROOT at a temporary repo; the clone that runs it must stay slim (2026-12-02: a Codex job
+    clone on SteveDesktop went from 1.8 to 5.8 GB during its ./publish; selftest_deploy_hold.py flips a slim clone)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        clone = os.path.join(tmp, "clone")
+        make_repo(clone)
+        S.shape(clone, slim=True)
+        src = os.path.join(tmp, "elsewhere")
+        os.makedirs(src)
+        main_in(clone, src, [])
+        check("a source outside the clone leaves the slim clone slim", S.is_slim(clone))
+        main_in(clone, os.path.join(clone, "src"), [])
+        check("the clone's own source still widens it (the repair stands)", not S.is_slim(clone))
+
+
+def main():
+    for t in (t_a_slim_clone_is_made_full_before_the_plan, t_a_run_that_stops_before_the_plan_never_widens,
+              t_a_gate_plan_never_widens, t_a_source_outside_the_clone_never_widens_it):
+        try:
+            t()
+        except Exception as e:  # noqa: BLE001 - a test that cannot run is a FAIL
+            check("%s could not run" % t.__name__, False, "%s: %s" % (type(e).__name__, e))
+    print("selftest_deploy_slim_clone: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

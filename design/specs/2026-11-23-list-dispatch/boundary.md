@@ -130,6 +130,19 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   live on Archmagi at 9:31:26 PM PST, its record landed at 9:31:55, the tick began at 9:31:49, and the lane's second
   run started on SteveDesktop (RIMMANDRAKE_STOP_LANE_SECOND_RUN_ON_ITEM_LIVE_ON_OTHER_HOST). Test:
   `t_a_launch_refused_by_a_live_run_reads_live_and_spends_nothing`.
+- **a-launch-refused-for-disk-room-is-a-wait.** A launch, or a work bundle's launch, whose text carries the clone
+  pool's refusal (`POOL REFUSED`, `scratch_clone.pool_admit`: the pool's clone cap or its disk floor) ran no work for
+  lack of room. Its row reads `pool_full` with the refusal, and no attempt is written. So the refusal never counts
+  toward `max_never_started`, never reads NEVER STARTED, and never raises a `need` (a NEEDS CONDUCTOR line). The next
+  tick tries again when room is read. Seen 2026-12-02: nineteen launches on SteveDesktop failed this way, and two
+  items went to `system_wait` with a NEEDS CONDUCTOR line (RIMMANDRAKE_TRIM_STEVEDESKTOP_WORK_DISK_NINE_RUNS_FILL_IT).
+- **a-host-reads-its-clone-room-fresh-at-the-tick.** `pool_room` reads a host's clone room in one ssh call at the tick:
+  the host's own `scratch_clone.pool_admit` on a fresh `pool_reading` (about 0.4 s on SteveDesktop, measured
+  2026-12-02), and rm-pool-room.timer's `pool_room.json` only for the size of a new clone. A fresh refusal is
+  `pool_more` 0, with the host's words in `pool_why`, so no run is placed there. A fresh admission is
+  `pool_more` = 1 + the fresh margin over the floor divided by the new-clone size (1 when that size cannot be read).
+  When the fresh reading cannot be made, the timer's count is used as before. Measured 2026-12-02: `pool_room.json`
+  of 9:31 PM read ROOM with 10 more clones, while the disk at 10:07 PM was under the floor and each launch there failed.
 - **a-stop-names-the-outcome-the-reason-and-the-smallest-act.** A `stopped` row carries `need` with `outcome` (the
   check that still fails), `why_not_recovered` and `smallest_act`, all non-empty. The tick writes it once as a Needs
   Conductor line, and not again until the item changes.
@@ -201,8 +214,8 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   are absent. Test: `t_a_ticket_of_an_archmagi_only_home_runs_on_archmagi`.
 - **a-ready-ticket-goes-to-a-host-with-room-first.** A ready ticket goes to a host of `hosts` (SteveDesktop) first,
   before Archmagi's own slots, while the host has fewer live Claude runs than its `max_live`, its live account plan
-  gate permits a run, its disk holds another helper clone (`pool_more`, the count that
-  rm-pool-room.timer writes; no count leaves it to the host's own pool admission at launch), its work switch allows the
+  gate permits a run, its disk holds another helper clone (`pool_more`, read fresh at the tick:
+  a-host-reads-its-clone-room-fresh-at-the-tick; no count leaves it to the host's own pool admission at launch), its work switch allows the
   ticket (`switch_refuses`), and the ticket's `needs` is `offline` (any other `needs` names a thing only Archmagi has).
   Archmagi takes the run otherwise, and the row says why the host did not (`on Archmagi: ...`). A host that cannot be
   read takes no run. Archmagi's clone pool does not stop a run placed on a host. Measured 2026-11-25 10:53 PM PST:
