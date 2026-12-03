@@ -6,7 +6,7 @@ System: art:mod:StarWarsRaces. Worker clone: /home/mandrake/rm/runs/clones/SPECI
 
 | ticket | class | state |
 |---|---|---|
-| SPECIES_HEADS_REDRAW_GREY_FOR_TINT | REAL: 28 head sets (84 facings) are donor bytes; Togruta/Dathomirian heads and the montrals draw CutoutComplex with masks, not the skin shader | check 31/31 met; closing |
+| SPECIES_HEADS_REDRAW_GREY_FOR_TINT | REAL: 28 head sets (84 facings) are donor bytes; Togruta/Dathomirian heads and the montrals draw CutoutComplex with masks, not the skin shader | closed at efbbb0fe23 (check 31/31 met); remainder RIMMANDRAKE_REDRAW_MONTRALS_TALLER_CANON_HEIGHT |
 
 ## Group 1: SPECIES_HEADS_REDRAW_GREY_FOR_TINT
 
