@@ -12,6 +12,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -135,17 +136,19 @@ def t_the_run_three_name_fits():
 
 # ---- the doors: rimflow file / spawn / namecheck, as real subprocesses on a throwaway ledger ------------------------
 
-TMP = os.path.join(REPO, ".rimflow_selftest_tick_names", "run-%d" % os.getpid())
+TMP = tempfile.mkdtemp(prefix="selftest_tick_names_")
 TOO_LONG = "RIMMANDRAKE_FILE_A_NAME_FAR_TOO_LONG_FOR_THE_GRAMMAR_CAP_OF_SIXTY_FOUR_CHARS"
 
 
 def env():
     e = {k: v for k, v in os.environ.items()
-         if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID") and not k.startswith("GIT_")}
+         if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID", "RM_ROLE_UNIT", "RIMFLOW_PREFLIGHT_RUNS")
+         and not k.startswith("GIT_")}
     e.update(RIMFLOW_LEDGER=os.path.join(TMP, "events.jsonl"), RIMFLOW_ITEMS=os.path.join(TMP, "items"),
              RIMFLOW_PROBE="no-reading", RIMFLOW_SCHEDULE=os.path.join(TMP, "no_schedule.json"),
-             RIMFLOW_DRIVER_LOCK="", RM_HOST="archmagi", 
-             RIMFLOW_BRIDGE_LOCK=os.path.join(TMP, "bridge.lock"), RIMFLOW_SEAT="BUILD")
+             RIMFLOW_DRIVER_LOCK="", RM_HOST="archmagi",
+             RIMFLOW_BRIDGE_LOCK=os.path.join(TMP, "bridge.lock"), RIMFLOW_SEAT="BUILD",
+             RM_UNDER_SELFTEST="1", RM_DISPATCHER_STATE=os.path.join(TMP, "dispatcher"))
     return e
 
 
@@ -245,7 +248,7 @@ def main():
             except Exception as e:      # a crash is a failure of that check, named
                 check(False, "%s crashed: %s: %s" % (t.__name__[2:], type(e).__name__, e))
     finally:
-        shutil.rmtree(os.path.dirname(TMP), ignore_errors=True)
+        shutil.rmtree(TMP, ignore_errors=True)
     print("%d failed" % len(FAILS))
     return 1 if FAILS else 0
 
