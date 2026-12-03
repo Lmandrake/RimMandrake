@@ -1,0 +1,688 @@
+#!/usr/bin/env python3
+"""species_heads_redraw.py — redraw the donor species heads of StarWarsRaces as our own greyscale, skin-tinted art,
+judge each set with the art-eval `head` template, install the accepted ones and draw them with the skin shader
+(SPECIES_HEADS_REDRAW_GREY_FOR_TINT; provenance: species_heads_provenance.py).
+
+Scope: every HeadTypeDef of the Togruta, Twi'lek, Duros, Bothan, Gungan, Herglic and Dathomirian head folders under
+Textures/RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/, and the Togruta montrals (gene RSW_TogrutaMontrals). One SET
+is one picture slot with its three facings (south, east, north); its judge subject is RSW_<Species>__<Variant>.
+
+    species_heads_redraw.py list                       the sets
+    species_heads_redraw.py check [--json]             the item's outcome check: exit 0 met, 1 unmet, 2 could not look
+    species_heads_redraw.py file  --round N [--from-run RUN] [--dry-run] [SUBJECT...]
+                                                       file the sets' jobs in the art queue on Archmagi (fill_queue)
+    species_heads_redraw.py status --round N           each job: pending | active | done | failed | absent
+    species_heads_redraw.py fetch --round N            copy the finished renders here (DATA/renders/)
+    species_heads_redraw.py spec  --round N [SUBJECT...]   greyscale + envelope fit + panels -> DATA/specs/<subject>.spec.json
+    species_heads_redraw.py judge --run-id RUN SUBJECT...  art_eval runner.py run --record over those specs
+    species_heads_redraw.py install --run-id RUN [--dry-run]  art.py install of every facing of each ACCEPT
+    species_heads_redraw.py wire [--dry-run]           the def and mask edits once a species' sets are all installed
+
+The art queue lives on Archmagi only (artpipe/state_dir.py); this machine reaches it over ssh, as xart_wired.py does.
+Montrals are filed with the donor picture as `reference` (a repaint on the same silhouette), so the attachment stays
+registered to the head mesh; heads are drawn fresh (east master, south/north derived) and fitted to the vanilla head
+envelope (fit_head_canvas.py), then flattened to greyscale BEFORE the judge sees them: the judged bytes are the
+installed bytes. State lives in the queue, DATA, the runner's decision logs and the art ledger; this driver keeps none.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[3]
+ART_EVAL = HERE.parent / "art_eval"
+MOD = "src/RimStarWars/StarWarsRaces"
+TEX = REPO / MOD / "Textures"
+HEADS_XML = REPO / MOD / "Defs/HeadTypeDefs/SW_HeadTypes.xml"
+GENES_XML = REPO / MOD / "Defs/GeneDefs/SW_Genes.xml"
+HEAD_DIR = "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads"
+MONTRALS = "RimMandrakeSW/OR/OuterRim/Genes/Headbone/Montrals"
+PROVENANCE = HERE / "species_heads_provenance.json"
+DELEGATED = REPO / "infrastructure/state/delegated"
+RUNS = REPO / "infrastructure/state/art_eval/runs"
+ITEM = "SPECIES_HEADS_REDRAW_GREY_FOR_TINT"
+FACINGS = ("south", "east", "north")
+CANVAS = 512
+ARCHMAGI = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "mandrake@archmagi-wsl"]
+REMOTE_CLONE = "~/rm/bench"
+REMOTE_QUEUE = "/mnt/d/ClaudeWork/rimmandrake/artpipe"
+REMOTE_ROWS = "/mnt/d/ClaudeWork/rimmandrake/scratch/species_heads"
+# base classes whose skin-shader override goes when their species is redrawn (the head then takes the body's skin)
+SKIN_BASES = ("RimMandrake_TogrutaHeadBase", "RimMandrake_DathomirianHeadBase")
+
+COMMON = ("A RimWorld humanlike HEAD texture for the game's head layer: the head alone, cut off cleanly under the jaw "
+          "with no neck or shoulders, and with no hair, hat or clothing (the game draws those on top). Painted in "
+          "neutral greyscale values only, light skin as near-white and shading as soft mid greys, with every surface "
+          "free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the "
+          "square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the "
+          "upper left; natural matte skin texture.")
+SPECIES = {
+    "Togruta": dict(canon="togruta", ref="wookieepedia_infobox_shaakti.jpg", text=(
+        "The head of a Togruta: a near-human face with human eyes and mouth, greyish lips, no visible nose bridge and "
+        "no external ear; the skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate "
+        "layer drawn over it. White facial pigment patterns show as near-white value shapes on a light grey face.")),
+    "Twilek": dict(canon="twilek", ref="wookieepedia_oola.jpg", text=(
+        "The head of a Twi'lek: a near-human face with human eyes with visible whites, a human nose, mouth and lips; "
+        "two smooth lekku (thick head-tails) grow from the back of the skull, thick as a forearm at the base, and "
+        "taper steadily to blunt points as they fall down behind and beside the face; the lekku are the same value as "
+        "the face skin. A smooth hairless skull and no horns.")),
+    "Duros": dict(canon="duros", ref=None, text=(
+        "The head of a Duros: a tall smooth bald cranium that swells upward and backward well past a human skull and "
+        "narrows to a small pinched chin, an inverted-teardrop head; large almond eyes set wide and angled under "
+        "hooded lids, painted as the darkest values of the face with a bright catch-light; a flat face with only a "
+        "slight vertical ridge where a nose would be; a lipless narrow downturned slit mouth; smooth skin.")),
+    "Bothan": dict(canon="bothan", ref=None, text=(
+        "The head of a Bothan: fully furred, with a forward-projecting canine muzzle ending in a dark nose; tall, "
+        "narrow, sharply pointed ears standing up and outward from the top of the skull, about a third of the head's "
+        "height; small dark eyes; a short mane of longer fur falling from the crown and a beard of facial fur along "
+        "the jaw and chin; fur with visible direction and length, lighter on the muzzle and throat.")),
+    "Gungan": dict(canon="gungan", ref=None, text=(
+        "The head of a Gungan: a long, broad, flattened duckbill muzzle projecting well forward of the skull; two eye "
+        "pods on short stalks rising from the top of the skull, above and behind the bill; long leathery strap-like "
+        "ear-flaps (haillu) hanging from the sides of the head; matte leathery mottled skin with darker blotches; no "
+        "hair anywhere.")),
+    "Herglic": dict(canon="herglic", ref=None, text=(
+        "The head of a Herglic: a whale's head worn as a face, one smooth bulbous dome sweeping forward into a blunt "
+        "rounded rostrum, with no neck and no chin and no external ears; a wide lipless mouth-line spanning most of "
+        "the head's width over a heavy rounded lower-lip pouch; small eyes set low and wide under heavy brows near "
+        "the corners of the mouth; smooth wet-looking skin with soft specular highlights.")),
+    "Dathomirian": dict(canon="dathomirian", ref="wookieepedia_nightbrother_archer.jpg", text=(
+        "The head of a Dathomirian Zabrak: an ordinary near-human face and a bald, smooth scalp (horns, where the "
+        "pawn has them, are a separate layer drawn over it).")),
+}
+VARIANT = {
+    "Togruta": {"0": "Large near-white patches enclose both eyes and the forehead around a slightly darker central "
+                     "face-mask, with two small dark brow bars.",
+                "1": "Near-white brow markings, near-white cheek chevrons and a small dark diamond on the forehead.",
+                "2": "A swirling near-white pattern sweeps over the cheekbones and up across the brow.",
+                "3": "Near-white bars run down the chin and across the brow, with pale crescents under the eyes."},
+    "Dathomirian": {
+        "Male0": "Bold black tattoo stripes radiate over the whole face and up across the scalp, in a pattern of "
+                 "jagged spikes around the eyes and mouth.",
+        "Male1": "Black tattoo bands run vertically down the forehead and cheeks and curve back over the scalp.",
+        "Male2": "A broad black tattoo mask covers the upper face and scalp, leaving light skin around the eyes and "
+                 "a light central stripe down the nose and chin.",
+        "Male3": "Thin black tattoo lines fan from the brow over the scalp, with black bars beneath the eyes and on "
+                 "the chin.",
+        "Female0": "Pale skin with soft smudged dark tattoo shading around the eyes and a few lines on the chin.",
+        "Female1": "Pale skin with dark tattoo lines arching over the brows and two vertical lines on the chin.",
+        "Female2": "Pale skin with soft dark tattoo shading in sharp wedges below the eyes and a dark lower lip line.",
+        "Female3": "Pale skin with a dark tattoo line down the forehead and dark marks fanning from the mouth corners."},
+    "Twilek": {"Normal": "The lekku are smooth and evenly toned.",
+               "Striped": "The lekku carry soft, irregular, darker mottled blotches (never regular bands)."},
+}
+GENDER_TEXT = {"Male": "A male: a broader jaw and heavier brow.", "Female": "A female: finer, narrower features.",
+               "None": ""}
+
+
+# ---------------------------------------------------------------------------------------------------------- sets
+def sets() -> list[dict]:
+    """Every slot in scope, read from the defs (never a hand list): subject, def, texPath, module, species."""
+    out = []
+    root = ET.parse(HEADS_XML).getroot()
+    for h in root.findall("HeadTypeDef"):
+        gp = h.findtext("graphicPath") or ""
+        m = re.match(re.escape(HEAD_DIR) + r"/(\w+)/(\w+)$", gp)
+        if not m or m.group(1) not in SPECIES:
+            continue
+        sp, stem = m.group(1), m.group(2)
+        gender = h.findtext("gender") or "None"
+        variant = re.sub(r"^(Male|Female)_", r"\1", stem).replace(sp, "").replace("_", "") or "Head"
+        out.append(dict(subject=f"RSW_{sp}__{variant}", target_def=h.findtext("defName"), tex=gp, module="head",
+                        species=sp, gender=gender, variant=variant))
+    out.append(dict(subject="RSW_Togruta__Montrals", target_def="RSW_TogrutaMontrals", tex=MONTRALS,
+                    module="attachment", species="Togruta", gender="None", variant="Montrals"))
+    return out
+
+
+def by_subject(names) -> list[dict]:
+    allv = sets()
+    if not names:
+        return allv
+    known = {s["subject"]: s for s in allv}
+    bad = [n for n in names if n not in known]
+    if bad:
+        raise SystemExit(f"unknown subject(s): {bad}; `list` names them")
+    return [known[n] for n in names]
+
+
+def data() -> Path:
+    r = subprocess.run([sys.executable, str(Path.home() / "dev/Lodestar/bin/lib/agent_storage.py")],
+                       capture_output=True, text=True, timeout=30)   # hang guard: the helper prints one line
+    if r.returncode or not r.stdout.strip():
+        raise SystemExit("agent storage root unknown (agent_storage.py failed)")
+    d = Path(r.stdout.strip()) / "rimmandrake" / "species_heads"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def job_base(s: dict, rnd: int) -> str:
+    return f"sphead_{s['species']}_{s['variant']}_v{rnd}"
+
+
+def sha(p) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+# ---------------------------------------------------------------------------------------------------------- check
+def donor_shas() -> set:
+    return {r["sha"] for r in json.loads(PROVENANCE.read_text())["rows"]}
+
+
+def verdict_for(subject: str) -> dict | None:
+    """The newest delegated verdict file of a subject, read (None when there is none)."""
+    hits = sorted(glob.glob(str(DELEGATED / "*" / f"{subject}__*.json")), key=os.path.getmtime)
+    return json.loads(Path(hits[-1]).read_text()) if hits else None
+
+
+def accepted_shas(subject: str) -> dict:
+    """{facing: sha256} of the pictures an ACCEPT judged for this subject, over every run's decision log."""
+    out = {}
+    for f in sorted(RUNS.glob("*/decisions.jsonl"), key=os.path.getmtime):
+        for line in f.read_text().splitlines():
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue
+            if d.get("subject") == subject and d.get("decision") == "ACCEPT":
+                out = dict(d.get("source_sha256") or {})
+    return out
+
+
+def check_rows() -> list[dict]:
+    """One row per set: what holds and what does not. Every reading is from disk; a file that cannot be read is
+    UNMEASURED, never a pass."""
+    sys.path.insert(0, str(ART_EVAL))
+    import head_truth as HT
+    import policy as P
+    limits = P.load_template("head")["gate"]
+    donors = donor_shas()
+    rows = []
+    for s in sets():
+        files = {f: TEX / f"{s['tex']}_{f}.png" for f in FACINGS}
+        miss = [f for f, p in files.items() if not p.is_file()]
+        if miss:
+            rows.append(dict(subject=s["subject"], state="UNMEASURED", why=f"missing {miss}"))
+            continue
+        why = []
+        if any(sha(p) in donors for p in files.values()):
+            why.append("donor bytes")
+        acc = accepted_shas(s["subject"])
+        unjudged = [f for f, p in files.items() if acc.get(f) != sha(p)]
+        if unjudged:
+            why.append(f"no ACCEPT judged the installed {'/'.join(unjudged)}")
+        t = HT.truth({"template": "head", "module": "attachment" if s["module"] == "attachment" else "head",
+                      "skin_tint": True, "species": s["species"], "images": {f: str(p) for f, p in files.items()}},
+                     limits)
+        grey = (t or {}).get("measured", {})
+        if t is None or t["verdict"] == "UNMEASURED":
+            rows.append(dict(subject=s["subject"], state="UNMEASURED", why="head_truth could not read it"))
+            continue
+        if any(fl.get("code") == "SKIN_NOT_GREY" for fl in t.get("flags", [])):
+            why.append("not greyscale")
+        masks = [m for f in FACINGS if (m := TEX / f"{s['tex']}_{f}m.png").is_file()]
+        if masks:
+            why.append(f"{len(masks)} colour mask(s) still beside it")
+        rows.append(dict(subject=s["subject"], state="MET" if not why else "UNMET", why="; ".join(why),
+                         measured=grey))
+    # the shader: a redrawn Togruta/Dathomirian head and the montrals take the body's skin colour
+    heads = HEADS_XML.read_text()
+    for base in SKIN_BASES:
+        m = re.search(r'<HeadTypeDef Name="%s".*?</HeadTypeDef>' % base, heads, re.S)
+        bad = m is None or "<useSkinShader>false</useSkinShader>" in m.group(0) or "CutoutComplex" in m.group(0)
+        rows.append(dict(subject=base, state="UNMET" if bad else "MET",
+                         why="skin shader still overridden (useSkinShader false / CutoutComplex)" if bad else ""))
+    genes = GENES_XML.read_text()
+    m = re.search(r"<defName>RSW_TogrutaMontrals</defName>.*?</GeneDef>", genes, re.S)
+    ok = m is not None and "<colorType>Skin</colorType>" in m.group(0) and "<useSkinShader>true</useSkinShader>" in m.group(0)
+    rows.append(dict(subject="RSW_TogrutaMontrals (gene)", state="MET" if ok else "UNMET",
+                     why="" if ok else "montrals not drawn in the skin colour with the skin shader"))
+    return rows
+
+
+def cmd_check(a) -> int:
+    try:
+        rows = check_rows()
+    except Exception as e:                 # noqa: BLE001 — a check that cannot read says so, exit 2
+        print(f"COULD NOT LOOK: {type(e).__name__}: {e}")
+        return 2
+    if a.json:
+        print(json.dumps(rows, indent=1))
+    else:
+        for r in rows:
+            print(f"{r['state']:10s} {r['subject']:34s} {r['why']}")
+    n = {k: sum(r["state"] == k for r in rows) for k in ("MET", "UNMET", "UNMEASURED")}
+    print(f"{n['MET']} met, {n['UNMET']} unmet, {n['UNMEASURED']} unmeasured of {len(rows)}")
+    return 2 if n["UNMEASURED"] else (1 if n["UNMET"] else 0)
+
+
+def cmd_list(a) -> int:
+    for s in sets():
+        print(f"{s['subject']:30s} {s['module']:10s} {s['target_def']:28s} {s['tex']}")
+    return 0
+
+
+# ---------------------------------------------------------------------------------------------------------- file
+def prompt_for(s: dict) -> str:
+    if s["module"] == "attachment":
+        return ("Repaint this Togruta montrals-and-lekku head attachment as realistic painted art on exactly the same "
+                "silhouette, position and size as the reference picture: two thick hollow montral cones sweeping up "
+                "and outward from the top of the skull, and the lekku hanging at the sides. Paint them in neutral "
+                "greyscale values only: a pale near-white base carrying bold dark grey transverse chevron bands that "
+                "point up the montrals and run across the lekku, with soft matte shading, because the game tints the "
+                "picture with the pawn's skin colour. The head itself stays empty, transparent canvas.")
+    sp = SPECIES[s["species"]]
+    var = VARIANT.get(s["species"], {})
+    vt = var.get(s["variant"]) or var.get(s["variant"][-1:]) or var.get(re.sub(r"^(Male|Female)", "", s["variant"]), "")
+    return " ".join(x for x in (COMMON, sp["text"], GENDER_TEXT.get(s["gender"], ""), vt) if x)
+
+
+def judge_fix(run: str, subject: str) -> str:
+    """The regen request the judge wrote for a subject in a run ('' when it wrote none)."""
+    p = RUNS / run / "decisions.jsonl"
+    req = ""
+    if p.is_file():
+        for line in p.read_text().splitlines():
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue
+            if d.get("subject") == subject and d.get("regen"):
+                req = d["regen"].get("request") or ""
+    return req
+
+
+def row_for(s: dict, rnd: int, from_run: str | None) -> dict:
+    sp = SPECIES[s["species"]]
+    row = dict(id=job_base(s, rnd), rimflow_item_id=ITEM, prompt=prompt_for(s), canvas_w=CANVAS, canvas_h=CANVAS,
+               facings=list(FACINGS), priority=30, background="transparent", target_def=s["target_def"],
+               target_texpath=s["tex"], install_to=f"{MOD}/Textures/{s['tex']}_{{facing}}.png",
+               biome_neutral=True, drawsize=1.0,
+               oversize_reason="a head texture draws on the 1.5-cell head mesh; the shipped species heads are 512 px",
+               style_notes=("Greyscale only (the skin shader tints it). Realistic painted natural-history rendering, "
+                            "soft painted edges, never cartoonish, never cute, no outlines."))
+    if s["module"] == "attachment":
+        row["reference"] = f"{REMOTE_CLONE}/{MOD}/Textures/{s['tex']}_{{facing}}.png"
+    elif sp.get("ref"):
+        row["canon_reference"] = f"{REMOTE_CLONE}/design/RimStarWars/canon_references/{sp['canon']}/{sp['ref']}"
+    if from_run:
+        fix = judge_fix(from_run, s["subject"])
+        if fix:
+            row["prompt"] += " " + fix
+        row["source_run"] = from_run
+    return row
+
+
+def remote(cmd: str, stdin: str | None = None, timeout: int = 900) -> subprocess.CompletedProcess:
+    # hang guard: filing 28 rows on Archmagi takes about a minute; a dead ssh must not hold the run for ever
+    return subprocess.run(ARCHMAGI + [cmd], input=stdin, capture_output=True, text=True, timeout=timeout)
+
+
+def cmd_file(a) -> int:
+    todo = by_subject(a.subjects)
+    rows = [row_for(s, a.round, a.from_run) for s in todo]
+    # a reference row repaints each facing from its own donor facing: expand {facing} per row (fill_queue takes one
+    # reference per row), so the attachment files one row per facing
+    flat = []
+    for r in rows:
+        if "{facing}" in r.get("reference", ""):
+            for f in FACINGS:
+                flat.append(dict(r, id=f"{r['id']}_{f}", facings=[], reference=r["reference"].format(facing=f),
+                                 install_to=r["install_to"].format(facing=f)))
+        else:
+            flat.append(r)
+    name = f"rows_v{a.round}_{len(flat)}.json"
+    local = data() / name
+    local.write_text(json.dumps(flat, indent=1))
+    print(f"{len(flat)} rows -> {local}")
+    r = remote(f"mkdir -p {REMOTE_ROWS} && cat > {REMOTE_ROWS}/{name}", json.dumps(flat))
+    if r.returncode:
+        print("COULD NOT SEND rows to Archmagi:", r.stderr.strip()[-300:])
+        return 2
+    cmd = (f"cd {REMOTE_CLONE} && python3 src/RimMandrake/Utils/artpipe/fill_queue.py --input {REMOTE_ROWS}/{name}"
+           + (" --dry-run" if a.dry_run else ""))
+    r = remote(cmd)
+    print((r.stdout + r.stderr).strip()[-6000:])
+    return r.returncode
+
+
+# ---------------------------------------------------------------------------------------------------------- status/fetch
+def job_ids(s: dict, rnd: int) -> dict:
+    b = job_base(s, rnd)
+    return {f: f"{b}_{f}" for f in FACINGS}
+
+
+def queue_states(ids: list[str]) -> dict:
+    script = ("import os,sys,json\nq=sys.argv[1]\nout={}\nfor i in sys.argv[2:]:\n"
+              "  st='absent'\n  for d in ('done','failed','active','pending'):\n"
+              "    if os.path.isfile(os.path.join(q,d,i+'.json')) or os.path.isfile(os.path.join(q,d,i+'.manifest.json')):\n"
+              "      st=d;break\n  if st=='done' and not os.path.isfile(os.path.join(q,'_artsrc',i,i+'.png')): st='done-no-png'\n"
+              "  out[i]=st\nprint(json.dumps(out))\n")
+    r = remote("python3 - " + REMOTE_QUEUE + " " + " ".join(ids), script, timeout=300)
+    if r.returncode:
+        raise SystemExit(f"COULD NOT LOOK at the queue on Archmagi: {r.stderr.strip()[-300:]}")
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+def cmd_status(a) -> int:
+    todo = by_subject(a.subjects)
+    ids = [j for s in todo for j in job_ids(s, a.round).values()]
+    st = queue_states(ids)
+    from collections import Counter
+    print(dict(Counter(st.values())))
+    for s in todo:
+        print(f"{s['subject']:30s} " + " ".join(f"{f}={st[j]}" for f, j in job_ids(s, a.round).items()))
+    return 0 if all(v in ("done", "failed") for v in st.values()) else 1
+
+
+def cmd_fetch(a) -> int:
+    todo = by_subject(a.subjects)
+    ids = [j for s in todo for j in job_ids(s, a.round).values()]
+    st = queue_states(ids)
+    out = data() / "renders"
+    out.mkdir(exist_ok=True)
+    got = [i for i in ids if st[i] == "done" and not (out / f"{i}.png").is_file()]
+    for i in got:
+        r = subprocess.run(ARCHMAGI + [f"cat {REMOTE_QUEUE}/_artsrc/{i}/{i}.png"], capture_output=True, timeout=300)
+        if r.returncode or not r.stdout:
+            print(i, "COULD NOT FETCH")
+            continue
+        (out / f"{i}.png").write_bytes(r.stdout)
+    print(f"fetched {len(got)}; {sum((out / f'{i}.png').is_file() for i in ids)} of {len(ids)} here")
+    return 0
+
+
+# ---------------------------------------------------------------------------------------------------------- spec
+def grey(src: Path, dst: Path) -> None:
+    """Flatten to neutral grey (luminance), alpha kept: the skin shader multiplies hue into every skin tone."""
+    from PIL import Image
+    im = Image.open(src).convert("RGBA")
+    l = im.convert("L")
+    out = Image.merge("RGBA", (l, l, l, im.getchannel("A")))
+    out.save(dst)
+
+
+def fit_set(s: dict, files: dict, out: Path) -> dict:
+    """The fitted (or, for an attachment, the canvas-checked) facings."""
+    from PIL import Image
+    out.mkdir(parents=True, exist_ok=True)
+    stem = s["subject"]
+    if s["module"] == "attachment":
+        res = {}
+        for f, p in files.items():
+            im = Image.open(p).convert("RGBA")
+            if im.size != (CANVAS, CANVAS):
+                im = im.resize((CANVAS, CANVAS), Image.LANCZOS)
+            q = out / f"{stem}_{f}.png"
+            im.save(q)
+            res[f] = str(q)
+        return res
+    cmd = [sys.executable, str(HERE / "fit_head_canvas.py"), "fit", "--stem", stem, "--out", str(out),
+           str(files["south"]), str(files["east"]), str(files["north"])]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)   # hang guard: a fit is ~2 s
+    print(f"  fit {stem}: rc {r.returncode} " + " | ".join(r.stdout.strip().splitlines()[-4:]))
+    res = {f: str(out / f"{stem}_{f}.png") for f in FACINGS}
+    if not all(Path(p).is_file() for p in res.values()):
+        raise SystemExit(f"{stem}: the fit wrote nothing ({r.stdout[-300:]} {r.stderr[-300:]})")
+    return res
+
+
+def canon_card(s: dict) -> dict | None:
+    """The canon lines a head card answers. The species entry is written for the whole pawn: lines about the body,
+    or about what another layer draws (Togruta montrals/lekku on the head card; the face on the montrals card), move to
+    Engine limits with the reason, never silently dropped."""
+    sys.path.insert(0, str(ART_EVAL))
+    import cards as C
+    c = C.canon_for(f"RSW_{s['species']}")
+    if not c:
+        return None
+    must, lim = [], list(c.get("engine_limits") or [])
+    for line in c["must_show"]:
+        low = line.lower()
+        other_layer = (s["species"] == "Togruta" and s["module"] == "head" and ("montral" in low or "lek" in low)
+                       and not low.startswith("negative"))
+        body = any(w in low for w in ("toes", "per foot", "fingers", "body plan: tall humanoid", "barrel-chested",
+                                      "no tail", "cloth", "1.4–1.6"))
+        colour = low.startswith("colour layout")
+        if s["module"] == "attachment":
+            if "montral" in low or "lek" in low or low.startswith("realistic") or low.startswith("negative"):
+                must.append(line)
+            else:
+                lim.append(f"(the face and body are drawn by other layers, not this attachment) {line}")
+        elif other_layer:
+            lim.append(f"(drawn on the montrals attachment RSW_TogrutaMontrals, judged on its own card) {line}")
+        elif body:
+            lim.append(f"(a body trait: the head card cannot show it) {line}")
+        elif colour:
+            lim.append(f"(skin hue comes from the pawn's skin colour through the skin shader; the head is painted in "
+                       f"values, template head item 4) {line}")
+        else:
+            must.append(line)
+    return dict(c, must_show=must, engine_limits=lim)
+
+
+def head_reference(montral_files: dict, out: Path) -> str:
+    """The montrals drawn over the redrawn Togruta head (the installed head when it is ours, else the newest render),
+    every facing side by side: the panel an attachment card needs."""
+    from PIL import Image
+    head = {f: TEX / f"{HEAD_DIR}/Togruta/Female_Togruta0_{f}.png" for f in FACINGS}
+    cand = sorted((data() / "specs" / "fitted").glob("RSW_Togruta__Female0/RSW_Togruta__Female0_south.png"))
+    if cand:
+        head = {f: cand[0].parent / f"RSW_Togruta__Female0_{f}.png" for f in FACINGS}
+    sheet = Image.new("RGBA", (CANVAS * 3, CANVAS), (110, 110, 110, 255))
+    for i, f in enumerate(FACINGS):
+        sheet.alpha_composite(Image.open(head[f]).convert("RGBA").resize((CANVAS, CANVAS)), (i * CANVAS, 0))
+        sheet.alpha_composite(Image.open(montral_files[f]).convert("RGBA").resize((CANVAS, CANVAS)), (i * CANVAS, 0))
+    p = out / "RSW_Togruta__Montrals_head_reference.png"
+    sheet.save(p)
+    return str(p)
+
+
+def cmd_spec(a) -> int:
+    d = data()
+    rend, specs = d / "renders", d / "specs"
+    specs.mkdir(exist_ok=True)
+    bad = 0
+    vanilla = d / "vanilla"
+    for s in by_subject(a.subjects):
+        ids = job_ids(s, a.round)
+        raw = {f: rend / f"{j}.png" for f, j in ids.items()}
+        if not all(p.is_file() for p in raw.values()):
+            print(s["subject"], "NOT READY: renders missing", [f for f, p in raw.items() if not p.is_file()])
+            bad += 1
+            continue
+        g = d / "grey" / s["subject"] / f"r{a.round}"
+        g.mkdir(parents=True, exist_ok=True)
+        gf = {}
+        for f, p in raw.items():
+            gf[f] = g / f"{s['subject']}_{f}.png"
+            grey(p, gf[f])
+        try:
+            imgs = fit_set(s, gf, specs / "fitted" / s["subject"])
+        except SystemExit as e:
+            print(s["subject"], "NO SPEC:", e)
+            bad += 1
+            continue
+        if s["module"] == "head":
+            pan = specs / "panels"
+            pan.mkdir(exist_ok=True)
+            sc = pan / f"{s['subject']}_scale.png"
+            r = subprocess.run([sys.executable, str(HERE / "fit_head_canvas.py"), "lineup",
+                                str(specs / "fitted" / s["subject"]), "--vanilla-dir", str(vanilla),
+                                "--vanilla-stem", "Male_Average_Normal", "--out", str(sc)],
+                               capture_output=True, text=True, timeout=300)   # hang guard: a lineup is ~2 s
+            if r.returncode or not sc.is_file():
+                print(s["subject"], "NO SCALE PANEL:", r.stderr[-300:])
+                bad += 1
+                continue
+            imgs["scale"] = str(sc)
+        else:
+            imgs["head_reference"] = head_reference(imgs, specs / "panels")
+        label = f"{s['species']} {'montrals and lekku' if s['module'] == 'attachment' else 'head'} ({s['variant']})"
+        spec = dict(template="head", module=s["module"], subject=s["subject"], candidate=f"r{a.round}",
+                    label=label, description=prompt_for(s), owner_kept=False, kept_install=[], skin_tint=True,
+                    species=s["species"], images=imgs, artpipe_job=job_base(s, a.round),
+                    target_texpath=s["tex"], previous_prompt=prompt_for(s),
+                    provenance=(f"{ITEM}: our redraw of a donor head (Outer Rim - Galactic Diversity, recorded DONOR by "
+                                f"species_heads_provenance.py); artpipe jobs {', '.join(ids.values())}; flattened to "
+                                f"greyscale and fitted by species_heads_redraw.py"))
+        c = canon_card(s)
+        if c:
+            spec["canon"] = c
+        p = specs / f"{s['subject']}.spec.json"
+        p.write_text(json.dumps(spec, indent=1))
+        print(s["subject"], "->", p)
+    return 1 if bad else 0
+
+
+def cmd_judge(a) -> int:
+    specs = [str(data() / "specs" / f"{s}.spec.json") for s in a.subjects]
+    miss = [s for s in specs if not Path(s).is_file()]
+    if miss:
+        print("no spec:", miss)
+        return 2
+    # hang guard: one subject takes 1-3 min (Opus, then GPT); 28 subjects stay far under the 6 h guard
+    r = subprocess.run([sys.executable, "runner.py", "run", "--spec", *specs, "--run-id", a.run_id, "--record"],
+                       cwd=ART_EVAL, timeout=6 * 3600)
+    return r.returncode
+
+
+# ---------------------------------------------------------------------------------------------------------- install
+def cmd_install(a) -> int:
+    p = RUNS / a.run_id / "decisions.jsonl"
+    if not p.is_file():
+        print("no decision log", p)
+        return 2
+    last = {}
+    for line in p.read_text().splitlines():
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        last[d.get("subject")] = d
+    specs = data() / "specs"
+    bad = 0
+    for subj, d in sorted(last.items()):
+        if d.get("decision") != "ACCEPT":
+            print(subj, "not ACCEPT:", d.get("decision"))
+            continue
+        hits = sorted(glob.glob(str(DELEGATED / "*" / f"{subj}__{d.get('candidate')}.json")))
+        if not hits:
+            print(subj, "ACCEPT but no delegated verdict file; not installed")
+            bad += 1
+            continue
+        vf = str(Path(hits[-1]).relative_to(REPO))
+        sp = json.loads((specs / f"{subj}.spec.json").read_text())
+        judged = d.get("source_sha256") or {}
+        files = {f: sp["images"][f] for f in FACINGS}
+        moved = [f for f, q in files.items() if judged.get(f) != sha(q)]
+        if moved:          # never install what this ACCEPT did not judge
+            print(subj, "NOT INSTALLED: the spec's pictures are not the ones this ACCEPT judged", moved)
+            bad += 1
+            continue
+        for f, q in files.items():
+            stage = REPO / "Transient" / "sphead_stage" / f"{subj}_{f}.png"
+            stage.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(q, stage)
+            cmd = [sys.executable, "src/RimMandrake/Utils/art/art.py", "install", "StarWarsRaces",
+                   f"{sp['target_texpath']}_{f}.png", "--file", str(stage), "--why", f"delegated: art {vf}"]
+            if a.dry_run:
+                cmd.append("--dry-run")
+            r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=600)  # hang guard: ~5 s each
+            stage.unlink(missing_ok=True)
+            tail = (r.stdout + r.stderr).strip().splitlines()
+            print(subj, f, "rc", r.returncode, tail[-1][:160] if tail else "")
+            bad += r.returncode != 0
+    return 1 if bad else 0
+
+
+# ---------------------------------------------------------------------------------------------------------- wire
+def species_installed(species: str) -> bool:
+    """True when every set of the species (and, for Togruta, the montrals) holds ACCEPT-judged bytes."""
+    for s in sets():
+        if s["species"] != species:
+            continue
+        acc = accepted_shas(s["subject"])
+        if any(acc.get(f) != sha(TEX / f"{s['tex']}_{f}.png") for f in FACINGS):
+            return False
+    return True
+
+
+def cmd_wire(a) -> int:
+    heads = HEADS_XML.read_text()
+    genes = GENES_XML.read_text()
+    masks = []
+    for base, species in zip(SKIN_BASES, ("Togruta", "Dathomirian")):
+        if not species_installed(species):
+            print(species, "not wired: not every set is installed with an ACCEPT")
+            continue
+        m = re.search(r'(<HeadTypeDef Name="%s".*?</HeadTypeDef>)' % base, heads, re.S)
+        blk = m.group(1)
+        new = re.sub(r"\s*<useSkinShader>false</useSkinShader>\s*<shaderType>CutoutComplex</shaderType>", "", blk)
+        heads = heads.replace(blk, new)
+        for s in sets():
+            if s["species"] == species and s["module"] == "head":
+                masks += [p for f in FACINGS if (p := TEX / f"{s['tex']}_{f}m.png").is_file()]
+        print(species, "head base: skin shader (override removed)")
+    if species_installed("Togruta"):
+        m = re.search(r"(<defName>RSW_TogrutaMontrals</defName>.*?</GeneDef>)", genes, re.S)
+        blk = m.group(1)
+        new = blk.replace("<colorType>Hair</colorType>", "<colorType>Skin</colorType>")
+        new = re.sub(r"(\s*)<shaderTypeDef>CutoutComplex</shaderTypeDef>",
+                     r"\1<useSkinShader>true</useSkinShader>\1<useRottenColor>true</useRottenColor>", new)
+        genes = genes.replace(blk, new)
+        masks += [p for f in FACINGS if (p := TEX / f"{MONTRALS}_{f}m.png").is_file()]
+        print("RSW_TogrutaMontrals: skin colour, skin shader")
+    if a.dry_run:
+        print("dry run; would remove", len(masks), "masks")
+        return 0
+    HEADS_XML.write_text(heads)
+    GENES_XML.write_text(genes)
+    for p in masks:
+        subprocess.run(["git", "rm", "-q", "--", str(p.relative_to(REPO))], cwd=REPO, check=True, timeout=60)
+    print("removed", len(masks), "colour masks (git rm)")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list").set_defaults(fn=cmd_list)
+    c = sub.add_parser("check")
+    c.add_argument("--json", action="store_true")
+    c.set_defaults(fn=cmd_check)
+    for name, fn in (("file", cmd_file), ("status", cmd_status), ("fetch", cmd_fetch), ("spec", cmd_spec)):
+        p = sub.add_parser(name)
+        p.add_argument("--round", type=int, required=True)
+        p.add_argument("subjects", nargs="*")
+        if name == "file":
+            p.add_argument("--from-run")
+            p.add_argument("--dry-run", action="store_true")
+        p.set_defaults(fn=fn)
+    j = sub.add_parser("judge")
+    j.add_argument("--run-id", required=True)
+    j.add_argument("subjects", nargs="+")
+    j.set_defaults(fn=cmd_judge)
+    i = sub.add_parser("install")
+    i.add_argument("--run-id", required=True)
+    i.add_argument("--dry-run", action="store_true")
+    i.set_defaults(fn=cmd_install)
+    w = sub.add_parser("wire")
+    w.add_argument("--dry-run", action="store_true")
+    w.set_defaults(fn=cmd_wire)
+    a = ap.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
