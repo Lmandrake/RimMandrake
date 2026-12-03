@@ -132,8 +132,8 @@ def replay(fx, hold_s, full_n=5, reader_home=True, urgent_rule=True, room=ROOM, 
 # home and close) and the lane's own records (which tickets a lane launch took).
 
 LIVE_ARRIVALS = os.path.join(REPO, "design", "specs", "2026-11-24-work-bundles", "arrivals_live_2026-11-23_to_27.json")
-PAST_WAIT_S = 24 * 3600     # the wait before a ticket with no check that the lane ran on 2026-11-23 to 27 (removed
-                            # 2026-11-29): only the replay of those days against the lane's own figures passes it
+# budget: danger=the replay places old intake on the wrong day; ends no work: it changes only the simulation.
+PAST_WAIT_S = 24 * 3600     # the lane's wait for testless tickets on November 23 to 27, 2026
 FILER_S = 600           # a claim or close this soon after the ticket is ready is its filer's own work: the lane tick is
                         # every 10 min, so no lane launch claims a ticket sooner
 RULES = {
@@ -229,7 +229,8 @@ def build_live(out=LIVE_ARRIVALS, root=REPO, lane_dir=None, t0="2026-11-23T08:00
     out_rows.sort(key=lambda f: (f["filed"], f["id"]))
     import subprocess
     head = subprocess.run(["git", "-C", root, "rev-parse", "--short=10", "HEAD"], capture_output=True, text=True,
-                          timeout=60).stdout.strip() or "UNMEASURED"     # hang guard: rev-parse runs in under 1 s
+                          # budget: danger=a hung Git read holds fixture generation; longest=0.01s (measured rev-parse).
+                          timeout=60).stdout.strip() or "UNMEASURED"
     doc = ("The arrivals of the ticket lane for bundle_replay.replay_live: each ticket filed %s to %s (the ledger at %s), "
            "with the times of its first check, route, claim and close, its home and its parent's home with the time "
            "each was first set, its kind (live_route leaves out an owed one), its mod (mod_work), whether a lane launch took it (ticks.jsonl, the bundle store), and "

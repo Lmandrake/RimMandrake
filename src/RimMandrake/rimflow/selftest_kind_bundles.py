@@ -122,6 +122,10 @@ def t_kind_readings_have_ticket_boundaries():
     first = row("msg1", 100)
     start = wb.sample_totals([first, first])
     end = wb.sample_totals([first, row("msg2", 140), row("msg3", 500, sidechain=True)])
+    prior = [{"state": "ended", "units": ["u"], "sample_kind": ["INSTALL"]}] * 2
+    held = {"state": "gated", "units": [], "sample_kind": ["INSTALL"]}
+    assert wb.sample_kind("INSTALL", [*prior, held]) == ["INSTALL"]
+    assert wb.sample_kind("INSTALL", [*prior, dict(held, state="launching")]) == []
     record = {"kind": "INSTALL", "members": ["TICKET_A", "TICKET_B"]}
     wb.record_sample(record, "TICKET_A", "start", "test-unit", "test-session", start)
     reading = wb.record_sample(record, "TICKET_A", "end", "test-unit", "test-session", end)

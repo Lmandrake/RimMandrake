@@ -1398,8 +1398,8 @@ def sample_kind(kind, records):
     cohorts = ["TWEAK", kind] if kind in ("T2", "T3") else ["TWEAK"] if kind == "T1" else [kind]
     if kind == "HEAVY":
         return []
-    return [c for c in cohorts if sum(c in (b.get("sample_kind") or []) and b["state"] != "launch_failed"
-                                      for b in records) < 3]
+    admitted = [b for b in records if b.get("units") or b["state"] == "launching"]
+    return [cohort for cohort in cohorts if sum(cohort in (b.get("sample_kind") or []) for b in admitted) < 3]
 
 
 def sample_totals(lines):
@@ -1498,7 +1498,7 @@ def cmd_samples(_):
     """Show boundaries recorded for each sampled bundle, including tickets with missing readings."""
     rows = []
     for rec in sorted(all_bundles().values(), key=lambda b: b["at"]):
-        if not rec.get("sample_kind") or rec["state"] == "launch_failed":
+        if not rec.get("sample_kind") or not rec.get("units"):
             continue
         samples = rec.get("member_samples", {})
         members = {i: {unit: s.get("reading") or {"why": "UNMEASURED: missing end"}
