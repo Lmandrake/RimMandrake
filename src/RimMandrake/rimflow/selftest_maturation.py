@@ -110,6 +110,16 @@ def copy_mods(root):
     certify_fixture(root, FOUR + ("PyrelandsMechanics",))
 
 
+def stub_build(root, mod):
+    """A content-mod stub in the scratch root, so the Stage 3 exit's game_side_build clause reads a loadable build
+    (RIMMANDRAKE_FIX_STAGE_THREE_EXIT_PASSES_WITH_NO_RUNTIME); the clause's own cases are selftest_stage_three_needs_runtime.py."""
+    for rel_, text in (("About/About.xml", "<ModMetaData/>\n"), ("Defs/Fixture.xml", "<Defs/>\n")):
+        p = os.path.join(root, "src", "RimMandrake", mod, rel_)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w") as f:
+            f.write(text)
+
+
 def certify_fixture(root, mods=None):
     """Stamp each fixture mod's offline bar deciders as run green on the fixture's build (a stub file where the scratch
     root has none, the command kept, known_red cleared), so a test of another clause is not refused by the
@@ -117,6 +127,7 @@ def certify_fixture(root, mods=None):
     import judge_certificate as JC
     croot = os.path.join(root, "design", "concepts")
     for mod in mods or sorted(os.listdir(croot)):
+        stub_build(root, mod)
         tt, _ = JC.read_table(root, mod)
         if tt is None:
             continue
@@ -152,6 +163,7 @@ def certify_fixture(root, mods=None):
 def synthetic(root, state="drafting", locked_by=None, **more):
     c = os.path.join(root, "design", "concepts", "SpineTestMod")
     os.makedirs(os.path.join(c, "version"), exist_ok=True)
+    stub_build(root, "SpineTestMod")
     with open(os.path.join(c, "version", "VERSION.json"), "w") as f:
         json.dump(dict({"mod": "SpineTestMod", "version": "0.1.0", "state": state},
                        **({"locked_by": locked_by} if locked_by else {}), **more), f)

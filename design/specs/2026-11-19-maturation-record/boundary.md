@@ -42,6 +42,13 @@ this one, `design/specs/2026-11-19-maturation-reads/boundary.md`; the record's o
   `every_bar_has_a_check_that_runs` clause counts as owed scene parts (a deciding scene whose `owed_parts_item` is
   still open on the ledger), kept through the walk and live-red exemptions as `evaluate` keeps it: the builder is
   never launched with `refused_bars=[]` while the exit refuses on such a bar, and its brief names the open item.
+- **build-facts-owes-the-game-side-build.** At the offline build, `evaluate` refuses the exit clause
+  `game_side_build` while `game_build` reads no loadable build in the mod's source folder (`src/<tier>/<Mod>`: no
+  About.xml, a C# project whose Assemblies folder holds no DLL, or neither code nor Defs or Patches XML), naming the
+  missing piece. `build_facts` counts it as build work: `owed` is "build", `refused_ids` carries `game_side_build`,
+  and the brief asks the run to build the mod itself (code, defs, DLL) with its checks. Ignition 0.1.0 left Stage 3
+  with checks alone and no DLL (2026-12-02; item RIMMANDRAKE_FIX_STAGE_THREE_EXIT_PASSES_WITH_NO_RUNTIME, watched
+  failing on 720c09de8f).
 - **next-version-sets-aside-numbered-evidence.** `next_version` moves the previous version's numbered evidence (the
   three kinds above) to `version/previous/<old version>/` under the same relative path, before the new record is
   written, and names every moved path in its result (`archived`, `aside`), its journal entry and its CLI line; an

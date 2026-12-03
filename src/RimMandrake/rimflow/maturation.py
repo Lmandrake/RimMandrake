@@ -59,6 +59,7 @@ MATURATION_CLOCK (a unix time) pins the clock for the selftest. Selftest: selfte
 """
 import argparse
 import datetime as dt
+import glob
 import inspect
 import json
 import os
@@ -181,6 +182,67 @@ def mod_dir(root, mod):
 
 def rel(mod, p):
     return "design/concepts/%s/%s" % (mod, p)
+
+
+SRC_TIERS = ("RimMandrake", "RimStarWars", "RimUtinni")      # src/<tier>/<Mod>: the shipping tiers (NAMING_SCHEME_PLAN)
+
+
+def _csproj_outputs(folder):
+    """-> [(csproj path, its OutputPath resolved)] for each C# project under `folder` whose OutputPath lands in an
+    Assemblies folder of the mod (the game-side assembly; a test project builds elsewhere)."""
+    folder = os.path.abspath(folder)        # a relative root ("./src/...") would never match its normalized OutputPath
+    out = []
+    for dirpath, dirs, files in os.walk(folder):
+        dirs[:] = [d for d in dirs if d not in ("bin", "obj", ".git") and not d.startswith(".")]
+        for fn in files:
+            if not fn.endswith(".csproj"):
+                continue
+            p = os.path.join(dirpath, fn)
+            with open(p, encoding="utf-8", errors="replace") as f:
+                m = re.search(r"<OutputPath>([^<]+)</OutputPath>", f.read())
+            if not m:
+                continue
+            dest = os.path.normpath(os.path.join(dirpath, m.group(1).strip().replace("\\", "/")))
+            if os.path.basename(dest) == "Assemblies" and (dest + os.sep).startswith(folder.rstrip(os.sep) + os.sep):
+                out.append((p, dest))
+    return out
+
+
+def game_build(root, mod):
+    """-> {"state": "built" | "none" | UNM, "folder", "why"}: does the mod's source folder hold what a game can load?
+    built: About/About.xml, and a DLL in each Assemblies folder that one of its C# projects builds into, or (no such
+    project) Defs or Patches XML. none: no folder in any tier, no About.xml, a project's Assemblies folder with no DLL,
+    or neither code nor XML. UNM: the folder could not be read (never built). Item
+    RIMMANDRAKE_FIX_STAGE_THREE_EXIT_PASSES_WITH_NO_RUNTIME: Ignition 0.1.0 left Stage 3 with no DLL."""
+    root = os.path.abspath(root)
+    folder = next((os.path.join(root, "src", t, mod) for t in SRC_TIERS
+                   if os.path.isdir(os.path.join(root, "src", t, mod))), None)
+    if folder is None:
+        return {"state": "none", "folder": None, "why": "no source folder src/<%s>/%s" % ("|".join(SRC_TIERS), mod)}
+    shown = os.path.relpath(folder, root)
+    try:
+        if not os.path.isfile(os.path.join(folder, "About", "About.xml")):
+            return {"state": "none", "folder": shown, "why": "%s has no About/About.xml" % shown}
+        projects = _csproj_outputs(folder)
+        empty = [(p, d) for p, d in projects
+                 if not any(f.lower().endswith(".dll") for f in (os.listdir(d) if os.path.isdir(d) else []))]
+        if empty:
+            return {"state": "none", "folder": shown, "why": "; ".join(
+                "its C# project %s builds into %s, which holds no DLL" % (os.path.relpath(p, root), os.path.relpath(d, root))
+                for p, d in empty)}
+        if projects:
+            return {"state": "built", "folder": shown, "why": "%s holds the DLL of each C# project (%s)" % (
+                shown, ", ".join(os.path.relpath(d, root) for _p, d in projects))}
+        xml = [p for p in glob.glob(os.path.join(folder, "**", "*.xml"), recursive=True)
+               if {"Defs", "Patches"} & set(os.path.relpath(p, folder).split(os.sep)[:-1])]
+        dll = glob.glob(os.path.join(folder, "Assemblies", "*.dll")) + glob.glob(os.path.join(folder, "*", "Assemblies",
+                                                                                              "*.dll"))
+        if xml or dll:
+            return {"state": "built", "folder": shown, "why": "%s holds %d Defs or Patches XML file(s) and %d DLL(s)"
+                    % (shown, len(xml), len(dll))}
+        return {"state": "none", "folder": shown, "why": "%s holds no DLL and no Defs or Patches XML" % shown}
+    except OSError as e:
+        return {"state": UNM, "folder": shown, "why": "%s could not be read: %s: %s" % (shown, type(e).__name__, e)}
 
 
 def read_text(root, mod, p):
@@ -1172,6 +1234,21 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                        fix="the Conductor reads those bars' deciders in the test table and passes --steward-confirms",
                        cost="owner", why_sound="the table scripts disagree on whether a stage-8 look counts as "
                                                "runnable (plan, open question 3)")
+            # the Stage 3 outputs are "code, defs, art" with their checks (spec §4 Stage 3): checks alone, every in-game
+            # one UNRUN because no game can load the mod, are no exit (RIMMANDRAKE_FIX_STAGE_THREE_EXIT_PASSES_WITH_NO_RUNTIME)
+            gb = game_build(root, mod)
+            clause("game_side_build", "the mod has a game-side build a game can load (About.xml, and the DLL its C# "
+                   "project builds, or its Defs and Patches XML), so its in-game checks can run",
+                   gb["state"] == "built", [tref],
+                   observed="no loadable game-side build: %s" % gb["why"] if gb["state"] == "none" else
+                   "could not look at the game-side build: %s" % gb["why"],
+                   would_pass="the mod's source folder holds what a game loads: the DLL in each Assemblies folder its "
+                              "C# project builds into (committed with its .srchash), or Defs or Patches XML",
+                   fix="build the mod itself (code, defs, DLL) to the plan and the runtime surface its checks read, "
+                       "build its DLL (`python3 src/RimMandrake/Utils/winbuild.py %s`) and commit it; then run the "
+                       "in-game checks on a free game" % mod, cost="new instrument",
+                   why_sound="spec §4 Stage 3: its outputs are code, defs and art with each bar's checks; an in-game "
+                             "check of a mod no game can load decides nothing")
             clause("table_version", "the test table is for this Design Version",
                    tt is not None and str(tt.get("version")) == str(rec.get("version")), [tref],
                    observed="test_table.json version %s" % ((tt or {}).get("version") or terr),
@@ -2731,12 +2808,17 @@ SELF_CHECK_RULE = ("**Before you stop, read your own record the way the pipeline
                    "result or a bar, and rerun it. A reason about SUBSTANCE (a FAIL, an open Problem, an UNMEASURED "
                    "row) stays exactly as it is. Paste the reader's last lines into your report.")
 STEWARD_FILE = "version/steward_decisions.md"
+STANDING_DEFAULT_BUILD = ("No Conductor decisions are written for this run, so the standing default holds: build the "
+                          "mod itself (code, defs, DLL) and the missing checks for the bars listed above. Do not change "
+                          "a bar, its wording, the Design Version or the stage. Run the in-game checks on a free game "
+                          "(`python3 src/RimMandrake/rimflow/game_lock.py query all`) once the mod loads.")
 STANDING_DEFAULT = ("No Conductor decisions are written for this run, so the standing default holds: build the missing "
                     "checks for the bars listed above, offline, and nothing else. Do not change a bar, its wording, the "
                     "Design Version or the stage. A bar that cannot get a check offline gets a live check: take a free "
                     "game (`python3 src/RimMandrake/rimflow/game_lock.py query all`) and build it there, never guessed "
                     "around (CLAUDE.md §The bridge is passed through one file).")
-BUILD_CLAUSES = ("every_bar_has_a_check_that_runs", "table_version")    # refusals a builder can work off, offline
+BUILD_CLAUSES = ("every_bar_has_a_check_that_runs", "table_version", "game_side_build")    # a builder works these off
+NON_BAR_REFUSALS = ("table_version", "game_side_build")     # build work in refused_ids that names no bar
 
 
 def build_facts(root, mod):
@@ -2811,7 +2893,7 @@ def refused_ids(f):
     """The refusals a builder can work off, as one comparable list (None when the table cannot be read)."""
     if not isinstance(f.get("refused_bars"), list):
         return None
-    return sorted(f["refused_bars"]) + (["table_version"] if "table_version" in f.get("build_refusals", []) else [])
+    return sorted(f["refused_bars"]) + [c for c in NON_BAR_REFUSALS if c in f.get("build_refusals", [])]
 
 
 def _bar_lines(tt, ids):
@@ -2867,6 +2949,21 @@ def brief_text(root, mod, cap_usd=None, bars=None):
         L.append("- `%s`: %s" % (k, v))
     if not f.get("observed"):
         L.append("- nothing (stage %s, owed: %s)" % (f.get("stage"), f.get("owed", UNM)))
+    runtime = "game_side_build" in (f.get("build_refusals") or [])
+    if runtime:
+        L += ["", "## The mod has no loadable game-side build", "",
+              "No game can load %s, so every in-game check of it is UNRUN and decides nothing. This run builds the mod "
+              "itself, not only its checks (spec §4 Stage 3: the outputs are code, defs and art with each bar's "
+              "checks):" % mod, "",
+              "- Build the code, the defs and the DLL to the locked plan (`design/concepts/%s/plan.md`) and to every "
+              "name the checks read (`design/concepts/%s/version/runtime_surface.md` where it exists; the scenes and "
+              "the test table otherwise)." % (mod, mod),
+              "- Build the DLL with `python3 src/RimMandrake/Utils/winbuild.py %s` and commit it with its `.srchash`; "
+              "deploy the small list (`design/concepts/%s/version/small_list.json`) to a free game and run the in-game "
+              "checks, red first where the behaviour was missing, each recorded with `maturation.py live-row`."
+              % (mod, mod),
+              "- Keep the decision logic offline-testable (the offline model, below). The exit test `game_side_build` "
+              "passes when the source folder holds the DLL each C# project builds, or Defs or Patches XML."]
     ids = f.get("refused_bars") if isinstance(f.get("refused_bars"), list) else []
     mine = [b for b in ids if b in set(bars)] if bars else list(ids)
     if len(mine) < len(ids):
@@ -2896,7 +2993,7 @@ def brief_text(root, mod, cap_usd=None, bars=None):
         L.append(" ".join(x.strip() for x in jtext.split("\n")[span[0]:span[1]]) if span else "- %s: (no line)" % field)
     L += early_look_lines(root, mod, f.get("version"), None)
     steward = (read_text(root, mod, STEWARD_FILE) or "").strip()
-    L += ["", "## Steward's decisions", "", steward or STANDING_DEFAULT]
+    L += ["", "## Steward's decisions", "", steward or (STANDING_DEFAULT_BUILD if runtime else STANDING_DEFAULT)]
     L += ["", "## Standing rules for this build", "",
           "- Offline first. The bridge, a game, a deploy and a ModsConfig change are only for the in-game checks that "
           "your change touches, by the next rules.",

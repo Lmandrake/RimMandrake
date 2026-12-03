@@ -1487,6 +1487,9 @@ def t_live_builder_reloads_under_one_unit():
     root = temp_repo()
     base = "design/concepts/%s/version/" % MOD
     commit_file(root, "src/RimMandrake/%s/Kernel.cs" % MOD, "class Kernel { int Ok() => 1; }")
+    # a loadable build, so the Stage 3 exit's game_side_build clause passes (RIMMANDRAKE_FIX_STAGE_THREE_EXIT_PASSES_WITH_NO_RUNTIME)
+    commit_file(root, "src/RimMandrake/%s/About/About.xml" % MOD, "<ModMetaData/>\n")
+    commit_file(root, "src/RimMandrake/%s/Defs/Fixture.xml" % MOD, "<Defs/>\n")
     commit_file(root, base + "VERSION.json", json.dumps({"version": "0.3.0"}))
     commit_file(root, base + "stage_record.json", json.dumps({"version": "0.3.0", "stage": "offline_build",
                                                               "cycles": {"total": 0, "visit": 0}, "moves": []}))

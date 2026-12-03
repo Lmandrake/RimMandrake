@@ -767,6 +767,19 @@ def tick_builder(s, unit):
 _STOP_RUN = re.compile(r"^run (\S+) ended and ")
 
 
+def stage3_title(mod, row):
+    """The title of a Stage 3 build item: the checks of the bars not runnable, and the mod itself when it has no
+    game-side build a game can load (RIMMANDRAKE_FIX_STAGE_THREE_EXIT_PASSES_WITH_NO_RUNTIME)."""
+    ids = row.get("refused_ids") or []
+    nb = len([i for i in ids if i not in M.NON_BAR_REFUSALS])
+    checks = "the checks for %s bars not runnable" % (
+        "%d of the %d" % (len(row["batch"]), nb) if row.get("batch") else "the %d" % nb)
+    if "game_side_build" in ids:
+        what = "build the mod (code, defs, DLL)%s" % (" and %s" % checks if nb else " and run its checks")
+        return "%s Stage 3: %s, offline and on a free game (launched by the Dispatch step)" % (mod, what)
+    return "%s Stage 3: build %s, offline (launched by the Dispatch step)" % (mod, checks)
+
+
 def progressed(w, ids, fp_now):
     """-> (progress?, why). RIMMANDRAKE_DERIVE_CHECKS_FROM_LOCKED_BARS: progress is a refused bar resolved, by ids, not
     a fall in the count: no id may appear that was not refused before (a rename), and a resolved bar whose checks are
@@ -1743,7 +1756,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
         if no_slot(cfg, live_total, put):
             continue
         live_total += 1
-        bars = [i for i in ids if i != "table_version"]
+        bars = [i for i in ids if i not in M.NON_BAR_REFUSALS]
         # The first report-card pilot holds this scoped version in one builder brief.
         whole = mod == "Ignition" and f.get("version") == "0.1.0"
         batch = bars if whole else batch_of(bars, cfg.get("build_batch_bars"))
@@ -4627,9 +4640,7 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                        row.get("cycle"), row.get("cycle"), pac(now)))
         else:
             item = item_id(mod, row["refused"], known)
-            nb = len([i for i in row["refused_ids"] if i != "table_version"])
-            title = ("%s Stage 3: build the checks for %s bars not runnable, offline (launched by the Dispatch step)"
-                     % (mod, "%d of the %d" % (len(row["batch"]), nb) if row.get("batch") else "the %d" % row["refused"]))
+            title = stage3_title(mod, row)
             why = ("delegated: maturation_dispatch.py; maturation.py refuses %d bars as build work (%s), nothing live on "
                    "it, measured %s" % (row["refused"], ", ".join(row["refused_ids"][:12]), pac(now)))
         if blind:

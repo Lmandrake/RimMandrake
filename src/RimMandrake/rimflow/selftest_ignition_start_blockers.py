@@ -73,7 +73,20 @@ def t_blocker1_preflight_record_and_tick_autoexit():
     ok, why = M.read_preflight_exit(REPO, "Ignition", "0.1.0")
     assert ok is True, f"read_preflight_exit failed: {why!r}"
 
-    ev = M.evaluate(REPO, "Ignition", "offline_build")
+    # the preflight exit, read on a scratch copy standing at preflight: the live record moves on (Ignition stood at
+    # blind_challenge on 2026-12-02, and the move it asked became out of order)
+    pre = tempfile.mkdtemp(prefix="ign_pre_")
+    try:
+        shutil.copytree(os.path.join(REPO, "design", "concepts", "Ignition"),
+                        os.path.join(pre, "design", "concepts", "Ignition"))
+        rp = os.path.join(pre, "design", "concepts", "Ignition", M.RECORD)
+        rec = json.load(open(rp, encoding="utf-8"))
+        rec.update(stage="preflight", cycles={})
+        with open(rp, "w", encoding="utf-8") as fh:
+            json.dump(rec, fh)
+        ev = M.evaluate(pre, "Ignition", "offline_build")
+    finally:
+        shutil.rmtree(pre, ignore_errors=True)
     assert ev["ok"] is True, f"evaluate(offline_build) refused: {ev}"
 
     # Verify autonomy._route auto-exits preflight -> offline_build instead of blocking

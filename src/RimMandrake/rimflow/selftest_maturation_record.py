@@ -150,6 +150,44 @@ def t_build_facts_refuses_what_evaluate_refuses():
         ST.restore(was)
 
 
+def t_build_facts_owes_the_game_side_build():
+    """A mod whose C# project builds into an Assemblies folder that holds no DLL: evaluate refuses game_side_build, and
+    build_facts hands it to the builder as build work (owed "build", in refused_ids, the brief's build section), never
+    "ready to advance" (Ignition 0.1.0, 2026-12-02; RIMMANDRAKE_FIX_STAGE_THREE_EXIT_PASSES_WITH_NO_RUNTIME)."""
+    import selftest_maturation as ST
+    root = os.path.join(TMP, "nobuild")
+    os.environ["MATURATION_CLOCK"] = str(ST.CLOCK)
+    was = ST.isolate(root)
+    try:
+        ST.copy_mods(root)
+        mod = "FlowWorks"
+        M.seed_mod(root, mod, live=False)
+        before = M.build_facts(root, mod)
+        check("game_side_build" not in (M.refused_ids(before) or []), "the fixture: %s has a loadable build" % mod,
+              M.refused_ids(before))
+        src = os.path.join(root, "src", "RimMandrake", mod)
+        os.makedirs(os.path.join(src, "Source"), exist_ok=True)
+        with open(os.path.join(src, "Source", "X.csproj"), "w") as fh:
+            fh.write("<Project><PropertyGroup><OutputPath>..\\Assemblies\\</OutputPath></PropertyGroup></Project>\n")
+        res = M.evaluate(root, mod, "blind_challenge", by="selftest", why="no DLL")
+        cl = [r for r in res["verdict"]["refusals"] if r["clause"] == "game_side_build"]
+        check(cl and "holds no DLL" in str(cl[0]["observed"]), "evaluate refuses game_side_build, naming the DLL",
+              cl and cl[0]["observed"])
+        f = M.build_facts(root, mod)
+        check(f.get("owed") == "build" and "game_side_build" in (M.refused_ids(f) or []),
+              "build_facts owes it as build work", (f.get("owed"), M.refused_ids(f)))
+        text, _ = M.brief_text(root, mod)
+        check("## The mod has no loadable game-side build" in text, "the builder's brief asks for the build")
+        os.makedirs(os.path.join(src, "Assemblies"), exist_ok=True)
+        with open(os.path.join(src, "Assemblies", "X.dll"), "w") as fh:
+            fh.write("MZ")
+        f = M.build_facts(root, mod)
+        check("game_side_build" not in (M.refused_ids(f) or []), "with the DLL nothing is owed for the build",
+              M.refused_ids(f))
+    finally:
+        ST.restore(was)
+
+
 OLD_EVIDENCE = {"version/blind_challenge/cycle_1/SUMMARY.md": "old cycle 1\n",
                 "version/blind_challenge/cycle_2/SUMMARY.md": "old cycle 2\n",
                 "version/in_game/visit_1/rows.jsonl": '{"test": "old", "result": "PASS"}\n',
@@ -465,7 +503,8 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else None
     for t in (t_spend_write_holds_the_mod_lock, t_stage_spend_unmeasured_when_no_row_measured,
-              t_build_facts_refuses_what_evaluate_refuses, t_next_version_sets_aside_numbered_evidence,
+              t_build_facts_refuses_what_evaluate_refuses, t_build_facts_owes_the_game_side_build,
+              t_next_version_sets_aside_numbered_evidence,
               t_next_version_refuses_a_move_made_meanwhile, t_next_version_waits_for_his_scope_answer,
               t_next_version_refuses_evidence_a_slim_clone_does_not_hold,
               t_seed_writes_under_the_mod_lock,

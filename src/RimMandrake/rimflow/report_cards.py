@@ -633,6 +633,12 @@ def reread_met(root, mod, card, rec=None):
     import maturation as M
     try:
         if card == "offline_build":
+            # checks alone are no Stage 3 exit: the mod must load in a game (RIMMANDRAKE_FIX_STAGE_THREE_EXIT_PASSES_WITH_NO_RUNTIME)
+            gb = M.game_build(root, mod)
+            if gb["state"] != "built":
+                return {"met": False if gb["state"] == "none" else None,
+                        "why": "%s game-side build: %s" % ("no loadable" if gb["state"] == "none" else
+                                                           "could not look at the", gb["why"])}
             import judge_certificate as JC
             v = JC.certify(root, mod, "blind_challenge")
             if v.get("did_not_run"):
