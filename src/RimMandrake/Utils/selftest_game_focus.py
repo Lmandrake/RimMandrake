@@ -22,13 +22,14 @@ import game_instance as GI  # noqa: E402
 ACTS = ("SetForegroundWindow", "ShowWindow", "AppActivate", "SendKeys")
 SCRIPTS = []
 FAKE_TITLE = ["Google Chrome"]
+FAKE_HANDLE = ["42"]
 
 
 def fake_ps(script):
     SCRIPTS.append(script)
     if "(Get-Fg).title" in script:
         return FAKE_TITLE[0]
-    return "0|0|" + FAKE_TITLE[0]
+    return "17|91|" + FAKE_HANDLE[0] + "|" + FAKE_TITLE[0]
 
 
 def forbid_real_ps(*_a, **_k):
@@ -111,6 +112,20 @@ def main():
                      repr(app_act)))
     good.append(case("foreground title containing '|' is preserved whole in FocusLost",
                      "News | Google Chrome" in err_msg, repr(err_msg)))
+    SCRIPTS.clear()
+    FAKE_TITLE[0] = "RimWorld by Ludeon Studios"
+    try:
+        G.focus_game(attempts=1, pause_s=0)
+    except H.FocusLost:
+        refused = True
+    else:
+        refused = False
+    good.append(case("the other instance with the same title never counts as focused", refused, repr(SCRIPTS)))
+    SCRIPTS.clear()
+    FAKE_HANDLE[0] = "91"
+    prev = G.focus_game(attempts=1, pause_s=0)
+    good.append(case("the requested window succeeds and returns the original handle",
+                     prev == "17" and not any("AppActivate" in script for script in SCRIPTS)))
     os.environ.pop(G.OPT_IN_ENV, None)
 
     print("%d/%d" % (sum(good), len(good)))

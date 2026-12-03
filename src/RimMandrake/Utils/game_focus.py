@@ -161,6 +161,12 @@ def focus_script(proc=None):
     return _FOCUS_PS.replace("@GAME@", proc)
 
 
+_FOCUS_RESULT = r'''
+$now = Get-Fg
+"{0}|{1}|{2}|{3}" -f $prev.handle, [int64]$h, $now.handle, $now.title
+'''
+
+
 _FOCUS_PS = _PS_HELPER + r'''
 $prev = Get-Fg
 $p = @GAME@
@@ -177,29 +183,42 @@ $tidMe = [Fg]::GetCurrentThreadId()
 [void][Fg]::SetForegroundWindow($h)
 [void][Fg]::AttachThreadInput($tidFg, $tidMe, $false)
 Start-Sleep -Milliseconds 350
-$now = Get-Fg
-"{0}|{1}|{2}" -f $prev.handle, $now.handle, $now.title
-'''
+''' + _FOCUS_RESULT
+
+_FOCUS_FALLBACK = _PS_HELPER + r'''
+$prev = Get-Fg
+$p = @GAME@
+if (-not $p) { "ERR|no RimWorldWin64 process"; exit }
+$h = $p.MainWindowHandle
+if ($h -eq 0) { "ERR|RimWorld has no main window handle"; exit }
+$w = New-Object -ComObject WScript.Shell
+$w.SendKeys('%')
+Start-Sleep -Milliseconds 100
+[void]$w.AppActivate($p.Id)
+Start-Sleep -Milliseconds 400
+''' + _FOCUS_RESULT
+
+
+def _focus_result(result):
+    if result.startswith("ERR|"):
+        raise RuntimeError(result[4:])
+    parts = result.split("|", 3)
+    if len(parts) != 4 or not all(value.isdecimal() for value in parts[:3]):
+        raise RuntimeError("unexpected focus helper output: %r" % result)
+    prev, wanted, current, title = parts
+    focused = wanted != "0" and current == wanted and is_game_title(title)
+    return prev, focused, title
 
 
 def _focus_game_once():
     import game_instance
     proc = game_instance.ps_process()
-    res = _ps(focus_script(proc))
-    if res.startswith("ERR|"):
-        raise RuntimeError(res[4:])
-    parts = res.split("|", 2)
-    if len(parts) < 3:
-        raise RuntimeError("unexpected focus helper output: %r" % res)
-    prev_handle, _, now_title = parts[0], parts[1], parts[2]
-    if not is_game_title(now_title):
-        # MEASURED live 2026-10-01: with the owner active in Chrome the AttachThreadInput route is refused every time;
-        # a synthetic Alt tap (WScript SendKeys '%') followed by AppActivate is accepted. Activate by this instance's
-        # PID ($p.Id) rather than the shared window title so two concurrent RimWorld instances cannot cross.
-        _ps("$p = %s; if ($p) { $w=New-Object -ComObject WScript.Shell; $w.SendKeys('%%'); "
-            "Start-Sleep -Milliseconds 100; [void]$w.AppActivate($p.Id); Start-Sleep -Milliseconds 400 }" % proc)
-        now_title = foreground_title()
-    if not is_game_title(now_title):
+    prev_handle, focused, now_title = _focus_result(_ps(focus_script(proc)))
+    if not focused:
+        # On 2026-10-01, Chrome kept focus across AttachThreadInput. AppActivate can work after an Alt tap.
+        # Both attempts compare the foreground handle with the selected instance, because both games have the same title.
+        _, focused, now_title = _focus_result(_ps(_FOCUS_FALLBACK.replace("@GAME@", proc)))
+    if not focused:
         raise RuntimeError(
             "could not bring RimWorld forward; foreground is %r. Bridge calls "
             "that touch the game will time out until it is focused." % now_title)
