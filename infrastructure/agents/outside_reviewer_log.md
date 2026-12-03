@@ -1804,3 +1804,9 @@ Outcome: CLEAN
 - sha: 1adb157d417debfd079cfbaba4fb09078fe9f9a3
 - outcome check: holds
 - machine: MT-515497 (slot-2)
+
+## RIMMANDRAKE_READ_FIX_C1AA881D72_WITH_FRESH_EYES   2026-12-02 17:21 PST
+- result: LANDED
+- sha: 46ffbcb46cb297ae59a790d406e2ebd511d18947
+- outcome check: holds
+- machine: MT-515497 (slot-1)
