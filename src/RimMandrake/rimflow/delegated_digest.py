@@ -40,7 +40,8 @@ Sources (each read whole; the window is decided centrally, below):
                design/specs/2026-11-29-one-control-store/boundary.md). Identity = act id. The page shows only the count
                and where the acts are: each act (setting, before, after, who, its `./pipe undo` command) goes to the
                owner's file OWNER_DIR/store_acts_<date>.md, never to the page (the Conductor, 2026-11-30: a value may be
-               an account figure). Acts before the first digest that read this source are not listed.
+               an account figure). A dry run, or a run on a state other than STATE (a selftest), writes that file
+               under <out-dir>/owner instead. Acts before the first digest that read this source are not listed.
 
 The window (review gpt_review_digest_2026-10-27 findings 2, 4-8): state at
 D:\\ClaudeWork\\rimmandrake\\delegated_digest\\state.json (scratch, never the repo) holds, per digest date, its
@@ -770,8 +771,11 @@ def run(a, sources=None):
     store = reads.get("store_act")
     if store is not None:
         store_text = _store_page(date, store, seen["store_act"])
-        local_owner = a.dry_run or (a.out_dir is not None and os.path.realpath(out_dir) != os.path.realpath(OUT_DIR)
-                                    and OWNER_DIR == _DEFAULT_OWNER_DIR)
+        # A run on the production state is the owner's digest, whatever its --out-dir (the Conductor's pre-step
+        # writes its page into the seat clone from its own pool clone): its acts go to OWNER_DIR, which the page
+        # names. A dry run or a run on another state (a selftest) keeps them under its own out dir.
+        production = os.path.realpath(a.state) == os.path.realpath(STATE)
+        local_owner = a.dry_run or (not production and OWNER_DIR == _DEFAULT_OWNER_DIR)
         store_dir = os.path.join(out_dir, "owner") if local_owner else OWNER_DIR
         store_out = os.path.abspath(os.path.join(store_dir, f"store_acts_{date}.md"))
     if not a.dry_run:

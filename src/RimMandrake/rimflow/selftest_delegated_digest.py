@@ -454,9 +454,30 @@ def test_triage_and_bridge_free_classed():
     check(class_of(cw) == "conductor act", "a Conductor act -> its own class, not unclassified")
 
 
+def test_store_act_production_owner_dir():
+    """RIMMANDRAKE_WRITE_STORE_ACTS_PAGE_WHERE_DIGEST_SAYS_IT_IS: the Conductor's pre-step runs from its own pool clone
+    with --out-dir <bench>/Transient (dispatcher_schedule.json), so its --out-dir is not this clone's OUT_DIR. A run on
+    the production state still writes the owner file to OWNER_DIR, the ops_watch owner folder that the page names."""
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as tmp:
+        owner, state = os.path.join(tmp, "ops_watch", "owner"), os.path.join(tmp, "prod_state.json")
+        r = D.gather([], tmp, os.path.join(tmp, "none"), os.path.join(tmp, "none.jsonl"), added={}, commits=[],
+                     art_events=[], deletions={"flagged": []}, store_acts=D._read())
+        with patch.object(D, "STATE", state), patch.object(D, "OWNER_DIR", owner), \
+                patch.object(D, "_DEFAULT_OWNER_DIR", owner):
+            rc = D.main(["--date", "2026-10-27", "--state", state, "--out-dir", os.path.join(tmp, "seat_transient"),
+                         "--errors", os.path.join(tmp, "errors.log"), "--cut", ts(20)], sources=(r, IDS, RESOLVE))
+        want = os.path.join(owner, "store_acts_2026-10-27.md")
+        sp = json.load(open(state))["digests"]["2026-10-27"]["store_page"]["out"]
+        check(rc == 0 and os.path.isfile(want) and sp == want and "ops_watch" in want,
+              "store_act: the production run with a seat --out-dir writes the owner file in OWNER_DIR (%s)" % sp)
+        check(not os.path.exists(os.path.join(tmp, "seat_transient", "owner")),
+              "store_act: the production run writes no owner file beside its page")
+
+
 def test_store_act_isolated():
-    """--out-dir away from OUT_DIR writes store_acts_<date>.md under <out-dir>/owner (never production OWNER_DIR),
-    and gather(store_acts=...) is injectable like every other source."""
+    """A run on a state other than the production STATE (every selftest) writes store_acts_<date>.md under
+    <out-dir>/owner (never production OWNER_DIR), and gather(store_acts=...) is injectable like every other source."""
     with tempfile.TemporaryDirectory() as tmp:
         r = D.gather([], tmp, os.path.join(tmp, "none"), os.path.join(tmp, "none.jsonl"), added={}, commits=[],
                      art_events=[], deletions={"flagged": []}, store_acts=D._read())
@@ -467,7 +488,7 @@ def test_store_act_isolated():
         st = json.load(open(os.path.join(tmp, "state.json")))
         sp = st["digests"]["2026-10-27"]["store_page"]["out"]
         check(rc == 0 and os.path.isfile(local_owner) and sp == local_owner,
-              "store_act: non-dry-run with custom --out-dir writes store_acts under <out-dir>/owner, not OWNER_DIR (%s)"
+              "store_act: non-dry-run on a test state writes store_acts under <out-dir>/owner, not OWNER_DIR (%s)"
               % sp)
 
 
@@ -475,7 +496,7 @@ def main():
     global IDS
     IDS = _ids()
     for t in (test_triage_and_bridge_free_classed, test_blind_counts_body_malformed, test_window_fail_force_pending, test_identity,
-              test_refusals_prelaunch, test_deletion_read, test_store_act_isolated, test_real):
+              test_refusals_prelaunch, test_deletion_read, test_store_act_isolated, test_store_act_production_owner_dir, test_real):
         try:
             t()
         except Exception as e:  # noqa: BLE001
