@@ -2,7 +2,8 @@
 """steve_ends_in_conductor_log_accept.py - the outcome check of RIMMANDRAKE_LOG_STEVE_RUN_ENDS_FOR_CONDUCTOR_EIGHT_UNREAD.
 
 LIVE: reads SteveDesktop's own run records over ssh, and the Conductor log on this machine (Archmagi). The need: every
-detached run that ended on SteveDesktop has its DETACHED RUN ENDED line in the Conductor log, within one tick.
+detached run that ended on SteveDesktop has its DETACHED RUN ENDED line in the Conductor log, within one tick. A run
+that closed its own ticket (its record's quiet_end) reports to nobody and is not due.
   exit 0  every SteveDesktop run that ended between WINDOW_S and GRACE_S ago has a DETACHED RUN ENDED line naming its unit
   exit 1  at least one such run has no line (each is printed)
   exit 2  could not look: the host or the log could not be read, or the host listed no record at all
@@ -26,7 +27,7 @@ GRACE_S = 900
 WINDOW_S = R.RELAY_WINDOW_S if hasattr(R, "RELAY_WINDOW_S") else 7 * 86400
 
 PY = ("import json,sys; sys.path.insert(0,'src/RimMandrake/rimflow'); import detached_helper as D; "
-      "print(json.dumps([{k: r.get(k) for k in ('unit','status','ended')} for r in D.all_records()]))")
+      "print(json.dumps([{k: r.get(k) for k in ('unit','status','ended','quiet_end')} for r in D.all_records()]))")
 
 
 def main():
@@ -47,7 +48,8 @@ def main():
     except OSError as e:
         print("COULD NOT LOOK: the Conductor log: %s" % e)
         return 2
-    due = [x for x in recs if x.get("status") == "finished" and isinstance(x.get("ended"), (int, float))
+    due = [x for x in recs if x.get("status") == "finished" and not x.get("quiet_end")
+           and isinstance(x.get("ended"), (int, float))
            and now - WINDOW_S <= x["ended"] <= now - GRACE_S]
     missing = [x["unit"] for x in due if not any(x["unit"] in ln for ln in ended)]
     for u in missing:

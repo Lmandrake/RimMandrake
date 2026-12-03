@@ -3120,7 +3120,7 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
             text += " " + run_alive.run_line(rec, now)
         except Exception as e:  # noqa: BLE001  the line never stops the finish
             text += " ALIVE: could not look (%s: %s)." % (type(e).__name__, e)
-    owed = ""
+    owed = left = ""
     got = None
     refused = filing_refusal_lines(unit)     # the run ended with a filing refused and not resolved (filing_gate.py)
     steps.extend(refused)
@@ -3158,20 +3158,25 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
         pub = ((r.stdout or "") + (r.stderr or "")).strip()
         m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", pub)
         steps.append("publish " + (m.group(1)[:10] if m else "exit %d: %s" % (r.returncode, pub)))
+    said = "\n".join(x for x in [owed] + refused if x)      # the wake shows each on its own line
+    hush = self_closed(rec, st, got, said or left or "")     # a remainder filed is news: it reports
+    if hush:    # it closed its own ticket: the item note above is its record; no log line, no wake, nothing to relay
+        rec["quiet_end"] = hush
+        steps.append(hush)
     # the line is kept on the record: a host without this machine's Conductor log (SteveDesktop) has its line relayed
     # from there by Archmagi's run_alive beat (run_host.relay_ends; RIMMANDRAKE_LOG_STEVE_RUN_ENDS_FOR_CONDUCTOR_EIGHT_UNREAD)
-    rec["conductor_text"] = ("%s on %s (%s seat): %s, %d s, %s weighted tokens%s. %s. Output %s. READ: rimflow show %s.%s"
+    rec["conductor_text"] = None if hush else ("%s on %s (%s seat): %s, %d s, %s weighted tokens%s. %s. Output %s. READ: rimflow show %s.%s"
                              % (unit, item, seat, st, took, unmeasured if tokens is None else "{:,}".format(tokens), resumed,
                                 fulltext.clip(tail, 200, rec["out"]) or "-", rec["out"], item,
                                 (" OWED: " + owed + "." if owed else "") + "".join(" " + x + "." for x in refused)))
-    try:
-        path = conductor_line(rec["conductor_text"], now, log_path)
-        steps.append("conductor log " + path)
-    except Exception as e:  # noqa: BLE001
-        steps.append("conductor log FAILED: %s" % e)
-    said = "\n".join(x for x in [owed] + refused if x)      # the wake shows each on its own line
-    quiet = wake_skip(rec, said)
-    steps.append(quiet or wake_conductor(unit, st, rec["out"], item, seat, waker, said))
+    if not hush:
+        try:
+            path = conductor_line(rec["conductor_text"], now, log_path)
+            steps.append("conductor log " + path)
+        except Exception as e:  # noqa: BLE001
+            steps.append("conductor log FAILED: %s" % e)
+        quiet = wake_skip(rec, said)
+        steps.append(quiet or wake_conductor(unit, st, rec["out"], item, seat, waker, said))
     rec.pop("finish_owed", None)
     rec.update(status="finished", ended=ended, result=st, tokens=tokens, token_unit=RL.TOKEN_UNIT, steps=steps,
                cost_usd=usd if usd is not None else "UNMEASURED", cost_how=how, owed_close=owed,
@@ -3188,6 +3193,27 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
         rec["steps"] = steps
         write_record(rec)
     return 0, "FINISHED %s: %s" % (unit, "; ".join(steps))
+
+
+def self_closed(rec, st, got, said=""):
+    """-> the step line when the run's end reaches nobody, else None: it ended success, its clone's ledger shows its item
+    `done` by a close that this run wrote (the close event's role_unit), nothing is owed or refused (`said`), and its
+    last message is readable and names no LEFT OPEN: or OWED (run_end_wake.needs_hand). A failure, a stop, LEFT OPEN,
+    an item another run closed and an end whose ledger or report cannot be read still reach the Conductor
+    (design/specs/2026-12-01-slender-pipeline/gates/boundary.md: a run that closed its own ticket reports nothing)."""
+    if said or not str(st).startswith("success (") or not isinstance(got, dict) or got.get("state") != "done":
+        return None
+    closer = (got.get("rest") or {}).get("unit")
+    if not closer or closer != rec.get("unit"):
+        return None
+    try:
+        import run_end_wake as RW
+        rep = RW.report_of({"unit": rec.get("unit"), "result": rec.get("out")})
+        if RW.needs_hand({"state": st, "owed": said}, rep):
+            return None
+    except Exception:  # noqa: BLE001 - a report that cannot be read is no proof of a clean self-close
+        return None
+    return "quiet: it closed its own ticket %s; no Conductor log line and no wake (its item note stands)" % rec.get("item")
 
 
 def filing_refusal_lines(unit):

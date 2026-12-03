@@ -34,9 +34,9 @@ every branch without touching the live ledger, live runs, systemd units, `/proc`
   `close_fix` run. It is never guessed into a synthetic repair command.
 - **Unreadable run-record or lease stores:** When `runs_blind` or `it["run_hold_blind"]` is set, the tick cannot tell
   whether the closing run has ended. It reports `blind` and launches no close and no cold `close_fix` run.
-- **Live changes to `cli.py` from this ticket:** `src/RimMandrake/rimflow/cli.py` is held by job `gates_slim`. Until
-  `gates_slim` applies the exact change specified below, direct `cli.py close` refusals print their existing text; the
-  shared formatter `list_effect.same_run_refusal` is already in place for `cli.py` to call directly.
+- **Direct `cli.py close` refusals keep their own text.** Each one already names its path to pass (the command to
+  run, the flag to add). The Gates job weighed the change below on 2026-12-03 and did not make it: a second
+  `REFUSED (form)` block would repeat a repair that the text already names, and no failure was recorded.
 
 ## LIMITS
 
@@ -79,12 +79,12 @@ every branch without touching the live ledger, live runs, systemd units, `/proc`
   close-refusal hold check in `list_dispatch`, or omitting `REPAIR:` from `list_effect.same_run_refusal`) turns the
   corresponding assertions red while the fixed code passes green.
 
-## Exact change owed in `cli.py` (for `gates_slim`)
+## A change to `cli.py` that was weighed and not made
 
-`src/RimMandrake/rimflow/cli.py` is held by job `gates_slim`, so this ticket does not modify `cli.py`. To complete the
+When this page was written, `src/RimMandrake/rimflow/cli.py` was held by another job, so this ticket did not modify it. The change proposed to complete the
 same-run close refusal loop directly inside the `rimflow close` verb so every closing run immediately receives the
-canonical `REFUSED (form): ...` / `REPAIR: ...` return on stderr without losing any existing gate text, apply this
-exact change in `src/RimMandrake/rimflow/cli.py`:
+canonical `REFUSED (form): ...` / `REPAIR: ...` return on stderr without losing any existing gate text, was this
+change in `src/RimMandrake/rimflow/cli.py`:
 
 1. Add one small helper right above `cmd_close` (near line 3404 of `src/RimMandrake/rimflow/cli.py`):
 

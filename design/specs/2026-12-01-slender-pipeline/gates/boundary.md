@@ -25,6 +25,27 @@ Offline simulation: yes. Isolated ledger events, run records, wake inputs, and w
 readings decide these behaviors. Tests exercise the command paths without writes to the
 live ledger, starting runs or checking a live game.
 
+## The lease stays
+
+The lease stays, with its commands. It has a catch on the record: on 2026-11-30 a run on Archmagi took
+RIMMANDRAKE_OFFER_EARLY_LOOK_ON_VISUAL_MODS_HE_MAY_SKIP, its lease lapsed, and a SteveDesktop bundle took the item and
+built the same work again; the lease's `role_unit` (`work_bundle.lease_hold`) now stops that. Plan rail 4 keeps a check
+with a catch. `list_dispatch.py`, `codex_lane.py` and `work_bundle.py` read it. The cut moved to where it costs less:
+a launched run's claim prints one line that names its run, never the renew instruction that only a window follows
+(`cli._print_lease`). A window's claim still prints the renew line.
+
+## Built after the first cut (2026-12-03)
+
+Tests: `src/RimMandrake/rimflow/selftest_quiet_self_close.py`.
+
+- A run that ends success and whose item its own close made `done` (the close event's `role_unit`) writes no Conductor
+  log line and posts no wake (`detached_helper.self_closed`). Its record carries `quiet_end`, and the host end reader of
+  `run_host.py` and the SteveDesktop log check leave it out. Its item note stands. A failure, an open item, an item
+  another run closed, a filed remainder, a filing refusal, a last message that names LEFT OPEN: or OWED, and a last
+  message that cannot be read all still report.
+- The blind judge brief in `maturation.py` asks for "the fix is unknown after a real attempt, with the attempt and its
+  result", never three theories.
+
 ## Rule text owed
 
 - The filing gate reads new work tickets. A helper gives evidence when it hands off work
@@ -35,8 +56,6 @@ live ledger, starting runs or checking a live game.
 - Close takes a live promise from the changed timer or hook when it can. The same run
   repairs a refused close. Two consecutive failures of the fixed code reopen the promise.
 
-The blind judge brief in `maturation.py` still asks for three theories. Cards holds that file.
-Replace the clause there with “the fix is unknown after a real attempt, with the attempt and its result”.
 
 ## Does not survive
 
@@ -50,10 +69,10 @@ a successful self-close. A live promise that cannot be inferred still needs an e
   lease for pickup, joining a bundle, and close ownership. Router's `codex_lane.py`
   uses it for hand routing. The lease and its commands stay active while those readers
   require it. The pickup test races two real claim commands sharing one ledger.
-- Warm runs owns `detached_helper.py`, which writes the Conductor log before it calls
-  the wake writer. Both outputs need the same self-close test.
-- Shape owns the close-fix dispatch in `list_dispatch.py`. A manual close gives the
-  caller its repair. A close the tick refuses still follows its current dispatch path.
+- `detached_helper.py` writes the Conductor log and calls the wake writer; one self-close test reads both outputs.
+- A refused close returns to the closing run; a cold close-fix run starts only after the closing run ended
+  (`design/specs/2026-12-01-close-repaired-in-run/boundary.md`). A manual close's refusal names its repair in its
+  own words.
 - The confirmation check uses the dispatch checkout on the promise's named host.
   An unreadable revision leaves the failure pending. Baseline alarms without a recorded
   fix and the checks of the dispatcher's heartbeats keep their existing timing.

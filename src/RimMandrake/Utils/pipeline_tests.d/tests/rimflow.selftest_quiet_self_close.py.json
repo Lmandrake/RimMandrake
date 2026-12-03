@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_quiet_self_close.py",
+  "seconds": 6,
+  "inputs": [
+    "design/specs/2026-12-01-slender-pipeline/gates/boundary.md",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/run_end_wake.py",
+    "src/RimMandrake/rimflow/run_host.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/lease.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/acceptance/steve_ends_in_conductor_log_accept.py"
+  ],
+  "_why": "gates: quiet self-close, launched claim line, judge brief clause"
+}

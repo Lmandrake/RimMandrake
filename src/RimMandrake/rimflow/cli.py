@@ -1247,9 +1247,17 @@ def _take_lease(it, seat, now):
 
 
 def _print_lease(held):
+    """The lease lines. A launched run (RM_ROLE_UNIT) never renews, and needs not: the lanes leave its item while its run
+    record lives, and on another machine until its end note (work_bundle.lease_hold, run_holds). So it gets one true line,
+    not the renew instruction that a window follows."""
     if not held:
         return
     print("")
+    unit = (os.environ.get("RM_ROLE_UNIT") or "").strip()
+    if unit:
+        print("🔒 %s is held for the launched run %s while it runs: no renew is needed (lease token %s)."
+              % (held["id"], unit, held["token"]))
+        return
     for line in lease.instructions(held["id"], held["token"], held["expires"]):
         print(line)
 

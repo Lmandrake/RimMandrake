@@ -82,10 +82,11 @@ def env(seat="FOUNDRY", ttl=None, role_unit=None, now=None):
         e["RIMFLOW_LEASE_TTL"] = str(ttl)
     if now is not None:                              # the fake clock (model._clock): epoch seconds
         e["RIMFLOW_TEST_NOW"] = str(now)
-    if role_unit is not None:                        # "" = no launched run (a principal window); else that run's unit
-        e.pop("RM_ROLE_UNIT", None)
-        if role_unit:
-            e["RM_ROLE_UNIT"] = role_unit
+    # None or "" = no launched run (a window, whose claim prints the renew line these tests read); else that run's unit.
+    # The caller's own RM_ROLE_UNIT never leaks in: a launched run's claim prints no renew line (cli._print_lease).
+    e.pop("RM_ROLE_UNIT", None)
+    if role_unit:
+        e["RM_ROLE_UNIT"] = role_unit
     return e
 
 

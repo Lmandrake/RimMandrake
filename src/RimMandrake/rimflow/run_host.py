@@ -286,12 +286,14 @@ RELAY_HEAD = "DETACHED RUN ENDED"
 # budget: and the beat that relays a fresh end runs every 5 min (rm-run-alive.timer), 72 beats inside this window
 WAKE_WINDOW_S = 6 * 3600
 # The host's finished records since a time, with the run's report tail for a record that holds no line text (records
-# from before conductor_text). The host's own code reads them: one ssh, no model.
+# from before conductor_text). The host's own code reads them: one ssh, no model. A run that closed its own ticket
+# (its record's quiet_end, detached_helper.self_closed) is left out: it reports to nobody, here as on its own host.
 _ENDS_PY = (
     "import json,sys; sys.path.insert(0,'src/RimMandrake/rimflow'); import detached_helper as D, role_launch as RL\n"
     "out=[]\n"
     "for r in D.all_records():\n"
     "    if r.get('status')!='finished' or not isinstance(r.get('ended'),(int,float)) or r['ended']<%r: continue\n"
+    "    if r.get('quiet_end'): continue\n"
     "    x={k:r.get(k) for k in ('unit','item','seat','status','at','ended','result','tokens','out','owed_close',"
     "'filing_refusals','conductor_text')}\n"
     "    x['wake_step']=next((s for s in (r.get('steps') or []) if isinstance(s,str) and s.startswith('wake')),None)\n"
