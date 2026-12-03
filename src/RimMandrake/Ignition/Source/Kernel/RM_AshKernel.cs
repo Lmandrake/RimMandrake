@@ -12,12 +12,15 @@ namespace RimMandrake.Ignition
         public double X;
         public double Y;
         public double Mass;
+        /// <summary>Air steps aloft: the parcel's spread grows with it, as a smoke puff's does.</summary>
+        public double Age;
 
-        public AshParcel(double x, double y, double mass)
+        public AshParcel(double x, double y, double mass, double age = 0.0)
         {
             X = x;
             Y = y;
             Mass = mass;
+            Age = age;
         }
     }
 
@@ -35,6 +38,9 @@ namespace RimMandrake.Ignition
         /// <summary>Share of a parcel's mass that settles on the cell under it each air step. At ordinary wind (about one
         /// cell a step) most ash lands within about four cells, so a path beside a fire takes it and the far map does not.</summary>
         public const double SettleShare = 0.25;
+        /// <summary>Spread (cells squared) a parcel gains per air step: RM_PlumeKernel's puff spread law (0.20 * age), so ash
+        /// lands across the width of the smoke it rides with, not on a one-cell line.</summary>
+        public const double SpreadPerStep = 0.20;
         /// <summary>A parcel lighter than this lands whole where it is: it would add nothing a player can see, and it keeps
         /// the parcel list from growing with dust.</summary>
         public const double LandWholeMass = 0.002;
@@ -101,6 +107,7 @@ namespace RimMandrake.Ignition
                     WindSample w = windAt(p.X, p.Y);
                     p.X += DriftPerStrength * w.Vx;
                     p.Y += DriftPerStrength * w.Vy;
+                    p.Age += 1.0;
                     int x = (int)Math.Round(p.X), y = (int)Math.Round(p.Y);
                     if (x < 0 || y < 0 || x >= width || y >= height)
                     {
@@ -109,15 +116,15 @@ namespace RimMandrake.Ignition
                     }
                     double settle = p.Mass < LandWholeMass ? p.Mass : p.Mass * SettleShare;
                     p.Mass -= settle;
-                    if (exposed(x, y)) Lay(depth, y * width + x, settle, crossed);
-                    else LostMass += settle;
+                    Settle(depth, p.X, p.Y, p.Age, settle, exposed, crossed);
                     if (p.Mass <= 0) continue;
                     int i = y * width + x;
                     if (merged.TryGetValue(i, out int at))
                     {
                         AshParcel q = next[at];
                         double m = q.Mass + p.Mass;
-                        next[at] = new AshParcel((q.X * q.Mass + p.X * p.Mass) / m, (q.Y * q.Mass + p.Y * p.Mass) / m, m);
+                        next[at] = new AshParcel((q.X * q.Mass + p.X * p.Mass) / m, (q.Y * q.Mass + p.Y * p.Mass) / m, m,
+                                                 (q.Age * q.Mass + p.Age * p.Mass) / m);
                     }
                     else
                     {
@@ -142,6 +149,38 @@ namespace RimMandrake.Ignition
             return crossed;
         }
 
+        /// <summary>Lay `amount` around (x, y) over a Gaussian of variance SpreadPerStep * age: each share lands on its cell
+        /// when that cell is on the map and exposed, else it is lost (a roof, a wall top, off the map).</summary>
+        private void Settle(float[] depth, double x, double y, double age, double amount, Func<int, int, bool> exposed, List<int> crossed)
+        {
+            if (amount <= 0) return;
+            int cx = (int)Math.Round(x), cy = (int)Math.Round(y);
+            double v = SpreadPerStep * Math.Max(0.0, age);
+            if (v < 0.05)
+            {
+                if (cx >= 0 && cy >= 0 && cx < width && cy < height && exposed(cx, cy)) Lay(depth, cy * width + cx, amount, crossed);
+                else LostMass += amount;
+                return;
+            }
+            int r = (int)Math.Ceiling(2.0 * Math.Sqrt(v));
+            double sum = 0;
+            for (int dy = -r; dy <= r; dy++)
+                for (int dx = -r; dx <= r; dx++)
+                {
+                    double ex = cx + dx - x, ey = cy + dy - y;
+                    sum += Math.Exp(-(ex * ex + ey * ey) / (2.0 * v));
+                }
+            for (int dy = -r; dy <= r; dy++)
+                for (int dx = -r; dx <= r; dx++)
+                {
+                    double ex = cx + dx - x, ey = cy + dy - y;
+                    double share = amount * Math.Exp(-(ex * ex + ey * ey) / (2.0 * v)) / sum;
+                    int tx = cx + dx, ty = cy + dy;
+                    if (tx >= 0 && ty >= 0 && tx < width && ty < height && exposed(tx, ty)) Lay(depth, ty * width + tx, share, crossed);
+                    else LostMass += share;
+                }
+        }
+
         private void Lay(float[] depth, int i, double amount, List<int> crossed)
         {
             if (amount <= 0) return;
@@ -163,6 +202,20 @@ namespace RimMandrake.Ignition
         }
 
         public static bool ShouldReveal(double depth) => depth <= RevealDepth;
+
+        /// <summary>A plant under this much growth is very small (a seedling: less than a quarter grown, as a player reads it).</summary>
+        public const double VerySmallGrowth = 0.25;
+
+        /// <summary>Whether ash of `depth` hides a plant (plan.md: ordinary ash leaves grass visible, hides very small plants;
+        /// deep ash hides low plants). A plant with a vanilla show-through depth (ThingDef.hideAtSnowOrSandDepth below 1:
+        /// grass, bushes) hides above it, as under snow and sand. One with none (a crop) hides under visible ash only while
+        /// very small. A tree never hides.</summary>
+        public static bool HidesPlant(double depth, double vanillaHideDepth, bool tree, double growth, double visibleDepth)
+        {
+            if (tree) return false;
+            if (vanillaHideDepth < 1.0) return depth > vanillaHideDepth;
+            return growth < VerySmallGrowth && depth >= visibleDepth;
+        }
 
         /// <summary>What ash buries: a spawned, haulable item lying in the open. Never a pawn, plant or building, a thing
         /// that vanishes when dropped, a stack a pawn has reserved (it is being carried off), or anything under a roof.</summary>

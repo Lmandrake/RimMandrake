@@ -47,6 +47,31 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(e > 10 * Math.Max(w, 1e-9) && e > 10 * Math.Max(n, 1e-9),
                     $"downwind beats upwind and crosswind: east {e:G4} west {w:G4} north {n:G4}");
             });
+            // bar ash (sc_ash b6: stacks one cell off the downwind line got no ash, no mound, no path cost): ash spreads
+            // across the width of the smoke it rides with (RM_PlumeKernel's puff spread law), not along a one-cell line
+            t.RunCase("ash/lands_across_the_smoke_width", () =>
+            {
+                var k = new RM_AshKernel(W, H);
+                var d = new float[W * H];
+                Run(k, d, 10, 15, 0.1, 60, new WindSample(RM_WindLevels.Ordinary, 0));      // toward +x
+                double line = d[15 * W + 14], side = Math.Min(d[14 * W + 14], d[16 * W + 14]);
+                TestRunner.AssertTrue(line > 0 && side >= 0.4 * line,
+                    $"a cell one off the line, four downwind, takes a share like the line's: line {line:G4} side {side:G4}");
+                TestRunner.AssertNear(d[14 * W + 14], d[16 * W + 14], 1e-4, "the spread is even either side of the line");
+                TestRunner.AssertTrue(d[10 * W + 14] < 0.1 * line, "five cells off the line stays nearly clean");
+            });
+            // bar ash (sc_ash b6: no plant was ever hidden): ordinary ash leaves grass visible, hides a very small plant, and
+            // deep ash hides a low plant; vanilla's own show-through depth (hideAtSnowOrSandDepth, grass and bushes 0.5) decides
+            t.RunCase("ash/hides_small_and_low_plants_never_grass_under_ordinary_ash", () =>
+            {
+                const double visible = 0.03, none = 99999.0;
+                TestRunner.AssertTrue(!RM_AshKernel.HidesPlant(0.3, 0.5, false, 0.15, visible), "ordinary ash leaves the grass visible");
+                TestRunner.AssertTrue(RM_AshKernel.HidesPlant(0.3, none, false, 0.15, visible), "the same ash covers a very small seedling");
+                TestRunner.AssertTrue(!RM_AshKernel.HidesPlant(0.3, none, false, 0.6, visible), "a grown crop shows through");
+                TestRunner.AssertTrue(RM_AshKernel.HidesPlant(0.8, 0.5, false, 0.15, visible), "deep ash hides a low plant");
+                TestRunner.AssertTrue(!RM_AshKernel.HidesPlant(5.0, none, true, 0.1, visible), "a tree never hides");
+                TestRunner.AssertTrue(!RM_AshKernel.HidesPlant(0.01, none, false, 0.15, visible), "unseen dust hides nothing");
+            });
             t.RunCase("ash/follows_a_wind_turn", () =>
             {
                 var k = new RM_AshKernel(W, H);

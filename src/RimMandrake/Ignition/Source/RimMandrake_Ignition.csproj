@@ -51,6 +51,7 @@
     <Compile Include="Game\Blast.cs" />
     <Compile Include="Game\Comps.cs" />
     <Compile Include="Game\Cover.cs" />
+    <Compile Include="Game\DunesAdapter.cs" />
     <Compile Include="Game\Fan.cs" />
     <Compile Include="Game\Fire.cs" />
     <Compile Include="Game\FireOrders.cs" />

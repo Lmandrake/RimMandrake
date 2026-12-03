@@ -84,4 +84,30 @@ namespace RimMandrake.Ignition
             __instance.TryGetComp<RM_CompBreathingWatch>()?.NoteDeath(RM_IgnitionMapComponent.Of(__state));
         }
     }
+
+    /// <summary>Ash on a cell slows walking as the same depth of snow or sand does (the cost RM_IgnitionMapComponent keeps).</summary>
+    [HarmonyPatch(typeof(Verse.AI.PathGrid), nameof(Verse.AI.PathGrid.CalculatedCostAt))]
+    public static class Patch_PathGrid_CalculatedCostAt_Ash
+    {
+        public static void Postfix(Verse.AI.PathGrid __instance, IntVec3 c, ref int __result)
+        {
+            if (__result >= 10000 || __instance.def == null || __instance.def.flying) return;
+            RM_IgnitionMapComponent m = RM_IgnitionMapComponent.OfFast(__instance.map);
+            if (m == null) return;
+            int a = m.AshPathCostAt(c);
+            if (a > __result) __result = a;
+        }
+    }
+
+    /// <summary>A plant the ash hides is not drawn (it stays alive in its real growth state).</summary>
+    [HarmonyPatch(typeof(Plant), nameof(Plant.Print))]
+    public static class Patch_Plant_Print_AshHides
+    {
+        public static bool Prefix(Plant __instance)
+        {
+            if (!__instance.Spawned) return true;
+            RM_IgnitionMapComponent m = RM_IgnitionMapComponent.OfFast(__instance.Map);
+            return m == null || !m.AshHidesPlantAt(__instance.Position);
+        }
+    }
 }

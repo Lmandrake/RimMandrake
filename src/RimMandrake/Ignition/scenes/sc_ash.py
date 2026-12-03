@@ -86,6 +86,7 @@ def collect(s, rd):
         rd.read("t0.%s.count" % k, "p" + k, "stackCount")
     for k in ("seedling", "grass", "bush"):
         rd.read("t0.%s.growth" % k, k, "growthInt")
+    rd.read("t0.bush.hide", "bush", "def.hideAtSnowOrSandDepth")
     W.things(s, rd, "t0.R.loose", PAY["R"][1], "Steel", 1)
 
     def rings(ph):
@@ -173,8 +174,12 @@ def decide(readings):
     R = K.Rows(readings)
     R.staged("staged_stacks", "the marked stacks have their counts (A, B, C, R, S1, S2)",
              lambda *c: all(x > 0 for x in c), *["t0.%s.count" % k for k in ("A", "B", "C", "R", "S1", "S2")])
+    # repair 2026-12-03 (b6: every placed plant starts at vanilla's growth 0.15, and the scene library sets no growth): the
+    # bush is a LOW plant, judged by its own vanilla show-through depth (below 1), never by its size, so "deep ash hides
+    # the bush" cannot pass on the very-small rule
     R.staged("staged_seedling", "the potato is a very small seedling (less than a quarter grown, the growth a player reads) "
-             "and the bush is grown further", lambda sd, b: sd < 0.25 and b > sd, "t0.seedling.growth", "t0.bush.growth")
+             "and the bush is a low plant with its own show-through depth", lambda sd, h: sd < 0.25 and h < 1.0,
+             "t0.seedling.growth", "t0.bush.hide")
     R.staged("staged_sand", "each sand fixture buried its meal in one Moving Dunes cache (P2)",
              lambda c2, c1, l2, l1: len(c2) == 1 and len(c1) == 1 and l2 == [] and l1 == [],
              "P2.S2.cache", "P2.S1.cache", "P2.S2.loose", "P2.S1.loose")
@@ -240,7 +245,7 @@ def _good():
     for k in IDS:
         g[_tid(k)] = IDS[k]
         g["t0.%s.count" % k] = CNT[k]
-    g.update({"t0.seedling.growth": 0.05, "t0.grass.growth": 0.6, "t0.bush.growth": 0.6, "t0.R.loose": ["thing:Steel104"]})
+    g.update({"t0.seedling.growth": 0.05, "t0.grass.growth": 0.6, "t0.bush.growth": 0.6, "t0.bush.hide": 0.5, "t0.R.loose": ["thing:Steel104"]})
     g.update({"P1.ringE": [0.30, 0.25, 0.2], "P1.ringW": [0.02, 0.01, 0.0], "P1.ringN": [0.05, 0.03, 0.02],
               "P1.ringS": [0.05, 0.03, 0.02], "P1.lane_roof": [0.0, 0.0, 0.0], "P1.lane_open": [0.1, 0.1, 0.08]})
     g.update({"P2.ringE": [0.35, 0.28, 0.22], "P2.ringW": [0.03, 0.01, 0.0], "P2.ringN": [0.6, 0.5, 0.4],

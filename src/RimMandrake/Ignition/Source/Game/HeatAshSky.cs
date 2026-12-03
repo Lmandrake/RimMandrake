@@ -325,23 +325,57 @@ namespace RimMandrake.Ignition
                 IntVec3 c = CellOf(i);
                 if (c.GetFirstThing(map, ThingDefOf.Filth_Ash) == null) FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash);
             }
+            var look = new HashSet<int>(ash.AshCells);
+            look.UnionWith(ashSurface);
+            foreach (int i in look) UpdateAshSurfaceAt(i);
+        }
+
+        /// <summary>Cells whose ash adds path cost or hides a plant now (so a cleared cell is set back).</summary>
+        private readonly HashSet<int> ashSurface = new HashSet<int>();
+
+        public int AshPathCostAt(IntVec3 c) => ashPathCost != null && c.InBounds(map) ? ashPathCost[Idx(c)] : 0;
+        public bool AshHidesPlantAt(IntVec3 c) => ashHidesPlant != null && c.InBounds(map) && ashHidesPlant[Idx(c)];
+
+        /// <summary>The actual ash surface for movement and drawing (plan.md): the path cost vanilla gives the same depth of
+        /// snow or sand (WeatherBuildupUtility), and the plant hidden when RM_AshKernel.HidesPlant says so.</summary>
+        private void UpdateAshSurfaceAt(int i)
+        {
+            IntVec3 c = CellOf(i);
+            float d = ashDepth[i];
+            int cost = WeatherBuildupUtility.MovementTicksAddOn(WeatherBuildupUtility.GetBuildupCategory(d));
+            if (cost != ashPathCost[i])
+            {
+                ashPathCost[i] = cost;
+                map.pathing.RecalculatePerceivedPathCostAt(c);
+            }
+            Plant p = c.GetPlant(map);
+            bool hide = p != null && RM_AshKernel.HidesPlant(d, p.def.hideAtSnowOrSandDepth, p.def.plant != null && p.def.plant.IsTree,
+                                                            p.Growth, AshVisibleDepth);
+            if (hide != ashHidesPlant[i])
+            {
+                ashHidesPlant[i] = hide;
+                map.mapDrawer.MapMeshDirty(c, MapMeshFlagDefOf.Things);
+            }
+            if (cost > 0 || hide) ashSurface.Add(i);
+            else ashSurface.Remove(i);
         }
 
         private void ExposeAsh()
         {
             LookFloats(ref ashDepth, "ashDepth", N);
             LookFloats(ref sootDepth, "ashSootDepth", N);
-            List<float> px = null, py = null, pm = null;
+            List<float> px = null, py = null, pm = null, pa = null;
             double lost = 0;
             if (Scribe.mode == LoadSaveMode.Saving && ash != null)
             {
-                px = new List<float>(); py = new List<float>(); pm = new List<float>();
-                foreach (AshParcel p in ash.Parcels) { px.Add((float)p.X); py.Add((float)p.Y); pm.Add((float)p.Mass); }
+                px = new List<float>(); py = new List<float>(); pm = new List<float>(); pa = new List<float>();
+                foreach (AshParcel p in ash.Parcels) { px.Add((float)p.X); py.Add((float)p.Y); pm.Add((float)p.Mass); pa.Add((float)p.Age); }
                 lost = ash.LostMass;
             }
             Scribe_Collections.Look(ref px, "ashParcelX", LookMode.Value);
             Scribe_Collections.Look(ref py, "ashParcelZ", LookMode.Value);
             Scribe_Collections.Look(ref pm, "ashParcelMass", LookMode.Value);
+            Scribe_Collections.Look(ref pa, "ashParcelAge", LookMode.Value);
             Scribe_Values.Look(ref lost, "ashLostMass");
             List<DeclaredAshFall> falls = Scribe.mode == LoadSaveMode.Saving ? new List<DeclaredAshFall>(ashFalls.Values) : null;
             Scribe_Collections.Look(ref falls, "ashFalls", LookMode.Deep);
@@ -350,7 +384,7 @@ namespace RimMandrake.Ignition
                 if (ash == null) InitAsh();
                 var parcels = new List<AshParcel>();
                 if (px != null && py != null && pm != null)
-                    for (int k = 0; k < px.Count && k < py.Count && k < pm.Count; k++) parcels.Add(new AshParcel(px[k], py[k], pm[k]));
+                    for (int k = 0; k < px.Count && k < py.Count && k < pm.Count; k++) parcels.Add(new AshParcel(px[k], py[k], pm[k], pa != null && k < pa.Count ? pa[k] : 0f));
                 ash.LoadState(new AshSnapshot { Parcels = parcels, LostMass = lost });
                 ash.RebuildCells(ashDepth);
                 ashFalls.Clear();

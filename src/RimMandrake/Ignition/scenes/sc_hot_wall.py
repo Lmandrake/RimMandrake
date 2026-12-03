@@ -56,7 +56,9 @@ CAMPFIRE = (14, 24)
 NEAR_PAWN, FOIL = (11, 4), (3, 14)
 TOUCH = {"stone": (11, 6), "metal": (11, 17)}
 DISTANT, MILD_FUEL = (7, 5), (11, 24)
-FAR_AIR = [(11, 5), (10, 5), (11, 16), (10, 16)]
+# far-side air readers three cells off each run's touch fuel (repair 2026-12-03, b8: the reader at (10, 16) stood diagonal
+# to the metal run's touch log, which the wall's heat lit at +2220 as the bar wants, and read that fire's own smoke 0.027)
+FAR_AIR = [(11, 3), (10, 3), (11, 14), (10, 14)]
 # cool at +30000: the three trees light one another in turn and each burns the wood fuel's whole time (b5 read: all three
 # still burning at +15000; repair 2026-12-03)
 PHASES = (("early", 120), ("hot", 2500), ("cool", 30000))

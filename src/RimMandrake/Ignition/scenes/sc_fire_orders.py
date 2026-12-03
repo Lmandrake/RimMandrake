@@ -147,7 +147,11 @@ def collect(s, rd):
         b.place("Fire", rd.at(GRASS_B))
     s.act.job("t_floating", "RM_ThrowBurningRag", cell=rd.at(FLOAT))
     K.play(s, 150)   # the throw's 45-tick wind-up and its ~30-tick flight (repair 2026-12-03: 60 read before it landed)
-    rd.map_field("staged.float_lit", "spillLitTick", FLOAT)
+    for _ in range(8):   # the thrower may first walk to its throw cell (repair 2026-12-03, b8: unlit at +150, its fire stood after)
+        got = rd.map_field("staged.float_lit", "spillLitTick", FLOAT)
+        if got.get("state") == K.OK and (got.get("v") if got.get("v") is not None else -1) >= 0:
+            break
+        K.play(s, 60)
     s.act.job("w_grass", "RM_WetGround", cell=rd.at(GRASS_A))
     s.act.job("w_float", "RM_WetGround", cell=rd.at(FLOAT))
     for p in SAMPLES:

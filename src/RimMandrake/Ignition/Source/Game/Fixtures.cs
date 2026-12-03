@@ -197,6 +197,19 @@ namespace RimMandrake.Ignition
                             if (c.InBounds(parent.Map)) GasUtility.AddGas(c, parent.Map, GasType.RotStink, 120);
                     applied = true;
                     break;
+                case "SandCache":
+                    // vanilla sand 1.0 on its 3 x 3, and the loose stack directly north buried through Moving Dunes' public burial
+                    if (!afterLoad && !done)
+                    {
+                        foreach (IntVec3 c in Rect()) parent.Map.sandGrid?.SetDepth(c, 1f);
+                        IntVec3 north = parent.Position + IntVec3.North;
+                        var loose = new List<Thing>();
+                        foreach (Thing th in north.GetThingList(parent.Map)) if (th.def.category == ThingCategory.Item) loose.Add(th);
+                        RM_DunesAdapter.Bury(north, parent.Map, loose, 1f);
+                        done = true;
+                    }
+                    applied = true;
+                    break;
                 case "BlastReplay":
                     if (!afterLoad && !done)
                     {
