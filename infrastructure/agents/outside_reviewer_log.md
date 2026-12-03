@@ -1798,3 +1798,9 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: two sessions in a row left with no landed commit and no new log entry
 - machine: MT-515497
+
+## RIMMANDRAKE_READ_FIX_AD85FA3928_WITH_FRESH_EYES   2026-12-02 17:02 PST
+- result: LANDED
+- sha: 1adb157d417debfd079cfbaba4fb09078fe9f9a3
+- outcome check: holds
+- machine: MT-515497 (slot-2)
