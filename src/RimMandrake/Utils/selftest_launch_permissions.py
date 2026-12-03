@@ -92,6 +92,22 @@ def t_a_launch_without_the_flag_is_red():
           py('"""claude -p --model opus "x" """\nraise E("claude -p timed out after 3s")\nh = "pinned judge model (claude --model)"') == [])
 
 
+def t_shell_commands_keep_their_own_options():
+    line = 'claude -p "first"; claude -p "second; still second" %s --effort high' % F
+    check("each shell command keeps its own permission and effort options",
+          sh(line) == [L, S] and [v for _ln, v in LP.shell_effort_sites(line)] == [LP.E_NO, LP.E_YES],
+          (sh(line), LP.shell_effort_sites(line)))
+
+
+def t_flag_removal_reads_json_argv():
+    with tempfile.TemporaryDirectory() as d:
+        path = "launch.json"
+        with open(os.path.join(d, path), "w", encoding="utf-8") as f:
+            json.dump({"argv": ["claude", "-p", "go", F]}, f)
+        check("the JSON argv begins green", [r[2] for r in LP.scan(d, paths=[path])] == [S])
+        check_flag_removal(d, path)
+
+
 def t_a_closed_tool_list_is_its_own_answer():
     check("a closed --tools list reads WALLED", py('run(["claude", "-p", q, "--tools", ""])') == [W])
     check("auth status and /usage are no session", py('run(["claude", "auth", "status"])\nrun(["claude", "-p", "/usage"])') == [N, N])
@@ -215,12 +231,15 @@ def t_every_launch_specification_in_this_tree():
     mut = src.replace("--permission-mode bypassPermissions\"", "--permission-mode default\"", 1)
     check("that template alone changed to default reads LACKS", (at, L) in {(l, v) for l, v, _w in LP.Py(mut, path).sites()})
 
-    root = LP.ROOT
     for p in sorted({r[0] for r in rows if r[2] == S}):
-        with open(os.path.join(root, p), encoding="utf-8") as f:
-            mut = f.read().replace(F, "--verbose").replace("--permission-mode bypass", "--x bypass")
-        vs = [v for _l, v, _w in (LP.Py(mut, p).sites() if p.endswith(".py") else LP.shell_sites(mut))]
-        check("with its flag taken out, %s is red" % p, S not in vs and L in vs, vs)
+        check_flag_removal(LP.ROOT, p)
+
+
+def check_flag_removal(root, p):
+    with open(os.path.join(root, p), encoding="utf-8") as f:
+        mut = f.read().replace(F, "--verbose").replace("--permission-mode bypass", "--x bypass")
+    vs = [v for _l, v, _w, _e in LP.source_sites(p, mut, LP.wanted(p))]
+    check("with its flag taken out, %s is red" % p, S not in vs and L in vs, vs)
 
 
 def t_the_ssh_probe_is_plain_text():
@@ -246,7 +265,8 @@ def t_the_ssh_probe_is_plain_text():
 
 
 def main():
-    for t in (t_a_launch_without_the_flag_is_red, t_a_closed_tool_list_is_its_own_answer, t_a_route_it_cannot_read_is_named,
+    for t in (t_a_launch_without_the_flag_is_red, t_shell_commands_keep_their_own_options,
+              t_flag_removal_reads_json_argv, t_a_closed_tool_list_is_its_own_answer, t_a_route_it_cannot_read_is_named,
               t_an_exception_carries_its_reason, t_installed_and_running, t_the_one_launcher_adds_a_forgotten_flag,
               t_the_ssh_probe_is_plain_text, t_every_launch_specification_in_this_tree):
         t()

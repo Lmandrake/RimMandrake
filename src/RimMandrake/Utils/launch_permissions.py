@@ -327,6 +327,25 @@ def shell_effort_sites(src, unit=False):
     return [(ln, E_YES if e else E_NO) for ln, v, _w, e in _shell_sites(src, unit) if v != NOSESSION and e is not None]
 
 
+def shell_command_spans(line):
+    """Yield spans separated by unquoted, unescaped semicolons."""
+    start, quote, escaped = 0, None, False
+    for i, char in enumerate(line):
+        if escaped:
+            escaped = False
+        elif char in "\\`" and quote != "'":
+            escaped = True
+        elif quote:
+            if char == quote:
+                quote = None
+        elif char in "'\"":
+            quote = char
+        elif char == ";":
+            yield start, i
+            start = i + 1
+    yield start, len(line)
+
+
 def _shell_sites(src, unit=False):
     src = re.sub(r"(?s)<#.*?#>", lambda m: "\n" * m.group(0).count("\n"), src)     # a PowerShell comment block
     joined = re.sub(r"[\\`]\n\s*", " ", src)
@@ -340,8 +359,10 @@ def _shell_sites(src, unit=False):
     for i, ln in enumerate(joined.splitlines(), 1):
         if ln.lstrip().startswith(("#", "echo ", "::", "rem ")) or (unit and not re.match(r"\s*Exec\w*=", ln)):
             continue
-        for m in rx.finditer(ln):
-            out.append((i, text_verdict(ln[m.start():]), "command line", text_effort(ln[m.start():])))
+        for start, end in shell_command_spans(ln):
+            for m in rx.finditer(ln, start, end):
+                cmd = ln[m.start():end]
+                out.append((i, text_verdict(cmd), "command line", text_effort(cmd)))
     return out
 
 
@@ -430,18 +451,31 @@ def read_one4(root, p, kind, loader=None):
         return [(0, BLIND, type(e).__name__, None)] if kind != "?" else []
     if not MAYBE.search(src) or not (TOKEN.search(src) or NAMES_PROGRAM.search(src)):
         return []
-    if kind == "?":
-        kind = ".py" if "python" in src[:60] else ".sh" if src.startswith("#!") else None
-        if not kind:
-            return []
+    kind = source_kind(src, kind)
+    if not kind:
+        return []
     try:
-        got = {".py": lambda: Py(src, p, loader)._sites(), ".sh": lambda: _shell_sites(src, p.endswith(".service")), ".cs": lambda: _cs_sites(src),
-               ".json": lambda: _json_sites(src)}[kind]()
+        got = source_sites(p, src, kind, loader)
     except (SyntaxError, ValueError) as e:
         return [(0, BLIND, "%s: %s" % (type(e).__name__, e), None)] if NAMES_PROGRAM.search(src) else []
     if not got and kind != ".json" and p not in NO_LAUNCH and NAMES_PROGRAM.search(code_lines(p, src)):
         got = [(0, BLIND, "the file names the Claude program and no launch could be read in it", None)]
     return got
+
+
+def source_kind(src, kind):
+    if kind != "?":
+        return kind
+    return ".py" if "python" in src[:60] else ".sh" if src.startswith("#!") else None
+
+
+def source_sites(path, src, kind, loader=None):
+    """Read launch sites from source with the same format dispatch as the repository scan."""
+    kind = source_kind(src, kind)
+    if not kind:
+        return []
+    return {".py": lambda: Py(src, path, loader)._sites(), ".sh": lambda: _shell_sites(src, path.endswith(".service")),
+            ".cs": lambda: _cs_sites(src), ".json": lambda: _json_sites(src)}[kind]()
 
 
 def scan(root=ROOT, paths=None):
