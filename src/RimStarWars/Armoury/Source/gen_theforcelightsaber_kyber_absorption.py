@@ -65,6 +65,7 @@ import sys
 import xml.etree.ElementTree as ET
 # ART_VERSION_WRANGLING_1: texture PNGs are written only through the art ledger (artwrite.py).
 import atexit as _atexit, pathlib as _pathlib, sys as _sys  # noqa: E401
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 _sys.path.insert(0, next(str(_p / 'RimMandrake' / 'Utils' / 'art') for _p in _pathlib.Path(__file__).resolve().parents if _p.name == 'src'))
 from artwrite import TextureWriter as _TextureWriter  # noqa: E402
 from donor_class_guard import guard_element  # noqa: E402
@@ -259,8 +260,9 @@ def main():
     if not os.path.isfile(about):
         R.warn("About.xml not found at %s -- ABORTING" % about)
         sys.exit(1)
-    about_text = open(about, "r", encoding="utf-8-sig").read()
-    if EXPECTED_PACKAGE_ID not in about_text:
+    with open(about, "r", encoding="utf-8-sig") as f:
+        about_text = f.read()
+    if EXPECTED_PACKAGE_ID.lower() not in about_text.lower():
         R.warn("About.xml at %s does not contain expected packageId %r -- ABORTING" % (about, EXPECTED_PACKAGE_ID))
         sys.exit(1)
     R.note("confirmed workshop folder %s is packageId %s" % (WORKSHOP_FOLDER, EXPECTED_PACKAGE_ID))
