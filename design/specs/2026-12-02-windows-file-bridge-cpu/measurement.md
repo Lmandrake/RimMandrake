@@ -22,6 +22,36 @@ and everything else 1.4 %.
 
 All three named callers together stand for about 0.6 of the 0.79 cores that dllhost.exe used in the window.
 
+## The list with counts (Archmagi, 10:38 to 10:48 AM PST)
+
+The sampler swept every task 57,371 times in 600 s and found a task waiting on the file server 141,315 times: a mean
+of 2.46 tasks waiting at any moment. These are samples of waiting, not counts of calls: no call counter runs on
+Archmagi without root (see "How it was measured"). Groups: A mirror refresh, B Lodestar sweep, C RimMandrake pipeline
+ticks and tools, D Claude Code CLIs, E RimMandrake tree-check selftests, F other. The 20 largest programs:
+
+| program | processes | samples in a 9P wait | share | group |
+|---|---|---|---|---|
+| `git --git-dir=/home/mandrake/rm/mirror.git` | 1 | 40866 | 28.9 % | A |
+| `dev/Lodestar/bin/sync.py` | 1 | 28831 | 20.4 % | B |
+| `claude` | 9 | 11332 | 8.0 % | D |
+| `src/RimMandrake/Utils/testq/selftest_ask_lane.py` | 2 | 9796 | 6.9 % | E |
+| `src/RimMandrake/rimflow/maturation_dispatch.py` | 10 | 7212 | 5.1 % | C |
+| `src/RimMandrake/Utils/maturation_now.py` | 10 | 3747 | 2.7 % | C |
+| `src/RimMandrake/Utils/testq/testq.py` | 42 | 3717 | 2.6 % | C |
+| `git pack-objects` | 1 | 2812 | 2.0 % | B |
+| `facing_scale_lint.py` | 1 | 2409 | 1.7 % | C |
+| `src/RimMandrake/Utils/testq/coverage.py` | 6 | 1965 | 1.4 % | C |
+| `git -C` | 21 | 1927 | 1.4 % | B |
+| `src/RimMandrake/Utils/telemetry/pull_games.py` | 10 | 1558 | 1.1 % | C |
+| `src/RimMandrake/Utils/findings_fold.py` | 5 | 1378 | 1.0 % | C |
+| `src/RimMandrake/Utils/testq/ingest.py` | 5 | 1364 | 1.0 % | C |
+| `2.1.331` | 1 | 1304 | 0.9 % | D |
+| `src/RimMandrake/Utils/codebase_now.py` | 1 | 1187 | 0.8 % | C |
+| `src/RimMandrake/Utils/ops_watch.py` | 11 | 1169 | 0.8 % | C |
+| `src/RimMandrake/Utils/account_plan.py` | 2 | 1159 | 0.8 % | C |
+| `src/RimMandrake/rimflow/selftest_dispatch_pilot_holder.py` | 1 | 1078 | 0.8 % | E |
+| `src/RimMandrake/Utils/ops_core/testing_metrics.py` | 1 | 1072 | 0.8 % | C |
+
 ## What dllhost.exe is [measured]
 
 - On Archmagi, process 23580 runs `C:\Windows\system32\DllHost.exe /Processid:{DFB65C4C-B34F-435D-AFE9-A86218684AA8}`.
