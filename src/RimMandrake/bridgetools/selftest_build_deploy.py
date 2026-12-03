@@ -117,6 +117,36 @@ def foreign_checkout_status(B, tmp):
         B.REPO_ROOT, B.PROJECT = saved
 
 
+def build_compiles_against_the_game_it_deploys_to(B, tmp):
+    """A build for a named game compiles against that game's own install (its Assembly-CSharp), never Steam's: on
+    2026-12-03 Steam replaced ArchBig's install with 1.7 and `build.py --apply --instance ArchSmall` failed with
+    "Assembly-CSharp.dll not found" in Steam's folder (RIMMANDRAKE_CLASSIFY_FLIGHT_FRAME_GAPS_OFF_CAMERA). Game a keeps
+    the csproj's default (Steam's install)."""
+    W = getattr(B, "winbuild", None)
+    if W is None or not B.STAGED:
+        check(False, "build_compiles_against_the_game_it_deploys_to", "build.py is not on the staged route here (needs WSL)")
+        return
+    saved = (W.stage_build, B.ARTIFACT_DIR, B.src_hash_prop, B.GAME, B.GAME_ROOT, os.environ.pop("RM_STEAMAPPS", None))
+    got = {}
+    try:
+        B.ARTIFACT_DIR = os.path.join(tmp, "art_for_game")
+        B.src_hash_prop = lambda: "-p:JawaSrcHash=selftest"
+        W.stage_build = lambda proj, cfg, extra, *a, **k: (got.setdefault(B.GAME, list(extra)), (0, {}))[1]
+        root_b = os.path.join(tmp, "game_b")
+        os.makedirs(os.path.join(root_b, "RimWorldWin64_Data", "Managed"))
+        open(os.path.join(root_b, "RimWorldWin64_Data", "Managed", "Assembly-CSharp.dll"), "wb").write(b"MZ")
+        for game, root in (("b", root_b), ("a", os.path.join(tmp, "steam_game"))):
+            B.GAME, B.GAME_ROOT = game, root
+            B.build_staged(False, False)
+        dirs = {g: [x for x in extra if x.startswith("-p:RimWorldDir=")] for g, extra in got.items()}
+        check(dirs.get("b") == ["-p:RimWorldDir=%s" % W.win(root_b)] and dirs.get("a") == [],
+              "build_compiles_against_the_game_it_deploys_to", dirs)
+    finally:
+        W.stage_build, B.ARTIFACT_DIR, B.src_hash_prop, B.GAME, B.GAME_ROOT = saved[:5]
+        if saved[5] is not None:
+            os.environ["RM_STEAMAPPS"] = saved[5]
+
+
 def game_a_deploy_ignores_game_b(B):
     """A game-b process never maps game a's companion (each game has its own install and BridgeTools), so with game b up
     and game a down, game a's deploy is not refused (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_FOUR: the
@@ -311,6 +341,7 @@ def main():
         code, out = run(B, dll, apply_it=False)
         check("JawaBench.Old.dll" in out, "plan_names_stale_siblings", out[-200:])
         clean_waits_for_stage_lock(B, tmp)
+        build_compiles_against_the_game_it_deploys_to(B, tmp)
         foreign_checkout_status(B, tmp)
         game_a_deploy_ignores_game_b(B)
         own_take_is_no_hold(B)
