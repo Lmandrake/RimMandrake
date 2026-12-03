@@ -28,6 +28,8 @@ check("decon: fell and held: PASS", W.decon_verdict(b, a, False, "Thing_Human7")
 check("can-fail decon: no descent: FAIL", W.decon_verdict(b, b, False, "Thing_Human7")[0] == "FAIL")
 check("decon: cover still there = nobody did the job: UNMEASURED/SITE", W.decon_verdict(b, a, True, "Human7") == ("UNMEASURED", "SITE"))
 check("decon: rider already held before: UNMEASURED", W.decon_verdict(a, a, False, "Human7")[0] == "UNMEASURED")
+check("decon: missing descents: UNMEASURED/HARNESS",
+      W.decon_verdict(T("TRAP pos=1,1 held=False"), T("TRAP pos=1,1 held=True last=Human7"), False, "Human7") == ("UNMEASURED", "HARNESS"))
 L = lambda r: T("LADDER present=True raised=%s" % r)  # noqa: E731
 check("ladder raised as wanted: PASS", W.ladder_wait_verdict(L("True"), True)[0] == "PASS")
 check("can-fail ladder: not raised: FAIL", W.ladder_wait_verdict(L("False"), True)[0] == "FAIL")
@@ -143,5 +145,10 @@ rows = {r["id"]: r for r in json.load(open(out))["rows"]}
 check("fixed rig (mock): coupling (1,1) on both reels, linked, levelled",
       all(list(map(list, r["detail"]["coupling"])) == [[1, 1], [1, 1]] and r["detail"]["linked"] for r in rows.values())
       and rows["PONDS_HOSE_LEVEL"]["detail"]["moves"] > 0)
+for target in ("TRAVEL_FLYER_FREE_ON_FLOOR", "TANKS_APART_HOLD"):
+    out_only = os.path.join(tmp, "wg_only_%s.json" % target)
+    with contextlib.redirect_stdout(io.StringIO()):
+        W.main(["--mock", out_only, "--only", target])
+    check("--only %s writes just that row" % target, [r["id"] for r in json.load(open(out_only))["rows"]] == [target])
 print("%d FAIL" % len(fails))
 sys.exit(1 if fails else 0)
