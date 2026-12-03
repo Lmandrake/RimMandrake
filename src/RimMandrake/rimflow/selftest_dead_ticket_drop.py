@@ -21,6 +21,8 @@ for _p in (HERE, UTILS):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
+
 import time_budget  # noqa: E402
 import dead_ticket_drop as D  # noqa: E402
 
@@ -107,6 +109,7 @@ def _dead_map(res):
 
 def t_every_named_path_gone_proves_dead_live_path_kept():
     tree = {
+        "publish",
         "src/RimMandrake/rimflow/live_tool.py",
         "src/RimMandrake/Utils/sub/helper.py",
         "design/specs/2026-12-01-slender-pipeline/report.md",
@@ -128,6 +131,9 @@ def t_every_named_path_gone_proves_dead_live_path_kept():
         # Prose declares `new:` in ## refs -> planned new file, NOT gone -> KEPT
         _file_ev("RIMMANDRAKE_BUILD_NEW_DECLARED_FILE",
                  "Build src/RimMandrake/rimflow/brand_new.py"),
+        # Prose declares bulleted/backticked `- new:` in ## refs -> planned new file, NOT gone -> KEPT
+        _file_ev("RIMMANDRAKE_BUILD_BULLET_NEW_DECLARED_FILE",
+                 "Build src/RimMandrake/rimflow/bullet_brand_new.py"),
         # Outcome check tests `test -f` on its own named deliverable -> NOT gone -> KEPT
         _file_ev("RIMMANDRAKE_BUILD_TEST_F_DELIVERABLE",
                  "Build src/RimMandrake/rimflow/not_built_yet.py",
@@ -142,6 +148,12 @@ def t_every_named_path_gone_proves_dead_live_path_kept():
         # Prose with ## refs `file:` pointing at a gone file -> PROVEN DEAD
         _file_ev("RIMMANDRAKE_REFS_FILE_GONE_PROSE",
                  "Clean up obsolete script"),
+        # Prose with bulleted/backticked ## refs `- file:` pointing at a gone top-level file -> PROVEN DEAD
+        _file_ev("RIMMANDRAKE_REFS_BULLET_TOPLEVEL_GONE",
+                 "Clean up retired top-level wrapper"),
+        # Prose with backticked/line-suffixed ## refs `file:` pointing at a live top-level file -> KEPT
+        _file_ev("RIMMANDRAKE_REFS_BACKTICK_TOPLEVEL_LIVE",
+                 "Tighten top-level publish script"),
         # Target field pointing at a gone file -> PROVEN DEAD
         _file_ev("RIMMANDRAKE_TARGET_FILE_GONE",
                  "Clean up retired target",
@@ -155,8 +167,20 @@ def t_every_named_path_gone_proves_dead_live_path_kept():
             "## refs\nnew: src/RimMandrake/rimflow/brand_new.py\n",
             None,
         ),
+        "RIMMANDRAKE_BUILD_BULLET_NEW_DECLARED_FILE": (
+            "## refs\n- new: `src/RimMandrake/rimflow/bullet_brand_new.py`\n",
+            None,
+        ),
         "RIMMANDRAKE_REFS_FILE_GONE_PROSE": (
             "## refs\nfile: src/RimMandrake/rimflow/retired_runner.py\n",
+            None,
+        ),
+        "RIMMANDRAKE_REFS_BULLET_TOPLEVEL_GONE": (
+            "## refs\n- file: `retired_top_wrapper.sh:19`\n",
+            None,
+        ),
+        "RIMMANDRAKE_REFS_BACKTICK_TOPLEVEL_LIVE": (
+            "## refs\n- file: `publish:44` (auto)\n",
             None,
         ),
         "RIMMANDRAKE_PROSE_BODY_LIVE_KEEPS": (
@@ -179,6 +203,9 @@ def t_every_named_path_gone_proves_dead_live_path_kept():
     assert "src/RimMandrake/Utils/pipeline_tests.json" in dead["RIMMANDRAKE_FIX_RETIRED_FILE_ONLY"]["proof"]
     assert "RIMMANDRAKE_REFS_FILE_GONE_PROSE" in dead, dead
     assert dead["RIMMANDRAKE_REFS_FILE_GONE_PROSE"]["proof_kind"] == "paths_gone", dead
+    assert "RIMMANDRAKE_REFS_BULLET_TOPLEVEL_GONE" in dead, dead
+    assert dead["RIMMANDRAKE_REFS_BULLET_TOPLEVEL_GONE"]["proof_kind"] == "paths_gone", dead
+    assert "retired_top_wrapper.sh" in dead["RIMMANDRAKE_REFS_BULLET_TOPLEVEL_GONE"]["proof"]
     assert "RIMMANDRAKE_TARGET_FILE_GONE" in dead, dead
     assert dead["RIMMANDRAKE_TARGET_FILE_GONE"]["proof_kind"] == "paths_gone", dead
 
@@ -187,10 +214,12 @@ def t_every_named_path_gone_proves_dead_live_path_kept():
         "RIMMANDRAKE_AUDIT_LIVE_SUBDIR",
         "RIMMANDRAKE_NO_PATHS_MENTIONED",
         "RIMMANDRAKE_BUILD_NEW_DECLARED_FILE",
+        "RIMMANDRAKE_BUILD_BULLET_NEW_DECLARED_FILE",
         "RIMMANDRAKE_BUILD_TEST_F_DELIVERABLE",
         "RIMMANDRAKE_GLOB_PATH_TOKEN",
         "RIMMANDRAKE_TEMPLATE_PATH_TOKEN",
         "RIMMANDRAKE_RANGE_PATH_TOKEN",
+        "RIMMANDRAKE_REFS_BACKTICK_TOPLEVEL_LIVE",
         "RIMMANDRAKE_PROSE_BODY_LIVE_KEEPS",
     ):
         assert kept not in dead, f"{kept} should have been left alone, got {dead.get(kept)}"
@@ -509,6 +538,8 @@ def t_plan_and_apply_modes_print_and_change_nothing():
             _file_ev("RIMMANDRAKE_CLI_LIVE_TICKET", "Edit src/RimMandrake/rimflow/keep.py"),
             _file_ev("RIMMANDRAKE_CLI_HELD_MOD", "Fix src/RimMandrake/Graffiti/gone.xml"),
             _home_ev("RIMMANDRAKE_CLI_HELD_MOD", "mod:Graffiti"),
+            _file_ev("RIMMANDRAKE_CLI_TOUCHES_HELD_MOD",
+                     "Sync src/RimMandrake/Graffiti/gone_def.xml and src/RimMandrake/Utils/gone_cli_sync.py"),
         ]
         _init_fixture_repo(
             tmp,
@@ -520,10 +551,11 @@ def t_plan_and_apply_modes_print_and_change_nothing():
             holds_doc={"holds": [{"mod": "Graffiti", "date": "2026-11-18", "said": "hold"}]},
         )
         before = _tree_snapshot(tmp)
+        cli_env = dict(os.environ, RM_OWNER_HOLD_FILE=os.path.join(tmp, "src", "RimMandrake", "rimflow", "mod_owner_hold.json"))
 
         r_plan = subprocess.run(
             [sys.executable, os.path.join(HERE, "dead_ticket_drop.py"), "plan", "--repo", tmp],
-            capture_output=True, text=True, timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL,
+            capture_output=True, text=True, timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL, env=cli_env,
         )
         assert r_plan.returncode == 0, f"plan failed: {r_plan.stdout}\n{r_plan.stderr}"
         plan_lines = [ln for ln in r_plan.stdout.splitlines() if ln.strip() and not ln.startswith("#")]
@@ -535,7 +567,7 @@ def t_plan_and_apply_modes_print_and_change_nothing():
 
         r_apply = subprocess.run(
             [sys.executable, os.path.join(HERE, "dead_ticket_drop.py"), "apply", "--repo", tmp],
-            capture_output=True, text=True, timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL,
+            capture_output=True, text=True, timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL, env=cli_env,
         )
         assert r_apply.returncode == 0, f"apply failed: {r_apply.stdout}\n{r_apply.stderr}"
         apply_lines = [ln for ln in r_apply.stdout.splitlines() if ln.strip() and not ln.startswith("#")]

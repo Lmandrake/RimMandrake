@@ -54,6 +54,11 @@ REPO_PATH_RX = re.compile(
 AMBIGUOUS_CHARS = frozenset("*?<>{}[]$\u2026")
 TEST_F_RX = re.compile(r"(?:test|\[\[?)\s+-f\s+['\"]?([^'\"\s;&|)]+)['\"]?")
 WORD_SPLIT_RX = re.compile(r"[^A-Za-z0-9]+")
+REF_LINE_RX = re.compile(
+    r"^(?:[-*]\s+)?(new|file)\s*:\s*(?:`([^`]+)`|'([^']+)'|\"([^\"]+)\"|(\S+))",
+    re.IGNORECASE,
+)
+LINE_SYM_SUFFIX_RX = re.compile(r"(?::\d+(?:-\d+)?(?::\d+)?|::[A-Za-z_][A-Za-z0-9_.]*|\#L\d+(?:-L?\d+)?)$")
 
 
 class Unreadable(Exception):
@@ -185,16 +190,17 @@ def _parse_refs_block(prose):
             kept_lines.append(raw)
             continue
         if in_refs and s:
-            key, sep, val = s.partition(":")
-            k = key.strip().lower()
-            v = val.strip()
-            if v.endswith("(auto)"):
-                v = v[: -len("(auto)")].strip()
-            if sep and k == "new" and v:
-                has_new_ref = True
-                continue
-            if sep and k == "file" and v:
-                file_refs.append(v)
+            m = REF_LINE_RX.match(s)
+            if m:
+                k = m.group(1).lower()
+                v = (m.group(2) or m.group(3) or m.group(4) or m.group(5) or "").strip()
+                if v.endswith("(auto)"):
+                    v = v[: -len("(auto)")].strip()
+                if k == "new" and v:
+                    has_new_ref = True
+                    continue
+                if k == "file" and v:
+                    file_refs.append(v)
         kept_lines.append(raw)
     return file_refs, has_new_ref, "\n".join(kept_lines)
 
@@ -204,7 +210,12 @@ def _is_ambiguous_token(tok):
 
 
 def _clean_token(raw):
-    tok = str(raw or "").strip().rstrip(".,;:'\"`")
+    tok = str(raw or "").strip().strip("`'\"")
+    if tok.endswith("(auto)"):
+        tok = tok[: -len("(auto)")].strip().strip("`'\"")
+    tok = tok.rstrip(".,;:'\"`")
+    tok = LINE_SYM_SUFFIX_RX.sub("", tok)
+    tok = tok.rstrip(".,;:'\"`")
     return _norm_path(tok)
 
 
