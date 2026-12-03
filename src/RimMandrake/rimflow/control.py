@@ -2430,9 +2430,11 @@ def order_runs(units, mode, why, deadline=None, p=None, now=None, kind="account_
     with txn(p) as c:
         act = _act(c, kind, str(scope or "all"), None, {"mode": mode, "units": units, "deadline": deadline}, why, now=now)
         for u in units:
-            r = c.execute("SELECT id FROM runs WHERE unit=?", (u,)).fetchone()
-            c.execute("INSERT INTO stops (unit, run, mode, act, why, at, deadline, state) VALUES (?,?,?,?,?,?,?,'pending')",
-                      (u, r["id"] if r else None, mode, act["id"], why.strip(), now, deadline))
+            r = c.execute("SELECT id, ended_at FROM runs WHERE unit=?", (u,)).fetchone()
+            ended_at = r["ended_at"] if r else None
+            c.execute("INSERT INTO stops (unit, run, mode, act, why, at, deadline, state, ended_at) "
+                      "VALUES (?,?,?,?,?,?,?,?,?)", (u, r["id"] if r else None, mode, act["id"], why.strip(), now,
+                                                       deadline, "pending" if ended_at is None else "done", ended_at))
     return act
 
 
@@ -2498,13 +2500,24 @@ def stop(target, mode, why, deadline_s=None, owner_said=None, per_ruling=None, p
             runs += [dict(e)] if e else []
         if unit_target and not runs and (mode == "kill" or not cancelled):
             # a cooperative order is never written for a run just cancelled before its start: nothing would end it
-            runs = [_stand_in(scope[5:], mode == "kill")]
-            done = c.execute("SELECT state FROM runs WHERE unit=?", (scope[5:],)).fetchone()
+            unit = scope[5:]
+            done = c.execute("SELECT id, state, ended_at FROM runs WHERE unit=?", (unit,)).fetchone()
+            if mode != "kill" and unit.startswith("rm-detached-") and not done:
+                # The host running a detached unit owns its admission and its hook's store. Let cmd_stop relay.
+                return None, cancelled, [], None
+            runs = [_stand_in(unit, mode == "kill")]
             if done and done["state"] not in LIVE_STATES:
                 runs[0]["terminal"] = done["state"]     # its bookkeeping was its own end's or kill's: no second reap
+                if mode != "kill":
+                    runs[0].update(id=done["id"], ended_at=done["ended_at"] or now)
         if unit_target:
             act = _act(c, "stop", scope, None, plan_after, why, owner_said, per_ruling, idem, now=now)
         for r in runs:
+            if mode != "kill" and r.get("ended_at") is not None:
+                c.execute("INSERT INTO stops (unit, run, mode, act, why, at, state, ended_at) "
+                          "VALUES (?,?,?,?,?,?,'done',?)", (r["unit"], r["id"], mode, act["id"], why.strip(), now,
+                                                           r["ended_at"]))
+                continue
             if r["id"]:     # its trials released: a stopped run is void and charges nothing (fail_system)
                 c.execute("INSERT OR IGNORE INTO voids VALUES (?,?,?,?,?,?)",
                           (r["id"], r["mod"], act["id"], "stopped (%s): %s" % (mode, why.strip()), owner_said, now))
@@ -2582,6 +2595,9 @@ def stop(target, mode, why, deadline_s=None, owner_said=None, per_ruling=None, p
         for x in faulted:   # after the commit: a live run's trial released by the stop is a metered fault
             _fault_alarm(x, p)
         for r in runs:
+            if r.get("ended_at") is not None:
+                out["units"].append({"unit": r["unit"], "ok": True, "said": "the run ended before it saw the order"})
+                continue
             books = _books(r, mode, why, owner_said, act, p, per_ruling) if store else ""
             esc = (escalator or schedule_escalation)(r["unit"], deadline_s, p, r.get("order")) if deadline_s else None
             unset = bool(esc) and "NOT set" in esc
@@ -3057,7 +3073,12 @@ def show(mod=None, p=None, now=None, as_json=False):
         flags = _stage_advanced_on_voided(c, [key(mod)] if mod else None)
         nf = [dict(r) for r in c.execute("SELECT mod, COUNT(DISTINCT run) n FROM faults WHERE at>=? GROUP BY mod",
                                          (now - 86400,)).fetchall()]
-        stops = [dict(r) for r in c.execute("SELECT * FROM stops WHERE state IN ('pending','seen')").fetchall()]
+        # Legacy rows may still be pending after the run's end. Keep unseen writing orders in the display.
+        stops = [dict(r) for r in c.execute(
+            "SELECT s.*, r.ended_at AS run_ended_at FROM stops s LEFT JOIN runs r "
+            "ON r.id=s.run OR (s.run IS NULL AND r.unit=s.unit) "
+            "WHERE s.state IN ('pending','seen') OR (s.state='done' AND s.seen_at IS NULL AND s.mode!='warn') "
+            "ORDER BY s.id")]
         pins = ({r["mod"]: r["model"] for r in c.execute("SELECT mod, model FROM mod_models").fetchall()}
                 if _has_models(c) else {})
         lock = None
@@ -3071,6 +3092,20 @@ def show(mod=None, p=None, now=None, as_json=False):
         raise Unreadable(_err(e))
     finally:
         c.close()
+    for order in stops:
+        run_ended = order.pop("run_ended_at")
+        if run_ended is not None and order["state"] in ("pending", "seen"):
+            order.update(state="done", ended_at=run_ended)
+    stops = [s for s in stops if s["state"] != "done" or (s["seen_at"] is None and s["mode"] != "warn")]
+    unbound = {s["id"]: s for s in stops if s["state"] == "pending" and s["seen_at"] is None and s["run"] is None
+               and s["unit"].startswith("rm-detached-") and s["mode"] != "warn"}
+    if unbound and (HOST_RUNNER is not None or (not test_process() and is_live(p))):
+        import run_host
+        ends = run_host.peer_end_receipts({s["unit"] for s in unbound.values()}, socket.gethostname(),
+                                          runner=HOST_RUNNER or subprocess.run)
+        for order in unbound.values():
+            if order["unit"] in ends:
+                order.update(state="done", ended_at=ends[order["unit"]])
     import mod_next as MN       # the one reader of the tick's reading
     rd, _, rd_why = MN.tick_reading()
     tickmods = MN.tick_rows(rd)
@@ -3123,8 +3158,13 @@ def show(mod=None, p=None, now=None, as_json=False):
                                                  for r in lv[:6]) + (" +%d" % (len(lv) - 6) if len(lv) > 6 else "")
                                        if lv else "[] (none admitted or started through control)"))
     for s in stops:
-        out.append("stop order %s on %s: %s (seen %s)" % (s["mode"], s["unit"], s["state"],
-                                                           pac(s["seen_at"]) if s["seen_at"] else "not yet"))
+        if s["state"] == "done":
+            status = "the run ended before it saw the order"
+        elif s["id"] in unbound:
+            status = "delivery unconfirmed (no run receipt)"
+        else:
+            status = "%s (seen %s)" % (s["state"], pac(s["seen_at"]) if s["seen_at"] else "not yet")
+        out.append("stop order %s on %s: %s" % (s["mode"], s["unit"], status))
     for r in nf:
         if not mod or r["mod"] == key(mod):
             out.append("system faults 24 h: %s %d (alarm at %d; void spend is not the mod's)" % (r["mod"], r["n"],
@@ -3293,7 +3333,7 @@ def cmd_switch(o, off):
     return lines0 + lines
 
 
-def remote_stop(target, mode, why, root=None, runner=subprocess.run, end=False):
+def remote_stop(target, mode, why, root=None, runner=subprocess.run, end=False, idem=None, options=()):
     """A unit whose detached record names a host (run_host.py) is stopped by that host's own `./pipe stop`; nothing
     here holds it. -> (code, lines), or None when the target is not such a unit."""
     t = str(target or "").strip()
@@ -3303,10 +3343,12 @@ def remote_stop(target, mode, why, root=None, runner=subprocess.run, end=False):
         return None
     import detached_helper as DH
     import run_host
-    rec = DH.read_record(t, root)
-    if not (isinstance(rec, dict) and rec.get("host") and run_host.door(rec["host"])):
+    if os.environ.get(run_host.STOP_HERE):
         return None
-    argv = run_host.stop_argv(rec, mode, why, end=end)
+    rec = DH.read_record(t, root, create=False)
+    if not (isinstance(rec, dict) and run_host.door(rec.get("host"))):
+        return None
+    argv = run_host.stop_argv(rec, mode, why, end=end, idem=idem, options=options)
     try:
         r = runner(argv, capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)  # budget: class=call
         rc, said = r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()
@@ -3320,7 +3362,7 @@ HOST_RUNNER = None      # a test's stand-in for subprocess.run of the host stops
 SSH_UNREACHED = 255     # ssh lost transport, including when the reply never arrived
 
 
-def host_stops(target, mode, why, end=False, runner=None, env=None, idem=None):
+def host_stops(target, mode, why, end=False, runner=None, env=None, idem=None, options=()):
     """A stop of an item or a scope reaches each host: each host with a stop door (run_host.STOP_HOSTS) runs its own `./pipe
     stop <target>` (run_host.scope_stop_argv), and that host's store finds its own runs of the scope, a run that this
     machine holds no record of included. On 2026-12-01 a stop of item:RIMMANDRAKE_HUNT_OLD_RULING_CONTRADICTIONS_IN_
@@ -3344,7 +3386,7 @@ def host_stops(target, mode, why, end=False, runner=None, env=None, idem=None):
         name = run_host.NAMES.get(key, key)
         if key == me:
             continue
-        argv = run_host.scope_stop_argv(key, target, mode, why, end=end, idem=idem)
+        argv = run_host.scope_stop_argv(key, target, mode, why, end=end, idem=idem, options=options)
         try:
             r = runner(argv, capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)  # budget: class=call
             rc, said = r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()
@@ -3365,6 +3407,8 @@ def host_stops(target, mode, why, end=False, runner=None, env=None, idem=None):
 
 
 def cmd_stop(o):
+    import run_host
+
     modes = [m for m, f in (("write_now", o.write_now), ("at_easy_spot", o.at_easy_spot), ("kill", o.kill)) if f]
     if len(modes) > 1:
         raise Refused("one stop mode, not %s" % ", ".join(modes))
@@ -3373,10 +3417,11 @@ def cmd_stop(o):
     then = "end" if getattr(o, "end", False) else "continue"
     if then == "end" and mode == "kill":
         raise Refused("--end goes with a writing stop; a --kill is never carried on anyway")
-    remote = remote_stop(o.target, mode, o.why, end=then == "end")
+    dl = parse_dur(o.deadline) if o.deadline else None
+    options = run_host.stop_options(o.deadline, o.owner_said, o.per_ruling)
+    remote = remote_stop(o.target, mode, o.why, end=then == "end", idem=o.idem, options=options)
     if remote is not None:
         return remote
-    dl = parse_dur(o.deadline) if o.deadline else None
     r = stop(o.target, mode, o.why, deadline_s=dl, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem,
              then=then)
     if r["replayed"]:
@@ -3393,14 +3438,15 @@ def cmd_stop(o):
             if current is None or current["act"] != act["id"]:
                 return OK, lines + ["the current scope has lifted or replaced this stop"]
             saved = json.loads(act["after"])
+            saved_options = run_host.stop_options(saved.get("deadline_s"), act.get("owner_said"), act.get("per_ruling"))
             far_ok, far = host_stops(act["scope"], saved["mode"], act["why"], end=saved["mode"] != "kill" and saved["then"] == "end",
-                                     idem=o.idem)
+                                     idem=o.idem, options=saved_options)
             return (OK if far_ok else FAILED), lines + far
         return OK, lines
     bad = [u for u in r["units"] if not u.get("ok")]
     # a unit target goes on to the hosts only when no run of it lives here (a host run whose record this machine lacks)
-    far_ok, far = (True, []) if r["scope"].startswith("unit:") and r["units"] else host_stops(
-        o.target, mode, o.why, end=then == "end", idem=o.idem)
+    far_ok, far = (True, []) if r["scope"].startswith("unit:") and (r["units"] or r["cancelled"]) else host_stops(
+        o.target, mode, o.why, end=then == "end", idem=o.idem, options=options)
     head = "%s stop %s (%s%s): %s" % (r["scope"], "--" + mode.replace("_", "-"), "named" if named else
                                       "NO MODE GIVEN: the default; always name one", "" if r["store"] else
                                       "; STORE UNREADABLE: %s" % r.get("store_err"),
@@ -3410,12 +3456,13 @@ def cmd_stop(o):
                     "; cancelled before start: %s" % ", ".join(r["cancelled"]) if r["cancelled"] else ""))
     if mode == "kill":
         l2 += "; " + "; ".join(u.get("bookkeeping", "") for u in r["units"])[:300]  # cut-ok: terminal display
-    then_line = [] if mode == "kill" else [
+    then_line = [] if mode == "kill" or not r["act"] else [
         "then END: no run carries the work on" if then == "end" else
         "then CARRIED ON: a fresh run picks the work up from its LEFT OPEN note once the cause is gone (--end ends it)"]
-    return (FAILED if bad or not far_ok else OK), [head[:400]] + far + [l2[:400]] + then_line + [  # cut-ok: terminal display
-                                                             "undo: pipe undo %s --why \"...\" (withdraws the order while the run has not obeyed it)" % (
-                                                                 r["act"]["id"] if r["act"] else "<act>")]
+    undo_line = ["undo: pipe undo %s --why \"...\" (withdraws the order while the run has not obeyed it)" %
+                 r["act"]["id"]] if r["act"] else []
+    missing_run = mode != "kill" and r["act"] is None and not far
+    return (FAILED if bad or not far_ok or missing_run else OK), [head[:400]] + far + [l2[:400]] + then_line + undo_line  # cut-ok: terminal display
 
 
 def parse_dur(s):

@@ -448,31 +448,63 @@ def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None)
         relay_wakes(host, woke, runner, waker) if woke else "")
 
 
-def stop_argv(rec, mode="at_easy_spot", why="stopped from Archmagi", end=False):
+def stop_argv(rec, mode="at_easy_spot", why="stopped from Archmagi", end=False, idem=None, options=()):
     """The host's own `./pipe stop <unit>` for a remote run (control.remote_stop runs it). end: the stop ends the work
     (`--end`; named only when set, so a host on older code still takes the default stop)."""
     target = door(rec.get("host"))
     if not target:
         raise ValueError("record names no known host: %r" % rec.get("host"))
-    flag = "--" + mode.replace("_", "-") + (" --end" if end else "")
-    return _ssh(target, "cd %s && ./pipe stop %s %s --why %s" % (BENCH, shlex.quote(rec["unit"]), flag,
-                                                                  shlex.quote(why)))
+    return scope_stop_argv(rec["host"], rec["unit"], mode, why, end=end, idem=idem, options=options)
 
 
 STOP_HERE = "RM_STOP_HERE"     # set on a host's own stop that a scope stop sent: that stop reaches only its own runs
 
 
-def scope_stop_argv(host, target, mode="at_easy_spot", why="stopped from Archmagi", end=False, idem=None):
+def scope_stop_argv(host, target, mode="at_easy_spot", why="stopped from Archmagi", end=False, idem=None, options=()):
     """The host's own `./pipe stop <target>` for a stop of an item or a scope (control.host_stops runs it), with
     STOP_HERE set so the host sends no stop on to another machine. Its own seat clone, no ./sync: a stop never waits on a
     sync. Raises ValueError for a host with no stop door."""
     t = STOP_HOSTS.get(_norm(host))
     if not t:
         raise ValueError("no ssh stop door to host %r" % host)
-    flag = "--" + mode.replace("_", "-") + (" --end" if end else "")
-    repeat = " --idem " + shlex.quote(idem) if idem else ""
-    return _ssh(t, "cd %s && %s=1 ./pipe stop %s %s --why %s%s" % (BENCH, STOP_HERE, shlex.quote(target), flag,
-                                                                  shlex.quote(why), repeat))
+    args = ["./pipe", "stop", target, "--" + mode.replace("_", "-"), "--why=" + why]
+    if end:
+        args.append("--end")
+    if idem:
+        args.append("--idem=" + idem)
+    return _ssh(t, "cd %s && %s=1 %s" % (BENCH, STOP_HERE, shlex.join([*args, *options])))
+
+
+def stop_options(deadline, owner_said, per_ruling):
+    return [f"{flag}={value}" for flag, value in (("--deadline", deadline), ("--owner-said", owner_said),
+                                                ("--per-ruling", per_ruling)) if value is not None]
+
+
+def peer_end_receipts(units, here, runner=subprocess.run):
+    """Read terminal receipts for old orders whose unit is absent from this host's store."""
+    ends = {}
+    for host in sorted(STOP_HOSTS.keys() - {_norm(here)}):
+        ends.update(_ended_units(host, units, runner))
+    return ends
+
+
+def _ended_units(host, units, runner):
+    """Read end receipts for named units from the host's local store. An unreadable receipt proves no end."""
+    target = STOP_HOSTS.get(_norm(host))
+    if not target or not units:
+        return {}
+    py = ("import json,sys; sys.path.insert(0,'src/RimMandrake/rimflow'); import control as C; "
+          "units=json.load(sys.stdin); "
+          "print(json.dumps({u:r['ended_at'] for u in units if (r:=C.run_state(u)) and r['ended_at'] is not None}))")
+    cmd = "cd %s && python3 -c %s" % (BENCH, shlex.quote(py))
+    try:
+        answer = runner(_ssh(target, cmd), input=json.dumps(sorted(units)), capture_output=True, text=True,
+                        timeout=15)  # budget: class=ssh
+        ends = json.loads(answer.stdout) if answer.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return {}
+    return ({u: at for u, at in ends.items() if u in units and type(at) in (int, float)}
+            if isinstance(ends, dict) else {})
 
 
 def push_route(said):

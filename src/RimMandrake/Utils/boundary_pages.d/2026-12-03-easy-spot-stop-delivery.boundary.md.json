@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-easy-spot-stop-delivery/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_easy_spot_stop_reaches_run.py"
+}

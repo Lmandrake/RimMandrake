@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_easy_spot_stop_reaches_run.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/run_host.py",
+    "src/RimMandrake/rimflow/control_snapshot.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "design/specs/2026-12-03-easy-spot-stop-delivery/boundary.md"
+  ],
+  "_why": "A detached stop reaches the host store read by the next tool hook and displays an ended unseen order"
+}

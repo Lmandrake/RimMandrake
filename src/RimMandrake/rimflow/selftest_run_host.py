@@ -571,7 +571,7 @@ def t_a_scope_stop_reaches_each_host_run(_hostname):
         control.HOST_RUNNER = host_ok
         code, lines = control.cmd_stop(o("item:RETRY", idem="retry-stop"))
         assert code == control.OK and ran and "SteveDesktop" in "\n".join(lines), lines
-        assert "--idem retry-stop" in ran[0][-1] and "--kill" in ran[0][-1] and "--end" not in ran[0][-1], ran
+        assert "--idem=retry-stop" in ran[0][-1] and "--kill" in ran[0][-1] and "--end" not in ran[0][-1], ran
         del ran[:]
         control.switch("item:RETRY", False, "the owner lifted the stop")
         code, lines = control.cmd_stop(o("item:RETRY", idem="retry-stop"))
