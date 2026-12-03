@@ -173,6 +173,12 @@ def sweeps():
     p = DM.promises({"I": It(live=JRN)}, [])
     check(p == [{"item": "I", "line": JRN.replace("journal.jsonl", "tick_steps.jsonl")}],
           "a promise on the Dispatcher's event journal is swept against its per-tick heartbeat: %r" % p)
+    # testq's tick.log is an event log too: it sat quiet 6.3 h while testq-tick.timer ran each minute with game work
+    # paused (RIMMANDRAKE_ADMIT_LIVE_MOD_TESTS_STEVEDESKTOP_GAMES_SAT_IDLE rang twice); steward.json is written every tick
+    TQ = "unit=testq-tick.timer reading=/mnt/d/ClaudeWork/rimmandrake/testq/tick.log max_age=6h"
+    p = DM.promises({"I": It(live=TQ)}, [])
+    check(p == [{"item": "I", "line": TQ.replace("tick.log", "steward.json")}],
+          "a promise on testq's event tick.log is swept against the steward.json each tick writes: %r" % p)
     # an old pause record excuses nothing; a pending restart does
     (TMP / "ops/timers_pauses.json").write_text(json.dumps({"timer-resume-1.timer": ["rm-dead.timer"]}))
     import subprocess as SP

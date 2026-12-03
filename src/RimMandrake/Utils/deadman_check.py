@@ -383,6 +383,11 @@ MOVED_READINGS = {
     # metronome beat each minute (LIVE_RESTORE_RM_METRONOME, 2026-11-27). tick_steps.jsonl gets one line every tick
     # (longest gap 767 s from 2026-11-14 to 2026-11-27).
     "/mnt/d/ClaudeWork/rimmandrake/dispatcher/journal.jsonl": "/mnt/d/ClaudeWork/rimmandrake/dispatcher/tick_steps.jsonl",
+    # testq's tick.log is its event log: quiet 6.3 h (9:30 PM to 3:48 AM PST, 2026-12-02) while testq-tick.timer ran each
+    # minute with game work paused, and RIMMANDRAKE_ADMIT_LIVE_MOD_TESTS_STEVEDESKTOP_GAMES_SAT_IDLE rang twice for it.
+    # steward.json is written once per tick (`testq.py steward`, a step of testq-tick.service); the longest gap between
+    # two tick ends was 2037 s (user journal, 2026-11-19 to 2026-12-03).
+    "/mnt/d/ClaudeWork/rimmandrake/testq/tick.log": "/mnt/d/ClaudeWork/rimmandrake/testq/steward.json",
     # The run store moved to ~/rm/runs and its old link was removed (21f6576f92); two closed items promise the guard's
     # reading at the old path (LIVE_RESTORE_TIMER_GUARD). The new home is timers_guard.reading_file()'s default.
     "/home/mandrake/rm/relentless/store/timer_guard_reading": "/home/mandrake/rm/runs/store/timer_guard_reading",
