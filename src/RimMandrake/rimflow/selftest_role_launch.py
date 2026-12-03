@@ -421,6 +421,27 @@ def test_new_concept_not_orphan_swept():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def test_chain_sweep_one_blind_read_does_not_alarm():
+    """A single refused read of the concepts (ENOMEM on /mnt/d) does not alarm; two blind ticks in a row alarm once,
+    a third does not repeat it, and a clean read resets the count (incident roles-20261203040118)."""
+    import errno
+
+    def blind():
+        raise OSError(errno.ENOMEM, "Cannot allocate memory")
+    cfg, acts, rs = {"chain_stages": True}, [], {}
+    alarms = lambda: [a for a in acts if a.get("kind") == "role:Designer:chain_sweep"]
+    RL.chain_sweep("Designer", rs, cfg, 0, lambda **k: acts.append(k), blind)
+    check(not alarms() and rs.get("sweep_blind"), "one blind tick: no alarm, the blindness kept (%d alarms)" % len(alarms()))
+    RL.chain_sweep("Designer", rs, cfg, 0, lambda **k: acts.append(k), blind)
+    check(len(alarms()) == 1, "two blind ticks in a row alarm once (%d alarms)" % len(alarms()))
+    RL.chain_sweep("Designer", rs, cfg, 0, lambda **k: acts.append(k), blind)
+    check(len(alarms()) == 1, "a third blind tick does not alarm again (%d alarms)" % len(alarms()))
+    RL.chain_sweep("Designer", rs, cfg, 0, lambda **k: acts.append(k), lambda: [])
+    RL.chain_sweep("Designer", rs, cfg, 0, lambda **k: acts.append(k), blind)
+    check(len(alarms()) == 1 and "sweep_blind_n" in rs and rs["sweep_blind_n"] == 1,
+          "a clean read resets the count: the next single blind tick does not alarm (%d alarms)" % len(alarms()))
+
+
 def test_codex_run_ignores_claude_daily_token_cap():
     """A Codex run clears daily_token_cap on cfg so Claude's daily budget neither refuses it nor raises overspend_day."""
     now = 1793200000
@@ -451,7 +472,7 @@ def test_codex_run_ignores_claude_daily_token_cap():
         RL.codex_reading = orig
 
 
-TESTS = (test_codex_run_ignores_claude_daily_token_cap, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
+TESTS = (test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop, test_model_id, test_ops_reading,
          test_validate_role)
 

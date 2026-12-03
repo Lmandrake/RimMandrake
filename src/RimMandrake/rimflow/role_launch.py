@@ -3263,13 +3263,17 @@ def chain_sweep(name, rs, cfg, now, act, concepts, parked=None):
     try:
         rows = list(concepts())
     except Exception as e:  # noqa: BLE001 - said once per outage; the harvest chain and a hand run-now still work
-        if not rs.get("sweep_blind"):
+        # One blind tick is not an outage: a 9p read of /mnt/d refuses once with ENOMEM on fragmented memory and reads
+        # clean the next tick (2026-12-03 03:58Z, incident roles-20261203040118). Alarm on the second blind tick in a row.
+        n = int(rs.get("sweep_blind_n") or 0) + 1
+        if n == 2:
             act(do="alarm", kind="role:%s:chain_sweep" % name, ticket=cfg.get("ledger_item"), note=True,
-                why="%s: orphaned ready concepts NOT swept, the concepts cannot be read: %s; alarmed once per outage"
-                % (name, str(e)))
-        rs["sweep_blind"] = str(e)
+                why="%s: orphaned ready concepts NOT swept, the concepts cannot be read on two ticks in a row: %s; "
+                "alarmed once per outage" % (name, str(e)))
+        rs["sweep_blind"], rs["sweep_blind_n"] = str(e), n
         return []
     rs.pop("sweep_blind", None)
+    rs.pop("sweep_blind_n", None)
     grace = cfg.get("chain_sweep_grace_s", CHAIN_SWEEP_GRACE_S)
     held = {q.get("concept") for q in [rs.get("run_now")] + list(rs.get("run_now_queue") or []) if isinstance(q, dict)}
     held |= {r.get("concept") for r in rs.get("runs") or [] if isinstance(r, dict) and r.get("state") == "running"}
