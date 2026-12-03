@@ -1445,6 +1445,58 @@ def _rescue_cooldown_left(plan, f, env, target):
     return RESCUE_COOLDOWN_S - age
 
 
+def _future_env(env, t_chk):
+    def future_reset(b):
+        rs = env.reset(b)
+        while rs is not None and rs <= t_chk:
+            rs += WEEK
+        return rs
+    return Env(t_chk, env.left, future_reset, age=env._age, burn=env.burn, runs=env.runs, entry=env.entry_left)
+
+
+def _when_window_closes_within(plan, a, rl, env, horizon_s=3600) -> bool:
+    """True when `a`'s active step is gated by `when` and no step uses `a` at the end of `horizon_s`."""
+    if rl is None:
+        return False
+    s = next((x for x in plan["steps"] if x["name"] == rl["step"]), None)
+    if not s or not s.get("when"):
+        return False
+    return rule_of(plan, a, _future_env(env, env.now + horizon_s + 1e-6)) is None
+
+
+def _when_window_closes_in(plan, a, rl, env, horizon_s=3600):
+    """Seconds until `a`'s `when` window closes when inside `horizon_s`, else None."""
+    if not _when_window_closes_within(plan, a, rl, env, horizon_s=horizon_s):
+        return None
+    lo, hi = 0.0, float(horizon_s)
+    for _ in range(10):
+        mid = (lo + hi) / 2.0
+        if rule_of(plan, a, _future_env(env, env.now + mid + 1e-6)) is None:
+            hi = mid
+        else:
+            lo = mid
+    return hi
+
+
+def _thin_runway_note(plan, a, rl, left, rate) -> str:
+    """Note when target `a` has <= 1 h runway above its leave line or sits inside its entry line."""
+    if rl is None or left is None or left <= rl["line"]:
+        return ""
+    usable = left - rl["line"]
+    el = entry_line(plan, rl)
+    inside = left <= el
+    thin_rate = bool(rate and usable <= rate)
+    if not inside and not thin_rate:
+        return ""
+    parts = ["%s%% left" % g(left)]
+    if inside:
+        parts.append("inside its %s%% entry line" % g(el))
+    parts.append("%s points above its %s%% line" % (g(usable), g(rl["line"])))
+    if rate and rate > 0:
+        parts.append("about %s at %s points an hour" % (dur(usable / rate * 3600), g(rate)))
+    return "note: thin runway on %s (%s)" % (a, ", ".join(parts))
+
+
 def _calendar_step_expires_under(plan, a, rl, env, left, horizon_s=3600) -> bool:
     """True when `a`'s active step has a calendar `ends` inside `horizon_s` and its fallback puts `left` at/under line."""
     s = next((x for x in plan["steps"] if x["name"] == rl["step"]), None)
@@ -1485,16 +1537,23 @@ def decide(plan, f, polled=True) -> dict:
     state, markers, runs = f.get("state") or {}, f.get("markers") or {}, f.get("runs")
     stopped_here = (state.get("stopped") or {}).get("account") == live
 
-    def take(a):
+    def take(a, now_cmd=False):
         """(can take over, fresh enough to act on, why not)."""
         r, rl = rd.get(a) or reading(None, now), rules.get(a)
         if rl is None:
             return False, False, "no step uses it now"
+        win_left = _when_window_closes_in(plan, a, rl, env)
+        if win_left is not None:
+            return False, False, "its step window closes in %s (no entry in the last hour)" % dur(win_left)
         if not r["ok"]:
             return False, False, "its level reads %s" % r["state"]
-        el = entry_line(plan, rl)
-        if r["left"] <= el:
-            return False, False, "%s%% is not above its entry line %s%%" % (g(r["left"]), g(el))
+        if now_cmd:
+            if r["left"] <= rl["line"]:
+                return False, False, "%s%% is not above its %s%% line" % (g(r["left"]), g(rl["line"]))
+        else:
+            el = entry_line(plan, rl)
+            if r["left"] <= el:
+                return False, False, "%s%% is not above its entry line %s%%" % (g(r["left"]), g(el))
         age = r["age_min"]
         return True, age is not None and age <= fr["max_age_min"], ""
     can = [a for a in order if a != live and take(a)[0]]
@@ -1580,9 +1639,9 @@ def decide(plan, f, polled=True) -> dict:
         return {**base, "do": "normal", "why": "%s reads %s; its last level was %s%%, above its %s%% warning line: "
                                                "it stays" % (live, lr["state"], g(lr["last_left"]), g(warn))}
 
-    def switch_to(a, is_under, why, week=None):
+    def switch_to(a, is_under, why, week=None, now_cmd=False):
         """The switch to `a`, behind the guards of an act in flight (a pending or failed switcher call)."""
-        if not take(a)[1]:
+        if not take(a, now_cmd=now_cmd)[1]:
             if not polled:
                 return {**base, "do": "poll", "poll": True, "to": a,
                         "why": "%s (the switch target) was read %s min ago" % (a, rd[a]["age_min"])}
@@ -1626,9 +1685,13 @@ def decide(plan, f, polled=True) -> dict:
             can = [a for a in can if rd[a]["left"] - rules[a]["line"] > rate] or can
         ch = choices(plan, f, can, stay=False) if len(can) > 1 else {}
         nxt = best_of(ch, order) if ch else (can[0] if can else None)
+        req_picked = None
         for q in open_requests(plan, f):
-            if q["to"] in req_can:
-                nxt = q["to"]
+            if q.get("now") and q["to"] != live and take(q["to"], now_cmd=True)[0]:
+                if not under or not polled or take(q["to"], now_cmd=True)[1] or not any(take(x)[1] for x in req_can):
+                    nxt, req_picked = q["to"], q
+            elif q["to"] in req_can:
+                nxt, req_picked = q["to"], q
         if nxt is not None:
             how = ("no step uses %s now" % live) if rl is None else (
                 "the fleet is stopped on %s at %s%%, inside its warning zone, and another account can take over" % (
@@ -1642,11 +1705,15 @@ def decide(plan, f, polled=True) -> dict:
                     "; with %s next: %s" % (a, say(ch[a])) for a in alt[:1])
             elif len(can) > 1:
                 why += ", the first in the step order (no burn rate is measured)"
-            if not under and (runs is None or runs):
+            if req_picked is not None:
+                note = _thin_runway_note(plan, nxt, rules[nxt], rd[nxt]["left"], rate)
+                if note:
+                    why += "; " + note
+            if not under and (runs is None or runs) and not (req_picked and req_picked.get("now")):
                 return {**base, "do": "normal", "pending": {"to": nxt, "why": "its step ended"},
                         "why": why + ". The switch goes at the first pass with no live run (%s); ./acct switch %s "
                                "--now goes at once" % (runs_say(runs), nxt)}
-            return switch_to(nxt, bool(under), why, week=ch.get(nxt))
+            return switch_to(nxt, bool(under), why, week=ch.get(nxt), now_cmd=bool(req_picked and req_picked.get("now")))
         if not under:
             return {**base, "do": "normal", "why": "the step %s ended (%s) and no account can take over: %s stays" % (
                 rl["step"], rl["until"], live)}
@@ -1682,16 +1749,22 @@ def decide(plan, f, polled=True) -> dict:
     else:
         head += "" if eta is None else ", about %s h to its warning at %s points an hour" % (g(eta), g(rate))
     for q in open_requests(plan, f):
-        ok, _fresh, why_not = take(q["to"])
+        ok, _fresh, why_not = take(q["to"], now_cmd=bool(q.get("now")))
         if not ok:
             return {**base, "do": "normal", "pending": {"to": q["to"], "why": "requested"},
                     "why": "%s. The requested switch to %s cannot go: %s" % (head, q["to"], why_not)}
+        note = _thin_runway_note(plan, q["to"], rules[q["to"]], rd[q["to"]]["left"], rate)
         if q.get("now") or (runs is not None and not runs):
-            return switch_to(q["to"], False, "requested at %s: switch to %s (%s)" % (
-                pacific(stamp(q["at"])), q["to"], q.get("why") or "no reason given"))
-        return {**base, "do": "normal", "pending": {"to": q["to"], "why": "requested"},
-                "why": "%s. The requested switch to %s goes at the first pass with no live run (%s)" % (
-                    head, q["to"], runs_say(runs))}
+            why_sw = "requested at %s: switch to %s (%s)" % (
+                pacific(stamp(q["at"])), q["to"], q.get("why") or "no reason given")
+            if note:
+                why_sw += "; " + note
+            return switch_to(q["to"], False, why_sw, now_cmd=bool(q.get("now")))
+        why_wait = "%s. The requested switch to %s goes at the first pass with no live run (%s)" % (
+            head, q["to"], runs_say(runs))
+        if note:
+            why_wait += "; " + note
+        return {**base, "do": "normal", "pending": {"to": q["to"], "why": "requested"}, "why": why_wait}
     pin = [p for p in active(plan["pins"], now) if p["account"] == live]
     ch = choices(plan, f, can)      # {} with no burn rate: week_ahead is the one place that says so
     stay = ch.get(None)
@@ -3304,6 +3377,12 @@ def run(argv) -> int:
         rev, new = commit(fn, meta_of(a, argv))
         f = gather(now)
         dead = not_alive(plan, new, f)
+        if a.cmd == "switch":
+            rd_cli = readings_of(f)
+            rl_cli = rule_of(new, a.account, frame_env(f))
+            note_cli = _thin_runway_note(new, a.account, rl_cli, (rd_cli.get(a.account) or {}).get("left"), f.get("burn_h"))
+            if note_cli:
+                what += " (%s)" % note_cli
         if a.cmd == "machine" and a.act == "rm" and not os.environ.get("RM_ACCOUNT_PLAN_FRAME"):
             import account_plan_machines as MS
             ok, err = MS.forget_machine(plan["machines"][a.name]["ssh"])

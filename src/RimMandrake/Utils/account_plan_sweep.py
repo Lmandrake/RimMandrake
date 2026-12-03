@@ -651,12 +651,15 @@ def fresh_dirs():
 def can_take_over(w, machine_acct):
     """The accounts of the plan, other than machine_acct, that are readable now and above their entry line (a switch
     may land on them), on the true levels."""
+    env = AP.Env(w.t, lambda x: w.left(x) if x in ACCTS else None, lambda x: w.reset.get(x))
     out = []
     for a in ACCTS:
         if a == machine_acct:
             continue
         rl = w.line_of(a)
         if rl is None or not w.readable(a, w.t) or a not in w.reads:
+            continue
+        if AP._when_window_closes_within(w.plan_now, a, rl, env):
             continue
         if w.left(a) > AP.entry_line(w.plan_now, rl):
             out.append(a)

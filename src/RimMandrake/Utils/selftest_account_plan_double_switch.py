@@ -545,6 +545,192 @@ def run_default():
     check("F5a_expiring_temp_line_skipped_when_healthy_exists_no_burn: picks lukas directly (no noon bounce)",
           not r["double_any"] and len(r["switches"]) == 1 and r["switches"][0]["to"] == "lukas", r["switches"])
 
+    # ------------------------------------------------------------------ ORDER 18 rulings (F2a-F2d, F4a, F4b, F5b)
+    # (1) F2: no entry into steven in the last hour of its 48 h window; 48 h cutoff stays exact; never held past 48 h.
+    r = simulate({
+        "name": "F2a_account_end_into_steven_closing_48h_window", "plan": make_plan("BASE"), "live": "lukas",
+        "levels": {"steven": 80.0, "system": 80.0, "lukas": 3.0},
+        "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
+        "burn_h": 4.0,
+    })
+    check("F2a_account_end_no_entry_into_steven_last_hour: switches directly to system (no steven entry, no double-switch)",
+          not r["double_any"] and len(r["switches"]) == 1 and r["switches"][0]["to"] == "system", r["switches"])
+
+    p_f2b = make_plan("BASE")
+    p_f2b["pins"] = [{"account": "lukas", "at": AP.iso(NOON - 4 * 3600), "ends": AP.iso(NOON - 1800), "why": "pin"}]
+    r = simulate({
+        "name": "F2b_pin_expires_rescue_into_steven_closing_48h_window", "plan": p_f2b, "live": "lukas",
+        "levels": {"steven": 95.0, "system": 80.0, "lukas": 80.0},
+        "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
+        "burn_h": 20.0,
+    })
+    check("F2b_pin_expires_no_rescue_into_steven_last_hour: accepts ~10-pt cost and stays on lukas (no steven entry)",
+          not r["double_any"] and len(r["switches"]) == 0, r["switches"])
+
+    p_f2c = make_plan("BASE")
+    p_f2c["holds"] = [{"id": "H1", "at": AP.iso(NOON - 3600), "ends": AP.iso(NOON - 1500), "why": "hold"}]
+    r = simulate({
+        "name": "F2c_hold_lifted_drain_into_steven_closing_48h_window", "plan": p_f2c, "live": "lukas",
+        "levels": {"steven": 85.0, "system": 80.0, "lukas": 1.0},
+        "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
+        "burn_h": 4.0, "runs_fn": lambda t, lv: RUN if t < NOON - 900 else [],
+    })
+    check("F2c_hold_lifted_drain_no_entry_into_steven_last_hour: switches directly to system after drain",
+          not r["double_any"] and len(r["switches"]) == 1 and r["switches"][0]["to"] == "system", r["switches"])
+
+    r = simulate({
+        "name": "F2d_request_into_steven_closing_48h_window", "plan": make_plan("BASE"), "live": "system",
+        "levels": {"steven": 85.0, "system": 80.0, "lukas": 60.0},
+        "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
+        "burn_h": 2.0, "events": [{"kind": "cli_switch", "at": NOON - 1800, "to": "steven", "now": True, "why": "use steven"}],
+    })
+    check("F2d_request_no_entry_into_steven_last_hour: makes no entry into steven in the last hour of its 48h window",
+          not r["double_any"] and len(r["switches"]) == 0, r["switches"])
+
+    # F2e: exact 48 h cutoff when already on steven (never held past 48 h) + 2026-12-01 card (hours_to_reset <= 62 stays open across reset)
+    r_hold = simulate({
+        "name": "F2e_steven_already_live_exact_48h_cutoff", "plan": make_plan("BASE"), "live": "steven",
+        "levels": {"steven": 85.0, "system": 80.0, "lukas": 60.0},
+        "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
+        "burn_h": 4.0, "t_start": NOON - 5400, "t_end": NOON + 1800,
+    })
+    p_card = make_plan("BASE")
+    p_card["steps"][AP.find_step(p_card, "steven")]["when"] = "hours_since_reset <= 48 or hours_to_reset <= 62"
+    rows_47_5 = {
+        "steven": {"source": "MEASURED", "week_pct_left": 85.0, "week_pct_used": 15.0,
+                   "week_resets_at": AP.iso(NOON + 120.5 * 3600), "stale": False, "age_min": 1.0},
+        "system": {"source": "MEASURED", "week_pct_left": 80.0, "week_pct_used": 20.0,
+                   "week_resets_at": AP.iso(NOON + 140 * 3600), "stale": False, "age_min": 1.0},
+        "lukas": {"source": "MEASURED", "week_pct_left": 1.0, "week_pct_used": 99.0,
+                  "week_resets_at": AP.iso(NOON + 150 * 3600), "stale": False, "age_min": 1.0},
+    }
+    rows_pre_reset = copy.deepcopy(rows_47_5)
+    rows_pre_reset["steven"]["week_resets_at"] = AP.iso(NOON + 1800)
+    d_47_5 = AP.decide(p_card, {"now": NOON, "live": "lukas", "runs": [], "rows": rows_47_5, "burn_h": None,
+                                "burn_live": {"rate": None, "stale": True, "age_s": None}, "switches": [],
+                                "hand": False, "markers": {}, "state": {}, "notice": {}, "draining": False,
+                                "codex": {**AP.reading(None, NOON), "burn_h": None}, "genai": ["absent", None],
+                                "load": 2.0, "ncpu": 14})
+    d_pre_reset = AP.decide(p_card, {"now": NOON, "live": "lukas", "runs": [], "rows": rows_pre_reset, "burn_h": 4.0,
+                                     "burn_live": {"rate": 4.0 / 60.0, "stale": False, "age_s": 0}, "switches": [],
+                                     "hand": False, "markers": {}, "state": {}, "notice": {}, "draining": False,
+                                     "codex": {**AP.reading(None, NOON), "burn_h": None}, "genai": ["absent", None],
+                                     "load": 2.0, "ncpu": 14})
+    check("F2e_steven_48h_cutoff_exact_and_card_window: stays until 48h when already live, leaves at first pass past 48h, "
+          "blocks 47.5h on 2026-12-01 card, allows 30m before weekly reset",
+          len(r_hold["switches"]) == 1 and r_hold["switches"][0]["from"] == "steven"
+          and r_hold["switches"][0]["at"] == NOON + 300
+          and d_47_5["do"] == "switch" and d_47_5["to"] == "system"
+          and d_pre_reset["do"] == "switch" and d_pre_reset["to"] == "steven",
+          (r_hold["switches"], d_47_5, d_pre_reset))
+
+    # (2) F4a: sole thin target — USE the account rather than stopping idle; leave line still ends runs.
+    r_f4a = simulate({
+        "name": "F4a_thin_sole_target_above_entry_line_burns_out_within_1h", "plan": make_plan("BASE"), "live": "lukas",
+        "levels": {"steven": 50.0, "system": 6.0, "lukas": 5.0},
+        "resets": {"steven": NOON + 100 * 3600, "system": NOON + 120 * 3600, "lukas": NOON},
+        "burn_h": 8.0,
+    })
+    r_f4a_sole_after_f2 = simulate({
+        "name": "F4a_sole_thin_target_when_steven_48h_closing", "plan": make_plan("BASE"), "live": "lukas",
+        "levels": {"steven": 85.0, "system": 6.0, "lukas": 5.0},
+        "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON},
+        "burn_h": 8.0,
+    })
+    check("F4a_sole_thin_target_used_and_ends_at_leave_line: uses sole thin system (never idle) and leaves at 1% line",
+          len(r_f4a["switches"]) == 2 and r_f4a["switches"][0]["to"] == "system"
+          and r_f4a["switches"][1]["from"] == "system" and r_f4a["switches"][1]["to"] == "lukas"
+          and r_f4a["switches"][1]["under"] is True
+          and len(r_f4a_sole_after_f2["switches"]) == 2 and r_f4a_sole_after_f2["switches"][0]["to"] == "system"
+          and r_f4a_sole_after_f2["switches"][1]["to"] == "lukas",
+          (r_f4a["switches"], r_f4a_sole_after_f2["switches"]))
+
+    # (2) F4b: explicit `--now` — OBEY it always (even inside entry_line when above leave line), and print thin-runway note beside switch.
+    r_f4b = simulate({
+        "name": "F4b_req_to_thin_system_burns_to_line_within_1h", "plan": make_plan("OPEN"), "live": "lukas",
+        "levels": {"steven": 85.0, "system": 5.5, "lukas": 60.0},
+        "resets": {"steven": NOON + 100 * 3600, "system": NOON + 120 * 3600, "lukas": NOON + 140 * 3600},
+        "burn_h": 8.0, "events": [{"kind": "cli_switch", "at": NOON - 1800, "to": "system", "now": True, "why": "thin"}],
+    })
+    p_now_inside = add_cli_switch(make_plan("OPEN"), "system", NOON - 60, now_flag=True, why="conductor now")
+    rows_inside_entry = {
+        "steven": {"source": "MEASURED", "week_pct_left": 85.0, "week_pct_used": 15.0,
+                   "week_resets_at": AP.iso(NOON + 100 * 3600), "stale": False, "age_min": 1.0},
+        "system": {"source": "MEASURED", "week_pct_left": 3.5, "week_pct_used": 96.5,
+                   "week_resets_at": AP.iso(NOON + 120 * 3600), "stale": False, "age_min": 1.0},
+        "lukas": {"source": "MEASURED", "week_pct_left": 60.0, "week_pct_used": 40.0,
+                  "week_resets_at": AP.iso(NOON + 140 * 3600), "stale": False, "age_min": 1.0},
+    }
+    d_now_inside = AP.decide(p_now_inside, {
+        "now": NOON, "live": "lukas", "runs": list(RUN), "rows": rows_inside_entry, "burn_h": 8.0,
+        "burn_live": {"rate": 8.0 / 60.0, "stale": False, "age_s": 0}, "switches": [], "hand": False,
+        "markers": {}, "state": {}, "notice": {}, "draining": False,
+        "codex": {**AP.reading(None, NOON), "burn_h": None}, "genai": ["absent", None], "load": 2.0, "ncpu": 14,
+    })
+    cli_frame = TMP / "f4b_cli_frame.json"
+    AP.write_atomic(cli_frame, {
+        "now": NOON, "live": "lukas", "runs": list(RUN), "rows": {
+            **rows_inside_entry, "system": {**rows_inside_entry["system"], "week_pct_left": 5.5, "week_pct_used": 94.5},
+        }, "burn_h": 8.0, "burn_live": {"rate": 8.0 / 60.0, "stale": False, "age_s": 0}, "switches": [],
+        "hand": False, "markers": {}, "state": {}, "notice": {}, "draining": False,
+        "codex": {**AP.reading(None, NOON), "burn_h": None}, "genai": ["absent", None], "load": 2.0, "ncpu": 14,
+    })
+    import io
+    from contextlib import redirect_stdout
+    os.environ["RM_ACCOUNT_PLAN_FRAME"] = str(cli_frame)
+    os.environ["RM_ACCOUNT_PLAN_NOW"] = str(NOON)
+    try:
+        AP.commit(lambda _o: make_plan("OPEN"), {"why": "seed f4b", "create": True})
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc_cli = AP.main(["switch", "system", "--now", "--why", "thin"])
+        cli_out = buf.getvalue()
+    finally:
+        os.environ.pop("RM_ACCOUNT_PLAN_FRAME", None)
+        os.environ.pop("RM_ACCOUNT_PLAN_NOW", None)
+    check("F4b_explicit_now_obeyed_always_with_thin_runway_note: obeys --now (5.5% and 3.5%), prints thin-runway note beside switch",
+          len(r_f4b["switches"]) == 2 and r_f4b["switches"][0]["to"] == "system"
+          and "thin runway" in r_f4b["switches"][0]["why"]
+          and d_now_inside["do"] == "switch" and d_now_inside["to"] == "system"
+          and "thin runway" in d_now_inside["why"]
+          and rc_cli == 0 and "thin runway" in cli_out.splitlines()[0] and "SWITCH:" in cli_out,
+          (r_f4b["switches"], d_now_inside, cli_out))
+
+    # (3) F5b: sole target whose temporary line expires in 30 min — USE the 30 min; runs get usual save order at the line.
+    r_f5b = simulate({
+        "name": "F5b_sole_expiring_temp_line_at_noon", "plan": make_plan("TEMP_LINE"), "live": "lukas",
+        "levels": {"steven": 80.0, "system": 40.0, "lukas": 3.0},
+        "resets": {"steven": NOON, "system": NOON + 120 * 3600, "lukas": NOON + 150 * 3600},
+        "burn_h": 4.0, "runs_fn": lambda t, lv: RUN if NOON - 600 <= t <= NOON else [],
+    })
+    f5b_noon_rows = {
+        "steven": {"source": "MEASURED", "week_pct_left": 100.0, "week_pct_used": 0.0,
+                   "week_resets_at": AP.iso(NOON + WEEK), "stale": False, "age_min": 1.0},
+        "system": {"source": "MEASURED", "week_pct_left": 38.0, "week_pct_used": 62.0,
+                   "week_resets_at": AP.iso(NOON + 120 * 3600), "stale": False, "age_min": 1.0},
+        "lukas": {"source": "MEASURED", "week_pct_left": 1.0, "week_pct_used": 99.0,
+                  "week_resets_at": AP.iso(NOON + 150 * 3600), "stale": False, "age_min": 1.0},
+    }
+    d_f5b_noon = AP.decide(make_plan("TEMP_LINE"), {
+        "now": NOON, "live": "system", "runs": list(RUN), "rows": f5b_noon_rows, "burn_h": 4.0,
+        "burn_live": {"rate": 4.0 / 60.0, "stale": False, "age_s": 0}, "switches": [], "hand": False,
+        "markers": {}, "state": {}, "notice": {}, "draining": False,
+        "codex": {**AP.reading(None, NOON), "burn_h": None}, "genai": ["absent", None], "load": 2.0, "ncpu": 14,
+    })
+    r_f5b_sole_after_f2 = simulate({
+        "name": "F5b_sole_expiring_temp_line_when_steven_48h_closing", "plan": make_plan("TEMP_LINE"), "live": "lukas",
+        "levels": {"steven": 85.0, "system": 40.0, "lukas": 3.0},
+        "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON},
+        "burn_h": 4.0,
+    })
+    check("F5b_sole_expiring_temp_line_uses_30m_and_warns_at_line: uses 30m window, sends save order at line with runs live",
+          len(r_f5b["switches"]) == 2 and r_f5b["switches"][0]["to"] == "system"
+          and r_f5b["switches"][0]["at"] == NOON - 1800
+          and r_f5b["switches"][1]["to"] == "steven" and r_f5b["switches"][1]["at"] == NOON + 300
+          and d_f5b_noon["do"] == "soft" and d_f5b_noon.get("account_end") is True
+          and len(r_f5b_sole_after_f2["switches"]) == 2 and r_f5b_sole_after_f2["switches"][0]["to"] == "system",
+          (r_f5b["switches"], d_f5b_noon, r_f5b_sole_after_f2["switches"]))
+
     elapsed = time.monotonic() - t0
     print("\nselftest_account_plan_double_switch: %d FAIL (%.2f s)" % (len(FAILS), elapsed))
     for f in FAILS:
@@ -656,89 +842,10 @@ def run_grid():
 
 
 def run_probes():
-    """Owner-choice / stop-at-test probes (RIMMANDRAKE_STOP_ACCOUNT_PLAN_DOUBLE_SWITCH_FIVE_SEQUENCES_SIM_FOUND).
-
-    Each probe reproduces a real <= 3600 s double-switch whose fix requires an owner schedule or policy choice
-    (do NOT guess — see Message 13). Returns 1 when any probe reproduces a <= 3600 s double-switch.
-    """
-    hits = []
-
-    def probe(name, choice, sc):
-        r = simulate(sc)
-        n = len(r["double_any"])
-        status = "REPRO" if n else "CLEAN"
-        print("%-5s %s: %d double-switch(es) <= 3600s" % (status, name, n))
-        for a, b, dt in r["double_any"]:
-            print("      dt=%ds: %s  ==>  %s" % (int(dt), fmt_sw(a), fmt_sw(b)))
-        print("      choice: %s" % choice)
-        if n:
-            hits.append(name)
-
-    # F2 probes: BASE plan switches into steven shortly before its `hours_since_reset <= 48` window closes at noon.
-    # Choice: refusing entry in the last hour shortens steven's 48 h window to 47 h (changing owner's schedule meaning);
-    # holding steven past 48 h violates the 48 h cutoff; fixing week_ahead's 30-min dt overshoot / erased+idle double-count
-    # fixes low-burn T10 (burn=4) but still enters at high burn (T13, burn=20) or on operator request (F2d).
-    probe("F2a_account_end_into_steven_closing_48h_window",
-          "shortening steven's 48h entry window to 47h vs keeping hours_since_reset<=48 literal (also week_ahead 30m dt/erased+idle)",
-          {"name": "F2a", "plan": make_plan("BASE"), "live": "lukas",
-           "levels": {"steven": 80.0, "system": 80.0, "lukas": 3.0},
-           "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
-           "burn_h": 4.0})
-
-    p_f2b = make_plan("BASE")
-    p_f2b["pins"] = [{"account": "lukas", "at": AP.iso(NOON - 4 * 3600), "ends": AP.iso(NOON - 1800), "why": "pin"}]
-    probe("F2b_pin_expires_rescue_into_steven_closing_48h_window",
-          "blocking high-burn rescue (20%/h -> 10 pts in 30m) into steven's final hour vs allowing in+out switch",
-          {"name": "F2b", "plan": p_f2b, "live": "lukas",
-           "levels": {"steven": 95.0, "system": 80.0, "lukas": 80.0},
-           "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
-           "burn_h": 20.0})
-
-    p_f2c = make_plan("BASE")
-    p_f2c["holds"] = [{"id": "H1", "at": AP.iso(NOON - 3600), "ends": AP.iso(NOON - 1500), "why": "hold"}]
-    probe("F2c_hold_lifted_drain_into_steven_closing_48h_window",
-          "same steven 48h window-entry cutoff choice after hold lift + account-end drain",
-          {"name": "F2c", "plan": p_f2c, "live": "lukas",
-           "levels": {"steven": 85.0, "system": 80.0, "lukas": 1.0},
-           "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
-           "burn_h": 4.0, "runs_fn": lambda t, lv: RUN if t < NOON - 900 else []})
-
-    probe("F2d_request_into_steven_closing_48h_window",
-          "honoring explicit `./acct switch steven` 30m before window close then leaving at 48h vs refusing/extending past 48h",
-          {"name": "F2d", "plan": make_plan("BASE"), "live": "system",
-           "levels": {"steven": 85.0, "system": 80.0, "lukas": 60.0},
-           "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
-           "burn_h": 2.0, "events": [{"kind": "cli_switch", "at": NOON - 1800, "to": "steven", "now": True, "why": "use steven"}]})
-
-    # F4 probes: thin target just above entry_line (5.5-6% > 5%) burns to 1% within 1 h at 8%/h.
-    # Choice: refusing a sole thin target stops the fleet (idle) and hardcoding a burn-scaled floor violates
-    # boundary promise `one_file_binds_at_the_next_read` (entry_margin_pct is a plan number; adding min_entry_runway_h
-    # requires control_settings.py schema change, deferred while b51da2b6 moves account_plan into control.db).
-    probe("F4a_thin_sole_target_above_entry_line_burns_out_within_1h",
-          "using sole target system's last 5% (38m at 8%/h) vs stopping fleet / adding plan number min_entry_runway_h",
-          {"name": "F4a", "plan": make_plan("BASE"), "live": "lukas",
-           "levels": {"steven": 50.0, "system": 6.0, "lukas": 5.0},
-           "resets": {"steven": NOON + 100 * 3600, "system": NOON + 120 * 3600, "lukas": NOON},
-           "burn_h": 8.0})
-
-    probe("F4b_req_to_thin_system_burns_to_line_within_1h",
-          "honoring explicit `./acct switch system --now` at 5.5% (>5% entry_line) vs refusing/warning on <1h runway",
-          {"name": "F4b", "plan": make_plan("OPEN"), "live": "lukas",
-           "levels": {"steven": 85.0, "system": 5.5, "lukas": 60.0},
-           "resets": {"steven": NOON + 100 * 3600, "system": NOON + 120 * 3600, "lukas": NOON + 140 * 3600},
-           "burn_h": 8.0, "events": [{"kind": "cli_switch", "at": NOON - 1800, "to": "system", "now": True, "why": "thin"}]})
-
-    # F5b probe: expiring calendar temporary line when it is the SOLE available target (11:30 -> 12:00).
-    # Choice: using the 30 min the owner opened until noon vs stopping the fleet for 30 min until steven resets.
-    probe("F5b_sole_expiring_temp_line_at_noon",
-          "using sole target system's temporary 5% line for 30m until noon vs stopping fleet to avoid double-switch",
-          {"name": "F5b", "plan": make_plan("TEMP_LINE"), "live": "lukas",
-           "levels": {"steven": 80.0, "system": 40.0, "lukas": 3.0},
-           "resets": {"steven": NOON, "system": NOON + 120 * 3600, "lukas": NOON + 150 * 3600},
-           "burn_h": 4.0})
-
-    print("\nprobes: %d reproduced (expected owner-choice stops)" % len(hits))
-    return 1 if hits else 0
+    """Owner-choice / stop-at-test probes: all 7 (F2a-F2d, F4a, F4b, F5b) ruled by Conductor ORDER 18
+    (RIMMANDRAKE_RULE_ACCOUNT_PLAN_SOLE_TARGET_AND_STEVEN_WINDOW_CHOICES) and checked in run_default()."""
+    print("probes: 0 open (F2a-F2d, F4a, F4b, F5b ruled in ORDER 18 and promoted to default suite)")
+    return run_default()
 
 
 def main(argv=None):
