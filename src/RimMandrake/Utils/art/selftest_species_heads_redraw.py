@@ -279,16 +279,25 @@ def main() -> int:
         subject = hs["subject"]
         (root / "specs").mkdir()
         files = {f: root / f"{f}.png" for f in D.FACINGS}
-        for p in files.values():
-            head_png(p)
+        for shade, p in enumerate(files.values(), start=190):
+            head_png(p, fill=(shade, shade, shade))
         ruled_job = D.job_base(hs, 3)
         spec = root / "specs" / f"{subject}.spec.json"
         spec.write_text(json.dumps(dict(images={f: str(p) for f, p in files.items()}, target_texpath=hs["tex"],
                                         artpipe_job=ruled_job)))
         ok = D.subprocess.CompletedProcess([], 0, "", "")
+        installed = []
+
+        def record_install(argv, **_kwargs):
+            source = Path(argv[argv.index("--file") + 1])
+            destination = argv[argv.index("--file") - 1]
+            installed.append((destination, D.sha(source)))
+            return ok
+
+        expected = [(f"{hs['tex']}_{f}.png", D.sha(files[f])) for f in D.FACINGS]
         with (patch.object(D, "data", return_value=root), patch.object(D, "REPO", root),
               patch.object(D, "DELEGATED", root / "delegated"),
-              patch.object(D.subprocess, "run", return_value=ok) as installer):
+              patch.object(D.subprocess, "run", side_effect=record_install) as installer):
             ruled_rc = D.main(["install", "--ruled", f"{subject}={ruled_job}", "--ruling", "note X"])
             whys = [c.args[0][c.args[0].index("--why") + 1] for c in installer.call_args_list]
             cited = {w[len(D.DELEGATED_ART):].split()[0] for w in whys if w.startswith(D.DELEGATED_ART)}
@@ -300,6 +309,8 @@ def main() -> int:
                   and v.get("ruling") == "note X" and v.get("artpipe_job") == ruled_job
                   and v.get("source_sha256") == {f: D.sha(p) for f, p in files.items()},
                   (ruled_rc, installer.call_count, whys, v))
+            check("install --ruled pairs each facing's source bytes with its destination exactly once",
+                  sorted(installed) == sorted(expected), installed)
             installer.reset_mock()
             other_rc = D.main(["install", "--ruled", f"{subject}={D.job_base(hs, 4)}", "--ruling", "note X"])
             check("install --ruled refuses a spec fitted from another job before invoking the installer",
