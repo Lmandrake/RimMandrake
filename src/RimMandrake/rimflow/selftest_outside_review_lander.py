@@ -289,12 +289,18 @@ def t_a_bad_record_waits():
     try:
         w.branch("A", None, append={REC: "not json\n"})
         w.branch("B", {REC: ""})
+        w.branch("C", {FLG: "[]\n"}, append={REC: rec(3) + "\n"})
         before = w.origin_text(REC)
+        flags_before = w.origin_text(FLG)
         code, r = w.tick()
         check(by(r, "A")["class"] == "waits" and "JSON" in by(r, "A")["why"], "a line that is not JSON waits", by(r, "A"))
         check(by(r, "B")["class"] == "waits" and "removes" in by(r, "B")["why"], "a branch that removes a line waits",
               by(r, "B"))
-        check(w.origin_text(REC) == before and not w.pubs, "no line of either lands", w.origin_text(REC))
+        c = by(r, "C")
+        check(c["class"] == "waits" and FLG in c["why"] and "JSON object" in c["why"],
+              "a JSON array in the flags file makes the branch wait", c)
+        check(w.origin_text(REC) == before and w.origin_text(FLG) == flags_before and not w.pubs,
+              "neither a bad flag nor its branch's valid record lands", (w.origin_text(REC), w.origin_text(FLG)))
     finally:
         w.done()
 
