@@ -356,3 +356,22 @@ Fixed: 0df1f0d9327
 - **Cost:** Three calls, about one minute, at the end of a live pass.
 - **Act then:** Ran it with the instance environment set.
 - **Tools:** `src/RimMandrake/Utils/game_instance.py stop`.
+
+### A lost race for a shared git ref fails a timer unit and rings an escalation
+
+- **Form:** A timed job that fetches in a clone that other jobs also fetch in treats a lost ref race as "could not look" and ends as a failed unit, so a wait that ends by itself rings an alarm.
+- **Seen:** 2026-12-03, 2:13 PM PST, Archmagi. `rm-door-reads-refresh.service` exited 3: "git fetch: error: fetching ref
+  refs/remotes/origin/main failed: incorrect old value provided", in the shared clone `/home/mandrake/rm/dispatch`. The
+  run of 2:08 PM was whole. MEASURED from the unit's journal: 64 runs that day, 1 lost race.
+- **Cost:** One `DISPATCHER ESCALATION` line to the Conductor and one diagnosis, about three minutes.
+- **Act then:** The retry fix was written as an order on `RIMMANDRAKE_CHARGE_PUBLISH_ONLY_ITS_OWN_CHANGE_STALE_RECORDS_REFRESH_AT_TIP` (the same file), with a red-first test.
+- **Tools:** `src/RimMandrake/Utils/door_reads_refresh.py`, the Dispatcher's timer-failure escalation.
+
+### A launcher for a game with its own install refuses when another game's install is broken
+
+- **Form:** A tool checks the source of a copy before it looks whether the copy already exists, so a fault in the source stops work that does not need the source.
+- **Seen:** 2026-12-03, 1:53 PM PST, Archmagi. `game_instance.py launch ArchSmall` refused: "ArchBig's install ... holds no
+  RimWorldWin64.exe", after Steam replaced ArchBig's RimWorld 1.6 with 1.7.5028 at 1:38 PM PST. ArchSmall's own copy was whole.
+- **Cost:** A live pass waited; the builder run repaired the tool before it could launch.
+- **Act then:** The Ignition builder repaired `install()` test first (`selftest_game_instance` case `kept_copy_outlives_a`); the version guard is item `RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG`.
+- **Tools:** `src/RimMandrake/Utils/game_instance.py launch`.
