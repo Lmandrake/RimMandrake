@@ -667,6 +667,12 @@ Agents decide nearly everything. Only five acts still need him: `design/RimMandr
 - **Fix a false line in another seat's file on sight** (owner, 2026-09-19, Charter "Correctness outranks seat
   ownership"): fix it and commit it by explicit path. Name what was wrong. ⛔ Correcting is not redirecting: scope
   and open decisions stay with that seat.
+- **Record each brittle tool behaviour the moment you see it** (owner, 2026-12-02): a silly act of a tool, a reaper
+  that cleans the wrong thing or nothing, a confusion of Operations. Add one entry to
+  `design/specs/2026-12-02-brittle-tools-cleanup/record.md`, in the form that the page gives: the class of the fault,
+  the case, its cost, the act in the moment, the tools. Do the same for each such behaviour that a run report names.
+  The fix of the one case still happens in its own run. The page is the input of one later clean-up of the tools
+  (item `RIMMANDRAKE_COLLECT_BRITTLE_TOOL_BEHAVIOURS_FOR_ONE_CLEANUP`).
 - **End dead tickets on sight, any seat's** (owner, 2026-09-19, Charter's Queue): an item can be done, invalidated,
   superseded or not worth activity. When you find such an item, end it at once with
   `rimflow close/drop/supersede … --reason "<the proof>"`. Do not ask. Do not use `--owner-said`.
