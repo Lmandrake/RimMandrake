@@ -2,11 +2,14 @@
 """Selftest for run_mutation.py's pure helpers: function spans, line sharding, the synthetic patch, LPT planning,
 the testq gate, the flaky filter and the per-target "what changed since its last complete run" logic.
 Stdlib only (mutmut is not imported: mutant_lines is the one helper that needs it). MUTANTS_HUNT_ON_IDLE_STEVE."""
+import argparse
 import json
 import os
 import sys
 import tempfile
 import time
+from pathlib import Path
+from unittest.mock import Mock, patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -201,7 +204,6 @@ def gate_checks():
     check(refuse, "apply_gate: a blank --override-why is no override")
 
     # cmd_launch end to end with git and the gate stubbed: a refused full run creates nothing and exits 2
-    import argparse
     calls = []
     real = (M.sh, M.gate_full, M.mutant_lines)
     try:
@@ -252,6 +254,13 @@ def gate_checks():
             check(rc == 0 and err is None and jobs and jobs[0].get("shard_timeout_s") == 7200.0
                   and any(c[:1] == ["systemd-run"] for c in calls),
                   "cmd_nightly: forwards shard_timeout_h to cmd_launch and launches workers (rc=%s err=%s)" % (rc, err))
+            M.BASE = os.path.join(td, "zero-cost")
+            n_ns.baseline_s = '{"dispatcher": 0.0}'
+            try:
+                rc_zero = M.cmd_nightly(n_ns)
+            except ZeroDivisionError:
+                rc_zero = 1
+            check(rc_zero == 0, "cmd_nightly: zero total estimated cost still plans the run")
 
         # cmd_collect treats SOURCE_DIRTY as a terminal shard state: marks run collected and updates only clean targets
         with tempfile.TemporaryDirectory() as td:
@@ -296,6 +305,29 @@ def gate_checks():
         open(os.path.join(d, "selftest_extra.py"), "w").write("import os\nimport dispatcher as D\n")
         check("src/RimMandrake/rimflow/selftest_extra.py" in M.audit_targets(td).get("dispatcher", []),
               "audit_targets: sanity probe - a planted importing selftest is reported")
+
+
+def sqlite_checks():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        shard = root / "shards" / "fixture" / "dispatcher-0"
+        source = shard / M.TARGETS["dispatcher"][0]
+        source.parent.mkdir(parents=True)
+        source.write_text("x = 1\n", encoding="utf-8")
+        (shard / ".mutmut-cache").touch()
+        db = Mock()
+        db.execute.side_effect = M.sqlite3.OperationalError("fixture unavailable")
+        with patch.object(M.sqlite3, "connect", return_value=db):
+            try:
+                M.export_shard(shard, "dispatcher")
+            except M.sqlite3.OperationalError:
+                check(db.close.call_count == 1, "export_shard closes sqlite on a failed query")
+            else:
+                check(False, "export_shard reports sqlite query failure")
+            db.reset_mock()
+            with patch.object(M, "BASE", tmp):
+                rc = M.cmd_status(argparse.Namespace(run="fixture"))
+            check(rc == 0 and db.close.call_count == 1, "cmd_status closes sqlite even on a failed query")
 
 
 def main():
@@ -367,6 +399,7 @@ def main():
 
     guard_checks()
     gate_checks()
+    sqlite_checks()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 
