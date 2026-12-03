@@ -1016,6 +1016,52 @@ def p20_a_badge_of_a_mod_with_no_live_run_names_the_next_step_and_who_takes_it()
           and r2["answer"] == "OWNER:77" and r3["err"] and r3["pages"] is None, "%r %r %r %r" % (r0, r1, r2, r3))
 
 
+def p21_a_paused_mod_names_who_acts():
+    """RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER: at 8:27 AM PST 2026-12-03 his chart read
+    Ignition as a wait for him (the chip said "waits: owner": the pause's words "hold no card" matched the owner regex)
+    while the mod waited for the Conductor. The chain is the real one: the tick's own words for a look that REFUSED
+    under an uncalibrated brief (maturation_dispatch.look_end, look_stop_said), mod_next.next_for on that row, then the
+    page. The chip, the long badge and the "waits on" line name the Conductor and the smallest act; none says owner or
+    paid."""
+    import time
+    M = MN()
+    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+    import maturation_dispatch as MD
+    import mod_next as MNX
+    now = time.time()
+    at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 60))
+    x = {"cycle": 1, "program_look": True, "unit": "rm-card-look-ignition-1-x", "at": now - 3600}
+    look = {"sealed": True, "kind": "blind_round", "verdict": "REFUSE", "starts_fix": False,
+            "calibration_status": "UNTESTED", "look_id": "LOOK-Ignition-blind_round-1-14ee9c", "at": at}
+    end = MD.look_end({"look_ends": [], "look_rows": [look]}, x)
+    why, need, act = MD.look_stop_said({}, 1, x, end, "Ignition")
+    row = {"decision": "stopped", "klass": "paused", "why": why, "need": "Ignition: " + need, "act": act}
+    reading = {"at": now - 30, "at_pac": "8:27 AM PST", "mods": {"Ignition": row}}
+    srcx = {"holds": lambda: {}, "blocked": lambda spec: None, "pause": lambda n: {},
+            "reading": lambda: (reading, "/fx/reading.json", None), "stage": lambda root, mod: "blind_challenge",
+            "gate": lambda root, mod: {}}
+    r = MNX.next_for("/fx", "Ignition", now=now, gate=False, src=srcx)
+    m = {"name": "Ignition", "column": "4", "held": False, "runs": []}
+    m.update(M.wait_fields(r))
+    m["status"], m["status_what"] = M.badge_of(m)
+    short, long_, line = M.status_word(m, short=True), M.status_word(m), M.waits_text(m)
+    words = (short, long_, line)
+    check("21 a paused mod's chip names the Conductor, never the owner",
+          "conductor" in short.lower() and "owner" not in short.lower(), "short %r" % short)
+    check("21 the long badge and the waits-on line name the Conductor first and the smallest act",
+          all("the Conductor" in w[:60] for w in (long_, line)) and "calibrate" in line and "launch_tries -1" in line,
+          "long %r line %r" % (long_, line))
+    check("21 no word of the pause reads as a wait for him or for spend",
+          not any(re.search(r"(?i)\bowner\b|\bpaid\b|\bspend\b|for user", w) for w in words), repr(words))
+    check("21 a paused mod still folds into the short list", M.folded(m), m.get("waits_on"))
+    # the structured who outranks the words: a tick wait whose words name a card is a run's wait, not his
+    m2 = {"name": "FooMod", "column": "3", "held": False, "runs": [], "who": "a run",
+          "waits_on": "waiting: waiting, says the Dispatch tick: the card look is live"}
+    m2["status"], m2["status_what"] = M.badge_of(m2)
+    check("21 a wait the tick classes as a run's reads a run, though its words say card",
+          "owner" not in M.status_word(m2, short=True), M.status_word(m2, short=True))
+
+
 def t_level_ladder_maps_passed_counts_to_badges():
     """Promise level-ladder-maps-passed-counts-to-badges (design/specs/2026-12-01-mod-level-badges/boundary.md)."""
     M = MN()
@@ -1318,6 +1364,7 @@ def main():
     p18_dense_mod_section(d, page)
     p19_badges()
     p20_a_badge_of_a_mod_with_no_live_run_names_the_next_step_and_who_takes_it()
+    p21_a_paused_mod_names_who_acts()
     t_level_ladder_maps_passed_counts_to_badges()
     t_level_count_from_version_passes_folder()
     t_badges_appear_before_mod_names_not_in_prose()

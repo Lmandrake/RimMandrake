@@ -15,8 +15,10 @@ the status page read the steward journal's prose `Next:` line. Each reader of th
 
 `next_for(root, mod, now=None, gate=True, src=None)` -> one dict:
 
-- `may_run`: `{"result", "why"}`. `result` is one of `yes`, `held`, `off`, `paused`, `ceiling`, `waiting`, `hand`,
-  `UNMEASURED`. `why` is a plain sentence that names its source (the hold, the act, the pause, the gate, the tick).
+- `may_run`: `{"result", "why", "who", "act"}`. `result` is one of `yes`, `held`, `off`, `paused`, `ceiling`, `waiting`,
+  `hand`, `UNMEASURED`. `why` is a plain sentence that names its source (the hold, the act, the pause, the gate, the
+  tick). `who` is who does the act that clears the wait: `the owner`, `the Conductor`, `a run`, or None. `act` is the
+  smallest act that clears it, when the tick's row names one (`act`), else None.
 - `by`: who does the next act (the text in `NEXT (...)`). `next_act`: the act.
 - `next`: always `"NEXT (%s): %s" % (by, next_act)`.
 - `tick`: what the tick's last reading says of the mod (`line`, `decision`, `klass`, `at_pac`), or why it says nothing.
@@ -66,4 +68,11 @@ switch (on the mod, `all`, the detached family or the mod's stage); a pipeline p
 - **no-gate-runs-no-exit-test.** With `gate=False`, `gate_step` is never called. The next act is the block's lift, or the
   tick's last decision of the mod, or `maturation.py next <Mod>`.
 - **next-line-is-by-and-act.** `next` is always `NEXT (<by>): <next_act>`.
+- **who-acts-comes-from-the-class.** `who` comes from the block, the gate's tag or the tick's class, never from the
+  words of a why (`WHO_BY_CLASS`): a tick class `paused` or `planned`, and a `ceiling`, give the Conductor; `owner`
+  gives the owner; `wait` and `launch` give a run. His hold gives the owner; a pipeline pause gives whoever paused it
+  (`by OWNER`: the owner, else the Conductor); a gate tag `OWNER` gives the owner. An `UNMEASURED` answer names nobody.
+  The tick row's `act` rides on `may_run`; a row with none carries none. Why: at 8:27 AM PST 2026-12-03 the Maturation
+  page read a tick pause of Ignition as a wait for him, because the pause's words said "hold no card"
+  (RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER).
 - **one-reader-of-the-tick.** `control` and `maturation` read the tick's reading only through `mod_next.tick_reading`.

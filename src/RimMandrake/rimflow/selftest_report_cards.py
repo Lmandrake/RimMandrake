@@ -358,6 +358,12 @@ def t_a_stopped_look_is_read_by_its_cause():
         ("a REFUSE from an UNTESTED brief (no loop: it starts no repair) stops naming the calibration",
          untested[0]["decision"] == "stopped" and "wrote no record" not in said(untested)
          and "UNTESTED" in said(untested) and "calibrate" in said(untested) and not untested[1]),
+        # RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER: his chart read this pause as a wait for
+        # him, and "a paid run" as a wait for spend. The row names the Conductor and the smallest act that clears it.
+        ("an uncalibrated refusal names the Conductor and its smallest act (calibrate, then one more look), not spend",
+         "the Conductor" in (untested[0].get("need") or "") and "paid" not in said(untested)
+         and "refusal_contract.py calibrate" in (untested[0].get("act") or "")
+         and "./pipe add %s launch_tries -1" % MOD in (untested[0].get("act") or "")),
         ("a look row older than the launch is not this look's", "wrote no record" in said(old_look)),
         ("the loop record wins over the look row it began with", "circle" in said(loop_wins)),
         ("the relaunch's book entry carries the stops before it", entry.get("stopped_before") == ["rm-x0", unit]

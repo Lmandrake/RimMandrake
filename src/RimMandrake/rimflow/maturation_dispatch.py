@@ -2928,8 +2928,10 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
     if mine and not retry:
         x = mine[-1]
         if end:
-            why, need = look_stop_said(cfg, n, x, end, mod)
+            why, need, act = look_stop_said(cfg, n, x, end, mod)
             put("stopped", why, need)
+            if act:
+                row["act"] = _GN.name_text(act)
             return False
         why = ("the automatic launch of cycle %s failed%s: %s" % (n, spent_tries(x), x.get("failed"))
                if x.get("failed") else "the automatic cycle %s (%s) ended and wrote no record%s" % (
@@ -3062,9 +3064,8 @@ def look_end(f, x):
     r = rows[-1]
     cal = r.get("calibration_status") or "-"
     if r.get("verdict") == "REFUSE" and not r.get("starts_fix"):
-        why = ("look %s REFUSED with a %s judge brief, so its refusals start no repair and hold no card; the brief "
-               "is calibrated by a paid run: python3 src/RimMandrake/rimflow/refusal_contract.py calibrate --model "
-               "blind_round,live_game" % (r.get("look_id"), cal))
+        why = ("look %s REFUSED under a %s judge brief, and only a CALIBRATED brief's refusal starts a repair "
+               "(refusal_contract.py)" % (r.get("look_id"), cal))
         return {"cause": "uncalibrated_refusal", "why": why, "at": r.get("at")}
     return {"cause": "look_%s" % str(r.get("verdict") or "-").lower(), "at": r.get("at"),
             "why": "look %s ended %s (brief %s) and wrote no cycle record" % (r.get("look_id"), r.get("verdict"), cal)}
@@ -3081,12 +3082,22 @@ def look_retriable(cfg, x, end, mod=None):
 
 
 def look_stop_said(cfg, n, x, end, mod):
-    """-> (why, need) for a card look that ended STOPPED and is not retried: its cause, its words and its record."""
+    """-> (why, need, act) for a card look that ended STOPPED and is not retried: its cause, its words and its record;
+    act: the smallest act that clears the stop, by whom, or None where the Conductor must first read the record. The
+    page reads who acts from the tick's class, never from these words
+    (RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER)."""
     cause = end.get("cause") or "-"
     words = str(end.get("why") or "; ".join(str(w) for w in end.get("needs_conductor") or []) or "-")
-    why = "the automatic cycle %s's look (%s) ended STOPPED, %s: %s (record: %s at %s)" % (
-        n, x.get("unit"), cause, words, LOOK_RECORD % mod, end.get("at"))
-    if cause == "real_stop":
+    why = "the automatic cycle %s's look (%s) ended %s, %s: %s (record: %s at %s)" % (
+        n, x.get("unit"), "with a refusal that starts no repair" if cause == "uncalibrated_refusal" else "STOPPED",
+        cause, words, LOOK_RECORD % mod, end.get("at"))
+    act = None
+    if cause == "uncalibrated_refusal":
+        act = ("the Conductor calibrates the look judge's brief (python3 src/RimMandrake/rimflow/refusal_contract.py "
+               "calibrate --model blind_round,live_game), then gives one more look (./pipe add %s launch_tries -1)"
+               % mod)
+        then = "nothing launches until %s" % act
+    elif cause == "real_stop":
         then = ("its %d automatic tries are spent; nothing launches: the Conductor reads the record (one more try: "
                 "./pipe add %s launch_tries -1)" % (len(x.get("stopped_before") or []) + 1, mod))
     elif cause in ("circle", "loop_reading"):
@@ -3096,7 +3107,7 @@ def look_stop_said(cfg, n, x, end, mod):
                 "stage ceiling or decides (maturation_dispatch.py release %s --stage blind_challenge ...)" % mod)
     else:
         then = "nothing launches: the Conductor reads the record"
-    return why, "stopped, %s; %s" % (why, then)
+    return why, "stopped, %s; %s" % (why, then), act
 
 
 def card_look_entry(row, now, unit):

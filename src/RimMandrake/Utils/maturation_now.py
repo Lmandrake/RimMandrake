@@ -344,7 +344,7 @@ def mod_next_text(root, folder, held_state=None, live=True):
     store per page). A mod held at intake ("not started") waits on that. A reading that fails says UNMEASURED."""
     if not live:        # --no-live: the holds, switches, pause and tick reading are live stores, not read
         why = "UNMEASURED (--no-live: the holds, switches and the Dispatch tick's reading are not read)"
-        return (held_state or why), why
+        return (held_state or why), why, None, None
     try:
         import mod_next as MN   # noqa: E402
         if "src" not in _READERS:
@@ -352,11 +352,20 @@ def mod_next_text(root, folder, held_state=None, live=True):
         r = MN.next_for(root, folder, gate=False, src=_READERS["src"])
     except Exception as e:      # noqa: BLE001  the page still builds; the box says why it is blind
         why = "UNMEASURED (mod_next: %s: %s)" % (type(e).__name__, e)
-        return (held_state or why), why
+        return (held_state or why), why, None, None
+    f = wait_fields(r)
+    if held_state:
+        f.update(waits_on=held_state, who=None, act=None)
+    return f["waits_on"], f["next"], f["who"], f["act"]
+
+
+def wait_fields(r):
+    """-> {"waits_on", "next", "who", "act"} of one mod_next.next_for answer. who: "the owner", "the Conductor", "a run"
+    or None, from the tick's class or the block, never from the words; act: the smallest act that clears the wait, when
+    the tick named one (RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER)."""
     mr = r["may_run"]
-    wait = held_state or ("nothing: it may run (%s)" % mr["why"] if mr["result"] == "yes" else
-                          "%s: %s" % (mr["result"], mr["why"]))
-    return wait, r["next"]
+    wait = ("nothing: it may run (%s)" % mr["why"] if mr["result"] == "yes" else "%s: %s" % (mr["result"], mr["why"]))
+    return {"waits_on": wait, "next": r["next"], "who": mr.get("who"), "act": mr.get("act")}
 
 
 def read_mod(root, folder, names, live=True):
@@ -455,10 +464,11 @@ def read_mod(root, folder, names, live=True):
     if m["state"].lower().startswith("not started"):
         m["held"] = True
     m["owner_lock"] = bool(m["versionless"] and str(m["designer_status"]).lower().startswith("locked"))
-    m["waits_on"], m["next"] = mod_next_text(root, folder, m["state"] if m["held"] else None, live)
+    m["waits_on"], m["next"], m["who"], m["act"] = mod_next_text(root, folder, m["state"] if m["held"] else None, live)
     if m["versionless"] and not re.match(r"(held|off|paused|UNMEASURED)\b", m["waits_on"]):   # a hold outranks the Designer
         m["waits_on"] = ("the owner's lock: the Designer tree is locked, no Design Version is named yet" if m["owner_lock"]
                          else (m["designer_why"] or "the Designer; no Design Version named yet"))
+        m["who"], m["act"] = None, None     # the tick's who and act were of the wait this replaces
     if m["column"] == "passed":
         m["rest"] = read_rest(root, folder)
     m["questions"] = j.get("questions") or ""
@@ -815,10 +825,19 @@ def wait_reason(m):
         return ("waiting", "could not look: %s" % (re.sub(r"^UNMEASURED\s*", "", w).strip("() ") or "no reason was recorded"),
                 "could not look")
     x = re.match(r"nothing: it may run \((.*)\)\s*$", w, re.S)
-    w = ("the tick launches it: " + x.group(1)) if x else re.sub(r"^waiting:\s*", "", plain_wait(w))
+    w = ("the tick launches it: " + x.group(1)) if x else re.sub(r"^waiting:\s*", "", who_line(m, plain_wait(w)))
     short = ("your hold" if w.startswith("your hold") else "switched off" if w.startswith("switched off")
              else "waits: owner" if re.search(r"(?i)owner|his answer|card", w) else "waits: tick" if re.search(r"(?i)tick", w)
              else "waits: its step")
+    # who acts comes from the tick's class, not from the words: a pause whose words say "card" is not his
+    # (RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER); the words decide only where nobody is named
+    who = m.get("who")
+    if who == "the owner":
+        short = "waits: owner"
+    elif who == "the Conductor":
+        short = "Conductor acts"
+    elif who == "a run" and short == "waits: owner":
+        short = "waits: a run"
     return "waiting", "waiting: " + clip(w, 150), short
 
 
@@ -2267,9 +2286,32 @@ def plain_wait(w):
     return w
 
 
+WHO_LEADS = re.compile(r"(paused|ceiling|waiting):\s*")     # the results whose wait an act of somebody clears
+
+
+def who_line(m, w):
+    """-> the plain wait `w` (plain_wait of m["waits_on"]) led by who acts and the smallest act, when the tick or a
+    block named them (m["who"], m["act"]: wait_fields): "paused; the Conductor acts: <act>; why: <the tick's why>". A
+    wait that names nobody, or the owner's hold, stays as it was."""
+    who, act = m.get("who"), m.get("act")
+    lead = WHO_LEADS.match(str(m.get("waits_on") or ""))
+    if who not in ("the owner", "the Conductor") or not lead:
+        return w
+    body = WHO_LEADS.sub("", w, count=1) if WHO_LEADS.match(w) else w
+    if body.startswith(who):        # plain_wait already led with who (a ceiling)
+        return w
+    head = "paused; " if lead.group(1) == "paused" else ""
+    if act:
+        return "%s%s; why: %s" % (head, act if act.startswith(who) else "%s acts: %s" % (who, act), body)
+    return "%s%s acts: %s" % (head, who, body)
+
+
 def waits_text(m):
-    """The "waits on" words for a person. A passed mod rests; it does not wait, so its leading word "waiting:" goes."""
+    """The "waits on" words for a person. A passed mod rests; it does not wait, so its leading word "waiting:" goes. A
+    wait that the tick or a block names who clears leads with who and the act (who_line)."""
     w = plain_wait(m["waits_on"])
+    if m.get("column") != "passed":
+        w = who_line(m, w)
     if m.get("column") == "passed":
         w = re.sub(r"^waiting:\s*", "", w)
         head = "Resting"

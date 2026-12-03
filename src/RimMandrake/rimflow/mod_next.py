@@ -120,7 +120,7 @@ def tick_of(mod, rd, path, why, now):
     waits = " | waits on: %s" % row["waits_on"] if row.get("waits_on") else ""
     return {"line": "dispatch tick (%s): %s (%s)%s: %s%s" % (at, dec, k, since, w, waits), "decision": dec, "klass": k,
             "why": w, "for_min": row.get("for_min"), "at_pac": at, "age_s": age, "stale": False,
-            "status": row.get("status")}
+            "status": row.get("status"), "act": row.get("act")}
 
 
 # ---- the readers, live or fixtures ------------------------------------------------------------------------------------
@@ -189,6 +189,36 @@ def gate_class(by):
     if by.startswith("read again") or by == UNM:
         return UNM
     return "waiting"       # OWNER, a wait on a live run, a hand step: someone else acts
+
+
+# Who does the act that clears a mod's wait, by the tick's class. The tick pauses a mod when the pipeline cannot go on
+# alone, and the Conductor rescues it (CLAUDE.md §Mods keep their own state); `owner` is the tick's one class that waits
+# on him; a wait and a launch are a run's. His chart read a tick pause as a wait for him because its words said "card":
+# RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER.
+WHO_BY_CLASS = {"paused": "the Conductor", "planned": "the Conductor", "owner": "the owner", "wait": "a run",
+                "launch": "a run", "rested": "the owner"}
+
+
+def who_of_block(result, by, why):
+    """-> who clears a block: his hold is his; the pipeline's pause is whoever paused it (pipeline_pause.line names
+    "by X"); a switch or a store that cannot be read names nobody (the page reads those words as they are)."""
+    if by == "HELD BY OWNER":
+        return "the owner"
+    if result == "paused":
+        return "the owner" if "; by OWNER since " in str(why) else "the Conductor"
+    return None
+
+
+def who_of_gate(by):
+    """-> who does a non-automatic step of the stage record: an OWNER tag is his, a PAUSED tag the Conductor's, a wait
+    on a live run a run's; "read again" names nobody."""
+    if by.startswith("OWNER"):
+        return "the owner"
+    if by.startswith("PAUSED"):
+        return "the Conductor"
+    if by.startswith("read again") or by == UNM:
+        return None
+    return "a run"
 
 
 def _block(mod, stage, src, now):
@@ -272,10 +302,12 @@ def next_for(root, mod, now=None, gate=True, src=None):
     if blk:
         result, why, by = blk
         act = why if result != UNM else "%s; %s" % (why, g_act if gate else "maturation.py next %s" % m)
-        out.update(may_run={"result": result, "why": why}, by=by, next_act=then(act) if result != UNM else act)
+        out.update(may_run={"result": result, "why": why, "who": who_of_block(result, by, why), "act": None}, by=by,
+                   next_act=then(act) if result != UNM else act)
     elif gate and gate_class(g_by):
         result = gate_class(g_by)
-        out.update(may_run={"result": result, "why": "the stage record's step: %s" % g_by}, by=g_by, next_act=g_act)
+        out.update(may_run={"result": result, "why": "the stage record's step: %s" % g_by, "who": who_of_gate(g_by),
+                            "act": None}, by=g_by, next_act=g_act)
     else:
         result, by = _from_tick(t, live_clean=True)
         why = t["why"]
@@ -286,7 +318,9 @@ def next_for(root, mod, now=None, gate=True, src=None):
                 act = "%s; the record's step, once it launches: %s" % (why or t["line"], g_act)
         else:
             act = "%s; the stage record's step: maturation.py next %s" % (why or t["line"], m)
-        out.update(may_run={"result": result, "why": why}, by=by, next_act=act)
+        who = None if result == UNM else "the Conductor" if result == "ceiling" else WHO_BY_CLASS.get(t.get("klass"))
+        out.update(may_run={"result": result, "why": why, "who": who, "act": t.get("act") if who else None}, by=by,
+                   next_act=act)
     out["next"] = "NEXT (%s): %s" % (out["by"], out["next_act"])
     return out
 

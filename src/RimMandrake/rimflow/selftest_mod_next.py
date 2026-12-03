@@ -161,6 +161,32 @@ def t_tick_class_decides_an_automatic_claim():
     check(r["may_run"]["result"] == "ceiling", "a reading whose mods is a list of rows is read", r["may_run"])
 
 
+def t_who_acts_comes_from_the_class():
+    """RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER: his chart read a tick pause as a wait for him
+    because its why said "hold no card". Who acts comes from the tick's class or the block, never from the why's
+    words; the tick row's act rides along."""
+    owner_words = "look L REFUSED with a UNTESTED judge brief, so its refusals start no repair and hold no card (owner)"
+    act = "calibrate the brief, then ./pipe add M launch_tries -1"
+    for k, dec, who in (("paused", "stopped", "the Conductor"), ("paused", "ceiling", "the Conductor"),
+                        ("planned", "pipeline_paused", "the Conductor"), ("owner", "owner", "the owner"),
+                        ("wait", "live", "a run"), ("launch", "would_launch", "a run")):
+        r = nf(src(reading=rd({"M": {"decision": dec, "klass": k, "why": owner_words, "act": act}})), gate=False)
+        check(r["may_run"].get("who") == who, "tick class %s (%s) gives who %r" % (k, dec, who), r["may_run"])
+    r = nf(src(reading=rd({"M": {"decision": "stopped", "klass": "paused", "why": owner_words, "act": act}})))
+    check(r["may_run"].get("act") == act, "the tick row's act is carried on may_run", r["may_run"])
+    r = nf(src(reading=rd({"M": {"decision": "stopped", "klass": "paused", "why": "w"}})))
+    check(r["may_run"].get("act") is None, "a row with no act carries none, never a made-up one", r["may_run"])
+    check(nf(src(holds=HOLD, reading=LAUNCHING))["may_run"].get("who") == "the owner", "his hold gives the owner")
+    e = {"why": "repairs", "at": NOW - 60, "mod": "M"}
+    for by, who in (("CONDUCTOR", "the Conductor"), ("OWNER", "the owner")):
+        r = nf(src(pause={"all": None, "mods": {"M": dict(e, by=by)}}, reading=LAUNCHING))
+        check(r["may_run"].get("who") == who, "a pipeline pause by %s gives %r" % (by, who), r["may_run"])
+    r = nf(src(reading=LAUNCHING, nxt="NEXT (OWNER: his walk): walk it"))
+    check(r["may_run"].get("who") == "the owner", "a gate tag OWNER gives the owner", r["may_run"])
+    r = nf(src(reading=None))
+    check(r["may_run"].get("who") is None, "an UNMEASURED answer names nobody", r["may_run"])
+
+
 def t_a_lift_binds_before_the_tick():
     for dec in ("owner_hold", "control_off"):
         r = nf(src(reading=rd({"M": {"decision": dec, "klass": "held", "why": "HELD BY OWNER x"}})))
@@ -252,7 +278,8 @@ def main(argv):
     only = argv[argv.index("--only") + 1:] if "--only" in argv else None
     for t in (t_held_mod_is_never_automatic, t_off_switch_reads_off, t_pause_reads_paused,
               t_unreadable_store_is_unmeasured, t_stale_or_missing_tick_is_unmeasured, t_ceiling_reads_ceiling,
-              t_tick_class_decides_an_automatic_claim, t_a_lift_binds_before_the_tick, t_not_on_the_tick_list_is_hand,
+              t_tick_class_decides_an_automatic_claim, t_who_acts_comes_from_the_class, t_a_lift_binds_before_the_tick,
+              t_not_on_the_tick_list_is_hand,
               t_gate_tag_decides_a_non_automatic_step, t_no_gate_runs_no_exit_test, t_next_line_is_by_and_act,
               t_one_reader_of_the_tick, t_cli_next_reads_the_one_home):
         if only and t.__name__ not in only:
