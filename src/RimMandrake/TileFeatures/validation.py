@@ -197,8 +197,12 @@ def static_checks():
         bad.append("a feature is in two applier groups")
     # vents: rare ticker, a vanilla grid gas, a prefab that places them
     for (tag, dn), e in defs.items():
+        if tag != "ThingDef":
+            continue
         comp = e.find("comps/li[@Class='%sRM_CompProperties_GeyserGas']" % NS)
-        if tag != "ThingDef" or comp is None:
+        if comp is None:
+            if dn in ("RM_ToxicVent", "RM_RotstinkVent", "RM_SmokeVent"):
+                bad.append("%s: missing RM_CompProperties_GeyserGas" % dn)
             continue
         if e.findtext("tickerType") != "Rare":
             bad.append("%s: the vent comp ticks only rarely; tickerType must be Rare" % dn)
