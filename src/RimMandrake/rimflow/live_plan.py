@@ -212,12 +212,13 @@ def landed(root, mod):
     p, err = _git(root, "rev-parse", "--verify", "-q", "origin/main")
     if p is None or p.returncode != 0:
         return None, "origin/main could not be read (%s)" % (err or "git rev-parse exited %s" % p.returncode)
-    p, err = _git(root, "cat-file", "-e", "origin/main:%s" % rel)
-    if p is None:
-        return None, "git could not be read (%s)" % err
-    if p.returncode != 0:
+    rev = p.stdout.decode("ascii").strip()
+    p, err = _git(root, "--literal-pathspecs", "ls-tree", "-z", "--full-tree", rev, "--", rel)
+    if p is None or p.returncode != 0:
+        return None, "origin/main's tree could not be read (%s)" % (err or "git ls-tree exited %s" % p.returncode)
+    if not p.stdout:
         return False, "origin/main does not hold %s: it is not landed" % rel
-    p, err = _git(root, "show", "origin/main:%s" % rel)
+    p, err = _git(root, "show", "%s:%s" % (rev, rel))
     if p is None or p.returncode != 0:
         return None, "origin/main:%s could not be read (%s)" % (rel, err or "git show exited %s" % p.returncode)
     if p.stdout != mine:

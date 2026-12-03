@@ -167,11 +167,18 @@ def t_a_plan_is_landed_only_on_origin():
     unlanded.put(LP.PLAN, good().replace("smoke reaches the roof", "smoke reaches the ridge"))   # ... a newer page
     r2 = LP.read(unlanded.root, MOD)
     absent = Repo(None)
+    absent.put(LP.PLAN, good())
     r3 = LP.read(absent.root, MOD)
     blind = Repo(good(), land=False)       # no origin/main ref at all
     r4 = LP.read(blind.root, MOD)
+    unreadable = Repo(good())
+    tree = sh("git", "rev-parse", "origin/main:design", cwd=unreadable.root).strip()
+    os.unlink(os.path.join(unreadable.root, ".git", "objects", tree[:2], tree[2:]))
+    r5 = LP.read(unreadable.root, MOD)
     return (r1["state"] == LP.OK and r2["state"] == LP.REFUSED and any("differs" in w for w in r2["why"])
-            and r3["state"] == LP.REFUSED and r4["state"] == LP.CNL), {"r1": r1, "r2": r2, "r3": r3, "r4": r4}
+            and r3["state"] == LP.REFUSED and r3["landed"] is False and r4["state"] == LP.CNL
+            and r5["state"] == LP.CNL and r5["landed"] is None), {
+        "r1": r1, "r2": r2, "r3": r3, "r4": r4, "r5": r5}
 
 
 # ------------------------------------------------------------------ the gate
