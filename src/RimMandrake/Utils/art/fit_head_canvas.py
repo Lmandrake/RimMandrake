@@ -558,7 +558,7 @@ def _place(src, bb_px, k, kx, x, y):
     crop = src.crop(bb_px)
     crop = crop.resize((max(1, round(crop.width * kx)), max(1, round(crop.height * k))), Image.LANCZOS)
     out = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
-    out.paste(crop, (round(x), round(y)), crop)
+    out.paste(crop, (round(x), round(y)))
     return out
 
 

@@ -101,6 +101,17 @@ with tempfile.TemporaryDirectory() as td:
     _, sk = F.skull_mass(Image.open(p))
     check(max(abs(sk["t"] - t), abs(sk["b"] - b), abs(sk["cx"] - cx)) <= TOL, "a head with no appendages: skull == bbox", sk)
 
+    # Placement at unit scale should preserve the visible translucent tip of a painted ear.
+    im = Image.new("RGBA", (512, 512))
+    draw = ImageDraw.Draw(im)
+    draw.ellipse((160, 155, 350, 355), fill=(200, 150, 120, 255))
+    draw.rectangle((340, 242, 380, 249), fill=(120, 140, 220, 64))
+    box = (160, 155, 381, 356)
+    placed = F._place(im, box, 1.0, 1.0, box[0], box[1])
+    tip = placed.getpixel((380, 245))
+    check(tip == im.getpixel((380, 245)) and F.bbox_frac(placed) == F.bbox_frac(im),
+          "unit-scale placement preserves the translucent ear tip and alpha bbox", tip)
+
     # fit seats the SKULL chin (not the ear tips) on the vanilla chin: source has short ears hanging below the chin
     src = []
     for f in F.FACINGS:
@@ -191,8 +202,23 @@ with tempfile.TemporaryDirectory() as td:
         F.main(["fit", "--stem", "W_Head", "--out", o] + sp_)
         _, ext_ = F.measure_dir(o)
         v_, _ = F.judge(ext_, env, "Sweep")
-        over += [(i, r, round(val, 5)) for f_, r, val, _l in v_ if r in ("too wide (with appendages)", "too tall")]
+        over += [(i, r, round(val, 5)) for f_, r, val, _l in v_ if r in ("too wide (with appendages)", "skull too tall")]
     check(not over, "a ratio-clamped fit passes its own judge exactly (24 fractional east widths)", over)
+
+    tall = os.path.join(td, "Tall")
+    os.makedirs(tall)
+    tall_paths = []
+    for f in F.FACINGS:
+        p = os.path.join(tall, f"tall_{f}.png")
+        head(p, 0.34, 0.52, bottom=0.80)
+        tall_paths.append(p)
+    tall_out = os.path.join(td, "TallFit")
+    F.main(["fit", "--stem", "Tall_Head", "--out", tall_out, "--height-ratio", "1.4"] + tall_paths)
+    _, ext = F.measure_dir(tall_out)
+    _, rows = F.judge(ext, env, "TallFit")
+    height_cap = env["limits"]["height_ratio_max"]
+    check(len(rows) == len(F.FACINGS) and max(r["h_ratio"] for r in rows.values()) <= height_cap,
+          "a height-clamped fit remeasures at or below the exact skull height cap", rows)
 
     # a side profile 1.36x its front (the Mimbanese case): one scale cannot fix it, per-facing factors can
     side = os.path.join(td, "Side")
