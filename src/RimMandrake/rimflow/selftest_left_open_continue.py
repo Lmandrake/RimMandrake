@@ -454,12 +454,15 @@ def t_a_left_open_in_the_result_counts_as_the_note():
     p, _ = go(rec, {"state": "claimed", "notes": []}, now=T0 + 42700)
     check("a-left-open-in-the-result-counts-as-the-note: continued, not as owed",
           p["act"] == "continue" and p.get("kind") != "owed", str(p))
+    check("a-left-open-in-the-result-counts-as-the-note: one launch", len(LAUNCHES) == 1, str(LAUNCHES)[:300])
     if LAUNCHES:
         head = LAUNCHES[0]["brief"].split("---- the previous run's brief")[0]
         check("a-left-open-in-the-result-counts-as-the-note: the header quotes it",
               "step 2 is not done" in head and "needs a live visit" in head, head)
         check("a-left-open-in-the-result-counts-as-the-note: without its spend sentences",
-              "$" not in head and "weighted tokens" not in head and "Did step one" not in head, head)
+              "$" not in head and "weighted tokens" not in head, head)
+        check("a-left-open-in-the-result-counts-as-the-note: the quote starts at LEFT OPEN:",
+              "Did step one" not in head, head)
 
 
 def t_a_left_open_mention_inside_a_sentence_is_not_a_note():

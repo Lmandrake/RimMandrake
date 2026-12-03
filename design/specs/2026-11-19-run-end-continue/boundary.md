@@ -43,7 +43,7 @@ The continuation's shared switch promise and test are on the [report-card bounda
   `continue_kind` `owed`.
 - **an-owed-continuation-that-ends-owed-again-is-an-alarm.** A continuation of kind `owed` that itself ends owed is
   the `DETACHED_CONTINUE_LIMIT_REACHED` alarm, and nothing launches.
-- **a-left-open-in-the-result-counts-as-the-note.** A run whose result text holds a line that starts `LEFT OPEN:`
+- **a-left-open-in-the-result-counts-as-the-note.** A run whose result text holds a line or a sentence that starts `LEFT OPEN:`
   (after optional `*` or `_` emphasis) is read as if it wrote that note: `owed_close` returns "" for it, and the
   continuation header quotes that paragraph, to the next blank line, with every sentence that states spend, tokens, a
   budget or an account level taken out. A mention of `LEFT OPEN:` inside a sentence ("no `LEFT OPEN:` note") is not a
