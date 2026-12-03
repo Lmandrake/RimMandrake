@@ -2,7 +2,8 @@
 eligible shot through the bank and gas-blockable targeting fails only while the bank intersects the firing line; targeting
 returns as the line clears; native BlindSmoke and Ignition smoke each give the one existing smoke response, never two.
 
-Staged: seven matched walled lanes (inside x 1..38, z0+1..z0+9, pitch 10, firing line z0+5). Each lane: a powered
+Staged: calm weather (RM_IgnitionFixture_WindScript_Calm) and seven matched walled lanes (inside x 1..38, z0+1..z0+9,
+pitch 10, firing line z0+5). Each lane: a powered
 Turret_MiniTurret at (2, line) (VanometricPowerCell and PowerConduit), a colonist shooter at (3, line+1) handed a
 Gun_Revolver (place + Equip), a hostile Villager crosser at (36, line), out of the turret's range, ordered to Goto (18, line)
 (the crossing), and the shooter ordered to AttackStatic it 240 ticks later. The smoke, 8 cells from the turret: clear
@@ -72,6 +73,9 @@ def _stage():
         for z in range(0, 71):
             if x in (0, 39) or z % 10 == 0:
                 th["w_%d_%d" % (x, z)] = dict(thing="Wall", at=(x, z), stuff="BlocksGranite")
+    # calm weather: a bank stays where it was staged (repair 2026-12-03, b9: with no wind script the map's weather moved
+    # the offline bank onto the line and the shift bank before its +1500 shift, and drifted the overlap lane's gas)
+    th["wind"] = dict(thing="RM_IgnitionFixture_WindScript_Calm", at=(38, 1))
     for ln in LANES:
         z = _line(ln)
         th["t_" + ln] = dict(thing="Turret_MiniTurret", at=(2, z))

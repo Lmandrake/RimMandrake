@@ -52,8 +52,13 @@ RING = {"E": [(8, 12), (9, 12), (10, 12)], "W": [(4, 12), (3, 12), (2, 12)],
 ROOF = (10, 10)                                     # RoofLaneWhole: x 8..12, z 9..11; wall stubs on z 8
 WALLS = [(x, 8) for x in range(8, 13)]
 LANE_ROOF, LANE_OPEN = [(9, 11), (10, 11), (11, 11)], [(9, 13), (10, 13), (11, 13)]
-PAY = {"A": ("Steel", (5, 15)), "B": ("WoodLog", (7, 15)), "C": ("ComponentIndustrial", (6, 17)), "R": ("Steel", (11, 10))}
-GRASS, SEED, BUSH = (5, 19), (7, 19), (6, 13)
+# repair 2026-12-03 (b9 on a0e68455: ash now lands across the smoke's width, so the fall thins with distance): the
+# north ring read 0.52, 0.36, 0.24 at (6, 14..16) by +4500, and (6, 13) 1.48 by +6600; the old payloads (5, 15), (7, 15),
+# (6, 17) stayed under burial depth (0.35) and the bush at (6, 13) stayed over its show-through depth after 4000 ticks
+# of rain (which washes about 0.8). A, B and C now lie where the fall reaches burial depth; B and the bush where the rain
+# can bring them back.
+PAY = {"A": ("Steel", (6, 13)), "B": ("WoodLog", (6, 15)), "C": ("ComponentIndustrial", (7, 13)), "R": ("Steel", (11, 10))}
+GRASS, SEED, BUSH = (5, 19), (7, 19), (6, 14)
 SAND = {"S2": ((6, 23), (6, 22)), "S1": ((14, 3), (14, 2))}   # payload cell, its fixture (directly south)
 CLEAN = (2, 3)                                      # upwind of both winds, no ash
 SWEEPER = (16, 20)

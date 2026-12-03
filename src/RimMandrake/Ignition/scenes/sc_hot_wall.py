@@ -27,7 +27,9 @@ Rows (each a clause of the scene's expect or control):
                        choice: "recede" read as an order of magnitude)
   no_stress_after      the near pawn carries no wall-caused stress at the cool sample
   wall_intact_<wall>   the run's middle cell has the same hit points at the cool sample as before lighting
-  sealed_far_air       head-height smoke on the far side at the hot sample is no more than before lighting (no air leak)
+  sealed_far_air       head-height smoke on the far side, at the last poll before either touch log lit (polled every 300
+                       ticks from +900 to +2400 while the near fire burns), is no more than before lighting (no air leak;
+                       repair 2026-12-03: the hot sample read the lit touch log's own smoke, 0.08-0.23 at b9)
 Left to the fresh judge's look (shots): that the cue is a local glow and the far side shows no smoke or flame. Left to the
 offline kernel suites: the conduction rate and the radiant falloff numbers (the mod's tuning, never a bar here).
 
@@ -62,6 +64,7 @@ FAR_AIR = [(11, 3), (10, 3), (11, 14), (10, 14)]
 # cool at +30000: the three trees light one another in turn and each burns the wood fuel's whole time (b5 read: all three
 # still burning at +15000; repair 2026-12-03)
 PHASES = (("early", 120), ("hot", 2500), ("cool", 30000))
+POLLS = (900, 1200, 1500, 1800, 2100, 2400)   # far-air polls while the near fire burns and before the hot sample
 LIGHTERS = {"stone": (16, 5), "metal": (16, 16)}
 HOLD_LIGHTERS = 300                 # ticks after the order: both near fires were lit at +207 and +224 (b4 read), and a free
                                     # lighter put its fire out before +900 (repair 2026-12-03)
@@ -113,6 +116,13 @@ def collect(s, rd):
             for run, cell in LIGHTERS.items():
                 rd.cells("held.%s.lit" % run, "litTick", [_cell(run, dz, WALL_X + 1) for dz in FUEL_DZ])
                 s.act.job("lighter_" + run, "Wait", cell=rd.at(cell))
+        for k, pt in enumerate(POLLS):
+            if done < pt <= at:
+                K.play(s, pt - done)
+                done = pt
+                rd.cells("poll.%d.far_air" % k, "smokeHead", FAR_AIR)
+                for run in RUNS:
+                    rd.map_field("poll.%d.%s_lit" % (k, run), "wallLitTick", TOUCH[run])
         K.play(s, at - done)
         done = at
         for who, cell in (("near", NEAR_PAWN), ("foil", FOIL)):
@@ -179,9 +189,24 @@ def decide(readings):
             lambda m, st, lit: m < st and lit == -1, "hot.mild.far", "hot.stone.far", "cool.mild_fuel.lit")
     R.check("no_stress_after", "after cooling the near pawn carries no wall-caused stress", lambda s: s == 0,
             "cool.near.stress")
-    R.check("sealed_far_air", "far-side head-height smoke at the hot sample is no more than before lighting (no leak)",
-            lambda h, p: all(a <= b for a, b in zip(h, p)), "hot.far_air", "pre.far_air")
+    poll_keys = []
+    for k in range(len(POLLS)):
+        poll_keys += ["poll.%d.far_air" % k, "poll.%d.stone_lit" % k, "poll.%d.metal_lit" % k]
+    R.check("sealed_far_air", "far-side head-height smoke at the last poll before either touch log lit is no more than "
+            "before lighting (no leak)", _sealed, "pre.far_air", *poll_keys)
     return R.rows
+
+
+def _sealed(pre, *polls):
+    """The last poll at which neither touch log had lit: its far air is no more than before lighting."""
+    last = None
+    for k in range(0, len(polls), 3):
+        air, stone_lit, metal_lit = polls[k:k + 3]
+        if stone_lit < 0 and metal_lit < 0:
+            last = air
+    if last is None:
+        raise ValueError("a touch log lit before the first poll (+%d): no clean far-air reading" % POLLS[0])
+    return all(a <= b for a, b in zip(last, pre))
 
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
@@ -196,6 +221,8 @@ def _good():
         g.update({ph + ".mild.far": far / 10, ph + ".mild_fuel.lit": -1, ph + ".distant.lit": -1,
                   ph + ".distant.burned": -1, ph + ".far_air": [0.0] * 4, ph + ".near.pos": (11, 4),
                   ph + ".near.radiant": rad, ph + ".near.stress": stress, ph + ".foil.radiant": 0.0, ph + ".foil.stress": 0.0})
+    for k in range(len(POLLS)):
+        g.update({"poll.%d.far_air" % k: [0.0] * 4, "poll.%d.stone_lit" % k: -1, "poll.%d.metal_lit" % k: -1 if k < 4 else 2220})
     return g
 
 
@@ -208,7 +235,7 @@ PLANTS = {
     # unlimited heat: the far face runs past the surface's range
     "unbounded": {"hot.stone.far": 400.0},
     # smoke leaks through the wall and is mistaken for conduction
-    "smoke_leak": {"hot.far_air": [0.4, 0.2, 0.3, 0.1]},
+    "smoke_leak": {"poll.%d.far_air" % k: [0.4, 0.2, 0.3, 0.1] for k in range(len(POLLS))},
     # heat never recedes: the cue and the far face stay hot after the fire is out
     "no_cooling": {"cool.stone.far": 55.0, "cool.stone.cue": 0.8, "cool.near.stress": 0.3},
     # the distant foil burns: heat reaches fuel five cells off the wall
