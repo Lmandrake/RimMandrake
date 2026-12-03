@@ -35,7 +35,7 @@ def main():
     check(any("state=Running" in x for x in P.spinners(old, new)), "a managed row keeps its state")
     empty = P.spinners(reading([]), reading([]))
     check(len(empty) == 1 and "UNMEASURED" in empty[0], "no thread rows is UNMEASURED, never an empty table: %s" % empty)
-    bad = P.spinners({"probe_error": "x"}, reading([]))
+    bad = P.spinners({"probe_error": "x"}, b)
     check(len(bad) == 1 and "UNMEASURED" in bad[0], "a failed reading is UNMEASURED: %s" % bad)
     print("%d FAIL" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
