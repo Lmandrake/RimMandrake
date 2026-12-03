@@ -88,6 +88,9 @@ has a test of its name in `src/RimMandrake/Utils/selftest_scene_library.py`, aga
 - **accept-game-names-the-free-game.** `scene.py accept <script> --game <name>` runs the script on the named game, over the
   game its source names; an unknown name is refused before the script runs; without `--game` the script's own game stands, and
   the name never comes from the shell's environment (`test_accept_game_names_the_free_game_over_the_script_default`).
+- **wsl-calls-pass-no-shell.** On Windows, each call that the library makes into the WSL clone (git, `wslpath`, the lock
+  holder) runs its program by `wsl.exe --exec`. The login shell never reads an argument, so a pathspec or a purpose with
+  shell characters reaches the program whole (`test_wsl_calls_pass_no_shell`).
 - **explore-is-stamped.** Each receipt of a run from `explore` carries EXPLORED.
 - **close-puts-back.** Close puts back the session record, the calm and the lock after a normal end and after an error.
   It holds the take while it waits for the companion session to report `closed` or `aborted`. If the wait fails, close

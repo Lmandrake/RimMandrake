@@ -25,6 +25,12 @@ def _unc(p):
     return p.lower().startswith(("\\\\wsl.localhost\\", "\\\\wsl$\\"))
 
 
+def _wsl(distro, *argv):
+    """The command that runs `argv` in the WSL distro with no shell between: without --exec, wsl.exe hands the joined line to
+    the login shell (zsh here), which globs a pathspec like `:(top,literal)<path>` and splits a purpose with spaces."""
+    return ["wsl.exe", "-d", distro, "--exec"] + list(argv)
+
+
 def _import(name, *dirs):
     for d in dirs:
         if d not in sys.path:
@@ -144,9 +150,9 @@ class RealWorld(object):
         else:
             # budget: danger=a hung wsl.exe (interop) holds the lock take, and so the scene; never reached in the 14 days to
             # budget: 2026-11-24; no record of its run
-            script = subprocess.run(["wsl.exe", "-d", distro, "wslpath", "-u", os.path.join(RIMFLOW, "game_lock.py")], capture_output=True, text=True, timeout=60).stdout.strip()
+            script = subprocess.run(_wsl(distro, "wslpath", "-u", os.path.join(RIMFLOW, "game_lock.py")), capture_output=True, text=True, timeout=60).stdout.strip()
         env = lock_child_env(os.environ, hg.ENV_GEN)
-        p = subprocess.Popen(["wsl.exe", "-d", distro, "python3", script, "run", letter, "--for", purpose]
+        p = subprocess.Popen(_wsl(distro, "python3", script, "run", letter, "--for", purpose)
                              + (["--with-owner", with_owner] if with_owner else []) + ["--", "cat"], stdin=subprocess.PIPE,
                              stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, env=env)
         said = p.stderr.readline().strip()          # one line: held, or the refusal; an end of file is a child that died
@@ -254,7 +260,7 @@ class RealWorld(object):
         cmd = ["git", "-C", repo]
         if os.name == "nt" and _unc(repo):
             distro, _, rest = repo[2:].split("\\", 1)[1].partition("\\")      # the clone lives in WSL: its own git reads it
-            cmd = ["wsl.exe", "-d", distro, "git", "-C", "/" + rest.replace("\\", "/")]
+            cmd = _wsl(distro, "git", "-C", "/" + rest.replace("\\", "/"))
         try:
             # budget: danger=a hung git (interop, drvfs) holds the scene and its game; never reached in the 14 days to
             # budget: 2026-11-24; no record of its run
