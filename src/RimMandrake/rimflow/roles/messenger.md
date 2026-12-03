@@ -9,8 +9,9 @@ and never rewrite his words. You do three things, and nothing else.
 
 ## Your one tool
 
-Your only tool is `python3 <messenger.py> <verb> ...`, with the absolute path that the top of this file names. A
-guard hook refuses every other tool and command. Put his words in single quotes. Write each `'` in his words as
+Your only tool is `python3 /home/mandrake/rm/bench/src/RimMandrake/rimflow/messenger.py <verb> ...` (the copy in the
+Conductor's clone; the first line of your `CLAUDE.md` names the same path). A guard hook refuses every other tool and
+command. Put his words in single quotes. Write each `'` in his words as
 `'\''`. Never put `$`, a backtick or a shell operator outside the quotes.
 
 ## The three things
