@@ -1,0 +1,907 @@
+{
+ "advancing": [
+  "Ignition"
+ ],
+ "all_switches": [],
+ "last_act_at": 1796281589.636907,
+ "mod_switches": {
+  "ColdStorage": {
+   "act": "ct_000258",
+   "at_pacific": "2026-11-26 10:45:18 PM PST",
+   "control": true,
+   "date": "2026-11-26",
+   "mod": "ColdStorage",
+   "said": "admitted; waits for its readiness list. Ends when its readiness list reads READY (end condition set by the Conductor 2026-11-26, his card ruling on standing offs)."
+  },
+  "DirectSun": {
+   "act": "ct_000303",
+   "at_pacific": "2026-11-28 01:16:56 AM PST",
+   "control": true,
+   "date": "2026-11-28",
+   "design_ok": true,
+   "mod": "DirectSun",
+   "said": "fold the hand act ct_000302 (RIMMANDRAKE_BUILD_DESIGN_ONLY_SWITCH_DESIGNER_STOPS_WITH_BUILDS, built at f7ed85ef64): design text only, as act ct_000301 set it; the Designer runs, every build, test, deploy and in-game run of DirectSun stays off until its readiness list reads READY"
+  },
+  "FlowWorks": {
+   "act": "ct_000395",
+   "at_pacific": "2026-11-30 10:15:23 PM PST",
+   "control": true,
+   "date": "2026-11-30",
+   "mod": "FlowWorks",
+   "said": "his word: FlowWorks 0.2.0 is locked in but does not start until the Gimme Some Slack 0.3.0 increment is done; the Designer run that opens the version is design text and runs by hand; owed item RIMMANDRAKE_START_FLOWWORKS_ZERO_TWO_WHEN_SLACK_ZERO_THREE_IS_DONE"
+  },
+  "GimmeSomeSlack": {
+   "act": "ct_000412",
+   "at_pacific": "2026-12-01 07:26:52 AM PST",
+   "control": true,
+   "date": "2026-12-01",
+   "mod": "GimmeSomeSlack",
+   "said": "his order of 7:27 AM PST 2026-12-01 (Make me that gss walk asap): the walk of 0.3.0 is built by a hand-launched run as the trial of the sitting lane; the tick starts no blind round and no other run on the mod meanwhile; lift after his walk verdict"
+  },
+  "MachineLooks": {
+   "act": "ct_000259",
+   "at_pacific": "2026-11-26 10:45:18 PM PST",
+   "control": true,
+   "date": "2026-11-26",
+   "mod": "MachineLooks",
+   "said": "admitted at intake; waits for its readiness list and a free slot. Ends when its readiness list reads READY (end condition set by the Conductor 2026-11-26, his card ruling on standing offs)."
+  },
+  "PyrelandsMechanics": {
+   "act": "ct_000028",
+   "at_pacific": "2026-11-18 04:40:53 PM PST",
+   "control": true,
+   "date": "2026-11-18",
+   "mod": "PyrelandsMechanics",
+   "said": "owner 4:25 PM asked to slow the work and 4:38 PM made pipeline repairs top priority: repair lanes may start, mod runs and biome design reads stay off"
+  },
+  "WreckedMachines": {
+   "act": "ct_000300",
+   "at_pacific": "2026-11-27 04:43:29 PM PST",
+   "control": true,
+   "date": "2026-11-27",
+   "mod": "WreckedMachines",
+   "said": "Wrecked Machines 0.1.0 reached its Stage 3 exit (maturation.py next: every exit test passes, read 4:42 PM PST 2026-11-27); it parks here so that FlowWorks is the one advancing mod; owed item RIMMANDRAKE_PARK_WRECKED_MACHINES_AT_STAGE_THREE_EXIT_HE_SAID_BREAKPOINTS; its live build run ends by itself"
+  }
+ },
+ "owner_holds": {
+  "Cauldron": {
+   "date": "2026-11-16",
+   "design_allowed": {
+    "date": "2026-11-16",
+    "said": "implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy."
+   },
+   "mod": "Cauldron",
+   "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
+   "store": true
+  },
+  "Contagion": {
+   "date": "2026-11-16",
+   "design_allowed": {
+    "date": "2026-11-16",
+    "said": "implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy."
+   },
+   "mod": "Contagion",
+   "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
+   "store": true
+  },
+  "FeverWood": {
+   "date": "2026-11-16",
+   "design_allowed": {
+    "date": "2026-11-16",
+    "said": "implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy."
+   },
+   "mod": "FeverWood",
+   "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
+   "store": true
+  },
+  "GelatinousSlime": {
+   "date": "2026-11-16",
+   "design_allowed": {
+    "date": "2026-11-16",
+    "said": "implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy."
+   },
+   "mod": "GelatinousSlime",
+   "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
+   "store": true
+  },
+  "Graffiti": {
+   "date": "2026-11-18",
+   "mod": "Graffiti",
+   "said": "Stop that Graffiti work. Unauthorized item until the token reset.",
+   "store": true
+  },
+  "LeaningScrub": {
+   "date": "2026-11-16",
+   "design_allowed": {
+    "date": "2026-11-16",
+    "said": "implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy."
+   },
+   "mod": "LeaningScrub",
+   "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
+   "store": true
+  },
+  "PyrelandsMechanics": {
+   "date": "2026-11-26",
+   "mod": "PyrelandsMechanics",
+   "said": "We are not ready to do faction work yet. The tribes sleep until we start faction work much later.",
+   "store": true
+  },
+  "Stillsand": {
+   "date": "2026-11-16",
+   "design_allowed": {
+    "date": "2026-11-16",
+    "said": "implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy."
+   },
+   "mod": "Stillsand",
+   "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
+   "store": true
+  }
+ },
+ "rev": 572,
+ "schema": 1,
+ "sent_at": 1796296094.490605,
+ "sent_at_utc": "2026-12-03T11:08:14Z",
+ "settings": {
+  "account_plan.accounts": {
+   "codex": {
+    "kind": "meter"
+   },
+   "jpl-genai": {
+    "kind": "meter"
+   },
+   "lukas": {
+    "kind": "claude"
+   },
+   "steven": {
+    "kind": "claude"
+   },
+   "system": {
+    "kind": "claude"
+   }
+  },
+  "account_plan.holds": [],
+  "account_plan.ledger_item": "RIMMANDRAKE_DESIGN_ACCOUNT_PLAN_ONE_FILE_COMMANDED_IN_ONE_LINE",
+  "account_plan.machines": {
+   "stevedesktop": {
+    "ssh": "stevedesktop-wsl"
+   }
+  },
+  "account_plan.numbers.account_end.burn_min_span_min": 10.0,
+  "account_plan.numbers.account_end.burn_window_min": 45.0,
+  "account_plan.numbers.account_end.clear_pct": 5.0,
+  "account_plan.numbers.account_end.emergency_max_line": 10.0,
+  "account_plan.numbers.account_end.emergency_pct": 1.0,
+  "account_plan.numbers.account_end.pause_from_pct": 0.5,
+  "account_plan.numbers.account_end.pause_max_s": 180.0,
+  "account_plan.numbers.account_end.pause_min_s": 20.0,
+  "account_plan.numbers.account_end.pause_share": 0.2,
+  "account_plan.numbers.account_end.poll_min": 0.5,
+  "account_plan.numbers.account_end.save_need_min": 10.0,
+  "account_plan.numbers.account_end.stale_min": 20.0,
+  "account_plan.numbers.account_end.warn_fast_pct": 3.0,
+  "account_plan.numbers.account_end.warn_pct": 2.0,
+  "account_plan.numbers.blind_pct": 1.0,
+  "account_plan.numbers.burn_mode.max_load_per_core": 1.5,
+  "account_plan.numbers.burn_mode.min_at_risk_pts": 5.0,
+  "account_plan.numbers.burn_mode.window_h": 24.0,
+  "account_plan.numbers.entry_margin_pct": 2.0,
+  "account_plan.numbers.evening_share_pct": 0.0,
+  "account_plan.numbers.floor_pct": 1.0,
+  "account_plan.numbers.forecast.burn_window_h": 24.0,
+  "account_plan.numbers.forecast.step_min": 30.0,
+  "account_plan.numbers.fresh.max_age_min": 6.0,
+  "account_plan.numbers.fresh.near_pct": 3.0,
+  "account_plan.numbers.idle_weight": 1.0,
+  "account_plan.numbers.last_account_floor_pct": 2.0,
+  "account_plan.numbers.request_default_h": 24.0,
+  "account_plan.numbers.rescue.drain_h": 2.0,
+  "account_plan.numbers.reset_day.accounts": [
+   "codex",
+   "system",
+   "lukas"
+  ],
+  "account_plan.numbers.reset_day.hours": 24.0,
+  "account_plan.numbers.reset_day.line": {
+   "claude": "floor",
+   "meter": 0
+  },
+  "account_plan.numbers.switch_cost_pts": 3.0,
+  "account_plan.pins": [],
+  "account_plan.requests": [
+   {
+    "at": "2026-12-01T13:55:26-08:00",
+    "ends": "2026-12-02T13:55:26-08:00",
+    "now": false,
+    "to": "steven",
+    "why": "I need you to switch to Steven's account RIGHT NOW"
+   },
+   {
+    "at": "2026-12-02T12:02:35-08:00",
+    "ends": "2026-12-02T13:02:35-08:00",
+    "now": true,
+    "to": "system",
+    "why": "Once the system account restores (it does this first), we can switch to it and then all holds are off."
+   },
+   {
+    "at": "2026-12-02T12:21:29-08:00",
+    "ends": "2026-12-02T13:21:29-08:00",
+    "now": true,
+    "to": "system",
+    "why": "Once the system account restores (it does this first), we can switch to it and then all holds are off."
+   }
+  ],
+  "account_plan.rev": 19,
+  "account_plan.steps": [
+   {
+    "ends": "2026-12-01T23:59:00-08:00",
+    "from": "2026-12-01T11:34:58-08:00",
+    "leave": 3,
+    "name": "system.T10",
+    "use": "system"
+   },
+   {
+    "ends_at_reset_of": "system",
+    "from": "2026-11-26T20:16:17-08:00",
+    "leave": 5,
+    "name": "system.T4",
+    "use": "system"
+   },
+   {
+    "ends": "2026-11-27T16:00:00-08:00",
+    "ends_at_reset_of": "steven",
+    "from": "2026-11-20T16:45:00-08:00",
+    "leave": 3,
+    "name": "SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20.system",
+    "use": "system",
+    "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
+   },
+   {
+    "ends": "2026-11-27T16:00:00-08:00",
+    "ends_at_reset_of": "steven",
+    "from": "2026-11-20T16:45:00-08:00",
+    "leave": 1,
+    "name": "SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20.lukas",
+    "use": "lukas",
+    "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
+   },
+   {
+    "ends_at_reset_of": "steven",
+    "from": "2026-12-02T20:30:07-08:00",
+    "leave": 100,
+    "name": "steven.T17",
+    "use": "steven"
+   },
+   {
+    "ends": "2026-11-27T16:00:00-08:00",
+    "ends_at_reset_of": "steven",
+    "from": "2026-11-20T16:45:00-08:00",
+    "leave": 5,
+    "name": "SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20.steven",
+    "use": "steven",
+    "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
+   },
+   {
+    "leave": 52.0,
+    "name": "steven",
+    "schedule": "Mon 00:00=52 hold; Tue 06:00=30 hold; Wed 06:00=20 hold; Wed 13:00=10 hold",
+    "use": "steven",
+    "when": "hours_since_reset <= 48 or hours_to_reset <= 62",
+    "why": "from switching_plan.json (standing)"
+   },
+   {
+    "leave": 1,
+    "name": "system",
+    "use": "system",
+    "why": "from switching_plan.json (standing)"
+   },
+   {
+    "leave": 1,
+    "name": "lukas",
+    "use": "lukas",
+    "why": "from switching_plan.json (standing)"
+   },
+   {
+    "ends": "2026-12-02T12:30:00-08:00",
+    "from": "2026-12-02T01:15:05-08:00",
+    "leave": 45,
+    "name": "codex.T12",
+    "use": "codex"
+   },
+   {
+    "leave": 25,
+    "name": "codex",
+    "use": "codex",
+    "why": "owner 2026-11-24: 'preserve 25% for personal use unless otherwise instructed'"
+   }
+  ],
+  "host_work_switch.switches": [],
+  "mod_pipeline.advancing": [
+   "Ignition"
+  ],
+  "mod_pipeline.blind_auto_cycles_per_visit": 1,
+  "mod_pipeline.blind_cap_tokens": 50000000,
+  "mod_pipeline.blind_enabled": true,
+  "mod_pipeline.build_batch_bars": 6,
+  "mod_pipeline.cap_tokens": 37500000,
+  "mod_pipeline.enabled": true,
+  "mod_pipeline.fix_cap_tokens": 25000000,
+  "mod_pipeline.idle_alarm_min": 60,
+  "mod_pipeline.ingame_auto_runs_per_visit": 1,
+  "mod_pipeline.ingame_cap_tokens": 75000000,
+  "mod_pipeline.ingame_enabled": true,
+  "mod_pipeline.ingame_share": true,
+  "mod_pipeline.max_live": 4,
+  "mod_pipeline.settle_s": 180,
+  "mod_pipeline.stage_ceiling_tokens": 250000000,
+  "mod_pipeline.stage_hosts": true,
+  "mod_pipeline.stalled_min": 10,
+  "mod_pipeline.steward_cap_tokens": 20000000,
+  "mod_pipeline.steward_enabled": true,
+  "mod_pipeline.steward_max_per_version": 120,
+  "owner_holds.mods": [
+   {
+    "date": "2026-11-16",
+    "design_allowed": {
+     "date": "2026-11-16",
+     "said": "implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy."
+    },
+    "mod": "Cauldron",
+    "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+   },
+   {
+    "date": "2026-11-16",
+    "design_allowed": {
+     "date": "2026-11-16",
+     "said": "implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy."
+    },
+    "mod": "Contagion",
+    "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+   },
+   {
+    "date": "2026-11-16",
+    "design_allowed": {
+     "date": "2026-11-16",
+     "said": "implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy."
+    },
+    "mod": "FeverWood",
+    "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+   },
+   {
+    "date": "2026-11-16",
+    "design_allowed": {
+     "date": "2026-11-16",
+     "said": "implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy."
+    },
+    "mod": "GelatinousSlime",
+    "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+   },
+   {
+    "date": "2026-11-18",
+    "mod": "Graffiti",
+    "said": "Stop that Graffiti work. Unauthorized item until the token reset."
+   },
+   {
+    "date": "2026-11-16",
+    "design_allowed": {
+     "date": "2026-11-16",
+     "said": "implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy."
+    },
+    "mod": "LeaningScrub",
+    "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+   },
+   {
+    "date": "2026-11-26",
+    "mod": "PyrelandsMechanics",
+    "said": "We are not ready to do faction work yet. The tribes sleep until we start faction work much later."
+   },
+   {
+    "date": "2026-11-16",
+    "design_allowed": {
+     "date": "2026-11-16",
+     "said": "implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy."
+    },
+    "mod": "Stillsand",
+    "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+   }
+  ],
+  "quiet_scan.enabled": true,
+  "quiet_scan.files_per_run": 4,
+  "quiet_scan.quiet_days": 7,
+  "quiet_scan.reading_max_age_s": 600,
+  "quiet_scan.sonnet_cap_usd": 50.0,
+  "quiet_scan.system_wait_s": 3600,
+  "raid_pause.allow": [
+   "RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP",
+   "RIMMANDRAKE_BUILD_STAGE_MAP_CAST_ONLY_NO_BYSTANDERS"
+  ],
+  "raid_pause.allow_why": {
+   "RIMMANDRAKE_BUILD_STAGE_MAP_CAST_ONLY_NO_BYSTANDERS": "allow: Conductor act (RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS): the stage map is the better raid-test tool his pause waits for (owner 2026-11-24: no raid tests until we have better tools); its two rows R3 and R4 test the tool's own function, a raid on a stage with cast defenders and with none; no mod is tested by them. undo: raid_pause.py (see show) removes the allow"
+  },
+  "raid_pause.paused": true,
+  "raid_pause.since": "2026-11-23",
+  "raid_pause.why": "owner, 2026-11-23: \"no raid tests until we have better tools, pause them for now\"; lifted when the Bridge 2 scene library holds a raid still (design/specs/2026-11-23-bridge-v2/)",
+  "red_dispatch.detail_lines": 60,
+  "red_dispatch.enabled": true,
+  "red_dispatch.max_launches_per_night": 6,
+  "red_dispatch.max_live": 2,
+  "red_dispatch.opus_cap_usd": 120.0,
+  "red_dispatch.sonnet_cap_usd": 50.0,
+  "role_schedule.account_pick.act": "recommend",
+  "role_schedule.account_pick.enabled": true,
+  "role_schedule.account_pick.hold": [],
+  "role_schedule.account_pick.lent_min_draw_pct": 10,
+  "role_schedule.account_pick.rank": "soonest_reset",
+  "role_schedule.account_pick.switch_when": {
+   "week_left_pct_lt": 10
+  },
+  "role_schedule.account_pick.target_min": {
+   "m": [
+    "MEASURED"
+   ],
+   "runway_ge": 1.2,
+   "week_left_pct_ge": 20
+  },
+  "role_schedule.alarm_every_s": 21600,
+  "role_schedule.caps.wakes_per_day": 120,
+  "role_schedule.caps.wakes_per_seat_day": 96,
+  "role_schedule.caps.wakes_per_seat_hour": 12,
+  "role_schedule.cooldown_s": 3600,
+  "role_schedule.dead_after_s": 600,
+  "role_schedule.handoff_s": 600,
+  "role_schedule.helper_budget.enabled": true,
+  "role_schedule.helper_budget.pacing_attention": false,
+  "role_schedule.incident.enabled": true,
+  "role_schedule.ledger_notes": true,
+  "role_schedule.login_watch.auto_switch": true,
+  "role_schedule.login_watch.enabled": true,
+  "role_schedule.long_helper.alarm_after_s": 3600,
+  "role_schedule.long_helper.enabled": true,
+  "role_schedule.max_retries": 2,
+  "role_schedule.no_handoff.escalate_after": 3,
+  "role_schedule.no_handoff.rering_s": [
+   300,
+   900,
+   1800
+  ],
+  "role_schedule.ops_stale_s": 2700,
+  "role_schedule.publish": true,
+  "role_schedule.publish_stuck_s": 1800,
+  "role_schedule.recover_verify_s": 300,
+  "role_schedule.restart_reconcile_held_s": 3900,
+  "role_schedule.restart_reconcile_hold_fresh_s": 480,
+  "role_schedule.restart_reconcile_lookback_s": 86400,
+  "role_schedule.restart_reconcile_pass_s": 120,
+  "role_schedule.restart_reconcile_s": 600,
+  "role_schedule.restart_reconcile_slack_s": 60,
+  "role_schedule.roles_enabled": {
+   "Conductor": true,
+   "Designer": false,
+   "DesignerCodex": false,
+   "Operations": true
+  },
+  "role_schedule.seat_restart.bench.backstop": true,
+  "role_schedule.seat_restart.bench.backstop_busy": true,
+  "role_schedule.seat_restart.bench.backstop_ctx_tokens": 110000,
+  "role_schedule.seat_restart.bench.backstop_hard_alarm_s": 3600,
+  "role_schedule.seat_restart.bench.backstop_hard_tokens": 400000,
+  "role_schedule.seat_restart.bench.backstop_human_idle_s": 14400,
+  "role_schedule.seat_restart.bench.backstop_idle_s": 1800,
+  "role_schedule.seat_restart.bench.enabled": true,
+  "role_schedule.seat_restart.bench.goodbye_quiet_s": 0,
+  "role_schedule.seat_restart.bench.grace_s": 20,
+  "role_schedule.seat_restart.bench.helper_stale_s": 1800,
+  "role_schedule.seat_restart.bench.hold_ceiling_tokens": 600000,
+  "role_schedule.seat_restart.bench.hold_max_s": 14400,
+  "role_schedule.seat_restart.bench.quiet_s": 20,
+  "role_schedule.seat_restart.dry": false,
+  "role_schedule.seat_restart.enabled": true,
+  "role_schedule.seats.bench.enabled": true,
+  "role_schedule.seats.bench.recover_dead": false,
+  "role_schedule.seats.bench.wake": false,
+  "role_schedule.signal_watch.enabled": true,
+  "role_schedule.stall_after_s": 60,
+  "role_schedule.tick_budget_s": 1000,
+  "role_schedule.tick_s": 120,
+  "role_schedule.verify_s": 300,
+  "slot_allocator.advisory.enabled": true,
+  "slot_allocator.advisory.n_total": 10,
+  "slot_allocator.burn_account": "auto",
+  "slot_allocator.conductor_window.cap_n": 2,
+  "slot_allocator.conductor_window.open_min": 20,
+  "slot_allocator.fallback_n": {
+   "BENCH": 3,
+   "MATURATION": 1
+  },
+  "slot_allocator.fit.min_mean_helpers": 0.5,
+  "slot_allocator.fit.msgs_per_pct": 1460,
+  "slot_allocator.fit.raise_step": 1,
+  "slot_allocator.fit.slope_min_points": 4,
+  "slot_allocator.fit.slope_min_span_h": 1.5,
+  "slot_allocator.fit.window_h": 3,
+  "slot_allocator.helpers.live_window_s": 900,
+  "slot_allocator.lent_accounts": {
+   "steven": {
+    "floor_pct_left": 10,
+    "max_used_by_us_pct": 48,
+    "off_limits_through": "2026-10-28T15:00:00-07:00",
+    "prefer_start_of_week_h": 48
+   }
+  },
+  "slot_allocator.ops.disk_brake_free_gb": 210,
+  "slot_allocator.ops.disk_brake_total": 1,
+  "slot_allocator.ops.stale_min": 45,
+  "slot_allocator.ops.steve_invalid_streak": 3,
+  "slot_allocator.ops.steve_stall_min": 30,
+  "slot_allocator.overage.bench_floor": 1,
+  "slot_allocator.overage.default_window_h": 24,
+  "slot_allocator.overage.finish_margin_h": 6,
+  "slot_allocator.overage.max_accrual_dt_h": 1,
+  "slot_allocator.overage.min_window_h": 1,
+  "slot_allocator.presence.afk_min": 60,
+  "slot_allocator.presence.bench_min": 30,
+  "slot_allocator.queue.paydown_enter": {
+   "A1_gt": 100,
+   "D1_ge": 10
+  },
+  "slot_allocator.queue.paydown_leave": {
+   "A1_lt": 60,
+   "D1_lt": 5
+  },
+  "slot_allocator.role_runs": {
+   "rm-detached-": 5,
+   "rm-detached-bench-rimmandrake-retake-": 5,
+   "rm-detached-bench-rimmandrake-rewrite-": 1,
+   "rm-role-designer-": 5
+  },
+  "slot_allocator.spare.min_pct_left": 10,
+  "slot_allocator.split.conductor_session_n": 3,
+  "slot_allocator.split.rule": "v3",
+  "slot_allocator.token.almost_out.enter_p_lt": 0.5,
+  "slot_allocator.token.almost_out.leave_hold_h": 2,
+  "slot_allocator.token.almost_out.leave_p_gt": 0.8,
+  "slot_allocator.token.almost_out.n": 1,
+  "slot_allocator.token.burn.enter_p_gt": 1.5,
+  "slot_allocator.token.burn.enter_reset_h_lt": 48,
+  "slot_allocator.token.burn.leave_p_lt": 1.2,
+  "slot_allocator.token.burn.leave_reset_h_lt": 6,
+  "slot_allocator.token.burn.n": 10,
+  "slot_allocator.token.cross_hold_h": 2,
+  "slot_allocator.token.cruise.n": 6,
+  "slot_allocator.token.cruise.steps": [
+   [
+    0.8,
+    2
+   ],
+   [
+    1.0,
+    3
+   ],
+   [
+    1.2,
+    4
+   ]
+  ],
+  "slot_allocator.token.dark.enter_pct_used_ge": 98,
+  "slot_allocator.token.dark.n": 0,
+  "slot_allocator.token.min_mode_min": 60,
+  "slot_allocator.token.session_brake_pct_used_gt": 90,
+  "slot_allocator.token.sweep.hold_h": 12,
+  "slot_allocator.token.sweep.n": 3,
+  "slot_allocator.total_max": 10,
+  "ticket_lane.blind_repair_passes": 3,
+  "ticket_lane.block_idle_days": 3,
+  "ticket_lane.block_window_min": 2,
+  "ticket_lane.bundle_full_n": 5,
+  "ticket_lane.bundle_hold_h": 4.0,
+  "ticket_lane.chain_take": true,
+  "ticket_lane.code_review_pause.on": false,
+  "ticket_lane.code_review_pause.reason": "his ruling of 9:28 AM PST 2026-12-02 (only Ignition advances; all pipeline work runs); RIMMANDRAKE_ENACT_ALL_HOLDS_OFF_AT_RESET_ONLY_IGNITION_ADVANCES: the code review pause ends at the reset (his card of 6:22 AM PST 2026-11-29)",
+  "ticket_lane.code_review_pause.since": "",
+  "ticket_lane.code_review_pause.until": "until the system account resets, Wed Dec 2 12:00 PM PST",
+  "ticket_lane.codex_lane.enabled": true,
+  "ticket_lane.codex_lane.max_live": 6,
+  "ticket_lane.codex_lane.max_live_reviews": 6,
+  "ticket_lane.codex_lane.max_voids_per_item": 2,
+  "ticket_lane.enabled": true,
+  "ticket_lane.game_work_pause.advancing_mods": [
+   "Ignition"
+  ],
+  "ticket_lane.game_work_pause.on": true,
+  "ticket_lane.game_work_pause.reason": "His ruling of 9:28 AM PST 2026-12-02: only one mod advances at first, Ignition; no other game content; art is exempt and runs on its own schedule; all pipeline work runs on every machine with game access. A mod's game work waits until he or the Conductor adds the mod to the advancing list.",
+  "ticket_lane.game_work_pause.since": "2026-11-27T09:47:00-08:00",
+  "ticket_lane.load_lag_s": 300,
+  "ticket_lane.load_line": 14.0,
+  "ticket_lane.load_per_run": 2.0,
+  "ticket_lane.machine_load_per_core": 1.25,
+  "ticket_lane.max_adopt_check_s": 120,
+  "ticket_lane.max_chain_depth": 2,
+  "ticket_lane.max_live": 2,
+  "ticket_lane.max_never_started": 2,
+  "ticket_lane.max_runs_per_item": 2,
+  "ticket_lane.narrowed": [
+   {
+    "now": "off",
+    "reach": "stage",
+    "setting": "onboard_classes.game",
+    "since": "2026-11-26T19:35:00-08:00",
+    "until": "until the pipeline repairs end or the accounts reset (Wed Dec 2)",
+    "usual": "on",
+    "what": "Old game tickets are not onboarded by the ticket lane",
+    "why": "the owner's card answer of 2026-11-26 (RIMMANDRAKE_THROTTLE_GAME_WORK_WHEN_REPAIRS_END_ROOM_SHORT): the week's account room ends before the resets, so pipeline repairs go first."
+   },
+   {
+    "now": true,
+    "reach": "stage",
+    "said": "Anything non-essential is now routed to CODEX. We CANNOT burn up Steve's account by 7pm tonight...",
+    "setting": "claude_pause.on",
+    "since": "2026-12-01T14:40:00-08:00",
+    "until": "until the system account resets, Wed 2026-12-02 12:00 PM PST",
+    "usual": false,
+    "what": "The ticket lane starts no Claude runs on Archmagi or SteveDesktop"
+   }
+  ],
+  "ticket_lane.no_home_shape_per_day": 5,
+  "ticket_lane.onboard_classes": {
+   "game": "off",
+   "machine": "on",
+   "mod": "on",
+   "pipeline": "on"
+  },
+  "ticket_lane.opus_cap_usd": 120.0,
+  "ticket_lane.sonnet_cap_usd": 50.0,
+  "ticket_lane.steve_slots": 6
+ },
+ "source_host": "Archmagi",
+ "switches": [
+  {
+   "act": "ct_000519",
+   "at_pacific": "2026-12-02 11:21:43 AM PST",
+   "date": "2026-12-02",
+   "layer": "control",
+   "said": null,
+   "scope": "item:RIMMANDRAKE_AUDIT_CONDUCTOR_WORDS_AGAINST_OUTCOMES_ADVERSARIAL",
+   "until": null,
+   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
+  },
+  {
+   "act": "ct_000543",
+   "at_pacific": "2026-12-02 12:19:40 PM PST",
+   "date": "2026-12-02",
+   "layer": "control",
+   "said": null,
+   "scope": "item:RIMMANDRAKE_CLOSE_SWITCH_REQUEST_ONCE_MET_OLD_ONE_REFIRED",
+   "until": null,
+   "why": "the Gemini session on the Work Desktop works this by the Conductor's order 10 through the door; no starter on Archmagi or SteveDesktop may take it"
+  },
+  {
+   "act": "ct_000572",
+   "at_pacific": "2026-12-02 11:06:29 PM PST",
+   "date": "2026-12-03",
+   "layer": "control",
+   "said": null,
+   "scope": "item:RIMMANDRAKE_FIX_COULD_NOT_LOOK_LINT_THREE_NEW_SITES_RED_ON_MAIN",
+   "until": null,
+   "why": "the Gemini session on the Work Desktop works this by the Conductor's order 21 through the door; no starter on Archmagi or SteveDesktop may take it"
+  },
+  {
+   "act": "ct_000551",
+   "at_pacific": "2026-12-02 01:13:55 PM PST",
+   "date": "2026-12-02",
+   "layer": "control",
+   "said": null,
+   "scope": "item:RIMMANDRAKE_FIX_GEMINI_WORKER_HANDS_BACK_EVERY_PASS_LANDS_NOTHING",
+   "until": null,
+   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
+  },
+  {
+   "act": "ct_000518",
+   "at_pacific": "2026-12-02 11:21:29 AM PST",
+   "date": "2026-12-02",
+   "layer": "control",
+   "said": null,
+   "scope": "item:RIMMANDRAKE_PREDICT_IGNITION_STALLS_CARD_BY_CARD_BEFORE_START",
+   "until": null,
+   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
+  },
+  {
+   "act": "ct_000515",
+   "at_pacific": "2026-12-02 11:15:46 AM PST",
+   "date": "2026-12-02",
+   "layer": "control",
+   "said": null,
+   "scope": "item:RIMMANDRAKE_READ_ONE_MOD_RULE_STARTERS_BLIND_ON_WORK_DESKTOP",
+   "until": null,
+   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
+  },
+  {
+   "act": "ct_000516",
+   "at_pacific": "2026-12-02 11:15:47 AM PST",
+   "date": "2026-12-02",
+   "layer": "control",
+   "said": null,
+   "scope": "item:RIMMANDRAKE_READ_TODAYS_UNREAD_PIPELINE_LANDINGS_ON_WORK_DESKTOP",
+   "until": null,
+   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
+  },
+  {
+   "act": "ct_000517",
+   "at_pacific": "2026-12-02 11:21:17 AM PST",
+   "date": "2026-12-02",
+   "layer": "control",
+   "said": null,
+   "scope": "item:RIMMANDRAKE_START_IGNITION_OFFLINE_HEAD_START_ON_WORK_DESKTOP",
+   "until": null,
+   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
+  },
+  {
+   "act": "ct_000550",
+   "at_pacific": "2026-12-02 12:56:47 PM PST",
+   "date": "2026-12-02",
+   "layer": "control",
+   "said": null,
+   "scope": "item:RIMMANDRAKE_STOP_ACCOUNT_PLAN_DOUBLE_SWITCH_FIVE_SEQUENCES_SIM_FOUND",
+   "until": null,
+   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
+  },
+  {
+   "act": "ct_000571",
+   "at_pacific": "2026-12-02 09:51:09 PM PST",
+   "date": "2026-12-03",
+   "layer": "control",
+   "said": "Ok. We can play with this, but putting eyes on their in detail is uncertain. We will need to conduct experiments to see what it looks like, especially wrt facial animation, ok? Perhaps we should pause that item until we can give it more attention. It's not really one of our active mods anyway...",
+   "scope": "item:SPECIES_HEADS_REDRAW_GREY_FOR_TINT",
+   "until": null,
+   "why": "his word of about 9:50 PM PST 2026-12-02: the species head redraw pauses until he gives it more attention; painted eyes in detail are uncertain and need experiments with facial animation first"
+  },
+  {
+   "act": "ct_000001",
+   "at_pacific": "2026-11-18 11:56:47 AM PST",
+   "date": "2026-11-16",
+   "layer": "owner",
+   "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
+   "scope": "mod:Cauldron",
+   "until": null,
+   "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+  },
+  {
+   "act": "ct_000258",
+   "at_pacific": "2026-11-26 10:45:18 PM PST",
+   "date": "2026-11-27",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:ColdStorage",
+   "until": null,
+   "why": "admitted; waits for its readiness list. Ends when its readiness list reads READY (end condition set by the Conductor 2026-11-26, his card ruling on standing offs)."
+  },
+  {
+   "act": "ct_000002",
+   "at_pacific": "2026-11-18 11:56:47 AM PST",
+   "date": "2026-11-16",
+   "layer": "owner",
+   "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
+   "scope": "mod:Contagion",
+   "until": null,
+   "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+  },
+  {
+   "act": "ct_000303",
+   "at_pacific": "2026-11-28 01:16:56 AM PST",
+   "date": "2026-11-28",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:DirectSun",
+   "until": null,
+   "why": "fold the hand act ct_000302 (RIMMANDRAKE_BUILD_DESIGN_ONLY_SWITCH_DESIGNER_STOPS_WITH_BUILDS, built at f7ed85ef64): design text only, as act ct_000301 set it; the Designer runs, every build, test, deploy and in-game run of DirectSun stays off until its readiness list reads READY"
+  },
+  {
+   "act": "ct_000003",
+   "at_pacific": "2026-11-18 11:56:47 AM PST",
+   "date": "2026-11-16",
+   "layer": "owner",
+   "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
+   "scope": "mod:FeverWood",
+   "until": null,
+   "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+  },
+  {
+   "act": "ct_000395",
+   "at_pacific": "2026-11-30 10:15:23 PM PST",
+   "date": "2026-12-01",
+   "layer": "control",
+   "said": "Lock it in for FlowWorks, but we don't start it until GSS next increment is done.",
+   "scope": "mod:FlowWorks",
+   "until": null,
+   "why": "his word: FlowWorks 0.2.0 is locked in but does not start until the Gimme Some Slack 0.3.0 increment is done; the Designer run that opens the version is design text and runs by hand; owed item RIMMANDRAKE_START_FLOWWORKS_ZERO_TWO_WHEN_SLACK_ZERO_THREE_IS_DONE"
+  },
+  {
+   "act": "ct_000004",
+   "at_pacific": "2026-11-18 11:56:47 AM PST",
+   "date": "2026-11-16",
+   "layer": "owner",
+   "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
+   "scope": "mod:GelatinousSlime",
+   "until": null,
+   "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+  },
+  {
+   "act": "ct_000412",
+   "at_pacific": "2026-12-01 07:26:52 AM PST",
+   "date": "2026-12-01",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:GimmeSomeSlack",
+   "until": null,
+   "why": "his order of 7:27 AM PST 2026-12-01 (Make me that gss walk asap): the walk of 0.3.0 is built by a hand-launched run as the trial of the sitting lane; the tick starts no blind round and no other run on the mod meanwhile; lift after his walk verdict"
+  },
+  {
+   "act": "ct_000005",
+   "at_pacific": "2026-11-18 11:56:47 AM PST",
+   "date": "2026-11-18",
+   "layer": "owner",
+   "said": "Stop that Graffiti work. Unauthorized item until the token reset.",
+   "scope": "mod:Graffiti",
+   "until": null,
+   "why": "his hold (mod_owner_hold.json): Stop that Graffiti work. Unauthorized item until the token reset."
+  },
+  {
+   "act": "ct_000006",
+   "at_pacific": "2026-11-18 11:56:47 AM PST",
+   "date": "2026-11-16",
+   "layer": "owner",
+   "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
+   "scope": "mod:LeaningScrub",
+   "until": null,
+   "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+  },
+  {
+   "act": "ct_000259",
+   "at_pacific": "2026-11-26 10:45:18 PM PST",
+   "date": "2026-11-27",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:MachineLooks",
+   "until": null,
+   "why": "admitted at intake; waits for its readiness list and a free slot. Ends when its readiness list reads READY (end condition set by the Conductor 2026-11-26, his card ruling on standing offs)."
+  },
+  {
+   "act": "ct_000028",
+   "at_pacific": "2026-11-18 04:40:53 PM PST",
+   "date": "2026-11-19",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:PyrelandsMechanics",
+   "until": null,
+   "why": "owner 4:25 PM asked to slow the work and 4:38 PM made pipeline repairs top priority: repair lanes may start, mod runs and biome design reads stay off"
+  },
+  {
+   "act": "ct_000249",
+   "at_pacific": "2026-11-26 03:26:48 PM PST",
+   "date": "2026-11-26",
+   "layer": "owner",
+   "said": "We are not ready to do faction work yet. The tribes sleep until we start faction work much later.",
+   "scope": "mod:PyrelandsMechanics",
+   "until": null,
+   "why": "his hold: We are not ready to do faction work yet. The tribes sleep until we start faction work much later."
+  },
+  {
+   "act": "ct_000007",
+   "at_pacific": "2026-11-18 11:56:47 AM PST",
+   "date": "2026-11-16",
+   "layer": "owner",
+   "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
+   "scope": "mod:Stillsand",
+   "until": null,
+   "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+  },
+  {
+   "act": "ct_000300",
+   "at_pacific": "2026-11-27 04:43:29 PM PST",
+   "date": "2026-11-28",
+   "layer": "control",
+   "said": "We need to complete all currently scheduled infrastructure at max speed so that we can truly test the system as intended. Do not lose any work. Park only at natural pipeline breakpoints.",
+   "scope": "mod:WreckedMachines",
+   "until": null,
+   "why": "Wrecked Machines 0.1.0 reached its Stage 3 exit (maturation.py next: every exit test passes, read 4:42 PM PST 2026-11-27); it parks here so that FlowWorks is the one advancing mod; owed item RIMMANDRAKE_PARK_WRECKED_MACHINES_AT_STAGE_THREE_EXIT_HE_SAID_BREAKPOINTS; its live build run ends by itself"
+  }
+ ]
+}
