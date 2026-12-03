@@ -32,6 +32,7 @@ What this module holds (real code; offline tests drive it with a fake judge, fak
 """
 import argparse
 import contextlib
+import datetime as dt
 import fcntl
 import hashlib
 import json
@@ -39,6 +40,7 @@ import math
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -669,12 +671,17 @@ def check_look_transcript_in_room(transcript_path, room, reading_list=(), repo_r
     """Second detector: scan a look's transcript for any Read/tool path outside `room` (ignoring the prepared session's
     own message ids and reading_list). A Write shows the judge nothing, and a file that its Write made is the judge's
     own: a later tool call on that file is no read outside the room (Ignition's lane 1 of 2026-12-02 wrote its probes
-    under /tmp). -> list of offending paths (empty = clean)."""
+    under /tmp). Two more things are the judge's own (Ignition's look of 2026-12-03 15:12Z): the harness's saves of its
+    own large tool outputs, under <transcript without .jsonl>/tool-results/, and a regular file that its Bash wrote,
+    known by its write time (mtime and ctime) at or after the session's first own message. An older file, another
+    session's folder and any directory (a busy folder's time says nothing) stay refused; with no timestamp in the
+    transcript, the time rule is off. -> list of offending paths (empty = clean)."""
     real_room = os.path.realpath(room)
     allowed_prep = {os.path.realpath(p if os.path.isabs(p) else os.path.join(repo_root, p))
                     for p in (reading_list or ())}
     skip = set(skip_message_ids or ())
-    bad, own, writes = [], set(), {}
+    saved = os.path.realpath(os.path.splitext(transcript_path)[0]) + os.sep + "tool-results" + os.sep
+    bad, own, writes, cands, start = [], set(), {}, [], None
     with open(transcript_path, encoding="utf-8", errors="replace") as fh:
         for line in fh:
             try:
@@ -691,6 +698,11 @@ def check_look_transcript_in_room(transcript_path, room, reading_list=(), repo_r
                 continue
             if o.get("type") != "assistant" or m.get("id") in skip:
                 continue
+            if start is None:
+                try:
+                    start = dt.datetime.fromisoformat(str(o.get("timestamp")).replace("Z", "+00:00")).timestamp()
+                except ValueError:
+                    pass
             for b in m["content"]:
                 if not isinstance(b, dict) or b.get("type") != "tool_use":
                     continue
@@ -705,8 +717,17 @@ def check_look_transcript_in_room(transcript_path, room, reading_list=(), repo_r
                         writes.setdefault(b.get("id"), []).append(real)
                         continue
                     in_room = (real == real_room or real.startswith(real_room + os.sep))
-                    if not in_room and real not in allowed_prep and real not in own:
-                        bad.append(raw)
+                    if not in_room and real not in allowed_prep and real not in own and not real.startswith(saved):
+                        cands.append((raw, real))
+    for raw, real in cands:
+        try:
+            st = os.stat(real)
+        except OSError:
+            st = None
+        made_here = (start is not None and st is not None and stat.S_ISREG(st.st_mode)
+                     and st.st_mtime >= start and st.st_ctime >= start)
+        if not made_here:
+            bad.append(raw)
     return bad
 
 
@@ -2190,6 +2211,9 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
     def record_event(cause, **details):
         event = {"kind": "judge_loop", "look_kind": kind, "mod": mod, "commit": last_commit, "at": iso(),
                  "cause": cause, "looks": [row.get("look_id") for row in round_records], "repairs": repairs, **details}
+        unit = os.environ.get("RM_ROLE_UNIT") or os.environ.get("RM_DETACHED_UNIT")
+        if unit:        # the tick matches its own look's end by this unit (maturation_dispatch.look_end)
+            event["unit"] = unit
         path = os.path.join(root, "design", "concepts", mod, SEALED_REL)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "a", encoding="utf-8") as fh:

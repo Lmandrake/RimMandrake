@@ -306,6 +306,12 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   not an error) is the judge's own: a later Read or Edit of it is no read outside the room, wherever it lies. (Replay
   of Ignition's blind cycle 1 of 2026-12-02: lane 1 found no compiler, installed one and wrote its probes under
   `/tmp/lane1_probe`, and the wall stopped the look on those 15 paths.)
+- **lane-one-may-read-its-own-saved-output.**
+  The harness's saves of the look's own large tool outputs (its session's tool-results folder) and a regular file
+  written at or after the session's first own message (by its Bash, say) are the judge's own. An older file, another
+  session's folder and any directory outside the room stay refused; with no timestamp in the transcript the time
+  rule is off. (Replay of Ignition's look of 2026-12-03 15:12Z: its own /tmp/lane1_tools report and two saved
+  outputs stopped it.)
 - **a-wall-stop-names-the-refused-paths.**
   A lane-1 read outside the room still stops the look: a read of the mod's concept folder, of the builder's clone or
   of the ledger, an Edit of a file that the session did not write, and a Read after a Write that failed. The stop

@@ -3019,9 +3019,9 @@ def look_rows(root, mod, kind):
 
 def look_end(f, x):
     """-> the judge_loop record that the tick's card look `x` (a blind_auto entry with program_look and unit) wrote when
-    it ended, or None. A record that names a unit is matched by it; a record with no unit (all of them today: the loop
-    does not write one) is matched by time: the newest at or after the launch. The tick runs one look per mod and cycle
-    at a time. A look that PASSED wrote its cycle_N folder and is never read here; one that ended STOPPED wrote only
+    it ended, or None. A record that names a unit is matched by it (judge_beside writes the look's RM_ROLE_UNIT since
+    2026-12-03); an older record with no unit is matched by time: the newest at or after the launch. The tick runs one
+    look per mod and cycle at a time. A look that PASSED wrote its cycle_N folder and is never read here; one that ended STOPPED wrote only
     this record."""
     if not (isinstance(x, dict) and x.get("program_look") and x.get("unit")):
         return None

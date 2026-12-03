@@ -1975,6 +1975,55 @@ def t_lane_one_may_reread_its_own_probe_files():
               "Read or Edit of the file that it wrote, do not stop lane 1 (%s: %s)" % (got, val))
 
 
+def t_lane_one_may_read_its_own_saved_output():
+    # Replay of Ignition's blind cycle 1 look rm-card-look-ignition-1-c3b1693fc049 (2026-12-03 15:12Z): lane 1 made
+    # /tmp/lane1_tools with its own Bash, built a report there, and read it back; the harness saved two of its large
+    # outputs under its own session's tool-results folder, and it read those. The wall refused all three, all its own.
+    base = tempfile.mkdtemp(prefix="wall_", dir=_TMP)
+    room = os.path.join(base, "room")
+    os.makedirs(room)
+    tx = os.path.join(base, "proj", "sess-1.jsonl")
+    t0 = time.time() - 60
+    iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(t))     # noqa: E731
+    results = os.path.join(base, "proj", "sess-1", "tool-results")
+    other_results = os.path.join(base, "proj", "sess-0", "tool-results")
+    scratch = os.path.join(base, "lane1_tools", "report")
+    for d in (results, other_results, scratch):
+        os.makedirs(d)
+    saved, foreign, report, leftover = (os.path.join(results, "b1.txt"), os.path.join(other_results, "b0.txt"),
+                                        os.path.join(scratch, "rows.json"), os.path.join(scratch, "old.json"))
+    for f in (saved, foreign, report, leftover):
+        with open(f, "w") as fh:
+            fh.write("x")
+    for f in (leftover, foreign):       # an earlier look's leftover and session: written before this session
+        os.utime(f, (t0 - 3600, t0 - 3600))
+
+    def wall(paths, stamped=True, name="Read", key="file_path"):
+        entries = []
+        for n, p in enumerate(paths):
+            e = _tool_entry(name, {key: p}, "m%d" % n)
+            if stamped:
+                e["timestamp"] = iso(t0 + n)
+            entries.append(e)
+        _write_transcript(tx, entries)
+        return JB.check_look_transcript_in_room(tx, room)
+
+    checks = [
+        ("its own saved tool results pass", wall([saved]) == []),
+        ("a file its own Bash wrote after the session began passes", wall([report]) == []),
+        ("an earlier session's tool results are refused", wall([foreign]) == [foreign]),
+        ("a leftover written before the session began is refused", wall([leftover]) == [leftover]),
+        ("a directory outside the room is refused (a busy folder's time says nothing)",
+         wall([scratch], name="Grep", key="path") == [scratch]),
+        ("with no timestamps the session's start is unknown: a Bash-made file is refused",
+         wall([report], stamped=False) == [report]),
+    ]
+    bad = [n for n, good in checks if not good]
+    return ok(not bad, "lane-one-may-read-its-own-saved-output: the wall passes the judge's own harness-saved tool "
+              "results and files written after its session began; an earlier session's files, older leftovers and "
+              "outside folders are still refused (failed: %s)" % bad)
+
+
 def t_a_wall_stop_names_the_refused_paths():
     root, _, _ = _make_mod_repo()
     probe = tempfile.mkdtemp(prefix="lane1_probe_", dir=_TMP)
@@ -3280,6 +3329,7 @@ def main(argv=None):
              t_a_fix_that_a_look_has_read_gets_no_fresh_reader_ticket,
              t_a_look_that_read_outside_its_room_is_void,
              t_lane_one_may_reread_its_own_probe_files,
+             t_lane_one_may_read_its_own_saved_output,
              t_a_wall_stop_names_the_refused_paths,
              t_a_pass_ends_the_loop,
              t_a_refusal_needs_its_concrete_case,
