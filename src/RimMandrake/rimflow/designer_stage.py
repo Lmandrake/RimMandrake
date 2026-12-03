@@ -388,6 +388,8 @@ def conversion_owed(repo, d, st):
         v = read_json(vp) if vp else None
     except Refused as e:
         return "unmeasured", "VERSION.json does not parse: %s" % e, None
+    if v is not None and not isinstance(v, dict):
+        return "unmeasured", "VERSION.json holds a %s, not an object" % type(v).__name__, None
     cur = _semver3((v or {}).get("version")) if v is not None else (0, 1, 0)
     if cur is None:
         return "unmeasured", "VERSION.json names no MAJOR.MINOR.PATCH version (%r)" % (v or {}).get("version"), None
@@ -1935,7 +1937,7 @@ def result_errors(res, d, st, repo=REPO):
         return [] if CT.txt(res.get("on")) else ["blocked names no dependency (on)"]
     if out == "return":
         to = res.get("to")
-        if not (isinstance(to, int) and 0 <= to < stage):
+        if not (isinstance(to, int) and not isinstance(to, bool) and 0 <= to < stage):     # JSON true is no stage
             return ["return needs `to`, an earlier stage"]
         if not CT.txt(res.get("decision")):
             return ["return names no missing decision"]
@@ -3101,12 +3103,14 @@ def unblock_closed(root, repo=REPO, apply=False):
     closed = closed_items(repo)
     if closed is None:
         raise Refused("UNMEASURED: the ledger could not be read; no block is lifted")
+    try:
+        names = sorted(os.listdir(root))
+    except OSError as e:
+        raise Refused("the concepts folder %s cannot be listed: %s" % (root, e))
+    # every state is read before any lift is written: one that does not parse refuses with nothing written
+    states = [(d, load_state(d)) for d in (os.path.join(root, n) for n in names) if os.path.isfile(state_path(d))]
     out = []
-    for name in sorted(os.listdir(root)):
-        d = os.path.join(root, name)
-        if not os.path.isfile(state_path(d)):
-            continue
-        st = load_state(d)
+    for d, st in states:
         item = lift_closed_block(st, repo, closed)
         if item:
             out.append((d, item))
@@ -3555,8 +3559,8 @@ def repin(d, sources, why, repo=None, dry=False):
             cited[full] = tsn
     cur = inputs(d, st, repo)
     rel = os.path.relpath(d, repo).replace(os.sep, "/")
-    head = os.path.join(d, ".repin-head")
-    os.makedirs(head, exist_ok=True)
+    import tempfile
+    head = tempfile.mkdtemp(prefix="repin-head-")       # never in the concept folder: a dry re-pin writes nothing there
     try:
         for fn in INPUT_FILES.values():
             blob, err = _blob_at(repo, "HEAD", "%s/%s" % (rel, fn))

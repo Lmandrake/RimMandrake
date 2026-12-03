@@ -5,6 +5,7 @@ boundary.md, each named after it (boundary_check.py reads that).
     python3 src/RimMandrake/rimflow/selftest_designer_stage_reads.py                 every test; exit 0 PASS, 1 FAILED
     python3 src/RimMandrake/rimflow/selftest_designer_stage_reads.py --only t_x ...  those alone
 """
+import json
 import os
 import shutil
 import sys
@@ -72,10 +73,62 @@ def t_unread_ledger_is_said_in_the_packet():
         DS.done_items = real
 
 
+def t_polish_return_to_bool_is_rejected():
+    """polish: a result {"outcome": "return", "to": true} is rejected; JSON true is not the stage 1."""
+    st = {"stage": 3, "running": {"run": "r"}, "item": "RIMMANDRAKE_PLANT_A_READ_FOR_THE_TEST"}
+    d = os.path.join(TMP, "ret")
+    os.makedirs(d, exist_ok=True)
+    got = DS.result_errors({"run": "r", "stage": 3, "outcome": "return", "to": True, "decision": "d"}, d, st, repo=TMP)
+    check(any("earlier stage" in e for e in got), "to: true is not an earlier stage", got)
+    got = DS.result_errors({"run": "r", "stage": 3, "outcome": "return", "to": 1, "decision": "d"}, d, st, repo=TMP)
+    check(not any("earlier stage" in e for e in got), "to: 1 is an earlier stage", got)
+
+
+def t_polish_unblock_closed_writes_nothing_on_a_bad_state():
+    """polish: unblock_closed reads every stage.json before it writes; one that does not parse refuses with no lift
+    written, and an absent root refuses (Refused), never FileNotFoundError."""
+    root = os.path.join(TMP, "concepts")
+    good = write("concepts/Good/stage.json", json.dumps({"status": "blocked", "blocked_on": "ITEM_X"}))
+    write("concepts/Zbad/stage.json", "{not json")
+    real = (DS.closed_items, DS.lift_closed_block)
+    try:
+        DS.closed_items = lambda repo: {"ITEM_X": "done"}
+
+        def lift(st, repo=None, closed=None):
+            st["status"] = "ready"
+            return "ITEM_X"
+        DS.lift_closed_block = lift
+        try:
+            DS.unblock_closed(root, repo=TMP, apply=True)
+            check(False, "an unparseable stage.json refuses")
+        except DS.Refused:
+            check(True, "an unparseable stage.json refuses")
+        check(json.load(open(good)).get("status") == "blocked", "no lift was written before the refusal",
+              open(good).read())
+        try:
+            DS.unblock_closed(os.path.join(TMP, "no-such-root"), repo=TMP)
+            check(False, "an absent root refuses")
+        except DS.Refused:
+            check(True, "an absent root refuses")
+    finally:
+        DS.closed_items, DS.lift_closed_block = real
+
+
+def t_polish_conversion_version_not_an_object_is_unmeasured():
+    """polish: a version/VERSION.json that holds a JSON non-object reads unmeasured, never AttributeError."""
+    d = os.path.join(TMP, "design", "concepts", "Alpha")
+    write("design/concepts/Alpha/version/VERSION.json", "[1, 2]")
+    write(DS.CONVERSION_LIST, "## Alpha\n\n- Version on 2026-11-21: `0.1.0`\n")
+    got = DS.conversion_owed(TMP, d, {"mod": "Alpha"})
+    check(got[0] == "unmeasured", "a list in VERSION.json is unmeasured", got)
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else None
-    for t in (t_absent_is_default_unparseable_refuses, t_unread_owner_shard_is_none, t_unread_ledger_is_said_in_the_packet):
+    for t in (t_absent_is_default_unparseable_refuses, t_unread_owner_shard_is_none, t_unread_ledger_is_said_in_the_packet,
+              t_polish_return_to_bool_is_rejected, t_polish_unblock_closed_writes_nothing_on_a_bad_state,
+              t_polish_conversion_version_not_an_object_is_unmeasured):
         if only is not None and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)
