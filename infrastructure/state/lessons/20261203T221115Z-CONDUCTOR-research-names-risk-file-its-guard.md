@@ -1,0 +1,3 @@
+A research page that names a risk and its cheap guard files the guard as an item on the day the page is written. The page design/RimMandrake/rimworld_new_version_research_2026-10-20.md said that Steam's AutoUpdateBehavior 0 would bring RimWorld 1.7 to the main install by itself, and gave the pin (a copy of the install, update only on launch). No item was filed. On 2026-12-03 at 1:38 PM PST Steam replaced ArchBig's 1.6 with 1.7.5028, one of two Archmagi games was lost to 1.6 work, and a live pass waited on a refused launch.
+item: RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG
+home: src/RimMandrake/rimflow/roles/conductor.md
