@@ -16,7 +16,8 @@ Desert's Baroque twin), RM_Stillsand (deep desert), RM_BlueDesert, then the rest
 ROSTERS. Read from src/ only, as XML ELEMENTS: <wildAnimals>/<wildPlants> are `<DefName>c</DefName>`
 (never <li>); <fishTypes> are `<group><DefName>c</DefName></group>`. Inline rows come from each
 BiomeDef; patch rows come from every PatchOperation whose OWN <xpath> targets
-Defs/BiomeDef[defName="RM_..."]/wildAnimals|wildPlants|fishTypes (Add/Insert read <value>, Replace of the
+Defs/BiomeDef[defName="RM_..."]/wildAnimals|wildPlants|fishTypes (Add/Insert read <value>, an Add into one
+fish group /fishTypes/<freshwater|saltwater>_<Common|Uncommon> included; Replace of the
 whole list resets it, Remove of /wildAnimals/<Name> removes; Conditional/FindMod/Sequence are walked
 into, never read as an add). Files are applied in path order. NOT read (UNMEASURED): the base rosters
 of vanilla/donor BiomeDefs (Core's own Desert cast), Cherry Picker cuts, other mods' patches.
@@ -124,6 +125,7 @@ def baroque_biomes():
 LISTS = {"wildAnimals": "fauna", "wildPlants": "flora", "fishTypes": "fish"}
 OURS_RE = re.compile(r"^(RSW_|RM_|RUT_|rut_)")
 BODY_ROLES = {"body", "flying", "swimming", "plant_immature", "plant_leafless"}
+FISH_GROUP_TAIL = re.compile(r"^/\s*(freshwater|saltwater)_(Common|Uncommon)$")
 t0 = time.time()
 
 
@@ -246,7 +248,9 @@ def read_rosters():
             if len(kids) == 1 and kids[0].tag == field:
                 v = kids[0]
             if tail:
-                continue      # an add into a single entry's node: not a roster row
+                if not (field == "fishTypes" and "Add" in cls and FISH_GROUP_TAIL.match(tail)):
+                    continue  # an add into a single entry's node: not a roster row
+                v = [v]       # an add into one fish group: <value> holds that group's species
             for name, c, mr in list_entries(v, field):
                 ent[(field, name)] = {"as_written": name, "commonality": c, "source": "patch",
                                       "layer": "patch", "patch_mod": mod_of(f),
