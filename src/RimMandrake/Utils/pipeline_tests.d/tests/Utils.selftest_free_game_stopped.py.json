@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_free_game_stopped.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/game_watch_tick.py",
+    "src/RimMandrake/Utils/game_watcher.py",
+    "src/RimMandrake/Utils/game_instance.py",
+    "src/RimMandrake/rimflow/game_lock.py",
+    "src/RimMandrake/rimflow/host_guard.py",
+    "src/RimMandrake/rimflow/driver_lock.py",
+    "src/RimMandrake/rimflow/control.py",
+    "design/specs/2026-11-24-game-watch-tick/boundary.md"
+  ]
+}

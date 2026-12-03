@@ -108,14 +108,17 @@ def read(game, directory=None, *, now=None):
     game = games.check_name(game)
     try:
         procs = games.procs(game)
-        if not procs:
-            return Reading("process_gone", "no process in the measured list")
-        if len(procs) != 1 or procs[0]["start"] is None:
-            return Reading("could_not_look", "could not identify one process with a start time: %s" % procs)
-        proc = procs[0]
-        hb, mtime, path = _heartbeat(directory if directory is not None else record_dir(game), proc)
     except (games.Blind, OSError, ValueError) as e:
         return Reading("could_not_look", str(e))
+    if not procs:
+        return Reading("process_gone", "no process in the measured list")
+    if len(procs) != 1 or procs[0]["start"] is None:
+        return Reading("could_not_look", "could not identify one process with a start time: %s" % procs)
+    proc = procs[0]
+    try:
+        hb, mtime, path = _heartbeat(directory if directory is not None else record_dir(game), proc)
+    except (OSError, ValueError) as e:
+        return Reading("could_not_look", str(e), proc["pid"], proc["start"])
     age = (time.time() if now is None else now) - mtime
     state, detail = _state(hb) if 0 <= age <= HB_FRESH_SECONDS else (
         "could_not_look", "heartbeat timestamp outside freshness window (age %.1fs)" % age)

@@ -588,12 +588,13 @@ STOP_WAIT_S = 120
 
 @_named
 def stop(pid_=None, force=False, name=None, purpose=None, despite=None, seat=None, broken=False,
-         wait_s=0, sleep=time.sleep, clock=time.time):
+         wait_s=0, sleep=time.sleep, clock=time.time, *, expected_start=None):
     """taskkill by process id -> (exit code, text). With no pid, every game of this instance; a pid must be this
     instance's, or Refused. Raises Blind when ownership cannot be read: nothing is signalled on a guess. Refused too
     while the bridge is not this seat's to act on (bridge_refusal): a stop is a reboot, the agent's to call only when
     the bridge is free, ours, or stale (owner, 2026-09-02; his OWNER hold by card 2026-10-30). A confirmed broken game
-    uses the emergency stop rule (CLAUDE.md §Facts you cannot guess), including held games."""
+    uses the emergency stop rule (CLAUDE.md §Facts you cannot guess), including held games.
+    expected_start pins an ordinary stop to a previously measured process (pid and start time)."""
     name = check_name(name or current())
     if broken:
         import game_watcher
@@ -606,6 +607,10 @@ def stop(pid_=None, force=False, name=None, purpose=None, despite=None, seat=Non
         if procs(name) != [{"pid": reading.pid, "start": reading.start}]:
             raise Refused("%s: the confirmed process changed before stop" % _n(name))
         pid_, force = reading.pid, True
+        mine = [pid_]
+    elif expected_start is not None:
+        if procs(name) != [{"pid": pid_, "start": expected_start}]:
+            raise Refused("%s: the process changed before stop" % _n(name))
         mine = [pid_]
     else:
         mine = pids(name)

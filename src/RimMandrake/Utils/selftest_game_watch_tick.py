@@ -10,6 +10,7 @@ from unittest.mock import patch
 import game_instance as GI
 import game_watch_tick as T
 import game_watcher as W
+from selftest_free_game_stopped import FreeGameStopped
 
 NOW = 1795470000.0
 HB = dict(scene="map", silentS=0, watchdogMono=5000, mainBeatMono=5000, sceneSinceMono=100, frameFaultSinceMono=None)
@@ -56,6 +57,7 @@ def world(d, big=OK, small=OK, stop=(0, "STOPPED"), off=None, signal=None):
     log.write_text("the log of the dead game")
     with patch.dict(os.environ, RM_GAME_WATCH_DIR=str(Path(d) / "out"), RM_GAME_INSTANCES="a,b"), \
          patch.object(W, "read", side_effect=read), patch.object(GI, "stop", side_effect=fake_stop), \
+         patch.object(T.game_lock, "query", return_value={"state": "UNKNOWN", "code": 2}), \
          patch.object(T, "off", return_value=off), patch.object(T, "_signal", side_effect=fake_signal), \
          patch.object(GI, "a_player_log", return_value=str(log)), patch.object(GI, "log_path", return_value=str(log)):
         yield stopped, signals
@@ -88,6 +90,17 @@ def t_a_healthy_or_blind_game_is_never_stopped(d):
         T.tick(NOW)
         _, got = T.tick(NOW + 500)
     assert got["games"]["ArchBig"]["blind_since"] == NOW, got
+
+
+def t_a_free_game_is_stopped_after_the_grace(_d):
+    FreeGameStopped("test_a_free_game_is_stopped_after_the_grace").debug()
+    FreeGameStopped("test_claim_released_between_ticks_restarts_the_grace").debug()
+
+
+def t_idle_stop_holds_the_driver_lock(_d):
+    FreeGameStopped("test_idle_stop_holds_the_driver_lock").debug()
+    FreeGameStopped("test_held_and_unreadable_controls_do_not_stop").debug()
+    FreeGameStopped("test_process_replaced_after_idle_read_is_not_signalled").debug()
 
 
 def t_a_stop_is_reported(d):
@@ -148,8 +161,10 @@ def t_check_tells_the_cases_apart(d):
 
 def main():
     failed = 0
-    for check in (t_a_broken_game_is_stopped, t_a_healthy_or_blind_game_is_never_stopped, t_a_stop_is_reported,
-                  t_one_game_never_stops_the_other, t_off_looks_and_does_not_stop, t_check_tells_the_cases_apart):
+    checks = (t_a_broken_game_is_stopped, t_a_healthy_or_blind_game_is_never_stopped,
+              t_a_free_game_is_stopped_after_the_grace, t_idle_stop_holds_the_driver_lock, t_a_stop_is_reported,
+              t_one_game_never_stops_the_other, t_off_looks_and_does_not_stop, t_check_tells_the_cases_apart)
+    for check in checks:
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, RM_HOST="archmagi"):
             try:
                 check(d)
@@ -157,7 +172,7 @@ def main():
             except AssertionError as e:
                 failed += 1
                 print("FAIL %s: %s" % (check.__name__, e))
-    print("selftest_game_watch_tick: %d of 6 checks passed" % (6 - failed))
+    print("selftest_game_watch_tick: %d of %d checks passed" % (len(checks) - failed, len(checks)))
     return int(failed > 0)
 
 

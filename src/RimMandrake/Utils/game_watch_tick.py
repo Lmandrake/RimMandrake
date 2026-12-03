@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""game_watch_tick.py: looks at each local game every 2 minutes and stops one that is broken (rm-game-watch.timer).
+"""Look at each local game every 2 minutes and stop a broken or idle game (rm-game-watch.timer).
 
 Page: design/specs/2026-11-24-game-watch-tick/boundary.md. The states are game_watcher.py's; the stop is
-game_instance.stop(broken=True), which confirms again. No bridge call, no model.
+game_instance.stop, which confirms a broken episode or stops an idle process under its driver lock.
+No bridge call, no model.
 
     game_watch_tick.py tick [--dry]   one look. exit 0 looked; 1 a stop failed or a look raised
     game_watch_tick.py check          exit 0 the watcher runs and has seen each local game; 1 not; 2 could not look
     game_watch_tick.py show           the last reading
 
 Reading: <RM_DISPATCHER_STATE>/game_watch/reading.json (RM_GAME_WATCH_DIR overrides); stops.jsonl and the kept
-Player.log of each stop are beside it.
+Player.log of each emergency stop are beside it.
 """
 import argparse
 import json
@@ -26,13 +27,19 @@ for _p in (HERE, RIMFLOW):
         sys.path.insert(0, _p)
 
 import game_instance as games  # noqa: E402
+import game_lock  # noqa: E402
 import game_watcher as W  # noqa: E402
+import host_guard  # noqa: E402
 
 FAMILY = "game_watch"
 SIGNAL = "game_watcher.stopped"
 # budget: danger=a game that would recover is stopped (107.4 s silent and back, 2026-11-20); ten times the longest that
 # budget: recovered in the heartbeat records of 2026-11-20 to 24; longest=107.4s (TPS records, page LIMITS)
 STOP_AGE_S = 1080
+# budget: danger=a short grace makes the next run pay for a cold load, and a long grace leaves processor time in use;
+# budget: evidence=free ArchSmall used 2.25 cores at 8:14 PM PST on 2026-12-02;
+# budget: ends no work: the watcher closes a game that nobody drives
+IDLE_STOP_S = 900
 # budget: danger=a dead timer reads alive; ends no work: `check` answers 1
 FRESH_S = 900
 
@@ -87,6 +94,12 @@ def _try(fn, *args):
         return None, "%s: %s" % (type(e).__name__, e)
 
 
+def _record_stop(where, row):
+    where.mkdir(parents=True, exist_ok=True)
+    with (where / "stops.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, sort_keys=True) + "\n")
+
+
 def stop(game, r, where, now):
     """Stop one broken game and report it. -> the row of stops.jsonl."""
     row = {"at": now, "game": games.game_names.show(game), "state": r.state, "pid": r.pid, "age_s": episode_age(r),
@@ -100,13 +113,52 @@ def stop(game, r, where, now):
         row.update(outcome="could_not_look", text=str(e))
     except Exception as e:  # noqa: BLE001
         row.update(outcome="failed", text="%s: %s" % (type(e).__name__, e))
-    where.mkdir(parents=True, exist_ok=True)
     if row["outcome"] in ("stopped", "failed"):
+        where.mkdir(parents=True, exist_ok=True)
         row["log"], row["log_error"] = _try(_keep_log, game, where, now)
         _, row["signal_error"] = _try(_signal, "%s %s by the game watcher: %s for %.0f s (%s). Evidence: %s" % (
             row["game"], row["outcome"], r.state, row["age_s"], row["text"], where / "stops.jsonl"), now)
-    with (where / "stops.jsonl").open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(row, sort_keys=True) + "\n")
+    _record_stop(where, row)
+    return row
+
+
+def idle_since(game, r, was, now):
+    if r.pid is None or r.start is None:
+        return None
+    lock = game_lock.query(game)
+    if lock["state"] != "FREE" or lock["code"] != game_lock.EX_FREE:
+        return None
+    identity = [r.pid, r.start, lock["generation"]]
+    prior = was.get("idle")
+    if isinstance(prior, dict) and prior.get("identity") == identity:
+        since = prior.get("since")
+        if isinstance(since, (int, float)) and 0 <= since <= now:
+            return prior
+    return {"identity": identity, "since": now}
+
+
+def stop_idle(game, idle, where, now):
+    pid, start, generation = idle["identity"]
+    name = games.game_names.show(game)
+    purpose = "stop idle %s" % name
+    row = {"at": now, "game": name, "state": "idle", "pid": pid, "age_s": now - idle["since"]}
+    try:
+        with host_guard.instance_env(None if game == games.DEFAULT else game):
+            with host_guard.held("OPERATIONS", purpose) as take:
+                if take.get("reentrant") or take["generation"] != generation + 1:
+                    raise games.Refused("%s: the driver lock changed during the idle check" % name)
+                held = off()
+                if held:
+                    raise games.Refused(held)
+                rc, text = games.stop(pid, name=game, purpose=purpose, wait_s=games.STOP_WAIT_S, expected_start=start)
+                row.update(outcome="failed" if rc or games.alive([pid]) else "stopped", text=text)
+    except (host_guard.Refused, games.Refused) as e:
+        row.update(outcome="refused", text=str(e))
+    except games.Blind as e:
+        row.update(outcome="could_not_look", text=str(e))
+    except Exception as e:  # noqa: BLE001  an idle stop failure must not prevent a look at the other game
+        row.update(outcome="failed", text="%s: %s" % (type(e).__name__, e))
+    _record_stop(where, row)
     return row
 
 
@@ -142,6 +194,16 @@ def tick(now=None, dry=False):
                 done = stop(game, r, where, now)
                 row["stop"] = done["outcome"]
                 rc = rc or int(done["outcome"] == "failed" or bool(done.get("signal_error")))
+        if not held and "stop" not in row:
+            idle, err = _try(idle_since, game, r, was, now)
+            if err:
+                row["idle_error"], rc = err, 1
+            if idle:
+                row["idle"] = idle
+                if not dry and now - idle["since"] >= IDLE_STOP_S:
+                    done = stop_idle(game, idle, where, now)
+                    row["stop"] = done["outcome"]
+                    rc = rc or int(done["outcome"] in ("failed", "could_not_look"))
         rows[name] = row
     got = {"at": now, "off": held, "games": rows}
     if not dry:
