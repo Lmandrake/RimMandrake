@@ -172,9 +172,10 @@ def t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings():
         if drop.is_file():
             service = OC.effective((dest / "rm-scratch-reap.service").read_text() + drop.read_text())
             check(service["WorkingDirectory"][-1] == "%h/rm/runner"
-                  and "SCRATCH_REAP_KEEP_UNLANDED=1" in service["Environment"]
+                  and not any(e.startswith("SCRATCH_REAP_KEEP_UNLANDED=") for e in service["Environment"])
                   and "LEFTOVERS_ARCHIVE_ROOT=/mnt/d/ClaudeWork/backups/leftovers" in service["Environment"],
-                  "the SteveDesktop service uses the runner and mounted archive and keeps unlanded clones", service)
+                  "the SteveDesktop service uses the runner and archives unlanded clones on the mounted D: (a kept "
+                  "clone filled the work disk, 2026-12-02)", service)
         check((dest / "rm-scratch-reap.timer").read_text() == (OC.UNIT_DIR / "rm-scratch-reap.timer").read_text()
               and sc.calls == [["daemon-reload"], ["enable", "--now", "rm-scratch-reap.timer"]],
               "the shared timer text is installed and only that timer starts", sc.calls)

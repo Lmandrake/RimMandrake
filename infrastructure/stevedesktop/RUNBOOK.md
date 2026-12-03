@@ -549,9 +549,10 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
 - **Scratch expiry:** `rm-scratch-reap.timer` runs hourly with up to five minutes of jitter. The WSL bootstrap
   installs it from the runner checkout. To reinstall with the user manager running, use
   `python3 ~/rm/runner/src/RimMandrake/Utils/ops_clocks.py install rm-scratch-reap --apply --enable`.
-  The service judges `~/rm/scratch`, holds live and unlanded clones, and uses `/mnt/d/ClaudeWork/backups/leftovers`
-  for receipts. `~/.local/state/rm-scratch-reap/last_ok_run.json` records the work disk's free GB before and after
-  a successful apply run. Archmagi's `rm-deadman.timer` checks that reading with a three-hour freshness limit.
+  The service judges `~/rm/scratch` and holds live clones. Before it deletes an old clone with unlanded work, it bundles
+  that work into `/mnt/d/ClaudeWork/backups/leftovers`, and it writes its receipts there.
+  `~/.local/state/rm-scratch-reap/last_ok_run.json` records the work disk's free GB before and after a successful apply
+  run. Archmagi's `rm-deadman.timer` checks that reading with a three-hour freshness limit.
 - **Screenshots cleaner:** the lane's games write screenshots that nothing pruned (Steve1's
   `C:\Users\sjlewis\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Screenshots` held 15.4 GB on
   2026-11-25; the lane wrote up to 4.6 GB in one day). `rm-family-clean.timer` (systemd --user, every 6 h) runs

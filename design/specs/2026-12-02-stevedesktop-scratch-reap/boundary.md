@@ -15,8 +15,11 @@ pool floor also selects the reaper's largest-first order under pressure. On 2026
   WSL bootstrap calls the installer once the runner checkout and user manager are available.
 ## Reaper and deadman checks
 
-- `selftest_scratch_reap.py` checks that unique commits, stashes and local changes keep a clone on SteveDesktop.
-  The existing live-process checks and 24-hour age rule still apply. It also checks that the free-space reading
+- SteveDesktop's service does not set `SCRATCH_REAP_KEEP_UNLANDED`. An old clone with unique commits, stashes or local
+  changes is bundled to `D:` and then deleted, as on Archmagi (`selftest_units_one_folder.py`). Kept, such clones of
+  finished Codex jobs filled the work disk on 2026-12-02 (item
+  `RIMMANDRAKE_GROW_STEVEDESKTOP_WORK_DISK_POOL_REFUSES_NEW_CLONES`). `selftest_scratch_reap.py` still checks that the
+  setting, where a host sets it, keeps such a clone. The existing live-process checks and 24-hour age rule still apply. It also checks that the free-space reading
   uses the filesystem containing SteveDesktop's scratch clones.
 - `selftest_scratch_reap_live_reading.py` checks that `last_ok_run.json` preserves the last successful apply
   record. Archmagi's `rm-deadman.timer` checks the host-qualified promise with a three-hour freshness limit.
