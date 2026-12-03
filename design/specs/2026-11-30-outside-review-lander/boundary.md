@@ -4,8 +4,10 @@ Code: `src/RimMandrake/rimflow/outside_review_lander.py`. Unit: `src/RimMandrake
 Tests: each promise has a test of its name in `src/RimMandrake/rimflow/selftest_outside_review_lander.py`. Item:
 `RIMMANDRAKE_LAND_OUTSIDE_REVIEW_BRANCHES_HAND_LANDED_EIGHT`.
 
-The failure: the outside reviewer (`src/RimMandrake/rimflow/roles/outside_reviewer.md`) works on macOS, where
-`./publish` cannot run, so each of its results comes on a branch `origin/outside-review/<TICKET ID>`. From 6:57 to
+The failure: the outside reviewer (`src/RimMandrake/rimflow/roles/outside_reviewer.md`) worked on macOS under a rule
+that sent each of its results to a branch `origin/outside-review/<TICKET ID>`. (`./publish` does run on macOS, with
+`PUBLISH_INLINE=1`. Since 2026-12-02 only a result that the door on that machine refuses for a machine-only red check
+comes on a branch.) From 6:57 to
 7:35 PM PST 2026-11-30 the Conductor landed 8 such branches by hand (commits a995d5a950, be108102db, 8edc042349), and
 about 86 reader tickets were still open. A branch that holds only review records costs nothing to land and needs no
 read: the reader's verdict is already in its records. A branch that changes code or a test needs a reader who runs
