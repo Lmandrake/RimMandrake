@@ -1,0 +1,1 @@
+{"at": "2026-12-03T02:56:23Z", "cause": "real_stop", "commit": "89658dca9d63c9eed99f6763f40d681f71621579", "kind": "judge_loop", "look_kind": "blind_round", "looks": [], "mod": "Ignition", "repairs": [], "why": "lane 1 read outside the allowed room"}
