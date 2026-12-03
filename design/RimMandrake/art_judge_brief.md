@@ -78,9 +78,9 @@ If one of these is missing, answer `UNSURE: not given <what>`. Never guess the m
 ### C. Facings and perspective
 - C1. North is the creature's rear (no face, no eyes); south looks at the camera; never a top-down view rotated.
   A mouth, teeth or an open throat is part of the face: on north, the back of the head is drawn closed, never as a
-  toothed opening with the ground showing through it. An animal that does not lend itself to a head-on view, because
-  a head-on view shrinks its long body to its cross-section (a fish, an eel, a serpent, a long low walker), may show
-  south and north with the body turned a little diagonal, seen from above, at the side view's size. Such a diagonal
+  toothed opening with the ground showing through it. For some animals, a head-on view shrinks the long body to its
+  cross-section (a fish, an eel, a serpent, a long low walker). Such an animal may show south and north with the body
+  turned a little diagonal, seen from above, at the side view's size. Such a diagonal
   view is not a top-down view. South still shows the face toward the camera; north still shows the rear with no face.
   A front or back that reads as a tilted side view is REDO. — Owner 2026-09-15 (`rimworld-sprite-facings`); the closed
   back: calibration case Danglemaw r1, which he purged (2026-10-24); the diagonal: Owner 2026-12-02 ("If the animal
