@@ -108,12 +108,14 @@ def t_joint_list_is_the_union(tmp):
         got, missing, refusals = MB.resolve_tier(name, inst)
         root = list_root(tmp)
         via_list, faults = SL.joint_list(root, [A, B], inst)
+        dup_tl, dup_faults = SL.joint_list(root, [A, B, A], inst)
     union = set(one[TA][0]) | set(one[TB][0])
     check(set(got) == union and len(got) == len(set(got)) and not missing and not refusals
-          and set(via_list) == union and not faults and name == "joint__%s__%s" % (TA, TB),
+          and set(via_list) == union and not faults and name == "joint__%s__%s" % (TA, TB)
+          and dup_tl == [] and len(dup_faults) == 1 and "each once" in dup_faults[0],
           "joint-list-is-the-union", {"name": name, "extra": sorted(set(got) - union),
                                       "short": sorted(union - set(got)), "missing": missing, "refusals": refusals,
-                                      "list_faults": faults})
+                                      "list_faults": faults, "dup_faults": dup_faults})
 
 
 def t_joint_list_passes_the_small_list_check(tmp):

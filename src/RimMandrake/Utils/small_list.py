@@ -136,12 +136,19 @@ def full_list(root=REPO):
 
 
 def scan():
-    """modset_builder.scan(), or CouldNotLook when an About.xml could not be parsed (it would read as not installed)."""
+    """modset_builder.scan(), or CouldNotLook when an install root is absent or an About.xml could not be read."""
     import modset_builder as MB
+    if getattr(MB.scan, "__module__", "") == MB.__name__ and getattr(MB.scan, "__name__", "") == "scan":
+        absent = [p for p in (MB.DATA, MB.WORKSHOP) if not os.path.isdir(p)]
+        if absent:
+            raise CouldNotLook("install folder not reachable on this machine: %s" % ", ".join(absent))
     for _try in (1, 2, 3):          # a drvfs read can fail once for want of memory (measured 2026-11-24, five files)
         err = io.StringIO()
-        with contextlib.redirect_stderr(err):
-            got = MB.scan(keep=True)
+        try:
+            with contextlib.redirect_stderr(err):
+                got = MB.scan(keep=True)
+        except OSError as e:
+            raise CouldNotLook("modset_builder.scan: %s" % e)
         if "could not parse" not in err.getvalue():
             return got
     raise CouldNotLook("modset_builder.scan: %s" % err.getvalue().strip().splitlines()[0].strip())
@@ -152,7 +159,14 @@ def with_our_names(installed, root=REPO):
     import modset_builder as MB
     out = dict(installed)
     for f in sorted(glob.glob(os.path.join(root, "src", "*", "*", "About", "About.xml"))):
-        rec = MB.read_about(f)
+        err = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(err):
+                rec = MB.read_about(f)
+        except OSError as e:
+            raise CouldNotLook("%s: %s" % (f, e))
+        if "could not parse" in err.getvalue():
+            raise CouldNotLook("%s: %s" % (f, err.getvalue().strip().splitlines()[0].strip()))
         if rec:
             out.setdefault(rec["packageId"], rec)
     return out
@@ -160,15 +174,21 @@ def with_our_names(installed, root=REPO):
 
 def resolve(tier, installed):
     import modset_builder as MB
-    if MB.tier_def(tier, installed) is None:
-        return [], ["modset_builder has no tier %s" % tier]
-    ordered, missing, refusals = MB.resolve_tier(tier, installed)
+    try:
+        if MB.tier_def(tier, installed) is None:
+            return [], ["modset_builder has no tier %s" % tier]
+        ordered, missing, refusals = MB.resolve_tier(tier, installed)
+    except ValueError as e:
+        return [], [str(e)]
     return [norm(x) for x in ordered], (["missing %s" % ", ".join(missing)] if missing else []) + list(map(str, refusals or []))
 
 
-def folded():
+def folded(root=REPO):
     import biomes_compose
-    return {norm(x) for x in biomes_compose.folded_ids(os.path.join(REPO, "src"))}
+    try:
+        return {norm(x) for x in biomes_compose.folded_ids(os.path.join(root, "src"))}
+    except (OSError, ValueError, KeyError, biomes_compose.ComposeError) as e:
+        raise CouldNotLook("Biomes.compose.json: %s" % e)
 
 
 def judge(need, also, tier_list, installed, full, fold):
@@ -244,7 +264,7 @@ def list_faults(root, mod):
     """-> the mod's small-list faults as read on this machine now (a mod with no small_list.json: none). Raises CouldNotLook."""
     if load_spec(root, mod) is None:
         return []
-    return check(root, mod, scan(), full_list(root), folded())[0]
+    return check(root, mod, scan(), full_list(root), folded(root))[0]
 
 
 def joint_tier(root, mods):
@@ -262,7 +282,7 @@ def joint_tier(root, mods):
 
 def joint_list(root, mods, installed):
     """-> (the joint walk's list, faults): the union of the walked mods' small lists, each mod once."""
-    if len(dict.fromkeys(mods)) < 2:
+    if len(mods) < 2 or len(dict.fromkeys(mods)) != len(mods):
         return [], ["a joint walk names two or more mods, each once (got %s)" % ", ".join(mods)]
     name = joint_tier(root, mods)
     tl, bad = resolve(name, installed)
