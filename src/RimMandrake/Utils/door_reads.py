@@ -55,9 +55,10 @@ def _reads_state_only(exe, argv):
 
 
 # git verbs whose reads are their `rev:path` arguments and `-- paths`, never the whole tree
-GIT_NAMED = frozenset(("rev-parse", "config", "remote", "symbolic-ref", "merge-base", "rev-list", "init", "cat-file", "hash-object", "update-ref", "cherry", "for-each-ref", "show",
-                       "check-ignore", "var", "version"))
-GIT_PATHSPEC = frozenset(("log", "diff", "ls-tree", "ls-files", "diff-tree", "grep", "blame", "status", "archive"))
+GIT_NAMED = frozenset(("rev-parse", "config", "remote", "symbolic-ref", "merge-base", "rev-list", "init", "cat-file",
+                       "update-ref", "cherry", "for-each-ref", "var", "version"))
+GIT_PATHSPEC = frozenset(("log", "diff", "ls-tree", "ls-files", "diff-tree", "grep", "blame", "status", "archive", "show"))
+GIT_COLON_OBJ = frozenset(("show", "cat-file", "rev-parse", "ls-tree", "archive", "grep"))
 # `git ls-files` options under which it prints only the names in the index (and a tag of index state, -t and -v): its
 # output then changes only when a path under its pathspec is added or deleted. Any other option (-s and --format print
 # blobs, --eol reads contents, -o and -i read the work tree, -x and -X take a value) keeps the old reading.
@@ -126,7 +127,7 @@ def _git_reads(argv, cwd=None, lists=None):
     if i >= len(a):
         return set(), None
     sub, rest = a[i], a[i + 1:]
-    if any(x == "--stdin-paths" or x.startswith("--batch") for x in rest):
+    if any(x == "--stdin-paths" or x.startswith("--batch") or (sub == "check-ignore" and x == "--stdin") for x in rest):
         return None, "git %s reads the paths on its input" % sub
     under = "" if cwd in (None, "", ".") else cwd.strip("/") + "/"
     if sub == "ls-files" and lists is not None:
@@ -136,17 +137,72 @@ def _git_reads(argv, cwd=None, lists=None):
         if got is not None:
             lists.extend(got)
             return set(), None
+    if sub == "hash-object":
+        files, j, opts = set(), 0, True
+        while j < len(rest):
+            x = rest[j]
+            if opts and x == "--":
+                opts = False
+            elif opts and x in ("-t", "--path"):
+                if x == "--path":
+                    return None, "git hash-object --path reads attributes for a path"
+                j += 1
+            elif opts and x.startswith("--path="):
+                return None, "git hash-object --path reads attributes for a path"
+            elif opts and x.startswith("-"):
+                pass
+            else:
+                if os.path.isabs(x):
+                    return None, "git hash-object takes an absolute path (%s)" % x
+                p = posixpath.normpath(under + x)
+                if p in (".", "..") or p.startswith("../"):
+                    return None, "git hash-object names the tree's top (or above it) (%s)" % x
+                files.add(p)
+            j += 1
+        return files, None
+    if sub == "check-ignore":
+        specs, opts = [], True
+        for x in rest:
+            if opts and x == "--":
+                opts = False
+            elif opts and x.startswith("-"):
+                continue
+            else:
+                specs.append(x)
+        if not specs:
+            return None, "git check-ignore names no path"
+        files = {".gitignore"}
+        for x in specs:
+            if x.startswith(":") or os.path.isabs(x):
+                return None, "git check-ignore takes a path the record cannot narrow (%s)" % x
+            p = posixpath.normpath(under + x)
+            if p in (".", "..") or p.startswith("../"):
+                return None, "git check-ignore names the tree's top (or above it) (%s)" % x
+            files.add(p)
+            parts = p.split("/")
+            for k in range(1, len(parts)):
+                files.add("/".join(parts[:k]) + "/.gitignore")
+            if x.endswith("/"):
+                files.add(p + "/.gitignore")
+        return files, None
+    before = rest[:rest.index("--")] if "--" in rest else rest
     paths = set()
-    for x in rest:
-        if ":" in x and not x.startswith("-") and not x.startswith(":"):
-            p = x.split(":", 1)[1]
+    for x in before:
+        if sub in GIT_COLON_OBJ and ":" in x and not x.startswith("-"):
+            if x.startswith(":"):
+                if x == ":" or x.startswith((":(", ":/", ":!")):
+                    return None, "git %s takes a magic revision or pathspec (%s)" % (sub, x)
+                p = x[3:] if len(x) > 3 and x[1] in "0123" and x[2] == ":" else x[1:]
+            else:
+                p = x.split(":", 1)[1]
             if p.startswith(("./", "../")):        # `rev:./path` is relative to the child's folder, as git reads it
                 p = posixpath.normpath(under + p)
                 if p == "." or p.startswith(".."):
                     return None, "git %s names the tree's top (or above it) as %s" % (sub, x)
             p = p.strip("/")
-            if p:
-                paths.add(p)
+            if not p:
+                return None, "git %s names the tree's top as %s" % (sub, x)
+            paths.add(p)
     after = [x for x in rest[rest.index("--") + 1:] if x] if "--" in rest else []
     if any(x.startswith(":") for x in after):     # magic: :(exclude)x, :(glob)..., :/ (the top) read more than x
         return None, "git %s takes a magic pathspec (%s)" % (sub, next(x for x in after if x.startswith(":")))
@@ -156,7 +212,7 @@ def _git_reads(argv, cwd=None, lists=None):
     paths |= set(named)
     if sub in GIT_NAMED:
         return paths, None
-    if sub in GIT_PATHSPEC and named:
+    if sub in GIT_PATHSPEC and (named or (sub in GIT_COLON_OBJ and paths)):
         return paths, None
     return None, "git %s reads the tree as a whole" % sub
 

@@ -104,9 +104,17 @@ def t_records_what_a_test_reads(tmp):
         f.write("C %s\n" % json.dumps({"cwd": "lib", "argv": ["git", "log", "--", "mod_b.py"]}))
         f.write("C %s\n" % json.dumps({"cwd": "lib", "argv": ["git", "show", "HEAD:data/shown.txt"]}))
         f.write("C %s\n" % json.dumps({"cwd": "lib", "argv": ["git", "show", "HEAD:./here.py"]}))
+        f.write("C %s\n" % json.dumps({"cwd": "lib", "argv": ["git", "show", ":staged/a.txt"]}))
+        f.write("C %s\n" % json.dumps({"cwd": "lib", "argv": ["git", "show", ":0:staged/b.txt"]}))
+        f.write("C %s\n" % json.dumps({"cwd": "lib", "argv": ["git", "hash-object", "-w", "hashed.txt"]}))
+        f.write("C %s\n" % json.dumps({"cwd": ".", "argv": ["git", "hash-object", "-w", "--stdin"]}))
+        f.write("C %s\n" % json.dumps({"cwd": ".", "argv": ["git", "check-ignore", "-q", "--no-index", "sub/deep/x.txt"]}))
     sg = DR.parse(sub)
-    check({"lib/mod_b.py", "data/shown.txt", "lib/here.py"} <= sg["files"] and "mod_b.py" not in sg["files"],
-          "records-what-a-test-reads: a git child in a subfolder reads its `-- paths` and `rev:./path` under it (%s)" % sorted(sg["files"]))
+    want_sg = {"lib/mod_b.py", "data/shown.txt", "lib/here.py", "staged/a.txt", "staged/b.txt", "lib/hashed.txt",
+               ".gitignore", "sub/.gitignore", "sub/deep/.gitignore", "sub/deep/x.txt"}
+    check(want_sg <= sg["files"] and "mod_b.py" not in sg["files"] and not sg["unknown"],
+          "records-what-a-test-reads: subfolder `-- paths`, `rev:./path`, `:path`, `hash-object`, `check-ignore` (%s; %s)"
+          % (sorted(want_sg - sg["files"]), sg["unknown"]))
     # a child that reads only the machine's state, never a file of the tree: systemctl's query verbs, journalctl
     st = os.path.join(tmp, "staterec")
     with open(st, "w", encoding="utf-8") as f:
@@ -170,6 +178,12 @@ def t_a_read_the_hook_cannot_see_is_unknown(tmp):
                                             "input='HEAD:a.txt\\n', capture_output=True, text=True)\n",
         "git hash-object --stdin-paths in the tree": "import subprocess\nsubprocess.run(['git', 'hash-object', "
                                                      "'--stdin-paths'], input='a.txt\\n', capture_output=True, text=True)\n",
+        "git check-ignore --stdin in the tree": "import subprocess\nsubprocess.run(['git', 'check-ignore', '--stdin'], "
+                                                "input='a.txt\\n', capture_output=True, text=True)\n",
+        "git show HEAD with no path in the tree": "import subprocess\nsubprocess.run(['git', 'show', '--name-only', "
+                                                  "'HEAD'], capture_output=True)\n",
+        "git show HEAD: root tree in the tree": "import subprocess\nsubprocess.run(['git', 'show', 'HEAD:'], "
+                                                "capture_output=True)\n",
         # an empty pathspec after `--` is the whole tree, as no `--` is
         "git log -- with no path in the tree": "import subprocess\nsubprocess.run(['git', 'log', '--oneline', '--'], "
                                                "capture_output=True)\n",
