@@ -272,6 +272,10 @@
   "src/RimMandrake/rimflow/signal_watch.py::_files_step::tries >= cfg['file_tries']": {
    "n": 1,
    "why": "an alarm that the filer itself is broken; the filing is tried again each pass"
+  },
+  "src/RimMandrake/rimflow/stop_resume.py::classify::n >= MAX_TRIES": {
+   "n": 1,
+   "why": "counts launch refusals of a resume, which spend nothing: past MAX_TRIES the refusal is said once and the resume is tried again every REFUSED_WAIT_S; nothing gives up"
   }
  }
 }
