@@ -1892,7 +1892,7 @@ class Item(object):
                  "built_sha", "built_ref", "built_at", "built_by", "makers", "criteria", "outstanding",
                  "passed", "level_reached", "lease", "raised", "raised_tsn",
                  "held", "done_index", "walks", "released_dependents", "effect", "effect_seen",
-                 "shape", "shape_named", "home", "file_set")
+                 "shape", "shape_named", "home", "file_set", "parent_home")
 
     def __init__(self, iid, index):
         self.id, self.created_index = iid, index
@@ -1950,6 +1950,7 @@ class Item(object):
         self.shape_named = None         # ts of the first `shape --enter` since the last `--leave`: named for a Shape run
         self.home = None                # the last `home`: {home, group, flag, reason, at, seat} (list_home.py)
         self.file_set = None            # the set id of `rimflow file-set` that filed it, or None (order_signals.py)
+        self.parent_home = None         # the nearest caused_by ancestor's placed home: {id, home, group} (link_parent_homes)
         self.raised_tsn = 0             # tsn of that same first `raise` (0 when absent): `ts` is to the
         #                                 second, so a run raising C, A, B in one run needs it for order
 
@@ -3244,7 +3245,27 @@ def replay(events=None, strict=False, path=None, observe=None):
         _fold(events, world, strict, observe, before)
     finally:
         del OVERRIDE_NOTICES[before:]
+    link_parent_homes(world)
     return world
+
+
+def link_parent_homes(world):
+    """Set each item's `parent_home` to {id, home, group} of its nearest caused_by ancestor with a placed home (not
+    `unplaced`), or None. mod_work.of reads it for a ticket with no home and no mod evidence of its own, so the hold and
+    the game work pause see it before the lane offers it (RIMMANDRAKE_SEE_MOD_WORK_WITHOUT_MOD_HOME_BEFORE_LANE_OFFERS_IT;
+    design/specs/2026-12-02-noon-holds-off/boundary.md, a-homeless-child-reads-its-parents-home). A caused_by that names
+    no item ends the walk; a loop ends it too."""
+    items = world.items
+    for it in items.values():
+        found, seen, cur = None, {it.id}, it.caused_by
+        while isinstance(cur, str) and cur in items and cur not in seen:
+            seen.add(cur)
+            h = items[cur].home
+            if isinstance(h, dict) and isinstance(h.get("home"), str) and h["home"] not in ("", "unplaced"):
+                found = {"id": cur, "home": h["home"], "group": h.get("group")}
+                break
+            cur = items[cur].caused_by
+        it.parent_home = found
 
 
 def _fold(events, world, strict, observe, before):

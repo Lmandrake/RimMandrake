@@ -1709,7 +1709,9 @@ def game_work(iid, work, advancing):
     """-> (is game work, why). Pure. Art work, an Ops alarm item (OPS_*), a live promise item, a pipeline: or machine:
     home and the work of an advancing mod are not game work; a game: home is; else a ticket that mod_work reads as one mod's work, or
     that names a mod's files (`names`), or whose title opens with one mod's heading (`heading`, a ticket with no home:
-    design/specs/2026-12-02-noon-holds-off/boundary.md), is game work when that mod is not in `advancing`. Raises
+    design/specs/2026-12-02-noon-holds-off/boundary.md), or whose nearest homed ancestor has a mod:/fix: home (`parent`,
+    a ticket with no home and no mod evidence of its own), is game work when that mod is not in `advancing`; such an
+    ancestor's game: home makes it game work. Raises
     ValueError when the mod reading could not be made: could not look is never "not game work"."""
     from list_home import is_art_work
 
@@ -1734,18 +1736,24 @@ def game_work(iid, work, advancing):
     mw = work.get("mod_work")
     mods = work_mods(iid, work)
     heading = list(mw.get("heading") or []) if home in ("", "unplaced") else []
+    par = (mw.get("parent") or {}) if home in ("", "unplaced") else {}
+    if str(par.get("home") or "").startswith("game:"):
+        return True, "it has no home and its parent %s has home %s" % (par.get("id"), par["home"])
     other = [m for m in mods if m not in advancing]
     if other:
         return True, "%s %s, not an advancing mod (advancing: %s)" % (
             "it is the work of" if mw.get("mod") in other else "its title heading names" if set(other) <= set(heading)
-            else "it names the files of", ", ".join(other), ", ".join(advancing) or "none")
+            else ("it has no home and its parent %s has home %s: the work of" % (par.get("id"), par.get("home")))
+            if set(other) <= set(par.get("mods") or []) else "it names the files of",
+            ", ".join(other), ", ".join(advancing) or "none")
     return False, ("it is the work of an advancing mod (%s)" % ", ".join(mods)) if mods else "it names no mod's files"
 
 
 def work_mods(iid, work):
     """-> the mods whose game work a ticket is, whatever the advancing list (sorted): [] for art work, an Ops alarm item,
     a live promise item, a pipeline:, machine: or game: home (a game: home names no one mod); a fix:<Mod> home's mod;
-    else mod_work's mod, the mods whose files it names and, with no home, its title heading's mod. Pure. game_work and a
+    else mod_work's mod, the mods whose files it names and, with no home, its title heading's mod or its parent's mod
+    (mod_work.of `parent`). Pure. game_work and a
     hand launch (detached_helper.hand_game_mods) read it. Raises ValueError when the mod reading could not be made."""
     from list_home import is_art_work
 
@@ -1760,7 +1768,8 @@ def work_mods(iid, work):
         raise ValueError("its mod reading could not be made (%s)" % (
             mw.get("unreadable") if isinstance(mw, dict) else "no mod reading was given"))
     heading = list(mw.get("heading") or []) if home in ("", "unplaced") else []
-    return sorted(set(([mw["mod"]] if mw.get("mod") else []) + list(mw.get("names") or []) + heading))
+    parent = list((mw.get("parent") or {}).get("mods") or []) if home in ("", "unplaced") else []
+    return sorted(set(([mw["mod"]] if mw.get("mod") else []) + list(mw.get("names") or []) + heading + parent))
 
 
 def _game_paused(iid, work):

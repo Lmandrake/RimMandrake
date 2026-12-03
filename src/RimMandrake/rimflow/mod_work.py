@@ -24,6 +24,9 @@ The rule, in order:
 heading_mod), when no path names a mod. It never makes the ticket a mod's ("mod" stays None); a hold and the one-mod
 rule read it as that mod's game work (hold_reading, list_dispatch.game_work; page
 design/specs/2026-12-02-noon-holds-off/boundary.md, promise a-single-mod-heading-is-game-work).
+"parent" (rule 4 only, no heading, and no repo path in its title or prose) is the home of its nearest caused_by ancestor
+with a placed home (model.link_parent_homes): {"id", "home", "mods"}. Like the heading, it never makes the ticket a
+mod's; a hold and the game work pause read it (promise a-homeless-child-reads-its-parents-home).
 """
 import os
 import re
@@ -124,7 +127,25 @@ def of(item, modset, prose=""):
     out = {"mod": None, "why": why, "unreadable": None, "names": sorted(inside)}
     if not inside:
         out["heading"] = heading_mod(_g(item, "title"), modset)
+        own = " ".join(str(x or "") for x in (_g(item, "title"), prose))     # a check's tool path is not the work
+        if not out["heading"] and not PATH_RX.search(own):
+            par = parent_reading(_g(item, "parent_home"))
+            if par:
+                out["parent"] = par
     return out
+
+
+def parent_reading(ph):
+    """`parent_home` ({id, home, group}, model.link_parent_homes) -> {"id", "home", "mods"} when the parent's home tells
+    the hold and the game work pause what a homeless child is: mod:<X> and fix:<X> name X; game:<need> is game work of
+    no one mod. None for no parent home, an art parent (art runs on its own schedule), or a pipeline:/machine: home
+    (the child stays list work, as with no parent)."""
+    if not isinstance(ph, dict) or not isinstance(ph.get("home"), str) or ph.get("group") == "art":
+        return None
+    kind, _c, name = ph["home"].partition(":")
+    if not name or kind not in ("mod", "fix", "game"):
+        return None
+    return {"id": ph.get("id"), "home": ph["home"], "mods": [name] if kind in ("mod", "fix") else []}
 
 
 def _spaced_mod_name(mod):
@@ -182,13 +203,13 @@ def hold_reading(item, modset, items_dir=None):
     """Read hold targets from the home and paths, with a mod heading as a fallback for unplaced work."""
     prose, cause = prose_of(_g(item, "id"), items_dir)
     title = _g(item, "title")
-    paths = of({"title": title, "effect": _g(item, "effect")}, modset, prose)
+    paths = of({"title": title, "effect": _g(item, "effect"), "parent_home": _g(item, "parent_home")}, modset, prose)
     home = _g(item, "home")
     # Read the install destination independently of the ticket's work class.
     destination = {"home": home.get("home")} if isinstance(home, dict) else home
     reading = of({"home": destination}, modset, "")
     names = paths.get("names", ())
     if not names and not cause and (destination is None or destination == {"home": "unplaced"}):
-        names = heading_mod(title, modset)
+        names = heading_mod(title, modset) or list((paths.get("parent") or {}).get("mods") or [])
     return {"mod": reading["mod"], "names": names,
             "unreadable": reading["unreadable"] or cause}

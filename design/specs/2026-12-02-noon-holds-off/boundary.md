@@ -6,7 +6,7 @@ start a mod that is not on the advancing list once the owner holds and the per-m
 holds the promises of the fixes. Item `RIMMANDRAKE_REHEARSE_NOON_HOLDS_OFF_ONLY_IGNITION_STARTS`.
 
 Code: `src/RimMandrake/rimflow/maturation_dispatch.py` (`_tick`, `one_mod_gate`), `src/RimMandrake/rimflow/maturation_autonomy.py` (`widen`, `_klass`), `src/RimMandrake/rimflow/mod_work.py`
-(`heading_mod`, `of`), `src/RimMandrake/rimflow/list_dispatch.py` (`game_work`, `intake_pause`, `_game_paused`),
+(`heading_mod`, `of`, `parent_reading`, `hold_reading`), `src/RimMandrake/rimflow/model.py` (`link_parent_homes`), `src/RimMandrake/rimflow/list_dispatch.py` (`game_work`, `intake_pause`, `_game_paused`),
 `src/RimMandrake/rimflow/list_home.py` (`offer`), `src/RimMandrake/rimflow/left_open_continue.py` (`_not_advancing`, `gate_why`),
 `src/RimMandrake/rimflow/fast_add.py` (`advancing_refusal`, `open_fast_add`), `src/RimMandrake/rimflow/tweak.py`
 (`control_read`, `require_idle`, `fence`, `run`), `src/RimMandrake/rimflow/one_mod_rule.py` (the one reader:
@@ -68,6 +68,15 @@ Offline simulation: yes. The tests run the real tick (`maturation_dispatch.tick`
   such as `fix:GimmeSomeSlack`) is also that mod's game work while `<Mod>` is not on the advancing list. The heading and
   `fix:` home never make the ticket the Maturation Pipeline's (`mod_work.of` keeps `mod` None). A title that only
   mentions a mod stays eligible.
+- **a-homeless-child-reads-its-parents-home.** A ticket with no home (or `unplaced`), no path inside a mod, no
+  single-mod heading and no repo path in its title or prose reads the home of its nearest `caused_by` ancestor with a
+  placed home (`model.link_parent_homes`, run at every replay; `mod_work.of` key `parent`). A `mod:<X>` or `fix:<X>`
+  parent home makes it X's game work and puts it under X's owner hold (`mod_work.hold_reading`); a `game:` parent home
+  makes it game work. So the hold, the game work pause and `list_home.offer` hold it before the lane offers it, and the
+  held line names the parent and its home. The parent's home never makes the ticket the Maturation Pipeline's
+  (`mod` stays None). The ticket's own home, path or heading outranks the parent's. An art parent (`group: art`) and a
+  `pipeline:` or `machine:` parent leave the child list work. A `caused_by` loop or a cause that names no item reads
+  no parent. Item `RIMMANDRAKE_SEE_MOD_WORK_WITHOUT_MOD_HOME_BEFORE_LANE_OFFERS_IT`.
 - **a-homeless-non-game-ticket-is-not-held-by-intake.** Under the standing one-mod rule, the game work pause never
   lifts. `list_dispatch.intake_pause` and `_game_paused` hold a homeless ticket with no check only when `game_work`
   reads it as game work (or unreadable). Homeless pipeline tickets (such as

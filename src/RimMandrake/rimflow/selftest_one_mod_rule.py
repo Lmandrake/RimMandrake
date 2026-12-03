@@ -291,6 +291,74 @@ def t_list_home_offer_applies_the_one_mod_rule():
        % (o_bad["offer"], list(o_bad["blind"])))
 
 
+def t_a_homeless_child_reads_its_parents_home():
+    """A ticket with no home and no mod evidence of its own (no path inside a mod, no heading) is read by the home of
+    its nearest homed ancestor (caused_by), as model.replay links it (`parent_home`): the game work pause, the owner
+    hold and list_home.offer see it before the lane offers it. Real shapes of 2026-12-03:
+    RIMMANDRAKE_STAGE_WRECKED_MACHINES_FIRST_LOOK_ONLY_ONE_BUILD_EVER_PLAYED (parent home mod:WreckedMachines) and
+    RIMMANDRAKE_COUNT_CANOPY_ON_HELD_FEVER_WOOD_AND_CONTAGION (parent home game:direct-sun). Item
+    RIMMANDRAKE_SEE_MOD_WORK_WITHOUT_MOD_HOME_BEFORE_LANE_OFFERS_IT."""
+    from unittest.mock import patch
+    import list_dispatch as LD
+    import list_home as LH
+    import model as LM
+    import mod_work
+    mods = {"WreckedMachines", "Ignition", "FeverWood"}
+    pause = {"on": True, "reason": "His ruling of 9:28 AM PST 2026-12-02: only Ignition advances",
+             "advancing_mods": ["Ignition"]}
+    look = {"id": "RIMMANDRAKE_STAGE_WRECKED_MACHINES_FIRST_LOOK_ONLY_ONE_BUILD_EVER_PLAYED", "home": None,
+            "kind": "owed", "effect": None, "live": None,
+            "title": "The Designer's turn 1 of Wrecked Machines offers a look at the running mod",
+            "parent_home": {"id": "RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST",
+                            "home": "mod:WreckedMachines", "group": "version-and-design"}}
+    (game, why), mw = _game(look, mods=mods)
+    ok(game and "WreckedMachines" in why and "RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST" in why,
+       "a homeless child of a mod:WreckedMachines parent is WreckedMachines's game work, naming the parent (read %s: %s)"
+       % (game, why))
+    ok(mw.get("mod") is None, "the parent's home does not make it the Maturation Pipeline's ticket (mod %r)"
+       % mw.get("mod"))
+    (game, why), _ = _game(look, mods=mods, advancing=("Ignition", "WreckedMachines"))
+    ok(not game, "once WreckedMachines advances the child is not held (read %s: %s)" % (game, why))
+    (game, why), _ = _game(dict(look, home={"home": "pipeline:list-home", "group": "pipe", "flag": "LOOKS CURRENT"}),
+                           mods=mods)
+    ok(not game, "its own home outranks the parent's (read %s: %s)" % (game, why))
+    (game, why), _ = _game(dict(look, parent_home=dict(look["parent_home"], group="art")), mods=mods)
+    ok(not game, "an art parent's home is not inherited: art runs on its own schedule (read %s: %s)" % (game, why))
+    (game, why), _ = _game(dict(look, parent_home={"id": "P", "home": "pipeline:list-home"}), mods=mods)
+    ok(not game, "a pipeline parent leaves the child list work (read %s: %s)" % (game, why))
+    canopy = dict(look, id="RIMMANDRAKE_COUNT_CANOPY_ON_HELD_FEVER_WOOD_AND_CONTAGION",
+                  title="Canopy census of the Fever Wood and the Contagion",
+                  parent_home={"id": "TREE_SHADE_SELFTEST_PROVE_FOREST_IS_SHADE", "home": "game:direct-sun"})
+    (game, why), _ = _game(canopy, mods=mods)
+    ok(game and "game:direct-sun" in why, "a homeless child of a game: parent is game work (read %s: %s)" % (game, why))
+    # The owner hold sees it before the offer (held_work reads mod_work.hold_reading)
+    with patch.object(LD, "_held", side_effect=lambda m: ("HELD BY OWNER: %s" % m) if m == "WreckedMachines" else None):
+        held = LD.held_work(_Obj(look), mods, None)
+    ok(held and "WreckedMachines" in held, "the owner hold on the parent's mod holds the child (read %r)" % (held,))
+    # list_home.offer parks it
+    base = {"state": "proposed", "provider": None, "live_broken": None, "blocked": None, "wait_until": None,
+            "waits_on": [], "history": []}
+    items = {d["id"]: _Obj(dict(base, **d)) for d in (look, canopy)}
+    o = LH.offer(items, list(items), mods, reading=lambda it: mod_work.of(it, mods, ""), now=SMA.CLOCK,
+                 game_pause=pause)
+    ok(not o["offer"] and set(o["parked"]) == set(items), "offer parks both homeless children (offer=%s parked=%s)"
+       % (o["offer"], sorted(o["parked"])))
+    # model.replay links the nearest homed ancestor (a grandchild through a homeless child), and no loop hangs it
+    w = LM.World()
+    for iid, cb in (("PARENT_A", None), ("CHILD_B", "PARENT_A"), ("GRANDCHILD_C", "CHILD_B"), ("LOOP_X", "LOOP_Y"),
+                    ("LOOP_Y", "LOOP_X")):
+        it = LM.Item(iid, 0)
+        it.caused_by = cb
+        w.items[iid] = it
+    w.items["PARENT_A"].home = {"home": "mod:WreckedMachines", "group": "g", "flag": "LOOKS CURRENT"}
+    LM.link_parent_homes(w)
+    pc = getattr(w.items["GRANDCHILD_C"], "parent_home", None)
+    ok(isinstance(pc, dict) and pc.get("id") == "PARENT_A" and pc.get("home") == "mod:WreckedMachines",
+       "the grandchild reads the nearest homed ancestor (read %r)" % (pc,))
+    ok(getattr(w.items["PARENT_A"], "parent_home", None) is None and getattr(w.items["LOOP_X"], "parent_home") is None,
+       "a root and a caused_by loop read no parent home")
+
+
 def t_hand_doors_and_continuations_read_the_advancing_list():
     """F4: left_open_continue, fast_add.open_fast_add and tweak.require_idle each refuse a mod not on
     mod_pipeline.advancing, naming the advancing list and `./pipe set mod_pipeline.advancing` as the path to pass.
@@ -603,6 +671,7 @@ def main():
               t_a_single_mod_heading_is_game_work,
               t_a_homeless_non_game_ticket_is_not_held_by_intake,
               t_list_home_offer_applies_the_one_mod_rule,
+              t_a_homeless_child_reads_its_parents_home,
               t_hand_doors_and_continuations_read_the_advancing_list,
               t_the_control_read_refuses_game_work_of_a_waiting_mod,
               t_a_resumed_run_of_a_waiting_mod_meets_the_one_read,
