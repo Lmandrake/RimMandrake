@@ -1,0 +1,2 @@
+design/specs/2026-12-02-noon-holds-off/rehearse.sh gives a wrong answer on SteveDesktop: the local control store there is a stale replica (its mod_pipeline.advancing read the old 6 mods on 2026-12-03, rev 36), and the dry maturation tick still reads holds the copy lifted. Run the rehearsal on Archmagi, from a scratch clone (ssh mandrake@archmagi-wsl).
+item: RIMMANDRAKE_CLOSE_ONE_MOD_LEAKS_THE_BLIND_READ_FOUND
