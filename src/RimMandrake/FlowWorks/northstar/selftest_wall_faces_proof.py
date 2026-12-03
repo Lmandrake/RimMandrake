@@ -71,7 +71,7 @@ check("source NorthByDrop/SideByDrop hold five looks past 0 (index 1..5) and ris
 
 A = {r: ("UNMEASURED", "HARNESS") for r in W.ROW_IDS}
 Sx = {r: ("UNMEASURED", "SITE") for r in W.ROW_IDS}
-EXPECT = {"": {}, "old_deploy": A, "blind_math": A, "no_dig": Sx,
+EXPECT = {"": {}, "old_deploy": A, "blind_math": A, "no_dig": Sx, "step_fails": A,
           "faces_saturate": {"L3_FIVE_WALL_LOOKS_BY_DROP": ("FAIL", "MOD")},
           "sides_flat": {"L3_FIVE_WALL_LOOKS_BY_DROP": ("FAIL", "MOD")},
           "fill_ignored": {"L3_FIVE_WALL_LOOKS_BY_DROP": ("FAIL", "MOD")},

@@ -218,33 +218,33 @@ def main(argv=None):
             r = B.call("jawa/static_call", type=NPROOF, method="ProofStageBasin",
                        args="%d;%d;3;3;%d;%g;%s" % (x, z, levels, fill * 0.5, WATER_FLUID), _answer=True) or {}
             staged[plot] = parse(r.get("result") or "")
-        r = B.call("rimworld/step_game_ticks", ticks=2, pauseFirst=True, timeoutMs=60000) or {}
-    res["staged"] = staged
-    reads, m, dark = {}, {}, {}
-    for plot, (dx, levels, fill, _e) in PITS.items():
-        c, _ = look(xz(P(dx, 2)))                # the north-west corner square
-        n, _ = look(xz(P(dx, 3)))                # its north neighbour: dry ground
-        w = fnum(c, "waterM")
-        f = None if w is None else int(round(w / METRES_PER_NOTCH))
-        if w is not None and abs(w / METRES_PER_NOTCH - f) > FILL_SLACK:
-            f = None
-        reads[plot] = {"corner": c, "north": n, "fill": f}
-        h, nh = fnum(c, "hollow"), fnum(n, "hollow")
-        if h is None or nh is None or f is None:
-            continue
-        drop = math("ExposedDrop", h, nh, f)
-        drop = None if drop is None else int(drop)
-        m[plot] = {"drop": drop, "north": None if drop is None else math("NorthFaceHeight", drop),
-                   "side": None if drop is None else math("SideFaceWidth", drop)}
-        dark[plot] = math("FootDarkness", h)
-    res["reads"], res["faces"], res["floorDarkness"] = reads, m, dark
-    bad = site_ok(reads)
-    if bad:
-        return all_rows("not staged as planned: %s" % "; ".join(bad[:6]), "SITE")
-    st, cls, why = looks_verdict(m)
-    row("L3_FIVE_WALL_LOOKS_BY_DROP", st, {"why": why, "faces": m}, cls=cls)
-    st, cls, why = floors_verdict(dark)
-    row("L3_FLOOR_BANDS_PAST_2M", st, {"why": why, "floorDarkness": dark}, cls=cls)
+        B.call("rimworld/step_game_ticks", ticks=2, pauseFirst=True, timeoutMs=60000)
+        res["staged"] = staged
+        reads, m, dark = {}, {}, {}
+        for plot, (dx, levels, fill, _e) in PITS.items():
+            c, _ = look(xz(P(dx, 2)))                # the north-west corner square
+            n, _ = look(xz(P(dx, 3)))                # its north neighbour: dry ground
+            w = fnum(c, "waterM")
+            f = None if w is None else int(round(w / METRES_PER_NOTCH))
+            if w is not None and abs(w / METRES_PER_NOTCH - f) > FILL_SLACK:
+                f = None
+            reads[plot] = {"corner": c, "north": n, "fill": f}
+            h, nh = fnum(c, "hollow"), fnum(n, "hollow")
+            if h is None or nh is None or f is None:
+                continue
+            drop = math("ExposedDrop", h, nh, f)
+            drop = None if drop is None else int(drop)
+            m[plot] = {"drop": drop, "north": None if drop is None else math("NorthFaceHeight", drop),
+                       "side": None if drop is None else math("SideFaceWidth", drop)}
+            dark[plot] = math("FootDarkness", h)
+        res["reads"], res["faces"], res["floorDarkness"] = reads, m, dark
+        bad = site_ok(reads)
+        if bad:
+            return all_rows("not staged as planned: %s" % "; ".join(bad[:6]), "SITE")
+        st, cls, why = looks_verdict(m)
+        row("L3_FIVE_WALL_LOOKS_BY_DROP", st, {"why": why, "faces": m}, cls=cls)
+        st, cls, why = floors_verdict(dark)
+        row("L3_FLOOR_BANDS_PAST_2M", st, {"why": why, "floorDarkness": dark}, cls=cls)
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     save()
     if a.mock:
@@ -263,11 +263,12 @@ class FakeBridge(object):
       old_deploy      RM_WaterLookProofs missing                         -> both rows UNMEASURED/HARNESS
       blind_math      RM_WallFaceMath cannot be static-called            -> both rows UNMEASURED/HARNESS
       no_dig          one pit (D5) refuses to deepen                     -> both rows UNMEASURED/SITE
+      step_fails      step_game_ticks refused in the stage scope         -> both rows UNMEASURED/HARNESS
       faces_saturate  MOD: the ca3c9d4a arrays, the face stops at D4     -> L3_FIVE_WALL_LOOKS_BY_DROP FAIL
       sides_flat      MOD: side faces one width whatever the drop        -> L3_FIVE_WALL_LOOKS_BY_DROP FAIL
       fill_ignored    MOD: the water does not cover the foot of the wall -> L3_FIVE_WALL_LOOKS_BY_DROP FAIL
       floor_saturate  MOD: the ca3c9d4a FootDarkness, 0.95 from D4 on    -> L3_FLOOR_BANDS_PAST_2M FAIL"""
-    FAULTS = ("old_deploy", "blind_math", "no_dig", "faces_saturate", "sides_flat", "fill_ignored", "floor_saturate")
+    FAULTS = ("old_deploy", "blind_math", "no_dig", "step_fails", "faces_saturate", "sides_flat", "fill_ignored", "floor_saturate")
     NORTH = [0, 0.12, 0.23, 0.35, 0.50, 0.62]
     SIDE = [0, 0.06, 0.11, 0.17, 0.23, 0.29]
 
@@ -332,6 +333,8 @@ class FakeBridge(object):
             if kw.get("method") == "ProofStageBasin":
                 return {"success": True, "result": self.stage(kw.get("args") or "")}
             return {"success": False, "error": "unknown"}
+        if tool == "rimworld/step_game_ticks" and "step_fails" in self.f:
+            return {"success": False, "error": "mock: step_game_ticks refused"}
         return {"success": True}
 
 
