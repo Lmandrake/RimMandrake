@@ -48,6 +48,11 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
   A unit killed before its result is no longer here: see the promise **a killed units clone is freed**.
 - Two ticks in the same instant: `list_dispatch.py tick` holds its own lock, so this does not happen in ordinary use.
 - A Sonnet lander that dies: its own detached-helper record and the left-open route carry it.
+- **a-job-file-that-cannot-be-read.** A job folder's `result.json` or `clone` file that exists but cannot be read or
+  parsed. `result.json` is written whole (`os.replace`), so only a disk or permission fault reaches it. `result_of` then
+  reads no result: a sent try waits, and a dead unit's try is recorded as ended with no result, never landed. The
+  land step takes the record's own kind, set at send. An empty or unreadable `clone` file (a kill between its open and
+  its write) frees no clone; the pool alarm (`disk.pool_breach`) then names the stranded `cx-` clone.
 
 ## PROMISES
 

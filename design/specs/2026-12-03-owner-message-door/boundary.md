@@ -45,6 +45,10 @@ exit 2 to a window that is busy. That is the live reading of the item.
 - **a-test-process-on-the-real-door.** A test process (`test_process.under_test`) that did not point
   `RM_DISPATCHER_STATE` or `RM_OWNER_DOOR_DIR` at a temp folder reads no door: each reader is silent, and `say`
   refuses. So a selftest can never mark his real lines shown.
+- **a-door-unreadable-at-stop.** An inbox that cannot be read when the Conductor window's turn ends. The Stop hook
+  does not wake the window for the door alone (`run_end_wake._door_waiting` reads it as nothing waiting), because a wake
+  on every Stop would loop a window whose door stays unreadable. A wake for a run end, the next `seat_restart.py wake`
+  and the quick run each print COULD NOT LOOK with the cause.
 - **a-busy-window-with-no-stop.** A turn that never ends shows nothing. The quick run and the next wake still read
   every unread line.
 

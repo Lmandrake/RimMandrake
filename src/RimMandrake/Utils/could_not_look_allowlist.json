@@ -334,7 +334,23 @@
   "src/RimMandrake/Utils/publish_job.py::Job.result::except-returns-empty": 1,
   "src/RimMandrake/Utils/publish_job.py::Job.summary::or-empty": 1,
   "src/RimMandrake/Utils/publish_job.py::git_dir::except-returns-empty": 1,
-  "src/RimMandrake/rimflow/maturation_dispatch.py::write_game_item_prose::except-returns-empty": 1
+  "src/RimMandrake/rimflow/maturation_dispatch.py::write_game_item_prose::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/codex_lane.py::unit_alive::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/codex_lane.py::review_paths::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/codex_lane.py::result_of::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/codex_lane.py::claim_refusal::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/codex_lane.py::lander_brief::or-empty": 1,
+  "src/RimMandrake/rimflow/codex_lane.py::execute::or-empty": 1,
+  "src/RimMandrake/rimflow/codex_lane.py::clone_of::or-empty": 1,
+  "src/RimMandrake/rimflow/codex_lane.py::clone_of::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/detached_helper.py::self_closed::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/maturation_dispatch.py::look_end::or-empty": 2,
+  "src/RimMandrake/rimflow/messenger.py::main::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/owner_door.py::spawn_ledger::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/owner_door.py::spawn_ledger_if_owed::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/run_end_wake.py::_door_waiting::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/run_end_wake.py::_door_take::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/seat_restart.py::_wake_door::or-empty": 1
  },
  "reasons": {
   "src/RimMandrake/rimflow/control_acts_export.py::_copy_rev::except-returns-empty": [
@@ -1400,6 +1416,55 @@
   ],
   "src/RimMandrake/rimflow/maturation_dispatch.py::write_game_item_prose::except-returns-empty": [
    "RARE (design/specs/2026-11-29-dispatch-game-item-prose/boundary.md a-prose-write-that-fails): a write that fails leaves the item without prose, as it was before this code; file_and_publish still publishes the ledger line and the claim preflight then refuses on E12, naming its repair"
+  ],
+  "src/RimMandrake/rimflow/codex_lane.py::unit_alive::except-returns-empty": [
+   "NOT A COLLAPSE: None is the could-not-look answer itself (True active, False gone, None could not look); every caller tests `is False` (sent_alive, the tick's send step) or passes None on as the host reply's alive=None, so a systemctl that fails never reads as a dead unit"
+  ],
+  "src/RimMandrake/rimflow/codex_lane.py::review_paths::except-returns-empty": [
+   "NOT A COLLAPSE: the effect is a string in hand, not a read; an effect that does not split names no file to review, and work() ends that try `failed` with the effect printed ('its check names no file to review: <effect>'), the same right act as an effect with no `holds` word"
+  ],
+  "src/RimMandrake/rimflow/codex_lane.py::result_of::except-returns-empty": [
+   "RARE (design/specs/2026-11-27-codex-lane/boundary.md a-job-file-that-cannot-be-read): result.json is written whole (os.replace), so only a disk or permission fault reaches it; a sent try then waits, and a dead unit's try is recorded as ended with no result, never landed"
+  ],
+  "src/RimMandrake/rimflow/codex_lane.py::claim_refusal::except-returns-empty": [
+   "NOT A COLLAPSE: an absent dispatcher state file holds no Codex lane record, so no claim; a state that cannot be read or parsed returns 'COULD NOT LOOK: the Codex claim ...', which refuses the claim"
+  ],
+  "src/RimMandrake/rimflow/codex_lane.py::lander_brief::or-empty": [
+   "RARE (design/specs/2026-11-27-codex-lane/boundary.md a-job-file-that-cannot-be-read): the record's own kind (set at send) decides a review first; an unreadable result.json for a patch gives the lander '(nothing)' for the out and answer, and the lander reads patch.diff itself"
+  ],
+  "src/RimMandrake/rimflow/codex_lane.py::execute::or-empty": [
+   "RARE (design/specs/2026-11-27-codex-lane/boundary.md a-job-file-that-cannot-be-read): the record's own kind (set at send) decides a review first; an unreadable result.json makes a review take the patch path only for a record with no kind, and its missing patch.diff then reads 'patch check could not look' (patch_check None), so the try stays built and the row says so, never a false land"
+  ],
+  "src/RimMandrake/rimflow/codex_lane.py::clone_of::or-empty": [
+   "RARE (design/specs/2026-11-27-codex-lane/boundary.md a-job-file-that-cannot-be-read): an empty clone file needs a kill between work()'s open and its write; the clone is then not freed here and the pool alarm (disk.pool_breach) names the stranded cx- clone"
+  ],
+  "src/RimMandrake/rimflow/codex_lane.py::clone_of::except-returns-empty": [
+   "NOT A COLLAPSE for an absent file: a try killed before its clone existed has no clone to free. RARE (design/specs/2026-11-27-codex-lane/boundary.md a-job-file-that-cannot-be-read) for a file that exists and cannot be read: the clone is not freed here and the pool alarm (disk.pool_breach) names it"
+  ],
+  "src/RimMandrake/rimflow/detached_helper.py::self_closed::except-returns-empty": [
+   "NOT A COLLAPSE: None means 'not a quiet self-close', so a run-end report that cannot be read is reported to the Conductor as usual: the failure takes the louder path"
+  ],
+  "src/RimMandrake/rimflow/maturation_dispatch.py::look_end::or-empty": [
+   "NOT A COLLAPSE: `_ts(...)` parses a value in hand; a look_ends entry with no readable time takes 0, before every launch time, so it is never matched as this look's end and look_end goes on to the sealed rows",
+   "NOT A COLLAPSE: `_ts(...)` parses a value in hand; a look_rows entry with no readable time takes 0, before every launch time, so it is never read as this look's row and look_end answers None (no end seen)"
+  ],
+  "src/RimMandrake/rimflow/messenger.py::main::except-returns-empty": [
+   "NOT A COLLAPSE: 0 is the Stop hook's exit status, not a reading; the error goes to stderr, and a Stop hook that fails must not hold the messenger window"
+  ],
+  "src/RimMandrake/rimflow/owner_door.py::spawn_ledger::except-returns-empty": [
+   "NOT A COLLAPSE: False answers 'did the ledger pass start'; no caller reads it as 'nothing owed', and a line with no ledger mark stays owed, so the next Stop's _door_ack starts the pass again (design/specs/2026-12-03-owner-message-door/boundary.md his-words-on-the-ledger-once)"
+  ],
+  "src/RimMandrake/rimflow/owner_door.py::spawn_ledger_if_owed::except-returns-empty": [
+   "NOT A COLLAPSE: False answers 'did the ledger pass start'; the caller (_door_ack) ignores it, and the next Stop reads ledger_owed again (design/specs/2026-12-03-owner-message-door/boundary.md his-words-on-the-ledger-once)"
+  ],
+  "src/RimMandrake/rimflow/run_end_wake.py::_door_waiting::except-returns-empty": [
+   "RARE (design/specs/2026-12-03-owner-message-door/boundary.md a-door-unreadable-at-stop): an inbox that cannot be read does not wake the window for the door alone, because a wake on every Stop would loop a window whose door stays unreadable; a wake for a run end, the next seat_restart wake and the quick run print COULD NOT LOOK. A test process's TestDoor is the page's a-test-process-on-the-real-door"
+  ],
+  "src/RimMandrake/rimflow/run_end_wake.py::_door_take::except-returns-empty": [
+   "NOT A COLLAPSE: '' is returned only for a TestDoor, a test process that did not point at a temp door (design/specs/2026-12-03-owner-message-door/boundary.md a-test-process-on-the-real-door); every other failure returns the COULD NOT LOOK line"
+  ],
+  "src/RimMandrake/rimflow/seat_restart.py::_wake_door::or-empty": [
+   "NOT A COLLAPSE: a session file that cannot be read gives no session id, and the wake marks its lines shown to a key no Stop holds, so the window's next Stop shows them again: a repeat, never a loss (design/specs/2026-12-03-owner-message-door/boundary.md a-wake-with-no-session)"
   ]
  }
 }
