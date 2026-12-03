@@ -1507,6 +1507,165 @@ def t_hand_back_publish_refusal_clears_unpushed_commit():
         assert out["action"] == "handed_back" and out["ticket"] == "RM_REFUSED_PUBLISH", out
 
 
+def t_unmarked_selector_skips_owed_routed_and_list_effect_closed_tickets():
+    GW = _gw()
+    owed_ev = dict(
+        _ev_file("RIMMANDRAKE_OWED_ACT", title="Settle Conductor leftovers", provider=None,
+                 effect="path-has:docs/owed.txt::DONE", ts="2026-12-01T10:00:00Z"),
+        kind="owed",
+    )
+    routed_file_ev = _ev_file(
+        "RIMMANDRAKE_ROUTED_OWNER", title="Replace north view art kept by owner", provider=None,
+        effect=None, ts="2026-12-01T11:00:00Z",
+    )
+    routed_shape_ev = {
+        "event": "shape",
+        "id": "RIMMANDRAKE_ROUTED_OWNER",
+        "seat": "BENCH",
+        "size": "small",
+        "parts": [
+            {
+                "name": "his call: replace the north view he kept",
+                "effect": None,
+                "fooled_by": None,
+                "route": {
+                    "who": "owner",
+                    "ask": "Your act (replacing art you kept). Replace or waive?",
+                    "resumes": "on replace or keep recorded with --owner-said or --by-card",
+                },
+            },
+            {
+                "name": "north_reads_same_size",
+                "effect": "path-has:docs/routed.txt::OK",
+                "fooled_by": "wrong pose hitting size band",
+                "route": None,
+                "seen": {"verdict": "fails", "at": int(NOW - 3600), "out": "missing"},
+            },
+        ],
+        "check": "cmd:python3 src/RimMandrake/rimflow/list_shape.py holds RIMMANDRAKE_ROUTED_OWNER",
+        "seen": {"verdict": "fails", "why": "each check part passed the step-1 gate at shape"},
+        "ts": "2026-12-01T11:05:00Z",
+    }
+    closed_ev = _ev_file(
+        "RIMMANDRAKE_EFFECT_CLOSED", title="Wait for batch rewrites to close", provider=None,
+        effect="cmd:python3 src/RimMandrake/rimflow/list_effect.py closed RIMMANDRAKE_CHILD_ONE RIMMANDRAKE_CHILD_TWO",
+        ts="2026-12-01T12:00:00Z",
+    )
+    plain_ev = _ev_file(
+        "RIMMANDRAKE_PLAIN_CHECKED", title="Document pipeline helper in docs/plain.txt", provider=None,
+        effect="path-has:docs/plain.txt::DONE", ts="2026-12-01T13:00:00Z",
+    )
+
+    events = [owed_ev, routed_file_ev, routed_shape_ev, closed_ev, plain_ev]
+    sel = GW.select_unmarked_checked_tickets(
+        events, claims_records=[], hands_off_globs=[], held_mods=[],
+        modset={"FlowWorks", "GimmeSomeSlack"}, now=NOW,
+    )
+    elig_ids = [it.id for it in sel["eligible"]]
+    assert elig_ids == ["RIMMANDRAKE_PLAIN_CHECKED"], (
+        "expected only RIMMANDRAKE_PLAIN_CHECKED selected, got %r" % (elig_ids,)
+    )
+    skipped_by_id = {it.id: why for it, why in sel["skipped"]}
+    assert "owed" in skipped_by_id.get("RIMMANDRAKE_OWED_ACT", "").lower(), skipped_by_id
+    assert "owner" in skipped_by_id.get("RIMMANDRAKE_ROUTED_OWNER", "").lower(), skipped_by_id
+    assert "closed" in skipped_by_id.get("RIMMANDRAKE_EFFECT_CLOSED", "").lower(), skipped_by_id
+
+    # Also verify shaped `list_shape.py holds` wrapping a `list_effect.py closed` part, other route targets,
+    # re-shaping away a route re-admits the ticket, and `selftest_list_effect.py` is NOT falsely skipped.
+    shaped_closed_id = "RIMMANDRAKE_SHAPED_CLOSED_PART"
+    extra_events = [
+        _ev_file(shaped_closed_id, title="Place idea ticket once child closes", provider=None,
+                 effect=None, ts="2026-12-01T14:00:00Z"),
+        {
+            "event": "shape",
+            "id": shaped_closed_id,
+            "seat": "BENCH",
+            "size": "small",
+            "parts": [
+                {
+                    "name": "child_closed_and_listed",
+                    "effect": ("cmd:python3 src/RimMandrake/rimflow/list_effect.py closed --started RIMMANDRAKE_CHILD_THREE"
+                               " && test -f docs/listed.md"),
+                    "fooled_by": "title only",
+                    "route": None,
+                    "seen": {"verdict": "fails", "at": int(NOW - 3000), "out": "open"},
+                },
+                {
+                    "name": "doc_written",
+                    "effect": "path-has:docs/listed.md::LISTED",
+                    "fooled_by": "stub line",
+                    "route": None,
+                    "seen": {"verdict": "fails", "at": int(NOW - 3000), "out": "missing"},
+                },
+            ],
+            "check": "cmd:python3 src/RimMandrake/rimflow/list_shape.py holds " + shaped_closed_id,
+            "seen": {"verdict": "fails", "why": "each check part passed the step-1 gate at shape"},
+            "ts": "2026-12-01T14:05:00Z",
+        },
+        _ev_file("RIMMANDRAKE_ROUTED_CONDUCTOR", title="Scope question for Conductor", provider=None,
+                 effect=None, ts="2026-12-01T14:10:00Z"),
+        {
+            "event": "shape",
+            "id": "RIMMANDRAKE_ROUTED_CONDUCTOR",
+            "seat": "BENCH",
+            "size": "small",
+            "parts": [
+                {
+                    "name": "conductor_call",
+                    "effect": None,
+                    "fooled_by": None,
+                    "route": {"who": "conductor", "ask": "Pick A or B", "resumes": "Conductor ledger act"},
+                },
+                {
+                    "name": "impl_part",
+                    "effect": "path-has:docs/ab.txt::OK",
+                    "fooled_by": "partial",
+                    "route": None,
+                    "seen": {"verdict": "fails", "at": int(NOW - 2000), "out": "missing"},
+                },
+            ],
+            "check": "cmd:python3 src/RimMandrake/rimflow/list_shape.py holds RIMMANDRAKE_ROUTED_CONDUCTOR",
+            "seen": {"verdict": "fails", "why": "each check part passed the step-1 gate at shape"},
+            "ts": "2026-12-01T14:12:00Z",
+        },
+        # Re-shape RIMMANDRAKE_ROUTED_OWNER after owner answers so only check part remains -> eligible!
+        {
+            "event": "shape",
+            "id": "RIMMANDRAKE_ROUTED_OWNER",
+            "seat": "BENCH",
+            "size": "small",
+            "parts": [
+                {
+                    "name": "north_reads_same_size",
+                    "effect": "path-has:docs/routed.txt::OK",
+                    "fooled_by": "wrong pose hitting size band",
+                    "route": None,
+                    "seen": {"verdict": "fails", "at": int(NOW - 100), "out": "missing"},
+                },
+            ],
+            "check": "path-has:docs/routed.txt::OK",
+            "seen": {"verdict": "fails", "at": int(NOW - 100), "out": "missing"},
+            "ts": "2026-12-01T15:00:00Z",
+        },
+        _ev_file("RIMMANDRAKE_SELFTEST_LE", title="Fix selftest_list_effect edge case", provider=None,
+                 effect="cmd:python3 src/RimMandrake/rimflow/selftest_list_effect.py",
+                 ts="2026-12-01T16:00:00Z"),
+    ]
+    sel2 = GW.select_unmarked_checked_tickets(
+        events + extra_events, claims_records=[], hands_off_globs=[], held_mods=[],
+        modset={"FlowWorks", "GimmeSomeSlack"}, now=NOW,
+    )
+    elig_ids2 = [it.id for it in sel2["eligible"]]
+    assert elig_ids2 == [
+        "RIMMANDRAKE_ROUTED_OWNER",
+        "RIMMANDRAKE_PLAIN_CHECKED",
+        "RIMMANDRAKE_SELFTEST_LE",
+    ], elig_ids2
+    skipped2 = {it.id: why for it, why in sel2["skipped"]}
+    assert shaped_closed_id in skipped2 and "closed" in skipped2[shaped_closed_id].lower(), skipped2
+    assert "RIMMANDRAKE_ROUTED_CONDUCTOR" in skipped2 and "conductor" in skipped2["RIMMANDRAKE_ROUTED_CONDUCTOR"].lower(), skipped2
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -1548,6 +1707,7 @@ def main():
         t_handed_back_marked_ticket_not_reclaimed_and_pass_continues_to_workable_marked,
         t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer,
         t_hand_back_publish_refusal_clears_unpushed_commit,
+        t_unmarked_selector_skips_owed_routed_and_list_effect_closed_tickets,
     )
     bad = 0
     for fn in tests:
