@@ -297,9 +297,11 @@ def run_live(args):
     # ---------------------------------------------------------------- S8 (scene part): a legacy mast, no designator, no style
     # stood alone: auto-link would string it to a styled mast, and a member joining a run that stores its look stores it too (S8b)
     B.ap("set:autoLink=False")
-    V_build = B.call("jawa/build_batch", ops="RM_AerialMast:%d,%d" % LEGACY_AT, faction="player", wipeExisting=False)
-    B.ticks(3)
-    B.ap("set:autoLink=True")
+    try:
+        V_build = B.call("jawa/build_batch", ops="RM_AerialMast:%d,%d" % LEGACY_AT, faction="player", wipeExisting=False)
+        B.ticks(3)
+    finally:
+        B.ap("set:autoLink=True")
     st = B.ap("styles")
     bp = _by_pos(st)
     lg = bp.get(LEGACY_AT) or {}
@@ -311,9 +313,11 @@ def run_live(args):
     # GSS_STYLED_WINNER_FIX_KEEPS_LEGACY_LOOK: the same unstyled mast strung to a styled run stores the run's look, so a later
     # change of the default cannot split the one run into two looks. The other side of S8's coin: it goes red if either rule goes.
     B.ap("set:autoLink=False")
-    B.call("jawa/build_batch", ops="RM_AerialMast:%d,%d" % LEGACY_JOINED_AT, faction="player", wipeExisting=False)
-    B.ticks(3)
-    B.ap("set:autoLink=True")
+    try:
+        B.call("jawa/build_batch", ops="RM_AerialMast:%d,%d" % LEGACY_JOINED_AT, faction="player", wipeExisting=False)
+        B.ticks(3)
+    finally:
+        B.ap("set:autoLink=True")
     pos = {(a.get("x"), a.get("z")): a.get("id") for a in B.ap("census").get("anchors") or []}
     partner_at = ROW_G[3]
     verdict = B.ap("link:%s,%s" % (pos.get(LEGACY_JOINED_AT), pos.get(partner_at))).get("verdict")
@@ -431,15 +435,21 @@ def s12_style_run_suspects(B, rows):
            "meaning": "PASS = a styled mast built onto an unstyled run leaves ONE look on the run, and a later default change cannot split it (D1 refuted); FAIL = D1 confirmed"})
     # D7: a bulk styled spawn: RunOf visits for N cells vs 2N cells (O(N) ~ 2x, O(N^2) ~ 4x)
     def visits():
-        return (_cst(B).get("counters") or {}).get("runOfVisits") or 0
+        st = _cst(B)
+        if not isinstance(st, dict) or st.get("success") is False:
+            return None
+        val = (st.get("counters") or {}).get("runOfVisits")
+        return val if type(val) is int and val >= 0 else None
     v0 = visits()
     a = B.ap("cline:PowerConduit:Industrial:%d,%d:%d,%d:god" % (D7_A[0] + D7_A[-1]))
     v1 = visits()
     b = B.ap("cline:PowerConduit:Industrial:%d,%d:%d,%d:god" % (D7_B[0] + D7_B[-1]))
     v2 = visits()
-    n1, n2 = v1 - v0, v2 - v1
-    ratio = (n2 / n1) if n1 else None
-    V.row(rows, "S12b_D7_bulk_spawn_cost", "PASS" if a.get("success") and b.get("success") and ratio is not None and ratio < 3.0 else "FAIL", "MOD",
+    measured = all(v is not None for v in (v0, v1, v2))
+    n1, n2 = (v1 - v0, v2 - v1) if measured else (None, None)
+    ratio = (n2 / n1) if measured and n1 > 0 and n2 > 0 else None
+    d7_status = "UNMEASURED" if not measured else ("PASS" if a.get("success") and b.get("success") and ratio is not None and ratio < 3.0 else "FAIL")
+    V.row(rows, "S12b_D7_bulk_spawn_cost", d7_status, "HARNESS" if d7_status == "UNMEASURED" else "MOD",
           {"visitsN": n1, "visits2N": n2, "ratio": ratio,
            "meaning": "PASS = doubling a styled line about doubles RunOf visits (linear); ~4x = the suspected O(N^2) flood per placement (D7 confirmed)"})
     s12c_d5_multilink(B, rows)

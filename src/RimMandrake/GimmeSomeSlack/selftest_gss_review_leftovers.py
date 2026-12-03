@@ -556,6 +556,29 @@ class ReviewLeftovers(unittest.TestCase):
                 A.run_live(SimpleNamespace())
         self.assertEqual(cmds, ['defaults'])
 
+    def test_style_d7_rejects_missing_or_nonpositive_visit_deltas(self):
+        d1_members = [{'x': x, 'z': z, 'look': 'Industrial'} for x, z in VS.D1_RUN + [VS.D1_MAST]]
+        d1_st = {'success': True, 'defaultLook': 'Scrapper', 'members': d1_members}
+        B = SimpleNamespace(
+            call=lambda *a, **kw: {'success': True},
+            ticks=lambda n: None,
+            ap=lambda cmd: {'success': True},
+            probe=lambda cmd: {'success': True},
+        )
+        cases = (
+            ([{'counters': {'runOfVisits': 10}}, {'counters': {'runOfVisits': 18}}, {}], 'UNMEASURED'),
+            ([{'counters': {'runOfVisits': 10}}, {'counters': {'runOfVisits': 18}}, {'counters': {'runOfVisits': 18}}], 'FAIL'),
+            ([{'counters': {'runOfVisits': 10}}, {'counters': {'runOfVisits': 18}}, {'counters': {'runOfVisits': 34}}], 'PASS'),
+            ([{'counters': {'runOfVisits': 10}}, {'counters': {'runOfVisits': 18}}, {'counters': {'runOfVisits': 50}}], 'FAIL'),
+        )
+        for d7_reads, expected in cases:
+            rows = []
+            with patch.object(VS, '_cst', side_effect=[d1_st, d1_st] + d7_reads), \
+                 patch.object(VS, 's12c_d5_multilink'), patch.object(VS, 's12e_batched_links'):
+                VS.s12_style_run_suspects(B, rows)
+            d7 = next(r for r in rows if r['id'] == 'S12b_D7_bulk_spawn_cost')
+            self.assertEqual(d7['status'], expected, (d7_reads, d7))
+
 
 if __name__ == '__main__':
     unittest.main()
