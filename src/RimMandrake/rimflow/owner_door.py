@@ -311,9 +311,9 @@ def ledger_pass(root=None, run=None, clock=time.time):
                 rc, out = None, "%s: %s" % (type(e).__name__, e)
             if rc in (0, 4):        # 4: written on the ledger, its landing failed (rimflow names the cause)
                 sha = next((w.split()[1] for w in out.splitlines() if w.startswith("PUBLISHED ")), None)
-                m = dict(ev="ledger", id=r["id"], t=clock(), rc=rc, sha=sha, out=out[-600:])
+                m = dict(ev="ledger", id=r["id"], t=clock(), rc=rc, sha=sha, out=out)
             else:
-                m = dict(ev="ledger_fail", id=r["id"], t=clock(), rc=rc, out=out[-600:])
+                m = dict(ev="ledger_fail", id=r["id"], t=clock(), rc=rc, out=out)
             with _locked(d):
                 _append(mp, [m])
             done.append(m)
@@ -383,7 +383,7 @@ def main(argv=None):
         if args.cmd == "ledger":
             done = ledger_pass()
             for m in done:
-                print("%s %s rc=%s %s" % (m["ev"], m["id"], m.get("rc"), m.get("sha") or (m.get("out") or "")[-200:]))
+                print("%s %s rc=%s %s" % (m["ev"], m["id"], m.get("rc"), m.get("sha") or m.get("out") or ""))
             return 1 if any(m["ev"] == "ledger_fail" for m in done) else 0
     except Unreadable as e:
         print("COULD NOT LOOK: %s" % e, file=sys.stderr)

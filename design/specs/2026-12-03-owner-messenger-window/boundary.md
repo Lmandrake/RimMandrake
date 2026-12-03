@@ -60,5 +60,5 @@ session. That is the first live session, which the Conductor opens after it show
   in the middle of his questions, the failure that this item answers (the Conductor window at 483k tokens on
   2026-12-03). A fresh messenger's context is UNMEASURED until its first live session; the Conductor sets the number
   again from that reading.
-- `messenger.CMD_S` 600 s: a hang guard on one status or stop command. The slowest of them, `./acct status`, took
-  seconds (UNMEASURED here as a figure).
+- `messenger.CMD_S` (`time_budget.CALL_S`, the call class): a hang guard on one status or stop program, so a hung
+  program never holds his messenger turn with no end.

@@ -83,6 +83,16 @@ def t_messenger_stop_list_only():
     r = Runner()
     M.stop("pipe-stop", ["all"], said="stop everything", run=r)
     check(r.calls and r.calls[0][:3] == ["./pipe", "stop", "all"], "messenger-stop-list-only (pipe stop)", r.calls)
+    r = Runner()
+    rc, text = M.stop("pipe-off", ["Ignition"], said=None, per_ruling=M.RULING, why="Conductor: stop Ignition", run=r)
+    a = r.calls[0] if r.calls else []
+    check(rc == 0 and a[:3] == ["./pipe", "off", "Ignition"] and "--owner-said" not in a
+          and a[a.index("--per-ruling") + 1] == M.RULING and a[a.index("--why") + 1] == "Conductor: stop Ignition",
+          "messenger-stop-list-only (the Conductor's order takes the ruling route)", a)
+    r = Runner()
+    rc, text = M.stop("game", ["down"], said=None, per_ruling="SOME_OTHER_RULING", why="x", run=r)
+    check(rc == M.REFUSED and r.calls == [] and M.RULING in text,
+          "messenger-stop-list-only (no words and no Conductor order: refused, naming both routes)", text)
     rows, _ = OD.lines()
     check(rows and all(x["who"] == "MESSENGER" for x in rows) and any("stop Ignition now" in x["words"] for x in rows),
           "messenger-stop-list-only (each stop is told to the Conductor through the door, not as his ledger words)",

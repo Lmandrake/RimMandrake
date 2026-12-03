@@ -10,7 +10,8 @@ does three things and nothing else, and decides nothing. The Conductor stays the
                                           names: pipe-show [Mod], pipe-why <Mod>, acct, games, show <ID>,
                                           queue [SEAT] [--owed|--all], helpers
     messenger.py door --said "<words>"    write his words, whole, through the owner door (owner_door.py)
-    messenger.py stop <name> <arg>... --said "<words>"   one urgent stop of his, with his words:
+    messenger.py stop <name> <arg>... --said "<words>"   one urgent stop of his, with his words (or the Conductor's
+                                          order: --per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM --why "<text>"):
                                           pipe-off <target>, pipe-stop <target> [--at-easy-spot|--kill|--write-now],
                                           game <up|down|loading|deploying|going-down>, bridge <conductor|free>
     messenger.py <anything else> --said "<words>"        refused; his words go through the door
@@ -37,9 +38,10 @@ import owner_door as OD  # noqa: E402
 
 REFUSED = 3
 PY = sys.executable
-# budget: danger=a hung status or stop program holds his messenger turn; each returns in seconds (./acct status the
-# budget: slowest, UNMEASURED as a figure); far above it, still a hang guard only
-CMD_S = 600
+sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+import time_budget  # noqa: E402
+# budget: class=call
+CMD_S = time_budget.CALL_S      # a hung status or stop program holds his messenger turn
 # The messenger window ends after a turn past this many context tokens, and its loop starts a fresh one.
 # danger: a messenger window that is slow to answer, or that closes in the middle of his questions: the failure this
 # item answers (the Conductor window at 483k tokens on 2026-12-03, his words on this item's ledger event). A fresh
@@ -66,6 +68,7 @@ STOP_MODES = ("--at-easy-spot", "--kill", "--write-now")
 GAME_STATES = ("up", "down", "loading", "deploying", "going-down")
 BRIDGE_TO = ("conductor", "free")
 WHY = "messenger.py: his urgent stop, relayed with his words whole"
+RULING = "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"     # the Conductor's order carries his authority
 SHELL_CHARS_OUTSIDE = ";&|<>()$`\n\r"   # what bash acts on outside quotes
 SHELL_CHARS_DOUBLE = "$`\\"             # what bash acts on inside double quotes
 
@@ -119,11 +122,19 @@ def status(name, args, run=None):
     at = OD.now_text(date=run)
     rc, out = _run(argv + list(args), run)
     if rc is None:
-        return 1, "COULD NOT LOOK at %s by `%s`: %s" % (at, " ".join(argv[-3:]), out)
+        return 1, "COULD NOT LOOK at %s by `%s`: %s" % (at, " ".join(a for a in argv if a != PY), out)
     return 0, "READ AT %s by `%s` (exit %d):\n%s" % (at, " ".join(a for a in argv + list(args) if a != PY), rc, out)
 
 
-def _stop_argv(name, args, said):
+def _auth(said, per_ruling=None, why=None):
+    """-> the authority flags of a stop: his words, or the Conductor's ruling with the Conductor's text (CLAUDE.md
+    §The Conductor speaks with the owner's authority, CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM)."""
+    if said and said.strip():
+        return {"owner": ["--owner-said", said], "game": ["--said", said]}
+    return {"owner": ["--per-ruling", per_ruling, "--why", why], "game": ["--per-ruling", per_ruling, "--why", why]}
+
+
+def _stop_argv(name, args, auth):
     """-> the argv of one stop, or None when its arguments are not on the list."""
     if name in ("pipe-off", "pipe-stop"):
         target = [a for a in args if not a.startswith("--")]
@@ -131,30 +142,35 @@ def _stop_argv(name, args, said):
         if len(target) != 1 or not re.fullmatch(MOD, target[0]) or (modes and name == "pipe-off") \
                 or any(m not in STOP_MODES for m in modes) or len(modes) > 1:
             return None
-        return STOPS[name] + [target[0]] + modes + ["--why", WHY, "--owner-said", said]
+        why = [] if "--why" in auth["owner"] else ["--why", WHY]
+        return STOPS[name] + [target[0]] + modes + why + auth["owner"]
     if name == "game":
-        return STOPS[name] + ["--said", said, args[0]] if len(args) == 1 and args[0] in GAME_STATES else None
+        return STOPS[name] + auth["game"] + [args[0]] if len(args) == 1 and args[0] in GAME_STATES else None
     if name == "bridge":
-        return STOPS[name] + [args[0], "--owner-said", said] if len(args) == 1 and args[0] in BRIDGE_TO else None
+        return STOPS[name] + [args[0]] + auth["owner"] if len(args) == 1 and args[0] in BRIDGE_TO else None
     return None
 
 
-def stop(name, args, said, run=None):
-    """One urgent stop of his from the fixed list, with his words. -> (exit code, text). The Conductor hears of it
-    through the door, as a MESSENGER line (his words already ride the stop's own ledger event)."""
+def stop(name, args, said, run=None, per_ruling=None, why=None):
+    """One urgent stop of his from the fixed list, with his words, or on the Conductor's order (per_ruling
+    CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM with the Conductor's text in why). -> (exit code, text). The Conductor
+    hears of it through the door, as a MESSENGER line (the words already ride the stop's own ledger event)."""
     run = run or subprocess.run
-    if not (said and said.strip()):
-        return REFUSED, "REFUSED: a stop needs his words: --said '<his words>'"
+    conductor = per_ruling == RULING and bool(why and why.strip())
+    if not (said and said.strip()) and not conductor:
+        return REFUSED, ("REFUSED: a stop needs his words (--said '<his words>') or the Conductor's order "
+                         "(--per-ruling %s --why '<the Conductor's text>')" % RULING)
     if name not in STOPS:
         return _refuse_and_door("the stop %r" % name, said)
-    argv = _stop_argv(name, list(args), said)
+    argv = _stop_argv(name, list(args), _auth(said, per_ruling, why))
     if argv is None:
         return _refuse_and_door("the stop %s %s" % (name, " ".join(args)), said)
     at = OD.now_text(date=run)
     rc, out = _run(argv, run)
-    shown = " ".join(argv[:-2] if name != "game" else [argv[0], argv[-1]])
-    OD.say("The messenger ran his stop `%s` at %s (exit %s). His words: %s" % (shown, at, rc, said),
-           who="MESSENGER", spawn=False)
+    shown = " ".join(a for a in argv if a not in (said, why))
+    OD.say("The messenger ran the stop `%s` at %s (exit %s). %s" % (
+        shown, at, rc, ("His words: %s" % said) if (said and said.strip()) else "The Conductor's order: %s" % why),
+        who="MESSENGER", spawn=False)
     if rc is None:
         return 1, "COULD NOT RUN at %s `%s`: %s" % (at, shown, out)
     return (0 if rc == 0 else 1), "RAN AT %s `%s` (exit %d):\n%s" % (at, shown, rc, out)
@@ -162,7 +178,7 @@ def stop(name, args, said, run=None):
 
 def door(said):
     if not (said and said.strip()):
-        return REFUSED, "REFUSED: the door needs his words: --said '<his words>'"
+        return REFUSED, "REFUSED: nothing to carry: give the words to write through the door in --said '<the words>'"
     rec = OD.say(said, who="OWNER", via="MESSENGER")
     return 0, "WRITTEN through the door at %s (line %s): the Conductor sees it at its next ended turn or wake" % (
         rec["at"], rec["id"])
@@ -273,9 +289,10 @@ def install_home(home=None):
     return home
 
 
-def _said(argv):
-    if "--said" in argv:
-        i = argv.index("--said")
+def _flag(argv, name):
+    """-> (the value of `name`, argv without the flag and its value)."""
+    if name in argv:
+        i = argv.index(name)
         if i + 1 < len(argv):
             return argv[i + 1], argv[:i] + argv[i + 2:]
         return None, argv[:i]
@@ -311,7 +328,9 @@ def main(argv=None):
         home = rest[rest.index("--home") + 1] if "--home" in rest else None
         print("messenger home written: %s" % install_home(home))
         return 0
-    said, rest = _said(rest)
+    said, rest = _flag(rest, "--said")
+    per_ruling, rest = _flag(rest, "--per-ruling")
+    why, rest = _flag(rest, "--why")
     try:
         if verb == "status":
             rc, text = status(rest[0], rest[1:]) if rest else (REFUSED, "REFUSED: status needs a name: %s" %
@@ -319,7 +338,7 @@ def main(argv=None):
         elif verb == "door":
             rc, text = door(said)
         elif verb == "stop":
-            rc, text = stop(rest[0], rest[1:], said) if rest else (REFUSED, "REFUSED: stop needs a name: %s" %
+            rc, text = stop(rest[0], rest[1:], said, per_ruling=per_ruling, why=why) if rest else (REFUSED, "REFUSED: stop needs a name: %s" %
                                                                    ", ".join(STOPS))
         else:
             rc, text = other(said, what="the act %r" % verb)

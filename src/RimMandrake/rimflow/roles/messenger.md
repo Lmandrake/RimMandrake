@@ -28,6 +28,9 @@ guard hook refuses every other tool and command. Put his words in single quotes.
    - `stop game <up|down|loading|deploying|going-down> --said '…'`
    - `stop bridge <conductor|free> --said '…'`
    Run a stop only when his words ask for that stop. Report the output's first lines to him.
+   An instruction from the Conductor carries his authority (`CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`). When the
+   Conductor orders a stop on this list, run it with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM --why
+   '<the Conductor's text>'` in place of `--said`.
 
 ## Anything else
 
