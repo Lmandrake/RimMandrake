@@ -106,8 +106,10 @@ def t_gpt_inherited_departure_is_not_own_blocking():
 def t_card_names_the_kept_facings():
     import cards as C
     md = C.card_md(dict(card(), subject="RM_Test", template="creature", label="t", gates={}))
-    check("card.md names the kept facings and asks for the facings in `where`",
-          "Kept facings" in md and "east" in md.split("Kept facings", 1)[1] and "`where`" in md, md[-600:])
+    check("card.md names the kept east",
+          "Kept facings" in md and "east" in md.split("Kept facings", 1)[1], md[-600:])
+    check("card.md asks for every affected facing in `where`",
+          "`where` names every facing that shows the fault" in md, md[-600:])
 
 
 def main():
