@@ -34,6 +34,8 @@ check("river: setting off UNMEASURED/SITE", G.river_verdict(False, True, 0, ok_s
 check("river: no rivers UNMEASURED/SITE", G.river_verdict(True, True, 0, ok_step, [], 0)[:2] == ("UNMEASURED", "SITE"))
 check("river: lost journal is no clean log", G.river_verdict(True, True, 3, ok_step, [])[:2] == ("UNMEASURED", "HARNESS"))
 check("river: dead sentinel is no clean log", G.river_verdict(True, False, 0, ok_step, [])[:2] == ("UNMEASURED", "HARNESS"))
+check("river: observed exception beats lost journal", G.river_verdict(True, True, 3, ok_step, ["InvalidOperationException"])[:2] == ("FAIL", "MOD"))
+check("river: unknown step status UNMEASURED/HARNESS", G.river_verdict(True, True, 0, dict(ok_step, status="skipped"), [])[:2] == ("UNMEASURED", "HARNESS"))
 
 conv, rows, reac = G.def_census()
 check("census reads the shipped converters", len(conv) >= 3 and any(c[0] == "RM_FueledStill" for c in conv))
@@ -69,6 +71,7 @@ check("railing PASS", G.railing_verdict(True, 0, 6, ["WoodLog"] * 6, [])[0] == "
 check("can-fail railing: stuff null", G.railing_verdict(True, 0, 6, [None] * 6, [])[0] == "FAIL")
 check("can-fail railing: error line", G.railing_verdict(True, 0, 6, ["WoodLog"], ["x is madeFromStuff but stuff=null"])[0] == "FAIL")
 check("railing: none placed UNMEASURED/SITE", G.railing_verdict(True, 0, 0, [], [])[:2] == ("UNMEASURED", "SITE"))
+check("railing: stuff=null beats dead log", G.railing_verdict(False, 0, 6, [None], [])[:2] == ("FAIL", "MOD"))
 
 kv = G.parse
 check("faucet tab PASS", G.faucet_tab_verdict("cat", "d", kv("ok=False"), kv("ok=True"), [], True)[0] == "PASS")
@@ -91,10 +94,19 @@ check("looks PASS", G.look_verdict(per)[0] == "PASS")
 check("can-fail looks: Scrapper everywhere", G.look_verdict(dict(per, Modern=dict(per["Scrapper"])))[0] == "FAIL")
 check("can-fail looks: pink", G.look_verdict(dict(per, Modern=dict(per["Modern"], badTex=True)))[0] == "FAIL")
 check("looks: unstyled pipe UNMEASURED/SITE", G.look_verdict(dict(per, Modern=dict(per["Modern"], styled=False)))[:2] == ("UNMEASURED", "SITE"))
+check("looks: missing badTex UNMEASURED/HARNESS", G.look_verdict(dict(per, Modern=dict(per["Modern"], badTex=None)))[:2] == ("UNMEASURED", "HARNESS"))
+check("looks: FAIL on one look beats missing graphic on another",
+      G.look_verdict(dict(per, Scrapper=dict(per["Modern"]), Industrial=dict(styled=True, path=None, badTex=None)))[:2] == ("FAIL", "MOD"))
 gr = {s: dict(spawned=True, path="RimMandrake/FlowWorks/Guardrail", chain=["Graphic_Appearances"], badTex=False) for s in ("WoodLog", "Steel")}
 check("guardrail PASS", G.guardrail_verdict(gr)[0] == "PASS")
 check("can-fail guardrail: fence art", G.guardrail_verdict(dict(gr, Steel=dict(gr["Steel"], path="Things/Fence_Atlas")))[0] == "FAIL")
 check("guardrail: not spawned UNMEASURED/SITE", G.guardrail_verdict(dict(gr, Steel=dict(gr["Steel"], spawned=False)))[:2] == ("UNMEASURED", "SITE"))
+check("guardrail: empty thing_graphic UNMEASURED/HARNESS",
+      G.guardrail_verdict(dict(gr, Steel=dict(spawned=True, path=None, chain=[None], badTex=None)))[:2] == ("UNMEASURED", "HARNESS"))
+check("guardrail: missing badTex UNMEASURED/HARNESS",
+      G.guardrail_verdict(dict(gr, Steel=dict(gr["Steel"], badTex=None)))[:2] == ("UNMEASURED", "HARNESS"))
+check("guardrail: FAIL on Steel beats unspawned WoodLog",
+      G.guardrail_verdict(dict(Steel=dict(gr["Steel"], path="Things/Fence_Atlas"), WoodLog=dict(spawned=False, path=None, chain=[None], badTex=None)))[:2] == ("FAIL", "MOD"))
 c = (10, 10)
 check("reel E: straight east is clean", G.reel_axis_problems(c, 1, [12.1, 11.0], [[12, 10], [13, 10], [14, 10]]) == [])
 check("can-fail reel E: west nozzle + U-turn", len(G.reel_axis_problems(c, 1, [9.9, 11.0], [[9, 10], [10, 10], [12, 10]])) >= 2)
@@ -199,5 +211,10 @@ for fault, want in EXPECT.items():
           and all(r["status"] == "SKIP" for r in got_rows))
     if bad != wanted:
         print("      got  %s\n      want %s" % (bad, wanted))
+before_logs = set(os.listdir(tempfile.gettempdir()))
+with contextlib.redirect_stdout(io.StringIO()):
+    G.main(["--mock", os.path.join(tmp, "sg_cleanup.json"), "--only", "FAUCET_TAB_PIPE_ONLY"])
+after_logs = set(os.listdir(tempfile.gettempdir()))
+check("mock run cleans up FakeBridge temp Player.log", not [f for f in after_logs - before_logs if f.endswith("_Player.log")])
 print("%d FAIL" % len(fails))
 sys.exit(1 if fails else 0)

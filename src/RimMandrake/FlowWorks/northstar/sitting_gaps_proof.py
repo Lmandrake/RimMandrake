@@ -98,6 +98,7 @@ ANTI-GUESSING NOTES
   undrafted bystander walks onto squares a later scene digs and takes a fall).
 """
 import argparse
+import atexit
 import glob
 import json
 import os
@@ -208,12 +209,14 @@ def river_verdict(enabled, alive, lost, step, bad, river_count=None):
         return "UNMEASURED", "HARNESS", "world_commit reported no river-layer step"
     if str(step.get("status")) == "failed":
         return "FAIL", "MOD", "river layer regenerate threw: %s" % step.get("error")
+    if bad:
+        return "FAIL", "MOD", "%d exception line(s) during the river redraw" % len(bad)
     why = log_ok(alive, lost)
     if why:
         return "UNMEASURED", "HARNESS", why
-    if bad:
-        return "FAIL", "MOD", "%d exception line(s) during the river redraw" % len(bad)
-    return ("PASS" if str(step.get("status")) == "ok" else "UNMEASURED"), "MOD", ""
+    if str(step.get("status")) != "ok":
+        return "UNMEASURED", "HARNESS", "unexpected river-layer step status %r" % (step.get("status"),)
+    return "PASS", "MOD", ""
 
 
 def _li(el, tag):
@@ -328,16 +331,16 @@ def railing_verdict(alive, lost, railed, stuffs, bad):
         return "UNMEASURED", "HARNESS", "ProofRails did not answer"
     if railed <= 0:
         return "UNMEASURED", "SITE", "no railing placed: nothing to judge"
+    if bad:
+        return "FAIL", "MOD", "%d 'madeFromStuff but stuff=null' line(s)" % len(bad)
+    nostuff = [s for s in stuffs or [] if not s or str(s).lower() in ("none", "null")]
+    if nostuff:
+        return "FAIL", "MOD", "%d of %d railings have no stuff" % (len(nostuff), len(stuffs))
     why = log_ok(alive, lost)
     if why:
         return "UNMEASURED", "HARNESS", why
-    if bad:
-        return "FAIL", "MOD", "%d 'madeFromStuff but stuff=null' line(s)" % len(bad)
     if not stuffs:
         return "UNMEASURED", "HARNESS", "list_things found no RM_SuspensionRailing to read"
-    nostuff = [s for s in stuffs if not s or str(s).lower() in ("none", "null")]
-    if nostuff:
-        return "FAIL", "MOD", "%d of %d railings have no stuff" % (len(nostuff), len(stuffs))
     return "PASS", "MOD", ""
 
 
@@ -401,44 +404,63 @@ def leaf_path(g):
 def look_verdict(per_look, looks=LOOKS, bad_log=()):
     """per_look: {look: {styled, path, badTex}}; PASS when every look's faucet resolves its own art."""
     missing = [lk for lk in looks if lk not in per_look]
-    if missing:
-        return "UNMEASURED", "HARNESS", "no read for %s" % missing
-    unstyled = [lk for lk in looks if not per_look[lk].get("styled")]
-    if unstyled:
-        return "UNMEASURED", "SITE", "the pipe style did not take for %s" % unstyled
-    bad = []
+    unstyled = [lk for lk in looks if lk in per_look and not per_look[lk].get("styled")]
+    bad, unm = [], []
     for lk in looks:
+        if lk not in per_look or not per_look[lk].get("styled"):
+            continue
         r = per_look[lk]
         if r.get("path") is None:
-            return "UNMEASURED", "HARNESS", "thing_graphic read nothing for the %s faucet" % lk
+            unm.append("thing_graphic read nothing for the %s faucet" % lk)
+            continue
         if "/faucet/%s/" % lk.lower() not in str(r.get("path")).lower() + "/":
             bad.append("%s faucet draws %s" % (lk, r.get("path")))
-        if r.get("badTex") is not False:
+        if r.get("badTex") is None:
+            unm.append("thing_graphic omitted badTex for the %s faucet" % lk)
+        elif r.get("badTex") is not False:
             bad.append("%s faucet badTex %r" % (lk, r.get("badTex")))
     if bad_log:
         bad.append("%d error line(s) naming RM_PipeFaucet" % len(bad_log))
-    return ("FAIL" if bad else "PASS"), "MOD", "; ".join(bad)
+    if bad:
+        return "FAIL", "MOD", "; ".join(bad)
+    if missing:
+        return "UNMEASURED", "HARNESS", "no read for %s" % missing
+    if unstyled:
+        return "UNMEASURED", "SITE", "the pipe style did not take for %s" % unstyled
+    if unm:
+        return "UNMEASURED", "HARNESS", "; ".join(unm)
+    return "PASS", "MOD", ""
 
 
 def guardrail_verdict(reads):
     """reads: {stuff: {spawned, path, chain, badTex}}."""
     if not reads:
         return "UNMEASURED", "HARNESS", "nothing read"
-    bad = []
+    bad, site_unm, harness_unm = [], [], []
     for stuff, r in sorted(reads.items()):
         if not r.get("spawned"):
-            return "UNMEASURED", "SITE", "no %s guardrail spawned" % stuff
+            site_unm.append("no %s guardrail spawned" % stuff)
+            continue
         if r.get("path") is None:
-            return "UNMEASURED", "HARNESS", "thing_graphic read nothing for the %s guardrail" % stuff
+            harness_unm.append("thing_graphic read nothing for the %s guardrail" % stuff)
+            continue
         if "rimmandrake/flowworks/guardrail" not in str(r.get("path")).lower():
             bad.append("%s rail draws %s" % (stuff, r.get("path")))
         if "appearances" not in " ".join(str(c) for c in r.get("chain") or []).lower():
             bad.append("%s rail graphic chain %s has no Graphic_Appearances" % (stuff, r.get("chain")))
         if r.get("texture") is not None and not str(r.get("texture")).startswith("RM_PitGuardrail"):
             bad.append("%s rail's %s subgraphic draws texture %s" % (stuff, stuff, r.get("texture")))
-        if r.get("badTex") is not False:
+        if r.get("badTex") is None:
+            harness_unm.append("thing_graphic omitted badTex for the %s guardrail" % stuff)
+        elif r.get("badTex") is not False:
             bad.append("%s rail badTex %r" % (stuff, r.get("badTex")))
-    return ("FAIL" if bad else "PASS"), "MOD", "; ".join(bad)
+    if bad:
+        return "FAIL", "MOD", "; ".join(bad)
+    if site_unm:
+        return "UNMEASURED", "SITE", "; ".join(site_unm)
+    if harness_unm:
+        return "UNMEASURED", "HARNESS", "; ".join(harness_unm)
+    return "PASS", "MOD", ""
 
 
 def reel_target(c, rot):
@@ -689,18 +711,22 @@ def main(argv=None):
     ctx = dict(a=a, B=B, P=P, xz=xz, row=row, static=static, ticks=ticks, build=build, sget=sget, sset=sset, truthy=truthy,
                tap=tap, lines=lines, graphic=graphic, dig=dig, shot=shot, res=res, only=only, player_log=player_log,
                origin=(ox, oz))
-    for name, fn in SCENES:
-        mine = [r for r in SCENE_ROWS[name] if r in only]
-        if mine:
-            print("== scene %s (%s)" % (name, ",".join(mine)), flush=True)
-            with V.scope(name):
-                try:
-                    fn(ctx, mine)
-                except Exception as ex:  # noqa: BLE001 - a crashed scene is UNMEASURED/HARNESS, the run goes on
-                    done = {r["id"] for r in rows}
-                    for rid in mine:
-                        if rid not in done:
-                            row(rid, "UNMEASURED", "HARNESS", {"why": "scene %s raised %r" % (name, ex)})
+    try:
+        for name, fn in SCENES:
+            mine = [r for r in SCENE_ROWS[name] if r in only]
+            if mine:
+                print("== scene %s (%s)" % (name, ",".join(mine)), flush=True)
+                with V.scope(name):
+                    try:
+                        fn(ctx, mine)
+                    except Exception as ex:  # noqa: BLE001 - a crashed scene is UNMEASURED/HARNESS, the run goes on
+                        done = {r["id"] for r in rows}
+                        for rid in mine:
+                            if rid not in done:
+                                row(rid, "UNMEASURED", "HARNESS", {"why": "scene %s raised %r" % (name, ex)})
+    finally:
+        if a.mock:
+            raw.close()
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     save()
     if a.mock:
@@ -1151,10 +1177,19 @@ class FakeBridge(object):
         self.liq = {}           # tank cell -> liquid defName
         self.still = None       # dict(id, fuel)
         fd, self.player_log = tempfile.mkstemp(suffix="_Player.log")
+        atexit.register(self.close)
         with os.fdopen(fd, "w") as f:
             f.write("Mono path[0] = ...\nRimWorld 1.6.4630 rev123\n")
             if "faucet_log_error" in self.f:
                 f.write("Config error in RM_PipeFaucet: graphicData is null\n")
+
+    def close(self):
+        p = getattr(self, "player_log", None)
+        if p and os.path.exists(p):
+            try:
+                os.unlink(p)
+            except OSError:
+                pass
 
     def _log(self, level, msg):
         self.seq += 1
