@@ -210,6 +210,7 @@ namespace RimMandrake.Ignition
                 if (spreadLitTick[si] < 0 || burnedTick[si] >= 0 && spreadLitTick[si] < burnedTick[si]) spreadLitTick[si] = Now;
                 OnKernelIgnited(cell, burn);
             });
+            if (t % RM_EmberKernel.EmissionIntervalTicks == 0) EmitHearths(t);
             TickEmbers(t, before, wind);
             lastFireWind = wind;
             hasLastFireWind = true;
@@ -280,6 +281,47 @@ namespace RimMandrake.Ignition
             }
             lastEmberSerialSeen = maxSerial;
             emberAloft = aloft;
+        }
+
+        private static List<ThingDef> hearthDefs;
+
+        /// <summary>Every def whose building shows a contained flame (CompFireOverlay): a campfire, a fueled stove, a
+        /// torch. Read once from the loaded defs.</summary>
+        private static List<ThingDef> HearthDefs()
+        {
+            if (hearthDefs != null) return hearthDefs;
+            hearthDefs = new List<ThingDef>();
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                if (d.HasComp(typeof(CompFireOverlay))) hearthDefs.Add(d);
+            return hearthDefs;
+        }
+
+        /// <summary>A lit hearth is a fire too: it launches sparks (the kernel's steady-source draw at the hearth's heat).
+        /// Lit = fuel left (CompRefuelable) and switched on (CompFlickable), where the building has those comps.</summary>
+        private void EmitHearths(int t)
+        {
+            List<ThingDef> defs = HearthDefs();
+            for (int d = 0; d < defs.Count; d++)
+            {
+                List<Thing> things = map.listerThings.ThingsOfDef(defs[d]);
+                for (int k = 0; k < things.Count; k++)
+                {
+                    Thing h = things[k];
+                    if (!h.Spawned || !IsLitHearth(h)) continue;
+                    var push = h.def.GetCompProperties<CompProperties_HeatPusher>();
+                    double heat = RM_EmberKernel.HearthHeat(push != null ? push.heatPerSecond : 21f);
+                    embers.EmitSteady(t, C2(h.Position), heat, WindAt(h.Position).Strength, S.MovingFireEnabled, "hearth", h.ThingID);
+                }
+            }
+        }
+
+        public static bool IsLitHearth(Thing h)
+        {
+            var fuel = h.TryGetComp<CompRefuelable>();
+            if (fuel != null && !fuel.HasFuel) return false;
+            var flick = h.TryGetComp<CompFlickable>();
+            if (flick != null && !flick.SwitchIsOn) return false;
+            return true;
         }
 
         /// <summary>A fire attached to a thing (a burning pawn) launches embers from where it stands.</summary>

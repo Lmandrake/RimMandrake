@@ -144,8 +144,11 @@ def decide(readings):
              lambda *p: all(x == 0 for x in p), *["%s.%s.port" % (r, t) for r in SHUT for t in ("t1", "t2")])
     R.staged("staged_vents_are_ports", "the chimney and the smoke hole are room ports",
              lambda a, b: a > 0 and b > 0, "G.vent_port", "H.vent_port")
-    R.staged("staged_outside", "the outside banks stand before E, I and J, and C's outside is clean",
-             lambda e, i, j, c: e > 0 and i > 0 and j > 0 and c == 0, "E.outside", "I.outside", "J.outside", "C.outside")
+    # C's outside carries C's own vented smoke (an open door is an outlet), so "clean" is "cleaner than every bank" (repair
+    # 2026-12-03: a strict 0 read C's own vent as a staging fault)
+    R.staged("staged_outside", "the outside banks stand before E, I and J, and C's outside is cleaner than each of them",
+             lambda e, i, j, c: e > 0 and i > 0 and j > 0 and c < min(e, i, j), "E.outside", "I.outside", "J.outside",
+             "C.outside")
     R.staged("staged_dirtier", "the tar room with its door alone is smokier than the campfire room with its door (dirtier)",
              lambda f, c: f > c, "F.t2.head", "C.t2.head")
     R.check("clean_room_clear", "the clean shut room J stays clear at head height and reads no breathing hazard at its door",

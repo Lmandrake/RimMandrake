@@ -308,13 +308,15 @@ namespace RimMandrake.Ignition
 
             Vec2 wv = wind.UnitVector;
             double distance = 0.36 * wind.Strength;
+            // switched off: the residual clears visibly fast (plan.md §Settings: "lets its residual effect clear")
+            double keep = smokeOn ? 0.946 : 0.70;
             var remaining = new List<SmokePuff>(Puffs.Count);
             for (int i = 0; i < Puffs.Count; i++)
             {
                 SmokePuff puff = Puffs[i];
                 puff.X += distance * wv.X;
                 puff.Y += distance * wv.Y;
-                puff.Mass *= 0.946;
+                puff.Mass *= keep;
                 puff.Age += 1.0;
                 if (puff.Age < LifetimeSteps && puff.Mass >= 0.008)
                     remaining.Add(puff);

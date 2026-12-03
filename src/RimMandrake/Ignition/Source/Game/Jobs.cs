@@ -90,6 +90,19 @@ namespace RimMandrake.Ignition
     {
         protected override int WorkTicks => 90;
 
+        /// <summary>Stand on the upwind neighbour chosen at the order (targetB); without one, touch the target.</summary>
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOn(() => RM_IgnitionMapComponent.Of(pawn.Map) == null);
+            if (job.targetB.IsValid) yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            else yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.Touch);
+            yield return Toils_General.Wait(WorkTicks).WithProgressBarToilDelay(TargetIndex.A);
+            var act = ToilMaker.MakeToil("RM_Act");
+            act.initAction = () => Act(RM_IgnitionMapComponent.Of(pawn.Map), job.targetA.Cell);
+            act.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return act;
+        }
+
         protected override void Act(RM_IgnitionMapComponent m, IntVec3 cell)
         {
             int why = m.RefusalReason(cell);
@@ -164,6 +177,13 @@ namespace RimMandrake.Ignition
             base.Impact(hitThing, blockedByShield);
             RM_IgnitionMapComponent m = RM_IgnitionMapComponent.Of(m0);
             if (m == null || !cell.InBounds(m0)) return;
+            // a deck over the landing: a solid deck catches the rag (no fuel on it); a grated one lets it fall through to
+            // whatever lies below, at its real depth
+            if (m.TryGetDeck(m.Idx(cell), out DeckKind deck) && deck == DeckKind.Solid)
+            {
+                m.ShowRefusal(cell, RM_FireOrderReason.NotFuel);
+                return;
+            }
             int why = m.RefusalReason(cell);
             if (why >= 0) { m.ShowRefusal(cell, why); return; }
             m.TryIgnite(cell, "rag", launcher);

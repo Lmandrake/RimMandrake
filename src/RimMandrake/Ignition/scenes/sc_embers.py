@@ -4,14 +4,17 @@ where they land."
 One weather ramp (RM_IgnitionFixture_WindScript_Ramp, toward bearing 0 = +x): true calm until +1800, the strength rising
 linearly to the hard gale at +5400, the gale held after. Arms (each in its own band, downwind runs east):
   hearth    a vanilla Campfire at (8,56) with no fuel near it: the stable source through calm and the whole ramp
-  front     a 12 x 24 grass field (x 4..15, z 4..27) lit along its west column at +3000; a bare break x 16..23; beyond it
-            a dry grass bank (z 4..11), a wet bank (z 12..19, RM_IgnitionFixture_SoakTwoSquare) and a bare inert band (z 20..27)
+  front     a 12 x 24 grass field (x 4..15, z 4..27) lit along its west column at +4800, so it burns in the gale; a bare
+            break x 16..18; beyond it a dry grass bank (z 4..11), a wet bank (z 12..19, RM_IgnitionFixture_SoakTwoSquare)
+            and a bare inert band (z 20..27). The break is narrower than the engine proof's holding width at the ramp's
+            top wind (7 cells at wind 18, design/specs/2026-12-01-ignition-ember-extreme/one_page.md), so the model
+            crosses it; an 8-cell break lit at +3000 asked for a crossing the model itself rules out (repair 2026-12-03)
   heat      two grass patches lit on one tick at +5400 in the held gale: small 2 x 2 (z 32..33), big 6 x 6 (z 36..41)
   quench    a 4 x 4 grass patch (z 46..49) lit at +5600; a vanilla FirefoamPopper placed beside it at +5900 puts its fire
             out (vanilla Extinguish, radius 9.9) while its flights are aloft
   attached  a muffalo penned in granite; RM_IgnitionFixture_AttachFire sets it alight at +2400 (ordinary wind)
 Samples: calm c0..c2 (+600, +1200, +1800); ramp r1..r6 (+2400 .. +5400, every 600); heat h0 (+5400), h1 (+5880);
-quench q0 (+5880), q1 (+6600); the bank at +8400.
+quench q0 (the first 20-tick sample with the patch out, +5900..+6500), q1 (+6600); the bank at +8400.
 Rows:
   staged_*              calm then gale; the front is broad; flights were aloft over the quench area; the quench fire is out;
                         ember touch-downs happened on the wet and the inert band
@@ -51,7 +54,7 @@ VANILLA_VERIFIED = {"Fire", "Wall", "BlocksGranite", "Soil", "Muffalo", "Firefoa
 
 HEARTH = (8, 56)
 FIELD = (4, 4, 12, 24)                               # x, z, w, h
-DRY, WET, INERT = (24, 4, 8, 8), (24, 12, 8, 8), (24, 20, 8, 8)
+DRY, WET, INERT = (19, 4, 8, 8), (19, 12, 8, 8), (19, 20, 8, 8)   # the bare break is x 16..18 (3 cells)
 SMALL, BIG = (4, 32, 2, 2), (4, 36, 6, 6)
 QPATCH = (4, 46, 4, 4)
 POPPER = (6, 44)                                     # 2 south of the patch: inside the vanilla fuse radius 3
@@ -115,10 +118,11 @@ def collect(s, rd):
             s.act.place("RM_IgnitionFixture_AttachFire", rd.at((BEAST[0], BEAST[1] + 2)))
         if p == "r2":
             rd.map_field("attached.a1", "emberLaunchedAttached")
+        if p == "r5":
             with s.act.batch() as b:
                 for z in range(FIELD[1], FIELD[1] + FIELD[3]):
                     b.place("Fire", rd.at((FIELD[0], z)))
-        if p == "r4":
+        if p == "r6":
             rd.map_field("staged.front", "frontCellCount")
             rd.shot("shot.front", (0, 0, 40, 30), "embers_front_ordinary")
     rd.cells("r6.wx", "cellWindX", _cells(HDRIFT))
@@ -140,14 +144,21 @@ def collect(s, rd):
     rd.cells("h1.small_reach", "emberReach", _cells(SMALL))
     rd.cells("h1.big_reach", "emberReach", _cells(BIG))
     # quench: flights aloft, then vanilla foam puts the patch out
-    rd.cells("q0.launched", "emberLaunchedFrom", _cells(QPATCH))
-    rd.cells("q0.land", "emberLandCount", _cells(QDOWN))
     rd.cells("staged.q_aloft", "emberOver", _cells(QDOWN))
     s.act.place("FirefoamPopper", rd.at(POPPER))
     rd.shot("shot.quench", (0, 40, 44, 16), "embers_quench_aloft")
-    K.play(s, 120)
-    rd.cells("staged.q_out", "fireNow", _cells(QPATCH))
-    K.play(s, 600)
+    # vanilla's proximity fuse looks every 250 ticks, then burns its wick: read the counts at the first sample with the
+    # patch out, so "after it went out" starts when it went out (20-tick samples, inside one flight's time aloft)
+    waited = 0
+    while waited < 600:
+        K.play(s, 20)
+        waited += 20
+        out = rd.cells("staged.q_out", "fireNow", _cells(QPATCH))
+        if out.get("state") == K.OK and not any(out.get("v") or [True]):
+            break
+    rd.cells("q0.launched", "emberLaunchedFrom", _cells(QPATCH))
+    rd.cells("q0.land", "emberLandCount", _cells(QDOWN))
+    K.play(s, 720 - waited)
     rd.cells("q1.launched", "emberLaunchedFrom", _cells(QPATCH))
     rd.cells("q1.land", "emberLandCount", _cells(QDOWN))
     K.play(s, 8400 - 6600)

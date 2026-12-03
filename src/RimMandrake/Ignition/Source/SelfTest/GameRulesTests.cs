@@ -173,6 +173,66 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(k.TrySelectSafeEdgeIgnition(map, new WindSample(0, 0, 0, 0, true), eastOnly, centre, out _),
                     "calm: the alternate fuel serves");
             });
+            t.RunCase("game_rules/lit_hearth_launches_sparks_calm_and_gale", () =>
+            {
+                // A lit hearth (a contained steady flame) launches flights in calm and in a gale; calm sparks settle
+                // beside it, gale sparks reach farther; nothing launches with the switch off.
+                var map = new FakeMap(64, FuelKind.Bare, 1.0);
+                var hearth = new Cell2(30, 30);
+                double heat = RM_EmberKernel.HearthHeat(21.0);
+                TestRunner.AssertTrue(heat > 0.0 && heat < RM_EmberKernel.HearthHeat(1000.0) + 1e-9, "a hearth has a bounded heat");
+                var edge = new RM_FireEdgeKernel();
+                var calm = new RM_EmberKernel(77UL);
+                int launched = 0;
+                var landed = new List<EmberLanding>();
+                for (int tk = 60; tk <= 600; tk += 10)
+                {
+                    if (tk % RM_EmberKernel.EmissionIntervalTicks == 0)
+                        launched += calm.EmitSteady(tk, hearth, heat, 0.0, true, "hearth", "unknown");
+                    calm.Step(map, edge, tk, new WindSample(0.0, 0.0), new WindSample(0.0, 0.0), null, landed.Add);
+                }
+                TestRunner.AssertTrue(launched > 0, "a calm lit hearth launches sparks");
+                TestRunner.AssertTrue(landed.Count > 0, "calm sparks settle");
+                foreach (EmberLanding ev in landed)
+                    TestRunner.AssertTrue(Math.Abs(ev.Target.X - hearth.X) <= 1 && Math.Abs(ev.Target.Y - hearth.Y) <= 1, "calm sparks settle beside the hearth");
+                var gale = new RM_EmberKernel(77UL);
+                double far = 0;
+                for (int tk = 60; tk <= 600; tk += 10)
+                {
+                    if (tk % RM_EmberKernel.EmissionIntervalTicks == 0) gale.EmitSteady(tk, hearth, heat, RM_WindLevels.Gale, true, "hearth", "unknown");
+                    gale.Step(map, edge, tk, new WindSample(RM_WindLevels.Gale, 90.0), new WindSample(RM_WindLevels.Gale, 90.0), null,
+                        ev => far = Math.Max(far, Math.Abs(ev.Target.X - hearth.X) + Math.Abs(ev.Target.Y - hearth.Y)));
+                }
+                TestRunner.AssertTrue(far > 1.5, "gale sparks reach past the hearth's neighbours");
+                var off = new RM_EmberKernel(77UL);
+                TestRunner.AssertEqual(0, off.EmitSteady(60, hearth, heat, 0.0, false, "hearth", "unknown"), "switch off: no launch");
+            });
+            t.RunCase("game_rules/light_fire_from_the_upwind_side", () =>
+            {
+                // wind toward +x (bearing 0): the safe side of a target is its west side; the first offset is west
+                var order = RM_FireOrderRule.SafeSides(new WindSample(RM_WindLevels.Ordinary, 0.0));
+                TestRunner.AssertEqual(8, order.Count, "eight neighbours");
+                TestRunner.AssertEqual(-1, order[0].X, "west first (dx)");
+                TestRunner.AssertEqual(0, order[0].Y, "west first (dz)");
+                TestRunner.AssertTrue(order[7].X == 1 && order[7].Y == 0, "east (downwind) last");
+                var north = RM_FireOrderRule.SafeSides(new WindSample(RM_WindLevels.Ordinary, 90.0));
+                TestRunner.AssertTrue(north[0].X == 0 && north[0].Y == -1, "wind toward +z: stand on the -z side");
+                var calm = RM_FireOrderRule.SafeSides(new WindSample(0.0, 0.0));
+                TestRunner.AssertEqual(8, calm.Count, "calm: every side serves");
+            });
+            t.RunCase("game_rules/smoke_off_clears_its_residual_puffs", () =>
+            {
+                // switched off: no new puff, and the puffs aloft clear within a minute of game time (a residual that
+                // clears, never a faint haze for the rest of the puffs' lifetime)
+                var k = new RM_PlumeKernel();
+                var wind = new WindSample(RM_WindLevels.Ordinary, 0.0);
+                var emit = new List<SmokeEmission> { new SmokeEmission(new Cell2(20, 20), 0.3) };
+                for (int tk = 60; tk <= 600; tk += 60) k.Step(tk, wind, emit, null);
+                TestRunner.AssertTrue(k.Puffs.Count > 0, "puffs while on");
+                var off = new RM_IgnitionSettingsData { SmokeAndVentilationEnabled = false };
+                for (int tk = 660; tk <= 660 + 60 * 20; tk += 60) k.Step(tk, wind, emit, off);
+                TestRunner.AssertEqual(0, k.Puffs.Count, "off: the residual puffs are gone within 20 air steps");
+            });
             t.RunCase("game_rules/vanilla_strength_mapping", () =>
             {
                 TestRunner.AssertNear(0, RM_WindLevels.FromVanillaWindSpeed(0), 0, "vanilla zero is calm");

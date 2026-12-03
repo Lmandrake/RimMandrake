@@ -118,4 +118,30 @@ namespace RimMandrake.Ignition
             }
         }
     }
+    /// <summary>Where a pawn stands to light a target: the neighbour sides in order of safety, the most upwind first
+    /// (smallest dot product of the offset with the wind's unit vector); in calm every side is equal (cardinals first).</summary>
+    public static class RM_FireOrderRule
+    {
+        private static readonly Cell2[] Sides =
+        {
+            new Cell2(-1, 0), new Cell2(1, 0), new Cell2(0, -1), new Cell2(0, 1),
+            new Cell2(-1, -1), new Cell2(1, -1), new Cell2(-1, 1), new Cell2(1, 1),
+        };
+
+        public static List<Cell2> SafeSides(WindSample wind)
+        {
+            var list = new List<Cell2>(Sides);
+            if (wind.Strength <= 0.0) return list;
+            Vec2 u = wind.UnitVector;
+            double Score(Cell2 c) => (c.X * u.X + c.Y * u.Y) / Math.Sqrt(c.X * c.X + c.Y * c.Y);
+            var idx = new Dictionary<Cell2, int>();
+            for (int k = 0; k < Sides.Length; k++) idx[Sides[k]] = k;
+            list.Sort((a, b) =>
+            {
+                int c = Score(a).CompareTo(Score(b));
+                return c != 0 ? c : idx[a].CompareTo(idx[b]);
+            });
+            return list;
+        }
+    }
 }

@@ -32,6 +32,16 @@ namespace RimMandrake.Ignition
         internal RM_RoomExchangeKernel rooms;
         internal readonly List<RoomDescriptor> roomDescs = new List<RoomDescriptor>();
         private readonly Dictionary<int, Room> roomById = new Dictionary<int, Room>();
+        // every enclosed air space by id: a closed vanilla room (its Room.ID) or a roofed pocket open through a gap
+        // (a doorway with no door, an open side): id -(first cell index + 1)
+        private readonly Dictionary<int, List<IntVec3>> spaceCells = new Dictionary<int, List<IntVec3>>();
+        private readonly Dictionary<int, SmokeMaterialKind> spaceMaterial = new Dictionary<int, SmokeMaterialKind>();
+        private int[] pocketOf;
+        private readonly List<RoomDescriptor> pocketDescs = new List<RoomDescriptor>();
+        private readonly Dictionary<int, List<IntVec3>> pocketCells = new Dictionary<int, List<IntVec3>>();
+        private int pocketsBuiltTick = -999999;
+        public const int PocketRebuildTicks = 250;
+        public const int MaxSpaceCells = 4000;
         private readonly Dictionary<string, DeclaredSmokeSource> smokeSources = new Dictionary<string, DeclaredSmokeSource>();
         private readonly List<int> airDirty = new List<int>();
         private readonly List<int> portCells = new List<int>();
@@ -46,6 +56,7 @@ namespace RimMandrake.Ignition
             if (underDeckPlumes == null) underDeckPlumes = new RM_PlumeKernel();
             if (rooms == null) rooms = new RM_RoomExchangeKernel();
             if (airStamp == null || airStamp.Length != N) airStamp = new int[N];
+            if (pocketOf == null || pocketOf.Length != N) pocketOf = new int[N];
         }
 
         // ------------------------------------------------------------ the public SmokeSource contract
@@ -70,9 +81,20 @@ namespace RimMandrake.Ignition
                 double each = s.AmountPerStep / s.Cells.Count;
                 List<SmokeEmission> into = s.Layer == SmokeLayer.Overhead ? over : s.Layer == SmokeLayer.UnderDeck ? under : head;
                 foreach (IntVec3 c in s.Cells)
-                    if (c.InBounds(map)) into.Add(new SmokeEmission(C2(c), each, s.Material));
+                {
+                    if (!c.InBounds(map)) continue;
+                    // a grated deck exchanges upward: half of the smoke under it rises through to head height
+                    if (s.Layer == SmokeLayer.UnderDeck && TryGetDeck(Idx(c), out DeckKind dk) && dk == DeckKind.Grated)
+                    {
+                        under.Add(new SmokeEmission(C2(c), each * 0.5, s.Material));
+                        head.Add(new SmokeEmission(C2(c), each * 0.5, s.Material));
+                        continue;
+                    }
+                    into.Add(new SmokeEmission(C2(c), each, s.Material));
+                }
             }
-            BuildRooms();
+            BuildRooms(t);
+            NoteSpaceMaterials(head);
             rooms.StepWithPlumes(gameMap, t, WeatherWind, roomDescs, head, plumes, S);
             overheadPlumes.Step(t, WeatherWind, over, S);
             underDeckPlumes.Step(t, WeatherWind, under, S);
@@ -116,10 +138,35 @@ namespace RimMandrake.Ignition
         }
 
         /// <summary>Closed roofed rooms become room stores; open doors, chimneys and smoke holes are their ports.</summary>
-        private void BuildRooms()
+        /// <summary>The material an enclosed space's smoke shows: its largest source this step (kept while it has none).</summary>
+        private void NoteSpaceMaterials(List<SmokeEmission> head)
+        {
+            var best = new Dictionary<int, KeyValuePair<SmokeMaterialKind, double>>();
+            foreach (SmokeEmission e in head)
+            {
+                int id = SpaceIdAt(IV(e.Cell));
+                if (id == 0) continue;
+                if (!best.TryGetValue(id, out var cur) || e.Amount > cur.Value)
+                    best[id] = new KeyValuePair<SmokeMaterialKind, double>(e.Material, e.Amount);
+            }
+            foreach (var kv in best) spaceMaterial[kv.Key] = kv.Value.Key;
+        }
+
+        /// <summary>The enclosed space a cell belongs to (a closed room or a roofed pocket), or 0 outdoors.</summary>
+        public int SpaceIdAt(IntVec3 c)
+        {
+            if (!c.InBounds(map)) return 0;
+            int p = pocketOf[Idx(c)];
+            if (p != 0) return p;
+            Room room = c.GetRoom(map);
+            return room != null && roomById.ContainsKey(room.ID) ? room.ID : 0;
+        }
+
+        private void BuildRooms(int t)
         {
             roomDescs.Clear();
             roomById.Clear();
+            spaceCells.Clear();
             for (int k = 0; k < portCells.Count; k++) portShare[portCells[k]] = -1f;
             portCells.Clear();
             IReadOnlyList<Room> all = map.regionGrid.AllRooms;
@@ -136,7 +183,7 @@ namespace RimMandrake.Ignition
                     Building_Door door = b.GetDoor(map);
                     if (door == null) continue;
                     IntVec3 outside = OutsideOf(b, room);
-                    double share = door.Open ? 1.0 : 0.0;
+                    double share = DoorOpenNow(door) ? 1.0 : 0.0;
                     if (portShare[Idx(b)] < 0f) portCells.Add(Idx(b));
                     portShare[Idx(b)] = (float)share;
                     if (share > 0 && outside.IsValid) desc.OpenPorts.Add(new RoomPort(C2(outside), share, false));
@@ -156,7 +203,88 @@ namespace RimMandrake.Ignition
                 }
                 roomDescs.Add(desc);
                 roomById[room.ID] = room;
+                spaceCells[room.ID] = new List<IntVec3>(room.Cells);
             }
+            if (t - pocketsBuiltTick >= PocketRebuildTicks) BuildPockets(t);
+            foreach (RoomDescriptor d in pocketDescs)
+            {
+                roomDescs.Add(d);
+                spaceCells[d.RoomId] = pocketCells[d.RoomId];
+                foreach (RoomPort port in d.OpenPorts)
+                {
+                    int pi = Idx(port.OutsideCell.X, port.OutsideCell.Y);
+                    if (portShare[pi] < 0f) portCells.Add(pi);
+                    portShare[pi] = (float)port.Share;
+                }
+            }
+        }
+
+        /// <summary>A door is an open port while it stands open (a pawn in it, or swinging) or is held open.</summary>
+        public static bool DoorOpenNow(Building_Door door) => door.Open || door.HoldOpen;
+
+        /// <summary>Roofed spaces that vanilla counts as outdoors because a gap (a doorway with no door, an open side)
+        /// joins them to the outside: each connected roofed component is an enclosed space whose open ports are the
+        /// unroofed walkable cells beside it. Natural (mountain) roofs and spaces over MaxSpaceCells are left outdoors.</summary>
+        private void BuildPockets(int t)
+        {
+            pocketsBuiltTick = t;
+            for (int i = 0; i < N; i++) pocketOf[i] = 0;
+            pocketDescs.Clear();
+            pocketCells.Clear();
+            RoofGrid roofs = map.roofGrid;
+            var queue = new Queue<int>();
+            for (int i0 = 0; i0 < N; i0++)
+            {
+                if (pocketOf[i0] != 0 || !IsPocketCell(i0, roofs)) continue;
+                int id = -(i0 + 1);
+                var cells = new List<IntVec3>();
+                var set = new HashSet<int> { i0 };
+                pocketOf[i0] = id;
+                queue.Enqueue(i0);
+                while (queue.Count > 0)
+                {
+                    int i = queue.Dequeue();
+                    IntVec3 c = CellOf(i);
+                    cells.Add(c);
+                    for (int k = 0; k < 4; k++)
+                    {
+                        IntVec3 n = c + GenAdj.CardinalDirections[k];
+                        if (!n.InBounds(map)) continue;
+                        int ni = Idx(n);
+                        if (pocketOf[ni] != 0 || !IsPocketCell(ni, roofs)) continue;
+                        pocketOf[ni] = id;
+                        set.Add(ni);
+                        queue.Enqueue(ni);
+                    }
+                }
+                if (cells.Count > MaxSpaceCells)
+                {
+                    foreach (IntVec3 c in cells) pocketOf[Idx(c)] = int.MinValue;   // seen, too large: outdoors
+                    continue;
+                }
+                var desc = new RoomDescriptor { RoomId = id, Area = cells.Count, ContainsCell = c2 => set.Contains(Idx(c2.X, c2.Y)) };
+                var seenPort = new HashSet<int>();
+                foreach (IntVec3 c in cells)
+                    for (int k = 0; k < 4; k++)
+                    {
+                        IntVec3 n = c + GenAdj.CardinalDirections[k];
+                        if (!n.InBounds(map) || set.Contains(Idx(n)) || roofs.Roofed(n) || !n.Walkable(map)) continue;
+                        if (seenPort.Add(Idx(n))) desc.OpenPorts.Add(new RoomPort(C2(n), 1.0, false));
+                    }
+                if (desc.OpenPorts.Count == 0) continue;
+                pocketDescs.Add(desc);
+                pocketCells[id] = cells;
+            }
+            for (int i = 0; i < N; i++) if (pocketOf[i] == int.MinValue) pocketOf[i] = 0;
+        }
+
+        private bool IsPocketCell(int i, RoofGrid roofs)
+        {
+            IntVec3 c = CellOf(i);
+            RoofDef roof = roofs.RoofAt(c);
+            if (roof == null || roof.isNatural || !c.Walkable(map)) return false;
+            Room room = c.GetRoom(map);
+            return room != null && (room.TouchesMapEdge || room.UsesOutdoorTemperature) && !room.IsDoorway;
         }
 
         private IntVec3 OutsideOf(IntVec3 door, Room room)
@@ -195,24 +323,25 @@ namespace RimMandrake.Ignition
             foreach (RoomDescriptor d in roomDescs)
             {
                 if (!rooms.TryGetStore(d.RoomId, out RoomSmokeStore st) || st.Head + st.Roof + st.Floor <= 0) continue;
-                foreach (IntVec3 c in roomById[d.RoomId].Cells) MarkAir(Idx(c));
+                if (spaceCells.TryGetValue(d.RoomId, out List<IntVec3> cells)) foreach (IntVec3 c in cells) MarkAir(Idx(c));
             }
             for (int k = 0; k < airDirty.Count; k++)
             {
                 int i = airDirty[k];
                 IntVec3 c = CellOf(i);
                 var c2 = new Cell2(c.x, c.z);
-                Room room = c.GetRoom(map);
-                bool indoor = room != null && roomById.ContainsKey(room.ID);
+                int space = SpaceIdAt(c);
+                bool indoor = space != 0;
                 double outdoor = plumes.OutdoorDensityAndMaterial(c2, out SmokeMaterialKind mat, out bool any);
                 double overhead = overheadPlumes.OutdoorDensity(c2);
                 if (indoor)
                 {
-                    rooms.TryGetStore(room.ID, out RoomSmokeStore st);
+                    rooms.TryGetStore(space, out RoomSmokeStore st);
                     smokeHead[i] = st != null ? (float)st.Head : 0f;
                     smokeRoofLayer[i] = st != null ? (float)st.Roof : 0f;
                     smokeOverhead[i] = (float)(outdoor + overhead);   // outdoor puffs pass over the roof
-                    smokeMaterial[i] = smokeHead[i] > IgnitionMath.VisibleThreshold ? RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.OrdinaryFire) : -1;
+                    SmokeMaterialKind sm = spaceMaterial.TryGetValue(space, out SmokeMaterialKind m0) ? m0 : SmokeMaterialKind.OrdinaryFire;
+                    smokeMaterial[i] = smokeHead[i] > IgnitionMath.VisibleThreshold ? RM_SmokeMaterialSurface.Ordinal(sm) : -1;
                 }
                 else if (c.Roofed(map))
                 {

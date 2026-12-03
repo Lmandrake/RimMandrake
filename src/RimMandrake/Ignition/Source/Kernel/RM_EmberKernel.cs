@@ -228,6 +228,32 @@ namespace RimMandrake.Ignition
             return flight;
         }
 
+        /// <summary>The heat of a contained steady flame (a lit campfire, a fueled stove): it rises with the building's
+        /// heat output up to a campfire's 21/s and stays below an open ground fire's young flame, so its sparks rise and
+        /// settle close by in calm and a gale carries them, while the touchdown heat decides any ignition.</summary>
+        public static double HearthHeat(double heatPerSecond)
+        {
+            double h = Math.Max(0.0, heatPerSecond) / 21.0;
+            return 0.25 + 0.15 * Math.Min(1.0, h);
+        }
+
+        /// <summary>One emission draw of a steady source (a lit hearth): the same Poisson draw as a front cell's, at a fixed
+        /// heat. Call once per EmissionIntervalTicks. Returns the number of flights launched (0 when disabled).</summary>
+        public int EmitSteady(int currentTick, Cell2 cell, double heat, double windStrength, bool enabled, string cause, string actorId)
+        {
+            if (!enabled || heat <= 0.0) return 0;
+            double stop = Math.Exp(-EmberRate(heat, windStrength) * EmissionIntervalTicks / IgnitionMath.TicksPerSecond);
+            double draw = Rng.NextDouble();
+            int n = 0;
+            while (draw > stop)
+            {
+                Launch(currentTick, cell, heat, cause, actorId);
+                n++;
+                draw *= Rng.NextDouble();
+            }
+            return n;
+        }
+
         /// <summary>Inject a specific flight (used by tests and reload fixtures).</summary>
         public void AddFlight(EmberFlight flight)
         {

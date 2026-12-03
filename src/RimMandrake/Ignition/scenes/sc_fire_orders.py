@@ -142,7 +142,7 @@ def collect(s, rd):
         b.place("Fire", rd.at(GRASS_A))
         b.place("Fire", rd.at(GRASS_B))
     s.act.job("t_floating", "RM_ThrowBurningRag", cell=rd.at(FLOAT))
-    K.play(s, 60)
+    K.play(s, 150)   # the throw's 45-tick wind-up and its ~30-tick flight (repair 2026-12-03: 60 read before it landed)
     rd.map_field("staged.float_lit", "spillLitTick", FLOAT)
     s.act.job("w_grass", "RM_WetGround", cell=rd.at(GRASS_A))
     s.act.job("w_float", "RM_WetGround", cell=rd.at(FLOAT))

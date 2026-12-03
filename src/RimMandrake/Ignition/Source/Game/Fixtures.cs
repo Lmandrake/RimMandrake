@@ -100,7 +100,7 @@ namespace RimMandrake.Ignition
             m.UnregisterWeatherForcing(Id);
             m.UnregisterPrevailingBearing(Id);
             m.UnregisterSmokeSource(Id);
-            if (Props.kind == "Deck") m.UnregisterDeck(Rect());
+            if (Props.kind == "Deck" || Props.kind == "DeckSpill") m.UnregisterDeck(Rect());
         }
 
         private void Register(bool afterLoad)
@@ -131,6 +131,12 @@ namespace RimMandrake.Ignition
                     break;
                 case "Deck":
                     m.RegisterDeck(Rect(), Props.deck);
+                    applied = true;
+                    break;
+                case "DeckSpill":
+                    // a fuel-less deck over a dry declared spill (the spill lies below the deck)
+                    m.RegisterDeck(Rect(), Props.deck);
+                    foreach (IntVec3 c in Rect()) m.DeclareSpill(c, false, false);
                     applied = true;
                     break;
                 case "Soak":
