@@ -5,12 +5,14 @@ and a pilot mod's holder runs once on all of them before any one-fixer-per-item 
 RIMMANDRAKE_RESUME_WRONG_CHECK_WORKER_WITH_MOD_FIX_EXTENSION; report context-kept-not-reloaded, change 4). No game, no
 network, no real launch."""
 import os
+import shutil
 import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 TMP = tempfile.mkdtemp(prefix="holder_first_")
+os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "_dispatch")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "_dispatcher")
 import maturation_autonomy as AUT  # noqa: E402
 import maturation_dispatch as MD  # noqa: E402
@@ -125,12 +127,22 @@ def _holder(busy, answer=None):
         launched.append({"item": item, "text": text})
         return answer or (0, "DETACHED rm-holder", "rm-holder")
     st = {"mods": {PILOT: {}}}
-    with _Patch((M, "game_takeable", lambda stage: False),
-                (modledger, "resume_plan", lambda root, mod: {"action": "packet", "reconcile": False, "why": "-"}),
-                (MD, "ledger_open", lambda *a, **k: {"brief": a[3], "env": {}, "run": "r1", "packet": ""}),
-                (MD, "ledger_after", lambda *a, **k: "ledger ok")):
-        rc, text, unit, item = MD.road_back_holder(TMP, CFG, st, PILOT, "offline_build", list(ITEMS), None, 15, NOW,
-                                                   {"launch_brief": brief, "item_live": lambda i: busy.get(i)})
+    wb_dir = tempfile.mkdtemp(prefix="wb_", dir=TMP)
+    was_wb = os.environ.get("RM_WORK_BUNDLE_DIR")
+    os.environ["RM_WORK_BUNDLE_DIR"] = wb_dir
+    try:
+        with _Patch((M, "game_takeable", lambda stage: False),
+                    (modledger, "resume_plan", lambda root, mod: {"action": "packet", "reconcile": False, "why": "-"}),
+                    (MD, "ledger_open", lambda *a, **k: {"brief": a[3], "env": {}, "run": "r1", "packet": ""}),
+                    (MD, "ledger_after", lambda *a, **k: "ledger ok")):
+            rc, text, unit, item = MD.road_back_holder(
+                TMP, CFG, st, PILOT, "offline_build", list(ITEMS), None, 15, NOW,
+                {"launch_brief": brief, "item_live": lambda i: busy.get(i), "bundle_extra": lambda m, ex: []})
+    finally:
+        if was_wb is None:
+            os.environ.pop("RM_WORK_BUNDLE_DIR", None)
+        else:
+            os.environ["RM_WORK_BUNDLE_DIR"] = was_wb
     return rc, text, unit, item, launched, st
 
 
@@ -143,9 +155,9 @@ def t_busy_item_left_to_its_run():
     booked2 = (st2["mods"][PILOT].get("holder_road_back") or [{}])[-1]
     return (rc == 0 and len(launched) == 1 and launched[0]["item"] != ITEMS[0]["id"] and item != ITEMS[0]["id"]
             and ITEMS[0]["id"] in launched[0]["text"] and "rm-detached-bench-x-1" in launched[0]["text"]
-            and booked.get("ids") == rest
-            and rc2 == 0 and item2 == ITEMS[0]["id"] and "UNMEASURED" in text2 and ITEMS[0]["id"] in text2
-            and len(booked2.get("ids") or []) == len(ITEMS)), (rc, item, booked, launched, text2)
+            and "UNMEASURED" not in text and booked.get("ids") == rest
+            and rc2 == 0 and item2 == ITEMS[0]["id"] and ("live run UNMEASURED on %s" % ITEMS[0]["id"]) in text2
+            and len(booked2.get("ids") or []) == len(ITEMS)), (rc, text, item, booked, launched, text2)
 
 
 def t_all_items_busy_is_a_wait():
@@ -177,15 +189,18 @@ def main():
              t_non_pilot_unchanged, t_busy_item_left_to_its_run, t_all_items_busy_is_a_wait,
              t_a_clone_held_by_a_live_run_is_a_wait, t_a_wait_row_is_launch_wait]
     fails = []
-    for fn in tests:
-        try:
-            good, got = fn()
-        except Exception as e:  # noqa: BLE001 - a test that raises is a failure by name, never a pass
-            good, got = False, "%s: %s" % (type(e).__name__, e)
-        print("%s  %s%s" % ("PASS" if good else "FAIL", fn.__name__[2:].replace("_", "-"),
-                            "" if good else "  got: %r" % (got,)))
-        if not good:
-            fails.append(fn.__name__)
+    try:
+        for fn in tests:
+            try:
+                good, got = fn()
+            except Exception as e:  # noqa: BLE001 - a test that raises is a failure by name, never a pass
+                good, got = False, "%s: %s" % (type(e).__name__, e)
+            print("%s  %s%s" % ("PASS" if good else "FAIL", fn.__name__[2:].replace("_", "-"),
+                                "" if good else "  got: %r" % (got,)))
+            if not good:
+                fails.append(fn.__name__)
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
     if fails:
         print("FAIL selftest_road_back_holder_first: %d of %d red" % (len(fails), len(tests)))
         return 1
