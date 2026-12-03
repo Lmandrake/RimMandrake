@@ -5063,7 +5063,7 @@ def status_lines(rd, now, unit_state=None):
                                                                     if isinstance(u, str)]))
             dead = ["%s %s" % (u, st) for u, st in ((u, unit_state(u)) for u in units) if st in DH.DEAD_STATES]
             if dead:
-                txt = "%s [DEAD: %s; the wait is over, the next tick re-decides]" % (txt, ", ".join(dead))
+                txt = "%s [DEAD: %s; the next tick re-decides]" % (txt, ", ".join(dead))
         out.append("%-20s %-7s %-13s %s (%s min)" % (mod, r.get("klass"), r["decision"], txt, r.get("for_min", "?")))
     for k in ("paused", "owner", "stalled"):
         if rd.get(k):
