@@ -71,7 +71,7 @@ def simulate(case, kind="live_game"):
         return game_commit, "fixture-list"
 
     def model(argv, *, cwd, env, input=None, **_):
-        nonlocal game_commit
+        nonlocal game_commit, game_generation
         answer = "READY"
         resume = argv[argv.index("--resume") + 1] if "--resume" in argv else None
         sid = argv[argv.index("--session-id") + 1] if "--session-id" in argv else resume
@@ -117,6 +117,8 @@ def simulate(case, kind="live_game"):
             if clone != root:
                 git(root, "fetch", "-q", clone, game_commit + ":refs/remotes/origin/main")
             fixed.append(game_commit)
+            if case == "lock_changed":
+                game_generation += 1
             answer = {"commit": game_commit, "published_from": clone, "red_on_judged": red != 0,
                       "green_on_fix": green == 0, "test_id": check_file, "test_command": check,
                       "red_rc": red, "green_rc": green}
@@ -190,6 +192,13 @@ def simulate(case, kind="live_game"):
     if case == "form":
         assert rc == 0 and not fixed and [corrected for _, _, corrected in judged] == [False, True]
         assert [row["verdict"] for row in seals] == ["PASS"]
+    elif case == "lock_changed":
+        assert checks == [(1, 0)] and len(fixed) == 1
+        assert [row["verdict"] for row in seals] == ["REFUSE"], result
+        assert rc == 1 and result["verdict"] == "STOPPED", result
+        assert result["loop"]["cause"] == "real_stop", result
+        assert "driver lock changed between looks" in result["loop"]["why"], result
+        assert [commit for _, commit, _ in judged] == [sha]
     elif case in ("spend", "stop", "advisory"):
         assert rc == 1 and not fixed and len(judged) == 1
         assert [row["verdict"] for row in seals] == ["REFUSE"]
@@ -211,7 +220,7 @@ def simulate(case, kind="live_game"):
             assert rc == 0 and [row["verdict"] for row in seals] == ["REFUSE", "PASS"]
     if kind == "live_game":
         assert closed and all(generation == game_generation for generation in closed)
-        assert captured == [sha] + fixed
+        assert captured == ([sha] if case == "lock_changed" else [sha] + fixed)
     else:
         assert base + "blind_challenge/cycle_2" in publications
         assert JB.cycle_inputs_current(root, MOD, 2, fixed[0])
@@ -228,7 +237,8 @@ def main():
     try:
         for case, kind in [("pass", "live_game"), ("circle", "live_game"), ("form", "live_game"),
                            ("corrected_refusal", "live_game"), ("scene_scope", "live_game"), ("advisory", "live_game"),
-                           ("pass", "blind_round"), ("stop", "live_game"), ("spend", "live_game"),
+                           ("lock_changed", "live_game"), ("pass", "blind_round"),
+                           ("stop", "live_game"), ("spend", "live_game"),
                            ("already_repaired", "blind_round")]:
             simulate(case, kind)
             print("PASS", kind, case)
