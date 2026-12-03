@@ -34,7 +34,6 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
-import failure_class as FC  # noqa: E402
 
 REPO = DH.REPO
 PLAN_DIR = os.environ.get("RM_SWITCH_PLAN_DIR", "/mnt/d/ClaudeWork/rimmandrake/switching_plan")   # account_actuator.OUT
@@ -61,7 +60,7 @@ SESSION_START_S = 300
 # a run resumed then is killed again by it
 NO_HEADROOM = ("soft", "stop", "stopped", "grace")
 DECISIONS = ("normal", "soft", "switch", "stop", "stopped", "start", "hold", "poll", "passive", "grace")
-ACTIONABLE = ("resume", "park", "mark", "refuse", "give_up", "say_refused")
+ACTIONABLE = ("resume", "park", "mark", "refuse", "say_refused")
 SWEEP_UNIT = "rm-stop-resume"
 
 
@@ -323,8 +322,6 @@ def classify(rec, stops, siblings, ctx, now):
     n, last = int(rec.get("resume_attempts") or 0), str(rec.get("resume_last_refusal") or "")
     if n >= MAX_TRIES:
         why = "refused %d times (last: %s)" % (n, last)
-        if FC.of_launch(last).counts:
-            return {**base, "act": "give_up", "why": why}
         # a launch that never started spends no resume (failure_class): it is said once, then tried every REFUSED_WAIT_S
         if not rec.get("resume_refused_said"):
             return {**base, "act": "say_refused", "why": why}
@@ -532,11 +529,6 @@ def sweep(now=None, root=None, plan_dir=None, acct_log=None, repo=None, projects
                 DH.write_record(rec, root)
                 say("resume of %s (%s) %s; it is tried again every %d min until the cause clears" % (
                     x["unit"], x["item"], x["why"], REFUSED_WAIT_S // 60), now, log_path)
-            elif act == "give_up":
-                rec["resume_gave_up"] = {"at": now, "why": x["why"]}
-                DH.write_record(rec, root)
-                say("gave up resuming %s (%s): %s; relaunch it by hand" % (x["unit"], x["item"], x["why"]), now, log_path)
-                x = {**x, "act": "gave_up"}
             elif act == "resume":
                 x = resume(rec, x, now, root, repo, projects, launch_fn, log_path)
             out.append(x)
