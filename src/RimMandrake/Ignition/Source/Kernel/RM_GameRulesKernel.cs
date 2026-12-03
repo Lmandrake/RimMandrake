@@ -374,6 +374,11 @@ namespace RimMandrake.Ignition
             return !runningPlayerOrder && !queuedPlayerOrder && !alreadyLeaving;
         }
 
+        /// <summary>Whether an idle wander refuses a cell of harmful air (harm at or over AvoidHarm), as vanilla's wander
+        /// refuses RotStink in its early tries: humanlike, undrafted pawns only.</summary>
+        public static bool WanderRefuses(double harm, bool drafted, bool humanlike, int tryIndex) =>
+            harm >= AvoidHarm && !drafted && humanlike && tryIndex < 20;
+
         /// <summary>Shut eyelids keep most irritant off the eye (a sleeping or unconscious pawn).</summary>
         public const double ClosedEyeProtection = 0.8;
 
@@ -396,7 +401,9 @@ namespace RimMandrake.Ignition
             if (lungless) { smoke = 0.0; gas = 0.0; s.Dose = 0.0; s.GasDose = 0.0; }
             double harmBefore = HarmDose(s);
             double inhaled = (smoke + gas) * InhaleRate * seconds;
-            if (smoke + gas < CleanAir) s.Dose = Math.Max(0.0, s.Dose - ClearRate * seconds);
+            // breathable air (under AvoidHarm, the level a pawn's own AI does not leave) lets the lungs clear faster than a
+            // thin haze adds; harmful air only adds (live pass 1: a refuge at 0.032 kept the dose rising)
+            if (smoke + gas < AvoidHarm) s.Dose = Math.Max(0.0, s.Dose + inhaled - ClearRate * seconds);
             else s.Dose += inhaled;
             s.GasDose = s.Dose <= 0.0 ? 0.0 : Math.Min(s.Dose, s.GasDose + gas * InhaleRate * seconds);
             double eyeTarget = Math.Max(0.0, eyeIrritant) * (1.0 - ep);

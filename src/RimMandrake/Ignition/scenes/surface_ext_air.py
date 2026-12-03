@@ -101,4 +101,8 @@ FIXTURES = {
     "RM_IgnitionFixture_GasPuff_DeadlifeDust": _GAS_PUFF % "DeadlifeDust",
     "RM_IgnitionFixture_GasHold_BlindSmoke": _GAS_HOLD % "BlindSmoke",
     "RM_IgnitionFixture_GasHold_ToxGas": _GAS_HOLD % "ToxGas",
+    "RM_IgnitionFixture_ShotPreview": "every 30 ticks makes vanilla's shot report (ShotReport.HitReportFor, the hit chance a "
+                                      "player reads when aiming) for the turret within 3 cells of it, aimed at the hostile "
+                                      "pawn nearest the cell 15 east and 1 south of it (else that cell); fires nothing and "
+                                      "chooses nothing for the turret; RM_CompAirFixture.applied",
 }

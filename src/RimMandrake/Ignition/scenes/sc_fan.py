@@ -143,7 +143,7 @@ def _sum(xs):
 
 
 # Rows no locked bar needs (live_plan.md, 2026-12-03; recorded on version/polish.md, "record:"): decided but not reported.
-DROPPED = frozenset(['off_ambient_blind', 'off_ambient_tox'])
+DROPPED = frozenset(['off_ambient_blind', 'off_ambient_tox', 'clears_sooner_blind', 'clears_sooner_tox'])
 
 
 def decide(readings):

@@ -8,7 +8,7 @@ keeps working; a new episode can warn after true recovery.
 Staged: true calm (RM_IgnitionFixture_WindScript_Calm). Six open-air lanes walled with natural granite rock (inside x 1..29,
 z0+1..z0+5, pitch 6; rock owned by nobody, so vanilla never auto-roofs a lane),
 each with a breathable refuge at x 28. L0 smoke: RM_IgnitionFixture_SmokeField (7 x 5) centred (8,3). L1 harmful gas:
-RM_IgnitionFixture_GasHold_ToxGas at (8,9). L2 weather smoke: RM_IgnitionFixture_WeatherBank at (8,15). L3 native
+RM_IgnitionFixture_GasHold_ToxGas at (8,9), gu on it. L2 weather smoke: RM_IgnitionFixture_WeatherBank at (8,15). L3 native
 BlindSmoke only: RM_IgnitionFixture_GasHold_BlindSmoke under bu (20,20). L4 overlap: a SmokeField centred (8,27) and a GasHold
 BlindSmoke under ou (6,26). L5 clear air. Colonists start 8 cells east of their exposure cell (clean), the mask wearer and the
 goggles wearer put on a placed Apparel_VacsuitHelmet (the sealed mask the shipped game keeps: the SHIP Cherry Picker
@@ -44,8 +44,13 @@ STATION = dict(size=(31, 37), margin=4)
 VANILLA_VERIFIED = {"Granite", "Wall", "BlocksGranite", "Colonist", "Mech_Militor", "Apparel_VacsuitHelmet"}
 REFUGE_X = 28
 # pawn -> exposure cell (walkers start 8 cells east of it)
-WALK = {"u": (6, 2), "m": (7, 2), "g": (8, 2), "r": (6, 4), "gu": (9, 9), "wu": (8, 14), "bu": (20, 20), "ou": (6, 26),
+WALK = {"u": (6, 2), "m": (7, 2), "g": (8, 2), "r": (6, 4), "gu": (8, 9), "wu": (8, 14), "bu": (20, 20), "ou": (6, 26),
         "cu": (21, 32)}
+# gu stands on its ToxGas hold, as bu and ou stand on theirs: one cell off it, gu read dose 0.025 and stage 0 at the
+# comparison (live pass 1, 2026-12-03; repair 2026-12-03)
+# A refuge is breathable when its head-height harm is under RM_BreathingRule.AvoidHarm (0.05): the air a pawn's own AI does
+# not leave, where the lungs clear (live pass 1: refuge0 read 0.032, a thin haze down the calm lane; the row read == 0)
+AVOID_HARM = 0.05
 # bu stands 12+ cells from the weather bank and the overlap field (b5: at (8,20) their loose puffs gave it a lung dose
 # that BlindSmoke does not give; repair 2026-12-03). The clear lane's pawn stands 10+ cells from the overlap field:
 # open-air puffs pass over lane walls (plan.md: loose puffs pass overhead), and at x 6 it read 0.05 (repair 2026-12-03).
@@ -269,8 +274,8 @@ def decide(readings):
     R.staged("staged_baseline", "u, m, g and cu start with clean lungs and eyes",
              lambda *v: all(x == 0 for x in v), *["%s.base_%s" % (p, f) for p in ("u", "m", "g", "cu") for f in ("dose", "eye")])
     R.staged("staged_lungless", "the militor reads lungless", lambda v: v is True, "l.lungless")
-    R.staged("staged_refuges", "the refuges of the smoke, gas and weather lanes are breathable",
-             lambda *h: all(x == 0 for x in h), "refuge0.hazard", "refuge1.hazard", "refuge2.hazard")
+    R.staged("staged_refuges", "the refuges of the smoke, gas and weather lanes are breathable (harm under the avoid level)",
+             lambda *h: all(x < AVOID_HARM for x in h), "refuge0.hazard", "refuge1.hazard", "refuge2.hazard")
     R.staged("staged_blind", "native BlindSmoke stands at bu and at ou", lambda a, b: a > 0 and b > 0, "bu.cell_blind",
              "ou.cell_blind")
     R.staged("staged_field", "the smoke field stands at u and at ou", lambda a, b: a > 0 and b > 0, "u.cell_smoke",

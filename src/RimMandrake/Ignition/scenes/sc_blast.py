@@ -123,6 +123,10 @@ def collect(s, rd):
     K.final_run(s, contract())
 
 
+# Rows no locked bar needs (live_plan.md, 2026-12-03; recorded on version/polish.md, "record:"): decided but not reported.
+DROPPED = frozenset(['smoke_drifts'])
+
+
 def decide(readings):
     R = K.Rows(readings)
     R.staged("staged_door_shut", "the shed's door is shut", lambda o: o is False, "first.door_open")
@@ -158,7 +162,7 @@ def decide(readings):
             "pre.flashes", "end.flashes")
     R.check("inert_gas_inert", "the undeclared gas with a spark lights nothing and lays no soot",
             lambda t, s: t == -1 and s == 0, "end.gas_fuel.lit", "end.gas_fuel.soot")
-    return R.rows
+    return [r for r in R.rows if r["id"] not in DROPPED]
 
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)

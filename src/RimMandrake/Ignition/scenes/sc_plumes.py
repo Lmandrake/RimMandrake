@@ -135,6 +135,12 @@ def collect(s, rd):
             rd.map_field("shut.%s.head" % t, "smokeHead", SHUT_MID)
             rd.map_field("shut.%s.hazard" % t, "hazardHead", SHUT_MID)
         if t == "t2":
+            # diagnostic, no row (live pass 1: shut.t2 read 0.0096 after the turn): whether the shut door opened (a pawn
+            # touched it) or the shut room is no room store (its roof layer and door port)
+            rd.map_field("diag.shut.t2.roof", "smokeRoofLayer", SHUT_MID)
+            rd.map_field("diag.door.t2.port", "portShare", SHUT_DOOR)
+            rd.read("diag.door.touch", "door", "lastFriendlyTouchTick")
+            rd.read("diag.door.since_open", "door", "ticksSinceOpen")
             rd.cells("turned.ring", "smokeHead", RING)
             rd.cells("turned.ring_hazard", "hazardHead", RING)
             rd.map_field("turned.lane_x", "cellWindX", LANE)

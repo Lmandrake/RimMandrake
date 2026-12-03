@@ -3,6 +3,7 @@
 // lethal severity, and an uncommanded pawn's own move out of harmful air. Off (breathingAndEyesEnabled): doses clear and
 // the entries go; nothing warns.
 using System;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -25,6 +26,9 @@ namespace RimMandrake.Ignition
                 if (!p.Dead) p.TryGetComp<RM_CompHeatExposure>()?.Sample(this);
             }
         }
+
+        /// <summary>The head-height harm of a cell (Ignition smoke plus harmful native gas), 0 off the map.</summary>
+        public float HarmAt(IntVec3 c) => hazardHead != null && c.InBounds(map) ? hazardHead[Idx(c)] : 0f;
 
         /// <summary>The nearest safe black refuge in clean air (bar black) when there is one, else the nearest reachable
         /// standable cell with clean head-height air, or Invalid.</summary>
@@ -179,6 +183,20 @@ namespace RimMandrake.Ignition
             j.locomotionUrgency = LocomotionUrgency.Jog;
             p.jobs.StartJob(j, JobCondition.InterruptForced);
             lastAvoidTick = t;
+        }
+    }
+
+    /// <summary>An idle wander never picks a cell of harmful air (RM_BreathingRule.WanderRefuses), as vanilla's wander
+    /// refuses RotStink in its early tries: an uncommanded pawn that left a plume stays out of it (bar breathing).</summary>
+    [HarmonyPatch(typeof(RCellFinder), "CanWanderToCell")]
+    public static class Patch_RCellFinder_CanWanderToCell_Harm
+    {
+        public static void Postfix(IntVec3 c, Pawn pawn, int tryIndex, ref bool __result)
+        {
+            if (!__result || pawn == null || !RM_IgnitionSettings.breathingAndEyesEnabled) return;
+            RM_IgnitionMapComponent m = RM_IgnitionMapComponent.OfFast(pawn.Map);
+            if (m == null) return;
+            if (RM_BreathingRule.WanderRefuses(m.HarmAt(c), pawn.Drafted, pawn.RaceProps.Humanlike, tryIndex)) __result = false;
         }
     }
 }

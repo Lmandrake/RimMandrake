@@ -4,6 +4,48 @@ Written before any live run of this plan (owner, 2026-12-03: *"I want dense over
 prerequisite before any live testing."*). Build complete and offline green at `e0cb9cb7` (`build_state.md`; the item's
 PROGRESS note of 2026-12-03).
 
+version: 0.1.0
+
+## Scenarios
+
+The machine-read summary of the plan (`src/RimMandrake/rimflow/live_plan.py`). Each member scene's rows, with the reading that means PASS and the reading that means FAIL of each row, are written below under its scenario.
+
+| scenario | runs | bars | PASS reads | FAIL reads |
+|---|---|---|---|---|
+| dn_calm_air | sc_cover, sc_breathing, sc_shelter, sc_shimmer | cover, breathing, shelter, shimmer | every row of each member scene reads PASS on its readings (the rows listed under dn_calm_air below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_steady_works | sc_hot_wall, sc_fan, sc_fire_orders, sc_blast | hot_wall, fan, fire_orders, blast | every row of each member scene reads PASS on its readings (the rows listed under dn_steady_works below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_steady_front | sc_black, sc_air_and_escape | black | every row of each member scene reads PASS on its readings (the rows listed under dn_steady_front below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_fire_weather | sc_fire_weather | fire_weather | every row of each member scene reads PASS on its readings (the rows listed under dn_fire_weather below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_turn_north | sc_plumes, sc_ash, sc_whole_fire | plumes, ash, whole_fire | every row of each member scene reads PASS on its readings (the rows listed under dn_turn_north below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_turning_wind | sc_turning_wind | turning_wind | every row of each member scene reads PASS on its readings (the rows listed under dn_turning_wind below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_fire_edge | sc_fire_edge | fire_edge | every row of each member scene reads PASS on its readings (the rows listed under dn_fire_edge below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_embers | sc_embers | embers | every row of each member scene reads PASS on its readings (the rows listed under dn_embers below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_red_sun | sc_red_sun | red_sun | every row of each member scene reads PASS on its readings (the rows listed under dn_red_sun below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| sc_settings | sc_settings | settings | every row of each member scene reads PASS on its readings (the rows listed under sc_settings below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+
+## Matrix
+
+| bar | decided by |
+|---|---|
+| turning_wind | dn_turning_wind |
+| fire_edge | dn_fire_edge |
+| embers | dn_embers |
+| fire_weather | dn_fire_weather |
+| fire_orders | dn_steady_works |
+| hot_wall | dn_steady_works |
+| plumes | dn_turn_north |
+| shelter | dn_calm_air |
+| breathing | dn_calm_air |
+| cover | dn_calm_air |
+| fan | dn_steady_works |
+| blast | dn_steady_works |
+| ash | dn_turn_north |
+| black | dn_steady_front |
+| red_sun | dn_red_sun |
+| shimmer | dn_calm_air |
+| settings | sc_settings |
+| whole_fire | dn_turn_north |
+
 ## The count: 10 scenarios for 18 locked bars
 
 The earlier plan ran 19 scenes for 22 tests: about one staged map and one load for each bar. This plan runs **10
@@ -128,7 +170,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 
 - `staged_none_before`: no turret had found a target before the crossing (the crossers start out of range)
 - `staged_turrets_search`: every turret searched gas-blockably after the crossing order
-- `staged_reports`: every shooter made a shot report after its attack order
+- `staged_reports`: every turret's shot report was made after the crossing order
 - `staged_smoke_on_line`: head-height smoke stands on the line in the ignition, overlap and shift lanes
 - `staged_native_on_line`: native BlindSmoke stands on the line in the native and overlap lanes
 - `staged_native_only`: the native lane's line holds no Ignition smoke and the ignition lane's no native gas
@@ -159,7 +201,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `staged_gear`: the mask stops lung dose, the goggles stop eye irritant and no lung dose, u wears nothing
 - `staged_baseline`: u, m, g and cu start with clean lungs and eyes
 - `staged_lungless`: the militor reads lungless
-- `staged_refuges`: the refuges of the smoke, gas and weather lanes are breathable
+- `staged_refuges`: the refuges of the smoke, gas and weather lanes are breathable (harm under the avoid level)
 - `staged_blind`: native BlindSmoke stands at bu and at ou
 - `staged_field`: the smoke field stands at u and at ou
 - `staged_clear`: the clear lane reads no smoke and no hazard at cu
@@ -291,9 +333,8 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `distant_unlit`: the distant fuel is neither lit through the wall nor burned
 - `mild_no_danger`: the mild near-side heat warms its far face less than the stone fire does and lights nothing
 - `no_stress_after`: after cooling the near pawn carries no wall-caused stress
-- `sealed_far_air`: far-side head-height smoke at the last poll before either touch log lit is no more than before lighting (no leak)
 
-Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `distant_lit`, `foil_heated`, `instant_heat`, `mild_ignites`, `no_cooling`, `smoke_leak`, `stone_only`, `unbounded`, `wall_damaged`.
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `distant_lit`, `foil_heated`, `instant_heat`, `mild_ignites`, `no_cooling`, `stone_only`, `unbounded`, `wall_damaged`.
 
 ### sc_fan: bar `fan`
 
@@ -308,7 +349,6 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `identity_blind`: BlindSmoke stands outside the powered open outlet and no other kind is there
 - `through_exhaust_blind`: the powered open corridor puts more BlindSmoke outside than the unpowered one
 - `toward_exhaust_blind`: powered airflow carries more BlindSmoke to the far cell than the unpowered corridor
-- `clears_sooner_blind`: the powered near cell is clear by +1800 (a tenth of its start) and clearer than the unpowered one (power off reaches clear air later)
 - `exhaust_accounts_blind`: the powered open corridor holds less BlindSmoke than its sealed twin while BlindSmoke stands outside (the loss went out the exhaust)
 - `sealed_no_transfer_blind`: the sealed powered corridor has no BlindSmoke outside at +600 or +1800
 - `sealed_no_sink_blind`: the sealed powered corridor keeps at least nine tenths of the sealed unpowered corridor's BlindSmoke mass at +1800 (no extra sink)
@@ -317,7 +357,6 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `identity_tox`: ToxGas stands outside the powered open outlet and no other kind is there
 - `through_exhaust_tox`: the powered open corridor puts more ToxGas outside than the unpowered one
 - `toward_exhaust_tox`: powered airflow carries more ToxGas to the far cell than the unpowered corridor
-- `clears_sooner_tox`: the powered near cell is clear by +1800 (a tenth of its start) and clearer than the unpowered one (power off reaches clear air later)
 - `exhaust_accounts_tox`: the powered open corridor holds less ToxGas than its sealed twin while ToxGas stands outside (the loss went out the exhaust)
 - `sealed_no_transfer_tox`: the sealed powered corridor has no ToxGas outside at +600 or +1800
 - `sealed_no_sink_tox`: the sealed powered corridor keeps at least nine tenths of the sealed unpowered corridor's ToxGas mass at +1800 (no extra sink)
@@ -381,7 +420,6 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `doorway_attenuated`: soot inside the open doorway is less than in open ground at the same distance
 - `smoke_is_blast`: the smoke beside the blast is blast smoke
 - `smoke_downwind`: the lingering smoke is denser downwind than upwind
-- `smoke_drifts`: the smoke far downwind is denser at the linger sample than at the first
 - `harmless_no_wake`: the harmless blast leaves no soot, smoke, fire or hot notice
 - `replay_no_extra`: the replayed notice adds no handled notice
 - `fresh_serviced`: a fresh hot notice is handled

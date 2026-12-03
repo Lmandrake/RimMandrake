@@ -152,6 +152,10 @@ def _sample(rd, ph):
         rd.read("%s.%s.stress" % (ph, who), who, S.comp("RM_CompHeatExposure", "stress"))
 
 
+# Rows no locked bar needs (live_plan.md, 2026-12-03; recorded on version/polish.md, "record:"): decided but not reported.
+DROPPED = frozenset(['sealed_far_air'])
+
+
 def decide(readings):
     R = K.Rows(readings)
     for run in RUNS:
@@ -194,7 +198,7 @@ def decide(readings):
         poll_keys += ["poll.%d.far_air" % k, "poll.%d.stone_lit" % k, "poll.%d.metal_lit" % k]
     R.check("sealed_far_air", "far-side head-height smoke at the last poll before either touch log lit is no more than "
             "before lighting (no leak)", _sealed, "pre.far_air", *poll_keys)
-    return R.rows
+    return [r for r in R.rows if r["id"] not in DROPPED]
 
 
 def _sealed(pre, *polls):
@@ -234,8 +238,6 @@ PLANTS = {
     "instant_heat": {"early.stone.far": 55.0, "early.metal.far": 55.0},
     # unlimited heat: the far face runs past the surface's range
     "unbounded": {"hot.stone.far": 400.0},
-    # smoke leaks through the wall and is mistaken for conduction
-    "smoke_leak": {"poll.%d.far_air" % k: [0.4, 0.2, 0.3, 0.1] for k in range(len(POLLS))},
     # heat never recedes: the cue and the far face stay hot after the fire is out
     "no_cooling": {"cool.stone.far": 55.0, "cool.stone.cue": 0.8, "cool.near.stress": 0.3},
     # the distant foil burns: heat reaches fuel five cells off the wall

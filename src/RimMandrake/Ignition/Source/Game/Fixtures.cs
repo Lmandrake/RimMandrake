@@ -322,12 +322,44 @@ namespace RimMandrake.Ignition
                     // the spark: a flash notice for gas of an undeclared kind, which the handler refuses
                     m.SubmitFlash("fixture:" + Id, GenRadial.RadialCellsAround(parent.Position, Props.radius, true), FlashKind.Undeclared, "spark");
                     break;
+                case "ShotPreview":
+                    // the hit chance a player reads when aiming: vanilla ShotReport.HitReportFor for the nearest turret,
+                    // aimed at the hostile pawn nearest the offset cell (else the cell). Patch_ShotReport_HitReportFor_Watch
+                    // stores the report on the turret's RM_CompShotWatch. No shot is fired and nothing is chosen for the
+                    // turret: its own target search stays vanilla's (sc_cover: an undrafted pawn's AttackStatic fired no
+                    // shot in four lanes of live pass 1, 2026-12-03, so the report was never made)
+                    if (parent.IsHashIntervalTick(30)) PreviewShot();
+                    break;
                 case "Igniter":
                     if (done || rel < Props.delay) break;
                     done = true;
                     applied = m.SubmitFireAttempt(parent.Position + new IntVec3(Props.dx, 0, Props.dz), Props.heat, "declared_device", parent);
                     break;
             }
+        }
+
+        private void PreviewShot()
+        {
+            Map map = parent.Map;
+            Building_TurretGun turret = null;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(parent.Position, 3f, true))
+            {
+                if (!c.InBounds(map)) continue;
+                if (c.GetFirstThing<Building_TurretGun>(map) is Building_TurretGun t && t.AttackVerb != null) { turret = t; break; }
+            }
+            if (turret == null) return;
+            IntVec3 aim = parent.Position + new IntVec3(Props.dx, 0, Props.dz);
+            if (!aim.InBounds(map)) return;
+            LocalTargetInfo target = aim;
+            float near = 9.01f;
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+            {
+                if (p.Dead || !p.HostileTo(Faction.OfPlayer)) continue;
+                float d = p.Position.DistanceToSquared(aim);
+                if (d < near) { near = d; target = p; }
+            }
+            ShotReport.HitReportFor(turret, turret.AttackVerb, target);
+            applied = true;
         }
 
         private static GasType GasTypeOf(string name)

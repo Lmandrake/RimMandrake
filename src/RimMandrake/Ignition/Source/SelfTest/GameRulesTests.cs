@@ -573,6 +573,27 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 2, false, true, true, false, false, false), "downed: cannot");
                 TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 2, false, false, false, false, false, false), "an animal keeps its own AI");
             });
+            // bar breathing: "clean air helps" -- air the pawn's own AI would not leave (harm under AvoidHarm) lets the lungs
+            // clear; a refuge in a thin haze (live pass 1, 2026-12-03: refuge0 0.032) must not keep the dose rising
+            t.RunCase("game_rules/breathable_haze_lets_the_lungs_clear", () =>
+            {
+                var s = new BreathingState { Dose = 0.25, Stage = 2, EpisodeOpen = true, Warned = true };
+                for (int k = 0; k < 10; k++) RM_BreathingRule.Step(ref s, 0.03, 0.0, 0.03, 0.0, 0.0, false, 1.0);
+                TestRunner.AssertTrue(s.Dose < 0.25, $"a haze under the avoid level clears the dose ({s.Dose:F4})");
+                var h = new BreathingState { Dose = 0.25, Stage = 2, EpisodeOpen = true, Warned = true };
+                for (int k = 0; k < 10; k++) RM_BreathingRule.Step(ref h, RM_BreathingRule.AvoidHarm * 2, 0.0, 0.1, 0.0, 0.0, false, 1.0);
+                TestRunner.AssertTrue(h.Dose > 0.25, $"harmful air still adds dose ({h.Dose:F4})");
+            });
+            // bar breathing: "an uncommanded worker leaves the plume" and stays out -- an idle wander never picks a cell of
+            // harmful air, as vanilla's wander never picks RotStink (live pass 1: r and w wandered back into the field)
+            t.RunCase("game_rules/idle_wander_refuses_harmful_air", () =>
+            {
+                TestRunner.AssertTrue(RM_BreathingRule.WanderRefuses(0.3, false, true, 0), "a free pawn does not wander into harm");
+                TestRunner.AssertTrue(!RM_BreathingRule.WanderRefuses(0.03, false, true, 0), "a breathable haze is wanderable");
+                TestRunner.AssertTrue(!RM_BreathingRule.WanderRefuses(0.3, true, true, 0), "drafted: the player holds it");
+                TestRunner.AssertTrue(!RM_BreathingRule.WanderRefuses(0.3, false, false, 0), "an animal keeps its own AI");
+                TestRunner.AssertTrue(!RM_BreathingRule.WanderRefuses(0.3, false, true, 20), "late tries take any cell, as vanilla's");
+            });
             // bar hot_wall: "no wall-caused stress after cooling" -- a trace of radiant heat left on a cooled wall must not
             // hold the stress up (sc_hot_wall b6: stress 1.0 at +30000 with the far face cooled)
             t.RunCase("game_rules/heat_stress_builds_under_heat_and_sheds_after", () =>

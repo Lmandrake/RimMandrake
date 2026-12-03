@@ -547,6 +547,19 @@
   </ThingDef>
 
   <ThingDef ParentName="RM_IgnitionFixtureBase">
+    <defName>RM_IgnitionFixture_ShotPreview</defName>
+    <label>Ignition fixture: ShotPreview</label>
+    <description>Dev-only test fixture. every 30 ticks makes vanilla's shot report (ShotReport.HitReportFor, the hit chance a player reads when aiming) for the turret within 3 cells of it, aimed at the hostile pawn nearest the cell 15 east and 1 south of it (else that cell); fires nothing and chooses nothing for the turret; RM_CompAirFixture.applied</description>
+    <comps>
+      <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
+        <kind>ShotPreview</kind>
+        <dx>15</dx>
+        <dz>-1</dz>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_IgnitionFixtureBase">
     <defName>RM_IgnitionFixture_SmokeBank</defName>
     <label>Ignition fixture: SmokeBank</label>
     <description>Dev-only test fixture. a declared SmokeSource (material OrdinaryFire) holding a 3x3 head-height bank centred on its cell at one constant emission from placement while it stands</description>

@@ -6,7 +6,7 @@ patches -- hot and sunlit (RM_IgnitionFixture_HotGround), hot and shaded (HotGro
 cool and sunlit (bare ground); a campfire inside a granite wall ring (the station is unroofed by staging, so "indoors" is
 a walled room open to the sky); an electric stove and an electric smelter each powered by its own vanometric power cell
 three cells off (the active ones); an unpowered stove and smelter more than six cells from any power transmitter (the
-idle ones: vanilla's power connection reach is six cells); the foreign declared source RM_IgnitionFixture_HeatPulse (hot to
+idle ones: vanilla's power connection reach is six cells; each cell is staged before its appliance); the foreign declared source RM_IgnitionFixture_HeatPulse (hot to
 +2400, cold after); a tar smoke hazard (RM_IgnitionFixture_TarSmoke) and a colonist held in the cool sunlit area. Two
 samples: hot (+1200) and late (+6000, 3600 ticks after the pulse went cold).
 Rows (each a clause of the scene's expect or control):
@@ -47,7 +47,10 @@ VANILLA_VERIFIED = {"ElectricStove", "VanometricPowerCell", "Wall", "BlocksGrani
 SUN_HOT, SHADE_HOT, SUN_COOL = (5, 5), (5, 14), (12, 5)
 CAMPFIRE = (18, 5)
 RING = [(x, z) for x in range(16, 21) for z in range(3, 8) if x in (16, 20) or z in (3, 7)]
-STOVE, SMELTER, IDLE_STOVE, IDLE_SMELTER = (26, 4), (26, 10), (26, 17), (26, 21)
+# the idle appliances stand more than six cells (vanilla's power connection reach) from both power cells: at (26, 17) the
+# idle stove reached the smelter's cell at (29, 10..11) and drew its power (live pass 1, 2026-12-03: staged_power read
+# [false, true, true, false]; repair 2026-12-03)
+STOVE, SMELTER, IDLE_STOVE, IDLE_SMELTER = (26, 4), (26, 10), (26, 18), (26, 21)
 PULSE, TAR, WATCHER = (12, 14), (12, 20), (8, 20)
 SOURCES = {"sunny": SUN_HOT, "fire": CAMPFIRE, "stove": STOVE, "smelter": SMELTER, "foreign": PULSE}
 BEYOND = {"sunny": (9, 5), "fire": (18, 10), "stove": (22, 4), "smelter": (22, 10), "foreign": (12, 11)}
@@ -68,10 +71,13 @@ def collect(s, rd):
         "shaded_ground": dict(thing="RM_IgnitionFixture_HotGround", at=SHADE_HOT),
         "ring": dict(thing="Wall", stuff="BlocksGranite", at=RING),
         "campfire": dict(thing="Campfire", at=CAMPFIRE),
-        "stove": dict(thing="ElectricStove", at=STOVE, rot=0),
+        # each power cell is staged before its appliance: an appliance connects to the nearest transmitter that stands
+        # when it spawns, and a stove staged before its cell joined the smelter's cell (live pass 1: the 1000 W cell fed the
+        # smelter, the stove stood unpowered; repair 2026-12-03)
         "stove_cell": dict(thing="VanometricPowerCell", at=(29, 4)),
-        "smelter": dict(thing="ElectricSmelter", at=SMELTER, rot=0),
         "smelter_cell": dict(thing="VanometricPowerCell", at=(29, 10)),
+        "stove": dict(thing="ElectricStove", at=STOVE, rot=0),
+        "smelter": dict(thing="ElectricSmelter", at=SMELTER, rot=0),
         "idle_stove": dict(thing="ElectricStove", at=IDLE_STOVE, rot=0),
         "idle_smelter": dict(thing="ElectricSmelter", at=IDLE_SMELTER, rot=0),
         "pulse": dict(thing="RM_IgnitionFixture_HeatPulse", at=PULSE),
