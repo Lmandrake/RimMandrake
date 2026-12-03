@@ -111,6 +111,7 @@ def simulate(scenario: dict) -> dict:
     notice = {}
     draining = False
     plan_switches = []
+    stops = []
 
     class FakeACT:
         @staticmethod
@@ -234,6 +235,7 @@ def simulate(scenario: dict) -> dict:
                 notice = {"state": "none", "drain": False, "account": live, "at": AP.iso(land_t)}
                 draining = False
         elif d["do"] == "stop":
+            stops.append(t)
             state["stopped"] = {"account": live, "at": AP.iso(t), "key": d.get("key")}
             notice = {"state": "stop", "account": live, "at": AP.iso(t)}
             draining = False
@@ -257,7 +259,8 @@ def simulate(scenario: dict) -> dict:
     double_plan = [(a, b, b["at"] - a["at"]) for a, b in zip(plan_only, plan_only[1:]) if b["at"] - a["at"] <= 3600]
     double_any = [(a, b, b["at"] - a["at"]) for a, b in zip(plan_switches, plan_switches[1:])
                   if b["at"] - a["at"] <= 3600 and (a["by"] == "plan" or b["by"] == "plan")]
-    return {"name": scenario["name"], "switches": plan_switches, "double_plan": double_plan, "double_any": double_any}
+    return {"name": scenario["name"], "switches": plan_switches, "stops": stops,
+            "double_plan": double_plan, "double_any": double_any}
 
 
 def classify(sw: dict) -> str:
@@ -690,6 +693,10 @@ def run_default():
           and len(r_f4a_sole_after_f2["switches"]) == 2 and r_f4a_sole_after_f2["switches"][0]["to"] == "system"
           and r_f4a_sole_after_f2["switches"][1]["to"] == "lukas",
           (r_f4a["switches"], r_f4a_sole_after_f2["switches"]))
+    for result in (r_f4a, r_f4a_sole_after_f2):
+        switches = result["switches"]
+        check(result["name"] + ": no stop before using the sole thin target",
+              bool(switches) and all(at >= switches[0]["at"] for at in result["stops"]), result)
 
     # (2) F4b: explicit `--now` — OBEY it always (even inside entry_line when above leave line), and print thin-runway note beside switch.
     r_f4b = simulate({

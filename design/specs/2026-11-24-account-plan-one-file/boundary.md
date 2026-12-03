@@ -84,7 +84,8 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   account is the first in step order that can take over. A change of order with the live account unfinished changes
   no act.
 - **no_start_is_refused_for_a_preference.** New runs are refused only at the live account's own line (a drain that
-  waits for its runs), or when its level cannot be confirmed near its warning line (below). A small rescue, a request,
+  waits for its runs), when its level cannot be confirmed near its warning line (below), or during a qualifying
+  rescue drain (see `a_rescue_switch_waits_for_no_live_run` for its threshold and bound). A small rescue, a request,
   a reset that is near and the warning zone all read `normal`.
 - **a_rescue_switch_needs_points_worth_a_switch.** The live account is left before its line only when the week ahead
   of that switch costs less than the week ahead of staying by at least `switch_cost_pts`, each switch counted.
