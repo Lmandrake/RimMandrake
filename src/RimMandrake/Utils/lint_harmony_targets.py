@@ -200,8 +200,8 @@ def has_member(index, type_full, kind, name, arity=None):
                 counts += cs
                 if arity is None or arity in cs or -1 in cs:
                     return "OK", t
-                if kind in ("ctor", "cctor"):  # constructors are not inherited
-                    break
+            if kind in ("ctor", "cctor"):  # constructors are not inherited
+                break
         t = e["base"]
         seen += 1
     if counts:

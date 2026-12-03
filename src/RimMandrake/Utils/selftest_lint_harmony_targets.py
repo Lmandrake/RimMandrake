@@ -29,7 +29,7 @@ def check(name, cond, got=None):
 def synthetic_index():
     types = {
         "Verse.Thing": {"ns": "Verse", "name": "Thing", "base": None,
-                        "methods": {"SpawnSetup": [2], "get_Position": [0], ".ctor": [0]}, "fields": ["mapIndexOrState"]},
+                        "methods": {"SpawnSetup": [2], "get_Position": [0], ".ctor": [0], ".cctor": [0]}, "fields": ["mapIndexOrState"]},
         "RimWorld.Fire": {"ns": "RimWorld", "name": "Fire", "base": "Verse.Thing",
                           "methods": {"Tick": [0], "TrySpread": [0, 1]}, "fields": ["fireSize"]},
         "Verse.AI.Reachability": {"ns": "Verse.AI", "name": "Reachability", "base": None,
@@ -128,6 +128,12 @@ def part1():
     check("AccessTools.Method OK", (None, "reflect", "Tick", "OK") in v, refl)
     check("AccessTools.Field renamed is MISSING_MEMBER", (None, "reflect", "fireSizeOld", "MISSING_MEMBER") in v, refl)
     check("FieldRefAccess OK", (None, "reflect", "map", "OK") in v, refl)
+    for member_type in ("Constructor", "StaticConstructor"):
+        base = {"type": "Verse.Thing", "kind": "attr", "mtype": member_type}
+        derived = dict(base, type="RimWorld.Fire")
+        index = synthetic_index()
+        check(f"{member_type} resolves when declared on the target", L.judge(index, base, set())[0] == "OK")
+        check(f"{member_type} is never inherited", L.judge(index, derived, set())[0] == "MISSING_MEMBER")
     f = verdicts(FOREIGN)
     check("a donor-mod type is UNRESOLVED, never OK or a FAIL", [x[3] for x in f] == ["UNRESOLVED"], f)
     # every class-level patch in SRC was found exactly once per target (no double counting of stacked attributes)
@@ -166,6 +172,10 @@ def part1b():
     kinds = sorted((v, d.split()[1]) for v, _, d in f)
     check("feature coverage: a bare patch class is NO_FEATURE, a missing field (string or nameof) BAD_FEATURE, nothing else",
           kinds == [("BAD_FEATURE", "BadField"), ("BAD_FEATURE", "BadNameof"), ("NO_FEATURE", "Bare")], f)
+    nested = FEAT["a.cs"].replace("public static class Bare", "private protected static class Bare")
+    check("private protected patch classes still require a PatchFeature",
+          any(kind == "NO_FEATURE" and "class Bare" in detail
+              for kind, _, detail in L.feature_findings({"nested.cs": L.strip_comments(nested)})))
     check("a mod that does not use PatchApplier is not judged",
           L.feature_findings({"b.cs": FEAT["a.cs"].replace("PatchApplier.Apply(", "PatchAll(")}) == [], None)
     raw = L.scan_text(FEAT["a.cs"])
