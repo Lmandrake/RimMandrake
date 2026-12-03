@@ -120,7 +120,7 @@ def t_a_run_that_stops_before_the_plan_never_widens():
 
         def probe(*a):
             sys.exit("PARSE_OK")
-        main_in(clone, src, ["--gate"], first_existing=probe)
+        main_in(clone, src, [], first_existing=probe)
         check("a parse-only probe leaves the slim clone slim", S.is_slim(clone))
         main_in(clone, src, ["--gate", "--apply"])
         check("a refused flag combination leaves the slim clone slim", S.is_slim(clone))
