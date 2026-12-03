@@ -3,7 +3,7 @@
   "Ignition"
  ],
  "all_switches": [],
- "last_act_at": 1796281589.636907,
+ "last_act_at": 1796314422.0745173,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -137,10 +137,10 @@
    "store": true
   }
  },
- "rev": 572,
+ "rev": 581,
  "schema": 1,
- "sent_at": 1796296094.490605,
- "sent_at_utc": "2026-12-03T11:08:14Z",
+ "sent_at": 1796315000.4990716,
+ "sent_at_utc": "2026-12-03T16:23:20Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -653,96 +653,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_000519",
-   "at_pacific": "2026-12-02 11:21:43 AM PST",
-   "date": "2026-12-02",
-   "layer": "control",
-   "said": null,
-   "scope": "item:RIMMANDRAKE_AUDIT_CONDUCTOR_WORDS_AGAINST_OUTCOMES_ADVERSARIAL",
-   "until": null,
-   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
-  },
-  {
-   "act": "ct_000543",
-   "at_pacific": "2026-12-02 12:19:40 PM PST",
-   "date": "2026-12-02",
-   "layer": "control",
-   "said": null,
-   "scope": "item:RIMMANDRAKE_CLOSE_SWITCH_REQUEST_ONCE_MET_OLD_ONE_REFIRED",
-   "until": null,
-   "why": "the Gemini session on the Work Desktop works this by the Conductor's order 10 through the door; no starter on Archmagi or SteveDesktop may take it"
-  },
-  {
-   "act": "ct_000572",
-   "at_pacific": "2026-12-02 11:06:29 PM PST",
-   "date": "2026-12-03",
-   "layer": "control",
-   "said": null,
-   "scope": "item:RIMMANDRAKE_FIX_COULD_NOT_LOOK_LINT_THREE_NEW_SITES_RED_ON_MAIN",
-   "until": null,
-   "why": "the Gemini session on the Work Desktop works this by the Conductor's order 21 through the door; no starter on Archmagi or SteveDesktop may take it"
-  },
-  {
-   "act": "ct_000551",
-   "at_pacific": "2026-12-02 01:13:55 PM PST",
-   "date": "2026-12-02",
-   "layer": "control",
-   "said": null,
-   "scope": "item:RIMMANDRAKE_FIX_GEMINI_WORKER_HANDS_BACK_EVERY_PASS_LANDS_NOTHING",
-   "until": null,
-   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
-  },
-  {
-   "act": "ct_000518",
-   "at_pacific": "2026-12-02 11:21:29 AM PST",
-   "date": "2026-12-02",
-   "layer": "control",
-   "said": null,
-   "scope": "item:RIMMANDRAKE_PREDICT_IGNITION_STALLS_CARD_BY_CARD_BEFORE_START",
-   "until": null,
-   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
-  },
-  {
-   "act": "ct_000515",
-   "at_pacific": "2026-12-02 11:15:46 AM PST",
-   "date": "2026-12-02",
-   "layer": "control",
-   "said": null,
-   "scope": "item:RIMMANDRAKE_READ_ONE_MOD_RULE_STARTERS_BLIND_ON_WORK_DESKTOP",
-   "until": null,
-   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
-  },
-  {
-   "act": "ct_000516",
-   "at_pacific": "2026-12-02 11:15:47 AM PST",
-   "date": "2026-12-02",
-   "layer": "control",
-   "said": null,
-   "scope": "item:RIMMANDRAKE_READ_TODAYS_UNREAD_PIPELINE_LANDINGS_ON_WORK_DESKTOP",
-   "until": null,
-   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
-  },
-  {
-   "act": "ct_000517",
-   "at_pacific": "2026-12-02 11:21:17 AM PST",
-   "date": "2026-12-02",
-   "layer": "control",
-   "said": null,
-   "scope": "item:RIMMANDRAKE_START_IGNITION_OFFLINE_HEAD_START_ON_WORK_DESKTOP",
-   "until": null,
-   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
-  },
-  {
-   "act": "ct_000550",
-   "at_pacific": "2026-12-02 12:56:47 PM PST",
-   "date": "2026-12-02",
-   "layer": "control",
-   "said": null,
-   "scope": "item:RIMMANDRAKE_STOP_ACCOUNT_PLAN_DOUBLE_SWITCH_FIVE_SEQUENCES_SIM_FOUND",
-   "until": null,
-   "why": "the Gemini session on the Work Desktop works this by the Conductor's order through the door; no starter on Archmagi or SteveDesktop may take it"
-  },
   {
    "act": "ct_000571",
    "at_pacific": "2026-12-02 09:51:09 PM PST",
