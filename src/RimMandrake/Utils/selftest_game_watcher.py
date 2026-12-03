@@ -144,10 +144,13 @@ def t_frames_stopped(d):
     first = read(d, "frames_stopped", "a fresh writer sees stopped frames despite the last pause flag")
     write(d, dict(hb, hbSeq=43, watchdogMono=3610, silentS=110))
     second = read(d, "frames_stopped", "the same main-thread stall still holds")
+    write(d, dict(hb, watchdogMono=3610, silentS=110))
+    same_sequence = read(d, "frames_stopped", "a newer watchdog timestamp with the same heartbeat sequence")
     too_early = 1
     recovered = SimpleNamespace(state="paused", detail="frames recovered")
     for name, latest, elapsed, proc, code in (
         ("ArchBig", first, 10, PROC, 3),
+        ("ArchBig", same_sequence, 10, PROC, 3),
         ("ArchBig", second, too_early, PROC, 3),
         ("ArchBig", recovered, 10, PROC, 3),
         ("ArchBig", second, 10, dict(PROC, start=START + 60), 3),

@@ -105,11 +105,29 @@ def t_a_left_behind_process_does_not_hold_the_result():
           % (short_got,))
 
 
+def t_a_writing_descendant_does_not_hold_the_result():
+    # The writer runs well past the drain deadline and also exits on its own if cleanup fails.
+    writer = "for i in {1..40}; do echo descendant; sleep 0.1; done"
+    p = subprocess.Popen(["bash", "-c", "(" + writer + ") & echo done; exit 5"],
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    keep, G.LEFT_OPEN_S = G.LEFT_OPEN_S, 0.5  # budget: fixture
+    start = time.monotonic()
+    try:
+        out, _err = G.communicate(p, poll_s=0.05)  # budget: fixture
+        elapsed = time.monotonic() - start
+        check(p.returncode == 5 and "done" in out.splitlines() and elapsed < 2,
+              "a writing descendant does not hold the result (%.2f s)" % elapsed)
+    finally:
+        G.LEFT_OPEN_S = keep
+        G.kill_session(p)
+
+
 def main():
     G.communicate.__defaults__ = tuple(0.2 if d == G.POLL_S else d for d in G.communicate.__defaults__)
     for t in (t_ended_child_keeps_its_result, t_silent_child_ends, t_slow_writer_lives, t_silent_worker_lives,
               t_spinning_child_ends_at_the_backstop, t_run_kills_the_session, t_could_not_look_is_not_a_hang,
-              t_a_left_behind_process_does_not_hold_the_result):
+              t_a_left_behind_process_does_not_hold_the_result,
+              t_a_writing_descendant_does_not_hold_the_result):
         t()
     print("RESULT: %s" % ("FAIL %d" % len(BAD) if BAD else "PASS"))
     return 1 if BAD else 0

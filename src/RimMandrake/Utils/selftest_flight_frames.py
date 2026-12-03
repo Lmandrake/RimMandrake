@@ -130,6 +130,15 @@ def t_a_landing_that_keeps_a_flying_picture_fails():
     check(v5["verdict"] == F.FAIL and "LANDED_FLYING" in codes(v5), "a landing that keeps a flying picture fails", codes(v5))
 
 
+    late = flight()
+    first_grounded = max(i for i, r in enumerate(late) if r["anim"])
+    late[first_grounded + 2].update(graphic=late[first_grounded]["graphic"],
+                                    texpath=late[first_grounded]["texpath"])
+    verdict = F.judge_bird(late, CHICKEN)
+    check(verdict["verdict"] == F.FAIL and "LANDED_FLYING" in codes(verdict),
+          "a flying picture that returns on the third grounded tick fails", verdict)
+
+
 def t_a_bird_still_in_the_air_at_the_limit_is_not_judged():
     """a bird still in the air at the limit is not judged, and is no miss: alone, the run has no reading; beside a"""
     #    bird that passed, the run is a SUCCESS

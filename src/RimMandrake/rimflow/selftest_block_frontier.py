@@ -229,6 +229,15 @@ def t_multi_blocker_frontier_and_diagnostics_honor_also_on():
     assert "NEVER_FILED_Z" in diag and "never been filed" in diag, diag
 
 
+def t_cycle_through_second_blocker_is_diagnosed():
+    w = model.replay([filed("WAITER_A"), filed("BLOCKER_B"), filed("BLOCKER_C"),
+                      ev(seat="FOUNDRY", event="block", id="WAITER_A", reason="r", on="BLOCKER_B"),
+                      ev(seat="FOUNDRY", event="block", id="BLOCKER_B", reason="r", on="BLOCKER_C",
+                         also_on=["WAITER_A"])], strict=False)
+    diag = "\n".join(priority.block_diagnostics(w, w.items["WAITER_A"]))
+    assert "wait CYCLE: WAITER_A -> BLOCKER_B -> WAITER_A" in diag, diag
+
+
 def t_satisfied_is_announced_never_applied():
     w = world(ev(seat="FOUNDRY", event="block", id="WAITER_A", reason="r", on="BLOCKER_B"),
               ev(seat="FOUNDRY", event="close", id="BLOCKER_B", sha="598dec613"))

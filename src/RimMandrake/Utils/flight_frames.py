@@ -82,7 +82,7 @@ def _flights(rows):
 
 
 def _judge_flight(rows, a, b, kind):
-    """Faults of one whole flight rows[a-1 .. b+1]; b is the first Grounded row after it."""
+    """Faults of one whole flight and its following grounded ticks; b is the first Grounded row after it."""
     n, tpf = kind["frames"], kind["tpf"]
     prefixes = [kind["prefix"]] + ([kind["female"]] if kind.get("female") else [])
     faults = []
@@ -137,7 +137,6 @@ def _judge_flight(rows, a, b, kind):
             break
         if rows[i]["anim"] or rows[i]["graphic"]:
             fault("LANDED_FLYING", i, "grounded %d ticks after landing and still shows %r" % (i - b, rows[i]["graphic"]))
-        break
     return faults
 
 

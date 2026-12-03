@@ -84,27 +84,11 @@ def _tree_cpu(job):
     return sum(procs[p][2] for p in mine)
 
 
-def _drain_ready(sel, got):
-    grew = False
-    while sel.get_map():
-        ready = sel.select(timeout=0)
-        if not ready:
-            break
-        for key, _ in ready:
-            data = os.read(key.fd, 65536)
-            if data:
-                got[key.fileobj].append(data)
-                grew = True
-            else:
-                sel.unregister(key.fileobj)
-    return grew
-
-
 def communicate(p, silence_s=SILENCE_S, cap_s=None, poll_s=POLL_S, cpu=_tree_cpu, clock=time.monotonic):
     """p: a Popen with stdout and stderr pipes (binary or text). -> (out, err) as bytes or text, as `p` was opened.
     Raises Hung when nothing grew for silence_s, or past cap_s (the backstop for a child that spins). None: no backstop."""
     start = last = clock()
-    ended_quiet = None
+    drain_until = None
     got = {f: [] for f in (p.stdout, p.stderr) if f is not None}
     seen_cpu, next_cpu = None, 0.0
     sel = selectors.DefaultSelector()
@@ -113,7 +97,8 @@ def communicate(p, silence_s=SILENCE_S, cap_s=None, poll_s=POLL_S, cpu=_tree_cpu
     try:
         while True:
             pipe_grew = False
-            for key, _ in (sel.select(timeout=poll_s) if sel.get_map() else []):
+            timeout = poll_s if drain_until is None else min(poll_s, max(0, drain_until - clock()))
+            for key, _ in (sel.select(timeout=timeout) if sel.get_map() else []):
                 data = os.read(key.fd, 65536)
                 if data:
                     got[key.fileobj].append(data)
@@ -126,14 +111,13 @@ def communicate(p, silence_s=SILENCE_S, cap_s=None, poll_s=POLL_S, cpu=_tree_cpu
                 except subprocess.TimeoutExpired:
                     pass
             if p.poll() is not None:
-                pipe_grew = _drain_ready(sel, got) or pipe_grew
                 if not sel.get_map():
                     break
                 now = clock()
-                if ended_quiet is None or pipe_grew:
-                    ended_quiet = now
-                if not pipe_grew and now - ended_quiet >= LEFT_OPEN_S:
-                    break       # a process it left behind holds the pipe, and the child's own result is in
+                if drain_until is None:
+                    drain_until = now + LEFT_OPEN_S
+                if now >= drain_until:
+                    break       # a descendant still holds a pipe after the child's drain deadline
                 continue
             grew = pipe_grew
             now = clock()

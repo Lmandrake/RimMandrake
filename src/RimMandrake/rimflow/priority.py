@@ -379,31 +379,41 @@ def frontier_line(it, kind, b):
             % (b.state, it.id, b.id, b.state, succ))
 
 
-def wait_edge(world, x):
-    """-> an item `x` still waits on (an open, live, not-yet-ended block), else None."""
+def wait_edges(world, x):
+    """Yield the unresolved item ids of an open, live wait."""
     if x is None or not (x.open and x.blocked and x.blocked_on):
-        return None
+        return
     if frontier_entry(world, x):
-        return None
+        return
     need = SATISFIES.get(x.blocked_until or "done", ("done",))
     for on in block_ons(x):
         b, _why = follow(world, on)
         if b is None:
-            return on
-        if not ended_by_drop(b) and b.state not in need:
-            return b.id
-    return None
+            yield on
+        elif not ended_by_drop(b) and b.state not in need:
+            yield b.id
+
+
+def wait_edge(world, x):
+    """Return the first unresolved item id, or None."""
+    return next(wait_edges(world, x), None)
 
 
 def wait_cycle(world, start, first):
-    """-> the path [start, first, ..., start] if waiting on `first` closes a loop of LIVE
-    waits back to `start`, else None. Ended waits are not edges (they wait on nothing)."""
-    path, seen, cur = [start], {start}, first
-    while cur is not None and cur not in seen:
-        path.append(cur)
+    """Return a path from start through first back to start along live waits, or None."""
+    pending = [(first, [start])]
+    seen = set()
+    while pending:
+        cur, path = pending.pop()
+        if cur == start:
+            return path + [start]
+        if cur in seen:
+            continue
         seen.add(cur)
-        cur = wait_edge(world, world.items.get(cur))
-    return path + [start] if cur == start else None
+        path = path + [cur]
+        for edge in reversed(list(wait_edges(world, world.items.get(cur)))):
+            pending.append((edge, path))
+    return None
 
 
 def block_diagnostics(world, it):
@@ -412,7 +422,7 @@ def block_diagnostics(world, it):
     out = []
     if not (it.blocked and it.blocked_on):
         return out
-    live = wait_edge(world, it) is not None
+    live = set(wait_edges(world, it))
     seen_cycles = set()
     for on in block_ons(it):
         if on not in world.items:
@@ -424,7 +434,7 @@ def block_diagnostics(world, it):
             out.append("block target %s cannot deliver: %s. It never releases; block it --on a filed successor, or "
                        "unblock it." % (on, why))
             continue
-        if live:     # the cycle runs through the blocker that `on` resolves to (a superseded one's successor)
+        if b.id in live:
             cyc = wait_cycle(world, it.id, b.id)
             if cyc:
                 key = tuple(cyc)
