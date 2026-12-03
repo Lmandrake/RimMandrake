@@ -16,7 +16,13 @@ import os
 import sys
 
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-sys.path.insert(0, R)
+REPO = os.path.abspath(os.path.join(R, "..", "..", ".."))
+for _p in (R, os.path.join(REPO, "src", "RimMandrake", "Utils")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import boundary_check as B  # noqa: E402
+
+PAGE = os.path.join(REPO, "design", "specs", "2026-11-19-failed-before-reads", "boundary.md")
 ST = "selftest_failed_before_reads"
 MUT = [
  ("maturation_autonomy", "t_unreadable_concept_stage_holds_the_designer_lane",
@@ -32,6 +38,12 @@ MUT = [
  ("run_void", "t_unreadable_run_record_spend_is_unmeasured",
   "            tok += RL.list_usd_to_weighted(c)\n        else:\n            unm.append(u)",
   "            tok += RL.list_usd_to_weighted(c)\n        else:\n            pass"),
+ ("maturation_hands", "t_hand_run_the_books_now_own_is_folded",
+  '        if a["id"][len("run-"):] in units[mod]:',
+  "        if False:"),
+ ("maturation_hands", "t_lane_launched_run_is_no_hand_run",
+  "    return units\n\n\ndef _fix_queue",
+  "    return set()\n\n\ndef _fix_queue"),
  ("maturation_hands", "t_stage_move_time_reads_its_offset",
   "        t -= (1 if o[0] == \"+\" else -1) * (int(o[1:3]) * 3600 + int(o[3:5]) * 60)", "        pass"),
  ("maturation_hands", "t_pass_on_his_recorded_words_folds",
@@ -40,7 +52,33 @@ MUT = [
 ]
 
 
+def _run_one(mod, test, src_override=None):
+    drop = (mod, ST, "maturation_dispatch")
+    for k in drop:
+        sys.modules.pop(k, None)
+    try:
+        if src_override is not None:
+            m = importlib.util.module_from_spec(importlib.util.spec_from_loader(mod, loader=None))
+            m.__file__ = os.path.join(R, mod + ".py")
+            sys.modules[mod] = m
+            exec(compile(src_override, m.__file__, "exec"), m.__dict__)
+        st = importlib.import_module(ST)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = st.main(["--only", test])
+        return rc, buf.getvalue()
+    finally:
+        for k in drop:
+            sys.modules.pop(k, None)
+
+
 def main():
+    expected = {B.test_name(p) for p in B.promises(PAGE)}
+    have = {test for _, test, _, _ in MUT}
+    if expected != have or len(have) != len(MUT):
+        print("UNREADABLE: page promises and MUT differ: page only %s; MUT only %s"
+              % (sorted(expected - have), sorted(have - expected)))
+        return 3
     missed = []
     for mod, test, old, new in MUT:
         with open(os.path.join(R, mod + ".py"), encoding="utf-8") as f:
@@ -48,19 +86,15 @@ def main():
         if src.count(old) != 1:
             print("UNREADABLE %s / %s: the planted fault's text is not in %s.py exactly once" % (mod, test, mod))
             return 3
-        for k in [k for k in sys.modules if k in (mod, ST)]:
-            del sys.modules[k]
-        m = importlib.util.module_from_spec(importlib.util.spec_from_loader(mod, loader=None))
-        m.__file__ = os.path.join(R, mod + ".py")
-        sys.modules[mod] = m
-        exec(compile(src.replace(old, new), m.__file__, "exec"), m.__dict__)
-        st = importlib.import_module(ST)
-        with contextlib.redirect_stdout(io.StringIO()):
-            rc = st.main(["--only", test])
-        print("%s %s / %s" % ("caught" if rc else "NOT CAUGHT", mod, test))
-        if not rc:
+        base_rc, base_out = _run_one(mod, test)
+        if base_rc != 0 or "PASS " not in base_out:
+            print("UNREADABLE %s / %s: unbroken module did not pass (%s)" % (mod, test, base_out.strip()[-160:]))
+            return 3
+        rc, out = _run_one(mod, test, src.replace(old, new))
+        caught = rc != 0 and "FAILED " in out
+        print("%s %s / %s" % ("caught" if caught else "NOT CAUGHT", mod, test))
+        if not caught:
             missed.append(test)
-        del sys.modules[mod]    # the next fault, or the clean run, loads the real module again
     print("RESULT: %d of %d planted faults caught" % (len(MUT) - len(missed), len(MUT)))
     return 1 if missed else 0
 
