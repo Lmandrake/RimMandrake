@@ -293,15 +293,15 @@ def t_expired_claim_comes_back_as_reconcile_when_git_names_it():
     offer is RECONCILE, never 'build this'."""
     fresh("expiry_reconcile")
     ok("file", "BUILT_THEN_LAPSED_PROBE_FIXTURE", "--for", "FOUNDRY", "--title", "t")
-    out = ok("claim", "BUILT_THEN_LAPSED_PROBE_FIXTURE", ttl=1)
+    S = int(time.time())     # the fake clock: the lapse is S+1, read at S+10, so a slow CLI start moves nothing
+    out = ok("claim", "BUILT_THEN_LAPSED_PROBE_FIXTURE", ttl=1, now=S)
     assert "-> doing" in out, out
     with open(os.path.join(CTX["dir"], "gitfixture.json"), "w") as fh:
         json.dump({"ref": "origin/main", "head": "f" * 40, "commits": [
             {"sha": "a1b2c3d4e" + "0" * 31, "ts": "2099-01-01T00:00:00Z",
              "subject": "BUILT_THEN_LAPSED_PROBE_FIXTURE: the whole build", "body": "",
              "files": ["src/RimMandrake/X/Defs/X.xml"]}]}, fh)
-    time.sleep(2.2)
-    out = ok("next")
+    out = ok("next", now=S + 10)
     assert "RECONCILE BUILT_THEN_LAPSED_PROBE_FIXTURE" in out, out
     assert "LAPSED LEASE" in out and "judge them before anything is rebuilt" in out, out
     assert "rimflow claim BUILT_THEN_LAPSED_PROBE_FIXTURE --token" not in out, out
@@ -514,12 +514,12 @@ def t_a_lapsed_lease_of_another_run_does_not_stop_a_drop():
     for iid in ("LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE", "LAPSED_THEN_SUPERSEDED_BY_B_PROBE_FIXTURE",
                 "REPLACEMENT_PROBE_FIXTURE"):
         ok("file", iid, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit="")
+    S = int(time.time())     # the fake clock: the leases lapse at S+1 and are read at S+10
     for iid in ("LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE", "LAPSED_THEN_SUPERSEDED_BY_B_PROBE_FIXTURE"):
-        ok("claim", iid, seat="BENCH", role_unit=A, ttl=1)
-    time.sleep(2.2)
-    ok("drop", "LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE", "--reason", "r", seat="BENCH", role_unit=B)
+        ok("claim", iid, seat="BENCH", role_unit=A, ttl=1, now=S)
+    ok("drop", "LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE", "--reason", "r", seat="BENCH", role_unit=B, now=S + 10)
     ok("supersede", "LAPSED_THEN_SUPERSEDED_BY_B_PROBE_FIXTURE", "--by", "REPLACEMENT_PROBE_FIXTURE",
-       seat="BENCH", role_unit=B)
+       seat="BENCH", role_unit=B, now=S + 10)
     assert "LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE" in {e["id"] for e in events("drop")}, events("drop")
 
 
