@@ -312,16 +312,51 @@ def _first_package_id(about):
     return norm_pid(n.text) if n is not None and n.text else None
 
 
-def mod_package_id(root, mod):
-    """The mod's own packageId: About.xml's top-level <packageId> (one under modDependencies is a dependency)."""
-    return _first_package_id(os.path.join(root, "src", "RimMandrake", mod, "About", "About.xml"))
-
-
+SRC_TIERS = ("RimMandrake", "RimStarWars", "RimUtinni")
 COMPOSE_UNREADABLE = (None, None)   # the composition file is there but cannot be read: which folder loads is unknown
 
 
 def compose_file(root):
     return os.path.join(root, "src", "RimMandrake", "Biomes.compose.json")
+
+
+def _composed_entry(root, mod):
+    """-> ('entry', entry_dict, manifest_dict) | ('none', None, None) | ('unreadable', None, None)."""
+    try:
+        with open(compose_file(root), encoding="utf-8") as f:
+            d = json.load(f)
+    except FileNotFoundError:
+        return "none", None, None
+    except (OSError, ValueError):
+        return "unreadable", None, None
+    try:
+        cw = d.get("compose_wave", 0)
+        for e in d.get("entries") or ():
+            if (e.get("key") == mod or e.get("source") == mod) and e.get("wave", 99) <= cw:
+                return "entry", e, d
+    except (AttributeError, TypeError):
+        return "unreadable", None, None
+    return "none", None, None
+
+
+def _src_dir(root, name):
+    return next((os.path.join(root, "src", t, name) for t in SRC_TIERS
+                 if os.path.isdir(os.path.join(root, "src", t, name))), os.path.join(root, "src", "RimMandrake", name))
+
+
+def _mod_src_dir(root, mod):
+    state, e, _ = _composed_entry(root, mod)
+    name = (e.get("source") or e.get("key") or mod) if state == "entry" else mod
+    return _src_dir(root, name)
+
+
+def _mod_src_rel(root, mod):
+    return os.path.relpath(_mod_src_dir(root, mod), root).replace(os.sep, "/")
+
+
+def mod_package_id(root, mod):
+    """The mod's own packageId: About.xml's top-level <packageId> (one under modDependencies is a dependency)."""
+    return _first_package_id(os.path.join(_mod_src_dir(root, mod), "About", "About.xml"))
 
 
 def composed_into(root, mod):
@@ -337,7 +372,7 @@ def composed_into(root, mod):
         return COMPOSE_UNREADABLE
     try:
         cw = d.get("compose_wave", 0)
-        if any(e.get("key") == mod and e.get("wave", 99) <= cw for e in d.get("entries") or ()):
+        if any((e.get("key") == mod or e.get("source") == mod) and e.get("wave", 99) <= cw for e in d.get("entries") or ()):
             return norm_pid((d.get("about") or {}).get("packageId")), d.get("target")
     except (AttributeError, TypeError):
         return COMPOSE_UNREADABLE
@@ -381,7 +416,7 @@ def _mod_folder(root, mod, mods_dir):
 
 def source_sha(root, mod):
     try:
-        r = own_cgroup.run(["git", "-C", root, "log", "-1", "--format=%h", "--", "src/RimMandrake/%s" % mod],
+        r = own_cgroup.run(["git", "-C", root, "log", "-1", "--format=%h", "--", _mod_src_rel(root, mod)],
                            capture_output=True, text=True, timeout=60)
         return r.stdout.strip() or None
     except (OSError, subprocess.SubprocessError):
@@ -390,9 +425,6 @@ def source_sha(root, mod):
 
 class ListUnreadable(Exception):
     """The repo mods of a small list could not be read: never a list of one (could not look)."""
-
-
-SRC_TIERS = ("RimMandrake", "RimStarWars", "RimUtinni")
 
 
 def _read_deps(about):
@@ -459,7 +491,8 @@ def list_repo_mods(root, mod, tier=None):
                 rec["composed"] = True
                 bdeps += rec["deps"]
         ours[bpid] = {"mod": shell or bpid, "deps": bdeps, "composed": True, "biomes": True}
-    me = next((p for p, rec in ours.items() if rec["mod"] == mod), None)
+    src_mod = os.path.basename(_mod_src_dir(root, mod))
+    me = next((p for p, rec in ours.items() if rec["mod"] in (mod, src_mod)), None)
     if tier is None:
         want = [me] if me else []
     else:
@@ -494,8 +527,8 @@ def list_repo_mods(root, mod, tier=None):
                             "target": target})
             else:
                 out.append({"pid": pid, "mod": rec["mod"], "composed": rec["composed"]})
-    if mod not in names:                        # a mod with no About.xml here still names itself
-        out.insert(0, {"pid": me, "mod": mod, "composed": bool(composed_into(root, mod))})
+    if mod not in names and src_mod not in names:                        # a mod with no About.xml here still names itself
+        out.insert(0, {"pid": me, "mod": src_mod, "composed": bool(composed_into(root, mod))})
     return out
 
 
@@ -518,11 +551,6 @@ def stamps_match(src_dir, dep_dir):
     return "ok", "its stamps and DLLs equal the source's" if src else "it ships no DLL"
 
 
-def _src_dir(root, name):
-    return next((os.path.join(root, "src", t, name) for t in SRC_TIERS
-                 if os.path.isdir(os.path.join(root, "src", t, name))), os.path.join(root, "src", "RimMandrake", name))
-
-
 def list_builds(root, mod, mods_dir, tier=None):
     """-> ({source folder: {pid, deployed_folder, current, why}} for each repo mod of the list but `mod`, None) or
     (None, why) when the list cannot be read. current: True when stamps_match reads ok, False when a stamp or DLL
@@ -532,9 +560,10 @@ def list_builds(root, mod, mods_dir, tier=None):
         mods = list_repo_mods(root, mod, tier)
     except ListUnreadable as e:
         return None, str(e)
+    src_mod = os.path.basename(_mod_src_dir(root, mod))
     out, folders = {}, {}
     for m in mods:
-        if m["mod"] == mod:
+        if m["mod"] in (mod, src_mod):
             continue
         key = (m["pid"], m.get("target") or m["mod"])
         if key not in folders:      # one search per folder: Baroque Biomes stands for every member
@@ -606,7 +635,7 @@ def identity(root, mod, tier=None, full=False, mods_dir=None, config=None, versi
         why.append("no game build read from %s" % version_txt)
     sha = mod_sha or source_sha(root, mod)
     if not sha:
-        why.append("no source sha for src/RimMandrake/%s" % mod)
+        why.append("no source sha for %s" % _mod_src_rel(root, mod))
     out = {"game": (host or socket.gethostname()).strip().lower(), "mod_sha": sha, "mod_hash": h, "game_build": gb,
            "active_mods": am, "deployed_folder": folder}
     # the build of each other repo mod of the list (design/specs/2026-11-29-deploy-small-list-mods): FlowWorks visit 14's
@@ -1310,14 +1339,21 @@ def walk_source(root, mod, walk):
     if not folder:
         return None, sha
     comp = composed_into(root, mod)
-    if comp and comp != COMPOSE_UNREADABLE:
-        # a composed member's DLL stamp is deployed at Biomes/<key>/Assemblies; the shell's own Assemblies holds only
-        # the shell's stamp (Pyrelands visit 2, 2026-11-21: read there, a deploy was owed forever)
-        folder = os.path.join(folder, "Biomes", mod)
+    if comp == COMPOSE_UNREADABLE:
+        return ("%s cannot be read, so which folder %s loads from is unknown: repair it and read again"
+                % (compose_file(root), mod)), sha
+    if comp:
+        # a composed member's DLL stamp is deployed at its dest_rel (Biomes/<key> or Biomes/_Kits/<key>)/Assemblies;
+        # the shell's own Assemblies holds only the shell's stamp (Pyrelands visit 2, 2026-11-21)
+        sys.path.insert(0, UTILS) if UTILS not in sys.path else None
+        import biomes_compose
+        state_e, e, _ = _composed_entry(root, mod)
+        sub = biomes_compose.dest_rel(e) if state_e == "entry" else os.path.join("Biomes", mod)
+        folder = os.path.join(folder, *sub.split("/"))
     inst = "" if walk.get("walk_game", "a") == "a" else " --instance %s" % _game_name(walk["walk_game"])
     # the stamps, then the DLL beside each: a deploy onto a running game wrote the new stamp beside the old, locked DLL,
     # and this read met (RIMMANDRAKE_KEEP_STAMP_OFF_A_DLL_THE_DEPLOY_COULD_NOT_WRITE)
-    state, why = stamps_match(os.path.join(root, "src", "RimMandrake", mod), folder)
+    state, why = stamps_match(_mod_src_dir(root, mod), folder)
     if state == "unreadable":
         return ("the walk folder's .srchash cannot be read (%s): deploy %s from the source at %s and read again" % (
             folder, mod, sha)), sha
@@ -1369,7 +1405,7 @@ def write_walk_reading(root, mod, savegame, mod_sha=None, rec=None, cache_dir=No
         if walk.get(k) is not None:
             r[k] = walk[k]
     if not r["mod_sha"]:
-        why.append("no source sha read for src/RimMandrake/%s" % mod)
+        why.append("no source sha read for %s" % _mod_src_rel(root, mod))
     if not walk.get("standin") and walk.get("walk_game") == "a" and r.get("active_mods"):
         cfg = _paths()[1]
         mc = active_mods(cfg)

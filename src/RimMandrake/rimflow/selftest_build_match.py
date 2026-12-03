@@ -149,9 +149,19 @@ def io_checks(tmp):
           "a folder holding a pipe is not hashed (and the reading does not wait on it)")
     bad = os.path.join(tmp, "Undecodable")
     write(os.path.join(bad, "About", "About.xml"), "x")
-    write(os.path.join(os.fsencode(bad), b"n\xff.xml").decode("utf-8", "surrogateescape"), "y")
-    hu = B.deployed_hash(bad, cache_dir=cache)
-    check(bool(hu) and hu == B.deployed_hash(bad), "a file name that is not UTF-8 hashes, cached and not: %s"
+    try:
+        write(os.path.join(os.fsencode(bad), b"n\xff.xml").decode("utf-8", "surrogateescape"), "y")
+        hu = B.deployed_hash(bad, cache_dir=cache)
+        hu2 = B.deployed_hash(bad)
+    except OSError as e:
+        if e.errno != errno.EILSEQ:
+            raise
+        # APFS refuses non-UTF-8 on disk; exercise _hash_files directly on a surrogate-escaped relative name
+        fake_files = [("About/About.xml", os.path.join(bad, "About", "About.xml")),
+                      (b"n\xff.xml".decode("utf-8", "surrogateescape"), os.path.join(bad, "About", "About.xml"))]
+        hu = B._hash_files(bad, fake_files, cache)
+        hu2 = B._hash_files(bad, fake_files, None)
+    check(bool(hu) and hu == hu2, "a file name that is not UTF-8 hashes, cached and not: %s"
           % (hu or "")[:20])
     # a link back to an ancestor under another spelling (drvfs folds case; realpath does not) is still a cycle
     ci_base = "/mnt/d/ClaudeWork/rimmandrake/build_match"
@@ -228,6 +238,45 @@ def io_checks(tmp):
     write(os.path.join(biomes, "Biomes", "Comp", "Assemblies", "Comp.dll.srchash"), "# project: comp\n# dll: cc\n")
     owed = B.walk_source(root2, "Comp", walk_c)[0]
     check(bool(owed) and "deploy" in owed, "a composed member whose deployed stamp differs owes a deploy: %r" % (owed,))
+    # a composed engine (group: engine) deploys at Biomes/_Kits/<key>/Assemblies, and an entry with key != source
+    # (Warscar -> Scarlands) resolves both its source folder and its Biomes/<key> folder
+    write(os.path.join(root2, "src", "RimMandrake", "Biomes.compose.json"), json.dumps({
+        "compose_wave": 2,
+        "entries": [
+            {"key": "Comp", "source": "Comp", "group": "biome", "wave": 1},
+            {"key": "EngMod", "source": "EngMod", "group": "engine", "wave": 2},
+            {"key": "Warscar", "source": "Scarlands", "group": "biome", "wave": 0},
+        ],
+        "about": {"packageId": "Mandrake.RM.Biomes"},
+        "target": "RimMandrake.Biomes",
+    }))
+    write(os.path.join(root2, "src", "RimMandrake", "EngMod", "About", "About.xml"), ABOUT % "mandrake.rm.engmod")
+    write(os.path.join(root2, "src", "RimMandrake", "EngMod", "Assemblies", "EngMod.dll.srchash"), "# dll: ee\n")
+    write(os.path.join(biomes, "Biomes", "_Kits", "EngMod", "Assemblies", "EngMod.dll.srchash"), "# dll: ee\n")
+    check(B.walk_source(root2, "EngMod", walk_c)[0] is None,
+          "a composed engine (Biomes/_Kits/<key>/Assemblies) whose stamp matches owes no deploy: %r"
+          % (B.walk_source(root2, "EngMod", walk_c)[0],))
+    write(os.path.join(root2, "src", "RimMandrake", "Scarlands", "About", "About.xml"), ABOUT % "mandrake.rm.scarlands")
+    write(os.path.join(root2, "src", "RimMandrake", "Scarlands", "Assemblies", "Scar.dll.srchash"), "# dll: ss\n")
+    write(os.path.join(biomes, "Biomes", "Warscar", "Assemblies", "Scar.dll.srchash"), "# dll: ss\n")
+    check(B.composed_into(root2, "Scarlands") == ("mandrake.rm.biomes", "RimMandrake.Biomes")
+          and B.mod_package_id(root2, "Warscar") == "mandrake.rm.scarlands"
+          and B.walk_source(root2, "Warscar", walk_c)[0] is None,
+          "a composed entry with key != source resolves both its source folder and Biomes/<key>")
+    # a mod under src/RimStarWars or src/RimUtinni resolves its packageId, deployed folder and DLL stamps
+    write(os.path.join(root2, "src", "RimStarWars", "SwMod", "About", "About.xml"), ABOUT % "mandrake.rsw.swmod")
+    write(os.path.join(root2, "src", "RimStarWars", "SwMod", "Assemblies", "SwMod.dll.srchash"), "# dll: new\n")
+    sw_dep = os.path.join(mods2, "SwMod")
+    write(os.path.join(sw_dep, "About", "About.xml"), ABOUT % "mandrake.rsw.swmod")
+    write(os.path.join(sw_dep, "Assemblies", "SwMod.dll.srchash"), "# dll: old\n")
+    check(B.mod_package_id(root2, "SwMod") == "mandrake.rsw.swmod"
+          and B._mod_folder(root2, "SwMod", mods2)[1] == sw_dep,
+          "a RimStarWars mod resolves its packageId and deployed folder")
+    sw_owed = B.walk_source(root2, "SwMod", {"deployed_folder": sw_dep})[0]
+    check(bool(sw_owed) and "deploy" in sw_owed,
+          "a RimStarWars mod with a stale deployed .srchash owes a deploy (never 'ships no DLL'): %r" % (sw_owed,))
+    check(bool(B.source_sha(B.REPO, "Cuisine")) and bool(B.source_sha(B.REPO, "Warscar")),
+          "source_sha resolves non-RimMandrake tiers (Cuisine) and composed key!=source (Warscar -> Scarlands)")
     # fourth GPT review (D:\ClaudeWork\rimmandrake\conductor\bm_gpt_review4.log, the job's own probes): a composition
     # file that is there but cannot be read must not send a composed mod to its stale standalone copy
     for bad_json in ("{not json", json.dumps({"compose_wave": 1, "entries": ["Comp"]})):
