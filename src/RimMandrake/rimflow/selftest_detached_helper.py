@@ -168,7 +168,7 @@ def test_launch_and_finish():
     argv = calls[0][0]
     j = " ".join(argv)
     check(argv[:3] == ["systemd-run", "--user", "--quiet"] and "claude_bounded.sh" in j, "argv: systemd-run + claude_bounded")
-    check(argv[argv.index("--model") + 1] == "opus" and "-p" in argv[argv.index("--"):], "argv: the model, -p")
+    check(argv[argv.index("--model") + 1] == DH._RL().launch_model("opus") and "-p" in argv[argv.index("--"):], "argv: the model, -p")
     check("RuntimeMaxSec=%d" % (1800 + DH.GRACE_S) in argv and "CLAUDE_SCOPE_RUNTIME_MAX=%d" % (1800 + DH.GRACE_S) in argv,
           "argv: wall time bounded twice (unit and scope)")
     check("--max-budget-usd" not in argv and argv[argv.index("--cap-usd") + 1] == "12",
@@ -1997,6 +1997,52 @@ def t_a_resume_whose_earlier_cap_cannot_be_read_is_refused():
               % (why, rc, text[:160]))
 
 
+def t_remote_host_launch_refuses_local_only_or_invalid_flags():
+    """`launch --host SteveDesktop` must refuse --resume, --clone, non-RM_ --env, missing --budget-usd, and negative
+    --budget-usd locally (rc 2) before probing the remote host or writing any run record."""
+    import contextlib
+    import io
+    real_inner, real_park = DH._launch_on_host, DH.PARK_READER
+    real_claim = DH.router_claim_refusal
+    real_state, real_pool = os.environ["RM_DISPATCHER_STATE"], os.environ.get("RM_DETACHED_POOL")
+    remote_calls = []
+
+    def spy_inner(*a, **k):
+        remote_calls.append((a, k))
+        return 0
+
+    DH._launch_on_host = spy_inner
+    DH.PARK_READER = lambda: {}
+    DH.router_claim_refusal = lambda *a, **k: None
+    os.environ["RM_DISPATCHER_STATE"] = tempfile.mkdtemp(prefix="host_flags_", dir=TMP)
+    os.environ["RM_DETACHED_POOL"] = tempfile.mkdtemp(prefix="host_pool_", dir=TMP)
+    try:
+        cases = (
+            (["--host", "SteveDesktop", "--budget-usd", "5", "--resume", "sess-local-1"], "--resume"),
+            (["--host", "SteveDesktop", "--budget-usd", "5", "--clone", "/tmp/local_clone"], "--clone"),
+            (["--host", "SteveDesktop", "--budget-usd", "5", "--env", "BAD_VAR=1"], "--env"),
+            (["--host", "SteveDesktop", "--budget-usd", "-5"], "--budget-usd"),
+            (["--host", "SteveDesktop"], "--budget-usd"),
+        )
+        for extra, word in cases:
+            remote_calls.clear()
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = DH.main(["launch", "--seat", "BENCH", "--item", "SOME_ITEM_TO_BUILD", "--brief", "b"] + extra)
+            out = buf.getvalue()
+            check(rc == 2 and remote_calls == [] and DH.record_units() == [] and word in out,
+                  "host-flags: %s refused locally before SSH/record (rc %s, calls %d, out %r)"
+                  % (extra, rc, len(remote_calls), out[:160]))
+    finally:
+        DH._launch_on_host, DH.PARK_READER = real_inner, real_park
+        DH.router_claim_refusal = real_claim
+        os.environ["RM_DISPATCHER_STATE"] = real_state
+        if real_pool is None:
+            os.environ.pop("RM_DETACHED_POOL", None)
+        else:
+            os.environ["RM_DETACHED_POOL"] = real_pool
+
+
 def t_an_offline_run_at_the_in_game_stage_names_no_game():
     """RIMMANDRAKE_FIX_OFFLINE_STEWARD_REFUSED_BY_GAME_A_WALK_HOLD (2026-11-21, 12:27 PM to 1:18 PM PST: eight launches of
     Pyrelands' offline steward run were refused by his walk hold on game a). Game a is stamped on an in-game run only:
@@ -2369,6 +2415,10 @@ def main():
         t_a_despite_load_launch_notes_the_item_in_the_ledger()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
         return 1 if FAILS else 0
+    if sys.argv[1:] == ["--host-flags-only"]:
+        t_remote_host_launch_refuses_local_only_or_invalid_flags()
+        print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+        return 1 if FAILS else 0
     t_live_builder_reloads_under_one_unit()
     test_clone_shape()
     test_refuse()
@@ -2408,6 +2458,7 @@ def main():
     t_a_resume_carries_the_earlier_cap()
     t_a_resume_with_a_cap_takes_the_stated_cap()
     t_a_resume_whose_earlier_cap_cannot_be_read_is_refused()
+    t_remote_host_launch_refuses_local_only_or_invalid_flags()
     t_an_offline_run_at_the_in_game_stage_names_no_game()
     t_a_kept_clone_is_returned_by_the_launch()
     t_a_return_that_keeps_again_is_refused_with_its_reason()

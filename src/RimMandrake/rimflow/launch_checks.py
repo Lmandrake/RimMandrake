@@ -101,7 +101,13 @@ def block_for(kind, mod=None, to=None, cmd=None, owner_event=None):
             raise ValueError("block_for certify: owner_event %r is not OWNER:<tsn>" % (owner_event,))
         return "%s\nmust-pass: %s\n" % (HEAD, GATE_PREVIEWS[kind] % {"mod": mod, "owner_event": owner_event})
     if kind == "advance":
+        if not isinstance(mod, str) or not _MOD.match(mod):
+            raise ValueError("block_for advance: mod %r is not a concept folder name" % (mod,))
+        if not isinstance(to, str) or not _MOD.match(to):
+            raise ValueError("block_for advance: to %r is not a stage name" % (to,))
         return "%s\nmust-pass: python3 src/RimMandrake/rimflow/maturation.py gate %s --to %s\n" % (HEAD, mod, to)
     if kind == "fix_red":
-        return "%s\nmust-fail: %s\n" % (HEAD, cmd)
+        if not isinstance(cmd, str) or not cmd.strip() or "\n" in cmd or "\r" in cmd:
+            raise ValueError("block_for fix_red: cmd %r is not a single-line command" % (cmd,))
+        return "%s\nmust-fail: %s\n" % (HEAD, cmd.strip())
     raise ValueError("block_for: unknown kind %r" % (kind,))

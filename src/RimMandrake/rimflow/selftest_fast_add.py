@@ -331,6 +331,80 @@ def t_status_is_not_done_while_a_part_is_missing():
     rc, lines, _ = status_of(root, iid, tickets_with("abcdef1234"))
     check(rc == 1, "an UNRUN row without its command does not count")
 
+    # A recorded FAIL or UNMEASURED live row in early_rows.jsonl must NOT count as done
+    for tag, bad_row in (
+        ("fail", {"item": iid, "test": "sc_crate", "verdict": "FAIL", "outcome": "MOD FAILURE"}),
+        ("unmeasured", {"item": iid, "test": "sc_crate", "verdict": "UNMEASURED", "outcome": "COULD NOT LOOK"}),
+    ):
+        root_bad = fake_root("part_live_" + tag)
+        opened(root_bad)
+        five_parts(root_bad, iid, skip="live")
+        FA.record(root_bad, iid, bar_id="bar_crate")
+        # Clear station so word_of reflects live_pass vs offline_green directly
+        rec_p = os.path.join(root_bad, FA.rec_rel(iid))
+        rec_doc = json.load(open(rec_p, encoding="utf-8"))
+        rec_doc["parts"].pop("station", None)
+        rec_doc["parts"].pop("station_file", None)
+        wjson(rec_p, rec_doc)
+        with open(os.path.join(root_bad, "design", "concepts", "Crate", "version", "in_game", "early_rows.jsonl"), "a") as f:
+            f.write(json.dumps(bad_row) + "\n")
+        miss_bad, facts_bad = FA.parts(root_bad, FA.read_record(root_bad, iid))
+        check(any(m.startswith("MISSING live:") for m in miss_bad),
+              "a %s early_rows entry is still MISSING live: %s" % (tag, miss_bad))
+        check(facts_bad["live_pass"] is False,
+              "a %s early_rows entry never sets live_pass True: %s" % (tag, facts_bad))
+
+    # A PASS followed by a newer FAIL in append-only early_rows.jsonl is NOT done (nor rescued by stale UNRUN)
+    root_reg = fake_root("part_live_regressed")
+    opened(root_reg)
+    five_parts(root_reg, iid)
+    with open(os.path.join(root_reg, "design", "concepts", "Crate", "version", "in_game", "early_rows.jsonl"), "a") as f:
+        f.write(json.dumps({"item": iid, "test": "sc_crate", "verdict": "FAIL", "outcome": "MOD FAILURE"}) + "\n")
+    with open(os.path.join(root_reg, "design", "concepts", "Crate", "version", "in_game", "unrun.jsonl"), "a") as f:
+        f.write(json.dumps({"item": iid, "check": "sc_crate", "command": "python.exe crate.py"}) + "\n")
+    rc, lines, _ = status_of(root_reg, iid, tickets_with("abcdef1234"))
+    check(rc == 1 and any(ln.startswith("MISSING live:") for ln in lines),
+          "a newer FAIL after an earlier PASS is NOT done (rc %s: %s)" % (rc, lines))
+
+    # A FAIL followed by a newer PASS in early_rows.jsonl IS done and sets live_pass True
+    root_fixed = fake_root("part_live_repaired")
+    opened(root_fixed)
+    five_parts(root_fixed, iid, skip="live")
+    early_p = os.path.join(root_fixed, "design", "concepts", "Crate", "version", "in_game", "early_rows.jsonl")
+    with open(early_p, "a") as f:
+        f.write(json.dumps({"item": iid, "test": "sc_crate", "verdict": "FAIL", "outcome": "MOD FAILURE"}) + "\n")
+        f.write(json.dumps({"item": iid, "test": "sc_crate", "verdict": "PASS", "outcome": "SUCCESS"}) + "\n")
+    rc, lines, _ = status_of(root_fixed, iid, tickets_with("abcdef1234"))
+    _, facts_fixed = FA.parts(root_fixed, FA.read_record(root_fixed, iid))
+    check(rc == 0 and facts_fixed["live_pass"] is True,
+          "a newer PASS after an earlier FAIL counts as done and live_pass (rc %s: %s)" % (rc, lines))
+
+    # When two live rows belong to the fast add and only one passed, live_pass stays False
+    root_two = fake_root("part_two_live")
+    opened(root_two)
+    five_parts(root_two, iid)
+    tt_p = os.path.join(root_two, "design", "concepts", "Crate", "version", "test_table.json")
+    tt_doc = json.load(open(tt_p, encoding="utf-8"))
+    tt_doc["tests"]["sc_crate_2"] = {"id": "sc_crate_2", "kind": "live_minimal", "stage": "6",
+                                     "command": "python.exe crate2.py", "fast_add": iid}
+    wjson(tt_p, tt_doc)
+    miss_two, facts_two = FA.parts(root_two, FA.read_record(root_two, iid))
+    check(any(m.startswith("MISSING live:") for m in miss_two) and facts_two["live_pass"] is False,
+          "partial live pass across multiple rows leaves live_pass False and MISSING live: %s %s" % (miss_two, facts_two))
+
+    # An offline row with a blank command never counts as green
+    root_blank = fake_root("part_blank_cmd")
+    opened(root_blank)
+    five_parts(root_blank, iid)
+    tt_b = os.path.join(root_blank, "design", "concepts", "Crate", "version", "test_table.json")
+    tt_b_doc = json.load(open(tt_b, encoding="utf-8"))
+    tt_b_doc["tests"]["T_CRATE"]["command"] = "   "
+    tt_b_doc["tests"]["T_CRATE"]["runs_today"]["command"] = "   "
+    wjson(tt_b, tt_b_doc)
+    rc_b, lines_b, _ = status_of(root_blank, iid, tickets_with("abcdef1234"))
+    check(rc_b == 1 and any(ln.startswith("MISSING offline:") for ln in lines_b),
+          "an offline row with a blank command is MISSING offline (rc %s: %s)" % (rc_b, lines_b))
+
 
 def t_status_is_done_when_all_five_parts_hold():
     iid = "RIMMANDRAKE_BREAK_CRATE_UNDER_HEAVY_SITTER_WITH_CREAK"

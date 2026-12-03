@@ -168,6 +168,27 @@ def t_could_not_look_is_not_an_empty_list():
         raise RuntimeError("no ledger")
     rc = LH().main(["counts"], read=boom)
     chk(lambda: rc == 2, "a read that fails exits 2")
+    import list_dispatch as LD
+    old_led = os.environ.get("RIMFLOW_LEDGER")
+    old_cfg = LD.load_cfg
+    try:
+        os.environ["RIMFLOW_LEDGER"] = os.path.join(X["top"], "no_such_ledger_dir", "events.jsonl")
+        LD.load_cfg = lambda: {"shape_from": "2026-11-17T00:00:00Z"}
+        rc_missing = LH().main(["place"])
+        chk(lambda: rc_missing == 2, "place with a missing ledger exits 2, never 0 (got %s)" % rc_missing)
+        empty_led = os.path.join(X["top"], "empty_ledger", "events.jsonl")
+        os.makedirs(os.path.dirname(empty_led), exist_ok=True)
+        open(empty_led, "w").close()
+        os.environ["RIMFLOW_LEDGER"] = empty_led
+        LD.load_cfg = lambda: {"shape_from": "not-a-timestamp"}
+        rc_bad_date = LH().main(["place"])
+        chk(lambda: rc_bad_date == 2, "place with an unparseable shape_from on an empty ledger exits 2 (got %s)" % rc_bad_date)
+    finally:
+        LD.load_cfg = old_cfg
+        if old_led is None:
+            os.environ.pop("RIMFLOW_LEDGER", None)
+        else:
+            os.environ["RIMFLOW_LEDGER"] = old_led
 
 
 def t_a_home_never_launches_or_closes():

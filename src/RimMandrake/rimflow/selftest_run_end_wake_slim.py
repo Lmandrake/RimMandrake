@@ -111,6 +111,28 @@ def t_a_compacted_window_reads_it_whole():
     after = state_part(one_wake("W4", readers(), tx(t, 40000)))
     check(all(h.split()[0] in after for h in HELD) and "unchanged since" not in after,
           "a-compacted-window-reads-it-whole: a window whose context fell since its last wake prints every row", after)
+    tb = tx(os.path.join(TMP, "w4b.jsonl"), 300000)
+    one_wake("W4b", readers(), tb)
+    with open(tb, "a") as f:
+        f.write(json.dumps({"type": "system", "subtype": "compact_boundary"}) + "\n")
+        f.write(json.dumps({"type": "user", "isCompactSummary": True, "message": {"content": "summary"}}) + "\n")
+    after_boundary = state_part(one_wake("W4b", readers(), tb))
+    check(all(h.split()[0] in after_boundary for h in HELD) and "unchanged since" not in after_boundary,
+          "a-compacted-window-reads-it-whole: a compact_boundary with no assistant turn after it prints every row",
+          after_boundary)
+    ts = tx(os.path.join(TMP, "w4c.jsonl"), 300000)
+    with open(ts, "a") as f:
+        f.write(json.dumps({"type": "assistant", "isSidechain": True,
+                            "message": {"usage": {"input_tokens": 1000, "cache_read_input_tokens": 0,
+                                                  "cache_creation_input_tokens": 0}}}) + "\n")
+        f.write(json.dumps({"type": "assistant", "isApiErrorMessage": True,
+                            "message": {"usage": {"input_tokens": 0, "cache_read_input_tokens": 0,
+                                                  "cache_creation_input_tokens": 0}}}) + "\n")
+    one_wake("W4c", readers(), ts)
+    after_sidechain = state_part(one_wake("W4c", readers(), tx(ts, 40000)))
+    check(all(h.split()[0] in after_sidechain for h in HELD) and "unchanged since" not in after_sidechain,
+          "a-compacted-window-reads-it-whole: sidechain and zero-usage API-error turns do not hide a compaction",
+          after_sidechain)
     blind = state_part(one_wake("W5", readers(), None))
     again = state_part(one_wake("W5", readers(), None))
     check(all(h.split()[0] in again for h in HELD) and all(h.split()[0] in blind for h in HELD),

@@ -51,6 +51,15 @@ def main():
           and r["ok"] and len(r["did_not_run"]) == 1, "run: the runner gets the contract's call; an OSError did not run")
     check(LC.block_for("advance", mod="M", to="preflight").endswith("maturation.py gate M --to preflight\n"),
           "block: advance names the gate verb")
+    for bad_kind, bad_kw in (("advance", {}), ("advance", {"mod": "M"}), ("advance", {"mod": "../x", "to": "preflight"}),
+                             ("advance", {"mod": "M", "to": "a b"}), ("fix_red", {}), ("fix_red", {"cmd": "   "}),
+                             ("fix_red", {"cmd": "true\nfalse"})):
+        try:
+            got = LC.block_for(bad_kind, **bad_kw)
+            ok = False
+        except ValueError:
+            got, ok = None, True
+        check(ok, "block: %s %r raises ValueError rather than writing a half block (got %r)" % (bad_kind, bad_kw, got))
     import ops_watch
     b = ops_watch.red_launch_checks({"x": {"tests": ["src/RimMandrake/rimflow/selftest_x.py"]}})
     check(b == "## launch-checks\nmust-fail: python3 src/RimMandrake/Utils/run_selftests.py --only "

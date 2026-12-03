@@ -237,6 +237,8 @@ def cgroup_pids(unit, runner=subprocess.run, fs="/sys/fs/cgroup"):
     cg = (r.stdout or "").strip()
     if not cg:
         return []
+    if not os.path.isdir(fs):
+        raise CouldNotLook("control group root %s is absent" % fs)
     out = []
 
     def bad(e):
@@ -250,6 +252,8 @@ def cgroup_pids(unit, runner=subprocess.run, fs="/sys/fs/cgroup"):
                 out += [int(x) for x in fh.read().split()]
         except FileNotFoundError:
             continue
+        except ValueError as e:
+            raise CouldNotLook("control group of %s: %s" % (unit, e))
         except OSError as e:
             if e.errno == 19:       # ENODEV: the group was removed under the read
                 continue
@@ -266,6 +270,8 @@ def read_proc(pid, proc="/proc"):
             rest = fh.read().rsplit(")", 1)[1].split()
         return {"argv": argv, "ppid": int(rest[1])}
     except (FileNotFoundError, ProcessLookupError):
+        if not os.path.isdir(proc):
+            raise CouldNotLook("process table %s is absent" % proc)
         return ENDED
     except (OSError, ValueError, IndexError) as e:
         raise CouldNotLook("process %d: %s" % (pid, e))
