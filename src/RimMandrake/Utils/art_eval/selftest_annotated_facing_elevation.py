@@ -29,13 +29,13 @@ def sprite(name):
     return subprocess.check_output(["git", "show", f"HEAD:{relative.as_posix()}"], cwd=ROOT)
 
 
-def staged_truth(review, files, north, texpath):
+def staged_truth(review, files, texpath, **staged):
     context = review["facing_truth"]
     spec = {
         "subject": review["subject"],
         "template": "creature",
         "target_texpath": texpath,
-        "images": dict(files, north=north),
+        "images": dict(files, **staged),
     }
     with patch.object(runner, "facing_context",
                       return_value=(context["view"], context["plan"], "Karrask rear review")):
@@ -68,7 +68,7 @@ def t_reviewed_rear_uses_claw_row(review, files):
 
 def t_staged_rear_uses_claw_row(review, files, north, installed):
     north.write_bytes(files["north"].read_bytes())
-    result = staged_truth(review, files, north, review["facing_truth"]["texpath"])
+    result = staged_truth(review, files, review["facing_truth"]["texpath"], north=north)
     assert result["verdict"] == "ok" and not result["feet_off"], result
     assert result["ratios"]["d_north"] == installed["ratios"]["d_north"], result
     print("PASS staged-rear-uses-claw-row")
@@ -79,10 +79,17 @@ def t_stale_or_unrelated_row_is_ignored(review, files, north):
     payload = files["north"].read_bytes()
     for texpath, png in (("Other/Other", payload), (review["facing_truth"]["texpath"], payload + b"changed")):
         north.write_bytes(png)
-        result = staged_truth(review, files, north, texpath)
+        result = staged_truth(review, files, texpath, north=north)
         assert result["verdict"] == "FLAG" and result["feet_off"].get("north", 0) > F.FEET_TOL, result
         assert any(f["facing"] == "north" and f["key"] == "d_north" for f in result["flags"]), result
     print("PASS stale-or-unrelated-row-is-ignored")
+
+
+def t_unrelated_facing_ignores_claw_row(review, files, south):
+    south.write_bytes(files["north"].read_bytes())
+    result = staged_truth(review, files, review["facing_truth"]["texpath"], south=south)
+    assert result["feet_off"].get("south", 0) > F.FEET_TOL, result
+    print("PASS unrelated-facing-ignores-claw-row")
 
 
 def main():
@@ -100,6 +107,7 @@ def main():
         baseline = t_reviewed_rear_uses_claw_row(review, files)
         t_staged_rear_uses_claw_row(review, files, folder / "north.png", baseline)
         t_stale_or_unrelated_row_is_ignored(review, files, folder / "north.png")
+        t_unrelated_facing_ignores_claw_row(review, files, folder / "south.png")
 
 
 if __name__ == "__main__":
