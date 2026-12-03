@@ -323,6 +323,25 @@ def main() -> int:
     jm = F.judge(dict(narrow, south=dict(narrow["south"], feet=1)), cal, "elevation", "quadruped")   # south: top-down
     check(jm["views"]["south"] != jm["views"]["north"] and not any(x["key"] == "nsw" for x in jm["flags"]),
           "N:S width: not compared when S and N are drawn from different views", jm)
+    # a rescale offered for a N:S width flag must clear it: the shared S+N factor (common_factor) keeps N:S width by
+    # construction, so it never may stand in for a refused widen (RM_Doss and 48 more repo rows, 2026-12-03).
+    # Swept: north width 40..76 px, north and south heights 50..77 px on one 170 x 60 px east.
+    swept, left = 0, []
+    for nw in range(40, 80, 4):
+        for nh in range(50, 80, 3):
+            for sh in range(50, 80, 3):
+                m = {"east": east_b, "south": F.silhouette(legged(100, sh)), "north": F.silhouette(legged(nw, nh))}
+                j = F.judge(m, cal, "elevation", "quadruped")
+                fx = j["fixes"]
+                if not any(x["key"] == "nsw" for x in j["flags"]) or \
+                        any(fx.get(f, {}).get("action") == "regenerate" for f in ("south", "north")):
+                    continue
+                swept += 1
+                after = j["ratios"]["nsw"] * fx.get("north", {}).get("scale", 1.0) / fx.get("south", {}).get("scale", 1.0)
+                if not nsw_lo <= after <= nsw_hi:
+                    left.append((nw, nh, sh, round(after, 3), fx))
+    check(swept > 0 and not left, f"N:S width: every rescale offered for a N:S width flag clears it ({swept} swept)",
+          f"{len(left)} leave it outside {nsw_lo:.2f}-{nsw_hi:.2f}, e.g. {left[:1]}")
     # real art: the Brathek north before the 2026-12-02 enlargement flags, the installed one passes
     import subprocess
     import tempfile

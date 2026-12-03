@@ -512,7 +512,7 @@ def common_factor(r: dict, q: dict, m: dict, flags: list, fixes: dict) -> dict |
     the factor nearest the plan's p75 target that passes, else the mildest that passes. -> {facing: fix} or None."""
     if not any(x["action"] == "regenerate" and f in ("south", "north") for f, x in fixes.items()):
         return None
-    if any(fl["key"] == "ns" for fl in flags):     # one shared factor leaves N:S exactly where it was
+    if any(fl["key"] in ("ns", "nsw") for fl in flags):   # one shared factor leaves N:S height and width where they were
         return None
     if "east" in fixes or not all(f"d_{f}" in r and f"w_{f}" in r for f in ("south", "north")):
         return None
