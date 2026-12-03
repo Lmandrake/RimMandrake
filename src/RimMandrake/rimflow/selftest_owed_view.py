@@ -117,6 +117,26 @@ def t_take_check_reads_red_on_a_passed_conductor_wait():
     assert rc == 1, rc
     assert O.take_check_main(world=world(took), lane_dir=d, now=NOW) == 0
     assert O.take_check_main(world=world(took), lane_dir=os.path.join(tmp, "absent"), now=NOW) == 2, "could not look"
+    voided = item("VOIDED", wait_until="2026-11-23T08:00:00Z", wait_at="2026-11-22T08:00:00Z", window_note=None)
+    st_void = {"VOIDED": [{"at": t_took, "unit": "u_void", "failed": None, "void": "killed"}]}
+    assert [i.id for i in O.take_late(world(voided), st_void, "BENCH", NOW)] == ["VOIDED"], "voided attempt spends nothing"
+    saved_led, saved_ev = os.environ.get("RIMFLOW_LEDGER"), O.model.EVENTS
+    try:
+        os.environ["RIMFLOW_LEDGER"] = os.path.join(tmp, "no_ledger_here", "events.jsonl")
+        assert O.take_check_main(world=None, lane_dir=d, now=NOW) == 2, "missing ledger is could-not-look (2), never 0"
+        hp = os.path.join(tmp, "handoff.md")
+        with open(hp, "w") as f:
+            f.write("# HANDOFF\n- `RIMMANDRAKE_OWED_ACT_TEST` — proposed; NEXT: tell him\n")
+        assert O.check_pointers_main(hp) == 2, "check-pointers with missing ledger is could-not-look (2), never 1"
+        import subprocess
+        r = subprocess.run([sys.executable, O.__file__], env=dict(os.environ), capture_output=True, text=True, timeout=30)
+        assert r.returncode == 2 and "OWED 0" not in r.stdout, (r.returncode, r.stdout, r.stderr)
+    finally:
+        O.model.EVENTS = saved_ev
+        if saved_led is None:
+            os.environ.pop("RIMFLOW_LEDGER", None)
+        else:
+            os.environ["RIMFLOW_LEDGER"] = saved_led
 
 
 def main():

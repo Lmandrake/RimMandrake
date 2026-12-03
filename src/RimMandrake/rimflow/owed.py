@@ -130,7 +130,7 @@ def take_late(world, attempts, seat="BENCH", now=None):
         if e is None or e > now or window_act(i):
             continue
         ran = [a for a in (attempts.get(i.id) or []) if isinstance(a, dict) and not a.get("failed")
-               and (a.get("at") or 0) >= e]
+               and not a.get("void") and (a.get("at") or 0) >= e]
         if not ran:
             out.append(i)
     return out
@@ -222,6 +222,18 @@ def view(world, seat="BENCH", now=None, show_all=False, stops=None, asks=None):
     return [head] + [ln for _, ln in keep] + ["… %d more: %s" % (more, ALL_CMD)]
 
 
+def _replay_live(bind_env=False):
+    """Replay the live ledger; raise FileNotFoundError when neither events.jsonl nor events/ exists."""
+    if bind_env and os.environ.get("RIMFLOW_LEDGER"):   # a throwaway ledger, as cli._bind_paths reads it (shards beside it)
+        model.EVENTS = os.environ["RIMFLOW_LEDGER"]
+    led = os.path.dirname(model.EVENTS)
+    if not (os.path.exists(model.EVENTS) or os.path.isdir(os.path.join(led, model.SHARD_DIR))):
+        # no ledger at all is could-not-look, never "OWED 0" (a hook run with CLAUDE_PROJECT_DIR elsewhere replayed
+        # an empty world and said 0; found by RIMMANDRAKE_SLIM_OPERATIONS_START_PACKAGE_HALF_IS_UNRELATED)
+        raise FileNotFoundError("no ledger at %s" % led)
+    return model.replay()
+
+
 def safe_banner(seat="BENCH"):
     """-> the first line from the live ledger, or a `did not run` line: a per-prompt caller must never fail."""
     return safe_banner_and_ids(seat)[0]
@@ -231,12 +243,7 @@ def safe_banner_and_ids(seat="BENCH"):
     """-> (first line, the seat's open owed ids or None when the ledger could not be read), from one replay: the
     per-prompt hook needs both (the banner, and what tracks a promise in promise_scan)."""
     try:
-        led = os.path.dirname(model.EVENTS)
-        if not (os.path.exists(model.EVENTS) or os.path.isdir(os.path.join(led, model.SHARD_DIR))):
-            # no ledger at all is could-not-look, never "OWED 0" (a hook run with CLAUDE_PROJECT_DIR elsewhere replayed
-            # an empty world and said 0; found by RIMMANDRAKE_SLIM_OPERATIONS_START_PACKAGE_HALF_IS_UNRELATED)
-            raise FileNotFoundError("no ledger at %s" % led)
-        w = model.replay()
+        w = _replay_live()
         act, wait = split(w, seat)
         return banner(w, seat), [i.id for i in act + wait]
     except Exception as e:                      # noqa: BLE001 - said, never silent
@@ -247,10 +254,7 @@ def safe_banner_and_items(seat="BENCH"):
     """-> (first line, {open owed id: (title, caused_by)} or None when the ledger could not be read): what
     promise_scan.covered reads, so a promise an open owed item already tracks is not said again."""
     try:
-        led = os.path.dirname(model.EVENTS)
-        if not (os.path.exists(model.EVENTS) or os.path.isdir(os.path.join(led, model.SHARD_DIR))):
-            raise FileNotFoundError("no ledger at %s" % led)
-        w = model.replay()
+        w = _replay_live()
         act, wait = split(w, seat)
         return banner(w, seat), {i.id: (i.title or "", i.caused_by or "") for i in act + wait}
     except Exception as e:                      # noqa: BLE001 - said, never silent
@@ -328,10 +332,8 @@ def check_pointers_main(path):
     except (OSError, UnicodeDecodeError) as e:
         print("check-pointers could not look: %s unreadable (%s)" % (path, e))
         return 2
-    if os.environ.get("RIMFLOW_LEDGER"):        # a throwaway ledger, as cli._bind_paths reads it (shards beside it)
-        model.EVENTS = os.environ["RIMFLOW_LEDGER"]
     try:
-        world = model.replay()
+        world = _replay_live(bind_env=True)
     except Exception as e:                      # noqa: BLE001 - said, never silent
         print("check-pointers could not look: the ledger did not replay (%s: %s)" % (type(e).__name__, e))
         return 2
@@ -366,9 +368,7 @@ def take_check_main(world=None, lane_dir=None, now=None, seat="BENCH"):
     lane's state.json unreadable; nothing was judged)."""
     try:
         if world is None:
-            if os.environ.get("RIMFLOW_LEDGER"):
-                model.EVENTS = os.environ["RIMFLOW_LEDGER"]
-            world = model.replay()
+            world = _replay_live(bind_env=True)
         attempts = _lane_attempts(lane_dir)
     except Exception as e:                      # noqa: BLE001 - said, never silent
         print("take-check could not look: %s: %s" % (type(e).__name__, e))
@@ -392,5 +392,9 @@ if __name__ == "__main__":
               "is take_check.py). The Dispatcher "
               "files no owed item (design/specs/2026-11-23-owed-sources-retired/boundary.md)" % " ".join(sys.argv[1:]))
         sys.exit(2)
-    w = model.replay()
+    try:
+        w = _replay_live(bind_env=True)
+    except Exception as e:                      # noqa: BLE001 - said, never silent
+        print("owed.py could not look: %s: %s" % (type(e).__name__, e))
+        sys.exit(2)
     print("\n".join(view(w, show_all="--all" in sys.argv)))
