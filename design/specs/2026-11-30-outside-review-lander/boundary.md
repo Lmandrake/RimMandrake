@@ -60,7 +60,10 @@ tests run the real program on real git, a local bare origin with real branches.
 - **a-landed-branch-is-skipped.** A records-only branch whose join changes no file is `landed` and is skipped. A
   waiting branch whose new record lines are all on main is `landed` too (a reader landed it or refused its change
   by hand); its flag line does not decide, because the flag goes with the change that a reader may refuse. A waiting
-  branch with no record line is decided by its flag lines. A second beat on the same origin publishes nothing.
+  branch with no record line is decided by its flag lines only when its tip was made before door order 19
+  (2026-12-03T06:05Z). From then the worker on macOS lands its own flag lines before its change, so a later tip reads
+  `landed` only when its change is on main too: each line that it adds to a file is a line of main's file. A second
+  beat on the same origin publishes nothing.
 - **a-reader-receipt-disposes-of-one-tip.** After a manual landing or refusal, a reader can commit
   `infrastructure/state/outside_review_receipts/<full tip>.txt` on main. Its single line is
   `landed outside-review/<name>` or `refused outside-review/<name>`. The plan reports that disposition for that

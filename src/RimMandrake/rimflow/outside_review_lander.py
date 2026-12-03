@@ -46,6 +46,9 @@ PUBLISH_RERUN_WORDS = "nothing was lost; re-run"   # publish's own words for a r
 RACE_PAUSE_S = 2   # a pause, not a limit: lets the other writer finish its ref update before the one retry
 
 RECEIPTS = "infrastructure/state/outside_review_receipts"
+# Door order 19 (2026-12-02 22:05 PST): from then the worker on macOS lands its own flag lines before its change. A
+# flag line on main shows a reader's act only for a tip committed before that moment.
+FLAGS_SHOW_A_READER_UNTIL = 1796277900   # 2026-12-03T06:05:00Z
 
 
 class CouldNotLook(Exception):
@@ -223,6 +226,27 @@ def log_entries(block):
     return [e for e in out if e.strip()]
 
 
+def change_on_main(root, main, b, foreign):
+    """-> True when the branch's change to its foreign paths is on main: each line that the tip adds to a file (a line
+    its base lacks) is a line of main's file, and a file the tip deletes is gone from main. Main may move on around a
+    landed change; a later edit of an added line reads False, and the branch then waits, which a receipt clears."""
+    for path in foreign:
+        tip_text = blob(root, b["tip"], path)
+        main_text = blob(root, main, path)
+        if tip_text is None:
+            if main_text is not None:
+                return False
+            continue
+        if main_text is None:
+            return False
+        base_text = blob(root, b["base"], path)   # None: the tip made the file, so each of its lines is added
+        base_lines = set() if base_text is None else set(x.rstrip() for x in base_text.split("\n"))
+        main_lines = set(x.rstrip() for x in main_text.split("\n"))
+        if any(x.rstrip() not in main_lines for x in tip_text.split("\n") if x.rstrip() not in base_lines):
+            return False
+    return True
+
+
 def plan(root, fetch=True, main="origin/main"):
     """-> the plan dict: status, branches (each with its class and why), writes {path: text}, log (how it was taken)."""
     if fetch:
@@ -236,7 +260,7 @@ def plan(root, fetch=True, main="origin/main"):
         return out
     main = out["main"]
     paths = set(JOINED) | {LOG}
-    read = [read_branch(root, main, n, t) for n, t, _ in rows]
+    read = [dict(read_branch(root, main, n, t), time=ct) for n, t, ct in rows]
     for b in read:
         paths |= set(b["files"])
     main_text = {p: blob(root, main, p) for p in sorted(paths)}
@@ -259,7 +283,11 @@ def plan(root, fetch=True, main="origin/main"):
             src = RECORDS if RECORDS in b["files"] and new_lines(*b["files"][RECORDS])[0] else FLAGS
             recs = new_lines(*b["files"][src])[0] if src in b["files"] else []
             main_recs = set(lines(cur.get(src)))
-            if recs and all(x in main_recs for x in recs):
+            # flag lines alone no longer show a reader's act: since door order 19 the worker on macOS lands its own
+            # flags before its change (Archmagi 2026-12-03, pipeline-o17-batches-13-15), so a later tip's change
+            # must be on main too
+            reader_flags = src == RECORDS or b["time"] < FLAGS_SHOW_A_READER_UNTIL
+            if recs and all(x in main_recs for x in recs) and (reader_flags or change_on_main(root, main, b, foreign)):
                 row["class"], row["why"] = "landed", "its record lines are on main; its change is a reader's call"
             else:
                 row["class"], row["why"] = "waits", "changes %s" % ", ".join(foreign)

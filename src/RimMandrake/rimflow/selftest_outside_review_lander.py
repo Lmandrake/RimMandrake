@@ -205,8 +205,23 @@ def t_a_landed_branch_is_skipped():
         git(w.rev, "commit", "-q", "-m", "a reader lands C's flag line on main")
         git(w.rev, "push", "-q", "origin", "HEAD:main")
         code, r = w.tick()
-        check(by(r, "C")["class"] == "landed", "a waiting branch with no record line is decided by its flag lines",
-              by(r, "C"))
+        check(by(r, "C")["class"] == "waits", "a flag-only branch whose flag line is on main and whose change is "
+              "off main waits (the worker on macOS lands its own flags first; Archmagi, 2026-12-03)", by(r, "C"))
+        until = L.FLAGS_SHOW_A_READER_UNTIL
+        L.FLAGS_SHOW_A_READER_UNTIL = 2 ** 40
+        try:
+            code, r = w.tick()
+        finally:
+            L.FLAGS_SHOW_A_READER_UNTIL = until
+        check(by(r, "C")["class"] == "landed", "a tip made before door order 19 is still decided by its flag lines "
+              "alone (a reader landed them)", by(r, "C"))
+        put(w.rev, "src/x.py", "x = 3\n")
+        git(w.rev, "add", "--", "src/x.py")
+        git(w.rev, "commit", "-q", "-m", "a reader lands C's change on main")
+        git(w.rev, "push", "-q", "origin", "HEAD:main")
+        code, r = w.tick()
+        check(by(r, "C")["class"] == "landed", "a waiting branch with no record line is decided by its flag lines "
+              "and its change on main", by(r, "C"))
         check(len(w.pubs) == n, "and nothing is published for the flag-only landed branch", w.pubs)
     finally:
         w.done()
