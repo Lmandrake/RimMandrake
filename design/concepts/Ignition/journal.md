@@ -2,12 +2,12 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stage 3, offline build, since 2026-12-02 5:41 PM PST (`version/stage_record.json`).
+- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-02 6:37 PM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
   flagship, ash implementation, local fire weather and the black-ground retreat decision.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-02 5:41 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-02 6:37 PM PST).
 
 ## History
 
@@ -53,4 +53,17 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - Program exit: True
 - Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-12-01 11:56 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** [Pipeline readiness](version/readiness.md). Build and game readings are owed on later cards.
+- Record: `version/stage_record.json`.
+
+### 2026-12-02 6:37 PM PST, stage change: Offline build (Stage 3) to Blind challenge, tests first (Stages 4 and 5) (by RUNNER)
+
+- Why: Offline build complete: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-ignition-eighteen-1796262163, which goes on
+- Checks passed: order, by, version, hold, every_bar_has_a_check_that_runs, table_version, one_round, judge_certificate.
+- Steward confirms: the program's reading of the exit on 88a1be1b8027: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-ignition-eighteen-1796262163, which goes on
+- Card: offline_build
+- Card by: program
+- Card commit: 88a1be1b80279d4c09fec2a3a9e5be6a54202ad9
+- Blind cycle 1 of this visit (1 in all).
+- Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-02 5:41 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-02 5:41 PM PST).
 - Record: `version/stage_record.json`.
