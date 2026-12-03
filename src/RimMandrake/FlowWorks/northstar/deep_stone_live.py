@@ -56,6 +56,40 @@ def job_gate(probe, order):
     return True, "ordered"
 
 
+def map_stone_verdict(ds, surf):
+    """DS_map_has_deep_stone -> (status, cls, rock, chunk, on_surface).
+    An unreadable deepstone report (missing 'DEEPSTONE ' prefix) or a surface report showing no rock walls
+    cannot judge the map -> UNMEASURED/HARNESS; explicit 'DEEPSTONE none' or a deep rock present on the surface -> FAIL/MOD."""
+    ds_s = str(ds or "")
+    surf_s = str(surf or "")
+    if not ds_s.startswith("DEEPSTONE "):
+        return "UNMEASURED", "HARNESS", None, None, None
+    tokens = ds_s.split("DEEPSTONE ", 1)[1].split()
+    rock = tokens[0] if tokens else None
+    chunk = ds_s.split("chunk=", 1)[1].split()[0] if "chunk=" in ds_s else None
+    walls = None
+    if surf_s.startswith("SURFACE walls "):
+        body = surf_s.split("SURFACE walls ", 1)[1].split(" |", 1)[0].strip()
+        if body and body != "none":
+            walls = dict(x.split(":", 1) for x in body.split(",") if ":" in x)
+    on_surface = None if walls is None else int(walls.get(rock, 0))
+    named = bool(rock and rock != "none" and chunk)
+    if not named:
+        return "FAIL", "MOD", rock, chunk, on_surface
+    if walls is None:
+        return "UNMEASURED", "HARNESS", rock, chunk, None
+    return ("PASS" if on_surface == 0 else "FAIL"), "MOD", rock, chunk, on_surface
+
+
+def exit_code(rows):
+    """0 all PASS, 1 any FAIL, 2 empty or any UNMEASURED (with no FAIL)."""
+    if not rows:
+        return 2
+    if any(r.get("status") == "FAIL" for r in rows):
+        return 1
+    return 0 if all(r.get("status") == "PASS" for r in rows) else 2
+
+
 def look(B, c, chunk, tag, half=0):
     """What the player sees after the cut: the deep-stone letter in full (label and text, as the letter stack holds it), a
     framed capture of the pit square, its lip and the chunk, and a capture of the opened letter. Paths are the game
@@ -142,13 +176,13 @@ def main():
         B.call("rimworld/start_debug_game_ready", readiness="mapData", pauseIfNeeded=True, timeoutMs=280000)
     ok, _ = V._wait_playing(B, leave_s=0)
     if not ok:
-        row("DS_superdeep_cut_turns_up_deep_stone", "UNMEASURED", "HARNESS", {"why": "no game in Playing"})
+        row(rid, "UNMEASURED", "HARNESS", {"why": "no game in Playing"})
         return 2
     res["site_calm"] = V.site_calm(B)
     before = {k: sget(k) for k in list(RUN_SETTINGS) + ["digRockChunkMultiplier", "digLabourMultiplier"]}
     res["settings_before"] = before
     if any(v is None for v in before.values()):
-        row("DS_superdeep_cut_turns_up_deep_stone", "UNMEASURED", "HARNESS",
+        row(rid, "UNMEASURED", "HARNESS",
             {"why": "a setting is unreadable (deployed DLL older than the deep stone build?)", "before": before})
         return 2
     cids = []
@@ -156,27 +190,19 @@ def main():
         for k, v in run_settings.items():
             sset(k, v)
         ds = report("deepstone")
-        rock = ds.split("DEEPSTONE ")[1].split()[0] if ds.startswith("DEEPSTONE ") else None
-        chunk = ds.split("chunk=")[1].split()[0] if "chunk=" in ds else None
         # "a stone not on this map's surface", measured on the map (every cell's natural rock wall), not the world tile
         surf = report("surface")
-        walls = None
-        if surf.startswith("SURFACE walls ") and surf.split("walls ")[1].split(" |")[0] != "none":
-            walls = dict(x.split(":") for x in surf.split("walls ")[1].split(" |")[0].split(","))
-        # a map showing no rock wall at all proves nothing about "not on the surface": the instrument must see some stone
-        on_surface = None if walls is None else int(walls.get(rock, 0))
-        named = bool(rock and rock != "none" and chunk)
-        row("DS_map_has_deep_stone", "PASS" if named and on_surface == 0 else ("UNMEASURED" if walls is None else "FAIL"),
-            "MOD" if walls is not None else "HARNESS", {"report": ds, "surface": surf, "deepRockWallsOnMap": on_surface})
+        ds_st, ds_cls, rock, chunk, on_surface = map_stone_verdict(ds, surf)
+        row("DS_map_has_deep_stone", ds_st, ds_cls, {"report": ds, "surface": surf, "deepRockWallsOnMap": on_surface})
         if not chunk:
-            return 1
+            return exit_code(rows)
         rect = (ox, oz, size, size)
         B.call("jawa/static_call", type=NSP, method="ProofResetRect", args="%d;%d;%d;%d" % rect)
         site_rows = []
         V.prepare_site(B, rect, site_rows, "deep_stone_site")
         if [r for r in site_rows if r.get("status") not in (None, "PASS")]:
-            row("DS_superdeep_cut_turns_up_deep_stone", "UNMEASURED", "SITE", {"why": "site not prepared", "site": site_rows[:2]})
-            return 2
+            row(rid, "UNMEASURED", "SITE", {"why": "site not prepared", "site": site_rows[:2]})
+            return exit_code(rows)
         drive = {}
         if not a.from_surface:
             for dx in range(-half, half + 1):
@@ -194,8 +220,8 @@ def main():
         # SHOVELS_BUILD_NO_DIGGING_BARE_HANDED: no shovel, no dig job; stage one so the row measures deep stone
         shovel_bad = [w for w in (shovel_stage.give_shovel(B.call, c_) for c_ in cids) if not w[0]]
         if shovel_bad:
-            row("DS_superdeep_cut_turns_up_deep_stone", "UNMEASURED", "HARNESS", {"why": "shovel not staged: %s" % shovel_bad[0][1]})
-            return 2
+            row(rid, "UNMEASURED", "HARNESS", {"why": "shovel not staged: %s" % shovel_bad[0][1]})
+            return exit_code(rows)
 
         def things():
             lt = B.call("jawa/list_things", rect="%d,%d,%d,%d" % (c[0] - r_things, c[1] - r_things, 2 * r_things + 1,
@@ -212,9 +238,9 @@ def main():
         r0 = report("report")
         t0, l0, d0 = things(), letters(), depth()
         if d0 != (0 if a.from_surface else 3):
-            row("DS_superdeep_cut_turns_up_deep_stone", "UNMEASURED", "HARNESS",
+            row(rid, "UNMEASURED", "HARNESS",
                 {"why": "the square is not at its start depth before the colonist cut", "depth": d0, "drive": str(drive)[:200]})
-            return 2
+            return exit_code(rows)
         des = B.call("jawa/designate_batch", action="add", designation="RM_DigCanal", rect="%d,%d,1,1" % c) or {}
         if a.finds_on:
             res["armed"] = report("force")  # the next cut's mineral roll is certain
@@ -235,9 +261,9 @@ def main():
         job_ok, job_why = job_gate(probe, order)
         res["job_probe"], res["job_order"] = probe, order
         if not job_ok:
-            row("DS_superdeep_cut_turns_up_deep_stone", "UNMEASURED", "SITE",
+            row(rid, "UNMEASURED", "SITE",
                 {"why": "the dig job was not taken: " + job_why, "designate": str(des)[:200], "probe": str(probe)[:300]})
-            return 2
+            return exit_code(rows)
         t, cut_at, timeline = 0, None, []
         last_d = d0
         budget = WAIT_TICKS * (3 if a.from_surface else 1)
@@ -272,7 +298,7 @@ def main():
             why = ("every colonist died before the cut: %s" % res["deaths"]) if res.get("deaths") is not None else \
                 "no colonist cut the square to D4 in %d ticks" % budget
             row(rid, "UNMEASURED", "SITE", dict(det, why=why))
-            return 2
+            return exit_code(rows)
         last = r1.split("| last ")[1] if "| last " in r1 else ""
         got_chunk = [v for v in new.values() if v[0] == chunk]
         # the statement's bound: the chunk lands within 6 squares of the cut (the list above reaches further, so check it)
@@ -284,19 +310,28 @@ def main():
             # broaden rows: the chunk and the letter, the chunk on undug ground (the lip), whatever else the cut turned up
             det["chunkDepth"] = [depth((v[1], v[2])) for v in got_chunk]
             det["deepCutLogged"] = [x for x in timeline if "(deep stone)" in x[2]]
+            if got_chunk and any(x is None for x in det["chunkDepth"]):
+                row(rid, "UNMEASURED", "HARNESS", dict(det, why="chunk landing cell depth unreadable"))
+                return exit_code(rows)
             good = d1 == 4 and bool(got_chunk) and bool(deep_letter) and all(x == 0 for x in det["chunkDepth"])
         if not good and r1 == r0 and float(before.get("digRockChunkMultiplier") or 0) <= 0:
             row(rid, "UNMEASURED", "SITE", dict(det, why="the player's chunk multiplier is 0"))
-            return 2
+            return exit_code(rows)
         det["shots"] = look(B, c, chunk, a.shots, half) if a.shots else None
         row(rid, "PASS" if good else "FAIL", "MOD", det)
-        return 0 if good else 1
+        return exit_code(rows)
     finally:
         for c_ in cids:
-            B.call("jawa/pawn_force_incapacitate", pawn=c_, action="vanish", _answer=True)
+            try:
+                B.call("jawa/pawn_force_incapacitate", pawn=c_, action="vanish", _answer=True)
+            except Exception as ex:  # noqa: BLE001
+                print("CLEANUP vanish %s failed: %s" % (c_, ex), flush=True)
         for k, v in before.items():
             if v is not None:
-                sset(k, v)
+                try:
+                    sset(k, v)
+                except Exception as ex:  # noqa: BLE001
+                    print("RESTORE %s failed: %s" % (k, ex), flush=True)
         res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
         save()
 
