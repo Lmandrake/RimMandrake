@@ -1410,6 +1410,12 @@ def install(mod: str, rel: str, sha: str, *, ruling_id: str | None = None,
     why_ph = placeholder_refusal(rel, data if data is not None else store_get(sha))
     if why_ph:
         raise Refused(why_ph)
+    if str(Path(__file__).resolve().parent) not in _rm_sys.path:   # a caller from another folder imports artledger too
+        _rm_sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import terrain_wrap   # the seam guard: a framed or non-wrapping repeating ground draws a grid line at every repeat
+    why_seam = terrain_wrap.install_refusal(rel, data if data is not None else store_get(sha))
+    if why_seam:
+        raise Refused(why_seam)
     target = src_root().resolve().parent / mod / "Textures" / rel
     try:
         target.parent.resolve().relative_to((src_root().resolve().parent / mod).resolve())

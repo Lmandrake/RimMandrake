@@ -1,24 +1,38 @@
 #!/usr/bin/env python3
-"""selftest_terrain_wrap.py - terrain_wrap.py on synthetic textures and a synthetic manifest (no repo art read).
+"""selftest_terrain_wrap.py - terrain_wrap.py and the install seam guard, on synthetic textures (no repo art read).
 
-  1. tileable noise passes `check`;
-  2. the same noise with a 1-px dark frame fails (the grid line our renders drew at every repeat);
-  3. a texture whose content does not wrap (a ramp) fails;
-  4. `heal` makes 2 and 3 pass, keeps size and mode, and changes no pixel of an already clean file's centre much;
-  5. `manifest` passes a row whose bytes match, fails on changed bytes, on a REDO and on a framed terrain row,
-     and passes a held row (bytes match, repair named by store sha) without measuring it.
+Each `t_<promise>` below is a promise of design/specs/terrain-wrap/boundary.md:
+  * check: tileable noise passes; the same noise with a 1-px dark frame fails; content that does not wrap fails;
+  * heal: makes the framed and the non-wrapping files pass, keeps size and mode, keeps a clean file's centre;
+  * manifest: passes a row whose bytes match, fails on changed bytes, a REDO and a framed terrain row, passes a held
+    row that names its stored repair, and reads a missing manifest as unmet;
+  * census: a framed repeating terrain fails; a decal (real alpha) and an owed row whose bytes are still the recorded
+    ones do not; a stale owed row is measured; a missing owed file is UNMEASURED (exit 2), never a pass;
+  * install: artledger.install refuses a framed repeating terrain under Textures/Terrain/ with its repair named, and
+    installs the healed file, a framed decal and a framed picture outside Terrain/.
 """
 import hashlib
 import json
 import os
+import shutil
 import sys
 import tempfile
+from io import BytesIO
 
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import terrain_wrap as TW  # noqa: E402
+
+FAILS = []
+
+
+def ok(cond, what):
+    print(("PASS " if cond else "FAIL ") + what)
+    if not cond:
+        FAILS.append(what)
 
 
 def tileable(n=256, seed=1):
@@ -30,72 +44,173 @@ def tileable(n=256, seed=1):
     return np.stack([img, img * 0.9, img * 0.7], -1).astype(np.uint8)
 
 
+def framed_of(a):
+    f = a.copy()
+    f[0] = f[-1] = (f[0] * 0.8).astype(np.uint8)
+    f[:, 0] = f[:, -1] = (f[:, 0] * 0.8).astype(np.uint8)
+    return f
+
+
+def decal_of(a):
+    """A framed sprite with real alpha: a disc on a transparent field (a debris flake, drawn once, never tiled)."""
+    n = a.shape[0]
+    yy, xx = np.mgrid[:n, :n]
+    alpha = np.where(np.hypot(yy - n / 2, xx - n / 2) < n / 3, 255, 0).astype(np.uint8)
+    return np.dstack([framed_of(a), alpha])
+
+
 def save(a, d, name, mode="RGB"):
     p = os.path.join(d, name)
     Image.fromarray(a, mode).save(p)
     return p
 
 
+def sha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+
+
+def t_check_finds_frame_and_wrap(d):
+    clean = tileable()
+    p_clean = save(clean, d, "clean.png")
+    ok(TW.problems(p_clean) == [], "tileable noise passes: %s" % TW.problems(p_clean))
+    p_framed = save(framed_of(clean), d, "framed.png")
+    ok(any("frame" in x for x in TW.problems(p_framed)), "1-px dark frame fails: %s" % TW.problems(p_framed))
+    ramp = clean.astype(float) + np.linspace(0, 40, clean.shape[1])[None, :, None]
+    p_ramp = save(np.clip(ramp, 0, 255).astype(np.uint8), d, "ramp.png")
+    ok(any("wrap" in x for x in TW.problems(p_ramp)), "content that does not wrap fails: %s" % TW.problems(p_ramp))
+
+
+def t_heal_repairs_and_keeps_size_and_mode(d):
+    clean = tileable()
+    framed = framed_of(clean)
+    ramp = np.clip(clean.astype(float) + np.linspace(0, 40, clean.shape[1])[None, :, None], 0, 255).astype(np.uint8)
+    srcs = [save(framed, d, "h_framed.png"), save(ramp, d, "h_ramp.png"),
+            save(np.dstack([framed, np.full(framed.shape[:2], 255, np.uint8)]), d, "h_framed_rgba.png", "RGBA")]
+    for src in srcs:
+        out = src[:-4] + "_healed.png"
+        TW.heal(src, out)
+        a, b = Image.open(src), Image.open(out)
+        ok(TW.problems(out) == [] and a.size == b.size and a.mode == b.mode,
+           "heal repairs %s, same size and mode: %s" % (os.path.basename(src), TW.problems(out)))
+    p_clean = save(clean, d, "h_clean.png")
+    out = os.path.join(d, "h_clean_healed.png")
+    TW.heal(p_clean, out)
+    c = np.asarray(Image.open(out)).astype(float)[64:-64, 64:-64]
+    ok(abs(c - clean.astype(float)[64:-64, 64:-64]).mean() < 25, "heal keeps a clean file's look (centre close)")
+
+
+def t_manifest_reads_live_bytes_verdict_and_tiling(d):
+    p_clean = save(tileable(), d, "m_clean.png")
+    p_framed = save(framed_of(tileable()), d, "m_framed.png")
+    rows = [{"path": p_clean, "sha256": sha(p_clean), "verdict": "KEEP", "terrain": True}]
+    man = os.path.join(d, "m.json")
+
+    def run(rows):
+        json.dump({"rows": rows}, open(man, "w"))
+        return TW.check_manifest(man, root="/")
+    ok(run(rows) == [], "manifest: matching KEEP terrain row passes")
+    ok(run([dict(rows[0], sha256="0" * 64)]) != [], "manifest: changed bytes fail")
+    ok(run([dict(rows[0], verdict="REDO")]) != [], "manifest: a REDO fails")
+    ok(run([{"path": p_framed, "sha256": sha(p_framed), "verdict": "KEEP", "terrain": True}]) != [],
+       "manifest: a framed terrain fails")
+    ok(run([{"path": p_framed, "sha256": sha(p_framed), "verdict": "KEEP", "terrain": True,
+             "held": "Contagion", "repair_store_sha": "ab" * 32}]) == [],
+       "manifest: a held row with its stored repair passes unmeasured")
+    ok(run([{"path": p_framed, "sha256": sha(p_framed), "verdict": "KEEP", "terrain": True, "held": "X"}]) != [],
+       "manifest: a held row without a stored repair fails")
+    try:
+        run([dict(rows[0], path=os.path.join(d, "gone.png"))])
+        ok(False, "manifest: an unreadable picture raises Unreadable (exit 2), never a verdict")
+    except TW.Unreadable:
+        ok(True, "manifest: an unreadable picture raises Unreadable (exit 2), never a verdict")
+    ok(TW.main(["manifest", os.path.join(d, "none.json")]) == 1, "manifest: a missing manifest exits 1 (need unmet)")
+
+
+def t_census_skips_decals_and_owed_rows(d):
+    root = os.path.join(d, "repo")
+    terr = os.path.join(root, "src", "RimMandrake", "Fix", "Textures", "Terrain", "Surfaces")
+    os.makedirs(terr)
+    clean, framed, framed2 = (save(a, terr, n) for a, n in ((tileable(), "Clean.png"), (framed_of(tileable(seed=2)), "Framed.png"),
+                                                            (framed_of(tileable(seed=3)), "Kept.png")))
+    decal = save(decal_of(tileable(seed=4)), terr, "Flake.png", "RGBA")
+    rel = lambda p: os.path.relpath(p, root).replace(os.sep, "/")   # noqa: E731
+    paths = [rel(p) for p in (clean, framed, framed2, decal)]
+    bad = TW.census(root, paths)
+    ok(TW.is_decal(decal) and not TW.is_decal(clean), "census: real alpha marks a decal, an opaque ground is none")
+    ok(sorted(b["path"] for b in bad["bad"]) == sorted([rel(framed), rel(framed2)]) and bad["decals"] == [rel(decal)],
+       "census: both framed grounds fail, the framed decal is skipped: %s" % bad)
+    owed = [{"path": rel(framed2), "sha256": sha(framed2), "why": "owner-kept: his act", "repair_store_sha": "cd" * 32}]
+    r = TW.census(root, paths, owed)
+    ok([b["path"] for b in r["bad"]] == [rel(framed)] and [o["path"] for o in r["owed"]] == [rel(framed2)],
+       "census: an owed row whose bytes are the recorded bytes is owed, not failed: %s" % r)
+    stale = [dict(owed[0], sha256="0" * 64)]
+    ok(sorted(b["path"] for b in TW.census(root, paths, stale)["bad"]) == sorted([rel(framed), rel(framed2)]),
+       "census: an owed row whose bytes changed is measured again")
+    ok(sorted(b["path"] for b in TW.census(root, paths, [dict(owed[0], repair_store_sha="")])["bad"])
+       == sorted([rel(framed), rel(framed2)]), "census: an owed row with no stored repair is no excuse")
+    ok(TW.census(root, [rel(clean), rel(decal)])["bad"] == [], "census: clean grounds and decals pass")
+    ok(TW.main(["census", "--owed", os.path.join(d, "none.json")]) == 2,
+       "census: a missing owed file exits 2 (could not look), never a verdict")
+
+
+def t_install_refuses_framed_repeating_terrain(d):
+    os.environ["ARTSTORE"] = os.path.join(d, "store")
+    os.environ["ART_LEDGER_DIR"] = os.path.join(d, "ledger")
+    os.environ["ART_SRC_ROOT"] = os.path.join(d, "src")
+    os.environ["ART_SEAT"] = "BUILD"
+    for k in ("RIMFLOW_SEAT", "AGENT_SEAT"):
+        os.environ.pop(k, None)
+    os.makedirs(os.path.join(d, "src", "FixtureMod", "Textures", "Terrain"))
+    import artledger as L
+
+    def pic(a, mode="RGB"):
+        b = BytesIO()
+        Image.fromarray(a, mode).save(b, "PNG")
+        data = b.getvalue()
+        L.store_put_bytes(data)
+        return L.sha256_bytes(data), data
+
+    mod, why = "src/FixtureMod", "delegated: art selftest"
+    s_framed, data_framed = pic(framed_of(tileable(seed=5)))
+    try:
+        L.install(mod, "Terrain/Surfaces/Ground.png", s_framed, why=why)
+        ok(False, "install: a framed repeating terrain is refused")
+    except L.Refused as e:
+        ok("terrain_wrap.py heal" in str(e), "install: a framed repeating terrain is refused, with its repair: %s" % e)
+    try:
+        L.install(mod, "Terrain/Surfaces/Ground2.png", s_framed, owner_said="use this one")
+        ok(False, "install: his words do not install a framed terrain either")
+    except L.Refused:
+        ok(True, "install: his words do not install a framed terrain either")
+    src = os.path.join(d, "framed_in.png")
+    open(src, "wb").write(data_framed)
+    out = os.path.join(d, "framed_healed.png")
+    TW.heal(src, out)
+    healed = open(out, "rb").read()
+    L.store_put_bytes(healed)
+    r = L.install(mod, "Terrain/Surfaces/Ground.png", L.sha256_bytes(healed), why=why)
+    ok(r["status"] == "installed", "install: the healed terrain installs")
+    s_decal, _ = pic(decal_of(tileable(seed=6)), "RGBA")
+    ok(L.install(mod, "Terrain/Debris/Flake.png", s_decal, why=why)["status"] == "installed",
+       "install: a framed decal (real alpha) under Terrain/ installs")
+    ok(L.install(mod, "Things/Item/Framed.png", s_framed, why=why)["status"] == "installed",
+       "install: a framed picture outside Terrain/ installs (the guard reads only repeating ground)")
+
+
 def main():
-    fails = []
-
-    def ok(cond, what):
-        print(("PASS " if cond else "FAIL ") + what)
-        if not cond:
-            fails.append(what)
-
-    with tempfile.TemporaryDirectory() as d:
-        clean = tileable()
-        p_clean = save(clean, d, "clean.png")
-        ok(TW.problems(p_clean) == [], "tileable noise passes: %s" % TW.problems(p_clean))
-        framed = clean.copy()
-        framed[0] = framed[-1] = (framed[0] * 0.8).astype(np.uint8)
-        framed[:, 0] = framed[:, -1] = (framed[:, 0] * 0.8).astype(np.uint8)
-        p_framed = save(framed, d, "framed.png")
-        ok(any("frame" in x for x in TW.problems(p_framed)), "1-px dark frame fails: %s" % TW.problems(p_framed))
-        ramp = clean.astype(float)
-        ramp += np.linspace(0, 40, ramp.shape[1])[None, :, None]
-        p_ramp = save(np.clip(ramp, 0, 255).astype(np.uint8), d, "ramp.png")
-        ok(any("wrap" in x for x in TW.problems(p_ramp)), "content that does not wrap fails: %s" % TW.problems(p_ramp))
-        rgba = np.dstack([framed, np.full(framed.shape[:2], 255, np.uint8)])
-        p_rgba = save(rgba, d, "framed_rgba.png", "RGBA")
-        for src in (p_framed, p_ramp, p_rgba):
-            out = src[:-4] + "_healed.png"
-            TW.heal(src, out)
-            a, b = Image.open(src), Image.open(out)
-            ok(TW.problems(out) == [] and a.size == b.size and a.mode == b.mode,
-               "heal repairs %s, same size and mode: %s" % (os.path.basename(src), TW.problems(out)))
-        out = os.path.join(d, "clean_healed.png")
-        TW.heal(p_clean, out)
-        c = np.asarray(Image.open(out)).astype(float)[64:-64, 64:-64]
-        ok(abs(c - clean.astype(float)[64:-64, 64:-64]).mean() < 25, "heal keeps a clean file's look (centre close)")
-
-        def sha(p):
-            return hashlib.sha256(open(p, "rb").read()).hexdigest()
-        rows = [{"path": p_clean, "sha256": sha(p_clean), "verdict": "KEEP", "terrain": True}]
-        man = os.path.join(d, "m.json")
-
-        def run(rows):
-            json.dump({"rows": rows}, open(man, "w"))
-            return TW.check_manifest(man, root="/")
-        ok(run(rows) == [], "manifest: matching KEEP terrain row passes")
-        ok(run([dict(rows[0], sha256="0" * 64)]) != [], "manifest: changed bytes fail")
-        ok(run([dict(rows[0], verdict="REDO")]) != [], "manifest: a REDO fails")
-        ok(run([{"path": p_framed, "sha256": sha(p_framed), "verdict": "KEEP", "terrain": True}]) != [],
-           "manifest: a framed terrain fails")
-        ok(run([{"path": p_framed, "sha256": sha(p_framed), "verdict": "KEEP", "terrain": True,
-                 "held": "Contagion", "repair_store_sha": "ab" * 32}]) == [],
-           "manifest: a held row with its stored repair passes unmeasured")
-        ok(run([{"path": p_framed, "sha256": sha(p_framed), "verdict": "KEEP", "terrain": True, "held": "X"}]) != [],
-           "manifest: a held row without a stored repair fails")
-        try:
-            run([dict(rows[0], path=os.path.join(d, "gone.png"))])
-            ok(False, "manifest: an unreadable picture raises Unreadable (exit 2), never a verdict")
-        except TW.Unreadable:
-            ok(True, "manifest: an unreadable picture raises Unreadable (exit 2), never a verdict")
-        ok(TW.main(["manifest", os.path.join(d, "none.json")]) == 1, "manifest: a missing manifest exits 1 (need unmet)")
-    print("%d failed" % len(fails))
-    return 1 if fails else 0
+    d = tempfile.mkdtemp(prefix="st_terrain_wrap_")
+    try:
+        for t in (t_check_finds_frame_and_wrap, t_heal_repairs_and_keeps_size_and_mode,
+                  t_manifest_reads_live_bytes_verdict_and_tiling, t_census_skips_decals_and_owed_rows,
+                  t_install_refuses_framed_repeating_terrain):
+            try:
+                t(d)
+            except Exception as e:  # noqa: BLE001  a missing function or a crash is a failed promise, not a stop
+                ok(False, "%s raised %s: %s" % (t.__name__, type(e).__name__, e))
+    finally:
+        shutil.rmtree(d, True)
+    print("%d failed" % len(FAILS))
+    return 1 if FAILS else 0
 
 
 if __name__ == "__main__":

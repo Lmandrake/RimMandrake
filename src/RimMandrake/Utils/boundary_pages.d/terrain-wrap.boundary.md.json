@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/terrain-wrap/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_terrain_wrap.py"
+}

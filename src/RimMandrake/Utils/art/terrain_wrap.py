@@ -13,6 +13,16 @@ interior pixel step. Donor textures: frame 0-2, wrap 1.0-1.2x.
                                                 verdict is KEEP, and a terrain row passes `check` (a row on a mod the
                                                 owner holds passes unmeasured when it names its stored repair).
                                                 Exit 1 also when the manifest is missing; 2 when a picture cannot be read
+    terrain_wrap.py census [--owed <json>]      every repeating ground the repo tracks (src/Rim*/*/Textures/Terrain/
+                                                **.png, decals skipped): exit 1 when one has a frame or a wrap step and
+                                                no owed row covers it; 2 when a picture or the owed file cannot be read.
+                                                An owed row {path, sha256, why, repair_store_sha} covers a file only
+                                                while its live bytes are the recorded bytes and it names its stored
+                                                repair (a stop that is not ours: his keep, a pipe off)
+
+A decal is a picture with real alpha (more than DECAL_ALPHA_SHARE of its pixels below full alpha): it is drawn once,
+never tiled, so a frame on it draws no grid. `install_refusal` is the seam guard that artledger.install runs on every
+picture it writes under Textures/Terrain/ (page design/specs/terrain-wrap/boundary.md).
 
 The checks see only the frame and the wrap join. A line the repair itself draws INSIDE the file (the 2026-11-26 first
 repair blended toward a half-shifted copy and drew the old wrap seam at the midline of each border band) is not seen:
@@ -34,6 +44,9 @@ from PIL import Image
 
 FRAME_MAX = 2.0   # luminance levels an edge row/column may sit below its neighbour (donors: 0-2; our frames: 3-26)
 WRAP_MAX = 1.5    # wrap step over the interior neighbour step (donors 0.97-1.22; repaired 0.97-1.23; broken 1.6-6.2)
+DECAL_ALPHA_SHARE = 0.01   # share of pixels below full alpha that makes a decal (FlowWorks debris flakes: 0.986-1.0;
+                           # every opaque ground in the repo: 0.0, measured 2026-12-02 over the 74 Terrain files)
+CENSUS_GLOB = "src/Rim*/*/Textures/Terrain/**"
 
 
 def _lum(p):
@@ -61,6 +74,30 @@ def problems(p):
     if r > WRAP_MAX:
         out.append("wrap: step at the join %.2fx the interior step (max %.2f)" % (r, WRAP_MAX))
     return out
+
+
+def is_decal(src):
+    """True when the picture has real alpha (a sprite drawn once), so it never repeats edge to edge."""
+    a = np.asarray(Image.open(src).convert("RGBA"))[..., 3]
+    return bool((a < 255).mean() > DECAL_ALPHA_SHARE)
+
+
+def install_refusal(rel, data):
+    """'' when `data` may be installed at Textures/<rel>; else why not, with the repair. Only an opaque picture under
+    Terrain/ is read; a picture this gate cannot open is not its call (placeholder_refusal reads the same way)."""
+    if not rel.replace("\\", "/").lstrip("/").startswith("Terrain/"):
+        return ""
+    try:
+        if is_decal(io.BytesIO(data)):
+            return ""
+        pr = problems(io.BytesIO(data))
+    except Exception:                                  # noqa: BLE001  not a readable image: not this gate's call
+        return ""
+    if not pr:
+        return ""
+    return ("%s: a repeating terrain must wrap without a line, and this one would draw a grid line at every repeat "
+            "(%s). Repair: python3 src/RimMandrake/Utils/art/terrain_wrap.py heal <in.png> <out.png>, look at a 2x2 "
+            "tile of <out.png>, then install <out.png>" % (rel, "; ".join(pr)))
 
 
 def _axis_fade(a, B):
@@ -109,8 +146,7 @@ def _bytes(root, rel):
 
 def check_manifest(path, root=None):
     """-> [problem lines]. Rows: {path, sha256, verdict, terrain, held?, repair_store_sha?}; paths relative to root."""
-    root = root or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
-        os.path.abspath(__file__))))))
+    root = root or _root()
     with open(path, encoding="utf-8") as f:
         rows = json.load(f)["rows"]
     out = []
@@ -128,6 +164,40 @@ def check_manifest(path, root=None):
                 continue
             out += ["%s: %s" % (r["path"], x) for x in problems(io.BytesIO(data))]
     return out
+
+
+def _tracked_terrain(root):
+    r = subprocess.run(["git", "-C", root, "ls-files", "--", CENSUS_GLOB], capture_output=True, text=True, timeout=300)
+    if r.returncode:
+        raise Unreadable("git ls-files in %s: %s" % (root, r.stderr.strip()))
+    return [p for p in r.stdout.split("\n") if p.lower().endswith(".png")]
+
+
+def census(root, paths=None, owed=None):
+    """-> {"bad": [{path, problems}], "owed": [owed rows that cover a bad file], "decals": [paths], "clean": n}.
+    `paths` are relative to root (default: every tracked PNG under CENSUS_GLOB). Raises Unreadable."""
+    rows = {r["path"]: r for r in (owed or [])}
+    out = {"bad": [], "owed": [], "decals": [], "clean": 0}
+    for rel in (paths if paths is not None else _tracked_terrain(root)):
+        data = _bytes(root, rel)
+        if is_decal(io.BytesIO(data)):
+            out["decals"].append(rel)
+            continue
+        pr = problems(io.BytesIO(data))
+        if not pr:
+            out["clean"] += 1
+            continue
+        row = rows.get(rel)
+        if row and row.get("why") and row.get("repair_store_sha") \
+                and hashlib.sha256(data).hexdigest() == row.get("sha256"):
+            out["owed"].append(row)
+        else:
+            out["bad"].append({"path": rel, "problems": pr})
+    return out
+
+
+def _root():
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 
 
 def main(argv):
@@ -153,6 +223,27 @@ def main(argv):
             return 2
         print("\n".join(out) or "OK  every row: judged bytes live, KEEP, terrain repeats clean")
         return 1 if out else 0
+    if argv[:1] == ["census"] and argv[1:2] in ([], ["--owed"]) and len(argv) in (1, 3):
+        owed = None
+        if len(argv) == 3:
+            try:
+                with open(argv[2], encoding="utf-8") as f:
+                    owed = json.load(f)["rows"]
+            except (OSError, ValueError, KeyError) as e:
+                print("UNMEASURED: owed file %s cannot be read (%s)" % (argv[2], e))
+                return 2
+        try:
+            r = census(_root(), owed=owed)
+        except Unreadable as e:
+            print("UNMEASURED: %s" % e)
+            return 2
+        for b in r["bad"]:
+            print("BAD   %s\n      %s" % (b["path"], "\n      ".join(b["problems"])))
+        for o in r["owed"]:
+            print("OWED  %s  (%s; repair %s)" % (o["path"], o["why"], o["repair_store_sha"][:12]))
+        print("census: %d bad, %d owed, %d clean, %d decals skipped" % (len(r["bad"]), len(r["owed"]), r["clean"],
+                                                                         len(r["decals"])))
+        return 1 if r["bad"] else 0
     print(__doc__)
     return 2
 
