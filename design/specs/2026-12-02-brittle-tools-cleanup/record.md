@@ -346,3 +346,13 @@ Fixed: 0df1f0d9327
 - **Cost:** Two refused launches and one repair, about two minutes, during a stop that the owner ordered because of waste.
 - **Act then:** Launched the same brief again unchanged.
 - **Tools:** `src/RimMandrake/rimflow/detached_helper.py launch`, `src/RimMandrake/Utils/guiding_prose.py`.
+
+### `game_instance.py stop` takes a pid, and refuses ArchSmall's pid without the instance environment
+
+- **Seen:** 2026-12-03, 1:20 PM PST, Archmagi. `game_instance.py stop ArchSmall` failed: "argument pid: invalid int value:
+  'ArchSmall'". `game_instance.py stop 44096` (ArchSmall's pid from `status`) was then refused: "pid 44096 is not ArchBig's
+  (ArchBig: not running)". It stopped the game only after `eval "$(game_instance.py env ArchSmall)"`. `CLAUDE.md` says
+  that every tool takes a game name, and that `stop` ends one game.
+- **Cost:** Three calls, about one minute, at the end of a live pass.
+- **Act then:** Ran it with the instance environment set.
+- **Tools:** `src/RimMandrake/Utils/game_instance.py stop`.
