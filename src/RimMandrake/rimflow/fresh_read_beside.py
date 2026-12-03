@@ -95,7 +95,8 @@ def decisions_at(store, sha):
             continue
         done = read_record(path.with_suffix(".repair.json"))
         yield path, record, bool(done and done.get("decision_seal") == record["seal_sha256"]
-                                 and SHA.fullmatch(done.get("repair_commit") or ""))
+                                 and (SHA.fullmatch(done.get("repair_commit") or "")
+                                      or str(done.get("withdrawn") or "").strip()))
 
 
 def repair_covered_paths(store, sha):
@@ -298,7 +299,14 @@ def read_fix(root, store, sha, paths, reader, repair=None):
         for path, record in pending:
             if repair is None:
                 raise CouldNotLook("the sealed finding still needs its repair: " + str(path))
-            repair_sha = published_sha(root, repair([record]))
+            answer = repair([record])
+            if isinstance(answer, Withdrawn):
+                # the reader, after reading the rules, no longer holds its sealed finding: the seal stays as written,
+                # the withdrawal is recorded beside it, and the read ends with no repair and no flag
+                write_record(path.with_suffix(".repair.json"), {"decision_seal": record["seal_sha256"],
+                                                                "withdrawn": answer.reason, "at": judge.iso()})
+                continue
+            repair_sha = published_sha(root, answer)
             git(root, "merge-base", "--is-ancestor", sha, repair_sha)
             if repair_sha == sha:
                 raise CouldNotLook("the reader has not published its repair")
@@ -418,6 +426,13 @@ def read_with_codex(store, packet, *, brief=BRIEF):
     return session, json.loads(text)
 
 
+class Withdrawn:
+    """The reader's answer that it no longer holds its sealed finding, with its reason."""
+
+    def __init__(self, reason):
+        self.reason = reason
+
+
 def repair_with_codex(root, store, records):
     record, = records
     findings = {p: d for p, d in record["decisions"].items() if d["decision"] != "PASS"}
@@ -436,11 +451,18 @@ its flags in one commit with ./publish and explicit paths.
 never end your turn while ./publish is still running. Do not start or file another reader. Respect owner
 holds and pipe stops.
 Return only the full published sha of your repair after tests pass.
+If, after reading the rules and pages, you no longer hold a sealed finding (it reverses a promise that a page states),
+change nothing and return only `WITHDRAWN: <the promise and why the finding was wrong>`.
 Sealed findings: {json.dumps(findings)}
 """
     session, answer = codex_call(store / "room", prompt, resume=record["session"])
     if session != record["session"]:
         raise CouldNotLook("repair did not continue the sealed reader session")
+    if answer.strip().startswith("WITHDRAWN:"):
+        reason = answer.strip()[len("WITHDRAWN:"):].strip()
+        if not reason:
+            raise CouldNotLook("the reader withdrew its sealed finding and names no reason: run the same command again")
+        return Withdrawn(reason)
     if not SHA.fullmatch(answer.strip()):
         raise CouldNotLook("the reader's repair has no published sha yet. The reader said: %s -- run the same command "
                            "again: it resumes this reader session to finish and publish its repair" % answer.strip())

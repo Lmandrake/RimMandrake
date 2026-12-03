@@ -356,6 +356,32 @@ class ReaderTests(unittest.TestCase):
         self.assertIn("never end your turn while ./publish is still running", " ".join(prompts[0].split()))
         self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
 
+    def test_a_withdrawn_finding_ends_the_read_without_a_repair(self):
+        # 2026-12-02 (e798ca85703): the reader sealed a TEST GAP, then in its repair session found that the finding
+        # reversed a promise its page states; it published nothing, and "run the same command again" repeated forever
+        verdict = {p: {"decision": "TEST GAP", "case": "case", "repair": "make the case refuse"} for p in self.paths}
+        prompts, answers = [], iter(["WITHDRAWN:", "WITHDRAWN: boundary.md promises the opposite of the sealed repair"])
+
+        def resume(_, prompt, *, resume):
+            prompts.append(prompt)
+            return resume, next(answers)
+
+        def repair(records):
+            return self.module.repair_with_codex(self.root, self.store, records)
+
+        with patch.object(self.module, "check_stops"), patch.object(self.module, "codex_call", side_effect=resume):
+            with self.assertRaisesRegex(self.module.CouldNotLook, "names no reason"):
+                self.read(lambda _: ("independent-session", verdict), repair=repair)
+            self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
+            self.read(lambda _: self.fail("the sealed finding was read again"), repair=repair)
+        self.assertIn("WITHDRAWN:", prompts[0])
+        self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
+        receipts = [json.loads(p.read_text()) for p in (self.store / self.sha).glob("*.repair.json")]
+        self.assertEqual(len(receipts), 1)
+        self.assertIn("promises the opposite", receipts[0]["withdrawn"])
+        self.assertNotIn("repair_commit", receipts[0])
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.sha)
+
     def test_blind_provider_refuses_a_tool_result(self):
         events = [{"type": "thread.started", "thread_id": "independent"},
                   {"type": "item.completed", "item": {"type": "command_execution"}},
@@ -423,6 +449,10 @@ def t_the_stop_guard_reports_only_unread_fixes_made_here():
     return ReaderTests("test_the_stop_guard_reports_only_unread_fixes_made_here")
 
 
+def t_a_withdrawn_finding_ends_the_read():
+    return ReaderTests("test_a_withdrawn_finding_ends_the_read_without_a_repair")
+
+
 def main():
     suite = unittest.TestSuite((
         t_the_packet_contains_only_review_inputs(),
@@ -442,6 +472,7 @@ def main():
         t_an_answer_without_the_stamp_takes_the_stamped_published_repair(),
         ReaderTests("test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished"),
         t_the_stop_guard_reports_only_unread_fixes_made_here(),
+        t_a_withdrawn_finding_ends_the_read(),
     ))
     return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
 
