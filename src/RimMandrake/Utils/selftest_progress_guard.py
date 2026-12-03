@@ -37,6 +37,15 @@ def t_ended_child_keeps_its_result():
     check((r.returncode, r.stdout, r.stderr) == (3, "out\n", "err\n"), "ended-child-keeps-its-result: rc, out and err")
     r = G.run([PY, "-c", "import sys; sys.stdout.write('x' * 3000000)"], silence_s=30)
     check(len(r.stdout) == 3000000, "ended-child-keeps-its-result: 3 MB of output, whole")
+    p = subprocess.Popen([PY, "-c", "import sys, time; time.sleep(0.45); sys.exit(7)"],
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        out, _err = G.communicate(p, silence_s=0.35, poll_s=0.6, cpu=lambda _pid: 0.0)
+        got = (p.returncode, out)
+    except G.Hung as e:
+        G.kill_session(p)
+        got = ("HUNG", e.why)
+    check(got == (7, ""), "ended-child-keeps-its-result: a child that exits during poll keeps rc and output (%r)" % (got,))
 
 
 def t_silent_child_ends():
@@ -66,7 +75,7 @@ def t_run_kills_the_session():
     mark = "pg_selftest_%d" % os.getpid()
     hung(["bash", "-c", "exec -a %s sleep 600 & sleep 600" % mark], silence_s=3)
     time.sleep(0.5)
-    left = [p for p in os.listdir("/proc") if p.isdigit() and mark in _cmd(p)]
+    left = _pids_with(mark)
     check(not left, "run-kills-the-session: no grandchild is left")
 
 
@@ -83,9 +92,17 @@ def t_a_left_behind_process_does_not_hold_the_result():
     keep, G.LEFT_OPEN_S = G.LEFT_OPEN_S, 2
     t = time.monotonic()
     r = G.run(["bash", "-c", "sleep 60 & echo done; exit 5"], silence_s=40)
+    try:
+        r_short = G.run(["bash", "-c", "sleep 60 & echo done; exit 5"], silence_s=1, cap_s=1)
+        short_got = (r_short.returncode, r_short.stdout)
+    except G.Hung as e:
+        short_got = ("HUNG", e.why)
     G.LEFT_OPEN_S = keep
     check((r.returncode, r.stdout) == (5, "done\n") and time.monotonic() - t < 35,
           "a-left-behind-process-does-not-hold-the-result")
+    check(short_got == (5, "done\n"),
+          "a-left-behind-process-does-not-hold-the-result: an exited child is not called hung while draining (%r)"
+          % (short_got,))
 
 
 def main():
@@ -96,6 +113,13 @@ def main():
         t()
     print("RESULT: %s" % ("FAIL %d" % len(BAD) if BAD else "PASS"))
     return 1 if BAD else 0
+
+
+def _pids_with(mark):
+    if sys.platform == "darwin":
+        r = subprocess.run(["ps", "-axo", "pid=,command="], capture_output=True, text=True, check=False)
+        return [ln.split()[0] for ln in r.stdout.splitlines() if mark in ln]
+    return [p for p in os.listdir("/proc") if p.isdigit() and mark in _cmd(p)]
 
 
 def _cmd(pid):
