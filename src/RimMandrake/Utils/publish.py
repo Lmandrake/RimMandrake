@@ -2667,9 +2667,32 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
         sha = land(top, **options)
     finally:
         _say_forms(forms, repair_results.get(sha, {}), sha)
+    if made and base and not _carries_commit(top, made, base, sha, named):
+        # 2026-12-02: another writer switched this clone's branch while the checks waited; land() pushed nothing of
+        # this run and the line said PUBLISHED with origin's sha
+        raise Refuse("this run's commit %s is not in what landed (%s..%s): HEAD moved during this publish (another "
+                     "writer in this clone?). Nothing of it reached origin. It is still in this clone: check out your "
+                     "branch, `git cherry-pick %s` if it is gone from it, and run ./publish again."
+                     % (made[:12], base[:12], str(sha)[:12], made[:12]))
     PROSE_RANGE[:] = [base, head, sha] if base else []
     print("PUBLISHED %s%s" % (sha, "" if label == BRANCH else "  (on %s)" % label))
     return sha
+
+
+def _carries_commit(top, made, base, sha, named=()):
+    """-> True when a commit in base..sha carries `made`'s whole message (land() replays a commit with its message and
+    maker trailers, so its sha may change and its message does not), or when every named path already reads at `sha`
+    as in `made` (the replay dropped ours as already upstream: the same bytes landed from another run)."""
+    if not sha:
+        return False
+    want = out(top, "log", "-1", "--format=%B", made).strip()
+    have = run(top, "log", "--format=%B%x00", "%s..%s" % (base, sha), check=False).stdout.split("\0")
+    if any(m.strip() == want for m in have):
+        return True
+
+    def blob(rev, path):
+        return run(top, "rev-parse", "-q", "--verify", "%s:%s" % (rev, path), check=False).stdout.strip()
+    return bool(named) and all(blob(sha, p) == blob(made, p) for p in named)
 
 
 def build_parser():

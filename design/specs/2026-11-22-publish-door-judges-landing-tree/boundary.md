@@ -9,7 +9,10 @@ has no page.
 
 Publish replays local commits before the polish, whole-tree and pipeline checks. A conflict or local merge
 that stops replay refuses the publish with the local commits intact. The ordering is tested by
-`src/RimMandrake/Utils/selftest_publish_conflict_first.py`.
+`src/RimMandrake/Utils/selftest_publish_conflict_first.py`. The same file tests that a publish whose own commit is not
+in what landed (no commit in the landed range carries its message, and its named paths do not read as in it) refuses
+and prints no PUBLISHED line: on 2026-12-02 a fresh reader switched a clone's branch while its publish waited for
+checks, and publish printed PUBLISHED with origin's sha for a commit that never left the clone.
 
 ## ACCEPTS (the only inputs this is built for)
 

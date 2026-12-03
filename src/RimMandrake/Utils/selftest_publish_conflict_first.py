@@ -129,6 +129,42 @@ def t_a_clean_replay_still_runs_checks(root):
     assert "replayed onto origin/main " + upstream[:12] in output.getvalue(), output.getvalue()
 
 
+def t_a_commit_that_did_not_land_is_refused(root, *, lands, already_upstream=False):
+    """2026-12-02: a fresh reader switched this clone's branch while ./publish waited for checks; land() pushed nothing
+    of ours and publish printed PUBLISHED with origin's sha. The landed range must hold this run's commit."""
+    work, log, base, local, upstream = histories(root, "design/rules.md", whole_tree=False, conflict=False)
+
+    def install_local(top, paths, message):
+        git(work, "update-ref", "HEAD", local, base)
+        return local
+
+    def landed(top, **_):
+        if already_upstream:         # another run landed the same bytes; the replay drops ours as already upstream
+            write(work, "design/rules.md", "local edit\n")
+            git(work, "add", "design/rules.md")
+            return git(work, "commit-tree", git(work, "write-tree"), "-p", upstream, "-m", "someone else's same edit")
+        if not lands:
+            return upstream          # HEAD was switched to origin's tip: nothing of this run went up
+        msg = git(work, "log", "-1", "--format=%B", local)
+        return git(work, "commit-tree", local + "^{tree}", "-p", upstream, "-m", msg)   # the replay of our commit
+
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output), patch.object(P, "commit", side_effect=install_local), \
+            patch.object(P, "land", side_effect=landed):
+        try:
+            sha = P.publish(str(work), ["design/rules.md"], "local change")
+        except P.Refuse as error:
+            reason = str(error)
+            sha = None
+        else:
+            reason = ""
+    if lands:
+        assert sha and not reason and "PUBLISHED " + sha in output.getvalue(), (reason, output.getvalue())
+    else:
+        assert sha is None and "is not in what landed" in reason and local[:12] in reason, (reason, output.getvalue())
+        assert "PUBLISHED" not in output.getvalue(), output.getvalue()
+
+
 def main():
     failures = []
     with tempfile.TemporaryDirectory(dir="/tmp", prefix="publish-conflict-first-") as tmp:
@@ -147,6 +183,10 @@ def main():
                 case, BOUNDARY_PAGES, whole_tree=False)),
             ("text", lambda case: t_a_conflict_is_refused_before_checks(case, "design/rules.md")),
             ("clean", t_a_clean_replay_still_runs_checks),
+            ("lost", lambda case: t_a_commit_that_did_not_land_is_refused(case, lands=False)),
+            ("landed", lambda case: t_a_commit_that_did_not_land_is_refused(case, lands=True)),
+            ("already-upstream", lambda case: t_a_commit_that_did_not_land_is_refused(case, lands=True,
+                                                                                     already_upstream=True)),
         ):
             case = root / name
             case.mkdir()
