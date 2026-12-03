@@ -1,0 +1,3 @@
+On Archmagi, ~/dev is a link to /mnt/d/Luke/dev and the agent storage root is D:\ClaudeWork, so every repo under ~/dev and every tool state under the storage root crosses the Windows 9P file server (dllhost.exe Plan9FileSystem, about 100 us of its CPU per request). With no root there, find who loads it by sampling /proc/<pid>/task/<tid>/wchan for p9_* (design/specs/2026-12-02-windows-file-bridge-cpu/p9_sampler.py); calibrated against bpftrace on SteveDesktop, TVD 0.17.
+item: RIMMANDRAKE_MEASURE_WINDOWS_FILE_BRIDGE_ONE_CORE_FIFTEEN_CPU_DAYS
+home: design/specs/2026-12-02-windows-file-bridge-cpu/measurement.md
