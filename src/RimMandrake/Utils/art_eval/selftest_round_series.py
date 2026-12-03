@@ -6,6 +6,7 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -177,7 +178,11 @@ def main():
         check("runner rounds use the series", rounds == {"D": 2, "E": 1})
         RS.add_reset("D", "fauna_x_00", {"by_card": "q → a"}, path=rp, now="2026-10-25T07:00:00-07:00")
         check("second reset is series 2", RS.tag("D", 1, RS.resets(rp)) == "s2r1")
-        RS.add_stop("D", {"why": "he kept the live art"}, path=rp, now="2026-10-25T08:00:00-07:00")
+        before_stop = RS.resets(rp)
+        new_reset = {"D": dict(before_stop["D"], series=3)}
+        with patch.object(RS, "resets", side_effect=[before_stop, new_reset]) as read_resets:
+            stop = RS.add_stop("D", {"why": "he kept the live art"}, path=rp, now="2026-10-25T08:00:00-07:00")
+        check("stop uses the same reset snapshot it validates", stop["series"] == 2 and read_resets.call_count == 1)
         rs2 = RS.resets(rp)
         check("stop marks the series stopped, series kept", RS.stopped("D", rs2) and RS.tag("D", 1, rs2) == "s2r1"
               and not RS.stopped("E", rs2))
@@ -229,7 +234,7 @@ def main():
     # was invisible to every counter; an append-only adoption line makes the run count, nothing is edited
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
-        runs, ad = td / "runs", td / "fauna_run_adoptions.jsonl"
+        runs, ad = td / "runs", td / "state" / "fauna_run_adoptions.jsonl"
         for name, dec, cand, at in (("fauna_x_s2r0_00", "ACCEPT", None, "2026-10-27T10:00:00-07:00"),
                                     ("judgestall_x", "REGEN", "s2r1", "2026-10-28T10:00:00-07:00"),
                                     ("audit_x", "REGEN", "r1", "2026-10-28T10:00:00-07:00")):

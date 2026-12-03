@@ -5,6 +5,7 @@ import pathlib
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -54,6 +55,15 @@ def main():
             check("in_src prefix matches at start of line", S.in_src("RM_LineStart_"))
             check("in_src prefix rejects mid-word match", not S.in_src("MidWord_"))
             check("in_src prefix rejects absent family", not S.in_src("RM_AbsentFam_"))
+            actual_run = subprocess.run
+
+            def posix_grep(argv, **kwargs):
+                if "-E" in argv and r"\b" in argv[argv.index("-E") + 1]:
+                    return subprocess.CompletedProcess(argv, 2)
+                return actual_run(argv, **kwargs)
+
+            with patch.object(S.subprocess, "run", posix_grep):
+                check("in_src works without the GNU word-boundary escape", S.in_src("RM_TestFam_"))
             check("in_src whole-word matches exact symbol", S.in_src("WholeSymbolExact"))
             check("in_src whole-word rejects partial symbol", not S.in_src("WholeSymbol"))
         finally:
