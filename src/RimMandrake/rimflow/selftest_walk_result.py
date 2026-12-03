@@ -192,8 +192,8 @@ def t_walk_gate_unreadable_result_refuses(tmp):
           r[0].get("observed") if r else e["verdict"]["passed"])
 
 
-def historical_walk_result(root):
-    r = run(root)
+def historical_walk_result(root, **kw):
+    r = run(root, **kw)
     rec = M.load(root, MOD)
     rec["stage"] = "in_game"
     rec["moves"].append({"from": "his_walk", "to": "in_game", "at": "2026-11-22T12:00:00Z",
@@ -252,6 +252,18 @@ def t_tick_runs_no_fixer_on_pick_or_next(tmp):
     got = MA.road_back_open(s, rb, lambda ids, **kw: M.ledger_items_caused_by(root, ids, **kw))
     ids = sorted(x["id"] for x in got or [])
     check(got is not None and ids == sorted([FIX_A, FIX_B, SCENE]), "tick-runs-no-fixer-on-pick-or-next", ids)
+
+    root = fixture(tmp)
+    for i in (PICK, NEXT):
+        append(root, "BENCH", {"seat": "BENCH", "event": "file", "id": i + "_CAUSED", "title": "selftest caused %s" % i,
+                               "tsn": 4242000000000002000, "caused_by": ROUTE})
+    historical_walk_result(root, fix=[], scene=[], groups=[], pick=[PICK + "_CAUSED"], next_version=[NEXT + "_CAUSED"])
+    s = {}
+    adopted = MA.adopt_walk_road_back(root, MOD, s)
+    row = {"mod": MOD, "stage": "in_game", "decision": "launch"}
+    decides = MA._road_back(s, row, lambda ids: M.ledger_items_caused_by(root, ids), now=10.0, moved=True)
+    check(adopted and not decides and row["decision"] == "launch" and not row.get("fix_item"),
+          "tick-runs-no-fixer-on-pick-or-next with no cited fix or scene", (adopted, decides, row))
 
 
 def t_tick_books_a_live_run_on_a_cited_item(tmp):

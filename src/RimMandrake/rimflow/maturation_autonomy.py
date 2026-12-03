@@ -1373,7 +1373,7 @@ def road_back_open(s, rb, open_items, mod=None):
     # a walk's road back is its fix and scene lists, nothing more: the route run files every ticket of the walk with
     # caused_by the route item, pick, next-version and another mod's tickets too (FlowWorks walk 3, 2026-11-25), and
     # none of those gets a fixer run (design/specs/2026-11-22-walk-result/boundary.md, tick-runs-no-fixer-on-pick-or-next)
-    if got is not None and rb.get("from") == "his_walk" and cited:
+    if got is not None and rb.get("from") == "his_walk":
         got = [x for x in got if (x or {}).get("id") in cited]
     return got
 
