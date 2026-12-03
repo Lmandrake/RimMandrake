@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RM_MurrinCatch__live_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_MurrinCatch",
+  "prompt": "A single dead murrin, a hand-length alien pool fish, lying on its side on the ground as a RimWorld catch item. It is the same fish as the living murrin in the reference image, now limp. The body is slim and elongated, sleek and covered in fine blue scales: teal-blue along the back fading to cream on the belly, with orange-red blotches along the flank. The forked tail has an orange edge. The head is pointed, with barbels at the mouth. The yellow eye is now dull and clouded. Two separate rayed comb-fins rise along the back, one behind the other and visibly paired, with a gap of bare back between them. Each fin has individual rays like a comb, and both lie half-folded and drooping. The whole body is limp, the tail loosely curved, and the pectoral fins rest against the flank. One fish only, centred in the frame, seen from slightly above. Transparent background, painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette. reference: the living murrin art (living_reference.png).",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [],
+  "style_notes": "art_eval regen round 1; fixes: CATCH_WRONG, CANON_MISS, DESC_MISS, DEPARTURE_MISSING, STYLE_EARTHLY, OWNER_NOTE_IGNORED, DONOR",
+  "reference": "",
+  "priority": 40,
+  "source_run": "murrincatch_kept_20261202",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 1.0,
+  "module": "catch",
+  "target_texpath": "Things/Item/RM_MurrinCatch"
+ }
+]

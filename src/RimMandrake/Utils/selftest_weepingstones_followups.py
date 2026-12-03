@@ -13,6 +13,12 @@ ITEM = "WEEPINGSTONES_SETTLED_FOLLOWUPS_1"
 OLD = {"Huldu": "16c98b90489f", "Loomu": "e65730d0ee05", "Skarrin": "ff9591892cb8",
        "Vizhik": "ad6eb677ad19", "Karrek": "1e3b20c69bb2", "Ivvol": "98c2472bf02a"}
 MURRIN_KEPT = "94ddb6a01d13"
+# The art-eval pipeline redrew his kept murrin catch on a REGEN verdict (CATCH_WRONG; item
+# MURRINCATCH_REDRAW_KEPT_BUT_OUTSHONE, owner card 2026-10-23 "Yes, but show me after"). The pin moves to the redraw, and
+# only the ledgered install passes: its live event names the kept picture as prev and cites a keep ruling by that card.
+MURRIN_REDRAWN = {"sha": "b91048586294e0b5c775652d1c27955bf0442a67aa9250bd5309df58ae7c0944",
+                  "event": "dfec2357c9c448269c8e", "ruling": "4877abee8bb65670b5aa"}
+REDRAW_CARD = "Kept art judged really bad: may the pipeline redraw it on its own? → Yes, but show me after"
 
 
 def sha(path: Path) -> str:
@@ -37,6 +43,35 @@ def installs() -> dict[str, str]:
                 if ev.get("sha") and (ev.get("source_creature") or ev["sha"] not in out):
                     out[ev["sha"]] = line
     return out
+
+
+def art_events(*ids: str) -> dict[str, dict]:
+    """The art ledger events with these ids, across every seat's shard."""
+    out: dict[str, dict] = {}
+    for shard in (ROOT / "infrastructure/state/art/events").glob("*.jsonl"):
+        for line in shard.read_text(encoding="utf-8").splitlines():
+            if any(i in line for i in ids):
+                ev = json.loads(line)
+                if ev.get("id") in ids:
+                    out[ev["id"]] = ev
+    return out
+
+
+def murrin_catch_redraw(cur: str) -> list[str]:
+    """Problems with the murrin catch: it must be the ledgered redraw that replaced his kept picture."""
+    r = MURRIN_REDRAWN
+    if cur.startswith(MURRIN_KEPT):
+        return ["RM_MurrinCatch is still the kept silver heap that the art-eval pipeline judged CATCH_WRONG"]
+    if cur != r["sha"]:
+        return [f"RM_MurrinCatch {cur[:12]} is neither the kept picture nor its ledgered redraw {r['sha'][:12]}"]
+    evs = art_events(r["event"], r["ruling"])
+    ev, ru = evs.get(r["event"], {}), evs.get(r["ruling"], {})
+    if not (ev.get("type") == "live" and ev.get("sha") == r["sha"] and (ev.get("prev") or "").startswith(MURRIN_KEPT)
+            and ev.get("ruling_id") == r["ruling"]):
+        return [f"art ledger event {r['event']} does not install the redraw over the kept picture"]
+    if not (ru.get("type") == "ruling" and ru.get("verdict") == "keep" and ru.get("by_card") == REDRAW_CARD):
+        return [f"art ledger ruling {r['ruling']} is not a keep by the kept-art redraw card"]
+    return []
 
 
 def lineage(ledger: dict[str, str], cur: str) -> str:
@@ -105,8 +140,7 @@ def main() -> int:
             bad.append(f"RM_{n}Catch {cur[:12]} source record: {why}")
     if (MOD / "Textures/Things/Item/Fish/RM_IvvolCatch_east.png").exists():
         bad.append("stray RM_IvvolCatch_east.png: the catch is Graphic_Single, the game never reads it")
-    if not sha(MOD / "Textures/Things/Item/RM_MurrinCatch.png").startswith(MURRIN_KEPT):
-        bad.append("RM_MurrinCatch is no longer his kept picture")
+    bad += murrin_catch_redraw(sha(MOD / "Textures/Things/Item/RM_MurrinCatch.png"))
 
     for b in bad:
         print("FAIL", b)
