@@ -150,34 +150,66 @@ def main() -> int:
     check(not git_stored, "backfill git does not copy a purged history picture back into the store")
     check(not bundle_stored, "backfill donor does not store a purged bundle picture", r_b)
     check(not loose_stored, "backfill donor does not store a purged loose picture")
+    # A later owner reversal makes a previously skipped history blob eligible again.
+    w = L.Writer()
+    w.add({"type": "unpurge", "id": L.det_id("unpurge", sd), "sha": sd, "by": "owner",
+           "said": "restore this picture", "follows": L.det_id("purge", sd)})
+    w.flush()
+    BF._PURGED = None
+    L.REPO_ROOT = repo
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            BF.step_git(budget=60)
+    finally:
+        L.REPO_ROOT = old_root
+    check(L.store_has(sd), "git backfill imports a previously skipped history picture after owner unpurge")
+    check(any(e.get("kind") == "git" and e.get("sha") == sd for e in L.read_events()),
+          "git backfill records the history variant after owner unpurge")
     # the game-copy import (gametex.py ingest) is the third writer of donor bytes: same rule for its three paths
     import gametex as G
+    game_index = {
+        "files": {"things/d": [[0, 0, "single", "/inactive/d.png"]]},
+        "mods": [{"name": "Inactive", "dir": "/inactive", "packageId": "inactive", "root": "mods",
+                  "load_index": -1}],
+        "bundle_files": {"things/d": [["active", "single", "/active/d.png", "container"]]},
+        "stats": {}, "load_order": "active", "roots": {},
+    }
+    resolved = G.resolve_res("things/d", game_index)
+    check([c["packageId"] for c in resolved["copies"]] == ["inactive"] and
+          [b["path"] for b in resolved["bundle"]] == ["/active/d.png"],
+          "inactive loose copies leave the indexed bundle visible", resolved)
     game = tmp / "game"
     game.mkdir()
     keys = ("copy", "variant", "bundle")
-    bytes_of = {k: png((i * 40, 90, 90, 255)) for i, k in enumerate(keys, 1)}
-    files = {k: game / f"{k}.png" for k in keys}
-    for k in keys:
-        files[k].write_bytes(bytes_of[k])
-    shas = {k: L.sha256_bytes(bytes_of[k]) for k in keys}
+    controls = ("live_copy", "live_variant", "live_bundle")
+    bytes_of = {k: png((i * 30, 90, 90, 255)) for i, k in enumerate(keys + controls, 1)}
+    files = {k: game / f"{k}.png" for k in bytes_of}
+    for k, data in bytes_of.items():
+        files[k].write_bytes(data)
+    shas = {k: L.sha256_bytes(bytes_of[k]) for k in bytes_of}
     w = L.Writer()
-    for s in shas.values():
+    for s in (shas[k] for k in keys):
         w.add({"type": "purge", "id": L.det_id("purge", s), "sha": s, "by": "owner", "said": "fixture"})
     w.flush()
     BF._PURGED = None
     saved = G.deftex, G.resolve_res
     G.deftex = lambda *a, **k: {"capture": "cap", "defs": {"D": {"tex": ["things/d"]}}}
-    G.resolve_res = lambda tp: {"copies": [{"packageId": "donor.pkg", "mod": "Donor", "root": "r", "winner": True,
-                                            "faces": {"single": str(files["copy"])},
-                                            "variants": [str(files["variant"]), str(files["copy"])]}],
-                                "bundle": [{"path": str(files["bundle"]), "facing": "single", "source": "b",
-                                            "how": "exact"}], "searched": []}
+    G.resolve_res = lambda tp: {
+        "copies": [{"packageId": "donor.pkg", "mod": "Donor", "root": "r", "winner": True,
+                    "faces": {"single": str(files["copy"]), "south": str(files["live_copy"])},
+                    "variants": [str(files[k]) for k in ("variant", "copy", "live_variant")]}],
+        "bundle": [{"path": str(files[k]), "facing": "single", "source": "b", "how": "exact"}
+                   for k in ("bundle", "live_bundle")],
+        "searched": [],
+    }
     try:
         G.ingest(["D"])
     finally:
         G.deftex, G.resolve_res = saved
     for k in keys:
         check(not L.store_has(shas[k]), f"gametex ingest does not store a purged {k} picture")
+    for k in controls:
+        check(L.store_has(shas[k]), f"gametex ingest stores an unpurged {k} control")
     print("ALL PASS" if not FAILS else f"{len(FAILS)} FAIL")
     return 1 if FAILS else 0
 

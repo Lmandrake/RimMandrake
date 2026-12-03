@@ -180,7 +180,8 @@ def step_git(budget=480):
         return disk[path]
     w = L.Writer()
     n0 = len(w.known)
-    done_marker = L.ledger_dir() / "git_backfill_done.txt"
+    # The old marker counted purged blobs as imported. Rebuild it once.
+    done_marker = L.ledger_dir() / "git_backfill_done_v2.txt"
     done = set(done_marker.read_text().split()) if done_marker.exists() else set()
     todo = [b for b in blobs if b not in done]
     print(f"  git: {len(blobs)} distinct Texture blobs in history; {len(todo)} to import", flush=True)
@@ -197,35 +198,36 @@ def step_git(budget=480):
         b = proc.stdout.read(int(hdr[2]))
         proc.stdout.read(1)
         sha = L.sha256_bytes(b)
-        occ = sorted(blobs[blob], key=lambda o: o[1])
-        on_disk_now = any(disk_sha(o[3]) == sha for o in occ)
-        # history still holds a picture he purged: its bytes were deleted from the store and stay out of it
-        if not on_disk_now and sha not in _purged() and not L.store_has(sha):
-            L.store_put_bytes(b, sha)
-            stored += 1
-        if not on_disk_now:
-            hist_only += 1
-        for commit, date, subj, path in occ:
-            sp = L.split_texture_path(path)
-            if not sp:
-                continue
-            mod, rel = sp
-            _variant(w, sha=sha, b=b, kind="git", loc=f"git:{commit[:10]}:{path}", rel=rel, date=date,
-                     idkey=f"{sha}:{path}",
-                     extra={"mod": mod, "commit": commit[:10], "subject": subj[:120], "on_disk_now": on_disk_now})
-            break       # first occurrence per (sha, path) is enough; later ones are the same picture
-        # also record each distinct path the picture appeared at
-        seen_paths = {occ[0][3]}
-        for commit, date, subj, path in occ[1:]:
-            if path in seen_paths:
-                continue
-            seen_paths.add(path)
-            sp = L.split_texture_path(path)
-            if sp:
-                _variant(w, sha=sha, b=b, kind="git", loc=f"git:{commit[:10]}:{path}", rel=sp[1], date=date,
+        # A later owner unpurge can make these bytes eligible for import.
+        if sha not in _purged():
+            occ = sorted(blobs[blob], key=lambda o: o[1])
+            on_disk_now = any(disk_sha(o[3]) == sha for o in occ)
+            if not on_disk_now and not L.store_has(sha):
+                L.store_put_bytes(b, sha)
+                stored += 1
+            if not on_disk_now:
+                hist_only += 1
+            for commit, date, subj, path in occ:
+                sp = L.split_texture_path(path)
+                if not sp:
+                    continue
+                mod, rel = sp
+                _variant(w, sha=sha, b=b, kind="git", loc=f"git:{commit[:10]}:{path}", rel=rel, date=date,
                          idkey=f"{sha}:{path}",
-                         extra={"mod": sp[0], "commit": commit[:10], "subject": subj[:120], "on_disk_now": on_disk_now})
-        done.add(blob)
+                         extra={"mod": mod, "commit": commit[:10], "subject": subj[:120], "on_disk_now": on_disk_now})
+                break       # first occurrence per (sha, path) is enough; later ones are the same picture
+            # also record each distinct path the picture appeared at
+            seen_paths = {occ[0][3]}
+            for commit, date, subj, path in occ[1:]:
+                if path in seen_paths:
+                    continue
+                seen_paths.add(path)
+                sp = L.split_texture_path(path)
+                if sp:
+                    _variant(w, sha=sha, b=b, kind="git", loc=f"git:{commit[:10]}:{path}", rel=sp[1], date=date,
+                             idkey=f"{sha}:{path}",
+                             extra={"mod": sp[0], "commit": commit[:10], "subject": subj[:120], "on_disk_now": on_disk_now})
+            done.add(blob)
         if i % 500 == 499:
             w.flush(); _phsave(); done_marker.write_text("\n".join(sorted(done)))
             print(f"  git: {i + 1}/{len(todo)} blobs, {stored} copied to store, {time.time() - t0:.0f}s", flush=True)

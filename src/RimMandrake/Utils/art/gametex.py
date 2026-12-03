@@ -253,7 +253,7 @@ def resolve_res(res: str, ix: dict | None = None) -> dict:
     if copies and copies[0]["load_index"] >= 0:
         copies[0]["winner"] = True
     bundle = []
-    if not copies:
+    if not any(c.get("winner") for c in copies):
         bf = ix["bundle_files"]
         base = key.split("/")[-1]
         hits = bf.get(key, []) or bf.get("name:" + base, [])
