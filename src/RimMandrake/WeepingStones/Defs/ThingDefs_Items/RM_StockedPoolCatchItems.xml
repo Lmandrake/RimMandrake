@@ -35,7 +35,7 @@
   <ThingDef ParentName="FishBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RM_MurrinCatch</defName>
     <label>murrin</label>
-    <description>A hand-length pool fish, deep-keeled, one tall dorsal comb-fin still folding. Gentle in the net and gentle on the plate.</description>
+    <description>A hand-length pool fish, sleek and blue-scaled, its twin dorsal comb-fins still folding. Gentle in the net and gentle on the plate.</description>
     <graphicData>
       <texPath>Things/Item/RM_MurrinCatch</texPath>
       <graphicClass>Graphic_Single</graphicClass>
