@@ -2127,6 +2127,27 @@ def t_a_machine_at_its_end_stops_a_run_that_does_not_end():
         t += 300
     check(n + ": a stop that failed is tried again each pass, and nothing is switched while no stop is written",
           len(acts(log, "stop")) >= 2 and not acts(log, "switch"), log)
+    import account_plan_machines as MS
+    import control as C
+    rem_db = TMP / "remote_stop.db"
+    if rem_db.exists():
+        rem_db.unlink()
+    C.init(rem_db, seed_settings=False)
+    ad_res = C.admit({"family": "detached", "unit": "rm-detached-box2-admitted-1", "item": "RIMMANDRAKE_PROBE"}, p=rem_db)
+    old_ms_run = MS.subprocess.run
+    try:
+        def local_remote_py(argv, *, input=None, **kw):
+            payload = argv[-1].split("python3 - ", 1)[1]
+            env_r = {**os.environ, "RM_CONTROL_DB": str(rem_db)}
+            return old_ms_run(
+                ["/bin/sh", "-c", "%s - %s" % (__import__("shlex").quote(sys.executable), payload)],
+                input=input, cwd=str(HERE.parent.parent.parent), env=env_r, **kw)
+        MS.subprocess.run = local_remote_py
+        ok_sm, said_sm = MS.stop_machine_runs("box2-wsl", ["rm-detached-box2-admitted-1"], "account end stop")
+        check(n + ": stop_machine_runs reports ok when an admitted unstarted unit is cancelled before start",
+              ad_res["ok"] and ok_sm and "rm-detached-box2-admitted-1" in said_sm, (ad_res, ok_sm, said_sm))
+    finally:
+        MS.subprocess.run = old_ms_run
 
 
 def t_a_push_that_fails_leaves_the_pass_whole():
@@ -2217,6 +2238,28 @@ def t_a_following_machine_that_cannot_look_refuses():
         (out / "notice.json").write_text(json.dumps(NT("soft", drain=True, age_s=21 * 60)))
         check(n + ": on a machine that follows nothing an old notice refuses nothing (a stopped timer holds no launch)",
               DH.drain_refusal(NOW, {}, None) is None)
+        import account_plan_machines as MS
+        ssh_cmds = []
+        old_run, old_dir = MS.subprocess.run, MS.REMOTE_DIR
+        remote_d = TMP / "remote_sw"
+        MS.REMOTE_DIR = str(remote_d)
+        try:
+            def fake_ssh_notice(argv, *, input=None, **kw):
+                ssh_cmds.append(argv[-1])
+                return old_run(["/bin/sh", "-c", argv[-1]], input=input, **kw)
+            MS.subprocess.run = fake_ssh_notice
+            ok_sn, _ = MS.send_notice("box2-wsl", {"state": "none", "at": AP.iso(NOW), "follows": "archmagi"})
+            check(n + ": send_notice writes both follows.json and notice.json atomically via .new + mv (no in-place truncate)",
+                  ok_sn and "follows.json.new" in ssh_cmds[-1] and "> " + str(remote_d) + "/follows.json " not in ssh_cmds[-1]
+                  and not ssh_cmds[-1].endswith("> " + str(remote_d) + "/follows.json")
+                  and json.loads((remote_d / "follows.json").read_text())["of"] == "archmagi"
+                  and json.loads((remote_d / "notice.json").read_text())["state"] == "none", ssh_cmds)
+            MS.subprocess.run = lambda argv, **kw: __import__("subprocess").CompletedProcess(argv, 255, "", "")
+            ok_fg, why_fg = MS.forget_machine("box2-wsl")
+            check(n + ": forget_machine names exit status on silent non-zero ssh exit",
+                  not ok_fg and "exit 255" in why_fg, (ok_fg, why_fg))
+        finally:
+            MS.subprocess.run, MS.REMOTE_DIR = old_run, old_dir
     finally:
         for k, v in saved.items():
             os.environ[k] = v
