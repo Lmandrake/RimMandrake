@@ -2313,6 +2313,9 @@ SWITCH_COLUMNS = ("scope", "layer", "why", "said", "date", "until", "act", "at_p
 # the fields of a switch row that every switch act gives exactly; an act written before acts carried the whole row
 # leaves said, date and extra to be derived, and a later act's record of the row (its before) settles them
 _EXACT = ("scope", "layer", "why", "until", "act", "at_pacific", "who")
+# the why that control.import_live gave a hold read from mod_owner_hold.json; an act written before acts carried the
+# whole row holds the hold's words only after it
+OWNER_IMPORT_WHY = "his hold (mod_owner_hold.json): "
 
 
 def _switch_row(conn, scope, layer):
@@ -2330,8 +2333,8 @@ def _legacy_switch_fields(act, after):
     """-> (said, date) of a switch act written before acts carried the whole row: his words, or the words of an
     imported hold after its fixed why; the date in the hold's key, or the act's day."""
     said = act["owner_said"]
-    if said is None and after["layer"] == "owner" and act["why"].startswith(C.OWNER_IMPORT_WHY):
-        said = act["why"][len(C.OWNER_IMPORT_WHY):]
+    if said is None and after["layer"] == "owner" and act["why"].startswith(OWNER_IMPORT_WHY):
+        said = act["why"][len(OWNER_IMPORT_WHY):]
     parts = (act["idem"] or "").split(":")
     date = parts[3] if (len(parts) >= 4 and parts[:2] in (["import", "owner"], ["hold", "owner"])
                         and re.fullmatch(r"\d{4}-\d{2}-\d{2}", parts[3])) else act["at"][:10]

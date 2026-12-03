@@ -102,7 +102,6 @@ OK, REFUSED, UNREADABLE, FAILED = 0, 2, 3, 4
 LAUNCH_REFUSED_RC = 75              # the rc launch_unit returns for a refused launch (systemd-run was never called)
 FAULT_LIMIT = 3                     # fail_system settlements per mod in 24 h before the system-fault alarm
 LAYERS = ("control", "owner")
-OWNER_IMPORT_WHY = "his hold (mod_owner_hold.json): "     # the why of a hold that import_live read from the file
 FAMILIES = {                        # the launch families of the re-measure (02m-remeasure.md) and later, plus the test probe
     "detached": "detached_helper.launch (rm-detached-*): builders, stewards, fixers, holders, judges",
     "role": "role_launch.launch (rm-role-*): the Dispatcher's scheduled roles and the Designer chain",
@@ -2920,7 +2919,7 @@ def import_owner(holds, p=None, now=None):
             out.append("owner hold %s already imported" % m)
             continue
         # the key carries his words: a new hold after a lift, same mod and day, is a new hold (round-four claim 10)
-        r = switch("mod:" + m, True, OWNER_IMPORT_WHY + h["said"], layer="owner", said=h["said"],
+        r = switch("mod:" + m, True, "his hold (mod_owner_hold.json): " + h["said"], layer="owner", said=h["said"],
                    date=h.get("date"), idem="import:owner:%s:%s:%s" % (m, h.get("date"), hashlib.sha1(
                        h["said"].encode("utf-8")).hexdigest()[:12]), p=p, now=now, per_ruling="mod_owner_hold.json",
                    extra={k: v for k, v in h.items() if k == "design_allowed"} or None)
