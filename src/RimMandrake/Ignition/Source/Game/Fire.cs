@@ -35,18 +35,37 @@ namespace RimMandrake.Ignition
         {
         }
 
+        /// <summary>Spent ground reads Burned until a plant that sprouted after the burn stands on it.</summary>
         public bool FuelRegrown(int i)
         {
-            // spent ground reads Burned until a plant stands on it again
-            return CellOf(i).GetPlant(map) != null;
+            Plant p = CellOf(i).GetPlant(map);
+            return p != null && burnedTick[i] >= 0 && p.Age < Now - burnedTick[i];
         }
 
+        /// <summary>The front spent the cell's fuel: the plant burns away, the flame goes out, ash marks the ground.</summary>
         public void MarkBurned(int i)
         {
-            if (burnedTick[i] < 0 || FuelRegrown(i)) burnedTick[i] = Now;
+            burnedTick[i] = Now;
             IntVec3 c = CellOf(i);
             Fire f = (Fire)c.GetFirstThing(map, ThingDefOf.Fire);
             if (f != null && f.parent == null && !f.Destroyed) f.Destroy();
+            Plant p = c.GetPlant(map);
+            if (p != null && !p.Destroyed && !p.def.plant.IsTree) p.Destroy(DestroyMode.Vanish);
+            FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash);
+        }
+
+        // cells where a crew (beating, foam, water) or rain put a fire out this step: Extinguish damage reached the fire
+        private readonly HashSet<int> putOut = new HashSet<int>();
+        public void NotePutOut(IntVec3 c) { if (c.InBounds(map)) putOut.Add(Idx(c)); }
+
+        /// <summary>IgnitionLaw read for native ignition routes: Ignition's own brakes on a cell (wet fuel, spent ground,
+        /// declared submersion). A native fire attempt on such a cell does not take.</summary>
+        public bool IgnitionBrakes(IntVec3 c)
+        {
+            if (!c.InBounds(map)) return false;
+            int i = Idx(c);
+            if (IsFloatingSpill(i)) return false;
+            return wetness[i] >= WetFuelThreshold || (burnedTick[i] >= 0 && !FuelRegrown(i)) || IsDeclaredSubmerged(i);
         }
 
         public bool HasDeclaredGroundFuel(int i) => declaredGroundFuel.Contains(i);
@@ -170,16 +189,25 @@ namespace RimMandrake.Ignition
             foreach (Cell2 c in fireEdge.Fires.Keys) if (!standing.Contains(c)) gone.Add(c);
             foreach (Cell2 c in gone)
             {
-                FuelKind fuel = gameMap.FuelAt(c);
-                if (FuelCatalog.IsCombustible(fuel) && fuel != FuelKind.Wet) fireEdge.Extinguish(c);
-                else fireEdge.Expire(gameMap, c);
+                int gi = Idx(c.X, c.Y);
+                if (putOut.Contains(gi) || gameMap.FuelAt(c) == FuelKind.Wet || gameMap.IsSubmerged(c) || gameMap.HasFirefoam(c))
+                    fireEdge.Extinguish(c);
+                else
+                {
+                    // the vanilla flame shrank away on its own (its plant burned): the front cell still burns
+                    Fire f = (Fire)ThingMaker.MakeThing(ThingDefOf.Fire);
+                    f.fireSize = 0.2f;
+                    GenSpawn.Spawn(f, IV(c), map, Rot4.North);
+                }
             }
+            putOut.Clear();
 
             WindSample wind = WeatherWind;
             WindSample before = hasLastFireWind ? lastFireWind : wind;
             fireEdge.Step(gameMap, t, wind, S, (cell, burn) =>
             {
-                spreadLitTick[Idx(cell.X, cell.Y)] = Now;
+                int si = Idx(cell.X, cell.Y);
+                if (spreadLitTick[si] < 0 || burnedTick[si] >= 0 && spreadLitTick[si] < burnedTick[si]) spreadLitTick[si] = Now;
                 OnKernelIgnited(cell, burn);
             });
             TickEmbers(t, before, wind);

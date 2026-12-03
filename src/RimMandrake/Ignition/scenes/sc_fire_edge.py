@@ -5,7 +5,7 @@ Staged on one 64 x 64 station under RM_IgnitionFixture_WindScript_EdgeDay (true 
 until +6000, a hard dry gale +6000..+7800, ordinary toward +x until +9600, ordinary toward +z after). Upwind (x < 19) stand
 the Burn arms, the native sources and the turn field, so no lane's embers blow onto them. Lanes run x 20..49, lit at x 20:
   foil z2-3 (dry all through) | wet z6-7 (x32-33 soaked, RM_IgnitionFixture_SoakTwoSquare) | bare z10-11 (no grass x32-33) |
-  spent z14-15 (band x32-33 burned out at the start in calm, the gaps beside it re-grassed at +1500) |
+  spent z14-15 (band x32-33 burned out at the start in calm, the gaps beside it re-grassed at +2700) |
   crew-wet z19 (1 wide; a colonist ordered RM_WetGround on x32 right after ignition) | twin z22 (untreated) |
   crew-bare z25 (a colonist cuts the grass at x32 by ordinary work, CutPlant) | gale z29-30 (lit at +6000) |
   calm z34-35 (lit in the middle, x34, at +300) | foam z60-61 (vanilla FirefoamPopper at x32, alone up there)
@@ -124,12 +124,7 @@ def collect(s, rd):
         b.place("RM_IgnitionFixture_AttachFire", rd.at((10, 38)))
     K.play(s, 300)                                                      # +600
     rd.map_field("weather.calm", "windCalm")
-    K.play(s, 900)                                                      # +1500
-    rd.cells("spent.burned", "burnedTick", [(32, 14), (33, 14), (32, 15), (33, 15)])
-    with s.act.batch() as b:
-        for c in SPENT_GAPS:
-            b.place("Plant_Grass", rd.at(c))
-    K.play(s, 300)                                                      # +1800
+    K.play(s, 1200)                                                     # +1800
     rd.map_field("calm.t0", "litTick", (CALM_X, CALM_Z))
     rd.map_field("calm.w", "spreadLitTick", (CALM_X - 2, CALM_Z))
     rd.map_field("calm.e", "spreadLitTick", (CALM_X + 2, CALM_Z))
@@ -145,6 +140,12 @@ def collect(s, rd):
     K.play(s, 60)                                                       # +2160
     rd.read("crew.job", "crew_w", "jobs.curJob.def.defName")
     K.play(s, 540)                                                      # +2700
+    # the spent band (lit at the start in calm) is read and its gaps re-grassed here, before the ordinary front reaches
+    # x30 (about +3400): a dry grass cell burns for over 2000 ticks, so +1500 read a band still burning (SITE)
+    rd.cells("spent.burned", "burnedTick", [(32, 14), (33, 14), (32, 15), (33, 15)])
+    with s.act.batch() as b:
+        for c in SPENT_GAPS:
+            b.place("Plant_Grass", rd.at(c))
     rd.map_field("weather.ord", "windStrength")
     rd.map_field("crew.wet", "wetness", (BRK, LANES1["crewwet"]))
     rd.cells("crew.fire", "fireNow", [(x, LANES1["crewwet"]) for x in range(X0, BRK)])
@@ -168,7 +169,7 @@ def collect(s, rd):
         got = rd.pos("gone." + alias, alias)
         if got["state"] == "ok":
             rd.put("gone." + alias, K.ok(False))
-        elif "gone" in str(got.get("detail", "")):
+        elif K.thing_gone(got):
             rd.put("gone." + alias, K.ok(True))
     rd.shot("shot.breaks", (18, 0, 34, 28), "fire_edge_breaks")
     K.play(s, 100)                                                      # +6000: the gale lane

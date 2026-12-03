@@ -246,6 +246,13 @@ namespace RimMandrake.Ignition
         /// </summary>
         public bool TrySelectSafeEdgeIgnition(IIgnitionMap map, WindSample wind, IReadOnlyList<Cell2> candidateEdgeCells, out Cell2 selected)
         {
+            return TrySelectSafeEdgeIgnition(map, wind, candidateEdgeCells,
+                new Cell2((int)Math.Round((map.Width - 1) * 0.5), (int)Math.Round((map.Height - 1) * 0.5)), out selected);
+        }
+
+        /// <summary>As above, with "upwind" measured from the query's own centre (a Burn query over a small area).</summary>
+        public bool TrySelectSafeEdgeIgnition(IIgnitionMap map, WindSample wind, IReadOnlyList<Cell2> candidateEdgeCells, Cell2 centre, out Cell2 selected)
+        {
             selected = default(Cell2);
             if (candidateEdgeCells == null || candidateEdgeCells.Count == 0) return false;
 
@@ -263,8 +270,8 @@ namespace RimMandrake.Ignition
             }
 
             // Upwind edge lies opposite the wind blow direction: dot(edge_from_center, -wind) > 0.25
-            double cx = (map.Width - 1) * 0.5;
-            double cy = (map.Height - 1) * 0.5;
+            double cx = centre.X;
+            double cy = centre.Y;
             Vec2 wv = wind.UnitVector;
             double bestScore = double.NegativeInfinity;
             bool found = false;

@@ -199,6 +199,13 @@ class Reader(object):
         return self.r[key]
 
 
+def thing_gone(reading):
+    """A position read of a staged thing that is no longer on the map (destroyed, burned, cut): the library says the
+    alias is unbound and no thing of that id was found."""
+    d = str((reading or {}).get("detail", ""))
+    return reading.get("state") != OK and ("gone" in d or "no thing" in d)
+
+
 def merge(per):
     """A list of readings -> one reading of a list: absent when any is absent, unread when any is unread."""
     if any(p["state"] == ABSENT for p in per):

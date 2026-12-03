@@ -156,6 +156,23 @@ namespace RimMandrake.Ignition.SelfTest
                 k2.Step(map2, firstEnd + 1, w);
                 TestRunner.AssertTrue(k2.Fires.ContainsKey(new Cell2(5, 5)), "the old fire's expiry does not end the new fire");
             });
+            t.RunCase("game_rules/safe_ignition_upwind_of_the_query_centre", () =>
+            {
+                var map = new FakeMap(100, FuelKind.Dry);
+                var k = new RM_FireEdgeKernel();
+                var wind = new WindSample(3, 0);   // toward +x: upwind is -x of the query's own centre
+                var centre = new Cell2(8, 16);
+                var eastOnly = new List<Cell2>();
+                for (int dz = -1; dz <= 1; dz++) for (int dx = 2; dx <= 4; dx++) eastOnly.Add(new Cell2(centre.X + dx, centre.Y + dz));
+                TestRunner.AssertTrue(!k.TrySelectSafeEdgeIgnition(map, wind, eastOnly, centre, out _),
+                    "only downwind fuel of the query centre: wait (even though it lies west of the map centre)");
+                var both = new List<Cell2>(eastOnly);
+                for (int dz = -1; dz <= 1; dz++) for (int dx = -4; dx <= -2; dx++) both.Add(new Cell2(centre.X + dx, centre.Y + dz));
+                TestRunner.AssertTrue(k.TrySelectSafeEdgeIgnition(map, wind, both, centre, out Cell2 pick) && pick.X < centre.X,
+                    "upwind block of the query centre is chosen");
+                TestRunner.AssertTrue(k.TrySelectSafeEdgeIgnition(map, new WindSample(0, 0, 0, 0, true), eastOnly, centre, out _),
+                    "calm: the alternate fuel serves");
+            });
             t.RunCase("game_rules/vanilla_strength_mapping", () =>
             {
                 TestRunner.AssertNear(0, RM_WindLevels.FromVanillaWindSpeed(0), 0, "vanilla zero is calm");
