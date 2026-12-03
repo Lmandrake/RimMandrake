@@ -21,6 +21,11 @@ def _install():
     import re
     here = os.path.dirname(os.path.abspath(__file__))
     tmp = os.environ.get("TMPDIR") or ""
+    ignore = tuple(sorted({
+        r for d in (out, tmp) if d
+        for r in (os.path.normpath(os.path.abspath(d)), os.path.normpath(os.path.realpath(d)))
+        if r != os.sep
+    }))
     pid = os.getpid()
     ppid = os.getppid()
     reads, why, state = {}, [], {"kids": 0}
@@ -60,7 +65,7 @@ def _install():
         if not os.path.isabs(p):
             p = os.path.join(os.getcwd(), p)
         p = os.path.normpath(p)
-        if p in reads or p.startswith(out) or (tmp and p.startswith(tmp)):
+        if p in reads or any(p == r or p.startswith(r + os.sep) for r in ignore):
             return
         if p in quiet:
             return
