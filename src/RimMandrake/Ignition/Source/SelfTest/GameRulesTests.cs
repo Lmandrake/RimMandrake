@@ -338,6 +338,39 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(m.Dose < u.Dose && gg.Eye < u.Eye && gg.Dose >= m.Dose && l.Dose == 0, "mask, goggles, lungless");
                 TestRunner.AssertTrue(RM_BreathingRule.SightFactor(u.Eye) < 1.0 && RM_BreathingRule.SightFactor(0) == 1.0, "irritated eyes lower sight");
             });
+            t.RunCase("game_rules/gas_drifts_with_the_local_flow_and_keeps_its_mass", () =>
+            {
+                int w = 10, h = 3;
+                var d = new int[w * h];
+                d[1 * w + 2] = 200;
+                bool Open(int i) => true;
+                bool SealedAt6(int i) => i % w < 6;
+                Func<int, Vec2> east = i => new Vec2(5.0, 0.0);
+                int total = 200;
+                var a = (int[])d.Clone();
+                for (int step = 0; step < 30; step++)
+                {
+                    var cells = new List<int>(); for (int i = 0; i < a.Length; i++) if (a[i] > 0) cells.Add(i);
+                    var n = RM_GasDriftRule.Step(cells, i => a[i], east, Open, w, h, 1.0);
+                    foreach (var kv in n) a[kv.Key] = kv.Value;
+                }
+                int sum = 0, far = 0; for (int i = 0; i < a.Length; i++) { sum += a[i]; if (i % w >= 6) far += a[i]; }
+                TestRunner.AssertEqual(total, sum, "mass kept");
+                TestRunner.AssertTrue(far > 0 && a[1 * w + 2] < 100, "the gas moved downwind");
+                var b = (int[])d.Clone();
+                for (int step = 0; step < 30; step++)
+                {
+                    var cells = new List<int>(); for (int i = 0; i < b.Length; i++) if (b[i] > 0) cells.Add(i);
+                    var n = RM_GasDriftRule.Step(cells, i => b[i], east, SealedAt6, w, h, 1.0);
+                    foreach (var kv in n) b[kv.Key] = kv.Value;
+                }
+                int sumB = 0, past = 0; for (int i = 0; i < b.Length; i++) { sumB += b[i]; if (i % w >= 6) past += b[i]; }
+                TestRunner.AssertEqual(total, sumB, "a sealed outlet keeps the mass");
+                TestRunner.AssertEqual(0, past, "nothing passes the seal");
+                var c = (int[])d.Clone();
+                var n0 = RM_GasDriftRule.Step(new List<int> { 1 * w + 2 }, i => c[i], i => new Vec2(0, 0), Open, w, h, 1.0);
+                TestRunner.AssertEqual(0, n0.Count, "no flow, no drift");
+            });
             t.RunCase("game_rules/vanilla_strength_mapping", () =>
             {
                 TestRunner.AssertNear(0, RM_WindLevels.FromVanillaWindSpeed(0), 0, "vanilla zero is calm");

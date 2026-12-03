@@ -5,7 +5,8 @@ while eye-only goggles change the eyes without the mask's breath benefit; a lung
 adds no lung harm and an overlap does not double-charge; an uncommanded worker leaves the plume while a clear-air worker
 keeps working; a new episode can warn after true recovery.
 
-Staged: true calm (RM_IgnitionFixture_WindScript_Calm). Six walled open-air lanes (inside x 1..29, z0+1..z0+5, pitch 6),
+Staged: true calm (RM_IgnitionFixture_WindScript_Calm). Six walled open-air lanes (inside x 1..29, z0+1..z0+5, pitch 6,
+east end open to the map so that vanilla never auto-roofs a lane),
 each with a breathable refuge at x 28. L0 smoke: RM_IgnitionFixture_SmokeField (7 x 5) centred (8,3). L1 harmful gas:
 RM_IgnitionFixture_GasHold_ToxGas at (8,9). L2 weather smoke: RM_IgnitionFixture_WeatherBank at (8,15). L3 native
 BlindSmoke only: RM_IgnitionFixture_GasHold_BlindSmoke at (7,20). L4 overlap: a SmokeField centred (8,27) and a GasHold
@@ -47,7 +48,9 @@ WALK = {"u": (6, 2), "m": (7, 2), "g": (8, 2), "r": (6, 4), "gu": (9, 9), "wu": 
                           # walls (plan.md: loose puffs pass overhead), and at x 6 it read 0.05 (repair 2026-12-03)
 HELD = ("u", "m", "g", "gu", "wu", "bu", "ou", "cu")
 MID = {0: 3, 1: 9, 2: 15}
-POLL, WARN_LIMIT, RECOVER_LIMIT, LETHAL_STEP, LETHAL_LIMIT = 150, 6000, 30000, 2500, 60000
+# the lethality arms are read every 600 ticks: a pawn's comp reads "gone: dead" after its death, so the last read before
+# it must already hold its warning and collapse ticks (repair 2026-12-03: at 2500 both arms died between reads)
+POLL, WARN_LIMIT, RECOVER_LIMIT, LETHAL_STEP, LETHAL_LIMIT = 150, 6000, 30000, 600, 60000
 TC = 1500   # the matched comparison: ticks after the walk-in
 
 
@@ -61,7 +64,10 @@ def _stage():
           "blind_o": dict(thing="RM_IgnitionFixture_GasHold_BlindSmoke", at=(7, 26))}
     for x in range(0, 31):
         for z in range(0, 37):
-            if x in (0, 30) or z % 6 == 0:
+            # each lane's east end (x 30) stays open to the map: a lane closed by player walls is a small room that
+            # vanilla auto-roofs and the colonists roof, and the roofed lane then held one sealed smoke store from the
+            # field to the refuge (repair 2026-12-03: refuge0 read the field's 0.99; capture breathing_compare)
+            if x == 0 or z % 6 == 0:
                 th["w_%d_%d" % (x, z)] = dict(thing="Wall", at=(x, z), stuff="BlocksGranite")
     cast = {p: dict(kind="Colonist", at=(c[0] + 8, c[1]), faction="player") for p, c in WALK.items()}
     cast["l"] = dict(kind="Mech_Militor", at=(9, 2), faction="player")

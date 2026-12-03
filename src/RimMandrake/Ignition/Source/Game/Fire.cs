@@ -232,7 +232,7 @@ namespace RimMandrake.Ignition
 
         private void TickEmbers(int t, WindSample before, WindSample now)
         {
-            embers.Step(gameMap, fireEdge, t, before, now, S, landing =>
+            embers.Step(gameMap, fireEdge, t, before, now, S, onLanding: landing =>
             {
                 Cell2 tg = landing.Target;
                 if (!gameMap.InBounds(tg)) return;
@@ -258,7 +258,7 @@ namespace RimMandrake.Ignition
                         GenSpawn.Spawn(f, c, map, Rot4.North);
                     }
                 }
-            });
+            }, localWind: (lx, lz) => WindAt(new IntVec3((int)Math.Round(lx), 0, (int)Math.Round(lz))));
             // counts, the flights aloft over each cell, and their drift
             for (int k = 0; k < emberOverCells.Count; k++)
             {
@@ -281,13 +281,13 @@ namespace RimMandrake.Ignition
                     if (fl.Serial > maxSerial) maxSerial = fl.Serial;
                 }
                 EmberPosition p = embers.PositionOf(fl, t);
-                EmberPosition q = embers.PositionOf(fl, Math.Min(fl.LandsTick, t + FireStepTicks));
                 int x = (int)Math.Round(p.X), z = (int)Math.Round(p.Y);
                 if (!InBounds(x, z)) continue;
                 int ci = Idx(x, z);
                 if (emberOver[ci] == 0) emberOverCells.Add(ci);
                 int n = ++emberOver[ci];
-                float vx = (float)((q.X - p.X) / FireStepTicks), vz = (float)((q.Y - p.Y) / FireStepTicks);
+                Vec2 v = embers.VelocityOf(fl, t, WindAt(new IntVec3(x, 0, z)));
+                float vx = (float)v.X, vz = (float)v.Y;
                 emberDriftX[ci] += (vx - emberDriftX[ci]) / n;
                 emberDriftZ[ci] += (vz - emberDriftZ[ci]) / n;
                 if (draw) RM_IgnitionDraw.Ember(map, p);

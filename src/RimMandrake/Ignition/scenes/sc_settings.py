@@ -52,7 +52,7 @@ STATION = dict(size=(30, 22), margin=4)
 # vanilla defs this scene stages, each read in the game's own Data/*/Defs XML on 2026-12-02 (RimSage was not available):
 # Wall, BlocksGranite, WoodLog (stuff and item), Campfire, ElectricStove, VanometricPowerCell, Hay, Colonist (PawnKind),
 # Wait (JobDef), Flame (DamageDef)
-VANILLA_VERIFIED = {"Wall", "BlocksGranite", "WoodLog", "Campfire", "ElectricStove", "VanometricPowerCell", "Hay",
+VANILLA_VERIFIED = {"Fire", "Wall", "BlocksGranite", "WoodLog", "Campfire", "ElectricStove", "VanometricPowerCell", "Hay",
                     "Colonist", "Wait", "Flame"}
 # the 13 effect switches (Source/RM_IgnitionSettings.cs, all default true)
 SWITCHES = ("windEnabled", "movingFireEnabled", "fireWeatherEnabled", "fireOrdersEnabled", "hotWallsEnabled",
@@ -100,11 +100,17 @@ def collect(s, rd):
     rd.read("pre.campfire_fuel", "campfire", "comp<CompRefuelable>.fuel")
     rd.read("pre.stove_on", "stove", "comp<CompPowerTrader>.powerOnInt")
     rd.read("pre.job", "watcher", "jobs.curJob.def.defName")
+    rd.map_field("pre.embers", "emberLaunched")
     for target in ("woodwall", "logs[0]", "logs[1]"):
         for _ in range(3):
             s.act.damage(target, 5, kind="Flame")
+    # a vanilla flame on the wall and the logs: flame damage alone attaches no fire to a building or an item (vanilla
+    # DamageWorker_Flame: TryAttachFire), so the wall stopped at -15 (repair 2026-12-03: 180 / 180)
+    for cell in [WOOD_WALL] + LOGS:
+        s.act.place("Fire", rd.at(cell))
     K.play(s, 60)
     rd.read("early.wall_hp", "woodwall", "HitPoints")
+    rd.read("early.stove_on", "stove", "comp<CompPowerTrader>.powerOnInt")
     rd.read("early.job", "watcher", "jobs.curJob.def.defName")
     K.play(s, 2400)
     rd.read("late.wall_hp", "woodwall", "HitPoints")
@@ -136,14 +142,16 @@ def decide(readings):
     R.staged("staged_overlay", "the switches no live plant leaves on read off",
              lambda *v: all(x is False for x in v), *["static." + f for f in OTHERS])
     R.staged("staged_campfire", "the campfire has fuel", lambda f: f > 0, "pre.campfire_fuel")
-    R.staged("staged_stove", "the stove is powered by the cell beside it", lambda on: on is True, "pre.stove_on")
+    R.staged("staged_stove", "the stove is powered by the cell beside it (at pre or at early: the net connects within a few "
+             "ticks of staging)", lambda a, b: a is True or b is True, "pre.stove_on", "early.stove_on")
     R.check("vanilla_fire_burns", "the flame-lit wooden wall keeps losing hit points", lambda e, l: l < e,
             "early.wall_hp", "late.wall_hp")
     R.check("campfire_burns", "the campfire's fuel falls", lambda a, b: b < a, "pre.campfire_fuel", "late.campfire_fuel")
     R.check("orders_work", "the colonist runs the player-ordered Wait job at every sample",
             lambda *v: all(x == "Wait" for x in v), "pre.job", "early.job", "late.job")
     R.check("equipment_usable", "the electric stove is still powered", lambda on: on is True, "late.stove_on")
-    R.check("embers_off", "no ember flight was launched", lambda n: n == 0, "late.embers")
+    R.check("embers_off", "no ember flight was launched during the scene (emberLaunched counts since load: the scene "
+            "reads its own rise)", lambda a, b: b - a == 0, "pre.embers", "late.embers")
     R.check("weather_off", "no fire-weather column stands over the fire", lambda c: c == 0, "late.column")
     R.check("hot_wall_off", "the granite wall beside the fire has no far-face heat", lambda h: h == 0, "late.far_heat")
     R.check("smoke_off", "no head-height smoke around the fire", lambda v: all(x == 0 for x in v), "late.smoke")
@@ -161,17 +169,17 @@ def decide(readings):
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
 GOOD = dict({"static." + f: False for f in OTHERS}, **{
-    "pre.campfire_fuel": 20.0, "pre.stove_on": True, "pre.job": "Wait",
-    "early.wall_hp": 180, "early.job": "Wait",
+    "pre.campfire_fuel": 20.0, "pre.stove_on": True, "pre.job": "Wait", "pre.embers": 21429,
+    "early.wall_hp": 180, "early.job": "Wait", "early.stove_on": True,
     "late.wall_hp": 120, "late.campfire_fuel": 19.6, "late.stove_on": True, "late.job": "Wait",
-    "late.embers": 0, "late.column": 0.0, "late.far_heat": 0.0, "late.smoke": [0.0] * len(AROUND),
+    "late.embers": 21429, "late.column": 0.0, "late.far_heat": 0.0, "late.smoke": [0.0] * len(AROUND),
     "late.dose": 0.0, "late.sight": 1.0, "late.shimmer": [0.0, 0.0], "late.ash": [0.0, 0.0],
     "late.soot": [0.0] * len(AROUND), "late.sky": 0.0, "late.notices": 0,
     "blast.notices": 0, "blast.soot": 0.0, "blast.hay_lit": -1,
 })
 PLANTS = {
     # the moving-fire switch does not reach embers: embers ride on with it off
-    "embers_ride_on": {"late.embers": 3},
+    "embers_ride_on": {"late.embers": 21432},
     # shimmer off only hides it from one draw path: the stove still wavers
     "shimmer_display_only": {"late.shimmer": [0.0, 0.4]},
     # all-off breaks vanilla fire: the wall stops burning and the campfire stops consuming fuel

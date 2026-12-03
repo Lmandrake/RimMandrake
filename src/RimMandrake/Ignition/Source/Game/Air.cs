@@ -100,6 +100,7 @@ namespace RimMandrake.Ignition
             underDeckPlumes.Step(t, WeatherWind, under, S);
             WriteAirFields();
             TickGasAdapter(t);
+            TickGasDrift(t);
         }
 
         /// <summary>The local vector at a puff's position (head-height puffs move with fire inflow and fans).</summary>

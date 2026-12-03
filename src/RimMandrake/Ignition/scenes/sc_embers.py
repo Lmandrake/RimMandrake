@@ -13,7 +13,7 @@ linearly to the hard gale at +5400, the gale held after. Arms (each in its own b
   quench    a 4 x 4 grass patch (z 46..49) lit at +5600; a vanilla FirefoamPopper placed beside it at +5900 puts its fire
             out (vanilla Extinguish, radius 9.9) while its flights are aloft
   attached  a muffalo penned in granite; RM_IgnitionFixture_AttachFire sets it alight at +2400 (ordinary wind)
-Samples: calm c0..c2 (+600, +1200, +1800); ramp r1..r6 (+2400 .. +5400, every 600); heat h0 (+5400), h1 (+5880);
+Samples: calm c0..c2 (+600, +1200, +1755; c2's pooled reads end at +1800); ramp r1..r6 (+2400 .. +5400, every 600); heat h0 (+5400), h1 (+5880);
 quench q0 (the first 20-tick sample with the patch out, +5900..+6500), q1 (+6600); the bank at +8400.
 Rows:
   staged_*              calm then gale; the front is broad; flights were aloft over the quench area; the quench fire is out;
@@ -126,11 +126,14 @@ def collect(s, rd):
         "script": dict(thing="RM_IgnitionFixture_WindScript_Ramp", at=(1, 62)),
     }, cast={"beast": dict(kind="Muffalo", at=BEAST)})
     done = 0
-    for p, at in zip(CALM, (600, 1200, 1800)):
+    for p, at in zip(CALM, (600, 1200, 1800 - (INSTANTS - 1) * STEP)):
         K.play(s, at - done)
         done = at
+        if p == "c2":
+            # c2 starts at +1755 so its pooled reads end at +1800, inside the fixture's calm; the calm is read at its
+            # start (repair 2026-12-03: read after reads that began at +1800 it was +1845, past the calm)
+            rd.map_field("staged.calm", "windCalm")
         done += _hearth(s, rd, p, p != "c0")
-    rd.map_field("staged.calm", "windCalm")
     rd.shot("shot.calm", (0, 48, 24, 16), "embers_calm_hearth")
     for i, p in enumerate(RAMP):
         at = 2400 + 600 * i

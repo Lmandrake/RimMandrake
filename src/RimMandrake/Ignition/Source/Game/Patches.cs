@@ -67,4 +67,21 @@ namespace RimMandrake.Ignition
                 RM_IgnitionMapComponent.Of(f.Map)?.NotePutOut(f.Position);
         }
     }
+
+    /// <summary>A pawn that dies of its health while breathing harmful air is a breathing death of the map it died on,
+    /// whichever health entry ended it (a vanilla tox gas death included).</summary>
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
+    public static class Patch_Pawn_Kill
+    {
+        public static void Prefix(Pawn __instance, DamageInfo? dinfo, out Map __state)
+        {
+            __state = dinfo == null && !__instance.Dead ? __instance.MapHeld : null;
+        }
+
+        public static void Postfix(Pawn __instance, Map __state)
+        {
+            if (__state == null || !__instance.Dead || !RM_IgnitionSettings.breathingAndEyesEnabled) return;
+            __instance.TryGetComp<RM_CompBreathingWatch>()?.NoteDeath(RM_IgnitionMapComponent.Of(__state));
+        }
+    }
 }

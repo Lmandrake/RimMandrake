@@ -86,7 +86,7 @@ namespace RimMandrake.Ignition
                 head = string.Join(";", D(snap.WindX), D(snap.WindY), snap.NextSerial, snap.RngState.ToString(Inv));
                 flights = new List<string>();
                 foreach (EmberFlight f in snap.Flights)
-                    flights.Add(string.Join(";", f.Serial, f.Source.X, f.Source.Y, f.LaunchedTick, f.LandsTick, D(f.Heat), D(f.ScatterX), D(f.ScatterY), D(f.WindXAtLaunch), D(f.WindYAtLaunch), D(f.Roll), Esc(f.Cause), Esc(f.ActorId)));
+                    flights.Add(string.Join(";", f.Serial, f.Source.X, f.Source.Y, f.LaunchedTick, f.LandsTick, D(f.Heat), D(f.ScatterX), D(f.ScatterY), D(f.WindXAtLaunch), D(f.WindYAtLaunch), D(f.Roll), Esc(f.Cause), Esc(f.ActorId), D(f.LocalX), D(f.LocalY)));
                 sources = new List<string>();
                 foreach (EmberSourceSchedule s in snap.Sources)
                     sources.Add(string.Join(";", s.WhenTick, s.Cell.X, s.Cell.Y, D(s.BornTick)));
@@ -123,6 +123,8 @@ namespace RimMandrake.Ignition
                         Roll = P(f[10]),
                         Cause = Un(f[11]),
                         ActorId = Un(f[12]),
+                        LocalX = f.Length > 14 ? P(f[13]) : 0.0,
+                        LocalY = f.Length > 14 ? P(f[14]) : 0.0,
                     });
                 }
             if (sources != null)

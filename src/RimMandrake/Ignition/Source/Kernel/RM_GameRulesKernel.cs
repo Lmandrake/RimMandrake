@@ -365,4 +365,47 @@ namespace RimMandrake.Ignition
             return ev;
         }
     }
+
+
+    /// <summary>Native gas drift (plan.md: vanilla gas moves with local wind, conservative and direction-sensitive): each
+    /// sample a share of each kind in a cell moves one cell along the local vector's dominant axes, only into a cell gas can
+    /// enter; what cannot move stays (a sealed outlet never makes mass vanish). Kinds move separately (identity kept).</summary>
+    public static class RM_GasDriftRule
+    {
+        public const double SharePerStrength = 0.03;   // of the cell's gas per second per unit of local strength
+        public const double MaxShare = 0.4;
+
+        public static double Share(double strength, double seconds) => Math.Min(MaxShare, Math.Max(0.0, strength) * SharePerStrength * seconds);
+
+        /// <summary>One drift sample over one kind's densities (0..255). cells: the cells holding this kind. wind(i) gives the
+        /// local vector; canEnter(i) whether gas can move into the cell; width: the grid width. Returns the new densities
+        /// of every touched cell (index -> density), conserving the total (a full cell keeps the overflow).</summary>
+        public static Dictionary<int, int> Step(IReadOnlyList<int> cells, Func<int, int> density, Func<int, Vec2> wind,
+            Func<int, bool> canEnter, int width, int height, double seconds)
+        {
+            var next = new Dictionary<int, int>();
+            int Get(int i) => next.TryGetValue(i, out int v) ? v : density(i);
+            foreach (int i in cells)
+            {
+                int d = density(i);
+                if (d <= 0) continue;
+                Vec2 w = wind(i);
+                double s = Math.Sqrt(w.X * w.X + w.Y * w.Y);
+                int move = (int)Math.Floor(d * Share(s, seconds));
+                if (move <= 0) continue;
+                int x = i % width, z = i / width;
+                double ax = Math.Abs(w.X), az = Math.Abs(w.Y);
+                int tx = x + (ax >= az ? Math.Sign(w.X) : 0), tz = z + (az > ax ? Math.Sign(w.Y) : 0);
+                if (tx < 0 || tz < 0 || tx >= width || tz >= height) continue;
+                int ti = tz * width + tx;
+                if (ti == i || !canEnter(ti)) continue;
+                int room = 255 - Get(ti);
+                move = Math.Min(move, Math.Max(0, room));
+                if (move <= 0) continue;
+                next[i] = Get(i) - move;
+                next[ti] = Get(ti) + move;
+            }
+            return next;
+        }
+    }
 }

@@ -106,6 +106,7 @@ namespace RimMandrake.Ignition
             Scribe_Values.Look(ref lastAvoidTick, "lastAvoidTick", -1);
             Scribe_Values.Look(ref gasDose, "gasDose");
             Scribe_Values.Look(ref warned, "warned");
+            Scribe_Values.Look(ref deathCounted, "deathCounted");
         }
     }
 

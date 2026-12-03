@@ -70,6 +70,16 @@ namespace RimMandrake.Ignition
     {
         private double gasDose;
         private bool warned;
+        private bool deathCounted;
+
+        /// <summary>A pawn that dies of its health (no damage blow) while its breathing episode is open died of the air it
+        /// breathed: a vanilla tox gas death counts as a gas breathing death (Patch_Pawn_Kill).</summary>
+        public void NoteDeath(RM_IgnitionMapComponent m)
+        {
+            if (deathCounted || m == null || !episodeOpen || dose <= 0f) return;
+            deathCounted = true;
+            if (gasDose > dose - gasDose) m.breathDeathsGas++; else m.breathDeathsSmoke++;
+        }
 
         public void Sample(RM_IgnitionMapComponent m, int t)
         {
@@ -106,8 +116,9 @@ namespace RimMandrake.Ignition
                 }
             }
             if (ev.Collapsed && collapseTick < 0) collapseTick = t;
-            if (ev.Died)
+            if (ev.Died && !deathCounted)
             {
+                deathCounted = true;
                 if (ev.DiedOfGas) m.breathDeathsGas++; else m.breathDeathsSmoke++;
             }
             SetHediff(p, "RM_EyeSting", eyeIrritant);
@@ -127,6 +138,8 @@ namespace RimMandrake.Ignition
                     if (ext != null) { bp = Math.Max(bp, ext.breathProtection); ep = Math.Max(ep, ext.eyeProtection); }
                     else if (a.def.apparel != null && a.def.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Eyes))
                         ep = Math.Max(ep, 0.5f);
+                    // the native seal: gear immune to tox gas exposure (a gas mask) keeps gas and smoke out of the mouth
+                    if (a.def.apparel != null && a.def.apparel.immuneToToxGasExposure) bp = Math.Max(bp, 0.95f);
                 }
                 // the native read: the worn gear's toxic environment resistance (a gas mask) stops the lung dose
                 bp = Math.Max(bp, Math.Min(0.95f, p.GetStatValue(StatDefOf.ToxicEnvironmentResistance)));

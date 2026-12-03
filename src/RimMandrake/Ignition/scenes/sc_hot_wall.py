@@ -2,8 +2,8 @@
 enough to endanger nearby pawns or light fuel against the wall."
 
 Staged: two matched sealed wall runs, granite blocks (stone) and plasteel (metal: vanilla fire cannot take it, so a metal
-result is conduction, never the wall burning), nine cells long on one line (x 12). On the near side (east) three wood-log
-stacks lie against the middle three cells of each run; two colonists light them with the mod's own light-fire order
+result is conduction, never the wall burning), nine cells long on one line (x 12). On the near side (east) three oak trees
+stand against the middle three cells of each run (Ignition's wood fuel, a long burn); two colonists light them with the mod's own light-fire order
 (RM_IgnitionLightFire). The weather is RM_IgnitionFixture_WindScript_Steady (toward +x), so the far side (west) is UPWIND: smoke or
 flame that reaches it went through the wall, not round it. On the far side: a colonist held at the stone run's face (the
 near pawn), wood logs touching each run's far face, a wood-log stack five cells off the wall (distant fuel), a colonist
@@ -46,7 +46,7 @@ STATION = dict(size=(30, 27), margin=4)
 # vanilla defs this scene stages, each read in the game's own Data/*/Defs XML on 2026-12-02 (RimSage was not available):
 # Wall (stuffCategories Metallic/Woody/Stony), BlocksGranite and Plasteel (stuff), WoodLog (item), Colonist (PawnKindDef),
 # Wait (JobDef, Core JobDefs/Jobs_Misc.xml)
-VANILLA_VERIFIED = {"Wall", "BlocksGranite", "Plasteel", "WoodLog", "Colonist", "Wait"}
+VANILLA_VERIFIED = {"Wall", "BlocksGranite", "Plasteel", "WoodLog", "Colonist", "Wait", "Plant_TreeOak"}
 WALL_X = 12
 RUNS = {"stone": ("BlocksGranite", 1), "metal": ("Plasteel", 12)}   # run -> (stuff, first z); each run is 9 cells
 MID, END = 5, 1                     # offsets inside a run: the heated middle cell and the end cell three past the fuel
@@ -58,6 +58,8 @@ TOUCH = {"stone": (11, 6), "metal": (11, 17)}
 DISTANT, MILD_FUEL = (7, 5), (11, 24)
 FAR_AIR = [(11, 5), (10, 5), (11, 16), (10, 16)]
 PHASES = (("early", 120), ("hot", 2500), ("cool", 15000))
+LIGHTERS = {"stone": (16, 5), "metal": (16, 16)}
+HOLD_LIGHTERS = 900                 # ticks after the order: both near fires are lit by then (read: litTick at the fuel)
 
 
 def _cell(run, dz, x=WALL_X):
@@ -81,10 +83,12 @@ def collect(s, rd):
     }
     for run, (stuff, z0) in RUNS.items():
         things[run] = dict(thing="Wall", stuff=stuff, at=[(WALL_X, z0 + i) for i in range(9)])
-        things["fuel_" + run] = dict(thing="WoodLog", at=[_cell(run, dz, WALL_X + 1) for dz in FUEL_DZ])
+        # the near fuel is three trees (Ignition's wood fuel, a long burn): one placed wood log burned out before the hot
+        # sample (repair 2026-12-03: sourceHeat 0 at +2500, far heat 1.4 / 3.9 of 100)
+        things["fuel_" + run] = dict(thing="Plant_TreeOak", at=[_cell(run, dz, WALL_X + 1) for dz in FUEL_DZ])
     K.stage(s, rd, station=STATION, things=things, cast={
         "near": dict(kind="Colonist", at=NEAR_PAWN), "foil": dict(kind="Colonist", at=FOIL),
-        "lighter_stone": dict(kind="Colonist", at=(16, 5)), "lighter_metal": dict(kind="Colonist", at=(16, 16)),
+        "lighter_stone": dict(kind="Colonist", at=LIGHTERS["stone"]), "lighter_metal": dict(kind="Colonist", at=LIGHTERS["metal"]),
     })
     for who, at in (("near", NEAR_PAWN), ("foil", FOIL)):
         s.act.job(who, "Wait", cell=rd.at(at))
@@ -97,6 +101,13 @@ def collect(s, rd):
         s.act.job("lighter_" + run, "RM_IgnitionLightFire", cell=rd.at(_cell(run, MID, WALL_X + 1)))
     done = 0
     for phase, at in PHASES:
+        if done < HOLD_LIGHTERS <= at:
+            # the lighters have lit their fires; hold them where they started so that no colonist fights the near fire
+            K.play(s, HOLD_LIGHTERS - done)
+            done = HOLD_LIGHTERS
+            for run, cell in LIGHTERS.items():
+                rd.cells("held.%s.lit" % run, "litTick", [_cell(run, dz, WALL_X + 1) for dz in FUEL_DZ])
+                s.act.job("lighter_" + run, "Wait", cell=rd.at(cell))
         K.play(s, at - done)
         done = at
         for who, cell in (("near", NEAR_PAWN), ("foil", FOIL)):

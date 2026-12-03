@@ -8,7 +8,7 @@ open; F a dirtier hearth (RM_IgnitionFixture_TarSmoke) with its door open; G as 
 RM_SmokeHole. North row, doors onto the outside held banks (RM_IgnitionFixture_SmokeBank, 3 x 3 in front of the door): E a
 campfire with its door open into the bank; I clean, no emitter, door open into the bank; J clean, no emitter, door shut
 before the same bank; D a campfire with its door shut and nothing outside. A door is held open by a colonist ordered to
-Goto the door cell and then to Wait there (no act opens a door); the kernel's portShare at the door cell is the staging
+Goto the door cell and then to Wait there, re-ordered every 300 ticks (no act opens a door); the kernel's portShare at the door cell is the staging
 read. Samples at +150, +1200 and +3000. Rows:
   staged_*              roofs laid; campfires fuelled; tar burning in F, G, H; held doors open and shut doors shut;
                         chimney and smoke hole are ports; the outside banks stand and C's outside is clean; F (tar, door
@@ -51,6 +51,7 @@ SHUT = ("D", "J")
 BANKED = ("E", "I", "J")
 VENT = {"G": "RM_Chimney", "H": "RM_SmokeHole"}
 TIMES = (("tE", 150), ("t1", 1200), ("t2", 3000))
+HOLD_EVERY, HOLD_WALK = 300, 30          # the keepers are walked back onto their doors every 300 ticks
 
 
 def _geo(r):
@@ -93,22 +94,35 @@ def contract():
     return K.standard_contract("roofed rooms keep, fill, clear and vent smoke by their real ports", ANCHORS, ticks=60)
 
 
+def _hold(s, rd, done, until):
+    """Play to `until`, walking every door keeper back onto its door cell and holding it there every HOLD_EVERY ticks
+    (repair 2026-12-03: keepers ordered once stood off their doors at +1200 -- C, E, G, I -- and those doors read shut).
+    -> the tick reached."""
+    while done < until:
+        for r in OPEN:
+            s.act.job(r + "_keeper", "Goto", cell=rd.at(_geo(r)["door"]))
+        step = min(HOLD_WALK, until - done)
+        K.play(s, step)
+        done += step
+        for r in OPEN:
+            s.act.job(r + "_keeper", "Wait", cell=rd.at(_geo(r)["door"]))
+        step = min(HOLD_EVERY - HOLD_WALK, until - done)
+        if step > 0:
+            K.play(s, step)
+            done += step
+    return done
+
+
 def collect(s, rd):
     th, cast = _stage()
     K.stage(s, rd, station=STATION, things=th, cast=cast)
-    for r in OPEN:
-        s.act.job(r + "_keeper", "Goto", cell=rd.at(_geo(r)["door"]))
-    K.play(s, 120)
-    for r in OPEN:
-        s.act.job(r + "_keeper", "Wait")
-    done = 120
+    done = _hold(s, rd, 0, 120)
     for r in ROOMS:
         rd.read("%s.roof" % r, r + "_roof", S.comp("RM_CompAirFixture", "applied"))
     for r in ("C", "E", "D"):
         rd.read("%s.fuel" % r, r + "_hearth", "comp<CompRefuelable>.fuel")
     for t, at in TIMES:
-        K.play(s, at - done)
-        done = at
+        done = _hold(s, rd, done, at)
         for r in ROOMS:
             g = _geo(r)
             rd.map_field("%s.%s.head" % (r, t), "smokeHead", g["centre"])

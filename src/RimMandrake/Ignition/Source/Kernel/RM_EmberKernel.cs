@@ -22,6 +22,10 @@ namespace RimMandrake.Ignition
         public double Roll;
         public string Cause;
         public string ActorId;
+        /// <summary>The flight's own drift beyond the shared weather drift: what the local flow over the flight
+        /// (fire inflow, a fan) added. 0 when the flight met no local flow.</summary>
+        public double LocalX;
+        public double LocalY;
 
         public double RemainingHeat => Heat * Math.Exp(-(LandsTick - LaunchedTick) / (120.0 + 60.0 * Heat));
     }
@@ -169,14 +173,25 @@ namespace RimMandrake.Ignition
             double span = flight.LandsTick - flight.LaunchedTick;
             double part = span > 0.0 ? (tick - flight.LaunchedTick) / span : 1.0;
             double height = (1.0 - part) * (0.15 + 4.0 * part * (0.25 + 0.7 * flight.Heat));
-            double x = flight.Source.X + windX - flight.WindXAtLaunch + part * flight.ScatterX;
-            double y = flight.Source.Y + windY - flight.WindYAtLaunch + part * flight.ScatterY;
+            double x = flight.Source.X + windX - flight.WindXAtLaunch + flight.LocalX + part * flight.ScatterX;
+            double y = flight.Source.Y + windY - flight.WindYAtLaunch + flight.LocalY + part * flight.ScatterY;
             return new EmberPosition(x, y, height);
         }
 
         public EmberPosition PositionOf(EmberFlight flight, double tick)
         {
             return Coordinates(flight, tick, WindX, WindY);
+        }
+
+        /// <summary>The flight's ground velocity (cells per tick) in the wind that blows over it: the wind drift the
+        /// kernel adds each step plus the flight's own scatter.</summary>
+        public Vec2 VelocityOf(EmberFlight flight, double tick, WindSample windOver)
+        {
+            double span = flight.LandsTick - flight.LaunchedTick;
+            Vec2 d = DriftStep(windOver);
+            double sx = span > 0.0 ? flight.ScatterX / span : 0.0;
+            double sy = span > 0.0 ? flight.ScatterY / span : 0.0;
+            return new Vec2(d.X * DriftScale / IgnitionMath.StepTicks + sx, d.Y * DriftScale / IgnitionMath.StepTicks + sy);
         }
 
         /// <summary>Exact port of sim/embers.py::EmberField.project.</summary>
@@ -276,7 +291,8 @@ namespace RimMandrake.Ignition
             WindSample windNow,
             RM_IgnitionSettingsData settings = null,
             Action<EmberLanding> onLanding = null,
-            Func<EmberFlight, double, double> ignitionChanceOverride = null)
+            Func<EmberFlight, double, double> ignitionChanceOverride = null,
+            Func<double, double, WindSample> localWind = null)
         {
             // Embers ride the movingFireEnabled switch (plan.md §Settings).
             // When OFF, launch no new embers and let any already-airborne flights clear safely without igniting.
@@ -288,6 +304,22 @@ namespace RimMandrake.Ignition
             Vec2 driftDelta = DriftStep(windBefore);
             WindX += driftDelta.X * DriftScale;
             WindY += driftDelta.Y * DriftScale;
+
+            // plan.md fire weather: the local flow (inflow, a fan) bends the flights over it. Each flight adds the
+            // difference between the drift of the wind over it and the shared weather drift.
+            if (localWind != null && Flights.Count > 0)
+            {
+                var serials = new List<long>(Flights.Keys);
+                foreach (long serial in serials)
+                {
+                    EmberFlight f = Flights[serial];
+                    EmberPosition at = PositionOf(f, currentTick);
+                    Vec2 own = DriftStep(localWind(at.X, at.Y));
+                    f.LocalX += (own.X - driftDelta.X) * DriftScale;
+                    f.LocalY += (own.Y - driftDelta.Y) * DriftScale;
+                    Flights[serial] = f;
+                }
+            }
 
             while (_arrivals.Count > 0 && _arrivals.Peek().LandsTick <= currentTick)
             {

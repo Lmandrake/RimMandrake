@@ -537,6 +537,51 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(events.Any(e => e.Flight.Serial == tracked.Serial && e.Target == landingCell && e.Lit),
                     "reloaded airborne flight must light dry fuel at exact projected landing cell");
             });
+
+            // plan.md fire weather: "bends nearby plumes and embers in that local flow"; surface emberDriftX/Z is the
+            // flights' ground velocity, wind drift included (sc_embers drift_*, sc_fire_weather ember_follows_flow).
+            t.RunCase("embers/velocity_carries_wind_drift_and_flights_ride_local_flow", () =>
+            {
+                var flight = new EmberFlight
+                {
+                    Serial = 1, Source = new Cell2(50, 50), LaunchedTick = 0, LandsTick = 120, Heat = 1.0,
+                    ScatterX = 0.6, ScatterY = -0.3, Roll = 0.99, Cause = "test", ActorId = "",
+                };
+                var east = new WindSample(18.0, 0.0);
+                var north = new WindSample(18.0, 90.0);
+                var k = new RM_EmberKernel(7UL, 1.0);
+                Vec2 v = k.VelocityOf(flight, 40, east);
+                Vec2 d = RM_EmberKernel.DriftStep(east);
+                TestRunner.AssertNear(d.X / IgnitionMath.StepTicks + 0.6 / 120.0, v.X, 1e-9, "velocity x = wind drift + scatter");
+                TestRunner.AssertNear(d.Y / IgnitionMath.StepTicks - 0.3 / 120.0, v.Y, 1e-9, "velocity y = wind drift + scatter");
+                TestRunner.AssertTrue(v.X > 5 * Math.Abs(v.Y), "a gale flight's velocity points downwind");
+                Vec2 calm = k.VelocityOf(flight, 40, new WindSample(0.0, 0.0));
+                TestRunner.AssertNear(0.6 / 120.0, calm.X, 1e-9, "calm velocity is the scatter only");
+
+                // the weather blows east; the local flow over the flight blows north: the flight follows the local flow
+                var map = new FakeMap(120, FuelKind.Bare, 1.0);
+                var edge = new RM_FireEdgeKernel();
+                var plain = new RM_EmberKernel(7UL, 1.0);
+                var local = new RM_EmberKernel(7UL, 1.0);
+                var snap = new EmberSnapshot { DriftScale = 1.0, Flights = new List<EmberFlight> { flight }, Sources = new List<EmberSourceSchedule>() };
+                plain.LoadState(snap);
+                local.LoadState(snap);
+                for (int tk = 10; tk <= 100; tk += 10)
+                {
+                    plain.Step(map, edge, tk, east, east);
+                    local.Step(map, edge, tk, east, east, localWind: (x, y) => north);
+                }
+                EmberPosition pp = plain.PositionOf(plain.Flights[1], 100);
+                EmberPosition lp = local.PositionOf(local.Flights[1], 100);
+                TestRunner.AssertTrue(pp.X - 50 > 3.0 && Math.Abs(pp.Y - 50) < 1.0, "no local flow: the flight drifts east with the weather");
+                TestRunner.AssertTrue(lp.Y - 50 > 3.0 && Math.Abs(lp.X - 50) < 1.0, "local flow north: the flight drifts north, not east");
+                // the offset survives save and load
+                var re = new RM_EmberKernel(7UL, 1.0);
+                re.LoadState(local.SaveState());
+                EmberPosition rp = re.PositionOf(re.Flights[1], 100);
+                TestRunner.AssertNear(lp.X, rp.X, 1e-12, "reload keeps the local offset x");
+                TestRunner.AssertNear(lp.Y, rp.Y, 1e-12, "reload keeps the local offset y");
+            });
         }
 
         // =====================================================================

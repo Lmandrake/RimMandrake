@@ -46,6 +46,8 @@
     <Compile Include="Kernel\RM_WindKernel.cs" />
     <Compile Include="Game\Air.cs" />
     <Compile Include="Game\Comps.cs" />
+    <Compile Include="Game\Cover.cs" />
+    <Compile Include="Game\Fan.cs" />
     <Compile Include="Game\Fire.cs" />
     <Compile Include="Game\FireOrders.cs" />
     <Compile Include="Game\FireWeather.cs" />
