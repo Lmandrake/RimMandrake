@@ -935,6 +935,10 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   itself: it calls rare inputs Problems. So the run that reads a Codex review judges each Problem by the rule itself.
   The measurement: `design/RimMandrake/standing_rulings.md` §A boundary page before pipeline code, its item "Codex
   and GPT reviews of pipeline machinery".
+- The Gemini worker on the Work Desktop reads each pipeline file that it has not read at its current bytes. A fix or a
+  build of a pipeline item comes first. Count: `python3 src/RimMandrake/rimflow/gemini_scan_census.py`. Full text:
+  `design/RimMandrake/standing_rulings.md` §A boundary page before pipeline code, its item "Gemini reads every
+  pipeline file that it has not read".
 - Before you spend a review on a file, check that the file is still reachable.
 - Full text: `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested, and §A boundary
   page before pipeline code.

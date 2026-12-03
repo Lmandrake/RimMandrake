@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-gemini-scan-census/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_gemini_scan_census.py"
+}

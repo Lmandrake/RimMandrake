@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""selftest_gemini_scan_census.py - the promises of design/specs/2026-12-03-gemini-scan-census/boundary.md.
+
+Each test builds a throwaway git tree (its pipeline_files rows, files, review records and flags) and runs the real
+gemini_scan_census.py on it as a subprocess, with CODE_REVIEW_STATUS_ROOT on that tree. Exit 0 when every check passes."""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROG = os.path.join(HERE, "gemini_scan_census.py")
+ROWS = "src/RimMandrake/Utils/pipeline_tests.d/pipeline_files"
+RECS = "infrastructure/state/code_review"
+FAILS = []
+CALL_S = 600  # hang guard on one census run of a tiny tree (measured well under 1 s); a hung run is the danger
+
+
+def check(ok, what, got=None):
+    print(("PASS  " if ok else "FAIL  ") + what + ("" if ok or got is None else "  (got %r)" % (got,)))
+    if not ok:
+        FAILS.append(what)
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def write(root, rel, data):
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "wb") as f:
+        f.write(data if isinstance(data, bytes) else data.encode("utf-8"))
+
+
+def tree(files, globs=("pipe/*",), records=(), flags=(), untracked=()):
+    """-> a temp git tree. files: {rel: bytes} (tracked); records: review record dicts; flags: flag record dicts."""
+    root = tempfile.mkdtemp(prefix="gscensus_")
+    subprocess.run(["git", "init", "-q", root], check=True, timeout=CALL_S)
+    for i, g in enumerate(globs):
+        write(root, "%s/row%d.json" % (ROWS, i), json.dumps({"glob": g}))
+    for rel, data in files.items():
+        write(root, rel, data)
+    if records:
+        write(root, RECS + "/OUTSIDE_REVIEWER.jsonl", "".join(json.dumps(r) + "\n" for r in records))
+    if flags:
+        write(root, RECS + "/flags/BENCH.jsonl", "".join(json.dumps(r) + "\n" for r in flags))
+    subprocess.run(["git", "-C", root, "add", "-A"], check=True, timeout=CALL_S)
+    for rel in untracked:
+        write(root, rel, b"untracked\n")
+    return root
+
+
+def run(root, *args):
+    env = dict(os.environ, CODE_REVIEW_STATUS_ROOT=root)
+    p = subprocess.run([sys.executable, PROG, "--root", root] + list(args), capture_output=True, text=True, env=env,
+                       timeout=CALL_S)
+    return p.returncode, p.stdout, p.stderr
+
+
+def rec(path, data, seat="OUTSIDE_REVIEWER", reviewer=True, ts="2026-12-03T00:00:00Z", verdict="clean"):
+    r = {"path": path, "sha256": sha(data), "seat": seat, "ts": ts, "verdict": verdict, "sha": "abc"}
+    if reviewer:
+        r["reviewer"] = {"seat": seat, "agent": "outside-reviewer", "kind": "agent"}
+    return r
+
+
+def last_line(out):
+    lines = [x for x in out.splitlines() if x.strip()]
+    return lines[-1] if lines else ""
+
+
+def t_a_read_counts_only_at_current_bytes():
+    a, b, c, d = b"a = 1\n", b"b = 1\n", b"c = 1\n", b"d = 1\n"
+    root = tree({"pipe/a.py": a, "pipe/b.py": b, "pipe/c.py": c, "pipe/d.py": d},
+                records=[rec("pipe/a.py", a),                     # read at current bytes
+                         rec("pipe/b.py", b"b = 0\n"),            # read at older bytes
+                         rec("pipe/c.py", c, seat="BENCH"),       # another seat's read
+                         dict(rec("pipe/d.py", d, reviewer=False))])  # old record: seat only
+    rc, out, err = run(root)
+    check(rc == 1, "a-read-counts-only-at-current-bytes: files left -> exit 1", (rc, err))
+    check(last_line(out) == "RESULT: 2 left of 4 matched",
+          "a-read-counts-only-at-current-bytes: a and d read; b (old bytes) and c (other seat) left", out)
+    rc, out, _ = run(root, "--list")
+    left = [x for x in out.splitlines() if x.startswith("pipe/")]
+    check(left == ["pipe/b.py", "pipe/c.py"], "a-read-counts-only-at-current-bytes: --list names b and c", left)
+    # a record by another seat whose reviewer is OUTSIDE_REVIEWER counts (the recorder is not the reader)
+    r = rec("pipe/c.py", c, seat="BENCH")
+    r["reviewer"] = {"seat": "OUTSIDE_REVIEWER"}
+    root = tree({"pipe/c.py": c}, records=[r])
+    rc, out, _ = run(root)
+    check(rc == 0 and last_line(out) == "RESULT: 0 left of 1 matched",
+          "a-read-counts-only-at-current-bytes: reviewer.seat decides, not the recording seat", (rc, out))
+
+
+def t_a_flagged_file_is_not_owed():
+    flag = {"event": "flag", "path": "pipe/a.py", "seat": "BENCH", "ts": "2026-12-03T00:00:00Z", "why": "x"}
+    root = tree({"pipe/a.py": b"a\n", "pipe/b.py": b"b\n"}, flags=[flag])
+    rc, out, _ = run(root)
+    check(rc == 1 and last_line(out) == "RESULT: 1 left of 2 matched", "a-flagged-file-is-not-owed: a flagged", out)
+    check("flagged 1" in out, "a-flagged-file-is-not-owed: the flagged count is printed", out)
+    unflag = dict(flag, event="unflag", ts="2026-12-03T01:00:00Z")
+    root = tree({"pipe/a.py": b"a\n", "pipe/b.py": b"b\n"}, flags=[flag, unflag])
+    rc, out, _ = run(root)
+    check(last_line(out) == "RESULT: 2 left of 2 matched", "a-flagged-file-is-not-owed: an unflag returns it", out)
+
+
+def t_only_tracked_matched_files_count():
+    root = tree({"pipe/a.py": b"a\n", "other/b.py": b"b\n"}, untracked=["pipe/new.py"])
+    rc, out, _ = run(root)
+    check(last_line(out) == "RESULT: 1 left of 1 matched",
+          "only-tracked-matched-files-count: unmatched and untracked files are out", out)
+
+
+def t_zero_left_is_exit_zero():
+    a = b"a\n"
+    root = tree({"pipe/a.py": a}, records=[rec("pipe/a.py", a)])
+    rc, out, _ = run(root)
+    check(rc == 0 and last_line(out) == "RESULT: 0 left of 1 matched", "zero-left-is-exit-zero", (rc, out))
+    # --ext narrows: the .md left does not count under --ext .py
+    root = tree({"pipe/a.py": a, "pipe/p.md": b"page\n"}, records=[rec("pipe/a.py", a)])
+    rc, out, _ = run(root, "--ext", ".py")
+    check(rc == 0 and last_line(out) == "RESULT: 0 left of 1 matched", "zero-left-is-exit-zero: --ext .py narrows",
+          (rc, out))
+    rc, out, _ = run(root)
+    check(rc == 1 and last_line(out) == "RESULT: 1 left of 2 matched", "zero-left-is-exit-zero: unnarrowed, 1 left",
+          (rc, out))
+
+
+def t_could_not_look_is_exit_two():
+    # a records shard that does not parse
+    root = tree({"pipe/a.py": b"a\n"})
+    write(root, RECS + "/OUTSIDE_REVIEWER.jsonl", "{not json\n")
+    rc, out, err = run(root)
+    check(rc == 2 and "COULD NOT LOOK:" in out + err and "RESULT:" not in out,
+          "could-not-look-is-exit-two: unreadable records", (rc, out, err))
+    # a flag shard that does not parse
+    root = tree({"pipe/a.py": b"a\n"})
+    write(root, RECS + "/flags/BENCH.jsonl", "{not json\n")
+    rc, out, err = run(root)
+    check(rc == 2 and "COULD NOT LOOK:" in out + err, "could-not-look-is-exit-two: unreadable flags", (rc, out, err))
+    # no pipeline_files folder
+    root = tree({"pipe/a.py": b"a\n"}, globs=())
+    rc, out, err = run(root)
+    check(rc == 2 and "COULD NOT LOOK:" in out + err, "could-not-look-is-exit-two: no globs folder", (rc, out, err))
+    # not a git tree
+    root = tempfile.mkdtemp(prefix="gscensus_nogit_")
+    write(root, ROWS + "/row0.json", json.dumps({"glob": "pipe/*"}))
+    rc, out, err = run(root)
+    check(rc == 2 and "COULD NOT LOOK:" in out + err, "could-not-look-is-exit-two: git cannot list", (rc, out, err))
+    # a tracked matched file deleted from disk
+    root = tree({"pipe/a.py": b"a\n"})
+    os.remove(os.path.join(root, "pipe/a.py"))
+    rc, out, err = run(root)
+    check(rc == 2 and "COULD NOT LOOK:" in out + err and "pipe/a.py" in out + err,
+          "could-not-look-is-exit-two: a matched file's bytes cannot be read", (rc, out, err))
+
+
+def t_the_list_puts_code_first():
+    files = {"pipe/z.json": b"{}\n", "pipe/a.md": b"p\n", "pipe/b.py": b"b\n", "pipe/c.timer": b"t\n",
+             "pipe/d.txt": b"x\n", "pipe/e.jsonl": b"\n", "pipe/f": b"#!/bin/sh\n", "pipe/a.sh": b"s\n"}
+    root = tree(files)
+    rc, out, _ = run(root, "--list")
+    left = [x for x in out.splitlines() if x.startswith("pipe/")]
+    want = ["pipe/a.sh", "pipe/b.py", "pipe/c.timer", "pipe/f", "pipe/a.md", "pipe/e.jsonl", "pipe/z.json",
+            "pipe/d.txt"]
+    check(left == want, "the-list-puts-code-first: code and units, pages, data, other", left)
+
+
+def main():
+    for fn in (t_a_read_counts_only_at_current_bytes, t_a_flagged_file_is_not_owed, t_only_tracked_matched_files_count,
+               t_zero_left_is_exit_zero, t_could_not_look_is_exit_two, t_the_list_puts_code_first):
+        try:
+            fn()
+        except Exception as e:  # a crash in one test is a FAIL of that test, and the others still run
+            check(False, "%s raised %s: %s" % (fn.__name__, type(e).__name__, e))
+    print("RESULT: %s (%d failed)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
+    return 0 if not FAILS else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

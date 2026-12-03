@@ -6,8 +6,10 @@ on a machine that Archmagi cannot reach) reads only src/RimMandrake/rimflow/role
 can do needs, on that page: where its input comes from, where its output goes (a repo path and a branch
 `outside-review/...`), when to stop, and what counts as significant. Covered, on files and imports only (no ledger
 read, nothing written):
-  kinds       a `## Job kind: <name>` section exists for each of the three kinds (blind review of new machinery,
-              rulings digest, def audit), and each has its Input, Output, Stop and Significant lines
+  kinds       a `## Job kind: <name>` section exists for each of the four kinds (blind review of new machinery,
+              scan of unread pipeline files, rulings digest, def audit), and each has its Input, Output, Stop and
+              Significant lines. The scan is the owner's ruling of 2026-12-02 (item
+              RIMMANDRAKE_ENACT_GEMINI_READS_UNREAD_PIPELINE_CODE_FIXES_FIRST).
   outputs     each Output line names a repo path in backticks and a branch under `outside-review/`
   inputs      each repo path that an Input line names exists (a rename breaks the page, not the reviewer's night)
   commands    each `python3 -c` one-liner of the page compiles, and each module attribute it calls exists
@@ -27,7 +29,7 @@ ROLE = os.path.join(HERE, "roles", "outside_reviewer.md")
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
 
-KINDS = ("blind review of new machinery", "rulings digest", "def audit")
+KINDS = ("blind review of new machinery", "scan of unread pipeline files", "rulings digest", "def audit")
 FIELDS = ("Input", "Output", "Stop", "Significant")
 FAILS = []
 
@@ -76,7 +78,7 @@ def problems(text):
 def main():
     text = open(ROLE, encoding="utf-8").read()
     probs = problems(text)
-    check(not probs, "kinds + outputs: three job kinds, each with Input, Output (path and branch), Stop, Significant"
+    check(not probs, "kinds + outputs: four job kinds, each with Input, Output (path and branch), Stop, Significant"
           + ("" if not probs else ": " + "; ".join(probs)))
 
     secs = sections(text)

@@ -3263,6 +3263,22 @@ repair drew new claims [measured, `design/specs/2026-11-18-review-growth-cycle/0
     brief resets the row, so read the row.
   - An UNTESTED or FAILED row does not stop a review. The refusal of a brief that is not CALIBRATED sends no work back
     by itself.
+- **Gemini reads every pipeline file that it has not read (owner, Wed 2026-12-02 about 5:00 PM PST, item
+  `RIMMANDRAKE_ENACT_GEMINI_READS_UNREAD_PIPELINE_CODE_FIXES_FIRST`).** His words: *"Also, I've just been informed that
+  Gemini is uniquely able to thoroughly review Claude-written code in a meaningful way that adds real value. Please
+  ensure that all of the Pipeline code is scanned by the Gemini worker on Work Desktop. Much of it already has been
+  I've noted, so only ensure that code that it hasn't yet checked is sent there for review. That's a superb use of that
+  resource. However, fixing or building pipeline items should take precedence over blind code review."*
+  - The Gemini worker on the Work Desktop (the outside reviewer) reads each pipeline file that it has not read at its
+    current bytes. A pipeline file is a tracked file that a glob of `src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/`
+    matches.
+  - Do not send a file again that the worker read at its current bytes. A FLAGGED file is not read again by anyone.
+  - A fix order, a build order, and a ticket that fixes or builds a pipeline item come before this blind read.
+  - The read uses `src/RimMandrake/rimflow/roles/code_review.md`, as each Codex and GPT review does (the item above).
+  - The Conductor's order 22 (2026-12-03) sets the order within the read: code and units first, then the boundary
+    pages, then the `.json` and `.jsonl` data last.
+  - The count: `python3 src/RimMandrake/rimflow/gemini_scan_census.py` (`--list` names each file left, code first).
+    Exit 0 means that no pipeline file is left unread. Both machines read the same count from git.
 - **First page (the pilot):** the control store, `design/specs/2026-11-18-pipeline-control-surface/boundary.md`.
 - **Test that this was applied:** a new pipeline component has a `boundary.md` committed before its first code
   commit. A review finding on pipeline machinery quotes a page entry, or it sits on a later list.

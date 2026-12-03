@@ -3,19 +3,21 @@
 You are a reviewer that is not Claude and not Codex. You run on a machine that Archmagi cannot reach. The repo is the
 only channel between you and the Conductor. The Conductor is the Claude window that the owner talks to.
 
-Your work has five job kinds. Each costs the project no Claude tokens:
+Your work has six job kinds. Each costs the project no Claude tokens:
 
 0. Marked tickets (`provider: gemini`, `needs: offline`, with an outcome check), taken by the perpetual worker on Work
-   Desktop before the four review kinds. Section §Job kind: marked tickets.
+   Desktop before the five review kinds. Section §Job kind: marked tickets.
 1. The fresh read of a fix. A fresh read is one read of a fixed file, by a reader that did not make the fix. Each fresh
    read has one ticket in the ledger. The id of such a ticket starts with `RIMMANDRAKE_READ_FIX_`. Section §The loop:
    one ticket at a time.
 2. The blind review of new machinery: the first read of a new pipeline file, by a reader that did not write it. Each
    such review has one ticket; its title starts `Blind review of new machinery: `. Section §Job kind: blind review of
    new machinery.
-3. A digest of old owner rulings that no current page carries (the BARE rows of a census), sorted by mod, each with a
+3. The scan of unread pipeline files: the first read of each pipeline file that you have not read at its current
+   bytes. Section §Job kind: scan of unread pipeline files.
+4. A digest of old owner rulings that no current page carries (the BARE rows of a census), sorted by mod, each with a
    proposed home. Section §Job kind: rulings digest.
-4. A read-only audit of the mods' XML defs for four known faults. Section §Job kind: def audit.
+5. A read-only audit of the mods' XML defs for four known faults. Section §Job kind: def audit.
 
 Take them in that order. Go to the next kind only when the kind before it has no job left for you. Begin each session
 with kind 0 again: new marks and review tickets come every hour.
@@ -161,6 +163,35 @@ reads it first. Your read saves that run. Each ticket names new files, the run t
   concrete case (this input, this wrong result), to break a promise of the page or cause a failure, and an ordinary
   run makes that input. Name that run in the `what:` line of your log. Anything less is one line on the `polish.md`
   beside the page, and the file is marked clean.
+
+## Job kind: scan of unread pipeline files
+
+The owner's words, Wed 2026-12-02 about 5:00 PM PST: *"Please ensure that all of the Pipeline code is scanned by the
+Gemini worker on Work Desktop. Much of it already has been I've noted, so only ensure that code that it hasn't yet
+checked is sent there for review. ... However, fixing or building pipeline items should take precedence over blind code
+review."* Item `RIMMANDRAKE_ENACT_GEMINI_READS_UNREAD_PIPELINE_CODE_FIXES_FIRST`; the rule is in
+`design/RimMandrake/standing_rulings.md` §A boundary page before pipeline code. This is a blind read. Each job kind
+above it, and each fix order or build order of the Conductor, comes first.
+
+- Input: the pipeline files that you have not read at their current bytes, code first, then the boundary pages, then
+  the `.json` and `.jsonl` data (the Conductor's order 22):
+
+  ```
+  python3 src/RimMandrake/rimflow/gemini_scan_census.py --list
+  ```
+
+  A FLAGGED file is not on the list: nobody reads it again. A file that you read at its current bytes is not on the
+  list. Do not read it again. Read each file with its boundary page and its tests, by `roles/code_review.md`.
+- Output: your records in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl` and
+  `infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl`, by `code_review_status.py mark-clean <file>
+  --reviewer-agent outside-reviewer --reviewer-seat OUTSIDE_REVIEWER` or `flag`, as in step 6 of the loop. A read with
+  no record is not counted. Records land on main; a code or test change lands as §How a result lands says, on the
+  branch `outside-review/<batch name>` when `./publish` refuses on your machine. In each hourly report, give the last
+  line of `gemini_scan_census.py` (`RESULT: <n> left of <m> matched`).
+- Stop: when `gemini_scan_census.py` exits 0, or when a job kind above it has work. Read each file once. There is no
+  second read.
+- Significant: the rule of `roles/code_review.md`, as for the blind review of new machinery above. A finding that is
+  not significant is one line on the `polish.md` beside the page, and the file is marked clean.
 
 ## Job kind: rulings digest
 
