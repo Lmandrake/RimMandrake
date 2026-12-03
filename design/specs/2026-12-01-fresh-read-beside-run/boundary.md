@@ -24,6 +24,11 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
 - **a-second-fix-ends-the-read.** Once the decision is sealed, the same session gains tools to repair, test first, and publish. The separate completion record binds the original decision and the published repair. A significant repair flags its changed file. A test gap keeps the file clean and shows red on a planted fault. Either completed outcome clears the debt. The completion receipt covers changed paths in the reader's own repair and stops a third read.
 
 - **an-answer-without-the-stamp-takes-the-stamped-published-repair.** When the sha that the reader answers lacks its maker stamp, the repair is the one commit after the read sha on origin/main that carries that stamp. No such commit, or more than one, stays COULD NOT LOOK. Found 2026-12-02: a cut ./publish printed another run's head on its rerun.
+- **a-repair-keeps-the-callers-branch-and-unpublished-commit.** The reader repairs in the caller's clone. After the
+  repair lands, the caller's clone is on its own branch, with each commit that it made after its last publish replayed
+  on the landed repair. A replay that conflicts leaves the caller at its old HEAD; a checkout that git refuses (a dirty
+  tree) leaves the clone where the repair left it and prints where the caller's branch was. Found 2026-12-03: the
+  reader checked out `sealed-*` from origin, ./publish reset it, and the caller's polish commit fell out of HEAD.
 - **a-withdrawn-finding-ends-the-read.** In its repair session the reader may answer `WITHDRAWN: <reason>` for a sealed
   finding it no longer holds after reading the rules (it reverses a promise a page states). The seal stays as written;
   the completion record carries the withdrawal and its reason, and no repair or flag follows. A withdrawal with no

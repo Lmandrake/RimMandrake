@@ -496,6 +496,7 @@ If, after reading the rules and pages, you no longer hold a sealed finding (it r
 change nothing and return only `WITHDRAWN: <the promise and why the finding was wrong>`.
 Sealed findings: {json.dumps(findings)}
 """
+    branch, head = git(root, "rev-parse", "--abbrev-ref", "HEAD"), git(root, "rev-parse", "HEAD")
     session, answer = codex_call(store / "room", prompt, resume=record["session"],
                                  name=job_name("Fresh read repair", findings, sha))
     if session != record["session"]:
@@ -521,7 +522,33 @@ Sealed findings: {json.dumps(findings)}
     fixed = [p for p, d in findings.items() if d["decision"] == "FIX"]
     gaps = [p for p, d in findings.items() if d["decision"] == "TEST GAP"]
     verify_published_flags(root, landed, fixed, gaps)
+    keep_caller(root, branch, head, landed)
     return landed
+
+
+def keep_caller(root, branch, head, landed):
+    """Return the caller's clone to its own branch with its own commits on top of the landed repair. The reader repairs
+    in this clone: it checks out a branch of its own and ./publish resets it, so a commit the caller made after its
+    last publish fell out of HEAD (2026-12-03). A replay that conflicts leaves the caller exactly at its old HEAD
+    (its next ./publish replays onto origin as always)."""
+    if git(root, "rev-parse", "--abbrev-ref", "HEAD") == branch and \
+            subprocess.run(["git", "merge-base", "--is-ancestor", head, "HEAD"], cwd=root,
+                           timeout=time_budget.CALL_S).returncode == 0:
+        return
+    mine = git(root, "rev-list", "--reverse", f"{landed}..{head}").split()
+    to = ["--detach"] if branch == "HEAD" else ["-B", branch]
+    try:
+        git(root, "checkout", "-q", *to, landed)
+    except CouldNotLook as e:      # e.g. a dirty tree: the repair stands; say where the caller's work is
+        print(f"fresh read: the clone stays where the repair left it ({e}); your branch {branch} was at {head}",
+              file=sys.stderr)
+        return
+    for c in mine:
+        if subprocess.run(["git", "cherry-pick", "--allow-empty", c], cwd=root, capture_output=True,
+                          timeout=time_budget.CALL_S).returncode:
+            subprocess.run(["git", "cherry-pick", "--abort"], cwd=root, capture_output=True, timeout=time_budget.CALL_S)
+            git(root, "checkout", "-q", *to, head)
+            return
 
 
 def verify_published_flags(root, landed, repaired, gaps):

@@ -292,6 +292,38 @@ class ReaderTests(unittest.TestCase):
         self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
         self.assertEqual(self.git("diff", "--name-only", self.sha, "HEAD"), test)
 
+    def test_a_repair_keeps_the_callers_branch_and_unpublished_commit(self):
+        # 2026-12-03: the reader branched from origin in the caller's clone and ./publish reset that branch; the
+        # caller's polish commit, made after its last publish, dropped out of HEAD and the clone stayed on sealed-*
+        code, test = self.paths
+        branch = self.git("rev-parse", "--abbrev-ref", "HEAD")
+        (self.root / "notes.txt").write_text("caller polish")
+        self.git("add", "notes.txt")
+        self.git("commit", "-qm", "polish: the caller's own unpublished commit")
+        mine = self.git("rev-parse", "HEAD")
+        session = "independent-session"
+        verdict = {code: {"decision": "TEST GAP", "case": "A wrong printed value passes",
+                          "repair": "Assert that code.py prints fixed"}, test: {"decision": "PASS"}}
+
+        def resume(_, prompt, *, resume, name=None):
+            self.git("checkout", "-q", "-b", "sealed-gap", self.sha)
+            (self.root / test).write_text("assert open('code.py').read() == \"print('fixed')\"\n")
+            self.git("add", test)
+            self.git("commit", "-qm", "Cover the printed value", "-m", f"Made-in-session: {resume}")
+            landed = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", landed)
+            return resume, landed
+
+        with patch.object(self.module, "check_stops"), patch.object(self.module, "codex_call", side_effect=resume):
+            self.read(lambda _: (session, verdict),
+                      repair=lambda records: self.module.repair_with_codex(self.root, self.store, records))
+        landed = self.git("rev-parse", "refs/remotes/origin/main")
+        self.assertEqual(self.git("rev-parse", "--abbrev-ref", "HEAD"), branch)
+        self.assertEqual((self.root / "notes.txt").read_text(), "caller polish")
+        self.assertEqual(self.git("rev-parse", "HEAD^"), landed)
+        self.assertEqual(self.git("log", "-1", "--format=%s"), "polish: the caller's own unpublished commit")
+        self.assertNotEqual(self.git("rev-parse", "HEAD"), mine)      # replayed on the repair, not left behind it
+
     def test_an_answer_without_the_stamp_takes_the_stamped_published_repair(self):
         # 2026-12-02: the reader's ./publish was cut while it waited, so a rerun printed another run's head; the reader
         # answered that sha, and its own stamped repair, already published, was refused for "missing maker stamp"
@@ -576,6 +608,10 @@ def t_an_answer_without_the_stamp_takes_the_stamped_published_repair():
     return ReaderTests("test_an_answer_without_the_stamp_takes_the_stamped_published_repair")
 
 
+def t_a_repair_keeps_the_callers_branch_and_unpublished_commit():
+    return ReaderTests("test_a_repair_keeps_the_callers_branch_and_unpublished_commit")
+
+
 def t_a_second_fix_ends_the_read():
     return ReaderTests("test_a_second_fix_ends_the_read")
 
@@ -609,6 +645,7 @@ def main():
         ReaderTests("test_blind_provider_refuses_a_tool_result"),
         ReaderTests("test_a_repair_that_has_not_published_says_so_and_how_to_finish"),
         t_an_answer_without_the_stamp_takes_the_stamped_published_repair(),
+        t_a_repair_keeps_the_callers_branch_and_unpublished_commit(),
         ReaderTests("test_an_unstamped_answer_without_a_stamped_repair_stays_unfinished"),
         ReaderTests("test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished"),
         t_the_stop_guard_reports_only_unread_fixes_made_here(),
