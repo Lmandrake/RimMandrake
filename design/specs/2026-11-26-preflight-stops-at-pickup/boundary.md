@@ -4,7 +4,7 @@ The pickup check stopped 0 of 853 claims in the week of the slender pipeline aud
 At least 751 returned a failed reading. [The Gates boundary](../2026-12-01-slender-pipeline/gates/boundary.md)
 records the change. The original contract and readings are in Git history.
 
-Code lives in `src/RimMandrake/rimflow/cli.py` and `src/RimMandrake/rimflow/ticket_preflight.py`.
+Code: `src/RimMandrake/rimflow/cli.py` and `src/RimMandrake/rimflow/ticket_preflight.py`.
 Tests are in `src/RimMandrake/rimflow/selftest_preflight_enforce.py` and its sandbox CLI test.
 
 ## PROMISES

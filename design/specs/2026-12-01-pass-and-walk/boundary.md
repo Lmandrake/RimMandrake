@@ -14,7 +14,7 @@ Yes. Use temporary mod records and a local Git remote to run the real outcome pa
 
 ## Files
 
-`src/RimMandrake/rimflow/maturation.py`, `src/RimMandrake/rimflow/maturation_autonomy.py`, `src/RimMandrake/rimflow/maturation_hands.py` and the walk brief renderer.
+Code: `src/RimMandrake/rimflow/maturation.py`, `src/RimMandrake/rimflow/maturation_autonomy.py`, `src/RimMandrake/rimflow/maturation_hands.py` and the walk brief renderer.
 
 ## PROMISES
 

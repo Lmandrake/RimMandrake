@@ -1,6 +1,6 @@
 # Boundary for scene and certificate deltas
 
-Code lives in `src/RimMandrake/rimflow/rerun_relation.py` and
+Code: `src/RimMandrake/rimflow/rerun_relation.py` and
 `src/RimMandrake/rimflow/judge_certificate.py`. This page extends the
 [change relation](../../2026-11-21-rerun-only-related/boundary.md).
 The checks are in `src/RimMandrake/rimflow/selftest_rerun_relation.py`.

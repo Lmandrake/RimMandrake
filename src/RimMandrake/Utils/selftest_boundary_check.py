@@ -198,6 +198,45 @@ def a_page_before_its_code(td, write):
           "a PLANNED entry whose test exists is covered like any other", (rc, out))
 
 
+def a_page_with_no_code_line(td, write):
+    """A page with no `Code:` or `Source:` line makes `code_review_status.py check` answer UNREADABLE for every file
+    that no page names, never NO PAGE (seven registered pages, 2026-12-03). The run ./publish makes refuses the page,
+    registered or not, and names the line to add; a page that has either line passes."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import contextlib
+    import io
+    import boundary_check as B
+    root = os.path.join(td, "codeline")
+    body = "# BOUNDARY: c\n\n%s\n## PROMISES\n\n- **x.** y.\n"
+    pages = {}
+    for name, line in (("has-code", "Code: `src/a.py`.\n"), ("has-source", "Source: `src/a.py`.\n"),
+                       ("no-line", "Code lives in `src/a.py`.\n")):
+        rel = "design/specs/%s/boundary.md" % name
+        os.makedirs(os.path.join(root, os.path.dirname(rel)))
+        write(os.path.join(root, rel), body % line)
+        pages[rel] = "selftest_c.py"
+    write(os.path.join(root, "selftest_c.py"), "def t_x():\n    pass\n\n\ndef main():\n    t_x()\n")
+    top, rows = B.TOP, B.PAGES
+    results = []
+    for chosen in (["has-code", "has-source"], ["has-code", "has-source", "no-line"]):
+        B.TOP, B.PAGES, buf = root, {k: v for k, v in pages.items() if k.split("/")[2] in chosen}, io.StringIO()
+        hidden = os.path.join(root, "design", "specs", "no-line", "boundary.md")
+        if "no-line" not in chosen:
+            os.rename(hidden, hidden + ".away")
+        try:
+            with contextlib.redirect_stdout(buf):
+                results.append((B.main([]), buf.getvalue()))
+        finally:
+            B.TOP, B.PAGES = top, rows
+            if "no-line" not in chosen:
+                os.rename(hidden + ".away", hidden)
+    (ok_rc, ok_out), (rc, out) = results
+    check(ok_rc == 0 and "UNREADABLE" not in ok_out, "pages with a Code: or a Source: line pass", (ok_rc, ok_out))
+    named = [ln for ln in out.splitlines() if ln.startswith("UNREADABLE")]
+    check(rc == 3 and len(named) == 1 and "no-line" in named[0] and "`Code:`" in named[0],
+          "a page with no Code: or Source: line is refused by the run ./publish makes, the line to add named", (rc, out))
+
+
 def main():
     td = tempfile.mkdtemp(prefix="selftest_boundary_check_")
     page, tests = os.path.join(td, "boundary.md"), os.path.join(td, "selftest_x.py")
@@ -262,6 +301,7 @@ def main():
     page_only_change(td, write)
     pages_live_in_data_file(td, write)
     a_page_before_its_code(td, write)
+    a_page_with_no_code_line(td, write)
     import shutil
     shutil.rmtree(td, ignore_errors=True)
     print("FAILED %d" % len(FAILS) if FAILS else "PASS selftest_boundary_check")

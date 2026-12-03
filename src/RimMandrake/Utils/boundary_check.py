@@ -19,7 +19,8 @@ yet written; once the tests file exists the line changes nothing); and a promise
 <ITEM>)` and has no test yet counts planned, not missing (`promises covered N of M, K planned`). 3: UNREADABLE, the
 page or tests file could not be read or parsed, its `main()` is absent or a promised test runs only with a runtime CLI
 option (`runtime_optional_test_counted`), its test selection is dynamic, a page has no row in boundary_pages.d/, or
-a row there cannot be read (cause named, no count printed). 4: NO PROMISES, the page lists none.
+a row there cannot be read (cause named, no count printed), or, in the run over every page, a page has no `Code:` or
+`Source:` line (the files it names cannot be read). 4: NO PROMISES, the page lists none.
 """
 import argparse
 import ast
@@ -43,6 +44,8 @@ ENTRY_RX = re.compile(r"^- \*\*(.+?)[.:]?\*\*")
 PLANNED_RX = re.compile(r"^PLANNED:.*?\b([A-Z][A-Z0-9]*(?:_[A-Z0-9]+){2,})\b", re.M)
 # A promise that a later item of a staged build builds says so on its entry line: `- **name.** (PLANNED: <ITEM>) ...`.
 PLANNED_ENTRY_RX = re.compile(r"\(PLANNED:\s*([A-Z][A-Z0-9]*(?:_[A-Z0-9]+){2,})\)")
+# The line that names a page's files; code_review_status.py `check` reads them from it.
+CODE_LINE_RX = re.compile(r"(Code|Source):\s")
 
 
 class Unreadable(Exception):
@@ -116,6 +119,17 @@ def planned(page):
     except (OSError, UnicodeDecodeError) as e:
         raise Unreadable("%s: %s" % (page, e))
     return m.group(1) if m else None
+
+
+def no_code_line(page):
+    """-> True when the page can be read and has no `Code:` or `Source:` line. `code_review_status.py check` then cannot
+    say which files it names, and answers UNREADABLE for every file that no other page names. A page that cannot be read
+    is False: check() already says so."""
+    try:
+        with open(page, encoding="utf-8") as f:
+            return not any(CODE_LINE_RX.match(ln) for ln in f.read().splitlines())
+    except (OSError, UnicodeDecodeError):
+        return False
 
 
 def test_name(promise):
@@ -233,9 +247,15 @@ def main(argv=None):
         print("UNREADABLE %s: the page list cannot be read, so no page is checked" % PAGES_UNREADABLE)
         return 3
     rcs = [check(os.path.join(TOP, p), os.path.join(TOP, t)) for p, t in PAGES.items()]
-    for p in sorted(glob.glob(os.path.join(TOP, "design", "specs", "*", "boundary.md"))):
+    found = sorted(glob.glob(os.path.join(TOP, "design", "specs", "*", "boundary.md")))
+    for p in found:
         if os.path.relpath(p, TOP).replace(os.sep, "/") not in PAGES:
             print("UNREADABLE %s: no tests file registered for it in boundary_pages.d/ (shared_lists.py add-page)" % p)
+            rcs.append(3)
+    for p in sorted(set(found) | {os.path.join(TOP, rel) for rel in PAGES}):
+        if no_code_line(p):
+            print("UNREADABLE %s: no `Code:` or `Source:` line, so code_review_status.py check cannot say which files "
+                  "it names; add a line that starts `Code:` and names them in backticks" % p)
             rcs.append(3)
     return max(rcs)
 

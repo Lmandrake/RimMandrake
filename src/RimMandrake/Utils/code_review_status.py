@@ -658,7 +658,7 @@ def code_files(page):
 
 def code_files_from_lines(lines, page, isfile):
     """Resolve the Code/Source declaration against the caller's snapshot."""
-    start = next((i for i, ln in enumerate(lines) if re.match(r"(Code|Source):\s", ln)), None)
+    start = next((i for i, ln in enumerate(lines) if BC.CODE_LINE_RX.match(ln)), None)
     if start is None:
         raise BC.Unreadable("%s: no `Code:` or `Source:` line, so the files it names cannot be read" % page)
     para = []

@@ -2,7 +2,11 @@
 
 Items: RIMMANDRAKE_VET_WORK_BOUND_FOR_STEVEDESKTOP_HE_SAW_FIREHAWK_AGAIN and
 RIMMANDRAKE_ADMIT_LIVE_MOD_TESTS_STEVEDESKTOP_GAMES_SAT_IDLE (owner's card, 2026-11-25 11:02 PM PST, "Tests of live mods":
-"(1) as well as pipeline updates/upgrades."). The code:
+"(1) as well as pipeline updates/upgrades.").
+
+Code: `src/RimMandrake/Utils/testq/pipeline_admit.py`, `testq.py`, `steward.py`, `ingest.py`.
+
+The parts:
 
 - `src/RimMandrake/Utils/testq/pipeline_admit.switch_refusal`, `live_mod`, `switch_text_for` and `steve_switched`
   (the test code is `src/RimMandrake/Utils/testq/selftest_testq_host_switch.py`);

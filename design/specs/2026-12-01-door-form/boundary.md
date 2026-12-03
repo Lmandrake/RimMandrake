@@ -1,5 +1,7 @@
 # Publish door form
 
+Code: `src/RimMandrake/Utils/publish.py` and `src/RimMandrake/Utils/run_selftests.py`.
+
 ## ACCEPTS
 
 - A normal explicit-path publish and its committed replay candidate, the whole-tree and pipeline check lists, and the checks' exit statuses and diagnostics.

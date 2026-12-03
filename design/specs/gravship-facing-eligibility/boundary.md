@@ -1,6 +1,6 @@
 # Gravship facing eligibility
 
-Code is `src/RimMandrake/Utils/art/regen_eligibility.py`. Tests are in `src/RimMandrake/Utils/art/selftest_regen_eligibility.py`.
+Code: `src/RimMandrake/Utils/art/regen_eligibility.py`. Tests are in `src/RimMandrake/Utils/art/selftest_regen_eligibility.py`.
 
 ## ACCEPTS
 
