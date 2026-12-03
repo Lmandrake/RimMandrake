@@ -172,6 +172,23 @@ def newest_capture(root=None):
 # captures sees a directory of directories where it expects `defs/`, and the
 # failure is a confusing empty result rather than an error.
 DEF_DUMP = newest_capture() or DUMP_ROOT
+def _log_folder(win, wsl):
+    """(win, wsl) of the folder that holds this game's Player.log. RimWorld 1.7 (Waylith) writes Player.log and
+    Player-prev.log in a Logs folder under the log dir (ArchBig, 1.7.5028, 2026-12-03); 1.6 writes them in the log dir.
+    The newer Player.log wins, so a game that goes back to 1.6 is read right too."""
+    def mtime(p):
+        try:
+            return os.path.getmtime(p)
+        except OSError:
+            return None
+    root = mtime(resolve(os.path.join(win, "Player.log"), os.path.join(wsl, "Player.log")))
+    logs = mtime(resolve(os.path.join(win, "Logs", "Player.log"), os.path.join(wsl, "Logs", "Player.log")))
+    if logs is not None and (root is None or logs > root):
+        return os.path.join(win, "Logs"), os.path.join(wsl, "Logs")
+    return win, wsl
+
+
+_LOG_WIN, _LOG_WSL = _log_folder(_LOG_WIN, _LOG_WSL)
 # ⚠️ RimWorld's OWN Player.log, not the one under Ludeon Studios/RimWorld/. The
 # distinction has cost a session before: this is the file the game appends to.
 PLAYER_LOG = resolve(os.path.join(_LOG_WIN, "Player.log"),

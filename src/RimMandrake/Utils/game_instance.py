@@ -104,6 +104,9 @@ def _named(fn):
     return wrap
 
 GAME_EXE = "RimWorldWin64.exe"
+# RimWorld 1.7 (Waylith) runs as RimWorld.exe and its folder holds no RimWorldWin64.exe (ArchBig, 1.7.5028, since
+# 2026-12-03 13:38 PST). The process list names both, so a 1.7 game is seen; a direct start uses the exe the folder holds.
+GAME_EXES = (GAME_EXE, "RimWorld.exe")
 DEFAULT = "a"
 BASE_PORT = 5174
 INSTANCE_ENV = "RM_GAME_INSTANCE"
@@ -405,14 +408,24 @@ def _ps(script, timeout=60):
     return _run([_exe("powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", script], timeout)
 
 
-def _list_script(exe=GAME_EXE):
+def exe_in(gdir):
+    """The game exe that the install folder gdir holds: RimWorldWin64.exe (1.6), else RimWorld.exe (1.7); GAME_EXE when
+    it holds neither, so the start fails by that name."""
+    for x in GAME_EXES:
+        if os.path.exists(os.path.join(gdir, x)):
+            return x
+    return GAME_EXE
+
+
+def _list_script(exes=GAME_EXES):
     # no double quotes: they do not survive the WSL interop command line
+    names = " OR ".join("Name=''%s''" % x for x in ((exes,) if isinstance(exes, str) else exes))
     return ("$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; "
-            "Get-CimInstance Win32_Process -Filter 'Name=''%s''' | ForEach-Object { '{0}|{1}|{2}' -f $_.ProcessId, "
-            "([DateTimeOffset]$_.CreationDate).ToUnixTimeMilliseconds(), $_.CommandLine }; '%s'" % (exe, LIST_OK))
+            "Get-CimInstance Win32_Process -Filter '%s' | ForEach-Object { '{0}|{1}|{2}' -f $_.ProcessId, "
+            "([DateTimeOffset]$_.CreationDate).ToUnixTimeMilliseconds(), $_.CommandLine }; '%s'" % (names, LIST_OK))
 
 
-def games(exe=GAME_EXE):
+def games(exe=GAME_EXES):
     """-> [{pid, start (epoch s), cmd, instance}]; instance is None when the command line could not be read. Raises
     Blind when the list did not answer: an empty list here is a measured "no game"."""
     try:
@@ -888,7 +901,7 @@ def _start_direct_a(flags, front=None):
     """RimWorldWin64.exe as Steam starts it: the game folder, Steam's flags, no GABP pair (port 5174, the token line)."""
     import launch_behind
     gd = win_path(a_game_dir())
-    script = launch_behind.start_script("%s\\%s" % (gd, GAME_EXE), gd, flags,
+    script = launch_behind.start_script("%s\\%s" % (gd, exe_in(a_game_dir())), gd, flags,
                                         env_remove=("GABP_SERVER_PORT", "GABP_TOKEN"), front=front)
     r = _ps(script)
     if r.returncode != 0:

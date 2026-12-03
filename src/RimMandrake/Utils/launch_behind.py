@@ -28,7 +28,7 @@ THE GUARD is one hidden Windows process (started through WMI, no window) that st
 records the foreground window, every top-level window, and his windows (those on screen). Its hooks run on their own
 thread (EVENT_SYSTEM_FOREGROUND, EVENT_OBJECT_SHOW, EVENT_OBJECT_HIDE); its polling thread reads the foreground and the
 z-order every 10 ms. It acts on a NEW window (one that did not exist at its start) of a watched process
-(RimWorldWin64, steam, steamwebhelper), and on a watched window of before the launch that comes forward with no input of
+(RimWorldWin64, RimWorld, steam, steamwebhelper), and on a watched window of before the launch that comes forward with no input of
 his in the last second or in the 400 ms after a new watched window hid:
   - such a window in the foreground: the previous foreground window goes back in front (plain call, then an Alt tap,
     then a thread attach; nothing waits on the game's own thread);
@@ -61,7 +61,7 @@ import sys
 import time
 
 FRONT_ENV = "RM_LAUNCH_FRONT"
-WATCH = ("RimWorldWin64", "steam", "steamwebhelper")
+WATCH = ("RimWorldWin64", "RimWorld", "steam", "steamwebhelper")     # RimWorld: the 1.7 exe (RimWorld.exe)
 DONE_MARKER = "[RimBridge] STARTUP_TIMING phase=bridge-start.total"
 GRACE_S = 120
 NO_GAME_S = 1200
@@ -166,6 +166,12 @@ public static class RmWin {
   }
   // A window of a watched process, or one titled as the game: Windows' "Not Responding" ghost of a loading game is a
   // dwm window with the game's title (MEASURED 2026-11-27: it took the foreground 2.3 s after the game's own window).
+  // The game's processes: RimWorldWin64 (1.6) and RimWorld (1.7, Waylith).
+  public static List<Process> GameProcs() {
+    List<Process> all = new List<Process>();
+    foreach (string n in new string[] { "RimWorldWin64", "RimWorld" }) all.AddRange(Process.GetProcessesByName(n));
+    return all;
+  }
   public static bool Watched(IntPtr h, string[] watch) {
     string n = Name(Pid(h));
     foreach (string w in watch) if (string.Equals(n, w, StringComparison.OrdinalIgnoreCase)) return true;
@@ -356,7 +362,7 @@ public static class RmWin {
     prev = GetForegroundWindow();
     foreach (IntPtr h in ZOrder()) { startWins.Add(h.ToInt64()); if (OnScreen(h)) startOn.Add(h.ToInt64()); }
     HashSet<int> startPids = new HashSet<int>();
-    foreach (Process p in Process.GetProcessesByName("RimWorldWin64")) startPids.Add(p.Id);
+    foreach (Process p in GameProcs()) startPids.Add(p.Id);
     DateTime startUtc = DateTime.UtcNow;
     G("ready", "\"prev\":" + Win(prev) + ",\"windows\":" + startWins.Count + ",\"pid\":" + Process.GetCurrentProcess().Id);
     File.WriteAllText(readyPath, "READY");
@@ -405,7 +411,7 @@ public static class RmWin {
       lock (gate) OnFg(GetForegroundWindow(), "poll");
       ZCheck();
       long now = Now();
-      foreach (Process p in Process.GetProcessesByName("RimWorldWin64")) if (!startPids.Contains(p.Id)) seen.Add(p.Id);
+      foreach (Process p in GameProcs()) if (!startPids.Contains(p.Id)) seen.Add(p.Id);
       if (seen.Count > 0) {
         bool any = false;
         foreach (int id in seen) { try { if (!Process.GetProcessById(id).HasExited) any = true; } catch { } }

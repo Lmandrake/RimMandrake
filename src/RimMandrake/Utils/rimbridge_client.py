@@ -121,12 +121,25 @@ DEFAULT_TOKEN = ""
 # none in the environment, its own port and token. It must never fall through to 5174, which is game a's bridge.
 NAMED_GAME = os.environ.get("RM_GAME_INSTANCE", "").strip().lower() not in ("", "a")
 LOGDIR_FROM_ENV = NAMED_GAME or bool(os.environ.get("RM_GAME_LOGDIR", "").strip())
+def newer_player_log(base):
+    """The newer of base/Player.log and base/Logs/Player.log: RimWorld 1.7 (Waylith) writes its log in a Logs folder
+    (ArchBig, 1.7.5028, 2026-12-03), 1.6 in base itself; a missing one never wins."""
+    best, when = os.path.join(base, "Player.log"), None
+    for p in (os.path.join(base, "Player.log"), os.path.join(base, "Logs", "Player.log")):
+        try:
+            t = os.path.getmtime(p)
+        except OSError:
+            continue
+        if when is None or t > when:
+            best, when = p, t
+    return best
+
+
 if LOGDIR_FROM_ENV:
     from game_paths import PLAYER_LOG as DEFAULT_PLAYER_LOG  # noqa: E402
 else:
-    DEFAULT_PLAYER_LOG = os.path.join(
-        os.path.expanduser("~"), "AppData", "LocalLow", "Ludeon Studios",
-        "RimWorld by Ludeon Studios", "Player.log")
+    DEFAULT_PLAYER_LOG = newer_player_log(os.path.join(
+        os.path.expanduser("~"), "AppData", "LocalLow", "Ludeon Studios", "RimWorld by Ludeon Studios"))
 
 # Under WSL, expanduser("~") is /home/<user>, so DEFAULT_PLAYER_LOG points at a
 # Linux path that will never exist and discovery silently finds nothing. The
@@ -811,7 +824,7 @@ def _player_log_candidates():
         import glob
         for base in sorted(glob.glob("/mnt/c/Users/*/AppData/LocalLow/"
                                      "Ludeon Studios/RimWorld by Ludeon Studios")):
-            yield os.path.join(base, "Player.log")
+            yield newer_player_log(base)
 
 GABP_VERSION = "gabp/1"
 BRIDGE_VERSION = "1.0"

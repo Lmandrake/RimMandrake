@@ -1557,6 +1557,37 @@ def tier_guard(tier, pids):
     return out
 
 
+def game_version():
+    """The Version.txt text ("1.7.5028 rev893") of the install that reads this list (game_instance.game_dir), or None
+    when it cannot be read."""
+    try:
+        import game_instance
+        with open(os.path.join(game_instance.game_dir(), "Version.txt"), encoding="utf-8-sig") as f:
+            return f.read().strip() or None
+    except Exception:  # noqa: BLE001  - no reading: the file keeps its own stamp
+        return None
+
+
+def _major_minor(v):
+    m = re.match(r"\s*(\d+)\.(\d+)", v or "")
+    return m.groups() if m else None
+
+
+def stamp_version(root):
+    """RimWorld resets a list whose <version> has another major.minor than the running game to Core + DLC ("Mods config
+    data is from version 1.6.4871 rev591 while we are running 1.7.5028 rev893. Resetting.", ArchBig 2026-12-03). So the
+    list carries the version of the game that reads it when the major.minor differs; the same major.minor is kept."""
+    have = game_version()
+    el = root.find("version")
+    if not have or _major_minor(have) is None:
+        return
+    if el is None:
+        el = ET.Element("version")
+        root.insert(0, el)
+    if _major_minor(el.text) != _major_minor(have):
+        el.text = have
+
+
 def write_config(pids, version_from, before_replace=None):
     """Write `pids` as the live list (CONFIG). before_replace(md5) runs with the new file's md5 before it replaces the
     live one, so a kill between the two never leaves a tier list its swap marker cannot recognise (Codex cd905b)."""
@@ -1567,6 +1598,7 @@ def write_config(pids, version_from, before_replace=None):
         pids = zoom_guard.with_zoom(pids)          # raises when the zoom mod is not installed: never write without
     tree = ET.parse(version_from)
     root = tree.getroot()
+    stamp_version(root)
     active = root.find("activeMods")
     for li in list(active):
         active.remove(li)

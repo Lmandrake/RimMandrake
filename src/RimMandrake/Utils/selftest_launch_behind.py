@@ -421,7 +421,20 @@ def t_the_probe_sees_the_other_game_handed_the_foreground():
           in launch_behind.CS, "%r in the guard, and the probe's sample carries idle" % rule)
 
 
+def t_the_guard_watches_a_one_seven_game():
+    """RimWorld 1.7 runs as RimWorld.exe (ArchBig, 1.7.5028, since 2026-12-03 13:38 PST). A guard that read only
+    RimWorldWin64 processes saw no new game: it never ended on the game's exit and never treated a 1.7 window by its
+    process. Each process name of game_instance.GAME_EXES is watched and read."""
+    import game_instance
+    names = [x[:-4] for x in game_instance.GAME_EXES]
+    cs = launch_behind.CS
+    check("guard_watches_every_game_exe", all(n in launch_behind.WATCH for n in names), "WATCH %s, games %s" % (launch_behind.WATCH, names))
+    check("guard_reads_every_game_process", 'GetProcessesByName("RimWorldWin64")' not in cs
+          and all('"%s"' % n in cs for n in names), "the guard's process reads name %s" % names)
+
+
 def main():
+    t_the_guard_watches_a_one_seven_game()
     t_every_start_goes_through_guarded()
     t_the_guard_is_up_before_the_launch_fires()
     t_a_front_reason_starts_no_guard_and_says_why()

@@ -86,12 +86,34 @@ def deploy_takes_every_game_name():
     assert r.returncode != 0 and "NoSuchGame" in r.stderr, (r.returncode, r.stderr[-200:])
 
 
+def one_seven_logs_folder():
+    """RimWorld 1.7 writes Player.log and Player-prev.log in a Logs folder under the log dir (ArchBig, 1.7.5028, first
+    start 2026-12-03 15:25 PST); the bridge client read the old root file and found no token. The newer of the two wins,
+    so a game that goes back to 1.6 (root file newer) is read right too."""
+    import tempfile
+    d = tempfile.mkdtemp(prefix="gp_logs_")
+    os.makedirs(os.path.join(d, "Logs"))
+    root, logs = os.path.join(d, "Player.log"), os.path.join(d, "Logs", "Player.log")
+    for p, t in ((root, 1000), (logs, 2000)):
+        open(p, "w").close()
+        os.utime(p, (t, t))
+    got = probe({"RM_GAME_LOGDIR": d})
+    assert got["PLAYER_LOG"] == logs and got["PREV_LOG"] == os.path.join(d, "Logs", "Player-prev.log"), got["PLAYER_LOG"]
+    os.utime(root, (3000, 3000))
+    got = probe({"RM_GAME_LOGDIR": d})
+    assert got["PLAYER_LOG"] == root, got["PLAYER_LOG"]
+    os.remove(root)
+    got = probe({"RM_GAME_LOGDIR": d})
+    assert got["PLAYER_LOG"] == logs, got["PLAYER_LOG"]
+
+
 for n, f in [("no env -> Archmagi literals", no_env_is_archmagi),
              ("RM_STEAMAPPS (Windows form) moves Steam, game dir, Mods", steamapps_win_form),
              ("RM_GAME_USERDATA (WSL form) moves Config/Saves/DefDump, not Player.log", userdata_moves_config_not_log),
              ("RM_GAME_LOGDIR moves Player.log + prev only", logdir_moves_log),
              ("deploy_custom_mods --instance takes every game name", deploy_takes_every_game_name),
-             ("win_to_wsl / wsl_to_win", path_forms_round_trip)]:
+             ("win_to_wsl / wsl_to_win", path_forms_round_trip),
+             ("a 1.7 game's Logs folder holds Player.log when it is the newer", one_seven_logs_folder)]:
     case(n, f)
 print("\n%d passed, %d failed" % (len(PASS), len(FAIL)))
 sys.exit(1 if FAIL else 0)

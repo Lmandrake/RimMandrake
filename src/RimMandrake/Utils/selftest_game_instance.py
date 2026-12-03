@@ -630,6 +630,38 @@ def kept_copy_outlives_a():
         G.game_dir = keep
 
 
+def one_seven_exe_seen():
+    """RimWorld 1.7 (Waylith; ArchBig reads 1.7.5028 since 2026-12-03 13:38 PST) runs as RimWorld.exe, and its folder
+    holds no RimWorldWin64.exe. A list of RimWorldWin64.exe alone never saw the 1.7 game, so a launch read "no game a
+    process" and a stop read "no game". The list names both, and a direct start uses the exe that the folder holds."""
+    import tempfile
+
+    class R:
+        returncode, stderr = 0, ""
+    keep_ps = G._ps
+    line = '4321|1796339000000|"C:\\Program Files (x86)\\Steam\\steamapps\\common\\RimWorld\\RimWorld.exe"\n'
+
+    def fake(script, timeout=60):
+        r = R()
+        r.stdout = (line if "Name=''RimWorld.exe''" in script else "") + G.LIST_OK + "\n"
+        return r
+    G._ps = fake
+    try:
+        got = G.pid("a")
+        check(got == 4321, "a 1.7 game (RimWorld.exe) is game a's process (pid %s)" % got)
+    except Exception as e:  # noqa: BLE001
+        check(False, "a 1.7 game (RimWorld.exe) is game a's process: %s" % e)
+    finally:
+        G._ps = keep_ps
+    tmp = tempfile.mkdtemp(prefix="gi_17_")
+    open(os.path.join(tmp, "RimWorld.exe"), "w").close()
+    exe = getattr(G, "exe_in", lambda d: G.GAME_EXE)(tmp)
+    check(exe == "RimWorld.exe", "a direct start in a 1.7 folder starts RimWorld.exe (got %s)" % exe)
+    open(os.path.join(tmp, "RimWorldWin64.exe"), "w").close()
+    exe = getattr(G, "exe_in", lambda d: None)(tmp)
+    check(exe == "RimWorldWin64.exe", "a 1.6 folder still starts RimWorldWin64.exe (got %s)" % exe)
+
+
 def main():
     only = [s for s in os.environ.get("GI_ONLY", "").split(",") if s]
     check(os.path.dirname(os.path.abspath(G.__file__)) == HERE and os.path.dirname(os.path.abspath(F.__file__)) == HERE, "tests the copy beside it")
@@ -641,6 +673,8 @@ def main():
         whole_repo()
     if not only or "kept_copy" in only:
         kept_copy_outlives_a()
+    if not only or "one_seven" in only:
+        one_seven_exe_seen()
     w = F.World(F.REPO)
     os.environ.update({k: v for k, v in w.env.items() if k in ("RM_INSTANCES_ROOT",)})
     try:
