@@ -35,7 +35,7 @@ Writes: ../Defs/StructureLayoutDefs_Vaults.xml, ../Defs/SymbolDefs_Vaults.xml
 """
 import os
 
-OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "Defs", "VaultDungeons")
+OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Defs", "VaultDungeons")
 
 # --- Pawn symbols -----------------------------------------------------
 # 🔴 CORRECTED 2026-09-06 after a live quicktest crash (VAULT_DUNGEON_BUILD_1
@@ -454,7 +454,7 @@ def main():
     l3 = provisions_layer(g3)
     type3 = render(g3, t3, "RUT_VaultType3_FrozenRakata", spawn_conduits="true", extra_layers=[l3])
 
-    with open(os.path.join(OUT_DIR, "StructureLayoutDefs_Vaults.xml"), "w") as f:
+    with open(os.path.join(OUT_DIR, "StructureLayoutDefs_Vaults.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Defs>\n")
         f.write(type1)
         f.write(type2)
@@ -462,7 +462,7 @@ def main():
         f.write(type3)
         f.write("</Defs>\n")
 
-    with open(os.path.join(OUT_DIR, "SymbolDefs_Vaults.xml"), "w") as f:
+    with open(os.path.join(OUT_DIR, "SymbolDefs_Vaults.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write(gen_symboldefs())
 
     print("wrote StructureLayoutDefs_Vaults.xml (4 templates) + SymbolDefs_Vaults.xml (%d symbols)"

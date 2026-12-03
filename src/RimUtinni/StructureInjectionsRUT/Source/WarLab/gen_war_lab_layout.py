@@ -71,7 +71,7 @@ Writes: ../../Defs/WarLab/StructureLayoutDefs_WarLab.xml,
 """
 import os
 
-OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "Defs", "WarLab")
+OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Defs", "WarLab")
 
 # --- Symbols this template needs that SymbolDefs_Vaults.xml does NOT
 # already ship (RUT_Symbol_MechLancer/MechCenturion ARE already shipped
@@ -365,12 +365,12 @@ def main():
                           "authored door sequence - fix the geometry before shipping.")
 
     xml = render(layout, terrain, "RUT_WarLab_Complex", extra_layers=[provisions_layer(layout)])
-    with open(os.path.join(OUT_DIR, "StructureLayoutDefs_WarLab.xml"), "w") as f:
+    with open(os.path.join(OUT_DIR, "StructureLayoutDefs_WarLab.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Defs>\n")
         f.write(xml)
         f.write("</Defs>\n")
 
-    with open(os.path.join(OUT_DIR, "SymbolDefs_WarLab.xml"), "w") as f:
+    with open(os.path.join(OUT_DIR, "SymbolDefs_WarLab.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write(gen_symboldefs())
 
     reactor_placed = any("RUT_Symbol_WarLabReactorCore" in row for row in layout)
