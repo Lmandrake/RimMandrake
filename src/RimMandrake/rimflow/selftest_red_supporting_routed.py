@@ -107,7 +107,7 @@ def t_a_filing_that_fails_says_so():
     return r.get("item") is None and "refused" in str(r.get("error")) and book == {}, "routes %s book %s" % (routes, book)
 
 
-def _worker(stamps, failed, filer, ok=True):
+def _worker(stamps, failed, filer, ok=True, known=("SOME_ITEM_NAME",)):
     root = clone_with(stamps)
 
     def runner(argv, **k):
@@ -120,7 +120,7 @@ def _worker(stamps, failed, filer, ok=True):
             return subprocess.CompletedProcess(argv, 0, "PUBLISHED 0123abcd\n", "")
         return subprocess.CompletedProcess(argv, 0, "", "")
     return MD.cert_rerun_worker(MOD, "k1", "rm-cert-rerun-1", runner=runner, take=lambda name: (root, "made"),
-                                now=lambda: NOW, fx={"file": filer, "known": lambda: {"SOME_ITEM_NAME"},
+                                now=lambda: NOW, fx={"file": filer, "known": lambda: set(known),
                                                      "ended": lambda ids: set()})
 
 
@@ -131,16 +131,19 @@ def t_the_worker_routes_and_the_gate_is_unchanged():
         pass
     filer = Filer()
     st = {"T_PARSE": stamp("FAIL"), "T_DEC": stamp("PASS")}
-    first = _worker(st, ["T_PARSE"], filer, ok=True)
+    first = _worker(st, ["T_PARSE"], filer, ok=False)
     again = _worker(st, ["T_PARSE"], filer, ok=True)
     os.remove(MD.support_book_path(MOD))
     bad = _worker(st, ["T_PARSE"], Filer(ok=False), ok=True)
-    good = (first.get("ok") is True and (first.get("support_routes") or {}).get("T_PARSE", {}).get("filed") is True
+    routing_failure = _worker(st, ["T_PARSE"], filer, known=())
+    good = (first.get("ok") is False and again.get("ok") is True
+            and (first.get("support_routes") or {}).get("T_PARSE", {}).get("filed") is True
             and len(filer.calls) == 1 and (again.get("support_routes") or {}).get("T_PARSE", {}).get("filed") is False
             and first.get("published") == "0123abcd" and bad.get("published") == "0123abcd"
-            and (bad.get("support_routes") or {}).get("T_PARSE", {}).get("error"))
-    return good, "first %s; again %s; filing refused %s; calls %d" % (
-        first.get("support_routes"), again.get("support_routes"), bad.get("support_routes"), len(filer.calls))
+            and (bad.get("support_routes") or {}).get("T_PARSE", {}).get("error")
+            and routing_failure.get("support_error") and routing_failure.get("published") == "0123abcd")
+    return good, "first %s; again %s; filing refused %s; routing failure %s; calls %d" % (
+        first, again, bad.get("support_routes"), routing_failure, len(filer.calls))
 
 
 def main():
