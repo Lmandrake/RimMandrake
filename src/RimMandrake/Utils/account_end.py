@@ -126,6 +126,8 @@ def safe_rate(burn, cfg):
 
 def minutes_to(pct, to_pct, burn, cfg):
     """Estimated minutes until the meter reads `to_pct`; None when nothing burns."""
+    if pct is None or to_pct is None:
+        return None
     rate, _ = safe_rate(burn, cfg)
     if rate <= 0:
         return None
@@ -182,9 +184,9 @@ def warn_text(account, pct, burn, line, cfg, last):
     m = minutes_to(pct, line, burn, cfg)
     mins = "an unknown number of" if m is None else "%d" % int(m)
     if (burn or {}).get("stale", True):
-        when = "assume about %s minutes to its %g%% line (a safe value: the burn is unread)" % (mins, line)
+        when = "assume about %s minutes to its %s%% line (a safe value: the burn is unread)" % (mins, num(line))
     else:
-        when = "about %s minutes to its %g%% line at this burn" % (mins, line)
+        when = "about %s minutes to its %s%% line at this burn" % (mins, num(line))
     return ("ACCOUNT WARNING, not a stop: account %s nears its line. %s; %s. Save a note on your item now (done, "
             "half-done, next) and publish what is done, then keep working: new work still starts, and the machine "
             "uses this account down to its line. %s" % (account, numbers(pct, burn), when, at_the_line(line, cfg, last)))
@@ -199,14 +201,14 @@ def save_text(account, pct, burn, line, cfg, last):
         when = ("you have about %s to complete your save, until the emergency step at %g%%" % (
             "no limit at this rate" if m is None else "%d minutes" % int(m), cfg["emergency_pct"]))
         if (burn or {}).get("stale", True):
-            when = "assume %d minutes at most to complete your save, until the emergency step at %g%%" % (
-                int(m or 0), cfg["emergency_pct"])
+            mins = "an unknown number of minutes" if m is None else "%d minutes at most" % int(m)
+            when = "assume %s to complete your save, until the emergency step at %g%%" % (mins, cfg["emergency_pct"])
         end = "%s; when the last run has ended, or at the emergency step, %s. " % (when, then.replace("then ", ""))
     else:
         end = ("there is no emergency step on this account: when the last run has ended, %s. " % then.replace("then ", ""))
     return ("ACCOUNT END, the save order at the line: wrap it up cleanly and safely save your work. Account %s is at its "
-            "%g%% line: %s; %sFinish the unit in hand, publish what is done, start nothing new, then end your turn. %s"
-            % (account, line, numbers(pct, burn), end, CARRY))
+            "%s%% line: %s; %sFinish the unit in hand, publish what is done, start nothing new, then end your turn. %s"
+            % (account, num(line), numbers(pct, burn), end, CARRY))
 
 
 def emergency_text(account, pct, burn, secs, last):
@@ -331,6 +333,9 @@ def main(argv=None):
     now, meter = time.time(), ACT.meter_now()
     cfg = plan["numbers"]["account_end"]
     acct = av[1] if len(av) > 1 else ACT.switcher_status().get("live")
+    if not acct:
+        print("COULD NOT LOOK: the live account could not be read")
+        return 2
     b = ACT.burn_now(acct, meter, now, cfg, ACT.default_burn)
     line = AP.legacy_view(plan, {"now": now, "rows": meter})["accounts"].get(acct, {}).get("leave_pct_left")
     out = {"account": acct, "line": line, "burn": b, "has_emergency": has_emergency(line, cfg), "pause_s": pause_s(b, cfg)}
