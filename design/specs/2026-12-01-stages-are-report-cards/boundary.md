@@ -430,18 +430,6 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   A check that a segment ran after a reload, with a clean pass of the segment before and no change that touches it,
   files the fixed over-measure ticket.
 
-### Short offline review for small changes
-
-- **small-change-evidence-follows-carried-risk.** (PLANNED: RIMMANDRAKE_LAND_SMALL_CHANGES_WITH_OFFLINE_REVIEW)
-  The short review admits eligible low-risk polish, tuning, art tweaks and very small capabilities that can be
-  confirmed offline. The evidence required is in proportion to the consequence of failure.
-- **a-standalone-small-change-lands-after-offline-confirmation.** (PLANNED: RIMMANDRAKE_LAND_SMALL_CHANGES_WITH_OFFLINE_REVIEW)
-  An eligible standalone change lands after offline confirmation, with no blind round or pipeline pass of its own.
-- **a-small-change-in-a-mixed-bundle-rides-the-pipeline.** (PLANNED: RIMMANDRAKE_LAND_SMALL_CHANGES_WITH_OFFLINE_REVIEW)
-  Small changes in a Work Bundle with larger work go through the pipeline with the bundle.
-- **a-later-large-change-reads-the-deferred-notes.** (PLANNED: RIMMANDRAKE_LAND_SMALL_CHANGES_WITH_OFFLINE_REVIEW)
-  Leave deep checking as notes for a later large change to read. The notes have no priority or run of their own.
-
 ## LIMITS (each one with its danger and its evidence)
 
 - **The holder ceiling, 400,000 tokens of context** (`holder_context_ceiling_tokens`). Danger: each request reads the
