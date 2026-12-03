@@ -47,6 +47,14 @@
   ],
   "source": "Soil -> Terrain/Surfaces/Soil (Soil.png, mean of 1048576 opaque px)"
  },
+ "SUBJECTS_fanback_v_c_north_after_the_fact": {
+  "rgb": [
+   93,
+   76,
+   62
+  ],
+  "source": "Soil -> Terrain/Surfaces/Soil (Soil.png, mean of 1048576 opaque px)"
+ },
  "SUBJECTS_flowworks_concealed_pit_tell": {
   "rgb": [
    93,

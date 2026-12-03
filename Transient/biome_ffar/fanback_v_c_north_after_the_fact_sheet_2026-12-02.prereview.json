@@ -1,0 +1,20 @@
+{
+ "sheet": "fanback_v_c_north_after_the_fact_sheet_2026-12-02.html",
+ "looked_by": "seat:BENCH",
+ "when": "2026-12-02T19:23:42-0800",
+ "caught": "nothing: the sheet built and passed the scaled-review gate; the new and the old FanbackV_C north both show",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RSW_Fanback": {
+   "fp": "0971143ada1a2a36",
+   "verdict": "OK",
+   "note": "looked at the sheet's own thumbnails of FanbackV_C: east 29507e67, south 67c28d5a, new north 77b5ca03 (column I, IN GAME, prefilled) and old north 64d26722 (column M, history 2026-11-06 = the revert). Each renders and is the Fanback V_C; the new north is a rear view as wide and tall as the south. Taste was judged by a blind rm-judge (PASS) before install. The other columns are the creature's other graphics and their history, for context."
+  }
+ },
+ "dropped": []
+}

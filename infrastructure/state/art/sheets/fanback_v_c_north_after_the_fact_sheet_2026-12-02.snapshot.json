@@ -1,0 +1,141 @@
+{
+ "biome": "SUBJECTS_fanback_v_c_north_after_the_fact",
+ "built": "2026-12-02T19:22:50-0800",
+ "census": "Transient/biome_ffar/fanback_v_c_north_after_the_fact.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {
+  "RSW_Fanback": {
+   "brief": "a cold-blooded swamp predator with a tall dorsal sail and a scenting snout",
+   "kind": "drafted",
+   "name": "brissaq",
+   "source": "design/RimMandrake/noncanon_alternatives.json"
+  }
+ },
+ "rows": {
+  "RSW_Fanback": {
+   "columns": {
+    "A": {
+     "east": "4d89f3a3a3f49813dd96b0b160f91c7aace95d0aef72791e08db80d789e7d4af",
+     "north": "e2fb11bcff1503b66ffcc0048b033a5536c204fe70271f8a4775590a214e3dac",
+     "south": "25256ddff0c1104faf73c91ef8914dd6bd245cad0acf7f5bc3b39df8e338e522"
+    },
+    "B": {
+     "east": "105417898ea41eef5d020b5e05a0ed2e07eddb209950c9cea00c34caeb2358fb",
+     "north": "f903579fe6d7c156c45a3175e55dce4bdb11ea8d4a65589d257ddd07ab552407",
+     "south": "865946619e89e962f8b784a2d4dd9ebca84415d759bb0a212cbcecd9a5800949"
+    },
+    "C": {
+     "east": "f68e4001613b9ffe1e6e3b776a71adbe172495c6a43223d1209104eeeb5a6c79",
+     "north": "f7e0e96cc0cfedf502409ee8156ab971ab7e9138497714d13b78a67e0b780f24",
+     "south": "788bf995c2407c46e6f1849d57bc5c992113d9cfc1b518ab48d6ab9c374dd32c"
+    },
+    "D": {
+     "east": "0aac66f6be3e80476891730fbe6176576351ad0ac28982e7884ebeb07149439f",
+     "north": "eec53efa7c79c6d5b757922f650c5075beaa2de4d79749490fcfbdbd7cad1f32",
+     "south": "08653d01a8b0ecb06d0e291cd6949fab181ad0ce5032461ee75f7e4eb7bdce6f"
+    },
+    "E": {
+     "east": "e8a741aba635f59f8921a772675625db931656d801a04be54b2b50ef38970230",
+     "north": "cda16b4cc607422a1d99ad56facfce396cccfe2e59cbc3da47b39ef9f2efee82",
+     "south": "1c7bfe96dedacbfa9308462e201f78fcf808f8ba226d48ae9b153ba2e1e36e14"
+    },
+    "F": {
+     "east": "b5d8b317f3e58f8417037b04b3728dd4b62cc4b920d91eafb5a4937e67d15384",
+     "north": "32abe81fa01a5feccd0bce274c4d13a3df1f0dd9ca617c43f542257e9d578c3b",
+     "south": "f746c82646feb3028fb261892e99d81aa522e1b8478560b47a9bc4744c265b6e"
+    },
+    "G": {
+     "east": "c6f5002f4f6d4c01064fdd49847f1859f9aef2f3e3548361d1105e7018723dc7",
+     "north": "777e7fd0f022f8ad70ef03b4254250565f4c74a9e18ac97f1df23c05ad013cfd",
+     "south": "d71cc86a620ffeabaca35fec338635fe1b9c96b56642b1fab015badf7a8e8313"
+    },
+    "H": {
+     "east": "2a90350be4d698f0ae9088490bc3cc2a1e0a8826f262b8a990ddb5700cb27495",
+     "north": "31bba8ca7061c5cfd1aec3c339d2295d04c5709859cecaf8d8d836cbc2d1d3af",
+     "south": "cbca68b0099b86e6de4743d25f850ddc9240f0191620a7f41d2fe1c992eb15ba"
+    },
+    "I": {
+     "east": "29507e67f76897358d45cf5984edf6651046498c1d45352097e97c67a8baff24",
+     "north": "77b5ca03e1bf266d89d7cee26816c2b17fa23e1a3905af92fc16164abf695b79",
+     "south": "67c28d5a50eb29d1d457da32d9f2fd3a25eff6c8688b35a39540a529254934be"
+    },
+    "J": {
+     "east": "0aac66f6be3e80476891730fbe6176576351ad0ac28982e7884ebeb07149439f",
+     "north": "eec53efa7c79c6d5b757922f650c5075beaa2de4d79749490fcfbdbd7cad1f32",
+     "south": "d95b8c447926c2a50f776469186c49dc76fa81bd3956251795320c572537bec0"
+    },
+    "K": {
+     "east": "0aac66f6be3e80476891730fbe6176576351ad0ac28982e7884ebeb07149439f",
+     "north": "eec53efa7c79c6d5b757922f650c5075beaa2de4d79749490fcfbdbd7cad1f32",
+     "south": "334e99e4a3fb400aedbf1aef4ab095f9fc08b7330dbbd58517458d048311c11e"
+    },
+    "L": {
+     "east": "7007902c204278da53e2efb6be0cf81c255f511746c037a00d33ffc9938eef14",
+     "north": "43d73f1701bd26f0f0787e12608d56f1c802ce7df6915982df8670cea1c5e788",
+     "south": "a8e776bf9adc3357efec37e9a2bd444d9b77e3e03c856f6695a130edf99c109f"
+    },
+    "M": {
+     "east": "29507e67f76897358d45cf5984edf6651046498c1d45352097e97c67a8baff24",
+     "north": "64d26722f3c8cc9e21d14aa8bfa7dbbfed1dafc78d7a4d8eb91029707e1b8731",
+     "south": "67c28d5a50eb29d1d457da32d9f2fd3a25eff6c8688b35a39540a529254934be"
+    }
+   },
+   "graphic_of": {
+    "A": "swanimals/Fanback/Fanback",
+    "B": "swanimals/Fanback/Fanback",
+    "C": "swanimals/Fanback/Fanback",
+    "D": "swanimals/Fanback/Fanback",
+    "E": "swanimals/Fanback/Fanback",
+    "F": "swanimals/Fanback/FanbackYoung",
+    "G": "swanimals/Fanback/FanbackYoung",
+    "H": "swanimals/Fanback/Fanback_Swimming",
+    "I": "swanimals/Fanback/FanbackV_C",
+    "J": "swanimals/Fanback/FanbackV_C",
+    "K": "swanimals/Fanback/FanbackV_C",
+    "L": "swanimals/Fanback/FanbackV_C",
+    "M": "swanimals/Fanback/FanbackV_C"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 SWBestiary",
+    "B": "render dregen_RSW_Fanback_FanbackSwimming_v1",
+    "C": "render canonregen_rsw_fanback_v1",
+    "D": "render canon_fanback_v1",
+    "E": "history SWBestiary 2026-09-17",
+    "F": "IN GAME \u2014 SWBestiary",
+    "G": "render xart_RSW_Fanback_young_v1",
+    "H": "IN GAME \u2014 SWBestiary",
+    "I": "IN GAME \u2014 SWBestiary",
+    "J": "history SWBestiary 2026-10-16",
+    "K": "history SWBestiary 2026-10-16",
+    "L": "history SWBestiary 2026-11-01",
+    "M": "history SWBestiary 2026-11-06"
+   },
+   "pools": [
+    "swanimals/Fanback/Fanback",
+    "swanimals/Fanback/FanbackV_C"
+   ],
+   "res": "swanimals/Fanback/Fanback",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M"
+   ],
+   "shownBase": [],
+   "subject_key": "fanback"
+  }
+ },
+ "sheetId": "fanback_v_c_north_after_the_fact_sheet_2026-12-02",
+ "snapshotId": "6ec0f817487f128a"
+}

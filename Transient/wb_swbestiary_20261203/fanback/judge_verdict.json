@@ -1,0 +1,14 @@
+{
+  "verdict": "PASS",
+  "flaws": [],
+  "polish": [
+    "polish: seen edge-on from the rear, the sail is a warm rust-brown that gets lighter toward the tip; canon wants it dark to near-black at the upper edge. The kept south has the same look, so this keeps the set consistent and blocks nothing.",
+    "polish: the yellow-and-dark banding on the back and tail is a little stronger than on the east flank. It is the same pattern and palette."
+  ],
+  "reasons": "This is a true ground-level rear view. No face, eyes, jaw or teeth are visible (C1). The sail is seen edge-on, as in the south. The tail points toward the camera and ends below the feet line, which the requirement allows. The size matches the south (C2), measured on the 512 canvas: top y146 in both; feet bottoms y358 vs y359; width 168 vs 162 px, and 156 vs 160 at y300. The anatomy, olive palette with dark mottled banding, painterly style and lack of outlines match the kept east and south (B1, B1a, B3). The alpha is real, with clear corners and no ground shadow (D4). Canon checks visible from the rear pass: a squat, low-slung quadruped with short clawed legs, a thick tail, a dorsal sail and an olive body. The jaw cannot be seen from the rear, as C1 requires. The old north (116 px wide) was too narrow. The candidate fixes that.",
+  "images_looked_at": [
+    "Transient/wb_swbestiary_20261203/fanback/set_new.png",
+    "design/RimStarWars/canon_references/fanback/wookieepedia_infobox.jpg",
+    "/mnt/d/ClaudeWork/rimmandrake/judge_fanback/s_vs_n.png (2x crop: kept south beside the candidate north)"
+  ]
+}
