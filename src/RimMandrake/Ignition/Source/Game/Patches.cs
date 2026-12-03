@@ -68,20 +68,22 @@ namespace RimMandrake.Ignition
         }
     }
 
-    /// <summary>A pawn that dies of its health while breathing harmful air is a breathing death of the map it died on,
-    /// whichever health entry ended it (a vanilla tox gas death included).</summary>
+    /// <summary>Pass the lethal health entry to the breathing watch for attribution on the pawn's map.</summary>
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
     public static class Patch_Pawn_Kill
     {
-        public static void Prefix(Pawn __instance, DamageInfo? dinfo, out Map __state)
+        public static void Prefix(Pawn __instance, DamageInfo? dinfo, out (Map map, bool inToxGas) __state)
         {
-            __state = dinfo == null && !__instance.Dead ? __instance.MapHeld : null;
+            Map map = dinfo == null && !__instance.Dead ? __instance.MapHeld : null;
+            bool inToxGas = map != null && __instance.Spawned &&
+                            map.gasGrid.DensityAt(__instance.Position, GasType.ToxGas) > 0;
+            __state = (map, inToxGas);
         }
 
-        public static void Postfix(Pawn __instance, Map __state)
+        public static void Postfix(Pawn __instance, Hediff exactCulprit, (Map map, bool inToxGas) __state)
         {
-            if (__state == null || !__instance.Dead || !RM_IgnitionSettings.breathingAndEyesEnabled) return;
-            __instance.TryGetComp<RM_CompBreathingWatch>()?.NoteDeath(RM_IgnitionMapComponent.Of(__state));
+            if (__state.map == null || !__instance.Dead || !RM_IgnitionSettings.breathingAndEyesEnabled) return;
+            __instance.TryGetComp<RM_CompBreathingWatch>()?.NoteDeath(RM_IgnitionMapComponent.Of(__state.map), exactCulprit, __state.inToxGas);
         }
     }
 

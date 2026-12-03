@@ -491,8 +491,10 @@ def t_every_staging_verb_refuses_a_cut_def():
     must(len(W.game.log) == sent, "a refused staging reached the game")
     s.stage(things={"k": dict(thing="Turret_Sniper", at=(4, 4))}, cast={"c": dict(kind="Colonist", at=(6, 6))})
     for d in ("Gun_Revolver", "Apparel_GasMask", "Apparel_ClothMask"):
+        sent = len(W.game.log)
         e = refused("CUT_DEF", s.act.place, d, (5, 5), bind="cut_%d" % len(d))
         must(d in str(e), "the refusal names no def: %s" % e)
+        must(len(W.game.log) == sent, "refused placement of %s reached the game" % d)
     s.act.place("Apparel_VacsuitHelmet", (7, 4), bind="helm")
     sent = len([1 for t, _a in W.game.log if t == "jawa/act_batch"])
     s.act.job("c", "Wear", target="helm")

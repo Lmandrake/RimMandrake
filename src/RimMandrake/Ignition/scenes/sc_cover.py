@@ -152,7 +152,10 @@ def collect(s, rd):
         rd.pos(ln + ".t1.crosser_at", "x_" + ln)      # diagnostic, no row: the crosser on its crossing cell
     rd.map_field("offline.t1.off_smoke", "smokeHead", (SMOKE_X, _line("offline") + 3))
     rd.shot("shot.t1", (0, 0, 40, 71), "cover_t1")
-    done = _hold(s, rd, done, 1500)
+    done = _hold(s, rd, done, 1499)
+    rd.read("shift.before_move.found", "t_shift", _w("lastFoundTick"))
+    K.play(s, 1)
+    done += 1
     rd.map_field("tick.shift", "ignitionTick")
     _hold(s, rd, done, 2700)
     z = _line("shift")
@@ -212,7 +215,8 @@ def decide(readings):
     R.check("clear_acquires", "the clear turret found this lane's crosser after the crossing",
             lambda fid, xid, ft, o: fid == xid and ft >= o, "clear.t1.found_id", "clear.id", "clear.t1.found", "tick.order")
     R.check("shift_returns", "the shift turret found nothing while the bank stood and found the crosser after it moved",
-            lambda f1, f2, fid, xid, sh: f1 == -1 and f2 >= sh and fid == xid, "shift.t1.found", "shift.t2.found",
+            lambda f1, pre, f2, fid, xid, sh: f1 == pre == -1 and f2 >= sh and fid == xid, "shift.t1.found",
+            "shift.before_move.found", "shift.t2.found",
             "shift.t2.found_id", "shift.id", "tick.shift")
     R.check("report_matches_targeting", "in every lane a clear report goes with a found target and a smoked report with none",
             lambda *v: all((f == 1) == (fd >= 0) for f, fd in zip(v[::2], v[1::2])),
@@ -222,7 +226,7 @@ def decide(readings):
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
 def _good():
-    g = {"tick.order": 1000, "tick.shift": 2200}
+    g = {"tick.order": 1000, "tick.shift": 2200, "shift.before_move.found": -1}
     for i, ln in enumerate(LANES):
         g[ln + ".t0.found"] = -1
         g[ln + ".id"] = 500 + i
@@ -250,6 +254,7 @@ PLANTS = {
     "overlap_multiplies": {"overlap.t1.factor": 0.49},
     # native-only response: Ignition smoke changes nothing in the report
     "ignition_ignored": {"ignition.t1.factor": 1.0, "ignition.t1.source": 0, "ignition.t1.hit": 0.5},
+    "acquires_before_shift": {"shift.before_move.found": 2000},
     # a stuck block: targeting never returns after the bank moves away
     "no_reacquire": {"shift.t2.found": -1, "shift.t2.found_id": -1},
     # a different (second, stronger) response for Ignition smoke than vanilla's

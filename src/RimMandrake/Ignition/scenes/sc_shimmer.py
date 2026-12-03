@@ -3,8 +3,7 @@ smelter indoors."
 
 Staged (by daylight: the staged rows read Direct Sun, so a night start is INVALID, never a pass): three matched ground
 patches -- hot and sunlit (RM_IgnitionFixture_HotGround), hot and shaded (HotGround under RM_IgnitionFixture_ShadeCanopy),
-cool and sunlit (bare ground); a campfire inside a granite wall ring (the station is unroofed by staging, so "indoors" is
-a walled room open to the sky); an electric stove and an electric smelter each powered by its own vanometric power cell
+cool and sunlit (bare ground); a campfire inside a roofed granite wall ring; a roofed electric stove and electric smelter each powered by its own vanometric power cell
 three cells off (the active ones); an unpowered stove and smelter more than six cells from any power transmitter (the
 idle ones: vanilla's power connection reach is six cells; each cell is staged before its appliance); the foreign declared source RM_IgnitionFixture_HeatPulse (hot to
 +2400, cold after); a tar smoke hazard (RM_IgnitionFixture_TarSmoke) and a colonist held in the cool sunlit area. Two
@@ -56,6 +55,7 @@ SOURCES = {"sunny": SUN_HOT, "fire": CAMPFIRE, "stove": STOVE, "smelter": SMELTE
 BEYOND = {"sunny": (9, 5), "fire": (18, 10), "stove": (22, 4), "smelter": (22, 10), "foreign": (12, 11)}
 CELLS = dict(SOURCES, shaded=SHADE_HOT, cool=SUN_COOL, idle_stove=IDLE_STOVE, idle_smelter=IDLE_SMELTER, tar=TAR,
              pawn=WATCHER)
+INDOOR = ("fire", "stove", "smelter")
 APPLIANCES = ("stove", "smelter", "idle_stove", "idle_smelter")
 
 
@@ -70,6 +70,8 @@ def collect(s, rd):
         "canopy": dict(thing="RM_IgnitionFixture_ShadeCanopy", at=SHADE_HOT),
         "shaded_ground": dict(thing="RM_IgnitionFixture_HotGround", at=SHADE_HOT),
         "ring": dict(thing="Wall", stuff="BlocksGranite", at=RING),
+        **{"roof_" + name: dict(thing="RM_IgnitionFixture_RoofFiveSquare", at=(SOURCES[name][0] - 1, SOURCES[name][1] - 1))
+           for name in INDOOR},
         "campfire": dict(thing="Campfire", at=CAMPFIRE),
         # each power cell is staged before its appliance: an appliance connects to the nearest transmitter that stands
         # when it spawns, and a stove staged before its cell joined the smelter's cell (live pass 1: the 1000 W cell fed the
@@ -90,6 +92,9 @@ def collect(s, rd):
         K.play(s, at - done)
         done = at
         s.act.job("watcher", "Wait", cell=rd.at(WATCHER))
+        if phase == "hot":
+            for name in INDOOR:
+                rd.read("hot.%s.roof" % name, "map", "roofGrid.roofGrid[%d,%d].defName" % rd.at(SOURCES[name]))
         for name, cell in CELLS.items():
             rd.map_field("%s.%s.shimmer" % (phase, name), "shimmer", cell)
             rd.map_field("%s.%s.heat" % (phase, name), "sourceHeat", cell)
@@ -111,6 +116,8 @@ def decide(readings):
              lambda a, b, c: a > 0 and b > 0 and c == 0, "hot.sunny.sun", "hot.cool.sun", "hot.shaded.sun")
     R.staged("staged_patch_heat", "source heat reads on both hot patches and none on the cool patch",
              lambda a, b, c: a > 0 and b > 0 and c == 0, "hot.sunny.heat", "hot.shaded.heat", "hot.cool.heat")
+    R.staged("staged_roofs", "the fire, stove and smelter stand under constructed roofs",
+             lambda *roofs: all(roof == "RoofConstructed" for roof in roofs), *["hot.%s.roof" % name for name in INDOOR])
     R.staged("staged_sources_hot", "the walled fire, the active stove and smelter and the foreign source read hot",
              lambda *h: all(x > 0 for x in h), "hot.fire.heat", "hot.stove.heat", "hot.smelter.heat", "hot.foreign.heat")
     R.staged("staged_idle_cold", "the idle stove and smelter read no heat", lambda a, b: a == 0 and b == 0,
@@ -147,6 +154,7 @@ def _good():
     g = {"staged.campfire_fuel": 20.0}
     hot = {"sunny": 0.5, "fire": 0.6, "stove": 0.3, "smelter": 0.5, "foreign": 0.4}
     heat = {"sunny": 40.0, "shaded": 40.0, "fire": 80.0, "stove": 30.0, "smelter": 60.0, "foreign": 50.0}
+    g.update({"hot.%s.roof" % name: "RoofConstructed" for name in INDOOR})
     for ph in ("hot", "late"):
         for name in CELLS:
             g["%s.%s.shimmer" % (ph, name)] = hot.get(name, 0.0) if ph == "hot" or name != "foreign" else 0.0
@@ -162,6 +170,7 @@ def _good():
 
 GOOD = _good()
 PLANTS = {
+    "no_shimmer_under_roofs": {"hot.%s.shimmer" % name: 0.0 for name in INDOOR},
     # shimmer tied to sunlight: only the sunny patch ripples, the fire, stove, smelter and foreign source stay sharp
     "sun_only": {"hot.%s.shimmer" % s: 0.0 for s in ("fire", "stove", "smelter", "foreign")},
     # shimmer tied to one appliance: the stove alone wavers

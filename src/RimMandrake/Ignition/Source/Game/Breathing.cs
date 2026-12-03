@@ -75,13 +75,17 @@ namespace RimMandrake.Ignition
         private bool warned;
         private bool deathCounted;
 
-        /// <summary>A pawn that dies of its health (no damage blow) while its breathing episode is open died of the air it
-        /// breathed: a vanilla tox gas death counts as a gas breathing death (Patch_Pawn_Kill).</summary>
-        public void NoteDeath(RM_IgnitionMapComponent m)
+        /// <summary>Count a lethal inhalation or native toxic gas health condition during an open episode.</summary>
+        public void NoteDeath(RM_IgnitionMapComponent m, Hediff culprit, bool inToxGas)
         {
-            if (deathCounted || m == null || !episodeOpen || dose <= 0f) return;
+            if (deathCounted || m == null || !episodeOpen || dose <= 0f || culprit == null) return;
+            bool smoke = culprit.def.defName == "RM_SmokeInhalation";
+            // Native gas can kill through its exposure hediff or through toxic buildup while the pawn is in the gas.
+            bool gas = gasDose > 0 && (culprit.def.defName == "ToxGasExposure" ||
+                                       (inToxGas && culprit.def == HediffDefOf.ToxicBuildup));
+            if (!smoke && !gas) return;
             deathCounted = true;
-            if (gasDose > dose - gasDose) m.breathDeathsGas++; else m.breathDeathsSmoke++;
+            if (gas) m.breathDeathsGas++; else m.breathDeathsSmoke++;
         }
 
         public void Sample(RM_IgnitionMapComponent m, int t)

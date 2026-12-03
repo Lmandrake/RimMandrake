@@ -288,6 +288,33 @@ class ReadingRegressions(unittest.TestCase):
                 # Later diagnostics may also read r.dose.
                 self.assertEqual(session.retreat_reads[:2], [0, 1200])
 
+    def test_uncollected_decision_key_is_a_wiring_failure(self):
+        import types
+        import sc_cover
+
+        def decide(readings):
+            fallback = K.unread("no clear reading") if readings["tick.order"] == K.unread("planted: could not look") else 1
+            rows = K.Rows(dict(readings, fallback=readings.get("misspelled", fallback)))
+            rows.check("extra", "live measurement", lambda value: value == 1, "fallback")
+            return sc_cover.decide(readings) + rows.rows
+
+        scene = types.SimpleNamespace(**dict(vars(sc_cover), decide=decide))
+        faults = check_module(scene, "", [])
+        self.assertTrue(any("never reads" in fault and "misspelled" in fault for fault in faults), faults)
+
+    def test_breath_death_attribution_uses_the_lethal_health_entry(self):
+        import re
+
+        patches = open(os.path.join(HERE, "Source", "Game", "Patches.cs"), encoding="utf-8").read()
+        kill = patches.split("class Patch_Pawn_Kill", 1)[1].split("[HarmonyPatch", 1)[0]
+        self.assertRegex(kill, r"NoteDeath\([^;]*, exactCulprit, __state.inToxGas\)")
+        breathing = open(os.path.join(HERE, "Source", "Game", "Breathing.cs"), encoding="utf-8").read()
+        note = re.search(r"public void NoteDeath\([^}]+", breathing).group()
+        self.assertIn('culprit.def.defName == "RM_SmokeInhalation"', note)
+        self.assertIn('culprit.def.defName == "ToxGasExposure"', note)
+        self.assertIn("inToxGas && culprit.def == HediffDefOf.ToxicBuildup", note)
+        self.assertIn("if (!smoke && !gas) return", note)
+
     def test_timeout_is_unread(self):
         detail = "bridge timed out reading RM_CompGasFan"
 
@@ -557,6 +584,20 @@ def component_path_allowed(target, path):
     return target != "map" and field in fields and cell is None
 
 
+class DecisionReadings(dict):
+    def __init__(self, readings):
+        super().__init__(readings)
+        self.accessed = set()
+
+    def get(self, key, default=None):
+        self.accessed.add(key)
+        return super().get(key, default)
+
+    def __getitem__(self, key):
+        self.accessed.add(key)
+        return super().__getitem__(key)
+
+
 def check_module(m, page_text, out):
     bad = []
     name = getattr(m, "SCENE", "?")
@@ -580,7 +621,9 @@ def check_module(m, page_text, out):
         m.collect(sess, rd)
     except Exception as e:
         bad.append("wiring: collect() raised %s: %s" % (type(e).__name__, e))
-    need = set(m.GOOD)
+    good = DecisionReadings(m.GOOD)
+    green = m.decide(good)
+    need = set(m.GOOD) | good.accessed
     missing = sorted(need - set(rd.r))
     if missing:
         bad.append("wiring: decide reads %d values collect never reads: %s" % (len(missing), ", ".join(missing[:6])))
@@ -608,7 +651,6 @@ def check_module(m, page_text, out):
     if sess.runs < 1:
         bad.append("wiring: collect() plays no run (the judge needs the session's last run)")
     # decisions
-    green = m.decide(dict(m.GOOD))
     not_pass = [r for r in green if r["verdict"] != "PASS"]
     if not green:
         bad.append("green: decide(GOOD) wrote no row")
