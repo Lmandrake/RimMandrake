@@ -119,7 +119,7 @@ def static_checks() -> list[str]:
             "ludeon.rimworld.anomaly",
             "ludeon.rimworld.odyssey",
             "brrainz.harmony",
-            "mandrake.rm.movingdunes",
+            "mandrake.rm.biomes",  # Moving Dunes is composed into Baroque Biomes; its own id never loads
         ):
             if req_dep not in deps:
                 findings.append(f"About.xml missing required dependency {req_dep}")
