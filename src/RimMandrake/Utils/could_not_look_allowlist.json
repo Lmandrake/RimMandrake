@@ -1,6 +1,7 @@
 {
  "_doc": "Places could_not_look_lint.py found when it was born (2026-11-19, RIMMANDRAKE_SHARE_PROBE_RESULT_TYPE_NINE_FILES_ROLL_OWN), keyed file::function::shape with a count. A count is a list of places to read, not a count of bugs. Fixed places leave slack: could_not_look_lint.py --prune. `reasons` holds, per key, one line per place in source order, classed by reading it (RIMMANDRAKE_LAUNCH_LINT_READS_AFTER_HE_RULES_PAGE_STRICTNESS): RARE (only a rare failure reaches it; the component's boundary page lists it as not handled, owner by card 2026-11-19) or NOT A COLLAPSE (why). A third class, UNREAD (\"unread by owner's card 2026-11-19: only files that failed before are read\", RIMMANDRAKE_READ_ONLY_FILES_THAT_FAILED_PILOT_FOUND_ZERO), marks a place allowed without a reading: only the files where a could-not-look collapse was seen were read.",
  "places": {
+  "src/RimMandrake/rimflow/control_acts_export.py::_copy_rev::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_worker.py::_pending_door_messages::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_worker.py::run_slots_pass.acquire_next_work::except-returns-empty": 1,
   "src/RimMandrake/Utils/publish.py::nightly_door_checks::or-empty": 2,
@@ -334,6 +335,9 @@
   "src/RimMandrake/rimflow/maturation_dispatch.py::write_game_item_prose::except-returns-empty": 1
  },
  "reasons": {
+  "src/RimMandrake/rimflow/control_acts_export.py::_copy_rev::except-returns-empty": [
+    "NOT A COLLAPSE: None means 'origin holds no copy at this revision' and is used only to decide that the run lands a fresh copy; an absent or unparseable published copy is replaced by a whole one, never read as a value (control_acts_export.py, promise snapshot-rides-with-acts-after-an-acts-only-landing)."
+  ],
   "src/RimMandrake/rimflow/gemini_worker.py::_pending_door_messages::except-returns-empty": [
     "NOT A COLLAPSE: an absent pending-messages file means no Conductor message is pending (the file is written only when a message arrives). A file that cannot be read or parsed raises."
   ],

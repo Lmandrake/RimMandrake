@@ -137,6 +137,10 @@
    "n": 1,
    "why": "git fetch ref-update races with a peer's fetch in the same clone; a timer run, no item or trial is charged, and the next tick tries again"
   },
+  "src/RimMandrake/rimflow/control_acts_export.py::_read_store::for _ in range(READ_TRIES)": {
+   "n": 1,
+   "why": "an act landing between the copy's read and the acts' read of the control store; a timer run, no item or trial is charged; after 5 races the run says COULD NOT LOOK and the next tick reads again"
+  },
   "src/RimMandrake/rimflow/control_acts_export.py::run::for attempt in range(1, TRIES + 1)": {
    "n": 1,
    "why": "git push races of the control export; FAILED is said, the next tick tries again"
