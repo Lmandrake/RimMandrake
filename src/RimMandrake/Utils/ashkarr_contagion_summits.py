@@ -50,19 +50,18 @@ def main() -> int:
     # AB_OcularForest. BIOME_WORLD_SWITCH_WAVE_1 (e53701e5d4) switched Ash'karr's
     # worldmap to owned RUT_ biomes, so AB_OcularForest holds 0 tiles today.
     # Sibling precedent: ashkarr_layer_nightside.py (3dad8a3061).
-    if biome_counts.get(TO, 0) == 0 and biome_counts.get(OWNED_BIOME, 0) > 0:
+    if biome_counts[OWNED_BIOME]:
+        counts = f"{OWNED_BIOME} holds {biome_counts[OWNED_BIOME]} tiles and {TO} holds {biome_counts[TO]}"
         if a.apply:
             print(
-                f"🔴 REFUSED: {TO} holds 0 tiles today while {OWNED_BIOME} holds "
-                f"{biome_counts[OWNED_BIOME]} tiles - this script is superseded by "
+                f"🔴 REFUSED: {counts}. This script is superseded by "
                 f"BIOME_WORLD_SWITCH_WAVE_1 (owned RUT_ biomes replaced donor biomes). "
                 f"Cannot --apply without downgrading {OWNED_BIOME} back to donor {TO}.",
                 file=sys.stderr,
             )
             return 1
         print(
-            f"⚠️  {TO} holds 0 tiles while {OWNED_BIOME} holds {biome_counts[OWNED_BIOME]} "
-            f"tiles - this script's donor target is superseded by BIOME_WORLD_SWITCH_WAVE_1. "
+            f"⚠️  {counts}. This script's donor target is superseded by BIOME_WORLD_SWITCH_WAVE_1. "
             f"Report below is informational only; --apply is refused.\n"
         )
 

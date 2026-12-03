@@ -104,6 +104,14 @@ def main() -> int:
             f"rc={rc} after={after} out={out!r} err={err!r}",
         )
 
+        mixed_tiles = tmp / "tiles_mixed.csv"
+        mixed_tiles.write_text("tile,biome,region\n1,AB_OcularForest,Cratercrown\n2,RUT_Contagion,Dew Horn\n",
+                               encoding="utf-8")
+        mixed_before = mixed_tiles.read_bytes()
+        rc, out, err = _call_main(mixed_tiles, pre_cand, ["--apply"])
+        check("mixed migration: one remaining donor tile never unlocks a downgrade",
+              rc == 1 and "REFUSED" in err and mixed_tiles.read_bytes() == mixed_before, f"rc={rc}: {err}")
+
         # 4. Missing candidate tile id is refused without writing
         bad_cand = tmp / "cand_missing.csv"
         with bad_cand.open("w", newline="", encoding="utf-8") as fh:
