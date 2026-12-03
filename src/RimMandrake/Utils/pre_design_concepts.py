@@ -116,22 +116,26 @@ def line_of(c):
 
 def find(concepts, name):
     want = name.strip().lower().replace("_", " ")
+    if not want:
+        return None
     for c in concepts:
-        if want in (c["name"].lower(), os.path.splitext(c["file"])[0].lower().replace("_", " ")):
+        if want in (c["name"].lower().replace("_", " "), os.path.splitext(c["file"])[0].lower().replace("_", " ")):
             return c
     return None
 
 
 def set_offered(path, answer, today):
     """Write today's date and his answer into the head; keep every earlier offer in `## Offers`."""
+    answer = " ".join(str(answer).splitlines()).strip()
+    if not answer:
+        raise ValueError("answer must not be empty")
     with open(path, encoding="utf-8") as f:
         text = f.read()
     text = re.sub(r"(?m)^- \*\*Last offered:\*\*.*$", lambda m: "- **Last offered:** %s" % today, text, count=1)
     text = re.sub(r"(?m)^- \*\*His answer:\*\*.*$", lambda m: "- **His answer:** %s" % answer, text, count=1)
     entry = "- %s: %s\n" % (today, answer)
-    if re.search(r"(?m)^## Offers\s*$", text):
-        text = re.sub(r"(?m)^## Offers\s*\n(\n?)", lambda m: "## Offers\n\n" + entry, text, count=1)
-    else:
+    text, n = re.subn(r"(?m)^## Offers[ \t]*(?:\n\n?(?!## )|\n(?=#)|$)", lambda m: "## Offers\n\n" + entry, text, count=1)
+    if not n:
         text = text.rstrip("\n") + "\n\n## Offers\n\n" + entry
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
@@ -159,7 +163,7 @@ def sweep(store, conductor, apply, now=None):
     now = now or DT.datetime.now()
     y, w, _ = now.date().isocalendar()
     week = "%dW%02d" % (y, w)
-    rdir = os.path.join(os.path.dirname(conductor.rstrip("/")), "pre_design_concepts")
+    rdir = os.path.join(os.path.dirname(conductor.rstrip("/\\")), "pre_design_concepts")
     rpath = os.path.join(rdir, "last_sweep.json")
     try:
         with open(rpath, encoding="utf-8") as f:
@@ -185,6 +189,7 @@ def sweep(store, conductor, apply, now=None):
                 lines = ["", "%s %s (%s; %d of %d waiting; `pre_design_concepts.py due`):"
                          % (now.strftime("%Y-%m-%d %H:%M"), CARD_LINE, week, len(d), r["count"])]
                 lines += ["- " + line_of(c) for c in d]
+                os.makedirs(conductor, exist_ok=True)
                 with open(os.path.join(conductor, "log.md"), "a", encoding="utf-8") as f:
                     f.write("\n".join(lines) + "\n")
     if apply:
@@ -238,8 +243,13 @@ def main(argv=None):
     if c is None:
         print("no such concept: %r (names: %s)" % (a.name, ", ".join(x["name"] for x in r["concepts"])))
         return 1
-    set_offered(c["path"], a.answer.strip(), DT.date.today().isoformat())
-    print("offered %s on %s: %s" % (c["name"], DT.date.today().isoformat(), a.answer.strip()))
+    answer = " ".join(a.answer.splitlines()).strip()
+    if not answer:
+        print("refused: --answer must not be empty")
+        return 1
+    today = DT.date.today().isoformat()
+    set_offered(c["path"], answer, today)
+    print("offered %s on %s: %s" % (c["name"], today, answer))
     return 0
 
 
