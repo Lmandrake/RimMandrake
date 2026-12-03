@@ -87,9 +87,9 @@ def gone_ok(of, path, cond):
 
 def bad_path(of, path):
     """Why this track is not in the path grammar, or None."""
-    if not isinstance(of, str) or not OF.match(of):
+    if not isinstance(of, str) or not OF.fullmatch(of):
         return "target %r is not an alias, a group member, thing:<id>, def:<Type>/<name>, static:<Type>, map, game or world" % (of,)
-    if not isinstance(path, str) or not PATH.match(path):
+    if not isinstance(path, str) or not PATH.fullmatch(path):
         return "path %r is not field steps joined by points (a step is a field, a property, comp<Class> or [n])%s" % (
             path, "; a method is never called" if isinstance(path, str) and "(" in path else "")
     return None

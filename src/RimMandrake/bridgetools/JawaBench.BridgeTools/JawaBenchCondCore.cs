@@ -879,7 +879,7 @@ namespace JawaBench.BridgeTools
                 if (p.Rect != null) cd["rect"] = IntList(p.Rect);
                 if (p.Reduce != null) cd["reduce"] = p.Reduce;
                 if (p.HasWhere) cd["where"] = new List<object> { p.WhereOp, p.WhereLit };
-                if (spatial || name == "map.sky_glow" || name == "map.count") cd["mapId"] = (double)p.MapId;
+                if (spatial || name == "map.sky_glow" || name == "map.count" || name == "game.hour") cd["mapId"] = (double)p.MapId;
                 p.Canonical = cd;
                 var key = new StringBuilder(name);
                 foreach (var k in SortedKeys(p.Args)) key.Append(' ').Append(k).Append('=').Append(KeyVal(p.Args[k]));

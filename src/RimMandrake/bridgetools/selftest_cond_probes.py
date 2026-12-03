@@ -67,8 +67,10 @@ def static_checks():
           "a frame read whose body node was not built reads unbound, not an empty frame "
           "(RIMMANDRAKE_CLASSIFY_FLIGHT_FRAME_GAPS_OFF_CAMERA)")
     view = re.search(r'name == "pawn\.anim\.in_view"\)(.*?);\s*\n', code, re.S)
-    check(bool(view) and "CurrentViewRect.ExpandedBy(1)" in view.group(1) and "CurrentMap()" in view.group(1)
-          and "DrawPos" in view.group(1), "pawn.anim.in_view reads the camera's cull rect (view + 1) at DrawPos",
+    predicate = re.sub(r"\s+", "", view.group(1)) if view else ""
+    check(predicate == ("returnOk(pawn.Spawned&&pawn.Map.uniqueID==CurrentMap()&&"
+                        "Find.CameraDriver.CurrentViewRect.ExpandedBy(1).Contains(pawn.DrawPos.ToIntVec3()))"),
+          "pawn.anim.in_view uses positive containment of DrawPos on the current map",
           view.group(1) if view else "no in_view read")
 
     iface = core[core.index("internal interface IProbeSource"):]

@@ -257,6 +257,12 @@ def t_a_flight_never_seen_for_one_loop_is_not_judged():
     v = F.judge_bird(_off_camera(good, air), CHICKEN)
     gappy = {t for t in air if t % 10}                  # never 18 seen ticks in a row
     vg = F.judge_bird(_off_camera(good, gappy), CHICKEN)
+    wrong = copy.deepcopy(good)
+    seen = next(r for r in wrong if r["state"] == "Flying")
+    seen["graphic"] = "WrongFrame"
+    vw = F.judge_bird(_off_camera(wrong, air - {seen["tick"]}), CHICKEN)
+    check(vw["verdict"] == F.FAIL and "FRAME" in codes(vw),
+          "one wrong visible frame fails even without a whole visible loop", vw)
     skip = flight()
     for r in skip:
         if r["state"] == "Landing":

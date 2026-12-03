@@ -227,6 +227,8 @@ def test_run_refuses_bad_path():
     n = len(W.game.log)
     for of, path in (("Human1078", "TakeDamage()"), ("Human1078", ""), ("Human1078", "a..b"), ("Human 1078", "x"), ("Human1078", "x[-1]"), (None, "x")):
         refused("BAD_PATH", s.run, 20, limit=200, record=[c.track(of, path)])
+    for of, path in (("Human1078", "positionInt.x\n"), ("Human1078\n", "positionInt.x")):
+        refused("BAD_PATH", s.run, 20, limit=200, record=[c.track(of, path)])
     must(len(W.game.log) == n, "the game was asked")
     refused("BAD_PATH", s.run, 20, limit=200, record=[c.track("static:RimMandrake.X", "on")])   # the slice cannot read it
     must(W.game.starts == 0, "a run was started")

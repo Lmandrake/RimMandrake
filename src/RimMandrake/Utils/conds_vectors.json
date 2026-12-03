@@ -2,6 +2,14 @@
  "_about": "Shared vectors for the bridge condition evaluator (CONDCORE_BUILD_THREE_VALUED_TREES). Run by both src/RimMandrake/Utils/conds.py and JawaBenchCondCore.cs (bridgetools/CondSelfTest); src/RimMandrake/Utils/selftest_conds_vectors.py requires byte-identical outputs and checks each `expect` as a subset of the result. Frame reads carry forward; a key never read is status error. `map` defaults to [250,250], `mapId` to 0.",
  "vectors": [
   {
+   "name": "game_hour_keeps_its_map_override",
+   "mode": "eval",
+   "mapId": 3,
+   "spec": {"tree": {"cmp": [{"p": "game.hour", "mapId": 7}, ">=", 12]}},
+   "frames": [{"tick": 0, "reads": {"game.hour": [15, "ok"]}}],
+   "expect": {"v": true, "canonical": {"mapId": 3, "tree": {"cmp": [{"p": "game.hour", "mapId": 7}, ">=", 12]}}}
+  },
+  {
    "name": "true_at_arm",
    "tags": [
     "true_at_arm"

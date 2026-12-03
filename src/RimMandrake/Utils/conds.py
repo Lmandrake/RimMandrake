@@ -621,7 +621,7 @@ class Compiler(object):
             cd["reduce"] = p.reduce
         if p.where_op is not None:
             cd["where"] = [p.where_op, p.where_lit]
-        if name in SPATIAL or name in ("map.sky_glow", "map.count"):
+        if name in SPATIAL or name in ("map.sky_glow", "map.count", "game.hour"):
             cd["mapId"] = p.map_id
         p.canonical = cd
         parts = [name] + ["%s=%s" % (k, key_val(p.args[k])) for k in sorted(p.args)]
