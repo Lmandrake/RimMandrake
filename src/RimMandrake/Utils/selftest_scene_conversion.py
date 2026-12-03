@@ -268,6 +268,8 @@ def t_contract_refuses_kind_b_with_no_budget():
 def t_contract_refuses_a_tap_that_is_not_built():
     refused("UNRECORDED_VALUE", _a_contract, success=[c.count("damage", victim="wardens") == 0])
     refused("NO_END", _a_contract, end=None)
+    refused("NO_END", _a_contract, end=c.played(10))
+    refused("BAD_ARGS", c.compile_until, c.played(10))
 
 
 def t_contract_makes_no_bridge_call_and_is_checked_before_the_load():

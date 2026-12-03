@@ -142,6 +142,12 @@ def excused(node):
     return out
 
 
+def _has_played(node):
+    if isinstance(node, dict):
+        return set(node) == {"played"} or any(_has_played(v) for v in node.values())
+    return isinstance(node, list) and any(_has_played(v) for v in node)
+
+
 def compile_until(until):
     """-> (tree, None) or (None, ticks). Refuses UNRECORDED_VALUE / BAD_ARGS; no game is asked."""
     if isinstance(until, Ticks):
@@ -158,6 +164,9 @@ def compile_until(until):
         raise Refused("BAD_ARGS", "until is a condition of scene.cond or a number of ticks: %s" % e)
     if not isinstance(tree, dict):
         raise Refused("BAD_ARGS", "until is a condition of scene.cond or a number of ticks, not %r" % (until,))
+    if _has_played(tree):
+        raise Refused("BAD_ARGS", "c.played(n) is for contract conditions (exposure, success, forbidden); "
+                      "for until= or end= use c.ticks(n) or n")
     probes = walk(tree)
     if not probes:
         raise Refused("UNRECORDED_VALUE", "the condition reads no value (`help cond`)")
