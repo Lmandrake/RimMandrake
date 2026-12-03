@@ -348,6 +348,31 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(self.git("log", "-1", "--format=%s"), "polish: the caller's own unpublished commit")
         self.assertNotEqual(self.git("rev-parse", "HEAD"), mine)      # replayed on the repair, not left behind it
 
+    def test_a_conflicting_replay_restores_the_callers_old_head(self):
+        branch = self.git("branch", "--show-current")
+        path = self.paths[0]
+        source = self.root / path
+        source.write_text("print('caller polish')\n")
+        self.git("add", path)
+        self.git("commit", "-qm", "Caller polish")
+        caller_head = self.git("rev-parse", "HEAD")
+
+        self.git("checkout", "-q", "-b", "sealed-fix", self.sha)
+        source.write_text("print('reader repair')\n")
+        self.git("add", path)
+        self.git("commit", "-qm", "Reader repair")
+        landed = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", landed)
+
+        self.module.keep_caller(self.root, branch, caller_head, landed)
+
+        self.assertEqual(self.git("rev-parse", "HEAD"), caller_head)
+        self.assertEqual(self.git("branch", "--show-current"), branch)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        for state in ("CHERRY_PICK_HEAD", "sequencer", "rebase-merge", "rebase-apply"):
+            with self.subTest(state=state):
+                self.assertFalse((self.root / self.git("rev-parse", "--git-path", state)).exists())
+
     def test_an_answer_without_the_stamp_takes_the_stamped_published_repair(self):
         # 2026-12-02: the reader's ./publish was cut while it waited, so a rerun printed another run's head; the reader
         # answered that sha, and its own stamped repair, already published, was refused for "missing maker stamp"
@@ -675,6 +700,7 @@ def main():
         ReaderTests("test_a_repair_that_has_not_published_says_so_and_how_to_finish"),
         t_an_answer_without_the_stamp_takes_the_stamped_published_repair(),
         t_a_repair_keeps_the_callers_branch_and_unpublished_commit(),
+        ReaderTests("test_a_conflicting_replay_restores_the_callers_old_head"),
         ReaderTests("test_an_unstamped_answer_without_a_stamped_repair_stays_unfinished"),
         ReaderTests("test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished"),
         t_the_stop_guard_reports_only_unread_fixes_made_here(),
