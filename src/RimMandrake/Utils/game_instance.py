@@ -270,9 +270,11 @@ def install(name=None, refresh=False, copier=None, source=None):
     if _same_or_inside(dst, src) or _same_or_inside(src, dst):
         raise Refused("%s's install %s and %s's %s overlap: a write for one would land in the other" % (
             _n(name), dst, _n(DEFAULT), src))
-    if not os.path.exists(os.path.join(src, GAME_EXE)):
-        raise InstanceError("%s's install %s holds no %s" % (_n(DEFAULT), src, GAME_EXE))
     copier = copier or _copy_tree
+    # a kept copy is checked before game a: Steam can replace game a's install (2026-12-03 13:38 PST, RimWorld 1.7.5028
+    # left no RimWorldWin64.exe there) while the named game's own copy is whole and is what it runs
+    if not os.path.exists(os.path.join(src, GAME_EXE)) and not (os.path.exists(os.path.join(dst, GAME_EXE)) and not refresh):
+        raise InstanceError("%s's install %s holds no %s" % (_n(DEFAULT), src, GAME_EXE))
     if os.path.exists(os.path.join(dst, GAME_EXE)) and not refresh:
         # kept as it is (a deploy into it stays), but a top-level file game a has gained since is copied: a
         # steam_appid.txt written after the copy must reach b too, or b starts with no Steam and no Workshop

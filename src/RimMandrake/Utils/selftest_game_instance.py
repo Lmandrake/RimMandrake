@@ -601,6 +601,35 @@ def name_crosses():
     check(G.port("b") != G.BASE_PORT, "a named game's port is never game a's")
 
 
+def kept_copy_outlives_a():
+    """A named game that already holds its own install starts from it while game a's install has no exe (2026-12-03
+    13:38 PST: Steam replaced game a's RimWorld 1.6 with 1.7.5028, whose folder holds RimWorld.exe and no
+    RimWorldWin64.exe, and ArchSmall's launch was refused although its own 1.6 copy was whole). A first copy still needs
+    game a's exe."""
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix="gi_kept_")
+    src, dst = os.path.join(tmp, "a"), os.path.join(tmp, "b", "game")
+    os.makedirs(src)
+    os.makedirs(dst)
+    open(os.path.join(dst, G.GAME_EXE), "w").close()
+    keep = G.game_dir
+    G.game_dir = lambda name=None: dst
+    try:
+        try:
+            where, gained = G.install("b", source=src, copier=lambda *a: None)
+            check(where == dst and gained == [], "a kept copy starts while game a has no exe (got %s, %s)" % (where, gained))
+        except Exception as e:  # noqa: BLE001
+            check(False, "a kept copy starts while game a has no exe: refused %s" % e)
+        os.remove(os.path.join(dst, G.GAME_EXE))
+        try:
+            G.install("b", source=src, copier=lambda *a: None)
+            check(False, "a first copy from a game a with no exe is refused")
+        except G.InstanceError:
+            pass
+    finally:
+        G.game_dir = keep
+
+
 def main():
     only = [s for s in os.environ.get("GI_ONLY", "").split(",") if s]
     check(os.path.dirname(os.path.abspath(G.__file__)) == HERE and os.path.dirname(os.path.abspath(F.__file__)) == HERE, "tests the copy beside it")
@@ -610,6 +639,8 @@ def main():
         owners()
     if not only or "repo" in only:
         whole_repo()
+    if not only or "kept_copy" in only:
+        kept_copy_outlives_a()
     w = F.World(F.REPO)
     os.environ.update({k: v for k, v in w.env.items() if k in ("RM_INSTANCES_ROOT",)})
     try:
