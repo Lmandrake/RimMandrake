@@ -235,7 +235,7 @@ def built_sheet_path(stdout: str, name: str, today: str | None = None) -> Path:
 def write_prereview(sheet: Path, recs: list):
     """Fill <stem>.prereview.json from the pipeline's look: OK for a decided row, FLAG for held/escalated ones."""
     models = sorted({m for r in recs for k in ("opus", "gpt") for meta in (r["models"].get(k) or [])
-                     for m in (meta.get("models_reported") or [meta.get("model_reported")]) if m})
+                     for m in (meta.get("models_reported") or [meta.get("model_reported")]) if m and m != "UNMEASURED"})
     by = ("judge:" + "+".join(models)) if models else "seat:" + (os.environ.get("RIMFLOW_SEAT") or "BENCH")   # no model looked: say who did (the seat reading the sheet), never "judge:UNMEASURED"
     subprocess.run([sys.executable, str(ART / "prereview.py"), "init", str(sheet), "--by", by],
                    cwd=str(ROOT), capture_output=True, text=True, timeout=120, check=True)
