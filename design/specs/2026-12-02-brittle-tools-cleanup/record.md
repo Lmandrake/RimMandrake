@@ -278,3 +278,11 @@ Fixed: 0df1f0d9327
 - **Cost:** Two reopens of a closed item, one `NEEDS CONDUCTOR` line that named the wrong unit, and a hand read to find that a live run held the files.
 - **Act then:** The Conductor parked the item until that run ends (`rimflow wait`), so that no fixer starts on the run's files.
 - **Tools:** `ops_clocks.py check`, `deadman_check.py` (`rimflow live --result broken`), `red_dispatch.py`, `list_dispatch.py` (the "not recovered" text).
+
+### A live scene run loses its identity when a ledger note lands in its clone
+
+- **Form:** A run's identity is compared over the whole tree, so a change that the run does not read (a ledger line, a note) reads as "the tree changed" and the run's result is thrown away.
+- **Seen:** 2026-11-25 on ArchBig, and again 2026-12-02 on ArchSmall: the Ignition builder landed a ledger note during a scene batch, and two live scene runs kept no identity (the builder's report of 12:11 AM PST 2026-12-03; lesson `20261125T135014Z-BENCH-no-publish-during-accept-run.md`). NOT MEASURED by the Conductor: read from the run's report and the lesson.
+- **Cost:** Two live scene runs on ArchSmall with no recorded row; each must run again.
+- **Act then:** The builder holds its notes until a batch ends. The Conductor filed `RIMMANDRAKE_KEEP_SCENE_RUN_IDENTITY_WHEN_LEDGER_NOTE_LANDS` for Codex.
+- **Tools:** `scene.py` (accept, both-ways), `rimflow note`, `./publish`.
