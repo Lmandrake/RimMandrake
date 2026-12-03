@@ -7,6 +7,7 @@ Needs the review map built (human_review.py --build). Leaves the style on the LA
 import sys as _rm_sys, pathlib as _rm_pl  # noqa: E401
 _rm_sys.path.insert(0, str(_rm_pl.Path(__file__).resolve().parents[3] / "src" / "RimMandrake" / "Utils"))
 from rmpaths import rm_path, rm_str, rm_win  # noqa: E402,F401  (data root: rmpaths.py)
+import argparse
 import os
 import shutil
 import sys
@@ -27,8 +28,11 @@ def default_look_masts(s):
     return [m for m in s.get("masts") or [] if not (len(m) >= 4 and m[3])]
 
 
-def main(argv):
-    out = argv[0] if argv else rm_win("scratch", "mc_poles")
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("outdir", nargs="?", default=None, help="output directory for pole screenshots (default: scratch/mc_poles)")
+    a = ap.parse_args(argv)
+    out = a.outdir or rm_win("scratch", "mc_poles")
     os.makedirs(out, exist_ok=True)
     S = HR.station_list()
     R = HR.Review(RL.LiveBridge(), None)
