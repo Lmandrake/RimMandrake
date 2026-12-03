@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Togruta__Female0_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Togruta__Female0",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: the head alone, cut off cleanly under the jaw with no neck or shoulders, and with no hair, hat or clothing (the game draws those on top). Transparent background, painterly vanilla RimWorld style, realistic, with soft painted edges; value and colour contrast carry the silhouette. Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, with every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left; natural matte skin texture. The head of a Togruta: a near-human face with human eyes and mouth, greyish lips, and smooth skin where ears would be; the skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate layer drawn over it. The nose is a low, flat Togruta nose: a small, soft nose tip with small nostrils, sitting close to the face plane. The nasal root is flattened: the forehead flows in one smooth, gently curved plane down to the nose tip, and the area between the eyes is level with the brow and cheeks. In the front view (eyes toward the viewer) the area between the eyes and the nose is one even, soft light-grey surface with matching shading on both sides, and the nose is a small, softly shaded pad with small nostrils. In the side view the silhouette runs from brow to nose tip as one nearly straight, shallow slope, and the nose tip protrudes only slightly past the cheek line. White facial pigment patterns show as near-white value shapes on a light grey face. A female: finer, narrower features. Large near-white patches enclose both eyes and the forehead around a slightly darker central face-mask, with two small dark brow bars.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_pilot",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Togruta/Female_Togruta0"
+ }
+]

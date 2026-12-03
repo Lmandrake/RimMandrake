@@ -1,0 +1,116 @@
+[
+ {
+  "id": "arteval_RSW_Bothan__Female_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Bothan__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: the head alone; its lower edge is the jawline and the base of the skull, as on a vanilla RimWorld head, with no neck or shoulders, and with no hair, hat or clothing (the game draws those on top). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, with every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left; natural matte skin texture, painted like a realistic oil-painted illustration with soft visible brushwork rather than a photograph or a 3D render; soft painted edges, with value contrast carrying the silhouette. The head of a Bothan: fully furred, with a forward-projecting canine muzzle ending in a dark nose; tall, narrow, sharply pointed ears standing up and outward from the top of the skull, about a third of the head's height; small dark eyes. A long mane of longer fur grows from the crown of the skull and flows in continuous locks down both sides and the back of the head, reaching below the jawline, clearly longer than the fur on the face; the crown fur parts over the brow and sweeps back and down past the base of the ears, with visible direction and length. The mane frames the cheeks and the base of the skull, and its locks hang below the jaw in the front view and in the side view. Separate from the mane, a beard of facial fur grows along the jaw and chin. Fur with visible direction and length everywhere, lighter on the muzzle and throat. A female: finer, narrower features.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Bothan/Female_Bothan"
+ },
+ {
+  "id": "arteval_RSW_Dathomirian__Female0_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Dathomirian__Female0",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: the head alone; its lower edge is the jawline and the base of the skull, as on a vanilla RimWorld head, with no neck or shoulders, and with no hair, hat or clothing (the game draws those on top). Transparent background. Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, with every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. Painterly vanilla RimWorld style with realistic anatomy: the skin shows soft visible oil-paint brushwork, with broad matte tonal patches of near-white and soft mid grey laid down in visible brushstrokes and simplified skin detail; soft painted edges, and value contrast carries the silhouette. The look is a hand-painted oil illustration, with the brush marks visible across the face and the scalp. The head of a Dathomirian Zabrak: an ordinary near-human face and a bald, smooth scalp (horns, where the pawn has them, are a separate layer drawn over it). A female: finer, narrower features. Pale skin. The tattoo shading around the eyes is soft, smudged dark grey that fades gradually into the pale skin, with feathered, blended edges and no distinct shapes; the temples stay clear pale skin. A few lines on the chin are drawn as distinct lines.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, STYLE_OFF, DESC_MISS, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Dathomirian/Female_Dathomirian0"
+ },
+ {
+  "id": "arteval_RSW_Dathomirian__Female1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Dathomirian__Female1",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: the head alone, complete and self-contained. Its lower edge is the jawline and the rounded base of the skull, as on a vanilla RimWorld head, finished in a soft rounded underside, with empty transparent background directly below that edge. The head is bare: bare skin and a bald scalp, because the game draws hair, hats and clothing on top. In the side view (profile), the jawline curves smoothly from just below the ear forward to the chin, and the underside of the skull rounds off softly behind the ear, so the silhouette follows the jaw and skull in one clean curve and ends at the same height as the front view. In the rear view (seen from behind), the back of the skull is a smooth rounded dome that closes in a soft curve at its base, with a clean curved lower edge matching the front view. Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, with every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left; transparent background; soft painted edges, with value and colour contrast carrying the silhouette; natural matte skin texture, painted like a realistic oil-painted illustration with soft visible brushwork rather than a photograph or a 3D render. The head of a Dathomirian Zabrak: an ordinary near-human face and a bald, smooth scalp (horns, where the pawn has them, are a separate layer drawn over it). A female: finer, narrower features. Pale skin with dark tattoo lines arching over the brows and two vertical lines on the chin.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: HEAD_BAKED_EXTRAS, HEAD_BAKED_EXTRAS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Dathomirian/Female_Dathomirian1"
+ },
+ {
+  "id": "arteval_RSW_Dathomirian__Female2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Dathomirian__Female2",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: the head alone; its lower edge is the jawline and the base of the skull, as on a vanilla RimWorld head, with no neck or shoulders, and with no hair, hat or clothing (the game draws those on top). Transparent background. Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, with every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. Painterly vanilla RimWorld style: a realistic hand-painted oil illustration with soft visible brushwork. The skin shows broad, directional brushstrokes that follow the forms of the forehead, cheeks, nose, jaw and ears, with a matte, slightly dry, hand-laid paint texture. Shading is built from a few broad, softly blended painted value transitions in mid greys, with simplified planes across the scalp, cheeks and ears, and soft painted edges; value contrast carries the silhouette. The head of a Dathomirian Zabrak: an ordinary near-human face with realistic anatomy and a bald, smooth, matte-painted scalp (horns, where the pawn has them, are a separate layer drawn over it). A female: finer, narrower features. Pale skin with soft dark tattoo shading in sharp wedges below the eyes and a dark lower lip line, painted with the same visible brushwork as the skin.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Dathomirian/Female_Dathomirian2"
+ },
+ {
+  "id": "arteval_RSW_Dathomirian__Female3_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Dathomirian__Female3",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: the head alone; its lower edge is the jawline and the base of the skull, as on a vanilla RimWorld head, with no neck or shoulders, and with no hair, hat or clothing (the game draws those on top). Transparent background. Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, with every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. Painterly vanilla RimWorld style: a hand-painted oil illustration on canvas, with soft visible brushwork. The skin is built from short, slightly broken brush strokes of near-white and mid grey that follow the form, with small variations in value across the surface and a gently textured, slightly uneven paint surface where brush marks can be read up close. The scalp, ear, cheek and jaw are painted patches of value that blend softly at their edges, each patch a visible stroke from a loaded brush, and the skin has an even matte finish with no sheen. The ear is painted with a few confident strokes: a lighter rim, a mid-grey hollow and a darker fold, with the realistic anatomy of a human ear. The anatomy stays realistic and well proportioned. The head of a Dathomirian Zabrak: an ordinary near-human face and a bald, smooth scalp (horns, where the pawn has them, are a separate layer drawn over it). A female: finer, narrower features. Pale skin with a dark tattoo line down the forehead and dark marks fanning from the mouth corners.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Dathomirian/Female_Dathomirian3"
+ },
+ {
+  "id": "arteval_RSW_Duros__MaleNormal_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Duros__MaleNormal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: the head alone; its lower edge is the jawline and the base of the skull, as on a vanilla RimWorld head, with no neck or shoulders, and with no hair, hat or clothing (the game draws those on top). Transparent background. Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, with every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. Painted like a realistic oil-painted illustration in the painterly vanilla RimWorld style: natural matte skin built from flat matte value planes, with soft visible oil-paint brushstrokes that follow the form of the cranium, cheeks and jaw, dry-brush texture in the mid greys, and light-to-shade transitions made of separate brush-laid tones rather than smooth blended gradients. Edges are soft and painted; value and colour contrast against the ground carry the silhouette. The surface reads clearly at the game's normal viewing scale. The head of a Duros: a tall smooth bald cranium that swells upward and backward well past a human skull and narrows to a small pinched chin, an inverted-teardrop head. Large almond eyes set wide and angled under heavy hooded lids; each eye is a dark almond opening that holds a lighter mid-grey iris filling most of the almond, crossed by a thin dark horizontal slit pupil so the slit reads in values, with a small bright catch-light on the upper iris; the lid creases, lid edge and slit pupil are the darkest values of the face. The mid-face is a flat, nearly featureless plane: a faint, low vertical ridge starts between the eyes and fades into the cheek planes well above the mouth, with a shallow hollow under each eye and one smooth flat plane of skin between the end of the ridge and the mouth. A lipless, narrow, downturned slit mouth. Smooth skin. A male: a broader jaw and heavier brow.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS, STYLE_OFF, CANON_MISS, CANON_MISS, STYLE_OFF; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Duros/Male_Normal"
+ }
+]
