@@ -185,13 +185,17 @@ namespace RimMandrake.Ignition.SelfTest
                 var calm = new RM_EmberKernel(77UL);
                 int launched = 0;
                 var landed = new List<EmberLanding>();
+                int aloftSamples = 0, samples = 0;
                 for (int tk = 60; tk <= 600; tk += 10)
                 {
-                    if (tk % RM_EmberKernel.EmissionIntervalTicks == 0)
-                        launched += calm.EmitSteady(tk, hearth, heat, 0.0, true, "hearth", "unknown");
+                    launched += calm.EmitSteady(tk, hearth, heat, 0.0, true, "hearth", "unknown", 10, RM_EmberKernel.HearthSparkRate);
+                    samples++;
+                    if (calm.Flights.Count > 0) aloftSamples++;
                     calm.Step(map, edge, tk, new WindSample(0.0, 0.0), new WindSample(0.0, 0.0), null, landed.Add);
                 }
                 TestRunner.AssertTrue(launched > 0, "a calm lit hearth launches sparks");
+                TestRunner.AssertTrue(aloftSamples * 2 > samples, "a lit hearth shows sparks aloft most of the time");
+                TestRunner.AssertTrue(RM_EmberKernel.IgnitionChance(heat, 1.0) < 0.01, "a hearth spark rarely lights what it lands on");
                 TestRunner.AssertTrue(landed.Count > 0, "calm sparks settle");
                 foreach (EmberLanding ev in landed)
                     TestRunner.AssertTrue(Math.Abs(ev.Target.X - hearth.X) <= 1 && Math.Abs(ev.Target.Y - hearth.Y) <= 1, "calm sparks settle beside the hearth");
@@ -199,7 +203,7 @@ namespace RimMandrake.Ignition.SelfTest
                 double far = 0;
                 for (int tk = 60; tk <= 600; tk += 10)
                 {
-                    if (tk % RM_EmberKernel.EmissionIntervalTicks == 0) gale.EmitSteady(tk, hearth, heat, RM_WindLevels.Gale, true, "hearth", "unknown");
+                    gale.EmitSteady(tk, hearth, heat, RM_WindLevels.Gale, true, "hearth", "unknown", 10, RM_EmberKernel.HearthSparkRate);
                     gale.Step(map, edge, tk, new WindSample(RM_WindLevels.Gale, 90.0), new WindSample(RM_WindLevels.Gale, 90.0), null,
                         ev => far = Math.Max(far, Math.Abs(ev.Target.X - hearth.X) + Math.Abs(ev.Target.Y - hearth.Y)));
                 }
@@ -276,6 +280,63 @@ namespace RimMandrake.Ignition.SelfTest
                 double mx = 0, my = 0; foreach (SmokePuff p in k.Puffs) { mx += p.X; my += p.Y; }
                 mx /= k.Puffs.Count; my /= k.Puffs.Count;
                 TestRunner.AssertTrue(my - 20 > 1.0 && Math.Abs(mx - 20) < 1.0, "puffs drift with the local flow (+z), not the weather (+x)");
+            });
+            t.RunCase("game_rules/hot_wall_conducts_bounded_and_cools", () =>
+            {
+                double stone = 0, metal = 0, stoneEarly = -1;
+                for (int s = 1; s <= 40; s++)
+                {
+                    stone = RM_HotWallRule.Step(stone, 1.6, false, 1.0);
+                    metal = RM_HotWallRule.Step(metal, 1.6, true, 1.0);
+                    if (s == 2) stoneEarly = stone;
+                }
+                TestRunner.AssertTrue(stoneEarly > 0 && stoneEarly < stone / 4, "heat crosses over time, not at once");
+                TestRunner.AssertTrue(stone > 40 && stone <= 100 && metal > stone && metal <= 100, "bounded; metal conducts faster");
+                double mild = 0;
+                for (int s = 1; s <= 40; s++) mild = RM_HotWallRule.Step(mild, 0.2, false, 1.0);
+                TestRunner.AssertTrue(mild < stone / 3 && !RM_HotWallRule.Ignites(mild, 40), "mild heat warms less and lights nothing");
+                double hot = stone;
+                for (int s = 1; s <= 200; s++) stone = RM_HotWallRule.Step(stone, 0.0, false, 1.0);
+                TestRunner.AssertTrue(stone < hot / 10, "the far face recedes once the fire is out");
+                TestRunner.AssertTrue(RM_HotWallRule.Radiant(80, 1) > 0 && RM_HotWallRule.Radiant(80, 9) == 0, "radiant is local");
+                TestRunner.AssertTrue(RM_HotWallRule.Ignites(80, 10) && !RM_HotWallRule.Ignites(80, 2), "sustained heat lights touching fuel");
+            });
+            t.RunCase("game_rules/breathing_escalates_warns_kills_and_recovers", () =>
+            {
+                var s = new BreathingState();
+                int warnAt = -1, collapseAt = -1, deathAt = -1;
+                for (int sec = 1; sec <= 600 && deathAt < 0; sec++)
+                {
+                    BreathingEvents ev = RM_BreathingRule.Step(ref s, 0.4, 0.0, 0.4, 0, 0, false, 1.0);
+                    if (ev.Warn) { TestRunner.AssertTrue(warnAt < 0, "one warning per episode"); warnAt = sec; }
+                    if (ev.Collapsed) collapseAt = sec;
+                    if (ev.Died) { deathAt = sec; TestRunner.AssertTrue(!ev.DiedOfGas, "a smoke death"); }
+                }
+                TestRunner.AssertTrue(warnAt > 0 && collapseAt > warnAt + 60 && deathAt > collapseAt, "warn well before collapse, then death");
+                var g = new BreathingState();
+                bool gasDeath = false;
+                for (int sec = 1; sec <= 900 && !gasDeath; sec++) { BreathingEvents ev = RM_BreathingRule.Step(ref g, 0.0, 0.5, 0.0, 0, 0, false, 1.0); if (ev.Died) gasDeath = ev.DiedOfGas; }
+                TestRunner.AssertTrue(gasDeath, "harmful gas can kill, recorded as gas");
+                var r = new BreathingState();
+                for (int sec = 1; sec <= 70; sec++) RM_BreathingRule.Step(ref r, 0.4, 0, 0.4, 0, 0, false, 1.0);
+                TestRunner.AssertTrue(r.Warned && r.EpisodeOpen && r.Stage >= 1, "warned in an open episode");
+                double d0 = r.Dose; int st0 = r.Stage;
+                bool recovered = false;
+                for (int sec = 1; sec <= 120; sec++) recovered |= RM_BreathingRule.Step(ref r, 0, 0, 0, 0, 0, false, 1.0).Recovered;
+                TestRunner.AssertTrue(r.Dose < d0 && r.Stage < st0 && recovered && !r.EpisodeOpen, "clean air eases and closes the episode");
+                bool warnedAgain = false;
+                for (int sec = 1; sec <= 70; sec++) warnedAgain |= RM_BreathingRule.Step(ref r, 0.4, 0, 0.4, 0, 0, false, 1.0).Warn;
+                TestRunner.AssertTrue(warnedAgain, "a new episode warns again");
+                BreathingState u = new BreathingState(), m = new BreathingState(), gg = new BreathingState(), l = new BreathingState();
+                for (int sec = 1; sec <= 30; sec++)
+                {
+                    RM_BreathingRule.Step(ref u, 0.4, 0, 0.4, 0, 0, false, 1.0);
+                    RM_BreathingRule.Step(ref m, 0.4, 0, 0.4, 0.8, 0.0, false, 1.0);
+                    RM_BreathingRule.Step(ref gg, 0.4, 0, 0.4, 0.0, 0.9, false, 1.0);
+                    RM_BreathingRule.Step(ref l, 0.4, 0, 0.4, 0, 0, true, 1.0);
+                }
+                TestRunner.AssertTrue(m.Dose < u.Dose && gg.Eye < u.Eye && gg.Dose >= m.Dose && l.Dose == 0, "mask, goggles, lungless");
+                TestRunner.AssertTrue(RM_BreathingRule.SightFactor(u.Eye) < 1.0 && RM_BreathingRule.SightFactor(0) == 1.0, "irritated eyes lower sight");
             });
             t.RunCase("game_rules/vanilla_strength_mapping", () =>
             {

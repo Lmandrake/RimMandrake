@@ -37,6 +37,19 @@ namespace RimMandrake.Ignition
         }
     }
 
+    /// <summary>An ordered fire job is checked before the pawn drops what it is doing: a refused order shows its reason and
+    /// the pawn carries on with its current job.</summary>
+    [HarmonyPatch(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.TryTakeOrderedJob))]
+    public static class Patch_JobTracker_TryTakeOrderedJob_FireOrders
+    {
+        public static bool Prefix(Job job, Pawn ___pawn, ref bool __result)
+        {
+            if (Patch_JobTracker_StartJob_FireOrders.Prefix(job, ___pawn)) return true;
+            __result = false;
+            return false;
+        }
+    }
+
     /// <summary>Every fire order is checked before its job starts: a refused order shows its reason and never starts.</summary>
     [HarmonyPatch(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.StartJob))]
     public static class Patch_JobTracker_StartJob_FireOrders

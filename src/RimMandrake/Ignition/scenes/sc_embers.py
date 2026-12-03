@@ -63,6 +63,7 @@ HDRIFT = (6, 54, 15, 5)                              # cells over and downwind o
 BEAST = (52, 40)
 CALM, RAMP = ("c0", "c1", "c2"), ("r1", "r2", "r3", "r4", "r5", "r6")
 HALF, QUARTER = 0.5, 45.0
+INSTANTS, STEP = 4, 15                               # the pooled drift read of one hearth sample
 STUB_A, STUB_B = (62, 1), (62, 62)
 
 
@@ -79,14 +80,37 @@ def contract():
                                ["stub_a", "stub_b"])
 
 
-def _hearth(rd, p, drift):
+def _hearth(s, rd, p, drift):
+    """Read one hearth sample; the drift read is pooled over INSTANTS reads STEP ticks apart (a hearth's sparks live a few
+    dozen ticks, so one instant often holds none: repair 2026-12-03). Returns the ticks it played."""
     rd.map_field(p + ".launched", "emberLaunchedFrom", HEARTH)
     rd.map_field(p + ".reach", "emberReach", HEARTH)
     rd.map_field(p + ".strength", "windStrength")
-    if drift:
-        rd.cells(p + ".over", "emberOver", _cells(HDRIFT))
-        rd.cells(p + ".dx", "emberDriftX", _cells(HDRIFT))
-        rd.cells(p + ".dz", "emberDriftZ", _cells(HDRIFT))
+    if not drift:
+        return 0
+    n = len(_cells(HDRIFT))
+    over, dx, dz = [0.0] * n, [0.0] * n, [0.0] * n
+    played = 0
+    for k in range(INSTANTS):
+        if k:
+            K.play(s, STEP)
+            played += STEP
+        o = rd.cells(p + ".over", "emberOver", _cells(HDRIFT))
+        x = rd.cells(p + ".dx", "emberDriftX", _cells(HDRIFT))
+        z = rd.cells(p + ".dz", "emberDriftZ", _cells(HDRIFT))
+        if not all(r.get("state") == K.OK for r in (o, x, z)):
+            return played
+        for c in range(n):
+            oc = o["v"][c]
+            if oc > 0:
+                tot = over[c] + oc
+                dx[c] = (dx[c] * over[c] + x["v"][c] * oc) / tot
+                dz[c] = (dz[c] * over[c] + z["v"][c] * oc) / tot
+                over[c] = tot
+    rd.put(p + ".over", K.ok(over))
+    rd.put(p + ".dx", K.ok(dx))
+    rd.put(p + ".dz", K.ok(dz))
+    return played
 
 
 def collect(s, rd):
@@ -105,14 +129,14 @@ def collect(s, rd):
     for p, at in zip(CALM, (600, 1200, 1800)):
         K.play(s, at - done)
         done = at
-        _hearth(rd, p, p != "c0")
+        done += _hearth(s, rd, p, p != "c0")
     rd.map_field("staged.calm", "windCalm")
     rd.shot("shot.calm", (0, 48, 24, 16), "embers_calm_hearth")
     for i, p in enumerate(RAMP):
         at = 2400 + 600 * i
         K.play(s, at - done)
         done = at
-        _hearth(rd, p, True)
+        done += _hearth(s, rd, p, True)
         if p == "r1":
             rd.map_field("attached.a0", "emberLaunchedAttached")
             s.act.place("RM_IgnitionFixture_AttachFire", rd.at((BEAST[0], BEAST[1] + 2)))

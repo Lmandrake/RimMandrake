@@ -241,4 +241,128 @@ namespace RimMandrake.Ignition
                 new Cell2((int)Math.Round(col.CentreX), (int)Math.Round(col.CentreY)), radius, col.Inflow / atEdge, 0.0, col.Inflow > 0.0);
         }
     }
+    /// <summary>Hot walls (plan.md §Hot walls): a stone or metal wall cell holds one heat state 0..100 (its far-face heat).
+    /// It moves toward the heat of the fire touching its near face (100 at a fully grown open fire, FullHeat) at the
+    /// material's conduction rate and sheds heat at its cooling rate once the fire weakens, so heat crosses over time, stays
+    /// bounded and recedes. The far face radiates to the next cells (falling with the square of the distance, nothing past
+    /// RadiantReach) and lights fuel touching it after IgniteHoldSeconds at or above IgniteHeat. The wall stays sealed: air
+    /// never reads this state.</summary>
+    public static class RM_HotWallRule
+    {
+        public const double FullHeat = 1.5;
+        public const double StoneConduction = 0.03;   // per second, toward the near-face target
+        public const double MetalConduction = 0.06;
+        public const double StoneCooling = 0.02;      // per second, toward the (lower) target
+        public const double MetalCooling = 0.03;
+        public const double IgniteHeat = 55.0;
+        public const double IgniteHoldSeconds = 8.0;
+        public const double RadiantReach = 2.0;
+
+        public static double Target(double nearHeat) => 100.0 * Math.Min(1.0, Math.Max(0.0, nearHeat) / FullHeat);
+
+        public static double Step(double farHeat, double nearHeat, bool metal, double seconds)
+        {
+            double target = Target(nearHeat);
+            double rate = target > farHeat ? (metal ? MetalConduction : StoneConduction) : (metal ? MetalCooling : StoneCooling);
+            double next = target + (farHeat - target) * Math.Exp(-rate * seconds);
+            if (next < 0.05) next = 0.0;
+            return Math.Max(0.0, Math.Min(100.0, next));
+        }
+
+        /// <summary>The radiant heat a cell receives from a far face at a distance (cells), 0..1.</summary>
+        public static double Radiant(double farHeat, double distance)
+        {
+            if (farHeat <= 0.0 || distance > RadiantReach) return 0.0;
+            double d = Math.Max(1.0, distance);
+            return farHeat / 100.0 / (d * d);
+        }
+
+        public static bool Ignites(double farHeat, double heldSeconds) => farHeat >= IgniteHeat && heldSeconds >= IgniteHoldSeconds;
+    }
+
+    /// <summary>One pawn's breathing state between samples (saved by RM_CompBreathingWatch).</summary>
+    public struct BreathingState
+    {
+        public double Dose;
+        public double GasDose;
+        public double Eye;
+        public bool EpisodeOpen;
+        public bool Warned;
+        public int Stage;
+    }
+
+    /// <summary>What one breathing sample decided (a pawn's one exposure decision per sample).</summary>
+    public struct BreathingEvents
+    {
+        public bool Warn;
+        public bool Collapsed;
+        public bool Died;
+        public bool DiedOfGas;
+        public bool Recovered;
+    }
+
+    /// <summary>Breathing and eyes (plan.md §Plumes, rooms, cover and health): the lung dose rises with the harmful air at
+    /// head height (Ignition smoke and harmful native gas; BlindSmoke adds none) less what worn gear stops, and clears in
+    /// clean air; the eyes read the current irritant and ease at once in clean air. Stages escalate cough, eye sting,
+    /// choking, collapse; a warning goes out once per episode at WarnDose, early enough to retreat before collapse; the
+    /// episode latches until true recovery; a lethal dose kills, recorded by its larger cause. A lungless pawn takes no dose.</summary>
+    public static class RM_BreathingRule
+    {
+        public const double InhaleRate = 0.010;     // dose per second per unit of harmful air
+        public const double ClearRate = 0.012;      // dose cleared per second in clean air
+        public const double CleanAir = 0.005;
+        public const double EyeRate = 0.35;         // per second toward the current irritant
+        public const double CoughDose = 0.05;
+        public const double WarnDose = 0.20;
+        public const double ChokeDose = 0.28;
+        public const double CollapseDose = 0.85;
+        public const double LethalDose = 1.0;
+        public const double StingEye = 0.2;
+        public const double RecoveredBelow = 0.02;
+        public const double SightLossAtFullSting = 0.5;
+
+        public static int StageOf(double dose, double eye)
+        {
+            if (dose >= CollapseDose) return 4;
+            if (dose >= ChokeDose) return 3;
+            if (dose >= CoughDose && eye >= StingEye) return 2;
+            if (dose >= CoughDose || eye >= CoughDose) return 1;
+            return 0;
+        }
+
+        public static double SightFactor(double eye) => 1.0 - SightLossAtFullSting * Math.Max(0.0, Math.Min(1.0, eye));
+
+        public static BreathingEvents Step(ref BreathingState s, double lungSmoke, double lungGas, double eyeIrritant,
+            double breathProtection, double eyeProtection, bool lungless, double seconds)
+        {
+            var ev = new BreathingEvents();
+            double bp = Math.Max(0.0, Math.Min(1.0, breathProtection)), ep = Math.Max(0.0, Math.Min(1.0, eyeProtection));
+            double smoke = Math.Max(0.0, lungSmoke) * (1.0 - bp), gas = Math.Max(0.0, lungGas) * (1.0 - bp);
+            if (lungless) { smoke = 0.0; gas = 0.0; s.Dose = 0.0; s.GasDose = 0.0; }
+            double inhaled = (smoke + gas) * InhaleRate * seconds;
+            if (smoke + gas < CleanAir) s.Dose = Math.Max(0.0, s.Dose - ClearRate * seconds);
+            else s.Dose += inhaled;
+            s.GasDose = s.Dose <= 0.0 ? 0.0 : Math.Min(s.Dose, s.GasDose + gas * InhaleRate * seconds);
+            double eyeTarget = Math.Max(0.0, eyeIrritant) * (1.0 - ep);
+            s.Eye = eyeTarget + (s.Eye - eyeTarget) * Math.Exp(-EyeRate * seconds);
+            if (s.Eye < 1e-4) s.Eye = 0.0;
+            int before = s.Stage;
+            s.Stage = StageOf(s.Dose, s.Eye);
+            if (s.Stage >= 1) s.EpisodeOpen = true;
+            if (s.EpisodeOpen && !s.Warned && s.Dose >= WarnDose) { s.Warned = true; ev.Warn = true; }
+            if (s.Stage == 4 && before < 4) ev.Collapsed = true;
+            if (s.Dose >= LethalDose)
+            {
+                ev.Died = true;
+                ev.DiedOfGas = s.GasDose > s.Dose - s.GasDose;
+            }
+            if (s.EpisodeOpen && s.Dose < RecoveredBelow && s.Eye < RecoveredBelow)
+            {
+                s.EpisodeOpen = false;
+                s.Warned = false;
+                ev.Recovered = true;
+            }
+            return ev;
+        }
+    }
 }

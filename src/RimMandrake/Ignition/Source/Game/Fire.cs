@@ -107,6 +107,10 @@ namespace RimMandrake.Ignition
             }
         }
 
+        /// <summary>A flammable thing (not a pawn) stands in the cell, it is not wet and not already burning.</summary>
+        public bool ThingFuelCanLight(IntVec3 c) =>
+            c.InBounds(map) && !IgnitionBrakes(c) && c.GetFirstThing(map, ThingDefOf.Fire) == null && HasTouchingFuel(c);
+
         /// <summary>Can fire take on this cell now (fuel, dry enough, not submerged or foamed, not already burning)?</summary>
         public bool CanIgnite(IntVec3 c) => c.InBounds(map) && fireEdge.IsAvailable(gameMap, C2(c));
 
@@ -119,6 +123,12 @@ namespace RimMandrake.Ignition
             int t = Now;
             bool lit = fireEdge.Light(gameMap, C2(c), t, WeatherWind, 0.1, cause ?? "unknown",
                                       instigator != null ? instigator.ThingID : "unknown", OnKernelIgnited);
+            // no ground fuel, but a flammable thing stands in the cell (a log stack, a wooden crate): a vanilla fire on it
+            if (!lit && ThingFuelCanLight(c) && FireUtility.TryStartFireIn(c, map, 0.3f, instigator))
+            {
+                lit = true;
+                if (litTick[Idx(c)] < 0) litTick[Idx(c)] = t;
+            }
             return lit;
         }
 
@@ -166,7 +176,8 @@ namespace RimMandrake.Ignition
                 IntVec3 pos = f.Position;
                 int i = Idx(pos);
                 if (!fireNow[i]) { fireNow[i] = true; fireNowCells.Add(i); }
-                if (litTick[i] < 0) litTick[i] = t;
+                // a fire attached to a walking thing (a burning pawn) passes over cells; it lights none of them
+                if (f.parent == null && litTick[i] < 0) litTick[i] = t;
                 if (f.parent != null)
                 {
                     if (S.MovingFireEnabled) LaunchAttachedEmbers(f, t);
@@ -211,7 +222,7 @@ namespace RimMandrake.Ignition
                 if (spreadLitTick[si] < 0 || burnedTick[si] >= 0 && spreadLitTick[si] < burnedTick[si]) spreadLitTick[si] = Now;
                 OnKernelIgnited(cell, burn);
             });
-            if (t % RM_EmberKernel.EmissionIntervalTicks == 0) EmitHearths(t);
+            EmitHearths(t);
             TickEmbers(t, before, wind);
             TickFireWeather(t);
             lastFireWind = wind;
@@ -312,7 +323,8 @@ namespace RimMandrake.Ignition
                     if (!h.Spawned || !IsLitHearth(h)) continue;
                     var push = h.def.GetCompProperties<CompProperties_HeatPusher>();
                     double heat = RM_EmberKernel.HearthHeat(push != null ? push.heatPerSecond : 21f);
-                    embers.EmitSteady(t, C2(h.Position), heat, WindAt(h.Position).Strength, S.MovingFireEnabled, "hearth", h.ThingID);
+                    embers.EmitSteady(t, C2(h.Position), heat, WindAt(h.Position).Strength, S.MovingFireEnabled, "hearth", h.ThingID,
+                        FireStepTicks, RM_EmberKernel.HearthSparkRate);
                 }
             }
         }

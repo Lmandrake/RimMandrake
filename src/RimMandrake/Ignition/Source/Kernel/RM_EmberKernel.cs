@@ -234,15 +234,21 @@ namespace RimMandrake.Ignition
         public static double HearthHeat(double heatPerSecond)
         {
             double h = Math.Max(0.0, heatPerSecond) / 21.0;
-            return 0.25 + 0.15 * Math.Min(1.0, h);
+            return 0.15 + 0.05 * Math.Min(1.0, h);
         }
+
+        /// <summary>A hearth's sparks are many and small: its launch rate is this multiple of a front cell's at the same
+        /// heat, so a lit campfire shows sparks most of the time while each small spark lands cool (its touchdown heat,
+        /// not a rule, keeps a calm hearth from lighting the grass beside it in all but rare landings).</summary>
+        public const double HearthSparkRate = 6.0;
 
         /// <summary>One emission draw of a steady source (a lit hearth): the same Poisson draw as a front cell's, at a fixed
         /// heat. Call once per EmissionIntervalTicks. Returns the number of flights launched (0 when disabled).</summary>
-        public int EmitSteady(int currentTick, Cell2 cell, double heat, double windStrength, bool enabled, string cause, string actorId)
+        public int EmitSteady(int currentTick, Cell2 cell, double heat, double windStrength, bool enabled, string cause, string actorId,
+            int intervalTicks = EmissionIntervalTicks, double rateFactor = 1.0)
         {
             if (!enabled || heat <= 0.0) return 0;
-            double stop = Math.Exp(-EmberRate(heat, windStrength) * EmissionIntervalTicks / IgnitionMath.TicksPerSecond);
+            double stop = Math.Exp(-EmberRate(heat, windStrength) * rateFactor * intervalTicks / IgnitionMath.TicksPerSecond);
             double draw = Rng.NextDouble();
             int n = 0;
             while (draw > stop)

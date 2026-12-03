@@ -33,6 +33,7 @@ namespace RimMandrake.Ignition
             if (CanIgnite(c)) return -1;
             FuelKind f = gameMap.FuelAt(C2(c));
             if (f == FuelKind.Wet || (wetness[Idx(c)] >= WetFuelThreshold)) return RM_FireOrderReason.Wet;
+            if (ThingFuelCanLight(c)) return -1;
             return RM_FireOrderReason.NotFuel;
         }
 

@@ -1,0 +1,167 @@
+// Breathing and eyes (bar breathing): one exposure decision per pawn per sample (RM_BreathingRule), shown as the vanilla
+// health entries RM_SmokeInhalation and RM_EyeSting, one warning letter per episode, collapse and death by the hediff's own
+// lethal severity, and an uncommanded pawn's own move out of harmful air. Off (breathingAndEyesEnabled): doses clear and
+// the entries go; nothing warns.
+using System;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace RimMandrake.Ignition
+{
+    public partial class RM_IgnitionMapComponent
+    {
+        public const int BreathStepTicks = 60;
+        public const float AvoidHarm = 0.05f;
+        public const int AvoidSearchRadius = 18;
+
+        private void TickBreathing(int t)
+        {
+            if (t % BreathStepTicks != 0) return;
+            var pawns = map.mapPawns.AllPawnsSpawned;
+            for (int k = pawns.Count - 1; k >= 0; k--)
+            {
+                Pawn p = pawns[k];
+                p.TryGetComp<RM_CompBreathingWatch>()?.Sample(this, t);
+                if (!p.Dead) p.TryGetComp<RM_CompHeatExposure>()?.Sample(this);
+            }
+        }
+
+        /// <summary>The nearest reachable standable cell with clean head-height air, or Invalid.</summary>
+        public IntVec3 CleanAirNear(Pawn p)
+        {
+            int n = GenRadial.NumCellsInRadius(AvoidSearchRadius);
+            for (int k = 1; k < n; k++)
+            {
+                IntVec3 c = p.Position + GenRadial.RadialPattern[k];
+                if (!c.InBounds(map) || !c.Standable(map)) continue;
+                if (hazardHead[Idx(c)] > RM_BreathingRule.CleanAir) continue;
+                if (p.CanReach(c, PathEndMode.OnCell, Danger.Some)) return c;
+            }
+            return IntVec3.Invalid;
+        }
+    }
+
+    /// <summary>Radiant heat from a hot wall's far face on a pawn, and the heat stress it builds (bar hot_wall).</summary>
+    public partial class RM_CompHeatExposure
+    {
+        public const float StressGain = 0.08f;   // per second at full radiant heat
+        public const float StressShed = 0.85f;   // kept per second without radiant heat
+
+        public void Sample(RM_IgnitionMapComponent m)
+        {
+            var p = parent as Pawn;
+            if (p == null || !p.Spawned) return;
+            radiant = RM_IgnitionSettings.hotWallsEnabled ? m.RadiantAt(p.Position) : 0f;
+            stress = radiant > 0f ? Math.Min(1f, stress + radiant * StressGain) : stress * StressShed;
+            if (stress < 0.01f) stress = 0f;
+            if (radiant > 0.3f && p.RaceProps.IsFlesh)
+                HealthUtility.AdjustSeverity(p, HediffDefOf.Heatstroke, 0.004f * radiant);
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref stress, "heatStress");
+        }
+    }
+
+    public partial class RM_CompBreathingWatch
+    {
+        private double gasDose;
+        private bool warned;
+
+        public void Sample(RM_IgnitionMapComponent m, int t)
+        {
+            var p = parent as Pawn;
+            if (p == null || p.Dead || !p.Spawned) return;
+            lungless = !p.RaceProps.IsFlesh;
+            ReadGear(p);
+            if (!RM_IgnitionSettings.breathingAndEyesEnabled)
+            {
+                dose = 0f; eyeIrritant = 0f; gasDose = 0; episodeOpen = false; warned = false; lastStage = 0; sightFactor = 1f;
+                SetHediff(p, "RM_SmokeInhalation", 0f);
+                SetHediff(p, "RM_EyeSting", 0f);
+                return;
+            }
+            int i = m.Idx(p.Position);
+            double smoke = m.smokeHead[i] * Math.Max(0f, RM_IgnitionSettings.smokeDangerScale);
+            double gas = m.gasToxGas[i] * RM_IgnitionMapComponent.ToxGasHarm;
+            var s = new BreathingState { Dose = dose, GasDose = gasDose, Eye = eyeIrritant, EpisodeOpen = episodeOpen, Warned = warned, Stage = lastStage };
+            BreathingEvents ev = RM_BreathingRule.Step(ref s, smoke, gas, m.smokeHead[i], breathProtection, eyeProtection, lungless,
+                RM_IgnitionMapComponent.BreathStepTicks / 60.0);
+            dose = (float)s.Dose; gasDose = s.GasDose; eyeIrritant = (float)s.Eye; episodeOpen = s.EpisodeOpen; warned = s.Warned;
+            lastStage = s.Stage;
+            sightFactor = (float)RM_BreathingRule.SightFactor(s.Eye);
+            if (ev.Recovered) warnedTick = -1;
+            if (ev.Warn)
+            {
+                warnedTick = t;
+                if (p.IsColonist || p.IsPrisonerOfColony || p.IsSlaveOfColony)
+                {
+                    LetterDef def = DefDatabase<LetterDef>.GetNamedSilentFail("RM_LetterBreathingDanger") ?? LetterDefOf.ThreatSmall;
+                    Find.LetterStack.ReceiveLetter("Breathing danger: " + p.LabelShort,
+                        p.LabelShort + " is breathing harmful smoke or gas and will collapse if it stays. Order a retreat to clean air now.",
+                        def, new LookTargets(p));
+                }
+            }
+            if (ev.Collapsed && collapseTick < 0) collapseTick = t;
+            if (ev.Died)
+            {
+                if (ev.DiedOfGas) m.breathDeathsGas++; else m.breathDeathsSmoke++;
+            }
+            SetHediff(p, "RM_EyeSting", eyeIrritant);
+            Hediff lung = SetHediff(p, "RM_SmokeInhalation", Math.Min(1f, dose));
+            if (ev.Died && !p.Dead) p.Kill(null, lung);
+            if (!p.Dead) MaybeAvoid(m, p, t, smoke + gas);
+        }
+
+        private void ReadGear(Pawn p)
+        {
+            float bp = 0f, ep = 0f;
+            if (p.apparel != null)
+            {
+                foreach (Apparel a in p.apparel.WornApparel)
+                {
+                    var ext = a.def.GetModExtension<RM_SmokeProtectionExtension>();
+                    if (ext != null) { bp = Math.Max(bp, ext.breathProtection); ep = Math.Max(ep, ext.eyeProtection); }
+                    else if (a.def.apparel != null && a.def.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Eyes))
+                        ep = Math.Max(ep, 0.5f);
+                }
+                // the native read: the worn gear's toxic environment resistance (a gas mask) stops the lung dose
+                bp = Math.Max(bp, Math.Min(0.95f, p.GetStatValue(StatDefOf.ToxicEnvironmentResistance)));
+            }
+            breathProtection = bp;
+            eyeProtection = ep;
+        }
+
+        private static Hediff SetHediff(Pawn p, string defName, float severity)
+        {
+            HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(defName);
+            if (def == null || p.health == null) return null;
+            Hediff h = p.health.hediffSet.GetFirstHediffOfDef(def);
+            if (severity < 0.01f)
+            {
+                if (h != null) p.health.RemoveHediff(h);
+                return null;
+            }
+            if (h == null) { h = HediffMaker.MakeHediff(def, p); h.Severity = severity; p.health.AddHediff(h); }
+            else h.Severity = severity;
+            return h;
+        }
+
+        /// <summary>An uncommanded pawn's own AI leaves harmful air for the nearest clean, reachable cell.</summary>
+        private void MaybeAvoid(RM_IgnitionMapComponent m, Pawn p, int t, double harm)
+        {
+            if (harm < RM_IgnitionMapComponent.AvoidHarm || lastStage < 1 || p.Drafted || p.Downed || !p.RaceProps.Humanlike) return;
+            Job cur = p.CurJob;
+            if (cur != null && (cur.playerForced || (cur.def == JobDefOf.Goto && lastAvoidTick >= 0 && t - lastAvoidTick < 600))) return;
+            IntVec3 safe = m.CleanAirNear(p);
+            if (!safe.IsValid) return;
+            Job j = JobMaker.MakeJob(JobDefOf.Goto, safe);
+            j.locomotionUrgency = LocomotionUrgency.Jog;
+            p.jobs.StartJob(j, JobCondition.InterruptForced);
+            lastAvoidTick = t;
+        }
+    }
+}

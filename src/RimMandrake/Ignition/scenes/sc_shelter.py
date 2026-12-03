@@ -116,6 +116,9 @@ def collect(s, rd):
             if t != "tE":
                 rd.map_field("%s.%s.port" % (r, t), "portShare", g["door"])
         if t == "t1":
+            for r in OPEN:   # diagnostic, no row: where each door keeper is and what it does (a keeper that left)
+                rd.read("%s.keeper_job" % r, r + "_keeper", "jobs.curJob.def.defName")
+                rd.pos("%s.keeper_at" % r, r + "_keeper")
             for r in ("F", "G", "H"):
                 rd.map_field("%s.material" % r, "smokeMaterial", _geo(r)["hearth"])
             for r in VENT:

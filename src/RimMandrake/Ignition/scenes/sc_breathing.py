@@ -43,7 +43,8 @@ VANILLA_VERIFIED = {"Wall", "BlocksGranite", "Colonist", "Mech_Militor", "Appare
 REFUGE_X = 28
 # pawn -> exposure cell (walkers start 8 cells east of it)
 WALK = {"u": (6, 2), "m": (7, 2), "g": (8, 2), "r": (6, 4), "gu": (9, 9), "wu": (8, 14), "bu": (8, 20), "ou": (6, 26),
-        "cu": (6, 32)}
+        "cu": (21, 32)}   # the clear lane's pawn stands 10+ cells from the overlap field: open-air puffs pass over lane
+                          # walls (plan.md: loose puffs pass overhead), and at x 6 it read 0.05 (repair 2026-12-03)
 HELD = ("u", "m", "g", "gu", "wu", "bu", "ou", "cu")
 MID = {0: 3, 1: 9, 2: 15}
 POLL, WARN_LIMIT, RECOVER_LIMIT, LETHAL_STEP, LETHAL_LIMIT = 150, 6000, 30000, 2500, 60000
@@ -65,7 +66,7 @@ def _stage():
     cast = {p: dict(kind="Colonist", at=(c[0] + 8, c[1]), faction="player") for p, c in WALK.items()}
     cast["l"] = dict(kind="Mech_Militor", at=(9, 2), faction="player")
     cast["w"] = dict(kind="Colonist", at=(11, 5), faction="player")
-    cast["cw"] = dict(kind="Colonist", at=(11, 35), faction="player")
+    cast["cw"] = dict(kind="Colonist", at=(21, 35), faction="player")   # clear air, away from the overlap field
     return th, cast
 
 
