@@ -13282,3 +13282,5 @@
 {"seat":"RUNNER","event":"live","id":"LIVE_RESTORE_UNITS_5B47353D","result":"kept","detail":"sweep: running again","ts":"2026-12-03T07:48:25Z","tsn":1796284105381019356}
 {"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"kept","detail":"sweep: running again","ts":"2026-12-03T07:48:38Z","tsn":1796284118107569835}
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","ts":"2026-12-03T07:48:53Z","tsn":1796284133424938696}
+{"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"broken","detail":"Ops alarm MATURATION_HAND_ACT: maturation.hand_acts_overdue = 1 acts (MEASURED), line > 0","ts":"2026-12-03T07:57:58Z","tsn":1796284678603890458}
+{"seat":"RUNNER","event":"raise","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-03T07:58:09Z","tsn":1796284689776971703}
