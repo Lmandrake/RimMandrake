@@ -576,9 +576,20 @@ RUNNER = r'''
 import importlib.util, os, sys
 spec = importlib.util.spec_from_file_location("treecheck_slots", sys.argv[1]); m = importlib.util.module_from_spec(spec)
 sys.modules["treecheck_slots"] = m; spec.loader.exec_module(m)
-fake = os.environ.get("TCSLOTS_FAKE_LOAD", "under")      # over | under | blind: the load reading the checks see
-m.load_over = lambda: {"over": (True, "fake: 1 min 40.0 on 14 cores, at or over the line of 14"),
-                       "under": (False, None), "blind": (None, "fake: the load average could not be read")}[fake]
+fake = os.environ.get("TCSLOTS_FAKE_LOAD", "under")      # over | under | blind | readings: what the checks see
+if fake == "readings":      # the door's own rule on fake readings "load1,load5,idle fraction,GiB available" (14 cores)
+    l1, l5, idle, mem = (float(x) for x in os.environ["TCSLOTS_FAKE_READINGS"].split(","))
+    os.environ.pop("RM_PUBLISH_LOAD_GATE", None)
+    sys.path.insert(0, os.path.join(os.path.dirname(sys.argv[2]), "rimflow"))
+    import machine_line
+    machine_line.read_local = lambda: {"load1": l1, "load5": l5, "load15": l5, "cores": 14}
+    m._LANE_CFG[:] = [{"machine_load_per_core": 1.0, "alarm_load_per_core": 2.0}]
+    m.read_cpu_idle = lambda: (idle, None)
+    m.read_mem_available = lambda: (mem, None)
+else:
+    m.load_over = m.load_cap = lambda: {"over": (True, "fake: 1 min 40.0 on 14 cores, at or over the line of 14"),
+                                        "under": (False, None),
+                                        "blind": (None, "fake: the load average could not be read")}[fake]
 sys.path.insert(0, sys.argv[2])
 import publish as P
 n, hold = int(sys.argv[4]), sys.argv[5]
@@ -805,6 +816,87 @@ def t_a_load_that_cannot_be_read_is_said_and_the_checks_go_on(tmp):
           "(want 1; %s)" % (len(said), o.strip().splitlines()[-2:]))
 
 
+def readings_run(tmp, readings, publishes=3, n=2, hold=1.0):
+    """`publishes` check runners of `n` checks each start at once, with the machine's check bound at 4, on the fake
+    readings "load1,load5,idle fraction,GiB available" (14 cores; launch line 14, alarm line 28). -> (outputs, events)"""
+    d = probe_dir(tmp)
+    log = os.path.join(tmp, "readings.log")
+    env = dict(os.environ, TCSLOTS_PROBE_LOG=log, PUBLISH_RM_ROOT=tmp, RM_PUBLISH_CHECK_SLOTS="4",
+               TCSLOTS_FAKE_LOAD="readings", TCSLOTS_FAKE_READINGS=readings)
+    env.pop(TS.HELD_ENV, None)
+    env.pop(CHECK_HELD, None)
+    ps = [runner(d, n, hold, env) for _ in range(publishes)]
+    outs = [finish(p, "readings %s" % readings) for p in ps]
+    return outs, events(log)
+
+
+def t_the_door_keeps_slots_of_its_own_while_the_processors_idle(tmp):
+    """Over the launch line and under the alarm line, with the processors mostly idle and memory to spare, the door
+    runs more than one check at once: three publishes waiting, load 20 on 14 cores, 70% idle, 16 GiB available. The
+    idle share over IDLE_FLOOR sizes it: (0.70 - 0.45) x 14 cores = 3.5, so at most 3."""
+    outs, evs = readings_run(tmp, "20,20,0.70,16")
+    top, ends = max_overlap(evs), sum(1 for e in evs if e[1] == "end")
+    check(all("RUNNER GREEN" in o for o in outs) and ends == 6 and 1 < top <= 3,
+          "the-door-keeps-slots-of-its-own-while-the-processors-idle: over the launch line, 70%% idle: %d checks at "
+          "once (want 2 or 3), %d of 6 ended (%s)" % (top, ends, [o.strip().splitlines()[-1:] for o in outs]))
+
+
+def t_at_the_alarm_line_the_door_takes_one_slot(tmp):
+    """At the alarm line (alarm_load_per_core times the cores) the door runs one check at a time, however idle the
+    processors read: load 28 on 14 cores, 70% idle, 16 GiB available."""
+    outs, evs = readings_run(tmp, "28,20,0.70,16", n=1, hold=0.6)
+    top, ends = max_overlap(evs), sum(1 for e in evs if e[1] == "end")
+    check(all("RUNNER GREEN" in o for o in outs) and ends == 3 and top == 1,
+          "at-the-alarm-line-the-door-takes-one-slot: at the alarm line: %d checks at once (want 1), %d of 3 ended"
+          % (top, ends))
+
+
+def t_busy_processors_leave_the_door_one_slot(tmp):
+    """Over the launch line with the processors busy (30% idle, under IDLE_FLOOR) the door runs one check at a time."""
+    outs, evs = readings_run(tmp, "20,20,0.30,16", n=1, hold=0.6)
+    top, ends = max_overlap(evs), sum(1 for e in evs if e[1] == "end")
+    check(all("RUNNER GREEN" in o for o in outs) and ends == 3 and top == 1,
+          "busy-processors-leave-the-door-one-slot: over the launch line, 30%% idle: %d checks at once (want 1), "
+          "%d of 3 ended" % (top, ends))
+
+
+def t_the_door_slots_read_idle_and_memory(tmp):
+    """load_cap's rule on fake readings: under the launch line no load bound; over it, the idle share over IDLE_FLOOR
+    times the cores and the GiB available over MEM_RESERVE_GIB per MEM_PER_CHECK_GIB, the smaller, at least 1; one at
+    the alarm line, and one when processor idle or memory cannot be read (said in why)."""
+    f = getattr(TS, "load_cap", None)
+    if f is None:
+        check(False, "the-door-slots-read-idle-and-memory: treecheck_slots has no load_cap")
+        return
+    saved = os.environ.pop("RM_PUBLISH_LOAD_GATE", None)
+    saved_cfg = list(TS._LANE_CFG)
+    TS._LANE_CFG[:] = [{"machine_load_per_core": 1.0, "alarm_load_per_core": 2.0}]
+    try:
+        def cap(l1, idle, mem):
+            return f(read=lambda: {"load1": l1, "load5": l1, "load15": l1, "cores": 14},
+                     idle=lambda: (idle, None) if idle is not None else (None, "fake: /proc/stat unreadable"),
+                     mem=lambda: (mem, None) if mem is not None else (None, "fake: /proc/meminfo unreadable"))
+        got = {k: cap(*a) for k, a in {"under": (10, 0.9, 16), "idle": (20, 0.70, 16), "very idle": (20, 0.95, 16),
+                                       "mem short": (20, 0.70, 5.5), "mem gone": (20, 0.70, 2),
+                                       "alarm": (28, 0.95, 16), "busy": (20, 0.30, 16),
+                                       "idle blind": (20, None, 16), "mem blind": (20, 0.70, None)}.items()}
+        want = {"under": False, "idle": 3, "very idle": 7, "mem short": 1, "mem gone": 1, "alarm": 1, "busy": 1,
+                "idle blind": 1, "mem blind": 1}
+        bad = {k: (got[k][0], want[k]) for k in want if got[k][0] != want[k] or type(got[k][0]) is not type(want[k])}
+        check(not bad, "the-door-slots-read-idle-and-memory: (got, want) where they differ: %r" % bad)
+        check("unreadable" in (got["idle blind"][1] or "") and "unreadable" in (got["mem blind"][1] or "")
+              and "alarm" in (got["alarm"][1] or ""),
+              "the-door-slots-read-idle-and-memory: why names the cause of a one (%r)"
+              % [got[k][1] for k in ("idle blind", "mem blind", "alarm")])
+        TS._LANE_CFG[:] = [{"machine_load_per_core": 1.0}]
+        check(cap(20, 0.95, 16)[0] == 1 and cap(10, 0.95, 16)[0] is False,
+              "the-door-slots-read-idle-and-memory: with no alarm key the alarm line is the launch line (alarm_line_of), "
+              "so over the launch line the door runs one check at a time")
+    finally:
+        TS._LANE_CFG[:] = saved_cfg
+        os.environ["RM_PUBLISH_LOAD_GATE"] = saved if saved is not None else "0"
+
+
 def t_the_checks_read_the_machine_line(tmp):
     """The gate's reading is the lane's: the larger of the 1 and 5 minute loads against list_dispatch.json
     machine_load_per_core times the cores (machine_line.py). RM_PUBLISH_LOAD_GATE=0 turns it off for one machine."""
@@ -840,7 +932,9 @@ def main():
               t_a_waiting_check_says_so_once_per_interval, t_the_bound_is_sized_from_the_cores,
               t_checks_wait_while_the_machine_is_over_its_line, t_a_publish_always_moves_over_the_line,
               t_under_the_line_the_count_bound_alone_holds, t_a_load_that_cannot_be_read_is_said_and_the_checks_go_on,
-              t_the_checks_read_the_machine_line):
+              t_the_checks_read_the_machine_line, t_the_door_keeps_slots_of_its_own_while_the_processors_idle,
+              t_at_the_alarm_line_the_door_takes_one_slot, t_busy_processors_leave_the_door_one_slot,
+              t_the_door_slots_read_idle_and_memory):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:
             t(tmp)
@@ -875,17 +969,27 @@ PLANTS = [
     ("bound-not-from-cores", "the-bound-is-sized-from-the-cores",
      '    dflt = max(2, (os.cpu_count() or 4) // 2)', '    dflt = 32'),
     ("load-ignored", "checks-wait-while-the-machine-is-over-its-line",
-     '                if ahead == 0 and not (over and self._holders()):', '                if ahead == 0:'),
+     '                if ahead == 0 and (cap is None or len(self._holders()) < cap):', '                if ahead == 0:'),
     ("load-holds-alone", "a-publish-always-moves-over-the-line",
-     '                if ahead == 0 and not (over and self._holders()):', '                if ahead == 0 and not over:'),
+     '                if ahead == 0 and (cap is None or len(self._holders()) < cap):', '                if ahead == 0 and cap is None:'),
     ("load-holds-under-the-line", "under-the-line-the-count-bound-alone-holds",
-     '                if ahead == 0 and not (over and self._holders()):',
+     '                if ahead == 0 and (cap is None or len(self._holders()) < cap):',
      '                if ahead == 0 and not self._holders():'),
     ("blind-said-per-check", "a-load-that-cannot-be-read-is-said-and-the-checks-go-on",
      '            first = self.throttle.first_blind() if self.throttle is not None else not self.blind_said',
      '            first = True'),
     ("load-switch-inverted", "the-checks-read-the-machine-line",
      '    if os.environ.get(LOAD_GATE_ENV, "").strip() == "0":', '    if os.environ.get(LOAD_GATE_ENV, "").strip() != "0":'),
+    ("door-cap-always-one", "the-door-keeps-slots-of-its-own-while-the-processors-idle",
+     '    k = max(1, min(int(round(', '    k = 1 or max(1, min(int(round('),
+    ("alarm-line-ignored", "at-the-alarm-line-the-door-takes-one-slot",
+     '    if max(r["load1"], r["load5"]) >= alarm:', '    if False:'),
+    ("idle-ignored", "busy-processors-leave-the-door-one-slot",
+     'int(round((i - IDLE_FLOOR) * r["cores"], 6))', 'int(r["cores"])'),
+    ("memory-ignored", "the-door-slots-read-idle-and-memory",
+     'int(round((g - MEM_RESERVE_GIB) / MEM_PER_CHECK_GIB, 6))', '99'),
+    ("blind-idle-unbounded", "the-door-slots-read-idle-and-memory",
+     '        return 1, "%s; the processor idle share could not be read', '        return 9, "%s; the processor idle share could not be read'),
 ]
 UNPLANT_DROP = ('            os.close(self.fd)                            # closing releases the flock\n',
                 '            os.close(self.fd)\n            os.unlink(self.mpath)\n')

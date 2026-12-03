@@ -30,9 +30,13 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   nothing stops a check that runs. (`selftest_scene_library.py` had over 15 copies live on 2026-11-29, and one copy ran
   as 9 processes on Archmagi at 1:52 AM PST 2026-11-30.)
 - **a-load-line-that-lags.** The reading is the larger of the 1 and 5 minute load averages, as the lane reads it. The
-  5 minute average stays over the line for some minutes after the load falls, and during that time the door runs one
-  check at a time. A burst of checks that start in the same second, before the average rises, is bounded only by
-  `checks_n()`.
+  5 minute average stays over the line for some minutes after the load falls, and during that time the door runs at
+  most its own slots (`load_cap`). A burst of checks that start in the same second, before the average rises, is
+  bounded only by `checks_n()`.
+- **an-idle-reading-that-lags.** One processor idle reading (`IDLE_SAMPLE_S` of `/proc/stat`) serves every check of a
+  publish for `IDLE_KEEP_S`. Checks that start inside that time do not see each other in it; they are bounded by the
+  cap that the reading gave, never by more. Idle and memory are this VM's (WSL2) view: a live game on Windows is not
+  in them, and only the load line and the alarm line see its effect on the VM.
 - **checks-outside-the-door.** `run_selftests.py` and a test that a helper runs by hand do not take a check slot.
 - **other-disk-load.** The gate counts only door checks. The pool monitor's `find` scans, builds and live games are
   not in it.
@@ -114,9 +118,10 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
 - **the-bound-is-sized-from-the-cores.** With no setting, `checks_n()` is half the machine's cores, at least 2 (7 on
   Archmagi's 14 cores). `RM_PUBLISH_CHECK_SLOTS` sets another number for one machine.
 - **checks-wait-while-the-machine-is-over-its-line.** Item: `RIMMANDRAKE_PACE_PUBLISH_CHECKS_BY_MACHINE_LOAD_READ_37`.
-  While the machine's load is at or over its line and a check of any publish holds a check slot, a check takes no free
-  check slot. It waits, and its waiting line names the load and the line. So over the line the machine's door runs
-  one check at a time. Measured failure: Archmagi, 1:52 AM PST 2026-11-30, load 37.6 (1 min) and 28.6 (5 min) on 14
+  While the machine's load is at or over its line and as many checks of any publishes hold a check slot as the
+  door's own slots (`load_cap`, below), a check takes no free check slot. It waits, and its waiting line names the
+  load, the line and that number. With one slot of its own (the case this test plants), the door runs one check at a
+  time. Measured failure: Archmagi, 1:52 AM PST 2026-11-30, load 37.6 (1 min) and 28.6 (5 min) on 14
   cores against a line of 14, with five publishes at once and their pipeline checks the top processes;
   `OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL` rang three times that night.
 - **a-publish-always-moves-over-the-line.** While the load is over the line and no check of any publish holds a check
@@ -125,6 +130,27 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   `checks_n()` slots, as before the load reading.
 - **a-load-that-cannot-be-read-is-said-and-the-checks-go-on.** A load or a line that cannot be read is no verdict. The
   publish says so once (`the machine's load line did not look (<why>)`) and its checks run on the count bound alone.
+- **the-door-keeps-slots-of-its-own-while-the-processors-idle.** Item:
+  `RIMMANDRAKE_FIX_DOOR_STARVED_BY_LOAD_LINE_PROCESSORS_IDLE`. Over the launch line and under the alarm line, with the
+  processors measured mostly idle and memory to spare, the door runs more than one check at once: three publishes
+  waiting, load 20 on 14 cores, 70% idle, 16 GiB available, read 2 or 3 at once (the rule gives 3). Measured failure:
+  Archmagi, 3:21 PM PST 2026-12-02, load 12 to 17 on 14 cores, at or over the line of 14; `vmstat` read 64 to 71
+  percent idle and `/proc/pressure/cpu` some avg300 7.26; ten landings waited, two publishes held the one running
+  check slot 46 and 50 minutes. The ticket lane fills the machine to the same line, and the load average counts short
+  timed jobs and waits on D: as if they were processor work, so the door was throttled most when most runs waited to
+  land.
+- **at-the-alarm-line-the-door-takes-one-slot.** At or over the alarm line (`machine_line.alarm_line_of`:
+  `alarm_load_per_core` times the cores, or the launch line when that key is absent), read as the larger of the 1 and 5
+  minute loads, the door runs one check at a time, however idle the processors read. Danger guarded: Archmagi,
+  2026-11-29, load 37 to 50 for hours, `rm` on D: returned ENOMEM and timing tests read false reds at 50.
+- **busy-processors-leave-the-door-one-slot.** Over the launch line with the processors at or under `IDLE_FLOOR`
+  idle (30% in the test), the door runs one check at a time.
+- **the-door-slots-read-idle-and-memory.** `load_cap(read, idle, mem)` is the rule. Under the launch line: `False`, the
+  count bound alone. A load or a line that cannot be read: `None` (said once, as above). Over the launch line: 1 at
+  the alarm line, 1 when the processor idle share or the available memory cannot be read (its `why` names the cause),
+  else the smaller of `int((idle - IDLE_FLOOR) x cores)` and `int((GiB available - MEM_RESERVE_GIB) /
+  MEM_PER_CHECK_GIB)`, at least 1. Idle is `/proc/stat`'s idle time (iowait is not idle) over `IDLE_SAMPLE_S`;
+  memory is `/proc/meminfo` MemAvailable. Under the door's flag a live read of either raises TEST READ LIVE STATE.
 - **the-checks-read-the-machine-line.** The reading is the lane's: the larger of the 1 and 5 minute load averages
   against `list_dispatch.json` `machine_load_per_core` times the cores (`machine_line.over_line`, the reading of
   `list_dispatch.machine_load` and of a hand launch's hold). `RM_PUBLISH_LOAD_GATE=0` turns the reading off for one
@@ -168,13 +194,32 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
     `publish.py` change drops from 228 to 102 tests). `selftest_conductor_authority.py`, the slowest test, drops from
     196 s to 64 s.
   - SLOTS stays 2. This measurement shows a long line, not a disk that two runs at once saturate.
-- **The load line** is `list_dispatch.json` `machine_load_per_core` times the cores, the lane's own line; this page adds
-  no number. Its danger and evidence are in `_machine_load_per_core_doc` there.
+- **The load line** is `list_dispatch.json` `machine_load_per_core` times the cores, the lane's own line, and the alarm
+  line is `alarm_load_per_core` times the cores; this page adds no number to either. Their danger and evidence are in
+  `_machine_load_per_core_doc` there.
+- **`IDLE_FLOOR = 0.45`**: the door takes no slot of its own that its reading says would bring processor idle under
+  45%. Danger: the door pushes the machine towards the 2026-11-29 state. Evidence: on Archmagi, 2026-12-02, the
+  Conductor's stopgap at 1.5 per core let the 1 minute load reach 26.8 with processor idle about 45 percent, and the
+  Conductor stepped the line back to 1.25 (acts `ct_000553`, `ct_000554`). At the failure's measured 64 to 71 percent
+  idle on 14 cores the rule gives 2 or 3 slots; at 62 percent (5:50 PM PST, read by `read_cpu_idle`), 2.
+- **`MEM_PER_CHECK_GIB = 1`, `MEM_RESERVE_GIB = 4`.** Danger: 2026-11-29, `rm` on D: returned ENOMEM under load.
+  Evidence: Archmagi 5:48 PM PST 2026-12-02, 33 selftest processes under about 12 publishes held 1726 MiB of resident
+  memory, the largest 275 MiB; MemAvailable read 16.3 of 27.4 GiB with 7.0 GiB of swap in use. A check is given 1 GiB
+  (about 3.6 times the largest process), and 4 GiB (about 15 percent of the memory) stays free. At that reading memory
+  allows 12 slots, so idle decides.
+- **`IDLE_SAMPLE_S = 1`, `IDLE_KEEP_S = 5`.** Not limits: the window of one idle reading and how long it is reused. Nothing
+  ends on them.
 - **`SAY_S = 30`**. Not a limit: the interval of the waiting line. The wait goes on.
 - **The wait itself has no limit.** It is a guard on progress: the line moves while the holders live, and each holder's
   work is bounded by the limits named above.
 
 ## PROOF
+
+- 2026-12-02, Archmagi (`RIMMANDRAKE_FIX_DOOR_STARVED_BY_LOAD_LINE_PROCESSORS_IDLE`): on the code before `load_cap`,
+  `the-door-keeps-slots-of-its-own-while-the-processors-idle` was red (1 check at once, want 2 or 3) and
+  `the-door-slots-read-idle-and-memory` was red (no `load_cap`); the alarm and busy cases were green, as they must be.
+  On the fix all four are green, the whole selftest is green, and `--mutants` caught 18 of 18 plants, among them
+  `door-cap-always-one`, `alarm-line-ignored`, `idle-ignored`, `memory-ignored` and `blind-idle-unbounded`.
 
 - 2026-11-24 10:28 PM PST, Archmagi: four `./publish` runs of trivial commits, from four scratch clones, started at
   once (`evidence/proof4.py`, timeline in `evidence/proof4.json`). All four printed `PUBLISHED`. At most 2 of them held a

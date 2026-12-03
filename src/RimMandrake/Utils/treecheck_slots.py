@@ -10,10 +10,13 @@ The same line, per check: check_slot(root, what) holds one of checks_n() machine
 check, so the checks of every publish on the machine (the slot holders', the text door's, a red test's re-runs) are
 live at most checks_n() at a time. One publish's checks share one Throttle, so its waiting line is said once per SAY_S.
 
-The same line reads the machine's load (load_over: machine_line.py, list_dispatch.json machine_load_per_core times the
-cores, the lane's own line): while the load is at or over the line, a check takes no free slot while another check of any
-publish holds one. So over the line the machine's door runs one check at a time, and with no check running a publish
-always starts one. RM_PUBLISH_LOAD_GATE=0 turns the load reading off for one machine.
+The same line reads the machine's load (load_cap: machine_line.py, list_dispatch.json machine_load_per_core times the
+cores, the lane's own line). Under the line only the count bound holds. At or over it, the door keeps check slots of its
+own, sized from measured processor idle and available memory (the load average counts short ticks and waits on D: as
+processor work): the idle share over IDLE_FLOOR times the cores, and the GiB available over MEM_RESERVE_GIB per
+MEM_PER_CHECK_GIB, the smaller, at least 1. At or over the alarm line (alarm_load_per_core), or with idle or memory
+unreadable, that is one check at a time. With no check running a publish always starts one. RM_PUBLISH_LOAD_GATE=0
+turns the load reading off for one machine.
 
 Page: design/specs/2026-11-24-treecheck-slots/boundary.md (LIMITS names the danger and the measurement of SLOTS and of
 checks_n).
@@ -44,6 +47,23 @@ CHECK_HELD_ENV = "RM_PUBLISH_CHECK_SLOT_HELD"   # in a check's env: its own door
 LOAD_GATE_ENV = "RM_PUBLISH_LOAD_GATE"          # "0": this machine's check line does not read the load
 _LANE_CFG = []                                  # list_dispatch.json, read once per process
 
+# budget: danger=over the launch line the door ran one check at a time while the processors were two-thirds idle, and
+# budget: ten landings waited (RIMMANDRAKE_FIX_DOOR_STARVED_BY_LOAD_LINE_PROCESSORS_IDLE, Archmagi 3:21 PM PST 2026-12-02:
+# budget: load 12-17 on 14 cores, vmstat 64-71% idle, slot held 46 and 50 min); evidence of the floor=at 1.5 per core the
+# budget: 1 min load reached 26.8 and idle fell to about 45% (the Conductor stepped back to 1.25): the door takes no slot
+# budget: of its own that its reading says would drive idle under that state
+IDLE_FLOOR = 0.45
+IDLE_SAMPLE_S = 1.0     # budget: ends no work: the window over which /proc/stat's idle share is measured
+IDLE_KEEP_S = 5.0       # budget: ends no work: a reading is reused this long; takes in that time are bounded by the cap
+# budget: danger=2026-11-29, load 37-50 for hours, rm on D: returned ENOMEM; evidence=Archmagi 5:48 PM PST 2026-12-02:
+# budget: 33 selftest processes under about 12 publishes held 1726 MiB, the largest 275 MiB; MemAvailable 16.3 of 27.4
+# budget: GiB, 7.0 GiB of swap in use. A check is given 1 GiB (about 3.6x the largest process), and 4 GiB (about 15% of
+# budget: the memory) stays free for the games and the runs
+MEM_PER_CHECK_GIB = 1.0
+MEM_RESERVE_GIB = 4.0
+_IDLE = {"at": None, "val": (None, "not read yet")}
+_IDLE_LOCK = threading.Lock()
+
 
 def load_over(read=None):
     """-> (over, why) for the check line: over is True while the machine's load is at or over its line
@@ -66,6 +86,89 @@ def load_over(read=None):
         except (OSError, ValueError) as e:
             return None, "list_dispatch.json could not be read: %s" % e
     return ML.over_line((read or ML.read_local)(), _LANE_CFG[0])
+
+
+def _refuse_live(what):
+    try:
+        import test_process
+    except ImportError:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow"))
+        import test_process
+    test_process.refuse_live_read(what)
+
+
+def _cpu_times():
+    with open("/proc/stat", encoding="ascii") as fh:
+        f = fh.readline().split()
+    if not f or f[0] != "cpu":
+        raise ValueError("the first line of /proc/stat is not the cpu line")
+    v = [int(x) for x in f[1:9]]            # user nice system idle iowait irq softirq steal
+    return v[3], sum(v)
+
+
+def read_cpu_idle(sample_s=None):
+    """-> (idle fraction, None), or (None, why) when it cannot be read: the share of processor time that was idle
+    (iowait not counted as idle) over IDLE_SAMPLE_S, from /proc/stat. One reading serves every thread for IDLE_KEEP_S.
+    Under the door's flag (test_process.DOOR_MARK) a live read raises TEST READ LIVE STATE."""
+    _refuse_live("the processor idle share (/proc/stat)")
+    with _IDLE_LOCK:
+        now = time.monotonic()
+        if _IDLE["at"] is not None and now - _IDLE["at"] < IDLE_KEEP_S:
+            return _IDLE["val"]
+        try:
+            i0, t0 = _cpu_times()
+            time.sleep(IDLE_SAMPLE_S if sample_s is None else sample_s)
+            i1, t1 = _cpu_times()
+            val = ((i1 - i0) / float(t1 - t0), None) if t1 > t0 else (None, "no processor time passed in /proc/stat")
+        except (OSError, ValueError, IndexError) as e:
+            val = (None, "/proc/stat could not be read: %s" % e)
+        _IDLE["at"], _IDLE["val"] = time.monotonic(), val
+        return val
+
+
+def read_mem_available():
+    """-> (GiB available, None) from /proc/meminfo MemAvailable, or (None, why). Under the door's flag a live read
+    raises TEST READ LIVE STATE."""
+    _refuse_live("the available memory (/proc/meminfo)")
+    try:
+        with open("/proc/meminfo", encoding="ascii") as fh:
+            for ln in fh:
+                if ln.startswith("MemAvailable:"):
+                    return int(ln.split()[1]) / 1048576.0, None
+    except (OSError, ValueError, IndexError) as e:
+        return None, "/proc/meminfo could not be read: %s" % e
+    return None, "/proc/meminfo has no MemAvailable line"
+
+
+def load_cap(read=None, idle=None, mem=None):
+    """-> (cap, why) for the check line. cap: False under the line (or the reading off, LOAD_GATE_ENV=0): the count bound
+    alone; None when the load or the line could not be read (why says which); else an int >= 1, the most door checks
+    that may run at once: 1 at or over the alarm line (machine_line.alarm_line_of, the larger of the 1 and 5 minute
+    loads) or when idle or memory cannot be read, else the smaller of int((idle - IDLE_FLOOR) x cores) and
+    int((GiB available - MEM_RESERVE_GIB) / MEM_PER_CHECK_GIB), at least 1. read, idle, mem: stand-ins for
+    machine_line.read_local, read_cpu_idle and read_mem_available."""
+    over, why = load_over(read=read)
+    if over is not True:
+        return over, why
+    import machine_line as ML               # load_over put it on the path
+    r = (read or ML.read_local)()
+    if "could_not_look" in r:
+        return None, r["could_not_look"]
+    alarm, _per, why_a = ML.alarm_line_of(r["cores"], _LANE_CFG[0])
+    if alarm is None:
+        return 1, "%s; the alarm line could not be read (%s), so one check at a time" % (why, why_a)
+    if max(r["load1"], r["load5"]) >= alarm:
+        return 1, "%s; at or over the alarm line of %g, so one check at a time" % (why, alarm)
+    i, why_i = (idle or read_cpu_idle)()
+    if i is None:
+        return 1, "%s; the processor idle share could not be read (%s), so one check at a time" % (why, why_i)
+    g, why_m = (mem or read_mem_available)()
+    if g is None:
+        return 1, "%s; the available memory could not be read (%s), so one check at a time" % (why, why_m)
+    # round(.., 6): (0.95 - 0.45) x 14 is 6.9999... in floating point, and is 7 slots
+    k = max(1, min(int(round((i - IDLE_FLOOR) * r["cores"], 6)), int(round((g - MEM_RESERVE_GIB) / MEM_PER_CHECK_GIB, 6))))
+    return k, "%s; the processors are %d%% idle and %.1f GiB is available, so at most %d check%s at once" % (
+        why, round(i * 100), g, k, "" if k == 1 else "s")
 
 
 def slots_n():
@@ -133,7 +236,8 @@ class Gate:
         """held_env: the variable a holder sets in its process (so its children pass at once), or None for a gate one
         thread of many holds (check_slot: the holder passes its children the variable itself). throttle: a Throttle
         shared by the gates of one publish, so they say one line between them. load: None, or a callable -> (over,
-        why) (load_over): while over, the gate takes no free slot while another slot is held."""
+        why) (load_cap): over is False (no load bound), None (could not look: said once), True (1) or an int k: the
+        gate takes no free slot while k slots are held."""
         self.root, self.n = root, n if n is not None else slots_n()
         self.say_s, self.poll_s, self.out = say_s, poll_s, out or sys.stderr
         self.held_env, self.noun, self.throttle, self.load = held_env, noun, throttle, load
@@ -184,10 +288,10 @@ class Gate:
         return out
 
     def _read_load(self):
-        """-> the load's why while it is at or over the line, else None. A reading that cannot be had is said once
-        (once per publish when the gates share a Throttle) and holds nothing."""
+        """-> (cap, why): cap None (no load bound) or the most slots that may be held at once, and the load's why. A
+        reading that cannot be had is said once (once per publish when the gates share a Throttle) and holds nothing."""
         if self.load is None:
-            return None
+            return None, None
         try:
             over, why = self.load()
         except Exception as e:  # noqa: BLE001 - a reader that broke could not look; the checks go on
@@ -198,8 +302,10 @@ class Gate:
             if first:
                 print("publish: the machine's load line did not look (%s); the checks run on the %s bound alone"
                       % (why, self.noun), file=self.out, flush=True)
-            return None
-        return (why or "at or over the line") if over else None
+            return None, None
+        if over is False:
+            return None, None
+        return max(1, int(over)), why or "at or over the line"
 
     def take(self, what="tree checks"):
         if self.fd is not None or (self.held_env and os.environ.get(self.held_env)):
@@ -220,9 +326,9 @@ class Gate:
             while self.fd is None:
                 live = self._live_tickets(qdir, mine)
                 ahead = live.index(mine) if mine in live else 0
-                over = self._read_load()
-                # over the machine's load line, a free slot is taken only when no slot is held: one check at a time
-                if ahead == 0 and not (over and self._holders()):
+                cap, over = self._read_load()
+                # over the machine's load line, a free slot is taken only while fewer than cap slots are held
+                if ahead == 0 and (cap is None or len(self._holders()) < cap):
                     for p in self._slot_paths():
                         fd = _try_lock(p, keep=True)
                         if fd != HELD:
@@ -238,8 +344,8 @@ class Gate:
                 now = time.monotonic() - began
                 if said is None or now >= said + self.say_s:
                     h = self._holders()
-                    tail = ("; the machine's load is at or over its line (%s), so no %s is taken while one is "
-                            "held" % (over, self.noun)) if over else ""
+                    tail = ("; the machine's load is at or over its line (%s), so no %s is taken while %d %s "
+                            "held" % (over, self.noun, cap, "is" if cap == 1 else "are")) if cap is not None else ""
                     if self.say("waiting %d s for a %s, %d ahead, %d running (%s); the %s start when one frees%s"
                                 % (now, self.noun, ahead, len(h), ", ".join("pid " + x for x in h) or "none", what,
                                    tail)):
@@ -281,13 +387,13 @@ class Gate:
 def check_slot(root, what, throttle=None, load=None):
     """Hold one of the machine's checks_n() check slots under `root` for the with block (one door check). Waits first
     come first served, with no time limit; passes at once inside a held check slot (CHECK_HELD_ENV set: a check's own
-    fixture publish). While the machine's load is at or over its line (load, default load_over), it takes a free slot
-    only when no check slot is held. The holder puts CHECK_HELD_ENV in its check's env itself. Thread-safe: each call is its own gate."""
+    fixture publish). While the machine's load is at or over its line (load, default load_cap), it takes a free slot
+    only while fewer check slots than load_cap's cap are held. The holder puts CHECK_HELD_ENV in its check's env itself. Thread-safe: each call is its own gate."""
     if os.environ.get(CHECK_HELD_ENV):
         yield
         return
     g = Gate(root, n=checks_n(), held_env=None, noun="check slot", throttle=throttle,
-             load=load if load is not None else load_over)
+             load=load if load is not None else load_cap)
     try:
         g.take("checks of this publish (next: %s)" % what)
         yield
