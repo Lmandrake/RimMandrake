@@ -1,0 +1,2 @@
+When an outcome check or a note names a full commit sha, paste it from git rev-parse output in the same command. A full sha typed from its short prefix is a made-up value: the check 'merge-base --is-ancestor <sha>' then fails forever and no tick can close the item (2026-12-03, RIMMANDRAKE_LAND_FLEET_NAMES_STUCK_ON_READONLY_KEY; repaired with rimflow effect --check).
+item: RIMMANDRAKE_NAME_FLEET_JOBS_IN_WORDS_NEVER_BARE_ID
