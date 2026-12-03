@@ -52,6 +52,7 @@ def cut_key(src: Path, dst: Path) -> None:
     corners = [px[3], px[(w - 1) * 4 + 3], px[(h - 1) * w * 4 + 3],
                px[(h * w - 1) * 4 + 3]]
     if max(corners) == 0:
+        dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
         print(f"note: {src.name} already has alpha - copied, not keyed")
         return
@@ -81,7 +82,7 @@ def build(slug: str) -> int:
             return 2
         cutf = raw / f"{slug}_{facing}_cut.png"
         if not cutf.exists():
-            run(CHROMA, "--input", src, "--out", cutf)
+            cut_key(src, cutf)
         run(HERE / "seafit.py", "--input", cutf,
             "--out", out / f"{slug}_{facing}.png", "--canvas", n)
 
