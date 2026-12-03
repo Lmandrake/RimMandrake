@@ -1908,3 +1908,10 @@ Outcome: CLEAN
 - what: Read all four files whole against `validate_quest.py`, `findings_judge_retry.py`, `findings_judge.sh`, and `mutate_explosivegrowth_fuzz.py` (none has its own boundary page). Ran `selftest_validate_quest.py` (`PASS: 12 cases, 0 failed`), `lint_explosivegrowth_defs.py --quiet` (`0 ERROR, 0 WARN`) and `--plant-check` (`8/8 planted defects caught` plus `defName` children and cross-roster contradiction checks), `selftest_findings_judge_retry.py` (`ALL PASS`, portable UTC due time and direct import without `ImportError` skip), and `selftest_mutation_journal.py` (`RESULT: PASS (0 failure(s))`, SIGKILL recovery, post-kill edit preservation, and 40/40 mutation anchors). Marked all four clean.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_A51FD819BD_WITH_FRESH_EYES   2026-12-03 01:18 PST
+- files: src/RimMandrake/Utils/modcheck/status.py, src/RimMandrake/Utils/modcheck/selftest_record.py
+- result: CLEAN
+- what: Read `status.py` and `selftest_record.py` whole. Verified `declare_minor` requires a prior passing step 4 at the entry's prior GREEN hash before advancing `step4.mod_hash`, `check` hashes a GREEN step-4 mod once and passes `current_hash` to `step4_live`, and all selftests pass (`selftest_record.py`, `selftest_status_unmeasured.py`, `selftest_reuse.py`, `selftest_northstar.py`, all rc 0). Marked both clean.
+- landed: main
+- machine: nothing
