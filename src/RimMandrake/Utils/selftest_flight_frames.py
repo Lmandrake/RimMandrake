@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """selftest_flight_frames - the flapping-bird judge (flight_frames.py) on hand-made series. No game, no picture.
 
-RIMMANDRAKE_BUILD_FLIGHT_PROBES_STATE_AND_FRAME_NO_PICTURES. Eight checks:
+RIMMANDRAKE_BUILD_FLIGHT_PROBES_STATE_AND_FRAME_NO_PICTURES and RIMMANDRAKE_CLASSIFY_FLIGHT_FRAME_GAPS_OFF_CAMERA. Ten
+checks:
   1. a full flight passes (the series is read through the track names that scene_cond.flight() records);
   2. a skipped state fails;
   3. a flip-book that repeats one frame fails;
@@ -9,7 +10,9 @@ RIMMANDRAKE_BUILD_FLIGHT_PROBES_STATE_AND_FRAME_NO_PICTURES. Eight checks:
   5. a landing that keeps a flying picture fails;
   6. a bird still in the air at the limit is not judged (and does not spoil another bird's pass);
   7. "no bird took off" is an allowed miss;
-  8. the asset audit names a missing texture.
+  8. the asset audit names a missing texture;
+  9. an unavailable frame read is not a wrong frame (the probe's `unbound`: the body node was not built, off camera);
+ 10. a flight whose frames were never seen for one whole loop is not judged.
 Checks 2 to 5 and 8 are planted faults: each must be seen red. The hold pattern below is written out by hand from the
 game's code (frame 0 for 1 tick, each middle frame for tpf ticks, the last frame for 3*tpf-1), not computed by the
 module under test. Exit 0 all pass, 1 a failure.
@@ -75,7 +78,9 @@ def t_a_full_flight_passes():
     names = [t.name for t in tracks]
     frames = [(r["tick"], {t.name: {"st": "ok", "v": r[f]} for t, f in zip(tracks, F.FIELDS)}, {}) for r in good]
     probes_ok = all(isinstance(t, scene_cond.ProbeTrack) and t.probe["pawn"] == "Chicken101" for t in tracks) \
-        and sorted(t.probe["p"] for t in tracks) == sorted(F.PROBE_OF.values())
+        and sorted(t.probe["p"] for t in tracks) == sorted(F.PROBE_OF[f] for f in F.FIELDS + F.CONTEXT) \
+        and {(t.probe["p"], t.probe.get("f")) for t in tracks} >= {("pawn.pos", "x"), ("pawn.pos", "z"),
+                                                                 ("pawn.anim.in_view", None)}
     v1 = F.judge_bird(F.series_from_frames(frames, "Chicken101"), CHICKEN)
     fem_prefix = "Things/Pawn/Animal/Chicken/Chicken_f_Flying_"
     dimorphic = dict(CHICKEN, female=fem_prefix)
@@ -85,7 +90,7 @@ def t_a_full_flight_passes():
         if r["state"] == "Flying":
             r["texpath"] = r["texpath"].replace(fem_prefix, PREFIX)
     vm = F.judge_bird(mixed, dimorphic)
-    check(probes_ok and len(set(names)) == 8 and v1["verdict"] == F.PASS and F.outcome({"b": v1}) == "SUCCESS"
+    check(probes_ok and len(set(names)) == len(F.FIELDS) + len(F.CONTEXT) and v1["verdict"] == F.PASS and F.outcome({"b": v1}) == "SUCCESS"
           and vf["verdict"] == F.PASS and vm["verdict"] == F.FAIL and "TEXPATH" in codes(vm),
           "a full flight passes", (names, v1["verdict"], vf["verdict"], vf["faults"][:2], codes(vm)))
 
@@ -214,6 +219,54 @@ def _audit_in_a_clone_without_pictures(kind):
         return F.audit(kind, F.textures_roots(os.path.join(repo, "Mod")))
 
 
+def _off_camera(rows, ticks, st="unbound"):
+    """Frame reads as the probe gives them for a pawn that was not drawn (off camera): status `unbound`, no value.
+    st="ok" plants the old probe's blank strings instead, which are a wrong frame."""
+    frames = []
+    for r in rows:
+        values = {F.track_name("Bird1", f): {"st": "ok", "v": r[f]} for f in F.FIELDS}
+        values[F.track_name("Bird1", "in_view")] = {"st": "ok", "v": r["tick"] not in ticks}
+        if r["tick"] in ticks:
+            for f in ("graphic", "texpath"):
+                values[F.track_name("Bird1", f)] = {"st": st, "v": "" if st == "ok" else None}
+        frames.append((r["tick"], values, {}))
+    return F.series_from_frames(frames, "Bird1")
+
+
+def t_an_unavailable_frame_read_is_not_a_wrong_frame():
+    """an unavailable frame read is not a wrong frame: frames off camera for 15 of each 18 ticks of one loop, and for
+    a long stretch, judge PASS on the frames that were seen; the same ticks as blank ok strings are FRAME"""
+    good = flight(flying=120)
+    t0 = min(r["tick"] for r in good if r["anim"])
+    # one whole loop sees only its last frame (anim ticks 15..17): a judge that counts unseen ticks reads FROZEN
+    dark = set(range(t0 + 36, t0 + 36 + 15)) | set(range(t0 + 100, t0 + 160))
+    v = F.judge_bird(_off_camera(good, dark), CHICKEN)
+    fl = v["flights"][0]
+    blank = F.judge_bird(_off_camera(good, dark, st="ok"), CHICKEN)
+    check(v["verdict"] == F.PASS and not v["faults"] and fl.get("frames_unavailable") == len(dark)
+          and fl.get("frames_unavailable_in_view") == 0
+          and blank["verdict"] == F.FAIL and "FRAME" in codes(blank),
+          "an unavailable frame read is not a wrong frame", (v["verdict"], codes(v), fl, codes(blank)))
+
+
+def t_a_flight_never_seen_for_one_loop_is_not_judged():
+    """a flight whose frames were never seen for one whole loop is not judged (COULD NOT LOOK), and a state fault in
+    that flight still fails it"""
+    good = flight()
+    air = {r["tick"] for r in good if r["anim"]}
+    v = F.judge_bird(_off_camera(good, air), CHICKEN)
+    gappy = {t for t in air if t % 10}                  # never 18 seen ticks in a row
+    vg = F.judge_bird(_off_camera(good, gappy), CHICKEN)
+    skip = flight()
+    for r in skip:
+        if r["state"] == "Landing":
+            r["state"], r["lerp"] = "Flying", 0
+    vs = F.judge_bird(_off_camera(skip, air), CHICKEN)
+    check(v["verdict"] == F.NOT_JUDGED and F.outcome({"b": v}) == "COULD NOT LOOK"
+          and vg["verdict"] == F.NOT_JUDGED and vs["verdict"] == F.FAIL and "STATE_SKIP" in codes(vs),
+          "a flight never seen for one whole loop is not judged", (v["verdict"], v["flights"], vg["verdict"], codes(vs)))
+
+
 def main():
     t_a_full_flight_passes()
     t_a_skipped_state_fails()
@@ -223,7 +276,9 @@ def main():
     t_a_bird_still_in_the_air_at_the_limit_is_not_judged()
     t_no_bird_took_off_is_an_allowed_miss()
     t_the_asset_audit_names_a_missing_texture()
-    print("flight frames selftest: %s" % ("FAIL %d" % len(FAILS) if FAILS else "8 checks passed"))
+    t_an_unavailable_frame_read_is_not_a_wrong_frame()
+    t_a_flight_never_seen_for_one_loop_is_not_judged()
+    print("flight frames selftest: %s" % ("FAIL %d" % len(FAILS) if FAILS else "10 checks passed"))
     return 1 if FAILS else 0
 
 

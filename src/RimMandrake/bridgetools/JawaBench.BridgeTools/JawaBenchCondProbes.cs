@@ -18,7 +18,9 @@
 //   isSourceCell; pawn.pos = jawa/pawn_get position. prove_cond_probes.py compares them live.
 // - ring.count is RINGPROBES_WIRE_EVENT_CURSORS and is refused at bind here.
 // - pawn.flight.* and pawn.anim.* read the flight tracker's private state and the flip-book frame the game selects
-//   (reflection reads only; the judge of a recorded series is Utils/flight_frames.py).
+//   (reflection reads only; the judge of a recorded series is Utils/flight_frames.py). A frame read while an animation
+//   plays and the body node is not built reads unbound, not "": the tree is rebuilt only when the pawn is drawn, and
+//   the game draws only what the camera sees. pawn.anim.in_view says whether the camera's cull rect holds the pawn.
 // - No job reads pawn.job def "" and id -1 (ok): having no job is a state, not an unknown.
 // - pawn.* and thing.* follow their subject wherever it is: p.MapId pins the spatial and map probes only (spec §1.2);
 //   pawn.map says which map the pawn is on.
@@ -208,6 +210,7 @@ namespace JawaBench.BridgeTools
                 case "pawn.anim.graphic":
                 case "pawn.anim.texpath":
                 case "pawn.anim.facing":
+                case "pawn.anim.in_view":
                     return BindFlight(p, out why);
                 case "ring.count":
                     why = "ring.count is not wired yet (RINGPROBES_WIRE_EVENT_CURSORS)";
@@ -369,13 +372,19 @@ namespace JawaBench.BridgeTools
             typeof(Pawn_FlightTracker).GetField("lerpTick", BindingFlags.NonPublic | BindingFlags.Instance);
         static readonly string[] FacingWords = { "north", "east", "south", "west" };
 
-        /// <summary>The body node's selected graphic state, or null when no animation drives it.</summary>
-        static GraphicStateDef SelectedState(Pawn pawn)
+        /// <summary>Why the selected frame cannot be read now, or null (node set) when it can. PawnRenderer.SetAnimation
+        /// empties the node lookup (PawnRenderTree.SetDirty); only a draw rebuilds it, and DynamicDrawManager draws only
+        /// things inside the camera view. A missing body node is an unavailable read, never a wrong frame
+        /// (RIMMANDRAKE_CLASSIFY_FLIGHT_FRAME_GAPS_OFF_CAMERA).</summary>
+        static string FrameUnavailable(PawnRenderTree tree, out PawnRenderNode node)
         {
-            var tree = pawn.Drawer?.renderer?.renderTree;
-            if (tree == null || tree.currentAnimation == null) return null;
-            PawnRenderNode node;
-            if (!tree.TryGetNodeByTag(PawnRenderNodeTagDefOf.Body, out node) || node == null) return null;
+            if (tree.TryGetNodeByTag(PawnRenderNodeTagDefOf.Body, out node) && node != null) return null;
+            return "body node not built: the pawn was not drawn since its animation was set (off camera, or set this tick)";
+        }
+
+        /// <summary>The body node's selected graphic state, or null when the node selects none.</summary>
+        static GraphicStateDef SelectedState(Pawn pawn, PawnRenderNode node)
+        {
             GraphicStateDef gs;
             var parms = new PawnDrawParms { pawn = pawn, facing = pawn.Rotation };
             return node.TryGetAnimationGraphicState(parms, out gs) ? gs : null;
@@ -409,11 +418,19 @@ namespace JawaBench.BridgeTools
                         return Ok((double)fl.PositionOffsetFactor);
                     }
                     if (name == "pawn.anim.facing") return Ok(FacingWords[pawn.Rotation.AsInt & 3]);
+                    // DynamicDrawManager.ComputeCulledThings: the view rect expanded by 1, at the pawn's DrawPos cell
+                    // (fog, snow depth and the gravship bounds of the cull job are not read)
+                    if (name == "pawn.anim.in_view") return Ok(pawn.Spawned && pawn.Map.uniqueID == CurrentMap()
+                        && Find.CameraDriver.CurrentViewRect.ExpandedBy(1).Contains(pawn.DrawPos.ToIntVec3()));
                     var tree = pawn.Drawer?.renderer?.renderTree;
                     if (tree == null) return St("unbound", "pawn has no render tree");
                     if (name == "pawn.anim.name") return Ok(tree.currentAnimation != null ? tree.currentAnimation.defName : "");
                     if (name == "pawn.anim.start_tick") return Ok((double)tree.animationStartTick);
-                    var gs = SelectedState(pawn);
+                    if (tree.currentAnimation == null) return Ok("");
+                    PawnRenderNode node;
+                    string dark = FrameUnavailable(tree, out node);
+                    if (dark != null) return St("unbound", dark);
+                    var gs = SelectedState(pawn, node);
                     if (name == "pawn.anim.graphic") return Ok(gs != null ? gs.defName : "");
                     return Ok(gs != null && gs.defaultGraphicData != null ? (gs.defaultGraphicData.texPath ?? "") : "");
                 }

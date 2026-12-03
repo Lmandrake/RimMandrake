@@ -23,7 +23,10 @@ Contract (kind B):
   exposure:     any bird reached Flying
   success:      for every bird that took off and landed in the window, flight_frames.judge_bird reads PASS
   forbidden:    a flight state that skips a step; a wrong or missing flip-book frame; a landed bird that still shows
-                a flying picture. Both frame reads may be empty on the tick a new animation clears the render tree.
+                a flying picture. A frame read is unavailable (status unbound, not "") while the body node is not
+                built: on the tick a new animation clears the render tree, and while the bird is off camera (the
+                game draws only what the camera sees). Frame the whole cluster: a bird never seen for one whole loop
+                of its flight is not judged. pawn.anim.in_view and pawn.pos are recorded beside each read.
   allowed miss: no bird took off in the window. A bird still in the air at the limit is not judged and is not a miss.
   end:          2,500 ticks
 Exit: 0 SUCCESS, 1 MOD FAILURE, 3 any other outcome, 4 refused.

@@ -13,8 +13,11 @@ The model is the game's own code (RimWorld 1.6, read 2026-11-24):
   ForceLand enters Landing at lerp 25, from TakingOff or Flying. No other step is legal.
 - CheckFlyAnimation runs at the START of FlightTick, so on the first Grounded tick after a landing the fly animation
   is still set; it is cleared on the next flight tick. The grounded graphic is due from the second Grounded tick.
-- PawnRenderer.SetAnimation clears the render tree's node lookup. The end-of-tick probe can read a new animation
-  before its body node is rebuilt, so both selected-frame fields can be empty on the animation's start tick.
+- PawnRenderer.SetAnimation clears the render tree's node lookup (PawnRenderTree.SetDirty). The lookup is rebuilt only
+  when the pawn is drawn: DynamicDrawManager.DrawDynamicThings runs EnsureInitialized only for things inside the camera
+  view. So the body node is missing on an animation's start tick, and for as long as the pawn stays off camera after
+  it. The probe reads that as status `unbound`: the frame is unavailable, not wrong. An old trace (before 2026-12-03)
+  holds an ok "" there; an ok "" outside an animation's start tick is a wrong frame.
 - AnimationDefGenerator_Flying: n frames, keyframe i at tick i*tpf, durationTicks (n+1)*tpf, loop mode Loop, graphic
   state `<anim>_<i>`, texPath `<prefix><i+1>_<east|north|south>` (west uses east).
 - AnimationWorker_Keyframes.GetKeyframeForTick: frame 0 at anim tick 0 only, frame i on ticks (i-1)*tpf+1 .. i*tpf,
@@ -42,7 +45,10 @@ LANDING_ENTRY = (0, 1, 25, 26)               # natural landing keeps lerp 0; For
 TAKEOFF_ENTRY = (0, 1)
 FACING_DIR = {"east": "east", "west": "east", "north": "north", "south": "south"}
 FIELDS = ("state", "lerp", "height", "anim", "start", "graphic", "texpath", "facing")
-PROBE_OF = {"state": "pawn.flight.state", "lerp": "pawn.flight.lerp_tick", "height": "pawn.flight.height", "anim": "pawn.anim.name",
+# Context: recorded beside the judged fields, judged by nothing. They say where the bird was when a frame was unavailable.
+CONTEXT = ("in_view", "x", "z")
+UNAVAILABLE = "unbound"                      # the probe's status for a frame read whose body node was not built
+PROBE_OF = {"in_view": "pawn.anim.in_view", "x": "pawn.pos", "z": "pawn.pos", "state": "pawn.flight.state", "lerp": "pawn.flight.lerp_tick", "height": "pawn.flight.height", "anim": "pawn.anim.name",
             "start": "pawn.anim.start_tick", "graphic": "pawn.anim.graphic", "texpath": "pawn.anim.texpath",
             "facing": "pawn.anim.facing"}
 
@@ -104,6 +110,7 @@ def _judge_flight(rows, a, b, kind):
                 and not (prev["state"] == TAKING_OFF and cur["state"] == LANDING):
             fault("LERP", i, "%s ended at lerp %s, not %d" % (prev["state"], prev["lerp"], LAST_LERP))
     span_anim, span_from, span_prefix, seen = None, None, None, set()
+    seen_run, seen_best = 0, 0
     for i in range(a, b):
         r, prev = rows[i], rows[i - 1]
         if not r["anim"]:
@@ -113,10 +120,14 @@ def _judge_flight(rows, a, b, kind):
             fault("RESTART", i, "animation %s restarted at %s without a change of animation" % (r["anim"], r["start"]))
         if r["anim"] != span_anim or (i > a and r["start"] != prev["start"]):
             span_anim, span_from, span_prefix, seen = r["anim"], i, None, set()
-        if r["start"] == r["tick"] and r["anim"] != prev["anim"] and r["graphic"] == r["texpath"] == "":
-            # SetAnimation dirtied the render tree. Start counting observed frames on the next tick.
-            span_from = i + 1
+        if r.get("unavailable") or (r["start"] == r["tick"] and r["anim"] != prev["anim"]
+                                    and r["graphic"] == r["texpath"] == ""):
+            # The body node is not built (SetAnimation dirtied the tree; off camera it stays so): no frame to judge.
+            # FROZEN and the one-loop minimum count only frames seen in a row, so start counting on the next tick.
+            span_from, seen, seen_run = i + 1, set(), 0
             continue
+        seen_run += 1
+        seen_best = max(seen_best, seen_run)
         k = expected_frame(r["tick"], r["start"], n, tpf)
         want = "%s_%d" % (r["anim"], k)
         if r["graphic"] != want:
@@ -137,11 +148,12 @@ def _judge_flight(rows, a, b, kind):
             break
         if rows[i]["anim"] or rows[i]["graphic"]:
             fault("LANDED_FLYING", i, "grounded %d ticks after landing and still shows %r" % (i - b, rows[i]["graphic"]))
-    return faults
+    return faults, seen_best >= (n + 1) * tpf
 
 
 def judge_bird(rows, kind):
-    """rows: one dict per tick (tick, state, lerp, anim, start, graphic, texpath, facing). kind: prefix, frames, tpf.
+    """rows: one dict per tick (tick, state, lerp, anim, start, graphic, texpath, facing; optional: unavailable, a frame
+    read whose body node was not built, and in_view, x, z). kind: prefix, frames, tpf.
     -> {"verdict": PASS|FAIL|NOT JUDGED|NO FLIGHT, "faults": [...], "flights": [...]}"""
     out = {"verdict": NO_FLIGHT, "faults": [], "flights": []}
     if not rows:
@@ -157,13 +169,22 @@ def judge_bird(rows, kind):
             f["judged"] = "started before the window"
         elif b is None or b + 1 >= len(rows):
             f["judged"] = "in the air at the limit" if b is None else "the window ends on its first grounded tick"
-        elif any(rows[i][k] is None for i in range(a - 1, b + 2) for k in FIELDS):
+        elif any(rows[i][k] is None for i in range(a - 1, b + 2) for k in FIELDS
+                 if not (rows[i].get("unavailable") and k in ("graphic", "texpath"))):
             f["judged"] = "a value was unreadable during the flight"
         else:
-            f["faults"] = _judge_flight(rows, a, b, kind)
-            f["judged"] = "yes"
-            judged += 1
-            out["faults"] += f["faults"]
+            faults, one_loop_seen = _judge_flight(rows, a, b, kind)
+            dark = [rows[i] for i in range(a, b + 1) if rows[i].get("unavailable")]
+            f["frames_unavailable"] = len(dark)
+            if any(r.get("in_view") is not None for r in dark):
+                f["frames_unavailable_in_view"] = sum(1 for r in dark if r.get("in_view"))
+            if faults or one_loop_seen:
+                # A fault is a fault on any tick that was seen; a pass needs one whole loop seen in a row.
+                f["faults"], f["judged"] = faults, "yes"
+                judged += 1
+                out["faults"] += faults
+            else:
+                f["judged"] = "the frames were not seen for one whole loop (not drawn: off camera)"
         out["flights"].append(f)
     if out["faults"]:
         out["verdict"] = FAIL
@@ -189,7 +210,15 @@ def outcome(verdicts):
 
 # ---------------------------------------------------------------------------------------------- reading a kept trace
 def track_name(pawn, field):
-    return "%s/%s" % (pawn, PROBE_OF[field])
+    return "%s/%s" % (pawn, PROBE_OF[field] + ("." + field if field in ("x", "z") else ""))
+
+
+def probe_of(pawn, field):
+    """-> the probe spec of one track ({"p", "pawn"} and pawn.pos's "f")."""
+    p = {"p": PROBE_OF[field], "pawn": pawn}
+    if field in ("x", "z"):
+        p["f"] = field
+    return p
 
 
 def series_from_frames(frames, pawn):
@@ -197,9 +226,11 @@ def series_from_frames(frames, pawn):
     rows, last = [], None
     for tick, values, _ev in frames:
         r = {"tick": tick}
-        for f in FIELDS:
+        for f in FIELDS + CONTEXT:
             s = values.get(track_name(pawn, f))
             r[f] = s["v"] if s and s.get("st") == "ok" else None
+            if f in ("graphic", "texpath") and s and s.get("st") == UNAVAILABLE:
+                r["unavailable"] = True
         if last is not None and last["tick"] == tick:
             rows[-1] = r
         else:

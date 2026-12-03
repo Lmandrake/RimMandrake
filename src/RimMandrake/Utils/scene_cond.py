@@ -50,12 +50,12 @@ class ProbeTrack(Track):
 
 
 def flight(pawn):
-    """-> the tracks of one bird's flight and flip-book frame (pawn.flight.*, pawn.anim.*), named as flight_frames reads
-    them. `pawn` is the pawn's thing id (`thing:` is dropped). The judge of the series is flight_frames.py."""
+    """-> the tracks of one bird's flight and flip-book frame (pawn.flight.*, pawn.anim.*), and where it was (in view of the
+    camera, its cell), named as flight_frames reads them. `pawn` is the pawn's thing id (`thing:` is dropped). The judge of the series is flight_frames.py."""
     import flight_frames
     pid = pawn[6:] if pawn.startswith("thing:") else pawn
-    return [ProbeTrack(flight_frames.track_name(pid, f), {"p": flight_frames.PROBE_OF[f], "pawn": pid})
-            for f in flight_frames.FIELDS]
+    return [ProbeTrack(flight_frames.track_name(pid, f), flight_frames.probe_of(pid, f))
+            for f in flight_frames.FIELDS + flight_frames.CONTEXT]
 
 
 class Ticks(object):

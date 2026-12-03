@@ -8,12 +8,16 @@ Item: `RIMMANDRAKE_BUILD_FLIGHT_PROBES_STATE_AND_FRAME_NO_PICTURES`. Design: `..
 §Decision 3, `../2026-11-23-bridge-v2/02_needs_design.md` worked example 3. Tests: `src/RimMandrake/Utils/selftest_flight_frames.py`.
 Sitting replay: `src/RimMandrake/bridgetools/selftest_flight_scene_window.py`.
 
-The probes `pawn.flight.state|lerp_tick|height` and `pawn.anim.name|start_tick|graphic|texpath|facing` (one `pawn` arg)
+The probes `pawn.flight.state|lerp_tick|height` and `pawn.anim.name|start_tick|graphic|texpath|facing|in_view` (one `pawn` arg)
 are in both twins of the condition core (`JawaBenchCondCore.cs`, `Utils/conds.py`) and are read in
 `JawaBenchCondProbes.cs`: reflection reads of the flight tracker's private `flightState`/`lerpTick`, and the body
-node's `TryGetAnimationGraphicState`. No Harmony patch, no write, no picture. `scene_cond.flight(pawn)` records the
-eight of them in `s.run` as named probes (`{name, probe}` of `jawa/run_until`). `Utils/flight_frames.py` judges the
-series. The scene in `bridgetools/scene_flight_takeoff_and_flap.py` is the owner's act (worked example 3).
+node's `TryGetAnimationGraphicState`. No Harmony patch, no write, no picture. While an animation plays and the body
+node is not built, `graphic` and `texpath` read status `unbound`, not `""`: `PawnRenderer.SetAnimation` empties the
+node lookup (`PawnRenderTree.SetDirty`), only a draw rebuilds it, and `DynamicDrawManager.DrawDynamicThings` draws only
+the things in the camera view. `in_view` reads the cull job's first test: the view rect expanded by 1 holds the pawn's
+`DrawPos` cell, on the current map (fog, snow depth and gravship bounds are not read). `scene_cond.flight(pawn)` records
+the eight judged probes and three context tracks (`in_view`, `pawn.pos` x and z) in `s.run` as named probes
+(`{name, probe}` of `jawa/run_until`). `Utils/flight_frames.py` judges the series. The scene in `bridgetools/scene_flight_takeoff_and_flap.py` is the owner's act (worked example 3).
 
 ## ACCEPTS
 
@@ -38,6 +42,13 @@ only; pass the kind by hand); what reaches the screen after the selected frame (
 - **a-bird-still-in-the-air-at-the-limit-is-not-judged.** It is no miss; beside a bird that passed, the run is SUCCESS.
 - **no-bird-took-off-is-an-allowed-miss.** RANDOM MISS.
 - **the-asset-audit-names-a-missing-texture.** `<prefix><i>_<east|north|south>.png` for every frame (female set too).
+- **an-unavailable-frame-read-is-not-a-wrong-frame.** A frame read with status `unbound` (body node not built: off
+  camera) is not judged on its tick, and the flight still reads PASS on the frames that were seen. Each flight states
+  `frames_unavailable` and, when `in_view` was recorded, `frames_unavailable_in_view`. The same ticks as an ok `""`
+  are `FRAME`: a node that selects no frame is a wrong frame. FROZEN counts only frames seen in a row.
+- **a-flight-never-seen-for-one-loop-is-not-judged.** A flight with no run of one whole loop of seen frames in a row
+  ((n+1)*tpf ticks) is not judged: alone, COULD NOT LOOK, never PASS. A fault on a tick that was seen (a state skip,
+  a wrong frame) still fails it.
 
 ## Sitting replay promises
 
@@ -49,6 +60,13 @@ only; pass the kind by hand); what reaches the screen after the selected frame (
   clock, including frame 0 at later loop boundaries. A flight still in progress at the limit stays unjudged.
 - **replay-rejects-a-frame-missing-after-animation-start.** The judge fails a blank frame that persists into the
   next tick.
+
+Both fixture traces come from the probe before 2026-12-03, which wrote an ok `""` for a missing body node. On that
+probe a blank outside an animation's start tick cannot be told from a wrong frame, so the 2026-11-27 replay reads
+MOD FAILURE. Its second flight is blank on all 821 ticks and its first from tick 21052 to the landing, with the camera
+at Closest (161,155..175,164); the 2026-11-28 replay, with the wider camera, has single blank ticks at animation
+changes only. That fits the culling above (item `RIMMANDRAKE_CLASSIFY_FLIGHT_FRAME_GAPS_OFF_CAMERA`). A sitting on
+the current probe tells the two apart: `unbound` with `in_view` false is the camera, an ok `""` is the mod.
 
 The replay fixtures retain the eight probe tracks of one RM_Skinflap from each full ArchBig window. Unused
 tracks and metadata were removed and row numbers and the closing count were updated. Tick numbers, probe

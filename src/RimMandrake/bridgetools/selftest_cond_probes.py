@@ -60,6 +60,16 @@ def static_checks():
     check("FlightStateField.GetValue(fl)" in code and "TryGetAnimationGraphicState" in code
           and not re.search(r"SetAnimation|StartFlying|ForceLand", code),
           "flight/anim probes read the tracker and the selected frame, never fly, land or set an animation")
+    sel = code[code.find("static string FrameUnavailable"):]
+    sel = sel[:max(sel.find("Reader BindFlight"), 0)]
+    check("TryGetNodeByTag(PawnRenderNodeTagDefOf.Body" in sel and "string dark = FrameUnavailable(tree, out node);" in code
+          and 'if (dark != null) return St("unbound", dark);' in code,
+          "a frame read whose body node was not built reads unbound, not an empty frame "
+          "(RIMMANDRAKE_CLASSIFY_FLIGHT_FRAME_GAPS_OFF_CAMERA)")
+    view = re.search(r'name == "pawn\.anim\.in_view"\)(.*?);\s*\n', code, re.S)
+    check(bool(view) and "CurrentViewRect.ExpandedBy(1)" in view.group(1) and "CurrentMap()" in view.group(1)
+          and "DrawPos" in view.group(1), "pawn.anim.in_view reads the camera's cull rect (view + 1) at DrawPos",
+          view.group(1) if view else "no in_view read")
 
     iface = core[core.index("internal interface IProbeSource"):]
     iface = iface[:iface.index("}")]

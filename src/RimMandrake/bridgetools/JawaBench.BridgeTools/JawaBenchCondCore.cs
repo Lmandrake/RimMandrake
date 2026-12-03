@@ -105,9 +105,10 @@ namespace JawaBench.BridgeTools
             { "pawn.flight.height", new ProbeInfo("num", new[] { "pawn" }, None0) },     // PositionOffsetFactor, 0..1
             { "pawn.anim.name", new ProbeInfo("str", new[] { "pawn" }, None0) },         // "" when no animation plays
             { "pawn.anim.start_tick", new ProbeInfo("num", new[] { "pawn" }, None0) },
-            { "pawn.anim.graphic", new ProbeInfo("str", new[] { "pawn" }, None0) },      // body node's GraphicStateDef, or ""
+            { "pawn.anim.graphic", new ProbeInfo("str", new[] { "pawn" }, None0) },      // body node's GraphicStateDef, or ""; unbound: node not built
             { "pawn.anim.texpath", new ProbeInfo("str", new[] { "pawn" }, None0) },
             { "pawn.anim.facing", new ProbeInfo("str", new[] { "pawn" }, None0) },       // north|east|south|west
+            { "pawn.anim.in_view", new ProbeInfo("bool", new[] { "pawn" }, None0) },     // the camera's cull rect holds it
         };
         internal static readonly Dictionary<string, string[]> FValues = new Dictionary<string, string[]>
         {

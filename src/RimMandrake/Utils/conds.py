@@ -78,7 +78,7 @@ PROBES = {
     "pawn.flight.height": ("num", ("pawn",), ()),
     "pawn.anim.name": ("str", ("pawn",), ()), "pawn.anim.start_tick": ("num", ("pawn",), ()),
     "pawn.anim.graphic": ("str", ("pawn",), ()), "pawn.anim.texpath": ("str", ("pawn",), ()),
-    "pawn.anim.facing": ("str", ("pawn",), ()),
+    "pawn.anim.facing": ("str", ("pawn",), ()), "pawn.anim.in_view": ("bool", ("pawn",), ()),
 }
 F_VALUES = {"pawn.pos": ("x", "z"), "pawn.job": ("def", "id"), "pawn.state": ("downed", "dead", "mental", "drafted"),
             "thing.pos": ("x", "z")}
