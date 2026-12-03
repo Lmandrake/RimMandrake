@@ -598,21 +598,17 @@ def repoint_text(t: str, rp: dict) -> str:
     pat = re.compile(r">\s*" + re.escape(rp["from"]) + r"\s*<")
     if rp["kind"] == "standin":
         return pat.sub(">" + rp["to"] + "<", t)
-    out, pos = [], 0
-    for m in re.finditer(r"<defName>\s*" + re.escape(rp["def"]) + r"\s*</defName>", t):
-        # the enclosing def: the last top-level open tag before the defName, to its matching close
-        opens = [o for o in re.finditer(r"^(\s{0,4})<([A-Za-z_.]+)(\s[^>]*)?>\s*$", t[:m.start()], re.M)]
-        if not opens:
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True, insert_pis=True))
+    root = ET.fromstring(t, parser=parser)
+    changed = False
+    for definition in root:
+        if (definition.findtext("defName") or "").strip() != rp["def"]:
             continue
-        o = opens[-1]
-        end = t.find("</" + o.group(2) + ">", m.end())
-        if end < 0:
-            continue
-        out.append(t[pos:o.start()])
-        out.append(pat.sub(">" + rp["to"] + "<", t[o.start():end]))
-        pos = end
-    out.append(t[pos:])
-    return "".join(out)
+        for element in definition.iter():
+            if element.tag in TEXTAGS and not len(element) and (element.text or "").strip() == rp["from"]:
+                element.text = rp["to"]
+                changed = True
+    return ET.tostring(root, encoding="unicode") if changed else t
 
 
 def apply(plan_path: Path, only: str | None, dry: bool):

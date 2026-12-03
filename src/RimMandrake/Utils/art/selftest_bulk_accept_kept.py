@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -64,11 +65,27 @@ def refused_install(message):
     return calls, json.loads(plan.with_suffix(".applied.json").read_text())
 
 
+def check_external_repoint():
+    source = ("<Defs>\n"
+              "  <ThingDef><graphicData><texPath>Things/Shared</texPath></graphicData>"
+              "<defName>RM_First</defName></ThingDef>\n"
+              "  <ThingDef><defName>RM_Second</defName><graphicData>"
+              "<texPath>Things/Shared</texPath></graphicData></ThingDef>\n"
+              "</Defs>")
+    repoint = {"kind": "external", "def": "RM_First", "from": "Things/Shared", "to": "Things/RM_First"}
+    root = ET.fromstring(BA.repoint_text(source, repoint))
+    paths = {d.findtext("defName"): d.findtext("graphicData/texPath") for d in root}
+    check(paths == {"RM_First": "Things/RM_First", "RM_Second": "Things/Shared"},
+          "external repoint changes only the named def in compact XML", paths)
+
+
 def main() -> int:
+    check_external_repoint()
     for label, msg in (("kept", "x holds abc, an owner-KEPT picture"),
                        ("rejected", "abc was REJECTED by the owner on sheet"),
                        ("redo", "abc is a picture the owner sent back for redo on sheet")):
         calls, log = refused_install(msg)
+        check(len(calls) == 1, f"{label}: a refusal ends the install attempt", len(calls))
         check(not any(k.get("owner_said") or k.get("by_card") or k.get("per_ruling") or k.get("ruling_id")
                       for k in calls), f"{label}: no owner authority is passed for him", calls)
         check(log["installed"] == [] and [r["why"] for r in log["refused"]] == [msg],
