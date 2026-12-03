@@ -911,23 +911,29 @@ def t_the_look_holds_the_games_lock():
 
 def t_a_look_whose_tick_or_scene_moved_is_taken_again():
     root, sha, tt = _make_mod_repo()
-    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
-    br = FakeBridge(build="b1", tick=200, fp="fp1", tick_after=205)  # moves on attempt 1, stable on attempt 2
-    gl = FakeGameLock("builder-1")
-    calls = []
+    results = []
+    for moved, bridge in (
+        ("tick", FakeBridge(build="b1", tick=200, tick_after=205)),
+        ("scene fingerprint", FakeBridge(build="b1", tick=200, fp="fp1", fp_after="fp2")),
+    ):
+        room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+        calls = []
 
-    def runner(packet, launch, attempt, retry_errors):
-        calls.append(attempt)
-        return {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 100, "output_tokens": 10}}
+        def runner(packet, launch, attempt, retry_errors):
+            calls.append(attempt)
+            return {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 100, "output_tokens": 10}}
 
-    res = JB.run_look(
-        root, {"mod": MOD, "kind": "live_game", "sha": sha, "game": "ArchBig"}, room, ["B1"],
-        "roles/live_look.md", {"B1": "works"}, runner, test_table=tt, bridge=br, game_lock=gl,
-        scene_contract={"captures": ["c1"]}, deployed_build="b1",
-    )
-    return ok(calls == [1, 2] and res["verdict"] == "PASS" and res["attempts"] == 2 and len(res["void_reasons"]) == 1,
-              "a-look-whose-tick-or-scene-moved-is-taken-again: moved tick voids attempt 1 and retakes once "
-              "(calls=%s; attempts=%s; void=%s)" % (calls, res["attempts"], res["void_reasons"]))
+        res = JB.run_look(
+            root, {"mod": MOD, "kind": "live_game", "sha": sha, "game": "ArchBig"}, room, ["B1"],
+            "roles/live_look.md", {"B1": "works"}, runner, test_table=tt, bridge=bridge,
+            game_lock=FakeGameLock("builder-1"), scene_contract={"captures": ["c1"]}, deployed_build="b1",
+        )
+        results.append(ok(
+            calls == [1, 2] and res["verdict"] == "PASS" and res["attempts"] == 2 and len(res["void_reasons"]) == 1,
+            "a-look-whose-tick-or-scene-moved-is-taken-again: moved %s voids attempt 1 and retakes once "
+            "(calls=%s; attempts=%s; void=%s)" % (moved, calls, res["attempts"], res["void_reasons"]),
+        ))
+    return all(results)
 
 
 def t_a_look_on_a_build_that_the_game_has_not_loaded_is_refused():
