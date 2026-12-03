@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -200,13 +201,22 @@ def t_a_dead_holder_frees_its_slot(tmp):
     holder = drive(root, 1, "H", 60, log)
     dead_waiter = w = None
     try:
-        deadline = time.time() + 20
-        while not any(k == "in" for _t, k, _n in events(log)) and time.time() < deadline:
-            time.sleep(0.05)
-        dead_waiter = drive(root, 1, "D", 0.2, log)       # a waiter that dies in the line
-        time.sleep(0.4)
+        # budget: danger=an unstarted fixture process could leave setup waiting forever;
+        # budget: evidence=delayed waiter startup plant; longest=4.5s (held startup, 2026-12-02)
+        deadline = time.monotonic() + 50
+
+        def wait_until(ready, what):
+            while not ready():
+                if time.monotonic() >= deadline:
+                    raise AssertionError("fixture did not " + what)
+                time.sleep(0.05)
+
+        wait_until(lambda: any(k == "in" for _t, k, _n in events(log)), "acquire the holder's slot")
+        queue = Path(root, "queue")
+        dead_waiter = drive(root, 1, "D", 0.2, log)
+        wait_until(lambda: any(queue.glob(f"*-{dead_waiter.pid}-*")), "queue the waiter that will be killed")
         w = drive(root, 1, "W", 0.2, log)
-        time.sleep(0.4)
+        wait_until(lambda: any(queue.glob(f"*-{w.pid}-*")), "queue the surviving waiter")
         dead_waiter.send_signal(signal.SIGKILL)
         dead_waiter.communicate()
         killed_at = time.time()
