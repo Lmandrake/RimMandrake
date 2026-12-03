@@ -186,6 +186,13 @@ def t_an_edit_the_look_reaches_moves_the_hash():
     kept = [e for e in edits if hr(sub(REACH_SRC, e)) == hr(REACH_SRC)]
     setup = "import sys\nfor _p in ('a',):\n    sys.path.insert(0, _p)\n"
     kept += ["a module setup statement"] if hr(setup + REACH_SRC) == hr(sub(setup, ("'a'", "'b'")) + REACH_SRC) else []
+    import_setup = """if __name__ != '__main__':
+    PROMPT = 'first'
+def look():
+    return PROMPT
+"""
+    if hr(import_setup) == hr(sub(import_setup, ("'first'", "'second'"))):
+        kept.append("a prompt set only when imported")
     check("an-edit-the-look-reaches-moves-the-hash", not kept, kept)
 
 

@@ -70,7 +70,8 @@ def _binds(stmt):
 def _is_main_guard(stmt):
     t = stmt.test if isinstance(stmt, ast.If) else None
     return (isinstance(t, ast.Compare) and isinstance(t.left, ast.Name) and t.left.id == "__name__"
-            and any(isinstance(c, ast.Constant) and c.value == "__main__" for c in t.comparators))
+            and len(t.ops) == 1 and isinstance(t.ops[0], ast.Eq)
+            and isinstance(t.comparators[0], ast.Constant) and t.comparators[0].value == "__main__")
 
 
 def reached_lines(tree, roots):
