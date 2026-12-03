@@ -383,21 +383,33 @@ def transcript(session):
     return next((codex_home() / "sessions").glob("*/*/*/rollout-*-" + session + ".jsonl"), None)
 
 
-def codex_call(room, prompt, *, fork=None, resume=None):
+def job_name(kind, paths, sha=None):
+    """The words FLEET_NOW draws for a Codex call of this module (Augur reads AUGUR_JOB_NAME): what it reads, never a
+    session id. e.g. 'Fresh read: a.py, b.py for fix 1a2b3c4'."""
+    names = [os.path.basename(str(p)) for p in paths]
+    shown = ", ".join(names[:3]) + (" (+%d more)" % (len(names) - 3) if len(names) > 3 else "")
+    return "%s: %s%s" % (kind, shown or "no files", " for fix %s" % sha[:7] if sha else "")
+
+
+PREPARED_NAME = "Fresh reader: prepared session (brief only)"
+
+
+def codex_call(room, prompt, *, fork=None, resume=None, name=None):
     if resume:
         # Tool access is added only after the independent decision is sealed. The reader is a distinct run.
         argv = ["codex", "exec", "--json", "resume", "--skip-git-repo-check",
                 "--dangerously-bypass-approvals-and-sandbox", resume, "-"]
         env = dict(os.environ, RM_INLINE_READER_REPAIR="1", CODEX_THREAD_ID=resume)
-        for name in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID",
+        for var in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID",
                      "CLAUDE_CODE_SESSION_ID", "CODEX_SESSION_ID"):
-            env.pop(name, None)
+            env.pop(var, None)
     else:
         argv = ["codex", "exec", "--json", "-m", READER_MODEL, *PREP_TOOLS]
         argv += ["fork", fork, "-"] if fork else ["-"]
         env = judge.clean_env()
         if "CODEX_HOME" in os.environ:
             env["CODEX_HOME"] = os.environ["CODEX_HOME"]
+    env["AUGUR_JOB_NAME"] = name or "Fresh reader: Codex call"
     result = subprocess.run(argv, cwd=room, env=env, input=prompt, capture_output=True, text=True,
                             timeout=time_budget.PUBLISH_S if resume else time_budget.JUDGE_S)
     if result.returncode:
@@ -428,7 +440,7 @@ def prepared_session(store, room, brief):
             valid, _ = judge.verify_fork_target(record)
             if valid:
                 return record["session_id"]
-        session, answer = codex_call(room, brief + "\nThis is preparation only. Reply READY.")
+        session, answer = codex_call(room, brief + "\nThis is preparation only. Reply READY.", name=PREPARED_NAME)
         log = transcript(session)
         if answer.strip() != "READY" or not log:
             raise CouldNotLook("Codex did not leave a prepared reader transcript")
@@ -437,17 +449,18 @@ def prepared_session(store, room, brief):
         return session
 
 
-def read_with_codex(store, packet, *, brief=BRIEF):
+def read_with_codex(store, packet, *, brief=BRIEF, name=None):
     store.mkdir(mode=0o700, parents=True, exist_ok=True)
     room = store / "room"
     room.mkdir(mode=0o700, parents=True, exist_ok=True)
     prompt = "Read the following snapshot. Return only the JSON verdict requested in your brief.\n" + json.dumps(packet)
     support = subprocess.run(["codex", "exec", "fork", "--help"], cwd=room, capture_output=True,
                              timeout=time_budget.CALL_S)
+    name = name or job_name("Fresh read", packet.get("requested") or ())
     if support.returncode:
-        session, answer = codex_call(room, brief + "\n" + prompt)
+        session, answer = codex_call(room, brief + "\n" + prompt, name=name)
     else:
-        session, answer = codex_call(room, prompt, fork=prepared_session(store, room, brief))
+        session, answer = codex_call(room, prompt, fork=prepared_session(store, room, brief), name=name)
     text = answer.strip()
     if text.startswith("```") and text.endswith("```"):
         text = text.partition("\n")[2][:-3].strip()
@@ -483,7 +496,8 @@ If, after reading the rules and pages, you no longer hold a sealed finding (it r
 change nothing and return only `WITHDRAWN: <the promise and why the finding was wrong>`.
 Sealed findings: {json.dumps(findings)}
 """
-    session, answer = codex_call(store / "room", prompt, resume=record["session"])
+    session, answer = codex_call(store / "room", prompt, resume=record["session"],
+                                 name=job_name("Fresh read repair", findings, sha))
     if session != record["session"]:
         raise CouldNotLook("repair did not continue the sealed reader session")
     if answer.strip().startswith("WITHDRAWN:"):

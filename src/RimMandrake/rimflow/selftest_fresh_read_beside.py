@@ -162,7 +162,7 @@ class ReaderTests(unittest.TestCase):
         sessions = []
         repairs = []
 
-        def resume(_, prompt, *, resume):
+        def resume(_, prompt, *, resume, name=None):
             sessions.append(resume)
             self.assertIn("Your judgment is sealed.", prompt)
             self.assertIn("do not", prompt.lower())
@@ -259,7 +259,7 @@ class ReaderTests(unittest.TestCase):
         def run_test():
             return subprocess.run(["python3", test], cwd=self.root, capture_output=True, text=True)
 
-        def resume(_, prompt, *, resume):
+        def resume(_, prompt, *, resume, name=None):
             self.assertEqual(resume, session)
             self.assertIn("show red on a planted fault and green on the real code", prompt)
             self.assertEqual(run_test().returncode, 0)
@@ -298,7 +298,7 @@ class ReaderTests(unittest.TestCase):
         session = "independent-session"
         verdict = {code: {"decision": "TEST GAP", "case": "a gap", "repair": "cover it"}, test: {"decision": "PASS"}}
 
-        def resume(_, prompt, *, resume):
+        def resume(_, prompt, *, resume, name=None):
             (self.root / test).write_text("assert True, 'covered'\n")
             self.git("add", test)
             self.git("commit", "-qm", "Cover the gap", "-m", f"Made-in-session: {resume}")
@@ -320,7 +320,7 @@ class ReaderTests(unittest.TestCase):
             test: {"decision": "PASS"},
         }
 
-        def resume(_, prompt, *, resume):
+        def resume(_, prompt, *, resume, name=None):
             (self.root / test).write_text("assert True, 'another run changed the test'\n")
             self.git("add", test)
             self.git("commit", "-qm", "Another run's commit", "-m", "Made-in-session: other-session")
@@ -342,7 +342,7 @@ class ReaderTests(unittest.TestCase):
             test: {"decision": "PASS"},
         }
 
-        def resume(_, prompt, *, resume):
+        def resume(_, prompt, *, resume, name=None):
             for expected in ("first", "second"):
                 (self.root / test).write_text(f"assert True, '{expected} repair'\n")
                 self.git("add", test)
@@ -365,7 +365,7 @@ class ReaderTests(unittest.TestCase):
         verdict = {p: {"decision": "FIX", "case": "wrong result", "repair": "fix it"} for p in self.paths}
         prompts = []
 
-        def resume(_, prompt, *, resume):
+        def resume(_, prompt, *, resume, name=None):
             prompts.append(prompt)
             return resume, words
 
@@ -384,7 +384,7 @@ class ReaderTests(unittest.TestCase):
         verdict = {p: {"decision": "TEST GAP", "case": "case", "repair": "make the case refuse"} for p in self.paths}
         prompts, answers = [], iter(["WITHDRAWN:", "WITHDRAWN: boundary.md promises the opposite of the sealed repair"])
 
-        def resume(_, prompt, *, resume):
+        def resume(_, prompt, *, resume, name=None):
             prompts.append(prompt)
             return resume, next(answers)
 
@@ -417,6 +417,35 @@ class ReaderTests(unittest.TestCase):
             for tool in ("shell_tool", "unified_exec", "plugins", "hooks", "memories"):
                 index = argv.index(tool)
                 self.assertEqual(argv[index - 1], "--disable")
+
+    def test_every_codex_call_carries_a_name_in_words_for_the_fleet_page(self):
+        """FLEET_NOW drew a fresh read as '01a239dc-70f5-71d0-bdb5-527bb42a67ce' (2026-12-02). Each Codex call that this
+        module starts puts its name in AUGUR_JOB_NAME, which Augur reads from the hook tap and the process."""
+        events = [{"type": "thread.started", "thread_id": "s-new"},
+                  {"type": "item.completed", "item": {"type": "agent_message", "text": "READY"}}]
+        result = subprocess.CompletedProcess([], 0, "\n".join(map(json.dumps, events)), "")
+        for kw in ({}, {"fork": "s-prep"}, {"resume": "s-old"}):
+            with patch.object(self.module.subprocess, "run", return_value=result) as runner:
+                self.module.codex_call(self.root, "Preparation", name="Fresh read: code.py for fix 1a2b3c4", **kw)
+            self.assertEqual(runner.call_args.kwargs["env"]["AUGUR_JOB_NAME"], "Fresh read: code.py for fix 1a2b3c4")
+        names = []
+        calls = iter([("s-prep", "READY"), ("s-read", '{"decision": "pass"}')])
+
+        def fake_call(room, prompt, *, fork=None, resume=None, name=None):
+            names.append(name)
+            return next(calls)
+        packet = {"requested": ["src/a/code.py", "src/b/selftest_example.py"], "inputs": {}, "files": {}}
+        support = subprocess.CompletedProcess([], 0, "", "")
+        with patch.object(self.module, "codex_call", side_effect=fake_call), \
+                patch.object(self.module.subprocess, "run", return_value=support), \
+                patch.object(self.module, "transcript", return_value=self.root / "code.py"):
+            self.module.read_with_codex(self.store, packet, name=self.module.job_name("Fresh read", packet["requested"],
+                                                                                      self.sha))
+        self.assertEqual(names, ["Fresh reader: prepared session (brief only)",
+                                 "Fresh read: code.py, selftest_example.py for fix %s" % self.sha[:7]])
+        many = self.module.job_name("Fresh read repair", ["a/%d.py" % n for n in range(6)], self.sha)
+        self.assertEqual(many, "Fresh read repair: 0.py, 1.py, 2.py (+3 more) for fix %s" % self.sha[:7])
+        self.assertEqual(self.module.job_name("Tweak review", ["x/y.py"]), "Tweak review: y.py")
 
     def test_the_stop_guard_reports_only_unread_fixes_made_here(self):
         check = "design/concepts/Example/checks/selftest_behavior.py"
@@ -558,6 +587,10 @@ def t_a_withdrawn_finding_ends_the_read():
     return ReaderTests("test_a_withdrawn_finding_ends_the_read_without_a_repair")
 
 
+def t_every_codex_call_carries_a_name_in_words_for_the_fleet_page():
+    return ReaderTests("test_every_codex_call_carries_a_name_in_words_for_the_fleet_page")
+
+
 def main():
     suite = unittest.TestSuite((
         t_the_packet_contains_only_review_inputs(),
@@ -579,6 +612,7 @@ def main():
         ReaderTests("test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished"),
         t_the_stop_guard_reports_only_unread_fixes_made_here(),
         t_a_withdrawn_finding_ends_the_read(),
+        t_every_codex_call_carries_a_name_in_words_for_the_fleet_page(),
         ReaderTests("test_check_stops_and_completed_normalize_dot_slash_and_abs_paths"),
         ReaderTests("test_mod_concept_checks_receive_version_inputs_in_packet"),
         ReaderTests("test_flag_kind_respects_supplied_root"),

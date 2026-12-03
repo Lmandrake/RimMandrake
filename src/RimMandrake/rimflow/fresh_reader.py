@@ -330,7 +330,8 @@ def read_published(root, sha, paths):
         print("No paths need a fresh read.")
         return 0
     beside.check_stops(owed)
-    directory = beside.read_fix(root, store, full, owed, lambda packet: beside.read_with_codex(store, packet),
+    name = beside.job_name("Fresh read", owed, full)
+    directory = beside.read_fix(root, store, full, owed, lambda packet: beside.read_with_codex(store, packet, name=name),
                                 repair=lambda records: beside.repair_with_codex(root, store, records))
     print("Fresh read complete: %s" % directory)
     return 0

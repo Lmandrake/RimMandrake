@@ -34,6 +34,10 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   travel with the fix and the reader sees the source. A flag, a Tweak receipt or an existing sealed read clears the debt.
   The Stop handler works while the producer is alive. The existing role briefs call the reader before finishing.
   Bundle finish has no filing or launch step.
+- **every-codex-call-carries-a-name-in-words-for-the-fleet-page.** Each Codex call of the read sets
+  `AUGUR_JOB_NAME` to what it reads: `Fresh read: <files> for fix <sha7>`, `Fresh reader: prepared session (brief
+  only)`, `Fresh read repair: <files> for fix <sha7>`, or `Tweak review: <files>`. Augur's FLEET_NOW draws that name,
+  never the session id. The owner saw the bare id `01a239dc-…` there on 2026-12-02.
 
 ## LIFE CYCLES
 
