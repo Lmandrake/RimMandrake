@@ -294,3 +294,19 @@ Fixed: 0df1f0d9327
 - **Cost:** About 2.5 hours of art work that the owner had paused, and a stop that looked sent. Both orders still read pending after their runs ended.
 - **Act then:** The Conductor told the owner, and filed `RIMMANDRAKE_DELIVER_EASY_SPOT_STOP_TWO_RUNS_NEVER_SAW_IT` for Codex.
 - **Tools:** `./pipe stop --at-easy-spot` (`pipeline_control.py`), the control store copy on SteveDesktop, `./pipe show`.
+
+### A watchdog reads only the CPU of its own side of the machine
+
+- **Form:** A hang guard calls a job hung from no CPU and no output, when the job's work runs in a process on the other operating system that the guard cannot see.
+- **Seen:** 2026-12-03, about 2:50 AM PST, Archmagi. `waitalive.py run` over a batch of Ignition scenes (each scene a Windows `python.exe` driving ArchSmall) printed `HUNG: no output, no progress and 0.00 s of CPU in 10m00s` during a long scene; `waitalive.py attach` then waited to `FINISHED rc=0`. MEASURED by the run on `RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR`.
+- **Cost:** One false HUNG verdict and one extra attach call; a run that trusted the verdict would have abandoned a healthy batch.
+- **Act then:** None beyond the attach.
+- **Tools:** `src/RimMandrake/Utils/waitalive.py`.
+
+### A ledger write leaves its own line uncommitted in the clone that wrote it
+
+- **Form:** A tool lands a file's new line on origin but leaves the same line as an uncommitted change in the writer's working tree, so the next clean-tree gate refuses.
+- **Seen:** 2026-12-03, about 2:00 AM PST, Archmagi. `rimflow note ... --publish` printed `PUBLISHED dd56585dd`, but `infrastructure/state/ledger/events/BENCH.jsonl` in the helper clone still read `M` with that line; the next ten `scene.py accept` runs refused `TREE_NOT_CLEAN` at once. MEASURED by the run on `RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR` (git diff showed the published note line).
+- **Cost:** One scene batch (ten scenes) refused; about two minutes and one relaunch of the batch.
+- **Act then:** `git restore` of the shard and a plain `git pull --rebase` in the clone.
+- **Tools:** `src/RimMandrake/rimflow/cli.py note --publish`, `src/RimMandrake/Utils/scene.py accept`.
