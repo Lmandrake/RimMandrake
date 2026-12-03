@@ -6,12 +6,14 @@ RIMMANDRAKE_RERUN_STALE_RED_DECIDER_BEFORE_ANY_BUILDER_RUNS). No game, no networ
 import hashlib
 import json
 import os
+import shutil
 import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 TMP = tempfile.mkdtemp(prefix="stale_red_")
+os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "_dispatch")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "_dispatcher")
 import maturation_dispatch as MD  # noqa: E402
 
@@ -74,13 +76,16 @@ def main():
              t_a_fresh_red_beside_a_stale_red_sends_the_builder_on_the_fresh_one_only,
              t_a_key_for_stale_stamps_alone_is_unchanged]
     bad = 0
-    for t in tests:
-        try:
-            ok, why = t()
-        except Exception as e:  # noqa: BLE001  a crash is a FAIL with its cause
-            ok, why = False, "%s: %s" % (type(e).__name__, e)
-        bad += not ok
-        print("%s %s: %s" % ("PASS" if ok else "FAIL", t.__name__[2:].replace("_", "-"), why))
+    try:
+        for t in tests:
+            try:
+                ok, why = t()
+            except Exception as e:  # noqa: BLE001  a crash is a FAIL with its cause
+                ok, why = False, "%s: %s" % (type(e).__name__, e)
+            bad += not ok
+            print("%s %s: %s" % ("PASS" if ok else "FAIL", t.__name__[2:].replace("_", "-"), why))
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
     print("ALL PASS" if not bad else "%d of %d FAIL" % (bad, len(tests)))
     return 1 if bad else 0
 
