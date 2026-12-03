@@ -42,15 +42,33 @@ def kv(txt):
     return out
 
 
-def main():
+def ladder_gone(reply):
+    """True only when list_things answered with an empty things list; False if present; None if unreadable."""
+    if not isinstance(reply, dict) or reply.get("success") is False or "things" not in reply:
+        return None
+    return not reply["things"]
+
+
+def trapped_verdict(k, want_trapped, on_floor_ok):
+    """(status, cls, why_or_None) for a ProofClimb kv dict."""
+    if not on_floor_ok:
+        return "UNMEASURED", "SITE", "not on the pit floor at the read"
+    got = (k or {}).get("trapped")
+    if got not in ("True", "False"):
+        return "UNMEASURED", "HARNESS", "ProofClimb reply missing trapped flag"
+    return ("PASS" if got == str(bool(want_trapped)) else "FAIL"), "MOD", None
+
+
+def main(argv=None, bridge=None, validation=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("out", nargs="?", default=None)
     ap.add_argument("--origin", default="150,190")
     ap.add_argument("--fresh-map", action="store_true")
-    a = ap.parse_args()
-    import proof_hose as PH  # noqa: E402
-    V = PH.V
-    B = PH.PB()
+    a = ap.parse_args(argv)
+    if bridge is None or validation is None:
+        import proof_hose as PH  # noqa: E402
+    V = validation or PH.V
+    B = bridge or PH.PB()
     out = a.out or os.path.join(HERE, "raid_ladder_result_%s.json" % time.strftime("%Y%m%dT%H%M%S"))
     rows = []
     res = {"script": "raid_ladder_live.py", "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "rows": rows, "args": vars(a)}
@@ -58,6 +76,8 @@ def main():
            "RAID_LADDER_LOST_STRANDS")
 
     def save():
+        if os.path.dirname(out):
+            os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out + ".tmp", "w", encoding="utf-8") as f:
             json.dump(res, f, indent=1, default=str)
         os.replace(out + ".tmp", out)
@@ -129,44 +149,54 @@ def main():
     e = (end.get("x"), end.get("z"))
     row("RAID_LADDER_COLONIST_CLIMBS_OUT", ("PASS" if e == P(1, 6) else "FAIL") if pr else "UNMEASURED", "MOD" if pr else "HARNESS",
         {"start": P(7, 6), "dest": P(1, 6), "end": e, "ladderFaction": owner, "order": {k: pr.get(k) for k in ("arrived", "canReach", "ticksElapsed")}})
-    B.call("jawa/pawn_force_incapacitate", pawn=col, action="vanish")
+    if col:
+        B.call("jawa/pawn_force_incapacitate", pawn=col, action="vanish")
     # hostile reads
     ids = {}
-    for nm, fac, c in (("owner", owner, P(7, 4)), ("other", other, P(7, 8))):
-        r = B.call("jawa/spawn_pawn", kindDef="Mercenary_Gunner", x=c[0], z=c[1], faction=fac, count=1) or {}
-        ids[nm] = ((r.get("pawns") or [{}])[0]).get("id")
-    step(2)
-    ko, to = climb(ids["other"])
-    kw, tw = climb(ids["owner"])
+    try:
+        for nm, fac, c in (("owner", owner, P(7, 4)), ("other", other, P(7, 8))):
+            r = B.call("jawa/spawn_pawn", kindDef="Mercenary_Gunner", x=c[0], z=c[1], faction=fac, count=1) or {}
+            ids[nm] = ((r.get("pawns") or [{}])[0]).get("id")
+        step(2)
+        ko, to = climb(ids["other"])
+        kw, tw = climb(ids["owner"])
 
-    def on_floor(k):
-        try:
-            return tuple(int(v) for v in k["cell"].split(",")) in pit
-        except (KeyError, ValueError):
-            return False
-    if not on_floor(ko):
-        row("RAID_LADDER_OTHER_HOSTILE_HELD", "UNMEASURED", "SITE", {"why": "not on the pit floor at the read", "read": to})
-    else:
-        row("RAID_LADDER_OTHER_HOSTILE_HELD", "PASS" if ko.get("trapped") == "True" else "FAIL", "MOD", {"read": to, "faction": other})
-    if not on_floor(kw):
-        row("RAID_LADDER_OWNERS_NOT_HELD", "UNMEASURED", "SITE", {"why": "not on the pit floor at the read", "read": tw})
-    else:
-        row("RAID_LADDER_OWNERS_NOT_HELD", "PASS" if kw.get("trapped") == "False" else "FAIL", "MOD", {"read": tw, "faction": owner})
-    # A6: the ladder destroyed
-    B.call("jawa/destroy_batch", rects="%d,%d,1,1" % lad, categories="Building")
-    step(70)       # the pocket grid sees the loss (a stranded raider cannot leave in the meantime; one that can is the finding)
-    gone = not ((B.call("jawa/list_things", defName="RM_LadderPortable", rect="%d,%d,1,1" % lad, limit=2) or {}).get("things"))
-    kw2, tw2 = climb(ids["owner"])
-    if not gone or not on_floor(kw2):
-        row("RAID_LADDER_LOST_STRANDS", "UNMEASURED", "SITE", {"why": "ladder still stands or raider left the floor", "gone": gone, "read": tw2})
-    else:
-        row("RAID_LADDER_LOST_STRANDS", "PASS" if kw2.get("trapped") == "True" else "FAIL", "MOD", {"before": tw, "after": tw2})
-    for pid in ids.values():
-        if pid:
-            B.call("jawa/pawn_force_incapacitate", pawn=pid, action="vanish", _answer=True)
-    res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-    save()
-    return 0 if all(r["status"] == "PASS" for r in rows) else 1
+        def on_floor(k):
+            try:
+                return tuple(int(v) for v in k["cell"].split(",")) in pit
+            except (KeyError, ValueError):
+                return False
+        st, cls, why = trapped_verdict(ko, True, on_floor(ko))
+        row("RAID_LADDER_OTHER_HOSTILE_HELD", st, cls,
+            ({"why": why, "read": to} if why else {"read": to, "faction": other}))
+        st, cls, why = trapped_verdict(kw, False, on_floor(kw))
+        row("RAID_LADDER_OWNERS_NOT_HELD", st, cls,
+            ({"why": why, "read": tw} if why else {"read": tw, "faction": owner}))
+        # A6: the ladder destroyed
+        B.call("jawa/destroy_batch", rects="%d,%d,1,1" % lad, categories="Building")
+        step(70)       # the pocket grid sees the loss (a stranded raider cannot leave in the meantime; one that can is the finding)
+        gone = ladder_gone(B.call("jawa/list_things", defName="RM_LadderPortable", rect="%d,%d,1,1" % lad, limit=2))
+        kw2, tw2 = climb(ids["owner"])
+        if gone is None:
+            row("RAID_LADDER_LOST_STRANDS", "UNMEASURED", "HARNESS", {"why": "list_things unreadable after destroy_batch", "read": tw2})
+        elif not gone or not on_floor(kw2):
+            row("RAID_LADDER_LOST_STRANDS", "UNMEASURED", "SITE", {"why": "ladder still stands or raider left the floor", "gone": gone, "read": tw2})
+        else:
+            st, cls, why = trapped_verdict(kw2, True, True)
+            row("RAID_LADDER_LOST_STRANDS", st, cls,
+                ({"why": why, "before": tw, "after": tw2} if why else {"before": tw, "after": tw2}))
+    finally:
+        for pid in ids.values():
+            if pid:
+                try:
+                    B.call("jawa/pawn_force_incapacitate", pawn=pid, action="vanish", _answer=True)
+                except Exception:  # noqa: BLE001
+                    pass
+        res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        save()
+    if rows and all(r["status"] == "PASS" for r in rows):
+        return 0
+    return 1 if any(r["status"] == "FAIL" for r in rows) else 2
 
 
 if __name__ == "__main__":
