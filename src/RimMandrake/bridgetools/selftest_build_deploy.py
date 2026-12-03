@@ -126,25 +126,41 @@ def build_compiles_against_the_game_it_deploys_to(B, tmp):
     if W is None or not B.STAGED:
         check(False, "build_compiles_against_the_game_it_deploys_to", "build.py is not on the staged route here (needs WSL)")
         return
-    saved = (W.stage_build, B.ARTIFACT_DIR, B.src_hash_prop, B.GAME, B.GAME_ROOT, os.environ.pop("RM_STEAMAPPS", None))
-    got = {}
-    try:
-        B.ARTIFACT_DIR = os.path.join(tmp, "art_for_game")
-        B.src_hash_prop = lambda: "-p:JawaSrcHash=selftest"
-        W.stage_build = lambda proj, cfg, extra, *a, **k: (got.setdefault(B.GAME, list(extra)), (0, {}))[1]
-        root_b = os.path.join(tmp, "game_b")
-        os.makedirs(os.path.join(root_b, "RimWorldWin64_Data", "Managed"))
-        open(os.path.join(root_b, "RimWorldWin64_Data", "Managed", "Assembly-CSharp.dll"), "wb").write(b"MZ")
-        for game, root in (("b", root_b), ("a", os.path.join(tmp, "steam_game"))):
-            B.GAME, B.GAME_ROOT = game, root
-            B.build_staged(False, False)
-        dirs = {g: [x for x in extra if x.startswith("-p:RimWorldDir=")] for g, extra in got.items()}
-        check(dirs.get("b") == ["-p:RimWorldDir=%s" % W.win(root_b)] and dirs.get("a") == [],
-              "build_compiles_against_the_game_it_deploys_to", dirs)
-    finally:
-        W.stage_build, B.ARTIFACT_DIR, B.src_hash_prop, B.GAME, B.GAME_ROOT = saved[:5]
-        if saved[5] is not None:
-            os.environ["RM_STEAMAPPS"] = saved[5]
+    root_b = os.path.join(tmp, "game_b")
+    steamapps = os.path.join(tmp, "steamapps")
+    root_a = os.path.join(steamapps, "common", "RimWorld")
+    for root in (root_a, root_b):
+        managed = os.path.join(root, "RimWorldWin64_Data", "Managed")
+        os.makedirs(managed)
+        with open(os.path.join(managed, "Assembly-CSharp.dll"), "wb") as f:
+            f.write(b"MZ")
+
+    for configured in (False, True):
+        with patch.dict(os.environ):
+            for env, _, _, _ in B._REFERENCE_DIRS:
+                os.environ.pop(env, None)
+            if configured:
+                os.environ["RM_STEAMAPPS"] = steamapps
+            else:
+                os.environ.pop("RM_STEAMAPPS", None)
+            for game, root in (("b", root_b), ("a", root_a)):
+                with patch.multiple(B, GAME=game, GAME_ROOT=root, src_hash_prop=lambda: "-p:JawaSrcHash=selftest"):
+                    with patch.object(W, "stage_build", return_value=(0, {"stage": tmp})) as stage:
+                        B.build_staged(False, False)
+                    staged_args = stage.call_args.args[2]
+
+                    with patch.multiple(B, STAGED=False, WSL=False, DOTNET=sys.executable), \
+                         patch.object(B, "sh", return_value=B.subprocess.CompletedProcess([], 0, "", "")) as dotnet:
+                        B.build(False, False)
+                    windows_args = dotnet.call_args.args[0]
+
+                for route, args, expected_root in (("staged", staged_args, W.win(root)),
+                                                    ("Windows", windows_args, root)):
+                    want = ["-p:RimWorldDir=%s" % expected_root] if game == "b" or configured else []
+                    got = [arg for arg in args if arg.startswith("-p:RimWorldDir=")]
+                    check(got == want, "compile target: %s, %s, RM_STEAMAPPS %s"
+                          % (route, "ArchSmall" if game == "b" else "ArchBig", "set" if configured else "unset"),
+                          (got, want))
 
 
 def game_a_deploy_ignores_game_b(B):

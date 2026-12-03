@@ -181,12 +181,13 @@ def build_staged(clean, gm):
     extra_dirs, late = [], []
     # SteveDesktop's install is not the csproj's default (C:\Program Files (x86)\Steam): testcentre_env.sh sets RM_STEAMAPPS.
     sa = os.environ.get("RM_STEAMAPPS")
-    if not sa and GAME != "a":
+    if GAME != "a":
         # a named game compiles against its own install, the game it deploys to; Steam's may be another version
         # (2026-12-03: Steam made ArchBig 1.7, and the ArchSmall build failed on Steam's Assembly-CSharp)
         extra.append("-p:RimWorldDir=%s" % winbuild.win(GAME_ROOT))
     if sa and os.path.isfile(os.path.join(sa, "common", "RimWorld", "RimWorldWin64_Data", "Managed", "Assembly-CSharp.dll")):
-        extra.append("-p:RimWorldDir=%s" % winbuild.win(os.path.join(sa, "common", "RimWorld")))
+        if GAME == "a":
+            extra.append("-p:RimWorldDir=%s" % winbuild.win(os.path.join(sa, "common", "RimWorld")))
         # its Workshop folder, or the copy in Mods/<id> (sync_test_mods.py copies, it does not subscribe)
         for prop, rel, dll in (("RimBridgeSdkDir", "3727949765/1.6/Assemblies", "RimBridgeServer.Sdk.dll"),
                                ("HarmonyDir", "2009463077/1.6/Assemblies", "0Harmony.dll")):
@@ -248,10 +249,11 @@ def build(clean, gm):
     cmd = [DOTNET, "build", PROJECT, "-c", "Release", "--nologo",
            "--no-incremental", "-p:JawaGmTools=%s" % ("true" if gm else "false"), src_hash_prop()]
     steamapps = os.environ.get("RM_STEAMAPPS")
-    if not steamapps and GAME != "a":
+    if GAME != "a":
         cmd.append("-p:RimWorldDir=%s" % GAME_ROOT)           # a named game compiles against its own install
     if steamapps:
-        cmd.append("-p:RimWorldDir=%s" % os.path.join(steamapps, "common", "RimWorld"))
+        if GAME == "a":
+            cmd.append("-p:RimWorldDir=%s" % os.path.join(steamapps, "common", "RimWorld"))
         for prop, mod, dll in (("RimBridgeSdkDir", "3727949765", "RimBridgeServer.Sdk.dll"),
                                ("HarmonyDir", "2009463077", "0Harmony.dll")):
             for root in (os.path.join(steamapps, "workshop", "content", "294100"),
