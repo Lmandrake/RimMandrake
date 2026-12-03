@@ -188,6 +188,19 @@ C.thing_rot = _orig
 rows = rows_of(OS_.OUT_MOCK)
 check("styles: unreadable rotation -> UNMEASURED on every style row, NOT PROVEN", rc == 1 and all(r["status"] == "UNMEASURED" for r in rows if r["id"].startswith("styles_")), rows[:1])
 
+# a measured look mismatch stays DIFFERS even when rotation readback is unreadable
+def _noop_pick(self, tool, kw):
+    return {"success": True} if tool == "rimworld/execute_context_menu_option" else _fe(self, tool, kw)
+
+
+C.thing_rot, C.FakeGame._style = (lambda t: None), _noop_pick
+rc, out = quiet(OS_.main, ["--mock", "--only", "styles", "--prove"])
+C.thing_rot, C.FakeGame._style = _orig, _fe
+rows = rows_of(OS_.OUT_MOCK)
+styled = [r for r in rows if r["id"].startswith("styles_") and not r["id"].endswith(".default")]
+check("styles: look mismatch with unreadable rotation stays DIFFERS (not masked as UNMEASURED)",
+      rc == 1 and styled and all(r["status"] == "DIFFERS" for r in styled), styled[:2])
+
 # a style pick that turns the thing: the verdict uses the rotation read AFTER the pick
 def _turns(self, tool, kw):
     t = getattr(self, "menu", None)
