@@ -295,7 +295,7 @@ def targets(refit=False):
 
 def overlays(src=SOURCES):
     """The 12 shared sources, each checked against the committed manifest's sha256."""
-    with open(os.path.join(src, "manifest.json")) as fh:
+    with open(os.path.join(src, "manifest.json"), encoding="utf-8") as fh:
         pins = json.load(fh)["sha256"]
     out = {}
     for group in LAYOUT:
@@ -361,6 +361,8 @@ def main(argv):
     args = ap.parse_args(argv)
     overs = overlays()
     if args.verb == "sheet" and not args.apply:
+        if not args.out:
+            ap.error("--out is required for sheet")
         sheet(args.out, overs, only=args.only)
         return 0
     rows = [r for r in targets(args.refit) if (not args.only or any(o in r[1] for o in args.only))
@@ -378,7 +380,6 @@ def main(argv):
         return 0
     sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils", "art"))
     from artwrite import TextureWriter
-    import io
     tw = TextureWriter(__file__, provenance={"item": "PACK_OVERLAYS_BUILD_SHARED_SADDLEBAGS",
                                              "why": "delegated: art"})
     ours = fitted()
@@ -390,7 +391,8 @@ def main(argv):
                 continue
             buf = io.BytesIO()
             pack.save(buf, "PNG", optimize=True)
-            tw.put(buf.getvalue(), os.path.join(row[3], row[1] + "Pack_%s.png" % f))
+            if not tw.put(buf.getvalue(), os.path.join(row[3], row[1] + "Pack_%s.png" % f)):
+                mixed.add(row[1])
     done = sorted(ours | ({r[1] for r in rows} - mixed))
     with open(os.path.join(HERE, "pack_overlay_installed.json"), "w", encoding="utf-8") as fh:
         json.dump(done, fh, indent=0)
