@@ -12,7 +12,7 @@ deep snow, quicksand dunes) read from RM_LandformExtension; RM_LandformGeometry.
 Utils/selftest_tilefeatures_landform_geometry.py; Utils/selftest_tilefeatures_landforms.py checks every L row's port offline.
 The quicksand and sinkhole pits are FlowWorks terrain (RM_DeepSand, RM_Channel_Superdeep), so FlowWorks is a dependency.
 
-STATIC (no game): `python3 validation.py` -> `STATIC: PASS (0 findings)`.
+STATIC (no game): `python3 validation.py` -> `STATIC: PASS (0 findings)`. `--art` runs only the own-art check (OWN_ART).
 LIVE CHAIN (owed, needs the bridge; recorded here so the next poking session fills it in rather than inventing one):
   1. cold load with TileFeatures + VEF + Harmony: 0 config errors naming RM_TileFeature*, RM_CompGeyserGas, RM_Plant_*, RM_Day*,
      RM_*Vent*, RM_RottenStench, RM_DustStorm; the Harmony census line names no 'Poisonous flora' / 'More infestations' failure. [UNMEASURED]
@@ -35,8 +35,7 @@ LIVE CHAIN (owed, needs the bridge; recorded here so the next poking session fil
      landforms switch off: the floodwater is gone within 250 ticks.                                                          [UNMEASURED]
  12. landforms switch off: a river port's tile still gets vanilla's plain river, a coast port's tile vanilla's coast.        [UNMEASURED]
  13. whether a <color> tint survives the water-depth overlay on the sulfuric/irradiated waters (RM_ColoredWater's open question). [UNMEASURED]
-OWED OUTSIDE THIS SCRIPT: own art for the six cacti (placeholder Things/Plant/SaguaroCactus) and the three vents (placeholder
-Things/Building/AncientToxVent); the one world stamp at the end (VEE_WORLD_RENAME_ONE_STAMP_AT_END) that puts these on tiles.
+OWED OUTSIDE THIS SCRIPT: the one world stamp at the end (VEE_WORLD_RENAME_ONE_STAMP_AT_END) that puts these on tiles.
 """
 import os
 import re
@@ -63,8 +62,15 @@ LANDFORMS = ["Cenotes", "SaltPlains", "DryRiver", "FloodPlains", "SulfuricLake",
              "QuicksandDunes", "DeepSnow", "FleshPits", "RelictDelta", "RedDesert", "ContaminatedRiver", "AlluvialFan",
              "StoneForest", "ContaminatedReservoir", "LoneIsland", "SulfuricRiver", "Volcano", "ResurgentCaldera", "ToxicCrater"]
 PORTS.update({"VEE_" + s: "RM_" + s for s in LANDFORMS})  # group L (VEE_QuicksandPits -> EnvironmentalHazards' RM_QuicksandPits)
-# RM_ names defined by FlowWorks, a declared dependency (About.xml): the quicksand pools and the sinkhole pits
-FLOWWORKS_NAMES = {"RM_DeepSand", "RM_Channel_Superdeep"}
+# RM_ names defined by FlowWorks, a declared dependency (About.xml): the quicksand pools, the sinkhole pits and the liquids
+# that the sulfuric and irradiated water terrains name (FlowWorks/Defs/LiquidTypes/LiquidDefs/RM_LiquidDefRegistry.xml)
+FLOWWORKS_NAMES = {"RM_DeepSand", "RM_Channel_Superdeep", "RM_Liquid_AcidWater", "RM_Liquid_ToxicWater"}
+# Tile features of our own that port no VEE feature (Geological Landforms replicated, LANDFORMS_PROBE_REPLACE_OR_KEEP_EXPERIMENT)
+OWN_FEATURES = {"RM_LoneMountain"}
+# Things that wear art of their own (TILEFEATURES_ART_REDRAW_BORROWED_SAGUAROS): defName -> graphicClass. Graphic_Random
+# reads every PNG in the folder Textures/<texPath>/; Graphic_Single reads Textures/<texPath>.png.
+OWN_ART = {"RM_Plant_" + c + "Cactus": "Graphic_Random" for c in ("Barrel", "Beavertail", "Hedgehog", "OrganPipe", "Cholla", "Hoodia")}
+OWN_ART.update({v: "Graphic_Single" for v in ("RM_ToxicVent", "RM_RotstinkVent", "RM_SmokeVent")})
 NS = "RimMandrake.TileFeatures."
 GAS = {"ToxGas", "RotStink", "BlindSmoke"}
 # Category strings are shared with VEE on purpose (they keep features of one kind from stacking on a tile); they name no def.
@@ -86,6 +92,28 @@ def donor_refs(root):
         for v in e.attrib.values():
             if v.startswith("VEE") or v.startswith("VanillaExplorationExpanded"):
                 out.append("%s attribute %s" % (root.findtext("defName"), v))
+    return out
+
+
+def art_findings(defs, tex_root):
+    """One finding per OWN_ART thing whose texPath does not resolve to a PNG under tex_root (this mod's Textures/)."""
+    out = []
+    for dn, gclass in sorted(OWN_ART.items()):
+        e = defs.get(("ThingDef", dn))
+        if e is None:
+            out.append("own-art thing %s is not defined" % dn)
+            continue
+        tex, got = e.findtext("graphicData/texPath"), e.findtext("graphicData/graphicClass")
+        if not tex or got != gclass:
+            out.append("%s: graphicData must name a texPath and %s (has %r, %r)" % (dn, gclass, tex, got))
+            continue
+        base = os.path.join(tex_root, *tex.split("/"))
+        if gclass == "Graphic_Random":
+            pngs = [f for f in os.listdir(base) if f.lower().endswith(".png")] if os.path.isdir(base) else []
+            if not pngs:
+                out.append("%s: no PNG in this mod's Textures/%s/ (borrowed art, or the art is not installed)" % (dn, tex))
+        elif not os.path.isfile(base + ".png"):
+            out.append("%s: this mod ships no Textures/%s.png (borrowed art, or the art is not installed)" % (dn, tex))
     return out
 
 
@@ -141,7 +169,7 @@ def static_checks():
             if re.fullmatch(r"RM_\w+", t) and t not in ours and t not in FLOWWORKS_NAMES:
                 bad.append("%s %s names %s, which this mod does not define" % (tag, dn, t))
     muts = {dn: e for (tag, dn), e in defs.items() if tag == "TileMutatorDef"}
-    for donor, port in PORTS.items():
+    for donor, port in list(PORTS.items()) + [("(our own)", f) for f in sorted(OWN_FEATURES)]:
         e = muts.get(port)
         if e is None:
             bad.append("port %s of %s missing" % (port, donor))
@@ -153,15 +181,16 @@ def static_checks():
                 bad.append("%s carries <%s> (no worldgen: the lists never act)" % (port, tag))
         if re.search(r"\d", (e.findtext("label") or "") + (e.findtext("description") or "")):
             bad.append("%s: label/description carries a number; numbers are Mod Settings" % port)
-    extra = set(muts) - set(PORTS.values())
+    extra = set(muts) - set(PORTS.values()) - OWN_FEATURES
     if extra:
         bad.append("tile features not in PORTS: %s" % sorted(extra))
     # the settings applier covers exactly the ports, each once
     app = _read("Source", "RM_TileFeatureApplier.cs")
     grouped = re.findall(r'"(RM_\w+)"', app.split("private const string VefExtension", 1)[0])
-    if sorted(grouped) != sorted(PORTS.values()):
-        bad.append("applier groups != ports: missing %s, extra %s" % (
-            sorted(set(PORTS.values()) - set(grouped)), sorted(set(grouped) - set(PORTS.values()))))
+    features = set(PORTS.values()) | OWN_FEATURES
+    if sorted(grouped) != sorted(features):
+        bad.append("applier groups != features: missing %s, extra %s" % (
+            sorted(features - set(grouped)), sorted(set(grouped) - features)))
     if len(grouped) != len(set(grouped)):
         bad.append("a feature is in two applier groups")
     # vents: rare ticker, a vanilla grid gas, a prefab that places them
@@ -194,6 +223,8 @@ def static_checks():
     rs = _read("Source", "RM_GameCondition_RottenStench.cs")
     if "RemoveHediff" not in rs or "!RM_TileFeaturesSettings.weatherEnabled) return" in rs:
         bad.append("weather off leaves the two-day RM_RottenStench hediff on pawns (tooltip: 'stops at once')")
+    # own art: each OWN_ART thing draws a texture that this mod ships, never a borrowed vanilla or donor one
+    bad.extend(art_findings(defs, os.path.join(HERE, "Textures")))
     # planted negative: the donor-reference check must see a VEE_ def name and must pass a category string
     probe = ET.fromstring("<TileMutatorDef><defName>RM_Probe</defName><categories><li>VEE_Fertility</li></categories>"
                           "<additionalGameConditions><li>VEE_RottenStench</li></additionalGameConditions></TileMutatorDef>")
@@ -202,7 +233,25 @@ def static_checks():
     return bad
 
 
+def own_defs():
+    """(tag, defName) -> element for every def in this mod's Defs/."""
+    defs = {}
+    for dp, _, files in os.walk(os.path.join(HERE, "Defs")):
+        for fn in files:
+            if fn.endswith(".xml"):
+                for e in ET.parse(os.path.join(dp, fn)).getroot():
+                    if e.findtext("defName"):
+                        defs[(e.tag, e.findtext("defName"))] = e
+    return defs
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--art"]:  # the outcome check of TILEFEATURES_ART_REDRAW_BORROWED_SAGUAROS: the own-art part only
+        b = art_findings(own_defs(), os.path.join(HERE, "Textures"))
+        print("ART: %s (%d findings)" % ("PASS" if not b else "FAIL", len(b)))
+        for x in b:
+            print("  -", x)
+        sys.exit(1 if b else 0)
     b = static_checks()
     print("STATIC: %s (%d findings)" % ("PASS" if not b else "FAIL", len(b)))
     for x in b:
