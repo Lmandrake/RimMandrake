@@ -242,9 +242,10 @@ class TankStub(object):
     """Just enough bridge for the chain goal: tanks {id: (x, z, units)}, units = decilitres, one colonist, a click -> selection."""
 
     def __init__(self, tanks, colonist=(30, 0), sem_names_id=True, things_key=True, complete_field=True, pawns=None,
-                 row_shape="real", modal=False):
+                 row_shape="real", modal=False, colonists_reply=None):
         self.row_shape = row_shape
         self.tanks, self.col, self.names, self.things_key = dict(tanks), colonist, sem_names_id, things_key
+        self.colonists_reply = colonists_reply
         # jawa/list_pawns row shape (JawaBenchTerrainTools.cs ListPawns): id/name/.../x/z/dead/intelligence/health
         self.pawns = {"success": True, "pawns": [ada()]} if pawns is None else pawns
         self.complete_field = complete_field      # False = an older list_things reply without isCompleteList
@@ -257,6 +258,8 @@ class TankStub(object):
                 self.modal = False
             return {"success": True}
         if tool == "rimworld/list_colonists":
+            if self.colonists_reply is not None:
+                return self.colonists_reply
             return {"colonists": [{"name": "Ada", "position": {"x": self.col[0], "z": self.col[1]}}]}
         if tool == "jawa/list_pawns":
             return self.pawns
@@ -388,6 +391,19 @@ def test_chain_goal(spec):
     ok(b == {"RM_LiquidTank1": 7.0}, "start baseline records only destination tanks, by id (%s)" % b)
     ok(pm.tank_baseline(TankStub({}), spec["missions"]["canal"]["goal_check"], rects) is None,
        "non-chain missions take no tank baseline")
+    # unreadable list_colonists must be UNMEASURED, never FAIL
+    v, ev = verdict(TankStub(good, colonists_reply={"success": False}), {})
+    ok(unmeasured(v, ev), "unreadable list_colonists -> UNMEASURED, not FAIL (%s)" % v)
+    v, ev = verdict(TankStub(good, colonists_reply={}), {})
+    ok(unmeasured(v, ev), "empty list_colonists -> UNMEASURED, not FAIL (%s)" % v)
+    # success=False with empty things list must still be unreadable
+    class _FailThings(TankStub):
+        def call(self, tool, a):
+            if tool == "jawa/list_things":
+                return {"success": False, "things": []}
+            return super().call(tool, a)
+    v, ev = verdict(_FailThings(good, colonist=(70, 60)), {})
+    ok(unmeasured(v, ev), "list_things success=False with things=[] -> UNMEASURED (%s)" % v)
 
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "Utils"))
@@ -443,6 +459,17 @@ def test_prisoner_goal(spec):
     ok(v == "FAIL", "a stale clock (incl. the old single prisoner_first_tick) for a different prisoner id -> FAIL (%s)" % v)
     v, ev = pm.goal_check(PrisonStub([P("P1")], 1000 + hold, truncated=5), dict(run_, prisoner_seen={"P1": 1000}))
     ok(unmeasured(v, ev), "a truncated pawn_roles page -> UNMEASURED (%s)" % v)
+    # unreadable ticksGame while prisoners are held -> UNMEASURED, never FAIL
+    v, ev = pm.goal_check(PrisonStub([P("P1")], None), dict(run_, prisoner_seen={"P1": 1000}))
+    ok(unmeasured(v, ev), "unreadable ticksGame with prisoners held -> UNMEASURED, not FAIL (%s)" % v)
+    # pawn_roles success=False with pawns=[] -> UNMEASURED
+    class _FailRoles(PrisonStub):
+        def call(self, tool, a):
+            if tool == "jawa/pawn_roles":
+                return {"success": False, "pawns": []}
+            return super().call(tool, a)
+    v, ev = pm.goal_check(_FailRoles([P("P1")], 1000 + hold), dict(run_, prisoner_seen={"P1": 1000}))
+    ok(unmeasured(v, ev), "pawn_roles success=False with pawns=[] -> UNMEASURED (%s)" % v)
 
 
 def test_act_ok(tmp):
