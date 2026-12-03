@@ -48,6 +48,11 @@ TOL = 0.02
 # Our own rule: "two clearly different skin colours" = some channel differs by at least 0.2 (~51/255). Skin_Blue and
 # Skin_Orange differ by far more; a smaller difference means the forcing did not take, and nothing can be judged.
 SKIN_MIN = 0.2
+for _s in (sys.stdout, sys.stderr):      # the lane's pipe is cp1252 on Windows; the staging log carries emoji (measured)
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:  # noqa: BLE001
+        pass
 WORK = os.environ.get("RM_CLAUDEWORK", r"D:\ClaudeWork\rimmandrake" if os.name == "nt" else "/mnt/d/ClaudeWork/rimmandrake")
 
 
@@ -167,7 +172,8 @@ def run_live(out_dir, log=print):
     before = {p.get("id") for p in (B.call("jawa/list_pawns").get("pawns") or [])}
     stage = [sys.executable, os.path.join(UTILS, "stage_xenotype_grid.py"), "--xenotypes", ",".join(SPECIES.values()),
              "--per", "2", "--cols", "2", "--spread", "4", "--shot", "species_tint_grid"]
-    rc_ = subprocess.run(stage, timeout=300, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    rc_ = subprocess.run(stage, timeout=300, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                         env=dict(os.environ, PYTHONIOENCODING="utf-8"))
     log("staging exit %d: %s" % (rc_.returncode, (rc_.stdout or "").strip().splitlines()[-3:]))
     if rc_.returncode != 0:
         return 2, ["UNMEASURED: staging exited %d: %s" % (rc_.returncode, (rc_.stderr or rc_.stdout or "")[-300:])], []
