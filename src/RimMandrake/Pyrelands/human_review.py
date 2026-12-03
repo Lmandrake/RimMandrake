@@ -259,10 +259,10 @@ def station_defs():
         "Furnace hide, scorch-fruit, firefoam sprayer and glass sand, one stack each, "
         "west to east. Weak spot: the furnace hide has no texture of its own (it draws its parent leather).",
         ["Hover each: label and description.", "Equip the sprayer and aim it at BURNING NOW."], "Fruit rots in ~4 days.",
-        items=[("RM_FurnaceHide", 20, 2, 6), ("RM_FE_ScorchFruitYield", 10, 6, 6),
-               ("RM_FE_FirefoamSprayer", 1, 10, 6), ("RM_GlassSand", 30, 6, 3)],
-        marks=[(2, 8, "hide"), (4, 8, "glass"), (6, 8, "fruit"), (10, 8, "sprayer")],
-        expect_things=["RM_FurnaceHide", "RM_FE_FirefoamSprayer"])
+        items=[("RM_FurnaceHide", 20, 1, 6), ("RM_FE_ScorchFruitYield", 10, 4, 6),
+               ("RM_FE_FirefoamSprayer", 1, 7, 6), ("RM_GlassSand", 30, 10, 6)],
+        marks=[(1, 8, "hide"), (4, 8, "fruit"), (7, 8, "sprayer"), (10, 8, "glass sand")],
+        expect_things=["RM_FurnaceHide", "RM_FE_ScorchFruitYield", "RM_FE_FirefoamSprayer", "RM_GlassSand"])
 
     # ---- E CREATURES (the fire cast, each alone in a roofed pen)
     add("E", "FIRE-HAWK", "flyer, shown standing only",
@@ -1021,6 +1021,7 @@ class Review(object):
         ln = "%s %s" % (time.strftime("%H:%M:%S"), msg)
         print(ln, flush=True)
         if self.log:
+            os.makedirs(os.path.dirname(os.path.abspath(self.log)), exist_ok=True)
             with open(self.log, "a", encoding="utf-8") as f:
                 f.write("- " + ln + "\n")
 
@@ -1090,14 +1091,20 @@ class Review(object):
         B.call("jawa/review_label", action="clear", tag=TAG)
         for rect in (self.region(S), FREE["rect"]):
             rr = "%d,%d,%d,%d" % rect
-            pw = [p for p in B.call("jawa/list_pawns", rect=rr, limit=200).get("pawns") or []
+            lp = B.call("jawa/list_pawns", rect=rr, limit=200)
+            if not isinstance(lp, dict) or lp.get("success") is False or "pawns" not in lp or lp.get("isCompleteList") is False:
+                raise SystemExit("list_pawns unreadable or truncated in %s; refusing to clear blind: %s" % (rr, str(lp)[:200]))
+            pw = [p for p in lp.get("pawns") or []
                   if p.get("isPlayer") and p.get("intelligence") == "Humanlike"]
             if pw:
                 ids = ",".join(str(p.get("id")) for p in pw)
                 B.call("jawa/order_pawn", pawnId=ids, x=125, z=140)
                 self.notes.append("colonists %s stood in %s: walked out first" % (ids, rr))
                 self.ticks(600)
-                if [p for p in B.call("jawa/list_pawns", rect=rr, limit=200).get("pawns") or []
+                lp2 = B.call("jawa/list_pawns", rect=rr, limit=200)
+                if not isinstance(lp2, dict) or lp2.get("success") is False or "pawns" not in lp2 or lp2.get("isCompleteList") is False:
+                    raise SystemExit("list_pawns unreadable or truncated in %s after walk: not clearing it" % rr)
+                if [p for p in lp2.get("pawns") or []
                         if p.get("isPlayer") and p.get("intelligence") == "Humanlike"]:
                     raise SystemExit("a colonist is still inside %s after the walk: not clearing it" % rr)
             for p in B.call("jawa/list_pawns", rect=rr, limit=300).get("pawns") or []:
