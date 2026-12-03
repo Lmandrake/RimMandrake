@@ -8,6 +8,7 @@ from types import SimpleNamespace
 os.environ["RM_UNDER_SELFTEST"] = "1"
 
 import bundle_replay as replay
+import kind_bundles as kinds
 import list_dispatch as lane
 import work_bundle as wb
 
@@ -76,6 +77,9 @@ def t_picture_work_and_unreadable_shapes_run_alone():
     redraw = art("RESEAT_ONE", text="Make new front and back views")
     assert bundles([redraw])[0]["kind"] == "HEAVY"
     assert [row["kind"] for row in bundles([redraw, art("REDRAW_TWO")])] == ["HEAVY", "HEAVY"]
+
+    routed = art("RESEAT_JUDGE", route={"who": "judge", "ask": "Draw a new front view", "resumes": "Record the verdict"})
+    assert kinds.art_class(routed.id, routed.shape, None) == "HEAVY"
 
 
 def t_unreadable_shape_runs_as_heavy():
