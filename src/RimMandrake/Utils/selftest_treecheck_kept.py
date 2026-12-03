@@ -42,6 +42,7 @@ P = load_publish()
 if os.environ.get("PUBLISH_UNDER_TEST"):        # a scratch_clone.py beside the copy under test is the one tested
     sys.path.insert(0, os.path.dirname(os.path.abspath(UNDER)))
 import scratch_clone as SC  # noqa: E402
+import time_budget  # noqa: E402
 
 BASE = tempfile.mkdtemp(prefix="tckept-", dir=os.path.expanduser("~/.cache"))
 __import__("atexit").register(shutil.rmtree, BASE, True)
@@ -425,6 +426,27 @@ with P.full_head_tree(sys.argv[3]) as t:
 '''
 
 
+def _pid_alive(pid):
+    pid = int(pid)
+    if os.path.isdir("/proc"):
+        try:
+            with open("/proc/%d/stat" % pid) as f:
+                st = f.read().rsplit(")", 1)[1].split()[0]
+            return st not in ("Z", "X")
+        except FileNotFoundError:
+            return False
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    r = subprocess.run(["ps", "-p", str(pid), "-o", "state="], capture_output=True, text=True,
+                       stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+    st = r.stdout.strip()
+    return bool(st) and not st.startswith("Z")
+
+
 def t_a_killed_publish_leaves_no_random_tree():
     top, a, b = repo("termed")
     root = machine("termed", n=1)
@@ -443,9 +465,13 @@ def t_a_killed_publish_leaves_no_random_tree():
     except subprocess.TimeoutExpired:
         p.kill()
         p.wait()
-    alive = os.path.exists("/proc/%s" % child) and "Z" not in open("/proc/%s/stat" % child).read().split()[2]
+    alive = _pid_alive(child)
     if alive:
-        os.kill(int(child), signal.SIGKILL)
+        for fn in (lambda: os.killpg(int(child), signal.SIGKILL), lambda: os.kill(int(child), signal.SIGKILL)):
+            try:
+                fn()
+            except OSError:
+                pass
     check(not os.path.exists(t) and t != kept_at(root) and not alive,
           "a-killed-publish-leaves-no-random-tree: SIGTERM removes the random-named tree and ends the check's session "
           "(tree %s, check %s)" % ("left" if os.path.exists(t) else "gone", "alive" if alive else "ended"))
