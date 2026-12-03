@@ -42,6 +42,10 @@ STATE = "door-reads-refresh"     # under RM_ROOT: reading.json, state.json, refr
 # budget: danger=a refresh that goes on after the load crosses the line adds its checks to a busy machine; the line is
 # budget: read before each batch; 6 is the door's own pool (_run_tree_checks), so a batch is one pass of it
 BATCH = 6
+# a peer's fetch or push in the same clone won the ref update (the ops deploy is shared by many timers; rm-door-reads-
+# refresh exit 3 on 2026-12-03 14:13 PST). As land.sh: three losses in a row are a real fetch fault.
+FETCH_RACE_WORDS = ("incorrect old value provided", "cannot lock ref")
+FETCH_TRIES = 3
 
 
 def _now():
@@ -71,6 +75,15 @@ def _load_stop():
     if over is False:
         return None
     return ("the load is at or over its line: %s" % why) if over else ("the load could not be read: %s" % why)
+
+
+def _fetch(top):
+    """git fetch, tried again only when a peer in the same clone won the ref update. -> the last result."""
+    for n in range(1, FETCH_TRIES + 1):
+        r = P.run(top, "fetch", "-q", P.REMOTE, check=False)
+        if not (r.returncode and n < FETCH_TRIES and any(w in (r.stderr or "") for w in FETCH_RACE_WORDS)):
+            return r
+        time.sleep(n)   # a pause, not a limit: lets the other writer finish its ref update
 
 
 def _states(store, tests, blobs):
@@ -130,7 +143,7 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
 
 def _refresh_tree(top, reading, alarm, fetch, batch, say):
     if fetch:
-        r = P.run(top, "fetch", "-q", P.REMOTE, check=False)
+        r = _fetch(top)
         if r.returncode:
             reading["could_not_look"] = "git fetch: %s" % (r.stderr or "").strip()
             return

@@ -240,6 +240,11 @@ def t_refresh_red_raises_the_door_alarm():
     SL.t_refresh_red_raises_the_alarm_with_its_range()
 
 
+def t_refresh_retries_a_lost_fetch_race():
+    import selftest_publish_small_lane as SL
+    SL.t_refresh_retries_a_lost_fetch_race()
+
+
 def t_footer_lands_pipeline_code_once():
     import selftest_publish_small_lane as SL
     SL.t_footer_lands_pipeline_code_once()
@@ -283,7 +288,7 @@ def main():
         t_no_pipeline_checks_need_no_wide_slot, t_wide_publish_waits_for_a_tree_check_slot,
         t_a_fixture_red_stays_off_the_alarm_ledger, t_small_publish_passes_held_slots,
         t_independent_trees_never_shared, t_door_keeps_a_timing_record, t_refresh_keeps_records_fresh,
-        t_refresh_red_raises_the_door_alarm, t_footer_lands_pipeline_code_once,
+        t_refresh_red_raises_the_door_alarm, t_refresh_retries_a_lost_fetch_race, t_footer_lands_pipeline_code_once,
     ):
         test()
         print("PASS", test.__name__, flush=True)

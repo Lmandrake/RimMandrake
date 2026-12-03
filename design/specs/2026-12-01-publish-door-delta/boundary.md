@@ -49,6 +49,8 @@ selection replay measures which checks run and takes no reading of their wall ti
 - **refresh_red_raises_the_door_alarm.** A test red twice in the refresh (once in its batch, once alone) raises the
   publish incident (`publish:tree_red:<test>`, the alarm of a red whole-tree check on origin), with the test and the
   commit range of origin/main since the last refresh, and keeps no record.
+- **refresh_retries_a_lost_fetch_race.** A refresh whose fetch loses the ref update to another process in the same
+  clone fetches again, three tries in all. Three lost tries, or any other fetch fault, read could not look.
 - **footer_lands_pipeline_code_once.** The footer of every detached brief tells a run to land its pipeline code once,
   and its notes and text between, which take no tree-check slot.
 

@@ -13,6 +13,7 @@ import contextlib
 import errno
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import threading
@@ -404,6 +405,34 @@ def t_refresh_takes_no_tree_check_slot():
         assert not asked and reading["made_fresh"] == 2, (asked, reading)
 
 
+def t_refresh_retries_a_lost_fetch_race():
+    """A peer's fetch in the same clone wins the ref update: the refresh fetches again and goes on. Three losses in a
+    row, or any other fetch fault (tried once), read could_not_look."""
+    import door_reads_refresh as RR
+    real_run = P.run
+
+    def lossy(words, losses, seen):
+        def run(top, *args, **kw):
+            if args[:1] == ("fetch",):
+                seen.append(args)
+                if len(seen) <= losses:
+                    return subprocess.CompletedProcess(args, 1, "", words)
+            return real_run(top, *args, **kw)
+        return run
+
+    race = "error: fetching ref refs/remotes/origin/main failed: incorrect old value provided"
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, _seed, work = refresh_origin(tmp)
+        for words, losses, tries, looked in (
+                (race, 1, 2, True), ("error: cannot lock ref 'refs/remotes/origin/main'", 2, 3, True),
+                (race, 3, 3, False), ("fatal: Could not read from remote repository.", 1, 1, False)):
+            seen = []
+            with patch.object(RR.P, "run", lossy(words, losses, seen)), patch.object(RR.time, "sleep", lambda s: None):
+                reading, _ = run_refresh(tmp, work)
+            assert len(seen) == tries, (words, losses, len(seen), reading)
+            assert (reading["could_not_look"] is None and bool(reading["sha"])) == looked, (words, losses, reading)
+
+
 def t_footer_lands_pipeline_code_once():
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow"))
     import detached_helper as DH
@@ -416,7 +445,8 @@ TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_o
          t_a_refused_publish_is_recorded, t_record_failure_never_stops_a_publish, t_no_record_from_a_fixture_by_default, t_record_warning_failure_never_escapes,
          t_refresh_makes_stale_records_fresh, t_refresh_red_raises_the_alarm_with_its_range,
          t_refresh_runs_only_under_the_load_line, t_refresh_rechecks_load_between_batches,
-         t_refresh_records_checkout_failure, t_refresh_takes_no_tree_check_slot, t_footer_lands_pipeline_code_once)
+         t_refresh_records_checkout_failure, t_refresh_takes_no_tree_check_slot, t_refresh_retries_a_lost_fetch_race,
+         t_footer_lands_pipeline_code_once)
 
 
 def mutants():
@@ -452,6 +482,7 @@ def mutants():
         (t_refresh_red_raises_the_alarm_with_its_range, patch.object(RR, "_run", lambda *a: {})),
         (t_refresh_runs_only_under_the_load_line, patch.object(RR, "_load_stop", lambda: None)),
         (t_refresh_takes_no_tree_check_slot, patch.object(RR.P, "full_head_tree", tree_in_a_slot)),
+        (t_refresh_retries_a_lost_fetch_race, patch.object(RR, "FETCH_TRIES", 1)),
         (t_footer_lands_pipeline_code_once, patch.object(DH, "FOOTER", DH.FOOTER.replace("Land pipeline code once",
                                                                                          "Land code"))),
     ):
