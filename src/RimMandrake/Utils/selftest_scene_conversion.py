@@ -483,10 +483,11 @@ def t_a_wear_of_a_cut_apparel_is_refused():
     W = world()
     s = scene.open("ArchSmall")
     s.stage(cast={"wearer": dict(kind="Colonist", at=(4, 4))}, things={"mask": dict(thing="Apparel_GasMask", at=(5, 4))})
+    s.stage(things={"masks": dict(thing="Apparel_GasMask", at=[(5, 5), (6, 5)])})
     s.act.place("Apparel_ClothMask", (6, 4), bind="cloth")
     s.act.place("Apparel_VacsuitHelmet", (7, 4), bind="helm")
     sent = len([1 for t, _a in W.game.log if t == "jawa/act_batch"])
-    for alias, d in (("mask", "Apparel_GasMask"), ("cloth", "Apparel_ClothMask")):
+    for alias, d in (("mask", "Apparel_GasMask"), ("cloth", "Apparel_ClothMask"), ("masks[0]", "Apparel_GasMask")):
         e = refused("CUT_APPAREL", s.act.job, "wearer", "Wear", target=alias)
         must(d in str(e) and "Apparel_VacsuitHelmet" in str(e), "the refusal names no def or no kept mask: %s" % e)
     must(len([1 for t, _a in W.game.log if t == "jawa/act_batch"]) == sent, "a refused Wear reached the game")

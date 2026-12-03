@@ -803,14 +803,16 @@ class Act(object):
         # waitTicks 0: jawa/ordered_job waits inside its body otherwise, and the game refuses it in an act (NOT_ONE_HOP); an act
         # gives the order, and s.run waits for its result (live ArchBig 2026-11-25, scene_walk_under_cover)
         cut = _cut_defs() if job == "Wear" and target is not None else None
-        worn = (getattr(self._s, "_alias_def", None) or {}).get(target) if cut else None
+        target_thing = self._thing(target) if cut else None
+        alias, _ = _check_alias_target(self._s, target) if cut else (None, None)
+        worn = (getattr(self._s, "_alias_def", None) or {}).get(alias)
         if worn in (cut or ()):
             raise Refused("CUT_APPAREL", "%s is cut by the SHIP Cherry Picker list (%s), which every test tier loads, and Cherry "
                           "Picker skips its Wear with no log line: stage an apparel the shipped game keeps (a sealed mask: %s)"
                           % (worn, CHERRY_SHIP.replace(os.sep, "/"), KEPT_MASK))
         args = {"pawnId": self._thing(pawn)[6:], "jobDef": job, "waitTicks": 0}
         if target is not None:
-            args["targetAId"] = self._thing(target)[6:]
+            args["targetAId"] = (target_thing or self._thing(target))[6:]
         if cell is not None:
             if not (isinstance(cell, tuple) and len(cell) == 2):
                 raise Refused("BAD_ARGS", "cell is (x, z), not %r" % (cell,))
