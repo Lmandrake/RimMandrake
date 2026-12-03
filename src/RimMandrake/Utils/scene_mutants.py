@@ -172,14 +172,19 @@ def lint(lst, bars=None):
                "\"apply\": {\"setting\": \"<type>.<field>\", \"value\": \"<str>\"} | {\"patch\": \"<type>.<method>\"} | {\"plant\": \"<name>\"}")
             continue
         if "setting" in apply:
-            if not isinstance(apply.get("value"), str) or "." not in str(apply.get("setting")):
+            st = apply.get("setting")
+            typ, sep, field = st.rpartition(".") if isinstance(st, str) else ("", "", "")
+            if not isinstance(apply.get("value"), str) or not sep or not typ.strip() or not field.strip():
                 no("BAD_APPLY", "%s: a setting mutant takes \"<type>.<field>\" and a string value" % tag, "write both")
-            elif apply["setting"] in switches and apply["value"].strip().lower() in OFF_VALUES:
-                no("FEATURE_OFF", "%s only switches the whole feature off (%s = %s)" % (tag, apply["setting"], apply["value"]),
+            elif st in switches and apply["value"].strip().lower() in OFF_VALUES:
+                no("FEATURE_OFF", "%s only switches the whole feature off (%s = %s)" % (tag, st, apply["value"]),
                    "plant a wrong value, branch, order or target inside the feature, not the master switch")
-        if "patch" in apply and apply.get("patch") in switches:
-            no("FEATURE_OFF", "%s takes off the patch that is the whole feature (%s)" % (tag, apply["patch"]),
-               "take off a patch that does one part of the feature")
+        if "patch" in apply:
+            if not isinstance(apply.get("patch"), str) or not apply["patch"].strip():
+                no("BAD_APPLY", "%s: a patch mutant names the patch to take off" % tag, "\"patch\": \"<type>.<method>\"")
+            elif apply["patch"] in switches:
+                no("FEATURE_OFF", "%s takes off the patch that is the whole feature (%s)" % (tag, apply["patch"]),
+                   "take off a patch that does one part of the feature")
         if "plant" in apply and apply["plant"] != name:
             no("BAD_APPLY", "%s: a plant mutant's plant name is its own name, not %r" % (tag, apply["plant"]),
                "set \"plant\": \"%s\"" % name)
@@ -370,9 +375,12 @@ def killed_proven(lines):
     for x in lines:
         if x.get("rec") != "both_ways" or x.get("verdict") != KILLED:
             continue
-        g, r = runs.get((x.get("green") or {}).get("run")), runs.get((x.get("red") or {}).get("run"))
-        if g and r and g.get("outcome") == "SUCCESS" and r.get("outcome") == "MOD FAILURE" and g.get("receipt") == x["green"].get("receipt") \
-                and r.get("receipt") == x["red"].get("receipt") and any(str(s).startswith("PLANTED ") for s in r.get("stamps") or []):
+        gs, rs = x.get("green") or {}, x.get("red") or {}
+        g, r = runs.get(gs.get("run")), runs.get(rs.get("run"))
+        if (g and r and g.get("outcome") == "SUCCESS" and r.get("outcome") == "MOD FAILURE"
+                and bool(g.get("receipt")) and bool(r.get("receipt"))
+                and g.get("receipt") == gs.get("receipt") and r.get("receipt") == rs.get("receipt")
+                and any(str(s).startswith("PLANTED ") for s in r.get("stamps") or [])):
             out.append(x)
     return out
 
@@ -444,7 +452,11 @@ def run_live(script):
         if not dirs:
             print("BOTH WAYS %s: COULD NOT LOOK: the %s run kept no run folder (exit %s)" % (name, arm, rc))
             return 2
-        v = scene.judge(dirs[-1])
+        try:
+            v = scene.judge(dirs[-1])
+        except scene.Refused as e:
+            print("BOTH WAYS %s: COULD NOT LOOK: the %s run could not be judged (%s; exit %s)" % (name, arm, e, rc))
+            return 2
         sides.append(_side(dirs[-1], v))
         print("BOTH WAYS %s %s run: %s (%s)" % (name, arm, v.outcome, dirs[-1]), flush=True)
     lines, _ = SV.read(REPO, mod)

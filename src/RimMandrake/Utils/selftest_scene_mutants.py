@@ -80,6 +80,11 @@ def t_feature_off_mutant_is_refused():
     lst = good_list()
     del lst["feature_switches"]                                                      # no switch named: cannot tell, refused
     assert "NO_FEATURE_SWITCHES" in names(M.lint(lst, None))
+    for bad_apply in ({"setting": 1.5, "value": "5"}, {"setting": ".field", "value": "5"},
+                      {"setting": "Type.", "value": "5"}, {"patch": ""}, {"patch": 123}):
+        lst = good_list()
+        lst["mutants"][0]["apply"] = bad_apply
+        assert "BAD_APPLY" in names(M.lint(lst, None)), (bad_apply, M.lint(lst, None))
 
 
 def t_mutant_must_name_a_bar():
@@ -229,6 +234,13 @@ def t_both_receipts_are_in_the_scene_history():
         assert [x["mutant"] for x in M.killed_proven(lines)] == ["light_limit_5"]
         forged = lines + [dict(bw[0], mutant="carried_plant_wrong_cell", red={"run": "s9:none", "receipt": "x"})]
         assert [x["mutant"] for x in M.killed_proven(forged)] == ["light_limit_5"]   # a line whose runs are not in the ledger
+        no_rcpt = [
+            {"rec": "run", "run": "s3:r3", "outcome": "SUCCESS", "receipt": "", "stamps": []},
+            {"rec": "run", "run": "s4:r4", "outcome": "MOD FAILURE", "receipt": "", "stamps": ["PLANTED x"]},
+            {"rec": "both_ways", "mutant": "x", "verdict": M.KILLED,
+             "green": {"run": "s3:r3", "receipt": ""}, "red": {"run": "s4:r4", "receipt": ""}},
+        ]
+        assert M.killed_proven(no_rcpt) == [], M.killed_proven(no_rcpt)
         s = SV.summary({}, lines, "scene_pawn_arc_carried_thing")                       # the verdict ledger still reads the file
         assert isinstance(s, dict), s
 
@@ -249,6 +261,22 @@ def t_a_kept_run_is_read_from_the_judge_verdict():
     assert got["run"] == "scn_1:run_1" and got["fixture"] == FIX, got
     assert got["verdict"]["outcome"] == "MOD FAILURE" and got["verdict"]["failed"] == {"condition": "success", "tick": 1002, "observed": []}, got
     assert got["verdict"]["counts_for_bar"] is False and got["rands"] == ["42"], got
+    import scene
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as d:
+        with open(os.path.join(d, "run.json"), "w") as f:
+            json.dump({"session": "scn_2", "fixture": FIX}, f)
+        script = os.path.join(M.REPO, "src", "RimMandrake", "ExplosiveKnockback", "proof", "scene_storeroom_pit.py")
+
+        def aborted_accept(_s, _p=None, extra=None):
+            scene.LAUNCH["run_dirs"] = [d]
+            return 1
+
+        with patch.object(M, "load", return_value=good_list()), \
+                patch.object(M, "known_bars", return_value=({"carried_thing_own_arc"}, None)), \
+                patch.object(M, "draw", return_value=LIVE), \
+                patch.object(scene, "accept", side_effect=aborted_accept):
+            assert M.run_live(script) == 2
 
 
 CHECKS = (t_feature_off_mutant_is_refused, t_mutant_must_name_a_bar, t_draw_is_same_for_one_scene_and_build,
