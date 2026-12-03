@@ -301,12 +301,12 @@ def verdict(hourly, spark, bearing, baseline, judge=None):
     b = baseline or {}
     old = b.get("head")
     # the head is compared only with a baseline the game ran at PACE_MIN from this very spark; any other is no reading
-    off = ("no pace-%d pass" % PACE_MIN if not baseline else "the pace-%d pass read no head" % PACE_MIN if old is None
-           else "the pace-%d pass ran at pace %r" % (PACE_MIN, b.get("pace")) if b.get("pace") != PACE_MIN
-           else "the pace-%d pass lit %r, not %r" % (PACE_MIN, b.get("spark"), spark)
+    off = ("no pace-%s pass" % PACE_MIN if not baseline else "the pace-%s pass read no head" % PACE_MIN if old is None
+           else "the pace-%s pass ran at pace %r" % (PACE_MIN, b.get("pace")) if b.get("pace") != PACE_MIN
+           else "the pace-%s pass lit %r, not %r" % (PACE_MIN, b.get("spark"), spark)
            if tuple(b.get("spark") or ()) != tuple(spark or ()) else None)
-    row("the day-end head beats the same-session pace-%d head" % PACE_MIN, None if off or hd is None else hd > old, hd,
-        "owed: %s" % off if off else "> %s (pace %d, same session, same site, same spark)" % (old, PACE_MIN), 1)
+    row("the day-end head beats the same-session pace-%s head" % PACE_MIN, None if off or hd is None else hd > old, hd,
+        "owed: %s" % off if off else "> %s (pace %s, same session, same site, same spark)" % (old, PACE_MIN), 1)
     worst_share = max([share(r) for _, r in hourly] or [0.0])
     row("burning or black share of open ground", bool(hourly) and worst_share <= SHARE_MAX, round(worst_share, 4),
         "<= %.2f" % SHARE_MAX, len(hourly))
@@ -325,12 +325,12 @@ def cross_check(baseline, reading_010):
     pm, old = b.get("head"), r.get("head")
     if pm is None or old is None:
         return {"measured": False, "pace_min_head": pm, "head_010": old, "diff": None,
-                "why": "cross-check not measured: %s" % ("no pace-%d head" % PACE_MIN if pm is None else
+                "why": "cross-check not measured: %s" % ("no pace-%s head" % PACE_MIN if pm is None else
                                                          "no 0.1.0 reading (%s)" % READING_010)}
     same = tuple(b.get("spark") or ()) == tuple(r.get("spark") or ())
     return {"measured": True, "pace_min_head": pm, "head_010": old, "diff": round(pm - old, 1), "same_spark": same,
             "spark": b.get("spark"), "spark_010": r.get("spark"),
-            "why": "pace-%d head %s on the current build, 0.1.0 head %s, difference %+.1f (%s)" % (
+            "why": "pace-%s head %s on the current build, 0.1.0 head %s, difference %+.1f (%s)" % (
                 PACE_MIN, pm, old, pm - old, "same spark" if same else "spark %r against 0.1.0's %r" % (
                     b.get("spark"), r.get("spark")))}
 
@@ -374,7 +374,7 @@ def out_dir(stamp=None):
 
 
 def write_json(path, data):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, default=str)
     return path
@@ -510,13 +510,15 @@ def register(suite, V):
 
     def burn(t, p, shoot=True):
         """One pass's burn: one spark lit, a read every hour to the day end or the edge, captures when shoot."""
+        if not V._live(t):
+            return
         if "spark" not in p:   # _comp frees the next row after an UNMEASURED stage: no spark row, nothing to light
             V._unmeasured(t, "no spark lit: the stage set no spark row")
         spark = p["spark"]
-        since = t.session._ticks() if V._live(t) else 0
+        since = t.session._ticks()
         # what is black before the spark is lit is not the spark's: the stage's extinguish of the site's own standing
         # burn stamps its cells at this very tick (live 2026-11-27: 2 cells 171 along the wind read as the hour-1 head)
-        pre = parse_burn(call(t, PROBE, "Burn", since)) if V._live(t) else None
+        pre = parse_burn(call(t, PROBE, "Burn", since))
         if pre is None:
             V._unmeasured(t, "FireCatchesProbe.Burn unreadable before the spark")
         print("[fcr-check] before the spark: fires %d %s, burned %d %s (set aside)" % (
@@ -569,7 +571,7 @@ def register(suite, V):
             # FirePacePercentMin, the 0.1.0 carry clock, in this game session on this site, before the shipped pass;
             # the reload between the passes puts the map back, the settings stay the game's
             base = state["baseline"] = {"head": None, "pace": None, "spark": None, "hours": 0, "ended": None,
-                                        "valid": None, "why": "the pace-%d pass did not run" % PACE_MIN}
+                                        "valid": None, "why": "the pace-%s pass did not run" % PACE_MIN}
             bp = state["base_pass"] = {}
             with V._comp(t, "fire_catches_baseline"):
                 if PACE_MIN is None:
@@ -582,7 +584,7 @@ def register(suite, V):
                     V._unmeasured(t, "the game reads firePacePercent %r, not the pace-%d asked: no baseline"
                                   % (base["pace"], PACE_MIN))
                 burn(t, bp, shoot=False)
-                base["hours"], base["ended"] = len(bp["hourly"]), bp.get("ended")
+                base["hours"], base["ended"] = len(bp.get("hourly", ())), bp.get("ended")
                 if V._live(t):
                     if not bp.get("ended"):
                         V._unmeasured(t, "the pace-%d burn stopped at hour %d, before its end: no baseline"
@@ -607,6 +609,8 @@ def register(suite, V):
         with V._comp(t, "fire_catches_stage"):
             slow = os.environ.get(PLANT_SLOW_ENV) == "1"
             if slow:
+                if PACE_MIN is None:
+                    V._unmeasured(t, "FirePacePercentMin unreadable in %s" % KERNEL)
                 V._note(t, "PLANTED FAULT", "%s=1: the shipped pass burns at pace %s, the 0.1.0 clock" % (PLANT_SLOW_ENV, PACE_MIN))
             stage(t, state, pace=None if take else (PACE_MIN if slow else PACE_DEFAULT),
                   row=(base or {}).get("spark", [None, None])[1] if (base or {}).get("spark") else None)
@@ -615,49 +619,48 @@ def register(suite, V):
             burn(t, state)
         V._independent(t)
         with V._comp(t, "fire_catches_verdict"):
-            if not V._live(t):
-                return
-            if "hourly" not in state:
-                V._unmeasured(t, "no burn to judge: the stage set no spark row")
-            spark = state["spark"]
-            if not state.get("ended"):   # a burn cut short (an UNMEASURED read or capture) is no reading and no verdict
-                V._unmeasured(t, "the burn stopped at hour %d, before its end (a day or the edge): no %s" % (
-                    len(state["hourly"]), "0.1.0 reading" if take else "verdict"))
-            ok, why, orows = opportunity(state["corr"], state["weathers"], state.get("walk"), state.get("need", DAY_REACH))
-            last = state["hourly"][-1][1] if state["hourly"] else None
-            hd = head(last["burned"] | set((f[0], f[1]) for f in last["fires"]), spark, BEARING) if last else None
-            man = {"scene": "sc_fire_catches_and_runs", "spark": spark, "corridor": state["corr"], "valid": ok, "why": why,
-                   "opportunity": orows, "planted": state.get("planted"), "walk": state.get("walk"), "shots": state["shots"], "head": hd,
-                   "hours": len(state["hourly"]), "taken010": take}
-            if take:
-                if ok and hd is not None:
-                    write_json(READING_010, {"head": round(hd, 1), "hours": len(state["hourly"]), "spark": spark,
-                                             "tag": "mod/Pyrelands/v0.1.0", "taken": datetime.datetime.now().isoformat()})
-                write_json(os.path.join(state["dir"], "manifest.json"), man)
-                V._note(t, "0.1.0 reading taken (no verdict)", {"head": hd, "valid": ok, "why": why})
-                if not ok:
-                    V._unmeasured(t, "0.1.0 reading not taken: " + why)
-            else:   # no return here: the error-line row runs in take mode too
-                rows = verdict(state["hourly"], spark, BEARING, base)
-                cc = cross_check(base, load_reading())
-                man.update(rows=rows, baseline=base, cross_check=cc)
-                state["manifest"] = write_json(os.path.join(state["dir"], "manifest.json"), man)
-                for r in orows + rows:
-                    print("[fcr-check] %s: %s worst=%r limit=%s cases=%d" % (
-                        r["check"], {True: "ok", False: "NOT", None: "UNMEASURED"}[r["ok"]], r["worst"], r["limit"], r["cases"]),
-                        flush=True)
-                print("[fcr-check] cross-check (a record, no verdict): %s" % cc["why"], flush=True)
-                if hd is not None and base.get("head") is not None:
-                    print("[fcr-check] shipped head %.1f against the pace-%d head %.1f: margin %+.1f (limit > 0, cases 1)" % (
-                        hd, PACE_MIN, base["head"], hd - base["head"]), flush=True)
-                V._note(t, "the burn's reads, the captures, the manifest", {"manifest": state["manifest"], "why": why})
-                if not ok:
-                    V._unmeasured(t, why)
-                bad = [r for r in rows if r["ok"] is False]
-                if bad:
-                    V._fail("; ".join("%s %r (limit %s)" % (r["check"], r["worst"], r["limit"]) for r in bad))
-                if any(r["ok"] is None for r in rows):
-                    V._unmeasured(t, "owed: %s" % ", ".join(r["check"] for r in rows if r["ok"] is None))
+            if V._live(t):
+                if "hourly" not in state:
+                    V._unmeasured(t, "no burn to judge: the stage set no spark row")
+                spark = state["spark"]
+                if not state.get("ended"):   # a burn cut short (an UNMEASURED read or capture) is no reading and no verdict
+                    V._unmeasured(t, "the burn stopped at hour %d, before its end (a day or the edge): no %s" % (
+                        len(state["hourly"]), "0.1.0 reading" if take else "verdict"))
+                ok, why, orows = opportunity(state["corr"], state["weathers"], state.get("walk"), state.get("need", DAY_REACH))
+                last = state["hourly"][-1][1] if state["hourly"] else None
+                hd = head(last["burned"] | set((f[0], f[1]) for f in last["fires"]), spark, BEARING) if last else None
+                man = {"scene": "sc_fire_catches_and_runs", "spark": spark, "corridor": state["corr"], "valid": ok, "why": why,
+                       "opportunity": orows, "planted": state.get("planted"), "walk": state.get("walk"), "shots": state["shots"], "head": hd,
+                       "hours": len(state["hourly"]), "taken010": take}
+                if take:
+                    if ok and hd is not None:
+                        write_json(READING_010, {"head": round(hd, 1), "hours": len(state["hourly"]), "spark": spark,
+                                                 "tag": "mod/Pyrelands/v0.1.0", "taken": datetime.datetime.now().isoformat()})
+                    write_json(os.path.join(state["dir"], "manifest.json"), man)
+                    V._note(t, "0.1.0 reading taken (no verdict)", {"head": hd, "valid": ok, "why": why})
+                    if not ok:
+                        V._unmeasured(t, "0.1.0 reading not taken: " + why)
+                else:   # no return here: the error-line row runs in take mode too
+                    rows = verdict(state["hourly"], spark, BEARING, base)
+                    cc = cross_check(base, load_reading())
+                    man.update(rows=rows, baseline=base, cross_check=cc)
+                    state["manifest"] = write_json(os.path.join(state["dir"], "manifest.json"), man)
+                    for r in orows + rows:
+                        print("[fcr-check] %s: %s worst=%r limit=%s cases=%d" % (
+                            r["check"], {True: "ok", False: "NOT", None: "UNMEASURED"}[r["ok"]], r["worst"], r["limit"], r["cases"]),
+                            flush=True)
+                    print("[fcr-check] cross-check (a record, no verdict): %s" % cc["why"], flush=True)
+                    if hd is not None and base.get("head") is not None:
+                        print("[fcr-check] shipped head %.1f against the pace-%s head %.1f: margin %+.1f (limit > 0, cases 1)" % (
+                            hd, PACE_MIN, base["head"], hd - base["head"]), flush=True)
+                    V._note(t, "the burn's reads, the captures, the manifest", {"manifest": state["manifest"], "why": why})
+                    if not ok:
+                        V._unmeasured(t, why)
+                    bad = [r for r in rows if r["ok"] is False]
+                    if bad:
+                        V._fail("; ".join("%s %r (limit %s)" % (r["check"], r["worst"], r["limit"]) for r in bad))
+                    if any(r["ok"] is None for r in rows):
+                        V._unmeasured(t, "owed: %s" % ", ".join(r["check"] for r in rows if r["ok"] is None))
         V._independent(t)
         with V._comp(t, "fire_catches_no_error_line"):
             lines = V._log_since(t, state.get("mark"))
