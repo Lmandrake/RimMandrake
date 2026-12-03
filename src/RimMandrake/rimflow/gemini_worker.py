@@ -1254,6 +1254,19 @@ def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_fil
             return "work of non-advancing mod %s (mod_pipeline.advancing: %s)" % (
                 tmod, ", ".join(advancing_mods) if advancing_mods else "none",
             )
+        # the ticket lane's own reading of whose game work it is (a fix:<Mod> home, the files of several mods, a spaced
+        # heading): one rule with list_dispatch.game_work (design/specs/2026-12-02-noon-holds-off/boundary.md)
+        try:
+            import list_dispatch as LD
+            import mod_work as MW
+            mods = set(modset) if modset is not None else _default_modset()
+            wmods = LD.work_mods(getattr(item, "id", ""), LD.work_of(item, MW.of(item, mods, prose=prose or "")))
+        except Exception as e:  # noqa: BLE001 - could not look is never "not game work"
+            return "unreadable mod reading: %s: %s" % (type(e).__name__, e)
+        waiting = [m for m in wmods if m.lower() not in adv_lower]
+        if waiting:
+            return "work of non-advancing mod %s (mod_pipeline.advancing: %s)" % (
+                ", ".join(waiting), ", ".join(advancing_mods) if advancing_mods else "none")
 
     if FACTION_RX.search(combined):
         return "faction work is refused on Work Desktop"

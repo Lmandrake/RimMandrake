@@ -2119,6 +2119,8 @@ def t_killed_run_needs_no_hand_step():
                      "model": "opus", "at": time.time() - 60, "state": st, "status": "running",
                      "clone_how": "given " + clone, "out": os.path.join(st, "detached", unit + ".out.json"),
                      "err": os.path.join(st, "detached", unit + ".err")}, st)
+    import control_settings as S        # an unseeded store: the advancing list the one-mod rule reads (Graffiti is on it)
+    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
     a = C.admit(spec(unit, family="detached", mod="Graffiti"))
     C.condition(a["run"])
     started, real_run = [], subprocess.run

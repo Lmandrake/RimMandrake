@@ -111,6 +111,10 @@ holds). "Before" is code `a18135b65e8` (rev 509 copy). "After" is code `1da09ea4
 | `fast_add.py open <Mod> --dry-run` | only mod gate was `hold_refusal`; with holds lifted it opened a fast add on any locked mod | LEAK by code reading | **RIGHT** — fixed at `4ea796005bcb` (F4: `advancing_refusal` in `open_fast_add`, naming `./pipe set mod_pipeline.advancing`). Proved in `selftest_one_mod_rule.py` |
 | `./tweak <Mod>` (`tweak.py`) | checked `C.blocking` and live runs, read no advancing list | LEAK by code reading | **RIGHT** — fixed at `4ea796005bcb` (F4: `_advancing_in_conn` in `control_read`, enforced in `require_idle` and `fence`; `art_only=True` stays past the rule). Proved in `selftest_one_mod_rule.py` and `selftest_tweak.py` |
 | `early_look.py status` | nothing starts by itself (Conductor offers a look) | RIGHT | **RIGHT** (unchanged) |
+| `stop_resume.py` (classify, sweep, resume) | the Work Desktop's blind read (`infrastructure/agents/outside_review/noon_one_mod_rule/00_read.md`): a run of a waiting mod that a fleet stop killed is resumed once its hold and `OFF:` switch lift; it read only `control.blocked` | LEAK (blind read) | **RIGHT** — item `RIMMANDRAKE_CLOSE_ONE_MOD_LEAKS_THE_BLIND_READ_FOUND`: the one reader `one_mod_rule.not_advancing` inside `control.blocking_run` (admit, the start check, `blocked`) refuses a waiting mod's game work; the resume carries the run's `RM_CONTROL_MOD` and recorded `game_mods` into the admission spec (`detached_helper.control_spec`) |
+| `testq.py submit`, testq admission of pending jobs, `pipeline_admit.live_mod` | submit read only the owner hold; a pending job was never re-read; `live_mod` fell back to every discovered concept | LEAK (blind read) | **RIGHT** — same item: `hold_refusal` (submit, fault rerun) and `held_fill` read the one-mod rule; admission re-reads each pending job (`pending_refusals`); `live_mod` reads only the advancing list |
+| `gemini_worker.py` selection (`refusal_reason`) | `fix:<Mod>` homes, tickets naming several waiting mods' files and spaced headings passed | LEAK (blind read) | **RIGHT** — same item: `refusal_reason` reads the lane's `list_dispatch.work_mods` against the advancing list |
+| `judge_beside.py` look, `detached_helper.py` hand launch, `work_bundle.py` `./pipe bundle mod:<Mod>` | read only switches (`control.blocked`) | LEAK (blind read) | **RIGHT** — same item: the one reader in `control.blocking_run` refuses them (judge_beside.py unchanged: its calibration hash stands); a hand launch records its ticket's `game_mods` (`hand_game_mods`) |
 | nightly (`nightly_scope.py show`) | offline tests of finished mods; reds wait for `red_dispatch` (applies one rule) | RIGHT | **RIGHT** (unchanged) |
 | Operations alarm launcher | `OPS_*` tickets (pipeline work) | RIGHT | **RIGHT** (unchanged) |
 | work bundle onboarding (lane row `-onboard`) | `none` started; old `mod:` tickets join their mod's own bundle | RIGHT | **RIGHT** (unchanged) |
@@ -128,7 +132,8 @@ holds). "Before" is code `a18135b65e8` (rev 509 copy). "After" is code `1da09ea4
 - **`left_open_continue.py`, `fast_add.py`, and `./tweak`** in a live end-to-end pass: proved by offline unit tests on
   a temp control store in `src/RimMandrake/rimflow/selftest_one_mod_rule.py` and `selftest_tweak.py`, not by starting a
   live unit or tweak checkout.
-- **The Designer chain's run-now** and **`stop_resume`**: their dry readings print UNMEASURED.
+- **The Designer chain's run-now**: its dry reading prints UNMEASURED. `stop_resume` has no dry mode; its relaunch meets
+  the one reader at admission (`selftest_one_mod_rule.py`, `t_a_resumed_run_of_a_waiting_mod_meets_the_one_read`).
 - **Three prose-only homeless game-content tickets** whose titles carry no home, no repo path inside a mod, and no
   single-mod heading (the rule that keeps incidental mod mentions eligible cannot class them from prose alone; give them
   `game:` homes in Step A5):

@@ -92,31 +92,27 @@ def _control():
     return m
 
 
-def _discovered():
-    """-> the concepts the Dispatch tick adds to its advancing list by itself: a concept folder with a stage.json and no
-    exclude marker (maturation_autonomy.discovered, the tick's own rule, read from the control store's concept folder)."""
+def _omr():
+    """rimflow/one_mod_rule.py (the one reader of the one-mod rule), loaded by its path after control (which it imports
+    by that name)."""
+    _control()
+    m = sys.modules.get("one_mod_rule")
+    if m is not None:
+        return m
     import importlib.util
-    m = sys.modules.get("maturation_autonomy")
-    if m is None:
-        d = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "rimflow"))
-        if d not in sys.path:
-            sys.path.append(d)      # its own imports (maturation, designer_stage) are its neighbours
-        spec = importlib.util.spec_from_file_location("maturation_autonomy", os.path.join(d, "maturation_autonomy.py"))
-        m = importlib.util.module_from_spec(spec)
-        sys.modules["maturation_autonomy"] = m
-        try:
-            spec.loader.exec_module(m)
-        except BaseException:
-            sys.modules.pop("maturation_autonomy", None)
-            raise
-    root = os.path.dirname(os.path.dirname(os.path.abspath(_control().concepts_dir())))
-    return [_control().key(x) for x in m.discovered(root)]
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "rimflow", "one_mod_rule.py")
+    spec = importlib.util.spec_from_file_location("one_mod_rule", os.path.abspath(p))
+    m = importlib.util.module_from_spec(spec)
+    sys.modules["one_mod_rule"] = m
+    spec.loader.exec_module(m)
+    return m
 
 
 def live_mod(mod):
-    """-> (True, None) when MOD is live, else (False, why). A live mod is in the Maturation Pipeline (the advancing list
-    that the Dispatch tick decides over: rimflow/maturation_dispatch.json's list, then the concepts the tick discovers), is
-    not on the owner's hold and is not switched off (`pipe off`): a mod `./pipe show` reads ON. Owner, by card 2026-11-25 11:02 PM PST: SteveDesktop's games take the test
+    """-> (True, None) when MOD is live, else (False, why). A live mod is on the advancing list (the control store's
+    mod_pipeline.advancing in `pipe queue` order and membership: the one-mod rule, his ruling of 9:28 AM PST 2026-12-02;
+    a concept the tick discovers is not live until it is listed), is not on the owner's hold and is not switched off
+    (`pipe off`): a mod `./pipe show` reads ON. Owner, by card 2026-11-25 11:02 PM PST: SteveDesktop's games take the test
     jobs of live mods. A state that cannot be read is not live, and the why says `could not look` with the cause."""
     if not (isinstance(mod, str) and mod.strip()):
         return False, "could not look: the job names no mod"
@@ -134,12 +130,8 @@ def live_mod(mod):
     if not listed:
         return False, "could not look: the pipeline's advancing list (rimflow/maturation_dispatch.json) is empty or unreadable"
     if _control().key(mod) not in listed:
-        try:
-            widened = _discovered()
-        except Exception as e:      # noqa: BLE001 - the tick's own rule could not be read: could-not-look, never "not in the pipeline"
-            return False, "could not look: the concepts the Dispatch tick discovers cannot be read (%s: %s)" % (type(e).__name__, e)
-        if _control().key(mod) not in widened:
-            return False, "%s is not live: it is not in the Maturation Pipeline's advancing list" % mod
+        return False, "%s is not live: it is not on the advancing list (mod_pipeline.advancing: %s)" % (
+            mod, ", ".join(listed))
     return True, None
 
 
@@ -322,6 +314,32 @@ def _refuse(mod, observed, would_pass, fix, why):
                           if why == "held" else "edit"}, "criterion_verdict": "sound",
          "criterion_why": "the owner's hold of 2026-11-16 (design/RimMandrake/standing_rulings.md, Owner hold)"}
     r["text"] = "%s; it runs once %s (smallest fix: %s)" % (observed, would_pass, fix)
+    return r
+
+
+ADVANCING_CLAUSE = "one_mod_rule"
+ADVANCING_CRITERION = ("a test job of a mod that is not on the advancing list (mod_pipeline.advancing) is not queued "
+                       "or started: his ruling of 9:28 AM PST 2026-12-02, only the mods on that list advance")
+
+
+def advancing_refusal(job, p=None):
+    """-> a refusal record when JOB is a test job of a mod that is not on the advancing list, else None. The rule is
+    read where every launch reads it, control.advancing_why (the one reader; P: a test's store). Ops jobs and --proofs jobs
+    (a pipeline item's live-proof lines) pass. A store that cannot be read refuses: could not look is never "it advances"."""
+    job = job or {}
+    if job.get("requested_by") in OPS_REQUESTERS or (job.get("selector") or {}).get("proofs"):
+        return None
+    mod = job.get("mod")
+    try:
+        why = _omr().advancing_why({"family": "testq", "mod": mod}, p=p)
+    except Exception as e:      # noqa: BLE001 - could not look is never "it advances"
+        why = "could not look at the advancing list (%s: %s)" % (type(e).__name__, e)
+    if not why:
+        return None
+    r = _refuse(mod, "test job of a mod that is not advancing: " + why, "%s is on the advancing list" % mod,
+                "the owner or the Conductor adds it: " + _omr().ADVANCING_LIFT, "held")
+    r.update(clause=ADVANCING_CLAUSE, criterion=ADVANCING_CRITERION,
+             criterion_why="his ruling of 9:28 AM PST 2026-12-02 (design/specs/2026-12-02-noon-holds-off/boundary.md)")
     return r
 
 

@@ -1,0 +1,5 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_one_mod_rule.py",
+  "seconds": 45,
+  "_why": "the one-mod rule's promises (design/specs/2026-12-02-noon-holds-off/boundary.md); RIMMANDRAKE_CLOSE_ONE_MOD_LEAKS_THE_BLIND_READ_FOUND"
+}

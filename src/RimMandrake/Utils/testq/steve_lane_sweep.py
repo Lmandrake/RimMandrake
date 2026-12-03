@@ -426,6 +426,7 @@ def seams(w, plant=None):
     put(T, "companion_hold", lambda rev="origin/main": None)
     put(T, "facts_hold", lambda mod, now: None)
     put(T, "held_fill", lambda mod: None)
+    put(T, "pending_refusals", lambda jobs: {})     # the doors a pending job re-reads (holds, one-mod rule): not modelled
     put(T, "switch_applies", lambda: False)
     put(T, "fill_rank_declared", w.pick)
     put(T, "cmd_submit", w.submit)

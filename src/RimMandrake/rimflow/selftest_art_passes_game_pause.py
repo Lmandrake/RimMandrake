@@ -209,8 +209,12 @@ class ArtPassesGamePause(unittest.TestCase):
             for iid in (SUMP, ART_WORD):
                 with self.subTest(iid=iid):
                     facts = CL.hand_facts(iid, NOW)
-                    self.assertTrue(facts["items"][iid]["off"].startswith(LD.GAME_PAUSE_PREFIX), facts)
-                    self.assertIn("pause game off", WJ.refusal(facts, iid, "codex", NOW))
+                    off = facts["items"][iid]["off"]
+                    # it waits: on the game work pause, or on the one-mod rule that control reads first (a mod's ticket
+                    # whose mod is not on the store's advancing list; design/specs/2026-12-02-noon-holds-off/boundary.md)
+                    self.assertTrue(off.startswith((LD.GAME_PAUSE_PREFIX, "NOT ADVANCING:")), facts)
+                    lift = "pause game off" if off.startswith(LD.GAME_PAUSE_PREFIX) else "pipe set mod_pipeline.advancing"
+                    self.assertIn(lift, WJ.refusal(facts, iid, "codex", NOW))
             self.assertFalse(LH.is_art_work({"home": "game:ship", "group": "ship", "title": "Art"}))
 
 

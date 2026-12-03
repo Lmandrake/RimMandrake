@@ -1732,17 +1732,35 @@ def game_work(iid, work, advancing):
         if fmod:
             return False, "its home is %s (an advancing mod)" % home
     mw = work.get("mod_work")
-    if not isinstance(mw, dict) or mw.get("unreadable"):
-        raise ValueError("its mod reading could not be made (%s)" % (
-            mw.get("unreadable") if isinstance(mw, dict) else "no mod reading was given"))
+    mods = work_mods(iid, work)
     heading = list(mw.get("heading") or []) if home in ("", "unplaced") else []
-    mods = sorted(set(([mw["mod"]] if mw.get("mod") else []) + list(mw.get("names") or []) + heading))
     other = [m for m in mods if m not in advancing]
     if other:
         return True, "%s %s, not an advancing mod (advancing: %s)" % (
             "it is the work of" if mw.get("mod") in other else "its title heading names" if set(other) <= set(heading)
             else "it names the files of", ", ".join(other), ", ".join(advancing) or "none")
     return False, ("it is the work of an advancing mod (%s)" % ", ".join(mods)) if mods else "it names no mod's files"
+
+
+def work_mods(iid, work):
+    """-> the mods whose game work a ticket is, whatever the advancing list (sorted): [] for art work, an Ops alarm item,
+    a live promise item, a pipeline:, machine: or game: home (a game: home names no one mod); a fix:<Mod> home's mod;
+    else mod_work's mod, the mods whose files it names and, with no home, its title heading's mod. Pure. game_work and a
+    hand launch (detached_helper.hand_game_mods) read it. Raises ValueError when the mod reading could not be made."""
+    from list_home import is_art_work
+
+    home = str(work.get("home") or "")
+    if (is_art_work(work) or str(iid).startswith("OPS_") or work.get("live")
+            or home.startswith(("pipeline:", "machine:", "game:"))):
+        return []
+    if home.startswith("fix:") and home.partition(":")[2]:
+        return [home.partition(":")[2]]
+    mw = work.get("mod_work")
+    if not isinstance(mw, dict) or mw.get("unreadable"):
+        raise ValueError("its mod reading could not be made (%s)" % (
+            mw.get("unreadable") if isinstance(mw, dict) else "no mod reading was given"))
+    heading = list(mw.get("heading") or []) if home in ("", "unplaced") else []
+    return sorted(set(([mw["mod"]] if mw.get("mod") else []) + list(mw.get("names") or []) + heading))
 
 
 def _game_paused(iid, work):
@@ -1827,9 +1845,11 @@ def _off(iid, mod, work=None):
     """-> (why it is off or None, could-not-look text or None). work: work_of's facts of the ticket, which the game work
     pause reads (every route of the lane passes them)."""
     import control as C
+    from list_home import is_art_work
+    art = {"work": "art"} if is_art_work(work or {}) else {}     # art passes the one-mod rule (control.game_mods)
     try:
         for fam in (FAMILY, "detached"):
-            why = C.blocked({"family": fam, "item": iid, "mod": mod})
+            why = C.blocked(dict({"family": fam, "item": iid, "mod": mod}, **art))
             if why:
                 return why, None
     except Exception as e:  # noqa: BLE001 - could not look is never "nothing is off"
@@ -3309,6 +3329,9 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
         if pk is not None:
             kw["env"] = {SC.ENV: "%s: the ticket lane launched a %s run past its park by its own rule (%s)" % (
                 iid, row.get("kind") or "work", _one(pk.why, 200))}
+        from list_home import is_art_work
+        if is_art_work(it) and run_mod(it):   # an art ticket of a mod says so: art passes the one-mod rule (control)
+            kw["env"] = dict(kw.get("env") or {}, RM_CONTROL_WORK="art")
         rc, text, unit = do_launch(iid, row["model"], row["cap"], brief, cfg.get("seat", "BENCH"), run_mod(it), **kw)
         if rc and ONE_RUN in (text or ""):    # a run that landed after this tick read the records holds it: no attempt
             row.update(decision="live", why="at launch: " + (_one(text, 300) or "a live run holds it"))

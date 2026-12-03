@@ -453,12 +453,15 @@ def resume(rec, x, now, root, repo, projects, launch_fn, log_path):
     DH.write_record(rec, root)
     brief = with_card_text(rec["item"], note(rec, x, now), repo)
     max_s = rec.get("max_s") or "none"
+    # the mods a hand launch recorded (detached_helper.hand_game_mods) go with it: control's one read (the one-mod rule,
+    # holds, OFF switches) decides the relaunch as it decided the launch; the env carries RM_CONTROL_MOD and its work
+    kw = {"extra": {"game_mods": list(rec["game_mods"])}} if rec.get("game_mods") else {}
     try:
         code, text = launch_fn(rec.get("seat"), rec["item"], brief, rec.get("model"), max_s,
                                rec.get("budget_usd") or 0.0, now=now, env=rec.get("env") or None,
                                resume_session=x.get("session"), projects=projects, clone=given_clone(rec),
                                skip_launch_checks="resume of %s after a fleet stop: the same run, whose launch checks "
-                                                  "already ran" % unit)
+                                                  "already ran" % unit, **kw)
     except Exception as e:  # noqa: BLE001
         code, text = 1, "%s: %s" % (type(e).__name__, e)
     rec = DH.read_record(unit, root) or rec

@@ -26,6 +26,16 @@ os.environ["RM_RUN_VOIDS_FILE"] = os.path.join(_TMP, "run_voids.jsonl")
 
 import control as _CONTROL           # noqa: E402
 _CONTROL.init(os.environ["RM_CONTROL_DB"])   # decide reads the stage spend and its limit from this store
+import control_settings as _SETTINGS  # noqa: E402
+
+
+def _advance_fixture_mod(db=None):
+    """The fixture mod TestMod is on the store's advancing list: the one-mod rule (one_mod_rule.py) admits its runs."""
+    _SETTINGS.set_values({"mod_pipeline.advancing": _SETTINGS.setting("mod_pipeline.advancing", p=db) + ["TestMod"]},
+                         "selftest: the fixture mod TestMod is on the advancing list", p=db)
+
+
+_advance_fixture_mod()
 
 import report_cards as RC            # noqa: E402
 import judge_beside as JB            # noqa: E402
@@ -1681,6 +1691,7 @@ def t_live_stops_and_entry_holds():
         root = tempfile.mkdtemp(dir=_TMP)
         db = os.path.join(root, "control.sqlite")
         _CONTROL.init(db)
+        _advance_fixture_mod(db)
         brief = os.path.join(root, "fixture.md")
         with open(brief, "w", encoding="utf-8") as fh:
             fh.write("Fixture build")

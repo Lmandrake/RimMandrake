@@ -2239,6 +2239,22 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
     return code, "\n".join([text] + notes) if notes else text
 
 
+def control_spec(rec, unit, item, model, seat):
+    """-> the spec control admits the run by (control.admit, the start check): its mod (RM_CONTROL_MOD), stage, the
+    kind of work it says it is (RM_CONTROL_WORK: art, design or pipeline pass the one-mod rule), the mods whose game
+    work a hand launch's ticket is (the record's game_mods, hand_game_mods) and the game it drives. Pure."""
+    cenv = rec.get("env") or {}
+    spec = {"family": "detached", "unit": unit, "item": item, "model": model, "mod": cenv.get("RM_CONTROL_MOD"),
+            "stage": cenv.get("RM_CONTROL_STAGE"), "extra_units": [scope_name(seat, unit)],
+            # the game it drives (`pipe off game:a` keeps every run off ArchBig)
+            "game": run_game(item, cenv)}
+    if cenv.get("RM_CONTROL_WORK"):
+        spec["work"] = cenv["RM_CONTROL_WORK"]
+    if rec.get("game_mods"):
+        spec["mods"] = list(rec["game_mods"])
+    return spec
+
+
 def clone_can_start(clone):
     """True when a unit can start in `clone`: the directory holds the claude_bounded.sh the unit's argv runs."""
     return os.path.isfile(os.path.join(clone, "src", "RimMandrake", "Utils", "claude_bounded.sh"))
@@ -2353,11 +2369,7 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
         shared_start_plan(rec, root)
         write_record(rec, root)
         import control as C     # the one admission point (control.py): a switch, his hold or a duplicate refuses here
-        cenv = rec.get("env") or {}
-        cspec = {"family": "detached", "unit": unit, "item": item, "model": model, "mod": cenv.get("RM_CONTROL_MOD"),
-                 "stage": cenv.get("RM_CONTROL_STAGE"), "extra_units": [scope_name(seat, unit)],
-                 # the game it drives (`pipe off game:a` keeps every run off ArchBig)
-                 "game": run_game(item, cenv)}
+        cspec = control_spec(rec, unit, item, model, seat)
         try:
             r = C.launch_unit(launch_argv(rec, msg, claude_bin()), cspec, runner=runner, clone=rec.get("clone"),
                               # budget: danger=a hung launch holds its caller; longest=1.3s (admission to start of 1057 runs,
@@ -3477,6 +3489,37 @@ def hand_park_hold(args, reader=None, now=None, env=None):
     return SC.refusal(args.item, p, "a hand launch"), {}, {}
 
 
+def hand_game_mods(args, env, reader=None, modset=None, prose=None):
+    """-> (refusal or None, extra fields for the run's record). A hand launch (no --by-program) that names neither its
+    mod (RM_CONTROL_MOD) nor its kind of work (RM_CONTROL_WORK) records the mods whose game work its ticket is
+    (list_dispatch.work_mods) as game_mods; control_spec hands them to control's one read (the one-mod rule, a hold, a
+    `pipe off <Mod>`), which decides the launch. A ticket whose mod reading cannot be made is refused here, with its
+    path to pass. Page: design/specs/2026-12-02-noon-holds-off/boundary.md, promise
+    a-hand-launch-carries-its-ticket-mods-to-the-one-read."""
+    env = env or {}
+    if getattr(args, "by_program", None) or env.get("RM_CONTROL_MOD") or env.get("RM_CONTROL_WORK"):
+        return None, {}
+    import list_dispatch as LD
+    import mod_work as MW
+    import start_check as SC
+    try:
+        it = (reader or PARK_READER or SC.read_items)().get(args.item)
+        if it is None:          # not a ledger item: the launch refuses it by name further on
+            return None, {}
+        if modset is None:
+            import control as C
+            modset = C.known_mods()
+        text, cause = (prose(args.item), None) if prose else MW.prose_of(args.item)
+        if cause:
+            raise ValueError("its prose could not be read (%s)" % cause)
+        mods = LD.work_mods(args.item, LD.work_of(it, MW.of(it, set(modset), prose=text or "")))
+    except Exception as e:  # noqa: BLE001 - could not look is never "no mod's game work"
+        return ("REFUSED: a hand launch of %s: which mods its game work is of could not be read (%s: %s). Say it: "
+                "--env RM_CONTROL_MOD=<Mod>, or --env RM_CONTROL_WORK=pipeline|art|design" % (
+                    args.item, type(e).__name__, e)), {}
+    return None, ({"game_mods": mods} if mods else {})
+
+
 def order_hold(args, env, reader=None):
     """-> (held text or None, note or None). Every launch (a hand launch, a program's, one for another host) of a
     ticket ordered to a provider that is not this run's is refused: this launcher starts Claude runs, so its starter is
@@ -3628,6 +3671,11 @@ def main(argv=None):
             print(park_held)
             return 2
         env.update(park_env)
+        mods_held, mods_extra = hand_game_mods(args, env, reader=once)
+        if mods_held:
+            print(mods_held)
+            return 2
+        park_extra = dict(park_extra, **mods_extra)
         if args.host and args.host.strip().lower() not in ("archmagi", "local"):
             return launch_on_host(args, brief, env)
         budget, carried = args.budget_usd, ""

@@ -142,27 +142,32 @@ def t_live_mod_admitted():
           "lane any of a live mod is admitted too")
 
 
-def t_widened_mod_admitted():
-    """The failure that happened, 2026-11-27 (seen by the run on RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_SEVEN_BARS_LEFT):
-    the Dispatch tick advanced WreckedMachines (a Designer concept it discovered: a concept folder with a stage.json), `pipe
-    show` read it ON, and the lane refused its test job as "not in the Maturation Pipeline's advancing list", because
-    live_mod read the shipped list only. The advancing list is the one the tick decides over: shipped, then discovered."""
+def t_discovered_mod_waits_until_listed():
+    """The one-mod rule (his ruling of 9:28 AM PST 2026-12-02; design/specs/2026-12-02-noon-holds-off/boundary.md): the
+    Dispatch tick no longer advances a concept it discovers (a concept folder with a stage.json) unless the mod is on the
+    advancing list (maturation_dispatch.one_mod_gate), so live_mod reads only that list. A discovered concept is not
+    live until it is listed. (Before the rule, 2026-11-27, live_mod also read the discovered concepts: the tick
+    advanced WreckedMachines that way.)"""
     plant()
     for name, files in (("Widened", ["stage.json"]), ("Excluded", ["stage.json", ".maturation-exclude"]), ("NoStage", ["plan.md"])):
         os.makedirs(os.path.join(CONCEPTS, name), exist_ok=True)
         for f in files:
             open(os.path.join(CONCEPTS, name, f), "w").write("{}")
     live, why = P.live_mod("Widened")
-    check(live, "a concept the tick discovers (a stage.json, not on the shipped list) is live%s" % ("" if live else ": " + str(why)))
-    check(P.switch_refusal(live_job("Widened", "commission", {"chains": ["x"]}, "BENCH")) is None,
-          "  and its test job is admitted on the switched host")
-    for name, what in (("Excluded", "a concept folder with the exclude marker"), ("NoStage", "a concept folder with no stage.json")):
-        live, why = P.live_mod(name)
-        check(not live and "not live" in str(why), "%s is not live" % what)
-    C = sys.modules["control"]
-    C.switch("mod:Widened", True, "pipe off for the test", p=C.db_path())
-    live, why = P.live_mod("Widened")
-    check(not live, "a discovered concept that pipe show reads OFF is not live")
+    check(not live and "not on the advancing list" in str(why),
+          "a concept the tick discovers (a stage.json, not on the advancing list) is not live: %s" % why)
+    check(bool(P.switch_refusal(live_job("Widened", "commission", {"chains": ["x"]}, "BENCH"))),
+          "  and its test job is refused on the switched host")
+    os.environ["RM_CONTROL_MODS"] = LIVE_MODS + ",Widened"
+    try:
+        live, why = P.live_mod("Widened")
+        check(live, "once it is on the advancing list it is live%s" % ("" if live else ": " + str(why)))
+        C = sys.modules["control"]
+        C.switch("mod:Widened", True, "pipe off for the test", p=C.db_path())
+        live, why = P.live_mod("Widened")
+        check(not live, "a listed mod that pipe show reads OFF is not live")
+    finally:
+        os.environ["RM_CONTROL_MODS"] = LIVE_MODS
     for name in ("Widened", "Excluded", "NoStage"):
         import shutil
         shutil.rmtree(os.path.join(CONCEPTS, name))
@@ -197,13 +202,6 @@ def t_unreadable_state_refused():
     check(bool(r) and "could not look" in r["text"],
           "an empty pipeline list is could-not-look, never 'not in the pipeline': %s" % (r or {}).get("text"))
     os.environ["RM_CONTROL_MODS"] = LIVE_MODS
-    real, P._discovered = P._discovered, lambda: (_ for _ in ()).throw(ImportError("maturation_autonomy torn"))
-    try:        # a mod off the shipped list whose discovered-concepts read fails: could-not-look, never "not in the pipeline"
-        live, why = P.live_mod("Unlisted")
-    finally:
-        P._discovered = real
-    check(not live and "could not look" in str(why) and "maturation_autonomy torn" in str(why),
-          "an unreadable discovered-concepts read is could-not-look with its cause: %s" % why)
     with open(SW, "w") as f:
         f.write("{torn")
     r = P.switch_refusal(job)
@@ -238,7 +236,7 @@ def main():
     t_filler()
     t_rerun_line()
     t_live_mod_admitted()
-    t_widened_mod_admitted()
+    t_discovered_mod_waits_until_listed()
     t_not_live_stays_refused()
     t_unreadable_state_refused()
     t_filler_live_mods()

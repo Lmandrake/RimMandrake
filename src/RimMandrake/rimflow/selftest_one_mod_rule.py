@@ -354,12 +354,243 @@ def t_hand_doors_and_continuations_read_the_advancing_list():
         ok(True, "tweak.require_idle allows art-only tweak on a waiting mod (art stays past the rule)")
 
 
+class _FakeRun(object):
+    """A systemd-run stand-in: records each call; a refused launch never reaches it."""
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, argv, **kw):
+        self.calls.append(argv)
+        raise AssertionError("a launch the one read refuses reached systemd-run: %r" % (argv,))
+
+
+def t_the_control_read_refuses_game_work_of_a_waiting_mod():
+    """The one reader (control.blocking_run, read by admit, the start check and blocked): with the owner holds and
+    the OFF switches lifted, game work of a mod not on mod_pipeline.advancing is refused, naming the list and its path
+    to pass. The blind read's doors: judge_beside's card_look read, work_bundle.mod_gate (`./pipe bundle mod:<Mod>`),
+    and a detached launch whose spec names the mod. Art, design text, the Designer and pipeline work pass."""
+    import control as C
+    import control_settings as S
+    import work_bundle as WB
+    with _tick_env() as (root, db):
+        fresh = os.path.join(root, "fresh_control.db")   # a store with no mod_pipeline.advancing row
+        C.init(fresh, seed_settings=False)
+        bare = C.blocked({"family": "card_look", "mod": "LeaningScrub"}, p=fresh)
+        ok(bare and "could not look at the advancing list" in bare,
+           "a store whose advancing list cannot be read refuses the game work, named (read %r)" % (bare,))
+        S.set_values({"mod_pipeline.advancing": ["Ignition"]}, "test: only Ignition advances", p=db)
+        why = C.blocked({"family": "card_look", "mod": "LeaningScrub", "stage": "blind_challenge", "game": None}, p=db)
+        ok(why and "LeaningScrub" in why and "pipe set mod_pipeline.advancing" in why,
+           "judge_beside's card_look read refuses a waiting mod, with its path to pass (read %r)" % (why,))
+        ok(C.blocked({"family": "card_look", "mod": "Ignition"}, p=db) is None,
+           "a card look of Ignition (on the list) passes")
+        gate = WB.mod_gate("LeaningScrub")
+        ok(gate and "LeaningScrub" in gate and "not on the advancing list" in gate,
+           "work_bundle.mod_gate (./pipe bundle mod:LeaningScrub) refuses a waiting mod (read %r)" % (gate,))
+        ok(WB.mod_gate("Ignition") is None, "work_bundle.mod_gate passes Ignition (read %r)" % (WB.mod_gate("Ignition"),))
+        for label, spec in (("art work", {"family": "detached", "mod": "LeaningScrub", "work": "art"}),
+                            ("design text", {"family": "detached", "mod": "LeaningScrub", "work": "design"}),
+                            ("pipeline work", {"family": "detached", "mod": "LeaningScrub", "work": "pipeline"}),
+                            ("the Designer", {"family": "role", "role": "Designer", "mod": "LeaningScrub"}),
+                            ("a designer cleanse", {"family": "designer_cleanse", "mods": ["LeaningScrub"]}),
+                            ("a run that names no mod", {"family": "detached", "item": "RIMMANDRAKE_X"}),
+                            ("RM_CONTROL_MOD=none", {"family": "detached", "mod": "none"})):
+            got = C.blocked(spec, p=db)
+            ok(got is None, "%s passes the one-mod rule (read %r)" % (label, got))
+        fleet = C.blocked({"family": "detached", "mods": ["Ignition", "WreckedMachines"]}, p=db)
+        ok(fleet and "WreckedMachines" in fleet, "a run over several mods waits while one of them waits (read %r)" % fleet)
+        spec = {"family": "detached", "unit": "rm-detached-bench-waiting-1", "item": "RIMMANDRAKE_WAITING_ITEM",
+                "mod": "LeaningScrub", "stage": "offline_build"}
+        adm = C.admit(spec, p=db)
+        ok(not adm["ok"] and "LeaningScrub" in str(adm["why"]), "admit refuses it (read %r)" % (adm.get("why"),))
+        fake = _FakeRun()
+        r = C.launch_unit(["--user", "--", "true"], dict(spec, unit="rm-detached-bench-waiting-2"), runner=fake, p=db)
+        ok(getattr(r, "refused", False) and not fake.calls,
+           "launch_unit refuses it before systemd-run (refused %r, calls %d)" % (getattr(r, "refused", None),
+                                                                                  len(fake.calls)))
+
+
+def t_a_resumed_run_of_a_waiting_mod_meets_the_one_read():
+    """stop_resume.resume relaunches a run that a fleet stop killed through detached_helper.launch, whose control spec
+    (detached_helper.control_spec) carries the run's mod from its record (RM_CONTROL_MOD, or the game_mods a hand launch
+    recorded), so the one read refuses the resume of a waiting mod's run and admits Ignition's."""
+    import control as C
+    import control_settings as S
+    import detached_helper as DH
+    import stop_resume as SR
+    with _tick_env() as (root, db):
+        S.set_values({"mod_pipeline.advancing": ["Ignition"]}, "test: only Ignition advances", p=db)
+        got = {}
+
+        def launch_fn(*a, **kw):
+            got.update(kw)
+            return 2, "REFUSED: test"
+        rec = {"unit": "rm-detached-bench-leaningscrub-1", "item": "RIMMANDRAKE_WAITING_ITEM", "seat": "BENCH",
+               "model": "opus", "env": {"RM_CONTROL_MOD": "LeaningScrub", "RM_CONTROL_STAGE": "offline_build"},
+               "game_mods": ["LeaningScrub"]}
+        state = os.path.join(root, "dh_state")
+        os.makedirs(os.path.join(state, "runs"), exist_ok=True)
+        saved = os.environ.get("RM_DETACHED_STATE")
+        os.environ["RM_DETACHED_STATE"] = state
+        try:
+            SR.resume(dict(rec), {"stop": {"ts": 0, "kind": "fleet"}, "why": "test"}, 1.0, state, root, None, launch_fn,
+                      os.path.join(root, "say.log"))
+        finally:
+            if saved is None:
+                os.environ.pop("RM_DETACHED_STATE", None)
+            else:
+                os.environ["RM_DETACHED_STATE"] = saved
+        ok((got.get("env") or {}).get("RM_CONTROL_MOD") == "LeaningScrub"
+           and (got.get("extra") or {}).get("game_mods") == ["LeaningScrub"],
+           "the resume carries the run's mod and its recorded game_mods (env %r, extra %r)" % (got.get("env"),
+                                                                                             got.get("extra")))
+        for label, r in (("RM_CONTROL_MOD", {"env": {"RM_CONTROL_MOD": "LeaningScrub"}}),
+                         ("game_mods of a hand launch", {"env": {}, "game_mods": ["LeaningScrub"]})):
+            spec = DH.control_spec(r, "rm-detached-bench-x-1", "RIMMANDRAKE_WAITING_ITEM", "opus", "BENCH")
+            why = C.blocked(spec, p=db)
+            ok(why and "LeaningScrub" in why, "the relaunch spec from %s is refused (read %r)" % (label, why))
+        spec = DH.control_spec({"env": {"RM_CONTROL_MOD": "Ignition"}}, "rm-detached-bench-x-2", "RIMMANDRAKE_IGN",
+                               "opus", "BENCH")
+        ok(C.blocked(spec, p=db) is None, "Ignition's relaunch passes")
+        spec = DH.control_spec({"env": {"RM_CONTROL_MOD": "LeaningScrub", "RM_CONTROL_WORK": "art"}},
+                               "rm-detached-bench-x-3", "RIMMANDRAKE_ART", "opus", "BENCH")
+        ok(C.blocked(spec, p=db) is None and spec.get("work") == "art",
+           "a run that says its work is art (RM_CONTROL_WORK=art) passes (spec %r)" % (spec,))
+
+
+def t_a_hand_launch_carries_its_ticket_mods_to_the_one_read():
+    """A hand launch (no --by-program) that names neither its mod nor its kind of work records the mods whose game
+    work its ticket is (list_dispatch.work_mods: a mod: home, the mods whose files it names, a homeless title heading,
+    a fix:<Mod> home) as game_mods, so the one read decides it. Art, pipeline: homes, Ops items and a launch that names
+    RM_CONTROL_MOD or RM_CONTROL_WORK record none."""
+    import detached_helper as DH
+
+    def item(iid, title, home=None, effect="cmd:true"):
+        return _Obj({"id": iid, "state": "proposed", "title": title, "home": home, "effect": effect, "kind": "task",
+                     "provider": None, "live": None, "live_broken": None})
+    items = {
+        "RIMMANDRAKE_SHRINK_LEANINGSCRUB_WALK_FORTY_HANDS_SIX_SYSTEMS": item(
+            "RIMMANDRAKE_SHRINK_LEANINGSCRUB_WALK_FORTY_HANDS_SIX_SYSTEMS",
+            "LeaningScrub (held, locked): replace sc_colony_walk"),
+        "RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE": item(
+            "RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE", "First use of the mixed-mod rule",
+            home={"home": "fix:GimmeSomeSlack", "group": "passed-correction"}),
+        "RIMMANDRAKE_HOMED_MOD_TICKET": item("RIMMANDRAKE_HOMED_MOD_TICKET", "repair a bar",
+                                             home={"home": "mod:WreckedMachines", "group": "mod"}),
+        "RIMMANDRAKE_ART_TICKET": item("RIMMANDRAKE_ART_TICKET", "install smelter art",
+                                       home={"home": "mod:WreckedMachines", "group": "art"}),
+        "RIMMANDRAKE_PIPE_TICKET": item("RIMMANDRAKE_PIPE_TICKET", "repair the lane",
+                                        home={"home": "pipeline:list-dispatch", "group": "pipeline"}),
+    }
+    mods = {"LeaningScrub", "GimmeSomeSlack", "WreckedMachines", "Ignition"}
+
+    class A(object):
+        by_program = None
+
+        def __init__(self, iid):
+            self.item = iid
+    cases = (("RIMMANDRAKE_SHRINK_LEANINGSCRUB_WALK_FORTY_HANDS_SIX_SYSTEMS", {}, ["LeaningScrub"]),
+             ("RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE", {}, ["GimmeSomeSlack"]),
+             ("RIMMANDRAKE_HOMED_MOD_TICKET", {}, ["WreckedMachines"]),
+             ("RIMMANDRAKE_ART_TICKET", {}, []),
+             ("RIMMANDRAKE_PIPE_TICKET", {}, []),
+             ("RIMMANDRAKE_SHRINK_LEANINGSCRUB_WALK_FORTY_HANDS_SIX_SYSTEMS", {"RM_CONTROL_WORK": "pipeline"}, []),
+             ("RIMMANDRAKE_HOMED_MOD_TICKET", {"RM_CONTROL_MOD": "WreckedMachines"}, []))
+    for iid, env, want in cases:
+        why, extra = DH.hand_game_mods(A(iid), env, reader=lambda: items, modset=mods, prose=lambda i: "")
+        ok(why is None and (extra.get("game_mods") or []) == want,
+           "hand launch of %s (env %r) records game_mods %r (read %r, %r)" % (iid, env, want, why, extra))
+    prog = A("RIMMANDRAKE_HOMED_MOD_TICKET")
+    prog.by_program = "list_dispatch"
+    ok(DH.hand_game_mods(prog, {}, reader=lambda: items, modset=mods, prose=lambda i: "") == (None, {}),
+       "a program's launch records nothing here (its program decided)")
+
+
+def t_a_test_job_of_a_waiting_mod_is_not_queued_or_started():
+    """testq: every queueing door (submit, the fault-window rerun, the filler: hold_refusal) and the admission of a job
+    already pending re-read the one-mod rule; pipeline_admit.live_mod reads a mod that is not on the advancing list as
+    not live (no fallback to every discovered concept). Ops jobs and --proofs jobs pass."""
+    sys.path.insert(0, os.path.join(HERE, "..", "Utils", "testq"))
+    import control_settings as S
+    import pipeline_admit as PA
+    import testq as T
+    with _tick_env() as (root, db):
+        S.set_values({"mod_pipeline.advancing": ["Ignition"]}, "test: only Ignition advances", p=db)
+        for mod in ("LeaningScrub", "Ignition"):
+            d = os.path.join(root, "design", "concepts", mod)
+            os.makedirs(os.path.join(d, "version"), exist_ok=True)
+            with open(os.path.join(d, "stage.json"), "w") as f:
+                json.dump({"stage": "offline_build"}, f)
+        saved = {k: os.environ.get(k) for k in ("RM_CONTROL_CONCEPTS", "RM_TESTQ_ADVANCING_DB")}
+        os.environ["RM_CONTROL_CONCEPTS"] = os.path.join(root, "design", "concepts")
+        os.environ["RM_TESTQ_ADVANCING_DB"] = db
+        try:
+            live, why = PA.live_mod("LeaningScrub")
+            ok(not live and "advancing" in str(why), "live_mod: a waiting mod is not live (read %r, %r)" % (live, why))
+            ok(PA.live_mod("Ignition") == (True, None), "live_mod: Ignition is live (read %r)" % (PA.live_mod("Ignition"),))
+
+            def job(mod, by="BENCH", sel=None):
+                return {"id": "job-%s" % mod, "mod": mod, "selector": sel or {"chains": ["c1"]}, "requested_by": by,
+                        "lane": "stevedesktop", "purpose": "fix"}
+            r = T.hold_refusal(job("LeaningScrub"))
+            ok(r and "LeaningScrub" in r.get("text", "") and "pipe set mod_pipeline.advancing" in r.get("text", ""),
+               "testq submit's door refuses a waiting mod's job, with its path to pass (read %r)" % (r,))
+            ok(T.hold_refusal(job("Ignition")) is None, "testq submit admits Ignition's job")
+            ok(T.hold_refusal(job("LeaningScrub", by=PA.OPS_REQUESTERS[0])) is None, "an Ops job passes")
+            ok(T.hold_refusal(job("LeaningScrub", sel={"proofs": ["p1"]})) is None, "a --proofs job passes")
+            pend = [job("LeaningScrub"), job("Ignition")]
+            waits = T.pending_refusals(pend)
+            ok(set(waits) == {"job-LeaningScrub"} and "LeaningScrub" in waits["job-LeaningScrub"],
+               "admission re-reads a pending job: the waiting mod's job waits, Ignition's goes (read %r)" % (waits,))
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+
+def t_the_gemini_worker_refuses_game_work_of_a_waiting_mod():
+    """gemini_worker.refusal_reason (marked, unmarked and whole-job selection) refuses the game work of a mod that is
+    not on the advancing list by the ticket lane's own reading (list_dispatch.work_mods): a fix:<Mod> home, a ticket that
+    names the files of two waiting mods, a spaced CamelCase heading. Pipeline work and Ignition's work pass."""
+    import gemini_worker as GW
+    mods = {"LeaningScrub", "GimmeSomeSlack", "WreckedMachines", "FlowWorks", "Ignition"}
+
+    def item(iid, title, home=None, effect="cmd:python3 src/RimMandrake/rimflow/selftest_x.py"):
+        return _Obj({"id": iid, "state": "proposed", "title": title, "home": home, "effect": effect, "kind": "task",
+                     "needs": "offline", "target": "", "provider": None, "live": None, "live_broken": None})
+    cases = (
+        (item("RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE", "First use of the mixed-mod rule",
+              home={"home": "fix:GimmeSomeSlack", "group": "passed-correction"}), "GimmeSomeSlack"),
+        (item("RIMMANDRAKE_ALIGN_TWO_MODS_PATHS", "Align src/RimMandrake/FlowWorks/Defs/A.xml with "
+              "src/RimMandrake/WreckedMachines/Defs/B.xml"), "FlowWorks"),
+        (item("RIMMANDRAKE_HUNT_REFURBISHED_SMELTER_STALL_ONE_SILENT_STOP_SEEN",
+              "Wrecked Machines: a kind C hunt on the Refurbished smelter", effect="cmd:true"), "WreckedMachines"),
+    )
+    for it, mod in cases:
+        why = GW.refusal_reason(it, prose="", held_mods=(), advancing_mods=["Ignition"], modset=mods)
+        ok(why and mod in why and "advancing" in why, "gemini refuses %s (read %r)" % (it.id, why))
+    pipe = item("RIMMANDRAKE_REPAIR_THE_LANE", "repair the lane's selftest",
+                home={"home": "pipeline:list-dispatch", "group": "pipeline"})
+    ok(GW.refusal_reason(pipe, prose="", held_mods=(), advancing_mods=["Ignition"], modset=mods) is None,
+       "gemini takes pipeline work")
+    ign = item("RIMMANDRAKE_FIX_IGNITION", "Ignition: repair the ember drift test")
+    ok(GW.refusal_reason(ign, prose="", held_mods=(), advancing_mods=["Ignition"], modset=mods) is None,
+       "gemini takes Ignition's work")
+
+
 def main():
     for t in (t_a_mod_off_the_advancing_list_gets_no_tick_launch,
               t_a_single_mod_heading_is_game_work,
               t_a_homeless_non_game_ticket_is_not_held_by_intake,
               t_list_home_offer_applies_the_one_mod_rule,
-              t_hand_doors_and_continuations_read_the_advancing_list):
+              t_hand_doors_and_continuations_read_the_advancing_list,
+              t_the_control_read_refuses_game_work_of_a_waiting_mod,
+              t_a_resumed_run_of_a_waiting_mod_meets_the_one_read,
+              t_a_hand_launch_carries_its_ticket_mods_to_the_one_read,
+              t_a_test_job_of_a_waiting_mod_is_not_queued_or_started,
+              t_the_gemini_worker_refuses_game_work_of_a_waiting_mod):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a crash is a failure of that test, said by name

@@ -9,8 +9,14 @@ Code: `src/RimMandrake/rimflow/maturation_dispatch.py` (`_tick`, `one_mod_gate`)
 (`heading_mod`, `of`), `src/RimMandrake/rimflow/list_dispatch.py` (`game_work`, `intake_pause`, `_game_paused`),
 `src/RimMandrake/rimflow/list_home.py` (`offer`), `src/RimMandrake/rimflow/left_open_continue.py` (`_not_advancing`, `gate_why`),
 `src/RimMandrake/rimflow/fast_add.py` (`advancing_refusal`, `open_fast_add`), `src/RimMandrake/rimflow/tweak.py`
-(`control_read`, `require_idle`, `fence`, `run`). Tests: each promise has a test of the same name in
-`src/RimMandrake/rimflow/selftest_one_mod_rule.py`.
+(`control_read`, `require_idle`, `fence`, `run`), `src/RimMandrake/rimflow/one_mod_rule.py` (the one reader:
+`game_mods`, `not_advancing`, `advancing_why`), `src/RimMandrake/rimflow/control.py` (`blocking_run`, `blocked`,
+`_admit`, the start check), `src/RimMandrake/rimflow/detached_helper.py` (`control_spec`, `hand_game_mods`),
+`src/RimMandrake/rimflow/stop_resume.py` (`resume`), `src/RimMandrake/rimflow/list_dispatch.py` (`work_mods`, `_off`,
+the lane's launch), `src/RimMandrake/rimflow/gemini_worker.py` (`refusal_reason`), `src/RimMandrake/Utils/testq/testq.py`
+(`hold_refusal`, `advancing_refusal`, `pending_refusals`, `admit`, `held_fill`),
+`src/RimMandrake/Utils/testq/pipeline_admit.py` (`advancing_refusal`, `live_mod`). Tests: each promise has a test of the
+same name in `src/RimMandrake/rimflow/selftest_one_mod_rule.py`.
 
 Offline simulation: yes. The tests run the real tick (`maturation_dispatch.tick` with the fixture world of
 `selftest_maturation_autonomy.py`: fake launchers, a temp state folder, a temp control store) and the real ticket-lane rule
@@ -22,6 +28,10 @@ Offline simulation: yes. The tests run the real tick (`maturation_dispatch.tick`
   (`control.advancing_mods`). The ticket lane's copy is `ticket_lane.game_work_pause.advancing_mods` (kept while
   `selftest_control_settings.py` asserts pre-move file equivalence and is held by live job `b51da2b6` in `hands_off.txt`).
 - **A mod that waits**: a mod with a concept folder that is not on the advancing list.
+- **The one reader**: `one_mod_rule.not_advancing`, which `control.blocking_run` reads for every admission, start check
+  and `control.blocked` call. A run is game work of the mods its spec names (`mod`, `mods`) unless its spec says its
+  work is art, design text or pipeline work (`work`, from `RM_CONTROL_WORK`), or it is the Designer, a designer cleanse
+  or a selftest probe.
 
 ## ACCEPTS
 
@@ -36,6 +46,11 @@ Offline simulation: yes. The tests run the real tick (`maturation_dispatch.tick`
   work: a mention stays eligible (the fixture of an incidental FlowWorks mention). Such a ticket needs a `game:` or
   `mod:` home.
 - **a-run-already-live.** A run that is live on a mod that waits is allowed to finish; nothing here stops it.
+- **a-hand-launch-of-a-game-home.** A hand launch of a ticket with a `game:` home names no one mod, so it records no
+  `game_mods` and the one read does not hold it. The ticket lane holds such tickets (`game_work`); a hand launch of one
+  is the launcher's explicit act.
+- **an-unmigrated-store.** A control store with no `mod_pipeline.advancing` row refuses all game work of every mod,
+  naming the missing list (could not look). Art, design text, pipeline work and probes still pass.
 
 ## PROMISES
 
@@ -66,6 +81,30 @@ Offline simulation: yes. The tests run the real tick (`maturation_dispatch.tick`
   `tweak.require_idle`/`tweak.control_read` each refuse a mod that is not on `mod_pipeline.advancing` (in `pipe queue`
   order and membership), naming the advancing list and `./pipe set mod_pipeline.advancing` as the path to pass. Art stays
   past the rule (`tweak` with `art_only=True`, and non-mod/art continuations in `left_open_continue`).
+
+- **the-control-read-refuses-game-work-of-a-waiting-mod.** `control.blocked`, `control.admit` and the start check refuse
+  a run that is game work of a mod not on the advancing list, also with no owner hold and no `OFF:` switch, naming the
+  list and `./pipe set mod_pipeline.advancing` as the path to pass. So `judge_beside.py`'s card look read and
+  `work_bundle.mod_gate` (`./pipe bundle mod:<Mod>`) refuse a waiting mod without a change of their own. A run over
+  several mods waits while one of them waits. Art (`work: art`), design text, pipeline work, the Designer, a designer
+  cleanse, a probe and a run that names no mod pass. A list that cannot be read refuses, could not look.
+- **a-resumed-run-of-a-waiting-mod-meets-the-one-read.** `stop_resume.resume` relaunches a run through
+  `detached_helper.launch` with the run's env (`RM_CONTROL_MOD`, `RM_CONTROL_WORK`) and the `game_mods` its record
+  holds; `detached_helper.control_spec` puts them in the admission spec, so the one read refuses the resume of a waiting
+  mod's run and admits Ignition's.
+- **a-hand-launch-carries-its-ticket-mods-to-the-one-read.** A hand launch (no `--by-program`) that names neither
+  `RM_CONTROL_MOD` nor `RM_CONTROL_WORK` records the mods whose game work its ticket is (`list_dispatch.work_mods`: a
+  `mod:` home, a `fix:<Mod>` home, the mods whose files it names, a homeless title heading) as `game_mods`, and the one
+  read decides. Art, `pipeline:` and `machine:` homes and Ops items record none. A mod reading that cannot be made
+  refuses the hand launch, naming `--env RM_CONTROL_MOD=<Mod>` or `--env RM_CONTROL_WORK=...` as the path to pass.
+- **a-test-job-of-a-waiting-mod-is-not-queued-or-started.** On the live test queue, `testq.hold_refusal` (submit, the
+  fault-window rerun) and `held_fill` (the filler) refuse a test job of a waiting mod, and admission re-reads every
+  pending job (`pending_refusals`): one that its door would refuse now waits in pending, named in `ADMISSION_WAITS`.
+  `pipeline_admit.live_mod` reads a mod that is not on the advancing list as not live (a discovered concept is not live
+  until it is listed). Ops jobs and `--proofs` jobs pass.
+- **the-gemini-worker-refuses-game-work-of-a-waiting-mod.** `gemini_worker.refusal_reason` (marked, unmarked and
+  whole-job selection) refuses a ticket whose game work `list_dispatch.work_mods` reads as a waiting mod's: a
+  `fix:<Mod>` home, the files of a waiting mod, a spaced CamelCase heading. Pipeline work and Ignition's work pass.
 
 ## LIMITS
 

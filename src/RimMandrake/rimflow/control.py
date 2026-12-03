@@ -622,8 +622,13 @@ def design_passes(r, spec):
 
 
 def blocking_run(c, spec, now=None):
-    """-> blocking() over a run's scopes, less the rows whose design-only allowance lets this run through."""
-    return [r for r in blocking(c, run_scopes(spec), now) if not design_passes(r, spec)]
+    """-> blocking() over a run's scopes, less the rows whose design-only allowance lets this run through, then the
+    one-mod rule's row (one_mod_rule.not_advancing: layer `rule`, its why is its text) when the run is game work of a
+    mod that is not on the advancing list."""
+    rows = [r for r in blocking(c, run_scopes(spec), now) if not design_passes(r, spec)]
+    import one_mod_rule     # the one reader of "may game work of this mod start now" (his ruling of 2026-12-02)
+    rule = one_mod_rule.not_advancing(c, spec)
+    return rows + [rule] if rule else rows
 
 
 def describe(r):
@@ -775,7 +780,7 @@ def blocked(spec, p=None, now=None):
         raise Unreadable(_err(e))
     finally:
         c.close()
-    return describe(rows[0]) if rows else None
+    return (rows[0]["why"] if rows[0]["layer"] == "rule" else describe(rows[0])) if rows else None
 
 
 def mod_holds(p=None, now=None):
@@ -1878,7 +1883,7 @@ def _admit(spec, now, p, reaped):
             why = S.admission_refusal(c, spec["settings"])
         if not why:
             rows = blocking_run(c, spec, now)
-            why = describe(rows[0]) if rows else None
+            why = (rows[0]["why"] if rows[0]["layer"] == "rule" else describe(rows[0])) if rows else None
         rid = "run_%s" % spec["unit"]
         replaced = None
         if not why:
@@ -1952,7 +1957,7 @@ def condition(run, p=None, now=None):
             if not why:
                 rows = blocking_run(c, spec, now)
                 if rows:
-                    why = describe(rows[0])
+                    why = (rows[0]["why"] if rows[0]["layer"] == "rule" else describe(rows[0]))
             if why:
                 c.execute("UPDATE runs SET state='refused', ended_at=?, why=? WHERE id=?", (now, why, run))
                 _release(c, "run=?", (run,), "refused at start: " + why, now)

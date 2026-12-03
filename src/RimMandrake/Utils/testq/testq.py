@@ -688,6 +688,13 @@ def admit(status, host=STEVE):
     cands = [j for j in records("pending") if ready(j, now)]
     if not cands:
         return
+    before = read_json(lane_file(host, ADMISSION_WAITS)) or {}
+    waits = {}
+    for jid, why in pending_refusals(cands).items():     # a job queued before its door would refuse it waits
+        waits[jid] = {"reason": why, "since": (before.get(jid) or {}).get("since") or S.utcnow()}
+        if (before.get(jid) or {}).get("reason") != why:
+            log("%s waits at admission: %s" % (jid, why))
+    cands = [j for j in cands if j["id"] not in waits]
     cands.sort(key=lambda j: admit_key(j, train))
     got, main = [], []
 
@@ -702,8 +709,7 @@ def admit(status, host=STEVE):
             import companion_stage as CS
             got.append(CS.probe())
         return got[0]
-    before = read_json(lane_file(host, ADMISSION_WAITS)) or {}
-    waits, job = {}, None
+    job = None
     for cand in cands:
         why = companion_unready(cand, read_once)
         if not why:
@@ -1897,11 +1903,39 @@ def pilot_stop(mod):
 
 def hold_refusal(job):
     """-> the refusal record (pipeline_admit.py) when JOB's mod is on the owner's hold (or the hold list cannot be read),
-    else None. Any pipeline stage is admitted (owner 2026-11-17: "Drop 11-14 limits, old rule"). Ops jobs
+    or is not on the advancing list (advancing_refusal), else None. Any pipeline stage is admitted (owner 2026-11-17: "Drop 11-14 limits, old rule"). Ops jobs
     (pipeline_admit.OPS_REQUESTERS: the brake-release canary, the steward's repair wake) are not tests: never refused."""
     import pipeline_admit as PA
-    return PA.refusal(job.get("mod"), job.get("selector"), job.get("requested_by")) or (
+    return PA.refusal(job.get("mod"), job.get("selector"), job.get("requested_by")) or advancing_refusal(job) or (
         PA.switch_refusal(job) if switch_applies() else None)
+
+
+def advancing_applies():
+    """The one-mod rule binds the live queue, or a queue whose test names the control store it reads
+    (RM_TESTQ_ADVANCING_DB); a selftest's queue is not the live lane (the switch_applies rule)."""
+    return bool(os.environ.get("RM_TESTQ_ADVANCING_DB")) or os.path.realpath(QHOME) == os.path.realpath(LIVE_QHOME)
+
+
+def advancing_refusal(job):
+    """-> the refusal record when JOB is a test job of a mod that is not on the advancing list (pipeline_admit.
+    advancing_refusal: control's one read of the one-mod rule), else None. Asked by every queueing door (hold_refusal:
+    submit, the fault-window rerun) and by admission for a job already pending (pending_refusals)."""
+    if not advancing_applies():
+        return None
+    import pipeline_admit as PA
+    return PA.advancing_refusal(job, os.environ.get("RM_TESTQ_ADVANCING_DB") or None)
+
+
+def pending_refusals(jobs):
+    """-> {job id: why} for each pending job that its queueing door would refuse now (hold_refusal: his hold, the
+    one-mod rule, the host switch). A job queued before its mod was held or left the advancing list waits in pending,
+    named in ADMISSION_WAITS, and is admitted once the door lets it through."""
+    out = {}
+    for j in jobs:
+        r = hold_refusal(j)
+        if r:
+            out[j["id"]] = r.get("text") or str(r)
+    return out
 
 
 def switch_applies():
@@ -1935,9 +1969,11 @@ def pause_refusal(job):
 
 
 def held_fill(mod):
-    """-> why the filler and the sweep queue nothing for MOD (it is on the owner's hold), or None."""
+    """-> why the filler and the sweep queue nothing for MOD (it is on the owner's hold, or not on the advancing list),
+    or None."""
     import pipeline_admit as PA
-    r = PA.refusal(mod, {"chains": []}, FILLER)
+    r = PA.refusal(mod, {"chains": []}, FILLER) or advancing_refusal({"mod": mod, "selector": {"chains": []},
+                                                                     "requested_by": FILLER})
     return r["text"] if r else None
 
 
