@@ -346,54 +346,12 @@ def build_control_replica(repo, state_dir, commit_sha=None):
 
 
 def _read_replica_owner_holds(replica_path):
-    """Read owner_holds.mods from a restored replica DB.
-
-    Calls `control_settings.setting('owner_holds.mods', p=replica_path)`. When `control_settings.restore`
-    leaves the `switches` table empty (0 rows), also reads the restored `settings` row plus any subsequent
-    `mod:*` owner-layer switch acts from the same replica DB so owner holds are never silently dropped.
-    """
+    """Read owner_holds.mods from a restored replica DB: `control_settings.setting('owner_holds.mods')`. The restore
+    rebuilds the switches table from the acts, so the replica reads the holds of the store that wrote the file."""
     import control_settings as CS
 
     try:
-        with closing(sqlite3.connect(str(replica_path))) as conn:
-            conn.row_factory = sqlite3.Row
-            sw_count = conn.execute("SELECT COUNT(*) FROM switches").fetchone()[0]
-            if sw_count > 0:
-                via_setting = CS.setting("owner_holds.mods", conn=conn)
-                return sorted(r["mod"] for r in via_setting)
-            row = conn.execute("SELECT value, rev FROM settings WHERE name='owner_holds.mods'").fetchone()
-            if row is None:
-                raise ControlReplicaError("restored replica lacks settings row owner_holds.mods")
-            raw = json.loads(row["value"])
-            if not isinstance(raw, list) or any(
-                    not isinstance(r, dict) or not isinstance(r.get("mod"), str) or not r["mod"].strip() for r in raw):
-                raise ControlReplicaError("restored owner_holds.mods settings row is not a list")
-            held = {str(r["mod"]).strip() for r in raw if isinstance(r, dict) and r.get("mod")}
-            acts = conn.execute(
-                "SELECT rev, kind, scope, before, after FROM acts WHERE rev > ? AND scope LIKE 'mod:%' ORDER BY rev",
-                (int(row["rev"]),),
-            ).fetchall()
-            for act in acts:
-                mod = str(act["scope"])[4:].strip()
-                if not mod:
-                    continue
-                kind = str(act["kind"]) if act["kind"] is not None else ""
-                after = json.loads(act["after"]) if act["after"] else None
-                before = json.loads(act["before"]) if act["before"] else None
-                if kind in ("hold", "off") and isinstance(after, dict) and after.get("layer") == "owner":
-                    held.add(mod)
-                elif kind == "lift":
-                    held.discard(mod)
-                elif kind == "on" and after is None and isinstance(before, dict) and before.get("layer") == "owner":
-                    held.discard(mod)
-                elif kind == "undo":
-                    if isinstance(after, dict) and after.get("layer") == "owner":
-                        held.add(mod)
-                    elif after is None and isinstance(before, dict) and before.get("layer") == "owner":
-                        held.discard(mod)
-            return sorted(held)
-    except ControlReplicaError:
-        raise
+        return sorted(r["mod"] for r in CS.setting("owner_holds.mods", p=Path(replica_path)))
     except (sqlite3.Error, ValueError, TypeError, KeyError, CS.SettingUnreadable, CS.SettingMissing) as exc:
         raise ControlReplicaError("cannot read owner holds from replica %s: %s" % (replica_path, exc)) from exc
 

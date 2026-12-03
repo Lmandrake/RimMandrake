@@ -46,6 +46,14 @@ def _act(rev, kind, scope, before, after, why="fixture"):
     }
 
 
+def _migrated_hold(mod):
+    """The switch row that the settings import of act 1 writes for a migrated hold (control_settings._import_owner_in_txn),
+    and so the before of an act that lifts it."""
+    return {"scope": "mod:" + mod, "layer": "owner", "why": "his hold (migrated): biome hold", "said": "biome hold",
+            "date": "2026-11-16", "until": None, "act": "ct_000001", "at_pacific": "2026-12-02 10:00:01 AM PST",
+            "who": "BENCH@Archmagi", "extra": None}
+
+
 def _git(repo, *args):
     return subprocess.run(
         ["git", "-C", str(repo), *args],
@@ -143,22 +151,18 @@ def t_control_replica_reads_holds_and_advancing_and_fails_closed():
         assert replica1.resolve().is_relative_to(state.resolve()), replica1
         assert not replica1.resolve().is_relative_to(repo.resolve()), replica1
 
-        # A correctly restored switch table gives the same owner holds as compensation.
+        # The restore rebuilt the switches table: the replica holds each migrated hold as the store wrote it.
         import control as C
-        with C.txn(replica1) as conn:
-            for mod in ("FeverWood", "Stillsand"):
-                conn.execute(
-                    "INSERT INTO switches (scope, layer, why, act) VALUES (?, 'owner', 'test hold', 'ct_000001')",
-                    ("mod:" + mod,),
-                )
-        fixed = GW.read_control_state(repo=str(repo), state_dir=str(state), now=NOW, use_door=False)
-        assert fixed["held_mods"] == cs1["held_mods"] and fixed["advancing_mods"] == cs1["advancing_mods"], fixed
+        from contextlib import closing
+        with closing(C.connect(replica1)) as conn:
+            rows = {r["scope"]: dict(r) for r in conn.execute("SELECT * FROM switches WHERE layer='owner'")}
+        assert rows == {"mod:" + m: _migrated_hold(m) for m in ("FeverWood", "Stillsand")}, rows
 
         # 2. Noon enactment: owner holds lifted via `lift` acts, advancing set to ["Ignition"].
         acts_noon = list(acts_pre) + [
-            _act(3, "lift", "mod:Stillsand", {"layer": "owner", "why": "biome hold"},
+            _act(3, "lift", "mod:Stillsand", _migrated_hold("Stillsand"),
                  {"lifted": ["Stillsand", "2026-11-16", "biome hold"]}, "noon lift"),
-            _act(4, "lift", "mod:FeverWood", {"layer": "owner", "why": "biome hold"},
+            _act(4, "lift", "mod:FeverWood", _migrated_hold("FeverWood"),
                  {"lifted": ["FeverWood", "2026-11-16", "biome hold"]}, "noon lift"),
             _act(5, "set", "settings", {"mod_pipeline.advancing": ["Pyrelands", "FlowWorks"]},
                  {"mod_pipeline.advancing": ["Ignition"]}, "noon only Ignition advances"),

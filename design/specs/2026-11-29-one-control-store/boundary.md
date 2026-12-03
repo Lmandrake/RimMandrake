@@ -62,6 +62,10 @@ Anything else is outside.
   digest.
 - **acts-after-the-last-export.** When the store is lost, the restore replays `infrastructure/state/control/acts.jsonl`.
   The acts after the last export of `rm-control-acts-export.timer` are lost.
+- **a-switch-act-before-acts-carried-the-whole-row.** A switch act written before acts carried the whole row (before
+  2026-12-03) records no extra (his design allowance, a `--design-ok`, an end condition). The restore keeps his words
+  and day from the act and leaves that extra empty, so the row holds as a plain switch: stricter, never fewer holds.
+  `restore` names each such row. The next act on that switch records the whole row, and a later restore takes it.
 - **archmagi-off.** SteveDesktop starts no new work while its copy is too old (his answer to decision 3). Work that is
   running there goes on to its end.
 - **the-digest-is-once-a-day.** An act reaches his digest at the next daily digest, not at once.
@@ -139,8 +143,14 @@ Deterministic Python (his requirement):
   store equal those of the store that wrote the file. The restore applies each settings act as the write applied it, and
   refuses by line a file that the store could not have written (a missing revision, or a value before an act that is not
   the value that the act says). The restore never writes a store in place: it refuses an existing file, the store of
-  this process and the live store. The restore does not rebuild the tables of `control.py` (switches, runs, holds): it
-  restores the settings.
+  this process and the live store. The restore also rebuilds the switches table (his holds, every off and stop, and
+  their undo) as each writer in `control.py` wrote it, so `owner_holds.mods` reads the holds of the store that wrote
+  the file. Each switch act carries the whole row that it writes. An act that read a switch row recorded that row as
+  its before; the restore refuses by line an act whose before is not the row that the replay holds. The restore does
+  not rebuild the runs, reservations, grants or stops: no act holds them whole.
+- **the-restore-rebuilds-the-switches.** Restored from the acts file, the switches table equals that of the store
+  that wrote the file, row for row. Exception: a row that a switch act written before acts carried the whole row put
+  there, and that no later act read (§DOES NOT SURVIVE, a-switch-act-before-acts-carried-the-whole-row).
 
 Each starter of work obeys the store (his question of 2026-11-30: "Will SteveDesktop filler be connected into the 'one
 authority' system we're building so that our decisions will be honored by such automated systems?"):

@@ -561,6 +561,95 @@ def t_the_store_is_restored_from_the_acts_file(tmp):
     assert not (tmp / "forged.db").exists()
 
 
+def switch_rows(db):
+    with closing(C.connect(db)) as c:
+        return [dict(row) for row in c.execute("SELECT * FROM switches ORDER BY scope, layer")]
+
+
+def switch_history(tmp):
+    """A store whose switches went through every writer of control.py: his hold, a hold imported from the file, his
+    design allowance, his lift, a migrated hold, an off with an extra, an off over it and its undo, a timed off, a
+    stop and its undo, and an off switched on. -> (db, settings rows, switch rows, revision)."""
+    db = start(tmp, migrate=False)
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS), patch.object(S, "RULES", PRODUCTION_RULES):
+        here = tmp / "src/RimMandrake/rimflow"
+        here.mkdir(parents=True)
+        for name, value in {"mod_owner_hold.json": {"holds": [{"mod": "Contagion", "date": "2026-11-16",
+                                                                "said": "migrated words"}]},
+                            "host_work_switch.json": {"switches": []},
+                            "raid_pause.json": {"paused": False, "since": "", "why": "", "allow": [], "allow_why": {}},
+                            "red_dispatch.json": {"enabled": True}, "quiet_scan.json": {"enabled": True}}.items():
+            (here / name).write_text(json.dumps(value), encoding="utf-8")
+        S.migrate("holds-and-pauses", root=tmp, p=db)
+    C.hold_owner("Stillsand", "his words", date="2026-11-16", p=db, now=100)
+    C.allow_design_owner("Stillsand", "design text may run", "2026-11-17", p=db, now=101)
+    C.switch("mod:Cauldron", True, "his hold (mod_owner_hold.json): file words", layer="owner", said="file words",
+             date="2026-11-15", idem="import:owner:Cauldron:2026-11-15:abc", per_ruling="mod_owner_hold.json",
+             extra={"design_allowed": {"said": "file allowance", "date": "2026-11-15"}}, p=db, now=102)
+    C.hold_owner("FeverWood", "fever words", p=db, now=103)
+    C.lift_owner("FeverWood", said="lift it", p=db, now=104)
+    C.switch("mod:DirectSun", True, "design text only", extra={"design_ok": True}, p=db, now=105)
+    over = C.switch("mod:DirectSun", True, "everything off", owner_said="off for now", p=db, now=106)
+    assert C.undo(over["act"]["id"], "put the design-only off back", p=db, now=107)["ok"]
+    C.switch("item:SOME_ITEM", True, "timed off", until=5000.0, p=db, now=108)
+    C.switch("mod:Graffiti", True, "off, then stopped", p=db, now=109)
+    stopped = C.stop("Graffiti", "at_easy_spot", "stop the mod", p=db, now=110)
+    assert C.undo(stopped["act"]["id"], "withdraw the stop", p=db, now=111)["ok"]
+    C.switch("mod:ColdStorage", True, "off a while", p=db, now=112)
+    C.switch("mod:ColdStorage", False, "on again", p=db, now=113)
+    return db, settings_rows(db), switch_rows(db), acts(db)[0]
+
+
+def t_the_restore_rebuilds_the_switches(tmp):
+    db, rows, switches, revision = switch_history(tmp)
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS), patch.object(S, "RULES", PRODUCTION_RULES):
+        holds = S.setting("owner_holds.mods", p=db)
+        assert sorted(h["mod"] for h in holds) == ["Cauldron", "Contagion", "Stillsand"], holds
+        exported = tmp / "acts.jsonl"
+        assert C.export_acts(exported, p=db) == revision
+        restored = tmp / "restored.db"
+        code, output = restore_command(exported, restored)
+        assert code == 0 and f"revision {revision}" in output and "rebuilt from acts" not in output, output
+        assert switch_rows(restored) == switches, (switch_rows(restored), switches)
+        assert settings_rows(restored) == rows
+        assert S.setting("owner_holds.mods", p=restored) == holds
+        # An export written before acts carried the whole row: his holds still hold, with his words and day; an
+        # extra that no act recorded is left empty and named; a later act's record of the row settles it.
+        lines = []
+        for line in exported.read_text(encoding="utf-8").split("\n")[:-1]:
+            act = json.loads(line)
+            after = json.loads(act["after"])
+            if act["kind"] in ("off", "hold") and isinstance(after, dict):
+                act["after"] = json.dumps({k: after[k] for k in ("layer", "until", "why")}, sort_keys=True)
+            lines.append(json.dumps(act, sort_keys=True, ensure_ascii=False))
+        legacy = tmp / "legacy.jsonl"
+        legacy.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        old = tmp / "legacy.db"
+        code, output = restore_command(legacy, old)
+        assert code == 0 and "2 switch row(s) rebuilt" in output, output     # no later act read these two rows
+        assert "plain switch: item:SOME_ITEM (control), mod:Cauldron (owner)\n" in output + "\n", output
+        got = {(r["scope"], r["layer"]): r for r in switch_rows(old)}
+        for want in switches:
+            row = got.pop((want["scope"], want["layer"]))
+            if want["scope"] == "mod:Cauldron":
+                assert row == dict(want, extra=None), row
+            else:
+                assert row == want, (row, want)
+        assert not got, got
+        assert [h["mod"] for h in S.setting("owner_holds.mods", p=old)] == ["Cauldron", "Contagion", "Stillsand"]
+    # A switch row that the acts contradict is refused by line, and leaves no store.
+    lines = exported.read_text(encoding="utf-8").split("\n")
+    number = next(n for n, line in enumerate(lines, 1) if line and json.loads(line)["kind"] == "lift")
+    act = json.loads(lines[number - 1])
+    act["before"] = json.dumps(dict(json.loads(act["before"]), said="other words"), sort_keys=True)
+    forged = tmp / "forged.jsonl"
+    forged.write_text("\n".join(lines[:number - 1] + [json.dumps(act, sort_keys=True, ensure_ascii=False)]
+                                 + lines[number:]), encoding="utf-8")
+    code, output = restore_command(forged, tmp / "forged.db")
+    assert code != 0 and f"line {number}" in output and "mod:FeverWood" in output, output
+    assert not (tmp / "forged.db").exists()
+
+
 def digest(tmp, date, cut, db):
     """One daily digest over the store `db` alone (every other source read and empty; db None: a digest from before
     the store source). -> (agents' page, owner file or None)."""
@@ -1764,6 +1853,7 @@ def main():
         t_one_command_shows_every_value,
         t_every_act_is_copied_to_git,
         t_the_store_is_restored_from_the_acts_file,
+        t_the_restore_rebuilds_the_switches,
         t_every_act_reaches_the_digest_with_its_undo,
         t_a_test_never_reads_a_live_value,
         t_each_starter_of_work_reads_what_binds_it,

@@ -2309,6 +2309,106 @@ def _replay_settings(conn, act):
                      (_json(value), act["rev"], act["id"], name))
 
 
+SWITCH_COLUMNS = ("scope", "layer", "why", "said", "date", "until", "act", "at_pacific", "who", "extra")
+# the fields of a switch row that every switch act gives exactly; an act written before acts carried the whole row
+# leaves said, date and extra to be derived, and a later act's record of the row (its before) settles them
+_EXACT = ("scope", "layer", "why", "until", "act", "at_pacific", "who")
+
+
+def _switch_row(conn, scope, layer):
+    row = conn.execute("SELECT * FROM switches WHERE scope=? AND layer=?", (scope, layer)).fetchone()
+    return dict(row) if row else None
+
+
+def _put_switch(conn, row):
+    conn.execute("INSERT OR REPLACE INTO switches (%s) VALUES (%s)" % (",".join(SWITCH_COLUMNS),
+                                                                      ",".join("?" * len(SWITCH_COLUMNS))),
+                 [row.get(k) for k in SWITCH_COLUMNS])
+
+
+def _legacy_switch_fields(act, after):
+    """-> (said, date) of a switch act written before acts carried the whole row: his words, or the words of an
+    imported hold after its fixed why; the date in the hold's key, or the act's day."""
+    said = act["owner_said"]
+    if said is None and after["layer"] == "owner" and act["why"].startswith(C.OWNER_IMPORT_WHY):
+        said = act["why"][len(C.OWNER_IMPORT_WHY):]
+    parts = (act["idem"] or "").split(":")
+    date = parts[3] if (len(parts) >= 4 and parts[:2] in (["import", "owner"], ["hold", "owner"])
+                        and re.fullmatch(r"\d{4}-\d{2}-\d{2}", parts[3])) else act["at"][:10]
+    return said, date
+
+
+def _check_read(conn, act, scope, layer, before, legacy):
+    """An act that read a switch row recorded it as its before. The replayed row must be that row; a row rebuilt from
+    an act written before acts carried the whole row takes the recorded row when their exact fields agree."""
+    row = _switch_row(conn, scope, layer)
+    if before == row:
+        legacy.discard((scope, layer))
+        return
+    if (row is not None and isinstance(before, dict) and (scope, layer) in legacy and set(before) == set(row)
+            and all(before[k] == row[k] for k in _EXACT)):
+        _put_switch(conn, before)
+        legacy.discard((scope, layer))
+        return
+    raise ValueError(f"switch {scope} ({layer}) is {json.dumps(row, sort_keys=True)} before {act['id']}, "
+                     f"the act says {json.dumps(before, sort_keys=True)}")
+
+
+def _replay_switch(conn, act, legacy):
+    """Apply one act to the switches table as its writer in control.py applied it (switch, lift_owner,
+    allow_design_owner, stop, undo). `legacy` collects the rows rebuilt from acts that did not carry the whole row."""
+    kind, scope = act["kind"], act["scope"] or ""
+    before, after = json.loads(act["before"] or "null"), json.loads(act["after"] or "null")
+    if kind in ("off", "hold") and isinstance(after, dict) and "layer" in after:
+        layer = after["layer"]
+        _check_read(conn, act, scope, layer, before, legacy)
+        if "said" in after:
+            said, date, extra = after["said"], after["date"], after["extra"]
+            legacy.discard((scope, layer))
+        else:
+            (said, date), extra = _legacy_switch_fields(act, after), None
+            legacy.add((scope, layer))
+        _put_switch(conn, {"scope": scope, "layer": layer, "why": act["why"], "said": said, "date": date,
+                           "until": after["until"], "act": act["id"], "at_pacific": act["at_pacific"],
+                           "who": act["who"], "extra": extra})
+    elif kind in ("on", "lift"):
+        layer = "control" if kind == "on" else "owner"
+        _check_read(conn, act, scope, layer, before, legacy)
+        conn.execute("DELETE FROM switches WHERE scope=? AND layer=?", (scope, layer))
+        legacy.discard((scope, layer))
+    elif kind == "allow_design":
+        _check_read(conn, act, scope, "owner", before, legacy)
+        if before is None:
+            raise ValueError(f"allow_design {act['id']}: {scope} is not held")
+        ex = json.loads(before["extra"]) if before["extra"] else {}
+        allowed = after["design_allowed"]      # in the key order allow_design_owner writes: the row's bytes match
+        ex["design_allowed"] = {"said": allowed["said"], "date": allowed["date"]}
+        conn.execute("UPDATE switches SET extra=? WHERE scope=? AND layer='owner'", (json.dumps(ex), scope))
+    elif kind == "stop" and isinstance(after, dict) and "deadline_s" in after and not scope.startswith("unit:"):
+        # control.stop() on a scope; an order_runs stop (its after names "units") writes no switch
+        _check_read(conn, act, scope, "control", before, legacy)
+        _put_switch(conn, {"scope": scope, "layer": "control", "why": "stopped (%s): %s" % (after["mode"], act["why"]),
+                           "said": act["owner_said"], "date": act["at"][:10], "until": None, "act": act["id"],
+                           "at_pacific": act["at_pacific"], "who": act["who"], "extra": None})
+        legacy.discard((scope, "control"))
+    elif kind == "undo" and act["undoes"]:
+        target = conn.execute("SELECT kind, before FROM acts WHERE id=?", (act["undoes"],)).fetchone()
+        if target is None:
+            raise ValueError(f"undo {act['id']}: no act {act['undoes']}")
+        if target["kind"] == "off":
+            _check_read(conn, act, scope, "control", before, legacy)
+            prior = after
+        elif target["kind"] == "stop" and isinstance(after, dict) and after.get("switch_lifted"):
+            prior = json.loads(target["before"] or "null")
+        else:
+            return
+        if isinstance(prior, dict) and prior.get("layer") == "control" and prior.get("scope") == scope:
+            _put_switch(conn, prior)
+        else:
+            conn.execute("DELETE FROM switches WHERE scope=? AND layer='control'", (scope,))
+        legacy.discard((scope, "control"))
+
+
 def _replay(source, store):
     """Replay every act of `source` into the new store `store`. -> its revision."""
     C.init(store, seed_settings=False)
@@ -2316,8 +2416,11 @@ def _replay(source, store):
         lines = f.read().split("\n")
     if lines and lines[-1] == "":
         lines.pop()
+    legacy = set()
     with C.txn(store) as conn:
         columns = [row["name"] for row in conn.execute("PRAGMA table_info(acts)")]
+        if tuple(row["name"] for row in conn.execute("PRAGMA table_info(switches)")) != SWITCH_COLUMNS:
+            raise C.Refused(f"{store}: the switches table has columns the restore does not know")
         for number, line in enumerate(lines, 1):
             try:
                 act = json.loads(line)
@@ -2329,9 +2432,16 @@ def _replay(source, store):
                              list(act.values()))
                 if (act["scope"] or "").split(":", 1)[0] == SCOPE:
                     _replay_settings(conn, act)
+                    after = json.loads(act["after"])
+                    if act["kind"] == "import" and "owner_holds.mods" in after:     # as migrate() writes it
+                        _import_owner_in_txn(conn, after["owner_holds.mods"], act)
+                else:
+                    _replay_switch(conn, act, legacy)
             except (ValueError, TypeError, KeyError, sqlite3.Error) as exc:
                 raise C.Refused(f"{source} line {number}: {exc}") from exc
         conn.execute("UPDATE meta SET v=? WHERE k='rev'", (str(len(lines)),))
+        conn.execute("INSERT OR REPLACE INTO meta VALUES ('restore_legacy_switches', ?)",
+                     (json.dumps(sorted("%s (%s)" % key for key in legacy)),))
     with closing(sqlite3.connect(store)) as conn:
         busy, _, _ = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
         if busy:
@@ -2340,8 +2450,9 @@ def _replay(source, store):
 
 
 def restore(source, destination):
-    """Build a new store at `destination` from the acts export `source`. Never writes a store in place: an existing
-    file, the store this process uses and the live store are refused. -> the revision."""
+    """Build a new store at `destination` from the acts export `source`: its acts, its settings and its switches (his
+    holds and every off, stop and undo). Never writes a store in place: an existing file, the store this process uses
+    and the live store are refused. -> the revision."""
     source, destination = Path(source), Path(destination)
     stores = {Path(p).resolve() for p in (C.DEFAULT_DB, C.db_path())}
     if destination.resolve() in stores:
@@ -2353,6 +2464,13 @@ def restore(source, destination):
         revision = _replay(source, staged)
         os.link(staged, destination)        # whole, and never over a file that appeared meanwhile
     return revision
+
+
+def restored_legacy_switches(store):
+    """-> the switch rows ("scope (layer)") of a restored store whose extra no act recorded."""
+    with closing(C.read(store, timeout=READ_WAIT_S)) as conn:
+        row = conn.execute("SELECT v FROM meta WHERE k='restore_legacy_switches'").fetchone()
+    return json.loads(row["v"]) if row else []
 
 
 def handles_set(args):
@@ -2431,6 +2549,11 @@ def main(argv=None):
     try:
         if args.command == "restore":
             code, lines = C.OK, [f"restored revision {restore(args.source, args.destination)} to {args.destination}"]
+            legacy = restored_legacy_switches(args.destination)
+            if legacy:
+                lines.append(f"{len(legacy)} switch row(s) rebuilt from acts that did not carry the whole row: their "
+                             f"extra (design_allowed, design_ok, end) is unknown and left empty, so each holds as a "
+                             f"plain switch: {', '.join(legacy)}")
         elif args.command == "census":
             code, lines = census(args.step)
         elif args.command == "unmigrate":

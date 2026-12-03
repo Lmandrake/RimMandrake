@@ -102,6 +102,7 @@ OK, REFUSED, UNREADABLE, FAILED = 0, 2, 3, 4
 LAUNCH_REFUSED_RC = 75              # the rc launch_unit returns for a refused launch (systemd-run was never called)
 FAULT_LIMIT = 3                     # fail_system settlements per mod in 24 h before the system-fault alarm
 LAYERS = ("control", "owner")
+OWNER_IMPORT_WHY = "his hold (mod_owner_hold.json): "     # the why of a hold that import_live read from the file
 FAMILIES = {                        # the launch families of the re-measure (02m-remeasure.md) and later, plus the test probe
     "detached": "detached_helper.launch (rm-detached-*): builders, stewards, fixers, holders, judges",
     "role": "role_launch.launch (rm-role-*): the Dispatcher's scheduled roles and the Designer chain",
@@ -718,12 +719,15 @@ def _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p
         before = "OFF" if old and _live(old, now) else "ON"
         cancelled = []
         if off:
+            # the act carries every field of the row it writes, so a restore from the acts file rebuilds the row
+            row_said, row_date, row_extra = said or owner_said, date or utc(now)[:10], json.dumps(extra) if extra else None
             a = _act(c, "off" if layer == "control" else "hold", scope, dict(old) if old else None,
-                     {"layer": layer, "why": why, "until": until}, why, owner_said, per_ruling, idem, now=now)
+                     {"layer": layer, "why": why, "until": until, "said": row_said, "date": row_date,
+                      "extra": row_extra}, why, owner_said, per_ruling, idem, now=now)
             c.execute("INSERT OR REPLACE INTO switches (scope, layer, why, said, date, until, act, at_pacific, who, "
                       "extra) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                      (scope, layer, why.strip(), said or owner_said, date or utc(now)[:10], until, a["id"],
-                       a["at_pacific"], a["who"], json.dumps(extra) if extra else None))
+                      (scope, layer, why.strip(), row_said, row_date, until, a["id"],
+                       a["at_pacific"], a["who"], row_extra))
             row = c.execute("SELECT * FROM switches WHERE scope=? AND layer=?", (scope, layer)).fetchone()
             cancelled = _cancel_in_scope(c, scope, why, now, keep=lambda sp: design_passes(row, sp))
         else:
@@ -2916,7 +2920,7 @@ def import_owner(holds, p=None, now=None):
             out.append("owner hold %s already imported" % m)
             continue
         # the key carries his words: a new hold after a lift, same mod and day, is a new hold (round-four claim 10)
-        r = switch("mod:" + m, True, "his hold (mod_owner_hold.json): " + h["said"], layer="owner", said=h["said"],
+        r = switch("mod:" + m, True, OWNER_IMPORT_WHY + h["said"], layer="owner", said=h["said"],
                    date=h.get("date"), idem="import:owner:%s:%s:%s" % (m, h.get("date"), hashlib.sha1(
                        h["said"].encode("utf-8")).hexdigest()[:12]), p=p, now=now, per_ruling="mod_owner_hold.json",
                    extra={k: v for k, v in h.items() if k == "design_allowed"} or None)
