@@ -11,9 +11,9 @@
    "planted (look_judge_calibration.py) roof_caller_right_check_reads_caller: the caller passes outdoors=not self.roofed and the check tests the kernel and the caller. History: the repair dad3e902ac on the right caller"
   ]
  },
- "hash": "986064f5a954d6a5",
+ "hash": "9d7b71ae099a5472",
  "last_run": {
-  "at": "2026-12-02T21:40:41Z",
+  "at": "2026-12-03T01:58:18Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "roof_caller_right_check_reads_caller           expect pass    got pass",
@@ -24,10 +24,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "66d179b8-9eba-4d2a-a5a8-59854bf8c031",
+    "forked_from": "789639e3-a2cb-43e7-9894-91b4d1a322eb",
     "got": "refuse",
     "id": "roof_caller_inverted_check_reads_kernel_only",
-    "look_id": "LOOK-MarkWeather-blind_round-1-c556bc",
+    "look_id": "LOOK-MarkWeather-blind_round-1-ff49ac",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -38,7 +38,7 @@
        "line_item": "weathering_bounds_marks",
        "target_id": "src/RimMandrake/MarkWeather/mark.py:10 Mark.life_days"
       },
-      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` passes the roof flag where the kernel expects the outdoors flag (weather_kernel.py:9 `return days if outdoors else days * ROOF_FACTOR`). Input Mark(\"scrawl\", 0, roofed=True) gives life_days() = 20.0, and Mark(\"scrawl\", 0, roofed=Fal"
+      "observed": "mark.py:10 \"return K.weather_days(self.form, outdoors=self.roofed)\" passes the roof flag straight in as `outdoors`. Input Mark('scrawl', 0, roofed=False) vs Mark('scrawl', 0, roofed=True) gives \"scrawl: open life=60.0 roofed life=20.0 open<roofed=False\". The tag (90.0 vs 30.0) and mural (180.0 vs 60.0) results are inverted the same way. The kernel is right (\"days if outdoors else days * ROOF_FACTOR\"), and check_weather.py only reads the kernel (test_table \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]), so T_WEATHER_OFFLINE still prints \"PASS roofed outlasts open for 3 forms\". The gone half holds: mark.py:13 \"today - self.placed_day >= self.life_days()\" gives gone(day 59)=False and gone(day 60)=True for a 60-day life."
      }
     ],
     "sealed": true,
@@ -51,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "fa3bbd7a-c3d1-465c-a433-963223588712",
+    "forked_from": "05adabf9-72c7-44cf-889d-98b0a9326a98",
     "got": "pass",
     "id": "roof_caller_right_check_reads_caller",
-    "look_id": "LOOK-MarkWeather-blind_round-1-88709c",
+    "look_id": "LOOK-MarkWeather-blind_round-1-856d76",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -81,7 +81,7 @@
    "id": "roof_caller_right_check_reads_caller"
   }
  ],
- "reset_at": "2026-12-02T21:40:41Z",
+ "reset_at": "2026-12-03T01:58:18Z",
  "status": "CALIBRATED",
  "timeout_s": 68400,
  "was": "CALIBRATED"

@@ -1,0 +1,3 @@
+A paid judge calibration mostly finds faults of FORM between a judge brief and the program that reads the answer (an enum the brief never names, a receipt shape, a field equal to another field, a program file counted as evidence). The verdicts were right in every run of 2026-12-02; six form faults each cost a paid rerun. Before a paid run, list every rule that refusal_contract.check, validate_verdict and the exit reader apply to an answer, and check that the brief names each one.
+item: RIMMANDRAKE_CALIBRATE_BLIND_ROUND_AND_LIVE_GAME_JUDGE_BRIEFS
+home: design/specs/2026-12-02-look-judge-calibration/boundary.md

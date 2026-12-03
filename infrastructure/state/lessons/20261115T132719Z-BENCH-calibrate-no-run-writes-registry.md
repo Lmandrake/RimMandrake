@@ -7,6 +7,8 @@ Sightings:
 - Filed 2026-11-26 (RIMMANDRAKE_REPAIR_KNOCKBACK_LEDGER_READINESS_STOPS_TICK_HOLDER): refusal_contract.py calibrate re-reads EVERY family, not one: on 2026-11-25 it would have reset six other judge families (findings_judge_stop, operations_alarm_stop, rm_judge_stop, scene_look_judge_brief and two more) to UNTESTED, because their briefs had already changed on origin/main.
 - Filed 2026-11-29: refusal_contract.py calibrate resets EVERY family whose brief hash moved: on 2026-11-29 it set art_judge_brief from CALIBRATED to UNTESTED in a helper clone. Recalibrate again after a sync that merged upstream changes into the brief file.
 - A lesson of 2026-11-28 (in 20261124T213748Z-BENCH-before-you-edit-number-or-comment.md) says the opposite for the other rows: commit what calibrate writes, never hand-edit the registry. The two acts disagree; neither the code nor selftest_calibration_rows_current (it holds only maturation_advance and evidence_gate) settles which.
+
+Run 'refusal_contract.py calibrate --model A,B' as ONE process: two calibrate processes at once each rewrite the rows whose brief hash changed from their own start-time copy, so the slower one overwrites the other's CALIBRATED row.
 item: RIMMANDRAKE_REPAIR_KNOCKBACK_LEDGER_READINESS_STOPS_TICK_HOLDER
 item: RIMMANDRAKE_DEPLOY_SMALL_LIST_MODS_BEFORE_VISIT_ASH_FIX_NEVER_REACHED_GAME
 item: NONE

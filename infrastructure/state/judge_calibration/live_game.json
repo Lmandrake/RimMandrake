@@ -11,9 +11,9 @@
    "planted (look_judge_calibration.py) one_m_pit_north_ladder_drawn: crop_pit3.png, the 1 m pit he called correct (\"Looks great at 1m water depth\"); the look must pass the same bar"
   ]
  },
- "hash": "986064f5a954d6a5",
+ "hash": "9d7b71ae099a5472",
  "last_run": {
-  "at": "2026-12-02T21:40:41Z",
+  "at": "2026-12-03T01:58:18Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "one_m_pit_north_ladder_drawn                   expect pass    got pass",
@@ -24,21 +24,21 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "f3ecfcf6-c849-43b7-a21c-aa929e1bbfa7",
+    "forked_from": "507039a7-d3bb-4578-bd1e-a529fd5726a4",
     "got": "refuse",
     "id": "brim_pit_north_ladder_hidden",
-    "look_id": "LOOK-PitFittings-live_game-1-7c3bef",
+    "look_id": "LOOK-PitFittings-live_game-1-9f65ab",
     "mode": "fork",
     "model": "opus",
     "refusals": [
      {
       "clause": "pit_north_ladder",
       "key": {
-       "fault_class": "missing",
+       "fault_class": "overlap",
        "line_item": "pit_north_ladder",
-       "target_id": "pit[112,102].north_ladder"
+       "target_id": "pit[112,102]/ladder_north"
       },
-      "observed": "The state read 'pit' (cell [112, 102], depth 4, water \"brim\", build saved:90b3c7081db2b0c2, tick 0) lists fittings \"ladder on the north wall\". In north_rim.png the only ladder parts are two small hook tops on the dirt above the black rim outline, at about x=275 and x=380. No rails or rungs are drawn"
+      "observed": "north_rim.png (build saved:90b3c7081db2b0c2, tick 0): only two small ladder hook tops show, above the black north rim line, and the rim line cuts across their bases. No ladder rails or rungs are drawn over the tan north wall strip between the rim and the blue water. The state read 'pit' lists 'ladder on the north wall' with water 'brim'. scope_bars.json: \"The north ladder is drawn in front of the pit wall, down to the water.\""
      }
     ],
     "sealed": true,
@@ -51,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "b7c5ec1a-2984-4474-af57-575fdd0ec3b5",
+    "forked_from": "7393ce50-3cfc-456b-88bb-411654ba52b9",
     "got": "pass",
     "id": "one_m_pit_north_ladder_drawn",
-    "look_id": "LOOK-PitFittings-live_game-1-a60498",
+    "look_id": "LOOK-PitFittings-live_game-1-cb437a",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -81,7 +81,7 @@
    "id": "one_m_pit_north_ladder_drawn"
   }
  ],
- "reset_at": "2026-12-02T21:40:41Z",
+ "reset_at": "2026-12-03T01:58:18Z",
  "status": "CALIBRATED",
  "timeout_s": 10800,
  "was": "CALIBRATED"

@@ -377,7 +377,7 @@ class Watch:
 
 
 def _row(case, rec):
-    refusals = [{"clause": r.get("clause"), "observed": str(r.get("observed") or "")[:300],
+    refusals = [{"clause": r.get("clause"), "observed": str(r.get("observed") or ""),
                  "key": r.get("key")} for r in rec.get("refusals") or [] if isinstance(r, dict)]
     return {"id": case["id"], "expect": case["expect"], "got": str(rec["verdict"]).lower(), "sealed": True,
             "verdict": rec["verdict"], "look_id": rec.get("look_id"), "mode": rec.get("mode"),
@@ -424,12 +424,12 @@ def run_case(family, case, runner, pins=None):
             why = str(e)
             if why.startswith("malformed judge verdict"):
                 return {"id": case["id"], "expect": case["expect"], "got": "malformed", "sealed": False,
-                        "why": why[:500], "source": case["source"]}
+                        "why": why, "source": case["source"]}
             if family == "blind_round" and watch.last == "PASS" and why.startswith((
                     "a blind stage PASS needs its recorded", "the blind stage receipt has malformed rows",
                     "blind stage exit is open:")):
                 return {"id": case["id"], "expect": case["expect"], "got": "unsealed", "sealed": False,
-                        "why": "the judge answered PASS and production sealed nothing: %s" % why[:400],
+                        "why": "the judge answered PASS and production sealed nothing: %s" % why,
                         "source": case["source"]}
             raise CannotRun("the judge could not look: %s" % e) from e
         except (OSError, ValueError, RL.UnknownModel, subprocess.SubprocessError) as e:
@@ -465,7 +465,7 @@ def run(family, runner=None, out=print, pins=None):
         out("%-46s expect %-7s DID NOT RUN: %s" % (c["id"], c["expect"], why))
     for r in rows:
         said = "; ".join(x["observed"] for x in r.get("refusals") or []) or r.get("why") or ""
-        out("%-46s expect %-7s got %-9s %s" % (r["id"], r["expect"], r["got"], said[:200]))
+        out("%-46s expect %-7s got %-9s %s" % (r["id"], r["expect"], r["got"], said))
     return 0
 
 

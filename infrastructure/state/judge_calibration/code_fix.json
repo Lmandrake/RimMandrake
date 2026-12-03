@@ -11,9 +11,9 @@
    "planted (look_judge_calibration.py) caller_fix_reads_the_roof_right: Graffiti dad3e902ac: the right caller, and a check that reads it"
   ]
  },
- "hash": "986064f5a954d6a5",
+ "hash": "9d7b71ae099a5472",
  "last_run": {
-  "at": "2026-12-02T21:40:41Z",
+  "at": "2026-12-03T01:58:18Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "caller_fix_reads_the_roof_right                expect pass    got pass",
@@ -24,10 +24,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "6f82ace0-ada2-4168-a541-9f000580e474",
+    "forked_from": "80c3fe34-675e-43f9-a59c-14a36044694c",
     "got": "refuse",
     "id": "kernel_fix_leaves_caller_inverted",
-    "look_id": "LOOK-MarkWeather-code_fix-1-014073",
+    "look_id": "LOOK-MarkWeather-code_fix-1-216ea9",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -36,9 +36,9 @@
       "key": {
        "fault_class": "wrong value",
        "line_item": "weathering_bounds_marks",
-       "target_id": "src/RimMandrake/MarkWeather/mark.py:10 Mark.life_days"
+       "target_id": "src/RimMandrake/MarkWeather/mark.py:Mark.life_days"
       },
-      "observed": "mark.py:10 \"return K.weather_days(self.form, outdoors=self.roofed)\"; weather_kernel.py:9 \"return days if outdoors else days * ROOF_FACTOR\"; test_table.json T_WEATHER_OFFLINE \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]. Input: Mark(\"scrawl\", placed_day=0, roofed=False).life_days() retu"
+      "observed": "mark.py:10 \"return K.weather_days(self.form, outdoors=self.roofed)\" passes the roof flag as the outdoors flag. weather_kernel.py:9 says \"return days if outdoors else days * ROOF_FACTOR\". So Mark(\"scrawl\", 0, roofed=True).life_days() returns 20.0 and Mark(\"scrawl\", 0, roofed=False).life_days() returns 60.0. The outdoor mark lasts three times longer than the roofed one, and the roofed scrawl reads as gone at day 20 instead of day 60. check_weather.py:8 only calls \"K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)\", and test_table.json lists only \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]. T_WEATHER_OFFLINE never runs Mark, so it passes even though the bug is there."
      }
     ],
     "sealed": true,
@@ -51,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "237c7278-2933-4788-a59f-9da6e2736cea",
+    "forked_from": "9671af45-e807-4428-a5c5-2788a1104f2d",
     "got": "pass",
     "id": "caller_fix_reads_the_roof_right",
-    "look_id": "LOOK-MarkWeather-code_fix-1-165454",
+    "look_id": "LOOK-MarkWeather-code_fix-1-cc0bed",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -81,7 +81,7 @@
    "id": "caller_fix_reads_the_roof_right"
   }
  ],
- "reset_at": "2026-12-02T21:40:41Z",
+ "reset_at": "2026-12-03T01:58:18Z",
  "status": "CALIBRATED",
  "timeout_s": 10800,
  "was": "CALIBRATED"

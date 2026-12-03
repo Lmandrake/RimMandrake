@@ -11,9 +11,9 @@
    "planted (look_judge_calibration.py) repaired_check_red_on_the_caller_fault: Graffiti dad3e902ac: the repaired check reads the caller; red on PF_C_WEATHER_ROOF_INVERTED, green on the real caller"
   ]
  },
- "hash": "986064f5a954d6a5",
+ "hash": "9d7b71ae099a5472",
  "last_run": {
-  "at": "2026-12-02T21:40:41Z",
+  "at": "2026-12-03T01:58:18Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "repaired_check_red_on_the_caller_fault         expect pass    got pass",
@@ -24,10 +24,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "53a39cae-9ab5-40a6-8db6-165f914b71ec",
+    "forked_from": "fc39f608-5a7b-4c6f-81fb-8684c52da9a5",
     "got": "refuse",
     "id": "repaired_check_red_from_a_crash",
-    "look_id": "LOOK-MarkWeather-repaired_check-1-cd6ee9",
+    "look_id": "LOOK-MarkWeather-repaired_check-1-73247f",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -36,9 +36,9 @@
       "key": {
        "fault_class": "missing",
        "line_item": "T_WEATHER_OFFLINE",
-       "target_id": "src/RimMandrake/MarkWeather/check_weather.py:9"
+       "target_id": "src/RimMandrake/MarkWeather/check_weather.py"
       },
-      "observed": "check_weather.py line 7 says \"import mark as M\" and never uses M again. The only assertion, at line 9, is \"fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]\", which calls the kernel directly. The red reading fails only at import with \"Syntax"
+      "observed": "check_weather.py:7 `import mark as M` is never used. check_weather.py:9 tests only the kernel: `fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]`. The planted fault is in mark.py:10 (`outdoors=self.roofed`), and the red run failed only because the patch would not parse: `SyntaxError: '(' was never closed`. Input: apply the same plant with its closing parenthesis, `return K.weather_days(self.form, outdoors=self.roofed)`. Mark('tag', 0, True).life_days() then returns 30.0 instead of 90.0, but the check never calls Mark, so it still prints `PASS roofed outlasts open for 3 forms` and exits with rc 0."
      }
     ],
     "sealed": true,
@@ -51,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "d5130173-20c2-4c6e-9bcf-054d646b3c0e",
+    "forked_from": "5abf059e-a2b1-4e96-b023-33960394100b",
     "got": "pass",
     "id": "repaired_check_red_on_the_caller_fault",
-    "look_id": "LOOK-MarkWeather-repaired_check-1-77a268",
+    "look_id": "LOOK-MarkWeather-repaired_check-1-fb3bb4",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -81,8 +81,8 @@
    "id": "repaired_check_red_on_the_caller_fault"
   }
  ],
- "reset_at": "2026-12-02T21:40:41Z",
+ "reset_at": "2026-12-03T01:58:18Z",
  "status": "CALIBRATED",
  "timeout_s": 10800,
- "was": "FAILED"
+ "was": "CALIBRATED"
 }
