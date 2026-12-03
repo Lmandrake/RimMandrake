@@ -331,11 +331,10 @@ class Resolver:
             td = self._def(n, "ThingDef")
             if td:
                 break
+            sd = self._def(n, "ThingStyleDef")
+            if sd is not None:
+                return self._style(n, sd)
         else:
-            for n in names:      # a ThingStyleDef: its own graphic, drawn on the footprint of the ThingDef it styles
-                sd = self._def(n, "ThingStyleDef")
-                if sd is not None:
-                    return self._style(n, sd)
             other = self._ui_only(names)
             if other:
                 return other

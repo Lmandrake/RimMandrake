@@ -126,6 +126,12 @@ def t_a_style_category_link_beats_the_name(r):
           f"a StyleCategoryDef link wins over the name prefix: {z.get('thingDef')} {z.get('footprint')} "
           f"{z.get('drawSize')} {z.get('offset')}")
 
+    z = r.size({"key": "RM_LiquidTank_Fancy", "defNames": ["RM_LiquidTank"], "kind": "building"})
+    check(z.get("thingDef") == "RM_Bench" and z.get("footprint") == [3, 1] and z.get("drawSize") == [3, 1.5]
+          and z.get("offset") == [0.0, 0.25],
+          f"the style key wins over a ThingDef alias: {z.get('thingDef')} {z.get('footprint')} "
+          f"{z.get('drawSize')} {z.get('offset')}")
+
 
 def t_a_style_with_no_graphic_draws_its_things_graphic(r):
     z = _size(r, "RM_LiquidTank_Plain")
