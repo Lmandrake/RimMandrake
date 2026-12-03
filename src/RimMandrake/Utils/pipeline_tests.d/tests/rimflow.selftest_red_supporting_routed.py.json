@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_red_supporting_routed.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/judge_certificate.py"
+  ],
+  "_why": "the certificate rerun routes a red supporting test (RIMMANDRAKE_OWN_RED_SUPPORTING_TEST_SIXTEEN_HOURS_UNSEEN)"
+}

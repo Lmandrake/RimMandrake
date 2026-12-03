@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-02-red-supporting-test-routed/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_red_supporting_routed.py"
+}

@@ -2114,9 +2114,97 @@ def cert_rerun_unit(mod, key, runner=subprocess.run, now=None):
     return 0, "STARTED %s: certificate %s --run, zero tokens (log %s)" % (unit, mod, log), unit
 
 
-def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time.time):
+def support_reds(clone, mod, run):
+    """-> ({test: {build, command, at, rc, last}}, None): the offline tests that the certificate run `run` (its "run"
+    field, judge_certificate.run_offline's reading) ran red NOW, whose stamp in clone's table reads FAIL (a test that
+    could not start or was cut reads UNMEASURED: no red), and that no bar decides (decides, offline_decides); a red
+    decider is the certificate's own refusal (cert_red_decide). ({}, None) for none; (None, why) when it could not look.
+    Page design/specs/2026-12-02-red-supporting-test-routed/boundary.md."""
+    if not isinstance(run, dict) or run.get("error"):
+        return None, "the certificate run gave no reading (%s)" % ((run or {}).get("error") if isinstance(run, dict)
+                                                                     else "no run field")
+    tt, err = JC.read_table(clone, mod)
+    if tt is None:
+        return None, "the test table could not be read: %s" % err
+    dec = set()
+    for b in tt.get("bars") or []:
+        for k in ("decides", "offline_decides"):
+            v = b.get(k) if isinstance(b, dict) else None
+            dec |= {str(x) for x in v if x} if isinstance(v, list) else set()
+    out = {}
+    for tid in run.get("failed") or []:
+        t = (tt.get("tests") or {}).get(tid)
+        st = t.get("runs_today") if isinstance(t, dict) else None
+        if tid in dec or not isinstance(st, dict) or st.get("result") != "FAIL":
+            continue
+        out[tid] = {k: st.get(k) for k in ("build", "command", "at", "rc", "last")}
+    return out, None
+
+
+def support_book_path(mod):
+    return os.path.join(rerun_dir(), "%s.support.json" % mod)
+
+
+def route_support_reds(mod, reds, book, known, ended, do_file, now):
+    """Give each red supporting test of `reds` (support_reds) ONE owner in the list: reuse the open item that the book
+    {test: {item, build}} names (never an item found by name alone: two tests whose words were cut to fit share a
+    name); file one (a free name, known) (do_file(name, title, why) -> (ok, text)) when there
+    is none or it ended; never file again for an item that ended while the test stayed red on the same build (an item
+    dropped as not worth the touch is not refiled by every rerun). ended(ids) -> the subset that ended. The item is
+    advisory: it adds no certificate refusal and blocks no gate. Mutates book and known. -> {test: {item, filed, why}}
+    ({item: None, error} when the filing failed)."""
+    routes = {}
+    cands = {t: (book.get(t) or {}).get("item") for t in reds}
+    gone = ended([c for c in cands.values() if c]) if any(cands.values()) else set()
+    for t in sorted(reds):
+        red, prev, cand = reds[t], book.get(t) or {}, cands[t]
+        if cand and cand not in gone:
+            book[t] = {"item": cand, "build": prev.get("build") or red.get("build")}
+            routes[t] = {"item": cand, "filed": False, "why": "its item is open"}
+            continue
+        if cand and prev.get("item") == cand and prev.get("build") == red.get("build"):
+            routes[t] = {"item": cand, "filed": False, "why": "its item ended while it stayed red on this same build "
+                         "(%s): not filed again until its build changes" % red.get("build")}
+            continue
+        name = cert_item_id(mod, t, known, "support")
+        title = ("%s: supporting offline test %s is red on its build %s (it decides no bar, so no gate stops on it); "
+                 "make it green or retire it (filed by the certificate rerun)" % (mod, t, red.get("build")))
+        why = ("delegated: maturation_dispatch.py cert-rerun; %s ran %s red (rc %s, %s) at %s and no open item owes it, "
+               "measured %s" % (mod, t, red.get("rc"), red.get("last"), red.get("at"), pac(now)))
+        ok, text = do_file(name, title, why) if name else (False, "no free item name")
+        if not ok:
+            routes[t] = {"item": None, "filed": False, "error": str(text)}
+            continue
+        known.add(name)
+        book[t] = {"item": name, "build": red.get("build")}
+        routes[t] = {"item": name, "filed": True, "why": str(text)}
+    return routes
+
+
+def _route_support(clone, mod, cv, fx, now):
+    """The worker's advisory step: support_reds, then route_support_reds against the dispatch clone's ledger, with the
+    book kept beside the rerun result. -> (routes, error)."""
+    reds, err = support_reds(clone, mod, cv.get("run"))
+    if reds is None:
+        return None, err
+    if not reds:
+        return {}, None
+    path = support_book_path(mod)
+    book = _read(path, {})
+    book = book if isinstance(book, dict) else {}
+    known = (fx.get("known") or known_items)()
+    if not known:       # known_items reads 0 only blind: no name can be checked free, so nothing is filed
+        return None, "the ledger's item names could not be read (0 read)"
+    routes = route_support_reds(mod, reds, book, set(known), fx.get("ended") or (lambda ids: M.ledger_ended(REPO, ids)),
+                                fx.get("file") or file_and_publish, now)
+    _write(path, book)
+    return routes, None
+
+
+def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time.time, fx=None):
     """The unit's body: in its own pool clone (synced to origin/main), `maturation.py certificate MOD --run --resume`,
-    publish the table by path when it changed, and write the result the tick reads (rerun_result). -> the result."""
+    publish the table by path when it changed, route each red supporting test to one advisory item (_route_support:
+    support_routes, or support_error), and write the result the tick reads (rerun_result). -> the result."""
     res = {"mod": mod, "unit": unit, "key": key, "at": now(), "ok": None, "key_after": None, "published": None,
            "error": None}
     rel = "design/concepts/%s/version/test_table.json" % mod
@@ -2132,6 +2220,12 @@ def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time
             raise RuntimeError("certificate --run exit %d printed no verdict: %s" % (
                 r.returncode, (r.stdout or "") + (r.stderr or "")))
         res.update(ok=bool(cv.get("ok")), key_after=stale_key(cv), ran=cv.get("run"))
+        try:        # advisory: a red that decides no bar still gets one owner; its failure never stops the rerun
+            res["support_routes"], err = _route_support(clone, mod, cv, fx or {}, now())
+        except Exception as e:      # noqa: BLE001  the result says why
+            res["support_routes"], err = None, "%s: %s" % (type(e).__name__, e)
+        if err:
+            res["support_error"] = err
         # the derived testq blocks are a file a tool makes: write them here so the same publish carries them (Pyrelands
         # reached Stage 6 on 2026-11-29 with 4 takeable checks and no block; the fifth hand resync). Exit 2 is its
         # refusal before the blind challenge, where the table stays as the judge saw it
@@ -2402,11 +2496,13 @@ def game_deploy_launch(cfg, st, row, kind, key, game, purpose, now, fx):
 
 def cert_item_id(mod, test, known, kind="red"):
     """-> a rimflow name for the item owing red decider `test`: RIMMANDRAKE_GREEN_<MOD>_<TEST words>_RED_DECIDER (kind
-    red_seen: RIMMANDRAKE_PROVE_<MOD>_<TEST words>_RED_SEEN_OWED), test words dropped from the end until it fits
+    red_seen: RIMMANDRAKE_PROVE_<MOD>_<TEST words>_RED_SEEN_OWED; kind support, a red test that decides no bar:
+    RIMMANDRAKE_GREEN_<MOD>_<TEST words>_SUPPORT_RED), test words dropped from the end until it fits
     (fit_name)."""
     words = ["?" + w for w in re.split(r"[^A-Z0-9]+", str(test).upper()) if w]
-    head, tail = (["RIMMANDRAKE", "GREEN"], ["RED", "DECIDER"]) if kind == "red" else (
-        ["RIMMANDRAKE", "PROVE"], ["RED", "SEEN", "OWED"])
+    head, tail = {"red": (["RIMMANDRAKE", "GREEN"], ["RED", "DECIDER"]),
+                  "support": (["RIMMANDRAKE", "GREEN"], ["SUPPORT", "RED"])}.get(
+        kind, (["RIMMANDRAKE", "PROVE"], ["RED", "SEEN", "OWED"]))
     return fit_name(head + ["@" + mod] + words + tail, known)
 
 
