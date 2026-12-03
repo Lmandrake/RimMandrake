@@ -174,8 +174,9 @@ def in_my_tree(ident):
     for (driver_lock.my_identity: the nearest claude/codex ancestor, or RM_DRIVER_PID)."""
     if not ident:
         return False
-    if driver_lock.same_process(ident, driver_lock.my_identity()) or os.name == "nt":
-        return driver_lock.same_process(ident, driver_lock.my_identity())
+    same_owner = driver_lock.same_process(ident, driver_lock.my_identity())
+    if same_owner or os.name == "nt":
+        return same_owner
     if (ident.get("host") or "").lower() not in ("", driver_lock._local_host()) or ident.get("platform") != "wsl":
         return False
     if ident.get("boot_id") and ident["boot_id"] != driver_lock.current_boot_id():

@@ -509,10 +509,8 @@ heapq io ipaddress itertools json json.decoder json.encoder json.scanner keyword
 pathlib pathlib._os probe_result pwd re re._casefix re._compiler re._constants re._parser reprlib rmpaths
 select selectors signal socket sqlite3 sqlite3.dbapi2 subprocess threading types urllib urllib.parse warnings
 """.split())
-# Danger: the query's work creeps up unseen (the 100 ms wall check below guards its speed). The high-water mark was
-# 771 repository line events on 2026-11-24, and 855 on 2026-12-03 (main read 850; three new control.FAMILIES entries of
-# outside-review/pipeline-o17-wave1-b10-11-16 add 5). Allow roughly 10% over the newest mark for small code changes.
-_QUERY_LINES = 940
+# The one-game-lock boundary caps each fresh query fixture at 850 repository line events.
+_QUERY_LINES = 850
 
 
 def _check_query_work(env, cases):
