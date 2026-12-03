@@ -330,3 +330,19 @@ Fixed: 0df1f0d9327
 - **Cost:** One check by hand at each wake; a window that trusted the line would try to land work that is landed.
 - **Act then:** None beyond the check.
 - **Tools:** `src/RimMandrake/rimflow/seat_restart.py wake`.
+
+### A new launch waits behind the clean-up publish of the run it replaces
+
+- **Form:** The clean-up of an ended run lands its "run ended" ledger line with a whole `./publish` from the run's clone. An unlanded commit of the dead run rides along, the door selects a wide set of pipeline tests, and the next launch on the same item waits for that clone the whole time.
+- **Seen:** 2026-12-03, 9:11 to after 9:20 AM PST, Archmagi. The Ignition builder (`rm-detached-bench-rimmandrake-build-ignition-first-version-1796314781`) was stopped on the owner's order and killed at 9:11 AM. `control.py reap` started `publish.py -m "ledger: detached run ... ended"` in the clone; the clone held the builder's unlanded commit `3ff2f712140` (the scene runner), so the door selected 156 of 335 pipeline tests. The Conductor's relaunch of the builder (`detached_helper.py launch`, 9:14 AM) printed nothing and waited. MEASURED from the publish job log and the process list.
+- **Cost:** The one mod that advances had no builder for the length of a wide publish, on the morning that the owner ordered it built.
+- **Act then:** None; the launch goes on by itself when the publish ends.
+- **Tools:** `src/RimMandrake/rimflow/control.py reap`, `src/RimMandrake/rimflow/detached_helper.py launch`, `./publish`.
+
+### The brief prose gate names new faults on each launch, and names the owner's quoted words
+
+- **Form:** A gate with a model reader returns a different list of form faults each time it reads the same kind of text, and it reads a quotation of the owner as the writer's prose.
+- **Seen:** 2026-12-03, 9:13 to 9:14 AM PST, Archmagi. `detached_helper.py launch` refused the Conductor's brief for the Ignition builder (exit 5) with three faults; after their repair, the second launch refused again with five other faults in lines that the first reading had passed, one of them a pronoun in the owner's own sentence ("This is all established knowledge..."). The third launch of the unchanged brief was let through, as the gate says. MEASURED by the two launch logs.
+- **Cost:** Two refused launches and one repair, about two minutes, during a stop that the owner ordered because of waste.
+- **Act then:** Launched the same brief again unchanged.
+- **Tools:** `src/RimMandrake/rimflow/detached_helper.py launch`, `src/RimMandrake/Utils/guiding_prose.py`.
