@@ -223,10 +223,32 @@ def t_every_launch_specification_in_this_tree():
         check("with its flag taken out, %s is red" % p, S not in vs and L in vs, vs)
 
 
+def t_the_ssh_probe_is_plain_text():
+    """The probe sent to SteveDesktop is readable shell-quoted text, never base64 decoded and run (a security tool flags
+    that pattern). The fake ssh runs the remote command through /bin/sh, as the remote login shell would."""
+    seen = []
+
+    def fake_run(argv, **kw):
+        seen.append(argv)
+        return subprocess.run(["/bin/sh", "-c", argv[-1]], **kw)
+
+    real, LP.subprocess = LP.subprocess, type("S", (), {"run": staticmethod(fake_run)})
+    try:
+        got = LP.run_probe("H", ssh="some-host")
+    except Exception as e:  # noqa: BLE001 - the check names the failure
+        got = e
+    finally:
+        LP.subprocess = real
+    remote = seen[0][-1] if seen else ""
+    check("the ssh probe sends no base64 and the shell still runs the whole probe",
+          "base64" not in remote and LP.PROBE in remote.replace("'\"'\"'", "'")
+          and isinstance(got, dict) and set(got) == {"settings", "procs", "fleet", "wt"}, (remote[:120], sorted(got) if isinstance(got, dict) else got))
+
+
 def main():
     for t in (t_a_launch_without_the_flag_is_red, t_a_closed_tool_list_is_its_own_answer, t_a_route_it_cannot_read_is_named,
               t_an_exception_carries_its_reason, t_installed_and_running, t_the_one_launcher_adds_a_forgotten_flag,
-              t_every_launch_specification_in_this_tree):
+              t_the_ssh_probe_is_plain_text, t_every_launch_specification_in_this_tree):
         t()
     print("%s: %d failed" % ("RED" if BAD else "GREEN", len(BAD)))
     return 1 if BAD else 0

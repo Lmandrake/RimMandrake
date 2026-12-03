@@ -14,11 +14,11 @@ Exit: 0 every one looked at and none lacks it · 1 one lacks it · 3 one could n
 """
 import argparse
 import ast
-import base64
 import glob
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -610,7 +610,7 @@ def judge_host(host, probe):
 def run_probe(host, ssh=None, timeout=60):
     argv = ["python3", "-c", PROBE] if not ssh else [
         "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", ssh,
-        "echo %s | base64 -d | python3 -" % base64.b64encode(PROBE.encode()).decode()]
+        "python3 -c " + shlex.quote(PROBE)]
     r = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)       # hang guard
     if r.returncode != 0:
         raise OSError("exit %d: %s" % (r.returncode, (r.stderr or r.stdout).strip()))

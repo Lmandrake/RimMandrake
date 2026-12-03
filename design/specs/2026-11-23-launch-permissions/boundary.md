@@ -46,6 +46,8 @@ the flag.
   running session of both machines. Its reading moves only on a whole clean look. Another look is written beside it.
 - **the-one-launcher-adds-a-forgotten-flag.** `claude_bounded.sh` adds the flag when its caller names no permission mode
   and no closed tool list. It adds nothing to `auth`, `update` and the like.
+- **the-ssh-probe-is-plain-text.** The probe goes to SteveDesktop as `python3 -c <shell-quoted program>`, readable in
+  the command line. It is never base64 that the remote side decodes and runs: a security tool flags that pattern.
 - **every-launch-specification-in-this-tree.** The selftest reads this tree at `./publish` and is red on a LACKS or a
   COULD NOT LOOK. A reader that no longer sees a route known on 2026-11-23 is also red.
 
