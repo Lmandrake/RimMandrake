@@ -507,6 +507,55 @@ class ReviewLeftovers(unittest.TestCase):
         undrafted[7]['pawn']['drafted'] = False
         self.assertFalse(S.drafted_control_observed(roster, undrafted))
 
+    def test_aerial_save_load_and_removal_reject_refused_load_game(self):
+        calls = []
+        census = {'anchors': [{'id': 1, 'x': 1, 'z': 2, 'net': 1, 'links': [{'other': 2, 'state': 'Cut'}],
+                               'fallen': [{'toward': [5, 2], 'cutPartner': 2}]},
+                              {'id': 2, 'x': 5, 'z': 2, 'net': 2, 'links': [{'other': 1, 'state': 'Cut'}],
+                               'fallen': [{'toward': [1, 2], 'cutPartner': 1}]}]}
+
+        def call(tool, **kw):
+            calls.append(tool)
+            if tool == 'rimworld/load_game':
+                return {'success': False, 'error': 'load refused'}
+            if tool == 'jawa/running_mods':
+                return {'success': True, 'packageIds': ['base']}
+            return {'success': True}
+
+        bridge = SimpleNamespace(call=call, ticks=lambda n: None, ap=lambda cmd: census)
+        with tempfile.TemporaryDirectory() as td:
+            (Path(td) / 'fresh.rws').write_bytes(b'<save/>')
+            with patch.object(A, 'A', return_value=bridge), patch.object(A.V, 'SAVES', td), \
+                 patch.object(A.V, '_saves_stat', side_effect=[{}, {'fresh.rws': 1}]), \
+                 patch.object(A.V, '_wait_saved'), patch.object(A.V, '_wait_playing') as playing:
+                res = A.run_save_load(SimpleNamespace(save_load='fresh'))
+            playing.assert_not_called()
+            self.assertEqual(res['rows'][-1]['id'], 'M16_save_load_links')
+            self.assertEqual(res['rows'][-1]['status'], 'FAIL')
+            self.assertEqual(res['rows'][-1]['class'], 'HARNESS')
+        with patch.object(A.V, '_wait_playing') as playing:
+            res = A._run_removal_check(SimpleNamespace(removal_check='fresh'), bridge, SimpleNamespace(base=0))
+        playing.assert_not_called()
+        self.assertEqual(res['rows'][-1]['id'], 'M9b_remove_mod_with_anchors')
+        self.assertEqual(res['rows'][-1]['status'], 'FAIL')
+        self.assertEqual(res['rows'][-1]['class'], 'HARNESS')
+
+    def test_fw_log_check_refuses_failed_list_logs(self):
+        self.assertIsNone(A._fw_logs({'success': False, 'logs': []}))
+        self.assertIsNone(A._fw_logs({'success': True}))
+        self.assertIsNone(A._fw_logs({'logs': [], 'operation': {'Success': False, 'Status': 'Completed'}}))
+        self.assertEqual(A._fw_logs({'success': True, 'logs': []}), [])
+        self.assertEqual(A._fw_logs({'logs': [], 'operation': {'Success': True, 'Status': 'Completed'}}), [])
+
+    def test_aerial_run_live_restores_defaults_on_exception(self):
+        cmds = []
+        bridge = SimpleNamespace(ap=lambda cmd: cmds.append(cmd) or {'success': True},
+                                 call=lambda tool, **kw: {'success': True, 'logs': []})
+        with patch.object(A, 'A', return_value=bridge), patch.object(A, '_run_live', side_effect=RuntimeError('boom')):
+            with self.assertRaisesRegex(RuntimeError, 'boom'):
+                A.run_live(SimpleNamespace())
+        self.assertEqual(cmds, ['defaults'])
+
 
 if __name__ == '__main__':
     unittest.main()

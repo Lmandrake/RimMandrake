@@ -614,6 +614,16 @@ def grid_walk(a, b):
     return out
 
 
+def _fw_logs(reply):
+    """Logs list from rimbridge/list_logs, or None when the read failed (accepts stock operation envelope)."""
+    if not isinstance(reply, dict) or not isinstance(reply.get("logs"), list):
+        return None
+    op = reply.get("operation")
+    ok = reply.get("success") is True or (
+        "success" not in reply and isinstance(op, dict) and op.get("Success") is True and op.get("Status") == "Completed")
+    return reply["logs"] if ok else None
+
+
 def FW_fallen_wire_curves_on_open_ground(B, rows, shots=True):
     """0.3.0 sc_fallen_wire_curve_look (bar fallen_wire_curves_onto_ground). Kind A. Three masts in a row 12 cells apart on a cleared soil site; the
     first fed by a full battery (live), a steel wall across its line 4 cells out (it forces a turn), the third unpowered on open ground. The middle
@@ -622,8 +632,8 @@ def FW_fallen_wire_curves_on_open_ground(B, rows, shots=True):
     shockCellList) are the cells a grid walk finds under the drawn ground wire, the anchor's own cell left out (RebuildContacts skips it).
     FW_look_judged stays UNMEASURED until a judge who did not make the change reads the two captures (open: a loose cable with no bent-rod corner;
     walled: turning only at the wall). Run: python.exe validation_aerial.py --fallen-curve (game up, gimmesomeslack small list, bridge held)."""
-    lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
-    base = max([e.get("Sequence") or 0 for e in lg0] or [0])
+    lg0 = _fw_logs(B.call("rimbridge/list_logs", limit=1, minimumLevel="warning"))
+    base = max([e.get("Sequence") or 0 for e in lg0] or [0]) if lg0 is not None else None
     B.ap("defaults")
     site = (AX0 - 2, AZ0 - 10, 46, 32)
     B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
@@ -711,9 +721,12 @@ def FW_fallen_wire_curves_on_open_ground(B, rows, shots=True):
     V.row(rows, "FW_shock_cells_under_drawn_wire", ("PASS" if got == want and c1.get("shockOrphans") == 0 else "FAIL") if not clipped else "UNMEASURED",
           "MOD", {"shockCells": len(got), "drawnCells": len(want), "offWire": sorted(got - want)[:8], "uncovered": sorted(want - got)[:8],
                   "orphans": c1.get("shockOrphans")})
-    lg = B.call("rimbridge/list_logs", limit=500, minimumLevel="warning")
-    errs = [str(e.get("Message"))[:300] for e in lg.get("logs") or [] if (e.get("Sequence") or 0) > base and str(e.get("Level", "")).lower() in ("error", "exception")]
-    V.row(rows, "FW_no_new_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": errs[:5]})
+    lg = _fw_logs(B.call("rimbridge/list_logs", limit=500, minimumLevel="warning"))
+    if base is None or lg is None:
+        V.row(rows, "FW_no_new_errors", "UNMEASURED", "HARNESS", {"why": "rimbridge/list_logs failed"})
+    else:
+        errs = [str(e.get("Message"))[:300] for e in lg if (e.get("Sequence") or 0) > base and str(e.get("Level", "")).lower() in ("error", "exception")]
+        V.row(rows, "FW_no_new_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": errs[:5]})
     caps = {}
     if shots:
         # at play zoom: frame_cell_rect does not zoom in past the camera's zoom, so the cell-rect capture with its own root size
@@ -745,7 +758,16 @@ def with_journal(args, runner, shared=False):
 
 
 def run_live(args):
-    return with_journal(args, _run_live, shared=V.SHARED)
+    def guarded(a, B, tap):
+        try:
+            return _run_live(a, B, tap)
+        except Exception:
+            try:
+                B.ap("defaults")
+            except Exception:  # noqa: BLE001
+                pass
+            raise
+    return with_journal(args, guarded, shared=V.SHARED)
 
 
 def _run_live(args, B, tap):
@@ -2140,7 +2162,10 @@ def run_save_load(args):
         blob = f.read()
     comp_hits = blob.count(b"RM_MapComponent_Aerial")
     V.row(rows, "M16b_component_not_in_save", "PASS" if comp_hits == 0 else "FAIL", "MOD", {"RM_MapComponent_Aerial mentions": comp_hits})
-    B.call("rimworld/load_game", saveName=name)
+    load = B.call("rimworld/load_game", saveName=name)
+    if load.get("success") is not True:
+        V.row(rows, "M16_save_load_links", "FAIL", "HARNESS", {"loadRefused": load})
+        return res
     ok, waited = V._wait_playing(B)
     if not ok:
         V.row(rows, "M16_save_load_links", "FAIL", "SITE", {"state": waited})
@@ -2181,7 +2206,10 @@ def _run_removal_check(args, B, tap):
     if not running or V.PKG in running:
         V.row(rows, "M9b_remove_mod_with_anchors", "UNMEASURED", "SITE", "mod list unreadable or the mod still running")
         return res
-    B.call("rimworld/load_game", saveName=args.removal_check, ignoreModCompatibility=True)
+    load = B.call("rimworld/load_game", saveName=args.removal_check, ignoreModCompatibility=True)
+    if load.get("success") is not True:
+        V.row(rows, "M9b_remove_mod_with_anchors", "FAIL", "HARNESS", {"loadRefused": load})
+        return res
     ok, waited = V._wait_playing(B)
     if not ok:
         V.row(rows, "M9b_remove_mod_with_anchors", "FAIL", "MOD", {"state": waited})
