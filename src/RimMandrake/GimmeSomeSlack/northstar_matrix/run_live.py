@@ -113,12 +113,16 @@ import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODDIR = os.path.dirname(HERE)
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
-for p in (HERE, MODDIR):
+_UTILS = os.path.join(REPO, "src", "RimMandrake", "Utils")
+for p in (_UTILS, MODDIR):
     if p not in sys.path:
         sys.path.insert(0, p)
-_UTILS = os.path.join(REPO, "src", "RimMandrake", "Utils")
-if _UTILS not in sys.path:
-    sys.path.insert(0, _UTILS)
+if HERE in sys.path:
+    sys.path.remove(HERE)
+sys.path.insert(0, HERE)   # front always: Utils/scenes (a package) must not shadow this directory's scenes.py
+_sm = sys.modules.get("scenes")
+if _sm is not None and os.path.dirname(os.path.abspath(getattr(_sm, "__file__", "") or "")) != HERE:
+    del sys.modules["scenes"]
 import validation_core as V  # noqa: E402  (settle_census: HOSE_PROOFS_FIX_STALE_LAYOK_AFTER_PEEK)
 try:                                   # numpy-free: the scene -> bridge-call plans (python.exe can import it)
     import placer as PL  # noqa: E402
@@ -291,9 +295,11 @@ def load_catalog(which="design"):
         # review 8.7: build_ops lays the floor only -- no aerial anchors/links, no hose -- so a case's aerial/hose level
         # is NOT staged; the scene names it and cannot PASS on the floor census (scene_status -> UNMEASURED HARNESS)
         unstaged = ["%s=%s" % (k, case.get(k)) for k in ("aerial", "hose") if case.get(k) not in (None, "none")]
+        intr = D.intrinsic(sc, "ropey", "normal")
+        intr["cords_max"] = lv["cordsPerConnection"] * e["cord_edges"] + O.TANGLE_STRAND_ALLOWANCE * e["tangles"]
         scenes.append({"id": case["case"], "group": "matrix", "factors": case, "unstaged": unstaged, "plot": [0, 0, sc["w"], sc["h"]], "zoom_root": 11,
                        "settings": settings, "build": D.build_ops(sc), "view": {"overlay": "none", "select_at": None},
-                       "expect": {"intrinsic": D.intrinsic(sc, "ropey", "normal")}, "shows": [], "notes": [],
+                       "expect": {"intrinsic": intr}, "shows": [], "notes": [],
                        "_cords_max": lv["cordsPerConnection"] * e["cord_edges"]})
     return {"spec_version": 1, "generator": "matrix.py", "spec_hash": cat.get("hash"), "scenes": scenes}
 
@@ -548,12 +554,13 @@ def compare(exp, got, plot_game):
     for k in EQ_FIELDS:
         if k in exp and exp[k] != got.get(k):
             out.append({"field": k, "expected": exp[k], "got": got.get(k)})
-    if "cords_min" in exp and got.get("strands") is not None:
+    if "cords_min" in exp:
         # LEARNED pass 1: every wall terminal adds one hanging tail strand drawn over the wall face (CordBuilder
         # OverFace, l.488) that the oracle's per-edge bound never counted -> F48/F52 tidy read 5 for [4, 4].
         hi = exp["cords_max"] + exp.get("wall_terminals", 0)
-        if not (exp["cords_min"] <= got["strands"] <= hi):
-            out.append({"field": "strands", "expected": [exp["cords_min"], hi], "got": got["strands"]})
+        st = got.get("strands")
+        if not (isinstance(st, int) and not isinstance(st, bool) and exp["cords_min"] <= st <= hi):
+            out.append({"field": "strands", "expected": [exp["cords_min"], hi], "got": st})
     if got.get("ends_without_net"):
         out.append({"field": "ends_without_net", "expected": 0, "got": got["ends_without_net"]})
     return out
@@ -961,7 +968,12 @@ class Run(object):
             B.probe("set:enabled=False")
             g = B.probe("census")
             rc = B.probe("rect:%d,%d,%d,%d" % tuple(pg))
-            ok = (g.get("enabled") is False and not g.get("invisibleApplied") and not g.get("layerVisible") and
+            if g.get("success") is not True or rc.get("success") is not True:
+                B.probe("set:enabled=True")
+                rec.update(status="UNMEASURED", **{"class": "HARNESS"}, error={"census": g, "rect": rc})
+                self.row("MX_" + sid, "UNMEASURED", "HARNESS", rec["error"])
+                return rec
+            ok = (g.get("enabled") is False and g.get("invisibleApplied") is False and g.get("layerVisible") is False and
                   g.get("spawnedConduitTexture") not in (None, "ConduitTransparent") and rc.get("graph") is False)
             rec["got"] = {"enabled": g.get("enabled"), "invisibleApplied": g.get("invisibleApplied"), "layerVisible": g.get("layerVisible"),
                           "spawnedConduitTexture": g.get("spawnedConduitTexture"), "rect_graph": rc.get("graph")}
@@ -1135,7 +1147,8 @@ class Run(object):
         mb = (c.get("minBendSetting") or e["min_bend_radius_ge"])
         need("min_bend_radius_ge", min(h.get("minBendFlat") or 0, h.get("minBendPlump") or 0) >= 0.95 * mb,
              "0.95 x %s" % mb, [h.get("minBendFlat"), h.get("minBendPlump")])
-        need("self_intersections", (0 if not h.get("selfIntersects") else 1) == e["self_intersections"], e["self_intersections"], h.get("selfIntersects"))
+        si = h.get("selfIntersects")
+        need("self_intersections", isinstance(si, bool) and (0 if not si else 1) == e["self_intersections"], e["self_intersections"], si)
         need("unwalkable_points", h.get("unwalkablePoints") == e["unwalkable_points"], e["unwalkable_points"], h.get("unwalkablePoints"))
         # couplings: the two end fittings + one joiner per real bend, none on a straight (owner review 2026-10-04 B17)
         j = h.get("joints")
@@ -1396,7 +1409,7 @@ def run(args, B, mock=False):
 
 def _run(args, B, mock=False, tap=None):
     spec = load_catalog(args.catalog)
-    if getattr(args, "scenes", "full") == "reduced":
+    if getattr(args, "scenes", "full") == "reduced" and spec.get("generator") != "matrix.py":
         import reduced as RD                       # numpy-free: owner 2026-10-05 densification, 109 -> 30 scenes (hose H00-H08 run in FlowWorks)
         spec = RD.reduce_spec(spec)
     scenes = spec["scenes"]

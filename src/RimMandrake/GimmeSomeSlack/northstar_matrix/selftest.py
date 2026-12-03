@@ -402,6 +402,49 @@ def main(argv=None):
           blk.count("GimmeSomeSlackSettings.Apply()") == 1 and blk.rfind("Apply()") > blk.rfind("SetValue(")
           and "ResetToDefaults()" in blk, i)
 
+    # ---------------------------------------------------------------- 11. run_live catalog import & fail-closed guards
+    mcat = RL.load_catalog("matrix")
+    rn = [x for x in mcat["scenes"] if x["factors"]["tangle"] == "ratsnest" and x["expect"]["intrinsic"]["cord_edges"] > 0]
+    check("RL1 matrix catalog loads with northstar_matrix/scenes.py and scales ratsnest cords_max",
+          hasattr(RL.PL.S, "DEVICE_DEFS") and len(mcat["scenes"]) == 84 and bool(rn)
+          and all(x["expect"]["intrinsic"]["cords_max"] >= 3 * x["expect"]["intrinsic"]["cord_edges"] for x in rn),
+          (len(mcat["scenes"]), len(rn)))
+    miss_strands = RL.compare({"cords_min": 2, "cords_max": 4, "wall_terminals": 0}, {"strands": None, "wall_terminals": 0}, [0, 0, 5, 5])
+    check("RL2n compare rejects missing strands instead of skipping",
+          any(d["field"] == "strands" for d in miss_strands), miss_strands)
+    he = {"state": "Flat", "blend": [0, 0], "visible_width": [0.15, 0.25], "width_over_wire_ge": 2.5,
+          "min_bend_radius_ge": 1.2, "self_intersections": 0, "unwalkable_points": 0, "couplings_min": 2}
+    hh = {"kind": "Hose", "state": "Flat", "blend": 0.0, "visibleWidth": 0.18, "widthOverWire": 2.88,
+          "minBendFlat": 1.2, "minBendPlump": 1.2, "unwalkablePoints": 0, "joints": 0, "couplings": 2}
+    miss_si = RL.Run.hose_compare(he, hh, {"minBendSetting": 1.2})
+    check("RL3n hose_compare rejects missing selfIntersects instead of treating None as 0",
+          any(d["field"] == "self_intersections" for d in miss_si), miss_si)
+    class _OffBridge(object):
+        def __init__(self, c_reply):
+            self.c_reply, self.cmds = c_reply, []
+        def probe(self, cmd, wait_s=0):
+            self.cmds.append(cmd)
+            if cmd == "census":
+                return self.c_reply
+            if cmd.startswith("rect:"):
+                return {"success": True, "graph": False, "polylines": [], "strands": 1}
+            return {"success": True}
+        def call(self, tool, **kw):
+            return {"success": True}
+        def sleep(self, s):
+            pass
+    off_sc = {"id": "C01_off", "group": "controls", "plot": [0, 0, 5, 5], "settings": {"enabled": "False"},
+              "expect": {"intrinsic": {}}, "build": []}
+    ns = RL.argparse.Namespace(no_shots=True, sweep_shots=None, shot_settle=None, progress=None, verbose=False)
+    ob_miss = _OffBridge({"success": True, "enabled": False, "spawnedConduitTexture": "Conduit_Atlas"})
+    rec_miss = RL.Run(ob_miss, ns, mock=True).scene(off_sc, 10, 10, [], None, {"id": "B0"})
+    ob_err = _OffBridge({"success": False, "error": "timed out"})
+    rec_err = RL.Run(ob_err, ns, mock=True).scene(off_sc, 10, 10, [], None, {"id": "B0"})
+    check("RL4n master_off fails on missing fields and reads UNMEASURED on probe failure (restoring enabled)",
+          rec_miss["status"] == "FAIL" and rec_err["status"] == "UNMEASURED" and rec_err["class"] == "HARNESS"
+          and ob_err.cmds[-1] == "set:enabled=True",
+          (rec_miss["status"], rec_err["status"], rec_err["class"], ob_err.cmds[-1:]))
+
     npass = sum(ok for _, ok in RES)
     print("\n%d/%d checks passed (%d negative controls among them)" % (
         npass, len(RES), sum(nm.split()[0].endswith("n") for nm, _ in RES)))
