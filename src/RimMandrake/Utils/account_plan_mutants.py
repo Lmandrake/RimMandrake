@@ -257,7 +257,16 @@ def run(plant=None):
 
 def main(argv=None):
     from concurrent.futures import ThreadPoolExecutor
-    only = set(sys.argv[1:] if argv is None else argv)
+    raw = list(sys.argv[1:] if argv is None else argv)
+    if "-h" in raw or "--help" in raw:
+        print(__doc__)
+        return 0
+    only = {x.replace("-", "_") for x in raw}
+    known = {p[0] for p in PLANTS}
+    unknown = sorted(only - known)
+    if unknown:
+        print("REFUSED: unknown promise(s): %s" % ", ".join(unknown))
+        return 2
     plants = [p for p in PLANTS if not only or p[0] in only]
     rc, out = run()
     if rc != 0 or "selftest_account_plan: 0 FAIL" not in out:

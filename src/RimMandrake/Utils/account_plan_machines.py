@@ -39,8 +39,9 @@ def machine_account(alias):
 def send_notice(alias, n):
     """Write n as the notice of the machine behind `alias`, and the mark that it follows this one. -> (ok, why)."""
     mark = json.dumps({"of": n.get("follows"), "at": n.get("at")})
-    cmd = ("mkdir -p {d} && cat > {d}/notice.json.new && mv {d}/notice.json.new {d}/notice.json && "
-           "printf %s {m} > {d}/follows.json").format(d=REMOTE_DIR, m=shlex.quote(mark))
+    cmd = ("mkdir -p {d} && cat > {d}/notice.json.new && printf %s {m} > {d}/follows.json.new && "
+           "mv {d}/follows.json.new {d}/follows.json && mv {d}/notice.json.new {d}/notice.json").format(
+               d=REMOTE_DIR, m=shlex.quote(mark))
     try:
         r = subprocess.run(SSH + [alias, cmd], input=json.dumps(n), capture_output=True, text=True, timeout=SSH_DEADLINE_S)
     except (OSError, subprocess.SubprocessError) as e:
@@ -55,7 +56,7 @@ def forget_machine(alias):
                            capture_output=True, text=True, timeout=SSH_DEADLINE_S)
     except (OSError, subprocess.SubprocessError) as e:
         return False, "%s: %s" % (type(e).__name__, e)
-    return r.returncode == 0, (r.stderr or r.stdout).strip()
+    return r.returncode == 0, (r.stderr or r.stdout).strip() or ("exit %d" % r.returncode if r.returncode else "")
 
 
 RUNS_CMD = "cd ~/rm/bench && PATH=$HOME/.local/bin:$PATH python3 src/RimMandrake/rimflow/detached_helper.py status"
@@ -91,7 +92,8 @@ elif a["do"] == "stop":         # pipe stop UNIT --write-now: the trial voided, 
     for u in a["units"]:
         r = C.stop(u, "write_now", a["why"], per_ruling=a.get("per_ruling"),
                    deadline_s=getattr(C, "ACCOUNT_STOP_DEADLINE_S", 300))   # the account end's own deadline
-        rows += [{"unit": x.get("unit"), "ok": x.get("ok", True), "said": x.get("said")} for x in r.get("units", [])]
+        rows += [{"unit": x.get("unit"), "ok": x.get("ok", True), "said": x.get("said")} for x in r.get("units", ())]
+        rows += [{"unit": c, "ok": True, "said": "cancelled before start"} for c in r.get("cancelled", ())]
     out = {"ok": bool(rows) and all(x["ok"] for x in rows), "units": rows}
 elif a["do"] == "probe":        # read only: the code there holds each function that the acts above call
     import account_end as AE, control as C, left_open_continue as LOC

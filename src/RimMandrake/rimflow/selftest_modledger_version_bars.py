@@ -11,11 +11,14 @@ next-version had set aside in version/previous/0.1.0/ (modledger_backfill_accept
 against 55: his card moved 3 bars to 0.2.0 and added 1, in locked_bars.json only. Gimme Some Slack's VERSION.json
 counted 57 bars after his order locked 59.
 """
+import contextlib
+import io
 import json
 import os
 import shutil
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -78,6 +81,9 @@ def t_a_deferred_bar_leaves_the_version():
     st2 = M.reduce(lines + [ev(6, "bar.locked", "bar:a", {"text": "a again"})])
     check("a later bar.locked brings a deferred bar back", sorted(st2["bars"]) == ["bar:a", "bar:b"]
           and "bar:a" not in (st2.get("bars_deferred") or {}), (sorted(st2["bars"]), st2.get("bars_deferred")))
+    st2b = M.reduce(lines + [ev(6, "bar.added", "bar:a", {"text": "a added"})])
+    check("a later bar.added brings a deferred bar back", sorted(st2b["bars"]) == ["bar:a", "bar:b"]
+          and "bar:a" not in (st2b.get("bars_deferred") or {}), (sorted(st2b["bars"]), st2b.get("bars_deferred")))
     st3 = M.reduce(lines + [ev(6, "bar.eased", "bar:a", {"text": "a eased"})])
     check("an eased deferred bar stays deferred (only a lock or an add brings it back)",
           "bar:a" not in st3["bars"] and "bar:a" in (st3.get("bars_deferred") or {}), sorted(st3["bars"]))
@@ -157,8 +163,8 @@ def t_sync_bars_writes_nothing_it_cannot_read():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def _lock_setup(tmp, bars_total):
-    ledger(tmp)
+def _lock_setup(tmp, bars_total, ledger_version="0.2.0"):
+    ledger(tmp, version=ledger_version)
     os.makedirs(vdir(tmp), exist_ok=True)
     json.dump({"mod": MOD, "version": "0.2.0", "state": "locked", "locked_from_commit": "c0ffee",
                "bars_total": bars_total, "measured_from": {"bars_total": "the lock"}},
@@ -170,14 +176,52 @@ def _lock_setup(tmp, bars_total):
 
 def t_lock_bars_syncs_the_ledger():
     import maturation as MT
+    import modledger_backfill as B
+    tmp = tempfile.mkdtemp(prefix="sel_mlvb_")
+    try:
+        show = _lock_setup(tmp, 3)
+        buf = io.StringIO()
+        with patch.object(MT, "_git_show", lambda root, c, p: show(c, p)), \
+                patch.object(MT, "_git_blob", lambda root, c, p: None), \
+                contextlib.redirect_stdout(buf):
+            rc_ok = MT.main(["--root", tmp, "lock-bars", MOD, "--by", "BENCH", "--why", "selftest"])
+        check("lock_bars brings the mod ledger level with the ids it records and CLI exits 0",
+              rc_ok == 0 and "LEDGER:" in buf.getvalue() and "LEDGER NOT LEVEL" not in buf.getvalue()
+              and bars_of(tmp) == ["bar:b", "bar:c", "bar:d"], (rc_ok, buf.getvalue(), bars_of(tmp)))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     tmp = tempfile.mkdtemp(prefix="sel_mlvb_")
     try:
         show = _lock_setup(tmp, 3)
         r = MT.lock_bars(tmp, MOD, "BENCH", "selftest", show=show, blob=lambda c, p: None)
-        check("lock_bars brings the mod ledger level with the ids it records",
-              r.get("ok") and bars_of(tmp) == ["bar:b", "bar:c", "bar:d"], (r, bars_of(tmp)))
         check("lock_bars says what the ledger sync did", isinstance(r.get("ledger"), dict)
               and r["ledger"].get("locked") == ["c", "d"] and r["ledger"].get("deferred") == ["a"], r.get("ledger"))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    tmp = tempfile.mkdtemp(prefix="sel_mlvb_")
+    try:
+        show = _lock_setup(tmp, 3, ledger_version="0.1.0")
+        buf = io.StringIO()
+        with patch.object(MT, "_git_show", lambda root, c, p: show(c, p)), \
+                patch.object(MT, "_git_blob", lambda root, c, p: None), \
+                contextlib.redirect_stdout(buf):
+            rc_bad = MT.main(["--root", tmp, "lock-bars", MOD, "--by", "BENCH", "--why", "selftest"])
+        locked = json.load(open(os.path.join(vdir(tmp), "locked_bars.json")))
+        check("a ledger that does not take the record keeps locked_bars.json and CLI exits 3 naming LEDGER NOT LEVEL",
+              rc_bad == 3 and "LEDGER NOT LEVEL:" in buf.getvalue() and locked.get("ids") == ["b", "c", "d"]
+              and bars_of(tmp) == ["bar:a", "bar:b"], (rc_bad, buf.getvalue(), locked.get("ids"), bars_of(tmp)))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    tmp = tempfile.mkdtemp(prefix="sel_mlvb_")
+    try:
+        show = _lock_setup(tmp, 3)
+        with patch.object(B, "sync_bars", side_effect=RuntimeError("planted sync crash")):
+            r_err = MT.lock_bars(tmp, MOD, "BENCH", "selftest", show=show, blob=lambda c, p: None)
+        locked = json.load(open(os.path.join(vdir(tmp), "locked_bars.json")))
+        check("a raising sync_bars never rolls the lock back and returns ok=False in ledger",
+              r_err.get("ok") and isinstance(r_err.get("ledger"), dict) and not r_err["ledger"].get("ok")
+              and "planted sync crash" in r_err["ledger"].get("why", "") and locked.get("ids") == ["b", "c", "d"],
+              r_err)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     tmp = tempfile.mkdtemp(prefix="sel_mlvb_")

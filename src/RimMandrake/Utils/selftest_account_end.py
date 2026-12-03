@@ -230,6 +230,18 @@ def t_the_order_tells_the_numbers():
     check("%s: the last account's warning says that the machine stops" % n, "stops until an account resets" in z, z)
     age = AE.minutes_left(2, dict(ORD, age_s=300), CFG)
     check("%s: the age of the reading comes off the minutes" % n, abs(age - (1 / 0.067 - 5)) < 0.01, age)
+    wu = AE.warn_text("lukas", None, STALE, 1, CFG, False)
+    su = AE.save_text("lukas", None, None, 1, CFG, False)
+    check("%s: an unread level (None) in warn_text and save_text says ?%% and unknown minutes without crashing" % n,
+          "?% of its week" in wu and "unknown number of minutes" in wu
+          and "?% of its week" in su and "unknown number of minutes" in su and "0 minutes" not in su, (wu, su))
+    old_sw = ACT.switcher_status
+    ACT.switcher_status = lambda: {}
+    try:
+        rc_b = AE.main(["burn"])
+    finally:
+        ACT.switcher_status = old_sw
+    check("%s: `account_end.py burn` with an unreadable live account exits 2 COULD NOT LOOK" % n, rc_b == 2, rc_b)
 
 
 def t_no_new_work_at_the_line():

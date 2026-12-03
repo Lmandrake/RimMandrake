@@ -69,7 +69,7 @@ PLANTS = [
 ''', '''                      (u, r["id"] if r else None, mode, act["id"], why.strip(), now, deadline))
             c.execute("INSERT OR IGNORE INTO voids VALUES (?,?,?,?,?,?)", (u, None, act["id"], why, None, now))
 '''),
-    ("a-wrapped-run-is-carried-on-after-the-switch", L, '    waits_for = account_end_wait(now, plan_dir, carried=not p.get("stopped"))',
+    ("a-wrapped-run-is-carried-on-after-the-switch", L, '    waits_for = account_end_wait(now, plan_dir, carried=not new_account_gate)',
      '    waits_for = None'),
     ("a-wrapped-run-is-carried-on-after-the-switch", L, '    if not ok or account_end_wait(now, plan_dir):', '    if False:'),
     ("a-wrapped-run-is-carried-on-after-the-switch", L, '            r["continue_waits"] = kept', '            pass'),
