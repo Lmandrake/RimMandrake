@@ -1073,6 +1073,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 continue
             row["intake"] = True
         if kind and not (judge or offer or game or repair or close_fix or take or ctake):
+            row["local_only"] = True    # launch_kinds: the kind bundle runs on Archmagi, so no host's room fits it
             kind_ready[iid] = row
             put("kind_ready", "ready for a kind bundle")
             continue
@@ -3539,7 +3540,8 @@ def free_room(cfg, facts, rows, launches):
 def idle_room(prev, rows, launches, cfg, facts, ready_at, now, line_s=IDLE_ALARM_S):
     """-> (block, tell): the tick's reading of startable work beside free room, and the Needs Conductor text to write now
     or None. A ticket counts when its row reads a room gate (IDLE_GATES), it has been ready over line_s (ready_at), and
-    a free room fits it: Archmagi free fits any ticket; a host free fits one that the host does not refuse (`host_no`).
+    a free room fits it: Archmagi free fits any ticket; a host free fits one that the host does not refuse (`host_no`
+    names no reason for that host) and that is not `local_only` (a kind bundle).
     One line per cause: the cause is the free rooms and the gates; the same cause on the next tick tells nothing, a
     new cause or the cause back after a clear tells again. block: {"n", "minutes", "free", "tickets", "key", "since",
     "told", "at"}; ops_watch reads n (OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM). Pure."""
@@ -3549,7 +3551,8 @@ def idle_room(prev, rows, launches, cfg, facts, ready_at, now, line_s=IDLE_ALARM
         if r.get("decision") not in IDLE_GATES or str(r["item"]).startswith("-"):
             continue
         w = now - float(ready_at.get(r["item"], now))
-        fits = [h for h in sorted(free) if h == "Archmagi" or not r.get("host_no")]
+        fits = [h for h in sorted(free)
+                if h == "Archmagi" or not (r.get("local_only") or (r.get("host_no") or {}).get(h))]
         if w >= line_s and fits:
             old.append((w, r, fits))
     if not old:

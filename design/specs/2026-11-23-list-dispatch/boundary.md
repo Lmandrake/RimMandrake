@@ -282,7 +282,8 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   launches (`free_room`: Archmagi below its machine line with no pool refusal and a slot or spare load free; a host of
   `hosts` with room) and every row held at a room gate (`slots_full`, `bundle_hold`, `machine_load`, `pool_full`) whose
   ticket has been ready over 30 min (`IDLE_ALARM_S`, its first ready tick `ready_at`) and that a free room fits (Archmagi
-  fits any; a host fits a row with no `host_no`). When there is one, the tick writes ONE Needs Conductor line (UTC
+  fits any; a host fits a row whose `host_no` names no reason for that host and that is not a kind-bundle row
+  (`local_only`: its bundle runs on Archmagi). When there is one, the tick writes ONE Needs Conductor line (UTC
   stamp, `NEEDS CONDUCTOR (list_dispatch)`, the free rooms, each ticket with its gate, its wait and its row's why, and
   the smallest act) per cause: the cause is the free rooms and the gates; the same cause on later ticks writes none, a
   new cause or the cause back after a clear writes again. The reading keeps `idle_room` (`n`, `minutes`, `free`,

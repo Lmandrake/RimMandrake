@@ -964,6 +964,27 @@ def t_idle_room_beside_startable_work_is_told():
     os.environ["RM_LIST_DISPATCH_DIR"] = d
 
 
+def t_idle_room_counts_only_a_host_that_takes_the_ticket():
+    """promise idle-room-beside-startable-work-is-told: a host fits a row only when the row's host_no names no reason
+    for it. 2026-12-02 10:16 PM PST two kind-bundle tickets (Archmagi only) with Archmagi at its machine line raised the
+    alarm for free room on SteveDesktop; a row that a host would take (host_no: None) was not counted."""
+    hcfg = dict(CFG, load_line=28, load_per_run=2, machine_load_per_core=2,
+                hosts={"SteveDesktop": {"max_live": 2, "min_left_pct": 5}})
+    facts = {"load": 28.0, "cores": 14, "hosts": {"SteveDesktop": {"live": 0, "left": 50.0}}, "recent": None}
+    kind_row = {"item": "K", "decision": "kind_ready", "why": "ready for a kind bundle"}
+
+    row, _l, _r = run({"K": it(kind_bundle={"kind": "INSTALL", "mod": None})}, cfg=hcfg, hosts=facts["hosts"])
+    got = row["K"]
+    chk(lambda: got.get("local_only") is True, "a kind-bundle row says that it runs on Archmagi only (%s)" % got)
+    held = dict(got, decision="slots_full")
+    ir, tell = LD().idle_room(None, [held], [], hcfg, facts, {"K": NOW - 3600}, NOW)
+    chk(lambda: ir["n"] == 0 and not tell, "free room on a host that never takes the ticket is no alarm (%s)" % ir)
+    takes = dict(kind_row, item="T", decision="bundle_hold", host_no={"SteveDesktop": None})
+    ir, tell = LD().idle_room(None, [takes], [], hcfg, facts, {"T": NOW - 3600}, NOW)
+    chk(lambda: ir["n"] == 1 and ir["free"] == ["SteveDesktop"] and bool(tell),
+        "a ticket that the free host would take is counted (%s)" % ir)
+
+
 def t_a_gate_held_on_could_not_look_is_told():
     import list_effect as LE
     import probe_result as PR
@@ -2959,6 +2980,7 @@ def main():
               t_an_unreadable_record_blinds_only_what_it_can_change,
               t_the_run_records_are_read_once,
               t_a_gate_held_on_could_not_look_is_told, t_idle_room_beside_startable_work_is_told,
+              t_idle_room_counts_only_a_host_that_takes_the_ticket,
               t_a_raised_item_goes_first,
               t_a_lane_run_on_a_mod_takes_no_mod_slot,
               t_a_lane_run_holds_its_mod_only_on_its_files,
