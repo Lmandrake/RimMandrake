@@ -106,6 +106,15 @@ def t_conductor_install_mints_no_owner_keep(F):
         s2 = F.pic()
         r3 = L.install(F.mod, rel, s2, why="delegated: art verdict.json")
         check(r3["status"] == "installed", "a Conductor install does not protect the picture against a later pipeline install (%s)" % rul[:20])
+        # his keep ruling id beside a Conductor ruling: the install is his keep's; the event is not called a Conductor install
+        s4, rel4 = F.pic(), F.slot()
+        L.install(F.mod, F.slot(), s4, owner_said="this one")
+        kid = keep_of(L, s4)[0]["id"]
+        L.install(F.mod, rel4, s4, ruling_id=kid, per_ruling=rul, why=WHY)
+        live4 = L.Index().live[(F.mod, rel4)]
+        check(live4.get("ruling_id") == kid and live4.get("reason") == "install" and live4.get("per_ruling") == rul,
+              "an install by his keep id beside a Conductor ruling keeps reason=install and records the ruling (%s): %s"
+              % (rul[:20], {k: live4.get(k) for k in ("ruling_id", "reason", "per_ruling")}))
 
 
 def t_conductor_install_never_displaces_other_authority(F):
@@ -228,6 +237,17 @@ def t_correct_keep_refuses_his_keeps(F):
     L._absorb(list(w.buf))
     ok, msg = refused(L.correct_keep, sheet["id"], why=WHY + " " + sheet["id"], per_ruling=COND_A)
     check(ok and L.Index().protected(s), "correct_keep by event id refuses his words on a sheet ruling (not an install)")
+    # a keep that is not an install's but reads as a Conductor ruling alone (a sheet keep whose provenance was re-stated):
+    # refused by picture too, as by event id
+    s = F.pic()
+    sheet = {"id": "sheetkeep-" + s[:8], "type": "ruling", "target": {"sha": s}, "verdict": "keep", "by": "owner",
+             "per_ruling": COND_A, "via": "decisions/tank.decisions.json", "trust": "ruled", "subject_key": ""}
+    w = L.Writer({e["id"] for e in L.Index().events})
+    w.add(sheet)
+    w.flush()
+    L._absorb(list(w.buf))
+    ok, msg = refused(L.correct_keep, s[:12], why=WHY, per_ruling=COND_A)
+    check(ok and L.Index().protected(s), "correct_keep by picture refuses a keep that is not an install's: %s" % msg)
     # an event that is no ruling at all
     live_id = next(e["id"] for e in L.read_events() if e.get("type") == "live")
     ok, msg = refused(L.correct_keep, live_id, why=WHY + " " + live_id, per_ruling=COND_A)

@@ -1524,8 +1524,8 @@ def install(mod: str, rel: str, sha: str, *, ruling_id: str | None = None,
         live.update(ruling_id=ruling["id"], reason="install")
     else:
         live.update(reason=reason or "agent-why")
-    if conductor_only:
-        live.update(reason="conductor-ruling", per_ruling=per_ruling.strip())
+    if conductor_only:                               # beside his keep id the install is his keep's: only record the ruling
+        live.update(per_ruling=per_ruling.strip(), **({} if ruling else {"reason": "conductor-ruling"}))
     if why:
         live["why"] = why
     if mark and old_protected:                       # newest mark over an older keep: the act is digest-listed
@@ -1649,10 +1649,12 @@ def correct_keep(ref: str, *, why: str, per_ruling: str, dry_run: bool = False) 
         keeps = [k for k in idx.rulings_by_sha[shas[0]] if k.get("verdict") == "keep" and k.get("by") == "owner"
                  and k.get("trust") in TRUST_PROTECTS]
         live_keeps = idx.protected(shas[0])
-        bad = [k for k in live_keeps if _keep_authority_kind(idx.authority(k)) != "conductor"]
+        bad = [k for k in live_keeps if _keep_authority_kind(idx.authority(k)) != "conductor"
+               or not str(k.get("via") or "").startswith("art install")]
         if bad:
-            raise Refused(f"{shas[0][:12]} has a keep that is his ({bad[0]['id']}: "
-                          f"{', '.join(idx.authority(bad[0])) or 'no authority field'}) — not corrected here")
+            raise Refused(f"{shas[0][:12]} has a keep that is his or not an install's ({bad[0]['id']}: "
+                          f"{', '.join(idx.authority(bad[0])) or 'no authority field'}; via {bad[0].get('via')!r})"
+                          f" — not corrected here")
         if not keeps:
             raise Refused(f"{shas[0][:12]} has no owner keep to correct")
         keeps = live_keeps
