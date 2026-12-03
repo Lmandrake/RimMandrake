@@ -8,6 +8,7 @@
     "account-plan": "account-plan.timer",
     "rm-dispatcher": "rm-dispatcher.service",
     "rm-deadman": "rm-deadman.timer",
+    "rm-door-reads-refresh": "rm-door-reads-refresh.timer",
     "rm-restart-now": "rm-restart-now.path",
     "rm-scratch-pressure": "rm-scratch-pressure.timer",
     "rm-scratch-reap": "rm-scratch-reap.timer",

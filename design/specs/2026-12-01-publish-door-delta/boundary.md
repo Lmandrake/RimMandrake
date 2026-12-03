@@ -1,6 +1,6 @@
 # Publish door selection boundary
 
-Code: `src/RimMandrake/Utils/publish.py`, `src/RimMandrake/Utils/door_timing.py`, `src/RimMandrake/Utils/publish_tree_checks.json`,
+Code: `src/RimMandrake/Utils/publish.py`, `src/RimMandrake/Utils/door_timing.py`, `src/RimMandrake/Utils/door_reads_refresh.py`, `src/RimMandrake/Utils/publish_tree_checks.json`,
 `src/RimMandrake/Utils/run_selftests.py`, `src/RimMandrake/Utils/door_reads.py` and `src/RimMandrake/Utils/door_reads_hook/sitecustomize.py`.
 
 The door accepts a candidate commit and its changed paths. It compares the checked commit with the origin commit
@@ -39,6 +39,18 @@ selection replay measures which checks run and takes no reading of their wall ti
   its lane, its waits for a tree-check slot and for an independent tree, the seconds of each check and its wait for a
   check slot, why each selected pipeline test was selected, and its result. A record that cannot be written prints
   one WARNING line and never stops the publish.
+- **refresh_keeps_records_fresh.** The timed refresh (`rm-door-reads-refresh.timer`) runs, on a full checkout of
+  origin/main, each pipeline test whose read records cannot decide there (a stale record, or none) and keeps a fresh
+  record of each green run, so the next wide publish leaves out the tests whose fresh record reads no changed path.
+  A stale record never decides at the door: only a record made on the same code does. The refresh takes no tree-check
+  slot. It starts a batch of tests only while the machine's load is under its line (`machine_load_per_core` in
+  `list_dispatch.json`); over the line, or with the load unreadable, it stops and says why. Its reading is
+  `<RM_ROOT>/door-reads-refresh/reading.json`.
+- **refresh_red_raises_the_door_alarm.** A test red twice in the refresh (once in its batch, once alone) raises the
+  publish incident (`publish:tree_red:<test>`, the alarm of a red whole-tree check on origin), with the test and the
+  commit range of origin/main since the last refresh, and keeps no record.
+- **footer_lands_pipeline_code_once.** The footer of every detached brief tells a run to land its pipeline code once,
+  and its notes and text between, which take no tree-check slot.
 
 ## Limits
 
@@ -53,3 +65,7 @@ selection replay measures which checks run and takes no reading of their wall ti
   fill the disk under the disk floor (`slot_allocator.ops.disk_brake_free_gb`). Four trees are 22 GB with 382 GB free
   on `/`. Need: the measured window had 36 small publishes in 24 hours, about 3 minutes each, and up to 3 that started
   within 6 minutes of one another (16:35 to 16:36, 21:06 to 21:12; ESTIMATE from measurement 1).
+- **The refresh's batch is 6 tests**, the door's own pool (`_run_tree_checks`), and the load line is read before each
+  batch. Danger: a refresh that keeps running after the load crosses the line adds its checks to a busy machine and
+  slows the publishes. Each check also waits for a check slot (`treecheck_slots.check_slot`).
+- **The refresh tree is one more kept tree** (`rm-treecheck-refresh`, 5.4 GB on Archmagi). Danger: disk, as above.

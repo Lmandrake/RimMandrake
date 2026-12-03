@@ -198,9 +198,124 @@ def t_no_record_from_a_fixture_by_default():
         assert door_timing.log_path(tmp) is None, "a fixture repo would write the machine's timing record"
 
 
+# ---- part 3: the read-record refresh (door_reads_refresh.py) ---------------------------------------------------
+
+READS_A = "import lib_a\nprint('A green')\n"
+READS_B = "import lib_b\nprint('B green')\n"
+
+
+def refresh_origin(tmp):
+    """-> (bare origin, seed clone, work clone): origin/main holds two pipeline tests, each reading its own module."""
+    import shared_lists
+    bare, seed, work = (os.path.join(tmp, n) for n in ("origin.git", "seed", "work"))
+    fixtures.g("init", "-q", "--bare", bare, cwd=tmp)
+    fixtures.g("clone", "-q", bare, seed, cwd=tmp)
+    for k, v in (("user.name", "t"), ("user.email", "t@example.invalid"), ("core.hooksPath", "/dev/null")):
+        fixtures.g("config", k, v, cwd=seed)
+    for rel, text in (("t_a.py", READS_A), ("t_b.py", READS_B), ("lib_a.py", "A = 1\n"), ("lib_b.py", "B = 1\n")):
+        fixtures.script(seed, rel, text)
+    shared_lists.write_pipeline_tests(seed, {"timeout_s": 120, "pipeline_files": ["*.py"], "tests": [
+        {"test": "t_a.py", "seconds": 1}, {"test": "t_b.py", "seconds": 1}]})
+    fixtures.g("add", "-A", cwd=seed)
+    fixtures.g("commit", "-q", "-m", "two tests", cwd=seed)
+    fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+    fixtures.g("clone", "-q", bare, work, cwd=tmp)
+    return bare, seed, work
+
+
+def push_change(seed, rel, text, msg):
+    fixtures.script(seed, rel, text)
+    fixtures.g("commit", "-q", "-am", msg, cwd=seed)
+    fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+    return fixtures.head_of(seed)
+
+
+def refresh_env(tmp):
+    return patch.dict(os.environ, dict(QUIET, PUBLISH_RM_ROOT=tmp, RM_PUBLISH_LOAD_GATE="0"))
+
+
+def run_refresh(tmp, work, **kw):
+    import door_reads_refresh as RR
+    alarms = []
+    with refresh_env(tmp), patch.object(P, "RM_ROOT", tmp):
+        reading = RR.refresh(work, state_dir=os.path.join(tmp, "state"),
+                             alarm=lambda top, test, reason: alarms.append((test, reason)), **kw)
+    return reading, alarms
+
+
+def fresh_states(tmp, work):
+    import door_reads as DR
+    import door_reads_refresh as RR
+    blobs = DR.tree_blobs(lambda *a: P.run(work, *a, check=False), "refs/remotes/origin/main")
+    store = os.path.join(tmp, P.DOOR_READS)
+    return {t: DR.freshness(store, t, blobs)[0] for t in ("t_a.py", "t_b.py")}, RR
+
+
+def t_refresh_makes_stale_records_fresh():
+    """A first run records both tests; after origin changes lib_a.py only t_a.py is stale, the refresh runs only it,
+    and then every record decides at origin/main."""
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = refresh_origin(tmp)
+        first, _ = run_refresh(tmp, work)
+        assert sorted(first["ran"]) == ["t_a.py", "t_b.py"] and first["made_fresh"] == 2, first
+        push_change(seed, "lib_a.py", "A = 2\n", "change lib_a")
+        reading, alarms = run_refresh(tmp, work)
+        assert reading["stale_before"] == 1 and reading["ran"] == ["t_a.py"], reading
+        assert reading["made_fresh"] == 1 and not alarms, (reading, alarms)
+        fixtures.g("fetch", "-q", "origin", cwd=work)
+        states, _ = fresh_states(tmp, work)
+        assert states == {"t_a.py": "fresh", "t_b.py": "fresh"}, states
+        assert json.loads(Path(tmp, "state", "reading.json").read_text())["sha"] == fixtures.head_of(seed)
+
+
+def t_refresh_red_raises_the_alarm_with_its_range():
+    """A test that origin/main turned red raises the door's alarm, with the test and the commit range, and keeps no
+    record (the next door still runs it)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = refresh_origin(tmp)
+        run_refresh(tmp, work)
+        before = fixtures.head_of(seed)
+        after = push_change(seed, "lib_a.py", "raise SystemExit('FAIL lib_a is broken')\n", "break lib_a")
+        reading, alarms = run_refresh(tmp, work)
+        assert [a[0] for a in alarms] == ["t_a.py"], alarms
+        assert before[:12] in alarms[0][1] and after[:12] in alarms[0][1], alarms
+        assert reading["red"] == ["t_a.py"] and reading["made_fresh"] == 0, reading
+        fixtures.g("fetch", "-q", "origin", cwd=work)
+        states, _ = fresh_states(tmp, work)
+        assert states["t_a.py"] == "stale", states
+
+
+def t_refresh_runs_only_under_the_load_line():
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, _seed, work = refresh_origin(tmp)
+        with patch.object(slots, "load_over", lambda read=None: (True, "planted: the load is over its line")):
+            reading, _ = run_refresh(tmp, work)
+        assert reading["ran"] == [] and "load" in (reading["stopped"] or ""), reading
+        with patch.object(slots, "load_over", lambda read=None: (None, "planted: the load cannot be read")):
+            reading, _ = run_refresh(tmp, work)
+        assert reading["ran"] == [] and reading["stopped"], reading
+
+
+def t_refresh_takes_no_tree_check_slot():
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, _seed, work = refresh_origin(tmp)
+        plant, asked = asked_wide()
+        with plant:
+            reading, _ = run_refresh(tmp, work)
+        assert not asked and reading["made_fresh"] == 2, (asked, reading)
+
+
+def t_footer_lands_pipeline_code_once():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow"))
+    import detached_helper as DH
+    assert "Land pipeline code once in a run" in DH.FOOTER, "the run footer lacks the land-code-once line"
+
+
 TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_one_tree_machine_keeps_the_wide_slot,
          t_independent_trees_never_shared, t_extra_independent_trees_are_removed, t_door_keeps_a_timing_record,
-         t_a_refused_publish_is_recorded, t_record_failure_never_stops_a_publish, t_no_record_from_a_fixture_by_default)
+         t_a_refused_publish_is_recorded, t_record_failure_never_stops_a_publish, t_no_record_from_a_fixture_by_default,
+         t_refresh_makes_stale_records_fresh, t_refresh_red_raises_the_alarm_with_its_range,
+         t_refresh_runs_only_under_the_load_line, t_refresh_takes_no_tree_check_slot, t_footer_lands_pipeline_code_once)
 
 
 def mutants():
@@ -210,8 +325,18 @@ def mutants():
         fd = os.open(lock, os.O_CREAT | os.O_RDWR, 0o644)
         return fd, None
 
-    def write_raises(path, line):
-        raise OSError("planted: the record write fails loudly")
+    import contextlib
+    import door_reads_refresh as RR
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow"))
+    import detached_helper as DH
+    real_tree = P.full_head_tree
+
+    @contextlib.contextmanager
+    def tree_in_a_slot(top, *a, **k):
+        with slots.Gate(os.path.join(P.RM_ROOT, P.TREECHECK_GATE)) as gate:
+            gate.take("planted: the refresh takes a tree-check slot")
+            with real_tree(top, *a, **k) as tree:
+                yield tree
 
     for test, plant in (
         (t_small_publish_passes_held_slots, patch.object(P, "takes_wide_slot", lambda n, is_text: n > 0)),
@@ -223,6 +348,12 @@ def mutants():
         (t_a_refused_publish_is_recorded, patch.object(door_timing, "result_of_refusal", lambda e: "PUBLISHED ?")),
         (t_record_failure_never_stops_a_publish, patch.object(door_timing, "SWALLOW", ())),
         (t_no_record_from_a_fixture_by_default, patch.object(door_timing, "_holds_the_door", lambda top: True)),
+        (t_refresh_makes_stale_records_fresh, patch.object(RR.DR, "freshness", lambda *a: ("fresh", None))),
+        (t_refresh_red_raises_the_alarm_with_its_range, patch.object(RR, "_run", lambda *a: {})),
+        (t_refresh_runs_only_under_the_load_line, patch.object(RR, "_load_stop", lambda: None)),
+        (t_refresh_takes_no_tree_check_slot, patch.object(RR.P, "full_head_tree", tree_in_a_slot)),
+        (t_footer_lands_pipeline_code_once, patch.object(DH, "FOOTER", DH.FOOTER.replace("Land pipeline code once",
+                                                                                         "Land code"))),
     ):
         with plant:
             try:

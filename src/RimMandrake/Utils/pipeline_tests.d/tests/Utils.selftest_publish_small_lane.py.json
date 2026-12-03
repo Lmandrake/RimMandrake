@@ -1,6 +1,6 @@
 {
   "test": "src/RimMandrake/Utils/selftest_publish_small_lane.py",
-  "seconds": 5,
+  "seconds": 6,
   "inputs": [
     "design/specs/2026-12-01-publish-door-delta/*"
   ],

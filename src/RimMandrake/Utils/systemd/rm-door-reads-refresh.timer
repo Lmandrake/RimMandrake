@@ -1,0 +1,9 @@
+[Unit]
+Description=Keep the publish door's read records fresh on origin/main every 20 minutes (door_reads_refresh.py run)
+
+[Timer]
+OnBootSec=15min
+OnUnitInactiveSec=20min
+
+[Install]
+WantedBy=timers.target

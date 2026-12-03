@@ -13,6 +13,7 @@ a green run the record is kept, with the git blob of every path it read.
                                       one per distinct set of .py blobs read, the newest TREES of them
     relation(store, test, changed, blobs, listed) -> ("touched" | "not touched" | "unknown", why); blobs of the change's
                                       base; listed: the paths the change adds or deletes (None: any changed path may)
+    freshness(store, test, blobs)     -> ("fresh" | "blind" | "stale" | "none", why): can a record decide at blobs?
 
 A record decides only while the code it ran is unchanged: every .py file it read must have the same blob at the base;
 the newest such record decides. A plain `git ls-files` reads the names under its pathspec, not the files: only a path
@@ -355,14 +356,11 @@ def _in_listing(p, lists):
     return None
 
 
-def relation(store, test, changed, blobs, listed=None):
-    """-> (answer, why): does the change touch what `test` read? blobs: tree_blobs() of the change's base commit.
-    listed: the paths the change adds or deletes (both names of a rename), which a `git ls-files` listing sees, and
-    which count as changed too (`git diff --name-only` names only a rename's new path); None when the caller cannot
-    tell, and then every changed path counts as added. The newest kept record whose .py blobs
-    all match the base decides. "unknown" whenever no record can decide; the caller then keeps its own rule."""
+def _deciding(store, test, blobs):
+    """-> (the newest kept record of `test` whose .py blobs all match `blobs`, None), or (None, why) when none does:
+    the first reason a newer record could not decide, else "no record of a green run yet"."""
     paths = records(store, test) + [_path(store, test)]
-    b, names = blobs
+    b = blobs[0]
     first = None
     for path in paths:
         try:
@@ -381,9 +379,32 @@ def relation(store, test, changed, blobs, listed=None):
         if other is not None:
             first = first or "its record ran another version of %s" % other
             continue
-        break
-    else:
-        return "unknown", first or "no record of a green run yet"
+        return doc, None
+    return None, first or "no record of a green run yet"
+
+
+def freshness(store, test, blobs):
+    """-> (state, why) of `test`'s records at `blobs` (tree_blobs of a commit), for the refresh (door_reads_refresh.py):
+    "fresh" a kept record decides there; "blind" the record that would decide holds a read the hook cannot see, so a new
+    run cannot make it decide either; "stale" no record decides (another version of a file it read, an unreadable or
+    older-format record); "none" no record of a green run at all."""
+    doc, why = _deciding(store, test, blobs)
+    if doc is None:
+        return ("none" if why == "no record of a green run yet" else "stale"), why
+    if doc.get("unknown"):
+        return "blind", "its record holds a read the hook cannot see (%s)" % doc["unknown"][0]
+    return "fresh", None
+
+
+def relation(store, test, changed, blobs, listed=None):
+    """-> (answer, why): does the change touch what `test` read? blobs: tree_blobs() of the change's base commit.
+    listed: the paths the change adds or deletes (both names of a rename), which a `git ls-files` listing sees, and
+    which count as changed too (`git diff --name-only` names only a rename's new path); None when the caller cannot
+    tell, and then every changed path counts as added. The newest kept record whose .py blobs
+    all match the base decides. "unknown" whenever no record can decide; the caller then keeps its own rule."""
+    doc, why = _deciding(store, test, blobs)
+    if doc is None:
+        return "unknown", why
     if doc.get("unknown"):
         return "unknown", "its record holds a read the hook cannot see (%s)" % doc["unknown"][0]
     files, dirs = doc.get("files") or {}, doc.get("dirs") or {}

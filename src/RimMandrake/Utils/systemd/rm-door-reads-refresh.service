@@ -1,0 +1,24 @@
+# The publish door's read records kept fresh on origin/main (door_reads_refresh.py; page
+# design/specs/2026-12-01-publish-door-delta/boundary.md, refresh_keeps_records_fresh; item
+# RIMMANDRAKE_CUT_PUBLISH_WAIT_SMALL_PUBLISHES_SKIP_SLOT_RECORDS_FRESH). Each run runs the pipeline tests whose records
+# cannot decide at origin/main, while the machine's load is under its line, so the next wide publish runs fewer tests.
+# Exit 4 (stopped at the load line) is an ordinary end. Exit 1: a red raised the publish incident.
+# Reading: /home/mandrake/rm/door-reads-refresh/reading.json
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-door-reads-refresh --apply --enable
+[Unit]
+Description=RimMandrake door read-record refresh on origin/main (door_reads_refresh.py run)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/door_reads_refresh.py run
+SuccessExitStatus=4
+Nice=15
+IOSchedulingClass=idle
+# budget: danger=a hung test holds this unit, and systemd starts no second run, so no record is refreshed again;
+# budget: longest=351 s measured (the first run, 6 tests then the load line, 2026-12-02 11:20 PM PST); a run with the
+# budget: load under the line all the way is about 2500 s (ESTIMATE: 274 tests; the door ran 220 in about 1420 s on
+# budget: 2026-12-02); 10x that, rounded up. A run killed here keeps every record it made; the next run goes on
+TimeoutStartSec=25200

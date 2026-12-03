@@ -1762,6 +1762,8 @@ CHECKTREE_KEPT_LOCK = CHECKTREE_KEPT + ".lock"
 # The independent kept tree for small publishes, beside the slot trees under kept_root().
 # Small publishes take turns here without holding a wide slot.
 TEXT_LANE = CHECKTREE_PREFIX + "text"
+# The read-record refresh's one tree (door_reads_refresh.py; page design/specs/2026-12-01-publish-door-delta/boundary.md)
+REFRESH_LANE = CHECKTREE_PREFIX + "refresh"
 # Set on a machine that keeps ONE check tree (SteveDesktop's testcentre_env.sh, with RM_TREECHECK_SLOTS=1; his card of
 # 2026-11-29 "One check tree, and repack": its 80 GB disk held three trees, 15 GB). Text with pipeline tests uses
 # the wide slot on this machine. A publish with no pipeline tests still gets the independent lane.
@@ -2079,8 +2081,8 @@ def _drop_clone_kept(gitdir):
 
 
 def _take_lane(top, gitdir, lane):
-    """-> (tree, fd, None): one of the machine's text_n() kept trees of `lane` (under kept_root(top), else the clone's git
-    dir), its flock held; the tree this clone used last is tried first. While every one is held, waits for the first
+    """-> (tree, fd, None): one of the machine's kept trees of `lane` (text_n() of TEXT_LANE, one of any other lane; under
+    kept_root(top), else the clone's git dir), its flock held; the tree this clone used last is tried first. While every one is held, waits for the first
     that frees, and says so at once and every PUSH_LOCK_SAY_S (a small publish holds one for its checks, a few minutes).
     Two publishes never hold one tree (independent_trees_never_shared). (None, None, why) when no lock can be opened."""
     root = kept_root(top) or gitdir
@@ -2089,7 +2091,7 @@ def _take_lane(top, gitdir, lane):
     except OSError as e:
         return None, None, "the %s trees' folder could not be made: %s" % (lane, e)
     me = os.path.realpath(top)
-    names = sorted((text_lane_name(i, lane) for i in range(text_n())),
+    names = sorted((text_lane_name(i, lane) for i in range(text_n() if lane == TEXT_LANE else 1)),
                    key=lambda n: _kept_top_of(os.path.join(root, n)) != me)
     t0, said, opened = time.monotonic(), None, 0
     while True:

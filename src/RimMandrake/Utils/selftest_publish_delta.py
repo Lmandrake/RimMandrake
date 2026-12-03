@@ -228,6 +228,23 @@ def t_door_keeps_a_timing_record():
     SL.t_no_record_from_a_fixture_by_default()
 
 
+def t_refresh_keeps_records_fresh():
+    import selftest_publish_small_lane as SL
+    SL.t_refresh_makes_stale_records_fresh()
+    SL.t_refresh_runs_only_under_the_load_line()
+    SL.t_refresh_takes_no_tree_check_slot()
+
+
+def t_refresh_red_raises_the_door_alarm():
+    import selftest_publish_small_lane as SL
+    SL.t_refresh_red_raises_the_alarm_with_its_range()
+
+
+def t_footer_lands_pipeline_code_once():
+    import selftest_publish_small_lane as SL
+    SL.t_footer_lands_pipeline_code_once()
+
+
 def mutants():
     relation, tree_selection = DR.relation, P.tree_selection
 
@@ -265,7 +282,8 @@ def main():
         t_unrelated_existing_red_warns_once, t_directory_open_does_not_read_descendants,
         t_no_pipeline_checks_need_no_wide_slot, t_wide_publish_waits_for_a_tree_check_slot,
         t_a_fixture_red_stays_off_the_alarm_ledger, t_small_publish_passes_held_slots,
-        t_independent_trees_never_shared, t_door_keeps_a_timing_record,
+        t_independent_trees_never_shared, t_door_keeps_a_timing_record, t_refresh_keeps_records_fresh,
+        t_refresh_red_raises_the_door_alarm, t_footer_lands_pipeline_code_once,
     ):
         test()
         print("PASS", test.__name__, flush=True)
