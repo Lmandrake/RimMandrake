@@ -129,6 +129,11 @@ def collect(s, rd):
         rd.map_field(ln + ".t1.line_gas", "gasBlindSmoke", (GAS_X, z))
         rd.map_field(ln + ".t1.line_over", "smokeOverhead", (SMOKE_X, z))
     rd.map_field("offline.t1.off_smoke", "smokeHead", (SMOKE_X, _line("offline") + 3))
+    for ln in ("ignition", "offline", "shift"):   # diagnostic, no row (b6: the ignition lane reported source clear, the offline
+        z = _line(ln)                            # lane source Ignition): the smoke over the band the line crosses, and the ends
+        rd.cells(ln + ".t1.band", "smokeHead", [(x, zz) for zz in (z - 1, z, z + 1, z + 2) for x in range(4, 19)])
+        rd.pos(ln + ".t1.shooter_at", "s_" + ln)
+        rd.pos(ln + ".t1.crosser_at", "x_" + ln)
     rd.shot("shot.t1", (0, 0, 40, 71), "cover_t1")
     K.play(s, 300)
     rd.map_field("tick.shift", "ignitionTick")
