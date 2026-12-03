@@ -225,14 +225,21 @@ class Series(object):
         what a stamp does not reset. A difference also stops the series: its stamps did not start from a fresh state."""
         if self.first is None:
             raise Refused("NO_FIRST_STAMP", "the series has no first stamp to compare a fresh process with")
-        dig = station[0] if isinstance(station, tuple) else station
+        dig, st_why = station if isinstance(station, tuple) else (station, None)
         d = _diffs(self.first, {"station": dig, "mods": dict(mods or {})})
         self.fresh_at = len(self.launches)
         added = ["%s: a stamp in a warm process read %s, the fresh process (%s) read %s (scene %s, plan %s)" % (p, a, where, b, self.scene,
-                                                                                                             self.plan) for p, a, b in d]
+                                                                                                             self.plan)
+                 for p, a, b in d if a is not None and b is not None]
         self.not_reset += added
         if d and not self.stopped:
-            self.stopped = {"launch": len(self.launches), "name": "STAMP_NOT_FRESH", "why": "; ".join(added), "diffs": d}
+            unread = [p for p, a, b in d if a is None or b is None]
+            if unread and len(unread) == len(d):
+                why = "the fresh process's %s could not be read (%s)" % (
+                    ", ".join(unread), st_why or "the mod's digest is unproven or threw")
+                self.stopped = {"launch": len(self.launches), "name": "RESET_UNVERIFIED", "why": why, "diffs": d}
+            else:
+                self.stopped = {"launch": len(self.launches), "name": "STAMP_NOT_FRESH", "why": "; ".join(added), "diffs": d}
         return added
 
     # ---- the counts and the ledger
@@ -260,9 +267,10 @@ class Series(object):
                 line["cluster"] = l["cluster"]
             if l["replay_of"]:
                 line["replay_of"] = l["replay_of"]
-            if l.get("breach"):
-                line["spoiled_by"] = "cross-talk between copies of cluster %s" % l["cluster"]
             line.update((marks or {}).get(l["launch"]) or {})
+            if l.get("breach"):
+                line["outcome"] = "UNRESOLVED"
+                line["spoiled_by"] = "cross-talk between copies of cluster %s" % l["cluster"]
             out.append(line)
         return out
 

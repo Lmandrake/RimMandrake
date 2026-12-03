@@ -158,6 +158,11 @@ def a_fresh_process_comparison_falls_due_and_a_difference_joins_the_not_reset_li
     assert len(added) == 1 and "RimMandrake.FlowWorks" in added[0] and "q0:p0:sub0" in added[0], added
     assert s.not_reset == added and s.stopped["name"] == "STAMP_NOT_FRESH", s.stopped
     refused("STOPPED", s.stamp, st, mods, rect)
+    u = series(fresh_every_count=1)
+    u.stamp(st, mods, rect)
+    blind_added = u.fresh((None, "block 0 made 60 rows and lists 50"), mods, "ArchSmall, process started 03:00")
+    assert blind_added == [] and u.not_reset == [], (blind_added, u.not_reset)
+    assert u.stopped and u.stopped["name"] == "RESET_UNVERIFIED", u.stopped
 
 
 def launches_opportunities_and_exposures_are_counted_apart():
@@ -186,7 +191,7 @@ def cross_talk_between_two_copies_is_a_breach():
     s.ended(b, outcome="SUCCESS", opportunity=True, exposures=1, receipt="rb", cells={"rescuer": [(25, 12)]})
     out = s.crosstalk(c)
     assert len(out) == 1 and "launch 1" in out[0] and "launch 2" in out[0], "(21, 12) is in launch 2's margin of 2: %s" % out
-    lines = s.ledger_lines({1: MARK, 2: MARK})
+    lines = s.ledger_lines({1: MARK, 2: dict(MARK, outcome="SUCCESS")})
     assert all(l["outcome"] == "UNRESOLVED" and "cross-talk" in l["spoiled_by"] for l in lines), lines
     t = series(distance=4)
     c = t.cluster()
