@@ -41,22 +41,28 @@ print("GREEN"); sys.exit(0)
 
 BREAKS = {
     "export-holds-every-act": ("only the first act is exported", [
-        ("            text = f.read()", "            text = f.readline()")]),
+        ("                text = f.read()", "                text = f.readline()")]),
     "unchanged-store-makes-no-commit": ("an equal file is pushed again", [
-        ("        if old == text:", "        if False:")]),
+        ("        if old == text and old_rev == top:", "        if False:")]),
     "touches-no-working-tree": ("the commit is built in the clone's own index", [
         ('        env = {"GIT_INDEX_FILE": idx}', "        env = {}")]),
     "never-loses-a-published-act": ("no check for lost lines", [
         ('        lost = _lost(old or "", text)', "        lost = None")]),
     "could-not-look-publishes-nothing": ("an unreadable store exports as an empty file", [
-        ('            return BLIND, ["COULD NOT LOOK: the control store %s: %s (nothing pushed)" % (store or C.db_path(), e)]',
-         '            n = 0\n            open(out, "w").close()')]),
+        ('        return BLIND, ["COULD NOT LOOK: the control store %s: %s (nothing pushed)" % (store or C.db_path(), e)]',
+         '        n, text, top, copy = 0, "", 0, "{}\\n"')]),
     "reading-only-on-success": ("a refused run writes the reading", [
         ("        if lost:\n", '        if lost:\n            _write_reading(reading, "refused", n, top, None, now)\n')]),
     "push-race-rebuilds": ("a refused push is a failure at once", [
         ("        if not any(w in said for w in REJECT_WORDS):", "        if True:")]),
     "fetch-race-retries": ("a fetch lost to a peer's fetch is a failure at once", [
         ("            if n == FETCH_TRIES or not any(w in str(e) for w in FETCH_RACE_WORDS):", "            if True:")]),
+    "snapshot-rides-with-acts": ("the commit lands the acts alone", [
+        ("{PATH: text, SNAPSHOT: copy}", "{PATH: text}")]),
+    "snapshot-rides-with-acts-after-an-acts-only-landing": ("equal acts read as unchanged whatever the copy", [
+        ("        if old == text and old_rev == top:", "        if old == text:")]),
+    "snapshot-read-race-reads-again": ("a pair at two revisions is taken", [
+        ('        if copy["rev"] == top:', "        if True:")]),
 }
 
 

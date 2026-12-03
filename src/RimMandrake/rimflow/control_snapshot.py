@@ -135,6 +135,12 @@ def build(p=None, *, now=None):
             all_off = [dict(r) for r in conn.execute("SELECT scope, layer, why, said, date, until, act, at_pacific "
                                                      "FROM switches WHERE scope='all'")
                        if r["until"] is None or r["until"] > ts]
+            # every live switch of every scope, with its `until`, so a reader on another machine can drop a timed
+            # switch by its own clock (control_copy.py)
+            switches = [dict(r) for r in conn.execute("SELECT scope, layer, why, said, date, until, act, at_pacific "
+                                                      "FROM switches ORDER BY scope, layer")
+                        if r["until"] is None or r["until"] > ts]
+            top = conn.execute("SELECT ts FROM acts ORDER BY rev DESC LIMIT 1").fetchone()
     except (S.SettingUnreadable, S.SettingMissing):
         raise
     except (C.Unreadable, sqlite3.Error, ValueError) as exc:
@@ -150,6 +156,8 @@ def build(p=None, *, now=None):
         "owner_holds": owner_holds,
         "mod_switches": mod_switches,
         "all_switches": all_off,
+        "switches": switches,
+        "last_act_at": top["ts"] if top else None,
         "advancing": advancing,
     }
 

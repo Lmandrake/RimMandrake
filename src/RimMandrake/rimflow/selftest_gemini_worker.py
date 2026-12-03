@@ -1154,6 +1154,16 @@ def t_door_snapshot_arbitrates_with_git_replay_and_fails_closed():
     DR.t_door_snapshot_arbitrates_with_git_replay_and_fails_closed()
 
 
+def t_git_copy_reads_holds_switches_and_advancing_and_fails_closed():
+    import selftest_gemini_worker_control_copy as CCT
+    CCT.t_git_copy_reads_holds_switches_and_advancing_and_fails_closed()
+
+
+def t_store_stop_takes_nothing():
+    import selftest_gemini_worker_control_copy as CCT
+    CCT.t_store_stop_takes_nothing()
+
+
 def t_door_hear_tracks_cursor_and_passes_messages_as_data_only():
     import selftest_gemini_worker_door as DR
     DR.t_door_hear_tracks_cursor_and_passes_messages_as_data_only()
@@ -1700,6 +1710,8 @@ def main():
         t_work_router_starters_refuse_gemini_marked_tickets,
         t_control_replica_reads_holds_and_advancing_and_fails_closed,
         t_door_snapshot_arbitrates_with_git_replay_and_fails_closed,
+        t_git_copy_reads_holds_switches_and_advancing_and_fails_closed,
+        t_store_stop_takes_nothing,
         t_door_hear_tracks_cursor_and_passes_messages_as_data_only,
         t_idle_pass_keeps_message_for_next_session,
         t_door_follow_wakes_immediately_reconnects_and_reports_ten_min_outage,

@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_control_copy.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/rimflow/control_copy.py",
+    "src/RimMandrake/rimflow/selftest_control_copy.py",
+    "src/RimMandrake/rimflow/control_snapshot.py",
+    "design/specs/2026-12-03-control-copy-by-git/boundary.md"
+  ],
+  "_why": "the git copy reader's promises"
+}

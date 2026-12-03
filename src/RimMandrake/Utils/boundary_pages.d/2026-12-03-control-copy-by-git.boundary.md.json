@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-control-copy-by-git/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_control_copy.py"
+}

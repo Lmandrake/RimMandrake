@@ -44,6 +44,7 @@ def subject(argv):
     return mod
 
 PATH = X.PATH
+COPY = "infrastructure/state/control/snapshot.json"   # the path a git-only reader opens (control_copy.SNAPSHOT_REL)
 N = [0]
 
 
@@ -129,6 +130,98 @@ def t_unchanged_store_makes_no_commit():
           "a run whose file equals origin's pushes nothing and says unchanged", (code, lines))
 
 
+def copy_at(origin, ref="main"):
+    r = subprocess.run(["git", "-C", origin, "show", "%s:%s" % (ref, COPY)], capture_output=True, text=True)
+    return json.loads(r.stdout) if r.returncode == 0 else None
+
+
+def t_snapshot_rides_with_acts():
+    """The whole copy lands in the same commit as the acts, at the revision of the last act, with every live switch;
+    the reader of a git-only machine (control_copy.py) reads it whole at that commit."""
+    import control_copy as CC
+    store, origin, work, _peer, reading = world()
+    seeded = os.path.join(os.path.dirname(store), "seeded.db")
+    C.init(seeded, seed_settings=True)      # a store with its settings, as Archmagi's is
+    store = seeded
+    base = C.rev(C.read(store))
+    C.switch("mod:Cauldron", True, "an OFF that binds", p=store)
+    C.switch("all", True, "a stop of everything", p=store)
+    code, lines = run(store, work, reading)
+    tip = git(origin, "rev-parse", "main")
+    acts = published(origin) or ""
+    doc = copy_at(origin)
+    top = json.loads(acts.rstrip("\n").rsplit("\n", 1)[-1])["rev"] if acts else None
+    both = sorted(git(origin, "diff-tree", "--no-commit-id", "--name-only", "-r", tip).splitlines())
+    check(code == 0 and doc is not None and doc.get("rev") == top == base + 2 and both == sorted([PATH, COPY]),
+          "one commit lands the acts and the copy, the copy at the revision of the last act", (code, lines, top, doc and
+                                                                                               doc.get("rev"), both))
+    scopes = sorted(r["scope"] for r in (doc or {}).get("switches", []))
+    check(scopes == ["all", "mod:Cauldron"], "the copy holds every live switch with its scope", scopes)
+    os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+    v = CC.view(CC.read_commit("main", origin))
+    check(v["rev"] == base + 2 and v["held_mods"] == ["Cauldron"] and [x["scope"] for x in v["stops"]] == ["all"],
+          "control_copy reads that commit whole: the mod OFF is held and the all switch is a stop", v)
+    C.switch("all", False, "the stop lifted", p=store)
+    code, lines = run(store, work, reading)
+    doc = copy_at(origin)
+    check(code == 0 and doc and doc.get("rev") == base + 3 and not [r for r in doc["switches"] if r["scope"] == "all"],
+          "the next act moves the copy with it: the lifted stop is gone from the copy", (code, lines, doc and doc["rev"]))
+
+
+def t_snapshot_rides_with_acts_after_an_acts_only_landing():
+    """A published acts file with no copy beside it (the state before this export wrote one) is not `unchanged`: the
+    run lands the copy, and the acts bytes stay as they were."""
+    store, origin, work, _peer, reading = world()
+    real = X._commit
+    X._commit = lambda repo, up, files, msg: real(repo, up, {PATH: files[PATH]}, msg)
+    try:
+        run(store, work, reading)
+    finally:
+        X._commit = real
+    kept = published(origin)
+    check(kept and copy_at(origin) is None, "set-up: acts published with no copy", kept)
+    code, lines = run(store, work, reading)
+    doc = copy_at(origin)
+    check(code == 0 and lines[-1].startswith("PUBLISHED ") and doc and doc["rev"] == 2 and published(origin) == kept,
+          "the run lands the missing copy and keeps the acts bytes", (code, lines))
+
+
+def t_snapshot_read_race_reads_again():
+    """An act that lands between the copy's read and the acts' read is read again, so the pair is at one revision;
+    an act on every read is COULD NOT LOOK, nothing pushed."""
+    store, origin, work, _peer, reading = world()
+    real = C.export_acts
+    raced = []
+
+    def racing(path, p=None):
+        if not raced:
+            raced.append(1)
+            C.switch("mod:Pyrelands", True, "an act between the two reads", p=store)
+        return real(path, p=p)
+    C.export_acts = racing
+    try:
+        code, lines = run(store, work, reading)
+    finally:
+        C.export_acts = real
+    doc = copy_at(origin)
+    acts = published(origin) or ""
+    check(code == 0 and raced and doc and doc["rev"] == 3 and len(acts.splitlines()) == 3,
+          "a raced read is read again and lands the pair at one revision", (code, lines, doc and doc["rev"]))
+    tip = git(origin, "rev-parse", "main")
+
+    def always(path, p=None):
+        raced.append(1)
+        C.switch("mod:Race%d" % len(raced), True, "act %d" % len(raced), p=store)
+        return real(path, p=p)
+    C.export_acts = always
+    try:
+        code, lines = run(store, work, reading)
+    finally:
+        C.export_acts = real
+    check(code == 3 and git(origin, "rev-parse", "main") == tip and "COULD NOT LOOK" in lines[-1],
+          "an act on every read: exit 3, nothing pushed", (code, lines))
+
+
 def t_touches_no_working_tree():
     store, origin, work, _peer, reading = world()
     with open(os.path.join(work, "dirty.txt"), "w") as f:
@@ -150,7 +243,7 @@ def t_touches_no_working_tree():
         left = f.read()
     check(code == 0 and before == after and left == "a hand export left in the tree\n",
           "the clone's HEAD, index and working tree are untouched", (code, lines, before, after))
-    check(changed == [PATH], "the commit changes the one path only", changed)
+    check(sorted(changed) == sorted([PATH, COPY]), "the commit changes the acts file and the copy only", changed)
 
 
 def t_never_loses_a_published_act():
@@ -278,6 +371,8 @@ def main():
     global X
     X = subject(sys.argv)
     for t in (t_export_holds_every_act, t_unchanged_store_makes_no_commit, t_touches_no_working_tree,
+              t_snapshot_rides_with_acts, t_snapshot_rides_with_acts_after_an_acts_only_landing,
+              t_snapshot_read_race_reads_again,
               t_never_loses_a_published_act, t_could_not_look_publishes_nothing, t_reading_only_on_success,
               t_push_race_rebuilds, t_fetch_race_retries):
         print("== %s" % t.__name__)

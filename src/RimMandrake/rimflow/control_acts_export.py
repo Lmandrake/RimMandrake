@@ -5,7 +5,9 @@ Item RIMMANDRAKE_EXPORT_CONTROL_ACTS_BELT_SPLIT_FROM_SLICE_FOUR; page design/spe
 (every promise named there has a test of its name in selftest_control_acts_export.py). Run by
 rm-control-acts-export.timer from the dispatch clone.
 
-    control_acts_export.py              export every act and push it to origin/main as infrastructure/state/control/acts.jsonl
+    control_acts_export.py              export every act and push it to origin/main as infrastructure/state/control/acts.jsonl,
+                                        with the whole copy of the store at the same revision beside it
+                                        (infrastructure/state/control/snapshot.json, read by control_copy.py)
     control_acts_export.py --dry        say what a run would do; push nothing, write no reading
 
 The commit is built by plumbing in a temporary index seeded from origin/main: this clone's working tree, index and
@@ -30,7 +32,11 @@ sys.path.insert(0, HERE) if HERE not in sys.path else None
 import control as C  # noqa: E402
 
 PATH = "infrastructure/state/control/acts.jsonl"
+SNAPSHOT = "infrastructure/state/control/snapshot.json"
 TRIES = 5
+# budget: danger=an act lands between the copy's read and the acts' read on every try, so no pair is at one revision;
+# budget: ends no work: the run exits 3 and the next timer run reads again (acts come seconds apart at most)
+READ_TRIES = 5
 OK, REFUSED, BLIND, FAILED = 0, 2, 3, 4
 REJECT_WORDS = ("rejected", "non-fast-forward", "fetch first")
 # a peer's fetch in the same clone won the ref update (rm-control-acts-export exit 4, three times on 2026-11-26)
@@ -68,10 +74,45 @@ def _fetch(repo, remote, branch, pause=1.0):
             time.sleep(pause * n)
 
 
-def _published(repo, up):
+def _published(repo, up, path=PATH):
     """-> origin's file at `up` as text, or None where it has none."""
-    r = subprocess.run(["git", "-C", repo, "cat-file", "-e", "%s:%s" % (up, PATH)], capture_output=True, timeout=60)
-    return _git(repo, "show", "%s:%s" % (up, PATH)) if r.returncode == 0 else None
+    r = subprocess.run(["git", "-C", repo, "cat-file", "-e", "%s:%s" % (up, path)], capture_output=True, timeout=60)
+    return _git(repo, "show", "%s:%s" % (up, path)) if r.returncode == 0 else None
+
+
+def _copy_rev(text):
+    """-> the revision of a published copy, or None for no copy or one that does not parse."""
+    try:
+        rev = json.loads(text).get("rev") if text else None
+    except (ValueError, AttributeError):
+        return None
+    return rev if type(rev) is int else None
+
+
+def _read_store(store, now):
+    """-> (n, acts text, top revision, copy text): the acts and the whole copy of the store at ONE revision
+    (snapshot-rides-with-acts). An act that lands between the two reads moves the revision: read both again."""
+    import control_snapshot as SNAP
+    import control_settings as S
+    for _ in range(READ_TRIES):
+        try:
+            copy = SNAP.build(p=store, now=now)
+        except (S.SettingUnreadable, S.SettingMissing) as e:
+            raise C.Unreadable("the whole copy: %s" % e)
+        d = tempfile.mkdtemp(prefix="acts-export-")
+        try:
+            out = os.path.join(d, "acts.jsonl")
+            n = C.export_acts(out, p=store)
+            with open(out, encoding="utf-8") as f:
+                text = f.read()
+        finally:
+            for x in os.listdir(d):
+                os.unlink(os.path.join(d, x))
+            os.rmdir(d)
+        top = json.loads(text.rstrip("\n").rsplit("\n", 1)[-1])["rev"] if text else 0
+        if copy["rev"] == top:
+            return n, text, top, json.dumps(copy, sort_keys=True, indent=1, ensure_ascii=False) + "\n"
+    raise C.Unreadable("the store moved between the copy and the acts on %d reads in a row" % READ_TRIES)
 
 
 def _lost(old, new):
@@ -81,16 +122,18 @@ def _lost(old, new):
     return next((ln for ln in old.split("\n") if ln and ln not in have), None)
 
 
-def _commit(repo, up, text, msg):
-    """A commit on `up` with PATH set to `text`, built in a temporary index (touches-no-working-tree). -> sha."""
-    blob = _git(repo, "hash-object", "-w", "--stdin", inp=text).strip()
+def _commit(repo, up, files, msg):
+    """A commit on `up` with each path of `files` set to its text, built in a temporary index
+    (touches-no-working-tree). -> sha."""
+    blobs = {path: _git(repo, "hash-object", "-w", "--stdin", inp=text).strip() for path, text in files.items()}
     fd, idx = tempfile.mkstemp(prefix="acts-export-", suffix=".idx")
     os.close(fd)
     os.unlink(idx)
     try:
         env = {"GIT_INDEX_FILE": idx}
         _git(repo, "read-tree", up, env=env)
-        _git(repo, "update-index", "--add", "--cacheinfo", "100644,%s,%s" % (blob, PATH), env=env)
+        for path, blob in sorted(blobs.items()):
+            _git(repo, "update-index", "--add", "--cacheinfo", "100644,%s,%s" % (blob, path), env=env)
         tree = _git(repo, "write-tree", env=env).strip()
     finally:
         if os.path.exists(idx):
@@ -111,20 +154,10 @@ def _write_reading(reading, verdict, n, top, sha, now):
 def run(repo=REPO, store=None, reading=None, remote="origin", branch="main", dry=False, before_push=None, now=None):
     """One run. -> (exit code, lines). `before_push` (tests) is called before every push attempt."""
     now = time.time() if now is None else now
-    d = tempfile.mkdtemp(prefix="acts-export-")
     try:
-        out = os.path.join(d, "acts.jsonl")
-        try:
-            n = C.export_acts(out, p=store)
-        except (C.Unreadable, sqlite3.Error) as e:
-            return BLIND, ["COULD NOT LOOK: the control store %s: %s (nothing pushed)" % (store or C.db_path(), e)]
-        with open(out, encoding="utf-8") as f:
-            text = f.read()
-    finally:
-        for x in os.listdir(d):
-            os.unlink(os.path.join(d, x))
-        os.rmdir(d)
-    top = json.loads(text.rstrip("\n").rsplit("\n", 1)[-1])["rev"] if text else 0
+        n, text, top, copy = _read_store(store, now)
+    except (C.Unreadable, sqlite3.Error) as e:
+        return BLIND, ["COULD NOT LOOK: the control store %s: %s (nothing pushed)" % (store or C.db_path(), e)]
     if reading is None and not dry:
         try:
             reading = default_reading()
@@ -136,9 +169,10 @@ def run(repo=REPO, store=None, reading=None, remote="origin", branch="main", dry
             _fetch(repo, remote, branch)
             up = _git(repo, "rev-parse", "--verify", "-q", "%s/%s^{commit}" % (remote, branch)).strip()
             old = _published(repo, up)
+            old_rev = _copy_rev(_published(repo, up, SNAPSHOT))
         except GitFailed as e:
             return FAILED, ["FAILED: %s (nothing pushed)" % e]
-        if old == text:
+        if old == text and old_rev == top:
             if not dry:
                 _write_reading(reading, "unchanged", n, top, up, now)
             return OK, ["%d act(s) to rev %d: unchanged on %s/%s (%s)" % (n, top, remote, branch, up[:10])]
@@ -150,7 +184,8 @@ def run(repo=REPO, store=None, reading=None, remote="origin", branch="main", dry
         if dry:
             return OK, ["would push %d act(s) to rev %d onto %s/%s (%s)" % (n, top, remote, branch, up[:10])]
         try:
-            sha = _commit(repo, up, text, "control: acts export, %d act(s) to rev %d" % (n, top))
+            sha = _commit(repo, up, {PATH: text, SNAPSHOT: copy},
+                          "control: acts export, %d act(s) to rev %d, with the whole copy" % (n, top))
         except GitFailed as e:
             return FAILED, ["FAILED: %s (nothing pushed)" % e]
         if before_push:

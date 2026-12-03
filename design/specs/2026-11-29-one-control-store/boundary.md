@@ -178,7 +178,10 @@ The copy to SteveDesktop (his answer to decision 3):
 
 - **archmagi-sends-one-whole-copy.** At each act and each minute, `control_snapshot.py push` sends SteveDesktop one file
   that holds every setting, the store's revision and the time of the send. The file is written whole (a temp file,
-  then a rename), so a reader never reads half a copy.
+  then a rename), so a reader never reads half a copy. The same document (`control_snapshot.build`) also carries every
+  live switch of every scope with its `until` (`switches`) and the time of the last act (`last_act_at`); the acts
+  export lands it in git beside the acts (`design/specs/2026-11-19-control-acts-export/boundary.md`,
+  `snapshot-rides-with-acts`).
 - **a-stale-copy-stops-new-work-on-stevedesktop.** On SteveDesktop, the reader of the copy raises
   `SettingUnreadable` when the copy is missing, unreadable or older than `STALE_COPY_S`. The test lane there then starts
   no new work and writes one line that names the age of the copy. It never uses the old values.

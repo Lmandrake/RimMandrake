@@ -6,7 +6,10 @@
     "src/RimMandrake/rimflow/selftest_gemini_worker.py",
     "src/RimMandrake/rimflow/selftest_gemini_worker_slots.py",
     "src/RimMandrake/rimflow/selftest_gemini_worker_whole_jobs.py",
-    "design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md"
+    "design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md",
+    "src/RimMandrake/rimflow/selftest_gemini_worker_control_copy.py",
+    "src/RimMandrake/rimflow/control_copy.py",
+    "src/RimMandrake/rimflow/control_snapshot.py"
   ],
   "_why": "Work Desktop Gemini worker boundary promises"
 }

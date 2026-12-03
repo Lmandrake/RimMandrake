@@ -49,6 +49,7 @@ for _p in (HERE, UTILS):
 
 import boundary_check as BC  # noqa: E402
 import code_review_status as CRS  # noqa: E402
+import control_copy as CC  # noqa: E402
 import gemini_lane as GL  # noqa: E402
 import list_effect as LE  # noqa: E402
 import list_shape as LS  # noqa: E402
@@ -571,6 +572,7 @@ def _decode_door_snapshot(text, snap_path, now=None):
         held = sorted({r["mod"].strip() for r in raw_holds})
     else:
         raise DoorError("door snapshot owner_holds has invalid shape")
+    held, stops = _door_switches(data, held, time.time() if now is None else now)
 
     adv = data.get("advancing")
     if adv is None and isinstance(data.get("settings"), dict):
@@ -581,6 +583,7 @@ def _decode_door_snapshot(text, snap_path, now=None):
     return {
         "document": text,
         "held_mods": held,
+        "stops": stops,
         "advancing_mods": list(adv),
         "rev": rev,
         "sent_at": float(sent_at),
@@ -590,6 +593,36 @@ def _decode_door_snapshot(text, snap_path, now=None):
         "commit": None,
         "warning": None,
     }
+
+
+def _door_switches(data, owner_held, now):
+    """-> (held mods, stops) of a door copy: every mod with a live switch of any layer (owner holds and
+    `./pipe off <Mod>`, as mod_owner_hold.load reads them on Archmagi) and every live `all` switch. A copy from an
+    Archmagi build before the `switches` list reads `mod_switches` and `all_switches`. Raises DoorError."""
+    rows = data.get("switches")
+    if rows is not None:
+        try:
+            CC.switch_rows(data)
+        except CC.CopyRefused as exc:
+            raise DoorError("door snapshot: %s" % exc) from exc
+        live = [r for r in rows if CC.live(r, now)]
+        mods = {r["scope"][4:] for r in live if r["scope"].startswith("mod:")}
+        return sorted(mods | set(owner_held)), [r for r in live if r["scope"] == "all"]
+    ms, alls = data.get("mod_switches", {}), data.get("all_switches", [])
+    if not isinstance(ms, dict) or not isinstance(alls, list) or not all(isinstance(r, dict) for r in alls):
+        raise DoorError("door snapshot mod_switches or all_switches has invalid shape")
+    return sorted(set(owner_held) | {m for m in ms if m.strip()}), \
+        [r for r in alls if r.get("until") is None or (CC.number(r["until"]) and r["until"] > now)]
+
+
+def store_stop_line(ctrl):
+    """-> the STATUS.md line for a live `all` switch in the control read, or None when nothing stops new work."""
+    stops = ctrl.get("stops") or []
+    if not stops:
+        return None
+    return "control store stop: %s; no new work starts until it is lifted" % "; ".join(
+        "%s switch (%s layer, act %s): %s" % (r.get("scope"), r.get("layer"), r.get("act"), r.get("why"))
+        for r in stops)
 
 
 def _check_door_snapshot_age(now, sent_at):
@@ -613,6 +646,32 @@ def _read_replica_stamp(replica_path):
 
 
 def _read_git_control_state(repo, target_state, commit_sha=None, ephemeral=False):
+    """The control read from git: the whole copy (`snapshot.json`, read by control_copy.py) when the synced commit
+    holds one; a replay of acts.jsonl only for a commit from before the export wrote the copy. A copy that is present
+    and refused is a fault, never replaced by the replay."""
+    if os.path.lexists(os.path.join(repo, CC.SNAPSHOT_REL)):
+        try:
+            v = CC.view(CC.read_tree(repo))
+        except CC.CopyRefused as exc:
+            raise ControlReplicaError("git control copy refused: %s" % exc) from exc
+        sha = commit_sha
+        if sha is None and os.path.exists(os.path.join(repo, ".git")):
+            try:
+                sha = worker_git(repo, "rev-parse", "HEAD").decode("utf-8").strip()
+            except Exception as exc:
+                raise ControlReplicaError("cannot read synced HEAD commit: %s" % exc) from exc
+        last = v["last_act_at"] if v["last_act_at"] is not None else v["exported_at"]
+        return {
+            "held_mods": v["held_mods"],
+            "stops": v["stops"],
+            "advancing_mods": v["advancing"],
+            "rev": v["rev"],
+            "last_act_at": last,
+            "replica": None,
+            "commit": sha,
+            "source": "git",
+            "warning": None,
+        }
     import control_settings as CS
 
     replica_path, sha = build_control_replica(repo, target_state, commit_sha=commit_sha)
@@ -626,6 +685,7 @@ def _read_git_control_state(repo, target_state, commit_sha=None, ephemeral=False
     rev, last_act_at = _read_replica_stamp(replica_path)
     return {
         "held_mods": held,
+        "stops": [],
         "advancing_mods": list(advancing),
         "rev": rev,
         "last_act_at": last_act_at,
@@ -660,6 +720,7 @@ def read_control_state(repo=REPO, state_dir=None, commit_sha=None, held_mods_pat
             adv = data.get("advancing") if isinstance(data.get("advancing"), list) else None
             return {
                 "held_mods": holds,
+                "stops": [],
                 "advancing_mods": adv,
                 "replica": None,
                 "commit": commit_sha,
@@ -2540,6 +2601,14 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     if ctrl.get("warning"):
         write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
                      waiting_for_conductor=[ctrl["warning"]])
+    stop_line = store_stop_line(ctrl)
+    if stop_line:
+        write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
+                     waiting_for_conductor=[stop_line])
+        _write_where(state_dir, {"state": "store_stopped", "time": fmt_pacific(now), "ticket_in_hand": None,
+                                 "why": stop_line})
+        printer("gemini-worker: %s" % stop_line)
+        return {"action": "store_stopped", "message": stop_line}
     held_mods = ctrl["held_mods"]
     advancing_mods = ctrl["advancing_mods"]
     modset = _default_modset(repo) if advancing_mods is not None else None
@@ -3045,6 +3114,14 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     if ctrl.get("warning"):
         write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
                      waiting_for_conductor=[ctrl["warning"]], slots=slot_map_idle)
+    stop_line = store_stop_line(ctrl)
+    if stop_line:
+        write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
+                     waiting_for_conductor=[stop_line], slots=slot_map_idle)
+        _write_where(state_dir, {"state": "store_stopped", "time": fmt_pacific(now), "ticket_in_hand": None,
+                                 "why": stop_line})
+        printer("gemini-worker: %s" % stop_line)
+        return {"action": "store_stopped", "message": stop_line}
     held_mods = ctrl["held_mods"]
     advancing_mods = ctrl["advancing_mods"]
     modset = ms_reader() if advancing_mods is not None else None
@@ -3236,6 +3313,11 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                         write_status(repo, now_fn(), ticket_in_hand=None, claims_records=cur_claims,
                                      waiting_for_conductor=[ctrl_err], slots=slot_status_snapshot())
                         errors.append((slot_id, ctrl_err))
+                        return None
+                    stop_line = store_stop_line(cur_ctrl)
+                    if stop_line:
+                        write_status(repo, now_fn(), ticket_in_hand=None, claims_records=cur_claims,
+                                     waiting_for_conductor=[stop_line], slots=slot_status_snapshot())
                         return None
                     hm = cur_ctrl["held_mods"]
                     adv = cur_ctrl["advancing_mods"]
