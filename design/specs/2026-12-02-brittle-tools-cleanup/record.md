@@ -200,3 +200,24 @@ clean-up reads the forms that repeat.
   explicit line per file.
 - **Act then:** The Ignition csproj lists each file; no ticket (the explicit form is the house pattern).
 - **Tools:** `src/RimMandrake/Utils/dll_source_stamp.py`, `src/RimMandrake/Utils/publish.py`.
+
+### A flag that cites authority turns a helper's act into the owner's hold
+
+- **Form:** A tool reads a provenance flag as the identity of the actor, so a helper's routine act takes the strongest lock in the name of the owner.
+- **Seen:** 2026-12-02 evening. A helper ran `rimflow bridge take` with the `--per-ruling` flag that its brief gave. The
+  take was recorded as his OWNER hold and locked ArchSmall for every seat for 45 minutes. Reported by the run on
+  `RIMMANDRAKE_RUN_UNRUN_LIVE_CHECKS_OF_BRIDGE_REVIEW_FIXES`; not measured again.
+- **Cost:** A game locked against all work; the helper released it at once by hand.
+- **Act then:** Fixed in that run: a launched helper that passes only `--per-ruling` takes the bridge as its own seat.
+- **Tools:** `rimflow bridge take`, `owner_interaction.py`.
+
+Fixed: 3e299c94e408
+
+### A tool writes into a tree that is read-only by rule
+
+- **Form:** A tool resolves its output path from where it was started, so it writes into a tree that the rules call a read-only mirror.
+- **Seen:** 2026-12-02 evening. `load_session.py` wrote a file into `D:\Luke\dev\RimMandrake`. Reported by the same run,
+  which moved the file out; not measured again.
+- **Cost:** A stray file in the mirror; a later mirror sync can refuse or delete it.
+- **Act then:** One line on the bridge review's `polish.md`. No fix.
+- **Tools:** `load_session.py`.
