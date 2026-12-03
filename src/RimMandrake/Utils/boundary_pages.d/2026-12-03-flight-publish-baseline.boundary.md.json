@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-flight-publish-baseline/boundary.md",
+  "tests": "design/specs/2026-12-03-flight-publish-baseline/accept.py"
+}

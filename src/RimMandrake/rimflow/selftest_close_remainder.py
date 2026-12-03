@@ -53,18 +53,25 @@ class Led:
         self.path = os.path.join(self.dir, "events.jsonl")
         self.sha = subprocess.run(["git", "log", "origin/main", "-1", "--format=%H", "--", "src/RimMandrake/Utils/boundary_check.py"],
                                   cwd=REPO, capture_output=True, text=True, timeout=60).stdout.strip()
-        self.ok("file", ITEM, "--for", "BENCH", "--title", "the lane")
+        self.file(ITEM, "the lane")
         self.ok("start", ITEM)
         if spec:
             with open(os.path.join(self.items, ITEM + ".md"), "w") as f:
                 f.write(spec)
 
-    def cli(self, *args, unit=RUN, seat="BENCH"):
+    def file(self, iid, title, *args):
+        # Seed the ledger before taking the helper role that the close exercises.
+        self.ok("file", iid, "--for", "BENCH", "--title", title, *args, unit=None)
+
+    def cli(self, *args, unit=RUN, seat="BENCH", program=None):
         env = {k: v for k, v in os.environ.items()
-               if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID", "RM_ROLE_UNIT", "RIMFLOW_GITINDEX")}
+               if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID", "RM_ROLE_UNIT", "RIMFLOW_GITINDEX",
+                            "RM_FILING_PROGRAM")}
         env.update(RIMFLOW_LEDGER=self.path, RIMFLOW_ITEMS=self.items, RIMFLOW_SEAT=seat, AGENT_SEAT=seat)
         if unit:
             env["RM_ROLE_UNIT"] = unit
+        if program:
+            env["RM_FILING_PROGRAM"] = program
         r = subprocess.run([sys.executable, os.path.join(HERE, "cli.py"), *args, "--why", "selftest"], cwd=REPO, env=env,
                            capture_output=True, text=True, timeout=120)
         return r.returncode, r.stdout + r.stderr
@@ -132,27 +139,26 @@ def t_an_untested_spec_part_is_answered():
 def t_the_same_close_passes_after_the_remainder_is_filed():
     words = ("--evidence", "PASS 8/8; the boundary page is not built")
     led = Led()
-    led.ok("file", "RIMMANDRAKE_FIX_OTHER_FAULT_SEEN", "--for", "BENCH", "--title", "another fault", "--caused-by", ITEM)
+    led.file("RIMMANDRAKE_FIX_OTHER_FAULT_SEEN", "another fault", "--caused-by", ITEM)
     check(led.close(*words)[0] != 0, "filed: another ticket that the item caused is not its remainder")
-    led.ok("file", "RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE", "--for", "BENCH", "--title", "Remainder of %s: the page" % ITEM,
-           "--caused-by", ITEM)
+    led.file("RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE", "Remainder of %s: the page" % ITEM, "--caused-by", ITEM)
     rc, out = led.close(*words)
     check(rc == 0 and led.events("close", ITEM)[0].get("remainder") == "RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE",
           "filed: the same close passes and names it (rc %d %s)" % (rc, out[-200:]))
     led = Led()
-    led.ok("file", "RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE", "--for", "BENCH", "--title", "the page")
+    led.file("RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE", "the page")
     check(led.close(*words, "--remainder", "RIMMANDRAKE_NO_SUCH_ITEM_HERE")[0] != 0, "filed: --remainder with no such item is refused")
     check(led.close(*words, "--remainder", ITEM)[0] != 0, "filed: --remainder with the item itself is refused")
     check(not led.closed(), "filed: and the item is open")
     check(led.close(*words, "--remainder", "RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE")[0] == 0, "filed: --remainder lets it close")
     led = Led()
-    led.ok("file", "RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE", "--for", "BENCH", "--title", "the page")
+    led.file("RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE", "the page")
     check(led.close("--evidence", "PASS; the page is not built (RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE). The alarm is unwired.")[0] != 0,
           "filed: an id in one sentence does not hold the part of another")
     check(led.close("--evidence", "PASS; the page is not built (RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE)")[0] == 0,
           "filed: an id beside the part lets it close")
     led = Led()
-    led.ok("file", "RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE", "--for", "BENCH", "--title", "Remainder of it", "--caused-by", ITEM)
+    led.file("RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE", "Remainder of it", "--caused-by", ITEM)
     led.ok("drop", "RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE", "--reason", "not worth the touch: test")
     check(led.close(*words)[0] != 0, "filed: a dropped ticket is not a remainder")
     check(led.close(*words, "--remainder", "RIMMANDRAKE_WRITE_PAGE_FOR_THE_LANE")[0] != 0, "filed: --remainder with a dropped item is refused")
@@ -279,7 +285,7 @@ def t_a_run_end_files_the_remainder_its_report_declares_once():
         return json.loads(r.stdout)
 
     def runner(argv, **kw):
-        rc, out = led.cli(*argv[2:argv.index("--seat")], unit=RUN)
+        rc, out = led.cli(*argv[2:argv.index("--seat")], unit=RUN, program=kw["env"].get("RM_FILING_PROGRAM"))
         return subprocess.CompletedProcess(argv, rc, out, "")
     boom = []
     trap = lambda argv, **kw: boom.append(argv) or subprocess.CompletedProcess(argv, 0, '', '')     # noqa: E731

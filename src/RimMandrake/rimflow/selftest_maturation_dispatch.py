@@ -51,6 +51,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 
 import maturation as M              # noqa: E402
+import control as C                 # noqa: E402
 import role_launch as RL            # noqa: E402
 import maturation_dispatch as MD    # noqa: E402
 import detached_helper as DH        # noqa: E402
@@ -281,7 +282,8 @@ def main():
            "advance' (%s)" % rdx["mods"]["Pyrelands"]["decision"])
         restore(root, "Pyrelands", saved)
         ok(d["Graffiti"] == "not_offline" and d["PyrelandsMechanics"] == "not_offline",
-           "Graffiti (no record, the Designer) and Pyrelands Mechanics (intake) launch nothing")
+           "Graffiti (no record, the Designer) and Pyrelands Mechanics (intake) launch nothing (%s, %s)"
+           % (d["Graffiti"], d["PyrelandsMechanics"]))
         hp = os.environ.get("RM_OWNER_HOLD_FILE")
         gp = fixture_holds(["Graffiti"])
         try:
@@ -2807,10 +2809,8 @@ def priority_main():
 
 
 def fixture_holds(holds=()):
-    """Point mod_owner_hold.py at a temp file holding `holds` (RM_OWNER_HOLD_FILE). These checks are about dispatch, not
-    about which mods he holds today: read live, his 2026-11-18 Graffiti hold dropped Graffiti's row and turned the
-    "Graffiti ... launch nothing" check red (item RIMMANDRAKE_VOID_SYSTEM_KILLED_RUNS_NO_TRIAL_SPENT). The live list is
-    selftest_mod_owner_hold.py's."""
+    """Give mod_owner_hold.py the holds selected by this case. The suite also brings its own control store because
+    the hold reader merges both sources."""
     p = os.path.join(tempfile.mkdtemp(prefix="md_owner_hold_"), "mod_owner_hold.json")
     with open(p, "w") as f:
         json.dump({"holds": [{"mod": m, "date": "2026-11-18", "said": "fixture hold"} for m in holds]}, f)
@@ -2819,9 +2819,12 @@ def fixture_holds(holds=()):
 
 
 if __name__ == "__main__":
-    _hold_was = os.environ.get("RM_OWNER_HOLD_FILE")
+    _saved = {key: os.environ.get(key) for key in ("RM_OWNER_HOLD_FILE", "RM_CONTROL_DB", "RM_CONTROL_SNAPSHOT")}
     _hold_file = fixture_holds()
     try:
+        os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+        os.environ["RM_CONTROL_DB"] = C.init(os.path.join(os.path.dirname(_hold_file), "control.db"),
+                                           seed_settings=True)
         if "--priority" in sys.argv[1:]:
             sys.exit(priority_main())
         if "--cert-rerun" in sys.argv[1:]:
@@ -2859,8 +2862,9 @@ if __name__ == "__main__":
         rc = test_pilot_main() or rc
         sys.exit(ingame_main() or rc)
     finally:
-        if _hold_was is None:
-            os.environ.pop("RM_OWNER_HOLD_FILE", None)
-        else:
-            os.environ["RM_OWNER_HOLD_FILE"] = _hold_was
+        for key, value in _saved.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
         shutil.rmtree(os.path.dirname(_hold_file), ignore_errors=True)

@@ -482,9 +482,10 @@ def t_a_live_lease_of_another_run_stops_a_drop():
     holder; the holder's own drop, a drop with --despite-lease, and a principal's drop (no launched run) go on."""
     fresh("drop_under_lease")
     A, B = "rm-detached-bench-holder-probe", "rm-detached-bench-sweeper-probe"
+    # File from the fixture window. The two run identities start at the lease operations.
     for iid in ("HELD_BY_A_DROPPED_BY_B_PROBE_FIXTURE", "HELD_BY_A_DROPPED_BY_A_PROBE_FIXTURE",
                 "HELD_BY_A_SUPERSEDED_BY_B_PROBE_FIXTURE", "HELD_BY_A_DROPPED_BY_PRINCIPAL_PROBE_FIXTURE", "REPLACEMENT_PROBE_FIXTURE"):
-        ok("file", iid, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit=A)
+        ok("file", iid, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit="")
     for iid in ("HELD_BY_A_DROPPED_BY_B_PROBE_FIXTURE", "HELD_BY_A_DROPPED_BY_A_PROBE_FIXTURE",
                 "HELD_BY_A_SUPERSEDED_BY_B_PROBE_FIXTURE", "HELD_BY_A_DROPPED_BY_PRINCIPAL_PROBE_FIXTURE"):
         ok("claim", iid, seat="BENCH", role_unit=A)
@@ -511,7 +512,7 @@ def t_a_lapsed_lease_of_another_run_does_not_stop_a_drop():
     A, B = "rm-detached-bench-holder-probe", "rm-detached-bench-sweeper-probe"
     for iid in ("LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE", "LAPSED_THEN_SUPERSEDED_BY_B_PROBE_FIXTURE",
                 "REPLACEMENT_PROBE_FIXTURE"):
-        ok("file", iid, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit=A)
+        ok("file", iid, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit="")
     for iid in ("LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE", "LAPSED_THEN_SUPERSEDED_BY_B_PROBE_FIXTURE"):
         ok("claim", iid, seat="BENCH", role_unit=A, ttl=1)
     time.sleep(2.2)
