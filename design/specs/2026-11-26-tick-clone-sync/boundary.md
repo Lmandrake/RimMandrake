@@ -47,5 +47,9 @@ shard, and the clone moved only when some other landing from it happened to run.
   `maintenance.auto=false` into the clone's own config (`clone_pack.hold`), so no git command of the tick starts
   git's automatic packing inside the tick's 1 GB unit. The packing runs in `rm-clone-pack.timer`
   (`design/specs/2026-11-27-timer-clone-packing/boundary.md`).
+- **restore-deleted-names-a-git-fault.** `restore_deleted` returns `probe_result.value` when git looked (`[]` when no
+  missing file is put back) and `probe_result.could_not_look` with the cause when git fails (for example, a held
+  `index.lock` or an unreadable git directory). `sync_clone` prints that `could_not_look` in its reading instead of
+  reading the fault as zero missing files.
 
 Later lists beside this page: `polish.md` and `next_version.md` (none yet).

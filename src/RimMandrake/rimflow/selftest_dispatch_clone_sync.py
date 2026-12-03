@@ -277,6 +277,47 @@ def t_sync_clone_moves_past_a_deleted_file():
         fx.close()
 
 
+def t_restore_deleted_names_a_git_fault():
+    """restore_deleted tells 'nothing missing' (probe_result value([])) from a git failure (could_not_look), and
+    sync_clone names that failure in its reading when seat_sync refused."""
+    fx = Fixture("CloneSyncRestoreFaultFixture")
+    gone = "src/gone_locked.py"
+    try:
+        clean = MD.restore_deleted(fx.root)
+        ok(getattr(clean, "ok", None) is True and list(clean) == [],
+           "restore_deleted_names_a_git_fault: nothing missing is a looked empty list (%r)" % (clean,))
+        not_repo = os.path.join(fx.tmp, "not_a_repo")
+        os.makedirs(not_repo, exist_ok=True)
+        blind = MD.restore_deleted(not_repo)
+        ok(getattr(blind, "ok", None) is False and getattr(blind, "kind", None) == "could_not_look",
+           "restore_deleted_names_a_git_fault: a git failure returns could_not_look, never [] (%r)" % (blind,))
+        _peer_writes(fx, gone, "v1\n", "fixture: add file that goes missing under a lock")
+        fx.git(fx.root, "pull", "-q", "--ff-only", "origin", "main")
+        os.remove(os.path.join(fx.root, gone))
+        _peer_writes(fx, gone, "v2\n", "fixture: origin changes the missing file")
+        real_sync = MD.seat_sync
+        lock_path = os.path.join(fx.root, ".git", "index.lock")
+
+        def refuse_then_lock(root):
+            res = real_sync(root)
+            with open(lock_path, "w", encoding="utf-8") as fh:
+                fh.write("held\n")
+            return res
+
+        try:
+            MD.seat_sync = refuse_then_lock
+            got = MD.sync_clone(fx.root)
+        finally:
+            MD.seat_sync = real_sync
+            if os.path.exists(lock_path):
+                os.remove(lock_path)
+        print("     sync_clone (locked restore) -> %s" % got)
+        ok("restore_deleted: COULD NOT LOOK:" in got,
+           "restore_deleted_names_a_git_fault: sync_clone names the git failure instead of reading it as [] (%r)" % got)
+    finally:
+        fx.close()
+
+
 def main(argv):
     global MD
     if "--at" in argv:
@@ -290,6 +331,7 @@ def main(argv):
         t_sync_clone_moves_past_a_dirty_view()
         t_sync_clone_holds_before_it_fetches()
         t_sync_clone_moves_past_a_deleted_file()
+        t_restore_deleted_names_a_git_fault()
     finally:
         for k, v in saved.items():
             if v is not None:

@@ -33,8 +33,6 @@ not handled, and no fix is built.
   (`_one`): the restart fails with the wrong cause.
 - **an-unreadable-session-file.** A session file present but unreadable reads as no session: `transcript_for` falls
   back to the listing's fields, `_live_window` skips it, and the wake and the mode switch read no session id.
-- **an-unreadable-restart-schedule.** `dispatcher_schedule.json` (committed) unreadable reads `{}` (`_schedule`): no
-  seat is configured, so every restart reader answers "not served" (`handoff_drain` False, `drain_of` None).
 - **a-ledger-that-cannot-be-replayed.** `_ledger_unfiled` lets a `--ticket` through unchecked when `model.read()`
   raises.
 - **an-off-format-transcript-timestamp.** `_ts` reads a timestamp that is not ISO as None; `_turn_ended_since` then
@@ -53,5 +51,10 @@ not handled, and no fix is built.
   bridge is unreadable; on a measured free bridge it returns None.
 - **unreadable-shard-is-no-reading.** `work_since` returns `[]` when the seat has no shard, and None when the shard
   cannot be read or holds a line that is not JSON.
+- **unreadable-schedule-is-not-empty.** When the restart schedule or its control-store settings cannot be read,
+  `_schedule` and `peer_names` raise `ScheduleUnreadable` (apart from `{}` / `[]` for an empty schedule), transcript
+  readers (`tx_summary`, `cursor_scan`, `human_since_offset`, `unanswered`, `last_human`, `last_goodbye`) return `None`
+  instead of classifying a peer message with `peers=[]`, and CLI commands (`request`, `words`, `mode`, `last-reply`,
+  `status`) report the unreadable schedule instead of saying the seat is unconfigured or lacks a reset switch.
 
 Later lists beside this page: `polish.md` and `next_version.md` (none yet).

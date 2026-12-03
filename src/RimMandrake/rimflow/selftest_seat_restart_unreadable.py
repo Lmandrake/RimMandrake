@@ -111,19 +111,26 @@ try:
         check(got[0] == "unknown", "Linux with no /proc: unknown, not gone (%s)" % (got,))
         check(SR._proc_read(2 ** 22 + 12345)[0] == "gone", "Linux control: a pid that does not exist reads gone")
 
-    # _schedule() with a missing or corrupt control store must return {} (not raise SettingUnreadable)
+    # _schedule() with a missing or corrupt control store raises ScheduleUnreadable (never {} / []), while callers hold/fail-open cleanly
     keep_env = {k: os.environ.get(k) for k in ("RM_CONTROL_DB", "RM_SEAT_RESTART_SCHEDULE", "RM_UNDER_SELFTEST")}
     try:
         os.environ.pop("RM_SEAT_RESTART_SCHEDULE", None)
         os.environ.pop("RM_UNDER_SELFTEST", None)
         os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "missing.db")
-        check(SR._schedule() == {}, "_schedule: missing control store -> {} (no crash)")
+        sch, bad = getattr(SR, "_read_schedule", lambda: (SR._schedule(), None))()
+        check(sch is None and bool(bad), "_read_schedule: missing control store -> (None, why), never {} (%r)" % ((sch, bad),))
         bad_db = os.path.join(TMP, "corrupt.db")
         with open(bad_db, "w", encoding="utf-8") as fh:
             fh.write("not a sqlite db")
         os.environ["RM_CONTROL_DB"] = bad_db
-        check(SR._schedule() == {}, "_schedule: corrupt control store -> {} (no crash)")
-        check(SR.peer_names() == [], "peer_names: corrupt control store -> [] (tx_summary never crashes)")
+        sch2, bad2 = getattr(SR, "_read_schedule", lambda: (SR._schedule(), None))()
+        check(sch2 is None and bool(bad2), "_read_schedule: corrupt control store -> (None, why), never {} (%r)" % ((sch2, bad2),))
+        tx_p = os.path.join(TMP, "peer_only.jsonl")
+        with open(tx_p, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({"type": "user", "timestamp": "2026-12-02T10:00:00Z",
+                                 "origin": {"kind": "peer", "name": "CONDUCTOR"},
+                                 "message": {"role": "user", "content": '<cross-session-message from="CONDUCTOR">hi</cross-session-message>'}}) + "\n")
+        check(SR.tx_summary(tx_p) is None, "tx_summary: corrupt control store -> None (no crash, never peers=[])")
     finally:
         for k, v in keep_env.items():
             if v is None:

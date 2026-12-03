@@ -224,7 +224,11 @@ def talk_needs(lo, hi, cfg=None, now_paths=None):
     """-> (needs, cause, notes): his typed messages in [lo, hi) in the Conductor window's transcripts, read by the
     wake's own reader. (None, cause, notes) when nothing could be read; ([], None, notes) when he typed nothing."""
     import wake_words as WW
-    cfg = cfg if cfg is not None else _conductor_cfg()
+    if cfg is None:
+        try:
+            cfg = _conductor_cfg()
+        except Exception as e:                               # noqa: BLE001 - could not look, said by name
+            return None, "the restart schedule cannot be read (%s: %s)" % (type(e).__name__, e), []
     if not cfg:
         return None, "the restart schedule names no Conductor seat %s (seat_restart off?)" % SEAT, []
     try:
