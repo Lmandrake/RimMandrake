@@ -98,14 +98,19 @@ def decisions_at(store, sha):
                                  and SHA.fullmatch(done.get("repair_commit") or ""))
 
 
-def completed(store, sha, paths=None):
+def repair_covered_paths(store, sha):
     covered = set()
-    if not SHA.fullmatch(sha or ""):
-        return False
     for path in (store / sha).glob("covered-*.json"):
         record = read_record(path)
         if record and record.get("repair_commit") == sha:
             covered.update(record["paths"])
+    return covered
+
+
+def completed(store, sha, paths=None):
+    if not SHA.fullmatch(sha or ""):
+        return False
+    covered = repair_covered_paths(store, sha)
     for _, record, repaired in decisions_at(store, sha):
         covered.update(p for p, verdict in record["decisions"].items() if verdict["decision"] == "PASS" or repaired)
     return bool(covered) and (paths is None or set(paths) <= covered)
@@ -261,7 +266,7 @@ def read_fix(root, store, sha, paths, reader, repair=None):
     with (directory / "lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         pending = []
-        remaining = set(paths)
+        remaining = set(paths) - repair_covered_paths(store, sha)
         for path, record, repaired in decisions_at(store, sha):
             overlap = remaining & record["decisions"].keys()
             if overlap:

@@ -197,6 +197,40 @@ class ReaderTests(unittest.TestCase):
             (self.root / self.paths[1]).write_text("assert 'unpublished edit'")
             self.assertFalse(FR.current_completed(self.root, self.paths[1]))
 
+    def test_repair_coverage_skips_only_covered_paths(self):
+        code, test = self.paths
+        directory = self.store / self.sha
+        seal = "a" * 64
+        self.module.write_record(directory / ("covered-" + seal + ".json"), {
+            "decision_seal": seal, "repair_commit": self.sha, "paths": [test],
+        })
+        self.assertTrue(self.module.completed(self.store, self.sha, [test]))
+
+        def reader(packet):
+            self.assertEqual(packet["requested"], [code])
+            return "new-reader", {code: {"decision": "PASS"}}
+
+        self.read(reader)
+        self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
+
+    def test_repair_receipt_must_match_its_decision(self):
+        code = self.paths[0]
+        verdict = {p: {"decision": "PASS"} for p in self.paths}
+        verdict[code] = {"decision": "FIX", "case": "wrong output", "repair": "correct output"}
+        with self.assertRaisesRegex(self.module.CouldNotLook, "sealed finding"):
+            self.read(lambda _: ("new-reader", verdict))
+        record_path, = (self.store / self.sha).glob("*.json")
+        other = self.module.write_record(self.store / "other.json", {
+            "commit": self.sha, "session": "another-reader", "decisions": verdict,
+        })
+        self.git("commit", "--allow-empty", "-qm", "Publish a repair")
+        repair_sha = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", repair_sha)
+        self.module.write_record(record_path.with_suffix(".repair.json"), {
+            "decision_seal": other["seal_sha256"], "repair_commit": repair_sha,
+        })
+        self.assertFalse(self.module.completed(self.store, self.sha, [code]))
+
     def test_a_gap_keeps_its_file_unflagged(self):
         flag = "infrastructure/state/code_review/flags/BENCH.jsonl"
         (self.root / flag).parent.mkdir(parents=True)
@@ -350,6 +384,8 @@ def main():
         t_only_a_sealed_decision_counts(),
         ReaderTests("test_a_fix_cannot_be_read_in_its_maker_session"),
         t_a_second_fix_ends_the_read(),
+        ReaderTests("test_repair_coverage_skips_only_covered_paths"),
+        ReaderTests("test_repair_receipt_must_match_its_decision"),
         ReaderTests("test_a_gap_keeps_its_file_unflagged"),
         ReaderTests("test_a_gap_repair_demonstrates_red_before_publishing"),
         ReaderTests("test_blind_provider_refuses_a_tool_result"),
