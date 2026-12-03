@@ -64,7 +64,10 @@ def set_terrain(rgb):
     TERRAIN = tuple(int(c) for c in rgb)
 
 DB = Path(GP.DUMP_ROOT) / "defs.sqlite"
-VANILLA_TEX = Path("/mnt/d/Luke/dev/RimMandrake/observed/inventory/bundle_textures/ludeon.rimworld.core")
+# The vanilla human and rat art (extract_bundle_textures.py cache). Archmagi reads its mirror; another machine (SteveDesktop
+# has no D:\Luke) names its own copy of the five files in RM_VANILLA_TEX.
+VANILLA_TEX = Path(os.environ.get("RM_VANILLA_TEX", "").strip()
+                   or "/mnt/d/Luke/dev/RimMandrake/observed/inventory/bundle_textures/ludeon.rimworld.core")
 TIERS = [(32, "normal play"), (18, "zoomed out")]   # secondary tiers (full strip only)
 ZOOM_MIN, ZOOM_MAX = 128, 256   # primary scene px/cell: the art near native, clamped
 SCENE_PPC = 64            # the human-for-scale scene: RimWorld's own 64 px per cell texture ratio
