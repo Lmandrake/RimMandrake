@@ -126,7 +126,27 @@ def main() -> int:
         never = D.fit(compact, t / "raw_s.png", t / "raw_n.png", t / "fit2",
                       truth=lambda *a: {"verdict": "FLAG", "severity": 1})
         check("fit says NO_SCALE_PASSES when no scale passes", never["verdict"] == "NO_SCALE_PASSES", never)
+        high_east, tall_raw = t / "High_east.png", t / "tall.png"
+        high = Image.new("RGBA", (100, 100))
+        ImageDraw.Draw(high).rectangle((25, 30, 74, 59), fill=(100, 120, 140, 255))
+        high.save(high_east)
+        tall = Image.new("RGBA", (20, 100), (100, 120, 140, 255))
+        tall.save(tall_raw)
+        fitted = D.fit(high_east, tall_raw, tall_raw, t / "fit_high",
+                       truth=lambda *a: {"verdict": "ok"})
+        boxes = [D.solid_box(Image.open(fitted["files"][f])) for f in ("south", "north")]
+        check("fit keeps tall redraws above the east bottom row",
+              all(box[3] == 60 and box[1] == 0 for box in boxes), boxes)
         import facing_regen as FR
+        old_north = t / "old_north.png"
+        high.save(old_north)
+        regenerated = FR.conform(
+            {"files": {"north": str(old_north)}, "silhouette": {
+                "east": {"h": 0.98, "bottom": 0.99}, "north": {"cx": 0.5}}},
+            "north", t / "regen", raw=tall_raw)
+        box = D.solid_box(Image.open(regenerated))
+        check("conform fits the whole tall redraw above the east feet",
+              box == (40, 1, 60, 99), box)
         check("facing_regen advises the diagonal method for a long low side view",
               "diagonal_front_back.py" in FR.long_body_hint({"files": {"east": str(long_low)}}))
         check("facing_regen advises it for a fish plan", "plan fish" in FR.long_body_hint(

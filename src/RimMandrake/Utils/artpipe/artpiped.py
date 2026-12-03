@@ -2234,7 +2234,7 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
                 job_name=display_name)
             if made.not_run:
                 return {"id": job_id, "channel": "codex", "status": "failed", "cost_usd": 0.0,
-                        "worker_status": COULD_NOT_START, "validator": "not_run",
+                        "worker_status": COULD_NOT_START, "validator": "not_run", "door_outcome": made.outcome,
                         "note": f"no picture asked for: {made.outcome or made.kind}: {(made.err or '')[-400:].strip()}"}
             code, out, err, elapsed, timed_out = made.code, made.out, made.err, made.elapsed, made.timed_out
             elapsed_total += elapsed
@@ -2309,7 +2309,7 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
 
     result = {"id": job_id, "channel": "codex", "elapsed_s": elapsed_total,
               "attempt_elapsed_s": last_attempt_elapsed, "mode": subcmd,
-              "timed_out": timed_out, "meter_before": meter_before,
+              "timed_out": timed_out, "door_outcome": made.outcome, "meter_before": meter_before,
               "meter_after": meter_after, "daemon_attempts": attempts,
               "attempt_log": attempt_log, "no_image_retries": no_image_retries,
               "firm_retry_prompt": firm_prompt_used,
@@ -3222,6 +3222,10 @@ def main(argv=None) -> int:
     last_meter_refresh = 0.0
     last_housekeeping = time.monotonic()
     last_preflight = 0.0
+    # A readable sign-in file can still be revoked. After AUTH, only a job
+    # claimed after the ready recheck can confirm recovery.
+    auth_probe_required = False
+    auth_probe = None
 
     try:
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -3229,7 +3233,7 @@ def main(argv=None) -> int:
                 if not stop_event.is_set():
                     while len(futures) < args.workers:
                         codex_in_flight = sum(1 for _, ch, _r in futures.values() if ch == "codex")
-                        current_codex_n = detector.current_n(args.workers)
+                        current_codex_n = 1 if auth_probe_required else detector.current_n(args.workers)
 
                         def _claim_blocked(ch, _in_flight=codex_in_flight, _cap=current_codex_n):
                             if ch == "gemini":
@@ -3281,6 +3285,8 @@ def main(argv=None) -> int:
                                     f"cross-process spend landed in between) — returned "
                                     f"to pending/, never run unreserved")
                                 break
+                        if ch == "codex" and auth_probe_required:
+                            auth_probe = job_path
                         mode = _mode_of(job_path)
                         timeout_s = (args.gemini_timeout if ch == "gemini"
                                      else (args.timeout_edit if mode == "edit"
@@ -3355,7 +3361,11 @@ def main(argv=None) -> int:
                     job_path, ch, reserved_usd = futures.pop(fut)
                     try:
                         result = fut.result()
+                        if result.get("door_outcome") == "AUTH":
+                            auth_probe_required = True
                         if result.get("worker_status") == COULD_NOT_START:
+                            if job_path == auth_probe:
+                                auth_probe = None
                             # Retryable: no picture was asked for. Back to pending/ with no attempt spent, and the
                             # codex channel goes off until the housekeeping ready check passes (every
                             # PREFLIGHT_RECHECK_S while codex jobs wait), so a dead login fails no job.
@@ -3386,6 +3396,15 @@ def main(argv=None) -> int:
                                   "cost_usd": 0.0, "worker_status": "daemon_error",
                                   "validator": "not_run",
                                   "note": f"process_job raised: {type(exc).__name__}: {exc}"}
+                    if job_path == auth_probe:
+                        auth_probe = None
+                        outcome = result.get("door_outcome")
+                        if outcome == "ANSWERED" or (outcome is None and result.get("status") == "ok"):
+                            auth_probe_required = False
+                        else:
+                            codex_ok = False
+                            last_preflight = time.monotonic()
+                            console_obj.mark_codex_channel_disabled()
                     finalize_job(job_path, result, args.done_dir, args.failed_dir,
                                  args.active_dir, args.throughput_log, detector,
                                  gemini_budget, args.workers, reserved_usd,

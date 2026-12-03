@@ -227,7 +227,8 @@ def fit(east: Path, south: Path, north: Path, out: Path, plan: str | None = None
     for f, p in (("south", south), ("north", north)):
         im = alpha_clean(Image.open(p))
         bodies[f] = im.crop(solid_box(im))
-    base = {f: min(e.width * 0.977 / b.width, e.height * 0.977 / b.height) for f, b in bodies.items()}
+    max_height = min(e.height * 0.977, ebox[3])
+    base = {f: min(e.width * 0.977 / b.width, max_height / b.height) for f, b in bodies.items()}
     steps = [x / 100 for x in range(100, 29, -2)]
     best = None
     with tempfile.TemporaryDirectory() as td:

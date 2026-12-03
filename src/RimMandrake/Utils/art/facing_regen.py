@@ -168,16 +168,17 @@ def conform(row, facing, out: Path, raw: Path | None = None) -> Path:
     other = "south" if facing == "north" else "north"
     oc = out / "candidates" / Path(row["files"].get(other, "") or "x").name
     anchor = (L.measure_file(oc) if oc.exists() else None) or row["silhouette"].get(other) or row["silhouette"][facing]
-    th = max(1, round(target_ratio(row, facing) * e["h"] * H))
+    bottom = max(1, min(H - 1, round(e["bottom"] * H)))
+    top_margin = int(bottom > 1)
+    th = min(bottom - top_margin, max(1, round(target_ratio(row, facing) * e["h"] * H)))
     tw = max(1, round(src.width * th / src.height))
     if tw > W - 2:                                  # never wider than the canvas
         tw, th = W - 2, max(1, round(src.height * (W - 2) / src.width))
     small = src.convert("RGBa").resize((tw, th), Image.LANCZOS).convert("RGBA")
-    bottom = min(H - 1, round(e["bottom"] * H))      # feet row = the EAST view's (the creature must not drop when it turns)
     cx = anchor["cx"] if abs(anchor["cx"] - 0.5) > L.CENTRE_KEEP else 0.5      # centred, unless deliberately offset
     x = round(cx * W - tw / 2)
     x = max(1, min(W - tw - 1, x))
-    y = max(1, bottom - th)
+    y = bottom - th
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     canvas.alpha_composite(small, (x, y))
     a = canvas.getchannel("A").point(lambda v: 0 if v < 8 else v)   # strip sub-visible dust

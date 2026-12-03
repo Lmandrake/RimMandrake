@@ -3813,13 +3813,23 @@ def test_dead_login_is_tried_once_per_interval_and_recovers():
     and renders when the login answers again."""
     with tempfile.TemporaryDirectory() as td:
         q = Queue(Path(td))
-        for i in range(4):
-            make_job(q.pending, f"j{i}", q.reference, channel="codex")
-        dead = {f"j{i}": "dead_login" for i in range(4)}
-        proc, log = _start(q, dead)
+        make_job(q.pending, "j0", q.reference, channel="codex", priority=0)
+        dead = {f"j{i}": {"behavior": "dead_login", "sleep_s": 0.3} for i in range(4)}
+        timeline = q.root / "timeline.jsonl"
+        proc, log = _start(q, dead, "--workers", "3", ARTPIPE_MOCK_TIMELINE=str(timeline))
         try:
             ok("dead login: the channel goes off", _until(lambda: "codex channel disabled" in log.read_text()))
-            time.sleep(2.5)
+            for i in range(1, 4):
+                make_job(q.pending, f"j{i}", q.reference, channel="codex", priority=i)
+
+            def attempts():
+                return [json.loads(line) for line in timeline.read_text().splitlines()]
+
+            ok("dead login: recheck tries a waiting job", _until(lambda: len(attempts()) >= 2), log.read_text())
+            time.sleep(1.0)
+            starts = sorted(row["start"] for row in attempts())
+            ok("dead login: at most one call starts per recheck interval with three workers",
+               all(b - a >= 0.5 for a, b in zip(starts, starts[1:])), starts)
             ok("dead login: no job failed", not any(q.failed.iterdir()), list(q.failed.iterdir()))
             (q.root / "control.json").write_text(json.dumps({k: "ok" for k in dead}))
             ok("dead login: all four render once it answers", _until(
