@@ -1114,6 +1114,7 @@ def t_the_slot_allocator_reads_the_store(tmp):
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
             patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
         os.environ.pop("RM_SLOT_RULES", None)
+        os.environ.pop("RM_POOL_FLOOR_GB", None)
         # Missing rows -> stop cleanly (never fall back to fallback_n or defaults).
         refused(S.SettingMissing, lambda: SA.load_rules(), "slot_allocator.")
         refused(SC.FloorUnreadable, lambda: SC.pool_floor_bytes(), "slot_allocator.ops.disk_brake_free_gb")
