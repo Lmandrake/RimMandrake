@@ -81,10 +81,17 @@ TARGET_FLAG_RATE = 0.05  # vanilla's own flag rate (animal level, S or N or N:S;
 FEET_PLANS = ("quadruped", "biped", "flyer")   # plans whose legs are visible as separate feet in a ground-camera view
 FACES = ("east", "south", "north", "west")
 FEET_TOL = 0.03          # ground-camera S/N feet row (silhouette bottom, canvas fraction) within this of the same picture's east
+VISIBLE_ALPHA = 16       # a pixel under this alpha cannot be seen: a seat neither budgets room for it nor saves it at the edge
 CENTRE_KEEP = 0.05       # a S/N centred further than this from the canvas middle is a deliberate offset: kept, not re-centred
 
 
 # ───────────────────────────────────────────────────────── measurement ──
+
+def visible_box(img):
+    """(x0, y0, x1, y1) of every pixel at or over VISIBLE_ALPHA, of any run length (a thin row the silhouette skips
+    counts); None when nothing shows. An invisible halo (FaaVariant, alpha under 8 out to the canvas edge) is not in it."""
+    return img.convert("RGBA").getchannel("A").point(lambda v: 255 if v >= VISIBLE_ALPHA else 0).getbbox()
+
 
 def silhouette(img) -> dict | None:
     """Opaque bbox of an RGBA image as canvas fractions. None when nothing is opaque."""
@@ -848,7 +855,7 @@ def reseat(img, east: dict, keep_offset: float = CENTRE_KEEP):
     im = img.convert("RGBA")
     sil = silhouette(im)
     W, H = im.size
-    bx0, by0, bx1, by1 = im.getchannel("A").getbbox()  # every pixel of any alpha: the clamp keeps thin rows the silhouette skips
+    bx0, by0, bx1, by1 = visible_box(im)  # every visible pixel: the clamp keeps thin rows the silhouette skips
     dy = round(east["bottom"] * H) - (sil["y1"] + 1)
     dy = max(-by0, min(H - by1, dy))
     kept = abs(sil["cx"] - 0.5) > keep_offset
@@ -871,11 +878,28 @@ def rescale(img, s: float, east: dict | None = None):
     big = im.convert("RGBa").resize((nw, nh), Image.LANCZOS).convert("RGBA")
     ax, ay = (sil["x0"] + sil["x1"] + 1) / 2, sil["y1"] + 1          # anchor in source px
     ox, oy = round(ax - ax * s), round(ay - ay * s)
-    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    out.paste(big, (ox, oy))                       # a plain paste: the transparent margin replaces, never blends
-    if east and silhouette(out):
-        out, _ = reseat(out, east)
-    return out
+    if not east:
+        out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        out.paste(big, (ox, oy))                   # a plain paste: the transparent margin replaces, never blends
+        return out
+    # seat on a padded canvas, then crop: a picture standing high and enlarged would lose its top rows at the canvas
+    # edge before the seat moved it down (dessicated_nautilant north, 2026-12-03). The seat's clamp still keeps every
+    # pixel of any alpha inside the final canvas when it can.
+    P = max(nw, nh)
+    pad = Image.new("RGBA", (W + 2 * P, H + 2 * P), (0, 0, 0, 0))
+    pad.paste(big, (ox + P, oy + P))
+    sil2 = silhouette(pad)
+    if not sil2:
+        return pad.crop((P, P, P + W, P + H))
+    bx0, by0, bx1, by1 = visible_box(pad)
+    dy = round(east["bottom"] * H) + P - (sil2["y1"] + 1)
+    dy = max(P - by0, min(P + H - by1, dy)) if by1 - by0 <= H else dy
+    kept = abs((sil2["x0"] + sil2["x1"] + 1) / 2 - P - W / 2) > CENTRE_KEEP * W   # as reseat: a deliberate offset stays
+    dx = 0 if kept else round(P + W / 2 - (sil2["x0"] + sil2["x1"] + 1) / 2)
+    dx = max(P - bx0, min(P + W - bx1, dx)) if bx1 - bx0 <= W else dx
+    out = Image.new("RGBA", pad.size, (0, 0, 0, 0))
+    out.paste(pad, (dx, dy))
+    return out.crop((P, P, P + W, P + H))
 
 
 def seat_row(r) -> float:
@@ -884,9 +908,26 @@ def seat_row(r) -> float:
     row every facing can reach, and east/west are translated down to it too (shift-only, the side view's pixels
     untouched). Without this a clamped reseat never clears and every rerun of fix repeats it."""
     e = r["silhouette"]["east"]
-    need = [r["silhouette"][f]["h"] * (x["scale"] if x["action"] == "rescale" else 1.0)
+    need = [_reach(r, f) * (x["scale"] if x["action"] == "rescale" else 1.0)
             for f, x in r["fixes"].items() if x["action"] in ("rescale", "reseat") and f in r["silhouette"]]
     return min(1.0, max([e["bottom"]] + need))
+
+
+def _reach(r, f) -> float:
+    """Canvas fraction from the top of facing f's visible pixels (visible_box) down to its silhouette's feet row: a faint
+    crown or fringe under the silhouette's alpha threshold needs room too, else the seat's clamp stands the facing low
+    (FalumpasetE north, 2026-12-03). Without a readable file: the silhouette's height."""
+    s = r["silhouette"][f]
+    p = (r.get("files") or {}).get(f)
+    if not p or "y1" not in s:
+        return s["h"]
+    from PIL import Image
+    try:
+        with Image.open(p) as im:
+            box = visible_box(im)
+    except OSError:
+        return s["h"]
+    return max(s["h"], (s["y1"] + 1 - box[1]) / s["H"]) if box else s["h"]
 
 
 def fix(rows, defs, out_dir: Path, owner_said: str | None, dry_run: bool, by_card: str | None = None) -> list[dict]:
@@ -921,7 +962,7 @@ def fix(rows, defs, out_dir: Path, owner_said: str | None, dry_run: bool, by_car
             with Image.open(src) as im:
                 if x["action"] == "drop":                   # side view: vertical shift only, keep its x
                     sil = silhouette(im.convert("RGBA"))
-                    by1 = im.convert("RGBA").getchannel("A").getbbox()[3]     # any alpha: a thin bottom row is never cut
+                    by1 = visible_box(im)[3]     # every visible pixel: a thin bottom row is never cut
                     dy = max(0, min(sil["H"] - by1, round(t * sil["H"]) - (sil["y1"] + 1)))
                     out = Image.new("RGBA", im.size, (0, 0, 0, 0))
                     out.paste(im.convert("RGBA"), (0, dy))

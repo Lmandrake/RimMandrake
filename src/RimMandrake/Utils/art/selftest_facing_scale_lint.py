@@ -119,9 +119,20 @@ def main() -> int:
     up, _ = F.reseat(tall, {"bottom": 0.80})            # asks 30 px up; only 26 rows are free
     a0, a1 = np.asarray(tall)[:, :, 3], np.asarray(up)[:, :, 3]
     check(int((a1 > 0).sum()) == int((a0 > 0).sum()) and int(a1.sum()) == int(a0.sum()),
-          "reseat clips no pixel of any alpha (thin top rows kept)", (int((a0 > 0).sum()), int((a1 > 0).sum())))
+          "reseat clips no visible pixel (thin top rows kept)", (int((a0 > 0).sum()), int((a1 > 0).sum())))
     rr = F.rescale(legged(90, 90), 0.5, east)
     check(abs(F.silhouette(rr)["bottom"] - east["bottom"]) < 0.006, "rescale(east=) seats the feet on east's row")
+    # a picture standing high, enlarged and then seated lower: no row may be cut at the canvas top before the seat
+    # moves it down (dessicated_nautilant north, 2026-12-03: its shell tip came out flat)
+    from PIL import Image as _I
+    hi_src = _I.new("RGBA", (200, 200), (0, 0, 0, 0))
+    hi_src.paste(legged(80, 150), (0, -40), legged(80, 150))             # a body standing 40 px above the floor
+    low_east = F.silhouette(legged(150, 60))                                # east stands on the floor (row 190)
+    up = F.rescale(hi_src, 1.15, low_east)
+    a0, a1 = F.silhouette(hi_src), F.silhouette(up)
+    check(abs(a1["h"] - a0["h"] * 1.15) < 0.02 and abs(a1["bottom"] - low_east["bottom"]) < 0.006,
+          "rescale(east=) enlarges a high-standing picture whole, then seats it (nothing cut at the top)",
+          (a0["h"], a1["h"], a1["bottom"], low_east["bottom"]))
     # lint rule: FEET_TOL
     check(F.FEET_TOL == 0.03, "feet-row tolerance is 3% of the canvas")
 
@@ -220,6 +231,35 @@ def main() -> int:
     check(abs(F.seat_row(row) - 0.97) < 1e-9, "seat_row: a too-tall north drags the shared row down", F.seat_row(row))
     row["silhouette"]["north"]["h"] = 0.4
     check(F.seat_row(row) == 0.70, "seat_row: east's own row when every facing can reach it", F.seat_row(row))
+    # a faint top (alpha under the silhouette's threshold: a crown, a fringe) needs room too: budgeted on the
+    # silhouette alone, the enlarged north was clamped 3 px under the shared row (FalumpasetE north, 2026-12-03)
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        fr = legged(80, 120)                                                  # body rows 70..190
+        from PIL import ImageDraw as _D
+        _D.Draw(fr).rectangle([70, 30, 129, 69], fill=(120, 80, 40, 60))   # 40 faint rows above the body
+        fp = Path(td) / "x_north.png"
+        fr.save(fp)
+        e190 = F.silhouette(legged(150, 60))
+        row = {"silhouette": {"east": e190, "north": F.silhouette(fr)}, "files": {"north": str(fp)},
+               "fixes": {"north": {"action": "rescale", "scale": 1.21}}}
+        t = F.seat_row(row)
+        seated = F.silhouette(F.rescale(fr, 1.21, {"bottom": t}))
+        reach = (191 - 30) * 1.21 / 200                                      # faint top to feet, enlarged
+        check(t >= reach - 1e-9 and abs(seated["bottom"] - t) < 0.006, "seat_row: a faint top's room is budgeted, "
+              "so the enlarged north stands whole on the shared row", (t, reach, seated["bottom"]))
+        # an invisible halo (alpha 4) is no room to budget and no pixel to save: it must not move the shared row or
+        # the seat (FaaVariant north and east, 2026-12-03: a halo dragged S/N 12 px under an east that could not follow)
+        halo = legged(80, 120)
+        _D.Draw(halo).rectangle([20, 2, 179, 69], fill=(120, 80, 40, 4))
+        hp = Path(td) / "h_north.png"
+        halo.save(hp)
+        row_h = {"silhouette": {"east": e190, "north": F.silhouette(halo)}, "files": {"north": str(hp)},
+                 "fixes": {"north": {"action": "rescale", "scale": 1.21}}}
+        th = F.seat_row(row_h)
+        sh = F.silhouette(F.rescale(halo, 1.21, {"bottom": th}))
+        check(th == e190["bottom"] and abs(sh["bottom"] - th) < 0.006, "seat_row and rescale: an invisible halo "
+              "neither drops the shared row nor stands the facing low", (th, e190["bottom"], sh["bottom"]))
     tall = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
     tall.paste(legged(60, 190), (0, -5))                 # spans rows 0..190: cannot rise to 0.70
     rt = F.silhouette(F.reseat(tall, {"bottom": 0.97})[0])
