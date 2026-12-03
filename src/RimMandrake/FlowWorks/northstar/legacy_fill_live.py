@@ -54,6 +54,15 @@ def judge(q, fallback_on):
     return ("PASS" if ok else "FAIL"), "MOD", ""
 
 
+def exit_code(rows):
+    """0 all PASS, 1 any FAIL, 2 empty or any UNMEASURED (with no FAIL)."""
+    if not rows:
+        return 2
+    if any(r.get("status") == "FAIL" for r in rows):
+        return 1
+    return 0 if all(r.get("status") == "PASS" for r in rows) else 2
+
+
 def reload_row(B, V, row, trench):
     """LF_reload_trench_not_reread (A1): the OFF case left channel terrain at D=0 on `trench` -- exactly what the pre-flag
     rehydration re-read as an excavation on every load. Save, load, read again: the square is still D=0 and the map's
@@ -72,17 +81,17 @@ def reload_row(B, V, row, trench):
     except Exception as ex:  # noqa: BLE001
         sv["wait_saved"] = str(ex)[:200]
     ld = B.call("rimworld/load_game_ready", saveName=name, timeoutMs=240000) or {}
-    V._wait_playing(B, leave_s=0)
+    ok_play, _ = V._wait_playing(B, leave_s=0)
     d1, n1, t1 = depth(), count(), terr()
     det = {"save": name, "depth": [d0, d1], "excavatedCellCount": [n0, n1], "terrain": [t0[:120], t1[:120]],
-           "saved": sv.get("success"), "loaded": ld.get("success")}
-    if sv.get("success") is not True or ld.get("success") is not True or None in (d0, d1, n0, n1):
+           "saved": sv.get("success"), "loaded": ld.get("success"), "playing": ok_play}
+    if sv.get("success") is not True or ld.get("success") is not True or not ok_play or None in (d0, d1, n0, n1):
         row("LF_reload_trench_not_reread", "UNMEASURED", "HARNESS", dict(det, why="save/load failed or a read came back empty"))
         return 2
-    if "RM_Channel_" not in t0:
+    if "RM_Channel_" not in t0 or d0 != 0:
         row("LF_reload_trench_not_reread", "UNMEASURED", "SITE", dict(det, why="no channel terrain at D=0 to tempt the rehydration"))
         return 2
-    ok = d0 == 0 and d1 == 0 and n1 == n0
+    ok = d1 == 0 and n1 == n0
     row("LF_reload_trench_not_reread", "PASS" if ok else "FAIL", "MOD", det)
     return 0 if ok else 1
 
@@ -136,25 +145,33 @@ def main():
     if [r for r in site_rows if r.get("status") not in (None, "PASS")]:
         row("LF_fallback_hands_back_ground", "UNMEASURED", "SITE", {"why": "site not prepared", "site": site_rows[:2]})
         return 2
-    rc = 0
     try:
         for rid, on, cell in (("LF_fallback_hands_back_ground", True, (ox + 3, oz + 5)),
                               ("LF_fallback_off_leaves_trench", False, (ox + 7, oz + 5))):
-            sset("legacyFillFallbackEnabled", on)
+            sr = sset("legacyFillFallbackEnabled", on)
+            if sr.get("success") is not True:
+                row(rid, "UNMEASURED", "HARNESS",
+                    {"setting": on, "cell": cell, "why": "legacyFillFallbackEnabled set refused: %s" % str(sr)[:160]})
+                continue
             rep = (B.call("jawa/static_call", type=LPROOF, method="ProofLegacyFill", args="%d,%d" % cell, _answer=True) or {}).get("result")
             q = parse(rep)
             st, cls, why = judge(q, on)
             row(rid, st, cls, {"report": rep, "setting": on, "cell": cell, "why": why})
-            rc = max(rc, {"PASS": 0, "FAIL": 1}.get(st, 2))
         if not a.skip_reload:
-            rc = max(rc, reload_row(B, V, row, (ox + 7, oz + 5)))
+            reload_row(B, V, row, (ox + 7, oz + 5))
     finally:
-        sset("legacyFillFallbackEnabled", before)
+        try:
+            sset("legacyFillFallbackEnabled", before)
+        except Exception as ex:  # noqa: BLE001
+            print("RESTORE legacyFillFallbackEnabled failed: %s" % ex, flush=True)
         # leave the plot pristine: the OFF square is a trench at D=0 by design; repaint it Soil
-        B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,1,1" % (ox + 7, oz + 5))
+        try:
+            B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,1,1" % (ox + 7, oz + 5))
+        except Exception as ex:  # noqa: BLE001
+            print("CLEANUP repaint Soil failed: %s" % ex, flush=True)
         res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
         save()
-    return rc
+    return exit_code(rows)
 
 
 if __name__ == "__main__":
