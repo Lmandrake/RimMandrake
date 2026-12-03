@@ -51,8 +51,10 @@ import boundary_check as BC  # noqa: E402
 import code_review_status as CRS  # noqa: E402
 import gemini_lane as GL  # noqa: E402
 import list_effect as LE  # noqa: E402
+import list_shape as LS  # noqa: E402
 import model as rim_model  # noqa: E402
 import start_check as SC  # noqa: E402
+import test_process as TP  # noqa: E402
 import time_budget  # noqa: E402
 
 PAC_TZ = ZoneInfo("America/Los_Angeles")
@@ -185,7 +187,10 @@ def latest_ticket_event_ts(events, ticket_id):
     for ev in events:
         if ev.get("id") != ticket_id:
             continue
-        if ev.get("event") not in ("file", "spawn", "provider", "effect", "needs", "unblock", "unwait", "retarget", "reclaim", "live"):
+        if ev.get("event") not in (
+            "file", "spawn", "provider", "effect", "shape",
+            "needs", "unblock", "unwait", "retarget", "reclaim", "live",
+        ):
             continue
         ts = parse_iso(ev.get("ts"))
         if ts is not None and (latest is None or ts > latest):
@@ -409,6 +414,8 @@ def resolve_door_cmd(door_cmd=None):
             raise DoorError("could not parse GEMINI_WORKER_DOOR_CMD: %s" % exc) from exc
     if os.environ.get("RM_DOOR_NO_LIVE_READS") == "1":
         raise DoorError("live Archmagi door disabled under RM_DOOR_NO_LIVE_READS=1")
+    if TP.under_test():
+        raise DoorError("live Archmagi door disabled under test process")
     return list(DEFAULT_DOOR_CMD)
 
 
@@ -1343,12 +1350,54 @@ def _default_modset(repo=REPO):
     return found
 
 
+_LIST_EFFECT_CLOSED_RX = re.compile(r"(?:^|[/\s'\"\.])list_effect(?:\.py)?['\"]?\s+closed(?:\s|$)")
+_LIST_SHAPE_HOLDS_RX = re.compile(r"(?:^|[/\s'\"\.])list_shape(?:\.py)?['\"]?\s+holds(?:\s|$)")
+
+
+def _check_uses_list_effect_closed(check_text):
+    """True iff `check_text` is a `cmd:` outcome check invoking `list_effect.py closed`."""
+    parsed = LE.parse(check_text)
+    if parsed.get("kind") != "cmd":
+        return False
+    return bool(_LIST_EFFECT_CLOSED_RX.search(parsed["cmd"]))
+
+
+def _item_uses_list_effect_closed(item):
+    """True iff `item.effect` (or any part of a `list_shape.py holds` split on `item`) runs `list_effect.py closed`."""
+    effect = getattr(item, "effect", None) or ""
+    if _check_uses_list_effect_closed(effect):
+        return True
+    parsed = LE.parse(effect)
+    if LS.own_check(effect, getattr(item, "id", None)) or (
+        parsed.get("kind") == "cmd" and _LIST_SHAPE_HOLDS_RX.search(parsed["cmd"])
+    ):
+        for p in ((getattr(item, "shape", None) or {}).get("parts")) or ():
+            if isinstance(p, dict) and _check_uses_list_effect_closed(p.get("effect") or ""):
+                return True
+    return False
+
+
+def _open_route_part(item):
+    """Return the first open routed part dict on `item.shape` (`list_shape.facts`), or None."""
+    sf = LS.facts(item)
+    if sf.get("route"):
+        return sf["route"]
+    for p in sf.get("parts") or ():
+        if isinstance(p, dict) and not (p.get("effect") or "").strip():
+            r = p.get("route")
+            if isinstance(r, dict) and (r.get("who") or r.get("ask")):
+                return r
+    return None
+
+
 def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), held_mods=(),
                                     modset=None, now=None, prose_reader=None, advancing_mods=None):
     """Select offered list tickets with an outcome check and NO provider mark, oldest first.
 
-    Excludes tickets that are one mod's work (mod_work.of), tickets of a held mod, tickets
-    that name any hands_off.txt path, parked tickets, and tickets refused for Work Desktop.
+    Excludes tickets owned by their filer (`list_shape.filer_owns`, e.g. `kind == "owed"`),
+    tickets with an open routed part in `shape`, tickets whose check runs `list_effect.py closed`,
+    tickets that are one mod's work (`mod_work.of`), tickets of a held mod, tickets that name any
+    `hands_off.txt` path, parked tickets, and tickets refused for Work Desktop.
     """
     from maturation_nonmod import classify
     import mod_work as MW
@@ -1372,6 +1421,19 @@ def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), 
         if (getattr(it, "provider", None) or "").strip():
             continue
         if not (getattr(it, "effect", None) or "").strip():
+            continue
+        own = LS.filer_owns(it)
+        if own:
+            skipped.append((it, own))
+            continue
+        route = _open_route_part(it)
+        if route is not None:
+            who = route.get("who") or "unknown"
+            ask = " ".join(str(route.get("ask") or "").split())
+            skipped.append((it, ("a part is routed to %s: %s" % (who, ask)) if ask else ("a part is routed to %s" % who)))
+            continue
+        if _item_uses_list_effect_closed(it):
+            skipped.append((it, "outcome check uses list_effect.py closed (Work Desktop closes no ledger items)"))
             continue
         if it.id in cstate["publish_failed"]:
             skipped.append((it, "publish_failed waiting for Conductor"))
