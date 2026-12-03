@@ -212,6 +212,51 @@ def t_a_result_is_kept_until_a_read_file_changes():
     finally:
         co.KEEP_S = old
     chk(runs("keep_g") == 2, "kept: a result older than KEEP_S runs again (%d runs)" % runs("keep_g"))
+    # scratch reads resolved through a symlinked TMPDIR stay ignored so the next beat still keeps the result
+    real_runs = os.path.join(X["top"], "real_runs")
+    sym_runs = os.path.join(X["top"], "sym_runs")
+    os.makedirs(real_runs, exist_ok=True)
+    os.symlink(real_runs, sym_runs)
+    old_run_tmp = os.environ.get("RM_RUN_TMP_ROOT")
+    try:
+        os.environ["RM_RUN_TMP_ROOT"] = sym_runs
+        t = fake("keep_sym_tmp",
+                 "cwd0 = os.getcwd()\n"
+                 "os.chdir(os.environ['TMPDIR'])\n"
+                 "open('scratch.txt', 'w').write('ok')\n"
+                 "rc = 0 if open('scratch.txt').read() == 'ok' else 1\n"
+                 "os.chdir(cwd0)")
+        co.run_many([t], X["root"], store=store)
+        co.run_many([t], X["root"], store=store)
+    finally:
+        if old_run_tmp is None:
+            os.environ.pop("RM_RUN_TMP_ROOT", None)
+        else:
+            os.environ["RM_RUN_TMP_ROOT"] = old_run_tmp
+    chk(runs("keep_sym_tmp") == 1,
+        "kept: scratch inside a symlinked TMPDIR does not spoil the kept result (%d runs)" % runs("keep_sym_tmp"))
+    # a sibling path sharing TMPDIR's prefix is outside TMPDIR and still recorded as a real read
+    sib_base = os.path.join(X["top"], "fixed_tmp")
+    os.makedirs(sib_base, exist_ok=True)
+    sib_file = sib_base + "_outside.txt"
+    with open(sib_file, "w") as fh:
+        fh.write("no")
+    put("kid_prefix.py",
+        "import os, sys\n"
+        "sys.exit(0 if open(%r).read() == 'yes' else 1)\n" % sib_file)
+    t_sib = fake("keep_tmpdir_sib",
+                 "import subprocess\n"
+                 "env = dict(os.environ, TMPDIR=%r)\n"
+                 "rc = subprocess.run([sys.executable, os.path.join(here, 'kid_prefix.py')], env=env).returncode"
+                 % sib_base)
+    vs1 = co.run_many([t_sib], X["root"], store=store)[0][t_sib][0]
+    time.sleep(0.01)
+    with open(sib_file, "w") as fh:
+        fh.write("yes")
+    vs2 = co.run_many([t_sib], X["root"], store=store)[0][t_sib][0]
+    chk((vs1, vs2) == ("fails", "holds") and runs("keep_tmpdir_sib") == 2,
+        "kept: a file whose path only shares TMPDIR's prefix is recorded (%s %s, %d runs)"
+        % (vs1, vs2, runs("keep_tmpdir_sib")))
 
 
 def t_a_check_whose_reads_cannot_be_named_runs_every_time():
@@ -371,7 +416,7 @@ def t_the_ticks_run_their_checks_through_one_batch():
 
 
 def main():
-    top = tempfile.mkdtemp(prefix="selftest_check_once_")
+    top = os.path.realpath(tempfile.mkdtemp(prefix="selftest_check_once_"))
     X.update(top=top, root=os.path.join(top, "root"))
     os.makedirs(X["root"])
     saved = {k: os.environ.get(k) for k in ("RM_RUN_TMP_ROOT",)}
