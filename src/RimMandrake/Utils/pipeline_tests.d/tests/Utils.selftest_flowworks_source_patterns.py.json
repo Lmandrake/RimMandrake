@@ -1,0 +1,18 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_flowworks_source_patterns.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/FlowWorks/Source/*.cs",
+    "src/RimMandrake/FlowWorks/Defs/*.xml",
+    "src/RimMandrake/FlowWorks/Patches/*.xml",
+    "src/RimMandrake/GimmeSomeSlack/Source/*.cs",
+    "src/RimMandrake/HugeThings/Source/*.cs",
+    "src/RimMandrake/MovingDunes/Source/*.cs",
+    "src/RimMandrake/Pyrelands/Source/*.cs",
+    "src/RimMandrake/_Shared/FlowWorksShovels/*.cs",
+    "src/RimMandrake/FlowWorks/Source/*.csproj",
+    "src/RimUtinni/UtinniPatches/Defs/ScenarioDefs/*.xml"
+  ],
+  "any_change": true,
+  "_why": "OPS_VV_MATRIX_REPAIR_VAHX: class guard. A FlowWorks SelfTest case that asserts a text in another source file went stale unseen until the nightly vv matrix (VV_MATRIX_RED 2026-11-28 WaterLookChecks ReliefCell, 2026-12-02 PipePoleChecks after GSS LinkClick). any_change: a change to either side runs it at the door. Red on the pre-fix PipePoleChecks.cs (c7a36c68ad^) and WaterLookChecks.cs (44a6a5cc72^)."
+}
