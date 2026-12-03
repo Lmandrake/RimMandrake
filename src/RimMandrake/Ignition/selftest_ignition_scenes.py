@@ -423,6 +423,26 @@ class DenseTests(unittest.TestCase):
         self.assertIn("planted batch fault", done["got"]["sc_badbatch"][2])
         self.assertIsNone(done["got"]["sc_fan"][2])
 
+    def test_the_early_look_hook_runs_between_calls(self):
+        dense, _ = self._dense()
+        ms = [importlib.import_module(n) for n in ("sc_plumes", "sc_ash")]
+        seen, state = [], {}
+        orig = dense.Clock.__init__
+
+        def spy(self_, real_run, lk, at_tick=None):
+            orig(self_, real_run, lk, at_tick)
+            state["clock"] = self_
+
+        def hook(now):
+            seen.append((now, any(v == "running" for v in state["clock"].state.values())))
+        dense.Clock.__init__ = spy
+        try:
+            dense.collect_all(FakeSession(), ms, real_run=lambda gap: None, at_tick=hook)
+        finally:
+            dense.Clock.__init__ = orig
+        self.assertTrue(seen and all(not running for _, running in seen), "the hook ran while a member was mid-call")
+        self.assertEqual([n for n, _ in seen], sorted(n for n, _ in seen), "the hook sees the clock move forward")
+
     def test_p4_the_game_runs_only_while_every_member_waits(self):
         dense, _ = self._dense()
         ms = [importlib.import_module(n) for n in ("sc_fan", "sc_blast")]
@@ -434,8 +454,8 @@ class DenseTests(unittest.TestCase):
         lock = __import__("threading").RLock()
         orig = dense.Clock.__init__
 
-        def spy(self_, real_run, lk):
-            orig(self_, real_run, lk)
+        def spy(self_, real_run, lk, at_tick=None):
+            orig(self_, real_run, lk, at_tick)
             state["clock"] = self_
         dense.Clock.__init__ = spy
         try:

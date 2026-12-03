@@ -61,8 +61,9 @@ def tag_of(member):
 class Clock(object):
     """The one game clock of the session. Members ask for ticks; the clock plays the real game to the earliest ask."""
 
-    def __init__(self, real_run, lock):
+    def __init__(self, real_run, lock, at_tick=None):
         self.real_run, self.lock = real_run, lock
+        self.at_tick = at_tick   # f(now): called after each advance, with no member mid-call (the early-look save)
         self.cv = threading.Condition()
         self.now = 0
         self.state = {}        # tag -> "running" | ("waiting", target) | "done"
@@ -104,6 +105,9 @@ class Clock(object):
             if gap > 0:
                 with self.lock:
                     self.real_run(gap)
+            if self.at_tick is not None:
+                with self.lock:
+                    self.at_tick(nxt)
             with self.cv:
                 self.now = nxt
                 for t, target in waiting.items():
@@ -257,7 +261,7 @@ def _contract_of(members):
     return "; ".join(claims), anchors
 
 
-def collect_all(real, members, lock=None, real_run=None, margin=None):
+def collect_all(real, members, lock=None, real_run=None, margin=None, at_tick=None):
     """Run every member's collect on one session and clock. -> {scene: (Reader, MemberSession, error or None)}, clock."""
     tags = [tag_of(m) for m in members]
     clash = [(a, b) for a in tags for b in tags if a != b and b.startswith(a + "_")]
@@ -273,7 +277,7 @@ def collect_all(real, members, lock=None, real_run=None, margin=None):
         real.run(until=int(gap), limit=int(gap) + 60)
         rate["ticks"] += int(gap)
         rate["seconds"] += time.time() - t0
-    clock = Clock(real_run or timed, lock)
+    clock = Clock(real_run or timed, lock, at_tick)
     clock.rate = rate
     out, threads, before = {}, [], None
     for m in members:
@@ -331,7 +335,18 @@ def run(module):
     claim, anchors = _contract_of(members)
     con = K.standard_contract("%s: %s" % (module.SCENARIO, claim), anchors)
     with scene.open(game, contract=con, needs=needs) as s:
-        got, clock = collect_all(s, members, margin=getattr(module, "MARGIN", None))
+        early = getattr(module, "EARLY_LOOK", None)
+        kept = {}
+
+        def keep(now):
+            # the early-look keeper save (plan.md line 12; early_look.py): once, when the clock reaches its tick
+            if early and not kept and now >= early["tick"]:
+                try:
+                    s.raw("rimworld/save_game", saveName=early["save"])
+                    kept.update(save=early["save"], tick=now)
+                except Exception as e:   # the look is opportunistic: a failed save stops nothing
+                    kept.update(error="%s: %s" % (type(e).__name__, e), tick=now)
+        got, clock = collect_all(s, members, margin=getattr(module, "MARGIN", None), at_tick=keep if early else None)
         K.final_run(s, con)
         folder = s.run_dir
     per = decide_all(members, got)
@@ -342,7 +357,8 @@ def run(module):
     with open(os.path.join(folder, "readings.json"), "w", encoding="utf-8") as f:
         # the tick cost of the scenario (build_state.md perf rows): game ticks played per wall second, reads excluded
         json.dump({"scenario": module.SCENARIO, "plant": planted, "clock": clock.log, "tick_rate": clock.rate,
-                   "members": {m.SCENE: {"bar": m.BAR, "error": got[m.SCENE][2], "readings": got[m.SCENE][0].r,
+                   "early_look": kept if early else None,
+                   "members": {m.SCENE: {"bar": m.BAR, "error": got[m.SCENE][2], "origin": got[m.SCENE][0].origin, "readings": got[m.SCENE][0].r,
                                          "rows": per[m.SCENE], "verdict": K.verdict_of(per[m.SCENE])} for m in members}},
                   f, indent=1, default=str)
     for row in rows:
@@ -351,6 +367,8 @@ def run(module):
         vs = [r["verdict"] for r in per[m.SCENE]]
         print("MEMBER %-18s bar=%-13s %s (%d of %d rows PASS)%s" % (m.SCENE, m.BAR, K.verdict_of(per[m.SCENE]),
               vs.count("PASS"), len(vs), " error: " + got[m.SCENE][2] if got[m.SCENE][2] else ""))
+    if early:
+        print("EARLY LOOK %s" % json.dumps(kept))
     r = clock.rate
     print("TICK RATE %s: %d ticks in %.1f s of play (%.0f ticks/s)" % (module.SCENARIO, r["ticks"], r["seconds"],
           r["ticks"] / r["seconds"] if r["seconds"] > 0 else 0.0))
