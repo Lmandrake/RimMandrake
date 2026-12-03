@@ -284,7 +284,8 @@ def t_the_live_replay_models_the_live_routes():
     b = _bundle_of(res, "HELD_HOME_CHECKED_LONE_TICKET")
     chk(b and 4 * 3600 <= b["at"] - T0 < 4 * 3600 + R.TICK_S, "a lone checked ticket waits the hold, no more: %s" % b)
     c1, c2 = _bundle_of(res, "CAUSE_CHILD_FIRST_OF_TWO"), _bundle_of(res, "CAUSE_CHILD_SECOND_OF_TWO")
-    chk(c1 and c2 and c1 is not c2 and len(c1["members"]) == 1 and c1["route"] == "shape",
+    chk(c1 and c2 and c1 is not c2 and len(c1["members"]) == 1 and c1["route"] == "shape"
+        and all(g <= b["at"] - T0 < g + R.TICK_S for b in (c1, c2)),
         "a cause: home under the live rule: each Shape row is a run of its own, never held: %s %s" % (c1, c2))
     b = _bundle_of(res, "ITEM_LONE_TICKET_NO_HOME_NO_CAUSE")
     chk(b and b["members"] == ["ITEM_LONE_TICKET_NO_HOME_NO_CAUSE"] and b["at"] - T0 < g + R.TICK_S,
