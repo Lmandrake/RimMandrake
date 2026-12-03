@@ -1,0 +1,213 @@
+"""Ignition scene sc_shelter, bar shelter: a roofed clean closed room stays clear, a closed source room fills roof-first, a
+clean exterior door clears an ordinary hearth, denser outside air at the door does not, a dirtier hearth vents through a
+working chimney and through a working smoke hole, and an open door admits an outside plume while the shut twin stays clear.
+
+Staged: eight matched granite rooms (5 x 5 inside, roofed by RM_IgnitionFixture_Roof5x5 because the scene library has no
+roof verb), true calm (RM_IgnitionFixture_WindScript_Calm). South row, doors onto clean air: C a campfire with its door
+open; F a dirtier hearth (RM_IgnitionFixture_TarSmoke) with its door open; G as F plus an RM_Chimney; H as F plus an
+RM_SmokeHole. North row, doors onto the outside held banks (RM_IgnitionFixture_SmokeBank, 3 x 3 in front of the door): E a
+campfire with its door open into the bank; I clean, no emitter, door open into the bank; J clean, no emitter, door shut
+before the same bank; D a campfire with its door shut and nothing outside. A door is held open by a colonist ordered to
+Goto the door cell and then to Wait there (no act opens a door); the kernel's portShare at the door cell is the staging
+read. Samples at +150, +1200 and +3000. Rows:
+  staged_*              roofs laid; campfires fuelled; tar burning in F, G, H; held doors open and shut doors shut;
+                        chimney and smoke hole are ports; the outside banks stand and C's outside is clean; F (tar, door
+                        only) is smokier than C at +3000 (the dirtier hearth really cannot clear with the door alone)
+  clean_room_clear      J stays clear at head height (+1200, +3000) and its breathing read at the door is 0
+  source_fills_roof_first  D's roof layer holds more smoke than its head height at +150
+  roof_lets_fill        D's head height rises from +150 to +3000 (a roof never blocks an internal source)
+  door_clears_ordinary  C's head height at +3000 is under half of D's (the open door clears; half is this scene's choice
+                        of a difference a player sees)
+  shut_trapped          D (the only port shut) holds more head-height smoke than C
+  dense_door_no_clear   E (same hearth, same door, denser outside) holds more than C: a dense doorway is not a clean outlet
+  chimney_vents         G's head height at +3000 is under half of F's
+  hole_vents            H's head height at +3000 is under half of F's
+  admit_front           I's cell at the door reads smoke at +1200 and at least as much as its far cell (a front from the
+                        door)
+  admit_breath          I's breathing read at the door cell is positive at +1200
+  admit_rises           I's head height at the room's middle rises from +150 to +3000
+Left to the judge's look: the indoor visible front in the pictures.
+
+    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_shelter.py
+    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_shelter.py --plant smokeAndVentilationEnabled_off
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as K  # noqa: E402
+import surface as S  # noqa: E402
+
+BAR, SCENE, FEATURE = "shelter", "sc_shelter", "smokeAndVentilationEnabled"
+STATION = dict(size=(40, 26), margin=4)
+VANILLA_VERIFIED = {"Wall", "BlocksGranite", "Door", "Steel", "Colonist"}
+# room: (west wall x, row) ; row "S" walls z 4..10 door on z 4 ; row "N" walls z 14..20 door on z 20
+ROOMS = {"C": (1, "S"), "F": (11, "S"), "G": (21, "S"), "H": (31, "S"),
+         "E": (1, "N"), "I": (11, "N"), "J": (21, "N"), "D": (31, "N")}
+HEARTH = {"C": "Campfire", "E": "Campfire", "D": "Campfire",
+          "F": "RM_IgnitionFixture_TarSmoke", "G": "RM_IgnitionFixture_TarSmoke", "H": "RM_IgnitionFixture_TarSmoke"}
+OPEN = ("C", "E", "F", "G", "H", "I")
+SHUT = ("D", "J")
+BANKED = ("E", "I", "J")
+VENT = {"G": "RM_Chimney", "H": "RM_SmokeHole"}
+TIMES = (("tE", 150), ("t1", 1200), ("t2", 3000))
+
+
+def _geo(r):
+    bx, row = ROOMS[r]
+    wz = 4 if row == "S" else 14                       # south wall z
+    door = (bx + 3, wz if row == "S" else wz + 6)
+    inside = (door[0], door[1] + 1) if row == "S" else (door[0], door[1] - 1)
+    far = (door[0], wz + 5) if row == "S" else (door[0], wz + 1)
+    outside = (door[0], 2) if row == "S" else (door[0], 22)
+    return dict(bx=bx, wz=wz, door=door, inside=inside, far=far, outside=outside, centre=(bx + 2, wz + 3),
+                hearth=(bx + 3, wz + 3), vent=(bx + 4, wz + 3), corner=(bx + 1, wz + 1))
+
+
+def _stage():
+    th, cast = {}, {}
+    for r in ROOMS:
+        g = _geo(r)
+        for x in range(g["bx"], g["bx"] + 7):
+            for z in range(g["wz"], g["wz"] + 7):
+                if (x in (g["bx"], g["bx"] + 6) or z in (g["wz"], g["wz"] + 6)) and (x, z) != g["door"]:
+                    th["w_%d_%d" % (x, z)] = dict(thing="Wall", at=(x, z), stuff="BlocksGranite")
+        th[r + "_door"] = dict(thing="Door", at=g["door"], stuff="Steel")
+        th[r + "_roof"] = dict(thing="RM_IgnitionFixture_Roof5x5", at=g["corner"])
+        if r in HEARTH:
+            th[r + "_hearth"] = dict(thing=HEARTH[r], at=g["hearth"])
+        if r in VENT:
+            th[r + "_vent"] = dict(thing=VENT[r], at=g["vent"])
+        if r in BANKED:
+            th[r + "_bank"] = dict(thing="RM_IgnitionFixture_SmokeBank", at=g["outside"])
+        if r in OPEN:
+            cast[r + "_keeper"] = dict(kind="Colonist", at=g["inside"], faction="player")
+    th["calm"] = dict(thing="RM_IgnitionFixture_WindScript_Calm", at=(0, 12))
+    return th, cast
+
+
+ANCHORS = ["w_1_4", "w_37_4", "w_1_20", "w_37_20"]
+
+
+def contract():
+    return K.standard_contract("roofed rooms keep, fill, clear and vent smoke by their real ports", ANCHORS, ticks=60)
+
+
+def collect(s, rd):
+    th, cast = _stage()
+    s.stage(station=STATION, things=th, cast=cast)
+    for r in OPEN:
+        s.act.job(r + "_keeper", "Goto", cell=_geo(r)["door"])
+    K.play(s, 120)
+    for r in OPEN:
+        s.act.job(r + "_keeper", "Wait")
+    done = 120
+    for r in ROOMS:
+        rd.read("%s.roof" % r, r + "_roof", S.comp("RM_CompAirFixture", "applied"))
+    for r in ("C", "E", "D"):
+        rd.read("%s.fuel" % r, r + "_hearth", "comp<CompRefuelable>.fuel")
+    for t, at in TIMES:
+        K.play(s, at - done)
+        done = at
+        for r in ROOMS:
+            g = _geo(r)
+            rd.map_field("%s.%s.head" % (r, t), "smokeHead", g["centre"])
+            rd.map_field("%s.%s.roofl" % (r, t), "smokeRoofLayer", g["centre"])
+            if t != "tE":
+                rd.map_field("%s.%s.port" % (r, t), "portShare", g["door"])
+        if t == "t1":
+            for r in ("F", "G", "H"):
+                rd.map_field("%s.material" % r, "smokeMaterial", _geo(r)["hearth"])
+            for r in VENT:
+                rd.map_field("%s.vent_port" % r, "portShare", _geo(r)["vent"])
+            for r in BANKED + ("C",):
+                rd.map_field("%s.outside" % r, "smokeHead", _geo(r)["outside"])
+            rd.map_field("I.t1.near", "smokeHead", _geo("I")["inside"])
+            rd.map_field("I.t1.far", "smokeHead", _geo("I")["far"])
+            rd.map_field("I.t1.near_hazard", "hazardHead", _geo("I")["inside"])
+        if t == "t2":
+            rd.map_field("J.t2.near", "smokeHead", _geo("J")["inside"])
+            rd.map_field("J.t2.near_hazard", "hazardHead", _geo("J")["inside"])
+        rd.shot("shot." + t, (0, 0, 40, 26), "shelter_" + t)
+    K.final_run(s, contract())
+
+
+def decide(readings):
+    R = K.Rows(readings)
+    R.staged("staged_roofs", "every room's roof was laid", lambda *a: all(x is True for x in a), *["%s.roof" % r for r in ROOMS])
+    R.staged("staged_fuel", "the three campfires have fuel", lambda *f: all(x > 0 for x in f), "C.fuel", "E.fuel", "D.fuel")
+    R.staged("staged_tar", "the dirtier hearths burn tar (smoke material Tar at the hearth)",
+             lambda *m: all(x == S.SMOKE_MATERIAL["Tar"] for x in m), "F.material", "G.material", "H.material")
+    R.staged("staged_doors_open", "every held door is an open port at +1200 and +3000",
+             lambda *p: all(x > 0 for x in p), *["%s.%s.port" % (r, t) for r in OPEN for t in ("t1", "t2")])
+    R.staged("staged_doors_shut", "the shut doors are shut ports at +1200 and +3000",
+             lambda *p: all(x == 0 for x in p), *["%s.%s.port" % (r, t) for r in SHUT for t in ("t1", "t2")])
+    R.staged("staged_vents_are_ports", "the chimney and the smoke hole are room ports",
+             lambda a, b: a > 0 and b > 0, "G.vent_port", "H.vent_port")
+    R.staged("staged_outside", "the outside banks stand before E, I and J, and C's outside is clean",
+             lambda e, i, j, c: e > 0 and i > 0 and j > 0 and c == 0, "E.outside", "I.outside", "J.outside", "C.outside")
+    R.staged("staged_dirtier", "the tar room with its door alone is smokier than the campfire room with its door (dirtier)",
+             lambda f, c: f > c, "F.t2.head", "C.t2.head")
+    R.check("clean_room_clear", "the clean shut room J stays clear at head height and reads no breathing hazard at its door",
+            lambda a, b, n, h: a == 0 and b == 0 and n == 0 and h == 0, "J.t1.head", "J.t2.head", "J.t2.near", "J.t2.near_hazard")
+    R.check("source_fills_roof_first", "the closed source room D holds more smoke under its roof than at head height at +150",
+            lambda roof, head: roof > head, "D.tE.roofl", "D.tE.head")
+    R.check("roof_lets_fill", "D's head-height smoke rises from +150 to +3000 (the roof never blocks an internal source)",
+            lambda a, b: b > a, "D.tE.head", "D.t2.head")
+    R.check("door_clears_ordinary", "the open clean door clears the campfire room C to under half of the shut room D",
+            lambda c, d: c < d / 2.0, "C.t2.head", "D.t2.head")
+    R.check("shut_trapped", "with its only port shut, D holds more head-height smoke than the open room C",
+            lambda d, c: d > c, "D.t2.head", "C.t2.head")
+    R.check("dense_door_no_clear", "the same hearth and door onto a dense bank (E) hold more smoke than onto clean air (C)",
+            lambda e, c: e > c, "E.t2.head", "C.t2.head")
+    R.check("chimney_vents", "the working chimney clears the tar room G to under half of the door-only tar room F",
+            lambda g, f: g < f / 2.0, "G.t2.head", "F.t2.head")
+    R.check("hole_vents", "the working smoke hole clears the tar room H to under half of the door-only tar room F",
+            lambda h, f: h < f / 2.0, "H.t2.head", "F.t2.head")
+    R.check("admit_front", "the open door admits the outside plume into I: smoke at the door cell, at least as much as far in",
+            lambda n, f: n > 0 and n >= f, "I.t1.near", "I.t1.far")
+    R.check("admit_breath", "I's breathing-height read at the door cell is positive", lambda h: h > 0, "I.t1.near_hazard")
+    R.check("admit_rises", "I's head-height smoke in the middle rises from +150 to +3000", lambda a, b: b > a,
+            "I.tE.head", "I.t2.head")
+    return R.rows
+
+
+# ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
+def _good():
+    g = {}
+    head = {"C": (0.05, 0.1, 0.1), "F": (0.2, 0.8, 0.9), "G": (0.1, 0.2, 0.2), "H": (0.1, 0.25, 0.3),
+            "E": (0.1, 0.5, 0.6), "I": (0.0, 0.3, 0.4), "J": (0.0, 0.0, 0.0), "D": (0.05, 0.6, 0.9)}
+    for r, (a, b, c) in head.items():
+        for t, v in zip(("tE", "t1", "t2"), (a, b, c)):
+            g["%s.%s.head" % (r, t)] = v
+            g["%s.%s.roofl" % (r, t)] = v * 2 if r != "J" else 0.0
+            if t != "tE":
+                g["%s.%s.port" % (r, t)] = 1.0 if r in OPEN else 0.0
+        g["%s.roof" % r] = True
+    g.update({"C.fuel": 30.0, "E.fuel": 30.0, "D.fuel": 30.0, "F.material": 1, "G.material": 1, "H.material": 1,
+              "G.vent_port": 0.5, "H.vent_port": 0.4, "E.outside": 0.8, "I.outside": 0.8, "J.outside": 0.8,
+              "C.outside": 0.0, "I.t1.near": 0.5, "I.t1.far": 0.2, "I.t1.near_hazard": 0.3, "J.t2.near": 0.0,
+              "J.t2.near_hazard": 0.0})
+    return g
+
+
+GOOD = _good()
+PLANTS = {
+    # a roof that prevents smoke from internal sources: the closed source room never fills
+    "roof_blocks_source": {"D.tE.roofl": 0.0, "D.tE.head": 0.0, "D.t2.head": 0.0},
+    # a door that clears irrespective of outside air: the dense doorway clears like the clean one
+    "door_ignores_outside": {"E.t2.head": 0.1},
+    # a decorative chimney that never vents
+    "chimney_decorative": {"G.t2.head": 0.9},
+    # a decorative smoke hole that never vents
+    "hole_decorative": {"H.t2.head": 0.85},
+    # a leaky shut room: the clean sealed room fills from the bank outside
+    "shut_room_leaks": {"J.t2.head": 0.2, "J.t2.near": 0.3, "J.t2.near_hazard": 0.2},
+    # smoke fills floor-first (no stratification under the roof)
+    "fills_floor_first": {"D.tE.roofl": 0.01},
+    # the open door admits nothing (the outside plume never enters)
+    "door_admits_nothing": {"I.t1.near": 0.0, "I.t1.near_hazard": 0.0, "I.t2.head": 0.0},
+}
+
+if __name__ == "__main__":
+    K.run(sys.modules[__name__])

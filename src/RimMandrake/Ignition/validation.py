@@ -9,9 +9,12 @@ Offline modes (no RimWorld required):
   python3 src/RimMandrake/Ignition/validation.py --mock      # stage all 19 scenes via mock driver
   python3 src/RimMandrake/Ignition/validation.py --criteria  # print L0/L1/L2/L4 validation ladder
 
-Live mode (Archmagi / Windows with RimWorld + bridge):
-  python3 src/RimMandrake/Ignition/validation.py --scene <scene_id>
-  (Returns UNMEASURED with exit 1 when no live RimWorld bridge is attached.)
+  python3 src/RimMandrake/Ignition/validation.py --scenes-offline   # each scene's decision, green/absent/blind/planted
+
+Live mode (a game with the Ignition small list deployed, its bridge free):
+  python.exe src/RimMandrake/Ignition/validation.py --scene <scene_id> [--game ArchSmall] [--plant <feature>_off]
+  runs src/RimMandrake/Ignition/scenes/<scene_id>.py through `scene.py accept` (a clean committed tree; the scene
+  library's own receipts, trace and judge). Exit 0 SUCCESS; non-zero otherwise (the judge's outcome is printed).
 """
 from __future__ import annotations
 
@@ -79,6 +82,7 @@ CRITERIA = [
     ("IG.kernels", "L0", "Pure C# kernel harness passes all 7 suites (wind, fire_edge, embers, plumes, rooms, contracts, settings)"),
     ("IG.static", "L0", "validation.py STATIC + --mock PASS (About.xml, 19 scenes, csproj, Verse-free kernels, settings parity)"),
     ("IG.build", "L1", "RimMandrake_Ignition.csproj builds cleanly on Windows/Archmagi (winbuild.py Ignition) with zero red errors on small list"),
+    ("IG.scene_decisions", "L0", "Every scene's decision is green on a good game, red on the absent runtime and each plant (--scenes-offline)"),
     ("IG.scenes", "L2", "All 19 Stage-6 live scenes pass on Ignition small list via bridge"),
     ("IG.walk", "L4", "Owner walk (sc_whole_fire + early look) passes"),
 ]
@@ -228,20 +232,65 @@ def run_mock() -> int:
     return 0
 
 
-def run_live_scene(scene_id: str) -> int:
+SCENES_DIR = HERE / "scenes"
+SCENE_PY = REPO / "src" / "RimMandrake" / "Utils" / "scene.py"
+
+
+def run_live_scene(scene_id: str, game: str | None = None, plant: str | None = None) -> int:
+    """Run one scene module live through the scene library's acceptance runner."""
+    import subprocess
     known = {s[0] for s in SCENES}
     if scene_id not in known:
         print(f"ERROR: unknown Ignition scene {scene_id!r}. Use --list-scenes to inspect registered scenes.")
         return 2
-    print(f"UNMEASURED: live RimWorld bridge execution for scene '{scene_id}' requires Archmagi (Windows) with built Ignition assembly and live game.")
-    return 1
+    script = SCENES_DIR / f"{scene_id}.py"
+    if not script.is_file():
+        print(f"ERROR: scene {scene_id} has no module {script.relative_to(REPO)}")
+        return 2
+    cmd = [sys.executable, str(SCENE_PY), "accept", str(script)]
+    if plant:
+        cmd += ["--plant", plant]
+    if game:
+        cmd += ["--game", game]
+    print("RUN " + " ".join(cmd), flush=True)
+    return subprocess.run(cmd, cwd=str(REPO)).returncode
+
+
+# The scenes.json entry points (validation.py::<scene id>): each runs its scene module live.
+def sc_turning_wind(game=None, plant=None): return run_live_scene("sc_turning_wind", game, plant)
+def sc_fire_edge(game=None, plant=None): return run_live_scene("sc_fire_edge", game, plant)
+def sc_embers(game=None, plant=None): return run_live_scene("sc_embers", game, plant)
+def sc_fire_weather(game=None, plant=None): return run_live_scene("sc_fire_weather", game, plant)
+def sc_fire_orders(game=None, plant=None): return run_live_scene("sc_fire_orders", game, plant)
+def sc_hot_wall(game=None, plant=None): return run_live_scene("sc_hot_wall", game, plant)
+def sc_plumes(game=None, plant=None): return run_live_scene("sc_plumes", game, plant)
+def sc_shelter(game=None, plant=None): return run_live_scene("sc_shelter", game, plant)
+def sc_breathing(game=None, plant=None): return run_live_scene("sc_breathing", game, plant)
+def sc_cover(game=None, plant=None): return run_live_scene("sc_cover", game, plant)
+def sc_fan(game=None, plant=None): return run_live_scene("sc_fan", game, plant)
+def sc_blast(game=None, plant=None): return run_live_scene("sc_blast", game, plant)
+def sc_ash(game=None, plant=None): return run_live_scene("sc_ash", game, plant)
+def sc_black(game=None, plant=None): return run_live_scene("sc_black", game, plant)
+def sc_red_sun(game=None, plant=None): return run_live_scene("sc_red_sun", game, plant)
+def sc_shimmer(game=None, plant=None): return run_live_scene("sc_shimmer", game, plant)
+def sc_settings(game=None, plant=None): return run_live_scene("sc_settings", game, plant)
+def sc_whole_fire(game=None, plant=None): return run_live_scene("sc_whole_fire", game, plant)
+def sc_air_and_escape(game=None, plant=None): return run_live_scene("sc_air_and_escape", game, plant)
+
+
+def run_scenes_offline() -> int:
+    import subprocess
+    return subprocess.run([sys.executable, str(HERE / "selftest_ignition_scenes.py")], cwd=str(REPO)).returncode
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="RimMandrake: Ignition first functional script")
     ap.add_argument("--static", action="store_true", help="run offline static validation (default)")
     ap.add_argument("--mock", action="store_true", help="stage every scene through offline mock driver")
-    ap.add_argument("--scene", help="run a live scene against RimWorld bridge (Archmagi only)")
+    ap.add_argument("--scene", help="run a live scene module through scene.py accept")
+    ap.add_argument("--game", help="the game a live scene runs on (ArchBig, ArchSmall, Steve1, Steve2); default the scene's own")
+    ap.add_argument("--plant", help="the planted fault of a live scene (<feature>_off)")
+    ap.add_argument("--scenes-offline", action="store_true", help="prove every scene's decision offline")
     ap.add_argument("--list-scenes", action="store_true", help="list all registered scenes")
     ap.add_argument("--criteria", action="store_true", help="print L0/L1/L2/L4 validation criteria")
     args = ap.parse_args(argv)
@@ -257,7 +306,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.scene:
-        return run_live_scene(args.scene)
+        return globals()[args.scene](args.game, args.plant) if args.scene in {s[0] for s in SCENES} else run_live_scene(args.scene)
+
+    if args.scenes_offline:
+        return run_scenes_offline()
 
     if args.mock:
         return run_mock()

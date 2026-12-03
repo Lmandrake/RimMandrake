@@ -62,25 +62,28 @@ MAP_FIELDS = {
 # the SmokeMaterialKind ordinals (Source/Kernel/RM_IgnitionTypes.cs, enum SmokeMaterialKind)
 SMOKE_MATERIAL = {"Grass": 0, "Tar": 1, "OrdinaryFire": 2, "Blast": 3, "Weather": 4}
 
-# ---------------------------------------------------------------- comps on things
-WIND_READER = "comp<RM_CompWindReader>"           # on RM_Windsock, RM_WindVane, WindTurbine (patched) and the spray fixture
-WIND_READER_FIELDS = {
-    "facingDeg": "float: the bearing the reader's moving part points along (sock tail, vane tail, turbine downwind face)",
-    "lean": "float: 0 slack .. 1 full lean (sock lift, plume and spray lean)",
+# ---------------------------------------------------------------- comps on things: class -> {field: meaning}
+COMPS = {
+    "RM_CompWindReader": {   # on RM_Windsock, RM_WindVane, WindTurbine (patched) and the spray fixture
+        "facingDeg": "float: the bearing the reader's moving part points along (sock tail, vane tail, turbine downwind face)",
+        "lean": "float: 0 slack .. 1 full lean (sock lift, plume and spray lean)",
+    },
+    "RM_CompBreathingWatch": {   # on every breathing pawn (race patch)
+        "dose": "float: the lung dose now (0 clean)",
+        "eyeIrritant": "float: the eye irritant read now (0 clean)",
+        "sightFactor": "float: the factor Ignition applies to native Sight now (1 none)",
+        "warnedTick": "int: the tick the current episode's warning letter was sent, -1 none",
+        "episodeOpen": "bool: a breathing episode is latched (saved; clears only after recovery)",
+        "lastStage": "int: 0 clean, 1 cough, 2 eye sting, 3 choking or retreat, 4 collapse",
+    },
+    "RM_CompGasFan": {"pushing": "bool: powered and pushing air along its facing now"},   # on RM_GasFan
+    "RM_CompAshMound": {   # on the mound thing over buried loose supplies
+        "payloadIds": "List<string>: the thingIDs buried under this mound",
+        "depth": "float: the ash depth over them",
+    },
 }
-BREATH = "comp<RM_CompBreathingWatch>"            # on every breathing pawn (race patch)
-BREATH_FIELDS = {
-    "dose": "float: the lung dose now (0 clean)",
-    "eyeIrritant": "float: the eye irritant read now (0 clean)",
-    "sightFactor": "float: the factor Ignition applies to native Sight now (1 none)",
-    "warnedTick": "int: the tick the current episode's warning letter was sent, -1 none",
-    "episodeOpen": "bool: a breathing episode is latched (saved; clears only after recovery)",
-    "lastStage": "int: 0 clean, 1 cough, 2 eye sting, 3 choking or retreat, 4 collapse",
-}
-FAN = "comp<RM_CompGasFan>"                       # on RM_GasFan
-FAN_FIELDS = {"pushing": "bool: powered and pushing air along its facing now"}
-BURIAL = "comp<RM_CompAshMound>"                  # on the mound thing over buried loose supplies
-BURIAL_FIELDS = {"payloadIds": "List<string>: the thingIDs buried under this mound", "depth": "float: the ash depth over them"}
+WIND_READER, BREATH, FAN, BURIAL = ("comp<%s>" % c for c in ("RM_CompWindReader", "RM_CompBreathingWatch", "RM_CompGasFan",
+                                                              "RM_CompAshMound"))
 
 # ---------------------------------------------------------------- defs the build ships (ThingDefs unless named)
 DEFS = {
@@ -126,16 +129,41 @@ def mp(field, cell=None):
 
 
 def comp(which, field):
-    """-> the path of a field of an Ignition comp on a thing (which: WIND_READER, BREATH, FAN or BURIAL)."""
-    table = {WIND_READER: WIND_READER_FIELDS, BREATH: BREATH_FIELDS, FAN: FAN_FIELDS, BURIAL: BURIAL_FIELDS}[which]
-    if field not in table:
-        raise KeyError("not a field of %s: %s" % (which, field))
-    return which + "." + field
+    """-> the path of a field of an Ignition comp on a thing (which: "comp<RM_CompX>" or "RM_CompX")."""
+    cls = which[5:-1] if which.startswith("comp<") else which
+    if cls not in COMPS or field not in COMPS[cls]:
+        raise KeyError("not a field of %s: %s" % (cls, field))
+    return "comp<%s>.%s" % (cls, field)
 
 
 def all_names():
     """-> every name this page promises (for the page check)."""
-    out = set(MAP_FIELDS) | set(WIND_READER_FIELDS) | set(BREATH_FIELDS) | set(FAN_FIELDS) | set(BURIAL_FIELDS)
-    out |= set(DEFS) | set(FIXTURES)
-    out |= {"RM_IgnitionMapComponent", "RM_CompWindReader", "RM_CompBreathingWatch", "RM_CompGasFan", "RM_CompAshMound"}
+    out = set(MAP_FIELDS) | set(DEFS) | set(FIXTURES) | set(COMPS) | {"RM_IgnitionMapComponent"}
+    for fields in COMPS.values():
+        out |= set(fields)
     return out
+
+
+def _extensions():
+    """Fold in surface_ext_*.py (a scene group's additions while several builders write at once): each may define
+    MAP_FIELDS, COMPS, DEFS and FIXTURES. A name defined twice with different text is refused."""
+    import glob
+    import importlib.util
+    import os
+    for path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "surface_ext_*.py"))):
+        spec = importlib.util.spec_from_file_location(os.path.splitext(os.path.basename(path))[0], path)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        for name, mine in (("MAP_FIELDS", MAP_FIELDS), ("DEFS", DEFS), ("FIXTURES", FIXTURES)):
+            for k, v in getattr(m, name, {}).items():
+                if k in mine and mine[k] != v:
+                    raise ValueError("%s: %s.%s is already defined with other text" % (os.path.basename(path), name, k))
+                mine[k] = v
+        for cls, fields in getattr(m, "COMPS", {}).items():
+            for k, v in fields.items():
+                if k in COMPS.get(cls, {}) and COMPS[cls][k] != v:
+                    raise ValueError("%s: COMPS.%s.%s is already defined with other text" % (os.path.basename(path), cls, k))
+                COMPS.setdefault(cls, {})[k] = v
+
+
+_extensions()

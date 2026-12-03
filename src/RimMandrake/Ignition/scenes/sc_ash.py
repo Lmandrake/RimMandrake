@@ -1,0 +1,304 @@
+"""Ignition scene sc_ash, bar ash: "A player sees ash drift onto exposed paths, sees a mound where supplies are buried and
+can recover those supplies by clearing the ash."
+
+Staged on soil: a declared ash fall from one point column (RM_IgnitionFixture_AshPlumeWhole at SRC, +0..+6000) under
+RM_IgnitionFixture_WindScript_TurnNorth (toward +x, turning toward +z at +1500); a roofed lane (RoofLaneWhole, held by
+granite wall stubs, the anchors) and its matched exposed lane one cell either side of the source line; marked loose
+stacks A (Steel), B (WoodLog) and C (ComponentIndustrial, the untouched control) downwind of the turn, R (Steel) under
+the roof; common grass and a fresh potato seedling side by side at matched depth, and a bush next to the column;
+Moving Dunes caches through RM_IgnitionFixture_SandCacheWhole: S2 (a survival meal) where ash also falls, S1 (a
+survival meal) where none does; one colonist who sweeps (RM_SweepAsh) and clears sand (vanilla ClearSnow, whose driver
+clears snow and sand); then rain (RM_IgnitionFixture_RainWhole). Samples: P1 +1400 (before the turn), P2 +4500, P3 +6600
+(the fall ended at +6000), K1 after sweeping A, K2 after sweeping S2, K3 after sweeping S1, K4 after clearing S2's sand,
+K5 after the rain. Rows (each a clause of the expect or the control):
+  drift_east / drift_turns      before the turn the mean ash downwind (east ring) beats the upwind ring and the north
+                                ring; across the turn the north ring gains more than the south and the east ring
+  roof_lane_clear               every roofed lane cell reads 0 while each matched exposed cell reads more than 0
+  mound_marks_A/B/C             one mound at the stack, its payloadIds hold that stack's ThingID, the stack is off the map
+  covered_no_mound              no mound by R and R still lies loose under the roof (control)
+  ash_slows                     ash adds path cost on A's cell; a clean cell adds none
+  grass_shows / seedling_hidden / bush_hidden_deep   ordinary ash leaves grass visible, can hide the seedling at the
+                                same depth, and deeper ash hides the bush
+  bush_alive / bush_reappears   the bush stands (one Plant_Bush) under the ash and is visible again after the rain
+  sweep_recovers_A              A's mound is gone, exactly the same ThingID lies loose, the same count, travel restored
+  dry_control_C / B_waits       C (never cleared) and B (before its rain) still lie under their mounds after the sweep
+  rain_recovers_B               the same for B after rain
+  once_A                        A is still there exactly once after the rain (no duplicate)
+  sand_keeps_S2 / sand_reveals_S2   sweeping ash over S2 leaves its sand cache hidden; clearing the sand gives the same
+                                meal exactly once
+  ash_sweep_no_sand_S1 / rain_no_sand_S1   sweeping ash and rain neither open, copy nor consume the sand-only cache
+Left out: the save/load payload identity (the reload verb is not built: RIMMANDRAKE_BUILD_LOAD_CROSSING_ACT_REBINDS_ALIASES);
+the visible look of mound, grass and seedling (the pictures, for the fresh judge). Needs mandrake.rm.movingdunes active.
+
+    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_ash.py
+    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_ash.py --plant ashEnabled_off
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as K  # noqa: E402
+import whole_reads as W  # noqa: E402
+
+BAR, SCENE, FEATURE = "ash", "sc_ash", "ashEnabled"
+STATION = dict(size=(24, 26), margin=4)
+VANILLA_VERIFIED = {"Steel", "WoodLog", "ComponentIndustrial", "MealSurvivalPack", "Wall", "BlocksGranite", "Plant_Potato",
+                    "Plant_Bush", "Colonist", "Soil"}   # read in the game's Data/Core XML, 2026-12-02 (ClearSnow: JobDef)
+SRC = (6, 12)
+RING = {"E": [(8, 12), (9, 12), (10, 12)], "W": [(4, 12), (3, 12), (2, 12)],
+        "N": [(6, 14), (6, 15), (6, 16)], "S": [(6, 10), (6, 9), (6, 8)]}
+ROOF = (10, 10)                                     # RoofLaneWhole: x 8..12, z 9..11; wall stubs on z 8
+WALLS = [(x, 8) for x in range(8, 13)]
+LANE_ROOF, LANE_OPEN = [(9, 11), (10, 11), (11, 11)], [(9, 13), (10, 13), (11, 13)]
+PAY = {"A": ("Steel", (5, 15)), "B": ("WoodLog", (7, 15)), "C": ("ComponentIndustrial", (6, 17)), "R": ("Steel", (11, 10))}
+GRASS, SEED, BUSH = (5, 19), (7, 19), (6, 13)
+SAND = {"S2": ((6, 23), (6, 22)), "S1": ((14, 3), (14, 2))}   # payload cell, its fixture (directly south)
+CLEAN = (2, 3)                                      # upwind of both winds, no ash
+SWEEPER = (16, 20)
+EIGHTH = 1.0 / 8.0
+
+
+def contract():
+    return K.standard_contract("a player sees ash drift, sees a mound over buried supplies and recovers them by clearing",
+                               ["w%d" % i for i in range(len(WALLS))])
+
+
+def collect(s, rd):
+    things = {"w%d" % i: dict(thing="Wall", at=c, stuff="BlocksGranite") for i, c in enumerate(WALLS)}
+    things.update({
+        "plume": dict(thing="RM_IgnitionFixture_AshPlumeWhole", at=SRC),
+        "wind": dict(thing="RM_IgnitionFixture_WindScript_TurnNorth", at=(1, 24)),
+        "roof": dict(thing="RM_IgnitionFixture_RoofLaneWhole", at=ROOF),
+        "grass": dict(thing="Plant_Grass", at=GRASS), "seedling": dict(thing="Plant_Potato", at=SEED),
+        "bush": dict(thing="Plant_Bush", at=BUSH),
+    })
+    for k, (d, c) in PAY.items():
+        things["p" + k] = dict(thing=d, at=c)
+    for k, (c, fx) in SAND.items():
+        things["p" + k] = dict(thing="MealSurvivalPack", at=c)
+        things["sand" + k] = dict(thing="RM_IgnitionFixture_SandCacheWhole", at=fx)
+    cast = s.stage(station=STATION, things=things, cast={"sweeper": dict(kind="Colonist", at=SWEEPER)},
+                   terrain={"soil": dict(rect=(0, 0, 24, 26), terrain="Soil")})
+    f = W.Frame(cast, "w0", WALLS[0])
+    for k in list(PAY) + list(SAND):
+        rd.read("t0.%s.id" % k, "p" + k, "thingIDNumber")
+        rd.read("t0.%s.count" % k, "p" + k, "stackCount")
+    for k in ("seedling", "grass", "bush"):
+        rd.read("t0.%s.growth" % k, k, "growthInt")
+    W.things(s, rd, "t0.R.loose", f, PAY["R"][1], "Steel", 1)
+
+    def rings(ph):
+        for k, cells in RING.items():
+            W.cells_at(rd, "%s.ring%s" % (ph, k), "ashDepth", f, cells)
+        W.cells_at(rd, ph + ".lane_roof", "ashDepth", f, LANE_ROOF)
+        W.cells_at(rd, ph + ".lane_open", "ashDepth", f, LANE_OPEN)
+
+    def plants(ph):
+        for k, c in (("grass", GRASS), ("seedling", SEED), ("bush", BUSH)):
+            W.field_at(rd, "%s.%s.depth" % (ph, k), "ashDepth", f, c)
+            W.field_at(rd, "%s.%s.hidden" % (ph, k), "ashHidesPlant", f, c)
+        W.things(s, rd, ph + ".bush.alive", f, BUSH, "Plant_Bush")
+
+    def site(ph, k, mound=True):
+        d, c = PAY[k] if k in PAY else ("MealSurvivalPack", SAND[k][0])
+        W.things(s, rd, "%s.%s.loose" % (ph, k), f, c, d, 1)
+        rd.read("%s.%s.count" % (ph, k), "p" + k, "stackCount")
+        if mound:
+            W.mound(s, rd, "%s.%s" % (ph, k), f, c)
+
+    def sand(ph, k):
+        W.things(s, rd, "%s.%s.cache" % (ph, k), f, SAND[k][0], "RM_Dunes_BuriedCache", 1)
+        site(ph, k)
+
+    K.play(s, 1400)
+    rings("P1")
+    rd.shot("shot.P1", f.rect((0, 4), w=16, h=16), "ash_P1_east")
+    K.play(s, 3100)
+    rings("P2")
+    plants("P2")
+    W.field_at(rd, "P2.S2.depth", "ashDepth", f, SAND["S2"][0])
+    for k in SAND:
+        sand("P2", k)
+    K.play(s, 2100)
+    plants("P3")
+    for k in PAY:
+        site("P3", k)
+    W.field_at(rd, "P3.A.path", "ashPathCost", f, PAY["A"][1])
+    W.field_at(rd, "P3.clean.path", "ashPathCost", f, CLEAN)
+    rd.shot("shot.P3", f.rect((0, 8), w=16, h=18), "ash_P3_mounds_and_plants")
+    # the sweep of A, then of S2 (ash over sand), then of S1 (sand only), then S2's sand
+    s.act.job("sweeper", "RM_SweepAsh", cell=f.at(PAY["A"][1]))
+    K.play(s, 1200)
+    for k in ("A", "B", "C"):
+        site("K1", k)
+    W.field_at(rd, "K1.A.path", "ashPathCost", f, PAY["A"][1])
+    rd.shot("shot.K1", f.rect((2, 12), w=8, h=8), "ash_K1_swept")
+    s.act.job("sweeper", "RM_SweepAsh", cell=f.at(SAND["S2"][0]))
+    K.play(s, 900)
+    sand("K2", "S2")
+    W.field_at(rd, "K2.S2.depth", "ashDepth", f, SAND["S2"][0])
+    s.act.job("sweeper", "RM_SweepAsh", cell=f.at(SAND["S1"][0]))
+    K.play(s, 900)
+    sand("K3", "S1")
+    s.act.job("sweeper", "ClearSnow", cell=f.at(SAND["S2"][0]))
+    K.play(s, 1200)
+    sand("K4", "S2")
+    s.act.place("RM_IgnitionFixture_RainWhole", f.at((1, 1)))
+    K.play(s, 4500)
+    for k in ("A", "B"):
+        site("K5", k)
+    W.field_at(rd, "K5.B.path", "ashPathCost", f, PAY["B"][1])
+    sand("K5", "S1")
+    plants("K5")
+    rd.shot("shot.K5", f.rect((0, 8), w=16, h=18), "ash_K5_after_rain")
+    K.final_run(s, contract())
+
+
+def _tid(k):
+    return "t0.%s.id" % k
+
+
+def _buried(n, ids, loose, tid):
+    """one mound, its payloadIds name the stack, the stack is off the map"""
+    return len(n) == 1 and tid in W.nums(ids) and W.nums(loose) == []
+
+
+def _recovered(n, loose, cnt, tid, cnt0):
+    """no mound, exactly that ThingID loose once, the same count"""
+    return len(n) == 0 and W.nums(loose) == [tid] and cnt == cnt0
+
+
+def decide(readings):
+    R = K.Rows(readings)
+    R.staged("staged_stacks", "the marked stacks have their counts (A, B, C, R, S1, S2)",
+             lambda *c: all(x > 0 for x in c), *["t0.%s.count" % k for k in ("A", "B", "C", "R", "S1", "S2")])
+    R.staged("staged_seedling", "the potato is a very small seedling (less than a quarter grown, the growth a player reads) "
+             "and the bush is grown further", lambda sd, b: sd < 0.25 and b > sd, "t0.seedling.growth", "t0.bush.growth")
+    R.staged("staged_sand", "each sand fixture buried its meal in one Moving Dunes cache (P2)",
+             lambda c2, c1, l2, l1: len(c2) == 1 and len(c1) == 1 and l2 == [] and l1 == [],
+             "P2.S2.cache", "P2.S1.cache", "P2.S2.loose", "P2.S1.loose")
+    R.staged("staged_overlap", "ash really lies over S2's sand cache (P2)", lambda d: d > 0, "P2.S2.depth")
+    R.staged("staged_matched_plants", "grass and seedling lie under matched ash (depths within one eighth of each other, P3)",
+             lambda g, sd: g > 0 and sd > 0 and abs(g - sd) <= EIGHTH * max(g, sd), "P3.grass.depth", "P3.seedling.depth")
+    R.check("drift_east", "before the turn ash lands downwind: the east ring's mean beats the west's and the north's",
+            lambda e, w, n: K.mean(e) > K.mean(w) and K.mean(e) > K.mean(n), "P1.ringE", "P1.ringW", "P1.ringN")
+    R.check("drift_turns", "after the turn the north ring gains more than the south ring and more than the east ring",
+            lambda n1, n2, s1, s2, e1, e2: K.mean(n2) - K.mean(n1) > K.mean(s2) - K.mean(s1)
+            and K.mean(n2) - K.mean(n1) > K.mean(e2) - K.mean(e1),
+            "P1.ringN", "P2.ringN", "P1.ringS", "P2.ringS", "P1.ringE", "P2.ringE")
+    for ph in ("P1", "P2"):
+        R.check("roof_lane_clear_" + ph, "the roofed lane stays clear (every cell 0) while each matched exposed cell has ash (%s)"
+                % ph, lambda r, o: all(x == 0 for x in r) and all(x > 0 for x in o), ph + ".lane_roof", ph + ".lane_open")
+    for k in ("A", "B", "C"):
+        R.check("mound_marks_" + k, "one visible mound marks %s: its payloadIds hold %s's ThingID and %s is off the map (P3)"
+                % (k, k, k), _buried, "P3.%s.mounds" % k, "P3.%s.payload" % k, "P3.%s.loose" % k, _tid(k))
+    R.check("covered_no_mound", "no mound by the roofed stack R, which still lies loose there (control, P3)",
+            lambda n, loose, t: len(n) == 0 and W.nums(loose) == [t], "P3.R.mounds", "P3.R.loose", _tid("R"))
+    R.check("ash_slows", "ash on A's path adds path cost; a clean cell adds none (P3)",
+            lambda a, c: a > 0 and c == 0, "P3.A.path", "P3.clean.path")
+    R.check("grass_shows", "ordinary ash leaves the grass visible (P3)", lambda d, h: d > 0 and h is False,
+            "P3.grass.depth", "P3.grass.hidden")
+    R.check("seedling_hidden", "the same ash covers the very small seedling (P3)", lambda h, g: h is True and g is False,
+            "P3.seedling.hidden", "P3.grass.hidden")
+    R.check("bush_hidden_deep", "deeper ash (more than at the grass) hides the bush (P3)",
+            lambda h, db, dg: h is True and db > dg, "P3.bush.hidden", "P3.bush.depth", "P3.grass.depth")
+    R.check("bush_alive", "the hidden bush stays alive: one Plant_Bush stands there under the ash and after the rain",
+            lambda a, b: len(a) == 1 and len(b) == 1, "P3.bush.alive", "K5.bush.alive")
+    R.check("bush_reappears", "the bush shows again once the rain has lowered the ash", lambda h: h is False, "K5.bush.hidden")
+    R.check("sweep_recovers_A", "sweeping recovers A: no mound, the same ThingID loose once, the same count",
+            _recovered, "K1.A.mounds", "K1.A.loose", "K1.A.count", _tid("A"), "t0.A.count")
+    R.check("sweep_restores_travel", "after the sweep A's cell adds no ash path cost", lambda p: p == 0, "K1.A.path")
+    R.check("dry_control_C", "the untouched marked stack C stays buried under its mound after A's sweep (control)",
+            _buried, "K1.C.mounds", "K1.C.payload", "K1.C.loose", _tid("C"))
+    R.check("B_waits_for_rain", "B, not yet cleared, stays buried under its mound after A's sweep",
+            _buried, "K1.B.mounds", "K1.B.payload", "K1.B.loose", _tid("B"))
+    R.check("rain_recovers_B", "rain recovers B: no mound, the same ThingID loose once, the same count",
+            _recovered, "K5.B.mounds", "K5.B.loose", "K5.B.count", _tid("B"), "t0.B.count")
+    R.check("rain_restores_travel", "after the rain B's cell adds no ash path cost", lambda p: p == 0, "K5.B.path")
+    R.check("once_A", "the rain neither duplicates nor removes the recovered A", lambda loose, t: W.nums(loose) == [t],
+            "K5.A.loose", _tid("A"))
+    R.check("sand_keeps_S2", "sweeping the ash over S2 clears the ash but leaves the sand cache hidden and the meal buried",
+            lambda c, loose, d: len(c) == 1 and loose == [] and d == 0, "K2.S2.cache", "K2.S2.loose", "K2.S2.depth")
+    R.check("sand_reveals_S2", "clearing S2's sand gives the same meal exactly once and no mound",
+            lambda c, n, loose, cnt, t, c0: len(c) == 0 and len(n) == 0 and W.nums(loose) == [t] and cnt == c0,
+            "K4.S2.cache", "K4.S2.mounds", "K4.S2.loose", "K4.S2.count", _tid("S2"), "t0.S2.count")
+    for ph, what in (("K3", "sweeping ash"), ("K5", "rain")):
+        R.check("no_sand_payload_%s" % ph, "%s does not open, copy or consume the sand-only cache S1, nor make a mound" % what,
+                lambda c, n, loose: len(c) == 1 and len(n) == 0 and loose == [],
+                "%s.S1.cache" % ph, "%s.S1.mounds" % ph, "%s.S1.loose" % ph)
+    return R.rows
+
+
+# ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
+IDS = {"A": 101, "B": 102, "C": 103, "R": 104, "S1": 105, "S2": 106}
+CNT = {"A": 75, "B": 50, "C": 5, "R": 40, "S1": 10, "S2": 10}
+
+
+def _good():
+    g = {}
+    for k in IDS:
+        g[_tid(k)] = IDS[k]
+        g["t0.%s.count" % k] = CNT[k]
+    g.update({"t0.seedling.growth": 0.05, "t0.grass.growth": 0.6, "t0.bush.growth": 0.6, "t0.R.loose": ["thing:Steel104"]})
+    g.update({"P1.ringE": [0.30, 0.25, 0.2], "P1.ringW": [0.02, 0.01, 0.0], "P1.ringN": [0.05, 0.03, 0.02],
+              "P1.ringS": [0.05, 0.03, 0.02], "P1.lane_roof": [0.0, 0.0, 0.0], "P1.lane_open": [0.1, 0.1, 0.08]})
+    g.update({"P2.ringE": [0.35, 0.28, 0.22], "P2.ringW": [0.03, 0.01, 0.0], "P2.ringN": [0.6, 0.5, 0.4],
+              "P2.ringS": [0.06, 0.04, 0.02], "P2.lane_roof": [0.0, 0.0, 0.0], "P2.lane_open": [0.12, 0.11, 0.09],
+              "P2.S2.depth": 0.1})
+    for ph in ("P2", "P3"):
+        g.update({ph + ".grass.depth": 0.2, ph + ".seedling.depth": 0.19, ph + ".bush.depth": 0.8,
+                  ph + ".grass.hidden": False, ph + ".seedling.hidden": True, ph + ".bush.hidden": True,
+                  ph + ".bush.alive": ["thing:Plant_Bush900"]})
+    g.update({"K5.grass.depth": 0.0, "K5.seedling.depth": 0.0, "K5.bush.depth": 0.05, "K5.grass.hidden": False,
+              "K5.seedling.hidden": False, "K5.bush.hidden": False, "K5.bush.alive": ["thing:Plant_Bush900"]})
+
+    def site(ph, k, buried, mound=True, defn=None):
+        g["%s.%s.loose" % (ph, k)] = [] if buried else ["thing:%s%d" % (defn or "X", IDS[k])]
+        g["%s.%s.count" % (ph, k)] = CNT[k]
+        if mound:
+            g["%s.%s.mounds" % (ph, k)] = ["thing:RM_AshMound%d" % (900 + IDS[k])] if buried else []
+            g["%s.%s.payload" % (ph, k)] = ["Pay%d" % IDS[k]] if buried else []
+
+    for k in ("A", "B", "C"):
+        site("P3", k, True)
+    site("P3", "R", False)
+    site("K1", "A", False)
+    site("K1", "B", True)
+    site("K1", "C", True)
+    site("K5", "A", False)
+    site("K5", "B", False)
+    for ph, k, cache in (("P2", "S2", 1), ("P2", "S1", 1), ("K2", "S2", 1), ("K3", "S1", 1), ("K4", "S2", 0),
+                         ("K5", "S1", 1)):
+        g["%s.%s.cache" % (ph, k)] = ["thing:RM_Dunes_BuriedCache%d" % (800 + IDS[k])] * cache
+        site(ph, k, cache == 1)
+        g["%s.%s.mounds" % (ph, k)], g["%s.%s.payload" % (ph, k)] = [], []
+    g.update({"P3.A.path": 12, "P3.clean.path": 0, "K1.A.path": 0, "K5.B.path": 0, "K2.S2.depth": 0.0})
+    for k in ("shot.P1", "shot.P3", "shot.K1", "shot.K5"):
+        g[k] = "fake.png"
+    return g
+
+
+GOOD = _good()
+PLANTS = {
+    # static deposition: the turn changes nothing, the north ring gains no more than the east ring
+    "static_deposition": {"P2.ringN": [0.05, 0.03, 0.02], "P2.ringE": [0.6, 0.5, 0.4]},
+    # the roof is ignored: ash settles under it like open ground
+    "roof_ignored": {"P2.lane_roof": [0.1, 0.1, 0.08]},
+    # a decorative mound: it stands at A but marks nothing
+    "decorative_mound": {"P3.A.payload": []},
+    # no mound at all: the stack just vanishes under the ash
+    "missing_mound": {"P3.B.mounds": [], "P3.B.payload": []},
+    # the sweep spawns a new replacement stack instead of the buried one
+    "replacement_supplies": {"K1.A.loose": ["thing:Steel555"]},
+    # the rain duplicates B (the payload revealed twice)
+    "rain_duplicates": {"K5.B.loose": ["thing:WoodLog102", "thing:WoodLog102b777"]},
+    # the ash sweep opens the sand-only cache (sand state confused with ash)
+    "sweep_opens_sand": {"K3.S1.cache": [], "K3.S1.loose": ["thing:MealSurvivalPack105"]},
+    # deep ash kills the bush instead of hiding it
+    "bush_killed": {"K5.bush.alive": []},
+    # ash never slows the path
+    "no_slowdown": {"P3.A.path": 0},
+}
+
+if __name__ == "__main__":
+    K.run(sys.modules[__name__])

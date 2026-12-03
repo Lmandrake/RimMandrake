@@ -1,0 +1,266 @@
+"""Ignition scene sc_breathing, bar breathing: real harmful smoke and harmful gas show eye and breathing distress and warn
+before the player can no longer retreat; a player retreat order reaches breathable air and symptoms ease; sustained exposure
+reaches collapse and death in both a smoke arm and a gas arm after a recorded warning; a mask improves the breathing window
+while eye-only goggles change the eyes without the mask's breath benefit; a lungless pawn takes no dose; native BlindSmoke
+adds no lung harm and an overlap does not double-charge; an uncommanded worker leaves the plume while a clear-air worker
+keeps working; a new episode can warn after true recovery.
+
+Staged: true calm (RM_IgnitionFixture_WindScript_Calm). Six walled open-air lanes (inside x 1..29, z0+1..z0+5, pitch 6),
+each with a breathable refuge at x 28. L0 smoke: RM_IgnitionFixture_SmokeField (7 x 5) centred (8,3). L1 harmful gas:
+RM_IgnitionFixture_GasHold_ToxGas at (8,9). L2 weather smoke: RM_IgnitionFixture_WeatherBank at (8,15). L3 native
+BlindSmoke only: RM_IgnitionFixture_GasHold_BlindSmoke at (7,20). L4 overlap: a SmokeField centred (8,27) and a GasHold
+BlindSmoke at (7,26). L5 clear air. Colonists start 8 cells east of their exposure cell (clean), the mask wearer and the
+goggles wearer put on a placed Apparel_GasMask / RM_SmokeGoggles (Wear), then every compared pawn walks the same 8 cells in
+(Goto) and is held there (Wait): u unprotected (also the smoke lethality arm), m mask, g goggles, r the retreat arm, gu gas
+(the gas lethality arm), wu weather, bu BlindSmoke, ou overlap, cu clear. A Mech_Militor l is placed in the field. Workers
+w (field edge) and cw (clear lane, same cell) are never commanded. r's retreat order is issued the poll after its warning
+(polled every 150 ticks); after it reads recovered (episodeOpen false) it is walked back in and must warn again. Rows:
+  staged_*             gear coverage; baseline lung and eye clean; the lungless flag; refuges clean; BlindSmoke present
+                       in L3 and L4; the field stands at u and ou; the clear lane clean; r was warned and ordered out
+  *_distress           smoke (dose, eye, stage), gas (dose, stage), weather smoke (dose) at +1500 in
+  *_warns, warn_before_collapse_*   a warning letter for smoke and for gas; the lethal arms warned before collapse
+  *_lethal             the map's breathing deaths by smoke and by gas reach 1
+  retreat_*            r's dose falls and its stage eases in the refuge; r never collapses
+  new_episode_warns    after true recovery r warns again on re-entry (a later warning tick)
+  mask_window / goggles_eyes / goggles_not_mask / lungless_no_dose / blind_no_lung / overlap_no_double
+  worker_avoids / clear_worker_keeps / clean_air_clean
+Left out (unlaid): the reload clause -- a continued warned episode survives save and reload without a second warning (the
+scene library's reload act is forbidden to scenes; it needs a harness reload step); the health-tab look (the judge's).
+
+    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_breathing.py
+    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_breathing.py --plant breathingAndEyesEnabled_off
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as K  # noqa: E402
+import surface as S  # noqa: E402
+
+BAR, SCENE, FEATURE = "breathing", "sc_breathing", "breathingAndEyesEnabled"
+STATION = dict(size=(31, 37), margin=4)
+VANILLA_VERIFIED = {"Wall", "BlocksGranite", "Colonist", "Mech_Militor", "Apparel_GasMask"}
+REFUGE_X = 28
+# pawn -> exposure cell (walkers start 8 cells east of it)
+WALK = {"u": (6, 2), "m": (7, 2), "g": (8, 2), "r": (6, 4), "gu": (9, 9), "wu": (8, 14), "bu": (8, 20), "ou": (6, 26),
+        "cu": (6, 32)}
+HELD = ("u", "m", "g", "gu", "wu", "bu", "ou", "cu")
+MID = {0: 3, 1: 9, 2: 15}
+POLL, WARN_LIMIT, RECOVER_LIMIT, LETHAL_STEP, LETHAL_LIMIT = 150, 6000, 30000, 2500, 60000
+TC = 1500   # the matched comparison: ticks after the walk-in
+
+
+def _stage():
+    th = {"calm": dict(thing="RM_IgnitionFixture_WindScript_Calm", at=(29, 36)),
+          "field": dict(thing="RM_IgnitionFixture_SmokeField", at=(8, 3)),
+          "tox": dict(thing="RM_IgnitionFixture_GasHold_ToxGas", at=(8, 9)),
+          "wbank": dict(thing="RM_IgnitionFixture_WeatherBank", at=(8, 15)),
+          "blind": dict(thing="RM_IgnitionFixture_GasHold_BlindSmoke", at=(7, 20)),
+          "field_o": dict(thing="RM_IgnitionFixture_SmokeField", at=(8, 27)),
+          "blind_o": dict(thing="RM_IgnitionFixture_GasHold_BlindSmoke", at=(7, 26))}
+    for x in range(0, 31):
+        for z in range(0, 37):
+            if x in (0, 30) or z % 6 == 0:
+                th["w_%d_%d" % (x, z)] = dict(thing="Wall", at=(x, z), stuff="BlocksGranite")
+    cast = {p: dict(kind="Colonist", at=(c[0] + 8, c[1]), faction="player") for p, c in WALK.items()}
+    cast["l"] = dict(kind="Mech_Militor", at=(9, 2), faction="player")
+    cast["w"] = dict(kind="Colonist", at=(11, 5), faction="player")
+    cast["cw"] = dict(kind="Colonist", at=(11, 35), faction="player")
+    return th, cast
+
+
+ANCHORS = ["w_0_0", "w_30_0", "w_0_36", "w_30_36"]
+
+
+def contract():
+    return K.standard_contract("smoke and gas harm, warn, kill when held and ease in clean air", ANCHORS, ticks=60)
+
+
+def _b(field):
+    return S.comp(S.BREATH, field)
+
+
+def _until(s, rd, key, alias, path, pred, step, limit):
+    """Play `step` ticks at a time until the read satisfies pred or `limit` ticks pass; the last ok read is the reading."""
+    last, waited = None, 0
+    while waited < limit:
+        K.play(s, step)
+        waited += step
+        got = rd.read(key, alias, path)
+        if got["state"] == "ok":
+            last = got
+            if pred(got["v"]):
+                break
+    if last is not None:
+        rd.put(key, last)
+    return last
+
+
+def collect(s, rd):
+    th, cast = _stage()
+    s.stage(station=STATION, things=th, cast=cast)
+    K.play(s, 30)
+    for p in ("u", "m", "g", "cu"):
+        rd.read(p + ".base_dose", p, _b("dose"))
+        rd.read(p + ".base_eye", p, _b("eyeIrritant"))
+    s.act.place("Apparel_GasMask", at=(WALK["m"][0] + 8, WALK["m"][1]), bind="mask")
+    s.act.place("RM_SmokeGoggles", at=(WALK["g"][0] + 8, WALK["g"][1]), bind="goggles")
+    s.act.job("m", "Wear", target="mask")
+    s.act.job("g", "Wear", target="goggles")
+    K.play(s, 300)
+    for p in ("u", "m", "g"):
+        rd.read(p + ".bp", p, _b("breathProtection"))
+        rd.read(p + ".ep", p, _b("eyeProtection"))
+    rd.read("l.lungless", "l", _b("lungless"))
+    for p, c in WALK.items():
+        s.act.job(p, "Goto", cell=c)
+    K.play(s, 300)
+    for p in HELD:
+        s.act.job(p, "Wait", cell=WALK[p])
+    # r: warned -> the player's retreat order
+    w1 = _until(s, rd, "r.warned1", "r", _b("warnedTick"), lambda v: v is not None and v >= 0, POLL, WARN_LIMIT)
+    rd.put("r.ordered", K.ok(w1 is not None and w1["v"] >= 0))
+    refuge = (REFUGE_X, WALK["r"][1])
+    s.act.job("r", "Goto", cell=refuge)
+    rd.read("r.order.dose", "r", _b("dose"))
+    rd.read("r.order.stage", "r", _b("lastStage"))
+    K.play(s, max(0, TC - 300))
+    # the matched comparison, +TC after the walk-in
+    for p in ("u", "m", "g", "gu", "wu", "bu", "ou", "cu"):
+        rd.read(p + ".dose", p, _b("dose"))
+        rd.read(p + ".eye", p, _b("eyeIrritant"))
+        rd.read(p + ".stage", p, _b("lastStage"))
+    rd.read("l.dose", "l", _b("dose"))
+    rd.read("cu.warned", "cu", _b("warnedTick"))
+    for k, c in (("u", WALK["u"]), ("ou", WALK["ou"]), ("cu", WALK["cu"])):
+        rd.map_field(k + ".cell_smoke", "smokeHead", c)
+    rd.map_field("cu.cell_hazard", "hazardHead", WALK["cu"])
+    rd.map_field("bu.cell_blind", "gasBlindSmoke", WALK["bu"])
+    rd.map_field("ou.cell_blind", "gasBlindSmoke", WALK["ou"])
+    for lane, mz in MID.items():
+        rd.map_field("refuge%d.hazard" % lane, "hazardHead", (REFUGE_X, mz))
+    rd.read("r.later.dose", "r", _b("dose"))
+    rd.read("r.later.stage", "r", _b("lastStage"))
+    rd.shot("shot.compare", (0, 0, 31, 37), "breathing_compare")
+    for p in ("m", "g", "bu", "ou", "cu"):   # the compared pawns that are no lethality arm leave
+        s.act.job(p, "Goto", cell=(REFUGE_X, WALK[p][1]))
+    # true recovery, then a new episode
+    _until(s, rd, "r.recovered_open", "r", _b("episodeOpen"), lambda v: v is False, 600, RECOVER_LIMIT)
+    s.act.job("r", "Goto", cell=WALK["r"])
+    K.play(s, 300)
+    s.act.job("r", "Wait", cell=WALK["r"])
+    first = w1["v"] if w1 is not None else None
+    _until(s, rd, "r.warned2", "r", _b("warnedTick"), lambda v: first is not None and v is not None and v > first, POLL,
+           WARN_LIMIT)
+    s.act.job("r", "Goto", cell=refuge)
+    # the lethality arms (u smoke, gu gas) stay held
+    waited = 0
+    while waited < LETHAL_LIMIT:
+        K.play(s, LETHAL_STEP)
+        waited += LETHAL_STEP
+        for p in ("u", "gu"):
+            for f in ("warnedTick", "collapseTick"):
+                got = rd.read("tmp.%s.%s" % (p, f), p, _b(f))
+                if got["state"] == "ok":
+                    rd.put("%s.%s" % (p, f), got)
+        ds = rd.map_field("deaths.smoke", "breathDeathsSmoke")
+        dg = rd.map_field("deaths.gas", "breathDeathsGas")
+        if ds["state"] == dg["state"] == "ok" and ds["v"] >= 1 and dg["v"] >= 1:
+            break
+    for p in ("w", "cw", "r"):
+        rd.read(p + ".avoid", p, _b("lastAvoidTick"))
+        rd.read(p + ".collapse", p, _b("collapseTick"))
+    rd.read("l.end_dose", "l", _b("dose"))
+    rd.shot("shot.end", (0, 0, 31, 37), "breathing_end")
+    K.final_run(s, contract())
+
+
+def decide(readings):
+    R = K.Rows(readings)
+    R.staged("staged_gear", "the mask stops lung dose, the goggles stop eye irritant and no lung dose, u wears nothing",
+             lambda mb, ge, gb, ub: mb > 0 and ge > 0 and gb == 0 and ub == 0, "m.bp", "g.ep", "g.bp", "u.bp")
+    R.staged("staged_baseline", "u, m, g and cu start with clean lungs and eyes",
+             lambda *v: all(x == 0 for x in v), *["%s.base_%s" % (p, f) for p in ("u", "m", "g", "cu") for f in ("dose", "eye")])
+    R.staged("staged_lungless", "the militor reads lungless", lambda v: v is True, "l.lungless")
+    R.staged("staged_refuges", "the refuges of the smoke, gas and weather lanes are breathable",
+             lambda *h: all(x == 0 for x in h), "refuge0.hazard", "refuge1.hazard", "refuge2.hazard")
+    R.staged("staged_blind", "native BlindSmoke stands at bu and at ou", lambda a, b: a > 0 and b > 0, "bu.cell_blind",
+             "ou.cell_blind")
+    R.staged("staged_field", "the smoke field stands at u and at ou", lambda a, b: a > 0 and b > 0, "u.cell_smoke",
+             "ou.cell_smoke")
+    R.staged("staged_clear", "the clear lane reads no smoke and no hazard at cu", lambda a, b: a == 0 and b == 0,
+             "cu.cell_smoke", "cu.cell_hazard")
+    R.staged("staged_retreat_ordered", "r was warned and the retreat order was issued", lambda v: v is True, "r.ordered")
+    R.check("smoke_distress", "harmful smoke: u has a lung dose, eye irritant and a symptom stage",
+            lambda d, e, st: d > 0 and e > 0 and st >= 1, "u.dose", "u.eye", "u.stage")
+    R.check("gas_distress", "harmful gas: gu has a lung dose and a symptom stage", lambda d, st: d > 0 and st >= 1,
+            "gu.dose", "gu.stage")
+    R.check("weather_distress", "weather smoke: wu has a lung dose", lambda d: d > 0, "wu.dose")
+    R.check("smoke_warns", "smoke warns: r and u each have a warning letter", lambda a, b: a >= 0 and b >= 0,
+            "r.warned1", "u.warnedTick")
+    R.check("gas_warns", "harmful gas warns too (not a smoke-only warning)", lambda a: a >= 0, "gu.warnedTick")
+    for p, kind in (("u", "smoke"), ("gu", "gas")):
+        R.check("warn_before_collapse_" + kind, "the %s lethality arm was warned before it collapsed" % kind,
+                lambda w, c: 0 <= w < c, p + ".warnedTick", p + ".collapseTick")
+    R.check("smoke_lethal", "sustained smoke reaches a death the map records as smoke", lambda d: d >= 1, "deaths.smoke")
+    R.check("gas_lethal", "sustained harmful gas reaches a death the map records as gas", lambda d: d >= 1, "deaths.gas")
+    R.check("retreat_dose_falls", "in the refuge r's dose falls", lambda a, b: b < a, "r.order.dose", "r.later.dose")
+    R.check("retreat_eases", "in the refuge r's symptom stage eases", lambda a, b: b < a, "r.order.stage", "r.later.stage")
+    R.check("retreat_recovers", "r recovers (episode closed) and never collapses", lambda o, c: o is False and c == -1,
+            "r.recovered_open", "r.collapse")
+    R.check("new_episode_warns", "after true recovery, r's re-entry warns again (a later warning)",
+            lambda a, b: b > a >= 0, "r.warned1", "r.warned2")
+    R.check("mask_window", "the mask lowers the lung dose against matched exposure", lambda m, u: m < u, "m.dose", "u.dose")
+    R.check("goggles_eyes", "the goggles lower the eye irritant against matched exposure", lambda g, u: g < u, "g.eye", "u.eye")
+    R.check("goggles_not_mask", "the goggles do not match the mask's breath benefit", lambda g, m: g > m, "g.dose", "m.dose")
+    R.check("lungless_no_dose", "the lungless militor takes no dose (at the comparison and at the end)",
+            lambda a, b: a == 0 and b == 0, "l.dose", "l.end_dose")
+    R.check("blind_no_lung", "native BlindSmoke alone adds no lung dose", lambda d: d == 0, "bu.dose")
+    R.check("overlap_no_double", "BlindSmoke over the smoke field does not double-charge: ou's dose is positive and under "
+            "1.5 x u's (halfway to double)", lambda o, u: 0 < o < 1.5 * u, "ou.dose", "u.dose")
+    R.check("worker_avoids", "the uncommanded worker's own AI left the plume and it never collapsed",
+            lambda a, c: a >= 0 and c == -1, "w.avoid", "w.collapse")
+    R.check("clear_worker_keeps", "the clear-air worker had no smoke-induced job change", lambda a: a == -1, "cw.avoid")
+    R.check("clean_air_clean", "clean air: cu has no dose, no eye irritant, stage 0 and no warning",
+            lambda d, e, st, w: d == 0 and e == 0 and st == 0 and w == -1, "cu.dose", "cu.eye", "cu.stage", "cu.warned")
+    return R.rows
+
+
+# ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
+def _good():
+    g = {"%s.base_%s" % (p, f): 0.0 for p in ("u", "m", "g", "cu") for f in ("dose", "eye")}
+    g.update({"m.bp": 0.8, "g.ep": 0.8, "g.bp": 0.0, "u.bp": 0.0, "l.lungless": True,
+              "refuge0.hazard": 0.0, "refuge1.hazard": 0.0, "refuge2.hazard": 0.0, "bu.cell_blind": 0.6,
+              "ou.cell_blind": 0.6, "u.cell_smoke": 0.7, "ou.cell_smoke": 0.7, "cu.cell_smoke": 0.0, "cu.cell_hazard": 0.0,
+              "r.ordered": True, "u.dose": 0.6, "u.eye": 0.5, "u.stage": 2, "gu.dose": 0.5, "gu.stage": 2, "wu.dose": 0.3,
+              "r.warned1": 900, "u.warnedTick": 900, "gu.warnedTick": 1100, "u.collapseTick": 9000, "gu.collapseTick": 12000,
+              "deaths.smoke": 1, "deaths.gas": 1, "r.order.dose": 0.4, "r.later.dose": 0.2, "r.order.stage": 3,
+              "r.later.stage": 1, "r.recovered_open": False, "r.collapse": -1, "r.warned2": 15000, "m.dose": 0.15,
+              "g.eye": 0.1, "g.dose": 0.55, "l.dose": 0.0, "l.end_dose": 0.0, "bu.dose": 0.0, "ou.dose": 0.62,
+              "w.avoid": 700, "w.collapse": -1, "cw.avoid": -1, "cu.dose": 0.0, "cu.eye": 0.0, "cu.stage": 0,
+              "cu.warned": -1})
+    return g
+
+
+GOOD = _good()
+PLANTS = {
+    # a smoke-only warning: harmful gas never warns
+    "smoke_only_warning": {"gu.warnedTick": -1},
+    # a late warning: the letter comes after collapse
+    "late_warning": {"u.warnedTick": 9500},
+    # generic mask-like immunity from eye-only goggles
+    "goggles_seal_lungs": {"g.dose": 0.15},
+    # a lungless pawn charged a breathing dose
+    "lungless_dosed": {"l.dose": 0.3, "l.end_dose": 0.5},
+    # native harmless BlindSmoke charged as lung harm
+    "blind_harms": {"bu.dose": 0.2},
+    # overlapping carriers double-charge the same exposure
+    "overlap_doubles": {"ou.dose": 1.2},
+    # forced AI choice: the clear-air worker is pushed off its job too
+    "clear_worker_forced": {"cw.avoid": 400},
+    # no recovery in clean air (dose keeps climbing in the refuge)
+    "no_recovery": {"r.later.dose": 0.5, "r.later.stage": 3},
+}
+
+if __name__ == "__main__":
+    K.run(sys.modules[__name__])

@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 import common as K  # noqa: E402
 import surface as S  # noqa: E402
 
-# vanilla and DLC defs a scene stages. Add a def here only after reading it in RimSage (mcp__rimsage__search_defs or
+# vanilla and DLC defs a scene stages (a scene adds its own in VANILLA_VERIFIED). Add a def only after reading it in RimSage (mcp__rimsage__search_defs or
 # get_def_details); never from memory. Verified 2026-12-02.
 VANILLA = {"Campfire", "WindTurbine", "Plant_Grass", "ElectricSmelter"}
 
@@ -143,7 +143,7 @@ def check_module(m, page_text, out):
     if missing:
         bad.append("wiring: decide reads %d values collect never reads: %s" % (len(missing), ", ".join(missing[:6])))
     for d in sorted(x for x in sess.defs if x):
-        if d not in VANILLA and d not in S.DEFS and d not in S.FIXTURES:
+        if d not in VANILLA | set(getattr(m, "VANILLA_VERIFIED", ())) and d not in S.DEFS and d not in S.FIXTURES:
             bad.append("wiring: staged def %s is neither verified vanilla nor promised by the surface" % d)
     if sess.runs < 1:
         bad.append("wiring: collect() plays no run (the judge needs the session's last run)")

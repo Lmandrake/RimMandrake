@@ -29,11 +29,8 @@ def text():
             "| field | type and meaning |", "|---|---|"]
     out += ["| `%s` | %s |" % (k, v) for k, v in S.MAP_FIELDS.items()]
     out += ["", "SmokeMaterialKind ordinals: " + ", ".join("%s %d" % kv for kv in S.SMOKE_MATERIAL.items()) + "."]
-    for title, cls, table in (("wind readers", "RM_CompWindReader", S.WIND_READER_FIELDS),
-                              ("breathing pawns", "RM_CompBreathingWatch", S.BREATH_FIELDS),
-                              ("the gas fan", "RM_CompGasFan", S.FAN_FIELDS),
-                              ("the ash mound", "RM_CompAshMound", S.BURIAL_FIELDS)):
-        out += ["", "## `%s.%s` (on %s)" % (S.NS, cls, title), "", "| field | type and meaning |", "|---|---|"]
+    for cls, table in S.COMPS.items():
+        out += ["", "## `%s.%s` (a comp on things)" % (S.NS, cls), "", "| field | type and meaning |", "|---|---|"]
         out += ["| `%s` | %s |" % (k, v) for k, v in table.items()]
     out += ["", "## Defs the build ships", "", "| defName | what |", "|---|---|"]
     out += ["| `%s` | %s |" % (k, v) for k, v in S.DEFS.items()]

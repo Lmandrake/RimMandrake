@@ -13,7 +13,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_turning_wind.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -21,10 +24,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_turning_wind",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_turning_wind",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_turning_wind"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_turning_wind"
     },
     "sc_fire_edge": {
       "id": "sc_fire_edge",
@@ -36,7 +42,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_fire_edge.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -44,10 +53,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fire_edge",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fire_edge",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fire_edge"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_fire_edge"
     },
     "sc_embers": {
       "id": "sc_embers",
@@ -59,7 +71,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_embers.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -67,10 +82,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_embers",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_embers",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_embers"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_embers"
     },
     "sc_fire_weather": {
       "id": "sc_fire_weather",
@@ -82,7 +100,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_fire_weather.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -90,10 +111,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fire_weather",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fire_weather",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fire_weather"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_fire_weather"
     },
     "sc_fire_orders": {
       "id": "sc_fire_orders",
@@ -105,7 +129,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_fire_orders.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -113,10 +140,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fire_orders",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fire_orders",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fire_orders"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_fire_orders"
     },
     "sc_hot_wall": {
       "id": "sc_hot_wall",
@@ -128,7 +158,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_hot_wall.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -136,10 +169,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_hot_wall",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_hot_wall",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_hot_wall"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_hot_wall"
     },
     "sc_plumes": {
       "id": "sc_plumes",
@@ -151,7 +187,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_plumes.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -159,10 +198,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_plumes",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_plumes",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_plumes"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_plumes"
     },
     "sc_shelter": {
       "id": "sc_shelter",
@@ -174,7 +216,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_shelter.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -182,10 +227,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_shelter",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_shelter",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_shelter"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_shelter"
     },
     "sc_breathing": {
       "id": "sc_breathing",
@@ -197,7 +245,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_breathing.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -205,10 +256,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_breathing",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_breathing",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_breathing"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_breathing"
     },
     "sc_cover": {
       "id": "sc_cover",
@@ -220,7 +274,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_cover.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -228,10 +285,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_cover",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_cover",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_cover"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_cover"
     },
     "sc_fan": {
       "id": "sc_fan",
@@ -243,7 +303,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_fan.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -251,10 +314,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fan",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fan",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_fan"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_fan"
     },
     "sc_blast": {
       "id": "sc_blast",
@@ -266,7 +332,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_blast.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -274,10 +343,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_blast",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_blast",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_blast"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_blast"
     },
     "sc_ash": {
       "id": "sc_ash",
@@ -289,7 +361,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_ash.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -297,10 +372,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_ash",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_ash",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_ash"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_ash"
     },
     "sc_black": {
       "id": "sc_black",
@@ -312,7 +390,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_black.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -320,10 +401,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_black",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_black",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_black"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_black"
     },
     "sc_red_sun": {
       "id": "sc_red_sun",
@@ -335,7 +419,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_red_sun.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -343,10 +430,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_red_sun",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_red_sun",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_red_sun"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_red_sun"
     },
     "sc_shimmer": {
       "id": "sc_shimmer",
@@ -358,7 +448,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_shimmer.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -366,10 +459,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_shimmer",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_shimmer",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_shimmer"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_shimmer"
     },
     "sc_settings": {
       "id": "sc_settings",
@@ -381,7 +477,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_settings.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -389,10 +488,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_settings",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_settings",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_settings"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_settings"
     },
     "sc_whole_fire": {
       "id": "sc_whole_fire",
@@ -404,7 +506,10 @@
       "reads": [
         "src/RimMandrake/Ignition/validation.py",
         "src/RimMandrake/Ignition/Source/",
-        "design/concepts/Ignition/scenes.json"
+        "design/concepts/Ignition/scenes.json",
+        "src/RimMandrake/Ignition/scenes/sc_whole_fire.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
@@ -412,10 +517,13 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_whole_fire",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_whole_fire",
         "ran": false,
-        "why": "Specified at design lock. Builder implements the runnable check.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_whole_fire"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_whole_fire"
     },
     "T_CONTINUOUS_PHYSICS": {
       "id": "T_CONTINUOUS_PHYSICS",
@@ -464,7 +572,10 @@
       "reads": [
         "design/concepts/Ignition/scenes.json",
         "src/RimMandrake/Ignition/validation.py",
-        "src/RimMandrake/Ignition/Source/"
+        "src/RimMandrake/Ignition/Source/",
+        "src/RimMandrake/Ignition/scenes/sc_air_and_escape.py",
+        "src/RimMandrake/Ignition/scenes/common.py",
+        "src/RimMandrake/Ignition/scenes/surface.py"
       ],
       "observes": "Steer the plume into the black lane and turn its doorway to a clean side. Pass: The pawn avoids the smoke-invaded black and can reach the dry clear refuge before collapse. Control: A reachable cooled black lane is eligible again.",
       "cheaper_why": "Only live wind, pawn pathing and exposure can arbitrate this conflict on a real map.",
@@ -473,9 +584,33 @@
       "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_air_and_escape",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
+        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_air_and_escape",
         "ran": false,
-        "why": "Builder implements the planned interaction.",
-        "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_air_and_escape"
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "entry": "sc_air_and_escape"
+    },
+    "T_SCENE_DECISIONS": {
+      "id": "T_SCENE_DECISIONS",
+      "kind": "offline",
+      "stage": "3",
+      "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
+      "file": "src/RimMandrake/Ignition/selftest_ignition_scenes.py",
+      "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
+      "observes": "Each live scene's decision, offline: green on readings of a game with the behaviour, FAIL when the mod is loaded without the runtime surface, no PASS or FAIL on unread values, FAIL on each named wrong game; the scene reads only names on runtime_surface.md and stages only verified or promised defs.",
+      "reads": [
+        "src/RimMandrake/Ignition/selftest_ignition_scenes.py",
+        "src/RimMandrake/Ignition/scenes/",
+        "design/concepts/Ignition/version/runtime_surface.md",
+        "design/concepts/Ignition/scenes.json"
+      ],
+      "runs_today": {
+        "ran": true,
+        "rc": 0,
+        "result": "PASS",
+        "last": "SCENES: PASS (19 scenes read, 0 problems)"
       }
     }
   },
@@ -490,13 +625,15 @@
         "sc_turning_wind"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "fire_edge",
@@ -509,13 +646,15 @@
       ],
       "supports": [
         "T_CONTINUOUS_PHYSICS",
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "embers",
@@ -528,13 +667,15 @@
       ],
       "supports": [
         "T_CONTINUOUS_PHYSICS",
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "fire_weather",
@@ -546,13 +687,15 @@
         "sc_fire_weather"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "fire_orders",
@@ -564,13 +707,15 @@
         "sc_fire_orders"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "hot_wall",
@@ -582,13 +727,15 @@
         "sc_hot_wall"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "plumes",
@@ -601,13 +748,15 @@
       ],
       "supports": [
         "T_CONTINUOUS_PHYSICS",
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "shelter",
@@ -620,13 +769,15 @@
       ],
       "supports": [
         "T_CONTINUOUS_PHYSICS",
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "breathing",
@@ -638,13 +789,15 @@
         "sc_breathing"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "cover",
@@ -656,13 +809,15 @@
         "sc_cover"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "fan",
@@ -674,13 +829,15 @@
         "sc_fan"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "blast",
@@ -692,13 +849,15 @@
         "sc_blast"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "ash",
@@ -710,13 +869,15 @@
         "sc_ash"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "black",
@@ -729,13 +890,15 @@
         "sc_air_and_escape"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "red_sun",
@@ -747,13 +910,15 @@
         "sc_red_sun"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "shimmer",
@@ -765,13 +930,15 @@
         "sc_shimmer"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "settings",
@@ -783,13 +950,15 @@
         "sc_settings"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     },
     {
       "id": "whole_fire",
@@ -802,13 +971,16 @@
         "sc_air_and_escape"
       ],
       "supports": [
-        "T_KERNEL_AND_CENSUS"
+        "T_KERNEL_AND_CENSUS",
+        "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
       "offline_decides": [],
-      "offline_green_today": false
+      "offline_green_today": false,
+      "any_decider_runnable_today": true
     }
-  ]
+  ],
+  "made_by": "src/RimMandrake/Ignition/make_test_table.py (no model); the tests and bars come from the design lock"
 }

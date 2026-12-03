@@ -1,0 +1,196 @@
+"""Ignition scene sc_blast, bar blast: "A player can see a hot blast leave downwind smoke, soot where it reaches and new fire
+on exposed fuel."
+
+Staged: steady wind toward +x (RM_IgnitionFixture_WindScript_Steady); the hot blast point B; hay in open reach downwind
+(east, 3 cells) and a granite-block stack (inert, the non-fuel soot foil) 3.6 cells off; WEST (upwind) a granite shed shut
+by a granite door with hay inside 5 cells from B; SOUTH a granite room with an open doorway (a one-cell gap, no door)
+facing B; NORTH open ground (the same-distance reference for the doorway); the push consumer fixture 2 cells north of B.
+Away from B: a harmless blast point H with hay beside it, a flammable liquid flash, a combustible gas flash and an
+undeclared gas with a spark beside hay. Acts, in order (each a placed fixture, surface.py): hot blast at B (one notice
+sent twice with one identity) -> first (+30) and linger (+630) samples; harmless blast at H (+300); the replay of B's
+notice (+120); a fresh hot blast far from B (+120); the two flashes and the inert gas spark (+300).
+Rows (each a clause of the scene's expect or control):
+  staged_*           the shed door is shut, the map is clean before the blast (no notice, no soot at the read cells)
+  notice_once        the twice-sent hot notice is handled once
+  open_fuel_lit      hot air lit the exposed hay;  shielded_unlit  not the hay behind the shut door;  inert_unlit  not
+                     the granite stack
+  soot_reached       soot at the reached open cells east and north and on the non-fuel foil, at the first sample
+  shelter_clean      no soot and no head-height smoke inside the shut shed at the first sample
+  doorway_attenuated soot just inside the open doorway is less than in open ground at the same distance (five cells)
+  smoke_is_blast     the smoke at B's downwind side is blast smoke (SmokeMaterialKind Blast) at the first sample
+  smoke_downwind     at the linger sample the smoke 6 cells downwind of B is denser than 9 cells upwind
+  smoke_drifts       the smoke 12 cells downwind is denser at the linger sample than at the first
+  harmless_no_wake   the harmless blast leaves no soot, no smoke, no fire and no notice
+  replay_no_extra    the replayed notice adds nothing;  fresh_serviced  a fresh hot notice is handled
+  push_owned         the push consumer receives B's push once (after the replay too);  no_throw  the loose granite
+                     stack did not move (Ignition throws nothing itself)
+  flash_once         two valid flashes make exactly two flash events;  inert_gas_inert  the undeclared gas with a spark
+                     lights nothing and lays no soot
+Not a row: "soot absent -> no new soot" (no settings field switches soot alone; RM_IgnitionSettings has none) and the
+real reload (the act verbs have no reload; the replay fixture is its stand-in). Left to the fresh judge's look (shots):
+the plume's shape and the soot pattern.
+
+    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_blast.py
+    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_blast.py --plant blastAftermathEnabled_off
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as K  # noqa: E402
+import surface as S  # noqa: E402
+
+BAR, SCENE, FEATURE = "blast", "sc_blast", "blastAftermathEnabled"
+STATION = dict(size=(36, 26), margin=4)
+# vanilla defs this scene stages, each read in the game's own Data/*/Defs XML on 2026-12-02 (RimSage was not available):
+# Hay (item), Wall, Door (stuffCategories include Stony), BlocksGranite (stuff and item)
+VANILLA_VERIFIED = {"Hay", "Wall", "Door", "BlocksGranite"}
+B = (12, 13)
+OPEN_FUEL, INERT, PUSH = (15, 13), (15, 11), (12, 15)
+SHED = [(x, z) for x in range(5, 10) for z in range(11, 16) if (x in (5, 9) or z in (11, 15)) and (x, z) != (9, 13)]
+DOOR, SHED_FUEL = (9, 13), (7, 13)
+ROOM = [(x, z) for x in range(10, 15) for z in range(5, 10) if (x in (10, 14) or z in (5, 9)) and (x, z) != (12, 9)]
+DOORWAY_IN, OPEN_NORTH, OPEN_EAST = (12, 8), (12, 18), (14, 13)
+DOWN, UP, FAR_DOWN = (18, 13), (3, 13), (24, 13)
+H, H_FUEL = (28, 4), (30, 4)
+FRESH = (30, 12)
+LIQUID, GAS, INERT_GAS, GAS_FUEL = (28, 20), (32, 20), (4, 22), (5, 22)
+
+
+def contract():
+    return K.standard_contract("a hot blast leaves downwind smoke, soot where it reaches and fire on exposed fuel",
+                               ["door", "shed[0]", "room[0]"])
+
+
+def collect(s, rd):
+    s.stage(station=STATION, things={
+        "wind": dict(thing="RM_IgnitionFixture_WindScript_Steady", at=(1, 1)),
+        "open_fuel": dict(thing="Hay", at=OPEN_FUEL),
+        "inert": dict(thing="BlocksGranite", at=INERT),
+        "shed": dict(thing="Wall", stuff="BlocksGranite", at=SHED),
+        "door": dict(thing="Door", stuff="BlocksGranite", at=DOOR),
+        "shed_fuel": dict(thing="Hay", at=SHED_FUEL),
+        "room": dict(thing="Wall", stuff="BlocksGranite", at=ROOM),
+        "push": dict(thing="RM_IgnitionFixture_PushConsumer", at=PUSH),
+        "h_fuel": dict(thing="Hay", at=H_FUEL),
+        "gas_fuel": dict(thing="Hay", at=GAS_FUEL),
+    })
+    K.play(s, 60)
+    rd.map_field("pre.notices", "blastNotices")
+    rd.map_field("pre.flashes", "flashEvents")
+    rd.cells("pre.soot", "sootDepth", [OPEN_EAST, OPEN_NORTH, INERT, SHED_FUEL, DOORWAY_IN])
+    rd.read("pre.inert.pos", "inert", "positionInt")
+    s.act.place("RM_IgnitionFixture_HotBlastR6", B)
+    K.play(s, 30)
+    rd.read("first.door_open", "door", "openInt")
+    rd.map_field("first.notices", "blastNotices")
+    for name, cell in (("east", OPEN_EAST), ("north", OPEN_NORTH), ("foil", INERT), ("shed", SHED_FUEL),
+                       ("doorway", DOORWAY_IN)):
+        rd.map_field("first.soot." + name, "sootDepth", cell)
+    rd.map_field("first.smoke.shed", "smokeHead", SHED_FUEL)
+    rd.map_field("first.smoke.far_down", "smokeHead", FAR_DOWN)
+    rd.map_field("first.material", "smokeMaterial", (B[0] + 2, B[1]))
+    rd.read("first.push", "push", S.comp("RM_CompPushConsumer", "received"))
+    rd.shot("shot.first", (0, 2, 26, 20), "blast_first")
+    K.play(s, 600)
+    for name, cell in (("open", OPEN_FUEL), ("shed", SHED_FUEL), ("inert", INERT)):
+        rd.map_field("linger.lit." + name, "blastLitTick", cell)
+    for name, cell in (("down", DOWN), ("up", UP), ("far_down", FAR_DOWN)):
+        rd.map_field("linger.smoke." + name, "smokeHead", cell)
+    rd.read("linger.inert.pos", "inert", "positionInt")
+    rd.shot("shot.linger", (0, 2, 30, 20), "blast_linger")
+    s.act.place("RM_IgnitionFixture_HarmlessBlast", H)
+    K.play(s, 300)
+    rd.map_field("harmless.notices", "blastNotices")
+    rd.map_field("harmless.soot", "sootDepth", (H[0] + 1, H[1]))
+    rd.map_field("harmless.smoke", "smokeHead", (H[0] + 1, H[1]))
+    rd.map_field("harmless.lit", "blastLitTick", H_FUEL)
+    s.act.place("RM_IgnitionFixture_BlastReplay", (1, 24))
+    K.play(s, 120)
+    rd.map_field("replay.notices", "blastNotices")
+    rd.read("replay.push", "push", S.comp("RM_CompPushConsumer", "received"))
+    s.act.place("RM_IgnitionFixture_HotBlastR6", FRESH)
+    K.play(s, 120)
+    rd.map_field("fresh.notices", "blastNotices")
+    s.act.place("RM_IgnitionFixture_LiquidFlash", LIQUID)
+    s.act.place("RM_IgnitionFixture_GasFlash", GAS)
+    s.act.place("RM_IgnitionFixture_InertGasSpark", INERT_GAS)
+    K.play(s, 300)
+    rd.map_field("end.flashes", "flashEvents")
+    rd.map_field("end.gas_fuel.lit", "blastLitTick", GAS_FUEL)
+    rd.map_field("end.gas_fuel.soot", "sootDepth", GAS_FUEL)
+    rd.shot("shot.end", (20, 0, 16, 26), "blast_end")
+    K.final_run(s, contract())
+
+
+def decide(readings):
+    R = K.Rows(readings)
+    R.staged("staged_door_shut", "the shed's door is shut", lambda o: o is False, "first.door_open")
+    R.staged("staged_clean", "before the blast no notice was handled and no soot lies at the read cells",
+             lambda n, soot: n == 0 and all(x == 0 for x in soot), "pre.notices", "pre.soot")
+    R.check("notice_once", "the hot notice sent twice with one identity is handled once", lambda a, b: b == a + 1,
+            "pre.notices", "first.notices")
+    R.check("open_fuel_lit", "hot air lit the exposed hay", lambda t: t >= 0, "linger.lit.open")
+    R.check("shielded_unlit", "the hay behind the shut door is not lit", lambda t: t == -1, "linger.lit.shed")
+    R.check("inert_unlit", "the inert granite stack is not lit", lambda t: t == -1, "linger.lit.inert")
+    R.check("soot_reached", "soot lies at the reached open cells east and north and on the non-fuel foil",
+            lambda e, n, f: e > 0 and n > 0 and f > 0, "first.soot.east", "first.soot.north", "first.soot.foil")
+    R.check("shelter_clean", "no soot and no head-height smoke inside the shut shed", lambda s, m: s == 0 and m == 0,
+            "first.soot.shed", "first.smoke.shed")
+    R.check("doorway_attenuated", "soot inside the open doorway is less than in open ground at the same distance",
+            lambda d, n: d < n, "first.soot.doorway", "first.soot.north")
+    R.check("smoke_is_blast", "the smoke beside the blast is blast smoke",
+            lambda m: m == S.SMOKE_MATERIAL["Blast"], "first.material")
+    R.check("smoke_downwind", "the lingering smoke is denser downwind than upwind", lambda d, u: d > u,
+            "linger.smoke.down", "linger.smoke.up")
+    R.check("smoke_drifts", "the smoke far downwind is denser at the linger sample than at the first", lambda l, f: l > f,
+            "linger.smoke.far_down", "first.smoke.far_down")
+    R.check("harmless_no_wake", "the harmless blast leaves no soot, smoke, fire or hot notice",
+            lambda n0, n1, s, m, t: n1 == n0 and s == 0 and m == 0 and t == -1,
+            "first.notices", "harmless.notices", "harmless.soot", "harmless.smoke", "harmless.lit")
+    R.check("replay_no_extra", "the replayed notice adds no handled notice", lambda a, b: b == a,
+            "harmless.notices", "replay.notices")
+    R.check("fresh_serviced", "a fresh hot notice is handled", lambda a, b: b == a + 1, "replay.notices", "fresh.notices")
+    R.check("push_owned", "the push consumer receives the blast's push once, and the replay adds none",
+            lambda a, b: a == 1 and b == 1, "first.push", "replay.push")
+    R.check("no_throw", "the loose granite stack did not move", lambda a, b: a == b, "pre.inert.pos", "linger.inert.pos")
+    R.check("flash_once", "two valid flashes make exactly two flash events", lambda a, b: b == a + 2,
+            "pre.flashes", "end.flashes")
+    R.check("inert_gas_inert", "the undeclared gas with a spark lights nothing and lays no soot",
+            lambda t, s: t == -1 and s == 0, "end.gas_fuel.lit", "end.gas_fuel.soot")
+    return R.rows
+
+
+# ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
+GOOD = {
+    "pre.notices": 0, "pre.flashes": 0, "pre.soot": [0.0] * 5, "pre.inert.pos": "15,0,11",
+    "first.door_open": False, "first.notices": 1, "first.soot.east": 0.6, "first.soot.north": 0.4, "first.soot.foil": 0.5,
+    "first.soot.shed": 0.0, "first.soot.doorway": 0.1, "first.smoke.shed": 0.0, "first.smoke.far_down": 0.0,
+    "first.material": 3, "first.push": 1,
+    "linger.lit.open": 4100, "linger.lit.shed": -1, "linger.lit.inert": -1, "linger.smoke.down": 0.5,
+    "linger.smoke.up": 0.0, "linger.smoke.far_down": 0.2, "linger.inert.pos": "15,0,11",
+    "harmless.notices": 1, "harmless.soot": 0.0, "harmless.smoke": 0.0, "harmless.lit": -1,
+    "replay.notices": 1, "replay.push": 1, "fresh.notices": 2,
+    "end.flashes": 2, "end.gas_fuel.lit": -1, "end.gas_fuel.soot": 0.0,
+}
+PLANTS = {
+    # no deduplication: the twice-sent notice and the replay are each handled again
+    "no_dedup": {"first.notices": 2, "harmless.notices": 2, "replay.notices": 3, "fresh.notices": 4},
+    # the blast reaches through the shut door
+    "door_leaks": {"linger.lit.shed": 4100, "first.soot.shed": 0.3},
+    # an open doorway does not attenuate: soot inside is as heavy as in the open
+    "doorway_open_field": {"first.soot.doorway": 0.4},
+    # a harmless blast leaves a hot wake
+    "harmless_wakes": {"harmless.soot": 0.3, "harmless.smoke": 0.2},
+    # the smoke stays put: no downwind drift
+    "smoke_static": {"linger.smoke.down": 0.0, "linger.smoke.far_down": 0.0},
+    # Ignition throws loose things itself
+    "ignition_throws": {"linger.inert.pos": "17,0,11"},
+    # undeclared gas treated as flammable: the spark flashes it and lights the hay
+    "inert_gas_flashes": {"end.flashes": 3, "end.gas_fuel.lit": 5100},
+    # inert matter catches: the granite stack lit
+    "inert_lit": {"linger.lit.inert": 4100},
+}
+
+if __name__ == "__main__":
+    K.run(sys.modules[__name__])
