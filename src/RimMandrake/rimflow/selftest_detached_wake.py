@@ -13,11 +13,14 @@ its state and its result path.
 import functools
 import json
 import os
+import shutil
 import sys
 import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
+_SAVED_ENV = {k: os.environ.get(k) for k in ("RM_DISPATCHER_STATE", "RM_CONDUCTOR_LOG")}
 TMP = tempfile.mkdtemp(prefix="selftest_detached_wake_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
@@ -94,9 +97,28 @@ def t_a_launch_names_its_parent():
 
 
 def t_a_probe_of_a_running_run_is_quiet():
-    rc, text, p = _probe_ends("rm-detached-bench-probe-g-1800000006", "running")
-    check(rc == 0 and p == [] and PARENT in text and "conductor log" in text,
-          "a-probe-of-a-running-run-is-quiet: no wake; the step names that run (%s)" % text[-160:])
+    for i, status in enumerate(("running", "launching")):
+        before = log_lines()
+        notes = []
+        RW.doorbell._write_json_atomic(RW.armed_path(STATE), {"pid": 1, "window_pid": 4242, "session_id": "S"})
+        d = os.path.join(RW.wake_dir(STATE), "pending")
+        for n in (os.listdir(d) if os.path.isdir(d) else []):
+            os.remove(os.path.join(d, n))
+        DH.write_record({"unit": PARENT, "item": "SOME_ITEM_TO_BUILD", "seat": "BENCH", "model": "opus", "clone": CLONE,
+                         "out": "/x.out.json", "err": "/x.err", "at": T0, "status": status})
+        unit = "rm-detached-bench-probe-g%d-1800000006" % i
+        ended_run(unit)
+        rec = DH.read_record(unit)
+        rec["parent_unit"] = PARENT
+        DH.write_record(rec)
+        live = functools.partial(RW.post, root=STATE, alive=lambda pid: pid == 4242)
+        rc, text = DH.finish(unit, now=T0 + 900 + i, env=OK_ENV,
+                             runner=lambda argv, **kw: (notes.append(argv), runner(argv, **kw))[1],
+                             item_reader=lambda clone, iid: {"state": "doing", "notes": []}, waker=live)
+        check(rc == 0 and pending() == [] and PARENT in text and log_lines() == before + 1
+              and any("note" in a for a in notes),
+              "a-probe-of-a-running-run-is-quiet (%s): no wake; parent named; log and item note written (%s)"
+              % (status, text[-160:]))
 
 
 def t_a_probe_of_an_ended_run_wakes():
@@ -202,5 +224,17 @@ def main():
     return 0 if passed == len(RESULTS) else 1
 
 
+def _run_main():
+    try:
+        return main()
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
+        for k, v in _SAVED_ENV.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_run_main())
