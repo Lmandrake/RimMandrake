@@ -83,7 +83,8 @@ for f in ("BlueDesert/Source/RM_AblationSalvage.cs", "Contagion/Source/CompCloud
           "FlowWorks/Source/Drilling/Building_LiquidDrill.cs", "FlowWorks/Source/Hose/Graphic_HoseReel.cs",
           "FlowWorks/Source/Rivers/RM_FerryAndLevee.cs", "FlowWorks/Source/Rivers/RM_Weir.cs", "Scarlands/Source/RM_AerosolScreen.cs",
           "Scarlands/Source/RM_CompTurretAim.cs", "Scarlands/Source/RM_ReactionPools.cs", "TheSump/Source/RM_CapstanTurret.cs",
-          "ExplosiveKnockback/Source/RM_ThingFlyer_Knockback.cs", "FlowWorks/Source/Pits/Drawbridge/RM_DrawbridgeControl.cs"):
+          "ExplosiveKnockback/Source/RM_ThingFlyer_Knockback.cs", "FlowWorks/Source/Pits/Drawbridge/RM_DrawbridgeControl.cs",
+          "Ignition/Source/Game/Comps.cs"):
     SITES[f] = GATE
 
 VANILLA = {
