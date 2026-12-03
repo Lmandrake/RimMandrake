@@ -923,6 +923,47 @@ def t_codex_send_goes_to_stevedesktop_over_load():
     assert another["items"]["A"]["decision"] == "codex_live" and len(remote) == 1, another["items"]["A"]
 
 
+def t_a_whole_send_the_host_refused_is_sent_again():
+    # seen 2026-12-02 and 2026-12-03: five whole items sent to SteveDesktop met its disk floor before pickup (no unit
+    # ever ran); the tick recorded each as whole_returned, a final state, so the tickets ordered to Codex sat open and
+    # no program sent them again (RIMMANDRAKE_CLOSE_RETURNED_WHOLE_ITEMS_STILL_OPEN_THIRTY_SEVEN)
+    tmp = tempfile.mkdtemp(dir=_TMP)
+    job = _job(tmp)
+    off_host = {"live": 0, "gate": True, "left": 39, "pool_more": 2,
+                "codex": {"tools": True, "load": 1, "cores": 18, "pool": True}}
+    c = cfg()
+    c["hosts"] = {"SteveDesktop": {"max_live": 6}}
+    c["codex_lane"]["whole_first"] = True
+    hot = dict(facts({"A": item()}), load=90, hosts={"SteveDesktop": off_host})
+
+    def run(refused, ticks):
+        fresh_state()
+        LD._write(os.path.join(LD.sdir(), "state.json"), {"codex_lane": {"items": {"A": {
+            "state": "sent", "job": job, "unit": None, "at": NOW - 900, "kind": "build", "whole": True,
+            "host": "SteveDesktop", "attempt": "A-1", "direct": False, "voids": 0}}}})
+        fx = Fx().tick_fx({"A": item()})
+        fx["facts"] = lambda st: hot
+        fx["codex_policy"] = lambda: ({"rev": 1}, None)
+        remote = []
+        fx["codex_remote_launch"] = lambda name, packet: remote.append(name) or (0, "ok", "remote-unit")
+        reply = {"alive": False, "refused": True, "why": "disk floor: 9.97 GB free"} if refused else \
+            {"alive": False, "unit": "rm-codex-job-x"}
+        fx["codex_remote_read"] = lambda *a: reply
+        for k in range(ticks):
+            LD.tick(c, True, fx=fx, now=NOW + k)
+            fx["codex_remote_read"] = lambda *a: None
+        return LD.saved_status("state.json")["codex_lane"]["items"]["A"], remote
+
+    rec, remote = run(True, 1)
+    assert rec["state"] != "whole_returned", "a send the host refused before pickup is final: %s" % rec
+    assert int(rec.get("voids") or 0) == 0, "a host refusal spent a try: %s" % rec
+    rec, remote = run(True, 2)
+    assert remote == ["SteveDesktop"], "the refused whole send was not sent again: %s %s" % (remote, rec)
+    # a whole unit that started and died may have published part of the work: it stays returned
+    rec, remote = run(False, 2)
+    assert rec["state"] == "whole_returned" and not remote, (rec, remote)
+
+
 def t_codex_first_spills_only_compatible_work():
     fresh_state()
     c = cfg()
@@ -1038,7 +1079,8 @@ def main():
              t_a_job_that_names_its_sandbox_gets_it, t_a_hand_send_is_visible_to_the_next_tick,
              t_a_hand_send_obeys_stops_orders_and_claims, t_a_whole_item_owns_its_proof_and_landing,
              t_a_built_patch_goes_to_an_open_claude_host, t_a_stale_patch_returns_to_codex_before_landing,
-             t_codex_send_goes_to_stevedesktop_over_load, t_codex_first_spills_only_compatible_work,
+             t_codex_send_goes_to_stevedesktop_over_load, t_a_whole_send_the_host_refused_is_sent_again,
+             t_codex_first_spills_only_compatible_work,
              t_a_codex_claim_holds_run_now, t_filtering_routed_claims_preserves_an_unreadable_ledger,
              t_claude_saving_review_pause_admits_zero_claude_steps_but_honors_pipe_off,
              t_a_gemini_hand_send_keeps_its_pinned_model, t_every_codex_unit_carries_the_machine_settings)

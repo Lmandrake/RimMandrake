@@ -209,6 +209,7 @@ names the file on that host.
 ## Work placement
 
 - **codex send goes to stevedesktop over load.** An offline build with a permitted SteveDesktop route goes there at Archmagi's load line. It gets one whole-work packet. The next tick retains the claim while it awaits a host receipt.
+- **a whole send the host refused is sent again.** A whole send that its host refused before pickup (`remote_refused`, no unit ran) spends no try and goes back to the send queue. A whole unit that started and then ended with no result stays `whole_returned`, because it may have published part of the work.
 - **codex first spills only compatible work.** When the Codex lane is full, an unbound compatible ticket can use a Claude host with room. A binding order or a picture product keeps the ticket waiting for its capable provider.
 
 ## Claims at run-now

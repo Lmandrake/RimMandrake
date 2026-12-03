@@ -358,8 +358,12 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                     # a refusal at his leave line is no system failure: it spends no try and is no strike
                     r["voids"] = int(r.get("voids") or 0) + (0 if res.get("refused") else 1)
             elif sent_alive(r, alive) is False:
-                r.update(state="void", why="its unit %s is gone with no result" % r.get("unit"), at=now,
-                         voids=int(r.get("voids") or 0) + 1)
+                # a host that refused before pickup ran nothing: a system failure spends no try, and a whole item
+                # goes back to the send queue, never to whole_returned
+                refused = r.get("remote_refused")
+                r.update(state="void", at=now, why=("the host refused before pickup: %s" % refused) if refused
+                         else "its unit %s is gone with no result" % r.get("unit"),
+                         voids=int(r.get("voids") or 0) + (0 if refused else 1))
                 if not r.get("whole"):
                     out["free"].append(r.get("job"))    # a killed split worker did not free its clone
             else:
@@ -371,7 +375,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                 row(iid, label.lower() + "_live", why or
                     "%s works it in its unit %s" % (label, r.get("unit") or "awaiting host receipt"))
                 continue
-        if r.get("whole") and r.get("state") == "void":
+        if r.get("whole") and r.get("state") == "void" and not r.get("remote_refused"):
             r["state"] = "whole_returned"
             row(iid, "codex_returned", r.get("why"))
             continue
