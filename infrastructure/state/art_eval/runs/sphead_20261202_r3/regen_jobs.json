@@ -1,0 +1,173 @@
+[
+ {
+  "id": "arteval_RSW_Dathomirian__Male2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Dathomirian__Male2",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. The head of a Dathomirian Zabrak: an ordinary near-human face and a bald, smooth scalp (horns, where the pawn has them, are a separate layer drawn over it). A male: a broader jaw and heavier brow. A broad near-black tattoo mask covers the scalp, forehead and brow ridge, in clearly bounded dark shapes; below the brow ridge the face is light near-white skin. Both eyes sit inside soft, generous patches of light near-white skin, each patch wider than the eye and reaching from the brow to the upper cheek; on the front view the two light patches read clearly, and on the side view the same light patch surrounds the visible eye in the same placement. The lower cheeks, the jaw and the chin are light near-white skin with soft mid-grey shading, and a light central stripe runs down the nose and chin between the dark mask areas. Value contrast carries the mask: near-black tattoo against near-white skin, with soft painted edges between them.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Dathomirian/Male_Dathomirian2"
+ },
+ {
+  "id": "arteval_RSW_Togruta__Female0_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Togruta__Female0",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the whole head, face and skull alike, is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, brow, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen; soft painted edges, with value and colour contrast carrying the silhouette. The face is painted with the same loose brushwork as the skull: the eyes are simplified shapes, each a soft almond of mid grey for the lid, a darker rounded iris mass with one small light accent, and one dark brushed stroke for the lash line; the eyelids and eye sockets are a few large blended value planes; the lips are two simple blended value planes in a greyish mid value, the upper slightly darker than the lower, with a soft brushed stroke for the mouth line; the cheeks and jaw are broad planes with visible brush direction, so face and skull read as one hand-painted surface. The head of a Togruta: a near-human face with human eyes and mouth and greyish lips; a small, flat nose whose bridge lies level with the cheeks and brow, so the profile runs from brow to nose tip as one shallow, continuous slope: in the side view the face line is a gentle, nearly straight diagonal from the brow through a small, low, flattened nose tip to the upper lip, the nose tip sitting barely forward of the cheek plane, and the nostril a small soft shadow; no external ear; the skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate layer drawn over it. White facial pigment patterns show as near-white value shapes on a light grey face. A female: finer, narrower features. Large near-white patches enclose both eyes and the forehead around a slightly darker central face-mask, with two small dark brow bars.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: STYLE_OFF, DESC_MISS, STYLE_OFF, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Togruta/Female_Togruta0"
+ },
+ {
+  "id": "arteval_RSW_Togruta__Female1_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Togruta__Female1",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen; value and colour contrast carry the silhouette. The head of a Togruta: a near-human face with human eyes and mouth and greyish lips; no external ear; the skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate layer drawn over it. The nose is a low, flat, soft mound of skin that rises only slightly from the face. Its bridge is the same surface as the brow and the cheeks, one continuous, gently tilted plane with no ridge, so the brow, the nose and the cheeks read as one smooth face plane. On the south view the nose is a faint, soft value change between the cheeks, with two small, softly shaded nostril hollows under a small rounded tip. In the east profile the facial edge runs from the brow to the nose tip as one shallow, almost straight slope; the tip is a small, soft, rounded end of that slope and projects only a little beyond the brow line, and below the tip the edge curves smoothly back to the upper lip. The south view and the east view show this same low, flat, softly rounded nose. White facial pigment patterns show as near-white value shapes on a light grey face. A female: finer, narrower features. Near-white brow markings, near-white cheek chevrons and a small dark diamond on the forehead.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Togruta/Female_Togruta1"
+ },
+ {
+  "id": "arteval_RSW_Togruta__Female2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Togruta__Female2",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The head of a Togruta: a near-human face with human eyes and mouth and greyish lips. The nose is small and flat, a soft low mound: the brow, the nasal bridge and the cheeks sit on one plane, so in the east profile the line from the brow to the nose tip is one single shallow slope and the tip stays close to the face line, only slightly beyond the cheek. In the south view the nose is a faint, softly shaded patch in the same mid-light value as the cheeks, with the bridge painted level with the brow and cheeks and a small soft shadow under the tip as the only sign of the nostrils. The side of the head is smooth skin where an ear would sit, with no external ear. The skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate layer drawn over it. White facial pigment patterns show as near-white value shapes on a light grey face. A female: finer, narrower features. A swirling near-white pattern sweeps over the cheekbones and up across the brow.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Togruta/Female_Togruta2"
+ },
+ {
+  "id": "arteval_RSW_Togruta__Female3_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Togruta__Female3",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). The head floats alone on a fully transparent background: every pixel outside the head's silhouette is pure transparent (alpha 0), with no haze, cloud, backdrop or shadow around or above the skull; only the soft antialiased edge of the head itself carries partial alpha. Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. The head of a Togruta: a near-human face with human eyes and mouth and greyish lips; a small, flat nose whose bridge lies level with the cheeks and brow, so the profile runs from brow to nose tip as one shallow slope. In the east profile view the nose is small and flat: the bridge lies level with the cheeks and brow, and the line from brow to nose tip is one shallow slope that barely rises from the cheek, ending in a tiny rounded tip that projects only slightly past the lips. No external ear; the skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate layer drawn over it. White facial pigment patterns show as near-white value shapes on a light grey face. A female: finer, narrower features. Near-white bars run down the chin and across the brow, with pale crescents under the eyes. Soft painted edges; value and colour contrast carry the silhouette.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: ALPHA_HALO, DESC_MISS, ALPHA_HALO, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Togruta/Female_Togruta3"
+ },
+ {
+  "id": "arteval_RSW_Togruta__Male0_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Togruta__Male0",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen; value and colour contrast carry the silhouette. The head of a Togruta: a near-human face with human eyes and mouth and greyish lips. The nose is small and flat, a low flattened nub: its bridge lies level with the brow above and the cheeks beside it, so the forehead, brow, bridge and cheeks read as one even plane, and the nose tip is narrow and rises only slightly past that plane. In the east profile the line from brow to nose bridge to nose tip is one shallow, continuous, gently angled slope, a smooth near-straight edge with the bridge on the same line as the brow. In the front view, eyes toward the viewer, the nose is narrow and small, with two small soft nostril shadows, and it takes up a small share of the face. The ear is absent: the side of the head is smooth skin. The skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate layer drawn over it. White facial pigment patterns show as near-white value shapes on a light grey face. A male: a broader jaw and a heavier brow, the brow a soft, broad, low swell that blends into the flat nose bridge on one plane, with a soft shallow shadow beneath it. Large near-white patches enclose both eyes and the forehead around a slightly darker central face-mask, with two small dark brow bars.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Togruta/Male_Togruta0"
+ },
+ {
+  "id": "arteval_RSW_Togruta__Male1_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Togruta__Male1",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. The head of a Togruta: a near-human face with human eyes and mouth and greyish lips. The nose is a small, flat, low nose: the bridge lies level with the brow and cheeks, with no raised ridge between the eyes, and the tip barely rises from the face plane. In the east (side) view the profile runs from brow to nose tip as one shallow, continuous slope, so the face reads as a gently sloping plane from forehead to nose tip. In the front view the area between the eyes is a smooth, even plane continuous with the cheeks and brow; the nose shows as a soft, small, low-relief shape made of two small nostril shadows and a gentle tonal shift, its tip sitting flush with the face. No external ear; the skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate layer drawn over it. White facial pigment patterns show as near-white value shapes on a light grey face. A male: a broader jaw and heavier brow. Near-white brow markings, near-white cheek chevrons and a small dark diamond on the forehead.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Togruta/Male_Togruta1"
+ },
+ {
+  "id": "arteval_RSW_Togruta__Male2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Togruta__Male2",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. The head of a Togruta: a near-human face with human eyes and mouth and greyish lips. The nose is small and flat, a low soft mound whose bridge lies level with the brow and cheeks. In the side view the contour runs from the brow to the nose tip as one shallow, nearly straight slope, and the nose tip stays inside the line of the brow and cheek. In the front view the nose is a small, flattened shape with a broad, low bridge and a short, soft, rounded tip, painted in the same value planes as the cheeks. The bridge has no raised ridge and the tip does not stand out from the face. Only a gentle soft grey shadow marks the small nostrils and the underside of the nose. The front and side views show the same small flat nose, and the human eyes and mouth stay the focus of the face. The sides of the head show smooth bare skin where ears would sit; the skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate layer drawn over it. White facial pigment patterns show as near-white value shapes on a light grey face. A male: a broader jaw and heavier brow. A swirling near-white pattern sweeps over the cheekbones and up across the brow.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Togruta/Male_Togruta2"
+ },
+ {
+  "id": "arteval_RSW_Togruta__Male3_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Togruta__Male3",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. Soft painted edges; value and colour contrast carry the silhouette. The head of a Togruta: a near-human face with human eyes and mouth and greyish lips; no external ear; the skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate layer drawn over it. The nose is the key departure from a human face: it is small and flat, about half the height and projection of a human nose, and its bridge lies level with the cheeks and brow, so that brow, bridge and cheeks share one continuous plane of broad matte value. In the east (side) view the profile runs from the brow to the nose tip as one shallow, nearly straight slope, and the nose tip lies only a hair beyond the plane of the cheek and upper lip, a low flat form barely rising from the face. In the south (front) view the nose is a small, flat, softly shaded patch with two small, soft nostril shadows low on it, set in the same plane as the brow and cheeks, with an even, unbroken value across the bridge. The weight of the face rests on the large human eyes, the heavy brow and the broad jaw. White facial pigment patterns show as near-white value shapes on a light grey face. A male: a broader jaw and heavier brow. Near-white bars run down the chin and across the brow, with pale crescents under the eyes.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Togruta/Male_Togruta3"
+ }
+]

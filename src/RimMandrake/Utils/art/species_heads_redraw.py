@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import glob
 import hashlib
+import io
 import json
 import os
 import re
@@ -68,13 +69,15 @@ COMMON = ("A RimWorld humanlike HEAD texture for the game's head layer: a bare h
           "square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the "
           "upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built "
           "from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, "
-          "cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen.")
+          "cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. The "
+          "eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified "
+          "shapes each, never finer or smoother than the rest of the head.")
 SPECIES = {
     "Togruta": dict(canon="togruta", ref="wookieepedia_infobox_shaakti.jpg", text=(
-        "The head of a Togruta: a near-human face with human eyes and mouth and greyish lips; a small, flat nose "
-        "whose bridge lies level with the cheeks and brow, so the profile runs from brow to nose tip as one shallow "
-        "slope; no external ear; the skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate "
-        "layer drawn over it. White facial pigment patterns show as near-white value shapes on a light grey face.")),
+        "The head of a Togruta, as in the live-action references: a near-human face with human eyes and mouth, "
+        "greyish lips and a small near-human nose with a low, soft bridge; no external ear; the skull is a smooth, "
+        "bare, rounded dome, because the montrals and lekku are a separate layer drawn over it. White facial pigment "
+        "patterns show as near-white value shapes on a light grey face.")),
     "Twilek": dict(canon="twilek", ref="wookieepedia_oola.jpg", text=(
         "The head of a Twi'lek: a near-human face with human eyes with visible whites, a human nose, mouth and lips; "
         "two smooth lekku (thick head-tails) grow from the back of the skull, thick as a forearm at the base, and "
@@ -94,9 +97,10 @@ SPECIES = {
         "the head to below the jawline, a separate mass from the beard, which is a tuft of facial fur on the jaw and "
         "chin; fur with visible direction and length, lighter on the muzzle and throat.")),
     "Gungan": dict(canon="gungan", ref=None, text=(
-        "The head of a Gungan: a long, broad, flattened duckbill muzzle projecting well forward of the skull; two eye "
-        "pods on short stalks rising from the top of the skull, above and behind the bill; long leathery strap-like "
-        "ear-flaps (haillu) hanging from the sides of the head; matte leathery mottled skin with darker blotches; no "
+        "The head of a Gungan: a broad, flattened duckbill muzzle projecting forward of the skull by about half the "
+        "skull's depth; two eye pods on short stalks rising from the top of the skull, above and behind the bill; "
+        "leathery strap-like ear-flaps (haillu) hanging straight down close against the sides of the head, no wider "
+        "than the skull; matte leathery mottled skin with darker blotches; no "
         "hair anywhere.")),
     "Herglic": dict(canon="herglic", ref=None, text=(
         "The head of a Herglic: a whale's head worn as a face, one smooth bulbous dome sweeping forward into a blunt "
@@ -127,6 +131,26 @@ VARIANT = {
         "Female3": "Pale skin with a dark tattoo line down the forehead and dark marks fanning from the mouth corners."},
     "Twilek": {"Normal": "The lekku are smooth and evenly toned.",
                "Striped": "The lekku carry soft, irregular, darker mottled blotches (never regular bands)."},
+}
+# a montral facing drawn fresh: the donor's outlined silhouette is guidance only; `spec` registers the render onto the
+# donor's footprint (the reskin validator measures the donor's black outline as part of its width, so an outline-free
+# repaint is always about 6% narrower and refused, three times on the north facing)
+_MONTRAL_PAINT = ("Painted in neutral greyscale values only: a pale near-white base carrying bold dark grey transverse "
+                  "chevron bands across the montrals and the lekku, with soft matte painted shading and soft visible "
+                  "brushwork, because the game tints the picture with the pawn's skin colour. Transparent background; "
+                  "the head itself is absent, the space where it sits is empty canvas. The attached picture shows the "
+                  "shape and placement to follow.")
+FRESH_ATTACHMENT = {
+    "north": ("Togruta montrals and lekku seen from directly behind, drawn alone as a RimWorld head attachment: two "
+              "thick hollow montral cones rising up and outward from the top of the skull, joined across the crown, "
+              "and the thick third lek hanging straight down from the back of the skull to a rounded point, with the "
+              "two forward lekku showing at the sides. " + _MONTRAL_PAINT),
+    "south": ("Togruta montrals and lekku seen from the front, drawn alone as a RimWorld head attachment: two thick "
+              "hollow montral cones rising up and outward from the top of the skull, joined across the brow line, and "
+              "two lekku hanging down at the sides of the face. " + _MONTRAL_PAINT),
+    "east": ("Togruta montrals and lekku seen in right-facing side profile, drawn alone as a RimWorld head attachment: "
+             "the montral sweeping up and back from the top of the skull, and the lekku hanging down behind the jaw. "
+             + _MONTRAL_PAINT),
 }
 GENDER_TEXT = {"Male": "A male: a broader jaw and heavier brow.", "Female": "A female: finer, narrower features.",
                "None": ""}
@@ -350,8 +374,12 @@ def cmd_file(a) -> int:
     for r in rows:
         if "{facing}" in r.get("reference", ""):
             for f in want:
-                flat.append(dict(r, id=f"{r['id']}_{f}", facings=[], reference=r["reference"].format(facing=f),
-                                 install_to=r["install_to"].format(facing=f)))
+                one = dict(r, id=f"{r['id']}_{f}", facings=[], reference=r["reference"].format(facing=f),
+                           install_to=r["install_to"].format(facing=f))
+                if a.fresh:      # the donor facing as anatomy guidance, not a reskin target (no outline to span)
+                    one["canon_reference"] = one.pop("reference")
+                    one["prompt"] = FRESH_ATTACHMENT[f]
+                flat.append(one)
         else:
             if want != FACINGS:      # a fresh head is one east master + derived views: refile the whole set
                 raise SystemExit("--facings applies to a repainted attachment only; a head refiles every facing")
@@ -435,6 +463,64 @@ def opaque_corners(p: Path) -> bool:
     return any(im.getpixel(xy)[3] > 16 for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)))
 
 
+def alpha_box(im, thr: int = 32):
+    """(l, t, r, b) in px of the pixels at alpha >= thr, or None for a blank picture."""
+    return im.getchannel("A").point(lambda v: 255 if v >= thr else 0).getbbox()
+
+
+def donor_box(s: dict, facing: str):
+    """The donor picture's footprint for a facing: the box an attachment must fill to sit on the head mesh as before.
+    Read from the store copy of the donor bytes recorded by species_heads_provenance.json (the file in src/ may be ours
+    by now)."""
+    from PIL import Image
+    rel = f"OR/{s['tex'].split('RimMandrakeSW/OR/', 1)[1]}_{facing}.png"
+    row = next((r for r in json.loads(PROVENANCE.read_text())["rows"] if r["ours"] == rel), None)
+    if row is None:
+        raise SystemExit(f"no donor record for {rel}")
+    return alpha_box(Image.open(io.BytesIO(donor_bytes(f"{MOD}/Textures/{s['tex']}_{facing}.png", row["sha"])))
+                     .convert("RGBA"))
+
+
+def donor_bytes(path: str, want: str) -> bytes:
+    """The donor picture's bytes: the art store's copy, else the file in src/ while it is still the donor, else the
+    newest commit that held those bytes at that path. Raises when none of the three holds them."""
+    sys.path.insert(0, str(HERE))
+    import artledger as L
+    try:
+        b = L.store_path(want).read_bytes()
+        if hashlib.sha256(b).hexdigest() == want:
+            return b
+    except OSError:
+        pass
+    p = REPO / path
+    if p.is_file() and sha(p) == want:
+        return p.read_bytes()
+    revs = subprocess.run(["git", "log", "--format=%H", "--", path], cwd=REPO, capture_output=True, text=True,
+                          timeout=120).stdout.split()        # hang guard: a path's log is a few commits
+    for c in revs:
+        r = subprocess.run(["git", "show", f"{c}^:{path}"], cwd=REPO, capture_output=True, timeout=120)
+        if r.returncode == 0 and hashlib.sha256(r.stdout).hexdigest() == want:
+            return r.stdout
+    raise SystemExit(f"donor bytes {want[:12]} of {path} not found (art store, src, git)")
+
+
+def register(im, box):
+    """Scale and move the picture so its footprint fills `box` (aspect kept: the larger fit inside, centred on it)."""
+    from PIL import Image
+    if im.size != (CANVAS, CANVAS):
+        im = im.resize((CANVAS, CANVAS), Image.LANCZOS)
+    have = alpha_box(im)
+    if not have or not box:
+        return im
+    hw, hh = have[2] - have[0], have[3] - have[1]
+    bw, bh = box[2] - box[0], box[3] - box[1]
+    k = min(bw / hw, bh / hh)
+    part = im.crop(have).resize((max(1, round(hw * k)), max(1, round(hh * k))), Image.LANCZOS)
+    out = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
+    out.alpha_composite(part, (round((box[0] + box[2] - part.width) / 2), round((box[1] + box[3] - part.height) / 2)))
+    return out
+
+
 def fit_set(s: dict, files: dict, out: Path) -> dict:
     """The fitted (or, for an attachment, the canvas-checked) facings."""
     from PIL import Image
@@ -443,9 +529,7 @@ def fit_set(s: dict, files: dict, out: Path) -> dict:
     if s["module"] == "attachment":
         res = {}
         for f, p in files.items():
-            im = Image.open(p).convert("RGBA")
-            if im.size != (CANVAS, CANVAS):
-                im = im.resize((CANVAS, CANVAS), Image.LANCZOS)
+            im = register(Image.open(p).convert("RGBA"), donor_box(s, f))
             q = out / f"{stem}_{f}.png"
             im.save(q)
             res[f] = str(q)
@@ -586,6 +670,16 @@ def cmd_spec(a) -> int:
         if c:
             spec["canon"] = c
         p = specs / f"{s['subject']}.spec.json"
+        # the runner's code gate, run here first: a set it would refuse costs a regen round and no reviewer reads it
+        sys.path.insert(0, str(ART_EVAL))
+        import head_truth as HT
+        t = HT.truth(spec)
+        if t and t["verdict"] == "FLAG":
+            p.unlink(missing_ok=True)
+            print(s["subject"], "GATE FLAG (not judged; refile):", "; ".join(
+                f"{fl.get('code')} {fl.get('facing', '')} {fl.get('seen', '')}" for fl in t["flags"])[:300])
+            bad += 1
+            continue
         p.write_text(json.dumps(spec, indent=1))
         print(s["subject"], "->", p)
     return 1 if bad else 0
@@ -711,6 +805,8 @@ def main(argv=None) -> int:
         if name == "file":
             p.add_argument("--from-run")
             p.add_argument("--facings", help="comma list: refile these facings only (an attachment)")
+            p.add_argument("--fresh", action="store_true",
+                           help="an attachment facing drawn fresh with the donor as guidance (registered by spec)")
             p.add_argument("--dry-run", action="store_true")
         p.set_defaults(fn=fn)
     j = sub.add_parser("judge")
