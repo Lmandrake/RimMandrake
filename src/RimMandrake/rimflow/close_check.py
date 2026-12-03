@@ -123,7 +123,12 @@ def _gone(p):
 
 
 def window_start(last):
-    return _epoch(START) if last is None else _epoch(last["until"]) - OVERLAP_S
+    if last is None:
+        return _epoch(START)
+    s = _epoch(last["until"]) - OVERLAP_S
+    if last.get("reopen_failed"):
+        return min(s, _epoch(last["since"])) if last.get("since") else _epoch(START)
+    return s
 
 
 def check(events, states, since, until, commits):
@@ -234,7 +239,10 @@ def _load(path):
 def cmd_run(a, fx):
     now = fx.get("now") or time.time()
     last = _load(a.reading)
-    since = window_start(last)
+    try:
+        since = window_start(last)
+    except (ValueError, KeyError, TypeError) as e:
+        raise Unmeasured("%s has an unreadable window (%s: %s)" % (a.reading, type(e).__name__, str(e)[:100]))  # cut-ok: exception message
     events = (fx.get("events") or _events)()
     if not events:
         raise Unmeasured("the ledger read returned no events")
