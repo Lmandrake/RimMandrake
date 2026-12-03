@@ -199,8 +199,22 @@ def test_model_id():
         check(RL.model_id("nosuch", {}) is None, "unknown alias -> None")
         check(RL.model_id("sonnet", {"ANTHROPIC_DEFAULT_SONNET_MODEL": "env-wins"}) == "env-wins", "env beats settings")
     finally:
-        os.environ["HOME"] = home
         RL.SETTINGS = was
+        if home is None:
+            os.environ.pop("HOME", None)
+        else:
+            os.environ["HOME"] = home
+
+
+def test_model_id_without_home():
+    from unittest.mock import patch
+
+    settings = RL.SETTINGS
+    with patch.dict(os.environ), patch.object(RL, "SETTINGS", settings):
+        os.environ.pop("HOME", None)
+        test_model_id()
+        check("HOME" not in os.environ and RL.SETTINGS == settings,
+              "model lookup selftest restores an unset HOME and the original settings path")
 
 
 # ---------------------------------------------------------------- ops_reading
@@ -473,7 +487,8 @@ def test_codex_run_ignores_claude_daily_token_cap():
 
 
 TESTS = (test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
-         test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop, test_model_id, test_ops_reading,
+         test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
+         test_model_id, test_model_id_without_home, test_ops_reading,
          test_validate_role)
 
 
