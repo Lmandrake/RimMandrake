@@ -2730,6 +2730,7 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
                             "record cannot be told" % track, _undo(top, made, named)))
     # A landing conflict leaves the local commit intact, as it does in land(). Check before entering the
     # door's rollback scope or asking for a check slot, including when no whole-tree check is selected.
+    checked_head = out(top, "rev-parse", "HEAD")
     landing = landing_rev(top, require_fetch=True)
     changed = _changed_since_origin(top)
     forms = {}
@@ -2747,6 +2748,10 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
     run(top, "fetch", "-q", REMOTE)
     _, track, label = target_ref(top)
     head = out(top, "rev-parse", "HEAD")
+    if head != checked_head:
+        raise Refuse("HEAD moved from %s to %s while the door checks ran (another writer in this clone?). "
+                     "Not landing %s: it did not pass the door. Re-run ./publish."
+                     % (checked_head[:12], head[:12], head[:12]))
     if label == BRANCH and is_ancestor(top, head, track) and not made:
         raise Refuse("nothing to publish: HEAD is already on origin/main")
     base = run(top, "merge-base", head, track, check=False).stdout.strip() if ref_exists(top, track) else ""
@@ -2785,18 +2790,39 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
 
 def _carries_commit(top, made, base, sha, named=()):
     """-> True when a commit in base..sha carries `made`'s whole message (land() replays a commit with its message and
-    maker trailers, so its sha may change and its message does not), or when every named path already reads at `sha`
-    as in `made` (the replay dropped ours as already upstream: the same bytes landed from another run)."""
+    maker trailers, so its sha may change and its message does not), when replay() dropped `made` as already upstream
+    (same blob, landed_twin, or union-shard lines all present at `sha`), or when a DLL-only replay rebuilt it."""
     if not sha:
         return False
     want = out(top, "log", "-1", "--format=%B", made).strip()
     have = run(top, "log", "--format=%B%x00", "%s..%s" % (base, sha), check=False).stdout.split("\0")
     if any(m.strip() == want for m in have):
         return True
+    if named and all(is_dll_pair_path(p) for p in named) and any(
+            m.lstrip().startswith("Rebuild ") and "from committed source at landing" in m for m in have):
+        return True
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import seat_sync
+    sg = seat_sync.Git(top)
+    try:
+        if seat_sync.landed_twin(sg, sha, made, base) is not None:
+            return True
+    except seat_sync.Refused:
+        pass
+    unions = set(seat_sync.union_paths(sg, named)) if named else set()
 
-    def blob(rev, path):
+    def blob_id(rev, path):
         return run(top, "rev-parse", "-q", "--verify", "%s:%s" % (rev, path), check=False).stdout.strip()
-    return bool(named) and all(blob(sha, p) == blob(made, p) for p in named)
+
+    def path_landed(p):
+        if blob_id(sha, p) == blob_id(made, p):
+            return True
+        if p in unions:
+            ours, was, theirs = _blob(top, made, p), _blob(top, made + "^", p) or b"", _blob(top, sha, p)
+            if ours is not None and theirs is not None and _owed_lines(ours, was, theirs) == b"":
+                return True
+        return False
+    return bool(named) and all(path_landed(p) for p in named)
 
 
 def build_parser():
