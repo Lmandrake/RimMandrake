@@ -873,9 +873,14 @@ def landed_tweak(root, mod, message, upstream, paths):
     return sha if row and row["subject"] == message and sorted(row["paths"]) == sorted(paths) else None
 
 
-def resume_deploy(root, mod, game, sha, upstream):
+def resume_deploy(root, mod, game, sha, upstream, paths):
     stage = read_json(root, upstream, concept(mod) + "/version/stage_record.json").get("stage")
-    require_idle(root, mod, stage)
+    textures = RR.mod_root(mod) + "/Textures/"
+    art_only = bool(paths) and all(
+        path.startswith(textures) and path.endswith(".png")
+        and path_kind(root, mod, sha + "^", sha, path) == "art" for path in paths
+    )
+    require_idle(root, mod, stage, art_only=art_only)
     _, payload = deploy_payload(root, sha, mod)
     if changes(root, sha, upstream, *sorted(payload), BIOME_MANIFEST, DEPLOY_HOLDS):
         raise Refused(f"{mod} already published at {sha}; deploy the current mod from a synced clone")
@@ -909,13 +914,13 @@ def run(root, args):
             print(f"Tweak {ident[:10]} already published for {mod}")
             if game:
                 sha = git(root, "log", "-1", "--format=%H", upstream, "--", receipt_path(mod, ident)).decode().strip()
-                resume_deploy(root, mod, game, sha, upstream)
+                resume_deploy(root, mod, game, sha, upstream, prior["paths"])
             return
         if game and not changes(root, base, cand):
             sha = landed_tweak(root, mod, args.message, upstream, paths)
             if sha:
                 print(f"PUBLISHED {sha} (recovered Tweak receipt for {mod})", flush=True)
-                resume_deploy(root, mod, game, sha, upstream)
+                resume_deploy(root, mod, game, sha, upstream, paths)
                 return
         refuse_pipeline(paths, pipeline_at(root, upstream))
         if git(root, "merge-base", "--is-ancestor", base, upstream, missing=True) is None:

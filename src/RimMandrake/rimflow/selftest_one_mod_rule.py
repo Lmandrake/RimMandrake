@@ -236,7 +236,7 @@ def t_list_home_offer_applies_the_one_mod_rule():
     is on, and keeps art, pipeline work and advancing mods offered."""
     import list_home as LH
     import mod_work
-    mods = {"LeaningScrub", "Ignition", "FlowWorks"}
+    mods = {"LeaningScrub", "Ignition", "FlowWorks", "GimmeSomeSlack"}
     pause = {"on": True, "reason": "His ruling of 9:28 AM PST 2026-12-02: only Ignition advances",
              "advancing_mods": ["Ignition"]}
 
@@ -245,7 +245,11 @@ def t_list_home_offer_applies_the_one_mod_rule():
                      "kind": "task", "provider": None, "live": None, "live_broken": None,
                      "blocked": None, "wait_until": None, "waits_on": [], "history": []})
 
+    path_review = "RIMMANDRAKE_READ_FIX_E5A78912E6_WITH_FRESH_EYES"
     items = {
+        path_review: mk(
+            path_review, "Fresh read of a fix: src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+            effect="cmd:python3 src/RimMandrake/rimflow/selftest_start_check.py"),
         "DONOR_MUTATORS_MIGRATE_TWENTY_TWO_CAME_HOME": mk(
             "DONOR_MUTATORS_MIGRATE_TWENTY_TWO_CAME_HOME", "Migrate donor mutators",
             home={"home": "game:mutators", "group": "content", "flag": "LOOKS CURRENT"}),
@@ -275,6 +279,8 @@ def t_list_home_offer_applies_the_one_mod_rule():
        "pipeline ticket stays offered (%s)" % (o["offer"],))
     ok("RIMMANDRAKE_IGNITION_SCENE" in o["offer"],
        "advancing mod (Ignition) stays offered (%s)" % (o["offer"],))
+    ok(path_review in o["parked"] and path_review not in o["offer"],
+       "homeless list ticket naming a waiting mod's file is parked (%s)" % o["parked"].get(path_review))
     # Unreadable pause keeps non-exempt tickets in blind, never offered
     o_bad = LH.offer(items, list(items), mods, reading=lambda it: mod_work.of(it, mods, ""), now=SMA.CLOCK,
                      game_pause={"could_not_look": "store unreadable"})

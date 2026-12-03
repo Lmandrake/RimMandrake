@@ -380,6 +380,31 @@ def t_deploy_reads_the_landed_change():
         assert T.landed_tweak(root, MOD, "Another subject", sha, [DEF]) is None
 
 
+def t_resume_deploy_preserves_art_exemption():
+    from unittest.mock import patch
+    import control_settings as S
+
+    with fixture() as (root, _):
+        db = str(root / "control.db")
+        C.init(db)
+        S.set_values({"mod_pipeline.advancing": ["Ignition"]}, "fixture advancing list", p=db)
+        png = SOURCE + "/Textures/Example.png"
+        header = b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR" + (1).to_bytes(4, "big") * 2
+        (root / png).parent.mkdir()
+        (root / png).write_bytes(header + b"0" * 9)
+        commit(root, "original texture", png)
+        (root / png).write_bytes(header + b"1" * 9)
+        ident = "a" * 64
+        receipt = T.receipt_path(MOD, ident)
+        put(root, receipt, {"schema": 1, "id": ident, "mod": MOD, "subject": "Approved art",
+                            "paths": [png], "reads": ["gemini"], "offline": {}})
+        landed = commit(root, "land approved art and receipt", png, receipt)
+        with patch.dict(T.os.environ, {"RM_CONTROL_DB": db}), patch.object(T, "deploy") as deploy:
+            assert T.landed_tweak(root, MOD, "Approved art", landed, [png]) == landed
+            T.resume_deploy(root, MOD, "ArchSmall", landed, landed, [png])
+            deploy.assert_called_once_with(root, landed, MOD, "ArchSmall")
+
+
 def mutants():
     from unittest.mock import patch
 
@@ -428,6 +453,7 @@ def main():
         t_scoped_checks_follow_inputs,
         t_pipeline_paths_use_ordinary_publish,
         t_deploy_reads_the_landed_change,
+        t_resume_deploy_preserves_art_exemption,
     )
     for test in tests:
         test()
