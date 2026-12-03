@@ -118,13 +118,6 @@ SmokeMaterialKind ordinals: Grass 0, Tar 1, OrdinaryFire 2, Blast 3, Weather 4.
 |---|---|
 | `pushing` | bool: powered and pushing air along its facing now |
 
-## `RimMandrake.Ignition.RM_CompAshMound` (a comp on things)
-
-| field | type and meaning |
-|---|---|
-| `payloadIds` | List<string>: the thingIDs buried under this mound |
-| `depth` | float: the ash depth over them |
-
 ## `RimMandrake.Ignition.RM_CompShotWatch` (a comp on things)
 
 | field | type and meaning |
@@ -166,7 +159,6 @@ SmokeMaterialKind ordinals: Grass 0, Tar 1, OrdinaryFire 2, Blast 3, Weather 4.
 | `RM_Windsock` | ThingDef: a buildable windsock with RM_CompWindReader |
 | `RM_WindVane` | ThingDef: a buildable wind vane with RM_CompWindReader |
 | `RM_GasFan` | ThingDef: a powered large fan that pushes air and gas along its facing (RM_CompGasFan) |
-| `RM_AshMound` | ThingDef: the visible mound over loose supplies buried in ash (RM_CompAshMound) |
 | `RM_IgnitionLightFire` | JobDef: a pawn lights the target cell's fuel (the direct light-fire order) |
 | `RM_ThrowBurningRag` | JobDef: a pawn throws a burning rag at the target cell |
 | `RM_SmokeInhalation` | HediffDef: the lung dose's visible health entry |
@@ -245,6 +237,6 @@ so a scene drives the mod with a placed thing and never with a live write (a tun
 | `RM_IgnitionFixture_RainWhole` | forces the map weather to vanilla Rain from placement to +4000 through the native weather decider (Ignition reads it as ordinary rain), then releases it |
 | `RM_IgnitionFixture_RoofLaneWhole` | on placement roofs (RoofConstructed) the 5 x 3 rect centred on its own cell; it registers nothing in Ignition and does not block movement |
 | `RM_IgnitionFixture_RoofRoomWhole` | on placement roofs (RoofConstructed) the 7 x 7 rect centred on its own cell; it registers nothing in Ignition and does not block movement |
-| `RM_IgnitionFixture_SandCacheWhole` | on placement lays vanilla sand of depth 1.0 on the 3 x 3 rect centred on its own cell, and buries the loose stack on the cell directly north of it through Moving Dunes' public burial (one RM_Dunes_BuriedCache then holds that same stack); nothing after placement |
+| `RM_IgnitionFixture_SandCacheWhole` | on placement lays vanilla sand of depth 1.0 on the 3 x 3 rect centred on its own cell and buries the loose stack on the cell directly north of it through Moving Dunes' public burial (one RM_Dunes_BuriedCache then holds that same stack); nothing after placement |
 | `RM_IgnitionFixture_WetFuelWhole` | soaks the fuel in the 5 x 3 rect centred on its own cell as a rain leaves it, through Ignition's public fuel-wetness entry point, from placement to the end of the scene; lays no water and changes no weather |
 | `RM_IgnitionFixture_EmberLandWhole` | at +600 after placement lands ONE ember on its own cell through Ignition's public ember-landing entry point (a flight from the cell 6 to its west); it launches nothing else |

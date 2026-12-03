@@ -17,7 +17,8 @@ namespace RimMandrake.Ignition
         internal RM_EmberKernel embers;
         private readonly List<int> fireNowCells = new List<int>();
         private readonly List<int> emberOverCells = new List<int>();
-        private readonly Dictionary<int, string> burnCause = new Dictionary<int, string>();
+        private Dictionary<int, string> burnCause = new Dictionary<int, string>();
+        private Dictionary<int, string> burnActor = new Dictionary<int, string>();
         private long lastEmberSerialSeen = -1;
         private WindSample lastFireWind;
         private bool hasLastFireWind;
@@ -46,6 +47,7 @@ namespace RimMandrake.Ignition
         public void MarkBurned(int i)
         {
             burnedTick[i] = Now;
+            NoteSpent(i);
             IntVec3 c = CellOf(i);
             Fire f = (Fire)c.GetFirstThing(map, ThingDefOf.Fire);
             if (f != null && f.parent == null && !f.Destroyed) f.Destroy();
@@ -151,6 +153,7 @@ namespace RimMandrake.Ignition
             if (litTick[i] < 0) litTick[i] = t;
             if (declaredGroundFuel.Contains(i) && spillLitTick[i] < 0) spillLitTick[i] = t;
             burnCause[i] = burn.Cause;
+            burnActor[i] = RM_BurnRead.Name(burn.ActorId);
             embers.RegisterFireSource(t, cell, burn);
             IntVec3 c = IV(cell);
             if (c.GetFirstThing(map, ThingDefOf.Fire) == null)
@@ -272,7 +275,7 @@ namespace RimMandrake.Ignition
             emberOverCells.Clear();
             int aloft = 0;
             long maxSerial = lastEmberSerialSeen;
-            bool draw = Find.CurrentMap == map;
+
             foreach (EmberFlight fl in embers.Flights.Values)
             {
                 aloft++;
@@ -292,7 +295,6 @@ namespace RimMandrake.Ignition
                 float vx = (float)v.X, vz = (float)v.Y;
                 emberDriftX[ci] += (vx - emberDriftX[ci]) / n;
                 emberDriftZ[ci] += (vz - emberDriftZ[ci]) / n;
-                if (draw) RM_IgnitionDraw.Ember(map, p);
             }
             lastEmberSerialSeen = maxSerial;
             emberAloft = aloft;
@@ -360,8 +362,50 @@ namespace RimMandrake.Ignition
             LookFloats(ref wetness, "fireWetness", N);
             Scribe_Values.Look(ref emberLaunched, "fireEmberLaunched");
             Scribe_Values.Look(ref lastEmberSerialSeen, "fireLastEmberSerial", -1);
+            // the burn lineage outlives the flame (contract AshAndBurn: cause and actor through spread, reload, extinction)
+            Scribe_Collections.Look(ref burnCause, "fireBurnCause", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref burnActor, "fireBurnActor", LookMode.Value, LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (burnCause == null) burnCause = new Dictionary<int, string>();
+                if (burnActor == null) burnActor = new Dictionary<int, string>();
+            }
             RM_IgnitionSave.LookFireEdge(this);
             RM_IgnitionSave.LookEmbers(this);
+        }
+
+        // ------------------------------------------------------------ the burn read (contract AshAndBurn; plan.md §Ash)
+        /// <summary>What Ignition knows of a cell's fire: whether it burns now, when it was lit and spent, its cause and
+        /// its actor ("unknown" for an anonymous ignition). A pristine cell reads Known false.</summary>
+        public BurnInfo BurnAt(IntVec3 c)
+        {
+            var b = new BurnInfo { Cause = "unknown", Actor = "unknown", LitTick = -1, SpentTick = -1 };
+            if (!c.InBounds(map)) return b;
+            int i = Idx(c);
+            b.LitTick = litTick[i];
+            b.SpentTick = burnedTick[i];
+            b.Burning = fireEdge != null && fireEdge.Fires.ContainsKey(C2(c));
+            if (burnCause.TryGetValue(i, out string cause)) b.Cause = cause ?? "unknown";
+            if (burnActor.TryGetValue(i, out string actor)) b.Actor = RM_BurnRead.Name(actor);
+            b.Known = b.Burning || b.LitTick >= 0 || b.SpentTick >= 0;
+            return b;
+        }
+
+        /// <summary>The cell's fuel was spent by fire within the last `withinTicks` ticks (for flora, fauna and soil
+        /// effects; Pyrelands' fresh-burn soil reads this).</summary>
+        public bool RecentBurn(IntVec3 c, int withinTicks) => c.InBounds(map) && RM_BurnRead.Recent(burnedTick[Idx(c)], Now, withinTicks);
+
+        /// <summary>The active front: its burning cell count and its heat-weighted centre (Invalid with no front).</summary>
+        public int FrontCount => fireEdge?.Fires.Count ?? 0;
+        public IntVec3 FrontCentre
+        {
+            get
+            {
+                if (fireEdge == null || fireEdge.Fires.Count == 0) return IntVec3.Invalid;
+                long sx = 0, sz = 0;
+                foreach (Cell2 c in fireEdge.Fires.Keys) { sx += c.X; sz += c.Y; }
+                return new IntVec3((int)(sx / fireEdge.Fires.Count), 0, (int)(sz / fireEdge.Fires.Count));
+            }
         }
     }
 }

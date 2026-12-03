@@ -77,20 +77,17 @@ COMPS = {
         "lastStage": "int: 0 clean, 1 cough, 2 eye sting, 3 choking or retreat, 4 collapse",
     },
     "RM_CompGasFan": {"pushing": "bool: powered and pushing air along its facing now"},   # on RM_GasFan
-    "RM_CompAshMound": {   # on the mound thing over buried loose supplies
-        "payloadIds": "List<string>: the thingIDs buried under this mound",
-        "depth": "float: the ash depth over them",
-    },
 }
-WIND_READER, BREATH, FAN, BURIAL = ("comp<%s>" % c for c in ("RM_CompWindReader", "RM_CompBreathingWatch", "RM_CompGasFan",
-                                                              "RM_CompAshMound"))
+WIND_READER, BREATH, FAN = ("comp<%s>" % c for c in ("RM_CompWindReader", "RM_CompBreathingWatch", "RM_CompGasFan"))
+# Ash burial is Moving Dunes' service (plan.md §Scope): an ash mound is a Moving Dunes cache (RM_Dunes_BuriedCache) whose
+# saved depthProvider is Ignition's ash; its contentIds name the buried things. Those names are Moving Dunes', not this page's.
+DUNES_CACHE, ASH_PROVIDER = "RM_Dunes_BuriedCache", "mandrake.rm.ignition/ash"
 
 # ---------------------------------------------------------------- defs the build ships (ThingDefs unless named)
 DEFS = {
     "RM_Windsock": "ThingDef: a buildable windsock with RM_CompWindReader",
     "RM_WindVane": "ThingDef: a buildable wind vane with RM_CompWindReader",
     "RM_GasFan": "ThingDef: a powered large fan that pushes air and gas along its facing (RM_CompGasFan)",
-    "RM_AshMound": "ThingDef: the visible mound over loose supplies buried in ash (RM_CompAshMound)",
     "RM_IgnitionLightFire": "JobDef: a pawn lights the target cell's fuel (the direct light-fire order)",
     "RM_ThrowBurningRag": "JobDef: a pawn throws a burning rag at the target cell",
     "RM_SmokeInhalation": "HediffDef: the lung dose's visible health entry",

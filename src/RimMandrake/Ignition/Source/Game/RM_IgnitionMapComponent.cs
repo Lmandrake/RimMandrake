@@ -48,6 +48,7 @@ namespace RimMandrake.Ignition
         public override void FinalizeInit()
         {
             base.FinalizeInit();
+            RM_DunesAdapter.RegisterAsh();
             EnsureInit();
             RefreshSettings(true);
             AfterLoadFire();
@@ -88,8 +89,10 @@ namespace RimMandrake.Ignition
         public override void MapComponentUpdate()
         {
             base.MapComponentUpdate();
-            if (!initialized || Find.CurrentMap != map) return;
+            if (!initialized || Find.CurrentMap != map) { EndFireSound(); return; }
             UpdateSky();
+            UpdateFireSound();
+            if (S.MovingFireEnabled) RM_IgnitionDraw.EmberGlow(map, embers, Find.TickManager.TicksGame);
         }
 
         public override void ExposeData()

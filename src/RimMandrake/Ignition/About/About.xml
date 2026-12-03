@@ -13,6 +13,8 @@ Ignition adds continuous turning wind, a sparse moving fuel front, airborne embe
 
 Every major effect has an on/off toggle in Mod Settings (all default on); switching everything off restores vanilla fire, gas, targeting and controls cleanly.
 
+Removing Ignition from a running save: switch every Ignition effect off in Mod Settings, let the fires burn out and the smoke and ash clear, deconstruct Ignition's windsocks, vanes, fans and smoke holes, then save and remove the mod. Supplies buried under ash stay safe: Moving Dunes opens an ash cache by itself once Ignition is gone, and drops its contents where they lay.
+
 Requires Harmony, all five RimWorld expansions and Baroque Biomes (for Moving Dunes).</description>
   <modDependencies>
     <li>

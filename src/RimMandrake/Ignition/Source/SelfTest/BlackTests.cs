@@ -14,6 +14,28 @@ namespace RimMandrake.Ignition.SelfTest
 
         public static void Run(TestRunner t)
         {
+            t.RunCase("black/burn_read_recent_and_lineage", () =>
+            {
+                // contracts.md AshAndBurn: no recent burn on a pristine cell; unknown actor for an anonymous ignition; a recent
+                // burn reads within its window and not after
+                TestRunner.AssertTrue(!RM_BurnRead.Recent(-1, 5000, 60000), "a pristine cell: no recent burn");
+                TestRunner.AssertTrue(RM_BurnRead.Recent(4000, 5000, 60000), "spent 1000 ticks ago: a recent burn");
+                TestRunner.AssertTrue(!RM_BurnRead.Recent(4000, 70000, 60000), "spent long ago: no longer recent");
+                TestRunner.AssertTrue(!RM_BurnRead.Recent(6000, 5000, 60000), "a spent tick from the future (a bad save) is not recent");
+                TestRunner.AssertEqual("unknown", RM_BurnRead.Name(null), "an anonymous ignition's actor reads unknown");
+                TestRunner.AssertEqual("unknown", RM_BurnRead.Name(""), "an empty actor reads unknown");
+                TestRunner.AssertEqual("Thing_Human12", RM_BurnRead.Name("Thing_Human12"), "a known actor reads as itself");
+            });
+            t.RunCase("black/a_running_flee_is_reassessed", () =>
+            {
+                // plan.md: "Reassess if a plume, hot wall or new fire makes the black unsafe": a pawn still on its way to a
+                // black refuge that stopped qualifying is turned back to think again; one that arrived, or that is no longer
+                // heading there, is left alone
+                TestRunner.AssertTrue(RM_BlackSafetyKernel.Reassess(true, false, false), "heading to a refuge that turned unsafe: think again");
+                TestRunner.AssertTrue(!RM_BlackSafetyKernel.Reassess(true, true, false), "the refuge is still safe: keep going");
+                TestRunner.AssertTrue(!RM_BlackSafetyKernel.Reassess(false, false, false), "no longer heading there: nothing to do");
+                TestRunner.AssertTrue(!RM_BlackSafetyKernel.Reassess(true, false, true), "already standing there: the breathing retreat decides");
+            });
             t.RunCase("black/spent_ground_cools_then_qualifies", () =>
             {
                 double justOut = RM_BlackSafetyKernel.ResidualHeat(0);

@@ -317,6 +317,7 @@ namespace RimMandrake.Ignition
             for (int k = 0; k < airDirty.Count; k++)
             {
                 int i = airDirty[k];
+                if (smokeHead[i] > 0f || smokeOverhead[i] > 0f || smokeRoofLayer[i] > 0f) MarkSmokePaint(i);
                 smokeHead[i] = 0f;
                 smokeOverhead[i] = 0f;
                 smokeUnderDeck[i] = 0f;
@@ -365,7 +366,9 @@ namespace RimMandrake.Ignition
                     smokeMaterial[i] = any && outdoor > IgnitionMath.VisibleThreshold ? RM_SmokeMaterialSurface.Ordinal(mat) : -1;
                 }
                 if (HasDeckAt(i)) smokeUnderDeck[i] = (float)underDeckPlumes.OutdoorDensity(c2);
+                if (smokeHead[i] > 0f || smokeOverhead[i] > 0f || smokeRoofLayer[i] > 0f) MarkSmokePaint(i);
             }
+            FlushSmokePaint();
             WriteHazard();
         }
 

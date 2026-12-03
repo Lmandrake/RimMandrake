@@ -97,7 +97,8 @@ namespace RimMandrake.Ignition
             double smoke = m.smokeHead[i] * Math.Max(0f, RM_IgnitionSettings.smokeDangerScale);
             double gas = m.gasToxGas[i] * RM_IgnitionMapComponent.ToxGasHarm;
             var s = new BreathingState { Dose = dose, GasDose = gasDose, Eye = eyeIrritant, EpisodeOpen = episodeOpen, Warned = warned, Stage = lastStage };
-            BreathingEvents ev = RM_BreathingRule.Step(ref s, smoke, gas, m.smokeHead[i], breathProtection, eyeProtection, lungless,
+            BreathingEvents ev = RM_BreathingRule.Step(ref s, smoke, gas, m.smokeHead[i], breathProtection,
+                RM_BreathingRule.EyeProtection(eyeProtection, p.Awake()), lungless,
                 RM_IgnitionMapComponent.BreathStepTicks / 60.0);
             dose = (float)s.Dose; gasDose = s.GasDose; eyeIrritant = (float)s.Eye; episodeOpen = s.EpisodeOpen; warned = s.Warned;
             lastStage = s.Stage;
@@ -114,14 +115,15 @@ namespace RimMandrake.Ignition
                         def, new LookTargets(p));
                 }
             }
-            if (ev.Collapsed && collapseTick < 0) collapseTick = t;
+            // a collapse is the pawn going down in an open episode: by Ignition's smoke harm, or by the native gas's own harm
+            if ((ev.Collapsed || (episodeOpen && p.Downed)) && collapseTick < 0) collapseTick = t;
             if (ev.Died && !deathCounted)
             {
                 deathCounted = true;
                 if (ev.DiedOfGas) m.breathDeathsGas++; else m.breathDeathsSmoke++;
             }
             SetHediff(p, "RM_EyeSting", eyeIrritant);
-            Hediff lung = SetHediff(p, "RM_SmokeInhalation", Math.Min(1f, dose));
+            Hediff lung = SetHediff(p, "RM_SmokeInhalation", (float)Math.Min(1.0, RM_BreathingRule.HarmDose(s)));
             if (ev.Died && !p.Dead) p.Kill(null, lung);
             if (!p.Dead) MaybeAvoid(m, p, t, smoke + gas);
         }

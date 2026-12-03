@@ -4,12 +4,21 @@
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.Sound;
 
 namespace RimMandrake.Ignition
 {
     public partial class RM_IgnitionMapComponent
     {
         public const int FireWeatherStepTicks = 60;
+        /// <summary>The roar share (0..1) of the strongest burning area's sound (RM_FireWeatherRule.RoarOf); 0 with no
+        /// column or with fire weather off. A state read for the live plan; the sustainer plays it.</summary>
+        public float fireRoar;
+        private Sustainer roarSustainer;
+        private IntVec3 roarAt = IntVec3.Invalid;
+        private static SoundDef roarDef;
+        /// <summary>The roar follows its column: a centre that moved this far starts the sound again at the new centre.</summary>
+        private const int RoarFollowCells = 8;
         private readonly List<int> loftCells = new List<int>();
         private readonly HashSet<string> inflowIds = new HashSet<string>();
 
@@ -52,9 +61,43 @@ namespace RimMandrake.Ignition
                 columnStrength = (float)best.Strength;
                 if (best.Strength > 0) { columnX = (float)best.CentreX; columnZ = (float)best.CentreY; }
             }
+            fireRoar = columnStrength > 0f ? (float)RM_FireWeatherRule.RoarOf(columnStrength, windStrength) : 0f;
             foreach (string id in inflowIds) if (!keep.Contains(id)) RemoveLocalWindSource(id);
             inflowIds.Clear();
             foreach (string id in keep) inflowIds.Add(id);
+        }
+
+        /// <summary>One sound per map for the strongest burning area (plan.md: decouple sound from individual flecks; a
+        /// nearby crackle mixes up to a sustained roar with the same heat and wind). Vanilla's per-fire FireBurning crackle
+        /// stays; this adds the area's mix (RM_IgnitionFireRoar, external parameter IgnitionRoar). Called every frame on
+        /// the current map.</summary>
+        private void UpdateFireSound()
+        {
+            if (fireRoar <= 0.01f || !S.FireWeatherEnabled)
+            {
+                EndFireSound();
+                return;
+            }
+            if (roarDef == null) roarDef = DefDatabase<SoundDef>.GetNamedSilentFail("RM_IgnitionFireRoar");
+            if (roarDef == null) return;
+            var at = new IntVec3((int)columnX, 0, (int)columnZ);
+            if (!at.InBounds(map)) return;
+            if (roarSustainer != null && (roarSustainer.Ended || !roarAt.IsValid || roarAt.DistanceTo(at) > RoarFollowCells)) EndFireSound();
+            if (roarSustainer == null)
+            {
+                roarSustainer = roarDef.TrySpawnSustainer(SoundInfo.InMap(new TargetInfo(at, map), MaintenanceType.PerFrame));
+                roarAt = at;
+            }
+            if (roarSustainer == null) return;
+            roarSustainer.externalParams["IgnitionRoar"] = fireRoar;
+            roarSustainer.Maintain();
+        }
+
+        private void EndFireSound()
+        {
+            if (roarSustainer != null && !roarSustainer.Ended) roarSustainer.End();
+            roarSustainer = null;
+            roarAt = IntVec3.Invalid;
         }
     }
 }

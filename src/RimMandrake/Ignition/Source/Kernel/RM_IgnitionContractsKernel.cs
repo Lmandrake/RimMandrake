@@ -179,8 +179,46 @@ namespace RimMandrake.Ignition
 
     /// <summary>Pure rules for "The black is safe" (plan.md & sc_black): which spent cells qualify (blackSafe), and which
     /// one a pawn fleeing a fire retreats to (Game/Black.cs).</summary>
+    /// <summary>Small contract rules (contracts.md Wind and GasSource) that the game layer applies.</summary>
+    public static class RM_ContractRules
+    {
+        /// <summary>The weather strength under every registered gust bound: the lowest bound wins; no bound leaves it.</summary>
+        public static double BoundGust(double strength, IEnumerable<double> bounds)
+        {
+            double s = strength;
+            foreach (double b in bounds) s = Math.Min(s, Math.Max(0.0, b));
+            return s;
+        }
+
+        /// <summary>Gas units a declared source puts on each reachable cell per air step: its rate spread over its cells, at
+        /// least one on each while the rate covers them. An omitted or bad rate, or no reachable cell, emits none.</summary>
+        public static int GasPerCell(int ratePerStep, int reachableCells)
+        {
+            if (ratePerStep <= 0 || reachableCells <= 0) return 0;
+            return Math.Max(1, ratePerStep / reachableCells);
+        }
+    }
+
+    /// <summary>The pure half of the burn read (contract AshAndBurn): what "recent" means and how an actor is named.</summary>
+    public static class RM_BurnRead
+    {
+        /// <summary>A cell burned recently when its fuel was spent at most `within` ticks ago (never a pristine cell, never
+        /// a spent tick from the future).</summary>
+        public static bool Recent(int spentTick, int now, int within) =>
+            spentTick >= 0 && spentTick <= now && now - spentTick <= within;
+
+        /// <summary>An actor's name in the read: the id, or "unknown" for an anonymous ignition.</summary>
+        public static string Name(string actorId) => string.IsNullOrEmpty(actorId) ? "unknown" : actorId;
+    }
+
     public static class RM_BlackSafetyKernel
     {
+        /// <summary>Reassess a running flee (plan.md: "Reassess if a plume, hot wall or new fire makes the black unsafe"):
+        /// a pawn still on its way to a black refuge that no longer qualifies thinks again; one that already stands there is
+        /// left to the breathing retreat, and one no longer heading there is not touched.</summary>
+        public static bool Reassess(bool stillHeadingThere, bool refugeStillSafe, bool arrived) =>
+            stillHeadingThere && !refugeStillSafe && !arrived;
+
         /// <summary>Heat (0..1, 1 the moment the flame leaves) at or below which spent ground is cool enough to stand on.</summary>
         public const double SafeHeat = 0.15;
         /// <summary>Ticks after the flame leaves a cell before its black is cool enough (about 22 game minutes): grass and

@@ -97,6 +97,21 @@ namespace RimMandrake.Ignition
             return Math.Min(1.0, heat) * scale;
         }
 
+        /// <summary>Wall heat (RM_HotWallRule's 0..100 far-face state) below which the face shows no cue: the heat at
+        /// which the far face starts to radiate harm to the next cell (a quarter of a fully grown open fire).</summary>
+        public const double WallCueHeat = 25.0;
+
+        /// <summary>Shimmer over the open cells against a hot wall's face (plan.md: "A hot wall radiates from its hot face";
+        /// §Hot walls: "Show a local heat cue with the shimmer on"). 0 below WallCueHeat; rises to 1 at a wall at full
+        /// heat; the shimmer switch and strength apply as to every source.</summary>
+        public static double WallFace(double wallHeat, RM_IgnitionSettingsData settings)
+        {
+            if (settings != null && !settings.ShimmerEnabled) return 0.0;
+            if (!(wallHeat > WallCueHeat)) return 0.0;
+            double scale = settings != null ? Math.Max(0.0, (double)settings.ShimmerStrength) : 1.0;
+            return Math.Min(1.0, (wallHeat - WallCueHeat) / (100.0 - WallCueHeat)) * scale;
+        }
+
         /// <summary>Lay the shimmer of each (cell, strength) into field, with a soft edge of EdgeShare on the 8 neighbours.</summary>
         public static void Spread(double[] field, int width, int height, IEnumerable<(int Cell, double Strength)> sources)
         {

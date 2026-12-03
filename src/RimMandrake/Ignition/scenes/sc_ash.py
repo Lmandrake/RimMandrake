@@ -14,7 +14,7 @@ K5 after the rain. Rows (each a clause of the expect or the control):
   drift_east / drift_turns      before the turn the mean ash downwind (east ring) beats the upwind ring and the north
                                 ring; across the turn the north ring gains more than the south and the east ring
   roof_lane_clear               every roofed lane cell reads 0 while each matched exposed cell reads more than 0
-  mound_marks_A/B/C             one mound at the stack, its payloadIds hold that stack's ThingID, the stack is off the map
+  mound_marks_A/B/C             one mound at the stack, its contentIds hold that stack's ThingID, the stack is off the map
   covered_no_mound              no mound by R and R still lies loose under the roof (control)
   ash_slows                     ash adds path cost on A's cell; a clean cell adds none
   grass_shows / seedling_hidden / bush_hidden_deep   ordinary ash leaves grass visible, can hide the seedling at the
@@ -114,7 +114,7 @@ def collect(s, rd):
             W.mound(s, rd, "%s.%s" % (ph, k), c)
 
     def sand(ph, k):
-        W.things(s, rd, "%s.%s.cache" % (ph, k), SAND[k][0], "RM_Dunes_BuriedCache", 1)
+        W.caches(s, rd, "%s.%s.cache" % (ph, k), SAND[k][0], None, 1)
         site(ph, k)
 
     K.play(s, 1400)
@@ -166,7 +166,7 @@ def _tid(k):
 
 
 def _buried(n, ids, loose, tid):
-    """one mound, its payloadIds name the stack, the stack is off the map"""
+    """one mound, its contentIds name the stack, the stack is off the map"""
     return len(n) == 1 and tid in W.nums(ids) and W.nums(loose) == []
 
 
@@ -201,7 +201,7 @@ def decide(readings):
         R.check("roof_lane_clear_" + ph, "the roofed lane stays clear (every cell 0) while each matched exposed cell has ash (%s)"
                 % ph, lambda r, o: all(x == 0 for x in r) and all(x > 0 for x in o), ph + ".lane_roof", ph + ".lane_open")
     for k in ("A", "B", "C"):
-        R.check("mound_marks_" + k, "one visible mound marks %s: its payloadIds hold %s's ThingID and %s is off the map (P3)"
+        R.check("mound_marks_" + k, "one visible mound marks %s: its contentIds hold %s's ThingID and %s is off the map (P3)"
                 % (k, k, k), _buried, "P3.%s.mounds" % k, "P3.%s.payload" % k, "P3.%s.loose" % k, _tid(k))
     R.check("covered_no_mound", "no mound by the roofed stack R, which still lies loose there (control, P3)",
             lambda n, loose, t: len(n) == 0 and W.nums(loose) == [t], "P3.R.mounds", "P3.R.loose", _tid("R"))
@@ -267,7 +267,7 @@ def _good():
         g["%s.%s.loose" % (ph, k)] = [] if buried else ["thing:%s%d" % (defn or "X", IDS[k])]
         g["%s.%s.count" % (ph, k)] = CNT[k]
         if mound:
-            g["%s.%s.mounds" % (ph, k)] = ["thing:RM_AshMound%d" % (900 + IDS[k])] if buried else []
+            g["%s.%s.mounds" % (ph, k)] = ["thing:RM_Dunes_BuriedCache%d" % (900 + IDS[k])] if buried else []
             g["%s.%s.payload" % (ph, k)] = ["Pay%d" % IDS[k]] if buried else []
 
     for k in ("A", "B", "C"):

@@ -161,6 +161,9 @@ def collect(s, rd):
         rd.map_field(p + ".f", "fireNow", FLOAT)
         rd.map_field(p + ".wa", "wetness", GRASS_A)
         rd.map_field(p + ".wf", "wetness", FLOAT)
+        # diagnostic, no row (b9: the spill's fire was gone at w2 with no beating job): -1 = put out with its fuel left,
+        # a tick = its fuel was spent by fire then (the declared fuel burned away, a timing fault of the scene)
+        rd.map_field("diag.%s.float_burned" % p, "burnedTick", FLOAT)
         for w in ("w_grass", "w_float"):   # diagnostic, no row: what the water carriers do (b4: neither cell was wetted)
             rd.read("diag.%s.%s.job" % (p, w), w, "jobs.curJob.def.defName")
             rd.pos("diag.%s.%s.at" % (p, w), w)

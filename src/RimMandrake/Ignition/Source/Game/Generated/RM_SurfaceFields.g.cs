@@ -316,14 +316,6 @@ namespace RimMandrake.Ignition
         public bool pushing;
     }
 
-    public partial class RM_CompAshMound
-    {
-        /// <summary>the thingIDs buried under this mound</summary>
-        public List<string> payloadIds = new List<string>();
-        /// <summary>the ash depth over them</summary>
-        public float depth;
-    }
-
     public partial class RM_CompShotWatch
     {
         /// <summary>the one smoke factor Verse.ShotReport.HitReportFor applied on this shooter's last report (native BlindSmoke and Ignition smoke unioned, never multiplied); 1 a clear line</summary>

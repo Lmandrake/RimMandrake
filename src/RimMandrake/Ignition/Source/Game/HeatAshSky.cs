@@ -218,18 +218,13 @@ namespace RimMandrake.Ignition
 
         internal RM_AshKernel ash;
         private readonly Dictionary<string, DeclaredAshFall> ashFalls = new Dictionary<string, DeclaredAshFall>();
-        private readonly List<RM_CompAshMound> mounds = new List<RM_CompAshMound>();
         private readonly HashSet<int> ashShown = new HashSet<int>();
-        private static ThingDef moundDef;
 
         public void RegisterAshFall(DeclaredAshFall f) => ashFalls[f.Id] = f;
         public void UnregisterAshFall(string id) => ashFalls.Remove(id);
 
-        /// <summary>A mound on this map (spawned or loaded) reports itself so the reveal check can find it.</summary>
-        public void NoteMound(RM_CompAshMound c)
-        {
-            if (!mounds.Contains(c)) mounds.Add(c);
-        }
+        /// <summary>The ash depth on a cell (Moving Dunes' depth provider for an ash cache reads this).</summary>
+        public float AshDepthAt(IntVec3 c) => ashDepth != null && c.InBounds(map) ? ashDepth[Idx(c)] : 0f;
 
         private void InitAsh()
         {
@@ -253,14 +248,7 @@ namespace RimMandrake.Ignition
             if (on) EmitAsh(t);
             List<int> crossed = ash.Step(ashDepth, AshExposed, PuffWind, on, map.weatherManager.RainRate);
             if (on) foreach (int i in crossed) BuryAt(CellOf(i));
-            for (int k = mounds.Count - 1; k >= 0; k--)
-            {
-                RM_CompAshMound mc = mounds[k];
-                if (mc.parent == null || mc.parent.Destroyed || !mc.parent.Spawned || mc.parent.Map != map) { mounds.RemoveAt(k); continue; }
-                float d = ashDepth[Idx(mc.parent.Position)];
-                mc.depth = d;
-                if (RM_AshKernel.ShouldReveal(d)) { mounds.RemoveAt(k); mc.Recover(); }
-            }
+            // a buried stack shows again when its ash cache reveals (Moving Dunes reads AshDepthAt on its own rare tick)
             ShowAsh();
         }
 
@@ -291,28 +279,21 @@ namespace RimMandrake.Ignition
             foreach (string id in ended) ashFalls.Remove(id);
         }
 
-        /// <summary>The cell's ash just reached burial depth: its loose exposed supplies go under one mound.</summary>
+        /// <summary>The cell's ash just reached burial depth: its loose exposed supplies go under one ash cache of Moving
+        /// Dunes (the same burial service as sand; the existing sand eligibility rules; never under a roof).</summary>
         private void BuryAt(IntVec3 c)
         {
-            if (map.roofGrid.Roofed(c)) return;
+            if (map.roofGrid.Roofed(c) || !RM_DunesAdapter.AshAvailable) return;
             var buried = new List<Thing>();
             List<Thing> list = c.GetThingList(map);
             for (int k = 0; k < list.Count; k++)
             {
                 Thing th = list[k];
                 if (RM_AshKernel.IsBurialCandidate(th.Spawned, th.def.category == ThingCategory.Item, th.def.EverHaulable,
-                        th.def.destroyOnDrop, map.reservationManager.IsReservedByAnyoneOf(th, Faction.OfPlayer), false))
+                        th.def.destroyOnDrop, false, false) && RM_DunesAdapter.IsCandidate(th, map))
                     buried.Add(th);
             }
-            if (buried.Count == 0) return;
-            if (moundDef == null) moundDef = DefDatabase<ThingDef>.GetNamed("RM_AshMound");
-            Thing mound = c.GetFirstThing(map, moundDef) ?? GenSpawn.Spawn(moundDef, c, map);
-            RM_CompAshMound mc = mound.TryGetComp<RM_CompAshMound>();
-            if (mc == null) return;
-            NoteMound(mc);
-            mc.depth = ashDepth[Idx(c)];
-            foreach (Thing th in buried) mc.Bury(th);
-            if (mc.PayloadCount == 0) mound.Destroy();
+            if (buried.Count > 0) RM_DunesAdapter.BuryAsh(c, map, buried);
         }
 
         /// <summary>Ash a player can see: vanilla ash filth on each cell at AshVisibleDepth or more, gone when the ash is.</summary>
@@ -402,18 +383,12 @@ namespace RimMandrake.Ignition
             }
         }
 
-        /// <summary>Ash on a cell was cleared (a sweep): the mound there gives back what it covered.</summary>
+        /// <summary>Ash on a cell was cleared (a sweep): its ash cache gives back what it covered at once (Moving Dunes'
+        /// reveal), instead of at the cache's next rare tick.</summary>
         public void OnAshCleared(IntVec3 c)
         {
-            if (!c.InBounds(map) || !RM_AshKernel.ShouldReveal(ashDepth[Idx(c)])) return;
-            for (int k = mounds.Count - 1; k >= 0; k--)
-            {
-                RM_CompAshMound mc = mounds[k];
-                if (mc.parent == null || !mc.parent.Spawned || mc.parent.Position != c) continue;
-                mounds.RemoveAt(k);
-                mc.depth = ashDepth[Idx(c)];
-                mc.Recover();
-            }
+            if (!c.InBounds(map)) return;
+            if (RM_AshKernel.ShouldReveal(ashDepth[Idx(c)])) RM_DunesAdapter.RevealAshAt(c, map);
             ShowAsh();
         }
 
@@ -476,11 +451,24 @@ namespace RimMandrake.Ignition
         {
             for (int k = 0; k < shimmerCells.Count; k++) shimmer[shimmerCells[k]] = 0f;
             shimmerCells.Clear();
-            if (sourceHeatCells.Count == 0) return;
+            if (sourceHeatCells.Count == 0 && wallHeat.Count == 0) return;
             Array.Clear(shimmerWork, 0, shimmerWork.Length);
             var hot = new List<(int, double)>(sourceHeatCells.Count);
             foreach (int i in sourceHeatCells)
                 hot.Add((i, RM_ShimmerKernel.At(sourceHeat[i], surfaceHeatCells.Contains(i), directSun[i], false, S)));
+            // a hot wall radiates from its face: the open cells against it (the near face beside the fire already shimmers)
+            foreach (KeyValuePair<int, float> wh in wallHeat)
+            {
+                double face = RM_ShimmerKernel.WallFace(wh.Value, S);
+                if (face <= 0) continue;
+                IntVec3 w = CellOf(wh.Key);
+                for (int d = 0; d < 4; d++)
+                {
+                    IntVec3 f = w + GenAdj.CardinalDirections[d];
+                    if (!f.InBounds(map) || f.GetEdifice(map) != null) continue;
+                    hot.Add((Idx(f), face));
+                }
+            }
             RM_ShimmerKernel.Spread(shimmerWork, Width, Height, hot);
             foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
                 if (p.Position.InBounds(map)) shimmerWork[Idx(p.Position)] = 0.0;   // a pawn's silhouette stays sharp
@@ -507,7 +495,6 @@ namespace RimMandrake.Ignition
         {
             if (shimmerCells.Count == 0 || Find.CurrentMap != map) return;
             if (heatDistortion == null) heatDistortion = DefDatabase<FleckDef>.GetNamedSilentFail("HeatDistortion");
-            if (heatDistortion == null) return;
             CellRect view = Find.CameraDriver.CurrentViewRect;
             int step = t / SkyStepTicks;
             foreach (int i in shimmerCells)
@@ -516,7 +503,9 @@ namespace RimMandrake.Ignition
                 IntVec3 c = CellOf(i);
                 if (!view.Contains(c)) continue;
                 Vector3 at = c.ToVector3Shifted() + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, Rand.Range(0f, 0.3f));
-                FleckMaker.Static(at, map, heatDistortion, 0.9f + 1.1f * shimmer[i]);
+                // the renderer fallback (plan.md): with no refraction fleck, a soft heat glow keeps the heat readable
+                if (heatDistortion != null) FleckMaker.Static(at, map, heatDistortion, 0.9f + 1.1f * shimmer[i]);
+                else FleckMaker.ThrowHeatGlow(c, map, 0.5f + 0.5f * shimmer[i]);
             }
         }
 

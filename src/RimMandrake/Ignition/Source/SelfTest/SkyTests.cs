@@ -22,6 +22,21 @@ namespace RimMandrake.Ignition.SelfTest
 
         public static void Run(TestRunner t)
         {
+            t.RunCase("sky/shimmer_from_a_hot_wall_face", () =>
+            {
+                // plan.md §Hot walls: "Show a local heat cue with the shimmer on"; §Heat shimmer: "A hot wall radiates from
+                // its hot face". Weak heat shows nothing; a fierce wall shimmers; the switch and the strength apply.
+                var on = new RM_IgnitionSettingsData();
+                TestRunner.AssertNear(0.0, RM_ShimmerKernel.WallFace(0.0, on), 1e-12, "a cold wall: no shimmer");
+                TestRunner.AssertNear(0.0, RM_ShimmerKernel.WallFace(RM_ShimmerKernel.WallCueHeat * 0.9, on), 1e-12, "weak heat: no cue");
+                TestRunner.AssertTrue(RM_ShimmerKernel.WallFace(60.0, on) > 0.0, "a fierce wall's face shimmers");
+                TestRunner.AssertTrue(RM_ShimmerKernel.WallFace(100.0, on) > RM_ShimmerKernel.WallFace(60.0, on), "hotter shimmers more");
+                TestRunner.AssertTrue(RM_ShimmerKernel.WallFace(100.0, on) <= 1.0, "bounded");
+                var off = new RM_IgnitionSettingsData { ShimmerEnabled = false };
+                TestRunner.AssertNear(0.0, RM_ShimmerKernel.WallFace(100.0, off), 1e-12, "shimmer off: no cue");
+                var half = new RM_IgnitionSettingsData { ShimmerStrength = 0.5f };
+                TestRunner.AssertNear(0.5 * RM_ShimmerKernel.WallFace(100.0, on), RM_ShimmerKernel.WallFace(100.0, half), 1e-9, "the strength control scales it");
+            });
             t.RunCase("sky/thickest_disc_can_have_clear_centre", () =>
             {
                 var column = new double[24 * 24];

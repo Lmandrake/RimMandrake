@@ -596,6 +596,26 @@ namespace RimMandrake.MovingDunes.SelfTest
         }
 
         // ════════════════════════ runner ════════════════════════
+        /// <summary>The depth-provider contract (Ignition plan.md §Scope: "an ash cache reads Ignition's depth and never forces
+        /// the sand grid. An old cache still reads sand. A shared cell reveals a payload only when its covering material
+        /// clears"): a cache of a provider reveals on that provider's depth; a provider that is gone reveals (a stored payload
+        /// stays recoverable); caches of two materials never merge.</summary>
+        private static List<string> ProviderUnits()
+        {
+            var f = new List<string>();
+            void Check(bool ok, string what) { Cases++; if (!ok) f.Add("provider: " + what); }
+            Check(!RM_CacheKernel.ShouldRevealProvided(true, 0.5f, 0.1f), "a deep provider covering keeps the cache");
+            Check(RM_CacheKernel.ShouldRevealProvided(true, 0.1f, 0.1f), "the provider's covering at its reveal depth reveals");
+            Check(RM_CacheKernel.ShouldRevealProvided(true, 0.0f, 0.1f), "a cleared covering reveals");
+            Check(RM_CacheKernel.ShouldRevealProvided(false, 0.9f, 0.1f), "a provider that is gone reveals (never a permanent hole)");
+            Check(RM_CacheKernel.SameMaterial(null, null), "two sand caches are one material");
+            Check(RM_CacheKernel.SameMaterial("mandrake.rm.ignition/ash", "mandrake.rm.ignition/ash"), "two ash caches are one material");
+            Check(!RM_CacheKernel.SameMaterial(null, "mandrake.rm.ignition/ash"), "sand and ash caches never merge");
+            Check(!RM_CacheKernel.SameMaterial("", "mandrake.rm.ignition/ash"), "an empty provider is sand, not ash");
+            Check(RM_CacheKernel.SameMaterial("", null), "an empty provider is sand");
+            return f;
+        }
+
         public static bool Run(double scale, int? oneSeed, string only)
         {
             var sw = Stopwatch.StartNew();
@@ -607,6 +627,7 @@ namespace RimMandrake.MovingDunes.SelfTest
                 ("transport", () => Family("transport", N(1500), S(1), s => Drive(s, rr => GenActs(rr, 8, 45, new[] { 60, 4, 8, 6, 4 }, TrNames), RunTransport) ?? TransportUnits(s))),
                 ("influx", () => Family("influx", N(1500), S(1), s => Drive(s, rr => GenActs(rr, 8, 60, new[] { 40, 6, 20, 5, 8 }, InNames), RunInflux) ?? InfluxUnits(s))),
                 ("wind", () => Family("wind", N(3000), S(1), WindCase)),
+                ("provider", ProviderUnits),
                 ("cache", () => Family("cache", N(3000), S(1), s => Drive(s, rr => GenActs(rr, 10, 90, new[] { 35, 15, 10, 5, 12, 4, 0 }, CcNames), RunCache) ?? CacheUnits(s))),
             };
             foreach (var f in fam)

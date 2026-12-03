@@ -48,10 +48,18 @@ namespace RimMandrake.Ignition
             if (t % IgnitionMath.AirStepTicks != 0) return;
             for (int k = 0; k < blackSafeCells.Count; k++) blackSafe[blackSafeCells[k]] = false;
             blackSafeCells.Clear();
-            if (!S.MovingFireEnabled) return;
+            if (!S.MovingFireEnabled) { refugeOf.Clear(); return; }
             districtOpen.Clear();
-            for (int i = 0; i < N; i++)
+            if (spentCells == null)
             {
+                spentCells = new List<int>();
+                for (int i = 0; i < N; i++) if (burnedTick[i] >= 0) spentCells.Add(i);
+            }
+            // a quiet map (no spent ground) does no work; only the spent cells are visited
+            for (int k = spentCells.Count - 1; k >= 0; k--)
+            {
+                int i = spentCells[k];
+                if (burnedTick[i] < 0) { spentCells.RemoveAt(k); continue; }
                 if (!SpentAt(i)) continue;
                 IntVec3 c = CellOf(i);
                 double heat = Math.Max(sourceHeat[i], RM_BlackSafetyKernel.ResidualHeat(t - burnedTick[i]));
@@ -60,6 +68,40 @@ namespace RimMandrake.Ignition
                 blackSafe[i] = true;
                 blackSafeCells.Add(i);
             }
+            ReassessFlees();
+        }
+
+        /// <summary>Spent cells (burnedTick set): the only cells the black step visits. Rebuilt once after a load.</summary>
+        private List<int> spentCells;
+        public void NoteSpent(int i)
+        {
+            if (spentCells != null && !spentCells.Contains(i)) spentCells.Add(i);
+        }
+
+        /// <summary>The black refuge each fleeing pawn was sent to (Patch_FleeUtility_FleeLargeFireJob).</summary>
+        private readonly Dictionary<Pawn, IntVec3> refugeOf = new Dictionary<Pawn, IntVec3>();
+        public void NoteRefuge(Pawn p, IntVec3 c) { if (p != null) refugeOf[p] = c; }
+
+        private void ReassessFlees()
+        {
+            if (refugeOf.Count == 0) return;
+            var drop = new List<Pawn>();
+            foreach (KeyValuePair<Pawn, IntVec3> kv in refugeOf)
+            {
+                Pawn p = kv.Key;
+                IntVec3 c = kv.Value;
+                Job j = p?.CurJob;
+                bool heading = p != null && p.Spawned && !p.Dead && p.Map == map && j != null && j.def == JobDefOf.Flee
+                               && j.targetA.Cell == c;
+                bool arrived = heading && p.Position == c;
+                if (!heading) { drop.Add(p); continue; }
+                if (RM_BlackSafetyKernel.Reassess(heading, c.InBounds(map) && blackSafe[Idx(c)], arrived))
+                {
+                    drop.Add(p);
+                    p.jobs.EndCurrentJob(JobCondition.InterruptForced);   // the pawn thinks again; a new flee picks a new refuge
+                }
+            }
+            foreach (Pawn p in drop) refugeOf.Remove(p);
         }
 
         private bool UnsafeAirAt(int x, int z)
@@ -112,7 +154,7 @@ namespace RimMandrake.Ignition
             RM_IgnitionMapComponent m = RM_IgnitionMapComponent.Of(pawn?.Map);
             if (m == null) return;
             IntVec3 refuge = m.BlackRefugeFor(pawn, false);
-            if (refuge.IsValid) __result.targetA = refuge;
+            if (refuge.IsValid) { __result.targetA = refuge; m.NoteRefuge(pawn, refuge); }
         }
     }
 }

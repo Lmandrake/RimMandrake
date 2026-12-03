@@ -227,6 +227,26 @@ namespace RimMandrake.Ignition
             return result;
         }
 
+        /// <summary>Column strength at which the burning area's sound is half crackle, half roar: about a broad grass
+        /// patch of twenty-odd burning cells at full heat (the fire_weather_columns case's broad patch reads about 45).</summary>
+        public const double HalfRoarStrength = 30.0;
+        /// <summary>How much a hard wind fans the roar: a gale adds this share of the remaining headroom.</summary>
+        public const double WindFansRoar = 0.35;
+
+        /// <summary>The roar share (0..1) of one burning area's sound (plan.md: "Mix a nearby crackle up to a sustained
+        /// roar with the same heat and wind"). Zero with no column; rises continuously with the column's strength; the wind
+        /// fans it toward 1 but never makes a roar without a fire.</summary>
+        public static double RoarOf(double columnStrength, double windStrength)
+        {
+            if (!(columnStrength > 0.0)) return 0.0;
+            double heat = columnStrength / (columnStrength + HalfRoarStrength);
+            double fan = WindFansRoar * Math.Min(1.0, Math.Max(0.0, windStrength) / RM_WindLevels.Gale);
+            return Math.Min(1.0, heat + (1.0 - heat) * heat * fan);
+        }
+
+        /// <summary>The crackle share: the rest of the same mix.</summary>
+        public static double CrackleOf(double columnStrength, double windStrength) => 1.0 - RoarOf(columnStrength, windStrength);
+
         /// <summary>The upward loft over one burning cell of a column.</summary>
         public static double LoftOf(double heat, bool roofed, FireWeatherColumn col) => Exposed(heat, roofed) * col.Coherence;
 
@@ -354,6 +374,17 @@ namespace RimMandrake.Ignition
             return !runningPlayerOrder && !queuedPlayerOrder && !alreadyLeaving;
         }
 
+        /// <summary>Shut eyelids keep most irritant off the eye (a sleeping or unconscious pawn).</summary>
+        public const double ClosedEyeProtection = 0.8;
+
+        /// <summary>The eye protection of one sample: the worn gear's, or the shut eyelids' when the eyes are closed.</summary>
+        public static double EyeProtection(double gear, bool eyesOpen) =>
+            eyesOpen ? Math.Max(0.0, gear) : Math.Max(Math.Max(0.0, gear), ClosedEyeProtection);
+
+        /// <summary>The dose Ignition's own lung hediff carries: the smoke share only. Native harmful gas keeps its vanilla
+        /// harm (ToxGasExposure); Ignition counts it for the episode, the warning, the stage and the route, never twice.</summary>
+        public static double HarmDose(BreathingState s) => Math.Max(0.0, s.Dose - s.GasDose);
+
         public static double SightFactor(double eye) => 1.0 - SightLossAtFullSting * Math.Max(0.0, Math.Min(1.0, eye));
 
         public static BreathingEvents Step(ref BreathingState s, double lungSmoke, double lungGas, double eyeIrritant,
@@ -363,6 +394,7 @@ namespace RimMandrake.Ignition
             double bp = Math.Max(0.0, Math.Min(1.0, breathProtection)), ep = Math.Max(0.0, Math.Min(1.0, eyeProtection));
             double smoke = Math.Max(0.0, lungSmoke) * (1.0 - bp), gas = Math.Max(0.0, lungGas) * (1.0 - bp);
             if (lungless) { smoke = 0.0; gas = 0.0; s.Dose = 0.0; s.GasDose = 0.0; }
+            double harmBefore = HarmDose(s);
             double inhaled = (smoke + gas) * InhaleRate * seconds;
             if (smoke + gas < CleanAir) s.Dose = Math.Max(0.0, s.Dose - ClearRate * seconds);
             else s.Dose += inhaled;
@@ -374,11 +406,13 @@ namespace RimMandrake.Ignition
             s.Stage = StageOf(s.Dose, s.Eye);
             if (s.Stage >= 1) s.EpisodeOpen = true;
             if (s.EpisodeOpen && !s.Warned && s.Dose >= WarnDose) { s.Warned = true; ev.Warn = true; }
-            if (s.Stage == 4 && before < 4) ev.Collapsed = true;
-            if (s.Dose >= LethalDose)
+            // the harm Ignition itself does reads the smoke share only (HarmDose): a native gas keeps its own vanilla harm
+            double harm = HarmDose(s);
+            if (harm >= CollapseDose && harmBefore < CollapseDose) ev.Collapsed = true;
+            if (harm >= LethalDose)
             {
                 ev.Died = true;
-                ev.DiedOfGas = s.GasDose > s.Dose - s.GasDose;
+                ev.DiedOfGas = false;
             }
             if (s.EpisodeOpen && s.Dose < RecoveredBelow && s.Eye < RecoveredBelow)
             {

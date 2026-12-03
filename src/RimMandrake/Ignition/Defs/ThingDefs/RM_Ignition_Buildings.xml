@@ -110,32 +110,6 @@
     <constructEffect>ConstructMetal</constructEffect>
   </ThingDef>
 
-  <ThingDef ParentName="BuildingBase">
-    <defName>RM_AshMound</defName>
-    <label>ash mound</label>
-    <description>A mound of drifted ash over buried supplies. Sweep the ash off to recover what it covers.</description>
-    <thingClass>Building</thingClass>
-    <graphicData>
-      <texPath>Things/Building/Misc/PartySpot</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <color>(0.45, 0.43, 0.41)</color>
-    </graphicData>
-    <altitudeLayer>FloorEmplacement</altitudeLayer>
-    <passability>Standable</passability>
-    <useHitPoints>false</useHitPoints>
-    <rotatable>false</rotatable>
-    <building>
-      <isEdifice>false</isEdifice>
-      <claimable>false</claimable>
-      <deconstructible>false</deconstructible>
-    </building>
-    <statBases>
-      <Flammability>0</Flammability>
-    </statBases>
-    <comps>
-      <li Class="RimMandrake.Ignition.CompProperties_AshMound" />
-    </comps>
-  </ThingDef>
 
   <ThingDef Name="RM_IgnitionRoofPortBase" ParentName="BuildingBase" Abstract="True">
     <thingClass>Building</thingClass>

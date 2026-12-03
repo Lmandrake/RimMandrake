@@ -269,6 +269,87 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(near.Vx > 6.0 + 0.1, "west reader: drawn east toward the fire (with the wind)");
                 TestRunner.AssertNear(6.0, far.Vx, 1e-6, "far reader keeps the background");
             });
+            t.RunCase("game_rules/smoke_paint_reads_the_one_sample", () =>
+            {
+                // plan.md §Plumes: paint the same sampled density used by breath, eye effects and sight (smokeHead); loose
+                // puffs overhead and a room's roof layer show fainter; grass reads light, tar dark
+                TestRunner.AssertEqual(0, RM_SmokePaint.Level(RM_SmokePaint.Shown(0.0, 0.0, 0.0)), "clean air paints nothing");
+                TestRunner.AssertEqual(0, RM_SmokePaint.Level(IgnitionMath.VisibleThreshold * 0.5), "below the visible threshold paints nothing");
+                TestRunner.AssertTrue(RM_SmokePaint.Level(IgnitionMath.VisibleThreshold * 2) >= 1, "a visible trace paints");
+                int last = 0;
+                for (double d = 0.0; d <= 2.0; d += 0.01)
+                {
+                    int l = RM_SmokePaint.Level(d);
+                    TestRunner.AssertTrue(l >= last && l <= RM_SmokePaint.Levels, $"the paint level rises with density and is bounded: {d:G3} -> {l}");
+                    last = l;
+                }
+                TestRunner.AssertEqual(RM_SmokePaint.Levels, RM_SmokePaint.Level(1.0), "a dense bank paints at full strength");
+                TestRunner.AssertNear(0.3, RM_SmokePaint.Shown(0.3, 0.0, 0.0), 1e-12, "the head sample itself is what paints");
+                TestRunner.AssertTrue(RM_SmokePaint.Shown(0.0, 0.5, 0.0) > 0 && RM_SmokePaint.Shown(0.0, 0.5, 0.0) < 0.5, "overhead puffs show, fainter");
+                TestRunner.AssertTrue(RM_SmokePaint.Shown(0.0, 0.0, 0.5) > 0 && RM_SmokePaint.Shown(0.0, 0.0, 0.5) < 0.5, "a room's roof layer shows, fainter");
+                TestRunner.AssertTrue(RM_SmokePaint.AlphaOf(RM_SmokePaint.Levels) <= 0.9 && RM_SmokePaint.AlphaOf(1) > 0.0, "never a solid fill");
+                double Lum(int m) { RM_SmokePaint.ColorOf(m, out double r, out double g, out double b); return 0.3 * r + 0.59 * g + 0.11 * b; }
+                TestRunner.AssertTrue(Lum((int)SmokeMaterialKind.Tar) < Lum((int)SmokeMaterialKind.OrdinaryFire)
+                                      && Lum((int)SmokeMaterialKind.OrdinaryFire) < Lum((int)SmokeMaterialKind.Grass),
+                                      "a thin grass plume reads light, a tar bank dark");
+                TestRunner.AssertNear(Lum((int)SmokeMaterialKind.OrdinaryFire), Lum(-1), 1e-12, "no material reads as ordinary fire smoke");
+            });
+            t.RunCase("game_rules/closed_eyes_use_their_own_protection", () =>
+            {
+                // plan.md §Plumes: "Closed, protected eyes use their own protection": a sleeping pawn's shut eyes sting far
+                // less than open ones; goggles never protect less when the eyes are shut
+                TestRunner.AssertNear(0.0, RM_BreathingRule.EyeProtection(0.0, true), 1e-12, "open bare eyes: no protection");
+                TestRunner.AssertTrue(RM_BreathingRule.EyeProtection(0.0, false) >= 0.75, "shut eyes protect themselves");
+                TestRunner.AssertNear(0.9, RM_BreathingRule.EyeProtection(0.9, true), 1e-12, "goggles on open eyes");
+                TestRunner.AssertTrue(RM_BreathingRule.EyeProtection(0.9, false) >= 0.9, "goggles on shut eyes: never less");
+                var open = new BreathingState(); var shut = new BreathingState();
+                for (int sec = 1; sec <= 30; sec++)
+                {
+                    RM_BreathingRule.Step(ref open, 0.0, 0.0, 0.6, 0, RM_BreathingRule.EyeProtection(0.0, true), false, 1.0);
+                    RM_BreathingRule.Step(ref shut, 0.0, 0.0, 0.6, 0, RM_BreathingRule.EyeProtection(0.0, false), false, 1.0);
+                }
+                TestRunner.AssertTrue(shut.Eye < open.Eye / 3, $"a sleeper's eyes sting far less: {shut.Eye:G3} vs {open.Eye:G3}");
+            });
+            t.RunCase("game_rules/contract_gust_bounds_and_gas_sources", () =>
+            {
+                // contracts.md Wind: a registered gust bound caps the weather strength (the lowest bound wins); none leaves it
+                TestRunner.AssertNear(9.0, RM_ContractRules.BoundGust(9.0, new double[0]), 1e-12, "no bound: unchanged");
+                TestRunner.AssertNear(6.0, RM_ContractRules.BoundGust(9.0, new[] { 8.0, 6.0 }), 1e-12, "the lowest bound wins");
+                TestRunner.AssertNear(3.0, RM_ContractRules.BoundGust(3.0, new[] { 6.0 }), 1e-12, "under the bound: unchanged");
+                TestRunner.AssertNear(0.0, RM_ContractRules.BoundGust(5.0, new[] { -2.0 }), 1e-12, "a bad negative bound reads as calm, never a negative wind");
+                // contracts.md GasSource: an omitted or bad rate emits none; a rate spreads over the reachable cells, at least
+                // one unit on each while the rate covers them; cells with no air path receive nothing
+                TestRunner.AssertEqual(0, RM_ContractRules.GasPerCell(0, 4), "omitted rate emits none");
+                TestRunner.AssertEqual(0, RM_ContractRules.GasPerCell(-5, 4), "a bad rate emits none");
+                TestRunner.AssertEqual(0, RM_ContractRules.GasPerCell(100, 0), "no reachable cell receives nothing");
+                TestRunner.AssertEqual(25, RM_ContractRules.GasPerCell(100, 4), "a rate spreads over its cells");
+                TestRunner.AssertEqual(1, RM_ContractRules.GasPerCell(2, 4), "a small rate still reaches each cell it covers");
+            });
+            t.RunCase("game_rules/fire_sound_crackle_to_roar", () =>
+            {
+                // plan.md §Local fire weather: one sound per burning area, mixed from a nearby crackle up to a sustained
+                // roar by the same heat and wind that drive the column (never per fleck)
+                var broad = new List<FireWeatherCell>();
+                for (int x = 0; x < 8; x++) for (int z = 0; z < 12; z++) broad.Add(new FireWeatherCell(new Cell2(10 + x, 10 + z), 0.6, false));
+                var small = new List<FireWeatherCell>();
+                for (int x = 0; x < 2; x++) for (int z = 0; z < 2; z++) small.Add(new FireWeatherCell(new Cell2(10 + x, 60 + z), 0.6, false));
+                FireWeatherColumn b = RM_FireWeatherRule.Columns(broad)[0];
+                FireWeatherColumn sm = RM_FireWeatherRule.Columns(small)[0];
+                double calm = 0.0, ord = RM_WindLevels.Ordinary, gale = RM_WindLevels.Gale;
+                TestRunner.AssertNear(0.0, RM_FireWeatherRule.RoarOf(0.0, gale), 1e-9, "no fire: no roar, whatever the wind");
+                TestRunner.AssertTrue(RM_FireWeatherRule.RoarOf(sm.Strength, ord) < 0.25, "a small fire is mostly crackle");
+                TestRunner.AssertTrue(RM_FireWeatherRule.RoarOf(b.Strength, ord) > RM_FireWeatherRule.RoarOf(sm.Strength, ord), "a broad front roars more");
+                TestRunner.AssertTrue(RM_FireWeatherRule.RoarOf(b.Strength, gale) > RM_FireWeatherRule.RoarOf(b.Strength, calm), "the wind fans the roar");
+                double last = -1.0;
+                for (double s = 0.0; s <= 200.0; s += 5.0)
+                {
+                    double r = RM_FireWeatherRule.RoarOf(s, gale * 3);
+                    TestRunner.AssertTrue(r >= last && r >= 0.0 && r <= 1.0, $"the roar rises continuously and stays in 0..1: {s} -> {r:G4}");
+                    last = r;
+                }
+                TestRunner.AssertTrue(RM_FireWeatherRule.RoarOf(200.0, gale) > 0.8, "a great front is a sustained roar");
+                TestRunner.AssertNear(1.0 - RM_FireWeatherRule.RoarOf(b.Strength, ord), RM_FireWeatherRule.CrackleOf(b.Strength, ord), 1e-9, "crackle and roar are one mix");
+            });
             t.RunCase("game_rules/puffs_move_with_the_local_flow", () =>
             {
                 // weather toward +x, but the local flow at the puffs points toward +z (a fire's inflow, a fan): puffs go +z
@@ -313,10 +394,22 @@ namespace RimMandrake.Ignition.SelfTest
                     if (ev.Died) { deathAt = sec; TestRunner.AssertTrue(!ev.DiedOfGas, "a smoke death"); }
                 }
                 TestRunner.AssertTrue(warnAt > 0 && collapseAt > warnAt + 60 && deathAt > collapseAt, "warn well before collapse, then death");
+                // harmful native gas (vanilla ToxGas) keeps its own harm path (vanilla ToxGasExposure): Ignition warns, stages
+                // and routes on it, but never charges a second collapse or death (contracts.md BreathingHarm: never double-charge)
                 var g = new BreathingState();
-                bool gasDeath = false;
-                for (int sec = 1; sec <= 900 && !gasDeath; sec++) { BreathingEvents ev = RM_BreathingRule.Step(ref g, 0.0, 0.5, 0.0, 0, 0, false, 1.0); if (ev.Died) gasDeath = ev.DiedOfGas; }
-                TestRunner.AssertTrue(gasDeath, "harmful gas can kill, recorded as gas");
+                bool gasWarned = false, gasCollapse = false, gasDied = false;
+                for (int sec = 1; sec <= 1800; sec++)
+                {
+                    BreathingEvents ev = RM_BreathingRule.Step(ref g, 0.0, 0.5, 0.0, 0, 0, false, 1.0);
+                    gasWarned |= ev.Warn; gasCollapse |= ev.Collapsed; gasDied |= ev.Died;
+                }
+                TestRunner.AssertTrue(gasWarned && g.Stage >= 1, "harmful gas warns and shows its symptom stage");
+                TestRunner.AssertTrue(!gasCollapse && !gasDied, "harmful gas alone: no second collapse or death from Ignition");
+                TestRunner.AssertTrue(g.GasDose > 0.9 * g.Dose, "the exposure is recorded as gas (a vanilla gas death is counted as gas)");
+                TestRunner.AssertNear(0.0, RM_BreathingRule.HarmDose(g), 1e-9, "the lung hediff carries no gas dose");
+                var mix = new BreathingState();
+                for (int sec = 1; sec <= 30; sec++) RM_BreathingRule.Step(ref mix, 0.4, 0.4, 0.4, 0, 0, false, 1.0);
+                TestRunner.AssertNear(mix.Dose - mix.GasDose, RM_BreathingRule.HarmDose(mix), 1e-9, "the lung hediff carries the smoke dose only");
                 var r = new BreathingState();
                 for (int sec = 1; sec <= 70; sec++) RM_BreathingRule.Step(ref r, 0.4, 0, 0.4, 0, 0, false, 1.0);
                 TestRunner.AssertTrue(r.Warned && r.EpisodeOpen && r.Stage >= 1, "warned in an open episode");

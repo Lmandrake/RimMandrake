@@ -19,6 +19,7 @@ Exit 0 PASS, 1 FAIL. Each line prints the scene, the check, the rows read and th
 """
 import argparse
 import glob
+import importlib
 import importlib.util
 import json
 import os
@@ -191,6 +192,10 @@ class FakeSession(object):
         self.reads.append((target, path))
         for m in CELL_STEP.finditer(str(path)):
             self.inside("read %s" % path, (int(m.group(1)), int(m.group(2))))
+        if str(path) == "depthProvider":
+            return _V(S.ASH_PROVIDER)
+        if str(path) == "contentIds":
+            return _V(["Steel1"])
         if str(path) == "positionInt" and target in self.where:
             c = self.where[target]
             return _V("%d,0,%d" % c)
@@ -204,9 +209,9 @@ class FakeSession(object):
             self.inside("read_many rect corner", rect[:2])
             self.reads.append(("rectangle", path))
             if path == "def.defName":
-                # Exercise the live payload read that only runs when a mound is found.
-                mound = _V("RM_AshMound")
-                mound.of = "thing:RM_AshMound1"
+                # Exercise the live provider and payload reads that only run when a cache is found.
+                mound = _V(S.DUNES_CACHE)
+                mound.of = "thing:RM_Dunes_BuriedCache1"
                 return [mound]
         return [self._answer(t, p) for t, p in (reads or [])]
 
@@ -227,7 +232,7 @@ class FakeSession(object):
 
 class ReadingRegressions(unittest.TestCase):
     def test_timeout_is_unread(self):
-        detail = "bridge timed out reading RM_CompAshMound"
+        detail = "bridge timed out reading RM_CompGasFan"
 
         class Session:
             def read(self, target, path):
@@ -242,14 +247,14 @@ class ReadingRegressions(unittest.TestCase):
         for session in (Session(), RaisingSession()):
             with self.subTest(session=type(session).__name__):
                 rd = K.Reader(session)
-                rd.read("payload", "mound", S.comp(S.BURIAL, "payloadIds"))
+                rd.read("payload", "fan", S.comp(S.FAN, "pushing"))
                 row = K.Rows(rd.r).check("payload", "payload read", bool, "payload")
                 self.assertEqual(row["verdict"], "UNMEASURED")
 
     def test_missing_surface_name_is_absent(self):
         for detail in (
-            "step 'comp<RM_CompAshMound>': no comp of class 'RM_CompAshMound'; it has: ",
-            "step 'payloadIds': no field 'payloadIds' on RimMandrake.Ignition.RM_CompAshMound; it has: depth",
+            "step 'comp<RM_CompGasFan>': no comp of class 'RM_CompGasFan'; it has: ",
+            "step 'pushing': no field 'pushing' on RimMandrake.Ignition.RM_CompGasFan; it has: parent",
         ):
             with self.subTest(detail=detail):
                 self.assertEqual(K.classify("error", None, detail)["state"], K.ABSENT)
@@ -267,9 +272,89 @@ class ReadingRegressions(unittest.TestCase):
         gone = _V(None)
         gone.state, gone.detail = "gone", "destroyed"
         session.values = [gone]
-        self.assertEqual(W.things(session, rd, "mounds", (0, 0), "RM_AshMound")["state"], K.UNREAD)
+        self.assertEqual(W.things(session, rd, "mounds", (0, 0), S.DUNES_CACHE)["state"], K.UNREAD)
         session.values = [_V("Steel")]
-        self.assertEqual(W.things(session, rd, "mounds", (0, 0), "RM_AshMound"), K.ok([]))
+        self.assertEqual(W.things(session, rd, "mounds", (0, 0), S.DUNES_CACHE), K.ok([]))
+
+
+class DenseTests(unittest.TestCase):
+    """scenes/dense.py promises P1-P4 on every dense scenario module (dn_*.py), against FakeSession."""
+
+    @staticmethod
+    def _dense():
+        import dense
+        mods = [importlib.import_module(os.path.splitext(os.path.basename(p))[0])
+                for p in sorted(glob.glob(os.path.join(SCENES_DIR, "dn_*.py")))]
+        return dense, mods
+
+    def test_every_scene_is_in_one_scenario(self):
+        dense, mods = self._dense()
+        spec = json.load(open(SCENES_JSON, encoding="utf-8"))
+        members = [m for d in mods for m in d.MEMBERS]
+        self.assertEqual(len(members), len(set(members)), "a scene in two scenarios")
+        missing = sorted({s["id"] for s in spec["scenes"]} - set(members) - {"sc_settings"})
+        self.assertEqual(missing, [], "scenes no dense scenario runs (sc_settings runs alone: its session overlay)")
+
+    def test_p1_each_member_reads_what_it_reads_alone(self):
+        dense, mods = self._dense()
+        for d in mods:
+            ms = [importlib.import_module(n) for n in d.MEMBERS]
+            solo = {}
+            for m in ms:
+                got, _ = dense.collect_all(FakeSession(), [m], real_run=lambda gap: None)
+                solo[m.SCENE] = got[m.SCENE][1].reads_at
+            ticks = []
+            got, clock = dense.collect_all(FakeSession(), ms, real_run=lambda gap: ticks.append(gap), margin=d.MARGIN)
+            for m in ms:
+                with self.subTest(scenario=d.SCENARIO, member=m.SCENE):
+                    self.assertIsNone(got[m.SCENE][2])
+                    self.assertEqual(got[m.SCENE][1].reads_at, solo[m.SCENE], "P1: same reads at the same local ticks")
+            self.assertTrue(all(g > 0 for g in ticks), "the clock only moves forward")
+
+    def test_p2_aliases_are_namespaced(self):
+        dense, mods = self._dense()
+        for d in mods:
+            ms = [importlib.import_module(n) for n in d.MEMBERS]
+            fs = FakeSession()
+            dense.collect_all(fs, ms, real_run=lambda gap: None)
+            tags = tuple(dense.tag_of(m) + "_" for m in ms)
+            bad = [a for a in fs.where if not a.split("[")[0].startswith(tags)]
+            self.assertEqual(bad, [], "P2: %s staged un-namespaced aliases" % d.SCENARIO)
+            read_targets = {tg for tg, _ in fs.reads if tg not in ("map", "rectangle") and not str(tg).startswith(("static:", "thing:"))}
+            self.assertEqual(sorted(x for x in read_targets if not str(x).startswith(tags)), [], "P2: reads name only own aliases")
+
+    def test_p3_a_member_that_raises_is_its_own(self):
+        dense, _ = self._dense()
+        import types
+        good = importlib.import_module("sc_plumes")
+        bad = types.SimpleNamespace(SCENE="sc_broken", BAR="x", STATION=dict(size=(4, 4)),
+                                    collect=lambda s, rd: (_ for _ in ()).throw(RuntimeError("planted")),
+                                    decide=lambda r: [])
+        got, _ = dense.collect_all(FakeSession(), [bad, good], real_run=lambda gap: None)
+        self.assertIn("planted", got["sc_broken"][2])
+        self.assertIsNone(got["sc_plumes"][2])
+        rows = dense.decide_all([bad], got)["sc_broken"]
+        self.assertEqual([r["verdict"] for r in rows], ["UNMEASURED"])
+
+    def test_p4_the_game_runs_only_while_every_member_waits(self):
+        dense, _ = self._dense()
+        ms = [importlib.import_module(n) for n in ("sc_fan", "sc_blast")]
+        state = {}
+
+        def run(gap):
+            clock = state["clock"]
+            self.assertFalse(any(v == "running" for v in clock.state.values()), "P4: a member was mid-call")
+        lock = __import__("threading").RLock()
+        orig = dense.Clock.__init__
+
+        def spy(self_, real_run, lk):
+            orig(self_, real_run, lk)
+            state["clock"] = self_
+        dense.Clock.__init__ = spy
+        try:
+            dense.collect_all(FakeSession(), ms, lock=lock, real_run=run)
+        finally:
+            dense.Clock.__init__ = orig
 
 
 def component_path_allowed(target, path):
@@ -382,7 +467,8 @@ def main(argv=None):
     if a.only:
         want = [w for w in want if w in a.only.split(",")]
     problems, out = [], []
-    checks = unittest.defaultTestLoader.loadTestsFromTestCase(ReadingRegressions)
+    checks = unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromTestCase(ReadingRegressions),
+                                 unittest.defaultTestLoader.loadTestsFromTestCase(DenseTests)])
     result = unittest.TextTestRunner(stream=sys.stdout).run(checks)
     if not result.wasSuccessful():
         problems.append("shared reading regressions failed")

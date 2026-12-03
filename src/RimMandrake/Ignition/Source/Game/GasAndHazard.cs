@@ -30,8 +30,44 @@ namespace RimMandrake.Ignition
             foreach (IntVec3 c in cells) if (c.InBounds(map)) decks.Remove(Idx(c));
         }
 
+        // ------------------------------------------------------------ declared gas sources (contract GasSource)
+        private sealed class DeclaredGasSource
+        {
+            public GasType Kind;
+            public int RatePerStep;
+            public List<IntVec3> Cells;
+        }
+
+        private readonly Dictionary<string, DeclaredGasSource> gasSources = new Dictionary<string, DeclaredGasSource>();
+
+        /// <summary>Register (or replace, by id: never a duplicate emitter) a native gas emission: kind, gas units per air
+        /// step and the cells it may reach. The vanilla gas keeps its identity, decay and effects; a cell with no air path
+        /// (a wall) receives nothing. Off (gasDriftAndFansEnabled) the source emits nothing.</summary>
+        public void RegisterGasSource(string id, GasType kind, int ratePerStep, IEnumerable<IntVec3> cells)
+        {
+            if (string.IsNullOrEmpty(id)) return;
+            var list = new List<IntVec3>();
+            if (cells != null) foreach (IntVec3 c in cells) if (c.InBounds(map)) list.Add(c);
+            gasSources[id] = new DeclaredGasSource { Kind = kind, RatePerStep = ratePerStep, Cells = list };
+        }
+
+        public void UnregisterGasSource(string id) { if (id != null) gasSources.Remove(id); }
+
+        private void EmitDeclaredGas()
+        {
+            if (gasSources.Count == 0 || !S.GasDriftAndFansEnabled) return;
+            foreach (DeclaredGasSource g in gasSources.Values)
+            {
+                var open = g.Cells.FindAll(c => !gameMap.BlocksAir(C2(c)));
+                int each = RM_ContractRules.GasPerCell(g.RatePerStep, open.Count);
+                if (each <= 0) continue;
+                foreach (IntVec3 c in open) GasUtility.AddGas(c, map, g.Kind, each);
+            }
+        }
+
         private void TickGasAdapter(int t)
         {
+            if (t % IgnitionMath.AirStepTicks == 0) EmitDeclaredGas();
             for (int k = 0; k < gasCells.Count; k++)
             {
                 int i = gasCells[k];

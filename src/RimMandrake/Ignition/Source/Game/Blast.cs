@@ -85,6 +85,11 @@ namespace RimMandrake.Ignition
             if (!RM_BlastAftermathKernel.AcceptFlash(blastDedup, id, kind, group.Count, S)) return false;
             flashEvents++;
             int t = Now;
+            RM_IgnitionAirWave.Publish(map, new FlashNotice
+            {
+                Id = id, Cells = group, Tick = t, Strength = RM_BlastAftermathKernel.FlashStrength, Kind = kind,
+                Cause = cause ?? "flash",
+            });
             foreach (IntVec3 c in group)
             {
                 int i = Idx(c);
@@ -97,6 +102,13 @@ namespace RimMandrake.Ignition
             }
             return true;
         }
+
+        /// <summary>The public AirWave query: the cells the air from `origin` reaches within `radius` and the strength
+        /// that arrives at each (closed doors, walls and solid roofs stop it, open doors attenuate).</summary>
+        public List<BlastCell> AirReach(IntVec3 origin, float radius) =>
+            origin.InBounds(map)
+                ? RM_BlastAftermathKernel.Reach(origin.x, origin.z, radius, Width, Height, (x, z) => gameMap.BlocksAir(new Cell2(x, z)), BlastTransmission)
+                : new List<BlastCell>();
 
         /// <summary>An open door lets part of the air through; every other passable cell lets all of it through.</summary>
         private double BlastTransmission(int x, int z)

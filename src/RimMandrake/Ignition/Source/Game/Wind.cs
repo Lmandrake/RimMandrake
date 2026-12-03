@@ -40,6 +40,11 @@ namespace RimMandrake.Ignition
         }
 
         // ------------------------------------------------------------ the public Wind contract
+        // registered gust bounds (contracts.md Wind): the weather strength never exceeds the lowest one
+        private readonly Dictionary<string, double> gustBounds = new Dictionary<string, double>();
+        public void RegisterGustBound(string id, double maxStrength) { if (!string.IsNullOrEmpty(id)) gustBounds[id] = maxStrength; }
+        public void UnregisterGustBound(string id) { if (id != null) gustBounds.Remove(id); }
+
         public void RegisterWeatherForcing(string id, List<WindForcingSegment> segments, int startTick)
         {
             forcings.RemoveAll(f => f.Id == id);
@@ -119,6 +124,11 @@ namespace RimMandrake.Ignition
                 // Wind off: the vanilla-compatible fallback (no Ignition bearing, no forcing, no extra drift).
                 bearing = S.WindEnabled ? weatherBearing : 0.0;
                 SetWeather(strength, bearing);
+            }
+            if (gustBounds.Count > 0 && S.WindEnabled)
+            {
+                double bounded = RM_ContractRules.BoundGust(weatherInputStrength, gustBounds.Values);
+                if (bounded < weatherInputStrength) SetWeather(bounded, windBearingDeg);
             }
             WindForcedNow = forced;
 

@@ -140,81 +140,6 @@ namespace RimMandrake.Ignition
     {
     }
 
-    public class CompProperties_AshMound : CompProperties
-    {
-        public CompProperties_AshMound() { compClass = typeof(RM_CompAshMound); }
-    }
-
-    /// <summary>The visible mound over loose supplies buried in ash (bar ash). The buried stacks are despawned into the
-    /// mound's own holder, so each keeps its identity, count and condition and stops deteriorating; Recover puts exactly
-    /// those things back on the cell once.</summary>
-    public partial class RM_CompAshMound : ThingComp, IThingHolder
-    {
-        private ThingOwner<Thing> payload;
-
-        public ThingOwner GetDirectlyHeldThings() => payload ?? (payload = new ThingOwner<Thing>(this));
-
-        public void GetChildHolders(List<IThingHolder> outChildren) =>
-            ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
-
-        public int PayloadCount => payload?.Count ?? 0;
-
-        /// <summary>Bury one loose stack under this mound. A stack the holder refuses stays where it lay.</summary>
-        public bool Bury(Thing t)
-        {
-            Map map = parent.Map;
-            IntVec3 cell = t.Position;
-            if (t.Spawned) t.DeSpawn();
-            if (!GetDirectlyHeldThings().TryAdd(t, canMergeWithExistingStacks: false))
-            {
-                if (!t.Destroyed && !t.Spawned && map != null) GenSpawn.Spawn(t, cell, map);
-                return false;
-            }
-            payloadIds.Add(t.ThingID);
-            return true;
-        }
-
-        /// <summary>The ash is off: put each buried thing back on the mound's cell as itself, then the mound goes.</summary>
-        public void Recover()
-        {
-            Map map = parent.Map;
-            IntVec3 cell = parent.Position;
-            if (map != null && payload != null)
-                foreach (Thing t in new List<Thing>(payload))
-                {
-                    payload.Remove(t);
-                    GenSpawn.Spawn(t, cell, map);
-                }
-            payloadIds.Clear();
-            if (!parent.Destroyed) parent.Destroy();
-        }
-
-        public override void PostSpawnSetup(bool respawningAfterLoad)
-        {
-            base.PostSpawnSetup(respawningAfterLoad);
-            RM_IgnitionMapComponent.Of(parent.Map)?.NoteMound(this);
-        }
-
-        public override void PostDestroy(DestroyMode mode, Map previousMap)
-        {
-            base.PostDestroy(mode, previousMap);
-            // destroyed by anything other than Recover (a dev tool, a map edit): never lose the supplies
-            if (payload != null && payload.Count > 0 && previousMap != null)
-                payload.TryDropAll(parent.Position, previousMap, ThingPlaceMode.Near);
-            payloadIds.Clear();
-        }
-
-        public override void PostExposeData()
-        {
-            base.PostExposeData();
-            Scribe_Collections.Look(ref payloadIds, "payloadIds", LookMode.Value);
-            Scribe_Values.Look(ref depth, "depth");
-            Scribe_Deep.Look(ref payload, "payload", this);
-            if (payloadIds == null) payloadIds = new List<string>();
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && payload == null) payload = new ThingOwner<Thing>(this);
-        }
-    }
-
     public class CompProperties_PushConsumer : CompProperties
     {
         public CompProperties_PushConsumer() { compClass = typeof(RM_CompPushConsumer); }
@@ -249,7 +174,7 @@ namespace RimMandrake.Ignition
                 }
             }
             ThingDef turbine = DefDatabase<ThingDef>.GetNamedSilentFail("WindTurbine");
-            if (turbine != null) AddOnce(turbine, new CompProperties_WindReader { drawTail = false });
+            if (turbine != null) AddOnce(turbine, new CompProperties_WindReader { drawTail = true, tailLength = 1.6f, tailWidth = 0.18f, tailColor = new Color(0.55f, 0.55f, 0.6f) });
         }
 
         private static void AddOnce(ThingDef d, CompProperties p)
@@ -264,13 +189,53 @@ namespace RimMandrake.Ignition
     [StaticConstructorOnStartup]
     public static class RM_IgnitionDraw
     {
-        public static void Ember(Map map, EmberPosition p)
+        /// <summary>The glow of every ember aloft on the current map, drawn each frame from the live flights (plan.md
+        /// §Embers: "Pool draw data and batch visible flight instances. Flight, draw and landing share identity"). Each
+        /// flight is a glowing head at its true position and height plus two fading points where it was a few ticks before,
+        /// so a calm spark reads as a short rise and fall and a gale ember as a long glowing arc. One pooled matrix list per
+        /// brightness, drawn instanced (up to 1023 per call).</summary>
+        public static void EmberGlow(Map map, RM_EmberKernel embers, int t)
         {
-            if (Find.TickManager.TicksGame % 3 != 0) return;
-            var v = new Vector3((float)p.X + 0.5f, 0f, (float)p.Y + 0.5f + (float)p.Height * 0.15f);
-            if (!v.ToIntVec3().InBounds(map) || !v.ShouldSpawnMotesAt(map)) return;
-            FleckMaker.ThrowMicroSparks(v, map);
+            if (embers == null || embers.Flights.Count == 0) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(2);
+            for (int k = 0; k < TrailSteps.Length; k++) glowMatrices[k].Clear();
+            float alt = AltitudeLayer.MoteOverhead.AltitudeFor();
+            foreach (EmberFlight fl in embers.Flights.Values)
+            {
+                for (int k = 0; k < TrailSteps.Length; k++)
+                {
+                    int at = t - TrailSteps[k];
+                    if (at < fl.LaunchedTick) break;
+                    EmberPosition p = embers.PositionOf(fl, at);
+                    if (!view.Contains(new IntVec3((int)p.X, 0, (int)p.Y))) continue;
+                    var pos = new Vector3((float)p.X + 0.5f, alt, (float)p.Y + 0.5f + (float)p.Height * HeightToScreen);
+                    float s = TrailSize[k];
+                    glowMatrices[k].Add(Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(s, 1f, s)));
+                }
+            }
+            for (int k = 0; k < TrailSteps.Length; k++)
+            {
+                List<Matrix4x4> all = glowMatrices[k];
+                for (int from = 0; from < all.Count; from += 1023)
+                {
+                    int n = Math.Min(1023, all.Count - from);
+                    if (from == 0 && n == all.Count) Graphics.DrawMeshInstanced(MeshPool.plane10, 0, GlowMat[k], all);
+                    else Graphics.DrawMeshInstanced(MeshPool.plane10, 0, GlowMat[k], all.GetRange(from, n));
+                }
+            }
         }
+
+        /// <summary>How far up the screen one unit of flight height draws (the flight rises toward the top of the view).</summary>
+        private const float HeightToScreen = 0.15f;
+        private static readonly int[] TrailSteps = { 0, 4, 9 };
+        private static readonly float[] TrailSize = { 0.42f, 0.3f, 0.2f };
+        private static readonly List<Matrix4x4>[] glowMatrices = { new List<Matrix4x4>(), new List<Matrix4x4>(), new List<Matrix4x4>() };
+        private static readonly Material[] GlowMat =
+        {
+            MaterialPool.MatFrom("Things/Mote/MicroSparks", ShaderDatabase.MoteGlow, new Color(1f, 0.62f, 0.2f, 1f)),
+            MaterialPool.MatFrom("Things/Mote/MicroSparks", ShaderDatabase.MoteGlow, new Color(1f, 0.45f, 0.12f, 0.6f)),
+            MaterialPool.MatFrom("Things/Mote/MicroSparks", ShaderDatabase.MoteGlow, new Color(0.9f, 0.3f, 0.08f, 0.3f)),
+        };
 
         /// <summary>A fire-weather column (placeholder art: rising dark smoke over the centre, sized by strength).</summary>
         public static void Column(Map map, double x, double z, double strength)

@@ -26,6 +26,13 @@ namespace RimMandrake.MovingDunes
         /// string and for the oldest-first choice when a map is at its cache cap.</summary>
         public int buriedAtTick = -1;
 
+        /// <summary>The covering this cache lies under: null for sand (the dune), or the id of a registered depth provider
+        /// (DuneBurialUtility.RegisterDepthProvider), e.g. Ignition's ash. Saved; an old cache reads null and still reads sand.</summary>
+        public string depthProvider;
+
+        /// <summary>The ThingID of each buried thing, for a reader that cannot open the container (kept with the contents).</summary>
+        public List<string> contentIds = new List<string>();
+
         public Thing_BuriedCache()
         {
             innerContainer = new ThingOwner<Thing>(this, oneStackOnly: false);
@@ -51,9 +58,14 @@ namespace RimMandrake.MovingDunes
             base.ExposeData();
             Scribe_Deep.Look(ref innerContainer, "innerContainer", this);
             Scribe_Values.Look(ref buriedAtTick, "buriedAtTick", -1);
+            Scribe_Values.Look(ref depthProvider, "depthProvider");
             if (Scribe.mode == LoadSaveMode.PostLoadInit && innerContainer == null)
             {
                 innerContainer = new ThingOwner<Thing>(this, oneStackOnly: false);
+            }
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                NoteContents();
             }
         }
 
@@ -81,11 +93,23 @@ namespace RimMandrake.MovingDunes
             {
                 thing.DeSpawn();
             }
-            if (thing.holdingOwner != null)
+            bool took = thing.holdingOwner != null
+                ? thing.holdingOwner.TryTransferToContainer(thing, innerContainer, thing.stackCount) > 0
+                : innerContainer.TryAdd(thing);
+            NoteContents();
+            return took;
+        }
+
+        /// <summary>Rewrite contentIds from the container.</summary>
+        public void NoteContents()
+        {
+            if (contentIds == null) contentIds = new List<string>();
+            contentIds.Clear();
+            if (innerContainer == null) return;
+            for (int i = 0; i < innerContainer.Count; i++)
             {
-                return thing.holdingOwner.TryTransferToContainer(thing, innerContainer, thing.stackCount) > 0;
+                contentIds.Add(innerContainer[i].ThingID);
             }
-            return innerContainer.TryAdd(thing);
         }
 
         /// <summary>Absorbs another cache's contents, then destroys it. Caches merge per
@@ -97,6 +121,7 @@ namespace RimMandrake.MovingDunes
                 return;
             }
             other.innerContainer.TryTransferAllToContainer(innerContainer);
+            NoteContents();
             buriedAtTick = RM_CacheKernel.AbsorbTick(buriedAtTick, other.buriedAtTick);
             other.Destroy();
         }
@@ -106,6 +131,16 @@ namespace RimMandrake.MovingDunes
             base.TickRare();
             if (!Spawned)
             {
+                return;
+            }
+            if (!string.IsNullOrEmpty(depthProvider))
+            {
+                float pd, reveal;
+                bool registered = DuneBurialUtility.TryProviderDepth(depthProvider, Map, Position, out pd, out reveal);
+                if (RM_CacheKernel.ShouldRevealProvided(registered, pd, reveal))
+                {
+                    Reveal();
+                }
                 return;
             }
             RM_DuneMaterialDef material = DuneFieldRegistry.MaterialOn(Map);
@@ -157,8 +192,10 @@ namespace RimMandrake.MovingDunes
             text += "RM_Dunes_CacheContents".Translate() + ": " + innerContainer.ContentsString.CapitalizeFirst();
             if (Spawned)
             {
-                text += "\n" + "RM_Dunes_CacheDepth".Translate(
-                    Position.GetSandDepth(Map).ToStringPercent());
+                float pd, reveal;
+                float shown = !string.IsNullOrEmpty(depthProvider) && DuneBurialUtility.TryProviderDepth(depthProvider, Map, Position, out pd, out reveal)
+                    ? pd : Position.GetSandDepth(Map);
+                text += "\n" + "RM_Dunes_CacheDepth".Translate(shown.ToStringPercent());
             }
             return text;
         }

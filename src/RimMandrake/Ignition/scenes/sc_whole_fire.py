@@ -276,7 +276,7 @@ def decide(readings):
             lambda m, b, e: m != 1 and b < 0 and e < 0, "pre.tar.mat", "pre.tar.burn", "pre.tar.ember")
     R.check("tar_declared", "once declared, the tar source's smoke reads as tar (T)", lambda m: m == 1, "T.tar.mat")
     R.check("native_loop", "the lighter is still Mobile after the fire (END)", lambda h: h == "Mobile", "END.lighter.health")
-    R.check("mound_marks_payload", "one mound marks the marked stack: its payloadIds hold the ThingID, the stack is off the "
+    R.check("mound_marks_payload", "one mound marks the marked stack: its contentIds hold the ThingID, the stack is off the "
             "map (END)", lambda n, ids, loose, t: len(n) == 1 and t in W.nums(ids) and W.nums(loose) == [],
             "END.pay.mounds", "END.pay.payload", "END.pay.loose", "t0.pay.id")
     R.check("sweep_recovers_payload", "the sweep recovers the same stack once with the same count, and no mound (SW)",
@@ -303,7 +303,7 @@ def _good():
          "P1.emberDry": 650, "P1.emberWet": -1, "END.far": [-1] * len(FAR), "END.edge": [3000] * len(EDGE),
          "END.wet": [-1] * len(WET), "END.dry": [700] * len(DRY), "pre.tar.mat": 0, "pre.tar.burn": -1,
          "pre.tar.ember": -1, "T.tar.mat": 1, "END.lighter.health": "Mobile",
-         "END.pay.mounds": ["thing:RM_AshMound9000"], "END.pay.payload": ["Steel4242"], "END.pay.loose": [],
+         "END.pay.mounds": ["thing:RM_Dunes_BuriedCache9000"], "END.pay.payload": ["Steel4242"], "END.pay.loose": [],
          "SW.pay.mounds": [], "SW.pay.payload": [], "SW.pay.loose": ["thing:Steel4242"], "SW.pay.count": 75}
     for ph in ("P1", "P2", "T"):
         g[ph + ".inA"], g[ph + ".inB"] = [0.0, 0.0], [0.0, 0.01]

@@ -35,6 +35,20 @@ namespace RimMandrake.MovingDunes
         // A cache gives its contents back once the sand over it has fallen to the reveal depth; off a dune field it uses vanilla's.
         public static bool ShouldReveal(float depth, bool hasMaterial, float revealDepth) { return depth <= (hasMaterial ? revealDepth : VanillaRevealDepth); }
 
+        // A cache buried under another mod's covering (a depth provider, e.g. Ignition's ash) reveals on THAT covering's
+        // depth; a provider that is no longer registered reveals, so a stored payload is never a permanent hole.
+        public static bool ShouldRevealProvided(bool providerRegistered, float providerDepth, float providerRevealDepth)
+        {
+            return !providerRegistered || providerDepth <= providerRevealDepth;
+        }
+
+        // Caches of one covering material merge; sand (null or empty provider) and another material never do, so a shared
+        // cell reveals each payload only when its own covering clears.
+        public static bool SameMaterial(string providerA, string providerB)
+        {
+            return string.Equals(string.IsNullOrEmpty(providerA) ? null : providerA, string.IsNullOrEmpty(providerB) ? null : providerB);
+        }
+
         // The older burial wins when two caches merge; an unset (negative) tick never beats a set one.
         public static int AbsorbTick(int myTick, int otherTick)
         {

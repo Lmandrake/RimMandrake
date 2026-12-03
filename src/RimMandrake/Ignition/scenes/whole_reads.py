@@ -2,7 +2,7 @@
 does not have. Cells are STATION cells; the station frame is common.py's (rd.at, rd.rect), so a scene staged without
 common.stage has no frame and every read here is unread, never a read of the wrong cells.
 
-Things by def. A mound, a recovered stack or a Moving Dunes cache is spawned by the game, not staged, so no alias names
+Things by def. An ash mound (a Moving Dunes cache under Ignition's ash), a recovered stack or a sand cache is spawned by the game, not staged, so no alias names
 it. `things()` reads vanilla def.defName for every thing in a small station rect and keeps the ids (Value.of,
 "thing:<id>") of one def: a list reading. A missing thing is then an empty list (the behaviour is missing: the row
 FAILs), never an unreadable alias.
@@ -37,12 +37,28 @@ def things(s, rd, key, cell, defname, r=0):
                              if getattr(v, "state", "") == "ok" and getattr(v, "v", None) == defname]))
 
 
+def caches(s, rd, key, cell, provider, r=1):
+    """The Moving Dunes caches of one covering near `cell` (provider None: sand; S.ASH_PROVIDER: Ignition's ash): the ids of
+    every RM_Dunes_BuriedCache in the square whose saved depthProvider is that covering -> a list reading under `key`."""
+    got = things(s, rd, key, cell, S.DUNES_CACHE, r)
+    if got["state"] != K.OK or not got["v"]:
+        return got
+    keep = []
+    for n, tid in enumerate(got["v"]):
+        pv = rd.read("%s.provider%d" % (key, n), tid, "depthProvider")
+        if pv["state"] != K.OK:
+            return rd.put(key, pv)
+        if (pv["v"] or None) == provider:
+            keep.append(tid)
+    return rd.put(key, K.ok(keep))
+
+
 def mound(s, rd, key, cell, r=1):
-    """The ash mound near `cell`: key+".mounds" the RM_AshMound ids in the square, key+".payload" the first mound's
-    payloadIds (RM_CompAshMound) or [] when there is no mound."""
-    got = things(s, rd, key + ".mounds", cell, "RM_AshMound", r)
+    """The ash mound near `cell` (an ash cache of Moving Dunes): key+".mounds" its ids in the square, key+".payload" the
+    first one's contentIds (the ThingIDs buried under it) or [] when there is no mound."""
+    got = caches(s, rd, key + ".mounds", cell, S.ASH_PROVIDER, r)
     if got["state"] == K.OK and got["v"]:
-        return rd.read(key + ".payload", got["v"][0], S.comp(S.BURIAL, "payloadIds"))
+        return rd.read(key + ".payload", got["v"][0], "contentIds")
     return rd.put(key + ".payload", K.ok([]) if got["state"] == K.OK else got)
 
 
