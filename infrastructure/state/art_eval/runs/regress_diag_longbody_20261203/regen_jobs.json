@@ -1,0 +1,197 @@
+[
+ {
+  "id": "arteval_RM_Shadefern__B_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Shadefern",
+  "prompt": "A single small fern plant for a RimWorld game sprite, painterly vanilla RimWorld style, realistic. A low, dense clump of deep-green fern fronds rising from one compact base at the bottom centre. Every frond arches and sweeps toward the left side, all flowing in the same direction in parallel curves, as if combed. Even the fronds that start on the right side of the base bend over toward the left, giving the whole plant a clearly lopsided, one-way silhouette. Each frond has a pale cream-green rachis (central midrib) running from base to tip, standing out brightly against the deep-green leaflets. Use a few broad, well-separated fronds, about six to nine, with chunky leaflets, so that the swept shape and the pale midribs read clearly at very small size. Rich deep green with darker shadow near the base and slightly lighter green on the upper surfaces, with soft cool light catching the midribs. Soft painted edges; value and colour contrast carry the silhouette. Viewed from the front and slightly above, as RimWorld plants are drawn. The plant alone, whole and centred, filling most of the square canvas with a small margin, on a fully transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [],
+  "style_notes": "art_eval regen round 1; fixes: ",
+  "reference": "",
+  "priority": 40,
+  "source_run": "regress_diag_longbody_20261203",
+  "drawsize": 1,
+  "module": "bush"
+ },
+ {
+  "id": "arteval_RM_Huldu__C_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Huldu",
+  "prompt": "RimWorld creature sprite, painterly vanilla RimWorld style, realistic, transparent background. Subject: the huldu, a small alien swimmer about as long as a human forearm, a quiet, clinging, warm-blooded animal, shown as one individual in a low level resting pose with the belly close to the ground. It has a long, low, supple, softly rounded body, and a broad, flat, wedge-shaped head that flows straight into the shoulders, with smooth, rounded head contours. Two small, dark, wet, dull-surfaced eyes sit low and wide apart. The snout is flat, blunt and clean, with a straight closed mouth and a neutral, quiet expression. Four short limbs of equal size curve inward as if ready to clasp a forearm, each ending in a pad of three thick, soft, rounded gripping lobes joined by a little web. A thick tail continues the body and ends in one rounded, upright, flattened swimming blade. The skin is bare, smooth, fine velvet on the whole body, with a short even nap, a soft matte sheen and a few gentle folds at the neck and limb joints. Colour is a deep dusky slate-mauve over most of the body, with a warmer muted rose tone on the belly, throat and gripping lobes, suggesting body warmth. The dominant feature is a broad dorsal comb of soft velvet-covered rays joined by thin membrane, folded flat along the spine from the nape to the base of the tail, lying close like a closed fan and forming a distinct band; it is a pale dusty ochre that stands out clearly against the darker slate-mauve, and its separate rays are large enough to read at small size. Soft painted edges; value and colour contrast carry the silhouette.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_EARTHLY, DEPARTURE_MISSING, STYLE_CARTOON, STYLE_OFF, F_INCONSISTENT, DESC_MISS; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "regress_diag_longbody_20261203",
+  "drawsize": 0.8,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/RM_Huldu/RM_Huldu"
+ },
+ {
+  "id": "arteval_RM_Ssurr__B_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Ssurr",
+  "prompt": "RimWorld creature sprite of the Ssurr, a hound-sized four-legged reptile with a calm, alert, gentle bearing. Painterly vanilla RimWorld style, realistic, on a transparent background. Soft painted edges; value and colour contrast carry the silhouette against the ground. Realistic reptilian scales with fine texture and soft gradient lighting. A sober reptile face with a matte, heavy-lidded eye and a straight, level, lipless mouth.\n\nColouring, identical in all views: teal body with dark spots, cream belly, teal crest-fan with cream mottling.\n\nSignature feature: one single enormous half-circle crest-fan, shown open. It is mounted upright and crosswise over the shoulders, just behind the head, spanning from left to right across the body. Its curved rim arches high like half of a great wheel. Deep accordion pleats and slender raised ribs all converge on one hinge at the base, with thin membrane gathered in folds between them, so that the fan clearly folds flat into a blade. The ribs are modelled by gentle light and shade.\n\nThe fan is one solid structure fixed to the body and turns with the body from view to view. It has the same radius from hinge to rim in every view, and its top reaches the same height above the ground in every view. The body is also the same scale in every view.\n\nFront view, eyes toward the viewer: head and chest in front, the broad half-circle face of the fan spread wide behind the head, cream belly and chest visible.\n\nSide view, in profile: the whole length of the body, legs and tail. The crosswise fan is seen edge-on, as a tall narrow vertical blade standing across the base of the neck, as tall as the fan in the front and rear views, with its stacked pleat edges and cream-mottled teal membrane visible along that narrow blade.\n\nRear view, seen from behind: teal dark-spotted back, haunches and tail nearest the viewer, eyes hidden. The broad half-circle back face of the fan rises over the shoulders beyond the back, in the same teal with the same cream mottling and the same pleats and ribs meeting at the base hinge.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_INCONSISTENT, STYLE_OFF, STYLE_CARTOON, DEPARTURE_MISSING, F_SIZE_JUMP",
+  "reference": "",
+  "priority": 40,
+  "source_run": "regress_diag_longbody_20261203",
+  "drawsize": 1.1,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Ssurr/RM_Ssurr"
+ },
+ {
+  "id": "arteval_RM_Vellak__B_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Vellak",
+  "prompt": "RimWorld creature sprite of the vellak, an alien desert strider, very tall and long-legged, a large pack-sized beast that walks steadily between distant water pools. Realistic painterly vanilla RimWorld style, transparent background, one animal per view, whole body visible, bold clear shapes that read at small size.\n\nAnatomy: a long, flat, wedge-shaped skull with a broad bony brow, side-set eyes on low ridges, narrow slit nostrils and a split three-part muzzle. A thick, ridged neck covered in overlapping leathery plates juts forward and low from deep, high shoulders. A compact, deep-chested body slopes down to narrow haunches. Four slender stilt legs, each with two high angular joints that give a folded, zigzag stance. Each leg ends in a broad round foot of five short blunt lobes splayed like a star for walking on loose ground. A short, flat paddle-shaped tail.\n\nSignature feature: a tall dorsal sail grows directly out of the spine. Long bony rays rise from the vertebrae, thickened and ridged at their roots where they merge into the back, joined by a thin veined membrane, with fine comb-like fringes along the top edge that comb moisture from the wind. The sail runs along most of the back from shoulders to haunches.\n\nSurface and colour: dark umber and slate-grey leathery hide, mottled and dust-weathered, with creased skin at the joints and a paler sandy underside on the neck and belly. The sail membrane is a warm rust-amber, lighter than the body, with darker rays and uneven translucency. Soft graduated painterly modelling with realistic texture. Soft painted edges; value and colour contrast carry the silhouette against pale dry ground.\n\nViews, all of the same animal with identical anatomy, colours and proportions:\nSide view, facing right: full profile showing the wedge skull, forward-jutting neck, jointed stilt legs, star-lobed feet, paddle tail, and the sail spread as a broad open comb-fringed fan along the back.\nFront view, walking toward the viewer: eyes at the two sides of the broad flat skull, split muzzle toward the viewer, legs set left and right. The sail is seen edge-on as a tall narrow upright blade, centred exactly on the spine, rising above and behind the head, with the body mirror-symmetrical on both sides of it.\nRear view, seen from behind, walking away: back, narrow haunches, paddle tail and the backs of the legs, with the back of the skull beyond and the eyes hidden. The sail is seen edge-on as a tall narrow upright blade, centred exactly on the spine, rising well above the back, with the body mirror-symmetrical on both sides of it.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_EARTHLY, STYLE_OFF, STYLE_CARTOON, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "regress_diag_longbody_20261203",
+  "drawsize": 2,
+  "module": "pack",
+  "target_texpath": "Things/Pawn/Animal/RM_Vellak/RM_Vellak"
+ },
+ {
+  "id": "arteval_RM_Murrin__C_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Murrin",
+  "prompt": "A RimWorld creature sprite of the murrin, a small hand-length freshwater fish, in three views of the same individual: front, side and rear. Painterly vanilla RimWorld style, realistic animal anatomy, on a fully transparent background.\n\nBody: a deep-keeled fish, with a belly that drops into a pronounced narrow keel. It has one single tall dorsal fin shaped like a comb, with upright rays like comb teeth joined by thin membrane. This tall comb is its most recognisable feature. The tail fin is vertical and forked, with one lobe above the other. Keep the palette and colour placement of the reference image.\n\nRendering: soft painted edges; value and colour contrast carry the silhouette. The body and every fin are shaped by gentle painted shading and colour transitions, with enough contrast against natural ground to read clearly at small size. Bold, simple forms. The fish is shown by itself, with clear transparency right up to the edges of its body and fins.\n\nFront view (fish facing the viewer): a narrow, deep head and body with the keel below and the tall comb rising upright above. Small, matte, dark fish eyes set flat on the two sides of the head. A small, closed, level fish mouth, anatomically natural and at rest.\n\nSide view (fish in profile): the full deep keel, the single tall comb-like dorsal fin and the vertical forked tail are all clearly visible. A small, matte fish eye and a natural closed mouth.\n\nRear view (seen from behind and slightly above, fish heading away from the viewer): the back, the upright dorsal comb and the rear of the narrow body. The tail is nearest the camera, set below the back and the comb. It is the same vertical forked fin as in the side view, foreshortened and seen nearly edge-on as a narrow upright blade, in line with the dorsal comb, with its upper lobe above its lower lobe.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, F_INCONSISTENT, ALPHA_HALO, STYLE_CARTOON, STYLE_OFF, F_INCONSISTENT, ALPHA_HALO, STYLE_CARTOON",
+  "reference": "",
+  "priority": 40,
+  "source_run": "regress_diag_longbody_20261203",
+  "drawsize": 0.7,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/RM_Murrin/RM_Murrin"
+ },
+ {
+  "id": "arteval_RM_DecayDrake_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_DecayDrake",
+  "prompt": "A RimWorld creature sprite of the fermatalis, a heavy flightless drake, in painterly vanilla RimWorld style, realistic, on a transparent background. It has a massive, thickset drake body, stunted little wings folded down against its sides, and a hugely bloated, sagging belly full of fermenting mash. It has a heavy, sluggish, slightly drunken bearing and sturdy, thick supporting legs. Keep the palette, skin texture, markings, head shape, wings and tail of the reference image.\n\nShow three views of one and the same individual, all drawn at one shared scale:\n- Front view: the drake faces the viewer, eyes toward the viewer, broad belly and both folded wing stubs visible, standing on thick legs.\n- Side view: full side profile facing right, long and low in outline, head carried in its natural lowered posture, with a deep, massive torso and bloated belly and thick supporting legs.\n- Rear view, seen from behind: back, folded wing stubs, haunches and tail, with the head turned away and the eyes hidden.\n\nScale consistency: the side view matches the front and rear views in body height and mass. From the highest point of the body to the soles of the feet, the side view stands about as tall as the other two views. Its legs have the same length and girth, and its torso has the same vertical depth, as in the front and rear views. The extra length of the side profile extends horizontally, filling the frame width with a small even margin so that the whole animal, snout to tail tip, is inside the frame. The feet rest on a matching ground level in all views.\n\nSoft painted edges; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SIZE_JUMP, F_SIZE_JUMP",
+  "reference": "",
+  "priority": 40,
+  "source_run": "regress_diag_longbody_20261203",
+  "drawsize": 2.75,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_DecayDrake/RM_DecayDrake"
+ },
+ {
+  "id": "arteval_RM_Peeper_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Peeper",
+  "prompt": "RimWorld creature sprite of the peeper, a wholly alien animal, in painterly vanilla RimWorld style with realistic rendering. It is a once-hunter gone soft: a docile, mid-sized browser of the goo margins that spends its days watching and grazing, with slack heavy shoulders and a calm, drowsy, attentive manner.\n\nBody plan: a low, soft, pear-shaped body. The head is a broad, smooth, rounded dome that flows straight into the shoulders as one mass. The mouth is a wide, drooping curtain of soft lip that hangs low for browsing. Six short, thick, pliant legs, three on each side, end in small round splayed pads. A scalloped skirt of heavy, rounded hide lobes hangs down each flank and gives the silhouette a bumpy, folded outer shape. A short, flat paddle of hide finishes the rear.\n\nEyes: the eyes are part of the anatomy. Two large heavy-lidded eyes sit wide apart on the front of the dome. Each side lobe cradles one further eye in a thick, fleshy socket, in a regular row that follows the folds, with the largest at the shoulder and the smallest at the hip. A few of these eyes gaze upward toward the sky. The eyes are big and few enough to read clearly at small size.\n\nSurface and colour: bare, soft, velvety hide in dusky plum-grey, mottled darker along the back, with a pale cream underside and lobe rims and glossy amber eyes. Strong value and colour contrast between the dark back, pale rims and bright eyes carries the silhouette against the ground.\n\nViews: all three views show one animal at one scale. The head dome has the same width and the foot pads have the same width in every view; the head dome is about two thirds as wide as the body, and every pad is small and equal in size. Front view: the dome faces the viewer, eyes toward the viewer, lip-curtain below, side lobes and their eyes flaring evenly to left and right. Side view in profile: the dome and drooping lip at one end, the row of lobe eyes along the flank, three legs showing on the near side, the tail paddle at the other end. Rear view, seen from behind: the back of the dome, a broad unbroken expanse of smooth mottled hide along the spine and haunches, the tail paddle and the backs of the legs; the eyes are all on the far side or tucked under the side lobes, hidden from the viewer, and the lobes show only their closed upper surfaces.\n\nFinish: soft painted edges, a clean cut-out in which each edge pixel takes the colour of the hide beside it, on a fully transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_EARTHLY, F_SIZE_JUMP, ALPHA_HALO, STYLE_EARTHLY, F_SIZE_JUMP, ALPHA_HALO, F_NORTH_FACE",
+  "reference": "",
+  "priority": 40,
+  "source_run": "regress_diag_longbody_20261203",
+  "drawsize": 0.9,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Peeper/RM_Peeper"
+ },
+ {
+  "id": "arteval_RM_Danglemaw_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Danglemaw",
+  "prompt": "RimWorld creature sprite of a danglemaw, painterly vanilla RimWorld style, realistic, transparent background. The danglemaw is a mouth on a tendon, and the whole creature consists of two parts: a thick muscular cord and a jaw. The top end of the cord reaches up to its anchor in the tree canopy above. The cord hangs slack, with visible twisted muscle fibres. At its lower end hangs a free-swinging jaw, shaped as a single enclosed, rounded, fleshy mouth pouch with fangs along its rim. It is the same solid three-dimensional pouch in every view, with the same size, flesh colours, fang shape and join to the cord. Front view: the mouth opening is toward the viewer, showing the enclosed jaw sac with its dark crimson throat and fangs. Rear view, seen from behind: the viewer sees the solid fleshy back of that same jaw sac, a rounded muscular bulb, one continuous opaque surface of flesh filled from rim to rim and joined smoothly to the cord. The mouth opening and crimson throat are on the far side, facing away from the viewer, and at most the small fang tips peek just past the lower rim of the bulb. Side view: the same pouch in profile, with its closed fleshy back on one side and the fanged mouth opening on the side it faces. Soft painted edges; value and colour contrast against the ground carry the silhouette. The shape reads clearly at small game size.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "regress_diag_longbody_20261203",
+  "drawsize": 1.7,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Danglemaw/RM_Danglemaw"
+ },
+ {
+  "id": "arteval_RM_FireHawk__birdA_af2991860e_r1_flight",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_FireHawk",
+  "prompt": "RimWorld creature sprite of a fire-hawk: a lean, slender, long-legged, crested raptor of the standing burn, coloured ash-grey and ember-orange, with a hooked beak, an orange eye and a long ragged tail. It is a hunter that flushes prey ahead of a grassfire's flame-line. Painterly vanilla RimWorld style, realistic, with textured, layered feather tones and soft painted edges; value and colour contrast against the ground carry the silhouette. Transparent background.\n\nOne single bird design is shown in every view and every frame: the same narrow body, the same leg length, the same crest, the same long ragged tail, the same palette and the same painterly rendering. The south, east and north views share one body size, with the same height from crest to feet and the same lean build.\n\nSouth view: front view, head and eyes toward the viewer, slender body upright on long legs. The long ragged tail extends straight back, directly behind the body, with its tips showing evenly on both sides below and between the legs.\n\nEast view: side view in profile, showing the hooked beak, orange eye, swept crest, slender body, long legs and long straight ragged tail trailing behind.\n\nNorth view: rear view, seen from behind. The head points directly away from the viewer and shows only the rounded back of the skull and the crest feathers. Below it are the nape, the narrow back, the folded wings lying close along the body, the long legs and the long ragged tail. It is the very same slender, long-legged, crested raptor as in the south and east views, with a body as narrow as in the south view.\n\nFlight frames: the same bird in the same soft painterly style as the standing south and east views, in all directions. North flight frames show the back of the bird from behind, with the back of the head and crest, the back, the upper side of the wings and the tail.\n\nEast flight body plate: the crest, nape, neck and back form one continuous, solid, fully filled body shape, with dense feathers joining the back of the crest smoothly to the shoulders. The flank and shoulder are smooth, even, short body plumage. All long flight feathers and feather rows belong to the separate moving wing layer.\n\nEast edge-on wing frame: the wing reads as one thin, solid, continuous feathered blade along the back.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_NORTH_FACE, F_INCONSISTENT, F_SIZE_JUMP, STYLE_CARTOON, FLYER_BODY_RIP, FLYER_WING_BAKED, FLYER_WING_SPECKS, F_INCONSISTENT; flight reroll held for the layered recipe: no wing design for RM_FireHawk in design/RimMandrake/flyer_wing_designs.json; no accepted body master (derive_from); acceptance: flyer_gate.py flipbook FireHawk (exit 0), never a judge's look at a whole-creature frame",
+  "reference": "",
+  "priority": 40,
+  "source_run": "regress_diag_longbody_20261203",
+  "drawsize": 1.1,
+  "module": "flyer",
+  "target_texpath": "Things/Pawn/Animal/Pyrelands/FireHawk/FireHawk"
+ },
+ {
+  "id": "arteval_RSW_Porg__birdG_5ee3fc2dc2_r1_flight",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Porg",
+  "prompt": "RimWorld creature sprite of a porg, a small round seabird from the planet Ahch-To. Painterly vanilla RimWorld style, realistic, on a transparent background, with soft painted edges; value and colour contrast carry the silhouette.\n\nBody: very plump and rounded, the large head merging smoothly into the body. A flat face with a small mouth and large, glossy dark eyes. Short wings. Short little feet. Soft brown feathers on the crown, back and wings, a mottled brown flank blending into a cream-white face and belly. Keep the colours, proportions and facial features of the reference image.\n\nViews: front view with the eyes toward the viewer, showing the face and the full round cream-white belly; side view in profile, showing the flat face, the rounded belly curve, the rounded back and the folded wing; rear view seen from behind, showing the back of the head, the brown back, the folded wings and the rounded rump.\n\nScale: all three views are drawn at one shared scale, with equal height from crown to feet and the same plump body mass. The front view is as tall and as full-bellied as the side and rear views, and the front and rear views are equally wide.\n\nFlight layers, body: the body layer is the whole round porg with its complete, naturally curved outer contour in every view. It includes the entire belly, the full rounded sides, the back and a fully painted flank where each wing rests. In the side view, the flank beneath the wing is continuous, textured, mottled brown and cream-white feathering, shaded like the rest of the body, so a raised wing reveals feathered body.\n\nFlight layers, wings: each wing layer holds only the brown wing feathers, from shoulder to feather tips. In every view and every wing position, each wing is one solid, connected feathered shape with a clean, smooth edge, surrounded by clear transparent space. The underside of a raised wing is evenly finished brown feathering. The back beside a folded wing tip is a smooth continuous curve.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: FLYER_BODY_RIP, FLYER_PART_MISSING, FLYER_WING_SPECKS, F_SIZE_JUMP; flight reroll held for the layered recipe: no wing design for RSW_Porg in design/RimMandrake/flyer_wing_designs.json; no accepted body master (derive_from); acceptance: flyer_gate.py flipbook Porg (exit 0), never a judge's look at a whole-creature frame",
+  "reference": "",
+  "priority": 40,
+  "source_run": "regress_diag_longbody_20261203",
+  "drawsize": 1.0,
+  "module": "flyer",
+  "target_texpath": "swanimals/Porg/Porg"
+ }
+]

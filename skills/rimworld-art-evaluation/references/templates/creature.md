@@ -44,7 +44,9 @@ panels a card must carry, and the checklist every reviewer answers item by item.
 8. **Scale** beside the human against the description's size words; **legibility** at 32 px. Both are polish.
 
 ### Module: swimmer / amphibious
-Still a body sprite with south/east/north; a fish's south is its face head-on, its north its tail end. A swimming
+Still a body sprite with south/east/north; a fish's south shows its face toward the camera, its north its tail end.
+A head-on view shrinks a fish or eel to its cross-section, so south and north may turn the body a little diagonal,
+seen from above, at the side view's size (SOUTH_FRONT; owner 2026-12-02). A swimming
 lane (`swim_*`) reads as the body at the surface. A land reptile standing in for a fish is a placeholder.
 
 ### Module: flyer
@@ -75,7 +77,7 @@ the catch waits for it whatever you say here.
 ```json template
 {
   "template": "creature",
-  "version": "creature@v5",
+  "version": "creature@v6",
   "modules": ["walker", "pack", "swimmer", "amphibious", "flyer", "catch"],
   "required_panels": {
     "*":     ["south", "east", "north", "facings", "scale"],
@@ -83,9 +85,9 @@ the catch waits for it whatever you say here.
     "catch": ["single", "scale", "living_reference"]
   },
   "checklist": [
-    {"id": "SOUTH_FRONT",   "q": "Which surface does south show? It must be the front, face toward camera.", "code": "F_SOUTH_NOT_FRONT", "not_modules": ["catch"]},
+    {"id": "SOUTH_FRONT",   "q": "Which surface does south show? It must be the front, face toward camera. For a long body that a head-on view shrinks to its cross-section (a fish, eel, serpent or long low walker), a front turned a little diagonal and seen from above, with the face toward the camera, is a front; a tilted side view is not.", "code": "F_SOUTH_NOT_FRONT", "not_modules": ["catch"]},
     {"id": "NORTH_REAR",    "q": "Which surface does north show? It must be the rear with no face or eyes.", "code": "F_NORTH_FACE", "not_modules": ["catch"]},
-    {"id": "NO_OVERHEAD",   "q": "Is any facing an overhead/top-down view?", "code": "F_TOPDOWN", "not_modules": ["catch"]},
+    {"id": "NO_OVERHEAD",   "q": "Is any facing a straight overhead/top-down view? A raised diagonal front or rear of a long body (see SOUTH_FRONT) that clearly shows the face or the rear is not overhead.", "code": "F_TOPDOWN", "not_modules": ["catch"]},
     {"id": "SAME_SIZE",     "q": "Do all facings show the animal at the same size?", "code": "F_SIZE_JUMP", "not_modules": ["catch"]},
     {"id": "SAME_ANIMAL",   "q": "Same animal on every facing, every structure present and turned with the body?", "code": "F_INCONSISTENT", "not_modules": ["catch"]},
     {"id": "SIGNATURE",     "q": "Is the description's defining feature visible and legible?", "code": "DESC_MISS"},

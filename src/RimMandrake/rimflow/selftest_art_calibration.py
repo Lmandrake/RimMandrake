@@ -136,6 +136,11 @@ def criteria_cases(AC):
     c1 = crit.get("C1", "").lower()
     check("criteria: C1 counts a mouth and teeth as face, and the back of the head as closed",
           "mouth" in c1 and "teeth" in c1 and "closed" in c1, crit.get("C1"))
+    # RIMMANDRAKE_ENACT_DIAGONAL_FRONT_BACK_WHEN_HEAD_ON_SHRINKS_ANIMAL: the owner, 2026-12-02, "If the animal doesn't lend
+    # itself to look at head-on, turning it a little diagonal helps." C1 allows that diagonal for a long body (a long low
+    # walker too, not only a fish) and keeps the fault of a front that reads as a tilted side view
+    check("criteria: C1 allows a diagonal front and back for a long body and still refuses a tilted side view",
+          "head-on" in c1 and "diagonal" in c1 and "long low walker" in c1 and "tilted side view" in c1, crit.get("C1"))
     # RIMMANDRAKE_RECONCILE_ART_BRIEF_SIZE_RULE_THREE_PICKS_REFUSED: his DecayDrake r2 pick (CL-035) carries mash mounds
     # its description says it makes; D4 names that ground matter as the subject, and still refuses every other prop
     d4 = crit.get("D4", "")

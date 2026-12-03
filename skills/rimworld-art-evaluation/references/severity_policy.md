@@ -25,20 +25,23 @@ Rules of the table:
   and carries `inherited_from`. A finding on the new views only, an empty `where`, or a `where` with a negation
   ("east is fine", "except east") or "new"/"only" stays blocking (`policy.inherited_from`).
 
-The owner accepted diagonal fish front and rear views on 2026-12-02. Keep the required front or rear readable
-when the body turns diagonally. A tilted side view, reversed facing, or straight overhead view still fails.
+The owner accepted diagonal front and rear views on 2026-12-02 for an animal that does not lend itself to a head-on
+view: "If the animal doesn't lend itself to look at head-on, turning it a little diagonal helps." Such an animal has a
+long body that a head-on view shrinks to its cross-section: a fish, an eel, a serpent, a long low walker (Vhakk is a
+walker). Keep the required front or rear readable when the body turns diagonally. A tilted side view, reversed facing,
+or straight overhead view still fails. The codes stay blocking: the reviewer decides whether the diagonal is right.
 
 A new code, or a code moved between columns, is a **criteria change**: add a row to the criteria ledger
 (`criteria_ledger.md`), bump `version`, and re-run the regression set before the new version decides anything.
 
 ```json policy
 {
-  "version": "severity@v8",
+  "version": "severity@v9",
   "high_confidence": 0.8,
   "codes": {
     "F_NORTH_FACE":        {"brief": "C1", "default": "blocking", "means": "north shows a face or eyes; north is the rear"},
-    "F_SOUTH_NOT_FRONT":   {"brief": "C1", "default": "blocking", "means": "south shows a profile, rear, or overhead view with no clear front. For a swimmer, a diagonal view with a clear front satisfies the front checklist"},
-    "F_TOPDOWN":           {"brief": "C1", "default": "blocking", "means": "a facing is an overhead view instead of the game camera. For a swimmer, an elevated diagonal view satisfies the overhead checklist if it still clearly shows the required front or rear",
+    "F_SOUTH_NOT_FRONT":   {"brief": "C1", "default": "blocking", "means": "south shows a profile, rear, or overhead view with no clear front. For an animal whose long body a head-on view shrinks to its cross-section (a fish, eel, serpent or long low walker), a front turned a little diagonal and seen from above, with the face clearly toward the camera, satisfies the front checklist. A front that reads as a tilted side view still fails"},
+    "F_TOPDOWN":           {"brief": "C1", "default": "blocking", "means": "a facing is a straight overhead view instead of the game camera. For an animal whose long body a head-on view shrinks to its cross-section (a fish, eel, serpent or long low walker), a raised diagonal front or rear view satisfies the overhead checklist if it still clearly shows the required front or rear",
                             "polish_when": ["body_plan:wall_clinger", "body_plan:serpentine"],
                             "polish_unless": ["module:swimmer"],
                             "why_polish": "owner kept Sillik (overhead wall-clinger), Weeping Stones 2026-10-10"},

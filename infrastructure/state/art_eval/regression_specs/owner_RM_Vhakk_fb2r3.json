@@ -1,0 +1,34 @@
+{
+ "subject": "RM_Vhakk",
+ "label": "vhakk",
+ "template": "creature",
+ "module": "walker",
+ "candidate": "fb2-r3",
+ "provenance": "his picked diagonal front/back, installed at 5b1b2881fb7 (RIMMANDRAKE_RESEAT_MURRIN_FACINGS_BATCH_ACCEPT_DROPPED_IT), kept side",
+ "description": "A low, broad ambusher that lies flat in the shallows with only its eyes showing: two short stalks breaking the surface, each swivelling on its own. Its body is wide and flattened like a bottom-fish and mottled to match the silt, but it is thickly built through the shoulders, with a blunt heavy head, a coarse-furred back and short, powerful digging forelimbs like a badger's. It waits at the water's edge for whatever comes down to drink, then surges out in one sideways lunge and drags its prey under. Settlers learn to look for eyestalks in the shallows before they fill a bucket.",
+ "tier": "RM_",
+ "invented": true,
+ "size": {
+  "drawSize": [
+   1.85,
+   1.85
+  ]
+ },
+ "source": "RimMandrake/WeepingStones/Defs/ThingDefs_Races/RM_WeepingStonesNatives.xml",
+ "owner_kept": false,
+ "images": {
+  "south": "infrastructure/state/art_eval/regression_images/RM_Vhakk_fb2r3/south.png",
+  "east": "infrastructure/state/art_eval/regression_images/RM_Vhakk_fb2r3/east.png",
+  "north": "infrastructure/state/art_eval/regression_images/RM_Vhakk_fb2r3/north.png",
+  "scale": "infrastructure/state/art_eval/regression_images/RM_Vhakk_fb2r3/scale.png"
+ },
+ "departures": [
+  "eyes on two short stalks",
+  "wide, flattened body like a bottom-fish",
+  "blunt heavy head instead of a long snout",
+  "coarse fur on the back instead of scutes",
+  "short, powerful digging forelimbs like a badger's"
+ ],
+ "earth_body_named": false,
+ "body_plan": "walker"
+}

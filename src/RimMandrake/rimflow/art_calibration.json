@@ -134,6 +134,12 @@
    "parts_1.png": "b5832461651adf0b906ba14c695f602071f4fdd5e36b8d17295fcffda497ee3b",
    "scale.png": "1c2efc5ec6e709045c72c6d271fb1e998214229c3db1a5c8cd929c77dab7d754",
    "south.png": "f3439223abb49560b268d5095ebee17215492ad88a79408b3e0112f6ba36a06d"
+  },
+  "RM_Vhakk__fb2-r3": {
+   "south.png": "652545849f95ed25fcdbdae8705ad9d4fd598cb22757325ce9eb75a203ae8d74",
+   "east.png": "01014a36e19bd2289750cefac1352a72dcad24002351ebb04c3ef6c114bcf0de",
+   "north.png": "b7aa11b8c5b197dee65e5c7b8a0a75318eaee68240fab9ea076cf394f216cfbc",
+   "scale.png": "bf610862493052b26de8d0fbd139b744ee2db5c71a8575b1223df75deeb46cff"
   }
  },
  "planted": [
@@ -176,6 +182,7 @@
  ],
  "card_sources": {
   "RM_FireHawk__birdA_af2991860e": "regress_flyer_c5a_full_20261126",
-  "RSW_Porg__birdG_5ee3fc2dc2": "regress_flyer_c5a_full_20261126"
+  "RSW_Porg__birdG_5ee3fc2dc2": "regress_flyer_c5a_full_20261126",
+  "RM_Vhakk__fb2-r3": "regress_diag_longbody_20261203"
  }
 }

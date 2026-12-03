@@ -948,6 +948,25 @@ def run_checks():
     check("south-not-front blocks a walker", P.severity("F_SOUTH_NOT_FRONT", walk, pol) == "blocking")
     check("topdown blocks a walker card", P.severity("F_TOPDOWN", walk, pol) == "blocking")
     check("a north face still blocks a swimmer", P.severity("F_NORTH_FACE", swim, pol) == "blocking")
+    # RIMMANDRAKE_ENACT_DIAGONAL_FRONT_BACK_WHEN_HEAD_ON_SHRINKS_ANIMAL: the owner, 2026-12-02, "If the animal doesn't
+    # lend itself to look at head-on, turning it a little diagonal helps." The reviewer reads the allowance in the code
+    # table and the checklist question for EVERY module (Vhakk, a long low walker, has the walker module), and the
+    # tilted side view stays a fault. The severity stays blocking: the reviewer decides whether the diagonal is right.
+    tpl_c = P.load_template("creature")
+    for mod in ("walker", "swimmer"):
+        items_c = P.checklist_for(tpl_c, mod, P.card_facts({"invented": True, "module": mod}))
+        import runner as RN_c
+        table = RN_c.codes_table(pol, items_c)
+        for code in ("F_SOUTH_NOT_FRONT", "F_TOPDOWN"):
+            row = next((ln for ln in table.splitlines() if f"`{code}`" in ln), "")
+            check(f"{mod}: the {code} row allows a diagonal of a long body", "long low walker" in row and "diagonal" in row, row)
+        srow = next((ln for ln in table.splitlines() if "`F_SOUTH_NOT_FRONT`" in ln), "")
+        check(f"{mod}: the F_SOUTH_NOT_FRONT row keeps the tilted side view a fault", "tilted side view" in srow, srow)
+        qs = {i["id"]: i["q"] for i in items_c}
+        check(f"{mod}: SOUTH_FRONT asks with the diagonal allowance", "diagonal" in qs.get("SOUTH_FRONT", "")
+              and "tilted side view" in qs.get("SOUTH_FRONT", ""), qs.get("SOUTH_FRONT"))
+        check(f"{mod}: NO_OVERHEAD does not count a raised diagonal of a long body as overhead",
+              "diagonal" in qs.get("NO_OVERHEAD", ""), qs.get("NO_OVERHEAD"))
     check("scale is polish", P.severity("SCALE_WRONG", inv, pol) == "polish")
     check("unknown code fails closed", P.severity("MADE_UP", inv, pol) == "blocking")
 

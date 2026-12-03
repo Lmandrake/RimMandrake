@@ -1,0 +1,20 @@
+{
+ "run_id": "regress_diag_longbody_v6b_20261203",
+ "test": true,
+ "started": "2026-12-03T08:36:15-08:00",
+ "subjects": [
+  "RM_Shadefern",
+  "RM_Huldu",
+  "RM_Ssurr",
+  "RM_Vellak",
+  "RM_Murrin",
+  "RM_Dewblade",
+  "RM_DecayDrake",
+  "RM_Peeper",
+  "RM_Danglemaw",
+  "RM_FireHawk",
+  "RSW_Porg",
+  "RM_Vhakk"
+ ],
+ "versions_key": "regress#72be6de34700eefd0e4e43d5b3e54037bb1c5a0c4b7c45fb8e2cdd981938407b"
+}

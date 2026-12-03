@@ -1030,6 +1030,10 @@
   },
   {
    "expect": "pass",
+   "id": "regress_RM_Vhakk_fb2-r3"
+  },
+  {
+   "expect": "pass",
    "id": "kept_RM_Gawpsack_live"
   },
   {

@@ -5,7 +5,7 @@ the one that made the art. Read this whole file. Then read the subject's canon e
 (`design/RimStarWars/canon_references/<slug>/description.md`). Judge only against what this file and the canon entry
 say. If you want to add a constraint, write it in your report as a proposal. Never put it into a verdict.*
 
-The Artist (`src/RimMandrake/rimflow/roles/artist.md`) holds this brief. The owner has overridden the pipeline.
+The Artist role that once held this brief was retired on 2026-11-23 (owner by card). The art judge and the art calibration (`src/RimMandrake/rimflow/art_calibration.py`) read this brief. The owner has overridden the pipeline.
 `design/RimMandrake/art_style_memory.md` records what his overrides show. That file is not a constraint, and it
 decides no verdict.
 
@@ -78,8 +78,13 @@ If one of these is missing, answer `UNSURE: not given <what>`. Never guess the m
 ### C. Facings and perspective
 - C1. North is the creature's rear (no face, no eyes); south looks at the camera; never a top-down view rotated.
   A mouth, teeth or an open throat is part of the face: on north, the back of the head is drawn closed, never as a
-  toothed opening with the ground showing through it. — Owner 2026-09-15 (`rimworld-sprite-facings`); the closed
-  back: calibration case Danglemaw r1, which he purged (2026-10-24)
+  toothed opening with the ground showing through it. An animal that does not lend itself to a head-on view, because
+  a head-on view shrinks its long body to its cross-section (a fish, an eel, a serpent, a long low walker), may show
+  south and north with the body turned a little diagonal, seen from above, at the side view's size. Such a diagonal
+  view is not a top-down view. South still shows the face toward the camera; north still shows the rear with no face.
+  A front or back that reads as a tilted side view is REDO. — Owner 2026-09-15 (`rimworld-sprite-facings`); the closed
+  back: calibration case Danglemaw r1, which he purged (2026-10-24); the diagonal: Owner 2026-12-02 ("If the animal
+  doesn't lend itself to look at head-on, turning it a little diagonal helps."; Vizhik, Heemin, Murrin and Vhakk)
 - C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors
   east unless a west file exists. — `rimworld-sprite-facings`; Owner 2026-11-19 ("Allow the Judge to bounce
   incorrectly sized creatures")
