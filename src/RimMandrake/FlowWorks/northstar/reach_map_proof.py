@@ -119,12 +119,22 @@ def pair_verdict(subject, control=None, want_subject=False, want_control=True):
         return "UNMEASURED", "SITE"
     if subject.get("found") != str(want_subject):
         return "UNMEASURED", "SITE"      # the scene does not cut (or open) the route as staged: A* is the referee
-    ok = subject.get("canReach") == subject.get("found")
+    if subject.get("canReach") != subject.get("found"):
+        return "FAIL", "MOD"
     if control is not None:
         if "canReach" not in control:
             return "UNMEASURED", "SITE"
-        ok = ok and control.get("canReach") == control.get("found") == str(want_control)
-    return ("PASS" if ok else "FAIL"), "MOD"
+        if control.get("canReach") != control.get("found") or control.get("found") != str(want_control):
+            return "FAIL", "MOD"
+    return "PASS", "MOD"
+
+
+def is_locked_count(v):
+    """FreeHostileCount reply -> True iff parsed as >= 1 (REFUSED, empty, None, 0 are not locked). Pure."""
+    try:
+        return int(v) >= 1
+    except (TypeError, ValueError):
+        return False
 
 
 def throttle_verdict(kv0, kv1, ticks, min_ticks=60):
@@ -321,7 +331,7 @@ def main(argv=None):
             ticks(SETTLE)
             c_kv, c_txt = pair(num_id(col), P(8, 0))
             det = {"locked": s_txt, "unlocked": c_txt, "bridge": dtxt, "freeHostiles": locked}
-            if dkv.get("ok") != "True" or str(locked) in ("None", "0"):
+            if dkv.get("ok") != "True" or not is_locked_count(locked):
                 row("REACH_LOCKED_GATE", "UNMEASURED", "SITE", dict(det, why="drawbridge not built or the map never locked"))
             else:
                 st, cls = pair_verdict(s_kv, c_kv)
@@ -352,20 +362,27 @@ def main(argv=None):
             hs = (B.call("jawa/mod_settings_field", typeName=SWIM, action="get", field="humanlikesSwim") or {}).get("value")
             # live 2026-10-21: a Colonist, a Muffalo and a Chicken all swim; RM_SwimMath.Classify sinks mechanoids
             # (mechanoidsSink) and, with humanlikesSwim off, humanlikes. A mech first, then a colonist with that setting off.
-            for kind, fac, sink_humans in (("Mech_Militor", "player", False), ("Colonist", "player", True)):
-                if sink_humans:
-                    B.call("jawa/mod_settings_field", typeName=SWIM, action="set", field="humanlikesSwim", value="False")
-                pid = spawn(P(6, 0), kind=kind, faction=fac, draft=(kind == "Colonist"))
-                if not pid:
-                    continue
-                ticks(SETTLE)
-                kv, txt = pair(num_id(pid), P(0, 0))
-                tried.append({"kind": kind, "read": txt})
-                if has_bit(kv, NONSWIMMER_BIT):
-                    chosen = (kv, txt)
-                    break
-            if hs is not None:
-                B.call("jawa/mod_settings_field", typeName=SWIM, action="set", field="humanlikesSwim", value=str(hs))
+            hs_mutated = False
+            try:
+                for kind, fac, sink_humans in (("Mech_Militor", "player", False), ("Colonist", "player", True)):
+                    if sink_humans:
+                        B.call("jawa/mod_settings_field", typeName=SWIM, action="set", field="humanlikesSwim", value="False")
+                        hs_mutated = True
+                    pid = spawn(P(6, 0), kind=kind, faction=fac, draft=(kind == "Colonist"))
+                    if not pid:
+                        continue
+                    ticks(SETTLE)
+                    kv, txt = pair(num_id(pid), P(0, 0))
+                    tried.append({"kind": kind, "read": txt})
+                    if has_bit(kv, NONSWIMMER_BIT):
+                        chosen = (kv, txt)
+                        break
+            finally:
+                if hs_mutated and hs is not None:
+                    try:
+                        B.call("jawa/mod_settings_field", typeName=SWIM, action="set", field="humanlikesSwim", value=str(hs))
+                    except Exception:  # noqa: BLE001
+                        pass
             if chosen is None:
                 row("REACH_NONSWIMMER_MOAT", "UNMEASURED", "SITE", {"why": "no spawned pawn reads as a non-swimmer", "tried": tried})
             else:
@@ -389,7 +406,10 @@ def main(argv=None):
     finally:
         for f, v in before.items():
             if v is not None:
-                sset(f, v)
+                try:
+                    sset(f, v)
+                except Exception as ex:  # noqa: BLE001 - a restore failure must not skip site_calm_restore or save()
+                    res["settings_restore_error"] = "RAISED %r" % ex
         if "site_calm" in res:
             try:
                 res["site_calm_restore"] = V.site_calm_restore(B)
