@@ -171,18 +171,23 @@ class FakeBridge:
         p = self.pawn
         if not p or kw["ticks"] < 250:
             return {"success": True}
+        if "expire_msg" in self.faults and self.escaping >= 1:
+            self.messages = [m for m in self.messages if m["text"].startswith("Old:")]
         if self.escaping:
             self.escaping += 1
-            if self.escaping == 2:
-                p["x"], p["z"] = O[0] + 4, O[1] + 5   # on the rim beside the ladder
-            elif self.escaping >= 3:
-                self.pawn = None                       # off the map edge
-        elif self.lets_out():
+            if "stay_in_pit" not in self.faults:
+                if self.escaping == 2:
+                    p["x"], p["z"] = O[0] + 4, O[1] + 5   # on the rim beside the ladder
+                elif self.escaping >= 3:
+                    self.pawn = None                       # off the map edge
+        elif self.lets_out() or ("raised_expiring_msg" in self.faults and self.raised):
             self.messages.append({"text": "%s is trying to escape!" % p["id"]})
             self.escaping = 1
         return {"success": True}
 
     def t_jawa_list_pawns(self, kw):
+        if "list_pawns_fail" in self.faults:
+            return {}
         return {"success": True, "pawns": [dict(self.pawn)] if self.pawn else []}
 
     def t_jawa_attack_target_probe(self, kw):
@@ -228,6 +233,13 @@ check("driver: a refused prisoner write -> both UNMEASURED SITE",
 rc, rows, _, _ = drive({"no_ladder"})
 check("driver: no ladder placed -> both UNMEASURED SITE, exit 2",
       rc == 2 and rows == {S: ("UNMEASURED", "SITE"), E: ("UNMEASURED", "SITE")}, (rc, rows))
+rc, rows, res, _ = drive({"raised_expiring_msg", "expire_msg", "stay_in_pit"})
+check("driver: raised escape message that expires before phase end still FAILs raised row",
+      rc == 1 and rows[S] == ("FAIL", "MOD") and res["phases"]["raised"]["escapeMsgs"] >= 1,
+      (rc, rows, res["phases"]["raised"].get("escapeMsgs")))
+rc, rows, res, _ = drive({"list_pawns_fail"})
+check("driver: unreadable list_pawns -> UNMEASURED HARNESS (never gone=True)",
+      rc == 1 and rows == {S: ("UNMEASURED", "HARNESS"), E: ("UNMEASURED", "HARNESS")}, (rc, rows))
 
 print("OK" if not FAILS else "FAILED", len(FAILS), "fail")
 sys.exit(1 if FAILS else 0)
