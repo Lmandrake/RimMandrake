@@ -286,3 +286,11 @@ Fixed: 0df1f0d9327
 - **Cost:** Two live scene runs on ArchSmall with no recorded row; each must run again.
 - **Act then:** The builder holds its notes until a batch ends. The Conductor filed `RIMMANDRAKE_KEEP_SCENE_RUN_IDENTITY_WHEN_LEDGER_NOTE_LANDS` for Codex.
 - **Tools:** `scene.py` (accept, both-ways), `rimflow note`, `./publish`.
+
+### A stop order "at an easy spot" never reaches its run
+
+- **Form:** A soft stop is written to the control store and waits for the run to read it. Nothing checks that the run can read it, and nothing escalates when the run does not, so the order reads "pending" while the run does all of its work.
+- **Seen:** 2026-12-02, about 9:51 PM PST to 12:24 AM PST 2026-12-03. On the owner's pause of `SPECIES_HEADS_REDRAW_GREY_FOR_TINT`, the Conductor sent stop order ct_000570 to the item's run on SteveDesktop. `./pipe show` read "pending (seen not yet)" at 11:01 PM, 11:03 PM and 12:25 AM PST (MEASURED). The run filed new art rounds, installed nine head sets and closed the item. A second order, on a run of `SELFTEST_FIX_FLOWWORKS_STOCK_ELFQ_JHJJ`, also reads pending; that run finished earlier.
+- **Cost:** About 2.5 hours of art work that the owner had paused, and a stop that looked sent. Both orders still read pending after their runs ended.
+- **Act then:** The Conductor told the owner, and filed `RIMMANDRAKE_DELIVER_EASY_SPOT_STOP_TWO_RUNS_NEVER_SAW_IT` for Codex.
+- **Tools:** `./pipe stop --at-easy-spot` (`pipeline_control.py`), the control store copy on SteveDesktop, `./pipe show`.
