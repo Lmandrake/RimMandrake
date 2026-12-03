@@ -680,16 +680,26 @@ def put_back_stations(s):
     return "; ".join(lines)
 
 
+_NUM_RE = re.compile(r"^\s*[+-]?(?:\d+(?:\.\d*)?|\.\d+)\s*$")
+
+
 def _cell(v):
-    try:
-        if isinstance(v, str) and "," in v:
-            parts = v.split(",")                    # "x,z", or "x,y,z" for an IntVec3 read whole
-            a, b = (parts[0], parts[2]) if len(parts) == 3 else parts[:2]
+    if isinstance(v, str) and "," in v:
+        parts = v.split(",")                    # "x,z", or "x,y,z" for an IntVec3 read whole
+        if len(parts) < 2:
+            return None
+        a, b = (parts[0], parts[2]) if len(parts) == 3 else parts[:2]
+        if _NUM_RE.match(a) and _NUM_RE.match(b):
             return int(float(a)), int(float(b))
-        if isinstance(v, (list, tuple)) and len(v) >= 2:
-            return int(v[0]), int(v[1])
-    except (TypeError, ValueError):
         return None
+    if isinstance(v, (list, tuple)) and len(v) >= 2:
+        x, z = v[0], v[1]
+        if (isinstance(x, (int, float)) and not isinstance(x, bool)
+                and isinstance(z, (int, float)) and not isinstance(z, bool)
+                and x == x and abs(x) != float("inf") and z == z and abs(z) != float("inf")):
+            return int(x), int(z)
+        if isinstance(x, str) and isinstance(z, str) and _NUM_RE.match(x) and _NUM_RE.match(z):
+            return int(float(x)), int(float(z))
     return None
 
 
