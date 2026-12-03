@@ -37,6 +37,8 @@ clean-up reads the forms that repeat.
 - **Act then:** The same run fixed the age reading test first (`selftest_scratch_reap_repack_age.py`); its landing was in flight at 7:30 PM PST.
 - **Tools:** `scratch_reap.py`, `scratch_clone.py dedupe`, `rm-pool-room.service`.
 
+Fixed: 474cdc97ff8 (fresh reader's test repair b88d35ae)
+
 ### A fixer is sent to the machine that the fault broke
 
 - **Form:** An alarm launches its repair on the same resource whose failure raised the alarm, so the repair cannot start.
@@ -221,3 +223,42 @@ Fixed: 3e299c94e408
 - **Cost:** A stray file in the mirror; a later mirror sync can refuse or delete it.
 - **Act then:** One line on the bridge review's `polish.md`. No fix.
 - **Tools:** `load_session.py`.
+
+### A keep-forever setting is set with no reason and no end
+
+- **Form:** A job sets a switch that makes a cleaner keep a whole class of things forever, and writes no reason, no danger and no end beside the switch.
+- **Seen:** 2026-12-02, 4:02 AM PST, SteveDesktop. A Codex job set the reaper's `SCRATCH_REAP_KEEP_UNLANDED=1`, so every clone with unlanded work (staged files, `outside-review` branches) was kept. Reported by the run on `RIMMANDRAKE_GROW_STEVEDESKTOP_WORK_DISK_POOL_REFUSES_NEW_CLONES`, which read the setting.
+- **Cost:** With the repack fault above, the work disk fell under its floor. At 9:17 PM PST SteveDesktop ran one job while 57 tickets waited on machine load (MEASURED, `list_dispatch.py status`).
+- **Act then:** The same run made the reaper bundle the unlanded work to `D:` and delete the clone, as on Archmagi (c0a4f870, test gap filled in e0900ba2).
+- **Tools:** `scratch_reap.py`, the reaper's unit settings on SteveDesktop.
+
+Fixed: c0a4f870
+
+### A landing tool reports success for a commit that never left the clone
+
+- **Form:** A landing tool prints its success line from the remote's state, without a check that the caller's own commit is in what landed.
+- **Seen:** 2026-12-02 evening, Archmagi. `./publish` printed `PUBLISHED <origin's sha>` for a commit that was still only in the clone. The run had started a fresh reader in the same clone while its own publish ran. Reported by the run on `RIMMANDRAKE_CALIBRATE_BLIND_ROUND_AND_LIVE_GAME_JUDGE_BRIEFS`.
+- **Cost:** One landing that was believed and was not real; found by the same run before its close.
+- **Act then:** Publish now refuses when the run's commit is not in what landed (e798ca85703).
+- **Tools:** `publish.py`, `fresh_reader.py` (two writers in one clone).
+
+Fixed: e798ca85703
+
+### A reader of an answer refuses a right answer for its form
+
+- **Form:** A parser takes only one exact shape of a model's answer, so a correct verdict with one sentence before it reads as no answer, and the paid run is spent again.
+- **Seen:** 2026-12-02, the calibration of the judge briefs. A judge wrote a sentence before its fenced JSON answer and was read as silent. The contract also checked words that the brief never named. Reported by the run on `RIMMANDRAKE_CALIBRATE_BLIND_ROUND_AND_LIVE_GAME_JUDGE_BRIEFS`: in every paid run the verdicts were right, and each failure was in the form of the answer.
+- **Cost:** Several paid calibration reruns; the run lasted about 9 hours with its publish waits.
+- **Act then:** The parser takes the last fenced JSON object, and the brief names every word that the contract checks (landed with 0df1f0d9327 and the commits before it).
+- **Tools:** `refusal_contract.py`, `judge_beside.py`, the judge briefs.
+
+Fixed: 0df1f0d9327
+
+### A launcher learns that a host is full only by a failed launch
+
+- **Form:** A scheduler places work on a host from a count of room that another timer wrote earlier, so a full host is found only when the launch fails, and the failure is booked as a fault of the work.
+- **Seen:** 2026-12-02, about 10:00 PM PST. SteveDesktop's work disk had 9.8 GB free against a floor of 12 GB, with nine runs live (MEASURED 10:08 PM PST, `df` and `du` over ssh). The ticket lane launched a work bundle there twice; each clone failed, each try read NEVER STARTED, and the second raised a `NEEDS CONDUCTOR` line for a ticket with no fault of its own.
+- **Cost:** Two launches that never started, one alarm line for the Conductor, and a ticket parked for 50 minutes.
+- **Act then:** The Conductor launched one run that trims the disk and makes "no room" a wait (`RIMMANDRAKE_TRIM_STEVEDESKTOP_WORK_DISK_NINE_RUNS_FILL_IT`).
+- **Tools:** `list_dispatch.py` (`host_room`, `pool_more`), `rm-pool-room.timer`, `scratch_clone.py`.
+
