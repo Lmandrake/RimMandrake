@@ -1,0 +1,2 @@
+A simulator mode that prints its failure count but always exits 0 cannot serve as an acceptance test or a cmd: outcome check: it reads met on any input. Before you cite such a mode as a ticket's acceptance test, plant a fault and see its exit code go to 1 (selftest_account_plan_double_switch.py --grid printed 0 unasked doubles but returned 0 for any count until b49086de67).
+item: RIMMANDRAKE_STOP_ACCOUNT_PLAN_DOUBLE_SWITCH_FIVE_SEQUENCES_SIM_FOUND
