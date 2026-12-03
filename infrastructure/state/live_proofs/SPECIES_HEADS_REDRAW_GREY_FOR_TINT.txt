@@ -1,0 +1,6 @@
+# Tier xenotypes (bridge + mandrake.rsw.starwarsraces + neronix17.toolbox, all DLC); a quicktest map is enough.
+# A1 spawns 2 Togruta + 2 Dathomirian, forces Skin_Blue / Skin_Orange, reads shaders and colours (skin_tint_live.py).
+# A2 reads the same load's Player.log for errors or warnings about the heads, the montrals and the deleted _m masks.
+live-tier: xenotypes
+live-proof A1: python.exe src/RimStarWars/StarWarsRaces/skin_tint_live.py --live < /dev/null
+live-proof A2: python3 src/RimMandrake/Utils/live_def_check.py --has GeneDef/RSW_TogrutaMontrals --has HeadTypeDef/RSW_Togruta_Female0 --has HeadTypeDef/RSW_Dathomirian_Female0 < /dev/null && python3 src/RimMandrake/Utils/live_log_check.py --warnings --absent Heads/Togruta --absent Heads/Dathomirian --absent Headbone/Montrals --absent _southm --absent _eastm --absent _northm --absent RSW_TogrutaMontrals --absent RSW_TogrutaHead --absent RSW_DathomirianHead --absent RSW_Togruta_ --absent RSW_Dathomirian_ < /dev/null
