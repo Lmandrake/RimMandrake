@@ -1,0 +1,2 @@
+A test-isolation switch keyed on a flag that production also passes misroutes production. delegated_digest.py treated any --out-dir other than the clone's Transient as a selftest, but the Conductor's pre-step passes --out-dir too (it runs from a pool clone), so the owner's store-act files went to the seat clone for two days. Key test isolation on the state the run records into (a selftest always passes its own --state), not on an output flag.
+item: RIMMANDRAKE_WRITE_STORE_ACTS_PAGE_WHERE_DIGEST_SAYS_IT_IS
