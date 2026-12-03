@@ -46,6 +46,7 @@
     <Compile Include="Kernel\RM_RoomExchangeKernel.cs" />
     <Compile Include="Kernel\RM_WindKernel.cs" />
     <Compile Include="Game\Air.cs" />
+    <Compile Include="Game\Black.cs" />
     <Compile Include="Game\Comps.cs" />
     <Compile Include="Game\Cover.cs" />
     <Compile Include="Game\Fan.cs" />

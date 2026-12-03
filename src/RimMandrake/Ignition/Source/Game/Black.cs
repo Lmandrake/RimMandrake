@@ -1,0 +1,118 @@
+// The black as a refuge (bar black): each air step the shared read blackSafe marks spent ground that is cool, breathable
+// and connected to open ground (RM_BlackSafetyKernel.IsSafeBlackCell). A pawn or animal that flees a fire (vanilla's
+// FleeUtility.FleeLargeFireJob) or leaves harmful air (Breathing.cs CleanAirNear) retreats to the nearest such cell it can
+// reach when the air on the way is safe and no flame burns beside it; otherwise the vanilla destination stands.
+// Off (movingFireEnabled): nothing qualifies and every flee is vanilla.
+using System;
+using System.Collections.Generic;
+using HarmonyLib;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace RimMandrake.Ignition
+{
+    public partial class RM_IgnitionMapComponent
+    {
+        /// <summary>How far a fleeing pawn looks for black: vanilla flees 10 to 24 cells, and the smoke retreat looks this
+        /// far (AvoidSearchRadius), so a refuge is never farther than an ordinary retreat.</summary>
+        public const int RefugeSearchRadius = AvoidSearchRadius;
+        /// <summary>A flame this close to a black cell (cells) scorches whoever stands there: not a refuge.</summary>
+        public const float FlameNearRadius = 2f;
+
+        private readonly List<int> blackSafeCells = new List<int>();
+        private readonly Dictionary<int, bool> districtOpen = new Dictionary<int, bool>();
+
+        private bool SpentAt(int i) => burnedTick[i] >= 0 && !FuelRegrown(i);
+
+        private bool FireAt(IntVec3 c) =>
+            (fireEdge != null && fireEdge.Fires.ContainsKey(C2(c))) || c.GetFirstThing(map, ThingDefOf.Fire) != null;
+
+        private IEnumerable<bool> SpentFlags(District d)
+        {
+            foreach (IntVec3 c in d.Cells) yield return SpentAt(Idx(c));
+        }
+
+        private bool ConnectedToOpenGround(IntVec3 c)
+        {
+            District d = c.GetDistrict(map);
+            if (d == null) return false;
+            if (!districtOpen.TryGetValue(d.ID, out bool open))
+                districtOpen[d.ID] = open = RM_BlackSafetyKernel.ConnectedToOpenGround(SpentFlags(d));
+            return open;
+        }
+
+        /// <summary>The shared read blackSafe, rewritten each air step after the air and heat fields.</summary>
+        private void TickBlack(int t)
+        {
+            if (t % IgnitionMath.AirStepTicks != 0) return;
+            for (int k = 0; k < blackSafeCells.Count; k++) blackSafe[blackSafeCells[k]] = false;
+            blackSafeCells.Clear();
+            if (!S.MovingFireEnabled) return;
+            districtOpen.Clear();
+            for (int i = 0; i < N; i++)
+            {
+                if (!SpentAt(i)) continue;
+                IntVec3 c = CellOf(i);
+                double heat = Math.Max(sourceHeat[i], RM_BlackSafetyKernel.ResidualHeat(t - burnedTick[i]));
+                bool reachable = c.Standable(map) && ConnectedToOpenGround(c);
+                if (!RM_BlackSafetyKernel.IsSafeBlackCell(FuelKind.Burned, FireAt(c), heat, hazardHead[i], reachable)) continue;
+                blackSafe[i] = true;
+                blackSafeCells.Add(i);
+            }
+        }
+
+        private bool UnsafeAirAt(int x, int z)
+        {
+            if (!InBounds(x, z)) return true;
+            var c = new IntVec3(x, 0, z);
+            return hazardHead[Idx(c)] >= IgnitionMath.HarmThreshold || FireAt(c);
+        }
+
+        private bool FlameNear(IntVec3 c)
+        {
+            int n = GenRadial.NumCellsInRadius(FlameNearRadius);
+            for (int k = 0; k < n; k++)
+            {
+                IntVec3 f = c + GenRadial.RadialPattern[k];
+                if (f.InBounds(map) && FireAt(f)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>The nearest black refuge for this pawn (RM_BlackSafetyKernel.IsRefuge), or Invalid. With cleanAirOnly
+        /// the refuge must also be clean air (the smoke retreat's own standard).</summary>
+        public IntVec3 BlackRefugeFor(Pawn p, bool cleanAirOnly)
+        {
+            if (!S.MovingFireEnabled || p == null || p.Map != map || blackSafeCells.Count == 0) return IntVec3.Invalid;
+            var cands = new List<IntVec3>();
+            int n = GenRadial.NumCellsInRadius(RefugeSearchRadius);
+            for (int k = 1; k < n; k++)
+            {
+                IntVec3 c = p.Position + GenRadial.RadialPattern[k];
+                if (!c.InBounds(map) || !blackSafe[Idx(c)]) continue;
+                if (cleanAirOnly && hazardHead[Idx(c)] > RM_BreathingRule.CleanAir) continue;
+                cands.Add(c);
+            }
+            Cell2 from = C2(p.Position);
+            int pick = RM_BlackSafetyKernel.FirstRefuge(cands.Count, i => RM_BlackSafetyKernel.IsRefuge(true,
+                p.CanReach(cands[i], PathEndMode.OnCell, Danger.Some), RM_BlackSafetyKernel.RouteAirSafe(from, C2(cands[i]), UnsafeAirAt),
+                FlameNear(cands[i])));
+            return pick >= 0 ? cands[pick] : IntVec3.Invalid;
+        }
+    }
+
+    /// <summary>A pawn or animal fleeing a fire runs to the nearest safe black instead of over unburned fuel.</summary>
+    [HarmonyPatch(typeof(FleeUtility), nameof(FleeUtility.FleeLargeFireJob))]
+    public static class Patch_FleeUtility_FleeLargeFireJob
+    {
+        public static void Postfix(Pawn pawn, ref Job __result)
+        {
+            if (__result == null || __result.def != JobDefOf.Flee || !RM_IgnitionSettings.movingFireEnabled) return;
+            RM_IgnitionMapComponent m = RM_IgnitionMapComponent.Of(pawn?.Map);
+            if (m == null) return;
+            IntVec3 refuge = m.BlackRefugeFor(pawn, false);
+            if (refuge.IsValid) __result.targetA = refuge;
+        }
+    }
+}

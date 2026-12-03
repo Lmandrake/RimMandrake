@@ -74,6 +74,7 @@ namespace RimMandrake.Ignition
                 TickFire(t);
                 TickAir(t);
                 TickHeat(t);
+                TickBlack(t);
                 TickAsh(t);
                 TickSky(t);
             }

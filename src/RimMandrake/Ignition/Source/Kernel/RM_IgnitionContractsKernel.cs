@@ -177,9 +177,17 @@ namespace RimMandrake.Ignition
         }
     }
 
-    /// <summary>Pure eligibility rule for "The black is safe" (plan.md & sc_black).</summary>
+    /// <summary>Pure rules for "The black is safe" (plan.md & sc_black): which spent cells qualify (blackSafe), and which
+    /// one a pawn fleeing a fire retreats to (Game/Black.cs).</summary>
     public static class RM_BlackSafetyKernel
     {
+        /// <summary>Heat (0..1, 1 the moment the flame leaves) at or below which spent ground is cool enough to stand on.</summary>
+        public const double SafeHeat = 0.15;
+        /// <summary>Ticks after the flame leaves a cell before its black is cool enough (about 22 game minutes): grass and
+        /// brush leave thin embers that die quickly, and sc_black needs a burn to requalify well inside an hour.</summary>
+        public const int CoolTicks = 900;
+        private static readonly double CoolTau = CoolTicks / Math.Log(1.0 / (SafeHeat - 0.001));
+
         public static bool IsSafeBlackCell(
             FuelKind fuel,
             bool hasActiveFire,
@@ -189,9 +197,54 @@ namespace RimMandrake.Ignition
         {
             return fuel == FuelKind.Burned
                 && !hasActiveFire
-                && remainingHeat <= 0.15
+                && remainingHeat <= SafeHeat
                 && headSmokeDensity < IgnitionMath.HarmThreshold
                 && reachable;
+        }
+
+        /// <summary>The heat left in spent ground `ticksSinceBurned` after its flame left: 1 then, falling smoothly below
+        /// SafeHeat at CoolTicks. An unknown (negative) age reads fully hot.</summary>
+        public static double ResidualHeat(double ticksSinceBurned)
+        {
+            if (ticksSinceBurned < 0) return 1.0;
+            return Math.Exp(-ticksSinceBurned / CoolTau);
+        }
+
+        /// <summary>A black cell is connected to open ground when its district also holds ground that is not burned (a
+        /// patch walled off on its own is a trap, not a refuge). `burnedFlags`: one flag per cell of the district.</summary>
+        public static bool ConnectedToOpenGround(IEnumerable<bool> burnedFlags)
+        {
+            foreach (bool burned in burnedFlags) if (!burned) return true;
+            return false;
+        }
+
+        /// <summary>The air on the way is safe: no cell of the straight line from the pawn to the refuge (the start cell
+        /// excepted, the destination included) is unsafe (harmful head air or flame).</summary>
+        public static bool RouteAirSafe(Cell2 from, Cell2 to, Func<int, int, bool> unsafeAt)
+        {
+            int dx = to.X - from.X, dy = to.Y - from.Y;
+            int n = Math.Max(Math.Abs(dx), Math.Abs(dy));
+            for (int k = 1; k <= n; k++)
+            {
+                int x = from.X + (int)Math.Round(dx * (double)k / n, MidpointRounding.AwayFromZero);
+                int y = from.Y + (int)Math.Round(dy * (double)k / n, MidpointRounding.AwayFromZero);
+                if (unsafeAt(x, y)) return false;
+            }
+            return true;
+        }
+
+        /// <summary>A fleeing pawn may retreat to a cell that is safe black, that this pawn can reach, whose route air is
+        /// safe, and that has no flame beside it.</summary>
+        public static bool IsRefuge(bool safeBlack, bool reachable, bool routeSafe, bool flameNear)
+        {
+            return safeBlack && reachable && routeSafe && !flameNear;
+        }
+
+        /// <summary>The first of `count` candidates (nearest first) that `isRefuge` accepts, or -1 (the vanilla flee stands).</summary>
+        public static int FirstRefuge(int count, Func<int, bool> isRefuge)
+        {
+            for (int i = 0; i < count; i++) if (isRefuge(i)) return i;
+            return -1;
         }
     }
 }

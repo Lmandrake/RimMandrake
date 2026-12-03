@@ -27,9 +27,12 @@ namespace RimMandrake.Ignition
             }
         }
 
-        /// <summary>The nearest reachable standable cell with clean head-height air, or Invalid.</summary>
+        /// <summary>The nearest safe black refuge in clean air (bar black) when there is one, else the nearest reachable
+        /// standable cell with clean head-height air, or Invalid.</summary>
         public IntVec3 CleanAirNear(Pawn p)
         {
+            IntVec3 black = BlackRefugeFor(p, true);
+            if (black.IsValid) return black;
             int n = GenRadial.NumCellsInRadius(AvoidSearchRadius);
             for (int k = 1; k < n; k++)
             {
