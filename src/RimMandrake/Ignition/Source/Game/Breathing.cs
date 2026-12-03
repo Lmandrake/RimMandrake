@@ -12,7 +12,6 @@ namespace RimMandrake.Ignition
     public partial class RM_IgnitionMapComponent
     {
         public const int BreathStepTicks = 60;
-        public const float AvoidHarm = 0.05f;
         public const int AvoidSearchRadius = 18;
 
         private void TickBreathing(int t)
@@ -169,9 +168,12 @@ namespace RimMandrake.Ignition
         /// <summary>An uncommanded pawn's own AI leaves harmful air for the nearest clean, reachable cell.</summary>
         private void MaybeAvoid(RM_IgnitionMapComponent m, Pawn p, int t, double harm)
         {
-            if (harm < RM_IgnitionMapComponent.AvoidHarm || lastStage < 1 || p.Drafted || p.Downed || !p.RaceProps.Humanlike) return;
             Job cur = p.CurJob;
-            if (cur != null && (cur.playerForced || (cur.def == JobDefOf.Goto && lastAvoidTick >= 0 && t - lastAvoidTick < 600))) return;
+            bool queued = false;
+            foreach (QueuedJob q in p.jobs.jobQueue) if (q.job != null && q.job.playerForced) { queued = true; break; }
+            bool leaving = cur != null && cur.def == JobDefOf.Goto && lastAvoidTick >= 0 && t - lastAvoidTick < 600;
+            if (!RM_BreathingRule.ShouldAvoid(harm, lastStage, p.Drafted, p.Downed, p.RaceProps.Humanlike,
+                cur != null && cur.playerForced, queued, leaving)) return;
             IntVec3 safe = m.CleanAirNear(p);
             if (!safe.IsValid) return;
             Job j = JobMaker.MakeJob(JobDefOf.Goto, safe);

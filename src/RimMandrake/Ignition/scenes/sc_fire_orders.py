@@ -108,6 +108,10 @@ def collect(s, rd):
     cast["w_grass"] = dict(kind="Colonist", at=(TX - 4, Z["grass"]))
     K.stage(s, rd, station=STATION, terrain={"ground": dict(rect=(0, 0, 40, 80), terrain="Soil")},
             things=things, cast=cast)
+    # the water carriers wait at their posts until their orders (repair 2026-12-03: an idle w_grass wandered 44 cells off
+    # during phase 1 and was still walking back through all three water samples)
+    for w in ("w_grass", "w_float"):
+        s.act.job(w, "Wait", cell=rd.at(cast[w]["at"]))
     K.play(s, 60)
     rd.map_field("staged.wind", "windStrength")
     # phase 1: every order on one tick; the job is read at once (the order shows immediately)

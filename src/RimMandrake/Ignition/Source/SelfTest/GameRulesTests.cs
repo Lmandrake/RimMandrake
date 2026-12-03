@@ -371,6 +371,20 @@ namespace RimMandrake.Ignition.SelfTest
                 var n0 = RM_GasDriftRule.Step(new List<int> { 1 * w + 2 }, i => c[i], i => new Vec2(0, 0), Open, w, h, 1.0);
                 TestRunner.AssertEqual(0, n0.Count, "no flow, no drift");
             });
+            // an uncommanded pawn's own AI leaves harmful air, but never over a player's order: one running, or one
+            // queued behind a finished job (sc_shelter b5: every door keeper's queued Wait lost to the avoid at +1080)
+            t.RunCase("game_rules/avoid_never_overrides_a_player_order", () =>
+            {
+                TestRunner.AssertTrue(RM_BreathingRule.ShouldAvoid(0.3, 1, false, false, true, false, false, false), "free pawn in harm leaves");
+                TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 1, false, false, true, true, false, false), "a running player order holds");
+                TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 1, false, false, true, false, true, false), "a queued player order holds");
+                TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 1, false, false, true, false, false, true), "already leaving: no new move");
+                TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.01, 1, false, false, true, false, false, false), "clean enough air: stay");
+                TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 0, false, false, true, false, false, false), "no symptom yet: stay");
+                TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 2, true, false, true, false, false, false), "drafted: the player holds it");
+                TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 2, false, true, true, false, false, false), "downed: cannot");
+                TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 2, false, false, false, false, false, false), "an animal keeps its own AI");
+            });
             t.RunCase("game_rules/vanilla_strength_mapping", () =>
             {
                 TestRunner.AssertNear(0, RM_WindLevels.FromVanillaWindSpeed(0), 0, "vanilla zero is calm");

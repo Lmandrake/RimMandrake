@@ -99,7 +99,8 @@ namespace RimMandrake.Ignition
             if (!c.InBounds(map)) return;
             int i = Idx(c);
             wetness[i] = Math.Max(wetness[i], Math.Min(1f, wet));
-            if (wetness[i] >= WetFuelThreshold)
+            // a floating declared fuel burns on the water (its declaration): wetting never puts it out
+            if (wetness[i] >= WetFuelThreshold && !IsFloatingSpill(i))
             {
                 fireEdge.FuelCovered(C2(c));
                 Fire f = (Fire)c.GetFirstThing(map, ThingDefOf.Fire);

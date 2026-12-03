@@ -9,7 +9,7 @@ Staged: true calm (RM_IgnitionFixture_WindScript_Calm). Six walled open-air lane
 east end open to the map so that vanilla never auto-roofs a lane),
 each with a breathable refuge at x 28. L0 smoke: RM_IgnitionFixture_SmokeField (7 x 5) centred (8,3). L1 harmful gas:
 RM_IgnitionFixture_GasHold_ToxGas at (8,9). L2 weather smoke: RM_IgnitionFixture_WeatherBank at (8,15). L3 native
-BlindSmoke only: RM_IgnitionFixture_GasHold_BlindSmoke under bu (8,20). L4 overlap: a SmokeField centred (8,27) and a GasHold
+BlindSmoke only: RM_IgnitionFixture_GasHold_BlindSmoke under bu (20,20). L4 overlap: a SmokeField centred (8,27) and a GasHold
 BlindSmoke under ou (6,26). L5 clear air. Colonists start 8 cells east of their exposure cell (clean), the mask wearer and the
 goggles wearer put on a placed Apparel_GasMask / RM_SmokeGoggles (Wear), then every compared pawn walks the same 8 cells in
 (Goto) and is held there (Wait): u unprotected (also the smoke lethality arm), m mask, g goggles, r the retreat arm, gu gas
@@ -43,9 +43,11 @@ STATION = dict(size=(31, 37), margin=4)
 VANILLA_VERIFIED = {"Wall", "BlocksGranite", "Colonist", "Mech_Militor", "Apparel_GasMask"}
 REFUGE_X = 28
 # pawn -> exposure cell (walkers start 8 cells east of it)
-WALK = {"u": (6, 2), "m": (7, 2), "g": (8, 2), "r": (6, 4), "gu": (9, 9), "wu": (8, 14), "bu": (8, 20), "ou": (6, 26),
-        "cu": (21, 32)}   # the clear lane's pawn stands 10+ cells from the overlap field: open-air puffs pass over lane
-                          # walls (plan.md: loose puffs pass overhead), and at x 6 it read 0.05 (repair 2026-12-03)
+WALK = {"u": (6, 2), "m": (7, 2), "g": (8, 2), "r": (6, 4), "gu": (9, 9), "wu": (8, 14), "bu": (20, 20), "ou": (6, 26),
+        "cu": (21, 32)}
+# bu stands 12+ cells from the weather bank and the overlap field (b5: at (8,20) their loose puffs gave it a lung dose
+# that BlindSmoke does not give; repair 2026-12-03). The clear lane's pawn stands 10+ cells from the overlap field:
+# open-air puffs pass over lane walls (plan.md: loose puffs pass overhead), and at x 6 it read 0.05 (repair 2026-12-03).
 HELD = ("u", "m", "g", "r", "gu", "wu", "bu", "ou", "cu")   # r is held until its warning: an idle r left the
                                                               # smoke on its own at stage 1 and never warned (b4)
 MID = {0: 3, 1: 9, 2: 15}
@@ -199,6 +201,8 @@ def collect(s, rd):
         # pawn (b4: wu died first and u had not yet collapsed)
         if ds["state"] == dg["state"] == "ok" and ds["v"] >= 1 and dg["v"] >= 1 and all(arms.values()):
             break
+    for f in ("hazardHead", "smokeHead", "gasToxGas"):   # diagnostic, no row: the clear-air worker's air at the end
+        rd.map_field("diag.cw.%s" % f, f, (21, 35))
     for p in ("w", "cw", "r"):
         rd.read(p + ".avoid", p, _b("lastAvoidTick"))
         rd.read(p + ".collapse", p, _b("collapseTick"))

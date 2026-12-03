@@ -330,6 +330,17 @@ namespace RimMandrake.Ignition
             return 0;
         }
 
+        public const double AvoidHarm = 0.05;
+
+        /// <summary>Whether an uncommanded pawn's own AI leaves the harmful air it stands in now. Never over a player's
+        /// order, running or queued; never a second move while one is under way; humanlike, able, undrafted pawns only.</summary>
+        public static bool ShouldAvoid(double harm, int stage, bool drafted, bool downed, bool humanlike,
+            bool runningPlayerOrder, bool queuedPlayerOrder, bool alreadyLeaving)
+        {
+            if (harm < AvoidHarm || stage < 1 || drafted || downed || !humanlike) return false;
+            return !runningPlayerOrder && !queuedPlayerOrder && !alreadyLeaving;
+        }
+
         public static double SightFactor(double eye) => 1.0 - SightLossAtFullSting * Math.Max(0.0, Math.Min(1.0, eye));
 
         public static BreathingEvents Step(ref BreathingState s, double lungSmoke, double lungGas, double eyeIrritant,
