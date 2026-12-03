@@ -18,6 +18,7 @@ os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "_dispatch")   # ne
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "_dispatcher")
 os.environ["RM_REFUSAL_DIR"] = os.path.join(TMP, "_refusals")               # never the live refusal store
 os.environ["RM_OPS_WATCH_DIR"] = os.path.join(TMP, "_ops")
+os.environ["RM_WORK_BUNDLE_DIR"] = os.path.join(TMP, "_wb")
 os.environ["RM_STAGE_LAND"] = "0"
 for _k in ("RM_MODLEDGER_WRITER", "RM_MODLEDGER_TOKEN", "RM_ROLE_UNIT"):
     os.environ.pop(_k, None)
@@ -285,13 +286,14 @@ def t_the_offline_holder_run_drives_its_named_game():
                                       "packet": ""}
     MD.ledger_after = lambda *a, **k: "ledger ok"
     try:
-        rc, text, unit, item = MD.road_back_holder(TMP, CFG2, {"mods": {PILOT: {}}}, PILOT, "offline_build",
-                                                   list(ALL_LIVE), None, 15.0, 100, {"launch_brief": brief}, game="b")
+        rc, text, unit, item = MD.road_back_holder(
+            TMP, CFG2, {"mods": {PILOT: {}}}, PILOT, "offline_build", list(ALL_LIVE), None, 15.0, 100,
+            {"launch_brief": brief, "bundle_extra": lambda m, ex: []}, game="b")
     finally:
         M.ledger_needs, L.resume_plan, MD.ledger_open, MD.ledger_after = saved
     txt = seen[0][1] if seen else ""
     return (rc == 0 and unit == "u" and seen and seen[0][2].get("RM_GAME_INSTANCE") == "b" and "## Your game: %s" % _GN.show("b") in txt
-            and "on %s" % _GN.show("b") in str(text)
+            and "on %s" % _GN.show("b") in str(text) and "UNMEASURED" not in str(text)
             and "The bridge and the game" in txt and "Not yours" not in txt), (rc, text, txt[-900:])
 
 
@@ -304,16 +306,18 @@ def main():
              t_pilot_holder_waits_for_the_version_problem_fixer, t_a_spent_game_only_set_goes_to_a_free_game,
              t_no_free_game_names_each_game, t_the_offline_holder_run_drives_its_named_game]
     fails = []
-    for fn in tests:
-        try:
-            good, got = fn()
-        except Exception as e:  # noqa: BLE001 - a test that raises is a failure by name, never a pass
-            good, got = False, "%s: %s" % (type(e).__name__, e)
-        print("%s  %s%s" % ("PASS" if good else "FAIL", fn.__name__[2:].replace("_", "-"),
-                            "" if good else "  got: %s" % str(got)[:600]))
-        if not good:
-            fails.append(fn.__name__)
-    shutil.rmtree(TMP, ignore_errors=True)
+    try:
+        for fn in tests:
+            try:
+                good, got = fn()
+            except Exception as e:  # noqa: BLE001 - a test that raises is a failure by name, never a pass
+                good, got = False, "%s: %s" % (type(e).__name__, e)
+            print("%s  %s%s" % ("PASS" if good else "FAIL", fn.__name__[2:].replace("_", "-"),
+                                "" if good else "  got: %s" % str(got)[:600]))
+            if not good:
+                fails.append(fn.__name__)
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
     if fails:
         print("FAIL selftest_tick_game_only_exit: %d of %d red" % (len(fails), len(tests)))
         return 1
