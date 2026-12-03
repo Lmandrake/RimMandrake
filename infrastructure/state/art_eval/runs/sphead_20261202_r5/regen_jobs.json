@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Gungan__MaleNormal_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Gungan__MaleNormal",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen; value and colour contrast carry the silhouette. Every feature is painted with the same broad brushstrokes as the skull, as a few simplified shapes each, never finer or smoother than the rest of the head. The head of a Gungan, an alien amphibian-like humanoid whose head is built from these parts. (1) A broad, flattened duckbill: a wide, flat-topped, spatula-shaped bill projecting forward of the skull by about half the skull's depth, with a rounded tip, two small nostril marks on its upper surface near the tip, and a thin, restrained mouth seam along its edge; the lower face is this bill over a smooth jaw line, with plain cheek planes and no lip band. (2) Two separate eye pods on short, narrow stalks that rise from the top of the skull, above and behind the bill: each pod is a rounded bulb with a heavy lid at the tip of its stalk, and the pods are the highest point of the head, standing clear of the skull dome and breaking the crown's outline; the skull dome below them is smooth and bare, with a low, heavy brow ridge that merges into the bill's base. The eye stalks hold the same crown position in every facing: in the front view, seen from the front with the bill pointing toward the viewer, the bill is foreshortened, its upper surface and rounded tip below and in front of the two eye stalks, which stand up on either side of the crown; in the side view, the stalk rises from the top-front of the skull, above and behind the bill's base, with the bill projecting forward in profile; in the rear view, seen from behind, the back of the skull shows two rounded stalk-and-pod rear surfaces rising from the crown at the same positions. (3) Leathery strap-like ear-flaps (haillu) hanging straight down close against the sides of the head, no wider than the skull. (4) Matte leathery mottled skin with darker blotches over the whole head; bare hairless skin everywhere. A male: a broader jaw and heavier brow.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS, F_INCONSISTENT, CANON_MISS, CANON_MISS, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r5",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Gungan/Male_Normal"
+ }
+]

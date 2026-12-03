@@ -1,0 +1,80 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 56.8,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4864852
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 24.3
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 8.7,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.11380180000000001
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Togruta__Montrals",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['CANON_MISS', 'STYLE_OFF']; polish []",
+  "gpt regen: unsettled ['K1'], own blocking ['CANON_MISS']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "8152460bf403"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v1",
+   "sha": "9e019bb30e38"
+  },
+  "severity": {
+   "tag": "severity@v7",
+   "sha": "53bf6460ec6e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "6bb58c32a0b7f46c3fa444e6189bbd00ad64a4ad29a5a2191ad5927c65130546",
+  "east.png": "99cec61c5c2a44c3119ff62fc021eb1df2fb506610e1f962f488908a35cf8320",
+  "north.png": "043ba67c1b81d937ddcd77e93f9bcc84cea5bbfe153f94f2ab0a6724e145c769",
+  "head_reference.png": "313b4f1a9b8ee95c2f36bbebe3f5ef1acb4e0017ac44a669b2348c5e93075ccb",
+  "facings.png": "ba4d705600526e3227be385749dd01371730d4a33f88afdde81eb9be60cd983e"
+ },
+ "source_sha256": {
+  "south": "6bb58c32a0b7f46c3fa444e6189bbd00ad64a4ad29a5a2191ad5927c65130546",
+  "east": "99cec61c5c2a44c3119ff62fc021eb1df2fb506610e1f962f488908a35cf8320",
+  "north": "043ba67c1b81d937ddcd77e93f9bcc84cea5bbfe153f94f2ab0a6724e145c769",
+  "head_reference_on head, south": "47b8b7631803a27da7a65107ed40079b8f6f12a8cd1fe5285b7654260445f274",
+  "head_reference_on head, east": "fa57c0c3a913eb49517f1b807f9ed7b3f347ce6f8b6c80a08c5e282f2fc9e46f",
+  "head_reference_on head, north": "d7ce95d171d41bdb2780b2930e0d81a693ffbc2de9986957e9c51955f6e2c4c1"
+ }
+}

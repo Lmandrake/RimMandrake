@@ -123,6 +123,63 @@ def main() -> int:
         finally:
             D.TEX, D.RUNS, D.PROVENANCE, D.DELEGATED = old
 
+    # --- the montrals head_reference composite: {label: file}, never one path string (the card builder iterates it)
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        mf = {}
+        for f in D.FACINGS:
+            mf[f] = td / f"m_{f}.png"
+            head_png(mf[f], fill=(150, 150, 150))
+        old_tex = D.TEX
+        D.TEX = td / "tex"
+        try:
+            for f in D.FACINGS:
+                head_png(D.TEX / f"{D.HEAD_DIR}/Togruta/Female_Togruta0_{f}.png")
+            hr = D.head_reference(mf, td / "panels")
+        finally:
+            D.TEX = old_tex
+        check("head_reference is a {label: file} composite of every facing",
+              isinstance(hr, dict) and len(hr) == len(D.FACINGS) and all(Path(v).is_file() for v in hr.values()), hr)
+
+    # --- pick_renders: a head never mixes rounds (its facings derive from one east master); an attachment may
+    with tempfile.TemporaryDirectory() as td:
+        rend = Path(td)
+        hs = next(x for x in s if x["subject"] == "RSW_Togruta__Male2")
+        for f in D.FACINGS:
+            (rend / f"{D.job_ids(hs, 3)[f]}.png").write_bytes(b"x")
+        (rend / f"{D.job_ids(hs, 4)['east']}.png").write_bytes(b"x")
+        ids, raw = D.pick_renders(hs, 4, rend)
+        check("a head takes every facing from its newest round (no v3 south beside a v4 east)",
+              all("_v4_" in ids[f] for f in D.FACINGS) and not raw["south"].is_file(), ids)
+        ms = next(x for x in s if x["subject"] == "RSW_Togruta__Montrals")
+        for f in ("south", "east"):
+            (rend / f"{D.job_ids(ms, 1)[f]}.png").write_bytes(b"x")
+        (rend / f"{D.job_ids(ms, 4)['north']}.png").write_bytes(b"x")
+        ids, raw = D.pick_renders(ms, 4, rend)
+        check("an attachment takes each facing's newest render", "_v1_" in ids["south"] and "_v4_" in ids["north"]
+              and all(p.is_file() for p in raw.values()), ids)
+
+    # --- register: an attachment keeps the donor's width and base; a taller picture stays taller
+    from PIL import ImageDraw
+    tall = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    ImageDraw.Draw(tall).rectangle((100, 20, 299, 419), fill=(200, 200, 200, 255))     # 200 wide, 400 tall
+    box = (150, 200, 350, 400)                                                         # donor: 200 wide, 200 tall
+    got = D.alpha_box(D.register(tall, box))
+    check("register: donor width and base kept, the taller height kept",
+          got and abs((got[2] - got[0]) - 200) <= 2 and abs(got[3] - 400) <= 2 and (got[3] - got[1]) > 300, got)
+    # --- judge_fix: a request about the set never reaches a one-facing job as "three facings"
+    with tempfile.TemporaryDirectory() as td:
+        old_runs = D.RUNS
+        D.RUNS = Path(td)
+        try:
+            (D.RUNS / "rx").mkdir()
+            (D.RUNS / "rx" / "decisions.jsonl").write_text(json.dumps(dict(subject="S", regen=dict(request=dict(
+                edits=[dict(change="The eye pods match across all three facings and the three views.")])))) + "\n")
+            fx = D.judge_fix("rx", "S")
+        finally:
+            D.RUNS = old_runs
+        check("judge_fix: no 'three facings' in a one-facing prompt", "three" not in fx.lower() and fx, fx)
+
     # --- wire: the def edit on the real defs (text only), and idempotent
     h0, g0 = D.HEADS_XML.read_text(), D.GENES_XML.read_text()
     h1, g1, _n = D.wire_defs(h0, g0)

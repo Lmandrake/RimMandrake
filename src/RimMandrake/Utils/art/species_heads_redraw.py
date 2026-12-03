@@ -335,10 +335,12 @@ def judge_fix(run: str, subject: str) -> str:
                 # the runner's request is a structured edit list (rm-art-eval/regen@v1) or, from the code gate, text
                 req = (" ".join(e.get("change", "") for e in r.get("edits", []) if e.get("change"))
                        if isinstance(r, dict) else str(r))
-    return req
+    # a job draws one facing: fill_queue refuses a prompt that asks for a set ("three facings"), and a judge writes
+    # its request about the whole set
+    return re.sub(r"\b(all |the |its )?(three|3) (facings|views)\b", "every view", req, flags=re.I)
 
 
-def row_for(s: dict, rnd: int, from_run: str | None) -> dict:
+def row_for(s: dict, rnd: int, from_run: str | None, fix: str = "") -> dict:
     sp = SPECIES[s["species"]]
     row = dict(id=job_base(s, rnd), rimflow_item_id=ITEM, prompt=prompt_for(s), canvas_w=CANVAS, canvas_h=CANVAS,
                facings=list(FACINGS), priority=30, background="transparent", target_def=s["target_def"],
@@ -356,6 +358,8 @@ def row_for(s: dict, rnd: int, from_run: str | None) -> dict:
         if fix:
             row["prompt"] += " " + fix
         row["source_run"] = from_run
+    if fix:     # a code-gate FLAG never reaches a judge, so it writes no regen request: the refile names the fault
+        row["prompt"] += " " + fix
     return row
 
 
@@ -366,7 +370,7 @@ def remote(cmd: str, stdin: str | None = None, timeout: int = 900) -> subprocess
 
 def cmd_file(a) -> int:
     todo = by_subject(a.subjects)
-    rows = [row_for(s, a.round, a.from_run) for s in todo]
+    rows = [row_for(s, a.round, a.from_run, a.fix or "") for s in todo]
     # a reference row repaints each facing from its own donor facing: expand {facing} per row (fill_queue takes one
     # reference per row), so the attachment files one row per facing
     want = tuple(a.facings.split(",")) if a.facings else FACINGS
@@ -505,7 +509,9 @@ def donor_bytes(path: str, want: str) -> bytes:
 
 
 def register(im, box):
-    """Scale and move the picture so its footprint fills `box` (aspect kept: the larger fit inside, centred on it)."""
+    """Scale and move the picture so its footprint matches `box` (the donor's) in width and base: the same width, the
+    bottom edge on the box's bottom, centred across it. The height is the picture's own (the montrals may rise taller
+    than the donor's, as canon has them), clamped only to the canvas."""
     from PIL import Image
     if im.size != (CANVAS, CANVAS):
         im = im.resize((CANVAS, CANVAS), Image.LANCZOS)
@@ -513,11 +519,11 @@ def register(im, box):
     if not have or not box:
         return im
     hw, hh = have[2] - have[0], have[3] - have[1]
-    bw, bh = box[2] - box[0], box[3] - box[1]
-    k = min(bw / hw, bh / hh)
+    bw = box[2] - box[0]
+    k = min(bw / hw, box[3] / hh)       # never taller than the room above the donor's base
     part = im.crop(have).resize((max(1, round(hw * k)), max(1, round(hh * k))), Image.LANCZOS)
     out = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
-    out.alpha_composite(part, (round((box[0] + box[2] - part.width) / 2), round((box[1] + box[3] - part.height) / 2)))
+    out.alpha_composite(part, (round((box[0] + box[2] - part.width) / 2), box[3] - part.height))
     return out
 
 
@@ -589,21 +595,49 @@ def canon_card(s: dict) -> dict | None:
     return dict(c, must_show=must, engine_limits=lim)
 
 
-def head_reference(montral_files: dict, out: Path) -> str:
-    """The montrals drawn over the redrawn Togruta head (the installed head when it is ours, else the newest render),
-    every facing side by side: the panel an attachment card needs."""
+def head_reference(montral_files: dict, out: Path) -> dict:
+    """The montrals drawn over the redrawn Togruta head (the fitted Female0 when it exists, else the shipped head), one
+    picture per facing: the {label: file} composite an attachment card strips into its head_reference panel (a single
+    path string is read as a list of characters by the card builder)."""
     from PIL import Image
     head = {f: TEX / f"{HEAD_DIR}/Togruta/Female_Togruta0_{f}.png" for f in FACINGS}
-    cand = sorted((data() / "specs" / "fitted").glob("RSW_Togruta__Female0/RSW_Togruta__Female0_south.png"))
-    if cand:
-        head = {f: cand[0].parent / f"RSW_Togruta__Female0_{f}.png" for f in FACINGS}
-    sheet = Image.new("RGBA", (CANVAS * 3, CANVAS), (110, 110, 110, 255))
-    for i, f in enumerate(FACINGS):
-        sheet.alpha_composite(Image.open(head[f]).convert("RGBA").resize((CANVAS, CANVAS)), (i * CANVAS, 0))
-        sheet.alpha_composite(Image.open(montral_files[f]).convert("RGBA").resize((CANVAS, CANVAS)), (i * CANVAS, 0))
-    p = out / "RSW_Togruta__Montrals_head_reference.png"
-    sheet.save(p)
-    return str(p)
+    fitted = data() / "specs" / "fitted" / "RSW_Togruta__Female0"
+    if (fitted / "RSW_Togruta__Female0_south.png").is_file():
+        head = {f: fitted / f"RSW_Togruta__Female0_{f}.png" for f in FACINGS}
+    out.mkdir(parents=True, exist_ok=True)
+    files = {}
+    for f in FACINGS:
+        im = Image.new("RGBA", (CANVAS, CANVAS), (110, 110, 110, 255))
+        im.alpha_composite(Image.open(head[f]).convert("RGBA").resize((CANVAS, CANVAS)))
+        im.alpha_composite(Image.open(montral_files[f]).convert("RGBA").resize((CANVAS, CANVAS)))
+        p = out / f"RSW_Togruta__Montrals_on_head_{f}.png"
+        im.save(p)
+        files[f"on head, {f}"] = str(p)
+    return files
+
+
+def pick_renders(s: dict, rnd: int, rend: Path) -> tuple[dict, dict]:
+    """The render files a spec judges: ({facing: job id}, {facing: path}). A head's facings all come from one job (the
+    east master and the facings derived from it), the newest round at or below `rnd` that has any facing; a facing
+    still missing there stays missing (NOT READY), never filled from an older round. An attachment refiles single
+    facings, so each facing is the newest render of that facing at or below `rnd`."""
+    if s["module"] != "attachment":
+        for r in range(rnd, 0, -1):
+            ids = job_ids(s, r)
+            if any((rend / f"{ids[f]}.png").is_file() for f in FACINGS):
+                return dict(ids), {f: rend / f"{ids[f]}.png" for f in FACINGS}
+        ids = job_ids(s, rnd)
+        return dict(ids), {f: rend / f"{ids[f]}.png" for f in FACINGS}
+    ids, raw = {}, {}
+    for f in FACINGS:
+        for r in range(rnd, 0, -1):
+            j = job_ids(s, r)[f]
+            if (rend / f"{j}.png").is_file():
+                ids[f], raw[f] = j, rend / f"{j}.png"
+                break
+        else:
+            ids[f], raw[f] = job_ids(s, rnd)[f], rend / f"{job_ids(s, rnd)[f]}.png"
+    return ids, raw
 
 
 def cmd_spec(a) -> int:
@@ -613,15 +647,7 @@ def cmd_spec(a) -> int:
     bad = 0
     vanilla = d / "vanilla"
     for s in by_subject(a.subjects):
-        ids, raw = {}, {}
-        for f in FACINGS:          # the newest render of each facing at or below the round (a refiled facing)
-            for rnd in range(a.round, 0, -1):
-                j = job_ids(s, rnd)[f]
-                if (rend / f"{j}.png").is_file():
-                    ids[f], raw[f] = j, rend / f"{j}.png"
-                    break
-            else:
-                ids[f], raw[f] = job_ids(s, a.round)[f], rend / f"{job_ids(s, a.round)[f]}.png"
+        ids, raw = pick_renders(s, a.round, rend)
         if not all(p.is_file() for p in raw.values()):
             print(s["subject"], "NOT READY: renders missing", [f for f, p in raw.items() if not p.is_file()])
             bad += 1
@@ -804,6 +830,7 @@ def main(argv=None) -> int:
             p.add_argument("--tag", help="appended to the candidate (a re-fit of the same render judged again)")
         if name == "file":
             p.add_argument("--from-run")
+            p.add_argument("--fix", help="prompt text that answers a code-gate FLAG (the gate writes no regen request)")
             p.add_argument("--facings", help="comma list: refile these facings only (an attachment)")
             p.add_argument("--fresh", action="store_true",
                            help="an attachment facing drawn fresh with the donor as guidance (registered by spec)")

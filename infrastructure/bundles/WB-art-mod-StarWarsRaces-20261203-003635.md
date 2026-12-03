@@ -17,5 +17,13 @@ System: art:mod:StarWarsRaces. Worker clone: /home/mandrake/rm/runs/clones/SPECI
 - Round 1: jobs `sphead_<Species>_<Variant>_v1_<facing>`, all 28 sets. Montrals north refiled as v2 (reskin validator
   refused v1 at -6% width).
 - Pilot judge run `sphead_20261202_pilot`: Togruta Female0 REGEN (human nose bridge, neck stub).
-- Next: spec + judge all round-1 sets (run `sphead_20261202_r1`), refile REGENs with `file --round 2 --from-run`,
-  install ACCEPTs (`install --run-id`), then `wire`, then the live look.
+- Rounds 1-4 judged (runs `sphead_20261202_r1`, `_r2`, `_r2b`, `_r3`, `_r4`, `_r4b`, `_r5`). ACCEPTed and installed:
+  Bothan Male; Dathomirian F0, F1, F2, F3, M0, M1, M3; Duros F, M; Herglic; Twi'lek F/M normal and striped.
+- `wire` done: the Togruta and Dathomirian head bases lose `useSkinShader false` + CutoutComplex; the montrals gene is
+  colorType Skin with the skin shader; 51 colour masks retired. RimSage source: `HeadTypeDef.GetGraphic` takes
+  `ShaderUtility.GetSkinShader`, and a render node with `useSkinShader` and no `shaderTypeDef` takes it too.
+- Togruta Female0: ESCALATE after 3 regen rounds (face features painted finer than the skull, STYLE_OFF; canon nose).
+- Driver fixes found in the run (each with a selftest): the gate before the judge, an opaque-backdrop guard, a 2 px
+  spare on ratio-clamped fits (fit_head_canvas), the `--fix` text for a code-gate FLAG, the montrals head_reference
+  as a {label: file} composite, and one round per head set (a v4 east never beside a v3 south).
+- Next: judge the round-5 Togruta and the round-6 Bothan F / Gungan F, install ACCEPTs, the live look on Steve1.
