@@ -87,10 +87,12 @@ def _hearth(s, rd, p, drift, instants=None):
     """Read one hearth sample; the drift read is pooled over INSTANTS reads STEP ticks apart (a hearth's sparks live a few
     dozen ticks, so one instant often holds none: repair 2026-12-03). Returns the ticks it played."""
     rd.map_field(p + ".launched", "emberLaunchedFrom", HEARTH)
-    rd.map_field(p + ".reach", "emberReach", HEARTH)
+    reach = rd.map_field(p + ".reach", "emberReach", HEARTH)
     rd.map_field(p + ".strength", "windStrength")
     if not drift:
         return 0
+    # the reach is the farthest latest reach over the pooled reads (one read holds one flight: repair 2026-12-03)
+    far = reach["v"] if reach.get("state") == K.OK else None
     n = len(_cells(HDRIFT))
     over, dx, dz = [0.0] * n, [0.0] * n, [0.0] * n
     played = 0
@@ -98,6 +100,10 @@ def _hearth(s, rd, p, drift, instants=None):
         if k:
             K.play(s, STEP)
             played += STEP
+        if k:
+            r = rd.map_field(p + ".reach", "emberReach", HEARTH)
+            if r.get("state") == K.OK and far is not None:
+                far = max(far, r["v"])
         o = rd.cells(p + ".over", "emberOver", _cells(HDRIFT))
         x = rd.cells(p + ".dx", "emberDriftX", _cells(HDRIFT))
         z = rd.cells(p + ".dz", "emberDriftZ", _cells(HDRIFT))
@@ -110,6 +116,8 @@ def _hearth(s, rd, p, drift, instants=None):
                 dx[c] = (dx[c] * over[c] + x["v"][c] * oc) / tot
                 dz[c] = (dz[c] * over[c] + z["v"][c] * oc) / tot
                 over[c] = tot
+    if far is not None:
+        rd.put(p + ".reach", K.ok(far))
     rd.put(p + ".over", K.ok(over))
     rd.put(p + ".dx", K.ok(dx))
     rd.put(p + ".dz", K.ok(dz))
@@ -176,11 +184,19 @@ def collect(s, rd):
     with s.act.batch() as b:
         for z in range(QPATCH[1], QPATCH[1] + QPATCH[3]):
             b.place("Fire", rd.at((QPATCH[0], z)))
-    K.play(s, 280)
+    # the heat lane's reach: each cell's farthest latest reach over eight reads through the same 280 ticks (one read
+    # holds one flight per cell; repair 2026-12-03)
+    best = {}
+    for k in range(8):
+        K.play(s, 35)
+        for key, cells in (("h1.small_reach", _cells(SMALL)), ("h1.big_reach", _cells(BIG))):
+            got = rd.cells(key, "emberReach", cells)
+            if got.get("state") == K.OK:
+                best[key] = [max(a, b) for a, b in zip(best.get(key, got["v"]), got["v"])]
+    for key, v in best.items():
+        rd.put(key, K.ok(v))
     rd.cells("h1.small", "emberLaunchedFrom", _cells(SMALL))
     rd.cells("h1.big", "emberLaunchedFrom", _cells(BIG))
-    rd.cells("h1.small_reach", "emberReach", _cells(SMALL))
-    rd.cells("h1.big_reach", "emberReach", _cells(BIG))
     # quench: flights aloft, then vanilla foam puts the patch out
     rd.cells("staged.q_aloft", "emberOver", _cells(QDOWN))
     s.act.place("FirefoamPopper", rd.at(POPPER))

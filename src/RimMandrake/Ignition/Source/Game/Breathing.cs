@@ -47,16 +47,13 @@ namespace RimMandrake.Ignition
     /// <summary>Radiant heat from a hot wall's far face on a pawn, and the heat stress it builds (bar hot_wall).</summary>
     public partial class RM_CompHeatExposure
     {
-        public const float StressGain = 0.08f;   // per second at full radiant heat
-        public const float StressShed = 0.85f;   // kept per second without radiant heat
 
         public void Sample(RM_IgnitionMapComponent m)
         {
             var p = parent as Pawn;
             if (p == null || !p.Spawned) return;
             radiant = RM_IgnitionSettings.hotWallsEnabled ? m.RadiantAt(p.Position) : 0f;
-            stress = radiant > 0f ? Math.Min(1f, stress + radiant * StressGain) : stress * StressShed;
-            if (stress < 0.01f) stress = 0f;
+            stress = (float)RM_HotWallRule.StressStep(stress, radiant, RM_IgnitionMapComponent.BreathStepTicks / 60.0);
             if (radiant > 0.3f && p.RaceProps.IsFlesh)
                 HealthUtility.AdjustSeverity(p, HediffDefOf.Heatstroke, 0.004f * radiant);
         }

@@ -5,8 +5,8 @@ while eye-only goggles change the eyes without the mask's breath benefit; a lung
 adds no lung harm and an overlap does not double-charge; an uncommanded worker leaves the plume while a clear-air worker
 keeps working; a new episode can warn after true recovery.
 
-Staged: true calm (RM_IgnitionFixture_WindScript_Calm). Six walled open-air lanes (inside x 1..29, z0+1..z0+5, pitch 6,
-east end open to the map so that vanilla never auto-roofs a lane),
+Staged: true calm (RM_IgnitionFixture_WindScript_Calm). Six open-air lanes walled with natural granite rock (inside x 1..29,
+z0+1..z0+5, pitch 6; rock owned by nobody, so vanilla never auto-roofs a lane),
 each with a breathable refuge at x 28. L0 smoke: RM_IgnitionFixture_SmokeField (7 x 5) centred (8,3). L1 harmful gas:
 RM_IgnitionFixture_GasHold_ToxGas at (8,9). L2 weather smoke: RM_IgnitionFixture_WeatherBank at (8,15). L3 native
 BlindSmoke only: RM_IgnitionFixture_GasHold_BlindSmoke under bu (20,20). L4 overlap: a SmokeField centred (8,27) and a GasHold
@@ -40,7 +40,7 @@ import surface as S  # noqa: E402
 
 BAR, SCENE, FEATURE = "breathing", "sc_breathing", "breathingAndEyesEnabled"
 STATION = dict(size=(31, 37), margin=4)
-VANILLA_VERIFIED = {"Wall", "BlocksGranite", "Colonist", "Mech_Militor", "Apparel_GasMask"}
+VANILLA_VERIFIED = {"Granite", "Wall", "BlocksGranite", "Colonist", "Mech_Militor", "Apparel_GasMask"}
 REFUGE_X = 28
 # pawn -> exposure cell (walkers start 8 cells east of it)
 WALK = {"u": (6, 2), "m": (7, 2), "g": (8, 2), "r": (6, 4), "gu": (9, 9), "wu": (8, 14), "bu": (20, 20), "ou": (6, 26),
@@ -69,11 +69,12 @@ def _stage():
           "blind_o": dict(thing="RM_IgnitionFixture_GasHold_BlindSmoke", at=WALK["ou"])}
     for x in range(0, 31):
         for z in range(0, 37):
-            # each lane's east end (x 30) stays open to the map: a lane closed by player walls is a small room that
-            # vanilla auto-roofs and the colonists roof, and the roofed lane then held one sealed smoke store from the
-            # field to the refuge (repair 2026-12-03: refuge0 read the field's 0.99; capture breathing_compare)
-            if x == 0 or z % 6 == 0:
-                th["w_%d_%d" % (x, z)] = dict(thing="Wall", at=(x, z), stuff="BlocksGranite")
+            # the lanes are walled with natural granite rock, owned by nobody: vanilla auto-roofs a small room only
+            # when a player-owned wall bounds it (AutoBuildRoofAreaSetter), and a roofed lane held one sealed smoke
+            # store from the field to the refuge (repair 2026-12-03, b3: refuge0 read the field's 0.99). An open east
+            # end (b4-b6) let the uncommanded workers wander into the smoke lanes.
+            if x in (0, 30) or z % 6 == 0:
+                th["w_%d_%d" % (x, z)] = dict(thing="Granite", at=(x, z))
     cast = {p: dict(kind="Colonist", at=(c[0] + 8, c[1]), faction="player") for p, c in WALK.items()}
     cast["l"] = dict(kind="Mech_Militor", at=(9, 2), faction="player")
     cast["w"] = dict(kind="Colonist", at=(11, 5), faction="player")
@@ -182,12 +183,21 @@ def collect(s, rd):
         s.act.job(p, "Goto", cell=rd.at((REFUGE_X, WALK[p][1])))
     # true recovery, then a new episode
     _until(s, rd, "r.recovered_open", "r", _b("episodeOpen"), lambda v: v is False, 600, RECOVER_LIMIT)
+    # walk r back in and hold it the poll it arrives (b6: held only at +300, r waited wherever it stood then and never
+    # warned again; repair 2026-12-03)
     s.act.job("r", "Goto", cell=rd.at(WALK["r"]))
-    K.play(s, 300)
+    for _ in range(20):
+        K.play(s, 30)
+        got = rd.pos("diag.r.back_at", "r")
+        if got.get("state") == K.OK and tuple(got["v"]) == tuple(WALK["r"]):
+            break
     s.act.job("r", "Wait", cell=rd.at(WALK["r"]))
     first = w1["v"] if w1 is not None else None
     _until(s, rd, "r.warned2", "r", _b("warnedTick"), lambda v: first is not None and v is not None and v > first, POLL,
            WARN_LIMIT)
+    for f in ("dose", "lastStage", "episodeOpen"):   # diagnostic, no row: r at the end of its second exposure
+        rd.read("diag.r2.%s" % f, "r", _b(f))
+    rd.pos("diag.r2.at", "r")
     s.act.job("r", "Goto", cell=rd.at(refuge))
     # the lethality arms (u smoke, gu gas) stay held
     waited = 0

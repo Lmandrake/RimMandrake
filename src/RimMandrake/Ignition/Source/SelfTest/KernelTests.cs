@@ -611,6 +611,27 @@ namespace RimMandrake.Ignition.SelfTest
         // =====================================================================
         public static void RunPlumeSuite(TestRunner t, string caseDir)
         {
+            // plan.md hot walls: "Shared air still treats that wall as sealed"; plumes: "At pawn height sealed room
+            // boundaries ... block transfer". A puff's head-height density does not reach a cell behind a wall
+            // (sc_hot_wall sealed_far_air read the near fire's smoke on the far side).
+            t.RunCase("plumes/head_height_density_stops_at_a_wall", () =>
+            {
+                var k = new RM_PlumeKernel();
+                k.Puffs.Add(new SmokePuff(5.0, 5.0, 1.0, 2.0));
+                k.RebuildIndex();
+                var wall = new HashSet<Cell2> { new Cell2(7, 5) };
+                var far = new HashSet<Cell2> { new Cell2(7, 9) };
+                double open = k.OutdoorDensityAndMaterial(new Cell2(8, 5), out _, out _);
+                double walled = k.OutdoorDensityAndMaterial(new Cell2(8, 5), out _, out bool anyWalled, c => wall.Contains(c));
+                double elsewhere = k.OutdoorDensityAndMaterial(new Cell2(8, 5), out _, out _, c => far.Contains(c));
+                double sameSide = k.OutdoorDensityAndMaterial(new Cell2(6, 5), out _, out _, c => wall.Contains(c));
+                TestRunner.AssertTrue(open > 0.001, "open air: the puff reaches the cell");
+                TestRunner.AssertNear(0.0, walled, 0.0, "a wall between: nothing reaches the far side");
+                TestRunner.AssertTrue(!anyWalled, "a walled-off puff names no material");
+                TestRunner.AssertNear(open, elsewhere, 1e-12, "a wall off the line changes nothing");
+                TestRunner.AssertTrue(sameSide > 0.001, "the near side still reads the puff");
+            });
+
             using JsonDocument doc = LoadTable(caseDir, "plume_cases.json");
             JsonElement root = doc.RootElement;
 

@@ -385,6 +385,19 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 2, false, true, true, false, false, false), "downed: cannot");
                 TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 2, false, false, false, false, false, false), "an animal keeps its own AI");
             });
+            // bar hot_wall: "no wall-caused stress after cooling" -- a trace of radiant heat left on a cooled wall must not
+            // hold the stress up (sc_hot_wall b6: stress 1.0 at +30000 with the far face cooled)
+            t.RunCase("game_rules/heat_stress_builds_under_heat_and_sheds_after", () =>
+            {
+                double st = 0;
+                for (int sec = 0; sec < 60; sec++) st = RM_HotWallRule.StressStep(st, 1.0, 1.0);
+                TestRunner.AssertTrue(st > 0.3, "full radiant heat builds stress");
+                for (int sec = 0; sec < 120; sec++) st = RM_HotWallRule.StressStep(st, 0.004, 1.0);
+                TestRunner.AssertTrue(st == 0.0, "a trace of heat lets the stress shed to nothing");
+                double low = 0;
+                for (int sec = 0; sec < 600; sec++) low = RM_HotWallRule.StressStep(low, 0.05, 1.0);
+                TestRunner.AssertTrue(low < 0.05, "weak heat holds only a little stress");
+            });
             t.RunCase("game_rules/vanilla_strength_mapping", () =>
             {
                 TestRunner.AssertNear(0, RM_WindLevels.FromVanillaWindSpeed(0), 0, "vanilla zero is calm");

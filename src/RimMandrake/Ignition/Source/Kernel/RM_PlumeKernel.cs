@@ -90,6 +90,24 @@ namespace RimMandrake.Ignition
             return result;
         }
 
+        /// <summary>Whether a cell that blocks air lies on the straight line from (x, y) to the target cell, the puff's own
+        /// cell and the target excluded (the cells the line crosses, sampled at a quarter-cell step).</summary>
+        public static bool WallBetween(double x, double y, Cell2 to, Func<Cell2, bool> blocksAir)
+        {
+            var from = new Cell2((int)Math.Round(x, MidpointRounding.ToEven), (int)Math.Round(y, MidpointRounding.ToEven));
+            if (from == to) return false;
+            double dx = to.X - x, dy = to.Y - y;
+            int steps = (int)Math.Ceiling(Math.Max(Math.Abs(dx), Math.Abs(dy)) * 4.0);
+            for (int k = 1; k < steps; k++)
+            {
+                double f = (double)k / steps;
+                var c = new Cell2((int)Math.Round(x + dx * f, MidpointRounding.ToEven), (int)Math.Round(y + dy * f, MidpointRounding.ToEven));
+                if (c == from || c == to) continue;
+                if (blocksAir(c)) return true;
+            }
+            return false;
+        }
+
         public double OutdoorDensity(Cell2 cell)
         {
             var binKey = new Cell2(IgnitionMath.FloorDiv(cell.X, BinSize), IgnitionMath.FloorDiv(cell.Y, BinSize));
@@ -109,8 +127,11 @@ namespace RimMandrake.Ignition
             return result;
         }
 
-        /// <summary>OutdoorDensity, and the material of the puff that contributes most at the cell (any: a puff reaches).</summary>
-        public double OutdoorDensityAndMaterial(Cell2 cell, out SmokeMaterialKind material, out bool any)
+        /// <summary>OutdoorDensity, and the material of the puff that contributes most at the cell (any: a puff reaches).
+        /// blocksAir (optional): a cell that air cannot cross at pawn height; a puff whose centre lies behind such a cell
+        /// (on the straight line to this cell) adds nothing here. Without it, the plain port.</summary>
+        public double OutdoorDensityAndMaterial(Cell2 cell, out SmokeMaterialKind material, out bool any,
+            Func<Cell2, bool> blocksAir = null)
         {
             material = SmokeMaterialKind.OrdinaryFire;
             any = false;
@@ -125,6 +146,7 @@ namespace RimMandrake.Ignition
                 double dy = cell.Y - v.Puff.Y;
                 double distSq = dx * dx + dy * dy;
                 if (distSq > v.Limit) continue;
+                if (blocksAir != null && WallBetween(v.Puff.X, v.Puff.Y, cell, blocksAir)) continue;
                 double c = v.Puff.Mass * v.Factor * Math.Exp(-distSq * v.Inverse);
                 result += c;
                 if (!any || c > best)

@@ -308,8 +308,12 @@ namespace RimMandrake.Ignition
             airDirty.Add(i);
         }
 
+        /// <summary>A cell that air cannot cross at pawn height (a wall, a closed door): head-height smoke stops at it.</summary>
+        private Func<Cell2, bool> blocksAirAt;
+
         private void WriteAirFields()
         {
+            if (blocksAirAt == null) blocksAirAt = c => gameMap.BlocksAir(c);
             for (int k = 0; k < airDirty.Count; k++)
             {
                 int i = airDirty[k];
@@ -336,7 +340,7 @@ namespace RimMandrake.Ignition
                 var c2 = new Cell2(c.x, c.z);
                 int space = SpaceIdAt(c);
                 bool indoor = space != 0;
-                double outdoor = plumes.OutdoorDensityAndMaterial(c2, out SmokeMaterialKind mat, out bool any);
+                double outdoor = plumes.OutdoorDensityAndMaterial(c2, out SmokeMaterialKind mat, out bool any, blocksAirAt);
                 double overhead = overheadPlumes.OutdoorDensity(c2);
                 if (indoor)
                 {

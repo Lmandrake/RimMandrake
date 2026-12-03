@@ -258,6 +258,19 @@ namespace RimMandrake.Ignition
         public const double IgniteHoldSeconds = 8.0;
         public const double RadiantReach = 2.0;
 
+        public const double StressGain = 0.08;   // per second at full radiant heat
+        public const double StressShed = 0.85;   // kept per second, always: stress settles where gain and shed meet
+        public const double StressFloor = 0.01;  // below it a pawn carries no stress
+
+        /// <summary>A pawn's heat stress after `seconds` under radiant wall heat: it sheds every second and builds with the
+        /// heat, so it settles where the two meet and a cooled wall's trace leaves none.</summary>
+        public static double StressStep(double stress, double radiant, double seconds)
+        {
+            double s = stress * Math.Pow(StressShed, seconds) + Math.Max(0.0, radiant) * StressGain * seconds;
+            s = Math.Min(1.0, s);
+            return s < StressFloor ? 0.0 : s;
+        }
+
         public static double Target(double nearHeat) => 100.0 * Math.Min(1.0, Math.Max(0.0, nearHeat) / FullHeat);
 
         public static double Step(double farHeat, double nearHeat, bool metal, double seconds)

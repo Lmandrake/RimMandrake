@@ -70,7 +70,8 @@ namespace RimMandrake.Ignition
         {
             if (!InBounds(c)) return 0.0;
             int i = comp.Idx(c.X, c.Y);
-            double wet = comp.wetness[i];
+            // a floating declared fuel burns on the water: its wetting never dampens it
+            double wet = comp.IsFloatingSpill(i) ? 0.0 : comp.wetness[i];
             return IgnitionMath.Clamp(GlobalDryness * (1.0 - wet), 0.0, 1.0);
         }
 
