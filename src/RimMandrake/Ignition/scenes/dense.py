@@ -37,6 +37,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import common as K  # noqa: E402
 
+SETTLE_TICKS = 1   # the settle run before the judged run: it takes the corpse links of pawns that died in the last step
 MAX_GAP = 120000   # hang guard of one clock step (ticks): 4 x the longest member timeline (sc_hot_wall's 30000)
 
 
@@ -318,6 +319,14 @@ def decide_all(members, got):
     return per
 
 
+def finish(s, con):
+    """The session's end: one settle run, then the judged run. A pawn that died in the members' last clock step is relinked
+    to its corpse at the start of the next run; the judge proves a link only from a tap in the same trace, so that link
+    must fall in a run the judge does not read (live pass 1, 2026-12-03: COULD NOT LOOK, "alias ... has an unproved link")."""
+    s.run(until=SETTLE_TICKS, limit=SETTLE_TICKS + 60)
+    return K.final_run(s, con)
+
+
 def run(module):
     """`scene.py accept src/RimMandrake/Ignition/scenes/dn_<name>.py [--plant F_off] [--game G]`."""
     import scene
@@ -347,7 +356,7 @@ def run(module):
                 except Exception as e:   # the look is opportunistic: a failed save stops nothing
                     kept.update(error="%s: %s" % (type(e).__name__, e), tick=now)
         got, clock = collect_all(s, members, margin=getattr(module, "MARGIN", None), at_tick=keep if early else None)
-        K.final_run(s, con)
+        finish(s, con)
         folder = s.run_dir
     per = decide_all(members, got)
     rows = []

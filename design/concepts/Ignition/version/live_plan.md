@@ -4,15 +4,15 @@ Written before any live run of this plan (owner, 2026-12-03: *"I want dense over
 prerequisite before any live testing."*). Build complete and offline green at `e0cb9cb7` (`build_state.md`; the item's
 PROGRESS note of 2026-12-03).
 
-## The count: 9 scenarios for 18 locked bars
+## The count: 10 scenarios for 18 locked bars
 
-The earlier plan ran 19 scenes for 22 tests: about one staged map and one load for each bar. This plan runs **9
+The earlier plan ran 19 scenes for 22 tests: about one staged map and one load for each bar. This plan runs **10
 scenarios**. A scenario is one session on one stage map in one load. `scenes/dense.py` stages several member scenes side by side on that map and plays them on
 one clock. Each member keeps its own staging, readings and rows, and reads and acts at the same local ticks as it would
 alone (`selftest_ignition_scenes.py` DenseTests P1 to P4, each seen red on a planted fault). So one load decides up to
 four bars at the same time.
 
-Why 9 and not fewer:
+Why 10 and not fewer:
 
 - **One wind per map.** Ignition runs one wind read per map (`plan.md` §Scope), and a scene holds still the wind history that its bar
   needs. True calm (cover, breathing, shelter, shimmer), a steady wind (hot wall, fan, orders, blast, fire weather,
@@ -26,6 +26,9 @@ Why 9 and not fewer:
 - **Broad fires apart from small stations.** In the steady wind, the broad fires (fire weather, black, escape) throw ember arcs and
   pull inflow 10 cells past their edge (`RM_FireWeatherRule.ReachBeyondEdge`). Those would reach the readers and fuel of
   the hot wall, fan, orders and blast stations. One split. +1.
+- **Fire weather reads the strongest column on the map.** Its bar reads the map's single strongest fire column
+  (`columnX`, `columnZ`), so any larger fire on the same map is read instead. Live pass 1 met this: the black lane in the
+  same scenario was the stronger column. +1.
 
 A smaller set would need a new wind history that replaces a decided scene's timeline. That is a rewrite of checks that
 already passed live (turning wind 33/33, fire edge 30/30, settings, shelter and blast SUCCESS), for one load saved each.
@@ -55,6 +58,8 @@ already passed live (turning wind 33/33, fire edge 30/30, settings, shelter and 
 - Fan: the unpowered block stood in conduit range. It now stands off it. The weather wind no longer flushes a
   dead-end corridor, because a mod law was added: walls cast a lee (`b0ce5834`).
 - Black: the station needs a map 142 cells long. The dense save is 200 x 200.
+- Pass 1 (2026-12-03): a judged run that opened with corpse links read COULD NOT LOOK; `dense.finish` plays one settle
+  run first. Ash eligibility no longer takes Moving Dunes' home-area and storage exemptions (`build_state.md`).
 - Rows that no bar needs are not reported (`DROPPED` in each scene; each has a `record:` line on `polish.md`).
 
 ## Planted faults
@@ -68,7 +73,7 @@ They run only if a settings row reads differently live than offline, and then al
 
 - One deploy of the small list (`version/small_list.json`), with Ignition and Baroque Biomes (Moving Dunes) at
   `e0cb9cb7` or later. The pass takes one free game (ArchSmall first, then ArchBig).
-- A pass is one run of each of the 9 scenarios, in the order of the matrix. No code or scenario changes inside a pass.
+- A pass is one run of each of the 10 scenarios, in the order of the matrix. No code or scenario changes inside a pass.
 - Each member scene's verdict is recorded as its own test row with `maturation.py live-row` (test id = the scene id). The
   row carries the evidence path of the scenario's run folder (`readings.json` holds every member's readings and rows).
 - The first scenario run of the pass also keeps the early-look save and grid key (`plan.md` line 12; `early_look.py`).
@@ -79,28 +84,28 @@ They run only if a settings row reads differently live than offline, and then al
 
 ## The matrix: locked bars against scenarios
 
-Columns: **1** dn_calm_air; **2** dn_steady_works; **3** dn_steady_front; **4** dn_turn_north; **5** dn_turning_wind; **6** dn_fire_edge; **7** dn_embers; **8** dn_red_sun; **9** sc_settings. `D` the scenario decides the bar (its member scene's rows); `+` it also reads the bar (an interaction scene).
+Columns: **1** dn_calm_air; **2** dn_steady_works; **3** dn_steady_front; **4** dn_fire_weather; **5** dn_turn_north; **6** dn_turning_wind; **7** dn_fire_edge; **8** dn_embers; **9** dn_red_sun; **10** sc_settings. `D` the scenario decides the bar (its member scene's rows); `+` it also reads the bar (an interaction scene).
 
-| bar | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-|---|---|---|---|---|---|---|---|---|---|
-| turning_wind |  |  |  |  | D |  |  |  |  |
-| fire_edge |  |  |  |  |  | D |  |  |  |
-| embers |  |  |  |  |  |  | D |  |  |
-| fire_weather |  |  | D |  |  |  |  |  |  |
-| fire_orders |  | D |  |  |  |  |  |  |  |
-| hot_wall |  | D |  |  |  |  |  |  |  |
-| plumes |  |  | + | D |  |  |  |  |  |
-| shelter | D |  | + |  |  |  |  |  |  |
-| breathing | D |  | + |  |  |  |  |  |  |
-| cover | D |  |  |  |  |  |  |  |  |
-| fan |  | D |  |  |  |  |  |  |  |
-| blast |  | D |  |  |  |  |  |  |  |
-| ash |  |  |  | D |  |  |  |  |  |
-| black |  |  | D |  |  |  |  |  |  |
-| red_sun |  |  |  |  |  |  |  | D |  |
-| shimmer | D |  |  |  |  |  |  |  |  |
-| settings |  |  |  |  |  |  |  |  | D |
-| whole_fire |  |  |  | D |  |  |  |  |  |
+| bar | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| turning_wind |  |  |  |  |  | D |  |  |  |  |
+| fire_edge |  |  |  |  |  |  | D |  |  |  |
+| embers |  |  |  |  |  |  |  | D |  |  |
+| fire_weather |  |  |  | D |  |  |  |  |  |  |
+| fire_orders |  | D |  |  |  |  |  |  |  |  |
+| hot_wall |  | D |  |  |  |  |  |  |  |  |
+| plumes |  |  | + |  | D |  |  |  |  |  |
+| shelter | D |  | + |  |  |  |  |  |  |  |
+| breathing | D |  | + |  |  |  |  |  |  |  |
+| cover | D |  |  |  |  |  |  |  |  |  |
+| fan |  | D |  |  |  |  |  |  |  |  |
+| blast |  | D |  |  |  |  |  |  |  |  |
+| ash |  |  |  |  | D |  |  |  |  |  |
+| black |  |  | D |  |  |  |  |  |  |  |
+| red_sun |  |  |  |  |  |  |  |  | D |  |
+| shimmer | D |  |  |  |  |  |  |  |  |  |
+| settings |  |  |  |  |  |  |  |  |  | D |
+| whole_fire |  |  |  |  | D |  |  |  |  |  |
 
 ## 1. dn_calm_air
 
@@ -391,13 +396,12 @@ Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `door_leak
 
 Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_steady_front.py --game <free game>`
 
-What it stages: one steady ordinary wind toward +x (RM_IgnitionFixture_WindScript_Steady), the broad fires: the long black lane, the escape halves, then the fire-weather arms most downwind (the strongest ember arcs land on bare map). Kept apart from dn_steady_works: a broad front's inflow and its ember arcs would reach the small stations' readers and fuel.
+What it stages: one steady ordinary wind toward +x (RM_IgnitionFixture_WindScript_Steady), the long black lane and the escape halves. Kept apart from dn_steady_works: a broad front's inflow and its ember arcs would reach the small stations' readers and fuel.
 
 Map: the dense stage save `RM_Stage_<Game>_dense` (200 x 200). Members stage in this order, first-fit from the low corner (the first is the most upwind under a +x wind), margin 12:
 
 - `sc_black` (bar `black`): station 40 x 140 at map cell (1, 1); weather WindScript_Steady
 - `sc_air_and_escape` (bar `air_and_escape`): station 40 x 34 at map cell (65, 1); weather WindScript_Steady
-- `sc_fire_weather` (bar `fire_weather`): station 56 x 56 at map cell (129, 1); weather WindScript_Steady
 
 Timeline: one clock for all members; each member plays, reads and acts at the same local ticks as alone (dense.py P1). The longest member plays 11260 ticks offline (a polling member ends sooner live).
 
@@ -452,6 +456,18 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 
 Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `collapse`, `control_never_uses_black`, `main_enters_smoky_black`, `refuge_unreached`, `smoky_refuge`.
 
+## 4. dn_fire_weather
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_fire_weather.py --game <free game>`
+
+What it stages: one steady ordinary wind toward +x (RM_IgnitionFixture_WindScript_Steady): four matched arms of a broad hot front. Alone: its bar reads the map's strongest column (columnX, columnZ), so any other fire on the map can be that column (live pass 1: the black lane was).
+
+Map: the game's ordinary stage save `RM_Stage_<Game>_settlement` (100 x 100). Members stage in this order, first-fit from the low corner (the first is the most upwind under a +x wind), margin 4:
+
+- `sc_fire_weather` (bar `fire_weather`): station 56 x 56 at map cell (1, 1); weather WindScript_Steady
+
+Timeline: one clock for all members; each member plays, reads and acts at the same local ticks as alone (dense.py P1). The longest member plays 6360 ticks offline (a polling member ends sooner live).
+
 ### sc_fire_weather: bar `fire_weather`
 
 PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
@@ -484,7 +500,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 
 Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `global_override`, `never_cools`, `no_inflow`, `roof_no_damp`, `small_same`, `unconditional_column`. Dropped rows (no bar needs them; `polish.md` record): `ember_follows_flow`, `staged_ember_aloft`.
 
-## 4. dn_turn_north
+## 5. dn_turn_north
 
 Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_turn_north.py --game <free game>`
 
@@ -597,7 +613,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 
 Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `break_jumped`, `crew_collapsed`, `footprint_reburns`, `invented_tar`, `prescripted_front`, `replacement_payload`, `shut_door_ignored`, `smoke_in_refuge`, `wet_bank_lit`.
 
-## 5. dn_turning_wind
+## 6. dn_turning_wind
 
 Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_turning_wind.py --game <free game>`
 
@@ -649,7 +665,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 
 Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `calm_forced_lean`, `foil_rotates`, `plume_upwind`, `prevailing_locks`, `readers_frozen`, `turbine_own_axis`.
 
-## 6. dn_fire_edge
+## 7. dn_fire_edge
 
 Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_fire_edge.py --game <free game>`
 
@@ -697,7 +713,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 
 Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `burn_fixed_edge`, `burn_unconstrained`, `calm_head`, `dead_source`, `decorative_turn`, `ember_as_spread`, `gale_no_effect`, `native_bypass`, `wet_burns`, `wetness_only_brake`. Dropped rows (no bar needs them; `polish.md` record): `crew_wet_while_active`.
 
-## 7. dn_embers
+## 8. dn_embers
 
 Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_embers.py --game <free game>`
 
@@ -736,7 +752,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 
 Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `calm_far`, `divorced_ignition`, `drift_against_wind`, `heat_no_effect`, `switch_spotting`, `toggle_fails_ordinary`, `wet_lights`. Dropped rows (no bar needs them; `polish.md` record): `quench_flight_survives`, `quench_no_new_launch`, `staged_quench_aloft`, `staged_quench_out`.
 
-## 8. dn_red_sun
+## 9. dn_red_sun
 
 Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_red_sun.py --game <free game>`
 
@@ -766,7 +782,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 
 Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `no_recovery`, `no_water`, `redness_on_clock`, `uniform_recolour`, `weather_timer`.
 
-## 9. sc_settings
+## 10. sc_settings
 
 Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\sc_settings.py --game <free game>`
 

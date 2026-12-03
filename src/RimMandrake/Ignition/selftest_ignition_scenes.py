@@ -443,6 +443,18 @@ class DenseTests(unittest.TestCase):
         self.assertTrue(seen and all(not running for _, running in seen), "the hook ran while a member was mid-call")
         self.assertEqual([n for n, _ in seen], sorted(n for n, _ in seen), "the hook sees the clock move forward")
 
+    def test_the_judged_run_follows_a_settle_run(self):
+        # pass 1 (2026-12-03): pawns that died in the last clock step opened the judged run's trace with corpse links the
+        # judge cannot prove; one settle run after the members takes those links, and the judged run starts clean
+        dense, _ = self._dense()
+        runs = []
+
+        class S(object):
+            def run(self, until=None, limit=None, **k):
+                runs.append(until)
+        dense.finish(S(), type("C", (), {"end": 60, "limit": 120})())
+        self.assertEqual(runs, [dense.SETTLE_TICKS, 60], "a settle run, then the judged run")
+
     def test_p4_the_game_runs_only_while_every_member_waits(self):
         dense, _ = self._dense()
         ms = [importlib.import_module(n) for n in ("sc_fan", "sc_blast")]

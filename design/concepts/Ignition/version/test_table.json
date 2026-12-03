@@ -114,22 +114,23 @@
         "src/RimMandrake/Ignition/scenes/common.py",
         "src/RimMandrake/Ignition/scenes/surface.py",
         "src/RimMandrake/Ignition/scenes/dense.py",
-        "src/RimMandrake/Ignition/scenes/dn_steady_front.py"
+        "src/RimMandrake/Ignition/scenes/dn_steady_front.py",
+        "src/RimMandrake/Ignition/scenes/dn_fire_weather.py"
       ],
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
       "cheaper_why": "A state read proves the vector. The actual column and indicators must visibly match it.",
-      "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_steady_front.py --game <free game>",
+      "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_fire_weather.py --game <free game>",
       "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
       "runs_today": {
-        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_steady_front.py --game <free game>",
+        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_fire_weather.py --game <free game>",
         "ran": false,
         "entry_exists": true,
         "offline_decision": "PASS",
         "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
       },
       "entry": "sc_fire_weather",
-      "scenario": "dn_steady_front"
+      "scenario": "dn_fire_weather"
     },
     "sc_fire_orders": {
       "id": "sc_fire_orders",
