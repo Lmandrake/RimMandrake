@@ -1,0 +1,2 @@
+jawa/pawn_use_ability mode=job answers accepted=true even when preCast.canHitTarget is false; the pawn drops the job and nothing fires. A live proof that spawns on a random debug map without clearing the plot reads that as a mod FAIL (measured 2026-12-03: 0 of 3 casts on rock, 3 of 3 cleared). Read canHitTarget and clear the plot, roof first, before judging a cast.
+item: RIMMANDRAKE_READ_FIX_53C957A3F3_WITH_FRESH_EYES
