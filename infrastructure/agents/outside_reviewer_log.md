@@ -1844,3 +1844,10 @@ Outcome: CLEAN
 - what: Read all three selftests whole against `geo_landmarks.py`, `round_series.py`, and `sekkulaath_rising_note_check.py` (none has its own boundary page). Verified `excluded_tiles_preserve_output` checks that an all-excluded `author` run refuses before replacing the frozen tile list (`SELFTEST PASS`, `PASS an all-excluded author run...`; `g.main(["check"])` returns 1 only on the pre-existing dropped `BIOME_STONES_DESIGN_BASALT_JOINS_THE_BAND` content row in `geo_landmarks.csv`), `selftest_round_series.py` passes (`all ok`, rc 0) including single-snapshot `add_stop`, and `selftest_sekkulaath_rising_note_check.py` passes (`PASS selftest_sekkulaath_rising_note_check`, rc 0) including POSIX ERE `in_src` and empty-text `event_list_defects`. Marked all three clean.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_59A0BB1010_WITH_FRESH_EYES   2026-12-03 01:03 PST
+- files: src/RimMandrake/Utils/testq/selftest_testq.py
+- result: CLEAN
+- what: Read `selftest_testq.py` whole against `testq.py`, `worker.py`, `design/specs/2026-11-24-wait-lane-job/boundary.md`, and `design/specs/2026-11-23-one-failure-classifier/boundary.md`. Verified `main()` isolates `RM_CONTROL_DB` in a scratch store while keeping all six `t_wait_*` promised tests directly visible to `boundary_check.py` (`promises covered 6 of 6`), and `selftest_testq.py` passes completely (`0 failed`, rc 0). Marked clean.
+- landed: main
+- machine: nothing
