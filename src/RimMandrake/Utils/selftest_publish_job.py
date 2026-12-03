@@ -305,8 +305,10 @@ def t_a_stdin_message_reaches_the_worker(tmp):
     open(os.path.join(work, "src", "x.py"), "a").write("w = 4\n")
     r = again(work, tmp, ["-F", "-", "src/x.py"], stdin="from stdin\n\nbody line\n")
     sha = origin_has(bare, "from stdin", s=5)
-    check(r.returncode == 0 and bool(sha), "a-stdin-message-reaches-the-worker: `-F -` lands with the message read "
-          "from the caller's stdin (rc %s, %r)" % (r.returncode, (r.stdout + r.stderr)[-300:]))
+    body = g("log", "-1", "--format=%b", sha, cwd=bare).split("\n\n")[0].strip() if sha else ""  # trailers follow
+    check(r.returncode == 0 and bool(sha) and body == "body line",
+          "a-stdin-message-reaches-the-worker: `-F -` lands with the message read from the caller's stdin "
+          "(rc %s, body %r, %r)" % (r.returncode, body, (r.stdout + r.stderr)[-300:]))
     open(os.path.join(work, "src", "x.py"), "a").write("w2 = 5\n")
     r2 = again(work, tmp, ["--file=-", "src/x.py"], stdin="from equals stdin\n")
     sha2 = origin_has(bare, "from equals stdin", s=5)
