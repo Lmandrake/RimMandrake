@@ -13,7 +13,6 @@ from pathlib import Path
 
 REPO = Path(str(_RM_ROOT))
 OUT = REPO / "Transient" / "livestock_mockups"
-OUT.mkdir(parents=True, exist_ok=True)
 import os
 IMAGE_SKILLS = Path(os.environ.get("RM_IMAGE_SKILLS_ROOT") or os.path.expanduser("~/dev/MandrakeWorkflows/skills"))  # image skills moved to MandrakeWorkflows 2026-11-19
 GEN = IMAGE_SKILLS / "generating-images/scripts/codex_image.py"
@@ -69,49 +68,85 @@ CREATURES = {
 
 def one(job):
     name, idx, prompt = job
+    OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / f"{name}_opt{idx}.png"
-    if out.exists():
+    if out.exists() and out.stat().st_size > 0:
         return f"SKIP {out.name}"
+    if not GEN.is_file():
+        return f"FAIL {out.name}: missing generator {GEN}"
     full = f"{prompt}. {STYLE}"
+    r = None
     for attempt in (1, 2):
+        if out.exists():
+            out.unlink()
         t0 = time.time()
         r = subprocess.run(
             [sys.executable, str(GEN), "generate", "--out", str(out),
              "--prompt", full, "--timeout", "420"],
             capture_output=True, text=True)
         dt = int(time.time() - t0)
-        if r.returncode == 0 and out.exists():
+        if r.returncode == 0 and out.exists() and out.stat().st_size > 0:
             return f"OK   {out.name} ({dt}s, try {attempt})"
-        time.sleep(3)
-    tail = (r.stderr or r.stdout or "").strip().splitlines()[-1:] or ["no output"]
+        if out.exists():
+            out.unlink()
+        if attempt < 2:
+            time.sleep(3)
+    tail = ((r.stderr or r.stdout or "") if r is not None else "").strip().splitlines()[-1:] or ["no output"]
     return f"FAIL {out.name}: {tail[0][:120]}"
 
 def sheets():
     try:
         from PIL import Image, ImageDraw
     except ImportError:
-        print("SHEETS SKIPPED: no PIL"); return
-    for name in CREATURES:
-        opts = [OUT / f"{name}_opt{i}.png" for i in (1, 2, 3)]
-        if not all(p.exists() for p in opts):
+        print("SHEETS SKIPPED: no PIL"); return 0
+    OUT.mkdir(parents=True, exist_ok=True)
+    sheet_fails = 0
+    for name, prompts in CREATURES.items():
+        opts = [OUT / f"{name}_opt{i}.png" for i in range(1, len(prompts) + 1)]
+        if not opts or not all(p.exists() and p.stat().st_size > 0 for p in opts):
             print(f"SHEET {name}: missing options, skipped"); continue
-        imgs = [Image.open(p).convert("RGBA") for p in opts]
+        imgs = []
+        try:
+            for p in opts:
+                with Image.open(p) as im:
+                    imgs.append(im.convert("RGBA"))
+        except (OSError, ValueError) as exc:
+            print(f"FAIL SHEET {name}: {exc}")
+            sheet_fails += 1
+            continue
         h = 440; pads = 8; label_h = 26
+        target_h = h - label_h - 2 * pads
         scaled = []
+        bad_dim = False
         for im in imgs:
-            w = int(im.width * (h - label_h - 2 * pads) / im.height)
-            scaled.append(im.resize((w, h - label_h - 2 * pads)))
-        W = sum(s.width for s in scaled) + pads * 4
+            if im.width <= 0 or im.height <= 0:
+                bad_dim = True
+                break
+            w = max(1, round(im.width * target_h / im.height))
+            scaled.append(im.resize((w, target_h)))
+        if bad_dim:
+            print(f"FAIL SHEET {name}: non-positive image dimensions")
+            sheet_fails += 1
+            continue
+        probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+        labels = [f"{name} option {i}" for i in range(1, len(scaled) + 1)]
+        col_widths = []
+        for s, lbl in zip(scaled, labels):
+            bbox = probe.textbbox((0, 0), lbl)
+            lbl_w = (bbox[2] - bbox[0]) + 4
+            col_widths.append(max(s.width, lbl_w))
+        W = sum(col_widths) + pads * (len(scaled) + 1)
         sheet = Image.new("RGBA", (W, h), (12, 12, 14, 255))
         d = ImageDraw.Draw(sheet)
         x = pads
-        for i, s in enumerate(scaled, 1):
-            d.text((x + 2, 6), f"{name} option {i}", fill=(230, 230, 225, 255))
-            sheet.paste(s, (x, label_h + pads), s)
-            x += s.width + pads
+        for s, lbl, col_w in zip(scaled, labels, col_widths):
+            d.text((x + 2, 6), lbl, fill=(230, 230, 225, 255))
+            sheet.paste(s, (x + (col_w - s.width) // 2, label_h + pads), s)
+            x += col_w + pads
         outp = OUT / f"SHEET_{name}.png"
         sheet.convert("RGB").save(outp)
         print(f"SHEET {outp.name} written")
+    return sheet_fails
 
 if __name__ == "__main__":
     jobs = [(n, i + 1, p) for n, ps in CREATURES.items() for i, p in enumerate(ps)]
@@ -120,6 +155,6 @@ if __name__ == "__main__":
         for res in ex.map(one, jobs):
             print(res, flush=True)
             failed += res.startswith("FAIL")
-    sheets()
+    failed += sheets()
     print("DONE" if not failed else "DONE with %d FAILED mockup(s)" % failed)
     sys.exit(1 if failed else 0)
