@@ -1,0 +1,9 @@
+{
+ "run_id": "kfd_20261203_kept_east",
+ "test": true,
+ "started": "2026-12-03T08:05:57-08:00",
+ "subjects": [
+  "RM_Murrin__front_back2"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#d22c47+preamble@v4#815246+regen_prompt_edit@v2#209449+severity@v8#a02162+creature@v5#78b1be"
+}
