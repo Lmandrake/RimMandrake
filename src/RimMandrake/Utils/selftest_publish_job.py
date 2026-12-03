@@ -120,12 +120,19 @@ def hold(tmp):
 
 def descendants(pid):
     kids, out = {}, []
-    for d in os.listdir("/proc"):
-        if d.isdigit():
-            try:
-                kids.setdefault(int(open("/proc/%s/stat" % d).read().rsplit(")", 1)[1].split()[1]), []).append(int(d))
-            except (OSError, ValueError, IndexError):
-                pass
+    if sys.platform == "darwin":
+        r = subprocess.run(["ps", "-axo", "pid=,ppid="], capture_output=True, text=True, check=False)
+        for ln in r.stdout.splitlines():
+            parts = ln.split()
+            if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
+                kids.setdefault(int(parts[1]), []).append(int(parts[0]))
+    else:
+        for d in os.listdir("/proc"):
+            if d.isdigit():
+                try:
+                    kids.setdefault(int(open("/proc/%s/stat" % d).read().rsplit(")", 1)[1].split()[1]), []).append(int(d))
+                except (OSError, ValueError, IndexError):
+                    pass
     todo = [pid]
     while todo:
         p = todo.pop()
@@ -204,6 +211,11 @@ def t_a_killed_caller_still_lands(tmp):
     h.kill()
     h.wait()
     sha = origin_has(bare, "killed caller lands")
+    deadline = time.time() + 10
+    jobs_dir = os.path.join(work, ".git", "publish-jobs")
+    while time.time() < deadline and not any(
+            os.path.exists(os.path.join(jobs_dir, j, "result.json")) for j in os.listdir(jobs_dir)):
+        time.sleep(0.05)
     check(bool(sha), "a-killed-caller-still-lands: the commit landed on origin after its caller was killed "
           "(origin main: %s)" % g("log", "-1", "--format=%h %s", "main", cwd=bare))
     STATE.update(work=work, tmp=tmp, args=args, sha=sha)
@@ -293,6 +305,27 @@ def t_a_stdin_message_reaches_the_worker(tmp):
     sha = origin_has(bare, "from stdin", s=5)
     check(r.returncode == 0 and bool(sha), "a-stdin-message-reaches-the-worker: `-F -` lands with the message read "
           "from the caller's stdin (rc %s, %r)" % (r.returncode, (r.stdout + r.stderr)[-300:]))
+    open(os.path.join(work, "src", "x.py"), "a").write("w2 = 5\n")
+    r2 = again(work, tmp, ["--file=-", "src/x.py"], stdin="from equals stdin\n")
+    sha2 = origin_has(bare, "from equals stdin", s=5)
+    check(r2.returncode == 0 and bool(sha2), "a-stdin-message-reaches-the-worker: `--file=-` also lands with stdin "
+          "(rc %s, %r)" % (r2.returncode, (r2.stdout + r2.stderr)[-300:]))
+
+
+def t_start_ticks_distinguishes_blind_from_gone(_tmp):
+    import publish_job as pj
+    from unittest.mock import patch
+    me = pj._start_ticks(os.getpid())
+    check(isinstance(me, str) and bool(me) and me != "None" and len(me.split()) == 1,
+          "a-killed-caller-still-lands: _start_ticks reads this process's start token (%r)" % (me,))
+    with patch.object(pj.sys, "platform", "linux"), patch("builtins.open", side_effect=FileNotFoundError), \
+            patch.object(pj.os.path, "exists", return_value=False):
+        try:
+            got = pj._start_ticks(os.getpid())
+        except OSError:
+            got = "RAISED"
+        check(got == "RAISED", "a-killed-caller-still-lands: missing /proc on Linux raises OSError, never gone (%r)"
+              % (got,))
 
 
 def t_follow_result_during_drain(tmp):
@@ -331,7 +364,8 @@ def t_follow_result_during_drain(tmp):
 def main():
     for t in (t_a_killed_caller_still_lands, t_a_second_call_reports_the_end, t_a_read_end_is_not_read_again,
               t_a_second_call_follows_a_running_publish, t_a_refusal_keeps_its_exit_and_its_stream,
-              t_an_ended_refusal_is_run_again, t_a_stdin_message_reaches_the_worker, t_follow_result_during_drain):
+              t_an_ended_refusal_is_run_again, t_a_stdin_message_reaches_the_worker, t_follow_result_during_drain,
+              t_start_ticks_distinguishes_blind_from_gone):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:
             t(tmp)
