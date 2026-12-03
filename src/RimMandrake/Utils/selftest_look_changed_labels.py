@@ -3,19 +3,23 @@
 trees. Prints one line, PASS n/n (each failed promise first, one line each). Also run by `look_changed_labels.py --selftest`."""
 import json
 import os
+import shutil
 import sys
 import tempfile
 
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import look_changed_labels as LC  # noqa: E402
 import walk_twins  # noqa: E402
 
 CELLS = [{"key": "1", "name": "burn front AFTER", "inputs": ["src/a.py"]}, {"key": "2", "name": "creatures", "inputs": ["src/b.py"]},
          {"key": "4", "name": "roofed grass", "inputs": ["src/d.py"]}]
+_TREES = []
 
 
 def tree():
     root = tempfile.mkdtemp(prefix="look_changed_")
+    _TREES.append(root)
     for f, text in (("src/a.py", "a1"), ("src/b.py", "b1"), ("src/c.py", "c1"), ("src/d.py", "d1")):
         os.makedirs(os.path.dirname(os.path.join(root, f)), exist_ok=True)
         with open(os.path.join(root, f), "w") as fh:
@@ -105,14 +109,19 @@ def main():
              t_a_cell_absent_from_the_last_look_is_new, t_no_prior_look_labels_every_cell_new,
              t_a_cell_removed_since_the_last_look_is_named_in_the_notes]
     bad = 0
-    for t in tests:
-        try:
-            ok, detail = t()
-        except Exception as e:      # noqa: BLE001  a crash is a failed promise, named
-            ok, detail = False, "%s: %s" % (type(e).__name__, e)
-        if not ok:
-            bad += 1
-            print("FAIL %s: %s" % (t.__name__, detail))
+    try:
+        for t in tests:
+            try:
+                ok, detail = t()
+            except Exception as e:      # noqa: BLE001  a crash is a failed promise, named
+                ok, detail = False, "%s: %s" % (type(e).__name__, e)
+            if not ok:
+                bad += 1
+                print("FAIL %s: %s" % (t.__name__, detail))
+    finally:
+        for p in _TREES:
+            shutil.rmtree(p, ignore_errors=True)
+        _TREES.clear()
     print("%s %d/%d" % ("FAIL" if bad else "PASS", len(tests) - bad, len(tests)))
     return 1 if bad else 0
 
