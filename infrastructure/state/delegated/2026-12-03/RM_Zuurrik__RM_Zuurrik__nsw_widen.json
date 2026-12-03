@@ -1,0 +1,20 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_Zuurrik__RM_Zuurrik__nsw_widen",
+  "question": "do the facings read as one creature of one size on turning; is the resample sharp, whole, on its canvas, on one feet row",
+  "verdicts": [
+    {
+      "picture_sha256": "8ca1cf9cfc2463f4c55c934c8170f26d49a43360b67fc55978f0b78696cacefc",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "uniform resample x1.0828 about the feet, seated on the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 1 (judge_verdict.md): RM_Zuurrik: PASS. The north bbox goes from 157x135 to 170x146 (south 200x148), so the height now matches the south. The area goes from 82% to 96% of the south's (10087 -> 11824; south 12367). The ground moves from 207 to 208. The picture is whole and sharp."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT",
+  "bundle": "WB-cause-RIMMANDRAKE-ENLARGE-BRATHEK-NORTH-DRAWN-SMALLER-THAN-FRONT-20261203-163022"
+}

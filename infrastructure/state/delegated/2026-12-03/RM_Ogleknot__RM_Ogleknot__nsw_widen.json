@@ -1,0 +1,20 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_Ogleknot__RM_Ogleknot__nsw_widen",
+  "question": "do the facings read as one creature of one size on turning; is the resample sharp, whole, on its canvas, on one feet row",
+  "verdicts": [
+    {
+      "picture_sha256": "de54e8c1918890828fa6da47947cb71a4ba04e6fa6fb5fe2250f07630e749bc1",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "uniform resample x1.0712 about the feet, seated on the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 1 (judge_verdict.md): RM_Ogleknot: PASS. The widest body run goes from 107 to 114 px (south 123), and the area from 81% to 93% of the south's (11774 -> 13470; south 14466). The picture is whole and sharp. A small offset is listed under polish."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT",
+  "bundle": "WB-cause-RIMMANDRAKE-ENLARGE-BRATHEK-NORTH-DRAWN-SMALLER-THAN-FRONT-20261203-163022"
+}

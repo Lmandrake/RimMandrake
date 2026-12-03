@@ -1,0 +1,40 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RSW_Faa__FaaVariant__nsw_widen",
+  "question": "do the facings read as one creature of one size on turning; is the resample sharp, whole, on its canvas, on one feet row",
+  "verdicts": [
+    {
+      "picture_sha256": "5156b1dde0682abf7f74a9b8d54f0a6b7075953e8c0089af0903fbcc3320f0ed",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "uniform resample x1.2205 about the feet, seated on the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 3 (judge_verdict_3.md): RSW_Faa: PASS \u2014 the candidate agrees better on size (C2: \"Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO\"). Alpha>128 measurements on a 256 canvas: current north 79x172, area 7739 = 67% of south (112x175, area 11581), so the north reads small. Candidate north 95x209, area 11485 = 99% of south. The width gap to south shrinks from 33 to 17 px. Height is now 209 against south's 175. That comes from the north's drawn shape (long tail fan, seen lengthwise), not from the scale, and it stays under east's length of 250. East and south are exact pixel sh"
+      }
+    },
+    {
+      "picture_sha256": "718198aeb267e4cf3c0b685f7b6478873d6ca1881ec6e35e9f8bf7afc793fb68",
+      "facing": "east",
+      "verdict": "KEEP",
+      "change": "pure shift onto the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 3 (judge_verdict_3.md): RSW_Faa: PASS \u2014 the candidate agrees better on size (C2: \"Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO\"). Alpha>128 measurements on a 256 canvas: current north 79x172, area 7739 = 67% of south (112x175, area 11581), so the north reads small. Candidate north 95x209, area 11485 = 99% of south. The width gap to south shrinks from 33 to 17 px. Height is now 209 against south's 175. That comes from the north's drawn shape (long tail fan, seen lengthwise), not from the scale, and it stays under east's length of 250. East and south are exact pixel sh"
+      }
+    },
+    {
+      "picture_sha256": "2d6a040240a25528bc60eacd409297f66394057db02193acaa82266440f411b8",
+      "facing": "south",
+      "verdict": "KEEP",
+      "change": "pure shift onto the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 3 (judge_verdict_3.md): RSW_Faa: PASS \u2014 the candidate agrees better on size (C2: \"Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO\"). Alpha>128 measurements on a 256 canvas: current north 79x172, area 7739 = 67% of south (112x175, area 11581), so the north reads small. Candidate north 95x209, area 11485 = 99% of south. The width gap to south shrinks from 33 to 17 px. Height is now 209 against south's 175. That comes from the north's drawn shape (long tail fan, seen lengthwise), not from the scale, and it stays under east's length of 250. East and south are exact pixel sh"
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT",
+  "bundle": "WB-cause-RIMMANDRAKE-ENLARGE-BRATHEK-NORTH-DRAWN-SMALLER-THAN-FRONT-20261203-163022"
+}

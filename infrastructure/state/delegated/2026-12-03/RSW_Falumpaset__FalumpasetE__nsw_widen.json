@@ -1,0 +1,20 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RSW_Falumpaset__FalumpasetE__nsw_widen",
+  "question": "do the facings read as one creature of one size on turning; is the resample sharp, whole, on its canvas, on one feet row",
+  "verdicts": [
+    {
+      "picture_sha256": "09a688f4caf07d3306bed0b283064a4b88b33e7e89d0ee3d4664567c89c85613",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "uniform resample x1.1216 about the feet, seated on the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 3 (judge_verdict_3.md): RSW_Falumpaset: PASS \u2014 the candidate agrees better on size (C2). Current north 97x201, area 11486 = 64% of south (129x210, area 18012). Candidate north 108x225, area 14416 = 80%. The rump-top height is now about 192 px, matching east's hump at 188; the current gave about 171. East and south are unchanged. All three facings rest on ground row 224. The resampled north is sharp at 3x, and at 32 ppc it reads as the same animal at the same mass. The visible top of the head (current row 24, alpha 176) lands on row 0 (alpha 181). Only the alpha \u22645 fringe from current rows 21-23 drops off the canvas, "
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT",
+  "bundle": "WB-cause-RIMMANDRAKE-ENLARGE-BRATHEK-NORTH-DRAWN-SMALLER-THAN-FRONT-20261203-163022"
+}

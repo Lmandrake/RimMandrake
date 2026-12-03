@@ -1,0 +1,40 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "JOE_Nautilant__dessicated_nautilant__nsw_widen",
+  "question": "do the facings read as one creature of one size on turning; is the resample sharp, whole, on its canvas, on one feet row",
+  "verdicts": [
+    {
+      "picture_sha256": "a9949d4f7f11a9bb7065f404d275c1953b28e4fffb022752fb8ebba6ee6c721b",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "uniform resample x1.1096 about the feet, seated on the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 2 (judge_verdict_2.md): JOE_Nautilant: PASS \u2014 north 203x399, area 63223 (78% of south 265x409, 81489) -> 225x442, area 77790 (95%); width gap 62 -> 40 px, height now 33 px over south (8%). At 150 ppc and 32 ppc it reads as the same shell. Ground row 442 on all three (east +47, south +34 px shift, area unchanged). The top outline is no longer touching the canvas edge (row 0 alpha 217 -> 0). Sharp."
+      }
+    },
+    {
+      "picture_sha256": "138c5d638eadbc3de6824b661971f8e41472895783491ab6510e957733dcdb55",
+      "facing": "east",
+      "verdict": "KEEP",
+      "change": "pure shift onto the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 2 (judge_verdict_2.md): JOE_Nautilant: PASS \u2014 north 203x399, area 63223 (78% of south 265x409, 81489) -> 225x442, area 77790 (95%); width gap 62 -> 40 px, height now 33 px over south (8%). At 150 ppc and 32 ppc it reads as the same shell. Ground row 442 on all three (east +47, south +34 px shift, area unchanged). The top outline is no longer touching the canvas edge (row 0 alpha 217 -> 0). Sharp."
+      }
+    },
+    {
+      "picture_sha256": "74f9cd5468f96d8b38fa919a0e56c0b1bfeb20d588a5f8890b60bc022472e534",
+      "facing": "south",
+      "verdict": "KEEP",
+      "change": "pure shift onto the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 2 (judge_verdict_2.md): JOE_Nautilant: PASS \u2014 north 203x399, area 63223 (78% of south 265x409, 81489) -> 225x442, area 77790 (95%); width gap 62 -> 40 px, height now 33 px over south (8%). At 150 ppc and 32 ppc it reads as the same shell. Ground row 442 on all three (east +47, south +34 px shift, area unchanged). The top outline is no longer touching the canvas edge (row 0 alpha 217 -> 0). Sharp."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT",
+  "bundle": "WB-cause-RIMMANDRAKE-ENLARGE-BRATHEK-NORTH-DRAWN-SMALLER-THAN-FRONT-20261203-163022"
+}

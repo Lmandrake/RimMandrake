@@ -1,0 +1,20 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_SootGristleswarm__RM_SootGristleswarm__nsw_widen",
+  "question": "do the facings read as one creature of one size on turning; is the resample sharp, whole, on its canvas, on one feet row",
+  "verdicts": [
+    {
+      "picture_sha256": "11520a918cc6781f5f1fc579e1f5c241c9e618b1e903ebb3a630960e847bc4ad",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "uniform resample x1.1735 about the feet, seated on the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 1 (judge_verdict.md): RM_SootGristleswarm: PASS. Measured on the carapace (the rigid body, C4), the widest body run goes from 99 to about 132 px (south about 123) and the body height from about 80 to about 92 rows (south about 94). The area goes from 75% to 103% of the south's (8860 -> 12142; south 11805). The ground stays on row 197, and the picture is whole and sharp."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT",
+  "bundle": "WB-cause-RIMMANDRAKE-ENLARGE-BRATHEK-NORTH-DRAWN-SMALLER-THAN-FRONT-20261203-163022"
+}
