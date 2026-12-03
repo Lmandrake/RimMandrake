@@ -17,6 +17,8 @@ import sys
 import tempfile
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
+from queue import Queue
 from pathlib import Path
 from unittest.mock import patch
 
@@ -125,6 +127,36 @@ def t_independent_trees_never_shared():
         assert got3 and got3[0][0] == first[0], "the waiting publish did not get the freed tree: %s" % got3
         for fd in (got2[0][1], got3[0][1]):
             os.close(fd)
+
+
+def t_small_publishes_check_in_distinct_trees():
+    """Two publish calls sharing a kept-tree directory can enter their pipeline checks at once."""
+    with tempfile.TemporaryDirectory() as tmp:
+        # The door serializes publishes from one clone. Use separate clones on the same simulated machine.
+        first, first_marker, first_paths = pipeline_repo(tmp, "first")
+        second, second_marker, second_paths = pipeline_repo(tmp, "second")
+        entered = Queue()
+        release = threading.Event()
+        run_pipeline = P.run_selected_pipeline
+
+        def pause_at_pipeline(tree, *args, **kwargs):
+            entered.put(Path(tree).resolve())
+            assert release.wait(45), "the pipeline checks were not released"
+            return run_pipeline(tree, *args, **kwargs)
+
+        env = dict(QUIET, PUBLISH_TEXT_TREES="2", **{P.KEPT_ROOT_ENV: str(Path(tmp) / "kept")})
+        with patch.dict(os.environ, env), patch.object(P, "run_selected_pipeline", pause_at_pipeline), \
+                ThreadPoolExecutor(max_workers=2) as pool:
+            try:
+                one = pool.submit(P.publish, first, first_paths, "first fixture change")
+                first_tree = entered.get(timeout=20)
+                two = pool.submit(P.publish, second, second_paths, "second fixture change")
+                second_tree = entered.get(timeout=20)
+                assert first_tree != second_tree, f"overlapping publishes checked in {first_tree}"
+            finally:
+                release.set()
+            assert one.result() and two.result(), "both fixture publishes must land"
+        assert first_marker.exists() and second_marker.exists(), "both pipeline probes must run"
 
 
 def t_extra_independent_trees_are_removed():
@@ -378,7 +410,8 @@ def t_footer_lands_pipeline_code_once():
 
 
 TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_one_tree_machine_keeps_the_wide_slot,
-         t_independent_trees_never_shared, t_extra_independent_trees_are_removed, t_door_keeps_a_timing_record,
+         t_independent_trees_never_shared, t_small_publishes_check_in_distinct_trees,
+         t_extra_independent_trees_are_removed, t_door_keeps_a_timing_record,
          t_a_refused_publish_is_recorded, t_record_failure_never_stops_a_publish, t_no_record_from_a_fixture_by_default, t_record_warning_failure_never_escapes,
          t_refresh_makes_stale_records_fresh, t_refresh_red_raises_the_alarm_with_its_range,
          t_refresh_runs_only_under_the_load_line, t_refresh_rechecks_load_between_batches,
