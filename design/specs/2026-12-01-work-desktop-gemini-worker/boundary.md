@@ -73,6 +73,10 @@ Offline simulation: yes.
 - **whole_job_asking_for_live_game_is_refused_with_reason.** A whole job asking for a running RimWorld, Windows C# compiler, another machine's systemd unit, or Archmagi-only state is refused in code with its reason (`claims.jsonl`, `outside_reviewer_log.md`, and `receipt.json` with `state="void"`) without starting an `agy` session.
 - **work_router_can_route_whole_gemini_job_to_work_desktop.** Publishing `infrastructure/agents/gemini_worker/whole_job_room.json` lets `gemini_lane.desktop_room` and `whole_jobs.place` pick `Work Desktop` for a whole job of provider `gemini`, and `gemini_lane.desktop_read` reads the landed `receipt.json` and `DONE.md`.
 - **idle_worker_advertises_whole_job_room.** After a signed-in, synced pass checks the stop file, reads the owner holds and finds its inbox idle, the worker publishes its measured room. It refreshes the reading halfway through its freshness window so an idle poll can fail while the coordinator still has a current reading. A room publication leaves the worker status and claims out of the commit.
+- **a_free_slot_advertises_room_while_another_slot_works.** A slot that finds no work to take, while other slots
+  still work, publishes the same measured room under the same freshness rule. Without this, a worker that always has
+  a marked or unmarked ticket in hand never reaches the idle branch and never offers room for a whole job (measured
+  2026-12-02, 13:02 to 18:20 PST: passes with idle slots and no room notice on main).
 - **work_router_starters_refuse_gemini_marked_tickets.** `start_check` refuses a ticket whose `provider` is `gemini` for `claude` and `codex` starters (even with `--despite-park`) while admitting `gemini`.
 - **one_slot_uses_the_whole_job_worker.** With one configured slot, both the one-pass and the continuous commands
   accept whole jobs and checked unmarked tickets through that slot.

@@ -409,6 +409,46 @@ def t_idle_worker_advertises_whole_job_room():
         assert json.loads((coord / GW.ROOM_REL).read_text())["at"] == clock
 
 
+def t_a_free_slot_advertises_room_while_another_slot_works():
+    """Measured 2026-12-02 13:02-18:20 PST: the Work Desktop worker ran passes with one to three of four slots idle
+    and always some marked or unmarked ticket to take, so the pass-start idle branch never ran and no room notice
+    reached main. A slot that finds no work while another slot works publishes the room."""
+    import machine_line
+
+    def one_pass(name, **extra):
+        _, coord, state = _make_git_fixture(name)
+        sync, publish = _sync_and_publish()
+        job_rel = GW.JOBS_REL + "/busy-room"
+        job = coord / job_rel
+        job.mkdir()
+        (job / "prompt.md").write_text("Review the notes.\n", encoding="utf-8")
+        (job / "item.txt").write_text("RM_BUSY_ROOM\n", encoding="utf-8")
+        publish(coord, "route whole job", [job_rel + "/prompt.md", job_rel + "/item.txt"])
+        seen = []
+
+        def session(_brief, _model, checkout, _session_dir, timeout=None):
+            seen.append(checkout)
+            Path(checkout, job_rel, "DONE.md").write_text("# Done\n", encoding="utf-8")
+            return {"rc": 0}
+
+        with patch.object(machine_line, "read_local", return_value={"load1": 3, "load5": 2, "cores": 16}):
+            res = GW.run_slots_pass(repo=str(coord), state_dir=str(state), machine="WorkDesktop", slots=2,
+                                    now_fn=lambda: NOW, signin_check=lambda: (True, "ok"), syncer=lambda: sync(coord),
+                                    slot_syncer=sync, events_reader=lambda: [], slot_publisher=publish,
+                                    session_runner=session, review_status_runner=lambda *a: (True, "OK"),
+                                    fresh_reader=lambda *a: {"verdict": "CLEAN", "reads": 1, "records": []},
+                                    **extra)
+        assert res["action"] == "slots_done" and len(seen) == 1, (res, seen)
+        sync(coord)
+        return coord
+
+    quiet = one_pass("busy_room_quiet")
+    assert not (quiet / GW.ROOM_REL).exists(), "a pass without report_room publishes no room"
+    coord = one_pass("busy_room", report_room=True)
+    room = GL.desktop_room(coord, now=NOW)
+    assert room == {"load": 3, "cores": 16, "why": None}, room
+
+
 def t_one_slot_uses_the_whole_job_worker():
     with patch.object(GW, "run_slots_pass", return_value={"action": "idle"}) as slots, \
             patch.object(GW, "run_one_pass", return_value={"action": "idle"}) as old, \
@@ -487,6 +527,7 @@ def main():
         t_whole_job_asking_for_live_game_is_refused_with_reason,
         t_work_router_can_route_whole_gemini_job_to_work_desktop,
         t_idle_worker_advertises_whole_job_room,
+        t_a_free_slot_advertises_room_while_another_slot_works,
         t_one_slot_uses_the_whole_job_worker,
         t_only_committed_job_folders_are_admitted,
         t_an_unpublished_whole_job_retries_without_a_new_session,

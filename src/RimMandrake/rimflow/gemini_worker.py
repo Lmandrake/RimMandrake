@@ -3422,6 +3422,9 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                 if deferred_by_conflict and active_slots:
                     slot_cond.wait()
                     continue
+                if report_room:     # this slot is free: the router may send a whole job while the others work
+                    with publish_lock:
+                        advertise_idle_room(repo, now_fn(), coord_pub, printer)
                 return None
 
     def release_slot(slot_id, work_key, outcome_dict):

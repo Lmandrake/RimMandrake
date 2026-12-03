@@ -1126,6 +1126,11 @@ def t_idle_worker_advertises_whole_job_room():
     W.t_idle_worker_advertises_whole_job_room()
 
 
+def t_a_free_slot_advertises_room_while_another_slot_works():
+    import selftest_gemini_worker_whole_jobs as W
+    W.t_a_free_slot_advertises_room_while_another_slot_works()
+
+
 def t_hang_guard_ends_the_session_process_group():
     import selftest_gemini_worker_slots as S
     S.t_hang_guard_ends_the_session_process_group()
@@ -1702,6 +1707,7 @@ def main():
         t_whole_job_asking_for_live_game_is_refused_with_reason,
         t_work_router_can_route_whole_gemini_job_to_work_desktop,
         t_idle_worker_advertises_whole_job_room,
+        t_a_free_slot_advertises_room_while_another_slot_works,
         t_one_slot_uses_the_whole_job_worker,
         t_only_committed_job_folders_are_admitted,
         t_an_unpublished_whole_job_retries_without_a_new_session,
