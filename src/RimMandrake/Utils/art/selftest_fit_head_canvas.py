@@ -175,6 +175,25 @@ with tempfile.TemporaryDirectory() as td:
     check(all(rows[f]["w_ratio"] <= env["limits"]["width_ratio_max"] + 0.01 for f in F.FACINGS),
           "fit honours width_ratio_max", rows)
 
+    # a fit clamped by a ratio cap must pass its own judge with NO tolerance: the cap is computed on the source, and
+    # resampling can add a pixel (Herglic r2, SPECIES_HEADS_REDRAW_GREY_FOR_TINT: east w 1.25008 > 1.25 after the fit
+    # clamped it, so the code gate refused the head before any reviewer). A sweep of fractional east widths.
+    over = []
+    for i in range(24):
+        sw = os.path.join(td, f"Sweep{i}")
+        os.makedirs(sw)
+        sp_ = []
+        for f in F.FACINGS:
+            q = os.path.join(sw, f"w_{f}.png")
+            head(q, (0.62 + i * 0.0013) if f == "east" else 0.40, 0.40, bottom=0.80)   # east binds width
+            sp_.append(q)
+        o = os.path.join(sw, "out")
+        F.main(["fit", "--stem", "W_Head", "--out", o] + sp_)
+        _, ext_ = F.measure_dir(o)
+        v_, _ = F.judge(ext_, env, "Sweep")
+        over += [(i, r, round(val, 5)) for f_, r, val, _l in v_ if r in ("too wide (with appendages)", "too tall")]
+    check(not over, "a ratio-clamped fit passes its own judge exactly (24 fractional east widths)", over)
+
     # a side profile 1.36x its front (the Mimbanese case): one scale cannot fix it, per-facing factors can
     side = os.path.join(td, "Side")
     os.makedirs(side)

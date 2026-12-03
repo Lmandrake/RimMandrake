@@ -540,8 +540,9 @@ def fit_scale(meas, fscale, squeeze, env, height_ratio, species=None):
     for f, e in meas.items():
         bb, k, vs = e["bbox"], e["skull"], vsk[f]
         fs, sq = fscale[f], fscale[f] * squeeze[f]
-        caps = {"skull height_ratio_max": lim["height_ratio_max"] * vs["h"] / (k["h"] * fs),
-                "bbox width_ratio_max": lim["width_ratio_max"] * van[f]["w"] / (bb["w"] * sq),
+        px = 2.0 / CANVAS   # the same 2 px spare: a cap met exactly on the source can measure a pixel over once resampled
+        caps = {"skull height_ratio_max": (lim["height_ratio_max"] * vs["h"] - px) / (k["h"] * fs),
+                "bbox width_ratio_max": (lim["width_ratio_max"] * van[f]["w"] - px) / (bb["w"] * sq),
                 "canvas top": (vs["b"] - m) / max(1e-6, (k["b"] - bb["t"]) * fs),
                 "canvas left": (vs["cx"] - m) / max(1e-6, (k["cx"] - bb["l"]) * sq),
                 "canvas right": (1 - m - vs["cx"]) / max(1e-6, (bb["r"] - k["cx"]) * sq)}
