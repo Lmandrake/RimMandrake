@@ -270,3 +270,11 @@ Fixed: 0df1f0d9327
 - **Act then:** The Conductor parked the ticket on the hold that its last part waits for (`rimflow block --kind owner`).
 - **Tools:** `list_dispatch.py` (the "not recovered" text of a NEEDS CONDUCTOR line), work bundle refusals.
 
+
+### A run installs a unit before its text lands, and the alarm sends a fixer to the run's own files
+
+- **Form:** A live run installs a new systemd unit on the machine to test it, before its publish lands the unit's text. The check that every installed unit has its text in the repo reads a true fault, reopens its standing item every 15 minutes and asks for a fixer, while the only run that can clear the fault is the run that is still working.
+- **Seen:** 2026-12-02, 11:18 PM to 11:46 PM PST. The run on `RIMMANDRAKE_CUT_PUBLISH_WAIT_SMALL_PUBLISHES_SKIP_SLOT_RECORDS_FRESH` installed `rm-door-reads-refresh.service` and `.timer`; their text was in the run's clone and not on origin/main. `ops_clocks.py check` read "installed only on this machine" for both (MEASURED 11:50 PM PST), and `LIVE_RESTORE_UNITS_5B47353D` reopened twice. The `NEEDS CONDUCTOR` line named a different unit, `rm-work-router-page`, from an older refusal; that unit was in the repo and its timer had run at 11:45 PM PST.
+- **Cost:** Two reopens of a closed item, one `NEEDS CONDUCTOR` line that named the wrong unit, and a hand read to find that a live run held the files.
+- **Act then:** The Conductor parked the item until that run ends (`rimflow wait`), so that no fixer starts on the run's files.
+- **Tools:** `ops_clocks.py check`, `deadman_check.py` (`rimflow live --result broken`), `red_dispatch.py`, `list_dispatch.py` (the "not recovered" text).
