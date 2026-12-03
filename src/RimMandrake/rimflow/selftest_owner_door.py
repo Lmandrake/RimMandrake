@@ -24,7 +24,7 @@ WORDS = "  Stop the Ignition walk NOW.\nSecond line: 取消 — don't touch Arch
 
 
 def check(ok, name, detail=""):
-    print("%s  %s%s" % ("PASS" if ok else "FAIL", name, (": " + detail) if (detail and not ok) else ""))
+    print("%s  %s%s" % ("PASS" if ok else "FAIL", name, (": " + str(detail)) if (detail and not ok) else ""))
     if not ok:
         FAILS.append(name)
 
@@ -54,11 +54,32 @@ def t_one_command_one_line():
           and rows[0]["who"] == "OWNER" and rows[0]["id"] == rec["id"],
           "one-command-one-line", repr(rows))
     r = subprocess.run([sys.executable, os.path.join(HERE, "owner_door.py"), "say", "--no-ledger", "-"],
-                       input=WORDS + "\n", capture_output=True, text=True, env=dict(os.environ), timeout=60)
+                       input=WORDS, capture_output=True, text=True, env=dict(os.environ), timeout=60)
     rows, _ = OD.lines()
     check(r.returncode == 0 and len(rows) == 2 and rows[1]["words"] == WORDS and rows[1]["id"] in r.stdout,
           "one-command-one-line (the command, words on stdin)", r.stdout + r.stderr)
 
+
+
+def t_one_command_one_line_edges():
+    """Fresh-read cases: a message that starts with a dash, a U+2028 inside the words, stdin kept byte for byte."""
+    import owner_door as OD
+    fresh_state()
+    door = os.path.join(HERE, "..", "..", "..", "door")
+    r = subprocess.run([door, "--help"], capture_output=True, text=True, env=dict(os.environ), timeout=60)
+    rows, _ = OD.lines()
+    check(r.returncode == 0 and len(rows) == 1 and rows[0]["words"] == "--help",
+          "one-command-one-line (./door takes words that start with a dash)", r.stdout + r.stderr)
+    odd = "line one\u2028still line one\r\nand a CRLF\n"
+    OD.say(odd, date=fake_date, spawn=False)
+    rows, torn = OD.lines()
+    check(torn == 0 and rows[-1]["words"] == odd and any(x["words"] == odd for x in OD.unread()),
+          "one-command-one-line (a U+2028 in his words keeps the line)", (torn, rows[-1:]))
+    r = subprocess.run([sys.executable, os.path.join(HERE, "owner_door.py"), "say", "--no-ledger", "-"],
+                       input=odd.encode("utf-8"), capture_output=True, env=dict(os.environ), timeout=60)
+    rows, _ = OD.lines()
+    check(r.returncode == 0 and rows[-1]["words"] == odd,
+          "one-command-one-line (stdin is kept byte for byte, its newlines too)", repr(rows[-1:]))
 
 
 def t_shown_at_the_ended_turn():
@@ -337,7 +358,7 @@ def main(argv):
     if "--mutants" in argv:
         return mutants()
     sys.path.insert(0, HERE)
-    for t in (t_one_command_one_line, t_the_words_whole, t_shown_at_the_ended_turn, t_read_only_after_a_turn_printed_it,
+    for t in (t_one_command_one_line, t_one_command_one_line_edges, t_the_words_whole, t_shown_at_the_ended_turn, t_read_only_after_a_turn_printed_it,
               t_no_line_lost_at_a_restart, t_first_in_the_wake, t_the_quick_run_carries_them,
               t_his_words_on_the_ledger_once, t_a_test_process_reads_no_real_door):
         t()

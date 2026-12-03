@@ -44,15 +44,17 @@ session. That is the first live session, which the Conductor opens after it show
   and prints its output whole under the Pacific time of that reading.
 - **messenger-stop-list-only.** `messenger.py stop <name> --said "<his words>"` runs only `./pipe off`, `./pipe stop`,
   `./game` or `./bridge`, with his words.
-- **messenger-refuses-and-doors.** Any other act (`messenger.py other`, an unknown status or stop name) is refused,
-  and his words go through the door.
+- **messenger-refuses-and-doors.** Any other act (an unknown verb, an unknown status or stop name) is refused, and
+  his words, when given with `--said`, go through the door.
 - **messenger-guard-allows-only-its-tool.** In the messenger window, the guard hook allows only `messenger.py` calls.
   It refuses every other tool and command, and names the door command in its reason.
 - **messenger-restarts-small.** When a turn ends past `messenger.RESTART_TOKENS`, the messenger's Stop hook asks for
   one last line to him and sets the restart flag; at the next Stop it ends the window, and the loop starts a fresh
-  window in the same tile (three quick restarts in a row stop the loop).
+  window in the same tile (three quick restarts in a row stop the loop). When the home cannot be written and holds no
+  guard hook yet, no window starts.
 - **messenger-tile-is-small.** The tile starts in the messenger's own home outside the repo (so the project's
-  `CLAUDE.md` is not loaded), on Sonnet, with `--remote-control 'MESSENGER'`.
+  `CLAUDE.md` is not loaded), on Sonnet, with `--remote-control 'MESSENGER'`. Its first launch makes that home; Windows
+  Terminal starts the tile in BENCH's clone, a folder that exists.
 
 ## LIMITS
 

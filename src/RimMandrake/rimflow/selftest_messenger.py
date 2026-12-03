@@ -118,6 +118,16 @@ def t_messenger_refuses_and_doors():
           "messenger-refuses-and-doors (a stop not on the list)", (rc, rows[-1:]))
     rc, text = M.status("launch", [], run=r)
     check(rc == M.REFUSED and r.calls == [], "messenger-refuses-and-doors (a status not on the list)", text)
+    n = len(OD.lines()[0])
+    rc, text = M.status("launch", [], run=r, said="Please launch Ignition")
+    rows, _ = OD.lines()
+    check(rc == M.REFUSED and r.calls == [] and len(rows) == n + 1 and rows[-1]["words"] == "Please launch Ignition",
+          "messenger-refuses-and-doors (an unknown status with his words writes them through the door)", rows[-1:])
+    r3 = subprocess.run([sys.executable, os.path.join(HERE, "messenger.py"), "status", "launch", "--said", "launch it"],
+                        capture_output=True, text=True, env=dict(os.environ), timeout=60)
+    rows, _ = OD.lines()
+    check(r3.returncode == M.REFUSED and rows[-1]["words"] == "launch it",
+          "messenger-refuses-and-doors (the command line passes his words to the status refusal)", r3.stdout)
     rc, text = M.door(said="  his words,\nwhole  ")
     rows, _ = OD.lines()
     check(rc == 0 and rows[-1]["words"] == "  his words,\nwhole  ", "messenger-refuses-and-doors (door keeps the words)")
@@ -184,6 +194,15 @@ def t_messenger_restarts_small():
     runs = open(os.path.join(home, "runs")).read().count("RUN")
     check(runs == 2 and p.returncode == 0, "messenger-restarts-small (the loop starts a fresh window once)",
           (runs, p.returncode, p.stdout, p.stderr))
+    blocker = os.path.join(home, "a-file")
+    with open(blocker, "w") as f:
+        f.write("x")
+    bad_home = os.path.join(blocker, "home")            # under a file: install-home cannot write it
+    os.remove(os.path.join(home, "runs"))
+    p = subprocess.run(["bash", loop, stub], capture_output=True, text=True, timeout=60,
+                       env=dict(os.environ, SHELL="/bin/false", MESSENGER_HOME=bad_home))
+    check(not os.path.exists(os.path.join(home, "runs")) and p.returncode != 0,
+          "messenger-restarts-small (a home that cannot be written starts no window)", (p.returncode, p.stdout))
 
 
 
@@ -202,6 +221,9 @@ def t_messenger_tile_is_small():
           and "AGENT_SEAT" not in cl and not os.path.abspath(mhome).startswith(REPO + os.sep)
           and "--model" in cl and "sonnet" in cl.lower(),
           "messenger-tile-is-small", cl)
+    check(("mkdir -p %s && cd %s " % (mhome, mhome)) in cl and prof["startingDirectory"] == W.SEAT_CLONES["BENCH"][1],
+          "messenger-tile-is-small (the first launch makes its home; the tile starts in a folder that exists)",
+          (cl[:200], prof["startingDirectory"]))
     hd = tempfile.mkdtemp(prefix="messenger_install_")
     M.install_home(hd)
     cm = open(os.path.join(hd, "CLAUDE.md"), encoding="utf-8").read()

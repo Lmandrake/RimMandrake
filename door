@@ -14,4 +14,4 @@ cd "$(dirname "$0")"
 if [ $# -eq 0 ]; then
   exec python3 src/RimMandrake/rimflow/owner_door.py unread
 fi
-exec python3 src/RimMandrake/rimflow/owner_door.py say "$@"
+exec python3 src/RimMandrake/rimflow/owner_door.py say -- "$@"      # --: words that start with a dash are words

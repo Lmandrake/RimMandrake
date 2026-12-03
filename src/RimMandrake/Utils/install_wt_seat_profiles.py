@@ -378,7 +378,8 @@ def build(seat):
         # alive when the daemon exits, same as the seat tabs.
         inner = f"cd {home_wsl} && {cmd.format(label=label)}; exec $SHELL -l"
     elif seat in LOOP_TILES:
-        inner = (f"cd {home_wsl} && export MESSENGER_HOME={home_wsl} && {LOOP_TILES[seat]} "
+        # the first launch makes the home (it lives outside the repo; messenger_loop.sh writes what is in it)
+        inner = (f"mkdir -p {home_wsl} && cd {home_wsl} && export MESSENGER_HOME={home_wsl} && {LOOP_TILES[seat]} "
                  f"{LAUNCH.format(script=script, label=label, model=model)}")
     elif seat in restart_seats():
         # seat_restart (FOUNDRY_CONTEXT_BUILD_FRESH_PER_TICKET): seat_loop.sh runs the same LAUNCH line and, when the
@@ -399,7 +400,8 @@ def build(seat):
         "name": tile_name_for(seat),
         "tabTitle": tile_name_for(seat),
         "commandline": f'wsl.exe -d {DISTRO} -- bash -lc "{inner}"',
-        "startingDirectory": home_win,
+        # a loop tile's home may not exist before its first launch: Windows Terminal starts in BENCH's clone
+        "startingDirectory": SEAT_CLONES["BENCH"][1] if seat in LOOP_TILES else home_win,
         "colorScheme": f"Seat {seat}",
         "tabColor": colour,
         # false let `wsl.exe` overwrite the tab with its own path. See the

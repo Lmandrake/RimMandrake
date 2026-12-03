@@ -24,7 +24,9 @@ exit 2 to a window that is busy. That is the live reading of the item.
 
 ## ACCEPTS (the only inputs this is built for)
 
-- **a-line.** Words of any length and any script, with new lines, given as arguments or on standard input (`-`).
+- **a-line.** Words of any length and any script (UTF-8), with new lines, given as arguments (`./door` passes them after
+  `--`, so words that start with a dash are words) or on standard input (`-`, kept byte for byte: no trim and no
+  newline translation).
   `who` is `OWNER` (the default) or a seat name. `via` names a messenger, or nothing.
 - **a-state-folder.** `<doorbell.state_dir()>/owner_door/` on the agent storage root, or `RM_OWNER_DOOR_DIR`. It holds
   `inbox.jsonl` (one JSON object per line) and `marks.jsonl` (`shown`, `read`, `ledger` and `ledger_fail` marks). Both
@@ -55,7 +57,8 @@ exit 2 to a window that is busy. That is the live reading of the item.
 ## PROMISES (each one is owed a check of the same name)
 
 - **one-command-one-line.** `owner_door.py say` (and `./door`) appends one line: the Pacific time from `date`, who
-  wrote it, and the words, byte for byte. It prints the line's id. It returns before the ledger write.
+  wrote it, and the words, byte for byte. The inbox splits records at LF only, so a U+2028 in his words never tears a
+  line. It prints the line's id. It returns before the ledger write.
 - **the-words-whole.** Every reader prints each unread line's words byte for byte, oldest first, with its time and who
   wrote it. No reader cuts, joins or summarises them.
 - **shown-at-the-ended-turn.** At the Conductor window's Stop, the waiter delivers every unread line that it has not

@@ -110,7 +110,7 @@ def _append(path, objs):
 def _read_jsonl(path):
     """-> (rows, torn). A missing file is no rows (looked); a folder or file that cannot be read raises Unreadable."""
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8", newline="") as f:
             text = f.read()
     except FileNotFoundError:
         if os.path.exists(os.path.dirname(path)) and not os.path.isdir(os.path.dirname(path)):
@@ -119,7 +119,7 @@ def _read_jsonl(path):
     except OSError as e:
         raise Unreadable("%s: %s" % (path, e))
     rows, torn = [], 0
-    for ln in text.splitlines():
+    for ln in text.split("\n"):        # LF only: str.splitlines also splits at U+2028 inside his words
         if not ln.strip():
             continue
         try:
@@ -359,9 +359,8 @@ def main(argv=None):
     args = p.parse_args(argv)
     try:
         if args.cmd == "say":
-            words = sys.stdin.read() if args.words == ["-"] else " ".join(args.words)
-            if args.words == ["-"] and words.endswith("\n"):
-                words = words[:-1]
+            # stdin byte for byte: no newline translation, no trim
+            words = sys.stdin.buffer.read().decode("utf-8", "replace") if args.words == ["-"] else " ".join(args.words)
             try:
                 rec = say(words, who=args.who, via=args.via, spawn=not args.no_ledger)
             except ValueError as e:

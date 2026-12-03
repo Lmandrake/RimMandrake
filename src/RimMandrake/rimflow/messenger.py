@@ -110,12 +110,12 @@ def _run(argv, run):
         return None, "%s: %s" % (type(e).__name__, e)
 
 
-def status(name, args, run=None):
+def status(name, args, run=None, said=None):
     """Run one status program of the fixed list now. -> (0, its output whole under the time of the reading), (1, a
-    could-not-look line), or (REFUSED, why)."""
+    could-not-look line), or (REFUSED, why). A status not on the list writes his words, when given, through the door."""
     run = run or subprocess.run
     if name not in STATUS:
-        return _refuse_and_door("the status %r" % name, None)
+        return _refuse_and_door("the status %r" % name, said)
     argv, pat, most = STATUS[name]
     if len(args) > most or (args and pat is None) or any(not re.fullmatch(pat, a) for a in args):
         return REFUSED, "REFUSED: status %s takes at most %d argument(s) of the form %s; got %r" % (name, most, pat, args)
@@ -333,7 +333,7 @@ def main(argv=None):
     why, rest = _flag(rest, "--why")
     try:
         if verb == "status":
-            rc, text = status(rest[0], rest[1:]) if rest else (REFUSED, "REFUSED: status needs a name: %s" %
+            rc, text = status(rest[0], rest[1:], said=said) if rest else (REFUSED, "REFUSED: status needs a name: %s" %
                                                                ", ".join(STATUS))
         elif verb == "door":
             rc, text = door(said)
