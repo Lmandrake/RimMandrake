@@ -231,6 +231,53 @@ class FakeSession(object):
 
 
 class ReadingRegressions(unittest.TestCase):
+    def test_breathing_comparison_and_retreat_have_separate_clocks(self):
+        import sc_breathing as breathing
+
+        class Session(FakeSession):
+            def __init__(self, warning):
+                super().__init__()
+                self.tick, self.walk, self.retreat = 0, None, None
+                self.warning = warning
+                self.comparisons, self.retreat_reads = [], []
+                record_job = self.act.job
+
+                def job(pawn, order, **kwargs):
+                    if (pawn, order) == ("u", "Goto"):
+                        self.walk = self.tick
+                    if (pawn, order) == ("r", "Goto") and self.walk is not None and self.retreat is None:
+                        if kwargs["cell"] == (ORIGIN[0] + breathing.REFUGE_X, ORIGIN[1] + breathing.WALK["r"][1]):
+                            self.retreat = self.tick
+                    return record_job(pawn, order, **kwargs)
+
+                self.act.job = job
+
+            def run(self, until=None, limit=None, **kwargs):
+                if isinstance(until, int):
+                    self.tick += until
+                return super().run(until, limit, **kwargs)
+
+            def _answer(self, target, path):
+                value = super()._answer(target, path)
+                if (target, path) == ("r", S.comp(S.BREATH, "warnedTick")):
+                    tick = self.tick - self.walk
+                    value.v = self.warning if tick >= self.warning else -1
+                if path == S.comp(S.BREATH, "dose") and self.walk is not None:
+                    if target == "gu":
+                        self.comparisons.append(self.tick - self.walk)
+                    if target == "r":
+                        self.retreat_reads.append(self.tick - self.retreat)
+                return value
+
+        for warning in (450, 9300):
+            with self.subTest(warning=warning):
+                session = Session(warning)
+                breathing.collect(session, K.Reader(session))
+                self.assertEqual(session.comparisons, [1500])
+                self.assertEqual(session.retreat - session.walk, warning)
+                # Later diagnostics may also read r.dose.
+                self.assertEqual(session.retreat_reads[:2], [0, 1200])
+
     def test_timeout_is_unread(self):
         detail = "bridge timed out reading RM_CompGasFan"
 

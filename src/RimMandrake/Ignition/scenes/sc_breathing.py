@@ -58,7 +58,9 @@ MID = {0: 3, 1: 9, 2: 15}
 # second (the warning dose 0.20 near +9200); a lethality arm went from stage 3 (gu 0.80) to death inside one 600-tick
 # step, so its collapse tick was never read: the arms are now read every 60 ticks
 POLL, WARN_LIMIT, RECOVER_LIMIT, LETHAL_STEP, LETHAL_LIMIT = 150, 20000, 30000, 60, 60000
-TC = 1500   # the matched comparison: ticks after the walk-in
+WALK_IN_TICKS = 300
+TC = 1500   # the matched comparison: ticks after the walk-in order
+RETREAT_SAMPLE_TICKS = 1200
 
 
 def _stage():
@@ -133,6 +135,28 @@ def _until(s, rd, key, alias, path, pred, step, limit):
     return last
 
 
+def _compare(s, rd):
+    for p in ("u", "m", "g", "gu", "wu", "bu", "ou", "cu"):
+        rd.read(p + ".dose", p, _b("dose"))
+        rd.read(p + ".eye", p, _b("eyeIrritant"))
+        rd.read(p + ".stage", p, _b("lastStage"))
+    rd.read("l.dose", "l", _b("dose"))
+    rd.read("cu.warned", "cu", _b("warnedTick"))
+    rd.map_field("diag.wu.cell_smoke", "smokeHead", WALK["wu"])   # diagnostic, no row (b8: wu's dose read 0)
+    rd.map_field("diag.wu.cell_hazard", "hazardHead", WALK["wu"])
+    rd.map_field("diag.wu.bank_smoke", "smokeHead", (8, 15))
+    for k, c in (("u", WALK["u"]), ("ou", WALK["ou"]), ("cu", WALK["cu"])):
+        rd.map_field(k + ".cell_smoke", "smokeHead", c)
+    rd.map_field("cu.cell_hazard", "hazardHead", WALK["cu"])
+    rd.map_field("bu.cell_blind", "gasBlindSmoke", WALK["bu"])
+    rd.map_field("ou.cell_blind", "gasBlindSmoke", WALK["ou"])
+    for lane, mz in MID.items():
+        rd.map_field("refuge%d.hazard" % lane, "hazardHead", (REFUGE_X, mz))
+    rd.shot("shot.compare", (0, 0, 31, 37), "breathing_compare")
+    for p in ("m", "g", "bu", "ou", "cu"):   # the compared pawns that are no lethality arm leave
+        s.act.job(p, "Goto", cell=rd.at((REFUGE_X, WALK[p][1])))
+
+
 def collect(s, rd):
     th, cast = _stage()
     K.stage(s, rd, station=STATION, things=th, cast=cast)
@@ -156,39 +180,46 @@ def collect(s, rd):
     rd.read("l.lungless", "l", _b("lungless"))
     for p, c in WALK.items():
         s.act.job(p, "Goto", cell=rd.at(c))
-    K.play(s, 300)
+    K.play(s, WALK_IN_TICKS)
     for p in HELD:
         s.act.job(p, "Wait", cell=rd.at(WALK[p]))
-    # r: warned -> the player's retreat order
-    w1 = _until(s, rd, "r.warned1", "r", _b("warnedTick"), lambda v: v is not None and v >= 0, POLL, WARN_LIMIT)
-    rd.put("r.ordered", K.ok(w1 is not None and w1["v"] >= 0))
+    # The comparison is fixed to the walk-in clock. Retreat starts at the first warning poll.
+    elapsed = WALK_IN_TICKS
+    warn_deadline = elapsed + WARN_LIMIT
+    w1 = None
+    while elapsed < warn_deadline:
+        step = min(POLL, warn_deadline - elapsed)
+        if elapsed < TC:
+            step = min(step, TC - elapsed)
+        K.play(s, step)
+        elapsed += step
+        _lethal(rd)
+        if elapsed == TC:
+            _compare(s, rd)
+        got = rd.read("r.warned1", "r", _b("warnedTick"))
+        if got["state"] == K.OK:
+            w1 = got
+            if got["v"] is not None and got["v"] >= 0:
+                break
+    if w1 is not None:
+        rd.put("r.warned1", w1)
+    rd.put("r.ordered", K.ok(w1 is not None and w1["v"] is not None and w1["v"] >= 0))
     refuge = (REFUGE_X, WALK["r"][1])
     s.act.job("r", "Goto", cell=rd.at(refuge))
     rd.read("r.order.dose", "r", _b("dose"))
     rd.read("r.order.stage", "r", _b("lastStage"))
-    K.play(s, max(0, TC - 300))
-    # the matched comparison, +TC after the walk-in
-    for p in ("u", "m", "g", "gu", "wu", "bu", "ou", "cu"):
-        rd.read(p + ".dose", p, _b("dose"))
-        rd.read(p + ".eye", p, _b("eyeIrritant"))
-        rd.read(p + ".stage", p, _b("lastStage"))
-    rd.read("l.dose", "l", _b("dose"))
-    rd.read("cu.warned", "cu", _b("warnedTick"))
-    rd.map_field("diag.wu.cell_smoke", "smokeHead", WALK["wu"])   # diagnostic, no row (b8: wu's dose read 0)
-    rd.map_field("diag.wu.cell_hazard", "hazardHead", WALK["wu"])
-    rd.map_field("diag.wu.bank_smoke", "smokeHead", (8, 15))
-    for k, c in (("u", WALK["u"]), ("ou", WALK["ou"]), ("cu", WALK["cu"])):
-        rd.map_field(k + ".cell_smoke", "smokeHead", c)
-    rd.map_field("cu.cell_hazard", "hazardHead", WALK["cu"])
-    rd.map_field("bu.cell_blind", "gasBlindSmoke", WALK["bu"])
-    rd.map_field("ou.cell_blind", "gasBlindSmoke", WALK["ou"])
-    for lane, mz in MID.items():
-        rd.map_field("refuge%d.hazard" % lane, "hazardHead", (REFUGE_X, mz))
+    # An early warning can put the comparison inside the retreat interval.
+    retreat_sample = elapsed + RETREAT_SAMPLE_TICKS
+    if elapsed < TC:
+        K.play(s, TC - elapsed)
+        elapsed = TC
+        _lethal(rd)
+        _compare(s, rd)
+    if elapsed < retreat_sample:
+        K.play(s, retreat_sample - elapsed)
+        _lethal(rd)
     rd.read("r.later.dose", "r", _b("dose"))
     rd.read("r.later.stage", "r", _b("lastStage"))
-    rd.shot("shot.compare", (0, 0, 31, 37), "breathing_compare")
-    for p in ("m", "g", "bu", "ou", "cu"):   # the compared pawns that are no lethality arm leave
-        s.act.job(p, "Goto", cell=rd.at((REFUGE_X, WALK[p][1])))
     # true recovery, then a new episode
     _until(s, rd, "r.recovered_open", "r", _b("episodeOpen"), lambda v: v is False, 600, RECOVER_LIMIT)
     # walk r back in and hold it the poll it arrives (b6: held only at +300, r waited wherever it stood then and never
