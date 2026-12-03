@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -177,10 +178,9 @@ def t_the_model_watch_can_see():
     d = tempfile.mkdtemp()
     try:
         fake = os.path.join(d, "claude")
-        sleep_bin = shutil.which("sleep")
-        os.symlink(sleep_bin or sys.executable, fake)
+        os.symlink(sys.executable, fake)
         probe = os.path.join(d, "spawn.py")
-        cmd = [fake, "1.5"] if sleep_bin else [fake, "-c", "import time; time.sleep(1.5)"]
+        cmd = [fake, "-c", "import time; time.sleep(1.5)"]
         open(probe, "w").write("import subprocess\nsubprocess.run(%r, timeout=30)\n" % (cmd,))
         rc, _, seen = W._watched([sys.executable, probe], os.path.join(d, "a.log"))
         check("model_watch_sees_a_claude_child", rc == 0 and len(seen) == 1, str(seen))
@@ -189,6 +189,20 @@ def t_the_model_watch_can_see():
         check("model_watch_quiet_without_one", rc == 0 and seen == [], str(seen))
     finally:
         shutil.rmtree(d)
+
+
+def t_the_model_watch_can_read_processes_without_proc():
+    ps = " 41 40 /bin/sh fixture\n 42 41 /fixture/codex --test\n 43 39 /fixture/claude --test\n"
+    with patch.object(W.os.path, "isdir", return_value=False), patch.object(
+        W.os, "listdir", side_effect=FileNotFoundError("/proc is unavailable")
+    ), patch.object(W.subprocess, "run", return_value=W.subprocess.CompletedProcess([], 0, ps)) as run:
+        try:
+            detected = W._children_claude(40)
+        except OSError as exc:
+            check("model_watch_can_work_without_proc", False, str(exc))
+            return
+    check("model_watch_can_work_without_proc", detected == [(42, "/fixture/codex --test")], str(detected))
+    check("model_watch_uses_ps_without_proc", run.call_count == 1)
 
 
 def t_no_step_names_a_model_door():
@@ -257,7 +271,8 @@ def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
               t_a_bad_config_is_refused_by_name, t_an_explicit_station_number_stays_in_the_grid_key,
               t_a_logged_exception_is_found, t_a_save_comes_with_its_labels,
-              t_the_model_watch_can_see, t_no_step_names_a_model_door, t_the_acceptance_verdict_needs_every_row,
+              t_the_model_watch_can_see, t_the_model_watch_can_read_processes_without_proc,
+              t_no_step_names_a_model_door, t_the_acceptance_verdict_needs_every_row,
               t_an_unknown_game_is_refused_by_name, t_a_station_past_the_map_edge_is_clamped,
               t_a_composed_mod_deploys_through_its_compose):
         t()
