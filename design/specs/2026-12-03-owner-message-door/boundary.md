@@ -24,9 +24,10 @@ exit 2 to a window that is busy. That is the live reading of the item.
 
 ## ACCEPTS (the only inputs this is built for)
 
-- **a-line.** Words of any length and any script (UTF-8), with new lines, given as arguments (`./door` passes them after
-  `--`, so words that start with a dash are words) or on standard input (`-`, kept byte for byte: no trim and no
-  newline translation).
+- **a-line.** Words of any script (UTF-8), with new lines. On standard input (`-`, kept byte for byte: no trim and no
+  newline translation) they may be of any length. As arguments (`./door` passes them after `--`, so words that start
+  with a dash are words) each argument stays under the system's limit: 128 KiB on Linux. A longer argument never
+  starts the command (E2BIG): the shell says so, and no line is written.
   `who` is `OWNER` (the default) or a seat name. `via` names a messenger, or nothing.
 - **a-state-folder.** `<doorbell.state_dir()>/owner_door/` on the agent storage root, or `RM_OWNER_DOOR_DIR`. It holds
   `inbox.jsonl` (one JSON object per line) and `marks.jsonl` (`shown`, `read`, `ledger` and `ledger_fail` marks). Both
