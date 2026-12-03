@@ -5,7 +5,6 @@ import io
 import json
 import os
 from pathlib import Path
-import sys
 import tempfile
 from types import SimpleNamespace
 from unittest.mock import call, patch
@@ -99,10 +98,12 @@ def t_ordinary_stop_matches_parent():
         b"  --despite-hold DESPITE\n                        act on a held game on purpose: why\n"
         b"  --wait-s WAIT_S       wait up to this long for the process to be gone (0: do\n"
         b"                        not wait)\n")
-    ellipsis = b"\n                        ..." if sys.version_info >= (3, 12) else b" ..."
-    unknown = (b"usage: game_instance.py [-h]\n"
-               b"                        {env,pid,prepare,install,launch,stop,status,free,leftovers}" + ellipsis + b"\n"
-               b"game_instance.py: error: unrecognized arguments: --b\n")
+    # argparse wraps the trailing "..." onto its own line in some Python builds and not in others (macOS 3.12+ wraps;
+    # Archmagi's 3.12 does not): either layout is the same refusal, so both are accepted.
+    unknown = tuple(b"usage: game_instance.py [-h]\n"
+                    b"                        {env,pid,prepare,install,launch,stop,status,free,leftovers}" + ellipsis +
+                    b"\ngame_instance.py: error: unrecognized arguments: --b\n"
+                    for ellipsis in (b" ...", b"\n                        ..."))
     with patch.dict(os.environ, COLUMNS="80", NO_COLOR="1", RM_GAME_INSTANCE="a"), \
          patch.object(W, "confirm", return_value=(W.Reading("paused", "fake reading"), False)) as confirm, \
          patch.object(GI, "hold_refusal", return_value=None) as hold, \
@@ -110,7 +111,7 @@ def t_ordinary_stop_matches_parent():
          patch.object(GI, "_exe", return_value="taskkill.exe"), \
          patch.object(GI, "_run", return_value=SimpleNamespace(returncode=7, stdout="first\n", stderr="second\n")) as kill:
         help_observed, alias_observed = cli("--help"), cli("--b")
-        assert (help_observed, alias_observed) == ((0, help_text, b""), (2, b"", unknown)), (
+        assert help_observed == (0, help_text, b"") and alias_observed in ((2, b"", u) for u in unknown), (
             "ordinary stop help or --b differs from parent (help exit %d, --b exit %d)" %
             (help_observed[0], alias_observed[0]))
         for arg, label in ((["xyz"], b"'xyz'"), (["--", "--broken"], b"'--broken'")):
