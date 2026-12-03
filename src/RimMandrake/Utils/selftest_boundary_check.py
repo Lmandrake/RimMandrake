@@ -55,7 +55,7 @@ def page_only_change(td, write):
     write(os.path.join(spec, tests), open(os.path.join(top, tests), encoding="utf-8").read())
     stray = os.path.join(spec, "design", "specs", "2099-01-01-unregistered", "boundary.md")
     os.makedirs(os.path.dirname(stray))
-    write(stray, "# BOUNDARY: u\n\n## PROMISES\n\n- **x.** y.\n")
+    write(stray, "# BOUNDARY: u\n\nCode: `%s`\n\n## PROMISES\n\n- **x.** y.\n" % tests)
     import contextlib
     import io
     B.TOP, buf = spec, io.StringIO()
@@ -67,7 +67,7 @@ def page_only_change(td, write):
     out = buf.getvalue()
     check(rc != 0 and "t_a_promise_nobody_tested" in out, "that page with an untested promise added is refused by the "
           "run ./publish makes", (rc, out[-600:]))
-    check("2099-01-01-unregistered" in out and "UNREADABLE" in out, "a boundary page with no tests file registered in "
+    check(f"UNREADABLE {stray}: no tests file registered" in out, "a boundary page with no tests file registered in "
           "PAGES is UNREADABLE, not passed by silence", (rc, out[-600:]))
 
 
@@ -79,6 +79,7 @@ def runtime_optional_test_counted(td, write):
     parse = ('    parser = argparse.ArgumentParser()\n    parser.add_argument("--live", action="store_true")\n'
              '    args = parser.parse_args()\n')
     for signature, setup, guard in (("argv", "", "'--live' in argv"),
+                                    ("argv", "    ready = True\n", "'--live' in argv and ready"),
                                     ("", "", "'--live' in sys.argv"),
                                     ("", parse, "args.live")):
         write(tests, defs + "def main(%s):\n%s    t_always()\n    if %s:\n        t_live()\n"

@@ -144,6 +144,9 @@ def _offline_names(main):
               for t in n.targets if isinstance(t, ast.Name)}
 
     def default(test):
+        if isinstance(test, ast.BoolOp) and isinstance(test.op, ast.And):
+            if any(default(value) is False for value in test.values):
+                return False
         if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not):
             value = default(test.operand)
             return None if value is None else not value
