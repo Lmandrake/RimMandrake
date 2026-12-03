@@ -15,8 +15,8 @@ import control_settings  # noqa: E402
 
 C = control_settings.C
 READERS = 6
-# Hang guard for a reader that never reaches the rendezvous.
-WAIT_S = 30  # budget: class=hang
+# budget: danger=a reader stuck before the rendezvous holds the regression; evidence=hang guard; longest=2.3s (2026-12-03 offline run)
+WAIT_S = 30
 
 
 def t_parallel_first_reads_see_seeded_control():
