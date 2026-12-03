@@ -41,7 +41,8 @@
 - **Concrete case:** Live `jawa/list_things` returns `"def"` (not `"defName"`), a lagging unpaused game shows equal ticks over 150 ms, and a deleted repo `.xml`/`.dll` left in `Mods/` still loads into RimWorld.
 - **End:** `gone`
 - **SHA:** `3cc27dffd970` (verified via `northstar_driver/selftest.py` PASS)
-- **Live check owed:** `LIVE CHECK OWED: python.exe src/RimMandrake/Utils/rimbridge_client.py --yes-i-know-this-is-live --call jawa/list_things --json '{"rect":"0,0,10,10"}' && python.exe -c "import sys; sys.path.insert(0,'src/RimMandrake/Utils'); from northstar_driver import preflight, session; s=session.FastSession(); s.open(); print([c.as_dict() for c in (preflight.check_paused(s), preflight.check_area_clear(s,'0,0,10,10'))])"`
+- **Live check owed:** `LIVE CHECK OWED: python.exe src/RimMandrake/Utils/rimbridge_client.py --yes-i-know-this-is-live --call jawa/list_things --json '{"rect":"0,0,10,10"}' && python.exe -c "import sys; sys.path.insert(0,'src/RimMandrake/Utils'); from northstar_driver import preflight, session; s=session.FastSession(focus=False); s.connect(); print([c.as_dict() for c in (preflight.check_paused(s), preflight.check_area_clear(s,'0,0,10,10'))])"`
+- **Live check result (2026-12-02, ArchSmall):** PASS. The owed command called `FastSession.open()`, which does not exist (AttributeError). The command above now calls `connect()`. `jawa/list_things` returned `"def"` rows. `check_area_clear` named the 15 plants in `0,0,10,10` (FAIL), and with an allow list it named only the one def left out. `check_paused` read PASS paused (1 → 1), FAIL unpaused (60 → 70), and PASS paused again.
 
 #### 19. `preflight_bridge.py`: `c_bridge_lease`, `intended()`, `c_def_lint`, scratch races
 - **Status vs code of now:** Gone (`src/RimMandrake/Utils/preflight_bridge.py`, reachable CLI/preflight). `c_bridge_lease` checks `EX_BLIND` -> `UNM`, `EX_HIS` -> `FAIL`, and `EX_HELD` -> `PASS` only when `r.get('mine') or game_lock.mine(r['game'])[0] == EX_FREE`; `intended()` raises `ValueError` on `missing or refusals`; `c_def_lint` resolves `intended(ctx)` directly, isolates output in `tempfile.TemporaryDirectory(dir=SCRATCH, prefix="def_lint_")`, and maps `UNMEASURED` checks / non-zero exit to `UNM`; `deployed_trees` isolates `emit_req.json` in `tempfile.TemporaryDirectory`.
@@ -56,6 +57,7 @@
 - **End:** `gone`
 - **SHA:** `6bfd55f59698` (verified via `load_session.py --selftest` OK)
 - **Live check owed:** `LIVE CHECK OWED: python.exe src/RimMandrake/bridgetools/load_session.py --phase any --settle 0` (against a disposable quicktest map).
+- **Live check result (2026-12-02, ArchSmall):** PASS. The run did not exit early: it ran all 48 items to exit 1. A0 census PASS (27 tools). A1 faction census PASS (19 factions). The 11 FAIL rows name defs of mods that are not on the 21-mod list. The run wrote `observed/<date>_load_session.md` into the read-only mirror; that is a polish line in `infrastructure/agents/outside_review/bridge_review/polish.md`.
 
 #### 8. `bridge_concurrency_guard.own_endpoint()` ignores `RM_GAME_INSTANCE` / `game_instance.port()`
 - **Status vs code of now:** Gone (`src/RimMandrake/Utils/bridge_concurrency_guard.py`, reachable from `rimbridge_client.py`). Lines 74–82 resolve default port via `game_instance.port()` when `GABP_SERVER_PORT` is unset.
@@ -95,6 +97,7 @@
 - **End:** `gone`
 - **SHA:** `980a871c9598`, `3cc27dffd970` (verified via `selftest_scene_library.py` PASS)
 - **Live check owed:** `LIVE CHECK OWED: python.exe src/RimMandrake/Utils/scene.py end-session <free_game>` (after an induced/orphaned session state on a disposable game).
+- **Live check result (2026-12-02, ArchSmall):** PASS. A scene session was opened by `scene.open("ArchSmall")` in a process that then died by `os._exit` (session S1 open, driver `scn_c06de62b476d`). `scene.py end-session ArchSmall` printed "ended session scn_c06de62b476d (script); the game's session: aborted" and exit 0. `jawa/session state` read `stage aborted`.
 
 #### 12. `scene.py`: `_put_back` aborts cleanup if `put_back_stations` raises uncaught exceptions
 - **Status vs code of now:** Gone (`src/RimMandrake/Utils/scene.py:646-652`). `step()` catches `except Exception as e:`, preventing `scene_stations.Refused`, `ValueError`, `KeyError`, or `StopIteration` from aborting `end_session`, `forget`, `uncalm`, `bridge.close()`, or `unlock`.
@@ -224,13 +227,16 @@
 - **End:** `handed on with evidence` — `LeaningScrub` is `HELD BY OWNER` (`mod_owner_hold.py show`: held 2026-11-16, *"Only Pyrelands as a biome mod right now"*; `CLAUDE.md` §Six biome mods are held by the owner forbids code/test edits while held). Switch line 2239 to `"rimworld/get_game_info"` when the owner lifts the `LeaningScrub` hold.
 - **SHA:** `6bfd55f59698` (for `bridge_latency.py` and `rimbridge_lineup.py`; verified via `selftest_validate_before_destroys.py` PASS)
 - **Live check owed:** `LIVE CHECK OWED: python.exe src/RimMandrake/Utils/bridge_latency.py -n 5 --label quicktest-check` (safe read/dryRun mode on a disposable map).
+- **Live check result (2026-12-02, ArchSmall):** PASS. Exit 0. Four classes, 5 samples each, no failed reply: ping median 1.08 ms, get_game_info 1.87 ms, get_cell_info 2.17 ms, designator dryRun 6.03 ms. The workload was named (10 colonists, 31 pawns, tick 559).
 
 ---
 
 ## Consolidated `LIVE CHECK OWED` List
 
+All four ran on 2026-12-02 on ArchSmall: 4 PASS. The result of each is beside its finding above.
+
 1. Finding 16 (`northstar_driver/preflight.py`):
-   `LIVE CHECK OWED: python.exe src/RimMandrake/Utils/rimbridge_client.py --yes-i-know-this-is-live --call jawa/list_things --json '{"rect":"0,0,10,10"}' && python.exe -c "import sys; sys.path.insert(0,'src/RimMandrake/Utils'); from northstar_driver import preflight, session; s=session.FastSession(); s.open(); print([c.as_dict() for c in (preflight.check_paused(s), preflight.check_area_clear(s,'0,0,10,10'))])"`
+   `LIVE CHECK OWED: python.exe src/RimMandrake/Utils/rimbridge_client.py --yes-i-know-this-is-live --call jawa/list_things --json '{"rect":"0,0,10,10"}' && python.exe -c "import sys; sys.path.insert(0,'src/RimMandrake/Utils'); from northstar_driver import preflight, session; s=session.FastSession(focus=False); s.connect(); print([c.as_dict() for c in (preflight.check_paused(s), preflight.check_area_clear(s,'0,0,10,10'))])"`
 2. Finding 25 (`bridgetools/load_session.py`):
    `LIVE CHECK OWED: python.exe src/RimMandrake/bridgetools/load_session.py --phase any --settle 0`
 3. Finding 11 (`Utils/scene.py`):

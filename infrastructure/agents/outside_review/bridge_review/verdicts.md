@@ -61,28 +61,72 @@ Finding numbers are from the two Significant lists in [00_synthesis.md](00_synth
 
 ## Live checks
 
-UNRUN. The offline build and tests used SteveDesktop. A live check here needs the companion deployed to the chosen scratch game and its driver lock held. This review run was authorized only for offline work. The recorded raid pause also applies to finding 21. The commands below are for a later authorized sitting.
+Run 2026-12-02 on ArchSmall, item RIMMANDRAKE_RUN_UNRUN_LIVE_CHECKS_OF_BRIDGE_REVIEW_FIXES. The companion was built at
+63469961b5d5 (`build.py --gm --apply`) and deployed before launch. The list had 21 mods, all five expansions included.
+Each check ran on a quicktest map or on two scratch saves made from it: `blc_test` (TEST) and its copy
+`CANONICAL_blc_campaign`, which the companion reads as CAMPAIGN. The scripts and their logs are in
+`D:\ClaudeWork\scratch\bridge_live_checks` (agent storage, not committed). The driver lock was held throughout.
 
-**UNRUN — Python review live admission.** The earlier run refreshed both SteveDesktop host facts and dry-ran the queue admission. It returned CANNOT because this item has no registered live proof. Both commands below are read or dry admission steps.
+**NOT NEEDED — Python review live admission.** The queue admission was the route to a game. This sitting held the
+ArchSmall driver lock itself, so no queue admission was needed.
 
-```sh
-python3 src/RimMandrake/Utils/testq/host_facts.py refresh
-python3 src/RimMandrake/Utils/testq/testq.py ask RIMMANDRAKE_FIX_BRIDGE_FAULTS_GEMINI_DEEP_REVIEW_FOUND_SIGNIFICANT_ONES --purpose fix --by BENCH --sha b689d8709b47 --dry
-```
-
-The commands use a Windows-readable checkout at the landed revision. `br` abbreviates the Windows Python client below. Use values from the scratch fixture for the uppercase shell variables.
-
-```bash
-br() { python.exe src/RimMandrake/Utils/rimbridge_client.py --yes-i-know-this-is-live --call "$@"; }
-```
-
-- **UNRUN — 1 and 12.** On the scratch map, read each kept and unkept target before and after `br jawa/calm_profile --json "$KEEP_ARM_JSON"`. Supply `action=arm`, the driver's name and a `spec` with `clear`, `keepDefs` and `keepIds`. Use `br jawa/list_things --json '{"includePawns":true}'` and `br jawa/weather_get` for read-back. For the lease check, arm without clearing, then `br rimworld/load_game --json "$CANONICAL_COPY_JSON"` and immediately read `br jawa/calm_profile --json '{"action":"read"}'` and `br jawa/debug_settings --json '{"action":"list"}'`. The save is a renamed scratch copy. Run `python.exe src/RimMandrake/bridgetools/prove_calm_profile.py --game Steve1` for the separate same-profile rearm check.
-- **UNRUN — 2.** Start an overlay with `br jawa/session --json "$OVERLAY_OPEN_JSON"`, take it with `br jawa/session --json "$TAKE_JSON"` after the original driver exits, abort as the new driver with `br jawa/session --json "$ABORT_JSON"`, then read the original setting with `br jawa/mod_settings_field --json "$SETTING_GET_JSON"`.
-- **UNRUN — 3, 5 and 14.** Use `br jawa/mod_settings_fields --json "$BATCH_SET_JSON"` on the same setting under TEST and CAMPAIGN, with the proper driver and a second driver. In TEST, check close restores the original and that an actual loaded probe consumes its one request and increments `serial`. Use `br jawa/mod_settings_field --json "$SETTING_SET_JSON"` on a settings subclass and on a supported static settings type with a missing soft dependency. During a running scene or on the CAMPAIGN copy, use `br jawa/rand_trace --json '{"action":"arm"}'` and `br jawa/rand_trace --json '{"action":"read"}'` to compare refusal and read.
-- **UNRUN — 4.** Run `python.exe src/RimMandrake/bridgetools/prove_canonical_guard.py` on a scratch game, with `br jawa/companion_handshake` immediately after the replacement reaches Playing. The offline compiled fixture covers the earlier hook before the first bridge call.
-- **UNRUN — 6 and 11.** With a scratch session open and then again while a scratch suite owns the clock, use `br jawa/safe_advance --json '{"action":"start","ticks":1,"timeoutMs":0}'` and `br jawa/run_scenes --json "$SUITE_JSON"` without `until`. Use a suite with delayed `SuiteEnd` for the cleanup case. Cancel the first RPC during a blocked dispatch and repeat the advance before and after cleanup.
-- **UNRUN — 7, 8, 9, 10 and 13.** Use `br jawa/run_scenes --json "$FAULT_ON_FINAL_TICK_JSON"` on a scratch suite with a fault on its final tick. Use `br jawa/vitals --json '{"action":"arm"}'` twice with a trigger between arms. Run `br jawa/safe_advance --json '{"action":"start","ticks":1,"timeoutMs":0}'` with a second advance scheduled after completion, and `br jawa/scene_slice --json "$SLICE_JSON"` across a scratch reload. `br jawa/order_pawn --json "$WAIT_TICKS_JSON"` on a slow scratch map measures an in-game tick wait.
-- **UNRUN — 15.** Use `br jawa/set_faction_relation --json "$RELATION_KIND_JSON"` and `br jawa/set_faction_relation --json "$RELATION_KIND_AND_GOODWILL_JSON"` on a goodwill-bearing pair in a scratch save. Read both directions with `br jawa/faction_relations_get --json "$RELATION_PAIR_JSON"` and read `br jawa/drain_log --json '{"errorsOnly":true}'`. Restore the scratch save.
-- **UNRUN — 16, 17, 18 and 19.** After a scratch reload, use `br jawa/tps_report` and check that game-scoped readings name the new game. Run `python.exe src/RimMandrake/bridgetools/prove_load_stall_probe.py` for the two native thread readings. Use `br jawa/damage_log --json '{"action":"status"}'` and `br jawa/thing_lineage --json "$REUSED_THING_IDS_JSON"` before and after a scratch reload with repeated IDs. Use `br jawa/drain_log` while a test writer holds the log lock and after it releases it.
-- **UNRUN — 20.** Reproduce the same draw flood with the probe enabled and disabled. Use `br jawa/nulltex_probe --json '{"action":"get"}'` and `python.exe src/RimMandrake/bridgetools/nulltex_probe.py --live A1` to read total null calls and sampled stacks. During the CAMPAIGN case, the probe must report `armed=false`. Captures made before identity is known come from the separate load log.
+- **PASS — 1 and 12.** First arm with `clear`, `keepDefs=Cougar` and `keepIds=Warg21219`: both Cougars and Warg21219
+  stayed and Warg21220 was cleared. The second arm used its own keep set (`keepDefs=Warg`): both Cougars were cleared
+  and Warg21219 stayed. Lease: with the profile armed in TEST (storyteller switch off), a load of the CAMPAIGN copy ended
+  the lease. `leaseEnd` read "re-arm refused: calm controls are off in CAMPAIGN". The first read on the next TEST load
+  showed `armed=false` and `enableStoryteller=true`. A TEST reload re-armed the profile on the new game
+  (`rearmPolicy` test, switch off). `prove_calm_profile.py --game ArchSmall`: 7 PASS, 0 FAIL. No bridge reader of the
+  switch is allowed under CAMPAIGN, so the value during the CAMPAIGN load itself is UNMEASURED. The reading comes from
+  the first TEST load after it.
+- **PASS — 2.** A opened a session with an overlay that set `slimeSlipEnabled` False. B took the session from A and
+  aborted it. The value read back True, the original. A new session by C could overlay the same field and close
+  cleanly, with no NOT_THE_DRIVER wedge.
+- **PASS — 3, 5 and 14.** In TEST, the session driver's batch set worked. A second driver got NOT_THE_DRIVER.
+  `Verse.DebugSettings.godMode` and the probe's `result` field were refused. Close restored the original value. Each
+  post of the GimmeSomeSlack probe mailbox was consumed once (`serial` 0 → 1 → 2, `request` emptied). There was no
+  further service after 3 more ticks. The mailbox is serviced every frame, so the "pending" case did not arise. In
+  CAMPAIGN, the batch set, the single set and `rand_trace` arm were refused, and the batch read and `rand_trace` read
+  worked. During a live `scene_slice` run, `rand_trace` arm was refused RUN_ACTIVE and read was allowed. `set` on the
+  ModSettings subclass `GimmeSomeSlackSettings.tangles` succeeded, and close put it back. COULD NOT LOOK: a settings
+  type in an assembly with a missing soft dependency. No assembly on this list fails a partial type load. The offline
+  fixture covers that case.
+- **PASS — 4.** `prove_canonical_guard.py`: 3 PASS. Strict case: TEST, then `quiet_site` read to warm the cache, then
+  a load of the CAMPAIGN copy. The first tool at Playing was refused "loaded save 'CANONICAL_blc_campaign' is a listed
+  canonical save: campaign". The next TEST load's first tool ran in TEST.
+- **PASS — 6, and 11 without a suite.** With a session open, `safe_advance` (no `until`) and `run_scenes` were
+  refused "a session is open". During a live `scene_slice` run, both were refused RUN_ACTIVE. With nothing open, the
+  control `run_scenes` reached "Type not found". COULD NOT LOOK — the suite parts of 11 (SuiteEnd ordering, and a
+  cancelled RPC during a blocked dispatch). No `[RMTest]` suite is loaded on this list. The only suite is
+  ExplosiveKnockback's RM_PROOFS build. Next command: deploy that proof build, then
+  `python.exe src/RimMandrake/ExplosiveKnockback/knockback_runner.py`.
+- **COULD NOT LOOK — 7.** A fault on a suite's final tick needs a `[RMTest]` suite. None is loaded on this list (as
+  above).
+- **PASS — 8, 9, 10 and 13.**
+  - 8: the first unnamed arm, then a hostile Megaspider arrival, latched seq 3 ("arrived"). A second unnamed arm started
+    a fresh latch, seq 4 ("present at arm"). A same-row renew of `blc_row` kept count 2 after a second arrival.
+  - 9: a concurrent `safe_advance` with `frameBudgetMs=200` made the frames slow. `order_pawn` with
+    `timeoutSeconds=2` and `waitTicks=1000000` ended on the wall bound after 8 polls, 3089 ms of client wall time in
+    all. The old accounting needed 20 polls, about 7 s.
+  - 10: a zero-wait start of 11 ticks replied `requested 11`. The next start of 99 ticks replied
+    `requested 99, executed 99`. The 1,200 s bound of a zero-wait run is not in the reply, so it is UNMEASURED live.
+  - 13: `scene_slice` running at tick 71, then a reload of `blc_test` (tick 3). The run closed with `state epoch`,
+    `tickTo 72` and `endTick 72`. That is the old game's closing tick, not the new game's 3.
+- **PASS — 15.** `set_faction_relation` OutlanderCivil `kind=Hostile` alone: both directions read Hostile (0). Then
+  `kind=Ally goodwill=80`: both directions read Ally (80). `drain_log errorsOnly` showed no new line.
+- **PASS — 16, 17 and 18. 19 in part.**
+  - 16: after a reload, the TPS record wrote a `game` line that named the new game (game 35, save `blc_test`,
+    ticksGame 2). The handshake epoch moved 33 → 34.
+  - 17: `jawa/load_stall_probe` `topThreads` returned 8 native rows with cpuSeconds. `prove_load_stall_probe.py` then
+    died in its own delta step on `KeyError('state')`, because the native rows carry no state. That was a fault of the
+    check, not of the fix. It was repaired test first (`selftest_prove_load_stall_probe.py`, red on the import, then
+    green). The repaired script was shown on ArchSmall: "thread 52804: +26.9s" over 30 s.
+  - 18: a colonist was damaged and a ComponentIndustrial stack was destroyed at tick 3. Before the reload,
+    `damage_log` had the event and `thing_lineage` had `destroy`. After a reload of the same save (same ids, same tick),
+    `damage_log` was empty at epoch 34. The lineage showed the item present, with no events.
+  - 19: `drain_log` read 54 of 301 messages. COULD NOT LOOK: the case where a writer holds `Verse.Log`'s lock. No
+    tool can hold that lock on a live game. The offline fixture covers that case.
+- **PASS — 20, in part.** In TEST the probe read `installed=true, armed=true`, and its selftest captured the stack of
+  its own deliberate null call. On the CAMPAIGN copy it read `armed=false`. On the next TEST load it read `armed=true`.
+  COULD NOT LOOK: the flood, with the probe enabled and disabled. The flood source (RimThemes' animated menu background)
+  is not on this list. 0 null calls were seen.
 - **UNRUN — 21.** After the raid pause is lifted, use `br jawa/fire_raid --json "$SCRATCH_RAID_JSON"`, then `br jawa/incident_journal` and `br jawa/pawn_origin --json "$ARRIVED_PAWN_JSON"`. The incident should have root `bridge:jawa/fire_raid` and the arriving pawn should have confirmed indirect involvement.

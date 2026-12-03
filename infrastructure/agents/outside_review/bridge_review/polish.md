@@ -18,3 +18,4 @@ Each line corresponds to a Low / No-Impact bullet in the synthesis or a part of 
 - C# JawaBenchLogAutoOpenSuppress.cs and JawaBenchHookGuard.cs. Review cross-thread flags and counters.
 - C# JawaBenchBatchReadTools.cs. Reject undefined numeric enum values.
 - C# JawaBenchMapTools.cs, JawaBenchGroupTools.cs and JawaBenchTypeVisibilityTools.cs. Check the stuff definition before clearing building cells, guard the missing world object manager, and marshal type visibility reads.
+- Python bridgetools/load_session.py. It writes `observed/<date>_load_session.md` under the checkout it runs from, so the owed run from the read-only mirror wrote into `D:\Luke\dev\RimMandrake\observed` (seen 2026-12-02; the file was moved out by hand). Take the output folder from the agent storage root or a flag.
