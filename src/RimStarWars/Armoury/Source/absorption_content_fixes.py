@@ -34,6 +34,15 @@ instead of rewriting it (used for the one stray, non-applicable stat).
 """
 
 
+import os
+import sys
+import xml.etree.ElementTree as _ET
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+
+
 class _Missing(object):
     """Sentinel for `expected_broken_text` meaning "the donor def has no such
     field at all". The fix then CREATES the field (inserted after <label> when
@@ -225,6 +234,19 @@ DEFAULT_PARTS_MAYREQUIRE_FIXES = {
 }
 
 
+def _ensure_may_require(target_el, want):
+    """Ensure `want` is in `target_el`'s comma-separated MayRequire (case-insensitive).
+
+    Returns True when `MayRequire` was modified, False when `want` was already present.
+    """
+    cur = (target_el.get("MayRequire") or "").strip()
+    existing = [m.strip().lower() for m in cur.split(",") if m.strip()]
+    if want.strip().lower() in existing:
+        return False
+    target_el.set("MayRequire", want if not cur else "%s,%s" % (cur, want))
+    return True
+
+
 def apply_content_fixes(el, note=print, warn=None):
     """Mutate `el` (a top-level def Element already parsed from donor
     source) in place per FIXES (text/field fixes) and MAYREQUIRE_FIXES
@@ -247,25 +269,16 @@ def apply_content_fixes(el, note=print, warn=None):
     gen_kotorcore_absorption.py) will surface these in its warnings count."""
     if warn is None:
         warn = note
-    # A donor class with no MayRequire for its donor fails its def at load on a list without the donor
-    # (RIMMANDRAKE_LOAD_ARMOURY_ABSORBED_DEFS_WITHOUT_LIGHTSABER_TYPES); the rule and table: donor_class_guard.py.
-    from donor_class_guard import guard_element
-    guard_element(el, note=note)
     dn_el = el.find("defName")
     dn = dn_el.text.strip() if dn_el is not None and dn_el.text else None
+    name_attr = (el.get("Name") or "").strip() or None
     # Abstract defs carry no <defName>; FIXES may key them by Name=.
-    fix_key = dn if (dn and dn in FIXES) else (el.get("Name") or dn)
+    fix_key = dn if (dn and dn in FIXES) else (name_attr or dn)
 
     if dn and dn in MAYREQUIRE_FIXES:
         want = MAYREQUIRE_FIXES[dn]
-        cur = el.get("MayRequire")
-        if cur is None:
-            el.set("MayRequire", want)
-            note("MAYREQUIRE FIX APPLIED: %s -> MayRequire=%r" % (dn, want))
-        elif cur != want:
-            note("MAYREQUIRE FIX SKIPPED (already has different MayRequire=%r): %s" % (cur, dn))
-        # else: already correctly gated (e.g. a future regen re-reading this
-        # generator's own prior output) -- no-op.
+        if _ensure_may_require(el, want):
+            note("MAYREQUIRE FIX APPLIED: %s -> MayRequire=%r" % (dn, el.get("MayRequire")))
 
     if dn:
         for li in el.iter("li"):
@@ -276,12 +289,16 @@ def apply_content_fixes(el, note=print, warn=None):
             if key not in DEFAULT_PARTS_MAYREQUIRE_FIXES:
                 continue
             want = DEFAULT_PARTS_MAYREQUIRE_FIXES[key]
-            cur = li.get("MayRequire")
-            if cur is None:
-                li.set("MayRequire", want)
-                note("DEFAULT_PARTS MAYREQUIRE FIX APPLIED: %s <defaultParts> %s -> MayRequire=%r" % (dn, key[1], want))
-            elif cur != want:
-                note("DEFAULT_PARTS MAYREQUIRE FIX SKIPPED (already has different MayRequire=%r): %s / %s" % (cur, dn, key[1]))
+            if _ensure_may_require(li, want):
+                note("DEFAULT_PARTS MAYREQUIRE FIX APPLIED: %s <defaultParts> %s -> MayRequire=%r"
+                     % (dn, key[1], li.get("MayRequire")))
+
+    # A donor class with no MayRequire for its donor fails its def at load on a list without the donor
+    # (RIMMANDRAKE_LOAD_ARMOURY_ABSORBED_DEFS_WITHOUT_LIGHTSABER_TYPES); the rule and table: donor_class_guard.py.
+    # Run AFTER MAYREQUIRE_FIXES / DEFAULT_PARTS_MAYREQUIRE_FIXES so explicit KotORDroids gates are already visible
+    # to donor_class_guard (guy762.kotordroids satisfies ArtificialBeings without double-tagging).
+    from donor_class_guard import guard_element
+    guard_element(el, note=note)
 
     if dn and dn in RULEPACK_LIST_FIXES:
         path, expected_old, new_names = RULEPACK_LIST_FIXES[dn]
@@ -314,9 +331,8 @@ def apply_content_fixes(el, note=print, warn=None):
                     for li in lis[len(new_names):]:
                         container.remove(li)
                 elif len(new_names) > len(lis):
-                    import xml.etree.ElementTree as _ET2
                     for name in new_names[len(lis):]:
-                        new_li = _ET2.Element("li")
+                        new_li = _ET.Element("li")
                         new_li.text = "%s->%s" % (prefix, name)
                         container.append(new_li)
                 note("RULEPACK LIST FIX APPLIED: %s <%s> (%d entries, Final Fantasy VI -> Star Wars)"
@@ -330,12 +346,12 @@ def apply_content_fixes(el, note=print, warn=None):
         if expected_old is MISSING:
             # The donor is expected to have no such field; create it.
             if field_el is not None:
-                note("CONTENT FIX SKIPPED (donor now has a %s of its own): %s" % (path, dn))
+                if field_el.text != new:
+                    warn("CONTENT FIX SKIPPED (donor now has a %s of its own): %s" % (path, dn))
                 continue
             if "/" in path:
-                note("CONTENT FIX SKIPPED (MISSING only supports a top-level field): %s <%s>" % (dn, path))
+                warn("CONTENT FIX SKIPPED (MISSING only supports a top-level field): %s <%s>" % (dn, path))
                 continue
-            import xml.etree.ElementTree as _ET
             new_el = _ET.Element(path)
             new_el.text = new
             label_el = el.find("label")
@@ -350,11 +366,9 @@ def apply_content_fixes(el, note=print, warn=None):
             warn("CONTENT FIX SKIPPED (donor text no longer matches expected): %s <%s>" % (dn, path))
             continue
         if new is None:
-            if "/" in path:
-                parent = el.find(path.rsplit("/", 1)[0])
-            else:
-                parent = el
-            parent.remove(field_el)
+            parent = next((p for p in el.iter() if field_el in list(p)), None)
+            if parent is not None:
+                parent.remove(field_el)
             note("CONTENT FIX APPLIED (removed): %s <%s>" % (dn, path))
         else:
             field_el.text = new
