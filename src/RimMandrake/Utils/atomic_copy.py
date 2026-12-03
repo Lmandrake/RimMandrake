@@ -75,17 +75,10 @@ def atomic_copy(src, dst):
                     _write_all(fd, chunk)
             os.fsync(fd)
         finally:
-            try:
-                fcntl.flock(fd, fcntl.LOCK_UN)
-            except OSError:
-                pass
-        os.close(fd)
-        fd = None
+            os.close(fd)  # Closing also releases flock. Never retry close on a possibly reused fd.
         shutil.copystat(src, tmp)   # copy2's other half: mtime/mode, before it is published
         os.replace(tmp, dst)
     except BaseException:
-        if fd is not None:
-            os.close(fd)
         # Never leave a stray tmp behind for the next snapshot()'s md5 sweep to find.
         try:
             os.unlink(tmp)

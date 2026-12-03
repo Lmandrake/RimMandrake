@@ -122,6 +122,30 @@ def main() -> int:
         for s in strays_after_stat:
             os.unlink(os.path.join(td, s))
 
+        real_close = os.close
+        closed = []
+
+        def close_reports_delayed_io_error(fd):
+            closed.append(fd)
+            real_close(fd)
+            raise OSError("close reported a delayed write error")
+
+        os.close = close_reports_delayed_io_error
+        try:
+            ac.atomic_copy(src, dst)
+        except OSError as exc:
+            delayed = str(exc)
+        else:
+            delayed = ""
+        finally:
+            os.close = real_close
+        check("close error preserves dst and unlinks temp without a second close",
+              len(closed) == 1 and "delayed write error" in delayed and not _strays(td)
+              and open(dst, "rb").read() == orig_dst,
+              (len(closed), delayed, _strays(td)))
+        for stray in _strays(td):
+            os.unlink(os.path.join(td, stray))
+
         # 6. Same-nanosecond timestamp collision does not fail with FileExistsError
         dst_col = os.path.join(td, "collide.xml")
         real_time_ns = time.time_ns
