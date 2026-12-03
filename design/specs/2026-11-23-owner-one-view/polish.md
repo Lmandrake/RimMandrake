@@ -6,6 +6,4 @@
 
 ## (fresh read, WB-pipeline-read-rimflow-20261128-092425, 2026-11-28)
 
-- `src/RimMandrake/Utils/maturation_now.py` phone overview: prints "Needs Mandrake (0)" when the ledger was not read, where needs_panel prints UNMEASURED.
-- `src/RimMandrake/Utils/maturation_now.py` page writers: every writer uses the same `<path>.tmp` name, so a hand `tick --page` during the page timer can race (the PNG writer already uses its own name).
 - src/RimMandrake/Utils/no_home.py: 194 the parameter `fresh` of `reading()` shadows the module function `fresh()` (line 187).

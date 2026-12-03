@@ -458,6 +458,23 @@ def fake_journal(now):
                       h(now - 3600, "Stage 3 begins")])
 
 
+def p9_page_polish():
+    """The page's small readings: a host work switch that cannot load is a line, not a crash of the page; his list that
+    could not be read counts UNMEASURED (the panel and the phone read one his_blind)."""
+    from unittest.mock import patch
+    M = MN()
+    with patch("importlib.util.spec_from_file_location", side_effect=SyntaxError("planted")):
+        try:
+            line = M.switch_line()
+        except Exception as e:      # noqa: BLE001
+            line = "raised %s" % type(e).__name__
+    check("9 a host work switch that cannot load is one COULD NOT BE READ line",
+          line.startswith("Machines: the host work switch COULD NOT BE READ (SyntaxError"), line)
+    blind = {"view": None, "needs": {"mandrake": []}, "errors": ["ledger: unreadable"]}
+    seen = {"view": None, "needs": {"mandrake": []}, "errors": []}
+    check("9 his list unread is blind, an empty list read is not", M.his_blind(blind) and not M.his_blind(seen))
+
+
 def p9_cycles():
     M = MN()
     now = 1_800_000_000.0
@@ -1279,6 +1296,7 @@ def main():
     p7_disagreement()
     p8_interventions(d, page)
     p9_cycles()
+    p9_page_polish()
     p10_reactions()
     p11_unmeasured(page_of(REPO))
     p12_phone()

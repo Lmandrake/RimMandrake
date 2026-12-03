@@ -1179,7 +1179,7 @@ def conductor_needs(mods, rd, now, owed=(), closed=None, stale=()):
             history = (later or (r["stages"] and m["column"] not in r["stages"])
                        or (closed is not None and r["item"] in closed) or r["unit"] in voided or not runnable)
             if not history:
-                co.append("%s: the run of %s ended %s (%s)" % (L, r["start"], r["outcome"], st))
+                co.append("%s: the run of %s: %s (%s)" % (L, r["start"], r["outcome"], st))
         for x in m.get("iv_bad") or []:
             defects.append("%s: an intervention line the page cannot read (%s): %s" % (L, x["source"], x["line"]))
         for x in m.get("disagree") or []:
@@ -2031,11 +2031,17 @@ def phase_line(d):
     return "%s (%d)" % (owner_queue.PHASE_TITLE, len(ph))
 
 
+def his_blind(d):
+    """True when his list could not be read (no view, no list and a ledger error): its count is UNMEASURED, never 0."""
+    return (d.get("view") is None and not d["needs"].get("mandrake")
+            and any(str(e).startswith("ledger") for e in d.get("errors") or []))
+
+
 def needs_panel(d):
     """Both "Needs" lists, one line of HTML: his first and largest, the Conductor's under it in a smaller font."""
     his, co = his_rows(d), conductor_short(d["needs"].get("conductor") or [], d["mods"])
     v = d.get("view")
-    blind = v is None and not d["needs"].get("mandrake") and any(str(e).startswith("ledger") for e in d.get("errors") or [])
+    blind = his_blind(d)
     out = ['<div style="background:%s;border-left:5px solid #e0803a;border-radius:10px;padding:12px 18px;color:%s">'
            '<div style="font-size:19px;font-weight:700;color:#f0a867">Needs Mandrake (%s)</div>'
            % (BG, TEXT, UNM if blind else len(his))]
@@ -2365,13 +2371,14 @@ def switch_line():
     """-> one line: which machine the owner switched to pipeline work only (rimflow/host_work_switch.py), with the lift."""
     import importlib.util
     hp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow", "host_work_switch.py")
-    spec = importlib.util.spec_from_file_location("host_work_switch", os.path.abspath(hp))
-    H = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(H)
     try:
+        spec = importlib.util.spec_from_file_location("host_work_switch", os.path.abspath(hp))
+        H = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(H)
         rows = H.load()
-    except H.Unreadable as e:
-        return "Machines: the host work switch COULD NOT BE READ (%s), so no machine takes mod work." % e
+    except Exception as e:      # noqa: BLE001  an unreadable switch (or module) is a line of the page, never its crash
+        return "Machines: the host work switch COULD NOT BE READ (%s: %s), so no machine takes mod work." % (
+            type(e).__name__, e)
     if not rows:
         return "Machines: no machine is switched; each takes mod work (set: `host_work_switch.py set <machine> --said ...`)."
     return "Machines: " + " ".join(H.switched(k) + "." for k in sorted(rows))
@@ -2795,7 +2802,7 @@ def phone_overview(d, now, fonts=None):
     P.y += 10
     P.rule()
     his, co = his_rows(d), conductor_short(d["needs"].get("conductor") or [], d["mods"])
-    P.text("Needs Mandrake (%d)" % len(his), "h2", True, fill="#f0a867", gap=12)
+    P.text("Needs Mandrake (%s)" % (UNM if his_blind(d) else len(his)), "h2", True, fill="#f0a867", gap=12)
     for t, act, mins, _iid in his or [("Nothing waits on you.", "", "", "")]:
         tag = ", ".join(x for x in (act, mins) if x)
         P.text(t + (" [%s]" % tag if tag else ""), "body", bullet="•", gap=12)
@@ -2941,9 +2948,10 @@ def main(argv=None):
     for name, text in (("MATURATION_NOW.md", md), ("MATURATION_NOW.html", page),
                        (DETAIL + ".md", dmd), (DETAIL + ".html", dpage)):
         p = os.path.join(a.out, name)
-        with open(p + ".tmp", "w", encoding="utf-8", newline="\n") as f:
+        tmp = "%s.%d.tmp" % (p, os.getpid())     # its own name: a hand `tick --page` and the page timer can overlap
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-        os.replace(p + ".tmp", p)
+        os.replace(tmp, p)
     print("wrote %s\\MATURATION_NOW.md and .html (%d mods)" % (NATIVE_OUT if a.out == OUT_DIR else a.out, len(d["mods"])))
     if not a.no_phone:
         imgs = write_phone(d, os.path.join(a.out, "MATURATION_NOW_phone"), now)
