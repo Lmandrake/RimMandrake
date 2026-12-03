@@ -201,7 +201,9 @@ def contract_held(root, mod, want):
             out += scene_contract(root, sc[n])
             x = tests.get(n)
             if not isinstance(x, dict):
-                if n not in names:
+                if n in tests:
+                    out.append("%s has an invalid test table row" % n)
+                elif n not in names:
                     out.append("%s is not in the test table" % n)
                 continue
             if x.get("kind") == "live_full":
