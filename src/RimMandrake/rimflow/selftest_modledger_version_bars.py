@@ -102,6 +102,32 @@ def t_a_set_aside_citation_resolves():
         check("a path outside version/ is never looked up in previous/", not M.cited_file_exists(tmp, "path:docs/x.md"))
         check("control: a file at its own path exists",
               M.cited_file_exists(tmp, "path:%sprevious/0.1.0/in_game/visit_2/rows.jsonl" % base()))
+        check("a set-aside citation with a line range resolves",
+              M.cited_file_exists(tmp, "path:%sin_game/visit_2/rows.jsonl:10-20" % base()))
+        os.makedirs(os.path.join(tmp, "infrastructure", "state", "items", "closed"))
+        open(os.path.join(tmp, "infrastructure", "state", "items", "closed", "RIMMANDRAKE_CLOSED_TEST_ITEM_ONE.md"),
+             "w").write("# closed\n")
+        open(os.path.join(vdir(tmp), "VERSION.json"), "w").write("{}\n")
+        open(os.path.join(vdir(tmp), "locked_bars.json"), "w").write("{}\n")
+        ledger(tmp, bars=("a",), version="0.2.0")
+        M.append(tmp, MOD, "BACKFILL", "live.run", "bar:a",
+                 body={"result": "PASS", "bar": "a", "command": "sc", "text": "visit_2 sc PASS"},
+                 evidence=["path:%sin_game/visit_2/rows.jsonl:10-20" % base(),
+                           "path:infrastructure/state/items/RIMMANDRAKE_CLOSED_TEST_ITEM_ONE.md"],
+                 code_sha="abcdef123456", env_writer=None, views=True)
+        findings, _ = M.lint(tmp, MOD, None)
+        check("lint accepts set-aside version/ and closed item path: citations", findings == [], findings)
+        M.append(tmp, MOD, "BACKFILL", "live.run", "bar:a",
+                 body={"result": "FAIL", "bar": "a", "command": "sc", "text": "visit_9 sc FAIL"},
+                 evidence=["path:%sin_game/visit_9/rows.jsonl#1" % base()],
+                 code_sha="abcdef123456", env_writer=None, views=True)
+        findings2, _ = M.lint(tmp, MOD, None)
+        check("lint still reports PATH_MISSING when neither live nor set-aside path exists",
+              [f[0] for f in findings2] == ["PATH_MISSING"], findings2)
+        cost = M.tokens("Designer step: " + M.designer_step_line(tmp, MOD) + "\n")
+        _, pinfo = M.packet(tmp, MOD, budget=cost)
+        check("packet at budget == Designer-step cost stays bounded (never expands 0 to default budget)",
+              pinfo["over_budget"] and pinfo["budget"] == 0, pinfo)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

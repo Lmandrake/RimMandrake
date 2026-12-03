@@ -235,7 +235,7 @@ def cited_file_exists(root, ref):
     moves to items/closed/ when its item closes, so a citation of items/<ID>.md also resolves there; a mod's version/
     file that next-version set aside resolves in version/previous/<version>/."""
     ref = re.sub(r"^path:", "", ref).split("#")[0]
-    ref = re.sub(r":\d+$", "", ref)
+    ref = re.sub(r":\d+(?:-\d+)?$", "", ref)
     if os.path.exists(os.path.join(root, ref)):
         return True
     # maturation.py next-version sets an earlier version's numbered evidence aside in version/previous/<version>/
@@ -1319,7 +1319,7 @@ def packet_from(mod, events, budget=None, stale=None):
     when over budget, then decisions, causes tried, tests; notes are never printed (they are searchable). `stale(cause)`
     (the CLI passes a git check; views pass none, they are pure) moves a refuted cause whose files changed since its
     code_sha under "Causes stale". Ends with what it left out, then the cursor `since` reads."""
-    budget = budget or config()["packet_budget_tokens"]
+    budget = config()["packet_budget_tokens"] if budget is None else budget
     st = reduce(events)
 
     def cl(text, subject):
@@ -1647,7 +1647,8 @@ def packet(root, mod, budget=None, stale=None):
     `over_budget` describe the text returned."""
     line = "Designer step: " + designer_step_line(root, mod) + "\n"
     cost = tokens(line)
-    text, info = packet_from(mod, read(root, mod), (budget or config()["packet_budget_tokens"]) - cost, stale)
+    base_budget = config()["packet_budget_tokens"] if budget is None else budget
+    text, info = packet_from(mod, read(root, mod), base_budget - cost, stale)
     head, _, rest = text.partition("\n")
     second, _, rest2 = rest.partition("\n")
     info["tokens"] += cost
@@ -2132,12 +2133,10 @@ def _lint_standard(root, mod, events, new_ids, base):
                             "pass: the sha ./publish printed · smallest fix: delete the entry and append it citing the "
                             "landed sha (git log --oneline -- <the files>)" % (sha, base)))
         for r in refs:
-            if r.startswith("path:"):
-                target = re.sub(r"(#.*|:\d+(-\d+)?)$", "", r[5:])
-                if not os.path.exists(os.path.join(root, target)):
-                    out.append(("PATH_MISSING", rel, e["_seq"], "REFUSED evidence: %s is not in the tree · would pass: a "
-                                "repo path that exists (ext: for one outside git) · smallest fix: cite where it lives "
-                                "now" % r))
+            if r.startswith("path:") and not cited_file_exists(root, r):
+                out.append(("PATH_MISSING", rel, e["_seq"], "REFUSED evidence: %s is not in the tree · would pass: a "
+                            "repo path that exists (ext: for one outside git) · smallest fix: cite where it lives "
+                            "now" % r))
     return out
 
 
