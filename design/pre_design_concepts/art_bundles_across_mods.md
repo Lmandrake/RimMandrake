@@ -28,8 +28,9 @@ schedule. Each figure is MEASURED from the `DETACHED RUN ENDED` and `WORK BUNDLE
   held one ticket.
 - The tickets were spread over many mods (WeepingStones, FeverWood, TerminalBiomes, TheRot, ColdStorage and others), so
   a grouping by mod found little to put together.
-- Six of the 11 runs were facing reseats: a picture is moved on its canvas and no pixel is redrawn. Their runs cost
-  1.53, 0.50, 0.28, 0.40, 1.67 and 0.39 million weighted tokens: 4.77 million together, for one kind of mechanical work.
+- Six of the 11 runs were on facing-reseat tickets. Their runs cost 1.53, 0.50, 0.28, 0.40, 1.67 and 0.39 million
+  weighted tokens: 4.77 million together. Two of them (1.53 and 1.67) made new front and back views for his pick, so
+  they were redraw tries, not moves (`design/specs/2026-12-02-bundle-options/evaluation.md`).
 - A run with a small reseat and nothing else cost 0.28 to 0.5 million weighted tokens. That is near the floor of one
   art run: the worker reads the art rules, the art ledger tools and the ticket before it touches a picture.
 
@@ -37,17 +38,18 @@ schedule. Each figure is MEASURED from the `DETACHED RUN ENDED` and `WORK BUNDLE
 
 - A redraw fills a context with pictures and judge rounds. The run that redrew one picture, the Murrin catch
   (`MURRINCATCH_REDRAW_KEPT_BUT_OUTSHONE`), ended at about 217 thousand tokens of context for one ticket (its own report,
-  2026-12-02). Several redraws in one context would need restarts.
+  2026-12-02). A restart is not the limit: the window is 1 million and no finished run compacted. The limit is the cost
+  of the carried context on every later message (`design/specs/2026-12-02-bundle-options/evaluation.md`).
 - What he saw on Archmagi as "a lot of art workers" is in part the art daemon (`artpiped.py -N 5`): five image
   generation jobs of the Codex image tool at one time. Those are picture generators, not Claude workers.
 
 ## The Conductor's first reading (an estimate, not a design)
 
 - Group by the kind of art work, across mods, for the mechanical kinds: reseats, rescales, splits, installs and
-  waivers. One context could have done today's six reseat runs. ESTIMATE: 2 to 3 million weighted tokens saved of the
-  4.77 million.
+  waivers. The evaluation of 2026-12-02 measured this against the runs: see
+  `design/specs/2026-12-02-bundle-options/evaluation.md`.
 - Keep a redraw as one ticket, or a few of one creature, in its own context, because of the pictures.
-- ESTIMATE for the whole day: about one fifth of the art tokens saved. The larger part of an art run's cost is the work
+- The evaluation found about 1% to 2.5% of the day's art tokens saved (ESTIMATE), not one fifth. The larger part of an art run's cost is the work
   on each picture (generation, judging, install), which a shared context does not remove.
 
 ## Offers
