@@ -13,10 +13,10 @@ The [CSV](rulings.csv) gives the source and current status of each recorded ruli
 
 | Status | Rulings |
 |---|---:|
-| CARRIED | 114 |
-| BARE | 341 |
+| CARRIED | 113 |
+| BARE | 336 |
 | CONTRADICTED | 0 |
-| REPLACED | 17 |
+| REPLACED | 23 |
 | SLEEPS | 49 |
 
 | Subject | Rulings |
@@ -51,6 +51,8 @@ CONTRADICTED became CARRIED. The wrong words were deleted from their homes and t
   [SCENARIO_SPEC.md](../../Jawa/worldbuilding/SCENARIO_SPEC.md).
 
 ## Bare rulings to read first
+
+Each Designer packet lists the BARE rows on its mod's subject (`designer_stage.py old_rulings_section`). [readers.json](readers.json) names each subject as terms. The Designer gives each row a home in the design, or says why it no longer holds. These are the first readers:
 
 | Reader | Rulings |
 |---|---|

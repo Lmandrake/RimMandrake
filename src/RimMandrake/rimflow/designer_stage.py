@@ -418,6 +418,110 @@ def conversion_section(repo, d, st):
                   "ruled yet\" wait for his card: do not convert them." % why, sec]
 
 
+# ---------------------------------------------------------------- his old BARE rulings on the mod's subject
+# Item RIMMANDRAKE_FEED_DESIGNER_BARE_OLD_RULINGS_OF_ITS_SUBJECT; page design/specs/2026-12-03-designer-old-rulings-feed/
+# boundary.md. The census (design/specs/2026-11-30-old-rulings-census/) found his rulings from before the Maturation
+# Pipeline that no current doc carries (status BARE). readers.json beside it names each mod's subject as terms; a mod
+# with no entry is matched by its names. The Designer gives each listed ruling a home or says why it no longer holds
+# (standing_rulings.md §Old work is filtered before any process takes it). Nothing refuses on an uncited one.
+CENSUS_DIR = "design/specs/2026-11-30-old-rulings-census"
+CENSUS_COLS = ("file", "line", "date", "words", "subject", "amends", "status", "note")
+
+
+def census_rows(repo):
+    """-> (rows, None) or (None, why): the census rows, read whole. None = could not look."""
+    import csv
+    path = os.path.join(repo, CENSUS_DIR, "rulings.csv")
+    try:
+        with open(path, encoding="utf-8", newline="") as f:
+            rd = csv.DictReader(f)
+            missing = [c for c in CENSUS_COLS if c not in (rd.fieldnames or [])]
+            rows = list(rd)
+    except FileNotFoundError:
+        return None, "%s/rulings.csv is absent" % CENSUS_DIR
+    except (OSError, UnicodeDecodeError, csv.Error) as e:
+        return None, "%s/rulings.csv could not be read: %s" % (CENSUS_DIR, e)
+    if missing:
+        return None, "%s/rulings.csv has no column %s" % (CENSUS_DIR, ", ".join(missing))
+    return rows, None
+
+
+def census_readers(repo):
+    """-> ({mod: {"terms": [...]}}, None) or (None, why)."""
+    path = os.path.join(repo, CENSUS_DIR, "readers.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            v = json.load(f)
+    except FileNotFoundError:
+        return None, "%s/readers.json is absent" % CENSUS_DIR
+    except (OSError, ValueError) as e:
+        return None, "%s/readers.json does not parse: %s" % (CENSUS_DIR, e)
+    if not isinstance(v, dict):
+        return None, "%s/readers.json is not an object" % CENSUS_DIR
+    return v, None
+
+
+def ruling_matches(r, terms):
+    """True when a term is a whole word (or the word plus s, es, ed or ing) in the row's words, amends, note or the
+    name of its source file (underscores and dashes read as spaces)."""
+    hay = " ".join([r.get("words") or "", r.get("amends") or "", r.get("note") or "",
+                    re.sub(r"[_\-.]", " ", os.path.basename(r.get("file") or ""))])
+    return any(re.search(r"(?<![A-Za-z0-9])%s(?:s|es|ed|ing)?(?![A-Za-z0-9])" % re.escape(t), hay, re.I)
+               for t in terms if CT.txt(t))
+
+
+def old_rulings_section(repo, d, st):
+    """The packet's list of his BARE old rulings that name the mod's subject: uncited ones in full, cited ones counted."""
+    head = ["", "## Old rulings of his that no design carries yet (%s/rulings.csv, BARE rows on this mod's subject)"
+            % CENSUS_DIR]
+    rows, why = census_rows(repo)
+    readers, rwhy = census_readers(repo) if rows is not None else (None, None)
+    if rows is None or readers is None:
+        return head + ["UNMEASURED: %s. Which old rulings bear on this mod is unknown, not absent." % (why or rwhy)]
+    st = st if isinstance(st, dict) else {}
+    names = list(dict.fromkeys(n.split("/")[-1] for n in [os.path.basename(os.path.abspath(d)) if d else None,
+                                                          st.get("mod")] + list(st.get("aliases") or []) if CT.txt(n)))
+    ent = next((readers[n] for n in names if isinstance(readers.get(n), dict)), None)
+    if ent is not None:
+        terms = [t for t in ent.get("terms") or [] if CT.txt(t)]
+        how = "terms of readers.json for %s: %s" % (names[0], ", ".join(terms))
+    else:
+        terms = [n for n in names if len(n) > 4]      # "Rot" would claim every row that says "rot"
+        how = "readers.json has no entry for %s, so the mod's names: %s" % (" or ".join(names) or "this mod",
+                                                                          ", ".join(terms) or "(none longer than 4)")
+    hits = [r for r in rows if (r.get("status") or "").strip() == "BARE" and ruling_matches(r, terms)]
+    if not hits:
+        return head + ["- none: no BARE row names the subject (%s)." % how]
+    cited = ""
+    for name in ("record.json", "tree.json"):
+        try:
+            with open(os.path.join(d or "", name), encoding="utf-8", errors="replace") as f:
+                cited += f.read()
+        except OSError:
+            pass
+
+    def ref(r):
+        return "%s:%s" % (r["file"], (r.get("line") or "").strip())
+    done = [r for r in hits if re.search(r"(?<![A-Za-z0-9_./-])%s(?![0-9])" % re.escape(ref(r)), cited)]
+    out = head + [
+        "Matched by %s. These are his rulings from before the Maturation Pipeline that the census found in no current "
+        "doc. The census quotes only enough words to find each one: read its source at <file>:<line>. Read each against the design of now (standing_rulings.md §Old work is filtered before any process takes "
+        "it). Give each one a home in the design (a bar, a leaf or a decision whose source is `<file>:<line>`), or say "
+        "why it no longer holds: record.json `old_rulings_reviewed` [{\"source\": \"<file>:<line>\", \"home\": "
+        "\"<where>\"} or {\"source\": ..., \"no_longer_holds\": \"<why>\"} or {\"source\": ..., \"not_this_mod\": "
+        "\"<why>\"}]. Cited in record.json or tree.json: %d of %d. The lock does not refuse on an uncited one."
+        % (how, len(done), len(hits))]
+    for r in hits:
+        if r in done:
+            continue
+        words = " ".join((r.get("words") or "").split())
+        note = " ".join((r.get("note") or "").split())
+        out.append("- %s (%s; %s; amends %s): %s%s" % (ref(r), r.get("date") or "date unknown", r.get("subject") or "?",
+                                                       r.get("amends") or "?", words,
+                                                       " [census note: %s]" % note if note else ""))
+    return out
+
+
 def _ledger_meta(repos, ids):
     """-> ({item: its cause}, {item: its filed title for `ids`}) over every ledger shard of each clone in `repos`
     (concept_tree.ledger_causes' rule: a file event's caused_by, a spawn's from, `ITEM/run-N` is ITEM), or False when a
@@ -3622,6 +3726,7 @@ def packet(d, st, hashes, budget, why=None, retries=0, manifest=MANIFEST, repo=N
         body += built_section(REPO if repo is None else repo, st)
     body += elsewhere_section(REPO if repo is None else repo, d, st)
     body += conversion_section(REPO if repo is None else repo, d, st)
+    body += old_rulings_section(REPO if repo is None else repo, d, st)
     for name, h in hashes.items():
         with open(os.path.join(os.path.dirname(manifest), name), encoding="utf-8") as f:
             body += ["", "=== %s (sha256 %s) ===" % (name, h[:12]), f.read()]

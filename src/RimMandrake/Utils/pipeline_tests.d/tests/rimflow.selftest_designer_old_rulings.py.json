@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_designer_old_rulings.py",
+  "seconds": 12,
+  "inputs": [
+    "src/RimMandrake/rimflow/designer_stage.py",
+    "src/RimMandrake/rimflow/concept_tree.py",
+    "design/specs/2026-11-30-old-rulings-census/rulings.csv",
+    "design/specs/2026-11-30-old-rulings-census/readers.json",
+    "design/specs/2026-12-03-designer-old-rulings-feed/boundary.md"
+  ],
+  "_why": "the Designer packet's old-rulings section"
+}

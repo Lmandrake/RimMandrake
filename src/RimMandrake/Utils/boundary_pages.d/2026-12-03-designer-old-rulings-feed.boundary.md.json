@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-designer-old-rulings-feed/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_designer_old_rulings.py"
+}

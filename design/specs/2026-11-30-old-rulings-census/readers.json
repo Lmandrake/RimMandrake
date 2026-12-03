@@ -1,0 +1,6 @@
+{
+  "_doc": "Each mod's subject, as the words a BARE row of rulings.csv must name for that mod's Designer packet to list it (designer_stage.py old_rulings_section). A term matches a whole word, or the word plus s, es, ed or ing, in the row's words, amends, note or source file name. A mod with no entry here is matched by its own names. Each term must match at least one row (selftest_designer_old_rulings.py t_real_readers_are_wellformed). Page: design/specs/2026-12-03-designer-old-rulings-feed/boundary.md.",
+  "FlowWorks": {"terms": ["FlowWorks", "river", "weir", "pump", "liquid", "flood", "breach", "canal", "cistern", "pit", "tar"]},
+  "Pyrelands": {"terms": ["Pyrelands", "burn", "ash", "fuel", "pyre", "black rain"]},
+  "Ignition": {"terms": ["Ignition", "fire", "wind", "smoke", "air", "geothermal", "vent", "geyser"]}
+}
