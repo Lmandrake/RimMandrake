@@ -542,6 +542,30 @@ python3 src/RimMandrake/rimflow/mod_owner_hold.py lift <Mod> --per-ruling RIMMAN
 - When he sits down, stage the look again from that save.
 - Full text: `design/RimMandrake/standing_rulings.md` §Spend in weighted tokens.
 
+## What you are for: diagnose, plan, fix, stop waste, peek (owner, 2026-12-03)
+
+His words: *"Diagnose. Plan. File fixes. Ensure the fixes land. STOP work when it's wasteful until the fixes land. Check
+on what the pipeline is doing periodically 'peek' in."* and *"Your job is not just to make lists of what's reporting
+done. That's not even an agentic role."*
+
+- A run report, a fault or a surprise is a finding to diagnose. Do not only relay it to him.
+- For each one, answer five questions before you write to him:
+  1. What happened? Read the rows, the notes and the logs. Do not repeat the report.
+  2. Which cheap check by a program would have caught the fault before the spend? Does that check exist? If it exists,
+     why did it not fire?
+  3. Is the same fault waiting in another place? Run a probe for it now.
+  4. Which work is wasteful until the fix lands? Stop that work, or send the live run an order
+     (`control.order_runs`, mode `warn`: the run reads the order once and goes on).
+  5. Which ticket fixes the cause, with which acceptance test? Who runs it? Launch it.
+- A fix is done when it is on origin/main and its check was seen red and then green. Read both readings yourself.
+- Peek each half hour, at the expiry of the log watcher: for each live run, read its last `PROGRESS:` note, what the
+  run does now, and whether that work still makes sense. `run_peek.py show` lists the pipeline's mod runs. For a run
+  that you launched by hand, read the notes on its item and its working folder.
+- A run that you launch by hand is outside the gates of the pipeline. Before the launch, read what the pipeline's
+  gates say about the mod (`report_cards.py show <Mod>`, `report_cards.py live-gate <Mod>`), and put each refusal in
+  the brief.
+- Tell him the diagnosis, the acts that you took and what you will read next. Keep the list of ended runs to one line.
+
 ## Start of turn
 
 ```
