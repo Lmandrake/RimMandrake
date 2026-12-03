@@ -58,7 +58,10 @@ OUTDIR = PATCHDIR
 # only be checked by clobbering the very file you wanted to compare against,
 # which is how its output silently diverged (ARMOURY_LEATHER_GEN_DESYNC_1).
 if "--out" in sys.argv:
-    OUTDIR = os.path.abspath(sys.argv[sys.argv.index("--out") + 1])
+    _out_idx = sys.argv.index("--out") + 1
+    if _out_idx >= len(sys.argv):
+        sys.exit("REFUSING to run: --out requires a directory argument")
+    OUTDIR = os.path.abspath(sys.argv[_out_idx])
 ANIMALS = os.path.join(ROOT, "observed", "2026-08-13",
                        "inventory", "animals.csv")
 NL = "\n"
@@ -396,12 +399,21 @@ if LIVE is None:
 ops = collections.defaultdict(lambda: collections.defaultdict(list))
 
 
+def _xml_escape(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _xml_comment(s):
+    # Double hyphen inside an XML comment is illegal and takes the whole file down.
+    return str(s).replace("--", "- -")
+
+
 def replace(fn, mod, comment, defpath, xpath, tag, value):
     ops[fn][mod or "?"].append((defpath,
-        "        <!-- %s -->" % comment + NL +
+        "        <!-- %s -->" % _xml_comment(comment) + NL +
         '        <li Class="PatchOperationReplace">' + NL +
-        "          <xpath>" + xpath + "</xpath>" + NL +
-        "          <value><%s>%s</%s></value>" % (tag, value, tag) + NL +
+        "          <xpath>" + _xml_escape(xpath) + "</xpath>" + NL +
+        "          <value><%s>%s</%s></value>" % (tag, _xml_escape(value), tag) + NL +
         "        </li>" + NL))
 
 
@@ -446,7 +458,7 @@ def children_xml(parent_xpath, tag, items):
 def set_children(fn, mod, comment, defpath, parent_xpath, tag, items):
     """Queue children_xml for one def: sets the named children, keeps the rest."""
     ops[fn][mod or "?"].append((defpath,
-        "        <!-- %s -->" % comment + NL + children_xml(parent_xpath, tag, items)))
+        "        <!-- %s -->" % _xml_comment(comment) + NL + children_xml(parent_xpath, tag, items)))
 
 
 def set_field(fn, mod, comment, defpath, parent_xpath, tag, value):
@@ -462,17 +474,19 @@ def set_field(fn, mod, comment, defpath, parent_xpath, tag, value):
     load, so it is also idempotent when the generator is re-run against a dump
     that already contains this mod's own output.
     """
+    epx = _xml_escape(parent_xpath)
+    ev = _xml_escape(value)
     ops[fn][mod or "?"].append((defpath,
-        "        <!-- %s -->" % comment + NL +
+        "        <!-- %s -->" % _xml_comment(comment) + NL +
         '        <li Class="PatchOperationConditional">' + NL +
-        "          <xpath>%s/%s</xpath>" % (parent_xpath, tag) + NL +
+        "          <xpath>%s/%s</xpath>" % (epx, tag) + NL +
         '          <match Class="PatchOperationReplace">' + NL +
-        "            <xpath>%s/%s</xpath>" % (parent_xpath, tag) + NL +
-        "            <value><%s>%s</%s></value>" % (tag, value, tag) + NL +
+        "            <xpath>%s/%s</xpath>" % (epx, tag) + NL +
+        "            <value><%s>%s</%s></value>" % (tag, ev, tag) + NL +
         "          </match>" + NL +
         '          <nomatch Class="PatchOperationAdd">' + NL +
-        "            <xpath>%s</xpath>" % parent_xpath + NL +
-        "            <value><%s>%s</%s></value>" % (tag, value, tag) + NL +
+        "            <xpath>%s</xpath>" % epx + NL +
+        "            <value><%s>%s</%s></value>" % (tag, ev, tag) + NL +
         "          </nomatch>" + NL +
         "        </li>" + NL))
 
@@ -851,7 +865,7 @@ for fn, by_mod in sorted(ops.items()):
                     n += len(texts)
                     fh.write(NL + '  <Operation Class="PatchOperationConditional">'
                              + NL)
-                    fh.write("    <xpath>" + defpath + "</xpath>" + NL)
+                    fh.write("    <xpath>" + _xml_escape(defpath) + "</xpath>" + NL)
                     fh.write('    <match Class="PatchOperationSequence">' + NL)
                     fh.write("      <operations>" + NL)
                     for t in texts:
@@ -865,7 +879,7 @@ for fn, by_mod in sorted(ops.items()):
                 continue
             n += len(keep)
             fh.write(NL + '  <Operation Class="PatchOperationFindMod">' + NL)
-            fh.write("    <mods><li>" + mod + "</li></mods>" + NL)
+            fh.write("    <mods><li>" + _xml_escape(mod) + "</li></mods>" + NL)
             fh.write('    <match Class="PatchOperationSequence">' + NL)
             fh.write("      <operations>" + NL)
             for t in keep:
