@@ -155,6 +155,43 @@ def t_the_sort_is_one_line():
     ran.clear()
     rc, line = CS().sort("G1", "next", "again", item=item, mod="GSS", root=root, runner=lambda argv: ran.append(argv) or 0)
     assert rc == 0 and not ran and "already" in line and CS().sorted_ids(root, "GSS") == ["G1"], (rc, ran, line)
+    # a failed publish does not strand an uncommitted line on disk or make the retry falsely report 'already on'
+    ran.clear()
+    rc, line = CS().sort("G2", "next", "needs publish retry", item=item, mod="GSS", root=root,
+                         runner=lambda argv: ran.append(argv) or 2)
+    assert rc == 2 and ran and "it is on the list" not in line, (rc, line)
+    assert CS().sorted_ids(root, "GSS") == ["G1"], "uncommitted failed publish must restore tickets.md: %s" % (
+        CS().sorted_ids(root, "GSS"),)
+    ran.clear()
+    rc, line = CS().sort("G2", "next", "needs publish retry", item=item, mod="GSS", root=root,
+                         runner=lambda argv: ran.append(argv) or 0)
+    assert rc == 0 and len(ran) == 1 and CS().sorted_ids(root, "GSS") == ["G1", "G2"], (rc, ran, line)
+    # a commit left on HEAD when push failed (origin/main still lacks G3) retries ./publish instead of returning 'already'
+    import shutil
+    import subprocess
+    grepo = tempfile.mkdtemp(prefix="cs_git_")
+    try:
+        groot = os.path.join(grepo, "design", "concepts")
+        os.makedirs(os.path.join(groot, "GSS", "version", "next_version"))
+        with open(os.path.join(groot, "GSS", "version", "stage_record.json"), "w") as f:
+            json.dump({"mod": "GSS", "stage": "passed", "since": iso(NOW - 45 * H)}, f)
+        subprocess.run(["git", "-C", grepo, "init", "-q", "-b", "main"], check=True)
+        subprocess.run(["git", "-C", grepo, "config", "user.name", "Test"], check=True)
+        subprocess.run(["git", "-C", grepo, "config", "user.email", "test@example.com"], check=True)
+        subprocess.run(["git", "-C", grepo, "add", "design/concepts/GSS/version/stage_record.json"], check=True)
+        subprocess.run(["git", "-C", grepo, "commit", "-q", "-m", "base"], check=True)
+        subprocess.run(["git", "-C", grepo, "update-ref", "refs/remotes/origin/main", "HEAD"], check=True)
+        gtickets = os.path.join(groot, "GSS", "version", "next_version", "tickets.md")
+        with open(gtickets, "w") as f:
+            f.write("# sorted\n- G3: committed locally, push failed\n")
+        subprocess.run(["git", "-C", grepo, "add", "design/concepts/GSS/version/next_version/tickets.md"], check=True)
+        subprocess.run(["git", "-C", grepo, "commit", "-q", "-m", "local sort"], check=True)
+        ran.clear()
+        rc, line = CS().sort("G3", "next", "retry push", item=item, mod="GSS", root=groot, repo=grepo,
+                             runner=lambda argv: ran.append(argv) or 0)
+        assert rc == 0 and len(ran) == 1 and "./publish" in ran[0][0], ("unpushed local commit must retry ./publish", rc, ran, line)
+    finally:
+        shutil.rmtree(grepo, ignore_errors=True)
     rc, line = CS().sort("G1", "next", "x", item=item, mod="NOPE", root=root, runner=lambda argv: 0)
     assert rc != 0 and "rest" in line, "a mod that does not rest is refused (%s)" % line
 
