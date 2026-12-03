@@ -1,0 +1,3 @@
+The publish door keeps no timing record: read its wait and check lines from agent transcripts (tool results, their saved large outputs, background-task .output files) and from waitalive job outputs. Do not put absolute times on a waitalive job's lines from job.json 'at': the job's out file is appended to, so one file can hold several publish attempts. Measure a slot holder's hold from the relative wait counters inside one waiter's run of lines instead. A queue replay built only from the publishes you can see misses about half of the holders and gives about 6% of the measured wait.
+item: RIMMANDRAKE_MEASURE_PUBLISH_WAIT_NINE_QUEUED_UP_TO_AN_HOUR
+home: infrastructure/state/facts/instrument_traps.md
