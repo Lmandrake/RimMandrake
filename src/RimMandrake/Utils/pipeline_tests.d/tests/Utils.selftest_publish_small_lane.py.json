@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_publish_small_lane.py",
+  "seconds": 5,
+  "inputs": [
+    "design/specs/2026-12-01-publish-door-delta/*"
+  ],
+  "_why": "the small lane, the independent trees and the door's timing record (RIMMANDRAKE_CUT_PUBLISH_WAIT_SMALL_PUBLISHES_SKIP_SLOT_RECORDS_FRESH)"
+}

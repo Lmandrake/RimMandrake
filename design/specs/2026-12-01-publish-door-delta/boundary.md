@@ -1,6 +1,6 @@
 # Publish door selection boundary
 
-Code: `src/RimMandrake/Utils/publish.py`, `src/RimMandrake/Utils/publish_tree_checks.json`,
+Code: `src/RimMandrake/Utils/publish.py`, `src/RimMandrake/Utils/door_timing.py`, `src/RimMandrake/Utils/publish_tree_checks.json`,
 `src/RimMandrake/Utils/run_selftests.py`, `src/RimMandrake/Utils/door_reads.py` and `src/RimMandrake/Utils/door_reads_hook/sitecustomize.py`.
 
 The door accepts a candidate commit and its changed paths. It compares the checked commit with the origin commit
@@ -28,3 +28,28 @@ selection replay measures which checks run and takes no reading of their wall ti
   records no publish incident, whatever root settings the process carries. A clone of this repo still records one.
 - **no_pipeline_checks_need_no_wide_slot.** A publish with zero selected pipeline tests takes the independent
   lane, even when wide publishes hold every tree-check slot. A wide publish stays under the shared slot limit.
+- **small_publish_passes_held_slots.** A publish that selects fewer than `SMALL_LANE_MAX` pipeline tests takes the
+  independent lane, even when wide publishes hold every tree-check slot. Every selected check still runs, each still
+  waits for a check slot (`treecheck_slots.check_slot`), and a red still refuses. On a machine that keeps one tree
+  (`PUBLISH_TEXT_IN_SLOT`) a publish with any pipeline test still takes the wide slot.
+- **independent_trees_never_shared.** Two publishes never run their checks in one independent-lane tree at one time.
+  The lane has `text_n()` trees; a publish takes a free one, and waits while every one is held. A tree past
+  `text_n()` is removed when no publish holds it.
+- **door_keeps_a_timing_record.** Each publish appends one JSON line to the door's timing record: its start, its run,
+  its lane, its waits for a tree-check slot and for an independent tree, the seconds of each check and its wait for a
+  check slot, why each selected pipeline test was selected, and its result. A record that cannot be written prints
+  one WARNING line and never stops the publish.
+
+## Limits
+
+- **SMALL_LANE_MAX = 20** (a publish with 19 or fewer selected pipeline tests is small). Danger: a publish with many
+  tests outside the tree-check slots lets the per-check line fill with one publish's checks, and the wide queue the
+  slots exist for comes back as a queue at the check line. Evidence: on 2026-12-02 the publishes with 1 to 11
+  pipeline tests held a slot 1.5 to 4.6 minutes; the next size up held 190 or more tests and 18 to 49 minutes
+  (`design/specs/2026-12-02-publish-wait-measured/measurement.md`, measurement 1). No publish of the window selected
+  12 to 189 tests, so any count in that gap splits them the same way; 20 is the page's suggestion.
+- **text_n() = 4 independent trees** (`PUBLISH_TEXT_TREES` overrides; 1 on a machine with `PUBLISH_TEXT_IN_SLOT`).
+  Danger: each tree is a full checkout, 5.4 GB on Archmagi (`du`, 2026-12-02), and trees stay for good; more trees
+  fill the disk under the disk floor (`slot_allocator.ops.disk_brake_free_gb`). Four trees are 22 GB with 382 GB free
+  on `/`. Need: the measured window had 36 small publishes in 24 hours, about 3 minutes each, and up to 3 that started
+  within 6 minutes of one another (16:35 to 16:36, 21:06 to 21:12; ESTIMATE from measurement 1).

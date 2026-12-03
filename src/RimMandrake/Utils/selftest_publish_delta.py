@@ -179,8 +179,10 @@ def t_wide_publish_waits_for_a_tree_check_slot():
                     gate.poll_s = 0
                 return say(gate, message)
 
+            # one selected test is a small publish since SMALL_LANE_MAX (selftest_publish_small_lane.py): line it at 1
             with patch.object(slots, "slots_n", return_value=1), patch.object(slots.Gate, "say", release_at_wait), \
-                 patch.dict(os.environ, {slots.HELD_ENV: "", P.TEXT_IN_SLOT_ENV: "",
+                 patch.object(P, "SMALL_LANE_MAX", 1), \
+                 patch.dict(os.environ, {slots.HELD_ENV: "", P.TEXT_IN_SLOT_ENV: "", P.SMALL_LANE_ENV: "",
                                          "RM_PUBLISH_SKIP_PIPELINE_CHECKS": ""}):
                 error, log = fixtures.publish_call(work, paths)
             assert not error and "PUBLISHED " in log and marker.exists(), (error, log)
@@ -201,6 +203,29 @@ def t_a_fixture_red_stays_off_the_alarm_ledger():
             assert not (ops / "told.jsonl").exists(), (ops / "told.jsonl").read_text()
             P.tree_red_alarm(str(real), "ledger_check.py", "FAIL a real red")
             assert "publish:tree_red:ledger_check.py" in (ops / "told.jsonl").read_text()
+
+
+# The promises of the small lane, the independent trees and the timing record: their cases and planted faults live in
+# selftest_publish_small_lane.py (the item's acceptance test); the page's tests file runs them under the promise names.
+def t_small_publish_passes_held_slots():
+    import selftest_publish_small_lane as SL
+    SL.t_small_publish_passes_held_slots()
+    SL.t_many_tests_take_the_wide_slot()
+    SL.t_one_tree_machine_keeps_the_wide_slot()
+
+
+def t_independent_trees_never_shared():
+    import selftest_publish_small_lane as SL
+    SL.t_independent_trees_never_shared()
+    SL.t_extra_independent_trees_are_removed()
+
+
+def t_door_keeps_a_timing_record():
+    import selftest_publish_small_lane as SL
+    SL.t_door_keeps_a_timing_record()
+    SL.t_a_refused_publish_is_recorded()
+    SL.t_record_failure_never_stops_a_publish()
+    SL.t_no_record_from_a_fixture_by_default()
 
 
 def mutants():
@@ -239,7 +264,8 @@ def main():
         t_tree_checks_follow_their_inputs, t_historical_catches_keep_their_check,
         t_unrelated_existing_red_warns_once, t_directory_open_does_not_read_descendants,
         t_no_pipeline_checks_need_no_wide_slot, t_wide_publish_waits_for_a_tree_check_slot,
-        t_a_fixture_red_stays_off_the_alarm_ledger,
+        t_a_fixture_red_stays_off_the_alarm_ledger, t_small_publish_passes_held_slots,
+        t_independent_trees_never_shared, t_door_keeps_a_timing_record,
     ):
         test()
         print("PASS", test.__name__, flush=True)

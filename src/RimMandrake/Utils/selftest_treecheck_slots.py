@@ -52,6 +52,10 @@ os.environ.pop(CHECK_HELD, None)
 for _k in ("PUBLISH_TEXT_IN_SLOT", "RM_TREECHECK_SLOTS", "RM_PUBLISH_CHECK_SLOTS",
            "RM_PUBLISH_SKIP_PIPELINE_CHECKS", "RM_PUBLISH_SKIP_TREE_CHECKS", "PUBLISH_KEPT_ROOT"):
     os.environ.pop(_k, None)
+# these cases stand one pipeline test for a wide publish: since the small lane (SMALL_LANE_MAX, page
+# design/specs/2026-12-01-publish-door-delta/boundary.md) one test alone passes the slots, so the line sits at 1 here
+os.environ["PUBLISH_SMALL_LANE_MAX"] = "1"
+os.environ.pop("PUBLISH_TEXT_TREES", None)
 # the machine's real load is not the load under test: the door subprocesses here run with the load gate off, and the
 # check runners (RUNNER) read the fake load that TCSLOTS_FAKE_LOAD names (default: under the line)
 os.environ["RM_PUBLISH_LOAD_GATE"] = "0"

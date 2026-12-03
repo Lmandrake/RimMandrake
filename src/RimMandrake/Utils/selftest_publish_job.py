@@ -95,7 +95,9 @@ def clone(tmp):
 
 
 def env_for(tmp):
-    e = dict(os.environ, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="1", PUBJOB_PROBE_LOG=os.path.join(tmp, "probe.log"))
+    # PUBLISH_SMALL_LANE_MAX=1: the one pipeline test here stands for a wide publish that waits for the held slot
+    e = dict(os.environ, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="1", PUBJOB_PROBE_LOG=os.path.join(tmp, "probe.log"),
+             PUBLISH_SMALL_LANE_MAX="1")
     for k in ("RM_TREECHECK_SLOT_HELD", "PUBLISH_INLINE", "PUBLISH_JOB"):
         e.pop(k, None)
     return e

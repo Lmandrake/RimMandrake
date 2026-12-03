@@ -1046,7 +1046,25 @@ def judge_file_publication(paths):
 
 def publish(top, paths, msg, cwd=None, ledger=False, *, push_fence=None):
     """Paths are relative to `cwd` (the caller's directory; defaults to the repo top). `ledger`: when every path is a
-    ledger shard, land only their new lines, past the clone lock (land_ledger); anything else goes the ordinary way."""
+    ledger shard, land only their new lines, past the clone lock (land_ledger); anything else goes the ordinary way.
+    Each call appends one line to the door's timing record (door_timing.py; door_keeps_a_timing_record)."""
+    DT = _door_timing()
+    rec, result = DT.begin(top), "ERROR: the publish ended without a result"
+    try:
+        sha = _publish_once(top, paths, msg, cwd, ledger, push_fence=push_fence)
+        result = "PUBLISHED %s" % sha if sha else "NOTHING PUBLISHED"
+        return sha
+    except Refuse as e:
+        result = DT.result_of_refusal(e)
+        raise
+    except BaseException as e:
+        result = "ERROR: %s" % type(e).__name__
+        raise
+    finally:
+        DT.finish(rec, result)
+
+
+def _publish_once(top, paths, msg, cwd=None, ledger=False, *, push_fence=None):
     judge_room(cwd or top)
     guard_mnt(top)
     with judge_file_publication(rel_paths(top, paths, cwd or top)):
@@ -1272,22 +1290,41 @@ def door_checks(top, changed, *, landing=None, forms=None):
             print("pipeline checks SKIPPED by RM_PUBLISH_SKIP_PIPELINE_CHECKS: %s" % skip_pipe)
         selected = selected_pipeline(tree, changed, pcfg, base) if in_pipeline and not skip_pipe else []
     is_text = cfg and text_only(changed, cfg.get("skip_when_only", ()), pcfg.get("pipeline_files", ()) if pcfg else ())
-    wide = selected and (not is_text or os.environ.get(TEXT_IN_SLOT_ENV, "").strip())
+    wide = takes_wide_slot(len(selected), bool(is_text))
+    DT = _door_timing()
+    DT.note(lane="wide" if wide else "independent")
     if wide:
         import treecheck_slots
         slot = treecheck_slots.Gate(os.path.join(RM_ROOT, TREECHECK_GATE))
     else:
         slot = contextlib.nullcontext()
-        print("door: %s, using the independent tree lane" % ("a text-only change" if is_text else
-              "no pipeline test selected"), flush=True)
+        print("door: %s, using the independent tree lane" % (
+            "a text-only change" if is_text else "no pipeline test selected" if not selected else
+            "%d pipeline test(s) selected, under the small-lane line of %d" % (len(selected), small_lane_max())),
+            flush=True)
     with slot as gate:
         if gate is not None:
+            t_slot = time.monotonic()
             gate.take("tree checks")
+            DT.add("slot_wait_s", time.monotonic() - t_slot)
         checkout = full_head_tree(top, rev=rev, what=what, lands=True, lane=None if wide else TEXT_LANE)
         with checkout if clone else contextlib.nullcontext(top) as tree:
             _run_selected_tree(tree, changed, _committed(tree, TREE_CHECKS), base, committed=clone, forms=forms)
             if selected:
                 run_selected_pipeline(tree, selected, pcfg, base, committed=clone, forms=forms)
+
+
+def takes_wide_slot(n_selected, is_text):
+    """small_publish_passes_held_slots: True when a publish that selected `n_selected` pipeline tests waits for a
+    tree-check slot. No pipeline test, rule text, or fewer than SMALL_LANE_MAX tests take the independent lane; a
+    one-tree machine (text_in_slot) keeps every publish with a pipeline test in the wide slot."""
+    return n_selected > 0 and (text_in_slot() or (not is_text and n_selected >= small_lane_max()))
+
+
+def small_lane_max():
+    """-> SMALL_LANE_MAX, or SMALL_LANE_ENV when it holds a whole number (a test of the wide slot sets 1)."""
+    v = os.environ.get(SMALL_LANE_ENV, "").strip()
+    return int(v) if v.isdigit() else SMALL_LANE_MAX
 
 
 # Rule and design text: a .md path outside these folders (code, hooks and briefs live in them) that no pipeline_files
@@ -1405,6 +1442,12 @@ def pipeline_checks(top, changed, gate=None):
 DOOR_READS = "door-reads"     # under RM_ROOT: each pipeline test's records of its last green runs, one per tree (door_reads.py)
 
 
+def _door_timing():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import door_timing
+    return door_timing
+
+
 def _door_reads():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import door_reads
@@ -1416,25 +1459,36 @@ def narrow_by_reads(top, sel, changed, base, cfg):
     the import closure's answer). A test a record shows untouched is left out, unless an `inputs` glob of its own names
     a changed path. Page: design/specs/2026-11-26-door-reads/boundary.md. Prints one line saying how many it left out."""
     sha, why = base
-    if changed is None or not sel:
+    DT = _door_timing()
+
+    def all_kept(reason):
+        for c in sel:
+            DT.selected(c["test"], reason)
+        return sel
+    if changed is None:
+        return all_kept("the change set is unknown: every pipeline test runs")
+    if not sel:
         return sel
     if not sha:
         print("pipeline checks: the read records were not used (%s): every test the imports name runs" % why)
-        return sel
+        return all_kept("the imports name it; the read records were not used (%s)" % why)
     DR = _door_reads()
     try:
         blobs = DR.tree_blobs(lambda *a: run(top, *a, check=False), sha)
     except (OSError, subprocess.SubprocessError) as e:
         print("pipeline checks: the read records were not used (the base %s could not be read: %s)" % (sha[:10], e))
-        return sel
+        return all_kept("the imports name it; the base %s could not be read" % sha[:10])
     listed = _gained_or_lost(top, sha)
     store, ch, keep, out = os.path.join(RM_ROOT, DOOR_READS), set(changed), [], []
     for c in sel:
-        ans, _why = DR.relation(store, c["test"], ch, blobs, listed)
-        if ans == "not touched" and not any(fnmatch.fnmatch(p, g) for p in ch for g in c.get("inputs", ())):
+        ans, why_rel = DR.relation(store, c["test"], ch, blobs, listed)
+        by_glob = any(fnmatch.fnmatch(p, g) for p in ch for g in c.get("inputs", ()))
+        if ans == "not touched" and not by_glob:
             out.append(c)
         else:
             keep.append(c)
+            DT.selected(c["test"], "%s: %s" % (ans, why_rel) if ans != "not touched" else
+                        "an inputs glob of its row names a changed path")
     print("pipeline checks: %d of the %d tests the imports name read a changed path or have no record that decides; "
           "%d left out (their last green run read none of it)" % (len(keep), len(sel), len(out)))
     return keep
@@ -1712,6 +1766,17 @@ TEXT_LANE = CHECKTREE_PREFIX + "text"
 # 2026-11-29 "One check tree, and repack": its 80 GB disk held three trees, 15 GB). Text with pipeline tests uses
 # the wide slot on this machine. A publish with no pipeline tests still gets the independent lane.
 TEXT_IN_SLOT_ENV = "PUBLISH_TEXT_IN_SLOT"
+# RIMMANDRAKE_CUT_PUBLISH_WAIT_SMALL_PUBLISHES_SKIP_SLOT_RECORDS_FRESH: the independent lane keeps text_n() trees, so small
+# publishes do not wait for one another. Page: design/specs/2026-12-01-publish-door-delta/boundary.md, Limits.
+TEXT_TREES_ENV = "PUBLISH_TEXT_TREES"
+# budget: danger=each tree is a full checkout (5.4 GB on Archmagi, 2026-12-02) kept for good: more fill / under the disk
+# budget: floor; need=up to 3 small publishes started within 6 minutes of one another on 2026-12-02 (measurement 1)
+TEXT_TREES = 4
+# budget: danger=a publish with many tests outside the slots fills the per-check line with one publish's checks and the
+# budget: wide queue returns there; evidence=2026-12-02: publishes of 1-11 tests held a slot 1.5-4.6 min, the next size
+# budget: up held 190+ tests and 18-49 min; none selected 12-189 (measurement 1). A publish with fewer is small.
+SMALL_LANE_MAX = 20
+SMALL_LANE_ENV = "PUBLISH_SMALL_LANE_MAX"
 KEPT_ROOT_ENV = "PUBLISH_KEPT_ROOT"          # the machine's kept trees (default <RM_ROOT>/treecheck-kept)
 KEPT_N_ENV = "PUBLISH_KEPT_TREES"            # how many (default treecheck_slots.slots_n(): one per slot)
 KEPT_TOP = "rm-kept-top"                     # in a kept tree's .git: the clone it was last made exact for
@@ -1790,6 +1855,33 @@ def kept_root(top):
     if os.path.realpath(top).startswith(os.path.realpath(RM_ROOT).rstrip(os.sep) + os.sep):
         return os.path.join(RM_ROOT, "treecheck-kept")
     return None
+
+
+def text_in_slot():
+    """True on a machine that keeps one check tree (TEXT_IN_SLOT_ENV): a publish with any pipeline test takes the wide
+    slot there."""
+    return bool(os.environ.get(TEXT_IN_SLOT_ENV, "").strip())
+
+
+def text_n():
+    """-> how many independent-lane trees this machine keeps: TEXT_TREES_ENV, else 1 with TEXT_IN_SLOT_ENV, else
+    TEXT_TREES."""
+    v = os.environ.get(TEXT_TREES_ENV, "").strip()
+    if v.isdigit() and int(v) >= 1:
+        return int(v)
+    return 1 if text_in_slot() else TEXT_TREES
+
+
+def text_lane_name(i, lane=None):
+    """-> the name of the i-th tree of the independent lane: the first keeps the old one-tree name."""
+    lane = lane or TEXT_LANE
+    return lane if i == 0 else "%s-%d" % (lane, i)
+
+
+def is_text_lane_name(n):
+    """True for a tree of the independent lane or its lock file."""
+    n = n[:-len(".lock")] if n.endswith(".lock") else n
+    return n == TEXT_LANE or (n.startswith(TEXT_LANE + "-") and n[len(TEXT_LANE) + 1:].isdigit())
 
 
 def kept_n():
@@ -1940,13 +2032,14 @@ def _drop_extra_kept(root):
     for). A publish that ran without the machine's settings makes such a tree, and a kept tree stays for good, so on
     SteveDesktop's 80 GB disk the owner's one check tree (card of 2026-11-29) became two again on 2026-11-30."""
     keep = {CHECKTREE_PREFIX + "kept-%d" % i for i in range(kept_n())}
+    keep_text = {text_lane_name(i) for i in range(text_n())}
     try:
         names = os.listdir(root)
     except OSError:
         return
     for n in names:
         extra = (n.startswith(CHECKTREE_PREFIX + "kept-") and n not in keep) or \
-            (n == TEXT_LANE and os.environ.get(TEXT_IN_SLOT_ENV, "").strip())
+            (n == TEXT_LANE and text_in_slot()) or (is_text_lane_name(n) and n not in keep_text)
         p = os.path.join(root, n)
         if not extra or n.endswith(".lock") or not os.path.isdir(p):
             continue
@@ -1986,27 +2079,34 @@ def _drop_clone_kept(gitdir):
 
 
 def _take_lane(top, gitdir, lane):
-    """-> (tree, fd, None): the machine's one kept tree of `lane` (under kept_root(top), else the clone's git dir), its
-    flock held. While another publish holds it, waits, and says so at once and every PUSH_LOCK_SAY_S (a text publish
-    holds it for its checks, about a minute). (None, None, why) when its lock cannot be opened."""
+    """-> (tree, fd, None): one of the machine's text_n() kept trees of `lane` (under kept_root(top), else the clone's git
+    dir), its flock held; the tree this clone used last is tried first. While every one is held, waits for the first
+    that frees, and says so at once and every PUSH_LOCK_SAY_S (a small publish holds one for its checks, a few minutes).
+    Two publishes never hold one tree (independent_trees_never_shared). (None, None, why) when no lock can be opened."""
     root = kept_root(top) or gitdir
     try:
         os.makedirs(root, exist_ok=True)
-        fd = os.open(os.path.join(root, lane + ".lock"), os.O_CREAT | os.O_RDWR, 0o644)
     except OSError as e:
-        return None, None, "the %s tree's lock could not be opened: %s" % (lane, e)
-    t0, said = time.monotonic(), None
+        return None, None, "the %s trees' folder could not be made: %s" % (lane, e)
+    me = os.path.realpath(top)
+    names = sorted((text_lane_name(i, lane) for i in range(text_n())),
+                   key=lambda n: _kept_top_of(os.path.join(root, n)) != me)
+    t0, said, opened = time.monotonic(), None, 0
     while True:
-        try:
-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            return os.path.join(root, lane), fd, None
-        except BlockingIOError:
-            pass
+        why = None
+        for n in names:
+            fd, why = _take_kept_lock(os.path.join(root, n + ".lock"))
+            if fd is not None:
+                _door_timing().add("tree_wait_s", time.monotonic() - t0)
+                return os.path.join(root, n), fd, None
+            opened += why.startswith("another")
+        if not opened:
+            return None, None, "the %s trees' locks could not be opened: %s" % (lane, why)
         if said is None or time.monotonic() - said >= PUSH_LOCK_SAY_S:
             said = time.monotonic()
-            print("publish: waiting %d s for the %s tree (another small publish holds it)" % (said - t0, lane),
-                  file=sys.stderr, flush=True)
-        time.sleep(0.2)     # budget: ends no work: how often a waiter looks; the holder's own checks are bounded
+            print("publish: waiting %d s for one of the %d %s trees (other small publishes hold them)"
+                  % (said - t0, len(names), lane), file=sys.stderr, flush=True)
+        time.sleep(0.2)     # budget: ends no work: how often a waiter looks; the holders' own checks are bounded
 
 
 @contextlib.contextmanager
@@ -2025,8 +2125,8 @@ def full_head_tree(top, rev="HEAD", what="HEAD", lands=None, lane=None):
     gitdir = out(top, "rev-parse", "--absolute-git-dir")
     for n in os.listdir(gitdir):
         p = os.path.join(gitdir, n)
-        if n.startswith(CHECKTREE_PREFIX) and n not in (CHECKTREE_KEPT, CHECKTREE_KEPT_LOCK, TEXT_LANE,
-                                                         TEXT_LANE + ".lock") \
+        if n.startswith(CHECKTREE_PREFIX) and n not in (CHECKTREE_KEPT, CHECKTREE_KEPT_LOCK) \
+                and not is_text_lane_name(n) \
                 and time.time() - os.path.getmtime(p) > CHECKTREE_STALE_S:
             shutil.rmtree(p, ignore_errors=True)
     dropped = _drop_clone_kept(gitdir) if kept_root(top) is not None else None
@@ -2304,8 +2404,12 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     def one(c, tree=top):
         # RIMMANDRAKE_BOUND_PUBLISH_CHECKS_ACROSS_RUNS_LOAD_NEAR_FIFTY: the six at a time of each publish wait here for a
         # machine-wide check slot (treecheck_slots.checks_n()), so three publishes no longer run 18 checks at once
+        t_wait = time.monotonic()
         with treecheck_slots.check_slot(check_gate, c["test"], say_once):
-            return _one(c, tree)
+            waited = time.monotonic() - t_wait
+            got = _one(c, tree)
+        _door_timing().check(what, c["test"], got[3], waited, got[1])
+        return got
 
     def _one(c, tree):
         t0 = time.monotonic()
