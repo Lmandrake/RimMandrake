@@ -465,6 +465,10 @@ def _ext_run(EXT, chain, handler, keep=None, settings=None, anchor=None):
             if settings is not None and tool == "jawa/mod_settings_field" and params.get("action") == "set":
                 v = params.get("value")
                 settings[params.get("field")] = {"True": True, "False": False}.get(v, v)
+            if tool == "jawa/mod_settings_field" and params.get("action") == "get":
+                # This fake cannot read a prior. A bare success would mean "empty string setting" to the suite, which would
+                # then write "" back at chain exit. Unreadable leaves the field as set, so a case sees the chain's OWN restore.
+                return {"success": False}
             if tool in getattr(handler, "session_too", ()):   # tools the handler also answers on the guard-free session (clean-up)
                 return handler(tool, params)
             return {"success": True}
