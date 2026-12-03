@@ -1776,7 +1776,7 @@ sandbox could not reach WSL.
 - That setting changes nothing else. Claude stays the default runner. The existing checks still validate results. The
   quota gate (`quota_gate` in that runner) still holds, and so does the rule against a fall back to Claude.
 
-## The test is built with the item, offline and live — owner, 2026-11-13
+## The test is built with the item; the live tests come last — owner, 2026-11-13 and 2026-12-03
 
 *"Yes, from now on, we build the test at the same time as the item, both offline and online versions. then they get consolidated into the formal tests."*
 
@@ -1788,31 +1788,67 @@ sandbox could not reach WSL.
 
 Item: `RIMMANDRAKE_BUILD_TESTS_WITH_ITEM_OFFLINE_AND_LIVE`.
 
-### A builder or fixer runs its in-game check in the same run when a game is free — owner, 2026-11-24
+### The build finishes, then the offline tests, then a dense live plan, then the live pass — owner, 2026-12-03
+
+His words (about 9:05 AM PST 2026-12-03, on the ledger event that filed
+`RIMMANDRAKE_ENACT_BUILD_FINISHES_THEN_OFFLINE_THEN_DENSE_LIVE_PLAN_BEFORE_ANY_LIVE_TEST`):
+*"Let me get this straight. It was purposely fixing a single thing and then running a battery of live tests? These two
+processes shouldn't even be coupled. The build should completely finish. Then the offline tests should completely
+finish. Then live testing. What is going on? I don't want to pay for ridiculousness. Stop the builder if you must, I
+don't want to wait another several hours of foolish behavior and wasted tokens. Push back if needed, but this is
+pathological. I want dense overlapping minimal live test scenarios as a prerequisite before any live testing. This is
+all established knowledge in how to debug and validate with rimworld. Are you not using our skills properly?"*
+
+What happened (MEASURED by the Conductor from the transcripts of the Ignition 0.1.0 builder, 7:59 PM PST 2026-12-02 to
+8:51 AM PST 2026-12-03): the builder worked in a loop of fix a few things, deploy, run a batch of 6 to 12 live scenes,
+read the red rows, fix again. It ran eight batches in nine hours. Of 7.16 hours inside tool calls, 4.47 hours were live
+scene runs (355 calls) and 1.64 hours were waits at `./publish` (38 landings). The run obeyed the rule of 2026-11-24
+below as it then read. Its 19 scenes were written at Stage 3, about one scene for each bar, before the mod had any
+game-side code.
+
+- A mod version goes through four steps, in this order. A step starts only when the step before it is complete:
+  1. **The build.** All the code, defs and settings of the version are built. The Offline build card is complete.
+  2. **The offline tests.** All the offline tests of the version run green. The Blind challenge card (the offline
+     challenge of the checks) is complete.
+  3. **The live plan.** One page for each mod version, `design/concepts/<Mod>/version/live_plan.md`, is landed. It
+     holds a matrix of the locked bars against the scenarios, the smallest set of scenarios that decides every locked
+     bar, and, for each scenario, the readings that mean PASS and the readings that mean FAIL, written before the run.
+  4. **The live pass.** One run of every scenario of the plan, with no change to the mod inside the pass.
+- A scenario is dense. It stages one place where many bars act at the same time, and it decides each of those bars.
+  Scenarios may overlap. A scenario whose bars other scenarios all decide is not in the plan, because the plan is the
+  smallest set. The Designer and the Stage 3 builder do not write one live scene for each bar.
+- During a pass, each non-pass is classed (mod wrong, check wrong, scene wrong) and recorded. The mod is not changed
+  inside the pass. After the pass, all the repairs are made offline, as one batch. The next pass runs only the
+  scenarios whose inputs the repairs changed (§After a change, only the checks that the change touches run again).
+- The run that builds an item still writes its offline test and its live scenario (the ruling of 2026-11-13 above).
+  It does not run the live scenario beside its change.
+- A fast add keeps its own rules (§A fast add takes one small idea of his to the game). Its live scene joins the
+  mod's live plan before its run, and its row does not wait for the cards. A Tweak runs no live test.
+- A Test Pilot sitting on a stuck item is a debugging sitting at the game, not a pass. It changes the game through
+  the bridge, not the mod.
+
+### When the live pass is due, a free game takes it at once — owner, 2026-11-24
 
 *"Was a game available? Because it so, that builder should have deployed it and tested it right away in the same
 context."* (2026-11-24 about 11:00 PM PST, after a builder wrote six live scenes and left them unrun while ArchSmall was
-free. The same night, for work bundles, he decided that the live proof runs inside the run:
-`design/specs/2026-11-24-work-bundles/design.md` section 7.)
+free.) Since 2026-12-03 this applies to the live pass of step 4 above, not to a single change.
 
-- The rule applies to the Stage 3 builder and to every fixer whose change has an in-game check, at any stage.
-- Read `python3 src/RimMandrake/rimflow/game_lock.py query all` and the SteveDesktop test lane (Steve1, Steve2).
-- If any game is free, take it. Deploy the mod list in `design/concepts/<Mod>/version/small_list.json`. Run the
-  in-game checks that the change touches. Class and fix a non-pass in the same sitting.
+- When the live plan is landed and a game is free, the run that holds the version takes the game and runs the pass.
+  Read `python3 src/RimMandrake/rimflow/game_lock.py query all` and the SteveDesktop test lane (Steve1, Steve2).
+  Deploy the mod list in `design/concepts/<Mod>/version/small_list.json`.
 - Record each run with `maturation.py live-row`. Stage 6 counts that run as a row of its next visit. The run
-  ends in one of the seven outcomes of §Live tests have three kinds (section 2). The run counts only on the build he walks: its game build and deployed mod hash
-  equal his walk's (`build_match.py`). The run counts only while the change since its commit touches nothing
-  that the check reads or exercises (`rerun_relation.py`). Stage 6 does not run the check again while
-  nothing that the check reads or exercises changes.
-- Record UNRUN with its command only when no game could take the check. Name which run held each game
+  ends in one of the seven outcomes of §Live tests have three kinds (section 2). The run counts only on the build he
+  walks: its game build and deployed mod hash equal his walk's (`build_match.py`). The run counts only while the
+  change since its commit touches nothing that the check reads or exercises (`rerun_relation.py`). Stage 6 does not
+  run the check again while nothing that the check reads or exercises changes.
+- Record UNRUN with its command only when no game could take the pass. Name which run held each game
   (`maturation.py unrun` stamps it).
 - His OWNER hold and `./pipe off game:<name>` bind. Never put a game in fullscreen or focus. Stage no raid while raid
   tests are paused (`python3 src/RimMandrake/rimflow/raid_pause.py show` reads the pause).
 - The Stage 3 exit still accepts UNRUN, so a busy game never blocks a build. The Stage 6 exit still needs each in-game
   check run on a commit that holds its change.
 
-Item: `RIMMANDRAKE_RUN_LIVE_CHECKS_IN_BUILDER_RUN_WHEN_GAME_FREE`. Page:
-`design/specs/2026-11-24-live-checks-in-builder-run/boundary.md`.
+Page of the row machinery: `design/specs/2026-11-24-live-checks-in-builder-run/boundary.md`.
 
 ## Each design answers "offline simulation: yes or no, and why" — owner, by card 2026-11-26
 

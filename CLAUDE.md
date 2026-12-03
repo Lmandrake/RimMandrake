@@ -804,15 +804,27 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - Tool: `src/RimMandrake/rimflow/early_look.py`. Full text: `design/RimMandrake/standing_rulings.md` §The opportunistic
   early look.
 
-## The test is built with the item, offline and live
+## The test is built with the item; the live tests come last
 
-- The run that builds an item also writes its offline selftest and its live bridge test. Later these join the formal
+- The run that builds an item also writes its offline selftest and its live scenarios. Later these join the formal
   tests.
-- When a game is free, the builder or fixer runs the in-game checks that its change touches, in the same run. The
-  builder or fixer deploys the mod list in `design/concepts/<Mod>/version/small_list.json`. The builder or fixer
-  records each run with `maturation.py live-row`, and the Maturation Pipeline's in-game acceptance stage (Stage 6)
-  counts that run.
-- If the live test did not run because no game could take it, record it as UNRUN, with its command.
+- A mod version goes through four steps, in this order. Do not start a step before the step before it is complete:
+  1. The build: all the code, defs and settings of the version.
+  2. The offline tests: all of them, green.
+  3. The live plan: one page, `design/concepts/<Mod>/version/live_plan.md`, landed. The page holds a matrix of bars
+     against scenarios, the smallest set of scenarios that decides every locked bar, and for each scenario the readings
+     that mean PASS and FAIL, written before the run.
+  4. The live pass: one run of every scenario of the plan, with no change to the mod inside the pass.
+- A scenario is dense: it stages one place where many bars act at the same time, and it decides each of them.
+  Scenarios may overlap. Do not write one scenario for each bar. A scenario whose bars other scenarios all decide is
+  not in the plan.
+- Do not run a live test beside each change. Do not fix the mod and run live again inside one pass.
+- After a pass, make all the repairs offline, as one batch. The next pass runs only the scenarios whose inputs the
+  repairs changed (§After a change, only the checks that the change touches run again).
+- Deploy the mod list in `design/concepts/<Mod>/version/small_list.json`. Record each run with `maturation.py
+  live-row`. The Maturation Pipeline's in-game acceptance stage (Stage 6) counts that run.
+- If no game could take the pass, record each scenario UNRUN, with its command.
+- A fast add and a Tweak keep their own rules. A fast add's live scene joins the mod's live plan.
 - Full text: `design/RimMandrake/standing_rulings.md` §The test is built with the item.
 
 ## A fresh judge may judge beside the live game

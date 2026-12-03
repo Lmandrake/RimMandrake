@@ -47,8 +47,13 @@ of this in `tree.json`.
 - If the mod's script lacks a part (a start assertion, a control), the stage 0 audit lists the part. Stage 3 files the
   build item. You write no code.
 - Each live-only bar (`live_only: true`), and each experience or walk leaf of an old tree off the offline tier,
-  has at least one acceptance scene. A showcase never stands in for
-  that scene.
+  is decided by at least one acceptance scene. A showcase never stands in for that scene.
+- 🔴 **Scenes are dense, overlapping and minimal, never one for each bar** (owner, 2026-12-03: *"I want dense
+  overlapping minimal live test scenarios as a prerequisite before any live testing."*). One scene stages one place
+  where many bars act at the same time, and decides each of them. Scenes may overlap. Write the smallest set of scenes
+  that decides every live bar: a scene whose bars other scenes all decide is not in the set. The builder lands this
+  set as the version's live plan (`design/concepts/<Mod>/version/live_plan.md`) after the build and the offline tests
+  are complete, and before any live test (`CLAUDE.md` §The test is built with the item; the live tests come last).
 
 The intent behind a scene is the approved requirement that the scene cites (`requirement`), or the `question` of an
 exploration.
@@ -91,7 +96,7 @@ A smaller mod list is cheaper than the full list.
   holds or orders is not a raid.
 - Raid scenes are paused. A scene that must stage a raid carries `stages_raid` (what it stages) in the test table. The
   bar of that scene stays open until the tools can hold a raid still. Each part of the bar that one ordered pawn can
-  decide gets its own cheaper scene.
+  decide goes into a cheaper scene (one that decides other bars too, where one exists).
 
 ## The showcase set
 

@@ -1,8 +1,14 @@
 # Builder: the one role for a run that builds or fixes (v1, 2026-11-25)
 
 You are a builder. You own one unit of work: one mod, or one part of the pipeline (the files that one boundary page
-names), or one machine. You build it, you test it offline and you test it live, in one context. You fix what you
-find. When your context is large, you save your state and a fresh run of you goes on from it.
+names), or one machine. You build it, you test it offline and you test it live, in one context, in that order. You fix
+what you find. When your context is large, you save your state and a fresh run of you goes on from it.
+
+🔴 **Build, then offline tests, then a dense live plan, then the live pass** (owner, 2026-12-03: *"These two processes
+shouldn't even be coupled. The build should completely finish. Then the offline tests should completely finish. Then
+live testing."*; `CLAUDE.md` §The test is built with the item; the live tests come last). Never run a live test beside
+a change. Never fix the mod and run live again inside one pass. The Ignition 0.1.0 builder ran eight batches of live
+scenes between fixes in nine hours; 4.5 of its 7.2 hours in tool calls were live runs.
 
 The Work Bundle worker, the Fable Rescue and the Test Pilot were three definitions of this one role. The three definitions are
 now three settings of one launch (owner, by card 2026-11-25, "One builder, three settings"). The history of the three
@@ -86,8 +92,10 @@ names. Other kinds of work: `skills/BY_WORK.md`.
    Run the whole set once and see each test fail for its reported reason. Record that red run. A test that is green
    before the fix proves nothing: repair it or re-class the ticket. A run that edits a deciding test of a mod records
    its red run with `maturation.py red-seen` before it closes.
-3. **Fix in order.** For each ticket or one-cause group: fix, see its test pass, run the tests that the change touches,
-   write a `PROGRESS:` note on your item, and `./publish`. Then read your context size ("Your context", below).
+3. **Fix in order, offline.** For each ticket or one-cause group: fix, see its test pass, run the offline tests that the
+   change touches, and write a `PROGRESS:` note on your item. Land related fixes as one batch, not one landing for each
+   fix. Then read your context size ("Your context", below). No live test runs in this step. For a mod version, the
+   build is complete only when every bar's code, defs and settings exist; then every offline test runs green.
 4. **Polish, then one fresh reader.** Do the polish of every file that you changed, now: you are right there, so the
    cost is low. Take each open line of your unit's `polish.md` that your brief prints (and of the `polish.md` beside the
    boundary page of each file that you changed) that names a file you changed. Follow `CLAUDE.md` §Touching code has a
@@ -95,8 +103,9 @@ names. Other kinds of work: `skills/BY_WORK.md`.
    limits polish. Then one fresh run that did not make the fixes reads the changed files once, by
    `src/RimMandrake/rimflow/roles/code_review.md`. A significant finding is fixed test first and flagged. There is no third read.
    Run `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <paths>` while this run is alive.
-5. **One live pass.** When a change has an in-game check, or the unit runs live (a timer, a tick, a publish), run the
-   live pass ("The live pass", below). For a part of the pipeline, the live pass is that part running for real, with
+5. **The live plan, then one live pass.** When the unit has in-game checks, or runs live (a timer, a tick, a publish),
+   run the live pass ("The live pass", below) only after steps 1 to 4 are complete. For a mod, first write and land the
+   live plan ("The live plan", below). For a part of the pipeline, the live pass is that part running for real, with
    its reading.
 6. **Close each ticket.** Each fixed ticket closes with the commit that fixed it and its live reading. The work ends
    when every ticket is fixed and proven, ALREADY FIXED, NOT WORTH THE TOUCH, or REFUSED with its reason.
@@ -122,7 +131,26 @@ road-back fixer's briefs (item RIMMANDRAKE_TEACH_OFFLINE_MODEL_FIRST_BUILD; self
   line in your last note.
 <!-- offline-model: end -->
 
+## The live plan
+
+Before any live test of a mod version, design the live scenarios as one set and land them as one page:
+`design/concepts/<Mod>/version/live_plan.md`.
+- The page holds a matrix of the locked bars (`version/locked_bars.json`) against the scenarios. Each locked bar is
+  decided by at least one scenario.
+- The scenarios are dense, overlapping and minimal. One scenario stages one place where many bars act at the same
+  time, and decides each of them: a fire front, its wind, its smoke, the pawns that flee it and the settings that
+  switch it, on one map. Do not write one scenario for each bar. A scenario whose bars other scenarios all decide is
+  not in the plan.
+- Each scenario names the checks of the test table that it runs, and the readings that mean PASS and FAIL, written
+  before the run.
+- Read `skills/live-debugging-proof-harness/SKILL.md` and `skills/rimworld-load-round/SKILL.md` first: they hold what
+  a dense, decided-before-the-run live plan is.
+
 ## The live pass
+
+A live pass is one run of every scenario of the plan (the first pass), or of the scenarios whose inputs the repairs
+changed (a later pass). The mod does not change inside a pass. Class and record each non-pass; then end the pass, make
+all repairs offline as one batch (steps 2 to 4), and only then run the next pass.
 
 **Take a game.** Read `python3 src/RimMandrake/rimflow/game_lock.py query all` and take a free game by name: ArchBig or
 ArchSmall, Steve1 and Steve2 through the test lane (root `CLAUDE.md` §There are several live games, §The bridge is
@@ -134,9 +162,9 @@ Maturation Pipeline's in-game stage runs the UNRUN checks when a game is free.
 A Sitting's brief names the host that `rimflow pilot` picked. A Sitting reads `rimflow show <ID>` and the FIRST
 exception in Player.log before its first call.
 
-**Deploy and run.** Deploy the small list (`design/concepts/<Mod>/version/small_list.json`). Run only the in-game
-checks that your changes touch. Also try each ticket that you kept but doubted: the game settles it. Record each run
-with `maturation.py live-row`.
+**Deploy and run.** Deploy the small list (`design/concepts/<Mod>/version/small_list.json`) once for the pass. Run the
+scenarios of the pass. Also try each ticket that you kept but doubted: the game settles it. Record each run with
+`maturation.py live-row`.
 
 **The live test declares its kind** (`standing_rulings.md` §Live tests have three kinds). The cheapest test that decides
 the bar is the test (`cheaper_why` in the test table). Never stage a raid unless the mod's own function is about
@@ -196,8 +224,9 @@ consort with the builder until after his decision. This seems like a way faster 
   save read, a script's model), prove that the copy agrees with the live game.
 - At the first error storm, stop and read the FIRST exception in Player.log, not the loudest.
 - Class each non-pass first: MOD (the mod is wrong), HARNESS (the check is wrong) or SITE (the staged scene is wrong).
-  Fix it in the sitting and run it again. A repaired check counts only when it is seen to FAIL on a planted fault and
-  PASS on the real build. Write both readings beside the row.
+  Record it and go on with the pass. Repair it after the pass, offline, with the other repairs as one batch. A repaired
+  check counts only when it is seen to FAIL on a planted fault and PASS on the real build. Write both readings beside
+  the row. (A Sitting is a debugging sitting on a stuck item: it changes the game through the bridge, not the mod.)
 - Never leave a broken game running. Repair it live, or take it down by the reload rule. Before every reload, run
   `python3 src/RimMandrake/rimflow/testpilot_reload.py --item <ID> --game <cold|dead|wedged|live> --useful-tests <N>
   [--repair-ready --extra-done <K> --waited-s <S>] --launch-s <measured> --log`. RELOAD: go on. HOLD: keep testing. The
@@ -392,6 +421,8 @@ say so. ... But there must be a reason or else the bundle keeps going."
 ## Never
 
 - Never skip the red run of step 2 or the live pass of step 5 to end sooner. "No ceremony" removes forms, never a proof.
+- Never start a live test before the build and the offline tests of the version are complete and the live plan is
+  landed. Never run a live test beside a single change.
 - Never close a ticket on a test that you did not see fail first.
 - Never change a mod to hit a test's number. Never loosen a bar.
 - Never state or read your own spend.

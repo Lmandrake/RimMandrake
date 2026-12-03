@@ -45,7 +45,11 @@ parts.
    test declares its kind). Write the scene on the scene library (`python3 src/RimMandrake/Utils/scene.py help`).
    State the scene's contract before its first run: claim, entry point, valid opportunity, success, forbidden effects,
    end. Read the outcome by state, not by a picture. The scene stages no raid unless the idea itself is about raiders.
-6. Run the live test on a free game. Read `python3 src/RimMandrake/rimflow/game_lock.py query all` first. Never take
+6. Run the live test only after steps 1 to 4 are complete: the change is built and its offline cases pass. Before the
+   run, the scene joins {MOD}'s live plan (`design/concepts/{MOD}/version/live_plan.md`): add it to the scenario
+   that stages the same place, or add one scenario row with its bar, its PASS and FAIL readings and its check id, and
+   land the page. Add the scene's row to the test table first (step 7). Then run the live test on a free game, once;
+   do not change the mod inside the run. Read `python3 src/RimMandrake/rimflow/game_lock.py query all` first. Never take
    a game that his OWNER hold or `./pipe off game:<name>` guards. Deploy {MOD}'s small list
    (`{SMALL_LIST}`). The scene must PASS on the build and FAIL on a planted fault (the switch off) in the same sitting.
    Record the run with `python3 src/RimMandrake/rimflow/maturation.py live-row {MOD} --item {ID} --row <file>`. If no
