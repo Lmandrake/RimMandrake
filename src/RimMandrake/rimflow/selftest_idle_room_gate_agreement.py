@@ -32,6 +32,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 sys.dont_write_bytecode = True
+import time_budget  # noqa: E402  the shared call budget
 os.environ["RM_UNDER_SELFTEST"] = "1"
 os.environ["RM_LIST_DISPATCH_DIR"] = tempfile.mkdtemp(prefix="idle_agree_")
 os.environ["RM_WORK_BUNDLE_DIR"] = tempfile.mkdtemp(prefix="idle_agree_bundles_")
@@ -47,7 +48,7 @@ def load_lane(at):
         import list_dispatch
         return list_dispatch
     src = subprocess.run(["git", "show", "%s:src/RimMandrake/rimflow/list_dispatch.py" % at], cwd=REPO, check=True,
-                         capture_output=True, stdin=subprocess.DEVNULL, timeout=120).stdout.decode("utf-8")
+                         capture_output=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S).stdout.decode("utf-8")
     mod = types.ModuleType("list_dispatch")
     mod.__file__ = os.path.join(HERE, "list_dispatch.py")
     sys.modules["list_dispatch"] = mod
