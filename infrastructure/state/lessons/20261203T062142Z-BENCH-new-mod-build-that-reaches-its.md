@@ -1,0 +1,2 @@
+A new mod build that reaches its first live scene meets four gates before any row reads: the deploy guard refuses a defName any other repo mod defines (all repo defs, not the small list); RimWorld logs a config error for a ThingDef name that ends in a digit; scenes need a clean tree and run under python.exe (WSL cannot reach the bridge port); a station dict needs a stage save (stage_map.py make), not a fresh quicktest map.
+item: RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR
