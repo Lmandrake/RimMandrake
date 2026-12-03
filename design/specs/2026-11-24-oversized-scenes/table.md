@@ -60,6 +60,12 @@ The rest of these designs is in section 5.
 
 Their scenes are pinned bytes of a locked version, and their scene code is a build. So the text waits with the code.
 
+The Graffiti outcome check (`src/RimMandrake/rimflow/acceptance/oversized_scenes_accept.py Graffiti`) reads all seven rows.
+Each old scene leaves scenes.json, the test table and every bar's `decides` and `supports`. Each replacement that this
+table does not name carries `split_from: <old scene>`. Each replacement states the minimum scene contract
+(`src/RimMandrake/rimflow/roles/designer_scene_contract.md`), runs on no full list, stages no raid, and decides or supports
+a bar of its old scene. Each bar of an old scene keeps a decider.
+
 | mod, scene | why | what is tested | minimum |
 |---|---|---|---|
 | Graffiti `sc_lived_in_soak` | three weeks, full list, a colony at large | (a) a negative mood returns to zero between stories; (b) messages are few (`stories_not_tax`) | (b) offline: the message counter's own rate limit (`T_MSG_COUNTERS_RESET`). (a) `sc_mood_returns_to_zero`: six spawned viewers, each temperament, one mark of each kind read once, thought ages set past their ends, the sum read as zero; control: hourly marks do not reach zero. |
