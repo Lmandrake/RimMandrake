@@ -240,7 +240,15 @@ SEATS = {
     # non-seat mechanics as HESTIA (no AGENT_SEAT), just a different home.
     "EMERGENCY": ("#FF4444", "opus", "red — the floating emergency window, not a seat here",
                   ("/mnt/d/Luke/dev", r"D:\Luke\dev"), None),
+    # MESSENGER (RIMMANDRAKE_BUILD_OWNER_MESSAGE_DOOR_CONDUCTOR_BUSY_OR_OVER_CONTEXT, 2026-12-03): the owner's small Sonnet
+    # window for status questions, the owner door and his urgent stops; not a seat (no AGENT_SEAT). Its home is outside
+    # the repo, so the project's CLAUDE.md is not loaded and a fresh window stays small; messenger_loop.sh writes the
+    # home (the role and its two hooks) and restarts the window at its context line. Role: rimflow/roles/messenger.md.
+    "MESSENGER": ("#5FD7FF", "sonnet", "cyan — the owner's messenger: status, the door, his stops; NOT a seat",
+                  (rm_str("messenger"), rm_win("messenger")), None),
 }
+# Tiles whose launch runs inside their own loop script (it writes the home and restarts the window), from BENCH's clone.
+LOOP_TILES = {"MESSENGER": SEAT_CLONES["BENCH"][0] + "/src/RimMandrake/Utils/messenger_loop.sh"}
 
 # Profiles of retired seats (the four-seat fleet, then FOUNDRY), removed on --apply.
 import model as _rm_model  # noqa: E402  model.RETIRED_SEATS is the one copy of the retired seat names (FOUNDRY)
@@ -369,6 +377,9 @@ def build(seat):
         # A daemon's console, not a session. `exec $SHELL -l` keeps the tab
         # alive when the daemon exits, same as the seat tabs.
         inner = f"cd {home_wsl} && {cmd.format(label=label)}; exec $SHELL -l"
+    elif seat in LOOP_TILES:
+        inner = (f"cd {home_wsl} && export MESSENGER_HOME={home_wsl} && {LOOP_TILES[seat]} "
+                 f"{LAUNCH.format(script=script, label=label, model=model)}")
     elif seat in restart_seats():
         # seat_restart (FOUNDRY_CONTEXT_BUILD_FRESH_PER_TICKET): seat_loop.sh runs the same LAUNCH line and, when the
         # Dispatcher kills the window for a fresh-per-ticket restart, relaunches it in THIS tile; any other exit drops

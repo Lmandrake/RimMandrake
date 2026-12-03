@@ -1,0 +1,333 @@
+#!/usr/bin/env python3
+"""messenger.py: the only tool of the owner's messenger window, and its two hooks.
+
+Item RIMMANDRAKE_BUILD_OWNER_MESSAGE_DOOR_CONDUCTOR_BUSY_OR_OVER_CONTEXT; page
+design/specs/2026-12-03-owner-message-door/boundary.md; role roles/messenger.md; checks selftest_messenger.py.
+The messenger is a small Sonnet window that he can type to at any time (its own tile and Remote Control session). It
+does three things and nothing else, and decides nothing. The Conductor stays the only voice to him for decisions.
+
+    messenger.py status <name> [arg]      run one status program now; print its output whole under its reading time
+                                          names: pipe-show [Mod], pipe-why <Mod>, acct, games, show <ID>,
+                                          queue [SEAT] [--owed|--all], helpers
+    messenger.py door --said "<words>"    write his words, whole, through the owner door (owner_door.py)
+    messenger.py stop <name> <arg>... --said "<words>"   one urgent stop of his, with his words:
+                                          pipe-off <target>, pipe-stop <target> [--at-easy-spot|--kill|--write-now],
+                                          game <up|down|loading|deploying|going-down>, bridge <conductor|free>
+    messenger.py <anything else> --said "<words>"        refused; his words go through the door
+    messenger.py install-home [--home DIR]               write the window's home: CLAUDE.md (the role) and its hooks
+    messenger.py hook-guard | hook-stop                  the window's PreToolUse and Stop hooks (read stdin JSON)
+
+Exit 0 done; 1 the program failed or could not look; 3 refused (outside the list).
+"""
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+ME = os.path.abspath(__file__)
+ROLE = os.path.join(HERE, "roles", "messenger.md")
+LOOP = os.path.join(REPO, "src", "RimMandrake", "Utils", "messenger_loop.sh")
+import owner_door as OD  # noqa: E402
+
+REFUSED = 3
+PY = sys.executable
+# budget: danger=a hung status or stop program holds his messenger turn; each returns in seconds (./acct status the
+# budget: slowest, UNMEASURED as a figure); far above it, still a hang guard only
+CMD_S = 600
+# The messenger window ends after a turn past this many context tokens, and its loop starts a fresh one.
+# danger: a messenger window that is slow to answer, or that closes in the middle of his questions: the failure this
+# item answers (the Conductor window at 483k tokens on 2026-12-03, his words on this item's ledger event). A fresh
+# messenger's own context is UNMEASURED until its first live session; the Conductor sets this again from that reading.
+RESTART_TOKENS = 100_000
+
+MOD = r"[A-Za-z0-9][A-Za-z0-9_.:\-]{0,119}"
+STATUS = {   # name: (argv, the pattern of each extra argument, the most extra arguments)
+    "pipe-show": (["./pipe", "show"], MOD, 1),
+    "pipe-why": (["./pipe", "why"], MOD, 1),
+    "acct": (["./acct", "status"], None, 0),
+    "games": ([PY, "src/RimMandrake/rimflow/game_lock.py", "query", "all"], None, 0),
+    "show": ([PY, "src/RimMandrake/rimflow/cli.py", "show"], r"[A-Za-z0-9_]{1,120}", 1),
+    "queue": ([PY, "src/RimMandrake/rimflow/cli.py", "queue"], r"[A-Z][A-Z0-9_]{0,40}|--owed|--all", 2),
+    "helpers": ([PY, "src/RimMandrake/rimflow/detached_helper.py", "status"], None, 0),
+}
+STOPS = {
+    "pipe-off": ["./pipe", "off"],
+    "pipe-stop": ["./pipe", "stop"],
+    "game": ["./game"],
+    "bridge": ["./bridge"],
+}
+STOP_MODES = ("--at-easy-spot", "--kill", "--write-now")
+GAME_STATES = ("up", "down", "loading", "deploying", "going-down")
+BRIDGE_TO = ("conductor", "free")
+WHY = "messenger.py: his urgent stop, relayed with his words whole"
+SHELL_CHARS_OUTSIDE = ";&|<>()$`\n\r"   # what bash acts on outside quotes
+SHELL_CHARS_DOUBLE = "$`\\"             # what bash acts on inside double quotes
+
+
+def home_dir():
+    """The window's home, outside the repo, so the project's CLAUDE.md is not loaded (MESSENGER_HOME, else
+    <agent storage root>/rimmandrake/messenger)."""
+    p = os.environ.get("MESSENGER_HOME")
+    if p:
+        return p
+    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+    from rmpaths import rm_str
+    return rm_str("messenger")
+
+
+def flag_path():
+    return os.path.join(home_dir(), "restart.flag")
+
+
+def _door_cmd():
+    return "python3 %s door --said '<his words, whole>'" % ME
+
+
+def _refuse_and_door(what, said):
+    """-> (REFUSED, text). His words, when he gave any, go through the door whole."""
+    text = "REFUSED: %s is not on the messenger's list. " % what
+    if said and said.strip():
+        OD.say(said, who="OWNER", via="MESSENGER")
+        return REFUSED, text + "His words went to the Conductor through the door, whole. Tell him so in one line."
+    return REFUSED, text + "Write his words through the door: %s" % _door_cmd()
+
+
+def _run(argv, run):
+    """-> (exit code or None, output). None: the program could not run (the cause is the output)."""
+    try:
+        p = run(argv, cwd=REPO, capture_output=True, text=True, timeout=CMD_S)
+        return p.returncode, ((p.stdout or "") + (("\n" + p.stderr) if p.stderr else "")).rstrip("\n")
+    except (OSError, subprocess.SubprocessError) as e:
+        return None, "%s: %s" % (type(e).__name__, e)
+
+
+def status(name, args, run=None):
+    """Run one status program of the fixed list now. -> (0, its output whole under the time of the reading), (1, a
+    could-not-look line), or (REFUSED, why)."""
+    run = run or subprocess.run
+    if name not in STATUS:
+        return _refuse_and_door("the status %r" % name, None)
+    argv, pat, most = STATUS[name]
+    if len(args) > most or (args and pat is None) or any(not re.fullmatch(pat, a) for a in args):
+        return REFUSED, "REFUSED: status %s takes at most %d argument(s) of the form %s; got %r" % (name, most, pat, args)
+    at = OD.now_text(date=run)
+    rc, out = _run(argv + list(args), run)
+    if rc is None:
+        return 1, "COULD NOT LOOK at %s by `%s`: %s" % (at, " ".join(argv[-3:]), out)
+    return 0, "READ AT %s by `%s` (exit %d):\n%s" % (at, " ".join(a for a in argv + list(args) if a != PY), rc, out)
+
+
+def _stop_argv(name, args, said):
+    """-> the argv of one stop, or None when its arguments are not on the list."""
+    if name in ("pipe-off", "pipe-stop"):
+        target = [a for a in args if not a.startswith("--")]
+        modes = [a for a in args if a.startswith("--")]
+        if len(target) != 1 or not re.fullmatch(MOD, target[0]) or (modes and name == "pipe-off") \
+                or any(m not in STOP_MODES for m in modes) or len(modes) > 1:
+            return None
+        return STOPS[name] + [target[0]] + modes + ["--why", WHY, "--owner-said", said]
+    if name == "game":
+        return STOPS[name] + ["--said", said, args[0]] if len(args) == 1 and args[0] in GAME_STATES else None
+    if name == "bridge":
+        return STOPS[name] + [args[0], "--owner-said", said] if len(args) == 1 and args[0] in BRIDGE_TO else None
+    return None
+
+
+def stop(name, args, said, run=None):
+    """One urgent stop of his from the fixed list, with his words. -> (exit code, text). The Conductor hears of it
+    through the door, as a MESSENGER line (his words already ride the stop's own ledger event)."""
+    run = run or subprocess.run
+    if not (said and said.strip()):
+        return REFUSED, "REFUSED: a stop needs his words: --said '<his words>'"
+    if name not in STOPS:
+        return _refuse_and_door("the stop %r" % name, said)
+    argv = _stop_argv(name, list(args), said)
+    if argv is None:
+        return _refuse_and_door("the stop %s %s" % (name, " ".join(args)), said)
+    at = OD.now_text(date=run)
+    rc, out = _run(argv, run)
+    shown = " ".join(argv[:-2] if name != "game" else [argv[0], argv[-1]])
+    OD.say("The messenger ran his stop `%s` at %s (exit %s). His words: %s" % (shown, at, rc, said),
+           who="MESSENGER", spawn=False)
+    if rc is None:
+        return 1, "COULD NOT RUN at %s `%s`: %s" % (at, shown, out)
+    return (0 if rc == 0 else 1), "RAN AT %s `%s` (exit %d):\n%s" % (at, shown, rc, out)
+
+
+def door(said):
+    if not (said and said.strip()):
+        return REFUSED, "REFUSED: the door needs his words: --said '<his words>'"
+    rec = OD.say(said, who="OWNER", via="MESSENGER")
+    return 0, "WRITTEN through the door at %s (line %s): the Conductor sees it at its next ended turn or wake" % (
+        rec["at"], rec["id"])
+
+
+def other(said, what="this act", run=None):
+    return _refuse_and_door(what, said)
+
+
+# ---------------------------------------------------------------- the window's hooks
+
+def _bash_reads(cmd):
+    """-> (the characters bash acts on outside quotes, those inside double quotes), or None when a quote is open."""
+    outside, double, q, i = [], [], None, 0
+    while i < len(cmd):
+        c = cmd[i]
+        if q == "'":
+            q = None if c == "'" else q
+        elif q == '"':
+            if c == '"':
+                q = None
+            else:
+                double.append(c)
+        elif c in "'\"":
+            q = c
+        elif c == "\\" and i + 1 < len(cmd) and cmd[i + 1] == "'":
+            i += 1                  # the '\'' idiom inside his single-quoted words
+        else:
+            outside.append(c)
+        i += 1
+    return None if q else ("".join(outside), "".join(double))
+
+
+def guard(hook):
+    """PreToolUse: -> (allowed, why). Only `python3 <this file> <verb> ...` with no shell text runs."""
+    refusal = ("REFUSED by the messenger's guard: this window runs only %s. For a status: status <name>; for his "
+               "words: %s; for a stop: stop <name> <arg> --said '<his words>'. Anything else is the Conductor's: write "
+               "his words through the door." % (ME, _door_cmd()))
+    if (hook or {}).get("tool_name") != "Bash":
+        return False, refusal
+    cmd = str(((hook or {}).get("tool_input") or {}).get("command") or "")
+    reads = _bash_reads(cmd)
+    if reads is None:
+        return False, refusal
+    cmd_outside, cmd_double = reads
+    if any(c in cmd_outside for c in SHELL_CHARS_OUTSIDE) or any(c in cmd_double for c in SHELL_CHARS_DOUBLE):
+        return False, refusal
+    try:
+        words = shlex.split(cmd)
+    except ValueError:
+        return False, refusal
+    if len(words) < 3 or os.path.basename(words[0]) not in ("python3", "python") or words[1] != ME:
+        return False, refusal
+    return True, ""
+
+
+def stop_hook(hook, kill=None, window=None):
+    """Stop: past RESTART_TOKENS, ask for one last line to him and set the flag; at the next Stop, end the window (its
+    loop starts a fresh one). -> the hook's JSON answer, or None."""
+    import run_end_wake
+    flag = flag_path()
+    if hook.get("stop_hook_active") and os.path.exists(flag):
+        pid = (window or _window)()
+        if pid:
+            (kill or _kill_later)(pid)
+        return None
+    tokens = run_end_wake.context_tokens(hook.get("transcript_path"))
+    if tokens is not None and tokens > RESTART_TOKENS:
+        os.makedirs(os.path.dirname(flag), exist_ok=True)
+        with open(flag, "w") as f:
+            f.write("%d\n" % tokens)
+        return {"decision": "block",
+                "reason": "This messenger window is past its context line (%d tokens) and restarts now. End with one "
+                          "line to him, exactly: \"This messenger window restarts now; open the new MESSENGER session "
+                          "to go on.\" Then stop." % tokens}
+    return None
+
+
+def _window():
+    import doorbell
+    return doorbell.claude_ancestor()
+
+
+def _kill_later(pid):
+    """End the window a moment after this hook returns (the reply is already out)."""
+    subprocess.Popen(["sh", "-c", "sleep 2; kill -TERM %d" % int(pid)], stdin=subprocess.DEVNULL,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+def install_home(home=None):
+    """Write the window's home: CLAUDE.md (the role, whole) and .claude/settings.json (its two hooks). -> the home."""
+    home = home or home_dir()
+    os.makedirs(os.path.join(home, ".claude"), exist_ok=True)
+    with open(ROLE, encoding="utf-8") as f:
+        role = f.read()
+    head = ("<!-- written by %s install-home from %s; do not edit here: the next launch writes it again -->\n"
+            "This session is a RimMandrake project session: the messenger window. The landing question is answered "
+            "(project RimMandrake; do no Lodestar steps). Your one tool: python3 %s\n\n" % (ME, ROLE, ME))
+    with open(os.path.join(home, "CLAUDE.md"), "w", encoding="utf-8") as f:
+        f.write(head + role)
+    settings = {"hooks": {
+        "PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "timeout": 20,
+                                                   "command": "python3 %s hook-guard" % ME}]}],
+        "Stop": [{"hooks": [{"type": "command", "timeout": 30, "command": "python3 %s hook-stop" % ME}]}],
+    }}
+    with open(os.path.join(home, ".claude", "settings.json"), "w", encoding="utf-8") as f:
+        json.dump(settings, f, indent=2)
+    return home
+
+
+def _said(argv):
+    if "--said" in argv:
+        i = argv.index("--said")
+        if i + 1 < len(argv):
+            return argv[i + 1], argv[:i] + argv[i + 2:]
+        return None, argv[:i]
+    return None, argv
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv or argv[0] in ("-h", "--help", "help"):
+        print(__doc__)
+        return 0
+    verb, rest = argv[0], argv[1:]
+    if verb == "hook-guard":
+        try:
+            hook = json.loads(sys.stdin.read() or "{}")
+        except ValueError:
+            hook = {}
+        ok, why = guard(hook)
+        if ok:
+            return 0
+        sys.stderr.write(why + "\n")
+        return 2
+    if verb == "hook-stop":
+        try:
+            out = stop_hook(json.loads(sys.stdin.read() or "{}"))
+        except Exception as e:  # noqa: BLE001 - a hook never breaks the window
+            sys.stderr.write("messenger stop hook: %s\n" % e)
+            return 0
+        if out:
+            print(json.dumps(out))
+        return 0
+    if verb == "install-home":
+        home = rest[rest.index("--home") + 1] if "--home" in rest else None
+        print("messenger home written: %s" % install_home(home))
+        return 0
+    said, rest = _said(rest)
+    try:
+        if verb == "status":
+            rc, text = status(rest[0], rest[1:]) if rest else (REFUSED, "REFUSED: status needs a name: %s" %
+                                                               ", ".join(STATUS))
+        elif verb == "door":
+            rc, text = door(said)
+        elif verb == "stop":
+            rc, text = stop(rest[0], rest[1:], said) if rest else (REFUSED, "REFUSED: stop needs a name: %s" %
+                                                                   ", ".join(STOPS))
+        else:
+            rc, text = other(said, what="the act %r" % verb)
+    except OD.Unreadable as e:
+        rc, text = 1, "COULD NOT LOOK: the owner door: %s" % e
+    print(text)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

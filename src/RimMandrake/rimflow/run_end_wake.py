@@ -21,6 +21,10 @@ HOW (the doorbell's pattern, doorbell.py, with no Dispatcher in the path):
     whole (measured). Page: design/specs/2026-11-23-wake-carries-result/boundary.md.
   * Nothing is delivered while the window's restart drain stands (seat_restart.handoff_drain): the pending file waits
     for the next window, which arms on its first Stop.
+  * The owner's message door (owner_door.py; page design/specs/2026-12-03-owner-message-door/boundary.md) wakes the
+    window the same way: an unread line not yet shown to this session is delivered word for word, before any run end,
+    and with no run end pending. The hook marks it read at the session's next Stop (that turn printed it), so a window
+    that dies first loses no line: the next wake prints it.
 Only the Conductor window arms: AGENT_SEAT BENCH, a session named CONDUCTOR (or its alias), and an interactive
 `claude` (session entrypoint `cli`; a detached `claude -p` run reads `sdk-cli`, measured 2026-11-18), so a detached run on
 seat BENCH never arms and can never take a delivery meant for him. Arming, the owner check and the consume share one
@@ -484,6 +488,56 @@ def deliver(me, root=None):
         return take(root)
 
 
+def door_key(session_id):
+    """The owner door's name for a window session: a line shown to it is read at its next Stop."""
+    return "session:%s" % session_id
+
+
+def _door_root(root):
+    """The door folder beside this waiter's state (root/owner_door), or the door's own default when root is unset."""
+    return os.path.join(root, "owner_door") if root else None
+
+
+def _door_waiting(session_id, root=None):
+    """True when the owner door holds an unread line not yet shown to this session. Unreadable -> False (no wake on
+    a reading that could not be made; the wake and the quick run still read the inbox)."""
+    if not session_id:
+        return False
+    try:
+        import owner_door
+        return bool(owner_door.pending_for(door_key(session_id), _door_root(root)))
+    except Exception:  # noqa: BLE001 - the door never costs the run-end wake
+        return False
+
+
+def _door_take(session_id, root=None):
+    """-> the door's unread lines for this session, word for word, marked shown to it (read at its next Stop); "" for
+    none. A door that cannot be read says so in one line."""
+    if not session_id:
+        return ""
+    try:
+        import owner_door
+        got = owner_door.take_for(door_key(session_id), _door_root(root))
+        return owner_door.render(got) if got else ""
+    except Exception as e:  # noqa: BLE001 - the run ends still wake the window
+        if type(e).__name__ == "TestDoor":
+            return ""               # a test process that did not point at a temp door reads none
+        return "== HIS WORDS THROUGH THE DOOR: COULD NOT LOOK (%s: %s): run owner_door.py unread" % (type(e).__name__, e)
+
+
+def _door_ack(session_id, root=None):
+    """This session ended a turn: each door line shown to it was printed in that turn. Mark it read; then start the
+    ledger pass if any of his lines is not yet on the ledger. Never costs the hook."""
+    if not session_id:
+        return
+    try:
+        import owner_door
+        owner_door.ack_shown(door_key(session_id), _door_root(root))
+        owner_door.spawn_ledger_if_owed(_door_root(root))
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def wait(session_id, window_pid, root=None, me=None, clock=time.time, sleep=time.sleep, max_wait=None,
          alive=None, hold=None, state=None, tx_path=None):
     """Arm, then wait for pending run ends. -> (2, text) to wake the window, or (0, why) when it leaves quietly.
@@ -501,8 +555,9 @@ def wait(session_id, window_pid, root=None, me=None, clock=time.time, sleep=time
         if not alive(window_pid):
             _disarm_if_mine(me, root)
             return 0, "the window is gone"
-        ready, block, memo = has_pending(root) and not hold(), None, None
-        if ready and state:
+        runs, door = has_pending(root), _door_waiting(session_id, root)
+        ready, block, memo = (runs or door) and not hold(), None, None
+        if ready and state and runs:
             block = _state_text(state)
             try:
                 block, memo = slim_state(block, session_id, tx_path, root)
@@ -512,9 +567,10 @@ def wait(session_id, window_pid, root=None, me=None, clock=time.time, sleep=time
             got = deliver(me, root)
             if got is None:
                 return 0, "superseded by a newer Stop"
-            if got:
+            words = _door_take(session_id, root)
+            if got or words:
                 remember(memo, root)
-                return 2, render(got, block)
+                return 2, "\n".join(x for x in (words, render(got, block) if got else "") if x)
         elif (doorbell._read_json(armed_path(root)) or {}).get("pid") != me:
             return 0, "superseded by a newer Stop"
         sleep(POLL_S)
@@ -534,6 +590,7 @@ def hook_main(stdin=None, env=None):
     anc = doorbell.claude_ancestor()
     if anc is None or not is_conductor_window(anc):
         return 0
+    _door_ack(hook.get("session_id"))
     code, text = wait(hook.get("session_id"), anc, hold=hold_for(hook), state=state_block,
                       tx_path=hook.get("transcript_path"))
     if code == 2:

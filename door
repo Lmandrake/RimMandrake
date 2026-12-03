@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# door — the owner's message door to the Conductor. No model stands in front of it.
+#
+#   ./door "<your words>"     one line in the inbox: the time, who wrote it, the words whole
+#   ./door -                  the words from standard input (several lines)
+#   ./door                    print the unread lines (marks nothing)
+#
+# The Conductor window sees each unread line word for word at the end of its turn (its Stop hook wakes it), and
+# `seat_restart.py wake` prints them first; the Conductor's quick run carries them too. A line is marked read only
+# after a Conductor turn printed it. Your words go on the ledger as your words, once.
+# Code and page: src/RimMandrake/rimflow/owner_door.py, design/specs/2026-12-03-owner-message-door/boundary.md.
+set -euo pipefail
+cd "$(dirname "$0")"
+if [ $# -eq 0 ]; then
+  exec python3 src/RimMandrake/rimflow/owner_door.py unread
+fi
+exec python3 src/RimMandrake/rimflow/owner_door.py say "$@"

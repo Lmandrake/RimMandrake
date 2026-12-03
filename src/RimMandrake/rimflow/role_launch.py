@@ -900,6 +900,30 @@ def overspend_day(name, rs, item, daily, spent, budget, now, act, did):
                     "never starve it." % (name, daily))
 
 
+def _door_lines(role, unit):
+    """The Conductor's headless run carries the owner's unread door lines word for word, and the one command that
+    writes them into the Conductor log and marks them read (owner_door.py; page
+    design/specs/2026-12-03-owner-message-door/boundary.md). Marks nothing itself: a run that dies first leaves them
+    unread for the next reader. Any other role: []."""
+    if role.get("name") != "Conductor":
+        return []
+    try:
+        import owner_door
+        got, torn = owner_door.unread_with_torn()
+    except Exception as e:  # noqa: BLE001 - the launch goes on; the window's wake reads the inbox too
+        if type(e).__name__ == "TestDoor":
+            return []               # a test process that did not point at a temp door reads none
+        return ["HIS WORDS THROUGH THE DOOR: COULD NOT LOOK (%s: %s): run python3 src/RimMandrake/rimflow/owner_door.py "
+                "unread" % (type(e).__name__, e)]
+    if not got:
+        return []
+    return [owner_door.render(got, torn),
+            "FIRST ACT of this run: python3 src/RimMandrake/rimflow/owner_door.py ack --ids %s --by %s --log (it writes "
+            "each line above into the Conductor log, word for word, and marks it read). Then act on his words as the "
+            "Conductor, within this run's trigger, or leave them for the Conductor window." % (
+                ",".join(r["id"] for r in got), unit)]
+
+
 def prompt(role, mode, trigger, reading, budget, cap, spent, unit, rows=None, reasons=None,
            scope=None, root=None):
     """The launch message. Every role is spend-blind (owner 2026-11-16): no message states its budget, cap or spend. Only
@@ -931,6 +955,7 @@ def prompt(role, mode, trigger, reading, budget, cap, spent, unit, rows=None, re
         lines.append(role["scope_by_mode"][mode])
     if inline:
         lines += ["----- your instructions (from %s) -----" % role["instructions"], inline, "----- end of instructions -----"]
+    lines += _door_lines(role, unit)
     if role.get("token_aware") is True:
         lines += ["Account reading: runway %.2f %s, week left %.0f%% %s; ops_watch status at %s." % (
                       reading["runway"], reading["runway_m"], reading["week_left"], reading["week_left_m"],

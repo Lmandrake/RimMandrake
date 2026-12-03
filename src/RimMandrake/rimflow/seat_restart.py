@@ -3966,9 +3966,36 @@ def _compact_conductor_wake(seat, cfg, rec, args):
     return 0
 
 
+def _wake_door(seat, session_id=None):
+    """The owner's door words, first in the Conductor's wake (owner_door.py; page
+    design/specs/2026-12-03-owner-message-door/boundary.md): every unread line word for word, each marked shown to this
+    window's session, so its next Stop marks it read. None unread: nothing (the compact wake keeps its byte budget);
+    an unreadable inbox: COULD NOT LOOK with the cause."""
+    if seat != "BENCH":
+        return
+    try:
+        import owner_door
+        import run_end_wake
+        if session_id is None:
+            pid = doorbell.claude_ancestor()
+            session_id = (session_file(pid) or {}).get("sessionId") if pid else None
+        # a wake whose session cannot be read marks a key no Stop holds: the window's Stop then shows the lines again
+        to = run_end_wake.door_key(session_id) if session_id else "wake:no-session:%d" % int(time.time())
+        got, torn = owner_door.show_all(to)
+        if got or torn:
+            print(owner_door.render(got, torn) if got else "== owner door: none unread; %d torn line(s)" % torn)
+    except Exception as e:
+        if type(e).__name__ == "TestDoor":
+            return                  # a test process that did not point at a temp door reads none
+  # noqa: BLE001 - said, never silent; the wake goes on
+        print("== HIS WORDS THROUGH THE DOOR: COULD NOT LOOK (%s: %s): run python3 src/RimMandrake/rimflow/owner_door.py "
+              "unread" % (type(e).__name__, e))
+
+
 def cmd_wake(args):
     seat = (args.seat or doorbell.seat_name() or "").upper()
     seat = SEAT_ALIAS.get(seat, seat)
+    _wake_door(seat)
     sch, bad = _read_schedule()
     if bad:
         print("== SCHEDULE UNMEASURED: the restart schedule could not be read (%s)" % bad)

@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_owner_door.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/owner_door.py",
+    "src/RimMandrake/rimflow/run_end_wake.py",
+    "src/RimMandrake/rimflow/seat_restart.py",
+    "src/RimMandrake/rimflow/role_launch.py",
+    "design/specs/2026-12-03-owner-message-door/boundary.md"
+  ],
+  "_why": "the owner door and its three readers"
+}

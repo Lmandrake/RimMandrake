@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-owner-messenger-window/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_messenger.py"
+}

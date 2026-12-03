@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# messenger_loop.sh CMD... — the MESSENGER tile's launch line, wrapped so the window restarts at a small context.
+#
+# Before each launch it writes the window's home (messenger.py install-home: CLAUDE.md is the role, and its two hooks).
+# It runs CMD (the tile's claude_bounded.sh LAUNCH line, --remote-control 'MESSENGER'). When CMD exits and the
+# messenger's Stop hook left restart.flag in the home (its context passed messenger.RESTART_TOKENS), the loop removes
+# the flag and starts a fresh window in this tile. Any other exit ends the loop: 143 (the fleet stop) closes the tab,
+# any other status drops to a login shell. Three quick restarts in a row (under 20 s each) stop the loop.
+# Page: design/specs/2026-12-03-owner-message-door/boundary.md.
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+messenger="$here/../rimflow/messenger.py"
+flag="${MESSENGER_HOME:-$PWD}/restart.flag"
+quick=0
+rc=0
+while true; do
+  python3 "$messenger" install-home >/dev/null 2>&1 || echo "[messenger_loop] install-home failed: the old home stands"
+  t0=$SECONDS
+  "$@"
+  rc=$?
+  [ -f "$flag" ] || break
+  rm -f "$flag"
+  if [ $((SECONDS - t0)) -lt 20 ]; then quick=$((quick + 1)); else quick=0; fi
+  [ "$quick" -ge 3 ] && { echo "[messenger_loop] 3 quick restarts in a row: stopping the loop"; break; }
+  echo "[messenger_loop] the window passed its context line: starting a fresh MESSENGER window"
+done
+[ "$rc" -eq 143 ] && exit 0
+exec "${SHELL:-/bin/bash}" -l
