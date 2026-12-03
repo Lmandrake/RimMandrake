@@ -592,6 +592,10 @@ def canon_card(s: dict) -> dict | None:
         lim.append("(head canvas) an appendage may hang only about a quarter of a head below the chin "
                    "(src/RimMandrake/Utils/art/head_envelope.json appendage_below_chin_max): lekku or haillu longer than "
                    "that cannot be drawn on the head layer, so their canon length down the back or chest is not shown")
+    if s["module"] == "attachment":
+        lim.append("(head canvas) the montrals and lekku are one picture on the head's 512 px canvas, which ends a short "
+                   "way below the chin: the lekku end at the bottom of that canvas, where the shipped attachment's end, "
+                   "so their canon length past the shoulders and down the chest is not shown")
     return dict(c, must_show=must, engine_limits=lim)
 
 

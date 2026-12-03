@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 35.7,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4546652
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 38.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Togruta__Male3",
+ "decision": "ESCALATE",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'CANON_MISS', 'DESC_MISS']; polish []",
+  "gpt regen: unsettled ['K1', 'K2'], own blocking ['STYLE_OFF', 'DESC_MISS']",
+  "still failing after 3 regen rounds \u2014 one line to the owner"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "8152460bf403"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v1",
+   "sha": "9e019bb30e38"
+  },
+  "severity": {
+   "tag": "severity@v7",
+   "sha": "53bf6460ec6e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "ec02eef483ea9847a941c3db765b3107083c66e1d54efbba9ac4b56094162476",
+  "east.png": "cb884fa950e4007aac959954e9b2f0b14c1861c666b015e211b69e100b645d19",
+  "north.png": "f934916ac8f864f9bb213511b12f8df75036ef84c36e14da4dbdcac00a27e336",
+  "scale.png": "6a4237bf685e10b21dd624d07cff00b86cfbda741edcb0d8a236f6911d1e34ad",
+  "facings.png": "8885977dcd9ac0377d63d5a67c6c26355f23dfc89cdea2e8fcd4d6e022f89d7a"
+ },
+ "source_sha256": {
+  "south": "ec02eef483ea9847a941c3db765b3107083c66e1d54efbba9ac4b56094162476",
+  "east": "cb884fa950e4007aac959954e9b2f0b14c1861c666b015e211b69e100b645d19",
+  "north": "f934916ac8f864f9bb213511b12f8df75036ef84c36e14da4dbdcac00a27e336",
+  "scale": "6a4237bf685e10b21dd624d07cff00b86cfbda741edcb0d8a236f6911d1e34ad"
+ }
+}

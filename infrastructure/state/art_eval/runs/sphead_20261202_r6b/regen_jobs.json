@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Togruta__Montrals_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Togruta__Montrals",
+  "prompt": "Paint a Togruta montrals-and-lekku head attachment as realistic painted art in the painterly vanilla RimWorld style, on a transparent background. Two tall, thick hollow montral cones sweep up and outward from the top of the skull, rising two-thirds to one full head height above the crown, their tips curving outward and standing well above the skull. The two forward lekku hang at the sides of the face, clearly past the shoulders to mid-chest, tapering to points. The same tall montrals and long lekku hold in the front view and in the rear view, seen from behind. Paint everything in neutral greyscale values only: a pale near-white base carrying bold dark grey transverse chevron bands that point up along each montral toward its tip and run across the full length of each lekku, with soft matte shading, because the game tints the picture with the pawn's skin colour. Soft painted edges; value and colour contrast carry the silhouette. The head itself stays empty, transparent canvas. The attachment is centred on the head position and matches the head reference in horizontal width, while the montral tips and lekku ends reach their full canon length above and below the head.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: CANON_MISS, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261202_r6b",
+  "module": "attachment",
+  "target_texpath": "RimMandrakeSW/OR/OuterRim/Genes/Headbone/Montrals"
+ }
+]

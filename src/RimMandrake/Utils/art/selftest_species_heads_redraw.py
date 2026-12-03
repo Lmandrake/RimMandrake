@@ -70,6 +70,8 @@ def main() -> int:
     check("Togruta head card: the moved lines are kept as engine limits", any("montrals attachment" in l
                                                                                for l in th["engine_limits"]))
     check("montrals card answers the lekku lines", any("lek" in l.lower() for l in tm["must_show"]))
+    check("montrals card: the lekku's canon length is an engine limit of the head canvas",
+          any("lekku" in l and "canvas" in l for l in tm["engine_limits"]), tm["engine_limits"])
     check("colour layout is an engine limit on a skin-tinted head",
           not any(l.lower().startswith("colour layout") for l in th["must_show"]))
 
