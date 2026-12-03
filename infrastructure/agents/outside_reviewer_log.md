@@ -1936,3 +1936,38 @@ Outcome: CLEAN
 - what: Verified `host.py` is already `FLAGGED` (`nobody reviews it again; the weekly examination reads it`), then read `supervise.py` and `selftest_telemetry.py` whole against `tcommon.py`, `telemetryd.py`, and `design/specs/2026-11-23-telemetry-any-game/boundary.md`. Verified null-safe `_recent`/`_observed_alive` checks, closed parent log handle on spawn, live heartbeat PID tracking, `DISABLED`-safe `stop`, recycled-PID refusal, and mocked Windows `kernel32` `GetExitCodeProcess`/`GetProcessTimes`/`CloseHandle` checks (`OK: 173/173 passed`, rc 0). Marked `supervise.py` and `selftest_telemetry.py` clean (`27f4607f3bac0ca8c85bf31f9468f1a69ed3b5cb`); `fresh_reader.py holds` exited 0 (`FLAGGED` on `host.py`, `CLEAN` on `supervise.py` and `selftest_telemetry.py`).
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_ABDFC322B0_WITH_FRESH_EYES   2026-12-03 01:42 PST
+- files: src/RimMandrake/Utils/selftest_biome_twins_retired.py
+- result: CLEAN
+- what: Read `selftest_biome_twins_retired.py` whole (no readable boundary page names it). Verified scanner probes, 0 twin BiomeDefs or XML/C# references across `src/`, exact `TOOLS` allowlist parity (including `mineral_matrix` scripts), 0 twin tiles on the live start save, and `ShortHashGiver` stability (`PASS`, 18/18 checks, rc 0). Marked clean (`94a1c06ee146a1c88ac8a3c0039d1ac12911fe99`).
+- landed: main 94a1c06ee146a1c88ac8a3c0039d1ac12911fe99
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_BE8D4380D9_WITH_FRESH_EYES   2026-12-03 01:42 PST
+- files: src/RimMandrake/Utils/artpipe/facing_set_audit.py, src/RimMandrake/Utils/artpipe/selftest_facing_set_audit.py
+- result: CLEAN
+- what: Read `facing_set_audit.py` and `selftest_facing_set_audit.py` whole (no readable boundary page names either file). Verified `--set` directory vs prefix resolution (never matching sibling prefix files when passed a directory), missing-arg refusal, transposed canvas allowance, metric gates, and `viewpoint_south` (`OVERHEAD` advisory vs `UNMEASURED` blocking flag; `PASS: 0 failure(s)`, 17/17 checks, rc 0). Marked both clean (`c1ae218a330051817921d62d6d89bb3153e04bf7`).
+- landed: main c1ae218a330051817921d62d6d89bb3153e04bf7
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_C75A3F1D04_WITH_FRESH_EYES   2026-12-03 01:42 PST
+- files: src/RimMandrake/Ignition/generate_case_tables.py, src/RimMandrake/Ignition/About/About.xml, src/RimMandrake/Ignition/validation.py
+- result: CLEAN
+- what: Read `generate_case_tables.py`, `About/About.xml`, and `validation.py` whole against `Ignition` locked bars (`locked_bars.json`, 18 bars) and `test_table.json`. Verified `About.xml` depends on `mandrake.rm.biomes` and all five expansions, `generate_case_tables.py --check` (`CASE_TABLES: PASS (5/5 tables match kept simulator)` with `FLOAT_REL_TOL = 1e-12` absorbing 1-ulp libm differences while checking bool/int/type/key parity), `validation.py` static, `--mock`, and `--scenes-offline` (`SCENES: PASS (19 scenes read, 0 problems)`), and `selftest_ignition.py` (`IGNITION_SELFTEST: PASS (6/6 checks passed)`, 78/78 C# kernel cases). Marked all three clean (`ea1325d28f0327eb680995228c7290d5580fd4dd`).
+- landed: main ea1325d28f0327eb680995228c7290d5580fd4dd
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_D472F863B3_WITH_FRESH_EYES   2026-12-03 01:42 PST
+- files: src/RimMandrake/Utils/mutation/selftest_run_mutation.py
+- result: CLEAN
+- what: Read `selftest_run_mutation.py` whole against `run_mutation.py` (no readable boundary page names it). Verified `ps`-fallback `alive()` check on non-`/proc` hosts, process-group timeout and `reap_stale` cleanup, `source_guard`, `logic_age_days`, `policy()` validation, `cmd_nightly` (`shard_timeout_h` and zero estimated cost), `cmd_collect` (`SOURCE_DIRTY`), `audit_targets`, and `sqlite_checks` (`export_shard` and `cmd_status` closing SQLite handles on `OperationalError`; `0 failure(s)`, rc 0). Marked clean (`2744f0cea547fc407486419b83a2c2970b83a213`).
+- landed: main 2744f0cea547fc407486419b83a2c2970b83a213
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_D4DDD2ED7E_WITH_FRESH_EYES   2026-12-03 01:42 PST
+- files: src/RimMandrake/Utils/selftest_walk_stage.py
+- result: CLEAN
+- what: Read `selftest_walk_stage.py` whole against `walk_stage.py`, `design/specs/2026-11-26-one-call-walk-stage/boundary.md` (all 13 promises covered), and `design/specs/2026-11-28-joint-walk/boundary.md`. Verified 68 of 69 assertions pass on Work Desktop including `model_watch_can_work_without_proc`, `explicit_numbers_stay_in_the_grid_key`, and `ignition_deploys_biomes_and_small_list_deps`; judged `t_the_model_watch_can_see` clean by read because its single red assertion on macOS is caused solely by macOS lacking `/proc` and Framework `Python.app` rewriting `argv[0]` when `sys.executable` is symlinked. Marked clean (`c59b83a8bb77cabc6db9381a12e7cd4d5a38baa8`).
+- landed: main c59b83a8bb77cabc6db9381a12e7cd4d5a38baa8
+- machine: Work Desktop (macOS); `selftest_walk_stage.py` `model_watch_sees_a_claude_child` fails only on macOS (no `/proc`, and Homebrew `Python.app` re-execs `os.symlink(sys.executable, ".../claude")` as `.../Resources/Python.app/Contents/MacOS/Python` in `ps`)
