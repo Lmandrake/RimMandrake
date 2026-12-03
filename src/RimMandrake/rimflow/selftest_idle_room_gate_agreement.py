@@ -77,7 +77,7 @@ TICKETS = {
                                       dict({"B%d" % i: "pipeline:b" for i in range(1, 6)}, Z="pipeline:z")),
 }
 LOADS = (1.0, LINE - PER_RUN - 1.0, LINE - 1.0, float(LINE))
-LIVE = (0, 2)
+LIVE = (0, 1, 2)
 ACCOUNTS = ((True, ""), (False, "the account is at its leave line"))
 HOSTS = ("no host", "host free", "host full")
 POOLS = (None, "the helper pool is full")
