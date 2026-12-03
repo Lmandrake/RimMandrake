@@ -58,6 +58,19 @@ def t_install_crosses_homes_up_to_its_cap(cfg=None):
     unanswered = art("RESEAT_WAIT", route=INSTALL_ROUTE)
     assert not bundles([unanswered])
 
+    ticket = installs(1)[0]
+    same_second = {"event": "note", "seat": "OWNER", "ts": ticket.shape["at"]}
+    assert not replay.kind_tick([ticket], [same_second], config(), NOW)
+    shape_event = dict(same_second, event="shape", parts=ticket.shape["parts"], tsn=10)
+    ticket.history = [0, 1]
+    answer = dict(same_second, tsn=11)
+    assert sizes(replay.kind_tick([ticket], [shape_event, answer], config(), NOW)) == [1]
+    observed = lane.Openings()
+    for event in (shape_event, answer):
+        observed.observe(dict(event, id=ticket.id), None, True)
+    facts = lane.kind_facts(ticket, observed.owner_answer[ticket.id], observed.shape_stamp[ticket.id])
+    assert facts["kind_bundle"]["kind"] == "INSTALL" and facts["route"] is None
+
 
 def t_picture_work_and_unreadable_shapes_run_alone():
     redraw = art("RESEAT_ONE", text="Make new front and back views")
@@ -130,6 +143,7 @@ def t_kind_readings_have_ticket_boundaries():
     wb.record_sample(record, "TICKET_A", "start", "test-unit", "test-session", start)
     reading = wb.record_sample(record, "TICKET_A", "end", "test-unit", "test-session", end)
     assert reading == {"messages": 1, "context_growth": 40, "weighted_tokens": 150}
+    assert record["member_samples"]["TICKET_A"]["test-unit"]["reading"] == reading
     assert wb.record_sample(record, "TICKET_B", "end", "test-unit", "test-session", end)["why"]
     assert wb.record_sample(record, "TICKET_A", "end", "another-unit", "another-session", end)["why"]
 

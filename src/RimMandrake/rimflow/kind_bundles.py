@@ -15,8 +15,14 @@ def install_route(route):
             and bool(INSTALL.search(str(route.get("resumes") or ""))))
 
 
-def art_class(iid, shape, owner_at):
-    """Class from the newest shape and the timestamp of the newest OWNER event on this ticket."""
+def ledger_stamp(event):
+    """The chronological fields of the ledger order. Legacy events have no nanosecond stamp."""
+    nanos = event.get("tsn")
+    return str(event.get("ts") or ""), nanos if type(nanos) is int else 0
+
+
+def art_class(iid, shape, owner_at, shape_at=None):
+    """Class from the newest shape and the stamp of the newest OWNER event on this ticket."""
     if not isinstance(shape, dict):
         return "HEAVY"
     parts = shape.get("parts")
@@ -28,10 +34,10 @@ def art_class(iid, shape, owner_at):
 
     if any(p.get("route") is not None and (not isinstance(p["route"], dict) or not route_ok(p["route"])) for p in parts):
         return "HEAVY"
-    shaped_at = epoch(shape.get("at"))
-    if shaped_at is None:
+    if epoch(shape.get("at")) is None:
         return "HEAVY"
-    if owner_at is not None and owner_at >= shaped_at and any(install_route(p.get("route")) for p in parts):
+    shaped_at = shape_at or ledger_stamp({"ts": shape["at"]})
+    if owner_at is not None and owner_at > shaped_at and any(install_route(p.get("route")) for p in parts):
         return "INSTALL"
     texts = [p["name"] for p in parts]
     texts.extend(str(p["route"].get("ask") or "") for p in parts if isinstance(p.get("route"), dict))
@@ -40,7 +46,7 @@ def art_class(iid, shape, owner_at):
     return "HEAVY"
 
 
-def ticket(item, owner_at):
+def ticket(item, owner_at, shape_at=None):
     """Folded ledger item and the last OWNER stamp after its shape. None for ordinary tickets."""
     home = item.home
     if not (is_art_work(home) or is_tweak_work(home)):
@@ -49,7 +55,7 @@ def ticket(item, owner_at):
     mod = destination[4:] if destination.startswith("mod:") else None
     if is_tweak_work(home):
         return {"kind": "TWEAK", "mod": mod}
-    return {"kind": art_class(item.id, item.shape, owner_at), "mod": mod}
+    return {"kind": art_class(item.id, item.shape, owner_at, shape_at), "mod": mod}
 
 
 def threshold(settings, key):

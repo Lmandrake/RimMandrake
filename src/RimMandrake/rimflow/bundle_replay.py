@@ -404,6 +404,7 @@ def replay_live(fx, hold_s, full_n=5, rule="live", review=False, game=False, roo
 
 def kind_tick(tickets, events, cfg, now, facts=None, world=None):
     """Run the real decision on ledger items, with the caller's clock and offline gate readings."""
+    from kind_bundles import ledger_stamp
     import list_dispatch as LD
     import model as LM
     import start_check as SC
@@ -416,15 +417,15 @@ def kind_tick(tickets, events, cfg, now, facts=None, world=None):
         if hasattr(it, "lease") and LM.lease_status(it, now) == "live":
             start["claimed"] = "its historical lease was live"
         effect = getattr(it, "effect", None)
-        owner = None
+        owner_at, shape_at = None, None
         for index in reversed(getattr(it, "history", ())):
             event = events[index]
             if event.get("event") == "shape" and isinstance(event.get("parts"), list):
+                shape_at = ledger_stamp(event)
                 break
-            if event.get("seat") == "OWNER":
-                owner = event.get("ts")
-                break
-        items[iid] = dict(start, **LD.kind_facts(it, LM.epoch(owner)), effect=effect, verdict="fails" if effect else None,
+            if owner_at is None and event.get("seat") == "OWNER":
+                owner_at = ledger_stamp(event)
+        items[iid] = dict(start, **LD.kind_facts(it, owner_at, shape_at), effect=effect, verdict="fails" if effect else None,
                           home=it.home.get("home"), group=it.home.get("group"), needs=it.needs,
                           title=getattr(it, "title", iid), filed=LM.epoch(getattr(it, "created_at", None)),
                           kind=getattr(it, "kind", None))

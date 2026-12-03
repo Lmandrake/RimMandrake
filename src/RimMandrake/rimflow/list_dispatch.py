@@ -110,6 +110,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
 import failure_class as FC  # noqa: E402
 from form_fault import FORM_HEAD  # noqa: E402
 import new_machinery_review as NMR  # noqa: E402
+from kind_bundles import ledger_stamp  # noqa: E402
 import start_check as SC  # noqa: E402
 ONE_RUN = "ONE LIVE RUN PER ITEM"     # detached_helper.ONE_RUN: the launch found a live run on the item (item_held)
 
@@ -1996,7 +1997,8 @@ class Openings(object):
 
     def __init__(self):
         self.last, self.opened = {}, {k: [] for k in WINDOW_EVENTS}
-        self.owner_answer = {}  # newest OWNER event after the most recent split
+        self.owner_answer = {}  # newest OWNER stamp after the most recent split
+        self.shape_stamp = {}   # the stamp of the split, including its nanoseconds
         self.filed = {}     # {item: the role unit that filed it, None for a hand} (chain_depth)
         self.cause_events = {}      # {lane-cause ticket: its events, oldest first; a time that cannot be read stays as written}
         self.cause_order = []       # (ticket, event) of every lane-cause ticket, in ledger order (cause_record)
@@ -2040,9 +2042,10 @@ class Openings(object):
             iid = ev["id"]
             self.last[iid] = t
             if ev.get("event") == "shape" and isinstance(ev.get("parts"), list):
+                self.shape_stamp[iid] = ledger_stamp(ev)
                 self.owner_answer.pop(iid, None)
             elif ev.get("seat") == "OWNER":
-                self.owner_answer[iid] = t
+                self.owner_answer[iid] = ledger_stamp(ev)
         born = ev.get("id") or ev.get("name")     # an item's first event is its filing (a spawn names it in `name`)
         if born and born not in self.filed:
             self.filed[born] = ev.get("role_unit")
@@ -2443,12 +2446,12 @@ def tweak_offline_refusal(it):
 
 
 
-def kind_facts(item, owner_at):
+def kind_facts(item, owner_at, shape_at=None):
     """Project the same class and active route for live dispatch and offline replay."""
     import kind_bundles as KB
     import list_shape as LS
 
-    kind = KB.ticket(item, owner_at)
+    kind = KB.ticket(item, owner_at, shape_at)
     shape = getattr(item, "shape", None)
     parts = shape.get("parts") if isinstance(shape, dict) else None
     if not isinstance(parts, list):
@@ -2491,7 +2494,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     ended = None    # the units whose end note is on the ledger (work_bundle.ended_runs), read at the first doing item
     for iid, x in open_.items():
         acc = None
-        kf = kind_facts(x, op.owner_answer.get(iid))
+        kf = kind_facts(x, op.owner_answer.get(iid), op.shape_stamp.get(iid))
         sf = LS.facts(x)
         sf["route"] = kf["route"]
         sdue, swhy = LS.due(sf, cfg, now)

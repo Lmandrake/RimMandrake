@@ -21,7 +21,7 @@ Rule and measured starting values: [evaluation.md](evaluation.md).
 
 ## PROMISES
 
-- **install-crosses-homes-up-to-its-cap.** An OWNER event newer than the newest shape releases its matching install route. Ready installs bundle across mods, in mod order.
+- **install-crosses-homes-up-to-its-cap.** An OWNER event with a strictly later ledger stamp releases the matching install route. A later nanosecond stamp can distinguish events within one second. Ready installs bundle across mods, in mod order.
 - **picture-work-and-unreadable-shapes-run-alone.** A move that asks for new pictures is HEAVY.
 - **unreadable-shape-runs-as-heavy.** An art ticket whose shape cannot be read is HEAVY.
 - **one-class-per-run.** A HEAVY ticket never shares a run. MECH fills from one mod before adding moves from other mods.
