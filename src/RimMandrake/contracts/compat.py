@@ -29,7 +29,10 @@ def ledger_ts(ev):
     ts = ev.get("ts") or ""
     if isinstance(ts, str) and iso_ts_ok(ts):
         dt = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
-        return dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        utc = dt.astimezone(datetime.timezone.utc)
+        return "%04d-%02d-%02dT%02d:%02d:%02dZ" % (
+            utc.year, utc.month, utc.day, utc.hour, utc.minute, utc.second
+        )
     return ts
 
 
@@ -41,11 +44,14 @@ def iso_ts_ok(ts):
     rule, stdlib only). fullmatch: a trailing newline is not ISO."""
     if not isinstance(ts, str) or not _ISO_OFFSET.fullmatch(ts):
         return False
-    try:
-        datetime.datetime.fromisoformat(ts)
-    except ValueError:
+    if ts[11:13] == "24" or (ts[-1] != "Z" and not ts[-2:] < "60"):
         return False
-    return ts[11:13] != "24" and (ts[-1] == "Z" or ts[-2:] < "60")
+    try:
+        dt = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        dt.astimezone(datetime.timezone.utc)
+    except (ValueError, OverflowError):
+        return False
+    return True
 
 
 def ledger_event_usable(ev):
