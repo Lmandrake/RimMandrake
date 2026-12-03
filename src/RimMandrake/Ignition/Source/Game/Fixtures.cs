@@ -214,7 +214,7 @@ namespace RimMandrake.Ignition
                     break;
                 case "BurnQuery":
                     if (done || rel % Math.Max(1, Props.period) != 0) break;
-                    if (m.TrySelectSafeIgnition(Rect(), out IntVec3 pick) && m.TryIgnite(pick, "burn_query"))
+                    if (m.TrySelectSafeIgnition(Rect(), parent.Position, out IntVec3 pick) && m.TryIgnite(pick, "burn_query"))
                     {
                         applied = true;
                         done = true;

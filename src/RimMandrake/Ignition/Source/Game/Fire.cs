@@ -123,12 +123,12 @@ namespace RimMandrake.Ignition
         }
 
         /// <summary>The safe ignition query (Pyrelands Burn entry): a fuelled upwind edge among the candidates, or none.</summary>
-        public bool TrySelectSafeIgnition(IReadOnlyList<IntVec3> candidates, out IntVec3 picked)
+        public bool TrySelectSafeIgnition(IReadOnlyList<IntVec3> candidates, IntVec3 centre, out IntVec3 picked)
         {
             picked = IntVec3.Invalid;
             var list = new List<Cell2>(candidates.Count);
             foreach (IntVec3 c in candidates) if (c.InBounds(map)) list.Add(C2(c));
-            if (!fireEdge.TrySelectSafeEdgeIgnition(gameMap, WeatherWind, list, out Cell2 sel)) return false;
+            if (!fireEdge.TrySelectSafeEdgeIgnition(gameMap, WeatherWind, list, C2(centre), out Cell2 sel)) return false;
             picked = IV(sel);
             return true;
         }
