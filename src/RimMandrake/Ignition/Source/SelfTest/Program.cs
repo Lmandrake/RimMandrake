@@ -47,6 +47,7 @@ namespace RimMandrake.Ignition.SelfTest
             if (Run("game_rules")) GameRulesTests.Run(runner);
             if (Run("ash")) AshTests.Run(runner);
             if (Run("black")) BlackTests.Run(runner);
+            if (Run("blast")) BlastTests.Run(runner);
 
             int total = runner.Passed + runner.Failed;
             if (total == 0)

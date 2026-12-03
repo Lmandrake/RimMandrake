@@ -159,6 +159,25 @@ namespace RimMandrake.Ignition
                     });
                     applied = true;
                     break;
+                case "Blast":
+                    // one notice, sent twice with one identity (the handler takes it once)
+                    if (!afterLoad && !done)
+                    {
+                        var n = new BlastNotice { Id = "fixture:" + Id, Center = parent.Position, Radius = Props.radius, Hot = Props.heat > 0f };
+                        m.SubmitBlast(n);
+                        m.SubmitBlast(n);
+                        done = true;
+                    }
+                    applied = true;
+                    break;
+                case "BlastReplay":
+                    if (!afterLoad && !done)
+                    {
+                        m.ReplayLastHotBlast();
+                        done = true;
+                    }
+                    applied = true;
+                    break;
                 case "Soak":
                     if (!afterLoad) foreach (IntVec3 c in Rect()) m.WetCell(c, 1f);
                     applied = true;

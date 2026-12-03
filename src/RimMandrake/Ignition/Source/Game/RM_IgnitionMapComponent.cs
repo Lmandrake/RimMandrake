@@ -75,6 +75,7 @@ namespace RimMandrake.Ignition
                 TickAir(t);
                 TickHeat(t);
                 TickBlack(t);
+                TickBlast(t);
                 TickAsh(t);
                 TickSky(t);
             }
@@ -112,6 +113,7 @@ namespace RimMandrake.Ignition
             ExposeAir();
             ExposeHeat();
             ExposeAsh();
+            ExposeBlast();
         }
 
         // ------------------------------------------------------------ compact array save (one byte block per array)
