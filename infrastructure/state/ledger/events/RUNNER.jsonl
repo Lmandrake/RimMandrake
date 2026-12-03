@@ -13327,3 +13327,4 @@
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_EXTENSIONS_TQTM","text":"ops_watch: new at 2026-12-03T14:04:29Z: src/RimMandrake/FlowWorks/northstar/selftest_extensions.py (due 2026-12-06T11:00:00Z)","ts":"2026-12-03T14:05:00Z","tsn":1796306700943874327}
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_FLOWWORKS_PIT_DRAW_CENSUS_KFMH","text":"ops_watch: new at 2026-12-03T14:04:29Z: src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py (due 2026-12-06T11:00:00Z)","ts":"2026-12-03T14:05:12Z","tsn":1796306712696609361}
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_FLOWWORKS_STOCK_ELFQ_JHJJ","text":"ops_watch: cleared at 2026-12-03T14:15:41Z (testing.red_kbbydb now 0)","ts":"2026-12-03T14:16:05Z","tsn":1796307365141345183}
+{"seat":"RUNNER","event":"note","id":"OPS_MATURATION_MOD_PAUSED_FYEB_TQUY","text":"ops_watch: cleared at 2026-12-03T15:33:13Z (maturation.paused now 0)","ts":"2026-12-03T15:33:22Z","tsn":1796312002636239898}
