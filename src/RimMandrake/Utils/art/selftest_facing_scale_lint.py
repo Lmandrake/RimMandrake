@@ -244,10 +244,14 @@ def main() -> int:
         row = {"silhouette": {"east": e190, "north": F.silhouette(fr)}, "files": {"north": str(fp)},
                "fixes": {"north": {"action": "rescale", "scale": 1.21}}}
         t = F.seat_row(row)
-        seated = F.silhouette(F.rescale(fr, 1.21, {"bottom": t}))
+        scaled = F.rescale(fr, 1.21, {"bottom": t})
+        seated = F.silhouette(scaled)
         reach = (191 - 30) * 1.21 / 200                                      # faint top to feet, enlarged
         check(t >= reach - 1e-9 and abs(seated["bottom"] - t) < 0.006, "seat_row: a faint top's room is budgeted, "
               "so the enlarged north stands whole on the shared row", (t, reach, seated["bottom"]))
+        crown_top = round((t - reach) * scaled.height)
+        crown_alpha = scaled.getpixel((scaled.width // 2, crown_top + 5))[3]
+        check(50 <= crown_alpha <= 70, "rescale: the faint crown survives near its expected top", crown_alpha)
         # an invisible halo (alpha 4) is no room to budget and no pixel to save: it must not move the shared row or
         # the seat (FaaVariant north and east, 2026-12-03: a halo dragged S/N 12 px under an east that could not follow)
         halo = legged(80, 120)
