@@ -1,0 +1,2 @@
+waitalive.py run/attach reads ./publish as HUNG ('no output, no progress and ~3 s of CPU in 10m') while publish runs its pipeline checks: the checks run as other processes and print nothing until they end, so waitalive's CPU and output signs miss them. The publish was alive and landed (2026-12-03, 256 checks in 1462 s). Wait on the publish pid with 'tail --pid=<pid> -f /dev/null', or read .git/publish-jobs/<job>/out.log, before you call it hung.
+item: RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK
