@@ -1576,6 +1576,41 @@ def t_a_launch_that_raises_records_its_cause_and_holds_no_clone():
         DH.write_record(dict(rec, status="finished", returned=T0))     # no holder for the next case
 
 
+def t_permission_error_writing_the_brief_releases_the_clone():
+    calls, run = units_runner({})
+    denied = []
+    real_open = open
+    now = T0 + 965
+
+    def open_brief(path, mode="r", **kw):
+        if mode == "w" and os.fspath(path).endswith(".brief.md"):
+            unit = os.path.basename(path).removesuffix(".brief.md")
+            denied.append(unit)
+            raise PermissionError("planted: cannot write launch brief")
+        return real_open(path, mode, **kw)
+
+    with tempfile.TemporaryDirectory(dir=TMP) as root, patch.dict(os.environ, {"RM_DISPATCHER_STATE": root}):
+        with patch.object(DH, "open", side_effect=open_brief, create=True):
+            try:
+                rc, text = DH.launch("BENCH", "SOME_ITEM_TO_BUILD", "b", "sonnet", 600, 5, now=now,
+                                     runner=run, known=KNOWN, clone=CLONE)
+            except PermissionError as exc:
+                check(False, "brief write: PermissionError escaped launch (%s)" % exc)
+                return
+        check(rc == 1 and len(denied) == 1 and not _mr_starts(calls),
+              "brief write: launch fails without starting a unit (%s)" % text[:120])
+        if not denied:
+            return
+        unit = denied[0]
+        rec = DH.read_record(unit) or {}
+        why = rec.get("why") or ""
+        check(rec.get("status") == "launch_failed" and "PermissionError" in why
+              and "cannot write launch brief" in why,
+              "brief write: the reserved record keeps the failure (%s)" % why)
+        holders = DH.clone_holders(CLONE, run, now=now)
+        check(not any(h[0] == unit for h in holders), "brief write: the failed launch holds no clone")
+
+
 def test_long_brief():
     """2026-11-16: Gimme Some Slack's in-game brief (94.5 KB) plus its holder packet passed Linux's 128 KB cap on one
     argument, so systemd-run failed with E2BIG on every launch. A brief that long goes in by file on stdin."""
@@ -2351,6 +2386,7 @@ def main():
     test_scope_quiet_when_gone()
     test_launch_timeout()
     t_a_launch_that_raises_records_its_cause_and_holds_no_clone()
+    t_permission_error_writing_the_brief_releases_the_clone()
     test_long_brief()
     t_a_brief_never_rides_in_a_wrappers_argv()
     t_a_run_carries_its_machines_settings()
