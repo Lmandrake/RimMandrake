@@ -2908,7 +2908,8 @@ def t_the_claude_pause_holds_starts_on_both_hosts():
     base = dict(CFG, codex_lane={"enabled": True, "whole_first": True, "gemini": True})
     items = {"CLAUDE": it(), "CODEX": it(effect="cmd:python3 x/selftest_example.py"),
              "GEMINI": it(title=FR.title("1234567890", ["x.py"], "maker")),
-             "LANDER": it(), "LIVE": it(), "PASS": it(verdict="holds")}
+             "LANDER": it(), "LIVE": it(), "PASS": it(verdict="holds"),
+             "ADOPT": it(effect=None, verdict=None, accept="a/b_accept.py", accept_s=1.0)}
     facts = {"items": items, "runs": {"LIVE": {"live": ["u-live"]}}, "load": 0.5, "cores": 8}
     fx = {"facts": lambda st: facts, "account": lambda: (True, "free"),
           "codex_notice": lambda: None, "codex_advice": lambda: {"state": "OK"}, "gemini_available": lambda: True}
@@ -2934,6 +2935,30 @@ def t_the_claude_pause_holds_starts_on_both_hosts():
                 and pause["reason"] in on["LANDER"]["why"], "a built result's Sonnet lander waits under the hold")
             chk(lambda: on["LIVE"]["decision"] == "live" and on["PASS"]["decision"] == "would_close",
                 "the hold leaves live runs in place and the lane can still close passing checks")
+            chk(lambda: on["ADOPT"]["decision"] == off["ADOPT"]["decision"] == "would_adopt",
+                "%s preserves acceptance-script adoption during the hold" % host)
+
+            system = "pipeline:pause-fixture"
+            judge = it(effect=None, verdict=None, route={"who": "judge", "ask": "rule the work"},
+                       judge={"stale": None, "live": False})
+            shape = it(effect=None, verdict=None, shape_due=True, shape_why="named")
+            routes = (
+                ("judge", "JUDGE", {"JUDGE": judge}, {}, "judge"),
+                ("Shape", "SHAPE", {"SHAPE": shape}, {}, "intake"),
+                ("bundle", "BUNDLE", {"BUNDLE": it()}, {"systems": {"BUNDLE": system}}, "bundle"),
+                ("onboarding", "OLD", {}, {"onboard": {"homes": {system: {"members": ["OLD"]}}}}, "bundle"),
+            )
+            route_cfg = dict(cfg, onboard_classes={"pipeline": "on"})
+            for route, iid, tickets, extra, expected in routes:
+                open_rows, starts, _ = run(tickets, cfg=dict(route_cfg, claude_pause=dict(pause, on=False)),
+                                           hosts=facts["hosts"], **extra)
+                row = open_rows.get(iid, {})
+                chk(lambda: starts == [iid] and row.get(expected)
+                    and (row.get("host") or "Archmagi") == host,
+                    "%s plans a Claude %s start with the hold off (%s)" % (host, route, row))
+                _, starts, _ = run(tickets, cfg=dict(route_cfg, claude_pause=dict(pause, on=True)),
+                                   hosts=facts["hosts"], **extra)
+                chk(lambda: not starts, "%s plans no Claude %s start with the hold on (%s)" % (host, route, starts))
         Path(d, "reading.json").write_text(json.dumps(reading), encoding="utf-8")
         path = Path(d, "list_dispatch.json")
         settings = dict(cfg, claude_pause=dict(pause, on=True))
