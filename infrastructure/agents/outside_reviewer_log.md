@@ -1915,3 +1915,24 @@ Outcome: CLEAN
 - what: Read `status.py` and `selftest_record.py` whole. Verified `declare_minor` requires a prior passing step 4 at the entry's prior GREEN hash before advancing `step4.mod_hash`, `check` hashes a GREEN step-4 mod once and passes `current_hash` to `step4_live`, and all selftests pass (`selftest_record.py`, `selftest_status_unmeasured.py`, `selftest_reuse.py`, `selftest_northstar.py`, all rc 0). Marked both clean.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_84DDAB920E_WITH_FRESH_EYES   2026-12-03 01:20 PST
+- files: src/RimMandrake/rimflow/selftest_control_settings.py
+- result: CLEAN
+- what: Read `selftest_control_settings.py` whole against `control_settings.py`, `control_snapshot.py`, and `design/specs/2026-11-29-one-control-store/boundary.md`. Verified `boundary_check.py` covers 29 of 29 promises (`bc_rc=0`), all 29 `t_*` tests isolate stores in temporary directories without reading live control settings (`RM_CONTROL_UNSEEDED=1`), `t_archmagi_sends_one_whole_copy` exercises plain shell-quoted remote `python3 -c` snapshot installation without `b64decode`/`exec`, and `selftest_control_settings.py` passes completely (`29 settings promises passed`, rc 0). Marked clean (`80026955bf2292642664cbbec895980c637ce685`).
+- landed: main
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_8644C0B6EF_WITH_FRESH_EYES   2026-12-03 01:23 PST
+- files: src/RimMandrake/EnvironmentalHazards/selftest_envhazards_map_mechanics.py
+- result: CLEAN
+- what: Read `selftest_envhazards_map_mechanics.py` whole against `src/RimMandrake/EnvironmentalHazards/validation.py` (no boundary page). Verified all 12 `map_mechanics` rows receive distinct missing-instrument `UNMEASURED` reasons when `upstream_failed` is False and preserve `blocked.upstream_reason` when `upstream_failed` is True (`PASS map mechanics preserves upstream refusals and explains each unmeasured component`, rc 0). Marked clean (`cbfd21fa40948d54d94b0af38b0398c0164e7f07`).
+- landed: main
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_8DDAF46E02_WITH_FRESH_EYES   2026-12-03 01:25 PST
+- files: src/RimMandrake/Utils/telemetry/supervise.py, src/RimMandrake/Utils/telemetry/selftest_telemetry.py (`src/RimMandrake/Utils/telemetry/host.py` already FLAGGED — not read or marked clean)
+- result: CLEAN
+- what: Verified `host.py` is already `FLAGGED` (`nobody reviews it again; the weekly examination reads it`), then read `supervise.py` and `selftest_telemetry.py` whole against `tcommon.py`, `telemetryd.py`, and `design/specs/2026-11-23-telemetry-any-game/boundary.md`. Verified null-safe `_recent`/`_observed_alive` checks, closed parent log handle on spawn, live heartbeat PID tracking, `DISABLED`-safe `stop`, recycled-PID refusal, and mocked Windows `kernel32` `GetExitCodeProcess`/`GetProcessTimes`/`CloseHandle` checks (`OK: 173/173 passed`, rc 0). Marked `supervise.py` and `selftest_telemetry.py` clean (`27f4607f3bac0ca8c85bf31f9468f1a69ed3b5cb`); `fresh_reader.py holds` exited 0 (`FLAGGED` on `host.py`, `CLEAN` on `supervise.py` and `selftest_telemetry.py`).
+- landed: main
+- machine: nothing
