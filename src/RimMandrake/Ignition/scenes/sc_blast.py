@@ -63,7 +63,7 @@ def contract():
 
 
 def collect(s, rd):
-    s.stage(station=STATION, things={
+    K.stage(s, rd, station=STATION, things={
         "wind": dict(thing="RM_IgnitionFixture_WindScript_Steady", at=(1, 1)),
         "open_fuel": dict(thing="Hay", at=OPEN_FUEL),
         "inert": dict(thing="BlocksGranite", at=INERT),
@@ -79,8 +79,8 @@ def collect(s, rd):
     rd.map_field("pre.notices", "blastNotices")
     rd.map_field("pre.flashes", "flashEvents")
     rd.cells("pre.soot", "sootDepth", [OPEN_EAST, OPEN_NORTH, INERT, SHED_FUEL, DOORWAY_IN])
-    rd.read("pre.inert.pos", "inert", "positionInt")
-    s.act.place("RM_IgnitionFixture_HotBlastR6", B)
+    rd.pos("pre.inert.pos", "inert")
+    s.act.place("RM_IgnitionFixture_HotBlastR6", rd.at(B))
     K.play(s, 30)
     rd.read("first.door_open", "door", "openInt")
     rd.map_field("first.notices", "blastNotices")
@@ -97,24 +97,24 @@ def collect(s, rd):
         rd.map_field("linger.lit." + name, "blastLitTick", cell)
     for name, cell in (("down", DOWN), ("up", UP), ("far_down", FAR_DOWN)):
         rd.map_field("linger.smoke." + name, "smokeHead", cell)
-    rd.read("linger.inert.pos", "inert", "positionInt")
+    rd.pos("linger.inert.pos", "inert")
     rd.shot("shot.linger", (0, 2, 30, 20), "blast_linger")
-    s.act.place("RM_IgnitionFixture_HarmlessBlast", H)
+    s.act.place("RM_IgnitionFixture_HarmlessBlast", rd.at(H))
     K.play(s, 300)
     rd.map_field("harmless.notices", "blastNotices")
     rd.map_field("harmless.soot", "sootDepth", (H[0] + 1, H[1]))
     rd.map_field("harmless.smoke", "smokeHead", (H[0] + 1, H[1]))
     rd.map_field("harmless.lit", "blastLitTick", H_FUEL)
-    s.act.place("RM_IgnitionFixture_BlastReplay", (1, 24))
+    s.act.place("RM_IgnitionFixture_BlastReplay", rd.at((1, 24)))
     K.play(s, 120)
     rd.map_field("replay.notices", "blastNotices")
     rd.read("replay.push", "push", S.comp("RM_CompPushConsumer", "received"))
-    s.act.place("RM_IgnitionFixture_HotBlastR6", FRESH)
+    s.act.place("RM_IgnitionFixture_HotBlastR6", rd.at(FRESH))
     K.play(s, 120)
     rd.map_field("fresh.notices", "blastNotices")
-    s.act.place("RM_IgnitionFixture_LiquidFlash", LIQUID)
-    s.act.place("RM_IgnitionFixture_GasFlash", GAS)
-    s.act.place("RM_IgnitionFixture_InertGasSpark", INERT_GAS)
+    s.act.place("RM_IgnitionFixture_LiquidFlash", rd.at(LIQUID))
+    s.act.place("RM_IgnitionFixture_GasFlash", rd.at(GAS))
+    s.act.place("RM_IgnitionFixture_InertGasSpark", rd.at(INERT_GAS))
     K.play(s, 300)
     rd.map_field("end.flashes", "flashEvents")
     rd.map_field("end.gas_fuel.lit", "blastLitTick", GAS_FUEL)
@@ -163,12 +163,12 @@ def decide(readings):
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
 GOOD = {
-    "pre.notices": 0, "pre.flashes": 0, "pre.soot": [0.0] * 5, "pre.inert.pos": "15,0,11",
+    "pre.notices": 0, "pre.flashes": 0, "pre.soot": [0.0] * 5, "pre.inert.pos": (15, 11),
     "first.door_open": False, "first.notices": 1, "first.soot.east": 0.6, "first.soot.north": 0.4, "first.soot.foil": 0.5,
     "first.soot.shed": 0.0, "first.soot.doorway": 0.1, "first.smoke.shed": 0.0, "first.smoke.far_down": 0.0,
     "first.material": 3, "first.push": 1,
     "linger.lit.open": 4100, "linger.lit.shed": -1, "linger.lit.inert": -1, "linger.smoke.down": 0.5,
-    "linger.smoke.up": 0.0, "linger.smoke.far_down": 0.2, "linger.inert.pos": "15,0,11",
+    "linger.smoke.up": 0.0, "linger.smoke.far_down": 0.2, "linger.inert.pos": (15, 11),
     "harmless.notices": 1, "harmless.soot": 0.0, "harmless.smoke": 0.0, "harmless.lit": -1,
     "replay.notices": 1, "replay.push": 1, "fresh.notices": 2,
     "end.flashes": 2, "end.gas_fuel.lit": -1, "end.gas_fuel.soot": 0.0,
@@ -185,7 +185,7 @@ PLANTS = {
     # the smoke stays put: no downwind drift
     "smoke_static": {"linger.smoke.down": 0.0, "linger.smoke.far_down": 0.0},
     # Ignition throws loose things itself
-    "ignition_throws": {"linger.inert.pos": "17,0,11"},
+    "ignition_throws": {"linger.inert.pos": (17, 11)},
     # undeclared gas treated as flammable: the spark flashes it and lights the hay
     "inert_gas_flashes": {"end.flashes": 3, "end.gas_fuel.lit": 5100},
     # inert matter catches: the granite stack lit

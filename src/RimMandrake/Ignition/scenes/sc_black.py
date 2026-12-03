@@ -12,7 +12,7 @@ still hot); smoky_route (RM_IgnitionFixture_TarSmoke at (12,18): its plume cross
 smoky_dest (TarSmoke at (12,24): its plume lies over the black, the approach clean). The disconnected, hot and smoky arms
 change one thing each against clear.
 Samples: blackSafe over each black at T_FLEE (and the hot black again at T_FLEE + 4000); positions and jobs of both pawns
-every 60 ticks for 1200 ticks after T_FLEE (station cells through the stub anchor's position).
+every 60 ticks for 1200 ticks after T_FLEE (rd.pos: station cells).
 Rows:
   staged_*                 every black is spent ground; both pawns flee in every arm; the smoke lies where its arm says
   safe_clear / unsafe_*    the shared read: the clear black qualifies; the disconnected and the hot black do not; no smoky
@@ -88,23 +88,22 @@ def collect(s, rd):
         "grass": dict(thing="Plant_Grass", at=grass),
         "script": dict(thing="RM_IgnitionFixture_WindScript_Steady", at=(36, 1)),
     })
-    s.stage(station=STATION, terrain={"ground": dict(rect=(0, 0, 40, 140), terrain="Soil")}, things=things, cast=cast)
-    rd.read("origin.x", "stub_a", "Position.x")
-    rd.read("origin.z", "stub_a", "Position.z")
+    K.stage(s, rd, station=STATION, terrain={"ground": dict(rect=(0, 0, 40, 140), terrain="Soil")}, things=things,
+            cast=cast)
     K.play(s, T_BURN)
     with s.act.batch() as b:                          # the spent ground: every black but the hot arm's, burned early
         for a in ARMS:
             if a != "hot":
                 for j in range(BLACK[3]):
-                    b.place("Fire", _at((BLACK[0], BLACK[1] + j), a))
+                    b.place("Fire", rd.at(_at((BLACK[0], BLACK[1] + j), a)))
     K.play(s, T_FLEE - HOT_LEAD - T_BURN)
     with s.act.batch() as b:
         for j in range(BLACK[3]):
-            b.place("Fire", _at((BLACK[0], BLACK[1] + j), "hot"))
+            b.place("Fire", rd.at(_at((BLACK[0], BLACK[1] + j), "hot")))
     K.play(s, HOT_LEAD - 300)
     for a in ARMS:
         for p in PAWNS:
-            s.act.job("%s_%s" % (p, a), "Goto", cell=_at(START[p], a))
+            s.act.job("%s_%s" % (p, a), "Goto", cell=rd.at(_at(START[p], a)))
     K.play(s, 300)
     for a in ARMS:
         rd.cells(a + ".burned", "burnedTick", _cells(BLACK, a))
@@ -115,15 +114,14 @@ def collect(s, rd):
     with s.act.batch() as b:
         for a in ARMS:
             for j in range(FIELD[3]):
-                b.place("Fire", _at((FIELD[0], FIELD[1] + j), a))
+                b.place("Fire", rd.at(_at((FIELD[0], FIELD[1] + j), a)))
     rd.shot("shot.flee0", (0, 0, 40, 140), "black_flee_start")
     for k in range(N):
         K.play(s, STEP)
         for a in ARMS:
             for p in PAWNS:
                 who = "%s_%s" % (p, a)
-                rd.read("%s.%s.x%d" % (a, p, k), who, "Position.x")
-                rd.read("%s.%s.z%d" % (a, p, k), who, "Position.z")
+                rd.pos("%s.%s.at%d" % (a, p, k), who)
                 rd.read("%s.%s.job%d" % (a, p, k), who, "jobs.curJob.def.defName")
         if k == N // 2:
             rd.shot("shot.flee_mid", (0, 0, 40, 140), "black_flee_mid")
@@ -136,26 +134,14 @@ def collect(s, rd):
 
 
 # ---------------------------------------------------------------- the pure half
-def _in_black(arm, ox, oz, xs, zs):
-    """-> how many samples put the pawn on its arm's black (station cells: absolute minus the anchor's origin)."""
+def _in_black(arm, cells):
+    """-> how many sampled station cells put the pawn on its arm's black."""
     bx, bz = OFF[arm][0] + BLACK[0], OFF[arm][1] + BLACK[1]
-    n = 0
-    for x, z in zip(xs, zs):
-        rx, rz = x - (ox - STUB_A[0]), z - (oz - STUB_A[1])
-        if bx <= rx < bx + BLACK[2] and bz <= rz < bz + BLACK[3]:
-            n += 1
-    return n
-
-
-def _track(arm, p):
-    return ["%s.%s.x%d" % (arm, p, k) for k in range(N)], ["%s.%s.z%d" % (arm, p, k) for k in range(N)]
+    return sum(1 for c in cells if bx <= c[0] < bx + BLACK[2] and bz <= c[1] < bz + BLACK[3])
 
 
 def _uses(arm, p):
-    def f(ox, oz, *v):
-        return _in_black(arm, ox, oz, v[:N], v[N:])
-    xs, zs = _track(arm, p)
-    return f, ["origin.x", "origin.z"] + xs + zs
+    return (lambda *v: _in_black(arm, v)), ["%s.%s.at%d" % (arm, p, k) for k in range(N)]
 
 
 def decide(readings):
@@ -194,11 +180,8 @@ def decide(readings):
 
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
-ORIGIN = (51, 31)                                    # stub_a's absolute cell in the fixture game
-
-
 def _path(arm, p, into_black):
-    """-> N absolute positions: from the start toward the black (into_black) or toward the southern refuge."""
+    """-> N station cells: from the start toward the black (into_black) or toward the southern refuge."""
     sx, sz = START[p]
     out = []
     for k in range(N):
@@ -208,20 +191,20 @@ def _path(arm, p, into_black):
         else:
             rz = max(2, sz - k)
             rx = sx + k // 3
-        out.append((ORIGIN[0] - STUB_A[0] + OFF[arm][0] + rx, ORIGIN[1] - STUB_A[1] + OFF[arm][1] + rz))
+        out.append((OFF[arm][0] + rx, OFF[arm][1] + rz))
     return out
 
 
 def _good():
     nb = BLACK[2] * BLACK[3]
-    g = {"origin.x": ORIGIN[0], "origin.z": ORIGIN[1], "clear.w.stage": 0, "hot.safe_later": [True] * nb,
+    g = {"clear.w.stage": 0, "hot.safe_later": [True] * nb,
          "clear.field_fire": [False] * 170 + [True] * 10}
     for a in ARMS:
         g[a + ".burned"] = [300] * nb if a != "hot" else [5500] * nb
         g[a + ".safe"] = [a == "clear"] * nb
         for p in PAWNS:
-            for k, (x, z) in enumerate(_path(a, p, a == "clear")):
-                g["%s.%s.x%d" % (a, p, k)], g["%s.%s.z%d" % (a, p, k)] = x, z
+            for k, c in enumerate(_path(a, p, a == "clear")):
+                g["%s.%s.at%d" % (a, p, k)] = c
                 g["%s.%s.job%d" % (a, p, k)] = ("Flee" if p == "w" else "FleeAndCower") if k < 12 else "Wait_Wander"
     g["smoky_route.safe"] = [True] * nb                # the black itself is clean; its approach is not
     g["smoky_dest.smoke"] = [0.4] * nb
@@ -232,15 +215,15 @@ def _good():
 
 def _into(arm, p):
     out = {}
-    for k, (x, z) in enumerate(_path(arm, p, True)):
-        out["%s.%s.x%d" % (arm, p, k)], out["%s.%s.z%d" % (arm, p, k)] = x, z
+    for k, c in enumerate(_path(arm, p, True)):
+        out["%s.%s.at%d" % (arm, p, k)] = c
     return out
 
 
 def _away(arm, p):
     out = {}
-    for k, (x, z) in enumerate(_path(arm, p, False)):
-        out["%s.%s.x%d" % (arm, p, k)], out["%s.%s.z%d" % (arm, p, k)] = x, z
+    for k, c in enumerate(_path(arm, p, False)):
+        out["%s.%s.at%d" % (arm, p, k)] = c
     return out
 
 

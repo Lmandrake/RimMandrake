@@ -8,6 +8,12 @@ A scene module (sc_<name>.py in this folder) has five parts:
   decide(readings)      the pure half: readings -> check rows [{"id", "verdict", "text"}]; offline-testable
   GOOD, PLANTS          readings of a game that has the behaviour, and named wrong games (selftest_ignition_scenes.py)
 
+Frames. A scene writes every cell in STATION cells (relative to its station's corner), as s.stage takes them. Map-sized
+fields, picture rectangles, act cells and positions are MAP cells in the game. `stage(s, rd, ...)` stages and records the
+station's corner (read back from what the game made); the Reader then turns each station cell into a map cell for a read,
+a picture or an act (`rd.at`), and each position it reads back into a station cell (`rd.pos`). A corner that could not be
+read back stops the scene (never a silent (0, 0)).
+
 A reading is a dict {"state": "ok"|"absent"|"unread", "v": value, "detail": text}:
   ok      the value was read
   absent  the mod is loaded (scene.open required it) and a name that runtime_surface.md promises is not there: the
@@ -59,11 +65,88 @@ def classify(state, v, detail):
     return unread("%s: %s" % (state, d))
 
 
+class FrameUnknown(Exception):
+    """The station's corner was not read back, so no station cell can be turned into a map cell."""
+
+
+def stage(s, rd, station=None, cast=None, things=None, terrain=None):
+    """s.stage, then record the station's corner on the Reader (rd.origin). -> the Cast."""
+    got = s.stage(station=station, cast=cast, things=things, terrain=terrain)
+    rd.origin = origin_of(got, station, cast, things)
+    return got
+
+
+def _cell_of(made):
+    cell = getattr(made, "cell", None)
+    if isinstance(cell, (tuple, list)) and len(cell) >= 2 and getattr(made, "state", "ok") == "ok":
+        return int(cell[0]), int(cell[1])
+    return None
+
+
+def origin_of(got, station, cast=None, things=None):
+    """-> the map cell of the station's corner: (x, z) of a rectangle station; (0, 0) with no station (positions are map
+    cells); else read back from the first staged single cell whose made cell the game reported; None when none was."""
+    if station is None:
+        return (0, 0)
+    if isinstance(station, (tuple, list)) and len(station) == 4:
+        return (int(station[0]), int(station[1]))
+    for specs in (things or {}, cast or {}):
+        for alias, spec in specs.items():
+            at = spec.get("at") if isinstance(spec, dict) else None
+            made = (got or {}).get(alias) if hasattr(got, "get") else None
+            if isinstance(at, tuple) and len(at) == 2 and not isinstance(made, list):
+                c = _cell_of(made)
+                if c is not None:
+                    return (c[0] - at[0], c[1] - at[1])
+            if isinstance(at, list) and at and isinstance(made, list) and len(made) == len(at):
+                c = _cell_of(made[0])
+                if c is not None:
+                    return (c[0] - at[0][0], c[1] - at[0][1])
+    return None
+
+
+def pos_cell(v):
+    """A positionInt value ("x,y,z", "x,z" or a list) -> (x, z) map cell, or None."""
+    try:
+        if isinstance(v, str):
+            p = [int(float(n)) for n in v.strip("() ").split(",")]
+        elif isinstance(v, (list, tuple)):
+            p = [int(n) for n in v]
+        else:
+            return None
+        return (p[0], p[2]) if len(p) == 3 else (p[0], p[1])
+    except (TypeError, ValueError, IndexError):
+        return None
+
+
 class Reader(object):
     """Reads through one open scene library session into one dict of readings."""
 
     def __init__(self, s):
-        self.s, self.r = s, {}
+        self.s, self.r, self.origin = s, {}, None
+
+    def at(self, c):
+        """A station cell -> its map cell (for an act's cell or at). Raises FrameUnknown before the corner is known."""
+        if self.origin is None:
+            raise FrameUnknown("the station's corner is unknown: stage with common.stage(s, rd, ...) first")
+        return (self.origin[0] + int(c[0]), self.origin[1] + int(c[1]))
+
+    def rect(self, r):
+        """A station rectangle (x, z, w, h) -> the map rectangle."""
+        x, z = self.at((r[0], r[1]))
+        return (x, z, r[2], r[3])
+
+    def pos(self, key, target, path="positionInt"):
+        """Read a position and keep it as a STATION cell (x, z)."""
+        got = self.read(key, target, path)
+        if got["state"] == OK:
+            c = pos_cell(got["v"])
+            if c is None or self.origin is None:
+                got = unread("the position %r could not be turned into a station cell" % (got["v"],))
+            else:
+                got = ok((c[0] - self.origin[0], c[1] - self.origin[1]))
+            self.r[key] = got
+        return got
 
     def read(self, key, target, path):
         try:
@@ -76,11 +159,12 @@ class Reader(object):
         return got
 
     def map_field(self, key, field, cell=None):
-        return self.read(key, "map", S.mp(field, cell))
+        """A map-component field; `cell` (a station cell) for a map-sized array."""
+        return self.read(key, "map", S.mp(field, None if cell is None else self.at(cell)))
 
     def cells(self, key, field, cells):
         """One reading per cell of a map-sized field, in one call on one tick: key -> list of values (a list reading)."""
-        cells = [tuple(c) for c in cells]
+        cells = [self.at(c) for c in cells]
         try:
             vals = self.s.read_many(reads=[("map", S.mp(field, c)) for c in cells])
             per = [classify(getattr(x, "state", "error"), getattr(x, "v", None) if getattr(x, "state", "") == "ok" else None,
@@ -95,9 +179,9 @@ class Reader(object):
         return reading
 
     def shot(self, key, rect, name):
-        """A picture for the fresh judge; never a row. Its path is kept with the readings."""
+        """A picture for the fresh judge; never a row. Its path is kept with the readings. rect: a STATION rectangle."""
         try:
-            sh = self.s.shot(rect=rect, name=name)
+            sh = self.s.shot(rect=self.rect(rect), name=name)
             self.r[key] = ok(getattr(sh, "path", None))
         except Exception as e:
             self.r[key] = unread("%s: %s" % (type(e).__name__, e))
@@ -207,7 +291,7 @@ def run(module):
     readings, the rows, the judge. Exit 0 SUCCESS, else the judge's code."""
     import scene
     planted = scene.plant()
-    needs = {"mods": [S.MOD], "map": getattr(module, "MAP", MAP), "calm": "standard"}
+    needs = {"mods": [S.MOD] + list(getattr(module, "NEEDS_MODS", [])), "map": getattr(module, "MAP", MAP), "calm": "standard"}
     if planted:
         feature = getattr(module, "FEATURE", None)
         if planted != "%s_off" % feature:

@@ -51,7 +51,7 @@ def contract():
 
 
 def collect(s, rd):
-    s.stage(station=STATION, terrain={
+    K.stage(s, rd, station=STATION, terrain={
         "lit_water": dict(rect=(18, 3, 7, 7), terrain="WaterShallow"),
         "shaded_water": dict(rect=(3, 3, 7, 7), terrain="WaterShallow"),
     }, things={

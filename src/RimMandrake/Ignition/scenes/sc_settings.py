@@ -83,7 +83,7 @@ def contract():
 
 
 def collect(s, rd):
-    s.stage(station=STATION, things={
+    K.stage(s, rd, station=STATION, things={
         "wind": dict(thing="RM_IgnitionFixture_WindScript_Steady", at=(1, 1)),
         "stone": dict(thing="Wall", stuff="BlocksGranite", at=[(STONE_X, FIRE_Z - 3 + i) for i in range(7)]),
         "woodwall": dict(thing="Wall", stuff="WoodLog", at=WOOD_WALL),
@@ -93,7 +93,7 @@ def collect(s, rd):
         "cell": dict(thing="VanometricPowerCell", at=CELL),
         "hay": dict(thing="Hay", at=BLAST_HAY),
     }, cast={"watcher": dict(kind="Colonist", at=WATCHER)})
-    s.act.job("watcher", "Wait", cell=WATCHER)
+    s.act.job("watcher", "Wait", cell=rd.at(WATCHER))
     K.play(s, 60)
     for f in OTHERS:
         rd.read("static." + f, "static:" + S.SETTINGS, f)
@@ -123,7 +123,7 @@ def collect(s, rd):
     rd.map_field("late.sky", "skyRedness")
     rd.map_field("late.notices", "blastNotices")
     rd.shot("shot.late", (0, 0, 30, 22), "settings_all_off_late")
-    s.act.place("RM_IgnitionFixture_HotBlast", BLAST)
+    s.act.place("RM_IgnitionFixture_HotBlast", rd.at(BLAST))
     K.play(s, 120)
     rd.map_field("blast.notices", "blastNotices")
     rd.map_field("blast.soot", "sootDepth", (BLAST[0] + 1, BLAST[1]))

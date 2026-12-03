@@ -48,7 +48,7 @@ def contract():
 
 
 def collect(s, rd):
-    s.stage(station=STATION, things={
+    K.stage(s, rd, station=STATION, things={
         "fire": dict(thing="Campfire", at=FIRE),
         "sock": dict(thing="RM_Windsock", at=SOCK),
         "vane": dict(thing="RM_WindVane", at=VANE),

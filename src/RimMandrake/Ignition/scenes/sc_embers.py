@@ -89,7 +89,7 @@ def _hearth(rd, p, drift):
 def collect(s, rd):
     grass = _cells(FIELD) + _cells(DRY) + _cells(WET) + _cells(SMALL) + _cells(BIG) + _cells(QPATCH)
     soak = [(WET[0] + 2 * i, WET[1] - 1 + 2 * j) for j in range(4) for i in range(4)]   # Soak2x2 wets dx 0..1, dz 1..2
-    s.stage(station=STATION, terrain={"ground": dict(rect=(0, 0, 64, 64), terrain="Soil")}, things={
+    K.stage(s, rd, station=STATION, terrain={"ground": dict(rect=(0, 0, 64, 64), terrain="Soil")}, things={
         "stub_a": dict(thing="Wall", at=STUB_A, stuff="BlocksGranite"),
         "stub_b": dict(thing="Wall", at=STUB_B, stuff="BlocksGranite"),
         "pen": dict(thing="Wall", at=_ring(BEAST), stuff="BlocksGranite"),
@@ -112,12 +112,12 @@ def collect(s, rd):
         _hearth(rd, p, True)
         if p == "r1":
             rd.map_field("attached.a0", "emberLaunchedAttached")
-            s.act.place("RM_IgnitionFixture_AttachFire", (BEAST[0], BEAST[1] + 2))
+            s.act.place("RM_IgnitionFixture_AttachFire", rd.at((BEAST[0], BEAST[1] + 2)))
         if p == "r2":
             rd.map_field("attached.a1", "emberLaunchedAttached")
             with s.act.batch() as b:
                 for z in range(FIELD[1], FIELD[1] + FIELD[3]):
-                    b.place("Fire", (FIELD[0], z))
+                    b.place("Fire", rd.at((FIELD[0], z)))
         if p == "r4":
             rd.map_field("staged.front", "frontCellCount")
             rd.shot("shot.front", (0, 0, 40, 30), "embers_front_ordinary")
@@ -129,11 +129,11 @@ def collect(s, rd):
     rd.cells("h0.big", "emberLaunchedFrom", _cells(BIG))
     with s.act.batch() as b:
         for c in _cells(SMALL) + _cells(BIG):
-            b.place("Fire", c)
+            b.place("Fire", rd.at(c))
     K.play(s, 200)
     with s.act.batch() as b:
         for z in range(QPATCH[1], QPATCH[1] + QPATCH[3]):
-            b.place("Fire", (QPATCH[0], z))
+            b.place("Fire", rd.at((QPATCH[0], z)))
     K.play(s, 280)
     rd.cells("h1.small", "emberLaunchedFrom", _cells(SMALL))
     rd.cells("h1.big", "emberLaunchedFrom", _cells(BIG))
@@ -143,7 +143,7 @@ def collect(s, rd):
     rd.cells("q0.launched", "emberLaunchedFrom", _cells(QPATCH))
     rd.cells("q0.land", "emberLandCount", _cells(QDOWN))
     rd.cells("staged.q_aloft", "emberOver", _cells(QDOWN))
-    s.act.place("FirefoamPopper", POPPER)
+    s.act.place("FirefoamPopper", rd.at(POPPER))
     rd.shot("shot.quench", (0, 40, 44, 16), "embers_quench_aloft")
     K.play(s, 120)
     rd.cells("staged.q_out", "fireNow", _cells(QPATCH))

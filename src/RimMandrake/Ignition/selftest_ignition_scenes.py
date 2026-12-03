@@ -21,6 +21,7 @@ import glob
 import importlib.util
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,7 +36,13 @@ import surface as S  # noqa: E402
 
 # vanilla and DLC defs a scene stages (a scene adds its own in VANILLA_VERIFIED). Add a def only after reading it in RimSage (mcp__rimsage__search_defs or
 # get_def_details); never from memory. Verified 2026-12-02.
-VANILLA = {"Campfire", "WindTurbine", "Plant_Grass", "ElectricSmelter"}
+VANILLA = {"Campfire", "WindTurbine", "Plant_Grass", "ElectricSmelter",
+           # read in RimSage by the parent builder run on 2026-12-02, every one found
+           "Apparel_GasMask", "BlocksGranite", "Colonist", "ComponentIndustrial", "Door", "ElectricStove", "Fire",
+           "FirefoamPopper", "Flame", "Goto", "Gravel", "Gun_Revolver", "Hay", "MealSurvivalPack", "Mech_Militor", "Muffalo",
+           "Plant_Bush", "Plant_Potato", "Plasteel", "PowerConduit", "Soil", "Steel", "Turret_MiniTurret",
+           "VanometricPowerCell", "Villager", "Wait", "Wall", "WaterShallow", "WoodLog", "Wear", "Equip", "AttackStatic",
+           "ClearSnow"}
 
 
 def load(path):
@@ -50,6 +57,16 @@ class _V(object):
         self.state, self.v, self.detail = "ok", v, ""
 
 
+class _Made(object):
+    def __init__(self, cell):
+        self.cell, self.state = cell, "ok"
+
+
+ORIGIN = (100, 60)          # the fake allocator's station corner: never (0, 0), so a scene that skips the frame is caught
+ALIAS = re.compile(r"^[A-Za-z_]\w*$")          # scene_names.ALIAS: the stage refuses any other alias
+CELL_STEP = re.compile(r"\[(-?\d+),(-?\d+)\]")
+
+
 class _Act(object):
     def __init__(self, sess):
         self.sess = sess
@@ -57,8 +74,12 @@ class _Act(object):
     def __getattr__(self, verb):
         def do(*a, **k):
             self.sess.acts.append((verb, a, k))
-            if verb in ("place",) and a:
-                self.sess.defs.add(a[0])
+            if verb == "place":
+                if a:
+                    self.sess.defs.add(a[0])
+                self.sess.inside("act place at", k.get("at", a[1] if len(a) > 1 else None))
+            if verb == "job" and k.get("cell") is not None:
+                self.sess.inside("act job cell", k["cell"])
             return _V(True)
         return do
 
@@ -77,14 +98,46 @@ class _Act(object):
 
 
 class FakeSession(object):
-    """Records what collect() stages and reads; every read answers ok 0.0 (the decision is not tested here)."""
+    """Records what collect() stages, reads and acts on; stages at map corner ORIGIN; every value read answers ok 0.0,
+    except a staged thing's positionInt (its map cell). Any map cell outside the staged station is a frame fault."""
 
     def __init__(self):
         self.reads, self.defs, self.acts, self.runs, self.shots = [], set(), [], 0, 0
         self.act = _Act(self)
         self.run_dir = None
+        self.rect, self.where, self.faults = None, {}, []
+
+    def inside(self, what, cell):
+        if self.rect is None or cell is None:
+            return
+        x, z = int(cell[0]), int(cell[1])
+        rx, rz, w, h = self.rect
+        if not (rx <= x < rx + w and rz <= z < rz + h):
+            self.faults.append("%s %s is outside the station %s (map cells): a station cell was used as a map cell"
+                               % (what, (x, z), self.rect))
 
     def stage(self, station=None, cast=None, things=None, terrain=None):
+        if isinstance(station, dict) and station.get("size"):
+            o = ORIGIN
+            self.rect = (o[0], o[1], station["size"][0], station["size"][1])
+        elif isinstance(station, (tuple, list)) and len(station) == 4:
+            o = (station[0], station[1])
+            self.rect = tuple(station)
+        else:
+            o = (0, 0)
+        got = {}
+        for group in (cast or {}, things or {}, terrain or {}):
+            for alias, spec in group.items():
+                if not ALIAS.match(alias):
+                    self.faults.append("alias %r is refused by the stage (letters, digits and _ only)" % alias)
+                at = spec.get("at")
+                if isinstance(at, tuple):
+                    got[alias] = _Made((o[0] + at[0], o[1] + at[1]))
+                    self.where[alias] = got[alias].cell
+                elif isinstance(at, list):
+                    got[alias] = [_Made((o[0] + c[0], o[1] + c[1])) for c in at]
+                    for i, m in enumerate(got[alias]):
+                        self.where["%s[%d]" % (alias, i)] = m.cell
         for spec in (things or {}).values():
             self.defs.add(spec.get("thing"))
             if spec.get("stuff"):
@@ -94,15 +147,24 @@ class FakeSession(object):
                 self.defs.add(spec["kind"])
         for spec in (terrain or {}).values():
             self.defs.add(spec.get("terrain"))
-        return {}
+        return got
 
-    def read(self, target, path):
+    def _answer(self, target, path):
         self.reads.append((target, path))
+        for m in CELL_STEP.finditer(str(path)):
+            self.inside("read %s" % path, (int(m.group(1)), int(m.group(2))))
+        if str(path) == "positionInt" and target in self.where:
+            c = self.where[target]
+            return _V("%d,0,%d" % c)
         return _V(0.0)
 
+    def read(self, target, path):
+        return self._answer(target, path)
+
     def read_many(self, reads=None, rect=None, path=None):
-        self.reads.extend(reads or [])
-        return [_V(0.0) for _ in (reads or [])]
+        if rect is not None:
+            self.inside("read_many rect corner", rect[:2])
+        return [self._answer(t, p) for t, p in (reads or [])]
 
     def run(self, until=None, limit=None, **k):
         self.runs += 1
@@ -110,6 +172,10 @@ class FakeSession(object):
 
     def shot(self, rect=None, name=None, zoom=None):
         self.shots += 1
+        if isinstance(rect, (tuple, list)) and len(rect) == 4 and self.rect is not None:
+            rx, rz, w, h = self.rect
+            if rect[0] + rect[2] <= rx or rect[0] >= rx + w or rect[1] + rect[3] <= rz or rect[1] >= rz + h:
+                self.faults.append("shot %s does not overlap the station %s (map cells)" % (tuple(rect), self.rect))
         v = _V(None)
         v.path = "fake.png"
         return v
@@ -145,6 +211,13 @@ def check_module(m, page_text, out):
     for d in sorted(x for x in sess.defs if x):
         if d not in VANILLA | set(getattr(m, "VANILLA_VERIFIED", ())) and d not in S.DEFS and d not in S.FIXTURES:
             bad.append("wiring: staged def %s is neither verified vanilla nor promised by the surface" % d)
+    bad += ["frame: %s" % f for f in sorted(set(sess.faults))[:6]]
+    raw_pos = sorted({p for _t, p in sess.reads if str(p).split(".")[0] in ("Position", "positionInt")} - {"positionInt"})
+    if raw_pos:
+        bad.append("frame: reads %s; read a position with rd.pos (a station cell), never its parts" % ", ".join(raw_pos))
+    src = open(m.__file__, encoding="utf-8").read()
+    if re.search(r"(?<![\w.])s\.stage\(", src):
+        bad.append("frame: calls s.stage directly; stage with K.stage(s, rd, ...) so the station corner is known")
     if sess.runs < 1:
         bad.append("wiring: collect() plays no run (the judge needs the session's last run)")
     # decisions

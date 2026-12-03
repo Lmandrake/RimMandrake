@@ -108,7 +108,7 @@ def contract():
 
 
 def collect(s, rd):
-    s.stage(station=STATION, things=_things())
+    K.stage(s, rd, station=STATION, things=_things())
     done = 0
     for t, at in TIMES:
         K.play(s, at - done)

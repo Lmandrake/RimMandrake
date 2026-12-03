@@ -98,7 +98,7 @@ def contract():
 
 
 def collect(s, rd):
-    s.stage(station=STATION, terrain={"ground": dict(rect=(0, 0, 64, 64), terrain="Soil")}, things={
+    K.stage(s, rd, station=STATION, terrain={"ground": dict(rect=(0, 0, 64, 64), terrain="Soil")}, things={
         "stub_a": dict(thing="Wall", at=STUBS["stub_a"], stuff="BlocksGranite"),
         "stub_b": dict(thing="Wall", at=STUBS["stub_b"], stuff="BlocksGranite"),
         "pen": dict(thing="Wall", at=PEN_WALLS, stuff="BlocksGranite"),
@@ -119,16 +119,16 @@ def collect(s, rd):
     s.act.job("crew_b", "CutPlant", target="cutme")
     K.play(s, 300)
     with s.act.batch() as b:
-        b.place("Fire", (CALM_X, CALM_Z))
-        b.place("RM_IgnitionFixture_BurnQuery", BURN["C"])
-        b.place("RM_IgnitionFixture_AttachFire", (10, 38))
+        b.place("Fire", rd.at((CALM_X, CALM_Z)))
+        b.place("RM_IgnitionFixture_BurnQuery", rd.at(BURN["C"]))
+        b.place("RM_IgnitionFixture_AttachFire", rd.at((10, 38)))
     K.play(s, 300)                                                      # +600
     rd.map_field("weather.calm", "windCalm")
     K.play(s, 900)                                                      # +1500
     rd.cells("spent.burned", "burnedTick", [(32, 14), (33, 14), (32, 15), (33, 15)])
     with s.act.batch() as b:
         for c in SPENT_GAPS:
-            b.place("Plant_Grass", c)
+            b.place("Plant_Grass", rd.at(c))
     K.play(s, 300)                                                      # +1800
     rd.map_field("calm.t0", "litTick", (CALM_X, CALM_Z))
     rd.map_field("calm.w", "spreadLitTick", (CALM_X - 2, CALM_Z))
@@ -138,10 +138,10 @@ def collect(s, rd):
     K.play(s, 300)                                                      # +2100: the ordinary ignition
     with s.act.batch() as b:
         for c in IGN_MAIN + [(X0, z + 1) for z in LANES2.values()]:
-            b.place("Fire", c)
-        b.place("RM_IgnitionFixture_BurnQuery", BURN["A"])
-        b.place("RM_IgnitionFixture_BurnQuery", BURN["B"])
-    s.act.job("crew_w", "RM_WetGround", cell=(BRK, LANES1["crewwet"]))
+            b.place("Fire", rd.at(c))
+        b.place("RM_IgnitionFixture_BurnQuery", rd.at(BURN["A"]))
+        b.place("RM_IgnitionFixture_BurnQuery", rd.at(BURN["B"]))
+    s.act.job("crew_w", "RM_WetGround", cell=rd.at((BRK, LANES1["crewwet"])))
     K.play(s, 60)                                                       # +2160
     rd.read("crew.job", "crew_w", "jobs.curJob.def.defName")
     K.play(s, 540)                                                      # +2700
@@ -165,7 +165,7 @@ def collect(s, rd):
     rd.cells("burnA.east", "litTick", A_EAST)
     rd.cells("burnB.east", "litTick", B_EAST)
     for alias in ("cutme", "popper"):
-        got = rd.read("gone." + alias, alias, "positionInt")
+        got = rd.pos("gone." + alias, alias)
         if got["state"] == "ok":
             rd.put("gone." + alias, K.ok(False))
         elif "gone" in str(got.get("detail", "")):
@@ -173,8 +173,8 @@ def collect(s, rd):
     rd.shot("shot.breaks", (18, 0, 34, 28), "fire_edge_breaks")
     K.play(s, 100)                                                      # +6000: the gale lane
     with s.act.batch() as b:
-        b.place("Fire", (X0, GALE_Z))
-        b.place("Fire", (X0, GALE_Z + 1))
+        b.place("Fire", rd.at((X0, GALE_Z)))
+        b.place("Fire", rd.at((X0, GALE_Z + 1)))
     K.play(s, 300)                                                      # +6300
     rd.map_field("weather.gale", "windStrength")
     rd.shot("shot.gale", (18, 26, 24, 8), "fire_edge_gale")
@@ -184,7 +184,7 @@ def collect(s, rd):
     K.play(s, 190)                                                      # +7990
     rd.cells("turn.pre", "litTick", EAST_P + NORTH_P + D3)
     K.play(s, 10)
-    s.act.place("Fire", TURN_IGN)                                       # +8000
+    s.act.place("Fire", rd.at(TURN_IGN))                                       # +8000
     K.play(s, 1600)                                                     # +9600: the turn
     rd.cells("turn.d3", "spreadLitTick", D3)
     rd.cells("turn.e1", "litTick", EAST_P)

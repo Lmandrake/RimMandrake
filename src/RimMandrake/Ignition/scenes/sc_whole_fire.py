@@ -96,84 +96,83 @@ def collect(s, rd):
         "plume": dict(thing="RM_IgnitionFixture_AshPlumeWhole", at=PLUME),
         "pay": dict(thing="Steel", at=PAY),
     })
-    cast = s.stage(station=STATION, things=things,
+    K.stage(s, rd, station=STATION, things=things,
                    cast={"lighter": dict(kind="Colonist", at=(2, 11)), "crewA": dict(kind="Colonist", at=CREW["A"]),
                          "crewB": dict(kind="Colonist", at=CREW["B"])},
                    terrain={"soil": dict(rect=(0, 0, 40, 30), terrain="Soil"),
                             "break": dict(rect=(19, 4, 2, 15), terrain="Gravel")})
-    f = W.Frame(cast, "anchor_a", ANCHORS["anchor_a"])
     rd.read("t0.pay.id", "pay", "thingIDNumber")
     rd.read("t0.pay.count", "pay", "stackCount")
-    s.act.job("lighter", "RM_LightFire", cell=f.at(IGNITE))
+    s.act.job("lighter", "RM_LightFire", cell=rd.at(IGNITE))
 
     def air(ph):
-        W.cells_at(rd, ph + ".probeE", "smokeHead", f, PROBE_E)
-        W.cells_at(rd, ph + ".probeN", "smokeHead", f, PROBE_N)
+        rd.cells(ph + ".probeE", "smokeHead", PROBE_E)
+        rd.cells(ph + ".probeN", "smokeHead", PROBE_N)
         for k in ("A", "B"):
-            W.cells_at(rd, "%s.in%s" % (ph, k), "smokeHead", f, INSIDE[k])
+            rd.cells("%s.in%s" % (ph, k), "smokeHead", INSIDE[k])
 
     def crew(ph):
         for k in ("A", "B"):
             rd.read("%s.%s.stage" % (ph, k), "crew" + k, "comp<RM_CompBreathingWatch>.lastStage")
 
     K.play(s, 1400)
-    W.cells_at(rd, "P1.bank", "burnedTick", f, BANK)
+    rd.cells("P1.bank", "burnedTick", BANK)
     rd.map_field("P1.front", "frontCellCount")
     air("P1")
     crew("P1")
-    W.field_at(rd, "P1.emberDry", "emberLitTick", f, EMBER_DRY)
-    W.field_at(rd, "P1.emberWet", "emberLitTick", f, EMBER_WET)
-    rd.shot("shot.P1", f.rect((0, 0), w=40, h=30), "whole_fire_P1_east")
+    rd.map_field("P1.emberDry", "emberLitTick", EMBER_DRY)
+    rd.map_field("P1.emberWet", "emberLitTick", EMBER_WET)
+    rd.shot("shot.P1", (0, 0, 40, 30), "whole_fire_P1_east")
     K.play(s, ORDER_AT - 1400)
     crew("O")
     for k in ("A", "B"):
         rd.read("O.%s.dose" % k, "crew" + k, "comp<RM_CompBreathingWatch>.dose")
-    s.act.job("crewA", "Goto", cell=f.at(GO_A))
-    s.act.job("crewB", "Goto", cell=f.at(GO_B))
+    s.act.job("crewA", "Goto", cell=rd.at(GO_A))
+    s.act.job("crewB", "Goto", cell=rd.at(GO_B))
     t = ORDER_AT
     for i in range(WALK_N):
         K.play(s, WALK_STEP)
         t += WALK_STEP
         for k in ("A", "B"):
-            W.pos(rd, "W%02d.%s.pos" % (i, k), f, "crew" + k)
+            rd.pos("W%02d.%s.pos" % (i, k), "crew" + k)
         crew("W%02d" % i)
         if t == 2400:
-            rd.shot("shot.walk", f.rect((20, 0), w=20, h=30), "whole_fire_retreat")
+            rd.shot("shot.walk", (20, 0, 20, 30), "whole_fire_retreat")
     K.play(s, 2600 - t)
-    W.cells_at(rd, "P2.bank", "burnedTick", f, BANK)
+    rd.cells("P2.bank", "burnedTick", BANK)
     rd.map_field("P2.front", "frontCellCount")
     air("P2")
-    W.field_at(rd, "pre.tar.mat", "smokeMaterial", f, TAR_PROBE)
-    W.field_at(rd, "pre.tar.burn", "burnedTick", f, TAR)
-    W.field_at(rd, "pre.tar.ember", "emberLitTick", f, TAR)
-    rd.shot("shot.P2", f.rect((0, 0), w=40, h=30), "whole_fire_P2_turned")
-    s.act.place("RM_IgnitionFixture_TarSmoke", f.at(TAR))
+    rd.map_field("pre.tar.mat", "smokeMaterial", TAR_PROBE)
+    rd.map_field("pre.tar.burn", "burnedTick", TAR)
+    rd.map_field("pre.tar.ember", "emberLitTick", TAR)
+    rd.shot("shot.P2", (0, 0, 40, 30), "whole_fire_P2_turned")
+    s.act.place("RM_IgnitionFixture_TarSmoke", rd.at(TAR))
     K.play(s, 400)
-    W.field_at(rd, "T.tar.mat", "smokeMaterial", f, TAR_PROBE)
+    rd.map_field("T.tar.mat", "smokeMaterial", TAR_PROBE)
     air("T")
     crew("T")
     K.play(s, 3600)
-    W.cells_at(rd, "END.bank", "burnedTick", f, BANK)
-    W.cells_at(rd, "END.far", "burnedTick", f, FAR)
-    W.cells_at(rd, "END.edge", "burnedTick", f, EDGE)
-    W.cells_at(rd, "END.wet", "burnedTick", f, WET)
-    W.cells_at(rd, "END.dry", "burnedTick", f, DRY)
-    W.cells_at(rd, "END.inA", "smokeHead", f, INSIDE["A"])
-    W.cells_at(rd, "END.inB", "smokeHead", f, INSIDE["B"])
+    rd.cells("END.bank", "burnedTick", BANK)
+    rd.cells("END.far", "burnedTick", FAR)
+    rd.cells("END.edge", "burnedTick", EDGE)
+    rd.cells("END.wet", "burnedTick", WET)
+    rd.cells("END.dry", "burnedTick", DRY)
+    rd.cells("END.inA", "smokeHead", INSIDE["A"])
+    rd.cells("END.inB", "smokeHead", INSIDE["B"])
     crew("END")
     for k in ("A", "B"):
-        W.pos(rd, "END.%s.pos" % k, f, "crew" + k)
+        rd.pos("END.%s.pos" % k, "crew" + k)
         rd.read("END.%s.health" % k, "crew" + k, "health.healthState")
     rd.read("END.lighter.health", "lighter", "health.healthState")
-    W.things(s, rd, "END.pay.loose", f, PAY, "Steel", 1)
-    W.mound(s, rd, "END.pay", f, PAY)
-    rd.shot("shot.END", f.rect((0, 0), w=40, h=30), "whole_fire_END_settled")
-    s.act.job("lighter", "RM_SweepAsh", cell=f.at(PAY))
+    W.things(s, rd, "END.pay.loose", PAY, "Steel", 1)
+    W.mound(s, rd, "END.pay", PAY)
+    rd.shot("shot.END", (0, 0, 40, 30), "whole_fire_END_settled")
+    s.act.job("lighter", "RM_SweepAsh", cell=rd.at(PAY))
     K.play(s, 1200)
-    W.things(s, rd, "SW.pay.loose", f, PAY, "Steel", 1)
-    W.mound(s, rd, "SW.pay", f, PAY)
+    W.things(s, rd, "SW.pay.loose", PAY, "Steel", 1)
+    W.mound(s, rd, "SW.pay", PAY)
     rd.read("SW.pay.count", "pay", "stackCount")
-    rd.shot("shot.SW", f.rect((30, 12), w=10, h=10), "whole_fire_reclaimed")
+    rd.shot("shot.SW", (30, 12, 10, 10), "whole_fire_reclaimed")
     K.final_run(s, contract())
 
 
@@ -312,11 +311,11 @@ def _good():
     walk_a = [(25, 17), (25, 20), (27, 21), (28, 22)] + [(28, 22)] * (WALK_N - 4)
     walk_b = [(25, 11), (29, 11), (33, 11), (33, 8), (31, 7), (28, 8)] + [(28, 8)] * (WALK_N - 6)
     for i in range(WALK_N):
-        g["W%02d.A.pos" % i], g["W%02d.B.pos" % i] = list(walk_a[i]), list(walk_b[i])
+        g["W%02d.A.pos" % i], g["W%02d.B.pos" % i] = tuple(walk_a[i]), tuple(walk_b[i])
     for k in ("A", "B"):
         for key in _stages(k):
             g[key] = 1
-        g["END.%s.pos" % k] = list(GO_A if k == "A" else GO_B)
+        g["END.%s.pos" % k] = tuple(GO_A if k == "A" else GO_B)
         g["END.%s.health" % k] = "Mobile"
     for k in ("shot.P1", "shot.walk", "shot.P2", "shot.END", "shot.SW"):
         g[k] = "fake.png"
@@ -336,7 +335,7 @@ PLANTS = {
     # the retreat is too slow: B collapses on the detour
     "crew_collapsed": {"W03.B.stage": 4},
     # the shut entry is walked through: B is inside as soon as A, never seen at the far door
-    "shut_door_ignored": {"W%02d.B.pos" % i: [28, 8] for i in range(WALK_N)},
+    "shut_door_ignored": {"W%02d.B.pos" % i: (28, 8) for i in range(WALK_N)},
     # the matched ember lights the soaked bank anyway
     "wet_bank_lit": {"P1.emberWet": 640, "END.wet": [700] * len(WET)},
     # the spent footprint reburns (a restaged front)

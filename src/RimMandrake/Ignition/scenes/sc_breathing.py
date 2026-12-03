@@ -98,13 +98,13 @@ def _until(s, rd, key, alias, path, pred, step, limit):
 
 def collect(s, rd):
     th, cast = _stage()
-    s.stage(station=STATION, things=th, cast=cast)
+    K.stage(s, rd, station=STATION, things=th, cast=cast)
     K.play(s, 30)
     for p in ("u", "m", "g", "cu"):
         rd.read(p + ".base_dose", p, _b("dose"))
         rd.read(p + ".base_eye", p, _b("eyeIrritant"))
-    s.act.place("Apparel_GasMask", at=(WALK["m"][0] + 8, WALK["m"][1]), bind="mask")
-    s.act.place("RM_SmokeGoggles", at=(WALK["g"][0] + 8, WALK["g"][1]), bind="goggles")
+    s.act.place("Apparel_GasMask", at=rd.at((WALK["m"][0] + 8, WALK["m"][1])), bind="mask")
+    s.act.place("RM_SmokeGoggles", at=rd.at((WALK["g"][0] + 8, WALK["g"][1])), bind="goggles")
     s.act.job("m", "Wear", target="mask")
     s.act.job("g", "Wear", target="goggles")
     K.play(s, 300)
@@ -113,15 +113,15 @@ def collect(s, rd):
         rd.read(p + ".ep", p, _b("eyeProtection"))
     rd.read("l.lungless", "l", _b("lungless"))
     for p, c in WALK.items():
-        s.act.job(p, "Goto", cell=c)
+        s.act.job(p, "Goto", cell=rd.at(c))
     K.play(s, 300)
     for p in HELD:
-        s.act.job(p, "Wait", cell=WALK[p])
+        s.act.job(p, "Wait", cell=rd.at(WALK[p]))
     # r: warned -> the player's retreat order
     w1 = _until(s, rd, "r.warned1", "r", _b("warnedTick"), lambda v: v is not None and v >= 0, POLL, WARN_LIMIT)
     rd.put("r.ordered", K.ok(w1 is not None and w1["v"] >= 0))
     refuge = (REFUGE_X, WALK["r"][1])
-    s.act.job("r", "Goto", cell=refuge)
+    s.act.job("r", "Goto", cell=rd.at(refuge))
     rd.read("r.order.dose", "r", _b("dose"))
     rd.read("r.order.stage", "r", _b("lastStage"))
     K.play(s, max(0, TC - 300))
@@ -143,16 +143,16 @@ def collect(s, rd):
     rd.read("r.later.stage", "r", _b("lastStage"))
     rd.shot("shot.compare", (0, 0, 31, 37), "breathing_compare")
     for p in ("m", "g", "bu", "ou", "cu"):   # the compared pawns that are no lethality arm leave
-        s.act.job(p, "Goto", cell=(REFUGE_X, WALK[p][1]))
+        s.act.job(p, "Goto", cell=rd.at((REFUGE_X, WALK[p][1])))
     # true recovery, then a new episode
     _until(s, rd, "r.recovered_open", "r", _b("episodeOpen"), lambda v: v is False, 600, RECOVER_LIMIT)
-    s.act.job("r", "Goto", cell=WALK["r"])
+    s.act.job("r", "Goto", cell=rd.at(WALK["r"]))
     K.play(s, 300)
-    s.act.job("r", "Wait", cell=WALK["r"])
+    s.act.job("r", "Wait", cell=rd.at(WALK["r"]))
     first = w1["v"] if w1 is not None else None
     _until(s, rd, "r.warned2", "r", _b("warnedTick"), lambda v: first is not None and v is not None and v > first, POLL,
            WARN_LIMIT)
-    s.act.job("r", "Goto", cell=refuge)
+    s.act.job("r", "Goto", cell=rd.at(refuge))
     # the lethality arms (u smoke, gu gas) stay held
     waited = 0
     while waited < LETHAL_LIMIT:

@@ -100,10 +100,10 @@ def _w(field):
 
 def collect(s, rd):
     th, cast = _stage()
-    s.stage(station=STATION, things=th, cast=cast)
+    K.stage(s, rd, station=STATION, things=th, cast=cast)
     K.play(s, 60)
     for ln in LANES:
-        s.act.place("Gun_Revolver", at=(3, _line(ln) + 1), bind="gun_" + ln)
+        s.act.place("Gun_Revolver", at=rd.at((3, _line(ln) + 1)), bind="gun_" + ln)
         s.act.job("s_" + ln, "Equip", target="gun_" + ln)
     K.play(s, 240)
     for ln in LANES:
@@ -111,7 +111,7 @@ def collect(s, rd):
         rd.read(ln + ".id", "x_" + ln, "thingIDNumber")
     rd.map_field("tick.order", "ignitionTick")
     for ln in LANES:
-        s.act.job("x_" + ln, "Goto", cell=(18, _line(ln)))
+        s.act.job("x_" + ln, "Goto", cell=rd.at((18, _line(ln))))
     K.play(s, 240)
     rd.map_field("tick.attack", "ignitionTick")
     for ln in LANES:

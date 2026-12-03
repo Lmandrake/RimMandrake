@@ -77,50 +77,49 @@ def collect(s, rd):
         })
         cast["P_" + h] = dict(kind="Colonist", at=g["pawn"])
         cast["L_" + h] = dict(kind="Colonist", at=g["lighter"])
-    made = s.stage(station=STATION, things=things, cast=cast,
+    K.stage(s, rd, station=STATION, things=things, cast=cast,
                    terrain={"soil": dict(rect=(0, 0, 40, 34), terrain="Soil")})
-    f = W.Frame(made, "anchor_a", ANCHORS["anchor_a"])
     for h in HALF:
-        s.act.job("L_" + h, "RM_LightFire", cell=f.at(_geo(h)["light"]))
+        s.act.job("L_" + h, "RM_LightFire", cell=rd.at(_geo(h)["light"]))
     K.play(s, 4000)
     rd.map_field("pre.front", "frontCellCount")
     for h in HALF:
-        W.cells_at(rd, "pre.%s.lane_burn" % h, "burnedTick", f, _geo(h)["lane"])
-    rd.shot("shot.pre", f.rect((0, 0), w=40, h=34), "air_escape_black_lanes")
+        rd.cells("pre.%s.lane_burn" % h, "burnedTick", _geo(h)["lane"])
+    rd.shot("shot.pre", (0, 0, 40, 34), "air_escape_black_lanes")
     for h in HALF:
-        s.act.place("RM_IgnitionFixture_TarSmoke", f.at(_geo(h)["tar"]))
+        s.act.place("RM_IgnitionFixture_TarSmoke", rd.at(_geo(h)["tar"]))
     K.play(s, 600)
 
     def air(ph):
         for h in HALF:
             g = _geo(h)
-            W.cells_at(rd, "%s.%s.lane" % (ph, h), "smokeHead", f, g["lane"])
-            W.cells_at(rd, "%s.%s.in" % (ph, h), "smokeHead", f, g["inside"])
+            rd.cells("%s.%s.lane" % (ph, h), "smokeHead", g["lane"])
+            rd.cells("%s.%s.in" % (ph, h), "smokeHead", g["inside"])
 
     air("S")
-    W.field_at(rd, "S.m.mat", "smokeMaterial", f, _geo("m")["lane_probe"])
-    W.field_at(rd, "S.m.outside", "smokeHead", f, _geo("m")["outside"])
-    rd.shot("shot.S", f.rect((0, 0), w=40, h=34), "air_escape_plumes")
+    rd.map_field("S.m.mat", "smokeMaterial", _geo("m")["lane_probe"])
+    rd.map_field("S.m.outside", "smokeHead", _geo("m")["outside"])
+    rd.shot("shot.S", (0, 0, 40, 34), "air_escape_plumes")
     for h in HALF:
-        s.act.job("L_" + h, "RM_ThrowBurningRag", cell=f.at(_geo(h)["rag"]))
+        s.act.job("L_" + h, "RM_ThrowBurningRag", cell=rd.at(_geo(h)["rag"]))
     for i in range(FLEE_N):
         K.play(s, FLEE_STEP)
         for h in HALF:
-            W.pos(rd, "F%02d.%s.pos" % (i, h), f, "P_" + h)
+            rd.pos("F%02d.%s.pos" % (i, h), "P_" + h)
             rd.read("F%02d.%s.stage" % (i, h), "P_" + h, "comp<RM_CompBreathingWatch>.lastStage")
         if i == 5:
             for h in HALF:
-                W.cells_at(rd, "F.%s.patch" % h, "burnedTick", f, _geo(h)["patch"])
-            rd.shot("shot.flee", f.rect((0, 0), w=40, h=34), "air_escape_flee")
+                rd.cells("F.%s.patch" % h, "burnedTick", _geo(h)["patch"])
+            rd.shot("shot.flee", (0, 0, 40, 34), "air_escape_flee")
     for h in HALF:
-        s.act.job("P_" + h, "Goto", cell=f.at(_geo(h)["go"]))
+        s.act.job("P_" + h, "Goto", cell=rd.at(_geo(h)["go"]))
     K.play(s, 900)
     air("G")
     for h in HALF:
-        W.pos(rd, "G.%s.pos" % h, f, "P_" + h)
+        rd.pos("G.%s.pos" % h, "P_" + h)
         rd.read("G.%s.stage" % h, "P_" + h, "comp<RM_CompBreathingWatch>.lastStage")
         rd.read("G.%s.health" % h, "P_" + h, "health.healthState")
-    rd.shot("shot.G", f.rect((0, 0), w=40, h=34), "air_escape_sheltered")
+    rd.shot("shot.G", (0, 0, 40, 34), "air_escape_sheltered")
     K.final_run(s, contract())
 
 
@@ -185,9 +184,9 @@ def _good():
         z0 = HALF[h]
         w = walk[h] + [walk[h][-1]] * (FLEE_N - len(walk[h]))
         for i in range(FLEE_N):
-            g["F%02d.%s.pos" % (i, h)] = list(w[i])
+            g["F%02d.%s.pos" % (i, h)] = tuple(w[i])
             g["F%02d.%s.stage" % (i, h)] = 1
-        g["G.%s.pos" % h], g["G.%s.stage" % h], g["G.%s.health" % h] = [28, z0 + 4], 1, "Mobile"
+        g["G.%s.pos" % h], g["G.%s.stage" % h], g["G.%s.health" % h] = (28, z0 + 4), 1, "Mobile"
     for k in ("shot.pre", "shot.S", "shot.flee", "shot.G"):
         g[k] = "fake.png"
     return g
@@ -196,15 +195,15 @@ def _good():
 GOOD = _good()
 PLANTS = {
     # the main pawn flees into the smoke-invaded black (black counted safe whatever the air)
-    "main_enters_smoky_black": {"F03.m.pos": [16, 10], "F04.m.pos": [18, 11]},
+    "main_enters_smoky_black": {"F03.m.pos": (16, 10), "F04.m.pos": (18, 11)},
     # the control pawn never uses its clean black (a preference fixed at the moment of ignition)
-    "control_never_uses_black": {"F%02d.c.pos" % i: [18, 22 - (i % 3)] for i in range(FLEE_N)},
+    "control_never_uses_black": {"F%02d.c.pos" % i: (18, 22 - (i % 3)) for i in range(FLEE_N)},
     # the retreat is too slow: the main pawn collapses in the smoke
     "collapse": {"F07.m.stage": 4},
     # the refuge fills with the plume through its door
     "smoky_refuge": {"G.m.in": [0.3, 0.4]},
     # the main pawn cannot reach its refuge (stuck outside)
-    "refuge_unreached": {"G.m.pos": [24, 1]},
+    "refuge_unreached": {"G.m.pos": (24, 1)},
 }
 
 if __name__ == "__main__":

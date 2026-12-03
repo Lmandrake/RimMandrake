@@ -82,25 +82,25 @@ def collect(s, rd):
     for run, (stuff, z0) in RUNS.items():
         things[run] = dict(thing="Wall", stuff=stuff, at=[(WALL_X, z0 + i) for i in range(9)])
         things["fuel_" + run] = dict(thing="WoodLog", at=[_cell(run, dz, WALL_X + 1) for dz in FUEL_DZ])
-    s.stage(station=STATION, things=things, cast={
+    K.stage(s, rd, station=STATION, things=things, cast={
         "near": dict(kind="Colonist", at=NEAR_PAWN), "foil": dict(kind="Colonist", at=FOIL),
         "lighter_stone": dict(kind="Colonist", at=(16, 5)), "lighter_metal": dict(kind="Colonist", at=(16, 16)),
     })
     for who, at in (("near", NEAR_PAWN), ("foil", FOIL)):
-        s.act.job(who, "Wait", cell=at)
+        s.act.job(who, "Wait", cell=rd.at(at))
     K.play(s, 60)
     _sample(rd, "pre")
     for run in RUNS:
         rd.read("pre.%s.hp" % run, "%s[%d]" % (run, MID), "HitPoints")
     rd.read("staged.campfire_fuel", "campfire", "comp<CompRefuelable>.fuel")
     for run in RUNS:
-        s.act.job("lighter_" + run, "RM_LightFire", cell=_cell(run, MID, WALL_X + 1))
+        s.act.job("lighter_" + run, "RM_LightFire", cell=rd.at(_cell(run, MID, WALL_X + 1)))
     done = 0
     for phase, at in PHASES:
         K.play(s, at - done)
         done = at
         for who, cell in (("near", NEAR_PAWN), ("foil", FOIL)):
-            s.act.job(who, "Wait", cell=cell)
+            s.act.job(who, "Wait", cell=rd.at(cell))
         _sample(rd, phase)
         rd.shot("shot." + phase, (2, 0, 16, 27), "hot_wall_" + phase)
     for run in RUNS:
@@ -120,19 +120,10 @@ def _sample(rd, ph):
     rd.map_field(ph + ".distant.lit", "wallLitTick", DISTANT)
     rd.map_field(ph + ".distant.burned", "burnedTick", DISTANT)
     rd.cells(ph + ".far_air", "smokeHead", FAR_AIR)
-    rd.read(ph + ".near.pos", "near", "positionInt")
+    rd.pos(ph + ".near.pos", "near")
     for who in ("near", "foil"):
         rd.read("%s.%s.radiant" % (ph, who), who, S.comp("RM_CompHeatExposure", "radiant"))
         rd.read("%s.%s.stress" % (ph, who), who, S.comp("RM_CompHeatExposure", "stress"))
-
-
-def _xz(v):
-    """A position reading ("x,y,z", a dict or a list) -> (x, z)."""
-    if isinstance(v, dict):
-        return float(v["x"]), float(v["z"])
-    if isinstance(v, str):
-        v = [p for p in v.replace("(", "").replace(")", "").split(",")]
-    return float(v[0]), float(v[2])
 
 
 def decide(readings):
@@ -144,7 +135,7 @@ def decide(readings):
                  lambda c: max(c) == 0, "cool.%s.fire" % run)
     R.staged("staged_campfire", "the mild control's campfire has fuel", lambda f: f > 0, "staged.campfire_fuel")
     R.staged("staged_near_at_wall", "the near pawn still stands at the stone run's face (within one cell)",
-             lambda p: max(abs(a - b) for a, b in zip(_xz(p), NEAR_PAWN)) <= 1, "hot.near.pos")
+             lambda p: max(abs(a - b) for a, b in zip(p, NEAR_PAWN)) <= 1, "hot.near.pos")
     for run in RUNS:
         R.check("far_heat_" + run, "the %s run's far face is warmer at the hot sample than before lighting" % run,
                 lambda h, p: h > p, "hot.%s.far" % run, "pre.%s.far" % run)
@@ -187,7 +178,7 @@ def _good():
             g.update({"%s.%s.far" % (ph, run): far, "%s.%s.cue" % (ph, run): cue, "%s.%s.cue_end" % (ph, run): cue / 4,
                       "%s.%s.fire" % (ph, run): fire, "%s.%s.touch_lit" % (ph, run): lit})
         g.update({ph + ".mild.far": far / 10, ph + ".mild_fuel.lit": -1, ph + ".distant.lit": -1,
-                  ph + ".distant.burned": -1, ph + ".far_air": [0.0] * 4, ph + ".near.pos": "11,0,4",
+                  ph + ".distant.burned": -1, ph + ".far_air": [0.0] * 4, ph + ".near.pos": (11, 4),
                   ph + ".near.radiant": rad, ph + ".near.stress": stress, ph + ".foil.radiant": 0.0, ph + ".foil.stress": 0.0})
     return g
 

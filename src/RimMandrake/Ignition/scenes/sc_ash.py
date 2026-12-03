@@ -28,7 +28,8 @@ K5 after the rain. Rows (each a clause of the expect or the control):
                                 meal exactly once
   ash_sweep_no_sand_S1 / rain_no_sand_S1   sweeping ash and rain neither open, copy nor consume the sand-only cache
 Left out: the save/load payload identity (the reload verb is not built: RIMMANDRAKE_BUILD_LOAD_CROSSING_ACT_REBINDS_ALIASES);
-the visible look of mound, grass and seedling (the pictures, for the fresh judge). Needs mandrake.rm.movingdunes active.
+the visible look of mound, grass and seedling (the pictures, for the fresh judge). Needs Moving Dunes (mandrake.rm.movingdunes, composed into
+mandrake.rm.biomes): NEEDS_MODS below, read by common.run into needs["mods"].
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_ash.py
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_ash.py --plant ashEnabled_off
@@ -42,6 +43,7 @@ import whole_reads as W  # noqa: E402
 
 BAR, SCENE, FEATURE = "ash", "sc_ash", "ashEnabled"
 STATION = dict(size=(24, 26), margin=4)
+NEEDS_MODS = ["MovingDunes"]   # src/RimMandrake/MovingDunes -> mandrake.rm.movingdunes, composed into mandrake.rm.biomes (scene_world.wanted)
 VANILLA_VERIFIED = {"Steel", "WoodLog", "ComponentIndustrial", "MealSurvivalPack", "Wall", "BlocksGranite", "Plant_Potato",
                     "Plant_Bush", "Colonist", "Soil"}   # read in the game's Data/Core XML, 2026-12-02 (ClearSnow: JobDef)
 SRC = (6, 12)
@@ -77,80 +79,79 @@ def collect(s, rd):
     for k, (c, fx) in SAND.items():
         things["p" + k] = dict(thing="MealSurvivalPack", at=c)
         things["sand" + k] = dict(thing="RM_IgnitionFixture_SandCacheWhole", at=fx)
-    cast = s.stage(station=STATION, things=things, cast={"sweeper": dict(kind="Colonist", at=SWEEPER)},
+    K.stage(s, rd, station=STATION, things=things, cast={"sweeper": dict(kind="Colonist", at=SWEEPER)},
                    terrain={"soil": dict(rect=(0, 0, 24, 26), terrain="Soil")})
-    f = W.Frame(cast, "w0", WALLS[0])
     for k in list(PAY) + list(SAND):
         rd.read("t0.%s.id" % k, "p" + k, "thingIDNumber")
         rd.read("t0.%s.count" % k, "p" + k, "stackCount")
     for k in ("seedling", "grass", "bush"):
         rd.read("t0.%s.growth" % k, k, "growthInt")
-    W.things(s, rd, "t0.R.loose", f, PAY["R"][1], "Steel", 1)
+    W.things(s, rd, "t0.R.loose", PAY["R"][1], "Steel", 1)
 
     def rings(ph):
         for k, cells in RING.items():
-            W.cells_at(rd, "%s.ring%s" % (ph, k), "ashDepth", f, cells)
-        W.cells_at(rd, ph + ".lane_roof", "ashDepth", f, LANE_ROOF)
-        W.cells_at(rd, ph + ".lane_open", "ashDepth", f, LANE_OPEN)
+            rd.cells("%s.ring%s" % (ph, k), "ashDepth", cells)
+        rd.cells(ph + ".lane_roof", "ashDepth", LANE_ROOF)
+        rd.cells(ph + ".lane_open", "ashDepth", LANE_OPEN)
 
     def plants(ph):
         for k, c in (("grass", GRASS), ("seedling", SEED), ("bush", BUSH)):
-            W.field_at(rd, "%s.%s.depth" % (ph, k), "ashDepth", f, c)
-            W.field_at(rd, "%s.%s.hidden" % (ph, k), "ashHidesPlant", f, c)
-        W.things(s, rd, ph + ".bush.alive", f, BUSH, "Plant_Bush")
+            rd.map_field("%s.%s.depth" % (ph, k), "ashDepth", c)
+            rd.map_field("%s.%s.hidden" % (ph, k), "ashHidesPlant", c)
+        W.things(s, rd, ph + ".bush.alive", BUSH, "Plant_Bush")
 
     def site(ph, k, mound=True):
         d, c = PAY[k] if k in PAY else ("MealSurvivalPack", SAND[k][0])
-        W.things(s, rd, "%s.%s.loose" % (ph, k), f, c, d, 1)
+        W.things(s, rd, "%s.%s.loose" % (ph, k), c, d, 1)
         rd.read("%s.%s.count" % (ph, k), "p" + k, "stackCount")
         if mound:
-            W.mound(s, rd, "%s.%s" % (ph, k), f, c)
+            W.mound(s, rd, "%s.%s" % (ph, k), c)
 
     def sand(ph, k):
-        W.things(s, rd, "%s.%s.cache" % (ph, k), f, SAND[k][0], "RM_Dunes_BuriedCache", 1)
+        W.things(s, rd, "%s.%s.cache" % (ph, k), SAND[k][0], "RM_Dunes_BuriedCache", 1)
         site(ph, k)
 
     K.play(s, 1400)
     rings("P1")
-    rd.shot("shot.P1", f.rect((0, 4), w=16, h=16), "ash_P1_east")
+    rd.shot("shot.P1", (0, 4, 16, 16), "ash_P1_east")
     K.play(s, 3100)
     rings("P2")
     plants("P2")
-    W.field_at(rd, "P2.S2.depth", "ashDepth", f, SAND["S2"][0])
+    rd.map_field("P2.S2.depth", "ashDepth", SAND["S2"][0])
     for k in SAND:
         sand("P2", k)
     K.play(s, 2100)
     plants("P3")
     for k in PAY:
         site("P3", k)
-    W.field_at(rd, "P3.A.path", "ashPathCost", f, PAY["A"][1])
-    W.field_at(rd, "P3.clean.path", "ashPathCost", f, CLEAN)
-    rd.shot("shot.P3", f.rect((0, 8), w=16, h=18), "ash_P3_mounds_and_plants")
+    rd.map_field("P3.A.path", "ashPathCost", PAY["A"][1])
+    rd.map_field("P3.clean.path", "ashPathCost", CLEAN)
+    rd.shot("shot.P3", (0, 8, 16, 18), "ash_P3_mounds_and_plants")
     # the sweep of A, then of S2 (ash over sand), then of S1 (sand only), then S2's sand
-    s.act.job("sweeper", "RM_SweepAsh", cell=f.at(PAY["A"][1]))
+    s.act.job("sweeper", "RM_SweepAsh", cell=rd.at(PAY["A"][1]))
     K.play(s, 1200)
     for k in ("A", "B", "C"):
         site("K1", k)
-    W.field_at(rd, "K1.A.path", "ashPathCost", f, PAY["A"][1])
-    rd.shot("shot.K1", f.rect((2, 12), w=8, h=8), "ash_K1_swept")
-    s.act.job("sweeper", "RM_SweepAsh", cell=f.at(SAND["S2"][0]))
+    rd.map_field("K1.A.path", "ashPathCost", PAY["A"][1])
+    rd.shot("shot.K1", (2, 12, 8, 8), "ash_K1_swept")
+    s.act.job("sweeper", "RM_SweepAsh", cell=rd.at(SAND["S2"][0]))
     K.play(s, 900)
     sand("K2", "S2")
-    W.field_at(rd, "K2.S2.depth", "ashDepth", f, SAND["S2"][0])
-    s.act.job("sweeper", "RM_SweepAsh", cell=f.at(SAND["S1"][0]))
+    rd.map_field("K2.S2.depth", "ashDepth", SAND["S2"][0])
+    s.act.job("sweeper", "RM_SweepAsh", cell=rd.at(SAND["S1"][0]))
     K.play(s, 900)
     sand("K3", "S1")
-    s.act.job("sweeper", "ClearSnow", cell=f.at(SAND["S2"][0]))
+    s.act.job("sweeper", "ClearSnow", cell=rd.at(SAND["S2"][0]))
     K.play(s, 1200)
     sand("K4", "S2")
-    s.act.place("RM_IgnitionFixture_RainWhole", f.at((1, 1)))
+    s.act.place("RM_IgnitionFixture_RainWhole", rd.at((1, 1)))
     K.play(s, 4500)
     for k in ("A", "B"):
         site("K5", k)
-    W.field_at(rd, "K5.B.path", "ashPathCost", f, PAY["B"][1])
+    rd.map_field("K5.B.path", "ashPathCost", PAY["B"][1])
     sand("K5", "S1")
     plants("K5")
-    rd.shot("shot.K5", f.rect((0, 8), w=16, h=18), "ash_K5_after_rain")
+    rd.shot("shot.K5", (0, 8, 16, 18), "ash_K5_after_rain")
     K.final_run(s, contract())
 
 

@@ -80,7 +80,7 @@ def _stage():
           "under_grated": dict(thing="RM_IgnitionFixture_UnderDeckSmoke", at=GRATE)}
     for dx in (-1, 0, 1):
         for dz in (-1, 0, 1):
-            th["grass_%d_%d" % (dx, dz)] = dict(thing="Plant_Grass", at=(GRASS[0] + dx, GRASS[1] + dz))
+            th["grass_%d_%d" % (dx + 1, dz + 1)] = dict(thing="Plant_Grass", at=(GRASS[0] + dx, GRASS[1] + dz))
     _room(th, 24, DOORWAY)
     _room(th, 16, SHUT_DOOR)
     return th, {"lighter": dict(kind="Colonist", at=(GRASS[0] - 3, GRASS[1]), faction="player")}
@@ -95,8 +95,8 @@ def contract():
 
 def collect(s, rd):
     th, cast = _stage()
-    s.stage(station=STATION, things=th, cast=cast)
-    s.act.job("lighter", "RM_LightFire", cell=GRASS)
+    K.stage(s, rd, station=STATION, things=th, cast=cast)
+    s.act.job("lighter", "RM_LightFire", cell=rd.at(GRASS))
     rd.read("camp.fuel", "camp", "comp<CompRefuelable>.fuel")
     for k in ("roof_open", "roof_shut"):
         rd.read(k, k, S.comp("RM_CompAirFixture", "applied"))

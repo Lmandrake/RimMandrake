@@ -106,14 +106,15 @@ def collect(s, rd):
         cast["t_" + a] = dict(kind="Colonist", at=(TX - 6, Z[a]))
     cast["w_float"] = dict(kind="Colonist", at=(TX + 4, Z["floating"]))
     cast["w_grass"] = dict(kind="Colonist", at=(TX - 4, Z["grass"]))
-    s.stage(station=STATION, terrain={"ground": dict(rect=(0, 0, 40, 80), terrain="Soil")}, things=things, cast=cast)
+    K.stage(s, rd, station=STATION, terrain={"ground": dict(rect=(0, 0, 40, 80), terrain="Soil")},
+            things=things, cast=cast)
     K.play(s, 60)
     rd.map_field("staged.wind", "windStrength")
     # phase 1: every order on one tick; the job is read at once (the order shows immediately)
     for a in LIGHT:
-        s.act.job("p_" + a, "RM_LightFire", cell=_aim(a))
+        s.act.job("p_" + a, "RM_LightFire", cell=rd.at(_aim(a)))
     for a in RAGS:
-        s.act.job("t_" + a, "RM_ThrowBurningRag", cell=_aim(a))
+        s.act.job("t_" + a, "RM_ThrowBurningRag", cell=rd.at(_aim(a)))
     for a in ("direct", "nonfuel"):
         rd.read(a + ".job0", "p_" + a, "jobs.curJob.def.defName")
     rd.shot("shot.orders", (0, 0, 40, 70), "fire_orders_issued")
@@ -138,13 +139,13 @@ def collect(s, rd):
     rd.shot("shot.results", (0, 0, 40, 70), "fire_orders_results")
     # phase 2: water on a native grass fire and on a floating declared fuel
     with s.act.batch() as b:
-        b.place("Fire", GRASS_A)
-        b.place("Fire", GRASS_B)
-    s.act.job("t_floating", "RM_ThrowBurningRag", cell=FLOAT)
+        b.place("Fire", rd.at(GRASS_A))
+        b.place("Fire", rd.at(GRASS_B))
+    s.act.job("t_floating", "RM_ThrowBurningRag", cell=rd.at(FLOAT))
     K.play(s, 60)
     rd.map_field("staged.float_lit", "spillLitTick", FLOAT)
-    s.act.job("w_grass", "RM_WetGround", cell=GRASS_A)
-    s.act.job("w_float", "RM_WetGround", cell=FLOAT)
+    s.act.job("w_grass", "RM_WetGround", cell=rd.at(GRASS_A))
+    s.act.job("w_float", "RM_WetGround", cell=rd.at(FLOAT))
     for p in SAMPLES:
         K.play(s, 150)
         rd.map_field(p + ".a", "fireNow", GRASS_A)

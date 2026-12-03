@@ -62,7 +62,7 @@ def contract():
 
 
 def collect(s, rd):
-    s.stage(station=STATION, things={
+    K.stage(s, rd, station=STATION, things={
         "hot_ground": dict(thing="RM_IgnitionFixture_HotGround", at=SUN_HOT),
         "canopy": dict(thing="RM_IgnitionFixture_ShadeCanopy", at=SHADE_HOT),
         "shaded_ground": dict(thing="RM_IgnitionFixture_HotGround", at=SHADE_HOT),
@@ -77,13 +77,13 @@ def collect(s, rd):
         "pulse": dict(thing="RM_IgnitionFixture_HeatPulse", at=PULSE),
         "tar": dict(thing="RM_IgnitionFixture_TarSmoke", at=TAR),
     }, cast={"watcher": dict(kind="Colonist", at=WATCHER)})
-    s.act.job("watcher", "Wait", cell=WATCHER)
+    s.act.job("watcher", "Wait", cell=rd.at(WATCHER))
     rd.read("staged.campfire_fuel", "campfire", "comp<CompRefuelable>.fuel")
     done = 0
     for phase, at in (("hot", 1200), ("late", 6000)):
         K.play(s, at - done)
         done = at
-        s.act.job("watcher", "Wait", cell=WATCHER)
+        s.act.job("watcher", "Wait", cell=rd.at(WATCHER))
         for name, cell in CELLS.items():
             rd.map_field("%s.%s.shimmer" % (phase, name), "shimmer", cell)
             rd.map_field("%s.%s.heat" % (phase, name), "sourceHeat", cell)
@@ -92,20 +92,11 @@ def collect(s, rd):
         for name in ("sunny", "shaded", "cool"):
             rd.map_field("%s.%s.sun" % (phase, name), "directSun", CELLS[name])
         rd.map_field(phase + ".tar.smoke", "smokeHead", TAR)
-        rd.read(phase + ".watcher.pos", "watcher", "positionInt")
+        rd.pos(phase + ".watcher.pos", "watcher")
         rd.shot("shot." + phase, (0, 0, 34, 24), "shimmer_" + phase)
     for app in APPLIANCES:
         rd.read("hot.%s.powered" % app, app, "comp<CompPowerTrader>.powerOnInt")
     K.final_run(s, contract())
-
-
-def _xz(v):
-    """A position reading ("x,y,z", a dict or a list) -> (x, z)."""
-    if isinstance(v, dict):
-        return float(v["x"]), float(v["z"])
-    if isinstance(v, str):
-        v = v.replace("(", "").replace(")", "").split(",")
-    return float(v[0]), float(v[2])
 
 
 def decide(readings):
@@ -126,7 +117,7 @@ def decide(readings):
              "hot.tar.smoke", "late.tar.smoke")
     R.staged("staged_pulse_cold", "the foreign source is cold at the late sample", lambda h: h == 0, "late.foreign.heat")
     R.staged("staged_watcher", "the colonist stands at his cell (within one cell)",
-             lambda p: max(abs(a - b) for a, b in zip(_xz(p), WATCHER)) <= 1, "hot.watcher.pos")
+             lambda p: max(abs(a - b) for a, b in zip(p, WATCHER)) <= 1, "hot.watcher.pos")
     R.check("sunny_hot_ripples", "shimmer shows over the hot sunlit patch", lambda v: v > 0, "hot.sunny.shimmer")
     R.check("shaded_hot_sharp", "no shimmer over the hot shaded patch", lambda v: v == 0, "hot.shaded.shimmer")
     R.check("cool_sunny_sharp", "no shimmer over the cool sunlit patch", lambda v: v == 0, "hot.cool.shimmer")
@@ -157,7 +148,7 @@ def _good():
         for name in BEYOND:
             g["%s.%s.beyond" % (ph, name)] = 0.0
         g.update({ph + ".sunny.sun": 0.9, ph + ".cool.sun": 0.9, ph + ".shaded.sun": 0.0, ph + ".tar.smoke": 0.5,
-                  ph + ".watcher.pos": "8,0,20"})
+                  ph + ".watcher.pos": (8, 20)})
     g.update({"hot.stove.powered": True, "hot.smelter.powered": True, "hot.idle_stove.powered": False,
               "hot.idle_smelter.powered": False})
     return g

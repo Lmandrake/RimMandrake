@@ -120,7 +120,7 @@ def _sample(rd, p, embers):
 
 def collect(s, rd):
     grass = _rect_cells(BROAD) + _rect_cells(ROOF) + _rect_cells(SMALL)
-    s.stage(station=STATION, terrain={"ground": dict(rect=(0, 0, 56, 56), terrain="Soil")}, things={
+    K.stage(s, rd, station=STATION, terrain={"ground": dict(rect=(0, 0, 56, 56), terrain="Soil")}, things={
         "stub_a": dict(thing="Wall", at=STUB_A, stuff="BlocksGranite"),
         "stub_b": dict(thing="Wall", at=STUB_B, stuff="BlocksGranite"),
         "pillars": dict(thing="Wall", at=PILLARS, stuff="BlocksGranite"),
@@ -131,7 +131,7 @@ def collect(s, rd):
         "script": dict(thing="RM_IgnitionFixture_WindScript_Steady", at=(1, 3)),
     })
     K.play(s, 300)
-    rd.read("staged.roof", "map", "roofGrid.roofGrid[%d,%d].defName" % LOFT_CELLS[1])
+    rd.read("staged.roof", "map", "roofGrid.roofGrid[%d,%d].defName" % rd.at(LOFT_CELLS[1]))
     rd.map_field("staged.cool_smoke", "smokeHead", COOL)
     _sample(rd, "before", False)
     rd.shot("shot.before", (0, 0, 56, 56), "fire_weather_before")
@@ -139,7 +139,7 @@ def collect(s, rd):
     with s.act.batch() as b:
         for r in (BROAD, ROOF, SMALL):
             for j in range(r[3]):
-                b.place("Fire", (r[0], r[1] + j))
+                b.place("Fire", rd.at((r[0], r[1] + j)))
     done = 0
     for p, at in zip(HOT, HOT_AT):
         K.play(s, at - done)

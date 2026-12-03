@@ -95,9 +95,9 @@ def contract():
 
 def collect(s, rd):
     th, cast = _stage()
-    s.stage(station=STATION, things=th, cast=cast)
+    K.stage(s, rd, station=STATION, things=th, cast=cast)
     for r in OPEN:
-        s.act.job(r + "_keeper", "Goto", cell=_geo(r)["door"])
+        s.act.job(r + "_keeper", "Goto", cell=rd.at(_geo(r)["door"]))
     K.play(s, 120)
     for r in OPEN:
         s.act.job(r + "_keeper", "Wait")
