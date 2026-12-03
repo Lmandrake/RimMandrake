@@ -1872,6 +1872,11 @@ def t_a_wall_stop_names_the_refused_paths():
                                                                   % MOD)}, "c3")],
         "edit of a file it did not write": [_tool_entry("Edit", {"file_path": foreign, "old_string": "a",
                                                                  "new_string": "b"}, "c4")],
+        "read before a successful write": [
+            _tool_entry("Read", {"file_path": foreign}, "c7"),
+            _tool_entry("Write", {"file_path": foreign, "content": "x"}, "c8"),
+            _tool_result("t_c8"),
+        ],
         "read after a failed write": [_tool_entry("Write", {"file_path": foreign, "content": "x"}, "c5"),
                                       _tool_result("t_c5", is_error=True),
                                       _tool_entry("Read", {"file_path": foreign}, "c6")],
