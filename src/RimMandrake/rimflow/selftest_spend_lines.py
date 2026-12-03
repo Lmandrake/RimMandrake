@@ -157,6 +157,10 @@ def t_the_floor_and_the_ceiling_bound_the_line():
     rt = {"offline_build": {"rate": 100_000.0, "mod": "A", "version": "0.1.0", "tokens": 1_000_000, "bars": 10, "n": 1},
           "in_game": {"rate": 50_000_000.0, "mod": "B", "version": "0.1.0", "tokens": 500_000_000, "bars": 10, "n": 1}}
     x = SL.lines(CFG, rt, 18, CFG["stage_ceiling_tokens"])
+    high_cap = dict(CFG, cap_tokens=150_000_000)
+    capped_floor = SL.lines(high_cap, rt, 18, high_cap["stage_ceiling_tokens"])["offline_build"]
+    ok(capped_floor["line"] == 250_000_000 and "set by the stage ceiling" in capped_floor["why"],
+       "the-floor-and-the-ceiling-bound-the-line: the 250M ceiling bounds a 300M floor (%s)" % capped_floor)
     return ok(x["offline_build"]["line"] == 75_000_000 and "floor" in x["offline_build"]["why"]
               and x["in_game"]["line"] == 250_000_000 and "ceiling" in x["in_game"]["why"],
               "the-floor-and-the-ceiling-bound-the-line: two run caps under, the stage ceiling over (%s)"

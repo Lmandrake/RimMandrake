@@ -12,8 +12,8 @@ own launch cap was read as spent; `a-live-builders-launch-cap-is-not-its-spend` 
 Conductor took the lines back.
 
 The rule: the line of a stage = the highest weighted tokens per new-or-changed bar that a finished version measured
-at that stage, times this version's new-or-changed bars, times `MARGIN` (2). The line is never under `FLOOR_RUNS` (2)
-of the stage's run cap and never over `stage_ceiling_tokens`. The tick writes it as the mod's `pipe limit` with
+at that stage, times this version's new-or-changed bars, times `MARGIN` (2). The floor is `FLOOR_RUNS` (2) of the stage's
+run cap. The `stage_ceiling_tokens` setting caps both the measured line and the floor. The tick writes it as the mod's `pipe limit` with
 `control.set_limit`, once per version and stage (idem key `spendline:<Mod>@<version>:<stage>`, and the tick state's
 `spend_lines`). The act's why names the measurement: the rate, the version that gave it, the bar count and how it was
 counted, the bound that set the line, and each version that could not be measured.
@@ -47,7 +47,7 @@ by `maturation._tag_show`) and the settings; the test drives the real code on a 
 - **a-version-already-past-its-lock.** A version that reached its offline build before this page keeps its line
   (the ceiling, or a Conductor's `pipe limit`). Nothing is set mid-stage.
 - **a-measurement-under-the-real-spend.** Spend rows from before weighted tokens (list dollars) and runs that no row
-  recorded do not count, so a rate can read low. The floor of two run caps bounds the harm.
+  recorded do not count, so a rate can read low. The floor of two run caps, capped at the stage ceiling, bounds the harm.
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -61,8 +61,8 @@ by `maturation._tag_show`) and the settings; the test drives the real code on a 
   it and the ceiling stands, said.
 - **an-unlocked-version-waits-for-its-bars.** A version that `VERSION.json` does not name as locked gets no line and is
   not marked sized; the tick after its lock sizes it.
-- **the-floor-and-the-ceiling-bound-the-line.** A line is never under two run caps of its stage nor over
-  `stage_ceiling_tokens`, and its why names the bound that set it.
+- **the-floor-and-the-ceiling-bound-the-line.** A line is at least two run caps of its stage, up to
+  `stage_ceiling_tokens`. If two run caps exceed the ceiling, the line is the ceiling. Its why names the bound that set it.
 - **the-rate-counts-new-or-changed-bars-and-skips-joined-rows.** A finished next version's rate divides its stage spend
   by its new-or-changed bars; a joined row gives no rate.
 - **a-later-conductor-limit-stands-over-the-line.** A `pipe limit` written after the line is the line. A line that

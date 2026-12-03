@@ -5,8 +5,8 @@ boundary.md. Before this, every version's line was stage_ceiling_tokens (250M), 
 or a number the Conductor typed by hand (`pipe limit`, 5:27 PM PST 2026-12-02).
 
 The line of a stage = the highest measured weighted tokens per new-or-changed bar that a finished version spent at that
-stage, times the new-or-changed bars of this version, times MARGIN; never under FLOOR_RUNS of the stage's run cap,
-never over stage_ceiling_tokens. The tick writes it as the mod's `pipe limit` (control.set_limit), once per version
+stage, times the new-or-changed bars of this version, times MARGIN. The floor is FLOOR_RUNS of the stage's run cap,
+subject to stage_ceiling_tokens. The tick writes it as the mod's `pipe limit` (control.set_limit), once per version
 and stage, and the act's why names each measurement that made it. A later `pipe limit` of the Conductor stands over it;
 `pipe undo` takes it back.
 
@@ -202,8 +202,8 @@ def lines(cfg, rt, bars, ceiling):
         line = max(raw, floor)
         if isinstance(ceiling, (int, float)) and not isinstance(ceiling, bool):
             line = min(line, int(ceiling))
-        bound = ("the floor of %d run caps" % FLOOR_RUNS if line == floor and floor > raw
-                 else "the stage ceiling" if line < raw else "the measurement")
+        bound = ("the stage ceiling" if line < max(raw, floor)
+                 else "the floor of %d run caps" % FLOOR_RUNS if floor > raw else "the measurement")
         out[s] = {"line": line, "why": (
             "%.2fM a bar (%s %s: %.1fM for %d new or changed bars, the highest of %d finished version(s)) x %d bars x "
             "%d margin = %.1fM; the line is %.1fM, set by %s" % (
