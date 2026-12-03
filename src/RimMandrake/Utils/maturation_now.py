@@ -737,10 +737,13 @@ def read_spend(rec):
 
 
 def run_view(rec, now, spend=read_spend):
-    at, end = rec.get("at"), rec.get("ended")
+    # a run on another host ends in host_end (detached_helper relays the host's end), never in ended: without it no
+    # remote run ever ended here, so its spend reached no version record (RIMMANDRAKE_SIZE_BUILDER_STOP_FROM_MEASURED_TOKENS_PER_BAR)
+    he = rec.get("host_end") if isinstance(rec.get("host_end"), dict) else {}
+    at, end = rec.get("at"), rec.get("ended") if isinstance(rec.get("ended"), (int, float)) else he.get("ended")
     st = rec.get("live_state") or rec.get("status")
     live = st in ("running", "launching")
-    res = str(rec.get("result") or "")
+    res = str(rec.get("result") or he.get("result") or "")
     if live:
         outcome, ok = "running now", None
     elif st == "dead":

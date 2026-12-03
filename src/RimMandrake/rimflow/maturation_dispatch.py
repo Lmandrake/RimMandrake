@@ -903,8 +903,12 @@ def live_ceiling(cfg, st, facts, mod, releases=None, live_usage=None):
     """-> why the spend at the mod's stage has passed the stage ceiling while a run is live there (past the releases
     that its launches used), None when under/no ceiling, or probe_result.could_not_look when unread (no stop order on a
     blind read). The ceiling and its number are his; a passed line reaches the live run as a stop order.
-    Also reads live transcript spend via live_usage (default report_cards.run_usage) when live units are present,
-    since maturation_now.run_view marks live runs UNM and would otherwise only compare static launch caps."""
+    A live run is counted at its transcript spend (live_usage, default report_cards.run_usage), never at the static
+    count beside it: the run view of a live run holds no tokens, so that count is its launch cap, a reservation, and a
+    pilot holder's cap is the whole line left (holder_cap). Counted at its cap, one builder alone read 75.1M of a 75M
+    line four minutes after its start (RIMMANDRAKE_SIZE_BUILDER_STOP_FROM_MEASURED_TOKENS_PER_BAR). A live run whose
+    spend cannot be read is left out of the sum: when the rest passes the line, the stop names it; when only its
+    reservation would pass the line, the answer is could-not-look (no stop order on a blind read)."""
     f, s = facts.get(mod) or {}, (st.get("mods") or {}).get(mod) or {}
     stage = f.get("stage")
     if stage not in RELEASE_STAGES:
@@ -927,31 +931,39 @@ def live_ceiling(cfg, st, facts, mod, releases=None, live_usage=None):
         return PR.could_not_look("stage spend unreadable: %s" % e)
     if not (_amount_ok(ceiling, True) and _amount_ok(used)):
         return None
-    # Fold in live transcript spend for any live unit whose transcript tokens exceed what stage_spend counted for it
+    # each live run at its transcript spend in place of its static count (its launch cap); an unread one is left out
     lane = set(f.get("lane_units") or ())
     live = [u for u in (f.get("live_units") if isinstance(f.get("live_units"), list) else []) if u not in lane]
-    if live:
-        usage_reader = live_usage or RC.run_usage
-        extra = 0
-        for u in live:
-            try:
-                pts = usage_reader(u)
-            except Exception:   # noqa: BLE001  unreadable live transcript leaves static count intact
-                pts = None
-            if isinstance(pts, list) and pts:
-                live_tok = sum(n for _t, n in pts if isinstance(n, (int, float)) and not isinstance(n, bool) and n > 0)
-                counted_u = counted_by_unit.get(u, 0) if _amount_ok(counted_by_unit.get(u)) else 0
-                if live_tok > counted_u:
-                    extra += int(round(live_tok - counted_u))
-        used = int(round(used + extra))
+    unread, held = [], 0
+    usage_reader = live_usage or RC.run_usage
+    for u in live:
+        counted_u = counted_by_unit.get(u, 0) if _amount_ok(counted_by_unit.get(u)) else 0
+        try:
+            pts = usage_reader(u)
+        except Exception:   # noqa: BLE001  an unreadable live transcript: the run's spend is unknown, not its cap
+            pts = None
+        if isinstance(pts, list) and pts:
+            live_tok = sum(n for _t, n in pts if isinstance(n, (int, float)) and not isinstance(n, bool) and n > 0)
+            used += live_tok - counted_u
+        else:
+            unread.append(u)
+            used -= counted_u
+            held += counted_u
+    used = int(round(used))
     recs = (releases or ([], 0))[0]
     took = s.get("releases_used") or {}
     allow = sum(r["release_tokens"] for r in recs if r.get("id") in took and r.get("mod") == mod
                 and r.get("stage") == stage and _amount_ok(r.get("release_tokens"), True))
     if used <= ceiling + allow:
+        if unread and used + held > ceiling + allow:
+            import probe_result as PR
+            return PR.could_not_look("the spend of live run(s) %s could not be read: %s counted without them, under "
+                                     "the %s line; their launch caps of %s are a reservation, not a spend"
+                                     % (", ".join(unread), wt(used), wt(ceiling), wt(held)))
         return None
-    return "%s spent at %s, past the %s ceiling%s" % (wt(used), M.label(stage), wt(ceiling),
-                                                       " and its releases of %s" % wt(allow) if allow else "")
+    return "%s spent at %s, past the %s ceiling%s%s" % (
+        wt(used), M.label(stage), wt(ceiling), " and its releases of %s" % wt(allow) if allow else "",
+        " (live run(s) %s unread, not counted)" % ", ".join(unread) if unread else "")
 
 
 def builder_units(s):

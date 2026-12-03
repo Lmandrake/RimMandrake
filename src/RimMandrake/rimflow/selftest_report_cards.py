@@ -472,8 +472,9 @@ def t_a_passed_spend_line_reaches_a_live_run():
     lines, rd = observe(st, live_facts(), [], fx, NOW)
     observe(st, live_facts(), [], fx, NOW + 60)
     facts = live_facts(stage_runs={"rm-b1": 25_000_000})
-    over = MD.live_ceiling(cfg(stage_ceiling_tokens=20_000_000), {"mods": {MOD: {}}}, facts, MOD)
-    under = MD.live_ceiling(cfg(stage_ceiling_tokens=30_000_000), {"mods": {MOD: {}}}, facts, MOD)
+    read25 = lambda u: [(NOW, 25_000_000)] if u == "rm-b1" else None     # noqa: E731  the live run's read spend
+    over = MD.live_ceiling(cfg(stage_ceiling_tokens=20_000_000), {"mods": {MOD: {}}}, facts, MOD, live_usage=read25)
+    under = MD.live_ceiling(cfg(stage_ceiling_tokens=30_000_000), {"mods": {MOD: {}}}, facts, MOD, live_usage=read25)
     # Growing live transcript spend when stage_runs is still below ceiling (blind judge #2 #9):
     facts_live = live_facts(stage_runs={"rm-b1": 5_000_000})
     over_live = MD.live_ceiling(cfg(stage_ceiling_tokens=20_000_000), {"mods": {MOD: {}}}, facts_live, MOD,
@@ -500,6 +501,31 @@ def t_a_passed_spend_line_reaches_a_live_run():
               "transcript growth, no double-count at in_game or launches cap); one stop order and ONE NEEDS "
               "CONDUCTOR line (%s; %s; over=%s; under=%s; over_live=%s; ig_under=%s; ig_over=%s; off_under=%s)"
               % (fx.orders, needs, over, under, over_live, ig_under, ig_over, off_under))
+
+
+def t_a_live_builders_launch_cap_is_not_its_spend():
+    """RIMMANDRAKE_SIZE_BUILDER_STOP_FROM_MEASURED_TOKENS_PER_BAR, 5:47 PM PST 2026-12-02: a pilot builder launched at a
+    75M line took the whole line as its cap (holder_cap), the status page placed it at that cap, a 0.1M landing run sat
+    beside it, and the stage read 75.1M "spent" four minutes in: a stop order on a reservation. A fresh stage with one
+    live builder reads only that builder's real spend; a live run whose spend cannot be read is could-not-look (no
+    stop order), unless the spend that is read passes the line by itself."""
+    import probe_result as PR
+    line = 75_000_000
+    st = {"mods": {MOD: {"launches": [{"unit": "rm-b1", "stage": "offline_build", "cap_tokens": line}]}}}
+    facts = live_facts(stage_runs={"rm-b1": line, "rm-l1": 100_000})
+    c = cfg(stage_ceiling_tokens=line)
+    real = MD.live_ceiling(c, st, facts, MOD, live_usage=lambda u: [(NOW, 1_500_000), (NOW + 60, 500_000)]
+                           if u == "rm-b1" else None)
+    over = MD.live_ceiling(c, st, facts, MOD, live_usage=lambda u: [(NOW, 80_000_000)] if u == "rm-b1" else None)
+    blind = MD.live_ceiling(c, st, facts, MOD, live_usage=lambda u: None)
+    beside = live_facts(stage_runs={"rm-b1": line, "rm-l1": 76_000_000})
+    read_over = MD.live_ceiling(c, st, beside, MOD, live_usage=lambda u: None)
+    return ok(real is None and isinstance(over, str) and "80" in over
+              and isinstance(blind, PR.Answer) and not blind.ok
+              and isinstance(read_over, str) and "76" in read_over,
+              "a-live-builders-launch-cap-is-not-its-spend: the builder at its 75M cap with 2M read reads under the "
+              "line; 80M read stops; unread is could-not-look; 76M read beside it stops (real=%r; over=%r; "
+              "blind=%r; read_over=%r)" % (real, over, blind, read_over))
 
 
 def t_a_run_that_does_not_take_the_order_is_cut():
@@ -3349,6 +3375,7 @@ def main(argv=None):
              t_the_walk_brief_waits_for_the_other_cards,
              t_a_hold_reaches_a_live_run,
              t_a_passed_spend_line_reaches_a_live_run,
+             t_a_live_builders_launch_cap_is_not_its_spend,
              t_a_run_that_does_not_take_the_order_is_cut,
              t_a_kill_gives_back_only_the_attempt_in_flight,
              t_the_rows_of_a_killed_run_stand,

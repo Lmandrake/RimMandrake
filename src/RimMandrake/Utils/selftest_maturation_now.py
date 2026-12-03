@@ -582,6 +582,14 @@ def p11_unmeasured(d_nolive_page):
     page = d_nolive_page
     check("11 the page states no dollar figure", not re.search(r"USD ?\d|\$\s*\d", page),
           [x for x in page.splitlines() if re.search(r"USD ?\d|\$\s*\d", x)][:2])
+    # a run on another host (SteveDesktop): its end and result reach this machine's record as host_end only; with no
+    # end the run was never "ended", so its spend reached no version record (Ignition 0.1.0's 9.87M offline builder,
+    # RIMMANDRAKE_SIZE_BUILDER_STOP_FROM_MEASURED_TOKENS_PER_BAR)
+    rh = M.run_view({"unit": "u", "item": "X", "at": now - 100, "status": "finished", "tokens": 9_866_130,
+                     "token_unit": "weighted_v2", "host_end": {"status": "finished", "ended": now,
+                                                               "result": "success (exited 0)"}}, now)
+    check("11 a remote run's host_end gives its end and outcome", rh["end"] == now and rh["wall_s"] == 100
+          and rh["outcome"] == "finished OK", "%r" % rh)
     r2 = M.run_view({"unit": "u", "item": "X", "status": "finished"}, now)
     check("11 a run with no times reads UNMEASURED wall time and outcome", r2["wall"] == "UNMEASURED" and r2["outcome"] == "UNMEASURED", "%r" % r2)
     check("11 no stage.json: Designer cycles UNMEASURED", M.designer_cycles(None) == "UNMEASURED")
