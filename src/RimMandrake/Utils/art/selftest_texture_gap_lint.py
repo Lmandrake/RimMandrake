@@ -69,6 +69,24 @@ def main() -> int:
     late = {"frozen": "2026-10-10", "entries": [dict(ok["entries"][0], added="2026-10-11"), ok["entries"][1]]}
     check(any("GREW" in x for x in T.lint(got, late)), "an entry added after the freeze fails")
 
+    # a name that ENDS in "m" is a picture, not a mask (RSW_CarbonSteam read MISSING, 2026-12-03; 184 shipped
+    # pictures were never placeholder-checked). A mask is _m / _<facing>m, or "<picture>m" beside <picture>
+    for rel in ("Things/Mote/RM_Steam.png", "Things/Pawn/RM_Summ/RM_Summ_south.png", "Things/Item/RM_Z_m.png",
+                "Things/Pawn/RM_Y/RM_Y_southm.png", "Things/Item/RM_W.png", "Things/Item/RM_Wm.png"):
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (4, 4), (1, 2, 3, 255)).save(p)
+    names = lambda tp: [q.name for q in T.PL.resolve(tp, [root])]
+    check(names("Things/Mote/RM_Steam") == ["RM_Steam.png"], "a picture whose name ends in m resolves",
+          names("Things/Mote/RM_Steam"))
+    check(names("Things/Pawn/RM_Summ/RM_Summ") == ["RM_Summ_south.png"], "a facing of a name ending in m resolves",
+          names("Things/Pawn/RM_Summ/RM_Summ"))
+    check(names("Things/Item/RM_Z_m") == [] and names("Things/Pawn/RM_Y/RM_Y") == ["RM_Y_south.png"]
+          and names("Things/Plant/RM_Rand") == ["a.png", "b.png"] and names("Things/Item/RM_Wm") == [],
+          "control: _m, _<facing>m and <picture>m masks are still ignored",
+          [names("Things/Item/RM_Z_m"), names("Things/Pawn/RM_Y/RM_Y"), names("Things/Plant/RM_Rand"),
+           names("Things/Item/RM_Wm")])
+
     # templated texPaths (GSS fills "{look}" from AerialStyles.Looks): judged per expansion, values read from the C#
     cs = d / "Styles.cs"
     cs.write_text('public static readonly string[] Looks = { "Alpha", "Beta" };\n')

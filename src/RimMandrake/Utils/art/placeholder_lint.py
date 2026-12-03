@@ -35,7 +35,16 @@ REPO = PD.REPO
 SRC = REPO / "src"
 ALLOWLIST = HERE / "placeholder_allowlist.json"
 FACINGS = ("_south", "_east", "_north", "_west")
-MASK = re.compile(r"m(_(south|east|north|west))?$|[Mm]ask")
+MASK = re.compile(r"_m(_(south|east|north|west))?$|_(south|east|north|west)m$|[Mm]ask")
+BARE_M = re.compile(r"m(?=(_(south|east|north|west))?$)")   # "<picture>m": a mask only beside <picture>
+
+
+def is_mask(p: Path) -> bool:
+    """A name that merely ends in "m" (RSW_CarbonSteam) is a picture."""
+    if MASK.search(p.stem):
+        return True
+    bare = BARE_M.sub("", p.stem)
+    return bare != p.stem and p.with_name(bare + p.suffix).is_file()
 
 
 def texture_roots():
@@ -77,7 +86,7 @@ def resolve(tp: str, roots) -> list[Path]:
             p = Path(str(base) + suf + ".png")
             if p.is_file():
                 hits.append(p)
-    return [h for h in dict.fromkeys(hits) if not MASK.search(h.stem)]
+    return [h for h in dict.fromkeys(hits) if not is_mask(h)]
 
 
 def sha256(p: Path) -> str:
