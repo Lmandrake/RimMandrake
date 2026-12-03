@@ -9,7 +9,7 @@ flame that reaches it went through the wall, not round it. On the far side: a co
 near pawn), wood logs touching each run's far face, a wood-log stack five cells off the wall (distant fuel), a colonist
 nine cells off (the distant foil). The mild control: a third granite run with a campfire two cells east of it (mild
 near-side heat) and a wood-log stack touching its far face. Four samples: pre (before lighting), early (+120 after the
-order), hot (+2500), cool (+15000: the near fuel is spent).
+order), hot (+2500), cool (+30000: the near fuel is spent).
 Rows (each a clause of the scene's expect or control):
   staged_*             the near fire burns at the hot sample and is out at the cool sample (sourceHeat at the near fuel), the
                        campfire has fuel, the near pawn still stands at the wall face (within one cell)
@@ -57,7 +57,9 @@ NEAR_PAWN, FOIL = (11, 4), (3, 14)
 TOUCH = {"stone": (11, 6), "metal": (11, 17)}
 DISTANT, MILD_FUEL = (7, 5), (11, 24)
 FAR_AIR = [(11, 5), (10, 5), (11, 16), (10, 16)]
-PHASES = (("early", 120), ("hot", 2500), ("cool", 15000))
+# cool at +30000: the three trees light one another in turn and each burns the wood fuel's whole time (b5 read: all three
+# still burning at +15000; repair 2026-12-03)
+PHASES = (("early", 120), ("hot", 2500), ("cool", 30000))
 LIGHTERS = {"stone": (16, 5), "metal": (16, 16)}
 HOLD_LIGHTERS = 300                 # ticks after the order: both near fires were lit at +207 and +224 (b4 read), and a free
                                     # lighter put its fire out before +900 (repair 2026-12-03)
