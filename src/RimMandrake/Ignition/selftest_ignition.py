@@ -7,7 +7,8 @@ Runs all offline proofs without RimWorld/Verse:
   3. Pure C# kernel test harness (`Source/SelfTest/RimMandrakeIgnition.SelfTest.csproj` on net8.0)
   4. First functional script offline checks (`validation.py` STATIC + `--mock`)
   5. Three-tier naming lint check on `src/RimMandrake/Ignition` (`naming_lint.py`)
-  6. Runtime surface: every promised name in the game-side source and defs (`selftest_ignition_surface.py`), generated
+  6. Moving Dunes adapter depth callback (covered and cleared cells)
+  7. Runtime surface: every promised name in the game-side source and defs (`selftest_ignition_surface.py`), generated
      field and fixture files current (`make_surface_fields.py --check`, `make_fixture_defs.py --check`)
 
 Usage:
@@ -21,6 +22,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -124,6 +126,90 @@ def _run_csharp_harness(dotnet: str, only: str | None) -> tuple[bool, str]:
     return run_step(f"csharp_kernels:{only}" if only else "csharp_kernels", cmd, cwd=REPO)
 
 
+def check_ash_depth_provider(dotnet: str, adapter: Path) -> tuple[bool, str]:
+    """Compile the game adapter with stand-ins for Verse and the Moving Dunes service."""
+    stage = None
+    if dotnet.endswith(".exe"):
+        sys.path.insert(0, str(UTILS_DIR))
+        from rmpaths import rm_str
+        stage = Path(os.environ.get("WINBUILD_ROOT", rm_str("build")))
+        stage.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(prefix="ignition-ash-", dir=stage) as tmp:
+        folder = Path(tmp)
+        project = folder / "AshProvider.csproj"
+        project.write_text(
+            '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+            '<TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>',
+            encoding="utf-8",
+        )
+        shutil.copyfile(adapter, folder / "DunesAdapter.cs")
+        (folder / "Program.cs").write_text("""using System;
+using System.Collections.Generic;
+using RimMandrake.Ignition;
+using RimMandrake.MovingDunes;
+using Verse;
+
+var map = new Map { AshDepth = 1.5f };
+var cell = new IntVec3();
+RM_DunesAdapter.RegisterAsh();
+Console.WriteLine($"covered={DuneBurialUtility.Depth(map, cell):R}");
+map.AshDepth = 0f;
+Console.WriteLine($"cleared={DuneBurialUtility.Depth(map, cell):R}");
+
+namespace Verse
+{
+    public struct IntVec3 { }
+    public class Map { public float AshDepth; }
+    public class Thing { }
+    public static class Log { public static void Warning(string text) { } }
+    public static class GenTypes
+    {
+        public static Type GetTypeInAnyAssembly(string name) => typeof(GenTypes).Assembly.GetType(name);
+    }
+}
+
+namespace RimMandrake.Ignition
+{
+    public static class RM_AshKernel { public const float RevealDepth = 0.125f; }
+    public class RM_IgnitionMapComponent
+    {
+        private readonly Map map;
+        private RM_IgnitionMapComponent(Map map) { this.map = map; }
+        public static RM_IgnitionMapComponent Of(Map map) => new RM_IgnitionMapComponent(map);
+        public float AshDepthAt(IntVec3 cell) => map.AshDepth;
+    }
+}
+
+namespace RimMandrake.MovingDunes
+{
+    public static class DuneBurialUtility
+    {
+        public static Func<Map, IntVec3, float> Depth;
+        public static void RegisterDepthProvider(string id, Func<Map, IntVec3, float> depth, float revealDepth)
+        {
+            Depth = depth;
+        }
+        public static Thing BuryThingsAt(IntVec3 cell, Map map, IEnumerable<Thing> things, float depth) => null;
+        public static Thing BuryThingsAt(IntVec3 cell, Map map, IEnumerable<Thing> things, float depth, string provider) => null;
+        public static Thing CacheAt(IntVec3 cell, Map map, string provider) => null;
+    }
+}
+""", encoding="utf-8")
+        project_arg = _wsl_to_win(project) if stage is not None else str(project)
+        proc = subprocess.run(
+            [dotnet, "run", "--project", project_arg, "-c", "Release"],
+            cwd=REPO, capture_output=True, text=True,
+            env={**os.environ, "DOTNET_CLI_UI_LANGUAGE": "en-US", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
+        )
+        readings = [line for line in proc.stdout.splitlines() if line.startswith(("covered=", "cleared="))]
+        ok = proc.returncode == 0 and readings == ["covered=1.5", "cleared=0"]
+        print(f"{'PASS' if ok else 'FAIL'} [ash_depth_provider]: expected covered=1.5 and cleared=0, got {readings}")
+        if proc.returncode:
+            print(proc.stdout + proc.stderr)
+        return ok, proc.stdout + proc.stderr
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--only", help="run only a single C# kernel suite (wind|fire_edge|embers|plumes|rooms|contracts|settings)")
@@ -172,7 +258,10 @@ def main(argv: list[str] | None = None) -> int:
     ok_lint = check_naming_lint()
     results.append(("naming_lint", ok_lint))
 
-    # 6. the game-side build keeps the runtime surface: every promised name present, generated files current
+    ok_ash, _ = check_ash_depth_provider(dotnet, HERE / "Source" / "Game" / "DunesAdapter.cs")
+    results.append(("ash_depth_provider", ok_ash))
+
+    # 7. the game-side build keeps the runtime surface: every promised name present, generated files current
     ok_s, _ = run_step("surface", [sys.executable, str(HERE / "selftest_ignition_surface.py")], cwd=REPO)
     ok_f, _ = run_step("surface_fields_current", [sys.executable, str(HERE / "make_surface_fields.py"), "--check"], cwd=REPO)
     ok_x, _ = run_step("fixture_defs_current", [sys.executable, str(HERE / "make_fixture_defs.py"), "--check"], cwd=REPO)

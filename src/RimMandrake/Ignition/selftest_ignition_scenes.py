@@ -370,6 +370,25 @@ class DenseTests(unittest.TestCase):
             read_targets = {tg for tg, _ in fs.reads if tg not in ("map", "rectangle") and not str(tg).startswith(("static:", "thing:"))}
             self.assertEqual(sorted(x for x in read_targets if not str(x).startswith(tags)), [], "P2: reads name only own aliases")
 
+    def test_p2_member_cannot_read_another_members_qualified_alias(self):
+        dense, _ = self._dense()
+        import types
+
+        def owner(s, rd):
+            s.stage(cast={"pawn": dict(kind="Colonist", at=(1, 1))})
+
+        def neighbor(s, rd):
+            s.stage()
+            s.read("a_pawn", "positionInt")
+
+        members = [types.SimpleNamespace(SCENE="sc_a", collect=owner),
+                   types.SimpleNamespace(SCENE="sc_b", collect=neighbor)]
+        session = FakeSession()
+        got, _ = dense.collect_all(session, members, real_run=lambda gap: None)
+        self.assertIsNone(got["sc_a"][2])
+        self.assertNotIn(("a_pawn", "positionInt"), session.reads)
+        self.assertIn("a_pawn", got["sc_b"][2])
+
     def test_p2_tags_that_could_share_an_alias_are_refused(self):
         dense, _ = self._dense()
         import types
