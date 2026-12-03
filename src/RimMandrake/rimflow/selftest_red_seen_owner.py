@@ -7,6 +7,7 @@ no network, no real launch."""
 import datetime
 import json
 import os
+import shutil
 import sys
 import tempfile
 import types
@@ -14,6 +15,7 @@ import types
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 TMP = tempfile.mkdtemp(prefix="red_seen_owner_")
+os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "_dispatch")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "_dispatcher")
 import judge_certificate as JC  # noqa: E402
 import maturation_dispatch as MD  # noqa: E402
@@ -214,15 +216,18 @@ def main():
              t_the_certificate_row_carries_the_proof_time, t_the_stop_says_what_is_owed,
              t_clear_lifts_the_red_seen_stop, t_a_voided_run_gives_its_try_back]
     fails = []
-    for fn in tests:
-        try:
-            good, got = fn()
-        except Exception as e:  # noqa: BLE001 - a test that raises is a failure by name, never a pass
-            good, got = False, "%s: %s" % (type(e).__name__, e)
-        print("%s  %s%s" % ("PASS" if good else "FAIL", fn.__name__[2:].replace("_", "-"),
-                            "" if good else "  got: %r" % (got,)))
-        if not good:
-            fails.append(fn.__name__)
+    try:
+        for fn in tests:
+            try:
+                good, got = fn()
+            except Exception as e:  # noqa: BLE001 - a test that raises is a failure by name, never a pass
+                good, got = False, "%s: %s" % (type(e).__name__, e)
+            print("%s  %s%s" % ("PASS" if good else "FAIL", fn.__name__[2:].replace("_", "-"),
+                                "" if good else "  got: %r" % (got,)))
+            if not good:
+                fails.append(fn.__name__)
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
     if fails:
         print("FAIL selftest_red_seen_owner: %d of %d red" % (len(fails), len(tests)))
         return 1
