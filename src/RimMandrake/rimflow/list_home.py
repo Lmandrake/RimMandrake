@@ -230,12 +230,22 @@ def place_main(apply=False, before=None, words=None, reading=None, publish=True)
     import model as LM
     import list_dispatch as LD
     import list_shape as LS
+    if os.environ.get("RIMFLOW_LEDGER"):
+        LM.EVENTS = os.environ["RIMFLOW_LEDGER"]
+    if os.environ.get("RIMFLOW_ITEMS"):
+        LM.ITEMS = os.environ["RIMFLOW_ITEMS"]
+        LM.CLOSED = os.path.join(LM.ITEMS, "closed")
+    led = os.path.dirname(LM.EVENTS)
+    if not (os.path.exists(LM.EVENTS) or os.path.isdir(os.path.join(led, LM.SHARD_DIR))):
+        raise FileNotFoundError("no ledger at %s" % led)
     if before is None:
         frm = LD.load_cfg().get("shape_from")
         if not frm:
             print("no shape_from in list_dispatch.json: no ticket is old, so none is placed")
             return 0
         before = LS._epoch(frm)
+        if before is None:
+            raise ValueError("shape_from %r in list_dispatch.json is not a timestamp" % (frm,))
     if words is None:
         words = LD._mods()
     if reading is None:
