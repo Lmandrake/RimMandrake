@@ -312,6 +312,28 @@ class ReaderTests(unittest.TestCase):
                       repair=lambda records: self.module.repair_with_codex(self.root, self.store, records))
         self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
 
+    def test_an_unstamped_answer_without_a_stamped_repair_stays_unfinished(self):
+        code, test = self.paths
+        session = "independent-session"
+        verdict = {
+            code: {"decision": "TEST GAP", "case": "a gap", "repair": "cover it"},
+            test: {"decision": "PASS"},
+        }
+
+        def resume(_, prompt, *, resume):
+            (self.root / test).write_text("assert True, 'another run changed the test'\n")
+            self.git("add", test)
+            self.git("commit", "-qm", "Another run's commit", "-m", "Made-in-session: other-session")
+            other = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", other)
+            return resume, other
+
+        with patch.object(self.module, "check_stops"), patch.object(self.module, "codex_call", side_effect=resume):
+            with self.assertRaises(self.module.CouldNotLook):
+                self.read(lambda _: (session, verdict),
+                          repair=lambda records: self.module.repair_with_codex(self.root, self.store, records))
+        self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
+
     def test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished(self):
         code, test = self.paths
         session = "independent-session"
@@ -470,6 +492,7 @@ def main():
         ReaderTests("test_blind_provider_refuses_a_tool_result"),
         ReaderTests("test_a_repair_that_has_not_published_says_so_and_how_to_finish"),
         t_an_answer_without_the_stamp_takes_the_stamped_published_repair(),
+        ReaderTests("test_an_unstamped_answer_without_a_stamped_repair_stays_unfinished"),
         ReaderTests("test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished"),
         t_the_stop_guard_reports_only_unread_fixes_made_here(),
         t_a_withdrawn_finding_ends_the_read(),
