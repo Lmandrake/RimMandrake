@@ -1802,6 +1802,91 @@ def t_a_look_that_read_outside_its_room_is_void():
               "VOID (%s; %s)" % (res["void_reasons"], res2["verdict"]))
 
 
+
+def _lane_one_reply(root, entries_for_room):
+    """Run the production read_lane_one with a fake claude whose transcript is `entries_for_room(room)`.
+    -> ("rows", rows) or ("refused", message)."""
+    sha = git(root, "rev-parse", "HEAD").strip()
+    tt = {"version": "0.1.0", "tests": {}}
+    store = tempfile.mkdtemp(prefix="lane_one_store_", dir=_TMP)
+    transcripts = tempfile.mkdtemp(prefix="lane_one_tx_", dir=_TMP)
+
+    def runner(argv, cwd=None, input=None, **_):
+        sid = argv[argv.index("--session-id") + 1]
+        _write_transcript(os.path.join(transcripts, sid + ".jsonl"), entries_for_room(cwd))
+        answer = {"lane1_rows": [{"id": "probe", "bars": ["B1"], "kind": "kernel", "verdict": "PASS", "cases": 1,
+                                  "detail": "fixture"}]}
+        return subprocess.CompletedProcess(argv, 0, json.dumps({"session_id": sid, "result": json.dumps(answer)}),
+                                           "")
+
+    with patch.object(__import__("detached_helper"), "find_transcript",
+                      side_effect=lambda sid: os.path.join(transcripts, sid + ".jsonl")):
+        try:
+            return "rows", JB.read_lane_one(root, MOD, sha, tt, ["B1"], {"B1": "works cleanly"}, "opus", runner,
+                                            store)
+        except JB.Refused as exc:
+            return "refused", str(exc)
+
+
+def _tool_result(tool_id, is_error=False):
+    return {"type": "user", "message": {"role": "user", "content": [
+        {"type": "tool_result", "tool_use_id": tool_id, "is_error": is_error, "content": "ok"}]}}
+
+
+def t_lane_one_may_reread_its_own_probe_files():
+    # Replay of Ignition's blind cycle 1 (rm-card-look-ignition-1-89658dca9d63, 2026-12-02): lane 1 had no compiler,
+    # installed one, wrote its probe sources under /tmp/lane1_probe with Write, and read one of them back. The wall
+    # refused those 15 paths, all the judge's own.
+    root, _, _ = _make_mod_repo()
+    probe = tempfile.mkdtemp(prefix="lane1_probe_", dir=_TMP)
+
+    def entries(room):
+        kernel = os.path.join(room, "src/RimMandrake/%s/Kernel.cs" % MOD)
+        out = [_tool_entry("Read", {"file_path": kernel}, "m0")]
+        for n, name in enumerate(("Stubs.cs", "Program.cs", "Probes/Embers.cs")):
+            out.append(_tool_entry("Write", {"file_path": os.path.join(probe, name), "content": "x"}, "w%d" % n))
+            out.append(_tool_result("t_w%d" % n))
+        out.append(_tool_entry("Read", {"file_path": os.path.join(probe, "Probes/Embers.cs")}, "r1"))
+        out.append(_tool_entry("Edit", {"file_path": os.path.join(probe, "Stubs.cs"), "old_string": "x",
+                                        "new_string": "y"}, "e1"))
+        return out
+
+    got, val = _lane_one_reply(root, entries)
+    return ok(got == "rows" and val and val[0]["id"] == "probe",
+              "lane-one-may-reread-its-own-probe-files: a Write of the judge's own probe outside the room, and a "
+              "Read or Edit of the file that it wrote, do not stop lane 1 (%s: %s)" % (got, val))
+
+
+def t_a_wall_stop_names_the_refused_paths():
+    root, _, _ = _make_mod_repo()
+    probe = tempfile.mkdtemp(prefix="lane1_probe_", dir=_TMP)
+    foreign = os.path.join(probe, "left_by_another.cs")
+    open(foreign, "w").write("an earlier run's file")
+    builder_clone = tempfile.mkdtemp(prefix="builder_clone_", dir=_TMP)
+    open(os.path.join(builder_clone, "notes.md"), "w").write("why the builder thinks it is right")
+    cases = {
+        "concept folder": [_tool_entry("Read", {"file_path": os.path.join(root, "design/concepts/%s/version/bars.md"
+                                                                           % MOD)}, "c1")],
+        "builder clone": [_tool_entry("Grep", {"pattern": "why", "path": builder_clone}, "c2")],
+        "ledger": [_tool_entry("Read", {"file_path": os.path.join(root, "design/concepts/%s/ledger/HOLDER.1.jsonl"
+                                                                  % MOD)}, "c3")],
+        "edit of a file it did not write": [_tool_entry("Edit", {"file_path": foreign, "old_string": "a",
+                                                                 "new_string": "b"}, "c4")],
+        "read after a failed write": [_tool_entry("Write", {"file_path": foreign, "content": "x"}, "c5"),
+                                      _tool_result("t_c5", is_error=True),
+                                      _tool_entry("Read", {"file_path": foreign}, "c6")],
+    }
+    results = {}
+    for name, ents in cases.items():
+        got, val = _lane_one_reply(root, lambda room, ents=ents: ents)
+        named = [e["message"]["content"][0]["input"].get("file_path") or e["message"]["content"][0]["input"].get(
+            "path") for e in ents if e["type"] == "assistant"][-1]
+        results[name] = (got == "refused" and named in val and ".jsonl" in val, got, str(val)[:160])
+    return ok(all(r[0] for r in results.values()),
+              "a-wall-stop-names-the-refused-paths: a read of builder evidence outside the room still stops lane 1, "
+              "and the stop names the refused path and the transcript (%s)" % {k: v for k, v in results.items()
+                                                                               if not v[0]})
+
 # ------------------------------------------------------------------ the judge loop (ticket 3)
 def _loop_ref(li, target, fclass="wrong value", observed="returns wrong number on input", cver="sound"):
     return {"clause": li, "observed": observed, "criterion_verdict": cver,
@@ -3070,6 +3155,8 @@ def main(argv=None):
              t_a_picture_look_counts_on_the_build_that_it_saw,
              t_a_fix_that_a_look_has_read_gets_no_fresh_reader_ticket,
              t_a_look_that_read_outside_its_room_is_void,
+             t_lane_one_may_reread_its_own_probe_files,
+             t_a_wall_stop_names_the_refused_paths,
              t_a_pass_ends_the_loop,
              t_a_refusal_needs_its_concrete_case,
              t_the_judge_fixes_a_fault_of_the_mod_test_first,

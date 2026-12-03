@@ -9,6 +9,10 @@ about 12:19 AM PST 2026-12-01 on that item, and of about 12:12 AM on
 `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE` (`design.md` §1 holds each one word for word).
 Merged once with the blind review (`blind_review.md`) on 2026-12-01.
 
+Code: `src/RimMandrake/rimflow/report_cards.py`, `red_dispatch.py`, `left_open_continue.py`, `role_launch.py`,
+`dispatcher.py`, `judge_beside.py`, `overmeasure.py`, `modledger.py`, `fresh_reader.py`, `fast_add.py`,
+`maturation_dispatch.py`, `maturation_autonomy.py` and `control.py`, each as the list below says.
+
 Code that this page names (built by tickets 1 to 6):
 
 - `src/RimMandrake/rimflow/report_cards.py` (new): the cards, the delta, a card completed by a program, the stop
@@ -66,7 +70,8 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 - **a-judge-that-goes-outside-its-room.** The room closes the ways in by what it holds. Where the machine cannot keep
   the judge's unit from reading the builder's clone, a judge that opens a full path outside the room is not stopped.
-  The transcript check after the look names only what a tool call shows.
+  The transcript check after the look names only what a tool call shows. A file that the judge's own Write made
+  counts as the judge's own, wherever it lies, and a Bash command's paths are not read.
 - **a-work-file-that-carries-reasoning.** A comment or a document in the mod that tells the judge why the builder
   thinks the work is right, and a fixer's test that is named for the judge's finding, are read by the next judge as
   part of the work.
@@ -289,6 +294,15 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **a-look-that-read-outside-its-room-is-void.**
   A look whose transcript shows a read of a path outside its room is void: it is taken again, and it is neither a
   pass nor a refusal. (A second detector; the room is the first.)
+- **lane-one-may-reread-its-own-probe-files.**
+  A Write of the look's own session shows the judge nothing, and a file that such a Write made (its tool result is
+  not an error) is the judge's own: a later Read or Edit of it is no read outside the room, wherever it lies. (Replay
+  of Ignition's blind cycle 1 of 2026-12-02: lane 1 found no compiler, installed one and wrote its probes under
+  `/tmp/lane1_probe`, and the wall stopped the look on those 15 paths.)
+- **a-wall-stop-names-the-refused-paths.**
+  A lane-1 read outside the room still stops the look: a read of the mod's concept folder, of the builder's clone or
+  of the ledger, an Edit of a file that the session did not write, and a Read after a Write that failed. The stop
+  names each refused path and the transcript, so the cause can be classed without a second run.
 
 ### The judge loop
 

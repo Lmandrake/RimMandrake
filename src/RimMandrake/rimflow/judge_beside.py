@@ -667,12 +667,14 @@ def check_prepared_blindness(transcript_path, reading_list, work_markers, repo_r
 
 def check_look_transcript_in_room(transcript_path, room, reading_list=(), repo_root=REPO, skip_message_ids=()):
     """Second detector: scan a look's transcript for any Read/tool path outside `room` (ignoring the prepared session's
-    own message ids and reading_list). -> list of offending paths (empty = clean)."""
+    own message ids and reading_list). A Write shows the judge nothing, and a file that its Write made is the judge's
+    own: a later tool call on that file is no read outside the room (Ignition's lane 1 of 2026-12-02 wrote its probes
+    under /tmp). -> list of offending paths (empty = clean)."""
     real_room = os.path.realpath(room)
     allowed_prep = {os.path.realpath(p if os.path.isabs(p) else os.path.join(repo_root, p))
                     for p in (reading_list or ())}
     skip = set(skip_message_ids or ())
-    bad = []
+    bad, own, writes = [], set(), {}
     with open(transcript_path, encoding="utf-8", errors="replace") as fh:
         for line in fh:
             try:
@@ -680,22 +682,30 @@ def check_look_transcript_in_room(transcript_path, room, reading_list=(), repo_r
             except ValueError:
                 continue
             m = o.get("message") if isinstance(o, dict) else None
-            if o.get("type") != "assistant" or not isinstance(m, dict):
+            if not isinstance(m, dict) or not isinstance(m.get("content"), list):
                 continue
-            if m.get("id") in skip:
+            if o.get("type") == "user":
+                for b in m["content"]:
+                    if isinstance(b, dict) and b.get("type") == "tool_result" and not b.get("is_error"):
+                        own.update(writes.pop(b.get("tool_use_id"), ()))
                 continue
-            for b in m.get("content") or ():
+            if o.get("type") != "assistant" or m.get("id") in skip:
+                continue
+            for b in m["content"]:
                 if not isinstance(b, dict) or b.get("type") != "tool_use":
                     continue
-                inp = b.get("input") or {}
+                inp = b.get("input") if isinstance(b.get("input"), dict) else {}
                 for key in ("file_path", "path"):
                     raw = inp.get(key)
                     if not isinstance(raw, str) or not raw.strip():
                         continue
                     cand = raw if os.path.isabs(raw) else os.path.join(real_room, raw)
                     real = os.path.realpath(cand)
+                    if b.get("name") == "Write":
+                        writes.setdefault(b.get("id"), []).append(real)
+                        continue
                     in_room = (real == real_room or real.startswith(real_room + os.sep))
-                    if not in_room and real not in allowed_prep:
+                    if not in_room and real not in allowed_prep and real not in own:
                         bad.append(raw)
     return bad
 
@@ -2020,8 +2030,11 @@ def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store):
         launch = judge_launch_spec(room, "blind_round", model=model)
         argv = [*launch["argv"], "--tools", "Read,Glob,Grep,Write,Edit,Bash"]
         reply = _judge_process(argv, room, launch["env"], prompt, runner, limit=time_budget.LAUNCH_S)
-        if check_look_transcript_in_room(reply["transcript"], room):
-            raise Refused("lane 1 read outside the allowed room")
+        outside = check_look_transcript_in_room(reply["transcript"], room)
+        if outside:
+            raise Refused("lane 1 read outside the allowed room: %s%s (transcript %s)" % (
+                ", ".join(outside[:8]), " and %d more" % (len(outside) - 8) if len(outside) > 8 else "",
+                reply["transcript"]))
         answer = _json_answer(reply)
         rows = answer.get("lane1_rows") if isinstance(answer, dict) else None
         if not isinstance(rows, list) or not rows or any(not isinstance(row, dict) for row in rows):
