@@ -1810,3 +1810,23 @@ Outcome: CLEAN
 - sha: 46ffbcb46cb297ae59a790d406e2ebd511d18947
 - outcome check: holds
 - machine: MT-515497 (slot-1)
+## ORDER17_BATCHES_13_15   2026-12-03 00:43 PST
+- files: src/RimMandrake/Utils/account_end.py, src/RimMandrake/Utils/account_end_mutants.py, src/RimMandrake/Utils/account_plan_machines.py, src/RimMandrake/Utils/account_plan_mutants.py, src/RimMandrake/rimflow/selftest_modledger_version_bars.py
+- result: PROBLEM
+- what: Fresh-read and verified 5 pipeline fixes (unread pct TypeError in account_end, stale plant 38 anchor in account_end_mutants, atomic follows.json + cancelled stops in account_plan_machines, unknown promise refusal in account_plan_mutants, bar.added + LEDGER NOT LEVEL test gap in selftest_modledger_version_bars).
+- landed: branch outside-review/pipeline-o17-batches-13-15 (3bcac8d7013df032ed6c288c55fe66adf99075a8)
+- machine: ./publish refused on 6 Work Desktop macOS-only / pre-existing checks: scene_library_mutants.py, selftest_scene_library.py (/proc pid gone), selftest_detached_reap.py (/proc unlistable), selftest_footer_prose.py (clarify.py symlink absent), selftest_launch_wait_and_deploy.py (/proc pid gone), selftest_pipeline_control.py
+
+## RIMMANDRAKE_READ_FIX_53C957A3F3_WITH_FRESH_EYES   2026-12-03 00:43 PST
+- files: none (the title names no file)
+- result: COULD NOT LOOK
+- what: fresh_reader.py parse_title found no file list or fix commit in the ticket title, so no file could be checked or read.
+- landed: main (log only)
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_6675620973_WITH_FRESH_EYES   2026-12-03 00:43 PST
+- files: none (the title names no file)
+- result: COULD NOT LOOK
+- what: fresh_reader.py parse_title found no file list or fix commit in the ticket title, so no file could be checked or read.
+- landed: main (log only)
+- machine: nothing
