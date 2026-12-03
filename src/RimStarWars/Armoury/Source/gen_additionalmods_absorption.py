@@ -183,10 +183,9 @@ def find_and_copy_texture(tex_path, src_tex_root, seen, missing):
     src_as_dir = os.path.join(src_tex_root, tex_path.replace("/", os.sep))
     n = _copy_sibling_frames(tex_path, None, base_dir, stem)
     if os.path.isdir(src_as_dir):
-        n += _copy_sibling_frames(tex_path, None, src_as_dir, os.path.basename(src_as_dir))
         # a directory-of-frames texPath's siblings live INSIDE that directory,
         # named arbitrarily (not `stem`-prefixed) -- copy every image in it.
-        for fn in os.listdir(src_as_dir):
+        for fn in sorted(os.listdir(src_as_dir)):
             fext = os.path.splitext(fn)[1].lower()
             if fext in (".png", ".jpg", ".jpeg"):
                 d2 = os.path.join(TEX_ROOT, tex_path.replace("/", os.sep), fn)
@@ -222,7 +221,8 @@ def process_pack(label, workshop_id, expected_pkg, subfolders):
     about = os.path.join(workshop_folder, "About", "About.xml")
     if not os.path.isfile(about):
         sys.exit("REFUSING %s: no About.xml at %s" % (label, about))
-    about_txt = open(about, encoding="utf-8-sig").read()
+    with open(about, encoding="utf-8-sig") as f:
+        about_txt = f.read()
     if expected_pkg.lower() not in about_txt.lower():
         sys.exit("REFUSING %s: expected packageId %s not found in %s" % (label, expected_pkg, about))
 
