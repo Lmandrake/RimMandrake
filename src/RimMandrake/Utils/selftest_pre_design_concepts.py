@@ -165,6 +165,23 @@ def t_due_puts_never_offered_first():
         assert got == ["Never late", "Old offer", "New offer", "Fifth"], got
         rc, out = run([PROG, "offered", "no such concept", "--answer", "x", "--store", d])
         assert rc != 0 and "no such concept" in out, "an unknown name was not refused by name: %s" % out
+        # Name with underscore, ## Offers without trailing newline, blank/multiline --answer, and missing conductor dir
+        open(os.path.join(d, "ash.md"), "w", encoding="utf-8").write(
+            concept("RM_Pyrelands ash", "2026-05-02").rstrip("\n") + "\n\n## Offers")
+        rc, out = run([PROG, "offered", "   ", "--answer", "x", "--store", d])
+        assert rc != 0, "blank concept name must fail"
+        rc, out = run([PROG, "offered", "Never late", "--answer", "   ", "--store", d])
+        assert rc != 0 and "answer" in out.lower(), "blank --answer would corrupt His answer field and must be refused: %s" % out
+        rc, out = run([PROG, "offered", "RM_Pyrelands ash", "--answer", "first line\nsecond line", "--store", d])
+        assert rc == 0, "concept Name containing underscore was not matched by offered: %s" % out
+        ash_text = open(os.path.join(d, "ash.md"), encoding="utf-8").read()
+        assert "- %s: first line second line\n" % today in ash_text, "offer dropped after bare ## Offers at EOF: %r" % ash_text[-200:]
+        rc, out = run([PROG, "check", "--store", d])
+        assert rc == 0, "check failed after offered: %s" % out
+        P = lib()
+        missing_con = os.path.join(t, "uncreated_storage", "conductor")
+        s_rc, s_rec = P.sweep(d, missing_con + "/", True, DT.datetime(2026, 12, 2, 12, 0))
+        assert s_rc == 0 and os.path.isfile(os.path.join(missing_con, "log.md")), (s_rc, s_rec)
     finally:
         shutil.rmtree(t)
 
