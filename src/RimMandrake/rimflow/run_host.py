@@ -67,7 +67,7 @@ def in_bench(cmd):
 
 
 def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH", next_act_owner=None, env=(), effort=None,
-         by_program=None, despite_load=None, despite_park=None):
+         by_program=None, despite_load=None, despite_park=None, despite_off=None):
     h = _norm(host)
     if h in LOCAL_NAMES:
         return {"verdict": "LOCAL", "why": "this machine", "argv": []}
@@ -102,6 +102,8 @@ def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH
         launch += ["--despite-load", despite_load]
     if despite_park:    # the host's launcher refuses a hand launch of a parked ticket; the Conductor's reason passes it
         launch += ["--despite-park", despite_park]
+    if despite_off:     # the host's control refuses a launch while `all` is off; the Conductor's reason passes it there
+        launch += ["--despite-off", despite_off]
     if effort:          # else the host's own launcher states its table's level (rimflow/effort.py)
         launch += ["--effort", effort]
     for kv in env or ():

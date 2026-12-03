@@ -509,8 +509,22 @@ heapq io ipaddress itertools json json.decoder json.encoder json.scanner keyword
 pathlib pathlib._os probe_result pwd re re._casefix re._compiler re._constants re._parser reprlib rmpaths
 select selectors signal socket sqlite3 sqlite3.dbapi2 subprocess threading types urllib urllib.parse warnings
 """.split())
-# The one-game-lock boundary caps each fresh query fixture at 850 repository line events.
-_QUERY_LINES = 850
+# Danger: the query's Python work grows until it eats the 100 ms wall bound of a-query-answers-under-100-ms. That wall
+# check reads UNMEASURED on a busy machine (load 11.2 on 18 cores on SteveDesktop, 2026-12-03), so this load-free count
+# stands in for it. A line event of the query's own code costs about 110 ns untraced on quiet SteveDesktop (2026-12-03:
+# control.run_scopes, key and describe, warm, the stdlib lines they call included); 1 us is the conservative cost used.
+# The query's line work may take a tenth of the wall bound: 100 ms / 10 / 1 us = 10,000 line events. The worst measured
+# was 857 (2026-12-03), so new module-level lines in control.py never reach the limit; a loop over the ledger, a folder
+# or the store inside the query does. The limit is set from the danger, never from a high-water mark: the mark plus 10%
+# (850, then 940, then 850 again) refused two publishes of ordinary control.py changes on 2026-12-03
+# (RIMMANDRAKE_NAME_GAME_LOCK_QUERY_LINE_LIMIT_DANGER_AT_ITS_EDGE).
+_QUERY_WALL_MS = 100
+_QUERY_LINE_SHARE = 0.1
+_LINE_EVENT_US = 1.0
+_QUERY_LINES = int(_QUERY_WALL_MS * _QUERY_LINE_SHARE * 1000 / _LINE_EVENT_US)
+# Room for ordinary edits: 500 new module-level statements in the query's imports (control.py, game_lock.py, ...) keep
+# the check green. Danger: a limit at its edge refuses an ordinary edit, as on 2026-12-03 (851 of 850).
+_ORDINARY_GROWTH = 500
 
 
 def _check_query_work(env, cases):
@@ -540,6 +554,9 @@ def _check_query_work(env, cases):
             issues.append("%s calls %s" % (name, ", ".join(sorted(set(work["calls"])))))
         if r.returncode != expected:
             issues.append("%s exit %d, expected %d" % (name, r.returncode, expected))
+    check(worst + _ORDINARY_GROWTH <= _QUERY_LINES,
+          "query work leaves room for ordinary edits (worst %d + %d new statements <= limit %d)"
+          % (worst, _ORDINARY_GROWTH, _QUERY_LINES))
     return check(not issues and worst <= _QUERY_LINES,
                  "query work (worst %d line events, limit %d, %d cases)" % (worst, _QUERY_LINES, len(cases)),
                  ", ".join(issues))

@@ -2252,6 +2252,8 @@ def control_spec(rec, unit, item, model, seat):
         spec["work"] = cenv["RM_CONTROL_WORK"]
     if rec.get("game_mods"):
         spec["mods"] = list(rec["game_mods"])
+    if rec.get("despite_off"):          # the Conductor's pass of `all` off: control admits it by its own act
+        spec["despite_off"] = rec["despite_off"]
     return spec
 
 
@@ -3365,7 +3367,8 @@ def _launch_on_host(args, brief, env, runner, reader):
                            env=["%s=%s" % kv for kv in env.items()], effort=args.effort,
                            by_program=getattr(args, "by_program", None),
                            despite_load=getattr(args, "despite_load", None),
-                           despite_park=getattr(args, "despite_park", None))
+                           despite_park=getattr(args, "despite_park", None),
+                           despite_off=getattr(args, "despite_off", None))
         print("%s: %s" % (pl["verdict"], pl["why"]))
         if pl["verdict"] != "REMOTE":
             return 2 if pl["verdict"] == "REFUSED" else 5
@@ -3497,6 +3500,26 @@ def hand_load_hold(args, reader=None):
         return None, "NOTE: %s %r passed the machine's load line hold. %s" % (ML.FLAG, why, held), {
             "despite_load": why, "load_at_launch": r}
     return held, note, {}
+
+
+def hand_off_pass(args, env=None):
+    """-> (refusal or None, extra fields for the run's record). --despite-off WHY is the Conductor window's (or the
+    owner's) hand launch past a control off of `all` or of the run's family: control admits the run by a `despite_off`
+    act of its own and no switch moves, so no lane starts in a gap (item
+    RIMMANDRAKE_LET_CONDUCTOR_LAUNCH_PAST_ALL_OFF_LANE_LEAKED_TWO). A launched run (RM_ROLE_UNIT), a seat that is not the
+    Conductor's or the owner's, and a program's launch (--by-program) are refused with the flag. Pure but for env."""
+    import principal
+    why = (getattr(args, "despite_off", None) or "").strip()
+    if not why:
+        return None, {}
+    if getattr(args, "by_program", None):
+        return ("REFUSED: --despite-off %r: a program's launch (%s) never passes an off; only the Conductor window's "
+                "hand launch gives this flag" % (why, args.by_program)), {}
+    if principal.who(env=env, seat=getattr(args, "seat", None)) is None:
+        return ("REFUSED: --despite-off %r: a launched run (%s), or a seat that is not the Conductor window or the "
+                "owner, never gives this flag" % (why, (env or os.environ).get("RM_ROLE_UNIT") or "seat %s"
+                                                   % getattr(args, "seat", None))), {}
+    return None, {"despite_off": why}
 
 
 PARK_READER = None      # a test's stand-in for start_check.read_items (-> the ledger's items, or raises)
@@ -3666,6 +3689,10 @@ def main(argv=None):
                    help="a hand launch over the machine's load line (list_dispatch.json machine_load_per_core times the "
                         "cores) is held; WHY starts it anyway, is kept on the run record, and writes one ledger note "
                         "on the item with WHY and the three load readings")
+    a.add_argument("--despite-off", metavar="WHY",
+                   help="a hand launch while `all` (or the run's family) is switched off is refused by control; WHY "
+                        "launches it anyway without moving the switch (the Conductor window or the owner only): control "
+                        "records the pass as a despite_off act, and his holds and every narrow off still refuse it")
     a.add_argument("--next-act-owner", metavar="NAME",
                    help="the program that reads this run's LEFT OPEN: note and decides its next run (list_dispatch: the "
                         "Workshop Pipeline's two-run rule); left_open_continue.py does not continue such a run")
@@ -3724,11 +3751,15 @@ def main(argv=None):
             print(park_held)
             return 2
         env.update(park_env)
+        off_held, off_extra = hand_off_pass(args)
+        if off_held:
+            print(off_held)
+            return 2
         mods_held, mods_extra = hand_game_mods(args, env, reader=once)
         if mods_held:
             print(mods_held)
             return 2
-        park_extra = dict(park_extra, **mods_extra)
+        park_extra = dict(park_extra, **mods_extra, **off_extra)
         if args.host and args.host.strip().lower() not in ("archmagi", "local"):
             return launch_on_host(args, brief, env)
         budget, carried = args.budget_usd, ""

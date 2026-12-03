@@ -2406,6 +2406,74 @@ def t_a_despite_load_launch_notes_the_item_in_the_ledger():
           % (rc5, (rec5 or {}).get("status"), (rec5 or {}).get("despite_load_note")))
 
 
+def t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused():
+    """RIMMANDRAKE_LET_CONDUCTOR_LAUNCH_PAST_ALL_OFF_LANE_LEAKED_TWO: with `all` off, the Conductor window's hand launch
+    with --despite-off WHY carries the pass on its record and into the control spec, control admits it (one
+    despite_off act, no switch moved), and a tick's launch beside it starts nothing. A launched run's and a program's
+    launch with the flag are refused before any start. A launch on another host carries the flag to the host's launcher.
+    Red on the parent: the flag does not exist (argparse exits 2)."""
+    import contextlib
+    import io
+    import control as C
+    import run_host as RH
+    seen = []
+
+    def stand_in(seat, item, brief, mdl, max_s, budget, **kw):
+        seen.append({"item": item, "extra": dict(kw.get("extra") or {})})
+        return 0, "launched (stand-in)"
+    real, real_reader, env_before = DH.launch, DH.PARK_READER, dict(os.environ)
+    DH.launch, DH.PARK_READER = stand_in, (lambda: {})
+    db = os.path.join(TMP, "despite_off_control.db")
+    os.environ.update(RM_CONTROL_DB=db, RM_CONTROL_UNSEEDED="1", AGENT_SEAT="BENCH", RIMFLOW_SEAT="BENCH")
+    why = "the Conductor launches one ticket while the lanes stay off"
+    argv = ["launch", "--seat", "BENCH", "--item", "SOME_ITEM_TO_BUILD", "--brief", "work it", "--model", "sonnet",
+            "--budget-usd", "1", "--env", "RM_CONTROL_WORK=pipeline"]
+
+    def main_out(args):
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                rc = DH.main(args)
+        except SystemExit as e:
+            rc = e.code
+        return rc, buf.getvalue()
+    try:
+        os.environ["RM_ROLE_UNIT"] = "rm-detached-bench-some-helper-1796035934"
+        rc, out = main_out(argv + ["--despite-off", "a helper tries it"])
+        check(rc == 2 and not seen and "launched run" in out, "a helper's launch with --despite-off is refused "
+              "before any start (rc %r: %s)" % (rc, out[-300:]))
+        os.environ.pop("RM_ROLE_UNIT", None)       # the Conductor window launches by hand
+        rc, out = main_out(argv + ["--despite-off", why, "--by-program", "list_dispatch"])
+        check(rc == 2 and not seen and "program" in out, "a program's launch with --despite-off is refused (rc %r: %s)"
+              % (rc, out[-300:]))
+        rc, out = main_out(argv + ["--despite-off", why])
+        check(rc == 0 and len(seen) == 1 and seen[0]["extra"].get("despite_off") == why,
+              "the Conductor's launch with --despite-off goes on and its record carries WHY (rc %r: %s; %r)"
+              % (rc, out[-300:], seen))
+        rec = dict(seen[0]["extra"] if seen else {}, env={})
+        sp = DH.control_spec(rec, "rm-detached-bench-conductor-probe-1", "SOME_ITEM_TO_BUILD", "sonnet", "BENCH")
+        check(sp.get("despite_off") == why, "the control spec carries the pass (%r)" % sp)
+        C.init(db)
+        C.switch("all", True, "his order: the lanes stop", p=db)
+        a = C.admit(sp, p=db)
+        check(a["ok"] and a.get("despite_off_act"), "with all off, control admits the Conductor's launch by its own "
+              "act (%r)" % a)
+        tick = DH.control_spec({"env": {}}, "rm-detached-bench-lane-tick-probe-1", "OTHER_ITEM", "sonnet", "BENCH")
+        t = C.admit(tick, p=db)
+        check(not t["ok"] and "OFF (all" in (t["why"] or ""), "a tick's launch beside it starts nothing (%r)" % t)
+        check([r["scope"] for r in C.switches(p=db)] == ["all"], "no switch moved")
+        facts = {"reachable": True, "claude": True, "account": "x", "picked_account": "x", "push": True,
+                 "launcher": True, "clone": "/home/x/rm/bench", "free_gb": 50}
+        pl = RH.plan("stevedesktop", "SOME_ITEM_TO_BUILD", "/tmp/b.md", facts, budget=1, despite_off=why)
+        cmd = " ".join(pl.get("argv") or [])
+        check(pl["verdict"] == "REMOTE" and "--despite-off" in cmd and "lanes stay off" in cmd,
+              "a launch on SteveDesktop carries --despite-off to the host's launcher (%r)" % pl)
+    finally:
+        DH.launch, DH.PARK_READER = real, real_reader
+        os.environ.clear()
+        os.environ.update(env_before)
+
+
 def main():
     t_holder_checkpoint_reads_its_earlier_dispatch_grant()
     if sys.argv[1:] == ["--cards-only"]:
@@ -2415,11 +2483,16 @@ def main():
         t_a_despite_load_launch_notes_the_item_in_the_ledger()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
         return 1 if FAILS else 0
+    if sys.argv[1:] == ["--despite-off-only"]:
+        t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused()
+        print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+        return 1 if FAILS else 0
     if sys.argv[1:] == ["--host-flags-only"]:
         t_remote_host_launch_refuses_local_only_or_invalid_flags()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
         return 1 if FAILS else 0
     t_live_builder_reloads_under_one_unit()
+    t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused()
     test_clone_shape()
     test_refuse()
     t_a_launch_on_a_missing_clone_takes_a_pool_clone_instead()

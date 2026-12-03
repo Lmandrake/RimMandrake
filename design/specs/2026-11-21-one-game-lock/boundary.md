@@ -114,8 +114,11 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
   Archmagi, 2026-11-24). Guest CPU time also rose to 103-118 ms per query in three failed runs at load 38-48.
   On every run, fresh queries on a warm data-root cache with a free lock, a live holder, and a pipe hold must answer
   with no process starts, network connections, sleeps, unapproved imports or extra file opens or database connections.
-  Those three fixtures also permit up to 850 executed repository line events per query (771 measured on 2026-11-24,
-  with room for small changes). The test prints the worst count, limit and case count. These checks decide on busy WSL.
+  Those three fixtures also permit up to 10,000 executed repository line events per query: a tenth of the 100 ms wall
+  bound at a conservative 1 us per line event (about 110 ns measured on quiet SteveDesktop, 2026-12-03; the worst
+  count was 857). The count stands in for the wall bound when that bound reads UNMEASURED on a busy machine. The test
+  also checks that the worst count plus 500 new statements stays under the limit, so an ordinary edit is never refused.
+  The test prints the worst count, limit and case count. These checks decide on busy WSL.
 - **the-225-am-release-that-left-bridge-who-saying-held.** When a run's holder process has ended with its take still in
   this clone's ledger, `rimflow bridge who` reads FREE and the next `rimflow bridge take` succeeds without `--force`.
   A take still honours his `pipe off game:<g>`, and a control store that cannot be read refuses it as COULD NOT LOOK

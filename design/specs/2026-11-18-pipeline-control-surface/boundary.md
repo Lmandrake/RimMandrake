@@ -125,6 +125,20 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   (DirectSun, `design/concepts/DirectSun/admission_proposal.md`), and the Conductor lifted the switch by hand for design
   text (act ct_000302). Item RIMMANDRAKE_BUILD_DESIGN_ONLY_SWITCH_DESIGNER_STOPS_WITH_BUILDS. Tested by
   `t_a_design_only_switch_admits_the_designer_alone`.
+- **a-conductor-launch-passes-all-off-by-its-own-act.** A launch spec that carries `despite_off` (the Conductor's
+  WHY, from `detached_helper.py launch --despite-off`) passes the control-layer off of `all` and of the run's own family
+  at admission, at the start check and at a later off's cancel (`despite_off_passes`). Admission writes one act of kind
+  `despite_off` on `unit:<unit>` that names the offs it passed; no switch moves, so a tick's launch beside it is still
+  refused. His owner hold, the one-mod rule and every narrow off (a mod, a game, an item, a unit, a stage, a role) still
+  refuse it. Admission refuses a `despite_off` spec from a launched run (`RM_ROLE_UNIT` set). Why: a hand launch was
+  refused by `all` off (2026-11-29 12:03 PM PST), so the Conductor switched `all` on, launched and switched it off, and
+  in those two gaps the ticket lane started two runs his order had stopped. Item
+  RIMMANDRAKE_LET_CONDUCTOR_LAUNCH_PAST_ALL_OFF_LANE_LEAKED_TWO. The launcher's half: `detached_helper.py launch
+  --despite-off "<why>"` from the Conductor window (or the owner) keeps WHY on the run's record and hands it to control
+  in the launch spec (`hand_off_pass`, `control_spec`); a launch on another host carries the flag to that host's
+  launcher (`run_host.plan`); a launched run (`RM_ROLE_UNIT`), another seat, or a program's launch (`--by-program`)
+  with the flag is refused before any start (`t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused` in
+  `src/RimMandrake/rimflow/selftest_detached_helper.py`). Tested by `t_a_conductor_launch_passes_all_off_by_its_own_act`.
 - **one-admission-point.** Every pipeline launch site goes through `launch_unit`, and a site that does not turns the
   selftest red. Tested by `t_sites`.
 - **his-hold-refuses-launch.** A launch that names a mod he holds is refused, with his words, until he or the Conductor lifts it.

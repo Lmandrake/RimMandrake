@@ -3005,6 +3005,72 @@ def t_a_design_only_switch_admits_the_designer_alone():
           C.run_state(k["run"]))
 
 
+def _as(role_unit):
+    """-> a context in which the admitting process is a launched run (role_unit set) or a window (None)."""
+    import contextlib
+
+    @contextlib.contextmanager
+    def ctx():
+        before = os.environ.get("RM_ROLE_UNIT")
+        if role_unit:
+            os.environ["RM_ROLE_UNIT"] = role_unit
+        else:
+            os.environ.pop("RM_ROLE_UNIT", None)
+        try:
+            yield
+        finally:
+            if before is None:
+                os.environ.pop("RM_ROLE_UNIT", None)
+            else:
+                os.environ["RM_ROLE_UNIT"] = before
+    return ctx()
+
+
+def t_a_conductor_launch_passes_all_off_by_its_own_act():
+    """Item RIMMANDRAKE_LET_CONDUCTOR_LAUNCH_PAST_ALL_OFF_LANE_LEAKED_TWO: with `all` off, a launch whose spec carries the
+    Conductor's despite_off WHY is admitted and starts, and the pass is one control act; no switch moves, so a tick's
+    launch beside it is refused. A launched run's despite_off is refused; his owner hold and a narrow off (a mod, a game)
+    still refuse it. Red on the parent (despite_off is not read: the Conductor's launch is refused by `all`)."""
+    fresh()
+    C.switch("all", True, "his order: the lanes stop")
+    why = "the Conductor's hand launch of one ticket while the lanes stay off"
+    with _as(None):
+        a = C.admit(spec("rm-detached-bench-conductor-probe-1", family="detached", despite_off=why))
+    check(a["ok"], "with all off, the Conductor's launch with despite_off is admitted", a)
+    check(a["ok"] and C.condition(a["run"])[0] == 0, "and its start check passes",
+          a["ok"] and C.condition(a["run"]))
+    acts = [dict(x) for x in C._q("SELECT * FROM acts WHERE kind='despite_off'")]
+    check(acts and len(acts) == 1 and acts[0]["scope"] == "unit:rm-detached-bench-conductor-probe-1"
+          and acts[0]["why"] == why and "all" in acts[0]["before"], "the pass is one control act naming the unit, "
+          "its why and the off it passed", acts)
+    with _as(None):
+        t = C.admit(spec("rm-detached-bench-lane-tick-probe-1", family="detached"))
+    check(not t["ok"] and "OFF (all" in (t["why"] or ""), "a tick's launch beside it is still refused by all", t)
+    check([r["scope"] for r in C.switches()] == ["all"], "the all switch is still live: no switch moved",
+          [dict(r) for r in C.switches()])
+    with _as("rm-detached-bench-some-helper-1796035934"):
+        h = C.admit(spec("rm-detached-bench-helper-probe-1", family="detached", despite_off="a helper tries it"))
+    check(not h["ok"] and "launched run" in (h["why"] or ""), "a launched run's despite_off is refused", h)
+    C.switch("mod:Graffiti", True, "his hold", layer="owner", said="hold Graffiti")
+    with _as(None):
+        o = C.admit(spec("rm-detached-bench-conductor-probe-2", family="detached", mod="Graffiti", despite_off=why))
+    check(not o["ok"] and "HELD BY OWNER" in (o["why"] or ""), "his owner hold is never passed", o)
+    C.switch("mod:Cauldron", True, "the Conductor's off of one mod")
+    with _as(None):
+        m = C.admit(spec("rm-detached-bench-conductor-probe-3", family="detached", mod="Cauldron", despite_off=why))
+    check(not m["ok"] and "mod:Cauldron" in (m["why"] or ""), "a narrow off (one mod) is not passed", m)
+    C.switch("family:detached", True, "the detached family off")
+    with _as(None):
+        f = C.admit(spec("rm-detached-bench-conductor-probe-4", family="detached", despite_off=why))
+    check(f["ok"], "the run's own family off is passed like all", f)
+    q = None
+    with _as(None):
+        q = C.admit(spec("rm-detached-bench-conductor-probe-5", family="detached", despite_off=why))
+    C.switch("all", True, "off again")
+    check(q["ok"] and C.run_state(q["run"])["state"] == "admitted",
+          "an admitted despite_off run is not cancelled by a later all off", q["ok"] and C.run_state(q["run"]))
+
+
 def _stale_clone(name):
     """-> (clone root, its control.py): a role clone whose rimflow is this one, except a control.py that predates the
     design-only allowance (design_passes always False: the grammar before f7ed85ef64)."""
@@ -3103,7 +3169,8 @@ def main():
               t_next_fits_a_screen, t_deadline_is_wall_clock, t_undo_disarms_escalation, t_an_unseeded_mod_can_be_switched_off,
               t_an_off_over_a_live_switch_names_the_one_it_replaces,
               t_a_test_process_starts_no_real_unit, t_a_test_process_never_writes_the_real_ledger,
-              t_a_write_now_order_says_write_then_end):
+              t_a_write_now_order_says_write_then_end,
+              t_a_conductor_launch_passes_all_off_by_its_own_act):
         print("== %s" % t.__name__)
         try:
             t()

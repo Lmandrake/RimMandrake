@@ -624,11 +624,31 @@ def design_passes(r, spec):
             and (spec or {}).get("family") == "role" and (spec or {}).get("role") in DESIGNER_ROLES)
 
 
+# The Conductor's pass of a broad off (item RIMMANDRAKE_LET_CONDUCTOR_LAUNCH_PAST_ALL_OFF_LANE_LEAKED_TWO): a hand launch
+# was refused by `all` off (2026-11-29 12:03 PM PST), so the Conductor switched `all` on, launched and switched it off;
+# in those two gaps the ticket lane started two runs his order had stopped. A launch spec that carries `despite_off`
+# (the Conductor's WHY: `detached_helper.py launch --despite-off`) passes the control-layer off of `all` and of its own
+# family, and no switch moves. His owner hold, the one-mod rule and every narrow off (a mod, a game, an item, a unit, a
+# stage, a role) still refuse it. A launched run (RM_ROLE_UNIT set) that gives it is refused at admission.
+def despite_off_passes(r, spec):
+    """-> True when switch row `r` is a control off of `all` or of the run's own family and `spec` carries the
+    Conductor's despite_off WHY. Pure."""
+    why = (spec or {}).get("despite_off")
+    return (isinstance(why, str) and bool(why.strip()) and r["layer"] == "control"
+            and r["scope"] in ("all", "family:%s" % (spec or {}).get("family")))
+
+
+def run_passes(r, spec):
+    """-> True when an allowance of the run lets it through switch row `r` (design-only, or the Conductor's
+    despite_off). Pure."""
+    return design_passes(r, spec) or despite_off_passes(r, spec)
+
+
 def blocking_run(c, spec, now=None):
-    """-> blocking() over a run's scopes, less the rows whose design-only allowance lets this run through, then the
-    one-mod rule's row (one_mod_rule.not_advancing: layer `rule`, its why is its text) when the run is game work of a
-    mod that is not on the advancing list."""
-    rows = [r for r in blocking(c, run_scopes(spec), now) if not design_passes(r, spec)]
+    """-> blocking() over a run's scopes, less the rows whose design-only allowance or despite_off pass lets this run
+    through, then the one-mod rule's row (one_mod_rule.not_advancing: layer `rule`, its why is its text) when the run
+    is game work of a mod that is not on the advancing list."""
+    rows = [r for r in blocking(c, run_scopes(spec), now) if not run_passes(r, spec)]
     import one_mod_rule     # the one reader of "may game work of this mod start now" (his ruling of 2026-12-02)
     rule = one_mod_rule.not_advancing(c, spec)
     return rows + [rule] if rule else rows
@@ -742,7 +762,7 @@ def _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p
                       (scope, layer, why.strip(), row_said, row_date, until, a["id"],
                        a["at_pacific"], a["who"], row_extra))
             row = c.execute("SELECT * FROM switches WHERE scope=? AND layer=?", (scope, layer)).fetchone()
-            cancelled = _cancel_in_scope(c, scope, why, now, keep=lambda sp: design_passes(row, sp))
+            cancelled = _cancel_in_scope(c, scope, why, now, keep=lambda sp: run_passes(row, sp))
         else:
             if layer == "control" or old:
                 stop_scope = ("hold:" + scope.removeprefix("mod:")) if layer == "owner" else scope
@@ -1875,6 +1895,10 @@ def admit(spec, p=None, now=None):
         raise S.SettingUnreadable(f"{names}: {e}") from e
     for x in dict.fromkeys(reaped):     # after the commit: a dead holder's look released is a metered fault
         _fault_alarm(x, p)
+    if out.get("ok") and spec.get("despite_off_act"):  # the pass is an act: the snapshot carries it like a switch
+        out["despite_off_act"] = spec["despite_off_act"]
+        import control_snapshot as SNAP
+        SNAP.notify_act(p)
     return out
 
 
@@ -1884,6 +1908,9 @@ def _admit(spec, now, p, reaped):
         if spec.get("settings"):
             import control_settings as S
             why = S.admission_refusal(c, spec["settings"])
+        if not why and spec.get("despite_off") and (os.environ.get("RM_ROLE_UNIT") or "").strip():
+            why = ("despite_off is the Conductor window's: a launched run (RM_ROLE_UNIT=%s) never passes an off"
+                   % os.environ["RM_ROLE_UNIT"].strip())
         if not why:
             rows = blocking_run(c, spec, now)
             why = (rows[0]["why"] if rows[0]["layer"] == "rule" else describe(rows[0])) if rows else None
@@ -1922,6 +1949,12 @@ def _admit(spec, now, p, reaped):
         if replaced:
             c.execute("DELETE FROM runs WHERE id=?", (replaced,))
             _release(c, "run=?", (replaced,), "replaced by its re-admission %s" % rid, now)
+        passed = [x for x in blocking(c, run_scopes(spec), now) if despite_off_passes(x, spec)]
+        if passed:      # the pass is a control act of its own, in the digest like every act; no switch moves
+            a = _act(c, "despite_off", "unit:" + spec["unit"], {"passed": [{"scope": x["scope"], "act": x["act"]}
+                                                                          for x in passed]},
+                     {"admitted": rid}, spec["despite_off"], now=now)
+            spec["despite_off_act"] = a["id"]
         r = rev(c)
         _ensure_pid_identity(c, "runs")
         identity = _pid_identity(os.getpid())
