@@ -16,10 +16,23 @@ def t_shape_pause_test_catches_a_start():
     import selftest_list_dispatch as tests
 
     dispatch = tests.LD()
-    with patch.object(tests, "FAILS", []), contextlib.redirect_stdout(io.StringIO()):
+    hosts = {"Archmagi", "SteveDesktop"}
+    pause_off_starts = set()
+    run = tests.run
+
+    def read_shape_plan(items, *, cfg, **kwargs):
+        rows, starts, state = run(items, cfg=cfg, **kwargs)
+        shape = rows.get("SHAPE", {})
+        if cfg["claude_pause"]["on"] is False and starts == ["SHAPE"] and shape.get("intake"):
+            pause_off_starts.add(shape.get("host") or "Archmagi")
+        return rows, starts, state
+
+    with patch.object(tests, "run", read_shape_plan), patch.object(tests, "FAILS", []), \
+            contextlib.redirect_stdout(io.StringIO()):
         tests.t_the_claude_pause_holds_starts_on_both_hosts()
         failures = tests.FAILS
     assert not failures, "\n".join(failures)
+    assert pause_off_starts == hosts, f"Expected pause-off Shape starts on both hosts, got {sorted(pause_off_starts)}"
 
     source = inspect.getsource(dispatch._decide)
     guard = '        if claude_hold:\n            put("off", claude_hold)'
@@ -34,7 +47,7 @@ def t_shape_pause_test_catches_a_start():
         failures = tests.FAILS
     expected = {
         f"{host} plans no Claude Shape start with the hold on (['SHAPE'])"
-        for host in ("Archmagi", "SteveDesktop")
+        for host in hosts
     }
     assert set(failures) == expected, f"Expected the two planted Shape starts to fail, got {failures}"
     print("PASS: unmodified pause cases pass, and the planted Shape start fails on both hosts")

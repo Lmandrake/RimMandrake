@@ -249,11 +249,13 @@ def t_incidental_mod_mentions_do_not_hold_whole_jobs():
     repair = "RIMMANDRAKE_FIX_ART_REFUSAL_LINKED_TO_FLOWWORKS"
     mod_home = "RIMMANDRAKE_FIX_MOD_WITH_EXPLICIT_HOME"
     mod_path = "RIMMANDRAKE_FIX_MOD_FROM_PIPELINE_HOME"
+    mod_heading = "RIMMANDRAKE_FIX_MOD_WITH_SINGLE_HEADING"
     titles = {
         fish: "Draw front and back views of five creatures",
         repair: "The work router refused a creature art ticket as FlowWorks work",
         mod_home: "Fix a definition in the mod",
         mod_path: "Fix a definition from the Workshop queue",
+        mod_heading: "FlowWorks: Fix a definition",
     }
     events = [dict(event="file", seat="BENCH", id=iid, title=title, kind="task", needs="offline",
                    ts=model.stamp(NOW - 100), **{"for": "BENCH"}) for iid, title in titles.items()]
@@ -279,7 +281,8 @@ def t_incidental_mod_mentions_do_not_hold_whole_jobs():
         for iid in (fish, repair):
             facts = CL.hand_facts(iid, NOW)
             assert whole_jobs.refusal(facts, iid, "codex", NOW) is None, (iid, facts)
-        for iid in (mod_home, mod_path):
+        Path(directory, mod_heading + ".md").write_text("Fix a definition.")
+        for iid in (mod_home, mod_path, mod_heading):
             facts = CL.hand_facts(iid, NOW)
             why = whole_jobs.refusal(facts, iid, "codex", NOW)
             assert why and "HELD BY OWNER: FlowWorks" in why, (iid, why)
