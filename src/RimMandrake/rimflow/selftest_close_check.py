@@ -129,7 +129,7 @@ def t_the_window_starts_before_the_last_reading_and_never_after_it():
     chk({r["item"] for r in res["substance"]} == {"IN"}, "the window's edge")
 
 
-def _run(events, argv, fail=0, git_dir=None):
+def _run(events, argv, fail=0, git_dir=None, now=None):
     calls = []
 
     def reopen(iid, sha, flags, reading):
@@ -137,7 +137,7 @@ def _run(events, argv, fail=0, git_dir=None):
         return fail, "refused: " + "x" * 600 + " repair the same item (reopen refused)" if fail else "ok"
     out = io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-        rc = CC.main(argv, fx={"events": lambda: events, "reopen": reopen, "now": NOW, "repo": git_dir or X["repo"],
+        rc = CC.main(argv, fx={"events": lambda: events, "reopen": reopen, "now": now or NOW, "repo": git_dir or X["repo"],
                                "states": lambda evs: {e["id"]: "done" for e in evs if e.get("event") == "close"},
                                "unearned": lambda evs, since: {"unearned": 1, "of": 4}})
     return rc, calls, out.getvalue()
@@ -193,12 +193,23 @@ def t_fresh_says_stale_missing_and_unreadable_apart():
 
 def t_a_run_whose_reopen_failed_says_so():
     p = os.path.join(X["top"], "r4.json")
-    rc, calls, out = _run([close("BAD", "deadbeef" * 5)], ["run", "--apply", "--reading", p], fail=3)
+    evs = [close("BAD", "deadbeef" * 5, t=NOW - 10 * 86400)]
+    rc, calls, out = _run(evs, ["run", "--apply", "--reading", p], fail=3)
     d = json.load(open(p))
     chk(rc == 1 and d["reopened"] == [] and d["reopen_failed"][0]["item"] == "BAD" and "refused" in d["reopen_failed"][0]["why"],
         "a refused fail run is named and the run exits 1")
     chk(d["reopen_failed"][0]["why"] == "exit 3: refused: " + "x" * 600 + " repair the same item (reopen refused)",
         "the reopen reading keeps the whole refusal")
+    # next daily run: BAD closed > OVERLAP_S before run 1's until, yet its failed reopen keeps the window back so it is retried
+    rc2, calls2, _ = _run(evs, ["run", "--apply", "--reading", p], fail=0, now=NOW + 86400)
+    d2 = json.load(open(p))
+    chk(rc2 == 0 and calls2 == [("BAD", "deadbeef" * 5, ("sha_not_on_main",))] and d2["reopened"] == ["BAD"]
+        and d2["reopen_failed"] == [],
+        "a failed reopen keeps the window start back until a later run reopens it (calls=%s, reopened=%s)"
+        % (calls2, d2["reopened"]))
+    # once reopen_failed is empty, the following run advances its window normally
+    chk(CC.window_start(d2) == (NOW + 86400) - CC.OVERLAP_S,
+        "after the retry succeeds, the window advances to until - OVERLAP_S")
 
 
 def main():
