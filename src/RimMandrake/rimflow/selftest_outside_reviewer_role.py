@@ -15,7 +15,7 @@ read, nothing written):
   commands    each `python3 -c` one-liner of the page compiles, and each module attribute it calls exists
   reaches     the lander never lands a digest or an audit by itself: their output paths are not records-only, so the
               Conductor reads each before it lands (CLAUDE.md §Nothing reaches the owner unread)
-  probe       a page with one kind's Stop line removed is red (the instrument can see)
+  probes      removing the digest's Stop line or the scan's output path makes the page fail
 Exit 0 all pass; 1 a check failed.
 """
 import ast
@@ -70,7 +70,9 @@ def problems(text):
             if not field(secs[k], f):
                 out.append("%s: no `- %s:` line" % (k, f))
         o = field(secs[k], "Output") or ""
-        if not re.search(r"`[\w./<>-]+/[\w./<>-]+`", o) or "outside-review/" not in o:
+        path = re.search(r"`(?!outside-review/)[\w./<>-]+/[\w./<>-]+`", o)
+        branch = re.search(r"`outside-review/[^`]+`", o)
+        if not path or not branch:
             out.append("%s: the Output line names no repo path and branch outside-review/" % k)
     return out
 
@@ -134,6 +136,14 @@ def main():
               "probe: a page with the digest's Stop line removed is red")
     else:
         check(False, "probe: no digest section to plant a fault in")
+
+    scan_output = field(secs.get("scan of unread pipeline files", ""), "Output")
+    if scan_output:
+        planted = text.replace("- Output: " + scan_output, "- Output: branch `outside-review/scan`", 1)
+        check(any(p.startswith("scan of unread pipeline files: the Output line") for p in problems(planted)),
+              "probe: a scan Output line with only its branch is red")
+    else:
+        check(False, "probe: no scan Output line to plant a fault in")
 
     print("%d FAIL" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0

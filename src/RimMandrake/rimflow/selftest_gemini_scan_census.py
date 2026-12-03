@@ -113,6 +113,18 @@ def t_only_tracked_matched_files_count():
     check(last_line(out) == "RESULT: 1 left of 1 matched",
           "only-tracked-matched-files-count: unmatched and untracked files are out", out)
 
+    # A merge can leave several index entries for the same tracked path.
+    oid = subprocess.check_output(["git", "-C", root, "rev-parse", ":pipe/a.py"], text=True,
+                                  timeout=CALL_S).strip()
+    index = "0 " + "0" * len(oid) + "\tpipe/a.py\n"
+    index += "".join("100644 %s %d\tpipe/a.py\n" % (oid, stage) for stage in (1, 2, 3))
+    subprocess.run(["git", "-C", root, "update-index", "--index-info"], input=index, text=True,
+                   check=True, timeout=CALL_S)
+    rc, out, err = run(root, "--list")
+    left = [line for line in out.splitlines() if line.startswith("pipe/")]
+    check(rc == 1 and last_line(out) == "RESULT: 1 left of 1 matched" and left == ["pipe/a.py"],
+          "only-tracked-matched-files-count: an unmerged path counts once", (rc, out, err))
+
 
 def t_zero_left_is_exit_zero():
     a = b"a\n"

@@ -73,7 +73,7 @@ def census(root, exts=None):
         globs = shared_lists.need_pipeline_tests(root)["pipeline_files"]
     except shared_lists.Unreadable as e:
         raise CouldNotLook("the pipeline file globs: %s" % e)
-    matched = sorted(f for f in tracked(root) if any(fnmatch.fnmatch(f, g) for g in globs))
+    matched = sorted({f for f in tracked(root) if any(fnmatch.fnmatch(f, g) for g in globs)})
     if exts is not None:
         matched = [f for f in matched if ext_of(f) in exts]
     try:
