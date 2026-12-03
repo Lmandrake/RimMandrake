@@ -60,32 +60,39 @@ REMOTE_ROWS = "/mnt/d/ClaudeWork/rimmandrake/scratch/species_heads"
 # base classes whose skin-shader override goes when their species is redrawn (the head then takes the body's skin)
 SKIN_BASES = ("RimMandrake_TogrutaHeadBase", "RimMandrake_DathomirianHeadBase")
 
-COMMON = ("A RimWorld humanlike HEAD texture for the game's head layer: the head alone, cut off cleanly under the jaw "
-          "with no neck or shoulders, and with no hair, hat or clothing (the game draws those on top). Painted in "
-          "neutral greyscale values only, light skin as near-white and shading as soft mid greys, with every surface "
-          "free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the "
+COMMON = ("A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower "
+          "edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge "
+          "is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in "
+          "neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free "
+          "of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the "
           "square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the "
-          "upper left; natural matte skin texture.")
+          "upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built "
+          "from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, "
+          "cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen.")
 SPECIES = {
     "Togruta": dict(canon="togruta", ref="wookieepedia_infobox_shaakti.jpg", text=(
-        "The head of a Togruta: a near-human face with human eyes and mouth, greyish lips, no visible nose bridge and "
-        "no external ear; the skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate "
+        "The head of a Togruta: a near-human face with human eyes and mouth and greyish lips; a small, flat nose "
+        "whose bridge lies level with the cheeks and brow, so the profile runs from brow to nose tip as one shallow "
+        "slope; no external ear; the skull is a smooth, bare, rounded dome, because the montrals and lekku are a separate "
         "layer drawn over it. White facial pigment patterns show as near-white value shapes on a light grey face.")),
     "Twilek": dict(canon="twilek", ref="wookieepedia_oola.jpg", text=(
         "The head of a Twi'lek: a near-human face with human eyes with visible whites, a human nose, mouth and lips; "
         "two smooth lekku (thick head-tails) grow from the back of the skull, thick as a forearm at the base, and "
-        "taper steadily to blunt points as they fall down behind and beside the face; the lekku are the same value as "
-        "the face skin. A smooth hairless skull and no horns.")),
+        "taper steadily to blunt points that end a little below the jaw line, framing the face; the lekku are the "
+        "same value as the face skin. A smooth hairless skull and no horns.")),
     "Duros": dict(canon="duros", ref=None, text=(
         "The head of a Duros: a tall smooth bald cranium that swells upward and backward well past a human skull and "
         "narrows to a small pinched chin, an inverted-teardrop head; large almond eyes set wide and angled under "
-        "hooded lids, painted as the darkest values of the face with a bright catch-light; a flat face with only a "
-        "slight vertical ridge where a nose would be; a lipless narrow downturned slit mouth; smooth skin.")),
+        "heavy hooded lids, each with a lighter mid-grey iris filling most of the almond, a thin dark horizontal slit "
+        "pupil and a small bright catch-light; a flat, nearly featureless mid-face with only a faint low vertical "
+        "ridge between the eyes and a shallow hollow under each eye, with no nose tip and no nostrils; a lipless "
+        "narrow downturned slit mouth; smooth skin.")),
     "Bothan": dict(canon="bothan", ref=None, text=(
         "The head of a Bothan: fully furred, with a forward-projecting canine muzzle ending in a dark nose; tall, "
         "narrow, sharply pointed ears standing up and outward from the top of the skull, about a third of the head's "
-        "height; small dark eyes; a short mane of longer fur falling from the crown and a beard of facial fur along "
-        "the jaw and chin; fur with visible direction and length, lighter on the muzzle and throat.")),
+        "height; small dark eyes; a long mane growing from the crown and flowing in locks down both sides and the back of "
+        "the head to below the jawline, a separate mass from the beard, which is a tuft of facial fur on the jaw and "
+        "chin; fur with visible direction and length, lighter on the muzzle and throat.")),
     "Gungan": dict(canon="gungan", ref=None, text=(
         "The head of a Gungan: a long, broad, flattened duckbill muzzle projecting well forward of the skull; two eye "
         "pods on short stalks rising from the top of the skull, above and behind the bill; long leathery strap-like "
@@ -298,7 +305,10 @@ def judge_fix(run: str, subject: str) -> str:
             except ValueError:
                 continue
             if d.get("subject") == subject and d.get("regen"):
-                req = d["regen"].get("request") or ""
+                r = d["regen"].get("request") or ""
+                # the runner's request is a structured edit list (rm-art-eval/regen@v1) or, from the code gate, text
+                req = (" ".join(e.get("change", "") for e in r.get("edits", []) if e.get("change"))
+                       if isinstance(r, dict) else str(r))
     return req
 
 
@@ -333,13 +343,16 @@ def cmd_file(a) -> int:
     rows = [row_for(s, a.round, a.from_run) for s in todo]
     # a reference row repaints each facing from its own donor facing: expand {facing} per row (fill_queue takes one
     # reference per row), so the attachment files one row per facing
+    want = tuple(a.facings.split(",")) if a.facings else FACINGS
     flat = []
     for r in rows:
         if "{facing}" in r.get("reference", ""):
-            for f in FACINGS:
+            for f in want:
                 flat.append(dict(r, id=f"{r['id']}_{f}", facings=[], reference=r["reference"].format(facing=f),
                                  install_to=r["install_to"].format(facing=f)))
         else:
+            if want != FACINGS:      # a fresh head is one east master + derived views: refile the whole set
+                raise SystemExit("--facings applies to a repainted attachment only; a head refiles every facing")
             flat.append(r)
     name = f"rows_v{a.round}_{len(flat)}.json"
     local = data() / name
@@ -430,6 +443,13 @@ def fit_set(s: dict, files: dict, out: Path) -> dict:
     cmd = [sys.executable, str(HERE / "fit_head_canvas.py"), "fit", "--stem", stem, "--out", str(out),
            str(files["south"]), str(files["east"]), str(files["north"])]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)   # hang guard: a fit is ~2 s
+    viol = re.findall(r"^\s*! (.+)$", r.stdout, re.M)
+    m = re.fullmatch(r"east side skull wider than front: ([\d.]+) \(limit ([\d.]+)\)", viol[0]) if len(viol) == 1 else None
+    if m:       # the one fit the tool offers for a profile a little wider than the front: a horizontal squeeze
+        k = round(float(m.group(2)) * 0.99 / float(m.group(1)), 3)
+        if k >= 0.93:                                      # fit_head_canvas.SQUEEZE_MIN: below it, repaint
+            r = subprocess.run(cmd + ["--squeeze-x", f"east={k}"], capture_output=True, text=True, timeout=300)
+            print(f"  fit {stem}: east squeezed x{k}")
     print(f"  fit {stem}: rc {r.returncode} " + " | ".join(r.stdout.strip().splitlines()[-4:]))
     res = {f: str(out / f"{stem}_{f}.png") for f in FACINGS}
     if not all(Path(p).is_file() for p in res.values()):
@@ -468,6 +488,10 @@ def canon_card(s: dict) -> dict | None:
                        f"values, template head item 4) {line}")
         else:
             must.append(line)
+    if s["species"] in ("Twilek", "Gungan") and s["module"] == "head":
+        lim.append("(head canvas) an appendage may hang only about a quarter of a head below the chin "
+                   "(src/RimMandrake/Utils/art/head_envelope.json appendage_below_chin_max): lekku or haillu longer than "
+                   "that cannot be drawn on the head layer, so their canon length down the back or chest is not shown")
     return dict(c, must_show=must, engine_limits=lim)
 
 
@@ -495,8 +519,15 @@ def cmd_spec(a) -> int:
     bad = 0
     vanilla = d / "vanilla"
     for s in by_subject(a.subjects):
-        ids = job_ids(s, a.round)
-        raw = {f: rend / f"{j}.png" for f, j in ids.items()}
+        ids, raw = {}, {}
+        for f in FACINGS:          # the newest render of each facing at or below the round (a refiled facing)
+            for rnd in range(a.round, 0, -1):
+                j = job_ids(s, rnd)[f]
+                if (rend / f"{j}.png").is_file():
+                    ids[f], raw[f] = j, rend / f"{j}.png"
+                    break
+            else:
+                ids[f], raw[f] = job_ids(s, a.round)[f], rend / f"{job_ids(s, a.round)[f]}.png"
         if not all(p.is_file() for p in raw.values()):
             print(s["subject"], "NOT READY: renders missing", [f for f, p in raw.items() if not p.is_file()])
             bad += 1
@@ -667,6 +698,7 @@ def main(argv=None) -> int:
         p.add_argument("subjects", nargs="*")
         if name == "file":
             p.add_argument("--from-run")
+            p.add_argument("--facings", help="comma list: refile these facings only (an attachment)")
             p.add_argument("--dry-run", action="store_true")
         p.set_defaults(fn=fn)
     j = sub.add_parser("judge")
