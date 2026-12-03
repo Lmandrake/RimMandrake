@@ -37,7 +37,7 @@ namespace RimMandrake.EnvironmentalHazards
 
         // BENCH's own note on this item: "card 2 may adjust the exposure
         // predicate — build the predicate as one swappable method." This is
-        // that method: everything above (the tick loop, the filth sweep)
+        // that method: everything below (the tick loop, the filth sweep)
         // calls ONLY this delegate to ask "is this thing exposed to
         // acceleration", never re-derives the walled+roofed test itself. A
         // future card swaps the predicate here and nothing else changes.
@@ -48,6 +48,16 @@ namespace RimMandrake.EnvironmentalHazards
         // at all.
         public static Func<Thing, bool> IsExposedToAcceleration = DefaultIsExposed;
 
+        // The things of the period in hand: a copy of map.listerThings.AllThings taken at the first tick of the period
+        // that this component sees, swept a stride of it a tick (RM_RotSweepKernel). Before
+        // RIMMANDRAKE_ISOLATE_GAME_FREEZES_SMALLEST_LIST_BEYOND_ONE_MOD the whole map was swept in the one tick where
+        // TicksGame % TickInterval == 0: 185-475 ms on an RM_TheRot quicktest of 41,460 things (live, 2026-12-03). Each
+        // thing is still handled once a period, with the same TickInterval's worth of extra rot. Not saved: after a load,
+        // or when the switch comes on, the copy is taken at once and the slices of the phases already gone are skipped
+        // for that one period (at most one TickInterval of lag, as above).
+        private readonly List<Thing> sweep = new List<Thing>();
+        private int sweepPeriod = -1;
+
         public RM_MapComponent_AcceleratedRot(Map map)
             : base(map)
         {
@@ -57,87 +67,93 @@ namespace RimMandrake.EnvironmentalHazards
         {
             base.MapComponentTick();
 
-            if (!RM_EnvironmentalHazardsSettings.acceleratedRotEnabled)
-            {
-                return;
-            }
-
-            if (RM_KitFronts.Extension<RM_AcceleratedRotExtension>(map.Biome) == null
+            if (!RM_EnvironmentalHazardsSettings.acceleratedRotEnabled
+                || RM_KitFronts.Extension<RM_AcceleratedRotExtension>(map.Biome) == null
                 || !RM_KitFronts.Enabled("acceleratedRot", map.Biome))
             {
+                if (sweep.Count > 0)
+                {
+                    sweep.Clear();      // let go of the things while the sweep is off
+                }
+                sweepPeriod = -1;
                 return;
             }
 
             int tick = Find.TickManager.TicksGame;
-            if (tick % TickInterval != 0)
+            int period = tick / TickInterval;
+            if (period != sweepPeriod)
+            {
+                sweep.Clear();
+                sweep.AddRange(map.listerThings.AllThings);
+                sweepPeriod = period;
+            }
+
+            int count = sweep.Count;
+            for (int i = RM_RotSweepKernel.First(count, tick - period * TickInterval, TickInterval); i < count; i += TickInterval)
+            {
+                Thing t = sweep[i];
+                if (t == null || t.Destroyed || !t.Spawned || t.Map != map)
+                {
+                    continue;   // gone, carried or moved off this map since the copy was taken
+                }
+
+                if (t is Filth filth)
+                {
+                    ThinIfOutdoors(filth);
+                }
+                else
+                {
+                    AccelerateRot(t);
+                }
+            }
+        }
+
+        private void AccelerateRot(Thing t)
+        {
+            if (!(t is ThingWithComps twc))
             {
                 return;
             }
 
-            AccelerateRot();
-            ThinOutdoorFilth();
-        }
-
-        private void AccelerateRot()
-        {
-            List<Thing> things = map.listerThings.AllThings;
-            for (int i = 0; i < things.Count; i++)
+            CompRottable rot = twc.TryGetComp<CompRottable>();
+            if (rot == null || !rot.Active)
             {
-                Thing t = things[i];
-                if (!(t is ThingWithComps twc))
-                {
-                    continue;
-                }
-
-                CompRottable rot = twc.TryGetComp<CompRottable>();
-                if (rot == null || !rot.Active)
-                {
-                    continue;
-                }
-
-                if (!IsExposedToAcceleration(t))
-                {
-                    continue;
-                }
-
-                float multiplier = (t is Corpse)
-                    ? RM_EnvironmentalHazardsSettings.acceleratedRotCorpseMultiplier
-                    : RM_EnvironmentalHazardsSettings.acceleratedRotItemMultiplier;
-                float extra = (multiplier - 1f) * RM_KitFronts.Factor("acceleratedRot", map.Biome); // vanilla's own tick already supplies the base ×1
-                if (extra <= 0f)
-                {
-                    continue;
-                }
-
-                float rate = GenTemperature.RotRateAtTemperature(t.AmbientTemperature);
-                if (rate <= 0f)
-                {
-                    continue; // frozen — nothing to accelerate
-                }
-
-                rot.RotProgress += rate * extra * TickInterval;
+                return;
             }
+
+            if (!IsExposedToAcceleration(t))
+            {
+                return;
+            }
+
+            float multiplier = (t is Corpse)
+                ? RM_EnvironmentalHazardsSettings.acceleratedRotCorpseMultiplier
+                : RM_EnvironmentalHazardsSettings.acceleratedRotItemMultiplier;
+            float extra = (multiplier - 1f) * RM_KitFronts.Factor("acceleratedRot", map.Biome); // vanilla's own tick already supplies the base ×1
+            if (extra <= 0f)
+            {
+                return;
+            }
+
+            float rate = GenTemperature.RotRateAtTemperature(t.AmbientTemperature);
+            if (rate <= 0f)
+            {
+                return; // frozen — nothing to accelerate
+            }
+
+            rot.RotProgress += rate * extra * TickInterval;
         }
 
-        private void ThinOutdoorFilth()
+        private void ThinIfOutdoors(Filth filth)
         {
-            List<Thing> filthThings = map.listerThings.ThingsInGroup(ThingRequestGroup.Filth);
-            for (int i = filthThings.Count - 1; i >= 0; i--)
+            if (!IsExposedToAcceleration(filth))
             {
-                if (!(filthThings[i] is Filth filth))
-                {
-                    continue;
-                }
+                return;
+            }
 
-                if (!IsExposedToAcceleration(filth))
-                {
-                    continue;
-                }
-
-                if (Rand.Chance(FilthThinChancePerSweep))
-                {
-                    filth.ThinFilth(); // destroys itself once thickness hits 0 — vanilla's own method
-                }
+            if (Rand.Chance(FilthThinChancePerSweep))
+            {
+                filth.ThinFilth(); // destroys itself once thickness hits 0 — vanilla's own method
             }
         }
 

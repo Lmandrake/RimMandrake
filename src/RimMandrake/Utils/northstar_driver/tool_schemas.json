@@ -3775,6 +3775,15 @@
    ],
    "required": []
   },
+  "jawa/thing_tick_timing": {
+   "parameters": [
+    "maxSeconds",
+    "ticks",
+    "top"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/tile_cache_audit": {
    "parameters": [
     "limit",

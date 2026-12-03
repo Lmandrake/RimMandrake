@@ -20,7 +20,28 @@ CHAINS
   launch_held_colonist_warning  the gravship launch confirmation (vanilla's own dialog) names a colonist sealed in a brine
                       jacket with what holds them; it is vanilla with nobody held and with the setting off.
 
+  rot_sweep_no_freeze the accelerated-rot sweep's largest single tick on a fresh RM_TheRot map is under 50 ms
+                      (live_rot_sweep_freeze.py; UNMEASURED off an RM_TheRot map or under 1,000 filth).
+
 STATIC: `python3 validation.py` -> `STATIC: PASS (0 findings)`; needs no game.
+
+## anti-guessing notes
+RIMMANDRAKE_ISOLATE_GAME_FREEZES_SMALLEST_LIST_BEYOND_ONE_MOD (ArchBig, 21-mod FlowWorks list, RM_TheRot quicktests,
+2026-12-03). The 50-100 ms freezes that every perf row measured "mod on or off" were tick work of our mods, not the engine.
+  RULED OUT: one game-wide cause. The 10- and 11-mod lists (Harmony, Core, 5 DLC, bridge, camera) showed 0 of 36 running
+             5 s windows over 50 ms in the always-on TPS record; 96% of the windows with a frame over 50 ms were one slow
+             TICK (the frame's sim time ~= the gap).
+  RULED OUT: garbage collection as the main cause. A gen-0 GC frame is ~50 ms (32 of 39 over 40 ms), but GC frames were
+             32 of 637 freezes in 122 RM_FrameProbe CSVs.
+  RULED OUT: vsync. Direct3D's 'vsync is broken' line is written when another game window appears; ~140-300 fps is a
+             focused window running uncapped (focused windows: fps median 221, unfocused 60).
+  RULED OUT: the sweep's whole-map scan. 41k things checked for CompRottable cost ~4 ms a sweep; the outdoor test 18 ms
+             over 36k filth visits. THE COST: vanilla Filth.ThinFilth, ~0.5 ms a call (mostly the filth it destroys),
+             2,629 ms over 5,252 thins. It is the clearing of map-gen filth (1,232 -> 454 filth in 3,000 ticks), so a
+             fresh map, which every test scene is, is the case to read.
+  CAUSE: RM_MapComponent_AcceleratedRot swept everything in the one tick of 250: 185-475 ms. Fix: the sweep strided
+         over the period (RM_RotSweepKernel). Contiguous slices still made a 32.9 ms tick (filth lies in spawn-order
+         runs); strided, 5.9 ms.
 """
 import os
 import re
@@ -584,6 +605,28 @@ def _build_suite():
                 _raw(t, "set", "launchHeldColonistWarningEnabled", "true")
             if HELD_LINE in text:
                 raise ExpectationFailed("with the setting off the dialog still names a held colonist: %r" % text[-400:])
+
+    # ---------------------------------------------------------------- RIMMANDRAKE_ISOLATE_GAME_FREEZES_SMALLEST_LIST_BEYOND_ONE_MOD
+    # The accelerated-rot sweep makes no freeze a player sees: its largest single tick on a fresh RM_TheRot map is under
+    # 50 ms (one-tick sweep before the fix: 154.6-475 ms; strided sweep: 5.9 ms). The rule and its readings both ways
+    # live in live_rot_sweep_freeze.py, which also runs alone (python.exe live_rot_sweep_freeze.py).
+    @suite.chain("rot_sweep_no_freeze")
+    def rot_sweep_no_freeze(t):
+        with t.component("accelerated_rot_tick_under_freeze_line", toggle="acceleratedRotEnabled"):
+            if not _live(t):
+                raise RowDone()
+            sys.path.insert(0, HERE)
+            import live_rot_sweep_freeze as lrf
+
+            def call(tool, **params):
+                r = t.session.call(tool, **params)
+                return r if isinstance(r, dict) else {}
+            v, why, ev = lrf.check(call)
+            t._record("rot sweep timing", ev)
+            if v == lrf.UNMEASURED:
+                raise ExpectationFailed("UNMEASURED: " + why)
+            if v != lrf.PASS:
+                raise ExpectationFailed(why)
 
     return suite
 

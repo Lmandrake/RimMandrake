@@ -28,6 +28,8 @@
     <Compile Include="..\RM_RoomCoolerKernel.cs" />
     <Compile Include="..\RM_FilthRainKernel.cs" />
     <Compile Include="..\RM_VaporColumnMath.cs" />
+    <Compile Include="..\RM_RotSweepKernel.cs" />
+    <Compile Include="RotSweepChecks.cs" />
     <Compile Include="FilthRainFuzz.cs" />
     <Compile Include="VentColumnChecks.cs" />
     <Compile Include="CoolerFuzz.cs" />
