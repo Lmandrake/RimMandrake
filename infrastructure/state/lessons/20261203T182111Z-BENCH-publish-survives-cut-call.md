@@ -1,0 +1,2 @@
+A ./publish that a tool call cuts (the 57-minute Bash limit, TaskStop or timeout) keeps running in its own process and keeps its place in the tree-check queue. Its log names the pid and the job folder (.git/publish-jobs/<id>/result.json, out.log). Wait with 'timeout 3300 tail --pid=<pid> -f /dev/null' and read result.json. Do not start a second publish of the same paths: the second publish joins the end of the queue (waits here were 30 to 80 minutes on 2026-12-03).
+item: RIMMANDRAKE_LET_CONDUCTOR_LAUNCH_PAST_ALL_OFF_LANE_LEAKED_TWO
