@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/sealed_dispatch_test_repairs_accept.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/rimflow/selftest_list_dispatch.py",
+    "src/RimMandrake/rimflow/selftest_whole_jobs.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/rimflow/mod_work.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/start_check.py"
+  ],
+  "_why": "Hang guard for a wedged offline fixture that holds a publish check slot. The check ran in under one second on Archmagi on 2026-12-03."
+}

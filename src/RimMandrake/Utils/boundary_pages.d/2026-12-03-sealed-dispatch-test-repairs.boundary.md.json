@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-sealed-dispatch-test-repairs/boundary.md",
+  "tests": "src/RimMandrake/rimflow/acceptance/sealed_dispatch_test_repairs_accept.py"
+}

@@ -245,11 +245,24 @@ def t_incidental_mod_mentions_do_not_hold_whole_jobs():
     import work_bundle
     import whole_jobs
 
-    fish = "RIMMANDRAKE_LAUNCH_FRONT_BACK_REDRAW_FIVE_CREATURES_HE_PICKED"
-    repair = "RIMMANDRAKE_FIX_HOLD_MATCH_THAT_REFUSED_CREATURE_ART_AS_FLOWWORKS"
-    real = start_check.read_items()
+    fish = "RIMMANDRAKE_DRAW_FISH_FRONT_AND_BACK"
+    repair = "RIMMANDRAKE_FIX_ART_REFUSAL_LINKED_TO_FLOWWORKS"
+    mod_home = "RIMMANDRAKE_FIX_MOD_WITH_EXPLICIT_HOME"
+    mod_path = "RIMMANDRAKE_FIX_MOD_FROM_PIPELINE_HOME"
+    titles = {
+        fish: "Draw front and back views of five creatures",
+        repair: "The work router refused a creature art ticket as FlowWorks work",
+        mod_home: "Fix a definition in the mod",
+        mod_path: "Fix a definition from the Workshop queue",
+    }
+    events = [dict(event="file", seat="BENCH", id=iid, title=title, kind="task", needs="offline",
+                   ts=model.stamp(NOW - 100), **{"for": "BENCH"}) for iid, title in titles.items()]
+    events.extend(dict(event="home", seat="BENCH", id=iid, home=home, group="fixture",
+                       flag="LOOKS CURRENT", ts=model.stamp(NOW - 90))
+                  for iid, home in ((mod_home, "mod:FlowWorks"), (mod_path, "pipeline:Workshop")))
+    items = model.replay(events, strict=True).items
     with tempfile.TemporaryDirectory() as directory, patch.object(model, "ITEMS", directory), \
-            patch.object(start_check, "read_items", return_value=real), \
+            patch.object(start_check, "read_items", return_value=items), \
             patch.object(mod_work, "mods", return_value={"FlowWorks"}), \
             patch.object(mod_owner_hold, "held", side_effect=lambda mod: {"said": "hold"} if mod == "FlowWorks" else None), \
             patch.object(LD, "_mods", return_value=["FlowWorks"]), \
@@ -261,19 +274,15 @@ def t_incidental_mod_mentions_do_not_hold_whole_jobs():
             patch.object(detached_helper, "item_held", return_value=None):
         control.init()
         control.switch("mod:FlowWorks", True, "FlowWorks is off")
-        for iid in (fish, repair):
-            real[iid].home = None
-            real[iid].state = "open"
         Path(directory, fish + ".md").write_text("The old wait named FlowWorks. Draw the fish.")
+        Path(directory, mod_path + ".md").write_text("Fix src/RimMandrake/FlowWorks/Defs/Thing.xml.")
         for iid in (fish, repair):
             facts = CL.hand_facts(iid, NOW)
+            assert whole_jobs.refusal(facts, iid, "codex", NOW) is None, (iid, facts)
+        for iid in (mod_home, mod_path):
+            facts = CL.hand_facts(iid, NOW)
             why = whole_jobs.refusal(facts, iid, "codex", NOW)
-            assert not why or "flowworks" not in why.lower(), (iid, why)
-        real[fish].home = {"home": "mod:FlowWorks"}
-        assert "HELD BY OWNER: FlowWorks" in CL.hand_facts(fish, NOW)["items"][fish]["held"]
-        real[fish].home = {"home": "pipeline:Workshop"}
-        Path(directory, fish + ".md").write_text("Fix src/RimMandrake/FlowWorks/Defs/Thing.xml.")
-        assert "HELD BY OWNER: FlowWorks" in CL.hand_facts(fish, NOW)["items"][fish]["held"]
+            assert why and "HELD BY OWNER: FlowWorks" in why, (iid, why)
 
 
 def t_routed_load_wait_survives_until_another_host_has_room():
