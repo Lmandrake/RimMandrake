@@ -2958,9 +2958,9 @@ def _apply_item_verb(ev, index, item, seat, world):
         _fold_close_gate(ev, item)
         to("done")
         item.open_deaths = 0
-        # a true-reading close settles the item by its reading, no fix to die: its next ring reopens it with no death; a
-        # close that names a fix (no class, tool-fault) settles a fix (RIMMANDRAKE_CLOSE_CONDITION_ALARM_BY_ITS_READING_GUARD_ASKED_A_TEST)
-        item.reading_settled = ring == "true-reading"
+        # A lane's unclassed no-code close on a clear reading preserves the alarm's settlement.
+        item.reading_settled = ring == "true-reading" or (
+            ring is None and bool(ev.get("noCode")) and item.reading_settled)
         item.closed_sha = ev["sha"]
         item.held = False
         _live_promise(ev, item)

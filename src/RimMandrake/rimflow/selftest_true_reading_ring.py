@@ -110,8 +110,12 @@ def t_a_condition_alarm_closed_by_its_reading_reopens_and_closes_on_its_reading(
     check(it.state == "ready" and model.deaths(it) == 0 and not model.guard_owed(it),
           "a ring after a true-reading close reopens the item and counts no death")
     check(item(*DIED, CLEARED, PASS3, TRUE, BROKEN, KEPT).state == "done", "the sweep's `kept` puts it back to done")
-    it = item(*DIED, CLEARED, PASS3, TRUE, BROKEN, CLEARED, {"event": "close", "id": ID, "sha": "abcdef3", "noCode": "k = 0"})
+    lane_close = {"event": "close", "id": ID, "sha": "abcdef3", "noCode": "k = 0"}
+    it = item(*DIED, CLEARED, PASS3, TRUE, BROKEN, CLEARED, lane_close)
     check(it.state == "done" and not model.guard_owed(it), "a close with no ring class closes it on its clear reading")
+    it = item(*DIED, CLEARED, PASS3, TRUE, BROKEN, CLEARED, lane_close, BROKEN)
+    check(it.state == "ready" and it.live_repeats == 3 and model.deaths(it) == 0 and not model.guard_owed(it),
+          "another ring after the lane's no-code close reopens it without a death or guard debt")
     it = item(*DIED, CLEARED, PASS3, TRUE, BROKEN, CLEARED, PASS3, TRUE, BROKEN, BROKEN)
     check(model.deaths(it) == 0 and it.live_repeats == 3, "each later ring reopens it again, counted as an outage, never a death")
 

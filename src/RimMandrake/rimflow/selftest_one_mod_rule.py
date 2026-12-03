@@ -344,14 +344,21 @@ def t_a_homeless_child_reads_its_parents_home():
     ok(not o["offer"] and set(o["parked"]) == set(items), "offer parks both homeless children (offer=%s parked=%s)"
        % (o["offer"], sorted(o["parked"])))
     # model.replay links the nearest homed ancestor (a grandchild through a homeless child), and no loop hangs it
-    w = LM.World()
-    for iid, cb in (("PARENT_A", None), ("CHILD_B", "PARENT_A"), ("GRANDCHILD_C", "CHILD_B"), ("LOOP_X", "LOOP_Y"),
-                    ("LOOP_Y", "LOOP_X")):
-        it = LM.Item(iid, 0)
-        it.caused_by = cb
-        w.items[iid] = it
-    w.items["PARENT_A"].home = {"home": "mod:WreckedMachines", "group": "g", "flag": "LOOKS CURRENT"}
-    LM.link_parent_homes(w)
+    stamp = {"seat": "BENCH", "ts": "2026-12-03T20:00:00Z"}
+    events = [
+        dict(stamp, event="file", id=iid, title="Fixture ticket", kind="task", caused_by=cause, **{"for": "BENCH"})
+        for iid, cause in (("PARENT_A", None), ("CHILD_B", "PARENT_A"), ("GRANDCHILD_C", "CHILD_B"),
+                           ("LOOP_X", "LOOP_Y"), ("LOOP_Y", "LOOP_X"))
+    ]
+    events.append(dict(stamp, event="home", id="PARENT_A", home="mod:WreckedMachines", group="g",
+                       flag="LOOKS CURRENT"))
+    w = LM.replay(events, strict=True)
+    grandchild = "GRANDCHILD_C"
+    offer = LH.offer(w.items, [grandchild], mods, reading=lambda it: mod_work.of(it, mods, ""),
+                     now=SMA.CLOCK, game_pause=pause)
+    why = offer["parked"].get(grandchild, "")
+    ok(grandchild not in offer["offer"] and "PARENT_A" in why and "mod:WreckedMachines" in why,
+       "offer parks the replayed grandchild and names its ancestor and home (read %r)" % why)
     pc = getattr(w.items["GRANDCHILD_C"], "parent_home", None)
     ok(isinstance(pc, dict) and pc.get("id") == "PARENT_A" and pc.get("home") == "mod:WreckedMachines",
        "the grandchild reads the nearest homed ancestor (read %r)" % (pc,))
