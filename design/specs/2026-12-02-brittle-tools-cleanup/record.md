@@ -178,3 +178,13 @@ clean-up reads the forms that repeat.
 - **Cost:** A false ask to the owner, and his question about it.
 - **Act then:** A correcting note on the item; `RIMMANDRAKE_SHOW_HIM_LAST_FOUR_CAPPED_FACING_SETS_CANON_BESIDE` filed.
 - **Tools:** `list_shape.py` (the route text), `list_dispatch.py status`.
+
+### One passing read error rings an outage
+
+- **Form:** A tool treats the first failure of one file read as an outage and rings an alarm, with no second try.
+- **Seen:** 2026-12-02, 7:58 PM PST. One read by the Designer chain sweep failed with `[Errno 12] Cannot allocate memory`
+  (kernel: `page allocation failure: order:4` in `p9_fcall_init`, the client of the Windows drives, on fragmented
+  memory). The next read worked. MEASURED: 78 such kernel lines in 24 h.
+- **Cost:** One incident that climbed to the Conductor after 30 minutes; sporadic tool errors all day.
+- **Act then:** Incident acked with its cause; `RIMMANDRAKE_FIX_WINDOWS_DRIVE_READS_FAIL_ON_FRAGMENTED_MEMORY` filed.
+- **Tools:** `role_launch.py` (`chain_sweep`), every reader of a file under `/mnt/d`.
