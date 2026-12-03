@@ -39,6 +39,7 @@ def calls():
 
 def setup():
     root = tempfile.mkdtemp(prefix="seal_steward_")
+    W["root"] = root
     SM.copy_blind(root)
     fake, log = os.path.join(root, "fake_dh.py"), os.path.join(root, "fake_dh.log")
     with open(fake, "w") as f:
@@ -114,8 +115,9 @@ def main():
     keys = ("MATURATION_DETACHED_HELPER", "FAKE_DH_LOG", "MATURATION_BRIEF_DIR", "MATURATION_CLOCK")
     was = {k: os.environ.get(k) for k in keys}
     W.clear()
+    iso = tempfile.mkdtemp(prefix="seal_steward_iso_")
     try:
-        was.update(SM.isolate(tempfile.mkdtemp(prefix="seal_steward_iso_")))
+        was.update(SM.isolate(iso))
         setup()
         t_handed_holds_no_sealed_line()
         t_sealed_file_named_with_its_time()
@@ -123,6 +125,7 @@ def main():
         t_missing_marker_refuses_by_name()
     finally:
         SM.restore(was)
+        shutil.rmtree(iso, ignore_errors=True)
         if W.get("root"):
             shutil.rmtree(W["root"], ignore_errors=True)
     print("RESULT: %s (%d check(s) failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
