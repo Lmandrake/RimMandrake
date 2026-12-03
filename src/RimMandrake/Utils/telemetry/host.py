@@ -241,21 +241,42 @@ def process_pids(names: set[str]) -> dict[str, list[int]] | None:
     return out
 
 
-def pid_alive(pid: int) -> bool:
-    if not pid:
+def pid_alive(pid: int, observed_at: float | None = None) -> bool:
+    """Check that pid is running and, when supplied, existed at the time of an observation."""
+    if type(pid) is not int or pid <= 0:
         return False
     if not IS_WIN:
+        if observed_at is not None:
+            return False
         try:
             os.kill(pid, 0)
             return True
         except OSError:
             return False
+
+    from ctypes import wintypes
+
     k = ctypes.windll.kernel32
-    h = k.OpenProcess(0x1000, False, int(pid))  # PROCESS_QUERY_LIMITED_INFORMATION
+    k.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+    k.OpenProcess.restype = wintypes.HANDLE
+    k.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
+    k.GetProcessTimes.argtypes = (wintypes.HANDLE,) + (ctypes.POINTER(wintypes.FILETIME),) * 4
+    k.CloseHandle.argtypes = (wintypes.HANDLE,)
+    h = k.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
     if not h:
         return False
     try:
-        code = ctypes.c_uint32()
-        return bool(k.GetExitCodeProcess(h, ctypes.byref(code))) and code.value == 259  # STILL_ACTIVE
+        code = wintypes.DWORD()
+        if not k.GetExitCodeProcess(h, ctypes.byref(code)) or code.value != 259:  # STILL_ACTIVE
+            return False
+        if observed_at is None:
+            return True
+        creation, exit_time, kernel_time, user_time = (wintypes.FILETIME() for _ in range(4))
+        if not k.GetProcessTimes(h, ctypes.byref(creation), ctypes.byref(exit_time),
+                                 ctypes.byref(kernel_time), ctypes.byref(user_time)):
+            return False
+        filetime = (creation.dwHighDateTime << 32) | creation.dwLowDateTime
+        started_at = filetime / 1e7 - 11644473600.0
+        return started_at <= observed_at
     finally:
         k.CloseHandle(h)

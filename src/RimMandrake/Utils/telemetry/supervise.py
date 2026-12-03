@@ -59,6 +59,14 @@ def _alive(pid: int | None, exe: str) -> bool:
     return pid in names.get(os.path.basename(exe).lower(), [])
 
 
+def _recent(at: float | None) -> bool:
+    return type(at) in (int, float) and 0 <= time.time() - at < 90
+
+
+def _observed_alive(pid: int | None, at: float | None) -> bool:
+    return type(at) in (int, float) and 0 < at <= time.time() and host.pid_alive(pid, observed_at=at)
+
+
 def _kill(pid: int) -> None:
     subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True, creationflags=NO_WINDOW,
                    stdin=subprocess.DEVNULL)
@@ -72,9 +80,8 @@ def ensure(name: str, sp: dict, pids: dict, code: str | None) -> str:
         # The Store python launcher's pid is not the interpreter's, so telemetryd is judged by its own
         # heartbeat (pid + code it writes itself), never by the pid Popen returned.
         hb = read_json(os.path.join(cfg()["state"], "heartbeat.json")) or {}
-        fresh = time.time() - (hb.get("at") or 0) < 90
-        alive = fresh and host.pid_alive(hb.get("pid"))
-        if not alive and time.time() - (rec.get("started") or 0) < 90:
+        alive = _recent(hb.get("at")) and _observed_alive(hb.get("pid"), hb.get("at"))
+        if not alive and _recent(rec.get("started")):
             return "starting"
         rec = {**rec, "pid": hb.get("pid") if alive else None, "code": hb.get("code")}
     else:
@@ -117,13 +124,13 @@ def main(argv=None) -> int:
     pids = read_json(pf, {}) or {}
     if argv[:1] == ["stop"]:
         hb = read_json(os.path.join(c["state"], "heartbeat.json")) or {}
-        hb_fresh = time.time() - (hb.get("at") or 0) < 90
+        hb_fresh = _recent(hb.get("at"))
         for name, sp in specs().items():
             rec = pids.get(name) or {}
             if sp.get("code"):
-                if hb_fresh and host.pid_alive(hb.get("pid")):
+                if hb_fresh and _observed_alive(hb.get("pid"), hb.get("at")):
                     _kill(hb["pid"])
-                elif _alive(rec.get("pid"), sp["exe"]):
+                elif _alive(rec.get("pid"), sp["exe"]) and _observed_alive(rec.get("pid"), rec.get("started")):
                     _kill(rec["pid"])
             elif _alive(rec.get("pid"), sp["exe"]):
                 _kill(rec["pid"])

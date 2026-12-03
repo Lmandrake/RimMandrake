@@ -1241,10 +1241,15 @@ def main(argv) -> int:
         sv_hb = os.path.join(sv_state, "heartbeat.json")
         killed: list[int] = []
         live_procs = {"victoria-metrics-windows-amd64-prod.exe": [301], "grafana.exe": []}
+        process_started = [time.time() - 30]
+
+        def live_telemetry_pid(pid, observed_at=None):
+            return pid == 402 and (observed_at is None or process_started[0] <= observed_at)
+
         with patch.object(supervise, "cfg", lambda: sv_cfg), \
                 patch.object(supervise, "_kill", killed.append), \
                 patch.object(supervise.host, "process_pids", lambda names: {k: live_procs.get(k, []) for k in names}), \
-                patch.object(supervise.host, "pid_alive", lambda pid: pid == 402):
+                patch.object(supervise.host, "pid_alive", live_telemetry_pid):
             with open(sv_pids, "w") as fh:
                 json.dump({"victoriametrics": {"pid": 301}, "grafana": {"pid": 302},
                            "telemetryd": {"pid": 401, "started": time.time() - 300, "code": "abc"}}, fh)
@@ -1275,6 +1280,62 @@ def main(argv) -> int:
             st_up = supervise.ensure("telemetryd", sp_td, pids_map, "abc")
             check("[supervise] ensure updates pids['telemetryd']['pid'] to the live heartbeat PID",
                   st_up == "up" and pids_map["telemetryd"]["pid"] == 402, (st_up, pids_map))
+
+            killed.clear()
+            process_started[0] = time.time() + 1
+            with open(sv_pids, "w") as fh:
+                json.dump({"telemetryd": {"pid": 402, "started": time.time() - 60}}, fh)
+            rc = supervise.main(["stop"])
+            check("[supervise] stop never kills a process that reused the heartbeat PID",
+                  rc == 0 and not killed, (rc, killed))
+
+            from types import SimpleNamespace
+
+            handles = []
+
+            def fake_spawn(*args, **kwargs):
+                handles.append(kwargs["stdout"])
+                return SimpleNamespace(pid=403)
+
+            with open(sv_hb, "w") as fh:
+                json.dump({"at": None, "pid": 402}, fh)
+            pids_map = {"telemetryd": {"pid": 401, "started": None}}
+            with patch.object(supervise.subprocess, "STARTUPINFO", lambda: SimpleNamespace(dwFlags=0), create=True), \
+                    patch.object(supervise.subprocess, "STARTF_USESHOWWINDOW", 1, create=True), \
+                    patch.object(supervise.subprocess, "Popen", fake_spawn):
+                try:
+                    st_up = supervise.ensure("telemetryd", sp_td, pids_map, "abc")
+                except TypeError as exc:
+                    st_up = str(exc)
+            check("[supervise] null timestamps allow a fresh start and close the parent's inherited log handle",
+                  st_up == "started" and pids_map["telemetryd"]["pid"] == 403 and len(handles) == 1
+                  and handles[0].closed, (st_up, pids_map, handles))
+
+        from unittest.mock import Mock
+
+        fake_created_at = 1_798_000_000.0
+        filetime = int((fake_created_at + 11644473600.0) * 1e7)
+
+        def fake_exit_code(handle, result):
+            result._obj.value = 259
+            return True
+
+        def fake_get_times(handle, created, exited, kernel, user):
+            created._obj.dwHighDateTime = filetime >> 32
+            created._obj.dwLowDateTime = filetime & 0xffffffff
+            return True
+
+        k32 = SimpleNamespace(OpenProcess=Mock(return_value=123), CloseHandle=Mock(),
+                              GetExitCodeProcess=Mock(side_effect=fake_exit_code),
+                              GetProcessTimes=Mock(side_effect=fake_get_times))
+        with patch.object(supervise.host, "IS_WIN", True), patch.object(
+            supervise.host.ctypes, "windll", SimpleNamespace(kernel32=k32), create=True
+        ):
+            check("[supervise] Windows PID validation rejects a process created after observation",
+                  not supervise.host.pid_alive(402, observed_at=fake_created_at - 1))
+            check("[supervise] Windows PID validation accepts the same process observed after its creation",
+                  supervise.host.pid_alive(402, observed_at=fake_created_at + 1))
+            check("[supervise] Windows PID validation closes both process handles", k32.CloseHandle.call_count == 2)
 
         # dashboards are generated, not hand-edited
         sys.path.insert(0, os.path.join(HERE, "grafana"))
