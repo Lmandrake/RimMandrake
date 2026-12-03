@@ -578,6 +578,17 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 2, false, true, true, false, false, false), "downed: cannot");
                 TestRunner.AssertTrue(!RM_BreathingRule.ShouldAvoid(0.3, 2, false, false, false, false, false, false), "an animal keeps its own AI");
             });
+            // bar plumes: a source inside a roofed pocket (a negative space id, Air.BuildPockets) fills that pocket, never the
+            // outdoors (fresh validation of 6c55f6e3: SplitSources tested `matchedRoom >= 0` with -1 meaning no match)
+            t.RunCase("game_rules/a_pocket_with_a_negative_id_takes_its_own_source", () =>
+            {
+                var k = new RM_RoomExchangeKernel();
+                var pocket = new RoomDescriptor { RoomId = -42, Area = 9, ContainsCell = c => c.X >= 0 && c.X < 3 && c.Y >= 0 && c.Y < 3 };
+                k.SplitSources(new[] { pocket }, new[] { new SmokeEmission(new Cell2(1, 1), 0.5) },
+                    out Dictionary<int, double> inputs, out List<SmokeEmission> outside);
+                TestRunner.AssertTrue(inputs.TryGetValue(-42, out double got) && got > 0.49, "the pocket takes its source");
+                TestRunner.AssertEqual(0, outside.Count, "nothing goes outdoors");
+            });
             // bar breathing: "clean air helps" -- air the pawn's own AI would not leave (harm under AvoidHarm) lets the lungs
             // clear; a refuge in a thin haze (live pass 1, 2026-12-03: refuge0 0.032) must not keep the dose rising
             t.RunCase("game_rules/breathable_haze_lets_the_lungs_clear", () =>

@@ -83,7 +83,8 @@ namespace RimMandrake.Ignition
             for (int i = 0; i < emitters.Count; i++)
             {
                 SmokeEmission em = emitters[i];
-                int matchedRoom = -1;
+                int matchedRoom = 0;
+                bool matched = false;       // a pocket's id is negative (Air.BuildPockets): no id is a "none" sentinel
                 if (rooms != null)
                 {
                     for (int r = 0; r < rooms.Count; r++)
@@ -91,11 +92,12 @@ namespace RimMandrake.Ignition
                         if (rooms[r].ContainsCell(em.Cell))
                         {
                             matchedRoom = rooms[r].RoomId;
+                            matched = true;
                             break;
                         }
                     }
                 }
-                if (matchedRoom >= 0)
+                if (matched)
                 {
                     roomInputs.TryGetValue(matchedRoom, out double prev);
                     roomInputs[matchedRoom] = prev + em.Amount;
