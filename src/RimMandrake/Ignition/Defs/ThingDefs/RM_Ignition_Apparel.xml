@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RM_SmokeGoggles</defName>
+    <label>smoke goggles</label>
+    <description>Close-fitting goggles that keep smoke out of the eyes. They protect the eyes only: they do not seal the breath.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/Blindfold/Blindfold</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8, 0.8)</drawSize>
+      <color>(0.35, 0.35, 0.3)</color>
+    </graphicData>
+    <costList>
+      <Steel>10</Steel>
+      <Leather_Plain>10</Leather_Plain>
+    </costList>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>1600</WorkToMake>
+      <Mass>0.15</Mass>
+      <EquipDelay>0.8</EquipDelay>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+    </recipeMaker>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>Eyes</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Blindfold/Blindfold</wornGraphicPath>
+      <layers>
+        <li>EyeCover</li>
+      </layers>
+      <drawData>
+        <defaultData>
+          <layer>61</layer>
+        </defaultData>
+      </drawData>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.Ignition.RM_SmokeProtectionExtension">
+        <eyeProtection>0.85</eyeProtection>
+        <breathProtection>0</breathProtection>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

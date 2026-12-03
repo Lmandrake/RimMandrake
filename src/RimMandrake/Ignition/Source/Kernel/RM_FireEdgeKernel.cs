@@ -194,6 +194,19 @@ namespace RimMandrake.Ignition
             return true;
         }
 
+        /// <summary>A crew (or rain, foam, water) put the fire out before its fuel was spent: the cell keeps its fuel and
+        /// its links end, so nothing spreads from it. Returns false when the cell is not burning.</summary>
+        public bool Extinguish(Cell2 cell)
+        {
+            if (!Fires.Remove(cell)) return false;
+            for (int i = 0; i < NearOffsets.Length; i++)
+            {
+                var target = new Cell2(cell.X + NearOffsets[i].X, cell.Y + NearOffsets[i].Y);
+                Links.Remove(new CellPair(cell, target));
+            }
+            return true;
+        }
+
         public void FuelCovered(Cell2 target)
         {
             for (int i = 0; i < NearOffsets.Length; i++)
@@ -299,7 +312,9 @@ namespace RimMandrake.Ignition
 
                 if (ev.Action == ActionExpire)
                 {
-                    Expire(map, ev.Source);
+                    // the expiry of an earlier fire on a cell that a crew put out and that later relit is stale
+                    if (sourceBurn.Ends == ev.When)
+                        Expire(map, ev.Source);
                 }
                 else
                 {

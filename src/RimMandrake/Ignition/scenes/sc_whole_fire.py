@@ -3,7 +3,7 @@ supplies after the ash settles."
 
 Staged on soil: a 15 x 15 grass bank (x 4..18, z 4..18) with a two-cell gravel break (x 19..20) and a far grass bank
 beyond it (x 21..23); RM_IgnitionFixture_WindScript_TurnNorth (toward +x, toward +z from +1500); a lighter who lights the
-bank's west side (RM_LightFire at (5, 11)); a crew of two in the plume east of the break; two matched granite refuges with
+bank's west side (RM_IgnitionLightFire at (5, 11)); a crew of two in the plume east of the break; two matched granite refuges with
 a roof each (RM_IgnitionFixture_RoofRoomWhole): refuge A's clean entry is open (door west), refuge B's same entry is shut
 (a wall) so its only door is on the far side (the shut-entry control); two matched 5 x 3 grass banks that each take ONE
 ember landing at +600 (RM_IgnitionFixture_EmberLandWhole), one soaked (RM_IgnitionFixture_WetFuelWhole, the wet-bank
@@ -103,7 +103,7 @@ def collect(s, rd):
                             "break": dict(rect=(19, 4, 2, 15), terrain="Gravel")})
     rd.read("t0.pay.id", "pay", "thingIDNumber")
     rd.read("t0.pay.count", "pay", "stackCount")
-    s.act.job("lighter", "RM_LightFire", cell=rd.at(IGNITE))
+    s.act.job("lighter", "RM_IgnitionLightFire", cell=rd.at(IGNITE))
 
     def air(ph):
         rd.cells(ph + ".probeE", "smokeHead", PROBE_E)

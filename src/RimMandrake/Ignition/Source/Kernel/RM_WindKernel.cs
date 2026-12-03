@@ -194,7 +194,8 @@ namespace RimMandrake.Ignition
             double weatherStrength,
             double weatherBearingDeg,
             PrevailingWindSpec prevailing,
-            RM_IgnitionSettingsData settings = null)
+            RM_IgnitionSettingsData settings = null,
+            bool forced = false)
         {
             bool windOn = settings == null || settings.WindEnabled;
             if (!windOn)
@@ -217,17 +218,19 @@ namespace RimMandrake.Ignition
             double biasOffset = DeterministicRng.RawToUnit(DeterministicRng.NextRaw(ref bState)) * 2.0 * Math.PI;
             double gustOffset = DeterministicRng.RawToUnit(DeterministicRng.NextRaw(ref gState)) * 2.0 * Math.PI;
 
-            double slowDriftDeg = 22.0 * Math.Sin(PhaseBias + biasOffset)
+            // A forced weather (a registered forcing through the Wind contract) IS the weather: the kernel's own slow
+            // drift, gust and lull envelope and the prevailing pull shape only wandering weather.
+            double slowDriftDeg = forced ? 0.0 : 22.0 * Math.Sin(PhaseBias + biasOffset)
                                 + 9.0 * Math.Cos(0.47 * PhaseBias + 1.3 * biasOffset);
             double gustWave = 0.5 + 0.5 * Math.Sin(PhaseGust + gustOffset);
             double lullWave = 0.5 + 0.5 * Math.Cos(PhaseLull + 0.7 * gustOffset);
 
-            double envelope = (0.75 + 0.70 * (gustWave * gustWave)) * Math.Pow(lullWave, 1.5);
+            double envelope = forced ? 1.0 : (0.75 + 0.70 * (gustWave * gustWave)) * Math.Pow(lullWave, 1.5);
             double baseStrength = Math.Max(0.0, weatherStrength * scale * envelope);
 
             double rawBearing = WindSample.WrapDegrees(weatherBearingDeg + slowDriftDeg);
             double composedBearing = rawBearing;
-            if (activePrevailing.Enabled && activePrevailing.Bias > 0.0)
+            if (!forced && activePrevailing.Enabled && activePrevailing.Bias > 0.0)
             {
                 double pull = IgnitionMath.Clamp(activePrevailing.Bias, 0.0, 1.0);
                 double delta = AngularDiffDegrees(rawBearing, activePrevailing.BearingDegrees);

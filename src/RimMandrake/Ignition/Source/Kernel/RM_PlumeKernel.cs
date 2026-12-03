@@ -109,6 +109,34 @@ namespace RimMandrake.Ignition
             return result;
         }
 
+        /// <summary>OutdoorDensity, and the material of the puff that contributes most at the cell (any: a puff reaches).</summary>
+        public double OutdoorDensityAndMaterial(Cell2 cell, out SmokeMaterialKind material, out bool any)
+        {
+            material = SmokeMaterialKind.OrdinaryFire;
+            any = false;
+            var binKey = new Cell2(IgnitionMath.FloorDiv(cell.X, BinSize), IgnitionMath.FloorDiv(cell.Y, BinSize));
+            if (!_bins.TryGetValue(binKey, out List<PuffView> views))
+                return 0.0;
+            double result = 0.0, best = 0.0;
+            for (int i = 0; i < views.Count; i++)
+            {
+                PuffView v = views[i];
+                double dx = cell.X - v.Puff.X;
+                double dy = cell.Y - v.Puff.Y;
+                double distSq = dx * dx + dy * dy;
+                if (distSq > v.Limit) continue;
+                double c = v.Puff.Mass * v.Factor * Math.Exp(-distSq * v.Inverse);
+                result += c;
+                if (!any || c > best)
+                {
+                    best = c;
+                    material = v.Puff.Material;
+                    any = true;
+                }
+            }
+            return result;
+        }
+
         public void RebuildIndex()
         {
             _bins.Clear();

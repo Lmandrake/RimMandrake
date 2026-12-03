@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <LetterDef>
+    <defName>RM_LetterBreathingDanger</defName>
+    <letterClass>StandardLetter</letterClass>
+    <color>(0.85, 0.55, 0.2)</color>
+    <flashColor>(0.95, 0.65, 0.3)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive_BadUrgentSmall</arriveSound>
+  </LetterDef>
+</Defs>

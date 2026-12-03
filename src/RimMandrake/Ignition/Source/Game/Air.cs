@@ -1,0 +1,302 @@
+// Air (contracts SmokeSource and AirWave): outdoor plumes (RM_PlumeKernel), the roof/head/floor store of each closed
+// roofed room (RM_RoomExchangeKernel) with its ports, and the ONE head-height sample (smokeHead) that draw, breath, eyes
+// and sight read. Overhead and under-deck layers are separate plumes of the same kernel.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace RimMandrake.Ignition
+{
+    public enum SmokeLayer { Head = 0, Overhead = 1, UnderDeck = 2 }
+
+    /// <summary>A declared smoke source (contract SmokeSource): identity, material, amount per air step, cells, layer, heat.</summary>
+    public sealed class DeclaredSmokeSource
+    {
+        public string Id;
+        public SmokeMaterialKind Material = SmokeMaterialKind.OrdinaryFire;
+        public double AmountPerStep;
+        public List<IntVec3> Cells = new List<IntVec3>();
+        public SmokeLayer Layer = SmokeLayer.Head;
+        public double Heat;
+    }
+
+    public partial class RM_IgnitionMapComponent
+    {
+        public const double CampfireSmokePerStep = 0.30;
+
+        internal RM_GameIgnitionMap gameMap;
+        internal RM_PlumeKernel plumes;
+        internal RM_PlumeKernel overheadPlumes;
+        internal RM_PlumeKernel underDeckPlumes;
+        internal RM_RoomExchangeKernel rooms;
+        internal readonly List<RoomDescriptor> roomDescs = new List<RoomDescriptor>();
+        private readonly Dictionary<int, Room> roomById = new Dictionary<int, Room>();
+        private readonly Dictionary<string, DeclaredSmokeSource> smokeSources = new Dictionary<string, DeclaredSmokeSource>();
+        private readonly List<int> airDirty = new List<int>();
+        private readonly List<int> portCells = new List<int>();
+        private int[] airStamp;
+        private int airStampGen;
+
+        private void InitAir()
+        {
+            if (gameMap == null) gameMap = new RM_GameIgnitionMap(this);
+            if (plumes == null) plumes = new RM_PlumeKernel();
+            if (overheadPlumes == null) overheadPlumes = new RM_PlumeKernel();
+            if (underDeckPlumes == null) underDeckPlumes = new RM_PlumeKernel();
+            if (rooms == null) rooms = new RM_RoomExchangeKernel();
+            if (airStamp == null || airStamp.Length != N) airStamp = new int[N];
+        }
+
+        // ------------------------------------------------------------ the public SmokeSource contract
+        public void RegisterSmokeSource(DeclaredSmokeSource src) => smokeSources[src.Id] = src;
+        public void UnregisterSmokeSource(string id) => smokeSources.Remove(id);
+        public IEnumerable<DeclaredSmokeSource> SmokeSources => smokeSources.Values;
+
+        /// <summary>The one head-height smoke sample at a cell (what draw, breath, eyes and sight read).</summary>
+        public float SmokeHeadAt(IntVec3 c) => c.InBounds(map) ? smokeHead[Idx(c)] : 0f;
+
+        // ------------------------------------------------------------ the step
+        private void TickAir(int t)
+        {
+            if (t % IgnitionMath.AirStepTicks != 0) return;
+            var head = new List<SmokeEmission>();
+            var over = new List<SmokeEmission>();
+            var under = new List<SmokeEmission>();
+            CollectFireEmissions(head);
+            foreach (DeclaredSmokeSource s in smokeSources.Values)
+            {
+                if (s.AmountPerStep <= 0 || s.Cells.Count == 0) continue;
+                double each = s.AmountPerStep / s.Cells.Count;
+                List<SmokeEmission> into = s.Layer == SmokeLayer.Overhead ? over : s.Layer == SmokeLayer.UnderDeck ? under : head;
+                foreach (IntVec3 c in s.Cells)
+                    if (c.InBounds(map)) into.Add(new SmokeEmission(C2(c), each, s.Material));
+            }
+            BuildRooms();
+            rooms.StepWithPlumes(gameMap, t, WeatherWind, roomDescs, head, plumes, S);
+            overheadPlumes.Step(t, WeatherWind, over, S);
+            underDeckPlumes.Step(t, WeatherWind, under, S);
+            WriteAirFields();
+            TickGasAdapter(t);
+        }
+
+        /// <summary>Burning cells and lit fire-overlay buildings (a campfire's small plume) emit ordinary smoke.</summary>
+        private void CollectFireEmissions(List<SmokeEmission> into)
+        {
+            List<Thing> fires = map.listerThings.ThingsOfDef(ThingDefOf.Fire);
+            for (int k = 0; k < fires.Count; k++)
+            {
+                var f = (Fire)fires[k];
+                if (!f.Spawned) continue;
+                int i = Idx(f.Position);
+                SmokeMaterialKind mat = SmokeMaterialKind.OrdinaryFire;
+                double amt = 0.28 * Math.Min(1.0, f.fireSize);
+                if (fireEdge != null && fireEdge.Fires.TryGetValue(C2(f.Position), out BurnRecord br)
+                    && FuelCatalog.TryGetProfile(br.Fuel, out FuelProfile prof))
+                {
+                    amt = prof.Smoke;
+                    if (br.Fuel == FuelKind.Dry || br.Fuel == FuelKind.Green || br.Fuel == FuelKind.Brush) mat = SmokeMaterialKind.Grass;
+                }
+                into.Add(new SmokeEmission(C2(f.Position), amt, mat));
+            }
+            List<Thing> lit = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
+            for (int k = 0; k < lit.Count; k++)
+            {
+                Thing b = lit[k];
+                var overlay = b.TryGetComp<CompFireOverlay>();
+                if (overlay == null) continue;
+                var refuel = b.TryGetComp<CompRefuelable>();
+                if (refuel != null && !refuel.HasFuel) continue;
+                var power = b.TryGetComp<CompPowerTrader>();
+                if (power != null && !power.PowerOn) continue;
+                double size = overlay.Props.fireSize;
+                if (size < 0.5) continue;   // torches and lamps: no plume of their own
+                into.Add(new SmokeEmission(C2(b.Position), CampfireSmokePerStep * Math.Min(1.5, size), SmokeMaterialKind.OrdinaryFire));
+            }
+        }
+
+        /// <summary>Closed roofed rooms become room stores; open doors, chimneys and smoke holes are their ports.</summary>
+        private void BuildRooms()
+        {
+            roomDescs.Clear();
+            roomById.Clear();
+            for (int k = 0; k < portCells.Count; k++) portShare[portCells[k]] = -1f;
+            portCells.Clear();
+            IReadOnlyList<Room> all = map.regionGrid.AllRooms;
+            for (int r = 0; r < all.Count; r++)
+            {
+                Room room = all[r];
+                if (room == null || room.TouchesMapEdge || room.UsesOutdoorTemperature || room.IsDoorway) continue;
+                if (room.CellCount <= 0 || room.CellCount > 4000) continue;
+                Room captured = room;
+                var desc = new RoomDescriptor { RoomId = room.ID, Area = room.CellCount, ContainsCell = c => captured.ContainsCell(IV(c)) };
+                foreach (IntVec3 b in room.BorderCells)
+                {
+                    if (!b.InBounds(map)) continue;
+                    Building_Door door = b.GetDoor(map);
+                    if (door == null) continue;
+                    IntVec3 outside = OutsideOf(b, room);
+                    double share = door.Open ? 1.0 : 0.0;
+                    if (portShare[Idx(b)] < 0f) portCells.Add(Idx(b));
+                    portShare[Idx(b)] = (float)share;
+                    if (share > 0 && outside.IsValid) desc.OpenPorts.Add(new RoomPort(C2(outside), share, false));
+                }
+                foreach (IntVec3 c in room.Cells)
+                {
+                    List<Thing> things = c.GetThingList(map);
+                    for (int k = 0; k < things.Count; k++)
+                    {
+                        var vent = things[k].TryGetComp<RM_CompRoomVent>();
+                        if (vent == null) continue;
+                        double share = vent.Share;
+                        if (portShare[Idx(c)] < 0f) portCells.Add(Idx(c));
+                        portShare[Idx(c)] = (float)share;
+                        if (share > 0) desc.OpenPorts.Add(new RoomPort(C2(c), share, true));
+                    }
+                }
+                roomDescs.Add(desc);
+                roomById[room.ID] = room;
+            }
+        }
+
+        private IntVec3 OutsideOf(IntVec3 door, Room room)
+        {
+            for (int k = 0; k < 4; k++)
+            {
+                IntVec3 n = door + GenAdj.CardinalDirections[k];
+                if (n.InBounds(map) && !room.ContainsCell(n) && n.Walkable(map)) return n;
+            }
+            return IntVec3.Invalid;
+        }
+
+        private void MarkAir(int i)
+        {
+            if (airStamp[i] == airStampGen) return;
+            airStamp[i] = airStampGen;
+            airDirty.Add(i);
+        }
+
+        private void WriteAirFields()
+        {
+            for (int k = 0; k < airDirty.Count; k++)
+            {
+                int i = airDirty[k];
+                smokeHead[i] = 0f;
+                smokeOverhead[i] = 0f;
+                smokeUnderDeck[i] = 0f;
+                smokeRoofLayer[i] = 0f;
+                smokeMaterial[i] = -1;
+            }
+            airDirty.Clear();
+            airStampGen++;
+            MarkPuffCells(plumes);
+            MarkPuffCells(overheadPlumes);
+            MarkPuffCells(underDeckPlumes);
+            foreach (RoomDescriptor d in roomDescs)
+            {
+                if (!rooms.TryGetStore(d.RoomId, out RoomSmokeStore st) || st.Head + st.Roof + st.Floor <= 0) continue;
+                foreach (IntVec3 c in roomById[d.RoomId].Cells) MarkAir(Idx(c));
+            }
+            for (int k = 0; k < airDirty.Count; k++)
+            {
+                int i = airDirty[k];
+                IntVec3 c = CellOf(i);
+                var c2 = new Cell2(c.x, c.z);
+                Room room = c.GetRoom(map);
+                bool indoor = room != null && roomById.ContainsKey(room.ID);
+                double outdoor = plumes.OutdoorDensityAndMaterial(c2, out SmokeMaterialKind mat, out bool any);
+                double overhead = overheadPlumes.OutdoorDensity(c2);
+                if (indoor)
+                {
+                    rooms.TryGetStore(room.ID, out RoomSmokeStore st);
+                    smokeHead[i] = st != null ? (float)st.Head : 0f;
+                    smokeRoofLayer[i] = st != null ? (float)st.Roof : 0f;
+                    smokeOverhead[i] = (float)(outdoor + overhead);   // outdoor puffs pass over the roof
+                    smokeMaterial[i] = smokeHead[i] > IgnitionMath.VisibleThreshold ? RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.OrdinaryFire) : -1;
+                }
+                else if (c.Roofed(map))
+                {
+                    // under an open-sided roof the head layer still mixes with the outdoor air
+                    smokeHead[i] = (float)outdoor;
+                    smokeOverhead[i] = (float)overhead;
+                    smokeMaterial[i] = any && outdoor > IgnitionMath.VisibleThreshold ? RM_SmokeMaterialSurface.Ordinal(mat) : -1;
+                }
+                else
+                {
+                    smokeHead[i] = (float)outdoor;
+                    smokeOverhead[i] = (float)overhead;
+                    smokeMaterial[i] = any && outdoor > IgnitionMath.VisibleThreshold ? RM_SmokeMaterialSurface.Ordinal(mat) : -1;
+                }
+                if (HasDeckAt(i)) smokeUnderDeck[i] = (float)underDeckPlumes.OutdoorDensity(c2);
+            }
+            WriteHazard();
+        }
+
+        private void MarkPuffCells(RM_PlumeKernel k)
+        {
+            List<SmokePuff> puffs = k.Puffs;
+            for (int p = 0; p < puffs.Count; p++)
+            {
+                SmokePuff puff = puffs[p];
+                int r = (int)Math.Ceiling(3.0 * Math.Sqrt(puff.Spread));
+                int cx = (int)Math.Round(puff.X), cz = (int)Math.Round(puff.Y);
+                for (int z = Math.Max(0, cz - r); z <= Math.Min(Height - 1, cz + r); z++)
+                    for (int x = Math.Max(0, cx - r); x <= Math.Min(Width - 1, cx + r); x++)
+                        MarkAir(Idx(x, z));
+            }
+        }
+
+        private void ExposeAir()
+        {
+            List<SmokePuff> head = plumes?.Puffs, over = overheadPlumes?.Puffs, under = underDeckPlumes?.Puffs;
+            LookPuffs(ref head, "airPuffs");
+            LookPuffs(ref over, "airPuffsOverhead");
+            LookPuffs(ref under, "airPuffsUnderDeck");
+            List<RoomSmokeStore> stores = rooms?.SaveState().Stores;
+            List<string> packed = null;
+            if (Scribe.mode == LoadSaveMode.Saving && stores != null)
+            {
+                packed = new List<string>();
+                foreach (RoomSmokeStore s in stores) packed.Add(s.RoomId + ";" + RM_IgnitionSave.D(s.Floor) + ";" + RM_IgnitionSave.D(s.Head) + ";" + RM_IgnitionSave.D(s.Roof));
+            }
+            Scribe_Collections.Look(ref packed, "airRoomStores", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                plumes.LoadState(new PlumeSnapshot { Puffs = head ?? new List<SmokePuff>() });
+                overheadPlumes.LoadState(new PlumeSnapshot { Puffs = over ?? new List<SmokePuff>() });
+                underDeckPlumes.LoadState(new PlumeSnapshot { Puffs = under ?? new List<SmokePuff>() });
+                var list = new List<RoomSmokeStore>();
+                if (packed != null)
+                    foreach (string p in packed)
+                    {
+                        string[] f = p.Split(';');
+                        if (f.Length == 4) list.Add(new RoomSmokeStore(int.Parse(f[0]), RM_IgnitionSave.P(f[1]), RM_IgnitionSave.P(f[2]), RM_IgnitionSave.P(f[3])));
+                    }
+                rooms.LoadState(new RoomExchangeSnapshot { Stores = list });
+            }
+        }
+
+        private static void LookPuffs(ref List<SmokePuff> puffs, string label)
+        {
+            List<string> packed = null;
+            if (Scribe.mode == LoadSaveMode.Saving && puffs != null)
+            {
+                packed = new List<string>(puffs.Count);
+                foreach (SmokePuff p in puffs)
+                    packed.Add(string.Join(";", RM_IgnitionSave.D(p.X), RM_IgnitionSave.D(p.Y), RM_IgnitionSave.D(p.Mass), RM_IgnitionSave.D(p.Variance), RM_IgnitionSave.D(p.Age), ((int)p.Material).ToString()));
+            }
+            Scribe_Collections.Look(ref packed, label, LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                puffs = new List<SmokePuff>();
+                if (packed == null) return;
+                foreach (string s in packed)
+                {
+                    string[] f = s.Split(';');
+                    if (f.Length != 6) continue;
+                    puffs.Add(new SmokePuff(RM_IgnitionSave.P(f[0]), RM_IgnitionSave.P(f[1]), RM_IgnitionSave.P(f[2]), RM_IgnitionSave.P(f[3]), RM_IgnitionSave.P(f[4]), (SmokeMaterialKind)int.Parse(f[5])));
+                }
+            }
+        }
+    }
+}

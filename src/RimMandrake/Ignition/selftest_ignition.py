@@ -7,6 +7,8 @@ Runs all offline proofs without RimWorld/Verse:
   3. Pure C# kernel test harness (`Source/SelfTest/RimMandrakeIgnition.SelfTest.csproj` on net8.0)
   4. First functional script offline checks (`validation.py` STATIC + `--mock`)
   5. Three-tier naming lint check on `src/RimMandrake/Ignition` (`naming_lint.py`)
+  6. Runtime surface: every promised name in the game-side source and defs (`selftest_ignition_surface.py`), generated
+     field and fixture files current (`make_surface_fields.py --check`, `make_fixture_defs.py --check`)
 
 Usage:
   python3 src/RimMandrake/Ignition/selftest_ignition.py
@@ -169,6 +171,12 @@ def main(argv: list[str] | None = None) -> int:
 
     ok_lint = check_naming_lint()
     results.append(("naming_lint", ok_lint))
+
+    # 6. the game-side build keeps the runtime surface: every promised name present, generated files current
+    ok_s, _ = run_step("surface", [sys.executable, str(HERE / "selftest_ignition_surface.py")], cwd=REPO)
+    ok_f, _ = run_step("surface_fields_current", [sys.executable, str(HERE / "make_surface_fields.py"), "--check"], cwd=REPO)
+    ok_x, _ = run_step("fixture_defs_current", [sys.executable, str(HERE / "make_fixture_defs.py"), "--check"], cwd=REPO)
+    results.append(("surface", ok_s and ok_f and ok_x))
 
     passed = sum(1 for _, ok in results if ok)
     total = len(results)

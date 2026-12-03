@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ignition's buildings. Art is placeholder (vanilla textures and a drawn tail); the owed art goes through `art install`. -->
+<Defs>
+
+  <ThingDef Name="RM_IgnitionWindReaderBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.15</fillPercent>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <rotatable>false</rotatable>
+    <canOverlapZones>false</canOverlapZones>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+      <Flammability>1.0</Flammability>
+      <Mass>3</Mass>
+    </statBases>
+    <costList>
+      <WoodLog>15</WoodLog>
+      <Cloth>10</Cloth>
+    </costList>
+    <designationCategory>Misc</designationCategory>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <constructEffect>ConstructWood</constructEffect>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_IgnitionWindReaderBase">
+    <defName>RM_Windsock</defName>
+    <label>windsock</label>
+    <description>A cloth sleeve on a pole. It fills and points the way the wind blows, lifts in a gust and hangs slack in a calm.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/TorchLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="RimMandrake.Ignition.CompProperties_WindReader">
+        <tailColor>(0.95, 0.45, 0.15)</tailColor>
+        <tailLength>1.1</tailLength>
+        <tailWidth>0.32</tailWidth>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_IgnitionWindReaderBase">
+    <defName>RM_WindVane</defName>
+    <label>wind vane</label>
+    <description>A pivoting vane on a post. Its tail points downwind; a turn in the wind turns it.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/TorchLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+      <color>(0.6, 0.6, 0.65)</color>
+    </graphicData>
+    <costList Inherit="False">
+      <Steel>20</Steel>
+    </costList>
+    <comps>
+      <li Class="RimMandrake.Ignition.CompProperties_WindReader">
+        <tailColor>(0.35, 0.35, 0.4)</tailColor>
+        <tailLength>0.8</tailLength>
+        <tailWidth>0.14</tailWidth>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RM_GasFan</defName>
+    <label>large fan</label>
+    <description>A powered large fan. It pushes air, smoke and gas along the way it faces; a gas-filled corridor clears only through a real outlet.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Misc/PassiveCooler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.6</fillPercent>
+    <rotatable>true</rotatable>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Mass>15</Mass>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <designationCategory>Temperature</designationCategory>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>150</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="RimMandrake.Ignition.CompProperties_GasFan">
+        <strength>5</strength>
+        <radius>9</radius>
+      </li>
+    </comps>
+    <constructEffect>ConstructMetal</constructEffect>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RM_AshMound</defName>
+    <label>ash mound</label>
+    <description>A mound of drifted ash over buried supplies. Sweep the ash off to recover what it covers.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Misc/PartySpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.45, 0.43, 0.41)</color>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <building>
+      <isEdifice>false</isEdifice>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+    </building>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li Class="RimMandrake.Ignition.CompProperties_AshMound" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef Name="RM_IgnitionRoofPortBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>800</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <designationCategory>Temperature</designationCategory>
+    <building>
+      <isEdifice>false</isEdifice>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_IgnitionRoofPortBase">
+    <defName>RM_Chimney</defName>
+    <label>chimney</label>
+    <description>A flue through the roof of a room. While it stands, the room's smoke leaves from under the roof.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/Urn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.55, 0.5, 0.48)</color>
+    </graphicData>
+    <costList>
+      <BlocksGranite>25</BlocksGranite>
+    </costList>
+    <comps>
+      <li Class="RimMandrake.Ignition.CompProperties_RoomVent">
+        <share>0.8</share>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_IgnitionRoofPortBase">
+    <defName>RM_SmokeHole</defName>
+    <label>smoke hole</label>
+    <description>An opening cut in a room's roof. While it is open, smoke rising under the roof escapes through it.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/PartySpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.25, 0.22, 0.2)</color>
+    </graphicData>
+    <costList>
+      <WoodLog>5</WoodLog>
+    </costList>
+    <comps>
+      <li Class="RimMandrake.Ignition.CompProperties_RoomVent">
+        <share>0.5</share>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RM_BurningRagProjectile</defName>
+    <label>burning rag</label>
+    <thingClass>RimMandrake.Ignition.RM_Projectile_BurningRag</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Molotov</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <speed>22</speed>
+      <arcHeightFactor>0.6</arcHeightFactor>
+      <shadowSize>0.4</shadowSize>
+      <flyOverhead>true</flyOverhead>
+      <damageDef>Burn</damageDef>
+      <damageAmountBase>1</damageAmountBase>
+    </projectile>
+  </ThingDef>
+
+</Defs>

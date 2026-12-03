@@ -33,7 +33,7 @@ DEFS = {}
 
 FIXTURES = {
     # blast (bar blast): every notice carries an event identity; "radius" is the notice's declared reach in cells
-    "RM_IgnitionFixture_HotBlastR6": "on placement broadcasts ONE hot blast notice (AirWave, hot) of radius 6 at its cell "
+    "RM_IgnitionFixture_HotBlastRadiusSix": "on placement broadcasts ONE hot blast notice (AirWave, hot) of radius 6 at its cell "
                                      "with a fresh event identity, sent twice with that identity (deduplication)",
     "RM_IgnitionFixture_HarmlessBlast": "on placement broadcasts ONE harmless (not hot) blast notice (AirWave) of radius 6 "
                                         "at its cell with a fresh event identity",

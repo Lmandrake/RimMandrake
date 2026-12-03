@@ -1,0 +1,140 @@
+// Save and load of the kernels' snapshots (plan.md §Settings, save and load: front and pending heat links, active ember
+// flights and randomness). Each record is one invariant-culture string line, so a save stays readable and compact.
+using System.Collections.Generic;
+using System.Globalization;
+using Verse;
+
+namespace RimMandrake.Ignition
+{
+    internal static class RM_IgnitionSave
+    {
+        private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
+
+        public static string D(double v) => v.ToString("R", Inv);
+        public static double P(string s) => double.Parse(s, Inv);
+
+        public static void LookFireEdge(RM_IgnitionMapComponent c)
+        {
+            FireEdgeSnapshot snap = default(FireEdgeSnapshot);
+            List<string> fires = null, links = null, ignited = null;
+            string head = null;
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                snap = c.fireEdge.SaveState();
+                fires = new List<string>();
+                foreach (FireEdgeSavedBurn b in snap.ActiveFires)
+                    fires.Add(string.Join(";", b.Cell.X, b.Cell.Y, D(b.Burn.Born), D(b.Burn.StartsAt), D(b.Burn.Ends), (int)b.Burn.Fuel, Esc(b.Burn.Cause), Esc(b.Burn.ActorId)));
+                links = new List<string>();
+                foreach (FireEdgeSavedLink l in snap.PendingLinks)
+                    links.Add(string.Join(";", l.Source.X, l.Source.Y, l.Target.X, l.Target.Y, D(l.Link.Began), D(l.Link.Duration), D(l.Link.Credit)));
+                ignited = new List<string>();
+                foreach (Cell2 g in snap.IgnitedHistory) ignited.Add(g.X + ";" + g.Y);
+                head = string.Join(";", snap.HasWind ? 1 : 0, D(snap.LastWind.Strength), D(snap.LastWind.BearingDegrees), D(snap.LastWind.Vx), D(snap.LastWind.Vy), snap.LastWind.IsCalm ? 1 : 0, snap.NextSerial);
+            }
+            Scribe_Values.Look(ref head, "fireEdgeHead");
+            Scribe_Collections.Look(ref fires, "fireEdgeFires", LookMode.Value);
+            Scribe_Collections.Look(ref links, "fireEdgeLinks", LookMode.Value);
+            Scribe_Collections.Look(ref ignited, "fireEdgeIgnited", LookMode.Value);
+            if (Scribe.mode != LoadSaveMode.LoadingVars || head == null) return;
+            string[] h = head.Split(';');
+            snap = new FireEdgeSnapshot
+            {
+                HasWind = h[0] == "1",
+                LastWind = new WindSample(P(h[1]), P(h[2]), P(h[3]), P(h[4]), h[5] == "1"),
+                NextSerial = long.Parse(h[6], Inv),
+                ActiveFires = new List<FireEdgeSavedBurn>(),
+                PendingLinks = new List<FireEdgeSavedLink>(),
+                IgnitedHistory = new List<Cell2>(),
+            };
+            if (fires != null)
+                foreach (string s in fires)
+                {
+                    string[] f = s.Split(';');
+                    snap.ActiveFires.Add(new FireEdgeSavedBurn
+                    {
+                        Cell = new Cell2(int.Parse(f[0]), int.Parse(f[1])),
+                        Burn = new BurnRecord(P(f[2]), P(f[3]), P(f[4]), (FuelKind)int.Parse(f[5]), Un(f[6]), Un(f[7])),
+                    });
+                }
+            if (links != null)
+                foreach (string s in links)
+                {
+                    string[] f = s.Split(';');
+                    snap.PendingLinks.Add(new FireEdgeSavedLink
+                    {
+                        Source = new Cell2(int.Parse(f[0]), int.Parse(f[1])),
+                        Target = new Cell2(int.Parse(f[2]), int.Parse(f[3])),
+                        Link = new HeatLink(P(f[4]), P(f[5]), P(f[6])),
+                    });
+                }
+            if (ignited != null)
+                foreach (string s in ignited)
+                {
+                    string[] f = s.Split(';');
+                    snap.IgnitedHistory.Add(new Cell2(int.Parse(f[0]), int.Parse(f[1])));
+                }
+            c.fireEdge.LoadState(snap);
+        }
+
+        public static void LookEmbers(RM_IgnitionMapComponent c)
+        {
+            string head = null;
+            List<string> flights = null, sources = null;
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                EmberSnapshot snap = c.embers.SaveState();
+                head = string.Join(";", D(snap.WindX), D(snap.WindY), snap.NextSerial, snap.RngState.ToString(Inv));
+                flights = new List<string>();
+                foreach (EmberFlight f in snap.Flights)
+                    flights.Add(string.Join(";", f.Serial, f.Source.X, f.Source.Y, f.LaunchedTick, f.LandsTick, D(f.Heat), D(f.ScatterX), D(f.ScatterY), D(f.WindXAtLaunch), D(f.WindYAtLaunch), D(f.Roll), Esc(f.Cause), Esc(f.ActorId)));
+                sources = new List<string>();
+                foreach (EmberSourceSchedule s in snap.Sources)
+                    sources.Add(string.Join(";", s.WhenTick, s.Cell.X, s.Cell.Y, D(s.BornTick)));
+            }
+            Scribe_Values.Look(ref head, "emberHead");
+            Scribe_Collections.Look(ref flights, "emberFlights", LookMode.Value);
+            Scribe_Collections.Look(ref sources, "emberSources", LookMode.Value);
+            if (Scribe.mode != LoadSaveMode.LoadingVars || head == null) return;
+            string[] h = head.Split(';');
+            var snap2 = new EmberSnapshot
+            {
+                WindX = P(h[0]),
+                WindY = P(h[1]),
+                NextSerial = long.Parse(h[2], Inv),
+                RngState = ulong.Parse(h[3], Inv),
+                Flights = new List<EmberFlight>(),
+                Sources = new List<EmberSourceSchedule>(),
+            };
+            if (flights != null)
+                foreach (string s in flights)
+                {
+                    string[] f = s.Split(';');
+                    snap2.Flights.Add(new EmberFlight
+                    {
+                        Serial = long.Parse(f[0], Inv),
+                        Source = new Cell2(int.Parse(f[1]), int.Parse(f[2])),
+                        LaunchedTick = int.Parse(f[3]),
+                        LandsTick = int.Parse(f[4]),
+                        Heat = P(f[5]),
+                        ScatterX = P(f[6]),
+                        ScatterY = P(f[7]),
+                        WindXAtLaunch = P(f[8]),
+                        WindYAtLaunch = P(f[9]),
+                        Roll = P(f[10]),
+                        Cause = Un(f[11]),
+                        ActorId = Un(f[12]),
+                    });
+                }
+            if (sources != null)
+                foreach (string s in sources)
+                {
+                    string[] f = s.Split(';');
+                    snap2.Sources.Add(new EmberSourceSchedule { WhenTick = int.Parse(f[0]), Cell = new Cell2(int.Parse(f[1]), int.Parse(f[2])), BornTick = P(f[3]) });
+                }
+            c.embers.LoadState(snap2);
+        }
+
+        private static string Esc(string s) => (s ?? "unknown").Replace(";", ",");
+        private static string Un(string s) => string.IsNullOrEmpty(s) ? "unknown" : s;
+    }
+}

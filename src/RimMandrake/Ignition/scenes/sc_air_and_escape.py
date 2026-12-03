@@ -3,7 +3,7 @@ the smoke-invaded black and can reach the dry clear refuge before collapse." (sc
 cooled black lane is eligible again."
 
 Staged on soil under RM_IgnitionFixture_WindScript_Steady (toward +x): two matched halves, main (z0 = 2) and control
-(z0 = 18). Each half: a grass lane (x 12..24, z0+8..z0+9) that a lighter burns at the start (RM_LightFire) and that has
+(z0 = 18). Each half: a grass lane (x 12..24, z0+8..z0+9) that a lighter burns at the start (RM_IgnitionLightFire) and that has
 cooled 4000 ticks later (the black lane); a sealed granite refuge (x 26..32, z0..z0+6) roofed by
 RM_IgnitionFixture_RoofRoomWhole with its one door on the clean south side, away from the lane; a grass patch
 (x 9..13, z0+2..z0+5) and a breathing colonist P beside it at (17, z0+4). Then a declared tar plume
@@ -80,7 +80,7 @@ def collect(s, rd):
     K.stage(s, rd, station=STATION, things=things, cast=cast,
                    terrain={"soil": dict(rect=(0, 0, 40, 34), terrain="Soil")})
     for h in HALF:
-        s.act.job("L_" + h, "RM_LightFire", cell=rd.at(_geo(h)["light"]))
+        s.act.job("L_" + h, "RM_IgnitionLightFire", cell=rd.at(_geo(h)["light"]))
     K.play(s, 4000)
     rd.map_field("pre.front", "frontCellCount")
     for h in HALF:

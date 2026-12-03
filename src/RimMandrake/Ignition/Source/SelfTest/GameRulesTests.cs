@@ -1,0 +1,166 @@
+// Offline tests of the pure rules the game-side code calls (Source/Kernel/RM_GameRulesKernel.cs and the forced path of
+// RM_WindKernel.SampleAt). The game side holds no decision logic of its own: each decision here is the shipped one.
+using System;
+using System.Collections.Generic;
+
+namespace RimMandrake.Ignition.SelfTest
+{
+    internal static class GameRulesTests
+    {
+        private static List<WindForcingSegment> TurnScript()
+        {
+            // RM_IgnitionFixture_WindScript_Turn (runtime_surface.md)
+            double o = RM_WindLevels.Ordinary, g = RM_WindLevels.Gust;
+            return new List<WindForcingSegment>
+            {
+                new WindForcingSegment(0, 1200, o, o, 30),
+                new WindForcingSegment(1200, 2000, g, g, 30),
+                new WindForcingSegment(2000, 2400, o, o, 30),
+                new WindForcingSegment(2400, 3200, 0, 0, 30),
+                new WindForcingSegment(3200, 3600, o, o, 30),
+                new WindForcingSegment(3600, 5400, o, o, 130),
+                new WindForcingSegment(5400, 6600, g, g, 130),
+                new WindForcingSegment(6600, 7800, 0, 0, 130),
+                new WindForcingSegment(7800, -1, o, o, 130),
+            };
+        }
+
+        public static void Run(TestRunner t)
+        {
+            t.RunCase("game_rules/forcing_turn_script", () =>
+            {
+                var s = TurnScript();
+                double st, b;
+                TestRunner.AssertTrue(RM_WindForcing.Evaluate(s, 900, out st, out b), "forced at 900");
+                TestRunner.AssertNear(RM_WindLevels.Ordinary, st, 1e-9, "ordinary strength");
+                TestRunner.AssertNear(30, b, 1e-9, "ordinary bearing");
+                RM_WindForcing.Evaluate(s, 1800, out st, out b);
+                TestRunner.AssertNear(RM_WindLevels.Gust, st, 1e-9, "gust strength");
+                RM_WindForcing.Evaluate(s, 3000, out st, out b);
+                TestRunner.AssertNear(0, st, 1e-9, "calm strength");
+                RM_WindForcing.Evaluate(s, 4800, out st, out b);
+                TestRunner.AssertNear(130, b, 1e-9, "turned bearing");
+                RM_WindForcing.Evaluate(s, 99999, out st, out b);
+                TestRunner.AssertNear(RM_WindLevels.Ordinary, st, 1e-9, "open last segment");
+                TestRunner.AssertTrue(!RM_WindForcing.Evaluate(new List<WindForcingSegment>(), 5, out st, out b), "no segments: not forced");
+            });
+            t.RunCase("game_rules/forcing_ramp_linear", () =>
+            {
+                var ramp = new List<WindForcingSegment> { new WindForcingSegment(1800, 5400, 0, RM_WindLevels.Gale, 0) };
+                double st, b;
+                RM_WindForcing.Evaluate(ramp, 3600, out st, out b);
+                TestRunner.AssertNear(RM_WindLevels.Gale / 2.0, st, 1e-9, "ramp midpoint");
+                TestRunner.AssertTrue(!RM_WindForcing.Evaluate(ramp, 100, out st, out b), "before the first segment: not forced");
+            });
+            t.RunCase("game_rules/forced_sample_is_the_forced_weather", () =>
+            {
+                var k = new RM_WindKernel(phaseBias: 1.3, phaseGust: 2.2, phaseLull: 0.4);
+                var prev = new PrevailingWindSpec(true, 60, 0.35);
+                WindSample w = k.SampleAt(new Cell2(5, 5), 3.0, 130.0, prev, null, forced: true);
+                TestRunner.AssertNear(3.0, w.Strength, 1e-9, "forced strength unchanged by gust envelope");
+                TestRunner.AssertNear(130.0, w.BearingDegrees, 1e-9, "forced bearing not pulled by drift or prevailing");
+                WindSample c = k.SampleAt(new Cell2(5, 5), 0.0, 130.0, prev, null, forced: true);
+                TestRunner.AssertTrue(c.IsCalm && c.Vx == 0 && c.Vy == 0, "forced calm is true calm");
+                WindSample u = k.SampleAt(new Cell2(5, 5), 3.0, 130.0, prev, null);
+                TestRunner.AssertTrue(Math.Abs(u.BearingDegrees - 130.0) > 1e-6, "unforced sample still drifts and is pulled");
+            });
+            t.RunCase("game_rules/forced_fan_still_adds", () =>
+            {
+                var k = new RM_WindKernel();
+                k.RegisterLocalSource(new LocalWindSource("fan", LocalWindSourceKind.Fan, new Cell2(0, 0), 6, 2.0, 90, true));
+                WindSample w = k.SampleAt(new Cell2(0, 1), 0.0, 0.0, default(PrevailingWindSpec), null, forced: true);
+                TestRunner.AssertTrue(!w.IsCalm && w.Vy > 0, "a fan moves air in forced calm");
+            });
+            t.RunCase("game_rules/wander_follows_prevailing", () =>
+            {
+                ulong rng = 77UL;
+                double b = 250.0, sx = 0, sy = 0;
+                var prev = new PrevailingWindSpec(true, 60, 0.35);
+                for (int i = 0; i < 4000; i++)
+                {
+                    b = RM_WeatherWander.Step(b, prev, ref rng, 60);
+                    if (i > 500) { sx += Math.Cos(b * Math.PI / 180); sy += Math.Sin(b * Math.PI / 180); }
+                }
+                double mean = WindSample.WrapDegrees(Math.Atan2(sy, sx) * 180 / Math.PI);
+                TestRunner.AssertTrue(Math.Abs(RM_WindKernel.AngularDiffDegrees(mean, 60)) < 25, "mean bearing near prevailing: " + mean);
+            });
+            t.RunCase("game_rules/wander_without_prevailing_wanders", () =>
+            {
+                ulong rng = 5UL;
+                double b = 0.0;
+                var seen = new bool[8];
+                double maxStep = 0;
+                for (int i = 0; i < 20000; i++)
+                {
+                    double nb = RM_WeatherWander.Step(b, default(PrevailingWindSpec), ref rng, 60);
+                    maxStep = Math.Max(maxStep, Math.Abs(RM_WindKernel.AngularDiffDegrees(b, nb)));
+                    b = nb;
+                    seen[(int)(WindSample.WrapDegrees(b) / 45.0) % 8] = true;
+                }
+                int n = 0;
+                foreach (bool s in seen) if (s) n++;
+                TestRunner.AssertTrue(n >= 6, "wandering weather visits most bearings: " + n + " of 8 eighths");
+                TestRunner.AssertTrue(maxStep < 10.0, "a bearing changes slowly per 60 ticks: max " + maxStep);
+                ulong r1 = 9, r2 = 9;
+                TestRunner.AssertNear(RM_WeatherWander.Step(10, default(PrevailingWindSpec), ref r1, 60),
+                                      RM_WeatherWander.Step(10, default(PrevailingWindSpec), ref r2, 60), 0, "deterministic");
+            });
+            t.RunCase("game_rules/reader_lean_and_facing", () =>
+            {
+                TestRunner.AssertNear(0, RM_WindReaderRule.Lean(0), 0, "calm lean is zero");
+                double lo = RM_WindReaderRule.Lean(RM_WindLevels.Ordinary), hi = RM_WindReaderRule.Lean(RM_WindLevels.Gust);
+                TestRunner.AssertTrue(hi > lo && lo > 0 && hi < 1, "lean rises with strength and never saturates");
+                double f = RM_WindReaderRule.Facing(77.0, new WindSample(0, 130, 0, 0, true));
+                TestRunner.AssertNear(77.0, f, 0, "calm keeps the last facing");
+                f = RM_WindReaderRule.Facing(77.0, new WindSample(3, 130));
+                TestRunner.AssertNear(130.0, f, 1e-9, "a reader faces the way the air moves");
+            });
+            t.RunCase("game_rules/plume_density_and_material", () =>
+            {
+                var k = new RM_PlumeKernel();
+                k.Puffs.Add(new SmokePuff(5, 5, 1.0, 0.8, 0, SmokeMaterialKind.Tar));
+                k.Puffs.Add(new SmokePuff(7, 5, 0.3, 0.8, 0, SmokeMaterialKind.Grass));
+                k.RebuildIndex();
+                double d = k.OutdoorDensityAndMaterial(new Cell2(5, 5), out SmokeMaterialKind m, out bool any);
+                TestRunner.AssertNear(k.OutdoorDensity(new Cell2(5, 5)), d, 1e-12, "same density as OutdoorDensity");
+                TestRunner.AssertTrue(any && m == SmokeMaterialKind.Tar, "dominant material at the tar puff");
+                k.OutdoorDensityAndMaterial(new Cell2(7, 5), out m, out any);
+                TestRunner.AssertTrue(any && m == SmokeMaterialKind.Grass, "dominant material at the grass puff");
+                k.OutdoorDensityAndMaterial(new Cell2(40, 40), out m, out any);
+                TestRunner.AssertTrue(!any, "no material where no puff reaches");
+                TestRunner.AssertEqual(2, RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.OrdinaryFire), "surface ordinal OrdinaryFire");
+                TestRunner.AssertEqual(0, RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass), "surface ordinal Grass");
+                TestRunner.AssertEqual(1, RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar), "surface ordinal Tar");
+            });
+            t.RunCase("game_rules/extinguish_spends_no_fuel_and_stops_spread", () =>
+            {
+                var map = new FakeMap(12, FuelKind.Dry);
+                var k = new RM_FireEdgeKernel();
+                var w = new WindSample(3, 0);
+                TestRunner.AssertTrue(k.Light(map, new Cell2(5, 5), 0, w), "lit");
+                k.Step(map, 1, w);
+                TestRunner.AssertTrue(k.Links.Count > 0, "links planned");
+                TestRunner.AssertTrue(k.Extinguish(new Cell2(5, 5)), "extinguished");
+                TestRunner.AssertTrue(!k.Fires.ContainsKey(new Cell2(5, 5)), "no fire left");
+                TestRunner.AssertEqual(FuelKind.Dry, map.FuelAt(new Cell2(5, 5)), "fuel not spent");
+                foreach (CellPair p in k.Links.Keys) TestRunner.AssertTrue(!p.Source.Equals(new Cell2(5, 5)), "no link left from the cell");
+                k.Step(map, 100000, w);
+                TestRunner.AssertEqual(0, k.Fires.Count, "nothing spreads after");
+                TestRunner.AssertTrue(!k.Extinguish(new Cell2(1, 1)), "no fire: false");
+                var k2 = new RM_FireEdgeKernel();
+                var map2 = new FakeMap(12, FuelKind.Dry);
+                k2.Light(map2, new Cell2(5, 5), 0, w);
+                double firstEnd = k2.Fires[new Cell2(5, 5)].Ends;
+                k2.Extinguish(new Cell2(5, 5));
+                TestRunner.AssertTrue(k2.Light(map2, new Cell2(5, 5), 50, w), "relightable after a crew put it out");
+                k2.Step(map2, firstEnd + 1, w);
+                TestRunner.AssertTrue(k2.Fires.ContainsKey(new Cell2(5, 5)), "the old fire's expiry does not end the new fire");
+            });
+            t.RunCase("game_rules/vanilla_strength_mapping", () =>
+            {
+                TestRunner.AssertNear(0, RM_WindLevels.FromVanillaWindSpeed(0), 0, "vanilla zero is calm");
+                TestRunner.AssertTrue(RM_WindLevels.FromVanillaWindSpeed(2.0) > RM_WindLevels.FromVanillaWindSpeed(0.5), "monotonic");
+            });
+        }
+    }
+}

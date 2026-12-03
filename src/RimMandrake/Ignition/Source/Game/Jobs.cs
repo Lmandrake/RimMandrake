@@ -1,0 +1,179 @@
+// Fire orders and their companions (bar fire_orders; contract IgnitionLaw): a pawn lights a cell, throws a burning rag,
+// wets ground fuel, or sweeps ash. A refused order shows its plain reason where it was aimed (refusedTick/refusedReason).
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+
+namespace RimMandrake.Ignition
+{
+    public static class RM_FireOrderReason
+    {
+        public const int Unreachable = 0;
+        public const int Wet = 1;
+        public const int NotFuel = 2;
+
+        public static string Text(int reason)
+        {
+            switch (reason)
+            {
+                case Unreachable: return "Can't reach";
+                case Wet: return "Too wet to catch";
+                default: return "Nothing here will burn";
+            }
+        }
+    }
+
+    public partial class RM_IgnitionMapComponent
+    {
+        /// <summary>Why fire will not take on this cell now, or -1 when it can (the plain reason a refusal shows).</summary>
+        public int RefusalReason(IntVec3 c)
+        {
+            if (CanIgnite(c)) return -1;
+            FuelKind f = gameMap.FuelAt(C2(c));
+            if (f == FuelKind.Wet || (wetness[Idx(c)] >= WetFuelThreshold)) return RM_FireOrderReason.Wet;
+            return RM_FireOrderReason.NotFuel;
+        }
+
+        /// <summary>Show a refused fire order: a text at the cell and the stored reason.</summary>
+        public void ShowRefusal(IntVec3 c, int reason)
+        {
+            if (!c.InBounds(map)) return;
+            int i = Idx(c);
+            refusedTick[i] = Now;
+            refusedReason[i] = reason;
+            MoteMaker.ThrowText(c.ToVector3Shifted(), map, RM_FireOrderReason.Text(reason), new Color(1f, 0.75f, 0.4f), 3.5f);
+        }
+
+        /// <summary>A light-fire order lit this cell from where the pawn stood.</summary>
+        public void RecordOrderLit(IntVec3 c, IntVec3 from)
+        {
+            int i = Idx(c);
+            litFromDX[i] = from.x - c.x;
+            litFromDZ[i] = from.z - c.z;
+        }
+
+        /// <summary>Sweeping clears ash only (sand and snow keep their depth). Returns the depth removed.</summary>
+        public float SweepAsh(IntVec3 c)
+        {
+            if (!c.InBounds(map)) return 0f;
+            int i = Idx(c);
+            float d = ashDepth[i];
+            ashDepth[i] = 0f;
+            OnAshCleared(c);
+            return d;
+        }
+    }
+
+    public abstract class JobDriver_RM_CellWork : JobDriver
+    {
+        protected abstract int WorkTicks { get; }
+        protected abstract void Act(RM_IgnitionMapComponent m, IntVec3 cell);
+        protected virtual PathEndMode EndMode => PathEndMode.Touch;
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOn(() => RM_IgnitionMapComponent.Of(pawn.Map) == null);
+            yield return Toils_Goto.GotoCell(TargetIndex.A, EndMode);
+            yield return Toils_General.Wait(WorkTicks).WithProgressBarToilDelay(TargetIndex.A);
+            var act = ToilMaker.MakeToil("RM_Act");
+            act.initAction = () => Act(RM_IgnitionMapComponent.Of(pawn.Map), job.targetA.Cell);
+            act.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return act;
+        }
+    }
+
+    public class JobDriver_RM_LightFire : JobDriver_RM_CellWork
+    {
+        protected override int WorkTicks => 90;
+
+        protected override void Act(RM_IgnitionMapComponent m, IntVec3 cell)
+        {
+            int why = m.RefusalReason(cell);
+            if (why >= 0) { m.ShowRefusal(cell, why); return; }
+            if (m.TryIgnite(cell, "order", pawn)) m.RecordOrderLit(cell, pawn.Position);
+            else m.ShowRefusal(cell, m.RefusalReason(cell) < 0 ? RM_FireOrderReason.NotFuel : m.RefusalReason(cell));
+        }
+    }
+
+    public class JobDriver_RM_WetGround : JobDriver_RM_CellWork
+    {
+        protected override int WorkTicks => 120;
+
+        protected override void Act(RM_IgnitionMapComponent m, IntVec3 cell)
+        {
+            m.WetCell(cell, 1f);
+            FleckMaker.ThrowDustPuffThick(cell.ToVector3Shifted(), pawn.Map, 1.2f, new Color(0.6f, 0.75f, 0.9f));
+        }
+    }
+
+    public class JobDriver_RM_SweepAsh : JobDriver_RM_CellWork
+    {
+        protected override int WorkTicks => 150;
+        protected override PathEndMode EndMode => PathEndMode.OnCell;
+
+        protected override void Act(RM_IgnitionMapComponent m, IntVec3 cell)
+        {
+            m.SweepAsh(cell);
+        }
+    }
+
+    /// <summary>A pawn throws a burning rag: it flies with a cinder and smoke trail and resolves where it lands.</summary>
+    public class JobDriver_RM_ThrowBurningRag : JobDriver
+    {
+        public const float Range = 7.9f;
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOn(() => RM_IgnitionMapComponent.Of(pawn.Map) == null);
+            yield return Toils_Combat.GotoCastPosition(TargetIndex.A, TargetIndex.None, false, 0.95f);
+            yield return Toils_General.Wait(45).WithProgressBarToilDelay(TargetIndex.A);
+            var toss = ToilMaker.MakeToil("RM_Throw");
+            toss.initAction = () =>
+            {
+                ThingDef projDef = DefDatabase<ThingDef>.GetNamed("RM_BurningRagProjectile");
+                var proj = (Projectile)GenSpawn.Spawn(projDef, pawn.Position, pawn.Map);
+                proj.Launch(pawn, pawn.DrawPos, job.targetA, job.targetA, ProjectileHitFlags.IntendedTarget);
+            };
+            toss.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return toss;
+        }
+    }
+
+    public class RM_Projectile_BurningRag : Projectile
+    {
+        protected override void Tick()
+        {
+            base.Tick();
+            if (Spawned && this.IsHashIntervalTick(4))
+            {
+                FleckMaker.ThrowMicroSparks(DrawPos, Map);
+                FleckMaker.ThrowSmoke(DrawPos, Map, 0.4f);
+            }
+        }
+
+        protected override void Impact(Thing hitThing, bool blockedByShield = false)
+        {
+            Map m0 = Map;
+            IntVec3 cell = Position;
+            base.Impact(hitThing, blockedByShield);
+            RM_IgnitionMapComponent m = RM_IgnitionMapComponent.Of(m0);
+            if (m == null || !cell.InBounds(m0)) return;
+            int why = m.RefusalReason(cell);
+            if (why >= 0) { m.ShowRefusal(cell, why); return; }
+            m.TryIgnite(cell, "rag", launcher);
+        }
+    }
+
+    /// <summary>Eye protection a worn apparel gives against smoke (BreathingHarm: eye coverage is read on its own).</summary>
+    public class RM_SmokeProtectionExtension : DefModExtension
+    {
+        public float eyeProtection;
+        public float breathProtection;
+    }
+}

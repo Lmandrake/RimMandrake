@@ -167,7 +167,7 @@ SmokeMaterialKind ordinals: Grass 0, Tar 1, OrdinaryFire 2, Blast 3, Weather 4.
 | `RM_WindVane` | ThingDef: a buildable wind vane with RM_CompWindReader |
 | `RM_GasFan` | ThingDef: a powered large fan that pushes air and gas along its facing (RM_CompGasFan) |
 | `RM_AshMound` | ThingDef: the visible mound over loose supplies buried in ash (RM_CompAshMound) |
-| `RM_LightFire` | JobDef: a pawn lights the target cell's fuel (the direct light-fire order) |
+| `RM_IgnitionLightFire` | JobDef: a pawn lights the target cell's fuel (the direct light-fire order) |
 | `RM_ThrowBurningRag` | JobDef: a pawn throws a burning rag at the target cell |
 | `RM_SmokeInhalation` | HediffDef: the lung dose's visible health entry |
 | `RM_EyeSting` | HediffDef: the eye irritation's visible health entry |
@@ -196,7 +196,7 @@ so a scene drives the mod with a placed thing and never with a live write (a tun
 | `RM_IgnitionFixture_HotBlast` | on placement broadcasts ONE hot blast notice (AirWave) at its cell, twice with one event identity, to prove deduplication |
 | `RM_IgnitionFixture_AshFall` | registers a declared ash storm (AshAndBurn) over the map from placement |
 | `RM_IgnitionFixture_HeatSource` | a foreign declared HeatSource (IgnitionLaw) that is hot while it stands |
-| `RM_IgnitionFixture_Roof5x5` | on placement lays a constructed thin roof over the 5x5 cells whose south-west corner is its own cell (the scene library has no roof verb); RM_CompAirFixture.applied |
+| `RM_IgnitionFixture_RoofFiveSquare` | on placement lays a constructed thin roof over the 5x5 cells whose south-west corner is its own cell (the scene library has no roof verb); RM_CompAirFixture.applied |
 | `RM_IgnitionFixture_SmokeBank` | a declared SmokeSource (material OrdinaryFire) holding a 3x3 head-height bank centred on its cell at one constant emission from placement while it stands |
 | `RM_IgnitionFixture_SmokeBank_Shift` | as RM_IgnitionFixture_SmokeBank, and at +1500 its 3x3 footprint moves 4 cells toward its rotation's facing, held there while it stands |
 | `RM_IgnitionFixture_SmokeBank_Overhead` | a declared SmokeSource (material OrdinaryFire) that lays its 3x3 bank centred on its cell in the overhead layer only (none at head height), from placement while it stands |
@@ -211,10 +211,10 @@ so a scene drives the mod with a placed thing and never with a live write (a tun
 | `RM_IgnitionFixture_GasPuff_DeadlifeDust` | on placement releases one finite native DeadlifeDust amount at its cell through the native gas adapter (vanilla GasUtility) over 60 ticks, then adds nothing (RM_CompAirFixture.releasedTick) |
 | `RM_IgnitionFixture_GasHold_BlindSmoke` | keeps native BlindSmoke at its cell topped up through the native gas adapter from placement while it stands |
 | `RM_IgnitionFixture_GasHold_ToxGas` | keeps native ToxGas at its cell topped up through the native gas adapter from placement while it stands |
-| `RM_IgnitionFixture_RoofRect8x12` | on placement lays a constructed thin roof over the 8 x 12 cells (x by z) whose south-west corner is 2 cells north of the fixture (dx 0..7, dz 2..13); a staging aid, the stage verb takes roofs off |
+| `RM_IgnitionFixture_RoofEightByTwelve` | on placement lays a constructed thin roof over the 8 x 12 cells (x by z) whose south-west corner is 2 cells north of the fixture (dx 0..7, dz 2..13); a staging aid, the stage verb takes roofs off |
 | `RM_IgnitionFixture_CoolSmoke` | a declared SmokeSource of material OrdinaryFire at heat 0 that emits over the 8 x 12 cells (x by z) centred on itself from placement while it stands: a broad smoke source that is not hot |
 | `RM_IgnitionFixture_SoakCell` | on placement applies the public wetting action (IgnitionLaw wetness 1, what RM_WetGround gives) once to the one cell 2 south of the fixture (dz -2) |
-| `RM_IgnitionFixture_Soak2x2` | on placement applies the public wetting action (wetness 1) once to the 2 x 2 cells whose south-west corner is 1 north of the fixture (dx 0..1, dz 1..2) |
+| `RM_IgnitionFixture_SoakTwoSquare` | on placement applies the public wetting action (wetness 1) once to the 2 x 2 cells whose south-west corner is 1 north of the fixture (dx 0..1, dz 1..2) |
 | `RM_IgnitionFixture_AttachFire` | on placement attaches one vanilla Fire, once, to the pawn standing 2 cells south of the fixture (dz -2): a native attached source |
 | `RM_IgnitionFixture_BurnQuery` | from placement asks the public safe-ignition query (MovingFire, the Pyrelands Burn entry) for the 9 x 9 cells centred on itself every 250 ticks until a fire takes, then stops; the fire it announces is the one that took |
 | `RM_IgnitionFixture_WindScript_EdgeDay` | registers weather forcing through the Wind contract, from placement: true calm until +1800; ordinary wind toward bearing 0 +1800..+6000; a hard dry gale toward bearing 0 +6000..+7800; ordinary toward bearing 0 +7800..+9600; ordinary toward bearing 90 from +9600 |
@@ -229,7 +229,7 @@ so a scene drives the mod with a placed thing and never with a live write (a tun
 | `RM_IgnitionFixture_DeclaredIgniter` | a declared device source (IgnitionLaw, hot) that submits one fire attempt at the cell 1 east of it at +300 after placement |
 | `RM_IgnitionFixture_DeclaredIgniterInert` | the device of RM_IgnitionFixture_DeclaredIgniter declared inactive (heat 0); submits the same attempt at +300 |
 | `RM_IgnitionFixture_UndeclaredIgniter` | submits the same attempt as RM_IgnitionFixture_DeclaredIgniter at +300 with no source declaration (an absent declaration) |
-| `RM_IgnitionFixture_HotBlastR6` | on placement broadcasts ONE hot blast notice (AirWave, hot) of radius 6 at its cell with a fresh event identity, sent twice with that identity (deduplication) |
+| `RM_IgnitionFixture_HotBlastRadiusSix` | on placement broadcasts ONE hot blast notice (AirWave, hot) of radius 6 at its cell with a fresh event identity, sent twice with that identity (deduplication) |
 | `RM_IgnitionFixture_HarmlessBlast` | on placement broadcasts ONE harmless (not hot) blast notice (AirWave) of radius 6 at its cell with a fresh event identity |
 | `RM_IgnitionFixture_BlastReplay` | on placement re-broadcasts the last hot blast notice the map handled, with that notice's own event identity (the load-replay stand-in) |
 | `RM_IgnitionFixture_LiquidFlash` | on placement declares a flammable liquid pool on its cell and flashes it once (one flash notice with a fresh event identity) |

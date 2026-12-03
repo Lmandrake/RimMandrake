@@ -5,7 +5,7 @@ One weather ramp (RM_IgnitionFixture_WindScript_Ramp, toward bearing 0 = +x): tr
 linearly to the hard gale at +5400, the gale held after. Arms (each in its own band, downwind runs east):
   hearth    a vanilla Campfire at (8,56) with no fuel near it: the stable source through calm and the whole ramp
   front     a 12 x 24 grass field (x 4..15, z 4..27) lit along its west column at +3000; a bare break x 16..23; beyond it
-            a dry grass bank (z 4..11), a wet bank (z 12..19, RM_IgnitionFixture_Soak2x2) and a bare inert band (z 20..27)
+            a dry grass bank (z 4..11), a wet bank (z 12..19, RM_IgnitionFixture_SoakTwoSquare) and a bare inert band (z 20..27)
   heat      two grass patches lit on one tick at +5400 in the held gale: small 2 x 2 (z 32..33), big 6 x 6 (z 36..41)
   quench    a 4 x 4 grass patch (z 46..49) lit at +5600; a vanilla FirefoamPopper placed beside it at +5900 puts its fire
             out (vanilla Extinguish, radius 9.9) while its flights are aloft
@@ -94,7 +94,7 @@ def collect(s, rd):
         "stub_b": dict(thing="Wall", at=STUB_B, stuff="BlocksGranite"),
         "pen": dict(thing="Wall", at=_ring(BEAST), stuff="BlocksGranite"),
         "grass": dict(thing="Plant_Grass", at=grass),
-        "soak": dict(thing="RM_IgnitionFixture_Soak2x2", at=soak),
+        "soak": dict(thing="RM_IgnitionFixture_SoakTwoSquare", at=soak),
         "hearth": dict(thing="Campfire", at=HEARTH),
         "script": dict(thing="RM_IgnitionFixture_WindScript_Ramp", at=(1, 62)),
     }, cast={"beast": dict(kind="Muffalo", at=BEAST)})

@@ -4,7 +4,7 @@ sources, the Burn edge and a wind turn.
 Staged on one 64 x 64 station under RM_IgnitionFixture_WindScript_EdgeDay (true calm until +1800, ordinary wind toward +x
 until +6000, a hard dry gale +6000..+7800, ordinary toward +x until +9600, ordinary toward +z after). Upwind (x < 19) stand
 the Burn arms, the native sources and the turn field, so no lane's embers blow onto them. Lanes run x 20..49, lit at x 20:
-  foil z2-3 (dry all through) | wet z6-7 (x32-33 soaked, RM_IgnitionFixture_Soak2x2) | bare z10-11 (no grass x32-33) |
+  foil z2-3 (dry all through) | wet z6-7 (x32-33 soaked, RM_IgnitionFixture_SoakTwoSquare) | bare z10-11 (no grass x32-33) |
   spent z14-15 (band x32-33 burned out at the start in calm, the gaps beside it re-grassed at +1500) |
   crew-wet z19 (1 wide; a colonist ordered RM_WetGround on x32 right after ignition) | twin z22 (untreated) |
   crew-bare z25 (a colonist cuts the grass at x32 by ordinary work, CutPlant) | gale z29-30 (lit at +6000) |
@@ -104,7 +104,7 @@ def collect(s, rd):
         "pen": dict(thing="Wall", at=PEN_WALLS, stuff="BlocksGranite"),
         "grass": dict(thing="Plant_Grass", at=_grass()),
         "cutme": dict(thing="Plant_Grass", at=(BRK, LANES1["crewbare"])),
-        "soak_wet": dict(thing="RM_IgnitionFixture_Soak2x2", at=(32, 5)),
+        "soak_wet": dict(thing="RM_IgnitionFixture_SoakTwoSquare", at=(32, 5)),
         "popper": dict(thing="FirefoamPopper", at=(32, 59)),
         "spentfire": dict(thing="Fire", at=[(32, 14), (32, 15)]),
         "freefire": dict(thing="Fire", at=(4, 36)),

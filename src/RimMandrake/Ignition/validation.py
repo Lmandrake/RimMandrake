@@ -169,8 +169,10 @@ def static_checks() -> list[str]:
             if rel.startswith(("SelfTest/", "obj/", "bin/")):
                 continue
             prod_cs.append(rel)
+        import fnmatch
+        patterns = [p.replace("**/", "*") for p in included if "*" in p]   # a wildcard Include covers its folder
         for rel in prod_cs:
-            if rel not in included:
+            if rel not in included and not any(fnmatch.fnmatch(rel, p) for p in patterns):
                 findings.append(f"RimMandrake_Ignition.csproj missing <Compile Include=\"{rel}\" />")
 
     # 5. Settings parity between RM_IgnitionSettingsData.cs and RM_IgnitionSettings.cs

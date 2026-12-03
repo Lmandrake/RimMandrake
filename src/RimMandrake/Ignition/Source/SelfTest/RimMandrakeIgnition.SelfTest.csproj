@@ -20,16 +20,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="..\Kernel\RM_IgnitionTypes.cs" />
-    <Compile Include="..\Kernel\RM_IgnitionSettingsData.cs" />
-    <Compile Include="..\Kernel\RM_WindKernel.cs" />
-    <Compile Include="..\Kernel\RM_FireEdgeKernel.cs" />
-    <Compile Include="..\Kernel\RM_EmberKernel.cs" />
-    <Compile Include="..\Kernel\RM_PlumeKernel.cs" />
-    <Compile Include="..\Kernel\RM_RoomExchangeKernel.cs" />
-    <Compile Include="..\Kernel\RM_IgnitionContractsKernel.cs" />
+    <Compile Include="..\Kernel\*.cs" />
     <Compile Include="FakeWorld.cs" />
     <Compile Include="KernelTests.cs" />
+    <Compile Include="GameRulesTests.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 </Project>

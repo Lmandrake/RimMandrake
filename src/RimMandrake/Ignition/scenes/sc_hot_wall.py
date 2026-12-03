@@ -4,7 +4,7 @@ enough to endanger nearby pawns or light fuel against the wall."
 Staged: two matched sealed wall runs, granite blocks (stone) and plasteel (metal: vanilla fire cannot take it, so a metal
 result is conduction, never the wall burning), nine cells long on one line (x 12). On the near side (east) three wood-log
 stacks lie against the middle three cells of each run; two colonists light them with the mod's own light-fire order
-(RM_LightFire). The weather is RM_IgnitionFixture_WindScript_Steady (toward +x), so the far side (west) is UPWIND: smoke or
+(RM_IgnitionLightFire). The weather is RM_IgnitionFixture_WindScript_Steady (toward +x), so the far side (west) is UPWIND: smoke or
 flame that reaches it went through the wall, not round it. On the far side: a colonist held at the stone run's face (the
 near pawn), wood logs touching each run's far face, a wood-log stack five cells off the wall (distant fuel), a colonist
 nine cells off (the distant foil). The mild control: a third granite run with a campfire two cells east of it (mild
@@ -94,7 +94,7 @@ def collect(s, rd):
         rd.read("pre.%s.hp" % run, "%s[%d]" % (run, MID), "HitPoints")
     rd.read("staged.campfire_fuel", "campfire", "comp<CompRefuelable>.fuel")
     for run in RUNS:
-        s.act.job("lighter_" + run, "RM_LightFire", cell=rd.at(_cell(run, MID, WALL_X + 1)))
+        s.act.job("lighter_" + run, "RM_IgnitionLightFire", cell=rd.at(_cell(run, MID, WALL_X + 1)))
     done = 0
     for phase, at in PHASES:
         K.play(s, at - done)

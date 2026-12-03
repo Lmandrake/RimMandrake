@@ -2,7 +2,7 @@
 clean exterior door clears an ordinary hearth, denser outside air at the door does not, a dirtier hearth vents through a
 working chimney and through a working smoke hole, and an open door admits an outside plume while the shut twin stays clear.
 
-Staged: eight matched granite rooms (5 x 5 inside, roofed by RM_IgnitionFixture_Roof5x5 because the scene library has no
+Staged: eight matched granite rooms (5 x 5 inside, roofed by RM_IgnitionFixture_RoofFiveSquare because the scene library has no
 roof verb), true calm (RM_IgnitionFixture_WindScript_Calm). South row, doors onto clean air: C a campfire with its door
 open; F a dirtier hearth (RM_IgnitionFixture_TarSmoke) with its door open; G as F plus an RM_Chimney; H as F plus an
 RM_SmokeHole. North row, doors onto the outside held banks (RM_IgnitionFixture_SmokeBank, 3 x 3 in front of the door): E a
@@ -73,7 +73,7 @@ def _stage():
                 if (x in (g["bx"], g["bx"] + 6) or z in (g["wz"], g["wz"] + 6)) and (x, z) != g["door"]:
                     th["w_%d_%d" % (x, z)] = dict(thing="Wall", at=(x, z), stuff="BlocksGranite")
         th[r + "_door"] = dict(thing="Door", at=g["door"], stuff="Steel")
-        th[r + "_roof"] = dict(thing="RM_IgnitionFixture_Roof5x5", at=g["corner"])
+        th[r + "_roof"] = dict(thing="RM_IgnitionFixture_RoofFiveSquare", at=g["corner"])
         if r in HEARTH:
             th[r + "_hearth"] = dict(thing=HEARTH[r], at=g["hearth"])
         if r in VENT:

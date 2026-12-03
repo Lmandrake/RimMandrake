@@ -6,8 +6,8 @@ the interior and breathing-height smoke while the shut twin stays clean.
 Staged: RM_IgnitionFixture_WindScript_TurnNorth (ordinary wind toward +x, turning toward +z at +1500). A vanilla Campfire
 at (5,5) with a ring of eight cells at radius 3 and downwind samples at 2, 6 and 12 cells. Matched sources at matched
 distance, all before the turn: RM_IgnitionFixture_TarSmoke at (20,5) and a 3 x 3 Plant_Grass patch at (20,12) lit by a
-colonist with the RM_LightFire order, each sampled 4 cells downwind. Two RM_IgnitionFixture_WeatherBank fixtures at (20,27)
-and (20,19) in front of two matched granite rooms (5 x 5 inside, roofed by RM_IgnitionFixture_Roof5x5, the scene library has
+colonist with the RM_IgnitionLightFire order, each sampled 4 cells downwind. Two RM_IgnitionFixture_WeatherBank fixtures at (20,27)
+and (20,19) in front of two matched granite rooms (5 x 5 inside, roofed by RM_IgnitionFixture_RoofFiveSquare, the scene library has
 no roof verb): the north room has an open doorway at (28,27), the south room a shut Door at (28,19). Matched decks over a
 common under-deck source (RM_IgnitionFixture_UnderDeckSmoke): RM_IgnitionFixture_Deck_Solid centred (8,19) and
 RM_IgnitionFixture_Deck_Grated centred (15,19) (stand-ins for the FlowWorks decks, which the Ignition list does not load).
@@ -71,8 +71,8 @@ def _stage():
           "tar": dict(thing="RM_IgnitionFixture_TarSmoke", at=TAR),
           "bank_open": dict(thing="RM_IgnitionFixture_WeatherBank", at=(20, 27)),
           "bank_shut": dict(thing="RM_IgnitionFixture_WeatherBank", at=(20, 19)),
-          "roof_open": dict(thing="RM_IgnitionFixture_Roof5x5", at=(29, 25)),
-          "roof_shut": dict(thing="RM_IgnitionFixture_Roof5x5", at=(29, 17)),
+          "roof_open": dict(thing="RM_IgnitionFixture_RoofFiveSquare", at=(29, 25)),
+          "roof_shut": dict(thing="RM_IgnitionFixture_RoofFiveSquare", at=(29, 17)),
           "door": dict(thing="Door", at=SHUT_DOOR, stuff="Steel"),
           "deck_solid": dict(thing="RM_IgnitionFixture_Deck_Solid", at=SOLID),
           "deck_grated": dict(thing="RM_IgnitionFixture_Deck_Grated", at=GRATE),
@@ -96,7 +96,7 @@ def contract():
 def collect(s, rd):
     th, cast = _stage()
     K.stage(s, rd, station=STATION, things=th, cast=cast)
-    s.act.job("lighter", "RM_LightFire", cell=rd.at(GRASS))
+    s.act.job("lighter", "RM_IgnitionLightFire", cell=rd.at(GRASS))
     rd.read("camp.fuel", "camp", "comp<CompRefuelable>.fuel")
     for k in ("roof_open", "roof_shut"):
         rd.read(k, k, S.comp("RM_CompAirFixture", "applied"))

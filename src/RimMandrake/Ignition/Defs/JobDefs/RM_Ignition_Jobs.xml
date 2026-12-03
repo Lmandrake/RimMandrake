@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>RM_IgnitionLightFire</defName>
+    <driverClass>RimMandrake.Ignition.JobDriver_RM_LightFire</driverClass>
+    <reportString>lighting a fire at TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>RM_ThrowBurningRag</defName>
+    <driverClass>RimMandrake.Ignition.JobDriver_RM_ThrowBurningRag</driverClass>
+    <reportString>throwing a burning rag at TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>RM_WetGround</defName>
+    <driverClass>RimMandrake.Ignition.JobDriver_RM_WetGround</driverClass>
+    <reportString>wetting the ground at TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>RM_SweepAsh</defName>
+    <driverClass>RimMandrake.Ignition.JobDriver_RM_SweepAsh</driverClass>
+    <reportString>sweeping ash at TargetA.</reportString>
+  </JobDef>
+</Defs>

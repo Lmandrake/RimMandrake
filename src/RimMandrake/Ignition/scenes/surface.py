@@ -91,7 +91,7 @@ DEFS = {
     "RM_WindVane": "ThingDef: a buildable wind vane with RM_CompWindReader",
     "RM_GasFan": "ThingDef: a powered large fan that pushes air and gas along its facing (RM_CompGasFan)",
     "RM_AshMound": "ThingDef: the visible mound over loose supplies buried in ash (RM_CompAshMound)",
-    "RM_LightFire": "JobDef: a pawn lights the target cell's fuel (the direct light-fire order)",
+    "RM_IgnitionLightFire": "JobDef: a pawn lights the target cell's fuel (the direct light-fire order)",
     "RM_ThrowBurningRag": "JobDef: a pawn throws a burning rag at the target cell",
     "RM_SmokeInhalation": "HediffDef: the lung dose's visible health entry",
     "RM_EyeSting": "HediffDef: the eye irritation's visible health entry",

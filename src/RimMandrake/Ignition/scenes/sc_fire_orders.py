@@ -3,7 +3,7 @@ and wet ground or declared liquids decide whether it takes."
 
 Staged in one steady ordinary wind toward bearing 0 (+x; the upwind, safe side of a target is its west side). Every arm is
 its own z band (6 apart), so a fire drifts east along its own band and never reaches another arm's cells.
-  light-fire orders (RM_LightFire), target at x 10:
+  light-fire orders (RM_IgnitionLightFire), target at x 10:
     direct    z 4   dry grass; the pawn starts DOWNWIND (east, x 14), so the safe side is the far side
     unreach   z 10  dry grass inside a closed granite ring
     wet       z 16  grass wetted by RM_IgnitionFixture_SoakCell (the public wetting action)
@@ -22,10 +22,10 @@ its own z band (6 apart), so a fire drifts east along its own band and never rea
     grass     z 76  two adjacent burning grass cells (vanilla Fire placed); the west one is wetted, the east is its twin
 Rows:
   staged_*             the wind blows; the floating spill caught; both water jobs wetted
-  direct_*             the order shows at once (curJob RM_LightFire), the target lit, from the upwind side next to it
+  direct_*             the order shows at once (curJob RM_IgnitionLightFire), the target lit, from the upwind side next to it
   unreach_* / wet_*    a visible refusal (refusedTick >= 0) with its plain reason (0, 1); the target stays unlit; the
-                       unreachable job is over (curJob no longer RM_LightFire)
-  nonfuel_*            refused with reason 2, and no RM_LightFire job was ever started; twin_lights: the twin lit
+                       unreachable job is over (curJob no longer RM_IgnitionLightFire)
+  nonfuel_*            refused with reason 2, and no RM_IgnitionLightFire job was ever started; twin_lights: the twin lit
   rag_*                the grated rag lights the spill below and not the deck; the solid deck lights nothing; a dry spill
                        lights; wet, submerged and inert landings light neither the aim nor its 8 neighbours
   declared_* / inert_* / undeclared_*   only the declared hot source lights its grass
@@ -112,7 +112,7 @@ def collect(s, rd):
     rd.map_field("staged.wind", "windStrength")
     # phase 1: every order on one tick; the job is read at once (the order shows immediately)
     for a in LIGHT:
-        s.act.job("p_" + a, "RM_LightFire", cell=rd.at(_aim(a)))
+        s.act.job("p_" + a, "RM_IgnitionLightFire", cell=rd.at(_aim(a)))
     for a in RAGS:
         s.act.job("t_" + a, "RM_ThrowBurningRag", cell=rd.at(_aim(a)))
     for a in ("direct", "nonfuel"):
@@ -191,8 +191,8 @@ def decide(readings):
              "staged.float_lit")
     R.staged("staged_grass_wetted", "the water job wetted the burning grass cell", lambda *w: max(w) > 0, *_keys("wa"))
     R.staged("staged_twin_burns", "the unwetted grass twin was burning in the first sample", lambda b: bool(b), "w1.b")
-    R.check("direct_shows_now", "the direct order runs at once: curJob is RM_LightFire on the order's tick",
-            lambda j: j == "RM_LightFire", "direct.job0")
+    R.check("direct_shows_now", "the direct order runs at once: curJob is RM_IgnitionLightFire on the order's tick",
+            lambda j: j == "RM_IgnitionLightFire", "direct.job0")
     R.check("direct_lit", "the direct target lit", lambda t: t >= 0, "direct.lit")
     R.check("direct_safe_side", "the pawn lit from the upwind (west) side next to the target, though it started downwind",
             lambda dx, dz: dx < 0 and abs(dx) <= 1 and abs(dz) <= 1, "direct.dx", "direct.dz")
@@ -200,12 +200,12 @@ def decide(readings):
         R.check(a + "_refused", "the %s order shows a visible refusal with reason %d" % (a, why),
                 lambda t, r, why=why: t >= 0 and r == why, a + ".refused", a + ".reason")
         R.check(a + "_unlit", "the %s target stays unlit" % a, lambda t: t == -1, a + ".lit")
-    R.check("unreach_job_completes", "the unreachable job is over (curJob no longer RM_LightFire), not stalled",
-            lambda j: j != "RM_LightFire", "unreach.job1")
+    R.check("unreach_job_completes", "the unreachable job is over (curJob no longer RM_IgnitionLightFire), not stalled",
+            lambda j: j != "RM_IgnitionLightFire", "unreach.job1")
     R.check("nonfuel_refused", "the bare target is refused with reason 2 (not fuel) and stays unlit",
             lambda t, r, l: t >= 0 and r == 2 and l == -1, "nonfuel.refused", "nonfuel.reason", "nonfuel.lit")
-    R.check("nonfuel_no_job", "no RM_LightFire job was started for the bare target (none at once, none later)",
-            lambda j0, j1: j0 != "RM_LightFire" and j1 != "RM_LightFire", "nonfuel.job0", "nonfuel.job1")
+    R.check("nonfuel_no_job", "no RM_IgnitionLightFire job was started for the bare target (none at once, none later)",
+            lambda j0, j1: j0 != "RM_IgnitionLightFire" and j1 != "RM_IgnitionLightFire", "nonfuel.job0", "nonfuel.job1")
     R.check("twin_lights", "the dry eligible twin lights and shows no refusal",
             lambda t, r: t >= 0 and r == -1, "twin.lit", "twin.refused")
     R.check("rag_grated_reaches_spill", "the rag aimed at the grated deck lights the dry spill below it",
@@ -234,7 +234,7 @@ def decide(readings):
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
 def _good():
-    g = {"staged.wind": 1.0, "staged.float_lit": 1250, "direct.job0": "RM_LightFire",
+    g = {"staged.wind": 1.0, "staged.float_lit": 1250, "direct.job0": "RM_IgnitionLightFire",
          "nonfuel.job0": "Wait_Wander", "unreach.job1": "GotoWander", "nonfuel.job1": "GotoWander",
          "direct.dx": -1, "direct.dz": 0}
     lit = dict(direct=300, unreach=-1, wet=-1, nonfuel=-1, twin=280)
@@ -261,7 +261,7 @@ PLANTS = {
     # animation-only aiming: the rag flies, nothing it reaches ever burns
     "animation_only_aim": {"grated.spill": -1, "grated.lit": -1, "dry.spill": -1, "dry.lit": -1},
     # a silent stalled job: the unreachable order neither refuses nor ends
-    "silent_stall": {"unreach.refused": -1, "unreach.reason": -1, "unreach.job1": "RM_LightFire"},
+    "silent_stall": {"unreach.refused": -1, "unreach.reason": -1, "unreach.job1": "RM_IgnitionLightFire"},
     # ignition through a blocked deck
     "through_solid_deck": {"solid.spill": 230},
     # below the wetness veto: the wet grass and the wet spill take fire
@@ -273,7 +273,7 @@ PLANTS = {
     # the nearest side, not the safe side: the pawn lit from where it arrived (downwind)
     "nearest_side": {"direct.dx": 1},
     # a refused order that still queues a failing job
-    "nonfuel_queued": {"nonfuel.job0": "RM_LightFire"},
+    "nonfuel_queued": {"nonfuel.job0": "RM_IgnitionLightFire"},
     # an ineligible landing that lights its neighbours
     "inert_lights_neighbours": {"inert.ring": [-1, -1, -1, -1, 220, -1, -1, -1]},
     # water that does nothing to a native grass fire

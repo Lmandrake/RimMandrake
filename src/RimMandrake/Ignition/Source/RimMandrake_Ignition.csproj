@@ -35,14 +35,28 @@
   <ItemGroup>
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
-    <Compile Include="Kernel\RM_IgnitionTypes.cs" />
-    <Compile Include="Kernel\RM_IgnitionSettingsData.cs" />
-    <Compile Include="Kernel\RM_WindKernel.cs" />
-    <Compile Include="Kernel\RM_FireEdgeKernel.cs" />
     <Compile Include="Kernel\RM_EmberKernel.cs" />
+    <Compile Include="Kernel\RM_FireEdgeKernel.cs" />
+    <Compile Include="Kernel\RM_GameRulesKernel.cs" />
+    <Compile Include="Kernel\RM_IgnitionContractsKernel.cs" />
+    <Compile Include="Kernel\RM_IgnitionSettingsData.cs" />
+    <Compile Include="Kernel\RM_IgnitionTypes.cs" />
     <Compile Include="Kernel\RM_PlumeKernel.cs" />
     <Compile Include="Kernel\RM_RoomExchangeKernel.cs" />
-    <Compile Include="Kernel\RM_IgnitionContractsKernel.cs" />
+    <Compile Include="Kernel\RM_WindKernel.cs" />
+    <Compile Include="Game\Air.cs" />
+    <Compile Include="Game\Comps.cs" />
+    <Compile Include="Game\Fire.cs" />
+    <Compile Include="Game\Fixtures.cs" />
+    <Compile Include="Game\GasAndHazard.cs" />
+    <Compile Include="Game\Generated\RM_SurfaceFields.g.cs" />
+    <Compile Include="Game\HeatAshSky.cs" />
+    <Compile Include="Game\Jobs.cs" />
+    <Compile Include="Game\Patches.cs" />
+    <Compile Include="Game\RM_GameIgnitionMap.cs" />
+    <Compile Include="Game\RM_IgnitionMapComponent.cs" />
+    <Compile Include="Game\RM_IgnitionSave.cs" />
+    <Compile Include="Game\Wind.cs" />
     <Compile Include="RM_IgnitionSettings.cs" />
     <Compile Include="RM_IgnitionMod.cs" />
   </ItemGroup>

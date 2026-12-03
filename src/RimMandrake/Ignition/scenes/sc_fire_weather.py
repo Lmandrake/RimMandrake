@@ -4,7 +4,7 @@ ground air toward it."
 Staged in one steady ordinary wind (RM_IgnitionFixture_WindScript_Steady, toward bearing 0): four matched arms, each with
 four near readers 3 cells beyond its edge (west, east, south, north) --
   broad   an 8 x 12 grass patch lit along its west column (the broad hot front)
-  roof    the same 8 x 12 patch under a constructed roof (RM_IgnitionFixture_RoofRect8x12, granite pillars hold it)
+  roof    the same 8 x 12 patch under a constructed roof (RM_IgnitionFixture_RoofEightByTwelve, granite pillars hold it)
   small   a 2 x 2 grass patch (the smaller fire)
   cool    RM_IgnitionFixture_CoolSmoke: a broad smoke source of the front's size at heat 0 (the cool source)
 plus a Tar smoke tracer (RM_IgnitionFixture_TarSmoke) upwind of the broad patch and a far reader 50+ cells from it.
@@ -125,7 +125,7 @@ def collect(s, rd):
         "stub_b": dict(thing="Wall", at=STUB_B, stuff="BlocksGranite"),
         "pillars": dict(thing="Wall", at=PILLARS, stuff="BlocksGranite"),
         "grass": dict(thing="Plant_Grass", at=grass),
-        "roof": dict(thing="RM_IgnitionFixture_RoofRect8x12", at=ROOF_FIXTURE),
+        "roof": dict(thing="RM_IgnitionFixture_RoofEightByTwelve", at=ROOF_FIXTURE),
         "cool": dict(thing="RM_IgnitionFixture_CoolSmoke", at=COOL),
         "tracer": dict(thing="RM_IgnitionFixture_TarSmoke", at=TRACER),
         "script": dict(thing="RM_IgnitionFixture_WindScript_Steady", at=(1, 3)),

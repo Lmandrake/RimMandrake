@@ -74,7 +74,7 @@ _GAS_PUFF = ("on placement releases one finite native %s amount at its cell thro
 _GAS_HOLD = "keeps native %s at its cell topped up through the native gas adapter from placement while it stands"
 
 FIXTURES = {
-    "RM_IgnitionFixture_Roof5x5": "on placement lays a constructed thin roof over the 5x5 cells whose south-west corner is its "
+    "RM_IgnitionFixture_RoofFiveSquare": "on placement lays a constructed thin roof over the 5x5 cells whose south-west corner is its "
                                   "own cell (the scene library has no roof verb); RM_CompAirFixture.applied",
     "RM_IgnitionFixture_SmokeBank": "a declared SmokeSource (material OrdinaryFire) holding a 3x3 head-height bank centred on "
                                     "its cell at one constant emission from placement while it stands",

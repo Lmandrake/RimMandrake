@@ -51,7 +51,7 @@ DEFS = {
 }
 
 FIXTURES = {
-    "RM_IgnitionFixture_RoofRect8x12": "on placement lays a constructed thin roof over the 8 x 12 cells (x by z) whose "
+    "RM_IgnitionFixture_RoofEightByTwelve": "on placement lays a constructed thin roof over the 8 x 12 cells (x by z) whose "
                                        "south-west corner is 2 cells north of the fixture (dx 0..7, dz 2..13); a staging aid, "
                                        "the stage verb takes roofs off",
     "RM_IgnitionFixture_CoolSmoke": "a declared SmokeSource of material OrdinaryFire at heat 0 that emits over the 8 x 12 "
@@ -59,7 +59,7 @@ FIXTURES = {
                                     "that is not hot",
     "RM_IgnitionFixture_SoakCell": "on placement applies the public wetting action (IgnitionLaw wetness 1, what RM_WetGround "
                                    "gives) once to the one cell 2 south of the fixture (dz -2)",
-    "RM_IgnitionFixture_Soak2x2": "on placement applies the public wetting action (wetness 1) once to the 2 x 2 cells whose "
+    "RM_IgnitionFixture_SoakTwoSquare": "on placement applies the public wetting action (wetness 1) once to the 2 x 2 cells whose "
                                   "south-west corner is 1 north of the fixture (dx 0..1, dz 1..2)",
     "RM_IgnitionFixture_AttachFire": "on placement attaches one vanilla Fire, once, to the pawn standing 2 cells south of the "
                                      "fixture (dz -2): a native attached source",

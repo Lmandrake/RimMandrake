@@ -44,6 +44,7 @@ namespace RimMandrake.Ignition.SelfTest
             if (Run("rooms")) KernelTests.RunRoomExchangeSuite(runner, caseDir);
             if (Run("contracts")) KernelTests.RunContractsSuite(runner);
             if (Run("settings")) KernelTests.RunSettingsSuite(runner);
+            if (Run("game_rules")) GameRulesTests.Run(runner);
 
             int total = runner.Passed + runner.Failed;
             if (total == 0)
