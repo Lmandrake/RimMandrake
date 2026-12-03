@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Selftest: prove_noncolonist_ability.py step 1 accepts a real RSW_Vozzik row and refuses a wrong pawn.
 
-Commit 6732765821 (NONCANON_BEAST_RENAME_1) renamed RSW_Voltmaw -> RSW_Vozzik (label 'vozzik') in the spawn
-call and step label, but left line 103 checking `"Voltmaw" in json.dumps(r)`. AbilityToolsPawnRow emits
-{id: "RSW_Vozzik...", name: "Vozzik", kind: "RSW_Vozzik", ...}, which never contains "Voltmaw", so step 1
-always failed on a working build. Runs offline with a fake RimBridge; exit 0 = all cases pass.
+Step 1 passes only when the one selected row has both the ID that jawa/spawn_pawn returned and the kind
+RSW_Vozzik. Each half has a case where only that half is wrong. The fake answers with the real tools' keys:
+spawn rows carry `id`, selected rows carry {id, name, kind, faction}. Runs offline with a fake RimBridge;
+exit 0 = all cases pass.
 """
 import os
 import sys
@@ -34,10 +34,10 @@ class _FakeBridge:
         if tool == "jawa/spawn_pawn":
             kind = p.get("kindDef")
             if kind == "RSW_Vozzik":
-                return {"pawns": [{"thingId": "RSW_Vozzik100"}]}
+                return {"pawns": [{"id": "RSW_Vozzik100"}]}
             if kind == "RSW_Zhakka":
-                return {"pawns": [{"thingId": "RSW_Zhakka101"}]}
-            return {"pawns": [{"thingId": "Human102"}]}
+                return {"pawns": [{"id": "RSW_Zhakka101"}]}
+            return {"pawns": [{"id": "Human102"}]}
         if tool == "jawa/select_things":
             return self._select_reply
         if tool == "jawa/grant_ability":
@@ -101,6 +101,18 @@ def main():
             "a colonist named Vozzik is not the selected wild pawn",
             {"success": True, "selectedCount": 1,
              "selected": [{"id": "Human102", "name": "Vozzik", "kind": "Colonist", "faction": "PlayerColony"}]},
+            (1, False),
+        ),
+        (
+            "another wild vozzik (right kind, wrong ID) fails step 1",
+            {"success": True, "selectedCount": 1,
+             "selected": [{"id": "RSW_Vozzik999", "name": "Vozzik", "kind": "RSW_Vozzik", "faction": None}]},
+            (1, False),
+        ),
+        (
+            "the spawned ID with a substituted kind fails step 1",
+            {"success": True, "selectedCount": 1,
+             "selected": [{"id": "RSW_Vozzik100", "name": "Vozzik", "kind": "Colonist", "faction": None}]},
             (1, False),
         ),
         (

@@ -12,8 +12,9 @@ Run under python.exe (the bridge binds Windows loopback), on the beastmechanics 
 
 Evidence bar, from the item:
   1. select_things on a wild RSW_Vozzik -> selectedCount == 1, the row names the vozzik.
-  2. pawn_use_ability cast RSW_VoltmawPlasmaVolley at a colonist, waitTicks=600 ->
-     readBack.lastCastTickAdvanced == true AND readBack.onCooldown == true.
+  2. pawn_use_ability cast RSW_VoltmawPlasmaVolley at a colonist, the wait searched
+     between 245 and 700 ticks (the volley's cooldown is over before a long fixed wait
+     reads it) -> readBack.lastCastTickAdvanced == true AND readBack.onCooldown == true.
      success:true is NOT evidence and is not accepted here.
   3. RSW_CindermiteFuelSpew at an x/z cell -> Filth_Fuel present afterwards.
   4. A deliberate out-of-range mode='verb' cast -> refusedBy names the real predicate.
@@ -24,6 +25,7 @@ import sys, json, time
 
 sys.path.insert(0, str(_RM_ROOT / 'src' / 'RimMandrake' / 'Utils'))
 import rimbridge_client as rb  # noqa: E402
+from await_lifecycle import await_lifecycle  # noqa: E402
 
 RESULTS = []
 
@@ -50,9 +52,6 @@ def main():
     print("starting debug game...", flush=True)
     call("rimworld/start_debug_game_ready", timeoutMs=280000,
          readiness="mapData", pauseIfNeeded=True)
-    import os as _os
-    sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'Utils'))
-    from await_lifecycle import await_lifecycle  # noqa: E402
     lc = await_lifecycle(call, "map_ready", 180)
     state = (lc.last or {}).get("programState")
     if not lc.ok:
