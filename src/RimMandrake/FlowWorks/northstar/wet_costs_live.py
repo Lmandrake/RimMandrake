@@ -84,7 +84,7 @@ def main():
     story = {"prior": None, "set": False}   # enableStoryteller as the run found it; restored only if this run changed it
 
     def row(rid, st, det):
-        if st == "FAIL" and could_not:     # "could not ask" is UNMEASURED, never a MOD FAIL
+        if st in ("PASS", "FAIL") and could_not:     # "could not ask" is UNMEASURED, never a MOD FAIL or vacuous PASS
             det = dict(det, couldNotAsk=list(could_not))
             st = "UNMEASURED"
         del could_not[:]
@@ -92,9 +92,9 @@ def main():
         print("%-34s %-10s %s" % (rid, st, json.dumps(det, default=str)[:420]), flush=True)
         save()
 
-    def sc(method, arg=""):
+    def sc(method, arg="", required=True):
         r = B.call("jawa/static_call", type=WET, method=method, args=arg) or {}
-        if not r.get("success"):
+        if required and not r.get("success"):
             could_not.append("%s.%s refused" % (method, arg[:30]))
         return str(r.get("result") if r.get("success") else (r.get("message") or r.get("error") or r))
 
@@ -103,15 +103,16 @@ def main():
 
     def fset(f, v):
         r = B.call("jawa/mod_settings_field", typeName=S_SW, action="set", field=f, value=str(v)) or {"success": False}
-        if r.get("success") is False:
+        if r.get("success") is not True:
             could_not.append("set %s refused" % f)
         return r
 
     def dig(c, n, fill=-1):
         r = B.call("jawa/flowworks_excavation_drive", x=c[0], z=c[1], deepenLevels=n, setBodyWaterM=(fill) * 0.5) or {}
-        if r.get("success") is False:
+        if r.get("success") is not True:
             could_not.append("dig %s refused" % (c,))
-        return r
+            return False
+        return True
 
     def spawn(kind, c, faction):
         r = B.call("jawa/spawn_pawn", kindDef=kind, x=c[0], z=c[1], faction=faction, count=1) or {}
@@ -121,9 +122,12 @@ def main():
         return pid
 
     def pit(o, w, h, n, fill):
+        ok_all = True
         for i in range(w):
             for j in range(h):
-                dig((o[0] + i, o[1] + j), n, fill)
+                if not dig((o[0] + i, o[1] + j), n, fill):
+                    ok_all = False
+        return ok_all
 
     def on_off(field, read):
         prior = fget(field)           # put back what the player had, not a fixed True (and not at all when it cannot be read)
@@ -161,14 +165,17 @@ def main():
         chest = (ox + 2, oz + 2)        # 3x3, 1.5 m deep, full
         waist = (ox + 8, oz + 2)        # 3x3, 1 m deep, full
         deep = (ox + 14, oz + 2)        # 3x3, 3 m deep, full
-        pit(chest, 3, 3, 3, 3)
-        pit(waist, 3, 3, 2, 2)
-        pit(deep, 3, 3, 6, 6)
+        chest_ok = pit(chest, 3, 3, 3, 3)
+        waist_ok = pit(waist, 3, 3, 2, 2)
+        deep_ok = pit(deep, 3, 3, 6, 6)
+        del could_not[:]                # per-pit booleans carry staging status to each row so row 1 cannot wipe waist/deep failures
         B.ticks(70)
         tgt = (ox + 8, oz + 10)         # a hostile target on dry ground
         en = spawn("Villager", tgt, "hostile")
         dry = (ox + 2, oz + 10)
         # ---- aim
+        if not chest_ok:
+            could_not.append("chest pit dig refused")
         sh = spawn("Colonist", (chest[0] + 1, chest[1] + 1), "player")
         if sh:
             B.call("jawa/pawn_gear", **{"pawn": sh, "action": "equip", "def": "Gun_BoltActionRifle"})
@@ -178,9 +185,9 @@ def main():
         r_on, r_off = on_off("deepWaterAimPenalty", lambda: kv(sc("ProofShot", arg)))
         h_on, h_off = num(r_on, "hit"), num(r_off, "hit")
         ratio = h_on / h_off if h_on is not None and h_off else None
-        row("WET_aim_chest_deep_x085", "UNMEASURED" if ratio is None else
+        row("WET_aim_chest_deep_x085", "UNMEASURED" if ratio is None or not en else
             ("PASS" if abs(ratio - 0.85) <= 0.01 and r_on.get("aimFactor") == "0.850" else "FAIL"),
-            {"on": r_on, "off": r_off, "ratio": ratio, "wet": sc("ProofWet", "%d,%d" % sq)})
+            {"on": r_on, "off": r_off, "ratio": ratio, "wet": sc("ProofWet", "%d,%d" % sq, required=False)})
         sd = spawn("Colonist", dry, "player")      # a second shooter on dry ground: its own on/off ratio
         if sd:
             B.call("jawa/pawn_gear", **{"pawn": sd, "action": "equip", "def": "Gun_BoltActionRifle"})
@@ -188,9 +195,11 @@ def main():
         arg = "%d,%d,%d,%d" % (dry[0], dry[1], tgt[0], tgt[1])
         r_on, r_off = on_off("deepWaterAimPenalty", lambda: kv(sc("ProofShot", arg)))
         h_on, h_off = num(r_on, "hit"), num(r_off, "hit")
-        row("WET_aim_dry_unchanged", "UNMEASURED" if h_on is None or not h_off else
+        row("WET_aim_dry_unchanged", "UNMEASURED" if h_on is None or not h_off or not en else
             ("PASS" if abs(h_on / h_off - 1.0) <= 1e-3 else "FAIL"), {"on": r_on, "off": r_off})
         # ---- cold
+        if not waist_ok:
+            could_not.append("waist pit dig refused")
         cp = (waist[0] + 1, waist[1] + 1)
         cc = spawn("Colonist", cp, "player")
         if cc:
@@ -209,6 +218,8 @@ def main():
         row("WET_cold_dry_unchanged", "UNMEASURED" if a_ is None or b_ is None else
             ("PASS" if abs(a_ - b_) <= 0.05 else "FAIL"), {"on": w_on, "off": w_off})
         # ---- swimmers cannot shoot
+        if not deep_ok:
+            could_not.append("deep pit dig refused")
         sp = (deep[0] + 1, deep[1] + 1)
         sw = spawn("Colonist", sp, "player")
         if sw:
@@ -216,49 +227,71 @@ def main():
             B.call("jawa/order_pawn", pawnId=sw, x=sp[0], z=sp[1], waitTicks=10, draft=True)
         arg = "%d,%d,%d,%d" % (sp[0], sp[1], tgt[0], tgt[1])
         s_on, s_off = on_off("swimmersCannotShoot", lambda: kv(sc("ProofShot", arg)))
-        if s_off.get("canHit") != "True" or s_on.get("swimming") != "True":
+        if s_off.get("canHit") != "True" or s_on.get("swimming") != "True" or not en:
             st = "UNMEASURED"     # control failed: another rule refuses the shot, or the pawn is not swimming
         else:
             st = "PASS" if s_on.get("canHit") == "False" else "FAIL"
         row("WET_swimmer_no_guns", st, {"on": s_on, "off": s_off})
         # ---- downed drowning warning (Q8)
+        if not waist_ok:
+            could_not.append("waist pit dig refused")
         dp = (waist[0] + 1, waist[1] + 2)
         dn = spawn("Colonist", dp, "player")
         ms0 = B.call("rimworld/list_messages", limit=20) or {}
+        if ms0.get("success") is not True:
+            could_not.append("list_messages baseline refused")
         seen0 = set(m.get("text") or m.get("label") or "" for m in (ms0.get("messages") or []))
         inc = (B.call("jawa/pawn_force_incapacitate", pawn=dn, action="downed", allowBleedingWounds=False) or {}) if dn else {}
-        pr0 = ((B.call("jawa/pawn_get", pawn=dn) or {}).get("pawns") or [{}])[0] if dn else {}
+        pr0_resp = (B.call("jawa/pawn_get", pawn=dn) or {}) if dn else {}
+        pr0 = ((pr0_resp.get("pawns") or [{}])[0]) if pr0_resp.get("success") is True else {}
         nm = str(pr0.get("name") or pr0.get("label") or "").split(" ")[0].strip("'\"")
+        if dn and not nm:
+            could_not.append("pawn_get returned no pawn name")
         warned, alive_then, trace, anon = None, None, [], []
         for k in range(8):
-            B.call("rimworld/step_game_ticks", ticks=250, pauseFirst=True, timeoutMs=60000)
+            st_r = B.call("rimworld/step_game_ticks", ticks=250, pauseFirst=True, timeoutMs=60000) or {}
+            if st_r.get("success") is not True:
+                could_not.append("step_game_ticks refused at step %d" % (k + 1))
             ms = B.call("rimworld/list_messages", limit=20) or {}
+            if ms.get("success") is not True:
+                could_not.append("list_messages refused at step %d" % (k + 1))
             texts = [m.get("text") or m.get("label") or "" for m in (ms.get("messages") or [])]
             anyd = [t for t in texts if t not in seen0 and "drowning" in t.lower()]
-            hit = [t for t in anyd if not nm or nm.lower() in t.lower()]
+            hit = [t for t in anyd if nm and nm.lower() in t.lower()]
             anon += [t for t in anyd if t not in hit and t not in anon]
             pr = B.call("jawa/pawn_get", pawn=dn) or {}
+            if dn and pr.get("success") is not True:
+                could_not.append("pawn_get refused at step %d" % (k + 1))
             alive = bool(pr.get("pawns")) and not pr["pawns"][0].get("dead")
             trace.append({"t": (k + 1) * 250, "alive": alive, "msgs": hit[:2]})
             if hit and warned is None:
                 warned, alive_then = (k + 1) * 250, alive
                 break
         # GPT review 6.8: a refused incapacitate is no downed pawn, and only a warning naming THIS pawn counts
-        st = "UNMEASURED" if not dn or not inc.get("success") else ("PASS" if warned and alive_then else "FAIL")
+        st = "UNMEASURED" if not dn or not inc.get("success") or not nm else ("PASS" if warned and alive_then else "FAIL")
         if st == "FAIL" and not warned and anon:
             st = "UNMEASURED"    # a drowning warning that does not name this pawn: someone else's, or a nameless text
         row("WET_downed_drowning_warned", st,
             {"incap": str(inc)[:200], "pawnName": nm, "unnamedDrowningMsgs": anon[:3], "warnedAtTick": warned, "aliveWhenWarned": alive_then, "trace": trace,
-             "wet": sc("ProofWet", "%d,%d" % dp)})
+             "wet": sc("ProofWet", "%d,%d" % dp, required=False)})
     finally:
         for f, v in before.items():
             if v is not None:
-                fset(f, v)
+                try:
+                    fset(f, v)
+                except Exception:  # noqa: BLE001
+                    pass
         if story["set"]:     # GPT review 6.9: put back what the run found (True only when the read was refused)
-            B.call("jawa/debug_settings", action="set", field="enableStoryteller",
-                   value=story["prior"] if story["prior"] is not None else True)
-        res["storyteller"] = dict(story, after=storyteller_value(B))
-        res["settings_restored"] = {f: fget(f) for f in SW_FIELDS}
+            try:
+                B.call("jawa/debug_settings", action="set", field="enableStoryteller",
+                       value=story["prior"] if story["prior"] is not None else True)
+            except Exception:  # noqa: BLE001
+                pass
+        try:
+            res["storyteller"] = dict(story, after=storyteller_value(B))
+            res["settings_restored"] = {f: fget(f) for f in SW_FIELDS}
+        except Exception:  # noqa: BLE001
+            pass
         save()
         print("result ->", out)
     return V.rows_exit(rows)     # GPT review 6.1: FAIL -> 1, UNMEASURED -> 2
