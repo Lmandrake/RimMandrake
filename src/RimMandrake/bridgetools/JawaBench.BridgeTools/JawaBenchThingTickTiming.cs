@@ -45,7 +45,9 @@ namespace JawaBench.BridgeTools
 
         // __state: -1 not counted (disarmed / foreign thread / our fault), -2 nested (depth taken, not timed),
         // 0 the prefix never ran (orphan), > 0 start stamp (Stopwatch timestamps are positive).
-        internal static void Pre(out long __state)
+        // -3: an outermost call of a thing on another map, read at ENTRY (a thing that despawns inside its own tick has no map
+        // by the finalizer, and would count as mapless work of the sampled map).
+        internal static void Pre(Thing __instance, out long __state)
         {
             __state = -1;
             if (!Armed) return;
@@ -53,7 +55,9 @@ namespace JawaBench.BridgeTools
             try
             {
                 Depth++;
-                __state = Depth == 1 ? Stopwatch.GetTimestamp() : -2;
+                if (Depth != 1) { __state = -2; return; }
+                Map m = __instance?.MapHeld;
+                __state = m != null && m != Target ? -3 : Stopwatch.GetTimestamp();
             }
             catch (Exception e) { Fault("pre", e); }
         }
@@ -65,10 +69,9 @@ namespace JawaBench.BridgeTools
             try
             {
                 if (Depth > 0) Depth--;
+                if (__state == -3) { OtherMap++; return; }   // world pawns and caravans (no map at entry) count
                 if (__state < 0 || __instance == null) return;
                 long d = Stopwatch.GetTimestamp() - __state;
-                Map m = __instance.MapHeld;
-                if (m != null && m != Target) { OtherMap++; return; }   // world pawns and caravans (no map) count
                 ThingDef def = __instance.def;
                 if (def == null) return;
                 int tick = Find.TickManager?.TicksGame ?? -1;
@@ -98,7 +101,7 @@ namespace JawaBench.BridgeTools
                 "it is a lead, not a verdict.",
             ResultDescription =
                 "success, error (UNMEASURED: why, when no timer was installed or no tick ran), ticksElapsed, realSeconds, " +
-                "waitEnded, sumMs, sumMsPerTick, foreignThreadCalls, otherMapCalls (things on other maps, not counted), " +
+                "waitEnded ('ticks', 'timeout', 'paused' or 'not armed'), sumMs, sumMsPerTick, foreignThreadCalls, otherMapCalls (things on other maps, not counted), " +
                 "orphanExits, hookFaults, lastHookFault, coverage (ok|degraded), defsTimed, defs[] of {def, packageId, calls, " +
                 "totalMs, msPerTick, maxMs, maxAtTick}, spikes[] (the worst single calls) of {def, thing, tick, ms}.")]
         public static async Task<object> ThingTickTiming(
@@ -150,9 +153,11 @@ namespace JawaBench.BridgeTools
                 });
                 if (setup != null) return setup;
 
+                string waitEnded = "not armed";
                 if (patched)
                 {
-                    await WaitForGameTicks(ctx, cancellationToken, startTick, ticks, maxSeconds, pollMs: 250, clock: sw).ConfigureAwait(false);
+                    var (_, _, ended, _, _) = await WaitForGameTicks(ctx, cancellationToken, startTick, ticks, maxSeconds, pollMs: 250, clock: sw).ConfigureAwait(false);
+                    waitEnded = ended;
                 }
 
                 return await ctx.MainThread.InvokeAsync(() =>
@@ -184,6 +189,7 @@ namespace JawaBench.BridgeTools
                         error = unmeasured,
                         ticksElapsed = ticksRan,
                         realSeconds = Math.Round(sw.Elapsed.TotalSeconds, 1),
+                        waitEnded,
                         sumMs = Math.Round(sum, 1),
                         sumMsPerTick = Math.Round(sum / elapsed, 2),
                         foreignThreadCalls = JawaBenchThingTickTimer.Foreign,

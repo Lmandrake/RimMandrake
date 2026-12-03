@@ -10,6 +10,7 @@ campaign save). It changes the speed for the timed rows and puts the prior speed
                            spikes are the worst calls, largest first
   second_session_runs      the same call again answers success: the first session let go of its timer and lock
 Exit 0 = every row PASS, 1 = a FAIL, 2 = UNMEASURED (no bridge or no map).
+`--selftest` checks the running_ok rule on synthetic replies, with no game (a reply that lost its worst call is refused).
 """
 import json
 import os
@@ -57,7 +58,28 @@ def running_ok(r):
     ms = [s.get("ms") for s in r.get("spikes") or []]
     if not ms or ms != sorted(ms, reverse=True):
         bad.append("spikes not the worst calls largest first: %r" % ms[:8])
+    worst_def = max((d.get("maxMs") or 0 for d in defs), default=0)
+    if ms and ms[0] + 0.01 < worst_def:
+        bad.append("the first spike %.2f ms is smaller than a def's single call %.2f ms: the worst call is missing" % (ms[0], worst_def))
     return bad
+
+
+def selftest():
+    """running_ok on synthetic replies, no game -> 0 when it passes the good one and refuses each bad one."""
+    good = {"success": True, "coverage": "ok", "ticksElapsed": 300,
+            "defs": [{"def": "Human", "calls": 30, "totalMs": 50.0, "maxMs": 40.0}],
+            "spikes": [{"ms": 40.0}, {"ms": 3.0}]}
+    cases = [("good", good, True),
+             ("worst call missing", dict(good, spikes=[{"ms": 1.0}]), False),
+             ("spikes out of order", dict(good, spikes=[{"ms": 3.0}, {"ms": 40.0}]), False),
+             ("no Human", dict(good, defs=[{"def": "Steel", "calls": 3, "totalMs": 1.0, "maxMs": 1.0}]), False),
+             ("degraded", dict(good, coverage="degraded"), False)]
+    failed = 0
+    for name, reply, want in cases:
+        got = not running_ok(reply)
+        print("%-4s %s (want %s)" % ("ok" if got == want else "FAIL", name, "pass" if want else "refused"))
+        failed += got != want
+    return 1 if failed else 0
 
 
 def main():
@@ -101,4 +123,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(selftest() if "--selftest" in sys.argv[1:] else main())

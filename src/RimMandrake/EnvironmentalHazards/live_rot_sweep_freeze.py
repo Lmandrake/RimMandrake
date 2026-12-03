@@ -19,7 +19,9 @@ What it reads, in the RUNNING game:
     old one-tick sweep is cheap too, so the check could not fail there;
   - acceleratedRotEnabled is on (off, the component does nothing to time);
   - the clock runs: when it is paused or not at Normal, this sets Normal speed and puts the speed back after;
-  - jawa/map_comp_timing over TICKS ticks (three sweep periods), and the largest single MapComponentTick of the component.
+  - jawa/map_comp_timing over TICKS ticks (three sweep periods), and the largest single MapComponentTick of the component;
+  - the component's ThingsSwept counter rose while it was timed: the sweep really ran (the biome's kit gate can leave
+    the component ticking idle, and an idle tick is fast).
 PASS under FREEZE_MS. FAIL at FREEZE_MS or over it. UNMEASURED when the map, the filth, the setting, the clock or the
 timing cannot be read, with the reason.
 
@@ -28,7 +30,7 @@ frame line of Explosive Knockback's barrage bar. Readings (ArchBig, 21-mod FlowW
 2026-12-03): the one-tick sweep (DLL before the fix) took 276 ms in its largest call over 2,105 ticks (3,573 filth), and
 the TPS record of that session read 185-475 ms on every tick where TicksGame % 250 == 0. The fixed sweep took 23.0,
 20.6 and 16.6 ms (3,511-3,482 filth).
-Exit 0 PASS, 1 FAIL, 2 UNMEASURED.
+Exit 0 PASS, 1 FAIL, 2 UNMEASURED. `--selftest` runs check() on a fake bridge, with no game.
 """
 import os
 import sys
@@ -58,6 +60,15 @@ def verdict(max_ms, calls):
     return PASS, "the largest AcceleratedRot tick took %.1f ms (line %.0f ms) over %d calls" % (max_ms, FREEZE_MS, calls)
 
 
+def _swept(call):
+    """RM_MapComponent_AcceleratedRot.ThingsSwept through the bridge -> int, or None when unreadable."""
+    r = call("jawa/mod_settings_field", typeName=COMPONENT, action="get", field="ThingsSwept") or {}
+    try:
+        return int(str(r.get("value")))
+    except (TypeError, ValueError):
+        return None
+
+
 def check(call):
     """call(tool, **params) -> dict. Returns (verdict, why, evidence)."""
     ev = {}
@@ -79,6 +90,7 @@ def check(call):
     ev["speed_before"] = before
     if before not in SPEEDS:
         return UNMEASURED, "the clock is unreadable: %r" % (clock,), ev
+    swept0 = _swept(call)
     try:
         if before != "Normal":
             call("rimworld/set_time_speed", speed=1)
@@ -86,6 +98,11 @@ def check(call):
     finally:
         if before != "Normal":
             call("rimworld/set_time_speed", speed=SPEEDS[before])
+    swept1 = _swept(call)
+    ev["swept"] = None if swept0 is None or swept1 is None else swept1 - swept0
+    if not ev["swept"] or ev["swept"] <= 0:
+        return UNMEASURED, "the sweep handled %s things while it was timed (counter %s -> %s): the biome's kit gate or the " \
+                           "setting left it idle, so its timing says nothing" % (ev["swept"], swept0, swept1), ev
     ev["ticks"], ev["coverage"] = t.get("ticksElapsed"), t.get("coverage")
     if t.get("coverage") != "ok" or not isinstance(t.get("ticksElapsed"), int) or t["ticksElapsed"] < TICKS:
         return UNMEASURED, "map_comp_timing read %s ticks, coverage %r (%s)" % (t.get("ticksElapsed"), t.get("coverage"),
@@ -94,6 +111,45 @@ def check(call):
     ev["component"] = row
     v, why = verdict(row.get("maxMs"), row.get("calls"))
     return v, why, ev
+
+
+def fake_bridge(biome=BIOME, filth=3500, setting="True", swept=(100, 190000), max_ms=5.9):
+    """A stand-in bridge for selftest(): answers the reads check() makes, from the given state."""
+    counter = list(swept)
+
+    def call(tool, **p):
+        if tool == "jawa/map_info":
+            return {"mapBiome": biome}
+        if tool == "jawa/list_things":
+            return {"scanned": filth}
+        if tool == "jawa/mod_settings_field" and p.get("field") == "acceleratedRotEnabled":
+            return {"value": setting}
+        if tool == "jawa/mod_settings_field" and p.get("field") == "ThingsSwept":
+            return {"value": str(counter.pop(0) if len(counter) > 1 else counter[0])}
+        if tool == "jawa/time_clock":
+            return {"paused": True, "curTimeSpeed": "Normal"}
+        if tool == "jawa/map_comp_timing":
+            return {"ticksElapsed": TICKS, "coverage": "ok",
+                    "components": [{"type": COMPONENT, "calls": TICKS, "maxMs": max_ms}]}
+        return {}
+    return call
+
+
+def selftest():
+    """check() on a fake bridge, no game -> 0 when every case reads its verdict."""
+    cases = [("the fixed sweep", fake_bridge(), PASS),
+             ("a one-tick sweep", fake_bridge(max_ms=154.6), FAIL),
+             ("the kit gate leaves the sweep idle", fake_bridge(swept=(100, 100), max_ms=0.01), UNMEASURED),
+             ("the counter is unreadable", fake_bridge(swept=("?", "?")), UNMEASURED),
+             ("another biome", fake_bridge(biome="AridShrubland"), UNMEASURED),
+             ("a map that lost its filth", fake_bridge(filth=385), UNMEASURED),
+             ("the setting off", fake_bridge(setting="False"), UNMEASURED)]
+    failed = 0
+    for name, call, want in cases:
+        got = check(call)[0]
+        print("%-4s %s: %s (want %s)" % ("ok" if got == want else "FAIL", name, got, want))
+        failed += got != want
+    return 1 if failed else 0
 
 
 def main():
@@ -114,4 +170,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(selftest() if "--selftest" in sys.argv[1:] else main())

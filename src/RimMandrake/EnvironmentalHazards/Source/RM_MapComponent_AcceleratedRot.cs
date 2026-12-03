@@ -58,6 +58,11 @@ namespace RimMandrake.EnvironmentalHazards
         private readonly List<Thing> sweep = new List<Thing>();
         private int sweepPeriod = -1;
 
+        // Things the sweep has handled since the game started, over every map: read by live_rot_sweep_freeze.py through
+        // the bridge, so a timing of this component counts only when the sweep really ran (the biome's kit gate or the
+        // setting can leave the component ticking with nothing to do). Process-wide, never saved.
+        public static long ThingsSwept;
+
         public RM_MapComponent_AcceleratedRot(Map map)
             : base(map)
         {
@@ -91,6 +96,7 @@ namespace RimMandrake.EnvironmentalHazards
             int count = sweep.Count;
             for (int i = RM_RotSweepKernel.First(count, tick - period * TickInterval, TickInterval); i < count; i += TickInterval)
             {
+                ThingsSwept++;
                 Thing t = sweep[i];
                 if (t == null || t.Destroyed || !t.Spawned || t.Map != map)
                 {
