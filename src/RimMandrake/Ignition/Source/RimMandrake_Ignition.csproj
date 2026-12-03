@@ -48,6 +48,7 @@
     <Compile Include="Game\Comps.cs" />
     <Compile Include="Game\Fire.cs" />
     <Compile Include="Game\FireOrders.cs" />
+    <Compile Include="Game\FireWeather.cs" />
     <Compile Include="Game\Fixtures.cs" />
     <Compile Include="Game\GasAndHazard.cs" />
     <Compile Include="Game\Generated\RM_SurfaceFields.g.cs" />

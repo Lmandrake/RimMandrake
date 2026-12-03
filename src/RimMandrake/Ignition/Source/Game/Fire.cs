@@ -181,6 +181,7 @@ namespace RimMandrake.Ignition
             if (!S.MovingFireEnabled)
             {
                 frontCellCount = 0;
+                TickFireWeather(t);
                 return;
             }
 
@@ -212,6 +213,7 @@ namespace RimMandrake.Ignition
             });
             if (t % RM_EmberKernel.EmissionIntervalTicks == 0) EmitHearths(t);
             TickEmbers(t, before, wind);
+            TickFireWeather(t);
             lastFireWind = wind;
             hasLastFireWind = true;
             frontCellCount = fireEdge.Fires.Count;

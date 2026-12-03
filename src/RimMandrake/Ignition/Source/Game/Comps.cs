@@ -209,5 +209,17 @@ namespace RimMandrake.Ignition
             if (!v.ToIntVec3().InBounds(map) || !v.ShouldSpawnMotesAt(map)) return;
             FleckMaker.ThrowMicroSparks(v, map);
         }
+
+        /// <summary>A fire-weather column (placeholder art: rising dark smoke over the centre, sized by strength).</summary>
+        public static void Column(Map map, double x, double z, double strength)
+        {
+            float size = Mathf.Clamp((float)(1.0 + strength / 8.0), 1f, 6f);
+            for (int k = 0; k < 3; k++)
+            {
+                var v = new Vector3((float)x + 0.5f, 0f, (float)z + 0.5f + k * size * 0.6f);
+                if (!v.ToIntVec3().InBounds(map) || !v.ShouldSpawnMotesAt(map)) continue;
+                FleckMaker.ThrowSmoke(v, map, size);
+            }
+        }
     }
 }

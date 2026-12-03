@@ -233,6 +233,50 @@ namespace RimMandrake.Ignition.SelfTest
                 for (int tk = 660; tk <= 660 + 60 * 20; tk += 60) k.Step(tk, wind, emit, off);
                 TestRunner.AssertEqual(0, k.Puffs.Count, "off: the residual puffs are gone within 20 air steps");
             });
+            t.RunCase("game_rules/fire_weather_columns", () =>
+            {
+                var broad = new List<FireWeatherCell>();
+                for (int x = 0; x < 8; x++) for (int z = 0; z < 12; z++) broad.Add(new FireWeatherCell(new Cell2(10 + x, 10 + z), 0.6, false));
+                var roofed = new List<FireWeatherCell>();
+                for (int x = 0; x < 8; x++) for (int z = 0; z < 12; z++) roofed.Add(new FireWeatherCell(new Cell2(60 + x, 10 + z), 0.6, true));
+                var small = new List<FireWeatherCell>();
+                for (int x = 0; x < 2; x++) for (int z = 0; z < 2; z++) small.Add(new FireWeatherCell(new Cell2(10 + x, 60 + z), 0.6, false));
+                var all = new List<FireWeatherCell>(broad); all.AddRange(roofed); all.AddRange(small);
+                List<FireWeatherColumn> cols = RM_FireWeatherRule.Columns(all);
+                TestRunner.AssertEqual(3, cols.Count, "three separate fires, three columns");
+                FireWeatherColumn b = cols.Find(c => c.CentreX < 30 && c.CentreY < 30);
+                FireWeatherColumn r = cols.Find(c => c.CentreX > 50);
+                FireWeatherColumn sm = cols.Find(c => c.CentreY > 50);
+                TestRunner.AssertTrue(b.Strength > 0 && b.CentreX > 10 && b.CentreX < 18 && b.CentreY > 10 && b.CentreY < 22, "broad column over its patch");
+                TestRunner.AssertTrue(sm.Strength < b.Strength && sm.Inflow < b.Inflow, "a small fire lofts and draws less");
+                TestRunner.AssertTrue(r.Strength < b.Strength && r.Inflow < b.Inflow, "a roof damps loft and draw");
+                TestRunner.AssertTrue(b.Inflow <= RM_FireWeatherRule.MaxInflow, "inflow is bounded");
+                TestRunner.AssertTrue(RM_FireWeatherRule.LoftOf(0.6, false, b) > RM_FireWeatherRule.LoftOf(0.6, false, sm), "a broad front lofts more per cell");
+                var cool = new List<FireWeatherCell>();
+                foreach (FireWeatherCell c in broad) cool.Add(new FireWeatherCell(c.Cell, 0.05, false));
+                FireWeatherColumn cb = RM_FireWeatherRule.Columns(cool)[0];
+                TestRunner.AssertTrue(cb.Strength < b.Strength && cb.Inflow < b.Inflow, "a cooling front weakens continuously");
+                TestRunner.AssertEqual(0, RM_FireWeatherRule.Columns(new List<FireWeatherCell> { new FireWeatherCell(new Cell2(1, 1), 0.0, false) }).Count, "no heat, no column");
+                // the inflow source draws toward the centre near the fire and nothing far away
+                var k = new RM_WindKernel();
+                k.RegisterLocalSource(RM_FireWeatherRule.InflowSource("c", b));
+                WindSample near = k.SampleAt(new Cell2(7, 16), 6.0, 0.0, default(PrevailingWindSpec), null, true);
+                WindSample far = k.SampleAt(new Cell2(70, 70), 6.0, 0.0, default(PrevailingWindSpec), null, true);
+                TestRunner.AssertTrue(near.Vx > 6.0 + 0.1, "west reader: drawn east toward the fire (with the wind)");
+                TestRunner.AssertNear(6.0, far.Vx, 1e-6, "far reader keeps the background");
+            });
+            t.RunCase("game_rules/puffs_move_with_the_local_flow", () =>
+            {
+                // weather toward +x, but the local flow at the puffs points toward +z (a fire's inflow, a fan): puffs go +z
+                var k = new RM_PlumeKernel();
+                var wind = new WindSample(RM_WindLevels.Ordinary, 0.0);
+                var emit = new List<SmokeEmission> { new SmokeEmission(new Cell2(20, 20), 0.3) };
+                k.Step(60, wind, emit, null, (x, y) => new WindSample(RM_WindLevels.Ordinary, 90.0));
+                k.Step(120, wind, new List<SmokeEmission>(), null, (x, y) => new WindSample(RM_WindLevels.Ordinary, 90.0));
+                double mx = 0, my = 0; foreach (SmokePuff p in k.Puffs) { mx += p.X; my += p.Y; }
+                mx /= k.Puffs.Count; my /= k.Puffs.Count;
+                TestRunner.AssertTrue(my - 20 > 1.0 && Math.Abs(mx - 20) < 1.0, "puffs drift with the local flow (+z), not the weather (+x)");
+            });
             t.RunCase("game_rules/vanilla_strength_mapping", () =>
             {
                 TestRunner.AssertNear(0, RM_WindLevels.FromVanillaWindSpeed(0), 0, "vanilla zero is calm");

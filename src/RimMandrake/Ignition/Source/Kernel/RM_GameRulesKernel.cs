@@ -144,4 +144,101 @@ namespace RimMandrake.Ignition
             return list;
         }
     }
+    /// <summary>One burning cell's input to local fire weather: its heat now and whether a roof covers it.</summary>
+    public struct FireWeatherCell
+    {
+        public Cell2 Cell;
+        public double Heat;
+        public bool Roofed;
+        public FireWeatherCell(Cell2 cell, double heat, bool roofed) { Cell = cell; Heat = heat; Roofed = roofed; }
+    }
+
+    /// <summary>One fire's local column: heat-weighted centre, strength, the extent of the burning area and the inflow
+    /// speed it draws at its edge.</summary>
+    public struct FireWeatherColumn
+    {
+        public double CentreX;
+        public double CentreY;
+        public double ExposedHeat;
+        public double Strength;
+        public double Coherence;
+        public double Extent;
+        public double Inflow;
+        public List<Cell2> Cells;
+    }
+
+    /// <summary>Local fire weather (plan.md §Local fire weather): burning cells within two cells of each other are one
+    /// fire. Its exposed heat (a roofed cell keeps RoofKeeps of its heat) drives everything continuously: the coherence
+    /// n/(n+HalfCoherence) grows with the burning area, the column strength is exposed heat times coherence, and the inflow
+    /// speed saturates toward MaxInflow. No threshold: a cooling front weakens smoothly, no heat makes no column.</summary>
+    public static class RM_FireWeatherRule
+    {
+        public const double RoofKeeps = 0.2;
+        public const double HalfCoherence = 24.0;
+        public const double MaxInflow = 4.0;
+        public const double HalfInflowStrength = 12.0;
+        public const double ReachBeyondEdge = 10.0;
+
+        public static double Exposed(double heat, bool roofed) => Math.Max(0.0, heat) * (roofed ? RoofKeeps : 1.0);
+
+        public static List<FireWeatherColumn> Columns(IList<FireWeatherCell> cells)
+        {
+            var result = new List<FireWeatherColumn>();
+            var byCell = new Dictionary<Cell2, int>();
+            for (int k = 0; k < cells.Count; k++) if (cells[k].Heat > 0.0) byCell[cells[k].Cell] = k;
+            var seen = new HashSet<Cell2>();
+            var keys = new List<Cell2>(byCell.Keys);
+            keys.Sort();
+            foreach (Cell2 start in keys)
+            {
+                if (!seen.Add(start)) continue;
+                var group = new List<Cell2>();
+                var queue = new Queue<Cell2>();
+                queue.Enqueue(start);
+                while (queue.Count > 0)
+                {
+                    Cell2 c = queue.Dequeue();
+                    group.Add(c);
+                    for (int dz = -2; dz <= 2; dz++)
+                        for (int dx = -2; dx <= 2; dx++)
+                        {
+                            var n = new Cell2(c.X + dx, c.Y + dz);
+                            if (byCell.ContainsKey(n) && seen.Add(n)) queue.Enqueue(n);
+                        }
+                }
+                double e = 0, sx = 0, sy = 0;
+                foreach (Cell2 c in group)
+                {
+                    FireWeatherCell fc = cells[byCell[c]];
+                    double w = Exposed(fc.Heat, fc.Roofed);
+                    e += w; sx += w * c.X; sy += w * c.Y;
+                }
+                if (e <= 0.0) continue;
+                double cx = sx / e, cy = sy / e, ext = 0;
+                foreach (Cell2 c in group) ext = Math.Max(ext, Math.Sqrt((c.X - cx) * (c.X - cx) + (c.Y - cy) * (c.Y - cy)));
+                double coh = group.Count / (group.Count + HalfCoherence);
+                double strength = e * coh;
+                result.Add(new FireWeatherColumn
+                {
+                    CentreX = cx, CentreY = cy, ExposedHeat = e, Strength = strength, Coherence = coh, Extent = ext,
+                    Inflow = MaxInflow * strength / (strength + HalfInflowStrength), Cells = group,
+                });
+            }
+            return result;
+        }
+
+        /// <summary>The upward loft over one burning cell of a column.</summary>
+        public static double LoftOf(double heat, bool roofed, FireWeatherColumn col) => Exposed(heat, roofed) * col.Coherence;
+
+        /// <summary>The column's inflow as a local wind source: toward the centre, reaching ReachBeyondEdge past the fire's
+        /// extent, falling off linearly (RM_WindKernel's FireInflow kind; the wind switch and the fire weather switch apply).</summary>
+        public static LocalWindSource InflowSource(string id, FireWeatherColumn col)
+        {
+            double radius = col.Extent + ReachBeyondEdge;
+            // the kernel's linear falloff is 1 - d/R; scale so that the edge of the fire draws at the full inflow speed
+            double atEdge = Math.Max(0.05, 1.0 - col.Extent / radius);
+            return new LocalWindSource(id, LocalWindSourceKind.FireInflow,
+                new Cell2((int)Math.Round(col.CentreX), (int)Math.Round(col.CentreY)), radius, col.Inflow / atEdge, 0.0, col.Inflow > 0.0);
+        }
+    }
 }

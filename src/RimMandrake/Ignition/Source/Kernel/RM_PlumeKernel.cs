@@ -299,7 +299,8 @@ namespace RimMandrake.Ignition
             int currentTick,
             WindSample wind,
             IReadOnlyList<SmokeEmission> outsideEmissions,
-            RM_IgnitionSettingsData settings = null)
+            RM_IgnitionSettingsData settings = null,
+            Func<double, double, WindSample> localWind = null)
         {
             if (currentTick % IgnitionMath.AirStepTicks != 0)
                 return;
@@ -314,8 +315,20 @@ namespace RimMandrake.Ignition
             for (int i = 0; i < Puffs.Count; i++)
             {
                 SmokePuff puff = Puffs[i];
-                puff.X += distance * wv.X;
-                puff.Y += distance * wv.Y;
+                if (localWind != null)
+                {
+                    // the one local vector at the puff (weather plus fire inflow and fans), never a separate drift
+                    WindSample lw = localWind(puff.X, puff.Y);
+                    Vec2 lu = lw.UnitVector;
+                    double ld = 0.36 * lw.Strength;
+                    puff.X += ld * lu.X;
+                    puff.Y += ld * lu.Y;
+                }
+                else
+                {
+                    puff.X += distance * wv.X;
+                    puff.Y += distance * wv.Y;
+                }
                 puff.Mass *= keep;
                 puff.Age += 1.0;
                 if (puff.Age < LifetimeSteps && puff.Mass >= 0.008)

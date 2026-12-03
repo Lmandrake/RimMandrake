@@ -95,12 +95,15 @@ namespace RimMandrake.Ignition
             }
             BuildRooms(t);
             NoteSpaceMaterials(head);
-            rooms.StepWithPlumes(gameMap, t, WeatherWind, roomDescs, head, plumes, S);
+            rooms.StepWithPlumes(gameMap, t, WeatherWind, roomDescs, head, plumes, S, PuffWind);
             overheadPlumes.Step(t, WeatherWind, over, S);
             underDeckPlumes.Step(t, WeatherWind, under, S);
             WriteAirFields();
             TickGasAdapter(t);
         }
+
+        /// <summary>The local vector at a puff's position (head-height puffs move with fire inflow and fans).</summary>
+        private WindSample PuffWind(double x, double z) => WindAt(new IntVec3((int)System.Math.Round(x), 0, (int)System.Math.Round(z)));
 
         /// <summary>Burning cells and lit fire-overlay buildings (a campfire's small plume) emit ordinary smoke.</summary>
         private void CollectFireEmissions(List<SmokeEmission> into)
