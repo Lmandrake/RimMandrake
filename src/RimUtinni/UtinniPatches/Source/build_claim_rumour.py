@@ -26,11 +26,10 @@ import tempfile
 
 from PIL import Image
 # ART_VERSION_WRANGLING_1: texture PNGs are written only through the art ledger (artwrite.py).
-import atexit as _atexit, pathlib as _pathlib, sys as _sys  # noqa: E401
+import pathlib as _pathlib, sys as _sys  # noqa: E401
 _sys.path.insert(0, next(str(_p / 'RimMandrake' / 'Utils' / 'art') for _p in _pathlib.Path(__file__).resolve().parents if _p.name == 'src'))
 from artwrite import TextureWriter as _TextureWriter  # noqa: E402
 _tw = _TextureWriter(__file__)
-_atexit.register(_tw.report)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(HERE)
@@ -70,16 +69,18 @@ def premultiplied_resize(img: Image.Image, w: int, h: int) -> Image.Image:
     return out
 
 
-def main() -> None:
-    tmp = os.path.join(tempfile.gettempdir(), "claim_rumour_keyed.png")
-    subprocess.run([sys.executable, CHROMA, "--input", RAW, "--out", tmp],
-                   check=True)
-    keyed = Image.open(tmp).convert("RGBA")
+def main() -> int:
+    with tempfile.TemporaryDirectory() as td:
+        tmp = os.path.join(td, "claim_rumour_keyed.png")
+        subprocess.run([sys.executable, CHROMA, "--input", RAW, "--out", tmp],
+                       check=True)
+        with Image.open(tmp) as im:
+            keyed = im.convert("RGBA")
 
     bbox = keyed.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
     if bbox is None:
         raise SystemExit(
-            f"{tmp}: chroma-key left no pixel above the alpha threshold (8) - "
+            f"{RAW}: chroma-key left no pixel above the alpha threshold (8) - "
             "the whole frame keyed out. Check the raw image / key colour, not "
             "a code path in this script.")
     subject = keyed.crop(bbox)
@@ -96,12 +97,16 @@ def main() -> None:
                          (MARGIN, MARGIN))
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    _tw.save(icon, OUT)
+    ok = _tw.save(icon, OUT)
+    refusals = _tw.report()
+    if not ok or refusals:
+        return 1
     a = icon.getchannel("A")
     print(f"wrote {os.path.normpath(OUT)}  {icon.size}  bbox {a.getbbox()}  "
           f"alpha max {max(a.getdata())}  corners "
           f"{[icon.getpixel(p)[3] for p in ((0,0),(SIZE-1,0),(0,SIZE-1),(SIZE-1,SIZE-1))]}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
