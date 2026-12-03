@@ -24,5 +24,7 @@ selection replay measures which checks run and takes no reading of their wall ti
 - **directory_open_does_not_read_descendants.** Opening a directory does not count as reading its files.
   Directory listings still react to membership changes. A Git command that reads a named subtree keeps that
   dependency. An older record that cannot tell those reads apart keeps its check in scope until it is refreshed.
+- **a_fixture_red_stays_off_the_alarm_ledger.** A pre-existing red in a repo that does not hold the door's code
+  records no publish incident, whatever root settings the process carries. A clone of this repo still records one.
 - **no_pipeline_checks_need_no_wide_slot.** A publish with zero selected pipeline tests takes the independent
   lane, even when wide publishes hold every tree-check slot. A wide publish stays under the shared slot limit.

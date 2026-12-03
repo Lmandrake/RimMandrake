@@ -149,6 +149,22 @@ def t_no_pipeline_checks_need_no_wide_slot():
             assert not error and "1 green" in log and "PUBLISHED " in log, (error, log)
 
 
+def t_a_fixture_red_stays_off_the_alarm_ledger():
+    # 2026-12-02 and 12-03: the planted codeonly.py of selftest_treecheck_slots.py --mutants opened a real incident
+    with tempfile.TemporaryDirectory() as tmp:
+        fixture, real, ops = (Path(tmp) / n for n in ("fixture", "real", "ops"))
+        for folder in (fixture, real / "src/RimMandrake/Utils", ops):
+            folder.mkdir(parents=True)
+        (real / "src/RimMandrake/Utils/publish.py").write_text("")
+        # the overrides a publish fixture sets: they make its temp repo look like one of the machine's clones
+        with patch.dict(os.environ, {"RM_OPS_WATCH_DIR": str(ops), P.KEPT_ROOT_ENV: str(Path(tmp) / "kept")}):
+            os.environ.pop("RM_UNDER_SELFTEST", None)
+            P.tree_red_alarm(str(fixture), "codeonly.py", "FAIL the code-only check ran")
+            assert not (ops / "told.jsonl").exists(), (ops / "told.jsonl").read_text()
+            P.tree_red_alarm(str(real), "ledger_check.py", "FAIL a real red")
+            assert "publish:tree_red:ledger_check.py" in (ops / "told.jsonl").read_text()
+
+
 def mutants():
     relation, tree_selection = DR.relation, P.tree_selection
 
@@ -168,6 +184,7 @@ def mutants():
         (t_directory_open_does_not_read_descendants, patch.object(DR, "relation", side_effect=treat_directory_as_tree)),
         (t_no_pipeline_checks_need_no_wide_slot, patch.multiple(
             P, pipeline_scope=lambda *a: True, selected_pipeline=lambda *a: [{"test": "ledger_check.py"}])),
+        (t_a_fixture_red_stays_off_the_alarm_ledger, patch.object(P, "holds_the_door", return_value=True)),
     ):
         with plant:
             try:
@@ -182,7 +199,7 @@ def main():
     for test in (
         t_tree_checks_follow_their_inputs, t_historical_catches_keep_their_check,
         t_unrelated_existing_red_warns_once, t_directory_open_does_not_read_descendants,
-        t_no_pipeline_checks_need_no_wide_slot,
+        t_no_pipeline_checks_need_no_wide_slot, t_a_fixture_red_stays_off_the_alarm_ledger,
     ):
         test()
         print("PASS", test.__name__, flush=True)

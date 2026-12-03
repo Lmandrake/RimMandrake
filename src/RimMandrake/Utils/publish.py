@@ -2175,9 +2175,15 @@ def died_on_enomem(rc, output):
     return rc not in (0, None) and bool(ENOMEM_RX.match(last))
 
 
+def holds_the_door(top):
+    """-> True when `top` holds the door's own code, as every clone of this repo does and a fixture repo does not."""
+    return os.path.isfile(os.path.join(top, "src/RimMandrake/Utils/publish.py"))
+
+
 def tree_red_alarm(top, test, reason):
     """Use the existing publish incident route for a confirmed red on the real tree."""
-    if kept_root(top) is None or os.environ.get("RM_UNDER_SELFTEST"):
+    # kept_root alone passes a fixture repo that sets PUBLISH_RM_ROOT or PUBLISH_KEPT_ROOT (incidents 2026-12-02, 12-03)
+    if kept_root(top) is None or os.environ.get("RM_UNDER_SELFTEST") or not holds_the_door(top):
         return
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "rimflow"))
     import incident
