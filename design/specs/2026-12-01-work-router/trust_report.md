@@ -289,3 +289,13 @@ overlap was held back. The production withdrawal evidence belongs to that landin
 Workshop custody and file-block release are exercised in the regression tests and produced automatic
 returns in the soak. The proposed control-store item switch with an attempt token is a further
 coordination change. The soak did not exercise that contract.
+
+## December 3 follow-up
+
+| Promise | Red before the repair | Passing reading |
+| --- | --- | --- |
+| `a_free_slot_advertises_room_while_another_slot_works` | A two-slot pass with one whole job published no `whole_job_room.json`. The worker published room only when a pass found no work at all. From 13:02 to 18:20 PST on December 2 it always had a marked or unmarked ticket to take, so no room notice reached main (MEASURED from the worker's commits on main). | A slot that finds no work publishes the measured room under the same freshness rule while other slots work. `6539cf7cbff5` |
+
+The held-mod scene incident (`RIMMANDRAKE_KEEP_WORKSHOP_FROM_STARTING_HELD_MOD_SCENES`) was already covered by `abf5f90f31`. Its regression runs the real ticket shape through the Workshop decision and the Codex plan. A live Work Desktop pickup is still UNMEASURED. That pickup is `RIMMANDRAKE_PROVE_WORK_DESKTOP_WHOLE_JOB_PICKUP_LIVE`, and its check reads a `done` receipt on main.
+
+The proposed control-store item switch with an attempt token was not built. No failure came from its absence in the soak. The Workshop claim and the file block give the same exclusion, and `routed_claim_and_owned_files_return_together` tests that exclusion.
