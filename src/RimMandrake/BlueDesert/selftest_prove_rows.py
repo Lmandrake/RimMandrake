@@ -85,6 +85,15 @@ def main():
     check("unmeasured only exit", code == 2 and len(lines) == 2, (code, lines))
     code, lines, _ = run(["not", "an", "object"])
     check("non-object json unreadable", code == 2 and lines and lines[0].startswith("UNMEASURED: results unreadable"), (code, lines))
+    try:
+        code, lines, _ = run({"bars": 5})
+    except TypeError as exc:
+        check("non-list bars produce an UNMEASURED verdict", False, str(exc))
+    else:
+        check("non-list bars produce an UNMEASURED verdict",
+              code == 2 and lines[0].startswith("UNMEASURED: results unreadable"), (code, lines))
+    code, lines, _ = run({"bars": [{"id": []}, {"id": IDS[0], "status": "FAIL", "evidence": "x"}]})
+    check("malformed row leaves valid FAIL readable", code == 1 and lines[0].startswith("FAIL"), (code, lines))
     buf = io.StringIO()
     with redirect_stdout(buf):
         rc_args = P.main(["prove_rows.py"])

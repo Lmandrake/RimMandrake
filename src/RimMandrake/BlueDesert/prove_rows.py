@@ -45,7 +45,11 @@ def main(argv):
     if not isinstance(doc, dict):
         print("UNMEASURED: results unreadable: expected JSON object, got %s" % type(doc).__name__)
         return 2
-    rows = dict((r.get("id"), r) for r in doc.get("bars") or [] if isinstance(r, dict))
+    bars = doc.get("bars")
+    if bars is not None and not isinstance(bars, list):
+        print("UNMEASURED: results unreadable: bars must be a list, got %s" % type(bars).__name__)
+        return 2
+    rows = {r["id"]: r for r in bars or [] if isinstance(r, dict) and isinstance(r.get("id"), str)}
     code, missing = 0, []
     for want in argv[2:]:
         r = rows.get(want)
