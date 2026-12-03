@@ -183,6 +183,19 @@ def t_retry_preserves_writers(a, b):
     assert SP.show(a, "shared.txt") == "mine\n" and SP.show(a, "peer.txt") == "peer\n"
 
 
+def t_persistent_conflict_preserves_both_writers(a, b):
+    path = "g.txt"  # Both writers replace the same line from SP.world().
+    upstream = SP.peer_push(b, path, "peer\n")
+    SP.write(a, path, "mine\n")
+
+    why = SP.refused(P.publish, a, [path], "my conflicting change")
+
+    assert why and path in why, "refusal did not name %s: %s" % (path, why)
+    assert SP.show(a, path, "HEAD") == "mine\n", "publisher's commit lost its edit"
+    assert SP.show(a, path) == "peer\n", "remote lost the peer's edit"
+    assert SP.sh(a, "rev-parse", "origin/main") == upstream, "refusal moved the remote tip"
+
+
 def t_a_mixed_check_keeps_its_behaviour_result(a, b):
     path = "infrastructure/state/judge_calibration/fixture.json"
     row = {"brief": ["file.py"], "free_check": ["probe.py"], "status": "UNTESTED",
@@ -232,7 +245,8 @@ def t_the_nightly_alarm_files_with_a_verb_its_seat_may_use(a, b):
 
 def main():
     tests = (t_form_advises, t_behaviour_refuses, t_a_failed_repair_advises, t_nightly_checks_all,
-             t_retry_preserves_writers, t_a_mixed_check_keeps_its_behaviour_result,
+             t_retry_preserves_writers, t_persistent_conflict_preserves_both_writers,
+             t_a_mixed_check_keeps_its_behaviour_result,
              t_generated_repair_follows_the_pushed_tree, t_new_form_does_not_make_an_old_behaviour_red_new,
              t_the_ledger_view_repair_reads_only_stale_or_missing_views,
              t_the_nightly_alarm_files_with_a_verb_its_seat_may_use)
