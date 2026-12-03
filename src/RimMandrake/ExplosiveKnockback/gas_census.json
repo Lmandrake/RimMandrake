@@ -60,6 +60,24 @@
    "kind": "call_site",
    "tagged": false,
    "reason": "a vanilla GasType (ToxGas): the base game's gas, not ours to tag; the chain is opt-in for our own flammable gases"
+  },
+  {
+   "id": "call:src/RimMandrake/Ignition/Source/Game/Fixtures.cs::GasType.RotStink",
+   "kind": "call_site",
+   "tagged": false,
+   "reason": "a vanilla GasType (RotStink): the base game's gas, not ours to tag; the chain is opt-in for our own flammable gases; Ignition's dev-only test fixture (Defs/Fixtures), placed by its scenes, never by play (InertGasSpark: an undeclared gas on purpose)"
+  },
+  {
+   "id": "call:src/RimMandrake/Ignition/Source/Game/Fixtures.cs::GasTypeOf(Props.gas)",
+   "kind": "call_site",
+   "tagged": false,
+   "reason": "a vanilla GasType (ToxGas, RotStink, DeadlifeDust or BlindSmoke, chosen per fixture in XML): the base game's gas, not ours to tag; the chain is opt-in for our own flammable gases; Ignition's dev-only test fixture (Defs/Fixtures), placed by its scenes, never by play (GasRelease)"
+  },
+  {
+   "id": "call:src/RimMandrake/Ignition/Source/Game/Fixtures.cs::g",
+   "kind": "call_site",
+   "tagged": false,
+   "reason": "a vanilla GasType (g = GasTypeOf(Props.gas): ToxGas, RotStink, DeadlifeDust or BlindSmoke, chosen per fixture in XML): the base game's gas, not ours to tag; the chain is opt-in for our own flammable gases; Ignition's dev-only test fixture (Defs/Fixtures), placed by its scenes, never by play (GasHold)"
   }
  ]
 }
