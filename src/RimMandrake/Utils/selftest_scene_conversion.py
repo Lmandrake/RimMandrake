@@ -309,6 +309,31 @@ def t_stage_reply_is_built_from_the_read_back_and_a_replaced_kind_is_a_staging_f
         must(e.name == "COULD_NOT_LOOK", "an echo was %s" % e.name)
     else:
         raise AssertionError("a staging reply with no read-back was taken as made")
+    W.game.echo = False
+    real_do = W.game._do
+
+    def partial_group_and_strict_bind(tool, a):
+        if tool == "jawa/session" and a.get("action") == "bind":
+            b = json.loads(a.get("bindings") or "{}")
+            if any(isinstance(v, list) and (None in v or "" in v) for v in b.values()):
+                return {"success": False, "refused": "BAD_ARGS", "message": "group holds something that is not an id"}
+        if tool == "jawa/build_batch":
+            rep = real_do(tool, a)
+            rep["readBack"]["made"] = rep["readBack"]["made"][:1]
+            rep["readBack"]["ok"] = False
+            rep["success"] = False
+            return rep
+        return real_do(tool, a)
+
+    W.game._do = partial_group_and_strict_bind
+    try:
+        s.stage(things={"lamps": dict(thing="WallLamp", at=[(8, 8), (9, 8)])})
+    except scene.Fault as e:
+        must(e.name == "STAGING_FAULT" and "not made" in e.detail, "partial group raised %s: %s" % (e.name, e.detail))
+    else:
+        raise AssertionError("an unmade group member was not a STAGING_FAULT")
+    W.game._do = real_do
+    refused("BAD_ARGS", s.stage, terrain={"plot": dict(terrain="Soil", rect=(2, 2, 0, 4))})
     s.close()
 
 
@@ -352,6 +377,18 @@ def t_read_gives_gone_for_a_gone_thing_never_zero():
         raise AssertionError("a gone value gave a number")
     refused("UNKNOWN_ALIAS", s.read, "nobody", "positionInt")
     refused("PATH_CALLS_METHOD", s.read, "raider", "GetStatValue(x)")
+    refused("BAD_ARGS", s.read_many, reads=("raider", "positionInt"))
+    W.game.values[("thing:Human9", "positionInt")] = ("ok", "3,4")
+    W.game.values[("thing:Human10", "def.defName")] = ("ok", "Human")
+    W.game.values[("thing:Human10", "positionInt")] = ("ok", "5,6")
+    s.stage(cast={"pair_shot": dict(take=["Human9", "Human10"])})
+    sh = s.shot(rect=("pair_shot[0]", 2), name="member_shot")
+    must(sh.fresh is True, "member shot was not fresh: %r" % sh)
+    sh2 = s.shot(rect=("thing:Human10", 1), name="thing_shot")
+    must(sh2.fresh is True, "thing shot was not fresh: %r" % sh2)
+    refused("BAD_ARGS", s.shot, ("map", 2), "bad_target")
+    refused("BAD_ARGS", s.shot, ("raider", "2"), "bad_margin")
+    refused("BAD_ARGS", s.shot, (10, 10, 0, 5), "zero_width")
     s.close()
 
 
