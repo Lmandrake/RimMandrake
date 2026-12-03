@@ -24,6 +24,7 @@
     <Compile Include="FakeWorld.cs" />
     <Compile Include="KernelTests.cs" />
     <Compile Include="GameRulesTests.cs" />
+    <Compile Include="AshTests.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 </Project>

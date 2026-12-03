@@ -59,9 +59,8 @@ namespace RimMandrake.Ignition
         public float SweepAsh(IntVec3 c)
         {
             if (!c.InBounds(map)) return 0f;
-            int i = Idx(c);
-            float d = ashDepth[i];
-            ashDepth[i] = 0f;
+            if (ash == null) InitAsh();
+            float d = (float)ash.Sweep(ashDepth, c.x, c.z);
             OnAshCleared(c);
             return d;
         }
@@ -121,6 +120,30 @@ namespace RimMandrake.Ignition
         {
             m.WetCell(cell, 1f);
             FleckMaker.ThrowDustPuffThick(cell.ToVector3Shifted(), pawn.Map, 1.2f, new Color(0.6f, 0.75f, 0.9f));
+        }
+    }
+
+    /// <summary>The player's order to clear ash (bar ash): offered on a cell that holds ash, gated by the ash switch.</summary>
+    public class FloatMenuOptionProvider_RM_SweepAsh : FloatMenuOptionProvider
+    {
+        protected override bool Drafted => true;
+        protected override bool Undrafted => true;
+        protected override bool Multiselect => false;
+        protected override bool RequiresManipulation => true;
+
+        protected override bool AppliesInt(FloatMenuContext context) =>
+            RM_IgnitionSettings.ashEnabled && RM_IgnitionMapComponent.Of(context.map) != null;
+
+        public override IEnumerable<FloatMenuOption> GetOptions(FloatMenuContext context)
+        {
+            Pawn pawn = context.FirstSelectedPawn;
+            IntVec3 cell = context.ClickedCell;
+            RM_IgnitionMapComponent m = RM_IgnitionMapComponent.Of(context.map);
+            if (pawn == null || m == null || !cell.InBounds(context.map) || m.ashDepth[m.Idx(cell)] <= 0f) yield break;
+            JobDef sweep = DefDatabase<JobDef>.GetNamedSilentFail("RM_SweepAsh");
+            if (sweep != null && pawn.CanReach(cell, PathEndMode.OnCell, Danger.Deadly))
+                yield return new FloatMenuOption("Sweep the ash here", () =>
+                    pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(sweep, cell), JobTag.Misc));
         }
     }
 

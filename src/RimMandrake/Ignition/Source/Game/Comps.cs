@@ -145,14 +145,73 @@ namespace RimMandrake.Ignition
         public CompProperties_AshMound() { compClass = typeof(RM_CompAshMound); }
     }
 
-    public partial class RM_CompAshMound : ThingComp
+    /// <summary>The visible mound over loose supplies buried in ash (bar ash). The buried stacks are despawned into the
+    /// mound's own holder, so each keeps its identity, count and condition and stops deteriorating; Recover puts exactly
+    /// those things back on the cell once.</summary>
+    public partial class RM_CompAshMound : ThingComp, IThingHolder
     {
+        private ThingOwner<Thing> payload;
+
+        public ThingOwner GetDirectlyHeldThings() => payload ?? (payload = new ThingOwner<Thing>(this));
+
+        public void GetChildHolders(List<IThingHolder> outChildren) =>
+            ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
+
+        public int PayloadCount => payload?.Count ?? 0;
+
+        /// <summary>Bury one loose stack under this mound. A stack the holder refuses stays where it lay.</summary>
+        public bool Bury(Thing t)
+        {
+            Map map = parent.Map;
+            IntVec3 cell = t.Position;
+            if (t.Spawned) t.DeSpawn();
+            if (!GetDirectlyHeldThings().TryAdd(t, canMergeWithExistingStacks: false))
+            {
+                if (!t.Destroyed && !t.Spawned && map != null) GenSpawn.Spawn(t, cell, map);
+                return false;
+            }
+            payloadIds.Add(t.ThingID);
+            return true;
+        }
+
+        /// <summary>The ash is off: put each buried thing back on the mound's cell as itself, then the mound goes.</summary>
+        public void Recover()
+        {
+            Map map = parent.Map;
+            IntVec3 cell = parent.Position;
+            if (map != null && payload != null)
+                foreach (Thing t in new List<Thing>(payload))
+                {
+                    payload.Remove(t);
+                    GenSpawn.Spawn(t, cell, map);
+                }
+            payloadIds.Clear();
+            if (!parent.Destroyed) parent.Destroy();
+        }
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            RM_IgnitionMapComponent.Of(parent.Map)?.NoteMound(this);
+        }
+
+        public override void PostDestroy(DestroyMode mode, Map previousMap)
+        {
+            base.PostDestroy(mode, previousMap);
+            // destroyed by anything other than Recover (a dev tool, a map edit): never lose the supplies
+            if (payload != null && payload.Count > 0 && previousMap != null)
+                payload.TryDropAll(parent.Position, previousMap, ThingPlaceMode.Near);
+            payloadIds.Clear();
+        }
+
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Collections.Look(ref payloadIds, "payloadIds", LookMode.Value);
             Scribe_Values.Look(ref depth, "depth");
+            Scribe_Deep.Look(ref payload, "payload", this);
             if (payloadIds == null) payloadIds = new List<string>();
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && payload == null) payload = new ThingOwner<Thing>(this);
         }
     }
 

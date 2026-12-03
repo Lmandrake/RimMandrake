@@ -1,0 +1,155 @@
+// Offline tests of the ash rules (bar ash: "A player sees ash drift onto exposed paths, sees a mound where supplies are
+// buried and can recover those supplies by clearing the ash"). The game side (Game/HeatAshSky.cs) lofts ash from fires and
+// declared falls into RM_AshKernel, buries the loose stacks of each cell the kernel reports, and gives them back when
+// RM_AshKernel.ShouldReveal says so. Each decision tested here is the shipped one.
+using System;
+using System.Collections.Generic;
+
+namespace RimMandrake.Ignition.SelfTest
+{
+    internal static class AshTests
+    {
+        private const int W = 30, H = 30;
+
+        private static double Mean(float[] d, IEnumerable<(int x, int y)> cells)
+        {
+            double s = 0; int n = 0;
+            foreach (var c in cells) { s += d[c.y * W + c.x]; n++; }
+            return s / n;
+        }
+
+        private static (int, int)[] Ring(int x0, int y0, int dx, int dy) =>
+            new[] { (x0 + 2 * dx, y0 + 2 * dy), (x0 + 3 * dx, y0 + 3 * dy), (x0 + 4 * dx, y0 + 4 * dy) };
+
+        private static double Sum(float[] d) { double s = 0; foreach (float v in d) s += v; return s; }
+
+        /// <summary>A point column at (sx, sy) lofting `mass` every air step for `steps` steps under `wind`.</summary>
+        private static void Run(RM_AshKernel k, float[] d, int sx, int sy, double mass, int steps, WindSample wind,
+                                Func<int, int, bool> exposed = null, bool enabled = true, double rain = 0, List<int> crossed = null)
+        {
+            for (int i = 0; i < steps; i++)
+            {
+                if (enabled) k.Emit(sx, sy, mass);
+                List<int> c = k.Step(d, exposed ?? ((x, y) => true), (x, y) => wind, enabled, rain);
+                crossed?.AddRange(c);
+            }
+        }
+
+        public static void Run(TestRunner t)
+        {
+            t.RunCase("ash/drifts_downwind", () =>
+            {
+                var k = new RM_AshKernel(W, H);
+                var d = new float[W * H];
+                Run(k, d, 10, 15, 0.1, 40, new WindSample(RM_WindLevels.Ordinary, 0));      // toward +x
+                double e = Mean(d, Ring(10, 15, 1, 0)), w = Mean(d, Ring(10, 15, -1, 0)), n = Mean(d, Ring(10, 15, 0, 1));
+                TestRunner.AssertTrue(e > 0.05, $"ash lands on the downwind path: east ring mean {e:G4}");
+                TestRunner.AssertTrue(e > 10 * Math.Max(w, 1e-9) && e > 10 * Math.Max(n, 1e-9),
+                    $"downwind beats upwind and crosswind: east {e:G4} west {w:G4} north {n:G4}");
+            });
+            t.RunCase("ash/follows_a_wind_turn", () =>
+            {
+                var k = new RM_AshKernel(W, H);
+                var d = new float[W * H];
+                Run(k, d, 10, 15, 0.1, 20, new WindSample(RM_WindLevels.Ordinary, 0));
+                double n1 = Mean(d, Ring(10, 15, 0, 1)), e1 = Mean(d, Ring(10, 15, 1, 0)), s1 = Mean(d, Ring(10, 15, 0, -1));
+                Run(k, d, 10, 15, 0.1, 40, new WindSample(RM_WindLevels.Ordinary, 90));     // turned toward +y
+                double gn = Mean(d, Ring(10, 15, 0, 1)) - n1, ge = Mean(d, Ring(10, 15, 1, 0)) - e1, gs = Mean(d, Ring(10, 15, 0, -1)) - s1;
+                TestRunner.AssertTrue(gn > ge && gn > gs && gn > 0.05, $"after the turn the north ring gains most: N {gn:G4} E {ge:G4} S {gs:G4}");
+            });
+            t.RunCase("ash/roof_keeps_the_ground_clear", () =>
+            {
+                var k = new RM_AshKernel(W, H);
+                var d = new float[W * H];
+                Func<int, int, bool> exposed = (x, y) => !(y == 15 && (x == 13 || x == 14));
+                Run(k, d, 10, 15, 0.1, 40, new WindSample(RM_WindLevels.Ordinary, 0), exposed);
+                TestRunner.AssertEqual(0f, d[15 * W + 13], "roofed cell 13");
+                TestRunner.AssertEqual(0f, d[15 * W + 14], "roofed cell 14");
+                TestRunner.AssertTrue(d[15 * W + 12] > 0 && d[15 * W + 15] > 0, "the exposed cells either side of the roof take ash");
+            });
+            t.RunCase("ash/mass_is_conserved", () =>
+            {
+                var k = new RM_AshKernel(W, H);
+                var d = new float[W * H];
+                Func<int, int, bool> exposed = (x, y) => !(y == 15 && x == 13);
+                Run(k, d, 10, 15, 0.1, 30, new WindSample(RM_WindLevels.Gust, 20), exposed);
+                double total = Sum(d) + k.AirborneMass + k.LostMass;
+                TestRunner.AssertNear(3.0, total, 1e-3, "ground + airborne + roofs and off-map = lofted");
+                TestRunner.AssertTrue(k.LostMass > 0, "the roofed cell and the map edge took some");
+            });
+            t.RunCase("ash/burial_reported_once_when_depth_crosses", () =>
+            {
+                var k = new RM_AshKernel(W, H);
+                var d = new float[W * H];
+                var crossed = new List<int>();
+                Run(k, d, 10, 15, 0.1, 60, new WindSample(RM_WindLevels.Ordinary, 0), crossed: crossed);
+                int cell = 15 * W + 12;
+                TestRunner.AssertTrue(d[cell] >= RM_AshKernel.BuryDepth, $"the path cell got deep enough to bury: {d[cell]:G4}");
+                int times = 0; foreach (int c in crossed) if (c == cell) times++;
+                TestRunner.AssertEqual(1, times, "the cell is reported once, when it crosses the burial depth");
+                foreach (int c in crossed) TestRunner.AssertTrue(d[c] >= RM_AshKernel.BuryDepth, "every reported cell is at burial depth");
+            });
+            t.RunCase("ash/sweep_clears_and_reveals", () =>
+            {
+                var k = new RM_AshKernel(W, H);
+                var d = new float[W * H];
+                Run(k, d, 10, 15, 0.1, 60, new WindSample(RM_WindLevels.Ordinary, 0));
+                int cell = 15 * W + 12;
+                float before = d[cell];
+                TestRunner.AssertTrue(!RM_AshKernel.ShouldReveal(before), "a buried cell does not reveal");
+                double got = k.Sweep(d, 12, 15);
+                TestRunner.AssertNear(before, got, 1e-6, "the sweep removes the cell's ash");
+                TestRunner.AssertEqual(0f, d[cell], "swept cell depth");
+                TestRunner.AssertTrue(RM_AshKernel.ShouldReveal(d[cell]), "a swept cell reveals what it covered");
+                TestRunner.AssertTrue(RM_AshKernel.RevealDepth < RM_AshKernel.BuryDepth, "reveal below burial (no flicker)");
+                TestRunner.AssertNear(0, k.Sweep(d, -1, 3), 0, "a sweep off the map removes nothing");
+            });
+            t.RunCase("ash/rain_lowers_exposed_ash", () =>
+            {
+                var k = new RM_AshKernel(W, H);
+                var d = new float[W * H];
+                Run(k, d, 10, 15, 0.1, 60, new WindSample(RM_WindLevels.Ordinary, 0));
+                Run(k, d, 10, 15, 0, 60, new WindSample(0, 0));                              // the airborne ash lands
+                TestRunner.AssertNear(0, k.AirborneMass, 0, "nothing left aloft before the rain");
+                int cell = 15 * W + 12;
+                float before = d[cell];
+                Run(k, d, 10, 15, 0, 1, new WindSample(0, 0), rain: 1.0);
+                TestRunner.AssertTrue(d[cell] < before, "rain lowers the ash");
+                Run(k, d, 10, 15, 0, 400, new WindSample(0, 0), rain: 1.0);
+                TestRunner.AssertTrue(RM_AshKernel.ShouldReveal(d[cell]), $"lasting rain reveals: {d[cell]:G4}");
+                TestRunner.AssertEqual(0, k.AshCellCount, "rain cleared every cell");
+            });
+            t.RunCase("ash/off_lofts_and_lays_nothing", () =>
+            {
+                var k = new RM_AshKernel(W, H);
+                var d = new float[W * H];
+                k.Emit(10, 15, 0.5);
+                Run(k, d, 10, 15, 0.1, 20, new WindSample(RM_WindLevels.Ordinary, 0), enabled: false);
+                TestRunner.AssertNear(0, Sum(d), 0, "no ash lands with ash off");
+                TestRunner.AssertNear(0, k.AirborneMass, 0, "the airborne residual clears");
+            });
+            t.RunCase("ash/airborne_ash_survives_save_load", () =>
+            {
+                var a = new RM_AshKernel(W, H);
+                var da = new float[W * H];
+                Run(a, da, 10, 15, 0.1, 5, new WindSample(RM_WindLevels.Gust, 30));
+                var b = new RM_AshKernel(W, H);
+                b.LoadState(a.SaveState());
+                var db = (float[])da.Clone();
+                b.RebuildCells(db);
+                Run(a, da, 10, 15, 0.1, 10, new WindSample(RM_WindLevels.Gust, 30), rain: 0.3);
+                Run(b, db, 10, 15, 0.1, 10, new WindSample(RM_WindLevels.Gust, 30), rain: 0.3);
+                for (int i = 0; i < da.Length; i++) TestRunner.AssertNear(da[i], db[i], 1e-6, "depth after reload at " + i);
+            });
+            t.RunCase("ash/buries_loose_supplies_only", () =>
+            {
+                TestRunner.AssertTrue(RM_AshKernel.IsBurialCandidate(true, true, true, false, false, false), "a loose exposed stack");
+                TestRunner.AssertTrue(!RM_AshKernel.IsBurialCandidate(true, true, true, false, false, true), "not under a roof");
+                TestRunner.AssertTrue(!RM_AshKernel.IsBurialCandidate(true, false, false, false, false, false), "not a pawn, plant or building");
+                TestRunner.AssertTrue(!RM_AshKernel.IsBurialCandidate(true, true, true, true, false, false), "not a thing that vanishes when dropped");
+                TestRunner.AssertTrue(!RM_AshKernel.IsBurialCandidate(true, true, true, false, true, false), "not a stack a pawn has reserved");
+                TestRunner.AssertTrue(!RM_AshKernel.IsBurialCandidate(false, true, true, false, false, false), "not an unspawned thing");
+            });
+        }
+    }
+}

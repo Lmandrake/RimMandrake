@@ -101,6 +101,7 @@ namespace RimMandrake.Ignition
             m.UnregisterPrevailingBearing(Id);
             m.UnregisterSmokeSource(Id);
             m.UnregisterHeatSource(Id);
+            m.UnregisterAshFall(Id);
             if (Props.kind == "Deck" || Props.kind == "DeckSpill") m.UnregisterDeck(Rect());
         }
 
@@ -144,6 +145,16 @@ namespace RimMandrake.Ignition
                     m.RegisterHeatSource(new DeclaredHeatSource
                     {
                         Id = Id, Cells = Rect(), Heat = Props.heat, Surface = Props.surface,
+                        UntilTick = Props.delay > 0 ? startTick + Props.delay : -1,
+                    });
+                    applied = true;
+                    break;
+                case "AshPlume":
+                case "AshFall":
+                    // a point column at the fixture's cell (until +delay when set), or a storm over the whole map
+                    m.RegisterAshFall(new DeclaredAshFall
+                    {
+                        Id = Id, Cell = parent.Position, MapWide = Props.kind == "AshFall", Amount = Props.amount,
                         UntilTick = Props.delay > 0 ? startTick + Props.delay : -1,
                     });
                     applied = true;

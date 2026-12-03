@@ -1,5 +1,5 @@
-// Heat (hot walls, source heat, Direct Sun read, shimmer), ash and the sky. Frames only in this first landing: each
-// subsystem's behaviour lands with its bar (hot_wall, shimmer, ash, red_sun), test first.
+// Heat (hot walls, source heat, Direct Sun read, shimmer), ash and the sky. Hot walls and ash are built; shimmer and the
+// sky are still frames: each lands with its bar (shimmer, red_sun), test first.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -15,6 +15,26 @@ namespace RimMandrake.Ignition
         public float Heat;
         public int UntilTick = -1;
         public bool Surface;
+    }
+
+    /// <summary>A declared ash fall (AshAndBurn): a point column at Cell, or a storm over the whole map; Amount scales the
+    /// lofted ash; it ends at UntilTick (-1 never) or when its declarer unregisters it.</summary>
+    public sealed class DeclaredAshFall : IExposable
+    {
+        public string Id;
+        public IntVec3 Cell;
+        public bool MapWide;
+        public float Amount = 1f;
+        public int UntilTick = -1;
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref Id, "id");
+            Scribe_Values.Look(ref Cell, "cell");
+            Scribe_Values.Look(ref MapWide, "mapWide");
+            Scribe_Values.Look(ref Amount, "amount", 1f);
+            Scribe_Values.Look(ref UntilTick, "untilTick", -1);
+        }
     }
 
     public partial class RM_IgnitionMapComponent
@@ -173,23 +193,185 @@ namespace RimMandrake.Ignition
             }
         }
 
+        // ------------------------------------------------------------ ash (contract AshAndBurn, bar ash)
+        /// <summary>Ash lofted per unit of fire smoke per air step. A grass cell's smoke (0.28) lofts about 0.014 a step for
+        /// its 20 to 40 steps alight, so a path beside a broad grass burn gathers burial depth (RM_AshKernel.BuryDepth)
+        /// and a lone burning tuft leaves only a visible dusting.</summary>
+        public const double AshPerSmoke = 0.05;
+        /// <summary>Ash a declared point column (RM_IgnitionFixture_AshPlumeWhole) lofts per air step at amount 1: enough to
+        /// bury a stack a few cells downwind within about a game hour.</summary>
+        public const double AshPlumePerStep = 0.1;
+        /// <summary>A declared ash storm lofts at one point in every AshStormSpacing x AshStormSpacing block of the map: dense
+        /// enough to lie evenly once it drifts, sparse enough to cost one parcel per block per step.</summary>
+        public const int AshStormSpacing = 6;
+        public const double AshStormPerStep = 0.05;
+        /// <summary>Ash at or above this depth shows as vanilla ash filth on the cell (the drift a player sees).</summary>
+        public const float AshVisibleDepth = 0.03f;
+
+        internal RM_AshKernel ash;
+        private readonly Dictionary<string, DeclaredAshFall> ashFalls = new Dictionary<string, DeclaredAshFall>();
+        private readonly List<RM_CompAshMound> mounds = new List<RM_CompAshMound>();
+        private readonly HashSet<int> ashShown = new HashSet<int>();
+        private static ThingDef moundDef;
+
+        public void RegisterAshFall(DeclaredAshFall f) => ashFalls[f.Id] = f;
+        public void UnregisterAshFall(string id) => ashFalls.Remove(id);
+
+        /// <summary>A mound on this map (spawned or loaded) reports itself so the reveal check can find it.</summary>
+        public void NoteMound(RM_CompAshMound c)
+        {
+            if (!mounds.Contains(c)) mounds.Add(c);
+        }
+
         private void InitAsh()
         {
+            ash = new RM_AshKernel(Width, Height);
+            ashShown.Clear();
+        }
+
+        private bool AshExposed(int x, int z)
+        {
+            int i = Idx(x, z);
+            if (map.roofGrid.Roofed(i)) return false;
+            Building ed = new IntVec3(x, 0, z).GetEdifice(map);
+            return ed == null || ed.def.Fillage != FillCategory.Full;
         }
 
         private void TickAsh(int t)
         {
+            if (t % IgnitionMath.AirStepTicks != 0) return;
+            if (ash == null) InitAsh();
+            bool on = S.AshEnabled;
+            if (on) EmitAsh(t);
+            List<int> crossed = ash.Step(ashDepth, AshExposed, PuffWind, on, map.weatherManager.RainRate);
+            if (on) foreach (int i in crossed) BuryAt(CellOf(i));
+            for (int k = mounds.Count - 1; k >= 0; k--)
+            {
+                RM_CompAshMound mc = mounds[k];
+                if (mc.parent == null || mc.parent.Destroyed || !mc.parent.Spawned || mc.parent.Map != map) { mounds.RemoveAt(k); continue; }
+                float d = ashDepth[Idx(mc.parent.Position)];
+                mc.depth = d;
+                if (RM_AshKernel.ShouldReveal(d)) { mounds.RemoveAt(k); mc.Recover(); }
+            }
+            ShowAsh();
+        }
+
+        /// <summary>Burning cells loft ash into the air their smoke rides (the same amounts as CollectFireEmissions);
+        /// declared falls loft theirs. A fire under a roof keeps its ash indoors.</summary>
+        private void EmitAsh(int t)
+        {
+            List<Thing> fires = map.listerThings.ThingsOfDef(ThingDefOf.Fire);
+            for (int k = 0; k < fires.Count; k++)
+            {
+                var f = (Fire)fires[k];
+                if (!f.Spawned || f.parent != null || map.roofGrid.Roofed(f.Position)) continue;
+                double smoke = 0.28 * Math.Min(1.0, f.fireSize);
+                if (fireEdge != null && fireEdge.Fires.TryGetValue(C2(f.Position), out BurnRecord br)
+                    && FuelCatalog.TryGetProfile(br.Fuel, out FuelProfile prof))
+                    smoke = prof.Smoke;
+                ash.Emit(f.Position.x, f.Position.z, AshPerSmoke * smoke);
+            }
+            var ended = new List<string>();
+            foreach (DeclaredAshFall fall in ashFalls.Values)
+            {
+                if (fall.UntilTick >= 0 && t >= fall.UntilTick) { ended.Add(fall.Id); continue; }
+                if (!fall.MapWide) { ash.Emit(fall.Cell.x, fall.Cell.z, AshPlumePerStep * fall.Amount); continue; }
+                for (int z = AshStormSpacing / 2; z < Height; z += AshStormSpacing)
+                    for (int x = AshStormSpacing / 2; x < Width; x += AshStormSpacing)
+                        ash.Emit(x, z, AshStormPerStep * fall.Amount);
+            }
+            foreach (string id in ended) ashFalls.Remove(id);
+        }
+
+        /// <summary>The cell's ash just reached burial depth: its loose exposed supplies go under one mound.</summary>
+        private void BuryAt(IntVec3 c)
+        {
+            if (map.roofGrid.Roofed(c)) return;
+            var buried = new List<Thing>();
+            List<Thing> list = c.GetThingList(map);
+            for (int k = 0; k < list.Count; k++)
+            {
+                Thing th = list[k];
+                if (RM_AshKernel.IsBurialCandidate(th.Spawned, th.def.category == ThingCategory.Item, th.def.EverHaulable,
+                        th.def.destroyOnDrop, map.reservationManager.IsReservedByAnyoneOf(th, Faction.OfPlayer), false))
+                    buried.Add(th);
+            }
+            if (buried.Count == 0) return;
+            if (moundDef == null) moundDef = DefDatabase<ThingDef>.GetNamed("RM_AshMound");
+            Thing mound = c.GetFirstThing(map, moundDef) ?? GenSpawn.Spawn(moundDef, c, map);
+            RM_CompAshMound mc = mound.TryGetComp<RM_CompAshMound>();
+            if (mc == null) return;
+            NoteMound(mc);
+            mc.depth = ashDepth[Idx(c)];
+            foreach (Thing th in buried) mc.Bury(th);
+            if (mc.PayloadCount == 0) mound.Destroy();
+        }
+
+        /// <summary>Ash a player can see: vanilla ash filth on each cell at AshVisibleDepth or more, gone when the ash is.</summary>
+        private void ShowAsh()
+        {
+            var gone = new List<int>();
+            foreach (int i in ashShown)
+                if (ashDepth[i] < AshVisibleDepth) gone.Add(i);
+            foreach (int i in gone)
+            {
+                ashShown.Remove(i);
+                CellOf(i).GetFirstThing(map, ThingDefOf.Filth_Ash)?.Destroy();
+            }
+            foreach (int i in ash.AshCells)
+            {
+                if (ashDepth[i] < AshVisibleDepth || ashShown.Contains(i)) continue;
+                ashShown.Add(i);
+                IntVec3 c = CellOf(i);
+                if (c.GetFirstThing(map, ThingDefOf.Filth_Ash) == null) FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash);
+            }
         }
 
         private void ExposeAsh()
         {
             LookFloats(ref ashDepth, "ashDepth", N);
             LookFloats(ref sootDepth, "ashSootDepth", N);
+            List<float> px = null, py = null, pm = null;
+            double lost = 0;
+            if (Scribe.mode == LoadSaveMode.Saving && ash != null)
+            {
+                px = new List<float>(); py = new List<float>(); pm = new List<float>();
+                foreach (AshParcel p in ash.Parcels) { px.Add((float)p.X); py.Add((float)p.Y); pm.Add((float)p.Mass); }
+                lost = ash.LostMass;
+            }
+            Scribe_Collections.Look(ref px, "ashParcelX", LookMode.Value);
+            Scribe_Collections.Look(ref py, "ashParcelZ", LookMode.Value);
+            Scribe_Collections.Look(ref pm, "ashParcelMass", LookMode.Value);
+            Scribe_Values.Look(ref lost, "ashLostMass");
+            List<DeclaredAshFall> falls = Scribe.mode == LoadSaveMode.Saving ? new List<DeclaredAshFall>(ashFalls.Values) : null;
+            Scribe_Collections.Look(ref falls, "ashFalls", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                if (ash == null) InitAsh();
+                var parcels = new List<AshParcel>();
+                if (px != null && py != null && pm != null)
+                    for (int k = 0; k < px.Count && k < py.Count && k < pm.Count; k++) parcels.Add(new AshParcel(px[k], py[k], pm[k]));
+                ash.LoadState(new AshSnapshot { Parcels = parcels, LostMass = lost });
+                ash.RebuildCells(ashDepth);
+                ashFalls.Clear();
+                if (falls != null) foreach (DeclaredAshFall f in falls) if (f?.Id != null) ashFalls[f.Id] = f;
+                for (int i = 0; i < N; i++) if (ashDepth[i] >= AshVisibleDepth) ashShown.Add(i);
+            }
         }
 
-        /// <summary>Ash on a cell was cleared (a sweep, rain): reveal what it covered.</summary>
+        /// <summary>Ash on a cell was cleared (a sweep): the mound there gives back what it covered.</summary>
         public void OnAshCleared(IntVec3 c)
         {
+            if (!c.InBounds(map) || !RM_AshKernel.ShouldReveal(ashDepth[Idx(c)])) return;
+            for (int k = mounds.Count - 1; k >= 0; k--)
+            {
+                RM_CompAshMound mc = mounds[k];
+                if (mc.parent == null || !mc.parent.Spawned || mc.parent.Position != c) continue;
+                mounds.RemoveAt(k);
+                mc.depth = ashDepth[Idx(c)];
+                mc.Recover();
+            }
+            ShowAsh();
         }
 
         private void TickSky(int t)
