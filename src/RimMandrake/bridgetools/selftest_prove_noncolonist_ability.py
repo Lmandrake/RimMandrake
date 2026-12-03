@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Selftest: prove_noncolonist_ability.py step 1 accepts a real RSW_Vozzik row and refuses a wrong pawn.
+"""Selftest: verify wild pawn selection and the volley readback search.
 
 Step 1 passes only when the one selected row has both the ID that jawa/spawn_pawn returned and the kind
 RSW_Vozzik. Each half has a case where only that half is wrong. The fake answers with the real tools' keys:
@@ -16,8 +16,9 @@ import prove_noncolonist_ability as pna  # noqa: E402
 
 
 class _FakeBridge:
-    def __init__(self, select_reply):
+    def __init__(self, select_reply, volley_window):
         self._select_reply = select_reply
+        self._volley_window = volley_window
         self._fuel_reads = 0
 
     def connect(self):
@@ -56,13 +57,19 @@ class _FakeBridge:
                 }
             if p.get("mode") == "verb" and p.get("waitTicks") == 0:
                 return {"accepted": False, "refusedBy": "Verb.CanHitTarget is false for cell (100,180)"}
+            fired = on_cooldown = True
+            if self._volley_window and p.get("ability") == "RSW_VoltmawPlasmaVolley":
+                first_tick, expiry_tick = self._volley_window
+                wait = p["waitTicks"]
+                fired = wait >= first_tick
+                on_cooldown = fired and wait < expiry_tick
             return {
                 "accepted": True,
                 "ticksElapsed": p.get("waitTicks", 0),
                 "readBack": {
-                    "lastCastTickAdvanced": True,
-                    "onCooldown": True,
-                    "cooldownTicksRemaining": 120,
+                    "lastCastTickAdvanced": fired,
+                    "onCooldown": on_cooldown,
+                    "cooldownTicksRemaining": 120 if on_cooldown else 0,
                     "currentJob": "Wait",
                 },
             }
@@ -72,9 +79,9 @@ class _FakeBridge:
         return {"success": True}
 
 
-def run_case(select_reply):
+def run_case(select_reply, volley_window=None):
     pna.RESULTS.clear()
-    fake = _FakeBridge(select_reply)
+    fake = _FakeBridge(select_reply, volley_window)
     with patch.object(pna.rb, "resolve_endpoint", return_value=("127.0.0.1", 0, "tok")), \
          patch.object(pna.rb, "RimBridge", return_value=fake), \
          patch.object(sys, "argv", ["prove_noncolonist_ability.py"]):
@@ -84,11 +91,12 @@ def run_case(select_reply):
 
 
 def main():
+    vozzik = {"id": "RSW_Vozzik100", "name": "Vozzik", "kind": "RSW_Vozzik", "faction": None}
+    selected_vozzik = {"success": True, "selectedCount": 1, "selected": [vozzik]}
     cases = [
         (
             "real RSW_Vozzik row passes step 1 and whole proof",
-            {"success": True, "selectedCount": 1,
-             "selected": [{"id": "RSW_Vozzik100", "name": "Vozzik", "kind": "RSW_Vozzik", "faction": None}]},
+            selected_vozzik,
             (0, True),
         ),
         (
@@ -116,6 +124,11 @@ def main():
             (1, False),
         ),
         (
+            "wrong selectedCount fails step 1 even with the correct row",
+            {**selected_vozzik, "selectedCount": 2},
+            (1, False),
+        ),
+        (
             "empty selection fails step 1",
             {"success": True, "selectedCount": 0, "selected": []},
             (1, False),
@@ -127,6 +140,11 @@ def main():
         ok = got == want
         print("%s %s: got=%r want=%r" % ("ok  " if ok else "FAIL", label, got, want))
         bad += not ok
+    got = run_case(selected_vozzik, volley_window=(291, 300))
+    want = (0, True)
+    ok = got == want
+    print("%s narrow volley window: got=%r want=%r" % ("ok  " if ok else "FAIL", got, want))
+    bad += not ok
     print("PASS" if not bad else "FAIL: %d case(s)" % bad)
     return 1 if bad else 0
 

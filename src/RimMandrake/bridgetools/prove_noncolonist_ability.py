@@ -176,10 +176,10 @@ def main():
         if ok2:
             break
         if fired:
-            hi = max(lo, wait - 15)
+            hi = wait - 1
         else:
-            lo = min(hi, wait + 15)
-        if lo >= hi:
+            lo = wait + 1
+        if lo > hi:
             lo, hi = 245, 700   # AI dropped the job somewhere; re-widen and retry
     record("2. RSW_VoltmawPlasmaVolley fired by the wild voltmaw",
            ok2,
