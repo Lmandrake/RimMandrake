@@ -181,12 +181,15 @@ def main():
         PAIR = os.path.abspath(argv[0])
     if len(argv) >= 2:
         OUT = os.path.abspath(argv[1])
-        OUT_MASK = OUT.replace(".png", "m.png")
+        stem, ext = os.path.splitext(OUT)
+        OUT_MASK = f"{stem}m{ext or '.png'}"
     if len(argv) >= 3:
         STUB_FRACS = tuple(float(v) for v in argv[2].split(","))
 
-    art = Image.open(SRC_ART).convert("RGBA")
-    mask = Image.open(SRC_MASK).convert("RGBA")
+    with Image.open(SRC_ART) as _im:
+        art = _im.convert("RGBA")
+    with Image.open(SRC_MASK) as _im:
+        mask = _im.convert("RGBA")
     if art.size != (CANVAS, CANVAS):
         sys.exit(f"unexpected source canvas {art.size}")
     if not os.path.exists(PAIR):
@@ -196,7 +199,8 @@ def main():
     print(f"  cleared {dropped} px below y={ERASE_TOP} "
           f"(11,957 of them are the dogs the mask does label)")
 
-    pair = Image.open(PAIR).convert("RGBA")
+    with Image.open(PAIR) as _im:
+        pair = _im.convert("RGBA")
     scale = TEAM_W / float(pair.width)
     team_h = max(1, round(pair.height * scale))
     # premultiply before resizing: plain averaging on a cutout pulls the
@@ -222,12 +226,28 @@ def main():
                             min(255, int(b * f)), a)
 
     top = TEAM_BOT - team_h + 1
+    if top < 0:
+        sys.exit(f"team height {team_h} exceeds canvas above TEAM_BOT={TEAM_BOT}")
     stubs = [TEAM_L + f * TEAM_W for f in STUB_FRACS]
     print(f"  team {TEAM_W}x{team_h} at ({TEAM_L},{top})  stubs "
           + ", ".join(f"{s:.0f}" for s in stubs))
 
     _traces(base, top, stubs)                     # rigging behind the animals
     base.alpha_composite(res, (TEAM_L, top))
+
+    # Drop the invisible fringe the downscale leaves BEFORE emitting the tint
+    # mask so mask and art agree on every pixel. Pixels at alpha 1-31 do not
+    # render but they do enter every bbox and coverage measurement, which is
+    # why the validator grades them at all.
+    bp = base.load()
+    faint = 0
+    for y in range(CANVAS):
+        for x in range(CANVAS):
+            a = bp[x, y][3]
+            if 0 < a < 32:
+                bp[x, y] = (0, 0, 0, 0)
+                faint += 1
+    print(f"  cleared {faint} faint px (alpha 1-31)")
 
     # The tint mask, emitted from what we KNOW rather than inferred from colour.
     #
@@ -256,19 +276,6 @@ def main():
         if bd[x, y][3] > 0 and md[x, y][:3] == (0, 0, 0)
     )
     print(f"  wrote mask, {untinted} untinted px (the two animals)")
-
-    # Drop the invisible fringe the downscale leaves. Pixels at alpha 1-31 do
-    # not render but they do enter every bbox and coverage measurement, which is
-    # why the validator grades them at all.
-    bp = base.load()
-    faint = 0
-    for y in range(CANVAS):
-        for x in range(CANVAS):
-            a = bp[x, y][3]
-            if 0 < a < 32:
-                bp[x, y] = (0, 0, 0, 0)
-                faint += 1
-    print(f"  cleared {faint} faint px (alpha 1-31)")
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     _tw.save(base, OUT)
