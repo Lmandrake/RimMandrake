@@ -322,3 +322,11 @@ Fixed: 0df1f0d9327
 - **Cost:** One SUCCESS without identity and three planted runs (about 15 minutes of game time).
 - **Act then:** restore the shard; notes and code moved to a second clone (`scratch_clone.py clone`).
 - **Tools:** `src/RimMandrake/rimflow/cli.py note --publish`, `src/RimMandrake/Utils/scene.py accept`.
+
+### A wake line calls landed commits unlanded
+
+- **Form:** A restart report counts the commits of a scratch clone as unlanded because the clone's HEAD is on no branch with a remote, when each commit is already on origin/main.
+- **Seen:** 2026-12-03, about 8:33 AM PST, Archmagi. `seat_restart.py wake --seat BENCH --full` printed "scratch clone(s) the old window left with UNLANDED work (kept): ... slender-watch-1796177107: 14 commit(s) on no remote". In that clone, after a fetch, `git merge-base --is-ancestor HEAD origin/main` answered yes and `git log origin/main..HEAD` listed 0 commits. MEASURED by the Conductor window.
+- **Cost:** One check by hand at each wake; a window that trusted the line would try to land work that is landed.
+- **Act then:** None beyond the check.
+- **Tools:** `src/RimMandrake/rimflow/seat_restart.py wake`.
