@@ -228,10 +228,15 @@ def test_orphan_sweep():
 
     def boom():
         raise OSError("concepts dir missing")
+    # one blind tick is not an outage (5f684433df, incident roles-20261203040118: a 9p ENOMEM read clears next tick);
+    # the second blind tick in a row alarms, and the third says nothing more
     st, acts, opened = sweep_decide(boom)
-    check(opened == [] and any(a.get("kind") == "role:Arbiter:chain_sweep" for a in acts),
-          "an unreadable concepts dir alarms (role:<name>:chain_sweep) and sweeps nothing")
+    check(opened == [] and not any(a.get("kind") == "role:Arbiter:chain_sweep" for a in acts),
+          "one unreadable tick sweeps nothing and does not alarm yet")
     st, acts, opened = sweep_decide(boom, st["roles"], now=T + 120)
+    check(opened == [] and any(a.get("kind") == "role:Arbiter:chain_sweep" for a in acts),
+          "a second unreadable tick in a row alarms (role:<name>:chain_sweep) and sweeps nothing")
+    st, acts, opened = sweep_decide(boom, st["roles"], now=T + 180)
     check(not any(a.get("kind") == "role:Arbiter:chain_sweep" for a in acts), "the blind alarm is said once per outage")
 
 
