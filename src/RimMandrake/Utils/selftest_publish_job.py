@@ -363,10 +363,22 @@ def t_follow_result_during_drain(tmp):
           "(got rc %s)" % rc)
 
 
+def t_a_second_m_is_a_paragraph(tmp):
+    work, bare = clone(tmp)
+    open(os.path.join(work, "src", "x.py"), "a").write("m = 6\n")
+    r = again(work, tmp, ["-m", "two m subject", "-m", "two m body", "src/x.py"])
+    sha = origin_has(bare, "two m subject", s=5)
+    body = g("log", "-1", "--format=%b", "main", cwd=bare).split("\n\n")[0].strip() if sha else ""  # trailers follow
+    check(r.returncode == 0 and bool(sha) and body == "two m body",
+          "a-second-m-is-a-paragraph: the first -m is the subject and the second its body (rc %s, origin main: %r, "
+          "body %r)" % (r.returncode, g("log", "-1", "--format=%s", "main", cwd=bare), body))
+
+
 def main():
     for t in (t_a_killed_caller_still_lands, t_a_second_call_reports_the_end, t_a_read_end_is_not_read_again,
               t_a_second_call_follows_a_running_publish, t_a_refusal_keeps_its_exit_and_its_stream,
-              t_an_ended_refusal_is_run_again, t_a_stdin_message_reaches_the_worker, t_follow_result_during_drain,
+              t_an_ended_refusal_is_run_again, t_a_stdin_message_reaches_the_worker, t_a_second_m_is_a_paragraph,
+              t_follow_result_during_drain,
               t_start_ticks_distinguishes_blind_from_gone):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:

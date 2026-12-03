@@ -75,3 +75,6 @@ kills the caller as a tool limit does (SIGKILL of its process group and of every
 - **an-ended-refusal-is-run-again.** The same call after an unread refusal runs anew. It is not answered from the
   record.
 - **a-stdin-message-reaches-the-worker.** `-F -` lands with the message that the caller read from its stdin.
+- **a-second-m-is-a-paragraph.** `-m SUBJECT -m BODY` lands SUBJECT as the commit's subject and BODY as a paragraph
+  under it, as `git commit` does. Failure that happened: the parser kept only the last `-m`, so fa04fa200c (2026-11-21)
+  and 45be1b0118 (2026-12-03) landed a body line as their subject, with no item name.

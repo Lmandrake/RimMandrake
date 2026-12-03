@@ -2836,7 +2836,8 @@ def build_parser():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("paths", nargs="*")
-    ap.add_argument("-m", "--message")
+    ap.add_argument("-m", "--message", action="append",
+                    help="the commit message; each further -m is one more paragraph, as in git commit")
     ap.add_argument("--ledger", action="store_true", help="land only the named ledger shards' new lines")
     ap.add_argument("-F", "--file", help="read the message from a file ('-' = stdin)")
     return ap
@@ -2848,7 +2849,7 @@ def main(argv=None):
     # progress AFTER the refusal and hid it (RIMMANDRAKE_FLUSH_PUBLISH_OUTPUT_SO_TAIL_SHOWS_REFUSAL): line-buffer it.
     sys.stdout.reconfigure(line_buffering=True)
     install_term_handlers()
-    msg = a.message
+    msg = "\n\n".join(a.message) if a.message else None
     if a.file:
         msg = sys.stdin.read() if a.file == "-" else open(a.file).read()
     try:
