@@ -14,7 +14,7 @@ The machine-read summary of the plan (`src/RimMandrake/rimflow/live_plan.py`). E
 |---|---|---|---|---|
 | dn_calm_air | sc_cover, sc_breathing, sc_shelter, sc_shimmer | cover, breathing, shelter, shimmer | every row of each member scene reads PASS on its readings (the rows listed under dn_calm_air below) | any row of a member scene reads FAIL, or a staged row is INVALID |
 | dn_steady_works | sc_hot_wall, sc_fan, sc_fire_orders, sc_blast | hot_wall, fan, fire_orders, blast | every row of each member scene reads PASS on its readings (the rows listed under dn_steady_works below) | any row of a member scene reads FAIL, or a staged row is INVALID |
-| dn_steady_front | sc_black, sc_air_and_escape | black | every row of each member scene reads PASS on its readings (the rows listed under dn_steady_front below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_steady_front | sc_black | black | every row of each member scene reads PASS on its readings (the rows listed under dn_steady_front below) | any row of a member scene reads FAIL, or a staged row is INVALID |
 | dn_fire_weather | sc_fire_weather | fire_weather | every row of each member scene reads PASS on its readings (the rows listed under dn_fire_weather below) | any row of a member scene reads FAIL, or a staged row is INVALID |
 | dn_turn_north | sc_plumes, sc_ash, sc_whole_fire | plumes, ash, whole_fire | every row of each member scene reads PASS on its readings (the rows listed under dn_turn_north below) | any row of a member scene reads FAIL, or a staged row is INVALID |
 | dn_turning_wind | sc_turning_wind | turning_wind | every row of each member scene reads PASS on its readings (the rows listed under dn_turning_wind below) | any row of a member scene reads FAIL, or a staged row is INVALID |
@@ -56,16 +56,16 @@ four bars at the same time.
 
 Why 10 and not fewer:
 
-- **One wind per map.** Ignition runs one wind read per map (`plan.md` §Scope), and a scene holds still the wind history that its bar
+- **One scripted weather history per map.** The mod's wind is dynamic: the weather wind's strength and bearing wander, with gusts and lulls, and local sources (fire inflow, fans) are read per cell (`WindAt`). The limit is the staging: a scene scripts the weather input (`RM_IgnitionFixture_WindScript_*`), and that input is one value for the whole map at one moment. A scene holds still the weather history that its bar
   needs. True calm (cover, breathing, shelter, shimmer), a steady wind (hot wall, fan, orders, blast, fire weather,
-  escape, black), a wind that turns north (plumes, ash, whole fire), and the three histories that each belong to one bar
+  black), a wind that turns north (plumes, ash, whole fire), and the three histories that each belong to one bar
   (turning wind: ordinary, gust, calm, settled turn and hold; fire edge: calm, then wind, then the turn; embers: calm, then
   a ramp to a held gale) cannot share a map. That gives 6 scenarios.
 - **Red sun reads the whole sky.** The redness is one map-wide read of the thickest pall. Any other member's smoke on the
   map changes that reading. +1.
 - **Settings switch everything off.** The settings bar runs its whole session with every Ignition switch off, which would
   switch off every other member's effect. +1.
-- **Broad fires apart from small stations.** In the steady wind, the broad fires (fire weather, black, escape) throw ember arcs and
+- **Broad fires apart from small stations.** In the steady wind, the broad fires (fire weather, black) throw ember arcs and
   pull inflow 10 cells past their edge (`RM_FireWeatherRule.ReachBeyondEdge`). Those would reach the readers and fuel of
   the hot wall, fan, orders and blast stations. One split. +1.
 - **Fire weather reads the strongest column on the map.** Its bar reads the map's single strongest fire column
@@ -81,7 +81,7 @@ already passed live (turning wind 33/33, fire edge 30/30, settings, shelter and 
   script at the same tick, so the members share one forcing. Fires burn only the fuel staged in a station: the stage map
   is bare granite with fertility 0, so a fire cannot cross the margin between stations.
 - Members stage in the listed order. The station allocator places them first-fit from the map's low corner. Under a +x
-  wind, the first-listed member is the most upwind, so the hot wall's upwind far side and the escape halves stand clear of
+  wind, the first-listed member is the most upwind, so the hot wall's upwind far side and the black arms stand clear of
   other members' smoke. Margins are 8 cells (calm) or 12 cells (fire) on every side.
 - The dense stage save `RM_Stage_<Game>_dense` (200 x 200, `stage_map.py make <game> --kind settlement --size 200 --save
   RM_Stage_<Game>_dense`) is made in morning daylight. Shimmer and red sun read Direct Sun, so a night start is INVALID.
@@ -434,12 +434,11 @@ Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `door_leak
 
 Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_steady_front.py --game <free game>`
 
-What it stages: one steady ordinary wind toward +x (RM_IgnitionFixture_WindScript_Steady), the long black lane and the escape halves. Kept apart from dn_steady_works: a broad front's inflow and its ember arcs would reach the small stations' readers and fuel.
+What it stages: one steady ordinary wind toward +x (RM_IgnitionFixture_WindScript_Steady) and the five matched black arms. The escape halves (sc_air_and_escape) were removed after live pass 1: each of its rows repeated a decision of sc_black (bar black) or sc_whole_fire (bar whole_fire). Kept apart from dn_steady_works: a broad front's inflow and its ember arcs would reach the small stations' readers and fuel.
 
 Map: the dense stage save `RM_Stage_<Game>_dense` (200 x 200). Members stage in this order, first-fit from the low corner (the first is the most upwind under a +x wind), margin 12:
 
 - `sc_black` (bar `black`): station 40 x 140 at map cell (1, 1); weather WindScript_Steady
-- `sc_air_and_escape` (bar `air_and_escape`): station 40 x 34 at map cell (65, 1); weather WindScript_Steady
 
 Timeline: one clock for all members; each member plays, reads and acts at the same local ticks as alone (dense.py P1). The longest member plays 11260 ticks offline (a polling member ends sooner live).
 
@@ -450,12 +449,13 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `staged_black_spent`: every arm's black is spent ground at T_FLEE (burnedTick >= 0 on every cell)
 - `staged_worker_flees`: the worker runs a flee job in some sample in every arm (the real trigger)
 - `staged_animal_flees`: the animal runs a flee job in some sample in every arm (the real trigger)
-- `staged_route_smoke`: the route smoke lies on the approach and not on that arm's black
-- `staged_dest_smoke`: the destination smoke lies over the smoky_dest black
+- `staged_hot_still_hot`: the hot black's flame left it under 900 ticks before T_FLEE (still hot, not burning)
+- `staged_route_smoke`: harmful smoke (hazardHead >= 0.18) lies on the approach, none on that arm's black
+- `staged_dest_smoke`: harmful smoke (hazardHead >= 0.18) lies over the smoky_dest black
 - `safe_clear`: the shared read: every cell of the clear black qualifies (cool, breathable, connected)
 - `unsafe_disconnected`: no cell of the walled-off black qualifies
 - `unsafe_hot`: no cell of the still-hot black qualifies
-- `unsafe_smoky`: no smoke-covered cell of the smoky_dest black qualifies
+- `unsafe_smoky`: no cell of the smoky_dest black under harmful smoke (hazardHead >= 0.18) qualifies
 - `hot_requalifies`: the hot black qualifies once cool (T_FLEE + 4000)
 - `clear_worker_uses_black`: the fleeing worker steps onto the clear black
 - `disconnected_worker_avoids`: the fleeing worker never stands on the disconnected black
@@ -470,29 +470,9 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `fire_live`: the clear arm's field still burns at the window's end
 - `retreat_breathable`: the clear worker ends the retreat clean (breathing lastStage 0)
 
-Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `black_only_sole_exit`, `dead_fire`, `disconnected_selected`, `never_requalifies`, `retreat_into_smoke`, `scar_always_safe`, `scripted_escape`, `smoke_ignored`.
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `black_only_sole_exit`, `dead_fire`, `disconnected_selected`, `harmful_smoke_qualifies`, `never_requalifies`, `retreat_into_smoke`, `scar_always_safe`, `scripted_escape`, `smoke_ignored`.
 
-### sc_air_and_escape: bar `air_and_escape`
-
-PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
-
-- `staged_lanes_black`: both lanes burned through (every lane cell has a burn tick, pre)
-- `staged_cooled`: no front is left on the map: the black is cooled (pre)
-- `staged_plume_on_main`: the tar plume runs down the main black lane (smoke on it, tar material, S)
-- `staged_control_short`: the control plume stops short: every control lane cell under an eighth of the main lane's mean (S)
-- `staged_door_clean`: the doorway faces a clean side: its outside cell under an eighth of the main lane's mean (S)
-- `staged_trigger`: the fire next to each pawn is real (a patch cell burned in both halves, F05)
-- `main_avoids_black`: fleeing, the main pawn never stands on the smoke-invaded black lane
-- `control_uses_black`: fleeing in the matched wind, the control pawn stands on its cooled clean black lane (eligible again)
-- `reach_main`: the main pawn ends inside its refuge and Mobile (G)
-- `no_collapse_main`: the main pawn never collapses (lastStage below 4 at every sample)
-- `reach_control`: the control pawn ends inside its refuge and Mobile (G)
-- `no_collapse_control`: the control pawn never collapses (lastStage below 4 at every sample)
-- `refuge_clear_S`: both refuges read under an eighth of the main lane's mean smoke inside (S)
-- `refuge_clear_G`: both refuges read under an eighth of the main lane's mean smoke inside (G)
-- `plume_still_there`: the main lane is still smoky while the pawns shelter (G above an eighth of S)
-
-Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `collapse`, `control_never_uses_black`, `main_enters_smoky_black`, `refuge_unreached`, `smoky_refuge`.
+Repaired after live pass 1 (2026-12-03; the pass-1 readings are in run dir `20261203T114408_dn_steady_front_ArchSmall_48264`): SITE: every colonist ran BeatFire (the station lay in the auto home area) and the tame muffalo never fled (vanilla: only a wild animal flees fire, at 60 fires within 10 cells): now `RM_IgnitionFixture_OutsideHome` over the station, a wild muffalo, the whole field lit at once, 9 rows clear of the blacks. SITE: the hot black was still burning at T_FLEE (lit 600 ticks before; a grass cell took about 2200 ticks to burn out) and the field's plume lay on it at T_FLEE + 4000: now every hot cell is lit 2500 ticks before T_FLEE. HARNESS: `unsafe_smoky` and the smoke staging rows read any trace of smoke as smoke cover; they now read the harm line that blackSafe itself reads. MOD: a walled-off black read connected because a cell that burned and grew back counted as open ground (fixed in `RM_BlackSafetyKernel.OpenGroundCell`, offline test `black/regrowth_inside_a_walled_black_does_not_open_it`).
 
 ## 4. dn_fire_weather
 
@@ -563,6 +543,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `staged_roofs`: both rooms' roofs were laid
 - `staged_ports`: the doorway is an open port and the shut door a shut port
 - `staged_shut_exposed`: the shut room's door faces the bank (smoke in front of it at +1200)
+- `staged_door_unopened`: no pawn approached or passed the shut door before +2700 (its last friendly touch is still -9999)
 - `campfire_downwind_ord`: the campfire ring's heading lies within a quarter of the lane flow (ord)
 - `campfire_downwind_turned`: the campfire ring's heading lies within a quarter of the lane flow (turned)
 - `plume_turns`: the ring heading moves by more than two eighths with the wind turn
@@ -573,6 +554,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `open_room_rises`: the open room's middle rises from +150 to +1200
 - `open_room_breath`: the open room's breathing-height read is positive at +1200
 - `shut_room_clean`: the shut room's middle reads no smoke and no hazard at +1200 and +2700
+  (repair 2026-12-03: pass 1 read 0.0096 at +2700 with the shut door standing open beside two colonists, a SITE fault; the lighter is now held at station (2, 2) by a Goto at +450 and a Wait at +1200, and a FAIL of this row reads INVALID when `staged_door_unopened` is INVALID: the room was not sealed)
 - `grate_passes`: smoke passes the grate: positive above it
 - `grate_agrees`: above the grate the breathing-height hazard is positive with the drawn smoke
 - `solid_blocks`: nothing above the solid deck's centre: smoke 0 and hazard 0
@@ -615,6 +597,8 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `no_sand_payload_K3`: sweeping ash does not open, copy or consume the sand-only cache S1, nor make a mound
 - `no_sand_payload_K5`: rain does not open, copy or consume the sand-only cache S1, nor make a mound
 
+Repair notes (2026-12-03, pass 1 `20261203T115233_dn_turn_north_ArchSmall_60084`): `mound_marks_A/B/C`, `dry_control_C`, `B_waits_for_rain` were MOD (the dune home-area and storage exemptions kept the stacks loose; fixed in 0187fe65, owed a redeploy). The rain rows (`bush_reappears`, `rain_restores_travel`; `rain_recovers_B`, `once_A`, `no_sand_payload_K5` passed with no rain) were SITE: `RM_IgnitionFixture_RainWhole` (kind Rain) had no case in Fixtures.cs, so no rain fell (K5 depths equal P3's); the case now holds vanilla Rain from placement to +4000 and K5 reads at +4500, which washes about 0.8 against the 0.63 B and the 0.245 the bush need. `seedling_hidden` is MOD (Moving Dunes gives Plant_Potato show-through depth 0.55, so the very-small-crop rule is never reached; fix proposed in RM_AshKernel.HidesPlant). `sand_reveals_S2`: the ClearSnow order answered success false with its reason lost; the scene now keeps the reply and the sweeper's job either side (`diag.K4.*`), for the next live pass.
+
 Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `bush_killed`, `decorative_mound`, `missing_mound`, `no_slowdown`, `rain_duplicates`, `replacement_supplies`, `roof_ignored`, `static_deposition`, `sweep_opens_sand`.
 
 ### sc_whole_fire: bar `whole_fire`
@@ -624,8 +608,8 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `staged_payload`: the marked stack is there with its count
 - `staged_exposed`: the crew is really exposed when the order is given (lung dose above 0 for both, O)
 - `staged_front_at_break`: the fire reached the break (a cell of the bank's last column burned by END)
-- `ran_east`: before the turn the burn lies east of the ignition more than north or south of it (P1)
-- `turned_north`: after the turn the newly burned cells lie north of the earlier burn more than east of it (P2)
+- `ran_east`: before the turn the lit cells lie east of the ignition more than north or south of it (P1)
+- `turned_north`: after the turn the newly lit cells lie north of the earlier lit cells more than east of them (P2)
 - `front_continues`: the same front still has cells at P1 and P2
 - `footprint_spent`: every cell burned by P1 keeps its burn tick at P2 and END (the spent footprint does not reburn)
 - `break_holds`: the break holds: no cell of the far bank burns (END)
@@ -640,16 +624,13 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `refuge_clear_P2`: both refuges read under an eighth of the plume probes' mean smoke inside (P2)
 - `refuge_clear_T`: both refuges read under an eighth of the plume probes' mean smoke inside (T)
 - `refuge_clear_END`: both refuges still read under an eighth of the plume's smoke at P2 (END)
-- `ember_dry_lights`: the ember landing lights the dry bank (P1) and the dry bank burns (END)
-- `ember_wet_holds`: the matched ember landing does not light the wet bank (P1)
-- `wet_bank_unburned`: no cell of the wet bank burns (END)
 - `no_invented_tar`: before its declaration the tar cell has no tar smoke, no burn and no ember
 - `tar_declared`: once declared, the tar source's smoke reads as tar (T)
 - `native_loop`: the lighter is still Mobile after the fire (END)
 - `mound_marks_payload`: one mound marks the marked stack: its contentIds hold the ThingID, the stack is off the map (END)
 - `sweep_recovers_payload`: the sweep recovers the same stack once with the same count, and no mound (SW)
 
-Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `break_jumped`, `crew_collapsed`, `footprint_reburns`, `invented_tar`, `prescripted_front`, `replacement_payload`, `shut_door_ignored`, `smoke_in_refuge`, `wet_bank_lit`.
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `break_jumped`, `crew_collapsed`, `crew_left_refuge`, `footprint_reburns`, `front_never_lit`, `invented_tar`, `prescripted_front`, `replacement_payload`, `shut_door_ignored`, `smoke_in_refuge`.
 
 ## 6. dn_turning_wind
 

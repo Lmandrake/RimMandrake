@@ -71,6 +71,12 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(RM_AshKernel.HidesPlant(0.8, 0.5, false, 0.15, visible), "deep ash hides a low plant");
                 TestRunner.AssertTrue(!RM_AshKernel.HidesPlant(5.0, none, true, 0.1, visible), "a tree never hides");
                 TestRunner.AssertTrue(!RM_AshKernel.HidesPlant(0.01, none, false, 0.15, visible), "unseen dust hides nothing");
+                // live pass 1 (dn_turn_north, seedling_hidden): Moving Dunes gives Plant_Potato a show-through depth of 0.55,
+                // so a sown seedling under 0.086 visible ash stayed visible; a very small sown plant hides under visible ash
+                TestRunner.AssertTrue(RM_AshKernel.HidesPlant(0.086, 0.55, false, 0.15, visible, true),
+                    "a sown seedling hides under visible ash even with a show-through depth from another mod");
+                TestRunner.AssertTrue(!RM_AshKernel.HidesPlant(0.086, 0.5, false, 0.15, visible, false), "unsown grass stays visible");
+                TestRunner.AssertTrue(!RM_AshKernel.HidesPlant(0.086, 0.55, false, 0.6, visible, true), "a grown sown crop shows through");
             });
             t.RunCase("ash/follows_a_wind_turn", () =>
             {

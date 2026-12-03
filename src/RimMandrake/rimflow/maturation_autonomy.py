@@ -1783,6 +1783,8 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
             return
         if live:
             row["beside"] = live
+    if stage in EARLIER_CARD_STAGES and _redo_earlier_card(root, row, ver, f, s, fx_cards):
+        return
     if stage == "preflight" and dec == "not_offline":
         ok, why = M.read_preflight_exit(root, mod, ver)
         if ok:
@@ -1924,6 +1926,43 @@ def _autocard(row, ver, stage, card, to, why):
                why="%s: its exit reading is met (%s); the program completes the card%s" % (
                    RC.CARD_NAME.get(card, card), str(why or "-"), " and moves the record to %s" % M.label(to) if to
                    else ""))
+
+
+# the stages whose earlier cards a later change can open again (the walk-brief stage has _cards_wait)
+EARLIER_CARD_STAGES = ("blind_challenge", "in_game")
+
+
+def _earlier_states(root, mod, stage):
+    """-> read_states plus "_met" for each OPEN card before `stage`'s own card whose exit reads met on the mod now. Only
+    the earlier cards are read again (the Offline build card's reading runs the offline certificate)."""
+    states = RC.read_states(root, mod)
+    met = {}
+    for c in RC.CARDS[:RC.CARDS.index(stage)]:
+        if states[c][0] == RC.OPEN and RC.reread_met(root, mod, c).get("met") is True:
+            met[c] = True
+    states["_met"] = met
+    return states
+
+
+def _redo_earlier_card(root, row, ver, f, s, fx_cards=None):
+    """In Stages 4 and 5 or the in-game stage, an earlier card that a later change opened and whose exit reads met on
+    the mod now is completed again by the program, with no move (Ignition 0.1.0, 2026-12-03: the Offline build card
+    stayed open in Stages 4 and 5 with a green certificate, and the live gate stayed refused). Not while a run other
+    than the builder writes the stage record. -> True when the row became that completion."""
+    mod, stage = row["mod"], row["stage"]
+    live = [u for u in (f or {}).get("live_units") or [] if u]
+    if live and not set(live) <= RC.builder_units(s or {}):
+        return False
+    try:
+        states = (fx_cards or (lambda m: _earlier_states(root, m, stage)))(mod)
+    except Exception:       # noqa: BLE001  could not look: nothing is completed, the stage goes on
+        return False
+    earlier = RC.CARDS[:RC.CARDS.index(stage)]
+    redo = [c for c in earlier if (states.get(c) or (None,))[0] == RC.OPEN and (states.get("_met") or {}).get(c)]
+    if not redo:
+        return False
+    _autocard(row, ver, stage, redo[0], None, "its exit reads met on the mod now")
+    return True
 
 
 def _cards_wait(root, row, ver, fx_cards=None):

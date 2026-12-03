@@ -419,31 +419,6 @@
       },
       "restore": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
       "hold": "owner_review"
-    },
-    {
-      "id": "sc_air_and_escape",
-      "kind": "interaction",
-      "features": [
-        "plumes",
-        "breathing",
-        "black",
-        "shelter"
-      ],
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/Ignition/validation.py::sc_air_and_escape",
-      "entry_point_item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
-      "start": [
-        "Assert sealed clean refuge, cooled burnt lane and a breathing pawn under a real flee trigger."
-      ],
-      "action": "Steer the plume into the black lane and turn its doorway to a clean side.",
-      "expect": "The pawn avoids the smoke-invaded black and can reach the dry clear refuge before collapse.",
-      "control": {
-        "case": "Stop the plume short of the lane in the matched wind.",
-        "expect": "A reachable cooled black lane is eligible again.",
-        "rules_out": "A route preference fixed at the moment of ignition."
-      },
-      "restore": "Discard the staged copy and restore settings and fixtures.",
-      "hold": "immediate"
     }
   ],
   "showcases": [

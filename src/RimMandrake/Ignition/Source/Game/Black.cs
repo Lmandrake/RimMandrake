@@ -28,9 +28,13 @@ namespace RimMandrake.Ignition
         private bool FireAt(IntVec3 c) =>
             (fireEdge != null && fireEdge.Fires.ContainsKey(C2(c))) || c.GetFirstThing(map, ThingDefOf.Fire) != null;
 
-        private IEnumerable<bool> SpentFlags(District d)
+        private IEnumerable<bool> BurnedFlags(District d)
         {
-            foreach (IntVec3 c in d.Cells) yield return SpentAt(Idx(c));
+            foreach (IntVec3 c in d.Cells)
+            {
+                int i = Idx(c);
+                yield return !RM_BlackSafetyKernel.OpenGroundCell(burnedTick[i], burnedTick[i] >= 0 && FuelRegrown(i));
+            }
         }
 
         private bool ConnectedToOpenGround(IntVec3 c)
@@ -38,7 +42,7 @@ namespace RimMandrake.Ignition
             District d = c.GetDistrict(map);
             if (d == null) return false;
             if (!districtOpen.TryGetValue(d.ID, out bool open))
-                districtOpen[d.ID] = open = RM_BlackSafetyKernel.ConnectedToOpenGround(SpentFlags(d));
+                districtOpen[d.ID] = open = RM_BlackSafetyKernel.ConnectedToOpenGround(BurnedFlags(d));
             return open;
         }
 

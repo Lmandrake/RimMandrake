@@ -179,6 +179,10 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   record moves back and no run ends for it.
 - **the-walk-brief-waits-for-the-other-cards.**
   The walk-brief reader is started only when every other card before his walk is complete.
+- **an-earlier-card-met-again-completes-in-a-later-stage.**
+  In Stages 4 and 5 and in the in-game stage, an earlier card that a later change opened, and whose exit reads met on
+  the mod now, is completed again by the program with no move. The stage's own card completes only by its own exit.
+  A card whose exit reads not met stays open.
 - **a-hold-reaches-a-live-run.**
   With his hold or a `pipe off` on a mod that has a live builder run, the tick writes one stop order for that run
   and starts nothing on the mod. (The case: a hold placed two hours into a run for a whole version.)

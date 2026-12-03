@@ -69,6 +69,29 @@ namespace RimMandrake.Ignition
 
         public bool TryGetStore(int roomId, out RoomSmokeStore store) => _stores.TryGetValue(roomId, out store);
 
+        /// <summary>The store key of a closed room: its lowest cell index + 1, so the key is positive (0 is outdoors; a
+        /// roofed pocket's key is -(lowest cell index + 1)). Vanilla's Room.ID is not stable across save and load, so it
+        /// never keys a store; the room's own cells do (blind round 2 of Ignition 0.1.0, shelter).</summary>
+        public static int ClosedRoomKey(int vanillaRoomId, IEnumerable<Cell2> cells, int mapWidth)
+        {
+            int lowest = int.MaxValue;
+            foreach (Cell2 c in cells)
+            {
+                int i = c.Y * mapWidth + c.X;
+                if (i < lowest) lowest = i;
+            }
+            return lowest == int.MaxValue ? 0 : lowest + 1;
+        }
+
+        /// <summary>Drops each store whose enclosed space no longer stands (called after the spaces are rebuilt).</summary>
+        public void RetainStores(ICollection<int> liveKeys)
+        {
+            if (_stores.Count == 0) return;
+            var gone = new List<int>();
+            foreach (int key in _stores.Keys) if (liveKeys == null || !liveKeys.Contains(key)) gone.Add(key);
+            for (int i = 0; i < gone.Count; i++) _stores.Remove(gone[i]);
+        }
+
         public void SplitSources(
             IReadOnlyList<RoomDescriptor> rooms,
             IReadOnlyList<SmokeEmission> emitters,

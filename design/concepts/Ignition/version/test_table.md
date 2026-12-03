@@ -17,8 +17,8 @@ Tests at Stage 6 are deterministic game scenes or state reads. Stage 8 is the ow
 | Drifting gas and fan | `sc_fan` | 6 | A |
 | Blast wakes | `sc_blast` | 6 | A |
 | Ash and recovery | `sc_ash` | 6 | A |
-| The black is safe | `sc_black` and `sc_air_and_escape` | 6 | A |
+| The black is safe | `sc_black` | 6 | A |
 | Red sun | `sc_red_sun` | 6 | A |
 | Heat shimmer | `sc_shimmer` | 6 | A |
 | Mod Settings | `sc_settings` | 6 | A |
-| Fight, shelter and recover | `sc_whole_fire` and `sc_air_and_escape` | 8 | walk |
+| Fight, shelter and recover | `sc_whole_fire` | 8 | walk |

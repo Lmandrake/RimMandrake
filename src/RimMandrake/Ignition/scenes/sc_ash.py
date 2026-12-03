@@ -10,7 +10,12 @@ Moving Dunes caches through RM_IgnitionFixture_SandCacheWhole: S2 (a survival me
 survival meal) where none does; one colonist who sweeps (RM_SweepAsh) and clears sand (vanilla ClearSnow, whose driver
 clears snow and sand); then rain (RM_IgnitionFixture_RainWhole). Samples: P1 +1400 (before the turn), P2 +4500, P3 +6600
 (the fall ended at +6000), K1 after sweeping A, K2 after sweeping S2, K3 after sweeping S1, K4 after clearing S2's sand,
-K5 after the rain. Rows (each a clause of the expect or the control):
+K5 after the rain. The rain (Fixtures.cs case Rain, added 2026-12-03; pass 1 had no case, so no rain fell) holds
+vanilla Rain at full rate from placement to +4000 and K5 reads at +4500: about 67 air steps of 0.012 wash about 0.8
+(RM_AshKernel.RainClearPerStep), while B needs at most 0.63 (its pass-1 path cost 8 is vanilla Medium, under 0.75, down
+to RevealDepth 0.12) and the bush 0.245 (0.795 at P3 down to its show-through 0.55): about 3200 and 1250 ticks. The K4
+sand order keeps its reply and the sweeper's job either side (diag.K4.*: pass 1 answered success false, reason lost).
+Rows (each a clause of the expect or the control):
   drift_east / drift_turns      before the turn the mean ash downwind (east ring) beats the upwind ring and the north
                                 ring; across the turn the north ring gains more than the south and the east ring
   roof_lane_clear               every roofed lane cell reads 0 while each matched exposed cell reads more than 0
@@ -147,7 +152,15 @@ def collect(s, rd):
     s.act.job("sweeper", "RM_SweepAsh", cell=rd.at(SAND["S1"][0]))
     K.play(s, 900)
     sand("K3", "S1")
-    s.act.job("sweeper", "ClearSnow", cell=rd.at(SAND["S2"][0]))
+    # pass 1 (2026-12-03): this order answered success false and its reason was not kept; keep the reply and the
+    # sweeper's job either side of it (diagnostics, never a row)
+    rd.read("diag.K4.job_before", "sweeper", "jobs.curJob.def.defName")
+    eff = s.act.job("sweeper", "ClearSnow", cell=rd.at(SAND["S2"][0]))
+    obs = getattr(eff, "observed", None)
+    obs = obs if isinstance(obs, dict) else {}
+    rd.put("diag.K4.order", K.ok({"accepted": getattr(eff, "accepted", None), "state": obs.get("state"),
+                                  "reply": obs.get("reply"), "tick": getattr(eff, "tick", None)}))
+    rd.read("diag.K4.job_after", "sweeper", "jobs.curJob.def.defName")
     K.play(s, 1200)
     sand("K4", "S2")
     s.act.place("RM_IgnitionFixture_RainWhole", rd.at((1, 1)))

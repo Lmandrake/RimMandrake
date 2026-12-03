@@ -67,6 +67,18 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(RM_BlackSafetyKernel.CoolTicks <= 1500,
                     "a grass burn's black is usable within a game hour's first part (sc_black: cool by T_FLEE + 4000)");
             });
+            // live pass 1 (dn_steady_front, unsafe_disconnected): a walled-off black read as connected. Every cell inside the
+            // ring had burned; a plant that grew back on one of them counted as open ground. Ground that burned and grew back
+            // inside the same walls is still inside the trap: only ground that never burned opens a district.
+            t.RunCase("black/regrowth_inside_a_walled_black_does_not_open_it", () =>
+            {
+                TestRunner.AssertTrue(!RM_BlackSafetyKernel.OpenGroundCell(5000, true), "burned, then a sprout grew: not open ground");
+                TestRunner.AssertTrue(!RM_BlackSafetyKernel.OpenGroundCell(5000, false), "burned: not open ground");
+                TestRunner.AssertTrue(RM_BlackSafetyKernel.OpenGroundCell(-1, false), "never burned: open ground");
+                var ring = new List<bool>();
+                for (int i = 0; i < 48; i++) ring.Add(!RM_BlackSafetyKernel.OpenGroundCell(3000, i == 17));
+                TestRunner.AssertTrue(!RM_BlackSafetyKernel.ConnectedToOpenGround(ring), "a ringed black with one sprout is still closed");
+            });
             t.RunCase("black/route_air_must_be_safe", () =>
             {
                 var bad = new HashSet<(int, int)> { (5, 5) };

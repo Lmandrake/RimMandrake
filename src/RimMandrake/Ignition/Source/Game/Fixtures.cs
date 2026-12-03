@@ -233,6 +233,14 @@ namespace RimMandrake.Ignition
                     if (!afterLoad) foreach (IntVec3 c in Rect()) m.WetCell(c, 1f);
                     applied = true;
                     break;
+                case "Rain":
+                    HoldRain();
+                    applied = true;
+                    break;
+                case "OutsideHome":
+                    ClearHome();
+                    applied = true;
+                    break;
                 case "Spill":
                     foreach (IntVec3 c in Rect()) m.DeclareSpill(c, Props.inert, Props.floating);
                     if (Props.submerged) foreach (IntVec3 c in Rect()) m.DeclareSubmerged(c, true);
@@ -240,6 +248,31 @@ namespace RimMandrake.Ignition
                     applied = true;
                     break;
             }
+        }
+
+        /// <summary>The map's weather is vanilla Rain from placement to +delay (the native weather manager's own state, so
+        /// Ignition and vanilla read it as ordinary rain); after +delay the native weather decider takes over again.</summary>
+        private void HoldRain()
+        {
+            if (Rel >= Props.delay) return;
+            WeatherManager wm = parent.Map.weatherManager;
+            WeatherDef rain = DefDatabase<WeatherDef>.GetNamedSilentFail("Rain");   // vanilla Data/Core WeatherDef
+            if (rain == null) return;
+            if (wm.curWeather != rain)
+            {
+                wm.lastWeather = rain;
+                wm.curWeather = rain;
+            }
+            wm.curWeatherAge = 0;   // the decider starts the next weather only after the current one's age passes its duration
+        }
+
+        /// <summary>The fixture's rect is outside the player's home area: colonists do not fight fires there (vanilla's
+        /// WorkGiver_FightFires only takes fires in the home area), so a scene holds that player choice still.</summary>
+        private void ClearHome()
+        {
+            Area_Home home = parent.Map.areaManager.Home;
+            if (home == null) return;
+            foreach (IntVec3 c in Rect()) if (home[c]) home[c] = false;
         }
 
         private void RegisterSmoke(RM_IgnitionMapComponent m)
@@ -274,6 +307,12 @@ namespace RimMandrake.Ignition
             int rel = Rel;
             switch (Props.kind)
             {
+                case "Rain":
+                    if (parent.IsHashIntervalTick(250)) HoldRain();
+                    break;
+                case "OutsideHome":
+                    if (parent.IsHashIntervalTick(250)) ClearHome();   // vanilla's auto home area grows round new buildings
+                    break;
                 case "SmokeSource":
                     if (Props.shiftAt >= 0 && shifted == 0 && rel >= Props.shiftAt) shifted = Props.shiftCells;
                     if (parent.IsHashIntervalTick(30)) RegisterSmoke(m);

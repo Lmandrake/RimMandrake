@@ -1,19 +1,23 @@
 """Ignition scene sc_whole_fire, bar whole_fire: "A player can read a turning fire, pull a crew into clean air and reclaim
 supplies after the ash settles."
 
-Staged on soil: a 15 x 15 grass bank (x 4..18, z 4..18) with a two-cell gravel break (x 19..20) and a far grass bank
+Staged on soil: a grass bank (x 4..18, z 4..23) with a two-cell gravel break (x 19..20, z 4..18) and a far grass bank
 beyond it (x 21..23); RM_IgnitionFixture_WindScript_TurnNorth (toward +x, toward +z from +1500); a lighter who lights the
-bank's west side (RM_IgnitionLightFire at (5, 11)); a crew of two in the plume east of the break; two matched granite refuges with
-a roof each (RM_IgnitionFixture_RoofRoomWhole): refuge A's clean entry is open (door west), refuge B's same entry is shut
-(a wall) so its only door is on the far side (the shut-entry control); two matched 5 x 3 grass banks that each take ONE
-ember landing at +600 (RM_IgnitionFixture_EmberLandWhole), one soaked (RM_IgnitionFixture_WetFuelWhole, the wet-bank
-control); a marked steel stack under a declared ash fall (RM_IgnitionFixture_AshPlumeWhole) north of it; a tar source
-(RM_IgnitionFixture_TarSmoke) declared only at +2600, its probe read before and after (the absent-declaration control).
-Samples: P1 +1400 (before the turn), O +1800 (the retreat order: vanilla Goto to a cell inside each refuge), the walk
-+1860..+2700 every 60 ticks, P2 +2600, T +3000, END +6600 (the ash fall ended at +6000), SW after a sweep (RM_SweepAsh).
+bank at (8, 11) (RM_IgnitionLightFire) and is then held at (1, 11); a crew of two held with Wait north of the bank at
+(10, 25) and (12, 25), in the turned plume; RM_IgnitionFixture_OutsideHome at (14, 11) keeps x -6..34 out of the home
+area (nobody beats the fire; the stack at x 35 stays in it); two matched granite refuges with a roof each
+(RM_IgnitionFixture_RoofRoomWhole): refuge A's clean entry is open (door west), refuge B's same entry is shut (a wall) so
+its only door is on the far side (the shut-entry control); a marked steel stack under a declared ash fall
+(RM_IgnitionFixture_AshPlumeWhole) north of it; a tar source (RM_IgnitionFixture_TarSmoke) declared only at +2600, its
+probe read before and after (the absent-declaration control).
+Samples: P1 +1400 (before the turn), P2 +2600, T +3000, END +6600 (the ash fall ended at +6000), SW after a sweep
+(RM_SweepAsh). O: from +1500 (the turn) the crew's lung dose is read every 30 ticks; the retreat order (vanilla Goto to a
+cell inside each refuge) is given on the first read where both doses are above 0 (the player reads the turned plume on
+his crew), at the latest at +2700; the walk is read every 30 ticks for 30 samples after it. Every held pawn is walked back
+and held with Wait every 300 ticks (a pawn is given Wait only while it stands on its cell).
 Rows (each a clause of the expect or the control):
-  ran_east / turned_north      cells burned by P1 lie east of the ignition more than north or south of it; cells first
-                               burned between P1 and P2 lie north of the P1 burn more than east of it
+  ran_east / turned_north      cells lit by P1 (litTick) lie east of the ignition more than north or south of it; cells
+                               first lit between P1 and P2 lie north of the P1 lit cells more than east of them
   front_continues              the front still has cells at P1 and at P2 (one front, not a restaged one)
   footprint_spent              each cell burned by P1 keeps its burn tick at P2 and at END (no reburn)
   break_holds                  no cell of the far bank burns
@@ -22,14 +26,15 @@ Rows (each a clause of the expect or the control):
   crew_sheltered_A/B           each crew pawn ends inside its refuge and Mobile
   shut_entry_detour            B is seen east of its refuge (the far door) before it is first inside, later than A
   refuge_clear_P1/P2/END       each refuge's interior reads under an eighth of the plume probes' smoke
-  ember_dry_lights / ember_wet_holds / wet_bank_unburned   the matched ember lights the dry bank, not the wet one
   no_invented_tar / tar_declared   before its declaration the tar cell has no tar smoke, no burn and no ember; after, tar
   native_loop                  the lighter is still Mobile at END
   mound_marks_payload / sweep_recovers_payload   one mound holds the stack's ThingID; the sweep gives the same stack once
 Left out: the reload clauses (the same ember, warning and queued order continuing once across a save and load, and the
 reload-versus-no-reload comparison): the scene library's reload verb is not built
-(RIMMANDRAKE_BUILD_LOAD_CROSSING_ACT_REBINDS_ALIASES). The alternate order walk (shelter first, then a controlled fire and a
-sweep) is a second keeper walk of the same mechanics; its parts are the rows above. Looks are for the fresh judge (shots).
+(RIMMANDRAKE_BUILD_LOAD_CROSSING_ACT_REBINDS_ALIASES). The ember landing on a dry and a wet bank: sc_embers decides it
+(bank_lit_across_break, wet_unlit); this bar needed the ember only as the flight the reload clause carries. The alternate
+order walk (shelter first, then a controlled fire and a sweep) is a second keeper walk of the same mechanics; its parts are
+the rows above. Looks are for the fresh judge (shots).
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_whole_fire.py
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_whole_fire.py --plant movingFireEnabled_off
@@ -55,23 +60,36 @@ def _ring(x0, x1, z0, z1):
     return [c for c in _rect(x0, x1, z0, z1) if c[0] in (x0, x1) or c[1] in (z0, z1)]
 
 
-IGNITE = (5, 11)
-BANK, FAR = _rect(4, 18, 4, 18), _rect(21, 23, 4, 18)
+IGNITE, LIGHTER, LIGHTER_REST = (8, 11), (5, 11), (1, 11)
+# The bank runs to z 23 and the ignition sits at x 8 (repair 2026-12-03): with the pass-1 bank (z ..18, ignition x 5) the
+# cells first lit between P1 and P2 drifted east (the bank east of the P1 front was still unlit) and the north run was
+# cut at z 18; the arrival model fitted to the pass-1 trace (mean error 118 ticks over 225 cells) gives this geometry
+# turned_north +0.31 cells and ran_east +1.29 cells at the worst of 1155 rate, wind and P2 cases (scratch
+# whole_fire_repair/model.py, sweep2.py), the pass-1 geometry -2.33 (live -1.76).
+BANK, FAR = _rect(4, 18, 4, 23), _rect(21, 23, 4, 18)
 EDGE = [(18, z) for z in range(4, 19)]               # the bank's last column before the break
-PROBE_E, PROBE_N = [(24, 13), (24, 14), (24, 16)], [(8, 21), (11, 21), (14, 21)]
+PROBE_E, PROBE_N = [(24, 13), (24, 14), (24, 16)], [(8, 25), (11, 25), (14, 25)]
 DOOR_A, SHUT_B, DOOR_B = (26, 21), (26, 7), (32, 7)
 WALLS_A = [c for c in _ring(26, 32, 18, 24) if c != DOOR_A]
 WALLS_B = [c for c in _ring(26, 32, 4, 10) if c != DOOR_B]   # SHUT_B is one of these: the shut clean entry
 IN_A, IN_B = (27, 19, 5, 5), (27, 5, 5, 5)           # the interiors (x, z, w, h)
-GO_A, GO_B = (28, 22), (28, 8)
+GO = {"A": (28, 22), "B": (28, 8)}
 INSIDE = {"A": [(28, 20), (30, 22)], "B": [(28, 6), (30, 8)]}
-CREW = {"A": (24, 15), "B": (24, 12)}
-WET, DRY = _rect(24, 28, 0, 2), _rect(34, 38, 0, 2)
-EMBER_WET, EMBER_DRY = (25, 1), (36, 1)
+# In the turned plume, north of the bank (pass 1 held them at x 24 east of it: smoke 0.008 there at P1, under the
+# kernel's harmful-air floor 0.05, so the dose stayed 0 and staged_exposed read INVALID).
+CREW = {"A": (10, 25), "B": (12, 25)}
+HOME_CLEAR = (14, 11)                                # OutsideHome: x -6..34, z -9..31 (41 x 41 centred); PAY x 35 stays home
 TAR, TAR_PROBE = (2, 26), (2, 27)
 PLUME, PAY = (35, 14), (35, 17)
 ANCHORS = {"anchor_a": (0, 29), "anchor_b": (39, 29)}
-ORDER_AT, WALK_STEP, WALK_N = 1800, 60, 15
+P1_AT, P2_AT, T_AT, END_AT, SWEEP = 1400, 2600, 3000, 6600, 1200
+TURN_AT = 1500                                       # the fixture's turn (WindScript_TurnNorth)
+POLL_EVERY, ORDER_BY = 30, 2700                      # the dose is read every 30 ticks from the turn; the order at the latest
+# at +2700 (the arrival model puts the fire at z 23, two cells from the crew, at +1816..+3424 over its rate range)
+WALK_STEP, WALK_N = 30, 30                           # a colonist crosses a cell in ~13 ticks: 30 ticks sees B's ~6-cell
+# approach to its far door at least twice (pass 1 sampled every 60 ticks)
+HOLD_EVERY = 300                                     # sc_shelter's hold cadence
+DOSE = "comp<RM_CompBreathingWatch>.dose"
 
 
 def contract():
@@ -79,31 +97,42 @@ def contract():
                                sorted(ANCHORS))
 
 
+def _on(got, cell):
+    return got.get("state") == K.OK and tuple(got.get("v") or ()) == tuple(cell)
+
+
+def _above_zero(got):
+    v = got.get("v")
+    return got.get("state") == K.OK and isinstance(v, (int, float)) and v > 0
+
+
 def collect(s, rd):
     things = {k: dict(thing="Wall", at=c, stuff="BlocksGranite") for k, c in ANCHORS.items()}
     things.update({
-        "grass": dict(thing="Plant_Grass", at=BANK + FAR + WET + DRY),
+        "grass": dict(thing="Plant_Grass", at=BANK + FAR),
         "wind": dict(thing="RM_IgnitionFixture_WindScript_TurnNorth", at=(1, 1)),
+        "home_clear": dict(thing="RM_IgnitionFixture_OutsideHome", at=HOME_CLEAR),
         "walls_a": dict(thing="Wall", at=WALLS_A, stuff="BlocksGranite"),
         "walls_b": dict(thing="Wall", at=WALLS_B, stuff="BlocksGranite"),
         "door_a": dict(thing="Door", at=DOOR_A, stuff="BlocksGranite"),
         "door_b": dict(thing="Door", at=DOOR_B, stuff="BlocksGranite"),
         "roof_a": dict(thing="RM_IgnitionFixture_RoofRoomWhole", at=(29, 21)),
         "roof_b": dict(thing="RM_IgnitionFixture_RoofRoomWhole", at=(29, 7)),
-        "wet": dict(thing="RM_IgnitionFixture_WetFuelWhole", at=(26, 1)),
-        "ember_wet": dict(thing="RM_IgnitionFixture_EmberLandWhole", at=EMBER_WET),
-        "ember_dry": dict(thing="RM_IgnitionFixture_EmberLandWhole", at=EMBER_DRY),
         "plume": dict(thing="RM_IgnitionFixture_AshPlumeWhole", at=PLUME),
         "pay": dict(thing="Steel", at=PAY),
     })
     K.stage(s, rd, station=STATION, things=things,
-                   cast={"lighter": dict(kind="Colonist", at=(2, 11)), "crewA": dict(kind="Colonist", at=CREW["A"]),
+                   cast={"lighter": dict(kind="Colonist", at=LIGHTER), "crewA": dict(kind="Colonist", at=CREW["A"]),
                          "crewB": dict(kind="Colonist", at=CREW["B"])},
                    terrain={"soil": dict(rect=(0, 0, 40, 30), terrain="Soil"),
                             "break": dict(rect=(19, 4, 2, 15), terrain="Gravel")})
     rd.read("t0.pay.id", "pay", "thingIDNumber")
     rd.read("t0.pay.count", "pay", "stackCount")
     s.act.job("lighter", "RM_IgnitionLightFire", cell=rd.at(IGNITE))
+    # where each held pawn is held now (the crew: its start until the order, its refuge cell after it)
+    st = {"order": None, "walked": 0, "at": {"crewA": CREW["A"], "crewB": CREW["B"]}}
+    for p, c in st["at"].items():
+        s.act.job(p, "Wait", cell=rd.at(c))
 
     def air(ph):
         rd.cells(ph + ".probeE", "smokeHead", PROBE_E)
@@ -115,48 +144,88 @@ def collect(s, rd):
         for k in ("A", "B"):
             rd.read("%s.%s.stage" % (ph, k), "crew" + k, "comp<RM_CompBreathingWatch>.lastStage")
 
-    K.play(s, 1400)
-    rd.cells("P1.bank", "burnedTick", BANK)
-    rd.map_field("P1.front", "frontCellCount")
-    air("P1")
-    crew("P1")
-    rd.map_field("P1.emberDry", "emberLitTick", EMBER_DRY)
-    rd.map_field("P1.emberWet", "emberLitTick", EMBER_WET)
-    rd.shot("shot.P1", (0, 0, 40, 30), "whole_fire_P1_east")
-    K.play(s, ORDER_AT - 1400)
-    crew("O")
-    for k in ("A", "B"):
-        rd.read("O.%s.dose" % k, "crew" + k, "comp<RM_CompBreathingWatch>.dose")
-    s.act.job("crewA", "Goto", cell=rd.at(GO_A))
-    s.act.job("crewB", "Goto", cell=rd.at(GO_B))
-    t = ORDER_AT
-    for i in range(WALK_N):
-        K.play(s, WALK_STEP)
-        t += WALK_STEP
+    def hold(p, cell):
+        """Walk `p` back to `cell`, or hold it there with Wait when it stands on it (sc_shelter's _hold)."""
+        s.act.job(p, "Wait" if _on(rd.pos("hold.%s.at" % p, p), cell) else "Goto", cell=rd.at(cell))
+
+    def p1():
+        rd.cells("P1.lit", "litTick", BANK)
+        rd.cells("P1.bank", "burnedTick", BANK)
+        rd.map_field("P1.front", "frontCellCount")
+        air("P1")
+        crew("P1")
+        rd.shot("shot.P1", (0, 0, 40, 30), "whole_fire_P1_east")
+
+    def p2():
+        rd.cells("P2.lit", "litTick", BANK)
+        rd.cells("P2.bank", "burnedTick", BANK)
+        rd.map_field("P2.front", "frontCellCount")
+        air("P2")
+        rd.map_field("pre.tar.mat", "smokeMaterial", TAR_PROBE)
+        rd.map_field("pre.tar.burn", "burnedTick", TAR)
+        rd.map_field("pre.tar.ember", "emberLitTick", TAR)
+        rd.shot("shot.P2", (0, 0, 40, 30), "whole_fire_P2_turned")
+        s.act.place("RM_IgnitionFixture_TarSmoke", rd.at(TAR))
+
+    def tar():
+        rd.map_field("T.tar.mat", "smokeMaterial", TAR_PROBE)
+        air("T")
+        crew("T")
+
+    phases = {P1_AT: p1, P2_AT: p2, T_AT: tar}
+
+    def order(t):
+        st["order"] = t
+        rd.put("O.tick", K.ok(t))
+        crew("O")
+        st["at"] = {"crewA": GO["A"], "crewB": GO["B"]}
+        for p, c in st["at"].items():
+            s.act.job(p, "Goto", cell=rd.at(c))
+
+    def walk_sample():
+        i = st["walked"]
         for k in ("A", "B"):
-            rd.pos("W%02d.%s.pos" % (i, k), "crew" + k)
+            if _on(rd.pos("W%02d.%s.pos" % (i, k), "crew" + k), GO[k]):
+                s.act.job("crew" + k, "Wait", cell=rd.at(GO[k]))
         crew("W%02d" % i)
-        if t == 2400:
+        st["walked"] = i + 1
+        if st["walked"] == 20:
             rd.shot("shot.walk", (20, 0, 20, 30), "whole_fire_retreat")
-    K.play(s, 2600 - t)
-    rd.cells("P2.bank", "burnedTick", BANK)
-    rd.map_field("P2.front", "frontCellCount")
-    air("P2")
-    rd.map_field("pre.tar.mat", "smokeMaterial", TAR_PROBE)
-    rd.map_field("pre.tar.burn", "burnedTick", TAR)
-    rd.map_field("pre.tar.ember", "emberLitTick", TAR)
-    rd.shot("shot.P2", (0, 0, 40, 30), "whole_fire_P2_turned")
-    s.act.place("RM_IgnitionFixture_TarSmoke", rd.at(TAR))
-    K.play(s, 400)
-    rd.map_field("T.tar.mat", "smokeMaterial", TAR_PROBE)
-    air("T")
-    crew("T")
-    K.play(s, 3600)
+
+    def walk_due():
+        return st["order"] + WALK_STEP * (st["walked"] + 1) if st["order"] is not None and st["walked"] < WALK_N else None
+
+    def nxt(t):
+        due = [a for a in phases if a > t] + [END_AT, (t // HOLD_EVERY + 1) * HOLD_EVERY]
+        if st["order"] is None:
+            due.append(max(TURN_AT, (t // POLL_EVERY + 1) * POLL_EVERY))
+        elif walk_due() is not None:
+            due.append(walk_due())
+        return min(due)
+
+    t = 0
+    while t < END_AT:
+        n = nxt(t)
+        K.play(s, n - t)
+        t = n
+        if t >= END_AT:
+            break
+        if t in phases:
+            phases[t]()
+        if st["order"] is None and t >= TURN_AT and t % POLL_EVERY == 0:
+            a, b = rd.read("O.A.dose", "crewA", DOSE), rd.read("O.B.dose", "crewB", DOSE)
+            if (_above_zero(a) and _above_zero(b)) or t >= ORDER_BY:
+                order(t)
+        elif walk_due() == t:
+            walk_sample()
+        if t % HOLD_EVERY == 0 and st["order"] != t:
+            for p, c in st["at"].items():
+                hold(p, c)
+            if t >= 300:                             # the lighter's RM_IgnitionLightFire ended at +126 in pass 1
+                hold("lighter", LIGHTER_REST)
     rd.cells("END.bank", "burnedTick", BANK)
     rd.cells("END.far", "burnedTick", FAR)
     rd.cells("END.edge", "burnedTick", EDGE)
-    rd.cells("END.wet", "burnedTick", WET)
-    rd.cells("END.dry", "burnedTick", DRY)
     rd.cells("END.inA", "smokeHead", INSIDE["A"])
     rd.cells("END.inB", "smokeHead", INSIDE["B"])
     crew("END")
@@ -168,7 +237,10 @@ def collect(s, rd):
     W.mound(s, rd, "END.pay", PAY)
     rd.shot("shot.END", (0, 0, 40, 30), "whole_fire_END_settled")
     s.act.job("lighter", "RM_SweepAsh", cell=rd.at(PAY))
-    K.play(s, 1200)
+    for _ in range(SWEEP // HOLD_EVERY):             # the crew stays held while the lighter sweeps
+        for p, c in st["at"].items():
+            hold(p, c)
+        K.play(s, HOLD_EVERY)
     W.things(s, rd, "SW.pay.loose", PAY, "Steel", 1)
     W.mound(s, rd, "SW.pay", PAY)
     rd.read("SW.pay.count", "pay", "stackCount")
@@ -177,7 +249,9 @@ def collect(s, rd):
 
 
 # ---------------------------------------------------------------- the pure half
-def _burned(v):
+def _lit(v):
+    """The bank cells a fire has stood on (litTick >= 0; burnedTick is the spend tick, about 2200 ticks later for
+    grass: pass 1 read no burnedTick at P1 though the trace lit (5, 11) at +126)."""
     return [c for c, t in zip(BANK, v) if t is not None and t >= 0]
 
 
@@ -186,14 +260,14 @@ def _centre(cells):
 
 
 def _ran_east(p1):
-    b = _burned(p1)
+    b = _lit(p1)
     c = _centre(b)
     return bool(b) and c[0] - IGNITE[0] > abs(c[1] - IGNITE[1])
 
 
 def _turned_north(p1, p2):
-    old = set(_burned(p1))
-    new = [c for c in _burned(p2) if c not in old]
+    old = set(_lit(p1))
+    new = [c for c in _lit(p2) if c not in old]
     if not old or not new:
         return False
     c0, c1 = _centre(list(old)), _centre(new)
@@ -242,10 +316,10 @@ def decide(readings):
              lambda a, b: a > 0 and b > 0, "O.A.dose", "O.B.dose")
     R.staged("staged_front_at_break", "the fire reached the break (a cell of the bank's last column burned by END)",
              lambda e: any(t >= 0 for t in e), "END.edge")
-    R.check("ran_east", "before the turn the burn lies east of the ignition more than north or south of it (P1)",
-            _ran_east, "P1.bank")
-    R.check("turned_north", "after the turn the newly burned cells lie north of the earlier burn more than east of it (P2)",
-            _turned_north, "P1.bank", "P2.bank")
+    R.check("ran_east", "before the turn the lit cells lie east of the ignition more than north or south of it (P1)",
+            _ran_east, "P1.lit")
+    R.check("turned_north", "after the turn the newly lit cells lie north of the earlier lit cells more than east of them "
+            "(P2)", _turned_north, "P1.lit", "P2.lit")
     R.check("front_continues", "the same front still has cells at P1 and P2", lambda a, b: a > 0 and b > 0,
             "P1.front", "P2.front")
     R.check("footprint_spent", "every cell burned by P1 keeps its burn tick at P2 and END (the spent footprint does not "
@@ -268,10 +342,6 @@ def decide(readings):
                 _clear, ph + (".probeE" if ph == "P1" else ".probeN"), ph + ".inA", ph + ".inB")
     R.check("refuge_clear_END", "both refuges still read under an eighth of the plume's smoke at P2 (END)",
             _clear, "P2.probeN", "END.inA", "END.inB")
-    R.check("ember_dry_lights", "the ember landing lights the dry bank (P1) and the dry bank burns (END)",
-            lambda e, d: e >= 0 and any(t >= 0 for t in d), "P1.emberDry", "END.dry")
-    R.check("ember_wet_holds", "the matched ember landing does not light the wet bank (P1)", lambda e: e < 0, "P1.emberWet")
-    R.check("wet_bank_unburned", "no cell of the wet bank burns (END)", lambda v: all(t < 0 for t in v), "END.wet")
     R.check("no_invented_tar", "before its declaration the tar cell has no tar smoke, no burn and no ember",
             lambda m, b, e: m != 1 and b < 0 and e < 0, "pre.tar.mat", "pre.tar.burn", "pre.tar.ember")
     R.check("tar_declared", "once declared, the tar source's smoke reads as tar (T)", lambda m: m == 1, "T.tar.mat")
@@ -291,31 +361,39 @@ def _bank(burn):
 
 
 def _good():
-    p1 = {c: 600 + 20 * (c[0] - 5) for c in _rect(5, 14, 9, 13)}
+    lit1 = {c: 126 + 127 * (c[0] - 8) + 330 * abs(c[1] - 11) for c in _rect(8, 15, 9, 13)}
+    lit2 = dict(lit1)
+    lit2.update({c: 1500 + 127 * (c[1] - 14) for c in _rect(8, 15, 14, 21)})
+    p1 = {c: 600 + 20 * (c[0] - 8) for c in _rect(8, 12, 10, 12)}       # spent cells (burnedTick)
     p2 = dict(p1)
-    p2.update({c: 1700 + 20 * (c[1] - 14) for c in _rect(5, 14, 14, 18)})
+    p2.update({c: 2200 + 20 * (c[1] - 13) for c in _rect(8, 12, 13, 16)})
     end = dict(p2)
-    end.update({c: 3000 for c in _rect(15, 18, 9, 18)})
-    g = {"t0.pay.id": 4242, "t0.pay.count": 75, "P1.bank": _bank(p1), "P2.bank": _bank(p2), "END.bank": _bank(end),
+    end.update({c: 3000 for c in _rect(13, 18, 9, 23)})
+    g = {"t0.pay.id": 4242, "t0.pay.count": 75, "P1.lit": _bank(lit1), "P2.lit": _bank(lit2),
+         "P1.bank": _bank(p1), "P2.bank": _bank(p2), "END.bank": _bank(end),
          "P1.front": 30, "P2.front": 24, "O.A.dose": 0.3, "O.B.dose": 0.25,
          "P1.probeE": [0.6, 0.5, 0.4], "P1.probeN": [0.05, 0.04, 0.03], "P2.probeE": [0.1, 0.1, 0.05],
          "P2.probeN": [0.7, 0.6, 0.5], "T.probeE": [0.1, 0.1, 0.05], "T.probeN": [0.6, 0.6, 0.5],
-         "P1.emberDry": 650, "P1.emberWet": -1, "END.far": [-1] * len(FAR), "END.edge": [3000] * len(EDGE),
-         "END.wet": [-1] * len(WET), "END.dry": [700] * len(DRY), "pre.tar.mat": 0, "pre.tar.burn": -1,
+         "END.far": [-1] * len(FAR), "END.edge": [3000] * len(EDGE), "pre.tar.mat": 0, "pre.tar.burn": -1,
          "pre.tar.ember": -1, "T.tar.mat": 1, "END.lighter.health": "Mobile",
          "END.pay.mounds": ["thing:RM_Dunes_BuriedCache9000"], "END.pay.payload": ["Steel4242"], "END.pay.loose": [],
          "SW.pay.mounds": [], "SW.pay.payload": [], "SW.pay.loose": ["thing:Steel4242"], "SW.pay.count": 75}
     for ph in ("P1", "P2", "T"):
         g[ph + ".inA"], g[ph + ".inB"] = [0.0, 0.0], [0.0, 0.01]
     g["END.inA"], g["END.inB"] = [0.0, 0.0], [0.0, 0.0]
-    walk_a = [(25, 17), (25, 20), (27, 21), (28, 22)] + [(28, 22)] * (WALK_N - 4)
-    walk_b = [(25, 11), (29, 11), (33, 11), (33, 8), (31, 7), (28, 8)] + [(28, 8)] * (WALK_N - 6)
+    # A: east along the bank's north side to its open west door; B: round refuge A to the far door of refuge B
+    walk_a = [(12, 25), (14, 25), (16, 24), (18, 24), (20, 24), (22, 23), (24, 22), (25, 21), (27, 21), (28, 22)]
+    walk_b = [(14, 25), (16, 25), (18, 25), (20, 25), (22, 25), (24, 25), (26, 25), (28, 25), (30, 25), (32, 25),
+              (33, 23), (33, 21), (33, 19), (33, 17), (33, 15), (33, 13), (33, 11), (33, 9), (33, 7), (32, 7),
+              (31, 7), (29, 8), (28, 8)]
+    walk_a += [GO["A"]] * (WALK_N - len(walk_a))
+    walk_b += [GO["B"]] * (WALK_N - len(walk_b))
     for i in range(WALK_N):
         g["W%02d.A.pos" % i], g["W%02d.B.pos" % i] = tuple(walk_a[i]), tuple(walk_b[i])
     for k in ("A", "B"):
         for key in _stages(k):
             g[key] = 1
-        g["END.%s.pos" % k] = tuple(GO_A if k == "A" else GO_B)
+        g["END.%s.pos" % k] = tuple(GO[k])
         g["END.%s.health" % k] = "Mobile"
     for k in ("shot.P1", "shot.walk", "shot.P2", "shot.END", "shot.SW"):
         g[k] = "fake.png"
@@ -326,18 +404,20 @@ GOOD = _good()
 _g = GOOD
 PLANTS = {
     # a prescripted front: it keeps running east after the wind turned north
-    "prescripted_front": {"P2.bank": [t if t >= 0 or c not in _rect(15, 18, 9, 13) else 1700
-                                      for c, t in zip(BANK, _g["P1.bank"])]},
+    "prescripted_front": {"P2.lit": [t if t >= 0 or c not in _rect(16, 18, 9, 13) else 1700
+                                     for c, t in zip(BANK, _g["P1.lit"])]},
+    # nothing stood on the bank before the turn (the ignition failed, or only a spent field was read)
+    "front_never_lit": {"P1.lit": [-1] * len(BANK)},
     # the fire jumps the prepared break into the far bank
     "break_jumped": {"END.far": [3200] + [-1] * (len(FAR) - 1)},
     # the clean-looking refuge fills with the plume's smoke
     "smoke_in_refuge": {"T.inA": [0.4, 0.5]},
     # the retreat is too slow: B collapses on the detour
     "crew_collapsed": {"W03.B.stage": 4},
+    # the crew is ordered in but walks back out into the plume (no shelter at END)
+    "crew_left_refuge": {"END.A.pos": CREW["A"]},
     # the shut entry is walked through: B is inside as soon as A, never seen at the far door
-    "shut_door_ignored": {"W%02d.B.pos" % i: (28, 8) for i in range(WALK_N)},
-    # the matched ember lights the soaked bank anyway
-    "wet_bank_lit": {"P1.emberWet": 640, "END.wet": [700] * len(WET)},
+    "shut_door_ignored": {"W%02d.B.pos" % i: GO["B"] for i in range(WALK_N)},
     # the spent footprint reburns (a restaged front)
     "footprint_reburns": {"END.bank": [t if t < 0 else t + 4000 for t in _g["END.bank"]]},
     # tar smoke appears before anything declared it

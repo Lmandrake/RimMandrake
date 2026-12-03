@@ -260,7 +260,12 @@ namespace RimMandrake.Ignition
             return Math.Exp(-ticksSinceBurned / CoolTau);
         }
 
-        /// <summary>A black cell is connected to open ground when its district also holds ground that is not burned (a
+        /// <summary>Whether a cell of a black's district is open ground: ground that never burned. A burned cell where a
+        /// plant grew back is still inside the burn (inside a walled ring it opens nothing): `regrown` decides nothing here
+        /// (live pass 1 of Ignition 0.1.0, sc_black unsafe_disconnected).</summary>
+        public static bool OpenGroundCell(int burnedTick, bool regrown) => burnedTick < 0;
+
+        /// <summary>A black cell is connected to open ground when its district also holds ground that never burned (a
         /// patch walled off on its own is a trap, not a refuge). `burnedFlags`: one flag per cell of the district.</summary>
         public static bool ConnectedToOpenGround(IEnumerable<bool> burnedFlags)
         {

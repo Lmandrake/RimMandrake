@@ -589,6 +589,32 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(inputs.TryGetValue(-42, out double got) && got > 0.49, "the pocket takes its source");
                 TestRunner.AssertEqual(0, outside.Count, "nothing goes outdoors");
             });
+            // bar shelter: a filled closed room keeps its smoke across save and load. Vanilla's Room.ID is not stable across
+            // a load, so the store is keyed by the room's own cells (blind round 2, LOOK-Ignition-code_fix-1-fd8f31: stores
+            // keyed by Room.ID landed in another room or were lost)
+            t.RunCase("game_rules/a_room_store_reloads_onto_the_same_cells_after_room_ids_change", () =>
+            {
+                const int width = 50;
+                var room = new List<Cell2>();
+                for (int x = 10; x <= 12; x++) for (int z = 5; z <= 7; z++) room.Add(new Cell2(x, z));
+                var other = new List<Cell2>();
+                for (int x = 30; x <= 32; x++) for (int z = 20; z <= 22; z++) other.Add(new Cell2(x, z));
+                var k = new RM_RoomExchangeKernel();
+                int before = RM_RoomExchangeKernel.ClosedRoomKey(7, room, width);           // vanilla id 7 before the save
+                k.GetOrCreateStore(before).Head = 0.4;
+                var k2 = new RM_RoomExchangeKernel();
+                k2.LoadState(k.SaveState());
+                int after = RM_RoomExchangeKernel.ClosedRoomKey(12, room, width);           // the same room is id 12 after load
+                TestRunner.AssertTrue(k2.TryGetStore(after, out RoomSmokeStore got) && Math.Abs(got.Head - 0.4) < 1e-9,
+                    "the filled room finds its own smoke after the load");
+                int stranger = RM_RoomExchangeKernel.ClosedRoomKey(7, other, width);        // another room now holds id 7
+                TestRunner.AssertTrue(!k2.TryGetStore(stranger, out _), "another room that took the old id gets no smoke");
+                TestRunner.AssertTrue(after > 0, "a closed room's key is positive (0 is outdoors, a pocket's is negative)");
+                k2.GetOrCreateStore(stranger).Head = 0.2;
+                k2.RetainStores(new HashSet<int> { after });
+                TestRunner.AssertTrue(!k2.TryGetStore(stranger, out _), "a store whose space is gone is dropped at rebuild");
+                TestRunner.AssertTrue(k2.TryGetStore(after, out _), "a store whose space stands is kept");
+            });
             // bar breathing: "clean air helps" -- air the pawn's own AI would not leave (harm under AvoidHarm) lets the lungs
             // clear; a refuge in a thin haze (live pass 1, 2026-12-03: refuge0 0.032) must not keep the dose rising
             t.RunCase("game_rules/breathable_haze_lets_the_lungs_clear", () =>

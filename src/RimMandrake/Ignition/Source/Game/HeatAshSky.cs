@@ -344,7 +344,7 @@ namespace RimMandrake.Ignition
             }
             Plant p = c.GetPlant(map);
             bool hide = p != null && RM_AshKernel.HidesPlant(d, p.def.hideAtSnowOrSandDepth, p.def.plant != null && p.def.plant.IsTree,
-                                                            p.Growth, AshVisibleDepth);
+                                                            p.Growth, AshVisibleDepth, p.def.plant != null && p.def.plant.Sowable);
             if (hide != ashHidesPlant[i])
             {
                 ashHidesPlant[i] = hide;

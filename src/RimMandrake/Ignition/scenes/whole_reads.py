@@ -1,4 +1,4 @@
-"""whole_reads.py -- reading helpers the `whole` scene group (sc_ash, sc_whole_fire, sc_air_and_escape) shares and common.py
+"""whole_reads.py -- reading helpers the `whole` scene group (sc_ash, sc_whole_fire) shares and common.py
 does not have. Cells are STATION cells; the station frame is common.py's (rd.at, rd.rect), so a scene staged without
 common.stage has no frame and every read here is unread, never a read of the wrong cells.
 

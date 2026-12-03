@@ -2,7 +2,7 @@
 """validation.py -- first functional script for RimMandrake: Ignition (mandrake.rm.ignition).
 
 Entry point referenced by design/concepts/Ignition/scenes.json and
-design/concepts/Ignition/version/test_table.json (`sc_turning_wind` .. `sc_whole_fire`, `sc_air_and_escape`).
+design/concepts/Ignition/version/test_table.json (`sc_turning_wind` .. `sc_whole_fire`).
 
 Offline modes (no RimWorld required):
   python3 src/RimMandrake/Ignition/validation.py             # STATIC checks
@@ -56,7 +56,6 @@ SCENES = [
     ("sc_shimmer", "acceptance", ("shimmer",), "shimmerEnabled"),
     ("sc_settings", "acceptance", ("settings",), None),
     ("sc_whole_fire", "acceptance", ("whole_fire",), None),
-    ("sc_air_and_escape", "interaction", ("plumes", "breathing", "black", "shelter"), "smokeAndVentilationEnabled"),
 ]
 
 # Expected major feature toggles (plan.md §Settings, save and load; all default ON).
@@ -277,7 +276,6 @@ def sc_red_sun(game=None, plant=None): return run_live_scene("sc_red_sun", game,
 def sc_shimmer(game=None, plant=None): return run_live_scene("sc_shimmer", game, plant)
 def sc_settings(game=None, plant=None): return run_live_scene("sc_settings", game, plant)
 def sc_whole_fire(game=None, plant=None): return run_live_scene("sc_whole_fire", game, plant)
-def sc_air_and_escape(game=None, plant=None): return run_live_scene("sc_air_and_escape", game, plant)
 
 
 def run_scenes_offline() -> int:

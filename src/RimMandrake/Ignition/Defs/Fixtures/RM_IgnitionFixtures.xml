@@ -191,20 +191,6 @@
   </ThingDef>
 
   <ThingDef ParentName="RM_IgnitionFixtureBase">
-    <defName>RM_IgnitionFixture_EmberLandWhole</defName>
-    <label>Ignition fixture: EmberLandWhole</label>
-    <description>Dev-only test fixture. at +600 after placement lands ONE ember on its own cell through Ignition's public ember-landing entry point (a flight from the cell 6 to its west); it launches nothing else</description>
-    <comps>
-      <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
-        <kind>EmberLand</kind>
-        <delay>600</delay>
-        <dx>-6</dx>
-        <dz>0</dz>
-      </li>
-    </comps>
-  </ThingDef>
-
-  <ThingDef ParentName="RM_IgnitionFixtureBase">
     <defName>RM_IgnitionFixture_GasFlash</defName>
     <label>Ignition fixture: GasFlash</label>
     <description>Dev-only test fixture. on placement declares a combustible gas cloud of radius 2 at its cell and flashes it once (one flash notice with a fresh event identity)</description>
@@ -399,6 +385,19 @@
     <comps>
       <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
         <kind>LiquidFlash</kind>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_IgnitionFixtureBase">
+    <defName>RM_IgnitionFixture_OutsideHome</defName>
+    <label>Ignition fixture: OutsideHome</label>
+    <description>Dev-only test fixture. keeps its 41 x 41 cells (centred) out of the player's home area, on spawn and every 250 ticks: colonists fight no fire there (vanilla fights fires only in the home area)</description>
+    <comps>
+      <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
+        <kind>OutsideHome</kind>
+        <w>41</w>
+        <h>41</h>
       </li>
     </comps>
   </ThingDef>
@@ -808,19 +807,6 @@
         <material>Weather</material>
         <layer>Head</layer>
         <heat>0.0</heat>
-      </li>
-    </comps>
-  </ThingDef>
-
-  <ThingDef ParentName="RM_IgnitionFixtureBase">
-    <defName>RM_IgnitionFixture_WetFuelWhole</defName>
-    <label>Ignition fixture: WetFuelWhole</label>
-    <description>Dev-only test fixture. soaks the fuel in the 5 x 3 rect centred on its own cell as a rain leaves it, through Ignition's public fuel-wetness entry point, from placement to the end of the scene; lays no water and changes no weather</description>
-    <comps>
-      <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
-        <kind>WetFuel</kind>
-        <w>5</w>
-        <h>3</h>
       </li>
     </comps>
   </ThingDef>

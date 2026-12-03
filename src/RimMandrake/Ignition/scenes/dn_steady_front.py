@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dense  # noqa: E402
 
 SCENARIO = "dn_steady_front"
-MEMBERS = ("sc_black", "sc_air_and_escape")
+MEMBERS = ("sc_black",)
 BIG_MAP = True             # True: the dense stage save (dense.dense_save, 200 x 200); False: the game's ordinary stage save
 MARGIN = 12             # cells kept clear around every station (the members' own margin when larger)
 

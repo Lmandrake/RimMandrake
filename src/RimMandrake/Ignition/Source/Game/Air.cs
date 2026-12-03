@@ -31,9 +31,10 @@ namespace RimMandrake.Ignition
         internal RM_PlumeKernel underDeckPlumes;
         internal RM_RoomExchangeKernel rooms;
         internal readonly List<RoomDescriptor> roomDescs = new List<RoomDescriptor>();
-        private readonly Dictionary<int, Room> roomById = new Dictionary<int, Room>();
-        // every enclosed air space by id: a closed vanilla room (its Room.ID) or a roofed pocket open through a gap
-        // (a doorway with no door, an open side): id -(first cell index + 1)
+        // vanilla Room.ID -> the stable key of that closed room's store (Room.ID changes on save and load: never a key)
+        private readonly Dictionary<int, int> roomKeyById = new Dictionary<int, int>();
+        // every enclosed air space by key: a closed vanilla room (RM_RoomExchangeKernel.ClosedRoomKey: lowest cell index + 1)
+        // or a roofed pocket open through a gap (a doorway with no door, an open side): key -(first cell index + 1)
         private readonly Dictionary<int, List<IntVec3>> spaceCells = new Dictionary<int, List<IntVec3>>();
         private readonly Dictionary<int, SmokeMaterialKind> spaceMaterial = new Dictionary<int, SmokeMaterialKind>();
         private int[] pocketOf;
@@ -164,13 +165,13 @@ namespace RimMandrake.Ignition
             int p = pocketOf[Idx(c)];
             if (p != 0) return p;
             Room room = c.GetRoom(map);
-            return room != null && roomById.ContainsKey(room.ID) ? room.ID : 0;
+            return room != null && roomKeyById.TryGetValue(room.ID, out int key) ? key : 0;
         }
 
         private void BuildRooms(int t)
         {
             roomDescs.Clear();
-            roomById.Clear();
+            roomKeyById.Clear();
             spaceCells.Clear();
             for (int k = 0; k < portCells.Count; k++) portShare[portCells[k]] = -1f;
             portCells.Clear();
@@ -181,7 +182,9 @@ namespace RimMandrake.Ignition
                 if (room == null || room.TouchesMapEdge || room.UsesOutdoorTemperature || room.IsDoorway) continue;
                 if (room.CellCount <= 0 || room.CellCount > 4000) continue;
                 Room captured = room;
-                var desc = new RoomDescriptor { RoomId = room.ID, Area = room.CellCount, ContainsCell = c => captured.ContainsCell(IV(c)) };
+                var cells = new List<IntVec3>(room.Cells);
+                int key = RM_RoomExchangeKernel.ClosedRoomKey(room.ID, CellsAs2(cells), Width);
+                var desc = new RoomDescriptor { RoomId = key, Area = room.CellCount, ContainsCell = c => captured.ContainsCell(IV(c)) };
                 foreach (IntVec3 b in room.BorderCells)
                 {
                     if (!b.InBounds(map)) continue;
@@ -193,7 +196,7 @@ namespace RimMandrake.Ignition
                     portShare[Idx(b)] = (float)share;
                     if (share > 0 && outside.IsValid) desc.OpenPorts.Add(new RoomPort(C2(outside), share, false));
                 }
-                foreach (IntVec3 c in room.Cells)
+                foreach (IntVec3 c in cells)
                 {
                     List<Thing> things = c.GetThingList(map);
                     for (int k = 0; k < things.Count; k++)
@@ -207,8 +210,8 @@ namespace RimMandrake.Ignition
                     }
                 }
                 roomDescs.Add(desc);
-                roomById[room.ID] = room;
-                spaceCells[room.ID] = new List<IntVec3>(room.Cells);
+                roomKeyById[room.ID] = key;
+                spaceCells[key] = cells;
             }
             if (t - pocketsBuiltTick >= PocketRebuildTicks) BuildPockets(t);
             foreach (RoomDescriptor d in pocketDescs)
@@ -222,6 +225,15 @@ namespace RimMandrake.Ignition
                     portShare[pi] = (float)port.Share;
                 }
             }
+            // a store whose space is gone (a breached or unroofed room, a pocket that closed) is dropped
+            var live = new HashSet<int>();
+            foreach (RoomDescriptor d in roomDescs) live.Add(d.RoomId);
+            rooms.RetainStores(live);
+        }
+
+        private static IEnumerable<Cell2> CellsAs2(List<IntVec3> cells)
+        {
+            for (int k = 0; k < cells.Count; k++) yield return new Cell2(cells[k].x, cells[k].z);
         }
 
         /// <summary>A door is an open port while it stands open (a pawn in it, or swinging) or is held open.</summary>

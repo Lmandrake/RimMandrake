@@ -211,10 +211,14 @@ namespace RimMandrake.Ignition
         /// <summary>Whether ash of `depth` hides a plant (plan.md: ordinary ash leaves grass visible, hides very small plants;
         /// deep ash hides low plants). A plant with a vanilla show-through depth (ThingDef.hideAtSnowOrSandDepth below 1:
         /// grass, bushes) hides above it, as under snow and sand. One with none (a crop) hides under visible ash only while
-        /// very small. A tree never hides.</summary>
-        public static bool HidesPlant(double depth, double vanillaHideDepth, bool tree, double growth, double visibleDepth)
+        /// very small, and so does any very small sown plant (`sown`: the plant can be sown; Moving Dunes gives crops a
+        /// show-through depth). A tree never hides.</summary>
+        public static bool HidesPlant(double depth, double vanillaHideDepth, bool tree, double growth, double visibleDepth,
+            bool sown = false)
         {
             if (tree) return false;
+            // a very small sown plant (a seedling) hides under visible ash whatever show-through depth another mod gave it
+            if (sown && growth < VerySmallGrowth && depth >= visibleDepth) return true;
             if (vanillaHideDepth < 1.0) return depth > vanillaHideDepth;
             return growth < VerySmallGrowth && depth >= visibleDepth;
         }

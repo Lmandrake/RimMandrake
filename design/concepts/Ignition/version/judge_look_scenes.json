@@ -241,31 +241,6 @@
         "turning_fire_and_wind"
       ]
     },
-    "sc_air_and_escape": {
-      "bars": [
-        "black",
-        "whole_fire"
-      ],
-      "captures": {
-        "turning_fire_and_wind": [
-          18,
-          18,
-          36,
-          30
-        ],
-        "hearths_and_breathing": [
-          60,
-          18,
-          36,
-          30
-        ]
-      },
-      "state_reads": [
-        "map",
-        "turning_fire_and_wind",
-        "hearths_and_breathing"
-      ]
-    },
     "sc_red_sun": {
       "bars": [
         "red_sun"

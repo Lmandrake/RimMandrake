@@ -421,6 +421,35 @@ def t_the_walk_brief_waits_for_the_other_cards():
                   row.get("why"), row2["decision"], (row3.get("aut"), row3.get("card")), row4.get("beside")))
 
 
+def t_an_earlier_card_met_again_completes_in_a_later_stage():
+    # Ignition 0.1.0, 2026-12-03: the Offline build card was completed on 88a1be1b, a later change opened it, and its
+    # certificate read green again on the published head; the mod stood in Stages 4 and 5, where no tick ever completed
+    # it again, so `live-gate` stayed REFUSED (only the walk-brief stage re-completed a met open card)
+    done = {c: (RC.COMPLETE, "") for c in RC.CARDS}
+    opened = dict(done, offline_build=(RC.OPEN, "completed on 88a1be1b8027, and a change since touches what its exit reads"),
+                  blind_challenge=(RC.OPEN, "Blind challenge has no completion"))
+    args = (lambda m: {}, lambda m: True, lambda ids, **k: [])
+    kw = dict(fx_signed=lambda m: True, fx_ticket_runs=lambda i: [], fx_cannot_start=lambda *a, **k: None,
+              fx_walk_prep=lambda *a, **k: [])
+    row = {"mod": MOD, "stage": "blind_challenge", "decision": "cycle_unfinished", "why": "", "refused_ids": []}
+    AUT._route(_TMP, cfg(), {}, {"stage": "blind_challenge"}, row, "0.3.0", *args,
+               fx_cards=lambda m: dict(opened, _met={"offline_build": True}), **kw)
+    # its own card (Blind challenge) is never completed by this path: it completes by its own exit
+    row2 = {"mod": MOD, "stage": "blind_challenge", "decision": "cycle_unfinished", "why": "", "refused_ids": []}
+    AUT._route(_TMP, cfg(), {}, {"stage": "blind_challenge"}, row2, "0.3.0", *args,
+               fx_cards=lambda m: dict(opened, offline_build=(RC.COMPLETE, ""), _met={"blind_challenge": True}), **kw)
+    # an earlier card that reads not met stays open and the stage goes on as before
+    row3 = {"mod": MOD, "stage": "blind_challenge", "decision": "cycle_unfinished", "why": "", "refused_ids": []}
+    AUT._route(_TMP, cfg(), {}, {"stage": "blind_challenge"}, row3, "0.3.0", *args,
+               fx_cards=lambda m: dict(opened, _met={}), **kw)
+    return ok(row.get("aut") == "autocard" and row.get("card") == "offline_build" and row.get("card_to") is None
+              and row2.get("card") != "blind_challenge" and row3.get("aut") != "autocard",
+              "an-earlier-card-met-again-completes-in-a-later-stage: in Stages 4 and 5 an open Offline build card whose "
+              "exit reads met again is completed again with no move; the stage's own card is not; an unmet one stays "
+              "open (%s; %s; %s)" % ((row.get("aut"), row.get("card"), row.get("card_to")), row2.get("card"),
+                                     row3.get("aut")))
+
+
 def live_facts(unit="rm-b1", **kw):
     f = offline_facts(live_units=[unit], **kw)
     return {MOD: f}
@@ -3379,6 +3408,7 @@ def main(argv=None):
              t_a_stopped_look_is_read_by_its_cause,
              t_a_failed_line_item_opens_its_cards,
              t_the_walk_brief_waits_for_the_other_cards,
+             t_an_earlier_card_met_again_completes_in_a_later_stage,
              t_a_hold_reaches_a_live_run,
              t_a_passed_spend_line_reaches_a_live_run,
              t_a_live_builders_launch_cap_is_not_its_spend,

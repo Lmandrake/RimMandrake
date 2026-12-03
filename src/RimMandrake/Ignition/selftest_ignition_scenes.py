@@ -240,6 +240,20 @@ class FakeSession(object):
         return v
 
 
+class FixtureKindTests(unittest.TestCase):
+    """A fixture whose kind has no case in Fixtures.cs does nothing in game, and a row that needs it passes on nothing or
+    stages nothing (found 2026-12-03 after live pass 1: Rain, WetFuel and EmberLand had no case)."""
+
+    def test_every_fixture_kind_has_a_case(self):
+        spec = importlib.util.spec_from_file_location("ign_fixture_defs", os.path.join(HERE, "make_fixture_defs.py"))
+        D = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(D)
+        cs = open(os.path.join(HERE, "Source", "Game", "Fixtures.cs"), encoding="utf-8").read()
+        cases = set(re.findall(r'case "([A-Za-z]+)":', cs))
+        missing = sorted({d.get("kind") for n, d in D.F.items() if n not in D.COMPS_EXTRA} - cases)
+        self.assertEqual(missing, [], "fixture kinds with no Fixtures.cs case (the fixture does nothing): %s" % missing)
+
+
 class ReadingRegressions(unittest.TestCase):
     def test_breathing_comparison_and_retreat_have_separate_clocks(self):
         import sc_breathing as breathing
@@ -698,7 +712,8 @@ def main(argv=None):
     if a.only:
         want = [w for w in want if w in a.only.split(",")]
     problems, out = [], []
-    checks = unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromTestCase(ReadingRegressions),
+    checks = unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromTestCase(FixtureKindTests),
+                                 unittest.defaultTestLoader.loadTestsFromTestCase(ReadingRegressions),
                                  unittest.defaultTestLoader.loadTestsFromTestCase(DenseTests),
                                  unittest.defaultTestLoader.loadTestsFromTestCase(SoundDefTests)])
     result = unittest.TextTestRunner(stream=sys.stdout).run(checks)
