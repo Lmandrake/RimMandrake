@@ -289,10 +289,15 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(RM_SmokePaint.Shown(0.0, 0.0, 0.5) > 0 && RM_SmokePaint.Shown(0.0, 0.0, 0.5) < 0.5, "a room's roof layer shows, fainter");
                 TestRunner.AssertTrue(RM_SmokePaint.AlphaOf(RM_SmokePaint.Levels) <= 0.9 && RM_SmokePaint.AlphaOf(1) > 0.0, "never a solid fill");
                 double Lum(int m) { RM_SmokePaint.ColorOf(m, out double r, out double g, out double b); return 0.3 * r + 0.59 * g + 0.11 * b; }
-                TestRunner.AssertTrue(Lum((int)SmokeMaterialKind.Tar) < Lum((int)SmokeMaterialKind.OrdinaryFire)
-                                      && Lum((int)SmokeMaterialKind.OrdinaryFire) < Lum((int)SmokeMaterialKind.Grass),
+                // the painted field holds the runtime surface's ordinal (RM_SmokeMaterialSurface), not the kernel enum: the
+                // blind round of 1ad125a7 read grass smoke painted as tar and tar as ordinary smoke
+                int Sf(SmokeMaterialKind k) => RM_SmokeMaterialSurface.Ordinal(k);
+                TestRunner.AssertTrue(Lum(Sf(SmokeMaterialKind.Tar)) < Lum(Sf(SmokeMaterialKind.OrdinaryFire))
+                                      && Lum(Sf(SmokeMaterialKind.OrdinaryFire)) < Lum(Sf(SmokeMaterialKind.Grass)),
                                       "a thin grass plume reads light, a tar bank dark");
-                TestRunner.AssertNear(Lum((int)SmokeMaterialKind.OrdinaryFire), Lum(-1), 1e-12, "no material reads as ordinary fire smoke");
+                foreach (SmokeMaterialKind k in new[] { SmokeMaterialKind.Grass, SmokeMaterialKind.Tar, SmokeMaterialKind.Blast, SmokeMaterialKind.Weather })
+                    TestRunner.AssertTrue(Math.Abs(Lum(Sf(k)) - Lum(Sf(SmokeMaterialKind.OrdinaryFire))) > 0.05, $"{k} paints its own colour, not ordinary smoke's");
+                TestRunner.AssertNear(Lum(Sf(SmokeMaterialKind.OrdinaryFire)), Lum(-1), 1e-12, "no material reads as ordinary fire smoke");
             });
             t.RunCase("game_rules/closed_eyes_use_their_own_protection", () =>
             {

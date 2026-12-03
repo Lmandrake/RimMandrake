@@ -32,17 +32,16 @@ namespace RimMandrake.Ignition
 
         public static double AlphaOf(int level) => MaxAlpha * Math.Max(0, Math.Min(Levels, level)) / Levels;
 
-        /// <summary>The colour of a smoke material (SmokeMaterialKind ordinal; -1 none reads as ordinary fire smoke).</summary>
+        /// <summary>The colour of a smoke material (its runtime surface ordinal, RM_SmokeMaterialSurface.Ordinal; -1 none reads as ordinary fire smoke).</summary>
         public static void ColorOf(int material, out double r, out double g, out double b)
         {
-            switch (material)
-            {
-                case (int)SmokeMaterialKind.Grass: r = 0.80; g = 0.79; b = 0.74; return;     // thin, pale grass smoke
-                case (int)SmokeMaterialKind.Tar: r = 0.10; g = 0.09; b = 0.08; return;       // a dense black tar bank
-                case (int)SmokeMaterialKind.Blast: r = 0.30; g = 0.28; b = 0.26; return;     // sooty blast smoke
-                case (int)SmokeMaterialKind.Weather: r = 0.66; g = 0.60; b = 0.52; return;   // a dusty weather bank
-                default: r = 0.48; g = 0.47; b = 0.46; return;                               // ordinary fire smoke
-            }
+            // `material` is the painted field's value: the runtime surface's ordinal (RM_SmokeMaterialSurface.Ordinal),
+            // which differs from the kernel enum's order (blind round of 1ad125a7: grass painted as tar)
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) { r = 0.80; g = 0.79; b = 0.74; return; }   // thin, pale grass smoke
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.10; g = 0.09; b = 0.08; return; }     // a dense black tar bank
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) { r = 0.30; g = 0.28; b = 0.26; return; }   // sooty blast smoke
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) { r = 0.66; g = 0.60; b = 0.52; return; } // a dusty weather bank
+            r = 0.48; g = 0.47; b = 0.46;                                                                                          // ordinary fire smoke
         }
     }
 }
