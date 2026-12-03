@@ -102,13 +102,7 @@ def sorted_path(root, mod):
     return os.path.join(root, mod, "version", "next_version", SORTED)
 
 
-def sorted_ids(root, mod):
-    """-> the ticket ids on the mod's next-version list, in file order ([] when the file does not exist). A file that
-    exists and cannot be read raises: load() then says could not look."""
-    if not os.path.exists(sorted_path(root, mod)):
-        return []
-    with open(sorted_path(root, mod), encoding="utf-8") as f:
-        text = f.read()
+def _ids_in_text(text):
     out = []
     for ln in text.splitlines():
         ln = ln.strip()
@@ -117,6 +111,15 @@ def sorted_ids(root, mod):
             if iid and iid not in out:
                 out.append(iid)
     return out
+
+
+def sorted_ids(root, mod):
+    """-> the ticket ids on the mod's next-version list, in file order ([] when the file does not exist). A file that
+    exists and cannot be read raises: load() then says could not look."""
+    if not os.path.exists(sorted_path(root, mod)):
+        return []
+    with open(sorted_path(root, mod), encoding="utf-8") as f:
+        return _ids_in_text(f.read())
 
 
 def rows(rd, now, rests=None, sorted_of=None):
@@ -218,7 +221,34 @@ def _publish(argv):
         return 3
 
 
-def sort(iid, to, why, item=None, mod=None, root=CONCEPTS, runner=None, rests_of=None):
+def _ref_state(repo, ref, rel, iid):
+    """-> 'present' | 'absent' | 'no_ref' | 'unreadable' for iid in ref:rel."""
+    try:
+        chk = subprocess.run(["git", "-C", repo, "rev-parse", "-q", "--verify", ref],
+                             capture_output=True, text=True, timeout=30)  # budget: danger=a hung git holds sort; longest=1s
+    except (OSError, subprocess.SubprocessError):
+        return "unreadable"
+    if chk.returncode != 0:
+        return "no_ref"
+    try:
+        sh = subprocess.run(["git", "-C", repo, "show", "%s:%s" % (ref, rel.replace(os.sep, "/"))],
+                            capture_output=True, text=True, errors="replace", timeout=30)  # budget: danger=a hung git holds sort; longest=1s
+    except (OSError, subprocess.SubprocessError):
+        return "unreadable"
+    if sh.returncode != 0:
+        return "absent"
+    return "present" if iid in _ids_in_text(sh.stdout) else "absent"
+
+
+def _write_atomic(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = "%s.tmp.%d" % (path, os.getpid())
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, path)
+
+
+def sort(iid, to, why, item=None, mod=None, root=CONCEPTS, runner=None, rests_of=None, repo=REPO):
     """The Conductor's sort of a resting mod's ticket. -> (rc, line). to: lane | next."""
     runner = runner or _publish
     rs = rests(root) if rests_of is None else rests_of
@@ -234,22 +264,46 @@ def sort(iid, to, why, item=None, mod=None, root=CONCEPTS, runner=None, rests_of
                 "--seat", "BENCH", "--per-ruling", "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS",
                 "--why", "conductor sort of a resting mod's ticket: %s" % why, "--publish"]
         rc = runner(argv)
-        return rc, "%s: ran `cli.py home %s --home fix:%s ...`; the ticket lane works it (rc %s)" % (iid, iid, mod, rc)
+        return rc, "%s: ran `cli.py home %s --home fix:%s ...`; %s (rc %s)" % (
+            iid, iid, mod, "the ticket lane works it" if rc == 0 else "failed, nothing landed", rc)
     if to == "next":
         p = sorted_path(root, mod)
-        rel = os.path.relpath(p, REPO)
+        rel = os.path.relpath(p, repo)
+        in_git = os.path.exists(os.path.join(repo, ".git")) and not rel.startswith("..")
+        msg = "RIMMANDRAKE_BUILD_STUCK_STOP_REPAIRS_HE_RULED_SIX: %s sorted to %s's next version" % (iid, mod)
         if iid in sorted_ids(root, mod):
-            return 0, "%s: already on %s; nothing changed" % (iid, rel)
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        new = not os.path.exists(p)
-        with open(p, "a", encoding="utf-8") as f:
-            if new:
-                f.write("# Tickets the Conductor sorted to %s's next version\n\nThe version opens only on the "
-                        "owner's answer to its scope page.\n\n" % mod)
-            f.write("- %s: %s\n" % (iid, " ".join(why.split())))
-        rc = runner(["./publish", "-m", "RIMMANDRAKE_BUILD_STUCK_STOP_REPAIRS_HE_RULED_SIX: %s sorted to %s's next "
-                     "version" % (iid, mod), rel])
-        return rc, "%s: ran `./publish %s`; it is on the list (rc %s)" % (iid, rel, rc)
+            if not in_git:
+                return 0, "%s: already on %s; nothing changed" % (iid, rel)
+            orig = _ref_state(repo, "origin/main", rel, iid)
+            if orig == "present" or (orig == "no_ref" and _ref_state(repo, "HEAD", rel, iid) == "present"):
+                return 0, "%s: already on %s; nothing changed" % (iid, rel)
+            rc = runner(["./publish", "-m", msg, rel])
+            if rc == 0:
+                return 0, "%s: ran `./publish %s`; it is on the list (rc 0)" % (iid, rel)
+            return rc, "%s: ran `./publish %s`; publish failed (rc %s), not landed yet" % (iid, rel, rc)
+        before = open(p, "rb").read() if os.path.exists(p) else None
+        entry = "- %s: %s\n" % (iid, " ".join(why.split()))
+        if before is None:
+            body = ("# Tickets the Conductor sorted to %s's next version\n\nThe version opens only on the "
+                    "owner's answer to its scope page.\n\n%s" % (mod, entry)).encode("utf-8")
+        else:
+            old = before.decode("utf-8")
+            body = (old + ("" if old.endswith("\n") else "\n") + entry).encode("utf-8")
+        _write_atomic(p, body)
+        rc = runner(["./publish", "-m", msg, rel])
+        if rc == 0:
+            return 0, "%s: ran `./publish %s`; it is on the list (rc 0)" % (iid, rel)
+        if not (in_git and _ref_state(repo, "HEAD", rel, iid) == "present"):
+            if before is None:
+                try:
+                    os.unlink(p)
+                except FileNotFoundError:
+                    pass
+            else:
+                _write_atomic(p, before)
+            return rc, "%s: ran `./publish %s`; publish failed (rc %s), restored %s" % (iid, rel, rc, rel)
+        return rc, "%s: ran `./publish %s`; publish failed (rc %s), committed locally and not on origin/main" % (
+            iid, rel, rc)
     return 2, "refused: --to is lane or next; nothing changed"
 
 
