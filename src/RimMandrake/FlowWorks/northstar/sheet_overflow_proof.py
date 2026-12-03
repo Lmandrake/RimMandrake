@@ -363,34 +363,45 @@ def main(argv=None):
     def restore():
         """Everything this run changed (GPT review 5.8: the preflight exits ran before the try/finally that did this)."""
         if switch0 is not None:
-            B.call("jawa/mod_settings_field", typeName=S_SHEET, action="set", field="sheetOverflowEnabled", value=str(switch0),
-                   _answer=True)
+            try:
+                B.call("jawa/mod_settings_field", typeName=S_SHEET, action="set", field="sheetOverflowEnabled", value=str(switch0),
+                       _answer=True)
+            except Exception as ex:  # noqa: BLE001
+                res.setdefault("restoreErrors", []).append("sheetOverflowEnabled: %r" % ex)
         for (typ, field), v in TOUCHED.items():
             if v is not None and not (typ == S_SHEET and field == "sheetOverflowEnabled"):
-                B.call("jawa/mod_settings_field", typeName=typ, action="set", field=field, value=str(v), _answer=True)
+                try:
+                    B.call("jawa/mod_settings_field", typeName=typ, action="set", field=field, value=str(v), _answer=True)
+                except Exception as ex:  # noqa: BLE001
+                    res.setdefault("restoreErrors", []).append("%s: %r" % (field, ex))
         if not a.mock:
-            B.call("jawa/weather_set", weather="Clear", lockWeather=False, _answer=True)
-            V.site_calm_restore(B)
+            try:
+                B.call("jawa/weather_set", weather="Clear", lockWeather=False, _answer=True)
+            except Exception as ex:  # noqa: BLE001
+                res.setdefault("restoreErrors", []).append("weather: %r" % ex)
+            try:
+                V.site_calm_restore(B)
+            except Exception as ex:  # noqa: BLE001
+                res.setdefault("restoreErrors", []).append("site_calm: %r" % ex)
 
-    if not a.mock:
-        rect = (max(ox - 8, 1), max(oz - 6, 1), 30, 200)
-        res["site_calm"] = V.site_calm(B)
-        B.call("jawa/kill_hostiles")
-        B.call("jawa/static_call", type=NPROOF, method="ProofResetRect", args="%d;%d;%d;%d" % rect)
-        site_rows = []
-        with V.scope("site"):
-            V.prepare_site(B, rect, site_rows, "sheet_site")
-        bad = [r for r in site_rows if r.get("status") not in (None, "PASS")]
-        if bad:
-            for rid in only:
-                row(rid, "UNMEASURED", {"why": "site not prepared", "rect": rect, "site": bad[:3]}, cls="SITE")
-            restore()
-            return 2
-        B.call("rimworld/set_god_mode", enabled=True)
-        B.call("jawa/weather_set", weather="Clear", lockWeather=True)
-    switch0 = sget(S_SHEET, "sheetOverflowEnabled")
-    res["switchBefore"] = switch0
-    try:      # the early returns below sit inside it too: the switch is flipped by the first line
+    try:      # wraps site_calm + weather_set + switch flip so every early return or crash runs restore()
+        if not a.mock:
+            rect = (max(ox - 8, 1), max(oz - 6, 1), 30, 200)
+            res["site_calm"] = V.site_calm(B)
+            B.call("jawa/kill_hostiles")
+            B.call("jawa/static_call", type=NPROOF, method="ProofResetRect", args="%d;%d;%d;%d" % rect)
+            site_rows = []
+            with V.scope("site"):
+                V.prepare_site(B, rect, site_rows, "sheet_site")
+            bad = [r for r in site_rows if r.get("status") not in (None, "PASS")]
+            if bad:
+                for rid in only:
+                    row(rid, "UNMEASURED", {"why": "site not prepared", "rect": rect, "site": bad[:3]}, cls="SITE")
+                return 2
+            B.call("rimworld/set_god_mode", enabled=True)
+            B.call("jawa/weather_set", weather="Clear", lockWeather=True)
+        switch0 = sget(S_SHEET, "sheetOverflowEnabled")
+        res["switchBefore"] = switch0
         with V.scope("switch"):
             on = sset(S_SHEET, "sheetOverflowEnabled", True)
         if not on:
@@ -922,7 +933,7 @@ def freeze(ctx):
     for k in range(0, a.cold_ticks, 500):
         ctx["ticks"](500)
         th, _ = srect(-2, 110, 14, 13)
-        if (th.get("ice") or 0) == 0:
+        if th.get("ice") == 0:
             thaw = k + 500
             break
     l3 = ledger()
@@ -937,7 +948,7 @@ def freeze(ctx):
     vol = None if r0.get("dl") is None or fr.get("dl") is None else r0["dl"] - fr["dl"]
     vol_ok = vol is not None and exits0 is not None and 0 <= vol <= exits0
     good = (froze is not None and kept and vol_ok and thaw is not None and (th.get("dl") or 0) > 0
-            and (th.get("ice") or 0) == 0 and l3["closes"])
+            and th.get("ice") == 0 and l3["closes"])
     row("SHEET_FREEZES_AND_THAWS", "PASS" if good else "FAIL",
         {"conditions": [g.get("success") for g in gcs], "frozeAfterTicks": froze, "temps": temps[-8:], "frozen": fr,
          "frozenLater": fr2, "keptWhileFrozen": kept, "rectFellWhileCooling": vol, "mapExitsWhileCooling": exits0,
@@ -1052,10 +1063,10 @@ def save_load(ctx):
     t_load = clock()
     V.require(None not in (t_save, t_live, t_load) and t_save <= t_load <= t_live,
               "the clock reads at the save, the live end and the load", [t_save, t_live, t_load], cls="HARNESS")
-    if t_live > t_load:
+    if t_live is not None and t_load is not None and t_live > t_load:
         ctx["ticks"](t_live - t_load)
     t_end = clock()
-    V.require(t_end == t_live, "the loaded run is compared at the live run's tick", [t_live, t_end], cls="HARNESS")
+    V.require(t_end is not None and t_end == t_live, "the loaded run is compared at the live run's tick", [t_live, t_end], cls="HARNESS")
     hbv = sp("ProofSheetHash")[0]
     hb = hbv.get("hash")
     l1 = ledger()
@@ -1074,7 +1085,7 @@ def save_load(ctx):
     row("SAVE_LOAD_CONTINUES_IDENTICAL", "PASS" if good else "FAIL",
         {"h0": h0, "h0AfterLoad": h0b, "hContinued": ha, "hLoadedContinued": hb, "closes": l1["closes"], "save": name,
          "parts": parts, "split": split, "ticks": {"save": t_save, "live": t_live, "afterLoad": t_load, "loaded": t_end,
-                                                   "loadRan": t_load - t_save}})
+                                                   "loadRan": None if t_load is None or t_save is None else t_load - t_save}})
 
 
 def perf_rows(ctx):
@@ -1084,7 +1095,10 @@ def perf_rows(ctx):
     that (else UNMEASURED/SITE naming what it is)."""
     B, P, sp, prow, a = _c(ctx, "B", "P", "sp", "prow", "a")
     mi = B.call("jawa/map_info", _answer=True) or {}
-    size = mi.get("size") or [mi.get("width"), mi.get("height")]
+    size = mi.get("size") or [
+        mi["sizeX"] if mi.get("sizeX") is not None else mi.get("width"),
+        mi["sizeZ"] if mi.get("sizeZ") is not None else mi.get("height"),
+    ]
     rm = B.call("jawa/running_mods", _answer=True) or {}
     nmods = len(rm.get("mods") or []) or None
 
@@ -1113,7 +1127,7 @@ def perf_rows(ctx):
         V.require(kv.get("pulses") not in (None, "0"), "pulses ran while sampling", txt, cls="HARNESS")
         prow(rid, verdict(kv), {"sheetPerf": txt, "excavationMsPerTick": comp, "map": size, "mods": nmods,
                                 "ticks": PERF_TICKS})
-    for rid, want, have in (("PERF_325", "a 325x325 map", size and size[0] == 325),
+    for rid, want, have in (("PERF_325", "a 325x325 map", bool(size and len(size) >= 2 and size[0] == 325 and size[1] == 325)),
                             ("PERF_FULL_MODPACK", "the owner's full mod list", nmods is not None and nmods > 100)):
         if not have:
             prow(rid, "UNMEASURED", {"why": "this run is not on %s" % want, "map": size, "mods": nmods}, cls="SITE")
