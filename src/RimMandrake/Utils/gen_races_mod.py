@@ -159,8 +159,53 @@ MAYREQUIRE_EXT_CLASSES = {"TabulaRasa.DefModExt_HeadTypeStuff": "neronix17.toolb
 # greyscale and KEPT only where it protects real baked colour (measured in the
 # base image) and on the abstract parents that already carried it.
 HEAD_KEEP_NO_SKIN_SHADER = {"RSW_Bith_Normal", "RSW_Geonosian_Normal", "RSW_Nikto",
-                            "RimMandrake_DathomirianHeadBase", "RimMandrake_MirialanHeadBase",
-                            "RimMandrake_PantoranHeadBase", "RimMandrake_TogrutaHeadBase"}
+                            "RimMandrake_MirialanHeadBase", "RimMandrake_PantoranHeadBase"}
+
+
+def _species_heads_redraw():
+    """art/species_heads_redraw.py owns the redrawn species heads (SPECIES_HEADS_REDRAW_GREY_FOR_TINT): their skin-shader
+    head bases (SKIN_BASES) and their picture slots (sets()). A re-run keeps both: the Togruta and Dathomirian bases and
+    the montrals take the skin shader, and no donor bytes are copied over a redrawn picture or a retired colour mask."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "art"))
+    import species_heads_redraw
+    return species_heads_redraw
+
+
+def wire_skin_shader_heads(bytype):
+    """The edit of species_heads_redraw.py `wire`, made on the donor text: the skin-shader head bases lose
+    useSkinShader false + shaderType CutoutComplex, and RSW_TogrutaMontrals draws in the skin colour with the skin
+    shader. Idempotent."""
+    bases = set(_species_heads_redraw().SKIN_BASES)
+    for e in bytype.get("HeadTypeDef", []):
+        if _key(e) not in bases:
+            continue
+        for ext in e.iter("li"):
+            for c in list(ext):
+                if (c.tag, (c.text or "").strip()) in (("useSkinShader", "false"), ("shaderType", "CutoutComplex")):
+                    ext.remove(c)
+    for e in bytype.get("GeneDef", []):
+        if e.findtext("defName") != DEF_PREFIX + "TogrutaMontrals":
+            continue
+        for li in e.findall("renderNodeProperties/li"):
+            ct = li.find("colorType")
+            if ct is not None and ct.text == "Hair":
+                ct.text = "Skin"
+            sh = li.find("shaderTypeDef")
+            if sh is not None and sh.text == "CutoutComplex":
+                at = list(li).index(sh)
+                li.remove(sh)
+                for k, tag in enumerate(("useSkinShader", "useRottenColor")):
+                    if li.find(tag) is None:
+                        el = ET.Element(tag)
+                        el.text = "true"
+                        li.insert(at + k, el)
+
+
+def redrawn_texture(texrel):
+    """True for a texture path (relative to Textures/, with or without .png) that is a facing or a colour mask of a
+    redrawn species head: those bytes are ours, never the donor's."""
+    texrel = texrel[:-4] if texrel.lower().endswith(".png") else texrel
+    return any(texrel.startswith(s["tex"] + "_") for s in _species_heads_redraw().sets())
 
 # Rule-pack rules CUT after copying, keyed by OUR defName -> keywords whose Rule_File
 # entry and every rulesStrings line naming them are removed.
@@ -1039,6 +1084,7 @@ def apply_overrides(bytype, texhits):
     """
     wire_surnames(bytype)
     make_size_genes_real(bytype)
+    wire_skin_shader_heads(bytype)
     for e in bytype.get("HeadTypeDef", []):
         if _key(e) in HEAD_KEEP_NO_SKIN_SHADER:
             continue
@@ -1084,6 +1130,8 @@ def copy_textures(texhits, texidx, dry=False):
                         if s.startswith(r))
             rel = os.path.relpath(s, base).replace("\\", "/")
             dst = os.path.join(OUT, "Textures", TEXNS, tag, rel)
+            if redrawn_texture("/".join((TEXNS, tag, rel))):
+                continue
             n_files += 1
             if dry:
                 if not os.path.exists(dst):
