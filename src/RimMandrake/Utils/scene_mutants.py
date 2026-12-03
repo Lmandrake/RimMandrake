@@ -397,20 +397,38 @@ def _mod_of(script):
 
 
 def _side(run_dir, verdict):
-    with open(os.path.join(run_dir, "run.json")) as f:
+    with open(os.path.join(run_dir, "run.json"), encoding="utf-8") as f:
         run = json.load(f)
-    rows = []
-    traces = sorted(n for n in os.listdir(run_dir) if n.startswith("trace_") and n.endswith(".jsonl"))
     req = (verdict.receipt or {}).get("entry", {}).get("request")
-    pick = [n for n in traces if n == "trace_%s.jsonl" % req] or traces[-1:]
-    for n in pick:
-        with open(os.path.join(run_dir, n)) as f:
-            rows = [json.loads(x) for x in f if x.strip()]
+    traces = {n for n in os.listdir(run_dir) if n.startswith("trace_") and n.endswith(".jsonl")}
+    kept = {}
+    try:
+        with open(os.path.join(run_dir, "receipts.jsonl"), encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                entry = json.loads(line).get("entry") or {}
+                if entry.get("name") != "s.run":
+                    continue
+                name = "trace_%s.jsonl" % entry.get("request")
+                if name in traces and name not in kept:
+                    with open(os.path.join(run_dir, name), encoding="utf-8") as trace:
+                        kept[name] = [json.loads(row) for row in trace if row.strip()]
+    except (OSError, ValueError) as exc:
+        raise Refused("TRACE_ORDER_UNREADABLE", "read the ordered run receipts in %s: %s" % (run_dir, exc)) from exc
+    if traces != kept.keys():
+        raise Refused("TRACE_ORDER_UNREADABLE", "match the trace files to the run receipts in %s" % run_dir)
+    judged = "trace_%s.jsonl" % req
+    if kept and judged not in kept:
+        judged = next(reversed(kept))
+    rows = kept.get(judged, [])
     rands = []
-    for n in traces:
-        with open(os.path.join(run_dir, n)) as f:
-            o = SC._open([json.loads(x) for x in f if x.strip()])
-        rands.append(str(o.get("rand")) if o and o.get("rand") is not None else None)
+    for name, trace in kept.items():
+        opened = SC._open(trace)
+        if opened is None:
+            raise Refused("TRACE_ORDER_UNREADABLE", "%s has no opening record in %s" % (name, run_dir))
+        rand = opened.get("rand")
+        rands.append(str(rand) if rand is not None else None)
     return {"run": "%s:%s" % (run.get("session"), req), "fixture": run.get("fixture"), "rows": rows, "rands": rands,
             "verdict": {"outcome": verdict.outcome, "failed": verdict.first_failed, "evidence": verdict.evidence,
                         "counts_for_bar": verdict.counts_for_bar}}
@@ -422,6 +440,9 @@ def run_live(script):
     import scene
     import scene_verdicts as SV
     mod, name = _mod_of(script), os.path.splitext(os.path.basename(script))[0]
+    git = scene._world().git
+    identity = scene.prepare_accept(script, REPO, git, both_ways=True)
+    build, paths = identity
     lst = load(REPO, mod)
     if lst is None:
         raise Refused("NO_LIST", "%s has no %s" % (mod, FILE))
@@ -430,11 +451,10 @@ def run_live(script):
         raise Refused("LIST_REFUSED", "; ".join("%s %s (%s)" % b for b in bad))
     with open(script, encoding="utf-8") as f:
         src = f.read()
-    rc, head = scene._world().git("rev-parse", "HEAD")
-    build = head.strip()
     m = draw(lst, mod, name, build, src)
     print("BOTH WAYS %s on %s: drawn mutant %s (bar %s, %s %s)" % (name, build[:12], m["name"], m["bar"], m["kind"], m["change"]), flush=True)
     if m.get("kind") == "compiled":
+        scene._require_same_inputs(git, build, paths)
         res = judge_both_ways(m, None, None)
         record(REPO, mod, name, build, m, res, None, None)
         print("BOTH WAYS %s: %s" % (name, res["why"]))
@@ -447,7 +467,7 @@ def run_live(script):
     for arm in ("green", "red"):
         scene.LAUNCH["run_dirs"] = []
         extra = {} if arm == "green" else dict(launch, rands=sides[0]["rands"])
-        rc = scene.accept(script, extra.get("plant"), extra=extra)
+        rc = scene.accept(script, extra.get("plant"), extra=extra, identity=identity)
         dirs = scene.LAUNCH.get("run_dirs") or []
         if not dirs:
             print("BOTH WAYS %s: COULD NOT LOOK: the %s run kept no run folder (exit %s)" % (name, arm, rc))
@@ -464,6 +484,7 @@ def run_live(script):
         line = next((x for x in lines if x.get("rec") == "run" and x.get("run") == sd["run"]), None)
         sd["receipt"] = line.get("receipt") if line else None
     res = judge_both_ways(m, sides[0], sides[1])
+    scene._require_same_inputs(git, build, paths)
     record(REPO, mod, name, build, m, res, sides[0], sides[1])
     print("BOTH WAYS %s: %s %s" % (name, res["verdict"], res["why"]))
     return 0 if res["verdict"] in (KILLED, NOT_KILLED) else 1

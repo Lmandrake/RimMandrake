@@ -597,8 +597,16 @@ def _judge(run_dir, rejudge, ledger_root=None, checks=None):
         raise NoReading("could not read the kept trace, run metadata or receipts: " + str(e)) from e
     if previous is not None and (previous["request"], previous["evidence_hash"]) != (request, evidence_hash):
         raise Refused("EVIDENCE_CHANGED", "the kept call or receipt changed since the first judgement")
+    # Older kept runs have no pending marker. A new run needs its own session's confirmation.
+    pending = isinstance(run, dict) and run.get("identity_pending") is True
+    if pending:
+        try:
+            confirmed = (folder / "identity_confirmed").read_text(encoding="utf-8")
+        except FileNotFoundError:
+            confirmed = None
+        pending = confirmed is None or confirmed != run.get("session")
     checker_hash = hashlib.sha256(C.canon(plan).encode("utf-8")).hexdigest()
-    if previous is not None and not rejudge:
+    if previous is not None and not rejudge and not pending:
         if checker_hash != previous["checker_hash"]:
             raise Refused("CONTRACT_MISMATCH", "the checker changed; use --rejudge")
         return Verdict(**{k: previous[k] for k in Verdict.__dataclass_fields__})
@@ -611,13 +619,13 @@ def _judge(run_dir, rejudge, ledger_root=None, checks=None):
         r["game"].get("name") != run.get("game") for r in matching
     ):
         raise NoReading("no receipt matches request " + request + " and the kept session")
-    accepted = run.get("mode") == "accept" and run.get("commit") == matching[0].get("commit")
+    accepted = not pending and run.get("mode") == "accept" and run.get("commit") == matching[0].get("commit")
     try:
         checks_check(checks) if checks is not None else None
     except Refused as e:
         raise NoReading("the kept checks.json: %s" % e) from e
     result = classify(plan, rows, matching + [r for r in receipts if r not in matching], accepted=accepted, checks=checks)
-    if rejudge and result.evidence.get("missing"):
+    if pending or (rejudge and result.evidence.get("missing")):
         return result
     old_plan = previous["checker_plan"] if previous else plan
     changes = sorted(k for k in plan.keys() | old_plan.keys() if plan.get(k) != old_plan.get(k))

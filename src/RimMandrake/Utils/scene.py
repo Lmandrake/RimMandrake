@@ -3,7 +3,7 @@
 
     python3   scene.py help [<name>]             the contract page of a name (no game)
     python3   scene.py judge <run_dir> [--rejudge] judge a kept call (no game)
-    python.exe scene.py accept <script.py> [--plant P] [--game G]   run a committed script: clean tree, commit hash on each
+    python.exe scene.py accept <script.py> [--plant P] [--game G]   run a committed script: clean inputs, commit hash on each
                                                   receipt, no keyboard; --game names the game to run on over the script's own
     python.exe scene.py explore <game> [--map M] an interactive prompt on an open session; each run is EXPLORED
     python.exe scene.py end-session <game>       end the session of a driver that died, and look at nothing (else: scene.attach)
@@ -22,6 +22,7 @@ import hashlib
 import inspect
 import json
 import os
+import posixpath
 import re
 import sys
 import uuid
@@ -310,10 +311,15 @@ class Session(object):
     def run_dir(self):
         if self._dir is None:
             self._dir = self.W.run_dir("%s_%s" % (os.path.splitext(os.path.basename(LAUNCH["script"] or LAUNCH["mode"]))[0], self.game))
-            self.W.save(os.path.join(self._dir, "run.json"), json.dumps({
+            acceptance = LAUNCH.get("acceptance")
+            run = {
                 "session": self.id, "game": self.game, "mode": LAUNCH["mode"], "commit": LAUNCH["commit"], "script": LAUNCH["script"],
                 "contract": getattr(self.contract, "hash", None), "library": VERSION, "fixture": self.fixture,
-                "plant": LAUNCH.get("plant")}, indent=1, sort_keys=True))
+                "plant": LAUNCH.get("plant")}
+            if acceptance is not None:
+                run["identity_pending"] = True
+                acceptance["folders"][os.path.realpath(self._dir)] = self.id
+            self.W.save(os.path.join(self._dir, "run.json"), json.dumps(run, indent=1, sort_keys=True))
             if isinstance(LAUNCH.get("run_dirs"), list):
                 LAUNCH["run_dirs"].append(self._dir)
         return self._dir
@@ -1208,16 +1214,21 @@ def page_arguments(name, text_=None):
 
 
 # ------------------------------------------------------------------------------------------------- accept, explore
-def old_imports(path, repo):
-    """-> [(file, module)] of each older layer that a script imports, itself or through a module of the repo beside it."""
-    out, seen, todo = [], set(), [os.path.abspath(path)]
+def scene_imports(path, repo):
+    """Return the repo files read by the import walk and any older layers they import."""
+    out, seen, unreadable, todo = [], set(), [], [os.path.abspath(path)]
+    prefix = os.path.normcase(repo.rstrip(os.sep) + os.sep)
     while todo:
         f = todo.pop()
         if f in seen:
             continue
         seen.add(f)
-        with _file(f, encoding="utf-8") as fh:
-            tree = ast.parse(fh.read(), f)
+        try:
+            with _file(f, encoding="utf-8") as fh:
+                tree = ast.parse(fh.read(), f)
+        except (OSError, UnicodeError, SyntaxError) as exc:
+            unreadable.append(str(exc))
+            continue
         mods = set()
         for n in ast.walk(tree):
             if isinstance(n, ast.Import):
@@ -1239,56 +1250,152 @@ def old_imports(path, repo):
                 out.append((f, m))
                 continue
             for base in (os.path.dirname(f), HERE):
-                cand = os.path.join(base, *parts) + ".py"
-                if os.path.isfile(cand) and os.path.abspath(cand).startswith(os.path.abspath(repo)):
-                    todo.append(os.path.abspath(cand))
+                stem = os.path.abspath(os.path.join(base, *parts))
+                candidates = (os.path.join(stem, "__init__.py"), stem + ".py")
+                found = next((p for p in candidates if os.path.normcase(p).startswith(prefix) and os.path.isfile(p)), None)
+                if found:
+                    todo.append(found)
                     break
-    return out
+    return seen, out, unreadable
 
 
-LEDGER_LINE = re.compile(r"^.. \"?design/concepts/[^/]+/version/scene_runs\.jsonl\"?$")
-# the mod ledger (modledger.py): a holder's lease program appends lease.renew to ledger/HOLDER.<run>.jsonl and rewrites
-# ledger/views/ every 20 minutes while the live driver runs; no scene reads it (ExplosiveKnockback 0.2.0 visit 2: nine refusals)
-MOD_LEDGER_LINE = re.compile(r"^.. \"?design/concepts/[^/]+/ledger/[^\"]*\"?$")
+SOURCE_TIERS = ("RimMandrake", "RimStarWars", "RimUtinni", "SPLIT_Phase3")
+SCENE_TOOLS = {
+    "Utils": ("scene", "scene_core", "scene_cond", "scene_hands", "scene_names", "scene_stations", "scene_world",
+              "canonical_saves", "colony_holds", "conds", "flight_frames", "game_instance", "game_paths", "game_watcher",
+              "load_policy", "modset_builder", "rimbridge_client", "rmpaths", "tickburst_step", "time_budget", "wrapup_debt"),
+    "Utils/modcheck": ("clockgate", "helpers", "quiet_site"),
+    "rimflow": ("build_match", "driver_lock", "game_lock", "game_names", "host_guard", "live_kinds", "loaded_build",
+                "raid_pause", "scene_judge", "scene_verdicts", "test_process"),
+    "bridgetools": ("companion_identity",),
+}
+MOD_BUILD_DIRS = ("Source", "About", "Assemblies", "Defs", "Languages", "Patches", "Textures", "Sounds")
 
 
-def not_ledger(porcelain):
-    """git status --porcelain less the scene ledger and the mod ledger (ledger/) of any mod: the judge appends that file at the end of an accept run
-    (scene_judge.ledger_append), so it is no change to what the scene ran on, and a line left by the last run is no
-    reason to refuse the next one."""
-    return "\n".join(r for r in (porcelain or "").split("\n") if r.strip() and not LEDGER_LINE.match(r) and not MOD_LEDGER_LINE.match(r))
+def _linked_build_inputs(git, commit, roots):
+    if not roots:
+        return set()
+    files = _git_read(git, "ls-tree", "-rz", "--name-only", commit, "--", *roots)
+    paths = set()
+    for stamp in files.split("\0"):
+        if not stamp.endswith(".dll.srchash") or "/Assemblies/" not in stamp:
+            continue
+        content = _git_read(git, "show", commit + ":" + stamp)
+        header, _, inputs = content.partition("\n")
+        if not header.startswith("# project:"):
+            continue
+        project = "src/" + header.split(":", 1)[1].strip().replace("\\", "/")
+        paths.add(project)
+        base = posixpath.dirname(project)
+        for line in inputs.splitlines():
+            digest, _, filename = line.partition(" ")
+            if re.fullmatch(r"[0-9a-fA-F]{64}", digest) and filename:
+                path = posixpath.normpath(posixpath.join(base, filename.replace("\\", "/")))
+                if path.startswith("src/"):
+                    paths.add(path)
+    return paths
 
 
-def check_accept(script, repo, git):
-    """-> the commit hash. Refuses TREE_NOT_CLEAN, SCRIPT_NOT_IN_REPO, IMPORTS_OLD_LAYER; nothing is run."""
+def accept_paths(rel, imports, both_ways, git, commit):
+    """Git pathspecs for the committed script and the repository inputs it can exercise."""
+    parts = rel.split("/")
+    paths = set(imports)
+    paths.add(rel)
+    paths.add("infrastructure/state/CANONICAL_SAVE.md")
+    directory = "/".join(parts[:-1])
+    # Scripts can load siblings by filename, as Ignition's surface loads its extension modules.
+    shared = {"src/RimMandrake/" + name for name in SCENE_TOOLS}
+    if directory and directory not in shared and not (len(parts) == 4 and parts[0] == "src" and parts[1] in SOURCE_TIERS):
+        paths.add(directory)
+    for folder, modules in SCENE_TOOLS.items():
+        paths.update("src/RimMandrake/%s/%s.py" % (folder, module) for module in modules)
+
+    roots = []
+    if parts[:2] == ["design", "concepts"] and len(parts) > 3:
+        roots = ["src/%s/%s" % (tier, parts[2]) for tier in SOURCE_TIERS]
+    elif len(parts) > 3 and parts[0] == "src" and parts[1] in SOURCE_TIERS and "/".join(parts[:3]) not in shared:
+        roots = ["/".join(parts[:3])]
+    for root in roots:
+        paths.update(root + "/" + name for name in (*MOD_BUILD_DIRS, "LoadFolders.xml"))
+    if roots:
+        paths.update(_linked_build_inputs(git, commit, roots))
+        paths.update(("src/Directory.Build.props", "src/Directory.Build.targets",
+                      "src/RimMandrake/Biomes.compose.json",
+                      "design/concepts/%s/version/small_list.json" % parts[2]))
+    if both_ways:
+        paths.update("src/RimMandrake/Utils/%s.py" % name for name in ("scene_mutants", "scene_compare"))
+        paths.update("design/concepts/%s/version/%s.json" % (parts[2], name) for name in ("mutants", "locked_bars"))
+    return (
+        *(":(top,literal)" + path for path in sorted(paths)),
+        *(":(top,glob)src/RimMandrake/bridgetools/JawaBench.BridgeTools/**/*" + suffix
+          for suffix in (".cs", ".csproj", ".props", ".targets")),
+        *(":(top,glob)" + root + "/**/" + name + "/**" for root in roots for name in MOD_BUILD_DIRS),
+        ":(top,exclude,glob)design/concepts/*/ledger/**",
+        ":(top,exclude,glob)design/concepts/*/version/scene_runs.jsonl",
+    )
+
+
+def _git_read(git, *args):
+    rc, out = git(*args)
+    if rc:
+        raise Fault("COULD_NOT_LOOK", detail="git %s: %s" % (args[0], out.strip()))
+    return out.strip("\n")
+
+
+def _accept_changes(git, commit, paths):
+    dirty = _git_read(git, "status", "--porcelain", "--no-renames", "--untracked-files=all", "--", *paths)
+    if dirty:
+        return dirty
+    return _git_read(git, "diff", "--no-ext-diff", "--no-renames", "--name-only", commit, "--", *paths)
+
+
+def _require_same_inputs(git, commit, paths):
+    changed = _accept_changes(git, commit, paths)
+    if changed:
+        raise Fault("SCENE_INPUTS_CHANGED", detail="The scene inputs changed during the run, so the run has no identity: %s"
+                    % changed.splitlines()[0].strip())
+
+
+def prepare_accept(script, repo, git, both_ways=False):
+    """Check the script and its inputs. Return the starting commit and the pathspecs for the run."""
+    repo = os.path.abspath(repo)
     full = os.path.abspath(script)
     if not os.path.isfile(full):
         raise Refused("SCRIPT_NOT_IN_REPO", "no file %s" % full)
     rel = os.path.relpath(full, repo).replace("\\", "/") if os.path.splitdrive(full)[0].lower() == os.path.splitdrive(repo)[0].lower() else ".."
-    if rel.startswith(".."):
+    if rel == ".." or rel.startswith("../"):
         raise Refused("SCRIPT_NOT_IN_REPO", "%s is outside %s: a run that counts has one commit" % (full, repo))
-    rc, out = git("ls-files", "--error-unmatch", "--", rel)
+    rc, out = git("ls-files", "--error-unmatch", "--", ":(top,literal)" + rel)
     if rc != 0:
         rc2, out2 = git("rev-parse", "--is-inside-work-tree")
         if rc2 != 0:
             raise Fault("COULD_NOT_LOOK", detail="git could not read the tree: %s" % out2.strip())
         raise Refused("SCRIPT_NOT_IN_REPO", "%s is not committed: commit it, then accept" % rel)
-    rc, out = git("status", "--porcelain", "--untracked-files=all")
-    if rc != 0:
-        raise Fault("COULD_NOT_LOOK", detail="git status: %s" % out.strip())
-    out = not_ledger(out)
+    commit = _git_read(git, "rev-parse", "HEAD").strip()
+    if not commit:
+        raise Fault("COULD_NOT_LOOK", detail="git rev-parse HEAD gave no commit")
+    # Read the script only after checking its own path, so a dirty script with broken syntax is still a dirty-input refusal.
+    out = _accept_changes(git, commit, (":(top,literal)" + rel,))
+    if out:
+        raise Refused("TREE_NOT_CLEAN", "%s differs from the starting commit. Commit it, then accept" % rel)
+    imports, old, unreadable = scene_imports(full, repo)
+    paths = accept_paths(rel, (os.path.relpath(f, repo).replace("\\", "/") for f in imports), both_ways, git, commit)
+    out = _accept_changes(git, commit, paths)
     if out.strip():
         rows = out.strip("\n").split("\n")
         raise Refused("TREE_NOT_CLEAN", "%d path(s) differ from the commit: %s%s. Commit or remove them, then accept" % (
             len(rows), "; ".join(r.strip() for r in rows[:5]), " ..." if len(rows) > 5 else ""))
-    old = old_imports(full, repo)
     if old:
         raise Refused("IMPORTS_OLD_LAYER", "; ".join("%s imports %s" % (os.path.relpath(f, repo), m) for f, m in old) +
                       ". A scene imports scene only; a scene of a mod that already passed keeps its old script and is not accepted again")
-    rc, out = git("rev-parse", "HEAD")
-    if rc != 0 or not out.strip():
-        raise Fault("COULD_NOT_LOOK", detail="git rev-parse HEAD: %s" % out.strip())
-    return out.strip()
+    if unreadable:
+        raise Fault("COULD_NOT_LOOK", detail="scene imports: " + unreadable[0])
+    return commit, paths
+
+
+def check_accept(script, repo, git):
+    """Check the committed inputs and return their starting commit."""
+    return prepare_accept(script, repo, git)[0]
 
 
 def _judge_module():
@@ -1302,7 +1409,13 @@ def _judge_module():
 def judge(run_dir, rejudge=False, checks=None):
     """Read a kept run from disk and return its verdict. checks: the scene's own check rows, computed after its session
     ([{"id", "verdict": PASS|FAIL|INVALID, "text"}]); a FAIL row makes the run no SUCCESS (scene_contracts/judge.md)."""
-    return _judge_module().judge(run_dir, rejudge, checks=checks)
+    result = _judge_module().judge(run_dir, rejudge, checks=checks)
+    acceptance = LAUNCH.get("acceptance")
+    if acceptance is not None and not rejudge:
+        folder = os.path.realpath(run_dir)
+        if folder in acceptance["folders"]:
+            acceptance["judged"].add(folder)
+    return result
 
 
 def plant():
@@ -1311,18 +1424,24 @@ def plant():
     return LAUNCH.get("plant")
 
 
-def accept(script, plant_=None, extra=None, game=None):
+def accept(script, plant_=None, extra=None, game=None, identity=None):
     """Run a committed script as an acceptance run. extra: what scene.py both-ways gives a red run (its overlay, the green run's
     random states). -> exit code."""
     import runpy
     import scene_world
     W = _world()
     repo = getattr(W, "repo", None) or scene_world.REPO
-    commit = check_accept(script, repo, W.git)
+    if identity is None:
+        commit, paths = prepare_accept(script, repo, W.git)
+    else:
+        commit, paths = identity
+        _require_same_inputs(W.git, commit, paths)
     extra = extra or {}
     if game is not None:
         _game_key(game)                       # an unknown name is refused before the script runs
-    LAUNCH.update(mode="accept", plant=plant_, game=game, commit=commit, script=os.path.relpath(os.path.abspath(script), repo).replace("\\", "/"),
+    acceptance = {"folders": {}, "judged": set()}
+    previous_acceptance = LAUNCH.get("acceptance")
+    LAUNCH.update(mode="accept", acceptance=acceptance, plant=plant_, game=game, commit=commit, script=os.path.relpath(os.path.abspath(script), repo).replace("\\", "/"),
                   overlay=extra.get("overlay"), rands=list(extra.get("rands") or []))
     old_in, sys.stdin = sys.stdin, _file(os.devnull)
     print("ACCEPT %s at %s" % (LAUNCH["script"], commit[:12]), flush=True)
@@ -1339,11 +1458,12 @@ def accept(script, plant_=None, extra=None, game=None):
     finally:
         sys.stdin.close()
         sys.stdin = old_in
-        LAUNCH.update(game=None, overlay=None, rands=[], plant=None)
-    _rc, after = W.git("rev-parse", "HEAD")
-    _rc2, dirty = W.git("status", "--porcelain", "--untracked-files=all")
-    if after.strip() != commit or not_ledger(dirty).strip():
-        word, rc = word + "; THE TREE CHANGED DURING THE RUN, so the run has no identity", max(rc, 1)
+        LAUNCH.update(game=None, overlay=None, rands=[], plant=None, acceptance=previous_acceptance)
+    _require_same_inputs(W.git, commit, paths)
+    for folder, session in acceptance["folders"].items():
+        W.save(os.path.join(folder, "identity_confirmed"), session)
+        if folder in acceptance["judged"]:
+            _judge_module().judge(folder)
     print("ACCEPT %s: %s. For a kept run, use scene.py judge." % (LAUNCH["script"], word), flush=True)
     return rc
 

@@ -253,14 +253,29 @@ def t_a_kept_run_is_read_from_the_judge_verdict():
     with tempfile.TemporaryDirectory() as d:
         with open(os.path.join(d, "run.json"), "w") as f:
             json.dump({"session": "scn_1", "fixture": FIX}, f)
-        with open(os.path.join(d, "trace_run_1.jsonl"), "w") as f:
-            f.write("\n".join(json.dumps(r) for r in trace((0, 1, 1))))
+        with open(os.path.join(d, "receipts.jsonl"), "w") as f:
+            for request in ("run_9", "run_1"):
+                f.write(json.dumps({"entry": {"name": "s.run", "request": request}}) + "\n")
+        for request, rand in (("run_9", "17"), ("run_1", "42")):
+            rows = trace((0, 1, 1))
+            rows[0]["rand"] = rand
+            with open(os.path.join(d, "trace_%s.jsonl" % request), "w") as f:
+                f.write("\n".join(json.dumps(r) for r in rows))
         v = SJ.Verdict("MOD FAILURE", 8, {"condition": "success", "tick": 1002, "observed": []}, {"exposure": True}, False,
                        {"entry": {"request": "run_1"}})
         got = M._side(d, v)
+        with open(os.path.join(d, "trace_run_9.jsonl"), "w") as f:
+            f.write(json.dumps({"rec": "end"}) + "\n")
+        try:
+            M._side(d, v)
+        except M.Refused as error:
+            assert error.name == "TRACE_ORDER_UNREADABLE", error
+        else:
+            raise AssertionError("replayed a trace with no opening record")
     assert got["run"] == "scn_1:run_1" and got["fixture"] == FIX, got
     assert got["verdict"]["outcome"] == "MOD FAILURE" and got["verdict"]["failed"] == {"condition": "success", "tick": 1002, "observed": []}, got
-    assert got["verdict"]["counts_for_bar"] is False and got["rands"] == ["42"], got
+    assert got["verdict"]["counts_for_bar"] is False and got["rands"] == ["17", "42"], got
+    assert got["rows"][0]["rand"] == "42", got
     import scene
     from unittest.mock import patch
     with tempfile.TemporaryDirectory() as d:
@@ -268,13 +283,14 @@ def t_a_kept_run_is_read_from_the_judge_verdict():
             json.dump({"session": "scn_2", "fixture": FIX}, f)
         script = os.path.join(M.REPO, "src", "RimMandrake", "ExplosiveKnockback", "proof", "scene_storeroom_pit.py")
 
-        def aborted_accept(_s, _p=None, extra=None):
+        def aborted_accept(_s, _p=None, extra=None, identity=None):
             scene.LAUNCH["run_dirs"] = [d]
             return 1
 
         with patch.object(M, "load", return_value=good_list()), \
                 patch.object(M, "known_bars", return_value=({"carried_thing_own_arc"}, None)), \
                 patch.object(M, "draw", return_value=LIVE), \
+                patch.object(scene, "prepare_accept", return_value=("test-build", ())), \
                 patch.object(scene, "accept", side_effect=aborted_accept):
             assert M.run_live(script) == 2
 

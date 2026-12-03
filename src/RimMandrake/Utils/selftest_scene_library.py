@@ -420,6 +420,13 @@ def test_accept_refuses_a_dirty_tree_and_an_older_layer():
     for n in ("old.py", "old2.py", "old3.py", "old4.py"):
         refused("IMPORTS_OLD_LAYER", scene.check_accept, p(n), d, git)
     must(scene.check_accept(p("near.py"), d, git) == head, "a scene's own helpers.py is no older layer")
+
+    def unreadable_git(*args):
+        if args[0] == "status":
+            return 128, "index unreadable"
+        return git(*args)
+
+    faulted("COULD_NOT_LOOK", scene.check_accept, p("good.py"), d, unreadable_git)
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         rc = scene.main(["accept", p("good.py")])
@@ -465,43 +472,46 @@ def test_accept_game_names_the_free_game_over_the_script_default():
 def test_accept_ignores_the_mod_ledger_a_lease_renews():
     """ExplosiveKnockback 0.2.0 visit 2: the live driver holds the mod ledger, and its lease program appends lease.renew to
     design/concepts/<Mod>/ledger/HOLDER.<run>.jsonl and rewrites ledger/views/ every 20 minutes, so all nine accepts were
-    refused TREE_NOT_CLEAN. The mod ledger is no input of a scene; code, scenes and the test table stay counted."""
-    st = "\n".join([" M design/concepts/ExplosiveKnockback/ledger/HOLDER.run-1795670288.jsonl",
-                     " M design/concepts/ExplosiveKnockback/ledger/views/state.json",
-                     "?? design/concepts/ExplosiveKnockback/ledger/views/closed_0.2.0.md",
-                     " M design/concepts/ExplosiveKnockback/version/scene_runs.jsonl",
-                     " M design/concepts/ExplosiveKnockback/version/test_table.json",
-                     " M src/RimMandrake/ExplosiveKnockback/proof/scene_blast_show.py",
-                     " M design/concepts/ExplosiveKnockback/ledger_notes.md"])
-    left = scene.not_ledger(st).split("\n")
-    must(left == [" M design/concepts/ExplosiveKnockback/version/test_table.json",
-                  " M src/RimMandrake/ExplosiveKnockback/proof/scene_blast_show.py",
-                  " M design/concepts/ExplosiveKnockback/ledger_notes.md"], "left: %s" % left)
+    refused TREE_NOT_CLEAN."""
+    concept = "design/concepts/WMod/"
+    script = concept + "version/scene.py"
+    ledger = concept + "ledger/HOLDER.run.jsonl"
+    runs = concept + "version/scene_runs.jsonl"
+    d, git = _tree({script: GOOD, ledger: "{}\n", runs: "{}\n"})
+    head = git("rev-parse", "HEAD")[1].strip()
+    for path in (ledger, runs):
+        with open(os.path.join(d, path), "a") as f:
+            f.write("{}\n")
+    must(scene.check_accept(os.path.join(d, script), d, git) == head, "a ledger update refused accept")
+    with open(os.path.join(d, script), "a") as f:
+        f.write("# edited\n")
+    refused("TREE_NOT_CLEAN", scene.check_accept, os.path.join(d, script), d, git)
 
 
 t_accept_ignores_the_mod_ledger = test_accept_ignores_the_mod_ledger_a_lease_renews
 
 
 LEDGER_WRITER = ("import os, scene\nwith scene.open('ArchSmall') as s:\n    print('RAN', s.run(until=20, limit=200).receipt.commit)\n"
-                 "v = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'design', 'concepts', 'WMod', 'version')\n"
+                 "v = os.path.dirname(os.path.abspath(__file__))\n"
                  "os.makedirs(v, exist_ok=True)\nopen(os.path.join(v, 'scene_runs.jsonl'), 'a').write('{}\\n')\n")
 
 
 def test_accept_keeps_its_identity_when_the_judge_appends_the_scene_ledger():
     # the judge appends the mod's scene ledger (scene_runs.jsonl) at the end of an accept run; the run then read
     # "THE TREE CHANGED DURING THE RUN" and the next accept was refused TREE_NOT_CLEAN (2026-11-24, ArchSmall)
-    d, git = _tree({"s/good.py": GOOD, "s/ledger.py": LEDGER_WRITER})
+    version = "design/concepts/WMod/version"
+    d, git = _tree({version + "/good.py": GOOD, version + "/ledger.py": LEDGER_WRITER})
     W = world()
     W.repo, W.git = d, git
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
-        rc = scene.main(["accept", os.path.join(d, "s", "ledger.py")])
+        rc = scene.main(["accept", os.path.join(d, version, "ledger.py")])
     must(rc == 0 and "TREE CHANGED" not in out.getvalue(), "the judge's ledger line cost the run its identity: %s" % out.getvalue()[-300:])
     head = git("rev-parse", "HEAD")[1].strip()
-    must(scene.check_accept(os.path.join(d, "s", "good.py"), d, git) == head, "a ledger line left by the last run refused the next accept")
-    with open(os.path.join(d, "s", "extra.txt"), "w") as f:
+    must(scene.check_accept(os.path.join(d, version, "good.py"), d, git) == head, "a ledger line left by the last run refused the next accept")
+    with open(os.path.join(d, version, "extra.txt"), "w") as f:
         f.write("x")
-    refused("TREE_NOT_CLEAN", scene.check_accept, os.path.join(d, "s", "good.py"), d, git)
+    refused("TREE_NOT_CLEAN", scene.check_accept, os.path.join(d, version, "good.py"), d, git)
 
 
 def test_explore_run_is_explored():

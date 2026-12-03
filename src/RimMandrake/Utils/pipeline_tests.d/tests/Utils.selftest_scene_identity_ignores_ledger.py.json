@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scene_identity_ignores_ledger.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/scene*.py",
+    "design/specs/2026-12-03-scene-run-identity/boundary.md"
+  ]
+}

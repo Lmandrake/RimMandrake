@@ -79,10 +79,11 @@ has a test of its name in `src/RimMandrake/Utils/selftest_scene_library.py`, aga
 - **raw-arguments-are-recorded-before-the-call.** A raw marker carries the tool name and full argument JSON. A marker
   failure appears in `could_not_look` (`test_raw_batch_arguments_are_in_the_trace`).
 - **an-undeclared-tool-is-changing.** Only a description that begins with READ ONLY is read-only; `jawa/static_call` never.
-- **accept-needs-one-identity.** It refuses a tree that is not clean, a script outside the repo and a script that imports an
-  older layer, in the script or in a module of the repo that it imports. A tree that could not be read is its own answer.
-- **accept-ignores-the-mod-ledger.** The clean-tree test of `accept` leaves out each mod's `design/concepts/<Mod>/ledger/`
-  folder, which a holder's lease program rewrites while the run lasts; code, scenes and the test table stay counted
+- **accept-needs-one-identity.** It refuses dirty scene inputs, a script outside the repo and a script that imports an
+  older layer, in the script or in a module of the repo that it imports. An unreadable comparison is its own answer.
+  The input scope is in `design/specs/2026-12-03-scene-run-identity/boundary.md`.
+- **accept-ignores-the-mod-ledger.** The input comparison leaves out each mod's `design/concepts/<Mod>/ledger/`
+  folder, which a holder's lease program rewrites while the run lasts
   (`test_accept_ignores_the_mod_ledger_a_lease_renews`).
 - **accept-game-names-the-free-game.** `scene.py accept <script> --game <name>` runs the script on the named game, over the
   game its source names; an unknown name is refused before the script runs; without `--game` the script's own game stands, and

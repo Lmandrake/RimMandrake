@@ -39,7 +39,7 @@ cannot leave them out. `scene.contract` touches no game: its `game` and `build` 
 | `hands` | each bridge tool that was called, with the number of calls |
 | `could_not_look` | each thing the name could not read or check, with the cause. `[]` means everything was looked at |
 | `stamps` | `[]`, or `EXPLORED`, or `TUNED <overlay name and hash>` |
-| `commit` | the commit of the clean tree when `scene.py accept` started the run; else it says that it did not |
+| `commit` | the commit whose inputs `scene.py accept` started with |
 
 **Four different answers stay apart.** A value is `0` only when zero was measured. `[]` means looked and found none. A
 value that could not be read has a state (`gone`, `unbound`, `error`) and no number. A failure names its cause.
@@ -59,7 +59,7 @@ changing raw call belongs to the **game process**, not to the session:
   marked. A restart does not clean a marked save;
 - putting a value back does not remove the mark.
 Today the game process holds the mark of a changing raw call. A save does not carry a mark yet (the tuning tickets build it), and
-`scene.open` says so in `could_not_look` after it loads a save. A marked run counts for no bar. Only `scene.py accept <script>`, from a clean tree, in an unmarked process, on a fresh
+`scene.open` says so in `could_not_look` after it loads a save. A marked run counts for no bar. Only `scene.py accept <script>`, with clean inputs, in an unmarked process, on a fresh
 map or an unmarked fixture, makes a run that can count.
 
 **A planted fault.** `scene.py accept <script> --plant <name>` sets `scene.plant()` to the name. The script plants that fault

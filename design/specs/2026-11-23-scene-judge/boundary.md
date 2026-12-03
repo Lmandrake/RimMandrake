@@ -31,7 +31,10 @@ up to and including the spoiler's tick. A mod's advisory records provide no cond
 
 - **classifier-rows.** The nine rows decide in order, with observed values beside the failed condition. The
   receipts must establish the build, game, session, tick span and stamps. Bar credit requires an accepted,
-  unstamped SUCCESS on an identified commit.
+  unstamped SUCCESS on an identified commit. During acceptance, the judge keeps supplied check rows and returns a
+  provisional outcome without bar credit, a verdict file or a ledger line. When acceptance confirms the inputs,
+  it keeps the verdicts requested through `scene.judge`. A run whose identity stays unconfirmed remains
+  provisional when judged from disk. Kept runs from before this check retain their original treatment.
 - **no-closing-record.** The envelope needs a `scene_trace_v1` opening and a paused close on the end tick,
   with consistent run, row numbers, sequence, ticks, phases and track labels. An empty trace gives COULD NOT LOOK.
 - **dropped-span.** Loss in the window cannot prove a zero or a forbidden effect's absence.
