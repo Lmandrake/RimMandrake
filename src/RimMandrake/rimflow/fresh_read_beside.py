@@ -138,13 +138,7 @@ def repair_covered_paths(store, sha):
 def completed(store, sha, paths=None):
     if not SHA.fullmatch(sha or ""):
         return False
-    if paths is not None:
-        try:
-            want = {clean_rel(p) for p in paths}
-        except judge.Refused:
-            return False
-    else:
-        want = None
+    want = {clean_rel(p) for p in paths} if paths is not None else None
     covered = repair_covered_paths(store, sha)
     for _, record, repaired in decisions_at(store, sha):
         covered.update(p for p, verdict in record["decisions"].items() if verdict["decision"] == "PASS" or repaired)

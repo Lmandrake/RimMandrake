@@ -459,6 +459,8 @@ class ReaderTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(FR.read_published(self.root, self.sha, ["./code.py", abs_code]), 0)
             with self.assertRaises(self.module.judge.Refused):
+                self.module.completed(self.store, self.sha, ["../outside.py"])
+            with self.assertRaises(self.module.judge.Refused):
                 FR.read_published(self.root, self.sha, [str(self.root.parent / "outside.py")])
 
     def test_mod_concept_checks_receive_version_inputs_in_packet(self):

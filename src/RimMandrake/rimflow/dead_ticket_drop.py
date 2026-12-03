@@ -193,8 +193,9 @@ def _parse_refs_block(prose):
             m = REF_LINE_RX.match(s)
             if m:
                 k = m.group(1).lower()
-                v = (m.group(2) or m.group(3) or m.group(4) or m.group(5) or "").strip()
-                if v.endswith("(auto)"):
+                raw_v = m.group(2) or m.group(3) or m.group(4) or m.group(5)
+                v = raw_v.strip() if raw_v else None
+                if v and v.endswith("(auto)"):
                     v = v[: -len("(auto)")].strip()
                 if k == "new" and v:
                     has_new_ref = True
