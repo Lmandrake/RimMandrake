@@ -112,7 +112,13 @@ def main(argv):
             cause = (name, "account held" if not account[0] else "account ok", host, ir["key"])
             wrong.setdefault(cause, "load %g, %d live, pool %s: %s %s: %s" % (load, n_live, pool, t["item"],
                                                                              t["gate"], t["why"]))
-    ok = True
+    # A silent alarm would satisfy every cell in the grid.
+    rows = [{"item": "A", "decision": "slots_full"}]
+    facts = {"items": {"A": ticket()}, "runs": {}, "load": LOADS[0], "cores": 14}
+    ir, _tell = LD.idle_room(None, rows, [], base, facts, {"A": NOW - 3600}, NOW)
+    ok = ir["n"] == 1 and ir["tickets"][0]["item"] == "A"
+    print(("%s  the alarm counts a held ticket beside free room" % ("ok  " if ok else "FAIL")))
+
     # a grid that holds nothing at a room gate would prove nothing
     if held < 100:
         print("FAIL the grid reaches the room gates (%d held rows in %d cells)" % (held, cells))
