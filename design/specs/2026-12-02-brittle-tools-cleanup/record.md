@@ -262,3 +262,11 @@ Fixed: 0df1f0d9327
 - **Act then:** The Conductor launched one run that trims the disk and makes "no room" a wait (`RIMMANDRAKE_TRIM_STEVEDESKTOP_WORK_DISK_NINE_RUNS_FILL_IT`).
 - **Tools:** `list_dispatch.py` (`host_room`, `pool_more`), `rm-pool-room.timer`, `scratch_clone.py`.
 
+### An alarm recites an old refusal after the work moved on
+
+- **Form:** A lane that cannot close a ticket raises it with the oldest refusal on the ticket, not with what is left now, so the reader is sent to repair a cause that later work already settled.
+- **Seen:** 2026-12-02, 10:16 PM PST. The ticket lane raised `KIT_ART_INSTALL_FISHED_FROM_THE_WORKERS` with a bundle refusal of 2026-11-26 ("every one of the 10 kit lines is content of a held mod"). Nine of the ten lines were installed on 2026-12-02 (55369b65c2); one part was left, and it waits for a live run on a held mod. MEASURED by `rimflow show` of the ticket.
+- **Cost:** One `NEEDS CONDUCTOR` line and a hand read of the ticket's history to find the real state.
+- **Act then:** The Conductor parked the ticket on the hold that its last part waits for (`rimflow block --kind owner`).
+- **Tools:** `list_dispatch.py` (the "not recovered" text of a NEEDS CONDUCTOR line), work bundle refusals.
+

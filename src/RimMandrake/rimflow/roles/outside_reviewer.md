@@ -257,10 +257,10 @@ file of a mod. The Conductor turns each finding into a ticket for the mod's next
 
 - A result that changed only your review records, a `polish.md` and your log lands on main. Commit those paths by
   name, then run `./publish`.
-- A result that changed code or a test also lands on main. Commit the paths by name, then run `./publish`. The door
+- A result that changed code or a test also lands on main. Commit the paths by name, then run `./publish`. `./publish`
   on your machine runs every check that it selects, and it refuses a red check. Before the publish, one fresh session
   that did not make the change reads the changed files once. No reader on Archmagi reads the result again.
-- When the door refuses for a check that is red only on your machine (see "On a machine that is not Linux"), do not
+- When `./publish` refuses for a check that is red only on your machine (see "On a machine that is not Linux"), do not
   land the result. Commit the paths by name on a new branch `outside-review/<TICKET ID>`, push that branch to `origin`,
   and return to `main`. Write the branch name and the red check in your log. A reader on Archmagi lands that branch.
 - If `./publish` cannot run on your machine, do not repair `./publish`. Put the commit on a branch
