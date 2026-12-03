@@ -36,8 +36,9 @@ beside the result.
 - ⚠️ **`rimworld/get_debug_action`'s `on` field lags the live `Verse.DebugSettings` value.** Measured 2026-12-02 on
   ArchSmall: with a calm profile armed, `jawa/debug_settings action=list` read `enableStoryteller` false while
   `get_debug_action path="Settings\\Enable Storyteller"` read `on: true`, and after the profile left it read `false`
-  while the field was true. Read a debug switch with `jawa/debug_settings` (TEST only). Under CAMPAIGN no bridge reader
-  of the switch is allowed, so a CAMPAIGN reading of it is UNMEASURED.
+  while the field was true. Read a debug switch with `jawa/debug_settings`. The companion refuses that tool in its
+  CAMPAIGN profile (a canonical save is loaded) and allows it in its TEST profile (any other game). On a canonical save,
+  no bridge reader of the switch is allowed, so a reading of it there is UNMEASURED.
 - ⚠️ **`python.exe` emits CRLF.** A value captured into a shell variable is `"PRESENT\r"`. Then every
   `[ "$X" = "PRESENT" ]` fails, and a clean result records as a failure. Pipe the value through `tr -d '\r\n'`.
 - ⚠️ **`grep -c` prints `0` AND exits 1 on no match**, so `$(grep -c … || echo 0)` emits **two** lines. Every count
