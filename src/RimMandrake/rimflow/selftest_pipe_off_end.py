@@ -5,9 +5,11 @@ pipe_off_end.py; seen failing on the base (the module absent, `pipe off` without
 
     python3 src/RimMandrake/rimflow/selftest_pipe_off_end.py
 """
+import atexit
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 from types import SimpleNamespace as NS
@@ -19,11 +21,13 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils"), os.path.join
         sys.path.insert(0, _p)
 sys.dont_write_bytecode = True
 os.environ["RM_UNDER_SELFTEST"] = "1"
+TMP = tempfile.mkdtemp(prefix="selftest_pipe_off_end_")
+atexit.register(shutil.rmtree, TMP, True)
 NOW = 1_800_000_000.0
 
 
 def fresh():
-    d = tempfile.mkdtemp(prefix="poe_")
+    d = tempfile.mkdtemp(prefix="poe_", dir=TMP)
     os.environ["RM_CONTROL_DB"] = os.path.join(d, "control.db")
     import control as C
     C.init(os.environ["RM_CONTROL_DB"])
@@ -36,7 +40,7 @@ def E():
 
 
 def concepts(mod, verdict):
-    root = tempfile.mkdtemp(prefix="poe_concepts_")
+    root = tempfile.mkdtemp(prefix="poe_concepts_", dir=TMP)
     d = os.path.join(root, mod, "version", "in_game")
     os.makedirs(d)
     with open(os.path.join(d, "readiness_visit_3_20261120.md"), "w") as f:
@@ -102,17 +106,19 @@ def t_an_unread_end_lifts_nothing():
     C.switch("item:B", True, "x", extra={"end": {"kind": "closed", "item": "NOT_FILED"}})
     C.switch("item:C", True, "x", extra={"end": {"kind": "cmd", "cmd": "exit 2"}})
     C.switch("item:D", True, "x", extra={"end": {"kind": "closed", "item": "A"}})
-    out = E().sweep(apply=True, now=NOW, root=tempfile.mkdtemp(), items=items(A="doing"))
+    out = E().sweep(apply=True, now=NOW, root=tempfile.mkdtemp(dir=TMP), items=items(A="doing"))
     by = {r["scope"]: r for r in out}
     assert len(C.switches()) == 4, "an unread condition lifted an off"
     for s in ("mod:GSS", "item:B", "item:C"):
         assert by[s]["reading"].startswith("could not look"), by[s]
     assert by["item:D"]["reading"].startswith("false"), by["item:D"]
     C.switch("item:F", True, "x", extra=None)
-    C._q  # the store stays readable
+    assert len(C._q("SELECT scope FROM switches")) == 5, "the store stays readable with extra=None"
     bad = E().check(E()._end_of({"extra": "{not json"}))
     assert bad[0] is None and bad[1].startswith("could not look"), bad
-    out = E().sweep(apply=True, now=NOW, root=tempfile.mkdtemp(), items=None)
+    out = E().sweep(apply=True, now=NOW, root=tempfile.mkdtemp(dir=TMP), items=None)
+    by2 = {r["scope"]: r for r in out}
+    assert by2["item:F"]["end"] is None and not by2["item:F"].get("lifted") and len(C.switches()) == 5, by2["item:F"]
     assert all(r["reading"].startswith("could not look") for r in out if r["end"] and r["end"]["kind"] == "closed")
 
 
@@ -120,7 +126,7 @@ def t_his_holds_are_never_touched():
     C, _ = fresh()
     C.switch("mod:GSS", True, "his hold: x", layer="owner", said="hold it", extra={"end": {"kind": "cmd", "cmd": "true"}})
     C.switch("mod:FW", True, "he ordered it", owner_said="switch FlowWorks off", extra={"end": {"kind": "cmd", "cmd": "true"}})
-    out = E().sweep(apply=True, now=NOW, root=tempfile.mkdtemp(), items={})
+    out = E().sweep(apply=True, now=NOW, root=tempfile.mkdtemp(dir=TMP), items={})
     assert len(C.switches()) == 2 and not any(r.get("lifted") for r in out), out
     assert all("his" in r["reading"] for r in out), out
 
@@ -141,7 +147,7 @@ def t_every_off_shows_its_reason_age_and_end():
     C, _ = fresh()
     C.switch("mod:GSS", True, "readiness is not READY", now=NOW - 50 * 3600, extra={"end": {"kind": "ready", "mod": "GSS"}})
     C.switch("stage:6", True, "a broken stage", now=NOW - 3 * 3600)
-    rows = E().rows(now=NOW, root=tempfile.mkdtemp(), items={})
+    rows = E().rows(now=NOW, root=tempfile.mkdtemp(dir=TMP), items={})
     by = {r["scope"]: r for r in rows}
     assert by["mod:GSS"]["age"] == "2d" and by["mod:GSS"]["why"] == "readiness is not READY", by
     assert by["stage:6"]["end_text"] == "none set" and by["stage:6"]["age"] == "3h", by
