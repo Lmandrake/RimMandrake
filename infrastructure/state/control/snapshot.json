@@ -3,7 +3,7 @@
   "Ignition"
  ],
  "all_switches": [],
- "last_act_at": 1796334750.9804928,
+ "last_act_at": 1796335411.035685,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -137,10 +137,10 @@
    "store": true
   }
  },
- "rev": 586,
+ "rev": 588,
  "schema": 1,
- "sent_at": 1796334805.618554,
- "sent_at_utc": "2026-12-03T21:53:25Z",
+ "sent_at": 1796335705.6254952,
+ "sent_at_utc": "2026-12-03T22:08:25Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -653,6 +653,16 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_000588",
+   "at_pacific": "2026-12-03 02:03:31 PM PST",
+   "date": "2026-12-03",
+   "layer": "control",
+   "said": null,
+   "scope": "game:a",
+   "until": null,
+   "why": "Steam replaced ArchBig's install with RimWorld 1.7.5028 at 1:38 PM PST 2026-12-03; every mod and tool of ours is made for 1.6, so no run starts on, deploys to or launches ArchBig until the owner decides 1.6 or 1.7 for it; in-game work goes to ArchSmall (1.6.4871); item RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG"
+  },
   {
    "act": "ct_000571",
    "at_pacific": "2026-12-02 09:51:09 PM PST",
