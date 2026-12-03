@@ -156,12 +156,7 @@ def main():
         R = L.Run(rb, a.out)
         R.required_rows = ROWS
         R.rows = list(prior)
-        mi = R.call("jawa/map_info")
-        size = mi.get("size") or mi.get("mapSize") or {}
-        try:
-            cx, cz = int(size.get("x")) // 2, int(size.get("z")) // 2
-        except (TypeError, ValueError, AttributeError):
-            cx = cz = 125
+        cx, cz = L.map_centre(R.call("jawa/map_info"))
         # away from the runner's probe cells (centre +-20) and its two corpses
         footprint(R, [(cx - 30, cz + 30), (cx, cz + 30), (cx + 30, cz + 30)])
         R.save()

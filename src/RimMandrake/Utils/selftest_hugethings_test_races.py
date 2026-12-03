@@ -377,6 +377,10 @@ def footprint_row():
     check("runner map_centre reads jawa/map_info sizeX/sizeZ",
           hasattr(L, "map_centre") and L.map_centre({"success": True, "sizeX": 150, "sizeZ": 200}) == (75, 100)
           and L.map_centre({"size": {"x": 250, "z": 250}}) == (125, 125) and L.map_centre({}) == (125, 125))
+    wrapper_src = open(os.path.join(ROOT, "src", "RimMandrake", "HugeThings", "northstar", "test_titan_footprint_live.py"),
+                       encoding="utf-8").read()
+    check("wrapper uses L.map_centre for jawa/map_info sizeX/sizeZ",
+          "L.map_centre(" in wrapper_src and 'size.get("x")' not in wrapper_src)
 
 
 def no_bridge_no_verdict():
