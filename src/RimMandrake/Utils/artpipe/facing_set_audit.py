@@ -156,10 +156,12 @@ def main(argv):
             return 2
         stem = args[1]
         stem_path = Path(stem)
+        is_directory = stem_path.is_dir()
         paths = []
         for f in ("north", "south", "east", "west"):
-            hits = sorted(stem_path.glob(f"*{f}*.png")) if stem_path.is_dir() else []
-            if not hits:
+            if is_directory:
+                hits = sorted(stem_path.glob(f"*{f}*.png"))
+            else:
                 hits = sorted(Path(p) for p in glob.glob(f"{stem}*{f}*.png"))
             if hits:
                 paths.append(hits[-1])

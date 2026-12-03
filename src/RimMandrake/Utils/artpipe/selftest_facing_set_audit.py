@@ -23,7 +23,7 @@ FAILS = []
 
 
 def check(name, ok, detail=""):
-    print("%s  %s%s" % ("ok  " if ok else "FAIL", name, "" if ok else "  -- %s" % detail))
+    print("%s  %s%s" % ("ok  " if ok else "FAIL", name, "" if ok else f"  -- {detail}"))
     if not ok:
         FAILS.append(name)
 
@@ -87,6 +87,14 @@ def test_set_resolution():
                   "rc=%s exc=%r" % (rc, exc))
         finally:
             os.chdir(cwd)
+
+        chosen = Path(td) / "chosen"
+        chosen.mkdir()
+        north, _, _ = make_clean_set(td, "chosen_sibling")
+        (chosen / "face_north.png").write_bytes(Path(north).read_bytes())
+        rc, out, exc = run_main(["--no-llm", "--set", str(chosen)])
+        check("--set directory refuses sets missing facings even when siblings share its prefix",
+              rc == 2 and exc is None and "need at least two facings" in out, (rc, out, exc))
 
         rc, out, exc = run_main(["--no-llm", "--set"])
         check("--set without a value exits 2 cleanly (no IndexError)", rc == 2 and exc is None,
