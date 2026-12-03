@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-restart-tidy-live-run/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_restart_tidy_live_run.py"
+}

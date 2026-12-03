@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Offline selftest of the restart tidy's live-run rule: one test per promise on
+design/specs/2026-12-03-restart-tidy-live-run/boundary.md, each named after it (boundary_check.py reads that).
+
+    python3 src/RimMandrake/rimflow/selftest_restart_tidy_live_run.py     exit 0 PASS, 1 FAILED
+"""
+import os
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Utils"))
+import scratch_clone as SC  # noqa: E402
+import seat_restart as SR  # noqa: E402
+
+DETACHED = "0::/user.slice/user@1000.service/app.slice/rm-detached-bench-some-item-1.service\n"
+WINDOW = "0::/user.slice/user@1000.service/app.slice/claude-seat-BENCH-42.scope\n"
+FAILS = []
+
+
+def check(ok, what, got=None):
+    print("%s %s%s" % ("ok  " if ok else "FAIL", what, "" if ok or got is None else "  got: %r" % (got,)))
+    if not ok:
+        FAILS.append(what)
+
+
+def tidy(clones, procs):
+    """clones: {name: risks}; procs: [(clone name, cgroup text)]. -> (restart record, alarms raised)."""
+    tmp = os.path.realpath(tempfile.mkdtemp(prefix="selftest_restart_tidy_"))
+    keep = SC.scratch_root, SC.clone_unlanded, SR.PROC_ROOT
+    try:
+        base, proc = os.path.join(tmp, "scratch"), os.path.join(tmp, "proc")
+        for name in clones:
+            os.makedirs(os.path.join(base, "BENCH", name, ".git"))
+        os.makedirs(proc)
+        for pid, (name, cgroup) in enumerate(procs, 100):
+            d = os.path.join(proc, str(pid))
+            os.makedirs(d)
+            os.symlink(os.path.join(base, "BENCH", name, ".git"), os.path.join(d, "cwd"))   # a subfolder counts
+            Path(d, "cgroup").write_text(cgroup)
+        SC.scratch_root = lambda: Path(base)
+        SC.clone_unlanded = lambda c: (clones[c.name], 0.0)
+        SR.PROC_ROOT = proc
+        rs, alarms = {}, []
+        SR._clone_tidy("BENCH", rs, {"clones": SR.seat_clones}, lambda **a: alarms.append(a))
+        return {os.path.basename(k): v for k, v in rs["clones"].items()}, alarms
+    finally:
+        SC.scratch_root, SC.clone_unlanded, SR.PROC_ROOT = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+WORK = ["1 commit(s) on no remote"]
+
+
+def t_live_detached_run_does_not_ring():
+    rec, alarms = tidy({"builder": WORK}, [("builder", DETACHED)])
+    check(alarms == [], "a clone that a live detached run holds does not ring", alarms)
+    check(rec == {"builder": WORK}, "the restart record still names it for the wake", rec)
+
+
+def t_every_other_unlanded_clone_rings():
+    for procs, what in (([], "no process"), ([("left", WINDOW)], "only a window's own process")):
+        _, alarms = tidy({"left": WORK}, procs)
+        check(len(alarms) == 1 and "/left (" in alarms[0]["why"], "unlanded work with %s rings" % what, alarms)
+    _, alarms = tidy({"builder": ["unreadable: git failed"]}, [("builder", DETACHED)])
+    check(len(alarms) == 1, "an unreadable clone rings even with a live run in it", alarms)
+    _, alarms = tidy({"builder": WORK, "left": WORK, "clean": []}, [("builder", DETACHED)])
+    why = alarms[0]["why"] if alarms else ""
+    check("/left (" in why and "/builder" not in why and "/clean" not in why, "the alarm names only what rings", why)
+
+
+def main():
+    if not hasattr(SR, "PROC_ROOT"):
+        SR.PROC_ROOT = "/proc"        # on the code before the rule, the test reaches its checks and reads red
+    t_live_detached_run_does_not_ring()
+    t_every_other_unlanded_clone_rings()
+    print("FAILED: %d" % len(FAILS) if FAILS else "PASS")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

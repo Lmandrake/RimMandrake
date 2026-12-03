@@ -1937,9 +1937,30 @@ def _handoff_spin(seat, cfg, new, old, ro, now, act):
     return why
 
 
+PROC_ROOT = "/proc"
+DETACHED_CGROUP = re.compile(r"/" + DETACHED_UNIT + r"[^/\n]+\.service(?=/|$)", re.M)
+
+
+def detached_run_in(c):
+    """True when a process of a detached run (its own rm-detached-*.service: a window's kill leaves it running) has its
+    cwd in clone `c`. A process that cannot be read counts as not there, so the clone rings."""
+    pre = os.path.realpath(c)
+    for d in glob.glob(os.path.join(PROC_ROOT, "[0-9]*")):
+        try:
+            cwd = os.path.realpath(os.readlink(os.path.join(d, "cwd")))
+            if cwd != pre and not cwd.startswith(pre + os.sep):
+                continue
+            with open(os.path.join(d, "cgroup")) as f:
+                if DETACHED_CGROUP.search(f.read()):
+                    return True
+        except OSError:
+            continue
+    return False
+
+
 def seat_clones(seat):
-    """-> [{path, risks}] for the seat's own scratch clones (scratch_clone.py puts them under <scratch>/<SEAT>/), or
-    None if they cannot be judged. Read only: nothing here deletes or releases a clone."""
+    """-> [{path, risks, live_run?}] for the seat's own scratch clones (scratch_clone.py puts them under <scratch>/<SEAT>/),
+    or None if they cannot be judged. Read only: nothing here deletes or releases a clone."""
     try:
         import scratch_clone as SC
         base = SC.scratch_root() / seat
@@ -1949,7 +1970,11 @@ def seat_clones(seat):
         for c in sorted(base.iterdir()):
             if (c / ".git").exists():
                 risks, _ = SC.clone_unlanded(c)
-                out.append({"path": str(c), "risks": risks})
+                row = {"path": str(c), "risks": risks}
+                # asked after the read: a run that ends meanwhile rings. An unreadable clone rings whoever sits in it.
+                if risks and not any(r.startswith("unreadable") for r in risks) and detached_run_in(c):
+                    row["live_run"] = True
+                out.append(row)
         return out
     except Exception as e:  # noqa: BLE001 - a blind reading alarms; it never holds or deletes
         return [{"path": "(all)", "risks": ["UNMEASURED: %r" % e]}]
@@ -1957,13 +1982,16 @@ def seat_clones(seat):
 
 def _clone_tidy(seat, rs, ro, act):
     """Pre-kill tidy, step 3 (owner 2026-11-02): the seat's scratch clones. Unlanded work is never deleted and never
-    holds the kill (the clone outlives the window): it alarms by name and travels to the wake. A clean clone is left
-    for scratch_reap. Read once per restart, at the claim: it costs a git status per clone."""
+    holds the kill (the clone outlives the window): it alarms by name and travels to the wake. A clone that a live
+    detached run sits in travels to the wake but does not alarm: the kill leaves that run at work
+    (design/specs/2026-12-03-restart-tidy-live-run/boundary.md). A clean clone is left for scratch_reap. Read once per
+    restart, at the claim: it costs a git status per clone."""
     if not callable(ro.get("clones")) or "clones" in rs:
         return
     cl = ro["clones"](seat) or []
     bad = [c for c in cl if c.get("risks")]
     rs["clones"] = {c["path"]: c["risks"] for c in bad}
+    bad = [c for c in bad if not c.get("live_run")]
     if bad:
         act(do="alarm", kind="restart:%s:clone_unlanded" % seat, seat=seat, ticket=rs.get("ticket"), note=True,
             why="%s restarts with unlanded work in its scratch clone(s), kept, not deleted: %s" % (
