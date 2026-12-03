@@ -1208,7 +1208,25 @@ class Review(object):
         B.probe("defaults")
         B.probe("set:style=%s" % style)
         B.ap("defaults")
-        B.ap("set:autoLink=False")                    # no gallery mast may link across stations; restored below
+        B.ap("set:autoLink=False")                    # no gallery mast may link across stations; restored in finally below
+        try:
+            self._build_body(S)
+        finally:
+            try:
+                B.ap("set:autoLink=True")             # the free area behaves as shipped
+            except Exception:  # noqa: BLE001
+                pass
+        B.probe("poll")
+        self.style_reads = self.read_styles(S)
+        self.station_fog()
+        for s in S:                                    # round 8 (st.29): spilled fuel LAST, after every tick, so nothing lights it
+            for c in s.get("fuel", []):                # before the map is paused (a live fallen end ignites fuel when unpaused)
+                x, z = g(s, c)
+                self.call("rimworld/spawn_thing", defName="Filth_Fuel", stackCount=1, x=x, z=z)
+        self.call("rimworld/pause_game", pause=True)
+
+    def _build_body(self, S):
+        B = self.B
         per = {}
         def put(d, cell, stuff=None, rot=None, faction="player"):
             per.setdefault((d, stuff, rot, faction), []).append(cell)
@@ -1311,15 +1329,16 @@ class Review(object):
                 if ids[a] is None or ids[b] is None:
                     self.notes.append("station %d: anchor missing for link %d-%d" % (s["n"], a, b))
                     continue
-                v = B.ap("link:%d,%d" % (ids[a], ids[b])).get("verdict")
+                lr = B.ap("link:%d,%d" % (ids[a], ids[b]))
+                v = lr.get("verdict")
                 if exp:                                # a refusal shown on purpose (round 2: Roofed / OutOfRange / FullA)
                     self.refusals["%d:%d-%d" % (s["n"], a, b)] = "%s (expected %s)" % (v, exp[0])
                     if v != exp[0]:
                         self.notes.append("station %d link %d-%d verdict %s, expected %s" % (s["n"], a, b, v, exp[0]))
                         if v == "Ok":                  # walk 2026-10-15: st.20's roof landed after the link and cut it
                             B.ap("unlink:%d,%d" % (ids[a], ids[b]))   # (roofCuts 1, a dead stub); the sign wants no wire
-                elif v not in ("Ok", "Linked", "Success", None):
-                    self.notes.append("station %d link %d-%d verdict %s" % (s["n"], a, b, v))
+                elif v not in ("Ok", "Linked", "Success"):
+                    self.notes.append("station %d link %d-%d verdict %s" % (s["n"], a, b, v if v is not None else json.dumps(lr)[:200]))
             s["_ids"] = ids
         B.ticks(2)
         for s in S:
@@ -1338,15 +1357,6 @@ class Review(object):
         B.ticks(600)
         self.no_roofs()            # round 2: colonists had roofed the old station-9 shed in those ticks (frozen roof mote)
         B.ap("poll")
-        B.ap("set:autoLink=True")                     # the free area behaves as shipped
-        B.probe("poll")
-        self.style_reads = self.read_styles(S)
-        self.station_fog()
-        for s in S:                                    # round 8 (st.29): spilled fuel LAST, after every tick, so nothing lights it
-            for c in s.get("fuel", []):                # before the map is paused (a live fallen end ignites fuel when unpaused)
-                x, z = g(s, c)
-                self.call("rimworld/spawn_thing", defName="Filth_Fuel", stackCount=1, x=x, z=z)
-        self.call("rimworld/pause_game", pause=True)
 
     def place_styled(self, S):
         """Stations 1-10 (and 24, 31): every styled piece through the REAL Architect designator (AerialProbe cplace / place, the menu
