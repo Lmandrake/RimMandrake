@@ -7,6 +7,7 @@
 invariants with their verdicts) and <out_dir>/mock_bigpit_old_vs_new.png (rows: the 2026-11-12 law with the light wet
 floor; the retune; tar). A mock is a model picture, not the game: the live look decides (LIVE_LOOK_CHECKLIST.md).
 """
+import argparse
 import json
 import os
 import sys
@@ -135,7 +136,10 @@ def render(depth, level, clarity, new):
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else "."
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("out", nargs="?", default=".", help="output directory for sweep.json and mock_bigpit_old_vs_new.png")
+    out = ap.parse_args().out
+    os.makedirs(out, exist_ok=True)
     cases, bad = sweep()
     with open(os.path.join(out, "sweep.json"), "w") as f:
         json.dump(dict(law="seen = 1 - (%.2f + (%.2f - shallow)*rise(m/full(clarity))), full %.1f m, power %.1f; body darken %.2f"
