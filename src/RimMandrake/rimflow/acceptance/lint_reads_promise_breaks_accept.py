@@ -14,7 +14,17 @@ import os
 import sys
 
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-sys.path.insert(0, R)
+REPO = os.path.abspath(os.path.join(R, "..", "..", ".."))
+for _p in (R, os.path.join(REPO, "src", "RimMandrake", "Utils")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import boundary_check as B  # noqa: E402
+
+PAGES = {
+    "seat_restart": os.path.join(REPO, "design", "specs", "2026-11-19-seat-restart-reads", "boundary.md"),
+    "designer_stage": os.path.join(REPO, "design", "specs", "2026-11-19-designer-stage-reads", "boundary.md"),
+    "maturation": os.path.join(REPO, "design", "specs", "2026-11-19-maturation-reads", "boundary.md"),
+}
 MUT = [
  ("seat_restart", "t_unreadable_transcript_is_no_reading",
   "# fail closed: an unreadable or torn tail is no reading at all\n        return None", "# m\n        return {}"),
@@ -34,7 +44,32 @@ MUT = [
 ]
 
 
+def _run_one(mod, st_name, test, src_override=None):
+    for k in (mod, st_name):
+        sys.modules.pop(k, None)
+    try:
+        if src_override is not None:
+            m = importlib.util.module_from_spec(importlib.util.spec_from_loader(mod, loader=None))
+            m.__file__ = os.path.join(R, mod + ".py")
+            sys.modules[mod] = m
+            exec(compile(src_override, m.__file__, "exec"), m.__dict__)
+        st = importlib.import_module(st_name)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = st.main(["--only", test])
+        return rc, buf.getvalue()
+    finally:
+        for k in (mod, st_name):
+            sys.modules.pop(k, None)
+
+
 def main():
+    expected = {(mod, B.test_name(p)) for mod, page in PAGES.items() for p in B.promises(page)}
+    have = {(mod, test) for mod, test, _, _ in MUT}
+    if expected != have or len(have) != len(MUT):
+        print("UNREADABLE: page promises and MUT differ: page only %s; MUT only %s"
+              % (sorted(expected - have), sorted(have - expected)))
+        return 3
     missed = []
     for mod, test, old, new in MUT:
         with open(os.path.join(R, mod + ".py"), encoding="utf-8") as f:
@@ -42,17 +77,15 @@ def main():
         if src.count(old) != 1:
             print("UNREADABLE %s / %s: the planted fault's text is not in %s.py exactly once" % (mod, test, mod))
             return 3
-        for k in [k for k in sys.modules if k in (mod, "selftest_%s_reads" % mod)]:
-            del sys.modules[k]
-        m = importlib.util.module_from_spec(importlib.util.spec_from_loader(mod, loader=None))
-        m.__file__ = os.path.join(R, mod + ".py")
-        sys.modules[mod] = m
-        exec(compile(src.replace(old, new), m.__file__, "exec"), m.__dict__)
-        st = importlib.import_module("selftest_%s_reads" % mod)
-        with contextlib.redirect_stdout(io.StringIO()):
-            rc = st.main(["--only", test])
-        print("%s %s / %s" % ("caught" if rc else "NOT CAUGHT", mod, test))
-        if not rc:
+        st_name = "selftest_%s_reads" % mod
+        base_rc, base_out = _run_one(mod, st_name, test)
+        if base_rc != 0 or "PASS " not in base_out:
+            print("UNREADABLE %s / %s: unbroken module did not pass (%s)" % (mod, test, base_out.strip()[-160:]))
+            return 3
+        rc, out = _run_one(mod, st_name, test, src.replace(old, new))
+        caught = rc != 0 and "FAILED " in out
+        print("%s %s / %s" % ("caught" if caught else "NOT CAUGHT", mod, test))
+        if not caught:
             missed.append(test)
     print("RESULT: %d of %d planted faults caught" % (len(MUT) - len(missed), len(MUT)))
     return 1 if missed else 0
