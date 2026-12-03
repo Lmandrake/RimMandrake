@@ -24,7 +24,7 @@ COMMITS = 12
 GIT_S = 120             # hang guard
 COULD_NOT = "could not look"
 SHOW = "python3 src/RimMandrake/rimflow/cli.py show %s"
-GITLOG = "git log --extended-regexp --grep='\\b%s\\b'"
+GITLOG = "git log --extended-regexp --grep='(^|[^A-Za-z0-9_])%s($|[^A-Za-z0-9_])'"
 
 # ---- the roles that start fresh -------------------------------------------------------------------------------------
 # A blind judge, a fresh reader, an examiner, a challenger and a coverage judge get no history (CLAUDE.md: they always start
@@ -404,7 +404,8 @@ def gather(item, clone):
                  linked=_linked(world, it, f["prose"]), criteria=[str(c) for c in it.outstanding or ()])
 
     def commits():
-        got = _git(clone, "log", "--extended-regexp", "--grep=\\b%s\\b" % item, "--format=%h%x09%s")
+        got = _git(clone, "log", "--extended-regexp", "--grep=(^|[^A-Za-z0-9_])%s($|[^A-Za-z0-9_])" % re.escape(item),
+                   "--format=%h%x09%s")
         rows = [ln.partition("\t")[::2] for ln in got.splitlines() if ln.strip()]
         rows = [{"sha": a, "subject": b} for a, b in rows if not b.startswith("ledger:")]
         f.update(commits=rows[:COMMITS], commits_more=len(rows[COMMITS:]))

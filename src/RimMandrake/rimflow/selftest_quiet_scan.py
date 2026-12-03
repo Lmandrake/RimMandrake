@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """selftest_quiet_scan.py: quiet_scan.py over fake facts and a temp git repo. Nothing is launched; no model.
 Page design/specs/2026-11-24-quiet-scan/boundary.md: one test per promise, of its name. Exit 0 all pass, 1 any fail."""
+import atexit
 import contextlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -12,7 +14,9 @@ import traceback
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 TMP = tempfile.mkdtemp(prefix="selftest_quiet_scan_")
+atexit.register(shutil.rmtree, TMP, True)
 os.environ["RM_QUIET_SCAN_DIR"] = os.path.join(TMP, "state")
 sys.path.insert(0, HERE)
 try:

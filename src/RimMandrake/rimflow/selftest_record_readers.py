@@ -5,8 +5,10 @@ design/specs/2026-11-24-record-readers/boundary.md (each t_ function is one prom
 throwaway dispatcher state dir holding one real record beside other writers' files. Red on f5ffa47176 (readers that
 took every *.json but <unit>.out.json, or <unit>.alive.json too, for a record).
 """
+import atexit
 import json
 import os
+import shutil
 import sys
 import tempfile
 from unittest.mock import patch
@@ -19,6 +21,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
 sys.dont_write_bytecode = True
 os.environ["RM_UNDER_SELFTEST"] = "1"
 STATE = tempfile.mkdtemp(prefix="record_readers_")
+atexit.register(shutil.rmtree, STATE, True)
 os.environ["RM_DISPATCHER_STATE"] = STATE
 FAILS = []
 NOW = 1_800_000_000.0
@@ -47,9 +50,9 @@ def plant():
     """One real finished record, and other writers' files beside it: the run_alive look, an out file, a log, and a
     sign-of-life file of a new kind that copies a run's fields (unit, item, status, launch time, session, clone)."""
     import detached_helper as DH
-    clone = tempfile.mkdtemp(prefix="rr_clone_")
+    clone = tempfile.mkdtemp(prefix="rr_clone_", dir=STATE)
     DH.write_record({"unit": REAL, "item": "ITEM_REAL", "status": "finished", "at": NOW - 600, "ended": NOW - 7200,
-                     "next_act_owner": "list_dispatch", "clone": tempfile.mkdtemp(prefix="rr_real_"),
+                     "next_act_owner": "list_dispatch", "clone": tempfile.mkdtemp(prefix="rr_real_", dir=STATE),
                      "env": {"RM_CONTROL_MOD": "M", "RM_CONTROL_STAGE": "S"}})
     _put(REAL + ".alive.json", {"act": "renewed", "line": "ALIVE: ok"})
     _put(REAL + ".out.json", {"type": "result", "session_id": SID})
@@ -104,7 +107,7 @@ def t_every_reader_of_the_folder_skips_other_writers_files():
     import maturation as M
     import fleet_mods as FM
     got = [r["unit"] for r in SR.recent_records(None, NOW)]
-    chk(lambda: GHOST not in got, "stop_resume.recent_records takes no sign-of-life file for a run (%s)" % got)
+    chk(lambda: got == [REAL], "stop_resume.recent_records reads only records and takes no sign-of-life file for a run (%s)" % got)
     twins, why = M.live_twins("M", "S", "ITEM_GHOST", status=lambda r: r.get("status"))
     chk(lambda: twins == [], "maturation.live_twins sees no twin in a sign-of-life file (%s, %s)" % (twins, why))
     rows = FM.detached_done(24, now=NOW, root=DH.runs_dir(), unit_state=lambda u: "inactive",

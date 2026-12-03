@@ -138,6 +138,13 @@ def t_off_looks_and_does_not_stop(d):
         _, got = T.tick(NOW + 5, dry=True)
         assert not stopped and T._last(T.state_dir())["at"] == NOW, "a dry tick stops and writes nothing"
     import control
+    db = str(Path(d) / "control.db")
+    control.init(db, seed_settings=False)
+    with patch.dict(os.environ, RM_CONTROL_DB=db):
+        assert T.off() is None
+        control.switch(control.scope_of("family:game_watch"), True, "watch off", p=db)
+        why = T.off()
+        assert why and "family:game_watch" in why and "watch off" in why, why
     with patch.object(control, "blocked", side_effect=control.Unreadable("torn")):
         assert "torn" in T.off(), "an unreadable switch store reads off"
     with patch.object(control, "blocked", return_value=None):

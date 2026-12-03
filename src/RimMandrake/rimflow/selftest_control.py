@@ -213,6 +213,15 @@ def t_scope():
     check(C.blocked(spec("u5", item="RIMMANDRAKE_A_B_C_D")), "an item switch blocks that item")
     C.switch("family:testq", True, "family off")
     check(C.blocked({"family": "testq", "unit": "u6"}), "a family switch blocks that family")
+    for fam in ("follow_through", "game_watch", "art_judge"):
+        rc, out, _ = pipe("off", "family:" + fam, "--why", fam + " off")
+        check(rc == 0 and C.blocked({"family": fam}) and ("family:" + fam) in C.blocked({"family": fam}),
+              "pipe off family:%s blocks that timed unit's gate" % fam, (rc, out))
+    sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+    import follow_through as FT
+    fg = FT._gates("RIMMANDRAKE_PROBE_FT", time.time())
+    check(bool(fg and fg.startswith("pipe off: OFF (family:follow_through,")),
+          "follow_through._gates honours pipe off family:follow_through", fg)
     r1 = C.switch("mod:Cauldron", True, "x", idem="k1")
     r2 = C.switch("mod:Cauldron", True, "x", idem="k1")
     check(r2["replayed"] and r2["act"]["id"] == r1["act"]["id"], "a retried act with its idempotency key changes "
