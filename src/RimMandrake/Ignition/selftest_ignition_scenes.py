@@ -69,6 +69,16 @@ def cut_defs():
     return _CUT
 
 
+def staged_cut_defs(sess):
+    """The thing and pawn-kind defs a scene stages or places that the SHIP Cherry Picker list cuts: the shipped game has no
+    such thing (2026-12-03: sc_cover staged the cut Turret_MiniTurret and Gun_Revolver; Conductor's order of 1:00 PM PST)."""
+    import xml.etree.ElementTree as ET
+    keys = ET.parse(CHERRY_SHIP).getroot().find("./ModSettings/keys")
+    cut = frozenset(li.text for li in keys.findall("li") if li.text) if keys is not None else frozenset()
+    named = set(x for x in sess.defs if x) | {a[0] for verb, a, k in sess.acts if verb == "place" and a}
+    return sorted(d for d in named if "ThingDef/%s" % d in cut or "PawnKindDef/%s" % d in cut)
+
+
 def worn_cut_defs(sess):
     """The cut defs that a scene orders worn: a Wear job whose target is a placed thing of a def on the cut list."""
     bound = {k.get("bind"): a[0] for verb, a, k in sess.acts if verb == "place" and a and k.get("bind")}
@@ -577,6 +587,9 @@ def check_module(m, page_text, out):
     for d in sorted(x for x in sess.defs if x):
         if d not in VANILLA | set(getattr(m, "VANILLA_VERIFIED", ())) and d not in S.DEFS and d not in S.FIXTURES:
             bad.append("wiring: staged def %s is neither verified vanilla nor promised by the surface" % d)
+    for d in staged_cut_defs(sess):
+        bad.append("wiring: the scene stages or places %s, which the SHIP Cherry Picker list cuts; every test tier loads that "
+                   "list and the shipped game has no %s: stage a def the list keeps" % (d, d))
     for d in worn_cut_defs(sess):
         bad.append("wiring: a Wear order targets %s, which the SHIP Cherry Picker list cuts; every test tier loads that "
                    "list, and Cherry Picker skips the Wear: stage an apparel the shipped game keeps" % d)

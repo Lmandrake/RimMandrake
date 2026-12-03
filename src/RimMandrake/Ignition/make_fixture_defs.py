@@ -112,7 +112,7 @@ F = {
     "RM_IgnitionFixture_SpillInert": spill(inert="true"),
     "RM_IgnitionFixture_DeclaredIgniter": {"kind": "Igniter", "heat": 1.0, "delay": 300, "dx": 1, "dz": 0},
     "RM_IgnitionFixture_DeclaredIgniterInert": {"kind": "Igniter", "heat": 0.0, "delay": 300, "dx": 1, "dz": 0},
-    "RM_IgnitionFixture_ShotPreview": {"kind": "ShotPreview", "dx": 15, "dz": -1},
+    "RM_IgnitionFixture_ShotPreview": {"kind": "ShotPreview", "dx": 14, "dz": -2},
     "RM_IgnitionFixture_UndeclaredIgniter": {"kind": "Igniter", "heat": 0.0, "delay": 300, "dx": 1, "dz": 0, "undeclared": "true"},
 }
 

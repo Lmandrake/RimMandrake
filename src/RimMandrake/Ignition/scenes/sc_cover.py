@@ -4,9 +4,10 @@ returns as the line clears; native BlindSmoke and Ignition smoke each give the o
 
 Staged: calm weather (RM_IgnitionFixture_WindScript_Calm) and seven matched walled lanes (inside x 1..38, z0+1..z0+9,
 pitch 10, firing line z0+5). Each lane: a powered
-Turret_MiniTurret at (2, line) (VanometricPowerCell and PowerConduit), the shot preview RM_IgnitionFixture_ShotPreview at
-(3, line+1) (every 30 ticks vanilla's ShotReport.HitReportFor for that turret aimed at the crosser: the hit chance a player
-reads when aiming), a hostile Villager crosser at (36, line), out of the turret's range, ordered to Goto (18, line) (the
+Turret_Sniper (2 x 2 at (2, line); the one vanilla gun turret the SHIP Cherry Picker list keeps; its minimum range 11.9 is
+short of the crossing) with a VanometricPowerCell and PowerConduit, the shot preview RM_IgnitionFixture_ShotPreview at
+(4, line+2) (every 30 ticks vanilla's ShotReport.HitReportFor for that turret aimed at the crosser: the hit chance a player
+reads when aiming), a hostile Villager crosser at (36, line), ordered to Goto (18, line) (the
 crossing) and held there (Wait, re-ordered every 60 ticks; walked back when it strays). (Repair 2026-12-03, live pass 1:
 colonist shooters ordered to AttackStatic fired no shot in four lanes, so no report was made, and the free crossers wandered
 off the line, where the overlap and shift turrets found them past the smoke.) The smoke, 8 cells from the turret: clear
@@ -16,7 +17,7 @@ overhead (RM_IgnitionFixture_SmokeBank_Overhead centred (10, line+1): the same f
 shift (RM_IgnitionFixture_SmokeBank_Shift, rot south, centred (10, line+1), moving 4 cells south at +1500). Reads are the
 stored fields Ignition's postfixes write on the vanilla paths (RM_CompShotWatch: Verse.ShotReport.HitReportFor and
 AttackTargetFinder.BestAttackTarget); a method result is never read. Rows:
-  staged_*              no turret found a target before the crossing; every turret searched gas-blockably after it; every
+  staged_*              no turret behind smoke found a target before the crossing; every turret searched gas-blockably after it; every
                         turret's shot report was made after the crossing order; each lane's smoke is where it should be on and off
                         the line (head height, native gas, overhead layer); the shift bank moved off the line
   clear_baseline        the clear lane's report: smoke factor 1, source clear
@@ -44,7 +45,7 @@ import surface as S  # noqa: E402
 
 BAR, SCENE, FEATURE = "cover", "sc_cover", "smokeCoverEnabled"
 STATION = dict(size=(40, 71), margin=4)
-VANILLA_VERIFIED = {"Wall", "BlocksGranite", "Villager", "Turret_MiniTurret", "VanometricPowerCell", "PowerConduit"}
+VANILLA_VERIFIED = {"Wall", "BlocksGranite", "Villager", "Turret_Sniper", "VanometricPowerCell", "PowerConduit"}
 # smoke under this head-height density obscures nothing (RM_IgnitionMapComponent.ObscureDensity): an off-line bank's thin
 # tail on the line is not cover (live pass 1: the offline bank's tail read 0.064 on the line and the moved shift bank's 0.12;
 # the rows read == 0; repair 2026-12-03)
@@ -85,14 +86,14 @@ def _stage():
     th["wind"] = dict(thing="RM_IgnitionFixture_WindScript_Calm", at=(38, 1))
     for ln in LANES:
         z = _line(ln)
-        th["t_" + ln] = dict(thing="Turret_MiniTurret", at=(2, z))
+        th["t_" + ln] = dict(thing="Turret_Sniper", at=(2, z))
         th["pc_" + ln] = dict(thing="VanometricPowerCell", at=(2, z + 2))
         th["c1_" + ln] = dict(thing="PowerConduit", at=(2, z))
         th["c2_" + ln] = dict(thing="PowerConduit", at=(2, z + 1))
         th["c3_" + ln] = dict(thing="PowerConduit", at=(2, z + 2))
         for k, (d, at, rot) in _smoke(ln).items():
             th["%s_%s" % (k, ln)] = dict(thing=d, at=at) if rot is None else dict(thing=d, at=at, rot=rot)
-        th["pv_" + ln] = dict(thing="RM_IgnitionFixture_ShotPreview", at=(3, z + 1))
+        th["pv_" + ln] = dict(thing="RM_IgnitionFixture_ShotPreview", at=(4, z + 2))
         cast["x_" + ln] = dict(kind="Villager", at=(36, z), faction="hostile")
     return th, cast
 
@@ -165,8 +166,10 @@ def collect(s, rd):
 
 def decide(readings):
     R = K.Rows(readings)
-    R.staged("staged_none_before", "no turret had found a target before the crossing (the crossers start out of range)",
-             lambda *f: all(x == -1 for x in f), *[ln + ".t0.found" for ln in LANES])
+    # the uranium slug turret reaches the whole lane (range 45.9), so a clear lane's turret finds its crosser at the start;
+    # the smoke-blocked lanes' turrets have found nothing by the crossing order (the smoke stands from staging)
+    R.staged("staged_none_before", "no turret behind smoke had found a target before the crossing",
+             lambda *f: all(x == -1 for x in f), *[ln + ".t0.found" for ln in SMOKED + ("shift",)])
     R.staged("staged_turrets_search", "every turret searched gas-blockably after the crossing order",
              lambda o, *a: all(s >= o and f is True for s, f in zip(a[::2], a[1::2])), "tick.order",
              *[k for ln in LANES for k in (ln + ".t1.search", ln + ".t1.flag")])

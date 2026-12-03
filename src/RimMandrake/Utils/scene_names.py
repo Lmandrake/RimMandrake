@@ -27,10 +27,10 @@ OWED_ORDER = "RIMMANDRAKE_BUILD_CAST_ASSERTS_AND_ORDER_THROUGH_GIVER"
 OWED_RELOAD = "RIMMANDRAKE_BUILD_LOAD_CROSSING_ACT_REBINDS_ALIASES"
 STAGE_MAKE = "python3 src/RimMandrake/Utils/stage_map.py make <game> --kind settlement"
 DUMP = os.path.join("observed", "inventory", "DefDump_OFFICIAL")
-# Every test tier loads Cherry Picker with this cut list (modset_builder.CHERRY); Cherry Picker 1.6 skips the Wear of a cut
-# apparel with no log line (Patch_Wear on Pawn_ApparelTracker.Wear), so a Wear order on one is refused CUT_APPAREL
+# Every test tier loads Cherry Picker with this cut list (modset_builder.CHERRY): a cut def is a thing no player has, and
+# Cherry Picker 1.6 can drop its behaviour with no log line (it skips the Wear of a cut apparel: Patch_Wear on
+# Pawn_ApparelTracker.Wear), so s.stage and s.act.place refuse a cut def CUT_DEF
 CHERRY_SHIP = os.path.join("infrastructure", "state", "cherrypicker", "CherryPicker.SHIP.xml")
-KEPT_MASK = "Apparel_VacsuitHelmet"     # a sealed breathing mask the SHIP list keeps (immuneToToxGasExposure)
 ALIAS = re.compile(r"^[A-Za-z_]\w*$")
 MEMBER = re.compile(r"^([A-Za-z_]\w*)(?:\[(\d+)\])?$")
 NAMED = ("thing:", "def:", "static:")
@@ -114,26 +114,31 @@ def _root():
     return os.environ.get("CLAUDE_PROJECT_DIR") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 
-_CUT = []
 
 
-def _cut_defs():
-    """-> the defNames that the SHIP Cherry Picker list cuts, or None when it is not readable here (then no Wear is refused)."""
-    if not _CUT:
+_CUT_KEYS = []
+
+
+def _cut_keys():
+    """-> the "<DefType>/<defName>" keys that the SHIP Cherry Picker list cuts, or None when it is not readable here."""
+    if not _CUT_KEYS:
         import xml.etree.ElementTree as ET
         try:
             keys = ET.parse(os.path.join(_root(), CHERRY_SHIP)).getroot().find("./ModSettings/keys")
-            _CUT.append(None if keys is None else
-                        frozenset(li.text.split("/", 1)[1] for li in keys.findall("li") if li.text and "/" in li.text))
+            _CUT_KEYS.append(None if keys is None else frozenset(li.text for li in keys.findall("li") if li.text and "/" in li.text))
         except (OSError, ET.ParseError):
-            _CUT.append(None)
-    return _CUT[0]
+            _CUT_KEYS.append(None)
+    return _CUT_KEYS[0]
 
 
-def _note_def(s, alias, d):
-    """Remember which def an alias was made of (s.act.place, s.stage things), for the Wear check of s.act.job."""
-    if alias and isinstance(d, str):
-        s.__dict__.setdefault("_alias_def", {})[alias] = d
+def _refuse_cut(dtype, name, where):
+    """Refuse CUT_DEF when the SHIP Cherry Picker list cuts `dtype`/`name`: every test tier loads that list, so a cut def is
+    a thing no player has, and Cherry Picker can drop its behaviour with no log line (2026-12-03: sc_cover staged the cut
+    Turret_MiniTurret and Gun_Revolver; sc_breathing's cut gas mask was never worn)."""
+    cut = _cut_keys()
+    if cut and isinstance(name, str) and "%s/%s" % (dtype, name) in cut:
+        raise Refused("CUT_DEF", "%s %s is cut by the SHIP Cherry Picker list (%s), which every test tier loads: the shipped "
+                      "game has no %s. Stage a def the list keeps" % (where, name, CHERRY_SHIP.replace(os.sep, "/"), name))
 
 
 def _def_names():
@@ -438,6 +443,11 @@ def _plan_stage(s, cast, things, terrain, station):
                 corners = [place((r[0], r[1])), place((r[0] + r[2] - 1, r[1] + r[3] - 1))]
                 plan.append(("terrain", alias, False, [(corners[0][0], corners[0][1], r[2], r[3])], d))
                 continue
+            if group == "cast":
+                _refuse_cut("PawnKindDef", d["kind"], "cast.%s kind" % alias)
+            else:
+                _refuse_cut("ThingDef", d["thing"], "things.%s thing" % alias)
+                _refuse_cut("ThingDef", d.get("stuff"), "things.%s stuff" % alias)
             cells, many = _cells(d.get("at"))
             odd = set(d) - ({"kind", "at", "faction", "can"} if group == "cast" else {"thing", "at", "stuff", "rot", "style"})
             if odd:
@@ -574,8 +584,6 @@ def stage(s, cast=None, things=None, terrain=None, station=None):
                 rec.could_not_look.append("can=%s of %s was not checked: the cast asserts are %s" % (d["can"], alias, OWED_ORDER))
         out[alias] = made if many else made[0]
         s._aliases[alias] = [m.id for m in made] if many else made[0].id
-        if what == "thing":
-            _note_def(s, alias, d.get("thing"))
     if request is not None:
         did += stage_breaches(s)
     if bad:
@@ -802,17 +810,9 @@ class Act(object):
             raise Refused("BAD_ARGS", "job is a JobDef defName, not %r" % (job,))
         # waitTicks 0: jawa/ordered_job waits inside its body otherwise, and the game refuses it in an act (NOT_ONE_HOP); an act
         # gives the order, and s.run waits for its result (live ArchBig 2026-11-25, scene_walk_under_cover)
-        cut = _cut_defs() if job == "Wear" and target is not None else None
-        target_thing = self._thing(target) if cut else None
-        alias, _ = _check_alias_target(self._s, target) if cut else (None, None)
-        worn = (getattr(self._s, "_alias_def", None) or {}).get(alias)
-        if worn in (cut or ()):
-            raise Refused("CUT_APPAREL", "%s is cut by the SHIP Cherry Picker list (%s), which every test tier loads, and Cherry "
-                          "Picker skips its Wear with no log line: stage an apparel the shipped game keeps (a sealed mask: %s)"
-                          % (worn, CHERRY_SHIP.replace(os.sep, "/"), KEPT_MASK))
         args = {"pawnId": self._thing(pawn)[6:], "jobDef": job, "waitTicks": 0}
         if target is not None:
-            args["targetAId"] = (target_thing or self._thing(target))[6:]
+            args["targetAId"] = self._thing(target)[6:]
         if cell is not None:
             if not (isinstance(cell, tuple) and len(cell) == 2):
                 raise Refused("BAD_ARGS", "cell is (x, z), not %r" % (cell,))
@@ -829,8 +829,9 @@ class Act(object):
             raise Refused("BAD_ARGS", "place(thing='<defName>', at=(x, z))")
         if bind is not None and (not ALIAS.match(bind) or bind in self._s._aliases):
             raise Refused("ALIAS_TAKEN" if bind in self._s._aliases else "BAD_ARGS", "bind=%r: a new alias of letters, digits and _" % (bind,))
+        _refuse_cut("ThingDef", thing, "place")
+        _refuse_cut("ThingDef", stuff, "place stuff")
         args = {"ops": "%s:%d,%d%s" % (thing, at[0], at[1], ",%d" % rot if rot is not None else ""), "faction": "player", "wipeExisting": False}
-        _note_def(self._s, bind, thing)
         if stuff:
             args["stuff"] = stuff
         if style:

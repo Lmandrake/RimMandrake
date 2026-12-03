@@ -168,7 +168,7 @@ Timeline: one clock for all members; each member plays, reads and acts at the sa
 
 PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
 
-- `staged_none_before`: no turret had found a target before the crossing (the crossers start out of range)
+- `staged_none_before`: no turret behind smoke had found a target before the crossing
 - `staged_turrets_search`: every turret searched gas-blockably after the crossing order
 - `staged_reports`: every turret's shot report was made after the crossing order
 - `staged_smoke_on_line`: head-height smoke stands on the line in the ignition, overlap and shift lanes
