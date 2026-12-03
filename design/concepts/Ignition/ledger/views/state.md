@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164} body_sha256=dd6c43f4b3163d93c2138819ef4abcc7e490a710625a283ad9f5bfca0dfcebd4 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":341} body_sha256=cab5453db1cc88ba8b1c6ce64e02ccf268d600644558fd9120d24adff77d0351 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage preflight · 72 events in 1 shards · reducer 1
+version 0.1.0 · stage offline_build · 73 events in 2 shards · reducer 1
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -90,6 +90,6 @@ spend recorded: USD 0.00, 0 tokens
 - finding:RIMMANDRAKE_WRITE_IGNITION_SCOPE_MENU_FLOOR_THEN_EVERY_IDEA verified 4592166d8055bedde64369b965f03876b5a47489
 
 ## Left out
-- the full history: 72 events (views/history.md; never read whole)
+- the full history: 73 events (views/history.md; never read whole)
 
-cursor: t=2026-12-02T20:23:40Z.1796243020826880000 (modledger.py since --mod Ignition t=2026-12-02T20:23:40Z.1796243020826880000 prints what changed after this packet)
+cursor: t=2026-12-03T01:41:11Z.1796262071689408607 (modledger.py since --mod Ignition t=2026-12-03T01:41:11Z.1796262071689408607 prints what changed after this packet)

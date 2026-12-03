@@ -2,12 +2,12 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stage 2, preflight, since 2026-12-01 11:56 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 3, offline build, since 2026-12-02 5:41 PM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
   flagship, ash implementation, local fire weather and the black-ground retreat decision.
-- **Waiting on:** [Pipeline readiness](version/readiness.md). Build and game readings are owed on later cards.
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-02 5:41 PM PST).
 
 ## History
 
@@ -44,4 +44,13 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - Why: the program reads the locked Design Version
 - The UNMEASURED record (at Designer (Stage 1)) is kept as `version/stage_record_UNMEASURED.json`.
 - Was, "Stage now": - **Stage now:** Stage 1 Designer. The design lock is the exit.
+- Record: `version/stage_record.json`.
+
+### 2026-12-02 5:41 PM PST, stage change: Preflight (Stage 2) to Offline build (Stage 3) (by RUNNER)
+
+- Why: preflight routes all 1 remaining refusals to offline build
+- Checks passed: order, by, version, hold, preflight_record.
+- Program exit: True
+- Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-12-01 11:56 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** [Pipeline readiness](version/readiness.md). Build and game readings are owed on later cards.
 - Record: `version/stage_record.json`.

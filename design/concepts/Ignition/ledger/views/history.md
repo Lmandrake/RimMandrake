@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164} body_sha256=c8a40a2a72bc481b863b5254389b1ebe13a48bd0e144aeec8e4267893edb09ee -->
-# Ignition — mod ledger history (72 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":341} body_sha256=8255f89db975eb9512fce155a4886e391b6fd2a506ff33864cbbee8367ebfbf0 -->
+# Ignition — mod ledger history (73 events, merged across shards)
 
 - 2026-12-02T20:23:40Z BACKFILL#1 version.open version v0.1.0: Design Version 0.1.0, locked on 2026-12-01 by pipeline; UNMEASURED of 18 bars met at the lock
 - 2026-12-02T20:23:40Z BACKFILL#2 spend spend v0.1.0: 
@@ -73,3 +73,4 @@
 - 2026-12-02T20:23:40Z BACKFILL#70 decision q:rimmandrake-select-ignition-first-version-ideas-dependencies-first v0.1.0: 
 - 2026-12-02T20:23:40Z BACKFILL#71 decision finding:RIMMANDRAKE_DESIGN_IGNITION_FIRST_VERSION_FULL_DESIGNER_PASS_IN_CODEX v0.1.0: 
 - 2026-12-02T20:23:40Z BACKFILL#72 decision finding:RIMMANDRAKE_ENACT_ALL_HOLDS_OFF_AT_RESET_ONLY_IGNITION_ADVANCES v0.1.0: 
+- 2026-12-03T01:41:11Z DISPATCH#1 stage.accepted stage v0.1.0: 
