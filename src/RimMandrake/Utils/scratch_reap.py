@@ -1053,10 +1053,8 @@ def _ask_true_tip() -> str | None:
 
     def run(*a: str) -> subprocess.CompletedProcess | None:
         try:
-            # budget: danger=a hung network call holds the restart tidy and the pool watch; measured 2026-12-03: ls-remote
-            # budget: 1.0 s, ls-remote plus the fetch of a 25-min lag 15.7 s; 300 s is 19 times that
             return subprocess.run(["git", "-C", str(m), *a], capture_output=True, text=True, env=env,
-                                  stdin=subprocess.DEVNULL, timeout=300)
+                                  stdin=subprocess.DEVNULL, timeout=TRUE_TIP_S)
         except (OSError, subprocess.SubprocessError):
             return None
     r = run("ls-remote", "origin", "refs/heads/main")
@@ -1071,6 +1069,8 @@ def _ask_true_tip() -> str | None:
     return tip if have is not None and have.returncode == 0 else None
 
 
+# budget: danger=a hung network call holds the restart tidy and the pool watch; evidence=none seen, a hang guard; longest=16s (one measured run, 2026-12-03: ls-remote plus the fetch of a 25-min lag)
+TRUE_TIP_S = 300
 _TRUE_TIP: dict[str, str | None] = {}
 _TRUE_TIP_LOCK = threading.Lock()
 _MAIN_KEYS: dict[str, set[str]] | None = None

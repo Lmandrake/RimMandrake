@@ -212,7 +212,11 @@ def t_role_launch_scan_rules_out_zombies():
     time.sleep(0.5)
     with open("/proc/%d/stat" % z.pid, "rb") as f:
         st = f.read().rsplit(b")", 1)[1].split()[0]
-    pids, blind = RL.scan_marked("no-such-unit-x", since=time.time() - 30)
+    # The real kernel's entry of that child only: a scan of all of /proc also met any other non-dumpable process of
+    # this uid started in the last 30 s, and read blind for it (door flake 2026-12-03, pid 1071072, not the zombie).
+    view = tempfile.mkdtemp(prefix="procview_", dir=TMP)
+    os.symlink("/proc/%d" % z.pid, os.path.join(view, str(z.pid)))
+    pids, blind = RL.scan_marked("no-such-unit-x", proc=view)
     check("role-launch-scan-rules-out-zombies (a real zombie child, state %s)" % st.decode(), st == b"Z" and
           blind is None, blind)
 

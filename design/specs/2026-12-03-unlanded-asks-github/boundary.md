@@ -48,7 +48,7 @@ trusted, and stays untrusted: a clone's origin can be another local clone (`loca
 ## LIMITS
 
 - The 300 s deadline on each `git` call of `_ask_true_tip` is a hang guard; its danger and measurement are written
-  beside it in `scratch_reap.py`.
+  beside `TRUE_TIP_S` in `scratch_reap.py`.
 
 ## PROOF
 
