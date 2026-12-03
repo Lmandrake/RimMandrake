@@ -1,9 +1,12 @@
+# Every 5 minutes: the machine's load sits near its line at night, and a run starts a batch only under it. A run that
+# finds the load over the line ends in about 1 s (measured 2026-12-03 12:22 AM PST), so a short period costs little and
+# catches more of the minutes under the line (the first systemd run ran one batch, then the load crossed the line).
 [Unit]
-Description=Keep the publish door's read records fresh on origin/main every 20 minutes (door_reads_refresh.py run)
+Description=Keep the publish door's read records fresh on origin/main every 5 minutes (door_reads_refresh.py run)
 
 [Timer]
 OnBootSec=15min
-OnUnitInactiveSec=20min
+OnUnitInactiveSec=5min
 
 [Install]
 WantedBy=timers.target

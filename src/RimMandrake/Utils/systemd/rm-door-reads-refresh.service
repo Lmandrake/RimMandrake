@@ -18,7 +18,7 @@ SuccessExitStatus=4
 Nice=15
 IOSchedulingClass=idle
 # budget: danger=a hung test holds this unit, and systemd starts no second run, so no record is refreshed again;
-# budget: longest=351 s measured (the first run, 6 tests then the load line, 2026-12-02 11:20 PM PST); a run with the
+# budget: longest=351 s measured (6 tests, then the load line; 2026-12-02 11:20 PM PST; under systemd 168 s); a run with the
 # budget: load under the line all the way is about 2500 s (ESTIMATE: 274 tests; the door ran 220 in about 1420 s on
 # budget: 2026-12-02); 10x that, rounded up. A run killed here keeps every record it made; the next run goes on
 TimeoutStartSec=25200
