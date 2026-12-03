@@ -26,7 +26,34 @@ than returning PASS. After the program seals your decision, it may ask you to re
 second fix flags its file. A test gap alone never flags it. There is no third read.
 """
 SHA = re.compile(r"[0-9a-f]{7,40}\Z")
+MOD_ROOTS = (["src", "RimMandrake"], ["src", "RimStarWars"], ["src", "RimUtinni"], ["design", "concepts"])
+NON_MOD_SRC = frozenset(("rimflow", "Utils", "bridgetools"))
 READER_MODEL = "gpt-6.2-sol"
+
+
+def clean_rel(path, root=None):
+    raw = str(path)
+    if root is not None and os.path.isabs(raw):
+        try:
+            raw = Path(raw).resolve(strict=False).relative_to(Path(root).resolve(strict=False)).as_posix()
+        except ValueError:
+            pass
+    rel = judge._check_safe_rel(raw)
+    if rel == ".":
+        raise judge.Refused("path outside allowed room root refused: %s" % path)
+    return rel
+
+
+def _mod_of_rel(rel):
+    import code_review_status
+
+    mod = code_review_status.mod_of(rel)
+    if mod:
+        return mod
+    parts = rel.split("/")
+    if len(parts) >= 4 and parts[:2] in MOD_ROOTS and parts[2] not in NON_MOD_SRC and not parts[2].startswith("_"):
+        return parts[2]
+    return None
 PREP_TOOLS = [
     "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check",
     "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "plugins",
@@ -111,10 +138,17 @@ def repair_covered_paths(store, sha):
 def completed(store, sha, paths=None):
     if not SHA.fullmatch(sha or ""):
         return False
+    if paths is not None:
+        try:
+            want = {clean_rel(p) for p in paths}
+        except judge.Refused:
+            return False
+    else:
+        want = None
     covered = repair_covered_paths(store, sha)
     for _, record, repaired in decisions_at(store, sha):
         covered.update(p for p, verdict in record["decisions"].items() if verdict["decision"] == "PASS" or repaired)
-    return bool(covered) and (paths is None or set(paths) <= covered)
+    return bool(covered) and (want is None or want <= covered)
 
 
 def git(root, *args):
@@ -188,10 +222,10 @@ def page_inputs(root, sha, paths):
                 inputs[path].append(tests)
     for path in paths:
         parts = path.split("/")
-        if len(parts) >= 4 and parts[:2] == ["src", "RimMandrake"]:
+        if len(parts) >= 4 and parts[:2] in MOD_ROOTS and parts[2] not in NON_MOD_SRC and not parts[2].startswith("_"):
             version = Path("design/concepts", parts[2], "version")
             inputs[path].extend(str(version / name) for name in ("bars.md", "locked_bars.json", "test_table.json")
-                                if exists(str(version / name)))
+                                if exists(str(version / name)) and str(version / name) not in inputs[path])
     return inputs
 
 
@@ -269,7 +303,7 @@ def normalize_verdict(paths, session, result):
 
 def read_fix(root, store, sha, paths, reader, repair=None):
     sha = published_sha(root, sha)
-    paths = list(dict.fromkeys(judge._check_safe_rel(path) for path in paths))
+    paths = list(dict.fromkeys(clean_rel(path, root) for path in paths))
     directory = store / sha
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     with (directory / "lock").open("a") as lock:
@@ -322,10 +356,10 @@ def read_fix(root, store, sha, paths, reader, repair=None):
 
 def check_stops(paths):
     import control
-    import code_review_status
     import mod_owner_hold
 
-    mods = {mod for path in paths if (mod := code_review_status.mod_of(path))}
+    normed = [clean_rel(path) for path in paths]
+    mods = {mod for path in normed if (mod := _mod_of_rel(path))}
     try:
         for mod in sorted(mods):
             hold = mod_owner_hold.held(mod)

@@ -6,6 +6,7 @@
     fresh_reader.py holds <sha> <path>...        check the read or the legacy review record
 """
 import argparse
+import contextlib
 import json
 import os
 import re
@@ -99,13 +100,25 @@ Publish the changed review record shard under `infrastructure/state/code_review/
 """.format(maker=maker or "unknown", sha=sha or "?", rows="\n".join(rows) or "   (the title names no file)")
 
 
+@contextlib.contextmanager
+def _with_crs_root(root):
+    import code_review_status as crs_mod
+
+    old = crs_mod.ROOT
+    crs_mod.ROOT = str(root)
+    try:
+        yield crs_mod
+    finally:
+        crs_mod.ROOT = old
+
+
 def flag_kind(rel):
     """-> "present" when `rel` is FLAGGED now and the flag was made on its present bytes, "older" when it is FLAGGED on
     older bytes (flagged before a later fix changed it), None when it is not flagged. Raises when the flags cannot be
     read. `check --record` reads DIRTY on a FLAGGED file (selftest_code_review_page_state.py pins it), so the flag is
     read here."""
     import code_review_status as CRS
-    path = rel if os.path.isabs(rel) else os.path.join(REPO, rel)    # as `check --record` reads it: cwd=REPO
+    path = str(rel) if os.path.isabs(str(rel)) else os.path.join(CRS.ROOT, str(rel))
     try:
         rec = CRS.flags().get(CRS.canonical_rel(CRS.repo_rel(path)))
     except CRS.FlagsUnreadable as e:
@@ -123,8 +136,9 @@ def flagged_on_bytes(rel):
 def holds(sha, paths, runner=None, flagged=None):
     """-> 0 when each path has a review record (READ-CLEAN on its present bytes, or FLAGGED: on its present bytes, or
     before a later fix, since nobody reviews a FLAGGED file again), 1 when one lacks it, 2 when it could not be read."""
+    import code_review_status as crs_mod
     import time_budget
-    run = runner or (lambda argv: subprocess.run(argv, cwd=REPO, capture_output=True, text=True,
+    run = runner or (lambda argv: subprocess.run(argv, cwd=crs_mod.ROOT, capture_output=True, text=True,
                                                  timeout=time_budget.CALL_S))
     # a flag on older bytes holds too: a file FLAGGED before a later fix is never reviewed again (code_review.md, "If
     # you are the reader of a FLAGGED file, stop"); its weekly examination reads it
@@ -180,8 +194,9 @@ def sealed_look(root, sha, paths, mod=None):
 
 
 def covered_elsewhere(root, sha, path):
+    path = beside.clean_rel(path, root)
     parts = path.split("/")
-    if len(parts) < 4 or parts[:2] not in (["src", "RimMandrake"], ["design", "concepts"]):
+    if len(parts) < 4 or parts[:2] not in beside.MOD_ROOTS or parts[2] in beside.NON_MOD_SRC or parts[2].startswith("_"):
         return False
     mod = parts[2]
     if not Path(root, "design", "concepts", mod).is_dir():
@@ -199,12 +214,15 @@ def covered_elsewhere(root, sha, path):
 
 
 def _paths_to_read(root, store, sha, paths):
-    return [path for path in paths if not beside.completed(store, sha, [path])
-            and not flag_kind(path) and not covered_elsewhere(root, sha, path)]
+    normed = list(dict.fromkeys(beside.clean_rel(path, root) for path in paths))
+    with _with_crs_root(root):
+        return [path for path in normed if not beside.completed(store, sha, [path])
+                and not flag_kind(path) and not covered_elsewhere(root, sha, path)]
 
 
 def current_completed(root, path):
     """Does the current file have a sealed read of its landed bytes?"""
+    path = beside.clean_rel(path, root)
     rel = ":(literal)" + path
     sha = beside.git(root, "log", "-1", "--format=%H", "origin/main", "--", rel)
     if not sha or not completed_paths(root, sha, [path]):
@@ -216,15 +234,20 @@ def current_completed(root, path):
 
 def holds_current(root, paths, legacy_sha=None):
     legacy = []
-    for path in paths:
+    for raw in paths:
         try:
+            path = beside.clean_rel(raw, root)
             if current_completed(root, path):
                 print("Fresh read already complete: " + path)
                 continue
-        except (beside.CouldNotLook, OSError, ValueError, subprocess.SubprocessError) as error:
-            print("could not read a sealed result for %s: %s" % (path, error), file=sys.stderr)
+        except (beside.CouldNotLook, beside.judge.Refused, OSError, ValueError, subprocess.SubprocessError) as error:
+            print("could not read a sealed result for %s: %s" % (raw, error), file=sys.stderr)
+            path = str(raw)
         legacy.append(path)
-    return holds(legacy_sha, legacy) if legacy else 0
+    if not legacy:
+        return 0
+    with _with_crs_root(root):
+        return holds(legacy_sha, legacy)
 
 
 def unread_fix_commands(root, store, session):
@@ -235,7 +258,8 @@ def unread_fix_commands(root, store, session):
     trailer = f"{MAKER_SESSION}: {session}"
     rows = beside.git(root, "log", "--fixed-strings", "--grep=" + trailer,
                      "--format=%H%x1f%(trailers:only,unfold)%x1e", "origin/main")
-    commands = []
+    commits = []
+    all_code = set()
     for row in rows.split("\x1e"):
         if not row.strip():
             continue
@@ -244,9 +268,34 @@ def unread_fix_commands(root, store, session):
             continue
         names = beside.git(root, "-c", "core.quotePath=false", "diff-tree", "--root", "--no-commit-id",
                           "--name-only", "-r", "-z", "--diff-filter=ACMRT", sha).split("\0")
-        paths = _paths_to_read(root, store, sha, (path for path in names if is_code(path)))
-        if paths:
-            commands.append(shlex.join(["python3", "src/RimMandrake/rimflow/fresh_reader.py", "read", "--fix", sha, *paths]))
+        code_paths = [beside.clean_rel(path, root) for path in names if path and is_code(path)]
+        if code_paths:
+            commits.append((sha, code_paths))
+            all_code.update(code_paths)
+    if not commits:
+        return []
+    live_entries = beside.git(root, "-c", "core.quotePath=false", "--literal-pathspecs", "ls-tree", "-rz",
+                              "--name-only", "origin/main", "--", *sorted(all_code))
+    live_on_main = {p for p in live_entries.split("\0") if p}
+    seen = set()
+    commands = []
+    for sha, code_paths in commits:
+        candidates = []
+        for path in code_paths:
+            if path in seen or path not in live_on_main:
+                continue
+            seen.add(path)
+            candidates.append(path)
+        paths = _paths_to_read(root, store, sha, candidates)
+        still_owed = []
+        for path in paths:
+            later_shas = beside.git(root, "log", "--format=%H", sha + "..origin/main", "--", ":(literal)" + path).splitlines()
+            if any(beside.completed(store, later.strip(), [path]) or covered_elsewhere(root, later.strip(), path)
+                   for later in later_shas if later.strip()):
+                continue
+            still_owed.append(path)
+        if still_owed:
+            commands.append(shlex.join(["python3", "src/RimMandrake/rimflow/fresh_reader.py", "read", "--fix", sha, *still_owed]))
     return list(reversed(commands))
 
 
@@ -267,7 +316,8 @@ def stop_check(stdin):
 def completed_paths(root, sha, paths):
     full = beside.published_sha(root, sha)
     store = beside.record_store()
-    return all(beside.completed(store, full, [path]) or covered_elsewhere(root, full, path) for path in paths)
+    normed = [beside.clean_rel(path, root) for path in paths]
+    return all(beside.completed(store, full, [path]) or covered_elsewhere(root, full, path) for path in normed)
 
 
 def read_published(root, sha, paths):

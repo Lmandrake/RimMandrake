@@ -438,6 +438,87 @@ class ReaderTests(unittest.TestCase):
                                  lambda _: ("new-reader", {check: {"decision": "PASS"}}))
             self.assertEqual(FR.unread_fix_commands(self.root, self.store, "test-session"), [])
 
+    def test_check_stops_and_completed_normalize_dot_slash_and_abs_paths(self):
+        import mod_owner_hold
+
+        held_row = {"mod": "HeldMod", "date": "2026-11-18", "said": "hold"}
+        with patch.object(mod_owner_hold, "held", side_effect=lambda m, holds=None: held_row if m == "HeldMod" else None):
+            with self.assertRaisesRegex(self.module.CouldNotLook, "HELD BY OWNER"):
+                self.module.check_stops(["./src/RimMandrake/HeldMod/Foo.cs"])
+
+        self.read(lambda _: ("new-reader", {p: {"decision": "PASS"} for p in self.paths}))
+        self.assertTrue(self.module.completed(self.store, self.sha, ["./code.py"]))
+        abs_code = str(self.root / "code.py")
+        with patch.object(self.module, "record_store", return_value=self.store), \
+                patch.object(FR, "covered_elsewhere", return_value=False), \
+                patch.object(self.module, "check_stops"), \
+                patch.object(self.module, "read_fix", side_effect=AssertionError("already sealed")):
+            self.assertTrue(FR.completed_paths(self.root, self.sha, ["./code.py", abs_code]))
+            self.assertTrue(FR.current_completed(self.root, "./code.py"))
+            self.assertTrue(FR.current_completed(self.root, abs_code))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(FR.read_published(self.root, self.sha, ["./code.py", abs_code]), 0)
+            with self.assertRaises(self.module.judge.Refused):
+                FR.read_published(self.root, self.sha, [str(self.root.parent / "outside.py")])
+
+    def test_mod_concept_checks_receive_version_inputs_in_packet(self):
+        self.inputs.stop()
+        version = self.root / "design/concepts/Fake/version"
+        checks = self.root / "design/concepts/Fake/checks"
+        version.mkdir(parents=True)
+        checks.mkdir(parents=True)
+        bars = "design/concepts/Fake/version/bars.md"
+        locked = "design/concepts/Fake/version/locked_bars.json"
+        table = "design/concepts/Fake/version/test_table.json"
+        check_rel = "design/concepts/Fake/checks/selftest_behavior.py"
+        (self.root / bars).write_text("- **b1.** Behavior holds.\n")
+        (self.root / locked).write_text(json.dumps({"ids": ["b1"]}))
+        (self.root / table).write_text(json.dumps({"tests": {}}))
+        (self.root / check_rel).write_text("assert True\n")
+        self.git("add", "design")
+        self.git("commit", "-qm", "Add mod concept check")
+        sha = self.git("rev-parse", "HEAD")
+        packet = self.module.build_packet(self.root, sha, [check_rel])
+        for expected in (bars, locked, table):
+            self.assertIn(expected, packet["inputs"][check_rel])
+
+    def test_flag_kind_respects_supplied_root(self):
+        flags_dir = self.root / "infrastructure/state/code_review/flags"
+        flags_dir.mkdir(parents=True)
+        sha256 = hashlib.sha256((self.root / "code.py").read_bytes()).hexdigest()
+        flag_line = json.dumps({
+            "event": "flag", "path": "code.py", "why": "already reviewed and fixed",
+            "ts": "2026-12-01T00:00:00Z", "seat": "BENCH", "sha256": sha256,
+        })
+        (flags_dir / "BENCH.jsonl").write_text(flag_line + "\n")
+        with patch.object(self.module, "record_store", return_value=self.store), \
+                patch.object(self.module, "check_stops") as check_stops, \
+                patch.object(self.module, "read_fix") as read_fix, \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(FR.read_published(self.root, self.sha, ["code.py"]), 0)
+            check_stops.assert_not_called()
+            read_fix.assert_not_called()
+
+    def test_stop_guard_deduplicates_session_commits_and_skips_deleted_files(self):
+        (self.root / "code.py").write_text("print('v1')\n")
+        (self.root / "temp_gone.py").write_text("print('temp')\n")
+        self.git("add", "code.py", "temp_gone.py")
+        self.git("commit", "-qm", "fix code", "-m", "Made-in-session: polish-session")
+        c1 = self.git("rev-parse", "HEAD")
+        (self.root / "code.py").write_text("print('v2')\n")
+        self.git("rm", "-q", "temp_gone.py")
+        self.git("add", "code.py")
+        self.git("commit", "-qm", "polish: tidy code", "-m", "Made-in-session: polish-session")
+        c2 = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", c2)
+        self.assertNotEqual(c1, c2)
+        with patch.object(FR, "covered_elsewhere", return_value=False):
+            commands = FR.unread_fix_commands(self.root, self.store, "polish-session")
+            self.assertEqual(commands, [f"python3 src/RimMandrake/rimflow/fresh_reader.py read --fix {c2} code.py"])
+            self.module.read_fix(self.root, self.store, c2, ["code.py"],
+                                 lambda _: ("new-reader", {"code.py": {"decision": "PASS"}}))
+            self.assertEqual(FR.unread_fix_commands(self.root, self.store, "polish-session"), [])
+
 
 def t_the_packet_contains_only_review_inputs():
     return ReaderTests("test_the_packet_contains_only_review_inputs")
@@ -496,6 +577,10 @@ def main():
         ReaderTests("test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished"),
         t_the_stop_guard_reports_only_unread_fixes_made_here(),
         t_a_withdrawn_finding_ends_the_read(),
+        ReaderTests("test_check_stops_and_completed_normalize_dot_slash_and_abs_paths"),
+        ReaderTests("test_mod_concept_checks_receive_version_inputs_in_packet"),
+        ReaderTests("test_flag_kind_respects_supplied_root"),
+        ReaderTests("test_stop_guard_deduplicates_session_commits_and_skips_deleted_files"),
     ))
     return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
 
