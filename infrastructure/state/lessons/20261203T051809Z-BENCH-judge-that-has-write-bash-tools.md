@@ -1,0 +1,3 @@
+A judge that has the Write and Bash tools puts its probe sources and tools under /tmp, outside its room, when the host has no compiler (Ignition lane 1, 2026-12-02: it installed a .NET 8 SDK and wrote 14 probe files). A transcript wall that counts every path outside the room then stops the look on the judge's own files. Classify a refused read from the transcript (~/.claude/projects/<room path>/<session>.jsonl survives the temporary room) before you blame the judge. Any code edit of judge_beside.py resets the four look-judge calibration rows to UNTESTED (brief_text hashes all code lines), so recalibrate them before you publish.
+item: RIMMANDRAKE_FIX_IGNITION_BLIND_LOOK_STOPPED_ON_ROOM_WALL
+home: skills/using-rimflow
