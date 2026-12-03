@@ -15,7 +15,9 @@ The quicksand and sinkhole pits are FlowWorks terrain (RM_DeepSand, RM_Channel_S
 STATIC (no game): `python3 validation.py` -> `STATIC: PASS (0 findings)`. `--art` runs only the own-art check (OWN_ART).
 LIVE CHAIN (owed, needs the bridge; recorded here so the next poking session fills it in rather than inventing one):
   1. cold load with TileFeatures + VEF + Harmony: 0 config errors naming RM_TileFeature*, RM_CompGeyserGas, RM_Plant_*, RM_Day*,
-     RM_*Vent*, RM_RottenStench, RM_DustStorm; the Harmony census line names no 'Poisonous flora' / 'More infestations' failure. [UNMEASURED]
+     RM_*Vent*, RM_RottenStench, RM_DustStorm; the Harmony census line names no 'Poisonous flora' / 'More infestations' failure;
+     no 'Failed to find any textures' / 'Could not load Texture2D' line names Things/Plant/RM_*Cactus or
+     Things/Building/RM_*Vent (the own art of OWN_ART).                                                                  [UNMEASURED]
   2. quicktest map on a tile given RM_Cactus_Barrel (world_* tools): RM_Plant_BarrelCactus is among the wild plants.          [UNMEASURED]
   3. tile given RM_ToxicVents: 6-12 RM_ToxicVent on the map; one dev-forced active cycle puts ToxGas in the gas grid.          [UNMEASURED]
   4. tile given RM_RottenStench: the permanent condition is active; a colonist gains RM_RottenStench within 2500 ticks; weather
