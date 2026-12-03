@@ -67,3 +67,16 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-02 5:41 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-02 5:41 PM PST).
 - Record: `version/stage_record.json`.
+
+### 2026-12-02 7:20 PM PST, Stage 3 checks built (by BENCH, RIMMANDRAKE_AUTOBUILD_IGNITION_EIGHTEEN_BARS_LEFT)
+
+- Built: one scene-library module per scenes.json scene (`src/RimMandrake/Ignition/scenes/sc_*.py`, 19), each a live
+  `collect()` and a pure `decide()`; the names they read are on `version/runtime_surface.md` (made from `scenes/surface.py`
+  and the four `surface_ext_*.py`). `validation.py --scene <id>` runs a module through `scene.py accept`.
+- Offline proof: `T_SCENE_DECISIONS` (`selftest_ignition_scenes.py`): 19 scenes, 469 rows, 149 planted wrong games; green
+  on a good game, FAIL with the mod loaded and its runtime absent, nothing decided blind, every plant FAIL, and a station
+  frame check at a non-zero corner. Red seen on a planted fault (`version/evidence/red_seen.json`).
+- Bars not runnable: 18 before, 0 after (`make_test_table.py`, now the table's `made_by`).
+- In-game: all 19 scenes UNRUN (`version/in_game/unrun.jsonl`). Steve1 and Steve2 were free, but no game can load Ignition:
+  the mod has no game-side build yet (no DLL, none of the runtime surface), so `scene.open` would refuse MOD_NOT_LOADED. The
+  runtime is item RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR; each scene runs, red first, once that build loads.
