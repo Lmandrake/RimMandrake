@@ -1,0 +1,1 @@
+{"event": "flag", "path": "src/RimMandrake/rimflow/selftest_report_cards.py", "seat": "OPERATIONS", "sha256": "be10aacdc57304d56c27aa24d5080af34957541550e72cc61c36019d19d1a900", "ts": "2026-12-03T15:48:50.801008Z", "why": "A misspelled --only target ran zero tests and exited green. Reject unknown targets and verify the exit in a CLI regression test."}

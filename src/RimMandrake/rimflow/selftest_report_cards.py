@@ -3262,8 +3262,20 @@ def t_a_report_card_stop_spends_no_red_trial():
                "%s: expected %s, got %s" % (unit, expected, rows[0]))
 
 
+def t_only_rejects_unknown_test_names():
+    unknown = "t_a_stopped_look_is_read_by_its_caus"
+    known = "t_a_stopped_look_is_read_by_its_cause"
+    for selection in (unknown, f"{known},{unknown}"):
+        result = subprocess.run([sys.executable, os.path.abspath(__file__), "--only", selection],
+                                capture_output=True, text=True)
+        ok(result.returncode != 0 and unknown in result.stderr and not result.stdout,
+           "unknown --only selection %r is rejected before running tests (exit=%s, stdout=%r, stderr=%r)"
+           % (selection, result.returncode, result.stdout, result.stderr))
+
+
 def main(argv=None):
-    tests = [t_launchers_wait_for_the_report_card_switch,
+    tests = [t_only_rejects_unknown_test_names,
+             t_launchers_wait_for_the_report_card_switch,
              t_a_report_card_stop_spends_no_red_trial,
              t_a_bad_seal_does_not_hide_an_earlier_pass,
              t_live_wait_uses_only_actionable_orders,
@@ -3368,9 +3380,18 @@ def main(argv=None):
              t_a_check_run_again_only_for_a_new_session_is_over]   # named here: boundary_check reads which tests main() runs
     argv = sys.argv[1:] if argv is None else argv
     only = None
-    if "--only" in argv:
-        only = set(argv[argv.index("--only") + 1].split(","))
     try:
+        if "--only" in argv:
+            selection = argv[argv.index("--only") + 1:]
+            if not selection or not selection[0]:
+                print("FAIL: --only requires a comma-separated list of test names", file=sys.stderr)
+                return 1
+            only = set(selection[0].split(","))
+            unknown = only - {t.__name__ for t in tests}
+            if unknown:
+                print("FAIL: unknown --only test names: " + ", ".join(repr(name) for name in sorted(unknown)),
+                      file=sys.stderr)
+                return 1
         for t in tests:
             if only and t.__name__ not in only:
                 continue
