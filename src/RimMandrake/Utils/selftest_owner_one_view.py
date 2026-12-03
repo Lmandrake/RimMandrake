@@ -7,9 +7,11 @@ Fixtures only: a temp state directory, a temp transcript, fake items and run rec
 no_home.py and owner_queue.one_view existed every test was RED: no count, no shared view.
 """
 import datetime as dt
+import inspect
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,6 +19,8 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "rimflow"))
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
+_SAVED_VIEW_DIR = os.environ.get("RM_OWNER_VIEW_DIR")
 TMP = tempfile.mkdtemp(prefix="selftest_owner_one_view_")
 os.environ["RM_OWNER_VIEW_DIR"] = TMP
 try:
@@ -205,6 +209,7 @@ def t_the_page_builds_from_one_view():
     with open(os.path.join(HERE, "maturation_now.py"), encoding="utf-8") as f:
         assert "one_view(" in f.read()
     import maturation_now as M
+    assert "owner_queue.write_view(" in inspect.getsource(M.live_facts), "live_facts must write the view it built"
     d = {"view": {"his": [{"item": "X_ONE", "q": "Pick it"}], "ours": [], "home": HOME},
          "needs": {"journal": ["Gimme Some Slack: question 4, poles"], "mandrake": [], "conductor": [], "pipeline": []}}
     md = "\n".join(M.view_block(d, "md"))
@@ -354,13 +359,22 @@ def main():
              t_lane_route_is_his, t_asks_oldest_first_with_age, t_lane_ask_filter,
              t_a_wait_on_a_mod_hold_is_not_his, t_the_flight_tag_is_for_a_flight_test]
     failed = 0
-    for t in tests:
-        try:
-            t()
-            print("PASS", t.__name__)
-        except Exception as e:  # noqa: BLE001
-            failed += 1
-            print("FAIL", t.__name__, "%s: %s" % (type(e).__name__, str(e)[:400]))
+    os.makedirs(TMP, exist_ok=True)
+    os.environ["RM_OWNER_VIEW_DIR"] = TMP
+    try:
+        for t in tests:
+            try:
+                t()
+                print("PASS", t.__name__)
+            except Exception as e:  # noqa: BLE001
+                failed += 1
+                print("FAIL", t.__name__, "%s: %s" % (type(e).__name__, str(e)[:400]))
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
+        if _SAVED_VIEW_DIR is None:
+            os.environ.pop("RM_OWNER_VIEW_DIR", None)
+        else:
+            os.environ["RM_OWNER_VIEW_DIR"] = _SAVED_VIEW_DIR
     print("FAILED %d of %d" % (failed, len(tests)) if failed else "ALL PASS (%d)" % len(tests))
     return 1 if failed else 0
 
