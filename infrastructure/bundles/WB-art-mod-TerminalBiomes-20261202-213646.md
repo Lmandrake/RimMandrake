@@ -10,5 +10,10 @@ State: waiting on the owner's pick. 1 member, 0 closed.
   rm-judge passed two (A: length 97%/93% of the side, ranked first; B: 100%/96%, fins folded) and refused two (a lost
   fin; a different-looking design). Pick picture: D:\ClaudeWork\rimmandrake\showings\fish_front_back_20261202\heemin_pick.png
   (outcomes.json and evidence/heemin/ beside it, tools included). Nothing installed. Dated wait on his pick.
+- Fixed with no ticket (the filing gate refused a hand-off): art_eval made a diagonal or overhead swimmer front/back a
+  blocking fault (F_TOPDOWN, F_SOUTH_NOT_FRONT), which refused the 2026-12-01 Heemin r1 three rounds. Fix 2453eea900
+  (selftest_art_eval red 2, then green). The fresh reader found it too broad (a rear-view south would pass) and
+  repaired it at ffc045fc300 (codes stay blocking for swimmers; their meaning admits a diagonal view with a clear
+  front or rear; severity@v7); file flagged, no third read. Lesson 20261203T000541Z-BENCH-polish-when-demotion.
 
 Next: his pick (A, B or keep); then `art.py install` of the picked set and the size check part.
