@@ -828,11 +828,11 @@ def b2_settings_dialog(s):
     s.call("jawa/window_list_close", action="close", typeName="ModSettings", closeAll=True)
     # a dialog that never opened never closes, so nothing is written: that is UNMEASURED, not a MOD fail (live 2026-10-19)
     disk = read_settings_file(s) if opened2 else None
-    s.sset("pitGuardrailEnabled", before)
-    s.call("rimworld/open_mod_settings", modId=settings_surface(s), replaceExisting=True)
+    restore_ok = (s.sset("pitGuardrailEnabled", before) or {}).get("success") is not False
+    opened3 = s.call("rimworld/open_mod_settings", modId=settings_surface(s), replaceExisting=True).get("success") is True
     s.call("jawa/window_list_close", action="close", typeName="ModSettings", closeAll=True)
-    disk2 = read_settings_file(s)
-    if disk is None or disk2 is None or not set_ok or before is None:     # an unread file / refused flip is no round trip
+    disk2 = read_settings_file(s) if opened3 else None
+    if disk is None or disk2 is None or not set_ok or not restore_ok or before is None:     # an unread file / refused flip is no round trip
         st = "UNMEASURED"
     else:
         st = guardrail_roundtrip_verdict(before, disk, disk2)
@@ -1128,9 +1128,9 @@ def g_pit_access(s):
     s.row("B4_access_portable_ladder_out", "PIT_ACCESS_BUILD_LADDERS_CLIMBING_JUMPS", "A1",
           st, "MOD" if st != "UNMEASURED" else "SITE" if not lad.get("survived") else "HARNESS", dict(ladder=lad, pawn=ra, orderTaken=ordered.get(a),
           owed="build-by-colonist, uninstall/re-set and the 4 m refusal are not read by this row"), "B4")
+    st = st_out(rg) if gear.get("success") and ordered.get(g, False) else "UNMEASURED"
     s.row("B4_access_gear_climbs_sheer_4m", "PIT_ACCESS_BUILD_LADDERS_CLIMBING_JUMPS", "A2",
-          st_out(rg) if gear.get("success") and ordered.get(g, False) else "UNMEASURED",
-          "MOD" if gear.get("success") and ordered.get(g, False) else "HARNESS",
+          st, "MOD" if st != "UNMEASURED" else "HARNESS",
           dict(gear=str(gear)[:160], pawn=rg, orderTaken=ordered.get(g)), "B4")
     st = st_out(rc, want_out=False) if ordered.get(ctl, False) else "UNMEASURED"
     s.row("B4_access_no_gear_stays_in", "PIT_ACCESS_BUILD_LADDERS_CLIMBING_JUMPS", "A2", st, "MOD" if st != "UNMEASURED" else "HARNESS",
