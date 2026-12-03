@@ -1,0 +1,3 @@
+A fresh reader (fresh_reader.py read) that repairs a fix commits and publishes its repair from the FIXER's clone, while the fixer's run is still alive. A plain 'git pull --rebase' in that clone during the read rebases the reader's unlanded commit to a new sha (seen 2026-12-03: 133f648591 became 78b34c6d5a; the publish still landed it as b12c523af6). Before you sync or commit in your clone while fresh_reader runs, look at 'git log origin/main..HEAD' and the clone's publish lock: a commit you did not make is the reader's.
+item: RIMMANDRAKE_CARRY_CONTROL_COPY_BY_GIT_TO_WORK_DESKTOP
+home: skills/clone-landing-commits/SKILL.md
