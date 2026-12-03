@@ -83,7 +83,8 @@ def _flights(rows):
 
 def _judge_flight(rows, a, b, kind):
     """Faults of one whole flight rows[a-1 .. b+1]; b is the first Grounded row after it."""
-    n, tpf, prefix = kind["frames"], kind["tpf"], kind["prefix"]
+    n, tpf = kind["frames"], kind["tpf"]
+    prefixes = [kind["prefix"]] + ([kind["female"]] if kind.get("female") else [])
     faults = []
 
     def fault(code, i, text):
@@ -102,7 +103,7 @@ def _judge_flight(rows, a, b, kind):
         if prev["state"] in (TAKING_OFF, LANDING) and cur["state"] != prev["state"] and prev["lerp"] != LAST_LERP \
                 and not (prev["state"] == TAKING_OFF and cur["state"] == LANDING):
             fault("LERP", i, "%s ended at lerp %s, not %d" % (prev["state"], prev["lerp"], LAST_LERP))
-    span_anim, span_from, seen = None, None, set()
+    span_anim, span_from, span_prefix, seen = None, None, None, set()
     for i in range(a, b):
         r, prev = rows[i], rows[i - 1]
         if not r["anim"]:
@@ -111,7 +112,7 @@ def _judge_flight(rows, a, b, kind):
         if i > a and r["start"] != prev["start"] and r["anim"] == prev["anim"]:
             fault("RESTART", i, "animation %s restarted at %s without a change of animation" % (r["anim"], r["start"]))
         if r["anim"] != span_anim or (i > a and r["start"] != prev["start"]):
-            span_anim, span_from, seen = r["anim"], i, set()
+            span_anim, span_from, span_prefix, seen = r["anim"], i, None, set()
         if r["start"] == r["tick"] and r["anim"] != prev["anim"] and r["graphic"] == r["texpath"] == "":
             # SetAnimation dirtied the render tree. Start counting observed frames on the next tick.
             span_from = i + 1
@@ -121,8 +122,12 @@ def _judge_flight(rows, a, b, kind):
         if r["graphic"] != want:
             fault("FRAME", i, "graphic %r, the clock selects %r" % (r["graphic"], want))
         dirs = {FACING_DIR.get(r["facing"]), FACING_DIR.get(prev["facing"])}
-        if not any(r["texpath"] == frame_texpath(prefix, k, d) for d in dirs if d):
-            fault("TEXPATH", i, "texPath %r, want %r" % (r["texpath"], frame_texpath(prefix, k, r["facing"])))
+        allowed = [span_prefix] if span_prefix is not None else prefixes
+        matched = [p for p in allowed if any(r["texpath"] == frame_texpath(p, k, d) for d in dirs if d)]
+        if not matched:
+            fault("TEXPATH", i, "texPath %r, want %r" % (r["texpath"], frame_texpath(allowed[0], k, r["facing"])))
+        elif span_prefix is None:
+            span_prefix = matched[0]
         seen.add(r["graphic"])
         if i - span_from + 1 == (n + 1) * tpf and n > 1 and len(seen) == 1:
             fault("FROZEN", i, "one whole loop of %s showed one frame of %d: %s" % (r["anim"], n, sorted(seen)))
@@ -140,6 +145,8 @@ def judge_bird(rows, kind):
     """rows: one dict per tick (tick, state, lerp, anim, start, graphic, texpath, facing). kind: prefix, frames, tpf.
     -> {"verdict": PASS|FAIL|NOT JUDGED|NO FLIGHT, "faults": [...], "flights": [...]}"""
     out = {"verdict": NO_FLIGHT, "faults": [], "flights": []}
+    if not rows:
+        return dict(out, verdict=NOT_JUDGED, why="no ticks in the series")
     for x, y in zip(rows, rows[1:]):
         if y["tick"] != x["tick"] + 1:
             return dict(out, verdict=NOT_JUDGED, why="ticks %d to %d are not in the series" % (x["tick"] + 1, y["tick"] - 1))
@@ -176,7 +183,7 @@ def outcome(verdicts):
         return "MOD FAILURE"
     if PASS in vs:
         return "SUCCESS"
-    if all(v == NO_FLIGHT for v in vs):
+    if vs and all(v == NO_FLIGHT for v in vs):
         return "RANDOM MISS"
     return "COULD NOT LOOK"
 
@@ -333,9 +340,15 @@ def main(argv):
             print("%s %s: %d frames x 3 facings, %s" % ("FAIL" if miss else "PASS", nm, k["frames"],
                                                        ("missing " + ", ".join(miss)) if miss else "all present"))
         return 1 if bad else 0
+    if len(argv) < 3:
+        print(__doc__)
+        return 2
     path, kinds = argv[1], {}
     for a in argv[2:]:
-        pawn, _, kd = a.partition("=")
+        pawn, sep, kd = a.partition("=")
+        if not sep or not pawn or not kd:
+            print(__doc__)
+            return 2
         k = kind_of(kd)
         if k is None:
             print("no PawnKindDef of ours named %s sets a flip-book" % kd)

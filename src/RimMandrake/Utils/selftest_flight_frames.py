@@ -46,7 +46,7 @@ def row(tick, state, lerp=0, anim="", start=-99999, graphic="", texpath="", faci
             "texpath": texpath, "facing": facing}
 
 
-def flight(t0=100, ground_before=5, flying=60, ground_after=4, loop=LOOP_TPF2, anim="ChickenFlyEast"):
+def flight(t0=100, ground_before=5, flying=60, ground_after=4, loop=LOOP_TPF2, anim="ChickenFlyEast", prefix=PREFIX):
     """A whole natural flight: Grounded, TakingOff lerp 0..49, Flying, Landing lerp 0..49, Grounded."""
     rows, t = [], t0
     for _ in range(ground_before):
@@ -56,7 +56,7 @@ def flight(t0=100, ground_before=5, flying=60, ground_after=4, loop=LOOP_TPF2, a
     plan = [("TakingOff", i) for i in range(50)] + [("Flying", 0)] * flying + [("Landing", i) for i in range(50)]
     for state, lerp in plan + [("Grounded", 0)]:        # the first Grounded row still carries the animation
         i = loop[(t - start) % len(loop)]
-        rows.append(row(t, state, lerp, anim, start, "%s_%d" % (anim, i), "%s%d_east" % (PREFIX, i + 1)))
+        rows.append(row(t, state, lerp, anim, start, "%s_%d" % (anim, i), "%s%d_east" % (prefix, i + 1)))
         t += 1
     for _ in range(ground_after - 1):
         rows.append(row(t, "Grounded"))
@@ -69,7 +69,7 @@ def codes(v):
 
 
 def t_a_full_flight_passes():
-    """a full flight passes, read through the names that c.flight() records"""
+    """a full flight passes, read through the names that c.flight() records (male and female prefixes)"""
     good = flight()
     tracks = scene_cond.flight("thing:Chicken101")
     names = [t.name for t in tracks]
@@ -77,8 +77,17 @@ def t_a_full_flight_passes():
     probes_ok = all(isinstance(t, scene_cond.ProbeTrack) and t.probe["pawn"] == "Chicken101" for t in tracks) \
         and sorted(t.probe["p"] for t in tracks) == sorted(F.PROBE_OF.values())
     v1 = F.judge_bird(F.series_from_frames(frames, "Chicken101"), CHICKEN)
-    check(probes_ok and len(set(names)) == 8 and v1["verdict"] == F.PASS and F.outcome({"b": v1}) == "SUCCESS",
-          "a full flight passes", (names, v1["verdict"], v1["faults"][:2]))
+    fem_prefix = "Things/Pawn/Animal/Chicken/Chicken_f_Flying_"
+    dimorphic = dict(CHICKEN, female=fem_prefix)
+    vf = F.judge_bird(flight(anim="ChickenFlyFem", prefix=fem_prefix), dimorphic)
+    mixed = flight(anim="ChickenFlyFem", prefix=fem_prefix)
+    for r in mixed:
+        if r["state"] == "Flying":
+            r["texpath"] = r["texpath"].replace(fem_prefix, PREFIX)
+    vm = F.judge_bird(mixed, dimorphic)
+    check(probes_ok and len(set(names)) == 8 and v1["verdict"] == F.PASS and F.outcome({"b": v1}) == "SUCCESS"
+          and vf["verdict"] == F.PASS and vm["verdict"] == F.FAIL and "TEXPATH" in codes(vm),
+          "a full flight passes", (names, v1["verdict"], vf["verdict"], vf["faults"][:2], codes(vm)))
 
 
 def t_a_skipped_state_fails():
@@ -132,11 +141,24 @@ def t_a_bird_still_in_the_air_at_the_limit_is_not_judged():
 
 
 def t_no_bird_took_off_is_an_allowed_miss():
-    """"no bird took off" is an allowed miss"""
+    """"no bird took off" is an allowed miss; zero ticks or zero birds is COULD NOT LOOK, never RANDOM MISS"""
     s7 = [row(t, "Grounded") for t in range(100, 400)]
     v7 = F.judge_bird(s7, CHICKEN)
-    check(v7["verdict"] == F.NO_FLIGHT and F.outcome({"a": v7, "b": copy.deepcopy(v7)}) == "RANDOM MISS",
-          "\"no bird took off\" is an allowed miss", v7["verdict"])
+    ve = F.judge_bird([], CHICKEN)
+    with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as tf:
+        empty_trace = tf.name
+    try:
+        cli_no_path = F.main(["judge"])
+        cli_no_pawns = F.main(["judge", empty_trace])
+        cli_bad_spec = F.main(["judge", empty_trace, "RM_Skiralim"])
+    finally:
+        os.unlink(empty_trace)
+    check(v7["verdict"] == F.NO_FLIGHT and F.outcome({"a": v7, "b": copy.deepcopy(v7)}) == "RANDOM MISS"
+          and ve["verdict"] == F.NOT_JUDGED and F.outcome({"a": ve}) == "COULD NOT LOOK"
+          and F.outcome({}) == "COULD NOT LOOK"
+          and cli_no_path == 2 and cli_no_pawns == 2 and cli_bad_spec == 2,
+          "\"no bird took off\" is an allowed miss",
+          (v7["verdict"], ve["verdict"], F.outcome({}), cli_no_path, cli_no_pawns, cli_bad_spec))
 
 
 def t_the_asset_audit_names_a_missing_texture():
