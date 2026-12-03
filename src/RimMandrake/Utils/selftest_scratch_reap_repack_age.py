@@ -70,9 +70,7 @@ def t_a_repack_is_not_work(c: Path):
 
 
 def t_a_commit_is_work(c: Path):
-    (c / "c.txt").write_text("c\n")
-    git(c, "add", "c.txt")
-    git(c, "commit", "-q", "-m", "c")
+    git(c, "commit", "-q", "--allow-empty", "-m", "c")
     check(not old(c), "a-commit-is-work: a commit in it makes it young")
 
 
