@@ -221,10 +221,25 @@ def run_live(out_dir, log=print):
                                   "aligned": tag_read == q.get("tag")})
         s["misaligned"] = sum(1 for r in s["requests"] if not r["aligned"])
     os.makedirs(out_dir, exist_ok=True)
+    t_shot = time.time() - 1.0      # 1 s slack for the filesystem's mtime rounding (a fact of NTFS/drvfs, not a bar)
     shot = B.call("jawa/take_screenshot", fileName="species_tint_close")
     src = shot.get("filePath")
-    if src and os.path.isfile(src):
+    # The game writes the PNG at end of frame, after the call returns; the same name from an earlier run sat there and
+    # was copied as this run's capture once (job J20261203T041612Z-335732 copied job 2's old-def shot). Copy only a file
+    # newer than the call whose size has settled; 20 s bounds the wait (the shot landed within ~1 s on SteveDesktop).
+    fresh, last = False, -1
+    for _ in range(40):
+        if src and os.path.isfile(src) and os.path.getmtime(src) >= t_shot:
+            size = os.path.getsize(src)
+            if size == last and size > 0:
+                fresh = True
+                break
+            last = size
+        time.sleep(0.5)
+    if fresh:
         shutil.copy2(src, os.path.join(out_dir, "species_tint_close.png"))
+    else:
+        src = "NOT COPIED (no fresh file at %s within 20 s)" % src
     for s in subjects:
         name = "portrait_%s_%s_%s.png" % (s["species"], s["forced"], s["id"])
         B.call("jawa/pawn_portrait", pawn=str(s["id"]), path=os.path.join(win_path(out_dir), name), width=256, height=256,
