@@ -159,6 +159,26 @@ def t_owed_is_build():
         ids = M.refused_ids(f)
         ok(isinstance(ids, list) and "game_side_build" in ids,
            "refused_ids carries game_side_build, so the Dispatch step launches and judges progress on it (%s)" % ids)
+        import maturation_dispatch as D
+
+        ok(ids == ["game_side_build"], "the missing DLL is the only refusal in the Dispatch fixture")
+        cfg = {"advancing": [MOD], "cap_tokens": 1000, "max_live": 1, D.MM.PINS_KEY: {}}
+        st, started = {}, []
+        now = 1796256000.0
+
+        def launch(mod, cap, item, **kwargs):
+            started.append(mod)
+            return 0, "stubbed Stage 3 launch", "selftest-stage-three"
+
+        rows, launches = D.decide(cfg, st, {MOD: dict(f, live_units=[])}, now)
+        D.execute(root, cfg, st, rows, launches, now,
+                  {"launch": launch, "known": set, "file": lambda *args: (True, "stubbed filing")})
+        ok(started == [MOD] and rows[0]["decision"] == "launched"
+           and st["mods"][MOD]["launches"][0]["stage"] == "offline_build",
+           "Dispatch starts a Stage 3 builder for the missing DLL (%s)" % rows[0]["decision"])
+        with open(os.path.join(root, "design", "concepts", MOD, M.RECORD)) as record:
+            ok(json.load(record)["stage"] == "offline_build", "Dispatch leaves the mod at Stage 3")
+
         write(root, "src/RimMandrake/%s/Assemblies/RM_X.dll" % MOD, "MZ")
         f = M.build_facts(root, MOD)
         ok("game_side_build" not in (f.get("build_refusals") or []) and "game_side_build" not in (M.refused_ids(f) or [])
