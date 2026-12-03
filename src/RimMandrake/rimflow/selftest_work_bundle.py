@@ -481,7 +481,8 @@ def t_restart_until_each_member_has_an_outcome():
         "restart: a new bundle of the system replaces the gated one (%s)" % W.store_read(rec["id"])["state"])
     W.store_write(dict(newer, state="ended"))
     sid, fresh, _ = LOC.resume_choice(run_rec(W, rec), {"target": "P2", "bundle": rec["id"]}, NOW)
-    chk(lambda: sid is None and "state file" in str(fresh), "restart: always fresh, never a resume (%s)" % fresh)
+    chk(lambda: sid is None and "state file" in str(fresh),
+        "restart: with no transcript of its session, fresh from its state file (%s)" % fresh)
     h = LOC.header(run_rec(W, rec), {"n": 2, "target": "P2", "bundle": rec["id"], "open_lane": ["P2", "P3"],
                                      "state_file": rec["state_file"]}, NOW)
     chk(lambda: rec["state_file"] in h and rec["id"] in h and "a day" not in h,

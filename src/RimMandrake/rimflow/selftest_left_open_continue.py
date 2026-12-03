@@ -33,7 +33,8 @@ atexit.register(shutil.rmtree, TMP, True)
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
-os.environ["RM_RUN_VOIDS_FILE"] = os.path.join(TMP, "voids.jsonl")     # a stop's void reaches the books, as live
+os.environ["RM_RUN_VOIDS_FILE"] = os.path.join(TMP, "voids.jsonl")
+os.environ["RM_WORK_BUNDLE_DIR"] = os.path.join(TMP, "work_bundle")     # a bundle restart writes only a test store     # a stop's void reaches the books, as live
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
 _LIVE_DRAIN = DH.drain_refusal
@@ -1125,6 +1126,103 @@ def t_a_context_reload_continues_fresh_without_owed_or_daily_limit():
           p_wrapped.get("act") == "none", str(p_wrapped))
 
 
+# ---------------------------------------------------------------- a work bundle's restart resumes its own session
+# RIMMANDRAKE_DECIDE_WORK_BUNDLE_RESTART_WARM_STILL_COLD_AFTER_WARM_RUNS: the warm-runs job (fc1444b5ff) left every
+# bundle restart cold (resume_choice: "never in the old session"); the cold read (slender-pipeline cold_read_archmagi.md
+# finding 8) counted 27 bundle restarts a week. Page: design/specs/2026-12-01-slender-pipeline/warm-runs/boundary.md.
+BUNDLE_GATES = {k: (lambda a: None) for k in LOC.GATES}
+
+
+def _bundle_transcript(sid, context, model):
+    """A transcript under the fake projects dir: its last main-thread turn read `context` tokens on `model`."""
+    d = os.path.join(PROJECTS, "-old-bundle-clone")
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, sid + ".jsonl"), "w", encoding="utf-8") as f:
+        f.write(json.dumps({"type": "user", "message": {"content": "brief"}}) + "\n")
+        f.write(json.dumps({"type": "assistant", "message": {"model": model, "usage": {
+            "input_tokens": 10, "cache_creation_input_tokens": 0, "cache_read_input_tokens": context - 20,
+            "output_tokens": 10}}}) + "\n")
+
+
+def bundle_restart(context, result="success (exited 0)", window=1000000, model="claude-opus-5-5", said="did group one",
+                   transcript=True):
+    """One bundle run ends with two members open and one ticket waiting on the bundle; finish plans, the step launches.
+    -> (the launch, the bundle record after it, the members, the joined ticket, the run's session id)."""
+    import work_bundle as WB
+    clear_continuations()
+    del LAUNCHES[:]
+    N[0] += 1
+    m = ["RIMMANDRAKE_BUNDLE_MEMBER_%d_%s" % (N[0], x) for x in "ABC"]
+    joined = "RIMMANDRAKE_BUNDLE_JOINED_%d_D" % N[0]
+    b = WB.new_record("pipeline:ledger", m, "the test's bundle", "workshop", T0 - 100)
+    b.update(state="live", units=[{"unit": "u-first", "at": T0 - 100, "kind": "launch", "ended_before": 0}], outcomes={})
+    WB.store_write(b)
+    WB.note_waiting(b["id"], [joined], T0)
+    sid = "dddddddd-2222-3333-4444-%012d" % N[0]
+    if transcript:
+        _bundle_transcript(sid, context, model)
+    out = {"session_id": sid, "result": said, "usage": {},
+           "modelUsage": {model: {"contextWindow": window, "canonicalModel": model}}}
+    rec = make_run(item=m[0], brief="# Work bundle WB-test\n\nMembers: %s" % ", ".join(m), result=result, out=out,
+                   env={"RM_WORK_BUNDLE": b["id"]}, next_act_owner="list_dispatch")
+    blank = {"state": "proposed", "wait_until": None, "wait_ts": None, "refusal": None, "refusal_ts": None}
+    facts = {m[0]: dict(blank, state="done"), m[1]: dict(blank), m[2]: dict(blank), joined: dict(blank)}
+    p = LOC.plan(rec, {"state": "done", "notes": []}, facts, now=T0 + 700, gates=BUNDLE_GATES)
+    if p.get("act") != "continue":
+        return {"plan": p}, WB.store_read(b["id"]), m, joined, sid
+    WB.store_write(dict(WB.store_read(b["id"]), state="restarting"))     # as finish's note_end writes it
+    rec = DH.read_record(rec["unit"])
+    rec["continue_plan"] = p
+    DH.write_record(rec)
+    LOC.run(rec["unit"], now=T0 + 760, launch_fn=fake_launch, gates=BUNDLE_GATES, reader=open_reader(),
+            projects=PROJECTS)
+    return (LAUNCHES[-1] if LAUNCHES else {}), WB.store_read(b["id"]), m, joined, sid
+
+
+def t_a_bundle_restart_resumes_its_session():
+    for end in ("success (exited 0)", "killed by the spend watchdog at its cap"):
+        L, b, m, joined, sid = bundle_restart(200000, result=end)
+        ex = L.get("extra") or {}
+        check("a-bundle-restart-resumes-its-session (%s): the restart resumes the ended run's session" % end,
+              L.get("resume_session") == sid and ex.get("continue_how") == "resume", str((L.get("resume_session"), ex)))
+        check("a-bundle-restart-resumes-its-session (%s): the bundle records the restart" % end,
+              any(u.get("kind") == "restart" for u in b.get("units") or []) and b.get("state") == "live", str(b))
+
+
+def t_a_resumed_bundle_reads_its_members_from_the_restart():
+    L, b, m, joined, sid = bundle_restart(200000)
+    brief = L.get("brief", "")
+    head = brief.split("---- the previous run's brief")[0]
+    check("a-resumed-bundle-reads-its-members-from-the-restart: launched as a resume", L.get("resume_session") == sid,
+          str(L.get("extra")))
+    check("a-resumed-bundle-reads-its-members-from-the-restart: the open members and the joined ticket are named",
+          all(t in head for t in (m[1], m[2], joined)) and m[0] not in head.split("Members still open")[-1].split("\n")[0],
+          head)
+    check("a-resumed-bundle-reads-its-members-from-the-restart: the list replaces the brief's member list",
+          "replaces" in head and "same session" in head.lower() and "show" in head, head)
+    check("a-resumed-bundle-reads-its-members-from-the-restart: the joined ticket is a member",
+          joined in b.get("members", []), str(b.get("members")))
+    check("a-resumed-bundle-reads-its-members-from-the-restart: no previous brief rides on a resume",
+          "---- the previous run's brief" not in brief and "fresh session" not in brief.lower(), brief)
+    check("a-resumed-bundle-reads-its-members-from-the-restart: no spend word", not SPEND.search(head), head)
+
+
+def t_a_bundle_that_asked_for_a_fresh_context_restarts_fresh():
+    cases = (("its context is at the checkpoint limit", dict(context=LOC.CHECKPOINT_RESUME_MAX_TOKENS + 1000)),
+             ("its guard read SAVE AND RESTART", dict(context=200000, window=300000, model="claude-test-small")),
+             ("it said 'state saved, restart me'", dict(context=200000, said="PROGRESS: state saved, restart me")),
+             ("its transcript is gone", dict(context=200000, transcript=False)))
+    for name, kw in cases:
+        L, b, m, joined, sid = bundle_restart(**kw)
+        ex = L.get("extra") or {}
+        brief = L.get("brief", "")
+        check("a-bundle-that-asked-for-a-fresh-context-restarts-fresh (%s): fresh" % name,
+              L and not L.get("resume_session") and ex.get("continue_how") == "fresh", str((L.get("resume_session"), ex)))
+        check("a-bundle-that-asked-for-a-fresh-context-restarts-fresh (%s): from the state file and the first brief"
+              % name, b["state_file"] in brief and "---- the previous run's brief" in brief
+              and all(t in brief for t in (m[1], m[2], joined)), brief[:600])
+
+
 def main():
     for t in (test_open_with_note, test_closed, test_lane, test_limit, test_capped, test_killed_voided, test_gates,
               test_finish_kicks, test_launch_records_opt_in, test_waiting,
@@ -1144,7 +1242,9 @@ def main():
               t_a_stopped_run_waits_for_the_account_gate_as_a_new_run, t_a_stopped_run_waits_for_its_stop_switch_to_lift,
               t_a_brief_that_only_mentions_a_lane_names_no_lane,
               t_a_bundle_restart_line_claims_no_daily_limit,
-              t_a_context_reload_continues_fresh_without_owed_or_daily_limit):
+              t_a_context_reload_continues_fresh_without_owed_or_daily_limit,
+              t_a_bundle_restart_resumes_its_session, t_a_resumed_bundle_reads_its_members_from_the_restart,
+              t_a_bundle_that_asked_for_a_fresh_context_restarts_fresh):
         try:
             t()
         except Exception as e:  # noqa: BLE001

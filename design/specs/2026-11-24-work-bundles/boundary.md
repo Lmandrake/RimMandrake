@@ -119,8 +119,9 @@ bundle began), `routed` and `rehomed` (see their promises). A member with none o
 - **outcomes-are-read-from-the-ledger.** Each member's outcome is read from the ledger as the Words above say; the
   record keeps what was read and when.
 - **restart-until-each-member-has-an-outcome.** When a bundle run ends (success, a spend stop, or a failure) and a
-  member is still open, `left_open_continue` restarts the bundle in a FRESH session, never a resume, from its state
-  file and its first brief, on the first open member. A full context, a cap or a death is never a reason to stop. A death by
+  member is still open, `left_open_continue` restarts the bundle on the first open member. The restart resumes the
+  ended run's session, or starts fresh from its state file and its first brief, by the rule of
+  `design/specs/2026-12-01-slender-pipeline/warm-runs/boundary.md` (a-bundle-restart-resumes-its-session). A full context, a cap or a death is never a reason to stop. A death by
   signal (`killed: signal`, `killed: unknown`) restarts too. A run stopped by hand (`pipe stop --kill`, whose result is
   `killed: <its reason>`) is not restarted and the bundle reads `stopped`. A voided run, a pipeline pause, an owner hold
   and a `pipe off` refuse the restart, as for any run: the bundle reads `gated`, and its open members are the lane's

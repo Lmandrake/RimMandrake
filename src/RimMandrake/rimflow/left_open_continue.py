@@ -611,16 +611,8 @@ def whole_or_fresh(ctx, progress, limit=RESUME_WHOLE_MAX_TOKENS):
                  "resumes, so nothing is lost" % size
 
 
-def resume_choice(rec, p, now, projects=None):
-    """-> (session id, None, why it resumes) to resume the ended run's session, or (None, why it starts fresh, None)."""
-    if p.get("bundle"):
-        return None, "a work bundle restarts fresh from its state file %s, never in the old session" % (
-            p.get("state_file") or "-"), None
-    if p.get("kind") == "reload":
-        return None, "context reload ('state saved, restart me'): starting fresh from saved state and progress record", None
-    role = blind_role(rec, p.get("target"))
-    if role:
-        return None, "a blind role (%s) always starts fresh, never in a session that holds earlier context" % role, None
+def ended_transcript(rec, projects=None):
+    """-> (session id, its transcript path) of the ended run, either one None when it cannot be found."""
     import role_launch as RL
     res = RL.read_result(dict(rec))
     result_sid = res.get("session_id") if isinstance(res, dict) else None
@@ -629,7 +621,45 @@ def resume_choice(rec, p, now, projects=None):
     if not sid:
         import stop_resume as SR
         sid = SR.session_of(rec, projects)
-    t = DH.find_transcript(sid, projects) if sid else None
+    return sid, (DH.find_transcript(sid, projects) if sid else None)
+
+
+def bundle_resume_choice(rec, p, projects=None):
+    """A work bundle's restart (warm-runs page, a-bundle-restart-resumes-its-session). It resumes the ended run's
+    session unless the run asked for a fresh context (its result says 'state saved, restart me', or its own guard,
+    `work_bundle.context_reading`, reads SAVE AND RESTART), its transcript is gone, or its context is UNMEASURED or at
+    CHECKPOINT_RESUME_MAX_TOKENS. Else it restarts fresh from its state file and its first brief. The member list
+    may change at a restart: the resumed header names the members open now (a-resumed-bundle-reads-its-members-from-
+    the-restart). -> resume_choice's triple."""
+    fresh = "the bundle restarts fresh from its state file %s: " % (p.get("state_file") or "-")
+    if result_reload(rec):
+        return None, fresh + "its run asked for a fresh context ('%s')" % RELOAD_PHRASE, None
+    sid, t = ended_transcript(rec, projects)
+    if not t:
+        return None, fresh + "no transcript of its session was found", None
+    import work_bundle as WB
+    g = WB.context_reading(t, DH.runs_dir())
+    if g["verdict"] == "SAVE AND RESTART":
+        return None, fresh + "its context guard reads SAVE AND RESTART (%s)" % g["why"], None
+    ctx, limit = g["tokens"], CHECKPOINT_RESUME_MAX_TOKENS
+    if ctx is None:
+        return None, fresh + "its context is UNMEASURED (%s)" % g["why"], None
+    if ctx >= limit:
+        return None, fresh + "its context of %d tokens is at or over %d" % (ctx, limit), None
+    return sid, None, "its context of %d tokens is under %d and its guard reads %s: the bundle resumes its session" % (
+        ctx, limit, g["verdict"])
+
+
+def resume_choice(rec, p, now, projects=None):
+    """-> (session id, None, why it resumes) to resume the ended run's session, or (None, why it starts fresh, None)."""
+    if p.get("bundle"):
+        return bundle_resume_choice(rec, p, projects)
+    if p.get("kind") == "reload":
+        return None, "context reload ('state saved, restart me'): starting fresh from saved state and progress record", None
+    role = blind_role(rec, p.get("target"))
+    if role:
+        return None, "a blind role (%s) always starts fresh, never in a session that holds earlier context" % role, None
+    sid, t = ended_transcript(rec, projects)
     if not t:
         return None, "no transcript of its session was found", None
     limit = CHECKPOINT_RESUME_MAX_TOKENS if p.get("note") else RESUME_WHOLE_MAX_TOKENS
@@ -677,6 +707,19 @@ def conductor_resume(session, item, brief, projects=None, reader=None, env=None)
 def header(rec, p, now):
     """The continuation's brief header. Never a word on spend, its cap, what is left of one or why a run was stopped:
     a stopped run is "interrupted", nothing more (RIMMANDRAKE_HIDE_CAP_STOP_FROM_RESUMED_RUN_READER_TRIMMED)."""
+    joined = ("Joined at this restart, new ready tickets of the bundle's home (read each with `python3 "
+              "src/RimMandrake/rimflow/cli.py show <ID>`): %s. Each one is a member now, with its own test and its own "
+              "outcome.\n" % ", ".join("`%s`" % t for t in p["bundle_join"])) if p.get("bundle_join") else ""
+    if p.get("bundle") and p.get("resumed"):
+        return ("WORK BUNDLE RESTART (left_open_continue.py, %s): restart %d of work bundle %s, in the same session, "
+                "resumed: everything above is your own earlier work.\n"
+                "Members still open now: %s. This list replaces the member list of your brief: a member that it leaves "
+                "out has its outcome already. Work `%s` first.\n%s"
+                "Your clone is a new one on origin/main: what you had not published is not in it. Read `git log "
+                "--oneline -15`, and the bundle's state file %s where it differs from what you remember; do not redo "
+                "published work. Carry on, and write the state file after each group as before.\n" % (
+                    local(now), p["n"], p["bundle"], ", ".join("`%s`" % t for t in p.get("open_lane") or []),
+                    p["target"], joined, p.get("state_file") or "-"))
     if p.get("bundle"):
         return ("WORK BUNDLE RESTART (left_open_continue.py, %s): restart %d of work bundle %s, in a fresh context.\n"
                 "Members still open: %s. Work `%s` first.\n%s"
@@ -684,10 +727,7 @@ def header(rec, p, now):
                 "the bundle's state file %s, then `git log --oneline -15`; do not redo work that is already published. "
                 "Then carry on from the state file's Next.\n" % (
                     local(now), p["n"], p["bundle"], ", ".join("`%s`" % t for t in p.get("open_lane") or []),
-                    p["target"],
-                    ("Joined at this restart, new ready tickets of the bundle's home (read each with `python3 "
-                     "src/RimMandrake/rimflow/cli.py show <ID>`): %s.\n" % ", ".join("`%s`" % t for t in p["bundle_join"]))
-                    if p.get("bundle_join") else "", p.get("state_file") or "-"))
+                    p["target"], joined, p.get("state_file") or "-"))
     if p.get("kind") == "reload":
         lines = ["CONTEXT RELOAD (left_open_continue.py, %s): segment %d for %s." % (
             local(now), p["n"] + 1, rec.get("continue_root_item") or rec["item"])]

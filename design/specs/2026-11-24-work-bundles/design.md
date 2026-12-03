@@ -73,7 +73,9 @@ A program restarts a bundle. No seat, no window and no person restarts a bundle.
 - **The restarter** is `src/RimMandrake/rimflow/left_open_continue.py`. The systemd unit of each detached run calls
   it when the run ends (`finish`, the unit's ExecStopPost), on every kind of end.
 - **When the bundle machinery is built** (boundary page, promise *restart-until-each-member-has-an-outcome*): a bundle
-  run that ends with a member still open is restarted in a fresh context, from the state file and the first brief.
+  run that ends with a member still open is restarted. The restart resumes the ended run's session while its
+  context is small and the run did not ask for a fresh context; else it starts fresh from the state file and the first
+  brief (`design/specs/2026-12-01-slender-pipeline/warm-runs/boundary.md`, a-bundle-restart-resumes-its-session).
   The end can be a saved state at a full context, a spend stop, or a death. The 3-a-day count of single runs does not
   apply to a bundle.
 - **What stops a bundle:** only a stop that someone ordered (a kill by hand, a void, a pipeline pause, an owner hold,

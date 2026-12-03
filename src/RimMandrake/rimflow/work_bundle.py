@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""work_bundle.py: work bundles. All ready tickets of one system, worked by one run in one context, restarted fresh from
-its state file until each member has an outcome. No model and no tokens of its own.
+"""work_bundle.py: work bundles. All ready tickets of one system, worked by one run in one context, restarted until
+each member has an outcome: in its own session while its context is small, else fresh from its state file
+(left_open_continue.bundle_resume_choice). No model and no tokens of its own.
 
 Item RIMMANDRAKE_BATCH_ONE_MODS_OPEN_WORK_INTO_ONE_RUN_PIPELINE_SPLITS_PER_TICKET. Design
 design/specs/2026-11-24-work-bundles/design.md (section 7: the owner's four decisions); page boundary.md beside it;
@@ -1995,8 +1996,8 @@ def holder_note(rec, items, tests, root=REPO):
     joined = [m for m in rec["members"] if m in tests]
     lines = ["", "This holder run is work bundle %s of %s. Follow the role %s, setting Work Bundle, with this brief: its state file is %s "
              "(read it first if it exists; write it after each group, where a group is one member, or the members that share one cause, that you fix together), and `python3 src/RimMandrake/rimflow/"
-             "work_bundle.py context` after each group. The bundle restarts you fresh from that file until each member "
-             "has an outcome." % (rec["id"], rec["system"], ROLE, rec["state_file"])]
+             "work_bundle.py context` after each group. The bundle restarts you until each member has an outcome: in "
+             "this session while its context is small, else fresh from that file." % (rec["id"], rec["system"], ROLE, rec["state_file"])]
     if joined:
         lines.append("The bundle also holds these ready tickets of the mod, each with its own test and its own close:")
         lines += ["- `%s` %s\n  test: %s" % (m, _one(_g(items.get(m), "title"), 160),
