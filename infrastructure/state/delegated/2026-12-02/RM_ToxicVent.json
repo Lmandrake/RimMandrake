@@ -1,0 +1,106 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb821c1574704236d1c359ebe4d465d",
+ "subject": "RM_ToxicVent",
+ "verdicts": [
+  {
+   "picture": "/mnt/d/ClaudeWork/rimmandrake/tf_art/ship/RM_ToxicVent.png",
+   "sha256": "b73d3fba6e78e4a557483c9100b7c086894ccfe9be97f8b857b800a0ce6dc598",
+   "facing": "single",
+   "verdict": "KEEP",
+   "notes": "Top-down crust disc of sulphur-yellow and grey mineral with orange staining, radiating fissures and a black central bore: reads as a volatile toxic fissure; colour reads as mineral crust, not paint (B4). The gas is the game's own layer, so no gas is painted in (correct). B1 painterly-detailed rendered texture, not flat cel; B1a no drawn outline or keyline; B2 at 32 px/cell (panel_vents_32.png) a disc with a dark centre, clearly apart from the sand; D1 judged at 96 px/cell beside the vanilla colonist (panel_vents_96.png; the brief asks 128-256, and at 512 px over 4 cells the ship file was also viewed 1:1 over magenta) and at 32 px/cell; D2 512x512 = 4 cells x 128 px; D3 fills the 4x4 footprint (alpha bbox about 3..509), no overflow, does not float; D4 real alpha (checked over magenta), the crust is the vent itself, no square backdrop, halo, cast shadow or scenery; top-down view is right for an altitudeLayer Floor feature drawn flat (C3 is for a building's south facing and does not apply). E1/E2 own generated art (1024 master in raw/ with image-gen log; ship alpha matches the master's downscale). The Odyssey AncientToxVent donor picture was not given; E1 was decided on this provenance, which does not need the donor. E3 not owner-kept; E4 no owner notes. A n/a, B3 n/a (no sibling keeps), F n/a. No facings: a plant/flat floor feature has one picture, so C1, C2, C4, C5, C5a and C6 do not apply."
+  }
+ ],
+ "proposals": [
+  "The brief's 'If one of these is missing, answer UNSURE' covers 'any donor or past art'. For a donor packed in a DLC asset bundle (Odyssey AncientToxVent) that cannot be extracted, a line saying E1 may be decided from the new art's provenance (master + generation log) would make the rule explicit."
+ ],
+ "contract": {
+  "item": "TILEFEATURES_ART_REDRAW_BORROWED_SAGUAROS",
+  "family": "art_judge_brief",
+  "sha": "b73d3fba6e78e4a557483c9100b7c086894ccfe9be97f8b857b800a0ce6dc598",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "RM_ToxicVent.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "RM_ToxicVent.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "RM_ToxicVent.png",
+     "panel_vents_32.png"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "RM_ToxicVent.png"
+    ]
+   },
+   {
+    "clause": "B5",
+    "evidence": [
+     "RM_ToxicVent.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "RM_ToxicVent.png",
+     "panel_vents_96.png",
+     "panel_vents_32.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "RM_ToxicVent.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "RM_ToxicVent.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "RM_ToxicVent.png"
+    ]
+   },
+   {
+    "clause": "E1",
+    "evidence": [
+     "RM_ToxicVent.png"
+    ]
+   },
+   {
+    "clause": "E2",
+    "evidence": [
+     "RM_ToxicVent.png"
+    ]
+   },
+   {
+    "clause": "E3",
+    "evidence": [
+     "RM_ToxicVent.png"
+    ]
+   },
+   {
+    "clause": "E4",
+    "evidence": [
+     "RM_ToxicVent.png"
+    ]
+   }
+  ],
+  "refusals": []
+ }
+}

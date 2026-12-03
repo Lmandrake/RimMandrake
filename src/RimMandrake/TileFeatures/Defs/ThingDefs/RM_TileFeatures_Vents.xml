@@ -6,8 +6,8 @@
      Cycle lengths and gas amounts are PROVISIONAL, tuned live later. The deadlife geyser is NOT ported (owner card,
      VEE_DEADLIFE_VENTS_ASK_ZOMBIES_AGAIN).
 
-     PLACEHOLDER ART: all three wear the vanilla Odyssey ancient tox vent texture (the donor's geyser art is not kept);
-     own art is owed and goes to the art judge first. -->
+     ART: each vent wears its own 512 px texture, Textures/Things/Building/RM_<Name>Vent.png
+     (TILEFEATURES_ART_REDRAW_BORROWED_SAGUAROS, judged by a fresh art judge). -->
 <Defs>
 
   <ThingDef ParentName="BuildingNaturalBase">
@@ -15,7 +15,7 @@
     <label>toxic geyser</label>
     <description>A volatile fissure that periodically spews noxious green gas, poisoning the air and sickening anything that breathes it.</description>
     <graphicData>
-      <texPath>Things/Building/AncientToxVent</texPath><!-- PLACEHOLDER ART -->
+      <texPath>Things/Building/RM_ToxicVent</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>Transparent</shaderType>
       <drawSize>(4,4)</drawSize>
@@ -50,7 +50,7 @@
     <label>rotstink geyser</label>
     <description>A foul geyser that intermittently belches clouds of corpse-born miasma, choking the air with the stench of decay.</description>
     <graphicData>
-      <texPath>Things/Building/AncientToxVent</texPath><!-- PLACEHOLDER ART -->
+      <texPath>Things/Building/RM_RotstinkVent</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>Transparent</shaderType>
       <drawSize>(4,4)</drawSize>
@@ -85,7 +85,7 @@
     <label>smoke geyser</label>
     <description>A smoldering fissure that intermittently exhales thick, acrid smoke, reducing visibility and choking the lungs.</description>
     <graphicData>
-      <texPath>Things/Building/AncientToxVent</texPath><!-- PLACEHOLDER ART -->
+      <texPath>Things/Building/RM_SmokeVent</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>Transparent</shaderType>
       <drawSize>(4,4)</drawSize>

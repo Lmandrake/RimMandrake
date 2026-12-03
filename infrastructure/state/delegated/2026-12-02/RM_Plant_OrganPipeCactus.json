@@ -1,0 +1,129 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "brief": "design/RimMandrake/art_judge_brief.md@9f723ada0cb821c1574704236d1c359ebe4d465d",
+ "subject": "RM_Plant_OrganPipeCactus",
+ "verdicts": [
+  {
+   "picture": "/mnt/d/ClaudeWork/rimmandrake/tf_art/ship/RM_OrganPipeCactusA.png",
+   "sha256": "fac898c242177a6aba36fc22ba5e391fd521f480c2e8dd6233a275bcefb6e43b",
+   "facing": "single",
+   "verdict": "KEEP",
+   "notes": "Many upright ribbed columns from one base: reads as organ pipe cactus. Tallest columns reach the canvas top (y=2 of 256); the quad is bottom-anchored so nothing is cut. B1 painterly, rendered volume, no flat cel; B1a no drawn outline or keyline, silhouette carried by value and colour against sand; B2 legible at 32 px/cell (panel_cacti_32.png), body clearly apart from the sand; D1 judged at 128 px/cell beside the vanilla colonist (panel_cacti*_128.png) and at 32 px/cell; D2 256x256 = 2 cells x 128 px for visualSize up to 2.0, generous, not down-resolved; D3 bottom-anchored inside the 2x2 drawn quad, does not float; D4 real alpha (checked over magenta), no backdrop, halo, ground shadow or scenery; E1/E2 own generated art (1024 master in raw/ with image-gen log; ship alpha matches the master's downscale), not the vanilla saguaro; E3 not owner-kept; E4 no owner notes. A n/a (not a Star Wars subject, no canon folder). B3 n/a (no sibling keeps). F n/a. No facings: a plant/flat floor feature has one picture, so C1, C2, C4, C5, C5a and C6 do not apply."
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/rimmandrake/tf_art/ship/RM_OrganPipeCactusB.png",
+   "sha256": "068d4f95cef1ea02bce7e1224fdba811843bd9eb46fedb94239cc8e410660522",
+   "facing": "single",
+   "verdict": "KEEP",
+   "notes": "A wider spread of columns curving up from the base, with small white tip flowers: same species, distinct from A. B1 painterly, rendered volume, no flat cel; B1a no drawn outline or keyline, silhouette carried by value and colour against sand; B2 legible at 32 px/cell (panel_cacti_32.png), body clearly apart from the sand; D1 judged at 128 px/cell beside the vanilla colonist (panel_cacti*_128.png) and at 32 px/cell; D2 256x256 = 2 cells x 128 px for visualSize up to 2.0, generous, not down-resolved; D3 bottom-anchored inside the 2x2 drawn quad, does not float; D4 real alpha (checked over magenta), no backdrop, halo, ground shadow or scenery; E1/E2 own generated art (1024 master in raw/ with image-gen log; ship alpha matches the master's downscale), not the vanilla saguaro; E3 not owner-kept; E4 no owner notes. A n/a (not a Star Wars subject, no canon folder). B3 n/a (no sibling keeps). F n/a. No facings: a plant/flat floor feature has one picture, so C1, C2, C4, C5, C5a and C6 do not apply."
+  }
+ ],
+ "proposals": [
+  "Plants that draw beyond their 1x1 footprint (TreeBase, visualSizeRange up to 2.0) are not covered by D3's 'inside the def's footprint' wording; I judged D3 against the drawn quad (2x2 cells, bottom-anchored). A line naming the drawn quad for over-sized plants would remove the doubt."
+ ],
+ "contract": {
+  "item": "TILEFEATURES_ART_REDRAW_BORROWED_SAGUAROS",
+  "family": "art_judge_brief",
+  "sha": "fac898c242177a6aba36fc22ba5e391fd521f480c2e8dd6233a275bcefb6e43b,068d4f95cef1ea02bce7e1224fdba811843bd9eb46fedb94239cc8e410660522",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png",
+     "panel_cacti1_128.png",
+     "panel_cacti2_128.png",
+     "panel_cacti_32.png"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png"
+    ]
+   },
+   {
+    "clause": "B5",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png",
+     "panel_cacti1_128.png",
+     "panel_cacti2_128.png",
+     "panel_cacti_32.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png"
+    ]
+   },
+   {
+    "clause": "E1",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png"
+    ]
+   },
+   {
+    "clause": "E2",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png"
+    ]
+   },
+   {
+    "clause": "E3",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png"
+    ]
+   },
+   {
+    "clause": "E4",
+    "evidence": [
+     "RM_OrganPipeCactusA.png",
+     "RM_OrganPipeCactusB.png"
+    ]
+   }
+  ],
+  "refusals": []
+ }
+}

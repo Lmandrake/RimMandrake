@@ -3,8 +3,9 @@
      plant pool, replacing Vanilla Exploration Expanded's (vanillaexpanded.vexploratione) VEE_Plant_*Cactus and VEE_Day*
      plants. Donor values kept as found.
 
-     PLACEHOLDER ART: the six cacti all wear the vanilla saguaro cactus (the donor's cactus art is not kept); own art is
-     owed and goes to the art judge first. The three mushrooms use the vanilla Odyssey textures, as the donor did. -->
+     ART: the six cacti wear their own art, two Graphic_Random variants each in Textures/Things/Plant/RM_<Name>Cactus/
+     (TILEFEATURES_ART_REDRAW_BORROWED_SAGUAROS, judged by a fresh art judge). The three mushrooms use the vanilla Odyssey
+     textures, as the donor did. -->
 <Defs>
 
   <ThingDef ParentName="TreeBase">
@@ -18,7 +19,7 @@
       <Mass>100</Mass>
     </statBases>
     <graphicData>
-      <texPath>Things/Plant/SaguaroCactus</texPath><!-- PLACEHOLDER ART (vanilla saguaro); own art owed -->
+      <texPath>Things/Plant/RM_BarrelCactus</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <shadowData>
         <volume>(0.24, 0.3, 0.15)</volume>
@@ -55,7 +56,7 @@
       <Mass>100</Mass>
     </statBases>
     <graphicData>
-      <texPath>Things/Plant/SaguaroCactus</texPath><!-- PLACEHOLDER ART (vanilla saguaro); own art owed -->
+      <texPath>Things/Plant/RM_BeavertailCactus</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <shadowData>
         <volume>(0.24, 0.3, 0.15)</volume>
@@ -92,7 +93,7 @@
       <Mass>100</Mass>
     </statBases>
     <graphicData>
-      <texPath>Things/Plant/SaguaroCactus</texPath><!-- PLACEHOLDER ART (vanilla saguaro); own art owed -->
+      <texPath>Things/Plant/RM_HedgehogCactus</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <shadowData>
         <volume>(0.24, 0.3, 0.15)</volume>
@@ -129,7 +130,7 @@
       <Mass>100</Mass>
     </statBases>
     <graphicData>
-      <texPath>Things/Plant/SaguaroCactus</texPath><!-- PLACEHOLDER ART (vanilla saguaro); own art owed -->
+      <texPath>Things/Plant/RM_OrganPipeCactus</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <shadowData>
         <volume>(0.24, 0.3, 0.15)</volume>
@@ -166,7 +167,7 @@
       <Mass>100</Mass>
     </statBases>
     <graphicData>
-      <texPath>Things/Plant/SaguaroCactus</texPath><!-- PLACEHOLDER ART (vanilla saguaro); own art owed -->
+      <texPath>Things/Plant/RM_ChollaCactus</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <shadowData>
         <volume>(0.24, 0.3, 0.15)</volume>
@@ -203,7 +204,7 @@
       <Mass>100</Mass>
     </statBases>
     <graphicData>
-      <texPath>Things/Plant/SaguaroCactus</texPath><!-- PLACEHOLDER ART (vanilla saguaro); own art owed -->
+      <texPath>Things/Plant/RM_HoodiaCactus</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <shadowData>
         <volume>(0.24, 0.3, 0.15)</volume>
