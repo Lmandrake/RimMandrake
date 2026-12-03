@@ -5,7 +5,9 @@
   "src/RimMandrake/rimflow/gemini_worker.py::_pending_door_messages::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_worker.py::run_slots_pass.acquire_next_work::except-returns-empty": 1,
   "src/RimMandrake/Utils/publish.py::nightly_door_checks::or-empty": 2,
-  "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": 1, "src/RimMandrake/rimflow/early_look.py::_read::except-returns-empty": 1, "src/RimMandrake/rimflow/maturation.py::round_scope::or-empty": 1,
+  "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/early_look.py::_read::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/maturation.py::round_scope::or-empty": 1,
   "src/RimMandrake/rimflow/ticket_preflight.py::_split_def::or-empty": 1,
   "src/RimMandrake/Utils/door_reads.py::records::except-returns-empty": 1,
   "src/RimMandrake/rimflow/check_once.py::kept::except-returns-empty": 1,
@@ -336,26 +338,30 @@
  },
  "reasons": {
   "src/RimMandrake/rimflow/control_acts_export.py::_copy_rev::except-returns-empty": [
-    "NOT A COLLAPSE: None means 'origin holds no copy at this revision' and is used only to decide that the run lands a fresh copy; an absent or unparseable published copy is replaced by a whole one, never read as a value (control_acts_export.py, promise snapshot-rides-with-acts-after-an-acts-only-landing)."
+   "NOT A COLLAPSE: None means 'origin holds no copy at this revision' and is used only to decide that the run lands a fresh copy; an absent or unparseable published copy is replaced by a whole one, never read as a value (control_acts_export.py, promise snapshot-rides-with-acts-after-an-acts-only-landing)."
   ],
   "src/RimMandrake/rimflow/gemini_worker.py::_pending_door_messages::except-returns-empty": [
-    "NOT A COLLAPSE: an absent pending-messages file means no Conductor message is pending (the file is written only when a message arrives). A file that cannot be read or parsed raises."
+   "NOT A COLLAPSE: an absent pending-messages file means no Conductor message is pending (the file is written only when a message arrives). A file that cannot be read or parsed raises."
   ],
   "src/RimMandrake/rimflow/gemini_worker.py::run_slots_pass.acquire_next_work::except-returns-empty": [
-    "NOT A COLLAPSE: an unreadable control replica writes its cause to STATUS.md under Waiting for Conductor, records the slot error and takes no ticket (fail closed); None means 'take nothing', never 'nothing to take'."
+   "NOT A COLLAPSE: an unreadable control replica writes its cause to STATUS.md under Waiting for Conductor, records the slot error and takes no ticket (fail closed); None means 'take nothing', never 'nothing to take'."
   ],
   "src/RimMandrake/Utils/publish.py::nightly_door_checks::or-empty": [
-    "NOT A COLLAPSE: an absent whole-tree manifest contributes zero whole-tree entries. A file that cannot be parsed raises.",
-    "NOT A COLLAPSE: an absent pipeline manifest contributes zero pipeline entries. A row that cannot be read raises."
+   "NOT A COLLAPSE: an absent whole-tree manifest contributes zero whole-tree entries. A file that cannot be parsed raises.",
+   "NOT A COLLAPSE: an absent pipeline manifest contributes zero pipeline entries. A row that cannot be read raises."
   ],
   "src/RimMandrake/rimflow/build_match.py::_iso::except-returns-empty": [
-    "NOT A COLLAPSE: a time that cannot be read or compared reads as 'not known to be before the version opened', so the early row stays a row of the current version, its reading before cross-version rows; nothing is dropped (design/specs/2026-11-21-rerun-only-related/boundary.md early-row-with-no-time)"
+   "NOT A COLLAPSE: a time that cannot be read or compared reads as 'not known to be before the version opened', so the early row stays a row of the current version, its reading before cross-version rows; nothing is dropped (design/specs/2026-11-21-rerun-only-related/boundary.md early-row-with-no-time)"
   ],
   "src/RimMandrake/rimflow/build_match.py::_before_open::except-returns-empty": [
-    "NOT A COLLAPSE: a time that cannot be read or compared reads as 'not known to be before the version opened', so the early row stays a row of the current version, its reading before cross-version rows; nothing is dropped (design/specs/2026-11-21-rerun-only-related/boundary.md early-row-with-no-time)"
+   "NOT A COLLAPSE: a time that cannot be read or compared reads as 'not known to be before the version opened', so the early row stays a row of the current version, its reading before cross-version rows; nothing is dropped (design/specs/2026-11-21-rerun-only-related/boundary.md early-row-with-no-time)"
   ],
-  "src/RimMandrake/rimflow/early_look.py::_read::except-returns-empty": ["NOT A COLLAPSE: None is \"the file is absent\" (FileNotFoundError only): an absent plan.md is no mark and an absent record is no save; every other OSError raises, and ready_rows names it as could not look (design/specs/2026-11-30-early-look/boundary.md)"],
-  "src/RimMandrake/rimflow/maturation.py::round_scope::or-empty": ["NOT A COLLAPSE: an absent stage record reads as no previous version, so every bar is in scope: the round is never narrowed by a failure to look (design/specs/2026-11-30-one-blind-round-new-tests/boundary.md an-unreadable-previous-version-narrows-nothing)"],
+  "src/RimMandrake/rimflow/early_look.py::_read::except-returns-empty": [
+   "NOT A COLLAPSE: None is \"the file is absent\" (FileNotFoundError only): an absent plan.md is no mark and an absent record is no save; every other OSError raises, and ready_rows names it as could not look (design/specs/2026-11-30-early-look/boundary.md)"
+  ],
+  "src/RimMandrake/rimflow/maturation.py::round_scope::or-empty": [
+   "NOT A COLLAPSE: an absent stage record reads as no previous version, so every bar is in scope: the round is never narrowed by a failure to look (design/specs/2026-11-30-one-blind-round-new-tests/boundary.md an-unreadable-previous-version-narrows-nothing)"
+  ],
   "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": [
    "NOT A COLLAPSE: None is \"no data root to hand on\": run then starts CMD with the environment it had before, and a CMD that needs the root raises RmDataRootUnset by name itself (design/specs/2026-11-21-one-game-lock/boundary.md run-passes-the-data-root-to-cmd)"
   ],
@@ -1273,7 +1279,8 @@
    "RARE: a note whose ts rimflow wrote and that cannot be parsed counts as written before the run, so the run reads 'said nothing' rather than 'left open'; it stays listed under Escalated for help either way"
   ],
   "src/RimMandrake/Utils/maturation_nonmod.py::section::or-empty": [
-   "SORT KEY ONLY: an unparsable created_at or note ts sorts first; the row itself prints 'filed UNMEASURED' / UNMEASURED for the time (pac/age), never a date or 0"
+   "NOT A COLLAPSE: a sort key only (open non-mod rows by created_at); an unparsable created_at sorts first, and the row itself prints 'filed UNMEASURED', never a date or 0",
+   "NOT A COLLAPSE: a sort key only (ready rows after the lane's order, by created_at); an unparsable created_at sorts first, and the row itself prints UNMEASURED for the time, never a date or 0"
   ],
   "src/RimMandrake/rimflow/seat_restart.py::_wake_words::except-returns-empty": [
    "NOT A COLLAPSE: prints FAILED with the cause and the OWNER shard path before it returns None; the callers then print none of the three sections"
