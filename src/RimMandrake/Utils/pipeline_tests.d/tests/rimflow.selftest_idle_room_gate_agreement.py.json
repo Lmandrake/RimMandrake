@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_idle_room_gate_agreement.py",
+  "seconds": 7,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/fixtures/settings/rimflow/list_dispatch.json"
+  ],
+  "_why": "class guard: the room gates and the idle-room alarm read one room (OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM_MSKC)"
+}

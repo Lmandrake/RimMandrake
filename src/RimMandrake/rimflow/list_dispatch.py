@@ -1107,6 +1107,10 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row["intake"] = True
         if kind and not (judge or offer or game or repair or close_fix or take or ctake):
             row["local_only"] = True    # launch_kinds: the kind bundle runs on Archmagi, so no host's room fits it
+            if not account[0]:
+                # the account gate, not a room gate: slots_full here read as startable beside a free Archmagi
+                put("account_hold", account[1] or "the account gate holds launches")
+                continue
             kind_ready[iid] = row
             put("kind_ready", "ready for a kind bundle")
             continue

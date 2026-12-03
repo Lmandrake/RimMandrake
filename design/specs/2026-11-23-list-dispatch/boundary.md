@@ -307,7 +307,10 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   it first (item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING). With the gates right
   this never fires: a room that fits a ticket takes it, so a line names a gate that is a pipeline defect. Test: with
   that night's fault planted (the hold ignores the room) six ticks write one line past 30 min and ops_watch reads 2;
-  the real code starts the bundle and tells nothing; Archmagi at its line with no host tells nothing.
+  the real code starts the bundle and tells nothing; Archmagi at its line with no host tells nothing. The account gate
+  is no room gate: a kind-bundle row under an account hold reads `account_hold`. Class test:
+  `selftest_idle_room_gate_agreement.py` (over mixes of load, runs, account, host, pool and ticket kind, no ticket held
+  at a room gate counts as startable beside free room).
 - **a-gate-held-on-could-not-look-is-told.** A row held only because a reading could not be made (every `blind` row:
   the ledger, the mod work, the off store, the check, the run records, or a close whose live check could not decide;
   and `slots_full` where the load or the recent launches could not be read) carries `could_not_look`. Each applied tick
