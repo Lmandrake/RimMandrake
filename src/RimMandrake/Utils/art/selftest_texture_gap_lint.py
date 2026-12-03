@@ -72,7 +72,7 @@ def main() -> int:
     # a name that ENDS in "m" is a picture, not a mask (RSW_CarbonSteam read MISSING, 2026-12-03; 184 shipped
     # pictures were never placeholder-checked). A mask is _m / _<facing>m, or "<picture>m" beside <picture>
     for rel in ("Things/Mote/RM_Steam.png", "Things/Pawn/RM_Summ/RM_Summ_south.png", "Things/Item/RM_Z_m.png",
-                "Things/Pawn/RM_Y/RM_Y_southm.png", "Things/Item/RM_W.png", "Things/Item/RM_Wm.png"):
+                "Things/Pawn/RM_Y/RM_Y_northm.png", "Things/Item/RM_W.png", "Things/Item/RM_Wm.png"):
         p = root / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         Image.new("RGBA", (4, 4), (1, 2, 3, 255)).save(p)
@@ -86,6 +86,10 @@ def main() -> int:
           "control: _m, _<facing>m and <picture>m masks are still ignored",
           [names("Things/Item/RM_Z_m"), names("Things/Pawn/RM_Y/RM_Y"), names("Things/Plant/RM_Rand"),
            names("Things/Item/RM_Wm")])
+
+    # With no north picture, the bare-m sibling rule cannot hide a broken facing-mask rule.
+    facing_mask = "Things/Pawn/RM_Y/RM_Y_northm"
+    check(names(facing_mask) == [], "a directly resolved _<facing>m mask is ignored", names(facing_mask))
 
     # templated texPaths (GSS fills "{look}" from AerialStyles.Looks): judged per expansion, values read from the C#
     cs = d / "Styles.cs"

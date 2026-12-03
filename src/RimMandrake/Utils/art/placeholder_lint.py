@@ -8,7 +8,7 @@ Every texPath-like element (`texPath`, `texPathFemale`, …, any tag containing 
 XML under src/<tier>/<mod>/{Defs,Patches} is resolved against every src/**/Textures root the way the game does:
 the folder itself (Graphic_Random / Graphic_Collection / Graphic_Appearances — every PNG inside), the file, and the
 Graphic_Multi facings (_south/_east/_north/_west). Masks (`…m.png`) and UI/ are flat by design and never judged.
-Each resolved PNG goes through placeholder_detect.placeholder_reason.
+Known C# texPath templates are expanded before lookup. Each resolved PNG goes through placeholder_detect.placeholder_reason.
 
 The ALLOWLIST (placeholder_allowlist.json beside this file) holds the placeholders that were already shipping on the
 day the rule was made, each naming the job that will replace it. It can only SHRINK: an entry dated after its
@@ -74,6 +74,39 @@ def texpaths():
     return {k: sorted(v) for k, v in out.items()}
 
 
+# A texPath field may be an art CONTRACT the C# fills in, not a literal path: GSS's AerialMaterials.PipeMats does
+# spanTexPath.Replace("{look}", look) over AerialStyles.Looks (RM_PipePoles.xml, 2026-10-21). Read as a literal it
+# never resolves, so both lints judge its expansions. Read the values from the C# that does the replacing.
+TEMPLATE_SOURCES = {
+    "look": (REPO / "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialStyles.cs",
+             r"\bLooks\s*=\s*\{([^}]*)\}"),
+}
+_TEMPLATE_RE = re.compile(r"\{([A-Za-z_]+)\}")
+
+
+def template_values(name: str) -> list[str] | None:
+    src = TEMPLATE_SOURCES.get(name)
+    if not src or not src[0].is_file():
+        return None
+    m = re.search(src[1], src[0].read_text(encoding="utf-8"))
+    vals = re.findall(r'"([^"]+)"', m.group(1)) if m else []
+    return vals or None
+
+
+def expand(tp: str) -> list[str] | None:
+    """-> the literal paths a templated texPath stands for, or None if tp is literal or a placeholder is unknown."""
+    names = _TEMPLATE_RE.findall(tp)
+    if not names:
+        return None
+    out = [tp]
+    for n in dict.fromkeys(names):
+        vals = template_values(n)
+        if not vals:
+            return None
+        out = [p.replace("{" + n + "}", v) for p in out for v in vals]
+    return out
+
+
 def resolve(tp: str, roots) -> list[Path]:
     if tp.startswith("UI/"):
         return []
@@ -99,7 +132,8 @@ def shipped_placeholders() -> dict:
     out = {}
     seen = set()
     for tp, files in texpaths().items():
-        for p in resolve(tp, roots):
+        candidates = expand(tp) or [tp]
+        for p in (hit for candidate in candidates for hit in resolve(candidate, roots)):
             rel = str(p.relative_to(REPO))
             if rel in seen:
                 if rel in out:

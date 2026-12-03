@@ -33,6 +33,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import placeholder_lint as PL  # noqa: E402
+from placeholder_lint import TEMPLATE_SOURCES, expand, template_values  # noqa: E402
 
 REPO = PL.REPO
 ALLOWLIST = HERE / "texture_gap_allowlist.json"
@@ -116,40 +117,6 @@ def classify(tp: str, roots, ix) -> str:
     if tp.startswith(VANILLA_LAYOUT):        # base-game folder layout: Core's own art is not fully indexed, so another
         return "UNRESOLVED"                  # mod shipping it proves nothing either way
     return "UNRESOLVED" if any(mod == d or mod.startswith(d + "/") or d.startswith(mod + "/") for d in ix.active_dirs) else "INACTIVE"
-
-
-# A texPath field may be an art CONTRACT the C# fills in, not a literal path: GSS's AerialMaterials.PipeMats does
-# spanTexPath.Replace("{look}", look) over AerialStyles.Looks (RM_PipePoles.xml, 2026-10-21). Read as a literal it
-# never resolves, so it is judged as its expansions instead. The values are read from the C# that does the
-# replacing, never typed here; a placeholder with no known source stays literal and so stays a gap (loud).
-TEMPLATE_SOURCES = {
-    "look": (REPO / "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialStyles.cs",
-             r"\bLooks\s*=\s*\{([^}]*)\}"),
-}
-_TEMPLATE_RE = re.compile(r"\{([A-Za-z_]+)\}")
-
-
-def template_values(name: str) -> list[str] | None:
-    src = TEMPLATE_SOURCES.get(name)
-    if not src or not src[0].is_file():
-        return None
-    m = re.search(src[1], src[0].read_text(encoding="utf-8"))
-    vals = re.findall(r'"([^"]+)"', m.group(1)) if m else []
-    return vals or None
-
-
-def expand(tp: str) -> list[str] | None:
-    """-> the literal paths a templated texPath stands for, or None if tp is literal or a placeholder is unknown."""
-    names = _TEMPLATE_RE.findall(tp)
-    if not names:
-        return None
-    out = [tp]
-    for n in dict.fromkeys(names):
-        vals = template_values(n)
-        if not vals:
-            return None
-        out = [p.replace("{" + n + "}", v) for p in out for v in vals]
-    return out
 
 
 _RANK = ("OK_SRC", "OK_ACTIVE", "UNRESOLVED", "UNMEASURED", "INACTIVE", "MISSING")

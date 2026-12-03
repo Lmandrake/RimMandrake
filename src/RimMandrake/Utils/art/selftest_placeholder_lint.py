@@ -19,6 +19,7 @@ _st_atexit.register(_st_shutil.rmtree, _st_tempfile.tempdir, True)
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -47,6 +48,18 @@ def main() -> int:
     check(names(PL.resolve("Things/Pawn/Y/Y", [root])) == ["Y_east.png", "Y_south.png"], "Graphic_Multi facings, no mask")
     check(names(PL.resolve("Things/Item/Z", [root])) == ["Z.png"], "Graphic_Single file")
     check(PL.resolve("UI/Icons/Q", [root]) == [], "UI/ is never judged")
+
+    template = "Pole/{look}/Span"
+    rel = "Textures/Pole/Scrapper/Span.png"
+    picture = d / rel
+    picture.parent.mkdir(parents=True)
+    Image.new("RGBA", (4, 4), (1, 2, 3, 255)).save(picture)
+    with patch.object(PL, "REPO", d), patch.object(PL, "texture_roots", return_value=[root]), \
+         patch.object(PL, "texpaths", return_value={template: ["pole.xml"]}), \
+         patch.object(PL.PD, "placeholder_reason", return_value="planted geometric placeholder"):
+        expanded = PL.shipped_placeholders()
+    check(expanded.get(rel, {}).get("defs") == ["pole.xml"],
+          "a placeholder drawn by a texPath expansion is found with its XML reference", expanded)
 
     f = {"src/a.png": {"reason": "r", "texPath": "t", "defs": ["d.xml"], "sha256": "1"}}
     ok = {"frozen": "2026-10-07", "entries": [{"path": "src/a.png", "sha256": "1", "added": "2026-10-07", "job": ["j"]}]}
