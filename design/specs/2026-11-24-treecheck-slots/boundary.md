@@ -220,6 +220,11 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   `the-door-slots-read-idle-and-memory` was red (no `load_cap`); the alarm and busy cases were green, as they must be.
   On the fix all four are green, the whole selftest is green, and `--mutants` caught 18 of 18 plants, among them
   `door-cap-always-one`, `alarm-line-ignored`, `idle-ignored`, `memory-ignored` and `blind-idle-unbounded`.
+- 2026-12-02, the fresh read of `73d4b5b43cb9` found a race: a ticket delayed between its name and its rename could
+  sort ahead of a waiter that had already counted the holders, so two checks shared a cap of one. The ticket's
+  publication and the slot admission now share a flock (`.admission.lock`); `t_alarm_cap_survives_a_delayed_ticket` was
+  red on `73d4b5b43cb9` (overlapped) and is green on the repair, and its threads are bounded, so a gate that never
+  admits is a red, not a hung selftest (`load-holds-alone` hung it once: 17 of 18 plants, then 18 of 18).
 
 - 2026-11-24 10:28 PM PST, Archmagi: four `./publish` runs of trivial commits, from four scratch clones, started at
   once (`evidence/proof4.py`, timeline in `evidence/proof4.json`). All four printed `PUBLISHED`. At most 2 of them held a

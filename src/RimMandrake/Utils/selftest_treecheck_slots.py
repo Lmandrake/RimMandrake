@@ -8,7 +8,6 @@ Page: design/specs/2026-11-24-treecheck-slots/boundary.md. One test per promise,
 TREECHECK_SLOTS_UNDER_TEST=<file> runs the promises against that copy of the module (the --mutants harness sets it).
 """
 import contextlib
-from concurrent.futures import ThreadPoolExecutor
 import importlib.util
 import io
 import json
@@ -819,20 +818,37 @@ def t_alarm_cap_survives_a_delayed_ticket(tmp):
             assert second.fd is not None
             second_in.set()
 
-    with patch.object(TS.os, "rename", delayed_rename), patch.object(second, "_holders", stale_count):
-        with ThreadPoolExecutor(max_workers=2) as pool:
+    errors = []
+
+    def daemon(fn):
+        # a daemon thread, joined with a bound: a gate that never admits (a plant) is a red here, not a hung selftest
+        def body():
             try:
-                a = pool.submit(take_first)
-                assert at_rename.wait(10), "first waiter did not reach ticket publication"
-                b = pool.submit(take_second)
-                assert first_in.wait(10), "first waiter did not acquire its slot"
-                overlapped = second_in.wait(1)
-            finally:
-                release_first.set()
-            a.result(timeout=10)
-            b.result(timeout=10)
-    check(not overlapped and second_in.is_set(), "checks-wait-while-the-machine-is-over-its-line: a delayed ticket "
-          "and a later ticket shared the alarm slot interval (%s)" % overlapped)
+                fn()
+            except Exception as e:  # noqa: BLE001 - reported below as the red of this case
+                errors.append("%s: %r" % (fn.__name__, e))
+        t = threading.Thread(target=body, daemon=True)
+        t.start()
+        return t
+
+    overlapped = None
+    with patch.object(TS.os, "rename", delayed_rename), patch.object(second, "_holders", stale_count):
+        try:
+            a = daemon(take_first)
+            if not at_rename.wait(10):
+                errors.append("first waiter did not reach ticket publication")
+            b = daemon(take_second)
+            if not first_in.wait(10):
+                errors.append("first waiter did not acquire its slot")
+            overlapped = second_in.wait(1)
+        finally:
+            release_first.set()
+        a.join(10)
+        b.join(10)
+    stuck = [n for n, t in (("first", a), ("second", b)) if t.is_alive()]
+    check(not overlapped and second_in.is_set() and not errors and not stuck,
+          "checks-wait-while-the-machine-is-over-its-line: a delayed ticket and a later ticket did not share the alarm "
+          "slot, and both took it in turn (overlapped %s, errors %s, still waiting %s)" % (overlapped, errors, stuck))
 
 
 def t_a_publish_always_moves_over_the_line(tmp):
