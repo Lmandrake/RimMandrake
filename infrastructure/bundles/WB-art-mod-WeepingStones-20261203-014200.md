@@ -19,4 +19,7 @@ ruling 4877abee8bb65670b5aa); selftest_weepingstones_followups.py repinned to th
 (red on the kept picture and on a foreign picture, green on the redraw).
 Green run: list_shape holds rc=0.
 Left: the shadow sheet (shadow.py build murrincatch_redraw_20261202) needs the def dump and vanilla textures that
-only Archmagi has; filed as its own item.
+only Archmagi has; filed as RIMMANDRAKE_SHOW_MURRINCATCH_SWAP_SHEET_ON_ARCHMAGI.
+Closed at 563e164d (remainder named). Fresh reader: TEST GAP in source_of, repaired by the reader at 2e107665.
+Live pass: texture and description text only; no in-game check reads them; not deployed (rides the next Biomes deploy).
+Offline model: art only, no decision logic, so no generator.
