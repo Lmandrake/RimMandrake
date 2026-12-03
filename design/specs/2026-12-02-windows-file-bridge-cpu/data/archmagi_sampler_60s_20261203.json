@@ -1,0 +1,989 @@
+{
+ "seconds": 60.0,
+ "interval": 0.01,
+ "sweeps": 5779,
+ "readable_task_reads": 4207718,
+ "unreadable_task_reads": 823986,
+ "total_p9_samples": 12888,
+ "procs": [
+  {
+   "pid": "1569066",
+   "samples": 3134,
+   "wchan": {
+    "p9_client_rpc": 3134
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/dev/Lodestar/bin/sync.py --quiet",
+   "cwd": "/home/mandrake",
+   "mnt_fds": {
+    "/mnt/d/Luke/dev/.lodestar/sweep.lock": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/Luke/dev/.lodestar/sweep.lock": 1
+   }
+  },
+  {
+   "pid": "1850547",
+   "samples": 2273,
+   "wchan": {
+    "p9_client_rpc": 2273
+   },
+   "cmd": "python3 facing_scale_lint.py gate --repo --json /tmp/nsw_gate.json",
+   "cwd": "/home/mandrake/rm/dispatch/src/RimMandrake/Utils/art",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1848644",
+   "samples": 1261,
+   "wchan": {
+    "p9_client_rpc": 1261
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/list_effect.py tick --apply",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/list_effect/tick.lock": 1,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/list_effect/check_kept/d940cac84c37e2e8a9c0c07fd46d82fafc7dec6c.lock": 1,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/list_effect/check_kept/8446f73ef42629433ca72d5495696ccabd9c74e8.lock": 1,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/list_effect/check_kept/81dbc17e4c0163476e7cabb803ddf2236236332d.lock": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/list_effect/tick.lock": 1
+   }
+  },
+  {
+   "pid": "1857949",
+   "samples": 817,
+   "wchan": {
+    "p9_client_rpc": 817
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/Utils/testq/selftest_ask_lane.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {},
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "1855975",
+   "samples": 545,
+   "wchan": {
+    "p9_client_rpc": 545
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0/src/RimMandrake/Utils/selftest_alpha_biomes_census.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1855867",
+   "samples": 524,
+   "wchan": {
+    "p9_client_rpc": 524
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/maturation_now.py",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {},
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "1856978",
+   "samples": 378,
+   "wchan": {
+    "p9_client_rpc": 378
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/maturation_dispatch.py tick --apply",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/maturation/state.lock": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/maturation/state.lock": 1
+   }
+  },
+  {
+   "pid": "1859381",
+   "samples": 377,
+   "wchan": {
+    "p9_client_rpc": 377
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/ingest.py",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1845262",
+   "samples": 347,
+   "wchan": {
+    "p9_client_rpc": 347
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/maturation_dispatch.py tick --apply",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/maturation/state.lock": 1
+   }
+  },
+  {
+   "pid": "1855206",
+   "samples": 342,
+   "wchan": {
+    "p9_client_rpc": 342
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/coverage.py wired",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/testq/done/J20261026T144321Z-e0bac0.json": 1
+   }
+  },
+  {
+   "pid": "1857478",
+   "samples": 329,
+   "wchan": {
+    "p9_client_rpc": 329
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py tick",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/testq/tick.lock": 1
+   }
+  },
+  {
+   "pid": "1853815",
+   "samples": 311,
+   "wchan": {
+    "p9_client_rpc": 311
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py tick",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/testq/tick.lock": 1
+   }
+  },
+  {
+   "pid": "1852114",
+   "samples": 223,
+   "wchan": {
+    "p9_client_rpc": 223
+   },
+   "cmd": "python3 design/specs/2026-11-28-pipeline-repairs-told/repairs_told.py second",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1855654",
+   "samples": 188,
+   "wchan": {
+    "p9_client_rpc": 188
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/telemetry/pull_games.py",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/e/telemetry/state/games_pull.lock": 1
+   }
+  },
+  {
+   "pid": "743960",
+   "samples": 158,
+   "wchan": {
+    "p9_client_rpc": 158
+   },
+   "cmd": "/home/mandrake/.local/bin/claude -p --model opus --effort high --name DETACHED BENCH RIMMANDRAKE_BUILD_OWNER_MESSAGE_DOOR_CONDUCTOR_BUSY_OR_OVER_CONTEXT --output-format json --dangerously-skip-permissions --settings {\"hooks\": {\"PostToolUse\": [{\"matcher\": \"*\", \"hooks\": [{\"type\": \"command\", \"command\":",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_BUILD_OWNER_MESSAGE_DOOR_CONDUCTOR_BUSY_OR_OVER_CONTEXT.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-build-owner-message-door-con-1796316339.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-build-owner-message-door-con-1796316339.prompt.md": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-build-owner-message-door-con-1796316339.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-build-owner-message-door-con-1796316339.prompt.md": 1
+   }
+  },
+  {
+   "pid": "451367",
+   "samples": 146,
+   "wchan": {
+    "p9_client_rpc": 146
+   },
+   "cmd": "/home/mandrake/.local/bin/claude -p --model opus --effort high --name DETACHED BENCH RIMMANDRAKE_SIZE_BUILDER_STOP_FROM_MEASURED_TOKENS_PER_BAR --output-format json --dangerously-skip-permissions --settings {\"hooks\": {\"PostToolUse\": [{\"matcher\": \"*\", \"hooks\": [{\"type\": \"command\", \"command\": \"/usr/bi",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_SIZE_BUILDER_STOP_FROM_MEASURED_TOKENS_PER_BAR.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-size-builder-stop-from-measu-1796314249.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-size-builder-stop-from-measu-1796314249.prompt.md": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-size-builder-stop-from-measu-1796314249.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-size-builder-stop-from-measu-1796314249.prompt.md": 1
+   }
+  },
+  {
+   "pid": "2120884",
+   "samples": 139,
+   "wchan": {
+    "p9_client_rpc": 139
+   },
+   "cmd": "/home/mandrake/.local/share/claude/versions/2.1.331 --print --sdk-url https://api.anthropic.com/v1/code/sessions/cse_015LsuDGJxPbh9noQcdgmjJq --session-id cse_015LsuDGJxPbh9noQcdgmjJq --input-format stream-json --output-format stream-json --replay-user-messages --resume=https://api.anthropic.com/v1/",
+   "cwd": "/home/mandrake/rm/bench",
+   "mnt_fds": {},
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "1717710",
+   "samples": 125,
+   "wchan": {
+    "p9_client_rpc": 125
+   },
+   "cmd": "/home/mandrake/.local/bin/claude --dangerously-skip-permissions --name CONDUCTOR --model claude-fable-5-2 --effort high --remote-control CONDUCTOR [RimFlow seat restart] You are a FRESH Conductor window (session CONDUCTOR, seat key BENCH): the last one closed out (hard context limit: 401677 tokens >",
+   "cwd": "/home/mandrake/rm/bench",
+   "mnt_fds": {},
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "978572",
+   "samples": 124,
+   "wchan": {
+    "p9_client_rpc": 124
+   },
+   "cmd": "/home/mandrake/.local/bin/claude -p --model opus --effort high --name DETACHED BENCH RIMMANDRAKE_ENACT_BUILD_FINISHES_THEN_OFFLINE_THEN_DENSE_LIVE_PLAN_BEFORE_ANY_LIVE_TEST --output-format json --dangerously-skip-permissions --settings {\"hooks\": {\"PostToolUse\": [{\"matcher\": \"*\", \"hooks\": [{\"type\": \"",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_ENACT_BUILD_FINISHES_THEN_OFFLINE_THEN_DENSE_LIVE_PLAN_BEFORE_ANY_LIVE_TEST.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-enact-build-finishes-then-of-1796317791.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-enact-build-finishes-then-of-1796317791.prompt.md": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-enact-build-finishes-then-of-1796317791.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-enact-build-finishes-then-of-1796317791.prompt.md": 1
+   }
+  },
+  {
+   "pid": "2118804",
+   "samples": 122,
+   "wchan": {
+    "p9_client_rpc": 122
+   },
+   "cmd": "/home/mandrake/.local/bin/claude --effort high --dangerously-skip-permissions --name HESTIA --model opus --remote-control HESTIA",
+   "cwd": "/mnt/d/Luke/dev/Hestia",
+   "mnt_fds": {},
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "802987",
+   "samples": 110,
+   "wchan": {
+    "p9_client_rpc": 110
+   },
+   "cmd": "/home/mandrake/.local/bin/claude -p --model opus --effort high --name DETACHED BENCH RIMMANDRAKE_FIND_MASK_WEAR_SILENTLY_FAILS_ON_IGNITION_SMALL_LIST --output-format json --dangerously-skip-permissions --settings {\"hooks\": {\"PostToolUse\": [{\"matcher\": \"*\", \"hooks\": [{\"type\": \"command\", \"command\": \"/",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_FIND_MASK_WEAR_SILENTLY_FAILS_ON_IGNITION_SMALL_LIST.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-find-mask-wear-silently-fail-1796316760.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-find-mask-wear-silently-fail-1796316760.prompt.md": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-find-mask-wear-silently-fail-1796316760.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-find-mask-wear-silently-fail-1796316760.prompt.md": 1
+   }
+  },
+  {
+   "pid": "1379173",
+   "samples": 96,
+   "wchan": {
+    "p9_client_rpc": 96
+   },
+   "cmd": "/home/mandrake/.local/bin/claude -p --model opus --effort high --name DETACHED BENCH RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR --output-format json --dangerously-skip-permissions --settings {\"hooks\": {\"PostToolUse\": [{\"matcher\": \"*\", \"hooks\": [{\"type\": \"command\", \"command\": \"/usr/bin/pyt",
+   "cwd": "/home/mandrake/rm/scratch/BENCH/ignition_builder_three_steps",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-build-ignition-first-version-1796320147.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-build-ignition-first-version-1796320147.prompt.md": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-build-ignition-first-version-1796320147.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-build-ignition-first-version-1796320147.prompt.md": 1
+   }
+  },
+  {
+   "pid": "2118935",
+   "samples": 96,
+   "wchan": {
+    "p9_client_rpc": 96
+   },
+   "cmd": "/home/mandrake/.local/bin/claude --effort high --dangerously-skip-permissions --name EMERGENCY --model opus --remote-control EMERGENCY",
+   "cwd": "/mnt/d/Luke/dev",
+   "mnt_fds": {},
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "1849466",
+   "samples": 75,
+   "wchan": {
+    "p9_client_rpc": 75
+   },
+   "cmd": "python3 src/RimMandrake/Utils/artpipe/xart_wired.py",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1853535",
+   "samples": 65,
+   "wchan": {
+    "p9_client_rpc": 65
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/game_watch_tick.py tick",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1853462",
+   "samples": 64,
+   "wchan": {
+    "p9_client_rpc": 64
+   },
+   "cmd": "python3 src/RimMandrake/rimflow/cli.py note RIMMANDRAKE_FIND_MASK_WEAR_SILENTLY_FAILS_ON_IGNITION_SMALL_LIST --text PROGRESS: theory confirmed live | experiment: ArchBig on the Ignition tier (17 mods, Cherry Picker with SHIP): wear probe (/mnt/d/ClaudeWork/scratch/mask_wear_probe/wear_probe.log) App",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_FIND_MASK_WEAR_SILENTLY_FAILS_ON_IGNITION_SMALL_LIST.det",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "735106",
+   "samples": 59,
+   "wchan": {
+    "p9_client_rpc": 59
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/dev/MandrakeWorkflows/augur/bin/augurd.py",
+   "cwd": "/home/mandrake",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/augur/logs/augur.err": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/augur/logs/augur.err": 1
+   }
+  },
+  {
+   "pid": "1853831",
+   "samples": 54,
+   "wchan": {
+    "p9_client_rpc": 54
+   },
+   "cmd": "/usr/bin/python3 src/RimMandrake/Utils/ops_watch.py run --compose --file-alarms --metronome-gen 13477 --family flow --family process",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/metronome/shadow/apart/sense/out/sense.log": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/ops_watch/run.lock": 1
+   }
+  },
+  {
+   "pid": "1859486",
+   "samples": 46,
+   "wchan": {
+    "p9_client_rpc": 46
+   },
+   "cmd": "rsync -rR -c -i --delete --no-perms --no-owner --no-group --exclude bin/ --exclude obj/ --exclude Textures/ --exclude Sounds/ --exclude *.png --exclude *.psd --exclude *.ogg --exclude *.wav src/RimMandrake/bridgetools/TpsMathSelfTest/ src/RimMandrake/bridgetools/JawaBench.BridgeTools/ src/Directory.",
+   "cwd": "/mnt/d/ClaudeWork/rimmandrake/build/TpsMathSelfTest",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/build/TpsMathSelfTest": 1,
+    "/mnt/d/ClaudeWork/rimmandrake/build/TpsMathSelfTest/src": 1,
+    "/mnt/d/ClaudeWork/rimmandrake/build/TpsMathSelfTest/src/RimMandrake": 1,
+    "/mnt/d/ClaudeWork/rimmandrake/build/TpsMathSelfTest/src/RimMandrake/bridgetools": 1,
+    "/mnt/d/ClaudeWork/rimmandrake/build/TpsMathSelfTest/src/RimMandrake/bridgetools/JawaBench.BridgeTools": 1
+   }
+  },
+  {
+   "pid": "7927",
+   "samples": 40,
+   "wchan": {
+    "p9_client_rpc": 40
+   },
+   "cmd": "python3 src/RimMandrake/Utils/artpipe/artpiped.py -N 5",
+   "cwd": "/home/mandrake/rm/roles/artpiped",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/artpipe/logs/artpiped_20261124_003427_7927.log": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/rimmandrake/artpipe/logs/artpiped_20261124_003427_7927.log": 1
+   }
+  },
+  {
+   "pid": "1855161",
+   "samples": 23,
+   "wchan": {
+    "p9_client_rpc": 23
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/Utils/selftest_steve_visit_feed.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1859387",
+   "samples": 22,
+   "wchan": {
+    "p9_client_rpc": 22
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/bridgetools/selftest_bridge_hooks.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {},
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "1840296",
+   "samples": 19,
+   "wchan": {
+    "p9_client_rpc": 19
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/Utils/selftest_publish_delta.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/judge_looks/file_holds/.lock": 1
+   },
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "1852477",
+   "samples": 18,
+   "wchan": {
+    "p9_client_rpc": 18
+   },
+   "cmd": "/usr/bin/python3 src/RimMandrake/Utils/restart_reconcile.py run --metronome-gen 28789",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/metronome/shadow/out/raise.log": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/ops_watch/restart_reconcile.lock": 1,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/journal.jsonl": 1
+   }
+  },
+  {
+   "pid": "1855463",
+   "samples": 18,
+   "wchan": {
+    "p9_client_rpc": 18
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/Utils/selftest_tick_sweep.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1854260",
+   "samples": 13,
+   "wchan": {
+    "p9_client_rpc": 13
+   },
+   "cmd": "python3 /home/mandrake/dev/Machinist/tools/hooks/bash_guard.py",
+   "cwd": "/home/mandrake/rm/scratch/BENCH/ignition_builder_three_steps/src/RimMandrake/Ignition/scenes",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1848127",
+   "samples": 12,
+   "wchan": {
+    "p9_client_rpc": 12
+   },
+   "cmd": "python3 src/RimMandrake/Utils/waitalive.py run --name ign_fresh_24a25f5b -- python3 src/RimMandrake/rimflow/fresh_reader.py read --fix 24a25f5b src/RimMandrake/Ignition/Source/Game/Black.cs src/RimMandrake/Ignition/Source/Game/Comps.cs src/RimMandrake/Ignition/Source/Game/Fire.cs src/RimMandrake/Ign",
+   "cwd": "/home/mandrake/rm/scratch/BENCH/ignition_builder_three_steps",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/scratch/ignition_three_steps/fresh2.log": 2
+   }
+  },
+  {
+   "pid": "1852336",
+   "samples": 11,
+   "wchan": {
+    "p9_client_rpc": 11
+   },
+   "cmd": "/usr/bin/python3 src/RimMandrake/Utils/ops_memory.py build",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/metronome/shadow/out/remember.log": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/ops_watch/rules_last_good.json.tmp": 1
+   }
+  },
+  {
+   "pid": "1713237",
+   "samples": 10,
+   "wchan": {
+    "p9_client_rpc": 10
+   },
+   "cmd": "python3 src/RimMandrake/Utils/waitalive.py run --name owner-door-publish2 -- ./publish -m RIMMANDRAKE_BUILD_OWNER_MESSAGE_DOOR_CONDUCTOR_BUSY_OR_OVER_CONTEXT: the owner door and the messenger window",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_BUILD_OWNER_MESSAGE_DOOR_CONDUCTOR_BUSY_OR_OVER_CONTEXT.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/scratch/owner_door/publish3.txt": 2
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/scratch/owner_door/publish3.txt": 2
+   }
+  },
+  {
+   "pid": "1852335",
+   "samples": 10,
+   "wchan": {
+    "p9_client_rpc": 10
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/metronome.py beat",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/metronome/shadow/beat.lock": 1,
+    "/mnt/d/ClaudeWork/rimmandrake/metronome/shadow/publish.lock": 1
+   }
+  },
+  {
+   "pid": "1854263",
+   "samples": 10,
+   "wchan": {
+    "p9_client_rpc": 10
+   },
+   "cmd": "python3 /home/mandrake/rm/scratch/BENCH/ignition_builder_three_steps/.claude/hooks/block_blind_scan.py",
+   "cwd": "/home/mandrake/rm/scratch/BENCH/ignition_builder_three_steps/src/RimMandrake/Ignition/scenes",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1851276",
+   "samples": 9,
+   "wchan": {
+    "p9_client_rpc": 9
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0/src/RimMandrake/Utils/selftest_one_path_seam.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1852633",
+   "samples": 9,
+   "wchan": {
+    "p9_client_rpc": 9
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/dev/Lodestar/bin/lib/agent_storage.py rimmandrake",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1852376",
+   "samples": 8,
+   "wchan": {
+    "p9_client_rpc": 8
+   },
+   "cmd": "/usr/bin/python3 -m augur.dashboard.render --open",
+   "cwd": "/mnt/d/Luke/dev/MandrakeWorkflows/augur",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/augur/dashboard/account_history.jsonl": 1
+   }
+  },
+  {
+   "pid": "1854704",
+   "samples": 8,
+   "wchan": {
+    "p9_client_rpc": 8
+   },
+   "cmd": "/home/mandrake/.local/node/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex exec --json resume --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox 01a23d32-47e3-77f1-929a-e2e8304e4c8d -",
+   "cwd": "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/room",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1735046",
+   "samples": 7,
+   "wchan": {
+    "p9_client_rpc": 7
+   },
+   "cmd": "python3 /home/mandrake/rm/bench/.claude/hooks/run_end_wake.py",
+   "cwd": "/home/mandrake/rm/bench",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/run_end_wake/armed.json": 1
+   },
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "1380050",
+   "samples": 6,
+   "wchan": {
+    "p9_client_rpc": 6
+   },
+   "cmd": "python3 src/RimMandrake/Utils/waitalive.py run --name publish2 -- ./publish",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_SIZE_BUILDER_STOP_FROM_MEASURED_TOKENS_PER_BAR.det",
+   "mnt_fds": {},
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "1855466",
+   "samples": 6,
+   "wchan": {
+    "p9_client_rpc": 6
+   },
+   "cmd": "python3 /home/mandrake/dev/Machinist/tools/hooks/bash_guard.py",
+   "cwd": "/home/mandrake/rm/scratch/BENCH/ignition_builder_three_steps/src/RimMandrake/Ignition",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1860222",
+   "samples": 6,
+   "wchan": {
+    "p9_client_rpc": 6
+   },
+   "cmd": "/home/mandrake/.local/node/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex exec --json -m gpt-6.2-sol --ignore-user-config --ignore-rules --skip-git-repo-check --disable shell_tool --disable unified_exec --disable plugins --disable hooks",
+   "cwd": "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/room",
+   "mnt_fds": {},
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "1850834",
+   "samples": 5,
+   "wchan": {
+    "p9_client_rpc": 5
+   },
+   "cmd": "/usr/bin/python3 -c import sys; sys.path.insert(0, '/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/rimflow'); import detached_helper as D; D.launch = D.OWN_LAUNCH = lambda *a, **k: (0, 'started');D.LOAD_READER = lambda: {'load1': 0.0, 'load5': 0.0, 'load15': 0.0, 'cores': 64};s",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1797078",
+   "samples": 5,
+   "wchan": {
+    "p9_client_rpc": 5
+   },
+   "cmd": "python3 src/RimMandrake/Utils/waitalive.py run --name livegate_pub2 -- ./publish -m RIMMANDRAKE_ENACT_BUILD_FINISHES_THEN_OFFLINE_THEN_DENSE_LIVE_PLAN_BEFORE_ANY_LIVE_TEST: the live card waits for the build, the offline cards and a landed live plan\nNew live_plan.py (version/live_plan.md: matrix of l",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_ENACT_BUILD_FINISHES_THEN_OFFLINE_THEN_DENSE_LIVE_PLAN_BEFORE_ANY_LIVE_TEST.det",
+   "mnt_fds": {},
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "1851348",
+   "samples": 5,
+   "wchan": {
+    "p9_client_rpc": 5
+   },
+   "cmd": "/usr/bin/python3 -c import sys; sys.path.insert(0, '/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/rimflow'); import detached_helper as D; D.launch = D.OWN_LAUNCH = lambda *a, **k: (0, 'started');D.LOAD_READER = lambda: {'load1': 0.0, 'load5': 0.0, 'load15': 0.0, 'cores': 64};s",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1851939",
+   "samples": 5,
+   "wchan": {
+    "p9_client_rpc": 5
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/Utils/publish.py -m planted design/RimMandrake/debug_process.md",
+   "cwd": "/home/mandrake/.seat-tmp/BENCH/publish_check_9pnntpni/rm-gprose-recheck-7j93w7q0/c",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1853828",
+   "samples": 5,
+   "wchan": {
+    "p9_client_rpc": 5
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/metronome.py apart --phase sense",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/metronome/shadow/apart/sense/beat.lock": 1
+   }
+  },
+  {
+   "pid": "1855469",
+   "samples": 5,
+   "wchan": {
+    "p9_client_rpc": 5
+   },
+   "cmd": "python3 /home/mandrake/rm/scratch/BENCH/ignition_builder_three_steps/.claude/hooks/block_blind_scan.py",
+   "cwd": "/home/mandrake/rm/scratch/BENCH/ignition_builder_three_steps/src/RimMandrake/Ignition",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1858584",
+   "samples": 5,
+   "wchan": {
+    "p9_client_rpc": 5
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/Utils/testq/gapprobe.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1849882",
+   "samples": 4,
+   "wchan": {
+    "p9_client_rpc": 4
+   },
+   "cmd": "/usr/bin/python3 -c import sys; sys.path.insert(0, '/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/rimflow'); import detached_helper as D; D.launch = D.OWN_LAUNCH = lambda *a, **k: (0, 'started');D.LOAD_READER = lambda: {'load1': 0.0, 'load5': 0.0, 'load15': 0.0, 'cores': 64};s",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1852683",
+   "samples": 4,
+   "wchan": {
+    "p9_client_rpc": 4
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0/src/RimMandrake/Utils/selftest_modlist_order_lint.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1855016",
+   "samples": 4,
+   "wchan": {
+    "p9_client_rpc": 4
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/fault_monitor.py tick",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/testq/fault_monitor.lock": 1,
+    "/mnt/d/ClaudeWork/rimmandrake/testq/regprobe.log": 1
+   }
+  },
+  {
+   "pid": "1857350",
+   "samples": 4,
+   "wchan": {
+    "p9_client_rpc": 4
+   },
+   "cmd": "/usr/bin/python3 -m augur.dashboard.render --open",
+   "cwd": "/mnt/d/Luke/dev/MandrakeWorkflows/augur",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1859370",
+   "samples": 4,
+   "wchan": {
+    "p9_client_rpc": 4
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/Utils/testq/gapprobe.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1860390",
+   "samples": 4,
+   "wchan": {
+    "p9_client_rpc": 4
+   },
+   "cmd": "python3 src/RimMandrake/rimflow/fresh_reader.py read --fix 6414298ae5d src/RimMandrake/Utils/scene_world.py src/RimMandrake/Utils/selftest_scene_library.py",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_FIND_MASK_WEAR_SILENTLY_FAILS_ON_IGNITION_SMALL_LIST.det",
+   "mnt_fds": {},
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/6414298ae5d50af0f485717dfb8c514afb8da913/lock": 1
+   }
+  },
+  {
+   "pid": "1850515",
+   "samples": 3,
+   "wchan": {
+    "p9_client_rpc": 3
+   },
+   "cmd": "/usr/bin/bash -c rg -q '^\\| Smaller msize \\| MEASURED' design/specs/2026-12-02-windows-drive-read-retries/archmagi.md && rg -q '^\\| Timed manual compaction \\| MEASURED' design/specs/2026-12-02-windows-drive-read-retries/archmagi.md",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1853806",
+   "samples": 3,
+   "wchan": {
+    "p9_client_rpc": 3
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/companion_stage.py run",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1857112",
+   "samples": 3,
+   "wchan": {
+    "p9_client_rpc": 3
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py fill UtinniPatches",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1850620",
+   "samples": 2,
+   "wchan": {
+    "p9_client_rpc": 2
+   },
+   "cmd": "/bin/bash -c source /home/mandrake/.claude/shell-snapshots/snapshot-bash-1796316841176-l9y045.sh 2>/dev/null || true && \\builtin shopt -u extglob 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \\builtin unalias -- 'unsetenv'; \\builti",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_FIND_MASK_WEAR_SILENTLY_FAILS_ON_IGNITION_SMALL_LIST.det",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1841105",
+   "samples": 2,
+   "wchan": {
+    "p9_client_rpc": 2
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/Utils/selftest_publish_form_lint_keeps_commit.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/judge_looks/file_holds/.lock": 1,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/judge_looks/file_holds": 1
+   }
+  },
+  {
+   "pid": "1830083",
+   "samples": 2,
+   "wchan": {
+    "p9_client_rpc": 2
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/selftest_list_dispatch.py",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {},
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "1855063",
+   "samples": 2,
+   "wchan": {
+    "p9_client_rpc": 2
+   },
+   "cmd": "wc -c",
+   "cwd": "/home/mandrake/rm/bench",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md": 1
+   }
+  },
+  {
+   "pid": "1857340",
+   "samples": 2,
+   "wchan": {
+    "p9_client_rpc": 2
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py fill CrackedLands",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1857399",
+   "samples": 2,
+   "wchan": {
+    "p9_client_rpc": 2
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py fill RustCathedral",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1859317",
+   "samples": 2,
+   "wchan": {
+    "p9_client_rpc": 2
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/Utils/testq/gapprobe.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1859531",
+   "samples": 2,
+   "wchan": {
+    "p9_client_rpc": 2
+   },
+   "cmd": "python3 /home/mandrake/dev/Machinist/tools/hooks/bash_guard.py",
+   "cwd": "/home/mandrake/rm/scratch/BENCH/ignition_builder_three_steps/src/RimMandrake/Ignition",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1851943",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "python3 src/RimMandrake/Utils/series_held.py --key wrapup.debris_standing --below 12 --hours 24",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/wrapup.jsonl": 1
+   }
+  },
+  {
+   "pid": "1852022",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/usr/bin/python3 -c import sys; sys.path.insert(0, '/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1/src/RimMandrake/rimflow'); import detached_helper as D; D.launch = D.OWN_LAUNCH = lambda *a, **k: (0, 'started');D.LOAD_READER = lambda: {'load1': 0.0, 'load5': 0.0, 'load15': 0.0, 'cores': 64};s",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-1",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1852083",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "python3 design/specs/2026-11-28-pipeline-repairs-told/repairs_told.py first",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1854318",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "(gone)",
+   "cwd": "(unreadable)",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1849027",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "python3 src/RimMandrake/rimflow/fresh_reader.py read --fix 24a25f5b src/RimMandrake/Ignition/Source/Game/Black.cs src/RimMandrake/Ignition/Source/Game/Comps.cs src/RimMandrake/Ignition/Source/Game/Fire.cs src/RimMandrake/Ignition/Source/Game/FireWeather.cs src/RimMandrake/Ignition/Source/Game/GasAnd",
+   "cwd": "/home/mandrake/rm/scratch/BENCH/ignition_builder_three_steps",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/waitalive/rm-detached-bench-rimmandrake-build-ignition-first-version-1796320147/ign_fresh_24a25f5b/out": 2,
+    "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/24a25f5bb00684e34d15a5b0f3a4aa31c5b45303/lock": 1
+   }
+  },
+  {
+   "pid": "462",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/usr/bin/python3 /mnt/d/Luke/dev/Hestia/service/hestia_service.py",
+   "cwd": "/mnt/d/Luke/dev/Hestia",
+   "mnt_fds": {},
+   "mnt_fds_end": {}
+  },
+  {
+   "pid": "1856758",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py fill Miasma",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {
+    "/mnt/d/Luke/dev/Lodestar/sync/models.json": 1
+   }
+  },
+  {
+   "pid": "1857450",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py fill Greentide",
+   "cwd": "/home/mandrake/rm/dispatch",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1857451",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/timers_guard.py run --file-alarms",
+   "cwd": "/home/mandrake",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1857954",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/bin/sh /home/mandrake/dev/MandrakeWorkflows/augur/bin/codex_hook_tap.sh PreToolUse",
+   "cwd": "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/room",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "1859684",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0/design/specs/2026-11-17-judge-flaws-not-polish/tickets/case_carried_grades_counted_once.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {}
+  }
+ ]
+}

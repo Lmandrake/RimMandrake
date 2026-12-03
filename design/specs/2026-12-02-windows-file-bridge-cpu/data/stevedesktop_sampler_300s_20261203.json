@@ -1,0 +1,657 @@
+{
+ "seconds": 300.0,
+ "interval": 0.01,
+ "sweeps": 29576,
+ "readable_task_reads": 10346819,
+ "unreadable_task_reads": 0,
+ "total_p9_samples": 2372,
+ "procs": [
+  {
+   "pid": "4152277",
+   "samples": 537,
+   "wchan": {
+    "p9_client_rpc": 537
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/dev/MandrakeWorkflows/augur/bin/augurd.py",
+   "cwd": "/home/mandrake",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/augur/logs/augur.err": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/augur/logs/augur.err": 1
+   }
+  },
+  {
+   "pid": "4147685",
+   "samples": 452,
+   "wchan": {
+    "p9_client_rpc": 452
+   },
+   "cmd": "python3 src/RimMandrake/Utils/selftest_maturation_now.py",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/scratch/exempt_repair/mn.log": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/maturation-file-reads-v1.json": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/scratch/exempt_repair/mn.log": 2
+   }
+  },
+  {
+   "pid": "4155835",
+   "samples": 148,
+   "wchan": {
+    "p9_client_rpc": 148
+   },
+   "cmd": "python3 -",
+   "cwd": "/home/mandrake",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4147175",
+   "samples": 147,
+   "wchan": {
+    "p9_client_rpc": 147
+   },
+   "cmd": "python3 -c \"\"\"Runs ON the machine whose games are read (pull_games.py sends this text over ssh; cwd = that machine's\nsrc/RimMandrake/Utils). Reads one JSON request on stdin, {\"letters\": [...], \"have\": {rel: [ino, size]}}; answers on\nstdout with \"RMTEL1 \" + one JSON header line, then the bytes of hea",
+   "cwd": "/home/mandrake/rm/runner/src/RimMandrake/Utils",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4151688",
+   "samples": 125,
+   "wchan": {
+    "p9_client_rpc": 125
+   },
+   "cmd": "python3 -c \"\"\"Runs ON the machine whose games are read (pull_games.py sends this text over ssh; cwd = that machine's\nsrc/RimMandrake/Utils). Reads one JSON request on stdin, {\"letters\": [...], \"have\": {rel: [ino, size]}}; answers on\nstdout with \"RMTEL1 \" + one JSON header line, then the bytes of hea",
+   "cwd": "/home/mandrake/rm/runner/src/RimMandrake/Utils",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4150378",
+   "samples": 118,
+   "wchan": {
+    "p9_client_rpc": 118
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/dev/MandrakeWorkflows/augur/bin/augurd.py",
+   "cwd": "/home/mandrake",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/augur/logs/augur.err": 1
+   }
+  },
+  {
+   "pid": "4154609",
+   "samples": 99,
+   "wchan": {
+    "p9_client_rpc": 99
+   },
+   "cmd": "python3 -c \"\"\"Runs ON the machine whose games are read (pull_games.py sends this text over ssh; cwd = that machine's\nsrc/RimMandrake/Utils). Reads one JSON request on stdin, {\"letters\": [...], \"have\": {rel: [ino, size]}}; answers on\nstdout with \"RMTEL1 \" + one JSON header line, then the bytes of hea",
+   "cwd": "/home/mandrake/rm/runner/src/RimMandrake/Utils",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4150021",
+   "samples": 87,
+   "wchan": {
+    "p9_client_rpc": 87
+   },
+   "cmd": "python3 -c \"\"\"Runs ON the machine whose games are read (pull_games.py sends this text over ssh; cwd = that machine's\nsrc/RimMandrake/Utils). Reads one JSON request on stdin, {\"letters\": [...], \"have\": {rel: [ino, size]}}; answers on\nstdout with \"RMTEL1 \" + one JSON header line, then the bytes of hea",
+   "cwd": "/home/mandrake/rm/runner/src/RimMandrake/Utils",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4157658",
+   "samples": 82,
+   "wchan": {
+    "p9_client_rpc": 82
+   },
+   "cmd": "python3 -c \"\"\"Runs ON the machine whose games are read (pull_games.py sends this text over ssh; cwd = that machine's\nsrc/RimMandrake/Utils). Reads one JSON request on stdin, {\"letters\": [...], \"have\": {rel: [ino, size]}}; answers on\nstdout with \"RMTEL1 \" + one JSON header line, then the bytes of hea",
+   "cwd": "/home/mandrake/rm/runner/src/RimMandrake/Utils",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4148485",
+   "samples": 78,
+   "wchan": {
+    "p9_client_rpc": 78
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/dev/MandrakeWorkflows/augur/bin/augurd.py",
+   "cwd": "/home/mandrake",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/augur/logs/augur.err": 1
+   }
+  },
+  {
+   "pid": "3886563",
+   "samples": 72,
+   "wchan": {
+    "p9_client_rpc": 72
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/dev/MandrakeWorkflows/augur/bin/augurd.py",
+   "cwd": "/home/mandrake",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/augur/logs/augur.err": 1
+   }
+  },
+  {
+   "pid": "4151598",
+   "samples": 37,
+   "wchan": {
+    "p9_client_rpc": 37
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det/src/RimMandrake/Utils/maturation_now.py --root /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det --print --print-detail",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/maturation-file-reads-v1.json": 1
+   }
+  },
+  {
+   "pid": "4149609",
+   "samples": 35,
+   "wchan": {
+    "p9_client_rpc": 35
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det/src/RimMandrake/Utils/maturation_now.py --root /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det --print --print-detail",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4147686",
+   "samples": 32,
+   "wchan": {
+    "p9_client_rpc": 32
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det/src/RimMandrake/Utils/maturation_now.py --print",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4148873",
+   "samples": 31,
+   "wchan": {
+    "p9_client_rpc": 31
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det/src/RimMandrake/Utils/maturation_now.py --root /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det --json",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4146531",
+   "samples": 27,
+   "wchan": {
+    "p9_client_rpc": 27
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det/src/RimMandrake/Utils/maturation_now.py --root /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det --json",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4146615",
+   "samples": 26,
+   "wchan": {
+    "p9_client_rpc": 26
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det/src/RimMandrake/Utils/maturation_now.py --root /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det --print --print-detail",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4157980",
+   "samples": 26,
+   "wchan": {
+    "p9_client_rpc": 26
+   },
+   "cmd": "/usr/bin/python3 -m augur.dashboard.render --open",
+   "cwd": "/home/mandrake/dev/MandrakeWorkflows/augur",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/augur/dashboard/.FLEET_NOW.md.4157980.tmp": 1
+   }
+  },
+  {
+   "pid": "4152860",
+   "samples": 24,
+   "wchan": {
+    "p9_client_rpc": 24
+   },
+   "cmd": "python3 src/RimMandrake/Utils/waitalive.py attach fleetnames-publish",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_NAME_FLEET_JOBS_IN_WORDS_NEVER_BARE_ID.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/scratch/fleetnames/attach.log": 2
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/scratch/fleetnames/attach.log": 2
+   }
+  },
+  {
+   "pid": "4153544",
+   "samples": 24,
+   "wchan": {
+    "p9_client_rpc": 24
+   },
+   "cmd": "python3 src/RimMandrake/Utils/waitalive.py run --name nsw-publish3 -- ./publish -m RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT: lint fixes, 7 widened back views and their judge records src/RimMandrake/Utils/art/facing_scale_lint.py",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/scratch/nsw/publish3.log": 2
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/scratch/nsw/publish3.log": 2
+   }
+  },
+  {
+   "pid": "4151185",
+   "samples": 19,
+   "wchan": {
+    "p9_client_rpc": 19
+   },
+   "cmd": "python3 -c import json,sys; sys.path.insert(0,'src/RimMandrake/rimflow'); import detached_helper as D, role_launch as RL\nout=[]\nfor r in D.all_records():\n    if r.get('status')!='finished' or not isinstance(r.get('ended'),(int,float)) or r['ended']<1795718673.2486398: continue\n    if r.get('quiet_en",
+   "cwd": "/home/mandrake/rm/bench",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4151296",
+   "samples": 19,
+   "wchan": {
+    "p9_client_rpc": 19
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det/src/RimMandrake/Utils/maturation_now.py --root /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det --print --print-detail",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached": 1
+   }
+  },
+  {
+   "pid": "4149661",
+   "samples": 14,
+   "wchan": {
+    "p9_client_rpc": 14
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0/src/RimMandrake/rimflow/selftest_effort_ladder.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4152772",
+   "samples": 13,
+   "wchan": {
+    "p9_client_rpc": 13
+   },
+   "cmd": "python3 - {\"do\": \"kick\", \"plan_dir\": \"/mnt/d/ClaudeWork/rimmandrake/switching_plan\"}",
+   "cwd": "/home/mandrake/rm/bench",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4150775",
+   "samples": 10,
+   "wchan": {
+    "p9_client_rpc": 10
+   },
+   "cmd": "python3 -c \nimport glob, json, os\nout = {\"settings\": None, \"procs\": [], \"fleet\": None, \"wt\": []}\np = os.path.expanduser(\"~/.claude/settings.json\")\nout[\"settings\"] = open(p).read() if os.path.exists(p) else \"{}\"\nfor d in glob.glob(\"/proc/[0-9]*/cmdline\"):\n    try:\n        a = open(d, \"rb\").read().dec",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "3909511",
+   "samples": 8,
+   "wchan": {
+    "p9_client_rpc": 8
+   },
+   "cmd": "python3 src/RimMandrake/Utils/waitalive.py run --name fleetnames-publish -- ./publish -m RIMMANDRAKE_NAME_FLEET_JOBS_IN_WORDS_NEVER_BARE_ID: every fresh-read Codex call names itself in words for FLEET_NOW\n\nAUGUR_JOB_NAME on each codex_call (fresh read, prepared reader, repair, tweak review); Augur r",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_NAME_FLEET_JOBS_IN_WORDS_NEVER_BARE_ID.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/scratch/fleetnames/publish.log": 2
+   }
+  },
+  {
+   "pid": "4142745",
+   "samples": 8,
+   "wchan": {
+    "p9_client_rpc": 8
+   },
+   "cmd": "python3 src/RimMandrake/Utils/waitalive.py attach gates-rest-read",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_SLIM_FILING_CLAIM_AND_CLOSE_GATES_FORM_ONLY_REFUSALS.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/scratch/gates_rest/read2.log": 2
+   }
+  },
+  {
+   "pid": "3898738",
+   "samples": 8,
+   "wchan": {
+    "p9_client_rpc": 8
+   },
+   "cmd": "python3 src/RimMandrake/rimflow/fresh_reader.py read --fix 3dd7425bed src/RimMandrake/rimflow/detached_helper.py src/RimMandrake/rimflow/run_host.py src/RimMandrake/rimflow/cli.py src/RimMandrake/rimflow/acceptance/steve_ends_in_conductor_log_accept.py src/RimMandrake/rimflow/maturation.py src/RimMa",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_SLIM_FILING_CLAIM_AND_CLOSE_GATES_FORM_ONLY_REFUSALS.det",
+   "mnt_fds": {
+    "/mnt/d/RimTest/data/waitalive/rm-detached-bench-rimmandrake-slim-filing-claim-and-close-1796310117/gates-rest-read/out": 2,
+    "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/3dd7425bedde8e4ff10d3b3691dd26d8d7c369bc/lock": 1,
+    "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/7c92968887e8d798e3dfaa62dcd17c5e43f1e50c/tmpszi67ipf": 1
+   }
+  },
+  {
+   "pid": "4155384",
+   "samples": 6,
+   "wchan": {
+    "p9_client_rpc": 6
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0/design/specs/2026-11-23-agent-work-to-code/acceptance/rank7_long_waits_accept.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {
+    "/mnt/c/Users": 1
+   }
+  },
+  {
+   "pid": "4148947",
+   "samples": 5,
+   "wchan": {
+    "p9_client_rpc": 5
+   },
+   "cmd": "/usr/bin/python3 -m augur.dashboard.render --open",
+   "cwd": "/home/mandrake/dev/MandrakeWorkflows/augur",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4151037",
+   "samples": 5,
+   "wchan": {
+    "p9_client_rpc": 5
+   },
+   "cmd": "/usr/bin/python3 -m augur.dashboard.render --open",
+   "cwd": "/home/mandrake/dev/MandrakeWorkflows/augur",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/augur/dashboard/.FLEET_NOW.md.4151037.tmp": 1
+   }
+  },
+  {
+   "pid": "4153965",
+   "samples": 5,
+   "wchan": {
+    "p9_client_rpc": 5
+   },
+   "cmd": "/usr/bin/python3 -m augur.dashboard.render --open",
+   "cwd": "/home/mandrake/dev/MandrakeWorkflows/augur",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4150069",
+   "samples": 4,
+   "wchan": {
+    "p9_client_rpc": 4
+   },
+   "cmd": "/usr/bin/python3 -m augur.dashboard.render --open",
+   "cwd": "/home/mandrake/dev/MandrakeWorkflows/augur",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/augur/live/snapshot-detail.json": 1
+   }
+  },
+  {
+   "pid": "4146560",
+   "samples": 3,
+   "wchan": {
+    "p9_client_rpc": 3
+   },
+   "cmd": "/usr/bin/python3 -m augur.dashboard.render --open",
+   "cwd": "/home/mandrake/dev/MandrakeWorkflows/augur",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4147028",
+   "samples": 3,
+   "wchan": {
+    "p9_client_rpc": 3
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0/src/RimMandrake/Utils/selftest_one_path_seam.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "3504089",
+   "samples": 3,
+   "wchan": {
+    "p9_client_rpc": 3
+   },
+   "cmd": "/home/mandrake/.local/bin/claude -p --model opus --effort high --name DETACHED BENCH RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK --output-format json --dangerously-skip-permissions --settings {\"hooks\": {\"PostToolUse\": [{\"matcher\": \"*\", \"hooks\": [{\"type\": \"command\", \"command\": \"/usr/bi",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-exempt-repair-runs-from-pipe-1796314209.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-exempt-repair-runs-from-pipe-1796314209.prompt.md": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-exempt-repair-runs-from-pipe-1796314209.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-exempt-repair-runs-from-pipe-1796314209.prompt.md": 1
+   }
+  },
+  {
+   "pid": "3802899",
+   "samples": 3,
+   "wchan": {
+    "p9_client_rpc": 3
+   },
+   "cmd": "/home/mandrake/.local/bin/claude -p --model opus --effort high --name DETACHED BENCH RIMMANDRAKE_NAME_FLEET_JOBS_IN_WORDS_NEVER_BARE_ID --output-format json --dangerously-skip-permissions --settings {\"hooks\": {\"PostToolUse\": [{\"matcher\": \"*\", \"hooks\": [{\"type\": \"command\", \"command\": \"/usr/bin/python",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_NAME_FLEET_JOBS_IN_WORDS_NEVER_BARE_ID.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-name-fleet-jobs-in-words-nev-1796318540.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-name-fleet-jobs-in-words-nev-1796318540.prompt.md": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-name-fleet-jobs-in-words-nev-1796318540.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-name-fleet-jobs-in-words-nev-1796318540.prompt.md": 1
+   }
+  },
+  {
+   "pid": "4150246",
+   "samples": 3,
+   "wchan": {
+    "p9_client_rpc": 3
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det/src/RimMandrake/Utils/owner_queue.py",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4153342",
+   "samples": 3,
+   "wchan": {
+    "p9_client_rpc": 3
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0/src/RimMandrake/Utils/selftest_one_path_seam.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4156245",
+   "samples": 3,
+   "wchan": {
+    "p9_client_rpc": 3
+   },
+   "cmd": "/usr/bin/python3 -m augur.dashboard.render --open",
+   "cwd": "/home/mandrake/dev/MandrakeWorkflows/augur",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4149003",
+   "samples": 2,
+   "wchan": {
+    "p9_client_rpc": 2
+   },
+   "cmd": "python3 infrastructure/stevedesktop/worker.py status",
+   "cwd": "/home/mandrake/rm/runner_b",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4152142",
+   "samples": 2,
+   "wchan": {
+    "p9_client_rpc": 2
+   },
+   "cmd": "python3 infrastructure/stevedesktop/worker.py status",
+   "cwd": "/home/mandrake/rm/runner_b",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4156162",
+   "samples": 2,
+   "wchan": {
+    "p9_client_rpc": 2
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det/src/RimMandrake/Utils/maturation_now.py --no-live --out /home/mandrake/.seat-tmp/BENCH/maturation_now_phone_5envj086",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/maturation-phone-render-v1.json": 1
+   }
+  },
+  {
+   "pid": "4145969",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det/src/RimMandrake/Utils/maturation_now.py --print",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "3903996",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_SLIM_FILING_CLAIM_AND_CLOSE_GATES_FORM_ONLY_REFUSALS.det/src/RimMandrake/Utils/publish.py -m slender: verify SteveDesktop end entries by unit src/RimMandrake/rimflow/acceptance/steve_ends_in_conductor_log_accept.py src/RimMandrake/rimflow/se",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_SLIM_FILING_CLAIM_AND_CLOSE_GATES_FORM_ONLY_REFUSALS.det",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4145966",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "python3 src/RimMandrake/Utils/selftest_maturation_now.py",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/scratch/exempt_repair/mn.log": 2
+   }
+  },
+  {
+   "pid": "3898737",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_SLIM_FILING_CLAIM_AND_CLOSE_GATES_FORM_ONLY_REFUSALS.det/src/RimMandrake/Utils/waitalive.py _supervise /mnt/d/RimTest/data/waitalive/rm-detached-bench-rimmandrake-slim-filing-claim-and-close-1796310117/gates-rest-read",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_SLIM_FILING_CLAIM_AND_CLOSE_GATES_FORM_ONLY_REFUSALS.det",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4148539",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0/src/RimMandrake/Utils/selftest_alpha_biomes_census.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4149997",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "python3 -m pytest -q -p no:cacheprovider tests/test_codex_session_names.py tests/test_codex_jobs.py tests/test_codex_hook_tap.py tests/test_dashboard.py tests/test_dashboard_unit_jobs.py tests/test_context_reading.py",
+   "cwd": "/home/mandrake/dev/MandrakeWorkflows/augur",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4151656",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "python3 -m pytest -q -p no:cacheprovider tests/test_codex_session_names.py tests/test_codex_jobs.py tests/test_codex_hook_tap.py tests/test_dashboard.py tests/test_dashboard_unit_jobs.py tests/test_context_reading.py",
+   "cwd": "/home/mandrake/dev/MandrakeWorkflows/augur",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "3585562",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/home/mandrake/.local/bin/claude -p --model opus --effort high --name DETACHED BENCH RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT --output-format json --dangerously-skip-permissions --settings {\"hooks\": {\"PostToolUse\": [{\"matcher\": \"*\", \"hooks\": [{\"type\": \"command\", \"command\": \"/usr/bin/py",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-widen-back-views-drawn-narro-1796315458.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-widen-back-views-drawn-narro-1796315458.prompt.md": 1
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-widen-back-views-drawn-narro-1796315458.err": 2,
+    "/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/rm-detached-bench-rimmandrake-widen-back-views-drawn-narro-1796315458.prompt.md": 1
+   }
+  },
+  {
+   "pid": "4153688",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/home/mandrake/.local/bin/claude -p --model opus --tools  --setting-sources  --strict-mcp-config --no-session-persistence --output-format json --effort high --system-prompt You check rule text for terms that a reader cannot resolve. You answer with one JSON object.",
+   "cwd": "/home/mandrake/.seat-tmp/BENCH/rm-gprose-a2sh0nmk",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4155162",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_ENACT_DIAGONAL_FRONT_BACK_WHEN_HEAD_ON_SHRINKS_ANIMAL.det/src/RimMandrake/Utils/publish.py -m RIMMANDRAKE_ENACT_DIAGONAL_FRONT_BACK_WHEN_HEAD_ON_SHRINKS_ANIMAL: diagonal front/back redraw method and its tries\ndiagonal_front_back.py: level the kept ea",
+   "cwd": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_ENACT_DIAGONAL_FRONT_BACK_WHEN_HEAD_ON_SHRINKS_ANIMAL.det",
+   "mnt_fds": {
+    "/mnt/d/ClaudeWork/scratch/diag_fb/publish_b.log": 2
+   },
+   "mnt_fds_end": {
+    "/mnt/d/ClaudeWork/scratch/diag_fb/publish_b.log": 2
+   }
+  },
+  {
+   "pid": "4155764",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0/src/RimMandrake/Utils/selftest_boundary_check.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4156072",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "/usr/bin/python3 /home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0/src/RimMandrake/Utils/selftest_check_tree_owner.py",
+   "cwd": "/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4157431",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "python3 infrastructure/stevedesktop/worker.py outbox",
+   "cwd": "/home/mandrake/rm/runner_b",
+   "mnt_fds": {}
+  },
+  {
+   "pid": "4157910",
+   "samples": 1,
+   "wchan": {
+    "p9_client_rpc": 1
+   },
+   "cmd": "python3 infrastructure/stevedesktop/worker.py status",
+   "cwd": "/home/mandrake/rm/runner_b",
+   "mnt_fds": {}
+  }
+ ]
+}

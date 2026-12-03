@@ -1,0 +1,44 @@
+// Count every 9P request that Linux sends to the Windows file server, by process and by 9P message type,
+// with the time each process waits for the answers; and the files behind getattr (stat) and open calls.
+// Root only (bpftrace). Instrument of item RIMMANDRAKE_MEASURE_WINDOWS_FILE_BRIDGE_ONE_CORE_FIFTEEN_CPU_DAYS.
+// Run: sudo bpftrace p9_count.bt   (it ends itself after 60 s)
+// 9P2000.L types: 8 statfs, 12 lopen, 14 lcreate, 24 getattr, 26 setattr, 30 xattrwalk, 40 readdir,
+// 50 fsync, 72 mkdir, 110 walk, 116 read, 118 write, 120 clunk, 122 remove.
+
+kprobe:p9_client_rpc
+{
+  @calls[pid, comm] = count();
+  @type[arg1] = count();
+  @start[tid] = nsecs;
+}
+
+kretprobe:p9_client_rpc
+/@start[tid]/
+{
+  @wait_us[pid, comm] = sum((nsecs - @start[tid]) / 1000);
+  @all_wait_us = sum((nsecs - @start[tid]) / 1000);
+  delete(@start[tid]);
+}
+
+fentry:v9fs_vfs_getattr_dotl
+{
+  // bpf_d_path is refused on these functions: name the file by its last three path parts.
+  $d = args.path->dentry;
+  @stat_path[comm, str($d->d_parent->d_parent->d_name.name), str($d->d_parent->d_name.name), str($d->d_name.name)] = count();
+}
+
+fentry:v9fs_file_open
+{
+  $d = args.file->f_path.dentry;
+  @open_path[comm, str($d->d_parent->d_parent->d_name.name), str($d->d_parent->d_name.name), str($d->d_name.name)] = count();
+}
+
+interval:s:60
+{
+  exit();
+}
+
+END
+{
+  clear(@start);
+}
