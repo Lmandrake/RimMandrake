@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_account_plan_double_switch.py",
+  "seconds": 6,
+  "inputs": [
+    "src/RimMandrake/Utils/account_plan*",
+    "src/RimMandrake/Utils/account_actuator.py",
+    "src/RimMandrake/Utils/account_end.py",
+    "src/RimMandrake/Utils/selftest_account_plan_double_switch.py",
+    "design/specs/2026-11-24-account-plan-one-file/boundary.md"
+  ],
+  "_why": "the double-switch simulator and the ORDER 18 cases decide the plan's switch choices"
+}

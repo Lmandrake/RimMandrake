@@ -1497,6 +1497,15 @@ def _thin_runway_note(plan, a, rl, left, rate) -> str:
     return "note: thin runway on %s (%s)" % (a, ", ".join(parts))
 
 
+def _window_note(plan, a, rl, env) -> str:
+    """Note for an explicit --now into `a` when its `when` window closes within the hour: the command is obeyed, and the
+    plan leaves `a` when the window closes (the cutoff stays exact)."""
+    left_s = _when_window_closes_in(plan, a, rl, env)
+    if left_s is None:
+        return ""
+    return "note: the step window of %s closes in %s; the plan leaves %s then" % (a, dur(left_s), a)
+
+
 def _calendar_step_expires_under(plan, a, rl, env, left, horizon_s=3600) -> bool:
     """True when `a`'s active step has a calendar `ends` inside `horizon_s` and its fallback puts `left` at/under line."""
     s = next((x for x in plan["steps"] if x["name"] == rl["step"]), None)
@@ -1543,7 +1552,7 @@ def decide(plan, f, polled=True) -> dict:
         if rl is None:
             return False, False, "no step uses it now"
         win_left = _when_window_closes_in(plan, a, rl, env)
-        if win_left is not None:
+        if win_left is not None and not now_cmd:    # an explicit --now is obeyed: it gets _window_note instead
             return False, False, "its step window closes in %s (no entry in the last hour)" % dur(win_left)
         if not r["ok"]:
             return False, False, "its level reads %s" % r["state"]
@@ -1709,6 +1718,10 @@ def decide(plan, f, polled=True) -> dict:
                 note = _thin_runway_note(plan, nxt, rules[nxt], rd[nxt]["left"], rate)
                 if note:
                     why += "; " + note
+                if req_picked.get("now"):
+                    wnote = _window_note(plan, nxt, rules[nxt], env)
+                    if wnote:
+                        why += "; " + wnote
             if not under and (runs is None or runs) and not (req_picked and req_picked.get("now")):
                 return {**base, "do": "normal", "pending": {"to": nxt, "why": "its step ended"},
                         "why": why + ". The switch goes at the first pass with no live run (%s); ./acct switch %s "
@@ -1759,6 +1772,9 @@ def decide(plan, f, polled=True) -> dict:
                 pacific(stamp(q["at"])), q["to"], q.get("why") or "no reason given")
             if note:
                 why_sw += "; " + note
+            wnote = _window_note(plan, q["to"], rules[q["to"]], env) if q.get("now") else ""
+            if wnote:
+                why_sw += "; " + wnote
             return switch_to(q["to"], False, why_sw, now_cmd=bool(q.get("now")))
         why_wait = "%s. The requested switch to %s goes at the first pass with no live run (%s)" % (
             head, q["to"], runs_say(runs))
@@ -3383,6 +3399,9 @@ def run(argv) -> int:
             note_cli = _thin_runway_note(new, a.account, rl_cli, (rd_cli.get(a.account) or {}).get("left"), f.get("burn_h"))
             if note_cli:
                 what += " (%s)" % note_cli
+            wnote_cli = _window_note(new, a.account, rl_cli, frame_env(f)) if a.now else ""
+            if wnote_cli:
+                what += " (%s)" % wnote_cli
         if a.cmd == "machine" and a.act == "rm" and not os.environ.get("RM_ACCOUNT_PLAN_FRAME"):
             import account_plan_machines as MS
             ok, err = MS.forget_machine(plan["machines"][a.name]["ssh"])

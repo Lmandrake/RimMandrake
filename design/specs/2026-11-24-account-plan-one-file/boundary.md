@@ -13,6 +13,11 @@ the Codex advice line), `src/RimMandrake/Utils/ops_watch.py` (the fleet runway),
 Design: `design.md` beside this page. Item: `RIMMANDRAKE_DESIGN_ACCOUNT_PLAN_ONE_FILE_COMMANDED_IN_ONE_LINE`.
 Each promise has a check of its name in `src/RimMandrake/Utils/selftest_account_plan.py`. The planted faults:
 `src/RimMandrake/Utils/account_plan_mutants.py`.
+The guards against a double switch (a commanded switch whose arm lands late stays commanded; a 1 h cooldown on a
+rescue that is not urgent; no automatic entry into a `when` window in its last hour, while an explicit `--now` enters
+with a note and the plan leaves at the window's end; a thin target or one on an expiring temporary line is skipped
+only when another target is healthier) are checked in `src/RimMandrake/Utils/selftest_account_plan_double_switch.py`
+(`--grid` sweeps 1,440 scenarios).
 
 ## ACCEPTS (the only inputs this is built for)
 
@@ -109,7 +114,8 @@ Each promise has a check of its name in `src/RimMandrake/Utils/selftest_account_
   an act in flight changes an act: a `pending` marker under 40 min old (a switcher call), a `failed` one, and the
   actuator's notice of a rescue drain (`a_rescue_drain_in_flight_goes_on`).
 - **an_account_left_at_its_line_is_no_target.** An account at or under its entry line (its step's `warn` leeway
-  counted) is never a switch target. An account whose step has ended (`until` true) is a target only where the live
+  counted) is never a switch target that the plan picks. An explicit `switch A --now` is obeyed down to A's leave
+  line, and its reason line carries a thin-runway note (Conductor ORDER 18, 2026-12-02). An account whose step has ended (`until` true) is a target only where the live
   account is at its own line and no other account can take over.
 - **a_refilled_account_is_a_target_at_once.** The same account, read above its entry line after its reset, is a
   target at the next pass, with no command.

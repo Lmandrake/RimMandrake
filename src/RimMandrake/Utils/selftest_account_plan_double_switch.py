@@ -277,9 +277,12 @@ def classify(sw: dict) -> str:
     return w[:40]
 
 
-def is_operator_commanded_second(sw2: dict) -> bool:
-    """True when the second switch in a <= 1 h pair is a distinct explicit operator request."""
-    return classify(sw2) == "request"
+def is_operator_commanded_second(sw2: dict, sw1: dict = None) -> bool:
+    """True when the second switch in a <= 1 h pair is a distinct explicit operator request, or is the exit at the
+    window's end after an explicit --now into a window that the first switch's note said was closing."""
+    if classify(sw2) == "request":
+        return True
+    return bool(sw1) and "the plan leaves" in sw1["why"] and classify(sw2) == "window_closed(rl=None)"
 
 
 def fmt_sw(s: dict) -> str:
@@ -584,8 +587,51 @@ def run_default():
         "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
         "burn_h": 2.0, "events": [{"kind": "cli_switch", "at": NOON - 1800, "to": "steven", "now": True, "why": "use steven"}],
     })
-    check("F2d_request_no_entry_into_steven_last_hour: makes no entry into steven in the last hour of its 48h window",
-          not r["double_any"] and len(r["switches"]) == 0, r["switches"])
+    # An explicit --now is never refused (ORDER 18 part 2; the landing brief of 2026-12-02 9:16 PM PST): it enters
+    # steven with a note that the window closes, and the plan still leaves steven at the exact 48 h cutoff.
+    check("F2d_now_into_steven_last_hour_obeyed_with_window_note_and_left_at_cutoff: the --now is obeyed with a note; "
+          "steven is left at the first pass past its 48h window",
+          len(r["switches"]) == 2 and r["switches"][0]["to"] == "steven" and r["switches"][0]["at"] < NOON
+          and "requested at" in r["switches"][0]["why"] and "step window of steven closes" in r["switches"][0]["why"]
+          and r["switches"][1]["from"] == "steven" and NOON < r["switches"][1]["at"] <= NOON + 300,
+          r["switches"])
+    import io
+    from contextlib import redirect_stdout
+    cli_frame_f2d = TMP / "f2d_cli_frame.json"
+    AP.write_atomic(cli_frame_f2d, {
+        "now": NOON, "live": "system", "runs": list(RUN), "rows": {
+            "steven": {"source": "MEASURED", "week_pct_left": 85.0, "week_pct_used": 15.0,
+                       "week_resets_at": AP.iso(NOON + 120.5 * 3600), "stale": False, "age_min": 1.0},
+            "system": {"source": "MEASURED", "week_pct_left": 80.0, "week_pct_used": 20.0,
+                       "week_resets_at": AP.iso(NOON + 140 * 3600), "stale": False, "age_min": 1.0},
+            "lukas": {"source": "MEASURED", "week_pct_left": 60.0, "week_pct_used": 40.0,
+                      "week_resets_at": AP.iso(NOON + 150 * 3600), "stale": False, "age_min": 1.0},
+        }, "burn_h": 2.0, "burn_live": {"rate": 2.0 / 60.0, "stale": False, "age_s": 0}, "switches": [],
+        "hand": False, "markers": {}, "state": {}, "notice": {}, "draining": False,
+        "codex": {**AP.reading(None, NOON), "burn_h": None}, "genai": ["absent", None], "load": 2.0, "ncpu": 14,
+    })
+    os.environ["RM_ACCOUNT_PLAN_FRAME"] = str(cli_frame_f2d)
+    os.environ["RM_ACCOUNT_PLAN_NOW"] = str(NOON)
+    try:
+        AP.commit(lambda _o: make_plan("BASE"), {"why": "seed f2d", "create": True})
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc_f2d = AP.main(["switch", "steven", "--now", "--why", "use steven"])
+        out_f2d = buf.getvalue()
+    finally:
+        os.environ.pop("RM_ACCOUNT_PLAN_FRAME", None)
+        os.environ.pop("RM_ACCOUNT_PLAN_NOW", None)
+    check("F2d_cli_now_prints_window_note: ./acct switch steven --now 30 min before the window closes prints the note "
+          "and the decision switches", rc_f2d == 0 and "step window of steven closes" in out_f2d.splitlines()[0]
+          and "SWITCH:" in out_f2d, out_f2d)
+    r_plain = simulate({
+        "name": "F2d_plain_request_into_steven_closing_48h_window", "plan": make_plan("BASE"), "live": "system",
+        "levels": {"steven": 85.0, "system": 80.0, "lukas": 60.0},
+        "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
+        "burn_h": 2.0, "events": [{"kind": "cli_switch", "at": NOON - 1800, "to": "steven", "now": False, "why": "use steven"}],
+    })
+    check("F2d_plain_request_no_entry_into_steven_last_hour: a request without --now makes no entry into steven in the "
+          "last hour of its 48h window", len(r_plain["switches"]) == 0, r_plain["switches"])
 
     # F2e: exact 48 h cutoff when already on steven (never held past 48 h) + 2026-12-01 card (hours_to_reset <= 62 stays open across reset)
     r_hold = simulate({
@@ -695,6 +741,35 @@ def run_default():
           and "thin runway" in d_now_inside["why"]
           and rc_cli == 0 and "thin runway" in cli_out.splitlines()[0] and "SWITCH:" in cli_out,
           (r_f4b["switches"], d_now_inside, cli_out))
+
+    # (2) F4a, every target thin: the thin-target skip never empties the list (two thin targets, none healthier):
+    # one of them is used, the fleet is not stopped idle.
+    p_two_thin = make_plan("OPEN")
+    r_two_thin = simulate({
+        "name": "F4a_every_target_thin_one_is_used", "plan": p_two_thin, "live": "lukas",
+        "levels": {"steven": 14.0, "system": 6.0, "lukas": 5.0},
+        "resets": {"steven": NOON + 100 * 3600, "system": NOON + 120 * 3600, "lukas": NOON},
+        "burn_h": 12.0,
+    })
+    check("F4a_every_target_thin_one_is_used: with two thin targets and no healthier one, the plan switches to one",
+          len(r_two_thin["switches"]) >= 1 and r_two_thin["switches"][0]["from"] == "lukas"
+          and r_two_thin["switches"][0]["to"] in ("steven", "system"), r_two_thin["switches"])
+
+    # (3) F5b, every target on an expiring temporary line: the expiring-line skip never empties the list.
+    p_two_tmp = make_plan("TEMP_LINE")
+    p_two_tmp["steps"][AP.find_step(p_two_tmp, "steven")].pop("when", None)
+    p_two_tmp["steps"].insert(0, {"name": "steven.tmp", "use": "steven", "leave": 5,
+                                  "from": AP.iso(NOON - 6 * 3600), "ends": AP.iso(NOON)})
+    r_two_tmp = simulate({
+        "name": "F5b_every_target_on_expiring_temp_line_one_is_used", "plan": p_two_tmp, "live": "lukas",
+        "levels": {"steven": 40.0, "system": 40.0, "lukas": 3.0},
+        "resets": {"steven": NOON + 120 * 3600, "system": NOON + 140 * 3600, "lukas": NOON + 150 * 3600},
+        "burn_h": 4.0, "t_end": NOON - 600,
+    })
+    check("F5b_every_target_on_expiring_temp_line_one_is_used: with every target on a temporary line that expires "
+          "within the hour, the plan uses one of them",
+          len(r_two_tmp["switches"]) >= 1 and r_two_tmp["switches"][0]["from"] == "lukas"
+          and r_two_tmp["switches"][0]["to"] in ("steven", "system"), r_two_tmp["switches"])
 
     # (3) F5b: sole target whose temporary line expires in 30 min — USE the 30 min; runs get usual save order at the line.
     r_f5b = simulate({
@@ -817,7 +892,7 @@ def run_grid():
         has_op = False
         for a, b, dt in r["double_plan"]:
             pair = (classify(a), classify(b))
-            if is_operator_commanded_second(b):
+            if is_operator_commanded_second(b, a):
                 has_op = True
                 op_causes.setdefault(pair, []).append((r["name"], a, b, dt))
             else:
