@@ -2007,7 +2007,7 @@ def holder_note(rec, items, tests, root=REPO):
                      "reality sort before any check, then its check seen red today) before you work it." % ONBOARD_ROLE)
     blocked = [m for m in rec["members"] if _g(items.get(m), "blocked")]
     if blocked:
-        lines.append("These members are under a block with no end that sat idle past the age line: %s. Settle each block "
+        lines.append("These members are under a block: %s. Settle each block "
                      "first: read the ticket against now and drop it with its reason when it is stale or wrong (`rimflow "
                      "drop <ID> --reason ...`); else type the block (`rimflow block <ID> --kind <owner|time|external|"
                      "live> ...` with its lift) or lift it when its reason is gone (`rimflow unblock <ID> --reason ...`). "
