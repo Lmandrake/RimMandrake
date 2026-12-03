@@ -18,8 +18,9 @@ ours draws it, or the XML draws StandIn/<path> (then the render goes in at <path
 stand-in file stays as past art). REGEN bytes (an artpipe render / art install / collect), UNPROVEN and DERIVED bytes
 are left alone. Several jobs on one destination: bound beats name-joined, then the newest PNG wins. `_var<x>_` job ids
 on a Graphic_Random folder go in as the extra variant file <stem>_<x>.png. src/RimMandrake/FlowWorks is never touched.
-Installs go through artledger.install (mechanical reason script:<this file>; his words only where the ledger refuses
-over an owner keep or a rejection/redo), and each is appended to <artpipe>/collected.jsonl as collect_one does.
+Installs go through artledger.install with the mechanical reason script:<this file> only: where the ledger refuses (an
+owner keep, a rejection/redo, purged bytes) the row is reported as refused and the picture stays. Each install is
+appended to <artpipe>/collected.jsonl as collect_one does.
 """
 from __future__ import annotations
 
@@ -614,7 +615,7 @@ def repoint_text(t: str, rp: dict) -> str:
 
 def apply(plan_path: Path, only: str | None, dry: bool):
     P = json.load(open(plan_path))
-    log = {"installed": [], "refused": [], "already": [], "owner_words": []}
+    log = {"installed": [], "refused": [], "already": []}
     for r in P["rows"]:
         if only and only not in r["dest"]:
             continue
@@ -627,21 +628,9 @@ def apply(plan_path: Path, only: str | None, dry: bool):
         sha = A.store_put_bytes(data)
         try:
             res = A.install(mod, rel, sha, reason=REASON, provenance=prov)
-        except A.Refused as e:
-            msg = str(e)
-            if os.environ.get("BULK_ACCEPT_NO_OWNER_OVERRIDE"):   # hourly installer: owner-kept pictures are reported, never overridden
-                log["refused"].append({"dest": r["dest"], "job": r["job"], "why": msg})
-                continue
-            if any(w in msg for w in ("owner-KEPT", "REJECTED", "redo", "purged by the owner (since unpurged")):
-                try:
-                    res = A.install(mod, rel, sha, owner_said=OWNER_SAID, provenance=prov)
-                    log["owner_words"].append(r["dest"])
-                except A.Refused as e2:
-                    log["refused"].append({"dest": r["dest"], "job": r["job"], "why": str(e2)})
-                    continue
-            else:
-                log["refused"].append({"dest": r["dest"], "job": r["job"], "why": msg})
-                continue
+        except A.Refused as e:               # owner-kept / rejected / redo / purged: his words are never passed for him
+            log["refused"].append({"dest": r["dest"], "job": r["job"], "why": str(e)})
+            continue
         if res.get("status") == "already-live":
             log["already"].append(r["dest"])
             continue
