@@ -781,10 +781,10 @@ def t_fresh_read_runs_once_beside_code_fix_without_diff_or_ticket():
     )
     assert fr_calls == [[fixed_file]], fr_calls
     kinds = [c[0] for c in call_order]
-    assert kinds.index("fresh_read") < kinds.index("status"), call_order
     # The fix publish must precede review_status_runner so code_review_status.py sees committed bytes
     fix_pub_idx = next(i for i, c in enumerate(call_order) if c[0] == "pub" and fixed_file in c[1])
     status_idx = kinds.index("status")
+    assert kinds.index("fresh_read") < fix_pub_idx, call_order
     assert fix_pub_idx < status_idx, call_order
 
     # UNMEASURED fresh read refuses to land and reverts changed files
