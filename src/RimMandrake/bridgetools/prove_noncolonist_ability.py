@@ -9,6 +9,7 @@ actually claims. This exercises that claim against a real wild, faction-less paw
 
 Run under python.exe (the bridge binds Windows loopback), on the beastmechanics tier:
     python.exe src/RimMandrake/bridgetools/prove_noncolonist_ability.py
+It destroys every non-pawn thing in a 60x60 plot of the current map (SITE below), so run it on a throwaway map.
 
 Evidence bar, from the item:
   1. select_things on a wild RSW_Vozzik -> selectedCount == 1, the row names the vozzik.
@@ -28,6 +29,9 @@ import rimbridge_client as rb  # noqa: E402
 from await_lifecycle import await_lifecycle  # noqa: E402
 
 RESULTS = []
+
+# x,z,w,h: covers the three spawns at (100..120), their wandering and the aim cells of steps 2 and 3.
+SITE = "80,80,60,60"
 
 
 def record(step, ok, detail):
@@ -60,6 +64,20 @@ def main():
     if state != "Playing":
         record("game reaches Playing", False, "programState=%r" % state)
         return summarize()
+
+    # ------------------------------------------------------------------ site
+    # A debug map is random, and (100,100) can be solid rock: MEASURED 2026-12-03, 357 things on that ground and
+    # the volley's canHitTarget False in 3 of 3 casts (accepted, then dropped); cleared, it fired 3 of 3.
+    # Roof first, so that destroying the rock cannot collapse a roof onto the plot.
+    for tool, params in (("jawa/set_roof_batch", {"ops": "None:" + SITE}),
+                         ("jawa/destroy_batch", {"rects": SITE, "categories": "All"}),
+                         ("jawa/set_terrain_batch", {"ops": "Soil:" + SITE, "clearOverlays": True}),
+                         ("jawa/set_fog", {"action": "unfog", "rect": SITE})):
+        res = call(tool, **params)
+        if res.get("success") is not True:
+            record("site cleared for the casts", False,
+                   "the test SITE, not the mod: %s answered %s" % (tool, json.dumps(res)[:300]))
+            return summarize()
 
     # ---------------------------------------------------------------- spawns
     volt = call("jawa/spawn_pawn", kindDef="RSW_Vozzik", x=100, z=100,
@@ -184,10 +202,11 @@ def main():
     record("2. RSW_VoltmawPlasmaVolley fired by the wild voltmaw",
            ok2,
            "accepted=%r ticksElapsed=%r lastCastTickAdvanced=%r onCooldown=%r "
-           "cooldownTicksRemaining=%r refusedBy=%r"
+           "cooldownTicksRemaining=%r canHitTarget=%r refusedBy=%r"
            % (cast.get("accepted"), cast.get("ticksElapsed"),
               rbk.get("lastCastTickAdvanced"), rbk.get("onCooldown"),
-              rbk.get("cooldownTicksRemaining"), cast.get("refusedBy")))
+              rbk.get("cooldownTicksRemaining"), (cast.get("preCast") or {}).get("canHitTarget"),
+              cast.get("refusedBy")))
 
     # ------------------------------ 3. cindermite fuel spew at a cell -> Filth_Fuel
     # ⚠️ AIM RELATIVE TO WHERE IT IS STANDING. A wild cindermite wanders, so a fixed

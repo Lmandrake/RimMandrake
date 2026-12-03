@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Selftest: verify wild pawn selection and the volley readback search.
+"""Selftest: verify wild pawn selection, the volley readback search and the test site.
 
 Step 1 passes only when the one selected row has both the ID that jawa/spawn_pawn returned and the kind
 RSW_Vozzik. Each half has a case where only that half is wrong. The fake answers with the real tools' keys:
-spawn rows carry `id`, selected rows carry {id, name, kind, faction}. Runs offline with a fake RimBridge;
-exit 0 = all cases pass.
+spawn rows carry `id`, selected rows carry {id, name, kind, faction}. A debug map is rock in places, so on the
+fake's rocky map the volley has no line of fire unless the proof clears its site, roof first, before it spawns.
+Runs offline with a fake RimBridge; exit 0 = all cases pass.
 """
 import os
 import sys
@@ -16,7 +17,11 @@ import prove_noncolonist_ability as pna  # noqa: E402
 
 
 class _FakeBridge:
-    def __init__(self, select_reply, volley_window):
+    def __init__(self, select_reply, volley_window, rocky=False, refuse=None):
+        self._rocky = rocky
+        self._refuse = refuse
+        self._roof_off = self._cleared = False
+        self.spawns = 0
         self._select_reply = select_reply
         self._volley_window = volley_window
         self._fuel_reads = 0
@@ -26,6 +31,12 @@ class _FakeBridge:
 
     def call(self, tool, params=None):
         p = params or {}
+        if tool == self._refuse:
+            return {"success": False, "message": "refused"}
+        if tool == "jawa/set_roof_batch":
+            self._roof_off = p.get("ops", "").startswith("None:")
+        if tool == "jawa/destroy_batch":
+            self._cleared = self._roof_off and p.get("categories") == "All" and not self.spawns
         if tool == "rimworld/start_debug_game_ready":
             return {"success": True}
         if tool == "rimworld/get_ui_state":
@@ -33,6 +44,7 @@ class _FakeBridge:
         if tool == "rimworld/get_game_info":
             return {"mapCount": 1}
         if tool == "jawa/spawn_pawn":
+            self.spawns += 1
             kind = p.get("kindDef")
             if kind == "RSW_Vozzik":
                 return {"pawns": [{"id": "RSW_Vozzik100"}]}
@@ -63,6 +75,8 @@ class _FakeBridge:
                 wait = p["waitTicks"]
                 fired = wait >= first_tick
                 on_cooldown = fired and wait < expiry_tick
+            if self._rocky and not self._cleared and p.get("ability") == "RSW_VoltmawPlasmaVolley":
+                fired = on_cooldown = False
             return {
                 "accepted": True,
                 "ticksElapsed": p.get("waitTicks", 0),
@@ -79,9 +93,9 @@ class _FakeBridge:
         return {"success": True}
 
 
-def run_case(select_reply, volley_window=None):
+def run_case(select_reply, volley_window=None, fake=None):
     pna.RESULTS.clear()
-    fake = _FakeBridge(select_reply, volley_window)
+    fake = fake or _FakeBridge(select_reply, volley_window)
     with patch.object(pna.rb, "resolve_endpoint", return_value=("127.0.0.1", 0, "tok")), \
          patch.object(pna.rb, "RimBridge", return_value=fake), \
          patch.object(sys, "argv", ["prove_noncolonist_ability.py"]):
@@ -144,6 +158,16 @@ def main():
     want = (0, True)
     ok = got == want
     print("%s narrow volley window: got=%r want=%r" % ("ok  " if ok else "FAIL", got, want))
+    bad += not ok
+    got = run_case(selected_vozzik, fake=_FakeBridge(selected_vozzik, None, rocky=True))
+    ok = got == want
+    print("%s rocky map: the site is cleared before the spawns: got=%r want=%r" % ("ok  " if ok else "FAIL", got, want))
+    bad += not ok
+    fake = _FakeBridge(selected_vozzik, None, refuse="jawa/destroy_batch")
+    got = run_case(selected_vozzik, fake=fake) + (fake.spawns,)
+    want = (1, None, 0)
+    ok = got == want
+    print("%s a refused site clear stops before any spawn: got=%r want=%r" % ("ok  " if ok else "FAIL", got, want))
     bad += not ok
     print("PASS" if not bad else "FAIL: %d case(s)" % bad)
     return 1 if bad else 0
