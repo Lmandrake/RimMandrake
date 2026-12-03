@@ -60,6 +60,17 @@ class SchemaError(ValueError):
 
 
 # ------------------------------------------------------------------ policy files
+# A view-only redraw keeps some installed facings (card `kept_facings`). A finding of a code with
+# `polish_when_kept_facing_shares` whose `where` says a kept facing shows it too is polish: the new views cannot add
+# what the kept picture lacks without breaking the same-animal rule.
+# Item RIMMANDRAKE_EXEMPT_INHERITED_DEPARTURE_KEPT_SIDE_BLOCKS_VIEWS; page design/specs/2026-12-03-art-eval-kept-facings/.
+# The reading of `where` fails closed: a negation, "new" or "only" keeps the finding blocking.
+FACINGS = ("south", "east", "north", "west")
+KEPT_FACING = "kept_facing:"
+_WHERE_FACING = {"south": ("south",), "front": ("south",), "north": ("north",), "back": ("north",),
+                 "rear": ("north",), "east": ("east",), "west": ("west",), "side": ("east", "west")}
+_WHERE_ALL = re.compile(r"\b(all|every|each)\b")
+_WHERE_NOT = re.compile(r"\b(not|no|except|excluding|but|fine|ok|okay|correct|unlike|new|only|apart|save)\b|n't")
 _BLOCK_RE = re.compile(r"```json (\w+)\n(.*?)\n```", re.S)
 
 
@@ -116,7 +127,24 @@ def card_facts(card: dict, policy: dict | None = None) -> set:
         f.add("body_plan:" + card["body_plan"])
     if card.get("module"):
         f.add("module:" + card["module"])
+    panels = card.get("panels") or {}
+    for face in card.get("kept_facings") or []:
+        if face in FACINGS and panels.get(face):      # a kept facing the reviewer was not shown demotes nothing
+            f.add(KEPT_FACING + face)
     return f
+
+
+def inherited_from(finding: dict, facts: set) -> list:
+    """The kept facings (facts `kept_facing:<f>`) that the finding's `where` says show it too; [] when none, when
+    `where` is empty, or when `where` carries a negation or names the new views ("east is fine", "except east")."""
+    kept = sorted(x[len(KEPT_FACING):] for x in facts if x.startswith(KEPT_FACING))
+    where = str(finding.get("where") or "").lower()
+    if not kept or not where.strip() or _WHERE_NOT.search(where):
+        return []
+    named = {face for w in re.findall(r"[a-z]+", where) for face in _WHERE_FACING.get(w, ())}
+    if _WHERE_ALL.search(where):
+        named |= set(FACINGS)
+    return [k for k in kept if k in named]
 
 
 def checklist_for(template: dict, module: str, facts: set) -> list:
@@ -227,6 +255,11 @@ def classify_findings(findings: list, facts: set, policy: dict) -> dict:
         # let a code's polish_below_confidence floor demote it to polish (it would then pass silently).
         sev = severity(f["code"], facts, policy, None if f.get("synthetic") else f.get("confidence"))
         g = dict(f, policy_severity=sev)
+        shared = inherited_from(f, facts) if (policy["codes"].get(f["code"]) or {}).get(
+            "polish_when_kept_facing_shares") and sev == "blocking" else []
+        if shared:
+            sev = g["policy_severity"] = "polish"
+            g["inherited_from"] = shared
         out.get(sev, out["blocking"]).append(g)
     return out
 

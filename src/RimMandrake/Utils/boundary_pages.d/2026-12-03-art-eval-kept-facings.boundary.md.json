@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-art-eval-kept-facings/boundary.md",
+  "tests": "src/RimMandrake/Utils/art_eval/selftest_kept_facing_departure.py"
+}

@@ -20,6 +20,11 @@ Rules of the table:
 - **gross** codes (`X_*`) are blocking and also make the Opus band `really_bad` at any confidence.
 - `X_INPUT` is not a severity: an incomplete card never reaches a model (decision `HOLD_INPUT`).
 
+- `polish_when_kept_facing_shares` demotes one finding, not the code: on a card with `kept_facings` (the owner-kept
+  installed facings of a view-only redraw), a finding whose `where` says a kept facing shows the fault too is polish
+  and carries `inherited_from`. A finding on the new views only, an empty `where`, or a `where` with a negation
+  ("east is fine", "except east") or "new"/"only" stays blocking (`policy.inherited_from`).
+
 The owner accepted diagonal fish front and rear views on 2026-12-02. Keep the required front or rear readable
 when the body turns diagonally. A tilted side view, reversed facing, or straight overhead view still fails.
 
@@ -28,7 +33,7 @@ A new code, or a code moved between columns, is a **criteria change**: add a row
 
 ```json policy
 {
-  "version": "severity@v7",
+  "version": "severity@v8",
   "high_confidence": 0.8,
   "codes": {
     "F_NORTH_FACE":        {"brief": "C1", "default": "blocking", "means": "north shows a face or eyes; north is the rear"},
@@ -49,7 +54,9 @@ A new code, or a code moved between columns, is a **criteria change**: add a row
     "STYLE_EARTHLY":       {"brief": "B1", "default": "blocking", "means": "an invented creature/plant reads as a familiar Earth species",
                             "polish_when": ["earth_body_named", "not_invented"],
                             "why_polish": "owner kept Burrak/Vobbal whose def text names the Earth body; canon and vanilla subjects are not invented"},
-    "DEPARTURE_MISSING":   {"brief": "E4", "default": "blocking", "means": "a required departure from the nearest Earth animal (card `departures`) is absent"},
+    "DEPARTURE_MISSING":   {"brief": "E4", "default": "blocking", "means": "a required departure from the nearest Earth animal (card `departures`) is absent",
+                            "polish_when_kept_facing_shares": true,
+                            "why_polish": "a view-only redraw (card `kept_facings`) cannot add what the owner-kept facing lacks: he ordered front and back only, keeping the side (card 2026-11-28, 'Redraw front and back only')"},
     "DESC_MISS":           {"brief": "A2", "default": "blocking", "means": "the description's defining feature is missing or wrong (a fruiting plant without its fruit)"},
     "CANON_MISS":          {"brief": "A2", "default": "blocking", "means": "a canon Must show line fails (never for an Engine limit, A4)"},
     "SIBLING_MISMATCH":    {"brief": "B3", "default": "blocking", "means": "reads as a different artist or size class than the owner-kept siblings"},

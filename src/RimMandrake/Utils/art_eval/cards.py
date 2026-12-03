@@ -256,6 +256,11 @@ def card_md(card: dict) -> str:
     if card.get("departures") and card.get("template") == "creature":   # plants use only earth_body_named
         L += ["", "## Required departures from the nearest Earth animal (each must be visible)", ""]
         L += [f"{n}. {d}" for n, d in enumerate(card["departures"], 1)]
+    kept = [f for f in card.get("kept_facings") or [] if f in FACINGS and (card.get("panels") or {}).get(f)]
+    if kept:
+        L += ["", "## Kept facings (the owner's installed pictures; this candidate does not redraw them)", "",
+              f"- {', '.join(kept)}", "",
+              "In each finding, `where` names every facing that shows the fault, a kept facing included."]
     if card.get("invented") and card.get("template") == "creature" and "earth_body_named" in card:
         L += ["", f"- earth_body_named: {'yes — the description itself names its Earth body' if card['earth_body_named'] else 'no — it must not read as its nearest Earth animal'}"]
     if card.get("canon"):
