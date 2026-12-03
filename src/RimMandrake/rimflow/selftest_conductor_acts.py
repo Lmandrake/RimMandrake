@@ -195,6 +195,9 @@ def t_helper_ruling_take_holds_as_its_seat():
     check(rc == 0, "a helper's ruling-cited take of a free bridge succeeds (%s)" % out.strip()[-160:])
     check("taken by BENCH" in out and "taken by OWNER" not in out,
           "the helper's take holds as BENCH, not as his OWNER hold (%s)" % out.strip()[-160:])
+    check(any(line.startswith("note:") and "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM" in line
+              and "taken as BENCH" in line for line in out.splitlines()),
+          "the helper's take explains the ruling downgrade to BENCH (%s)" % out.strip()[-160:])
     rc, out = run(HELPER, "bridge", "release", "--why", "done with the live checks")
     check(rc == 0 and "released" in out, "the helper releases its own take at once (%s)" % out.strip()[-160:])
 
