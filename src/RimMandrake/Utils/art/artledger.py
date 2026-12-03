@@ -1450,6 +1450,12 @@ def install(mod: str, rel: str, sha: str, *, ruling_id: str | None = None,
                 raise Refused(bad + " (or --by-card / --per-ruling; an agent's own reason goes in --why)")
         elif not why.strip():
             raise Refused("--why needs the agent's reason in its own words")
+        elif not (why.strip().startswith(DELEGATED_ART) and why.strip()[len(DELEGATED_ART):].strip()):
+            # the push guard (art_guard.delegated_verdict) accepts a --why alone only in this form: refuse it here, at
+            # once, rather than at ./publish after the whole check run (lesson 20261126T170653Z, four runs)
+            raise Refused(f"a --why alone passes the push guard only as '{DELEGATED_ART}<verdict file>' (the committed "
+                          f"verdict file's repo path as the first word, then your words), got {why.strip()[:60]!r}. A "
+                          f"mechanical copy takes --reason script:<repo path of the writer> beside the --why")
         tag = reason or "agent --why"
         if idx.was_purged(sha):
             raise Refused(f"{sha[:12]} was purged by the owner (since unpurged by his words) — a mechanical install "
@@ -1591,6 +1597,7 @@ def install_image(dest, img, **kw) -> dict:
 # flights, replacing art I kept, ..."): a Conductor ruling alone (his authority relayed, or the Conductor's own act)
 # never displaces, retires or releases a kept picture. His words or card do; the open exceptions use --by-card.
 CONDUCTOR_RULINGS = ("CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM", "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS")
+DELEGATED_ART = "delegated: art "   # a --why alone: `delegated: art <verdict file> ...` (art_guard.delegated_verdict)
 
 
 def conductor_only_authority(owner_said=None, by_card=None, per_ruling=None) -> bool:

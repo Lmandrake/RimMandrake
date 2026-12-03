@@ -37,6 +37,10 @@ The tests are in `src/RimMandrake/Utils/art/selftest_art_install_authority.py`.
   and a blank `--why`. A refusal writes nothing.
 - **correct-keep-by-event-id-releases-install-said.** `correct_keep` by event id releases an install's keep that carries
   `said` alone, when the `--why` names that install by its event id or its picture sha. By picture it still refuses.
+- **why-alone-install-reads-as-the-push-guard-reads.** An install whose only authority is `--why` must read
+  `delegated: art <verdict file>`, the form the push guard accepts. Any other `--why` alone is refused at install, the
+  refusal names that form and `--reason script:<writer>`, and nothing is written. A `--why` beside another authority or
+  a mechanical `--reason` is not read for its form.
 - **art-cli-correct-keep-and-install-help.** `art.py correct-keep` prints each refusal as `REFUSED` and exits 2.
   `art.py install --help` says that `--owner-said` on an install means that the owner chose this picture and that an
   order of the owner to fix a thing goes in `--why`.

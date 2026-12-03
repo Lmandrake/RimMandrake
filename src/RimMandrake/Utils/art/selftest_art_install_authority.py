@@ -333,6 +333,25 @@ def t_art_cli_correct_keep_and_install_help(F):
     check("an order of the owner to fix a thing goes in --why" in flat, "art.py install --help says an order to fix a thing goes in --why")
 
 
+def t_why_alone_install_reads_as_the_push_guard_reads(F):
+    """A --why with no other authority passes the push guard (art_guard.delegated_verdict) only as `delegated: art
+    <verdict file>`; any other --why alone is refused at install, with that form named, and writes nothing (four runs
+    met the refusal only at ./publish, after the whole check run: lesson 20261126T170653Z)."""
+    L = F.L
+    for why in ("delegated: art: seam repair, judged PASS: verdicts.json", "the judge kept it", "delegated: art "):
+        rel, s = F.slot(), F.pic()
+        n_before = len(L.read_events())
+        ok, msg = refused(L.install, F.mod, rel, s, why=why)
+        check(ok and "delegated: art <" in msg and len(L.read_events()) == n_before,
+              "a --why alone not in the delegated form is refused at install, naming the form (%r): %s" % (why[:24], msg[:90]))
+    rel, s = F.slot(), F.pic()
+    check(L.install(F.mod, rel, s, why="delegated: art verdicts/x.json the judge kept it")["status"] == "installed",
+          "a --why alone in the delegated form installs")
+    rel, s = F.slot(), F.pic()
+    check(L.install(F.mod, rel, s, reason="script:src/RimMandrake/Utils/art/art.py", why="a mechanical copy")["status"]
+          == "installed", "a --why beside a mechanical --reason installs whatever its words")
+
+
 def main():
     global Fix_L
     F = Fix()
@@ -341,7 +360,7 @@ def main():
               t_blank_owner_words_do_not_displace_keep, t_art_guard_accepts_conductor_install,
               t_correct_keep_releases_conductor_only_keep, t_correct_keep_refuses_his_keeps,
               t_correct_keep_by_event_id_releases_install_said, t_correct_keep_by_event_id_with_sha_in_why,
-              t_art_cli_correct_keep_and_install_help):
+              t_art_cli_correct_keep_and_install_help, t_why_alone_install_reads_as_the_push_guard_reads):
         try:
             t(F)
         except Exception as e:  # noqa: BLE001  a crash in one promise is that promise's FAIL, the rest still run

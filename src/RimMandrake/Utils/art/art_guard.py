@@ -69,7 +69,7 @@ def _git(cwd, *args, input=None, text=True) -> str:
 
 # ───────────────────────────────────────────────────────────── the rule ──
 
-DELEGATED_ART = "delegated: art "
+DELEGATED_ART = L.DELEGATED_ART   # one source: artledger.install refuses any other --why alone at install
 
 
 def delegated_verdict(ev: dict):
