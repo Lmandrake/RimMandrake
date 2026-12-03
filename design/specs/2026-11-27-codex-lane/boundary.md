@@ -149,6 +149,14 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
   `./publish` inside a Codex job keeps the machine's one kept check tree (`RM_TREECHECK_SLOTS=1`,
   `PUBLISH_TEXT_IN_SLOT=1` on SteveDesktop). Measured 2026-12-02: the `rm-codex-host-*` units there ran with an empty
   Environment, and the kept check trees held 11 GB, two trees, on a work disk under its pool floor.
+- **a whole runs clone returns with its work saved**: when a whole run ends, its work unit hands its `cx-` clone to
+  `job_clone_return.return_clone` before it writes `result.json`. Every commit no remote has and every changed,
+  untracked or ignored file go to a bundle in the run store, and then the clone is deleted. A live process, a job unit,
+  a Git operation or a failed save keeps the clone for the pool reaper. `result.json` holds the receipt
+  (`clone_return`: freed or kept, the reason, the bundle). A return that fails in any other way also keeps the clone,
+  and the result is still written. Failure that happened, 2026-12-03: five ended whole jobs on SteveDesktop kept 13.5 GB
+  of cx- clones for the reaper's 24 h, one of them with no work in it, and the pool's room check read SHORT
+  (`LIVE_RESTORE_RM_POOL_ROOM`).
 
 ## LIFE CYCLES
 
@@ -191,8 +199,8 @@ One record per ticket in `<list_dispatch state dir>/codex_lane/state.json`:
 
 `codex_lane.py send <ID> [--brief FILE] [--sandbox MODE]` sends a whole Codex item from
 its ledger title and optional brief. It shares the Workshop tick lock and state. A whole
-run owns the work through proof and private publication. It records its result and keeps
-its own clone if work remains there. Gemini work uses the same door with `--provider gemini [--model gemini-ID]`.
+run owns the work through proof and private publication. It records its result and then returns
+its own clone: the work no remote has goes to the run store first, and the clone stays only when that is not safe. Gemini work uses the same door with `--provider gemini [--model gemini-ID]`.
 The hand door uses the neighboring starter's `provider` field contract.
 
 - **a hand send is visible to the next tick**: a permitted hand send launches one unit and records it in the lane before releasing the tick lock. The next tick reads `codex_live` and sends no second run.

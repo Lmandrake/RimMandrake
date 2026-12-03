@@ -1512,6 +1512,24 @@ def free_clone(clone):
         shutil.rmtree(clone, ignore_errors=True)
 
 
+def return_whole_clone(clone, job_dir, iid, returner=None):
+    """A whole run's clone goes back when the run ends, its work saved first: job_clone_return.return_clone bundles
+    every commit no remote has and every changed, untracked or ignored file into the run store, then deletes the clone,
+    and keeps it, with the reason, on any doubt (a live process, a job unit, a Git operation, a failed save). A kept
+    clone waits for the pool reaper. -> its receipt; never raises, so the result is still written. Before this, every
+    whole run kept its clone for the reaper's 24 h: on 2026-12-03 five ended whole jobs held 13.5 GB of SteveDesktop's
+    80 GB work disk and its pool read SHORT (LIVE_RESTORE_RM_POOL_ROOM)."""
+    try:
+        if returner is None:
+            import job_clone_return as JCR
+            from pathlib import Path
+
+            return JCR.return_clone(clone, Path(job_dir).resolve(), item=iid)
+        return returner(clone, job_dir, iid)
+    except Exception as e:  # noqa: BLE001 - the result must be written; the clone stays for the reaper
+        return {"status": "kept", "reason": "the return failed: %s: %s" % (type(e).__name__, _one(e, 300))}
+
+
 def make_diff(clone, path):
     """-> the patch text (also written to path): every change in the clone against its HEAD, new files included."""
     subprocess.run(["git", "-C", clone, "add", "-A", "--", ".", ":!**/__pycache__/**"], check=True,
@@ -1581,6 +1599,8 @@ def work(job_dir, fx=None):
 
     def done(state, why, **more):
         res.update(state=state, why=why, **more)
+        if job.get("whole") and res.get("clone"):  # before the result, so result.json says where the work went
+            res["clone_return"] = return_whole_clone(res["clone"], job_dir, iid, fx.get("return_clone"))
         with open(os.path.join(job_dir, "result.json.tmp"), "w", encoding="utf-8") as f:
             json.dump(res, f, indent=1)
         os.replace(os.path.join(job_dir, "result.json.tmp"), os.path.join(job_dir, "result.json"))

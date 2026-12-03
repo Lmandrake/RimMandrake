@@ -864,6 +864,91 @@ def t_a_whole_item_owns_its_proof_and_landing():
     assert kw["sandbox"] == "danger-full-access"
 
 
+def _whole_job_fixture(tmp):
+    """A whole job folder and a real cx- clone under a scratch root, its origin a local bare repo; a fake systemctl
+    lists no job unit. -> (job, clone, remote, env)."""
+    import subprocess
+
+    def git(cwd, *args):
+        return subprocess.check_output(["git", *args], cwd=cwd, stderr=subprocess.PIPE, text=True).strip()
+    pool = os.path.join(tmp, "scratch")
+    clone = os.path.join(pool, "BENCH", "cx-a-whole-%d" % int(time.time() * 1000))
+    os.makedirs(os.path.dirname(clone))
+    remote = os.path.join(tmp, "remote.git")
+    git(tmp, "init", "-q", "--bare", "-b", "main", remote)
+    git(tmp, "clone", "-q", remote, clone)
+    git(clone, "config", "user.name", "Lane test")
+    git(clone, "config", "user.email", "lane-test@example.invalid")
+    with open(os.path.join(clone, "tracked"), "w") as f:
+        f.write("landed\n")
+    git(clone, "add", "tracked")
+    git(clone, "commit", "-qm", "landed")
+    git(clone, "push", "-q", "origin", "main")
+    job = _job(tmp)
+    path = os.path.join(job, "job.json")
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(dict(data, whole=True, brief="Read the whole item"), f)
+    bin_dir = os.path.join(tmp, "bin")
+    os.makedirs(bin_dir)
+    with open(os.path.join(bin_dir, "systemctl"), "w") as f:
+        f.write("#!/bin/sh\nexit 0\n")
+    os.chmod(os.path.join(bin_dir, "systemctl"), 0o755)
+    env = {"RM_SCRATCH_ROOT": pool, "RM_RUNS_ROOT": os.path.join(tmp, "runs"),
+           "PATH": bin_dir + os.pathsep + os.environ["PATH"]}
+    return job, clone, git, env
+
+
+def t_a_whole_runs_clone_returns_with_its_work_saved():
+    # SteveDesktop, 2026-12-03: five ended whole jobs kept 13.5 GB of cx- clones for the reaper's 24 h, and the pool
+    # read SHORT (LIVE_RESTORE_RM_POOL_ROOM); one of them (cx-rimmandrake-build-kind-bundles) held no work at all
+    from unittest.mock import patch
+    for case in ("clean", "work", "unsafe"):
+        tmp = tempfile.mkdtemp(dir=_TMP)
+        job, clone, git, env = _whole_job_fixture(tmp)
+        commit = None
+        if case == "work":      # a commit no remote has, and a file it never committed
+            with open(os.path.join(clone, "tracked"), "w") as f:
+                f.write("committed locally\n")
+            git(clone, "commit", "-qam", "local")
+            commit = git(clone, "rev-parse", "HEAD")
+            with open(os.path.join(clone, "new"), "w") as f:
+                f.write("untracked\n")
+        if case == "unsafe":    # a Git operation in progress: the clone is not safe to take
+            open(os.path.join(clone, ".git", "MERGE_HEAD"), "w").close()
+        wfx = {"gate": lambda: 0, "clone": lambda *a, c=clone: c, "codex": lambda *a, **kw: {"result": "done"},
+               "free": lambda *a: (_ for _ in ()).throw(AssertionError("a whole job's clone went with no save")),
+               "note": lambda *a: None}
+        with patch.dict(os.environ, env):
+            res = CL.work(job, wfx)
+        with open(os.path.join(job, "result.json"), encoding="utf-8") as f:
+            saved = json.load(f)
+        got = saved.get("clone_return") or {}
+        assert res["state"] == "whole_returned" and got == res.get("clone_return"), (case, res, saved)
+        if case == "unsafe":
+            assert got.get("status") == "kept" and "Git operation" in got.get("reason", ""), (case, got)
+            assert os.path.isdir(clone), "an unsafe clone was taken"
+            continue
+        assert got.get("status") == "freed" and not os.path.exists(clone), (case, got)
+        if case == "clean":
+            assert "bundle" not in got, ("a clean clone needs no bundle", got)
+        else:
+            bundle = got.get("bundle") or ""
+            assert commit in git(tmp, "bundle", "list-heads", os.path.join(bundle, "commits.bundle")), got
+            assert os.path.isfile(os.path.join(bundle, "untracked.tar")), got
+    # a return that fails in a way it did not plan for still writes the result, and keeps the clone
+    tmp = tempfile.mkdtemp(dir=_TMP)
+    job, clone, git, env = _whole_job_fixture(tmp)
+    wfx = {"gate": lambda: 0, "clone": lambda *a, c=clone: c, "codex": lambda *a, **kw: {"result": "done"},
+           "return_clone": lambda *a: {}["no such key"], "note": lambda *a: None}
+    with patch.dict(os.environ, env):
+        res = CL.work(job, wfx)
+    assert res["state"] == "whole_returned" and res["clone_return"]["status"] == "kept", res
+    assert "KeyError" in res["clone_return"]["reason"] and os.path.isdir(clone), res
+    assert os.path.isfile(os.path.join(job, "result.json")), "the result was not written"
+
+
 def t_a_built_patch_goes_to_an_open_claude_host():
     fresh_state()
     job = tempfile.mkdtemp(dir=_TMP)
@@ -1078,6 +1163,7 @@ def main():
              t_the_lane_starts_nothing_over_the_machine_line, t_a_killed_units_clone_is_freed,
              t_a_job_that_names_its_sandbox_gets_it, t_a_hand_send_is_visible_to_the_next_tick,
              t_a_hand_send_obeys_stops_orders_and_claims, t_a_whole_item_owns_its_proof_and_landing,
+             t_a_whole_runs_clone_returns_with_its_work_saved,
              t_a_built_patch_goes_to_an_open_claude_host, t_a_stale_patch_returns_to_codex_before_landing,
              t_codex_send_goes_to_stevedesktop_over_load, t_a_whole_send_the_host_refused_is_sent_again,
              t_codex_first_spills_only_compatible_work,

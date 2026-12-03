@@ -132,7 +132,9 @@ def save_patch(clone, job, saved):
         saved["patch"] = str(target)
 
 
-def return_clone(clone, job):
+def return_clone(clone, job, item=None):
+    """-> the receipt: status freed or kept (with the reason), and any bundle and patch paths. `item` names the run
+    store's home for the bundle; without it, the job folder's item.txt (a Codex lane job folder has none)."""
     saved = {}
     try:
         path = Path(clone)
@@ -153,7 +155,7 @@ def return_clone(clone, job):
 
         effects = run_store.Effects({}, run_store.Store())
         # The detached-run bundler also saves work on other local refs and work absent from the combined patch.
-        item = (job / "item.txt").read_text(encoding="utf-8").strip()
+        item = item or (job / "item.txt").read_text(encoding="utf-8").strip()
         bundle = effects.bundle_clone(item, str(clone), upstream="origin/main")
         if bundle:
             saved["bundle"] = bundle
