@@ -4,3 +4,4 @@
   "once" of the lane fold: call `MH._fold_tick_own(st, ...)` a second time on the readable lane state and check that
   each of `run-lane-old`, `run-lane-cleared` has one line in `hand_folds.jsonl`. Today the shared `a["id"] in folds`
   guard of `_fold_tick_own` keeps it, and `t_hand_run_the_books_now_own_is_folded` pins that guard.
+- `src/RimMandrake/rimflow/maturation_autonomy.py` WAIT_REFUSAL (line 85) reads `POOL REFUSED: pool (?:full|at )` as a wait, but `scratch_clone.pool_admit` now also refuses with `POOL REFUSED: disk floor: ...`, which this pattern does not match. risk: a mod launch refused for its disk floor reads as a fault, not a wait (list_dispatch reads every `POOL REFUSED: ` as a wait since 5a66b89a3e). No mod launch was seen refused this way.
