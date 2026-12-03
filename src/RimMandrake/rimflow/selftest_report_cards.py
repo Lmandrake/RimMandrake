@@ -301,6 +301,7 @@ def t_a_stopped_look_is_read_by_its_cause():
     legacy = run([ev("real_stop", why="fault_not_present_at_baseline: already repaired")])
     spent = run([ev("real_stop", unit=unit, why="again")], stopped_before=["rm-x1", "rm-x2"])
     circle = run([ev("circle", unit=unit, needs_conductor=["stop 2: fault key B1/x returned"])])
+    loop_reading = run([ev("loop_reading", unit=unit)])
     spend = run([ev("spend_line", unit=unit, why="the blind_challenge card reached its spend line")])
     other = run([ev("real_stop", unit="rm-card-look-testmod-1-cccccccccccc", why="another look")])
     entry = MD.card_look_entry({"cycle": 1, "visit_id": "0.3.0#1", "cap": 5,
@@ -333,6 +334,10 @@ def t_a_stopped_look_is_read_by_its_cause():
          and "real_stop" in said(spent) and "verdicts.jsonl" in said(spent) and not spent[1]),
         ("a circle stops for the Conductor and names the circle", circle[0]["decision"] == "stopped"
          and "circle" in said(circle) and "stop 2" in said(circle) and not circle[1]),
+        ("a loop reading stops for the Conductor and names its record", loop_reading[0]["decision"] == "stopped"
+         and "loop_reading" in said(loop_reading) and "verdicts.jsonl" in said(loop_reading)
+         and "Conductor" in (loop_reading[0].get("need") or "")
+         and "wrote no record" not in said(loop_reading) and not loop_reading[1]),
         ("the card's spend line stops and says so", spend[0]["decision"] == "stopped"
          and "spend line" in said(spend) and "wrote no record" not in said(spend) and not spend[1]),
         ("another unit's record is not this look's", other[0]["decision"] == "stopped"
