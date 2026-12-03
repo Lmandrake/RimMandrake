@@ -1049,8 +1049,17 @@ def clone_unlanded(c: Path) -> tuple[list[str], float]:
     # tracking ref ("update by push") proves that push. No other tracking ref is trusted: a --shared clone's origin/main is stale.
     tips = tips + sr.git(c, "for-each-ref", "--format=%(objectname)", "refs/remotes/origin/outside-review/").stdout.split()
     # refs/heads/backup/*: a kept copy of a line that moved on (a Codex job clone's pre-repair line), not the work line.
-    r = sr.git(c, "rev-list", "--ignore-missing", "--exclude=refs/remotes/*", "--exclude=refs/tags/*", "--exclude=refs/heads/backup/*", "--all", "--stdin",
-               stdin="".join(f"^{t}\n" for t in tips))
+    def beyond(tips: list[str]) -> subprocess.CompletedProcess:
+        return sr.git(c, "rev-list", "--ignore-missing", "--exclude=refs/remotes/*", "--exclude=refs/tags/*",
+                      "--exclude=refs/heads/backup/*", "--all", "--stdin", stdin="".join(f"^{t}\n" for t in tips))
+    r = beyond(tips)
+    if not r.returncode and r.stdout.split() and not foreign:
+        # The mirror lags GitHub by up to a sync: ask GitHub's main itself before a commit reads as on no remote
+        # (RIMMANDRAKE_TRUST_LANDED_TIP_MIRROR_LAG_CRIES_UNLANDED). Could not look: the mirror's word stands.
+        t = sr.true_tip()
+        if t and t not in tips:
+            tips = tips + [t]
+            r = beyond(tips)
     if r.returncode:
         return ["unreadable: " + r.stderr.strip()[:80]], 0.0
     out = []

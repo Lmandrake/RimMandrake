@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-unlanded-asks-github/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_scratch_clone.py"
+}

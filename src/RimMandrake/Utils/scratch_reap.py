@@ -102,6 +102,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from contextvars import ContextVar
 from pathlib import Path
@@ -1027,6 +1028,51 @@ def mirror_tips() -> list[str]:
 
 
 _MIRROR_TIPS: list[str] | None = None
+
+
+def true_tip() -> str | None:
+    """GitHub's main now, its objects fetched into the first mirror, or None (could not look). Asked once a process, and
+    only of the MIRROR's own origin: a clone's origin can be another local clone, so a clone's ref proves no push.
+    The fetch names no destination, maps none (--refmap=) and writes no FETCH_HEAD, so no ref of the mirror moves (mirror.py
+    owns its sync); the
+    objects are read through read_objects(). RIMMANDRAKE_TRUST_LANDED_TIP_MIRROR_LAG_CRIES_UNLANDED: the mirror lagged
+    origin by 25 min, and a seat clone at a landed commit rang "14 commit(s) on no remote" (seats incident 2026-12-03)."""
+    with _TRUE_TIP_LOCK:
+        if "tip" not in _TRUE_TIP:
+            _TRUE_TIP["tip"] = _ask_true_tip()
+        return _TRUE_TIP["tip"]
+
+
+def _ask_true_tip() -> str | None:
+    ms = origin_mirrors()
+    m = ms[0] if ms else None
+    if m is None or not m.is_dir():
+        return None
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") or k in ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM")}
+    env["GIT_TERMINAL_PROMPT"] = "0"     # the mirror's own core.sshCommand (its deploy key) stays: no GIT_SSH_COMMAND here
+
+    def run(*a: str) -> subprocess.CompletedProcess | None:
+        try:
+            # budget: danger=a hung network call holds the restart tidy and the pool watch; measured 2026-12-03: ls-remote
+            # budget: 1.0 s, ls-remote plus the fetch of a 25-min lag 15.7 s; 300 s is 19 times that
+            return subprocess.run(["git", "-C", str(m), *a], capture_output=True, text=True, env=env,
+                                  stdin=subprocess.DEVNULL, timeout=300)
+        except (OSError, subprocess.SubprocessError):
+            return None
+    r = run("ls-remote", "origin", "refs/heads/main")
+    line = r.stdout.split() if r is not None and r.returncode == 0 else []
+    if len(line) != 2 or line[1] != "refs/heads/main":
+        return None
+    tip = line[0]
+    have = run("cat-file", "-e", tip + "^{commit}")
+    if have is None or have.returncode:
+        f = run("fetch", "-q", "--no-tags", "--no-write-fetch-head", "--refmap=", "origin", "refs/heads/main")
+        have = run("cat-file", "-e", tip + "^{commit}") if f is not None and f.returncode == 0 else None
+    return tip if have is not None and have.returncode == 0 else None
+
+
+_TRUE_TIP: dict[str, str | None] = {}
+_TRUE_TIP_LOCK = threading.Lock()
 _MAIN_KEYS: dict[str, set[str]] | None = None
 
 

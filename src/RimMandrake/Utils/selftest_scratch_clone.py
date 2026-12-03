@@ -83,6 +83,44 @@ def cone_imports_check():
     check(not missing, f"packages the cone's code imports are outside BASE_CONE: {missing}")
 
 
+def t_github_main_past_a_lagging_mirror_is_landed(work: Path, scr: Path, plant) -> None:
+    """Page: design/specs/2026-12-03-unlanded-asks-github/boundary.md. Run inside main()'s fixture: `work` is the seed that
+    the fixture mirror holds at its tip, `scr` the scratch seat folder, `plant` makes a --shared clone of `work` there."""
+    import scratch_reap as sr
+    # RIMMANDRAKE_TRUST_LANDED_TIP_MIRROR_LAG_CRIES_UNLANDED (seats incident 2026-12-03): a clone whose commit is on GitHub's
+    # main but past the lagging mirror's tip read "14 commit(s) on no remote". Only GitHub itself, asked through the
+    # MIRROR's own origin (never the clone's: its origin can be another local clone), proves that push.
+    gh = BASE / "github.git"
+    sh("git", "init", "-q", "--bare", "--initial-branch=main", str(gh))
+    sh("git", "-C", str(work), "push", "-q", str(gh), "HEAD:refs/heads/main")
+    mirror_tip = sh("git", "-C", str(BASE / "mirror.git"), "rev-parse", "refs/remotes/origin/main")
+    lag_env = {**os.environ, "GIT_AUTHOR_DATE": "1700007000 +0000", "GIT_COMMITTER_DATE": "1700007000 +0000"}
+    for n in ("lagged", "lagnot"):
+        plant(n)
+        subprocess.run(["git", "-C", str(scr / n), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty",
+                        "-m", f"{n} work"], check=True, env=lag_env)
+    sh("git", "-C", str(scr / "lagged"), "push", "-q", str(gh), "HEAD:refs/heads/main")     # on GitHub; the mirror lags
+    sr._MIRROR_TIPS = sc._MAIN_PRINTS = None
+    sr._TRUE_TIP.clear()
+    check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "lagged")[0],
+          f"with no origin on the mirror, nothing proves the push: held: {sc.clone_unlanded(scr / 'lagged')}")
+    sh("git", "-C", str(BASE / "mirror.git"), "remote", "add", "origin", str(BASE / "github_gone.git"))
+    sr._TRUE_TIP.clear()
+    check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "lagged")[0],
+          f"GitHub unreachable: the commit is held, never cleared: {sc.clone_unlanded(scr / 'lagged')}")
+    sh("git", "-C", str(BASE / "mirror.git"), "remote", "set-url", "origin", str(gh))
+    sr._TRUE_TIP.clear()
+    check(sc.clone_unlanded(scr / "lagged")[0] == [],
+          f"a commit on GitHub's main past the lagging mirror is landed: {sc.clone_unlanded(scr / 'lagged')}")
+    check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "lagnot")[0],
+          f"a commit on no ref of GitHub is still held: {sc.clone_unlanded(scr / 'lagnot')}")
+    sh("git", "-C", str(scr / "lagnot"), "update-ref", "refs/remotes/origin/main", "HEAD")
+    check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "lagnot")[0],
+          f"the clone's own tracking ref at its tip still proves nothing: {sc.clone_unlanded(scr / 'lagnot')}")
+    check(sh("git", "-C", str(BASE / "mirror.git"), "rev-parse", "refs/remotes/origin/main") == mirror_tip,
+          "asking GitHub moves no ref of the mirror (mirror.py owns its sync)")
+
+
 def main() -> int:
     BASE.mkdir(parents=True)
     try:
@@ -758,6 +796,7 @@ def main() -> int:
         subprocess.run(["git", "-C", str(scr / "foreign"), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "unpushed foreign"],
                        check=True, env={**os.environ, "GIT_AUTHOR_DATE": "1700005900 +0000", "GIT_COMMITTER_DATE": "1700005900 +0000"})
         check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "foreign")[0], "a foreign repo's unpushed commit is held")
+        t_github_main_past_a_lagging_mirror_is_landed(work, scr, plant)
         sr_git, sr.git = sr.git, lambda *a, **k: subprocess.CompletedProcess(a, 128, "", "fatal: planted")
         try:
             check("unreadable" in " ".join(sc.clone_unlanded(scr / "pushed")[0]), "a clone that cannot be read is held, not clean")
