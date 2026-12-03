@@ -538,6 +538,28 @@ namespace RimMandrake.Ignition.SelfTest
                     "reloaded airborne flight must light dry fuel at exact projected landing cell");
             });
 
+            // plan.md fire weather + embers: a broad hot fire's column lofts the embers launched under it, so a big fire
+            // throws them farther than a small one at the same per-cell heat (sc_embers heat_changes_reach)
+            t.RunCase("embers/column_loft_lengthens_flights", () =>
+            {
+                var a = new RM_EmberKernel(99UL, 1.0);
+                var b = new RM_EmberKernel(99UL, 1.0);
+                double plainTicks = 0, liftedTicks = 0;
+                for (int k = 0; k < 200; k++)
+                {
+                    EmberFlight p = a.Launch(0, new Cell2(10, 10), 0.8);
+                    EmberFlight q = b.Launch(0, new Cell2(10, 10), 0.8, loft: 0.6);
+                    plainTicks += p.LandsTick - p.LaunchedTick;
+                    liftedTicks += q.LandsTick - q.LaunchedTick;
+                }
+                TestRunner.AssertTrue(liftedTicks > 1.4 * plainTicks, "a lofted ember stays aloft longer");
+                var c = new RM_EmberKernel(99UL, 1.0);
+                EmberFlight r = c.Launch(0, new Cell2(10, 10), 0.8, loft: 0.0);
+                var d = new RM_EmberKernel(99UL, 1.0);
+                EmberFlight u = d.Launch(0, new Cell2(10, 10), 0.8);
+                TestRunner.AssertEqual(u.LandsTick, r.LandsTick, "no loft: the flight is the plain port's");
+            });
+
             // plan.md fire weather: "bends nearby plumes and embers in that local flow"; surface emberDriftX/Z is the
             // flights' ground velocity, wind drift included (sc_embers drift_*, sc_fire_weather ember_follows_flow).
             t.RunCase("embers/velocity_carries_wind_drift_and_flights_ride_local_flow", () =>

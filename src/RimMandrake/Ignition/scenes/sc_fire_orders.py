@@ -153,6 +153,9 @@ def collect(s, rd):
         rd.map_field(p + ".f", "fireNow", FLOAT)
         rd.map_field(p + ".wa", "wetness", GRASS_A)
         rd.map_field(p + ".wf", "wetness", FLOAT)
+        for w in ("w_grass", "w_float"):   # diagnostic, no row: what the water carriers do (b4: neither cell was wetted)
+            rd.read("diag.%s.%s.job" % (p, w), w, "jobs.curJob.def.defName")
+            rd.pos("diag.%s.%s.at" % (p, w), w)
     rd.shot("shot.water", (0, 66, 20, 14), "fire_orders_water")
     K.final_run(s, contract())
 

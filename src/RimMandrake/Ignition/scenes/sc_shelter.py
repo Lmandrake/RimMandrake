@@ -132,6 +132,8 @@ def collect(s, rd):
         if t == "t1":
             for r in OPEN:   # diagnostic, no row: where each door keeper is and what it does (a keeper that left)
                 rd.read("%s.keeper_job" % r, r + "_keeper", "jobs.curJob.def.defName")
+                rd.read("%s.keeper_forced" % r, r + "_keeper", "jobs.curJob.playerForced")
+                rd.read("%s.keeper_avoid" % r, r + "_keeper", S.comp(S.BREATH, "lastAvoidTick"))
                 rd.pos("%s.keeper_at" % r, r + "_keeper")
             for r in ("F", "G", "H"):
                 rd.map_field("%s.material" % r, "smokeMaterial", _geo(r)["hearth"])

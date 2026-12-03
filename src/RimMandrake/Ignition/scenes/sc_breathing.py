@@ -9,8 +9,8 @@ Staged: true calm (RM_IgnitionFixture_WindScript_Calm). Six walled open-air lane
 east end open to the map so that vanilla never auto-roofs a lane),
 each with a breathable refuge at x 28. L0 smoke: RM_IgnitionFixture_SmokeField (7 x 5) centred (8,3). L1 harmful gas:
 RM_IgnitionFixture_GasHold_ToxGas at (8,9). L2 weather smoke: RM_IgnitionFixture_WeatherBank at (8,15). L3 native
-BlindSmoke only: RM_IgnitionFixture_GasHold_BlindSmoke at (7,20). L4 overlap: a SmokeField centred (8,27) and a GasHold
-BlindSmoke at (7,26). L5 clear air. Colonists start 8 cells east of their exposure cell (clean), the mask wearer and the
+BlindSmoke only: RM_IgnitionFixture_GasHold_BlindSmoke under bu (8,20). L4 overlap: a SmokeField centred (8,27) and a GasHold
+BlindSmoke under ou (6,26). L5 clear air. Colonists start 8 cells east of their exposure cell (clean), the mask wearer and the
 goggles wearer put on a placed Apparel_GasMask / RM_SmokeGoggles (Wear), then every compared pawn walks the same 8 cells in
 (Goto) and is held there (Wait): u unprotected (also the smoke lethality arm), m mask, g goggles, r the retreat arm, gu gas
 (the gas lethality arm), wu weather, bu BlindSmoke, ou overlap, cu clear. A Mech_Militor l is placed in the field. Workers
@@ -46,7 +46,8 @@ REFUGE_X = 28
 WALK = {"u": (6, 2), "m": (7, 2), "g": (8, 2), "r": (6, 4), "gu": (9, 9), "wu": (8, 14), "bu": (8, 20), "ou": (6, 26),
         "cu": (21, 32)}   # the clear lane's pawn stands 10+ cells from the overlap field: open-air puffs pass over lane
                           # walls (plan.md: loose puffs pass overhead), and at x 6 it read 0.05 (repair 2026-12-03)
-HELD = ("u", "m", "g", "gu", "wu", "bu", "ou", "cu")
+HELD = ("u", "m", "g", "r", "gu", "wu", "bu", "ou", "cu")   # r is held until its warning: an idle r left the
+                                                              # smoke on its own at stage 1 and never warned (b4)
 MID = {0: 3, 1: 9, 2: 15}
 # the lethality arms are read every 600 ticks: a pawn's comp reads "gone: dead" after its death, so the last read before
 # it must already hold its warning and collapse ticks (repair 2026-12-03: at 2500 both arms died between reads)
@@ -59,9 +60,11 @@ def _stage():
           "field": dict(thing="RM_IgnitionFixture_SmokeField", at=(8, 3)),
           "tox": dict(thing="RM_IgnitionFixture_GasHold_ToxGas", at=(8, 9)),
           "wbank": dict(thing="RM_IgnitionFixture_WeatherBank", at=(8, 15)),
-          "blind": dict(thing="RM_IgnitionFixture_GasHold_BlindSmoke", at=(7, 20)),
+          # the BlindSmoke holds stand under bu and ou: native BlindSmoke stays on the hold's own cell (b4 probe: 0.95 on
+          # the hold, 0 one cell east at bu; repair 2026-12-03)
+          "blind": dict(thing="RM_IgnitionFixture_GasHold_BlindSmoke", at=WALK["bu"]),
           "field_o": dict(thing="RM_IgnitionFixture_SmokeField", at=(8, 27)),
-          "blind_o": dict(thing="RM_IgnitionFixture_GasHold_BlindSmoke", at=(7, 26))}
+          "blind_o": dict(thing="RM_IgnitionFixture_GasHold_BlindSmoke", at=WALK["ou"])}
     for x in range(0, 31):
         for z in range(0, 37):
             # each lane's east end (x 30) stays open to the map: a lane closed by player walls is a small room that
@@ -87,12 +90,32 @@ def _b(field):
     return S.comp(S.BREATH, field)
 
 
+def _lethal(rd):
+    """Keep the lethality arms' last readable warning and collapse ticks (a dead pawn's comp reads "gone": repair
+    2026-12-03, gu died during r's retreat and its ticks were never read). -> {pawn: collapsed or gone}."""
+    out = {}
+    for p in ("u", "gu"):
+        done = False
+        for f in ("warnedTick", "collapseTick"):
+            got = rd.read("tmp.%s.%s" % (p, f), p, _b(f))
+            if got["state"] == "ok":
+                rd.put("%s.%s" % (p, f), got)
+                if f == "collapseTick" and got["v"] >= 0:
+                    done = True
+            elif "gone" in str(got.get("detail", "")):
+                done = True
+        out[p] = done
+    return out
+
+
 def _until(s, rd, key, alias, path, pred, step, limit):
-    """Play `step` ticks at a time until the read satisfies pred or `limit` ticks pass; the last ok read is the reading."""
+    """Play `step` ticks at a time until the read satisfies pred or `limit` ticks pass; the last ok read is the reading.
+    Each step also keeps the lethality arms' ticks (_lethal)."""
     last, waited = None, 0
     while waited < limit:
         K.play(s, step)
         waited += step
+        _lethal(rd)
         got = rd.read(key, alias, path)
         if got["state"] == "ok":
             last = got
@@ -115,6 +138,10 @@ def collect(s, rd):
     s.act.job("m", "Wear", target="mask")
     s.act.job("g", "Wear", target="goggles")
     K.play(s, 300)
+    # diagnostic, no row: whether the mask was put on (b4: m.bp read 0 at +300 while the goggles were on)
+    rd.read("diag.m_job", "m", "jobs.curJob.def.defName")
+    rd.pos("diag.mask_at", "mask")
+    rd.read("diag.m_toxres", "m", "apparel.WornApparelCount")
     for p in ("u", "m", "g"):
         rd.read(p + ".bp", p, _b("breathProtection"))
         rd.read(p + ".ep", p, _b("eyeProtection"))
@@ -165,14 +192,12 @@ def collect(s, rd):
     while waited < LETHAL_LIMIT:
         K.play(s, LETHAL_STEP)
         waited += LETHAL_STEP
-        for p in ("u", "gu"):
-            for f in ("warnedTick", "collapseTick"):
-                got = rd.read("tmp.%s.%s" % (p, f), p, _b(f))
-                if got["state"] == "ok":
-                    rd.put("%s.%s" % (p, f), got)
+        arms = _lethal(rd)
         ds = rd.map_field("deaths.smoke", "breathDeathsSmoke")
         dg = rd.map_field("deaths.gas", "breathDeathsGas")
-        if ds["state"] == dg["state"] == "ok" and ds["v"] >= 1 and dg["v"] >= 1:
+        # both deaths recorded AND both lethality arms collapsed (or died): the first smoke death may be another lane's
+        # pawn (b4: wu died first and u had not yet collapsed)
+        if ds["state"] == dg["state"] == "ok" and ds["v"] >= 1 and dg["v"] >= 1 and all(arms.values()):
             break
     for p in ("w", "cw", "r"):
         rd.read(p + ".avoid", p, _b("lastAvoidTick"))

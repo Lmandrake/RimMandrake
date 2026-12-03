@@ -258,7 +258,8 @@ namespace RimMandrake.Ignition
                         GenSpawn.Spawn(f, c, map, Rot4.North);
                     }
                 }
-            }, localWind: (lx, lz) => WindAt(new IntVec3((int)Math.Round(lx), 0, (int)Math.Round(lz))));
+            }, localWind: (lx, lz) => WindAt(new IntVec3((int)Math.Round(lx), 0, (int)Math.Round(lz))),
+            loftAt: c => gameMap.InBounds(c) ? loft[Idx(c.X, c.Y)] : 0.0);
             // counts, the flights aloft over each cell, and their drift
             for (int k = 0; k < emberOverCells.Count; k++)
             {

@@ -59,6 +59,7 @@ DIRS = ("W", "E", "S", "N")
 HOT = ("hot0", "hot1", "hot2")
 HOT_AT, COOL_AT = (400, 800, 1200), 6000
 EIGHTH, QUARTER, TENTH = 22.5, 45.0, 0.1
+EMBER_INSTANTS, EMBER_STEP = 12, 15                  # the pooled ember read of one hot sample
 STUB_A, STUB_B = (1, 1), (54, 54)
 
 
@@ -94,7 +95,9 @@ def contract():
                                ["stub_a", "stub_b"])
 
 
-def _sample(rd, p, embers):
+def _sample(s, rd, p, embers):
+    """Read one sample; the ember reads are pooled over EMBER_INSTANTS reads EMBER_STEP ticks apart (a flight crosses a
+    near cell in a few dozen ticks, so one instant held none in any hot sample: repair 2026-12-03). -> ticks played."""
     rd.map_field(p + ".strength", "windStrength")
     rd.map_field(p + ".bearing", "windBearingDeg")
     rd.map_field(p + ".column", "columnStrength")
@@ -111,11 +114,36 @@ def _sample(rd, p, embers):
     rd.cells(p + ".plume", "smokeHead", RING)
     if embers:
         rd.map_field(p + ".front", "frontCellCount")
-        rd.cells(p + ".ember.over", "emberOver", NEAR)
-        rd.cells(p + ".ember.dx", "emberDriftX", NEAR)
-        rd.cells(p + ".ember.dz", "emberDriftZ", NEAR)
         rd.cells(p + ".ember.wx", "cellWindX", NEAR)
         rd.cells(p + ".ember.wz", "cellWindZ", NEAR)
+        return _pooled_embers(s, rd, p)
+    return 0
+
+
+def _pooled_embers(s, rd, p):
+    n = len(NEAR)
+    over, dx, dz = [0.0] * n, [0.0] * n, [0.0] * n
+    played = 0
+    for k in range(EMBER_INSTANTS):
+        if k:
+            K.play(s, EMBER_STEP)
+            played += EMBER_STEP
+        o = rd.cells(p + ".ember.over", "emberOver", NEAR)
+        x = rd.cells(p + ".ember.dx", "emberDriftX", NEAR)
+        z = rd.cells(p + ".ember.dz", "emberDriftZ", NEAR)
+        if not all(r.get("state") == K.OK for r in (o, x, z)):
+            return played
+        for c in range(n):
+            oc = o["v"][c]
+            if oc > 0:
+                tot = over[c] + oc
+                dx[c] = (dx[c] * over[c] + x["v"][c] * oc) / tot
+                dz[c] = (dz[c] * over[c] + z["v"][c] * oc) / tot
+                over[c] = tot
+    rd.put(p + ".ember.over", K.ok(over))
+    rd.put(p + ".ember.dx", K.ok(dx))
+    rd.put(p + ".ember.dz", K.ok(dz))
+    return played
 
 
 def collect(s, rd):
@@ -133,7 +161,7 @@ def collect(s, rd):
     K.play(s, 300)
     rd.read("staged.roof", "map", "roofGrid.roofGrid[%d,%d].defName" % rd.at(LOFT_CELLS[1]))
     rd.map_field("staged.cool_smoke", "smokeHead", COOL)
-    _sample(rd, "before", False)
+    _sample(s, rd, "before", False)
     rd.shot("shot.before", (0, 0, 56, 56), "fire_weather_before")
     # the three fires: each arm lit along its west column, all on one tick
     with s.act.batch() as b:
@@ -144,10 +172,10 @@ def collect(s, rd):
     for p, at in zip(HOT, HOT_AT):
         K.play(s, at - done)
         done = at
-        _sample(rd, p, True)
+        done += _sample(s, rd, p, True)
         rd.shot("shot." + p, (0, 30, 30, 26), "fire_weather_" + p)
     K.play(s, COOL_AT - done)
-    _sample(rd, "cool", False)
+    _sample(s, rd, "cool", False)
     rd.cells("cool.burned", "burnedTick", LOFT_CELLS[:3])
     rd.shot("shot.cool", (0, 30, 30, 26), "fire_weather_cool")
     K.final_run(s, contract())

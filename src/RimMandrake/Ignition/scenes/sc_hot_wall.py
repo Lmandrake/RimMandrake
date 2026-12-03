@@ -59,7 +59,8 @@ DISTANT, MILD_FUEL = (7, 5), (11, 24)
 FAR_AIR = [(11, 5), (10, 5), (11, 16), (10, 16)]
 PHASES = (("early", 120), ("hot", 2500), ("cool", 15000))
 LIGHTERS = {"stone": (16, 5), "metal": (16, 16)}
-HOLD_LIGHTERS = 900                 # ticks after the order: both near fires are lit by then (read: litTick at the fuel)
+HOLD_LIGHTERS = 300                 # ticks after the order: both near fires were lit at +207 and +224 (b4 read), and a free
+                                    # lighter put its fire out before +900 (repair 2026-12-03)
 
 
 def _cell(run, dz, x=WALL_X):

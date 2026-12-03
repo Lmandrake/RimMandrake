@@ -216,9 +216,12 @@ namespace RimMandrake.Ignition
             });
         }
 
-        public EmberFlight Launch(int currentTick, Cell2 source, double heat, string cause = "ember", string actorId = "unknown")
+        /// <summary>One flight from a source. loft: the fire weather column's loft over the source (0 none): the column
+        /// carries the ember higher, so it stays aloft (1 + loft) times as long. With loft 0 this is the plain port.</summary>
+        public EmberFlight Launch(int currentTick, Cell2 source, double heat, string cause = "ember", string actorId = "unknown",
+            double loft = 0.0)
         {
-            double duration = FlightSeconds(heat) * Rng.Uniform(0.70, 1.30);
+            double duration = FlightSeconds(heat) * (1.0 + Math.Max(0.0, loft)) * Rng.Uniform(0.70, 1.30);
             int durationTicks = (int)Math.Ceiling(duration * IgnitionMath.TicksPerSecond / IgnitionMath.StepTicks) * IgnitionMath.StepTicks;
             if (durationTicks < IgnitionMath.StepTicks) durationTicks = IgnitionMath.StepTicks;
 
@@ -292,7 +295,8 @@ namespace RimMandrake.Ignition
             RM_IgnitionSettingsData settings = null,
             Action<EmberLanding> onLanding = null,
             Func<EmberFlight, double, double> ignitionChanceOverride = null,
-            Func<double, double, WindSample> localWind = null)
+            Func<double, double, WindSample> localWind = null,
+            Func<Cell2, double> loftAt = null)
         {
             // Embers ride the movingFireEnabled switch (plan.md §Settings).
             // When OFF, launch no new embers and let any already-airborne flights clear safely without igniting.
@@ -372,7 +376,7 @@ namespace RimMandrake.Ignition
                 double draw = Rng.NextDouble();
                 while (draw > stop)
                 {
-                    Launch(currentTick, sched.Cell, heat, burn.Cause, burn.ActorId);
+                    Launch(currentTick, sched.Cell, heat, burn.Cause, burn.ActorId, loftAt != null ? loftAt(sched.Cell) : 0.0);
                     draw *= Rng.NextDouble();
                 }
 

@@ -13,7 +13,7 @@ linearly to the hard gale at +5400, the gale held after. Arms (each in its own b
   quench    a 4 x 4 grass patch (z 46..49) lit at +5600; a vanilla FirefoamPopper placed beside it at +5900 puts its fire
             out (vanilla Extinguish, radius 9.9) while its flights are aloft
   attached  a muffalo penned in granite; RM_IgnitionFixture_AttachFire sets it alight at +2400 (ordinary wind)
-Samples: calm c0..c2 (+600, +1200, +1755; c2's pooled reads end at +1800); ramp r1..r6 (+2400 .. +5400, every 600); heat h0 (+5400), h1 (+5880);
+Samples: calm c0..c2 (+600, +1200, +1755; c2's pooled reads end at +1800); ramp r1..r6 (+2400 .. +5400, every 600) with drift reads m1..m5 halfway between; heat h0 (+5400), h1 (+5880);
 quench q0 (the first 20-tick sample with the patch out, +5900..+6500), q1 (+6600); the bank at +8400.
 Rows:
   staged_*              calm then gale; the front is broad; flights were aloft over the quench area; the quench fire is out;
@@ -62,6 +62,9 @@ QDOWN = (8, 44, 33, 8)                               # the quench patch's landin
 HDRIFT = (6, 54, 15, 5)                              # cells over and downwind of the hearth
 BEAST = (52, 40)
 CALM, RAMP = ("c0", "c1", "c2"), ("r1", "r2", "r3", "r4", "r5", "r6")
+MIDS = ("m1", "m2", "m3", "m4", "m5")                 # drift reads halfway between ramp samples (+300 after each r1..r5)
+SERIES = ("r1", "m1", "r2", "m2", "r3", "m3", "r4", "m4", "r5", "m5", "r6")   # drift_smooth reads this 11-point series
+RAMP_INSTANTS = 12                                   # the ramp's pooled drift read: more flights, less scatter noise
 HALF, QUARTER = 0.5, 45.0
 INSTANTS, STEP = 4, 15                               # the pooled drift read of one hearth sample
 STUB_A, STUB_B = (62, 1), (62, 62)
@@ -80,7 +83,7 @@ def contract():
                                ["stub_a", "stub_b"])
 
 
-def _hearth(s, rd, p, drift):
+def _hearth(s, rd, p, drift, instants=None):
     """Read one hearth sample; the drift read is pooled over INSTANTS reads STEP ticks apart (a hearth's sparks live a few
     dozen ticks, so one instant often holds none: repair 2026-12-03). Returns the ticks it played."""
     rd.map_field(p + ".launched", "emberLaunchedFrom", HEARTH)
@@ -91,7 +94,7 @@ def _hearth(s, rd, p, drift):
     n = len(_cells(HDRIFT))
     over, dx, dz = [0.0] * n, [0.0] * n, [0.0] * n
     played = 0
-    for k in range(INSTANTS):
+    for k in range(instants or INSTANTS):
         if k:
             K.play(s, STEP)
             played += STEP
@@ -139,7 +142,7 @@ def collect(s, rd):
         at = 2400 + 600 * i
         K.play(s, at - done)
         done = at
-        done += _hearth(s, rd, p, True)
+        done += _hearth(s, rd, p, True, RAMP_INSTANTS)
         if p == "r1":
             rd.map_field("attached.a0", "emberLaunchedAttached")
             s.act.place("RM_IgnitionFixture_AttachFire", rd.at((BEAST[0], BEAST[1] + 2)))
@@ -152,6 +155,14 @@ def collect(s, rd):
         if p == "r6":
             rd.map_field("staged.front", "frontCellCount")
             rd.shot("shot.front", (0, 0, 40, 30), "embers_front_ordinary")
+        else:
+            # the halfway drift read: a smooth steep law (the drift grows with a power of the strength) and a switch differ
+            # only on a fine series (repair 2026-12-03: on six points the smooth law's last step carried 0.43 of the rise
+            # and the scatter of two flights pushed it past one half)
+            mid = at + 300
+            K.play(s, mid - done)
+            done = mid
+            done += _hearth(s, rd, MIDS[i], True, RAMP_INSTANTS)
     rd.cells("r6.wx", "cellWindX", _cells(HDRIFT))
     rd.cells("r6.wz", "cellWindZ", _cells(HDRIFT))
     rd.shot("shot.gale", (0, 48, 24, 16), "embers_gale_hearth")
@@ -213,8 +224,9 @@ def _speed(over, dx, dz):
 
 
 def _ramp_drift(*a):
-    """(over r1..r6, dx r1..r6) -> six weighted mean drifts x."""
-    return [_drift(o, d) for o, d in zip(a[:6], a[6:])]
+    """(over x n, dx x n) -> n weighted mean drifts x."""
+    n = len(a) // 2
+    return [_drift(o, d) for o, d in zip(a[:n], a[n:])]
 
 
 def _smooth(*a):
@@ -222,7 +234,7 @@ def _smooth(*a):
     rise = d[-1] - d[0]
     if rise <= 0:
         raise ValueError("the drift did not rise through the ramp (drift_rises reads it)")
-    return max(d[i + 1] - d[i] for i in range(5)) <= HALF * rise
+    return max(d[i + 1] - d[i] for i in range(len(d) - 1)) <= HALF * rise
 
 
 def _with_wind(over, dx, dz, wx, wz):
@@ -260,7 +272,7 @@ def decide(readings):
     R.check("drift_rises", "mean flight drift x over the hearth is higher at the gale than at the ramp's start",
             lambda *a: _ramp_drift(*a)[-1] > _ramp_drift(*a)[0], *(_keys(RAMP, "over") + _keys(RAMP, "dx")))
     R.check("drift_smooth", "no ramp step carries more than half of the drift's rise (no switch)",
-            _smooth, *(_keys(RAMP, "over") + _keys(RAMP, "dx")))
+            _smooth, *(_keys(SERIES, "over") + _keys(SERIES, "dx")))
     R.check("drift_with_wind", "in the gale every hearth cell with a flight drifts within one quarter of its local wind",
             _with_wind, "r6.over", "r6.dx", "r6.dz", "r6.wx", "r6.wz")
     R.check("attached_sparks", "the burning muffalo's attached Fire launches flights in ordinary wind",
@@ -299,6 +311,10 @@ def _good():
             g[p + ".over"] = [1 if k % 4 == 0 else 0 for k in range(nd)]
             g[p + ".dx"] = [drift + 0.001] * nd
             g[p + ".dz"] = [0.0005] * nd
+    for i, p in enumerate(MIDS):
+        g[p + ".over"] = [1 if k % 4 == 0 else 0 for k in range(nd)]
+        g[p + ".dx"] = [0.02 * (i + 3.5) + 0.001] * nd
+        g[p + ".dz"] = [0.0005] * nd
     g["r6.wx"], g["r6.wz"] = [1.0] * nd, [0.02] * nd
     ns, nb = len(_cells(SMALL)), len(_cells(BIG))
     g.update({"h0.small": [0] * ns, "h0.big": [0] * nb, "h1.small": [1] * ns, "h1.big": [2] * nb,
@@ -323,7 +339,8 @@ PLANTS = {
     # an always-draw toggle that fails in ordinary wind: the attached Fire and the breezy hearth launch nothing
     "toggle_fails_ordinary": {"attached.a1": 0, "r2.launched": GOOD["r1.launched"], "r3.launched": GOOD["r1.launched"]},
     # a switch turns spotting on abruptly: no drift until r4, then all of it
-    "switch_spotting": {"r2.dx": [0.021] * _nd, "r3.dx": [0.021] * _nd, "r4.dx": [0.1] * _nd},
+    "switch_spotting": {"r2.dx": [0.021] * _nd, "r3.dx": [0.021] * _nd, "m1.dx": [0.021] * _nd, "m2.dx": [0.021] * _nd,
+                        "m3.dx": [0.021] * _nd, "r4.dx": [0.1] * _nd},
     # flights lost when their source goes out
     "lost_on_extinction": {"q1.land": GOOD["q0.land"]},
     # flights recreated from a dead source
