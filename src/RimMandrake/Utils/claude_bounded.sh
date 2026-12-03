@@ -132,8 +132,9 @@ if [ "${#SKIP[@]}" -gt 0 ]; then
   if [ "${1:-}" = remote-control ]; then shift; set -- remote-control "${SKIP[@]}" "$@"; else set -- "${SKIP[@]}" "$@"; fi
 fi
 
-# Every session states its effort (owner by card 2026-11-25: "No medium anywhere"). A caller that gave none gets the
-# level of the one table, rimflow/effort.py, for its --model. Nothing is added to auth, update and the like, to
+# Every session states its effort (owner by card 2026-11-25: "No medium anywhere" for Opus and Sonnet; owner 2026-12-03:
+# Fable 5.2 low for routine work). A caller that gave none gets the level of the one table, rimflow/effort.py, for its
+# --model. Nothing is added to auth, update and the like, to
 # `-p /usage` (no model work), or to the remote-control server (it takes no --effort; its sessions read the machine's
 # settings file). A table that cannot be read adds nothing and says so: no level is guessed here.
 effort_wanted() {

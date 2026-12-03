@@ -73,17 +73,27 @@ Cheap models are safe exactly where failure is loud, and dangerous exactly where
 
 | | Alias | For |
 |---|---|---|
-| **Fable 5.2** | `fable` | **The Conductor's window.** One agent finishing a whole mod against its checklist. Design from a blank page. One escalation attempt, at high effort, on a clean ticket that Opus failed at xhigh (the stuck-worker ladder below). Every run has a hard dollar budget, enforced from outside by `spend_watchdog.py`. Never use `--max-budget-usd`, and no agent is told its spend (owner 2026-11-16). A helper only for design work or for an extremely difficult problem (owner, 2026-11-26: "Fable absolutely can be a helper for Design purposes or extremely difficult problems."). Never a rerun, a fleet worker or a game-waiter. **Exception, the Test Pilot (`rm-testpilot`): Fable 5.2,** although a sitting waits on a live game. Owner, 2026-11-16 10:13 PM PST: "Test Pilot should also run as Fable 5.2 when it's called. For obvious reasons." Do not move the Test Pilot back to Opus under the game-waiter rule. Price: 2× Opus fresh, 1× cached. |
+| **Fable 5.2** | `fable` | **The Conductor's window.** One agent finishing a whole mod against its checklist. Design from a blank page. One escalation attempt, at high effort, on a clean ticket that Opus failed at xhigh (the stuck-worker ladder below). Starts at low effort for routine work and raises itself for a hard problem (§Effort below). Every run has a hard dollar budget, enforced from outside by `spend_watchdog.py`. Never use `--max-budget-usd`, and no agent is told its spend (owner 2026-11-16). A helper only for design work or for an extremely difficult problem (owner, 2026-11-26: "Fable absolutely can be a helper for Design purposes or extremely difficult problems."). Never a rerun, a fleet worker or a game-waiter. **Exception, the Test Pilot (`rm-testpilot`): Fable 5.2,** although a sitting waits on a live game. Owner, 2026-11-16 10:13 PM PST: "Test Pilot should also run as Fable 5.2 when it's called. For obvious reasons." Do not move the Test Pilot back to Opus under the game-waiter rule. Price: 2× Opus fresh, 1× cached. |
 | **Opus 5.5** (+fast mode) | `opus` | **Design** that is not a blank page, always as a backgrounded subagent from the Conductor: design judgment, decision drafting, synthesis across contradictory evidence, rosters, specs, skill curation. **Complex code generation**: Harmony/C#, new systems, multi-file forensics, bridge writes, the frozen world. |
 | **Sonnet 5.5** | `sonnet` | **Well-defined coding with a checkable outcome**: patches, defs, deploys, quicktests, fixes that a selftest or validator proves. Log triage, interpretive sweeps, first drafts. **OS-level searches**: greps, globs, censuses, existence checks, inventories (folded in 2026-10-01 when Haiku was struck from the ladder). The default for helpers that build. |
 
-### 🔴 Effort: the floor is high; a stuck worker climbs effort, then model — owner by card, 2026-11-25
+### 🔴 Effort: Fable starts low and raises itself; Opus and Sonnet keep the floor of high; a stuck worker climbs effort, then model
 
-Owner, by card: "No medium anywhere"; a stuck worker: "Effort up, then model up"; a Fable run on stuck work: "High".
+Owner, by card 2026-11-25: "No medium anywhere"; a stuck worker: "Effort up, then model up"; a Fable run on stuck work:
+"High". Owner, 2026-12-03 1:57 PM and 1:58 PM PST, which replaces the card for Fable 5.2 and for the Messenger window:
+"Please ask Conductor to change the default Fable 5.2 effort to Low for routine work, with the ability to escalate
+itself to Med or High when needing to think deeply on a hard problem, then switch back to Low after complex results
+are done. Please change the default effort of this window to low".
 Page: `design/specs/2026-11-25-effort-ladder/boundary.md`.
 
 - **Every launch states its effort.** The level comes from the one table, `EFFORT` in `src/RimMandrake/rimflow/effort.py`.
-  Every model reads high. No run of ours uses low or medium. `effort.py` refuses a level under high.
+  Opus, Sonnet and a model of no tier read high, and `effort.py` refuses a level under high for them. Fable 5.2 reads
+  low. The Messenger window is a named exception at low (`WINDOWS`).
+- **A Fable run raises its own effort** for a hard problem with the skill `effort-high` (or `effort-medium`) and goes back
+  with `effort-low`. A skill's `effort:` holds to the end of the turn; the next turn starts at the session's own level.
+  When to raise: `src/RimMandrake/rimflow/roles/conductor.md` §Effort.
+- **A hard Fable run starts at high:** the ladder's step to Fable 5.2, a Test Pilot sitting (`rm-testpilot`) and a Fable
+  Rescue (`detached_helper.py launch --effort high`).
 - A launch passes `EF.effort_args(model)`. `detached_helper.py launch --effort xhigh` sets a run's level, and the run
   record keeps it. `claude_bounded.sh` adds the table's level when its caller gave none.
 - `launch_permissions.py effort` reads every launch in the tree. The reader is red on a launch with no `--effort`. The

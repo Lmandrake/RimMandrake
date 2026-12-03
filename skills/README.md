@@ -82,6 +82,9 @@ everywhere:
 |---|---|
 | _(generated from each skill's own `description` — the text that actually decides when it loads, so no second copy can disagree)_ | |
 | `clone-landing-commits` | How to get a commit from a RimMandrake seat clone (/home/mandrake/rm/bench) onto origin/main and keep the clone level afterwards… |
+| `effort-high` | For Fable 5.2 runs only (the Conductor window and Fable helpers, which start at low effort) |
+| `effort-low` | For Fable 5.2 runs only |
+| `effort-medium` | For Fable 5.2 runs only (the Conductor window and Fable helpers, which start at low effort) |
 | `generating-rimworld-sprites` | Produces RimWorld-ready sprite art that matches an existing reference asset — correct canvas, real alpha, silhouette inside the… |
 | `gravship-layout` | Author, save and load RimWorld gravship layouts (ShipLayoutDefV2) as XML — write a ship directly with no map, no build and no… |
 | `live-debugging-proof-harness` | Write, run and read a LIVE proof of a RimWorld mod through the bridge — proof_all.py, proof_hose.py, a northstar/ runner… |

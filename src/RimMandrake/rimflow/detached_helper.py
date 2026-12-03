@@ -1538,10 +1538,14 @@ def agent_repair(rec, clone, msg):
             "on origin/main, read it in full first, as your role file.\n\n" % (name, name)) + msg
 
 
+HARD_AGENTS = ("rm-testpilot",)     # a sitting is a hard problem by definition: it starts at high (effort ladder page)
+
+
 def effort_of(rec):
-    """-> the effort the run states: its record's `effort` (checked against the floor), else the table's level for its
-    model (effort.py; owner by card 2026-11-25: "No medium anywhere")."""
-    return EF.level(rec.get("model"), rec.get("effort"))
+    """-> the effort the run states: its record's `effort` (checked against its model's floor), else the table's level
+    for its model (effort.py: Fable low, Opus and Sonnet high), at least high for a Test Pilot sitting."""
+    hard = (rec.get("env") or {}).get(AGENT_ENV) in HARD_AGENTS
+    return EF.level(rec.get("model"), rec.get("effort"), hard=hard)
 
 
 def launch_argv(rec, msg, claude):
@@ -3652,7 +3656,8 @@ def main(argv=None):
     g.add_argument("--brief")
     g.add_argument("--brief-file")
     a.add_argument("--model", default="sonnet")
-    a.add_argument("--effort", metavar="LEVEL", help="the run's effort: high (the floor) or xhigh; default: the table in "
+    a.add_argument("--effort", metavar="LEVEL", help="the run's effort, at or over its model's floor (Fable: low; Opus, "
+                                                     "Sonnet: high); a Fable Rescue passes high; default: the table in "
                                                      "rimflow/effort.py for its model")
     a.add_argument("--max-s", default=DEFAULT_MAX_S, help="seconds, or none/0 for no wall-time limit (default)")
     a.add_argument("--budget-usd", type=float, default=None,
@@ -3734,7 +3739,7 @@ def main(argv=None):
             return 2
         if args.effort:
             try:
-                EF.checked(args.effort)
+                EF.checked(args.effort, args.model)
             except EF.UnderFloor as e:
                 print("REFUSED: --effort %s: %s" % (args.effort, e))
                 return 2

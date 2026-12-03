@@ -91,6 +91,11 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
 - `~/dev/MandrakeWorkflows/skills/review-sheets/SKILL.md`: the general layer under `rimworld-review-sheets`.
 - `skills/rimworld-content-moderation/SKILL.md`: make contact sheets for keep/cut calls on a mod stack.
 
+## Thinking effort (Fable 5.2 runs only)
+- `skills/effort-high/SKILL.md`, `skills/effort-medium/SKILL.md`, `skills/effort-low/SKILL.md`: a Fable 5.2 run starts at
+  low effort. It raises its own effort for a hard problem with `effort-high` (or `effort-medium`) and goes back with
+  `effort-low`. Rules: `src/RimMandrake/rimflow/roles/conductor.md` §Effort.
+
 ## Landing commits
 - `skills/clone-landing-commits/SKILL.md`: `./publish`, `./sync`, and a clone that reads both ahead and behind.
 
@@ -129,6 +134,9 @@ read the skill by path only.
 | skill | registered |
 |---|---|
 | `clone-landing-commits` | yes |
+| `effort-high` | yes |
+| `effort-low` | yes |
+| `effort-medium` | yes |
 | `generating-rimworld-sprites` | yes |
 | `gravship-layout` | no |
 | `live-debugging-proof-harness` | yes |

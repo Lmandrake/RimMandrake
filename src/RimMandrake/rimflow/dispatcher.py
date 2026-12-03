@@ -234,9 +234,11 @@ RAISE_OBS_NONE = {"ending": lambda seat, sess, cfg: ("window_gone", "unknown"), 
 # the clone), plus `--bg --resume <id>`. Through claude_bounded.sh, never bare claude: the wrapper puts the session in
 # its own memory-capped systemd scope (the 2026-08-14 whole-VM OOM) and so OUT of this oneshot unit's cgroup, which
 # systemd kills when the tick exits.
+# {effort} is the one table's level for {model} (rimflow/effort.py: a Fable window low, an Opus or Sonnet window high),
+# filled in by recover().
 DEFAULT_RECOVER = ["{clone}/src/RimMandrake/Utils/claude_bounded.sh", "--bg", "--resume", "{session_id}",
                    "--dangerously-skip-permissions", "--name", "{name}", "--model", "{model}",
-                   "--effort", EF.level(), "--remote-control", "{name}", "{message}"]
+                   "--effort", "{effort}", "--remote-control", "{name}", "{message}"]
 
 
 # ---------------------------------------------------------------- schedule and state
@@ -1432,7 +1434,8 @@ def sr_apply(sch, apply):
 
 def recover(cfg, session_id, msg, runner=subprocess.run):
     argv = [a.format(claude=claude_exe(), clone=cfg["clone"], session_id=session_id, name=cfg.get("session_name") or "",
-                     model=cfg.get("model") or "sonnet", message=msg) for a in (cfg.get("recover_argv") or DEFAULT_RECOVER)]
+                     model=cfg.get("model") or "sonnet", effort=EF.level(cfg.get("model") or "sonnet"), message=msg)
+            for a in (cfg.get("recover_argv") or DEFAULT_RECOVER)]
     env = claude_env(cfg["seat"])
     try:
         # budget: danger=a hung recovery command holds the Dispatcher's tick; never reached in the 14 days to 2026-11-24; no

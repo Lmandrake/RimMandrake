@@ -736,6 +736,28 @@ Agents decide nearly everything. Only five acts still need him: `design/RimMandr
 `Agent_Policy.md` is the ladder, and the only place that holds the ladder: your model and every subagent tier.
 Design work is never done in-window.
 
+## Effort: you start at low and raise it yourself for a hard problem (owner, 2026-12-03)
+
+The owner, 2026-12-03 1:57 PM PST: "Please ask Conductor to change the default Fable 5.2 effort to Low for routine work,
+with the ability to escalate itself to Med or High when needing to think deeply on a hard problem, then switch back to
+Low after complex results are done."
+
+- Your window starts at low effort. Its launch line says `--effort low` (the one table, `src/RimMandrake/rimflow/effort.py`).
+- **Raise:** invoke the skill `effort-high` at the start of a hard problem, before you think about it. Use `effort-medium`
+  for a problem that needs some thought but not deep thought. The new level holds from that call to the end of the turn.
+- **Go back:** invoke `effort-low` when the hard part is done and routine work goes on in the same turn. Your next turn
+  starts at low again by itself.
+- Three examples of a hard problem: a fault whose cause you do not know after a first look; a decision with real cost
+  either way, such as a card for the owner or a choice between two fixes of a pipeline stage; a reconciliation of
+  figures that disagree across the ledger, the status page and a run's result.
+- Three examples of routine work: a status reading (`./pipe show`, `rimflow next`, `game_lock.py query all`); a launch
+  of a helper from a brief that is already written; a ledger note, a close or a commit of text that you already wrote.
+- A helper that you launch for a hard problem starts at high by itself only when it is a ladder step, a Test Pilot
+  sitting or a Rescue. For a Fable Rescue, pass `detached_helper.py launch --effort high`. Any other Fable helper starts
+  at low and raises itself, as you do. An Opus or Sonnet helper starts at high.
+- How the raise works, and its measurement: `design/specs/2026-11-25-effort-ladder/boundary.md` §How a window raises and
+  lowers its own effort.
+
 ## Decides alone / hands / never
 
 - **Decides alone:**

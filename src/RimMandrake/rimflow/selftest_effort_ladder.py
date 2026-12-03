@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """selftest_effort_ladder: each promise of design/specs/2026-11-25-effort-ladder/boundary.md
-(RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM). Owner by card 2026-11-25: "No medium anywhere";
-"Effort up, then model up"; a Fable run on stuck work: "High".
+(RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM; RIMMANDRAKE_ENACT_FABLE_EFFORT_LOW_BY_DEFAULT_RAISES_ITSELF).
+Owner by card 2026-11-25: "No medium anywhere"; "Effort up, then model up"; a Fable run on stuck work: "High". Owner
+2026-12-03 1:57 PM PST: Fable 5.2 "to Low for routine work, with the ability to escalate itself to Med or High"; the
+Messenger window "to low". Opus and Sonnet keep the floor of high.
 
 Hermetic for the ladder (a temp run-record dir, a temp Conductor log, a fake launch, fake gates and a fake projects
 dir); the tree check reads this repo as ./publish does.
@@ -55,23 +57,118 @@ def raises(f):
 
 
 # ---------------------------------------------------------------- Part 1: the table and the reader
-def t_one_table_floor_high():
-    check("each model reads high", [EF.level(m) for m in ("sonnet", "opus", "claude-fable-5-2", "fable", None)]
-          == ["high"] * 5)
-    check("the table names every tier and a default, all at or over the floor",
+def t_one_table_fable_low_others_high():
+    check("Fable reads low; Opus, Sonnet and the default read high (owner 2026-12-03 1:57 PM PST)",
+          [EF.level(m) for m in ("sonnet", "opus", "claude-fable-5-2", "fable", None)]
+          == ["high", "high", "low", "low", "high"], [EF.level(m) for m in ("sonnet", "opus", "claude-fable-5-2", "fable", None)])
+    check("the table names every tier and a default, each at or over its model's floor",
           {"default", "sonnet", "opus", "fable"} <= set(EF.EFFORT) and not EF.check_table())
-    check("a table with medium in it is refused by name", any("medium" in x for x in EF.check_table({"default": "high",
+    check("a table with medium for Opus is refused by name", any("medium" in x for x in EF.check_table({"default": "high",
                                                                                                     "opus": "medium"})))
-    check("a call at medium or low is refused", raises(lambda: EF.effort_args("opus", "medium"))
+    check("a floor of Opus, Sonnet or the default under high is refused (the card of 2026-11-25 stands for them)",
+          any("floor" in x for x in EF.check_table(floors=dict(EF.FLOORS, sonnet="medium"))))
+    check("a call at medium or low for Opus, Sonnet or no tier is refused",
+          raises(lambda: EF.effort_args("opus", "medium")) and raises(lambda: EF.level("sonnet", "low"))
           and raises(lambda: EF.level(None, "low")) and raises(lambda: EF.level(None, "turbo")))
+    check("a call at low or medium for Fable is taken", EF.level("claude-fable-5-2", "low") == "low"
+          and EF.level("fable", "medium") == "medium")
     check("the argv words", EF.effort_args("opus") == ["--effort", "high"] and EF.effort_args("x", "xhigh") ==
-          ["--effort", "xhigh"])
-    r = subprocess.run([sys.executable, os.path.join(HERE, "effort.py"), "level", "--model", "sonnet"],
-                       capture_output=True, text=True, timeout=time_budget.CALL_S)
-    check("the shell's door prints the level", r.returncode == 0 and r.stdout.strip() == "high", (r.returncode, r.stdout))
+          ["--effort", "xhigh"] and EF.effort_args("claude-fable-5-2") == ["--effort", "low"])
+    outs = []
+    for m in ("sonnet", "claude-fable-5-2"):
+        r = subprocess.run([sys.executable, os.path.join(HERE, "effort.py"), "level", "--model", m],
+                           capture_output=True, text=True, timeout=time_budget.CALL_S)
+        outs.append((r.returncode, r.stdout.strip()))
+    check("the shell's door prints the level", outs == [(0, "high"), (0, "low")], outs)
     check("the ladder's steps: high -> xhigh -> none; sonnet -> opus -> Fable 5.2 by its full name -> none",
           (EF.up("high"), EF.up("xhigh"), EF.model_up("sonnet"), EF.model_up("opus"), EF.model_up("claude-fable-5-2"))
           == ("xhigh", None, "opus", "claude-fable-5-2", None))
+
+
+def t_the_messenger_window_is_low():
+    try:
+        got = (EF.level("sonnet", window="messenger"), EF.effort_args("sonnet", window="messenger"))
+    except Exception as e:      # noqa: BLE001  the parent has no window argument: red, not a crash
+        got = repr(e)
+    check("the Messenger window reads low, a named exception under the Sonnet floor",
+          got == ("low", ["--effort", "low"]), got)
+    try:
+        EF.level("sonnet", window="nowhere")
+        bad = "taken"
+    except EF.UnderFloor as e:
+        bad = str(e)
+    except Exception as e:      # noqa: BLE001
+        bad = repr(e)
+    check("a window that the table does not name is refused by name", "nowhere" in bad and bad != "taken", bad)
+    r = subprocess.run([sys.executable, os.path.join(HERE, "effort.py"), "level", "--model", "sonnet", "--window",
+                        "messenger"], capture_output=True, text=True, timeout=time_budget.CALL_S)
+    check("the shell's door takes --window", (r.returncode, r.stdout.strip()) == (0, "low"), (r.returncode, r.stdout,
+                                                                                           r.stderr[-300:]))
+
+
+def t_a_hard_fable_run_starts_high():
+    try:
+        got = [EF.level(m, hard=True) for m in ("claude-fable-5-2", "opus", "sonnet")]
+    except Exception as e:      # noqa: BLE001
+        got = repr(e)
+    check("a hard run reads at least high on every model", got == ["high", "high", "high"], got)
+    rec = {"clone": TMP, "unit": "rm-detached-x", "seat": "BENCH", "item": "X", "model": "claude-fable-5-2",
+           "max_s": None, "budget_usd": 0.0, "out": "/dev/null", "err": "/dev/null", "state": STATE}
+    try:
+        plain, pilot = DH.effort_of(rec), DH.effort_of(dict(rec, env={DH.AGENT_ENV: "rm-testpilot"}))
+    except Exception as e:      # noqa: BLE001
+        plain, pilot = repr(e), None
+    check("a Fable run with no hard mark states low; a Test Pilot sitting states high", (plain, pilot) == ("low", "high"),
+          (plain, pilot))
+
+
+def t_the_window_launch_lines_state_their_level():
+    import install_wt_seat_profiles as W
+    import seat_restart as SR
+    import dispatcher as DP
+
+    def eff(words):
+        words = list(words)
+        return words[words.index("--effort") + 1] if "--effort" in words else None
+    try:
+        tiles = {s: eff(W.launch_line(s).split()) for s in ("BENCH", "MESSENGER", "HESTIA")}
+    except Exception as e:      # noqa: BLE001  the parent has no launch_line: red, not a crash
+        tiles = repr(e)
+    check("the tile lines: Conductor low, Messenger low, an Opus tile high",
+          tiles == {"BENCH": "low", "MESSENGER": "low", "HESTIA": "high"}, tiles)
+    cfg = {"session_name": "CONDUCTOR", "clone": TMP, "model": "fable", "kind": "conductor"}
+    with patch.object(SR, "hard_stop_reason", lambda: None):
+        argv = SR.relaunch_argv("BENCH", cfg)
+    check("the Conductor's in-tile relaunch carries --effort low", eff(argv) == "low", argv)
+    seen = []
+    DP.recover({"clone": TMP, "seat": "BENCH", "session_name": "CONDUCTOR", "model": "claude-fable-5-2"}, SID, "wake",
+               runner=lambda argv, **k: seen.append(argv) or subprocess.CompletedProcess(argv, 0, "", ""))
+    check("the Dispatcher's recovery of a Fable window carries --effort low", seen and eff(seen[0]) == "low", seen)
+    seen.clear()
+    DP.recover({"clone": TMP, "seat": "X", "session_name": "X", "model": "opus"}, SID, "wake",
+               runner=lambda argv, **k: seen.append(argv) or subprocess.CompletedProcess(argv, 0, "", ""))
+    check("the Dispatcher's recovery of an Opus window carries --effort high", seen and eff(seen[0]) == "high", seen)
+
+
+SKILLS = os.path.join(LP.ROOT, "skills")
+
+
+def t_the_effort_skills_set_their_level():
+    for lvl in ("high", "medium", "low"):
+        name = "effort-" + lvl
+        path = os.path.join(SKILLS, name, "SKILL.md")
+        try:
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+        except OSError as e:
+            check("%s exists" % name, False, e)
+            continue
+        fm = text.split("---", 2)[1] if text.startswith("---") else ""
+        m = re.search(r"^effort:\s*(\S+)\s*$", fm, re.M)
+        check("%s sets effort: %s in its frontmatter" % (name, lvl), bool(m) and m.group(1) == lvl, fm)
+        check("%s names its use: Fable 5.2 runs only" % name, "Fable 5.2" in fm and "only" in fm, fm)
+        link = os.path.join(LP.ROOT, ".claude", "skills", name, "SKILL.md")
+        check("%s is linked in .claude/skills" % name, os.path.isfile(link), link)
 
 
 def pyv(src):
@@ -133,7 +230,7 @@ def t_the_detached_record_keeps_effort():
     argv = DH.launch_argv(dict(rec, effort="xhigh"), "go", "/bin/true")
     check("the run's command carries the record's effort", "--effort xhigh" in " ".join(argv), argv)
     check("a record with no effort takes the table's", "--effort high" in " ".join(DH.launch_argv(rec, "go", "/bin/true"))
-          and DH.effort_of(rec) == "high")
+          and DH.effort_of(rec) == "high" and DH.effort_of(dict(rec, model="claude-fable-5-2")) == "low")
     got = []
     real = DH.launch
     DH.launch = lambda *a, **k: (got.append(k) or (0, "DETACHED rm-detached-fake"))
@@ -374,7 +471,9 @@ def t_a_ladder_step_spends_no_counted_run():
 
 
 def main():
-    for t in (t_one_table_floor_high, t_a_launch_without_effort_is_red, t_every_launch_in_this_tree_states_effort,
+    for t in (t_one_table_fable_low_others_high, t_the_messenger_window_is_low, t_a_hard_fable_run_starts_high,
+              t_the_window_launch_lines_state_their_level, t_the_effort_skills_set_their_level,
+              t_a_launch_without_effort_is_red, t_every_launch_in_this_tree_states_effort,
               t_the_detached_record_keeps_effort, t_the_one_launcher_adds_a_forgotten_effort,
               t_a_refused_set_down_is_stuck, t_a_stuck_worker_climbs_effort_first,
               t_then_a_higher_model_fresh_from_the_note,

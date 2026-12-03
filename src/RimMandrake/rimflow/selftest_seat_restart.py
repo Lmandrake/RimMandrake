@@ -331,7 +331,8 @@ def test_relaunch_argv():
           "a FRESH interactive window: no --resume, no --bg, no -p, no /login")
     check("seat_restart.py wake --seat FOUNDRY" in argv[-1], "the first prompt runs the wake read (%s)" % argv[-1])
     import install_wt_seat_profiles as W
-    launch = W.LAUNCH.format(script=W.BOUNDED.format(home=CLONE), label="AGENT_FOUNDRY", model="sonnet")
+    launch = W.LAUNCH.format(script=W.BOUNDED.format(home=CLONE), label="AGENT_FOUNDRY", model="sonnet",
+                             effort=W.EF.level("sonnet"))
     launch = [x.replace("'AGENT_FOUNDRY'", "AGENT FOUNDRY") for x in launch.split()]
     check(argv[:-1] == launch, "relaunch argv is the WT profile's own LAUNCH line + the prompt (%s vs %s)"
           % (argv[:-1], launch))
@@ -1529,7 +1530,8 @@ def test_g1_bench_relaunch_argv_is_the_conductor_wake():
           and argv[argv.index("--model") + 1] == "fable",
           "G1 BENCH relaunch: --name/--remote-control CONDUCTOR, --model fable (%s)" % argv[:-1])
     import install_wt_seat_profiles as W
-    launch = W.LAUNCH.format(script=W.BOUNDED.format(home=BCLONE), label="CONDUCTOR", model="fable")
+    launch = W.LAUNCH.format(script=W.BOUNDED.format(home=BCLONE), label="CONDUCTOR", model="fable",
+                             effort=W.EF.level("fable"))
     launch = [x.strip("'") for x in launch.split()]
     check(argv[:-1] == launch, "G1 BENCH relaunch argv is the WT profile's own LAUNCH line (%s vs %s)" % (argv[:-1], launch))
     p = argv[-1]

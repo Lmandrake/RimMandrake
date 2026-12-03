@@ -408,9 +408,9 @@ def ladder_step(rec, why):
         return {"step": "effort", "model": model, "effort": nxt,
                 "why": "%s: effort up, %s -> %s, same model %s" % (why, cur, nxt, model)}
     m2 = EF.model_up(model)
-    return {"step": "model", "model": m2, "effort": EF.level(m2),
-            "why": "%s at %s: model up, %s -> %s at %s, fresh from its progress record" % (why, cur, model, m2,
-                                                                                         EF.level(m2))}
+    lvl = EF.level(m2, hard=True)       # stuck work is a hard problem by definition: Fable 5.2 starts at high here
+    return {"step": "model", "model": m2, "effort": lvl,
+            "why": "%s at %s: model up, %s -> %s at %s, fresh from its progress record" % (why, cur, model, m2, lvl)}
 
 
 def raise_first(rec, p, now, log_path=None, root=None):

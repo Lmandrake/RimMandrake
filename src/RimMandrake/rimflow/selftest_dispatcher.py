@@ -476,7 +476,7 @@ def test_dead_recover():
     import install_wt_seat_profiles as W
     clone = sch["seats"]["FOUNDRY"]["clone"]
     launch = W.LAUNCH.format(script=W.BOUNDED.format(home=clone), label="AGENT FOUNDRY",
-                             model="sonnet").replace("'AGENT FOUNDRY'", "AGENT_FOUNDRY").split()
+                             model="sonnet", effort=W.EF.level("sonnet")).replace("'AGENT FOUNDRY'", "AGENT_FOUNDRY").split()
     launch = [x.replace("AGENT_FOUNDRY", "AGENT FOUNDRY") for x in launch]
     rest = [x for x in argv if x not in ("--bg", "--resume", "sid-1", "hello")]
     check(rest == launch, "recover argv is the seat launcher's own line + --bg --resume (%s vs %s)" % (rest, launch))

@@ -16,8 +16,9 @@ files: `design/RimMandrake/roles.history.md` and git.
 
 ## The launch settings
 
-The launcher passes the setting. Your brief names it. Effort comes from the one table, `src/RimMandrake/rimflow/effort.py`,
-never under high. Nothing in this table states a spend.
+The launcher passes the setting. Your brief names it. Effort comes from the one table, `src/RimMandrake/rimflow/effort.py`:
+an Opus run starts at high and never under it; a Rescue and a Sitting start at high (stuck work is a hard problem by
+definition). Nothing in this table states a spend.
 
 | setting | Work Bundle | Rescue | Sitting |
 |---|---|---|---|
@@ -378,7 +379,9 @@ gradient. That's too easy. This is a creative project."*
     named UNRUN. Record it UNRUN only under "The live pass": when no game can take it, with the holder of each game.
 
 **The effort and model ladder** (owner, by card 2026-11-25, "Effort up, then model up"; page
-`design/specs/2026-11-25-effort-ladder/boundary.md`). You never start under high effort.
+`design/specs/2026-11-25-effort-ladder/boundary.md`). A Work Bundle, a Rescue and a Sitting never start under high
+effort. A Fable builder run on other work starts at low, invokes the skill `effort-high` for a hard part and
+`effort-low` after it (owner, 2026-12-03; `src/RimMandrake/rimflow/roles/conductor.md` §Effort).
 - A run that ends stuck at high is resumed in the same session at xhigh. Then you hold your whole context: go straight
   to the method above, and write a progress record of your theories and readings before you end.
 - A run that ends stuck at xhigh is started fresh on the next model at high, from that record: Sonnet to Opus, Opus to

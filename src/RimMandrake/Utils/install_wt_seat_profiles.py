@@ -144,9 +144,11 @@ DISTRO = "Ubuntu"
 # flag takes an OPTIONAL name (`--remote-control [name]`), so it is given the label
 # explicitly — a bare `--remote-control` followed by another token could swallow
 # it as the name. The standalone server is the separate SERVER tile below.
+# {effort} is the tile's own level from the one effort table (rimflow/effort.py, seat_effort below): the Conductor's
+# Fable window low, the Messenger low (a named window), an Opus tile high (owner 2026-12-03 1:57 PM PST).
 LAUNCH = ("{script} "
-          "--dangerously-skip-permissions --name '{label}' --model {model} --effort EFFORT_LEVEL "
-          "--remote-control '{label}'").replace("EFFORT_LEVEL", EF.level())    # the one effort table (rimflow/effort.py)
+          "--dangerously-skip-permissions --name '{label}' --model {model} --effort {effort} "
+          "--remote-control '{label}'")
 
 # 🔴 THE TWO SEATS LAUNCH WITH A FIRST PROMPT — owner, 2026-10-28 14:13 PDT: "Why did we not start up bench or
 # foundry upon wake? The agents reappered but static. ... Then let's fix the wake ritual to start the agent."
@@ -358,9 +360,26 @@ def seat_model(seat):
 _RL_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow")
 
 
+def seat_effort(seat):
+    """-> the `--effort` level of a Claude tile: its named window's level (effort.WINDOWS, by the tile's lower-case
+    name), else its model tier's (Fable low, Opus and Sonnet high)."""
+    window = seat.lower() if seat.lower() in EF.WINDOWS else None
+    return EF.level(SEATS[seat][1], window=window)
+
+
+def launch_line(seat, script=None):
+    """-> the tile's LAUNCH line with its own model, label and effort filled in (no first prompt, no loop wrapper)."""
+    home = SEATS[seat][3]
+    home_wsl = (home if home else SEAT_CLONES[seat])[0]
+    if script is None:
+        script = BOUNDED.format(home=home_wsl) if not home else SHARED_BOUNDED
+    return LAUNCH.format(script=script, label=session_name_for(seat), model=seat_model(seat), effort=seat_effort(seat))
+
+
 def build(seat):
     colour, _, _, home, cmd = SEATS[seat]
     model = seat_model(seat)
+    effort = seat_effort(seat) if model is not None else None
     home_wsl, home_win = home if home else SEAT_CLONES[seat]
     # A seat runs its own clone's wrapper; every other Claude tile runs BENCH's.
     script = BOUNDED.format(home=home_wsl) if not home else SHARED_BOUNDED
@@ -380,7 +399,7 @@ def build(seat):
     elif seat in LOOP_TILES:
         # the first launch makes the home (it lives outside the repo; messenger_loop.sh writes what is in it)
         inner = (f"mkdir -p {home_wsl} && cd {home_wsl} && export MESSENGER_HOME={home_wsl} && {LOOP_TILES[seat]} "
-                 f"{LAUNCH.format(script=script, label=label, model=model)}")
+                 f"{LAUNCH.format(script=script, label=label, model=model, effort=effort)}")
     elif seat in restart_seats():
         # seat_restart (FOUNDRY_CONTEXT_BUILD_FRESH_PER_TICKET): seat_loop.sh runs the same LAUNCH line and, when the
         # Dispatcher kills the window for a fresh-per-ticket restart, relaunches it in THIS tile; any other exit drops
@@ -389,12 +408,12 @@ def build(seat):
         # TIME); only a doorbell seat's first launch ends its turn to arm the doorbell.
         first = WAKE_PROMPT[seat] if seat in OWN_WAKE else RESTART_WAKE_PROMPT.format(seat=seat)
         inner = (f"cd {home_wsl} && export AGENT_SEAT={seat} && {home_wsl}/src/RimMandrake/Utils/seat_loop.sh {seat} "
-                 f"{LAUNCH.format(script=script, label=label, model=model)} '{first}'")
+                 f"{LAUNCH.format(script=script, label=label, model=model, effort=effort)} '{first}'")
     else:
         export = "" if home else f"export AGENT_SEAT={seat} && "
         first = f" '{WAKE_PROMPT[seat]}'" if seat in WAKE_PROMPT else ""
         inner = (f"cd {home_wsl} && {export}"
-                 f"{LAUNCH.format(script=script, label=label, model=model)}{first}{SHELL_TAIL}")
+                 f"{LAUNCH.format(script=script, label=label, model=model, effort=effort)}{first}{SHELL_TAIL}")
     profile = {
         "guid": seat_guid(seat),
         "name": tile_name_for(seat),
