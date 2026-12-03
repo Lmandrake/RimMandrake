@@ -82,8 +82,10 @@ def t_a_newly_locked_version_reads_its_line_from_the_finished_record():
     spend line from that record, not stage_ceiling_tokens."""
     root = tempfile.mkdtemp(prefix="sl_accept_", dir=_T)
     finished(root, "Done", 10, [row("offline_build", 30_000_000, "u1"), row("in_game", 50_000_000, "u2")])
-    locked(root, "Fresh", 18)
-    st = {"mods": {}}
+    locked(root, "Fresh", 18, version="0.2.0")
+    C.set_limit("Fresh", PC.SPEND_RES["blind_challenge"], 75_000_000, "the previous version's spend line",
+                idem="spendline:Fresh@0.1.0:blind_challenge", now=NOW - 5)
+    st = {"mods": {"Fresh": {SL.STATE_KEY: {"version": "0.1.0"}}}}
     said = MD.size_spend_lines(root, dict(CFG, advancing=["Fresh"]), st, NOW)     # the tick's step
     _spent, line = MD.stage_spend(CFG, "Fresh", "offline_build", 0)
     _s2, ig = MD.stage_spend(CFG, "Fresh", "in_game", 0)
