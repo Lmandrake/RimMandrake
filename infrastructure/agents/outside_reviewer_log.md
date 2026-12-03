@@ -1837,3 +1837,10 @@ Outcome: CLEAN
 - what: Read `selftest_storeroom_pit_proof.py` and `proof/storeroom_pit_proof.py` whole. Verified the selftest isolates cwd and `sys.path` in a temporary directory, proves a bare `--out evidence.json` path writes the `SETTINGS_SNAPSHOT` `UNMEASURED` verdict and exits 1 without `FileNotFoundError`, and proves `restore_player_settings` reports an empty `{}` bridge reply as failed (`["enabled"]`). Ran `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/ExplosiveKnockback/selftest_storeroom_pit_proof.py` (`PASS bare output and empty restore reply`, rc 0). Marked clean.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_38187496E3_WITH_FRESH_EYES   2026-12-03 00:56 PST
+- files: src/RimMandrake/Utils/remake/selftest_geo_landmarks.py, src/RimMandrake/Utils/art_eval/selftest_round_series.py, src/RimMandrake/Utils/selftest_sekkulaath_rising_note_check.py
+- result: CLEAN
+- what: Read all three selftests whole against `geo_landmarks.py`, `round_series.py`, and `sekkulaath_rising_note_check.py` (none has its own boundary page). Verified `excluded_tiles_preserve_output` checks that an all-excluded `author` run refuses before replacing the frozen tile list (`SELFTEST PASS`, `PASS an all-excluded author run...`; `g.main(["check"])` returns 1 only on the pre-existing dropped `BIOME_STONES_DESIGN_BASALT_JOINS_THE_BAND` content row in `geo_landmarks.csv`), `selftest_round_series.py` passes (`all ok`, rc 0) including single-snapshot `add_stop`, and `selftest_sekkulaath_rising_note_check.py` passes (`PASS selftest_sekkulaath_rising_note_check`, rc 0) including POSIX ERE `in_src` and empty-text `event_list_defects`. Marked all three clean.
+- landed: main
+- machine: nothing
