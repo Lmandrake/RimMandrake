@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import sys
 import tempfile
 from types import SimpleNamespace
 from unittest.mock import call, patch
@@ -58,6 +59,10 @@ def writing_site(path):
 def t_ticking(d):
     write(d, HB)
     read(d, "ticking", "recent tick progress")
+    write(d, dict(HB, watchdogMono=3600.0, lastTickMono=3600.004))
+    read(d, "ticking", "a tick recorded between Loop reading Now and WriteHeartbeat reading _lastTickChange")
+    write(d, dict(HB, watchdogMono=3600.0, lastTickMono=3660.0))
+    read(d, "could_not_look", "a corrupt far-future lastTickMono must not read ticking")
     write(d, dict(HB, lastTickMono=0))
     read(d, "could_not_look", "an unpaused map with no recent tick progress")
     assert 'lastTickMono' in writing_site("JawaBenchTpsWatchdog.cs"), "the disk writer does not publish tick progress"
@@ -94,8 +99,9 @@ def t_ordinary_stop_matches_parent():
         b"  --despite-hold DESPITE\n                        act on a held game on purpose: why\n"
         b"  --wait-s WAIT_S       wait up to this long for the process to be gone (0: do\n"
         b"                        not wait)\n")
+    ellipsis = b"\n                        ..." if sys.version_info >= (3, 12) else b" ..."
     unknown = (b"usage: game_instance.py [-h]\n"
-               b"                        {env,pid,prepare,install,launch,stop,status,free,leftovers} ...\n"
+               b"                        {env,pid,prepare,install,launch,stop,status,free,leftovers}" + ellipsis + b"\n"
                b"game_instance.py: error: unrecognized arguments: --b\n")
     with patch.dict(os.environ, COLUMNS="80", NO_COLOR="1", RM_GAME_INSTANCE="a"), \
          patch.object(W, "confirm", return_value=(W.Reading("paused", "fake reading"), False)) as confirm, \
@@ -179,6 +185,10 @@ def t_frames_stopped(d):
 def t_frame_exceptions(d):
     write(d, dict(HB, frames=2100, frameFaultStreak=1, frameFaultSinceMono=3599))
     read(d, "ticking", "an isolated throwing frame is not an exception on every frame")
+    write(d, dict(HB, watchdogMono=3600.0, frames=2100, frameFaultStreak=1, frameFaultSinceMono=3600.004))
+    read(d, "ticking", "a throwing frame recorded just after watchdogMono was sampled is not missing timing")
+    write(d, dict(HB, watchdogMono=3600.0, frames=2100, frameFaultStreak=1, frameFaultSinceMono=3660.0))
+    read(d, "could_not_look", "a corrupt far-future frameFaultSinceMono reads could_not_look")
     write(d, dict(HB, frames=2100, frameFaultStreak=100, frameFaultSinceMono=3590))
     first = read(d, "frame_exceptions", "every completed frame has thrown since the last good one")
     for streak, expected in ((150, True), (2, False)):

@@ -90,7 +90,7 @@ def _state(hb):
         return "could_not_look", "no recent completed frame (main thread silent %.1fs)" % silent
     if hb["frameFaultStreak"]:
         since = hb.get("frameFaultSinceMono")
-        if not _number(since) or since > hb["watchdogMono"]:
+        if not _number(since) or since - hb["watchdogMono"] > HB_FRESH_SECONDS:
             return "could_not_look", "missing frame exception timing"
         if hb["frameFaultStreak"] > 1 and hb["watchdogMono"] - since >= CADENCE_S:
             return "frame_exceptions", "%d consecutive throwing frames" % hb["frameFaultStreak"]
@@ -99,7 +99,7 @@ def _state(hb):
     if paused is True:
         return "paused", "paused at tick %d" % hb["ticksGame"]
     last = hb.get("lastTickMono")
-    if paused is False and _number(last) and 0 <= hb["watchdogMono"] - last <= HB_FRESH_SECONDS:
+    if paused is False and _number(last) and -HB_FRESH_SECONDS <= hb["watchdogMono"] - last <= HB_FRESH_SECONDS:
         return "ticking", "recent progress, tick %d" % hb["ticksGame"]
     return "could_not_look", "no pause or recent tick progress at tick %d" % hb["ticksGame"]
 
