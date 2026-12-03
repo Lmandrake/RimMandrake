@@ -1424,7 +1424,7 @@ def commanded(plan, f) -> bool:
 
 # Post-switch rescue cooldown (F3, RIMMANDRAKE_STOP_ACCOUNT_PLAN_DOUBLE_SWITCH_FIVE_SEQUENCES_SIM_FOUND):
 # hold non-urgent rescue switches for 1 h after a switch so fleet caches are not wiped twice inside an hour.
-RESCUE_COOLDOWN_S = 3600
+RESCUE_COOLDOWN_S = 3600   # budget: danger=a second rescue switch inside an hour wipes the fleet's caches twice (62 such doubles in the 1,440-scenario grid); ends no work: the rescue waits, and ./acct switch goes at once
 RESCUE_URGENT_H = 2.0
 
 
