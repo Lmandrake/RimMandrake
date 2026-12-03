@@ -165,6 +165,71 @@ def t_a_commit_that_did_not_land_is_refused(root, *, lands, already_upstream=Fal
         assert "PUBLISHED" not in output.getvalue(), output.getvalue()
 
 
+def t_head_moved_during_checks_refuses_before_land(root):
+    """If another writer moves HEAD during door_checks, publish refuses before land() can push the unchecked HEAD."""
+    work, log, base, local, upstream = histories(root, "design/rules.md", whole_tree=False, conflict=False)
+    git(work, "update-ref", "HEAD", local, base)
+    write(work, "unchecked.txt", "peer unchecked commit\n")
+    rogue = snapshot(work, "rogue commit", base)
+    git(work, "reset", "-q", "--hard", local)
+
+    real_door = P.door_checks
+
+    def switch_during_checks(*args, **kwargs):
+        real_door(*args, **kwargs)
+        git(work, "update-ref", "HEAD", rogue)
+
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output), patch.object(P, "door_checks", side_effect=switch_during_checks), \
+            patch.object(P, "land", side_effect=AssertionError("unchecked HEAD reached land()")) as land:
+        try:
+            P.publish(str(work), [], None)
+        except P.Refuse as error:
+            reason = str(error)
+        else:
+            raise AssertionError("moved HEAD was not refused before land()")
+    land.assert_not_called()
+    assert "HEAD moved" in reason and local[:12] in reason and rogue[:12] in reason, reason
+    assert "PUBLISHED" not in output.getvalue(), output.getvalue()
+
+
+def t_already_upstream_with_later_edit_is_not_falsely_refused(root):
+    """When our commit is already on origin under another message and a later origin commit edits the same file (or
+    appends to a merge=union shard), replay() drops ours as already upstream and _carries_commit must not refuse."""
+    work, _log, base, _local, _upstream = histories(root, "design/rules.md", whole_tree=False, conflict=False)
+    origin = root / "origin"
+    write(origin, ".gitattributes", "shard.jsonl merge=union\n")
+    write(origin, "shard.jsonl", "line0\n")
+    write(origin, "design/rules.md", "line1\nline2\nline3\n")
+    b0 = snapshot(origin, "b0")
+    git(origin, "update-ref", "HEAD", b0)
+    git(work, "fetch", "-q", "origin")
+    git(work, "reset", "-q", "--hard", b0)
+
+    # Case 1: union shard where origin already holds our line plus a newer line.
+    write(origin, "shard.jsonl", "line0\nours\npeer\n")
+    u1 = snapshot(origin, "landed via ledger door", b0)
+    git(origin, "update-ref", "HEAD", u1)
+    output = io.StringIO()
+    write(work, "shard.jsonl", "line0\nours\n")
+    with contextlib.redirect_stdout(output):
+        sha1 = P.publish(str(work), ["shard.jsonl"], "append ours")
+    assert sha1 == u1 and "PUBLISHED " + u1 in output.getvalue(), output.getvalue()
+
+    # Case 2: landed_twin on an ordinary file followed by a later upstream edit to another part of that file.
+    git(work, "reset", "-q", "--hard", u1)
+    write(origin, "design/rules.md", "line1-ours\nline2\nline3\n")
+    twin = snapshot(origin, "same edit, other session trailer", u1)
+    write(origin, "design/rules.md", "line1-ours\nline2\nline3-later\n")
+    u2 = snapshot(origin, "later edit to rules.md", twin)
+    git(origin, "update-ref", "HEAD", u2)
+    write(work, "design/rules.md", "line1-ours\nline2\nline3\n")
+    output2 = io.StringIO()
+    with contextlib.redirect_stdout(output2):
+        sha2 = P.publish(str(work), ["design/rules.md"], "our edit to line1")
+    assert sha2 == u2 and "PUBLISHED " + u2 in output2.getvalue(), output2.getvalue()
+
+
 def main():
     failures = []
     with tempfile.TemporaryDirectory(dir="/tmp", prefix="publish-conflict-first-") as tmp:
@@ -187,6 +252,8 @@ def main():
             ("landed", lambda case: t_a_commit_that_did_not_land_is_refused(case, lands=True)),
             ("already-upstream", lambda case: t_a_commit_that_did_not_land_is_refused(case, lands=True,
                                                                                      already_upstream=True)),
+            ("head-moved", t_head_moved_during_checks_refuses_before_land),
+            ("already-upstream-later-edit", t_already_upstream_with_later_edit_is_not_falsely_refused),
         ):
             case = root / name
             case.mkdir()
