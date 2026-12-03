@@ -51,6 +51,8 @@ def _unfilter(raw, pos, w, h, channels, path):
     out = bytearray(h * stride)
     prev = bytearray(stride)
     for y in range(h):
+        if pos + 1 + stride > len(raw):
+            raise PngError("%s: truncated image data" % path)
         filt = raw[pos]; pos += 1
         line = bytearray(raw[pos:pos + stride]); pos += stride
         if filt == 1:
@@ -80,20 +82,26 @@ def _unfilter(raw, pos, w, h, channels, path):
 
 def read_png(path):
     """Return (width, height, bytearray of RGBA) for an 8-bit PNG."""
-    data = open(path, "rb").read()
-    if data[:8] != b"\x89PNG\r\n\x1a\x1a"[:1] + b"PNG\r\n\x1a\n":
-        if data[:8] != b"\x89PNG\r\n\x1a\n":
-            raise PngError("%s: not a PNG" % path)
-    pos, idat, plte, trns = 8, b"", None, None
+    with open(path, "rb") as f:
+        data = f.read()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise PngError("%s: not a PNG" % path)
+    pos, idat_parts, plte, trns = 8, [], None, None
     w = h = bitdepth = colortype = interlace = None
     while pos < len(data):
+        if pos + 8 > len(data):
+            raise PngError("%s: truncated PNG chunk header" % path)
         (length,) = struct.unpack(">I", data[pos:pos + 4])
         ctype = data[pos + 4:pos + 8]
+        if pos + 12 + length > len(data):
+            raise PngError("%s: truncated %r chunk" % (path, ctype))
         chunk = data[pos + 8:pos + 8 + length]
         if ctype == b"IHDR":
+            if length != 13:
+                raise PngError("%s: invalid IHDR length %d" % (path, length))
             w, h, bitdepth, colortype, _, _, interlace = struct.unpack(">IIBBBBB", chunk)
         elif ctype == b"IDAT":
-            idat += chunk
+            idat_parts.append(chunk)
         elif ctype == b"PLTE":
             plte = chunk
         elif ctype == b"tRNS":
@@ -101,11 +109,23 @@ def read_png(path):
         elif ctype == b"IEND":
             break
         pos += 12 + length
+    if w is None or h is None or bitdepth is None:
+        raise PngError("%s: missing IHDR chunk" % path)
+    if w == 0 or h == 0:
+        raise PngError("%s: invalid image dimensions %dx%d" % (path, w, h))
     if bitdepth != 8:
         raise PngError("%s: %d-bit PNG; only 8-bit is supported" % (path, bitdepth))
 
-    channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[colortype]
-    raw = zlib.decompress(idat)
+    channels_map = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
+    if colortype not in channels_map:
+        raise PngError("%s: unsupported colour type %d" % (path, colortype))
+    if colortype == 3 and plte is None:
+        raise PngError("%s: palette PNG missing PLTE chunk" % path)
+    channels = channels_map[colortype]
+    try:
+        raw = zlib.decompress(b"".join(idat_parts))
+    except zlib.error as exc:
+        raise PngError("%s: corrupt IDAT stream: %s" % (path, exc)) from exc
 
     if not interlace:
         out = _unfilter(raw, 0, w, h, channels, path)[0]
@@ -132,19 +152,25 @@ def read_png(path):
                     d = (dy * w + dx) * channels
                     out[d:d + channels] = sub[s:s + channels]
 
+    trns_grey = struct.unpack(">H", trns[:2])[0] if (colortype == 0 and trns and len(trns) >= 2) else None
+    trns_rgb = struct.unpack(">HHH", trns[:6]) if (colortype == 2 and trns and len(trns) >= 6) else None
     rgba = bytearray(w * h * 4)
     for i in range(w * h):
         px = out[i * channels:(i + 1) * channels]
         if colortype == 6:
             r, g, b, a = px
         elif colortype == 2:
-            r, g, b = px; a = 255
+            r, g, b = px
+            a = 0 if (trns_rgb is not None and (r, g, b) == trns_rgb) else 255
         elif colortype == 0:
-            r = g = b = px[0]; a = 255
+            r = g = b = px[0]
+            a = 0 if (trns_grey is not None and px[0] == trns_grey) else 255
         elif colortype == 4:
             r = g = b = px[0]; a = px[1]
         else:
             idx = px[0]
+            if idx * 3 + 3 > len(plte):
+                raise PngError("%s: palette index %d out of range" % (path, idx))
             r, g, b = plte[idx * 3:idx * 3 + 3]
             a = trns[idx] if (trns and idx < len(trns)) else 255
         rgba[i * 4:i * 4 + 4] = bytes((r, g, b, a))
@@ -164,7 +190,8 @@ def write_png(path, w, h, rgb):
            + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
            + chunk(b"IDAT", zlib.compress(raw, 6))
            + chunk(b"IEND", b""))
-    open(path, "wb").write(png)
+    with open(path, "wb") as f:
+        f.write(png)
 
 
 def write_rgba(path, w, h, rgba):
@@ -180,7 +207,8 @@ def write_rgba(path, w, h, rgba):
            + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
            + chunk(b"IDAT", zlib.compress(raw, 9))
            + chunk(b"IEND", b""))
-    open(path, "wb").write(png)
+    with open(path, "wb") as f:
+        f.write(png)
 
 
 def resize_rgba(w, h, rgba, nw, nh):
@@ -308,6 +336,8 @@ def paste(canvas, cw, ox, oy, tw, th, rgba):
 
 def contact_sheet(paths, out_path, cell=256, cols=4):
     """Tile images onto one reviewable sheet. Missing files render as an X."""
+    if not paths:
+        raise PngError("contact_sheet requires at least one image path")
     rows = (len(paths) + cols - 1) // cols
     W, H = cols * cell, rows * cell
     canvas = checkerboard(W, H)
