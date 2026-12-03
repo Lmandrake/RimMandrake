@@ -3267,6 +3267,27 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None):
     and item. -> rc: 0 started, 2 refused (one is a live run on the item, here or on a host: ONE_RUN), 5 could not look,
     else the host's rc. Held under the item's clone lock from the record read to this machine's record of the run, as a
     launch here holds it from its holder check to its record: so a launch here and one on a host never both start."""
+    bad_env = [k for k in (env or {}) if not re.match(r"^RM_[A-Z0-9_]+$", str(k))]
+    if bad_env:
+        print("REFUSED: --env takes RM_ variables only, not %s" % ", ".join(bad_env))
+        return 2
+    if getattr(args, "resume", None):
+        print("REFUSED: --resume %s cannot run with --host %s (the session transcript is on this machine; "
+              "omit --host to resume here, or omit --resume to start fresh on %s)"
+              % (args.resume, args.host, args.host))
+        return 2
+    if getattr(args, "clone", None):
+        print("REFUSED: --clone %s cannot run with --host %s (a host run uses its own clone on %s; "
+              "omit --host to use this clone here, or publish and omit --clone)"
+              % (args.clone, args.host, args.host))
+        return 2
+    if getattr(args, "budget_usd", None) is None:
+        print("REFUSED: a spend cap is required: --budget-usd <USD> sized to this job, or --budget-usd 0 for "
+              "none; there is no default (design/specs/2026-11-19-launch-spend-cap/boundary.md)")
+        return 2
+    if args.budget_usd < 0:
+        print("REFUSED: --budget-usd %g is negative (0 = no cap)" % args.budget_usd)
+        return 2
     dest = os.path.join(pool_root(), "clones", args.item + ".det")
     try:
         with clone_lock(dest):
@@ -3609,6 +3630,12 @@ def main(argv=None):
                 brief = fh.read()
         env = env_of(args)
         bad = [k for k in env if not re.match(r"^RM_[A-Z0-9_]+$", k)]
+        if bad:
+            print("REFUSED: --env takes RM_ variables only, not %s" % ", ".join(bad))
+            return 2
+        if args.budget_usd is not None and args.budget_usd < 0:
+            print("REFUSED: --budget-usd %g is negative (0 = no cap)" % args.budget_usd)
+            return 2
         if args.effort:
             try:
                 EF.checked(args.effort)
