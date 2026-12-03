@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -486,8 +487,25 @@ def test_wsl_calls_pass_no_shell():
     cmd = seen[0]
     must(cmd[:4] == ["wsl.exe", "-d", "Ubuntu", "--exec"], "the WSL call goes through the login shell: %s" % cmd[:5])
     must(cmd[4:7] == ["git", "-C", "/home/me/clone"] and cmd[-1] == spec, "git or its arguments changed on the way: %s" % cmd)
-    must(scene_world._wsl("Ubuntu", "python3", "x (y)")[:5] == ["wsl.exe", "-d", "Ubuntu", "--exec", "python3"],
-         "the lock holder's WSL call goes through the login shell")
+    purpose = "scene.open two words (test)"
+    script = "/mnt/d/clone/src/RimMandrake/rimflow/game_lock.py"
+    lock = SimpleNamespace(query=lambda *_a, **_kw: {"state": "FREE", "code": 0},
+                           driver_lock=SimpleNamespace(_wsl_distro=lambda: "Ubuntu"))
+    guard = SimpleNamespace(ENV_GEN="RM_SCENE_TEST_GENERATION")
+    holder = SimpleNamespace(stderr=io.StringIO("held for %s (gen 12)\n" % purpose))
+    with patch.object(scene_world.os, "name", "nt"), \
+         patch.object(scene_world, "RIMFLOW", r"D:\clone\src\RimMandrake\rimflow"), \
+         patch.object(scene_world, "_import", side_effect=[lock, guard]), \
+         patch.dict(os.environ), \
+         patch.object(scene_world.subprocess, "run", return_value=SimpleNamespace(stdout=script + "\n")) as convert, \
+         patch.object(scene_world.subprocess, "Popen", return_value=holder) as launch:
+        result = scene_world.RealWorld().lock_take("b", purpose)
+    must(result["code"] == 0, "the Windows lock take did not reach the holder: %s" % result)
+    must(convert.call_args.args[0][:6] == ["wsl.exe", "-d", "Ubuntu", "--exec", "wslpath", "-u"],
+         "wslpath did not run directly in WSL: %s" % convert.call_args.args[0])
+    must(launch.call_args.args[0] == ["wsl.exe", "-d", "Ubuntu", "--exec", "python3", script,
+                                     "run", "b", "--for", purpose, "--", "cat"],
+         "the lock holder did not run directly in WSL with the whole purpose: %s" % launch.call_args.args[0])
 
 
 t_wsl_calls_pass_no_shell = test_wsl_calls_pass_no_shell
