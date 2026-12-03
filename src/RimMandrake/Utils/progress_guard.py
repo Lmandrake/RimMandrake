@@ -43,10 +43,67 @@ class Hung(subprocess.TimeoutExpired):
         return self.why
 
 
-def communicate(p, silence_s=SILENCE_S, cap_s=None, poll_s=POLL_S, cpu=waitalive.tree_cpu, clock=time.monotonic):
+def _parse_ps_time(raw):
+    days = 0
+    if "-" in raw:
+        d_part, raw = raw.split("-", 1)
+        days = int(d_part)
+    parts = raw.split(":")
+    if len(parts) == 3:
+        return days * 86400.0 + int(parts[0]) * 3600.0 + int(parts[1]) * 60.0 + float(parts[2])
+    if len(parts) == 2:
+        return days * 86400.0 + int(parts[0]) * 60.0 + float(parts[1])
+    raise ValueError(raw)
+
+
+def _tree_cpu(job):
+    if sys.platform != "darwin":
+        return waitalive.tree_cpu(job)
+    try:
+        r = subprocess.run(["ps", "-S", "-axo", "pid=,ppid=,pgid=,time="], stdin=subprocess.DEVNULL,
+                           capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError) as e:
+        raise waitalive.CouldNotLook("ps cannot be read (%s)" % type(e).__name__) from e
+    if r.returncode:
+        raise waitalive.CouldNotLook("ps exited %d" % r.returncode)
+    procs = {}
+    for ln in r.stdout.splitlines():
+        parts = ln.split()
+        if len(parts) == 4 and parts[0].isdigit() and parts[1].isdigit() and parts[2].isdigit():
+            try:
+                procs[int(parts[0])] = (int(parts[1]), int(parts[2]), _parse_ps_time(parts[3]))
+            except ValueError:
+                continue
+    mine = {p for p, st in procs.items() if st[1] == job or p == job}
+    grew = True
+    while grew:
+        more = {p for p, st in procs.items() if st[0] in mine} - mine
+        grew = bool(more)
+        mine |= more
+    return sum(procs[p][2] for p in mine)
+
+
+def _drain_ready(sel, got):
+    grew = False
+    while sel.get_map():
+        ready = sel.select(timeout=0)
+        if not ready:
+            break
+        for key, _ in ready:
+            data = os.read(key.fd, 65536)
+            if data:
+                got[key.fileobj].append(data)
+                grew = True
+            else:
+                sel.unregister(key.fileobj)
+    return grew
+
+
+def communicate(p, silence_s=SILENCE_S, cap_s=None, poll_s=POLL_S, cpu=_tree_cpu, clock=time.monotonic):
     """p: a Popen with stdout and stderr pipes (binary or text). -> (out, err) as bytes or text, as `p` was opened.
     Raises Hung when nothing grew for silence_s, or past cap_s (the backstop for a child that spins). None: no backstop."""
     start = last = clock()
+    ended_quiet = None
     got = {f: [] for f in (p.stdout, p.stderr) if f is not None}
     seen_cpu, next_cpu = None, 0.0
     sel = selectors.DefaultSelector()
@@ -54,22 +111,30 @@ def communicate(p, silence_s=SILENCE_S, cap_s=None, poll_s=POLL_S, cpu=waitalive
         sel.register(f, selectors.EVENT_READ)
     try:
         while True:
-            ended = p.poll() is not None
-            grew = False
+            pipe_grew = False
             for key, _ in (sel.select(timeout=poll_s) if sel.get_map() else []):
                 data = os.read(key.fd, 65536)
                 if data:
                     got[key.fileobj].append(data)
-                    grew = True
+                    pipe_grew = True
                 else:
                     sel.unregister(key.fileobj)
-            if ended and (not sel.get_map() or (not grew and clock() - last >= LEFT_OPEN_S)):
-                break       # whole; or a process it left behind holds the pipe, and the child's own result is in
-            if not sel.get_map():
+            if not sel.get_map() and p.poll() is None:
                 try:
                     p.wait(timeout=poll_s)
                 except subprocess.TimeoutExpired:
                     pass
+            if p.poll() is not None:
+                pipe_grew = _drain_ready(sel, got) or pipe_grew
+                if not sel.get_map():
+                    break
+                now = clock()
+                if ended_quiet is None or pipe_grew:
+                    ended_quiet = now
+                if not pipe_grew and now - ended_quiet >= LEFT_OPEN_S:
+                    break       # a process it left behind holds the pipe, and the child's own result is in
+                continue
+            grew = pipe_grew
             now = clock()
             if now >= next_cpu:
                 next_cpu = now + poll_s
