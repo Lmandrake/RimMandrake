@@ -95,7 +95,7 @@ def selected(test, why):
 
 
 def result_of_refusal(e):
-    return "REFUSED: " + ((str(e).strip().splitlines() or [""])[0])[:300]
+    return "REFUSED: " + ((str(e).strip().splitlines() or [""])[0])[:300]   # cut-ok: a label; the door prints the whole refusal
 
 
 def _holds_the_door(top):
@@ -113,7 +113,7 @@ def log_path(top):
     root = r.stdout.strip()
     if r.returncode or not root:
         raise OSError("the agent storage root could not be read (%s exit %d: %s)"
-                      % (STORAGE_HELPER, r.returncode, (r.stderr or "").strip()[:200]))
+                      % (STORAGE_HELPER, r.returncode, (r.stderr or "").strip()[:200]))   # cut-ok: a warning's cause
     return os.path.join(root, LOG_REL)
 
 
@@ -124,7 +124,9 @@ def _append(path, line):
 
 
 def finish(rec, result):
-    """Close `rec` with `result` and append its line. Never raises for a record that cannot be written."""
+    """Close `rec` with `result` and append its line. Never raises for a record that cannot be written. -> (path, None)
+    when the line was written, (None, "not asked: ...") when no record is kept here, (None, "unwritten: ...") when it
+    could not be written (one WARNING line said so)."""
     if rec in _STACK:
         _STACK.remove(rec)
     try:
@@ -132,9 +134,9 @@ def finish(rec, result):
         rec["total_s"] = round(time.monotonic() - rec.pop("_t0", time.monotonic()), 2)
         path = log_path(rec.pop("top", "."))
         if path is None:
-            return None
+            return None, "not asked: a fixture repo or a selftest with no %s" % LOG_ENV
         _append(path, json.dumps(rec, sort_keys=True) + "\n")
-        return path
+        return path, None
     except SWALLOW as e:
         print("WARNING: the door's timing record was not written (%s); the publish goes on" % e, flush=True)
-        return None
+        return None, "unwritten: %s" % e
