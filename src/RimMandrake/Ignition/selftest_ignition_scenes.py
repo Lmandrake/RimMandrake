@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCENES_DIR = os.path.join(HERE, "scenes")
@@ -33,6 +34,7 @@ sys.path.insert(0, SCENES_DIR)
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 import common as K  # noqa: E402
 import surface as S  # noqa: E402
+import whole_reads as W  # noqa: E402
 
 # vanilla and DLC defs a scene stages (a scene adds its own in VANILLA_VERIFIED). Add a def only after reading it in RimSage (mcp__rimsage__search_defs or
 # get_def_details); never from memory. Verified 2026-12-02.
@@ -65,6 +67,8 @@ class _Made(object):
 ORIGIN = (100, 60)          # the fake allocator's station corner: never (0, 0), so a scene that skips the frame is caught
 ALIAS = re.compile(r"^[A-Za-z_]\w*$")          # scene_names.ALIAS: the stage refuses any other alias
 CELL_STEP = re.compile(r"\[(-?\d+),(-?\d+)\]")
+COMP_PATH = re.compile(r"comp<([\w.]+)>\.(\w+)(\[-?\d+,-?\d+\])?")
+VANILLA_COMP_FIELDS = {"CompRefuelable": {"fuel"}, "CompPowerTrader": {"powerOnInt"}}
 
 
 class _Act(object):
@@ -164,6 +168,12 @@ class FakeSession(object):
     def read_many(self, reads=None, rect=None, path=None):
         if rect is not None:
             self.inside("read_many rect corner", rect[:2])
+            self.reads.append(("rectangle", path))
+            if path == "def.defName":
+                # Exercise the live payload read that only runs when a mound is found.
+                mound = _V("RM_AshMound")
+                mound.of = "thing:RM_AshMound1"
+                return [mound]
         return [self._answer(t, p) for t, p in (reads or [])]
 
     def run(self, until=None, limit=None, **k):
@@ -179,6 +189,67 @@ class FakeSession(object):
         v = _V(None)
         v.path = "fake.png"
         return v
+
+
+class ReadingRegressions(unittest.TestCase):
+    def test_timeout_is_unread(self):
+        detail = "bridge timed out reading RM_CompAshMound"
+
+        class Session:
+            def read(self, target, path):
+                value = _V(None)
+                value.state, value.detail = "error", detail
+                return value
+
+        class RaisingSession:
+            def read(self, target, path):
+                raise RuntimeError(detail)
+
+        for session in (Session(), RaisingSession()):
+            with self.subTest(session=type(session).__name__):
+                rd = K.Reader(session)
+                rd.read("payload", "mound", S.comp(S.BURIAL, "payloadIds"))
+                row = K.Rows(rd.r).check("payload", "payload read", bool, "payload")
+                self.assertEqual(row["verdict"], "UNMEASURED")
+
+    def test_missing_surface_name_is_absent(self):
+        for detail in (
+            "step 'comp<RM_CompAshMound>': no comp of class 'RM_CompAshMound'; it has: ",
+            "step 'payloadIds': no field 'payloadIds' on RimMandrake.Ignition.RM_CompAshMound; it has: depth",
+        ):
+            with self.subTest(detail=detail):
+                self.assertEqual(K.classify("error", None, detail)["state"], K.ABSENT)
+
+    def test_gone_thing_makes_rectangle_unread(self):
+        class Session:
+            values = []
+
+            def read_many(self, **kwargs):
+                return self.values
+
+        session = Session()
+        rd = K.Reader(session)
+        rd.origin = ORIGIN
+        gone = _V(None)
+        gone.state, gone.detail = "gone", "destroyed"
+        session.values = [gone]
+        self.assertEqual(W.things(session, rd, "mounds", (0, 0), "RM_AshMound")["state"], K.UNREAD)
+        session.values = [_V("Steel")]
+        self.assertEqual(W.things(session, rd, "mounds", (0, 0), "RM_AshMound"), K.ok([]))
+
+
+def component_path_allowed(target, path):
+    if not path.startswith("comp<"):
+        return True
+    match = COMP_PATH.fullmatch(path)
+    if not match:
+        return False
+    cls, field, cell = match.groups()
+    if "comp<%s>" % cls == S.MAPCOMP:
+        return target == "map" and field in S.MAP_FIELDS and (
+            cell is None or "map-sized" in S.MAP_FIELDS[field])
+    fields = S.COMPS.get(cls, VANILLA_COMP_FIELDS.get(cls, {}))
+    return target != "map" and field in fields and cell is None
 
 
 def check_module(m, page_text, out):
@@ -211,6 +282,11 @@ def check_module(m, page_text, out):
     for d in sorted(x for x in sess.defs if x):
         if d not in VANILLA | set(getattr(m, "VANILLA_VERIFIED", ())) and d not in S.DEFS and d not in S.FIXTURES:
             bad.append("wiring: staged def %s is neither verified vanilla nor promised by the surface" % d)
+    for target, path in sess.reads:
+        if not component_path_allowed(target, str(path)):
+            problem = "wiring: component path %s on %s is outside the runtime surface" % (path, target)
+            if problem not in bad:
+                bad.append(problem)
     bad += ["frame: %s" % f for f in sorted(set(sess.faults))[:6]]
     raw_pos = sorted({p for _t, p in sess.reads if str(p).split(".")[0] in ("Position", "positionInt")} - {"positionInt"})
     if raw_pos:
@@ -269,6 +345,10 @@ def main(argv=None):
     if a.only:
         want = [w for w in want if w in a.only.split(",")]
     problems, out = [], []
+    checks = unittest.defaultTestLoader.loadTestsFromTestCase(ReadingRegressions)
+    result = unittest.TextTestRunner(stream=sys.stdout).run(checks)
+    if not result.wasSuccessful():
+        problems.append("shared reading regressions failed")
     page = open(PAGE, encoding="utf-8").read() if os.path.isfile(PAGE) else ""
     if not page:
         problems.append("page: %s is missing" % PAGE)

@@ -30,7 +30,7 @@ def things(s, rd, key, cell, defname, r=0):
         vals = s.read_many(rect=rd.rect((cell[0] - r, cell[1] - r, 2 * r + 1, 2 * r + 1)), path="def.defName")
     except Exception as e:   # a refusal or a fault is this reading's state, never an empty list
         return rd.put(key, K.unread("%s: %s" % (type(e).__name__, e)))
-    bad = [v for v in vals if getattr(v, "state", "error") not in ("ok", "gone")]
+    bad = [v for v in vals if getattr(v, "state", "error") != "ok"]
     if bad:
         return rd.put(key, K.unread("%s: %s" % (getattr(bad[0], "state", "error"), getattr(bad[0], "detail", ""))))
     return rd.put(key, K.ok([str(getattr(v, "of", "")) for v in vals

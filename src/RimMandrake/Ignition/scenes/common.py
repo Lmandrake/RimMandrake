@@ -22,6 +22,7 @@ A reading is a dict {"state": "ok"|"absent"|"unread", "v": value, "detail": text
 """
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +39,11 @@ MAP = "fresh:quicktest"            # the one fresh map (scene_contracts/open.md,
 
 OK, ABSENT, UNREAD = "ok", "absent", "unread"
 _PROMISED = S.all_names()
+_MISSING_NAME = re.compile(
+    r"\b(?:no field|no comp of class|(?:no|unknown) \w*def(?: named)?) '([\w.]+)'",
+    re.IGNORECASE,
+)
+_NO_COMPS = re.compile(r"step 'comp<([\w.]+)>': [\w.+]+ has no comps$")
 
 
 def ok(v):
@@ -53,15 +59,14 @@ def unread(detail="could not look"):
 
 
 def classify(state, v, detail):
-    """-> a reading from a scene library Value's state, value and detail. An `error` whose detail names an Ignition name
-    that the surface promises (a comp class, a field, a def) is the mod's behaviour missing; every other non-ok state is
-    a value that could not be read."""
+    """Classify an explicit missing surface name as absent and other read faults as unread."""
     if state == "ok":
         return ok(v)
     d = str(detail or "")
-    if state == "error" and (any(("'%s'" % n) in d or ("%s " % n) in d or d.endswith(n) for n in _PROMISED)
-                             or "RM_Ignition" in d or "RM_Comp" in d):
-        return absent(d)
+    if state == "error":
+        missing = _MISSING_NAME.search(d) or _NO_COMPS.search(d)
+        if missing and missing[1].rsplit(".", 1)[-1] in _PROMISED:
+            return absent(d)
     return unread("%s: %s" % (state, d))
 
 
@@ -154,7 +159,7 @@ class Reader(object):
             got = classify(getattr(val, "state", "error"), getattr(val, "v", None) if getattr(val, "state", "") == "ok" else None,
                            getattr(val, "detail", ""))
         except Exception as e:   # a refusal or a fault of one read is that reading's state, never a number
-            got = absent(str(e)) if any(n in str(e) for n in ("RM_Ignition", "RM_Comp")) else unread("%s: %s" % (type(e).__name__, e))
+            got = classify("error", None, "%s: %s" % (type(e).__name__, e))
         self.r[key] = got
         return got
 
@@ -170,7 +175,7 @@ class Reader(object):
             per = [classify(getattr(x, "state", "error"), getattr(x, "v", None) if getattr(x, "state", "") == "ok" else None,
                             getattr(x, "detail", "")) for x in vals]
         except Exception as e:
-            per = [unread("%s: %s" % (type(e).__name__, e))] * len(cells)
+            per = [classify("error", None, "%s: %s" % (type(e).__name__, e))] * len(cells)
         self.r[key] = merge(per)
         return self.r[key]
 
