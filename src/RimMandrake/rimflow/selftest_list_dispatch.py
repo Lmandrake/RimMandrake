@@ -24,6 +24,8 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
         sys.path.insert(0, _p)
 sys.dont_write_bytecode = True
 os.environ["RM_UNDER_SELFTEST"] = "1"
+from selftest_own_dirs import own_dir_for_run  # noqa: E402
+own_dir_for_run("list_dispatch")
 os.environ["RM_LIST_DISPATCH_DIR"] = tempfile.mkdtemp(prefix="ld_selftest_")
 os.environ["RM_WORK_BUNDLE_DIR"] = tempfile.mkdtemp(prefix="ld_bundles_")     # gather reads the work-bundle store
 os.environ["RM_DISPATCHER_STATE"] = tempfile.mkdtemp(prefix="ld_state_")   # the tick's dead-run chore reads every run record
@@ -913,6 +915,7 @@ def t_idle_room_beside_startable_work_is_told():
     ready tickets sat in bundle_hold up to 4 h while both machines had free slots, and nothing told. The planted fault
     is that night's: the hold does not yield to idle room (yield_to_room off)."""
     import ops_watch as OW
+    prev_dir = os.environ.get("RM_LIST_DISPATCH_DIR")
     d = tempfile.mkdtemp(prefix="ld_idle_")
     os.environ["RM_LIST_DISPATCH_DIR"] = d
     cfg = dict(CFG, load_line=28, load_per_run=2, machine_load_per_core=2, bundle_hold_h=4, bundle_full_n=5, hosts={})
@@ -921,47 +924,55 @@ def t_idle_room_beside_startable_work_is_told():
              "cores": 14, "hosts": {}}
     told, acts = [], []
     fx = {"account": lambda: (True, ""), "launch": lambda *a, **k: acts.append("launch") or (0, "DETACHED u9", "u9"),
-          "need": lambda text, now: told.append(text), "close": lambda *a: (0, ""), "effect": lambda *a: (0, ""),
+          "need": lambda text, now: told.append((now, text)), "close": lambda *a: (0, ""), "effect": lambda *a: (0, ""),
           "bundle_waits": lambda *a: None, "reap_chore": lambda *a: [],
           "bundle_launch": lambda *a, **k: acts.append("bundle") or {"ok": True, "unit": "u9", "id": "WB-x"}}
     keep = LD().yield_to_room
-    LD().yield_to_room = lambda *a, **k: {}       # the planted fault: the hold ignores the free room
     try:
-        rds = [LD().tick(dict(cfg), apply=True, fx=dict(fx, facts=lambda st: json.loads(json.dumps(facts))),
-                         now=NOW + 600 * k) for k in range(6)]
+        LD().yield_to_room = lambda *a, **k: {}       # the planted fault: the hold ignores the free room
+        try:
+            rds = [LD().tick(dict(cfg), apply=True, fx=dict(fx, facts=lambda st: json.loads(json.dumps(facts))),
+                             now=NOW + 600 * k) for k in range(6)]
+        finally:
+            LD().yield_to_room = keep
+        ir = rds[-1].get("idle_room") or {}
+        early_n = [(r.get("idle_room") or {}).get("n") for r in rds[:3]]
+        chk(lambda: rds[0]["items"]["A1"]["decision"] == "bundle_hold" and early_n == [0, 0, 0],
+            "the planted fault holds the home on idle room without alarming before 30 min (%s, %s)"
+            % (rds[0]["items"]["A1"], early_n))
+        chk(lambda: [t for t, _ in told] == [NOW + 1800] and "Archmagi" in told[0][1] and "A1" in told[0][1]
+            and "bundle_hold" in told[0][1] and "smallest act" in told[0][1],
+            "past 30 min one Needs Conductor line names the room, the tickets and the gate, "
+            "and neither earlier nor later ticks of the same cause write one: %s" % told)
+        chk(lambda: ir.get("n") == 2 and ir.get("free") == ["Archmagi"] and ir.get("minutes") >= 30,
+            "the reading's idle_room block counts the two held tickets beside Archmagi's free room (%s)" % ir)
+        pt = OW.list_idle_room(NOW + 600 * 5 + 60)
+        tg = [t for t in json.load(open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json")))["targets"]
+              if t.get("key") == OW.LIST_IDLE_KEY]
+        chk(lambda: pt.get("m") == "MEASURED" and pt["v"] == 2 and "A1" in pt["x"]["said"],
+            "ops_watch reads the count with the tickets in the alarm's title field (%s)" % pt)
+        chk(lambda: len(tg) == 1 and tg[0]["name"] == "OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM" and tg[0]["op"] == ">"
+            and tg[0]["value"] == 0 and tg[0].get("alarm") is True and "danger" in tg[0].get("why", ""),
+            "one alarm with one fixed item id crosses past 0, and its line names its danger (%s)" % tg)
+        # the real code: the hold yields, the bundle starts, nothing is told
+        told.clear()
+        d2 = tempfile.mkdtemp(prefix="ld_idle2_")
+        os.environ["RM_LIST_DISPATCH_DIR"] = d2
+        rd = LD().tick(dict(cfg), apply=True, fx=dict(fx, facts=lambda st: json.loads(json.dumps(facts))), now=NOW)
+        chk(lambda: rd["items"]["A1"]["decision"] == "launched" and not told and (rd.get("idle_room") or {}).get("n") == 0,
+            "the real code: the held home starts on the free room and nothing is told (%s)" % rd["items"]["A1"])
+        # every room busy: the held ticket is no alarm however long it waits
+        os.environ["RM_LIST_DISPATCH_DIR"] = tempfile.mkdtemp(prefix="ld_idle3_")
+        busy = dict(facts, load=28.0)
+        rds = [LD().tick(dict(cfg), apply=True, fx=dict(fx, facts=lambda st: json.loads(json.dumps(busy))),
+                         now=NOW + 600 * k) for k in range(5)]
+        chk(lambda: not told and (rds[-1].get("idle_room") or {}).get("n") == 0,
+            "Archmagi at its machine line and no host: no free room, no line (%s)" % rds[-1].get("idle_room"))
     finally:
-        LD().yield_to_room = keep
-    ir = rds[-1].get("idle_room") or {}
-    chk(lambda: rds[0]["items"]["A1"]["decision"] == "bundle_hold" and not told[:0],
-        "the planted fault holds the home on idle room (%s)" % rds[0]["items"]["A1"])
-    chk(lambda: len(told) == 1 and "Archmagi" in told[0] and "A1" in told[0] and "bundle_hold" in told[0]
-        and "smallest act" in told[0], "past 30 min one Needs Conductor line names the room, the tickets and the gate, "
-        "and later ticks of the same cause write none: %s" % told)
-    chk(lambda: ir.get("n") == 2 and ir.get("free") == ["Archmagi"] and ir.get("minutes") >= 30,
-        "the reading's idle_room block counts the two held tickets beside Archmagi's free room (%s)" % ir)
-    pt = OW.list_idle_room(NOW + 600 * 5 + 60)
-    tg = [t for t in json.load(open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json")))["targets"]
-          if t.get("key") == OW.LIST_IDLE_KEY]
-    chk(lambda: pt.get("m") == "MEASURED" and pt["v"] == 2 and "A1" in pt["x"]["said"],
-        "ops_watch reads the count with the tickets in the alarm's title field (%s)" % pt)
-    chk(lambda: len(tg) == 1 and tg[0]["name"] == "OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM" and tg[0]["op"] == ">"
-        and tg[0]["value"] == 0 and tg[0].get("alarm") is True and "danger" in tg[0].get("why", ""),
-        "one alarm with one fixed item id crosses past 0, and its line names its danger (%s)" % tg)
-    # the real code: the hold yields, the bundle starts, nothing is told
-    told.clear()
-    d2 = tempfile.mkdtemp(prefix="ld_idle2_")
-    os.environ["RM_LIST_DISPATCH_DIR"] = d2
-    rd = LD().tick(dict(cfg), apply=True, fx=dict(fx, facts=lambda st: json.loads(json.dumps(facts))), now=NOW)
-    chk(lambda: rd["items"]["A1"]["decision"] == "launched" and not told and (rd.get("idle_room") or {}).get("n") == 0,
-        "the real code: the held home starts on the free room and nothing is told (%s)" % rd["items"]["A1"])
-    # every room busy: the held ticket is no alarm however long it waits
-    os.environ["RM_LIST_DISPATCH_DIR"] = tempfile.mkdtemp(prefix="ld_idle3_")
-    busy = dict(facts, load=28.0)
-    rds = [LD().tick(dict(cfg), apply=True, fx=dict(fx, facts=lambda st: json.loads(json.dumps(busy))),
-                     now=NOW + 600 * k) for k in range(5)]
-    chk(lambda: not told and (rds[-1].get("idle_room") or {}).get("n") == 0,
-        "Archmagi at its machine line and no host: no free room, no line (%s)" % rds[-1].get("idle_room"))
-    os.environ["RM_LIST_DISPATCH_DIR"] = d
+        if prev_dir is None:
+            os.environ.pop("RM_LIST_DISPATCH_DIR", None)
+        else:
+            os.environ["RM_LIST_DISPATCH_DIR"] = prev_dir
 
 
 def t_idle_room_counts_only_a_host_that_takes_the_ticket():
