@@ -23,6 +23,9 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import time_budget  # noqa: E402  the hang guard of a local call (CALL_S)
 PUBLISH_PY = os.path.join(HERE, "publish.py")
 JOB_ENV = "PUBLISH_JOB"             # set only for the worker; the worker removes it, so its checks never see it
 INLINE_ENV = "PUBLISH_INLINE"
@@ -53,7 +56,7 @@ def _start_ticks(pid):
     try:
         r = subprocess.run(["ps", "-o", "state=", "-o", "lstart=", "-p", str(pid)],
                            env=dict(os.environ, LC_ALL="C"), stdin=subprocess.DEVNULL,
-                           capture_output=True, text=True, timeout=10)
+                           capture_output=True, text=True, timeout=time_budget.CALL_S)
     except subprocess.SubprocessError as e:
         raise OSError("ps failed: %s" % e) from e
     parts = (r.stdout or "").split()

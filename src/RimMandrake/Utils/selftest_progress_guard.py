@@ -40,7 +40,7 @@ def t_ended_child_keeps_its_result():
     p = subprocess.Popen([PY, "-c", "import sys, time; time.sleep(0.45); sys.exit(7)"],
                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     try:
-        out, _err = G.communicate(p, silence_s=0.35, poll_s=0.6, cpu=lambda _pid: 0.0)
+        out, _err = G.communicate(p, silence_s=0.35, poll_s=0.6, cpu=lambda _pid: 0.0)  # budget: fixture
         got = (p.returncode, out)
     except G.Hung as e:
         G.kill_session(p)
@@ -93,7 +93,7 @@ def t_a_left_behind_process_does_not_hold_the_result():
     t = time.monotonic()
     r = G.run(["bash", "-c", "sleep 60 & echo done; exit 5"], silence_s=40)
     try:
-        r_short = G.run(["bash", "-c", "sleep 60 & echo done; exit 5"], silence_s=1, cap_s=1)
+        r_short = G.run(["bash", "-c", "sleep 60 & echo done; exit 5"], silence_s=1, cap_s=1)  # budget: fixture
         short_got = (r_short.returncode, r_short.stdout)
     except G.Hung as e:
         short_got = ("HUNG", e.why)

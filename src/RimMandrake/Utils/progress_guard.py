@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import waitalive  # noqa: E402
+import time_budget  # noqa: E402
 
 # budget: danger=a hung child holds its caller with no end; evidence=INTEROP_RETRY_FIX_EIGHTY_SCRIPTS_LEFT 2026-11-03 (a
 # budget: WSL interop launch that never answered; new on 2026-11-24); never reached in the 14 days to 2026-11-24; no record of
@@ -61,7 +62,7 @@ def _tree_cpu(job):
         return waitalive.tree_cpu(job)
     try:
         r = subprocess.run(["ps", "-S", "-axo", "pid=,ppid=,pgid=,time="], stdin=subprocess.DEVNULL,
-                           capture_output=True, text=True, timeout=10)
+                           capture_output=True, text=True, timeout=time_budget.CALL_S)
     except (OSError, subprocess.SubprocessError) as e:
         raise waitalive.CouldNotLook("ps cannot be read (%s)" % type(e).__name__) from e
     if r.returncode:

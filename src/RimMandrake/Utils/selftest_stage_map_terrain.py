@@ -63,7 +63,7 @@ def check_outer_unquotes_env():
     def fake_run(cmd, **kw):
         if len(cmd) >= 3 and cmd[1].endswith("game_instance.py") and cmd[2] == "env":
             out = ("export RM_GAME_USERDATA='D:\\ClaudeWork\\rimmandrake\\instances\\b\\data'\n"
-                   "export RM_GAME_A_LOGDIR='/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld'\n")
+                   "export RM_GAME_A_LOGDIR='/mnt/c/Fake Root/Ludeon Studios/RimWorld'\n")
             return subprocess.CompletedProcess(cmd, 0, out, "")
         if cmd[0] == "wslpath":
             return subprocess.CompletedProcess(cmd, 0, r"C:\repo\stage_map.py" + "\n", "")
@@ -77,7 +77,7 @@ def check_outer_unquotes_env():
         return "outer returned %d" % rc
     if env.get("RM_GAME_USERDATA") != r"D:\ClaudeWork\rimmandrake\instances\b\data":
         return "RM_GAME_USERDATA kept shell quotes: %r" % env.get("RM_GAME_USERDATA")
-    if env.get("RM_GAME_A_LOGDIR") != "/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld":
+    if env.get("RM_GAME_A_LOGDIR") != "/mnt/c/Fake Root/Ludeon Studios/RimWorld":
         return "RM_GAME_A_LOGDIR kept shell quotes: %r" % env.get("RM_GAME_A_LOGDIR")
     return None
 
