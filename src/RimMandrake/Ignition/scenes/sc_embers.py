@@ -265,6 +265,10 @@ def _keys(ps, name):
     return ["%s.%s" % (p, name) for p in ps]
 
 
+# Rows no locked bar needs (live_plan.md, 2026-12-03; recorded on version/polish.md, "record:"): decided but not reported.
+DROPPED = frozenset(['quench_flight_survives', 'quench_no_new_launch', 'staged_quench_aloft', 'staged_quench_out'])
+
+
 def decide(readings):
     R = K.Rows(readings)
     R.staged("staged_calm", "the weather is true calm during the calm samples", lambda c: bool(c), "staged.calm")
@@ -310,7 +314,7 @@ def decide(readings):
             lambda s0, b0, s1, b1: sum(b1) - sum(b0) > sum(s1) - sum(s0), "h0.small", "h0.big", "h1.small", "h1.big")
     R.check("heat_changes_reach", "in the held gale the big patch's farthest latest reach exceeds the small one's",
             lambda s, b: max(b) > max(s), "h1.small_reach", "h1.big_reach")
-    return R.rows
+    return [r for r in R.rows if r["id"] not in DROPPED]
 
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
@@ -357,10 +361,6 @@ PLANTS = {
     # a switch turns spotting on abruptly: no drift until r4, then all of it
     "switch_spotting": {"r2.dx": [0.021] * _nd, "r3.dx": [0.021] * _nd, "m1.dx": [0.021] * _nd, "m2.dx": [0.021] * _nd,
                         "m3.dx": [0.021] * _nd, "r4.dx": [0.1] * _nd},
-    # flights lost when their source goes out
-    "lost_on_extinction": {"q1.land": GOOD["q0.land"]},
-    # flights recreated from a dead source
-    "recreated_after_loss": {"q1.launched": [4] * len(_cells(QPATCH))},
     # ignition divorced from the actual landings: a lit cell no flight touched
     "divorced_ignition": {"dry.land": [0] * len(_cells(DRY))},
     # a wet landing lights

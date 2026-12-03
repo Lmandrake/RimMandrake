@@ -265,7 +265,16 @@ def collect_all(real, members, lock=None, real_run=None, margin=None):
         # P2: "<tag>_<alias>" must name one member's alias only (fresh read of 24a25f5b)
         raise ValueError("member tags that could make one session alias: %s" % (clash or tags))
     lock = lock or threading.RLock()
-    clock = Clock(real_run or (lambda gap: real.run(until=int(gap), limit=int(gap) + 60)), lock)
+    rate = {"ticks": 0, "seconds": 0.0}
+
+    def timed(gap):
+        import time
+        t0 = time.time()
+        real.run(until=int(gap), limit=int(gap) + 60)
+        rate["ticks"] += int(gap)
+        rate["seconds"] += time.time() - t0
+    clock = Clock(real_run or timed, lock)
+    clock.rate = rate
     out, threads, before = {}, [], None
     for m in members:
         tag = tag_of(m)
@@ -331,7 +340,8 @@ def run(module):
         for row in per[m.SCENE]:
             rows.append(dict(row, id="%s:%s" % (m.SCENE, row["id"])))
     with open(os.path.join(folder, "readings.json"), "w", encoding="utf-8") as f:
-        json.dump({"scenario": module.SCENARIO, "plant": planted, "clock": clock.log,
+        # the tick cost of the scenario (build_state.md perf rows): game ticks played per wall second, reads excluded
+        json.dump({"scenario": module.SCENARIO, "plant": planted, "clock": clock.log, "tick_rate": clock.rate,
                    "members": {m.SCENE: {"bar": m.BAR, "error": got[m.SCENE][2], "readings": got[m.SCENE][0].r,
                                          "rows": per[m.SCENE], "verdict": K.verdict_of(per[m.SCENE])} for m in members}},
                   f, indent=1, default=str)
@@ -341,6 +351,9 @@ def run(module):
         vs = [r["verdict"] for r in per[m.SCENE]]
         print("MEMBER %-18s bar=%-13s %s (%d of %d rows PASS)%s" % (m.SCENE, m.BAR, K.verdict_of(per[m.SCENE]),
               vs.count("PASS"), len(vs), " error: " + got[m.SCENE][2] if got[m.SCENE][2] else ""))
+    r = clock.rate
+    print("TICK RATE %s: %d ticks in %.1f s of play (%.0f ticks/s)" % (module.SCENARIO, r["ticks"], r["seconds"],
+          r["ticks"] / r["seconds"] if r["seconds"] > 0 else 0.0))
     v = scene.judge(folder, checks=rows)
     print(v)
     out = getattr(v, "outcome", None) or (v.get("outcome") if isinstance(v, dict) else None)

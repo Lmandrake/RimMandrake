@@ -198,6 +198,10 @@ def _floating(*v):
     return all(wet)
 
 
+# Rows no locked bar needs (live_plan.md, 2026-12-03; recorded on version/polish.md, "record:"): decided but not reported.
+DROPPED = frozenset(['floating_follows_declaration', 'staged_floating_lit'])
+
+
 def decide(readings):
     R = K.Rows(readings)
     R.staged("staged_wind", "the steady wind blows (the upwind side is the safe side)", lambda w: w > 0, "staged.wind")
@@ -243,7 +247,7 @@ def decide(readings):
             _stays_out, *_keys("a"))
     R.check("floating_follows_declaration", "the floating spill's fire stands wherever it is wet (its declaration)",
             _floating, *(_keys("f") + _keys("wf")))
-    return R.rows
+    return [r for r in R.rows if r["id"] not in DROPPED]
 
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
@@ -280,8 +284,6 @@ PLANTS = {
     "through_solid_deck": {"solid.spill": 230},
     # below the wetness veto: the wet grass and the wet spill take fire
     "below_wetness_veto": {"wet.lit": 90, "wet.refused": -1, "wet.reason": -1, "wetspill.spill": 210, "wetspill.lit": 210},
-    # every declared liquid treated as native grass: water puts the floating fuel out
-    "liquids_as_grass": {"w2.f": False, "w3.f": False},
     # a declaration that is not read: the inert and the undeclared sources light their grass
     "fake_declared_ignition": {"inert_src.lit": 370, "undeclared.lit": 365},
     # the nearest side, not the safe side: the pawn lit from where it arrived (downwind)

@@ -142,6 +142,10 @@ def _sum(xs):
     return sum(xs)
 
 
+# Rows no locked bar needs (live_plan.md, 2026-12-03; recorded on version/polish.md, "record:"): decided but not reported.
+DROPPED = frozenset(['off_ambient_blind', 'off_ambient_tox'])
+
+
 def decide(readings):
     R = K.Rows(readings)
     R.staged("staged_released", "every gas puff ended its finite release by +60 (the source adds nothing after)",
@@ -197,7 +201,7 @@ def decide(readings):
         R.check("carrier_" + k, "%s moves out the powered open outlet as itself (no other kind there)" % k,
                 lambda mine, *o: mine > 0 and all(x == 0 for x in o),
                 "%s.t1.outkind.%s" % (c, k), *["%s.t1.outkind.%s" % (c, x) for x in KINDS if x != k])
-    return R.rows
+    return [r for r in R.rows if r["id"] not in DROPPED]
 
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)

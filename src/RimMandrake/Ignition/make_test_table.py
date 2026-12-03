@@ -41,9 +41,25 @@ def scene_proofs():
     return per, glob_, r.returncode, last
 
 
+def scenarios():
+    """scene id -> its dense scenario module name (scenes/dn_*.py, live_plan.md); a scene in none runs alone."""
+    import ast
+    out = {}
+    for name in sorted(os.listdir(os.path.join(REPO, REL, "scenes"))):
+        if not (name.startswith("dn_") and name.endswith(".py")):
+            continue
+        tree = ast.parse(open(os.path.join(REPO, REL, "scenes", name), encoding="utf-8").read())
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and any(getattr(x, "id", "") == "MEMBERS" for x in node.targets):
+                for m in ast.literal_eval(node.value):
+                    out[m] = name[:-3]
+    return out
+
+
 def make(tt, per, glob_, rc, last):
     tests = tt["tests"]
     runnable = {}
+    dense_of = scenarios()
     for tid, t in tests.items():
         if not str(t.get("kind", "")).startswith("live"):
             continue
@@ -53,7 +69,13 @@ def make(tt, per, glob_, rc, last):
         ok = exists and not probs
         t["entry"] = tid
         t["file"] = REL + "validation.py"
-        for r in (mod, REL + "scenes/common.py", REL + "scenes/surface.py"):
+        extra = ()
+        if tid in dense_of:
+            # the live plan runs this scene as a member of a dense scenario: one map, one clock, its own rows
+            t["scenario"] = dense_of[tid]
+            t["command"] = "python.exe src/RimMandrake/Utils/scene.py accept %sscenes/%s.py --game <free game>" % (REL, dense_of[tid])
+            extra = (REL + "scenes/dense.py", REL + "scenes/%s.py" % dense_of[tid])
+        for r in (mod, REL + "scenes/common.py", REL + "scenes/surface.py") + extra:
             if r not in t.setdefault("reads", []):
                 t["reads"].append(r)
         t["runs_today"] = {"command": t.get("command"), "ran": False, "entry_exists": exists,

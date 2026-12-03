@@ -10,7 +10,7 @@ import dense  # noqa: E402
 
 SCENARIO = "dn_red_sun"
 MEMBERS = ("sc_red_sun",)
-BIG_MAP = False             # True: the dense stage save (dense.dense_save, -); False: the game's ordinary stage save
+BIG_MAP = True             # True: the dense stage save (dense.dense_save, made by daylight); False: the game's ordinary stage save
 MARGIN = 4              # cells kept clear around every station (the members' own margin when larger)
 
 if __name__ == "__main__":

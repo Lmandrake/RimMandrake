@@ -242,6 +242,10 @@ def _ember_ok(over, dx, dz, wx, wz):
                <= QUARTER for a, b, c, d in seen)
 
 
+# Rows no locked bar needs (live_plan.md, 2026-12-03; recorded on version/polish.md, "record:"): decided but not reported.
+DROPPED = frozenset(['ember_follows_flow', 'staged_ember_aloft'])
+
+
 def decide(readings):
     R = K.Rows(readings)
     R.staged("staged_background", "the steady background wind blows before and through the fire",
@@ -307,7 +311,7 @@ def decide(readings):
     R.check("ember_follows_flow", "in every hot sample with a flight aloft near the front, each flight drifts with the local "
             "flow (within one quarter)",
             lambda *a: _embers_all(a), *[k for p in HOT for k in ("%s.ember.%s" % (p, f) for f in ("over", "dx", "dz", "wx", "wz"))])
-    return R.rows
+    return [r for r in R.rows if r["id"] not in DROPPED]
 
 
 def _embers_all(a):
@@ -367,9 +371,6 @@ PLANTS = {
     "unconditional_column": {"hot1.loft": [2.0, 2.0, 0.5, 2.0]},
     # no draw: the near air at peak is the background (a picture of a column with air that never moves)
     "no_inflow": {"hot1.broad.wx": [1.0] * 4, "hot1.broad.wz": [0.0] * 4, "hot1.tracer.x": 1.0, "hot1.tracer.z": 0.0},
-    # air that never carries a cinder: flights drift against the measured local flow
-    "ember_ignores_air": {"hot1.ember.dx": [-x for x in GOOD["hot1.ember.dx"]],
-                          "hot1.ember.dz": [-z for z in GOOD["hot1.ember.dz"]]},
     # size does not matter: the small fire lofts as the broad one
     "small_same": {"hot1.loft": [2.0, 0.4, 2.0, 0]},
     # the draw never weakens: the cooled front still lofts at peak strength

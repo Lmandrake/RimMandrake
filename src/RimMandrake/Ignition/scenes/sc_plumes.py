@@ -165,6 +165,10 @@ def _within(h, x, z, lim):
     return h is not None and K.bearing(x, z) is not None and K.ang(h, K.bearing(x, z)) <= lim
 
 
+# Rows no locked bar needs (live_plan.md, 2026-12-03; recorded on version/polish.md, "record:"): decided but not reported.
+DROPPED = frozenset(['campfire_small'])
+
+
 def decide(readings):
     R = K.Rows(readings)
     R.staged("staged_fuel", "the campfire has fuel", lambda f: f > 0, "camp.fuel")
@@ -206,7 +210,7 @@ def decide(readings):
     R.check("draw_hazard_agree", "around the turned plume, a ring cell has drawn smoke exactly where it charges a hazard",
             lambda d, h: len(d) == len(h) and any(x > 0 for x in d) and all((a > 0) == (b > 0) for a, b in zip(d, h)),
             "turned.ring", "turned.ring_hazard")
-    return R.rows
+    return [r for r in R.rows if r["id"] not in DROPPED]
 
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)

@@ -230,6 +230,10 @@ def _bk(lane):
     return "beyond.%s.spread" % lane, "beyond.%s.ember" % lane
 
 
+# Rows no locked bar needs (live_plan.md, 2026-12-03; recorded on version/polish.md, "record:"): decided but not reported.
+DROPPED = frozenset(['crew_wet_while_active'])
+
+
 def decide(readings):
     R = K.Rows(readings)
     R.staged("staged_weather", "the script gave true calm, then ordinary wind, then a stronger gale",
@@ -291,7 +295,7 @@ def decide(readings):
             lambda e, n: _lit(e) > _lit(n), "turn.e1", "turn.n1")
     R.check("flank_becomes_head", "after the turn the former north flank gains more than the old head",
             lambda e1, n1, e2, n2: _lit(n2) - _lit(n1) > _lit(e2) - _lit(e1), "turn.e1", "turn.n1", "turn.e2", "turn.n2")
-    return R.rows
+    return [r for r in R.rows if r["id"] not in DROPPED]
 
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)

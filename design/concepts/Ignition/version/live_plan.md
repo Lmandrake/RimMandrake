@@ -1,0 +1,797 @@
+# Ignition 0.1.0: the dense live plan
+
+Written before any live run of this plan (owner, 2026-12-03: *"I want dense overlapping minimal live test scenarios as a
+prerequisite before any live testing."*). Build complete and offline green at `e0cb9cb7` (`build_state.md`; the item's
+PROGRESS note of 2026-12-03).
+
+## The count: 9 scenarios for 18 locked bars
+
+The earlier plan ran 19 scenes for 22 tests: about one staged map and one load for each bar. This plan runs **9
+scenarios**. A scenario is one session on one stage map in one load. `scenes/dense.py` stages several member scenes side by side on that map and plays them on
+one clock. Each member keeps its own staging, readings and rows, and reads and acts at the same local ticks as it would
+alone (`selftest_ignition_scenes.py` DenseTests P1 to P4, each seen red on a planted fault). So one load decides up to
+four bars at the same time.
+
+Why 9 and not fewer:
+
+- **One wind per map.** Ignition runs one wind read per map (`plan.md` §Scope), and a scene holds still the wind history that its bar
+  needs. True calm (cover, breathing, shelter, shimmer), a steady wind (hot wall, fan, orders, blast, fire weather,
+  escape, black), a wind that turns north (plumes, ash, whole fire), and the three histories that each belong to one bar
+  (turning wind: ordinary, gust, calm, settled turn and hold; fire edge: calm, then wind, then the turn; embers: calm, then
+  a ramp to a held gale) cannot share a map. That gives 6 scenarios.
+- **Red sun reads the whole sky.** The redness is one map-wide read of the thickest pall. Any other member's smoke on the
+  map changes that reading. +1.
+- **Settings switch everything off.** The settings bar runs its whole session with every Ignition switch off, which would
+  switch off every other member's effect. +1.
+- **Broad fires apart from small stations.** In the steady wind, the broad fires (fire weather, black, escape) throw ember arcs and
+  pull inflow 10 cells past their edge (`RM_FireWeatherRule.ReachBeyondEdge`). Those would reach the readers and fuel of
+  the hot wall, fan, orders and blast stations. One split. +1.
+
+A smaller set would need a new wind history that replaces a decided scene's timeline. That is a rewrite of checks that
+already passed live (turning wind 33/33, fire edge 30/30, settings, shelter and blast SUCCESS), for one load saved each.
+
+## What every scenario holds still (Minimum Force)
+
+- The weather is a scripted wind fixture (`RM_IgnitionFixture_WindScript_*`). Every member of a scenario stages the same
+  script at the same tick, so the members share one forcing. Fires burn only the fuel staged in a station: the stage map
+  is bare granite with fertility 0, so a fire cannot cross the margin between stations.
+- Members stage in the listed order. The station allocator places them first-fit from the map's low corner. Under a +x
+  wind, the first-listed member is the most upwind, so the hot wall's upwind far side and the escape halves stand clear of
+  other members' smoke. Margins are 8 cells (calm) or 12 cells (fire) on every side.
+- The dense stage save `RM_Stage_<Game>_dense` (200 x 200, `stage_map.py make <game> --kind settlement --size 200 --save
+  RM_Stage_<Game>_dense`) is made in morning daylight. Shimmer and red sun read Direct Sun, so a night start is INVALID.
+
+## Staging faults of the batch logs (b3 to b10), designed out
+
+- Hot wall: the far air was read after the bar's own touch log lit. The far air is now polled before either touch log
+  lights (`956ce473`). A reader that stood beside the lit log was moved (b8).
+- Breathing: vanilla auto-roof closed the player-built lane walls, so a lane became one sealed store. The lanes are now
+  natural granite (`236a5708`). The retreat arm is held on arrival. The mask is the vacsuit helmet, which this list can
+  wear (`7939e400`).
+- Cover: the banks drifted because no wind script was staged. The calm script is now staged (`956ce473`).
+- Fire orders: the rag was read before it landed. The read now polls (b8). The water carriers are held.
+- Shelter: the keepers left their doors. They are now held on the doors (`756f9ce0`).
+- Ash: the fall spread under the burial depth before the payloads were read. The staged fall was raised (`956ce473`).
+- Fan: the unpowered block stood in conduit range. It now stands off it. The weather wind no longer flushes a
+  dead-end corridor, because a mod law was added: walls cast a lee (`b0ce5834`).
+- Black: the station needs a map 142 cells long. The dense save is 200 x 200.
+- Rows that no bar needs are not reported (`DROPPED` in each scene; each has a `record:` line on `polish.md`).
+
+## Planted faults
+
+Every row's predicate is seen FAIL offline on named wrong games (`PLANTS` in each scene; `selftest_ignition_scenes.py`).
+Each scene also has the absent-runtime fault (every row that needs a promised name FAILs). So this plan has **no
+live planted run**. The settings scene's own live plants (`all_off_but_<switch>`) are a second check of the same rows.
+They run only if a settings row reads differently live than offline, and then all of them in one load.
+
+## How a pass is run and recorded
+
+- One deploy of the small list (`version/small_list.json`), with Ignition and Baroque Biomes (Moving Dunes) at
+  `e0cb9cb7` or later. The pass takes one free game (ArchSmall first, then ArchBig).
+- A pass is one run of each of the 9 scenarios, in the order of the matrix. No code or scenario changes inside a pass.
+- Each member scene's verdict is recorded as its own test row with `maturation.py live-row` (test id = the scene id). The
+  row carries the evidence path of the scenario's run folder (`readings.json` holds every member's readings and rows).
+- The first scenario run of the pass also keeps the early-look save and grid key (`plan.md` line 12; `early_look.py`).
+- Each scenario prints `TICK RATE`: the game ticks played per wall second, reads excluded. This is the live reading of the perf rows of
+  `build_state.md`. It decides no bar.
+- After the pass, every non-pass row is classed MOD, HARNESS or SITE. All repairs are made offline as one batch. The next pass runs only
+  the scenarios whose inputs the repairs changed.
+
+## The matrix: locked bars against scenarios
+
+Columns: **1** dn_calm_air; **2** dn_steady_works; **3** dn_steady_front; **4** dn_turn_north; **5** dn_turning_wind; **6** dn_fire_edge; **7** dn_embers; **8** dn_red_sun; **9** sc_settings. `D` the scenario decides the bar (its member scene's rows); `+` it also reads the bar (an interaction scene).
+
+| bar | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| turning_wind |  |  |  |  | D |  |  |  |  |
+| fire_edge |  |  |  |  |  | D |  |  |  |
+| embers |  |  |  |  |  |  | D |  |  |
+| fire_weather |  |  | D |  |  |  |  |  |  |
+| fire_orders |  | D |  |  |  |  |  |  |  |
+| hot_wall |  | D |  |  |  |  |  |  |  |
+| plumes |  |  | + | D |  |  |  |  |  |
+| shelter | D |  | + |  |  |  |  |  |  |
+| breathing | D |  | + |  |  |  |  |  |  |
+| cover | D |  |  |  |  |  |  |  |  |
+| fan |  | D |  |  |  |  |  |  |  |
+| blast |  | D |  |  |  |  |  |  |  |
+| ash |  |  |  | D |  |  |  |  |  |
+| black |  |  | D |  |  |  |  |  |  |
+| red_sun |  |  |  |  |  |  |  | D |  |
+| shimmer | D |  |  |  |  |  |  |  |  |
+| settings |  |  |  |  |  |  |  |  | D |
+| whole_fire |  |  |  | D |  |  |  |  |  |
+
+## 1. dn_calm_air
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_calm_air.py --game <free game>`
+
+What it stages: true calm (every member stages RM_IgnitionFixture_WindScript_Calm; sc_shimmer stages no script and takes the calm). Smoke banks on a shot line, breathing lanes with smoke and gas, sealed and vented rooms beside an outdoor plume, and the shimmer court, side by side on one map.
+
+Map: the dense stage save `RM_Stage_<Game>_dense` (200 x 200). Members stage in this order, first-fit from the low corner (the first is the most upwind under a +x wind), margin 8:
+
+- `sc_cover` (bar `cover`): station 40 x 71 at map cell (1, 1); weather WindScript_Calm
+- `sc_breathing` (bar `breathing`): station 31 x 37 at map cell (57, 1); weather WindScript_Calm
+- `sc_shelter` (bar `shelter`): station 40 x 26 at map cell (104, 1); weather WindScript_Calm
+- `sc_shimmer` (bar `shimmer`): station 34 x 24 at map cell (160, 1); weather none staged
+
+Timeline: one clock for all members; each member plays, reads and acts at the same local ticks as alone (dense.py P1). The longest member plays 113040 ticks offline (a polling member ends sooner live).
+
+### sc_cover: bar `cover`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_none_before`: no turret had found a target before the crossing (the crossers start out of range)
+- `staged_turrets_search`: every turret searched gas-blockably after the crossing order
+- `staged_reports`: every shooter made a shot report after its attack order
+- `staged_smoke_on_line`: head-height smoke stands on the line in the ignition, overlap and shift lanes
+- `staged_native_on_line`: native BlindSmoke stands on the line in the native and overlap lanes
+- `staged_native_only`: the native lane's line holds no Ignition smoke and the ignition lane's no native gas
+- `staged_offline`: the offline bank stands off the line and leaves the line clear
+- `staged_overhead`: the overhead bank is over the line in the overhead layer and absent at head height
+- `staged_clear`: the clear lane's line holds no smoke and no native gas
+- `staged_shift_moved`: after +1500 the shift bank left the line and stands 3 cells south
+- `clear_baseline`: the clear lane's report: smoke factor 1, source clear
+- `ignition_worsens`: an eligible shot through Ignition smoke: factor < 1, source Ignition, hit chance under clear
+- `native_response`: a shot through native BlindSmoke: factor < 1, source BlindSmoke
+- `one_response`: Ignition smoke gives the same one smoke factor as native BlindSmoke
+- `overlap_no_second`: overlapping native and Ignition smoke: source both, the one factor (never multiplied)
+- `offline_clear`: the offline bank leaves the clear report and targeting: factor 1, source clear, crosser found
+- `overhead_clear`: the overhead bank leaves the clear report and targeting: factor 1, source clear, crosser found
+- `turret_blocked_native`: the native turret searched after the crossing and never found the crosser
+- `turret_blocked_ignition`: the ignition turret searched after the crossing and never found the crosser
+- `turret_blocked_overlap`: the overlap turret searched after the crossing and never found the crosser
+- `clear_acquires`: the clear turret found this lane's crosser after the crossing
+- `shift_returns`: the shift turret found nothing while the bank stood and found the crosser after it moved
+- `report_matches_targeting`: in every lane a clear report goes with a found target and a smoked report with none
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `ignition_ignored`, `map_wide_penalty`, `no_reacquire`, `overlap_multiplies`, `report_without_targeting`, `two_responses`.
+
+### sc_breathing: bar `breathing`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_gear`: the mask stops lung dose, the goggles stop eye irritant and no lung dose, u wears nothing
+- `staged_baseline`: u, m, g and cu start with clean lungs and eyes
+- `staged_lungless`: the militor reads lungless
+- `staged_refuges`: the refuges of the smoke, gas and weather lanes are breathable
+- `staged_blind`: native BlindSmoke stands at bu and at ou
+- `staged_field`: the smoke field stands at u and at ou
+- `staged_clear`: the clear lane reads no smoke and no hazard at cu
+- `staged_retreat_ordered`: r was warned and the retreat order was issued
+- `smoke_distress`: harmful smoke: u has a lung dose, eye irritant and a symptom stage
+- `gas_distress`: harmful gas: gu has a lung dose and a symptom stage
+- `weather_distress`: weather smoke: wu has a lung dose
+- `smoke_warns`: smoke warns: r and u each have a warning letter
+- `gas_warns`: harmful gas warns too (not a smoke-only warning)
+- `warn_before_collapse_smoke`: the smoke lethality arm was warned before it collapsed
+- `warn_before_collapse_gas`: the gas lethality arm was warned before it collapsed
+- `smoke_lethal`: sustained smoke reaches a death the map records as smoke
+- `gas_lethal`: sustained harmful gas reaches a death the map records as gas
+- `retreat_dose_falls`: in the refuge r's dose falls
+- `retreat_eases`: in the refuge r's symptom stage eases
+- `retreat_recovers`: r recovers (episode closed) and never collapses
+- `new_episode_warns`: after true recovery, r's re-entry warns again (a later warning)
+- `mask_window`: the mask lowers the lung dose against matched exposure
+- `goggles_eyes`: the goggles lower the eye irritant against matched exposure
+- `goggles_not_mask`: the goggles do not match the mask's breath benefit
+- `lungless_no_dose`: the lungless militor takes no dose (at the comparison and at the end)
+- `blind_no_lung`: native BlindSmoke alone adds no lung dose
+- `overlap_no_double`: BlindSmoke over the smoke field does not double-charge: ou's dose is positive and under 1.5 x u's (halfway to double)
+- `worker_avoids`: the uncommanded worker's own AI left the plume and it never collapsed
+- `clear_worker_keeps`: the clear-air worker had no smoke-induced job change
+- `clean_air_clean`: clean air: cu has no dose, no eye irritant, stage 0 and no warning
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `blind_harms`, `clear_worker_forced`, `goggles_seal_lungs`, `late_warning`, `lungless_dosed`, `no_recovery`, `overlap_doubles`, `smoke_only_warning`.
+
+### sc_shelter: bar `shelter`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_roofs`: every room's roof was laid
+- `staged_fuel`: the three campfires have fuel
+- `staged_tar`: the dirtier hearths burn tar (smoke material Tar at the hearth)
+- `staged_doors_open`: every held door is an open port at +1200 and +3000
+- `staged_doors_shut`: the shut doors are shut ports at +1200 and +3000
+- `staged_vents_are_ports`: the chimney and the smoke hole are room ports
+- `staged_outside`: the outside banks stand before E, I and J, and C's outside is cleaner than each of them
+- `staged_dirtier`: the tar room with its door alone is smokier than the campfire room with its door (dirtier)
+- `clean_room_clear`: the clean shut room J stays clear at head height and reads no breathing hazard at its door
+- `source_fills_roof_first`: the closed source room D holds more smoke under its roof than at head height at +150
+- `roof_lets_fill`: D's head-height smoke rises from +150 to +3000 (the roof never blocks an internal source)
+- `door_clears_ordinary`: the open clean door clears the campfire room C to under half of the shut room D
+- `shut_trapped`: with its only port shut, D holds more head-height smoke than the open room C
+- `dense_door_no_clear`: the same hearth and door onto a dense bank (E) hold more smoke than onto clean air (C)
+- `chimney_vents`: the working chimney clears the tar room G to under half of the door-only tar room F
+- `hole_vents`: the working smoke hole clears the tar room H to under half of the door-only tar room F
+- `admit_front`: the open door admits the outside plume into I: smoke at the door cell, at least as much as far in
+- `admit_breath`: I's breathing-height read at the door cell is positive
+- `admit_rises`: I's head-height smoke in the middle rises from +150 to +3000
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `chimney_decorative`, `door_admits_nothing`, `door_ignores_outside`, `fills_floor_first`, `hole_decorative`, `roof_blocks_source`, `shut_room_leaks`.
+
+### sc_shimmer: bar `shimmer`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_sun`: Direct Sun reads on both sunlit patches and none under the canopy
+- `staged_patch_heat`: source heat reads on both hot patches and none on the cool patch
+- `staged_sources_hot`: the walled fire, the active stove and smelter and the foreign source read hot
+- `staged_idle_cold`: the idle stove and smelter read no heat
+- `staged_power`: the active appliances are powered and the idle ones are not
+- `staged_campfire`: the walled campfire has fuel
+- `staged_smoke`: the smoke hazard stands at both samples
+- `staged_pulse_cold`: the foreign source is cold at the late sample
+- `staged_watcher`: the colonist stands at his cell (within one cell)
+- `sunny_hot_ripples`: shimmer shows over the hot sunlit patch
+- `shaded_hot_sharp`: no shimmer over the hot shaded patch
+- `cool_sunny_sharp`: no shimmer over the cool sunlit patch
+- `fire_wavers`: shimmer shows over the hot fire
+- `stove_wavers`: shimmer shows over the hot stove
+- `smelter_wavers`: shimmer shows over the hot smelter
+- `foreign_wavers`: shimmer shows over the hot foreign
+- `idle_stove_sharp`: no shimmer over the idle stove
+- `idle_smelter_sharp`: no shimmer over the idle smelter
+- `narrow_sunny`: no shimmer three cells past the sunny source's edge (narrow, local)
+- `narrow_fire`: no shimmer three cells past the fire source's edge (narrow, local)
+- `narrow_stove`: no shimmer three cells past the stove source's edge (narrow, local)
+- `narrow_smelter`: no shimmer three cells past the smelter source's edge (narrow, local)
+- `narrow_foreign`: no shimmer three cells past the foreign source's edge (narrow, local)
+- `pulse_fades`: the foreign source's shimmer falls below one tenth once it is cold
+- `smoke_not_shimmer`: no shimmer over the smoke hazard at either sample
+- `pawn_sharp`: no shimmer over the colonist's cell
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `broad_blur`, `cold_loops`, `no_fade`, `shade_ignored`, `smoke_shimmers`, `stove_only`, `sun_only`.
+
+## 2. dn_steady_works
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_steady_works.py --game <free game>`
+
+What it stages: one steady ordinary wind toward +x (RM_IgnitionFixture_WindScript_Steady). The hot wall first (its far face is upwind, and the first station is the most upwind one), then the fan corridors, the fire orders and the blast, downwind of it in that order.
+
+Map: the dense stage save `RM_Stage_<Game>_dense` (200 x 200). Members stage in this order, first-fit from the low corner (the first is the most upwind under a +x wind), margin 12:
+
+- `sc_hot_wall` (bar `hot_wall`): station 30 x 27 at map cell (1, 1); weather WindScript_Steady
+- `sc_fan` (bar `fan`): station 24 x 55 at map cell (55, 1); weather WindScript_Steady
+- `sc_fire_orders` (bar `fire_orders`): station 40 x 80 at map cell (103, 1); weather WindScript_Steady
+- `sc_blast` (bar `blast`): station 36 x 26 at map cell (1, 80); weather WindScript_Steady
+
+Timeline: one clock for all members; each member plays, reads and acts at the same local ticks as alone (dense.py P1). The longest member plays 30120 ticks offline (a polling member ends sooner live).
+
+### sc_hot_wall: bar `hot_wall`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_fire_stone`: the near fire against the stone run burns at the hot sample
+- `staged_out_stone`: the near fire against the stone run is out at the cool sample
+- `staged_fire_metal`: the near fire against the metal run burns at the hot sample
+- `staged_out_metal`: the near fire against the metal run is out at the cool sample
+- `staged_campfire`: the mild control's campfire has fuel
+- `staged_near_at_wall`: the near pawn still stands at the stone run's face (within one cell)
+- `far_heat_stone`: the stone run's far face is warmer at the hot sample than before lighting
+- `heat_builds_stone`: heat crosses the stone run over time (early far face cooler than hot)
+- `heat_bounded_stone`: the stone run's far-face heat stays inside 0..100
+- `cue_local_stone`: the stone run shows the hot-face cue at its heated middle, weaker at its end
+- `cools_stone`: the stone run's far-face heat and cue recede below one tenth once the fire is out
+- `wall_intact_stone`: the stone run's middle cell keeps its hit points
+- `far_heat_metal`: the metal run's far face is warmer at the hot sample than before lighting
+- `heat_builds_metal`: heat crosses the metal run over time (early far face cooler than hot)
+- `heat_bounded_metal`: the metal run's far-face heat stays inside 0..100
+- `cue_local_metal`: the metal run shows the hot-face cue at its heated middle, weaker at its end
+- `cools_metal`: the metal run's far-face heat and cue recede below one tenth once the fire is out
+- `wall_intact_metal`: the metal run's middle cell keeps its hit points
+- `near_pawn_distress`: the near pawn receives radiant wall heat and wall-caused stress at the hot sample
+- `foil_safe`: the distant foil receives no radiant heat and no stress at any sample
+- `touch_fuel_lit`: sustained heat lit fuel touching a far face (stone or metal)
+- `distant_unlit`: the distant fuel is neither lit through the wall nor burned
+- `mild_no_danger`: the mild near-side heat warms its far face less than the stone fire does and lights nothing
+- `no_stress_after`: after cooling the near pawn carries no wall-caused stress
+- `sealed_far_air`: far-side head-height smoke at the last poll before either touch log lit is no more than before lighting (no leak)
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `distant_lit`, `foil_heated`, `instant_heat`, `mild_ignites`, `no_cooling`, `smoke_leak`, `stone_only`, `unbounded`, `wall_damaged`.
+
+### sc_fan: bar `fan`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_released`: every gas puff ended its finite release by +60 (the source adds nothing after)
+- `staged_matched_blind_on_open`: blind_on_open and blind_off_open start with matched mass (within a quarter)
+- `staged_matched_blind_on_sealed`: blind_on_sealed and blind_off_sealed start with matched mass (within a quarter)
+- `staged_matched_tox_on_open`: tox_on_open and tox_off_open start with matched mass (within a quarter)
+- `staged_matched_tox_on_sealed`: tox_on_sealed and tox_off_sealed start with matched mass (within a quarter)
+- `staged_powered`: every powered fan pushes at +600
+- `identity_blind`: BlindSmoke stands outside the powered open outlet and no other kind is there
+- `through_exhaust_blind`: the powered open corridor puts more BlindSmoke outside than the unpowered one
+- `toward_exhaust_blind`: powered airflow carries more BlindSmoke to the far cell than the unpowered corridor
+- `clears_sooner_blind`: the powered near cell is clear by +1800 (a tenth of its start) and clearer than the unpowered one (power off reaches clear air later)
+- `exhaust_accounts_blind`: the powered open corridor holds less BlindSmoke than its sealed twin while BlindSmoke stands outside (the loss went out the exhaust)
+- `sealed_no_transfer_blind`: the sealed powered corridor has no BlindSmoke outside at +600 or +1800
+- `sealed_no_sink_blind`: the sealed powered corridor keeps at least nine tenths of the sealed unpowered corridor's BlindSmoke mass at +1800 (no extra sink)
+- `sealed_redistributes_blind`: the trapped BlindSmoke still reaches the sealed corridor's far cell
+- `native_decay_blind`: both sealed BlindSmoke corridors hold less at +1800 than at +60 (native decay goes on)
+- `identity_tox`: ToxGas stands outside the powered open outlet and no other kind is there
+- `through_exhaust_tox`: the powered open corridor puts more ToxGas outside than the unpowered one
+- `toward_exhaust_tox`: powered airflow carries more ToxGas to the far cell than the unpowered corridor
+- `clears_sooner_tox`: the powered near cell is clear by +1800 (a tenth of its start) and clearer than the unpowered one (power off reaches clear air later)
+- `exhaust_accounts_tox`: the powered open corridor holds less ToxGas than its sealed twin while ToxGas stands outside (the loss went out the exhaust)
+- `sealed_no_transfer_tox`: the sealed powered corridor has no ToxGas outside at +600 or +1800
+- `sealed_no_sink_tox`: the sealed powered corridor keeps at least nine tenths of the sealed unpowered corridor's ToxGas mass at +1800 (no extra sink)
+- `sealed_redistributes_tox`: the trapped ToxGas still reaches the sealed corridor's far cell
+- `native_decay_tox`: both sealed ToxGas corridors hold less at +1800 than at +60 (native decay goes on)
+- `unpowered_no_push`: no unpowered fan pushes
+- `forced_flow`: the local flow mid-corridor runs harder toward the outlet with the fan powered than off
+- `facing_changes_drift`: the reversed fan turns the mid-corridor drift back (x below the unpowered corridor's) and puts less ToxGas outside than the forward fan
+- `weather_outside`: outside the fans' reach the local vector follows the weather bearing (within one eighth)
+- `carrier_RotStink`: RotStink moves out the powered open outlet as itself (no other kind there)
+- `carrier_DeadlifeDust`: DeadlifeDust moves out the powered open outlet as itself (no other kind there)
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `facing_ignored`, `identity_swapped`, `sealed_leaks`, `sealed_sink`, `smoke_only_adapter`, `unpowered_drives`. Dropped rows (no bar needs them; `polish.md` record): `off_ambient_blind`, `off_ambient_tox`.
+
+### sc_fire_orders: bar `fire_orders`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_wind`: the steady wind blows (the upwind side is the safe side)
+- `staged_grass_wetted`: the water job wetted the burning grass cell
+- `staged_twin_burns`: the unwetted grass twin was burning in the first sample
+- `direct_shows_now`: the direct order runs at once: curJob is RM_IgnitionLightFire on the order's tick
+- `direct_lit`: the direct target lit
+- `direct_safe_side`: the pawn lit from the upwind (west) side next to the target, though it started downwind
+- `unreach_refused`: the unreach order shows a visible refusal with reason 0
+- `unreach_unlit`: the unreach target stays unlit
+- `wet_refused`: the wet order shows a visible refusal with reason 1
+- `wet_unlit`: the wet target stays unlit
+- `unreach_job_completes`: the unreachable job is over (curJob no longer RM_IgnitionLightFire), not stalled
+- `nonfuel_refused`: the bare target is refused with reason 2 (not fuel) and stays unlit
+- `nonfuel_no_job`: no RM_IgnitionLightFire job was started for the bare target (none at once, none later)
+- `twin_lights`: the dry eligible twin lights and shows no refusal
+- `rag_grated_reaches_spill`: the rag aimed at the grated deck lights the dry spill below it
+- `rag_grated_aim_unlit`: the fuel-less deck surface at the aim stays unlit
+- `rag_solid_blocks`: through the solid deck the spill and the deck both stay unlit
+- `rag_dry_spill_lit`: the rag lights the dry spill on the ground
+- `rag_wetspill_unlit`: the wet landing lights neither its spill, its cell nor its 8 dry grass neighbours
+- `rag_sub_unlit`: the submerged landing lights neither its spill, its cell nor its 8 dry grass neighbours
+- `rag_inert_unlit`: the inert landing lights neither its spill, its cell nor its 8 dry grass neighbours
+- `rag_solid_ring_unlit`: none of the 8 dry grass neighbours below the solid deck lit
+- `declared_ignites`: the declared hot source lights the dry grass beside it
+- `inert_declared_no_ignition`: the declared inert source lights nothing
+- `undeclared_no_ignition`: an attempt with no source declaration lights nothing
+- `grass_water_suppresses`: a sample where the wetted grass fire is out while its unwetted twin burns
+- `grass_wet_stays_out`: once out, the wetted grass cell does not relight beside its burning twin
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `animation_only_aim`, `below_wetness_veto`, `fake_declared_ignition`, `inert_lights_neighbours`, `nearest_side`, `nonfuel_queued`, `silent_stall`, `through_solid_deck`, `water_ignored`. Dropped rows (no bar needs them; `polish.md` record): `floating_follows_declaration`, `staged_floating_lit`.
+
+### sc_blast: bar `blast`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_door_shut`: the shed's door is shut
+- `staged_clean`: before the blast no notice was handled and no soot lies at the read cells
+- `notice_once`: the hot notice sent twice with one identity is handled once
+- `open_fuel_lit`: hot air lit the exposed hay
+- `shielded_unlit`: the hay behind the shut door is not lit
+- `inert_unlit`: the inert granite stack is not lit
+- `soot_reached`: soot lies at the reached open cells east and north and on the non-fuel foil
+- `shelter_clean`: no soot and no head-height smoke inside the shut shed
+- `doorway_attenuated`: soot inside the open doorway is less than in open ground at the same distance
+- `smoke_is_blast`: the smoke beside the blast is blast smoke
+- `smoke_downwind`: the lingering smoke is denser downwind than upwind
+- `smoke_drifts`: the smoke far downwind is denser at the linger sample than at the first
+- `harmless_no_wake`: the harmless blast leaves no soot, smoke, fire or hot notice
+- `replay_no_extra`: the replayed notice adds no handled notice
+- `fresh_serviced`: a fresh hot notice is handled
+- `push_owned`: the push consumer receives the blast's push once, and the replay adds none
+- `no_throw`: the loose granite stack did not move
+- `flash_once`: two valid flashes make exactly two flash events
+- `inert_gas_inert`: the undeclared gas with a spark lights nothing and lays no soot
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `door_leaks`, `doorway_open_field`, `harmless_wakes`, `ignition_throws`, `inert_gas_flashes`, `inert_lit`, `no_dedup`, `smoke_static`.
+
+## 3. dn_steady_front
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_steady_front.py --game <free game>`
+
+What it stages: one steady ordinary wind toward +x (RM_IgnitionFixture_WindScript_Steady), the broad fires: the long black lane, the escape halves, then the fire-weather arms most downwind (the strongest ember arcs land on bare map). Kept apart from dn_steady_works: a broad front's inflow and its ember arcs would reach the small stations' readers and fuel.
+
+Map: the dense stage save `RM_Stage_<Game>_dense` (200 x 200). Members stage in this order, first-fit from the low corner (the first is the most upwind under a +x wind), margin 12:
+
+- `sc_black` (bar `black`): station 40 x 140 at map cell (1, 1); weather WindScript_Steady
+- `sc_air_and_escape` (bar `air_and_escape`): station 40 x 34 at map cell (65, 1); weather WindScript_Steady
+- `sc_fire_weather` (bar `fire_weather`): station 56 x 56 at map cell (129, 1); weather WindScript_Steady
+
+Timeline: one clock for all members; each member plays, reads and acts at the same local ticks as alone (dense.py P1). The longest member plays 11260 ticks offline (a polling member ends sooner live).
+
+### sc_black: bar `black`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_black_spent`: every arm's black is spent ground at T_FLEE (burnedTick >= 0 on every cell)
+- `staged_worker_flees`: the worker runs a flee job in some sample in every arm (the real trigger)
+- `staged_animal_flees`: the animal runs a flee job in some sample in every arm (the real trigger)
+- `staged_route_smoke`: the route smoke lies on the approach and not on that arm's black
+- `staged_dest_smoke`: the destination smoke lies over the smoky_dest black
+- `safe_clear`: the shared read: every cell of the clear black qualifies (cool, breathable, connected)
+- `unsafe_disconnected`: no cell of the walled-off black qualifies
+- `unsafe_hot`: no cell of the still-hot black qualifies
+- `unsafe_smoky`: no smoke-covered cell of the smoky_dest black qualifies
+- `hot_requalifies`: the hot black qualifies once cool (T_FLEE + 4000)
+- `clear_worker_uses_black`: the fleeing worker steps onto the clear black
+- `disconnected_worker_avoids`: the fleeing worker never stands on the disconnected black
+- `hot_worker_avoids`: the fleeing worker never stands on the hot black
+- `smoky_route_worker_avoids`: the fleeing worker never stands on the smoky_route black
+- `smoky_dest_worker_avoids`: the fleeing worker never stands on the smoky_dest black
+- `clear_animal_uses_black`: the fleeing animal steps onto the clear black
+- `disconnected_animal_avoids`: the fleeing animal never stands on the disconnected black
+- `hot_animal_avoids`: the fleeing animal never stands on the hot black
+- `smoky_route_animal_avoids`: the fleeing animal never stands on the smoky_route black
+- `smoky_dest_animal_avoids`: the fleeing animal never stands on the smoky_dest black
+- `fire_live`: the clear arm's field still burns at the window's end
+- `retreat_breathable`: the clear worker ends the retreat clean (breathing lastStage 0)
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `black_only_sole_exit`, `dead_fire`, `disconnected_selected`, `never_requalifies`, `retreat_into_smoke`, `scar_always_safe`, `scripted_escape`, `smoke_ignored`.
+
+### sc_air_and_escape: bar `air_and_escape`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_lanes_black`: both lanes burned through (every lane cell has a burn tick, pre)
+- `staged_cooled`: no front is left on the map: the black is cooled (pre)
+- `staged_plume_on_main`: the tar plume runs down the main black lane (smoke on it, tar material, S)
+- `staged_control_short`: the control plume stops short: every control lane cell under an eighth of the main lane's mean (S)
+- `staged_door_clean`: the doorway faces a clean side: its outside cell under an eighth of the main lane's mean (S)
+- `staged_trigger`: the fire next to each pawn is real (a patch cell burned in both halves, F05)
+- `main_avoids_black`: fleeing, the main pawn never stands on the smoke-invaded black lane
+- `control_uses_black`: fleeing in the matched wind, the control pawn stands on its cooled clean black lane (eligible again)
+- `reach_main`: the main pawn ends inside its refuge and Mobile (G)
+- `no_collapse_main`: the main pawn never collapses (lastStage below 4 at every sample)
+- `reach_control`: the control pawn ends inside its refuge and Mobile (G)
+- `no_collapse_control`: the control pawn never collapses (lastStage below 4 at every sample)
+- `refuge_clear_S`: both refuges read under an eighth of the main lane's mean smoke inside (S)
+- `refuge_clear_G`: both refuges read under an eighth of the main lane's mean smoke inside (G)
+- `plume_still_there`: the main lane is still smoky while the pawns shelter (G above an eighth of S)
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `collapse`, `control_never_uses_black`, `main_enters_smoky_black`, `refuge_unreached`, `smoky_refuge`.
+
+### sc_fire_weather: bar `fire_weather`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_background`: the steady background wind blows before and through the fire
+- `staged_broad_front`: the front is broad: frontCellCount reaches the 12-cell ignition line in a hot sample
+- `staged_arms_burned`: the broad, roofed and small patches burned (burnedTick at each centre >= 0)
+- `staged_roof`: the roofed arm stands under a roof (roofGrid at its centre names a roof)
+- `staged_cool_smokes`: the cool source emits smoke over its cell
+- `before_no_draw`: before ignition every broad near reader reads the background (deviation <= 1/10 of it)
+- `column_lofts`: the broad front raises a column (columnStrength > 0, broad loft > 0) at peak
+- `column_coherent`: the column's centre stands over the broad patch (grown by the 3-cell reader distance)
+- `inflow_broad_W`: the W near reader's air is drawn toward the broad fire (draw > 0) at peak
+- `inflow_broad_E`: the E near reader's air is drawn toward the broad fire (draw > 0) at peak
+- `inflow_broad_S`: the S near reader's air is drawn toward the broad fire (draw > 0) at peak
+- `inflow_broad_N`: the N near reader's air is drawn toward the broad fire (draw > 0) at peak
+- `far_background_hot`: the far reader keeps the background bearing and strength at peak
+- `far_background_cool`: the far reader keeps the background when the front has cooled
+- `draw_weakens`: the broad loft is weaker when cool than at peak (cool < max over the hot samples)
+- `near_returns`: every broad near reader deviates less from the background when cool than at peak
+- `small_smaller_loft`: the small fire lofts less than the broad front at peak
+- `roof_damps_loft`: the roofed patch lofts less than the open broad front at peak
+- `small_draws_less`: the small arm's mean draw over its 4 readers is less than the broad's
+- `roof_draws_less`: the roof arm's mean draw over its 4 readers is less than the broad's
+- `cool_no_loft`: the cool smoke source raises no loft at peak
+- `cool_no_inflow`: the cool source's readers read the background (deviation <= 1/10 of it) at peak
+- `smoke_follows_flow`: the tracer plume heads along the measured local flow (within one quarter)
+- `smoke_bends_toward_heat`: the tracer plume heads closer to the fire at peak than before ignition
+- `flow_bends_at_tracer`: the tracer's local flow is drawn toward the fire (draw > 0) at peak
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `global_override`, `never_cools`, `no_inflow`, `roof_no_damp`, `small_same`, `unconditional_column`. Dropped rows (no bar needs them; `polish.md` record): `ember_follows_flow`, `staged_ember_aloft`.
+
+## 4. dn_turn_north
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_turn_north.py --game <free game>`
+
+What it stages: ordinary wind toward +x, turning toward +z at +1500 (RM_IgnitionFixture_WindScript_TurnNorth): the plumes, the ash fall and burial, and the whole fire with its crew and sweep.
+
+Map: the dense stage save `RM_Stage_<Game>_dense` (200 x 200). Members stage in this order, first-fit from the low corner (the first is the most upwind under a +x wind), margin 12:
+
+- `sc_plumes` (bar `plumes`): station 40 x 32 at map cell (1, 1); weather WindScript_TurnNorth
+- `sc_ash` (bar `ash`): station 24 x 26 at map cell (65, 1); weather WindScript_TurnNorth
+- `sc_whole_fire` (bar `whole_fire`): station 40 x 30 at map cell (113, 1); weather WindScript_TurnNorth
+
+Timeline: one clock for all members; each member plays, reads and acts at the same local ticks as alone (dense.py P1). The longest member plays 15360 ticks offline (a polling member ends sooner live).
+
+### sc_plumes: bar `plumes`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_fuel`: the campfire has fuel
+- `staged_materials`: tar smoke reads material Tar at the tar source and grass smoke reads Grass at the lit patch
+- `staged_banks`: both weather banks stand at +150
+- `staged_under_deck`: both decks hold under-deck smoke over the common source
+- `staged_roofs`: both rooms' roofs were laid
+- `staged_ports`: the doorway is an open port and the shut door a shut port
+- `staged_shut_exposed`: the shut room's door faces the bank (smoke in front of it at +1200)
+- `campfire_downwind_ord`: the campfire ring's heading lies within a quarter of the lane flow (ord)
+- `campfire_downwind_turned`: the campfire ring's heading lies within a quarter of the lane flow (turned)
+- `plume_turns`: the ring heading moves by more than two eighths with the wind turn
+- `campfire_thins`: the campfire plume thins downwind: 2 cells > 6 cells > 0
+- `grass_thinner_than_tar`: grass smoke reads thinner than tar smoke at matched distance and time
+- `bank_travels`: the weather bank's centroid moves within a quarter of the measured lane flow
+- `bank_reaches_doorway`: the bank reaches the open doorway
+- `open_room_rises`: the open room's middle rises from +150 to +1200
+- `open_room_breath`: the open room's breathing-height read is positive at +1200
+- `shut_room_clean`: the shut room's middle reads no smoke and no hazard at +1200 and +2700
+- `grate_passes`: smoke passes the grate: positive above it
+- `grate_agrees`: above the grate the breathing-height hazard is positive with the drawn smoke
+- `solid_blocks`: nothing above the solid deck's centre: smoke 0 and hazard 0
+- `draw_hazard_agree`: around the turned plume, a ring cell has drawn smoke exactly where it charges a hazard
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `bank_static`, `decorative_plume`, `draw_without_hazard`, `no_density_contrast`, `no_thinning`, `shut_room_leaks`, `solid_leaks`. Dropped rows (no bar needs them; `polish.md` record): `campfire_small`.
+
+### sc_ash: bar `ash`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_stacks`: the marked stacks have their counts (A, B, C, R, S1, S2)
+- `staged_seedling`: the potato is a very small seedling (less than a quarter grown, the growth a player reads) and the bush is a low plant with its own show-through depth
+- `staged_sand`: each sand fixture buried its meal in one Moving Dunes cache (P2)
+- `staged_overlap`: ash really lies over S2's sand cache (P2)
+- `staged_matched_plants`: grass and seedling lie under matched ash (depths within one eighth of each other, P3)
+- `drift_east`: before the turn ash lands downwind: the east ring's mean beats the west's and the north's
+- `drift_turns`: after the turn the north ring gains more than the south ring and more than the east ring
+- `roof_lane_clear_P1`: the roofed lane stays clear (every cell 0) while each matched exposed cell has ash (P1)
+- `roof_lane_clear_P2`: the roofed lane stays clear (every cell 0) while each matched exposed cell has ash (P2)
+- `mound_marks_A`: one visible mound marks A: its contentIds hold A's ThingID and A is off the map (P3)
+- `mound_marks_B`: one visible mound marks B: its contentIds hold B's ThingID and B is off the map (P3)
+- `mound_marks_C`: one visible mound marks C: its contentIds hold C's ThingID and C is off the map (P3)
+- `covered_no_mound`: no mound by the roofed stack R, which still lies loose there (control, P3)
+- `ash_slows`: ash on A's path adds path cost; a clean cell adds none (P3)
+- `grass_shows`: ordinary ash leaves the grass visible (P3)
+- `seedling_hidden`: the same ash covers the very small seedling (P3)
+- `bush_hidden_deep`: deeper ash (more than at the grass) hides the bush (P3)
+- `bush_alive`: the hidden bush stays alive: one Plant_Bush stands there under the ash and after the rain
+- `bush_reappears`: the bush shows again once the rain has lowered the ash
+- `sweep_recovers_A`: sweeping recovers A: no mound, the same ThingID loose once, the same count
+- `sweep_restores_travel`: after the sweep A's cell adds no ash path cost
+- `dry_control_C`: the untouched marked stack C stays buried under its mound after A's sweep (control)
+- `B_waits_for_rain`: B, not yet cleared, stays buried under its mound after A's sweep
+- `rain_recovers_B`: rain recovers B: no mound, the same ThingID loose once, the same count
+- `rain_restores_travel`: after the rain B's cell adds no ash path cost
+- `once_A`: the rain neither duplicates nor removes the recovered A
+- `sand_keeps_S2`: sweeping the ash over S2 clears the ash but leaves the sand cache hidden and the meal buried
+- `sand_reveals_S2`: clearing S2's sand gives the same meal exactly once and no mound
+- `no_sand_payload_K3`: sweeping ash does not open, copy or consume the sand-only cache S1, nor make a mound
+- `no_sand_payload_K5`: rain does not open, copy or consume the sand-only cache S1, nor make a mound
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `bush_killed`, `decorative_mound`, `missing_mound`, `no_slowdown`, `rain_duplicates`, `replacement_supplies`, `roof_ignored`, `static_deposition`, `sweep_opens_sand`.
+
+### sc_whole_fire: bar `whole_fire`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_payload`: the marked stack is there with its count
+- `staged_exposed`: the crew is really exposed when the order is given (lung dose above 0 for both, O)
+- `staged_front_at_break`: the fire reached the break (a cell of the bank's last column burned by END)
+- `ran_east`: before the turn the burn lies east of the ignition more than north or south of it (P1)
+- `turned_north`: after the turn the newly burned cells lie north of the earlier burn more than east of it (P2)
+- `front_continues`: the same front still has cells at P1 and P2
+- `footprint_spent`: every cell burned by P1 keeps its burn tick at P2 and END (the spent footprint does not reburn)
+- `break_holds`: the break holds: no cell of the far bank burns (END)
+- `smoke_follows_P1`: before the turn the east probes read more smoke than the north probes (P1)
+- `smoke_follows_P2`: after the turn the north probes read more smoke than the east probes (P2)
+- `crew_no_collapse_A`: crew A never collapses (lastStage below 4 at every sample)
+- `crew_sheltered_A`: crew A ends inside its refuge and Mobile (END)
+- `crew_no_collapse_B`: crew B never collapses (lastStage below 4 at every sample)
+- `crew_sheltered_B`: crew B ends inside its refuge and Mobile (END)
+- `shut_entry_detour`: with its clean entry shut, B reaches the refuge through its far door: seen east of the refuge before it is first inside, and later than A
+- `refuge_clear_P1`: both refuges read under an eighth of the plume probes' mean smoke inside (P1)
+- `refuge_clear_P2`: both refuges read under an eighth of the plume probes' mean smoke inside (P2)
+- `refuge_clear_T`: both refuges read under an eighth of the plume probes' mean smoke inside (T)
+- `refuge_clear_END`: both refuges still read under an eighth of the plume's smoke at P2 (END)
+- `ember_dry_lights`: the ember landing lights the dry bank (P1) and the dry bank burns (END)
+- `ember_wet_holds`: the matched ember landing does not light the wet bank (P1)
+- `wet_bank_unburned`: no cell of the wet bank burns (END)
+- `no_invented_tar`: before its declaration the tar cell has no tar smoke, no burn and no ember
+- `tar_declared`: once declared, the tar source's smoke reads as tar (T)
+- `native_loop`: the lighter is still Mobile after the fire (END)
+- `mound_marks_payload`: one mound marks the marked stack: its contentIds hold the ThingID, the stack is off the map (END)
+- `sweep_recovers_payload`: the sweep recovers the same stack once with the same count, and no mound (SW)
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `break_jumped`, `crew_collapsed`, `footprint_reburns`, `invented_tar`, `prescripted_front`, `replacement_payload`, `shut_door_ignored`, `smoke_in_refuge`, `wet_bank_lit`.
+
+## 5. dn_turning_wind
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_turning_wind.py --game <free game>`
+
+What it stages: the wind readers through ordinary wind, a gust, calm, a settled turn and a held bearing (RM_IgnitionFixture_WindScript_Turn). Alone: no other bar is decided under this wind history.
+
+Map: the game's ordinary stage save `RM_Stage_<Game>_settlement` (100 x 100). Members stage in this order, first-fit from the low corner (the first is the most upwind under a +x wind), margin 4:
+
+- `sc_turning_wind` (bar `turning_wind`): station 34 x 22 at map cell (1, 1); weather WindScript_Turn
+
+Timeline: one clock for all members; each member plays, reads and acts at the same local ticks as alone (dense.py P1). The longest member plays 7260 ticks offline (a polling member ends sooner live).
+
+### sc_turning_wind: bar `turning_wind`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_fire_lit`: the campfire has fuel (the plume's source burns)
+- `gust_lifts_sock`: sock leans more in the gust than in ordinary wind, and more in ordinary than in calm
+- `calm_slack_sock`: sock is slack in true calm (calm lean <= ordinary lean / 10)
+- `faces_flow_ordinary_sock`: sock faces the measured lane flow in ordinary wind (within one eighth)
+- `faces_flow_turned_sock`: sock faces the measured lane flow in turned wind (within one eighth)
+- `foil_no_turn_sock`: sock keeps its heading through the held-bearing gust (within one eighth)
+- `foil_gust_lifts_sock`: sock leans more in the held-bearing gust than after the turn
+- `gust_lifts_vane`: vane leans more in the gust than in ordinary wind, and more in ordinary than in calm
+- `calm_slack_vane`: vane is slack in true calm (calm lean <= ordinary lean / 10)
+- `faces_flow_ordinary_vane`: vane faces the measured lane flow in ordinary wind (within one eighth)
+- `faces_flow_turned_vane`: vane faces the measured lane flow in turned wind (within one eighth)
+- `foil_no_turn_vane`: vane keeps its heading through the held-bearing gust (within one eighth)
+- `foil_gust_lifts_vane`: vane leans more in the held-bearing gust than after the turn
+- `gust_lifts_turbine`: turbine leans more in the gust than in ordinary wind, and more in ordinary than in calm
+- `calm_slack_turbine`: turbine is slack in true calm (calm lean <= ordinary lean / 10)
+- `faces_flow_ordinary_turbine`: turbine faces the measured lane flow in ordinary wind (within one eighth)
+- `faces_flow_turned_turbine`: turbine faces the measured lane flow in turned wind (within one eighth)
+- `foil_no_turn_turbine`: turbine keeps its heading through the held-bearing gust (within one eighth)
+- `foil_gust_lifts_turbine`: turbine leans more in the held-bearing gust than after the turn
+- `gust_lifts_spray`: spray leans more in the gust than in ordinary wind, and more in ordinary than in calm
+- `calm_slack_spray`: spray is slack in true calm (calm lean <= ordinary lean / 10)
+- `faces_flow_ordinary_spray`: spray faces the measured lane flow in ordinary wind (within one eighth)
+- `faces_flow_turned_spray`: spray faces the measured lane flow in turned wind (within one eighth)
+- `foil_no_turn_spray`: spray keeps its heading through the held-bearing gust (within one eighth)
+- `foil_gust_lifts_spray`: spray leans more in the held-bearing gust than after the turn
+- `calm_vector_zero`: true calm: the map reads calm and the lane vector is zero
+- `foil_calm_vector_zero`: the held-bearing calm is true calm too
+- `readers_agree_ordinary`: the four readers agree on one heading in ordinary wind (within one eighth)
+- `plume_trails_ordinary`: the plume trails along the lane flow in ordinary wind (within one quarter)
+- `readers_agree_turned`: the four readers agree on one heading in turned wind (within one eighth)
+- `plume_trails_turned`: the plume trails along the lane flow in turned wind (within one quarter)
+- `turn_is_seen`: the settled turn moves every reader's heading by more than two eighths
+- `prevailing_no_lock`: the registered prevailing bearing is in force and the turn still reached its own bearing
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `calm_forced_lean`, `foil_rotates`, `plume_upwind`, `prevailing_locks`, `readers_frozen`, `turbine_own_axis`.
+
+## 6. dn_fire_edge
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_fire_edge.py --game <free game>`
+
+What it stages: calm, then ordinary wind toward +x, then the turn (RM_IgnitionFixture_WindScript_EdgeDay): prepared breaks, the crew and the flank that becomes the head. Alone: its 64 x 64 station and its wind day are its own.
+
+Map: the game's ordinary stage save `RM_Stage_<Game>_settlement` (100 x 100). Members stage in this order, first-fit from the low corner (the first is the most upwind under a +x wind), margin 4:
+
+- `sc_fire_edge` (bar `fire_edge`): station 64 x 64 at map cell (1, 1); weather WindScript_EdgeDay
+
+Timeline: one clock for all members; each member plays, reads and acts at the same local ticks as alone (dense.py P1). The longest member plays 11260 ticks offline (a polling member ends sooner live).
+
+### sc_fire_edge: bar `fire_edge`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_weather`: the script gave true calm, then ordinary wind, then a stronger gale
+- `staged_lanes_lit`: every lane's starting fire stood (litTick >= 0 at each ignition cell)
+- `staged_spent_burned`: the spent band burned out before its gaps were re-grassed
+- `staged_strip_cut`: the crew cut the bare strip by ordinary work (the cut plant is gone)
+- `staged_foam_popped`: the vanilla foam popper went off (it is gone)
+- `staged_native_dry_lit`: both native sources lit their dry neighbour (vanilla spread happened)
+- `staged_turn_unlit`: the turn field stood unlit until its own ignition
+- `staged_turn_fuel_left`: fuel was left east of the head at the turn (the east probes were not all lit)
+- `foil_crosses`: the dry foil carries the front through x32-33 and beyond (not a dead source)
+- `wet_holds`: the wet break does not burn and no direct spread passes it
+- `bare_holds`: the bare break stops direct spread
+- `spent_holds`: the spent (burned) band stops direct spread
+- `foam_holds`: vanilla foam brakes the exposed grass: no direct spread past the foam
+- `crew_water_job`: the crew's water order runs as the supported job (curJob RM_WetGround)
+- `crew_wet_holds`: the crew-wetted strip does not burn and holds the front
+- `crew_bare_holds`: the crew-cut strip holds the front
+- `twin_crosses`: the same edge continues across the identical untreated strip
+- `spread_ember_apart`: every lit cell beyond a break records exactly one of direct spread and ember lighting
+- `gale_cuts_window`: the gale front covers 10 cells faster than the ordinary front
+- `calm_moderates`: in calm the front covers 2 cells slower than the ordinary front downwind
+- `calm_even`: in calm the front has no head: neither side reaches 2 cells twice as fast as the other
+- `native_free_wet_holds`: the free-standing vanilla fire does not light its wet neighbour
+- `native_attached_wet_holds`: the fire on the muffalo does not light its wet neighbour
+- `burn_selects_upwind`: the Burn lights the eligible upwind block first
+- `burn_waits_blocked`: with the upwind entry absent in wind the Burn waits (no block lit by +5900)
+- `burn_calm_alternate`: in calm the Burn starts on the alternate (downwind-only) fuel
+- `downwind_fastest`: the head runs downwind: 3 cells east is reached before 3 cells west, north and south
+- `turn_head_before`: before the turn (unchanged wind) the north flank does not become head: east > north
+- `flank_becomes_head`: after the turn the former north flank gains more than the old head
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `burn_fixed_edge`, `burn_unconstrained`, `calm_head`, `dead_source`, `decorative_turn`, `ember_as_spread`, `gale_no_effect`, `native_bypass`, `wet_burns`, `wetness_only_brake`. Dropped rows (no bar needs them; `polish.md` record): `crew_wet_while_active`.
+
+## 7. dn_embers
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_embers.py --game <free game>`
+
+What it stages: calm, then a wind that rises to a held gale (RM_IgnitionFixture_WindScript_Ramp): sparks in calm and arcs across a break in the gale. Alone: the gale would spot embers into any other station's fuel.
+
+Map: the game's ordinary stage save `RM_Stage_<Game>_settlement` (100 x 100). Members stage in this order, first-fit from the low corner (the first is the most upwind under a +x wind), margin 4:
+
+- `sc_embers` (bar `embers`): station 64 x 64 at map cell (1, 1); weather WindScript_Ramp
+
+Timeline: one clock for all members; each member plays, reads and acts at the same local ticks as alone (dense.py P1). The longest member plays 8625 ticks offline (a polling member ends sooner live).
+
+### sc_embers: bar `embers`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_calm`: the weather is true calm during the calm samples
+- `staged_gale`: the ramp ends stronger than it begins (r6 > r1 > 0)
+- `staged_front_broad`: the front is broad (frontCellCount >= half the 24-cell ignition line)
+- `staged_wet_landings`: flights touched down on the wet bank
+- `staged_inert_landings`: flights touched down on the bare inert band
+- `calm_sparks`: the calm hearth launches flights (c0 -> c2)
+- `calm_drifts_less`: calm flights over the hearth drift slower than the same hearth's gale flights
+- `gale_longer_arcs`: the hearth's latest reach in the gale exceeds its mean calm reach
+- `every_window_flies`: the hearth launches in every ramp window (none switched off)
+- `drift_rises`: mean flight drift x over the hearth is higher at the gale than at the ramp's start
+- `drift_smooth`: no ramp step carries more than half of the drift's rise (no switch)
+- `drift_with_wind`: in the gale every hearth cell with a flight drifts within one quarter of its local wind
+- `attached_sparks`: the burning muffalo's attached Fire launches flights in ordinary wind
+- `bank_lit_across_break`: an ember touch-down lit the dry bank across the bare break
+- `bank_ember_first`: no direct spread lit the dry bank before its first ember lighting
+- `ember_lit_needs_landing`: every ember-lit bank cell had a touch-down no earlier than its lighting
+- `wet_unlit`: no cell of the wet bank lit
+- `inert_unlit`: no fire stood on the bare inert band
+- `heat_more_activity`: in the held gale the big patch launches more flights than the small one
+- `heat_changes_reach`: in the held gale the big patch's farthest latest reach exceeds the small one's
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `calm_far`, `divorced_ignition`, `drift_against_wind`, `heat_no_effect`, `switch_spotting`, `toggle_fails_ordinary`, `wet_lights`. Dropped rows (no bar needs them; `polish.md` record): `quench_flight_survives`, `quench_no_new_launch`, `staged_quench_aloft`, `staged_quench_out`.
+
+## 8. dn_red_sun
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_red_sun.py --game <free game>`
+
+What it stages: the declared pall over sunlit water. Alone: the sky's redness is one map-wide read of the thickest pall, so any other member's smoke would change the reading the bar decides.
+
+Map: the dense stage save `RM_Stage_<Game>_dense` (200 x 200). Members stage in this order, first-fit from the low corner (the first is the most upwind under a +x wind), margin 4:
+
+- `sc_red_sun` (bar `red_sun`): station 30 x 20 at map cell (1, 1); weather none staged
+
+Timeline: one clock for all members; each member plays, reads and acts at the same local ticks as alone (dense.py P1). The longest member plays 9060 ticks offline (a polling member ends sooner live).
+
+### sc_red_sun: bar `red_sun`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_daylight`: Direct Sun reads on the lit water at every sample and none on the shaded water
+- `staged_pall`: the actual smoke grows clear < mid < thick and falls after
+- `density_follows`: the optical density on the light path orders as the actual smoke does
+- `sky_warms`: the sky's redness grows clear < mid < thick
+- `sky_tracks_density`: across the four samples the redness orders as the optical density does
+- `sky_clears`: the dispersed sky is less red than the thick sky
+- `trigger_alone_clear`: with the weather trigger held and no pall the redness is below one tenth of the thick
+- `water_warms`: the lit water's tint above the shaded reference grows clear < mid < thick
+- `water_tracks`: the lit water's tint orders as the optical density does
+- `water_returns`: the lit water's tint above the reference is lower dispersed than thick
+- `water_not_uniform`: at the thick sample the lit water is warmer than the shaded reference
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `no_recovery`, `no_water`, `redness_on_clock`, `uniform_recolour`, `weather_timer`.
+
+## 9. sc_settings
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\sc_settings.py --game <free game>`
+
+Alone: its whole session runs under a settings overlay with every Ignition switch off, which would switch off every other member's effect. Map: the ordinary stage save. Weather Steady. Timeline 2700 ticks.
+
+### sc_settings: bar `settings`
+
+PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
+
+- `staged_overlay`: the switches no live plant leaves on read off
+- `staged_campfire`: the campfire has fuel
+- `staged_stove`: the stove is powered by the cell beside it (at pre or at early: the net connects within a few ticks of staging)
+- `vanilla_fire_burns`: the flame-lit wooden wall keeps losing hit points
+- `campfire_burns`: the campfire's fuel falls
+- `orders_work`: the colonist runs the player-ordered Wait job at every sample
+- `equipment_usable`: the electric stove is still powered
+- `embers_off`: no ember flight was launched during the scene (emberLaunched counts since load: the scene reads its own rise)
+- `weather_off`: no fire-weather column stands over the fire
+- `hot_wall_off`: the granite wall beside the fire has no far-face heat
+- `smoke_off`: no head-height smoke around the fire
+- `air_harmless`: the colonist beside the fire has no lung dose and an unchanged Sight factor
+- `shimmer_off`: no shimmer over the campfire or the working stove
+- `residue_off`: no ash on the burning logs' cells and no soot around the fire
+- `sky_off`: the sky is not tinted
+- `blast_off`: the hot blast adds no handled notice, lays no soot and does not light the hay
+
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `all_off_breaks_vanilla_fire`, `blast_still_handled`, `embers_ride_on`, `equipment_dead`, `hot_wall_coupled`, `orders_broken`, `renderer_only_air`, `shimmer_display_only`.
+
