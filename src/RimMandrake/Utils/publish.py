@@ -2345,13 +2345,17 @@ def nightly_red_alarm(top, sha, red, env):
     detail = "Red checks: %s. Full readings: Transient/selftests_nightly.last." % ", ".join(red)
     env = dict(env, RIMFLOW_SEAT="RUNNER", RM_FILING_PROGRAM="nightly_scope")
     try:
-        result = subprocess.run([sys.executable, cli, "file", item, "--for", "BENCH", "--kind", "alarm",
-                                 "--needs", "offline", "--title", title, "--why", detail, "--publish"],
+        # RUNNER may not `file` (model.RUNNER_VERBS): like an ops_watch alarm it spawns from the ops alarm parent
+        with open(os.path.join(top, "src", "RimMandrake", "Utils", "ops_watch_rules.json")) as fh:
+            parent = json.load(fh)["alarm"]["parent"]
+        result = subprocess.run([sys.executable, cli, "spawn", "--from", parent, "--name", item, "--for", "BENCH",
+                                 "--kind", "alarm", "--needs", "offline", "--title", title, "--why", detail,
+                                 "--publish"],
                                 cwd=top, env=env, capture_output=True, text=True, timeout=GIT_TIMEOUT_S)
         print(result.stdout + result.stderr, end="", flush=True)
         if result.returncode:
             print("Nightly door alarm %s filing returned %d on main %s" % (item, result.returncode, sha), flush=True)
-    except (OSError, subprocess.SubprocessError) as exc:
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError) as exc:
         print("Nightly door could not file its alarm on main %s: %s" % (sha, exc), flush=True)
 
 

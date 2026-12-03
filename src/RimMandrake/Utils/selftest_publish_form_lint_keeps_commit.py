@@ -209,11 +209,33 @@ def t_the_ledger_view_repair_reads_only_stale_or_missing_views(a, b):
     assert P.stale_view_mods("FAIL  STALE_TOKEN x:1 why\n") == []
 
 
+def t_the_nightly_alarm_files_with_a_verb_its_seat_may_use(a, b):
+    """The alarm is written as RUNNER, so its verb must be one the ledger lets RUNNER write (2026-12-02 3:46 AM PST:
+    `file` was refused, rc 2, and the red door reached nobody). Its parent is the ops alarm parent of the rules file."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow"))
+    import model as LM
+    SP.write(a, "src/RimMandrake/Utils/ops_watch_rules.json", json.dumps({"alarm": {"parent": "FIXTURE_ALARM_PARENT"}}))
+    calls = []
+
+    class Done:
+        returncode, stdout, stderr = 0, "", ""
+
+    with patch.object(P.subprocess, "run", side_effect=lambda argv, **kw: calls.append((argv, kw)) or Done()):
+        P.nightly_red_alarm(a, "52319848d05b83f37ee1807858b823ad8a84dae7", ["selftest_x.py"], {})
+    assert len(calls) == 1, calls
+    argv, kw = calls[0]
+    verb = argv[2]
+    assert kw["env"]["RIMFLOW_SEAT"] == "RUNNER", kw["env"].get("RIMFLOW_SEAT")
+    assert verb in LM.RUNNER_VERBS, "RUNNER may not %r (it may %s)" % (verb, ", ".join(LM.RUNNER_VERBS))
+    assert verb != "spawn" or argv[argv.index("--from") + 1] == "FIXTURE_ALARM_PARENT", argv
+    assert "RIMMANDRAKE_FIX_NIGHTLY_DOOR_C52319848D05B" in argv, argv
+
 def main():
     tests = (t_form_advises, t_behaviour_refuses, t_a_failed_repair_advises, t_nightly_checks_all,
              t_retry_preserves_writers, t_a_mixed_check_keeps_its_behaviour_result,
              t_generated_repair_follows_the_pushed_tree, t_new_form_does_not_make_an_old_behaviour_red_new,
-             t_the_ledger_view_repair_reads_only_stale_or_missing_views)
+             t_the_ledger_view_repair_reads_only_stale_or_missing_views,
+             t_the_nightly_alarm_files_with_a_verb_its_seat_may_use)
     ok = 0
     for t in tests:
         d, a, b = SP.world()
