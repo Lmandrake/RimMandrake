@@ -163,6 +163,24 @@ def t_talk_stream_is_none_when_it_cannot_be_read_and_drops_machine_text():
     chk(n is None and "no transcript" in c, "no transcript in the week: None, said")
     n, c, _ = tf(lo, hi, cfg={"session_name": "CONDUCTOR"}, now_paths=[os.path.join(d, "gone.jsonl")])
     chk(n is None and "could be read" in c, "no transcript readable: None, said")
+    import wake_words as WW
+    saved_wt, saved_rx = WW.window_transcripts, F().machine_rx
+    try:
+        def _unlistable(*_a, **_k):
+            raise WW.Unmeasured("transcripts folder cannot be listed")
+        WW.window_transcripts = _unlistable
+        n, c, _ = tf(lo, hi, cfg={"session_name": "CONDUCTOR"})
+        chk(n is None and "cannot be listed" in c, "transcripts folder unlistable: None, said")
+    finally:
+        WW.window_transcripts = saved_wt
+    try:
+        def _bad_rx():
+            raise OSError("missing probe")
+        F().machine_rx = _bad_rx
+        n, c, _ = tf(lo, hi, cfg={"session_name": "CONDUCTOR"}, now_paths=[])
+        chk(n is None and "machine-text rule" in c, "machine-text rule unreadable: None, said")
+    finally:
+        F().machine_rx = saved_rx
     p = _transcript(d, [(NOW - 2 * DAY, "please fix the drawbridge art today"),
                         (NOW - 1 * DAY, "wake. Fresh CONDUCTOR window after a restart"),
                         (NOW - 8 * DAY, "before the week")])
@@ -187,8 +205,11 @@ def t_beside_numbers_read_the_ledger_and_say_unmeasured_when_blind():
     chk("unmeasured" in F().debts(object(), NOW), "a world that cannot be read: UNMEASURED, never 0")
     ev = [{"event": "note", "id": "W2", "_ts": NOW - DAY, "seat": "BENCH"}]
     wp = F().waits_past(w, ev, NOW)
-    chk(wp["count"] == 2 and wp["of"] == 4 and sorted(r["id"] for r in wp["rows"]) == ["W1", "WAITED"],
+    chk(wp["count"] == 2 and wp["of"] == 4 and wp["untimed"] == 0 and sorted(r["id"] for r in wp["rows"]) == ["W1", "WAITED"],
         "past their date with no event since (W2 was looked at; W3 is ahead)")
+    wp_untimed = F().waits_past(w, ev + [{"event": "note", "id": "W1", "_ts": None, "seat": "BENCH"}], NOW)
+    chk(wp_untimed["count"] == 1 and wp_untimed["untimed"] == 1 and [r["id"] for r in wp_untimed["rows"]] == ["WAITED"],
+        "an event with no readable time on a waited item counts as a look (untimed=1), never adds a drop")
     h = F().homeless([], NOW, cfg={"session_name": "CONDUCTOR"}, now_paths=[])
     chk("unmeasured" in h and "count" not in h, "no transcript: homeless UNMEASURED, never 0")
     dd = tempfile.mkdtemp(dir=X["top"])
