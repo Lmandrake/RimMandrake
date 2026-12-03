@@ -5620,6 +5620,17 @@ def tick(root, cfg, apply, fx=None, now=None, page=False):
         return _tick(root, cfg, apply, fx, now, page)
 
 
+def size_spend_lines(root, cfg, st, now, fx=None):
+    """A version at its lock gets its three stage spend lines from measured tokens per new or changed bar, before its
+    first launch reads them (spend_lines.py; RIMMANDRAKE_SIZE_BUILDER_STOP_FROM_MEASURED_TOKENS_PER_BAR). -> what each
+    mod got, or {"_error": why} (no line written: the ceiling stands, said in the reading)."""
+    try:
+        import spend_lines as SL
+        return SL.set_at_lock(root, cfg, st, cfg.get("advancing") or [], now, **((fx or {}).get("spend_lines") or {}))
+    except Exception as e:      # noqa: BLE001  one step's fault never costs the tick
+        return {"_error": "%s: %s" % (type(e).__name__, e)}
+
+
 def _tick(root, cfg, apply, fx=None, now=None, page=False):
     fx = fx or {}
     now = now or time.time()
@@ -5700,6 +5711,8 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             RC.read_kill_splits(st, facts, cfx)
         except Exception as e:      # noqa: BLE001  a split not read leaves the kill off whole, as before
             print("report_cards: kill splits not read: %s: %s" % (type(e).__name__, e), flush=True)
+    lines_said = size_spend_lines(root, cfg, st, now, fx) if apply and aut and (not fx or "spend_lines" in fx) \
+        else None
     rows, launches = decide(cfg, st, facts, now, account, bridge=fx.get("bridge"), releases=releases)
     if aut:
         rows, launches = AUT.resolve(root, cfg, st, facts, rows, launches, now, fx)
@@ -5781,6 +5794,8 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
         AUT.post_cards(rows, st, now, fx)
     rd = AUT.annotate(reading(cfg, rows, now), rows)
     rd["pipeline_pause"] = PP.summary(pz)
+    if lines_said:
+        rd["spend_lines"] = lines_said
     for x in pause_said:
         if x not in rd["pipeline_pause"]["said"]:
             rd["pipeline_pause"]["said"].append(x)

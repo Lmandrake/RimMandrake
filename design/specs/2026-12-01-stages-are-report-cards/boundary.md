@@ -190,6 +190,11 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   mod (RM_CONTROL_MOD: a builder, fixer, judge or in-game run of the pipeline). A run that only its item id places
   on the mod (a hand-launched pipeline repair, such as the readiness repair that a `pipe off` waits for) gets no stop
   order from them. His hold stops both. (The case: on 2026-12-02 three stop orders on Ignition reached repair runs.)
+- **a-live-builders-launch-cap-is-not-its-spend.**
+  A live run counts at its read transcript spend, never at its launch cap: a run's cap is a reservation, and a pilot
+  builder's cap is the whole line that is left. A live run whose spend cannot be read is left out of the sum. The
+  reading is could-not-look (no stop order) when only that run's cap would pass the line, and a stop when the spend
+  that is read passes it. (The case: a builder at a 75M line read 75.1M spent four minutes after its start, 2026-12-02.)
 - **a-run-that-does-not-take-the-order-is-cut.**
   A run that recorded two more acts after its stop order, and is still live, is cut from outside; the cut voids only
   the act in flight.

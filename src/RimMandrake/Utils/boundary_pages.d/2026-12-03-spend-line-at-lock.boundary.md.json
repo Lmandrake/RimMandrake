@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-spend-line-at-lock/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_spend_lines.py"
+}

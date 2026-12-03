@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_spend_lines.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/spend_lines.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/pipeline_control.py",
+    "design/specs/2026-12-03-spend-line-at-lock/boundary.md"
+  ],
+  "_why": "spend lines set at the version lock from measured tokens per new-or-changed bar (RIMMANDRAKE_SIZE_BUILDER_STOP_FROM_MEASURED_TOKENS_PER_BAR)"
+}
