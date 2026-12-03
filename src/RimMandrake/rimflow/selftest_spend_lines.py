@@ -154,7 +154,7 @@ def t_an_unlocked_version_waits_for_its_bars():
 def t_the_floor_and_the_ceiling_bound_the_line():
     rt = {"offline_build": {"rate": 100_000.0, "mod": "A", "version": "0.1.0", "tokens": 1_000_000, "bars": 10, "n": 1},
           "in_game": {"rate": 50_000_000.0, "mod": "B", "version": "0.1.0", "tokens": 500_000_000, "bars": 10, "n": 1}}
-    x = SL.lines(CFG, rt, 18)
+    x = SL.lines(CFG, rt, 18, CFG["stage_ceiling_tokens"])
     return ok(x["offline_build"]["line"] == 75_000_000 and "floor" in x["offline_build"]["why"]
               and x["in_game"]["line"] == 250_000_000 and "ceiling" in x["in_game"]["why"],
               "the-floor-and-the-ceiling-bound-the-line: two run caps under, the stage ceiling over (%s)"
@@ -186,13 +186,20 @@ def t_the_rate_counts_new_or_changed_bars_and_skips_joined_rows():
 
 
 def t_a_later_conductor_limit_stands_over_the_line():
+    """A later `pipe limit` is the line; a line standing at the lock (the previous version's, or a Conductor's) is
+    replaced and named in the act."""
     root = tempfile.mkdtemp(prefix="sl_hand_", dir=_T)
     finished(root, "Done", 10, [row("offline_build", 30_000_000, "u1")])
     locked(root, "Handed", 18)
+    C.set_limit("Handed", PC.SPEND_RES["offline_build"], 75_000_000, "a line typed before the lock", now=NOW - 5)
     SL.set_at_lock(root, CFG, {"mods": {}}, ["Handed"], NOW)
+    at_lock = MD.stage_spend(CFG, "Handed", "offline_build", 0)[1]
+    named = any("replaces the mod's line of 75.0M" in a["why"] for a in acts("Handed"))
     C.set_limit("Handed", PC.SPEND_RES["offline_build"], 140_000_000, "the Conductor's line", now=NOW + 5)
     _s, line = MD.stage_spend(CFG, "Handed", "offline_build", 0)
-    return ok(line == 140_000_000, "a-later-conductor-limit-stands-over-the-line (%s)" % line)
+    return ok(at_lock == 108_000_000 and named and line == 140_000_000,
+              "a-later-conductor-limit-stands-over-the-line: the lock replaces a 75M line and names it, a later "
+              "pipe limit stands (at_lock=%s; named=%s; later=%s)" % (at_lock, named, line))
 
 
 

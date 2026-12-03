@@ -65,6 +65,8 @@ by `maturation._tag_show`) and the settings; the test drives the real code on a 
   `stage_ceiling_tokens`, and its why names the bound that set it.
 - **the-rate-counts-new-or-changed-bars-and-skips-joined-rows.** A finished next version's rate divides its stage spend
   by its new-or-changed bars; a joined row gives no rate.
-- **a-later-conductor-limit-stands-over-the-line.** A `pipe limit` written after the line is the line.
+- **a-later-conductor-limit-stands-over-the-line.** A `pipe limit` written after the line is the line. A line that
+  stands on the mod at the lock (the previous version's, or a Conductor's, read through `PC.limit`) is replaced, and
+  the act's why names it; `pipe undo` of that act gives it back.
 
 Later lists beside this page: `polish.md` (none yet).

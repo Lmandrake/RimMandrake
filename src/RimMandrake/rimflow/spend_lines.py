@@ -186,10 +186,10 @@ def version_bars(root, mod, rec):
     return n, "locked bars new since %s" % prev
 
 
-def lines(cfg, rt, bars):
+def lines(cfg, rt, bars, ceiling):
     """-> {stage: {"line": weighted tokens, "why": the measurement in words}} for the stages that a rate, a run cap
-    and the ceiling can size; a stage with no measured rate gets no line (the ceiling stands), said in "why"."""
-    ceiling = cfg.get("stage_ceiling_tokens")
+    and the shipped ceiling (the caller's read of the setting) can size; a stage with no measured rate gets no line
+    (the ceiling stands), said in "why"."""
     out = {}
     for s in STAGES:
         cap = cfg.get(RUN_CAP[s])
@@ -246,13 +246,18 @@ def set_at_lock(root, cfg, st, mods, now, set_limit=None, measure=None):
             got = (measure or (lambda: finished_versions(root)))()
         versions, skipped = got
         rt = rates(versions)
+        ceiling = cfg.get("stage_ceiling_tokens")       # the shipped ceiling tops the line, never the mod's old line
         out = []
-        for stage, x in lines(cfg, rt, bars).items():
+        for stage, x in lines(cfg, rt, bars, ceiling).items():
             if x["line"] is None:
                 out.append("%s: %s" % (stage, x["why"]))
                 continue
-            why = ("delegated: spend line at the version lock of %s %s: %d %s; %s%s" % (
+            # the mod's line now, through the store: a line left from the previous version or a Conductor's `pipe
+            # limit` is replaced at the lock, and the act names it (`pipe undo` of this act gives it back)
+            before = PC.limit(mod, PC.SPEND_RES[stage], None)
+            why = ("delegated: spend line at the version lock of %s %s: %d %s; %s%s%s" % (
                 mod, rec["version"], bars, how, x["why"],
+                "; it replaces the mod's line of %.1fM" % (before / 1e6) if isinstance(before, (int, float)) else "",
                 "; not measured: %s" % "; ".join(skipped) if skipped else ""))
             set_limit(mod, PC.SPEND_RES[stage], x["line"], why, "spendline:%s@%s:%s" % (mod, rec["version"], stage))
             out.append("%s %.1fM" % (stage, x["line"] / 1e6))
