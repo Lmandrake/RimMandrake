@@ -1,0 +1,2 @@
+A Codex-lane review judged hours after the Codex read can meet changed bytes: mark-clean --gpt-job refuses the file, the lane's judge brief says leave it, and a relaunch repeats the same refusal. Run 2026-12-02 on work-router boundary.md (read 12-01 11:53, judged 12-02 after later commits); it closed only because another record marked the file clean meanwhile. Check list_effect before writing LEFT OPEN.
+item: RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_824A12E448_BLIND
