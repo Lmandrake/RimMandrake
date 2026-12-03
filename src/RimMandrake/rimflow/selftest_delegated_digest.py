@@ -68,10 +68,10 @@ def stored_handles(tmp, text):
 # a source count is a record count, not spend: the count table's number cells and the record-count headings may be
 # big (ledger 17832 records, 2026-11-18) and are the only places exempt from _BIG; prose stays under it
 # (RIMMANDRAKE_FIX_REAL_DIGEST_DETECTOR_BIG_NUMBER_COUNTS_GREW)
-# Exactly the page's schema: its eight source rows with five count cells, and its two record-count headings. A new
+# Exactly the page's schema: its nine source rows with five count cells, and its two record-count headings. A new
 # source shows up here as a big: leak until it is named, which is the loud way round.
 _SOURCE_ROWS = ("ledger events", "judge verdict files", "Delegated commits", "art mark acts", "delegated art installs",
-                "leftover deletions", "ceiling releases", "ledger deletions")
+                "leftover deletions", "ceiling releases", "ledger deletions", "store acts")
 _COUNT_ROW = re.compile(r"^(\| (?:%s) \| (?:measured|unmeasured) )((?:\| \d+ ){5})\|$"
                         % "|".join(map(re.escape, _SOURCE_ROWS)), re.M)
 _COUNT_HEAD = re.compile(r"^(?:\*\*\d+ delegated record\(s\)\*\*|## leftovers \d+ record\(s\))$", re.M)
@@ -414,6 +414,12 @@ def test_deletion_read():
           "deletion: a monitor that could not read git is UNMEASURED git_failed, never empty (%s)" % u)
 
 
+def test_store_act_large_count():
+    row = "| store acts | measured | 0 | 0 | 0 | 0 | 17832 |"
+    found = leaks(row)
+    check(not found, "store acts: a five-digit all-time record count is accepted (%s)" % found)
+
+
 def test_real():
     with tempfile.TemporaryDirectory() as tmp:
         rc = D.main(["--dry-run", "--date", "2026-10-27", "--state", os.path.join(tmp, "s.json"), "--out-dir",
@@ -496,7 +502,8 @@ def main():
     global IDS
     IDS = _ids()
     for t in (test_triage_and_bridge_free_classed, test_blind_counts_body_malformed, test_window_fail_force_pending, test_identity,
-              test_refusals_prelaunch, test_deletion_read, test_store_act_isolated, test_store_act_production_owner_dir, test_real):
+              test_refusals_prelaunch, test_deletion_read, test_store_act_isolated, test_store_act_production_owner_dir,
+              test_store_act_large_count, test_real):
         try:
             t()
         except Exception as e:  # noqa: BLE001
