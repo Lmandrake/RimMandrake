@@ -66,6 +66,20 @@ check("red_alarms strips the due suffix off each test and keeps the earliest due
       reds[1]["tests"] == ["src/RimMandrake/Utils/selftest_beta.py", "src/RimMandrake/Utils/selftest_gamma.py"]
       and reds[0]["due"] == "2026-11-17T11:00:00Z", reds[1])
 check("red_alarms of an empty or odd store is empty", RD.red_alarms({}) == [] and RD.red_alarms({"NIGHTLY_RED:testing.red_x": "?"}) == [])
+# the build cop files a red with its tests in the spec's must-fail line and nothing noted (the live alarm
+# NIGHTLY_RED:testing.red_aihsmk of 2026-12-03): the red is still its mod's, so the game work pause holds its fixer
+SPEC_ONLY = {"state": "OPEN", "item": "SELFTEST_FIX_EXPLOSIVEKNOCKBACK_GAS_CENSUS_YHOY", "noted": [],
+             "title": "Ops alarm NIGHTLY_RED: 1 red since 2026-12-03, due 2026-12-06T11:00: FAIL gas source",
+             "spec": "## launch-checks\nmust-fail: python3 src/RimMandrake/Utils/run_selftests.py --only "
+                     "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_census.py\n"}
+spec_red = RD.red_alarms({"NIGHTLY_RED:testing.red_aihsmk": SPEC_ONLY})
+check("red_alarms reads the tests of a red that names them only in its spec's must-fail line",
+      [r["tests"] for r in spec_red] == [["src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_census.py"]],
+      spec_red)
+check("so the game work pause holds the fixer of that mod's red (the one-mod rule: only Ignition advances)",
+      bool(spec_red) and bool(RD.game_paused(spec_red[0]["item"], spec_red[0]["tests"], ["ExplosiveKnockback", "Ignition"],
+                                             {"on": True, "advancing_mods": ["Ignition"], "reason": "one mod"})),
+      spec_red)
 
 # ---- model choice ----------------------------------------------------------------------------------------------------
 check("one plain test: sonnet", RD.pick_model(CFG, ["src/RimMandrake/rimflow/selftest_a.py"], "FAIL x")[0] == "sonnet")

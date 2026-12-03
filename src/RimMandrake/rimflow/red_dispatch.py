@@ -149,6 +149,11 @@ def red_alarms(alarms):
             continue
         noted = [str(n) for n in a.get("noted") or []]
         tests = [n.split(" (due ")[0] for n in noted]
+        # the build cop may name the tests only in the spec's must-fail line (`--only <path>...`, nothing noted): a red
+        # with no test read is no mod's, so its fixer would pass the game work pause (the noon rehearsal, 2026-12-03)
+        for line in str(a.get("spec") or "").splitlines():
+            if line.startswith("must-fail:") and " --only " in line:
+                tests += [t for t in line.split(" --only ", 1)[1].split() if t.endswith(".py") and t not in tests]
         dues = [m.group(1) for m in (re.search(r"\(due (\S+?)\)", n) for n in noted) if m]
         out.append({"item": item, "key": aid.split(":", 1)[1], "tests": tests, "said": a.get("title") or "",
                     "due": min(dues) if dues else None, "filed": a.get("filed")})
