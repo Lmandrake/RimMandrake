@@ -138,5 +138,8 @@ def finish(rec, result):
         _append(path, json.dumps(rec, sort_keys=True) + "\n")
         return path, None
     except SWALLOW as e:
-        print("WARNING: the door's timing record was not written (%s); the publish goes on" % e, flush=True)
+        try:
+            print("WARNING: the door's timing record was not written (%s); the publish goes on" % e, flush=True)
+        except (OSError, ValueError):
+            pass  # The warning stream itself can be unavailable.
         return None, "unwritten: %s" % e

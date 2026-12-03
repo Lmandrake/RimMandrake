@@ -24,6 +24,7 @@ Page: design/specs/2026-12-01-publish-door-delta/boundary.md (refresh_keeps_reco
 refresh_red_raises_the_door_alarm).
 """
 import argparse
+from contextlib import ExitStack
 import datetime
 import fcntl
 import json
@@ -140,7 +141,14 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say):
         return
     reading["sha"] = sha
     store = os.path.join(P.RM_ROOT, P.DOOR_READS)
-    with P.full_head_tree(top, rev=sha, what="origin/main", lands=True, lane=P.REFRESH_LANE) as tree:
+    with ExitStack() as checkout:
+        try:
+            tree = checkout.enter_context(
+                P.full_head_tree(top, rev=sha, what="origin/main", lands=True, lane=P.REFRESH_LANE)
+            )
+        except (P.Refuse, OSError) as e:
+            reading["could_not_look"] = "origin/main checkout: %s" % e
+            return
         cfg = P.pipeline_cfg(tree)
         if not cfg:
             reading["could_not_look"] = "origin/main %s holds no pipeline test list" % sha[:12]

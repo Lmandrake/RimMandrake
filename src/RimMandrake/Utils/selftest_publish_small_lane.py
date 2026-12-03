@@ -9,6 +9,8 @@ design/specs/2026-12-02-publish-wait-measured/measurement.md.
     python3 selftest_publish_small_lane.py            the promises
     python3 selftest_publish_small_lane.py --mutants  also plant one fault per promise and see each go red
 """
+import contextlib
+import errno
 import json
 import os
 import sys
@@ -190,6 +192,26 @@ def t_record_failure_never_stops_a_publish():
         assert "WARNING: the door's timing record" in log, log
 
 
+def t_record_warning_failure_never_escapes():
+    import door_timing
+
+    with tempfile.TemporaryDirectory() as tmp:
+        blocker = Path(tmp, "a-file")
+        blocker.touch()
+        read_fd, write_fd = os.pipe()
+        os.close(read_fd)
+        def warn(message, *, flush):
+            os.write(write_fd, (message + "\n").encode())
+
+        try:
+            with patch.dict(os.environ, {"PUBLISH_TIMING_LOG": str(blocker / "door.jsonl")}), \
+                    patch.object(door_timing, "print", warn, create=True):
+                path, reason = door_timing.finish(door_timing.begin(tmp), "PUBLISHED probe")
+        finally:
+            os.close(write_fd)
+        assert path is None and reason.startswith("unwritten:"), (path, reason)
+
+
 def t_no_record_from_a_fixture_by_default():
     """A fixture repo (no door code in it) writes no line to the machine's record unless a test names one."""
     import door_timing
@@ -296,6 +318,50 @@ def t_refresh_runs_only_under_the_load_line():
         assert reading["ran"] == [] and reading["stopped"], reading
 
 
+def t_refresh_rechecks_load_between_batches():
+    import door_reads_refresh as RR
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, _seed, work = refresh_origin(tmp)
+        batches = []
+        real_run = RR._run
+
+        def run_batch(tree, checks, timeout_s):
+            batches.append([c["test"] for c in checks])
+            return real_run(tree, checks, timeout_s)
+
+        def load_over(read=None):
+            if read is not None:
+                return False, "check slots are available"
+            return bool(batches), "load rose after the first batch"
+
+        with patch.object(RR, "_run", run_batch), patch.object(slots, "load_over", load_over):
+            reading, _ = run_refresh(tmp, work, batch=1)
+        assert len(batches) == 1 and len(reading["ran"]) == 1, (batches, reading)
+        assert "load rose after the first batch" in (reading["stopped"] or ""), reading
+
+
+def t_refresh_records_checkout_failure():
+    import door_reads_refresh as RR
+
+    @contextlib.contextmanager
+    def no_space(*args, **kwargs):
+        raise OSError(errno.ENOSPC, "no space for the refresh checkout")
+        yield
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = refresh_origin(tmp)
+        first, _ = run_refresh(tmp, work)
+        sha = push_change(seed, "lib_a.py", "A = 2\n", "change lib_a")
+        with patch.object(RR.P, "full_head_tree", no_space):
+            reading, alarms = run_refresh(tmp, work)
+        assert reading["sha"] == sha and not reading["ran"] and not alarms, (reading, alarms)
+        assert "no space for the refresh checkout" in reading["could_not_look"], reading
+        state = Path(tmp, "state")
+        assert json.loads((state / "reading.json").read_text()) == reading
+        assert json.loads((state / "state.json").read_text())["sha"] == first["sha"]
+
+
 def t_refresh_takes_no_tree_check_slot():
     with tempfile.TemporaryDirectory() as tmp:
         _bare, _seed, work = refresh_origin(tmp)
@@ -313,9 +379,10 @@ def t_footer_lands_pipeline_code_once():
 
 TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_one_tree_machine_keeps_the_wide_slot,
          t_independent_trees_never_shared, t_extra_independent_trees_are_removed, t_door_keeps_a_timing_record,
-         t_a_refused_publish_is_recorded, t_record_failure_never_stops_a_publish, t_no_record_from_a_fixture_by_default,
+         t_a_refused_publish_is_recorded, t_record_failure_never_stops_a_publish, t_no_record_from_a_fixture_by_default, t_record_warning_failure_never_escapes,
          t_refresh_makes_stale_records_fresh, t_refresh_red_raises_the_alarm_with_its_range,
-         t_refresh_runs_only_under_the_load_line, t_refresh_takes_no_tree_check_slot, t_footer_lands_pipeline_code_once)
+         t_refresh_runs_only_under_the_load_line, t_refresh_rechecks_load_between_batches,
+         t_refresh_records_checkout_failure, t_refresh_takes_no_tree_check_slot, t_footer_lands_pipeline_code_once)
 
 
 def mutants():
@@ -325,7 +392,6 @@ def mutants():
         fd = os.open(lock, os.O_CREAT | os.O_RDWR, 0o644)
         return fd, None
 
-    import contextlib
     import door_reads_refresh as RR
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow"))
     import detached_helper as DH
