@@ -204,12 +204,13 @@ def replay_worker(src_races: str, src_variant: str, out_race: str, name: str, k:
     out.mkdir(parents=True, exist_ok=True)
     done = set()
     if (out / "decisions.jsonl").is_file():
-        done = {json.loads(l)["subject"] for l in (out / "decisions.jsonl").read_text().splitlines() if l.strip()}
+        done = {_decision_key(json.loads(line)) for line in (out / "decisions.jsonl").read_text().splitlines()
+                if line.strip()}
     for i, key in enumerate(keys):
         if i % shards != k:
             continue
         rec = json.loads(json.dumps(src[key]))
-        if rec["subject"] in done:
+        if _decision_key(rec) in done:
             continue
         if rec.get("opus") and rec["opus"]["band"] == "WEAK" and rec.get("gpt"):
             run_work = R.storage_root() / "runs" / rec["_run"]
@@ -253,14 +254,20 @@ def replay_worker(src_races: str, src_variant: str, out_race: str, name: str, k:
 
 def cmd_replay(a):
     check_tag(a.race, *a.src_races.split(","))
-    procs = []
+    variants = []
     for v in a.variant:
         name, _, d = v.partition("=")
         if name != "incumbent" and not d:
             raise SystemExit(f"variant {v!r}: give name=<references dir>")
-        env = dict(os.environ); env.pop("ART_EVAL_REFS", None)
-        if d:
-            env["ART_EVAL_REFS"] = str(merged_refs(a.race, name, Path(d)).resolve())
+        refs = merged_refs(a.race, name, Path(d)).resolve() if d else None
+        variants.append((name, refs))
+
+    procs = []
+    for name, refs in variants:
+        env = dict(os.environ)
+        env.pop("ART_EVAL_REFS", None)
+        if refs is not None:
+            env["ART_EVAL_REFS"] = str(refs)
         for k in range(a.shards):
             cmd = [sys.executable, __file__, "_replay", a.src_races, a.src_variant, a.race, name, str(k), str(a.shards)] + a.rows
             procs.append((f"{name}/s{k}", subprocess.Popen(cmd, env=env, cwd=str(HERE), start_new_session=True)))
@@ -283,6 +290,15 @@ def decisions(races: str) -> dict:
     return out
 
 
+def _decision_key(rec: dict) -> str:
+    """Return the score and resume key for current or historically encoded candidate records."""
+    subject = rec["subject"]
+    candidate = rec.get("candidate")
+    if candidate and "__" not in subject:
+        return f"{subject}:{candidate}"
+    return subject.replace("__", ":", 1)
+
+
 def _decisions_one(race: str) -> dict:
     out = {}
     for f in sorted((STATE / "runs").glob(f"race_{race}_*/decisions.jsonl")):
@@ -292,7 +308,7 @@ def _decisions_one(race: str) -> dict:
                 continue
             r = json.loads(line)
             r.setdefault("_run", f.parent.name)          # the run whose card directory this decision judged
-            out.setdefault((variant, family), {})[r["subject"].replace("__", ":", 1)] = r
+            out.setdefault((variant, family), {})[_decision_key(r)] = r
     return out
 
 

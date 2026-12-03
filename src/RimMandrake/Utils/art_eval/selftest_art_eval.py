@@ -343,13 +343,46 @@ def race_replay_checks():
                   rec_leg["decision"] == "ACCEPT" and len(gpt_calls) == 1,
                   (rec_leg.get("decision"), rec_leg.get("reasons")))
 
-            # cmd_replay refuses a non-incumbent variant with no =<dir> (matches cmd_run)
-            try:
-                race.cmd_replay(SimpleNamespace(race="dstbad", src_races="src", src_variant="incumbent",
-                                                variant=["missingdir"], shards=1, budget=5, rows=[str(rows_path)]))
-                check("race cmd_replay refuses non-incumbent variant without overlay dir", False)
-            except SystemExit as ex:
-                check("race cmd_replay refuses non-incumbent variant without overlay dir", "name=" in str(ex), str(ex))
+            # Plain subject + candidate records can coexist with an already-replayed legacy encoded subject.
+            new_spec = td / "RM_ReplayPlant_C.json"
+            new_spec.write_text(json.dumps(dict(json.loads(spec_path.read_text()), candidate="C")))
+            rows_path.write_text(rows_path.read_text() + json.dumps({"spec": str(new_spec), "expect": "ACCEPT"}) + "\n")
+            src_rec = json.loads(src_dec.read_text().splitlines()[0])
+            plain_b = dict(src_rec, subject="RM_ReplayPlant", candidate="B")
+            plain_c = dict(src_rec, subject="RM_ReplayPlant", candidate="C", opus={"band": "GOOD"})
+            src_dec.write_text("\n".join(map(json.dumps, (plain_b, plain_c))) + "\n\n")
+            records = race.decisions("src")[("incumbent", "opus")]
+            check("race decisions preserve plain-subject candidate identities",
+                  set(records) == {"RM_ReplayPlant:B", "RM_ReplayPlant:C"}, list(records))
+            out_dec.write_text(out_dec.read_text() + "\n")
+            gpt_calls.clear()
+            with contextlib.redirect_stderr(io.StringIO()):
+                race.replay_worker("src", "incumbent", "dst", "v2", 0, 1, [str(rows_path)])
+            kept = [json.loads(line).get("candidate") for line in out_dec.read_text().splitlines() if line.strip()]
+            check("race resume keeps B and copies C without re-asking for B",
+                  kept == ["B", "C"] and not gpt_calls, (kept, gpt_calls))
+
+            # A malformed later variant must fail before any earlier variant launches.
+            child = SimpleNamespace(poll=lambda: 0)
+            with patch.object(race.subprocess, "Popen", return_value=child) as spawn:
+                try:
+                    race.cmd_replay(SimpleNamespace(race="dstbad", src_races="src", src_variant="incumbent",
+                                                     variant=["incumbent", "missingdir"], shards=1, budget=0,
+                                                     rows=[str(rows_path)]))
+                except SystemExit as ex:
+                    check("race refuses a missing variant overlay before launching any shard",
+                          "name=" in str(ex) and not spawn.called, (str(ex), spawn.call_count))
+                else:
+                    check("race refuses a missing variant overlay before launching any shard", False)
+
+            with patch.object(race, "merged_refs", return_value=Path("relative-fixture-refs")), patch.object(
+                race.subprocess, "Popen", return_value=child
+            ) as spawn:
+                race.cmd_replay(SimpleNamespace(race="dstvalid", src_races="src", src_variant="incumbent",
+                                                 variant=["tested=overlay"], shards=1, budget=0,
+                                                 rows=[str(rows_path)]))
+            ref_dir = spawn.call_args.kwargs["env"]["ART_EVAL_REFS"]
+            check("replay passes an absolute references path into the child cwd", Path(ref_dir).is_absolute(), ref_dir)
 
 
 def tuning_checks():
@@ -1020,6 +1053,9 @@ def run_checks():
     except Exception as e:  # noqa: BLE001 -- the check is that nothing raises
         rf2 = repr(e)
     check("regen_findings skips a non-dict concern", rf2 == {"STYLE_CARTOON", "ALPHA_HALO"}, rf2)
+    unread = {f["code"] for f in P.regen_findings(d, None, g)}
+    check("raw GPT refutation without a normalized outcome keeps every Opus finding",
+          unread == {"F_NORTH_FACE", "STYLE_CARTOON"}, unread)
     # Bare refutation (< min_evidence): gpt_outcome leaves K1 unsettled -> REGEN, so regen_findings must keep it
     band_b, d_b = P.opus_band(opus_reply(items, findings=[{"code": "F_NORTH_FACE", "confidence": 0.5, "fix": "rear view"}]), items, inv, pol)
     ks_b = P.concerns_from(d_b)
