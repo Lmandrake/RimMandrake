@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 33.1,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4462992
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 33.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Herglic__Head",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['CANON_MISS', 'CANON_MISS', 'STYLE_CARTOON']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "8152460bf403"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v1",
+   "sha": "9e019bb30e38"
+  },
+  "severity": {
+   "tag": "severity@v7",
+   "sha": "53bf6460ec6e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "9ed1b6a51787c0ad0cbba44c513a29abdc7fcaf8fcb1a54eee57e36983beb3f8",
+  "east.png": "7a32bc37c2e811b3a04ab9a8a7c098a87b9bcc7316413892cd33f11feecd85b4",
+  "north.png": "49bfeab1c89b9f708bd7117d69d8f363976c65b151ef14de0a6478dd6970258a",
+  "scale.png": "ddae6bcc886a19082c450009adc8c845d05fdb143017a7245148ab49e6f86dd6",
+  "facings.png": "ee0c25348d2d21ee979a3784c0d4f6c0695ca71922fe5f5086d7db960cb467a1"
+ },
+ "source_sha256": {
+  "south": "9ed1b6a51787c0ad0cbba44c513a29abdc7fcaf8fcb1a54eee57e36983beb3f8",
+  "east": "7a32bc37c2e811b3a04ab9a8a7c098a87b9bcc7316413892cd33f11feecd85b4",
+  "north": "49bfeab1c89b9f708bd7117d69d8f363976c65b151ef14de0a6478dd6970258a",
+  "scale": "ddae6bcc886a19082c450009adc8c845d05fdb143017a7245148ab49e6f86dd6"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 40.8,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4604458
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 26.3
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 10.9,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.1214598
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Togruta__Male0",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'STYLE_OFF', 'F_INCONSISTENT']; polish []",
+  "gpt regen: unsettled ['K1'], own blocking ['DESC_MISS']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "8152460bf403"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v1",
+   "sha": "9e019bb30e38"
+  },
+  "severity": {
+   "tag": "severity@v7",
+   "sha": "53bf6460ec6e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "760fcbdc84b6571fe794ea383c537361466644e516f50e20dd50ac232b53d0bb",
+  "east.png": "34b274be5f0d5b0915da63b5a479ba286963b62e2acd6df866c3675b8fbae14a",
+  "north.png": "3340dc12cfcb546425899e4fddbea7f61256f536e277bc9cfa97f898e5be7941",
+  "scale.png": "92924d9c2b2f13c23c9f7f2715724a6ce5072c1254e9b055f01a21e2137c19c9",
+  "facings.png": "22767f638ac56885617c84fe1e5dc3c8fcdf537d042bf301427f4272b1bd42d6"
+ },
+ "source_sha256": {
+  "south": "760fcbdc84b6571fe794ea383c537361466644e516f50e20dd50ac232b53d0bb",
+  "east": "34b274be5f0d5b0915da63b5a479ba286963b62e2acd6df866c3675b8fbae14a",
+  "north": "3340dc12cfcb546425899e4fddbea7f61256f536e277bc9cfa97f898e5be7941",
+  "scale": "92924d9c2b2f13c23c9f7f2715724a6ce5072c1254e9b055f01a21e2137c19c9"
+ }
+}

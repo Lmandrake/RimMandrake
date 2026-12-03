@@ -1,0 +1,52 @@
+{
+ "judge_model": {},
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Dathomirian__Female2",
+ "decision": "REGEN",
+ "reasons": [
+  "head truth FLAG: HEAD_ENVELOPE east side skull wider than front: 1.311 (limit 1.200)"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "8152460bf403"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v1",
+   "sha": "9e019bb30e38"
+  },
+  "severity": {
+   "tag": "severity@v7",
+   "sha": "53bf6460ec6e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "d61be1b0ce8a6ddf1322501b2b43acb8d03c506160794c46e08358482f9898f6",
+  "east.png": "aaeb53498d3142a65bb1c7277f7affc298abc314c6caaa1265a29abf5db11a21",
+  "north.png": "9f76b38f5b025de64037eb2a09a26ad175b80e987c92fcc18997378836ea8b61",
+  "scale.png": "082b99fd8036febe4a694866ca948252b3c258026c842af24047d151311b7120",
+  "facings.png": "37697324794efae7ff8a3a55314cce79ada8f8e16f6dd2e8b8230c9909b8ce72"
+ },
+ "source_sha256": {
+  "south": "d61be1b0ce8a6ddf1322501b2b43acb8d03c506160794c46e08358482f9898f6",
+  "east": "aaeb53498d3142a65bb1c7277f7affc298abc314c6caaa1265a29abf5db11a21",
+  "north": "9f76b38f5b025de64037eb2a09a26ad175b80e987c92fcc18997378836ea8b61",
+  "scale": "082b99fd8036febe4a694866ca948252b3c258026c842af24047d151311b7120"
+ }
+}

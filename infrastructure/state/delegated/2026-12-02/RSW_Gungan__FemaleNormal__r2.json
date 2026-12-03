@@ -1,0 +1,52 @@
+{
+ "judge_model": {},
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Gungan__FemaleNormal",
+ "decision": "REGEN",
+ "reasons": [
+  "head truth FLAG: HEAD_ENVELOPE south skull too short: 0.819 (limit 0.850); HEAD_ENVELOPE east too wide (with appendages): 1.250 (limit 1.250); HEAD_ENVELOPE north skull too short: 0.848 (limit 0.850); HEAD_ENVELOPE east skull height vs south: 1.120 (limit 1.100); HEAD_ENVELOPE east side skull wider than front: 1.283 (limit 1.200)"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "8152460bf403"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v1",
+   "sha": "9e019bb30e38"
+  },
+  "severity": {
+   "tag": "severity@v7",
+   "sha": "53bf6460ec6e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "d04752dd57832e8481127e3c9ce17872a7447c4cab85272ba607907b93ba9625",
+  "east.png": "3632c2bfa85f68f6b870f04e6f39b974e1d2371ab9cb6b643178ff3471046c55",
+  "north.png": "cbbb982c1250ff309c8f5b9a957a7ee833925ff631f3dd1537ef39723cdb7ac8",
+  "scale.png": "a5e002fe889e8ce9e073d74a4d62719390346ae27d4b7ba6b541111aba63d345",
+  "facings.png": "6b66c370d9b99f3852c8d5d3d5038a2b7fca4e0e03944539e55f88ccf60aa8ac"
+ },
+ "source_sha256": {
+  "south": "d04752dd57832e8481127e3c9ce17872a7447c4cab85272ba607907b93ba9625",
+  "east": "3632c2bfa85f68f6b870f04e6f39b974e1d2371ab9cb6b643178ff3471046c55",
+  "north": "cbbb982c1250ff309c8f5b9a957a7ee833925ff631f3dd1537ef39723cdb7ac8",
+  "scale": "a5e002fe889e8ce9e073d74a4d62719390346ae27d4b7ba6b541111aba63d345"
+ }
+}

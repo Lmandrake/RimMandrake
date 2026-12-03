@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 34.8,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.44926160000000004
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Twilek__MaleNormal",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "8152460bf403"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v1",
+   "sha": "9e019bb30e38"
+  },
+  "severity": {
+   "tag": "severity@v7",
+   "sha": "53bf6460ec6e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "397c842c8a2862740ec14f54379bf2261e585c7b51fb3018c0df90ff9ea86edc",
+  "east.png": "e22c7c293c7cd66dae4aba0b79da2448146632be4339c57e95c094f1ad41241c",
+  "north.png": "264e259930dad06a2212f3390d9faa09d88eca81fe417c0441c1496a192d52d9",
+  "scale.png": "6001bbe0bc66988fe1cde57765649eb5de45a253da14affa61df70aef4276b0f",
+  "facings.png": "1e49049b37303f17711fb1dbbe2a1748708ae056000796117ff89ac7983152a7"
+ },
+ "source_sha256": {
+  "south": "397c842c8a2862740ec14f54379bf2261e585c7b51fb3018c0df90ff9ea86edc",
+  "east": "e22c7c293c7cd66dae4aba0b79da2448146632be4339c57e95c094f1ad41241c",
+  "north": "264e259930dad06a2212f3390d9faa09d88eca81fe417c0441c1496a192d52d9",
+  "scale": "6001bbe0bc66988fe1cde57765649eb5de45a253da14affa61df70aef4276b0f"
+ }
+}

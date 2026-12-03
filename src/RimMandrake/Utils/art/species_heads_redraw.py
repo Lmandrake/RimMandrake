@@ -16,7 +16,7 @@ is one picture slot with its three facings (south, east, north); its judge subje
     species_heads_redraw.py spec  --round N [SUBJECT...]   greyscale + envelope fit + panels -> DATA/specs/<subject>.spec.json
     species_heads_redraw.py judge --run-id RUN SUBJECT...  art_eval runner.py run --record over those specs
     species_heads_redraw.py install --run-id RUN [--dry-run]  art.py install of every facing of each ACCEPT
-    species_heads_redraw.py wire [--dry-run]           the def and mask edits once a species' sets are all installed
+    species_heads_redraw.py wire [--dry-run]           the skin-shader def edits and the mask removal (independent of the redraws)
 
 The art queue lives on Archmagi only (artpipe/state_dir.py); this machine reaches it over ssh, as xart_wired.py does.
 Montrals are filed with the donor picture as `reference` (a repaint on the same silhouette), so the attachment stays
@@ -287,7 +287,9 @@ def prompt_for(s: dict) -> str:
                 "and outward from the top of the skull, and the lekku hanging at the sides. Paint them in neutral "
                 "greyscale values only: a pale near-white base carrying bold dark grey transverse chevron bands that "
                 "point up the montrals and run across the lekku, with soft matte shading, because the game tints the "
-                "picture with the pawn's skin colour. The head itself stays empty, transparent canvas.")
+                "picture with the pawn's skin colour. The painted shape spans the full width and height of the reference "
+                "silhouette, its outer edges exactly where the reference's edges are. The head itself stays empty, "
+                "transparent canvas.")
     sp = SPECIES[s["species"]]
     var = VARIANT.get(s["species"], {})
     vt = var.get(s["variant"]) or var.get(s["variant"][-1:]) or var.get(re.sub(r"^(Male|Female)", "", s["variant"]), "")
@@ -425,6 +427,14 @@ def grey(src: Path, dst: Path) -> None:
     out.save(dst)
 
 
+def opaque_corners(p: Path) -> bool:
+    """True when a corner of the picture is opaque: a transparent job came back on a backdrop."""
+    from PIL import Image
+    im = Image.open(p).convert("RGBA")
+    w, h = im.size
+    return any(im.getpixel(xy)[3] > 16 for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)))
+
+
 def fit_set(s: dict, files: dict, out: Path) -> dict:
     """The fitted (or, for an attachment, the canvas-checked) facings."""
     from PIL import Image
@@ -532,6 +542,11 @@ def cmd_spec(a) -> int:
             print(s["subject"], "NOT READY: renders missing", [f for f, p in raw.items() if not p.is_file()])
             bad += 1
             continue
+        opaque = [f for f, p in raw.items() if opaque_corners(p)]
+        if opaque:      # the queue checks alpha only on a job with a reference (ARTPIPE_FACTS_GATE is off by design)
+            print(s["subject"], "OPAQUE BACKGROUND on", opaque, "- refile the set; not judged")
+            bad += 1
+            continue
         g = d / "grey" / s["subject"] / f"r{a.round}"
         g.mkdir(parents=True, exist_ok=True)
         gf = {}
@@ -560,7 +575,7 @@ def cmd_spec(a) -> int:
         else:
             imgs["head_reference"] = head_reference(imgs, specs / "panels")
         label = f"{s['species']} {'montrals and lekku' if s['module'] == 'attachment' else 'head'} ({s['variant']})"
-        spec = dict(template="head", module=s["module"], subject=s["subject"], candidate=f"r{a.round}",
+        spec = dict(template="head", module=s["module"], subject=s["subject"], candidate=f"r{a.round}{a.tag or ''}",
                     label=label, description=prompt_for(s), owner_kept=False, kept_install=[], skin_tint=True,
                     species=s["species"], images=imgs, artpipe_job=job_base(s, a.round),
                     target_texpath=s["tex"], previous_prompt=prompt_for(s),
@@ -638,50 +653,45 @@ def cmd_install(a) -> int:
 
 
 # ---------------------------------------------------------------------------------------------------------- wire
-def species_installed(species: str) -> bool:
-    """True when every set of the species (and, for Togruta, the montrals) holds ACCEPT-judged bytes."""
-    for s in sets():
-        if s["species"] != species:
-            continue
-        acc = accepted_shas(s["subject"])
-        if any(acc.get(f) != sha(TEX / f"{s['tex']}_{f}.png") for f in FACINGS):
-            return False
-    return True
+def wire_defs(heads: str, genes: str) -> tuple[str, str, list]:
+    """(heads, genes, notes): the Togruta and Dathomirian head bases without their skin-shader override, and the montrals
+    drawn in the skin colour with the skin shader. Idempotent. Raises when a def is not found."""
+    notes = []
+    for base in SKIN_BASES:
+        m = re.search(r'(<HeadTypeDef Name="%s".*?</HeadTypeDef>)' % base, heads, re.S)
+        if m is None:
+            raise SystemExit(f"head base {base} not found: nothing wired")
+        new = re.sub(r"\s*<useSkinShader>false</useSkinShader>\s*<shaderType>CutoutComplex</shaderType>", "", m.group(1))
+        heads = heads.replace(m.group(1), new)
+        notes.append(f"{base}: " + ("skin shader" if new != m.group(1) else "already on the skin shader"))
+    m = re.search(r"(<defName>RSW_TogrutaMontrals</defName>.*?</GeneDef>)", genes, re.S)
+    if m is None:
+        raise SystemExit("RSW_TogrutaMontrals not found: nothing wired")
+    new = m.group(1).replace("<colorType>Hair</colorType>", "<colorType>Skin</colorType>")
+    new = re.sub(r"(\s*)<shaderTypeDef>CutoutComplex</shaderTypeDef>",
+                 r"\1<useSkinShader>true</useSkinShader>\1<useRottenColor>true</useRottenColor>", new)
+    genes = genes.replace(m.group(1), new)
+    notes.append("RSW_TogrutaMontrals: " + ("skin colour, skin shader" if new != m.group(1) else "already skin-coloured"))
+    return heads, genes, notes
 
 
 def cmd_wire(a) -> int:
-    heads = HEADS_XML.read_text()
-    genes = GENES_XML.read_text()
-    masks = []
-    for base, species in zip(SKIN_BASES, ("Togruta", "Dathomirian")):
-        if not species_installed(species):
-            print(species, "not wired: not every set is installed with an ACCEPT")
-            continue
-        m = re.search(r'(<HeadTypeDef Name="%s".*?</HeadTypeDef>)' % base, heads, re.S)
-        blk = m.group(1)
-        new = re.sub(r"\s*<useSkinShader>false</useSkinShader>\s*<shaderType>CutoutComplex</shaderType>", "", blk)
-        heads = heads.replace(blk, new)
-        for s in sets():
-            if s["species"] == species and s["module"] == "head":
-                masks += [p for f in FACINGS if (p := TEX / f"{s['tex']}_{f}m.png").is_file()]
-        print(species, "head base: skin shader (override removed)")
-    if species_installed("Togruta"):
-        m = re.search(r"(<defName>RSW_TogrutaMontrals</defName>.*?</GeneDef>)", genes, re.S)
-        blk = m.group(1)
-        new = blk.replace("<colorType>Hair</colorType>", "<colorType>Skin</colorType>")
-        new = re.sub(r"(\s*)<shaderTypeDef>CutoutComplex</shaderTypeDef>",
-                     r"\1<useSkinShader>true</useSkinShader>\1<useRottenColor>true</useRottenColor>", new)
-        genes = genes.replace(blk, new)
-        masks += [p for f in FACINGS if (p := TEX / f"{MONTRALS}_{f}m.png").is_file()]
-        print("RSW_TogrutaMontrals: skin colour, skin shader")
+    """Draw the Togruta and Dathomirian heads and the montrals with the skin shader and retire their colour masks.
+    Independent of the redraws: donor and redrawn pictures are both greyscale, and the masks serve only CutoutComplex."""
+    heads, genes, notes = wire_defs(HEADS_XML.read_text(), GENES_XML.read_text())
+    print("\n".join(notes))
+    masks = [p for s in sets() if s["species"] in ("Togruta", "Dathomirian")
+             for f in FACINGS if (p := TEX / f"{s['tex']}_{f}m.png").is_file()]
     if a.dry_run:
-        print("dry run; would remove", len(masks), "masks")
+        print("dry run; would retire", len(masks), "colour masks")
         return 0
     HEADS_XML.write_text(heads)
     GENES_XML.write_text(genes)
-    for p in masks:
-        subprocess.run(["git", "rm", "-q", "--", str(p.relative_to(REPO))], cwd=REPO, check=True, timeout=60)
-    print("removed", len(masks), "colour masks (git rm)")
+    sys.path.insert(0, str(HERE))
+    import artledger as L
+    for p in masks:          # through the art ledger: archived in the store, then removed, with a `live` sha-None event
+        L.retire(p, reason="script:src/RimMandrake/Utils/art/species_heads_redraw.py")
+    print("retired", len(masks), "colour masks (art ledger)")
     return 0
 
 
@@ -696,6 +706,8 @@ def main(argv=None) -> int:
         p = sub.add_parser(name)
         p.add_argument("--round", type=int, required=True)
         p.add_argument("subjects", nargs="*")
+        if name == "spec":
+            p.add_argument("--tag", help="appended to the candidate (a re-fit of the same render judged again)")
         if name == "file":
             p.add_argument("--from-run")
             p.add_argument("--facings", help="comma list: refile these facings only (an attachment)")

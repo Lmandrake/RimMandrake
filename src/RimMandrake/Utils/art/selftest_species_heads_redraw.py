@@ -123,6 +123,19 @@ def main() -> int:
         finally:
             D.TEX, D.RUNS, D.PROVENANCE, D.DELEGATED = old
 
+    # --- wire: the def edit on the real defs (text only), and idempotent
+    h0, g0 = D.HEADS_XML.read_text(), D.GENES_XML.read_text()
+    h1, g1, _n = D.wire_defs(h0, g0)
+    tb = __import__("re").search(r'<HeadTypeDef Name="RimMandrake_TogrutaHeadBase".*?</HeadTypeDef>', h1, 16).group(0)
+    check("wire: Togruta base loses its skin-shader override", "useSkinShader>false" not in tb and "CutoutComplex" not in tb, tb)
+    mg = __import__("re").search(r"<defName>RSW_TogrutaMontrals</defName>.*?</GeneDef>", g1, 16).group(0)
+    check("wire: montrals skin-coloured with the skin shader", "<colorType>Skin</colorType>" in mg
+          and "<useSkinShader>true</useSkinShader>" in mg and "CutoutComplex" not in mg, mg)
+    h2, g2, n2 = D.wire_defs(h1, g1)
+    check("wire is idempotent", (h2, g2) == (h1, g1) and all("already" in x for x in n2), n2)
+    other = lambda t: __import__("re").sub(r'<HeadTypeDef Name="RimMandrake_(Togruta|Dathomirian)HeadBase".*?</HeadTypeDef>', "", t, flags=16)
+    check("wire touches no other head def", other(h1) == other(h0))
+
     print(f"selftest_species_heads_redraw: {len(FAILS)} failed")
     return 1 if FAILS else 0
 
