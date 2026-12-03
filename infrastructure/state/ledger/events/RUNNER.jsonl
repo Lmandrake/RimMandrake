@@ -13307,3 +13307,4 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_RESTART_UNSTICK_BENCH_YCVY_ZEXY","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-03T10:50:19Z","tsn":1796295019208918308}
 {"seat":"RUNNER","event":"live","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","result":"broken","detail":"Ops alarm SEAT_CLONE_DIRT: design/specs/2026-12-03-publish-checks-rethink/brief.md -- disk.seat_dirt = 1 paths dirty in the seat and role clones over 60 min (ME","ts":"2026-12-03T10:52:24Z","tsn":1796295144297103126}
 {"seat":"RUNNER","event":"raise","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-03T10:52:37Z","tsn":1796295157426699772}
+{"seat":"RUNNER","event":"live","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","result":"kept","detail":"sweep: running again","ts":"2026-12-03T11:03:41Z","tsn":1796295821975785687}
