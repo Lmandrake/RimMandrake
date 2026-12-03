@@ -2251,9 +2251,13 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                 "game. Deploy and load the published repair on this game, and restage scene %s before returning."
                 % (game, scene))
         instruction = (
-            "Repair the sound mod fault. Write and run a regression test on the judged commit before editing the "
-            "implementation, then run it green. Keep the test in the published fix. Return red_on_judged, "
-            "green_on_fix, test_id (the repo-relative test file), and test_command, red_rc, and green_rc."
+            ("Repair the sound mod fault. The judged commit is %s. Write and run a regression test on the judged "
+             "commit before editing the implementation, then run it green. Keep the test in the published fix. "
+             "Return red_on_judged, green_on_fix, test_id (the repo-relative test file), and test_command, red_rc, "
+             "and green_rc. If the fault is already gone at the test baseline because another commit repaired it, "
+             "do not stop: publish only the regression test, seen red on the judged commit and green on the "
+             "baseline, and also return already_repaired_by (the sha on origin/main that repaired it)."
+             % (latest.get("commit") or pin))
             if mode == "mod_fault" else
             "Repair the check or scene you found wrong. Leave the mod and locked criterion alone. Show a PASS "
             "and a FAIL at relevant thresholds without fitting the test to this evidence. Return pass_at_threshold, "
@@ -2310,8 +2314,15 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                 regressions[row["test_id"]] = reading
         else:
             verify_check_repair(fix)
+        if fix.get("already_repaired_by") is not None:     # the fix is only the test; name the commit that repaired
+            by = fix["already_repaired_by"]
+            if mode != "mod_fault" or not isinstance(by, str) or _is_blind(
+                    _git(root, "merge-base", "--is-ancestor", published_commit(root, by), fixed)):
+                raise Refused("already_repaired_by must name a commit on origin/main inside the published fix")
+            fix["already_repaired_by"] = published_commit(root, by)
         last_commit = fixed
-        receipt_keys = ("test_id", "test_command", "red_rc", "green_rc", "pass_at_threshold", "fail_at_threshold")
+        receipt_keys = ("test_id", "test_command", "red_rc", "green_rc", "pass_at_threshold", "fail_at_threshold",
+                        "already_repaired_by")
         repairs.append({"kind": mode, "commit": fixed, "baseline": pin, "look_id": latest.get("look_id"),
                         **{key: fix[key] for key in receipt_keys if key in fix}})
         return fix

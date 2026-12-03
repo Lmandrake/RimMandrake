@@ -46,6 +46,7 @@ def simulate(case, kind="live_game"):
     git(fixer_clone, "config", "user.name", "t")
     git(fixer_clone, "update-ref", "refs/remotes/origin/main", sha)
     prepared, judged, fixed, checks, captured, closed, publications = [], [], [], [], [], [], []
+    repaired_by = []
     game_commit = sha
     game_generation = 23
     selected_game = game_names.show("b")
@@ -88,10 +89,25 @@ def simulate(case, kind="live_game"):
             assert holds.held_by(source) == ("B1", resume)
             check_file = "src/RimMandrake/%s/check_fixture.py" % MOD
             check = [sys.executable, check_file]
-            commit_file(clone, check_file, "from pathlib import Path\nimport sys\n"
-                        "sys.exit('=> 2' not in Path(%r).read_text())\n" % source)
-            red = subprocess.run(check, cwd=clone).returncode
-            game_commit = commit_file(clone, source, "class Kernel { int ok() => 2; }\n")
+            if case == "already_repaired":
+                # another builder's commit repaired the fault after the judged commit, before this fixer ran
+                other = commit_file(clone, source, "class Kernel { int ok() => 2; }\n")
+                if "already_repaired_by" not in input or judged[-1][1] not in input:
+                    answer = {"stop_reason": "fault_not_present_at_baseline: no test can be red on the baseline"}
+                    (transcripts / (sid + ".jsonl")).write_text("{}\n")
+                    return subprocess.CompletedProcess(argv, 0, json.dumps({
+                        "session_id": sid, "result": json.dumps(answer),
+                        "usage": {"input_tokens": 100, "output_tokens": 10, "cache_creation_input_tokens": 0,
+                                  "cache_read_input_tokens": 0},
+                        "modelUsage": {"claude-opus-4-7": {}}}), "")
+            test_commit = commit_file(clone, check_file, "from pathlib import Path\nimport sys\n"
+                                      "sys.exit('=> 2' not in Path(%r).read_text())\n" % source)
+            if case == "already_repaired":    # only the test is published: red on the judged commit's source
+                red = 0 if "=> 2" in git(clone, "show", judged[-1][1] + ":" + source) else 1
+                game_commit = test_commit
+            else:
+                red = subprocess.run(check, cwd=clone).returncode
+                game_commit = commit_file(clone, source, "class Kernel { int ok() => 2; }\n")
             if case == "scene_scope":
                 updated = dict(scene, bars=["B1", "B2"])
                 game_commit = commit_file(clone, scene_path, json.dumps({"scenes": {"fixture": updated}}))
@@ -104,6 +120,9 @@ def simulate(case, kind="live_game"):
             answer = {"commit": game_commit, "published_from": clone, "red_on_judged": red != 0,
                       "green_on_fix": green == 0, "test_id": check_file, "test_command": check,
                       "red_rc": red, "green_rc": green}
+            if case == "already_repaired":
+                answer["already_repaired_by"] = other
+                repaired_by.append(other)
         elif input.startswith("Judge packet\n"):
             packet_text, _, correction = input.partition("\nCorrect these contract errors in your answer: ")
             packet, _ = json.JSONDecoder().raw_decode(packet_text.split("\n", 1)[1])
@@ -198,6 +217,10 @@ def simulate(case, kind="live_game"):
         assert JB.cycle_inputs_current(root, MOD, 2, fixed[0])
     if case == "scene_scope":
         assert seals[-1]["scope"] == ["B1", "B2"], seals[-1]["scope"]
+    if case == "already_repaired":
+        # the line repaired by another commit goes on to a fresh judge, with the repairing commit on the receipt
+        repairs = result.get("loop", {}).get("repairs") or []
+        assert repaired_by and [row.get("already_repaired_by") for row in repairs] == repaired_by, result
     assert all(JB.valid_seal(row) for row in seals)
 
 
@@ -205,7 +228,8 @@ def main():
     try:
         for case, kind in [("pass", "live_game"), ("circle", "live_game"), ("form", "live_game"),
                            ("corrected_refusal", "live_game"), ("scene_scope", "live_game"), ("advisory", "live_game"),
-                           ("pass", "blind_round"), ("stop", "live_game"), ("spend", "live_game")]:
+                           ("pass", "blind_round"), ("stop", "live_game"), ("spend", "live_game"),
+                           ("already_repaired", "blind_round")]:
             simulate(case, kind)
             print("PASS", kind, case)
     finally:
