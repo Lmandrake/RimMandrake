@@ -149,6 +149,44 @@ def t_no_pipeline_checks_need_no_wide_slot():
             assert not error and "1 green" in log and "PUBLISHED " in log, (error, log)
 
 
+def t_wide_publish_waits_for_a_tree_check_slot():
+    with tempfile.TemporaryDirectory() as tmp:
+        work, up = fixtures.landing_repo(tmp, "wide")
+        marker = Path(tmp) / "pipeline-ran"
+        script = "pipeline_probe.py"
+        row = f"{P.PIPELINE_TESTS}/tests/pipeline_probe.json"
+        paths = ["src/other.txt", script, row]
+        fixtures.script(work, script, f"from pathlib import Path\nPath({str(marker)!r}).touch()\n")
+        (Path(work) / row).parent.mkdir(parents=True)
+        fixtures.script(work, row, json.dumps(
+            {"test": script, "any_change": True, "inputs": ["src/other.txt"]}))
+
+        root = os.path.join(P.RM_ROOT, P.TREECHECK_GATE)
+        bare = str(Path(tmp) / "wide.git")
+        say = slots.Gate.say
+        waited = False
+        with slots.Gate(root, n=1, held_env=None) as holder:
+            holder.take()
+            assert holder.fd is not None
+
+            def release_at_wait(gate, message):
+                nonlocal waited
+                if gate.root == root and message.startswith("waiting "):
+                    assert not marker.exists(), "the pipeline check ran while the slot was held"
+                    assert fixtures.head_of(bare, "main") == up, "the publish pushed while the slot was held"
+                    waited = True
+                    holder.drop()
+                    gate.poll_s = 0
+                return say(gate, message)
+
+            with patch.object(slots, "slots_n", return_value=1), patch.object(slots.Gate, "say", release_at_wait), \
+                 patch.dict(os.environ, {slots.HELD_ENV: "", P.TEXT_IN_SLOT_ENV: "",
+                                         "RM_PUBLISH_SKIP_PIPELINE_CHECKS": ""}):
+                error, log = fixtures.publish_call(work, paths)
+            assert not error and "PUBLISHED " in log and marker.exists(), (error, log)
+            assert waited, "the selected pipeline check ran and pushed without waiting for the held slot"
+
+
 def t_a_fixture_red_stays_off_the_alarm_ledger():
     # 2026-12-02 and 12-03: the planted codeonly.py of selftest_treecheck_slots.py --mutants opened a real incident
     with tempfile.TemporaryDirectory() as tmp:
@@ -184,6 +222,7 @@ def mutants():
         (t_directory_open_does_not_read_descendants, patch.object(DR, "relation", side_effect=treat_directory_as_tree)),
         (t_no_pipeline_checks_need_no_wide_slot, patch.multiple(
             P, pipeline_scope=lambda *a: True, selected_pipeline=lambda *a: [{"test": "ledger_check.py"}])),
+        (t_wide_publish_waits_for_a_tree_check_slot, patch.object(P, "text_only", return_value=True)),
         (t_a_fixture_red_stays_off_the_alarm_ledger, patch.object(P, "holds_the_door", return_value=True)),
     ):
         with plant:
@@ -199,7 +238,8 @@ def main():
     for test in (
         t_tree_checks_follow_their_inputs, t_historical_catches_keep_their_check,
         t_unrelated_existing_red_warns_once, t_directory_open_does_not_read_descendants,
-        t_no_pipeline_checks_need_no_wide_slot, t_a_fixture_red_stays_off_the_alarm_ledger,
+        t_no_pipeline_checks_need_no_wide_slot, t_wide_publish_waits_for_a_tree_check_slot,
+        t_a_fixture_red_stays_off_the_alarm_ledger,
     ):
         test()
         print("PASS", test.__name__, flush=True)
