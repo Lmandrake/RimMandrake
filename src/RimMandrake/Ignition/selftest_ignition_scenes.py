@@ -334,6 +334,18 @@ class DenseTests(unittest.TestCase):
                 for p in sorted(glob.glob(os.path.join(SCENES_DIR, "dn_*.py")))]
         return dense, mods
 
+    def test_every_scenario_passes_the_accept_import_check(self):
+        """A scene imports scene only (scene.prepare_accept, IMPORTS_OLD_LAYER): live pass 2 was refused in 2 s on every
+        scenario because dense.py imported scene_names, which reaches clockgate through conds_dsl."""
+        import scene
+        names = sorted(f for f in os.listdir(os.path.join(HERE, "scenes")) if f.startswith(("dn_", "sc_")) and f.endswith(".py"))
+        bad = {}
+        for f in names:
+            _, old, _ = scene.scene_imports(os.path.join(HERE, "scenes", f), REPO)
+            if old:
+                bad[f] = old
+        self.assertEqual({}, bad)
+
     def test_every_scene_is_in_one_scenario(self):
         dense, mods = self._dense()
         spec = json.load(open(SCENES_JSON, encoding="utf-8"))

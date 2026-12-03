@@ -36,7 +36,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import common as K  # noqa: E402
-from scene_names import NAMED, WHOLE  # noqa: E402
 
 SETTLE_TICKS = 1   # the settle run before the judged run: it takes the corpse links of pawns that died in the last step
 MAX_GAP = 120000   # hang guard of one clock step (ticks): 4 x the longest member timeline (sc_hot_wall's 30000)
@@ -191,7 +190,9 @@ class MemberSession(object):
             base = alias.split("[", 1)[0]          # a group element: "metal[5]" -> "<tag>_metal[5]"
             if base in self.own:
                 return "%s_%s" % (self.tag, alias)
-            if alias not in WHOLE and not alias.startswith(NAMED):
+            import scene                           # a scene imports scene only (scene.prepare_accept, IMPORTS_OLD_LAYER):
+            names = scene.names                    # scene_names reaches clockgate, so it is read through scene
+            if alias not in names.WHOLE and not alias.startswith(names.NAMED):
                 raise ValueError("member %s does not own alias %r" % (self.tag, alias))
         return alias
 
