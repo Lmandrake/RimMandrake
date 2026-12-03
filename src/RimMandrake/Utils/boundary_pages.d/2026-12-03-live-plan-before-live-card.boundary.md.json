@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-live-plan-before-live-card/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_live_plan_gate.py"
+}

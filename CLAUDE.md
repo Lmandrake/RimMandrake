@@ -577,6 +577,9 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   - When the mod is wrong and the judge or driver can fix it, fix it in the sitting: a before/after test (red on the
     parent, green on the fix), the fix, and the check shown passing. Then one fresh reader, a run that did not make the
     fix, reads only that fix, once.
+  - In a live pass, these fixes wait for the end of the pass. Finish every scenario of the pass first, with no change
+    to the mod. Then make the fixes as one batch, and run again only the scenarios that the batch touches (§The test is
+    built with the item; the live tests come last).
   - A line item that fails after its card completed opens each card whose exit reads it; no stage record moves back and
     no run ends for it (`report_cards.py`). Only a mod fault that could not be fixed in the sitting, or a bar left
     undecided, is filed with the evidence why before the run ends.
@@ -819,6 +822,10 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   Scenarios may overlap. Do not write one scenario for each bar. A scenario whose bars other scenarios all decide is
   not in the plan.
 - Do not run a live test beside each change. Do not fix the mod and run live again inside one pass.
+- `python3 src/RimMandrake/rimflow/report_cards.py live-gate <Mod>` reads OPEN only when the Offline build and Blind
+  challenge cards are complete and the live plan is landed and decides every locked bar. `maturation.py live-row`
+  refuses a run that the gate refuses, and the tick does not move a mod into in-game acceptance without the plan. Check
+  the page with `live_plan.py check <Mod>`; `live_plan.py draft <Mod>` writes its frame.
 - After a pass, make all the repairs offline, as one batch. The next pass runs only the scenarios whose inputs the
   repairs changed (§After a change, only the checks that the change touches run again).
 - Deploy the mod list in `design/concepts/<Mod>/version/small_list.json`. Record each run with `maturation.py

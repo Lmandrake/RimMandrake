@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""selftest_live_plan_gate.py: the promises of design/specs/2026-12-03-live-plan-before-live-card/boundary.md, one test
+of each name (item RIMMANDRAKE_ENACT_BUILD_FINISHES_THEN_OFFLINE_THEN_DENSE_LIVE_PLAN_BEFORE_ANY_LIVE_TEST).
+
+The real code (live_plan.py, report_cards.live_card_gate / live_gate / live-gate, maturation.py live-row, the tick's
+route at a met Blind challenge exit) against planted plans, card states and a throwaway git repository with a bare
+origin. Offline: no game, bridge, model or landing.
+
+    python3 src/RimMandrake/rimflow/selftest_live_plan_gate.py      exit 0 all pass, 1 a failure
+"""
+import contextlib
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import traceback
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")     # control.db_path: a store of its own, never the live one
+_TMP = tempfile.mkdtemp(prefix="selftest_live_plan_gate_")
+os.environ["RM_CONTROL_DB"] = os.path.join(_TMP, "control.sqlite")
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(_TMP, "dispatcher_state")
+os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(_TMP, "maturation_dispatch")
+os.environ["RM_RUN_VOIDS_FILE"] = os.path.join(_TMP, "run_voids.jsonl")
+os.environ["RM_STAGE_LAND"] = "0"
+for _k in ("RM_MODLEDGER_WRITER", "RM_MODLEDGER_TOKEN", "RM_ROLE_UNIT"):
+    os.environ.pop(_k, None)
+
+import control as _CONTROL           # noqa: E402
+_CONTROL.init(os.environ["RM_CONTROL_DB"])
+import live_plan as LP               # noqa: E402
+import report_cards as RC            # noqa: E402
+import maturation as M               # noqa: E402
+import maturation_autonomy as AUT    # noqa: E402
+
+MOD, VER = "PlanMod", "0.1.0"
+BARS = ["fire_spreads", "smoke_rises", "pawns_flee", "settings_switch"]
+TESTS = {"sc_front": {"kind": "live_minimal", "stage": "6"}, "sc_room": {"kind": "live_minimal", "stage": "6"},
+         "sc_switch": {"kind": "live", "stage": "6"}, "sc_fast": {"kind": "live", "stage": "6", "fast_add": "FA_X"},
+         "T_KERNEL": {"kind": "offline", "stage": "2"}}
+COMPLETE_STATES = {c: (RC.COMPLETE, "planted") for c in RC.CARDS}
+
+
+def page(scenarios, matrix, version=VER):
+    L = ["# Live plan", "", "version: %s" % version, "", "## Scenarios", "",
+         "| scenario | runs | bars | PASS reads | FAIL reads |", "|---|---|---|---|---|"]
+    L += ["| %s | %s | %s | %s | %s |" % s for s in scenarios]
+    L += ["", "## Matrix", "", "| bar | decided by |", "|---|---|"]
+    L += ["| %s | %s |" % m for m in matrix]
+    return "\n".join(L) + "\n"
+
+
+GOOD_SCEN = [("front", "sc_front", "fire_spreads, pawns_flee", "the front crosses the gap; pawns leave", "no cell burns"),
+             ("room", "sc_room, sc_fast", "smoke_rises", "smoke reaches the roof", "smoke stays at the floor")]
+GOOD_MATRIX = [("fire_spreads", "front"), ("smoke_rises", "room"), ("pawns_flee", "front"),
+               ("settings_switch", "offline: T_KERNEL")]
+
+
+def good():
+    return page(GOOD_SCEN, GOOD_MATRIX)
+
+
+def chk(text, ids=None, version=VER):
+    return LP.check(LP.parse(text), BARS if ids is None else ids, version, TESTS)
+
+
+def sh(*args, cwd):
+    p = subprocess.run(list(args), cwd=cwd, capture_output=True, text=True)
+    if p.returncode != 0:
+        raise RuntimeError("%s: %s" % (" ".join(args), p.stderr))
+    return p.stdout
+
+
+class Repo:
+    """A clone with a bare origin, one mod's locked bars and test table, and (optionally) a plan."""
+
+    def __init__(self, plan=None, land=True):
+        self.base = tempfile.mkdtemp(dir=_TMP)
+        self.origin = os.path.join(self.base, "origin.git")
+        self.root = os.path.join(self.base, "clone")
+        sh("git", "init", "-q", "--bare", "-b", "main", self.origin, cwd=self.base)
+        sh("git", "init", "-q", "-b", "main", self.root, cwd=self.base)
+        for k, v in (("user.email", "t@example.invalid"), ("user.name", "t")):
+            sh("git", "config", k, v, cwd=self.root)
+        sh("git", "remote", "add", "origin", self.origin, cwd=self.root)
+        self.put("version/locked_bars.json", json.dumps({"mod": MOD, "version": VER, "ids": BARS}))
+        self.put("version/test_table.json", json.dumps({"mod": MOD, "version": VER, "tests": TESTS}))
+        self.put("version/stage_record.json", json.dumps({"mod": MOD, "version": VER, "stage": "blind_challenge",
+                                                          "moves": []}))
+        if plan is not None:
+            self.put(LP.PLAN, plan)
+        self.commit("seed")
+        if land:
+            sh("git", "push", "-q", "origin", "main", cwd=self.root)
+            sh("git", "fetch", "-q", "origin", cwd=self.root)
+
+    def put(self, rel, text):
+        p = os.path.join(self.root, "design", "concepts", MOD, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as fh:
+            fh.write(text)
+
+    def commit(self, msg):
+        sh("git", "add", "-A", cwd=self.root)
+        sh("git", "commit", "-q", "-m", msg, cwd=self.root)
+
+
+# ------------------------------------------------------------------ the plan
+def t_a_plan_decides_every_locked_bar():
+    sound = chk(good())
+    missing = chk(page(GOOD_SCEN, GOOD_MATRIX[:-1]))
+    extra = chk(page(GOOD_SCEN, GOOD_MATRIX + [("not_a_bar", "offline: T_KERNEL")]))
+    return (sound == [] and any("settings_switch" in w and "undecided" in w for w in missing)
+            and any("not_a_bar" in w and "not locked" in w for w in extra)), {"sound": sound, "missing": missing,
+                                                                               "extra": extra}
+
+
+def t_a_plan_names_real_scenarios_and_checks():
+    ghost = chk(page(GOOD_SCEN, [("fire_spreads", "front"), ("smoke_rises", "room"), ("pawns_flee", "front, ghost"),
+                                 ("settings_switch", "offline: T_NONE")]))
+    bad_run = chk(page([("front", "sc_front, T_KERNEL", "fire_spreads, pawns_flee", "a", "b"), GOOD_SCEN[1]],
+                       GOOD_MATRIX))
+    disagree = chk(page([("front", "sc_front", "fire_spreads", "a", "b"), GOOD_SCEN[1]], GOOD_MATRIX))
+    return (any("ghost" in w for w in ghost) and any("T_NONE" in w for w in ghost)
+            and any("T_KERNEL" in w and "not a live check" in w for w in bad_run)
+            and any("pawns_flee" in w and "scenario row does not name" in w for w in disagree)), {
+        "ghost": ghost, "bad_run": bad_run, "disagree": disagree}
+
+
+def t_each_scenario_has_its_readings_before_the_run():
+    out = {}
+    for name, scen in (("empty", ("front", "sc_front", "fire_spreads, pawns_flee", "", "no cell burns")),
+                       ("placeholder", ("front", "sc_front", "fire_spreads, pawns_flee", "a", "<readings that mean FAIL>")),
+                       ("same", ("front", "sc_front", "fire_spreads, pawns_flee", "x burns", "x burns"))):
+        out[name] = chk(page([scen, GOOD_SCEN[1]], GOOD_MATRIX))
+    nobar = chk(page(GOOD_SCEN + [("idle", "sc_switch", "", "a", "b")], GOOD_MATRIX))
+    return (any("no PASS" in w for w in out["empty"]) and any("no FAIL" in w for w in out["placeholder"])
+            and any("same PASS and FAIL" in w for w in out["same"])
+            and any("idle decides no bar" in w for w in nobar)), dict(out, nobar=nobar)
+
+
+def t_a_plan_is_minimal():
+    extra = GOOD_SCEN + [("again", "sc_switch", "fire_spreads", "a", "b")]
+    m = [("fire_spreads", "front, again")] + GOOD_MATRIX[1:]
+    red = chk(page(extra, m))
+    # overlap is allowed: a bar decided twice is fine while each scenario has a bar of its own
+    ok_overlap = chk(page([GOOD_SCEN[0], ("room", "sc_room", "smoke_rises, pawns_flee", "a", "b")],
+                          [("fire_spreads", "front"), ("smoke_rises", "room"), ("pawns_flee", "front, room"),
+                           ("settings_switch", "offline: T_KERNEL")]))
+    return any("again is not needed" in w for w in red) and ok_overlap == [], {"red": red, "overlap": ok_overlap}
+
+
+def t_a_plan_is_of_the_locked_version():
+    red = chk(page(GOOD_SCEN, GOOD_MATRIX, version="0.0.9"))
+    return any("0.0.9" in w and VER in w for w in red), red
+
+
+def t_a_plan_is_landed_only_on_origin():
+    landed = Repo(good())
+    r1 = LP.read(landed.root, MOD)
+    unlanded = Repo(good(), land=False)
+    sh("git", "push", "-q", "origin", "main", cwd=unlanded.root)     # origin has the tables ...
+    unlanded.put(LP.PLAN, good().replace("smoke reaches the roof", "smoke reaches the ridge"))   # ... a newer page
+    r2 = LP.read(unlanded.root, MOD)
+    absent = Repo(None)
+    r3 = LP.read(absent.root, MOD)
+    blind = Repo(good(), land=False)       # no origin/main ref at all
+    r4 = LP.read(blind.root, MOD)
+    return (r1["state"] == LP.OK and r2["state"] == LP.REFUSED and any("differs" in w for w in r2["why"])
+            and r3["state"] == LP.REFUSED and r4["state"] == LP.CNL), {"r1": r1, "r2": r2, "r3": r3, "r4": r4}
+
+
+# ------------------------------------------------------------------ the gate
+OK_PLAN = {"state": "OK", "why": ["planted"], "runs": {"sc_front": "front", "sc_fast": "room"}, "page": "p", "path": ""}
+
+
+def t_the_live_card_waits_for_the_build_and_offline_cards():
+    open_b = dict(COMPLETE_STATES, blind_challenge=(RC.OPEN, "the round is running"))
+    g1 = RC.live_card_gate(open_b, OK_PLAN, MOD)
+    met = dict(open_b, _met={"blind_challenge": True})
+    g2 = RC.live_card_gate(met, OK_PLAN, MOD)
+    blind = dict(COMPLETE_STATES, offline_build=(RC.CNL, "git could not be read"))
+    g3 = RC.live_card_gate(blind, OK_PLAN, MOD)
+    g4 = RC.live_card_gate(COMPLETE_STATES, OK_PLAN, MOD)
+    return (g1["state"] == RC.GATE_REFUSED and any("Blind challenge" in w for w in g1["why"])
+            and "report_cards.py show" in g1["path"] and g2["state"] == RC.GATE_OPEN and g3["state"] == RC.CNL
+            and g4["state"] == RC.GATE_OPEN), {"g1": g1, "g2": g2, "g3": g3, "g4": g4}
+
+
+def t_the_live_card_waits_for_a_landed_plan():
+    absent = {"state": LP.REFUSED, "why": ["there is no live plan"], "path": LP.path_to_pass(MOD)}
+    g = RC.live_card_gate(COMPLETE_STATES, absent, MOD)
+    real = RC.live_gate(Repo(None).root, MOD, fx_states=lambda m: COMPLETE_STATES)
+    return (g["state"] == RC.GATE_REFUSED and real["state"] == RC.GATE_REFUSED
+            and all(x in real["path"] for x in ("live_plan.md", "live_plan.py draft", "live_plan.py check"))), {
+        "g": g, "real": real}
+
+
+def t_a_fast_add_row_waits_only_for_the_plan():
+    r = Repo(good())
+    open_states = dict(COMPLETE_STATES, offline_build=(RC.OPEN, "a fast add touched it"))
+    fast = RC.live_gate(r.root, MOD, check="sc_fast", fx_states=lambda m: open_states)
+    plain = RC.live_gate(r.root, MOD, check="sc_front", fx_states=lambda m: open_states)
+    noplan = RC.live_gate(Repo(None).root, MOD, check="sc_fast", fx_states=lambda m: open_states)
+    return (fast["state"] == RC.GATE_OPEN and plain["state"] == RC.GATE_REFUSED
+            and noplan["state"] == RC.GATE_REFUSED), {"fast": fast, "plain": plain, "noplan": noplan}
+
+
+def _live_row(root, gate, test="sc_front"):
+    row = {"test": test, "verdict": "PASS", "outcome": "SUCCESS", "game": "ArchSmall", "mod_sha": "abc",
+           "command": "python3 x", "evidence": "e", "site_checked": True, "held": [], "mod_hash": "h",
+           "game_build": "1.6", "active_mods": ["ludeon.rimworld"], "tier": "t"}
+    old = M.LIVE_GATE
+    M.LIVE_GATE = gate
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            rc = M.main(["--root", root, "live-row", MOD, "--item", "I", "--row", json.dumps(row)])
+    finally:
+        M.LIVE_GATE = old
+    early = os.path.join(root, "design", "concepts", MOD, M.EARLY_FILE)
+    return rc, out.getvalue(), os.path.exists(early)
+
+
+def t_live_row_refuses_a_run_the_gate_refuses():
+    r = Repo(good())
+    refused = lambda root, mod, check=None: RC.live_card_gate(     # noqa: E731
+        dict(COMPLETE_STATES, blind_challenge=(RC.OPEN, "running")), LP.read(root, mod), mod, False, check)
+    rc1, out1, wrote1 = _live_row(r.root, refused)
+    not_in_plan = lambda root, mod, check=None: RC.live_card_gate(     # noqa: E731
+        COMPLETE_STATES, LP.read(root, mod), mod, False, check)
+    rc2, out2, wrote2 = _live_row(r.root, not_in_plan, test="sc_switch")
+    rc3, out3, wrote3 = _live_row(r.root, not_in_plan, test="sc_front")
+    return (rc1 == 2 and not wrote1 and "path to pass" in out1 and "report_cards.py show" in out1
+            and rc2 == 2 and not wrote2 and "in no scenario" in out2
+            and rc3 == 0 and wrote3), {"1": (rc1, out1[-300:]), "2": (rc2, out2[-300:]), "3": (rc3, out3[-300:])}
+
+
+def _route(plan_state):
+    row = {"mod": MOD, "stage": "blind_challenge", "decision": "exit_met", "why": "the round is met",
+           "refused_ids": [], "live": []}
+    cfg = {"advancing": [MOD], "cap_tokens": 1_000_000, "max_live": 4, "stage_ceiling_tokens": 10_000_000,
+           "settle_s": 180, "model": "opus", "_pins": {}, "blind_enabled": True, "blind_cap_tokens": 1_000_000,
+           "blind_auto_cycles_per_visit": 1, "enabled": True}
+    plan = {"state": plan_state, "why": ["planted %s" % plan_state], "path": LP.path_to_pass(MOD)}
+    AUT._route(_TMP, cfg, {}, {"stage": "blind_challenge"}, row, VER, lambda m: {}, lambda m: True,
+               lambda ids, **k: [], fx_signed=lambda m: True, fx_ticket_runs=lambda i: [],
+               fx_cannot_start=lambda *a, **k: None, fx_plan=lambda m: plan)
+    return row
+
+
+def t_the_move_into_in_game_waits_for_the_plan():
+    owed = _route(LP.REFUSED)
+    blind = _route(LP.CNL)
+    goes = _route(LP.OK)
+    return (owed.get("decision") == "live_plan_owed" and "live_plan.py draft" in (owed.get("need") or "")
+            and owed.get("aut") != "autocard" and blind.get("decision") == "live_plan_owed"
+            and goes.get("aut") == "autocard" and goes.get("card_to") == "in_game"), {
+        "owed": owed, "blind": blind, "goes": goes}
+
+
+def t_live_gate_cli_exits_by_state():
+    codes = {}
+    for name, g in (("open", {"state": RC.GATE_OPEN, "why": ["x"], "path": ""}),
+                    ("refused", {"state": RC.GATE_REFUSED, "why": ["x"], "path": "do y"}),
+                    ("blind", {"state": RC.CNL, "why": ["x"], "path": "z"})):
+        real = RC.live_gate
+        RC.live_gate = lambda root, mod, check=None, _g=g: _g
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                codes[name] = (RC.main(["live-gate", MOD]), out.getvalue())
+        finally:
+            RC.live_gate = real
+    return ([codes[k][0] for k in ("open", "refused", "blind")] == [0, 1, 2]
+            and "path to pass: do y" in codes["refused"][1]), codes
+
+
+def main():
+    tests = (t_a_plan_decides_every_locked_bar, t_a_plan_names_real_scenarios_and_checks,
+             t_each_scenario_has_its_readings_before_the_run, t_a_plan_is_minimal, t_a_plan_is_of_the_locked_version,
+             t_a_plan_is_landed_only_on_origin, t_the_live_card_waits_for_the_build_and_offline_cards,
+             t_the_live_card_waits_for_a_landed_plan, t_a_fast_add_row_waits_only_for_the_plan,
+             t_live_row_refuses_a_run_the_gate_refuses, t_the_move_into_in_game_waits_for_the_plan,
+             t_live_gate_cli_exits_by_state)
+    failed = 0
+    for t in tests:
+        try:
+            ok, detail = t()
+        except Exception:     # noqa: BLE001  a crash is this test's FAIL
+            ok, detail = False, traceback.format_exc()[-1500:]
+        print("%-6s %s%s" % ("ok" if ok else "FAIL", t.__name__, "" if ok else "  " + str(detail)[:1500]))
+        failed += 0 if ok else 1
+    print("%d of %d tests failed" % (failed, len(tests)))
+    shutil.rmtree(_TMP, ignore_errors=True)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

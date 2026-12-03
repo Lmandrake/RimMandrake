@@ -1818,10 +1818,17 @@ game-side code.
   Scenarios may overlap. A scenario whose bars other scenarios all decide is not in the plan, because the plan is the
   smallest set. The Designer and the Stage 3 builder do not write one live scene for each bar.
 - During a pass, each non-pass is classed (mod wrong, check wrong, scene wrong) and recorded. The mod is not changed
-  inside the pass. After the pass, all the repairs are made offline, as one batch. The next pass runs only the
+  inside the pass. The duty to fix in the sitting (§Touching code has a cost) stays with the run that finds the fault:
+  the fixes come after the pass, as one batch, in the same run. After the pass, all the repairs are made offline, as one batch. The next pass runs only the
   scenarios whose inputs the repairs changed (§After a change, only the checks that the change touches run again).
 - The run that builds an item still writes its offline test and its live scenario (the ruling of 2026-11-13 above).
   It does not run the live scenario beside its change.
+- A program refuses the live card early. `python3 src/RimMandrake/rimflow/report_cards.py live-gate <Mod>` reads
+  OPEN only when the Offline build and Blind challenge cards read complete and the live plan is landed and decides
+  every locked bar. `maturation.py live-row` refuses a row for the same reasons, and a row whose check is in no
+  scenario of the plan. The tick does not move a mod into in-game acceptance until the plan is landed (decision
+  `live_plan_owed`). Each refusal names its path to pass. The page of promises:
+  `design/specs/2026-12-03-live-plan-before-live-card/boundary.md`.
 - A fast add keeps its own rules (§A fast add takes one small idea of his to the game). Its live scene joins the
   mod's live plan before its run, and its row does not wait for the cards. A Tweak runs no live test.
 - A Test Pilot sitting on a stuck item is a debugging sitting at the game, not a pass. It changes the game through

@@ -385,9 +385,10 @@ def t_briefs_carry_the_rule():
     flat = {k: " ".join(v.split()) for k, v in texts.items()}
     lacks = ["%s lacks %r" % (k, p) for k, v in flat.items() for p in BRIEF_PINS if p not in v]
     lacks += ["%s lacks the free game rule" % k for k in FREE_GAME if "bridge take --idle-ok" not in flat[k]]
-    # the offline fixer runs the in-game check its change touches on a free game (owner, 2026-11-24)
-    lacks += ["the offline fixer brief lost the rule to run its touched in-game check on a free game"
-              for v in [flat["fixer"]] if "maturation.py live-row" not in v or "bridge take --idle-ok" not in v
+    # the offline fixer runs no live test: its fix is one repair of the batch after a live pass, and its in-game check
+    # is recorded UNRUN for the next pass (owner, 2026-12-03; it replaced the run-on-a-free-game rule of 2026-11-24)
+    lacks += ["the offline fixer brief lost the rule that it runs no live test and records its check UNRUN"
+              for v in [flat["fixer"]] if "Run no live test in this run" not in v or "maturation.py unrun" not in v
               or "Never take the bridge or a game." in v]
     stale = ["%s still says %r" % (k, s) for k, v in flat.items()
              for s in ("a check you judge wrong is a note to the Conductor", "File EACH failed or UNMEASURED line",

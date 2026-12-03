@@ -105,12 +105,17 @@ def flat(text):
     return " ".join(str(text).split())
 
 
-# the words that make the rule, read by every builder and fixer brief below
-RULE_PINS = ("game_lock.py query all", "maturation.py live-row", "small_list.py", "touches",
-             "same sitting", "UNRUN", "no game could take", "held each game")
+# the words that make the rule (owner, 2026-12-03: build, then offline tests, then a landed live plan, then one live
+# pass), read by the builder brief and every fixer brief below
+RULE_PINS = ("game_lock.py query all", "maturation.py live-row", "small_list.py", "touch", "live_plan.md",
+             "report_cards.py live-gate", "one pass", "UNRUN", "no game could take", "held each game")
+FIXER_PINS = ("Run no live test in this run", "live_plan.md", "report_cards.py live-gate", "touch", "UNRUN",
+              "maturation.py unrun")
 BIND_PINS = ("OWNER hold", "./pipe off game:", "fullscreen", "raid pause")
 OLD_WORDS = ("you never run one", "Offline only: no bridge, no game", "Never take the bridge or a game",
-             "UNRUN until Stage 6", "records UNRUN for Stage 6", "Its in-game check is Stage 6's")
+             "UNRUN until Stage 6", "records UNRUN for Stage 6", "Its in-game check is Stage 6's",
+             "Run the in-game checks that your change touches in this run", "runs in this run on a free game",
+             "fix it in the same sitting, test first, then run it again", "Run the ones that your change touches")
 
 
 def builder_brief():
@@ -124,22 +129,25 @@ def fixer_briefs():
             "walk": flat(A.fixer_brief(ITEM, MOD, 15, fix_for="walk"))}
 
 
-def t_the_builder_brief_runs_touched_checks_on_a_free_game():
+def t_the_builder_brief_runs_the_live_pass_after_a_landed_plan():
     b = builder_brief()
     lacks = [p for p in RULE_PINS if p not in b]
     stale = [s for s in OLD_WORDS if s in b]
-    return not lacks and not stale, {"lacks": lacks, "stale": stale}
+    order = [b.find(x) for x in ("the build of every bar is complete", "every offline test is green",
+                                 "the live plan is landed", "the live pass, only when")]
+    return not lacks and not stale and -1 not in order and order == sorted(order), {
+        "lacks": lacks, "stale": stale, "order": order}
 
 
-def t_every_fixer_brief_runs_touched_checks_on_a_free_game():
+def t_every_fixer_brief_runs_no_live_test():
     out = {}
     for k, b in fixer_briefs().items():
-        lacks = [p for p in RULE_PINS if p not in b]
+        lacks = [p for p in FIXER_PINS if p not in b]
         stale = [s for s in OLD_WORDS if s in b]
         if lacks or stale:
             out[k] = {"lacks": lacks, "stale": stale}
     road = flat(A.STAGE6_ROAD)
-    if "records UNRUN for Stage 6" in road or "live-row" not in road:
+    if "records UNRUN for Stage 6" in road or "runs no live test" not in road or "live-row" not in road:
         out["stage6 road"] = road[:400]
     blocked = flat(A.fixer_brief(ITEM, MOD, 15, fix_for="blocked"))
     if "Never take the bridge or a game" in blocked or "free game" not in blocked:   # the Conductor's ruling, 2026-11-25
@@ -296,7 +304,7 @@ def t_an_unrun_row_names_who_held_each_game():
 
 
 def main():
-    tests = (t_the_builder_brief_runs_touched_checks_on_a_free_game, t_every_fixer_brief_runs_touched_checks_on_a_free_game,
+    tests = (t_the_builder_brief_runs_the_live_pass_after_a_landed_plan, t_every_fixer_brief_runs_no_live_test,
              t_each_brief_keeps_the_bindings, t_a_live_row_carries_what_a_visit_row_carries,
              t_a_live_row_belongs_to_the_next_visit, t_an_early_row_counts_as_a_row_of_its_visit,
              t_a_change_the_check_reads_owes_it_again, t_an_early_row_meets_its_unrun_row,

@@ -145,6 +145,10 @@ Before any live test of a mod version, design the live scenarios as one set and 
   before the run.
 - Read `skills/live-debugging-proof-harness/SKILL.md` and `skills/rimworld-load-round/SKILL.md` first: they hold what
   a dense, decided-before-the-run live plan is.
+- `python3 src/RimMandrake/rimflow/live_plan.py draft <Mod>` writes the page's frame; `live_plan.py check <Mod>` reads
+  it (exit 0 OK and landed). No live test starts until `python3 src/RimMandrake/rimflow/report_cards.py live-gate
+  <Mod>` reads OPEN: the Offline build and Blind challenge cards are complete and the plan is landed. `maturation.py
+  live-row` refuses a row before that, and a row whose check is in no scenario of the plan.
 
 ## The live pass
 

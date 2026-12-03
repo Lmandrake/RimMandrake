@@ -255,6 +255,75 @@ def walk_brief_may_start(states):
     return False, "the walk brief waits for: %s" % "; ".join("%s %s (%s)" % (CARD_NAME[c], s, w) for c, s, w in left)
 
 
+# ------------------------------------------------------------------ the live card's gate (owner, 2026-12-03)
+# "The build should completely finish. Then the offline tests should completely finish. Then live testing. ... I want
+# dense overlapping minimal live test scenarios as a prerequisite before any live testing." The live card (In-game
+# acceptance) opens only when the Offline build and Blind challenge cards read complete and the version's live plan is
+# landed (live_plan.py). Page: design/specs/2026-12-03-live-plan-before-live-card/boundary.md.
+GATE_OPEN, GATE_REFUSED = "OPEN", "REFUSED"
+
+
+def live_card_gate(states, plan, mod="<Mod>", fast_add=False, check=None):
+    """-> {"state": OPEN | REFUSED | CNL, "why": [...], "path": the path to pass}. states: read_states or
+    states_with_rereads (its "_met" counts an open card whose exit reads met now as complete); plan: live_plan.read();
+    fast_add: the check's test-table row has `fast_add` (its row does not wait for the cards); check: the check about to
+    run, which must be in a scenario of the plan."""
+    why, blind, path = [], [], []
+    if not fast_add:
+        met = (states or {}).get("_met") or {}
+        for c, st, w in open_before(states or {}, "in_game"):
+            if met.get(c):
+                continue
+            (blind if st == CNL else why).append("%s %s (%s)" % (CARD_NAME[c], st, w))
+        if why:
+            path.append("complete the build and every offline test first (the Offline build and Blind challenge cards: "
+                        "`python3 src/RimMandrake/rimflow/report_cards.py show %s`)" % mod)
+    pst = (plan or {}).get("state")
+    if pst == "OK":
+        if check and check not in ((plan or {}).get("runs") or {}):
+            why.append("the check %s is in no scenario of the live plan" % check)
+            path.append("add %s to the scenario of %s that stages its place, check and land the page" % (
+                check, (plan or {}).get("page") or "the live plan"))
+    elif pst == "REFUSED":
+        why.append("the live plan: %s" % "; ".join((plan or {}).get("why") or ["refused"]))
+        path.append((plan or {}).get("path") or "write and land the live plan")
+    else:
+        blind.append("the live plan: %s" % "; ".join((plan or {}).get("why") or ["not read"]))
+    if why:
+        return {"state": GATE_REFUSED, "why": why + blind, "path": "; then ".join(path)}
+    if blind:
+        return {"state": CNL, "why": blind, "path": "read again when the cause clears"}
+    return {"state": GATE_OPEN, "why": ["the build and offline cards read complete and the live plan is landed"],
+            "path": ""}
+
+
+def fast_add_check(root, mod, check):
+    """-> True when the check's test-table row carries `fast_add` (a fast add's live scene), else False."""
+    import live_plan as LP
+    tt, _err = LP._json(root, mod, LP.TABLE)
+    row = ((tt or {}).get("tests") or {}).get(check) if check and isinstance(tt, dict) else None
+    return bool(isinstance(row, dict) and row.get("fast_add"))
+
+
+def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None):
+    """The gate read on the clone now (impure; fx_* are a test's planted readers). fast_add None: read from the check's
+    test-table row."""
+    import live_plan as LP
+    if fast_add is None:
+        fast_add = fast_add_check(root, mod, check)
+    states = None
+    if not fast_add:
+        try:
+            states = (fx_states or (lambda m: states_with_rereads(root, m)))(mod)
+        except Exception as e:      # noqa: BLE001  could not look is never complete
+            states = {c: (CNL, "%s: %s" % (type(e).__name__, e)) for c in CARDS}
+    try:
+        plan = (fx_plan or (lambda m: LP.read(root, m)))(mod)
+    except Exception as e:          # noqa: BLE001
+        plan = {"state": CNL, "why": ["%s: %s" % (type(e).__name__, e)]}
+    return live_card_gate(states, plan, mod, fast_add, check)
+
+
 # ------------------------------------------------------------------ stops, the cut, the kill (pure)
 def builder_units(s):
     """-> the units of the mod's builder runs that the tick launched (its offline-build launches and holder runs): a run
@@ -1324,9 +1393,14 @@ CARDS_RULE = "\n".join([
     "program reads whether a card is complete (`python3 src/RimMandrake/rimflow/report_cards.py show <Mod>`) and the "
     "tick writes the completion itself. A complete card is not a reason to end your run.",
     "- When the Offline build card is complete, go on to the next open card that you can work: the tick starts the "
-    "blind judge beside you; meanwhile take a free game by name and run the in-game checks of the bars you built, each "
-    "recorded with `maturation.py live-row`. End when every card before his walk reads complete, when nothing is left "
-    "but his acts, or at a real stop.",
+    "blind judge beside you; meanwhile write the live plan (`design/concepts/<Mod>/version/live_plan.md`, `python3 "
+    "src/RimMandrake/rimflow/live_plan.py draft <Mod>`): the smallest set of dense scenarios that decides every locked "
+    "bar, each with its PASS and FAIL readings written before the run. Land it. No live test runs before the Offline "
+    "build and Blind challenge cards read complete and the plan is landed: `python3 "
+    "src/RimMandrake/rimflow/report_cards.py live-gate <Mod>` reads OPEN. Then take a free game by name and run the "
+    "plan as one pass, with no change to the mod inside it, each run recorded with `maturation.py live-row`; make the "
+    "repairs offline as one batch after the pass, and run again only the scenarios they touch. End when every card "
+    "before his walk reads complete, when nothing is left but his acts, or at a real stop.",
     "- A full context is not a stop. At the first natural boundary after 400,000 tokens, record your game state in "
     "`session.checkpoint` (game, deployed build, staged scene save), write your state file, note `state saved, "
     "restart me`, and end the session. Your unit starts a fresh segment in the same clone and under the same game lock. "
@@ -1348,6 +1422,10 @@ def main(argv=None):
     sh = sub.add_parser("show", help="each card before his walk: complete, open or COULD NOT LOOK, with why")
     sh.add_argument("mod")
     sh.add_argument("--json", action="store_true")
+    lg = sub.add_parser("live-gate", help="may the live card start: OPEN (exit 0), REFUSED with its path to pass (1), "
+                        "COULD NOT LOOK (2)")
+    lg.add_argument("mod")
+    lg.add_argument("--check", default=None, help="the check about to run: it must be in a scenario of the live plan")
     wt = sub.add_parser("wait", help="wait up to 50 minutes for a look or a free game, keeping the cache warm")
     wt.add_argument("--for", dest="what", choices=("look", "game"), default="look")
     wt.add_argument("--until-file", help="return ready once this path exists")
@@ -1361,6 +1439,12 @@ def main(argv=None):
                        stop_check=unit_stop_check(unit) if unit else None)
         print(out["message"])
         return 0 if out["status"] == "ready" else (7 if out["status"] == "stop_ordered" else 4)
+    if a.cmd == "live-gate":
+        g = live_gate(REPO, a.mod, check=a.check)
+        print("%s live card %s: %s" % (g["state"], a.mod, "; ".join(g["why"])))
+        if g["state"] != GATE_OPEN:
+            print("path to pass: %s" % g["path"])
+        return {GATE_OPEN: 0, GATE_REFUSED: 1}.get(g["state"], 2)
     states = read_states(REPO, a.mod)
     if a.json:
         print(json.dumps({c: {"state": s, "why": w} for c, (s, w) in states.items()}, indent=1))

@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_live_plan_gate.py",
+  "seconds": 8,
+  "inputs": [
+    "src/RimMandrake/rimflow/live_plan.py",
+    "src/RimMandrake/rimflow/report_cards.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "design/specs/2026-12-03-live-plan-before-live-card/boundary.md"
+  ],
+  "_why": "the live card waits for the build, offline cards and a landed live plan (owner 2026-12-03)"
+}

@@ -1,4 +1,4 @@
-# BOUNDARY: a builder or fixer runs its in-game check in the same run when a game is free (maturation.py `brief_text`, `LIVE_IN_RUN_RULE`, `record_early_row`, `record_unrun`, `read_ingame_exit`, `ingame_to_run`, `unclassed_lines`; build_match.py `carried_rows`, `check_runs`, `early_rows`; maturation_autonomy.py `OFFLINE_CLOSE`, `STAGE6_ROAD`, `fixer_brief`), Design Version 0.1.0
+# BOUNDARY: early live rows, and when a builder or fixer runs an in-game check (since 2026-12-03: only in the live pass of a landed plan) (maturation.py `brief_text`, `LIVE_IN_RUN_RULE`, `FIXER_LIVE_RULE`, `record_early_row`, `record_unrun`, `read_ingame_exit`, `ingame_to_run`, `unclassed_lines`; build_match.py `carried_rows`, `check_runs`, `early_rows`; maturation_autonomy.py `OFFLINE_CLOSE`, `STAGE6_ROAD`, `fixer_brief`), Design Version 0.2.0
 
 Code: `src/RimMandrake/rimflow/maturation.py`, `src/RimMandrake/rimflow/build_match.py`,
 `src/RimMandrake/rimflow/maturation_autonomy.py`. Tests of the same names:
@@ -40,14 +40,21 @@ check, and does the run count for Stage 6?
 
 ## PROMISES (each one is owed a test of the same name)
 
-- **the-builder-brief-runs-touched-checks-on-a-free-game.** The Stage 3 builder brief tells the builder: when its change
-  has an in-game check, read `game_lock.py query all`; when a game is free, take it, deploy the mod's small list, run the
-  in-game checks that the change touches, class and fix a non-pass in the same sitting, and record each run with
-  `maturation.py live-row`. It records UNRUN with the command only when no game could take the check, and names which run
-  held each game. It no longer says "you never run one" or "Offline only: no bridge, no game".
-- **every-fixer-brief-runs-touched-checks-on-a-free-game.** The road-back, version and walk fixer briefs that close on an
-  offline test say the same, and none says "Never take the bridge or a game". The Stage 6 router's road-back text no
-  longer says that the fixer records the check UNRUN for Stage 6.
+- **the-builder-brief-runs-the-live-pass-after-a-landed-plan.** Since the owner's ruling of 2026-12-03
+  (`design/specs/2026-12-03-live-plan-before-live-card/boundary.md`), the Stage 3 builder brief gives the order: the
+  build of every bar complete, every offline test green, the live plan landed (`live_plan.md`, `live_plan.py check`),
+  then the live pass only when `report_cards.py live-gate` reads OPEN. For the pass it reads `game_lock.py query all`,
+  takes a free game at once, deploys the small list, runs every scenario of the plan once with no change to the mod
+  inside the pass, and records each run with `maturation.py live-row`; the repairs are one offline batch after the pass,
+  and the next pass runs only the scenarios that they touch. It records UNRUN with the command only when no game could
+  take the pass, and names which run held each game. It no longer says "Run the in-game checks that your change
+  touches in this run", "you never run one" or "Offline only: no bridge, no game".
+- **every-fixer-brief-runs-no-live-test.** The road-back, version and walk fixer briefs that close on an offline test
+  say "Run no live test in this run": the fix is one repair of the batch after a pass, the next pass runs the scenarios
+  of the live plan that the repairs touch, and the in-game check is recorded UNRUN with `maturation.py unrun`. None says
+  "Never take the bridge or a game" or that the check runs in this run on a free game. The Stage 6 router's road-back
+  text says the fixer runs no live test. The pipeline-defect fixer keeps its free-game line for a live check of a
+  pipeline fix.
 - **each-brief-keeps-the-bindings.** Each of those briefs says that his OWNER hold and `./pipe off game:<name>` bind,
   that a game is never put in fullscreen or focus, and that no raid is staged while the raid pause is on.
 - **a-live-row-carries-what-a-visit-row-carries.** `live-row` refuses a row that lacks `test` (a stage-6 check of the

@@ -1034,7 +1034,7 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                    fx_walk_owed=fx.get("walk_owed"), fx_walk_game=fx.get("walk_game"),
                    fx_signed=fx.get("coverage_signed"), fx_ticket_runs=fx.get("ticket_runs", ticket_runs),
                    fx_cannot_start=fx.get("cannot_start") or cannot_start_reader(now), fx_walk_prep=fx.get("walk_prep"),
-                   fx_cards=fx.get("cards_states"))
+                   fx_cards=fx.get("cards_states"), fx_plan=fx.get("live_plan"))
             if row.get("decision") == "designer_blocked":
                 # a Designer blocked on a filed fix item (a pipeline defect) gets that item's one fixer run; the mod
                 # stays paused meanwhile (RIMMANDRAKE_BUDGET_DESIGNER_EXAM_HELPERS_FIVE_READERS_ZERO_SLOTS)
@@ -1704,7 +1704,7 @@ def _fix_chain_ended(f):
 
 def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=designer_unit, fx_dchain=None, now=None,
            fx_evidence=None, fx_exam=None, endings=None, fx_version_bugs=None, fx_walk_owed=None, fx_walk_game=None,
-           fx_signed=None, fx_ticket_runs=None, fx_cannot_start=None, fx_walk_prep=None, fx_cards=None):
+           fx_signed=None, fx_ticket_runs=None, fx_cannot_start=None, fx_walk_prep=None, fx_cards=None, fx_plan=None):
     mod, dec, stage = row["mod"], row.get("decision"), row.get("stage")
     if stage == "passed":
         row.update(decision="rested", why=RESTED)
@@ -1837,6 +1837,8 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
     if dec == RC.MET_DECISION.get(stage):
         # a stage is a report card (RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT): the tick's own reading of the
         # exit is met, so the program completes the card and moves the record on; no steward run confirms it
+        if RC.NEXT.get(stage) == "in_game" and _live_plan_owed(root, row, fx_plan):
+            return
         _autocard(row, ver, stage, stage, RC.NEXT[stage], row.get("why"))
         return
     if dec in STEWARD_ON or (dec == "cycle_unfinished" and stage == "blind_challenge"):
@@ -1892,6 +1894,26 @@ def program_exit_and_land(root, mod, stage, to, why, land=None):
     return _move_and_land(root, mod, "the program exit", move,
                           "maturation: program reads %s's %s exit" % (mod, M.label(stage)), land,
                           stage=stage, extra=watched)
+
+
+def _live_plan_owed(root, row, fx_plan=None):
+    """The move into in-game acceptance waits for a landed live plan (owner, 2026-12-03: "dense overlapping minimal live
+    test scenarios as a prerequisite before any live testing"; design/specs/2026-12-03-live-plan-before-live-card/
+    boundary.md). -> True (the row says live_plan_owed and names the path to pass) when the plan does not read OK."""
+    import live_plan as LP
+    mod = row["mod"]
+    try:
+        plan = (fx_plan or (lambda m: LP.read(root, m)))(mod)
+    except Exception as e:      # noqa: BLE001  could not look is never landed
+        plan = {"state": LP.CNL, "why": ["%s: %s" % (type(e).__name__, e)], "path": LP.path_to_pass(mod)}
+    if (plan or {}).get("state") == LP.OK:
+        return False
+    why = "; ".join((plan or {}).get("why") or ["not read"])
+    row.update(decision="live_plan_owed", need="%s: the live card waits for its live plan (%s); %s" % (
+        mod, why, (plan or {}).get("path") or LP.path_to_pass(mod)),
+               why="the Blind challenge exit reads met, but the live plan is %s: %s" % (
+                   "unreadable (COULD NOT LOOK)" if (plan or {}).get("state") == LP.CNL else "not landed and sound", why))
+    return True
 
 
 def _autocard(row, ver, stage, card, to, why):
@@ -2146,6 +2168,7 @@ PAUSE_WHY = {
     "visit_unfinished": "a visit record has no exit block", "cycle_limit": "the version's one blind round ended not met: the Conductor decides",
     "seed_refused": "its record cannot be seeded", "designer_blocked": "the Designer is blocked",
     "cards_open": "an earlier report card reads open, so the walk brief waits (no stage record moves back)",
+    "live_plan_owed": "the live card waits for a landed live plan (version/live_plan.md, live_plan.py check)",
     "designer_unreadable": "its stage.json cannot be read", "disabled": "the step is disabled",
     "steward_off": "steward runs are off", "designer_chain_cap": "the Designer's daily chain cap is reached",
     "coverage_stop": "coverage judging stopped on it (REFUSAL_NOTHING_COULD_EVER_PASS)",
@@ -2283,9 +2306,9 @@ STAGE6_ROAD = (
     "lowest stage that can show its fault, and say which in its item:\n"
     "- An offline test can show it (a selftest against a fake bridge or map, a pure-function check, a criterion text): "
     "file it with `--needs offline`; its body names that offline acceptance command (red on the old code), and its "
-    "in-game check (the test table's stage-6 id and its exact live command), which its fixer runs in the same run on a "
-    "free game and records with `maturation.py live-row`, or records UNRUN with `maturation.py unrun` only when no game "
-    "could take it, when it closes the item on the offline test.\n"
+    "in-game check (the test table's stage-6 id and its exact live command), which its fixer records UNRUN with "
+    "`maturation.py unrun` when it closes the item on the offline test: the fixer runs no live test, and the next live "
+    "pass runs the scenarios that the repairs touch, recorded with `maturation.py live-row` (owner, 2026-12-03).\n"
     "- Only the game can show it (the cause is unknown until a live experiment, or the fault lives in the engine's "
     "behaviour no fake models): file it with `--needs game-up`; it is Stage 6 work, game-only, and is never sent to "
     "Stage 3. When every failed line is game-only, advance --to in_game (the next visit), never --to offline_build.\n"
@@ -2410,24 +2433,28 @@ def live_rules(purpose, mod, seat="BENCH"):
             "authorization to start Steam and launch the game): swap the list if the test names one, deploy, then "
             "`./game --idle-ok --why \"%s\" up` once it is at a usable menu or map.\n"
             "- The live acceptance commands are in each item's newest note starting `LEFT OPEN:` (`python3 "
-            "src/RimMandrake/rimflow/cli.py show <ITEM>`): run them, diagnose and fix what fails while the game is up, "
-            "and re-run until it passes or you know why it cannot.\n"
+            "src/RimMandrake/rimflow/cli.py show <ITEM>`). First `python3 src/RimMandrake/rimflow/report_cards.py "
+            "live-gate %s` must read OPEN; when it reads REFUSED, do its path to pass first (a landed live plan that "
+            "runs these commands). Run them as one pass, each once: diagnose by experiment through the bridge while the "
+            "game is up, but do not change the mod inside the pass (owner, 2026-12-03: \"These two processes shouldn't "
+            "even be coupled.\"). After the pass, make the repairs offline as one batch, test first, redeploy once, and "
+            "run again only the commands that the repairs touch, until each passes or you know why it cannot.\n"
             "- Before you end: the game is at a clean state or closed, and the bridge is released.\n" % (
-                "\n".join(rules), purpose)) + M.FREE_GAME_RULE + "\n\n" + M.FRESH_JUDGE + "\n"
+                "\n".join(rules), purpose, mod)) + M.FREE_GAME_RULE + "\n\n" + M.FRESH_JUDGE + "\n"
 
 
 # the offline half of a road-back item (RIMMANDRAKE_CLOSE_OFFLINE_STAGE_ITEMS_OFFLINE_GAME_WAS_DEMANDED; spec Stage 3 exit and
-# Stage 6 road back): it closes on an offline test; its in-game check runs in the same run on a free game, and is
-# recorded UNRUN for Stage 6 only when no game could take it (owner, 2026-11-24; M.LIVE_IN_RUN_RULE)
+# Stage 6 road back): it closes on an offline test; it runs no live test, and records its in-game check UNRUN for the
+# next live pass (owner, 2026-12-03; M.FIXER_LIVE_RULE)
 OFFLINE_CLOSE = (
     "The item closes on its OFFLINE acceptance test (an offline test that fails on the old code, written first, run "
-    "and seen passing on the fix). Its in-game check (the test table's stage-6 id) runs in this run on a free game, by "
-    "the rules below. Only when no game could take it, record it UNRUN with its exact command, `python3 "
+    "and seen passing on the fix). Its in-game check (the test table's stage-6 id) is not run here: record it UNRUN for "
+    "the next live pass with its exact command, `python3 "
     "src/RimMandrake/rimflow/maturation.py unrun %(mod)s --item %(item)s --check <the test table's stage-6 id> --command "
     "\"<its exact live command>\" --offline \"<the offline test>\" --sha <the sha it is green at>`. Land "
-    "`design/concepts/%(mod)s/version/in_game/early_rows.jsonl` or `unrun.jsonl` with the fix, then close the item. If "
+    "`design/concepts/%(mod)s/version/in_game/unrun.jsonl` with the fix, then close the item. If "
     "no offline test can show the fault, say why in a note starting LEFT OPEN: and set `rimflow needs %(item)s --to "
-    "game-up`: it is Stage 6 work, and the record goes back there.\n") + M.LIVE_IN_RUN_RULE + "\n" + M.FREE_GAME_RULE.replace("%", "%%") + "\n\n" + M.FRESH_JUDGE.replace("%", "%%")
+    "game-up`: it is Stage 6 work, and the record goes back there.\n") + M.FIXER_LIVE_RULE + "\n\n" + M.FRESH_JUDGE.replace("%", "%%")
 
 
 def fixer_brief(item, mod, cap, fix_for=None, live=False, walk_result=None, group=None):

@@ -153,11 +153,12 @@ def t_a_complete_card_ends_no_run():
                   rows[0]["decision"], rows[0].get("why"), launches, fx.orders))
 
 
-def _route_row(stage, decision, why="every exit test passes"):
+def _route_row(stage, decision, why="every exit test passes"):  # the live plan reads landed (selftest_live_plan_gate.py owns the owed case)
     row = {"mod": MOD, "stage": stage, "decision": decision, "why": why, "refused_ids": [], "live": []}
     s = {}
     AUT._route(_TMP, cfg(), s, {"stage": stage}, row, "0.3.0", lambda m: {}, lambda m: True, lambda ids, **k: [],
-               fx_signed=lambda m: True, fx_ticket_runs=lambda i: [], fx_cannot_start=lambda *a, **k: None)
+               fx_signed=lambda m: True, fx_ticket_runs=lambda i: [], fx_cannot_start=lambda *a, **k: None,
+               fx_plan=lambda m: {"state": "OK", "why": ["planted"]})
     return row
 
 

@@ -136,8 +136,8 @@ LIVE_NEEDS = ("game-up", "bridge")      # the model.NEEDS windows only a live ga
 
 def game_takeable(stage):
     """True only at in-game acceptance (Stage 6): the one stage whose runs get the live holder brief for game-only items.
-    A builder or fixer at another stage still takes a free game for the in-game checks its change touches
-    (LIVE_IN_RUN_RULE)."""
+    The Stage 3 builder takes a free game only for the live pass of a landed live plan (LIVE_IN_RUN_RULE); a fixer runs
+    no live test (FIXER_LIVE_RULE)."""
     return stage == "in_game"
 
 
@@ -2603,20 +2603,29 @@ LIST_DEPLOY = ("`python3 src/RimMandrake/rimflow/maturation.py game-repair %(mod
                "Baroque Biomes included, stops the game for a DLL and starts it again; its last line is the verdict: "
                "`\"state\": \"ok\"`, or the file left unwritten and why, and then you do not run the check)")
 
-# Owner, 2026-11-24 about 11:00 PM PST, after a builder left six live scenes unrun while ArchSmall was free: "Was a game
-# available? Because it so, that builder should have deployed it and tested it right away in the same context."
-# (item RIMMANDRAKE_RUN_LIVE_CHECKS_IN_BUILDER_RUN_WHEN_GAME_FREE; design/specs/2026-11-24-live-checks-in-builder-run/)
-# In the Stage 3 builder's brief and every offline-closing fixer's brief; %(mod)s is the mod.
+# Owner, about 9:05 AM PST 2026-12-03 (item RIMMANDRAKE_ENACT_BUILD_FINISHES_THEN_OFFLINE_THEN_DENSE_LIVE_PLAN_BEFORE_ANY_
+# LIVE_TEST; design/specs/2026-12-03-live-plan-before-live-card/): "The build should completely finish. Then the offline
+# tests should completely finish. Then live testing." His ruling of 2026-11-24 ("that builder should have deployed it
+# and tested it right away") now binds the pass: when the plan is landed and a game is free, the pass runs at once.
+# In the Stage 3 builder's brief; %(mod)s is the mod.
 LIVE_IN_RUN_RULE = (
-    "- **Run the in-game checks that your change touches in this run, on a free game** (owner, 2026-11-24: \"Was a game "
-    "available? Because it so, that builder should have deployed it and tested it right away in the same context.\"). "
-    "When your change has an in-game check (a stage-6 check of the test table that reads or exercises what you "
-    "changed), read `python3 src/RimMandrake/rimflow/game_lock.py query all` (ArchBig, ArchSmall) and the SteveDesktop "
-    "test lane (Steve1, Steve2: `infrastructure/stevedesktop/RUNBOOK.md`). When any game is free, take it (the free game "
-    "rule below), deploy every repo mod of its small list (`python3 src/RimMandrake/Utils/small_list.py show %(mod)s` "
-    "prints the tier and its mods; " + LIST_DEPLOY % {"mod": "%(mod)s"} + "), and run the in-game checks that your change touches, each with its exact "
-    "command. Class each non-pass (the mod is wrong, the check is wrong, or the scene is wrong) and fix it in the same "
-    "sitting, test first, then run it again.\n"
+    "- **Live tests come last: build, then offline tests, then a landed live plan, then one live pass** (owner, "
+    "2026-12-03: \"These two processes shouldn't even be coupled. The build should completely finish. Then the offline "
+    "tests should completely finish. Then live testing.\"). Never run a live test beside a change. Never fix the mod and "
+    "run live again inside one pass. In order: (1) the build of every bar is complete; (2) every offline test is green; "
+    "(3) the live plan is landed: `design/concepts/%(mod)s/version/live_plan.md` (its frame: `python3 "
+    "src/RimMandrake/rimflow/live_plan.py draft %(mod)s`), the smallest set of dense, overlapping scenarios that decides "
+    "every locked bar, never one scenario for each bar, each scenario with its PASS and FAIL readings written before the "
+    "run, and `python3 src/RimMandrake/rimflow/live_plan.py check %(mod)s` reads OK; (4) the live pass, only when `python3 "
+    "src/RimMandrake/rimflow/report_cards.py live-gate %(mod)s` reads OPEN (the Offline build and Blind challenge cards "
+    "complete and the plan landed; `maturation.py live-row` refuses a row before that).\n"
+    "- **The pass.** Read `python3 src/RimMandrake/rimflow/game_lock.py query all` (ArchBig, ArchSmall) and the SteveDesktop "
+    "test lane (Steve1, Steve2: `infrastructure/stevedesktop/RUNBOOK.md`). When any game is free, take it at once (the "
+    "free game rule below), deploy every repo mod of its small list once (`python3 src/RimMandrake/Utils/small_list.py "
+    "show %(mod)s` prints the tier and its mods; " + LIST_DEPLOY % {"mod": "%(mod)s"} + "), and run every scenario of "
+    "the plan once, each with its exact command. Class each non-pass (the mod is wrong, the check is wrong, or the scene "
+    "is wrong) and record it; the mod does not change inside the pass. After the pass, make all the repairs offline as "
+    "one batch, test first; the next pass runs only the scenarios whose inputs the repairs touch.\n"
     "- Record each live run, a pass or not, as the row a Stage 6 driver writes in `rows.jsonl`: `python3 "
     "src/RimMandrake/rimflow/maturation.py live-row %(mod)s --item <your item> --row <a file holding the row's JSON> "
     "--identity \"$(python3 src/RimMandrake/rimflow/build_match.py identity --mod %(mod)s --tier <the tier you "
@@ -2624,8 +2633,21 @@ LIVE_IN_RUN_RULE = (
     "as a row of its next visit, through the same outcome classes, build match and change relation, and does not run "
     "that check again while nothing it reads or exercises changes. Release the game the moment you stop.\n"
     "- Record an in-game check UNRUN with its exact command (`maturation.py unrun`, which stamps who held each game) "
-    "only when no game could take it, and name in your last note which run held each game. A busy game never blocks "
-    "your exit: Stage 3 accepts UNRUN.\n"
+    "only when no game could take the pass, and name in your last note which run held each game. A busy game never "
+    "blocks your exit: Stage 3 accepts UNRUN.\n"
+    "- His OWNER hold and `./pipe off game:<name>` bind; never put a game in fullscreen or in focus; stage no raid while "
+    "the raid pause is on (`python3 src/RimMandrake/rimflow/raid_pause.py show`); never test a flyer's flight.")
+
+# In every offline-closing fixer's brief (maturation_autonomy OFFLINE_CLOSE): a fix is one repair of the batch after a
+# live pass; it runs no live test; the next pass runs the scenarios that the repairs touch (owner, 2026-12-03).
+FIXER_LIVE_RULE = (
+    "- **Run no live test in this run** (owner, 2026-12-03: \"These two processes shouldn't even be coupled.\"). Your fix "
+    "is one repair of the offline batch after a live pass. The next live pass runs only the scenarios of the live plan "
+    "(`design/concepts/%(mod)s/version/live_plan.md`) whose inputs the repairs touch, after the build and the offline "
+    "tests are complete (`python3 src/RimMandrake/rimflow/report_cards.py live-gate %(mod)s`). If your fix adds or "
+    "changes an in-game check, put it in the scenario of the plan that stages its place.\n"
+    "- Record the in-game check that your change touches UNRUN with its exact command (`maturation.py unrun`, which "
+    "stamps who held each game), so that the next pass owes it.\n"
     "- His OWNER hold and `./pipe off game:<name>` bind; never put a game in fullscreen or in focus; stage no raid while "
     "the raid pause is on (`python3 src/RimMandrake/rimflow/raid_pause.py show`); never test a flyer's flight.")
 
@@ -2674,6 +2696,9 @@ WRONG_CHECK_RULE = "\n".join([
 FIX_IN_SITTING_RULE = "\n".join([
     "**What you find, you fix in this sitting: three duties** (owner, 2026-11-25: \"I want Option (3) absolutely.\"; "
     "root CLAUDE.md §Touching code has a cost, \"Fix a fault in the sitting\").",
+    "- **The pass comes first** (owner, 2026-12-03: \"These two processes shouldn't even be coupled.\"): run every "
+    "scenario of this pass and record each row before any fix; the mod does not change inside the pass. Then make the "
+    "fixes below as one batch, test first, redeploy once, and run again only the checks that the batch touches.",
     "- **A mod fault with a known fix is fixed in the sitting**, whatever showed it (a failed check, a log line, a config "
     "error, a strange thing): first a test that is red on the parent build and green on the fix, then the fix, then run "
     "again the checks that the fix touches (`build_match.py check --mod <Mod>` names them). A fault of the mod of this "
@@ -2958,10 +2983,10 @@ def brief_text(root, mod, cap_usd=None, bars=None):
               "- Build the code, the defs and the DLL to the locked plan (`design/concepts/%s/plan.md`) and to every "
               "name the checks read (`design/concepts/%s/version/runtime_surface.md` where it exists; the scenes and "
               "the test table otherwise)." % (mod, mod),
-              "- Build the DLL with `python3 src/RimMandrake/Utils/winbuild.py %s` and commit it with its `.srchash`; "
-              "deploy the small list (`design/concepts/%s/version/small_list.json`) to a free game and run the in-game "
-              "checks, red first where the behaviour was missing, each recorded with `maturation.py live-row`."
-              % (mod, mod),
+              "- Build the DLL with `python3 src/RimMandrake/Utils/winbuild.py %s` and commit it with its `.srchash`. "
+              "Finish the whole build and every offline test first; then land the live plan and run it as one pass on "
+              "a free game with the small list (`design/concepts/%s/version/small_list.json`), each run recorded with "
+              "`maturation.py live-row` (the standing rules below)." % (mod, mod),
               "- Keep the decision logic offline-testable (the offline model, below). The exit test `game_side_build` "
               "passes when the source folder holds the DLL each C# project builds, or Defs or Patches XML."]
     ids = f.get("refused_bars") if isinstance(f.get("refused_bars"), list) else []
@@ -2985,8 +3010,9 @@ def brief_text(root, mod, cap_usd=None, bars=None):
     live = sorted(k for k, t in ((tt or {}).get("tests") or {}).items()
                   if isinstance(t, dict) and str(t.get("kind", "")).startswith("live"))
     L += ["", "## In-game checks: %d in the table" % len(live), "",
-          "Each in-game check you write has its exact command. Run the ones that your change touches in this run, on a "
-          "free game, by the standing rules below; record one UNRUN with its command only when no game could take it."]
+          "Each in-game check you write has its exact command. Do not run them beside your changes: they run as one "
+          "pass of the landed live plan, after the build and every offline test are complete, by the standing rules "
+          "below; record one UNRUN with its command only when no game could take the pass."]
     L += ["", "## The journal says", ""]
     for field in ("Waiting on", "Next"):
         span = _bullet(jtext, field)
@@ -2995,13 +3021,13 @@ def brief_text(root, mod, cap_usd=None, bars=None):
     steward = (read_text(root, mod, STEWARD_FILE) or "").strip()
     L += ["", "## Steward's decisions", "", steward or (STANDING_DEFAULT_BUILD if runtime else STANDING_DEFAULT)]
     L += ["", "## Standing rules for this build", "",
-          "- Offline first. The bridge, a game, a deploy and a ModsConfig change are only for the in-game checks that "
-          "your change touches, by the next rules.",
+          "- Offline first. The bridge, a game, a deploy and a ModsConfig change are only for the live pass, by the "
+          "next rules.",
           LIVE_IN_RUN_RULE % {"mod": mod},
           FREE_GAME_RULE,
           "- The test is built with the item (owner, 2026-11-13): each missing check is watched failing where the "
-          "behaviour is missing, then passing; an in-game check is written with its exact command, run on a free game, "
-          "and recorded UNRUN only when no game could take it.",
+          "behaviour is missing, then passing; an in-game check is written with its exact command and joins a scenario "
+          "of the live plan. It runs in the live pass, and is recorded UNRUN only when no game could take the pass.",
           "- Every offline test you add or edit that decides a bar is proven able to fail before the judge: plant a "
           "fault it must catch and run `python3 src/RimMandrake/rimflow/maturation.py red-seen %s <TEST> --patch "
           "<fault.patch>` (applied, run, reversed; recorded only when it goes red), then commit "
@@ -7036,6 +7062,9 @@ def early_visit(root, mod):
     return n + 1
 
 
+LIVE_GATE = None     # a test's planted gate for the live-row command; None: report_cards.live_gate
+
+
 def record_early_row(root, mod, item, row, by="BENCH", tt=None):
     """Appends one live run that a builder or fixer made outside a visit to version/in_game/early_rows.jsonl (item
     RIMMANDRAKE_RUN_LIVE_CHECKS_IN_BUILDER_RUN_WHEN_GAME_FREE). `row` is the row a Stage 6 driver writes in rows.jsonl,
@@ -7586,8 +7615,8 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
           "(change one thing, watch the row), and class it.", "", FIX_IN_SITTING_RULE, "", WRONG_CHECK_RULE,
           FREE_GAME_RULE, SHARE_SKIP_RULE, "", "## The fresh judge beside the game", "", FRESH_JUDGE, "",
           "What each class does here (`read_ingame_exit` reads these row fields):",
-          "- **Mod wrong, and you can fix it** (`class: \"MOD\"` on the failed row): fix it in the sitting. Write the "
-          "before/after test first and see it red on the parent, fix the mod, see it green, commit, redeploy, and re-run "
+          "- **Mod wrong, and you can fix it** (`class: \"MOD\"` on the failed row): fix it in the sitting, after the "
+          "pass, in one batch with the other fixes. Write the before/after test first and see it red on the parent, fix the mod, see it green, commit, redeploy, and re-run "
           "the checks that the fix touches on the fixed build (`build_match.py check` names them; every other row still "
           "counts). Write the re-run row of this check with `mod_fix`: `{\"commit\": <sha>, \"unit\": "
           "<your unit>, \"red\": {\"cmd\": ..., \"rc\": <non-zero>, \"on\": <parent>}, \"green\": {\"cmd\": ..., "
@@ -8077,6 +8106,15 @@ def main(argv=None):
             if o.cmd == "visit-row":
                 r = record_visit_row(root, o.mod, o.visit, row, by=o.by)
             else:
+                # the live card waits for the build, the offline cards and a landed live plan (owner, 2026-12-03;
+                # design/specs/2026-12-03-live-plan-before-live-card/boundary.md): a run the gate refuses counts for nothing
+                import report_cards as RCG
+                g = (LIVE_GATE or RCG.live_gate)(root, o.mod, check=row.get("test"))
+                if g["state"] != RCG.GATE_OPEN:
+                    print("REFUSED: the live card of %s is %s: %s\npath to pass: %s" % (
+                        o.mod, "not open" if g["state"] == RCG.GATE_REFUSED else "unreadable (COULD NOT LOOK)",
+                        "; ".join(g["why"]), g["path"]))
+                    return 2
                 r = record_early_row(root, o.mod, o.item, row, by=o.by)
         except ValueError as e:     # json.JSONDecodeError is one
             print("REFUSED: %s" % e)
