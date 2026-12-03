@@ -136,6 +136,12 @@ def t_calibrate_writes_no_generated_row():
               sorted(n for n in F.files() if F.files()[n] != before.get(n)))
         check("the free family's file never gains a generated field",
               not set(GENERATED) & set(json.load(open(os.path.join(F.cal, "free.json")))))
+        from unittest.mock import patch
+        with patch.object(RC, "run_check", return_value=("FAILED", {})) as run, \
+                contextlib.redirect_stdout(io.StringIO()):
+            rc = RC.main(["calibrate", "--no-run", "--model", "paid"])
+        check("conflicting calibration flags refuse without running or writing",
+              rc == 2 and not run.called and F.files() == before, (rc, run.call_count))
         F.edit_brief("an edit\n")
         before = F.files()
         with contextlib.redirect_stdout(io.StringIO()):

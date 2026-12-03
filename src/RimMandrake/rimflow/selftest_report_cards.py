@@ -1028,28 +1028,30 @@ def t_the_verdict_is_sealed_before_any_exchange():
 
 def t_a_refusal_is_a_record_of_the_refusal_contract():
     root, sha, tt = _make_mod_repo()
-    calls = []
+    def rejects_first(break_refusal, expected_error):
+        calls = []
 
-    def runner(packet, launch, attempt, retry_errors):
-        calls.append(retry_errors)
-        if retry_errors is None:
-            # Missing key & empty would_pass -> malformed
-            bad = _valid_refusal(sha)
-            bad["refusals"][0].pop("key")
-            bad["refusals"][0]["would_pass"] = "fix it"
-            return {"verdict_obj": bad, "usage": {"input_tokens": 100, "output_tokens": 10}}
-        return {"verdict_obj": _valid_refusal(sha), "usage": {"input_tokens": 100, "output_tokens": 10}}
+        def runner(packet, launch, attempt, retry_errors):
+            calls.append(retry_errors)
+            verdict = _valid_refusal(sha)
+            if retry_errors is None:
+                break_refusal(verdict["refusals"][0])
+            return {"verdict_obj": verdict, "usage": {"input_tokens": 100, "output_tokens": 10}}
 
-    res = JB.run_look(
-        root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
-        "roles/code_review.md", {"B1": "B1: works cleanly"}, runner, test_table=tt,
-        given_builder=lambda pkt: {"sha": sha, "criteria": {"B1": "B1: works cleanly"},
-                                   "inputs": {"src/RimMandrake/TestMod/Kernel.cs": None}, "root": pkt["room"]},
-    )
-    return ok(len(calls) == 2 and calls[0] is None and bool(calls[1]) and res["reasked_for_contract"]
-              and res["verdict"] == "REFUSE" and res["refusals"][0]["key"]["fault_class"] == "wrong value",
-              "a-refusal-is-a-record-of-the-refusal-contract: malformed refusal rejected and judge asked once more "
-              "(calls=%d; errs=%s)" % (len(calls), calls[1][:2] if len(calls) > 1 else None))
+        res = JB.run_look(
+            root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+            "roles/code_review.md", {"B1": "B1: works cleanly"}, runner, test_table=tt,
+            given_builder=lambda pkt: {"sha": sha, "criteria": {"B1": "B1: works cleanly"},
+                                       "inputs": {"src/RimMandrake/TestMod/Kernel.cs": None}, "root": pkt["room"]},
+        )
+        return ok(len(calls) == 2 and calls[0] is None
+                  and any(expected_error in error for error in calls[1] or []) and res["reasked_for_contract"]
+                  and res["verdict"] == "REFUSE" and res["refusals"][0]["key"]["fault_class"] == "wrong value",
+                  "a-refusal-is-a-record-of-the-refusal-contract: %s triggers one re-ask (%s)" % (expected_error, calls))
+
+    missing_key = rejects_first(lambda refusal: refusal.pop("key"), "missing fault key")
+    empty_would_pass = rejects_first(lambda refusal: refusal.update(would_pass="fix it"), "would_pass")
+    return missing_key and empty_would_pass
 
 
 def t_an_untested_briefs_refusal_starts_no_fix():

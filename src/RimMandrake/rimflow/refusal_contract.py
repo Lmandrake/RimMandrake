@@ -1081,6 +1081,9 @@ def main(argv=None):
         print(__doc__)
         return 0
     if cmd == ["calibrate"]:
+        if "--no-run" in argv and "--model" in argv:
+            print("calibrate: --no-run and --model cannot be combined. Nothing ran.")
+            return 2
         flags = [a for i, a in enumerate(argv[1:], 1) if not (a in ("--no-run", "--model") or argv[i - 1] == "--model")]
         if flags or (argv[-1:] == ["--model"]):
             print("calibrate: unknown or incomplete argument %s; it takes --no-run and --model A,B. Nothing ran."

@@ -108,6 +108,8 @@ class Fake:
                 how = "refuse" if bad else "pass"
             if how == "dies":
                 rc, answer = 1, "the model process died"
+            elif how == "malformed_pass":
+                answer = dict(passing(packet), refusals=[{}])
             elif how == "malformed":
                 answer = {"verdict": "REFUSE", "refusals": [], "passed": [None]}
             elif how == "refuse_cites_no_bars_file":
@@ -263,6 +265,13 @@ def t_a_case_the_judge_could_not_run_leaves_it_untested():
         st, why, res, _f, lines, _c = run_family(fam, lambda bad: "malformed")
         check("%s: a verdict malformed after the one re-ask -> got malformed -> FAILED" % fam,
               st == "FAILED" and {r["got"] for r in res["cases"]} == {"malformed"}, (st, why, res))
+    answers = iter(("right", "malformed_pass", "dies"))
+    st, why, res, fake, lines, code = run_family("blind_round", lambda _bad: next(answers))
+    check("blind_round: a malformed PASS followed by a failed retry leaves the case unrun",
+          st == "UNTESTED" and len(res["cases"]) == 1 and code == 0
+          and sum(call.get("role") == "look" for call in fake.calls) == 3
+          and any("judge process exited 1" in line and "DID NOT RUN" in line for line in lines),
+          (st, why, lines))
     pins = dict(LJ.PINS, **{"crop_pit3.png": "0" * 64})
     st, why, res, fake, lines, _c = run_family("live_game", lambda bad: "right", pins=pins)
     check("live_game: a crop off its pin -> UNTESTED (did not run), and no judge is launched for it",

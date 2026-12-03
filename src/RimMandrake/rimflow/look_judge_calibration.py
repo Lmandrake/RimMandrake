@@ -362,9 +362,12 @@ class Watch:
         self.runner, self.last = runner, None
 
     def __call__(self, argv, **kw):
-        res = self.runner(argv, **kw)
         prompt = kw.get("input") or ""
-        if "Judge packet\n" in prompt and not getattr(res, "returncode", 1):
+        is_verdict_attempt = "Judge packet\n" in prompt
+        if is_verdict_attempt:
+            self.last = None
+        res = self.runner(argv, **kw)
+        if is_verdict_attempt and not getattr(res, "returncode", 1):
             try:
                 answer = JB._json_answer(json.loads(res.stdout))
             except (ValueError, TypeError, AttributeError):
@@ -417,19 +420,16 @@ def run_case(family, case, runner, pins=None):
                     with tempfile.TemporaryDirectory(prefix="room-", dir=tmp) as room:
                         rec = JB.look(root, mod, family, commit, MODEL, watch, prep=prep, game=GAME, scene=SCENE,
                                       look_options=options, room=room)
-        except JB.Refused as e:
-            if str(e).startswith("malformed judge verdict"):
+        except (JB.Refused, JB.CouldNotLook) as e:
+            why = str(e)
+            if why.startswith("malformed judge verdict"):
                 return {"id": case["id"], "expect": case["expect"], "got": "malformed", "sealed": False,
-                        "why": str(e)[:500], "source": case["source"]}
-            if watch.last == "PASS":
+                        "why": why[:500], "source": case["source"]}
+            if family == "blind_round" and watch.last == "PASS" and why.startswith((
+                    "a blind stage PASS needs its recorded", "the blind stage receipt has malformed rows",
+                    "blind stage exit is open:")):
                 return {"id": case["id"], "expect": case["expect"], "got": "unsealed", "sealed": False,
-                        "why": "the judge answered PASS and production sealed nothing: %s" % str(e)[:400],
-                        "source": case["source"]}
-            raise CannotRun("the look was refused before a verdict: %s" % e) from e
-        except JB.CouldNotLook as e:
-            if watch.last == "PASS" and family == "blind_round":
-                return {"id": case["id"], "expect": case["expect"], "got": "unsealed", "sealed": False,
-                        "why": "the judge answered PASS and production sealed nothing: %s" % str(e)[:400],
+                        "why": "the judge answered PASS and production sealed nothing: %s" % why[:400],
                         "source": case["source"]}
             raise CannotRun("the judge could not look: %s" % e) from e
         except (OSError, ValueError, RL.UnknownModel, subprocess.SubprocessError) as e:
