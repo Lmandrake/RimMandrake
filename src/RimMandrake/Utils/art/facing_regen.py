@@ -11,6 +11,12 @@ facing_scale_lint.judge() exactly as `lint` would judge them in place.
     facing_regen.py gen     --row <texPath suffix> --facing north --out DIR [--rows after2.json]
     facing_regen.py conform --row <texPath suffix> --facing north --out DIR
     facing_regen.py lint    --row <texPath suffix> --out DIR
+
+This tool draws a HEAD-ON front or rear. An animal that does not lend itself to a head-on view (a long body that a
+head-on view shrinks to its cross-section: a fish, an eel, a serpent, a long low walker) is redrawn with
+diagonal_front_back.py instead: the body turned a little diagonal, seen from above, at the side view's size (owner,
+2026-12-02: "If the animal doesn't lend itself to look at head-on, turning it a little diagonal helps."). `gen` prints
+that advice for such a row (long_body_hint) and still draws.
 """
 from __future__ import annotations
 
@@ -84,8 +90,27 @@ def slug(row) -> str:
     return base
 
 
+def long_body_hint(row) -> str:
+    """Advice for a row whose body a head-on view shrinks: a fish or serpent plan, or a side silhouette at least
+    diagonal_front_back.LONG_LOW_ASPECT times as long as it is tall. '' otherwise, or when the side cannot be read."""
+    import diagonal_front_back as D
+    try:
+        aspect = D.side_aspect(Path(row["files"]["east"]))
+    except (KeyError, OSError, TypeError, ValueError):
+        aspect = None
+    plan = str(row.get("plan") or "").lower()
+    if plan in ("fish", "serpent") or (aspect is not None and aspect >= D.LONG_LOW_ASPECT):
+        return (f"LONG BODY ({'plan ' + plan if plan in ('fish', 'serpent') else f'side {aspect:.1f}x as long as tall'}): "
+                "a head-on view shrinks it to its cross-section; redraw its front and back with "
+                "src/RimMandrake/Utils/art/diagonal_front_back.py (owner 2026-12-02)")
+    return ""
+
+
 def gen(row, facing, out: Path, extra: str, pose: str, timeout: int) -> int:
     f = row["files"]
+    hint = long_body_hint(row)
+    if hint:
+        print(hint, file=sys.stderr)
     label, surface = SURFACE[facing]
     img2 = f["south"]
     if facing == "south":                       # a redrawn south is anchored on the redrawn (or approved) rear view

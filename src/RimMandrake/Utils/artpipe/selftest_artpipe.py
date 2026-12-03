@@ -728,11 +728,15 @@ def test_north_south_facing_clause_names_the_camera_and_the_swimmer_view():
     for name, t in (("north", n), ("south", s)):
         ok(f"build_job_prompt: {name} names the camera height and refuses overhead",
            "own height" in t and "NOT a top-down or overhead view" in t, t[-400:])
-    ok("build_job_prompt: north carries the swimmer end-on, tail-nearest, fin edge-on sentence",
-       artpiped.SWIMMER_NORTH in n and "tail end nearest" in n and "edge-on" in n
-       and "No face, no eyes" in n, n[-600:])
-    ok("build_job_prompt: south carries the swimmer head-on sentence, north's does not leak",
-       artpiped.SWIMMER_SOUTH in s and artpiped.SWIMMER_NORTH not in s, s[-400:])
+    # RIMMANDRAKE_ENACT_DIAGONAL_FRONT_BACK_WHEN_HEAD_ON_SHRINKS_ANIMAL: the owner, 2026-12-02, "If the animal doesn't
+    # lend itself to look at head-on, turning it a little diagonal helps." The end-on swimmer sentence failed three
+    # judged rounds for Vizhik, Murrin, Vhakk and Heemin (2026-12-01); the diagonal passed (2026-12-02).
+    ok("build_job_prompt: north carries the swimmer diagonal-from-behind sentence, no face, never a straight top-down plan",
+       artpiped.SWIMMER_NORTH in n and "diagonal" in n and "no eye, face or mouth" in n
+       and "never a straight top-down plan" in n and "end-on" not in n, n[-600:])
+    ok("build_job_prompt: south carries the swimmer diagonal-in-front sentence with the face, north's does not leak",
+       artpiped.SWIMMER_SOUTH in s and artpiped.SWIMMER_NORTH not in s and "diagonal" in s
+       and "face" in s and "head-on cross-section" in s, s[-400:])
     b = p("north", "RimWorld game building sprite: a crate")
     ok("build_job_prompt: a building north gets no creature camera or swimmer text",
        "building camera" in b and "swimming creature" not in b and "own height" not in b, b[-300:])
@@ -747,6 +751,8 @@ def test_north_south_facing_clause_names_the_camera_and_the_swimmer_view():
         ok(f"build_job_prompt: a walker/flyer job's {f} has no swimmer text at all",
            "swimming creature" not in wk and "swimming creature" not in fl and "own height" in wk, wk[-300:])
         ok(f"build_job_prompt: a job with no module keeps the old conditional {f} sentence", const in p(f), "")
+        ok(f"build_job_prompt: a known swimmer's {f} drops the walker's 'we do not see the length of its back' line",
+           "we do not see the length of its back" not in sw and "we do not see the length of its back" in wk, sw[-500:])
     import fill_queue
     ok("fill_queue: module is a known row field", "module" in fill_queue.KNOWN_ROW_FIELDS)
     row = {"id": "t_row", "rimflow_item_id": "X", "prompt": "a creature", "canvas_w": 256, "canvas_h": 256,

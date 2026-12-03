@@ -1,0 +1,22 @@
+[
+ {
+  "id": "arteval_RSW_Blarth__swimming_diag__diag-r2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Blarth__swimming_diag",
+  "prompt": "A RimWorld creature sprite of a blarth in its swimming pose: a medium-sized, amiable predator from the planet Naboo, kept by Gungans as a household pet and watch animal. Keep the body plan, proportions, head shape, palette, skin markings, swimming pose, scale and placement of the reference image.\n\nThe signature feature is a wet, drooling mouth: the mouth is wide, the moist pink tongue lolls out of it, and thick glossy strands of drool dangle from the mouth. The drool is pale and translucent with bright wet highlights, clearly separate from the tongue and the skin, and each strand is wide enough to read at small sprite size.\n\nFront view, eyes toward the viewer: two drool strands hang downward, one from the lolling tongue and one from the lower lip, set against the darker skin behind them.\n\nSide view, seen in profile: one or two drool strands hang from the visible mouth corner and the tip of the tongue, dropping below the jaw so they show in the silhouette.\n\nRear view, seen from behind: back, haunches and rear of the head, matching the same palette and swimming pose.\n\nThe animal alone on a fully transparent background. Painterly vanilla RimWorld style, realistic rendering, soft painted edges; value and colour contrast carry the silhouette.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "diag_longbody_20261203_b",
+  "drawsize": 1.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Blarth/Blarth_Swimming"
+ }
+]

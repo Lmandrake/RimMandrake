@@ -1,0 +1,22 @@
+[
+ {
+  "id": "arteval_RSW_Klorslug__j_diag__diag-r3_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Klorslug__j_diag",
+  "prompt": "A RimWorld creature sprite of a young k'lor'slug wisp: a small, slender, juvenile poisonous worm-creature from alien swamps, an aggressive predator. Painterly vanilla RimWorld style, realistic, transparent background, soft painted edges; value and colour contrast carry the silhouette.\n\nBody: one long, soft, segmented vermiform body. The front third rears high off the ground in a tall hunched arch, the raised forebody thick and humped at the top of the curve, the maw lifted and ready to strike. The rear two thirds and the long tapering banded tail rest on the ground, trailing far behind.\n\nHead: a blind, blunt worm head of smooth unbroken skin, continuous with the neck. Its whole front face is a round suction-cup maw, a circular fleshy rim ringed all around with sharp teeth, with a dark throat in the centre.\n\nColour: skin of dusky pink shading to rose-magenta, with soft pale-pink bands running across the body and tail, and a moist sheen. The claws on the raised forebody are a dark, glossy horn colour, clearly darker than the skin, each with a small bright highlight.\n\nThe same animal, pose, proportions and colouring appear in every view:\nSouth: front view, the reared arch facing the viewer, the round toothed maw raised and centred, the hunched hump rising behind the head, dark claws spread to the sides, the banded tail curving out behind on the ground.\nEast: side view facing right, showing the tall arch in full profile: raised hunched forebody and lifted maw at the right, dark claws held forward, the long banded tail stretched along the ground to the left.\nNorth: rear view, seen from behind: the banded back of the tall hunched arch and the smooth back of the blunt head, dark claws showing at the sides, the mouth hidden on the far side, the long banded tail lying on the ground toward the viewer.\n\nThe reared arch gives a bold, tall silhouette that reads clearly at small game size.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "diag_longbody_20261203_d",
+  "drawsize": 1.0,
+  "module": "walker",
+  "target_texpath": "swanimals/Klorslug/Klorslug_j"
+ }
+]

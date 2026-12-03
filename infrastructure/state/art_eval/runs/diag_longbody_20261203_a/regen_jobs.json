@@ -1,0 +1,42 @@
+[
+ {
+  "id": "arteval_RSW_Klorslug__j_diag__diag-r1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Klorslug__j_diag",
+  "prompt": "RimWorld creature sprite of a young k'lor'slug wisp, an alien poisonous swamp worm. Painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast carry the silhouette. Transparent background.\n\nBody: one thick, fleshy, segmented tube. The front third rears up off the ground in a tall hunched arch, like a high rounded hump with the maw held high at its forward end. The raised front stands clearly taller than the rest of the body. The rear part rests on the ground and trails behind, tapering to a narrow tail tip.\n\nHead: the blunt end of the tube itself, continuous with the body segments and as broad as the thickest segment. It is blind, smooth segmented skin all around, opening straight into a large circular suction maw ringed with small inward-pointing teeth.\n\nClaws: a few small hooked claws on the underside of the raised front segments, dark glossy horn, clearly darker and shinier than the skin.\n\nColour: dusky rose-magenta pink skin, muted and soft, with deeper rose shadows in the segment folds and paler pink highlights along the top of the arch.\n\nViews: one and the same animal in every view, with identical body thickness, head size, arch height, colours and claws.\nSouth: diagonal front view, the maw turned toward the viewer, the raised arch in front and the tail trailing away behind at an angle. Body and head are as thick and large as in the side view; the diagonal angle changes only the on-screen length of the body.\nEast: side view facing right, showing the full tall hunched arch, the maw held high and the tail trailing to the left.\nNorth: rear view, seen from behind: the tail nearest the viewer, the broad segmented back of the raised arch beyond it, the maw facing away.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SIZE_JUMP, CANON_MISS, CANON_MISS, F_SIZE_JUMP, CANON_MISS, CANON_MISS, CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "diag_longbody_20261203_a",
+  "drawsize": 1.0,
+  "module": "walker",
+  "target_texpath": "swanimals/Klorslug/Klorslug_j"
+ },
+ {
+  "id": "arteval_RM_CrimsonOpee__diag__diag-r1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_CrimsonOpee__diag",
+  "prompt": "RimWorld creature sprite of a crimson opee, a warm-shallows swimming sea predator, in a painterly vanilla RimWorld style, realistic, on a transparent background. Rust-red body, encrusted with clusters of pale, rough barnacles. It hunts with its tongue already out: a long tongue extends from the open mouth in an aggressive, provoking pose. Keep the body plan, proportions, head shape and palette of the reference image.\n\nCrown anatomy, identical in every view: exactly four lure stalks, each ending in a rounded bulb. Two LONG stalks form a mirrored pair, one on the left and one on the right of the crown. Two SHORT stalks form a second mirrored pair, one left and one right. The four roots sit at the same places on top of the head in every view, and the stalks keep the same lengths, thickness and bulb size. Their overlaps follow the rotation of the body.\n\nSouth view: front view, eyes and open mouth toward the viewer, tongue extended toward the viewer, two long and two short bulb-tipped stalks spread symmetrically on the crown.\n\nEast view: side profile facing right, tongue extended forward from the mouth, two long and two short bulb-tipped stalks on the crown, the far-side pair set slightly behind the near-side pair so that all four bulbs are clearly visible.\n\nNorth view: rear view, seen from behind, showing the back, the barnacled hide and the tail end, with the head pointing away. The same two long and two short bulb-tipped stalks rise from the crown, mirrored left and right, all four bulbs clearly visible. The tip of the extended tongue shows beyond the far end of the head where the body leaves it in sight.\n\nSoft painted edges; value and colour contrast against the ground carry the silhouette. The four bulbs read clearly as separate shapes at small size.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "diag_longbody_20261203_a",
+  "drawsize": 9.0,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee"
+ }
+]

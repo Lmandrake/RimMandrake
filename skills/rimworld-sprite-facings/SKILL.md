@@ -36,6 +36,33 @@ is an ellipse 0.56 tall for its width. Full text:
 this specific defect. North and south must show *different surfaces of the animal*, back versus face. North and
 south must not show one surface at two rotations.
 
+### A long body turns a little diagonal — owner ruling, 2026-12-02
+
+> *"If the animal doesn't lend itself to look at head-on, turning it a little diagonal helps."*
+
+Some animals do not lend themselves to a head-on view. A head-on view shrinks a long body to its cross-section: a fish,
+an eel, a serpent, a long low walker. For such an animal, south and north show the body turned a little diagonal,
+seen from above, at the side view's size. South still shows the face toward the camera; north still shows the rear,
+with no face. Such a diagonal view is not a top-down rotation. A front or back that reads as a tilted side view is
+still wrong. The art judge applies the same rule (`design/RimMandrake/art_judge_brief.md` C1; codes F_SOUTH_NOT_FRONT
+and F_TOPDOWN).
+
+Vizhik, Murrin, Vhakk and Heemin each failed three judged rounds head-on on 2026-12-01. Each passed on 2026-12-02
+with this method. The tool is `src/RimMandrake/Utils/art/diagonal_front_back.py`:
+
+1. `guides`: the kept side picture itself, levelled along its long axis and turned about 30 deg, is the LAYOUT GUIDE
+   of each view. South turns the head down toward the viewer; north turns the head up and away. A long low animal
+   (side 3 or more times as long as tall, Vhakk) takes a shallow 18 deg: the lint's elevation band caps a steep
+   diagonal at a small area. `--deg` overrides; a thin eel (Iliss) took 30.
+2. `draw`: one image edit per view, given [kept side, guide]. The prompt asks the model to match the side picture
+   and keep the guide's position, diagonal and size.
+3. `fit`: each drawing goes onto the kept side's canvas, bottom on the side view's bottom row, at the largest scale
+   that `facing_scale_lint.truth()` passes. South and north must be drawn at one steepness: the lint holds their
+   heights and widths within a band of each other.
+
+`facing_regen.py` draws head-on and prints a `LONG BODY` line for such a row. `art_checks.facing_symmetry` scores a
+diagonal view low ("reads as a profile") by design: for these animals that score is expected, not a fault.
+
 ### Why this section exists — measured 2026-09-15
 
 This skill once did not say what north and south *mean*. The cost showed in one review sitting of 28 Pyrelands rows. 19

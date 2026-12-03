@@ -1,0 +1,42 @@
+[
+ {
+  "id": "arteval_RSW_Klorslug__j_diag__diag-r2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Klorslug__j_diag",
+  "prompt": "A young k'lor'slug wisp, a juvenile poisonous worm-like creature from alien swamps, drawn as a RimWorld creature sprite in a painterly vanilla RimWorld style, realistic. It has a thick, segmented vermiform body with a slender juvenile build.\n\nPose: the front third of the body rears upright in a tall, hunched arch. The raised section is long, its curved back forms the highest point, and the open toothed maw is held high above the ground. The rear of the body rests on the ground and trails away into a tapered tail. The silhouette reads clearly as a tall rearing arch.\n\nColour: the skin over the whole body is a soft pink to dusky rose-magenta flesh tone. Slightly darker rose-magenta ring creases mark the segments. Shading runs from dusky rose-magenta in the shadows to pale pink in the lit areas, with natural wet highlights on moist skin.\n\nClaws and spikes: short limbs run along the body, each ending in a curved, hooked claw of dark, glossy brown-black horn. A row of dorsal spikes of the same dark glossy horn follows the back. The claws and spikes stand out sharply darker than the pink skin.\n\nViews, all showing the same animal with the same colours and proportions: the south view is a front view, with the raised front standing tall, the maw toward the viewer and clawed limbs visible on both sides. The east view is a side profile facing right, showing the full tall hunched arch, the high maw and the trailing tapered tail. The north view is a rear view seen from behind, showing the tail nearest the viewer, the tall arched back rising beyond it, the dorsal spikes along the spine and the back of the raised head.\n\nSoft painted edges; value and colour contrast against the ground carry the silhouette. Transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "diag_longbody_20261203_c",
+  "drawsize": 1.0,
+  "module": "walker",
+  "target_texpath": "swanimals/Klorslug/Klorslug_j"
+ },
+ {
+  "id": "arteval_RSW_Blarth__swimming_diag__diag-r3_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Blarth__swimming_diag",
+  "prompt": "RimWorld creature sprite of a blarth in its swimming pose: a medium-sized, amiable predator from the planet Naboo, kept by Gungans as a pet and watch animal. Painterly vanilla RimWorld style, realistic, on a transparent background. Soft painted edges; value and colour contrast carry the silhouette.\n\nKeep the body plan, head shape, limbs, tail and swimming posture of the reference front and side views. The body is a stout, rounded barrel, thick from shoulders to haunches.\n\nSkin, identical in every view: smooth, rubbery, softly wrinkled blue-grey hide with warm peach highlights along the back and the same touches of cream as the front and side views. Scattered, well-separated round whorl dimples sit on broad areas of smooth skin. A few short wrinkles gather at the neck, limb joints and tail base. Lighting and colour warmth match across all views.\n\nScale, identical in every view: one animal drawn at one size. The head has the same width, and the torso the same length, breadth and depth, in the front diagonal, side and rear diagonal views. Each diagonal body fills its canvas as generously as its partner.\n\nFront diagonal view: three-quarter front, head and eyes turned toward the viewer's side of the scene. Side view: full profile. Rear diagonal view: three-quarter rear, seen from behind, showing the broad back, rounded haunches, tail and the back of the head, with the same barrel volume and shoulder-to-haunch thickness as the front diagonal and side views, and the same smooth dimpled skin with warm peach highlights.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SIZE_JUMP, F_INCONSISTENT, F_SIZE_JUMP, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "diag_longbody_20261203_c",
+  "drawsize": 1.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Blarth/Blarth_Swimming"
+ }
+]

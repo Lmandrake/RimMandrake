@@ -1450,22 +1450,37 @@ _SPRITE_ART_DIRECTION = (
 )
 
 
-SWIMMER_NORTH = ("If it is a swimming creature (fish, eel, whale, sea "
-                 "serpent): it is seen end-on from directly behind at its "
-                 "own level, its tail end nearest the viewer and largest, "
-                 "the body receding straight away behind it; the tail fin "
-                 "is seen edge-on as from directly behind (a vertical fin "
-                 "is a thin upright blade, a horizontal fluke a flat bar), "
-                 "never fanned out flat or split into a V; no fins the side "
-                 "view does not show; the head is hidden behind the body.")
-SWIMMER_SOUTH = ("If it is a swimming creature (fish, eel, whale, sea "
-                 "serpent): it is seen head-on at its own level, face and "
-                 "mouth nearest the viewer, the body and tail hidden behind "
-                 "the head; no fins the side view does not show.")
+# The swimmer view (RIMMANDRAKE_ENACT_DIAGONAL_FRONT_BACK_WHEN_HEAD_ON_SHRINKS_ANIMAL). The owner, 2026-12-02: "If the
+# animal doesn't lend itself to look at head-on, turning it a little diagonal helps." A head-on or end-on view shrinks
+# a fish or eel to its cross-section: that sentence failed three judged rounds for Vizhik, Murrin, Vhakk and Heemin on
+# 2026-12-01, and the diagonal passed on 2026-12-02 (art_judge_brief C1; skill rimworld-sprite-facings).
+# The north and south stamps below tell a walker "we do not see the length of its back from above"; a known swimmer
+# gets its own stamp instead (_swimmer_facing), so the two never contradict.
+_SWIM_NORTH_VIEW = ("the body is turned a little diagonal and seen from a raised camera above and behind it, "
+                    "moving away: the tail end at the lower left nearest the viewer, the back seen from above along "
+                    "the whole body length, the head at the upper right farthest away, with no eye, face or mouth "
+                    "visible; never a tail-on cross-section and never a straight top-down plan; no fins the side "
+                    "view does not show.")
+_SWIM_SOUTH_VIEW = ("the body is turned a little diagonal and seen from a raised camera above and in front of it: the "
+                    "head at the lower right nearest the viewer, with its face, both eyes and mouth toward us, the "
+                    "body receding diagonally to the upper left with its whole length visible from above; never a "
+                    "head-on cross-section and never a straight top-down plan; no fins the side view does not show.")
+SWIMMER_NORTH = ("If it is a swimming creature (fish, eel, whale, sea serpent), a straight-on rear view would shrink "
+                 "its long body to its cross-section, so instead " + _SWIM_NORTH_VIEW)
+SWIMMER_SOUTH = ("If it is a swimming creature (fish, eel, whale, sea serpent), a head-on view would shrink its long "
+                 "body to its cross-section, so instead " + _SWIM_SOUTH_VIEW)
 
 
-SWIMMER_NORTH_KNOWN = "It is a swimming creature: " + SWIMMER_NORTH.split("serpent): ", 1)[1]
-SWIMMER_SOUTH_KNOWN = "It is a swimming creature: " + SWIMMER_SOUTH.split("serpent): ", 1)[1]
+SWIMMER_NORTH_KNOWN = "It is a swimming creature: " + _SWIM_NORTH_VIEW
+SWIMMER_SOUTH_KNOWN = "It is a swimming creature: " + _SWIM_SOUTH_VIEW
+
+
+def _swimmer_facing(facing: str) -> str:
+    """The whole north/south stamp of a job whose module is swimmer: the surface, then the diagonal view."""
+    if facing == "north":
+        return ("Facing: north — the creature moves AWAY from the viewer; we see its REAR: the tail end nearest us, "
+                "the back of its head beyond. No face, no eyes visible. " + SWIMMER_NORTH_KNOWN)
+    return ("Facing: south — the creature moves TOWARD the viewer; we see its FACE. " + SWIMMER_SOUTH_KNOWN)
 
 
 def _body_plan_clause(job: dict, swimmer_text: str, swimmer_known: str) -> str:
@@ -1521,10 +1536,12 @@ def build_job_prompt(job: dict) -> str:
         # North/south carry the camera height too (ARTPIPE_FACING_COHERENCE_1,
         # 2026-10-26): "we see its BACK" with no camera words drew Vhorrin,
         # Starmaw and CoolantEel north as top-down dorsal views — for a fish
-        # "its back" IS the dorsal surface seen from above. The swimmer
-        # sentence is conditional prompt text (jobs carry no body plan); its
-        # wording is the one that fixed those three in the facingfix r2 redraw
-        # (end-on, tail nearest, fin edge-on, no invented fins).
+        # "its back" IS the dorsal surface seen from above. The end-on swimmer
+        # wording fixed those three in the facingfix r2 redraw, then failed
+        # three judged rounds for four fish (2026-12-01). The owner's pattern
+        # (2026-12-02) replaced it: a diagonal view, face or rear readable,
+        # never a straight top-down plan. A job with no module gets the
+        # conditional sentence; a known swimmer gets _swimmer_facing whole.
         facing_direction = {
             "north": ("Facing: north — the creature moves AWAY from the "
                       "viewer; we see its REAR: hindquarters, tail end and "
@@ -1569,6 +1586,8 @@ def build_job_prompt(job: dict) -> str:
                     f"{ {'north': 'up', 'south': 'down', 'east': 'right', 'west': 'left'}[f] } "
                     f"on the canvas. Not a side elevation.")
                 for f in ("north", "south", "east", "west")}
+        elif str(job.get("module") or "").strip().lower() == "swimmer":
+            facing_direction.update(north=_swimmer_facing("north"), south=_swimmer_facing("south"))
         parts.append(facing_direction.get(str(job["facing"]).lower(),
                                           f"Facing: {job['facing']}."))
     parts.append(NO_PREAMBLE_LINE)

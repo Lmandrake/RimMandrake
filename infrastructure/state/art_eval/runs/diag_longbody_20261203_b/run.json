@@ -1,0 +1,10 @@
+{
+ "run_id": "diag_longbody_20261203_b",
+ "test": true,
+ "started": "2026-12-03T08:54:31-08:00",
+ "subjects": [
+  "RM_Iliss__diag",
+  "RSW_Blarth__swimming_diag"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#d22c47+preamble@v4#815246+regen_prompt_edit@v2#209449+severity@v9#eb1879+creature@v6#55eff8"
+}
