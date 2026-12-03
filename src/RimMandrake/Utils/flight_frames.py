@@ -13,6 +13,8 @@ The model is the game's own code (RimWorld 1.6, read 2026-11-24):
   ForceLand enters Landing at lerp 25, from TakingOff or Flying. No other step is legal.
 - CheckFlyAnimation runs at the START of FlightTick, so on the first Grounded tick after a landing the fly animation
   is still set; it is cleared on the next flight tick. The grounded graphic is due from the second Grounded tick.
+- PawnRenderer.SetAnimation clears the render tree's node lookup. The end-of-tick probe can read a new animation
+  before its body node is rebuilt, so both selected-frame fields can be empty on the animation's start tick.
 - AnimationDefGenerator_Flying: n frames, keyframe i at tick i*tpf, durationTicks (n+1)*tpf, loop mode Loop, graphic
   state `<anim>_<i>`, texPath `<prefix><i+1>_<east|north|south>` (west uses east).
 - AnimationWorker_Keyframes.GetKeyframeForTick: frame 0 at anim tick 0 only, frame i on ticks (i-1)*tpf+1 .. i*tpf,
@@ -108,6 +110,12 @@ def _judge_flight(rows, a, b, kind):
             continue
         if i > a and r["start"] != prev["start"] and r["anim"] == prev["anim"]:
             fault("RESTART", i, "animation %s restarted at %s without a change of animation" % (r["anim"], r["start"]))
+        if r["anim"] != span_anim or (i > a and r["start"] != prev["start"]):
+            span_anim, span_from, seen = r["anim"], i, set()
+        if r["start"] == r["tick"] and r["anim"] != prev["anim"] and r["graphic"] == r["texpath"] == "":
+            # SetAnimation dirtied the render tree. Start counting observed frames on the next tick.
+            span_from = i + 1
+            continue
         k = expected_frame(r["tick"], r["start"], n, tpf)
         want = "%s_%d" % (r["anim"], k)
         if r["graphic"] != want:
@@ -115,8 +123,6 @@ def _judge_flight(rows, a, b, kind):
         dirs = {FACING_DIR.get(r["facing"]), FACING_DIR.get(prev["facing"])}
         if not any(r["texpath"] == frame_texpath(prefix, k, d) for d in dirs if d):
             fault("TEXPATH", i, "texPath %r, want %r" % (r["texpath"], frame_texpath(prefix, k, r["facing"])))
-        if r["anim"] != span_anim or (i > a and r["start"] != prev["start"]):
-            span_anim, span_from, seen = r["anim"], i, set()
         seen.add(r["graphic"])
         if i - span_from + 1 == (n + 1) * tpf and n > 1 and len(seen) == 1:
             fault("FROZEN", i, "one whole loop of %s showed one frame of %d: %s" % (r["anim"], n, sorted(seen)))
@@ -206,8 +212,8 @@ def judge_trace(rows, kinds):
     sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
     import scene_judge
     tr = scene_judge.Trace(rows)
-    frames = list(tr.frames())
-    birds = {p: judge_bird(series_from_frames(frames, p), k) for p, k in kinds.items()}
+    # Trace.frames reuses its values dict. Read each tick before the next update.
+    birds = {p: judge_bird(series_from_frames(tr.frames(), p), k) for p, k in kinds.items()}
     return {"outcome": outcome(birds), "birds": birds}
 
 

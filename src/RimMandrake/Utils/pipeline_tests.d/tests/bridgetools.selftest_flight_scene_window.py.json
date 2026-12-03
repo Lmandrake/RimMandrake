@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/bridgetools/selftest_flight_scene_window.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/bridgetools/fixtures/flight_scene_*.jsonl.gz",
+    "src/RimMandrake/bridgetools/scene_flight_takeoff_and_flap.py",
+    "src/RimMandrake/Utils/flight_frames.py",
+    "src/RimMandrake/rimflow/scene_judge.py"
+  ]
+}

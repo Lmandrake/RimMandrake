@@ -22,8 +22,8 @@ Contract (kind B):
   budget:       one cluster of up to 16 birds, 2,500 ticks, one run
   exposure:     any bird reached Flying
   success:      for every bird that took off and landed in the window, flight_frames.judge_bird reads PASS
-  forbidden:    a flight state that skips a step; a flip-book frame other than the one the clock selects; a landed bird
-                that still shows a flying picture
+  forbidden:    a flight state that skips a step; a wrong or missing flip-book frame; a landed bird that still shows
+                a flying picture. Both frame reads may be empty on the tick a new animation clears the render tree.
   allowed miss: no bird took off in the window. A bird still in the air at the limit is not judged and is not a miss.
   end:          2,500 ticks
 Exit: 0 SUCCESS, 1 MOD FAILURE, 3 any other outcome, 4 refused.
