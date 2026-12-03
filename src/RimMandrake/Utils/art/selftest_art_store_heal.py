@@ -187,6 +187,22 @@ def t_deleted_candidate_file_not_shown(tmp, d, kept_rel):
     check("deleted_candidate.png" in err.getvalue(), "the dropped file is named on stderr")
 
 
+def t_ground_texture_comes_from_the_vanilla_tex_folder(tmp):
+    import art_sheet as A
+    import scale_panel
+    real = scale_panel.VANILLA_TEX
+    van = tmp / "vanilla_tex"
+    van.mkdir(exist_ok=True)
+    (van / "RM_TestOnlySoil.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    scale_panel.VANILLA_TEX = van
+    try:
+        got = A._find_terrain_png("Terrain/Surfaces/RM_TestOnlySoil")
+    finally:
+        scale_panel.VANILLA_TEX = real
+    check(got == van / "RM_TestOnlySoil.png",
+          f"a vanilla ground texture is found in scale_panel.VANILLA_TEX (RM_VANILLA_TEX) ({got})")
+
+
 def main() -> int:
     tmp = fixture()
     import artledger as L
@@ -197,6 +213,7 @@ def main() -> int:
     t_doctor_heal_store(tmp, L)
     d, kept_rel = t_old_panel_kept_beside_its_column(tmp, L)
     t_deleted_candidate_file_not_shown(tmp, d, kept_rel)
+    t_ground_texture_comes_from_the_vanilla_tex_folder(tmp)
     print("\nOK" if not FAILS else f"\n{len(FAILS)} FAILED")
     return 1 if FAILS else 0
 

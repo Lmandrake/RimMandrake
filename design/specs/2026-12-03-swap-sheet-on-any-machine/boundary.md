@@ -1,7 +1,7 @@
 # BOUNDARY: a kept-art swap sheet builds on any machine and shows OLD beside NEW, Design Version 0.1.0
 
 Code: `src/RimMandrake/Utils/art/artledger.py` (`ensure_stored`, `heal_live_store`), `src/RimMandrake/Utils/art/art.py`
-(`doctor --heal-store`), `src/RimMandrake/Utils/art/art_sheet.py` (`_reference_dupes`, and its picture checks that call
+(`doctor --heal-store`), `src/RimMandrake/Utils/art/art_sheet.py` (`_reference_dupes`, `_find_terrain_png`, and its picture checks that call
 `ensure_stored`) and `src/RimMandrake/Utils/art_eval/shadow.py` (`shown_references`). Item:
 `RIMMANDRAKE_SHOW_MURRINCATCH_SWAP_SHEET_ON_ARCHMAGI`. Written 2026-12-03. Each promise has a test of its name in
 `src/RimMandrake/Utils/art/selftest_art_store_heal.py`. The rest of these files is not on this page.
@@ -38,5 +38,9 @@ req 2 refused the sheet), and a swap sheet lost its OLD panel when the kept pict
   column of the row. A plain reference whose bytes are a column is still dropped.
 - **deleted-candidate-file-not-shown.** A candidate file that no longer exists is not sent to the sheet (it would show
   as "missing:" in place of a picture), and the drop is named on stderr.
+- **ground-texture-comes-from-the-vanilla-tex-folder.** `art_sheet._find_terrain_png` finds a vanilla ground texture in
+  `scale_panel.VANILLA_TEX`, the folder where the scale panel finds the vanilla human (`RM_VANILLA_TEX` on a machine
+  with no `D:\Luke` mirror). Found 2026-12-03 on SteveDesktop: the path named Archmagi's mirror, so gate req 2 refused a
+  sheet with "terrain Soil: texture Terrain/Surfaces/Soil not found" while `RM_VANILLA_TEX` held `Soil.png`.
 
 Later lists beside this page: `polish.md` and `next_version.md` (none yet).

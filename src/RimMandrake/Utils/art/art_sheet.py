@@ -2586,7 +2586,8 @@ def _find_terrain_png(tex_path: str):
     hits = list((L.REPO_ROOT / "src").glob(f"**/Textures/{base}.png"))
     if hits:
         return hits[0]
-    van = Path("/mnt/d/Luke/dev/RimMandrake/observed/inventory/bundle_textures/ludeon.rimworld.core") / (base.split("/")[-1] + ".png")
+    import scale_panel     # the vanilla bundle textures live where the scale panel's human does (RM_VANILLA_TEX elsewhere)
+    van = Path(scale_panel.VANILLA_TEX) / (base.split("/")[-1] + ".png")
     if van.is_file():
         return van
     for root in STEAM_ROOTS:
