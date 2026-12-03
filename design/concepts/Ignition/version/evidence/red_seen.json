@@ -1,6 +1,6 @@
 {
  "T_SCENE_DECISIONS": {
-  "at": "2026-12-03T03:20:23Z",
+  "at": "2026-12-03T03:25:59Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "file": "src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "last": "SCENES: FAIL (19 scenes read, 1 problems)",
@@ -10,6 +10,6 @@
   ],
   "patch_sha": "02c1e2a0a16a85d5",
   "rc": 1,
-  "test_blob": "fe659e46adebc2e0ea387c52838bdc8b0be8fca2"
+  "test_blob": "6a4975245d58266597a036953609c1cc03d53218"
  }
 }
