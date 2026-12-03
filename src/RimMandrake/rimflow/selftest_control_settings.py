@@ -7,6 +7,7 @@ import io
 import json
 import os
 from pathlib import Path
+import shlex
 import sqlite3
 import subprocess
 import sys
@@ -925,18 +926,26 @@ def t_archmagi_sends_one_whole_copy(tmp):
         assert payload["rev"] == C.rev(C.read(db))
         assert set(PRODUCTION_DECLARATIONS) <= set(payload["settings"])
         assert "Cauldron" in payload["owner_holds"] and "Pyrelands" in payload["advancing"]
-        # Simulated SSH runner executes the exact remote atomic-write python payload against a local dest.
+        # Simulated SSH runner executes the exact shell-quoted remote command built by push() via /bin/sh -c.
         dest = tmp / "stevedesktop" / "snapshot.json"
         reading = tmp / "snapshot_push.json"
         seen_cmds = []
 
         def fake_ssh(cmd, *, input, capture_output, timeout):
             seen_cmds.append((cmd, timeout))
-            # Execute the remote python writer directly against `dest` (proving temp + fsync + os.replace works).
-            r = subprocess.run([sys.executable, "-c", SNAP._REMOTE_WRITE_PY, str(dest)],
-                               input=input, capture_output=True, timeout=timeout)
-            return r
+            remote_cmd = cmd[-1]
+            assert "b64decode" not in remote_cmd and "exec(" not in remote_cmd, (
+                f"remote SSH command must not use base64/exec obfuscation: {remote_cmd[:160]}"
+            )
+            assert remote_cmd.startswith("python3 "), remote_cmd[:80]
+            shell_cmd = shlex.quote(sys.executable) + remote_cmd[len("python3"):]
+            return subprocess.run(["/bin/sh", "-c", shell_cmd],
+                                  input=input, capture_output=True, timeout=timeout)
 
+        snap_src = (ROOT / "src/RimMandrake/rimflow/control_snapshot.py").read_text(encoding="utf-8")
+        assert "b64decode" not in snap_src and "exec(" not in snap_src, (
+            "control_snapshot.py must not use base64/exec remote-execution strings"
+        )
         rec = SNAP.push(p=db, host="stevedesktop-wsl", remote_path=str(dest), runner=fake_ssh,
                         now=t0, reading_path=reading)
         assert rec["verdict"] == "pushed" and rec["rev"] == payload["rev"], rec
@@ -945,6 +954,13 @@ def t_archmagi_sends_one_whole_copy(tmp):
         written = json.loads(dest.read_text(encoding="utf-8"))
         assert written == payload
         assert json.loads(reading.read_text(encoding="utf-8"))["verdict"] == "pushed"
+        # Truncated SSH payload must fail non-zero and leave the previous good snapshot intact.
+        trunc_cmd = shlex.quote(sys.executable) + seen_cmds[0][0][-1][len("python3"):]
+        r_trunc = subprocess.run(["/bin/sh", "-c", trunc_cmd],
+                                 input=b'{"schema": 1, "rev": ', capture_output=True, timeout=SNAP.SEND_DEADLINE_S)
+        assert r_trunc.returncode != 0, r_trunc.stdout
+        assert json.loads(dest.read_text(encoding="utf-8")) == payload
+        assert not [f for f in dest.parent.iterdir() if f.name.startswith(".snapshot.")]
         # SSH timeout and non-zero exit both record UNMEASURED cleanly (next minute retries).
         def timeout_ssh(cmd, *, input, capture_output, timeout):
             raise subprocess.TimeoutExpired(cmd, timeout)
