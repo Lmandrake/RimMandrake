@@ -1,0 +1,3 @@
+Periodic whole-map work in one tick (a MapComponent that sweeps listerThings or AllCells every N ticks) is the usual cause of the 50-500 ms freezes our perf rows saw 'mod on or off': read jawa/map_comp_timing maxMs (and jawa/thing_tick_timing for tl:Normal) on a FRESH quicktest map, where map-gen filth makes the cost peak. Spread the work over its interval with a stride, not contiguous slices: listerThings is in spawn order, so costly things lie in runs and a contiguous slice of a run still freezes (32.9 ms contiguous against 5.9 ms strided on RM_TheRot).
+item: RIMMANDRAKE_ISOLATE_GAME_FREEZES_SMALLEST_LIST_BEYOND_ONE_MOD
+home: skills/live-debugging-proof-harness/references/perf.md
