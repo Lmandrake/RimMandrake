@@ -42,7 +42,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 SRC = REPO / "src"
-ART = Path(os.environ.get("ARTPIPE_STATE") or rm_str("artpipe"))
+_rm_sys.path.insert(0, str(HERE.parent / "artpipe"))
+import state_dir  # noqa: E402   (the one answer to where the artpipe queue is: $ARTPIPE_STATE_DIR, else the data root)
+ART = Path(os.environ.get("ARTPIPE_STATE") or state_dir.resolve())
 sys.path.insert(0, str(HERE))
 import artledger as A            # noqa: E402
 import placeholder_detect as PD  # noqa: E402

@@ -2,7 +2,7 @@
 """selftest_bulk_accept_kept.py -- bulk_accept_renders.apply never passes his words for him: an install the art ledger
 refuses (owner-KEPT, rejected, redo) is reported and nothing else is tried. The tool used to retry with his 2026-10-18
 "accept all" quote, which replaced a kept picture on any later run (155 of 271 planned rows were owner-KEPT on
-2026-10-19).
+2026-10-19). Also: the artpipe queue is found under ARTPIPE_STATE_DIR, the name state_dir.py reads.
 
     python3 src/RimMandrake/Utils/art/selftest_bulk_accept_kept.py      exit 0 PASS, 1 FAIL
 """
@@ -14,6 +14,7 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -73,6 +74,13 @@ def main() -> int:
         check(log["installed"] == [] and [r["why"] for r in log["refused"]] == [msg],
               f"{label}: the refusal is reported and nothing installed", log)
 
+    env = dict(os.environ, ARTPIPE_STATE_DIR=str(TMP / "queue_b"))
+    env.pop("ARTPIPE_STATE")
+    r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, sys.argv[1]); "
+                        "import bulk_accept_renders as B; print(B.ART)", str(HERE)],
+                       env=env, capture_output=True, text=True, timeout=300)   # hang guard: an import takes ~1 s
+    check(r.returncode == 0 and r.stdout.strip() == str(TMP / "queue_b"),
+          "the queue is found under ARTPIPE_STATE_DIR", (r.returncode, r.stdout, r.stderr[-300:]))
     print("selftest_bulk_accept_kept: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 
