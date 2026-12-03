@@ -171,8 +171,9 @@ def judge_arms(samples, origin, n):
     # the reference: the first counted reference run that ended by its own condition or limit (a run whose clock was stopped from
     # outside covers only part of the range); None: no counted reference, so every arm is COULD_NOT_COMPARE
     refs = counted[REFERENCE] if REFERENCE in counted else []
-    whole = [s for s in refs if timeline(s["rows"])["end"][0] in OWN_ENDS]
-    ref = whole[0] if whole else (refs[0] if refs else None)
+    valid_refs = [s for s in refs if not hands.trace_fault(s["rows"])]
+    whole = [s for s in valid_refs if (timeline(s["rows"])["end"] or (None,))[0] in OWN_ENDS]
+    ref = whole[0] if whole else (valid_refs[0] if valid_refs else None)
     for arm, _speed in ARMS:
         got = counted.get(arm, [])
         refused = [s for s in samples if s["arm"] == arm and s.get("refused")]
@@ -208,7 +209,8 @@ def judge_arms(samples, origin, n):
         firsts = sorted({c["tick"] for c in pairs if c["verdict"] == DIVERGED})
         own = "%d of %d pairs of its own runs equal%s" % (same, len(pairs), "; its own runs first differ on ticks %s" % firsts if firsts else "")
         # the reference counts by being the reference (PLAY at speed 1 is the game); its own repeatability is reported beside it
-        counts = len(got) >= 1 if arm == REFERENCE else (not div and not cnc and len(rows) >= want and len(got) >= n)
+        counts = (n >= 1 and bool(valid_refs)) if arm == REFERENCE else (
+            n >= 1 and not div and not cnc and len(rows) >= want and len(got) >= n)
         out[arm] = {"line": line, "counts": counts, "runs": len(got), "self": own, "refused": len(refused),
                     "tps": (min(tps), sum(tps) / len(tps), max(tps)) if tps else None}
     return out
@@ -252,7 +254,8 @@ def render(plan, origin, samples, judged, keys, full_list):
                                                               else c.get("why", ""))
         lines.append("| %d | %s | %s | %s | %s | %s | %s | %s | %s |" % (
             i, s["arm"], SPEED[s["arm"]], "%s: %s" % s["refused"] if s.get("refused") else "", c.get("verdict", ""), diff.replace("|", "/"),
-            s.get("ticks"), "%.1f" % s["wall_s"] if s.get("wall_s") else "", "%.0f" % (s["ticks"] / s["wall_s"]) if s.get("wall_s") else ""))
+            s.get("ticks"), "%.1f" % s["wall_s"] if s.get("wall_s") else "",
+            "%.0f" % (s["ticks"] / s["wall_s"]) if s.get("wall_s") and s.get("ticks") is not None else ""))
     lines += ["", "## Each arm", ""]
     for arm, _sp in ARMS:
         j = judged.get(arm)
@@ -335,13 +338,15 @@ def run_live(plan_path, arms, n, game, out_md, store_path):
                 rows = [json.loads(x) for x in f if x.strip()]
             build = s.build
         return {"arm": arm, "rows": rows, "save": {"name": m.SAVE, "sha256": sha}, "rand_want": rand, "wall_s": wall,
-                "ticks": (r.tick - r.tick_from) if r.tick_from is not None else None, "trace": r.trace,
+                "ticks": (r.tick - r.tick_from) if r.tick is not None and r.tick_from is not None else None, "trace": r.trace,
                 "replayed": bool(getattr(r, "replayed", False)), "build": build}
 
     first = one(REFERENCE, None)            # the arming run: records the random state; it is not a sample
     if first.get("failed"):
         raise SystemExit("COULD NOT LOOK: the arming run gave no trace: %s" % first["failed"])
     o = _open(first["rows"])
+    if o is None or o.get("tick") is None:
+        raise SystemExit("COULD NOT LOOK: the arming run has no open record")
     origin = {"save": first["save"], "tick": int(o["tick"]), "rand": str(o.get("rand")) if o.get("rand") is not None else None}
     if origin["rand"] is None:
         raise SystemExit("COULD NOT LOOK: the open record has no random state (a companion older than this item)")
@@ -384,6 +389,9 @@ def main(argv):
     a = ap.parse_args(argv)
     arms = [x.strip() for x in a.arms.split(",") if x.strip()]
     bad = [x for x in arms if x not in SPEED]
+    if a.n < 1:
+        print("REFUSED: --n is 1 or more, not %s" % a.n)
+        return 3
     if bad or REFERENCE not in arms:
         print("REFUSED: arms are %s and include %s; not %s" % (", ".join(SPEED), REFERENCE, bad or arms))
         return 3

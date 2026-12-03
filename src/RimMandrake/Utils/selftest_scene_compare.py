@@ -85,6 +85,22 @@ def t_missing_tick_range_is_could_not_compare():
     assert c["verdict"] == SC.COULD_NOT and "not whole" in c["why"], c
     j = SC.judge_arms([sample(rows=full), sample(arm="step", rows=cut)], ORIGIN, 1)
     assert j["step"]["counts"] is False and "could not compare" in j["step"]["line"], j
+    no_end = [r for r in trace() if r.get("rec") not in ("end", "close")]
+    j_no_end = SC.judge_arms([sample(rows=no_end), sample(arm="step", rows=trace(run="s2_r1"))], ORIGIN, 1)
+    assert j_no_end[SC.REFERENCE]["counts"] is False and j_no_end["step"]["counts"] is False, j_no_end
+    j_skip_gap = SC.judge_arms([sample(rows=gap), sample(rows=trace(run="s1_r2")), sample(arm="step", rows=trace(run="s2_r1"))],
+                               ORIGIN, 1)
+    assert j_skip_gap["step"]["counts"] is True, j_skip_gap
+
+
+def t_render_handles_missing_ticks_and_zero_n_never_counts():
+    keys = {a: SC.key("plan1", {}, "c", "l", a) for a, _ in SC.ARMS}
+    page = SC.render({"path": "p.py", "sha": "abcd", "game": "ArchSmall", "mod_list": "fp"}, ORIGIN,
+                     [sample(ticks=None, wall_s=1.5)], {}, keys, "none")
+    assert "| 1.5 |  |" in page, page
+    j0 = SC.judge_arms([sample(arm="step", failed="lock refused")], ORIGIN, 0)
+    assert j0["step"]["counts"] is False, j0
+    assert SC.main(["--plan", "p.py", "--n", "0"]) == 3
 
 
 def t_replay_is_never_a_sample():
@@ -126,7 +142,8 @@ def t_comparison_under_another_key_is_not_used():
 
 def main():
     checks = (t_equal_traces_compare_equal, t_track_or_tap_difference_names_tick_and_value, t_wall_time_only_is_no_difference,
-              t_missing_tick_range_is_could_not_compare, t_replay_is_never_a_sample, t_runs_not_from_one_save_are_refused,
+              t_missing_tick_range_is_could_not_compare, t_render_handles_missing_ticks_and_zero_n_never_counts,
+              t_replay_is_never_a_sample, t_runs_not_from_one_save_are_refused,
               t_run_whose_rand_was_not_written_back_is_refused, t_comparison_under_another_key_is_not_used)
     passed = 0
     for check in checks:
