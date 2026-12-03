@@ -135,6 +135,15 @@ def main() -> int:
         except ValueError as exc:
             check("splice() handles END preceding BEGIN without ValueError", False, exc)
 
+        stray = repo / "stray.md"
+        handwritten = f"{dr.BEGIN}\nHand-written prose after an unmatched marker.\n"
+        stray.write_text(handwritten, encoding="utf-8")
+        dr.splice(stray, "first generation")
+        dr.splice(stray, "second generation")
+        after = stray.read_text(encoding="utf-8")
+        check("repeated writes preserve prose after the unmatched marker",
+              handwritten in after and "second generation" in after and "first generation" not in after)
+
     print("\n%d assertion(s) checked, %d failed" % (CHECKED[0], len(FAILS)))
     return 1 if FAILS else 0
 

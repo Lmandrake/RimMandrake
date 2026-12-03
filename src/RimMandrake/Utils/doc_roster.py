@@ -180,15 +180,15 @@ def splice(path: pathlib.Path, block: str, header: str = "", write: bool = True)
     existed = path.exists()
     old = path.read_text(encoding="utf-8") if existed else ""
     new_region = f"{BEGIN}\n{header}{block}\n{END}"
-    if BEGIN in old:
-        pre, rest = old.split(BEGIN, 1)
-        if END in rest:
-            _, post = rest.split(END, 1)
-            new = pre + new_region + post
-        else:
-            new = (old.rstrip("\n") + "\n\n" + new_region + "\n") if old else new_region + "\n"
+    start = None
+    for marker in re.finditer("|".join(map(re.escape, (BEGIN, END))), old):
+        if marker.group() == BEGIN:
+            start = marker.start()
+        elif start is not None:
+            new = old[:start] + new_region + old[marker.end():]
+            break
     else:
-        new = (old.rstrip("\n") + "\n\n" + new_region + "\n") if old else new_region + "\n"
+        new = (old.rstrip("\n") + "\n\n" if old else "") + new_region + "\n"
     if existed and new == old:
         return False
     if write:
