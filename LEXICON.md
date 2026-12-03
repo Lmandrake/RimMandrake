@@ -58,6 +58,7 @@ This file is the project tier. It narrows or extends the fleet's `~/dev/Lodestar
 | **Utinni layer** | Everything that belongs to this one campaign only: its clan, its story, its lore. |
 | **Archmagi** | The main machine: his desk, the Conductor, and the games ArchBig and ArchSmall. |
 | **SteveDesktop** | The second machine: two games, Steve1 and Steve2, that run test jobs unattended. |
+| **Work Desktop** | His work Mac (`MT-515497`). It runs the Gemini worker, the outside reviewer, and reaches Archmagi only through the door that it opens (`infrastructure/agents/gemini_worker/CHANNEL_TO_ARCHMAGI.md`). |
 
 ## Machinery words of the rule files
 

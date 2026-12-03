@@ -170,7 +170,7 @@ The owner's words, Wed 2026-12-02 about 5:00 PM PST: *"Please ensure that all of
 Gemini worker on Work Desktop. Much of it already has been I've noted, so only ensure that code that it hasn't yet
 checked is sent there for review. ... However, fixing or building pipeline items should take precedence over blind code
 review."* Item `RIMMANDRAKE_ENACT_GEMINI_READS_UNREAD_PIPELINE_CODE_FIXES_FIRST`; the rule is in
-`design/RimMandrake/standing_rulings.md` §A boundary page before pipeline code. This is a blind read. Each job kind
+`design/RimMandrake/standing_rulings.md` §A boundary page before pipeline code. The scan is a blind read. Each job kind
 above it, and each fix order or build order of the Conductor, comes first.
 
 - Input: the pipeline files that you have not read at their current bytes, code first, then the boundary pages, then

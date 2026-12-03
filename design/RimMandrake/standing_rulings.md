@@ -3272,7 +3272,8 @@ repair drew new claims [measured, `design/specs/2026-11-18-review-growth-cycle/0
   - The Gemini worker on the Work Desktop (the outside reviewer) reads each pipeline file that it has not read at its
     current bytes. A pipeline file is a tracked file that a glob of `src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/`
     matches.
-  - Do not send a file again that the worker read at its current bytes. A FLAGGED file is not read again by anyone.
+  - Do not send a file again that the worker read at its current bytes. Nobody reads a file again that a fresh reader
+    flagged with `code_review_status.py flag` (§Code is clean when its promises are tested).
   - A fix order, a build order, and a ticket that fixes or builds a pipeline item come before this blind read.
   - The read uses `src/RimMandrake/rimflow/roles/code_review.md`, as each Codex and GPT review does (the item above).
   - The Conductor's order 22 (2026-12-03) sets the order within the read: code and units first, then the boundary
