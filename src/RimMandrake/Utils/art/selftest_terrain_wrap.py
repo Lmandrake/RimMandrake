@@ -99,6 +99,39 @@ def t_heal_repairs_and_keeps_size_and_mode(d):
     ok(abs(c - clean.astype(float)[64:-64, 64:-64]).mean() < 25, "heal keeps a clean file's look (centre close)")
 
 
+def t_small_textures(d):
+    for w, h in ((8, 8), (1, 8), (8, 1), (1, 1)):
+        src = os.path.join(d, f"small_{w}_{h}.png")
+        dst = os.path.join(d, f"small_{w}_{h}_healed.png")
+        Image.new("RGB", (w, h), (90, 100, 110)).save(src)
+        try:
+            ok(TW.main(["check", src]) == 0, f"check accepts clean {w}x{h} PNG")
+        except Exception as e:
+            ok(False, f"check on {w}x{h} raised {e!r}")
+        try:
+            TW.heal(src, dst)
+            with Image.open(dst) as healed:
+                ok(healed.size == (w, h) and healed.mode == "RGB" and not TW.problems(dst),
+                   f"heal keeps clean {w}x{h} PNG readable, size and mode intact")
+        except Exception as e:
+            ok(False, f"heal on {w}x{h} raised {e!r}")
+
+
+def t_manifest_corrupt_picture_exits_unmeasured(d):
+    import subprocess
+
+    picture = os.path.join(d, "corrupt.png")
+    with open(picture, "wb") as f:
+        f.write(b"corrupt PNG bytes")
+    manifest = os.path.join(d, "corrupt_manifest.json")
+    with open(manifest, "w") as f:
+        json.dump({"rows": [{"path": picture, "sha256": sha(picture), "verdict": "KEEP", "terrain": True}]}, f)
+    result = subprocess.run([sys.executable, TW.__file__, "manifest", manifest],
+                            capture_output=True, text=True)
+    ok(result.returncode == 2 and "UNMEASURED" in result.stdout,
+       f"manifest: matching corrupt PNG is unmeasured (exit {result.returncode})")
+
+
 def t_manifest_reads_live_bytes_verdict_and_tiling(d):
     p_clean = save(tileable(), d, "m_clean.png")
     p_framed = save(framed_of(tileable()), d, "m_framed.png")
@@ -202,6 +235,7 @@ def main():
     d = tempfile.mkdtemp(prefix="st_terrain_wrap_")
     try:
         for t in (t_check_finds_frame_and_wrap, t_heal_repairs_and_keeps_size_and_mode,
+                  t_small_textures, t_manifest_corrupt_picture_exits_unmeasured,
                   t_manifest_reads_live_bytes_verdict_and_tiling, t_census_skips_decals_and_owed_rows,
                   t_install_refuses_framed_repeating_terrain):
             try:

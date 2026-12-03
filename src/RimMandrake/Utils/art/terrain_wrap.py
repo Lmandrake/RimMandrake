@@ -55,15 +55,20 @@ def _lum(p):
 
 
 def frame_step(a):
-    edges = (a[0], a[-1], a[:, 0], a[:, -1])
-    inner = (a[1], a[-2], a[:, 1], a[:, -2])
-    return max(i.mean() - e.mean() for e, i in zip(edges, inner))
+    steps = []
+    for rows in (a, a.T):
+        if len(rows) > 1:
+            steps.extend((rows[1].mean() - rows[0].mean(), rows[-2].mean() - rows[-1].mean()))
+    return max(steps, default=0.0)
 
 
 def wrap_ratio(a):
-    w = (abs(a[:, 0] - a[:, -1]).mean() + abs(a[0] - a[-1]).mean()) / 2
-    inner = (abs(np.diff(a, axis=1)).mean() + abs(np.diff(a, axis=0)).mean()) / 2
-    return w / inner if inner else 0.0
+    wrap, inner = 0.0, 0.0
+    for rows in (a, a.T):
+        if len(rows) > 1:
+            wrap += abs(rows[0] - rows[-1]).mean()
+            inner += abs(np.diff(rows, axis=0)).mean()
+    return wrap / inner if inner else 0.0
 
 
 def problems(p):
@@ -101,8 +106,12 @@ def install_refusal(rel, data):
             "tile of <out.png>, then install <out.png>" % (rel, "; ".join(pr)))
 
 
-def _axis_fade(a, B):
-    W = a.shape[1] - B
+def _axis_fade(a):
+    width = a.shape[1]
+    B = min(max(8, width // 8), width // 2)
+    if B == 0:
+        return a
+    W = width - B
     mu = a.reshape(-1, a.shape[-1]).mean(0)
     s = (np.arange(B) + 0.5) / B
     s = (s * s * (3 - 2 * s)).reshape((1, B, 1))
@@ -116,11 +125,12 @@ def heal(src, dst):
     im = Image.open(src)
     mode, (w, h) = im.mode, im.size
     a = np.asarray(im.convert("RGBA" if "A" in mode else "RGB")).astype(float).copy()
-    a[0], a[-1] = a[1].copy(), a[-2].copy()
-    a[:, 0], a[:, -1] = a[:, 1].copy(), a[:, -2].copy()
-    B = max(8, w // 8)
-    b = _axis_fade(a, B)
-    b = np.swapaxes(_axis_fade(np.swapaxes(b, 0, 1), max(8, h // 8)), 0, 1)
+    if h > 1:
+        a[0], a[-1] = a[1].copy(), a[-2].copy()
+    if w > 1:
+        a[:, 0], a[:, -1] = a[:, 1].copy(), a[:, -2].copy()
+    b = _axis_fade(a)
+    b = np.swapaxes(_axis_fade(np.swapaxes(b, 0, 1)), 0, 1)
     b = np.clip(b, 0, 255)
     chans = [np.asarray(Image.fromarray(b[..., i].astype(np.float32), "F").resize((w, h), Image.LANCZOS))
              for i in range(b.shape[2])]
@@ -152,7 +162,10 @@ def check_manifest(path, root=None):
         rows = json.load(f)["rows"]
     out = []
     for r in rows:
-        data = _bytes(root, r["path"])
+        try:
+            data = _bytes(root, r["path"])
+        except OSError as e:
+            raise Unreadable(f"{r['path']}: {e}") from e
         if hashlib.sha256(data).hexdigest() != r["sha256"]:
             out.append("%s: live bytes are not the judged bytes %s" % (r["path"], r["sha256"][:12]))
             continue
@@ -163,7 +176,11 @@ def check_manifest(path, root=None):
                 if not r.get("repair_store_sha"):
                     out.append("%s: held (%s) with no stored repair" % (r["path"], r["held"]))
                 continue
-            out += ["%s: %s" % (r["path"], x) for x in problems(io.BytesIO(data))]
+            try:
+                issues = problems(io.BytesIO(data))
+            except (OSError, ValueError, Image.DecompressionBombError) as e:
+                raise Unreadable(f"{r['path']}: {e}") from e
+            out += ["%s: %s" % (r["path"], x) for x in issues]
     return out
 
 

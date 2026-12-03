@@ -1391,6 +1391,8 @@ def install(mod: str, rel: str, sha: str, *, ruling_id: str | None = None,
         installing without an owner decision. REFUSED when the displaced picture is
         protected by an owner keep — only his selection may replace a kept picture.
     """
+    if owner_said is not None and not owner_said.strip():
+        raise Refused("--owner-said needs the owner's typed words")
     if data is not None:
         # the picture's bytes, not yet in the store (a dry run of `install --file`); they stand in for the store copy
         if not dry_run:

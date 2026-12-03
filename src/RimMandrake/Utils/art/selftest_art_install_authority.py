@@ -134,6 +134,16 @@ def t_conductor_install_never_displaces_other_authority(F):
             check(ok and "stays his" in msg, "a Conductor install (%s) over a keep carrying %s stays refused" % (rul[:20], kind))
 
 
+def t_blank_owner_words_do_not_displace_keep(F):
+    L = F.L
+    rel, kept, incoming = F.slot(), F.pic(), F.pic()
+    installed = L.install(F.mod, rel, kept, owner_said="keep this")
+    n_before = len(L.read_events())
+    ok, msg = refused(L.install, F.mod, rel, incoming, owner_said="   ")
+    check(ok and L.sha256_file(Path(installed["path"])) == kept and len(L.read_events()) == n_before,
+          f"blank owner words refuse without displacing the keep or appending events ({msg})")
+
+
 def t_art_guard_accepts_conductor_install(F):
     import art_guard
 
@@ -282,6 +292,18 @@ def t_correct_keep_by_event_id_releases_install_said(F):
           "by event id, a --why that names the install releases the said keep and deletes no history")
 
 
+def t_correct_keep_by_event_id_with_sha_in_why(F):
+    L = F.L
+    rel, sha = F.slot(), F.pic()
+    L.install(F.mod, rel, sha, owner_said="the other render still needs work")
+    keep = keep_of(L, sha)[0]
+    why = f"the install of picture {sha} mistakenly recorded the repair order as a keep"
+    ok, result = refused(L.correct_keep, keep["id"], why=why, per_ruling=COND_B)
+    idx = L.Index()
+    check(not ok and not idx.protected(sha) and any(r.get("releases") == keep["id"] for r in idx.rulings),
+          f"correct_keep by event id accepts a why naming the picture SHA ({result})")
+
+
 def t_art_cli_correct_keep_and_install_help(F):
     import art
     L = F.L
@@ -316,9 +338,10 @@ def main():
     F = Fix()
     Fix_L = F.L
     for t in (t_conductor_install_mints_no_owner_keep, t_conductor_install_never_displaces_other_authority,
-              t_art_guard_accepts_conductor_install,
+              t_blank_owner_words_do_not_displace_keep, t_art_guard_accepts_conductor_install,
               t_correct_keep_releases_conductor_only_keep, t_correct_keep_refuses_his_keeps,
-              t_correct_keep_by_event_id_releases_install_said, t_art_cli_correct_keep_and_install_help):
+              t_correct_keep_by_event_id_releases_install_said, t_correct_keep_by_event_id_with_sha_in_why,
+              t_art_cli_correct_keep_and_install_help):
         try:
             t(F)
         except Exception as e:  # noqa: BLE001  a crash in one promise is that promise's FAIL, the rest still run
