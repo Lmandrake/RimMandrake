@@ -247,11 +247,15 @@ def referenced_defs(u):
             out.setdefault(d, []).append(w)
     for d, *_ in u.get("terrain", []):
         add(d, "terrain")
-    for k in ("build", "spawn", "hostile", "build_after"):
+    for k in ("build", "hostile", "build_after"):
         for r in u.get(k, []):
             add(r[0], k)
             if len(r) > 4:
                 add(r[4], k + " stuff")
+    for r in u.get("spawn", []):
+        add(r[0], "spawn")
+        if len(r) > 3:
+            add(r[3], "spawn stuff")
     for r in u.get("spawn_plants", []):
         add(r[0], "plant")
     for r in u.get("optional_build", []):
