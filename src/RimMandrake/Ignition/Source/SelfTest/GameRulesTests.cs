@@ -338,6 +338,48 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(m.Dose < u.Dose && gg.Eye < u.Eye && gg.Dose >= m.Dose && l.Dose == 0, "mask, goggles, lungless");
                 TestRunner.AssertTrue(RM_BreathingRule.SightFactor(u.Eye) < 1.0 && RM_BreathingRule.SightFactor(0) == 1.0, "irritated eyes lower sight");
             });
+            // bar fan (sc_fan b6): native gas crept at 0.03 cells/s per unit strength while Ignition's puffs move 0.36, so
+            // vanilla decay took every kind before the far cell or the outlet. Gas now moves at the puffs' one air speed.
+            t.RunCase("game_rules/gas_moves_at_the_air_speed_of_smoke", () =>
+            {
+                int w = 40, h = 1;
+                int[] Run(double strength, int seconds)
+                {
+                    var a = new int[w];
+                    a[2] = 255;
+                    for (int sec = 0; sec < seconds; sec++)
+                    {
+                        var cells = new List<int>(); for (int i = 0; i < w; i++) if (a[i] > 0) cells.Add(i);
+                        var n = RM_GasDriftRule.Step(cells, i => a[i], i => new Vec2(strength, 0.0), i => true, w, h, 1.0);
+                        foreach (var kv in n) a[kv.Key] = kv.Value;
+                    }
+                    return a;
+                }
+                int[] fan = Run(8.0, 4);
+                double mass = 0, moment = 0;
+                for (int i = 0; i < w; i++) { mass += fan[i]; moment += i * fan[i]; }
+                double travel = moment / mass - 2.0, want = 4 * 0.36 * 8.0;
+                TestRunner.AssertEqual(255, (int)mass, "mass kept");
+                TestRunner.AssertTrue(travel > 0.75 * want && travel < 1.25 * want,
+                    "the gas travels at the puffs' air speed: " + travel.ToString("F2") + " cells, want about " + want.ToString("F2"));
+                int[] ambient = Run(3.0, 10);
+                TestRunner.AssertTrue(ambient[10] > 0, "ordinary weather carries the gas 8 cells in 10 seconds");
+                TestRunner.AssertTrue(RM_GasDriftRule.Travel(8.0, 1.0) > RM_GasDriftRule.Travel(3.0, 1.0), "a stronger flow travels farther");
+            });
+            // bar fan (sc_fan b6): a fan's push passed the shared wall into the next corridor (the reversed fan's corridor read
+            // +4.8 eastward flow from its neighbours' fans). Air from a local source stops at a wall, as head-height smoke does.
+            t.RunCase("game_rules/local_flow_stops_at_a_wall", () =>
+            {
+                var k = new RM_WindKernel();
+                k.RegisterLocalSource(new LocalWindSource("fan", LocalWindSourceKind.Fan, new Cell2(4, 5), 9.0, 5.0, 0.0, true));
+                bool Wall(Cell2 c) => c.Y == 7;
+                WindSample same = k.SampleAt(new Cell2(9, 5), 0.0, 0.0, default(PrevailingWindSpec), null, true, Wall);
+                WindSample next = k.SampleAt(new Cell2(9, 9), 0.0, 0.0, default(PrevailingWindSpec), null, true, Wall);
+                WindSample open = k.SampleAt(new Cell2(9, 9), 0.0, 0.0, default(PrevailingWindSpec), null, true);
+                TestRunner.AssertTrue(same.Vx > 1.0, "the fan pushes its own corridor");
+                TestRunner.AssertTrue(open.Vx > 1.0, "with no wall the push reaches the cell");
+                TestRunner.AssertNear(0.0, next.Vx, 1e-9, "a wall between keeps the push out of the next corridor");
+            });
             t.RunCase("game_rules/gas_drifts_with_the_local_flow_and_keeps_its_mass", () =>
             {
                 int w = 10, h = 3;

@@ -93,6 +93,23 @@ namespace RimMandrake.Ignition.SelfTest
                 var off = new RM_IgnitionSettingsData { BlastAftermathEnabled = false };
                 TestRunner.AssertTrue(!RM_BlastAftermathKernel.Accept(new RM_BlastDeduplicator(), "b3", true, off), "off: no aftermath");
             });
+            // bar blast (sc_blast b6 flash_once: two placed flashes made 0 flash events): a declared flammable liquid group or
+            // combustible gas cloud flashes once per event identity; gas of an undeclared kind has no inferred flammability
+            t.RunCase("blast/one_flash_per_declared_group", () =>
+            {
+                var d = new RM_BlastDeduplicator();
+                var on = new RM_IgnitionSettingsData();
+                TestRunner.AssertTrue(RM_BlastAftermathKernel.AcceptFlash(d, "liquid1", FlashKind.FlammableLiquid, 1, on), "a declared liquid pool flashes");
+                TestRunner.AssertTrue(!RM_BlastAftermathKernel.AcceptFlash(d, "liquid1", FlashKind.FlammableLiquid, 1, on), "the same flash sent again is not handled");
+                TestRunner.AssertTrue(RM_BlastAftermathKernel.AcceptFlash(d, "gas1", FlashKind.CombustibleGas, 13, on), "a declared gas cloud flashes");
+                TestRunner.AssertTrue(!RM_BlastAftermathKernel.AcceptFlash(d, "inert1", FlashKind.Undeclared, 13, on), "undeclared gas never flashes");
+                TestRunner.AssertTrue(!RM_BlastAftermathKernel.AcceptFlash(d, "empty", FlashKind.CombustibleGas, 0, on), "a group with no cells is nothing");
+                TestRunner.AssertTrue(RM_BlastAftermathKernel.AcceptFlash(d, "b1", FlashKind.CombustibleGas, 1, on) && RM_BlastAftermathKernel.Accept(d, "b1", true, on),
+                    "a flash and a blast never share an identity");
+                var off = new RM_IgnitionSettingsData { BlastAftermathEnabled = false };
+                TestRunner.AssertTrue(!RM_BlastAftermathKernel.AcceptFlash(new RM_BlastDeduplicator(), "g2", FlashKind.CombustibleGas, 1, off), "off: no flash handled");
+                TestRunner.AssertTrue(RM_BlastAftermathKernel.FlashStrength > RM_BlastAftermathKernel.IgniteStrength, "a flash lights the fuel it covers");
+            });
             t.RunCase("blast/smoke_scales_with_the_blast", () =>
             {
                 TestRunner.AssertTrue(RM_BlastAftermathKernel.SmokeMass(6) > RM_BlastAftermathKernel.SmokeMass(2), "a bigger blast lofts more smoke");

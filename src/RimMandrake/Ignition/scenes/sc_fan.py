@@ -43,7 +43,7 @@ import common as K  # noqa: E402
 import surface as S  # noqa: E402
 
 BAR, SCENE, FEATURE = "fan", "sc_fan", "gasDriftAndFansEnabled"
-STATION = dict(size=(24, 49), margin=4)
+STATION = dict(size=(24, 55), margin=4)
 VANILLA_VERIFIED = {"Wall", "BlocksGranite", "VanometricPowerCell", "PowerConduit"}
 KINDS = ("BlindSmoke", "ToxGas", "RotStink", "DeadlifeDust")
 # name: (kind, block z base, index in block, powered, open outlet, fan rot)  rot 1 = east (toward the outlet), 3 = west
@@ -52,8 +52,8 @@ CORR = {
     "tox_on_open": ("ToxGas", 1, 2, True, True, 1), "tox_on_sealed": ("ToxGas", 1, 3, True, False, 1),
     "tox_rev_open": ("ToxGas", 1, 4, True, True, 3), "rot_on_open": ("RotStink", 1, 5, True, True, 1),
     "dust_on_open": ("DeadlifeDust", 1, 6, True, True, 1),
-    "blind_off_open": ("BlindSmoke", 31, 0, False, True, 1), "blind_off_sealed": ("BlindSmoke", 31, 1, False, False, 1),
-    "tox_off_open": ("ToxGas", 31, 2, False, True, 1), "tox_off_sealed": ("ToxGas", 31, 3, False, False, 1),
+    "blind_off_open": ("BlindSmoke", 37, 0, False, True, 1), "blind_off_sealed": ("BlindSmoke", 37, 1, False, False, 1),
+    "tox_off_open": ("ToxGas", 37, 2, False, True, 1), "tox_off_sealed": ("ToxGas", 37, 3, False, False, 1),
 }
 WEST, EAST, FIN_END = 1, 16, 21          # west wall x, east (outlet) wall x, outside fins end x
 FAN_X, PUFF_X, FAR_X, OUT_X, MID_X = 3, 6, 14, 18, 9
@@ -76,7 +76,9 @@ def _interior(c):
 
 def _things():
     th, walls = {}, set()
-    for base, n in ((1, 7), (31, 4)):
+    # the unpowered block starts at z 37 (repair 2026-12-03, b6 unpowered_no_push): at z 31 its first fan stood 6 cells
+    # from the last powered corridor's conduit, and vanilla auto-connects a power user within 6 cells of a conduit
+    for base, n in ((1, 7), (37, 4)):
         for i in range(n + 1):
             for x in range(WEST, FIN_END + 1):
                 walls.add((x, base + 4 * i))
@@ -101,7 +103,7 @@ def _things():
     return th
 
 
-ANCHORS = ["w_1_1", "w_21_29", "w_1_31", "w_21_47"]
+ANCHORS = ["w_1_1", "w_21_29", "w_1_37", "w_21_53"]
 
 
 def contract():
@@ -132,7 +134,7 @@ def collect(s, rd):
             rd.map_field("t1.weather_bearing", "windBearingDeg")
             rd.map_field("t1.outside_x", "cellWindX", (FIN_END + 1, 30))
             rd.map_field("t1.outside_z", "cellWindZ", (FIN_END + 1, 30))
-        rd.shot("shot." + t, (0, 0, 24, 49), "fan_" + t)
+        rd.shot("shot." + t, (0, 0, 24, 55), "fan_" + t)
     K.final_run(s, contract())
 
 

@@ -391,45 +391,77 @@ namespace RimMandrake.Ignition
     }
 
 
-    /// <summary>Native gas drift (plan.md: vanilla gas moves with local wind, conservative and direction-sensitive): each
-    /// sample a share of each kind in a cell moves one cell along the local vector's dominant axes, only into a cell gas can
-    /// enter; what cannot move stays (a sealed outlet never makes mass vanish). Kinds move separately (identity kept).</summary>
+    /// <summary>Native gas drift (plan.md: vanilla gas moves with local wind, conservative and direction-sensitive). Gas moves
+    /// at the one air speed that carries Ignition's own smoke puffs (RM_PlumeKernel: 0.36 cells per air step per unit of
+    /// local strength), so a fan or the weather carries native gas and Ignition smoke alike. A sample is split into
+    /// sub-steps; in each, a share (at most MaxShare) of each kind in a cell moves one cell along the local vector's
+    /// dominant axis, only into a cell gas can enter; what cannot move stays (a sealed outlet never makes mass vanish).
+    /// Kinds move separately (identity kept).</summary>
     public static class RM_GasDriftRule
     {
-        public const double SharePerStrength = 0.03;   // of the cell's gas per second per unit of local strength
+        /// <summary>Cells per second per unit of local strength: RM_PlumeKernel's puff speed (0.36 cells per 60-tick air
+        /// step), so native gas and Ignition smoke never part under one wind.</summary>
+        public const double CellsPerSecondPerStrength = 0.36;
+        /// <summary>The largest share of a cell's gas one sub-step moves (keeps the upwind step stable).</summary>
         public const double MaxShare = 0.4;
 
-        public static double Share(double strength, double seconds) => Math.Min(MaxShare, Math.Max(0.0, strength) * SharePerStrength * seconds);
+        /// <summary>Cells the gas travels in `seconds` at local strength `strength`.</summary>
+        public static double Travel(double strength, double seconds) => Math.Max(0.0, strength) * CellsPerSecondPerStrength * Math.Max(0.0, seconds);
 
         /// <summary>One drift sample over one kind's densities (0..255). cells: the cells holding this kind. wind(i) gives the
-        /// local vector; canEnter(i) whether gas can move into the cell; width: the grid width. Returns the new densities
-        /// of every touched cell (index -> density), conserving the total (a full cell keeps the overflow).</summary>
+        /// local vector; canEnter(i) whether gas can move into the cell; width, height: the grid. Returns the new density of
+        /// every touched cell (index -> density, zeros included), conserving the total (a full cell keeps the overflow).</summary>
         public static Dictionary<int, int> Step(IReadOnlyList<int> cells, Func<int, int> density, Func<int, Vec2> wind,
             Func<int, bool> canEnter, int width, int height, double seconds)
         {
-            var next = new Dictionary<int, int>();
-            int Get(int i) => next.TryGetValue(i, out int v) ? v : density(i);
+            var cur = new Dictionary<int, int>();
+            double most = 0.0;
             foreach (int i in cells)
             {
                 int d = density(i);
-                if (d <= 0) continue;
+                if (d <= 0 || cur.ContainsKey(i)) continue;
+                cur[i] = d;
                 Vec2 w = wind(i);
-                double s = Math.Sqrt(w.X * w.X + w.Y * w.Y);
-                int move = (int)Math.Floor(d * Share(s, seconds));
-                if (move <= 0) continue;
-                int x = i % width, z = i / width;
-                double ax = Math.Abs(w.X), az = Math.Abs(w.Y);
-                int tx = x + (ax >= az ? Math.Sign(w.X) : 0), tz = z + (az > ax ? Math.Sign(w.Y) : 0);
-                if (tx < 0 || tz < 0 || tx >= width || tz >= height) continue;
-                int ti = tz * width + tx;
-                if (ti == i || !canEnter(ti)) continue;
-                int room = 255 - Get(ti);
-                move = Math.Min(move, Math.Max(0, room));
-                if (move <= 0) continue;
-                next[i] = Get(i) - move;
-                next[ti] = Get(ti) + move;
+                most = Math.Max(most, Travel(Math.Sqrt(w.X * w.X + w.Y * w.Y), seconds));
             }
-            return next;
+            if (most <= 0.0 || cur.Count == 0) return new Dictionary<int, int>();
+            int sub = Math.Max(1, (int)Math.Ceiling(most / MaxShare));
+            double dt = seconds / sub;
+            var moves = new List<(int From, int To, int Amount)>();
+            var keys = new List<int>();
+            for (int k = 0; k < sub; k++)
+            {
+                moves.Clear();
+                keys.Clear();
+                keys.AddRange(cur.Keys);
+                foreach (int i in keys)
+                {
+                    int d = cur[i];
+                    if (d <= 0) continue;
+                    Vec2 w = wind(i);
+                    double s = Math.Sqrt(w.X * w.X + w.Y * w.Y);
+                    double share = Math.Min(MaxShare, Travel(s, dt));
+                    int move = (int)Math.Round(d * share);
+                    if (move <= 0) continue;
+                    int x = i % width, z = i / width;
+                    double ax = Math.Abs(w.X), az = Math.Abs(w.Y);
+                    int tx = x + (ax >= az ? Math.Sign(w.X) : 0), tz = z + (az > ax ? Math.Sign(w.Y) : 0);
+                    if (tx < 0 || tz < 0 || tx >= width || tz >= height) continue;
+                    int ti = tz * width + tx;
+                    if (ti == i || !canEnter(ti)) continue;
+                    moves.Add((i, ti, move));
+                }
+                // every move reads the sub-step's start (no order bias); a full target keeps the overflow at its source
+                foreach ((int from, int to, int amount) in moves)
+                {
+                    int have = cur.TryGetValue(to, out int v) ? v : density(to);
+                    int take = Math.Min(Math.Min(amount, cur[from]), Math.Max(0, 255 - have));
+                    if (take <= 0) continue;
+                    cur[from] -= take;
+                    cur[to] = have + take;
+                }
+            }
+            return cur;
         }
     }
 }

@@ -146,7 +146,7 @@ namespace RimMandrake.Ignition
                 for (int z = Math.Max(0, src.Origin.Y - r); z <= Math.Min(Height - 1, src.Origin.Y + r); z++)
                     for (int x = Math.Max(0, src.Origin.X - r); x <= Math.Min(Width - 1, src.Origin.X + r); x++)
                     {
-                        WindSample w = windKernel.SampleAt(new Cell2(x, z), ws, wb, prev, S, forced);
+                        WindSample w = windKernel.SampleAt(new Cell2(x, z), ws, wb, prev, S, forced, gameMap.BlocksAir);
                         int i = Idx(x, z);
                         cellWindX[i] = (float)w.Vx;
                         cellWindZ[i] = (float)w.Vy;

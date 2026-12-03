@@ -170,6 +170,33 @@ namespace RimMandrake.Ignition
                     }
                     applied = true;
                     break;
+                case "LiquidFlash":
+                    // a declared flammable liquid pool on its cell, flashed once with a fresh event identity
+                    if (!afterLoad && !done)
+                    {
+                        m.DeclareSpill(parent.Position, false, false);
+                        m.SubmitFlash("fixture:" + Id, new List<IntVec3> { parent.Position }, FlashKind.FlammableLiquid, "liquid_flash");
+                        done = true;
+                    }
+                    applied = true;
+                    break;
+                case "GasFlash":
+                    // a declared combustible gas cloud of `radius` at its cell, flashed once with a fresh event identity
+                    if (!afterLoad && !done)
+                    {
+                        m.SubmitFlash("fixture:" + Id, GenRadial.RadialCellsAround(parent.Position, Props.radius, true),
+                                      FlashKind.CombustibleGas, "gas_flash");
+                        done = true;
+                    }
+                    applied = true;
+                    break;
+                case "InertGasSpark":
+                    // an UNDECLARED gas cloud (native RotStink, which declares no flammability) of `radius`; the spark comes at +delay
+                    if (!afterLoad && !done)
+                        foreach (IntVec3 c in GenRadial.RadialCellsAround(parent.Position, Props.radius, true))
+                            if (c.InBounds(parent.Map)) GasUtility.AddGas(c, parent.Map, GasType.RotStink, 120);
+                    applied = true;
+                    break;
                 case "BlastReplay":
                     if (!afterLoad && !done)
                     {
@@ -264,6 +291,12 @@ namespace RimMandrake.Ignition
                         applied = true;
                         done = true;
                     }
+                    break;
+                case "InertGasSpark":
+                    if (done || rel < Props.delay) break;
+                    done = true;
+                    // the spark: a flash notice for gas of an undeclared kind, which the handler refuses
+                    m.SubmitFlash("fixture:" + Id, GenRadial.RadialCellsAround(parent.Position, Props.radius, true), FlashKind.Undeclared, "spark");
                     break;
                 case "Igniter":
                     if (done || rel < Props.delay) break;

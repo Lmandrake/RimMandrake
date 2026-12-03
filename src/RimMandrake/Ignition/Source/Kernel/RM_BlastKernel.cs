@@ -22,6 +22,8 @@ namespace RimMandrake.Ignition
         }
     }
 
+    public enum FlashKind { Undeclared = 0, FlammableLiquid = 1, CombustibleGas = 2 }
+
     public static class RM_BlastAftermathKernel
     {
         /// <summary>Hot air at or above this strength lights exposed fuel: within about 4.9 cells of a radius-6 blast in
@@ -46,6 +48,19 @@ namespace RimMandrake.Ignition
             if (!hot || dedup == null) return false;
             return dedup.TryAccept(eventId, settings);
         }
+
+        /// <summary>A flash notice (AirWave: a declared flammable liquid group or combustible gas cloud that met a spark) is
+        /// handled once per event identity, when switched on and its group has cells. Gas of an undeclared kind has no
+        /// inferred flammability (plan.md), so it never flashes. Flash identities never collide with blast identities.</summary>
+        public static bool AcceptFlash(RM_BlastDeduplicator dedup, string eventId, FlashKind kind, int cellCount, RM_IgnitionSettingsData settings)
+        {
+            if (dedup == null || kind == FlashKind.Undeclared || cellCount <= 0 || string.IsNullOrWhiteSpace(eventId)) return false;
+            return dedup.TryAccept("flash:" + eventId, settings);
+        }
+
+        /// <summary>The strength a flash brings to each cell of its group: the whole group burns at once, so it lights the
+        /// fuel it covers (above IgniteStrength) and lays a light soot.</summary>
+        public const double FlashStrength = 0.6;
 
         public static bool Ignites(double strength, bool hasFuel) => hasFuel && strength >= IgniteStrength;
 

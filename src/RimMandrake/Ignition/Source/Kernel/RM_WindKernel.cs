@@ -195,7 +195,8 @@ namespace RimMandrake.Ignition
             double weatherBearingDeg,
             PrevailingWindSpec prevailing,
             RM_IgnitionSettingsData settings = null,
-            bool forced = false)
+            bool forced = false,
+            Func<Cell2, bool> blocksAir = null)
         {
             bool windOn = settings == null || settings.WindEnabled;
             if (!windOn)
@@ -255,6 +256,8 @@ namespace RimMandrake.Ignition
                 double dy = cell.Y - src.Origin.Y;
                 double dist = Math.Sqrt(dx * dx + dy * dy);
                 if (dist > src.Radius) continue;
+                // air from a local source stops at a wall, as head-height smoke does (RM_PlumeKernel.WallBetween)
+                if (blocksAir != null && RM_PlumeKernel.WallBetween(src.Origin.X, src.Origin.Y, cell, blocksAir)) continue;
 
                 double falloff = Math.Max(0.0, 1.0 - dist / src.Radius);
                 if (src.Kind == LocalWindSourceKind.Fan)

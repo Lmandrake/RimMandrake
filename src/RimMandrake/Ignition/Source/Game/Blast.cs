@@ -71,6 +71,30 @@ namespace RimMandrake.Ignition
             return true;
         }
 
+        /// <summary>The public AirWave flash entry: a declared flammable liquid group or combustible gas cloud met a spark.
+        /// Handled once per event identity (flashEvents counts it); the whole group burns at once, lighting the fuel it
+        /// covers and laying light soot. An undeclared gas kind is refused (no inferred flammability). Returns true when
+        /// handled.</summary>
+        public bool SubmitFlash(string id, IEnumerable<IntVec3> cells, FlashKind kind, string cause)
+        {
+            var group = new List<IntVec3>();
+            if (cells != null) foreach (IntVec3 c in cells) if (c.InBounds(map)) group.Add(c);
+            if (!RM_BlastAftermathKernel.AcceptFlash(blastDedup, id, kind, group.Count, S)) return false;
+            flashEvents++;
+            int t = Now;
+            foreach (IntVec3 c in group)
+            {
+                int i = Idx(c);
+                sootDepth[i] += (float)RM_BlastAftermathKernel.Soot(RM_BlastAftermathKernel.FlashStrength * 0.5);
+                if (sootDepth[i] >= SootVisibleDepth && c.GetFirstThing(map, ThingDefOf.Filth_Ash) == null)
+                    FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash);
+                bool fuel = CanIgnite(c) || ThingFuelCanLight(c);
+                if (RM_BlastAftermathKernel.Ignites(RM_BlastAftermathKernel.FlashStrength, fuel) && TryIgnite(c, cause ?? "flash"))
+                    blastLitTick[i] = t;
+            }
+            return true;
+        }
+
         /// <summary>An open door lets part of the air through; every other passable cell lets all of it through.</summary>
         private double BlastTransmission(int x, int z)
         {
