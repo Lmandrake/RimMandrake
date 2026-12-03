@@ -468,13 +468,16 @@ def tx_summary(path, tail_bytes=4 << 20, peers=None):
     restart this reading starts can bind its cursor to the very bytes it judged (_snapshot_cursor). end_at: the time of
     the last ended turn (end_turn) in the tail, whatever came after it: a first turn he answers within a tick is still
     an ended turn (OPS_RESTART_UNSTICK_BENCH_YCVY_ZEXY)."""
-    if peers is None:
-        peers = peer_names()
     info = {}
     try:
         recs = _tail_records(path, tail_bytes, info)
     except (OSError, Malformed):          # fail closed: an unreadable or torn tail is no reading at all
         return None
+    if peers is None:
+        sch, bad = _read_schedule()
+        if bad:
+            return None
+        peers = peer_names(sch)
     s = {"last_kind": None, "last_at": None, "last_user_at": None, "ctx_tokens": None, "open_tool": None,
          "size": info.get("end"), "end_at": None}
     for r in recs:
@@ -558,13 +561,16 @@ def cursor_scan(path, offset, peers=None):
     No timestamp filter (blind review 2 P0-3): every record after the cursor counts, whatever its clock says."""
     if not path or offset is None:
         return None
-    if peers is None:
-        peers = peer_names()
     out = {"human": [], "inputs": [], "last_at": None, "size": None, "malformed": None, "torn": None}
     try:
         out["size"] = os.path.getsize(path)
         if out["size"] < offset:
             return None
+        if peers is None:
+            sch, bad = _read_schedule()
+            if bad:
+                return None
+            peers = peer_names(sch)
         for raw, _ in _lines_from(path, offset):
             at = _ts(raw.get("timestamp")) if raw.get("timestamp") else None
             if at is not None and (out["last_at"] is None or at > out["last_at"]):
@@ -588,12 +594,15 @@ def unanswered(path, offset, peers=None):
     (UNMEASURED: no cursor, unreadable, shorter than the cursor, or a malformed/torn record)."""
     if not path or offset is None:
         return None
-    if peers is None:
-        peers = peer_names()
     owed = []
     try:
         if os.path.getsize(path) < offset:
             return None
+        if peers is None:
+            sch, bad = _read_schedule()
+            if bad:
+                return None
+            peers = peer_names(sch)
         for r, _ in scan_records(path, offset):
             if r.get("type") == "user" and _is_human_input(r, peers):
                 owed.append(r)
@@ -716,11 +725,14 @@ def human_since_offset(path, offset, peers=None):
 def last_human(path, peers=None):
     """-> (ts, record, end byte offset, file size) of the LAST human input in the whole transcript, (None, None, None,
     size) when he never typed, or None (unreadable or malformed: fail closed)."""
-    if peers is None:
-        peers = peer_names()
     best = (None, None, None)
     try:
         size = os.path.getsize(path)
+        if peers is None:
+            sch, bad = _read_schedule()
+            if bad:
+                return None
+            peers = peer_names(sch)
         for r, end in scan_records(path, 0):
             if r.get("type") == "user" and _is_human_input(r, peers):
                 best = (_ts(r.get("timestamp")), r, end)
@@ -748,10 +760,14 @@ def _snapshot_cursor(tx, lh):
 def last_goodbye(path, is_bye, peers=None):
     """-> (ts, record, end byte offset) of his LAST goodbye in the transcript, (None, None, None) when there is none,
     or None (unreadable or malformed). What he wrote after it does not undo it (_goodbye)."""
-    if peers is None:
-        peers = peer_names()
     best = (None, None, None)
     try:
+        os.path.getsize(path)
+        if peers is None:
+            sch, bad = _read_schedule()
+            if bad:
+                return None
+            peers = peer_names(sch)
         for r, end in scan_records(path, 0):
             if r.get("type") == "user" and _is_human_input(r, peers) and is_bye(_text(r)):
                 best = (_ts(r.get("timestamp")), r, end)
@@ -2857,7 +2873,10 @@ def _reclaim(seat, rec, now, root=None):
 
 def _live_window(seat):
     """A running session file carries the seat's name. Unknown seat -> True: never a second window on a guess."""
-    cfg = config(_schedule()).get(seat)
+    sch, bad = _read_schedule()
+    if bad:
+        return True
+    cfg = config(sch).get(seat)
     if not cfg:
         return True
     for p in glob.glob(os.path.join(claude_home(), "sessions", "*.json")):
@@ -3093,20 +3112,35 @@ def append_seat_log(seat, ticket, note, now=None, cfg=None):
     return p
 
 
+class ScheduleUnreadable(Exception):
+    """The restart schedule or its control-store settings could not be read."""
+
+
 def _schedule():
     override = os.environ.get("RM_SEAT_RESTART_SCHEDULE")
     try:
         if override:
             with open(settings_path(override), encoding="utf-8") as f:
-                return json.load(f)
+                data = json.load(f)
+            if not isinstance(data, dict):
+                raise ScheduleUnreadable("%s is not a JSON object" % override)
+            return data
         import control as C
         import dispatcher as D
         try:
             return D.load_schedule()
-        except (C.Unreadable, C.Refused, D.ScheduleInvalid):
-            return {}
-    except (OSError, ValueError):
-        return {}
+        except (C.Unreadable, C.Refused, D.ScheduleInvalid) as e:
+            raise ScheduleUnreadable(str(e)) from e
+    except (OSError, ValueError) as e:
+        raise ScheduleUnreadable(str(e)) from e
+
+
+def _read_schedule():
+    """-> (sch, None) or (None, why). Calls _schedule() so test seams on SR._schedule govern every caller."""
+    try:
+        return _schedule(), None
+    except ScheduleUnreadable as e:
+        return None, str(e)
 
 
 def closeout_check(path, cfg):
@@ -3218,7 +3252,11 @@ def cmd_request(args):
         print("seat_restart: no seat (--seat or AGENT_SEAT)")
         return 2
     args.now = getattr(args, "now", False)   # --now times the restart; it never overrides CONTEXT OK (add --fresh)
-    cfgs = config(_schedule())
+    sch, bad_sch = _read_schedule()
+    if bad_sch:
+        print("seat_restart: REFUSED: UNMEASURED: the restart schedule could not be read (%s)" % bad_sch)
+        return 3
+    cfgs = config(sch)
     if args.now and seat not in cfgs:
         print("seat_restart --now: %s is not a restartable window (dispatcher_schedule.json seat_restart). A role or "
               "one-shot run (Designer, Operations, a detached helper) ends itself: finish and end your turn; nothing to "
@@ -3493,7 +3531,11 @@ def cmd_last_reply(args):
     """On demand, show the previous reply, owner words, owed list and Conductor log tail."""
     seat = (args.seat or doorbell.seat_name() or "").upper()
     seat = SEAT_ALIAS.get(seat, seat)
-    cfg = config(_schedule()).get(seat) or {}
+    sch, bad = _read_schedule()
+    if bad:
+        print("UNMEASURED: the restart schedule could not be read (%s)" % bad)
+        return 2
+    cfg = config(sch).get(seat) or {}
     if cfg.get("kind") == "conductor":
         rec = _read_json(killed_path(seat)) or {}
         ww = _wake_words(seat, cfg, rec)     # a window no restart made (a boot, crash or account switch) wakes here only
@@ -3789,7 +3831,11 @@ def cmd_words(args):
     """The Conductor's reading of his words alone, on demand: no stamp, no other wake step."""
     seat = (args.seat or doorbell.seat_name() or "BENCH").upper()
     seat = SEAT_ALIAS.get(seat, seat)
-    cfg = config(_schedule()).get(seat) or {}
+    sch, bad = _read_schedule()
+    if bad:
+        print("UNMEASURED: the restart schedule could not be read (%s)" % bad)
+        return 2
+    cfg = config(sch).get(seat) or {}
     if cfg.get("kind") != "conductor":
         print("UNMEASURED: %s is not a Conductor seat in the restart schedule (or seat_restart is off)" % seat)
         return 2
@@ -3923,7 +3969,12 @@ def _compact_conductor_wake(seat, cfg, rec, args):
 def cmd_wake(args):
     seat = (args.seat or doorbell.seat_name() or "").upper()
     seat = SEAT_ALIAS.get(seat, seat)
-    cfg = config(_schedule()).get(seat) or {}
+    sch, bad = _read_schedule()
+    if bad:
+        print("== SCHEDULE UNMEASURED: the restart schedule could not be read (%s)" % bad)
+        cfg = {}
+    else:
+        cfg = config(sch).get(seat) or {}
     conductor = cfg.get("kind") == "conductor" or seat == "BENCH"
     rec = _read_json(killed_path(seat)) or {}
     if conductor and not getattr(args, "full", False):
@@ -3990,16 +4041,16 @@ def cmd_wake(args):
 def cmd_intile(args):
     seat = (args.seat or doorbell.seat_name() or "").upper()
     seat = SEAT_ALIAS.get(seat, seat)
-    sch = _schedule()
+    sch, bad = _read_schedule()
     start = time.time()
-    orphan_end = start + config(sch).get(seat, DEFAULTS)["orphan_wait_s"]
+    orphan_end = start + (DEFAULTS if bad else config(sch).get(seat, DEFAULTS))["orphan_wait_s"]
     state = os.path.join(doorbell.state_dir(), "state.json")
     while True:
         now = time.time()
         argv = intile_claim(seat, now)
         rec = _read_json(killed_path(seat)) or {}
         dying = rec.get("old_pid") and now < start + 15 and doorbell._alive(int(rec["old_pid"]))
-        if argv or not (dying or (now < orphan_end and orphan_owed(seat, sch, _read_json(state) or {}))):
+        if argv or not (dying or (not bad and now < orphan_end and orphan_owed(seat, sch, _read_json(state) or {}))):
             break
         time.sleep(1)       # the killed window is still dying, or a tick is about to adopt the dead one
     argv = argv or intile_claim(seat, time.time())       # a tick may have written the record since this loop's claim
@@ -4140,7 +4191,11 @@ def set_mode(seat, mode, session_id, by="", root=None):
 def cmd_mode(args):
     seat = (args.seat or doorbell.seat_name() or "BENCH").upper()
     seat = SEAT_ALIAS.get(seat, seat)
-    cfg = config(_schedule()).get(seat) or {}
+    sch, bad = _read_schedule()
+    if bad:
+        print("UNMEASURED: the restart schedule could not be read (%s)" % bad)
+        return 2
+    cfg = config(sch).get(seat) or {}
     pid = doorbell.claude_ancestor()
     sid = args.session or ((session_file(pid) or {}).get("sessionId") if pid else None)
     if cfg.get("kind") != "conductor":
@@ -4159,7 +4214,12 @@ def cmd_mode(args):
 
 def cmd_status(args):
     st = _read_json(os.path.join(doorbell.state_dir(), "state.json")) or {}
-    print(json.dumps({"config": config(_schedule()), "state": st.get("seat_restart") or {}}, indent=1, default=str))
+    sch, bad = _read_schedule()
+    if bad:
+        print(json.dumps({"config": None, "schedule_unreadable": bad, "state": st.get("seat_restart") or {}},
+                         indent=1, default=str))
+        return 2
+    print(json.dumps({"config": config(sch), "state": st.get("seat_restart") or {}}, indent=1, default=str))
     return 0
 
 

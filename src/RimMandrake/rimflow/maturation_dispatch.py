@@ -3708,12 +3708,13 @@ def unlanded_ledger_mods(root):
 
 
 def restore_deleted(root):
-    """-> the tracked files put back from HEAD: each one missing from the root's working tree, with nothing staged
-    (its index entry is HEAD's), that origin/main changes or deletes. seat_sync refuses such a path ("no merge is
-    defined"), and the tick's clone then sat 77 behind for over 30 min (2026-12-02 1:59 PM PST,
-    selftest_gemini_worker_slots.py went missing, by a hand not found). A deletion holds no bytes, so putting HEAD's
-    file back loses nothing, and the move then gives it origin's bytes. A file with any bytes of its own is never
-    touched. Any git fault -> [] (the refusal stands, the alarm rings)."""
+    """-> probe_result: value(the tracked files put back from HEAD: each one missing from the root's working tree,
+    with nothing staged, that origin/main changes or deletes), or could_not_look(why) when git cannot say or put them
+    back. seat_sync refuses such a path ("no merge is defined"), and the tick's clone then sat 77 behind for over
+    30 min (2026-12-02 1:59 PM PST, selftest_gemini_worker_slots.py went missing, by a hand not found). A deletion
+    holds no bytes, so putting HEAD's file back loses nothing, and the move then gives it origin's bytes. A file with
+    any bytes of its own is never touched."""
+    import probe_result as PR
     import time_budget as TB
 
     def git(*a):
@@ -3725,15 +3726,15 @@ def restore_deleted(root):
     try:
         gone = set(git("ls-files", "-d", "-z"))
         if not gone:
-            return []
+            return PR.value([])
         gone &= set(git("diff", "--name-only", "-z", "--no-renames", "HEAD", "origin/main"))
         gone -= set(git("diff", "--cached", "--name-only", "-z", "--no-renames", "HEAD"))
         back = sorted(p for p in gone if not os.path.lexists(os.path.join(root, p)))
         if back:
             git("checkout", "--", *back)
-        return back
-    except (OSError, subprocess.SubprocessError, RuntimeError):
-        return []
+        return PR.value(back)
+    except (OSError, subprocess.SubprocessError, RuntimeError) as e:
+        return PR.could_not_look("%s: %s" % (type(e).__name__, e))
 
 
 def sync_clone(root, fx=None):
@@ -3764,9 +3765,11 @@ def sync_clone(root, fx=None):
     synced = seat_sync(root)
     if "REFUSED" in synced:
         back = restore_deleted(root)
-        if back:
+        if not back.ok:
+            out.append("restore_deleted: %s" % back)
+        elif back.value:
             out.append("put back %d file(s) missing from the clone that origin changes (a deletion holds no bytes): "
-                       "%s" % (len(back), ", ".join(back[:4])))
+                       "%s" % (len(back.value), ", ".join(back.value[:4])))
             synced = seat_sync(root)
     out.append("sync: %s" % synced)
     mods = unlanded_ledger_mods(root)

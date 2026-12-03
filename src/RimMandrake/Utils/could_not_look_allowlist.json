@@ -235,7 +235,6 @@
   "src/RimMandrake/rimflow/seat_restart.py::_read_json::except-returns-empty": 1,
   "src/RimMandrake/rimflow/seat_restart.py::_reclaim::or-empty": 1,
   "src/RimMandrake/rimflow/seat_restart.py::_rewrite_own_killed::or-empty": 1,
-  "src/RimMandrake/rimflow/seat_restart.py::_schedule::except-returns-empty": 1,
   "src/RimMandrake/rimflow/seat_restart.py::_ts::except-returns-empty": 1,
   "src/RimMandrake/rimflow/seat_restart.py::_turn_ended_since::except-returns-empty": 1,
   "src/RimMandrake/rimflow/seat_restart.py::_turn_ended_since::or-empty": 1,
@@ -1075,9 +1074,6 @@
   ],
   "src/RimMandrake/rimflow/seat_restart.py::_rewrite_own_killed::or-empty": [
    "RARE (design/specs/2026-11-19-seat-restart-reads/boundary.md a-state-file-that-does-not-parse): the killed record (a wake would overwrite it) present but unparseable reads as no record; writes are whole (os.replace)"
-  ],
-  "src/RimMandrake/rimflow/seat_restart.py::_schedule::except-returns-empty": [
-   "RARE (design/specs/2026-11-19-seat-restart-reads/boundary.md an-unreadable-restart-schedule): the committed dispatcher_schedule.json unreadable reads as no seats"
   ],
   "src/RimMandrake/rimflow/seat_restart.py::_ts::except-returns-empty": [
    "RARE (design/specs/2026-11-19-seat-restart-reads/boundary.md an-off-format-transcript-timestamp): a parser: None for an absent or non-ISO time"

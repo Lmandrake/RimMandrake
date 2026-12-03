@@ -74,10 +74,84 @@ def t_unreadable_shard_is_no_reading():
           SR.work_since(clone, "BENCH", 0))
 
 
+def t_unreadable_schedule_is_not_empty():
+    """An unreadable schedule or control store is never read as an empty schedule {}: peer messages are not mistaken
+    for human input, and commands report UNMEASURED instead of saying the seat is unconfigured."""
+    import contextlib
+    import io
+    peer_rec = {
+        "type": "user", "timestamp": "2026-12-02T10:00:00Z", "uuid": "u-peer-1",
+        "origin": {"kind": "peer", "name": "CONDUCTOR"},
+        "message": {"role": "user", "content": '<cross-session-message from="CONDUCTOR">status</cross-session-message>'},
+    }
+    end_rec = {
+        "type": "assistant", "timestamp": "2026-12-02T10:00:05Z",
+        "message": {"role": "assistant", "content": [{"type": "text", "text": "ok"}], "stop_reason": "end_turn"},
+    }
+    tx = write("peer_talk.jsonl", json.dumps(peer_rec) + "\n" + json.dumps(end_rec) + "\n")
+    empty_sched = write("empty_schedule.json", "{}\n")
+    bad_sched = write("bad_schedule.json", "{not json\n")
+    keep = {k: os.environ.get(k) for k in ("RM_SEAT_RESTART_SCHEDULE", "RM_CONTROL_DB")}
+    try:
+        os.environ["RM_SEAT_RESTART_SCHEDULE"] = empty_sched
+        os.environ.pop("RM_CONTROL_DB", None)
+        check(SR._schedule() == {} and SR.peer_names() == [],
+              "a readable empty schedule {} returns {} and []", (SR._schedule(), SR.peer_names()))
+        for label, env in (
+            ("unparseable RM_SEAT_RESTART_SCHEDULE", {"RM_SEAT_RESTART_SCHEDULE": bad_sched, "RM_CONTROL_DB": None}),
+            ("missing RM_CONTROL_DB", {"RM_SEAT_RESTART_SCHEDULE": None, "RM_CONTROL_DB": os.path.join(TMP, "no.db")}),
+        ):
+            for k, v in env.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+            raised_sch = False
+            try:
+                SR._schedule()
+            except Exception as e:  # noqa: BLE001
+                raised_sch = type(e).__name__ == "ScheduleUnreadable"
+            check(raised_sch, "%s: _schedule raises ScheduleUnreadable, not {}" % label)
+            raised_peers = False
+            try:
+                SR.peer_names()
+            except Exception as e:  # noqa: BLE001
+                raised_peers = type(e).__name__ == "ScheduleUnreadable"
+            check(raised_peers, "%s: peer_names raises ScheduleUnreadable, not []" % label)
+            readers = (SR.tx_summary(tx), SR.cursor_scan(tx, 0), SR.human_since_offset(tx, 0),
+                       SR.unanswered(tx, 0), SR.last_human(tx), SR.last_goodbye(tx, lambda _: True))
+            check(readers == (None,) * 6,
+                  "%s: transcript readers return None instead of counting CONDUCTOR as human" % label, readers)
+            for argv, forbidden in (
+                (["mode", "--seat", "BENCH"], "has no reset switch"),
+                (["words", "--seat", "BENCH"], "is not a Conductor seat"),
+                (["request", "--seat", "BENCH", "--ticket", "T1", "--now"], "is not a restartable window"),
+                (["last-reply", "--seat", "BENCH"], None),
+                (["status"], None),
+            ):
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    rc = SR.main(argv)
+                out = buf.getvalue()
+                check(rc != 0 and ("UNMEASURED" in out or "schedule_unreadable" in out)
+                      and (not forbidden or forbidden not in out),
+                      "%s: %s reports unreadable schedule (rc=%d)" % (label, argv[0], rc), (rc, out))
+            check(SR.handoff_drain("BENCH", "s1") is False and SR.drain_of("BENCH", "s1") is None
+                  and SR._live_window("BENCH") is True,
+                  "%s: drain readers fail open and _live_window fails closed" % label)
+    finally:
+        for k, v in keep.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else None
-    for t in (t_unreadable_transcript_is_no_reading, t_blind_bridge_reading_holds, t_unreadable_shard_is_no_reading):
+    for t in (t_unreadable_transcript_is_no_reading, t_blind_bridge_reading_holds, t_unreadable_shard_is_no_reading,
+              t_unreadable_schedule_is_not_empty):
         if only is not None and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)
