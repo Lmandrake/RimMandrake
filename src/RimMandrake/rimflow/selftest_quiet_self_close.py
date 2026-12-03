@@ -146,8 +146,8 @@ def t_a_launched_claim_prints_no_renew():
     with contextlib.redirect_stdout(buf):
         cli._print_lease(held)
     window_text = buf.getvalue()
-    check("rimflow renew" not in run_text and "rm-detached-bench-some-1800000009" in run_text,
-          "a-launched-claim-prints-no-renew: one line naming the run (%r)" % run_text.strip())
+    check("rimflow renew" not in run_text and "held for this launched run" in run_text,
+          "a-launched-claim-prints-no-renew: one line that says the run holds it (%r)" % run_text.strip())
     check("rimflow renew" in window_text, "a-window-claim-keeps-its-renew-line: a window still renews")
 
 

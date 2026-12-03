@@ -1253,10 +1253,9 @@ def _print_lease(held):
     if not held:
         return
     print("")
-    unit = (os.environ.get("RM_ROLE_UNIT") or "").strip()
-    if unit:
-        print("🔒 %s is held for the launched run %s while it runs: no renew is needed (lease token %s)."
-              % (held["id"], unit, held["token"]))
+    if (os.environ.get("RM_ROLE_UNIT") or "").strip():
+        print("🔒 %s is held for this launched run while it runs: no renew is needed (lease token %s)."
+              % (held["id"], held["token"]))
         return
     for line in lease.instructions(held["id"], held["token"], held["expires"]):
         print(line)
