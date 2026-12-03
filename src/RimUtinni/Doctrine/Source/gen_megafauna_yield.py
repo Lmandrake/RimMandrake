@@ -53,6 +53,7 @@ RM_BoneAmount has no postProcessCurve (the donor's (0,0) (5,14) (40,40)
 no bone from an insectoid or non-flesh body, whatever the stat says.
 """
 import collections
+import html
 import io
 import os
 import sys
@@ -75,7 +76,10 @@ OUTDIR = os.path.join(os.path.dirname(HERE), "Patches")
 # --out DIR sends the emit elsewhere, so a re-run can be diffed against the
 # committed file instead of overwriting the thing you wanted to compare with.
 if "--out" in sys.argv:
-    OUTDIR = os.path.abspath(sys.argv[sys.argv.index("--out") + 1])
+    _out_idx = sys.argv.index("--out")
+    if _out_idx + 1 >= len(sys.argv):
+        sys.exit("usage: gen_megafauna_yield.py [--out DIR]")
+    OUTDIR = os.path.abspath(sys.argv[_out_idx + 1])
 NL = "\n"
 
 def xesc(s):
@@ -165,16 +169,16 @@ for _r in ds.of_type("ThingDef"):
     if _c is None:
         continue
     for _field in ("milkAmount", "woolAmount"):
+        _nodes = [_li.find(_field) for _li in _c.findall("li") if _li.find(_field) is not None]
         _vals = []
-        for _li in _c.findall("li"):
-            _e = _li.find(_field)
-            if _e is not None and (_e.text or "").strip():
+        for _ord, _e in enumerate(_nodes, 1):
+            if (_e.text or "").strip():
                 try:
                     _v = float(_e.text)
                 except ValueError:
                     continue
                 if _v > 0:
-                    _vals.append(_v)
+                    _vals.append((_ord, _v, len(_nodes)))
         if _vals:
             raw_comps[(_r.defName, _field)] = _vals
 
@@ -299,8 +303,8 @@ for d in iter_live_defs(os.path.join(D_DUMP, "defs", "ThingDef.json")):
                 # enclosing sequence down with it. Left alone.
                 skipped["%s not in own XML (left alone)" % field] += 1
             continue
-        for ordinal, old in enumerate(bearing, 1):
-            harvest[kind].append((bs, dn, mod, old, ordinal, len(bearing)))
+        for ordinal, old, total in bearing:
+            harvest[kind].append((bs, dn, mod, old, ordinal, total))
 
 # --- emit milk and fur, anchored on the median animal ----------------------
 movers = []
@@ -380,7 +384,7 @@ import retarget_donor_patch as _rdp
 _rdp.migrate_if_donor(out)
 # the loadAfter check below reads the mods the MIGRATED file still gates on: the donors are gone from it
 with io.open(out, encoding="utf-8") as _mfh:
-    emitted_mods &= set(__import__("re").findall(r"<mods><li>([^<]+)</li></mods>", _mfh.read()))
+    emitted_mods &= {html.unescape(m) for m in __import__("re").findall(r"<mods><li>([^<]+)</li></mods>", _mfh.read())}
 
 # --- DOCTRINE_LOADAFTER_STALE_1: assert About.xml's loadAfter still covers ---
 # every mod this file just emitted a PatchOperationFindMod group for. The list
