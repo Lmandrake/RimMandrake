@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-02-reap-age-ignores-repack/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_scratch_reap_repack_age.py"
+}

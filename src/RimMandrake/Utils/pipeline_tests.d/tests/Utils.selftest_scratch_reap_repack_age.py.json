@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scratch_reap_repack_age.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/Utils/scratch_reap.py"
+  ],
+  "_why": "a repack of a clone's objects must not make the clone young (RIMMANDRAKE_GROW_STEVEDESKTOP_WORK_DISK_POOL_REFUSES_NEW_CLONES)"
+}

@@ -24,7 +24,8 @@ Candidates (never anything else — loose files and other dirs are left alone):
 
 Verdicts:
   YOUNG    newest mtime or ctime anywhere inside (a session: anywhere in the session) is within the TTL. The TTL is 24 h and
-           disk pressure never shortens it.
+           disk pressure never shortens it. A clone's .git, .git/index, .git/objects/** and .git/info/** do not count:
+           a read or a repack is not work in the clone.
   DELETE   old, and nothing in it is missing elsewhere.
   ARCHIVE  old, and it holds a commit the mirror lacks (any readable ref, reflog or stash; a local tracking ref proves
            nothing, and a dead one holds nothing; a clone whose bundle is over the cap keeps only the objects GitHub's main
@@ -401,11 +402,17 @@ class Tree:
         # Reading a clone is not working in it: `git status` rewrites .git/index, and so .git's mtime. One look at sixteen
         # clones on 2026-11-01 made 94 GB a day younger.
         reads = {f"{d}/.git", f"{d}/.git/index"}
+        # Upkeep of the object store is not working in it either: `scratch_clone.py dedupe` runs `git repack -a -d -l`
+        # in every borrower each hour on SteveDesktop, and the repack rewrites the packs, objects/info/packs and
+        # info/refs. Six finished job clones of 9 GB read 0.5 h old for a day (2026-12-02). A commit, fetch or edit
+        # still writes refs, logs or the work tree, which count.
+        upkeep = (f"{d}/.git/objects", f"{d}/.git/info")
+        reads_under = tuple(u + os.sep for u in upkeep)
         while stack:
             cur = stack.pop()
             try:
                 st = os.lstat(cur)
-                if cur not in reads:
+                if cur not in reads and cur not in upkeep and not cur.startswith(reads_under):
                     self.newest = max(self.newest, *touched(st))
                 if cur == str(d):                       # a rename leaves the top's mtime and mode alone, not its ctime
                     self.top_ctime = st.st_ctime_ns
@@ -432,7 +439,7 @@ class Tree:
                     except OSError as x:
                         self.errors.append(f"{e.path}: {x.strerror}")
                         continue
-                    if e.path not in reads:
+                    if e.path not in reads and e.path not in upkeep and not e.path.startswith(reads_under):
                         self.newest = max(self.newest, *touched(st))
                     self.sig += int.from_bytes(hashlib.sha256(os.fsencode(f"{e.path[top:]}\0{st.st_ino}\0{st.st_mode}\0{st.st_size}\0"
                                                f"{st.st_mtime_ns}\0{st.st_ctime_ns}")).digest(), "big")
