@@ -6,7 +6,7 @@ North/South is larger than East/West. This perhaps can be corrected by a scaling
 necessary. Please programmatically detect this problem and then determine the best way to fix it."
 
     python3 facing_scale_lint.py calibrate                 vanilla ratios -> facing_scale_calibration.json
-    python3 facing_scale_lint.py lint [DEF ...] [--repo] [--json OUT] [--md OUT] [--all]   exit 1: a row FLAGs or is UNMEASURED
+    python3 facing_scale_lint.py lint [DEF ...] [--repo] [--json OUT] [--md OUT]   no DEF: every creature; exit 1: a row FLAGs or is UNMEASURED
     python3 facing_scale_lint.py gate [--repo] [--json OUT]    exit 0: no picture of ours flags (bar facing_scale_waivers.json)
     python3 facing_scale_lint.py fix --json ROWS --defs D1,D2 --out DIR [--owner-said "..."] [--dry-run]
 
