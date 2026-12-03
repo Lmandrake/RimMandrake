@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 38.2,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4627864
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 20.4
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Gungan__MaleNormal",
+ "decision": "ESCALATE",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_INCONSISTENT', 'CANON_MISS', 'STYLE_OFF']; polish []",
+  "gpt regen: unsettled ['K3'], own blocking ['STYLE_OFF']",
+  "still failing after 3 regen rounds \u2014 one line to the owner"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "8152460bf403"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v1",
+   "sha": "9e019bb30e38"
+  },
+  "severity": {
+   "tag": "severity@v7",
+   "sha": "53bf6460ec6e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f21a057fd2ffa7b4149ea937b5e958d73d2686a91de39531d116671d1735dfa0",
+  "east.png": "918c7c0c21167aeec372ddd988836be04668aba44d2be5ce1ad6c559aff6dee3",
+  "north.png": "7d0f0c372257963370cf417b84d47088956f1ec1d2694133b28816f21e1b473e",
+  "scale.png": "e1c58cd799404a2119546343f85b6d82c4f09b594eecf86fe2a6aec34088c21f",
+  "facings.png": "2391f1d170ac2e1df8c11fd49d091a02fd844219a33dbce919c3d74d21dd7e03"
+ },
+ "source_sha256": {
+  "south": "f21a057fd2ffa7b4149ea937b5e958d73d2686a91de39531d116671d1735dfa0",
+  "east": "918c7c0c21167aeec372ddd988836be04668aba44d2be5ce1ad6c559aff6dee3",
+  "north": "7d0f0c372257963370cf417b84d47088956f1ec1d2694133b28816f21e1b473e",
+  "scale": "e1c58cd799404a2119546343f85b6d82c4f09b594eecf86fe2a6aec34088c21f"
+ }
+}

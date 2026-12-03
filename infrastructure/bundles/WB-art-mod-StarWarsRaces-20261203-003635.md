@@ -26,4 +26,12 @@ System: art:mod:StarWarsRaces. Worker clone: /home/mandrake/rm/runs/clones/SPECI
 - Driver fixes found in the run (each with a selftest): the gate before the judge, an opaque-backdrop guard, a 2 px
   spare on ratio-clamped fits (fit_head_canvas), the `--fix` text for a code-gate FLAG, the montrals head_reference
   as a {label: file} composite, and one round per head set (a v4 east never beside a v3 south).
-- Next: judge the round-5 Togruta and the round-6 Bothan F / Gungan F, install ACCEPTs, the live look on Steve1.
+- Live pass PASS on Steve1 (testq job J20261203T041612Z-335732, tier xenotypes, `--deploy StarWarsRaces`): Togruta and
+  Dathomirian heads and the montrals draw with Custom/CutoutSkinOverride in the skin colour (difference 0.0000); no
+  Player.log error names the heads, the montrals, a mask or the defs. Capture:
+  `D:\ClaudeWork\rimmandrake\Transient\species_tint_20261202_201927\close_crop_job3.png`.
+- 22 of 31 met. ESCALATE at the 3-round cap: Togruta F0, F1, F2, M2, M3 (face features painted finer than the skull,
+  STYLE_OFF), the montrals (CANON_MISS: canon montrals taller), Gungan M. Gungan F: round 9 filed (gate flags so far).
+- Fresh reads (sealed, scratch/rimmandrake/fresh_reads): fit_head_canvas FIX (a translucent tip loses alpha in
+  `_place`); driver TEST GAP (no selftest drives `cmd_install`'s hash guard). Neither repair is applied.
+- Next: the Conductor rules on the 7 escalations; judge Gungan F r9; apply the two fresh-read repairs, test first.

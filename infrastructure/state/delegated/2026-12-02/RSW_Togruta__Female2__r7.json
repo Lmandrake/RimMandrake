@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 34.6,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.44952519999999996
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 20.8
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Togruta__Female2",
+ "decision": "ESCALATE",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'F_INCONSISTENT']; polish []",
+  "gpt regen: unsettled ['K1'], own blocking ['STYLE_OFF']",
+  "still failing after 3 regen rounds \u2014 one line to the owner"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "8152460bf403"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v1",
+   "sha": "9e019bb30e38"
+  },
+  "severity": {
+   "tag": "severity@v7",
+   "sha": "53bf6460ec6e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "1592a5df214f4b22139d2151738a04b4451639140c5d4d1633854f6be77e01c9",
+  "east.png": "c86fb7763e0016159a32e099ffbc78cb17f06bb2bc14b7ef59ce4c122155fb75",
+  "north.png": "fa681c9bfa478cdb13248c8dd52756bb99f9b9fafd2db367fb0f0428430f3ddd",
+  "scale.png": "d52463a737cfc9d07a47d62e09284f4272ad407527ac075c67d6aa31eedacd2a",
+  "facings.png": "ffaf8baffc2aa66eb5bdb8cb89fca902865db1110c70f28c435f90e6fd2319d7"
+ },
+ "source_sha256": {
+  "south": "1592a5df214f4b22139d2151738a04b4451639140c5d4d1633854f6be77e01c9",
+  "east": "c86fb7763e0016159a32e099ffbc78cb17f06bb2bc14b7ef59ce4c122155fb75",
+  "north": "fa681c9bfa478cdb13248c8dd52756bb99f9b9fafd2db367fb0f0428430f3ddd",
+  "scale": "d52463a737cfc9d07a47d62e09284f4272ad407527ac075c67d6aa31eedacd2a"
+ }
+}
