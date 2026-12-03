@@ -651,6 +651,9 @@ def cmd_spec(a) -> int:
     bad = 0
     vanilla = d / "vanilla"
     for s in by_subject(a.subjects):
+        p = specs / f"{s['subject']}.spec.json"
+        # A failed rebuild must not leave an older candidate available to judge.
+        p.unlink(missing_ok=True)
         ids, raw = pick_renders(s, a.round, rend)
         if not all(p.is_file() for p in raw.values()):
             print(s["subject"], "NOT READY: renders missing", [f for f, p in raw.items() if not p.is_file()])
@@ -699,13 +702,11 @@ def cmd_spec(a) -> int:
         c = canon_card(s)
         if c:
             spec["canon"] = c
-        p = specs / f"{s['subject']}.spec.json"
         # the runner's code gate, run here first: a set it would refuse costs a regen round and no reviewer reads it
         sys.path.insert(0, str(ART_EVAL))
         import head_truth as HT
         t = HT.truth(spec)
         if t and t["verdict"] == "FLAG":
-            p.unlink(missing_ok=True)
             print(s["subject"], "GATE FLAG (not judged; refile):", "; ".join(
                 f"{fl.get('code')} {fl.get('facing', '')} {fl.get('seen', '')}" for fl in t["flags"])[:300])
             bad += 1

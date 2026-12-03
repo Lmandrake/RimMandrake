@@ -9,6 +9,7 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -160,6 +161,49 @@ def main() -> int:
         ids, raw = D.pick_renders(ms, 4, rend)
         check("an attachment takes each facing's newest render", "_v1_" in ids["south"] and "_v4_" in ids["north"]
               and all(p.is_file() for p in raw.values()), ids)
+
+    # --- a failed rebuild must leave nothing for judge to submit
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        specs, renders = root / "specs", root / "renders"
+        specs.mkdir()
+        renders.mkdir()
+        subject = hs["subject"]
+        stale = specs / f"{subject}.spec.json"
+        stale.write_text(json.dumps(dict(subject=subject, candidate="r1")))
+        east = D.job_ids(hs, 2)["east"]
+        (renders / f"{east}.png").write_bytes(b"round 2 east")
+        with patch.object(D, "data", return_value=root):
+            spec_rc = D.main(["spec", "--round", "2", subject])
+            with patch.object(D.subprocess, "run", return_value=D.subprocess.CompletedProcess([], 0)) as runner:
+                judge_rc = D.main(["judge", "--run-id", "r2", subject])
+        check("an incomplete rebuild cannot submit the previous spec",
+              spec_rc == 1 and judge_rc == 2 and not stale.exists() and not runner.called,
+              (spec_rc, judge_rc, stale.exists(), runner.call_count))
+
+    # --- install refuses every facing if one changed after ACCEPT
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        subject, candidate = hs["subject"], "r1"
+        specs, run, verdicts = root / "specs", root / "runs" / "r1", root / "delegated" / "day"
+        for directory in (specs, run, verdicts):
+            directory.mkdir(parents=True)
+        files = {f: root / f"{f}.png" for f in D.FACINGS}
+        for p in files.values():
+            head_png(p)
+        decision = dict(subject=subject, candidate=candidate, decision="ACCEPT",
+                        source_sha256={f: D.sha(p) for f, p in files.items()})
+        (run / "decisions.jsonl").write_text(json.dumps(decision) + "\n")
+        (verdicts / f"{subject}__{candidate}.json").write_text(json.dumps(decision))
+        (specs / f"{subject}.spec.json").write_text(json.dumps(
+            dict(images={f: str(p) for f, p in files.items()}, target_texpath=hs["tex"])))
+        head_png(files["east"], fill=(190, 190, 190))
+        with (patch.object(D, "data", return_value=root), patch.object(D, "REPO", root),
+              patch.object(D, "RUNS", run.parent), patch.object(D, "DELEGATED", verdicts.parent),
+              patch.object(D.subprocess, "run", return_value=D.subprocess.CompletedProcess([], 0, "", "")) as installer):
+            install_rc = D.main(["install", "--run-id", "r1"])
+        check("install refuses changed east bytes before invoking the installer",
+              install_rc == 1 and not installer.called, (install_rc, installer.call_count))
 
     # --- register: an attachment keeps the donor's width and base; a taller picture stays taller
     from PIL import ImageDraw
