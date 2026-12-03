@@ -1,0 +1,21 @@
+{
+  "judge_model": "claude-opus (rm-judge, fresh, did not make the art)",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_RawThrannagourd__icon",
+  "verdicts": [
+    {
+      "picture_sha256": "bfc061ecb24ae1d837e4ad93d90c7e7283fe350b5c45447a475088ac1004578d",
+      "facing": "single",
+      "verdict": "KEEP",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "flaws": [],
+        "polish": [
+          "Interior alpha sits at 250-253, not 255 (about 1% see-through). The plant picture has the same trait, so nobody will see it. Polish only."
+        ]
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_REDRAW_RAW_FOOD_ICONS_THREE_STILL_POTATOES",
+  "bundle": "WB-cause-MURROWBULB-ICON-REDRAW-STILL-A-POTATO-20261203-150306"
+}

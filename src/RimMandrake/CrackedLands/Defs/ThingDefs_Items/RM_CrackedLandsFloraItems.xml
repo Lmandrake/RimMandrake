@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- CRACKEDLANDS_FLORA_EXPANSION_BUILD_1. Icons are retinted vanilla placeholders; item art is owed (queued in artpipe). -->
+<!-- CRACKEDLANDS_FLORA_EXPANSION_BUILD_1. Each item wears its own icon under Things/Item. -->
 <Defs>
   <ThingDef ParentName="PlantFoodRawBase">
     <defName>RM_NabbuqBladder</defName>
@@ -7,8 +7,7 @@
     <description>A water-heavy indigo bladder, sweet and crisp. Eaten raw it is a perfectly good vegetable.</description>
     <possessionCount>10</possessionCount>
     <graphicData>
-      <texPath>Things/Item/Resource/PlantFoodRaw/Potatoes</texPath>
-      <color>(92, 66, 150)</color>
+      <texPath>Things/Item/Resource/RM_NabbuqBladder</texPath>
     </graphicData>
     <statBases>
       <MarketValue>1.3</MarketValue>

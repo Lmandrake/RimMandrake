@@ -3,7 +3,8 @@
   RM_Crimmelroot - PLANT_TIERS_RECONCILE_MOST_ARE_BAROQUE (owner 2026-10-16: "Star Wars will have a very few canon plants, and those can just be reskins of non-canon versions we create in the Baroque Biomes"; by card "Invent 7 new Baroque bases").
   Invented, franchise-free base whose growth, harvest and stats are copied 1:1 from the canon RSW_Plant_Chakroot_Wild
   (SWBestiary RSW_DesertPortB_Plants.xml), which is now a pure reskin of this def (ParentName="RM_Crimmelroot").
-  Home: RM_FeverWood. ART: own folder Things/Plant/RM_Crimmelroot, empty until the base art is ruled and installed (raw item keeps a vanilla placeholder).
+  Home: RM_FeverWood. ART: the plant texPath is its own folder Things/RM_Crimmelroot (Graphic_Random), which holds the picture installed from the base-art sheet 2026-10-16.
+  The raw item wears its own icon, Things/Item/Resource/RM_RawCrimmelroot.
 -->
 <Defs>
 
@@ -16,7 +17,6 @@
       <Nutrition>0.2</Nutrition>
     </statBases>
     <graphicData>
-      <!-- own texPath; folder empty until the owner rules the base-art sheet (pink until then) -->
       <texPath>Things/RM_Crimmelroot</texPath>
       <graphicClass>Graphic_Random</graphicClass>
     </graphicData>
@@ -53,8 +53,7 @@
     <description>Raw crimmelroot. A banded red root prized for its tangy, sweet flavour.</description>
     <possessionCount>10</possessionCount>
     <graphicData>
-      <!-- TEMP placeholder (vanilla) -->
-      <texPath>Things/Item/Resource/PlantFoodRaw/Potatoes</texPath>
+      <texPath>Things/Item/Resource/RM_RawCrimmelroot</texPath>
     </graphicData>
     <statBases>
       <MarketValue>2.0</MarketValue>

@@ -1,0 +1,22 @@
+{
+  "judge_model": "claude-opus (rm-judge, fresh, did not make the art)",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_RawCrimmelroot__icon",
+  "verdicts": [
+    {
+      "picture_sha256": "34b234e2b68712d8659af9a498551a67f66704f0ecde774a80d5d1880376cdfe",
+      "facing": "single",
+      "verdict": "KEEP",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "flaws": [],
+        "polish": [
+          "At 32 px the three crowns could pass for red onions or beets. The dark crimson banding and the cut green stubs still read at 64 px, and they match the plant's crown. Polish only.",
+          "Interior alpha sits at 249-253, not 255, the same as the plant. Polish only."
+        ]
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_REDRAW_RAW_FOOD_ICONS_THREE_STILL_POTATOES",
+  "bundle": "WB-cause-MURROWBULB-ICON-REDRAW-STILL-A-POTATO-20261203-150306"
+}

@@ -1,0 +1,22 @@
+{
+  "judge_model": "claude-opus (rm-judge, fresh, did not make the art)",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_NabbuqBladder__icon",
+  "verdicts": [
+    {
+      "picture_sha256": "f8c59076d5f74d1edacb1a2db76c87656c12335015db59e07f2e1d30de9f80fc",
+      "facing": "single",
+      "verdict": "KEEP",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "flaws": [],
+        "polish": [
+          "At 32 px the four indigo spheres could pass for a blueberry or grape cluster, and at full size for small red cabbages. At 64 px the veining and papery sheath scraps match the plant's bladders. Polish only.",
+          "The thin dark edge line copies the plant picture's own dark edge, so it is not a style break with its plant. Interior alpha sits at 250-253, the same as the plant. Polish only."
+        ]
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_REDRAW_RAW_FOOD_ICONS_THREE_STILL_POTATOES",
+  "bundle": "WB-cause-MURROWBULB-ICON-REDRAW-STILL-A-POTATO-20261203-150306"
+}
