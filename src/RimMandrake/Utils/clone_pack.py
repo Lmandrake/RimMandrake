@@ -26,7 +26,8 @@ REPO_UNITS = HERE / "systemd"
 USER_UNITS = Path.home() / ".config" / "systemd" / "user"
 ROOT = Path(os.environ.get("RM_CLONE_ROOT", "/home/mandrake/rm"))
 
-HOLD = (("gc.auto", "0"), ("maintenance.auto", "false"))
+# git >=2.54 runs geometric-repack on `git maintenance run --auto` even when gc.auto=0; git <2.54 ignores unknown task keys.
+HOLD = (("gc.auto", "0"), ("maintenance.auto", "false"), ("maintenance.geometric-repack.enabled", "false"))
 # About git's own thresholds (gc.auto and gc.autoPackLimit defaults). Not exact: git 2.53 packs at 51 packs, not 50
 # (measured 2026-11-27), and git estimates the loose count from objects/17. run may pack one pack earlier; no harm.
 LOOSE_AT = 6700
@@ -220,17 +221,19 @@ def main(argv):
     cmd = argv[0] if argv else "show"
     if cmd == "show":
         clones = timer_clones()
+        bad = 0
         for c in clones:
             try:
                 k = counts(c)
                 print("%s: loose %s, packs %s, gc.auto=%s" % (c, k.get("count"), k.get("packs"),
                                                               git(c, "config", "--local", "gc.auto").stdout.strip()))
             except (RuntimeError, subprocess.SubprocessError) as e:
+                bad += 1
                 print("%s: could not look: %s" % (c, e))
         if not clones:
             print("no unit file names a clone under %s (could not look)" % ROOT)
             return 3
-        return 0
+        return 1 if bad else 0
     if cmd == "hold":
         clones = [Path(p) for p in argv[1:]] or timer_clones()
         bad = 0
