@@ -778,6 +778,44 @@ GENERATORS = {
 }
 
 
+# The check names what must match: keys, list lengths, strings, bools and ints exactly; floats to
+# FLOAT_REL_TOL. The tolerance absorbs last-ulp libm differences between platforms (macOS and glibc
+# give 1-ulp different sin/pow results, measured 2026-12-02 on Archmagi); the C# harness itself
+# compares at 1e-9, so a difference below this tolerance cannot change a kernel verdict.
+FLOAT_REL_TOL = 1e-12
+
+
+def table_diff(committed, fresh, where: str = "$") -> str | None:
+    """Return the first path where the committed table differs from the fresh one, or None."""
+    if isinstance(fresh, bool) or isinstance(committed, bool):
+        return None if committed is fresh else f"{where}: {committed!r} != {fresh!r}"
+    if isinstance(fresh, float) or isinstance(committed, float):
+        if not isinstance(committed, (int, float)) or not isinstance(fresh, (int, float)):
+            return f"{where}: {committed!r} != {fresh!r}"
+        if math.isclose(committed, fresh, rel_tol=FLOAT_REL_TOL, abs_tol=FLOAT_REL_TOL):
+            return None
+        return f"{where}: {committed!r} != {fresh!r}"
+    if type(committed) is not type(fresh):
+        return f"{where}: type {type(committed).__name__} != {type(fresh).__name__}"
+    if isinstance(fresh, dict):
+        if set(committed) != set(fresh):
+            return f"{where}: keys {sorted(set(committed) ^ set(fresh))} differ"
+        for k in sorted(fresh):
+            d = table_diff(committed[k], fresh[k], f"{where}.{k}")
+            if d:
+                return d
+        return None
+    if isinstance(fresh, list):
+        if len(committed) != len(fresh):
+            return f"{where}: length {len(committed)} != {len(fresh)}"
+        for i, (a, b) in enumerate(zip(committed, fresh)):
+            d = table_diff(a, b, f"{where}[{i}]")
+            if d:
+                return d
+        return None
+    return None if committed == fresh else f"{where}: {committed!r} != {fresh!r}"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="verify committed case tables match simulator output")
@@ -792,8 +830,15 @@ def main() -> int:
         if args.check:
             if not path.is_file():
                 mismatches.append(f"MISSING {path}")
-            elif path.read_text(encoding="utf-8") != rendered:
-                mismatches.append(f"STALE {path}")
+            else:
+                try:
+                    committed = json.loads(path.read_text(encoding="utf-8"))
+                except ValueError as exc:
+                    mismatches.append(f"STALE {path} (unreadable JSON: {exc})")
+                    continue
+                diff = table_diff(committed, json.loads(rendered))
+                if diff:
+                    mismatches.append(f"STALE {path} ({diff})")
         else:
             path.write_text(rendered, encoding="utf-8")
             print(f"WROTE {path.relative_to(REPO)} ({len(rendered)} bytes)")
