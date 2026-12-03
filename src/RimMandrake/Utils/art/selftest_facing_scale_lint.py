@@ -64,7 +64,8 @@ def main() -> int:
          "north": F.silhouette(legged(90, 90))}
     j = F.judge(m, cal, "elevation", "quadruped")
     check({f["facing"] for f in j["flags"]} == {"south", "north"}, "elevation: 1.5x-tall S and N are flagged", j)
-    check(all(x["action"] == "rescale" and 0.6 < x["scale"] < 0.8 for x in j["fixes"].values()),
+    check({"south", "north"} <= j["fixes"].keys()
+          and all(x["action"] == "rescale" and 0.6 < x["scale"] < 0.8 for x in j["fixes"].values()),
           "uniform oversize -> rescale down to the band's inter-quartile edge", j["fixes"])
     check(not F.judge({"east": m["east"], "south": F.silhouette(legged(90, 62)), "north": F.silhouette(legged(90, 61))},
                       cal, "elevation", "quadruped")["flags"], "elevation: equal heights pass")

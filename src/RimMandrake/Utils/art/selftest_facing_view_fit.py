@@ -100,6 +100,18 @@ def main() -> int:
               "after the fit the lint no longer flags the north", L.judge(after, L.load_cal(), "elevation", "quadruped"))
         check(out["south"] == s, "an installed facing that is not new is not touched", out)
 
+        # Fit both new facings in one call, with the oversized one second.
+        imgs = {"east": e, "north": s, "south": n}
+        measurements = {f: L.measure_file(p) for f, p in imgs.items()}
+        j = L.judge(measurements, L.load_cal(), "elevation", "quadruped")
+        want = j["fixes"]["south"]["scale"]
+        out, rep = V.fit_new_views(imgs, ["north", "south"], t / "both", plan="quadruped")
+        check(out["north"] != s and Path(out["north"]).read_bytes() == Path(s).read_bytes()
+              and "north" not in rep["scaled"], "batch fit copies the in-band north unchanged", rep)
+        check(rep["scaled"].get("south") == round(want, 3) and 0.65 <= want < 1
+              and L.measure_file(out["south"])["h"] < measurements["south"]["h"],
+              "batch fit rescales the oversized south by the lint's factor", rep)
+
         # 3. in band, and too small: untouched (never enlarged here)
         for name, h in (("inband", 63), ("small", 30)):
             n2 = save(f"q_n_{name}", body(90, h))
